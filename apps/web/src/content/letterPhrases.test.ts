@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { blankState, clinicTaskKind, completeLetter, createLetter, advanceLetter, plusLocalDays, recallOrder, phraseAt, phraseSide, sortOrder, type LetterEvent, type LetterPhraseSet } from "@hospodar/domain";
-import { examBlueprints } from "./exam.ts";
+import { examBank, examBlueprints } from "./exam.ts";
 import { writingTasks } from "./examTasks.ts";
 import { letterAll, letterNext, letterSets } from "./letterPhrases.ts";
 import { showsDraft } from "./release.ts";
@@ -16,7 +16,7 @@ describe("«Фрази для листа» in the app (chunk-learning, yki-const
     for (const s of letterSets) expect(showsDraft(s.id), s.id).toBe(false);
   });
   it("no letter asks what a rehearsal asks (EXAM-02, holdout-item-bank-and-calibration)", () => {
-    const exam = JSON.stringify(examBlueprints);
+    const exam = JSON.stringify([examBlueprints, examBank]);
     for (const t of tasks) {
       expect(exam).not.toContain(t.task_fi);
       // the subjects of the exam forms' writing and speaking tasks

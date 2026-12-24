@@ -109,6 +109,7 @@ test("after the finish an open answer can be read again — the learner's own wo
     await expect(page.getByText(`Tehtävä ${i + 1} / 9`)).toBeVisible();
   }
   await page.getByRole("textbox").fill("Hei!\nHaluaisin kysyä kurssista.");                       // writing, two lines
+  await expect(page.getByText("Розбір мови")).toHaveCount(0);                                     // EXAM-11: the language is broken down only after the finish
   await page.getByRole("button", { name: "Seuraava" }).click();
   await expect(page.getByText("Tehtävä 9 / 9")).toBeVisible();
   await page.getByRole("textbox").fill("Valitettavasti en pääse torstaina.");                     // a typed speaking plan
@@ -127,6 +128,10 @@ test("after the finish an open answer can be read again — the learner's own wo
   await expect(text).toHaveAttribute("lang", "fi");
   expect(await text.evaluate(e => e.textContent)).toBe("Hei!\nHaluaisin kysyä kurssista.");
   expect(await text.evaluate(e => getComputedStyle(e).whiteSpace)).toBe("pre-wrap");              // the line break stays a line break
+  const language = page.getByTestId("exam-text-check");
+  await expect(language).toHaveCount(2);                                                          // one for each own answer, none for a choice
+  await expect(language.first()).toHaveAttribute("data-ready", "yes");
+  await expect(language.first()).toContainText("не розуміє змісту, тож це не оцінка й не рівень");
   await expect(page.locator("ol.skill-lines > li", { hasText: "Missä huoltotyöt tehdään?" }).getByTestId("exam-own-text")).toHaveCount(0);
   await expect(page.locator("ol.skill-lines > li", { hasText: "Mitä pitää tehdä" }).getByTestId("exam-example")).toHaveCount(0);   // unanswered: no example
   await expect(page.locator("ol.skill-lines > li", { hasText: "Sinun pitää muuttaa" }).getByTestId("exam-own-text").locator("summary")).toHaveText("Твоя відповідь · 4 слова");
@@ -167,7 +172,7 @@ test("EXAM-03 subtest (speaking only) + draft autosave survives reload without n
   // WCAG 3.3.4: the rehearsal holds the learner's own words, so clearing it is confirmed first — and can be cancelled.
   const confirm = page.getByTestId("exam-new-confirm");
   await expect(confirm).toContainText("Нова симуляція прибере цю з пристрою разом із твоїми відповідями — 1 текст. В історії лишиться тільки підсумок.");
-  await expect(confirm).toContainText("Письмо й говоріння можна спершу зберегти кнопкою «Завантажити пакет для викладача» вище.");
+  await expect(confirm).toContainText("Письмо й говоріння можна спершу зберегти кнопкою «Завантажити файл для оцінювання» вище.");
   await expect(confirm.locator("p")).toBeFocused();
   await page.getByRole("button", { name: "Скасувати" }).click();
   await expect(page.getByRole("button", { name: "Нова симуляція" })).toBeFocused();
@@ -310,13 +315,13 @@ test("rater package (TZ-EXAM-16): after a finished rehearsal the learner downloa
   await expect(page.getByTestId("exam-points").locator("[data-skill=speaking]")).toContainText("Автоматичних балів тут немає.");
   const box = page.getByTestId("rater-package");
   await expect(box).toContainText("оцінку ставить лише людина");
-  const [download] = await Promise.all([page.waitForEvent("download"), box.getByRole("button", { name: "Завантажити пакет для викладача" }).click()]);
+  const [download] = await Promise.all([page.waitForEvent("download"), box.getByRole("button", { name: "Завантажити файл для оцінювання" }).click()]);
   expect(download.suggestedFilename()).toMatch(/^hospodar-yki-rater-package-\d{4}-\d{2}-\d{2}\.html$/);
   const html = readFileSync(await download.path(), "utf8");
   expect(html).toContain("Valitettavasti en pääse torstaina. &lt;b&gt;Sopisiko&lt;/b&gt; perjantai?");   // escaped
   expect(html).toContain("Puhumisen_arviointikriteerit.pdf");
-  expect(html).toContain("☐ 4");
-  expect(html).not.toMatch(/☑|<script/);
+  expect(html.match(/data-q="level"/g)).toHaveLength(4);
+  expect(html).not.toMatch(/<input[^>]*\schecked/);                                    // the choice is the person's
 });
 
 test("rater package is offered only when there is writing or speaking to rate", async ({ page }) => {

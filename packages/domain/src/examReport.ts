@@ -16,27 +16,30 @@
 import { type ExamItem, type ExamSession, type ExamSkill, PART_MINUTES_OPTIONS, partRemainingSeconds, type PracticeChoices } from "./exam.ts";
 import type { AttemptDetail } from "./examAudio.ts";
 import { EXAM_SKILLS } from "./examPrep.ts";
+import { spokenSeconds } from "./examSpeaking.ts";
 
 /* ---------- the two ready formats of the simulation ---------- */
 
-export interface PartVolume { tasks: number; words: number; audioSeconds: number }
+export interface PartVolume { tasks: number; words: number; audioSeconds: number; speakSeconds: number }
 /**
  * Own practice time of a part, from how much there is to do: reading 60 words a minute and a minute and a half per
- * question; every recording twice and 36 seconds per question; a quarter of an hour per text; half a minute to prepare,
- * a minute to speak and a quarter more between speaking tasks. Rounded up to a time the simulator offers.
+ * question; every recording twice and 36 seconds per question; a quarter of an hour per text; the practice windows of
+ * the speaking tasks and half as much again to read them and to start. Rounded up to a time the simulator offers (an
+ * hour at most).
  * The times of the real test are not published, so this is always shown as practice time.
  */
 export function simulationMinutes(skill: ExamSkill, v: PartVolume): number {
   const need = skill === "reading" ? v.words / 60 + v.tasks * 1.5
     : skill === "listening" ? 2 * v.audioSeconds / 60 + v.tasks * 0.6
-    : skill === "writing" ? v.tasks * 15 : v.tasks * 1.5 * 1.25;
+    : skill === "writing" ? v.tasks * 15 : v.speakSeconds / 60 * 1.5;
   return PART_MINUTES_OPTIONS.find(m => m >= need) ?? PART_MINUTES_OPTIONS[PART_MINUTES_OPTIONS.length - 1]!;
 }
 /** The size of a part as the attempt will show it: each text and each recording once, however many questions it has. */
 export function partVolume(items: readonly ExamItem[], skill: ExamSkill, audioSecondsOf: (sourceId: string) => number | null): PartVolume {
   const own = items.filter(i => i.skill === skill), first = own.filter((x, i) => own.findIndex(y => y.sourceId === x.sourceId) === i);
   return { tasks: own.length, words: first.reduce((n, i) => n + (i.passage ? i.passage.trim().split(/\s+/).length : 0), 0),
-    audioSeconds: skill === "listening" ? first.reduce((n, i) => n + (audioSecondsOf(i.sourceId) ?? 0), 0) : 0 };
+    audioSeconds: skill === "listening" ? first.reduce((n, i) => n + (audioSecondsOf(i.sourceId) ?? 0), 0) : 0,
+    speakSeconds: skill === "speaking" ? own.reduce((n, i) => n + spokenSeconds(i), 0) : 0 };
 }
 /**
  * The conditions of a ready format. Two of them are what the YKI site of the University of Jyväskylä says about the test: each recording is heard twice,

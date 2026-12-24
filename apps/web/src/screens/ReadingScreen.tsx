@@ -315,7 +315,7 @@ function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, on
   }
   const title = listening ? "Спершу послухай — без тексту" : { questions: "Прочитай і відповідай", feedback: "Що вийшло і де це в тексті",
     transfer: "Нове завдання — без тексту", done: "Готово" }[s.phase];
-  const voiceUk = readAloud ? `синтетичний голос, один диктор · ${durationUk(readAloud.seconds)}` : "";
+  const voiceUk = readAloud ? `${readAloud.reader ? `читає ${readAloud.reader} (CC BY 4.0)` : "синтетичний голос, один диктор"} · ${durationUk(readAloud.seconds)}` : "";
   return (
     <section className="panel" data-accent="reading" data-layout="split" aria-labelledby="rdm-title">
       <Eyebrow accent="reading">Навчання · читання · <span lang="fi">{item.title_fi}</span></Eyebrow>

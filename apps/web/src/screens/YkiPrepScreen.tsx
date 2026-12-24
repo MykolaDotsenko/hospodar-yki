@@ -1,7 +1,7 @@
 import { Fragment, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { daysUntil, examCountdown, examDaysAhead, examParts, familiarStep, goalRecord, homeExamStatus, lastDays, localDate, newThisWeek, newUntilExam, nextPart, nextPartStep, partProgress,
   registrationOf, setStatuses, WEEK_PACES, weekOf, YKI_SKILLS, type ExamPlan, type GoalRecord, type LearnerState, type PartStepProgress, type StudyWord, type WeekPace, type YkiSkill } from "@hospodar/domain";
-import { examBlueprints } from "../content/exam.ts";
+import { examBlueprints } from "../content/examSets.ts";
 import { formChecksDue } from "../content/formChecks.ts";
 import { checkedOn, dayBriefs, officialDays, oldFacts, partSteps, partTarget, stepText, ykiDay, ykiGeneral, ykiPart, type PartSource, type PartTarget } from "../content/ykiParts.ts";
 import type { ExamHistoryRecord } from "../storage/examRepository.ts";

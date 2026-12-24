@@ -67,7 +67,7 @@ test("the re-check after a large set is offered on another large set, not on a s
   await openSetUp(page);
   for (const s of ["Читання", "Аудіювання", "Говоріння"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
   await page.locator('.set-group[data-size="large"] > summary').click();
-  await setLabel(page, /Повний набір 1/).locator("input").check();
+  await setLabel(page, /Середній набір 1/).locator("input").check();
   await startRehearsal(page);
   await expect(page.getByText("Tehtävä 1 / 3")).toBeVisible();
   for (let n = 2; n < 4; n++) { await page.getByRole("button", { name: "Seuraava" }).click(); await expect(page.getByText(`Tehtävä ${n} / 3`)).toBeVisible(); }
@@ -75,16 +75,16 @@ test("the re-check after a large set is offered on another large set, not on a s
   await expect(page.getByRole("heading", { name: /Tulokset/ })).toBeVisible();
   await page.getByRole("button", { name: "Нова симуляція" }).click();
   await page.locator("#ex-setup").waitFor(); await ownSettings(page);
-  await expect(page.getByTestId("exam-retest")).toContainText("на незнайомому наборі (Повний набір 2) — з 17.11.2026");
-  await expect(setLabel(page, /Повний набір 2/).locator("input")).toBeChecked();
+  await expect(page.getByTestId("exam-retest")).toContainText("на незнайомому наборі (Середній набір 2) — з 17.11.2026");
+  await expect(setLabel(page, /Середній набір 2/).locator("input")).toBeChecked();
   await expect(setLabel(page, /Короткий набір A/)).toContainText("ще не бачив(ла)");                    // unseen too, but a shorter set
   await page.clock.setFixedTime(DAY14);
   await openSetUp(page);
-  await expect(page.getByTestId("exam-retest")).toContainText("Незнайомий набір: Повний набір 2.");
-  await expect(setLabel(page, /Повний набір 2/).locator("input")).toBeChecked();
+  await expect(page.getByTestId("exam-retest")).toContainText("Незнайомий набір: Середній набір 2.");
+  await expect(setLabel(page, /Середній набір 2/).locator("input")).toBeChecked();
 });
 
-test("the last unseen set (speaking-only subtest, seven of eight sets done; after a large set the next one offered is large): before day 14 it says the re-check would have no new tasks, never blocks the start; after it the plan says no unseen set is left", async ({ page }) => {
+test("the last unseen set (speaking-only subtest, seventeen of eighteen sets done): before day 14 it says the re-check would have no new tasks, never blocks the start; after it the plan says no unseen set is left", async ({ page }) => {
   test.setTimeout(120_000);
   await page.clock.install({ time: T0 });
   await openSetUp(page);
@@ -99,14 +99,21 @@ test("the last unseen set (speaking-only subtest, seven of eight sets done; afte
     await page.getByRole("button", { name: "Нова симуляція" }).click();
     await page.locator("#ex-setup").waitFor(); await ownSettings(page);
   };
-  for (const set of [/Короткий набір A/, /Короткий набір B/, /Короткий набір C/, /Короткий набір D/, /Короткий набір E/, /Повний набір 1/, /Повний набір 2/]) {
-    await speakingOnly();
-    await expect(setLabel(page, set).locator("input")).toBeChecked();                                    // always the first set still unseen for speaking
-    await expect(page.getByTestId("exam-spends-retest")).toHaveCount(0);
-    await finish();
-  }
+  // Seventeen finished speaking subtests, the way the app stores them; the last one was today, on a middle set.
+  await page.evaluate(async t0 => {
+    const db = await new Promise<IDBDatabase>((ok, no) => { const r = indexedDB.open("hospodar-yki:web-exam:v1"); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+    const none = { correct: 0, objective: 0, ungraded: 0, unanswered: 0 };
+    const ids = ["yki-mini-a-housing", "yki-mini-b-work", "yki-mini-c-health-environment", "yki-mini-d-travel-culture", "yki-mini-e-society-services", ...Array.from({ length: 10 }, (_, i) => `yki-full-${String(i + 1).padStart(2, "0")}`), "yki-large-all-families", "yki-large-2"];
+    const tx = db.transaction("history", "readwrite");
+    ids.forEach((blueprintId, i) => { const at = new Date(t0 - (ids.length - 1 - i) * 60_000).toISOString();
+      tx.objectStore("history").put({ sessionId: `seed-${i}`, blueprintId, contentVersion: "seed", skills: ["speaking"], startedAt: at, finishedAt: at, timeLimitMinutes: 0,
+        bySkill: { reading: none, listening: none, writing: none, speaking: { ...none, ungraded: 9 } } }); });
+    await new Promise<void>((ok, no) => { tx.oncomplete = () => ok(); tx.onerror = () => no(tx.error); });
+    db.close();
+  }, T0.getTime());
+  await openSetUp(page);
   await speakingOnly();
-  await expect(setLabel(page, /Повний набір 3/).locator("input")).toBeChecked();
+  await expect(setLabel(page, /Середній набір 3/).locator("input")).toBeChecked();
   await expect(setLabel(page, /Короткий набір E/)).toContainText("уже бачив(ла): Говоріння");
   await expect(page.getByTestId("exam-spends-retest")).toContainText("останній незнайомий набір");
   await expect(page.getByTestId("exam-spends-retest")).toContainText("з 17.11.2026 нових завдань не залишиться");

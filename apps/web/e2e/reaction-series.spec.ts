@@ -155,7 +155,7 @@ test("five situations in a row, in writing: an unfinished series continues at th
   await page.getByRole("button", { name: "Досить на сьогодні — зберегти" }).click();
   await expect(page.getByTestId("series-done")).toBeVisible();
   await expect(page.getByTestId("series-summary").locator("li").nth(1)).toContainText("лишилася на іншу серію");
-  await expect(page.getByTestId("own-text-look")).toBeVisible();                                   // «haluan uusi aika»: a question, never the corrected text
+  await expect(page.getByTestId("own-text-look")).toBeVisible();                                   // «haluan uusi aika»: marked with its reason
   await page.getByRole("button", { name: "Ще одна серія" }).click();                                // nothing left over from the saved series…
   await expect(page.getByTestId("lesson-restored")).toHaveCount(0);
   await page.getByRole("button", { name: "Почати", exact: true }).click();

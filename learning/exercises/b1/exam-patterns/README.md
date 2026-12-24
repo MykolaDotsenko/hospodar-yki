@@ -1,14 +1,15 @@
 # YKI keskitaso — practice rehearsals (EXAM only)
 
-**[Two mini compositions](mini-rehearsals-v1.json)** · **[EXAM-only item bank and six sets](practice-forms-v2.json)** · **[Review notes](answer-review-v1.json)** · **[Exam profiles](exam-profiles-v1.json)** · **[official format & example research](../../../../research/yki/13-yki-exam-format-and-real-examples-2027.md)** · **[direct official + Yle links](../../../../research/yki/yki-exam-examples-2026-10.json)**.
+**[Two mini compositions](mini-rehearsals-v1.json)** · **[EXAM-only item bank](practice-forms-v2.json)** · **[ten full sets](full-sets/)** · **[list of all sets](exam-sets-v1.json)** · **[Review notes](answer-review-v1.json)** · **[Exam profiles](exam-profiles-v1.json)** · **[official format & example research](../../../../research/yki/13-yki-exam-format-and-real-examples-2027.md)** · **[direct official + Yle links](../../../../research/yki/yki-exam-examples-2026-10.json)**.
 
-All sets are **practice rehearsals**, not completed exam papers or validated digital 2027 mock exams. `apps/web` offers eight of them; the legacy `app/` offers the first two.
+All sets are **practice rehearsals**, not completed exam papers or validated digital 2027 mock exams. `apps/web` offers eighteen of them; the legacy `app/` offers the first two.
 
 - **Mini A and B** ([mini-rehearsals-v1.json](mini-rehearsals-v1.json)): nine tasks each, built by stable IDs from texts and recordings stored elsewhere in `learning/exercises/b1`; LEARN never shows those items.
-- **Mini C, D, E and three large sets** ([practice-forms-v2.json](practice-forms-v2.json)): 51 original units used nowhere else. A large set has 37 tasks over all 13 task families, 9 topics and 6 functions; no two large sets share a task.
-- **Review notes** ([answer-review-v1.json](answer-review-v1.json)): for each of the 119 reading and listening questions the quote that decides the answer and one Ukrainian sentence why. Shown only after a finished rehearsal.
+- **Mini C, D, E and three middle sets** ([practice-forms-v2.json](practice-forms-v2.json)): 51 original units used nowhere else. A middle set has 37 tasks over all 13 task families, 9 topics and 6 functions; no two middle sets share a task.
+- **Ten full sets** ([full-sets/](full-sets/)): 5 texts and 6 recordings with 28 + 28 questions, 3 texts to write and 4 speaking parts each. The quote that decides an answer (`evidence_fi`) and one Ukrainian sentence why (`why_uk`) stand beside the question. The number of questions is this project's choice, not a confirmed exam rule.
+- **Review notes** ([answer-review-v1.json](answer-review-v1.json)): for each of the 119 reading and listening questions of the mini and middle sets the quote that decides the answer and one Ukrainian sentence why. Shown only after a finished rehearsal.
 - Everything is proofread by an AI language editor accepted by the owner (rounds in [editor-checks.json](../../../editor-checks.json)), not by a person. No SOLKI task text or broadcaster recording has been copied.
-- Recordings are **one synthetic voice** (Piper Harri), not natural dialogue; nobody has checked them by ear.
+- Recordings are **one synthetic voice** (Piper Harri; a second speaker is the same voice made higher), not natural dialogue; nobody has checked them by ear.
 - Objective keys are counted after the finish; open answers, writing and speaking stay ungraded. No combined "passed YKI" verdict and no level.
 
 **Validate:** `python3 scripts/validate_yki_exam_research.py` and `python3 scripts/render_exam_audio.py --check` from the repository root.

@@ -11,6 +11,9 @@ import { UkWithFi } from "../ui/UkWithFi.tsx";
 import type { R08Saving } from "./R08MissionScreen.tsx";
 import { SpeakTurn } from "./SpeakTurn.tsx";
 import { cap, OwnText, TakeOne, TaskAgain, TaskKey, TaskRead, TaskResult, TaskScreen, TaskText, useTaskRun, WeakKey, WeakReasons, type TaskCopy, type TaskRunProps } from "./taskRun.tsx";
+import { OwnSpeechText } from "../ui/OwnSpeechText.tsx";
+import { OwnTextLook } from "../ui/OwnTextLook.tsx";
+import { voicesOfFolder } from "../content/readers.ts";
 
 /** An own take is cut off after three minutes: long enough for any of these answers. */
 const TAKE_MAX_MS = 180_000;
@@ -24,7 +27,7 @@ const COPY: TaskCopy = {
     <p>Навіщо: в одній ситуації YKI можуть просити кілька дій. У дослідженні відповідей 2011 року одна з причин невдач така: виконано лише одну з них.</p>
   </>,
 };
-const Voice = () => <p className="muted">Озвучує один синтетичний голос; на слух записи ніхто не перевіряв.</p>;
+const Voice = () => <p className="muted">{voicesOfFolder("task-answers", "Озвучує один синтетичний голос; на слух записи ніхто не перевіряв.")}</p>;
 /** A possible answer: heard and read, only once the own answer is there. */
 function Model({ task }: { task: ExamTask }) {
   return (<>
@@ -258,7 +261,8 @@ export function TaskSpeakRun({ set, mode, preview, onExit, exitLabel = "До с�
           {learner && !check && savedDue && <p>{cap(whenUk(savedDue, localDate()))} — нове завдання такого виду, без підказок до твоєї відповіді.</p>}
           {learner && check && <p>Цей набір завершено.</p>}
         </div>
-        {written && <><h2>Твоя відповідь</h2><OwnText fi={(session.again ?? last!).text} /></>}
+        {written && <><h2>Твоя відповідь</h2><OwnText fi={(session.again ?? last!).text} /><OwnTextLook id="taskspeak-look" texts={[(session.again ?? last!).text]} spoken /></>}
+        {(own.takes[AGAIN] ?? lastTake) && <OwnSpeechText id="taskspeak" url={(own.takes[AGAIN] ?? lastTake)!.url} />}
         <div className="actions">
           {learner && saving!.onNext && <button type="button" className="btn" onClick={saving!.onNext}>Наступне завдання</button>}
           <button type="button" className={learner && saving!.onNext ? "btn secondary" : "btn"} onClick={onExit}>{exitLabel}</button>

@@ -4,7 +4,7 @@ import type { LearnerRepository } from "../storage/learnerRepository.ts";
 import type { ExamRepository } from "../storage/examRepository.ts";
 import type { VoiceStore } from "../storage/voiceStore.ts";
 import type { WordStore } from "../storage/wordStore.ts";
-import { examContentVersion } from "../content/exam.ts";
+import { examContentVersion } from "../content/examSets.ts";
 import { inspectBrowserStorage, requestPersistentStorage, type BrowserStorageReport, type PersistenceRequest } from "../storage/browserStorageHealth.ts";
 import { Icon } from "../ui/icons.tsx";
 import { clearDeeds, hasDeeds } from "../storage/deeds.ts";
@@ -179,7 +179,7 @@ export function DataScreen({ repository, examRepository, voiceStore, wordStore, 
     <section className="panel" aria-labelledby="data-title">
       <p className="eyebrow">Приватність</p>
       <h1 id="data-title">Мої дані</h1>
-      <p>Усе зберігається лише на цьому пристрої, у цьому браузері. Застосунок нічого не надсилає на сервер. Голос у навчанні не зберігається.</p>
+      <p>Усе зберігається лише на цьому пристрої, у цьому браузері. Застосунок нічого не надсилає на сервер. Голос у навчанні не зберігається. Якщо ти окремо дозволиш диктування, голос почує служба розпізнавання твого браузера.</p>
 
       <h2 id="local-storage-title">Надійність локального сховища</h2>
       <p className="muted">Дані можуть зникнути після очищення браузера, у приватному режимі або через нестачу місця. Це перевірка умов зберігання, а не гарантія збереження.</p>

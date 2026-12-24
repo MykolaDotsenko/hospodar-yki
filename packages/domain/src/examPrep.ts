@@ -50,7 +50,7 @@ export function setStatuses(history: readonly PrepAttempt[], blueprintIds: reado
   });
 }
 
-/** What makes two sets comparable in size (the app: "mini" or "large"). */
+/** What makes two sets comparable in size (the app: "mini", "large" or "full"). */
 export type SetSizeOf = (blueprintId: string) => string;
 
 /** The first set whose tasks for the chosen skills were never seen — of the size of the latest rehearsal when one is

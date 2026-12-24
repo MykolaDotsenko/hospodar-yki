@@ -18,13 +18,16 @@ import { useSubScreen } from "../ui/useSubScreen.ts";
 import type { R08Saving } from "./R08MissionScreen.tsx";
 import { SpeakTurn } from "./SpeakTurn.tsx";
 import { cap, OwnText } from "./taskRun.tsx";
+import { OwnSpeechText } from "../ui/OwnSpeechText.tsx";
+import { OwnTextLook } from "../ui/OwnTextLook.tsx";
+import { voicesOfFolder } from "../content/readers.ts";
 
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 /** Two minutes are plenty for any turn of this talk. */
 const TAKE_MAX_MS = 120_000;
 /** The takes of one run: to the first listener, to the second one, the answer to the question, and the second listener again. */
 const CLOSE = 0, OFFICE = 1, REPLY = 2, AGAIN = 3;
-const Voice = () => <p className="muted">Обох слухачів і приклади озвучує один синтетичний голос; на слух записи ніхто не перевіряв.</p>;
+const Voice = () => <p className="muted">{voicesOfFolder("two-listeners", "Обох слухачів і приклади озвучує один синтетичний голос; на слух записи ніхто не перевіряв.")}</p>;
 /** Said wherever the key is explained: the key belongs to this talk, not to Finland. */
 const Address = () => <p className="muted">У Фінляндії <span lang="fi">sinä</span> часто кажуть і незнайомим, це не помилка. Тут правило просте: відповідай так, як слухач щойно звернувся до тебе, і тримайся цього до кінця.</p>;
 const toUk = (m: ListenerMatter, to: ListenerChoice) => cap(to === "both" ? "обом" : m[to].to_uk);
@@ -395,7 +398,8 @@ export function ListenersRun({ set, mode, preview, onExit, exitLabel = "До с�
           {learner && !check && savedDue && <p>{cap(whenUk(savedDue, localDate()))} — нова справа і два нові слухачі, без підказок.</p>}
           {learner && check && <p>Цей набір завершено.</p>}
         </div>
-        {written && <><h2>Твоя відповідь другому слухачеві</h2><OwnText fi={(session.again ?? session.b!).text} /></>}
+        {written && <><h2>Твоя відповідь другому слухачеві</h2><OwnText fi={(session.again ?? session.b!).text} /><OwnTextLook id="listeners-look" texts={[(session.again ?? session.b!).text]} spoken /></>}
+        {(own.takes[AGAIN] ?? own.takes[OFFICE]) && <OwnSpeechText id="listeners" url={(own.takes[AGAIN] ?? own.takes[OFFICE])!.url} />}
         <div className="actions">
           {learner && saving!.onNext && <button type="button" className="btn" onClick={saving!.onNext}>Наступна справа</button>}
           <button type="button" className={learner && saving!.onNext ? "btn secondary" : "btn"} onClick={onExit}>{exitLabel}</button>

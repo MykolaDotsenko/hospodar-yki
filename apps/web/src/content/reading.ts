@@ -6,6 +6,7 @@ import glossBank from "../../../../learning/exercises/b1/contextual/reading-glos
 import exam from "../../../../learning/exercises/b1/exam-patterns/mini-rehearsals-v1.json";
 import readAloud from "../../../../assets/audio/reading-library/manifest.json";
 import { learnerPool, showsDraft } from "./release.ts";
+import { readerName, recordingOf } from "./readers.ts";
 
 /**
  * Word glosses (method glosses, IV2-01) live in their own gloss bank and are joined to their text here. A release
@@ -51,9 +52,11 @@ export const isLibraryText = (id: string) => libraryIds.has(id);
  */
 const readAloudFiles = import.meta.glob("../../../../assets/audio/reading-library/*.ogg", { query: "?url", import: "default", eager: true }) as Record<string, string>;
 const readAloudRows = (readAloud as unknown as { items: { id: string; path: string; duration_seconds: number }[] }).items;
-export interface LibraryAudio { url: string; seconds: number }
+export interface LibraryAudio { url: string; seconds: number; /** The person who reads it, or null: the synthetic voice. */ reader: string | null }
 export const libraryAudio = (id: string): LibraryAudio | null => {
   const row = libraryIds.has(id) ? readAloudRows.find(r => r.id === id) : undefined;
   const url = row ? Object.entries(readAloudFiles).find(([k]) => k.endsWith("/" + row.path))?.[1] : undefined;
-  return row && url ? { url, seconds: row.duration_seconds } : null;
+  if (!row || !url) return null;
+  const take = recordingOf(row, url);
+  return { url: take.src, seconds: take.seconds, reader: readerName(row.path) };
 };

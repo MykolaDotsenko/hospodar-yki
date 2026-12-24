@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkSpelling, editOwnWord, firstAnswer, gapSentence, glossEntry, guessMark, markAt, newOwnWord, OWN_WORD_LIMIT, pairWords, parseWordList, plusLocalDays, reviewCard, selectableWord, sentenceAround, sessionWords,
+import { checkSpelling, editOwnWord, firstAnswer, gapSentence, glossEntry, guessMark, inNewVoice, markAt, newOwnWord, OWN_WORD_LIMIT, pairWords, parseWordList, plusLocalDays, reviewCard, selectableWord, sentenceAround, sessionWords,
   shuffled, spellingDiff, startWordSession, studyWordOf, studyWordOfCard, taskOf, taskTarget, validOwnWord, validOwnWords, wordCard, wordReady, wordsDue, wordSessionReducer, WORD_RETRIES_MAX, WORD_SESSION_SIZE, writeTarget,
   type OwnWord, type OwnWordInput, type StudyWord, type WordMode, type WordSession } from "../src/index.ts";
 
@@ -145,6 +145,10 @@ describe("«Мій словник»: learning (spaced-retrieval, COG-01, COG-08)
     expect(x.send({ type: "SKIP" }).first).toEqual({ [word.key]: true, "o-known": false });           // the word that could not be heard has no answer
     expect(x.send({ type: "WRITE", text: "avaimen" })).toMatchObject({ verdict: "exact" });
     expect(x.send({ type: "NEXT" })).toMatchObject({ phase: "done" });
+  });
+  it("by ear, a word is first met in the sentence it is learned with; once it has come back, it is asked in a new sentence and another voice", () => {
+    const at = (stage: number) => inNewVoice(study("avain", "ключ", { stage: stage as 0 }));
+    expect([0, 1, 2, 3, 4].map(at)).toEqual([false, false, true, true, true]);
   });
   it("a sentence without the word asks for the entry itself, and shows no gap", () => {
     const w = study("talo"); expect(gapSentence(w)).toBeNull(); expect(writeTarget(w)).toBe("talo");

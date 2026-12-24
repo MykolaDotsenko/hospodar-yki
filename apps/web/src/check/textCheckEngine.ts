@@ -1,0 +1,18 @@
+/** The word lists (knowledge/dictionaries/fi, files of their own) and the rules together: loaded only when a text is checked. */
+import type { CheckFinding } from "@hospodar/domain";
+import { checkFinnish, FinnishLexicon } from "@hospodar/domain/finnish";
+import classesUrl from "../../../../knowledge/dictionaries/fi/word-classes-v1.json?url";
+import typesUrl from "../../../../knowledge/dictionaries/fi/inflection-types-v1.json?url";
+
+export interface CheckRequest { id: number; texts: string[]; spoken: boolean }
+export interface CheckReply { id: number; findings: CheckFinding[][] | null }
+
+type Words = ConstructorParameters<typeof FinnishLexicon>[0];
+const get = async <T>(url: string): Promise<T> => { const r = await fetch(url); if (!r.ok) throw new Error(`word list ${r.status}`); return await r.json() as T; };
+let lexicon: Promise<FinnishLexicon> | null = null;
+const load = async () => { const [c, t] = await Promise.all([get<Omit<Words, "words">>(classesUrl), get<Pick<Words, "words">>(typesUrl)]); return new FinnishLexicon({ ...c, words: t.words }); };
+export async function runCheck(texts: readonly string[], spoken: boolean): Promise<CheckFinding[][]> {
+  lexicon ??= load().catch(e => { lexicon = null; throw e; });                 // a failed read is tried again with the next text
+  const lex = await lexicon;
+  return texts.map(t => checkFinnish(t.normalize("NFC"), lex, { spoken }));
+}

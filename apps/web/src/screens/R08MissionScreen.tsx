@@ -20,6 +20,7 @@ import { InputReread, meaningUk, StructuredInputRun } from "./StructuredInputRun
 import { StemReread, StemRun } from "./StemRun.tsx";
 import { LinkReread, LinkRun } from "./LinkRun.tsx";
 import { PartsReread, WordPartsRun } from "./WordPartsRun.tsx";
+import { voicesOfFolder } from "../content/readers.ts";
 
 type Snap = { state: LearnerState; revision: number };
 /** A learner run saves through the ordinary mission store; a reviewer preview has none and records nothing. */
@@ -195,7 +196,7 @@ export function R08Screen({ repository, snapshot, onSaved, onHome, initialId, wo
             <button type="button" className="btn secondary" aria-pressed={byEar} onClick={() => setByEar(true)}>На слух</button>
           </div>
           <p className="muted" data-testid="input-mode-note">{byEar
-            ? "Спершу чуєш речення, відповідаєш — і лише тоді бачиш текст. Голос синтетичний, один; записи ніхто не прослуховував."
+            ? `Спершу чуєш речення, відповідаєш — і лише тоді бачиш текст. ${voicesOfFolder("structured-input", "Голос синтетичний, один; записи ніхто не прослуховував.")}`
             : "Речення бачиш одразу; послухати його можна після відповіді."}</p>
           <ul className="choices" aria-label="Що вирішує закінчення">
             {sets.map(s => {

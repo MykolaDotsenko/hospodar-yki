@@ -14,8 +14,11 @@ const files = import.meta.glob("../../../../assets/audio/human/fleurs-fi/*.ogg",
 export interface Voice { src: string; voice: string; word?: [number, number] }
 /** The voices of a phrase, the one heard before the answer first. `at`: its place, or "w" for the phrase that is written. */
 export function soundVoices(setId: string, mode: SoundMode, at: number | "w"): Voice[] {
-  const row = soundRows.find(r => r.key === `${setId}:${mode === "check" ? "d7:" : ""}${at}`);
-  return (row?.clips ?? []).map(c => ({ src: Object.entries(files).find(([k]) => k.endsWith("/" + c.path.split("/").pop()))![1], voice: c.voice, ...(c.word ? { word: c.word } : {}) }));
+  return voicesOf(`${setId}:${mode === "check" ? "d7:" : ""}${at}`);
+}
+/** The recordings of one row of the cut list. */
+export function voicesOf(key: string): Voice[] {
+  return (soundRows.find(r => r.key === key)?.clips ?? []).map(c => ({ src: Object.entries(files).find(([k]) => k.endsWith("/" + c.path.split("/").pop()))![1], voice: c.voice, ...(c.word ? { word: c.word } : {}) }));
 }
 /** How many different speakers are heard before an answer in one run. */
 export function soundVoiceCount(set: SoundSet, mode: SoundMode): number {

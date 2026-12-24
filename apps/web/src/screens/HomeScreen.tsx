@@ -17,7 +17,7 @@ import { StudyPlanBox } from "./StudyPlanBox.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
 import { checkDaysUk, countUk, dateUk, listUk } from "../ui/formatUk.ts";
 import { examCycleLine } from "../ui/examCycle.ts";
-import { examBlueprints } from "../content/exam.ts";
+import { examBlueprints } from "../content/examSets.ts";
 import { DIAGNOSTIC_SKILLS_UK } from "../content/diagnostic.ts";
 import type { ExamHistoryRecord } from "../storage/examRepository.ts";
 import { contentStatusUk } from "../content/release.ts";

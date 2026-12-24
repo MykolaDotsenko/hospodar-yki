@@ -13170,6 +13170,388 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-24-rozbir",
+      "checked_at": "2026-12-24",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-24",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-24-rozbir.md",
+      "not_checked_uk": "Чи зрозумілі пояснення людині, яка бачить їх уперше, і чи менше таких помилок у її наступному тексті.",
+      "files": [
+        "learning/exercises/b1/high-yield/text-check-notes-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-word-form"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-word-spelling"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-word-dots"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-word-length"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-word-unknown"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-spoken"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-agree"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-person"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-negation"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-necessity"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-have"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-age"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-infinitive"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-purpose"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-quantity"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-much"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-number-verb"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-government"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-adposition"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-adposition-order"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-before"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-none"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-where-to"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-where"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-when"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-month"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-last-week"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-tense"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-perfect"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-possessive"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-compound"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-capital"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-small-letter"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-sentence-start"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-comma"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-kuin"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-kun"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-repeat"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-plural-predicate"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-object"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-object-must"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-imperative"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-ask"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-buy-where"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-duration"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-relative"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-become"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-as"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-language"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-very"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-more"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-superlative"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-split"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-tell"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-these"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-each"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-any"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-also"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-and-not"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-on-adjective"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-condition"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-word-choice"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-well"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-clock"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-order"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-experiencer"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-passive"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-indirect"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-extra-comma"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-travel"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-predicate"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-copula"
+        }
+      ],
+      "unchecked": []
+    },
+    {
+      "id": "2026-12-24-elava",
+      "checked_at": "2026-12-24",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-24",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-24-elava.md",
+      "not_checked_uk": "Перевірено всі 163 фраз зі словами словника: текст, переклад і форму слова. На слух записів ніхто не перевіряв, їх звірили дві програми розпізнавання мовлення.",
+      "files": [
+        "knowledge/dictionaries/b1/live-phrases-v1.json"
+      ],
+      "unchecked": []
+    },
+    {
+      "id": "2026-12-24-taysi",
+      "checked_at": "2026-12-24",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-24",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-24-taysi.md",
+      "not_checked_uk": "Перевірено всі 180 одиниць десяти повних наборів: тексти, сценарії, питання, пояснення, завдання й зразки відповідей. На слух записів ніхто не перевіряв. Останні правки після розв'язування з текстами ще раз ніхто не розв'язував.",
+      "files": [
+        "learning/exercises/b1/exam-patterns/full-sets/set-01.json",
+        "learning/exercises/b1/exam-patterns/full-sets/set-02.json",
+        "learning/exercises/b1/exam-patterns/full-sets/set-03.json",
+        "learning/exercises/b1/exam-patterns/full-sets/set-04.json",
+        "learning/exercises/b1/exam-patterns/full-sets/set-05.json",
+        "learning/exercises/b1/exam-patterns/full-sets/set-06.json",
+        "learning/exercises/b1/exam-patterns/full-sets/set-07.json",
+        "learning/exercises/b1/exam-patterns/full-sets/set-08.json",
+        "learning/exercises/b1/exam-patterns/full-sets/set-09.json",
+        "learning/exercises/b1/exam-patterns/full-sets/set-10.json"
+      ],
+      "unchecked": []
+    },
+    {
+      "id": "2026-12-24-maasto",
+      "checked_at": "2026-12-24",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-24",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-24-maasto.md",
+      "not_checked_uk": "Перевірено дві одиниці, у яких замінено одне застаріле слово. На слух нових записів ніхто не перевіряв.",
+      "files": [
+        "learning/exercises/b1/reading-library/graded-reading-v1.json",
+        "learning/exercises/b1/exam-patterns/practice-forms-v2.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b11-jokamiehenoikeus"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex3-l-kansallispuisto"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

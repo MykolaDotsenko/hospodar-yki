@@ -126,7 +126,9 @@ test("mediation after reading: explain the notice in Ukrainian to a friend witho
   await page.getByLabel("Що людині треба зробити?").check();
   await page.getByRole("button", { name: "Зберегти пояснення" }).click();
   await expect(page.getByTestId("mediation-done")).toContainText("без оцінки");
-  expect(await page.locator("main").innerText()).not.toMatch(/\d\s*%|рівень|бал:/);
+  const look = page.getByTestId("own-text-look");
+  await expect(look).toContainText("це не оцінка й не рівень");                                  // the breakdown of the Finnish message says it itself
+  expect((await page.locator("main").innerText()).replace("це не оцінка й не рівень", "")).not.toMatch(/\d\s*%|рівень|бал:/);
 });
 
 test("on a phone the next question takes the focus in place: no jump back above the whole text after each answer; the screen still opens at its heading", async ({ page }) => {

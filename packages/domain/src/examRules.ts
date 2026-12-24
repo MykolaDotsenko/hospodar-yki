@@ -12,7 +12,6 @@
  * Pure and framework-free; the web exam screen reads it, a future Android exam reads the same.
  */
 import { CRITICAL_PARAMETERS, isValidParameterValue, isVerifiedRecord, type ExamProfile, type ParameterValue } from "./examProfile.ts";
-import { PRACTICE_SPEAKING_WINDOWS } from "./examSpeaking.ts";
 import type { PracticeChoices } from "./exam.ts";
 
 
@@ -26,7 +25,7 @@ export const PRACTICE_RULES: Readonly<Record<string, ParameterValue>> = Object.f
   "timing.on_expiry": "lock",
   "navigation.back_allowed": true, "navigation.review_screen": false, "navigation.section_lock": false,
   "listening.plays_allowed": "unlimited", "listening.pause_seek": true,
-  "speaking.prep_seconds": PRACTICE_SPEAKING_WINDOWS.prepSeconds, "speaking.response_seconds": PRACTICE_SPEAKING_WINDOWS.responseSeconds,
+  "speaking.prep_seconds": "by_task", "speaking.response_seconds": "by_task",
   "speaking.recording_start": "after_prep", "speaking.rerecord_allowed": true,
   "writing.spellcheck": false, "writing.paste_allowed": true, "writing.counter": "none",
   "instructions.language": "fi",
@@ -115,6 +114,7 @@ export function ruleValueUk(rule: Pick<ExamRule, "parameter" | "value">): string
   const words: Record<string, string> = {
     unlimited: "без обмеження", lock: "відповіді блокуються", next_subtest: "перехід до наступної частини", submit: "спроба завершується",
     learner: "учень починає сам", after_prep: "сам після часу на підготовку", except_speaking: "так, крім говоріння", none: "немає", words: "слова", characters: "символи",
+    by_task: "залежить від виду завдання; видно в самому завданні",
     fi: "фінська", "fi+sv": "фінська й шведська", "fi+en": "фінська й англійська",
   };
   if (rule.parameter === "structure.subtest_order")

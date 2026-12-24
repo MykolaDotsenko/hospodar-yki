@@ -8,6 +8,7 @@ import manifest from "../../../../assets/audio/short-recordings/manifest.json";
 import data from "../../../../learning/exercises/b1/listening/short-recordings-v1.json";
 import { nextSet } from "./nextSet.ts";
 import { learnerPool } from "./release.ts";
+import { recordingOf } from "./readers.ts";
 
 export const briefAll: readonly BriefSet[] = (data as unknown as { sets: BriefSet[] }).sets;
 if (!briefAll.every(validateBriefSet)) throw new Error("short-recordings-v1.json has an invalid set");
@@ -19,7 +20,7 @@ interface Row { id: string; path: string; duration_seconds: number; sentences: [
 const rows = (manifest as unknown as { items: Row[] }).items;
 const files = import.meta.glob("../../../../assets/audio/short-recordings/*.ogg", { query: "?url", import: "default", eager: true }) as Record<string, string>;
 export interface BriefAudio { src: string; seconds: number; /** Where each sentence of the text sounds, in seconds. */ sentences: readonly [number, number][] }
-const audio = new Map(rows.map(r => [r.id, { src: files[`../../../../${r.path}`]!, seconds: r.duration_seconds, sentences: r.sentences }]));
+const audio = new Map(rows.map(r => [r.id, recordingOf(r, files[`../../../../${r.path}`]!)]));
 export const briefAudio = (b: Pick<Brief, "id">): BriefAudio => audio.get(b.id)!;
 
 export const GENRE_UK: Record<BriefGenre, string> = { voicemail: "голосове повідомлення", notice: "оголошення", news: "новина", ad: "реклама" };

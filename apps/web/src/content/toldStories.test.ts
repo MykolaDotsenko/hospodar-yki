@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { advanceTold, blankState, checkTense, completeTold, createTold, PAST_TENSES, plusLocalDays, sentenceOf, storySentences, TENSE_OF_SENSE, tenseKey, tenseSlip, type ToldEvent, type ToldSet } from "@hospodar/domain";
 import { courseTask, courseUnits } from "./course.ts";
-import { examBlueprints } from "./exam.ts";
+import { examBank, examBlueprints } from "./exam.ts";
 import { places } from "./places.ts";
 import { showsDraft } from "./release.ts";
 import { storyAudio, toldAll, toldNext, toldSets, TOLD_FRAMES } from "./toldStories.ts";
@@ -14,7 +14,7 @@ describe("«Розкажи, як було» in the app (yki-constructive-alignme
   it("one proofread set for each life theme; no story, no topic and no sentence of an exam form", () => {
     expect(toldSets.length).toBe(toldAll.length);
     expect(toldSets.map(s => s.place).sort()).toEqual(places.map(p => p.id).sort());
-    const exam = JSON.stringify(examBlueprints), topics = toldSets.flatMap(s => [s.own_fi, s.delayed_check.own_fi]);
+    const exam = JSON.stringify([examBlueprints, examBank]), topics = toldSets.flatMap(s => [s.own_fi, s.delayed_check.own_fi]);
     for (const s of toldSets) {
       expect(showsDraft(s.id), s.id).toBe(false);
       expect(exam, s.id).not.toContain(s.story.text_fi);

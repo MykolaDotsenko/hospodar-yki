@@ -62,7 +62,9 @@ export const focusUk = (w: Pick<WeakSpot, "skill" | "focus">): string => FOCUS_U
 /** The largest weak spots stand in view; a full list of ten would only say «everything is bad». */
 const SHOWN = 5;
 const Weak = ({ spot: w }: { spot: WeakSpot }) => <li><strong>{SKILL_UK[w.skill]}</strong> — <UkWithFi text={focusUk(w)} /><span className="muted">{" · "}{w.missed}&nbsp;з&nbsp;{w.of}</span></li>;
-export function ExamReport({ report, onCheck, onImprove, problems, children }: { report: Report;
+export function ExamReport({ report, human = {}, onCheck, onImprove, problems, children }: { report: Report;
+  /** Levels a person gave to single answers of a part (HumanReview.tsx), in the order of the tasks. */
+  human?: Partial<Record<string, string[]>>;
   /** Opens the own check of a part in the answers below. */
   onCheck: (skill: ExamSkill) => void;
   onImprove?: (skill: ExamSkill, kinds: readonly string[]) => void;
@@ -74,7 +76,7 @@ export function ExamReport({ report, onCheck, onImprove, problems, children }: {
   return (<>
     <h2 id="ex-points">Твої бали</h2>
     <ul className="exam-points" aria-labelledby="ex-points" data-testid="exam-points">
-      {report.parts.map(p => <PartRow key={p.skill} part={p} onCheck={() => onCheck(p.skill)} />)}
+      {report.parts.map(p => <PartRow key={p.skill} part={p} human={human[p.skill] ?? []} onCheck={() => onCheck(p.skill)} />)}
     </ul>
     <p className="muted">Справжній YKI дає рівень за кожну частину окремо: нижче 3, 3 або 4. Як бали переходять у рівень, OPH не публікує, тому тут лише бали цієї симуляції — без рівня й без прогнозу.</p>
 
@@ -111,8 +113,9 @@ export function ExamReport({ report, onCheck, onImprove, problems, children }: {
   </>);
 }
 
-function PartRow({ part: p, onCheck }: { part: PartScore; onCheck: () => void }) {
+function PartRow({ part: p, human, onCheck }: { part: PartScore; human: string[]; onCheck: () => void }) {
   const notes = [
+    human.length ? `рівень, на думку людини: ${human.join(", ")}` : "",
     p.empty ? `${countUk(p.empty, TASKS)} без відповіді` : "",
     p.unheard ? `${p.unheard} не враховано: запис не прозвучав` : "",
     p.minutes !== null && p.usedMinutes !== null ? `час: ${p.usedMinutes} з ${p.minutes} хв` : "",

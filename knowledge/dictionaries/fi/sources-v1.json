@@ -1,0 +1,34 @@
+{
+ "schema_version": "1.0.0",
+ "name": "Sources of the word lists behind «Розбір тексту», as shown to the learner",
+ "sources": [
+  {
+   "title": "Kotimaisten kielten tutkimuskeskuksen nykysuomen sanalista, versio 1",
+   "author": "Kotimaisten kielten tutkimuskeskus 2006",
+   "license": "GNU LGPL",
+   "license_url": "https://www.gnu.org/licenses/lgpl.html",
+   "used_for": "inflection-types-v1.json"
+  },
+  {
+   "title": "Yle Uutisten taajuussanakirja v1.1.1",
+   "author": "Daniel Radice",
+   "license": "CC BY 4.0",
+   "source_url": "https://github.com/danradice/yle-uutiset-taajuussanakirja/tree/v1.1.1",
+   "used_for": "word-classes-v1.json"
+  },
+  {
+   "title": "Universal Dependencies: UD_Finnish-FTB (FinnTreeBank 1)",
+   "author": "FIN-CLARIN and contributors",
+   "license": "CC BY 4.0",
+   "source_url": "https://github.com/UniversalDependencies/UD_Finnish-FTB",
+   "used_for": "word-classes-v1.json"
+  },
+  {
+   "title": "Universal Dependencies: UD_Finnish-TDT (Turku Dependency Treebank)",
+   "author": "Filip Ginter, Jenna Kanerva, Veronika Laippala, Anna Missilä, Stina Ojala, Sampo Pyysalo and others, University of Turku",
+   "license": "CC BY-SA 4.0",
+   "source_url": "https://github.com/UniversalDependencies/UD_Finnish-TDT",
+   "used_for": "word-classes-v1.json"
+  }
+ ]
+}

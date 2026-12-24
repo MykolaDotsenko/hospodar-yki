@@ -9,9 +9,10 @@ import { writeFailureAdvice } from "../storage/browserStorageHealth.ts";
 import { durationUk } from "../ui/formatUk.ts";
 import { Icon } from "../ui/icons.tsx";
 import { MissingWord } from "../ui/MissingWord.tsx";
-import { OWN_TAKE_CONSENT_UK, useTakeRecorder } from "../ui/OwnTake.tsx";
+import { OWN_TAKE_CONSENT_UK, dropSound, soundUrl, useTakeRecorder } from "../ui/OwnTake.tsx";
 import { decodeSpeech, wavOf } from "../ui/ownSpeech.ts";
 import { PassageButton } from "../ui/PassageButton.tsx";
+import { OwnSpeechText } from "../ui/OwnSpeechText.tsx";
 
 type Snap = { state: LearnerState; revision: number };
 const FEEL_UK: Record<FluencyFeel, string> = { easier: "Легше", same: "Так само", harder: "Важче" };
@@ -29,8 +30,8 @@ const profileOf = (t: Take | undefined): PauseProfile | null => t?.reading && ty
 function useRounds() {
   const [takes, setTakes] = useState<Readonly<Record<number, Take>>>({});
   const urls = useRef(new Set<string>()), alive = useRef(true);
-  const drop = (url: string) => { URL.revokeObjectURL(url); urls.current.delete(url); };
-  useEffect(() => { alive.current = true; return () => { alive.current = false; urls.current.forEach(u => URL.revokeObjectURL(u)); urls.current.clear(); }; }, []);
+  const drop = (url: string) => { dropSound(url); urls.current.delete(url); };
+  useEffect(() => { alive.current = true; return () => { alive.current = false; urls.current.forEach(dropSound); urls.current.clear(); }; }, []);
   async function add(round: number, url: string, sound: Blob) {
     urls.current.add(url);
     setTakes(t => ({ ...t, [round]: { url, reading: null } }));
@@ -38,7 +39,7 @@ function useRounds() {
     try {
       const speech = await decodeSpeech(sound), reading = pauseProfile(speech.samples, speech.rate);
       if (!alive.current || !urls.current.has(url)) return;                                    // the card or the consent went meanwhile
-      const wav = URL.createObjectURL(wavOf(speech));
+      const wav = soundUrl(wavOf(speech));
       urls.current.add(wav); drop(url);
       read = { url: wav, reading };
     } catch { read = { url, reading: "failed" }; }
@@ -209,6 +210,7 @@ export function ThreeTellings({ card, repository, snapshot, onSaved }: { card: P
     <section className="stepup" aria-labelledby="fluency-title">
       {head("Тепер нова тема")}
       <p className="voice-status" role="status" data-testid="fluency-done">{voice ? "Збережено лише твою оцінку раундів. Записи й паузи зникнуть, коли закриєш картку." : "Збережено лише твою оцінку раундів. Мовлення не записувалося й не оцінювалося."}</p>
+      {takes[told - 1] && <OwnSpeechText id="fluency-speech" url={takes[told - 1]!.url} />}
       {topic && <>
         <p>За бажанням: одна хвилина на іншу тему, без підготовки. Чи стало легше говорити, видно саме на новій темі.</p>
         {consentBox}

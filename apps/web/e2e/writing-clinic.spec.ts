@@ -64,7 +64,7 @@ test("IV-REQ-07 writing clinic: own draft first → spot issues → model after 
   await expect(page.locator(".skill-lines li").filter({ has: page.locator("strong", { hasText: /^Письмо$/ }) })).toContainText("3 без оцінки");
 });
 
-test("own text cues (prompted-self-repair): after the model the learner's own draft gets up to three questions, never the form; editing marks a place «змінено»; the new text is read afresh and a repeated place opens practice", async ({ page }) => {
+test("own draft before the rewrite (prompted-self-repair): every place with its reason, the form behind a tap; the rewrite is checked while it is typed; the new text is read afresh and a repeated place opens practice", async ({ page }) => {
   await page.goto("./");
   await openTile(page, "nav-writing");
   await page.getByRole("button", { name: /Kosteusvaurio epäilyttää/ }).click();
@@ -76,37 +76,37 @@ test("own text cues (prompted-self-repair): after the model the learner's own dr
   await page.getByRole("button", { name: "Далі: зразок" }).click();
   await expect(cues).toHaveCount(0);                                                          // only when the learner rewrites
   await page.getByRole("button", { name: "Переписати свій текст" }).click();
-  const rows = cues.locator(".cue-list > li");
-  await expect(rows).toHaveCount(3);
-  await expect(cues.getByRole("status")).toHaveText("Змінено: 0 з 3.");
+  const rows = cues.locator(".check-list > li");
+  await expect(rows).toHaveCount(2);
+  await expect(cues.getByRole("status")).toHaveText("Знайдено 2 місця, які варто змінити.");
+  await expect(cues.getByTestId("extra-cues").locator("li").first()).toBeVisible();              // greeting and tone: what only these rules see
   const where = cues.locator("[data-rule='where-to']");
-  await expect(where).toContainText("menen työ");
+  await expect(where).toContainText("У тебе: työ");
   await expect(cues).not.toContainText(/töihin|päivää/);                                       // the repaired form is the learner's to find
   expect(await serious(page)).toEqual([]);
   const rewrite = page.getByLabel(/Твій переписаний текст/);
   await rewrite.fill("Hei! Minun kylpyhuone on märkä jo monta päivä. Menen töihin joka aamu, koska olen kokki. Voisitteko tulla? Terveisin Oleh");
-  await expect(where).toHaveAttribute("data-changed", "yes");
-  await expect(where).toContainText("Змінено");
-  await expect(cues.getByRole("status")).toHaveText("Змінено: 3 з 3.");
-  await cues.getByRole("button", { name: /Показати ще місця/ }).click();                       // the rest only after these three
-  await expect(cues.locator("[data-rule='quantity']")).toContainText("monta päivä");
-  await expect(cues.locator("[data-rule='quantity']")).toContainText("Ще не змінено");
+  await expect(where).toHaveAttribute("data-state", "fixed");
+  await expect(where).toContainText("Виправлено: töihin");
+  await expect(cues.getByRole("status")).toHaveText("Знайдено 2 місця, які варто змінити. Змінено: 1 з 2.");
+  await expect(cues.locator("[data-rule='quantity']")).toHaveAttribute("data-state", "open");
   await page.getByRole("button", { name: "Далі: нова ситуація" }).click();
   await expect(cues).toHaveCount(0);                                                          // no cues while writing the new text
   await page.getByLabel(/Твій новий текст/).fill("Hei! Keittiön ikkunasta vetää. Tulen koti kello viisi. Sopiiko huolto silloin? Terveisin Oleh");
   await page.getByRole("button", { name: "Зберегти й завершити" }).click();
   const after = page.getByTestId("own-text-after");
-  await expect(after.locator(".cue-list > li")).toHaveCount(1);
-  await expect(after).toContainText("Tulen koti");
+  await expect(after).toContainText("У чернетці місць, які варто змінити, було 2; у переписаному тексті з них лишилося 1.");
+  await expect(after.locator(".check-list > li")).toHaveCount(1);
+  await expect(after.locator(".check-list > li")).toContainText("У тебе: koti");
   await expect(after).toContainText("Таке місце було й у чернетці");
-  await expect(after).not.toContainText(/бал|рівень|оцінка:/i);
+  await expect(after).not.toContainText(/бал|рівень [AB]|оцінка:/i);
   expect(await serious(page)).toEqual([]);
   // the same place in two unaided texts is listed in the workshop, and practice opens a new task of those forms
   await page.goto("./");
   await openTile(page, "nav-workshop");
   const own = page.getByTestId("workshop-own-texts");
   await expect(own.locator("li")).toHaveCount(1);
-  await expect(own).toContainText("Tulen koti");
+  await expect(own).toContainText("koti");
   expect(await serious(page)).toEqual([]);
   await own.getByRole("button", { name: /Потренувати: Місцеві відмінки/ }).click();
   await expect(page.locator(".eyebrow")).toContainText("Майстерня слабких місць");               // the mission belongs to the workshop and returns there

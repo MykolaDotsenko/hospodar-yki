@@ -10,7 +10,7 @@ const sources = [...new Map(examBlueprints.flatMap(b => answerGroups(itemsFor(b.
 
 describe("review after a finished rehearsal (AC-20, evidence-guided-listening)", () => {
   it("every reading and listening question of every practice set has one place in its text or recording and one Ukrainian reason; no note is left over", () => {
-    expect(sources).toHaveLength(28);
+    expect(sources).toHaveLength(28 + 10 * 11);                                    // the older sets, then ten full ones: 5 texts and 6 recordings each
     for (const [id, { skill, ids }] of sources) {
       const review = sourceReview(done, reviewSourceOf(id)!, examReviewNotes, ids)!;
       expect(review.places.map(p => p.questionId).sort(), id).toEqual([...ids].sort());

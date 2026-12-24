@@ -3,6 +3,7 @@ import { speakingPhase, voiceEvidenceOf, type ExamItem, type ExamSession, type S
 import type { ExamEvent } from "../exam/examMachine.ts";
 import type { VoiceStore } from "../storage/voiceStore.ts";
 import { Icon } from "../ui/icons.tsx";
+import { dropSound, soundUrl } from "../ui/OwnTake.tsx";
 
 /**
  * E06 speaking answer in the practice EXAM (port of the legacy app/exam.mjs flow):
@@ -15,7 +16,7 @@ import { Icon } from "../ui/icons.tsx";
  *    status lines use `.voice-status`, never the LEARN `.feedback` style (EXAM firewall).
  */
 type Send = (e: ExamEvent) => void;
-const pickMime = () => (["audio/webm;codecs=opus", "audio/webm", "audio/ogg;codecs=opus", "audio/mp4"].find(m =>
+export const pickMime = () => (["audio/webm;codecs=opus", "audio/webm", "audio/ogg;codecs=opus", "audio/mp4"].find(m =>
   typeof MediaRecorder !== "undefined" && typeof MediaRecorder.isTypeSupported === "function" && MediaRecorder.isTypeSupported(m)));
 
 /** Plays a stored clip after re-verifying its bytes; an unverifiable clip is reported and dropped. */
@@ -28,16 +29,16 @@ export function useVerifiedClip(receipt: SpeakingReceipt | undefined, voiceStore
     void voiceStore.verifyClip(receipt).then(v => {
       if (!live) return;
       if (!v.verified || !v.data) { cb.current(); return; }
-      made = URL.createObjectURL(new Blob([v.data], { type: v.mimeType ?? receipt.mimeType }));
+      made = soundUrl(new Blob([v.data], { type: v.mimeType ?? receipt.mimeType }));
       setUrl(made);
     });
-    return () => { live = false; if (made) URL.revokeObjectURL(made); };
+    return () => { live = false; if (made) dropSound(made); };
   }, [receipt, voiceStore]);
   return url;
 }
 
 /** A short signal before the response window (exam-like cue). Silent if the browser has no Web Audio. */
-function signal() {
+export function signal() {
   try {
     const Ctx = (window as unknown as { AudioContext?: typeof AudioContext; webkitAudioContext?: typeof AudioContext }).AudioContext
       ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
@@ -47,7 +48,20 @@ function signal() {
     osc.start(); osc.stop(ctx.currentTime + 0.25); osc.onended = () => void ctx.close();
   } catch { /* the countdown text is the primary cue */ }
 }
-const mmss = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+export const mmss = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+
+/** The learner's own consent to keep recordings on this device; off by default, and withdrawn only after the kept ones are deleted. */
+export function VoiceConsent({ session, disabled, send }: { session: ExamSession; disabled: boolean; send: Send }) {
+  const hasStored = Object.keys(session.voiceReceipts ?? {}).length > 0;
+  return (<>
+    <label className="radio" data-system-notice lang="uk">
+      <input type="checkbox" checked={session.voiceConsent} disabled={disabled || (session.voiceConsent && hasStored)}
+        onChange={e => send({ type: "CONSENT", consent: e.target.checked, now: Date.now() })} />
+      <span>Зберігати мої голосові записи в цьому браузері, доки я їх не видалю або не почну нову симуляцію.</span>
+    </label>
+    {session.voiceConsent && hasStored && <p className="muted" data-system-notice lang="uk">Щоб відкликати згоду, спершу видали збережені записи.</p>}
+  </>);
+}
 
 export function ExamVoice({ item, session, revision, voiceStore, send, disabled, onRecording, windows }: {
   item: ExamItem; session: ExamSession; revision: number; voiceStore: VoiceStore; send: Send; disabled: boolean; onRecording: (r: boolean) => void;
@@ -157,17 +171,11 @@ export function ExamVoice({ item, session, revision, voiceStore, send, disabled,
     } catch (e) { setMessage({ tone: "error", text: `Запис НЕ видалено (${String((e as { code?: string })?.code ?? "SAVE_FAILED")}).` }); }
   }
 
-  const hasStored = Object.keys(session.voiceReceipts ?? {}).length > 0;
   const playUrl = storedUrl ?? ephemeralUrl;
   return (
     <div className="exam-voice">
       <p className="muted" data-system-notice lang="uk">Можна відповісти вголос. Мікрофон вмикається лише після твоєї дії: кнопки запису або старту завдання з таймером (тоді — сам, коли мине час на підготовку). Голос <strong>ніколи не надсилається</strong> на сервер і не оцінюється автоматично.</p>
-      <label className="radio" data-system-notice lang="uk">
-        <input type="checkbox" checked={session.voiceConsent} disabled={disabled || recording || (session.voiceConsent && hasStored)}
-          onChange={e => send({ type: "CONSENT", consent: e.target.checked, now: Date.now() })} />
-        <span>Зберігати мої голосові записи в цьому браузері, доки я їх не видалю або не почну нову симуляцію.</span>
-      </label>
-      {session.voiceConsent && hasStored && <p className="muted" data-system-notice lang="uk">Щоб відкликати згоду, спершу видали збережені записи.</p>}
+      <VoiceConsent session={session} disabled={disabled || recording} send={send} />
       {windows && !recording && timedStart === null && (
         <p className="muted" lang="fi">{windows.source === "practice"
           ? `Ajastettu harjoitus: valmistautuminen ${windows.prepSeconds} s, vastaus ${windows.responseSeconds} s. Harjoitusajat — virallisia vuoden 2027 aikoja ei ole vahvistettu.`

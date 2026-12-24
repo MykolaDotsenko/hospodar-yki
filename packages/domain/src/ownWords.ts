@@ -257,6 +257,10 @@ export const taskOf = (w: Pick<StudyWord, "card">, mode: WordMode): WordTask =>
   mode === "cards" ? "meaning" : mode === "write" ? "write" : mode === "photo" ? "name"
     : mode === "hear" ? (w.card.stage >= 1 ? "dictate" : "hear") : w.card.stage >= 1 ? "write" : "meaning";
 
+/** By ear, a word that already came back once is asked in a sentence it was not learned in, read by another voice, when there is one. */
+export const NEW_VOICE_FROM_STAGE = 2;
+export const inNewVoice = (w: Pick<StudyWord, "card">): boolean => w.card.stage >= NEW_VOICE_FROM_STAGE;
+
 /** What the learner writes: the form that stands in the sentence, or the entry itself. */
 export const writeTarget = (w: Pick<StudyWord, "fi" | "mark" | "sentence_fi">): string => {
   const m = markAt(w.sentence_fi, w.mark);

@@ -9,7 +9,7 @@ import { externalMissions } from "../content/externalMissions.ts";
 import { pictureBank, pictureMissions } from "../content/pictureMissions.ts";
 import type { ExamHistoryRecord, ExamRepository } from "../storage/examRepository.ts";
 import { ExamHistoryList } from "./ExamHistoryList.tsx";
-import { examBlueprints } from "../content/exam.ts";
+import { examBlueprints } from "../content/examSets.ts";
 import { examCycleLine } from "../ui/examCycle.ts";
 import { YkiMap } from "./YkiMap.tsx";
 import { countUk, dateUk, whenUk } from "../ui/formatUk.ts";

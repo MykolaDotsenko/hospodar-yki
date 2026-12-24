@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { advanceCall, blankState, CALL_TURNS, completeCall, createCall, plusLocalDays, type CallEvent, type CallSet, type PhoneCall } from "@hospodar/domain";
 import { courseTask, courseUnits } from "./course.ts";
 import { dialogues } from "./dialogues.ts";
-import { examBlueprints } from "./exam.ts";
+import { examBank, examBlueprints } from "./exam.ts";
 import { CALL_FRAMES, callLine, callNext, callsAll, callSets } from "./phoneCalls.ts";
 import { places } from "./places.ts";
 import { showsDraft } from "./release.ts";
@@ -15,7 +15,7 @@ describe("«Розмова телефоном» in the app (LEARN-10, negotiatio
   it("one proofread set for each life theme; no call is one of the rehearsals or of the written dialogues", () => {
     expect(callSets.length).toBe(callsAll.length);
     expect(callSets.map(s => s.place).sort()).toEqual(places.map(p => p.id).sort());
-    const exam = JSON.stringify(examBlueprints), read = JSON.stringify(dialogues);
+    const exam = JSON.stringify([examBlueprints, examBank]), read = JSON.stringify(dialogues);
     for (const s of callSets) {
       expect(showsDraft(s.id), s.id).toBe(false);
       for (const c of both(s)) for (const t of c.turns.slice(1)) for (const other of [exam, read]) expect(other, t.partner_fi).not.toContain(t.partner_fi);

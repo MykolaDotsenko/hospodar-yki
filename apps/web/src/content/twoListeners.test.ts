@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { advanceListeners, blankState, completeListeners, createListeners, LISTENER_CHOICES, plusLocalDays, saysSina, saysTe, type ListenerEvent, type ListenerMatter, type ListenerSet } from "@hospodar/domain";
 import manifest from "../../../../assets/audio/two-listeners/manifest.json";
-import { examBlueprints } from "./exam.ts";
+import { examBank, examBlueprints } from "./exam.ts";
 import { formChecksDue } from "./formChecks.ts";
 import { places } from "./places.ts";
 import { showsDraft } from "./release.ts";
@@ -54,7 +54,7 @@ describe("«Двом слухачам» in the app (pragmatic-speech-acts, yki-c
   });
 
   it("no matter is met in a rehearsal (EXAM-02)", () => {
-    const exam = JSON.stringify(examBlueprints);
+    const exam = JSON.stringify([examBlueprints, examBank]);
     for (const m of matters) for (const [, fi] of spoken(m)) expect(exam, m.id).not.toContain(fi);
     for (const m of matters) expect(exam, m.id).not.toContain(m.situation_fi);
   });

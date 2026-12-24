@@ -1,4 +1,4 @@
-/** EXAM-only practice bank (practice-forms-v2.json): never in LEARN, every recording real and named synthetic, all 13 families offered. */
+/** EXAM-only banks (practice-forms-v2.json and the ten full sets): never in LEARN, every recording real and named synthetic, all 13 families offered. */
 // @ts-expect-error vitest runs in Node; the browser tsconfig deliberately has no Node types
 import { readdirSync, readFileSync, statSync } from "node:fs";
 // @ts-expect-error vitest runs in Node; the browser tsconfig deliberately has no Node types
@@ -8,9 +8,10 @@ import { audioSecondsFor, audioUrlFor, bankForms, examBank, examBlueprints, exam
 import { coverageOf, coverageOfAllSets, coverageTaxonomy } from "./examCoverage.ts";
 
 const ROOT = new URL("../../../../", import.meta.url);
-const BANK_FILE = "learning/exercises/b1/exam-patterns/practice-forms-v2.json";
+const PATTERNS = "learning/exercises/b1/exam-patterns/";
 const REVIEW_FILE = "learning/exercises/b1/exam-patterns/answer-review-v1.json";                              // the notes shown after a finish
 const LARGE = ["yki-large-all-families", "yki-large-2", "yki-large-3"];
+const FULL = Array.from({ length: 10 }, (_, i) => `yki-full-${String(i + 1).padStart(2, "0")}`);
 const walk = (dir: string, out: string[] = []): string[] => {
   for (const name of readdirSync(new URL(dir, ROOT))) {
     const rel = `${dir}/${name}`;
@@ -29,11 +30,17 @@ const sameTopic = (learn: string, exam: string) => {
   return (shared >= 3 && shared / own.size >= 0.6) || (shared >= 4 && shared / own.size >= 0.5);
 };
 
+/** As scripts/render_exam_audio.py: the words, and which of the two voices says them when there are two. */
+const scriptSha = (segments: readonly string[], speakers?: readonly string[]) =>
+  createHash("sha256").update((speakers ? segments.map((t, i) => `${speakers[i]}: ${t}`) : segments).join("\n")).digest("hex");
+/** The only screens that load the tasks themselves; everything else works from the light list (content/examSets.ts). */
+const EXAM_LOADERS = ["apps/web/src/screens/ExamScreen.tsx", "apps/web/src/screens/ExamTalk.tsx"];
+
 describe("EXAM-only practice bank in apps/web (EXAM items never in LEARN)", () => {
   it("a rehearsal stays new: no speaking or writing task of LEARN asks for the topic of an exam-only task (EXAM-02, holdout-item-bank-and-calibration)", () => {
     const exam = [...examBank.writing.map(u => ({ id: u.id, text: u.prompt_fi })), ...examBank.speaking.flatMap(u =>
       u.kind === "situations" ? u.turns!.map(t => ({ id: t.id, text: t.prompt_fi })) : [{ id: u.id, text: u.prompt_fi }])];
-    expect(exam).toHaveLength(35);
+    expect(exam).toHaveLength(35 + 10 * 11);                                                                  // a full set: 3 texts to write, a story, a conversation, five situations, an opinion
     const learn: { id: string; text: string }[] = [];
     const collect = (node: unknown, id: string): void => {
       if (Array.isArray(node)) { for (const x of node) collect(x, id); return; }
@@ -54,28 +61,35 @@ describe("EXAM-only practice bank in apps/web (EXAM items never in LEARN)", () =
     expect(sameTopic("Työkaverisi jää eläkkeelle, ja tänään on hänen viimeinen työpäivänsä.", exam.find(e => e.id === "ex3-s-apteekki-ja-tyo-t3")!.text)).toBe(true);    // what this rule caught on 23.12.2026
   });
 
-  it("exam-only bank: only content/exam.ts imports practice-forms-v2.json, and no other content file contains one of its ids", () => {
-    const importers = walk("apps/web/src").filter(f => /\.tsx?$/.test(f) && !/\.test\.tsx?$/.test(f))
-      .filter(f => /import[^;]*practice-forms-v2\.json/.test(readFileSync(new URL(f, ROOT), "utf8")));
-    expect(importers).toEqual(["apps/web/src/content/exam.ts"]);
+  it("exam-only bank: only content/exam.ts loads practice-forms-v2.json and the full sets, only the list of sets is loaded early, and no other content file contains one of its ids", () => {
+    const loading = (what: RegExp) => walk("apps/web/src").filter(f => /\.tsx?$/.test(f) && !/\.test\.tsx?$/.test(f)).filter(f => what.test(readFileSync(new URL(f, ROOT), "utf8")));
+    expect(loading(/(?:import|glob)[^;]*practice-forms-v2\.json/)).toEqual(["apps/web/src/content/exam.ts"]);
+    expect(loading(/(?:import|glob)[^;]*exam-patterns\/full-sets/)).toEqual(["apps/web/src/content/exam.ts"]);
+    expect(loading(/import[^;]*exam-sets-v1\.json/)).toEqual(["apps/web/src/content/examSets.ts"]);
+    // The list names the sets and their units only: no text, question or script reaches the first screen with it.
+    expect(readFileSync(new URL(`${PATTERNS}exam-sets-v1.json`, ROOT), "utf8")).not.toMatch(/_fi"/);
+    expect(loading(/from "\.\.?\/(?:content\/)?exam\.ts"/).filter(f => f.includes("/screens/") || f.endsWith("App.tsx")).sort()).toEqual(EXAM_LOADERS);
     const reviewers = walk("apps/web/src").filter(f => /\.tsx?$/.test(f) && !/\.test\.tsx?$/.test(f))
       .filter(f => /answer-review-v1\.json"|content\/examReview\.ts"/.test(readFileSync(new URL(f, ROOT), "utf8")) && !f.endsWith("content/reviewBanks.ts"));
     expect(reviewers).toEqual(["apps/web/src/content/examReview.ts", "apps/web/src/screens/ExamScreen.tsx"]);     // only the rehearsal's own results
     const bankIds = (["reading", "listening", "writing", "speaking"] as const).flatMap(k => (examBank[k] as readonly { id: string }[]).map(u => u.id));
-    expect(bankIds).toHaveLength(51);
-    expect(bankIds.every(id => /^ex\d-/.test(id))).toBe(true);
-    const elsewhere = [...walk("learning"), ...walk("knowledge"), ...walk("sources")].filter(f => f.endsWith(".json") && f !== BANK_FILE && f !== REVIEW_FILE && f !== "learning/editor-checks.json")
-      .filter(f => /"ex\d-[rlws]-/.test(readFileSync(new URL(f, ROOT), "utf8")));
+    expect(bankIds).toHaveLength(51 + 10 * 18);                                                               // a full set: 5 texts, 6 recordings, 3 + 4 tasks
+    expect(bankIds.every(id => /^(ex\d|full\d\d)-/.test(id))).toBe(true);
+    const elsewhere = [...walk("learning"), ...walk("knowledge"), ...walk("sources")].filter(f => f.endsWith(".json") && !f.startsWith(PATTERNS) && f !== "learning/editor-checks.json")
+      .filter(f => /"(ex\d|full\d\d)-[rlws]-/.test(readFileSync(new URL(f, ROOT), "utf8")));
     expect(elsewhere).toEqual([]);
   });
 
-  it("exam sets offered: five mini sets and three large ones, no two large sets share a task; every form builds, and a bank form is never empty for a single skill", () => {
-    expect(examBlueprints.map(b => b.id)).toEqual(["yki-mini-a-housing", "yki-mini-b-work", "yki-mini-c-health-environment", "yki-mini-d-travel-culture", "yki-mini-e-society-services", "yki-large-all-families", "yki-large-2", "yki-large-3"]);
+  it("exam sets offered: five short sets, three middle ones and ten full ones, no two of the larger sets share a task; every form builds, and a bank form is never empty for a single skill", () => {
+    expect(examBlueprints.map(b => b.id)).toEqual(["yki-mini-a-housing", "yki-mini-b-work", "yki-mini-c-health-environment", "yki-mini-d-travel-culture", "yki-mini-e-society-services", ...LARGE, ...FULL]);
     const large = examBlueprints.map(b => b.id).filter(id => setSizeOf(id) === "large");
     expect(large).toEqual(LARGE);
-    const tasks = large.flatMap(id => itemsFor(id).map(i => i.id));
+    expect(examBlueprints.map(b => b.id).filter(id => setSizeOf(id) === "full")).toEqual(FULL);
+    const tasks = [...large, ...FULL].flatMap(id => itemsFor(id).map(i => i.id));
     expect(new Set(tasks).size).toBe(tasks.length);
     for (const id of large) expect(Math.abs(itemsFor(id).length - 37), id).toBeLessThanOrEqual(1);            // the same amount of work, not a claim of equal difficulty
+    for (const id of FULL) for (const [skill, n] of [["reading", 28], ["listening", 28], ["writing", 3], ["speaking", 12]] as const)
+      expect(itemsFor(id, [skill]).length, `${id} ${skill}`).toBe(n);                                          // 56 questions on texts and recordings
     for (const f of bankForms) for (const skill of ["reading", "listening", "writing", "speaking"] as const)
       expect(itemsFor(f.id, [skill]).length, `${f.id} ${skill}`).toBeGreaterThan(0);
     expect(itemsFor("yki-large-all-families")).toHaveLength(37);
@@ -83,10 +97,10 @@ describe("EXAM-only practice bank in apps/web (EXAM items never in LEARN)", () =
   });
 
   it("exam recordings: every listening unit of the bank has its OGG in the build with the stored bytes, hash and length, made from the stored script; the voice is named synthetic", () => {
-    expect(examBank.listening).toHaveLength(12);
+    expect(examBank.listening).toHaveLength(12 + 10 * 6);
     for (const l of examBank.listening as (typeof examBank.listening[number] & { bytes: number; sha256: string; script_sha256: string })[]) {
-      // the recording was made from exactly this script: an edited script needs a new recording (scripts/render_exam_audio.py)
-      expect(createHash("sha256").update(l.segments_fi.join("\n")).digest("hex"), `${l.id}: script changed after recording`).toBe(l.script_sha256);
+      // the recording was made from exactly this script and these voices: an edited script needs a new recording (scripts/render_exam_audio.py)
+      expect(scriptSha(l.segments_fi, l.speakers), `${l.id}: script changed after recording`).toBe(l.script_sha256);
       const bytes = readFileSync(new URL(l.path, ROOT));
       expect(bytes.subarray(0, 4).toString("latin1"), l.id).toBe("OggS");
       expect(bytes.length, l.id).toBe(l.bytes);
@@ -95,14 +109,32 @@ describe("EXAM-only practice bank in apps/web (EXAM items never in LEARN)", () =
       expect(audioSecondsFor(l.id), l.id).toBeGreaterThan(45);
       expect(l.synthetic_audio).toBe(true);
     }
-    for (const i of LARGE.flatMap(id => itemsFor(id)).filter(x => x.skill === "listening")) expect(i.audioOrigin).toBe("synthetic");
+    for (const i of [...LARGE, ...FULL].flatMap(id => itemsFor(id)).filter(x => x.skill === "listening")) expect(i.audioOrigin).toBe("synthetic");
+  });
+
+  it("the partner's lines: every conversation of a full set is heard, each line from exactly the stored words, short enough to be remembered, and its task is one the learner can start speaking on at once", () => {
+    const talks = FULL.map(id => itemsFor(id, ["speaking"]).filter(i => i.line));
+    expect(talks.map(t => t.length)).toEqual(FULL.map(() => 5));
+    type Turn = { id: string; line_fi: string; path: string; bytes: number; sha256: string; script_sha256: string; duration_seconds: number };
+    const turns = (examBank.speaking as unknown as { partner_voice?: string; turns?: Turn[] }[]).flatMap(u => u.partner_voice ? u.turns!.map(t => ({ ...t, voice: u.partner_voice! })) : []);
+    expect(turns).toHaveLength(50);
+    for (const t of turns) {
+      expect(scriptSha([t.line_fi], [t.voice]), `${t.id}: line changed after recording`).toBe(t.script_sha256);
+      const bytes = readFileSync(new URL(t.path, ROOT));
+      expect(bytes.subarray(0, 4).toString("latin1"), t.id).toBe("OggS");
+      expect([bytes.length, createHash("sha256").update(bytes).digest("hex")], t.id).toEqual([t.bytes, t.sha256]);
+      expect(t.duration_seconds, t.id).toBeGreaterThan(1.5);
+      expect(t.duration_seconds, t.id).toBeLessThan(20);
+      expect(audioUrlFor(t.path), t.id).toBeTruthy();
+    }
   });
 
   it("exam coverage offered to the learner: all sets together reach 13 of 13 task families and 9 of 9 topics; only the large sets are complete; an example answer exists for open questions only", () => {
     const all = coverageOfAllSets();
     expect(all.families).toHaveLength(coverageTaxonomy.families.length);
     expect(all.topics).toHaveLength(coverageTaxonomy.topics.length);
-    expect(examBlueprints.filter(b => coverageOf(b.id)!.complete).map(b => b.id)).toEqual(LARGE);
+    expect(examBlueprints.filter(b => coverageOf(b.id)!.complete).map(b => b.id).filter(id => LARGE.includes(id))).toEqual(LARGE);
+    for (const id of FULL) expect(coverageOf(id)!.families.present.length, id).toBeGreaterThanOrEqual(11);
     expect(coverageOf("yki-mini-a-housing")!.families.present).toHaveLength(6);                              // the old sets are unchanged
     const items = itemsFor("yki-mini-c-health-environment");
     const open = items.filter(i => i.kind === "text" && (i.skill === "reading" || i.skill === "listening"));

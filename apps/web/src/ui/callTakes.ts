@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { dropSound, soundUrl } from "./OwnTake.tsx";
 
 /**
  * The learner's own turns of a phone call (LEARN-10, R04-L2): one microphone for the whole call, one take for each turn, so
@@ -31,7 +32,7 @@ export function useCallTakes(maxMs: number) {
       window.clearTimeout(timer.current);
       if (recorder.current?.state === "recording") recorder.current.stop();
       stream.current?.getTracks().forEach(t => t.stop());
-      for (const t of Object.values(kept.current)) URL.revokeObjectURL(t.url);
+      for (const t of Object.values(kept.current)) dropSound(t.url);
       kept.current = {};
     };
   }, []);
@@ -54,8 +55,8 @@ export function useCallTakes(maxMs: number) {
       r.onstop = () => {
         if (!alive.current || chunks.length === 0) return;
         const sound = new Blob(chunks, { type: r.mimeType || "audio/webm" }), old = kept.current[turn];
-        if (old) URL.revokeObjectURL(old.url);
-        kept.current = { ...kept.current, [turn]: { url: URL.createObjectURL(sound), sound } };
+        if (old) dropSound(old.url);
+        kept.current = { ...kept.current, [turn]: { url: soundUrl(sound), sound } };
         setTakes(kept.current);
       };
       r.start(); recorder.current = r; setRecording(true);

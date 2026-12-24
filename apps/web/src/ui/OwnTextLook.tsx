@@ -1,45 +1,25 @@
-import { useLayoutEffect, useMemo, useRef, useState } from "react";
-import { cueStillThere, OWN_TEXT_WRITTEN_ONLY } from "@hospodar/domain";
-import { cueContext, cuesFor } from "../content/ownText.ts";
-import { FinnishLetters } from "./FinnishLetters.tsx";
-import { CueText } from "./OwnTextCues.tsx";
+import { useMemo } from "react";
+import { OWN_TEXT_WRITTEN_ONLY } from "@hospodar/domain";
+import { cuesFor, WORD_FORMS_SOURCE_UK } from "../content/ownText.ts";
+import { ExtraCues, notNamed } from "./OwnTextCues.tsx";
+import { TextCheck, useTextChecks } from "./TextCheck.tsx";
 
-/** Short task texts are neither letters nor opinions, so only the rules about form and spelling apply. */
-const CONTEXT = cueContext(null);
+const words = (s: string) => s.split(/\s+/).filter(w => /\p{L}/u.test(w)).length;
 
 /**
- * After any own text has been saved (prompted-self-repair, feedback-uptake-not-rewriting; LEARN-11, LE-06): ONE place in it
- * with a question, so a short task does not turn into a list of mistakes. The learner may repair it in a field beside the
- * cue; the saved text stays the unaided one and the repair is not stored. The next place is offered once this one has
- * changed. Nothing noticed = nothing shown, because silence must not read as «correct».
+ * After any own text of a LEARN task has been saved (LEARN-11, LE-06; prompted-self-repair, feedback-uptake-not-rewriting):
+ * «Розбір твого тексту» at once — the newest text first, an earlier one of the same task only when nothing was found in it.
+ * A reply written down as speech (`spoken`) is not told about relaxed forms and commas.
  */
 export function OwnTextLook({ id, texts, spoken = false }: { id: string; texts: readonly string[]; spoken?: boolean }) {
-  const [now, setNow] = useState<string | null>(null);
-  const [step, setStep] = useState(0);
-  const heading = useRef<HTMLHeadingElement>(null);
-  const field = useRef<HTMLTextAreaElement>(null);
-  const open = now !== null;
-  useLayoutEffect(() => { if (open) field.current?.focus(); }, [open]);
-  // the newest text first; an earlier one of the same task only when nothing was noticed in it
-  const { text, cues } = useMemo(() => texts.map(t => ({ text: t, cues: cuesFor(t, null, true).shown.filter(c => !(spoken && OWN_TEXT_WRITTEN_ONLY.includes(c.rule))) }))
-    .find(x => x.cues.length > 0) ?? { text: "", cues: [] }, [spoken, ...texts]);
-  const cue = cues[step];
-  if (!cue) return null;
-  const changed = now !== null && !cueStillThere(cue, now, CONTEXT);
-  const next = cues.findIndex((c, i) => i > step && (now === null || cueStillThere(c, now, CONTEXT)));
-  return (
-    <section className="own-text" aria-labelledby={`${id}-title`} data-testid="own-text-look">
-      <h2 id={`${id}-title`} ref={heading} tabIndex={-1}>Придивись до свого тексту</h2>
-      <div className="cue-one" data-rule={cue.rule} data-changed={changed ? "yes" : "no"}><CueText cue={cue} /></div>
-      {now === null
-        ? <div className="actions"><button type="button" className="btn secondary" onClick={() => setNow(text)}>Виправити тут (за бажанням)</button></div>
-        : <>
-          <label className="field" htmlFor={`${id}-repair`}>Виправ своє речення. Поле лише для тебе: збережений текст не зміниться, виправлений не зберігається.</label>
-          <textarea ref={field} id={`${id}-repair`} className="answer" lang="fi" rows={4} value={now} onChange={e => setNow(e.target.value)} />
-          <FinnishLetters target={`${id}-repair`} />
-          <p className="cue-state" role="status">{changed ? "Змінено. Програма не каже, чи правильно: звір із прикладом." : "Ще не змінено"}</p>
-        </>}
-      {changed && next > 0 && <div className="actions"><button type="button" className="btn secondary" onClick={() => { setStep(next); heading.current?.focus(); }}>Ще одне місце</button></div>}
-    </section>
-  );
+  const own = useMemo(() => [...new Set(texts.map(t => t.trim()).filter(Boolean))], [texts.join("\u0000")]);
+  const found = useTextChecks(own, spoken);
+  const cues = useMemo(() => own.map(t => cuesFor(t, null, true).shown.filter(c => !(spoken && OWN_TEXT_WRITTEN_ONLY.includes(c.rule)))), [own, spoken]);
+  if (own.length === 0 || found === null) return null;
+  const says = (i: number) => cues[i]!.length > 0 || Array.isArray(found) && found[i]!.length > 0;
+  const at = Math.max(0, own.findIndex((_, i) => says(i)));
+  // one word or two with nothing to say about them: no box
+  if (!says(at) && (found === "failed" || words(own[at]!) < 4)) return null;
+  return <TextCheck key={own[at]} id={id} testId="own-text-look" sources={WORD_FORMS_SOURCE_UK} text={own[at]!} spoken={spoken}
+    extra={taken => { const left = notNamed(cues[at]!, taken); return left.length > 0 && <ExtraCues cues={left} />; }} />;
 }

@@ -86,10 +86,11 @@ test("own marks: one per point of the task, damaged stored marks are dropped, a 
 });
 
 test("the ready formats: times follow the size of the part and are ones the simulator offers; each recording twice, parts close, no way back in speaking", () => {
-  assert.deepEqual([simulationMinutes("reading", { tasks: 12, words: 444, audioSeconds: 0 }), simulationMinutes("listening", { tasks: 13, words: 0, audioSeconds: 267 }),
-    simulationMinutes("writing", { tasks: 3, words: 0, audioSeconds: 0 }), simulationMinutes("speaking", { tasks: 9, words: 0, audioSeconds: 0 })], [30, 20, 45, 20]);
-  assert.deepEqual(partVolume(ITEMS, "reading", () => null), { tasks: 5, words: 3, audioSeconds: 0 });            // one text, counted once
-  assert.deepEqual(partVolume(ITEMS, "listening", () => 80), { tasks: 1, words: 0, audioSeconds: 80 });
+  assert.deepEqual([simulationMinutes("reading", { tasks: 12, words: 444, audioSeconds: 0, speakSeconds: 0 }), simulationMinutes("listening", { tasks: 13, words: 0, audioSeconds: 267, speakSeconds: 0 }),
+    simulationMinutes("writing", { tasks: 3, words: 0, audioSeconds: 0, speakSeconds: 0 }), simulationMinutes("speaking", { tasks: 12, words: 0, audioSeconds: 0, speakSeconds: 690 })], [30, 20, 45, 20]);
+  assert.equal(simulationMinutes("reading", { tasks: 28, words: 1250, audioSeconds: 0, speakSeconds: 0 }), 60);                // never more than an hour for a part
+  assert.deepEqual(partVolume(ITEMS, "reading", () => null), { tasks: 5, words: 3, audioSeconds: 0, speakSeconds: 0 });            // one text, counted once
+  assert.deepEqual(partVolume(ITEMS, "listening", () => 80), { tasks: 1, words: 0, audioSeconds: 80, speakSeconds: 0 });
   const c = simulationChoices({ reading: 30 }), rules = resolveExamRules(null, c);
   assert.ok(validPracticeChoices(c) && validPracticeChoices(simulationChoices(null)));
   assert.ok(!validPracticeChoices({ ...c, speakingForward: "yes" }));

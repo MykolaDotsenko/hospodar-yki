@@ -73,7 +73,7 @@ import { clinicItems } from "./content/writingClinic.ts";
 import { listeningLessons } from "./content/listening.ts";
 import { pictureMissions } from "./content/pictureMissions.ts";
 import { diagnosticAvailable } from "./content/diagnostic.ts";
-import { examBlueprints } from "./content/exam.ts";
+import { examBlueprints } from "./content/examSets.ts";
 import { WorkshopScreen } from "./screens/WorkshopScreen.tsx";
 import { PLACE_IDS, type PlaceId } from "@hospodar/domain";
 import type { StudyArea } from "@hospodar/domain";

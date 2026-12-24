@@ -1,0 +1,1310 @@
+{
+  "schema_version": "hospodar-exam-sets-v1",
+  "created_at": "2026-12-24",
+  "purpose_uk": "Склад наборів симуляції: які завдання входять у кожен набір. Самих текстів і запитань тут немає, тому список можна показати на Головній, не завантажуючи завдання.",
+  "not_official_yki": true,
+  "note": "Forms of the EXAM-only banks practice-forms-v2.json (short sets C–E, middle sets) and full-sets/ (full sets). An item belongs to one form. The two older short sets stay in mini-rehearsals-v1.json, which the legacy app reads too.",
+  "blueprints": [
+    {
+      "id": "yki-mini-c-health-environment",
+      "title_uk": "Короткий набір C: здоров'я й довкілля",
+      "audience": "A2.2-B1 developing",
+      "topic_ids": [
+        "T02",
+        "T06",
+        "T08"
+      ],
+      "function_ids": [
+        "F01",
+        "F03",
+        "F04",
+        "F05"
+      ],
+      "skill_blocks": [
+        {
+          "skill": "reading",
+          "item_id": "ex2-r-terveysasema"
+        },
+        {
+          "skill": "listening",
+          "item_id": "ex2-l-lajittelu"
+        },
+        {
+          "skill": "writing",
+          "item_id": "ex2-w-sairas-ystava"
+        },
+        {
+          "skill": "speaking",
+          "item_id": "ex2-s-paiva-luonnossa"
+        }
+      ]
+    },
+    {
+      "id": "yki-mini-d-travel-culture",
+      "title_uk": "Короткий набір D: подорожі й культура",
+      "audience": "A2.2-B1 developing",
+      "topic_ids": [
+        "T04",
+        "T05"
+      ],
+      "function_ids": [
+        "F01",
+        "F04",
+        "F05"
+      ],
+      "skill_blocks": [
+        {
+          "skill": "reading",
+          "item_id": "ex2-r-museoiden-yo"
+        },
+        {
+          "skill": "listening",
+          "item_id": "ex2-l-juna-myohassa"
+        },
+        {
+          "skill": "writing",
+          "item_id": "ex2-w-matkalaukku"
+        },
+        {
+          "skill": "speaking",
+          "item_id": "ex2-s-lippukassalla"
+        }
+      ]
+    },
+    {
+      "id": "yki-mini-e-society-services",
+      "title_uk": "Короткий набір E: місто й послуги",
+      "audience": "A2.2-B1 developing",
+      "topic_ids": [
+        "T01",
+        "T03",
+        "T07",
+        "T09"
+      ],
+      "function_ids": [
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F05",
+        "F06"
+      ],
+      "skill_blocks": [
+        {
+          "skill": "reading",
+          "item_id": "ex2-r-asukasilta"
+        },
+        {
+          "skill": "listening",
+          "item_id": "ex2-l-pyorakorjaamo"
+        },
+        {
+          "skill": "writing",
+          "item_id": "ex2-w-nelipaivainen-tyoviikko"
+        },
+        {
+          "skill": "speaking",
+          "item_id": "ex2-s-kolme-tilannetta"
+        }
+      ]
+    },
+    {
+      "id": "yki-large-all-families",
+      "title_uk": "Середній набір 1",
+      "audience": "B1",
+      "topic_ids": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09"
+      ],
+      "function_ids": [
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F05",
+        "F06"
+      ],
+      "skill_blocks": [
+        {
+          "skill": "reading",
+          "item_id": "ex2-r-keittioapulainen"
+        },
+        {
+          "skill": "reading",
+          "item_id": "ex2-r-parvekeremontti"
+        },
+        {
+          "skill": "reading",
+          "item_id": "ex2-r-puhelimet-koulussa"
+        },
+        {
+          "skill": "listening",
+          "item_id": "ex2-l-tyoterveys"
+        },
+        {
+          "skill": "listening",
+          "item_id": "ex2-l-opas-savonlinna"
+        },
+        {
+          "skill": "listening",
+          "item_id": "ex2-l-menovinkit"
+        },
+        {
+          "skill": "writing",
+          "item_id": "ex2-w-naapuri-ja-kukat"
+        },
+        {
+          "skill": "writing",
+          "item_id": "ex2-w-paivakotipaikka"
+        },
+        {
+          "skill": "writing",
+          "item_id": "ex2-w-muovikassit"
+        },
+        {
+          "skill": "speaking",
+          "item_id": "ex2-s-ensimmainen-vuosi"
+        },
+        {
+          "skill": "speaking",
+          "item_id": "ex2-s-poytavaraus"
+        },
+        {
+          "skill": "speaking",
+          "item_id": "ex2-s-kolme-kohtaamista"
+        },
+        {
+          "skill": "speaking",
+          "item_id": "ex2-s-some"
+        }
+      ]
+    },
+    {
+      "id": "yki-large-2",
+      "title_uk": "Середній набір 2",
+      "audience": "B1",
+      "topic_ids": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09"
+      ],
+      "function_ids": [
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F05",
+        "F06"
+      ],
+      "skill_blocks": [
+        {
+          "skill": "reading",
+          "item_id": "ex3-r-kaupunkipyorat"
+        },
+        {
+          "skill": "reading",
+          "item_id": "ex3-r-toimisto-muuttaa"
+        },
+        {
+          "skill": "reading",
+          "item_id": "ex3-r-harrastusmaksut"
+        },
+        {
+          "skill": "listening",
+          "item_id": "ex3-l-nayttoaika"
+        },
+        {
+          "skill": "listening",
+          "item_id": "ex3-l-teatterikierros"
+        },
+        {
+          "skill": "listening",
+          "item_id": "ex3-l-kansallispuisto"
+        },
+        {
+          "skill": "writing",
+          "item_id": "ex3-w-lainattu-kamera"
+        },
+        {
+          "skill": "writing",
+          "item_id": "ex3-w-hotellin-aamiainen"
+        },
+        {
+          "skill": "writing",
+          "item_id": "ex3-w-kaupat-yolla"
+        },
+        {
+          "skill": "speaking",
+          "item_id": "ex3-s-auttaja"
+        },
+        {
+          "skill": "speaking",
+          "item_id": "ex3-s-pesukone"
+        },
+        {
+          "skill": "speaking",
+          "item_id": "ex3-s-apteekki-ja-tyo"
+        },
+        {
+          "skill": "speaking",
+          "item_id": "ex3-s-kesatyo"
+        }
+      ]
+    },
+    {
+      "id": "yki-large-3",
+      "title_uk": "Середній набір 3",
+      "audience": "B1",
+      "topic_ids": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09"
+      ],
+      "function_ids": [
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F05",
+        "F06"
+      ],
+      "skill_blocks": [
+        {
+          "skill": "reading",
+          "item_id": "ex4-r-ensiapukurssi"
+        },
+        {
+          "skill": "reading",
+          "item_id": "ex4-r-leipomo"
+        },
+        {
+          "skill": "reading",
+          "item_id": "ex4-r-katupuut"
+        },
+        {
+          "skill": "listening",
+          "item_id": "ex4-l-muuttofirma"
+        },
+        {
+          "skill": "listening",
+          "item_id": "ex4-l-liikuntaneuvoja"
+        },
+        {
+          "skill": "listening",
+          "item_id": "ex4-l-paikallisuutiset"
+        },
+        {
+          "skill": "writing",
+          "item_id": "ex4-w-loytynyt-kissa"
+        },
+        {
+          "skill": "writing",
+          "item_id": "ex4-w-bussipysakki"
+        },
+        {
+          "skill": "writing",
+          "item_id": "ex4-w-kahvitauon-kieli"
+        },
+        {
+          "skill": "speaking",
+          "item_id": "ex4-s-yllatysmatka"
+        },
+        {
+          "skill": "speaking",
+          "item_id": "ex4-s-avain-unohtui"
+        },
+        {
+          "skill": "speaking",
+          "item_id": "ex4-s-elokuva-laakari-hissi"
+        },
+        {
+          "skill": "speaking",
+          "item_id": "ex4-s-aanikirja"
+        }
+      ]
+    },
+    {
+      "id": "yki-full-01",
+      "title_uk": "Повний набір 1",
+      "audience": "B1",
+      "topic_ids": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09"
+      ],
+      "function_ids": [
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F05",
+        "F06"
+      ],
+      "skill_blocks": [
+        {
+          "skill": "reading",
+          "item_id": "full01-r-leirintaalue-taulu"
+        },
+        {
+          "skill": "reading",
+          "item_id": "full01-r-jarvijuoksu-kirje"
+        },
+        {
+          "skill": "reading",
+          "item_id": "full01-r-euron-tontti"
+        },
+        {
+          "skill": "reading",
+          "item_id": "full01-r-hiljaisuus-kolumni"
+        },
+        {
+          "skill": "reading",
+          "item_id": "full01-r-kelloseppa"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full01-l-kolme-viestia"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full01-l-mokki-vuokralle"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full01-l-illan-uutiset"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full01-l-mehilaishoitaja"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full01-l-lasitehdas"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full01-l-isovanhempien-lahelle"
+        },
+        {
+          "skill": "writing",
+          "item_id": "full01-w-mokkiviikonlopun-peruminen"
+        },
+        {
+          "skill": "writing",
+          "item_id": "full01-w-kuntosalin-lasku"
+        },
+        {
+          "skill": "writing",
+          "item_id": "full01-w-ilotulitus"
+        },
+        {
+          "skill": "speaking",
+          "item_id": "full01-s-loma-tai-ostos"
+        },
+        {
+          "skill": "speaking",
+          "item_id": "full01-s-soitto-leirintaalueelle"
+        },
+        {
+          "skill": "speaking",
+          "item_id": "full01-s-viisi-tilannetta-a"
+        },
+        {
+          "skill": "speaking",
+          "item_id": "full01-s-uimataito-koulussa"
+        }
+      ]
+    },
+    {
+      "id": "yki-full-02",
+      "title_uk": "Повний набір 2",
+      "audience": "B1",
+      "topic_ids": [
+        "T01",
+        "T02",
+        "T03",
+        "T05",
+        "T06",
+        "T07"
+      ],
+      "function_ids": [
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F05"
+      ],
+      "skill_blocks": [
+        {
+          "skill": "reading",
+          "item_id": "full02-r-matkakeskus-tiedotteet"
+        },
+        {
+          "skill": "reading",
+          "item_id": "full02-r-verstaan-ohje"
+        },
+        {
+          "skill": "reading",
+          "item_id": "full02-r-aikuisten-uimakoulu"
+        },
+        {
+          "skill": "reading",
+          "item_id": "full02-r-rauha-ostoksille"
+        },
+        {
+          "skill": "reading",
+          "item_id": "full02-r-majakkasaari"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full02-l-klinikka-kukat-lukko"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full02-l-sahkosopimus"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full02-l-mainokset-ja-vinkki"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full02-l-sairaalan-kokki"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full02-l-uni-ja-vuorotyo"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full02-l-isan-juhlat"
+        },
+        {
+          "skill": "writing",
+          "item_id": "full02-w-lapsenvahti-illaksi"
+        },
+        {
+          "skill": "writing",
+          "item_id": "full02-w-koira-puoleksi-vuodeksi"
+        },
+        {
+          "skill": "writing",
+          "item_id": "full02-w-viikkoraha-kotitoista"
+        },
+        {
+          "skill": "speaking",
+          "item_id": "full02-s-tapaaminen-tai-huono-paiva"
+        },
+        {
+          "skill": "speaking",
+          "item_id": "full02-s-soitto-elainlaakariin"
+        },
+        {
+          "skill": "speaking",
+          "item_id": "full02-s-viisi-tilannetta-b"
+        },
+        {
+          "skill": "speaking",
+          "item_id": "full02-s-oma-vai-vuokra"
+        }
+      ]
+    },
+    {
+      "id": "yki-full-03",
+      "title_uk": "Повний набір 3",
+      "audience": "B1",
+      "topic_ids": [
+        "T01",
+        "T02",
+        "T03",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09"
+      ],
+      "function_ids": [
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F05"
+      ],
+      "skill_blocks": [
+        {
+          "skill": "reading",
+          "item_id": "full03-r-jaahalli-ilmoitukset"
+        },
+        {
+          "skill": "reading",
+          "item_id": "full03-r-rontgenkutsu"
+        },
+        {
+          "skill": "reading",
+          "item_id": "full03-r-vanha-koulu"
+        },
+        {
+          "skill": "reading",
+          "item_id": "full03-r-kutsu-naapuri"
+        },
+        {
+          "skill": "reading",
+          "item_id": "full03-r-marjatilan-tyonjohtaja"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full03-l-kolme-viestia-hotelli"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full03-l-laivamatkan-siirto"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full03-l-liikenne-ja-saa"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full03-l-opettajasta-kuljettajaksi"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full03-l-sieniretken-ohjeet"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full03-l-kaupunki-vai-vaellus"
+        },
+        {
+          "skill": "writing",
+          "item_id": "full03-w-viesti-uusi-vauva"
+        },
+        {
+          "skill": "writing",
+          "item_id": "full03-w-leikkipuiston-kunto"
+        },
+        {
+          "skill": "writing",
+          "item_id": "full03-w-palkka-ilmoitukseen"
+        },
+        {
+          "skill": "speaking",
+          "item_id": "full03-s-ihailtu-ihminen-tai-paikka"
+        },
+        {
+          "skill": "speaking",
+          "item_id": "full03-s-soitto-autokouluun"
+        },
+        {
+          "skill": "speaking",
+          "item_id": "full03-s-viisi-tilannetta-kampaajalta-portaisiin"
+        },
+        {
+          "skill": "speaking",
+          "item_id": "full03-s-valmismatka-vai-omatoimimatka"
+        }
+      ]
+    },
+    {
+      "id": "yki-full-04",
+      "title_uk": "Повний набір 4",
+      "audience": "B1",
+      "topic_ids": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T07",
+        "T08",
+        "T09"
+      ],
+      "function_ids": [
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F05",
+        "F06"
+      ],
+      "skill_blocks": [
+        {
+          "skill": "reading",
+          "item_id": "full04-r-syysmarkkinat"
+        },
+        {
+          "skill": "reading",
+          "item_id": "full04-r-uudet-kulkukortit"
+        },
+        {
+          "skill": "reading",
+          "item_id": "full04-r-kauriit-pihoilla"
+        },
+        {
+          "skill": "reading",
+          "item_id": "full04-r-puhelin-sukkalaatikossa"
+        },
+        {
+          "skill": "reading",
+          "item_id": "full04-r-pyoraileva-aiti"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full04-l-kolme-viestia-pankki"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full04-l-sohvan-toimitus"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full04-l-kulttuuriuutiset"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full04-l-tulkin-tyo"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full04-l-planetaarion-esittely"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full04-l-ammatinvaihto-45"
+        },
+        {
+          "skill": "writing",
+          "item_id": "full04-w-kiitos-naapurille-remontti"
+        },
+        {
+          "skill": "writing",
+          "item_id": "full04-w-palaute-esiintymiskurssista"
+        },
+        {
+          "skill": "writing",
+          "item_id": "full04-w-lemmikki-toimistolla"
+        },
+        {
+          "skill": "speaking",
+          "item_id": "full04-s-harrastus-tai-juhla"
+        },
+        {
+          "skill": "speaking",
+          "item_id": "full04-s-juhlatilan-vuokraus"
+        },
+        {
+          "skill": "speaking",
+          "item_id": "full04-s-viisi-tilannetta-hississa-ja-asemalla"
+        },
+        {
+          "skill": "speaking",
+          "item_id": "full04-s-koulu-alkaa-yhdeksalta"
+        }
+      ]
+    },
+    {
+      "id": "yki-full-05",
+      "title_uk": "Повний набір 5",
+      "audience": "B1",
+      "topic_ids": [
+        "T01",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T09"
+      ],
+      "function_ids": [
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F05",
+        "F06"
+      ],
+      "skill_blocks": [
+        {
+          "skill": "reading",
+          "item_id": "full05-r-lentoaseman-tiedotteet"
+        },
+        {
+          "skill": "reading",
+          "item_id": "full05-r-reseptin-uusiminen"
+        },
+        {
+          "skill": "reading",
+          "item_id": "full05-r-yhteispoyta"
+        },
+        {
+          "skill": "reading",
+          "item_id": "full05-r-tylsyyden-puolesta"
+        },
+        {
+          "skill": "reading",
+          "item_id": "full05-r-postikorttien-keraaja"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full05-l-sahkoasentaja-ja-muut"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full05-l-matkavakuutuksen-kesto"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full05-l-kuluttajauutiset"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full05-l-ensihoitaja-kertoo"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full05-l-kavely-satamassa"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full05-l-joulu-aidin-luona"
+        },
+        {
+          "skill": "writing",
+          "item_id": "full05-w-esitys-tyokaverille"
+        },
+        {
+          "skill": "writing",
+          "item_id": "full05-w-avoin-hakemus-elaintarhaan"
+        },
+        {
+          "skill": "writing",
+          "item_id": "full05-w-onko-talkoot-pakko"
+        },
+        {
+          "skill": "speaking",
+          "item_id": "full05-s-tyo-kurssi-tai-taito"
+        },
+        {
+          "skill": "speaking",
+          "item_id": "full05-s-opastus-museossa"
+        },
+        {
+          "skill": "speaking",
+          "item_id": "full05-s-arjen-tilanteita-viisi"
+        },
+        {
+          "skill": "speaking",
+          "item_id": "full05-s-verkosta-vai-kaupasta"
+        }
+      ]
+    },
+    {
+      "id": "yki-full-06",
+      "title_uk": "Повний набір 6",
+      "audience": "B1",
+      "topic_ids": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09"
+      ],
+      "function_ids": [
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F05"
+      ],
+      "skill_blocks": [
+        {
+          "skill": "reading",
+          "item_id": "full06-r-kevaan-kurssit"
+        },
+        {
+          "skill": "reading",
+          "item_id": "full06-r-perakarryn-vuokraus"
+        },
+        {
+          "skill": "reading",
+          "item_id": "full06-r-saaren-koulu"
+        },
+        {
+          "skill": "reading",
+          "item_id": "full06-r-soita-kelloa"
+        },
+        {
+          "skill": "reading",
+          "item_id": "full06-r-pianonvirittaja"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full06-l-konevuokraamo-ja-muut"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full06-l-konserttimatkan-tiedustelu"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full06-l-saa-ja-metsapalot"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full06-l-huutokaupan-pitaja"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full06-l-tyopisteen-saadot"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full06-l-yhteinen-auto"
+        },
+        {
+          "skill": "writing",
+          "item_id": "full06-w-uusi-kamppakaveri"
+        },
+        {
+          "skill": "writing",
+          "item_id": "full06-w-valitus-saariretkesta"
+        },
+        {
+          "skill": "writing",
+          "item_id": "full06-w-puutalot-vai-kerrostalot"
+        },
+        {
+          "skill": "speaking",
+          "item_id": "full06-s-saa-tai-naapuri"
+        },
+        {
+          "skill": "speaking",
+          "item_id": "full06-s-auto-viikonlopuksi"
+        },
+        {
+          "skill": "speaking",
+          "item_id": "full06-s-viisi-arjen-hetkea"
+        },
+        {
+          "skill": "speaking",
+          "item_id": "full06-s-yhteinen-vai-oma-sauna"
+        }
+      ]
+    },
+    {
+      "id": "yki-full-07",
+      "title_uk": "Повний набір 7",
+      "audience": "B1",
+      "topic_ids": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T07",
+        "T08",
+        "T09"
+      ],
+      "function_ids": [
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F05",
+        "F06"
+      ],
+      "skill_blocks": [
+        {
+          "skill": "reading",
+          "item_id": "full07-r-elainpuiston-ilmoitukset"
+        },
+        {
+          "skill": "reading",
+          "item_id": "full07-r-asunnon-luovutus"
+        },
+        {
+          "skill": "reading",
+          "item_id": "full07-r-museo-keraa-ruokamuistoja"
+        },
+        {
+          "skill": "reading",
+          "item_id": "full07-r-puolet-kokouksista-pois"
+        },
+        {
+          "skill": "reading",
+          "item_id": "full07-r-vesibussin-kapteeni"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full07-l-viestit-parturi-piha-kummitati"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full07-l-vanha-piano-lahjaksi"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full07-l-radion-illan-ohjelmat"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full07-l-kaupungin-puutarhuri"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full07-l-hapanjuurileivan-ohje"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full07-l-haat-pihalla-vai-juhlatalossa"
+        },
+        {
+          "skill": "writing",
+          "item_id": "full07-w-unohtunut-syntymapaiva"
+        },
+        {
+          "skill": "writing",
+          "item_id": "full07-w-vapaaehtoiseksi-elokuvafestivaalille"
+        },
+        {
+          "skill": "writing",
+          "item_id": "full07-w-nimimerkit-verkossa"
+        },
+        {
+          "skill": "speaking",
+          "item_id": "full07-s-ruokamuisto-tai-matka"
+        },
+        {
+          "skill": "speaking",
+          "item_id": "full07-s-kaytetty-kirjoituspoyta"
+        },
+        {
+          "skill": "speaking",
+          "item_id": "full07-s-viisi-tilannetta-viesti"
+        },
+        {
+          "skill": "speaking",
+          "item_id": "full07-s-elokuvailta-kotona-vai-teatterissa"
+        }
+      ]
+    },
+    {
+      "id": "yki-full-08",
+      "title_uk": "Повний набір 8",
+      "audience": "B1",
+      "topic_ids": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T09"
+      ],
+      "function_ids": [
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F05"
+      ],
+      "skill_blocks": [
+        {
+          "skill": "reading",
+          "item_id": "full08-r-hotellin-huonekansio"
+        },
+        {
+          "skill": "reading",
+          "item_id": "full08-r-vesimittarin-lukeminen"
+        },
+        {
+          "skill": "reading",
+          "item_id": "full08-r-nuorten-korjauspaja"
+        },
+        {
+          "skill": "reading",
+          "item_id": "full08-r-mummi-ei-ole-paivystaja"
+        },
+        {
+          "skill": "reading",
+          "item_id": "full08-r-arkeologin-kaivauskesa"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full08-l-viestit-museo-vuokra-sulkapallo"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full08-l-rekrytoija-soittaa"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full08-l-talousuutiset-selkokielella"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full08-l-maratoonari-seitsemankymmenta"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full08-l-stressi-ja-palautuminen"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full08-l-kesajuhla-ja-perheet"
+        },
+        {
+          "skill": "writing",
+          "item_id": "full08-w-uusi-tyo-puutarhaliikkeessa"
+        },
+        {
+          "skill": "writing",
+          "item_id": "full08-w-saunavuoron-vaihto"
+        },
+        {
+          "skill": "writing",
+          "item_id": "full08-w-matkailijoiden-maara"
+        },
+        {
+          "skill": "speaking",
+          "item_id": "full08-s-onnistuminen-tai-vaarinkasitys"
+        },
+        {
+          "skill": "speaking",
+          "item_id": "full08-s-soitto-kylpylahotelliin"
+        },
+        {
+          "skill": "speaking",
+          "item_id": "full08-s-viisi-tilannetta-taksi"
+        },
+        {
+          "skill": "speaking",
+          "item_id": "full08-s-nuoren-ensimmainen-oma-koti"
+        }
+      ]
+    },
+    {
+      "id": "yki-full-09",
+      "title_uk": "Повний набір 9",
+      "audience": "B1",
+      "topic_ids": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T07",
+        "T08",
+        "T09"
+      ],
+      "function_ids": [
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F05",
+        "F06"
+      ],
+      "skill_blocks": [
+        {
+          "skill": "reading",
+          "item_id": "full09-r-varaston-tiedotteet"
+        },
+        {
+          "skill": "reading",
+          "item_id": "full09-r-vanha-auto-pois"
+        },
+        {
+          "skill": "reading",
+          "item_id": "full09-r-puhelinkopista-kirjakaappi"
+        },
+        {
+          "skill": "reading",
+          "item_id": "full09-r-lastenlista-nolottaa"
+        },
+        {
+          "skill": "reading",
+          "item_id": "full09-r-lentajasta-lahihoitajaksi"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full09-l-koirahoitola-huoltoasema-lukupiiri"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full09-l-netti-poikki"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full09-l-viikon-tiedeuutiset"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full09-l-kirjastoauton-kuljettaja"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full09-l-lintutornin-ohjeet"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full09-l-eetun-puhelin"
+        },
+        {
+          "skill": "writing",
+          "item_id": "full09-w-puutarhatalkoiden-kutsu"
+        },
+        {
+          "skill": "writing",
+          "item_id": "full09-w-kadonnut-paketti"
+        },
+        {
+          "skill": "writing",
+          "item_id": "full09-w-lentamisen-vahentaminen"
+        },
+        {
+          "skill": "speaking",
+          "item_id": "full09-s-paiva-ilman-sahkoa-tai-sattumus"
+        },
+        {
+          "skill": "speaking",
+          "item_id": "full09-s-juhlapuku-pesulaan"
+        },
+        {
+          "skill": "speaking",
+          "item_id": "full09-s-viisi-tilannetta-junasta-bussijonoon"
+        },
+        {
+          "skill": "speaking",
+          "item_id": "full09-s-kotitoiden-jakaminen"
+        }
+      ]
+    },
+    {
+      "id": "yki-full-10",
+      "title_uk": "Повний набір 10",
+      "audience": "B1",
+      "topic_ids": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09"
+      ],
+      "function_ids": [
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F05"
+      ],
+      "skill_blocks": [
+        {
+          "skill": "reading",
+          "item_id": "full10-r-puutarhamyymalan-ohjelaput"
+        },
+        {
+          "skill": "reading",
+          "item_id": "full10-r-luokkaretki-kaivokseen"
+        },
+        {
+          "skill": "reading",
+          "item_id": "full10-r-robotti-navetassa"
+        },
+        {
+          "skill": "reading",
+          "item_id": "full10-r-saatiedotus-pelottelee"
+        },
+        {
+          "skill": "reading",
+          "item_id": "full10-r-kahvila-vankilassa"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full10-l-rautakauppa-uimaopettaja-sisko"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full10-l-olkapaan-fysioterapia"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full10-l-lehtorannan-uutiset"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full10-l-pelinkehittaja-iida"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full10-l-harmaalinnan-kierros"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full10-l-talosta-kaksioon"
+        },
+        {
+          "skill": "writing",
+          "item_id": "full10-w-isan-elakelahja"
+        },
+        {
+          "skill": "writing",
+          "item_id": "full10-w-suosituspyynto-opettajalle"
+        },
+        {
+          "skill": "writing",
+          "item_id": "full10-w-kaikki-lomalle-heinakuussa"
+        },
+        {
+          "skill": "speaking",
+          "item_id": "full10-s-lapsuudenkoti-tai-paatos"
+        },
+        {
+          "skill": "speaking",
+          "item_id": "full10-s-kukat-aidin-juhliin"
+        },
+        {
+          "skill": "speaking",
+          "item_id": "full10-s-viisi-tilannetta-kurpitsasta-kokoukseen"
+        },
+        {
+          "skill": "speaking",
+          "item_id": "full10-s-lasten-sana-perheessa"
+        }
+      ]
+    }
+  ]
+}

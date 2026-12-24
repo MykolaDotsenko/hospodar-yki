@@ -9,6 +9,7 @@ import manifest from "../../../../assets/audio/phone-calls/manifest.json";
 import data from "../../../../learning/exercises/b1/speaking/phone-calls-v1.json";
 import { nextSet } from "./nextSet.ts";
 import { learnerPool } from "./release.ts";
+import { recordingOf } from "./readers.ts";
 
 const bank = data as unknown as { frames: { fi: string; uk: string }[]; stall: { fi: string; uk: string }; sets: CallSet[] };
 export const callsAll: readonly CallSet[] = bank.sets;
@@ -22,7 +23,7 @@ export const CALL_STALL = bank.stall;
 export const callNext = (state: Pick<LearnerState, "cards">, today?: LocalDate) => nextSet(callSets, state, today);
 
 const files = import.meta.glob("../../../../assets/audio/phone-calls/*.ogg", { query: "?url", import: "default", eager: true }) as Record<string, string>;
-const lines = new Map((manifest as unknown as { items: { id: string; path: string; duration_seconds: number }[] }).items.map(r => [r.id, { src: files[`../../../../${r.path}`]!, seconds: r.duration_seconds }]));
+const lines = new Map((manifest as unknown as { items: { id: string; path: string; duration_seconds: number }[] }).items.map(r => [r.id, recordingOf(r, files[`../../../../${r.path}`]!)]));
 /** The id of the recording of one line; the renderer names its files the same way. */
 export const lineId = (call: Pick<PhoneCall, "id">, turn: number) => `${call.id}-r${turn + 1}`;
 export const callLine = (call: Pick<PhoneCall, "id">, turn: number): { src: string; seconds: number } => lines.get(lineId(call, turn))!;

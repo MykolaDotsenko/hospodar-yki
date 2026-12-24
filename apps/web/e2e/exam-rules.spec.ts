@@ -189,7 +189,7 @@ test("exam coverage (TZ-EXAM-06/15): the chosen set says which of the 13 task ty
   await page.goto("./");
   await openExam(page);
   const cov = page.getByTestId("exam-coverage");
-  await expect(cov.locator("summary")).toContainText("6 з 13 типів завдань — тренувальна міні-форма, не повний іспит");
+  await expect(cov.locator("summary")).toContainText("6 з 13 типів завдань — тренувальний набір, не справжній іспит");
   await cov.locator("summary").click();
   await expect(cov).toContainText("Немає:");
   await expect(cov).toContainText("аудіювання: так / ні");

@@ -54,6 +54,7 @@ const RAW: { file: string; tag: "audio" | "video"; context: MediaContext; e2e: s
   { file: "screens/TaskSpeakRun.tsx", tag: "audio", context: "own-recording", e2e: "", why: "the own answer to a speaking task, heard to see whether everything asked for is in it, on request, only in the tab" },
   { file: "screens/TwoListenersRun.tsx", tag: "audio", context: "own-recording", e2e: "", why: "the own answers to two listeners, heard to see how each was spoken to and what each was told, on request, only in the tab" },
   { file: "ui/OwnTake.tsx", tag: "audio", context: "own-recording", e2e: "", why: "the learner's own take (an echo phrase, a spoken practice answer, a role-play), played back on request, only in the tab" },
+  { file: "ui/OwnSpeechText.tsx", tag: "audio", context: "own-recording", e2e: "", why: "the own recording while its words are written down, whole only when its silences cannot be found, on request" },
   { file: "screens/ThreeTellings.tsx", tag: "audio", context: "own-recording", e2e: "", why: "a round just told, heard again with its long stops, on request, only in the tab" },
   { file: "screens/ThreeTellings.tsx", tag: "audio", context: "own-recording", e2e: "", why: "the rounds side by side at the end, on request, only in the tab" },
   { file: "screens/PracticeScreen.tsx", tag: "audio", context: "own-recording", e2e: "", why: "the own spoken practice answer again beside the model, on request, only in the tab" },
@@ -62,6 +63,7 @@ const RAW: { file: string; tag: "audio" | "video"; context: MediaContext; e2e: s
   { file: "screens/SkillChecks.tsx", tag: "audio", context: "own-recording", e2e: "", why: "the own answer of a delayed speaking check again beside the task points, once saved, on request, only in the tab" },
   { file: "screens/DiagnosticScreen.tsx", tag: "audio", context: "own-recording", e2e: "", why: "the learner's own voice, played back on request" },
   { file: "screens/ExamVoice.tsx", tag: "audio", context: "own-recording", e2e: "", why: "the learner's own exam answer, played back on request" },
+  { file: "screens/ExamTalk.tsx", tag: "audio", context: "own-recording", e2e: "", why: "the learner's own turns of a conversation, on request, when they were not kept" },
   { file: "screens/ExamScreen.tsx", tag: "audio", context: "own-recording", e2e: "", why: "the learner's own exam answer in the summary" },
 ];
 /** Every task stimulus goes through <TaskAudio>, with these contexts. */
@@ -71,8 +73,11 @@ const TASK_PLAYERS: { file: string; contexts: MediaContext[]; e2e: string; count
   // PER-01: the starting diagnostic's listening part; the same player, after the answers, plays it again beside the text
   { file: "screens/DiagnosticScreen.tsx", contexts: ["learn-task", "learn-after"], e2e: `${E2E} diagnostic listening` },
   { file: "screens/PictureMissionScreen.tsx", contexts: ["learn-task", "learn-after"], e2e: `${E2E} voice mission` },
-  // two exam players: the native one (unlimited plays, pause/seek allowed) and the counted one with no controls
-  { file: "screens/ExamScreen.tsx", contexts: ["exam"], e2e: `${E2E} EXAM listening`, count: 2 },
+  // two exam players: the native one (unlimited plays, pause/seek allowed) and the counted one with no controls; after the
+  // finish, a partner's line of a conversation again
+  { file: "screens/ExamScreen.tsx", contexts: ["exam", "learn-after"], e2e: `${E2E} EXAM listening`, count: 3 },
+  // the partner's line in a conversation of the simulation: no controls; it sounds once per turn, then the answer is recorded
+  { file: "screens/ExamTalk.tsx", contexts: ["exam"], e2e: `${E2E} EXAM conversation` },
   // the review after a finished rehearsal: the recording once more, from the place of an answer on the learner's press
   { file: "screens/ExamReview.tsx", contexts: ["learn-after"], e2e: `${E2E} rehearsal review` },
   // the read-aloud recording of a library text: by ear before the text (outside the task — the answers are reading
@@ -82,8 +87,8 @@ const TASK_PLAYERS: { file: string; contexts: MediaContext[]; e2e: string; count
   { file: "screens/StructuredInputRun.tsx", contexts: ["learn-task", "learn-after"], e2e: `${E2E} form to meaning by ear` },
   // a phrase whose asked word is decided by ear: always at the usual speed until the answer (a slower one stretches the very sound asked about)
   { file: "screens/SoundRun.tsx", contexts: ["learn-task"], e2e: `${E2E} long and short sounds` },
-  // the sentence of a dictionary word: by ear before its text (the usual speed until the answer), or beside the answer
-  { file: "screens/WordStudy.tsx", contexts: ["learn-task", "learn-after"], e2e: `${E2E} dictionary word by ear` },
+  // the sentence of a dictionary word: by ear before its text (the usual speed until the answer), or beside the answer; there also one or two native voices
+  { file: "screens/WordStudy.tsx", contexts: ["learn-task", "learn-after"], e2e: `${E2E} dictionary word by ear`, count: 3 },
   // a whole sentence in two voices: the meaning, then its missing words, by ear at the usual speed; slower after the key (VoiceButtons)
   { file: "screens/VoiceRun.tsx", contexts: ["learn-task"], e2e: `${E2E} one sentence in two voices` },
   // a voicemail, notice, news item or advertisement: at the usual speed until its answers; whole and at any speed beside its text
@@ -102,6 +107,8 @@ const PLAY_CALLS: Record<string, RegExp> = {
   "ui/EchoPlayer.tsx": /function play\(\)[\s\S]*?a\.play\(\)/,
   "ui/VoiceButtons.tsx": /function play\(id[\s\S]*?a\.play\(\)/,
   "screens/CallRun.tsx": /function play\(i: number\)[\s\S]*?a\.play\(\)/,
+  // the conversation of the simulation: the learner's press starts it, each later line follows the own answer
+  "screens/ExamTalk.tsx": /function playLine\(\)[\s\S]*?a\.play\(\)/,
   "ui/ListenOnce.tsx": /function play\(\)[\s\S]*?a\.play\(\)/,
   "ui/PassageButton.tsx": /function play\(\)[\s\S]*?a\.play\(\)/,
   "screens/ExamScreen.tsx": /const start = \(\) => \{[\s\S]*?onPlayed\(\);[\s\S]*?a\.play\(\)/,
@@ -147,6 +154,8 @@ describe("media rules on every screen with audio or video (docs/29 stage 3)", ()
     expect(read("screens/DictoglossRun.tsx")).toMatch(/onClick=\{play\}/);
     expect(read("ui/EchoPlayer.tsx")).toMatch(/onClick=\{play\}/);
     expect(read("screens/CallRun.tsx").match(/\bplay\(at(?: \+ 1)?\)/g)).toHaveLength(4);                              // the start, the next line, once more, after a failure: each from a button of the call
+    expect(read("screens/ExamTalk.tsx").match(/\bplayLine\b/g)).toHaveLength(4);                                          // its definition, the start, the turn after an own answer, «hear the line only»
+    expect(read("screens/ExamTalk.tsx")).toMatch(/if \(goOn\.current\) \{ goOn\.current = false; playLine\(\); \}/);
     expect(read("screens/ListeningScreen.tsx")).toMatch(/s\.phase === "review"[\s\S]*?onClick=\{\(\) => playFrom\(/);   // only a button, only after the answers
     expect(read("screens/ExamReview.tsx")).toMatch(/onClick=\{\(\) => from\(/);
     expect(read("screens/ExamScreen.tsx")).toMatch(/onClick=\{start\}/);

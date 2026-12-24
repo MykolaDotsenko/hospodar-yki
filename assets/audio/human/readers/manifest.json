@@ -1,0 +1,8 @@
+{
+  "schema_version": "1.0.0",
+  "purpose": "Texts of the app read aloud by people who gave their consent (scripts/recording_kit.py). Each take is played instead of the synthetic recording it replaces.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "limits": "Length and level are checked by a machine; the text was read by the named person from the page of the kit.",
+  "items": []
+}

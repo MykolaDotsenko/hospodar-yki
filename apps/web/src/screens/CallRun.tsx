@@ -20,6 +20,8 @@ import { useSubScreen } from "../ui/useSubScreen.ts";
 import { HOW, Slip } from "./BriefRun.tsx";
 import { Uk } from "./DiscoveryScreen.tsx";
 import type { R08Saving } from "./R08MissionScreen.tsx";
+import { OwnSpeechText } from "../ui/OwnSpeechText.tsx";
+import { voicesOfFolder } from "../content/readers.ts";
 
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 /** One turn of a call is short; a longer take is cut off. */
@@ -32,7 +34,7 @@ const DID_UK: Record<CallDid, string> = { yes: "сказано все", partly: 
 /** What was heard and what was said are two results, said apart. */
 const resultUk = (r: CallResult) => `Почуто й записано правильно: ${r.notes.right} з ${r.notes.of}. Сказано все, що треба, на твою думку: ${r.did.yes} з ${r.did.of}.`;
 const placeUk = (s: CallSet) => places.find(p => p.id === s.place)?.title_uk ?? "";
-const Voice = () => <p className="muted">Усіх співрозмовників озвучує один синтетичний голос; на слух записи ніхто не перевіряв.</p>;
+const Voice = () => <p className="muted">{voicesOfFolder("phone-calls", "Усіх співрозмовників озвучує один синтетичний голос; на слух записи ніхто не перевіряв.")}</p>;
 
 /** The call written down: what the partner said, line by line, with a possible answer. */
 function Script({ call }: { call: PhoneCall }) {
@@ -452,6 +454,7 @@ export function CallRun({ set, mode, preview, onExit, exitLabel = "До спис
           {learner && check && <p>Цю тему завершено.</p>}
         </div>
         {session.after?.answer && <><h2>Твоє повідомлення</h2><p lang="fi" className="own-answer-text">{session.after.answer}</p><OwnTextLook id="call-after-look" texts={[session.after.answer]} spoken /></>}
+        {message && !session.after?.answer && <OwnSpeechText id="call-message" url={message} />}
         <div className="actions">
           {learner && saving!.onNext && <button type="button" className="btn" onClick={saving!.onNext}>Наступний дзвінок</button>}
           <button type="button" className={learner && saving!.onNext ? "btn secondary" : "btn"} onClick={onExit}>{exitLabel}</button>

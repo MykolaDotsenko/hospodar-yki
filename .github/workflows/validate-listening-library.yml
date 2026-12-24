@@ -8,6 +8,7 @@ on:
       - scripts/validate_listening_library.py
       - assets/audio/exam/**
       - learning/exercises/b1/exam-patterns/practice-forms-v2.json
+      - learning/exercises/b1/exam-patterns/full-sets/**
       - scripts/render_exam_audio.py
       - assets/audio/reading-library/**
       - learning/exercises/b1/reading-library/graded-reading-v1.json
@@ -39,6 +40,10 @@ on:
       - learning/exercises/b1/exam-prep/speaking-tasks-v1.json
       - scripts/render_brief_audio.py
       - scripts/import_fleurs_human_audio.py
+      - scripts/recording_kit.py
+      - scripts/recording-kit-template.html
+      - scripts/tests/test_recording_kit.py
+      - knowledge/dictionaries/b1/live-phrases-v1.json
       - assets/audio/human/selkonovellit/**
       - learning/exercises/b1/audio-long/human-novellas-v1.json
       - assets/audio/human/tamk-keskustelu/**
@@ -66,6 +71,7 @@ on:
       - scripts/validate_listening_library.py
       - assets/audio/exam/**
       - learning/exercises/b1/exam-patterns/practice-forms-v2.json
+      - learning/exercises/b1/exam-patterns/full-sets/**
       - scripts/render_exam_audio.py
       - assets/audio/reading-library/**
       - learning/exercises/b1/reading-library/graded-reading-v1.json
@@ -97,6 +103,10 @@ on:
       - learning/exercises/b1/exam-prep/speaking-tasks-v1.json
       - scripts/render_brief_audio.py
       - scripts/import_fleurs_human_audio.py
+      - scripts/recording_kit.py
+      - scripts/recording-kit-template.html
+      - scripts/tests/test_recording_kit.py
+      - knowledge/dictionaries/b1/live-phrases-v1.json
       - assets/audio/human/selkonovellit/**
       - learning/exercises/b1/audio-long/human-novellas-v1.json
       - assets/audio/human/tamk-keskustelu/**
@@ -143,6 +153,9 @@ jobs:
       - run: python3 scripts/render_word_audio.py --check
       # Phrases and sentences read by native speakers (Google FLEURS, CC BY 4.0): files, hashes, phrases, credits, new voices in the check.
       - run: python3 scripts/import_fleurs_human_audio.py --check
+      # Texts read by people with the recording kit (CC BY 4.0): files, hashes, unchanged texts, consent, credits; the way of a take through the import.
+      - run: python3 scripts/recording_kit.py --check
+      - run: python3 -m unittest discover -s scripts/tests -p 'test_recording_kit.py' -v
       # Easy-Finnish short stories read by a person (aoe.fi 5200, CC BY-SA 4.0): the publisher's files, captions, credits, quotes.
       - run: python3 scripts/validate_human_novellas.py
       # An unscripted conversation of three lecturers (aoe.fi 4870, CC BY 4.0): cuts, captions, credits, quotes, spoken forms.

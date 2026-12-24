@@ -3914,6 +3914,3532 @@
           "sha256": "55d9b25422e4fe0a172d13637e9a13e4d17aca1e0f685285c0a6ab5c57134b71"
         }
       ]
+    },
+    {
+      "key": "lw-001",
+      "text_fi": "Yritä myös olla tekemättä paljon ylimääräisiä liikkeitä sormillasi.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "12844730634216581736.wav",
+          "start": 6.3,
+          "end": 10.42,
+          "voice": "F13",
+          "sentence_id": 479,
+          "mean_db": -20.0,
+          "peak_db": -3.0,
+          "path": "assets/audio/human/fleurs-fi/lw-001-1.ogg",
+          "seconds": 4.12,
+          "bytes": 26913,
+          "sha256": "1a0db500a06cf8b57d14c564317c5262309f7556fb3ff0c4f72290872c7fce6d"
+        }
+      ]
+    },
+    {
+      "key": "lw-002",
+      "text_fi": "yksi kuva kertoo enemmän kuin tuhat sanaa.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "1317753908438311910.wav",
+          "start": 8.475,
+          "end": 11.705,
+          "voice": "M8",
+          "sentence_id": 783,
+          "mean_db": -19.9,
+          "peak_db": -2.2,
+          "path": "assets/audio/human/fleurs-fi/lw-002-1.ogg",
+          "seconds": 3.23,
+          "bytes": 21684,
+          "sha256": "b5f8b4a169e848cbe48eae962e9225dfd28ada8b74a4e1ca01a21f4903011e61"
+        }
+      ]
+    },
+    {
+      "key": "lw-003",
+      "text_fi": "Palvelua käytetään usein merenkulussa, myös huvipursilla.",
+      "clips": [
+        {
+          "split": "test",
+          "source_file": "3368234556802417783.wav",
+          "start": 2.04,
+          "end": 5.945,
+          "voice": "F3",
+          "sentence_id": 1931,
+          "mean_db": -21.3,
+          "peak_db": -1.1,
+          "path": "assets/audio/human/fleurs-fi/lw-003-1.ogg",
+          "seconds": 3.91,
+          "bytes": 26526,
+          "sha256": "385383a3af549c2d4591f53a5b7cc422920372d61d3b915549fd1062a0252b16"
+        }
+      ]
+    },
+    {
+      "key": "lw-004",
+      "text_fi": "jopa lauseen keskellä.",
+      "clips": [
+        {
+          "split": "test",
+          "source_file": "11089596396953241700.wav",
+          "start": 8.23,
+          "end": 9.78,
+          "voice": "F5",
+          "sentence_id": 1675,
+          "mean_db": -20.0,
+          "peak_db": -3.3,
+          "path": "assets/audio/human/fleurs-fi/lw-004-1.ogg",
+          "seconds": 1.55,
+          "bytes": 12720,
+          "sha256": "2eb2ffbc82139deb535372c9e5964c701f8a0e514611020d86180f2ff68d3b2d"
+        }
+      ]
+    },
+    {
+      "key": "lw-005",
+      "text_fi": "ja on tärkeää tuntea omat rajasi.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "2901380746087983289.wav",
+          "start": 5.45,
+          "end": 7.69,
+          "voice": "M2",
+          "sentence_id": 802,
+          "mean_db": -22.8,
+          "peak_db": -0.9,
+          "path": "assets/audio/human/fleurs-fi/lw-005-1.ogg",
+          "seconds": 2.24,
+          "bytes": 18217,
+          "sha256": "d4f83281694603ab141c47ff6bec8a3e83a864e7364c941f59dbae291e0ff3af"
+        }
+      ]
+    },
+    {
+      "key": "lw-006",
+      "text_fi": "joten kannattaa selvittää asia etukäteen.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "11335773072491131095.wav",
+          "start": 13.36,
+          "end": 17.59,
+          "voice": "F7",
+          "sentence_id": 836,
+          "mean_db": -20.0,
+          "peak_db": -2.5,
+          "path": "assets/audio/human/fleurs-fi/lw-006-1.ogg",
+          "seconds": 4.23,
+          "bytes": 27673,
+          "sha256": "eebeec4bd35ea0be150fdeb269ccd0106ce5a37849bddfc19066212dd1c5513b"
+        }
+      ]
+    },
+    {
+      "key": "lw-007",
+      "text_fi": "ja ottaa resepti mukaan noudettavaksi muualta.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "7603044007008122383.wav",
+          "start": 5.72,
+          "end": 9.05,
+          "voice": "F6",
+          "sentence_id": 806,
+          "mean_db": -20.0,
+          "peak_db": -4.1,
+          "path": "assets/audio/human/fleurs-fi/lw-007-1.ogg",
+          "seconds": 3.33,
+          "bytes": 22183,
+          "sha256": "27264f067160dd95dcfb25d338eacd7ccf50c0b37658e423ce7838c7e511083f"
+        }
+      ]
+    },
+    {
+      "key": "lw-008",
+      "text_fi": "on suositeltavaa ostaa lippu muutama päivä etukäteen.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "6420732910470082456.wav",
+          "start": 4.795,
+          "end": 8.59,
+          "voice": "F1",
+          "sentence_id": 1230,
+          "mean_db": -20.0,
+          "peak_db": -6.0,
+          "path": "assets/audio/human/fleurs-fi/lw-008-1.ogg",
+          "seconds": 3.79,
+          "bytes": 24748,
+          "sha256": "4ff9fcda93c4e6e44b9cefe5dcf247befaad801db3a9f828168654869cbc8a71"
+        }
+      ]
+    },
+    {
+      "key": "lw-009",
+      "text_fi": "Voit ostaa saapumisen jälkeen lähes mitä tahansa.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "5819099174231652484.wav",
+          "start": 10.505,
+          "end": 14.275,
+          "voice": "F7",
+          "sentence_id": 1367,
+          "mean_db": -22.2,
+          "peak_db": -1.3,
+          "path": "assets/audio/human/fleurs-fi/lw-009-1.ogg",
+          "seconds": 3.77,
+          "bytes": 26679,
+          "sha256": "b63d7d45513f10541af35709e03ae42cf68370b459d422fddd84d7c605ea026d"
+        }
+      ]
+    },
+    {
+      "key": "lw-010",
+      "text_fi": "Vähän niin kuin painavan kärryn työntäminen ylämäkeen.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "10769123994483111669.wav",
+          "start": 0.41,
+          "end": 3.065,
+          "voice": "M10",
+          "sentence_id": 1347,
+          "mean_db": -20.0,
+          "peak_db": -2.3,
+          "path": "assets/audio/human/fleurs-fi/lw-010-1.ogg",
+          "seconds": 2.65,
+          "bytes": 19364,
+          "sha256": "53ba2c34f693402bdcb58fc4e29ba3e6e96fd0cdc26b279927b0cc7c0887a882"
+        }
+      ]
+    },
+    {
+      "key": "lw-011",
+      "text_fi": "Luokkaretket ovat tärkeä osa opetusta.",
+      "clips": [
+        {
+          "split": "test",
+          "source_file": "6885424379490057241.wav",
+          "start": 0.615,
+          "end": 3.58,
+          "voice": "F1",
+          "sentence_id": 1726,
+          "mean_db": -19.9,
+          "peak_db": -4.7,
+          "path": "assets/audio/human/fleurs-fi/lw-011-1.ogg",
+          "seconds": 2.96,
+          "bytes": 20490,
+          "sha256": "f6d5f2e6db82610919e8b4b2e35c9df32b69a6bcf059abc076a9a346f902d154"
+        }
+      ]
+    },
+    {
+      "key": "lw-012",
+      "text_fi": "Pieni osa heistä asuu talven yli.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "11127977559283911772.wav",
+          "start": 11.255,
+          "end": 13.625,
+          "voice": "F12",
+          "sentence_id": 889,
+          "mean_db": -20.0,
+          "peak_db": -4.7,
+          "path": "assets/audio/human/fleurs-fi/lw-012-1.ogg",
+          "seconds": 2.37,
+          "bytes": 17527,
+          "sha256": "7b8768c8806154227d100625b41f491563fe19e68c2a21e9617f5d8b54d761fc"
+        },
+        {
+          "split": "train",
+          "source_file": "10756299901739811423.wav",
+          "start": 8.1,
+          "end": 9.88,
+          "voice": "M10",
+          "sentence_id": 889,
+          "mean_db": -21.2,
+          "peak_db": -0.8,
+          "path": "assets/audio/human/fleurs-fi/lw-012-2.ogg",
+          "seconds": 1.78,
+          "bytes": 15103,
+          "sha256": "9e5dbde786bdeeb9824c8fc9c431ab7541084129ed6386d04812b3e9feec2214"
+        }
+      ]
+    },
+    {
+      "key": "lw-013",
+      "text_fi": "Kun matkustat, älä odota asioiden olevan samanlaisia kuin kotona.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "18221136123434568184.wav",
+          "start": 1.41,
+          "end": 5.44,
+          "voice": "M3",
+          "sentence_id": 820,
+          "mean_db": -20.0,
+          "peak_db": -1.3,
+          "path": "assets/audio/human/fleurs-fi/lw-013-1.ogg",
+          "seconds": 4.03,
+          "bytes": 29011,
+          "sha256": "7c1d595090733a5651a16341849884ac36b1a05e0f3263632e92b7abd063f46c"
+        },
+        {
+          "split": "train",
+          "source_file": "9441045349090868357.wav",
+          "start": 2.48,
+          "end": 5.73,
+          "voice": "F12",
+          "sentence_id": 820,
+          "mean_db": -20.0,
+          "peak_db": -2.9,
+          "path": "assets/audio/human/fleurs-fi/lw-013-2.ogg",
+          "seconds": 3.25,
+          "bytes": 23382,
+          "sha256": "7be8d8964c8c6d5b8ff3771535127e5ac0e0087dbab5817584369d21aebf19cd"
+        }
+      ]
+    },
+    {
+      "key": "lw-014",
+      "text_fi": "ja joistakin maksetaan jopa pientä palkkaa.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "7203205858745028839.wav",
+          "start": 8.925,
+          "end": 12.105,
+          "voice": "M3",
+          "sentence_id": 945,
+          "mean_db": -24.4,
+          "peak_db": -1.1,
+          "path": "assets/audio/human/fleurs-fi/lw-014-1.ogg",
+          "seconds": 3.18,
+          "bytes": 23792,
+          "sha256": "8fee0c648bbc7f0b61cdd837dd2086913fefce1b976f2ba02cc9df9da0f88fec"
+        }
+      ]
+    },
+    {
+      "key": "lw-015",
+      "text_fi": "Luolan sisältä näkee tai kuulee hyvin vähän maallisesta maailmasta.",
+      "clips": [
+        {
+          "split": "test",
+          "source_file": "6836187564932351484.wav",
+          "start": 5.885,
+          "end": 10.275,
+          "voice": "F4",
+          "sentence_id": 1841,
+          "mean_db": -20.1,
+          "peak_db": -0.7,
+          "path": "assets/audio/human/fleurs-fi/lw-015-1.ogg",
+          "seconds": 4.39,
+          "bytes": 28725,
+          "sha256": "20111fa12ec3de3abd4e0599a380a203d5c8678009854b7ad1b5e84ce20b4ca8"
+        },
+        {
+          "split": "test",
+          "source_file": "10781673539025773231.wav",
+          "start": 5.795,
+          "end": 9.095,
+          "voice": "M1",
+          "sentence_id": 1841,
+          "mean_db": -25.6,
+          "peak_db": -1.2,
+          "path": "assets/audio/human/fleurs-fi/lw-015-2.ogg",
+          "seconds": 3.3,
+          "bytes": 25043,
+          "sha256": "41f2ea4e0e6c2be50ebfd5b81b4aa25b7f684d5ebd070f64e5bc7b924f15c7da"
+        }
+      ]
+    },
+    {
+      "key": "lw-016",
+      "text_fi": "ja liikenne toimii yleensä vuoden ympäri ilman keskeytyksiä.",
+      "clips": [
+        {
+          "split": "test",
+          "source_file": "12018766719297018228.wav",
+          "start": 5.02,
+          "end": 8.73,
+          "voice": "F5",
+          "sentence_id": 1921,
+          "mean_db": -20.0,
+          "peak_db": -4.4,
+          "path": "assets/audio/human/fleurs-fi/lw-016-1.ogg",
+          "seconds": 3.71,
+          "bytes": 24715,
+          "sha256": "a857a34bcf9072109e72080375e6070e1c78d8549c5b332aa3054287797ed369"
+        }
+      ]
+    },
+    {
+      "key": "lw-017",
+      "text_fi": "Jotkut miettivät, mitä sieltä löytyy.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "1990488294850499972.wav",
+          "start": 9.55,
+          "end": 12.23,
+          "voice": "F1",
+          "sentence_id": 590,
+          "mean_db": -20.0,
+          "peak_db": -5.8,
+          "path": "assets/audio/human/fleurs-fi/lw-017-1.ogg",
+          "seconds": 2.68,
+          "bytes": 18850,
+          "sha256": "67a1ec299a10391c1e8ccbe78f7b188c39f33821b104fe068a2cee8aef66996a"
+        }
+      ]
+    },
+    {
+      "key": "lw-018",
+      "text_fi": "ja lisäksi joudut todistamaan,",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "17628961103125035751.wav",
+          "start": 8.085,
+          "end": 9.875,
+          "voice": "M7",
+          "sentence_id": 934,
+          "mean_db": -19.9,
+          "peak_db": -3.9,
+          "path": "assets/audio/human/fleurs-fi/lw-018-1.ogg",
+          "seconds": 1.79,
+          "bytes": 13527,
+          "sha256": "87bb871e3edc22c2097266b90e402a31f66124e1c6d2bec14c6bfb04efa57b1b"
+        }
+      ]
+    },
+    {
+      "key": "lw-019",
+      "text_fi": "näin säästät aikaa, rahaa ja paperityön vaivaa.",
+      "clips": [
+        {
+          "split": "test",
+          "source_file": "815738466797159711.wav",
+          "start": 7.05,
+          "end": 10.01,
+          "voice": "M1",
+          "sentence_id": 1911,
+          "mean_db": -24.8,
+          "peak_db": -0.9,
+          "path": "assets/audio/human/fleurs-fi/lw-019-1.ogg",
+          "seconds": 2.96,
+          "bytes": 21361,
+          "sha256": "0274fda153cbf5497ec451c56f567020ef87a491887eeb93bcc3bcea91db7b87"
+        }
+      ]
+    },
+    {
+      "key": "lw-020",
+      "text_fi": "Hänet vietiin paikalliseen sairaalaan, jossa hän myöhemmin kuoli.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "8199922891907921259.wav",
+          "start": 4.695,
+          "end": 8.115,
+          "voice": "M6",
+          "sentence_id": 340,
+          "mean_db": -19.9,
+          "peak_db": -2.2,
+          "path": "assets/audio/human/fleurs-fi/lw-020-1.ogg",
+          "seconds": 3.42,
+          "bytes": 22664,
+          "sha256": "8ded11f68c82789b838aba1b6c47dd280bb7aa4a6656664d560cae4cc282a80b"
+        }
+      ]
+    },
+    {
+      "key": "lw-021",
+      "text_fi": "Lopulta puupyörät korvattiin rautaisilla.",
+      "clips": [
+        {
+          "split": "dev",
+          "source_file": "12400367251128671905.wav",
+          "start": 1.36,
+          "end": 3.49,
+          "voice": "M1",
+          "sentence_id": 1593,
+          "mean_db": -25.2,
+          "peak_db": -1.0,
+          "path": "assets/audio/human/fleurs-fi/lw-021-1.ogg",
+          "seconds": 2.13,
+          "bytes": 17141,
+          "sha256": "aa6730fed8cd22b034e50a5f6b62461c080a6cf2e53fa5d0d6e24f18dc682740"
+        }
+      ]
+    },
+    {
+      "key": "lw-022",
+      "text_fi": "se on hyvä paikka aloittaa.",
+      "clips": [
+        {
+          "split": "test",
+          "source_file": "3714180211150605221.wav",
+          "start": 7.345,
+          "end": 8.96,
+          "voice": "F4",
+          "sentence_id": 1892,
+          "mean_db": -20.2,
+          "peak_db": -0.7,
+          "path": "assets/audio/human/fleurs-fi/lw-022-1.ogg",
+          "seconds": 1.62,
+          "bytes": 12693,
+          "sha256": "c9e1cb5b4c0b8051437175fd28b994e50f067a495685d9548421c9df511c6730"
+        }
+      ]
+    },
+    {
+      "key": "lw-023",
+      "text_fi": "Itse asiassa sitä on hyvin vaikea löytää,",
+      "clips": [
+        {
+          "split": "test",
+          "source_file": "18066591202958898884.wav",
+          "start": 1.595,
+          "end": 4.23,
+          "voice": "F4",
+          "sentence_id": 1900,
+          "mean_db": -20.0,
+          "peak_db": -5.5,
+          "path": "assets/audio/human/fleurs-fi/lw-023-1.ogg",
+          "seconds": 2.64,
+          "bytes": 18498,
+          "sha256": "bf66253219f3fb7279468ad4eeee87e23ad88f01ea4accc07ad37843a919b364"
+        }
+      ]
+    },
+    {
+      "key": "lw-024",
+      "text_fi": "useita eri tauteja vastaan.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "15859124379922815331.wav",
+          "start": 7.86,
+          "end": 9.73,
+          "voice": "M7",
+          "sentence_id": 880,
+          "mean_db": -19.9,
+          "peak_db": -1.6,
+          "path": "assets/audio/human/fleurs-fi/lw-024-1.ogg",
+          "seconds": 1.87,
+          "bytes": 15071,
+          "sha256": "e8e49cf532f1434c4a47376c6e6ce81877e6d19d84c680b6a726f5c04707258c"
+        }
+      ]
+    },
+    {
+      "key": "lw-025",
+      "text_fi": "varoitti, että tutkimus on vasta varhaisessa vaiheessa.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "1786364613846429583.wav",
+          "start": 13.605,
+          "end": 17.735,
+          "voice": "M5",
+          "sentence_id": 1215,
+          "mean_db": -22.6,
+          "peak_db": -1.0,
+          "path": "assets/audio/human/fleurs-fi/lw-025-1.ogg",
+          "seconds": 4.13,
+          "bytes": 26325,
+          "sha256": "df8a4d1d4d3bf587fa514d75a2cefea0dd6252e63025ba013e1df3c16d4b2893"
+        }
+      ]
+    },
+    {
+      "key": "lw-026",
+      "text_fi": "Ilman kasveja eläimet eivät selviytyisi.",
+      "clips": [
+        {
+          "split": "test",
+          "source_file": "368836193162464404.wav",
+          "start": 9.115,
+          "end": 13.63,
+          "voice": "F3",
+          "sentence_id": 1942,
+          "mean_db": -25.0,
+          "peak_db": -1.0,
+          "path": "assets/audio/human/fleurs-fi/lw-026-1.ogg",
+          "seconds": 4.52,
+          "bytes": 28034,
+          "sha256": "db9dae28c631b9ac09d8d26883e75215ec307ae857a341e6e4ef6a9a13d7f04e"
+        }
+      ]
+    },
+    {
+      "key": "lw-027",
+      "text_fi": "niin meidän tulisi löytää ongelmien juuret ja poistaa ne.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "7608790377077008364.wav",
+          "start": 5.785,
+          "end": 8.945,
+          "voice": "M10",
+          "sentence_id": 1151,
+          "mean_db": -21.5,
+          "peak_db": -1.0,
+          "path": "assets/audio/human/fleurs-fi/lw-027-1.ogg",
+          "seconds": 3.16,
+          "bytes": 24073,
+          "sha256": "4a34b3e062586880bd0cf3fbce502f3e3b5c360e94bc4e3a19529e2f3bc4e1bf"
+        }
+      ]
+    },
+    {
+      "key": "lw-028",
+      "text_fi": "mutta hänen kuntonsa on ollut epävarma kipujen takia.",
+      "clips": [
+        {
+          "split": "dev",
+          "source_file": "9171338201933550614.wav",
+          "start": 10.72,
+          "end": 14.42,
+          "voice": "F5",
+          "sentence_id": 1626,
+          "mean_db": -20.0,
+          "peak_db": -2.4,
+          "path": "assets/audio/human/fleurs-fi/lw-028-1.ogg",
+          "seconds": 3.7,
+          "bytes": 23727,
+          "sha256": "88625e3ba8aa5b78a2dce1e16c772b71dc03b8db53aeffb7863cb0b64906a8e2"
+        }
+      ]
+    },
+    {
+      "key": "lw-029",
+      "text_fi": "Toivottavasti suurin osa ihmisistä ymmärtää,",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "905451033480056269.wav",
+          "start": 0.9,
+          "end": 3.52,
+          "voice": "M3",
+          "sentence_id": 589,
+          "mean_db": -20.6,
+          "peak_db": -1.0,
+          "path": "assets/audio/human/fleurs-fi/lw-029-1.ogg",
+          "seconds": 2.62,
+          "bytes": 20432,
+          "sha256": "673c3a7bc114c80e3283026c734373e442fae4edf1b2eb786a7471bf9a1ba8fa"
+        }
+      ]
+    },
+    {
+      "key": "lw-030",
+      "text_fi": "tai he saattavat keskittyä vain yhteen alueeseen.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "5707250549901303654.wav",
+          "start": 3.72,
+          "end": 6.645,
+          "voice": "M6",
+          "sentence_id": 539,
+          "mean_db": -20.0,
+          "peak_db": -1.3,
+          "path": "assets/audio/human/fleurs-fi/lw-030-1.ogg",
+          "seconds": 2.92,
+          "bytes": 19906,
+          "sha256": "7ee63c39a8bcca6e63e3d0fc0982f9fcb18968e88e4576fa177d164d6a5f008a"
+        }
+      ]
+    },
+    {
+      "key": "lw-031",
+      "text_fi": "Blogit voivat myös auttaa parantamaan oppilaiden kirjoitustaitoa.",
+      "clips": [
+        {
+          "split": "test",
+          "source_file": "7672426815779756399.wav",
+          "start": 2.63,
+          "end": 7.255,
+          "voice": "F3",
+          "sentence_id": 1990,
+          "mean_db": -21.1,
+          "peak_db": -0.9,
+          "path": "assets/audio/human/fleurs-fi/lw-031-1.ogg",
+          "seconds": 4.62,
+          "bytes": 31701,
+          "sha256": "e35ff2afdd20fbc4337c1772267b8ce4254b41866b551139fe33b919019c1557"
+        }
+      ]
+    },
+    {
+      "key": "lw-032",
+      "text_fi": "Naiset laittoivat ruokaa pihalla,",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "13465032104004351384.wav",
+          "start": 2.665,
+          "end": 4.39,
+          "voice": "F12",
+          "sentence_id": 1299,
+          "mean_db": -20.0,
+          "peak_db": -6.0,
+          "path": "assets/audio/human/fleurs-fi/lw-032-1.ogg",
+          "seconds": 1.72,
+          "bytes": 13085,
+          "sha256": "45275796fb0fe58248d9b72729354b3083c3191f34f3d216a9f1bb079254df89"
+        }
+      ]
+    },
+    {
+      "key": "lw-033",
+      "text_fi": "Suositut kakut maistuvat usein erityisen hyvältä vahvan kahvikupillisen kanssa.",
+      "clips": [
+        {
+          "split": "test",
+          "source_file": "16242350368603293097.wav",
+          "start": 7.855,
+          "end": 13.435,
+          "voice": "F5",
+          "sentence_id": 1916,
+          "mean_db": -21.2,
+          "peak_db": -0.9,
+          "path": "assets/audio/human/fleurs-fi/lw-033-1.ogg",
+          "seconds": 5.58,
+          "bytes": 34747,
+          "sha256": "e112155f2210ec5c59dfe48fb3c6a88f237d317c4daaacf8f3865af438868bb0"
+        }
+      ]
+    },
+    {
+      "key": "lw-034",
+      "text_fi": "Useimmat eläimet pystyvät liikkumaan.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "6770820235289687744.wav",
+          "start": 6.885,
+          "end": 9.095,
+          "voice": "M6",
+          "sentence_id": 593,
+          "mean_db": -19.9,
+          "peak_db": -1.4,
+          "path": "assets/audio/human/fleurs-fi/lw-034-1.ogg",
+          "seconds": 2.21,
+          "bytes": 16289,
+          "sha256": "006c9c763454ab0f9cd0833f28c3c66cb58b1f1357d432c9c006ec3d2128f2fa"
+        }
+      ]
+    },
+    {
+      "key": "lw-035",
+      "text_fi": "ja siitä ilmoitettiin tiistaina.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "15360996580268581625.wav",
+          "start": 7.93,
+          "end": 9.825,
+          "voice": "M7",
+          "sentence_id": 1148,
+          "mean_db": -20.0,
+          "peak_db": -4.1,
+          "path": "assets/audio/human/fleurs-fi/lw-035-1.ogg",
+          "seconds": 1.89,
+          "bytes": 15440,
+          "sha256": "7a1102821fe6113221b53b9128070ae2670eda738600c0a7e84641750110ab7f"
+        },
+        {
+          "split": "train",
+          "source_file": "3193474867178681091.wav",
+          "start": 7.835,
+          "end": 10.125,
+          "voice": "F1",
+          "sentence_id": 1148,
+          "mean_db": -20.0,
+          "peak_db": -4.9,
+          "path": "assets/audio/human/fleurs-fi/lw-035-2.ogg",
+          "seconds": 2.29,
+          "bytes": 16318,
+          "sha256": "347d0945e2dfa06fa26952a1cb0841b1387a6e474a6d150b069593228aefe064"
+        }
+      ]
+    },
+    {
+      "key": "lw-036",
+      "text_fi": "joka tarkoittaa siviiliä tai kansalaista.",
+      "clips": [
+        {
+          "split": "test",
+          "source_file": "943719315185751417.wav",
+          "start": 4.71,
+          "end": 7.34,
+          "voice": "F5",
+          "sentence_id": 1983,
+          "mean_db": -20.0,
+          "peak_db": -3.4,
+          "path": "assets/audio/human/fleurs-fi/lw-036-1.ogg",
+          "seconds": 2.63,
+          "bytes": 19022,
+          "sha256": "e82d8243508eb6137e1d00aedc46240e71726069b7923f09a3a4694a273076c5"
+        }
+      ]
+    },
+    {
+      "key": "lw-037",
+      "text_fi": "vaan alettiin keskittyä enemmän kykyyn muistaa tekstiä.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "13703256871633407509.wav",
+          "start": 7.87,
+          "end": 10.99,
+          "voice": "M3",
+          "sentence_id": 515,
+          "mean_db": -22.7,
+          "peak_db": -0.8,
+          "path": "assets/audio/human/fleurs-fi/lw-037-1.ogg",
+          "seconds": 3.12,
+          "bytes": 24098,
+          "sha256": "563873a11290a96bf0fb14e906a03837f5c3e182e91d2c379cff7b2c739c684f"
+        }
+      ]
+    },
+    {
+      "key": "lw-038",
+      "text_fi": "Satelliitti lähetettiin avaruuteen raketin kyydissä.",
+      "clips": [
+        {
+          "split": "test",
+          "source_file": "10324699562015698620.wav",
+          "start": 2.19,
+          "end": 5.595,
+          "voice": "F3",
+          "sentence_id": 1714,
+          "mean_db": -20.6,
+          "peak_db": -1.2,
+          "path": "assets/audio/human/fleurs-fi/lw-038-1.ogg",
+          "seconds": 3.4,
+          "bytes": 24226,
+          "sha256": "1d187839e7853a6ee74740c2bef507a01f224e54b6f41369b4824a167fe7d2f8"
+        }
+      ]
+    },
+    {
+      "key": "lw-039",
+      "text_fi": "Alkoholi vaikuttaa kaikkiin eri tavalla,",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "2901380746087983289.wav",
+          "start": 3.12,
+          "end": 5.35,
+          "voice": "M2",
+          "sentence_id": 802,
+          "mean_db": -27.3,
+          "peak_db": -1.0,
+          "path": "assets/audio/human/fleurs-fi/lw-039-1.ogg",
+          "seconds": 2.23,
+          "bytes": 18336,
+          "sha256": "6172258c2f5aba395943fc777b23c93615a14c55b1c907f8b437748dd59d6169"
+        }
+      ]
+    },
+    {
+      "key": "lw-040",
+      "text_fi": "mikä on noin kymmenen kertaa enemmän kuin kullan arvo.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "15756393668950847622.wav",
+          "start": 13.1,
+          "end": 16.53,
+          "voice": "F8",
+          "sentence_id": 157,
+          "mean_db": -19.9,
+          "peak_db": -3.1,
+          "path": "assets/audio/human/fleurs-fi/lw-040-1.ogg",
+          "seconds": 3.43,
+          "bytes": 22709,
+          "sha256": "2b493f132f2080b56da0cfc233aa3ec5a6168785ffebc71b156aa30fb2838b40"
+        }
+      ]
+    },
+    {
+      "key": "lw-041",
+      "text_fi": "hän sanoi kaksi tuntia kestäneen puheensa aikana.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "10345883399065114745.wav",
+          "start": 6.435,
+          "end": 9.83,
+          "voice": "F1",
+          "sentence_id": 62,
+          "mean_db": -20.0,
+          "peak_db": -2.3,
+          "path": "assets/audio/human/fleurs-fi/lw-041-1.ogg",
+          "seconds": 3.4,
+          "bytes": 24885,
+          "sha256": "95e1cbdd557a8d38af22a1f3d4a62608723ae4674a2eb8f19ca99768475c5047"
+        }
+      ]
+    },
+    {
+      "key": "lw-042",
+      "text_fi": "Vaikka sen fyysinen olomuoto saattaa muuttua,",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "15938778511785794398.wav",
+          "start": 0.565,
+          "end": 4.21,
+          "voice": "F6",
+          "sentence_id": 605,
+          "mean_db": -19.9,
+          "peak_db": -4.8,
+          "path": "assets/audio/human/fleurs-fi/lw-042-1.ogg",
+          "seconds": 3.65,
+          "bytes": 23254,
+          "sha256": "620d44c86595c3c686e78aaa19c887a82a1e6b3b7c91b8a5bbc92acc0ef007b7"
+        }
+      ]
+    },
+    {
+      "key": "lw-043",
+      "text_fi": "On aivan ilmeistä,",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "13691720450168064771.wav",
+          "start": 0.465,
+          "end": 2.19,
+          "voice": "F13",
+          "sentence_id": 1477,
+          "mean_db": -20.0,
+          "peak_db": -3.9,
+          "path": "assets/audio/human/fleurs-fi/lw-043-1.ogg",
+          "seconds": 1.72,
+          "bytes": 12831,
+          "sha256": "427ad3508b8b17cfe7a683daebdadb0fff1d7e51425a6588052cd44e2b4d5788"
+        }
+      ]
+    },
+    {
+      "key": "lw-044",
+      "text_fi": "Kylmä sää on ehkä ainut oikea vaara,",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "14889064884728589470.wav",
+          "start": 1.845,
+          "end": 4.545,
+          "voice": "M7",
+          "sentence_id": 656,
+          "mean_db": -20.0,
+          "peak_db": -4.9,
+          "path": "assets/audio/human/fleurs-fi/lw-044-1.ogg",
+          "seconds": 2.7,
+          "bytes": 19684,
+          "sha256": "ad0f8c0951ccb56c3bf206914fd05079a17141c16ae3de5617e7e9880be40a7e"
+        },
+        {
+          "split": "train",
+          "source_file": "5808378382708230212.wav",
+          "start": 0.435,
+          "end": 2.73,
+          "voice": "F10",
+          "sentence_id": 656,
+          "mean_db": -20.0,
+          "peak_db": -9.1,
+          "path": "assets/audio/human/fleurs-fi/lw-044-2.ogg",
+          "seconds": 2.29,
+          "bytes": 16542,
+          "sha256": "5d2c7e0da3f3f80349deeb1ef10051ce2448e87b36e848fb0e08f08e52587797"
+        }
+      ]
+    },
+    {
+      "key": "lw-045",
+      "text_fi": "koska polusta voi nopeasti tulla vaarallinen.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "17623094932960082787.wav",
+          "start": 9.155,
+          "end": 12.045,
+          "voice": "M7",
+          "sentence_id": 710,
+          "mean_db": -20.0,
+          "peak_db": -3.9,
+          "path": "assets/audio/human/fleurs-fi/lw-045-1.ogg",
+          "seconds": 2.89,
+          "bytes": 21425,
+          "sha256": "c03ba6de05cd41e7ef789dc91a41fec584f6af11a2f3ea2a0add53e54d2f4d76"
+        }
+      ]
+    },
+    {
+      "key": "lw-046",
+      "text_fi": "ja puistoilla on joskus sääntöjä kuvien ottamisesta kaupallisiin tarkoituksiin.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "15973808473580544977.wav",
+          "start": 5.415,
+          "end": 10.365,
+          "voice": "F7",
+          "sentence_id": 785,
+          "mean_db": -20.0,
+          "peak_db": -4.6,
+          "path": "assets/audio/human/fleurs-fi/lw-046-1.ogg",
+          "seconds": 4.95,
+          "bytes": 33834,
+          "sha256": "c6437f9dec2bd1c545d0b8abea08d8bb1283c1c3c85a55a1bf49428e7086654d"
+        }
+      ]
+    },
+    {
+      "key": "lw-047",
+      "text_fi": "joita lasten tulisi etsiä mennessään kirjastoon.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "16160763681234623220.wav",
+          "start": 4.465,
+          "end": 7.205,
+          "voice": "M3",
+          "sentence_id": 40,
+          "mean_db": -21.1,
+          "peak_db": -0.8,
+          "path": "assets/audio/human/fleurs-fi/lw-047-1.ogg",
+          "seconds": 2.74,
+          "bytes": 21250,
+          "sha256": "ad26a92e9d804f989f0f62a8e0c60956cb2ab999d3da3924202c77c4879307b4"
+        }
+      ]
+    },
+    {
+      "key": "lw-048",
+      "text_fi": "ja palata silti yöksi laivalle nukkumaan.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "11232117026021454748.wav",
+          "start": 5.23,
+          "end": 7.59,
+          "voice": "M8",
+          "sentence_id": 1465,
+          "mean_db": -19.9,
+          "peak_db": -2.6,
+          "path": "assets/audio/human/fleurs-fi/lw-048-1.ogg",
+          "seconds": 2.36,
+          "bytes": 17047,
+          "sha256": "73cdd90dbaa06d0528bfb5ac28879c60235d8f89f75247b3af5126ab8e3283ca"
+        }
+      ]
+    },
+    {
+      "key": "lw-049",
+      "text_fi": "maailman suurinta julkisen taiteen tapahtumaa,",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "15051565066553421298.wav",
+          "start": 3.58,
+          "end": 6.4,
+          "voice": "F6",
+          "sentence_id": 130,
+          "mean_db": -20.0,
+          "peak_db": -6.5,
+          "path": "assets/audio/human/fleurs-fi/lw-049-1.ogg",
+          "seconds": 2.82,
+          "bytes": 19335,
+          "sha256": "42a46489df17097cef4d682749b9859eb26e59056d72de842321921269cd6163"
+        }
+      ]
+    },
+    {
+      "key": "lw-050",
+      "text_fi": "mutta hän kuoli pian sen jälkeen.",
+      "clips": [
+        {
+          "split": "test",
+          "source_file": "1493501320766838603.wav",
+          "start": 5.115,
+          "end": 7.775,
+          "voice": "F1",
+          "sentence_id": 1826,
+          "mean_db": -20.0,
+          "peak_db": -3.7,
+          "path": "assets/audio/human/fleurs-fi/lw-050-1.ogg",
+          "seconds": 2.66,
+          "bytes": 19788,
+          "sha256": "04661e43f26431a5edbbf8aeca91ad9c7eb27aa126a07f17a3e2ee0eb40b27cc"
+        }
+      ]
+    },
+    {
+      "key": "lw-051",
+      "text_fi": "Se ei kuitenkaan onnistu halvalla:",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "957385422417439305.wav",
+          "start": 1.7,
+          "end": 4.0,
+          "voice": "F8",
+          "sentence_id": 1192,
+          "mean_db": -19.9,
+          "peak_db": -1.8,
+          "path": "assets/audio/human/fleurs-fi/lw-051-1.ogg",
+          "seconds": 2.3,
+          "bytes": 16816,
+          "sha256": "ba8832d9b73328ba98dabbbfa43b3ac95269faa568e6b58be08660d15c6fc17a"
+        }
+      ]
+    },
+    {
+      "key": "lw-052",
+      "text_fi": "Joillakin alueilla riittää, että vettä keitetään yhden minuutin ajan,",
+      "clips": [
+        {
+          "split": "test",
+          "source_file": "3799976284012706950.wav",
+          "start": 1.135,
+          "end": 4.265,
+          "voice": "M1",
+          "sentence_id": 1674,
+          "mean_db": -23.3,
+          "peak_db": -0.8,
+          "path": "assets/audio/human/fleurs-fi/lw-052-1.ogg",
+          "seconds": 3.13,
+          "bytes": 22700,
+          "sha256": "9853221387b569227c1c92321936185c373959a4b4361069063eb63b3d72d6c9"
+        },
+        {
+          "split": "test",
+          "source_file": "8113214927937754687.wav",
+          "start": 0.7,
+          "end": 5.1,
+          "voice": "F1",
+          "sentence_id": 1674,
+          "mean_db": -20.0,
+          "peak_db": -7.0,
+          "path": "assets/audio/human/fleurs-fi/lw-052-2.ogg",
+          "seconds": 4.4,
+          "bytes": 27543,
+          "sha256": "d7abb642c3ee528d2684151bf0dd8bc485d233054f9667fec9bac7c61512206d"
+        }
+      ]
+    },
+    {
+      "key": "lw-053",
+      "text_fi": "Sanomattakin on selvää,",
+      "clips": [
+        {
+          "split": "test",
+          "source_file": "8537407207877222517.wav",
+          "start": 0.62,
+          "end": 2.625,
+          "voice": "F5",
+          "sentence_id": 1994,
+          "mean_db": -20.0,
+          "peak_db": -4.0,
+          "path": "assets/audio/human/fleurs-fi/lw-053-1.ogg",
+          "seconds": 2.0,
+          "bytes": 15294,
+          "sha256": "e07a16f5f0d88f0a4ffda4732e416c5c2bc1faf539aeb16faee38ea137c1983d"
+        }
+      ]
+    },
+    {
+      "key": "lw-054",
+      "text_fi": "sateen määrä pysyy kutakuinkin samana läpi vuoden.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "1850651418835449270.wav",
+          "start": 4.875,
+          "end": 8.38,
+          "voice": "M6",
+          "sentence_id": 1034,
+          "mean_db": -19.9,
+          "peak_db": -1.0,
+          "path": "assets/audio/human/fleurs-fi/lw-054-1.ogg",
+          "seconds": 3.51,
+          "bytes": 22832,
+          "sha256": "118c8fbba871e946a38749d57ae1f7170841fd6fef1b7dff6b34e86db2309519"
+        }
+      ]
+    },
+    {
+      "key": "lw-055",
+      "text_fi": "pidä niitä sekä vakuutusyhtiösi yhteystietoja mukanasi.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "15087443386179658907.wav",
+          "start": 5.52,
+          "end": 10.79,
+          "voice": "F7",
+          "sentence_id": 795,
+          "mean_db": -20.3,
+          "peak_db": -1.0,
+          "path": "assets/audio/human/fleurs-fi/lw-055-1.ogg",
+          "seconds": 5.27,
+          "bytes": 33658,
+          "sha256": "17bc6a0d88d5c09c91b0c572df468e75239d640f7e60c330ef383771fb3faa16"
+        }
+      ]
+    },
+    {
+      "key": "lw-056",
+      "text_fi": "minkä vuoksi lentokenttä suljettiin kaupallisilta lennoilta.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "6798180948949832056.wav",
+          "start": 13.21,
+          "end": 16.75,
+          "voice": "F8",
+          "sentence_id": 3,
+          "mean_db": -21.7,
+          "peak_db": -0.8,
+          "path": "assets/audio/human/fleurs-fi/lw-056-1.ogg",
+          "seconds": 3.54,
+          "bytes": 23642,
+          "sha256": "a613e00d849014fbb7a07cf4c16955c6a3651f030b97855ec4b674b48e4ebc2c"
+        }
+      ]
+    },
+    {
+      "key": "lw-057",
+      "text_fi": "tai erittäin kylmien lämpötilojen mahdollisuus.",
+      "clips": [
+        {
+          "split": "test",
+          "source_file": "17647085646680555276.wav",
+          "start": 9.3,
+          "end": 12.25,
+          "voice": "F5",
+          "sentence_id": 1952,
+          "mean_db": -20.0,
+          "peak_db": -4.9,
+          "path": "assets/audio/human/fleurs-fi/lw-057-1.ogg",
+          "seconds": 2.95,
+          "bytes": 19232,
+          "sha256": "64a01f84e70ea875785e2c94ca61a412f4fd34f0c26a3834995a23be252d35df"
+        }
+      ]
+    },
+    {
+      "key": "lw-058",
+      "text_fi": "ja jakaa kokemuksia tulevien luokkien kanssa.",
+      "clips": [
+        {
+          "split": "test",
+          "source_file": "6653802575882350562.wav",
+          "start": 5.51,
+          "end": 8.33,
+          "voice": "F5",
+          "sentence_id": 1881,
+          "mean_db": -20.0,
+          "peak_db": -4.0,
+          "path": "assets/audio/human/fleurs-fi/lw-058-1.ogg",
+          "seconds": 2.82,
+          "bytes": 19899,
+          "sha256": "b52b34e393f01a74ceedc2ec4a6239817cca875e480b8c80e1437522d8cc67d5"
+        }
+      ]
+    },
+    {
+      "key": "lw-059",
+      "text_fi": "ja liikkuvat todella huomaamattomasti.",
+      "clips": [
+        {
+          "split": "dev",
+          "source_file": "6641169538325998343.wav",
+          "start": 4.945,
+          "end": 7.34,
+          "voice": "F5",
+          "sentence_id": 1614,
+          "mean_db": -20.0,
+          "peak_db": -3.4,
+          "path": "assets/audio/human/fleurs-fi/lw-059-1.ogg",
+          "seconds": 2.39,
+          "bytes": 16997,
+          "sha256": "3bd2b4e91acb421fa9d87d230f7251e4fb0401cf6075ecd1932a2c868467d27a"
+        }
+      ]
+    },
+    {
+      "key": "lw-060",
+      "text_fi": "jotka ovat mukavia ja tukevatekoisia.",
+      "clips": [
+        {
+          "split": "dev",
+          "source_file": "10211510569198874593.wav",
+          "start": 6.93,
+          "end": 9.32,
+          "voice": "F4",
+          "sentence_id": 1561,
+          "mean_db": -20.0,
+          "peak_db": -3.6,
+          "path": "assets/audio/human/fleurs-fi/lw-060-1.ogg",
+          "seconds": 2.39,
+          "bytes": 17056,
+          "sha256": "bc9e410dc8118c16856fb8e5805e7848643b926eb39dd7f904c8be3c0fec3885"
+        }
+      ]
+    },
+    {
+      "key": "lw-061",
+      "text_fi": "Luvat täytyy varata etukäteen.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "12006669091944519722.wav",
+          "start": 1.02,
+          "end": 3.72,
+          "voice": "M8",
+          "sentence_id": 735,
+          "mean_db": -20.0,
+          "peak_db": -2.4,
+          "path": "assets/audio/human/fleurs-fi/lw-061-1.ogg",
+          "seconds": 2.7,
+          "bytes": 20027,
+          "sha256": "83cc62a2cecb03c404b3b5f40f14cf09debef935555de190e79eda19845d6abf"
+        },
+        {
+          "split": "train",
+          "source_file": "16506894824344640941.wav",
+          "start": 0.45,
+          "end": 3.07,
+          "voice": "M11",
+          "sentence_id": 735,
+          "mean_db": -20.0,
+          "peak_db": -1.8,
+          "path": "assets/audio/human/fleurs-fi/lw-061-2.ogg",
+          "seconds": 2.62,
+          "bytes": 19165,
+          "sha256": "41f1c72928289486f038d449027ace2c9be391d78a8c61c077912ef67c2939c5"
+        }
+      ]
+    },
+    {
+      "key": "lw-062",
+      "text_fi": "ihmisten, kuninkaiden, tapojen ja historian välillä oli paljon eroja.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "18105193886160967879.wav",
+          "start": 6.39,
+          "end": 10.86,
+          "voice": "F6",
+          "sentence_id": 1345,
+          "mean_db": -20.0,
+          "peak_db": -4.1,
+          "path": "assets/audio/human/fleurs-fi/lw-062-1.ogg",
+          "seconds": 4.47,
+          "bytes": 28759,
+          "sha256": "d8e32dfc93bc493dc55f2f1448fb8b22c6550a625bb235362d75fc7d8f69babe"
+        }
+      ]
+    },
+    {
+      "key": "lw-063",
+      "text_fi": "joissa musiikin soittaminen jatkuu myöhään yöhön.",
+      "clips": [
+        {
+          "split": "test",
+          "source_file": "360491228416648651.wav",
+          "start": 7.555,
+          "end": 10.895,
+          "voice": "F1",
+          "sentence_id": 1771,
+          "mean_db": -20.0,
+          "peak_db": -4.5,
+          "path": "assets/audio/human/fleurs-fi/lw-063-1.ogg",
+          "seconds": 3.34,
+          "bytes": 22530,
+          "sha256": "af8a62c741736d614900c2b0f91f8ff939b678ab3e04cb87e3cd2568b4749c67"
+        }
+      ]
+    },
+    {
+      "key": "lw-064",
+      "text_fi": "joka tietää paljon erilaisista laivoista.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "1285700829131606615.wav",
+          "start": 6.07,
+          "end": 8.34,
+          "voice": "M2",
+          "sentence_id": 715,
+          "mean_db": -20.0,
+          "peak_db": -1.1,
+          "path": "assets/audio/human/fleurs-fi/lw-064-1.ogg",
+          "seconds": 2.27,
+          "bytes": 19904,
+          "sha256": "bb999b31487d638f5383d7e582cc41808062d5c11b915956ee0e6e00f65cd413"
+        }
+      ]
+    },
+    {
+      "key": "lw-065",
+      "text_fi": "sillä komeetat törmäsivät maapalloon kauan sitten.",
+      "clips": [
+        {
+          "split": "test",
+          "source_file": "17686728687863354491.wav",
+          "start": 6.44,
+          "end": 9.31,
+          "voice": "F4",
+          "sentence_id": 1882,
+          "mean_db": -20.0,
+          "peak_db": -4.4,
+          "path": "assets/audio/human/fleurs-fi/lw-065-1.ogg",
+          "seconds": 2.87,
+          "bytes": 19781,
+          "sha256": "60b0810e2f283f3d2675b3e08ab09d0ab1bfe32e9d6e2e0f6ee2cd9a588be238"
+        }
+      ]
+    },
+    {
+      "key": "lw-066",
+      "text_fi": "Toisaalta jäiset ja lumiset olosuhteet ovat tavallisia monissa maissa,",
+      "clips": [
+        {
+          "split": "test",
+          "source_file": "12018766719297018228.wav",
+          "start": 0.8,
+          "end": 4.99,
+          "voice": "F5",
+          "sentence_id": 1921,
+          "mean_db": -20.0,
+          "peak_db": -4.6,
+          "path": "assets/audio/human/fleurs-fi/lw-066-1.ogg",
+          "seconds": 4.19,
+          "bytes": 27876,
+          "sha256": "b66a48a90025b1804ca45fb1becfa785df07095db5ebea74a02ea3caf303c931"
+        }
+      ]
+    },
+    {
+      "key": "lw-067",
+      "text_fi": "sateiden päätyttyä huhtikuun paikkeilla.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "8062145284731850268.wav",
+          "start": 5.1,
+          "end": 7.655,
+          "voice": "F6",
+          "sentence_id": 450,
+          "mean_db": -20.0,
+          "peak_db": -3.4,
+          "path": "assets/audio/human/fleurs-fi/lw-067-1.ogg",
+          "seconds": 2.56,
+          "bytes": 18681,
+          "sha256": "bfade20eccb9ea5879554628b5237eebf68b3c8914a353057fb230f6ccd5a272"
+        }
+      ]
+    },
+    {
+      "key": "lw-068",
+      "text_fi": "Nykyisin monet saamelaiset työskentelevät moderneissa ammateissa.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "12913879603756468811.wav",
+          "start": 0.14,
+          "end": 4.87,
+          "voice": "M4",
+          "sentence_id": 1433,
+          "mean_db": -22.2,
+          "peak_db": -0.8,
+          "path": "assets/audio/human/fleurs-fi/lw-068-1.ogg",
+          "seconds": 4.73,
+          "bytes": 29945,
+          "sha256": "6d61dedacf861ad4223e8f00953ac3f05dc33107b7f5efa055eecfc70fb8360b"
+        }
+      ]
+    },
+    {
+      "key": "lw-069",
+      "text_fi": "Uusi järjestely voi tehdä tällaisesta vapaudesta lopun.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "9830011955100080081.wav",
+          "start": 0.555,
+          "end": 4.265,
+          "voice": "F10",
+          "sentence_id": 147,
+          "mean_db": -20.0,
+          "peak_db": -7.1,
+          "path": "assets/audio/human/fleurs-fi/lw-069-1.ogg",
+          "seconds": 3.71,
+          "bytes": 23643,
+          "sha256": "eb043d47e0991e1abb0fbb154144ea311ec1387ee919fb8eab0fe72e719e2631"
+        },
+        {
+          "split": "train",
+          "source_file": "10127913205480165348.wav",
+          "start": 1.605,
+          "end": 5.565,
+          "voice": "M5",
+          "sentence_id": 147,
+          "mean_db": -22.0,
+          "peak_db": -0.8,
+          "path": "assets/audio/human/fleurs-fi/lw-069-2.ogg",
+          "seconds": 3.96,
+          "bytes": 25080,
+          "sha256": "273ba94983c9b383a6aa1774c6a6a2e5b2f12d60559c4335a47f07ef957f8396"
+        }
+      ]
+    },
+    {
+      "key": "lw-070",
+      "text_fi": "jotka ovat kokemisen arvoisia.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "8775320282699932592.wav",
+          "start": 6.69,
+          "end": 8.58,
+          "voice": "M6",
+          "sentence_id": 809,
+          "mean_db": -20.4,
+          "peak_db": -0.9,
+          "path": "assets/audio/human/fleurs-fi/lw-070-1.ogg",
+          "seconds": 1.89,
+          "bytes": 15331,
+          "sha256": "1b0e0067c04c461c9ddab787a4c699e4f064e1767b9ded9761a8ea634f18dfb3"
+        }
+      ]
+    },
+    {
+      "key": "lw-071",
+      "text_fi": "ja sitä tulisikin käyttää ainoastaan siihen tarkoitukseen.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "8855643559351124886.wav",
+          "start": 13.195,
+          "end": 16.495,
+          "voice": "M7",
+          "sentence_id": 975,
+          "mean_db": -19.9,
+          "peak_db": -3.0,
+          "path": "assets/audio/human/fleurs-fi/lw-071-1.ogg",
+          "seconds": 3.3,
+          "bytes": 24852,
+          "sha256": "f032bba3bafc61cdedce24ee0ec9e8c94fc345f6dea6fe060a176dcd9217345c"
+        },
+        {
+          "split": "train",
+          "source_file": "13241575944686074468.wav",
+          "start": 16.895,
+          "end": 21.37,
+          "voice": "F7",
+          "sentence_id": 975,
+          "mean_db": -20.9,
+          "peak_db": -0.9,
+          "path": "assets/audio/human/fleurs-fi/lw-071-2.ogg",
+          "seconds": 4.48,
+          "bytes": 28878,
+          "sha256": "1eec8f7630aabb4291466b08de602c92e99b137a86f752d6796659f1be90402e"
+        }
+      ]
+    },
+    {
+      "key": "lw-072",
+      "text_fi": "Vesi on toinen esimerkki.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "4362283696032561916.wav",
+          "start": 1.5,
+          "end": 2.96,
+          "voice": "M1",
+          "sentence_id": 603,
+          "mean_db": -22.1,
+          "peak_db": -1.1,
+          "path": "assets/audio/human/fleurs-fi/lw-072-1.ogg",
+          "seconds": 1.46,
+          "bytes": 12628,
+          "sha256": "6d5d956a56270629ba07d76a09548d5a54225ff613421161e995890a4eff7de3"
+        }
+      ]
+    },
+    {
+      "key": "lw-073",
+      "text_fi": "Jo pitkään on tiedetty,",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "17062881818006684714.wav",
+          "start": 0.715,
+          "end": 2.45,
+          "voice": "F1",
+          "sentence_id": 1004,
+          "mean_db": -19.9,
+          "peak_db": -5.8,
+          "path": "assets/audio/human/fleurs-fi/lw-073-1.ogg",
+          "seconds": 1.74,
+          "bytes": 14227,
+          "sha256": "fe71bce05ba3cd3d89f4436fcd619ac245075d5a027d58cfa9b2d931fe5cc8d7"
+        },
+        {
+          "split": "train",
+          "source_file": "915835426519872548.wav",
+          "start": 0.815,
+          "end": 2.835,
+          "voice": "M6",
+          "sentence_id": 1004,
+          "mean_db": -20.0,
+          "peak_db": -1.3,
+          "path": "assets/audio/human/fleurs-fi/lw-073-2.ogg",
+          "seconds": 2.02,
+          "bytes": 14172,
+          "sha256": "37ffdd964aa67ddf6be9700a474e87c978fe7c381820fca12a2c085d847fc833"
+        }
+      ]
+    },
+    {
+      "key": "lw-074",
+      "text_fi": "Ajatellaan vain kahta vastausta, nimittäin oikeaa tai väärää.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "8201723840512479222.wav",
+          "start": 8.455,
+          "end": 13.99,
+          "voice": "F3",
+          "sentence_id": 627,
+          "mean_db": -22.1,
+          "peak_db": -1.1,
+          "path": "assets/audio/human/fleurs-fi/lw-074-1.ogg",
+          "seconds": 5.54,
+          "bytes": 34602,
+          "sha256": "bda520d41990a124e1522b38fa18231497d3a888f4ceead37315b4681d2f707c"
+        }
+      ]
+    },
+    {
+      "key": "lw-075",
+      "text_fi": "Tämä johtuu siitä,",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "1172998537449472103.wav",
+          "start": 1.795,
+          "end": 3.815,
+          "voice": "F7",
+          "sentence_id": 366,
+          "mean_db": -20.0,
+          "peak_db": -2.5,
+          "path": "assets/audio/human/fleurs-fi/lw-075-1.ogg",
+          "seconds": 2.02,
+          "bytes": 15096,
+          "sha256": "d485bd082ccaf3f005095ea90beecb8b24f1c310abd45a683e88e2504b8759e9"
+        }
+      ]
+    },
+    {
+      "key": "lw-076",
+      "text_fi": "Nämä suunnitelmat tehtiin kuitenkin tyhjiksi melkein yhdessä yössä,",
+      "clips": [
+        {
+          "split": "test",
+          "source_file": "15165199735521871675.wav",
+          "start": 1.32,
+          "end": 5.64,
+          "voice": "F5",
+          "sentence_id": 1937,
+          "mean_db": -20.0,
+          "peak_db": -3.2,
+          "path": "assets/audio/human/fleurs-fi/lw-076-1.ogg",
+          "seconds": 4.32,
+          "bytes": 28504,
+          "sha256": "81325528b61cc357528585a218ce1be96e54ed94d5a475f80335825eb891a4fb"
+        }
+      ]
+    },
+    {
+      "key": "lw-077",
+      "text_fi": "Useimmat kompleksin reunoilla olevat rakennukset on restauroitu,",
+      "clips": [
+        {
+          "split": "test",
+          "source_file": "6720179833033320173.wav",
+          "start": 0.7,
+          "end": 5.44,
+          "voice": "F5",
+          "sentence_id": 1768,
+          "mean_db": -20.0,
+          "peak_db": -4.5,
+          "path": "assets/audio/human/fleurs-fi/lw-077-1.ogg",
+          "seconds": 4.74,
+          "bytes": 30629,
+          "sha256": "5d64ed6796e6f08313df1432abfd462afc05b029e1591183c754b1644b56b7e3"
+        }
+      ]
+    },
+    {
+      "key": "lw-078",
+      "text_fi": "ja käytännössä kaikki osaavat espanjaa.",
+      "clips": [
+        {
+          "split": "test",
+          "source_file": "466185113738652869.wav",
+          "start": 9.455,
+          "end": 11.665,
+          "voice": "F5",
+          "sentence_id": 1813,
+          "mean_db": -20.0,
+          "peak_db": -2.3,
+          "path": "assets/audio/human/fleurs-fi/lw-078-1.ogg",
+          "seconds": 2.21,
+          "bytes": 16981,
+          "sha256": "b2a669a77403962ae65bd753c23ded378c59d0ad4ddd2229606894131e92ee59"
+        }
+      ]
+    },
+    {
+      "key": "lw-079",
+      "text_fi": "jonka ympärille suunnitella loman.",
+      "clips": [
+        {
+          "split": "dev",
+          "source_file": "14429520415941875760.wav",
+          "start": 4.105,
+          "end": 6.385,
+          "voice": "F5",
+          "sentence_id": 1624,
+          "mean_db": -20.0,
+          "peak_db": -1.7,
+          "path": "assets/audio/human/fleurs-fi/lw-079-1.ogg",
+          "seconds": 2.28,
+          "bytes": 16875,
+          "sha256": "6cdc6c0352c5bbfef5eeaffc71cc479fc65137f5510f93432d6d2e34d7af2a0f"
+        }
+      ]
+    },
+    {
+      "key": "lw-080",
+      "text_fi": "Hirvet eivät ole luonnostaan aggressiivisia, mutta puolustavat itseään epäillessään vaaraa.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "5992266166419136765.wav",
+          "start": 0.38,
+          "end": 4.98,
+          "voice": "M10",
+          "sentence_id": 800,
+          "mean_db": -20.5,
+          "peak_db": -1.0,
+          "path": "assets/audio/human/fleurs-fi/lw-080-1.ogg",
+          "seconds": 4.6,
+          "bytes": 32381,
+          "sha256": "de9082a2e9d0008355fa514fe11fc422f0ec6018474f39e48aefbab050ed03d2"
+        }
+      ]
+    },
+    {
+      "key": "lw-081",
+      "text_fi": "Siitä huolimatta voi odottaa hengästyvänsä,",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "17623094932960082787.wav",
+          "start": 1.035,
+          "end": 4.07,
+          "voice": "M7",
+          "sentence_id": 710,
+          "mean_db": -20.0,
+          "peak_db": -4.9,
+          "path": "assets/audio/human/fleurs-fi/lw-081-1.ogg",
+          "seconds": 3.04,
+          "bytes": 21659,
+          "sha256": "ee2530050fd0f003be71aed731d00d388825cfc074e8a094cb55ab85c508da79"
+        }
+      ]
+    },
+    {
+      "key": "lw-082",
+      "text_fi": "sen ympäristö on usein erilainen kuin ennen.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "5008003992892407182.wav",
+          "start": 16.185,
+          "end": 19.335,
+          "voice": "M7",
+          "sentence_id": 1456,
+          "mean_db": -20.0,
+          "peak_db": -2.7,
+          "path": "assets/audio/human/fleurs-fi/lw-082-1.ogg",
+          "seconds": 3.15,
+          "bytes": 22410,
+          "sha256": "6c849a5ae93ced585f80b2840b601c037f9aa9fa99236e035cf500846d66e4c8"
+        }
+      ]
+    },
+    {
+      "key": "lw-083",
+      "text_fi": "että luokalle voi helposti luoda oman sivun,",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "12896777286954544223.wav",
+          "start": 5.155,
+          "end": 7.79,
+          "voice": "M7",
+          "sentence_id": 506,
+          "mean_db": -20.0,
+          "peak_db": -3.2,
+          "path": "assets/audio/human/fleurs-fi/lw-083-1.ogg",
+          "seconds": 2.63,
+          "bytes": 19432,
+          "sha256": "97eed3b21762e9491fc37c26500b91fea0526db90155cdedb59bb7c72fac4e4f"
+        }
+      ]
+    },
+    {
+      "key": "lw-084",
+      "text_fi": "mutta niistä voi olla joissakin tilanteissa hyötyä.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "13548393251778140288.wav",
+          "start": 4.62,
+          "end": 7.27,
+          "voice": "M3",
+          "sentence_id": 885,
+          "mean_db": -20.0,
+          "peak_db": -1.6,
+          "path": "assets/audio/human/fleurs-fi/lw-084-1.ogg",
+          "seconds": 2.65,
+          "bytes": 20127,
+          "sha256": "db2d66950e49582a8a6ab6a3027135b48696dcda3c1664e00ead1b3b2f191585"
+        },
+        {
+          "split": "train",
+          "source_file": "9578107418483155862.wav",
+          "start": 5.1,
+          "end": 8.5,
+          "voice": "M8",
+          "sentence_id": 885,
+          "mean_db": -19.9,
+          "peak_db": -2.7,
+          "path": "assets/audio/human/fleurs-fi/lw-084-2.ogg",
+          "seconds": 3.4,
+          "bytes": 22542,
+          "sha256": "1be7dfd3a45e1ca0a401ab3ba8709cac18d837d49347f5efcaf2f278b5dc5c2d"
+        }
+      ]
+    },
+    {
+      "key": "lw-085",
+      "text_fi": "Kannattaa hankkia näöntarkastus kotiin, etenkin jos vakuutus kattaa sen,",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "7603044007008122383.wav",
+          "start": 0.685,
+          "end": 5.72,
+          "voice": "F6",
+          "sentence_id": 806,
+          "mean_db": -20.0,
+          "peak_db": -4.6,
+          "path": "assets/audio/human/fleurs-fi/lw-085-1.ogg",
+          "seconds": 5.04,
+          "bytes": 32846,
+          "sha256": "6263029b6f1b8b2e6d2f2fc35ddb24c0d2e24d0c22079b1c070b21b95015bda9"
+        }
+      ]
+    },
+    {
+      "key": "lw-086",
+      "text_fi": "lämpötila laskee harvoin pakkasen puolelle,",
+      "clips": [
+        {
+          "split": "dev",
+          "source_file": "1142769246415824534.wav",
+          "start": 3.615,
+          "end": 6.845,
+          "voice": "F1",
+          "sentence_id": 1574,
+          "mean_db": -20.0,
+          "peak_db": -4.9,
+          "path": "assets/audio/human/fleurs-fi/lw-086-1.ogg",
+          "seconds": 3.23,
+          "bytes": 21337,
+          "sha256": "1206f44777ce0c1666e24c8a39be557a23509a291ed3e0dccfaf9d32abe643af"
+        }
+      ]
+    },
+    {
+      "key": "lw-087",
+      "text_fi": "Ota siis vaari viranomaisten neuvoista,",
+      "clips": [
+        {
+          "split": "test",
+          "source_file": "12556810000154160993.wav",
+          "start": 2.335,
+          "end": 5.065,
+          "voice": "M1",
+          "sentence_id": 1959,
+          "mean_db": -25.5,
+          "peak_db": -1.7,
+          "path": "assets/audio/human/fleurs-fi/lw-087-1.ogg",
+          "seconds": 2.73,
+          "bytes": 19844,
+          "sha256": "202862e82273281ab176576724fd023a359ec16662029cb9c1f53c79c7ea71be"
+        },
+        {
+          "split": "test",
+          "source_file": "7725019282970505711.wav",
+          "start": 1.28,
+          "end": 3.565,
+          "voice": "F4",
+          "sentence_id": 1959,
+          "mean_db": -20.0,
+          "peak_db": -6.8,
+          "path": "assets/audio/human/fleurs-fi/lw-087-2.ogg",
+          "seconds": 2.29,
+          "bytes": 17274,
+          "sha256": "97f5e64c63c1f96d9ae4871976cfddb5e59226f8fd43fbbf47646fe2ae7a81e4"
+        }
+      ]
+    },
+    {
+      "key": "lw-088",
+      "text_fi": "että matkustajien tarvitsee tottua uuteen maahan.",
+      "clips": [
+        {
+          "split": "dev",
+          "source_file": "12832095459673226240.wav",
+          "start": 7.745,
+          "end": 10.975,
+          "voice": "F5",
+          "sentence_id": 1592,
+          "mean_db": -20.0,
+          "peak_db": -1.3,
+          "path": "assets/audio/human/fleurs-fi/lw-088-1.ogg",
+          "seconds": 3.23,
+          "bytes": 22882,
+          "sha256": "9918397f7c3b26621481c86e710d352ecc2778bb586026a8b382462083b82492"
+        }
+      ]
+    },
+    {
+      "key": "lw-089",
+      "text_fi": "Se pelaaja voittaa, joka tarvitsee vähiten lyöntejä radan suorittamiseen.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "3971877323044110009.wav",
+          "start": 0.9,
+          "end": 5.28,
+          "voice": "M2",
+          "sentence_id": 533,
+          "mean_db": -20.9,
+          "peak_db": -1.2,
+          "path": "assets/audio/human/fleurs-fi/lw-089-1.ogg",
+          "seconds": 4.38,
+          "bytes": 31963,
+          "sha256": "2384c7aba8617352fdc65b7d6880f0b2258b4abab913adb8a3d69b44d4d6947b"
+        },
+        {
+          "split": "train",
+          "source_file": "12491834023033571500.wav",
+          "start": 1.99,
+          "end": 6.57,
+          "voice": "F11",
+          "sentence_id": 533,
+          "mean_db": -19.9,
+          "peak_db": -0.9,
+          "path": "assets/audio/human/fleurs-fi/lw-089-2.ogg",
+          "seconds": 4.58,
+          "bytes": 30718,
+          "sha256": "85631ddf0795c24fc08d7314c0d5c8b80a79a0dab7032175ac98b6fe6ac21f99"
+        }
+      ]
+    },
+    {
+      "key": "lw-090",
+      "text_fi": "joten tässä vaiheessa tarvitaan sinua.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "783349644275922726.wav",
+          "start": 11.04,
+          "end": 13.32,
+          "voice": "F13",
+          "sentence_id": 1009,
+          "mean_db": -20.0,
+          "peak_db": -2.0,
+          "path": "assets/audio/human/fleurs-fi/lw-090-1.ogg",
+          "seconds": 2.28,
+          "bytes": 16651,
+          "sha256": "a07cf40ae000e1f3f57cc5be777c33874237c6fded151a24a9506c082e6fe0ab"
+        }
+      ]
+    },
+    {
+      "key": "lw-091",
+      "text_fi": "on merkitystä niille, jotka soittavat sinulle.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "16683902288970997800.wav",
+          "start": 11.145,
+          "end": 13.995,
+          "voice": "M8",
+          "sentence_id": 914,
+          "mean_db": -20.0,
+          "peak_db": -1.5,
+          "path": "assets/audio/human/fleurs-fi/lw-091-1.ogg",
+          "seconds": 2.85,
+          "bytes": 20503,
+          "sha256": "85be5436c5996549db0a5be5c6f1ff1be325c73ff35c25911eeaa361ab766dc5"
+        }
+      ]
+    },
+    {
+      "key": "lw-092",
+      "text_fi": "koska se on lain mukaan ensimmäinen virallinen kieli.",
+      "clips": [
+        {
+          "split": "dev",
+          "source_file": "4981519739424186436.wav",
+          "start": 4.18,
+          "end": 7.07,
+          "voice": "F5",
+          "sentence_id": 1619,
+          "mean_db": -20.0,
+          "peak_db": -2.3,
+          "path": "assets/audio/human/fleurs-fi/lw-092-1.ogg",
+          "seconds": 2.89,
+          "bytes": 21233,
+          "sha256": "3c638c072c11ad03fa6e1e5a07537b50360b6cc2fd9bbff691b5592c2af9ab26"
+        }
+      ]
+    },
+    {
+      "key": "lw-093",
+      "text_fi": "on ehdottoman tärkeää ottaa mukaan tarpeeksi lämmintä vaatetusta.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "3267629029904793919.wav",
+          "start": 8.19,
+          "end": 12.31,
+          "voice": "M3",
+          "sentence_id": 657,
+          "mean_db": -20.0,
+          "peak_db": -1.0,
+          "path": "assets/audio/human/fleurs-fi/lw-093-1.ogg",
+          "seconds": 4.12,
+          "bytes": 29558,
+          "sha256": "301373d4d98fa22cab392c706220dd01ef6debf5e6eede3ba936a383d24cff88"
+        }
+      ]
+    },
+    {
+      "key": "lw-094",
+      "text_fi": "Onneksi kuskit käyttäytyvät suhteellisen yhdenmukaisesti.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "931861969577445091.wav",
+          "start": 0.68,
+          "end": 4.74,
+          "voice": "F1",
+          "sentence_id": 1472,
+          "mean_db": -20.0,
+          "peak_db": -4.7,
+          "path": "assets/audio/human/fleurs-fi/lw-094-1.ogg",
+          "seconds": 4.06,
+          "bytes": 27629,
+          "sha256": "517f5e5bbc0bc3e8b43501974f873d284fad3257c18288a622fbbcd2a04504a7"
+        }
+      ]
+    },
+    {
+      "key": "lw-095",
+      "text_fi": "ja muualla maailmassa,",
+      "clips": [
+        {
+          "split": "test",
+          "source_file": "2725949890731695943.wav",
+          "start": 3.105,
+          "end": 4.625,
+          "voice": "F5",
+          "sentence_id": 1840,
+          "mean_db": -20.0,
+          "peak_db": -5.9,
+          "path": "assets/audio/human/fleurs-fi/lw-095-1.ogg",
+          "seconds": 1.52,
+          "bytes": 11741,
+          "sha256": "c8de48dd907a79c21c889294b7b70b1d002328038f94b0731acabe0ae2a839cb"
+        }
+      ]
+    },
+    {
+      "key": "lw-096",
+      "text_fi": "joita voi olla hankala saada.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "15425787024992327418.wav",
+          "start": 15.19,
+          "end": 17.68,
+          "voice": "F14",
+          "sentence_id": 946,
+          "mean_db": -19.9,
+          "peak_db": -2.1,
+          "path": "assets/audio/human/fleurs-fi/lw-096-1.ogg",
+          "seconds": 2.49,
+          "bytes": 17608,
+          "sha256": "2d34aa3e68573ff3a77f06465e13a29670130f16878e17159c94bd6b916817fd"
+        }
+      ]
+    },
+    {
+      "key": "lw-097",
+      "text_fi": "Luultavasti sinun ei kuitenkaan tarvitse murehtia tätä,",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "6078665595780262797.wav",
+          "start": 0.72,
+          "end": 4.475,
+          "voice": "M7",
+          "sentence_id": 705,
+          "mean_db": -20.0,
+          "peak_db": -2.5,
+          "path": "assets/audio/human/fleurs-fi/lw-097-1.ogg",
+          "seconds": 3.75,
+          "bytes": 25428,
+          "sha256": "9ee861656836aad22c38ae2db71a8a84654f54465bc86fce54980b85c3e2851b"
+        },
+        {
+          "split": "train",
+          "source_file": "17429782291341761331.wav",
+          "start": 0.075,
+          "end": 3.535,
+          "voice": "F6",
+          "sentence_id": 705,
+          "mean_db": -20.0,
+          "peak_db": -5.0,
+          "path": "assets/audio/human/fleurs-fi/lw-097-2.ogg",
+          "seconds": 3.46,
+          "bytes": 24235,
+          "sha256": "ff03a58647f049bfafabe47dfd4a74bc1f31d60153a1ab7cacee2c2798b9bab8"
+        }
+      ]
+    },
+    {
+      "key": "lw-099",
+      "text_fi": "Alkuperäinen populaatio ei ole muuttunut ollenkaan,",
+      "clips": [
+        {
+          "split": "dev",
+          "source_file": "11062007931215888709.wav",
+          "start": 2.255,
+          "end": 4.725,
+          "voice": "M1",
+          "sentence_id": 1599,
+          "mean_db": -25.6,
+          "peak_db": -1.1,
+          "path": "assets/audio/human/fleurs-fi/lw-099-1.ogg",
+          "seconds": 2.47,
+          "bytes": 19683,
+          "sha256": "f17c58fe7a100d4676e7d06820814d8f07d5282b92e136d13e608530783aa0ec"
+        }
+      ]
+    },
+    {
+      "key": "lw-100",
+      "text_fi": "Koska myrsky on kaukana rannikolta,",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "5552703954926414722.wav",
+          "start": 2.045,
+          "end": 4.47,
+          "voice": "F7",
+          "sentence_id": 327,
+          "mean_db": -23.3,
+          "peak_db": -0.8,
+          "path": "assets/audio/human/fleurs-fi/lw-100-1.ogg",
+          "seconds": 2.42,
+          "bytes": 17765,
+          "sha256": "1b2b6d98eede048a2b3a492247b303a9b3e3960812034a71192d17dc306c0c4e"
+        }
+      ]
+    },
+    {
+      "key": "lw-101",
+      "text_fi": "Luottokortit eivät todennäköisesti kelpaa ulkosaarilla,",
+      "clips": [
+        {
+          "split": "test",
+          "source_file": "12858786089943604139.wav",
+          "start": 2.04,
+          "end": 5.44,
+          "voice": "M1",
+          "sentence_id": 1774,
+          "mean_db": -24.1,
+          "peak_db": -1.2,
+          "path": "assets/audio/human/fleurs-fi/lw-101-1.ogg",
+          "seconds": 3.4,
+          "bytes": 25315,
+          "sha256": "93ab4ce51e407c24da680b7769e3e82f44d3f48490f9247f2448e6952ae5f147"
+        },
+        {
+          "split": "test",
+          "source_file": "9999746452811655576.wav",
+          "start": 0.785,
+          "end": 4.91,
+          "voice": "F1",
+          "sentence_id": 1774,
+          "mean_db": -19.9,
+          "peak_db": -1.9,
+          "path": "assets/audio/human/fleurs-fi/lw-101-2.ogg",
+          "seconds": 4.12,
+          "bytes": 27001,
+          "sha256": "ddc07d0787502656f47fcf8c1270f7c641107862381792d24304f4ed9c657310"
+        }
+      ]
+    },
+    {
+      "key": "lw-102",
+      "text_fi": "Se tekee liikkumisesta huomattavasti helpompaa.",
+      "clips": [
+        {
+          "split": "test",
+          "source_file": "2507074115410440361.wav",
+          "start": 14.74,
+          "end": 16.94,
+          "voice": "M1",
+          "sentence_id": 1753,
+          "mean_db": -25.8,
+          "peak_db": -0.8,
+          "path": "assets/audio/human/fleurs-fi/lw-102-1.ogg",
+          "seconds": 2.2,
+          "bytes": 16844,
+          "sha256": "80e85886520936dd08e71367018e5045a2d6cb7efe4464d10893e046e2fa2f1a"
+        }
+      ]
+    },
+    {
+      "key": "lw-103",
+      "text_fi": "Et tarvitse erillistä viisumia,",
+      "clips": [
+        {
+          "split": "test",
+          "source_file": "16282148397858695978.wav",
+          "start": 0.805,
+          "end": 3.035,
+          "voice": "F5",
+          "sentence_id": 1981,
+          "mean_db": -19.9,
+          "peak_db": -2.7,
+          "path": "assets/audio/human/fleurs-fi/lw-103-1.ogg",
+          "seconds": 2.23,
+          "bytes": 17419,
+          "sha256": "299b4d254b2d066e87b095a6d215f33b54eb62abdd858f282acf70ae785a23fa"
+        }
+      ]
+    },
+    {
+      "key": "lw-104",
+      "text_fi": "ystävällinen ele, joka merkitsee tervehtimistä.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "10411365078576172772.wav",
+          "start": 5.715,
+          "end": 8.995,
+          "voice": "F3",
+          "sentence_id": 974,
+          "mean_db": -22.7,
+          "peak_db": -1.0,
+          "path": "assets/audio/human/fleurs-fi/lw-104-1.ogg",
+          "seconds": 3.28,
+          "bytes": 24026,
+          "sha256": "efcf97b6c927133cc3f8d93a338e73728488e42d58d841f5da692dd995fa10b9"
+        }
+      ]
+    },
+    {
+      "key": "lw-105",
+      "text_fi": "ja siellä voi muodostua nopea virtaus syvään veteen.",
+      "clips": [
+        {
+          "split": "test",
+          "source_file": "5133697225241529621.wav",
+          "start": 7.5,
+          "end": 11.92,
+          "voice": "F1",
+          "sentence_id": 1717,
+          "mean_db": -20.0,
+          "peak_db": -3.6,
+          "path": "assets/audio/human/fleurs-fi/lw-105-1.ogg",
+          "seconds": 4.42,
+          "bytes": 28167,
+          "sha256": "2cfe7cf7900a1201f3288f041fcf5c0d4c7bed206cede13fb8a3d396c9c8f4bd"
+        }
+      ]
+    },
+    {
+      "key": "lw-106",
+      "text_fi": "jotka vaihtuvat päivittäin.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "6554550529679849891.wav",
+          "start": 8.61,
+          "end": 10.0,
+          "voice": "M1",
+          "sentence_id": 575,
+          "mean_db": -27.7,
+          "peak_db": -1.1,
+          "path": "assets/audio/human/fleurs-fi/lw-106-1.ogg",
+          "seconds": 1.39,
+          "bytes": 12287,
+          "sha256": "d11c57bef2cb0d9b1f16cf570c9d5b77168c51bf43260b70bc5918a2c7af7503"
+        }
+      ]
+    },
+    {
+      "key": "lw-107",
+      "text_fi": "ja sitten paluu kotiin.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "6369923032170777451.wav",
+          "start": 14.41,
+          "end": 16.05,
+          "voice": "F3",
+          "sentence_id": 666,
+          "mean_db": -20.5,
+          "peak_db": -0.9,
+          "path": "assets/audio/human/fleurs-fi/lw-107-1.ogg",
+          "seconds": 1.64,
+          "bytes": 12947,
+          "sha256": "657a54d0079ec4174842692e8889e73c6f8c96218afe890bed253e38074de62c"
+        }
+      ]
+    },
+    {
+      "key": "lw-108",
+      "text_fi": "mikä pitää sen turvassa mahdollisilta uhilta.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "17432907782611741619.wav",
+          "start": 5.05,
+          "end": 7.13,
+          "voice": "M1",
+          "sentence_id": 581,
+          "mean_db": -24.6,
+          "peak_db": -1.0,
+          "path": "assets/audio/human/fleurs-fi/lw-108-1.ogg",
+          "seconds": 2.08,
+          "bytes": 17716,
+          "sha256": "582dd8990f039651ac6dfbaa52fa5c5d8cd9568d601346c63866504679f27fe8"
+        }
+      ]
+    },
+    {
+      "key": "lw-109",
+      "text_fi": "ja vetää viisi kertaa niin voimakkaasti kuin vahva ihminen.",
+      "clips": [
+        {
+          "split": "test",
+          "source_file": "8505785240455617654.wav",
+          "start": 8.505,
+          "end": 12.05,
+          "voice": "F5",
+          "sentence_id": 1680,
+          "mean_db": -20.0,
+          "peak_db": -1.5,
+          "path": "assets/audio/human/fleurs-fi/lw-109-1.ogg",
+          "seconds": 3.54,
+          "bytes": 24813,
+          "sha256": "968102dd5f5f20b4416b93b27c6afe16016f6dab10bc773d0bead1550eec0234"
+        }
+      ]
+    },
+    {
+      "key": "lw-110",
+      "text_fi": "Vähitellen kuitenkin ymmärrettiin,",
+      "clips": [
+        {
+          "split": "test",
+          "source_file": "8309551646440526727.wav",
+          "start": 6.595,
+          "end": 9.02,
+          "voice": "F1",
+          "sentence_id": 1809,
+          "mean_db": -19.9,
+          "peak_db": -7.0,
+          "path": "assets/audio/human/fleurs-fi/lw-110-1.ogg",
+          "seconds": 2.42,
+          "bytes": 16935,
+          "sha256": "6b85eb4834aa876ebee40aeb1b32075a654c3b5d82e3c18c96e1b1ce8928a5d7"
+        }
+      ]
+    },
+    {
+      "key": "lw-111",
+      "text_fi": "jotta kaikki istuimet täyttyisivät.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "6078665595780262797.wav",
+          "start": 7.635,
+          "end": 10.32,
+          "voice": "M7",
+          "sentence_id": 705,
+          "mean_db": -22.0,
+          "peak_db": -1.0,
+          "path": "assets/audio/human/fleurs-fi/lw-111-1.ogg",
+          "seconds": 2.69,
+          "bytes": 19464,
+          "sha256": "0e5c88b1be044701789868ac3dff470c9c5308a8dd7e13af2dc7c1c7b35b4690"
+        }
+      ]
+    },
+    {
+      "key": "lw-112",
+      "text_fi": "Tämä tekee laista kuitenkin paljon epäselvemmän,",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "11335773072491131095.wav",
+          "start": 9.885,
+          "end": 13.345,
+          "voice": "F7",
+          "sentence_id": 836,
+          "mean_db": -20.0,
+          "peak_db": -5.1,
+          "path": "assets/audio/human/fleurs-fi/lw-112-1.ogg",
+          "seconds": 3.46,
+          "bytes": 23482,
+          "sha256": "7a24f5bfd1565b1e889df491fab78c642edbff28b4d5b607dec268dd8f6cd3ac"
+        }
+      ]
+    },
+    {
+      "key": "lw-113",
+      "text_fi": "vaikka poliittiset neuvottelut ovat epäonnistuneet.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "7625874183605049888.wav",
+          "start": 7.37,
+          "end": 10.53,
+          "voice": "M5",
+          "sentence_id": 1030,
+          "mean_db": -20.9,
+          "peak_db": -1.0,
+          "path": "assets/audio/human/fleurs-fi/lw-113-1.ogg",
+          "seconds": 3.16,
+          "bytes": 21367,
+          "sha256": "90a5cf4659b9f1661d002f115f590e5b0bfd69a2cb63bccdd8ceea7adf2ed7a3"
+        }
+      ]
+    },
+    {
+      "key": "lw-114",
+      "text_fi": "kaikkein pyhin, johon vain papit saivat mennä.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "1694941011648452698.wav",
+          "start": 5.77,
+          "end": 8.595,
+          "voice": "M2",
+          "sentence_id": 1006,
+          "mean_db": -24.7,
+          "peak_db": -0.7,
+          "path": "assets/audio/human/fleurs-fi/lw-114-1.ogg",
+          "seconds": 2.83,
+          "bytes": 22373,
+          "sha256": "bf64fa1da572d07f5be8bd2a044b9dcc12b6a0bb5d0c010883954be5c6423b77"
+        }
+      ]
+    },
+    {
+      "key": "lw-115",
+      "text_fi": "jotka sijaitsevat pääosin näillä alueilla.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "11127977559283911772.wav",
+          "start": 9.055,
+          "end": 11.215,
+          "voice": "F12",
+          "sentence_id": 889,
+          "mean_db": -19.9,
+          "peak_db": -4.9,
+          "path": "assets/audio/human/fleurs-fi/lw-115-1.ogg",
+          "seconds": 2.16,
+          "bytes": 16451,
+          "sha256": "5ed3b4fad59daa52de31c53e6cf763afe4afc077a24c8c33adc94dfd7dae745f"
+        }
+      ]
+    },
+    {
+      "key": "lw-116",
+      "text_fi": "evakuoitiin lähemmäs sata asukasta.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "8538942972626423203.wav",
+          "start": 2.245,
+          "end": 4.555,
+          "voice": "F13",
+          "sentence_id": 214,
+          "mean_db": -20.0,
+          "peak_db": -1.5,
+          "path": "assets/audio/human/fleurs-fi/lw-116-1.ogg",
+          "seconds": 2.31,
+          "bytes": 16423,
+          "sha256": "8e0172597ec5201c78c0487766a0bbb04ce3e2c7956d245bff21e9fb8c2b0c2c"
+        }
+      ]
+    },
+    {
+      "key": "lw-117",
+      "text_fi": "joten antakaa niille tilaa.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "16928180850746985563.wav",
+          "start": 9.86,
+          "end": 11.61,
+          "voice": "M6",
+          "sentence_id": 1101,
+          "mean_db": -20.3,
+          "peak_db": -1.0,
+          "path": "assets/audio/human/fleurs-fi/lw-117-1.ogg",
+          "seconds": 1.75,
+          "bytes": 14148,
+          "sha256": "47b8edfa6b22353cf0d6163ae74dd438f901ebf202b25f18672ed4ca59e58de1"
+        }
+      ]
+    },
+    {
+      "key": "lw-118",
+      "text_fi": "kun saatavilla oleva ruoka on vähentynyt.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "6554550529679849891.wav",
+          "start": 3.34,
+          "end": 5.57,
+          "voice": "M1",
+          "sentence_id": 575,
+          "mean_db": -24.6,
+          "peak_db": -1.0,
+          "path": "assets/audio/human/fleurs-fi/lw-118-1.ogg",
+          "seconds": 2.23,
+          "bytes": 18246,
+          "sha256": "160c4cf6bf2a7bed04ab5fb63f8b918e1d3af7e9e95229d50b51adee46d6b8ea"
+        }
+      ]
+    },
+    {
+      "key": "lw-119",
+      "text_fi": "Joka kerta, kun harjoittelimme sitä, liikutuin sydänjuuriani myöten.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "6147252591646835675.wav",
+          "start": 1.46,
+          "end": 6.07,
+          "voice": "F8",
+          "sentence_id": 1267,
+          "mean_db": -22.5,
+          "peak_db": -0.9,
+          "path": "assets/audio/human/fleurs-fi/lw-119-1.ogg",
+          "seconds": 4.61,
+          "bytes": 28908,
+          "sha256": "b4cd49d5822124f6d38c873ee5563b12412145d591e75502e402d0bd20b1f546"
+        }
+      ]
+    },
+    {
+      "key": "lw-120",
+      "text_fi": "Joulu on yksi kristinuskon tärkeimmistä juhlapyhistä,",
+      "clips": [
+        {
+          "split": "dev",
+          "source_file": "6708026218921797461.wav",
+          "start": 0.87,
+          "end": 4.78,
+          "voice": "F4",
+          "sentence_id": 1553,
+          "mean_db": -19.9,
+          "peak_db": -0.7,
+          "path": "assets/audio/human/fleurs-fi/lw-120-1.ogg",
+          "seconds": 3.91,
+          "bytes": 26108,
+          "sha256": "f353d1f5730b57c5e298166aab1e38360b6623a2679589d1d23124714de92222"
+        }
+      ]
+    },
+    {
+      "key": "lw-121",
+      "text_fi": "Muita ehdokkuuksia olivat muun muassa: paras elokuva,",
+      "clips": [
+        {
+          "split": "test",
+          "source_file": "3377865614839256438.wav",
+          "start": 0.74,
+          "end": 5.19,
+          "voice": "F1",
+          "sentence_id": 1789,
+          "mean_db": -20.0,
+          "peak_db": -5.9,
+          "path": "assets/audio/human/fleurs-fi/lw-121-1.ogg",
+          "seconds": 4.45,
+          "bytes": 27658,
+          "sha256": "05e4368f54f449ecc79c1c0989b6662b8e3d6220ddf21e8bb2d2efd53dc77237"
+        }
+      ]
+    },
+    {
+      "key": "lw-122",
+      "text_fi": "Jokainen ohjelma sisälsi myös suosituksia kirjoista,",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "16160763681234623220.wav",
+          "start": 1.415,
+          "end": 4.465,
+          "voice": "M3",
+          "sentence_id": 40,
+          "mean_db": -20.2,
+          "peak_db": -0.8,
+          "path": "assets/audio/human/fleurs-fi/lw-122-1.ogg",
+          "seconds": 3.05,
+          "bytes": 23102,
+          "sha256": "cc7f23c00325c5c09854e4937083484b64e40a7f19442cc5e4506700a00501e0"
+        }
+      ]
+    },
+    {
+      "key": "lw-123",
+      "text_fi": "Noin puolet väestöstä puhuu mieluummin katalaania,",
+      "clips": [
+        {
+          "split": "test",
+          "source_file": "16830936892744233785.wav",
+          "start": 5.18,
+          "end": 7.81,
+          "voice": "M1",
+          "sentence_id": 1813,
+          "mean_db": -26.9,
+          "peak_db": -1.0,
+          "path": "assets/audio/human/fleurs-fi/lw-123-1.ogg",
+          "seconds": 2.63,
+          "bytes": 20063,
+          "sha256": "0390f95c46ef9e73a909f30ee1fb1b79059d14efba5db18e68f629265cae4b53"
+        },
+        {
+          "split": "test",
+          "source_file": "466185113738652869.wav",
+          "start": 4.41,
+          "end": 7.56,
+          "voice": "F5",
+          "sentence_id": 1813,
+          "mean_db": -20.0,
+          "peak_db": -4.1,
+          "path": "assets/audio/human/fleurs-fi/lw-123-2.ogg",
+          "seconds": 3.15,
+          "bytes": 21021,
+          "sha256": "8e7115afca7a39acda8a4acdb7aacd20b61ff5be4d0887e561f8414de7ac994d"
+        }
+      ]
+    },
+    {
+      "key": "lw-124",
+      "text_fi": "kun auto kääntyi sen eteen.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "8858234975047201514.wav",
+          "start": 8.435,
+          "end": 10.275,
+          "voice": "M6",
+          "sentence_id": 188,
+          "mean_db": -20.1,
+          "peak_db": -1.0,
+          "path": "assets/audio/human/fleurs-fi/lw-124-1.ogg",
+          "seconds": 1.84,
+          "bytes": 15013,
+          "sha256": "aacde06ba893129e5764e37ec21345310bdbe1bd252eee84c49e81d669896b43"
+        }
+      ]
+    },
+    {
+      "key": "lw-125",
+      "text_fi": "pysähtyvät päivän ajaksi leiriin.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "15427332283807012324.wav",
+          "start": 4.7,
+          "end": 7.4,
+          "voice": "M4",
+          "sentence_id": 574,
+          "mean_db": -21.2,
+          "peak_db": -0.9,
+          "path": "assets/audio/human/fleurs-fi/lw-125-1.ogg",
+          "seconds": 2.7,
+          "bytes": 19300,
+          "sha256": "b7f92a1d0b8002eb77a547c780dc67ee55e54ed71c17b344c87e79b4648b769d"
+        }
+      ]
+    },
+    {
+      "key": "lw-126",
+      "text_fi": "mutta toisilla reiteillä ja pienemmillä yhtiöillä oli ongelma.",
+      "clips": [
+        {
+          "split": "test",
+          "source_file": "15759036226775845792.wav",
+          "start": 4.69,
+          "end": 8.68,
+          "voice": "F5",
+          "sentence_id": 1691,
+          "mean_db": -20.0,
+          "peak_db": -1.2,
+          "path": "assets/audio/human/fleurs-fi/lw-126-1.ogg",
+          "seconds": 3.99,
+          "bytes": 26714,
+          "sha256": "24e31f56d1895e7fa9b9853651de3b06f4216f0cb90e874f2821947856dca9ae"
+        }
+      ]
+    },
+    {
+      "key": "lw-127",
+      "text_fi": "Tavat, lait, ruoka, liikenne, majoitus,",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "18221136123434568184.wav",
+          "start": 5.605,
+          "end": 8.895,
+          "voice": "M3",
+          "sentence_id": 820,
+          "mean_db": -20.2,
+          "peak_db": -0.9,
+          "path": "assets/audio/human/fleurs-fi/lw-127-1.ogg",
+          "seconds": 3.29,
+          "bytes": 23042,
+          "sha256": "d0c752246529d6449bc5f61bc9b425288b1b4fa1cc4d9d1bd3375c674c1ca21d"
+        }
+      ]
+    },
+    {
+      "key": "lw-128",
+      "text_fi": "Uiminen on turvallista.",
+      "clips": [
+        {
+          "split": "test",
+          "source_file": "9949607771609525025.wav",
+          "start": 6.86,
+          "end": 8.48,
+          "voice": "F4",
+          "sentence_id": 1944,
+          "mean_db": -19.9,
+          "peak_db": -6.2,
+          "path": "assets/audio/human/fleurs-fi/lw-128-1.ogg",
+          "seconds": 1.62,
+          "bytes": 12613,
+          "sha256": "44db05f5247bc5485e3b8795145df391bbc618ce7981338a61d461e4a04d027b"
+        }
+      ]
+    },
+    {
+      "key": "lw-129",
+      "text_fi": "jota ihmiset hengittävät ulos.",
+      "clips": [
+        {
+          "split": "test",
+          "source_file": "1167479878340325060.wav",
+          "start": 7.66,
+          "end": 9.81,
+          "voice": "F1",
+          "sentence_id": 1867,
+          "mean_db": -20.0,
+          "peak_db": -3.5,
+          "path": "assets/audio/human/fleurs-fi/lw-129-1.ogg",
+          "seconds": 2.15,
+          "bytes": 16235,
+          "sha256": "bcb0e47dd8e64f2186c39f3f571d23545b49fd08b531b8ef5527a9db40030af2"
+        }
+      ]
+    },
+    {
+      "key": "lw-130",
+      "text_fi": "Jotkut potilaat ovat saattaneet saada tartunnan sairaalassa,",
+      "clips": [
+        {
+          "split": "dev",
+          "source_file": "5706759781452752683.wav",
+          "start": 3.105,
+          "end": 6.98,
+          "voice": "F3",
+          "sentence_id": 1564,
+          "mean_db": -21.0,
+          "peak_db": -1.0,
+          "path": "assets/audio/human/fleurs-fi/lw-130-1.ogg",
+          "seconds": 3.88,
+          "bytes": 26440,
+          "sha256": "87956b3edc686e68e99c386866684fca671fb068decc7ef969869a91d68f5ec4"
+        }
+      ]
+    },
+    {
+      "key": "lw-131",
+      "text_fi": "Hän jatkoi edelleen: ”Asia on vakava.”",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "5960217560751167835.wav",
+          "start": 0.235,
+          "end": 3.495,
+          "voice": "M8",
+          "sentence_id": 172,
+          "mean_db": -19.9,
+          "peak_db": -3.0,
+          "path": "assets/audio/human/fleurs-fi/lw-131-1.ogg",
+          "seconds": 3.26,
+          "bytes": 21022,
+          "sha256": "eb249e4243a42db7ed2ea5437e5f33f93f174e04d2fa78174faa68312a5d7d81"
+        }
+      ]
+    },
+    {
+      "key": "lw-132",
+      "text_fi": "Länsi-Eurooppa alkoi kehittää omaa tyyliään.",
+      "clips": [
+        {
+          "split": "test",
+          "source_file": "9505113617704872765.wav",
+          "start": 2.925,
+          "end": 5.465,
+          "voice": "M1",
+          "sentence_id": 1859,
+          "mean_db": -25.3,
+          "peak_db": -0.9,
+          "path": "assets/audio/human/fleurs-fi/lw-132-1.ogg",
+          "seconds": 2.54,
+          "bytes": 19632,
+          "sha256": "a7597bd0b067f7a93c734fb3b5f8acaa16ae35ace21d3c0b8a422779036ffe3a"
+        }
+      ]
+    },
+    {
+      "key": "lw-133",
+      "text_fi": "ja hän allekirjoitti viime kuussa lakiesityksen,",
+      "clips": [
+        {
+          "split": "test",
+          "source_file": "10855343113432631553.wav",
+          "start": 16.2,
+          "end": 19.005,
+          "voice": "Mx",
+          "sentence_id": 1722,
+          "mean_db": -24.8,
+          "peak_db": -1.0,
+          "path": "assets/audio/human/fleurs-fi/lw-133-1.ogg",
+          "seconds": 2.8,
+          "bytes": 21600,
+          "sha256": "e89fc495dd01f73810dd4fa46b49341b03cb6b088214f562474e78e37974355d"
+        }
+      ]
+    },
+    {
+      "key": "lw-134",
+      "text_fi": "Kun häneltä kysyttiin, mitä isä sanoi,",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "11954163237487743220.wav",
+          "start": 0.72,
+          "end": 3.71,
+          "voice": "M11",
+          "sentence_id": 236,
+          "mean_db": -19.9,
+          "peak_db": -4.2,
+          "path": "assets/audio/human/fleurs-fi/lw-134-1.ogg",
+          "seconds": 2.99,
+          "bytes": 20854,
+          "sha256": "2db3eb3b82840b477e8c217b5329117fc469a407b771ee01ed87630bacf7677c"
+        }
+      ]
+    },
+    {
+      "key": "lw-135",
+      "text_fi": "ja sitten alkoi sataa rakeita,",
+      "clips": [
+        {
+          "split": "test",
+          "source_file": "13359437544002458297.wav",
+          "start": 14.29,
+          "end": 15.97,
+          "voice": "M1",
+          "sentence_id": 1932,
+          "mean_db": -26.4,
+          "peak_db": -0.9,
+          "path": "assets/audio/human/fleurs-fi/lw-135-1.ogg",
+          "seconds": 1.68,
+          "bytes": 14389,
+          "sha256": "1a6809fb0b1722f3b91461af3d1692c90d8fa1f80d3bee11a70b37215dd4951b"
+        }
+      ]
+    },
+    {
+      "key": "lw-136",
+      "text_fi": "Viisi minuuttia ilotulituksen alkamisen jälkeen alkoi tuulla,",
+      "clips": [
+        {
+          "split": "test",
+          "source_file": "2356076707692533501.wav",
+          "start": 1.495,
+          "end": 5.555,
+          "voice": "F5",
+          "sentence_id": 1932,
+          "mean_db": -20.0,
+          "peak_db": -2.2,
+          "path": "assets/audio/human/fleurs-fi/lw-136-1.ogg",
+          "seconds": 4.06,
+          "bytes": 27608,
+          "sha256": "3affbcf3c4e29cc9e9fef1808a0b3adf2b3a4d808aad86a9725a838e68a41eb4"
+        }
+      ]
+    },
+    {
+      "key": "lw-137",
+      "text_fi": "Teemme talomme kasveista ja teemme vaatteita kasveista.",
+      "clips": [
+        {
+          "split": "test",
+          "source_file": "8920087012492485485.wav",
+          "start": 0.72,
+          "end": 4.18,
+          "voice": "M1",
+          "sentence_id": 1942,
+          "mean_db": -27.1,
+          "peak_db": -1.2,
+          "path": "assets/audio/human/fleurs-fi/lw-137-1.ogg",
+          "seconds": 3.46,
+          "bytes": 24459,
+          "sha256": "0310328d61f47ebf0ebb01c5e1d0e4dfe0b31ceeacc59555ec1355a65df36e62"
+        },
+        {
+          "split": "test",
+          "source_file": "17720525392216628019.wav",
+          "start": 0.975,
+          "end": 4.465,
+          "voice": "F5",
+          "sentence_id": 1942,
+          "mean_db": -20.0,
+          "peak_db": -3.8,
+          "path": "assets/audio/human/fleurs-fi/lw-137-2.ogg",
+          "seconds": 3.49,
+          "bytes": 23235,
+          "sha256": "4dc63410a84a2d27dd0f0a8881b9fce0eee227edd0cb20da3d956bbb82d74ac1"
+        }
+      ]
+    },
+    {
+      "key": "lw-138",
+      "text_fi": "enimmäkseen jokia ja järviä pitkin.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "3926291757055846375.wav",
+          "start": 8.93,
+          "end": 11.36,
+          "voice": "F13",
+          "sentence_id": 947,
+          "mean_db": -20.0,
+          "peak_db": -4.0,
+          "path": "assets/audio/human/fleurs-fi/lw-138-1.ogg",
+          "seconds": 2.43,
+          "bytes": 17033,
+          "sha256": "06d0190fb40a710ad3fbd4e223e572e2a24343711b890f3961dea013b2c2370d"
+        }
+      ]
+    },
+    {
+      "key": "lw-139",
+      "text_fi": "kestävän kehityksen palkinnon.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "9867072138889808125.wav",
+          "start": 12.275,
+          "end": 14.255,
+          "voice": "F13",
+          "sentence_id": 1323,
+          "mean_db": -20.0,
+          "peak_db": -3.2,
+          "path": "assets/audio/human/fleurs-fi/lw-139-1.ogg",
+          "seconds": 1.98,
+          "bytes": 14606,
+          "sha256": "e88df873e9b0bc84ce9b6d577f07f92a53171b7708a64b6434ebe1c5f84a9f50"
+        }
+      ]
+    },
+    {
+      "key": "lw-140",
+      "text_fi": "koska niiden käyttö on kisoissa kiellettyä.",
+      "clips": [
+        {
+          "split": "test",
+          "source_file": "11759331914604957995.wav",
+          "start": 4.61,
+          "end": 7.0,
+          "voice": "F5",
+          "sentence_id": 1697,
+          "mean_db": -20.0,
+          "peak_db": -1.3,
+          "path": "assets/audio/human/fleurs-fi/lw-140-1.ogg",
+          "seconds": 2.39,
+          "bytes": 17531,
+          "sha256": "0f5067288e33bdd140685bc1f210b3228819b202f76aa43c4213678a3e686ff8"
+        }
+      ]
+    },
+    {
+      "key": "lw-141",
+      "text_fi": "joten vastusta kiusausta ottaa edes ”ihan vain yksi” näytteeksi.",
+      "clips": [
+        {
+          "split": "test",
+          "source_file": "8045881144746639439.wav",
+          "start": 4.595,
+          "end": 9.905,
+          "voice": "F5",
+          "sentence_id": 1745,
+          "mean_db": -20.0,
+          "peak_db": -3.0,
+          "path": "assets/audio/human/fleurs-fi/lw-141-1.ogg",
+          "seconds": 5.31,
+          "bytes": 33176,
+          "sha256": "969c9d62c5c3d13f86d0b358c5e19fbf3b5236365f4ed617b4e43fc9ce5ac7f2"
+        }
+      ]
+    },
+    {
+      "key": "lw-142",
+      "text_fi": "Kannattaa käyttää puoli tuntia käyskentelyyn kiehtovassa kylässä.",
+      "clips": [
+        {
+          "split": "dev",
+          "source_file": "11616066766171727083.wav",
+          "start": 0.54,
+          "end": 5.49,
+          "voice": "F1",
+          "sentence_id": 1607,
+          "mean_db": -20.0,
+          "peak_db": -3.9,
+          "path": "assets/audio/human/fleurs-fi/lw-142-1.ogg",
+          "seconds": 4.95,
+          "bytes": 32823,
+          "sha256": "acdb7cde173f3c2193d5133243cbf5bab1f5ec95e62970d4aab79a6eaa90f66e"
+        }
+      ]
+    },
+    {
+      "key": "lw-143",
+      "text_fi": "ja että kuka tahansa voi haastaa oikeuteen kenet tahansa.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "3058140793040808998.wav",
+          "start": 8.065,
+          "end": 12.295,
+          "voice": "F7",
+          "sentence_id": 1370,
+          "mean_db": -21.1,
+          "peak_db": -1.0,
+          "path": "assets/audio/human/fleurs-fi/lw-143-1.ogg",
+          "seconds": 4.23,
+          "bytes": 28319,
+          "sha256": "05dc4589036f8a435535c8518c37c801233336594c20b09a2ca1f729d8abf830"
+        }
+      ]
+    },
+    {
+      "key": "lw-144",
+      "text_fi": "ja tukea elämää.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "13233897155110514810.wav",
+          "start": 8.64,
+          "end": 10.24,
+          "voice": "M7",
+          "sentence_id": 1035,
+          "mean_db": -20.0,
+          "peak_db": -3.8,
+          "path": "assets/audio/human/fleurs-fi/lw-144-1.ogg",
+          "seconds": 1.6,
+          "bytes": 12994,
+          "sha256": "165e98332a66b29a0c77a554b0bd94ad72225a32f90ec84bca6886d2f2343808"
+        }
+      ]
+    },
+    {
+      "key": "lw-145",
+      "text_fi": "ja se tavallaan myös määrittelee yhteiskunnan koon.",
+      "clips": [
+        {
+          "split": "test",
+          "source_file": "3512975085973656412.wav",
+          "start": 18.805,
+          "end": 22.145,
+          "voice": "F1",
+          "sentence_id": 1983,
+          "mean_db": -19.9,
+          "peak_db": -4.4,
+          "path": "assets/audio/human/fleurs-fi/lw-145-1.ogg",
+          "seconds": 3.34,
+          "bytes": 23117,
+          "sha256": "a2aba735e16252f192edb9d2f1d460f62569141b63122e35a17f904c59906151"
+        }
+      ]
+    },
+    {
+      "key": "lw-146",
+      "text_fi": "Kuten yllä olevasta kartasta nähdään,",
+      "clips": [
+        {
+          "split": "test",
+          "source_file": "4275437436776082483.wav",
+          "start": 5.495,
+          "end": 7.925,
+          "voice": "F5",
+          "sentence_id": 1968,
+          "mean_db": -20.0,
+          "peak_db": -2.7,
+          "path": "assets/audio/human/fleurs-fi/lw-146-1.ogg",
+          "seconds": 2.43,
+          "bytes": 18518,
+          "sha256": "869a3b0e1c810e1052eb40062751d9a592250477b9b202f0ec484f71a153e646"
+        }
+      ]
+    },
+    {
+      "key": "lw-147",
+      "text_fi": "joista se sitten siirtyy ihmisiin hyttysten kautta.",
+      "clips": [
+        {
+          "split": "test",
+          "source_file": "3883070658144364749.wav",
+          "start": 2.67,
+          "end": 5.87,
+          "voice": "F5",
+          "sentence_id": 1762,
+          "mean_db": -20.0,
+          "peak_db": -2.5,
+          "path": "assets/audio/human/fleurs-fi/lw-147-1.ogg",
+          "seconds": 3.2,
+          "bytes": 21894,
+          "sha256": "d87023ab6a07bf6fe6b443b789dc43420807e77503eb085bb31a189cf7059c7d"
+        }
+      ]
+    },
+    {
+      "key": "lw-148",
+      "text_fi": "Varmista, että tapahtumapaikka on turvallinen, ennen kuin tarkistat loukkaantuneen tilan.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "5454402753585316035.wav",
+          "start": 0.42,
+          "end": 6.07,
+          "voice": "M5",
+          "sentence_id": 561,
+          "mean_db": -23.2,
+          "peak_db": -1.1,
+          "path": "assets/audio/human/fleurs-fi/lw-148-1.ogg",
+          "seconds": 5.65,
+          "bytes": 35536,
+          "sha256": "93f51baa5fe15f686f114b3126a277adca372e7235448bf238aa4481bd20065f"
+        }
+      ]
+    },
+    {
+      "key": "lw-149",
+      "text_fi": "Jos esimerkiksi näet jonkun rikkovan auton ikkunan,",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "4734484096900485221.wav",
+          "start": 2.06,
+          "end": 5.06,
+          "voice": "M3",
+          "sentence_id": 633,
+          "mean_db": -20.0,
+          "peak_db": -1.3,
+          "path": "assets/audio/human/fleurs-fi/lw-149-1.ogg",
+          "seconds": 3.0,
+          "bytes": 23205,
+          "sha256": "3b4c6edf8c4c772d444dba44adaa28c4c74c7097efb24c32449a90e3953b12c8"
+        }
+      ]
+    },
+    {
+      "key": "lw-150",
+      "text_fi": "Nykyisin viestejä kirjoitetaan tietokoneen näytölle,",
+      "clips": [
+        {
+          "split": "test",
+          "source_file": "11830649917493482832.wav",
+          "start": 2.4,
+          "end": 7.62,
+          "voice": "F2",
+          "sentence_id": 1820,
+          "mean_db": -23.6,
+          "peak_db": -0.8,
+          "path": "assets/audio/human/fleurs-fi/lw-150-1.ogg",
+          "seconds": 5.22,
+          "bytes": 33747,
+          "sha256": "4db3c9e61baa0784da871dac2043e88494b1e5aee9676958eb10c9cc5d83a285"
+        }
+      ]
+    },
+    {
+      "key": "lw-151",
+      "text_fi": "Yksi koko sopii kaikille miehille!",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "5099660287167668520.wav",
+          "start": 9.13,
+          "end": 11.5,
+          "voice": "M1",
+          "sentence_id": 1126,
+          "mean_db": -27.2,
+          "peak_db": -1.0,
+          "path": "assets/audio/human/fleurs-fi/lw-151-1.ogg",
+          "seconds": 2.37,
+          "bytes": 17735,
+          "sha256": "b35e1b9c9251f0289e120039e560989cd5bb1584c252a8790a20f399688d36e2"
+        }
+      ]
+    },
+    {
+      "key": "lw-152",
+      "text_fi": "Tämä on tärkeä keino erottaa jotkin verbit esineistä.",
+      "clips": [
+        {
+          "split": "test",
+          "source_file": "4973465653348894775.wav",
+          "start": 6.0,
+          "end": 9.89,
+          "voice": "F5",
+          "sentence_id": 1908,
+          "mean_db": -20.0,
+          "peak_db": -3.8,
+          "path": "assets/audio/human/fleurs-fi/lw-152-1.ogg",
+          "seconds": 3.89,
+          "bytes": 26131,
+          "sha256": "a7c756c7fc903a2bf1a9ab8ff9f6e3cf7d4955dcbacc89b6081243fae6e07f67"
+        }
+      ]
+    },
+    {
+      "key": "lw-153",
+      "text_fi": "suunnittelevat kokonaisia lomia tietyssä kohteessa laskettelun ympärille.",
+      "clips": [
+        {
+          "split": "dev",
+          "source_file": "1302515961958492764.wav",
+          "start": 7.995,
+          "end": 13.14,
+          "voice": "F1",
+          "sentence_id": 1550,
+          "mean_db": -20.0,
+          "peak_db": -3.8,
+          "path": "assets/audio/human/fleurs-fi/lw-153-1.ogg",
+          "seconds": 5.15,
+          "bytes": 34362,
+          "sha256": "9f78c8b5c61ae992c3066d4ad0ec34e158bb4c910af459cb0bfae02ca4eeab90"
+        }
+      ]
+    },
+    {
+      "key": "lw-154",
+      "text_fi": "Hän toisti kuitenkin aiemman lausuntonsa siitä,",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "7288570841364534071.wav",
+          "start": 0.415,
+          "end": 2.7,
+          "voice": "M2",
+          "sentence_id": 77,
+          "mean_db": -21.5,
+          "peak_db": -1.0,
+          "path": "assets/audio/human/fleurs-fi/lw-154-1.ogg",
+          "seconds": 2.29,
+          "bytes": 19417,
+          "sha256": "58b151f96452cf9ec35b53ffe5c2ee62540dc9a9fb62b4cf711f1b257f2143b7"
+        }
+      ]
+    },
+    {
+      "key": "lw-155",
+      "text_fi": "Vaatimukset saattavat usein riippua siitä,",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "3743780041279662462.wav",
+          "start": 0.075,
+          "end": 2.58,
+          "voice": "M2",
+          "sentence_id": 881,
+          "mean_db": -26.0,
+          "peak_db": -0.3,
+          "path": "assets/audio/human/fleurs-fi/lw-155-1.ogg",
+          "seconds": 2.5,
+          "bytes": 19229,
+          "sha256": "d049da389406bea0f466f87460558660872e095c183465ffb35a9bba025eeb66"
+        }
+      ]
+    },
+    {
+      "key": "lw-156",
+      "text_fi": "Erityisiä sadekausia ja kuivia kausia ei ole:",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "1850651418835449270.wav",
+          "start": 1.56,
+          "end": 4.76,
+          "voice": "M6",
+          "sentence_id": 1034,
+          "mean_db": -20.0,
+          "peak_db": -3.0,
+          "path": "assets/audio/human/fleurs-fi/lw-156-1.ogg",
+          "seconds": 3.2,
+          "bytes": 21439,
+          "sha256": "f532bec781c4679548860ca75bdabc890640778035410a7828b6de74cc95dd58"
+        }
+      ]
+    },
+    {
+      "key": "lw-157",
+      "text_fi": "Vaarallista säätä voi ilmetä kaikkialla maailmassa,",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "7608583509579604093.wav",
+          "start": 2.16,
+          "end": 5.56,
+          "voice": "M7",
+          "sentence_id": 1139,
+          "mean_db": -19.9,
+          "peak_db": -2.0,
+          "path": "assets/audio/human/fleurs-fi/lw-157-1.ogg",
+          "seconds": 3.4,
+          "bytes": 22755,
+          "sha256": "c06a832b466dfe2df25bf23c27065492f2d7dc979dfe6f807dcb773a6e3559e3"
+        },
+        {
+          "split": "train",
+          "source_file": "12800217227716920369.wav",
+          "start": 2.28,
+          "end": 5.135,
+          "voice": "F8",
+          "sentence_id": 1139,
+          "mean_db": -20.0,
+          "peak_db": -3.0,
+          "path": "assets/audio/human/fleurs-fi/lw-157-2.ogg",
+          "seconds": 2.85,
+          "bytes": 19176,
+          "sha256": "53dc390e2fd640a4620aef5d99b282b626842c21bb1e59f1ac39724ea0cbf566"
+        }
+      ]
+    },
+    {
+      "key": "lw-158",
+      "text_fi": "mutta etelä ei vielä ollut vapaa.",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "10377422132822868162.wav",
+          "start": 7.21,
+          "end": 10.235,
+          "voice": "F2",
+          "sentence_id": 1384,
+          "mean_db": -20.0,
+          "peak_db": -4.8,
+          "path": "assets/audio/human/fleurs-fi/lw-158-1.ogg",
+          "seconds": 3.02,
+          "bytes": 21499,
+          "sha256": "83381c963dd8f421e66438583aae184cf426bedc3c9665735ac7f1b951bfde36"
+        }
+      ]
+    },
+    {
+      "key": "lw-160",
+      "text_fi": "Toisin sanoen ei ole periaatteellista syytä vastustaa ydinvoimaa,",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "9040683423718238059.wav",
+          "start": 4.695,
+          "end": 8.555,
+          "voice": "F13",
+          "sentence_id": 57,
+          "mean_db": -20.0,
+          "peak_db": -3.4,
+          "path": "assets/audio/human/fleurs-fi/lw-160-1.ogg",
+          "seconds": 3.86,
+          "bytes": 24597,
+          "sha256": "27e8816e71dde171e858e0e04fe7b08e45a99a9c2cd0644daafd331f789011f3"
+        }
+      ]
+    },
+    {
+      "key": "lw-161",
+      "text_fi": "Kasvit näyttävät parhailta luonnollisessa ympäristössään,",
+      "clips": [
+        {
+          "split": "test",
+          "source_file": "8045881144746639439.wav",
+          "start": 0.755,
+          "end": 4.455,
+          "voice": "F5",
+          "sentence_id": 1745,
+          "mean_db": -20.0,
+          "peak_db": -4.8,
+          "path": "assets/audio/human/fleurs-fi/lw-161-1.ogg",
+          "seconds": 3.7,
+          "bytes": 25089,
+          "sha256": "db53c76acd4d89c1f418ebc9bf7241de2ac2a16e4c2d2bdcfc98dd3749898d3b"
+        }
+      ]
+    },
+    {
+      "key": "lw-162",
+      "text_fi": "Uusien todisteiden valossa näyttää kuitenkin siltä,",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "18428880525515504754.wav",
+          "start": 2.33,
+          "end": 6.14,
+          "voice": "F7",
+          "sentence_id": 616,
+          "mean_db": -20.4,
+          "peak_db": -1.0,
+          "path": "assets/audio/human/fleurs-fi/lw-162-1.ogg",
+          "seconds": 3.81,
+          "bytes": 26562,
+          "sha256": "b8dca6ee6e528ec30c911ccbf0df0082a7d131353fd3d44e4c1759a03f252abf"
+        }
+      ]
+    },
+    {
+      "key": "lw-163",
+      "text_fi": "Usein nopeus on hyvin tärkeää yritysten asiakirjoille,",
+      "clips": [
+        {
+          "split": "dev",
+          "source_file": "5922354280270851828.wav",
+          "start": 4.12,
+          "end": 7.35,
+          "voice": "F4",
+          "sentence_id": 1541,
+          "mean_db": -20.0,
+          "peak_db": -3.1,
+          "path": "assets/audio/human/fleurs-fi/lw-163-1.ogg",
+          "seconds": 3.23,
+          "bytes": 22741,
+          "sha256": "813752aa5ed714779b98ffeeb5b765868f57dc6f818bb8b51901f4e0e26632af"
+        },
+        {
+          "split": "dev",
+          "source_file": "17250008545555469517.wav",
+          "start": 4.315,
+          "end": 6.895,
+          "voice": "M1",
+          "sentence_id": 1541,
+          "mean_db": -26.0,
+          "peak_db": -0.8,
+          "path": "assets/audio/human/fleurs-fi/lw-163-2.ogg",
+          "seconds": 2.58,
+          "bytes": 19954,
+          "sha256": "431c74b598dfb259b46ee372229e2d0ffe3567a3940e3b7e8e13783bb3369540"
+        }
+      ]
+    },
+    {
+      "key": "lw-164",
+      "text_fi": "tekemään tai jättämään tekemättä tiettyjä asioita.",
+      "clips": [
+        {
+          "split": "test",
+          "source_file": "11594250056985633499.wav",
+          "start": 10.5,
+          "end": 13.76,
+          "voice": "F3",
+          "sentence_id": 1711,
+          "mean_db": -22.8,
+          "peak_db": -1.1,
+          "path": "assets/audio/human/fleurs-fi/lw-164-1.ogg",
+          "seconds": 3.26,
+          "bytes": 23534,
+          "sha256": "6cb98bc3073659bbb61cd30be22d00a12498dea0a6a6241098bad37e9242b5da"
+        }
+      ]
+    },
+    {
+      "key": "lw-165",
+      "text_fi": "Joka vuosi kymmeniä vierailijoita loukkaantuu,",
+      "clips": [
+        {
+          "split": "train",
+          "source_file": "9106644613154959237.wav",
+          "start": 2.735,
+          "end": 5.01,
+          "voice": "F12",
+          "sentence_id": 1101,
+          "mean_db": -20.0,
+          "peak_db": -7.8,
+          "path": "assets/audio/human/fleurs-fi/lw-165-1.ogg",
+          "seconds": 2.27,
+          "bytes": 15083,
+          "sha256": "3b3b93df628537460359989127261a44743423ba3c293bf857856723b5b005f5"
+        }
+      ]
     }
   ]
 }

@@ -31,7 +31,7 @@ const secondsUk = (n: number) => pluralUk(n, "секунду", "секунди",
 const timesFi = (n: number) => n === 1 ? "vain yhden kerran" : `${NUMBER_FI[n] ?? n} kertaa`;
 const timesUk = (n: number) => n === 1 ? "лише один раз" : pluralUk(n, "раз", "рази", "разів");
 
-type Item = Pick<ExamItem, "skill" | "kind" | "sourceId">;
+type Item = Pick<ExamItem, "skill" | "kind" | "sourceId" | "taskKind" | "line">;
 
 export function examInstructions({ items, rules, minutes, windows }: {
   items: readonly Item[]; rules: ExamRules; minutes: number; windows: SpeakingWindows;
@@ -112,8 +112,13 @@ export function examInstructions({ items, rules, minutes, windows }: {
     } else {
       add("what", "Puhu suomeksi ja nauhoita vastauksesi. Käynnistä nauhoitus itse. Voit nauhoittaa vastauksen uudelleen.",
         "Говори фінською й запиши свою відповідь. Запис вмикаєш ти. Відповідь можна записати ще раз.");
-      add("timed", `Voit valita myös ajastetun tehtävän: sinulla on ${windows.prepSeconds} sekuntia aikaa valmistautua, ja merkkiäänen jälkeen voit puhua enintään ${windows.responseSeconds} sekuntia.`,
+      // Tasks of different kinds have their own practice times; each task says them before it starts.
+      if (own.some(i => i.taskKind) && windows.source === "practice") add("timed", "Voit valita myös ajastetun tehtävän. Näet tehtävässä, kuinka kauan voit valmistautua ja puhua.",
+        "Можна обрати й завдання з таймером. У самому завданні видно, скільки часу на підготовку й на відповідь.");
+      else add("timed", `Voit valita myös ajastetun tehtävän: sinulla on ${windows.prepSeconds} sekuntia aikaa valmistautua, ja merkkiäänen jälkeen voit puhua enintään ${windows.responseSeconds} sekuntia.`,
         `Можна обрати й завдання з таймером: ${secondsUk(windows.prepSeconds)} на підготовку, а після сигналу можна говорити щонайбільше ${secondsUk(windows.responseSeconds)}.`);
+      if (own.some(i => i.line)) add("heard", "Keskustelussa kuulet toisen ihmisen puheenvuorot. Kun aloitat keskustelun, nauhoitus alkaa jokaisen puheenvuoron jälkeen itsestään.",
+        "У розмові ти чуєш репліки співрозмовника. Коли почнеш розмову, запис після кожної репліки вмикається сам.");
       if (rules.backAllowed && rules.speakingForward && several) add("forward", "Puhumisen osassa et voi palata edelliseen tehtävään.", "У частині говоріння повернутися до попереднього завдання не можна.");
       add("typed", "Jos et voi nauhoittaa, kirjoita, mitä sanoisit.", "Якщо записати не вдається, напиши свою відповідь текстом.");
     }

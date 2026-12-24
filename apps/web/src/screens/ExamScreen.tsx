@@ -3,7 +3,9 @@ import { createActor, type SnapshotFrom } from "xstate";
 import { reviewNote, sourceReview } from "@hospodar/domain";
 import { answerGroups, remainingSeconds, scoreAttempt, audioStateOf, type RecordingObservation, type RecordingProblemState, PRACTICE_LIMITS_MINUTES, type ExamItem, type ExamSession, type ExamSkill, type SpeakingReceipt, voiceEvidenceOf, localDate, preferredBlueprint, repeatedSkills, retestPlan, setStatuses, usesUpRetest, speakingWindows, devicesPending, type DeviceResults } from "@hospodar/domain";
 import { createExamMachine } from "../exam/examMachine.ts";
-import { audioSecondsFor, audioUrlFor, examBlueprints, examContentVersion, exampleAnswerFor, itemsFor, setSizeOf } from "../content/exam.ts";
+import { audioSecondsFor, audioUrlFor, examBlueprints, examContentVersion, exampleAnswerFor, itemsFor, modelAnswerFor, setSizeOf } from "../content/exam.ts";
+import type { SetSize } from "../content/examSets.ts";
+import { ExamTalk } from "./ExamTalk.tsx";
 import { durationFi } from "../ui/formatFi.ts";
 import type { ExamHistoryRecord, ExamRepository } from "../storage/examRepository.ts";
 import type { VoiceStore } from "../storage/voiceStore.ts";
@@ -13,6 +15,7 @@ import { countUk, daysBetween, daysUk } from "../ui/formatUk.ts";
 import { ExamDeviceCheck } from "./ExamDeviceCheck.tsx";
 import { ThresholdRoute } from "../ui/MissionChrome.tsx";
 import { TaskAudio } from "../ui/TaskAudio.tsx";
+import { TextCheck } from "../ui/TextCheck.tsx";
 import { examReviewNotes, reviewSourceOf } from "../content/examReview.ts";
 import { ExamSourceReview } from "./ExamReview.tsx";
 import { recordingNextTimeUk, recordingProblemUk, useRecordingProblem } from "../ui/recording.ts";
@@ -25,12 +28,14 @@ import { InstructionsAgain, InstructionsMeaning, InstructionsScreen } from "./Ex
 import { ExamLook } from "./ExamLook.tsx";
 import { ExamHistoryList, SKILL_UK } from "./ExamHistoryList.tsx";
 import { ExamCoverage } from "./ExamCoverage.tsx";
-import { RaterPackageButton } from "./RaterPackageButton.tsx";
+import { HumanReview, RaterNoteView, levelUk } from "./HumanReview.tsx";
+import { OwnSpeechText } from "../ui/OwnSpeechText.tsx";
+import { HelperRequest } from "../ui/HelperRequest.tsx";
 import { ExamKeyboardCheck } from "./ExamKeyboardCheck.tsx";
 import { ExamFormats } from "./ExamFormats.tsx";
 import { checkPoints, ExamReport, lookPoints, OwnCheck } from "./ExamReport.tsx";
 import { readyFormats } from "../content/simulation.ts";
-import { backFrom, examReport, ownMarksOf, withOwnMark, type OwnMarks } from "@hospodar/domain";
+import { backFrom, examReport, ownMarksOf, withOwnMark, type OwnMarks, type RaterReview } from "@hospodar/domain";
 import { YkiAudioGuide } from "./YkiAudioGuide.tsx";
 import { debouncedSave } from "../ui/leaveFlush.ts";
 
@@ -73,9 +78,10 @@ export function ExamScreen({ repository, voiceStore, onHome, onImprove, onWords,
   const place = snap.matches("finished") || snap.matches("clearing") ? "finished"
     : snap.matches("confirming") || snap.matches("expired") || snap.matches("setup") || snap.matches("loading") ? String(snap.value)
     : `task-${session?.index}`;
-  const cameFrom = useRef(place);
+  const cameFrom = useRef(place), talking = useRef(false);
   useEffect(() => {
     const from = cameFrom.current; cameFrom.current = place;
+    if (talking.current && place.startsWith("task-")) return;             // a running conversation moves on by itself: the learner stays at its controls
     // «Jatka» closes the finish question: back to the button that asked it, like any dialog
     if (from === "confirming" && place.startsWith("task-") && finishButton.current && !finishButton.current.disabled) finishButton.current.focus();
     else (notice.current ?? heading.current)?.focus();                    // the question or the notice itself, else the heading
@@ -197,16 +203,25 @@ export function ExamScreen({ repository, voiceStore, onHome, onImprove, onWords,
         </div>
       ) : (
         <>
-          <ExamItemView key={item.id} item={item} answer={answer} onAnswer={set} rules={rules}
+          {item.line ? <>
+            {/* One conversation, one component: it goes on from turn to turn (key = the conversation, not the turn). */}
+            <ExamTalk key={`talk-${item.sourceId}`} turns={items.filter(i => i.sourceId === item.sourceId)} item={item} session={session!} revision={snap.context.revision}
+              voiceStore={voiceStore} windows={speakingWindows(pinned, item)} send={e => actor.send(e)} ready={snap.matches("active")}
+              onTalking={on => { talking.current = on; setRecording(on); }} onNext={() => go(session!.index + 1)} />
+            <details key={`typed-${item.id}`} className="why" open={answer.trim() !== "" || undefined}>
+              <summary>Kirjoita vastaus, jos et voi nauhoittaa</summary>
+              <AnswerField item={item} answer={answer} onAnswer={set} rules={rules} disabled={busy || snap.matches("saveError")} label="Vastauksesi" />
+            </details>
+          </> : <ExamItemView key={item.id} item={item} answer={answer} onAnswer={set} rules={rules}
             playsLeft={rules.playsAllowed === "unlimited" ? null : Math.max(0, rules.playsAllowed - playsUsed(session!, item.sourceId))}
             onPlayed={() => actor.send({ type: "AUDIO_PLAYED", sourceId: item.sourceId, allowed: rules.playsAllowed, now: Date.now() })}
             onAudioState={state => observe(item.sourceId, state)}
             onComposeStart={() => actor.send({ type: "COMPOSE_START", itemId: item.id })}
             onComposeEnd={value => actor.send({ type: "COMPOSE_END", itemId: item.id, value, now: Date.now() })}
-            disabled={busy || snap.matches("saveError")} />
+            disabled={busy || snap.matches("saveError")} />}
           {/* One recorder per task: a dialogue has several speaking tasks in a row, and a page-only clip, a notice or a
               running preparation countdown of one turn must never show up under the next (key = remount). */}
-          {item.skill === "speaking" && <ExamVoice key={`voice-${item.id}`} item={item} session={session!} revision={snap.context.revision} voiceStore={voiceStore} windows={speakingWindows(pinned)}
+          {item.skill === "speaking" && !item.line && <ExamVoice key={`voice-${item.id}`} item={item} session={session!} revision={snap.context.revision} voiceStore={voiceStore} windows={speakingWindows(pinned, item)}
             send={e => actor.send(e)} disabled={busy || snap.matches("autosaving")} onRecording={setRecording} />}
         </>
       )}
@@ -239,16 +254,6 @@ function ExamItemView({ item, answer, onAnswer, onComposeStart, onComposeEnd, di
   onAudioState?: (state: RecordingObservation) => void;
   onComposeStart: () => void; onComposeEnd: (v: string) => void; disabled: boolean;
 }) {
-  // Keep IME interim text *only* in the editor. It is not a submitted answer and must not
-  // be autosaved. The final exact Unicode string is sent on compositionend (or blur fallback).
-  const composing = useRef(false);
-  const [compositionDraft, setCompositionDraft] = useState<string | null>(null);
-  const completeComposition = (value: string) => {
-    if (!composing.current) return;
-    composing.current = false;
-    setCompositionDraft(null);
-    onComposeEnd(value);
-  };
   const audio = item.skill === "listening" ? audioUrlFor(item.audioPath) : null;
   const seconds = audio ? audioSecondsFor(item.sourceId) : null;
   return (
@@ -280,28 +285,49 @@ function ExamItemView({ item, answer, onAnswer, onComposeStart, onComposeEnd, di
       ) : (
         <>
           <p className="exam-prompt" lang="fi">{item.prompt}</p>
-          <label className="field" htmlFor={`ex-${item.id}`} lang="fi">{item.skill === "speaking" ? "Kirjoita puheenvuorosi suunnitelma (puhetta ei arvioida automaattisesti)" : "Vastauksesi"}</label>
-          {/* Exam discipline (EXAM-PILLAR-04, TZ-EXAM-12): no spellcheck, autocorrect, autocomplete, browser translation or
-              writing-assistant extensions — the text is the learner's own. Exact Unicode and IME composition are kept. */}
-          <textarea id={`ex-${item.id}`} className="answer" lang="fi" rows={item.skill === "writing" ? 8 : 4}
-            spellCheck={item.skill === "writing" && rules.spellcheck} autoCorrect="off" autoCapitalize="off" autoComplete="off" translate="no"
-            onPaste={item.skill === "writing" && !rules.pasteAllowed ? e => e.preventDefault() : undefined}
-            data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false"
-            maxLength={12000} value={compositionDraft ?? answer} disabled={disabled}
-            onChange={e => composing.current ? setCompositionDraft(e.currentTarget.value) : onAnswer(e.currentTarget.value)}
-            onCompositionStart={e => { if (item.skill !== "writing") return; composing.current = true;
-              setCompositionDraft(e.currentTarget.value); onComposeStart(); }}
-            onCompositionEnd={e => completeComposition(e.currentTarget.value)}
-            onBlur={e => completeComposition(e.currentTarget.value)} />
-          {item.skill === "writing" && rules.counter !== "none" && (
-            <p className="muted" aria-live="off" data-testid="exam-counter" lang="fi">{rules.counter === "words"
-              ? `Sanoja: ${(compositionDraft ?? answer).trim().split(/\s+/).filter(Boolean).length}`
-              : `Merkkejä: ${[...(compositionDraft ?? answer)].length}`}</p>
-          )}
+          <AnswerField item={item} answer={answer} onAnswer={onAnswer} rules={rules} disabled={disabled} onComposeStart={onComposeStart} onComposeEnd={onComposeEnd}
+            label={item.skill === "speaking" ? "Kirjoita puheenvuorosi suunnitelma (puhetta ei arvioida automaattisesti)" : "Vastauksesi"} />
         </>
       )}
     </div>
   );
+}
+
+/** Where an answer is typed: exact Unicode, no writing aids; the words stay in the editor until the composition ends. */
+function AnswerField({ item, answer, onAnswer, onComposeStart, onComposeEnd, disabled, rules, label }: {
+  item: ExamItem; answer: string; onAnswer: (v: string) => void; rules: ExamRules; disabled: boolean; label: string;
+  onComposeStart?: () => void; onComposeEnd?: (v: string) => void;
+}) {
+  // Keep IME interim text *only* in the editor. It is not a submitted answer and must not
+  // be autosaved. The final exact Unicode string is sent on compositionend (or blur fallback).
+  const composing = useRef(false);
+  const [compositionDraft, setCompositionDraft] = useState<string | null>(null);
+  const completeComposition = (value: string) => {
+    if (!composing.current) return;
+    composing.current = false;
+    setCompositionDraft(null);
+    onComposeEnd?.(value);
+  };
+  return (<>
+    <label className="field" htmlFor={`ex-${item.id}`} lang="fi">{label}</label>
+    {/* Exam discipline (EXAM-PILLAR-04, TZ-EXAM-12): no spellcheck, autocorrect, autocomplete, browser translation or
+        writing-assistant extensions — the text is the learner's own. Exact Unicode and IME composition are kept. */}
+    <textarea id={`ex-${item.id}`} className="answer" lang="fi" rows={item.skill === "writing" ? 8 : 4}
+      spellCheck={item.skill === "writing" && rules.spellcheck} autoCorrect="off" autoCapitalize="off" autoComplete="off" translate="no"
+      onPaste={item.skill === "writing" && !rules.pasteAllowed ? e => e.preventDefault() : undefined}
+      data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false"
+      maxLength={12000} value={compositionDraft ?? answer} disabled={disabled}
+      onChange={e => composing.current ? setCompositionDraft(e.currentTarget.value) : onAnswer(e.currentTarget.value)}
+      onCompositionStart={e => { if (item.skill !== "writing") return; composing.current = true;
+        setCompositionDraft(e.currentTarget.value); onComposeStart?.(); }}
+      onCompositionEnd={e => completeComposition(e.currentTarget.value)}
+      onBlur={e => completeComposition(e.currentTarget.value)} />
+    {item.skill === "writing" && rules.counter !== "none" && (
+      <p className="muted" aria-live="off" data-testid="exam-counter" lang="fi">{rules.counter === "words"
+        ? `Sanoja: ${(compositionDraft ?? answer).trim().split(/\s+/).filter(Boolean).length}`
+        : `Merkkejä: ${[...(compositionDraft ?? answer)].length}`}</p>
+    )}
+  </>);
 }
 
 const RESULTS_OPEN = 15;
@@ -317,8 +343,9 @@ function ExamResults({ items, session, repository, voiceStore, heading, error, b
   const newRehearsal = useRef<HTMLButtonElement>(null);
   const [history, setHistory] = useState<ExamHistoryRecord[] | null>(null);
   const [marks, setMarks] = useState<OwnMarks>({}), [marksError, setMarksError] = useState<string | null>(null);
+  const [review, setReview] = useState<RaterReview | null>(null);
   const saves = useRef(Promise.resolve());
-  useEffect(() => { repository.history().then(h => { setHistory(h); setMarks(ownMarksOf(h.find(x => x.sessionId === session.sessionId)?.ownMarks)); }, () => setHistory([])); }, [repository, session.sessionId]);
+  useEffect(() => { repository.history().then(h => { const own = h.find(x => x.sessionId === session.sessionId); setHistory(h); setMarks(ownMarksOf(own?.ownMarks)); setReview(own?.raterReview ?? null); }, () => setHistory([])); }, [repository, session.sessionId]);
   const mark = (key: string, total: number) => (index: number, value: boolean) => {
     const next = withOwnMark(marks, key, total, index, value);
     setMarks(next);
@@ -326,6 +353,7 @@ function ExamResults({ items, session, repository, voiceStore, heading, error, b
     saves.current = saves.current.then(() => repository.saveOwnMarks(session.sessionId, next)).then(() => setMarksError(null), (e: unknown) => setMarksError((e as { code?: string }).code ?? "SAVE_FAILED"));
   };
   const report = useMemo(() => examReport(items, session, r.details, marks, session.practiceChoices?.partMinutes), [items, session, r, marks]);
+  const human = Object.fromEntries((["writing", "speaking"] as const).map(k => [k, (review?.items ?? []).flatMap(n => n.level && items.find(i => i.id === n.id)?.skill === k ? [levelUk(n.level)] : [])]));
   const plan = history ? retestPlan(history, examBlueprints.map(b => b.id), localDate(), setSizeOf) : null;
   const titleOf = (id: string | null | undefined) => examBlueprints.find(b => b.id === id)?.title_uk ?? "";
   // A large set has some forty answers: each part is a closed row, so the points, the weak spots and the advice stay near.
@@ -344,7 +372,7 @@ function ExamResults({ items, session, repository, voiceStore, heading, error, b
       <p className="eyebrow">03 · Симуляція YKI · <span lang="fi">harjoituskoe</span></p>
       <h1 id="ex-res" ref={heading} tabIndex={-1}><span lang="fi">Tulokset</span> · Результати</h1>
       <RecheckDue repository={repository} onJump={() => { newRehearsal.current?.scrollIntoView({ block: "center" }); newRehearsal.current?.focus(); }} />
-      <ExamReport report={report} onCheck={check} onImprove={onImprove} problems={[...new Set(r.details.flatMap(d => d.problem ? [d.problem] : []))]}>
+      <ExamReport report={report} human={human} onCheck={check} onImprove={onImprove} problems={[...new Set(r.details.flatMap(d => d.problem ? [d.problem] : []))]}>
         {plan?.retestOn && !plan.noneLeft && <p data-testid="exam-next-retest">Повторна перевірка на незнайомому наборі ({titleOf(plan.unseenBlueprint)}) — з {uaDate(plan.retestOn)}, через 14 днів.</p>}
         {plan?.noneLeft && <p className="muted" data-testid="exam-next-retest">Незнайомих наборів для цих навичок більше немає; повторна симуляція покаже знайомі завдання.</p>}
       </ExamReport>
@@ -368,7 +396,7 @@ function ExamResults({ items, session, repository, voiceStore, heading, error, b
                   const shown = (v: string | number | undefined) => it.options && v !== undefined ? (it.kind === "boolean" ? (String(v) === "true" ? "Oikein" : "Väärin") : it.options[Number(v)]) : null;
                   const key = shown(d.correct), mine = d.status === "incorrect" || d.status === "unheard" ? shown(session.answers[d.id]) : null;
                   const points = d.status === "ungraded" ? checkPoints(it) : [];
-                  return <li key={d.id}><span lang="fi">{it.prompt}</span><br />
+                  return <li key={d.id}>{it.line && <HeardLine line={it.line} />}<span className="as-written" lang="fi">{it.prompt}</span><br />
                     <strong>{{ correct: "Правильно", incorrect: "Неправильно", ungraded: "Без ключа", unanswered: "Без відповіді", unheard: "Не враховано" }[d.status]}</strong>
                     {d.problem && <> · {UNHEARD_UK[d.problem]}</>}
                     {/* After the submission a wrong answer names the learner's own choice next to the key (a bare key read as «which one did I pick?»). */}
@@ -388,8 +416,14 @@ function ExamResults({ items, session, repository, voiceStore, heading, error, b
                         <p className="own-answer-text" lang="fi">{session.answers[d.id]}</p>
                       </details>
                     )}
-                    {d.voice === "stored" && <StoredVoice receipt={session.voiceReceipts[d.id]!} voiceStore={voiceStore} onUnverified={() => onUnverified(d.id)} />}
-                    {points.length > 0 && <OwnCheck id={d.id} points={points} question={!it.requiredPoints?.length} marks={marks} onMark={mark(d.id, points.length)} />}</li>;
+                    {/* The attempt is over: the language of the own text is broken down here, never while it is being written. */}
+                    {(it.skill === "writing" || it.skill === "speaking") && (session.answers[d.id] ?? "").trim() !== "" &&
+                      <TextCheck id={`check-${d.id}`} testId="exam-text-check" level="h4" title="Розбір мови" text={session.answers[d.id]!} spoken={it.skill === "speaking"} />}
+                    {d.voice === "stored" && <StoredVoice id={d.id} receipt={session.voiceReceipts[d.id]!} voiceStore={voiceStore} onUnverified={() => onUnverified(d.id)} />}
+                    {(it.skill === "writing" || it.skill === "speaking") && (session.answers[d.id] ?? "").trim() !== "" && <HelperRequest skill={it.skill} prompt={it.prompt} text={session.answers[d.id]!} />}
+                    {review?.items.some(n => n.id === d.id) && <RaterNoteView note={review.items.find(n => n.id === d.id)!} review={review} />}
+                    {points.length > 0 && <OwnCheck id={d.id} points={points} question={!it.requiredPoints?.length} marks={marks} onMark={mark(d.id, points.length)} />}
+                    {modelAnswerFor(d.id) && <PossibleAnswer text={modelAnswerFor(d.id)!} />}</li>;
                 })}
               </ol>
               {(() => {
@@ -408,7 +442,7 @@ function ExamResults({ items, session, repository, voiceStore, heading, error, b
         </details>);
       })}
       <InstructionsMeaning data={instructionsOf(items, used, session.practiceChoices ?? null, session.timeLimitMinutes ?? 0)} onWords={onWords} />
-      <RaterPackageButton items={items} session={session} />
+      <HumanReview items={items} session={session} voiceStore={voiceStore} review={review} onReview={async next => { await repository.saveRaterReview(session.sessionId, next); setReview(next); }} />
       {error && <p className="feedback error" role="alert">Не вдалося очистити ({error}).</p>}
       {used && <ExamFidelity profile={used} compact />}
       <NewRehearsal busy={busy} buttonRef={newRehearsal} onNew={onNew} onHome={onHome}
@@ -416,6 +450,25 @@ function ExamResults({ items, session, repository, voiceStore, heading, error, b
         ownVoices={items.filter(i => voiceEvidenceOf(session, i.id) === "stored").length}
         packaged={items.some(i => (i.skill === "writing" || i.skill === "speaking") && (session.answers[i.id] ?? "").trim() !== "")} />
     </section>
+  );
+}
+
+/** After the finish: what the partner said in this turn, to read and to hear again. */
+function HeardLine({ line }: { line: NonNullable<ExamItem["line"]> }) {
+  const url = audioUrlFor(line.path);
+  return (<>
+    <span className="answer-source">Співрозмовник: <span lang="fi">”{line.text_fi}”</span></span>
+    {url && <TaskAudio context="learn-after" src={url} label="Репліка співрозмовника" />}
+  </>);
+}
+/** One way to answer a writing or speaking task, shown only after the attempt and only when asked for: never a key. */
+function PossibleAnswer({ text }: { text: string }) {
+  return (
+    <details className="why" data-testid="exam-model">
+      <summary>Можлива відповідь</summary>
+      {text.split(/\n{2,}|\n/).map((p, i) => <p key={i} lang="fi">{p}</p>)}
+      <p className="muted">Це один із можливих варіантів. Твоя відповідь може бути іншою й теж доброю.</p>
+    </details>
   );
 }
 
@@ -437,15 +490,15 @@ function ExamSetup({ error, repository, onStart, onHome, instructions, onInstruc
   const ids = examBlueprints.map(b => b.id);
   const statuses = history ? setStatuses(history, ids, skills) : [];
   const [picked, setPicked] = useState(false);
-  const [openSizes, setOpenSizes] = useState<{ mini?: boolean; large?: boolean }>({});   // what the learner opened or closed; else the chosen size
+  const [openSizes, setOpenSizes] = useState<Partial<Record<SetSize, boolean>>>({});   // what the learner opened or closed; else the chosen size
   useEffect(() => {
     if (!history || picked) return;
     const unseen = preferredBlueprint(history, ids, skills, setSizeOf);
     if (unseen) setBlueprint(unseen);
   }, [history, skills, picked]);   // eslint-disable-line react-hooks/exhaustive-deps
   // The learner's own choice never folds a group: the page would jump under the finger.
-  const isOpen = (size: "mini" | "large") => openSizes[size] ?? setSizeOf(blueprint) === size;
-  const pick = (id: string) => { setOpenSizes({ mini: isOpen("mini"), large: isOpen("large") }); setPicked(true); setBlueprint(id); };
+  const isOpen = (size: SetSize) => openSizes[size] ?? setSizeOf(blueprint) === size;
+  const pick = (id: string) => { setOpenSizes({ mini: isOpen("mini"), large: isOpen("large"), full: isOpen("full") }); setPicked(true); setBlueprint(id); };
   const chosen = statuses.find(st => st.blueprintId === blueprint);
   const repeat = chosen ? skills.filter(k => chosen.seen.includes(k)) : [];
   const plan = history ? retestPlan(history, ids, localDate(), setSizeOf) : null;
@@ -482,7 +535,7 @@ function ExamSetup({ error, repository, onStart, onHome, instructions, onInstruc
         <summary><strong>Налаштувати самостійно</strong> <span className="muted">· набір, частини, час, правила</span></summary>
       <fieldset className="choices-set set-list">
         <legend>Набір завдань</legend>
-        {([["mini", "Короткі набори", "по одному тексту, запису й завданню на навичку"], ["large", "Повні набори", "усі 13 типів завдань, у кожній інші"]] as const).map(([size, name, note]) => {
+        {([["mini", "Короткі набори", "по одному тексту, запису й завданню на навичку"], ["large", "Середні набори", "усі 13 типів завдань"], ["full", "Повні набори", "56 запитань до текстів і записів, усі 13 типів завдань"]] as const).map(([size, name, note]) => {
           const sets = examBlueprints.filter(b => setSizeOf(b.id) === size);
           const mine = setSizeOf(blueprint) === size;
           return sets.length > 0 && <details key={size} className="set-group" data-size={size} open={isOpen(size)}
@@ -580,10 +633,11 @@ function ExamSetup({ error, repository, onStart, onHome, instructions, onInstruc
 }
 
 /** After a durable finish: the learner may listen to their own stored answer — reviewable, never graded (E06). */
-function StoredVoice({ receipt, voiceStore, onUnverified }: { receipt: SpeakingReceipt; voiceStore: VoiceStore; onUnverified: () => void }) {
+function StoredVoice({ id, receipt, voiceStore, onUnverified }: { id: string; receipt: SpeakingReceipt; voiceStore: VoiceStore; onUnverified: () => void }) {
   const url = useVerifiedClip(receipt, voiceStore, onUnverified);
-  return url ? <figure className="player"><figcaption>Твій запис ({Math.max(1, Math.round(receipt.durationMs / 1000))} с) · без оцінки: оцінити може лише людина</figcaption>
-    <audio controls src={url} aria-label="Прослухати свою усну відповідь" /></figure> : null;
+  return url ? <><figure className="player"><figcaption>Твій запис ({Math.max(1, Math.round(receipt.durationMs / 1000))} с) · без оцінки: оцінити може лише людина</figcaption>
+    <audio controls src={url} aria-label="Прослухати свою усну відповідь" /></figure>
+    <OwnSpeechText id={id} url={url} level="h4" /></> : null;
 }
 
 const uaDate = (d: string) => d.split("-").reverse().join(".");
@@ -622,7 +676,7 @@ function NewRehearsal({ busy, buttonRef, onNew, onHome, ownTexts, ownVoices, pac
   if (asking) return (
     <div className="exam-new-confirm" data-testid="exam-new-confirm">
       <p ref={ask} tabIndex={-1}>Нова симуляція прибере цю з пристрою разом із твоїми відповідями — {what}. В історії лишиться тільки підсумок.
-        {packaged && " Письмо й говоріння можна спершу зберегти кнопкою «Завантажити пакет для викладача» вище."}</p>
+        {packaged && " Письмо й говоріння можна спершу зберегти кнопкою «Завантажити файл для оцінювання» вище."}</p>
       <div className="actions">
         <button type="button" className="btn" disabled={busy} onClick={onNew}>Так, почати нову</button>
         <button type="button" className="btn secondary" onClick={() => { setAsking(false); requestAnimationFrame(() => buttonRef.current?.focus()); }}>Скасувати</button>

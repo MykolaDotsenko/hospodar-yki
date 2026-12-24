@@ -1,0 +1,141 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it, vi } from "vitest";
+import { CHECK_RULES, cutText, formUk, checkRepeats, groupFindings, noteExample, noteFamily, placeStates, validateTextCheckNote, whyUk, type CheckFinding, type CheckRule, type TextCheckNote } from "../src/index.ts";
+import { checkFinnish, correctedText, FinnishLexicon } from "../src/finnish.ts";
+
+vi.setConfig({ testTimeout: 60_000 });                                                // hundreds of sentences and 60 whole texts: 2 s on a free machine, over 5 s on a busy CI runner
+const read = (p: string) => JSON.parse(readFileSync(new URL(`../../../${p}`, import.meta.url), "utf8"));
+const lex = new FinnishLexicon({ ...read("knowledge/dictionaries/fi/word-classes-v1.json"), words: read("knowledge/dictionaries/fi/inflection-types-v1.json").words });
+const set: { wrong: { set: number; id: string; text: string; right: string }[]; ok: { id: string; text: string }[]; texts: { wrong: { id: string; text: string; edits: { wrong: string; right: string }[] }[]; ok: { id: string; text: string }[] } } = JSON.parse(readFileSync(new URL("./fixtures/learner-errors-v1.json", import.meta.url), "utf8"));
+const notes: TextCheckNote[] = read("learning/exercises/b1/high-yield/text-check-notes-v1.json").items;
+const seen = new Map<string, CheckFinding[]>();                                        // the same sentence is read once
+const sure = (t: string) => { let f = seen.get(t); if (!f) seen.set(t, f = checkFinnish(t, lex).filter(x => x.sure)); return f; };
+const marked = (t: string) => sure(t).map(f => `${f.rule}: ${f.fragment} → ${f.fix}`);
+
+describe("«Розбір тексту»: rules on the device, no network, no grade (LEARN-11, LE-06, feedback-uptake-not-rewriting)", () => {
+  it("marks nothing in 260 correct sentences", () => {
+    expect(set.ok.flatMap(x => marked(x.text).map(m => `${x.id} ${m}`))).toEqual([]);
+  });
+  it.each([[1, 0.86], [2, 0.94], [3, 0.97]])("set %i: at least the measured share of the mistakes is corrected exactly", (n, share) => {
+    const w = set.wrong.filter(x => x.set === n), exact = w.filter(x => correctedText(x.text, sure(x.text)) === x.right).length;
+    expect(w.length).toBeGreaterThan(80);
+    expect(exact / w.length).toBeGreaterThanOrEqual(share);
+  });
+  it("the sentences as they should be are left in peace", () => {
+    const extra = set.wrong.flatMap(x => sure(x.right).filter(f => f.layer !== "tone").map(f => `${x.id} ${f.rule}: ${f.fragment} → ${f.fix}`));
+    expect(extra).toEqual([]);
+  });
+  it("whole texts: at least the measured share of the places is found, next to nothing is marked elsewhere or in right texts", () => {
+    let n = 0, found = 0, elsewhere = 0;
+    for (const x of set.texts.wrong) {
+      const f = sure(x.text), at = x.edits.map(e => [x.text.indexOf(e.wrong), x.text.indexOf(e.wrong) + e.wrong.length] as const);
+      n += at.length; found += at.filter(([a, b]) => f.some(y => y.start < b && y.end > a)).length;
+      elsewhere += f.filter(y => y.layer !== "tone" && !at.some(([a, b]) => y.start < b && y.end > a)).length;
+    }
+    expect(n).toBe(284); expect(found / n).toBeGreaterThanOrEqual(0.8); expect(elsewhere).toBeLessThanOrEqual(1);
+    expect(set.texts.ok.length).toBe(30);
+    expect(set.texts.ok.flatMap(x => sure(x.text).filter(f => f.layer !== "tone").map(f => `${x.id} ${f.rule}: ${f.fragment} → ${f.fix}`))).toEqual([]);
+  });
+  const ONE: [CheckRule, string, string][] = [
+    ["word-spelling", "Tämä on hyvä ravintlola.", "Tämä on hyvä ravintola."],
+    ["age", "Minulla on 35 vuotta.", "Minä olen 35 vuotta vanha."],
+    ["adposition-order", "Menen kanssa ystävä.", "Menen ystävän kanssa."],
+    ["sentence-start", "Se sopii hyvin. minä tulen huomenna.", "Se sopii hyvin. Minä tulen huomenna."],
+    ["repeat", "Asun talossa talossa kolmannessa kerroksessa.", "Asun talossa kolmannessa kerroksessa."],
+    ["each", "Käyn uimassa joka viikolla.", "Käyn uimassa joka viikko."],
+    ["also", "En myös tiedä sitä.", "En myöskään tiedä sitä."],
+    ["on-adjective", "Onko mahdollinen tulla huomenna?", "Onko mahdollista tulla huomenna?"],
+    ["travel", "Menen bussi töihin.", "Menen bussilla töihin."],
+    ["predicate", "Huone on kylmää.", "Huone on kylmä."],
+    ["government", "Olen kiinnostunut suomen kieli.", "Olen kiinnostunut suomen kielestä."],
+    ["when", "Tulen maanantai töihin.", "Tulen maanantaina töihin."],
+    ["government", "Tutustuin naapurin poika.", "Tutustuin naapurin poikaan."],
+  ];
+  it.each(ONE)("%s: %s", (rule, wrong, right) => {
+    const f = sure(wrong);
+    expect(f.map(x => x.rule)).toContain(rule);
+    expect(correctedText(wrong, f)).toBe(right);
+    expect(marked(right)).toEqual([]);
+  });
+  it("a day that is itself the matter, and a stretch of time, are left as they are", () => {
+    for (const x of ["Sopisiko perjantai?", "Käykö sinulle maanantai?", "Mä menen töihin joka aamu, sopisiko perjantai", "Odotan hetken, että hän tulee.", "Ilmoittaudu viimeistään viikkoa ennen kurssia.", "Menen perjantai-iltana ravintolaan."])
+      expect(sure(x).filter(f => f.layer !== "tone").map(f => `${x} ${f.rule}`)).toEqual([]);
+  });
+  it("every rule has met a mistake it corrects", () => {
+    const met = new Set([...set.wrong.map(x => x.text), ...ONE.map(x => x[1]), "Haluan ostaa pölynimurrin.", "Mä oon kotona.", "Hän opettaja."].flatMap(t => checkFinnish(t, lex).map(f => f.rule)));
+    expect(CHECK_RULES.filter(r => !met.has(r))).toEqual([]);
+  });
+  it("relaxed forms are not mistakes: apart from the rest, and silent in the learner's own speech", () => {
+    const g = groupFindings(checkFinnish("Mä oon kotona ja sä tuut kohta.", lex));
+    expect(g.places).toEqual([]);
+    expect(g.tone.map(f => f.fragment)).toEqual(["Mä", "oon", "sä", "tuut"]);
+    expect(checkFinnish("mä oon kotona ja sä tuut kohta", lex, { spoken: true })).toEqual([]);
+  });
+  it("a word no list has is only a question, never a correction", () => {
+    const g = groupFindings(checkFinnish("Haluan ostaa pölynimurrin.", lex));
+    expect(g.places).toEqual([]);
+    expect(g.doubts.map(f => f.fragment)).toEqual(["pölynimurrin"]);
+  });
+});
+
+describe("«Розбір тексту»: the explanation beside each place (balanced-deep-surface-feedback)", () => {
+  it("every rule has one valid card, and no card is without a rule", () => {
+    expect(notes.filter(n => !validateTextCheckNote(n)).map(n => n.id)).toEqual([]);
+    expect(notes.map(n => n.rule).sort()).toEqual([...CHECK_RULES].sort());
+  });
+  it("the example sentences are correct Finnish for the rules themselves", () => {
+    expect(notes.flatMap(n => n.examples.flatMap(e => marked(e.fi).map(m => `${n.id} ${m}`)))).toEqual([]);
+  });
+  it("the example never gives away the learner's own right form", () => {
+    const shown = set.wrong.flatMap(x => sure(x.text).flatMap(f => { const e = noteExample(notes.find(n => n.rule === f.rule)!, f); return e && f.fix && f.fix.length > 4 && e.fi.toLowerCase().split(/[^\p{L}]+/u).includes(f.fix.toLowerCase()) ? [`${x.id} ${f.fix}`] : []; }));
+    expect(shown).toEqual([]);
+  });
+  it("the reason names the word and the form it asks for", () => {
+    const [f] = sure("Odotan bussi kotona.");
+    const why = whyUk(notes.find(n => n.rule === f!.rule)!, f!);
+    expect(why).toContain("odottaa"); expect(why).toContain("партитив"); expect(why).not.toMatch(/[{}]/);
+    expect(set.wrong.flatMap(x => sure(x.text).map(g => whyUk(notes.find(n => n.rule === g.rule)!, g))).filter(w => /[{}]|undefined|null/.test(w))).toEqual([]);
+  });
+  it("two words that Ukrainian does not tell apart: every pair the rules know is explained", () => {
+    const card = notes.find(n => n.rule === "word-choice")!, pairs = set.wrong.flatMap(x => sure(x.text).filter(f => f.rule === "word-choice"));
+    expect(pairs.length).toBeGreaterThan(8);
+    expect(pairs.filter(f => !card.words?.[f.lemma!]).map(f => f.lemma)).toEqual([]);
+    expect(whyUk(card, pairs.find(f => f.lemma === "tuntea")!)).toContain("Tietää");
+  });
+  it("a misbuilt verb form leads to practice of verbs, a noun form to nouns", () => {
+    const n = { family: "nominals" };
+    expect([noteFamily(n, { form: { lemma: "asua", tag: "pres.sg1" } }), noteFamily(n, { form: { lemma: "koti", tag: "sg.ine" } }), noteFamily({ family: null }, {})]).toEqual(["verbs", "nominals", null]);
+  });
+  it("what repeats: the same kind of place in two of the latest texts, counted by texts, slips of the finger left out", () => {
+    const bad = "Menen kauppa. Menen koulu. Olen kotana.", other = "Menen tori. Olen kotana.", good = "Menen kauppaan.";
+    const of = (...t: string[]) => checkRepeats(t.map(sure)).map(r => [r.rule, r.texts, r.latest.fragment, r.latest.fix]);
+    expect(of(bad)).toEqual([]);
+    expect(of(bad, good)).toEqual([]);
+    expect(of(bad, good, other)).toEqual([["where-to", 2, "tori", "torille"]]);
+  });
+  it("names the form of the right word in the learner's language", () => {
+    expect(formUk({ lemma: "kauppa", tag: "sg.ill" })).toBe("«куди? у що?», -an/-en/-seen");
+    expect(formUk({ lemma: "asua", tag: "pres.sg1" })).toBe("теперішній час, «я»");
+    expect(formUk(undefined)).toBeNull();
+  });
+});
+
+describe("«Розбір тексту»: after the learner's own repair (prompted-self-repair)", () => {
+  const text = "Minä haluan uusi hana. Olen kotona monta päivä.", first = groupFindings(checkFinnish(text, lex)).places;
+  const after = (now: string) => placeStates(first, text, now, groupFindings(checkFinnish(now, lex)).places);
+  it("a place is fixed only when the right form is there", () => {
+    expect(first.map(f => f.fragment)).toEqual(["uusi hana", "päivä"]);
+    expect(after(text)).toEqual(["open", "open"]);
+    expect(after("Minä haluan uuden hanan. Olen kotona monta päivä.")).toEqual(["fixed", "open"]);
+    expect(after("Minä haluan hana. Olen kotona pitkään ja odotan.")).toEqual(["changed", "changed"]);
+  });
+  it("a rewrite only just begun has not repaired what it has not reached", () => {
+    expect(after("")).toEqual(["open", "open"]);
+    expect(after("Minä haluan")).toEqual(["open", "open"]);
+  });
+  it("cuts the text at the places without losing a character", () => {
+    const cut = cutText(text, first);
+    expect(cut.map(p => p.text).join("")).toBe(text);
+    expect(cut.filter(p => p.finding).map(p => p.text)).toEqual(["uusi hana", "päivä"]);
+  });
+});

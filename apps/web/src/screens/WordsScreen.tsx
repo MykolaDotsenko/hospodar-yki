@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { localDate, PLACE_IDS, wordKey, wordReady, wordsDue, WORD_SESSION_SIZE, type PlaceId, type StudyWord } from "@hospodar/domain";
 import { entryInput, examDayWords, instructionWords, linkWords, lookUp, THEME_WORDS, themeVocabulary, themeWords, THINGS, type InstructionGroup, type LexiconEntry, type LinkGroup } from "../content/lexicon.ts";
 import { withoutMarked } from "../content/myWords.ts";
-import { hearable } from "../content/wordAudio.ts";
+import { canHear } from "../content/wordAudio.ts";
 import { places } from "../content/places.ts";
 import { SayWord, useFinnishVoice } from "../ui/DeviceVoice.tsx";
 import { countUk, dateUk, whenUk } from "../ui/formatUk.ts";
@@ -13,7 +13,7 @@ import { CORE_PAGE, CoreWords } from "./CoreWords.tsx";
 import { WordForm, WordListPaste } from "./WordForm.tsx";
 import { inDictionary, WordSet } from "./WordSet.tsx";
 import { wordErrorUk } from "../ui/wordErrorUk.ts";
-import { InSentence, nameable, OwnSentence, SentenceRecording, WordForms, WordPairs, WordStudy, type StudyProps } from "./WordStudy.tsx";
+import { InSentence, nameable, OwnSentence, LiveWord, SentenceRecording, WordForms, WordPairs, WordStudy, type StudyProps } from "./WordStudy.tsx";
 
 const FORMS = ["слово", "слова", "слів"] as const;
 /** The dictionary's own pages; anything else in the address is the key of a word. */
@@ -57,7 +57,7 @@ const PAGE = 60;
 function WordList({ words, own, store, go, onHome, unreadable, missing }: StudyProps & { go: (page: string | null) => void; onHome: () => void; unreadable: number; missing: boolean }) {
   const today = localDate();
   const [find, setFind] = useState(""), [show, setShow] = useState<Show>("all"), [limit, setLimit] = useState(PAGE);
-  const due = wordsDue(words, today), ready = words.filter(wordReady), empty = words.length - ready.length, named = ready.filter(w => nameable(w, own)).length, voiced = ready.filter(hearable).length;
+  const due = wordsDue(words, today), ready = words.filter(wordReady), empty = words.length - ready.length, named = ready.filter(w => nameable(w, own)).length, voiced = ready.filter(canHear).length;
   const next = due.length === 0 ? ready.map(w => w.card.due).sort()[0] : undefined;
   const q = wordKey(find), qUk = find.trim().toLocaleLowerCase("uk");
   const hard = (w: StudyWord) => w.card.failures >= 2 && w.card.stage < 3;
@@ -90,7 +90,7 @@ function WordList({ words, own, store, go, onHome, unreadable, missing }: StudyP
           <ul className="choices">
             <li><button type="button" className="choice" onClick={() => go("cards")}><span>Картки</span><small>Слово в реченні: згадай значення, потім звір</small></button></li>
             <li><button type="button" className="choice" onClick={() => go("write")}><span>Написати слово</span><small>Значення, фото й речення з пропуском: напиши фінською</small></button></li>
-            {voiced >= 3 && <li><button type="button" className="choice" onClick={() => go("hear")}><span>На слух</span><small>Речення із запису: спершу зрозумій, згодом напиши почуте слово</small></button></li>}
+            {voiced >= 3 && <li><button type="button" className="choice" onClick={() => go("hear")}><span>На слух</span><small>Речення із запису: спершу зрозумій, згодом напиши почуте слово; частину читають носії</small></button></li>}
             {named >= 3 && <li><button type="button" className="choice" onClick={() => go("photo")}><span>Що на фото?</span><small>Лише фото предмета: напиши його назву фінською</small></button></li>}
             {ready.length >= 3 && <li><button type="button" className="choice" onClick={() => go("pairs")}><span>Знайти пари</span><small>Коротка розминка</small></button></li>}
           </ul>
@@ -155,6 +155,7 @@ function WordPage({ word, own, store, onWords, repository, snapshot, onSaved, on
       {word.sentence_fi && <p className="word-sentence" lang="fi"><InSentence w={word} /></p>}
       {word.sentence_uk && <p className="muted">{word.sentence_uk}</p>}
       <SentenceRecording sentence={word.sentence_fi} context="learn-after" />
+      <LiveWord word={word} />
       {stored && wordReady(word) && !word.sentence_fi && <p className="muted">Речення ще немає. Додай його через «Змінити»: тоді слово повертатиметься разом із формою, у якій воно вживається.</p>}
       <WordPicture word={word} store={store} own={stored} />
       {word.cue && <p>Твоя асоціація: {word.cue}</p>}

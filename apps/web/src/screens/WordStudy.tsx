@@ -1,13 +1,16 @@
 import { Fragment, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { firstAnswer, gapSentence, localDate, markAt, OWN_CUE_MAX_CHARS, OWN_WORD_MAX, pairWords, selfJudged, sessionWords, shuffled, spellingDiff, startWordSession, taskTarget, withOwnCue, wordsDue, wordSessionReducer, WORD_RETRIES_MAX, WORD_SESSION_SIZE, writeTarget,
+import { firstAnswer, gapSentence, inNewVoice, localDate, markAt, OWN_CUE_MAX_CHARS, OWN_WORD_MAX, pairWords, selfJudged, sessionWords, shuffled, spellingDiff, startWordSession, taskTarget, withOwnCue, wordsDue, wordSessionReducer, WORD_RETRIES_MAX, WORD_SESSION_SIZE, writeTarget,
   type LearnerState, type StudyWord, type WordEvent, type WordMode, type WordSession } from "@hospodar/domain";
 import { wordGrammar } from "../content/lexicon.ts";
+import { livePhrase, type LivePhrase } from "../content/liveWords.ts";
 import { isThingPhoto } from "../content/media.ts";
 import { reviewedMarked } from "../content/myWords.ts";
-import { hearable, sentenceAudio } from "../content/wordAudio.ts";
+import { VOICE_CREDIT } from "../content/soundAudio.ts";
+import { canHear, hearable, sentenceAudio, sentenceReader } from "../content/wordAudio.ts";
 import { writeFailureAdvice } from "../storage/browserStorageHealth.ts";
 import type { LearnerRepository } from "../storage/learnerRepository.ts";
 import type { StoredWord, WordStore } from "../storage/wordStore.ts";
+import { CreditLine } from "../ui/CreditLine.tsx";
 import { SayWord, useFinnishVoice } from "../ui/DeviceVoice.tsx";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 import { countUk, whenUk } from "../ui/formatUk.ts";
@@ -41,15 +44,34 @@ export function WordForms({ fi }: { fi: string }) {
   return g && <p className="word-forms" data-testid="word-forms">{g.forms && <>Форми: <span lang="fi">{g.forms.split(" · ").map((f, i) => <Fragment key={f}>{i > 0 && " · "}<span className="nowrap">{f}</span></Fragment>)}</span></>}{g.forms && g.asks && <br />}{g.asks && <>Питання: <span lang="fi">{g.asks}</span></>}</p>;
 }
 
+/** The word as it stands in a phrase read by a native speaker; the entry itself when there is none. */
+const spokenLive = (w: StudyWord): StudyWord => { const l = livePhrase(w.fi); return l ? { ...w, sentence_fi: l.fi, mark: l.mark, sentence_uk: l.uk } : w; };
+
+/** After the answer: the same word in another sentence, said by a living voice — and by a second one, when the corpus has it. */
+export function LiveWord({ word }: { word: Pick<StudyWord, "fi"> }) {
+  const live = livePhrase(word.fi);
+  if (!live) return null;
+  return (
+    <div className="word-live" data-testid="word-live">
+      <p><strong>Те саме слово читає носій фінської</strong></p>
+      <p className="word-sentence" lang="fi"><InSentence w={{ sentence_fi: live.fi, mark: live.mark }} /></p>
+      <p className="muted">{live.uk}</p>
+      <div className="word-recording"><TaskAudio context="learn-after" src={live.src} label="Фраза зі словом, читає носій" /></div>
+      {live.other && <div className="word-recording"><TaskAudio context="learn-after" src={live.other} label="Та сама фраза, інший голос" /></div>}
+      <CreditLine c={VOICE_CREDIT} />
+    </div>
+  );
+}
+
 /** The word's sentence as a recording, when it has one: before the answer always at the usual speed, afterwards as the learner likes. */
-export function SentenceRecording({ sentence, context, onStarted, onSlower, onProblem }: {
-  sentence: string; context: "learn-task" | "learn-after"; onStarted?: () => void; onSlower?: () => void; onProblem?: (p: RecordingProblem | null) => void;
+export function SentenceRecording({ sentence, live, context, onStarted, onSlower, onProblem }: {
+  sentence: string; live?: LivePhrase | null; context: "learn-task" | "learn-after"; onStarted?: () => void; onSlower?: () => void; onProblem?: (p: RecordingProblem | null) => void;
 }) {
-  const src = sentenceAudio(sentence);
+  const native = live && live.fi === sentence ? live.src : null, src = native ?? sentenceAudio(sentence);
   return src && <div className="word-recording">
     <TaskAudio context={context} src={src} label="Речення зі словом" onStarted={onStarted} onSlower={() => onSlower?.()} onProblem={onProblem}
       hint={context === "learn-task" ? "Це слово можна пропустити: до розкладу нічого не запишеться." : undefined} />
-    <small className="muted">Речення читає синтетичний голос.</small>
+    {native ? <CreditLine c={VOICE_CREDIT} /> : <small className="muted">{sentenceReader(sentence) ? `Речення читає ${sentenceReader(sentence)} (CC BY 4.0).` : "Речення читає синтетичний голос."}</small>}
   </div>;
 }
 
@@ -62,9 +84,11 @@ export function WordStudy({ mode, words, own, store, onWords, repository, snapsh
   mode: WordMode; onList: () => void; onAgain: () => void; only?: readonly string[] | null; onHear?: (keys: string[]) => void;
 }) {
   const chosen = useMemo(() => {                                                                    // the set stays the same while its words are being saved
-    const fit = mode === "photo" ? words.filter(w => nameable(w, own)) : mode === "hear" ? words.filter(hearable) : words, again = only && fit.filter(w => only.includes(w.key));
+    const fit = mode === "photo" ? words.filter(w => nameable(w, own)) : mode === "hear" ? words.filter(canHear) : words, again = only && fit.filter(w => only.includes(w.key));
     return sessionWords(again?.length ? again : fit, mode === "learn");
   }, []);
+  // by ear: a word met before is asked in a new sentence and a native voice; decided once, before any answer moves its schedule
+  const inLive = useMemo(() => new Set(mode === "hear" ? chosen.filter(w => livePhrase(w.fi) && (inNewVoice(w) || !hearable(w))).map(w => w.key) : []), []);
   // by ear: which step's recording has sounded, was slowed down, or does not play here
   const [heard, setHeard] = useState(-1), [slowed, setSlowed] = useState(-1), [problem, setProblem] = useState<RecordingProblem | null>(null);
   const [s, setS] = useState<WordSession>(() => startWordSession(chosen, mode));
@@ -75,7 +99,8 @@ export function WordStudy({ mode, words, own, store, onWords, repository, snapsh
   const voice = useFinnishVoice();
   const title = useRef<HTMLHeadingElement>(null);
   const live = useMemo(() => new Map(words.map(w => [w.key, w])), [words]);
-  const now = s.queue[0], word = now ? live.get(now.key) ?? chosen.find(w => w.key === now.key)! : null;
+  const now = s.queue[0], entry = now ? live.get(now.key) ?? chosen.find(w => w.key === now.key)! : null;
+  const word = entry && inLive.has(entry.key) ? spokenLive(entry) : entry;
   useLayoutEffect(() => { if (step > 0) { window.scrollTo(0, 0); if (title.current) focusQuietly(title.current); } }, [step]);
 
   /** The first answer of a word goes to where the word lives. Nothing moves on until it is confirmed. */
@@ -107,7 +132,7 @@ export function WordStudy({ mode, words, own, store, onWords, repository, snapsh
   const asked = selfJudged(now.task), naming = now.task === "name", byEar = now.task === "hear" || now.task === "dictate", quiet = byEar && s.phase === "ask" && heard !== step;
   const askTitle = { meaning: "Згадай значення", hear: "Що ти чуєш?", dictate: "Яке слово ти чуєш?", name: "Що на фото?", write: "Напиши фінською" }[now.task];
   const recording = byEar && <>
-    <SentenceRecording key={step} sentence={word.sentence_fi} context={s.phase === "ask" ? "learn-task" : "learn-after"} onStarted={() => setHeard(step)} onSlower={() => setSlowed(step)} onProblem={setProblem} />
+    <SentenceRecording key={step} sentence={word.sentence_fi} live={inLive.has(word.key) ? livePhrase(word.fi) : null} context={s.phase === "ask" ? "learn-task" : "learn-after"} onStarted={() => setHeard(step)} onSlower={() => setSlowed(step)} onProblem={setProblem} />
     {s.phase === "ask" && slowed === step && <p className="muted" role="status">До відповіді запис звучить у звичайному темпі. Повільніше можна послухати після неї.</p>}
     {s.phase === "ask" && problem && <div className="actions"><button type="button" className="btn secondary" onClick={() => void send({ type: "SKIP" })}>Пропустити слово</button></div>}</>;
   return (
@@ -174,10 +199,12 @@ function Answer({ word, store, own, full = false, heard = false }: { word: Study
       {full ? <>{word.sentence_fi && <p className="word-sentence" lang="fi"><InSentence w={word} /></p>}
         <p>{word.fi !== writeTarget(word) && <>Словникова форма: <span lang="fi">{word.fi}</span> — </>}{word.uk}</p></> : <p className="word-big" data-testid="word-meaning">{word.uk}</p>}
       {word.sentence_uk && <p className="muted">{word.sentence_uk}</p>}
-      {!heard && <SentenceRecording key={word.key} sentence={word.sentence_fi} context="learn-after" />}
+      {/* one recording beside the answer: the living voice when there is one, the synthetic reading of the sentence otherwise */}
+      {!heard && !livePhrase(word.fi) && <SentenceRecording key={word.key} sentence={word.sentence_fi} context="learn-after" />}
       <WordForms fi={word.fi} />
       {word.cue && <p>Твоя асоціація: {word.cue}</p>}
       <WordPicture word={word} store={store} own={own} />
+      {livePhrase(word.fi)?.fi !== word.sentence_fi && <LiveWord key={`live:${word.key}`} word={word} />}
     </div>
   );
 }
@@ -237,7 +264,7 @@ function Done({ s, chosen, live, own, store, onWords, onList, onAgain, onHear, t
   s: WordSession; chosen: readonly StudyWord[]; live: ReadonlyMap<string, StudyWord>; title: React.RefObject<HTMLHeadingElement | null>; onList: () => void; onAgain: () => void; onHear?: (keys: string[]) => void;
 } & Pick<StudyProps, "own" | "store" | "onWords" | "words">) {
   const today = localDate(), answered = chosen.filter(w => Object.hasOwn(s.first, w.key)), firstTry = answered.filter(w => s.first[w.key]).length;
-  const more = wordsDue(words, today).length, toHear = answered.filter(hearable).map(w => w.key);
+  const more = wordsDue(words, today).length, toHear = answered.filter(canHear).map(w => w.key);
   // one new sentence with a word of this session — the one that was hardest, if it is the learner's own entry
   const forText = answered.find(w => !s.first[w.key] && own.has(w.key)) ?? answered.find(w => own.has(w.key));
   return (

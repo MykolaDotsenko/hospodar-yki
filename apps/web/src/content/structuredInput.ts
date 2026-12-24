@@ -3,6 +3,7 @@ import { validateInputSet, type InputMode, type InputSet } from "@hospodar/domai
 import data from "../../../../learning/exercises/b1/grammar/structured-input-v1.json";
 import recordings from "../../../../assets/audio/structured-input/manifest.json";
 import { learnerPool } from "./release.ts";
+import { readerSrc } from "./readers.ts";
 
 export const inputAll: readonly InputSet[] = (data as unknown as { sets: InputSet[] }).sets;
 if (!inputAll.every(validateInputSet)) throw new Error("structured-input-v1.json has an invalid set");
@@ -17,7 +18,7 @@ const files = import.meta.glob("../../../../assets/audio/structured-input/*.ogg"
 const rows = (recordings as unknown as { items: { key: string; path: string }[] }).items;
 export function inputAudio(setId: string, mode: InputMode, at: number): string | null {
   const row = rows.find(r => r.key === `${setId}:${mode === "check" ? "d7:" : ""}${at}`);
-  return (row && Object.entries(files).find(([k]) => k.endsWith("/" + row.path))?.[1]) ?? null;
+  return (row && (readerSrc(row.path) ?? Object.entries(files).find(([k]) => k.endsWith("/" + row.path))?.[1])) ?? null;
 }
 /** «На слух» is offered only when every sentence of the set has its recording. */
 export const inputByEar = (s: InputSet): boolean =>

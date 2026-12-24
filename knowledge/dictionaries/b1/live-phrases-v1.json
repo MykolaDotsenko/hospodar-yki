@@ -1,0 +1,3213 @@
+{
+  "schema_version": "1.0.0",
+  "created_at": "2026-12-24",
+  "purpose": "Words of the ready dictionary sets inside short phrases read by native speakers of Finnish: «Мій словник» plays them beside its own sentence and asks a word met before in this new sentence and voice.",
+  "language": "fi",
+  "translation": "uk",
+  "level": "A2.2-B1",
+  "source": {
+    "dataset": "Google FLEURS, Finnish (fi_fi)",
+    "licence": "CC BY 4.0",
+    "sentences": "FLORES-200, CC BY-SA 4.0",
+    "recordings": "assets/audio/human/fleurs-fi/manifest.json"
+  },
+  "limits": "Read speech, cut at the pauses of the reader: many phrases are parts of longer sentences, so they may start with a small letter or end with a comma. The recordings were matched to the text by speech recognisers, not by ear. The translations are ours.",
+  "items": [
+    {
+      "id": "lw-001",
+      "text_fi": "Yritä myös olla tekemättä paljon ylimääräisiä liikkeitä sormillasi.",
+      "text_uk": "Старайся також не робити пальцями багато зайвих рухів.",
+      "words": [
+        {
+          "word_fi": "yrittää",
+          "mark_fi": "Yritä"
+        },
+        {
+          "word_fi": "ylimääräinen",
+          "mark_fi": "ylimääräisiä"
+        },
+        {
+          "word_fi": "liike",
+          "mark_fi": "liikkeitä"
+        },
+        {
+          "word_fi": "paljon",
+          "mark_fi": "paljon"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:4766a5c26302b9a9d0018c6546b3af324d52d8346dd4d10c0e7be0dff176ab86"
+      }
+    },
+    {
+      "id": "lw-002",
+      "text_fi": "yksi kuva kertoo enemmän kuin tuhat sanaa.",
+      "text_uk": "одна картинка каже більше, ніж тисяча слів.",
+      "words": [
+        {
+          "word_fi": "kertoa",
+          "mark_fi": "kertoo"
+        },
+        {
+          "word_fi": "sana",
+          "mark_fi": "sanaa"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:cf52c47170a0231360efb716623953d87598aec75be0bf36e4cc48872ac48e09"
+      }
+    },
+    {
+      "id": "lw-003",
+      "text_fi": "Palvelua käytetään usein merenkulussa, myös huvipursilla.",
+      "text_uk": "Цією послугою часто користуються в мореплавстві, зокрема на яхтах.",
+      "words": [
+        {
+          "word_fi": "palvelu",
+          "mark_fi": "Palvelua"
+        },
+        {
+          "word_fi": "käyttää",
+          "mark_fi": "käytetään"
+        },
+        {
+          "word_fi": "usein",
+          "mark_fi": "usein"
+        },
+        {
+          "word_fi": "myös",
+          "mark_fi": "myös"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:c1390c9036487784e4a54fcbd787a228600ee5bd02db5e998ed39b08ee738e38"
+      }
+    },
+    {
+      "id": "lw-004",
+      "text_fi": "jopa lauseen keskellä.",
+      "text_uk": "навіть посередині речення.",
+      "words": [
+        {
+          "word_fi": "lause",
+          "mark_fi": "lauseen"
+        },
+        {
+          "word_fi": "keskellä",
+          "mark_fi": "keskellä"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:0a81c85073722a494f6358b14a90e23aa687440e97ecf26478d4f50102a89149"
+      }
+    },
+    {
+      "id": "lw-005",
+      "text_fi": "ja on tärkeää tuntea omat rajasi.",
+      "text_uk": "і важливо знати власні межі.",
+      "words": [
+        {
+          "word_fi": "tuntea",
+          "mark_fi": "tuntea"
+        },
+        {
+          "word_fi": "raja",
+          "mark_fi": "rajasi"
+        },
+        {
+          "word_fi": "oma",
+          "mark_fi": "omat"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:7521bc9196cdbf8a82e978d8f44e2d4c9c7dfb57cc7520baeee43ad021842bd9"
+      }
+    },
+    {
+      "id": "lw-006",
+      "text_fi": "joten kannattaa selvittää asia etukäteen.",
+      "text_uk": "тож варто з'ясувати це заздалегідь.",
+      "words": [
+        {
+          "word_fi": "selvittää",
+          "mark_fi": "selvittää"
+        },
+        {
+          "word_fi": "joten",
+          "mark_fi": "joten"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:c5c487838323be9a530bf6a733ea4c4655962e96f8fd0dace267c823a6ae7950"
+      }
+    },
+    {
+      "id": "lw-007",
+      "text_fi": "ja ottaa resepti mukaan noudettavaksi muualta.",
+      "text_uk": "і взяти рецепт із собою, щоб отримати ліки в іншому місці.",
+      "words": [
+        {
+          "word_fi": "resepti",
+          "mark_fi": "resepti"
+        },
+        {
+          "word_fi": "mukaan",
+          "mark_fi": "mukaan"
+        },
+        {
+          "word_fi": "ottaa",
+          "mark_fi": "ottaa"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:472f8fc1d18ac99e3eb88b11f867a371114495cbba6c672ab1993635fb2d5a12"
+      }
+    },
+    {
+      "id": "lw-008",
+      "text_fi": "on suositeltavaa ostaa lippu muutama päivä etukäteen.",
+      "text_uk": "бажано купити квиток за кілька днів наперед.",
+      "words": [
+        {
+          "word_fi": "suositella",
+          "mark_fi": "suositeltavaa"
+        },
+        {
+          "word_fi": "muutama",
+          "mark_fi": "muutama"
+        },
+        {
+          "word_fi": "päivä",
+          "mark_fi": "päivä"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:81156877cdcdca5ba957bbaf176974dcda1848bac539273b268bed490d385a73"
+      }
+    },
+    {
+      "id": "lw-009",
+      "text_fi": "Voit ostaa saapumisen jälkeen lähes mitä tahansa.",
+      "text_uk": "Після прибуття можна купити майже що завгодно.",
+      "words": [
+        {
+          "word_fi": "saapua",
+          "mark_fi": "saapumisen"
+        },
+        {
+          "word_fi": "lähes",
+          "mark_fi": "lähes"
+        },
+        {
+          "word_fi": "ostaa",
+          "mark_fi": "ostaa"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:28ad1fb1ebce1dbb843bcef92de9d7a823f5cf7d26e7021c6b272ad777e30b65"
+      }
+    },
+    {
+      "id": "lw-010",
+      "text_fi": "Vähän niin kuin painavan kärryn työntäminen ylämäkeen.",
+      "text_uk": "Трохи схоже на те, як штовхати важкий візок угору.",
+      "words": [
+        {
+          "word_fi": "vähän",
+          "mark_fi": "Vähän"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:36c941f47aba99cca23067a1a74f2afb7553e28a82c8caa2d344275402bfd581"
+      }
+    },
+    {
+      "id": "lw-011",
+      "text_fi": "Luokkaretket ovat tärkeä osa opetusta.",
+      "text_uk": "Шкільні поїздки — важлива частина навчання.",
+      "words": [
+        {
+          "word_fi": "opetus",
+          "mark_fi": "opetusta"
+        },
+        {
+          "word_fi": "tärkeä",
+          "mark_fi": "tärkeä"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:65875d5038dace0f85720cc2dfc4cac8a9671e3258769b12cd04d239244fbe51"
+      }
+    },
+    {
+      "id": "lw-012",
+      "text_fi": "Pieni osa heistä asuu talven yli.",
+      "text_uk": "Невелика частина з них живе там усю зиму.",
+      "words": [
+        {
+          "word_fi": "asua",
+          "mark_fi": "asuu"
+        },
+        {
+          "word_fi": "yli",
+          "mark_fi": "yli"
+        },
+        {
+          "word_fi": "osa",
+          "mark_fi": "osa"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:ecdc031df693750050460285dc04727a93fb3c0e5b7bbc564d817c8c0569d2fd"
+      }
+    },
+    {
+      "id": "lw-013",
+      "text_fi": "Kun matkustat, älä odota asioiden olevan samanlaisia kuin kotona.",
+      "text_uk": "Коли подорожуєш, не чекай, що все буде так само, як удома.",
+      "words": [
+        {
+          "word_fi": "matkustaa",
+          "mark_fi": "matkustat"
+        },
+        {
+          "word_fi": "samanlainen",
+          "mark_fi": "samanlaisia"
+        },
+        {
+          "word_fi": "odottaa",
+          "mark_fi": "odota"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:1983c7531eefecff9d148918b11948287bcb83cbafec88ddedd65f6f6c74e304"
+      }
+    },
+    {
+      "id": "lw-014",
+      "text_fi": "ja joistakin maksetaan jopa pientä palkkaa.",
+      "text_uk": "а за деякі навіть платять невелику зарплату.",
+      "words": [
+        {
+          "word_fi": "maksaa",
+          "mark_fi": "maksetaan"
+        },
+        {
+          "word_fi": "palkka",
+          "mark_fi": "palkkaa"
+        },
+        {
+          "word_fi": "jopa",
+          "mark_fi": "jopa"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:71d87c40cd36067e9560f6771312ad33d4db3ecd7b81ecf27bf0e8be2da413c7"
+      }
+    },
+    {
+      "id": "lw-015",
+      "text_fi": "Luolan sisältä näkee tai kuulee hyvin vähän maallisesta maailmasta.",
+      "text_uk": "Зсередини печери дуже мало видно й чути із земного світу.",
+      "words": [
+        {
+          "word_fi": "kuulla",
+          "mark_fi": "kuulee"
+        },
+        {
+          "word_fi": "hyvin",
+          "mark_fi": "hyvin"
+        },
+        {
+          "word_fi": "nähdä",
+          "mark_fi": "näkee"
+        },
+        {
+          "word_fi": "maailma",
+          "mark_fi": "maailmasta"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:63fa3eaf0b1d23ed15817ed1b89152ceaccbf1068c2282163596210033b4b518"
+      }
+    },
+    {
+      "id": "lw-016",
+      "text_fi": "ja liikenne toimii yleensä vuoden ympäri ilman keskeytyksiä.",
+      "text_uk": "і транспорт зазвичай працює цілий рік без перерв.",
+      "words": [
+        {
+          "word_fi": "toimia",
+          "mark_fi": "toimii"
+        },
+        {
+          "word_fi": "ympäri",
+          "mark_fi": "ympäri"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:a09e2c763c5051ca4e12bcf14f82a366d7b1f533bc48eb1f908595c4d6a01be7"
+      }
+    },
+    {
+      "id": "lw-017",
+      "text_fi": "Jotkut miettivät, mitä sieltä löytyy.",
+      "text_uk": "Дехто замислюється, що там можна знайти.",
+      "words": [
+        {
+          "word_fi": "miettiä",
+          "mark_fi": "miettivät"
+        },
+        {
+          "word_fi": "löytyä",
+          "mark_fi": "löytyy"
+        },
+        {
+          "word_fi": "joku",
+          "mark_fi": "Jotkut"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:4417a92cf3fca63206108783a5de4851815ad186309e310ed60560ea8d62ed8f"
+      }
+    },
+    {
+      "id": "lw-018",
+      "text_fi": "ja lisäksi joudut todistamaan,",
+      "text_uk": "і крім того, тобі доведеться довести,",
+      "words": [
+        {
+          "word_fi": "lisäksi",
+          "mark_fi": "lisäksi"
+        },
+        {
+          "word_fi": "joutua",
+          "mark_fi": "joudut"
+        },
+        {
+          "word_fi": "todistaa",
+          "mark_fi": "todistamaan"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:3749b98c26cd1803a1c4e9482c3c15c1ae151077495d5199dcc8ae1793c1974f"
+      }
+    },
+    {
+      "id": "lw-019",
+      "text_fi": "näin säästät aikaa, rahaa ja paperityön vaivaa.",
+      "text_uk": "так ти заощадиш час, гроші й клопіт із паперами.",
+      "words": [
+        {
+          "word_fi": "näin",
+          "mark_fi": "näin"
+        },
+        {
+          "word_fi": "säästää",
+          "mark_fi": "säästät"
+        },
+        {
+          "word_fi": "raha",
+          "mark_fi": "rahaa"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:cc145583275df856e5d2d71d49f2f65273907160a015d91bb540eddb9304cc3f"
+      }
+    },
+    {
+      "id": "lw-020",
+      "text_fi": "Hänet vietiin paikalliseen sairaalaan, jossa hän myöhemmin kuoli.",
+      "text_uk": "Цю людину відвезли до місцевої лікарні, де вона згодом померла.",
+      "words": [
+        {
+          "word_fi": "viedä",
+          "mark_fi": "vietiin"
+        },
+        {
+          "word_fi": "paikallinen",
+          "mark_fi": "paikalliseen"
+        },
+        {
+          "word_fi": "myöhemmin",
+          "mark_fi": "myöhemmin"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:590d108db4251ff4bca35a63e995728dc6fc422b5543e03d3c89d30f8c198ddb"
+      }
+    },
+    {
+      "id": "lw-021",
+      "text_fi": "Lopulta puupyörät korvattiin rautaisilla.",
+      "text_uk": "Врешті дерев'яні колеса замінили залізними.",
+      "words": [
+        {
+          "word_fi": "lopulta",
+          "mark_fi": "Lopulta"
+        },
+        {
+          "word_fi": "korvata",
+          "mark_fi": "korvattiin"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:18e3136bfda4878b8468318c81e90076a0c704aec49f86cc3b92d3c8e546ff03"
+      }
+    },
+    {
+      "id": "lw-022",
+      "text_fi": "se on hyvä paikka aloittaa.",
+      "text_uk": "це добре місце, щоб почати.",
+      "words": [
+        {
+          "word_fi": "aloittaa",
+          "mark_fi": "aloittaa"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:4425d1ae544a1e3647f92db01edccd2fe0626eb7af3c3ee27142b40c522f98b2"
+      }
+    },
+    {
+      "id": "lw-023",
+      "text_fi": "Itse asiassa sitä on hyvin vaikea löytää,",
+      "text_uk": "Насправді це дуже важко знайти,",
+      "words": [
+        {
+          "word_fi": "vaikea",
+          "mark_fi": "vaikea"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:f50c54a04aad7f284a8d59f1e824cfff249b3f6d6ea61e4d7a6cb705f54142e3"
+      }
+    },
+    {
+      "id": "lw-024",
+      "text_fi": "useita eri tauteja vastaan.",
+      "text_uk": "проти кількох різних хвороб.",
+      "words": [
+        {
+          "word_fi": "vastaan",
+          "mark_fi": "vastaan"
+        },
+        {
+          "word_fi": "usea",
+          "mark_fi": "useita"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:33ef30f6bddd93c308aced5ab67ae59fb4843d6c139b35f1a6a06202dc1e5319"
+      }
+    },
+    {
+      "id": "lw-025",
+      "text_fi": "varoitti, että tutkimus on vasta varhaisessa vaiheessa.",
+      "text_uk": "попередив (попередила), що дослідження ще тільки на ранньому етапі.",
+      "words": [
+        {
+          "word_fi": "varoittaa",
+          "mark_fi": "varoitti"
+        },
+        {
+          "word_fi": "tutkimus",
+          "mark_fi": "tutkimus"
+        },
+        {
+          "word_fi": "vasta",
+          "mark_fi": "vasta"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:347eeda974233ec6497d4866548e3f7af62a543137b521e2cec953c74aea27ac"
+      }
+    },
+    {
+      "id": "lw-026",
+      "text_fi": "Ilman kasveja eläimet eivät selviytyisi.",
+      "text_uk": "Без рослин тварини не вижили б.",
+      "words": [
+        {
+          "word_fi": "eläin",
+          "mark_fi": "eläimet"
+        },
+        {
+          "word_fi": "ilman",
+          "mark_fi": "Ilman"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:d69f396d2bb3e7199bda59bf699c1a67b0cf893468a30e690ee3bdc3c9447c32"
+      }
+    },
+    {
+      "id": "lw-027",
+      "text_fi": "niin meidän tulisi löytää ongelmien juuret ja poistaa ne.",
+      "text_uk": "то нам слід знайти корені проблем і усунути їх.",
+      "words": [
+        {
+          "word_fi": "poistaa",
+          "mark_fi": "poistaa"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:55f6527696797aea72bbc82caef7a3963dab6668f5705726c32d532dca576e44"
+      }
+    },
+    {
+      "id": "lw-028",
+      "text_fi": "mutta hänen kuntonsa on ollut epävarma kipujen takia.",
+      "text_uk": "але через болі її (його) форма була під питанням.",
+      "words": [
+        {
+          "word_fi": "kunto",
+          "mark_fi": "kuntonsa"
+        },
+        {
+          "word_fi": "kipu",
+          "mark_fi": "kipujen"
+        },
+        {
+          "word_fi": "takia",
+          "mark_fi": "takia"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:498dc19ebad353d8c549b9ce86035c1ab2788b06fea431fe841728d9473a33ac"
+      }
+    },
+    {
+      "id": "lw-029",
+      "text_fi": "Toivottavasti suurin osa ihmisistä ymmärtää,",
+      "text_uk": "Сподіваюся, більшість людей розуміє,",
+      "words": [
+        {
+          "word_fi": "toivottavasti",
+          "mark_fi": "Toivottavasti"
+        },
+        {
+          "word_fi": "ymmärtää",
+          "mark_fi": "ymmärtää"
+        },
+        {
+          "word_fi": "ihminen",
+          "mark_fi": "ihmisistä"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:291db04e5710551ae94525ddec4460a1a991dc21b194a4e6025aa45f5d4742bc"
+      }
+    },
+    {
+      "id": "lw-030",
+      "text_fi": "tai he saattavat keskittyä vain yhteen alueeseen.",
+      "text_uk": "або вони можуть зосередитися лише на одній галузі.",
+      "words": [
+        {
+          "word_fi": "keskittyä",
+          "mark_fi": "keskittyä"
+        },
+        {
+          "word_fi": "alue",
+          "mark_fi": "alueeseen"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:1badf3b8e3cd44f1bcc8bccaacc7308dd9cfc6f99856720952034765b5b5563c"
+      }
+    },
+    {
+      "id": "lw-031",
+      "text_fi": "Blogit voivat myös auttaa parantamaan oppilaiden kirjoitustaitoa.",
+      "text_uk": "Блоги теж можуть допомогти учням краще писати.",
+      "words": [
+        {
+          "word_fi": "auttaa",
+          "mark_fi": "auttaa"
+        },
+        {
+          "word_fi": "parantaa",
+          "mark_fi": "parantamaan"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:f527954bcb1d00aa3f8635e7347fbe6956c5ecb61c6c4f84ad2c9b58a83e0dcb"
+      }
+    },
+    {
+      "id": "lw-032",
+      "text_fi": "Naiset laittoivat ruokaa pihalla,",
+      "text_uk": "Жінки готували їжу на подвір'ї,",
+      "words": [
+        {
+          "word_fi": "laittaa",
+          "mark_fi": "laittoivat"
+        },
+        {
+          "word_fi": "piha",
+          "mark_fi": "pihalla"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:d7ad29a581382307cc231b3cd6b625689a311ad3247221f4549aa5fdf8423e45"
+      }
+    },
+    {
+      "id": "lw-033",
+      "text_fi": "Suositut kakut maistuvat usein erityisen hyvältä vahvan kahvikupillisen kanssa.",
+      "text_uk": "Популярні торти часто особливо смакують із чашкою міцної кави.",
+      "words": [
+        {
+          "word_fi": "suosittu",
+          "mark_fi": "Suositut"
+        },
+        {
+          "word_fi": "maistua",
+          "mark_fi": "maistuvat"
+        },
+        {
+          "word_fi": "vahva",
+          "mark_fi": "vahvan"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:2991f432d376943a92daba98838ddc4113a05c57fb8ef03a9635a9c019a12ab9"
+      }
+    },
+    {
+      "id": "lw-034",
+      "text_fi": "Useimmat eläimet pystyvät liikkumaan.",
+      "text_uk": "Більшість тварин здатні рухатися.",
+      "words": [
+        {
+          "word_fi": "pystyä",
+          "mark_fi": "pystyvät"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:0a256c303386440169c963028dc99110b9ba454c786cc1b608928f4fb7b70f7e"
+      }
+    },
+    {
+      "id": "lw-035",
+      "text_fi": "ja siitä ilmoitettiin tiistaina.",
+      "text_uk": "і про це повідомили у вівторок.",
+      "words": [
+        {
+          "word_fi": "ilmoittaa",
+          "mark_fi": "ilmoitettiin"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:6cb06af9cc499b58635f29e7a8bb9786ed6b70cde2b73d90045baae8e8c93a71"
+      }
+    },
+    {
+      "id": "lw-036",
+      "text_fi": "joka tarkoittaa siviiliä tai kansalaista.",
+      "text_uk": "що означає цивільну особу або громадянина.",
+      "words": [
+        {
+          "word_fi": "tarkoittaa",
+          "mark_fi": "tarkoittaa"
+        },
+        {
+          "word_fi": "kansalainen",
+          "mark_fi": "kansalaista"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:dbbfd33f560f34e1ee46dff7bad56fc55bc0708859dfc513dc5a4c84c6b80533"
+      }
+    },
+    {
+      "id": "lw-037",
+      "text_fi": "vaan alettiin keskittyä enemmän kykyyn muistaa tekstiä.",
+      "text_uk": "а почали більше зосереджуватися на вмінні запам'ятовувати текст.",
+      "words": [
+        {
+          "word_fi": "vaan",
+          "mark_fi": "vaan"
+        },
+        {
+          "word_fi": "enemmän",
+          "mark_fi": "enemmän"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:93d88c12dade6c871b9f927a896939face087968171889d2a1b9122f369f5684"
+      }
+    },
+    {
+      "id": "lw-038",
+      "text_fi": "Satelliitti lähetettiin avaruuteen raketin kyydissä.",
+      "text_uk": "Супутник відправили в космос ракетою.",
+      "words": [
+        {
+          "word_fi": "lähettää",
+          "mark_fi": "lähetettiin"
+        },
+        {
+          "word_fi": "kyyti",
+          "mark_fi": "kyydissä"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:5915f62dcbd667a806529c09e4fa6faccfccdaec2616973a26754db38e899788"
+      }
+    },
+    {
+      "id": "lw-039",
+      "text_fi": "Alkoholi vaikuttaa kaikkiin eri tavalla,",
+      "text_uk": "Алкоголь впливає на всіх по-різному,",
+      "words": [
+        {
+          "word_fi": "vaikuttaa",
+          "mark_fi": "vaikuttaa"
+        },
+        {
+          "word_fi": "eri",
+          "mark_fi": "eri"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:280e592aecf5f20d2980fa1f71de3dd55b82f621b1e0b4efcbe25a981251b9ba"
+      }
+    },
+    {
+      "id": "lw-040",
+      "text_fi": "mikä on noin kymmenen kertaa enemmän kuin kullan arvo.",
+      "text_uk": "а це приблизно вдесятеро більше за вартість золота.",
+      "words": [
+        {
+          "word_fi": "arvo",
+          "mark_fi": "arvo"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:c96c276b6015228f58d023b1f2a7dffda15ef1ba0947cac4c801c507143cc9d4"
+      }
+    },
+    {
+      "id": "lw-041",
+      "text_fi": "hän sanoi kaksi tuntia kestäneen puheensa aikana.",
+      "text_uk": "сказав він (сказала вона) під час своєї двогодинної промови.",
+      "words": [
+        {
+          "word_fi": "puhe",
+          "mark_fi": "puheensa"
+        },
+        {
+          "word_fi": "kestää",
+          "mark_fi": "kestäneen"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:609a29117764e1081cc211c79c37d382530c85c925bc1f5d5a5a23495852e5c8"
+      }
+    },
+    {
+      "id": "lw-042",
+      "text_fi": "Vaikka sen fyysinen olomuoto saattaa muuttua,",
+      "text_uk": "Хоча його фізичний стан може змінитися,",
+      "words": [
+        {
+          "word_fi": "muuttua",
+          "mark_fi": "muuttua"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:9fd8438e657a2cce207fc745ea9d4fb925b9561e89d76eca13bac2cf2f0c73ed"
+      }
+    },
+    {
+      "id": "lw-043",
+      "text_fi": "On aivan ilmeistä,",
+      "text_uk": "Цілком очевидно,",
+      "words": [
+        {
+          "word_fi": "aivan",
+          "mark_fi": "aivan"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:027a899f3bd83b2eb71017014808dd4f5e391e94a50eea0997a9aea67e7c5b8b"
+      }
+    },
+    {
+      "id": "lw-044",
+      "text_fi": "Kylmä sää on ehkä ainut oikea vaara,",
+      "text_uk": "Холодна погода — мабуть, єдина справжня небезпека,",
+      "words": [
+        {
+          "word_fi": "ehkä",
+          "mark_fi": "ehkä"
+        },
+        {
+          "word_fi": "vaara",
+          "mark_fi": "vaara"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:f6cfaa93ebdc1d7dbe78192b9d971d2e7d7167a85222499a00cf75b3a432b1a0"
+      }
+    },
+    {
+      "id": "lw-045",
+      "text_fi": "koska polusta voi nopeasti tulla vaarallinen.",
+      "text_uk": "бо стежка може швидко стати небезпечною.",
+      "words": [
+        {
+          "word_fi": "nopeasti",
+          "mark_fi": "nopeasti"
+        },
+        {
+          "word_fi": "vaarallinen",
+          "mark_fi": "vaarallinen"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:f469a25b28b900caa687b53b535e62377d6fa980331209118649bd410d0b9a3d"
+      }
+    },
+    {
+      "id": "lw-046",
+      "text_fi": "ja puistoilla on joskus sääntöjä kuvien ottamisesta kaupallisiin tarkoituksiin.",
+      "text_uk": "а парки іноді мають правила щодо фотографування з комерційною метою.",
+      "words": [
+        {
+          "word_fi": "joskus",
+          "mark_fi": "joskus"
+        },
+        {
+          "word_fi": "sääntö",
+          "mark_fi": "sääntöjä"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:2046f3238301fcb6450f5d6c39c179d319942d0dc6b540d5e9ebc0bcb37a7a55"
+      }
+    },
+    {
+      "id": "lw-047",
+      "text_fi": "joita lasten tulisi etsiä mennessään kirjastoon.",
+      "text_uk": "які діти мають шукати, коли йдуть до бібліотеки.",
+      "words": [
+        {
+          "word_fi": "etsiä",
+          "mark_fi": "etsiä"
+        },
+        {
+          "word_fi": "kirjasto",
+          "mark_fi": "kirjastoon"
+        },
+        {
+          "word_fi": "mennä",
+          "mark_fi": "mennessään"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:79d1061fd4385129264e203e7e3aea1ce6a0c8115c18caf0f8532eb4ef386697"
+      }
+    },
+    {
+      "id": "lw-048",
+      "text_fi": "ja palata silti yöksi laivalle nukkumaan.",
+      "text_uk": "і все ж повернутися на ніч на корабель спати.",
+      "words": [
+        {
+          "word_fi": "palata",
+          "mark_fi": "palata"
+        },
+        {
+          "word_fi": "nukkua",
+          "mark_fi": "nukkumaan"
+        },
+        {
+          "word_fi": "laiva",
+          "mark_fi": "laivalle"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:b32040871a75aa199b1fc798112dec471be744ef7e23ef6344f6c5c06ce8ca8e"
+      }
+    },
+    {
+      "id": "lw-049",
+      "text_fi": "maailman suurinta julkisen taiteen tapahtumaa,",
+      "text_uk": "найбільшу у світі подію публічного мистецтва,",
+      "words": [
+        {
+          "word_fi": "julkinen",
+          "mark_fi": "julkisen"
+        },
+        {
+          "word_fi": "taide",
+          "mark_fi": "taiteen"
+        },
+        {
+          "word_fi": "tapahtuma",
+          "mark_fi": "tapahtumaa"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:adc25ce7af1fa55c13ff50a6b8489f369ea963e90352262bc364ba1a97ba884a"
+      }
+    },
+    {
+      "id": "lw-050",
+      "text_fi": "mutta hän kuoli pian sen jälkeen.",
+      "text_uk": "але невдовзі після того ця людина померла.",
+      "words": [
+        {
+          "word_fi": "pian",
+          "mark_fi": "pian"
+        },
+        {
+          "word_fi": "kuolla",
+          "mark_fi": "kuoli"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:80b866f0aea735175e29eb22b60d66ec138493c7e2b6adba4a379ce46c476d74"
+      }
+    },
+    {
+      "id": "lw-051",
+      "text_fi": "Se ei kuitenkaan onnistu halvalla:",
+      "text_uk": "Однак дешево це не вийде:",
+      "words": [
+        {
+          "word_fi": "onnistua",
+          "mark_fi": "onnistu"
+        },
+        {
+          "word_fi": "halpa",
+          "mark_fi": "halvalla"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:9dec3b53aa7b52768307f86851188ce6d00beb3691cd7897b985b8e82d2f7156"
+      }
+    },
+    {
+      "id": "lw-052",
+      "text_fi": "Joillakin alueilla riittää, että vettä keitetään yhden minuutin ajan,",
+      "text_uk": "У деяких місцевостях достатньо кип'ятити воду одну хвилину,",
+      "words": [
+        {
+          "word_fi": "riittää",
+          "mark_fi": "riittää"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:c11915a50afdff3596ed375ab987dcdb9f369c3fab06072164bdaf0e21ac8ba2"
+      }
+    },
+    {
+      "id": "lw-053",
+      "text_fi": "Sanomattakin on selvää,",
+      "text_uk": "Само собою зрозуміло,",
+      "words": [
+        {
+          "word_fi": "selvä",
+          "mark_fi": "selvää"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:61d7dcd3ab91e575759ed84f6b513f0a219e5e561ab37bca180d1294ec1c6e66"
+      }
+    },
+    {
+      "id": "lw-054",
+      "text_fi": "sateen määrä pysyy kutakuinkin samana läpi vuoden.",
+      "text_uk": "кількість опадів лишається приблизно однаковою протягом усього року.",
+      "words": [
+        {
+          "word_fi": "määrä",
+          "mark_fi": "määrä"
+        },
+        {
+          "word_fi": "pysyä",
+          "mark_fi": "pysyy"
+        },
+        {
+          "word_fi": "sama",
+          "mark_fi": "samana"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:5f1dad9341ce24149aa4ca4de2270f2d06ff23dc02c0ea6bfa41e7ab0c86fd2c"
+      }
+    },
+    {
+      "id": "lw-055",
+      "text_fi": "pidä niitä sekä vakuutusyhtiösi yhteystietoja mukanasi.",
+      "text_uk": "тримай при собі їх, а також контакти своєї страхової компанії.",
+      "words": [
+        {
+          "word_fi": "sekä",
+          "mark_fi": "sekä"
+        },
+        {
+          "word_fi": "mukana",
+          "mark_fi": "mukanasi"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:af690f4780a1c0d13c42ffe05951d9725737075cb36d9d8bee165996ad948411"
+      }
+    },
+    {
+      "id": "lw-056",
+      "text_fi": "minkä vuoksi lentokenttä suljettiin kaupallisilta lennoilta.",
+      "text_uk": "через що аеропорт закрили для комерційних рейсів.",
+      "words": [
+        {
+          "word_fi": "sulkea",
+          "mark_fi": "suljettiin"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:2d2cf89486af9f32ca366c69aab4b70c826fdff0bb574503aeb19cf173d67ac2"
+      }
+    },
+    {
+      "id": "lw-057",
+      "text_fi": "tai erittäin kylmien lämpötilojen mahdollisuus.",
+      "text_uk": "або ймовірність дуже низьких температур.",
+      "words": [
+        {
+          "word_fi": "erittäin",
+          "mark_fi": "erittäin"
+        },
+        {
+          "word_fi": "mahdollisuus",
+          "mark_fi": "mahdollisuus"
+        },
+        {
+          "word_fi": "lämpötila",
+          "mark_fi": "lämpötilojen"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:f00f8d595c0ff092c3980b0b8090c3eb726fc55cfc707610a279eac995cfade2"
+      }
+    },
+    {
+      "id": "lw-058",
+      "text_fi": "ja jakaa kokemuksia tulevien luokkien kanssa.",
+      "text_uk": "і ділитися досвідом із майбутніми класами.",
+      "words": [
+        {
+          "word_fi": "jakaa",
+          "mark_fi": "jakaa"
+        },
+        {
+          "word_fi": "kokemus",
+          "mark_fi": "kokemuksia"
+        },
+        {
+          "word_fi": "luokka",
+          "mark_fi": "luokkien"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:2cc9035dceda1b5db75824b84d3bcc047821aeeec19fec5722a718c48a367a8b"
+      }
+    },
+    {
+      "id": "lw-059",
+      "text_fi": "ja liikkuvat todella huomaamattomasti.",
+      "text_uk": "і рухаються справді непомітно.",
+      "words": [
+        {
+          "word_fi": "todella",
+          "mark_fi": "todella"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:e6e9325ee91a5feb00f33fcde075640f69a20470976085a4c48a2cfb2e917be8"
+      }
+    },
+    {
+      "id": "lw-060",
+      "text_fi": "jotka ovat mukavia ja tukevatekoisia.",
+      "text_uk": "які зручні й міцні.",
+      "words": [
+        {
+          "word_fi": "mukava",
+          "mark_fi": "mukavia"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:abb3821d4491bc2d5125efed04494b9b3c1238f17e0e7f477f2c0610df9babdf"
+      }
+    },
+    {
+      "id": "lw-061",
+      "text_fi": "Luvat täytyy varata etukäteen.",
+      "text_uk": "Дозволи потрібно замовити заздалегідь.",
+      "words": [
+        {
+          "word_fi": "lupa",
+          "mark_fi": "Luvat"
+        },
+        {
+          "word_fi": "varata",
+          "mark_fi": "varata"
+        },
+        {
+          "word_fi": "etukäteen",
+          "mark_fi": "etukäteen"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:880aecc819d1349cbc477d902dc4ed80bbf7733c3c770cbf7a1e33dcd85f03ad"
+      }
+    },
+    {
+      "id": "lw-062",
+      "text_fi": "ihmisten, kuninkaiden, tapojen ja historian välillä oli paljon eroja.",
+      "text_uk": "між людьми, королями, звичаями й історією було багато відмінностей.",
+      "words": [
+        {
+          "word_fi": "historia",
+          "mark_fi": "historian"
+        },
+        {
+          "word_fi": "välillä",
+          "mark_fi": "välillä"
+        },
+        {
+          "word_fi": "ero",
+          "mark_fi": "eroja"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:7008a77948f74c47cade754ee98c39f5c5d0d00cee5fcb4ea8516aa969b1cf6e"
+      }
+    },
+    {
+      "id": "lw-063",
+      "text_fi": "joissa musiikin soittaminen jatkuu myöhään yöhön.",
+      "text_uk": "де музика грає до пізньої ночі.",
+      "words": [
+        {
+          "word_fi": "jatkua",
+          "mark_fi": "jatkuu"
+        },
+        {
+          "word_fi": "myöhään",
+          "mark_fi": "myöhään"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:53714a0b3bffcd3b60236f1c3103db9f26d27be7fd7b6005da60c7dd948e9225"
+      }
+    },
+    {
+      "id": "lw-064",
+      "text_fi": "joka tietää paljon erilaisista laivoista.",
+      "text_uk": "який (яка) багато знає про різні кораблі.",
+      "words": [
+        {
+          "word_fi": "tietää",
+          "mark_fi": "tietää"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:be2a651ed62b7c9f9d9022bcf02adc5d89640fd459a7185deed911d5d5c62415"
+      }
+    },
+    {
+      "id": "lw-065",
+      "text_fi": "sillä komeetat törmäsivät maapalloon kauan sitten.",
+      "text_uk": "бо комети зіткнулися із Землею дуже давно.",
+      "words": [
+        {
+          "word_fi": "kauan",
+          "mark_fi": "kauan"
+        },
+        {
+          "word_fi": "sillä",
+          "mark_fi": "sillä"
+        },
+        {
+          "word_fi": "sitten",
+          "mark_fi": "sitten"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:798e6f7ef375d2e4c94da32c74940fb2b5407ebd6ab93bd2fa9566bc93b8818f"
+      }
+    },
+    {
+      "id": "lw-066",
+      "text_fi": "Toisaalta jäiset ja lumiset olosuhteet ovat tavallisia monissa maissa,",
+      "text_uk": "З іншого боку, лід і сніг — звична річ у багатьох країнах,",
+      "words": [
+        {
+          "word_fi": "toisaalta",
+          "mark_fi": "Toisaalta"
+        },
+        {
+          "word_fi": "tavallinen",
+          "mark_fi": "tavallisia"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:f833066ecf88d7d1ee1c3dee11eb57bc3b7ff716d8a1347a1716fd5b862592cd"
+      }
+    },
+    {
+      "id": "lw-067",
+      "text_fi": "sateiden päätyttyä huhtikuun paikkeilla.",
+      "text_uk": "коли дощі закінчуються, десь у квітні.",
+      "words": [
+        {
+          "word_fi": "päättyä",
+          "mark_fi": "päätyttyä"
+        },
+        {
+          "word_fi": "sade",
+          "mark_fi": "sateiden"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:af308526a2e0584635ef4e0dc403351a4f7308f0989061bd7b1710999911b094"
+      }
+    },
+    {
+      "id": "lw-068",
+      "text_fi": "Nykyisin monet saamelaiset työskentelevät moderneissa ammateissa.",
+      "text_uk": "Нині багато саамів працює за сучасними професіями.",
+      "words": [
+        {
+          "word_fi": "työskennellä",
+          "mark_fi": "työskentelevät"
+        },
+        {
+          "word_fi": "ammatti",
+          "mark_fi": "ammateissa"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:68234a2f395ac5a4a5ae1bb26b001b1ef1a9da9345e220c12b3cb9a90e994394"
+      }
+    },
+    {
+      "id": "lw-069",
+      "text_fi": "Uusi järjestely voi tehdä tällaisesta vapaudesta lopun.",
+      "text_uk": "Новий порядок може покласти край такій свободі.",
+      "words": [
+        {
+          "word_fi": "vapaus",
+          "mark_fi": "vapaudesta"
+        },
+        {
+          "word_fi": "loppu",
+          "mark_fi": "lopun"
+        },
+        {
+          "word_fi": "tällainen",
+          "mark_fi": "tällaisesta"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:c8b469a914b2acd2f869eb566b87c3b073a6a10a030bd5071bcea241a8d1cebf"
+      }
+    },
+    {
+      "id": "lw-070",
+      "text_fi": "jotka ovat kokemisen arvoisia.",
+      "text_uk": "які варто пережити.",
+      "words": [
+        {
+          "word_fi": "kokea",
+          "mark_fi": "kokemisen"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:e8882d81e0a25d5b475519aadbcf1ab1bb0f44eeae8f123634996a44cfe7c999"
+      }
+    },
+    {
+      "id": "lw-071",
+      "text_fi": "ja sitä tulisikin käyttää ainoastaan siihen tarkoitukseen.",
+      "text_uk": "і використовувати це слід лише з такою метою.",
+      "words": [
+        {
+          "word_fi": "tarkoitus",
+          "mark_fi": "tarkoitukseen"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:c9f69f2e9ba03c9c90e6671df5be4a0cf091084529f06798b218e16fbec15df6"
+      }
+    },
+    {
+      "id": "lw-072",
+      "text_fi": "Vesi on toinen esimerkki.",
+      "text_uk": "Вода — ще один приклад.",
+      "words": [
+        {
+          "word_fi": "esimerkki",
+          "mark_fi": "esimerkki"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:6bac134a1165e2c720e478686d843eb08853f94245e7b4db462349aa6a29b4ab"
+      }
+    },
+    {
+      "id": "lw-073",
+      "text_fi": "Jo pitkään on tiedetty,",
+      "text_uk": "Уже давно відомо,",
+      "words": [
+        {
+          "word_fi": "pitkään",
+          "mark_fi": "pitkään"
+        },
+        {
+          "word_fi": "jo",
+          "mark_fi": "Jo"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:069fc46b6c0f28ad692d29658d43c557502d3d82361a3fee8dca3de8a1b711de"
+      }
+    },
+    {
+      "id": "lw-074",
+      "text_fi": "Ajatellaan vain kahta vastausta, nimittäin oikeaa tai väärää.",
+      "text_uk": "Думають лише про дві відповіді, а саме правильну чи неправильну.",
+      "words": [
+        {
+          "word_fi": "ajatella",
+          "mark_fi": "Ajatellaan"
+        },
+        {
+          "word_fi": "vastaus",
+          "mark_fi": "vastausta"
+        },
+        {
+          "word_fi": "väärä",
+          "mark_fi": "väärää"
+        },
+        {
+          "word_fi": "oikea",
+          "mark_fi": "oikeaa"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:6a00b42aaad55e40b889dd138e2b125e335b2b34c77555c3a5347f5c72a87496"
+      }
+    },
+    {
+      "id": "lw-075",
+      "text_fi": "Tämä johtuu siitä,",
+      "text_uk": "Це пояснюється тим,",
+      "words": [
+        {
+          "word_fi": "johtua",
+          "mark_fi": "johtuu"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:cd4c99bfce56b1045d4fdd5509d0e8025c9409c01b49a045e4f9a10e0b9c7661"
+      }
+    },
+    {
+      "id": "lw-076",
+      "text_fi": "Nämä suunnitelmat tehtiin kuitenkin tyhjiksi melkein yhdessä yössä,",
+      "text_uk": "Проте ці плани зруйнували майже за одну ніч,",
+      "words": [
+        {
+          "word_fi": "suunnitelma",
+          "mark_fi": "suunnitelmat"
+        },
+        {
+          "word_fi": "melkein",
+          "mark_fi": "melkein"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:4c4479951da706f03f55cba22dac597dbd45dfeba87368c700725a415566a84a"
+      }
+    },
+    {
+      "id": "lw-077",
+      "text_fi": "Useimmat kompleksin reunoilla olevat rakennukset on restauroitu,",
+      "text_uk": "Більшість будівель по краях комплексу відреставровано,",
+      "words": [
+        {
+          "word_fi": "rakennus",
+          "mark_fi": "rakennukset"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:9ec2c7643e8aa6f17045d785ff0dd6ff9a17c007a235cff302a20229e209d406"
+      }
+    },
+    {
+      "id": "lw-078",
+      "text_fi": "ja käytännössä kaikki osaavat espanjaa.",
+      "text_uk": "і практично всі знають іспанську.",
+      "words": [
+        {
+          "word_fi": "käytäntö",
+          "mark_fi": "käytännössä"
+        },
+        {
+          "word_fi": "osata",
+          "mark_fi": "osaavat"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:fbb8a5c5380c6d56bc71ae782eccad7de3427a3aac9d9ecb0f5bcd29a0c26a4b"
+      }
+    },
+    {
+      "id": "lw-079",
+      "text_fi": "jonka ympärille suunnitella loman.",
+      "text_uk": "навколо чого спланувати відпустку.",
+      "words": [
+        {
+          "word_fi": "loma",
+          "mark_fi": "loman"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:caa0aa6c77dfab9fcb2fa3d1ce576720bd26b709b5e0afa73ba249b40c522fcd"
+      }
+    },
+    {
+      "id": "lw-080",
+      "text_fi": "Hirvet eivät ole luonnostaan aggressiivisia, mutta puolustavat itseään epäillessään vaaraa.",
+      "text_uk": "Лосі за природою не агресивні, але захищаються, коли відчувають небезпеку.",
+      "words": [
+        {
+          "word_fi": "luonto",
+          "mark_fi": "luonnostaan"
+        },
+        {
+          "word_fi": "epäillä",
+          "mark_fi": "epäillessään"
+        },
+        {
+          "word_fi": "itse",
+          "mark_fi": "itseään"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:787cb6bd57a5de4cb33c7c8f45fe12c9741a21592cd12ef1b1d548dbadafc057"
+      }
+    },
+    {
+      "id": "lw-081",
+      "text_fi": "Siitä huolimatta voi odottaa hengästyvänsä,",
+      "text_uk": "Попри це слід очікувати, що захекаєшся,",
+      "words": [
+        {
+          "word_fi": "huolimatta",
+          "mark_fi": "huolimatta"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:93c66740e85068e2933ec9cd0beb4b602a802f25a40157687e0af08d66c3c862"
+      }
+    },
+    {
+      "id": "lw-082",
+      "text_fi": "sen ympäristö on usein erilainen kuin ennen.",
+      "text_uk": "його оточення часто не таке, як раніше.",
+      "words": [
+        {
+          "word_fi": "erilainen",
+          "mark_fi": "erilainen"
+        },
+        {
+          "word_fi": "ennen",
+          "mark_fi": "ennen"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:aed8e57518fdf96b188be1740c42d6b310c3f622128ed7af524aca1a3493bd66"
+      }
+    },
+    {
+      "id": "lw-083",
+      "text_fi": "että luokalle voi helposti luoda oman sivun,",
+      "text_uk": "що для класу легко створити власну сторінку,",
+      "words": [
+        {
+          "word_fi": "helposti",
+          "mark_fi": "helposti"
+        },
+        {
+          "word_fi": "sivu",
+          "mark_fi": "sivun"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:5d0829004ebf77de70c3b043d2560ae115679653548dfdd7ffe43115f0bf0048"
+      }
+    },
+    {
+      "id": "lw-084",
+      "text_fi": "mutta niistä voi olla joissakin tilanteissa hyötyä.",
+      "text_uk": "але в деяких ситуаціях вони можуть бути корисні.",
+      "words": [
+        {
+          "word_fi": "tilanne",
+          "mark_fi": "tilanteissa"
+        },
+        {
+          "word_fi": "hyöty",
+          "mark_fi": "hyötyä"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:c03e3087920afa7b22ac8fc647c3d65ef4381b2deda226b689f5e6566409fd34"
+      }
+    },
+    {
+      "id": "lw-085",
+      "text_fi": "Kannattaa hankkia näöntarkastus kotiin, etenkin jos vakuutus kattaa sen,",
+      "text_uk": "Варто перевірити зір іще вдома, особливо якщо це покриває страховка,",
+      "words": [
+        {
+          "word_fi": "etenkin",
+          "mark_fi": "etenkin"
+        },
+        {
+          "word_fi": "vakuutus",
+          "mark_fi": "vakuutus"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:c86f00177e904abf86effe446dc799cf7455f22b6c2ac121ab2da8001100491d"
+      }
+    },
+    {
+      "id": "lw-086",
+      "text_fi": "lämpötila laskee harvoin pakkasen puolelle,",
+      "text_uk": "температура рідко опускається нижче нуля,",
+      "words": [
+        {
+          "word_fi": "laskea",
+          "mark_fi": "laskee"
+        },
+        {
+          "word_fi": "harvoin",
+          "mark_fi": "harvoin"
+        },
+        {
+          "word_fi": "pakkanen",
+          "mark_fi": "pakkasen"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:3558d0c7f7965dc0abd69b21146128642ffbb28f19a29f70ce088e9c7098ab1f"
+      }
+    },
+    {
+      "id": "lw-087",
+      "text_fi": "Ota siis vaari viranomaisten neuvoista,",
+      "text_uk": "Тож зваж на поради органів влади,",
+      "words": [
+        {
+          "word_fi": "siis",
+          "mark_fi": "siis"
+        },
+        {
+          "word_fi": "viranomainen",
+          "mark_fi": "viranomaisten"
+        },
+        {
+          "word_fi": "neuvo",
+          "mark_fi": "neuvoista"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:aa386adba6f83488a0c5947f8291d3ff3bd2ed561149449f90e2805571c19379"
+      }
+    },
+    {
+      "id": "lw-088",
+      "text_fi": "että matkustajien tarvitsee tottua uuteen maahan.",
+      "text_uk": "що мандрівникам потрібно звикнути до нової країни.",
+      "words": [
+        {
+          "word_fi": "matkustaja",
+          "mark_fi": "matkustajien"
+        },
+        {
+          "word_fi": "tottua",
+          "mark_fi": "tottua"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:b762e88276151589f993ad2369fc97dcdec10d05b1c34b50911946f785f206a0"
+      }
+    },
+    {
+      "id": "lw-089",
+      "text_fi": "Se pelaaja voittaa, joka tarvitsee vähiten lyöntejä radan suorittamiseen.",
+      "text_uk": "Перемагає той, кому треба найменше ударів, щоб пройти поле.",
+      "words": [
+        {
+          "word_fi": "voittaa",
+          "mark_fi": "voittaa"
+        },
+        {
+          "word_fi": "suorittaa",
+          "mark_fi": "suorittamiseen"
+        },
+        {
+          "word_fi": "tarvita",
+          "mark_fi": "tarvitsee"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:9edf01c042c0a36bbeca3b773c986bbac7131551266f19987ea5a10ab7b674dc"
+      }
+    },
+    {
+      "id": "lw-090",
+      "text_fi": "joten tässä vaiheessa tarvitaan sinua.",
+      "text_uk": "тож на цьому етапі потрібна твоя допомога.",
+      "words": [
+        {
+          "word_fi": "vaihe",
+          "mark_fi": "vaiheessa"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:03fd554d0323f38a6710ab0e2c3e6bc4fa97c95aa200240333d636f0ffebe037"
+      }
+    },
+    {
+      "id": "lw-091",
+      "text_fi": "on merkitystä niille, jotka soittavat sinulle.",
+      "text_uk": "має значення для тих, хто тобі телефонує.",
+      "words": [
+        {
+          "word_fi": "merkitys",
+          "mark_fi": "merkitystä"
+        },
+        {
+          "word_fi": "soittaa",
+          "mark_fi": "soittavat"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:8594bda760ad840e3648610585f0c77eb42e56c025c941fc866ae42adb282927"
+      }
+    },
+    {
+      "id": "lw-092",
+      "text_fi": "koska se on lain mukaan ensimmäinen virallinen kieli.",
+      "text_uk": "бо за законом це перша офіційна мова.",
+      "words": [
+        {
+          "word_fi": "virallinen",
+          "mark_fi": "virallinen"
+        },
+        {
+          "word_fi": "kieli",
+          "mark_fi": "kieli"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:f830982039df1a23712425b550efbd7fac3798f14c9747ee827adb5af33f19ee"
+      }
+    },
+    {
+      "id": "lw-093",
+      "text_fi": "on ehdottoman tärkeää ottaa mukaan tarpeeksi lämmintä vaatetusta.",
+      "text_uk": "украй важливо взяти з собою досить теплого одягу.",
+      "words": [
+        {
+          "word_fi": "tarpeeksi",
+          "mark_fi": "tarpeeksi"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:7762ef7984a93dbb3d1212ef1352ab9d793464e6895791125ce5c88de36e6e26"
+      }
+    },
+    {
+      "id": "lw-094",
+      "text_fi": "Onneksi kuskit käyttäytyvät suhteellisen yhdenmukaisesti.",
+      "text_uk": "На щастя, водії поводяться доволі однаково.",
+      "words": [
+        {
+          "word_fi": "onneksi",
+          "mark_fi": "Onneksi"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:fb6af0245e5b37391acf409bb9543edd412695e3ff2904ef769972a3ef43fd7c"
+      }
+    },
+    {
+      "id": "lw-095",
+      "text_fi": "ja muualla maailmassa,",
+      "text_uk": "і деінде у світі,",
+      "words": [
+        {
+          "word_fi": "muualla",
+          "mark_fi": "muualla"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:c964c310fce36eb7ee928245ab11626ac0dd4d2c497b30f8e884db263eec4ae0"
+      }
+    },
+    {
+      "id": "lw-096",
+      "text_fi": "joita voi olla hankala saada.",
+      "text_uk": "які може бути непросто дістати.",
+      "words": [
+        {
+          "word_fi": "hankala",
+          "mark_fi": "hankala"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:0256b508da71199725e4f4026253611dce93017474a93503a8d883dc27f7a49d"
+      }
+    },
+    {
+      "id": "lw-097",
+      "text_fi": "Luultavasti sinun ei kuitenkaan tarvitse murehtia tätä,",
+      "text_uk": "Мабуть, тобі все ж не треба через це хвилюватися,",
+      "words": [
+        {
+          "word_fi": "luultavasti",
+          "mark_fi": "Luultavasti"
+        },
+        {
+          "word_fi": "kuitenkaan",
+          "mark_fi": "kuitenkaan"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:a6df5635d6bf4725ae9db8ada9899879e52496f9b03ce114df6fdc7cf813c5c2"
+      }
+    },
+    {
+      "id": "lw-099",
+      "text_fi": "Alkuperäinen populaatio ei ole muuttunut ollenkaan,",
+      "text_uk": "Початкова популяція анітрохи не змінилася,",
+      "words": [
+        {
+          "word_fi": "ollenkaan",
+          "mark_fi": "ollenkaan"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:8702f159dc979f3c0e1a9b76ab1d59874ed1898dcab98f7b9b70ccad4e9bcafc"
+      }
+    },
+    {
+      "id": "lw-100",
+      "text_fi": "Koska myrsky on kaukana rannikolta,",
+      "text_uk": "Оскільки шторм далеко від узбережжя,",
+      "words": [
+        {
+          "word_fi": "myrsky",
+          "mark_fi": "myrsky"
+        },
+        {
+          "word_fi": "kaukana",
+          "mark_fi": "kaukana"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:09cf65eb5b5ef86da9610fe4f99dd8c607cb649852b591346bb8cb26d8b1f742"
+      }
+    },
+    {
+      "id": "lw-101",
+      "text_fi": "Luottokortit eivät todennäköisesti kelpaa ulkosaarilla,",
+      "text_uk": "Кредитні картки на віддалених островах, найімовірніше, не приймають,",
+      "words": [
+        {
+          "word_fi": "todennäköisesti",
+          "mark_fi": "todennäköisesti"
+        },
+        {
+          "word_fi": "kelvata",
+          "mark_fi": "kelpaa"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:689e8693ecd9bfd4b7522ef1835129f3382ac817013724c5866aa7d71ebb7d05"
+      }
+    },
+    {
+      "id": "lw-102",
+      "text_fi": "Se tekee liikkumisesta huomattavasti helpompaa.",
+      "text_uk": "Це значно полегшує пересування.",
+      "words": [
+        {
+          "word_fi": "huomattavasti",
+          "mark_fi": "huomattavasti"
+        },
+        {
+          "word_fi": "helppo",
+          "mark_fi": "helpompaa"
+        },
+        {
+          "word_fi": "liikkua",
+          "mark_fi": "liikkumisesta"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:30a4e1ff2c0a84e64c3686caafe217de0b2cc1739a8f7dfcbb0da49b0bd7c18a"
+      }
+    },
+    {
+      "id": "lw-103",
+      "text_fi": "Et tarvitse erillistä viisumia,",
+      "text_uk": "Окрема віза тобі не потрібна,",
+      "words": [
+        {
+          "word_fi": "erillinen",
+          "mark_fi": "erillistä"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:e9bd9cdeb8e6ab2119324475c12f01785c05fcedfd9b568380d75c6a68b8e522"
+      }
+    },
+    {
+      "id": "lw-104",
+      "text_fi": "ystävällinen ele, joka merkitsee tervehtimistä.",
+      "text_uk": "привітний жест, що означає вітання.",
+      "words": [
+        {
+          "word_fi": "ystävällinen",
+          "mark_fi": "ystävällinen"
+        },
+        {
+          "word_fi": "tervehtiä",
+          "mark_fi": "tervehtimistä"
+        },
+        {
+          "word_fi": "merkitä",
+          "mark_fi": "merkitsee"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:c9fb6348ea089bf4a39191c77db7073814ba9747486b31a11f637403b6b477a1"
+      }
+    },
+    {
+      "id": "lw-105",
+      "text_fi": "ja siellä voi muodostua nopea virtaus syvään veteen.",
+      "text_uk": "і там може виникнути швидка течія на глибину.",
+      "words": [
+        {
+          "word_fi": "syvä",
+          "mark_fi": "syvään"
+        },
+        {
+          "word_fi": "nopea",
+          "mark_fi": "nopea"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:48fb3d8522f09894ebdbdf40af330d7d5af54c14c1ea6b6efca1647f3f04ac7d"
+      }
+    },
+    {
+      "id": "lw-106",
+      "text_fi": "jotka vaihtuvat päivittäin.",
+      "text_uk": "які щодня змінюються.",
+      "words": [
+        {
+          "word_fi": "vaihtua",
+          "mark_fi": "vaihtuvat"
+        },
+        {
+          "word_fi": "päivittäin",
+          "mark_fi": "päivittäin"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:84898fedd17b25378eb9ea45f8a90fba9531e5f39b50634935bcc458d52e8377"
+      }
+    },
+    {
+      "id": "lw-107",
+      "text_fi": "ja sitten paluu kotiin.",
+      "text_uk": "а потім повернення додому.",
+      "words": [
+        {
+          "word_fi": "paluu",
+          "mark_fi": "paluu"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:09c3a7834214b8735b7e1f8e0aeb8daffec16bf5d15553dda5e9420f7bea7f6b"
+      }
+    },
+    {
+      "id": "lw-108",
+      "text_fi": "mikä pitää sen turvassa mahdollisilta uhilta.",
+      "text_uk": "що захищає його від можливих загроз.",
+      "words": [
+        {
+          "word_fi": "turva",
+          "mark_fi": "turvassa"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:6ac0bcfea76e23f52a86ffdecc3f8e31ae49308184f2b44d5a35e9afd88300b8"
+      }
+    },
+    {
+      "id": "lw-109",
+      "text_fi": "ja vetää viisi kertaa niin voimakkaasti kuin vahva ihminen.",
+      "text_uk": "і тягне вп'ятеро сильніше за дужу людину.",
+      "words": [
+        {
+          "word_fi": "vetää",
+          "mark_fi": "vetää"
+        },
+        {
+          "word_fi": "voimakas",
+          "mark_fi": "voimakkaasti"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:03ad8fe3f792155516ed810935a129d1067cd586a76d2f69b92f8c372afd8d1d"
+      }
+    },
+    {
+      "id": "lw-110",
+      "text_fi": "Vähitellen kuitenkin ymmärrettiin,",
+      "text_uk": "Проте поступово стало зрозуміло,",
+      "words": [
+        {
+          "word_fi": "vähitellen",
+          "mark_fi": "Vähitellen"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:c919590863bd6af76ddab462a03864a9557aa4a60e6c003454ff4e2726fdbffa"
+      }
+    },
+    {
+      "id": "lw-111",
+      "text_fi": "jotta kaikki istuimet täyttyisivät.",
+      "text_uk": "щоб усі місця заповнилися.",
+      "words": [
+        {
+          "word_fi": "täyttyä",
+          "mark_fi": "täyttyisivät"
+        },
+        {
+          "word_fi": "jotta",
+          "mark_fi": "jotta"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:64f1e1e4ea6179993db34edda5abbc5e548cd2bae80daef8294f0deb5f908be9"
+      }
+    },
+    {
+      "id": "lw-112",
+      "text_fi": "Tämä tekee laista kuitenkin paljon epäselvemmän,",
+      "text_uk": "Проте це робить закон набагато менш зрозумілим,",
+      "words": [
+        {
+          "word_fi": "epäselvä",
+          "mark_fi": "epäselvemmän"
+        },
+        {
+          "word_fi": "laki",
+          "mark_fi": "laista"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:6b800aaa2edf313f9ed5752f5b4f403b8e117d2b251cc5e4aaae0d7d5a260f44"
+      }
+    },
+    {
+      "id": "lw-113",
+      "text_fi": "vaikka poliittiset neuvottelut ovat epäonnistuneet.",
+      "text_uk": "хоча політичні переговори зазнали невдачі.",
+      "words": [
+        {
+          "word_fi": "epäonnistua",
+          "mark_fi": "epäonnistuneet"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:f3b6504f067110366601c5893c88df6187186552c825ec189a5eaca7eab8b27d"
+      }
+    },
+    {
+      "id": "lw-114",
+      "text_fi": "kaikkein pyhin, johon vain papit saivat mennä.",
+      "text_uk": "найсвятіше місце, куди дозволялося заходити лише священникам.",
+      "words": [
+        {
+          "word_fi": "saada",
+          "mark_fi": "saivat"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:2a9473e5ba6a5f4f4267219f2d8c41391b0cbdad18bce8d7204723fe1ad26947"
+      }
+    },
+    {
+      "id": "lw-115",
+      "text_fi": "jotka sijaitsevat pääosin näillä alueilla.",
+      "text_uk": "які розташовані переважно в цих районах.",
+      "words": [
+        {
+          "word_fi": "sijaita",
+          "mark_fi": "sijaitsevat"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:271f4e6a9d76163e3b0dfb880209560eda587bfb98bebc6bc8ef332af592fed3"
+      }
+    },
+    {
+      "id": "lw-116",
+      "text_fi": "evakuoitiin lähemmäs sata asukasta.",
+      "text_uk": "евакуювали майже сотню мешканців.",
+      "words": [
+        {
+          "word_fi": "asukas",
+          "mark_fi": "asukasta"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:926c36f86ef7c31ed3c3c28860c511b3d8931a7508d28a08354346ae46457c2d"
+      }
+    },
+    {
+      "id": "lw-117",
+      "text_fi": "joten antakaa niille tilaa.",
+      "text_uk": "тож дайте їм простір.",
+      "words": [
+        {
+          "word_fi": "antaa",
+          "mark_fi": "antakaa"
+        },
+        {
+          "word_fi": "tila",
+          "mark_fi": "tilaa"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:5d6337c484d04382381f5c5dd79ef7ef70b0c0743d843f65af0796187239f61d"
+      }
+    },
+    {
+      "id": "lw-118",
+      "text_fi": "kun saatavilla oleva ruoka on vähentynyt.",
+      "text_uk": "коли доступної їжі поменшало.",
+      "words": [
+        {
+          "word_fi": "saatavilla",
+          "mark_fi": "saatavilla"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:2fe4b46b0bd0e53323ec1e491eed314ca2ea779943f73f812dab3a12fbae9320"
+      }
+    },
+    {
+      "id": "lw-119",
+      "text_fi": "Joka kerta, kun harjoittelimme sitä, liikutuin sydänjuuriani myöten.",
+      "text_uk": "Щоразу, коли ми це репетирували, мене зворушувало до глибини душі.",
+      "words": [
+        {
+          "word_fi": "harjoitella",
+          "mark_fi": "harjoittelimme"
+        },
+        {
+          "word_fi": "kerta",
+          "mark_fi": "kerta"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:ccc468a450b2a83c2fb0906986132c90746bfa6dd654eeca60804cd7902de939"
+      }
+    },
+    {
+      "id": "lw-120",
+      "text_fi": "Joulu on yksi kristinuskon tärkeimmistä juhlapyhistä,",
+      "text_uk": "Різдво — одне з найважливіших свят християнства,",
+      "words": [
+        {
+          "word_fi": "juhlapyhä",
+          "mark_fi": "juhlapyhistä"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:f8e2a96f7108f112e97c5f53ee9c24ef4f3da3033b077a49ba573f63a164a89a"
+      }
+    },
+    {
+      "id": "lw-121",
+      "text_fi": "Muita ehdokkuuksia olivat muun muassa: paras elokuva,",
+      "text_uk": "Серед інших номінацій були, зокрема: найкращий фільм,",
+      "words": [
+        {
+          "word_fi": "elokuva",
+          "mark_fi": "elokuva"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:7bb19e4c674c35830db657b4d3dad4c8df3e9516a82e6207a0e4e04a14bc33ad"
+      }
+    },
+    {
+      "id": "lw-122",
+      "text_fi": "Jokainen ohjelma sisälsi myös suosituksia kirjoista,",
+      "text_uk": "Кожна програма містила й поради, які книжки прочитати,",
+      "words": [
+        {
+          "word_fi": "jokainen",
+          "mark_fi": "Jokainen"
+        },
+        {
+          "word_fi": "ohjelma",
+          "mark_fi": "ohjelma"
+        },
+        {
+          "word_fi": "sisältää",
+          "mark_fi": "sisälsi"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:86d741357216b6ca60ae8ca8cdccb1d9ad681da0408ad553e9b1051c6a26e19d"
+      }
+    },
+    {
+      "id": "lw-123",
+      "text_fi": "Noin puolet väestöstä puhuu mieluummin katalaania,",
+      "text_uk": "Близько половини населення охочіше говорить каталонською,",
+      "words": [
+        {
+          "word_fi": "puhua",
+          "mark_fi": "puhuu"
+        },
+        {
+          "word_fi": "mieluummin",
+          "mark_fi": "mieluummin"
+        },
+        {
+          "word_fi": "noin",
+          "mark_fi": "Noin"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:a7b1c06ce595ee24bc0dbe7178cdb9661a7c2d269a0db7ad0bf66079b693e912"
+      }
+    },
+    {
+      "id": "lw-124",
+      "text_fi": "kun auto kääntyi sen eteen.",
+      "text_uk": "коли авто повернуло просто перед ним.",
+      "words": [
+        {
+          "word_fi": "kääntyä",
+          "mark_fi": "kääntyi"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:495d3ca306c9cb245962f8c74c9874daaa51f1b2e857c5c9f5fb3a7f88d82a18"
+      }
+    },
+    {
+      "id": "lw-125",
+      "text_fi": "pysähtyvät päivän ajaksi leiriin.",
+      "text_uk": "на день зупиняються табором.",
+      "words": [
+        {
+          "word_fi": "pysähtyä",
+          "mark_fi": "pysähtyvät"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:2756c1cf33f2cf343856be924c981ebbb101264399dd9d2c879723a4dbebc0de"
+      }
+    },
+    {
+      "id": "lw-126",
+      "text_fi": "mutta toisilla reiteillä ja pienemmillä yhtiöillä oli ongelma.",
+      "text_uk": "але на інших маршрутах і в менших компаній була проблема.",
+      "words": [
+        {
+          "word_fi": "reitti",
+          "mark_fi": "reiteillä"
+        },
+        {
+          "word_fi": "ongelma",
+          "mark_fi": "ongelma"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:7e279734f21f63b2908ac70b4a5f391e866497269adc9ade365efbd4829ff0c1"
+      }
+    },
+    {
+      "id": "lw-127",
+      "text_fi": "Tavat, lait, ruoka, liikenne, majoitus,",
+      "text_uk": "Звичаї, закони, їжа, транспорт, житло,",
+      "words": [
+        {
+          "word_fi": "majoitus",
+          "mark_fi": "majoitus"
+        },
+        {
+          "word_fi": "liikenne",
+          "mark_fi": "liikenne"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:7ece5f39b87845b0c128bc9d63a011dd0f918f69653fd2d2ccdd9af863f21f50"
+      }
+    },
+    {
+      "id": "lw-128",
+      "text_fi": "Uiminen on turvallista.",
+      "text_uk": "Плавати безпечно.",
+      "words": [
+        {
+          "word_fi": "turvallinen",
+          "mark_fi": "turvallista"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:c07b9e498deb7a387cafd383fc8648506201d3a2338e68fcb9e203bc4613554d"
+      }
+    },
+    {
+      "id": "lw-129",
+      "text_fi": "jota ihmiset hengittävät ulos.",
+      "text_uk": "який люди видихають.",
+      "words": [
+        {
+          "word_fi": "hengittää",
+          "mark_fi": "hengittävät"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:1cbdc83f102f11947f66c8fc73ed14d666b7b090e9dbfb16fe15fdf93b7eed9d"
+      }
+    },
+    {
+      "id": "lw-130",
+      "text_fi": "Jotkut potilaat ovat saattaneet saada tartunnan sairaalassa,",
+      "text_uk": "Дехто з пацієнтів міг заразитися в лікарні,",
+      "words": [
+        {
+          "word_fi": "potilas",
+          "mark_fi": "potilaat"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:c470009220a0c84659541afcda48a984c1319db8e9df9e5af55a8bcafadf78aa"
+      }
+    },
+    {
+      "id": "lw-131",
+      "text_fi": "Hän jatkoi edelleen: ”Asia on vakava.”",
+      "text_uk": "І додав (додала): «Справа серйозна».",
+      "words": [
+        {
+          "word_fi": "jatkaa",
+          "mark_fi": "jatkoi"
+        },
+        {
+          "word_fi": "edelleen",
+          "mark_fi": "edelleen"
+        },
+        {
+          "word_fi": "vakava",
+          "mark_fi": "vakava"
+        },
+        {
+          "word_fi": "asia",
+          "mark_fi": "Asia"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:290e32cb911a205baec7e11330326fc97713c77278521db33675bb232c7e0736"
+      }
+    },
+    {
+      "id": "lw-132",
+      "text_fi": "Länsi-Eurooppa alkoi kehittää omaa tyyliään.",
+      "text_uk": "Західна Європа почала розвивати власний стиль.",
+      "words": [
+        {
+          "word_fi": "kehittää",
+          "mark_fi": "kehittää"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:2c102a5a873d12f00a88ffd45fb0b20fc5e2352544c700083743467645ef98ff"
+      }
+    },
+    {
+      "id": "lw-133",
+      "text_fi": "ja hän allekirjoitti viime kuussa lakiesityksen,",
+      "text_uk": "і минулого місяця підписав (підписала) законопроєкт,",
+      "words": [
+        {
+          "word_fi": "allekirjoittaa",
+          "mark_fi": "allekirjoitti"
+        },
+        {
+          "word_fi": "viime",
+          "mark_fi": "viime"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:52fbb5a71731313b158d2b3ff9575f9a0df1f75b8feb707c8745dcab1e7dbbdf"
+      }
+    },
+    {
+      "id": "lw-134",
+      "text_fi": "Kun häneltä kysyttiin, mitä isä sanoi,",
+      "text_uk": "Коли запитали, що сказав батько,",
+      "words": [
+        {
+          "word_fi": "kysyä",
+          "mark_fi": "kysyttiin"
+        },
+        {
+          "word_fi": "sanoa",
+          "mark_fi": "sanoi"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:3ac079b5fdc142d5ca29a8e94a4086cf1202e1996ffa4344c52ee9aa2f424e3f"
+      }
+    },
+    {
+      "id": "lw-135",
+      "text_fi": "ja sitten alkoi sataa rakeita,",
+      "text_uk": "а потім почав падати град,",
+      "words": [
+        {
+          "word_fi": "sataa",
+          "mark_fi": "sataa"
+        },
+        {
+          "word_fi": "alkaa",
+          "mark_fi": "alkoi"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:369101dfcfcb2837d39272627b4e6bef6e394a1b07e7d0ab20889abca1233944"
+      }
+    },
+    {
+      "id": "lw-136",
+      "text_fi": "Viisi minuuttia ilotulituksen alkamisen jälkeen alkoi tuulla,",
+      "text_uk": "Через п'ять хвилин після початку феєрверку здійнявся вітер,",
+      "words": [
+        {
+          "word_fi": "tuulla",
+          "mark_fi": "tuulla"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:e3ba82f0145e490c7401b15e5486ef9a99d205d30b653ec9e555d68a50dbef21"
+      }
+    },
+    {
+      "id": "lw-137",
+      "text_fi": "Teemme talomme kasveista ja teemme vaatteita kasveista.",
+      "text_uk": "Ми будуємо домівки з рослин і робимо з рослин одяг.",
+      "words": [
+        {
+          "word_fi": "kasvi",
+          "mark_fi": "kasveista"
+        },
+        {
+          "word_fi": "tehdä",
+          "mark_fi": "Teemme"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:857dd92c84f8b88ebfd2835b7ac0dd72cb85f3d82d7a3168829417bd23867333"
+      }
+    },
+    {
+      "id": "lw-138",
+      "text_fi": "enimmäkseen jokia ja järviä pitkin.",
+      "text_uk": "здебільшого річками й озерами.",
+      "words": [
+        {
+          "word_fi": "järvi",
+          "mark_fi": "järviä"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:9871915954ac250579e898ce0bb178352164a50250e809471ffba3f6ffed66aa"
+      }
+    },
+    {
+      "id": "lw-139",
+      "text_fi": "kestävän kehityksen palkinnon.",
+      "text_uk": "нагороду за сталий розвиток.",
+      "words": [
+        {
+          "word_fi": "kestävä",
+          "mark_fi": "kestävän"
+        },
+        {
+          "word_fi": "kehitys",
+          "mark_fi": "kehityksen"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:20f3a9121e215dc52827b336d2d02e8baf530dc8d62b2499021225950bcb6130"
+      }
+    },
+    {
+      "id": "lw-140",
+      "text_fi": "koska niiden käyttö on kisoissa kiellettyä.",
+      "text_uk": "бо користуватися ними на змаганнях заборонено.",
+      "words": [
+        {
+          "word_fi": "käyttö",
+          "mark_fi": "käyttö"
+        },
+        {
+          "word_fi": "kielletty",
+          "mark_fi": "kiellettyä"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:14c88e9a027fb28f06f33fc791d29c096f6a774143eb9b8ec85fbba2e94a8294"
+      }
+    },
+    {
+      "id": "lw-141",
+      "text_fi": "joten vastusta kiusausta ottaa edes ”ihan vain yksi” näytteeksi.",
+      "text_uk": "тож не піддавайся спокусі взяти бодай «лише один» на згадку.",
+      "words": [
+        {
+          "word_fi": "edes",
+          "mark_fi": "edes"
+        },
+        {
+          "word_fi": "ihan",
+          "mark_fi": "ihan"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:b42cd338d0de1a669457c94cb993c920f6436516760ad2d1e6daec8644cc5064"
+      }
+    },
+    {
+      "id": "lw-142",
+      "text_fi": "Kannattaa käyttää puoli tuntia käyskentelyyn kiehtovassa kylässä.",
+      "text_uk": "Варто приділити пів години прогулянці чарівним селом.",
+      "words": [
+        {
+          "word_fi": "kannattaa",
+          "mark_fi": "Kannattaa"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:90c96aaf3461bb277faff5d4116268cbc177a08dc9c7bea5f6460a5262d3f3ff"
+      }
+    },
+    {
+      "id": "lw-143",
+      "text_fi": "ja että kuka tahansa voi haastaa oikeuteen kenet tahansa.",
+      "text_uk": "і що будь-хто може подати до суду на будь-кого.",
+      "words": [
+        {
+          "word_fi": "oikeus",
+          "mark_fi": "oikeuteen"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:20e21101531604b1d4ef7d81a420bb7e92be7bfbaf36eca22b379d4be6fec985"
+      }
+    },
+    {
+      "id": "lw-144",
+      "text_fi": "ja tukea elämää.",
+      "text_uk": "і підтримувати життя.",
+      "words": [
+        {
+          "word_fi": "tukea",
+          "mark_fi": "tukea"
+        },
+        {
+          "word_fi": "elämä",
+          "mark_fi": "elämää"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:cbb7374e520775f0fe3831412c0dc74c272701916c2136ec77340a35610cdb56"
+      }
+    },
+    {
+      "id": "lw-145",
+      "text_fi": "ja se tavallaan myös määrittelee yhteiskunnan koon.",
+      "text_uk": "і це певною мірою визначає й розмір суспільства.",
+      "words": [
+        {
+          "word_fi": "yhteiskunta",
+          "mark_fi": "yhteiskunnan"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:b5e671f0b01340e0c55d17a0e9af59ab323c6a2df96f6d8cb51e7524fc8710ad"
+      }
+    },
+    {
+      "id": "lw-146",
+      "text_fi": "Kuten yllä olevasta kartasta nähdään,",
+      "text_uk": "Як видно з карти вище,",
+      "words": [
+        {
+          "word_fi": "kuten",
+          "mark_fi": "Kuten"
+        },
+        {
+          "word_fi": "kartta",
+          "mark_fi": "kartasta"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:582a8a77a5a29c10305f0844329c92ad82a6c0e4ad93a5d795f740967cfb500c"
+      }
+    },
+    {
+      "id": "lw-147",
+      "text_fi": "joista se sitten siirtyy ihmisiin hyttysten kautta.",
+      "text_uk": "від яких вона потім передається людям через комарів.",
+      "words": [
+        {
+          "word_fi": "siirtyä",
+          "mark_fi": "siirtyy"
+        },
+        {
+          "word_fi": "hyttynen",
+          "mark_fi": "hyttysten"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:23dcdeb26de8614272943c4c0af9fb8918bd3d7337bc433257fe8d7d9c96fcaa"
+      }
+    },
+    {
+      "id": "lw-148",
+      "text_fi": "Varmista, että tapahtumapaikka on turvallinen, ennen kuin tarkistat loukkaantuneen tilan.",
+      "text_uk": "Переконайся, що на місці події безпечно, перш ніж перевіряти стан потерпілої людини.",
+      "words": [
+        {
+          "word_fi": "tarkistaa",
+          "mark_fi": "tarkistat"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:b1e7debcd67331bf0a04caf677f0572a072f188e1b3acf98202e42e7ce830c04"
+      }
+    },
+    {
+      "id": "lw-149",
+      "text_fi": "Jos esimerkiksi näet jonkun rikkovan auton ikkunan,",
+      "text_uk": "Якщо, наприклад, бачиш, що хтось розбиває вікно авто,",
+      "words": [
+        {
+          "word_fi": "esimerkiksi",
+          "mark_fi": "esimerkiksi"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:7455310021a80778fa1fb4f64bb269d67072c04a866146e8150b71e045725d07"
+      }
+    },
+    {
+      "id": "lw-150",
+      "text_fi": "Nykyisin viestejä kirjoitetaan tietokoneen näytölle,",
+      "text_uk": "Нині повідомлення пишуть на екрані комп'ютера,",
+      "words": [
+        {
+          "word_fi": "viesti",
+          "mark_fi": "viestejä"
+        },
+        {
+          "word_fi": "kirjoittaa",
+          "mark_fi": "kirjoitetaan"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:cc98779f53bd3616fe7c649b7071404f285502fe1ab398353ab4216e41f17bd4"
+      }
+    },
+    {
+      "id": "lw-151",
+      "text_fi": "Yksi koko sopii kaikille miehille!",
+      "text_uk": "Один розмір пасує всім чоловікам!",
+      "words": [
+        {
+          "word_fi": "sopia",
+          "mark_fi": "sopii"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:3f919a66616d41b3a22f9ea1a1fd0f0cbf1bb159664ddd9ce05555f7dc2b7f2c"
+      }
+    },
+    {
+      "id": "lw-152",
+      "text_fi": "Tämä on tärkeä keino erottaa jotkin verbit esineistä.",
+      "text_uk": "Це важливий спосіб відрізнити деякі дієслова від предметів.",
+      "words": [
+        {
+          "word_fi": "keino",
+          "mark_fi": "keino"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:150de8f4d1e181f20bedc76b428b16d8734bdad51936ececf6b59fa486a434b6"
+      }
+    },
+    {
+      "id": "lw-153",
+      "text_fi": "suunnittelevat kokonaisia lomia tietyssä kohteessa laskettelun ympärille.",
+      "text_uk": "планують цілі відпустки в певному місці заради катання на лижах.",
+      "words": [
+        {
+          "word_fi": "kokonainen",
+          "mark_fi": "kokonaisia"
+        },
+        {
+          "word_fi": "suunnitella",
+          "mark_fi": "suunnittelevat"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:ba4e87a956b5b8b911212b90b6d33cbb9ffa50e8a1137b91b47ca44b79e388c1"
+      }
+    },
+    {
+      "id": "lw-154",
+      "text_fi": "Hän toisti kuitenkin aiemman lausuntonsa siitä,",
+      "text_uk": "Проте прозвучала та сама заява, що й раніше, про те,",
+      "words": [
+        {
+          "word_fi": "toistaa",
+          "mark_fi": "toisti"
+        },
+        {
+          "word_fi": "kuitenkin",
+          "mark_fi": "kuitenkin"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:78b14024f428f23f76484cfc2c820d58e901321f36655c566c8d5addc8b434cf"
+      }
+    },
+    {
+      "id": "lw-155",
+      "text_fi": "Vaatimukset saattavat usein riippua siitä,",
+      "text_uk": "Вимоги часто можуть залежати від того,",
+      "words": [
+        {
+          "word_fi": "vaatimus",
+          "mark_fi": "Vaatimukset"
+        },
+        {
+          "word_fi": "riippua",
+          "mark_fi": "riippua"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:908d55d5004bf63334e72fa31089142fb9933c05161ed0ac28e8ba46c723acc4"
+      }
+    },
+    {
+      "id": "lw-156",
+      "text_fi": "Erityisiä sadekausia ja kuivia kausia ei ole:",
+      "text_uk": "Окремих сезонів дощів і посухи немає:",
+      "words": [
+        {
+          "word_fi": "kuiva",
+          "mark_fi": "kuivia"
+        },
+        {
+          "word_fi": "erityinen",
+          "mark_fi": "Erityisiä"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:db1ef8e3a9e7e73e62d90cb5efdc3063fe4fa333670b4d57bf90bea6797f3dba"
+      }
+    },
+    {
+      "id": "lw-157",
+      "text_fi": "Vaarallista säätä voi ilmetä kaikkialla maailmassa,",
+      "text_uk": "Небезпечна погода можлива будь-де у світі,",
+      "words": [
+        {
+          "word_fi": "sää",
+          "mark_fi": "säätä"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:0952c3318670f6bfdd54a6395980e683e9001d7d122a3f47af8410196125228f"
+      }
+    },
+    {
+      "id": "lw-158",
+      "text_fi": "mutta etelä ei vielä ollut vapaa.",
+      "text_uk": "але південь ще не був вільним.",
+      "words": [
+        {
+          "word_fi": "vielä",
+          "mark_fi": "vielä"
+        },
+        {
+          "word_fi": "vapaa",
+          "mark_fi": "vapaa"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:0cc8b364402b3f8ebfa4bc9a6b740eec8da7eaccf6545c9f2aa8ee459939cefb"
+      }
+    },
+    {
+      "id": "lw-160",
+      "text_fi": "Toisin sanoen ei ole periaatteellista syytä vastustaa ydinvoimaa,",
+      "text_uk": "Інакше кажучи, немає принципової причини бути проти ядерної енергетики,",
+      "words": [
+        {
+          "word_fi": "syy",
+          "mark_fi": "syytä"
+        },
+        {
+          "word_fi": "vastustaa",
+          "mark_fi": "vastustaa"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:23aa80bd0101fb96696b490b29f0d52c684127363e8126d66daeaf3bd4f96133"
+      }
+    },
+    {
+      "id": "lw-161",
+      "text_fi": "Kasvit näyttävät parhailta luonnollisessa ympäristössään,",
+      "text_uk": "Рослини найгарніші у своєму природному середовищі,",
+      "words": [
+        {
+          "word_fi": "ympäristö",
+          "mark_fi": "ympäristössään"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:4b36dcccb4c17fdf5b3511e04cc82a1792bc9a9a4ad386b456a84a84dff93614"
+      }
+    },
+    {
+      "id": "lw-162",
+      "text_fi": "Uusien todisteiden valossa näyttää kuitenkin siltä,",
+      "text_uk": "Однак у світлі нових доказів схоже,",
+      "words": [
+        {
+          "word_fi": "valo",
+          "mark_fi": "valossa"
+        },
+        {
+          "word_fi": "näyttää",
+          "mark_fi": "näyttää"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:03e144ee80cd86b13432c88dccbee5a52d7708e71cbb7bcb387a7671ef7ec5e3"
+      }
+    },
+    {
+      "id": "lw-163",
+      "text_fi": "Usein nopeus on hyvin tärkeää yritysten asiakirjoille,",
+      "text_uk": "Швидкість часто дуже важлива для ділових документів,",
+      "words": [
+        {
+          "word_fi": "yritys",
+          "mark_fi": "yritysten"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:9d39f45b70970eb64ea6cfadb04b1654950d0f60eddd2b5b03f492efb15c7cb2"
+      }
+    },
+    {
+      "id": "lw-164",
+      "text_fi": "tekemään tai jättämään tekemättä tiettyjä asioita.",
+      "text_uk": "робити чи не робити певні речі.",
+      "words": [
+        {
+          "word_fi": "tietty",
+          "mark_fi": "tiettyjä"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:0ee624e0d1e5c2af0faeb7e1a88f23c6e0689f6f65e3ed268d26098df5c51480"
+      }
+    },
+    {
+      "id": "lw-165",
+      "text_fi": "Joka vuosi kymmeniä vierailijoita loukkaantuu,",
+      "text_uk": "Щороку десятки відвідувачів дістають травми,",
+      "words": [
+        {
+          "word_fi": "vuosi",
+          "mark_fi": "vuosi"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-elava",
+        "content_hash": "sha256:5e93118a1a5bcc9b8576550554519296a898cb3d50c7c3840d059991ebdf1b34"
+      }
+    }
+  ]
+}

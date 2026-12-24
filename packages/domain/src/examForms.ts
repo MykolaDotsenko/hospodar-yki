@@ -20,19 +20,34 @@ export type BankQuestionType = "single_choice" | "true_false" | "open";
 export interface BankQuestion {
   id: string; type: BankQuestionType; prompt_fi?: string; statement_fi?: string; options_fi?: string[]; correct_index?: number;
   answer?: boolean; model_answer_fi?: string;
+  /** Full sets keep the review note with its question; the older bank has its own file (answer-review-v1.json). */
+  evidence_fi?: string; why_uk?: string;
 }
-export interface BankReading { id: string; title_fi: string; text_fi: string; questions: BankQuestion[] }
+/** `aimed_at`: the level the author wrote for. It is not a measured difficulty and is never shown as one. */
+export interface BankReading { id: string; title_fi: string; text_fi: string; questions: BankQuestion[]; aimed_at?: "B1" | "B2"; genre?: string }
 export interface BankListening {
   id: string; title_fi: string; path: string; synthetic_audio: boolean; duration_seconds?: number; segments_fi: string[];
-  questions: BankQuestion[];
+  questions: BankQuestion[]; aimed_at?: "B1" | "B2"; genre?: string;
+  /** Who says each segment, when two people talk. */
+  speakers?: ("A" | "B")[];
 }
 export const WRITING_KINDS = ["message", "formal", "opinion"] as const;
 export const SPEAKING_KINDS = ["narrative", "dialogue", "situations", "opinion"] as const;
-export interface BankWriting { id: string; kind: typeof WRITING_KINDS[number]; prompt_fi: string; required_points_fi: string[] }
-/** One speaking part. `turns` (dialogue, situations): each turn is recorded on its own; without turns the part is one answer. */
+/** `model_answer_fi`: one possible answer, shown after the attempt beside the learner's own; never a key. */
+export interface BankWriting { id: string; kind: typeof WRITING_KINDS[number]; prompt_fi: string; required_points_fi: string[]; model_answer_fi?: string }
+/**
+ * One speaking part. `turns` (dialogue, situations): each turn is recorded on its own; without turns the part is one answer.
+ * A dialogue turn with `line_fi` is heard, not read: `prompt_fi` then says only what the learner has to do.
+ */
+export interface BankSpeakingTurn {
+  id: string; prompt_fi: string; model_answer_fi?: string;
+  line_fi?: string; path?: string; duration_seconds?: number; synthetic_audio?: boolean;
+}
 export interface BankSpeaking {
   id: string; kind: typeof SPEAKING_KINDS[number]; title_fi: string; prompt_fi: string; required_points_fi?: string[];
-  turns?: { id: string; prompt_fi: string }[];
+  turns?: BankSpeakingTurn[]; model_answer_fi?: string;
+  /** Which of the two voice variants of the bank's recordings speaks the partner's lines (for the renderer). */
+  partner_voice?: "A" | "B";
 }
 export interface ExamBank { reading: BankReading[]; listening: BankListening[]; writing: BankWriting[]; speaking: BankSpeaking[] }
 export interface ExamFormBlock { skill: ExamSkill; item_id: string; question_ids?: string[] }
@@ -87,8 +102,9 @@ export function buildFormItems(form: ExamForm, bank: ExamBank): ExamItem[] {
       const s = bank.speaking.find(x => x.id === block.item_id);
       if (!s) throw new Error(`Missing speaking task ${block.item_id}`);
       if (s.turns?.length) for (const t of s.turns)
-        items.push({ id: t.id, skill, kind: "text", sourceId: s.id, heading: s.title_fi, passage: s.prompt_fi, prompt: t.prompt_fi, requiredPoints: [] });
-      else items.push({ id: s.id, skill, kind: "text", sourceId: s.id, prompt: s.prompt_fi, requiredPoints: s.required_points_fi ?? [] });
+        items.push({ id: t.id, skill, kind: "text", sourceId: s.id, heading: s.title_fi, passage: s.prompt_fi, prompt: t.prompt_fi, requiredPoints: [], taskKind: s.kind,
+          ...(t.line_fi && t.path ? { line: { text_fi: t.line_fi, path: t.path, seconds: t.duration_seconds ?? 0, origin: t.synthetic_audio === false ? "human" as const : "synthetic" as const } } : {}) });
+      else items.push({ id: s.id, skill, kind: "text", sourceId: s.id, prompt: s.prompt_fi, requiredPoints: s.required_points_fi ?? [], taskKind: s.kind });
     }
   }
   if (new Set(items.map(x => x.id)).size !== items.length) throw new Error(`Duplicate item ID in form ${form.id}`);
@@ -123,6 +139,14 @@ export function bankExampleAnswer(bank: ExamBank, itemId: string): string | null
   return null;
 }
 
+/** One possible answer to a writing or speaking task (a turn has its own), or null. For the time after the attempt. */
+export function bankModelAnswer(bank: ExamBank, itemId: string): string | null {
+  const found = bank.writing.find(w => w.id === itemId) ?? bank.speaking.find(s => s.id === itemId && !s.turns?.length)
+    ?? bank.speaking.flatMap(s => s.turns ?? []).find(t => t.id === itemId);
+  return found?.model_answer_fi?.trim() || null;
+}
+
+const AUDIO_PATH = /^assets\/audio\/[a-z0-9/_-]+\.ogg$/;
 const text = (v: unknown): v is string => typeof v === "string" && v.trim().length > 0;
 /**
  * Structural defects of a bank and its forms (empty = usable). It cannot judge the Finnish; it catches what would mislead
@@ -156,9 +180,10 @@ export function inspectExamBank(bank: ExamBank, forms: readonly ExamForm[], taxo
   for (const l of bank.listening) {
     ids.push(l.id);
     if (!text(l.title_fi)) errors.push(`${l.id}: no title`);
-    if (!text(l.path) || !/^assets\/audio\/[a-z0-9/_-]+\.ogg$/.test(l.path)) errors.push(`${l.id}: recording path is not a repository OGG`);
+    if (!text(l.path) || !AUDIO_PATH.test(l.path)) errors.push(`${l.id}: recording path is not a repository OGG`);
     if (typeof l.synthetic_audio !== "boolean") errors.push(`${l.id}: must say whether the voice is synthetic`);
     if (!Array.isArray(l.segments_fi) || l.segments_fi.length === 0 || !l.segments_fi.every(text)) errors.push(`${l.id}: no script`);
+    if (l.speakers && l.speakers.length !== l.segments_fi?.length) errors.push(`${l.id}: every segment needs its speaker`);
     questions("listening", l);
   }
   for (const w of bank.writing) {
@@ -174,6 +199,13 @@ export function inspectExamBank(bank: ExamBank, forms: readonly ExamForm[], taxo
     const multi = s.kind === "dialogue" || s.kind === "situations";
     if (multi && (!Array.isArray(s.turns) || s.turns.length < 3)) errors.push(`${s.id}: a ${s.kind} part needs at least three turns`);
     if (!multi && s.turns?.length) errors.push(`${s.id}: a ${s.kind} part is one answer, not turns`);
+    const heard = (s.turns ?? []).filter(t => t.line_fi !== undefined || t.path !== undefined);
+    if (heard.length > 0 && (s.kind !== "dialogue" || heard.length !== s.turns!.length)) errors.push(`${s.id}: the partner is heard in every turn of a dialogue or in none`);
+    for (const t of heard) {
+      if (!text(t.line_fi) || !text(t.path) || !AUDIO_PATH.test(t.path)) errors.push(`${t.id}: a heard line needs its words and its recording`);
+      if (typeof t.synthetic_audio !== "boolean") errors.push(`${t.id}: must say whether the voice is synthetic`);
+      if (!(typeof t.duration_seconds === "number" && t.duration_seconds > 0)) errors.push(`${t.id}: no measured length`);
+    }
     for (const t of s.turns ?? []) { ids.push(t.id); if (!text(t.prompt_fi)) errors.push(`${t.id}: no prompt`); }
   }
   const seen = new Set<string>();

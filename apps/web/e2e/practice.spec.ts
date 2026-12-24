@@ -265,7 +265,7 @@ test("graduated task sequencing: after a saved reaction card, the same situation
   await expect(page.getByRole("heading", { name: "Ускладнення 3 з 3" })).toBeVisible();
   await page.getByRole("button", { name: "Досить на сьогодні" }).click();
   await expect(page.getByTestId("stepup-done")).toContainText("Ускладнень пройдено: 2 з 3");
-  expect(await page.locator("main").innerText()).not.toMatch(/\d\s*%|рівень|бал/);
+  expect((await page.locator("main").innerText()).replace("це не оцінка й не рівень", "")).not.toMatch(/\d\s*%|рівень|бал/);   // the breakdown itself says it is neither
 
   await page.goto("./");
   await page.getByRole("button", { name: "Мій прогрес" }).click();
@@ -325,7 +325,7 @@ test("interlocutor change (pragmatic-speech-acts): after a saved reaction card, 
   await expect(compare).toContainText("Hyvää päivää. Voisitteko auttaa");
   await expect(compare.locator("dd[lang=fi]")).toHaveCount(3);
   await expect(compare.getByRole("status")).toContainText("Збережено без оцінки: 3 з 3");
-  expect(await page.locator("main").innerText()).not.toMatch(/\d\s*%|рівень|бал/);
+  expect((await page.locator("main").innerText()).replace("це не оцінка й не рівень", "")).not.toMatch(/\d\s*%|рівень|бал/);   // the breakdown itself says it is neither
   await axe(page);
 
   const saved = await page.evaluate(() => new Promise<string[]>((done, fail) => {
