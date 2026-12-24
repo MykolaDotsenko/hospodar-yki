@@ -438,16 +438,14 @@ function PossibleAnswer({ text }: { text: string }) {
   );
 }
 
-/** What makes the timed formats like the test day, and which of it is known: only for the parts in hand. */
+/** What makes the timed formats like the test day, and which of it is known: only for the parts in hand. The rest of the course stands in «Ohjeet». */
 function RunFacts({ parts }: { parts: readonly ExamSkill[] }) {
   const has = (k: ExamSkill) => parts.includes(k), several = parts.length > 1;
-  const known = [has("listening") && "кожен запис звучить двічі, перед ним є час на підготовку", has("speaking") && "у говорінні чотири завдання, назад не повернутися",
-    has("writing") && "на письмі три різні тексти, до 2027 року на них давали 55 хвилин"].filter(Boolean).join("; ");
-  const flows = has("listening") && has("speaking") ? "аудіювання й говоріння далі йдуть самі, до останнього сигналу" : has("listening") ? "аудіювання далі йде саме, до останнього запису" : has("speaking") ? "говоріння далі йде саме, до останнього сигналу" : "";
-  return (<div className="muted" data-testid="run-facts">
-    <p><strong>Повна й середня йдуть, як на іспиті:</strong> {several ? "кожну частину починаєш ти, між ними можна відпочити" : "час іде від кнопки"} <span lang="fi">Aloita osa</span>{flows && `; ${flows}`}. Коротка — у твоєму темпі.</p>
-    <p>{known && `Із сайту YKI Університету Ювяскюля й видань про тест: ${known}. `}{several ? "Решту часу й порядок частин для 2027 року не опубліковано, тож тут вони наші." : "Решту часу для 2027 року не опубліковано, тож тут він наш."} Це незалежна симуляція, не офіційний YKI.</p>
-  </div>);
+  const known = [has("listening") && "запис звучить двічі", has("speaking") && "у говорінні назад не повернутися", has("writing") && "на письмо до 2027 року давали 55 хвилин"].filter(Boolean).join("; ");
+  const flows = has("listening") && has("speaking") ? "аудіювання й говоріння йдуть самі" : has("listening") ? "аудіювання йде саме" : has("speaking") ? "говоріння йде саме" : "";
+  return (
+    <p className="muted" data-testid="run-facts"><strong>Повна й середня — як на іспиті:</strong> {[several ? "частини починаєш ти, між ними є перерва" : "", flows || "час іде від початку частини"].filter(Boolean).join("; ")}.{known && ` Відомо із джерел YKI: ${known}.`} {several ? "Інший час і порядок частин ще не опубліковано, тут вони наші." : "Інший час ще не опубліковано, тут він наш."} Це незалежна симуляція, не офіційний YKI.</p>
+  );
 }
 
 /** What «Ohjeet» leads to: one of the ready formats or the learner's own settings. */

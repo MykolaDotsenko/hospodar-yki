@@ -37,8 +37,8 @@ test("the simulation starts from one choice: full, middle or short, each with it
   await expect(full).toContainText("ці завдання ти ще не бачив(ла)");
   await expect(middle).toContainText(/37 завдань · до 1 год \d+ хв, час на кожну частину/);
   await expect(short).toContainText("без таймера");
-  await expect(facts).toContainText("кожну частину починаєш ти, між ними можна відпочити");
-  await expect(facts).toContainText("Решту часу й порядок частин для 2027 року не опубліковано, тож тут вони наші.");   // known and own are told apart
+  await expect(facts).toContainText("частини починаєш ти, між ними є перерва; аудіювання й говоріння йдуть самі");
+  await expect(facts).toContainText("Інший час і порядок частин ще не опубліковано, тут вони наші.");   // known and own are told apart
   await expect(facts).toContainText("не офіційний YKI");
   await expect(page.getByLabel("Скільки разів можна слухати запис")).toBeHidden();             // the settings are folded: nothing to decide before the start
   expect(await serious(page)).toEqual([]);
