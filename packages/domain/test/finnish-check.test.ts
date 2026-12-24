@@ -1,8 +1,9 @@
 import { readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { CHECK_RULES, cutText, formUk, checkRepeats, groupFindings, noteExample, noteFamily, placeStates, validateTextCheckNote, whyUk, type CheckFinding, type CheckRule, type TextCheckNote } from "../src/index.ts";
 import { checkFinnish, correctedText, FinnishLexicon } from "../src/finnish.ts";
 
+vi.setConfig({ testTimeout: 60_000 });                                                // hundreds of sentences and 60 whole texts: 2 s on a free machine, over 5 s on a busy CI runner
 const read = (p: string) => JSON.parse(readFileSync(new URL(`../../../${p}`, import.meta.url), "utf8"));
 const lex = new FinnishLexicon({ ...read("knowledge/dictionaries/fi/word-classes-v1.json"), words: read("knowledge/dictionaries/fi/inflection-types-v1.json").words });
 const set: { wrong: { set: number; id: string; text: string; right: string }[]; ok: { id: string; text: string }[]; texts: { wrong: { id: string; text: string; edits: { wrong: string; right: string }[] }[]; ok: { id: string; text: string }[] } } = JSON.parse(readFileSync(new URL("./fixtures/learner-errors-v1.json", import.meta.url), "utf8"));

@@ -47,7 +47,7 @@ test("WEB-05: the app opens offline after one online visit; media is online_only
   await page.getByRole("button", { name: "Офлайн-доступ" }).click();
   await expect(packs.locator("li").first()).toContainText("частково збережено", { timeout: 20_000 });
   await packs.getByRole("button", { name: "Дозберегти" }).first().click();
-  await expect(packs.locator("li").first()).toContainText("збережено для офлайну");
+  await expect(packs.locator("li").first()).toContainText("збережено для офлайну", { timeout: 60_000 });   // every file of the pack is checked again
 
   await context.setOffline(true);
   const r = await page.evaluate(u => fetch(u, { headers: { Range: "bytes=0-99" } }).then(x => [x.status, x.headers.get("content-range")?.startsWith("bytes 0-99/")]), audioUrl);
