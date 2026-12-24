@@ -39,6 +39,7 @@ export function examInstructions({ items, rules, minutes, windows }: {
   if (items.length === 0) throw new Error("Instructions need at least one task");
   const skills = items.map(i => i.skill).filter((k, i, all) => all.indexOf(k) === i);
   const ownTime = skills.filter(k => rules.partMinutes[k]);
+  const run = rules.likeExam, flowing = run ? skills.filter(k => k === "listening" || k === "speaking") : [], paged = run ? skills.filter(k => k === "reading" || k === "writing") : [];
   const several = skills.length > 1;
   const general: InstructionLine[] = [];
   const say = (id: string, fi: string, uk: string) => general.push({ id, fi, uk });
@@ -52,7 +53,19 @@ export function examInstructions({ items, rules, minutes, windows }: {
     say("time", `Aikaa on ${minutesFi(minutes)}. Aika alkaa, kun valitset Aloita.`, `Маєш ${minutesUk(minutes)}. Час піде, щойно почнеш.`);
     say("time-end", "Kun aika päättyy, vastauksia ei voi enää muuttaa.", "Коли час вийде, змінити відповіді вже не можна буде.");
   }
-  if (ownTime.length) say("part-time", rules.onExpiry === "submit"
+  if (run) {
+    if (several) say("parts", "Aloitat jokaisen osan itse. Osien välissä voit pitää tauon.", "Кожну частину починаєш ти. Між частинами можна зробити перерву.");
+    if (paged.length) say("part-time", several ? "Tekstin ymmärtämisessä ja kirjoittamisessa aika alkaa, kun aloitat osan. Kun aika päättyy, osa sulkeutuu."
+        : "Aika alkaa, kun aloitat osan. Kun aika päättyy, vastauksia ei voi enää muuttaa.",
+      several ? "У читанні й письмі час іде від початку частини. Коли він вийде, частина закриється." : "Час іде від початку частини. Коли він вийде, змінити відповіді вже не можна буде.");
+    if (flowing.length) say("flow", several ? "Puheen ymmärtäminen ja puhuminen etenevät itsestään: sivu vaihtuu, kun tehtävän aika päättyy." : "Osa etenee itsestään: sivu vaihtuu, kun tehtävän aika päättyy.",
+      several ? "Аудіювання й говоріння йдуть самі: сторінка змінюється, коли час завдання вийшов." : "Частина йде сама: сторінка змінюється, коли час завдання вийшов.");
+    say("back", !flowing.length ? "Voit palata osan edellisille sivuille ja muuttaa vastauksiasi." : !paged.length ? "Et voi palata edellisiin tehtäviin."
+        : "Tekstin ymmärtämisessä ja kirjoittamisessa voit palata saman osan edellisille sivuille. Muissa osissa et voi palata. Suljettuun osaan ei voi palata.",
+      !flowing.length ? "Можна повертатися до попередніх сторінок частини й змінювати відповіді." : !paged.length ? "Повернутися до попередніх завдань не можна."
+        : "У читанні й письмі можна повертатися до попередніх сторінок тієї самої частини. В інших частинах повернутися не можна. До закритої частини повернутися теж не можна.");
+  }
+  if (!run && ownTime.length) say("part-time", rules.onExpiry === "submit"
       ? "Osan aika alkaa, kun osa alkaa. Kun osan aika päättyy, koko koe päättyy."
       : several ? "Osan aika alkaa, kun osa alkaa. Kun osan aika päättyy, osa sulkeutuu ja seuraava osa alkaa."
       : "Osan aika alkaa, kun osa alkaa. Kun osan aika päättyy, vastauksia ei voi enää muuttaa.",
@@ -60,19 +73,20 @@ export function examInstructions({ items, rules, minutes, windows }: {
       ? "Час на частину йде від її початку. Коли він вийде, закінчиться вся симуляція."
       : several ? "Час на частину йде від її початку. Коли він вийде, частина закриється й почнеться наступна."
       : "Час на частину йде від її початку. Коли він вийде, змінити відповіді вже не можна буде.");
-  if (minutes === 0 && ownTime.length === 0) say("no-time", "Kokeessa ei ole aikarajaa.", "Часового обмеження немає.");
+  if (!run && minutes === 0 && ownTime.length === 0) say("no-time", "Kokeessa ei ole aikarajaa.", "Часового обмеження немає.");
 
   const onlySpeaking = !several && skills[0] === "speaking";
-  if (!rules.backAllowed || (rules.speakingForward && onlySpeaking)) say("back", "Et voi palata edellisiin tehtäviin.", "Повернутися до попередніх завдань не можна.");
+  if (run) { /* said above */ }
+  else if (!rules.backAllowed || (rules.speakingForward && onlySpeaking)) say("back", "Et voi palata edellisiin tehtäviin.", "Повернутися до попередніх завдань не можна.");
   else if (rules.sectionLock && several) say("back", "Voit palata saman osan edellisiin tehtäviin. Kun siirryt seuraavaan osaan, et voi enää palata edelliseen osaan.",
     "Можна повертатися до попередніх завдань тієї самої частини. Коли перейдеш до наступної частини, повернутися до попередньої вже не можна буде.");
   else say("back", "Voit palata edellisiin tehtäviin ja muuttaa vastauksiasi.", "Можна повертатися до попередніх завдань і змінювати відповіді.");
 
-  say("empty", "Voit siirtyä seuraavaan tehtävään, vaikka et olisi vastannut.", "До наступного завдання можна перейти, навіть якщо відповіді немає.");
+  if (!run || paged.length) say("empty", "Voit siirtyä seuraavaan tehtävään, vaikka et olisi vastannut.", "До наступного завдання можна перейти, навіть якщо відповіді немає.");
   say("save", "Vastauksesi tallentuvat automaattisesti. Voit keskeyttää kokeen ja jatkaa myöhemmin.",
     "Твої відповіді зберігаються самі. Можна перервати симуляцію й продовжити пізніше.");
   if (minutes > 0 || ownTime.length) say("pause", "Aika kuluu myös silloin, kun koe on keskeytetty.", "Поки симуляцію перервано, час теж іде.");
-  if (rules.reviewScreen) say("review", "Ennen lopettamista näet, mihin tehtäviin et ole vastannut.", "Перед завершенням побачиш, на які завдання ще немає відповіді.");
+  if (rules.reviewScreen && (!run || paged.length)) say("review", "Ennen lopettamista näet, mihin tehtäviin et ole vastannut.", "Перед завершенням побачиш, на які завдання ще немає відповіді.");
 
   const open = skills.filter(k => k === "writing" || k === "speaking"), keyed = skills.length > open.length;
   const openFi = open.map(k => k === "writing" ? "kirjoittamista" : "puhumista").join(" eikä ");
@@ -91,6 +105,13 @@ export function examInstructions({ items, rules, minutes, windows }: {
     };
     if (skill === "reading") {
       add("what", sources === 1 ? "Lue teksti ja vastaa kysymyksiin." : "Lue tekstit ja vastaa kysymyksiin.", sources === 1 ? "Прочитай текст і дай відповіді на запитання." : "Прочитай тексти й дай відповіді на запитання.");
+      if (run) add("page", "Tekstin kaikki kysymykset ovat samalla sivulla.", "Усі запитання до тексту — на одній сторінці з ним.");
+      howToAnswer();
+    } else if (skill === "listening" && run) {
+      add("what", sources === 1 ? "Kuuntele äänite ja vastaa kysymyksiin." : "Kuuntele äänitteet ja vastaa kysymyksiin.", sources === 1 ? "Прослухай запис і дай відповіді на запитання." : "Прослухай записи й дай відповіді на запитання.");
+      add("read", "Ennen äänitettä saat aikaa lukea kysymykset. Äänite alkaa itsestään.", "Перед записом є час прочитати запитання. Запис починається сам.");
+      add("plays", "Kuulet jokaisen äänitteen kaksi kertaa. Sitä ei voi kelata.", "Кожен запис звучить двічі. Перемотати його не можна.");
+      add("end", "Toisen kuuntelun jälkeen saat hetken aikaa viimeistellä vastauksesi.", "Після другого прослуховування є трохи часу, щоб завершити відповіді.");
       howToAnswer();
     } else if (skill === "listening") {
       add("what", sources === 1 ? "Kuuntele äänite ja vastaa kysymyksiin. Käynnistä äänite itse." : "Kuuntele äänitteet ja vastaa kysymyksiin. Käynnistä äänitteet itse.",
@@ -109,6 +130,13 @@ export function examInstructions({ items, rules, minutes, windows }: {
       if (rules.counter !== "none") add("counter", rules.counter === "words" ? "Kun kirjoitat, näet, montako sanaa tekstissä on." : "Kun kirjoitat, näet, montako merkkiä tekstissä on.",
         rules.counter === "words" ? "Під час письма видно, скільки в тексті слів." : "Під час письма видно, скільки в тексті знаків.");
       if (!rules.pasteAllowed) add("paste", "Kopioitua tekstiä ei voi liittää vastaukseen.", "Вставити скопійований текст не можна.");
+    } else if (run) {
+      add("what", "Puhu suomeksi ja vastaa jokaiseen tehtävään.", "Говори фінською й дай відповідь у кожному завданні.");
+      add("timed", "Jokaisessa tehtävässä näet, kuinka paljon aikaa on jäljellä. Nauhoitus alkaa merkkiäänestä ja päättyy itsestään, kun vastausaika loppuu.",
+        "У кожному завданні видно, скільки часу лишилося. Запис починається із сигналу й завершується сам, коли час на відповідь вийшов.");
+      if (own.some(i => i.line)) add("heard", "Keskustelussa kuulet toisen ihmisen puheenvuorot. Vastaa heti merkkiäänen jälkeen.", "У розмові ти чуєш репліки співрозмовника. Відповідай одразу після сигналу.");
+      add("once", "Vastausta ei voi nauhoittaa uudelleen.", "Записати відповідь ще раз не можна.");
+      add("typed", "Jos et voi nauhoittaa, kirjoita, mitä sanoisit.", "Якщо записати не вдається, напиши свою відповідь текстом.");
     } else {
       add("what", "Puhu suomeksi ja nauhoita vastauksesi. Käynnistä nauhoitus itse. Voit nauhoittaa vastauksen uudelleen.",
         "Говори фінською й запиши свою відповідь. Запис вмикаєш ти. Відповідь можна записати ще раз.");
@@ -128,7 +156,7 @@ export function examInstructions({ items, rules, minutes, windows }: {
 }
 
 /** What is only news before the start: that it is unofficial, how long it is, when the clock begins. */
-const BEFORE_START = new Set(["unofficial", "size", "time", "no-time"]);
+const BEFORE_START = new Set(["unofficial", "size", "time", "no-time", "parts"]);
 /** The instructions still worth reading inside a part: its own first, then how the attempt works. */
 export const instructionsDuring = (i: ExamInstructions, skill: ExamSkill): InstructionLine[] =>
   [...(i.parts.find(p => p.skill === skill)?.lines ?? []), ...i.general.filter(l => !BEFORE_START.has(l.id))];

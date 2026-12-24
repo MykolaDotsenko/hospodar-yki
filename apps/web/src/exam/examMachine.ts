@@ -19,7 +19,7 @@
  */
 import { assign, fromPromise, setup } from "xstate";
 import { attachVoiceReceipt, createSession, recordPlay, type PracticeChoices, finishSession, isPartClosed, isPracticeExpired, navigateTo, resolveExamRules,
-  expirePart, isPartTimeUp, startPartClock, withPartHighWater, recordVoiceEvidence, removeVoiceReceipt, scoreAttempt, recordAudioState, type RecordingObservation,
+  expirePart, inRunOrder, isPartTimeUp, partStarted, runsByItself, startPartClock, withPartHighWater, recordVoiceEvidence, removeVoiceReceipt, scoreAttempt, recordAudioState, type RecordingObservation,
   setVoiceConsent, withElapsedHighWater, writeAnswer, type ExamItem, type ExamSession, type ExamSkill, type SpeakingReceipt } from "@hospodar/domain";
 import type { ExamCheckpoint, ExamHistoryRecord, ExamRepository } from "../storage/examRepository.ts";
 import { profileById } from "../content/examProfiles.ts";
@@ -33,9 +33,16 @@ const rulesOf = (session: ExamSession) => resolveExamRules(profileById(session.p
 const sectionLockOf = (session: ExamSession) => rulesOf(session).sectionLock;
 /** TZ-EXAM-07: own minutes of a part in this attempt (undefined = no own time). */
 const partMinutesOf = (session: ExamSession) => (part: string) => (rulesOf(session).partMinutes as Record<string, number | undefined>)[part];
+/** The attempt runs like a test day (examRun.ts): own order, parts started one by one, two parts that run by themselves. */
+const likeExam = (session: ExamSession) => session.practiceChoices?.likeExam === true;
+/** The next part of such a run never starts because the one before it ran out of time. */
+const nextClockOf = (session: ExamSession) => likeExam(session) ? () => undefined : partMinutesOf(session);
+/** In a run no task is answered before its part has been started. */
+const waiting = (c: ExamContext) => Boolean(c.session) && likeExam(c.session!) && !partStarted(c.session!, c.items[c.session!.index]!.skill);
 /** Starts the clock of the part at the current item when that part has its own time. */
 const withPartClock = (session: ExamSession, items: ExamItem[], now: Date) => {
   const part = items[session.index]?.skill;
+  if (likeExam(session)) return session;                                  // a run like the test day: every part waits for PART_START
   return part && partMinutesOf(session)(part) ? startPartClock(session, part, now) : session;
 };
 const partTimeUp = (c: ExamContext, now: number) => {
@@ -62,6 +69,8 @@ export type ExamEvent =
   | { type: "COMPOSE_END"; itemId: string; value: string; now: number }
   | { type: "AUTOSAVE" }
   | { type: "GOTO"; index: number; now: number }
+  /** A run like the test day: the learner starts the part in hand; its clock runs from here. */
+  | { type: "PART_START"; now: number }
   | { type: "TICK"; now: number; elapsedMs: number }
   | { type: "REQUEST_FINISH" } | { type: "CANCEL_FINISH" } | { type: "CONFIRM_FINISH"; now: number }
   | { type: "RETRY" } | { type: "NEW_REHEARSAL" }
@@ -108,7 +117,7 @@ const tryAttach = (c: ExamContext, e: { itemId: string; receipt: SpeakingReceipt
   // An unconsented recording lived only in that page: after a reload it is gone, so it must not count as an answer.
   const restore = (cp: ExamCheckpoint) => ({ session: { ...cp.session, voiceRecorded: Object.fromEntries(Object.keys(cp.session.voiceReceipts ?? {}).map(k => [k, true])) },
     revision: cp.revision, skills: cp.skills,
-    items: itemsFor(cp.session.blueprintId, cp.skills), dirty: false, composingItemId: null, pendingNavigation: null });
+    items: likeExam(cp.session) ? inRunOrder(itemsFor(cp.session.blueprintId, cp.skills)) : itemsFor(cp.session.blueprintId, cp.skills), dirty: false, composingItemId: null, pendingNavigation: null });
   return setup({
     types: { context: {} as ExamContext, events: {} as ExamEvent },
     actors: {
@@ -147,7 +156,7 @@ const tryAttach = (c: ExamContext, e: { itemId: string; receipt: SpeakingReceipt
         on: {
           START: { target: "saving", actions: assign(({ event }) => {
             const skills = normaliseSkills(event.skills);
-            const items = itemsFor(event.blueprintId, skills);
+            const listed = itemsFor(event.blueprintId, skills), items = event.practiceChoices?.likeExam ? inRunOrder(listed) : listed;
             return { items, skills, after: "active" as const, error: null, autosaveError: null, dirty: false,
               session: withPartClock(createSession(event.blueprintId, event.minutes, new Date(event.now), event.sessionId, event.profile ?? null, event.practiceChoices ?? null), items, new Date(event.now)),
               composingItemId: null, pendingNavigation: null };
@@ -197,9 +206,15 @@ const tryAttach = (c: ExamContext, e: { itemId: string; receipt: SpeakingReceipt
           ANSWER: [
             { guard: ({ context }) => context.composingItemId !== null },
             { guard: "runningExpired", target: "expired" },
+            { guard: ({ context }) => waiting(context) },
             // a closed part, or one whose own time is up, takes no more answers (the next TICK moves on)
             { guard: ({ context, event }) => isPartClosed(context.session!, context.items.map(i => i.skill), context.session!.index) || partTimeUp(context, event.now) },
             { actions: assign({ dirty: true, session: ({ context, event }) => answered(context.session!, event.itemId, event.value, new Date(event.now)) }) },
+          ],
+          PART_START: [
+            { guard: "runningExpired", target: "expired" },
+            { guard: ({ context }) => waiting(context), target: "saving", actions: assign(({ context, event }) => ({ after: "active" as const,
+                pendingNavigation: startPartClock(context.session!, context.items[context.session!.index]!.skill, new Date(event.now)) })) },
           ],
           AUTOSAVE: { guard: ({ context }) => context.dirty && context.composingItemId === null, target: "autosaving" },
           GOTO: [
@@ -208,6 +223,9 @@ const tryAttach = (c: ExamContext, e: { itemId: string; receipt: SpeakingReceipt
             { guard: ({ context, event }) => event.index < 0 || event.index >= context.items.length || event.index === context.session!.index },
             // Speaking without a way back: a step back from a speaking task is ignored, nothing is saved.
             { guard: ({ context, event }) => event.index < context.session!.index && context.items[context.session!.index]!.skill === "speaking" && rulesOf(context.session!).speakingForward },
+            // A run like the test day: recordings and speaking tasks only go forward, one part's end is the next one's door.
+            { guard: ({ context, event }) => likeExam(context.session!) && (waiting(context) ||
+                (event.index < context.session!.index && runsByItself(context.items[context.session!.index]!.skill))) },
             // A closed part (section lock) is never entered again: the event is ignored, nothing is saved.
             { guard: ({ context, event }) => isPartClosed(context.session!, context.items.map(i => i.skill), event.index) },
             { target: "saving", actions: assign(({ context, event }) => ({ after: "active" as const,
@@ -220,12 +238,12 @@ const tryAttach = (c: ExamContext, e: { itemId: string; receipt: SpeakingReceipt
             { guard: ({ context, event }) => partTimeUp(context, event.now) && rulesOf(context.session!).onExpiry === "submit", target: "finishing",
               actions: assign(({ context, event }) => ({ after: "finished" as const, composingItemId: null, session: finishSession(context.session!, new Date(event.now)) })) },
             { guard: ({ context, event }) => partTimeUp(context, event.now) &&
-                expirePart(context.session!, context.items.map(i => i.skill), partMinutesOf(context.session!), new Date(event.now)).next,
+                expirePart(context.session!, context.items.map(i => i.skill), nextClockOf(context.session!), new Date(event.now)).next,
               target: "saving", actions: assign(({ context, event }) => ({ after: "active" as const, composingItemId: null,
-                pendingNavigation: expirePart(context.session!, context.items.map(i => i.skill), partMinutesOf(context.session!), new Date(event.now)).session })) },
+                pendingNavigation: expirePart(context.session!, context.items.map(i => i.skill), nextClockOf(context.session!), new Date(event.now)).session })) },
             { guard: ({ context, event }) => partTimeUp(context, event.now), target: "expired",
               actions: assign(({ context, event }) => ({ composingItemId: null,
-                session: expirePart(context.session!, context.items.map(i => i.skill), partMinutesOf(context.session!), new Date(event.now)).session })) },
+                session: expirePart(context.session!, context.items.map(i => i.skill), nextClockOf(context.session!), new Date(event.now)).session })) },
             { actions: assign({ session: ({ context, event }) => {
               const part = context.items[context.session!.index]?.skill;
               const s = withElapsedHighWater(context.session!, event.elapsedMs);
@@ -235,6 +253,9 @@ const tryAttach = (c: ExamContext, e: { itemId: string; receipt: SpeakingReceipt
           REQUEST_FINISH: { guard: ({ context }) => context.composingItemId === null, target: "confirming" },
           AUDIO_PLAYED: [
             { guard: "runningExpired", target: "expired" },
+            // While a part runs by itself the learner may be choosing or typing an answer: the count is saved like a draft.
+            { guard: ({ context, event }) => likeExam(context.session!) && tryPlay(context, event) !== null, target: "autosaving",
+              actions: assign(({ context, event }) => ({ dirty: true, session: tryPlay(context, event)! })) },
             { guard: ({ context, event }) => tryPlay(context, event) !== null, target: "saving",
               actions: assign(({ context, event }) => ({ after: "active" as const, session: tryPlay(context, event)! })) },
           ],

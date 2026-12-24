@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { voiceEvidenceOf, type ExamItem, type ExamSession, type SpeakingWindows } from "@hospodar/domain";
 import { audioUrlFor } from "../content/exam.ts";
 import type { ExamEvent } from "../exam/examMachine.ts";
@@ -19,20 +19,27 @@ import { mmss, pickMime, signal, VoiceConsent } from "./ExamVoice.tsx";
  *  - Without a microphone a line can be heard alone and answered in writing.
  *  - The words of a line are otherwise not on the screen; they stand in the results. No grade, no feedback here.
  *
+ * In a run like the test day (`run`) the same component carries the whole speaking part: a task without a partner begins with
+ * its preparation time, every answer ends at its own signal, and the next task comes by itself. There is no way to end an
+ * answer early and no way to say it again.
+ *
  * One component for the whole conversation: it stays mounted while the attempt moves from turn to turn, so the audio
  * element and the microphone the learner started stay the same.
  */
-type Phase = "idle" | "line" | "read" | "answer" | "saving" | "over";
+type Phase = "idle" | "prep" | "line" | "read" | "answer" | "saving" | "over";
 const READ_SECONDS = 10;
 
-export function ExamTalk({ turns, item, session, revision, voiceStore, send, ready, onTalking, onNext, windows }: {
+export function ExamTalk({ turns, item, session, revision, voiceStore, send, ready, onTalking, onNext, windows, run }: {
   turns: readonly ExamItem[]; item: ExamItem; session: ExamSession; revision: number; voiceStore: VoiceStore;
   send: (e: ExamEvent) => void;
   /** The attempt is at rest: nothing is being saved, so an answer may be stored or the next turn opened. */
   ready: boolean; onTalking: (on: boolean) => void; onNext: () => void; windows: SpeakingWindows;
+  /** The whole speaking part, once started: what stands before the start, whether it has been started, and how to start it. */
+  run?: { started: boolean; onBegin: () => void; intro: ReactNode; /** After the last answer. */ after: ReactNode; aside: ReactNode };
 }) {
   const index = turns.findIndex(t => t.id === item.id), last = index === turns.length - 1;
-  const src = audioUrlFor(item.line!.path) ?? "";
+  const voiced = item.line ?? turns.find(t => t.line)?.line;                // in a run the player is there from the start, so one press unlocks it
+  const src = voiced ? audioUrlFor(voiced.path) ?? "" : "";
   const { problem } = useRecordingProblem(src || null);
   const audio = useRef<HTMLAudioElement>(null), status = useRef<HTMLDivElement>(null);
   const [phase, setPhase] = useState<Phase>("idle");
@@ -67,6 +74,11 @@ export function ExamTalk({ turns, item, session, revision, voiceStore, send, rea
     requestAnimationFrame(() => status.current?.focus({ preventScroll: true }));
   }
 
+  /** The turn in hand: a partner's line, or (in a run) the preparation time of a task without one. */
+  function begin() {
+    if (current.current.item.line) { playLine(); return; }
+    setUntil(Date.now() + windows.prepSeconds * 1000); setPhase("prep");
+  }
   /** The partner's line, from the learner's own press or as the next turn of the conversation that press started. */
   function playLine() {
     const a = audio.current;
@@ -84,15 +96,33 @@ export function ExamTalk({ turns, item, session, revision, voiceStore, send, rea
   }
   function lineOver() { if (talk.current) answer(); else setPhase("idle"); }
 
+  const noMic = run ? "Немає дозволу на мікрофон. Частину можна пройти письмово: напиши відповідь і перейди далі." : "Немає дозволу на мікрофон. Послухай репліку й напиши відповідь нижче.";
   async function start() {
     setNotice(null); setAsking(false);
     if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === "undefined") {
-      setNotice({ text: "Цей браузер не підтримує запис. Послухай репліку й напиши відповідь нижче.", error: false }); return;
+      setNotice({ text: run ? "Цей браузер не підтримує запис. Частину можна пройти письмово: напиши відповідь і перейди далі." : "Цей браузер не підтримує запис. Послухай репліку й напиши відповідь нижче.", error: false });
+      if (run && !run.started) run.onBegin();
+      return;
     }
     try { talk.current = { stream: await navigator.mediaDevices.getUserMedia({ audio: true }), recorder: null, startedAt: 0 }; }
-    catch { setNotice({ text: "Немає дозволу на мікрофон. Послухай репліку й напиши відповідь нижче.", error: false }); return; }
-    playLine();
+    catch { setNotice({ text: noMic, error: false }); if (run && !run.started) run.onBegin(); return; }
+    if (run) unlock();
+    if (run && !run.started) { goOn.current = true; run.onBegin(); return; }
+    begin();
   }
+  /** iOS lets a page play later only what the learner's own press has once started: the first line, unheard. */
+  function unlock() {
+    const a = audio.current;
+    if (!a || !src || phase !== "idle") return;
+    a.muted = true;
+    void a.play().then(() => { a.pause(); a.currentTime = 0; }, () => undefined).finally(() => { a.muted = false; });
+  }
+  const begun = run?.started ?? true;
+  useLayoutEffect(() => { if (run && begun) status.current?.focus({ preventScroll: true }); }, [begun]);   // «Aloita osa» is gone: what happens now takes its place; eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (!run || !begun) return;
+    if (goOn.current) { goOn.current = false; begin(); }
+  }, [begun]);   // eslint-disable-line react-hooks/exhaustive-deps
   function answer() {
     const t = talk.current;
     if (!t) return;
@@ -132,13 +162,13 @@ export function ExamTalk({ turns, item, session, revision, voiceStore, send, rea
     goOn.current = true;
     onNext();
   });
-  useEffect(() => { if (goOn.current) { goOn.current = false; playLine(); } else { setAsText(false); setNotice(null); } }, [item.id]);   // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (goOn.current) { goOn.current = false; begin(); } else { setAsText(false); setNotice(null); } }, [item.id]);   // eslint-disable-line react-hooks/exhaustive-deps
 
   const [, tick] = useState(0);
-  const counting = phase === "answer" || phase === "read", left = Math.max(0, Math.ceil((until - Date.now()) / 1000));
+  const counting = phase === "answer" || phase === "read" || phase === "prep", left = Math.max(0, Math.ceil((until - Date.now()) / 1000));
   useEffect(() => {
     if (!counting) return;
-    const t = setInterval(() => { if (Date.now() >= until) { if (phase === "read") answer(); else endAnswer(); } else tick(x => x + 1); }, 250);
+    const t = setInterval(() => { if (Date.now() >= until) { if (phase === "answer") endAnswer(); else answer(); } else tick(x => x + 1); }, 250);
     return () => clearInterval(t);
   }, [counting, phase, until]);                                            // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -152,8 +182,53 @@ export function ExamTalk({ turns, item, session, revision, voiceStore, send, rea
     } catch (e) { setNotice({ text: `Записи НЕ видалено (${String((e as { code?: string })?.code ?? "SAVE_FAILED")}).`, error: true }); }
   }
   const evidence = voiceEvidenceOf(session, item.id), off = !ready || queue.length > 0;
-  const now = phase === "line" ? "Kuuntele puheenvuoro." : phase === "read" ? "Lue puheenvuoro. Nauhoitus alkaa merkkiäänestä."
-    : phase === "answer" ? "Vastaa nyt." : phase === "saving" ? "Vastaus tallentuu." : phase === "over" ? "Keskustelu päättyi." : "";
+  const now = phase === "prep" ? "Valmistaudu. Nauhoitus alkaa merkkiäänestä." : phase === "line" ? "Kuuntele puheenvuoro." : phase === "read" ? "Lue puheenvuoro. Nauhoitus alkaa merkkiäänestä."
+    : phase === "answer" ? "Vastaa nyt." : phase === "saving" ? "Vastaus tallentuu." : phase === "over" ? (run ? "Puhumisen osa päättyi." : "Keskustelu päättyi.") : "";
+  const ownClips = Object.keys(clips).length > 0 && (
+    <details className="why"><summary lang="fi">Kuuntele vastauksesi (vain tällä sivulla)</summary>
+      {turns.map((t, i) => clips[t.id] && <figure className="player" key={t.id}><figcaption lang="fi">{run ? "Vastaus" : "Puheenvuoro"} {i + 1}</figcaption>
+        <audio controls src={clips[t.id]} aria-label={`Vastauksesi ${i + 1}`} /></figure>)}
+    </details>
+  );
+  const tasks = turns.map(t => t.sourceId).filter((x, i, a) => a.indexOf(x) === i), own = turns.filter(t => t.sourceId === item.sourceId);
+  const statusBox = (<>
+    {/* One place for what happens now, always there for a screen reader; empty until there is something to say. */}
+    <div className="talk-status" ref={status} tabIndex={-1} role="status" data-testid="talk-status">
+      {now ? <p className={`voice-status${phase === "answer" ? " warn" : ""}`} lang="fi">{now}</p>
+        : notice && <p className={notice.error ? "feedback error" : "voice-status"} data-system-notice lang="uk">{notice.text}</p>}
+    </div>
+    {counting && <p className="talk-left" lang="fi" data-testid="talk-left">Aikaa {mmss(left)}</p>}
+  </>);
+  if (run) return (
+    <div className="exam-item exam-talk" data-phase={begun ? phase : "intro"}>
+      {src && <TaskAudio context="exam" bare src={src} label={`Puheenvuoro ${own.indexOf(item) + 1}`} audioRef={audio} onEnded={() => { if (phase === "line") lineOver(); }} onError={() => { if (phase === "line") readInstead(); }} />}
+      {!begun ? <>
+        {run.intro}
+        <VoiceConsent session={session} disabled={off} send={send} />
+        <p className="muted" data-system-notice lang="uk">Мікрофон увімкнеться після кнопки <span lang="fi">«Aloita osa»</span> і вимкнеться після останньої відповіді. Запис нікуди не надсилається.</p>
+        <div className="actions"><button type="button" className="btn" disabled={off} onClick={() => void start()}>Aloita osa</button></div>
+      </> : <>
+        <p className="muted" lang="fi" data-testid="run-task">Tehtävä {tasks.indexOf(item.sourceId) + 1} / {tasks.length}{own.length > 1 && ` · ${item.line ? "puheenvuoro" : "tilanne"} ${own.indexOf(item) + 1} / ${own.length}`}</p>
+        <div className="run-status">{statusBox}</div>
+        {phase !== "over" && <>
+          {item.heading && <h2 lang="fi">{item.heading}</h2>}
+          {item.passage && <div className="exam-passage" lang="fi"><p>{item.passage}</p></div>}
+          <p className="exam-prompt" lang="fi">{item.prompt}</p>
+          {asText && <p className="exam-line" lang="fi" data-testid="talk-line">”{item.line!.text_fi}”</p>}
+          {asText && <p className="voice-status warn" data-system-notice lang="uk">Репліка не прозвучала на цьому пристрої, тому її подано текстом.</p>}
+          {!running && item.line && !asText && <button type="button" className="btn secondary" disabled={off} onClick={playLine}>Kuuntele puheenvuoro</button>}
+          {!running && run.aside}
+          <div className="actions">
+            {running ? <button type="button" className="btn secondary" onClick={() => stopTalk("Частину зупинено. Її можна продовжити з цього завдання.")}>Keskeytä</button> : <>
+              <button type="button" className="btn" disabled={off} onClick={() => void start()}><Icon name="mic" /> Jatka osaa</button>
+              <button type="button" className="btn secondary" disabled={off} onClick={() => { if (last) { setNotice(null); setPhase("over"); } else onNext(); }}>{last ? "Lopeta osa" : "Seuraava tehtävä"}</button>
+            </>}
+          </div>
+        </>}
+        {phase === "over" && <>{ownClips}{run.after}</>}
+      </>}
+    </div>
+  );
   return (
     <div className="exam-item exam-talk" data-phase={phase}>
       <h2 lang="fi">{item.heading}</h2>
@@ -168,12 +243,7 @@ export function ExamTalk({ turns, item, session, revision, voiceStore, send, rea
           {last ? "" : " Sitten kuulet seuraavan puheenvuoron."}{windows.source === "practice" ? " Aika on harjoitusaika: virallista vuoden 2027 aikaa ei ole vahvistettu." : ""}</p>
         <VoiceConsent session={session} disabled={off} send={send} />
       </>}
-      {/* One place for what happens now, always there for a screen reader; empty until there is something to say. */}
-      <div className="talk-status" ref={status} tabIndex={-1} role="status" data-testid="talk-status">
-        {now ? <p className={`voice-status${phase === "answer" ? " warn" : ""}`} lang="fi">{now}</p>
-          : notice && <p className={notice.error ? "feedback error" : "voice-status"} data-system-notice lang="uk">{notice.text}</p>}
-      </div>
-      {counting && <p className="talk-left" lang="fi" data-testid="talk-left">Aikaa {mmss(left)}</p>}
+      {statusBox}
       {running ? (
         <div className="actions">
           {/* One button for the whole conversation, so the focus never falls off between the turns. */}
@@ -187,12 +257,7 @@ export function ExamTalk({ turns, item, session, revision, voiceStore, send, rea
           {stored.length > 0 && !asking && <button type="button" className="btn secondary" disabled={off} onClick={() => setAsking(true)}>Poista nauhoitteet</button>}
         </div>
       )}
-      {phase === "over" && Object.keys(clips).length > 0 && (
-        <details className="why"><summary lang="fi">Kuuntele vastauksesi (vain tällä sivulla)</summary>
-          {turns.map((t, i) => clips[t.id] && <figure className="player" key={t.id}><figcaption lang="fi">Puheenvuoro {i + 1}</figcaption>
-            <audio controls src={clips[t.id]} aria-label={`Vastauksesi ${i + 1}`} /></figure>)}
-        </details>
-      )}
+      {phase === "over" && ownClips}
       {asking && (
         <div className="actions" role="group" aria-label="Poista nauhoitteet">
           <button type="button" className="btn danger" disabled={off} onClick={() => void removeAll()}>Kyllä, poista nauhoitteet</button>

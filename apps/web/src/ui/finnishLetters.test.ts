@@ -9,7 +9,7 @@ import { readFileSync, readdirSync } from "node:fs";
 const dir = new URL("../screens/", import.meta.url);
 const screens: string[] = readdirSync(dir).filter((f: string) => f.endsWith(".tsx"));
 const read = (f: string): string => readFileSync(new URL(f, dir), "utf8");
-const EXAM = new Set(["ExamScreen.tsx", "ExamKeyboardCheck.tsx", "ExamVoice.tsx", "ExamSetupScreen.tsx"]);
+const EXAM = new Set(["ExamScreen.tsx", "ExamAnswer.tsx", "ExamKeyboardCheck.tsx", "ExamVoice.tsx", "ExamSetupScreen.tsx"]);
 
 /** Each `<textarea|input id=…>` whose tag carries lang="fi" (or a lang chosen at run time), with the id and the tag's end. */
 function finnishFields(src: string) {

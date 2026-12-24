@@ -13,6 +13,7 @@
  */
 import { CRITICAL_PARAMETERS, isValidParameterValue, isVerifiedRecord, type ExamProfile, type ParameterValue } from "./examProfile.ts";
 import type { PracticeChoices } from "./exam.ts";
+import { RUN_ORDER } from "./examRun.ts";
 
 
 /**
@@ -53,6 +54,8 @@ export interface ExamRules {
   verified: number; practice: number; notApplied: number;
   /** Typed accessors for the engine; each falls back to the practice value when the verified one is not applied. */
   backAllowed: boolean;
+  /** The attempt runs like a test day (examRun.ts). */
+  likeExam: boolean;
   /** No way back from a speaking task, although other parts allow it (the learner's choice or the ready formats). */
   speakingForward: boolean;
   spellcheck: boolean; pasteAllowed: boolean; counter: "none" | "words" | "characters";
@@ -66,11 +69,16 @@ export interface ExamRules {
 }
 /** Which practice rules the learner may choose (only where the profile has no verified value). */
 const CHOICE_PARAMS: Record<string, (c: PracticeChoices) => ParameterValue> = {
-  "listening.plays_allowed": c => c.plays, "navigation.back_allowed": c => c.backAllowed && c.speakingForward ? "except_speaking" : c.backAllowed, "navigation.review_screen": c => c.reviewScreen,
+  "listening.plays_allowed": c => c.plays, "navigation.back_allowed": c => c.likeExam ? "text_parts" : c.backAllowed && c.speakingForward ? "except_speaking" : c.backAllowed, "navigation.review_screen": c => c.reviewScreen,
   "navigation.section_lock": c => c.sectionLock === true,
   "timing.reading_minutes": c => c.partMinutes?.reading ?? null, "timing.listening_minutes": c => c.partMinutes?.listening ?? null,
   "timing.writing_minutes": c => c.partMinutes?.writing ?? null, "timing.speaking_minutes": c => c.partMinutes?.speaking ?? null,
 };
+/** What else is fixed in an attempt that runs like a test day. Practice rules all the same: none is a verified 2027 rule. */
+const RUN_RULES: Readonly<Record<string, ParameterValue>> = Object.freeze({
+  "structure.subtest_order": RUN_ORDER.join(","), "listening.pause_seek": false, "speaking.rerecord_allowed": false,
+  "timing.listening_minutes": "by_itself", "timing.speaking_minutes": "by_itself", "navigation.review_screen": true,
+});
 
 export function resolveExamRules(profile: ExamProfile | null | undefined, choices: PracticeChoices | null | undefined = null): ExamRules {
   const rules: ExamRule[] = CRITICAL_PARAMETERS.map(c => {
@@ -78,21 +86,24 @@ export function resolveExamRules(profile: ExamProfile | null | undefined, choice
     if (profile && r && isVerifiedRecord(profile, r) && isValidParameterValue(c.id, r.value))
       return { parameter: c.id, label_uk: c.label_uk, value: r.value, status: "verified", applied: ENGINE_APPLIES.has(c.id),
         observed_on: r.observed_on, source_url: r.source_url };
+    if (choices?.likeExam && c.id in RUN_RULES)
+      return { parameter: c.id, label_uk: c.label_uk, value: RUN_RULES[c.id]!, status: "practice", applied: true, observed_on: null, source_url: null };
     if (choices && CHOICE_PARAMS[c.id])
       return { parameter: c.id, label_uk: c.label_uk, value: CHOICE_PARAMS[c.id]!(choices), status: "practice", chosen: true, applied: true, observed_on: null, source_url: null };
     return { parameter: c.id, label_uk: c.label_uk, value: PRACTICE_RULES[c.id] ?? null, status: "practice", applied: true, observed_on: null, source_url: null };
   });
+  const likeExam = choices?.likeExam === true;
   const used = (id: string) => {
     const r = rules.find(x => x.parameter === id)!;
-    return r.applied ? r.value : choices && CHOICE_PARAMS[id] ? CHOICE_PARAMS[id]!(choices) : PRACTICE_RULES[id] ?? null;
+    return r.applied ? r.value : likeExam && id in RUN_RULES ? RUN_RULES[id]! : choices && CHOICE_PARAMS[id] ? CHOICE_PARAMS[id]!(choices) : PRACTICE_RULES[id] ?? null;
   };
   return {
-    rules,
+    rules, likeExam,
     verified: rules.filter(r => r.status === "verified").length,
     practice: rules.filter(r => r.status === "practice").length,
     notApplied: rules.filter(r => !r.applied).length,
-    backAllowed: used("navigation.back_allowed") === true || used("navigation.back_allowed") === "except_speaking",
-    speakingForward: used("navigation.back_allowed") === "except_speaking",
+    backAllowed: used("navigation.back_allowed") === true || used("navigation.back_allowed") === "except_speaking" || used("navigation.back_allowed") === "text_parts",
+    speakingForward: used("navigation.back_allowed") === "except_speaking" || used("navigation.back_allowed") === "text_parts",
     spellcheck: used("writing.spellcheck") === true,
     pasteAllowed: used("writing.paste_allowed") === true,
     counter: used("writing.counter") as ExamRules["counter"],
@@ -113,7 +124,7 @@ export function ruleValueUk(rule: Pick<ExamRule, "parameter" | "value">): string
   if (typeof v === "boolean") return v ? "так" : "ні";
   const words: Record<string, string> = {
     unlimited: "без обмеження", lock: "відповіді блокуються", next_subtest: "перехід до наступної частини", submit: "спроба завершується",
-    learner: "учень починає сам", after_prep: "сам після часу на підготовку", except_speaking: "так, крім говоріння", none: "немає", words: "слова", characters: "символи",
+    learner: "учень починає сам", after_prep: "сам після часу на підготовку", except_speaking: "так, крім говоріння", text_parts: "лише в читанні й письмі, поки частина відкрита", by_itself: "частина йде сама: її тривалість задають записи й завдання", none: "немає", words: "слова", characters: "символи",
     by_task: "залежить від виду завдання; видно в самому завданні",
     fi: "фінська", "fi+sv": "фінська й шведська", "fi+en": "фінська й англійська",
   };
@@ -124,4 +135,5 @@ export function ruleValueUk(rule: Pick<ExamRule, "parameter" | "value">): string
 }
 
 /** May the learner go back from a task of this part? */
-export const backFrom = (rules: Pick<ExamRules, "backAllowed" | "speakingForward">, skill: string): boolean => rules.backAllowed && !(rules.speakingForward && skill === "speaking");
+export const backFrom = (rules: Pick<ExamRules, "backAllowed" | "speakingForward"> & { likeExam?: boolean }, skill: string): boolean =>
+  rules.backAllowed && !(rules.speakingForward && skill === "speaking") && !(rules.likeExam && skill === "listening");

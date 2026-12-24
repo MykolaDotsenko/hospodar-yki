@@ -6,6 +6,8 @@ import { createExamMachine } from "../exam/examMachine.ts";
 import { audioSecondsFor, audioUrlFor, examBlueprints, examContentVersion, exampleAnswerFor, itemsFor, modelAnswerFor, setSizeOf } from "../content/exam.ts";
 import type { SetSize } from "../content/examSets.ts";
 import { ExamTalk } from "./ExamTalk.tsx";
+import { AnswerField, ChoiceField } from "./ExamAnswer.tsx";
+import { ExamRun } from "./ExamRun.tsx";
 import { durationFi } from "../ui/formatFi.ts";
 import type { ExamHistoryRecord, ExamRepository } from "../storage/examRepository.ts";
 import type { VoiceStore } from "../storage/voiceStore.ts";
@@ -21,7 +23,6 @@ import { ExamSourceReview } from "./ExamReview.tsx";
 import { recordingNextTimeUk, recordingProblemUk, useRecordingProblem } from "../ui/recording.ts";
 import { backToRow } from "../ui/stepStart.ts";
 import { examProfileFile, examProfiles, pinOf, profileById } from "../content/examProfiles.ts";
-import { shownChoices } from "@hospodar/domain";
 import { endsPart, examProfileHash, isPartClosed, partRemainingSeconds, PART_MINUTES_OPTIONS, playsUsed, profileAvailability, resolveExamRules, ruleValueUk, PRACTICE_PLAY_OPTIONS, type ExamProfile, type ExamRules, type PracticeChoices } from "@hospodar/domain";
 import { examInstructions, type ExamInstructions } from "@hospodar/domain";
 import { InstructionsAgain, InstructionsMeaning, InstructionsScreen } from "./ExamInstructions.tsx";
@@ -35,13 +36,13 @@ import { ExamKeyboardCheck } from "./ExamKeyboardCheck.tsx";
 import { ExamFormats } from "./ExamFormats.tsx";
 import { checkPoints, ExamReport, lookPoints, OwnCheck } from "./ExamReport.tsx";
 import { readyFormats } from "../content/simulation.ts";
-import { backFrom, examReport, ownMarksOf, withOwnMark, type OwnMarks, type RaterReview } from "@hospodar/domain";
+import { backFrom, inRunOrder, examReport, ownMarksOf, withOwnMark, type OwnMarks, type RaterReview } from "@hospodar/domain";
 import { YkiAudioGuide } from "./YkiAudioGuide.tsx";
 import { debouncedSave } from "../ui/leaveFlush.ts";
 
 /** The Finnish instructions of an attempt, or of the choices on the set-up screen: the same data gives the same sentences. */
 const instructionsOf = (items: readonly ExamItem[], profile: ExamProfile | null, choices: PracticeChoices | null, minutes: number): ExamInstructions =>
-  examInstructions({ items, rules: resolveExamRules(profile, choices), minutes, windows: speakingWindows(profile) });
+  examInstructions({ items: choices?.likeExam ? inRunOrder(items) : items, rules: resolveExamRules(profile, choices), minutes, windows: speakingWindows(profile) });
 
 /** EXAM practice rehearsal UI. Neutral, Finnish instructions, no learning cues, hints or feedback before a durable finish. */
 const SKILL_FI: Record<ExamItem["skill"], string> = { reading: "Tekstin ymmärtäminen", listening: "Puheen ymmärtäminen", writing: "Kirjoittaminen", speaking: "Puhuminen" };
@@ -81,6 +82,7 @@ export function ExamScreen({ repository, voiceStore, onHome, onImprove, onWords,
   const cameFrom = useRef(place), talking = useRef(false);
   useEffect(() => {
     const from = cameFrom.current; cameFrom.current = place;
+    if (session?.practiceChoices?.likeExam && place.startsWith("task-")) return;   // ExamRun starts every page itself
     if (talking.current && place.startsWith("task-")) return;             // a running conversation moves on by itself: the learner stays at its controls
     // «Jatka» closes the finish question: back to the button that asked it, like any dialog
     if (from === "confirming" && place.startsWith("task-") && finishButton.current && !finishButton.current.disabled) finishButton.current.focus();
@@ -158,6 +160,20 @@ export function ExamScreen({ repository, voiceStore, onHome, onImprove, onWords,
   const partLeft = partRemainingSeconds(session!, item.skill, (rules.partMinutes as Record<string, number | undefined>)[item.skill], new Date());   // TZ-EXAM-07
   const partEnded = (session!.closedParts ?? []).find(p => p !== item.skill && session!.partClock?.[p] &&
     partRemainingSeconds(session!, p, (rules.partMinutes as Record<string, number | undefined>)[p], new Date()) === 0);
+  const trouble = (<>
+    {changed && <p className="muted" data-system-notice lang="uk">Профіль оновився після початку цієї спроби; вона лишається на версії, з якою почалася.</p>}
+    {snap.context.autosaveError && <p className="feedback error" role="alert" data-system-notice lang="uk">Чернетку НЕ збережено ({snap.context.autosaveError}). Наступний перехід спробує ще раз — не закривай вкладку.</p>}
+    {snap.matches("saveError") && (
+      <div className="feedback error" role="alert" data-system-notice lang="uk"><p>НЕ збережено ({error}). Твоя відповідь лишилася тут.</p>
+        <button type="button" className="btn" onClick={() => actor.send({ type: "RETRY" })}>Спробувати ще раз</button></div>
+    )}
+  </>);
+  const guide = instructionsOf(items, pinned, session!.practiceChoices ?? null, session!.timeLimitMinutes ?? 0);
+  if (rules.likeExam && !snap.matches("expired") && !snap.matches("confirming")) return (
+    <ExamRun items={items} session={session!} revision={snap.context.revision} saving={busy || snap.matches("saveError")} ready={snap.matches("active") && snap.context.composingItemId === null} dirty={snap.context.dirty}
+      rules={rules} rulesList={<ExamRulesList rules={rules} />} profile={pinned} instructions={guide} voiceStore={voiceStore} send={e => actor.send(e)} observe={observe} onTalking={on => { talking.current = on; setRecording(on); }} onHome={onHome}
+      resumed={!!resumed.current && resumed.current.sessionId === session!.sessionId && resumed.current.index === session!.index}>{trouble}</ExamRun>
+  );
   return (
     <section className="panel exam" aria-labelledby="ex-item" translate="no" data-exam-attempt lang="fi">
       <div className="exam-bar">
@@ -172,8 +188,7 @@ export function ExamScreen({ repository, voiceStore, onHome, onImprove, onWords,
       {resumed.current && resumed.current.sessionId === session!.sessionId && resumed.current.index === session!.index &&
         <p className="exam-resumed" role="status" lang="fi">Jatkat keskeytynyttä harjoitusta. Vastauksesi on tallennettu.</p>}
       {partEnded && parts.indexOf(item.skill) === session!.index && <p className="exam-resumed" role="status" lang="fi" data-testid="part-ended">Osan {SKILL_FI[partEnded]} aika päättyi. Osaan ei voi enää palata.</p>}
-      {changed && <p className="muted" data-system-notice lang="uk">Профіль оновився після початку цієї спроби; вона лишається на версії, з якою почалася.</p>}
-      <InstructionsAgain data={instructionsOf(items, pinned, session!.practiceChoices ?? null, session!.timeLimitMinutes ?? 0)} skill={item.skill} />
+      <InstructionsAgain data={guide} skill={item.skill} />
       <ExamRulesList rules={rules} />
       {snap.matches("expired") ? (
         <div role="alert" className="exam-notice" ref={notice} tabIndex={-1}>
@@ -226,11 +241,7 @@ export function ExamScreen({ repository, voiceStore, onHome, onImprove, onWords,
         </>
       )}
       <p className="muted exam-save" aria-live="polite">{snap.context.composingItemId ? "Syöttö kesken — viimeistele teksti ennen tallennusta." : snap.matches("saving") ? "Tallennetaan siirtymää…" : snap.matches("saveError") ? "Tallennus epäonnistui." : snap.matches("autosaving") ? "Tallennetaan luonnosta…" : snap.context.dirty ? "Luonnos tallentuu pian." : "Tallennettu."}</p>
-      {snap.context.autosaveError && <p className="feedback error" role="alert" data-system-notice lang="uk">Чернетку НЕ збережено ({snap.context.autosaveError}). Наступний перехід спробує ще раз — не закривай вкладку.</p>}
-      {snap.matches("saveError") && (
-        <div className="feedback error" role="alert" data-system-notice lang="uk"><p>НЕ збережено ({error}). Твоя відповідь лишилася тут.</p>
-          <button type="button" className="btn" onClick={() => actor.send({ type: "RETRY" })}>Спробувати ще раз</button></div>
-      )}
+      {trouble}
       {rules.sectionLock && endsPart(parts, session!.index) && (snap.matches("active") || snap.matches("autosaving")) && (
         <p className="muted" lang="fi" data-testid="part-lock-note">Kun siirryt seuraavaan osaan, tähän osaan ({SKILL_FI[item.skill]}) ei voi enää palata.</p>
       )}
@@ -273,15 +284,7 @@ function ExamItemView({ item, answer, onAnswer, onComposeStart, onComposeEnd, di
         </div>
       )}
       {item.options ? (
-        <fieldset className="choices-set" disabled={disabled}>
-          <legend lang="fi">{item.prompt}</legend>
-          {/* A fixed per-item order (the authored items put the key first in 6 of 10 choice items; never third); the answer
-              keeps the option's place in the file, so checkpoints and scoring do not move. Oikein / Väärin keep their order. */}
-          {shownChoices(item.id, item.options).map(({ index, text_fi }) => {
-            const val = item.kind === "boolean" ? (index === 0 ? "true" : "false") : String(index);
-            return <label key={`${item.id}-${index}`} className="radio"><input type="radio" name={`ex-${item.id}`} checked={answer === val} onChange={() => onAnswer(val)} /> <span lang="fi">{text_fi}</span></label>;
-          })}
-        </fieldset>
+        <ChoiceField item={item} answer={answer} onAnswer={onAnswer} disabled={disabled} />
       ) : (
         <>
           <p className="exam-prompt" lang="fi">{item.prompt}</p>
@@ -291,43 +294,6 @@ function ExamItemView({ item, answer, onAnswer, onComposeStart, onComposeEnd, di
       )}
     </div>
   );
-}
-
-/** Where an answer is typed: exact Unicode, no writing aids; the words stay in the editor until the composition ends. */
-function AnswerField({ item, answer, onAnswer, onComposeStart, onComposeEnd, disabled, rules, label }: {
-  item: ExamItem; answer: string; onAnswer: (v: string) => void; rules: ExamRules; disabled: boolean; label: string;
-  onComposeStart?: () => void; onComposeEnd?: (v: string) => void;
-}) {
-  // Keep IME interim text *only* in the editor. It is not a submitted answer and must not
-  // be autosaved. The final exact Unicode string is sent on compositionend (or blur fallback).
-  const composing = useRef(false);
-  const [compositionDraft, setCompositionDraft] = useState<string | null>(null);
-  const completeComposition = (value: string) => {
-    if (!composing.current) return;
-    composing.current = false;
-    setCompositionDraft(null);
-    onComposeEnd?.(value);
-  };
-  return (<>
-    <label className="field" htmlFor={`ex-${item.id}`} lang="fi">{label}</label>
-    {/* Exam discipline (EXAM-PILLAR-04, TZ-EXAM-12): no spellcheck, autocorrect, autocomplete, browser translation or
-        writing-assistant extensions — the text is the learner's own. Exact Unicode and IME composition are kept. */}
-    <textarea id={`ex-${item.id}`} className="answer" lang="fi" rows={item.skill === "writing" ? 8 : 4}
-      spellCheck={item.skill === "writing" && rules.spellcheck} autoCorrect="off" autoCapitalize="off" autoComplete="off" translate="no"
-      onPaste={item.skill === "writing" && !rules.pasteAllowed ? e => e.preventDefault() : undefined}
-      data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false"
-      maxLength={12000} value={compositionDraft ?? answer} disabled={disabled}
-      onChange={e => composing.current ? setCompositionDraft(e.currentTarget.value) : onAnswer(e.currentTarget.value)}
-      onCompositionStart={e => { if (item.skill !== "writing") return; composing.current = true;
-        setCompositionDraft(e.currentTarget.value); onComposeStart?.(); }}
-      onCompositionEnd={e => completeComposition(e.currentTarget.value)}
-      onBlur={e => completeComposition(e.currentTarget.value)} />
-    {item.skill === "writing" && rules.counter !== "none" && (
-      <p className="muted" aria-live="off" data-testid="exam-counter" lang="fi">{rules.counter === "words"
-        ? `Sanoja: ${(compositionDraft ?? answer).trim().split(/\s+/).filter(Boolean).length}`
-        : `Merkkejä: ${[...(compositionDraft ?? answer)].length}`}</p>
-    )}
-  </>);
 }
 
 const RESULTS_OPEN = 15;
@@ -472,6 +438,18 @@ function PossibleAnswer({ text }: { text: string }) {
   );
 }
 
+/** What makes the timed formats like the test day, and which of it is known: only for the parts in hand. */
+function RunFacts({ parts }: { parts: readonly ExamSkill[] }) {
+  const has = (k: ExamSkill) => parts.includes(k), several = parts.length > 1;
+  const known = [has("listening") && "кожен запис звучить двічі, перед ним є час на підготовку", has("speaking") && "у говорінні чотири завдання, назад не повернутися",
+    has("writing") && "на письмі три різні тексти, до 2027 року на них давали 55 хвилин"].filter(Boolean).join("; ");
+  const flows = has("listening") && has("speaking") ? "аудіювання й говоріння далі йдуть самі, до останнього сигналу" : has("listening") ? "аудіювання далі йде саме, до останнього запису" : has("speaking") ? "говоріння далі йде саме, до останнього сигналу" : "";
+  return (<div className="muted" data-testid="run-facts">
+    <p><strong>Повна й середня йдуть, як на іспиті:</strong> {several ? "кожну частину починаєш ти, між ними можна відпочити" : "час іде від кнопки"} <span lang="fi">Aloita osa</span>{flows && `; ${flows}`}. Коротка — у твоєму темпі.</p>
+    <p>{known && `Із сайту YKI Університету Ювяскюля й видань про тест: ${known}. `}{several ? "Решту часу й порядок частин для 2027 року не опубліковано, тож тут вони наші." : "Решту часу для 2027 року не опубліковано, тож тут він наш."} Це незалежна симуляція, не офіційний YKI.</p>
+  </div>);
+}
+
 /** What «Ohjeet» leads to: one of the ready formats or the learner's own settings. */
 interface Run { blueprint: string; minutes: number; skills: ExamSkill[] | null; profile: ExamProfile; choices: PracticeChoices | null }
 function ExamSetup({ error, repository, onStart, onHome, instructions, onInstructions, preset, onPrep }: { preset?: readonly ExamSkill[]; onPrep?: () => void; error: string | null; repository: ExamRepository; instructions: boolean; onInstructions: (open: boolean) => void; onStart: (b: string, m: number, skills: ExamSkill[] | null, profile: ExamProfile, choices: PracticeChoices | null) => void; onHome: () => void }) {
@@ -529,7 +507,7 @@ function ExamSetup({ error, repository, onStart, onHome, instructions, onInstruc
       {plan?.noneLeft && <p className="muted" data-testid="exam-retest">Незнайомих наборів для цих навичок більше немає. Повторна симуляція покаже знайомі завдання; нові набори з'являться, коли банк завдань поповниться.</p>}
       {history === null ? <p className="muted" aria-busy="true">Завантаження…</p> : (<>
         <ExamFormats formats={formats} skills={forParts} onStart={f => toInstructions({ blueprint: f.blueprintId, minutes: 0, skills: forParts.length < all.length ? forParts : null, profile: practice, choices: f.choices })} />
-        <p className="muted">{[forParts.includes("listening") ? "запис звучить двічі" : "", forParts.includes("speaking") ? "у говорінні назад не повернутися" : ""].filter(Boolean).join(", ").replace(/^./, c => c.toUpperCase())}{forParts.includes("listening") || forParts.includes("speaking") ? " — так пояснює іспит сайт YKI Університету Ювяскюля. " : ""}Завершена частина закривається. Часу на частини OPH не публікує, тож тут він навчальний. Це незалежна симуляція, не офіційний YKI.</p>
+        <RunFacts parts={forParts} />
       </>)}
       <details className="exam-own" data-testid="exam-own" open={ownOpen} onToggle={e => setOwnOpen(e.currentTarget.open)}>
         <summary><strong>Налаштувати самостійно</strong> <span className="muted">· набір, частини, час, правила</span></summary>

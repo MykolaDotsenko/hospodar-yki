@@ -42,11 +42,16 @@ export function partVolume(items: readonly ExamItem[], skill: ExamSkill, audioSe
     speakSeconds: skill === "speaking" ? own.reduce((n, i) => n + spokenSeconds(i), 0) : 0 };
 }
 /**
- * The conditions of a ready format. Two of them are what the YKI site of the University of Jyväskylä says about the test: each recording is heard twice,
+ * The conditions of the short format, taken at one's own pace. Two of them are what the YKI site of the University of Jyväskylä says about the test: each recording is heard twice,
  * and in speaking there is no way back. The closed parts and the times are this simulator's own practice rules.
  */
 export const simulationChoices = (partMinutes: Partial<Record<ExamSkill, number>> | null): PracticeChoices =>
   ({ plays: 2, backAllowed: true, reviewScreen: false, sectionLock: true, speakingForward: true, ...(partMinutes ? { partMinutes } : {}) });
+/** The conditions of a run like the test day (examRun.ts): reading and writing have a clock, listening and speaking run by themselves. */
+export function runChoices(minutes: { reading?: number; writing?: number }): PracticeChoices {
+  const own = Object.fromEntries(Object.entries(minutes).filter(([, m]) => typeof m === "number")) as Partial<Record<ExamSkill, number>>;
+  return { ...simulationChoices(Object.keys(own).length ? own : null), reviewScreen: true, likeExam: true };
+}
 
 /* ---------- the learner's own check ---------- */
 

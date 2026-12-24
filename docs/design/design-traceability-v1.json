@@ -5401,8 +5401,8 @@
           "contains": "several texts with a practice clock: it runs only while the page is open, can be taken away, and at its end keeps the answers as they are; then time and understanding are told apart (UIO-01, R7-06)"
         },
         {
-          "file": "apps/web/e2e/simulation.spec.ts",
-          "contains": "the full simulation, from the first text to the results (EXAM-02, EXAM-PILLAR-06): 28 questions on five texts, 28 on six recordings"
+          "file": "apps/web/e2e/exam-run.spec.ts",
+          "contains": "a full simulation like the test day, from the first text to the results: 28 questions on five texts, three texts to write, 28 questions on six recordings that play twice by themselves"
         }
       ],
       "gap": "Eighteen practice sets (ten of them with 56 questions on texts and recordings, no task shared) and one new exercise for each of the four parts; no set was checked by a person; OPH 2027 rules unverified."
@@ -6663,11 +6663,15 @@
           "contains": "one name for the exam practice (EXAM-PILLAR-01): the door, its button, the sets and the results say «симуляція»"
         },
         {
-          "file": "apps/web/e2e/simulation.spec.ts",
-          "contains": "the full simulation, from the first text to the results (EXAM-02, EXAM-PILLAR-06): 28 questions on five texts, 28 on six recordings"
+          "file": "apps/web/e2e/exam-run.spec.ts",
+          "contains": "a full simulation like the test day, from the first text to the results: 28 questions on five texts, three texts to write, 28 questions on six recordings that play twice by themselves"
+        },
+        {
+          "file": "apps/web/src/exam/examMachine.test.ts",
+          "contains": "a run like the test day (EXAM-PILLAR-01/04): a part waits for its start and only then runs its clock"
         }
       ],
-      "gap": "Full and subset practice sessions exist on eight sets (two older mini rehearsals, three mini sets and three large sets of 37 tasks from the EXAM-only bank, 21.–23.12.2026); since 23.12.2026 one choice starts a full simulation (a large set, own practice time per part) or a short one; none has a confirmed length or timing of the real exam; official partial-day profiles not modelled."
+      "gap": "Full and subset practice sessions exist on eight sets (two older mini rehearsals, three mini sets and three large sets of 37 tasks from the EXAM-only bank, 21.–23.12.2026); since 23.12.2026 one choice starts a full simulation (a large set, own practice time per part) or a short one; none has a confirmed length or timing of the real exam; official partial-day profiles not modelled. Since 24.12.2026 the full and the middle set run like the test day (research/yki 28); the order of the parts and most times are our own."
     },
     {
       "id": "EXAM-PILLAR-02",
@@ -6701,7 +6705,7 @@
           "contains": "E01 source recheck dated and 2027 exact mode still blocked"
         }
       ],
-      "gap": "Demo links verified; demo UI behaviour not manually inspected."
+      "gap": "Demo links verified; their screens have not been looked at by a person. The timed simulation follows what the OPH and SOLKI pages say in words (research/yki 28), not an observed screen."
     },
     {
       "id": "EXAM-PILLAR-04",
@@ -6740,6 +6744,18 @@
         {
           "file": "apps/web/e2e/exam-talk.spec.ts",
           "contains": "a conversation in the simulation: one press starts it, every line is heard and not read, the own answer is recorded at once and the next line follows;"
+        },
+        {
+          "file": "apps/web/e2e/exam-run.spec.ts",
+          "contains": "a full simulation like the test day, from the first text to the results: 28 questions on five texts, three texts to write, 28 questions on six recordings that play twice by themselves"
+        },
+        {
+          "file": "packages/domain/test/exam-run.test.ts",
+          "contains": "exam run: the Finnish instructions say how it runs"
+        },
+        {
+          "file": "apps/web/e2e/exam-run.spec.ts",
+          "contains": "listening in a run: a break and a reload go on from the recording in hand, a play once begun is used"
         }
       ],
       "gap": "Finnish instructions before the start and again, closed, inside a part (23.12.2026); their Ukrainian meaning only in the results. No aids before finish; no browser translation, spellcheck, autocorrect or writing assistants in answer fields. Still open: moving back, time and number of plays come from a versioned profile, but no value in it has OPH evidence yet, so all of them are practice rules. 23.12.2026: the two ready formats follow what the YKI site of the University of Jyväskylä says about the test (each recording twice, no way back in speaking), still shown as practice rules because no profile value is confirmed from the demo."
@@ -6761,6 +6777,14 @@
         {
           "file": "apps/web/src/exam/examMachine.test.ts",
           "contains": "a second tab with a stale revision cannot overwrite the rehearsal (REVISION_CONFLICT)"
+        },
+        {
+          "file": "apps/web/e2e/exam-run.spec.ts",
+          "contains": "listening in a run: a break and a reload go on from the recording in hand, a play once begun is used"
+        },
+        {
+          "file": "apps/web/e2e/exam-run.spec.ts",
+          "contains": "reading in a run: when the hour is over the part closes by itself, the answers stay and the next part waits for its own start"
         }
       ],
       "gap": "Atomic finish + history, autosaved drafts and CAS; no unexposed item bank checked by people."
@@ -6881,11 +6905,15 @@
           "contains": "a rehearsal stays new: no speaking or writing task of LEARN asks for the topic of an exam-only task (EXAM-02, holdout-item-bank-and-calibration)"
         },
         {
-          "file": "apps/web/e2e/simulation.spec.ts",
-          "contains": "the full simulation, from the first text to the results (EXAM-02, EXAM-PILLAR-06): 28 questions on five texts, 28 on six recordings"
+          "file": "apps/web/e2e/exam-run.spec.ts",
+          "contains": "a full simulation like the test day, from the first text to the results: 28 questions on five texts, three texts to write, 28 questions on six recordings that play twice by themselves"
+        },
+        {
+          "file": "packages/domain/test/exam-run.test.ts",
+          "contains": "exam run: its rules are practice rules"
         }
       ],
-      "gap": "Eighteen practice sets: five short, three of 37 tasks and, since 24.12.2026, ten of 71 tasks with 56 questions on texts and recordings; no LEARN speaking or writing prompt shares its topic with an exam-only one (the two oldest mini sets are not covered). Still a practice rehearsal: task counts, length and timing of the real exam are not reproduced (no verified 2027 parameters), and the recordings are one synthetic voice."
+      "gap": "Eighteen practice sets: five short, three of 37 tasks and, since 24.12.2026, ten of 71 tasks with 56 questions on texts and recordings; no LEARN speaking or writing prompt shares its topic with an exam-only one (the two oldest mini sets are not covered). Still a practice rehearsal: task counts, length and timing of the real exam are not reproduced (no verified 2027 parameters), and the recordings are one synthetic voice. The 55 minutes of writing come from the test before 2027; every other time is ours."
     },
     {
       "id": "EXAM-03",
@@ -8106,6 +8134,10 @@
         {
           "file": "apps/web/e2e/yki-prep.spec.ts",
           "contains": "«День іспиту» (yki-constructive-alignment, digital-task-literacy, YKI-FID-02): the official rules of the day with their date and what they do not say, first under the date when the exam is near; its announcements and words lead back here"
+        },
+        {
+          "file": "packages/domain/test/exam-run.test.ts",
+          "contains": "exam run: its rules are practice rules"
         }
       ]
     },
@@ -12577,6 +12609,10 @@
         {
           "file": "app/tests/e03-construct-task-coverage.test.mjs",
           "contains": "Two existing mini forms have precisely 3+4+1+1 units, no fictitious full YKI claim"
+        },
+        {
+          "file": "apps/web/e2e/exam-run.spec.ts",
+          "contains": "a full simulation like the test day, from the first text to the results: 28 questions on five texts, three texts to write, 28 questions on six recordings that play twice by themselves"
         }
       ],
       "gap": "Practice sets only: the largest have 71 tasks with 56 questions on texts and recordings (ten sets, 24.12.2026); the number of tasks and the duration of the real exam are not verified, so no set is called an official full test."
@@ -15018,8 +15054,8 @@
           "contains": "exam bank form (speaking dialogue): every turn is its own task with the situation in view, in the order of the conversation; three writing tasks and four speaking parts in the large set; results name the part, nothing is marked"
         },
         {
-          "file": "apps/web/e2e/simulation.spec.ts",
-          "contains": "the full simulation, from the first text to the results (EXAM-02, EXAM-PILLAR-06): 28 questions on five texts, 28 on six recordings"
+          "file": "apps/web/e2e/exam-run.spec.ts",
+          "contains": "a full simulation like the test day, from the first text to the results: 28 questions on five texts, three texts to write, 28 questions on six recordings that play twice by themselves"
         }
       ],
       "gap": "Since 24.12.2026 ten sets of 71 tasks follow the exam order (reading → listening → writing → speaking) and each part can be taken alone; three middle sets cover every one of the 13 task families, 9 topics and 6 functions. Task counts per part and timing follow no verified E03 blueprint, and the recordings are synthetic (one voice, not checked by ear)."
@@ -16046,8 +16082,8 @@
           "contains": "two listeners: one matter is told to a close person, then to an office, a question comes unprepared, and only then the own answers are heard back, the lines sorted and possible answers shown; the voice is never stored (pragmatic-speech-acts, task-repetition-transfer, LEARN-10)"
         },
         {
-          "file": "apps/web/e2e/simulation.spec.ts",
-          "contains": "the full simulation, from the first text to the results (EXAM-02, EXAM-PILLAR-06): 28 questions on five texts, 28 on six recordings"
+          "file": "apps/web/e2e/exam-run.spec.ts",
+          "contains": "a full simulation like the test day, from the first text to the results: 28 questions on five texts, three texts to write, 28 questions on six recordings that play twice by themselves"
         },
         {
           "file": "apps/web/e2e/task-text.spec.ts",
@@ -17707,6 +17743,10 @@
         {
           "file": "apps/web/e2e/yki-prep.spec.ts",
           "contains": "«День іспиту» (yki-constructive-alignment, digital-task-literacy, YKI-FID-02): the official rules of the day with their date and what they do not say, first under the date when the exam is near; its announcements and words lead back here"
+        },
+        {
+          "file": "apps/web/e2e/exam-run.spec.ts",
+          "contains": "a full simulation like the test day, from the first text to the results: 28 questions on five texts, three texts to write, 28 questions on six recordings that play twice by themselves"
         }
       ],
       "gap": "Neutral computer-based rehearsal with labelled unofficial timer, per-part practice timers, practice navigation rules (back, review screen, section lock), focused mode, a headphone/microphone check and now a keyboard check on the set-up screen: one sample sentence tells whether ä/ö can be typed and whether the Ukrainian layout is on (Cyrillic look-alike letters), with how-to tips per system; advisory, never blocks, stores nothing, never inside the attempt. OPH 2027 UI (editor, special-letter buttons, layout) not verified (R02, human queue TZ-EXAM-01); no measure of whether this rehearsal reduces digital-format problems on the real exam. 24.12.2026: phrases for a letter are typed, not chosen, with ä/ö keys under the field and missing dots named; no typing speed is shown, because the link between typing speed and writing results is weak (research/yki 26)."

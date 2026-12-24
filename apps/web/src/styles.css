@@ -525,6 +525,26 @@ html[data-mode="exam"] .panel.exam .eyebrow { color: var(--navy); }
 .exam-talk + .why { margin-top: var(--space-md); }
 .exam-talk:is([data-phase="line"], [data-phase="read"], [data-phase="answer"], [data-phase="saving"]) + .why { display: none; }
 .exam-audio audio { width: 100%; }
+/* A run like the test day (ExamRun): what happens now and the time left stay in view; on a wide screen the text stands beside its questions. */
+.run-clock { font-variant-numeric: tabular-nums; }
+.exam-run:is([data-skill="reading"], [data-skill="writing"]) .exam-bar { position: sticky; top: 0; z-index: 1; padding-block: var(--space-xs); background: var(--white); border-bottom: 1px solid var(--stroke); }
+.run-status { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-md); background: var(--white); border-bottom: 1px solid var(--stroke); margin-bottom: var(--space-md); }
+.run-status .talk-status { flex: 1 1 16rem; }
+.run-status .talk-left { font-size: 1.4rem; }
+.run-pages { display: flex; flex-wrap: wrap; border-block: 1px solid var(--stroke); margin: var(--space-md) 0; }
+.run-pages button { flex: 1 1 5.5rem; min-height: 48px; padding: var(--space-xs) var(--space-sm); border: 0; border-bottom: 3px solid transparent; background: none; color: var(--ink); font: inherit; text-align: start; cursor: pointer; }
+.run-pages button small { display: block; color: var(--muted); font-variant-numeric: tabular-nums; }
+.run-pages button[aria-current="page"] { border-bottom-color: var(--navy); font-weight: 700; }
+.run-questions > * + * { margin-top: var(--space-lg); }
+.run-open .field { white-space: pre-line; }
+.run-empty { list-style: none; padding: 0; }
+.run-empty li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm); padding: var(--space-xs) 0; border-top: 1px solid var(--stroke); }
+@media (min-width: 64rem) {
+  .wrap:has(.exam-run) { max-width: 76rem; }
+  .run-page.with-text { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-xl); align-items: start; }
+  .run-page.with-text .run-text { position: sticky; top: 3.5rem; max-height: calc(100vh - 4rem); overflow: auto; }
+  .exam-run[data-skill="listening"] .run-questions, .exam-run[data-skill="writing"] .run-questions, .exam-run[data-skill="speaking"] .exam-item { max-width: 48rem; }
+}
 .exam-voice { margin: var(--space-base) 0; padding: var(--space-sm) var(--space-md); border: 1px solid var(--stroke); }
 .voice-status { border-top: 3px solid var(--navy); padding: 10px 14px; margin: var(--space-sm) 0; background: var(--surface-subtle); color: var(--ink); }
 .voice-status.warn { border-top-color: var(--gold); background: var(--warn-tint); }

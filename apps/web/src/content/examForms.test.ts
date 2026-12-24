@@ -34,7 +34,7 @@ const sameTopic = (learn: string, exam: string) => {
 const scriptSha = (segments: readonly string[], speakers?: readonly string[]) =>
   createHash("sha256").update((speakers ? segments.map((t, i) => `${speakers[i]}: ${t}`) : segments).join("\n")).digest("hex");
 /** The only screens that load the tasks themselves; everything else works from the light list (content/examSets.ts). */
-const EXAM_LOADERS = ["apps/web/src/screens/ExamScreen.tsx", "apps/web/src/screens/ExamTalk.tsx"];
+const EXAM_LOADERS = ["apps/web/src/screens/ExamRun.tsx", "apps/web/src/screens/ExamScreen.tsx", "apps/web/src/screens/ExamTalk.tsx"];
 
 describe("EXAM-only practice bank in apps/web (EXAM items never in LEARN)", () => {
   it("a rehearsal stays new: no speaking or writing task of LEARN asks for the topic of an exam-only task (EXAM-02, holdout-item-bank-and-calibration)", () => {

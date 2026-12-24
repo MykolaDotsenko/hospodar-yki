@@ -1549,3 +1549,15 @@ Twelve B2.1 sets join the bank of «Від завдання до відпові�
 - **What is counted:** the question about the attitude apart from the rest, before and after the second look; whether the place was found. The own Finnish is never rated. One ungraded record (`sn run q:2>3/3 s:0>1 p:1`); an unfinished run waits in `hospodar-yki:web:stance-drafts:v1`.
 - **After seven days:** another person and another recording, one listening, three answers, then the key.
 - **Not claimed:** the official description of level 4 we could read does not name attitude or hints; the step says so on the screen. The text comes from recognisers and no person has compared it by ear; the keys rest on what is said, the speakers were not asked. B2.1 is an estimate.
+
+## 24.12.2026: a simulation that runs like the test day (EXAM-02, EXAM-PILLAR-01/03/04, YKI-FID-02, TZ-EXAM-07/08/11; methods `digital-task-literacy`, `yki-constructive-alignment`)
+
+Sources, what is known and what is only our own rule: [research/yki №28](../research/yki/28-simulation-that-runs-like-the-test-day-2026-12.md).
+
+- **Which attempts:** the full and the middle format (`PracticeChoices.likeExam`, made by `runChoices`). The short format, the own settings and attempts begun before keep one task per screen at the learner's pace.
+- **Domain:** `packages/domain/src/examRun.ts` — order of the parts, pages (`runPages`: one per text, recording or writing task; one per turn in speaking), the steps of a recording and their seconds (`listeningPace`), where a recording goes on after a break (`listeningStepAt`).
+- **State machine:** a part waits for `PART_START`, saved like every other step; only then does its clock run and only then are answers taken. In listening and speaking `GOTO` goes only forward. A counted play is saved without interrupting what the learner writes.
+- **Screens:** `screens/ExamRun.tsx` (page before each part, pages of reading and writing with the end of the part, the listening part that plays by itself) and `screens/ExamTalk.tsx`, which in a run carries the whole speaking part with one microphone stream. `screens/ExamAnswer.tsx` holds the two answer fields both modes use.
+- **When something fails:** a recording that cannot play stops the run, takes no play and offers to try again or go on; without a microphone the speaking part goes on in writing; a failed save keeps the answer and asks to retry.
+- **Unlike the test room:** «Keskeytä» may stop listening and speaking at any time.
+- **Not claimed:** nobody has observed the live 2027 screen. The reading time, the seconds of listening and the order of the parts are ours, every rule is shown as practice, `LIVE_2027_VERIFIED` stays off, and no study has compared the two ways to rehearse.
