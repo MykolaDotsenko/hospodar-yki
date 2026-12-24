@@ -207,7 +207,11 @@ test("media rules · EXAM listening: quiet until started, no browser speed menu,
 });
 
 test("media rules · EXAM conversation: silent until the learner starts the conversation; the partner's line has no controls, stays at 1× and is never written out", async ({ page }) => {
-  await page.addInitScript(() => Object.defineProperty(navigator, "mediaDevices", { configurable: true, value: { getUserMedia: async () => ({ getTracks: () => [{ stop() {} }] }) } }));
+  // The WebKit of the CI has no recorder of its own; without one the app offers to hear the line and to write the answer.
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "mediaDevices", { configurable: true, value: { getUserMedia: async () => ({ getTracks: () => [{ stop() {} }] }) } });
+    Object.defineProperty(window, "MediaRecorder", { configurable: true, value: class { static isTypeSupported() { return true; } state = "inactive"; mimeType = "audio/webm"; start() { this.state = "recording"; } stop() { this.state = "inactive"; } } });
+  });
   await page.goto("./");
   await openExam(page);
   await page.locator('.set-group[data-size="full"] > summary').click();
