@@ -57,6 +57,11 @@ describe("«Розбір тексту»: rules on the device, no network, no gra
     expect(correctedText(wrong, f)).toBe(right);
     expect(marked(right)).toEqual([]);
   });
+  it("right sentences that a rule once marked: names, the month it already is, before that, the rest, something in an if-clause, anyone sees", () => {
+    for (const ok of ["Marta ei tullut kouluun.", "Hän lupasi maksaa kesäkuussa, mutta nyt on jo syyskuu.", "Maksanko sitä ennen tavallisen summan?", "Voisit käydä iltakoulua, niin että opiskelisit loput hitaammin.",
+      "Jos et ymmärrä jotain, pyydä apua.", "Museossa oppii helposti, koska asiat näkee itse.", "Menemme syyslomalla Lahteen avajaisviikoksi."]) expect(checkFinnish(ok, lex).map(f => `${f.rule}: ${f.fragment}`), ok).toEqual([]);
+    for (const [wrong, rule] of [["Olen täällä jo syyskuu.", "month"], ["Kävin kaupassa ennen työn.", "before"], ["En ymmärrä jotain.", "any"], ["Lapset tekee itse ruokaa.", "person"]] as const) expect(sure(wrong).map(f => f.rule), wrong).toContain(rule);
+  });
   it("a day that is itself the matter, and a stretch of time, are left as they are", () => {
     for (const x of ["Sopisiko perjantai?", "Käykö sinulle maanantai?", "Mä menen töihin joka aamu, sopisiko perjantai", "Odotan hetken, että hän tulee.", "Ilmoittaudu viimeistään viikkoa ennen kurssia.", "Menen perjantai-iltana ravintolaan."])
       expect(sure(x).filter(f => f.layer !== "tone").map(f => `${x} ${f.rule}`)).toEqual([]);

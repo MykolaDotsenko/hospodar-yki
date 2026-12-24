@@ -3,6 +3,7 @@ import react from "@vitejs/plugin-react";
 import { defineConfig, loadEnv } from "vite";
 import { offlinePlugin } from "./offline-plugin.ts";
 import { cspPlugin } from "./csp-plugin.ts";
+import { lateLinePlugin } from "./late-line-plugin.ts";
 
 const repoRoot = fileURLToPath(new URL("../..", import.meta.url));
 
@@ -11,7 +12,7 @@ const repoRoot = fileURLToPath(new URL("../..", import.meta.url));
 // docs/RELEASE.md: source maps must not be published with a release. A release build (VITE_HOSPODAR_CHANNEL=release)
 // therefore emits none; the beta build keeps them for debugging. Checked by scripts/release_readiness.py and release.spec.ts.
 export default defineConfig(({ mode }) => ({
-  plugins: [react(), offlinePlugin(), cspPlugin()],
+  plugins: [react(), lateLinePlugin(), offlinePlugin(), cspPlugin()],
   base: "./",
   server: { fs: { allow: [repoRoot] } },
   // Captions stay files of their own: a small one inlined as a data: URL is refused by the app's own CSP (media-src 'self').

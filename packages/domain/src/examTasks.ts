@@ -12,13 +12,17 @@
  *  5. add    — something is missing: the learner adds it, or goes on without it.
  *  6. weak   — first run only: a weaker answer to the same task, written for the app. What matters most of what is wrong with it?
  *  7. strong — the reasons, then a stronger answer, and one thing to take from it.
- *  8. again  — first run only: the own answer once more.
+ *  8. again  — first run only: the own answer once more; a B2.1 set gives three questions to put to it (`checks_uk`).
  *
  * Seven days later another task of the same kind: read, answer, show, and one possible answer. No help before the own answer.
  *
  * What the task asks for is checked with a key; what stands in the own answer is the learner's own mark. No score, no level;
  * the two sample answers are never called levels.
+ *
+ * In the B2.1 writing sets (`complete`) the weaker text does every asked thing: what it lacks is what the published criteria of
+ * level 4 name — a tone for this reader, reasons that can be checked, the other side.
  */
+import { mixedOrder } from "./media.ts";
 import { DISCOVERY_CHECK_DAYS, discoveryModeNow, discoveryStatus } from "./corpusDiscovery.ts";
 import { addDiagnostic, completeMission, localDate, plusLocalDays, type LearnerState, type LocalDate, type MissionResult } from "./learner.ts";
 
@@ -43,7 +47,11 @@ export interface ExamTask {
 export interface TaskReason { uk: string; right: boolean; why_uk: string }
 export interface ExamTaskSet {
   id: string; skill: ExamTaskSkill; kind: string; level: string; place: string; title_uk: string; task: ExamTask;
-  compare: { weaker_fi: string; reasons: TaskReason[]; /** Quotes of the stronger answer and what each does. */ take: { fi: string; uk: string }[] };
+  compare: {
+    /** The weaker answer does every asked thing: what is wrong with it is its tone, its reasons or its one-sidedness. */ complete?: true;
+    weaker_fi: string; reasons: TaskReason[]; /** Quotes of the stronger answer and what each does. */ take: { fi: string; uk: string }[];
+    /** Questions the learner puts to the own text before changing it; nobody answers them but the learner. */ checks_uk?: string[];
+  };
   delayed_check: { task: ExamTask };
 }
 export type ExamTaskMode = "discover" | "check";
@@ -85,8 +93,11 @@ export function validateExamTaskSet(s: ExamTaskSet): boolean {
   if (!validateExamTask(s.task) || !validateExamTask(s.delayed_check?.task) || s.task.id !== `${s.id}-1` || s.delayed_check.task.id !== `${s.id}-2`) return false;
   const c = s.compare;
   return filled(c?.weaker_fi) && !cyrillic.test(c.weaker_fi) && c.reasons?.length === 4 && c.reasons.every(r => filled(r.uk) && filled(r.why_uk) && typeof r.right === "boolean") &&
-    c.reasons.filter(r => r.right).length === EXAM_TASK_WRONG && new Set(c.reasons.map(r => r.uk)).size === 4 && c.take?.length === 3 && c.take.every(k => filled(k.uk) && filled(k.fi) && s.task.model_fi.includes(k.fi));
+    c.reasons.filter(r => r.right).length === EXAM_TASK_WRONG && new Set(c.reasons.map(r => r.uk)).size === 4 && c.take?.length === 3 && c.take.every(k => filled(k.uk) && filled(k.fi) && s.task.model_fi.includes(k.fi)) &&
+    (c.complete === undefined || c.complete === true) && (c.checks_uk === undefined || (c.checks_uk.length === 3 && c.checks_uk.every(filled) && new Set(c.checks_uk).size === 3));
 }
+/** The four reasons in the order the learner sees them, as places in the file: in the writing bank the two right ones often stand first. */
+export const reasonOrder = (set: Pick<ExamTaskSet, "id" | "compare">): number[] => mixedOrder(`reasons:${set.id}`, set.compare.reasons.length);
 export const examTaskOf = (set: ExamTaskSet, mode: ExamTaskMode): ExamTask => mode === "check" ? set.delayed_check.task : set.task;
 
 /** The learner's text in sentences, to point at: a full stop after «esim.», an initial or a date («14. maaliskuuta») does not end one. */

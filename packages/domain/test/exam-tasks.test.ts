@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { advanceExamTask, blankState, completeExamTask, createExamTask, discoveryStatus, examTaskDraft, examTaskMissionResult, examTaskOutcomes, examTaskResult, ownSentences, plusLocalDays, restoreExamTaskDraft, taskPoints, validateExamTaskSet,
+import { advanceExamTask, blankState, completeExamTask, createExamTask, discoveryStatus, examTaskDraft, examTaskMissionResult, examTaskOutcomes, examTaskResult, ownSentences, plusLocalDays, reasonOrder, restoreExamTaskDraft, taskPoints, validateExamTaskSet,
   type ExamTask, type ExamTaskEvent, type ExamTaskInput, type ExamTaskMode, type ExamTaskSession, type ExamTaskSet, type ExamTaskSkill } from "../src/index.ts";
 
 const task = (id: string): ExamTask => ({ id, title_uk: "Завдання", parts: [{ fi: "Ystäväsi tulee luoksesi." }, { fi: "Vastaa hänelle.", neutral: true }, { fi: "Kerro, miten hän pääsee perille.", point_uk: "поясни дорогу" },
@@ -88,13 +88,27 @@ describe("«Від завдання до тексту» (LEARN-11, yki-construct
     for (const bad of [null, { ...d, setId: "x" }, { ...d, input: { ...d.input, at: [-5] } }, { ...d, events: [{ type: "TAKE", which: 0 }] }, { ...d, reviews: 1 }]) expect(restoreExamTaskDraft(bad, set, blankState(), "2026-12-07")).toBeNull();
   });
 
+  it("the four reasons are shown in a fixed order of their own: the right ones stand in every place, and not always side by side", () => {
+    const right = ["writing", "speaking"].flatMap(skill => (JSON.parse(readFileSync(new URL(`../../../learning/exercises/b1/exam-prep/${skill}-tasks-v1.json`, import.meta.url), "utf8")) as { sets: ExamTaskSet[] }).sets).map(s => {
+      const order = reasonOrder(s);
+      expect([...order].sort()).toEqual([0, 1, 2, 3]);
+      expect(reasonOrder(s)).toEqual(order);
+      return order.flatMap((i, at) => s.compare.reasons[i]!.right ? [at] : []).join();
+    });
+    for (const at of [0, 1, 2, 3]) expect(right.filter(r => r.includes(String(at))).length / right.length, `place ${at}`).toBeGreaterThan(0.35);
+    expect(new Set(right).size, "every pair of places occurs").toBe(6);
+    expect(Math.max(...[...new Set(right)].map(r => right.filter(x => x === r).length)) / right.length).toBeLessThan(0.35);
+  });
+
   it("the bank: every set is valid, and a broken one is refused", () => {
     const bank = JSON.parse(readFileSync(new URL("../../../learning/exercises/b1/exam-prep/writing-tasks-v1.json", import.meta.url), "utf8")) as { sets: ExamTaskSet[] };
     expect(bank.sets.filter(s => !validateExamTaskSet(s)).map(s => s.id)).toEqual([]);
-    expect(bank.sets).toHaveLength(12);
+    expect(bank.sets).toHaveLength(24);
     const broken = (f: (s: ExamTaskSet) => void) => { const s = structuredClone(set); f(s); return validateExamTaskSet(s); };
     expect(broken(() => {})).toBe(true);
     for (const f of [(s: ExamTaskSet) => { s.compare.reasons[1]!.right = true; }, (s: ExamTaskSet) => { s.compare.take[0]!.fi = "Ei tekstissä."; }, (s: ExamTaskSet) => { s.task.parts[2]!.neutral = true; },
-      (s: ExamTaskSet) => { delete s.task.parts[2]!.point_uk; }, (s: ExamTaskSet) => { s.task.parts[0]!.fi = "Твоя подруга"; }, (s: ExamTaskSet) => { s.task.to.answer = 3; }, (s: ExamTaskSet) => { s.id = "yt-s-koe"; }]) expect(broken(f)).toBe(false);
+      (s: ExamTaskSet) => { delete s.task.parts[2]!.point_uk; }, (s: ExamTaskSet) => { s.task.parts[0]!.fi = "Твоя подруга"; }, (s: ExamTaskSet) => { s.task.to.answer = 3; }, (s: ExamTaskSet) => { s.id = "yt-s-koe"; },
+      (s: ExamTaskSet) => { s.compare.checks_uk = ["Чи є причина?"]; }, (s: ExamTaskSet) => { s.compare.complete = false as unknown as true; }]) expect(broken(f)).toBe(false);
+    expect(broken(s => { s.compare.complete = true; s.compare.checks_uk = ["Чи є причина?", "Чи є приклад?", "Чи є інший бік?"]; })).toBe(true);
   });
 });

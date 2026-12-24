@@ -26,7 +26,7 @@ interface Entry { lemma: string; prefix: string; base: string; type: number; gra
 
 const POSSESSIVE = ["ni", "si", "nsa", "nsä", "mme", "nne"];
 const CLITICS = ["kin", "kaan", "kään", "ko", "kö", "han", "hän", "pa", "pä"];
-const MODIFIERS = new Set("ala ylä esi epä jälki etu taka ulko sisä keski lähi yli ali pää puoli suur pien nuoriso uus vara vasta viime ensi jatko kesken lisä loppu alku pika sala yhteis erikois moni yksi kaksi kolmi neli monen usean koko itse eri täys vaja huippu mini maksi super etä bio eko info auto kauko digi live valko puna alkeis uima bio mini kylmä kuuma kuiva".split(" "));
+const MODIFIERS = new Set("ala ylä esi epä jälki etu taka ulko sisä keski lähi yli ali pää puoli suur pien nuoriso uus vara vasta viime ensi jatko kesken lisä loppu alku pika sala yhteis erikois moni yksi kaksi kolmi neli monen usean koko itse eri täys vaja huippu mini maksi super etä bio eko info auto kauko digi live valko puna alkeis uima bio mini kylmä kuuma kuiva syys".split(" "));
 
 const SHORT_LAST = new Set("työ tie maa puu ero osa ala apu etu ikä jää koe kuu sää työt ovi olo".split(" "));
 
@@ -352,7 +352,7 @@ export class FinnishLexicon {
   private modifies2(a: string): boolean { for (let i = 3; i <= a.length - 3; i++) if (this.modifies(a.slice(0, i)) && this.modifies(a.slice(i))) return true; return false; }
   private modifies(a: string): boolean {
     if (MODIFIERS.has(a)) return true;
-    if (a.endsWith("s") && this.types.has(`${a.slice(0, -1)}nen`)) return true;
+    if (a.endsWith("s") && (this.types.has(`${a.slice(0, -1)}nen`) || this.types.has(`${a}et`))) return true;              // nais-kuoro, avajais-viikko
     if (a.endsWith("mis") && a.length > 5 && this.plain(`${a.slice(0, -1)}nen`).some(r => r.part === "minen")) return true;    // osallistumis-maksu
     return this.plain(a).some(r => (r.cls === "noun" || r.cls === "num" || r.part === "minen") && (r.tag === "sg.nom" || r.tag === "sg.gen" || r.tag === "pl.gen") && (a.length > 3 || r.tag === "sg.nom"));
   }

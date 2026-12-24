@@ -144,6 +144,12 @@ test("a person's rating (TZ-EXAM-16): one file with the answers, the recording o
 
   await box.getByLabel(/Отримав\(ла\) відгук/).setInputFiles({ name: "x.json", mimeType: "application/json", buffer: Buffer.from('{"a":1}') });
   await expect(box.getByRole("alert")).toContainText("Це не файл відгуку");
+  // A slow device draws a frame before the line is on the page: here the next frames come at once, so a focus that waits for one is lost.
+  await page.evaluate(() => {
+    const frame = window.requestAnimationFrame;
+    let early = 30;
+    window.requestAnimationFrame = f => { if (early-- <= 0) return frame(f); queueMicrotask(() => f(performance.now())); return 0; };
+  });
   await box.getByLabel(/Отримав\(ла\) відгук/).setInputFiles({ name: "review.json", mimeType: "application/json", buffer: Buffer.from(review) });
   await expect(page.getByTestId("rater-loaded")).toBeFocused();
   await expect(page.getByTestId("rater-loaded")).toContainText("Це думка людини, а не результат YKI.");
