@@ -401,7 +401,7 @@ code { font-size: .9em; background: var(--surface-subtle); padding: 0 4px; }
 .dialogue .who { font-size: .9rem; font-weight: 700; color: var(--muted); }
 .dialogue .line.npc .who { color: var(--navy); }
 .dialogue .line.mine .who { color: var(--forest); }
-.cue-label { font-weight: 700; color: var(--forest); }
+.cue-label { font-weight: 700; color: var(--forest); white-space: nowrap; }
 /* Media library: calm cards, credit always visible, media never wider than the screen (A10-03 reflow). */
 .media-tabs { flex-wrap: wrap; }
 /* «Де вчитися далі»: ruled rows of outbound links (brand §9: lists are ruled rows, not cards). */
@@ -900,3 +900,26 @@ mark.discovery-target, mark.photo-word { background: var(--cue-bg); color: var(-
 .choice > small.step-why { color: var(--ink); }
 .part-rest > ul { margin-top: 0; }
 input.plan-notes.own-day { width: auto; max-width: 100%; min-height: 44px; }   /* a date is as wide as a date */
+/* «Кілька текстів разом»: the three texts and the time left stay at the top while one text and its questions scroll. */
+.pack-bar { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--space-base); margin: var(--space-sm) 0 var(--space-base); background: var(--white); border-bottom: 1px solid var(--stroke); }
+.pack-bar .tabs { margin: 0; border-bottom: 0; }
+.tab[aria-current="true"] { border-bottom-color: var(--navy); color: var(--navy); }
+.tab-count { font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pack-clock { margin: 0; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pack-last { font-weight: 700; }
+.pack-clock-off { margin-top: 0; }
+.pack-part .pack-bar { position: static; }
+.packs .skill-lines ul li { border: 0; padding-block: var(--space-xs) 0; }
+.pack-plan { display: grid; gap: var(--space-sm); padding-left: 1.4em; }
+.pack-plan .muted { display: block; }
+.packs :is(h2, input) { scroll-margin-block: 72px 24px; }   /* a focused place is never under the pinned bar (WCAG 2.4.11) */
+.packs .split-task h2 { margin-top: var(--space-lg); }
+@media (max-width: 599px) {   /* one row on a phone: three texts with their counts under the names, and the time left */
+  .pack-bar { flex-wrap: nowrap; gap: var(--space-sm); }
+  .pack-bar .tabs { flex: 1; display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 0 clamp(var(--space-xs), 3vw, var(--space-md)); }
+  .pack-bar .tab { padding-inline: 2px; white-space: nowrap; }
+  .pack-bar :is(.tab-count, .pack-clock > span) { display: block; font-size: 0.95rem; line-height: 1.2; }
+  .pack-clock { text-align: right; }
+}
+@media (min-width: 1100px) { .packs .split-task h2 { margin-top: 0; } }
+@media (min-width: 1100px) { .packs .split-source { top: 64px; max-height: calc(100vh - 64px - var(--space-base)); } }

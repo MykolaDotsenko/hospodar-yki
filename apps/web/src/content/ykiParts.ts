@@ -19,6 +19,7 @@ import { callSets } from "./phoneCalls.ts";
 import { writingTasks } from "./examTasks.ts";
 import { speakingTasks } from "./speakingTasks.ts";
 import { twiceSets } from "./listenTwice.ts";
+import { packSets } from "./severalTexts.ts";
 import { seriesItems, seriesReady, SERIES_ID } from "./reactionSeries.ts";
 import { taskById, type CourseView } from "./course.ts";
 
@@ -41,6 +42,7 @@ const cardsOf = (sets: readonly { id: string }[]): CourseTask[] => sets.map(s =>
 const session = (view: string): CourseTask[] => sessionTasks.filter(t => t.view === view).map(t => ({ id: t.id, store: "diagnostics", evidence: t.donePrefix ?? t.prefix }));
 /** The tasks behind each kind of exercise, in the order of their own bank. */
 const TASKS: Record<string, () => CourseTask[]> = {
+  packs: () => cardsOf(packSets),
   longread: () => session("longread"),
   evidence: () => session("reading"),
   parts: () => cardsOf(partsSets),

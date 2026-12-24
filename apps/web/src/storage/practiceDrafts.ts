@@ -1,5 +1,5 @@
 /** Unfinished practice cards kept on this device (COG-11; first answer frozen). See draftStore.ts for the rules. */
-import type { CallDraft, DiscoveryDraft, ExamTaskDraft, ExternalDraft, InputDraft, LinkDraft, LongDraft, MasterclassDraft, BriefDraft, PartsDraft, PracticeDraft, R08Draft, SceneDraft, SeriesDraft, SituationDraft, SoundDraft, StemDraft, ToldDraft, TwiceDraft, VoiceDraft } from "@hospodar/domain";
+import type { CallDraft, DiscoveryDraft, ExamTaskDraft, ExternalDraft, InputDraft, LinkDraft, LongDraft, MasterclassDraft, BriefDraft, PartsDraft, PracticeDraft, R08Draft, SceneDraft, SeriesDraft, SituationDraft, SoundDraft, StemDraft, ToldDraft, TwiceDraft, PackDraft, VoiceDraft } from "@hospodar/domain";
 import { createDraftStore } from "./draftStore.ts";
 
 export const PRACTICE_DRAFTS_KEY = "hospodar-yki:web:practice-drafts:v1";
@@ -18,6 +18,7 @@ export const TOLD_DRAFTS_KEY = "hospodar-yki:web:told-stories-drafts:v1";
 export const CALL_DRAFTS_KEY = "hospodar-yki:web:phone-calls-drafts:v1";
 export const TASK_DRAFTS_KEY = "hospodar-yki:web:exam-task-drafts:v1";
 export const TWICE_DRAFTS_KEY = "hospodar-yki:web:listen-twice-drafts:v1";
+export const PACK_DRAFTS_KEY = "hospodar-yki:web:several-texts-drafts:v1";
 export const SITUATION_DRAFTS_KEY = "hospodar-yki:web:photo-situation-drafts:v1";
 export const SERIES_DRAFTS_KEY = "hospodar-yki:web:reaction-series-drafts:v1";
 export const SOUND_DRAFTS_KEY = "hospodar-yki:web:sound-length-drafts:v1";
@@ -50,6 +51,8 @@ export const callDrafts = createDraftStore<CallDraft>(CALL_DRAFTS_KEY);
 export const taskDrafts = createDraftStore<ExamTaskDraft>(TASK_DRAFTS_KEY);
 /** Unfinished «Послухати двічі» runs: the answers after each listening, replayed on restore (domain restoreTwiceDraft); counted with practice. */
 export const twiceDrafts = createDraftStore<TwiceDraft>(TWICE_DRAFTS_KEY);
+/** Unfinished «Кілька текстів разом» runs: the answers and the time spent on each text, replayed on restore (domain restorePackDraft); counted with practice. */
+export const packDrafts = createDraftStore<PackDraft>(PACK_DRAFTS_KEY);
 /** Unfinished «Довгі й короткі звуки» runs: replayed on restore (domain restoreSoundDraft); counted with grammar. No voice is kept. */
 export const soundDrafts = createDraftStore<SoundDraft>(SOUND_DRAFTS_KEY);
 /** Unfinished «Речення двома голосами» runs, the same way (domain restoreVoiceDraft). No voice is kept. */
@@ -88,9 +91,9 @@ export const readPracticeDrafts = practice.read;
 export const writePracticeDraft = (d: PracticeDraft) => practice.write(d.cardId, d);
 export const clearPracticeDraft = practice.clear;
 /** Any unfinished LEARN lesson of these kinds on this device (a later recall counts with its mission's kind). */
-export const hasPracticeDrafts = () => practice.has() || masterclassDrafts.has() || externalDrafts.has() || recallDrafts.has() || pictureRecallDrafts.has() || r08Drafts.has() || discoveryDrafts.has() || inputDrafts.has() || stemDrafts.has() || linkDrafts.has() || partsDrafts.has() || briefDrafts.has() || toldDrafts.has() || callDrafts.has() || taskDrafts.has() || twiceDrafts.has() || soundDrafts.has() || voiceDrafts.has() || sceneDrafts.has() || longDrafts.has() || situationDrafts.has() || seriesDrafts.has();
+export const hasPracticeDrafts = () => practice.has() || masterclassDrafts.has() || externalDrafts.has() || recallDrafts.has() || pictureRecallDrafts.has() || r08Drafts.has() || discoveryDrafts.has() || inputDrafts.has() || stemDrafts.has() || linkDrafts.has() || partsDrafts.has() || briefDrafts.has() || toldDrafts.has() || callDrafts.has() || taskDrafts.has() || twiceDrafts.has() || packDrafts.has() || soundDrafts.has() || voiceDrafts.has() || sceneDrafts.has() || longDrafts.has() || situationDrafts.has() || seriesDrafts.has();
 /** Erases them all; throws when anything is still there afterwards. */
-export function clearPracticeDrafts(): void { practice.clearAll(); masterclassDrafts.clearAll(); externalDrafts.clearAll(); recallDrafts.clearAll(); pictureRecallDrafts.clearAll(); r08Drafts.clearAll(); discoveryDrafts.clearAll(); inputDrafts.clearAll(); stemDrafts.clearAll(); linkDrafts.clearAll(); partsDrafts.clearAll(); briefDrafts.clearAll(); toldDrafts.clearAll(); callDrafts.clearAll(); taskDrafts.clearAll(); twiceDrafts.clearAll(); soundDrafts.clearAll(); voiceDrafts.clearAll(); sceneDrafts.clearAll(); longDrafts.clearAll(); situationDrafts.clearAll(); seriesDrafts.clearAll(); }
+export function clearPracticeDrafts(): void { practice.clearAll(); masterclassDrafts.clearAll(); externalDrafts.clearAll(); recallDrafts.clearAll(); pictureRecallDrafts.clearAll(); r08Drafts.clearAll(); discoveryDrafts.clearAll(); inputDrafts.clearAll(); stemDrafts.clearAll(); linkDrafts.clearAll(); partsDrafts.clearAll(); briefDrafts.clearAll(); toldDrafts.clearAll(); callDrafts.clearAll(); taskDrafts.clearAll(); twiceDrafts.clearAll(); packDrafts.clearAll(); soundDrafts.clearAll(); voiceDrafts.clearAll(); sceneDrafts.clearAll(); longDrafts.clearAll(); situationDrafts.clearAll(); seriesDrafts.clearAll(); }
 /** Count per kind, for «Мої дані». */
-export const lessonDraftCounts = () => ({ practice: Object.keys(practice.read()).length + Object.keys(seriesDrafts.read()).length + Object.keys(longDrafts.read()).length + Object.keys(toldDrafts.read()).length + Object.keys(callDrafts.read()).length + Object.keys(taskDrafts.read()).length + Object.keys(twiceDrafts.read()).length, masterclass: Object.keys(masterclassDrafts.read()).length, external: Object.keys(externalDrafts.read()).length + Object.keys(recallDrafts.read()).length,
+export const lessonDraftCounts = () => ({ practice: Object.keys(practice.read()).length + Object.keys(seriesDrafts.read()).length + Object.keys(longDrafts.read()).length + Object.keys(toldDrafts.read()).length + Object.keys(callDrafts.read()).length + Object.keys(taskDrafts.read()).length + Object.keys(twiceDrafts.read()).length + Object.keys(packDrafts.read()).length, masterclass: Object.keys(masterclassDrafts.read()).length, external: Object.keys(externalDrafts.read()).length + Object.keys(recallDrafts.read()).length,
   pictureRecall: Object.keys(pictureRecallDrafts.read()).length + Object.keys(situationDrafts.read()).length, r08: Object.keys(r08Drafts.read()).length + Object.keys(discoveryDrafts.read()).length + Object.keys(inputDrafts.read()).length + Object.keys(stemDrafts.read()).length + Object.keys(linkDrafts.read()).length + Object.keys(partsDrafts.read()).length + Object.keys(briefDrafts.read()).length + Object.keys(soundDrafts.read()).length + Object.keys(voiceDrafts.read()).length + Object.keys(sceneDrafts.read()).length });

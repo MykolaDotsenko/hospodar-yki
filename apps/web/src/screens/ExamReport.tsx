@@ -55,7 +55,7 @@ const HELP: Record<ExamSkill, Partial<Record<WeakFocus, { tip: string; kinds: re
     clear: { tip: "Кажи короткими реченнями й кожне доводь до кінця. Пауза між реченнями — це нормально.", kinds: ["told", "calls"] },
   },
 };
-const EMPTY_KINDS: Record<ExamSkill, readonly string[]> = { reading: ["longread", "evidence"], listening: ["twice", "briefs"], writing: ["tasktext", "clinic"], speaking: ["taskspeak", "series"] };
+const EMPTY_KINDS: Record<ExamSkill, readonly string[]> = { reading: ["packs", "longread"], listening: ["twice", "briefs"], writing: ["tasktext", "clinic"], speaking: ["taskspeak", "series"] };
 export const moveKinds = (m: NextMove): readonly string[] => m.kind === "empty" ? EMPTY_KINDS[m.skill] : HELP[m.skill][m.focus]!.kinds;
 export const focusUk = (w: Pick<WeakSpot, "skill" | "focus">): string => FOCUS_UK[w.skill][w.focus]!;
 

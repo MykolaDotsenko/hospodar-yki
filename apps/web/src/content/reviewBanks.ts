@@ -20,6 +20,7 @@ import soundLength from "../../../../learning/exercises/b1/listening/sound-lengt
 import voiceSentences from "../../../../learning/exercises/b1/listening/voice-sentences-v1.json";
 import shortRecordings from "../../../../learning/exercises/b1/listening/short-recordings-v1.json";
 import listenTwiceBank from "../../../../learning/exercises/b1/exam-prep/listen-twice-v1.json";
+import severalTextsBank from "../../../../learning/exercises/b1/exam-prep/several-texts-v1.json";
 import speakingTasksBank from "../../../../learning/exercises/b1/exam-prep/speaking-tasks-v1.json";
 import writingTasksBank from "../../../../learning/exercises/b1/exam-prep/writing-tasks-v1.json";
 import phoneCalls from "../../../../learning/exercises/b1/speaking/phone-calls-v1.json";
@@ -78,7 +79,7 @@ import audioVisual from "../../../../learning/exercises/a1/audio-visual/lessons.
 import peerPrompts from "../../../../learning/exercises/b1/high-yield/peer-review-prompts-v1.json";
 
 type Json = Record<string, unknown>;
-export type WalkScreen = "mission" | "r08" | "input" | "stem" | "link" | "parts" | "discovery" | "sounds" | "voices" | "briefs" | "told" | "calls" | "tasktext" | "taskspeak" | "twice" | "scenes" | "longread" | "practice" | "dialogue" | "reading" | "writing" | "listening" | "pictures" | "diagnostic" | "media" | "masterclass" | "external";
+export type WalkScreen = "mission" | "r08" | "input" | "stem" | "link" | "parts" | "discovery" | "sounds" | "voices" | "briefs" | "told" | "calls" | "tasktext" | "taskspeak" | "twice" | "packs" | "scenes" | "longread" | "practice" | "dialogue" | "reading" | "writing" | "listening" | "pictures" | "diagnostic" | "media" | "masterclass" | "external";
 export interface ReviewUnit { file: string; id: string; item: Json; label: string;
   /** Language of the label as written (a `_fi` field holding Ukrainian is «uk»); none for an id or a name. */
   labelLang?: "fi" | "uk" }
@@ -196,6 +197,9 @@ export const reviewBanks: ReviewBank[] = [
   { id: "listen-twice", title_uk: "Послухати двічі: твердження й короткі питання до живих записів, які звучать двічі", skills: ["listening"], audio: true, source: ORIGINAL,
     where_uk: "Аудіювання → «Послухати двічі»; також у своїй темі в «Моєму господарстві»: перший запис (тут); через 7 днів — інший запис набору", walk: { screen: "twice", perItem: true },
     ...rows(listenTwiceBank, "sets", `${B1}/exam-prep/listen-twice-v1.json`) },
+  { id: "several-texts", title_uk: "Кілька текстів разом: три тексти, дванадцять питань, порядок обирає людина", skills: ["reading"], audio: false, source: ORIGINAL,
+    where_uk: "Підготовка до YKI → «Читання»: перші три тексти (тут); через 7 днів — інші три тексти набору", walk: { screen: "packs", perItem: true },
+    ...rows(severalTextsBank, "sets", `${B1}/exam-prep/several-texts-v1.json`) },
   { id: "speaking-tasks", title_uk: "Від завдання до відповіді: знайти все, що просять, сказати це вголос і перевірити себе", skills: ["speaking"], audio: true, source: ORIGINAL,
     where_uk: "Говоріння → «Від завдання до відповіді»; також у своїй темі в «Моєму господарстві»: перше завдання (тут); через 7 днів — друге завдання набору", walk: { screen: "taskspeak", perItem: true },
     ...rows(speakingTasksBank, "sets", `${B1}/exam-prep/speaking-tasks-v1.json`) },

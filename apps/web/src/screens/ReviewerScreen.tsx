@@ -30,6 +30,8 @@ import { ToldRun } from "./ToldRun.tsx";
 import { CallRun } from "./CallRun.tsx";
 import { TaskSpeakRun } from "./TaskSpeakRun.tsx";
 import { TwiceRun } from "./TwiceRun.tsx";
+import { PackRun } from "./PacksScreen.tsx";
+import { packsAll } from "../content/severalTexts.ts";
 import { TaskTextRun } from "./TaskTextRun.tsx";
 import { briefAll } from "../content/briefs.ts";
 import { toldAll } from "../content/toldStories.ts";
@@ -459,7 +461,7 @@ function Walk({ bank, unit, onExit }: { bank: ReviewBank; unit: ReviewUnit | nul
   const [sandbox, setSandbox] = useState<ReviewSandbox | null>(null);
   const [snapshot, setSnapshot] = useState<LearnerSnapshot | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const needsSandbox = !["r08", "discovery", "input", "stem", "sounds", "voices", "briefs", "told", "calls", "tasktext", "taskspeak", "twice", "scenes"].includes(bank.walk?.screen ?? "");
+  const needsSandbox = !["r08", "discovery", "input", "stem", "sounds", "voices", "briefs", "told", "calls", "tasktext", "taskspeak", "twice", "packs", "scenes"].includes(bank.walk?.screen ?? "");
   useEffect(() => {
     if (!needsSandbox) return;
     let opened: ReviewSandbox | null = null, live = true;
@@ -513,6 +515,11 @@ function Walk({ bank, unit, onExit }: { bank: ReviewBank; unit: ReviewUnit | nul
     const set = twiceAll.find(x => x.id === unit?.id);
     if (!set) return <p className="feedback error" role="alert">Набір не знайдено.</p>;
     return <><p className="muted">{set.id}</p><TwiceRun key={set.id} set={set} mode="discover" preview onExit={exit} /></>;
+  }
+  if (bank.walk?.screen === "packs") {
+    const set = packsAll.find(x => x.id === unit?.id);
+    if (!set) return <p className="feedback error" role="alert">Набір не знайдено.</p>;
+    return <><p className="muted">{set.id}</p><PackRun key={set.id} set={set} mode="discover" preview onExit={exit} /></>;
   }
   if (bank.walk?.screen === "taskspeak") {
     const set = speakingTasksAll.find(x => x.id === unit?.id);

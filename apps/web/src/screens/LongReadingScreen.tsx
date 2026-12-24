@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useLayoutEffect, useRef, useState, type FormEvent, type RefObject } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
 import { advanceLongReading, completeLongReading, knownTaskIds, longAnswerText, longChoices, longCorrect, longCounts, longDraft, longEvidence, longKey, longMissed, longParts, longPrompt, longRepairAt, longText, longTrap, longTrapProfile,
   noLongPicks, openAnswer, placeOfTheme, restoreLongDraft, startLongReading, LONG_ANSWER_MAX, LONG_OWN_MAX, LongReadingError,
   type LearnerState, type LongAnswer, type LongEvent, type LongQuestion, type LongSession, type LongText, type LongTrap, type ReadingJudgement } from "@hospodar/domain";
@@ -11,8 +11,10 @@ import { writeFailureAdvice } from "../storage/browserStorageHealth.ts";
 import { longDrafts } from "../storage/practiceDrafts.ts";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 import { LevelLists } from "../ui/LevelLists.tsx";
+import { LongTextView, TRAP } from "../ui/LongTextView.tsx";
 import { Eyebrow, ThresholdRoute } from "../ui/MissionChrome.tsx";
 import { OwnTextLook } from "../ui/OwnTextLook.tsx";
+import { PaneJump } from "../ui/PaneJump.tsx";
 import { TrustNote } from "../ui/TrustNote.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
 import { GlossBox, useWordGlosses } from "../ui/WordGlosses.tsx";
@@ -22,48 +24,9 @@ import { useSubScreen } from "../ui/useSubScreen.ts";
 type Snap = { state: LearnerState; revision: number };
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 const TEXTS: [string, string, string] = ["текст", "тексти", "текстів"], WORDS: [string, string, string] = ["слово", "слова", "слів"], TIMES: [string, string, string] = ["раз", "рази", "разів"];
-/** What a wrong option does with the text, and what to do about it next time. */
-const TRAP: Record<LongTrap, { name: string; advice: string }> = {
-  word: { name: "знайоме слово, але інший зміст", advice: "Те саме слово у відповіді й у тексті ще нічого не доводить. Прочитай ціле речення, у якому воно стоїть." },
-  opposite: { name: "у тексті сказано навпаки", advice: "Стеж за словами, що повертають думку: ei, vaan, mutta, vaikka, kuitenkin, vasta." },
-  part: { name: "це правда, але не відповідь на питання", advice: "Перечитай питання: про кого воно, про який день, про головне чи про подробицю?" },
-  outside: { name: "у тексті цього немає", advice: "До кожної відповіді знайди речення в тексті. Немає речення — немає відповіді, навіть якщо вона схожа на правду." },
-};
 const cap = (x: string) => x[0]!.toUpperCase() + x.slice(1);
 const JUDGE_UK: Record<ReadingJudgement, string> = { same: "Те саме за змістом", partly: "Частково", different: "Інше" };
 const placeTitle = (t: LongText) => places.find(p => p.id === placeOfTheme(t.theme))?.title_uk ?? "";
-
-/** The text laid out as its genre is: headings, lists, a table, the header lines of an e-mail, a journalist's questions. */
-function LongTextView({ text, marks, glosses, titleRef }: {
-  text: LongText; titleRef?: RefObject<HTMLHeadingElement | null>;
-  /** Question numbers by the line that decides them (review only). */ marks?: ReadonlyMap<number, number[]>;
-  /** Marks explained words of a printed run that starts at this place (review only). */ glosses?: ReturnType<typeof useWordGlosses>;
-}) {
-  const run = (s: string, start: number) => glosses ? glosses.withGlosses(s, start) : s;
-  const cue = (unit: number | null) => { const n = unit === null ? undefined : marks?.get(unit); return n ? <span className="cue-label" lang="uk"> ← питання {n.join(", ")}</span> : null; };
-  const line = (l: { text: string; start: number; unit: number | null }) => marks?.has(l.unit ?? -1)
-    ? <mark className="learning-cue evidence-span">{run(l.text, l.start)}{cue(l.unit)}</mark> : run(l.text, l.start);
-  return (
-    <article className="long-text" lang="fi" aria-labelledby="long-text-title">
-      <h2 id="long-text-title" ref={titleRef} tabIndex={-1}>{text.title_fi}</h2>
-      <p className="long-text-from">{text.from_fi}</p>
-      {longParts(text).map((p, i) => {
-        if (p.kind === "heading") return <h3 key={i}>{run(p.lines[0]!.text, p.lines[0]!.start)}</h3>;
-        if (p.kind === "question") return <p key={i} className="long-text-asked">{run(p.lines[0]!.text, p.lines[0]!.start)}</p>;
-        if (p.kind === "list") return <ul key={i}>{p.lines.map(l => <li key={l.start}>{line(l)}</li>)}</ul>;
-        if (p.kind === "meta") return <dl key={i}>{p.lines.map(l => <div key={l.start}><dt>{l.cells![0]!.text}</dt><dd>{l.cells![1]!.text}</dd></div>)}</dl>;
-        if (p.kind === "table") return (
-          <table key={i}>
-            <thead><tr>{p.lines[0]!.cells!.map(c => <th key={c.start} scope="col">{c.text}</th>)}</tr></thead>
-            <tbody>{p.lines.slice(1).map(l => <tr key={l.start}>{l.cells!.map((c, n) => {
-              const inner = marks?.has(l.unit ?? -1) ? <mark className="learning-cue evidence-span">{run(c.text, c.start)}{n === l.cells!.length - 1 && cue(l.unit)}</mark> : run(c.text, c.start);
-              return n === 0 ? <th key={c.start} scope="row">{inner}</th> : <td key={c.start}>{inner}</td>; })}</tr>)}</tbody>
-          </table>);
-        return <p key={i}>{p.lines.map((l, n) => <Fragment key={l.start}>{n > 0 && " "}{line(l)}</Fragment>)}</p>;
-      })}
-    </article>
-  );
-}
 
 /** «Довгі тексти»: the list by level, or one text open. */
 export function LongReadingScreen({ repository, snapshot, onSaved, onHome, initialId, back, onWordParts, preview = false }: {
@@ -110,42 +73,6 @@ export function LongReadingScreen({ repository, snapshot, onSaved, onHome, initi
   );
 }
 
-/**
- * On a phone the text and its questions stand one under the other: one pinned button takes the learner to the other of
- * the two and back to the very place they left (a wide screen shows both side by side and has no such button).
- */
-function PaneJump({ text, questions, answered, of }: { text: RefObject<HTMLHeadingElement | null>; questions: RefObject<HTMLHeadingElement | null>; answered: number; of: number }) {
-  const [below, setBelow] = useState(false);
-  const left = useRef<{ text: number | null; questions: number | null; control: HTMLElement | null }>({ text: null, questions: null, control: null });
-  const bar = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const at = () => setBelow((questions.current?.getBoundingClientRect().top ?? Infinity) < window.innerHeight * .6);
-    at();
-    window.addEventListener("scroll", at, { passive: true }); window.addEventListener("resize", at);
-    // WCAG 2.4.11: what gets the focus is scrolled above the pinned button, never under it (its label may take two lines).
-    const root = document.documentElement;
-    const keepFree = () => { const h = bar.current?.getBoundingClientRect().height ?? 0; if (h > 0) root.style.scrollPaddingBottom = `${Math.ceil(h) + 8}px`; else root.style.removeProperty("scroll-padding-bottom"); };
-    keepFree();
-    const watch = typeof ResizeObserver === "function" ? new ResizeObserver(keepFree) : null;
-    if (bar.current) watch?.observe(bar.current);
-    return () => { watch?.disconnect(); window.removeEventListener("scroll", at); window.removeEventListener("resize", at); root.style.removeProperty("scroll-padding-bottom"); };
-  }, []);
-  const jump = () => {
-    const from = below ? "questions" : "text", to = below ? "text" : "questions", kept = left.current;
-    kept[from] = window.scrollY;
-    const heading = (to === "text" ? text : questions).current!;
-    const control = to === "questions" && kept.control?.isConnected ? kept.control : null;
-    (control ?? heading).focus({ preventScroll: true });
-    if (kept[to] === null) heading.scrollIntoView({ block: "start" }); else window.scrollTo(0, kept[to]!);
-  };
-  // The control last used among the questions keeps its focus on the way back.
-  useEffect(() => {
-    const on = (e: FocusEvent) => { const el = e.target as HTMLElement; if (el.closest?.("[data-pane='questions']") && el.matches("input, textarea")) left.current.control = el; };
-    document.addEventListener("focusin", on); return () => document.removeEventListener("focusin", on);
-  }, []);
-  return <div className="pane-jump" ref={bar}><button type="button" className="btn secondary" onClick={jump} data-testid="pane-jump">{below ? "До тексту" : `До питань · відповідей ${answered} з ${of}`}</button></div>;
-}
-
 /** One question with its buttons (or the field of the open one). */
 function QuestionField({ q, n, value, onChange }: { q: LongQuestion; n: number; value: LongAnswer | null; onChange: (v: LongAnswer) => void }) {
   const choices = longChoices(q), id = `long-q${n}`;
@@ -167,7 +94,7 @@ function QuestionField({ q, n, value, onChange }: { q: LongQuestion; n: number; 
 function OtherOptions({ q, except }: { q: LongQuestion; except: LongAnswer }) {
   if (q.type !== "choice") return null;
   const rest = q.options.filter((o, i) => o.trap && i !== except);
-  return <details><summary>{rest.length > 1 ? "Чому не інші варіанти" : "Чому не третій варіант"}</summary>
+  return <details><summary>{rest.length > 1 ? "Чому не інші варіанти" : "Чому не інший варіант"}</summary>
     <ul className="plain-list">{rest.map(o => <li key={o.text_fi}><span lang="fi">{o.text_fi}</span> — {TRAP[o.trap!].name}. <UkWithFi text={o.why_uk} /></li>)}</ul></details>;
 }
 const keyReason = (q: LongQuestion) => q.type === "choice" ? q.options.find(o => !o.trap)!.why_uk : q.type === "true_false" ? q.why_uk : "";
