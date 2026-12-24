@@ -34,9 +34,11 @@ import { PackRun } from "./PacksScreen.tsx";
 import { packsAll } from "../content/severalTexts.ts";
 import { ViewsRun } from "./ViewsRun.tsx";
 import { FastRun } from "./FastRun.tsx";
+import { StanceRun } from "./StanceRun.tsx";
 import { ListenersRun } from "./TwoListenersRun.tsx";
 import { viewsAll } from "../content/twoViews.ts";
 import { fastAll } from "../content/fastSpeech.ts";
+import { stanceAll } from "../content/stance.ts";
 import { listenersAll } from "../content/twoListeners.ts";
 import { TaskTextRun } from "./TaskTextRun.tsx";
 import { LetterPhraseRun } from "./LetterPhraseRun.tsx";
@@ -471,7 +473,7 @@ function Walk({ bank, unit, onExit }: { bank: ReviewBank; unit: ReviewUnit | nul
   const [sandbox, setSandbox] = useState<ReviewSandbox | null>(null);
   const [snapshot, setSnapshot] = useState<LearnerSnapshot | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const needsSandbox = !["r08", "discovery", "input", "stem", "sounds", "voices", "briefs", "told", "calls", "tasktext", "letter", "general", "taskspeak", "twice", "packs", "views", "fast", "listeners", "scenes"].includes(bank.walk?.screen ?? "");
+  const needsSandbox = !["r08", "discovery", "input", "stem", "sounds", "voices", "briefs", "told", "calls", "tasktext", "letter", "general", "taskspeak", "twice", "packs", "views", "fast", "stance", "listeners", "scenes"].includes(bank.walk?.screen ?? "");
   useEffect(() => {
     if (!needsSandbox) return;
     let opened: ReviewSandbox | null = null, live = true;
@@ -540,6 +542,11 @@ function Walk({ bank, unit, onExit }: { bank: ReviewBank; unit: ReviewUnit | nul
     const set = fastAll.find(x => x.id === unit?.id);
     if (!set) return null;
     return <><p className="muted">{set.id}</p><FastRun key={set.id} set={set} mode="discover" preview onExit={exit} /></>;
+  }
+  if (bank.walk?.screen === "stance") {
+    const set = stanceAll.find(x => x.id === unit?.id);
+    if (!set) return null;
+    return <><p className="muted">{set.id}</p><StanceRun key={set.id} set={set} mode="discover" preview onExit={exit} /></>;
   }
   if (bank.walk?.screen === "listeners") {
     const set = listenersAll.find(x => x.id === unit?.id);

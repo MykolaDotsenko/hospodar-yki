@@ -13837,6 +13837,199 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-24-asenne",
+      "checked_at": "2026-12-24",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-24",
+      "scope": [
+        "finnish",
+        "answer_keys",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-24-asenne.md",
+      "not_checked_uk": "Перевірено 8 нових наборів «Ставлення й натяк», крок на сторінці «Слухання» й українські написи вправи. У 33 старіших завданнях («Жива розмова», «Живі сцени», «З чого складене слово») лише переставлено варіанти відповіді; їхній текст вичитано раніше. Рівень B2.1 визначено на око. Редактор не чув записів і не користувався словником та програмою розбору форм.",
+      "files": [
+        "learning/exercises/b1/exam-prep/stance-v1.json",
+        "learning/plans/yki-parts-v1.json",
+        "learning/exercises/b1/audio-long/human-talk-v1.json",
+        "learning/exercises/b1/listening/video-scenes-v1.json",
+        "learning/exercises/b1/grammar/word-parts-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/exam-prep/stance-v1.json",
+          "id": "sn-kauppaan"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/stance-v1.json",
+          "id": "sn-kehu"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/stance-v1.json",
+          "id": "sn-oma-tyo"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/stance-v1.json",
+          "id": "sn-moite"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/stance-v1.json",
+          "id": "sn-tyokaveri"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/stance-v1.json",
+          "id": "sn-alku-ja-loppu"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/stance-v1.json",
+          "id": "sn-voimat"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/stance-v1.json",
+          "id": "sn-hinta"
+        },
+        {
+          "file": "learning/plans/yki-parts-v1.json",
+          "id": "yki-prep-listening"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-avoimet-ovet"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-ei-tiskia"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-ensi-viikon-tavoite"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-iltapaiva-talolla"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-jatsibandi"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-joka-paiva-suomeksi"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-jokainen-voi-auttaa"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-kaksi-sukupolvea"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-keskustelun-jalkeen"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-kuinka-pitkalle"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-luokka-ja-tyo"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-mita-jo-osaan"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-ovesta-sisaan"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-puhumaan-oppii-puhumalla"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-selviytymisen-taso"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-viisi-kielta"
+        },
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-kaverit-3"
+        },
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-kaverit-4"
+        },
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-kaverit-5"
+        },
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-pariskunta-1"
+        },
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-pariskunta-2"
+        },
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-pariskunta-3"
+        },
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-pariskunta-4"
+        },
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-perhe-2"
+        },
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-perhe-3"
+        },
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-perhe-4"
+        },
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-perhe-5"
+        },
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-perhe-6"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/word-parts-v1.json",
+          "id": "wp-arvaus"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/word-parts-v1.json",
+          "id": "wp-ilman"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/word-parts-v1.json",
+          "id": "wp-ominaisuus"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/word-parts-v1.json",
+          "id": "wp-pitka"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/word-parts-v1.json",
+          "id": "wp-tekija"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

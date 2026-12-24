@@ -24,6 +24,7 @@ import { twiceAll } from "./listenTwice.ts";
 import { packsAll } from "./severalTexts.ts";
 import { viewsAll } from "./twoViews.ts";
 import { fastAll } from "./fastSpeech.ts";
+import { stanceAll } from "./stance.ts";
 import { listenersAll } from "./twoListeners.ts";
 import { videoScenesAll } from "./videoScenes.ts";
 import { longTextsAll } from "./longTexts.ts";
@@ -76,7 +77,7 @@ describe("S2 reviewer workspace banks (docs/29 stage 1, QL-01)", () => {
     const pools: Record<string, Set<string>> = {
       mission: new Set(exercises.map(e => e.id)), practice: new Set(practiceCards.map(c => c.id)), dialogue: new Set(dialogues.map(d => d.id)),
       reading: new Set(readingItems.map(i => i.id)), writing: new Set(clinicItems.map(i => i.id)), listening: new Set(listeningLessons.map(l => l.id)),
-      r08: new Set([...r08Drafts, ...r08SentencesAll].map(t => t.id)), discovery: new Set(discoveryAll.map(s => s.id)), input: new Set(inputAll.map(s => s.id)), stem: new Set(wordSetsAll.map(s => s.id)), link: new Set(linkAll.map(s => s.id)), parts: new Set(partsAll.map(s => s.id)), sounds: new Set(soundAll.map(s => s.id)), voices: new Set(voiceAll.map(s => s.id)), briefs: new Set(briefAll.map(s => s.id)), told: new Set(toldAll.map(s => s.id)), calls: new Set(callsAll.map(s => s.id)), tasktext: new Set(writingTasksAll.map(s => s.id)), letter: new Set(letterAll.map(s => s.id)), general: new Set(generalAll.map(s => s.id)), taskspeak: new Set(speakingTasksAll.map(s => s.id)), twice: new Set(twiceAll.map(s => s.id)), packs: new Set(packsAll.map(s => s.id)), views: new Set(viewsAll.map(s => s.id)), fast: new Set(fastAll.map(s => s.id)), listeners: new Set(listenersAll.map(s => s.id)), scenes: new Set(videoScenesAll.map(s => s.id)), longread: new Set(longTextsAll.map(t => t.id)),
+      r08: new Set([...r08Drafts, ...r08SentencesAll].map(t => t.id)), discovery: new Set(discoveryAll.map(s => s.id)), input: new Set(inputAll.map(s => s.id)), stem: new Set(wordSetsAll.map(s => s.id)), link: new Set(linkAll.map(s => s.id)), parts: new Set(partsAll.map(s => s.id)), sounds: new Set(soundAll.map(s => s.id)), voices: new Set(voiceAll.map(s => s.id)), briefs: new Set(briefAll.map(s => s.id)), told: new Set(toldAll.map(s => s.id)), calls: new Set(callsAll.map(s => s.id)), tasktext: new Set(writingTasksAll.map(s => s.id)), letter: new Set(letterAll.map(s => s.id)), general: new Set(generalAll.map(s => s.id)), taskspeak: new Set(speakingTasksAll.map(s => s.id)), twice: new Set(twiceAll.map(s => s.id)), packs: new Set(packsAll.map(s => s.id)), views: new Set(viewsAll.map(s => s.id)), fast: new Set(fastAll.map(s => s.id)), stance: new Set(stanceAll.map(s => s.id)), listeners: new Set(listenersAll.map(s => s.id)), scenes: new Set(videoScenesAll.map(s => s.id)), longread: new Set(longTextsAll.map(t => t.id)),
     };
     for (const b of reviewBanks.filter(x => x.walk?.perItem)) {
       for (const u of b.units) expect(pools[b.walk!.screen]?.has(u.id), `${b.id}:${u.id}`).toBe(true);

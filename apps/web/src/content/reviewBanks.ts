@@ -23,6 +23,7 @@ import listenTwiceBank from "../../../../learning/exercises/b1/exam-prep/listen-
 import severalTextsBank from "../../../../learning/exercises/b1/exam-prep/several-texts-v1.json";
 import twoListenersBank from "../../../../learning/exercises/b1/exam-prep/two-listeners-v1.json";
 import fastSpeechBank from "../../../../learning/exercises/b1/exam-prep/fast-speech-v1.json";
+import stanceBank from "../../../../learning/exercises/b1/exam-prep/stance-v1.json";
 import twoViewsBank from "../../../../learning/exercises/b1/exam-prep/two-views-v1.json";
 import speakingTasksBank from "../../../../learning/exercises/b1/exam-prep/speaking-tasks-v1.json";
 import writingTasksBank from "../../../../learning/exercises/b1/exam-prep/writing-tasks-v1.json";
@@ -87,7 +88,7 @@ import audioVisual from "../../../../learning/exercises/a1/audio-visual/lessons.
 import peerPrompts from "../../../../learning/exercises/b1/high-yield/peer-review-prompts-v1.json";
 
 type Json = Record<string, unknown>;
-export type WalkScreen = "mission" | "r08" | "input" | "stem" | "link" | "parts" | "discovery" | "sounds" | "voices" | "briefs" | "told" | "calls" | "tasktext" | "letter" | "general" | "taskspeak" | "twice" | "packs" | "views" | "fast" | "listeners" | "scenes" | "longread" | "practice" | "dialogue" | "reading" | "writing" | "listening" | "pictures" | "diagnostic" | "media" | "masterclass" | "external";
+export type WalkScreen = "mission" | "r08" | "input" | "stem" | "link" | "parts" | "discovery" | "sounds" | "voices" | "briefs" | "told" | "calls" | "tasktext" | "letter" | "general" | "taskspeak" | "twice" | "packs" | "views" | "fast" | "stance" | "listeners" | "scenes" | "longread" | "practice" | "dialogue" | "reading" | "writing" | "listening" | "pictures" | "diagnostic" | "media" | "masterclass" | "external";
 export interface ReviewUnit { file: string; id: string; item: Json; label: string;
   /** Language of the label as written (a `_fi` field holding Ukrainian is «uk»); none for an id or a name. */
   labelLang?: "fi" | "uk" }
@@ -218,6 +219,9 @@ export const reviewBanks: ReviewBank[] = [
   { id: "fast-speech", title_uk: "Швидка розмовна фінська: думка мовця, останні слова перед зупинкою, інший уривок", skills: ["listening"], audio: true, source: ORIGINAL,
     where_uk: "Підготовка до YKI → «Слухання», а також «Аудіювання» → «Швидка розмовна фінська»: два уривки (тут); через 7 днів — третій", walk: { screen: "fast", perItem: true },
     ...rows(fastSpeechBank, "sets", `${B1}/exam-prep/fast-speech-v1.json`) },
+  { id: "stance", title_uk: "Ставлення й натяк: довші живі розповіді, ставлення мовця, причина, місце, де це чути", skills: ["listening"], audio: true, source: ORIGINAL,
+    where_uk: "Підготовка до YKI → «Слухання», а також «Аудіювання» → «Ставлення й натяк»: перший запис (тут); через 7 днів — інша людина", walk: { screen: "stance", perItem: true },
+    ...rows(stanceBank, "sets", `${B1}/exam-prep/stance-v1.json`) },
   { id: "two-listeners", title_uk: "Двом слухачам: та сама справа близькій людині й установі, питання без підготовки, кому пасує репліка", skills: ["speaking"], audio: true, source: ORIGINAL,
     where_uk: "Підготовка до YKI → «Говоріння», а також «Діалоги» → «Двом слухачам»: перша справа (тут); через 7 днів — друга справа набору", walk: { screen: "listeners", perItem: true },
     ...rows(twoListenersBank, "sets", `${B1}/exam-prep/two-listeners-v1.json`) },

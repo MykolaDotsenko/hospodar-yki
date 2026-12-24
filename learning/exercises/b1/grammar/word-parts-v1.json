@@ -1105,11 +1105,11 @@
               }
             ],
             "options_uk": [
-              "перевезення",
+              "вантажівка",
               "водій",
-              "вантажівка"
+              "перевезення"
             ],
-            "correct_index": 0,
+            "correct_index": 2,
             "why_uk": "-us – дія: kuljetus – перевезення. Водій – kuljettaja."
           },
           {
@@ -1169,8 +1169,8 @@
       },
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-sanan",
-        "content_hash": "sha256:e7a2d385eb531611f612463b0269e97fda9380526648c407f86f116c7a029a64"
+        "round": "2026-12-24-asenne",
+        "content_hash": "sha256:6768d4dca0b4afba283b01396492d0013b0957a7286fc48ed8c72bb7009f00ae"
       }
     },
     {
@@ -1629,11 +1629,11 @@
               }
             ],
             "options_uk": [
-              "чистота",
               "прибиральник",
+              "чистота",
               "мило"
             ],
-            "correct_index": 0,
+            "correct_index": 1,
             "why_uk": "puhdas – чистий (puhtaan); puhtaus – чистота."
           },
           {
@@ -1715,8 +1715,8 @@
       },
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-sanan",
-        "content_hash": "sha256:22f50d143e944e762fba9f400730a26c6ade9e0c8cb807e060c885fceb634b42"
+        "round": "2026-12-24-asenne",
+        "content_hash": "sha256:1fb4d0d61f6215501a063d06f14538150820f329ae5b564bd0687b9ded185f59"
       }
     },
     {
@@ -1946,10 +1946,10 @@
             ],
             "options_uk": [
               "ще не підписаний",
-              "ще не дописаний",
-              "ще не відкритий"
+              "ще не відкритий",
+              "ще не дописаний"
             ],
-            "correct_index": 2,
+            "correct_index": 1,
             "why_uk": "avata + -maton – якого не відкрито. Основа avaa-."
           }
         ],
@@ -1987,8 +1987,8 @@
       },
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-sanan",
-        "content_hash": "sha256:82df18ebdcb6bb1222c9016d249927fa87d492b087e44954762b75f1eceb165d"
+        "round": "2026-12-24-asenne",
+        "content_hash": "sha256:679118f0baef4587ba5ff77b157908da10a1abdc1e2654d316e4cc22dbe7a518"
       }
     },
     {
@@ -2501,11 +2501,11 @@
               }
             ],
             "options_uk": [
-              "штраф за сміття на вулиці",
+              "плата за вивезення сміття",
               "продаж старих речей",
-              "плата за вивезення сміття"
+              "штраф за сміття на вулиці"
             ],
-            "correct_index": 2,
+            "correct_index": 0,
             "why_uk": "maksu – плата. jätehuolto – за що."
           }
         ],
@@ -2551,8 +2551,8 @@
       },
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-sanan",
-        "content_hash": "sha256:d6baef9a1e7b95193da485bdca6310da7d11c6b46477c7b6168fd19a3a2dedda"
+        "round": "2026-12-24-asenne",
+        "content_hash": "sha256:29549015a6f4cb9e54a0292bcd46a5857d8b76f56ca9c12779f94844aaf50338"
       }
     },
     {
@@ -2793,11 +2793,11 @@
               }
             ],
             "options_uk": [
-              "центр міста",
+              "розмова",
               "нічний автобус",
-              "розмова"
+              "центр міста"
             ],
-            "correct_index": 2,
+            "correct_index": 0,
             "why_uk": "keskustella – розмовляти. Центр – keskusta."
           }
         ],
@@ -2843,8 +2843,8 @@
       },
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-sanan",
-        "content_hash": "sha256:2fbe3a3f3db3ab6360b90e3b28704fd19227402b348226345e4293dcee2864b1"
+        "round": "2026-12-24-asenne",
+        "content_hash": "sha256:9bfa8fcb028d27fce8b6c0e82bc38369d5c68029dbcba88bd93668d4ea0be086"
       }
     }
   ]

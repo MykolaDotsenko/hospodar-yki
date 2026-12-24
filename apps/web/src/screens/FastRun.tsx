@@ -199,7 +199,7 @@ export function FastRun({ set, mode, preview, onExit, exitLabel = "До спис
     e.preventDefault();
     const open = input.options.flatMap((o, i) => o === null ? [i] : []);
     if (open.length > 0) {
-      setMissing(open); setError("Вибери відповідь на кожне питання, навіть якщо не певно.");
+      setMissing(open); setError("Вибери відповідь на кожне питання, навіть якщо сумніваєшся.");
       document.getElementById(`fs-q${open[0]}`)?.focus();
       return;
     }

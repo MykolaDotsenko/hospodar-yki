@@ -51,14 +51,17 @@ on:
       - assets/audio/human/miestamo-mattila/**
       - learning/exercises/b1/audio-long/human-talk-v1.json
       - assets/audio/human/nopea-puhe/**
+      - assets/audio/human/asenne/**
       - learning/exercises/b1/exam-prep/fast-speech-v1.json
       - learning/exercises/b1/exam-prep/two-listeners-v1.json
       - learning/exercises/b1/audio-long/listening-glosses-v1.json
       - scripts/validate_human_novellas.py
       - scripts/validate_human_talk.py
       - scripts/validate_fast_speech.py
+      - scripts/validate_stance.py
       - scripts/tests/test_validate_human_talk.py
       - scripts/tests/test_validate_fast_speech.py
+      - scripts/tests/test_validate_stance.py
       - scripts/tts_lines.py
       - assets/audio/tts/harri/**
       - learning/exercises/b1/audio-training/index.json
@@ -114,14 +117,17 @@ on:
       - assets/audio/human/miestamo-mattila/**
       - learning/exercises/b1/audio-long/human-talk-v1.json
       - assets/audio/human/nopea-puhe/**
+      - assets/audio/human/asenne/**
       - learning/exercises/b1/exam-prep/fast-speech-v1.json
       - learning/exercises/b1/exam-prep/two-listeners-v1.json
       - learning/exercises/b1/audio-long/listening-glosses-v1.json
       - scripts/validate_human_novellas.py
       - scripts/validate_human_talk.py
       - scripts/validate_fast_speech.py
+      - scripts/validate_stance.py
       - scripts/tests/test_validate_human_talk.py
       - scripts/tests/test_validate_fast_speech.py
+      - scripts/tests/test_validate_stance.py
       - scripts/tts_lines.py
       - assets/audio/tts/harri/**
       - learning/exercises/b1/audio-training/index.json
@@ -162,7 +168,8 @@ jobs:
       - run: python3 scripts/validate_human_talk.py
       # Short passages of the same conversations for «Швидка розмовна фінська»: cuts, credits, quotes, the words of each stop.
       - run: python3 scripts/validate_fast_speech.py
+      - run: python3 scripts/validate_stance.py
       # The two checks above refuse what they should refuse.
-      - run: python3 -m unittest scripts/tests/test_validate_human_talk.py scripts/tests/test_validate_fast_speech.py
+      - run: python3 -m unittest scripts/tests/test_validate_human_talk.py scripts/tests/test_validate_fast_speech.py scripts/tests/test_validate_stance.py
       # Measured sentence starts of the synthetic theme recordings: still bound to today's transcripts and recordings (hashes), well formed.
       - run: python3 scripts/measure_tts_sentence_starts.py --check

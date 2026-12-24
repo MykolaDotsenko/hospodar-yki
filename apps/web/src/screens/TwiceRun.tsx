@@ -193,7 +193,7 @@ export function TwiceRun({ set, mode, preview, onExit, exitLabel = "До спи�
     if (phase === "first") { act({ type: "FIRST", answers: input.answers, unsure: input.unsure }, { ...input, heard: false }); return; }
     const empty = twiceEmpty(listen, input.answers);
     if (empty.length > 0) {
-      setMissing(empty); setError(`Без відповіді: ${nums(empty)}. Вибери щось у кожному твердженні, навіть якщо не певно.`);
+      setMissing(empty); setError(`Без відповіді: ${nums(empty)}. Вибери щось у кожному твердженні, навіть якщо сумніваєшся.`);
       document.getElementById(`tl-${empty[0]}-yes`)?.focus();
       return;
     }

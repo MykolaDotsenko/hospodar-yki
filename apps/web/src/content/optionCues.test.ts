@@ -3,6 +3,7 @@ import longListening from "../../../../learning/exercises/b1/audio-long/lessons.
 import courseAudio from "../../../../learning/exercises/b1/audio-long/course-lessons-v1.json";
 import novellas from "../../../../learning/exercises/b1/audio-long/human-novellas-v1.json";
 import fast from "../../../../learning/exercises/b1/exam-prep/fast-speech-v1.json";
+import stance from "../../../../learning/exercises/b1/exam-prep/stance-v1.json";
 import talks from "../../../../learning/exercises/b1/audio-long/human-talk-v1.json";
 import themeAudio from "../../../../learning/exercises/b1/audio-training/index.json";
 import scenes from "../../../../learning/exercises/b1/listening/video-scenes-v1.json";
@@ -15,6 +16,7 @@ import inference from "../../../../learning/exercises/b1/high-yield/reading-infe
 import paraphrase from "../../../../learning/exercises/b1/high-yield/paraphrase-drills.json";
 import masterclasses from "../../../../learning/exercises/b1/masterclasses/lessons.json";
 import discovery from "../../../../learning/exercises/b1/grammar/corpus-discovery-v1.json";
+import wordParts from "../../../../learning/exercises/b1/grammar/word-parts-v1.json";
 import collocations from "../../../../learning/exercises/b1/grammar/corpus-collocations-v1.json";
 import photoRun from "../screens/PhotoSituationRun.tsx?raw";
 import practiceForms from "../../../../learning/exercises/b1/exam-patterns/practice-forms-v2.json";
@@ -39,7 +41,7 @@ const keyed = (node: unknown, found: Item[] = []): Item[] => {
   return found;
 };
 const BANKS: [string, unknown][] = [
-  ["long recordings", longListening], ["course recordings", courseAudio], ["novellas", novellas], ["conversation", talks], ["fast speech", fast], ["theme recordings", themeAudio],
+  ["long recordings", longListening], ["course recordings", courseAudio], ["novellas", novellas], ["conversation", talks], ["fast speech", fast], ["attitude", stance], ["theme recordings", themeAudio],
   ["filmed scenes", scenes], ["short recordings", shortRecordings], ["voice sentences", voices], ["video lessons", videos], ["reading library", library],
   ["reading pack and inference texts", [pack, inference]], ["the same in other words", paraphrase], ["masterclasses", masterclasses],
   ["practice exam", practiceForms], ...fullSets.map(([file, set]): [string, unknown] => [`full practice exam ${file.slice(-7, -5)}`, set]), ["what the examples have in common (Ukrainian)", [discovery, collocations]],
@@ -64,6 +66,22 @@ describe("the wording of the options does not give the key away (E03-G05)", () =
     const inKeys = share(items, i => ABSOLUTE.test(i.options[i.key]!));
     const wrong = items.flatMap(i => i.options.filter((__, n) => n !== i.key));
     expect(wrong.filter(o => ABSOLUTE.test(o)).length / wrong.length).toBeLessThanOrEqual(inKeys + 0.1);
+  });
+
+  // Three questions, keys always on three different places: whoever is sure of two answers has the third for nothing.
+  it.each([["conversation", talks], ["filmed scenes", scenes], ["attitude", stance], ["word parts", wordParts]] as [string, unknown][])("%s: two known answers do not tell where the third key stands", (_, bank) => {
+    const threes: number[][] = [];
+    const walk = (node: unknown): void => {
+      if (Array.isArray(node)) {
+        const keys = node.map(q => (q as { correct_index?: unknown } | null)?.correct_index);
+        if (keys.length === 3 && keys.every((k): k is number => typeof k === "number")) threes.push(keys);
+        node.forEach(walk);
+      } else if (node && typeof node === "object") Object.values(node).forEach(walk);
+    };
+    walk(bank);
+    expect(threes.length).toBeGreaterThanOrEqual(10);
+    expect(threes.filter(keys => new Set(keys).size === 3).length / threes.length).toBeLessThanOrEqual(0.4);   // by chance 2 of 9
+    expect(threes.filter(keys => new Set(keys).size === 1).length / threes.length).toBeLessThanOrEqual(0.2);
   });
 
   // «Куди? — saunaan…» over «місце, куди хтось іде»: the title of a set stands over its question.
