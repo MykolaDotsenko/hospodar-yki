@@ -16,6 +16,7 @@ import { countUk, whenUk } from "../ui/formatUk.ts";
 import { useSubScreen } from "../ui/useSubScreen.ts";
 import { Uk } from "./DiscoveryScreen.tsx";
 import type { R08Saving } from "./R08MissionScreen.tsx";
+import { OwnSpeechText } from "../ui/OwnSpeechText.tsx";
 
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 const RECORDINGS: [string, string, string] = ["запис", "записи", "записів"];
@@ -319,6 +320,7 @@ export function BriefRun({ set, mode, preview, onExit, exitLabel = "До спи�
       </>)}
 
       {phase === "done" && <OwnTextLook id="brief-look" texts={[session.reply?.answer ?? ""]} spoken />}
+      {phase === "done" && take && !session.reply?.answer && <OwnSpeechText id="brief-reply" url={take} level="h2" />}
       {phase === "done" && (
         <div className="feedback" role="status" data-testid="brief-done">
           <p>{preview ? "Перегляд завершено. Нічого не збережено." : "Збережено на цьому пристрої."}</p>

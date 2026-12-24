@@ -10,16 +10,22 @@ import { Icon } from "./icons.tsx";
  */
 export const OWN_TAKE_CONSENT_UK = "За бажанням: дозволяю записати мій голос лише в цій вкладці. Запис ніде не зберігається і нікуди не надсилається.";
 
+/** The sound behind each own take that can still be heard: it leaves memory together with its URL. */
+const sounds = new Map<string, Blob>();
+export const soundUrl = (sound: Blob) => { const url = URL.createObjectURL(sound); sounds.set(url, sound); return url; };
+export const dropSound = (url: string) => { sounds.delete(url); URL.revokeObjectURL(url); };
+export const soundOf = (url: string): Blob | null => sounds.get(url) ?? null;
+
 /** An own take's object URL; the previous one is revoked when replaced, the last one when its owner unmounts. */
 export function useTakeUrl(): readonly [string | null, (url: string | null) => void] {
   const [url, setUrl] = useState<string | null>(null);
   const current = useRef<string | null>(null);
   const set = useCallback((next: string | null) => {
-    if (current.current && current.current !== next) URL.revokeObjectURL(current.current);
+    if (current.current && current.current !== next) dropSound(current.current);
     current.current = next;
     setUrl(next);
   }, []);
-  useEffect(() => () => { if (current.current) URL.revokeObjectURL(current.current); current.current = null; }, []);
+  useEffect(() => () => { if (current.current) dropSound(current.current); current.current = null; }, []);
   return [url, set] as const;
 }
 
@@ -51,7 +57,7 @@ export function useTakeRecorder(onUrl: (url: string, sound: Blob) => void, maxMs
         release();
         if (!alive.current) return;                                                 // nothing outlives its owner
         const sound = new Blob(chunks, { type: r.mimeType || "audio/webm" });
-        onUrl(URL.createObjectURL(sound), sound);
+        onUrl(soundUrl(sound), sound);
         setState("idle");
       };
       recorder.current = r; r.start(); setState("recording");

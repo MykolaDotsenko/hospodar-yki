@@ -26,12 +26,14 @@ import { InstructionsAgain, InstructionsMeaning, InstructionsScreen } from "./Ex
 import { ExamLook } from "./ExamLook.tsx";
 import { ExamHistoryList, SKILL_UK } from "./ExamHistoryList.tsx";
 import { ExamCoverage } from "./ExamCoverage.tsx";
-import { RaterPackageButton } from "./RaterPackageButton.tsx";
+import { HumanReview, RaterNoteView, levelUk } from "./HumanReview.tsx";
+import { OwnSpeechText } from "../ui/OwnSpeechText.tsx";
+import { HelperRequest } from "../ui/HelperRequest.tsx";
 import { ExamKeyboardCheck } from "./ExamKeyboardCheck.tsx";
 import { ExamFormats } from "./ExamFormats.tsx";
 import { checkPoints, ExamReport, lookPoints, OwnCheck } from "./ExamReport.tsx";
 import { readyFormats } from "../content/simulation.ts";
-import { backFrom, examReport, ownMarksOf, withOwnMark, type OwnMarks } from "@hospodar/domain";
+import { backFrom, examReport, ownMarksOf, withOwnMark, type OwnMarks, type RaterReview } from "@hospodar/domain";
 import { YkiAudioGuide } from "./YkiAudioGuide.tsx";
 import { debouncedSave } from "../ui/leaveFlush.ts";
 
@@ -318,8 +320,9 @@ function ExamResults({ items, session, repository, voiceStore, heading, error, b
   const newRehearsal = useRef<HTMLButtonElement>(null);
   const [history, setHistory] = useState<ExamHistoryRecord[] | null>(null);
   const [marks, setMarks] = useState<OwnMarks>({}), [marksError, setMarksError] = useState<string | null>(null);
+  const [review, setReview] = useState<RaterReview | null>(null);
   const saves = useRef(Promise.resolve());
-  useEffect(() => { repository.history().then(h => { setHistory(h); setMarks(ownMarksOf(h.find(x => x.sessionId === session.sessionId)?.ownMarks)); }, () => setHistory([])); }, [repository, session.sessionId]);
+  useEffect(() => { repository.history().then(h => { const own = h.find(x => x.sessionId === session.sessionId); setHistory(h); setMarks(ownMarksOf(own?.ownMarks)); setReview(own?.raterReview ?? null); }, () => setHistory([])); }, [repository, session.sessionId]);
   const mark = (key: string, total: number) => (index: number, value: boolean) => {
     const next = withOwnMark(marks, key, total, index, value);
     setMarks(next);
@@ -327,6 +330,7 @@ function ExamResults({ items, session, repository, voiceStore, heading, error, b
     saves.current = saves.current.then(() => repository.saveOwnMarks(session.sessionId, next)).then(() => setMarksError(null), (e: unknown) => setMarksError((e as { code?: string }).code ?? "SAVE_FAILED"));
   };
   const report = useMemo(() => examReport(items, session, r.details, marks, session.practiceChoices?.partMinutes), [items, session, r, marks]);
+  const human = Object.fromEntries((["writing", "speaking"] as const).map(k => [k, (review?.items ?? []).flatMap(n => n.level && items.find(i => i.id === n.id)?.skill === k ? [levelUk(n.level)] : [])]));
   const plan = history ? retestPlan(history, examBlueprints.map(b => b.id), localDate(), setSizeOf) : null;
   const titleOf = (id: string | null | undefined) => examBlueprints.find(b => b.id === id)?.title_uk ?? "";
   // A large set has some forty answers: each part is a closed row, so the points, the weak spots and the advice stay near.
@@ -345,7 +349,7 @@ function ExamResults({ items, session, repository, voiceStore, heading, error, b
       <p className="eyebrow">03 · Симуляція YKI · <span lang="fi">harjoituskoe</span></p>
       <h1 id="ex-res" ref={heading} tabIndex={-1}><span lang="fi">Tulokset</span> · Результати</h1>
       <RecheckDue repository={repository} onJump={() => { newRehearsal.current?.scrollIntoView({ block: "center" }); newRehearsal.current?.focus(); }} />
-      <ExamReport report={report} onCheck={check} onImprove={onImprove} problems={[...new Set(r.details.flatMap(d => d.problem ? [d.problem] : []))]}>
+      <ExamReport report={report} human={human} onCheck={check} onImprove={onImprove} problems={[...new Set(r.details.flatMap(d => d.problem ? [d.problem] : []))]}>
         {plan?.retestOn && !plan.noneLeft && <p data-testid="exam-next-retest">Повторна перевірка на незнайомому наборі ({titleOf(plan.unseenBlueprint)}) — з {uaDate(plan.retestOn)}, через 14 днів.</p>}
         {plan?.noneLeft && <p className="muted" data-testid="exam-next-retest">Незнайомих наборів для цих навичок більше немає; повторна симуляція покаже знайомі завдання.</p>}
       </ExamReport>
@@ -392,7 +396,9 @@ function ExamResults({ items, session, repository, voiceStore, heading, error, b
                     {/* The attempt is over: the language of the own text is broken down here, never while it is being written. */}
                     {(it.skill === "writing" || it.skill === "speaking") && (session.answers[d.id] ?? "").trim() !== "" &&
                       <TextCheck id={`check-${d.id}`} testId="exam-text-check" level="h4" title="Розбір мови" text={session.answers[d.id]!} spoken={it.skill === "speaking"} />}
-                    {d.voice === "stored" && <StoredVoice receipt={session.voiceReceipts[d.id]!} voiceStore={voiceStore} onUnverified={() => onUnverified(d.id)} />}
+                    {d.voice === "stored" && <StoredVoice id={d.id} receipt={session.voiceReceipts[d.id]!} voiceStore={voiceStore} onUnverified={() => onUnverified(d.id)} />}
+                    {(it.skill === "writing" || it.skill === "speaking") && (session.answers[d.id] ?? "").trim() !== "" && <HelperRequest skill={it.skill} prompt={it.prompt} text={session.answers[d.id]!} />}
+                    {review?.items.some(n => n.id === d.id) && <RaterNoteView note={review.items.find(n => n.id === d.id)!} review={review} />}
                     {points.length > 0 && <OwnCheck id={d.id} points={points} question={!it.requiredPoints?.length} marks={marks} onMark={mark(d.id, points.length)} />}</li>;
                 })}
               </ol>
@@ -412,7 +418,7 @@ function ExamResults({ items, session, repository, voiceStore, heading, error, b
         </details>);
       })}
       <InstructionsMeaning data={instructionsOf(items, used, session.practiceChoices ?? null, session.timeLimitMinutes ?? 0)} onWords={onWords} />
-      <RaterPackageButton items={items} session={session} />
+      <HumanReview items={items} session={session} voiceStore={voiceStore} review={review} onReview={async next => { await repository.saveRaterReview(session.sessionId, next); setReview(next); }} />
       {error && <p className="feedback error" role="alert">Не вдалося очистити ({error}).</p>}
       {used && <ExamFidelity profile={used} compact />}
       <NewRehearsal busy={busy} buttonRef={newRehearsal} onNew={onNew} onHome={onHome}
@@ -584,10 +590,11 @@ function ExamSetup({ error, repository, onStart, onHome, instructions, onInstruc
 }
 
 /** After a durable finish: the learner may listen to their own stored answer — reviewable, never graded (E06). */
-function StoredVoice({ receipt, voiceStore, onUnverified }: { receipt: SpeakingReceipt; voiceStore: VoiceStore; onUnverified: () => void }) {
+function StoredVoice({ id, receipt, voiceStore, onUnverified }: { id: string; receipt: SpeakingReceipt; voiceStore: VoiceStore; onUnverified: () => void }) {
   const url = useVerifiedClip(receipt, voiceStore, onUnverified);
-  return url ? <figure className="player"><figcaption>Твій запис ({Math.max(1, Math.round(receipt.durationMs / 1000))} с) · без оцінки: оцінити може лише людина</figcaption>
-    <audio controls src={url} aria-label="Прослухати свою усну відповідь" /></figure> : null;
+  return url ? <><figure className="player"><figcaption>Твій запис ({Math.max(1, Math.round(receipt.durationMs / 1000))} с) · без оцінки: оцінити може лише людина</figcaption>
+    <audio controls src={url} aria-label="Прослухати свою усну відповідь" /></figure>
+    <OwnSpeechText id={id} url={url} level="h4" /></> : null;
 }
 
 const uaDate = (d: string) => d.split("-").reverse().join(".");
@@ -626,7 +633,7 @@ function NewRehearsal({ busy, buttonRef, onNew, onHome, ownTexts, ownVoices, pac
   if (asking) return (
     <div className="exam-new-confirm" data-testid="exam-new-confirm">
       <p ref={ask} tabIndex={-1}>Нова симуляція прибере цю з пристрою разом із твоїми відповідями — {what}. В історії лишиться тільки підсумок.
-        {packaged && " Письмо й говоріння можна спершу зберегти кнопкою «Завантажити пакет для викладача» вище."}</p>
+        {packaged && " Письмо й говоріння можна спершу зберегти кнопкою «Завантажити файл для оцінювання» вище."}</p>
       <div className="actions">
         <button type="button" className="btn" disabled={busy} onClick={onNew}>Так, почати нову</button>
         <button type="button" className="btn secondary" onClick={() => { setAsking(false); requestAnimationFrame(() => buttonRef.current?.focus()); }}>Скасувати</button>

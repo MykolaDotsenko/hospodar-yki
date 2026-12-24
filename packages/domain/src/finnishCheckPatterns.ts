@@ -12,7 +12,9 @@ const PLEASANT = set("kiva hauska vaikea helppo tärkeä hyvä mukava ihana mahd
 /** Verbs whose second verb stands in -mista, -masta or in the first infinitive. */
 const STOPS = set("lakata kieltäytyä välttyä"), FORBIDS = set("kieltää estää varoittaa"), LIKES_TO = set("tykätä rakastaa päättää luvata unohtaa muistaa toivoa haluta alkaa kannattaa");
 const TOY = set("nukke auto lelu palikka lego pikkuauto"), EVENT = set("kurssi koulu kokous tunti loma elokuva työ juhla kevät kesä talvi syksy lukukausi ohjelma konsertti kokoukset esitys");
-const PLACE_VERB = set("tavata nähdä odottaa istua seisoa"), HOLDS = set("tauko puhe kiire huoli kokous juhla luento päiväkirja esitelmä vapaa loma esitys ääni kirja yhteys silmä pää suu puoli huolto ero määrä");
+const PLACE_VERB = set("tavata nähdä odottaa istua seisoa");
+/** What one holds rather than likes: pidän tauon, pidän puheen. */
+export const HOLDS = set("tauko puhe kiire huoli kokous juhla luento päiväkirja esitelmä vapaa loma esitys ääni kirja yhteys silmä pää suu puoli huolto ero määrä");
 const OF_ALL = set("maailman suomen euroopan elämäni elämänsä luokan kaupungin vuoden");
 const NOT_PLAIN = set("valtavan hirveän kauhean kamalan erityisen melkoisen äärimmäisen suhteellisen ihmeellisen todellisen aikamoisen");
 const WITH_OWNER = set("kanssa luona luokse takia mielestä vieressä edessä takana puolesta");

@@ -12,7 +12,8 @@ import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
 import { Icon } from "../ui/icons.tsx";
 import { OwnTextLook } from "../ui/OwnTextLook.tsx";
-import { OWN_TAKE_CONSENT_UK, useTakeRecorder } from "../ui/OwnTake.tsx";
+import { OWN_TAKE_CONSENT_UK, dropSound, useTakeRecorder } from "../ui/OwnTake.tsx";
+import { OwnSpeechText } from "../ui/OwnSpeechText.tsx";
 
 type Snap = { state: LearnerState; revision: number };
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
@@ -46,7 +47,7 @@ export function SeriesRun({ repository, snapshot, onSaved, onExit, onAgain }: {
   const [saveState, setSaveState] = useState<"idle" | "saving" | "saved">("idle");
   const [takes, setTakes] = useState<Record<string, string>>({});
   const urls = useRef<string[]>([]);
-  useEffect(() => () => { urls.current.forEach(u => URL.revokeObjectURL(u)); }, []);
+  useEffect(() => () => { urls.current.forEach(dropSound); }, []);
   const busy = useRef(false);
   const heading = useRef<HTMLHeadingElement>(null);
   const seen = useRef(false);
@@ -89,6 +90,8 @@ export function SeriesRun({ repository, snapshot, onSaved, onExit, onAgain }: {
   /** Every situation was passed over: nothing to save, and the same five are still new next time. */
   function leaveEmpty() { try { seriesDrafts.clear(SERIES_DRAFT_ID); } catch { /* offered again */ } onExit(); }
 
+  // the newest answer that was recorded: the one in the new situation, else the last of the five
+  const spokenLast = run ? (run.again && takes[AGAIN + run.again.id]) ?? run.turns.map(t => takes[t.id]).filter(Boolean).pop() : undefined;
   const turn = run ? (run.phase === "again" ? run.again! : run.turns[run.at]!) : null;
   const item = turn ? seriesItem(turn.id)! : null;
   const n = run?.turns.length ?? items.length;
@@ -199,6 +202,7 @@ export function SeriesRun({ repository, snapshot, onSaved, onExit, onAgain }: {
           </ul>
           <p className="muted">Кроки позначаєш ти сам(а): це самоперевірка, а не оцінка й не рівень.</p>
           {run.mode === "written" && <OwnTextLook id="series-own" texts={[...run.turns.map(t => t.text), run.again?.text ?? ""].filter(Boolean)} spoken />}
+          {spokenLast && <OwnSpeechText id="series" url={spokenLast} />}
           <div className="feedback" role="status" data-testid="series-done">
             <p>Збережено на цьому пристрої. У наступній серії будуть інші ситуації.</p>
             <PhrasesScheduled count={run.marked.length} />

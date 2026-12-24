@@ -46,12 +46,19 @@ describe("«Розбір тексту»: rules on the device, no network, no gra
     ["on-adjective", "Onko mahdollinen tulla huomenna?", "Onko mahdollista tulla huomenna?"],
     ["travel", "Menen bussi töihin.", "Menen bussilla töihin."],
     ["predicate", "Huone on kylmää.", "Huone on kylmä."],
+    ["government", "Olen kiinnostunut suomen kieli.", "Olen kiinnostunut suomen kielestä."],
+    ["when", "Tulen maanantai töihin.", "Tulen maanantaina töihin."],
+    ["government", "Tutustuin naapurin poika.", "Tutustuin naapurin poikaan."],
   ];
   it.each(ONE)("%s: %s", (rule, wrong, right) => {
     const f = sure(wrong);
     expect(f.map(x => x.rule)).toContain(rule);
     expect(correctedText(wrong, f)).toBe(right);
     expect(marked(right)).toEqual([]);
+  });
+  it("a day that is itself the matter, and a stretch of time, are left as they are", () => {
+    for (const x of ["Sopisiko perjantai?", "Käykö sinulle maanantai?", "Mä menen töihin joka aamu, sopisiko perjantai", "Odotan hetken, että hän tulee.", "Ilmoittaudu viimeistään viikkoa ennen kurssia.", "Menen perjantai-iltana ravintolaan."])
+      expect(sure(x).filter(f => f.layer !== "tone").map(f => `${x} ${f.rule}`)).toEqual([]);
   });
   it("every rule has met a mistake it corrects", () => {
     const met = new Set([...set.wrong.map(x => x.text), ...ONE.map(x => x[1]), "Haluan ostaa pölynimurrin.", "Mä oon kotona.", "Hän opettaja."].flatMap(t => checkFinnish(t, lex).map(f => f.rule)));

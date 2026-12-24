@@ -5,7 +5,7 @@
  * v2 (additive): `history` — one summary per finished rehearsal, written in the SAME transaction as the finish.
  */
 import Dexie, { type Table } from "dexie";
-import { isPracticeExpired, ownMarksOf, type ExamSession, type ExamSkill, type OwnMarks } from "@hospodar/domain";
+import { isPracticeExpired, ownMarksOf, type ExamSession, type ExamSkill, type OwnMarks, type RaterReview } from "@hospodar/domain";
 import { StorageError } from "./learnerRepository.ts";
 
 export const EXAM_DB_NAME = "hospodar-yki:web-exam:v1";
@@ -20,6 +20,8 @@ export interface ExamHistoryRecord {
   profileId?: string; profileHash?: string;
   /** The learner's own check of the answers without a key, made after the finish (examReport.ts); never a mark. */
   ownMarks?: OwnMarks;
+  /** What a person the learner sent the answers to wrote back (raterPackage.ts); that person's judgement, never the app's. */
+  raterReview?: RaterReview;
 }
 
 class ExamDb extends Dexie {
@@ -42,6 +44,8 @@ export interface ExamRepository {
   history(): Promise<ExamHistoryRecord[]>;
   /** Keeps the learner's own check with the finished attempt's summary; the finished checkpoint itself never changes. */
   saveOwnMarks(sessionId: string, marks: OwnMarks): Promise<void>;
+  /** Keeps (or with null removes) the review a person wrote about the finished attempt. */
+  saveRaterReview(sessionId: string, review: RaterReview | null): Promise<void>;
   /** LEARN-16 control for exam data: erase the current rehearsal AND all history in one transaction (CAS), then verify. */
   eraseAll(expectedRevision: number): Promise<void>;
 }
@@ -156,6 +160,18 @@ export function createExamRepository(dbName: string = EXAM_DB_NAME, now: () => D
         });
         if (JSON.stringify((await db.history.get(sessionId))?.ownMarks) !== JSON.stringify(clean))
           throw new StorageError("READBACK_MISMATCH", "Own marks differ from persisted data");
+      } catch (e) { throw mapError(e); }
+    },
+    async saveRaterReview(sessionId, review) {
+      try {
+        await db.transaction("rw", db.history, async () => {
+          const record = await db.history.get(sessionId);
+          if (!record) throw new StorageError("NOT_IN_HISTORY", "This rehearsal is not in the history");
+          const { raterReview: _, ...rest } = record;
+          await db.history.put(review ? { ...rest, raterReview: review } : rest);
+        });
+        if (JSON.stringify((await db.history.get(sessionId))?.raterReview ?? null) !== JSON.stringify(review))
+          throw new StorageError("READBACK_MISMATCH", "The review differs from persisted data");
       } catch (e) { throw mapError(e); }
     },
     async history() {

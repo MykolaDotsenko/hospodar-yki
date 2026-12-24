@@ -3,6 +3,7 @@ import { speakingPhase, voiceEvidenceOf, type ExamItem, type ExamSession, type S
 import type { ExamEvent } from "../exam/examMachine.ts";
 import type { VoiceStore } from "../storage/voiceStore.ts";
 import { Icon } from "../ui/icons.tsx";
+import { dropSound, soundUrl } from "../ui/OwnTake.tsx";
 
 /**
  * E06 speaking answer in the practice EXAM (port of the legacy app/exam.mjs flow):
@@ -28,10 +29,10 @@ export function useVerifiedClip(receipt: SpeakingReceipt | undefined, voiceStore
     void voiceStore.verifyClip(receipt).then(v => {
       if (!live) return;
       if (!v.verified || !v.data) { cb.current(); return; }
-      made = URL.createObjectURL(new Blob([v.data], { type: v.mimeType ?? receipt.mimeType }));
+      made = soundUrl(new Blob([v.data], { type: v.mimeType ?? receipt.mimeType }));
       setUrl(made);
     });
-    return () => { live = false; if (made) URL.revokeObjectURL(made); };
+    return () => { live = false; if (made) dropSound(made); };
   }, [receipt, voiceStore]);
   return url;
 }

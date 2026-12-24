@@ -16,6 +16,7 @@ import { whenUk } from "../ui/formatUk.ts";
 import { useSubScreen } from "../ui/useSubScreen.ts";
 import { Uk } from "./DiscoveryScreen.tsx";
 import type { R08Saving } from "./R08MissionScreen.tsx";
+import { OwnSpeechText } from "../ui/OwnSpeechText.tsx";
 
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 /** A story takes a minute or two; a take is cut off after three minutes and heard only in this tab. */
@@ -393,6 +394,7 @@ export function ToldRun({ set, mode, preview, onExit, exitLabel = "До спис
         <Told title={check ? "Сьогодні:" : "Другий раз:"} text={session.toldAgain?.answer || session.told!.answer} />
         <OwnTextLook id="told-look" texts={[session.toldAgain?.answer || session.told!.answer]} spoken />
       </>}
+      {phase === "done" && take && !session.toldAgain?.answer && <OwnSpeechText id="told-speech" url={take} level="h2" />}
       {phase === "done" && (
         <div className="actions">
           {learner && saving!.onNext && <button type="button" className="btn" onClick={saving!.onNext}>Наступна історія</button>}

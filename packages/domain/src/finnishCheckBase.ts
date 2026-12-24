@@ -33,6 +33,8 @@ export const ends = (t: Tok | undefined): boolean => !t || /[.,;:!?)\n…]/.test
 export const like = (from: string, to: string): string => /^[A-ZÅÄÖ]/.test(from) ? to[0]!.toUpperCase() + to.slice(1) : to;
 
 /* ---------- closed lists ---------- */
+/** How long, or how long before: odotan hetken, viikkoa ennen kurssia. */
+export const SPAN = set("hetki sekunti minuutti tunti päivä viikko kuukausi vuosi");
 export const TIME = set("viikko tunti hetki päivä vuosi minuutti kuukausi kerta aika ilta aamu yö kesä talvi syksy kevät viikonloppu vuorokausi sekunti maanantai tiistai keskiviikko torstai perjantai lauantai sunnuntai metri kilometri euro aamupäivä iltapäivä vuosi arkipäivä joulu");
 export const WEEKDAY = set("maanantai tiistai keskiviikko torstai perjantai lauantai sunnuntai");
 export const MONTH = set("tammikuu helmikuu maaliskuu huhtikuu toukokuu kesäkuu heinäkuu elokuu syyskuu lokakuu marraskuu joulukuu");

@@ -18,6 +18,8 @@ import { useSubScreen } from "../ui/useSubScreen.ts";
 import type { R08Saving } from "./R08MissionScreen.tsx";
 import { SpeakTurn } from "./SpeakTurn.tsx";
 import { cap, OwnText } from "./taskRun.tsx";
+import { OwnSpeechText } from "../ui/OwnSpeechText.tsx";
+import { OwnTextLook } from "../ui/OwnTextLook.tsx";
 
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 /** Two minutes are plenty for any turn of this talk. */
@@ -395,7 +397,8 @@ export function ListenersRun({ set, mode, preview, onExit, exitLabel = "До с�
           {learner && !check && savedDue && <p>{cap(whenUk(savedDue, localDate()))} — нова справа і два нові слухачі, без підказок.</p>}
           {learner && check && <p>Цей набір завершено.</p>}
         </div>
-        {written && <><h2>Твоя відповідь другому слухачеві</h2><OwnText fi={(session.again ?? session.b!).text} /></>}
+        {written && <><h2>Твоя відповідь другому слухачеві</h2><OwnText fi={(session.again ?? session.b!).text} /><OwnTextLook id="listeners-look" texts={[(session.again ?? session.b!).text]} spoken /></>}
+        {(own.takes[AGAIN] ?? own.takes[OFFICE]) && <OwnSpeechText id="listeners" url={(own.takes[AGAIN] ?? own.takes[OFFICE])!.url} />}
         <div className="actions">
           {learner && saving!.onNext && <button type="button" className="btn" onClick={saving!.onNext}>Наступна справа</button>}
           <button type="button" className={learner && saving!.onNext ? "btn secondary" : "btn"} onClick={onExit}>{exitLabel}</button>

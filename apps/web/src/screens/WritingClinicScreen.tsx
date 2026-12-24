@@ -11,6 +11,7 @@ import { FAMILIES, familyInfo, workshopItems } from "../content/workshop.ts";
 import { clinicPayload, validClinicDraft } from "../storage/clinicDraft.ts";
 import type { ClinicDraftRow, LearnerRepository } from "../storage/learnerRepository.ts";
 import { writeFailureAdvice } from "../storage/browserStorageHealth.ts";
+import { HelperRequest } from "../ui/HelperRequest.tsx";
 import { Eyebrow, ThresholdRoute } from "../ui/MissionChrome.tsx";
 import { TrustNote } from "../ui/TrustNote.tsx";
 import { StepUp } from "./StepUp.tsx";
@@ -491,6 +492,7 @@ function Clinic({ item, repository, snapshot, initialDraft, onSaved, onExit, onH
             const next = workshopStatus(snap.current.state, FAMILIES, workshopItems, localDate()).find(f => f.family === family)?.set[0];
             return next ? { label: familyInfo(family).title_uk, open: () => onPractice(next) } : null;
           })} />
+          <HelperRequest skill="writing" prompt={item.prompt_fi} text={s.rewrite} />
           <div className="actions"><button type="button" className="btn" onClick={onExit}>{exitLabel ?? "До списку завдань"}</button></div>
         </div>
       )}

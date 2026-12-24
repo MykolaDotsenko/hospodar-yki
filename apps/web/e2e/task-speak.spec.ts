@@ -134,6 +134,7 @@ test("from a task to an answer: every asked thing is found first, the answer is 
   await expect(done).toContainText("У завданні знайдено 2 з 3 прохань. Кому й яким тоном: правильно.");
   await expect(done).toContainText("У твоїй відповіді, за твоєю позначкою: 2 з 3, після доповнення 3 з 3.");
   expect(await mics(page)).toEqual([3, 3, 3]);
+  await expect(page.getByTestId("speech-text").getByRole("button", { name: "Моє мовлення — текстом" })).toBeVisible();   // the last take can be written down and broken down
   const s = await stored(page);
   expect(s.rows).toEqual([expect.objectContaining({ taskId: `${set.id}-1`, skill: "speaking", status: "ungraded", response: "[said aloud, not recorded here]" })]);
   expect(s.attempts[0]).toMatchObject({ taskId: set.id, transferText: "[said aloud]" });

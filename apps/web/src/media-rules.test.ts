@@ -54,6 +54,7 @@ const RAW: { file: string; tag: "audio" | "video"; context: MediaContext; e2e: s
   { file: "screens/TaskSpeakRun.tsx", tag: "audio", context: "own-recording", e2e: "", why: "the own answer to a speaking task, heard to see whether everything asked for is in it, on request, only in the tab" },
   { file: "screens/TwoListenersRun.tsx", tag: "audio", context: "own-recording", e2e: "", why: "the own answers to two listeners, heard to see how each was spoken to and what each was told, on request, only in the tab" },
   { file: "ui/OwnTake.tsx", tag: "audio", context: "own-recording", e2e: "", why: "the learner's own take (an echo phrase, a spoken practice answer, a role-play), played back on request, only in the tab" },
+  { file: "ui/OwnSpeechText.tsx", tag: "audio", context: "own-recording", e2e: "", why: "the own recording while its words are written down, whole only when its silences cannot be found, on request" },
   { file: "screens/ThreeTellings.tsx", tag: "audio", context: "own-recording", e2e: "", why: "a round just told, heard again with its long stops, on request, only in the tab" },
   { file: "screens/ThreeTellings.tsx", tag: "audio", context: "own-recording", e2e: "", why: "the rounds side by side at the end, on request, only in the tab" },
   { file: "screens/PracticeScreen.tsx", tag: "audio", context: "own-recording", e2e: "", why: "the own spoken practice answer again beside the model, on request, only in the tab" },

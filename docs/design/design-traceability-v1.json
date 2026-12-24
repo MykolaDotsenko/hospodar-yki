@@ -2912,6 +2912,14 @@
         {
           "file": "apps/web/e2e/writing-clinic.spec.ts",
           "contains": "IV-REQ-07 writing clinic: own draft first → spot issues → model after attempt → rewrite diff → new task without model, all ungraded"
+        },
+        {
+          "file": "apps/web/e2e/own-speech.spec.ts",
+          "contains": "a person's rating (TZ-EXAM-16): one file with the answers, the recording only when ticked, and a form; the saved review comes back to its answers as that person's opinion and stays after a reload"
+        },
+        {
+          "file": "packages/domain/test/rater-package.test.ts",
+          "contains": "the person's review is read back for the same attempt only; unknown answers and choices are dropped, never guessed"
         }
       ]
     },
@@ -4476,6 +4484,10 @@
         {
           "file": "apps/web/e2e/exam.spec.ts",
           "contains": "after the finish an open answer can be read again — the learner's own words with their line breaks and a word count, in view beside the points to check and foldable; never before the finish, never for a choice or an empty answer"
+        },
+        {
+          "file": "apps/web/e2e/own-speech.spec.ts",
+          "contains": "own speech as text (LEARN-10): after the attempt the recording is heard part by part and written down, then broken down as speech; dictation only on an own tick; nothing is stored or called a level"
         }
       ]
     },
@@ -4492,6 +4504,10 @@
         {
           "file": "packages/domain/test/diagnostic.test.ts",
           "contains": "speaking accepts a text plan or a session-only voice flag; empty is refused; audio is never in evidence"
+        },
+        {
+          "file": "apps/web/e2e/own-speech.spec.ts",
+          "contains": "own speech as text (LEARN-10): after the attempt the recording is heard part by part and written down, then broken down as speech; dictation only on an own tick; nothing is stored or called a level"
         }
       ]
     },
@@ -4540,6 +4556,10 @@
         {
           "file": "apps/web/e2e/data.spec.ts",
           "contains": "LEARN-16/WEB-07: my data — verified JSON export, then separate typed-confirmation erase of EXAM and LEARN"
+        },
+        {
+          "file": "apps/web/e2e/own-speech.spec.ts",
+          "contains": "a person's rating (TZ-EXAM-16): one file with the answers, the recording only when ticked, and a form; the saved review comes back to its answers as that person's opinion and stays after a reload"
         }
       ],
       "note": "Legal review of consent wording not done."
@@ -4549,7 +4569,7 @@
       "source": "research/pedagogy/31-r04-speaking-writing-human-calibrated-assessment-2026-10.md",
       "summary": "ASR model version, WER and subgroup fairness checks before release",
       "status": "NOT_YET",
-      "plan": "Only if ASR is ever added; the product has none today."
+      "plan": "Only if a recogniser is ever packaged. The browser's own dictation is an optional draft the learner corrects; its version and errors are not ours to state, so nothing is judged by it."
     },
     {
       "id": "R4-14",
@@ -7435,9 +7455,17 @@
         {
           "file": "apps/web/e2e/two-listeners.spec.ts",
           "contains": "two listeners in writing: whoever cannot speak aloud writes, opens the question as text, and gets the same second attempt; an unfinished run comes back after a reload"
+        },
+        {
+          "file": "apps/web/e2e/own-speech.spec.ts",
+          "contains": "own speech as text (LEARN-10): after the attempt the recording is heard part by part and written down, then broken down as speech; dictation only on an own tick; nothing is stored or called a level"
+        },
+        {
+          "file": "packages/domain/test/own-speech.test.ts",
+          "contains": "own speech: the recording is cut only at its own silences, into parts short enough to write down"
         }
       ],
-      "gap": "Consent + text fallback + role-play plan exist. Since 19.12.2026 the learner may record the own spoken answer in the speaking practice cards (reaction, opinion) and the dialogue role-play — only after the own consent tick, only in this tab (never stored, sent or scored) — and hears it again beside the model or beside «Ти сказав(ла)» when the condition changes, then records the new reply; withdrawing the consent removes the take. Since 22.12.2026 the same optional recording runs through a series of five situations: one take per answer, heard again before the model. Since 23.12.2026 the delayed speaking checks (day 7, 14, 30) are answered aloud too, with the own take heard again beside the task points. The same day the three tellings of an opinion can be recorded round by round and heard again with their longest stops (fluency-432). The same day «Розмова телефоном» took turns by voice: the partner's recorded line, the own answer at once (one take per turn, only in the tab), the next line; the partner does not react to what was said. Still missing: any feedback on the recording (no ASR, no human listener — R04: no raw-audio access, no assessment), and real-device microphone tests. The same day «Від завдання до відповіді» (24 situations) lets the learner hear the own take and mark which of the asked things are in it, then say what was missing; the mark is the learner's own."
+      "gap": "Consent + text fallback + role-play plan exist. Since 19.12.2026 the learner may record the own spoken answer in the speaking practice cards (reaction, opinion) and the dialogue role-play — only after the own consent tick, only in this tab (never stored, sent or scored) — and hears it again beside the model or beside «Ти сказав(ла)» when the condition changes, then records the new reply; withdrawing the consent removes the take. Since 22.12.2026 the same optional recording runs through a series of five situations: one take per answer, heard again before the model. Since 23.12.2026 the delayed speaking checks (day 7, 14, 30) are answered aloud too, with the own take heard again beside the task points. The same day the three tellings of an opinion can be recorded round by round and heard again with their longest stops (fluency-432). The same day «Розмова телефоном» took turns by voice: the partner's recorded line, the own answer at once (one take per turn, only in the tab), the next line; the partner does not react to what was said. 24.12.2026: after the answer the learner writes the own recording down part by part and gets the same breakdown as for writing; a person may listen when the learner adds the recording to the file for them. Still missing: any feedback on pronunciation, a trained listener, and real-device microphone tests. The same day «Від завдання до відповіді» (24 situations) lets the learner hear the own take and mark which of the asked things are in it, then say what was missing; the mark is the learner's own."
     },
     {
       "id": "LEARN-11",
@@ -7504,9 +7532,13 @@
         {
           "file": "packages/domain/test/finnish-check.test.ts",
           "contains": "marks nothing in 260 correct sentences"
+        },
+        {
+          "file": "apps/web/e2e/own-speech.spec.ts",
+          "contains": "a ready request to a helper outside the app: the task, the own text and what to ask; the app sends nothing and calls a named level a guess"
         }
       ],
-      "gap": "«Розбір тексту» sees about half of the mistakes in whole learner texts its rules have not met (71 of 141 in a kept-aside half; the texts are AI-written, not a learner corpus), the same after every LEARN task that ends in the learner's own Finnish; content, style and rarer forms get no feedback without a person. No human review flow. 23.12.2026: «Від завдання до тексту» (24 tasks) lets the learner find what a Finnish task asks for, show each asked thing in the own text and add what is missing; whether the sentence really does it is the learner's own mark. 24.12.2026: «Фрази для листа» adds tone: six phrases for two readers typed from memory, then a letter; a phrase the bank does not know is never called wrong, and nobody judges the tone of the letter. 24.12.2026: «Від свого до загального» asks for a short own answer, shows how one author's answer grew, and asks for the own answer again, wider; the app compares only the single sentences, nobody rates the text."
+      "gap": "«Розбір тексту» sees about half of the mistakes in whole learner texts its rules have not met (71 of 141 in a kept-aside half; the texts are AI-written, not a learner corpus), the same after every LEARN task that ends in the learner's own Finnish; content, style and rarer forms get no feedback without a person. 24.12.2026: a person's opinion on a simulation's answers can be asked for in a file and kept beside them; the writing workshop has only the partner's questions and a ready request to copy. 23.12.2026: «Від завдання до тексту» (24 tasks) lets the learner find what a Finnish task asks for, show each asked thing in the own text and add what is missing; whether the sentence really does it is the learner's own mark. 24.12.2026: «Фрази для листа» adds tone: six phrases for two readers typed from memory, then a letter; a phrase the bank does not know is never called wrong, and nobody judges the tone of the letter. 24.12.2026: «Від свого до загального» asks for a short own answer, shows how one author's answer grew, and asks for the own answer again, wider; the app compares only the single sentences, nobody rates the text."
     },
     {
       "id": "LEARN-12",
@@ -15153,7 +15185,7 @@
         },
         {
           "file": "packages/domain/test/rater-package.test.ts",
-          "contains": "rater package HTML: self-contained, every learner text escaped, the voice recording stays on the device, the rating left empty"
+          "contains": "rater package HTML: self-contained, every learner text escaped, a recording only when it was added, the rating left empty"
         },
         {
           "file": "apps/web/e2e/exam.spec.ts",
@@ -15919,7 +15951,7 @@
     {
       "id": "human-anchor-calibration",
       "status": "NOT_YET",
-      "plan": "Blind double-marked S2 anchor set for writing/speaking (R04). Until then every production stays ungraded.",
+      "plan": "Blind double-marked anchor set for writing and speaking (R04). One person's opinion can already be asked for in a form and kept beside the answer, but a single rater is no calibration; every production stays without an app level.",
       "blocked_by": "HUMAN_RATERS_OR_STUDY"
     },
     {
@@ -16793,6 +16825,10 @@
         {
           "file": "apps/web/src/content/release.test.ts",
           "contains": "p.negotiation > 0 && p.peerSheet"
+        },
+        {
+          "file": "apps/web/e2e/own-speech.spec.ts",
+          "contains": "a person's rating (TZ-EXAM-16): one file with the answers, the recording only when ticked, and a form; the saved review comes back to its answers as that person's opinion and stays after a reload"
         }
       ],
       "gap": "Mechanism built in the LEARN writing clinic (apps/web/src/screens/PeerReview.tsx, packages/domain/src/peerReview.ts): once the own text is frozen, the learner may send a plain-text sheet — the task, its points, the own text and six questions in Ukrainian and Finnish (content → form → strength; mark places, do not correct, no score) — to a partner or teacher of their choice through the device's share sheet or clipboard; the app sends nothing, and the sheet carries no model, key or name. While waiting, the workshop keeps the frozen text and the model stays closed. At the rewrite the partner's answer can be pasted beside the own text for that session only (never stored), with a reminder that peer advice can be wrong; the author revises, and the new situation stays independent. Not built / not possible in code: the partner is a real person the app cannot provide; the questions (learning/exercises/b1/high-yield/peer-review-prompts-v1.json) are proofread by the AI language editor; no moderation of the partner's accuracy beyond comparing with the model; the method's measure — a new text 7–14 days later rated independently — needs human raters. No learning effect is claimed.",
@@ -17606,8 +17642,18 @@
     },
     {
       "id": "uncertainty-aware-asr",
-      "status": "EXCLUDED",
-      "reason": "R04: no validated Finnish L2 ASR; speech stays ungraded with consented local recording only."
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "file": "apps/web/e2e/own-speech.spec.ts",
+          "contains": "own speech as text (LEARN-10): after the attempt the recording is heard part by part and written down, then broken down as speech; dictation only on an own tick; nothing is stored or called a level"
+        },
+        {
+          "file": "packages/domain/test/own-speech.test.ts",
+          "contains": "own speech: only words, seconds and silences are counted — no level, no norm"
+        }
+      ],
+      "gap": "The browser's own recognition is only an optional draft the learner corrects, after an own tick that names where the voice goes; nothing is judged by it. No recogniser is packaged, its errors on learners' Finnish are not measured here, and doubtful words are not marked."
     },
     {
       "id": "strategic-audio-notes",

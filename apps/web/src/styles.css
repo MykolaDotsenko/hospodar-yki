@@ -618,6 +618,8 @@ html[data-mode="exam"] .panel.exam .eyebrow { color: var(--navy); }
 .cue-state { font-weight: 700; }
 .cue-list > li[data-changed="yes"] .cue-own .learning-cue { text-decoration: line-through; }
 /* «Розбір твого тексту»: the text with numbered places, then one ruled row for each */
+.speech-text { margin: var(--space-base) 0; padding-top: var(--space-sm); border-top: 2px solid var(--ink); }
+.speech-text p { margin: var(--space-xs) 0; }
 .check-text { white-space: pre-line; line-height: 1.8; }
 .check-text mark { background: var(--cue-bg); color: var(--cue-text); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .check-text sup { font-weight: 700; margin-left: 2px; line-height: 1; }

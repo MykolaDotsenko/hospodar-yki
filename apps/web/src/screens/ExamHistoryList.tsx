@@ -2,6 +2,7 @@
  * The finished-rehearsal history list, on its own so «Мій прогрес» can show it without loading the exam engine
  * (the exam screen is loaded only when opened).
  */
+import { levelUk } from "./HumanReview.tsx";
 import { repeatedSkills, type ExamItem, type ExamSkill } from "@hospodar/domain";
 import { examBlueprints } from "../content/exam.ts";
 import type { ExamHistoryRecord } from "../storage/examRepository.ts";
@@ -26,6 +27,8 @@ export function ExamHistoryList({ history }: { history: ExamHistoryRecord[] | nu
                 return `${SKILL_UK[k]}: ${[b.objective ? `${b.correct}/${b.objective} із ключем` : "", b.ungraded ? `${b.ungraded} без оцінки` : "",
                   b.unheard ? `${b.unheard} не враховано (запис не прозвучав)` : "", b.unanswered ? `${b.unanswered} без відповіді` : ""].filter(Boolean).join(", ")}`;
               }).join(" · ") || "без відповідей"}
+              {h.raterReview && <details className="why" data-testid="history-review"><summary>Відгук людини{h.raterReview.rater && ` · ${h.raterReview.rater}`}</summary>
+                <ul>{h.raterReview.items.map(n => <li key={n.id}>{[n.level && `рівень, на думку людини: ${levelUk(n.level)}`, n.fix && `виправити насамперед: ${n.fix}`, !n.fix && n.good && `вийшло добре: ${n.good}`].filter(Boolean).join("; ")}</li>)}</ul></details>}
               <br /><small className="muted">Версія завдань: {h.contentVersion}. Не прогноз складання YKI.</small>
             </li>
           ))}

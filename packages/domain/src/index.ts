@@ -36,6 +36,7 @@ export * from "./graduated.ts";
 export * from "./dictogloss.ts";
 export * from "./fluency.ts";
 export * from "./speechPauses.ts";
+export * from "./ownSpeech.ts";
 export * from "./mediation.ts";
 export * from "./review.ts";
 export * from "./release.ts";

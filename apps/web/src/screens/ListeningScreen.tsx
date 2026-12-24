@@ -27,6 +27,7 @@ import { wordCards } from "../content/words.ts";
 import { debouncedSave } from "../ui/leaveFlush.ts";
 import { DiscardDraft } from "../ui/DiscardDraft.tsx";
 import { useSubScreen } from "../ui/useSubScreen.ts";
+import { OwnSpeechText } from "../ui/OwnSpeechText.tsx";
 
 const QUESTIONS = ["питання", "питання", "питань"] as const;
 /** From this length on the screen advises listening in parts (an editorial threshold, not a measured one). */
@@ -265,6 +266,7 @@ function OwnTurn({ lesson }: { lesson: LiveVoice }) {
       <p className="muted">Говори 1–2 хвилини, фінською. Оцінки немає; запис, якщо захочеш, лишається тільки в цій вкладці.</p>
       <OwnTakeRecorder consent={consent} onConsent={setConsent} url={url} onUrl={setUrl} maxMs={150_000} audioLabel="Твоя розповідь"
         hint="Послухай себе: чи зрозуміло, хто, що й чому? Можна сказати ще раз." deniedHint="Можна просто сказати вголос." />
+      {url && <OwnSpeechText id="own-turn-text" url={url} />}
     </section>
   );
 }

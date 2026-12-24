@@ -4,7 +4,7 @@
  * negation before other words, objects of verbs that always take the partitive. Same terms as in finnishCheckPatterns.ts.
  */
 import type { Reading } from "./finnishLexicon.ts";
-import { ends, every, finite, LANGUAGE, lemmaIs, like, near, nominal, set, some, CONJ, WEEKDAY, type Kit } from "./finnishCheckBase.ts";
+import { ends, SPAN, every, finite, LANGUAGE, lemmaIs, like, near, nominal, set, some, CONJ, WEEKDAY, type Kit } from "./finnishCheckBase.ts";
 
 const COUNTED = set("euro sentti vuosi kuukausi viikko päivä tunti minuutti kerta henki kilo litra metri kilometri lapsi huone sivu");
 const NUMBER = set("kaksi kolme neljä viisi kuusi seitsemän kahdeksan yhdeksän kymmenen kaksitoista viisitoista kaksikymmentä kolmekymmentä");
@@ -13,6 +13,8 @@ const PART: Readonly<Record<string, string>> = { aamu: "aamulla", ilta: "illalla
 /** «Коли?» with tämä: tällä viikolla, tänä iltana. */
 const THIS: Readonly<Record<string, string>> = { viikko: "tällä viikolla", kuukausi: "tässä kuussa", vuosi: "tänä vuonna", kesä: "tänä kesänä", syksy: "tänä syksynä", talvi: "tänä talvena", kevät: "tänä keväänä", ilta: "tänä iltana", aamu: "tänä aamuna", viikonloppu: "tänä viikonloppuna" };
 /** Verbs whose object is always in the partitive. */
+/** The part of the day after the name of a day: perjantai aamulla is another mistake. */
+const DAYTIME = /^(aamulla|illalla|yöllä|päivällä|aamuna|iltana)$/;
 const ALWAYS_PART = set("ihmetellä rakastaa odottaa auttaa arvostaa suositella pelätä harrastaa kuunnella katsella vihata kaivata ajatella");
 /** Verbs that put a thing somewhere: samaan säiliöön, not samassa säiliössä. */
 const PUT = set("heittää laittaa panna");
@@ -41,7 +43,8 @@ export function general(kit: Kit, i: number): void {
   if (/^(viime|ensi)$/.test(k.low) && n?.low === "yö" && near(k, n)) put("last-week", "form", n, n, "yönä", "yö");
   if (/^(eilen|huomenna|tänään|maanantaina|tiistaina|keskiviikkona|torstaina|perjantaina|lauantaina|sunnuntaina)$/.test(k.low) && n && PART[n.low] && near(k, n) && !lemmaIs(t[i + 2], "olla") && !before.some(x => some(x, r => r.lemma === "olla"))) put("when", "form", n, n, PART[n.low], n.low);
   if (k.low === "tämä" && n && THIS[n.low] && near(k, n) && (ends(n) || t[i + 2] === undefined) && before.some(x => some(x, r => finite(r) || r.cls === "neg")) && !before.some(x => some(x, r => /^(olla|sopia|tulla)$/.test(r.lemma)))) put("when", "form", k, n, THIS[n.low], n.low);
-  if (WEEKDAY.has(k.low) && p && near(p, k) && every(p, r => r.cls === "verb") && some(p, r => r.tag.startsWith("imp")) && (ends(k) || /^(kello|klo)$/.test(n?.low ?? ""))) put("when", "form", k, k, recast(k, "sg.ess"), k.low);
+  if (every(k, r => WEEKDAY.has(r.lemma) && r.tag === "sg.nom") && p && near(p, k) && (acts(i - 1) && some(p, r => finite(r) && /(sg1|sg2|pl1|pl2)$/.test(r.tag) && !/^(sopia|käydä|olla|valita|ehdottaa)$/.test(r.lemma)) || some(p, r => r.tag === "inf1") && before.some(x => some(x, r => finite(r) && /(sg1|sg2|pl1|pl2)$/.test(r.tag)))) && near(k, n) && every(n, r => r.cls === "noun" && /\.(ill|ine|ade|all|ela)$/.test(r.tag)) && !DAYTIME.test(n!.low)) put("when", "form", k, k, recast(k, "sg.ess"), k.low);
+  if (WEEKDAY.has(k.low) && p && near(p, k) && every(p, r => r.cls === "verb") && some(p, r => r.tag.startsWith("imp")) && !some(p, r => r.lemma === "käydä") && (ends(k) || /^(kello|klo)$/.test(n?.low ?? ""))) put("when", "form", k, k, recast(k, "sg.ess"), k.low);
   if (k.low === "asti" && p && near(p, k) && UNTIL[p.low] && /^(kello|klo)$/.test(t[i - 2]?.low ?? "")) put("clock", "form", p, p, UNTIL[p.low], p.low);
   if (/^\d{1,2}$/.test(k.text) && /^\.\s+$/.test(k.after) && n && every(n, r => /kuu$/.test(r.lemma) && r.tag === "sg.ine")) put("when", "form", n, n, recast(n, "sg.par"), n.r[0]!.lemma);
 
@@ -60,7 +63,7 @@ export function general(kit: Kit, i: number): void {
   /* --- objects --- */
   if (ALWAYS_PART.has(act) && (verb || inf) && near(k, n)) {
     if (/^(tämän|sen|tuon|hänet|heidät|minut|sinut|meidät|teidät|minun|sinun|hänen)$/.test(n!.low) && stop(i + 1)) put("government", "form", n!, n!, recast(n!, `${n!.r[0]!.tag.slice(0, 2)}.par`, r => r.cls === "pron"), act);
-    else { const q = phrase(i + 1); if (q && inCase(q, "nom gen") && alone(q) && stop(q.b) && q.head.every(r => r.cls === "noun" && !r.poss) && !t[q.a]!.cap && (before.some(x => some(x, r => /nom$/.test(r.tag))) || !/sg3$/.test(verb?.tag ?? "sg3"))) put("government", "form", t[q.a]!, t[q.b]!, turn(q, "par"), act); }
+    else { const q = phrase(i + 1); if (q && inCase(q, "nom gen") && alone(q) && stop(q.b) && q.head.every(r => r.cls === "noun" && !r.poss) && !q.head.some(r => SPAN.has(r.lemma)) && !t[q.a]!.cap && (before.some(x => some(x, r => /nom$/.test(r.tag))) || !/sg3$/.test(verb?.tag ?? "sg3"))) put("government", "form", t[q.a]!, t[q.b]!, turn(q, "par"), act); }
   }
   if (/^(löytää|nähdä|ottaa|ostaa|tuoda|viedä|palauttaa|korjata|tehdä)$/.test(act) && verb && n?.low === "se" && near(k, n) && p && some(p, r => /nom$/.test(r.tag)) && (stop(i + 1) || every(m, r => /\.(ade|ess|ine)$/.test(r.tag)))) put("object", "form", n, n, "sen", "se");
   if (act === "kutsua" && near(k, n) && /^(minulle|sinulle|hänelle|meille|teille|heille)$/.test(n!.low)) put("object", "form", n!, n!, recast(n!, `${n!.r[0]!.tag.slice(0, 2)}.acc`, r => r.cls === "pron"), "kutsua");

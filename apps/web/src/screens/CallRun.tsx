@@ -20,6 +20,7 @@ import { useSubScreen } from "../ui/useSubScreen.ts";
 import { HOW, Slip } from "./BriefRun.tsx";
 import { Uk } from "./DiscoveryScreen.tsx";
 import type { R08Saving } from "./R08MissionScreen.tsx";
+import { OwnSpeechText } from "../ui/OwnSpeechText.tsx";
 
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 /** One turn of a call is short; a longer take is cut off. */
@@ -452,6 +453,7 @@ export function CallRun({ set, mode, preview, onExit, exitLabel = "До спис
           {learner && check && <p>Цю тему завершено.</p>}
         </div>
         {session.after?.answer && <><h2>Твоє повідомлення</h2><p lang="fi" className="own-answer-text">{session.after.answer}</p><OwnTextLook id="call-after-look" texts={[session.after.answer]} spoken /></>}
+        {message && !session.after?.answer && <OwnSpeechText id="call-message" url={message} />}
         <div className="actions">
           {learner && saving!.onNext && <button type="button" className="btn" onClick={saving!.onNext}>Наступний дзвінок</button>}
           <button type="button" className={learner && saving!.onNext ? "btn secondary" : "btn"} onClick={onExit}>{exitLabel}</button>

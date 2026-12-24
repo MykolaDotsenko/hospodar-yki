@@ -12,6 +12,7 @@ import { UkWithFi } from "../ui/UkWithFi.tsx";
 import { daysUk } from "../ui/formatUk.ts";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 import { OwnTakeRecorder, useTakeUrl } from "../ui/OwnTake.tsx";
+import { OwnSpeechText } from "../ui/OwnSpeechText.tsx";
 
 type Snap = { state: LearnerState; revision: number };
 const SKILL_UK: Record<Skill, string> = { reading: "Читання", listening: "Аудіювання", writing: "Письмо", speaking: "Говоріння" };
@@ -227,6 +228,7 @@ function SkillCheckRun({ skill, day, check, repository, snapshot, onSaved, onClo
                 <p>Послухай себе й порівняй із пунктами нижче.</p>
                 <audio controls preload="none" src={take} aria-label="Твій запис відповіді" />
                 <p className="muted">Запис зникне, щойно закриєш перевірку.</p>
+                <OwnSpeechText id="check-speech" url={take} />
               </>}
               <p>Самоперевірка — чи є у твоїй відповіді ці пункти? Це не оцінка.</p>
               <ul>{reveal.points_fi.map(p => <li key={p} lang="fi">{p}</li>)}</ul>
