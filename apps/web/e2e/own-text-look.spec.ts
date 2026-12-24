@@ -3,8 +3,8 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "./fixtures";
 
 /**
- * One place in the learner's own text after any task that ends in writing (LEARN-11, LE-06; prompted-self-repair,
- * feedback-uptake-not-rewriting). The clinic's three cues are tested in writing-clinic.spec.ts.
+ * «Розбір твого тексту» after any task that ends in writing (LEARN-11, LE-06; prompted-self-repair,
+ * feedback-uptake-not-rewriting). The clinic's breakdown of the draft is tested in writing-clinic.spec.ts.
  */
 const MESSAGE = "Hei! Ekopiste on pysäköintihallissa. Tulen koti illalla. Minun nimi on Olena.";
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
@@ -31,36 +31,57 @@ async function situation(page: Page, message: string, reply: string) {
   await expect(page.getByTestId("situation-done")).toContainText("Збережено на цьому пристрої");
 }
 
-test("own text after a short task: one place with a question, an optional repair that is not stored, then the next place; the saved text stays the unaided one", async ({ page }) => {
+test("own text after a short task: every place at once with its reason; the right form one tap away; the own repair is checked again and never stored", async ({ page }) => {
   await situation(page, MESSAGE, "En tiedä. Voit kysyä kaupasta.");
-  const look = page.getByTestId("own-text-look");
-  await expect(look.getByRole("heading", { name: "Придивись до свого тексту" })).toBeVisible();
-  await expect(look.locator("[data-rule]")).toHaveCount(1);                                         // one place, not a list of mistakes
-  await expect(look.locator("[data-rule]")).toHaveAttribute("data-rule", "where-to");
-  await expect(look).toContainText("Tulen koti");
-  await expect(look).not.toContainText("kotiin");                                                   // the form itself is never given
-  await expect(look.getByRole("textbox")).toHaveCount(0);
-  await expect(look.getByRole("button", { name: "Ще одне місце" })).toHaveCount(0);
+  const look = page.getByTestId("own-text-look"), places = look.locator(".check-list > li");
+  await expect(look.getByRole("heading", { name: "Розбір твого тексту" })).toBeVisible();
+  await expect(look.getByRole("status")).toHaveText("Знайдено 1 місце, яке варто змінити.");
+  await expect(places).toHaveCount(1);
+  await expect(places).toHaveAttribute("data-rule", "where-to");
+  await expect(look.getByTestId("check-text").locator("mark")).toHaveText("koti");                   // marked in the learner's own text
+  await expect(places).toContainText("питають «куди?»");
+  await expect(places).not.toContainText("kotiin");                                                 // the form waits for a tap
+  await expect(look.getByTestId("check-tone")).toContainText("nimeni");                             // «minun nimi»: relaxed, not a mistake
+  await expect(look).toContainText("Програма бачить лише частину помилок");
+  expect(await serious(page)).toEqual([]);
 
-  await look.getByRole("button", { name: "Виправити тут (за бажанням)" }).click();
+  await look.getByRole("button", { name: "Спершу виправити самостійно" }).click();
   const field = look.getByRole("textbox");
   await expect(field).toHaveValue(MESSAGE);
   await expect(field).toBeFocused();
-  await expect(look.getByRole("status")).toHaveText("Ще не змінено");
-  await field.fill(MESSAGE.replace("koti ", "kotoa "));
-  await expect(look.getByRole("status")).toHaveText("Змінено. Програма не каже, чи правильно: звір із прикладом.");
-  expect(await serious(page)).toEqual([]);
+  await field.fill(MESSAGE.replace("koti ", "kotia "));
+  await look.getByRole("button", { name: "Перевірити ще раз" }).click();
+  await expect(places).toHaveAttribute("data-state", "changed");
+  await expect(places).toContainText("Змінено. Звір із правильною формою.");
+  await field.fill(MESSAGE.replace("koti ", "kotiin "));
+  await look.getByRole("button", { name: "Перевірити ще раз" }).click();
+  await expect(places).toHaveAttribute("data-state", "fixed");
+  await expect(look.getByRole("status")).toHaveText("Знайдено 1 місце, яке варто змінити. Змінено: 1 з 1.");
+  await expect(places).toContainText("Виправлено: kotiin");
 
-  await look.getByRole("button", { name: "Ще одне місце" }).click();
-  await expect(look.locator("[data-rule]")).toHaveAttribute("data-rule", "written-suffix");
-  await expect(look.getByRole("heading", { name: "Придивись до свого тексту" })).toBeFocused();       // the new question is read from its start
-  await expect(field).toHaveValue(MESSAGE.replace("koti ", "kotoa "));
+  await look.getByRole("button", { name: "Показати весь текст із виправленнями" }).click();
+  await expect(look.getByRole("heading", { name: "Текст із виправленнями" })).toBeFocused();
+  await expect(look.getByTestId("check-right-text")).toHaveText("Hei! Ekopiste on pysäköintihallissa. Tulen kotiin illalla. Minun nimi on Olena.");
+  expect(await serious(page)).toEqual([]);
   const saved = await stored(page);
   expect(saved).toContain("Tulen koti illalla");
-  expect(saved).not.toContain("Tulen kotoa");
+  expect(saved).not.toMatch(/Tulen kotia|Tulen kotiin illalla/);
 });
 
-test("own text after a short task: nothing noticed means nothing shown — silence never reads as «correct»", async ({ page }) => {
+test("own text after a short task: the right form opens with its case and the focus goes to it", async ({ page }) => {
+  await situation(page, "Hei! Ekopiste on pysäköintihallissa. Menen kauppa illalla. Odotan bussi.", "En tiedä. Voit kysyä kaupasta.");
+  const look = page.getByTestId("own-text-look");
+  await expect(look.locator(".check-list > li")).toHaveCount(2);
+  await look.getByRole("button", { name: /Показати правильно.*місце 2/ }).click();
+  await expect(look.getByTestId("check-right")).toBeFocused();
+  await expect(look.getByTestId("check-right")).toContainText("Правильно: bussia — від bussi, партитив");
+  await expect(look).not.toContainText("kauppaan");                                                  // the other place stays closed
+});
+
+test("own text after a short task: a text without found places says only what the program saw — never «correct»", async ({ page }) => {
   await situation(page, "Hei! Ekopiste on pysäköintihallissa. Sinne voi viedä paperia ja lasia.", "En tiedä. Voit kysyä kaupasta.");
-  await expect(page.getByTestId("own-text-look")).toHaveCount(0);
+  const look = page.getByTestId("own-text-look");
+  await expect(look.getByRole("status")).toHaveText("Помилок програма не побачила.");
+  await expect(look).toContainText("не розуміє змісту, тож це не оцінка й не рівень");
+  await expect(look).not.toContainText(/без помилок|все правильно|бездоганно/i);
 });

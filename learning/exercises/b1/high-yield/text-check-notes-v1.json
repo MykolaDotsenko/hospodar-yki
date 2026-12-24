@@ -1,0 +1,1418 @@
+{
+  "schema_version": "1.0.0",
+  "type": "text_check_notes",
+  "created_at": "2026-12-24",
+  "origin": "original",
+  "is_official_yki": false,
+  "about_uk": "Пояснення до «Розбору тексту»: чому це місце варто змінити й приклад на іншому слові. Саме місце й правильну форму знаходять правила packages/domain finnishCheck.ts. {lemma} — слово, про яке йдеться; {need} — форма, якої воно вимагає.",
+  "items": [
+    {
+      "id": "check-word-form",
+      "rule": "word-form",
+      "title_uk": "Такої форми слова немає",
+      "why_uk": "Закінчення часто змінює й саме слово: приголосний, голосний або всю кінцівку. Тут ідеться про слово «{lemma}».",
+      "examples": [
+        {
+          "fi": "Asun kaupungissa.",
+          "uk": "Я живу в місті. Основна форма — «kaupunki»."
+        }
+      ],
+      "family": "nominals",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:61003974defcfbf17e729a3c5dd2ada691df884071e702add7d570909b26594c"
+      }
+    },
+    {
+      "id": "check-word-spelling",
+      "rule": "word-spelling",
+      "title_uk": "Описка в слові",
+      "why_uk": "Такого слова в переліку застосунку немає, а дуже схоже — є. Перечитай його літера за літерою.",
+      "examples": [
+        {
+          "fi": "Odotan vastaustasi.",
+          "uk": "Чекаю на твою відповідь."
+        }
+      ],
+      "family": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:189934c2d3b0c4a289e7446e41c8cfde0243b3e1c452c73bbe786a8a34ab7cde"
+      }
+    },
+    {
+      "id": "check-word-dots",
+      "rule": "word-dots",
+      "title_uk": "Літери «ä», «ö», «y»",
+      "why_uk": "«Ä» і «ö» — окремі літери: «säde» (промінь) і «sade» (дощ) — різні слова. В одному слові зазвичай або «a, o, u», або «ä, ö, y». У складних словах трапляються обидві групи: «työpaikka».",
+      "examples": [
+        {
+          "fi": "Tänään sää on kylmä.",
+          "uk": "Сьогодні холодна погода."
+        }
+      ],
+      "family": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:17f2c6df128cc9cdebb40efabeaf2f9f7fd48ab3b489240efb02f0f44701c789"
+      }
+    },
+    {
+      "id": "check-word-length",
+      "rule": "word-length",
+      "title_uk": "Довгий чи короткий звук",
+      "why_uk": "Довгий звук пишуть двома літерами, короткий — однією. Від цього залежить значення: «tuli» — вогонь, «tuuli» — вітер, «tulli» — митниця.",
+      "examples": [
+        {
+          "fi": "Tapaamme huomenna.",
+          "uk": "Зустрінемося завтра."
+        }
+      ],
+      "family": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:8492c27dc9f05bf97a2b186f0a5145a242cf145f0be9ff6a077729d5feb8b843"
+      }
+    },
+    {
+      "id": "check-word-unknown",
+      "rule": "word-unknown",
+      "title_uk": "Цього слова немає в переліку застосунку",
+      "why_uk": "Можливо, це описка, рідкісне слово або назва. Перевір його в словнику.",
+      "examples": [
+        {
+          "fi": "Hän on ahkera.",
+          "uk": "Він працьовитий (вона працьовита)."
+        }
+      ],
+      "family": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:459ac17e3171fa049149aabea556f1c2c5853cd493990f7ba1c34a98a8d4ba5a"
+      }
+    },
+    {
+      "id": "check-spoken",
+      "rule": "spoken",
+      "title_uk": "Розмовна форма",
+      "why_uk": "Так говорять, і з другом так можна й писати. У листі до установи та в тексті-думці потрібна стандартна форма.",
+      "examples": [
+        {
+          "fi": "Minä olen kotona.",
+          "uk": "Я вдома. Так пишуть у листі до установи. Другові можна й «Mä oon kotona»."
+        }
+      ],
+      "family": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:1cb048d65b9e077c5e183b8f420d893bb48f5773367ddff30f73688ae5285ff9"
+      }
+    },
+    {
+      "id": "check-agree",
+      "rule": "agree",
+      "title_uk": "Прикметник узгоджується з іменником",
+      "why_uk": "Слова перед іменником — прикметник, «tämä», «moni» — мають те саме число й той самий відмінок, що й він. Закінчення часто однакові, але не завжди: «tässä huoneessa», «uuteen taloon».",
+      "examples": [
+        {
+          "fi": "Asun pienessä asunnossa.",
+          "uk": "Я живу в маленькій квартирі."
+        }
+      ],
+      "family": "nominals",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:afea7e62a0a5a8575802aeb0bebed1eb5cc835b883f64e702570d2588bd3ef1e"
+      }
+    },
+    {
+      "id": "check-person",
+      "rule": "person",
+      "title_uk": "Закінчення показує, хто діє",
+      "why_uk": "Закінчення дієслова (або заперечного слова) має відповідати тому, хто діє. «Perhe» та «osa» — це однина: «perheeni matkustaa».",
+      "examples": [
+        {
+          "fi": "Lapset leikkivät pihalla.",
+          "uk": "Діти граються надворі."
+        }
+      ],
+      "family": "verbs",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:452cbf85b4db83874d0f2e2a149dc6ef9b15673ea08870450f912d905e9aec74"
+      }
+    },
+    {
+      "id": "check-negation",
+      "rule": "negation",
+      "title_uk": "Дієслово після заперечення",
+      "why_uk": "Особу вже показує «en, et, ei…», тож дієслово після нього не має особового закінчення: «en nuku». У минулому часі — форма на -nut/-nyt, у множині — на -neet, а в пасиві — «ei myyty».",
+      "examples": [
+        {
+          "fi": "En nukkunut viime yönä.",
+          "uk": "Я не спав (не спала) минулої ночі."
+        }
+      ],
+      "family": "verbs",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:0d3ea76cdf1c57f0ba78221da1672424e4e2592e64fc4777a03a235430ed2c70"
+      }
+    },
+    {
+      "id": "check-necessity",
+      "rule": "necessity",
+      "title_uk": "Кому треба?",
+      "why_uk": "Той, кому треба чи варто щось зробити, стоїть у генітиві, а «täytyy, pitää, kannattaa» не змінюються за особами. «Tarvitsen» зазвичай кажуть про річ: «tarvitsen apua».",
+      "examples": [
+        {
+          "fi": "Minun täytyy lähteä.",
+          "uk": "Мені треба йти."
+        },
+        {
+          "fi": "Heidän pitää odottaa.",
+          "uk": "Їм треба почекати."
+        }
+      ],
+      "family": "verbs",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:4270c3fba0464a2ade04c455580a02a92fa44af7c57b3ed3d572b07e655fa643"
+      }
+    },
+    {
+      "id": "check-have",
+      "rule": "have",
+      "title_uk": "«У мене є»",
+      "why_uk": "Фінською кажуть «у когось є»: власник має закінчення -lla/-llä, дієслово — «on», «oli» чи «ei ole», а річ після «on» — без -n: «meillä on koira». Так само про голод, температуру, поспіх.",
+      "examples": [
+        {
+          "fi": "Minulla on kiire.",
+          "uk": "Я поспішаю."
+        },
+        {
+          "fi": "Heillä on kiire.",
+          "uk": "Вони поспішають."
+        }
+      ],
+      "family": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:ac5c9cb194287c02ea422d62598ae19f0275c83c5f586a8856894f56e275ee5b"
+      }
+    },
+    {
+      "id": "check-age",
+      "rule": "age",
+      "title_uk": "Вік",
+      "why_uk": "Про вік кажуть «я є», а не «у мене є»: «olla» і слова «vuotta vanha» або «vuotias».",
+      "examples": [
+        {
+          "fi": "Olen 35 vuotta vanha.",
+          "uk": "Мені 35 років."
+        }
+      ],
+      "family": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:5bdc2d4a9f70edc1d5e4f2afb1e8164c41a695661438b1ac6592b46f3179495e"
+      }
+    },
+    {
+      "id": "check-infinitive",
+      "rule": "infinitive",
+      "title_uk": "Дієслово після дієслова",
+      "why_uk": "Перше слово вирішує форму другого: «{lemma}» вимагає саме такої форми.",
+      "examples": [
+        {
+          "fi": "Haluan oppia uimaan.",
+          "uk": "Хочу навчитися плавати."
+        }
+      ],
+      "family": "verbs",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:41ff6c69c495562516c958e2c62301ad23203ec88660060d59438e33d8c2362d"
+      }
+    },
+    {
+      "id": "check-purpose",
+      "rule": "purpose",
+      "title_uk": "Піти чи навчитися щось робити",
+      "why_uk": "Після дієслів руху та «oppia, pystyä, ruveta, joutua, suostua» друге дієслово — на -maan/-mään, після «käydä» — на -massa/-mässä. А «яким чином?» — на -malla/-mällä: «opin lukemalla».",
+      "examples": [
+        {
+          "fi": "Menen nukkumaan.",
+          "uk": "Іду спати."
+        },
+        {
+          "fi": "Käyn uimassa.",
+          "uk": "Ходжу плавати."
+        }
+      ],
+      "family": "verbs",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:5f592e82e39c6aae3f4e4d0e1ad476627b18f487723f1c94e69e59a0d107c720"
+      }
+    },
+    {
+      "id": "check-quantity",
+      "rule": "quantity",
+      "title_uk": "Після числа чи слова кількості",
+      "why_uk": "Після чисел (крім «yksi»), «monta» та «pari» зазвичай партитив однини. Після «kilo, kuppi, paljon, enemmän» — партитив: однина для того, що не рахують, множина для того, що рахують.",
+      "examples": [
+        {
+          "fi": "Kolme päivää",
+          "uk": "три дні"
+        },
+        {
+          "fi": "Monta ystävää",
+          "uk": "багато друзів"
+        }
+      ],
+      "family": "nominals",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:e2a00dfb09118a9b71c6348b2fa0767a251b0b06264cadeaacac99e52d3e94a6"
+      }
+    },
+    {
+      "id": "check-much",
+      "rule": "much",
+      "title_uk": "Багато чого?",
+      "why_uk": "Після «paljon, vähän, enemmän, liikaa» стоїть партитив: однина для того, що не рахують, множина для того, що рахують.",
+      "examples": [
+        {
+          "fi": "Juon paljon vettä ja syön paljon vihanneksia.",
+          "uk": "П'ю багато води та їм багато овочів."
+        }
+      ],
+      "family": "nominals",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:ebf675fc924b079787ab5e8ddb19b854b03d658ad89cf3d1792832f1085fd2bc"
+      }
+    },
+    {
+      "id": "check-number-verb",
+      "rule": "number-verb",
+      "title_uk": "Число й дієслово",
+      "why_uk": "Коли підмет — число з іменником, дієслово зазвичай стоїть в однині: «kaksi koiraa nukkuu».",
+      "examples": [
+        {
+          "fi": "Kolme ihmistä odottaa.",
+          "uk": "Троє людей чекають."
+        }
+      ],
+      "family": "verbs",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:2fc4f8c67401d708011fa08e7e7075d8e42a1bf0c690c18f10b2c2a623930804"
+      }
+    },
+    {
+      "id": "check-government",
+      "rule": "government",
+      "title_uk": "Своє закінчення після цього слова",
+      "why_uk": "«{lemma}» потребує своєї форми: {need}.",
+      "examples": [
+        {
+          "fi": "Pidän musiikista.",
+          "uk": "Мені подобається музика."
+        },
+        {
+          "fi": "Autan ystävää.",
+          "uk": "Допомагаю другові."
+        }
+      ],
+      "family": "rektio",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:c68d03a0ab1e7277108e66dbd5ed084e58abf67a289cf88247968051fb171323"
+      }
+    },
+    {
+      "id": "check-adposition",
+      "rule": "adposition",
+      "title_uk": "Слово перед «kanssa», «jälkeen», «takia»",
+      "why_uk": "Перед «kanssa, jälkeen, takia, edessä, vieressä» та подібними словами стоїть генітив, а перед «varten, kohtaan, pitkin» — партитив: «sinua varten».",
+      "examples": [
+        {
+          "fi": "Kaupan edessä on puisto.",
+          "uk": "Перед магазином парк."
+        }
+      ],
+      "family": "nominals",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:6ee069627d7eea372f341d98c6fbd8ea7f773e100fed2aa3b401a3f51c05e11f"
+      }
+    },
+    {
+      "id": "check-adposition-order",
+      "rule": "adposition-order",
+      "title_uk": "Місце службового слова",
+      "why_uk": "«Kanssa, jälkeen, takia» та подібні слова стоять не перед іменником, а після нього. Сам іменник — у генітиві.",
+      "examples": [
+        {
+          "fi": "Ystävän kanssa",
+          "uk": "з другом"
+        },
+        {
+          "fi": "Työn jälkeen",
+          "uk": "після роботи"
+        }
+      ],
+      "family": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:1615f27cac4af59c30209be74510bee37d1bd13c53b4646ac6e71782182f9cda"
+      }
+    },
+    {
+      "id": "check-before",
+      "rule": "before",
+      "title_uk": "Без чого? До чого?",
+      "why_uk": "Після «ilman, ennen, kohti» стоїть партитив. Форма на -matta/-mättä вже означає «не зробивши», тож «ilman» перед нею зайве.",
+      "examples": [
+        {
+          "fi": "Ilman rahaa",
+          "uk": "без грошей"
+        },
+        {
+          "fi": "Ennen joulua",
+          "uk": "до Різдва"
+        }
+      ],
+      "family": "nominals",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:fefec202b723d3fef09c552deeaf2e4845c130dad0e49122bdbcaa15fdb7638e"
+      }
+    },
+    {
+      "id": "check-none",
+      "rule": "none",
+      "title_uk": "Немає чого? Не роблю чого?",
+      "why_uk": "Після заперечення в партитиві стоїть те, чого немає, і те, чого не купили, не бачать чи не їдять. Схоже на українське «не маю часу».",
+      "examples": [
+        {
+          "fi": "Minulla ei ole autoa.",
+          "uk": "У мене немає машини."
+        }
+      ],
+      "family": "nominals",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:59ddfa984f37286db03b9a9993277b2b0f645aacdd0c03c87f944ff0a1a7bc84"
+      }
+    },
+    {
+      "id": "check-where-to",
+      "rule": "where-to",
+      "title_uk": "Куди?",
+      "why_uk": "Після дієслів руху, а також «jäädä, jättää, unohtaa, laittaa» питають «куди?»: «puistoon, Turkuun, työhön». Деякі місця мають -lle: «pysäkille, Tampereelle».",
+      "examples": [
+        {
+          "fi": "Muutan Turkuun.",
+          "uk": "Переїжджаю до Турку."
+        },
+        {
+          "fi": "Menen torille.",
+          "uk": "Іду на ринок."
+        }
+      ],
+      "family": "location",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:9354199eb6db874c4a6140a8dfa56b11dee364b1675304964582e758fd712a18"
+      }
+    },
+    {
+      "id": "check-where",
+      "rule": "where",
+      "title_uk": "Де?",
+      "why_uk": "«Де?» — -ssa/-ssä або -lla/-llä, а від «koti» — форма на -na. Деякі місця мають -lla, -lta, -lle: «asemalla» (де?), «asemalta» (звідки?). Після «käydä» теж питають «де?».",
+      "examples": [
+        {
+          "fi": "Käyn kirjastossa.",
+          "uk": "Ходжу до бібліотеки. Фінською дослівно «буваю в бібліотеці»."
+        },
+        {
+          "fi": "Olen asemalla.",
+          "uk": "Я на вокзалі."
+        }
+      ],
+      "family": "location",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:2b7d7f3c01e69d08fc21abedf9c924b6a8d5c02bd1ea10f5b6abbbaabb725fed"
+      }
+    },
+    {
+      "id": "check-when",
+      "rule": "when",
+      "title_uk": "Коли?",
+      "why_uk": "На «коли?» день має -na/-nä («tiistaina»), частина доби — зазвичай -lla/-llä («päivällä»), рік — «vuonna» перед числом. Про те, що повторюється, — «tiistaisin».",
+      "examples": [
+        {
+          "fi": "Tulen maanantaina aamulla.",
+          "uk": "Прийду в понеділок уранці."
+        },
+        {
+          "fi": "Uin torstaina.",
+          "uk": "Я плаваю в четвер."
+        }
+      ],
+      "family": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:c479d23f2f883b5d22a932103b02426592f1018a9070518e039a6fc52e29db6a"
+      }
+    },
+    {
+      "id": "check-month",
+      "rule": "month",
+      "title_uk": "Місяць",
+      "why_uk": "«Коли?» — форма на -ssa, після числа дня — партитив.",
+      "examples": [
+        {
+          "fi": "Tulin tammikuussa.",
+          "uk": "Я приїхав (приїхала) в січні."
+        },
+        {
+          "fi": "5. maaliskuuta",
+          "uk": "5 березня"
+        }
+      ],
+      "family": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:655b090a7c8ab11a0d4dbab35905fad073e29de7670902e4496f981d78edc845"
+      }
+    },
+    {
+      "id": "check-last-week",
+      "rule": "last-week",
+      "title_uk": "Минулого тижня, наступного року",
+      "why_uk": "Після «viime» та «ensi» іменник стоїть у своїй формі «коли?»: «viime viikolla», «ensi vuonna». «Два роки тому» — «kaksi vuotta sitten».",
+      "examples": [
+        {
+          "fi": "Viime kesänä",
+          "uk": "минулого літа"
+        },
+        {
+          "fi": "Ensi kuussa",
+          "uk": "наступного місяця"
+        }
+      ],
+      "family": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:f61ebc3e068a4e13515722caf1f11cb28563eddac136fec6b2a5a2afe26bf859"
+      }
+    },
+    {
+      "id": "check-tense",
+      "rule": "tense",
+      "title_uk": "Час дієслова",
+      "why_uk": "Слова «eilen, viime viikolla, vuosi sitten, kun olin lapsi» кажуть, що це минуло, тож дієслово стоїть у простому минулому часі: «söin», а не «syön» чи «olen syönyt».",
+      "examples": [
+        {
+          "fi": "Eilen kävin lääkärissä.",
+          "uk": "Учора я був (була) в лікаря."
+        }
+      ],
+      "family": "past",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:b93bd74c323058a2b88b2326aa5fb53980fea6a7a1a5bd2a46c62980cb6c6509"
+      }
+    },
+    {
+      "id": "check-perfect",
+      "rule": "perfect",
+      "title_uk": "«Olen» і форма на -nut/-nyt",
+      "why_uk": "Після «olla» дієслово стоїть у формі на -nut/-nyt, у множині — на -neet: «olen lukenut, olemme lukeneet». Так кажуть і про те, що почалося раніше й триває досі.",
+      "examples": [
+        {
+          "fi": "Olen asunut täällä kaksi vuotta.",
+          "uk": "Я живу тут два роки."
+        },
+        {
+          "fi": "Olemme odottaneet jo tunnin.",
+          "uk": "Ми чекаємо вже годину."
+        }
+      ],
+      "family": "past",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:6797c1571ff0f805a97e60d2270430f1f851b4f19cf2145445095bd5e8f030d9"
+      }
+    },
+    {
+      "id": "check-possessive",
+      "rule": "possessive",
+      "title_uk": "Чиє?",
+      "why_uk": "Після «minun, sinun, hänen, meidän» слово на письмі має ще й присвійне закінчення: «minun koirani» або просто «koirani». Воно ж показує, хто діє: «syödessäni» — «коли я їм».",
+      "examples": [
+        {
+          "fi": "Minun työni on kiinnostavaa.",
+          "uk": "Моя робота цікава."
+        }
+      ],
+      "family": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:f73b11992d9d6a96d9ec6b2d76b03f33b544654260fc562556410255e8e903ec"
+      }
+    },
+    {
+      "id": "check-compound",
+      "rule": "compound",
+      "title_uk": "Одне слово чи два",
+      "why_uk": "Складне слово пишуть разом. Якщо першою частиною є число цифрами — через дефіс.",
+      "examples": [
+        {
+          "fi": "Työpaikka",
+          "uk": "місце роботи"
+        },
+        {
+          "fi": "30-vuotias",
+          "uk": "тридцятирічний"
+        }
+      ],
+      "family": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:d74f8c914c7ba8186fc77c8abbf10bb39d2940d1f38c6ecba2f5e057d4220fe5"
+      }
+    },
+    {
+      "id": "check-capital",
+      "rule": "capital",
+      "title_uk": "Велика літера",
+      "why_uk": "Назви країн і міст та імена людей пишуть із великої літери.",
+      "examples": [
+        {
+          "fi": "Asun Suomessa.",
+          "uk": "Я живу у Фінляндії."
+        }
+      ],
+      "family": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:b062af6b3e8080105e6d065c88a47a44a11dc2654caa8a1fae8c1d0301f2bc55"
+      }
+    },
+    {
+      "id": "check-small-letter",
+      "rule": "small-letter",
+      "title_uk": "Мала літера",
+      "why_uk": "Назви мов, національностей, місяців і днів тижня фінською пишуть із малої літери.",
+      "examples": [
+        {
+          "fi": "Puhun suomea ja ukrainaa.",
+          "uk": "Я розмовляю фінською й українською."
+        }
+      ],
+      "family": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:3644e5a656144ca54261a092fc7b1afc2355b56c0cfff1ac5d1a22a89dbd5cf3"
+      }
+    },
+    {
+      "id": "check-sentence-start",
+      "rule": "sentence-start",
+      "title_uk": "Початок речення",
+      "why_uk": "Речення починають із великої літери.",
+      "examples": [
+        {
+          "fi": "Kiitos avusta.",
+          "uk": "Дякую за допомогу."
+        }
+      ],
+      "family": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:49ad8d08465766f0e7946c1c18ade67d3ddc1154531185fb9b68b48fd96afb4c"
+      }
+    },
+    {
+      "id": "check-comma",
+      "rule": "comma",
+      "title_uk": "Кома",
+      "why_uk": "Частину речення з «että, koska, jos, kun, joka» чи питальним словом відділяють комами. А перед «kuin» («ніж») коми зазвичай немає: «vanhempi kuin minä».",
+      "examples": [
+        {
+          "fi": "Tiedän, että olet kotona.",
+          "uk": "Знаю, що ти вдома."
+        },
+        {
+          "fi": "En muista, missä avain on.",
+          "uk": "Не пам'ятаю, де ключ."
+        }
+      ],
+      "family": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:b68111b7aefdc2f2546ccb3721989f5f02471c09d7f8ffa4f1ef1d1ed0a7ca53"
+      }
+    },
+    {
+      "id": "check-kuin",
+      "rule": "kuin",
+      "title_uk": "«Kun» чи «kuin»?",
+      "why_uk": "«Kun» означає «коли», а «kuin» — «ніж» або «як» у порівнянні.",
+      "examples": [
+        {
+          "fi": "Olen vanhempi kuin veljeni.",
+          "uk": "Я старший (старша) за брата."
+        }
+      ],
+      "family": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:e69991172231467e05f7f9f1576af45e499bf9c03d3b10b5c73ed22d98b29c5c"
+      }
+    },
+    {
+      "id": "check-kun",
+      "rule": "kun",
+      "title_uk": "«Kun» чи «kuin»?",
+      "why_uk": "«Kun» означає «коли», а «kuin» — «ніж» або «як» у порівнянні.",
+      "examples": [
+        {
+          "fi": "Soitan, kun ehdin.",
+          "uk": "Подзвоню, коли матиму час."
+        }
+      ],
+      "family": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:2c366460de714602d1ddf284bd80cfad0dcf500dd5ce0391db2495c6f49a0b00"
+      }
+    },
+    {
+      "id": "check-repeat",
+      "rule": "repeat",
+      "title_uk": "Слово двічі",
+      "why_uk": "Одне слово написано двічі поспіль.",
+      "examples": [
+        {
+          "fi": "Olen kotona.",
+          "uk": "Я вдома."
+        }
+      ],
+      "family": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:751dbb32dded388b2890333b812804fec00356b1324f486f5818f03c31c93bf1"
+      }
+    },
+    {
+      "id": "check-plural-predicate",
+      "rule": "plural-predicate",
+      "title_uk": "Множина після «ovat» та «olemme»",
+      "why_uk": "Після «ovat, olemme» потрібна множина: прикметник — зазвичай у партитиві («kalliita»), про парні речі — на -t («kengät ovat uudet»), форма на -nut/-nyt — на -neet («ovat nukkuneet»).",
+      "examples": [
+        {
+          "fi": "Asunnot ovat kalliita.",
+          "uk": "Квартири дорогі."
+        }
+      ],
+      "family": "nominals",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:a5e04d388293896c06463ce878d7b0c6a845d46c207b0a160adc2af23e510123"
+      }
+    },
+    {
+      "id": "check-object",
+      "rule": "object",
+      "title_uk": "Що саме?",
+      "why_uk": "Якщо дія охоплює всю річ і доходить до кінця, річ стоїть у генітиві: «myin auton». Множина та «мене, тебе, їх» — на -t: «näin heidät». Те, що не рахують, — у партитиві: «join teetä».",
+      "examples": [
+        {
+          "fi": "Ostin uuden puhelimen.",
+          "uk": "Я купив (купила) новий телефон."
+        },
+        {
+          "fi": "Löysin avaimen.",
+          "uk": "Я знайшов (знайшла) ключ."
+        }
+      ],
+      "family": "nominals",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:5a9c7dbf1bc0049c8142c38a951b646d32f9e7f225a13c3f659bf22ee61a5e6a"
+      }
+    },
+    {
+      "id": "check-object-must",
+      "rule": "object-must",
+      "title_uk": "Треба зробити що?",
+      "why_uk": "Після «täytyy, pitää, on pakko» та в наказі ціла річ стоїть в основній формі, без -n: «ostaa lippu». Те, що не рахують, — у партитиві: «ostaa kahvia».",
+      "examples": [
+        {
+          "fi": "Minun täytyy maksaa lasku.",
+          "uk": "Мені треба оплатити рахунок."
+        }
+      ],
+      "family": "nominals",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:bdb7186ab7725c37a9944698b1f3dd902d37b7962d866e1aa9b23acb8bbd1370"
+      }
+    },
+    {
+      "id": "check-imperative",
+      "rule": "imperative",
+      "title_uk": "У наказі без -n",
+      "why_uk": "Коли просиш чи наказуєш щось зробити, ціла річ стоїть в основній формі: «osta lippu». Те, що не рахують, — у партитиві: «osta kahvia».",
+      "examples": [
+        {
+          "fi": "Avaa ovi!",
+          "uk": "Відчини двері!"
+        }
+      ],
+      "family": "nominals",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:a54cd6eccecddc7c92b4a2460df32c7aac95824d03814e638928a2dfb2698859"
+      }
+    },
+    {
+      "id": "check-ask",
+      "rule": "ask",
+      "title_uk": "Попросити зробити",
+      "why_uk": "Після «pyytää, neuvoa, auttaa, opettaa» дієслово стоїть у формі на -maan/-mään.",
+      "examples": [
+        {
+          "fi": "Pyysin häntä auttamaan.",
+          "uk": "Я попросив (попросила) його (її) допомогти."
+        }
+      ],
+      "family": "verbs",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:a57d86d5469aa0cbb33fff292989445fd25dc44b017635de1899695d7e9205b0"
+      }
+    },
+    {
+      "id": "check-buy-where",
+      "rule": "buy-where",
+      "title_uk": "Купують «звідки»",
+      "why_uk": "Купують, замовляють, шукають, знаходять і читають фінською «звідки?»: -sta/-stä або -lta/-ltä.",
+      "examples": [
+        {
+          "fi": "Ostan leivän kaupasta.",
+          "uk": "Купую хліб у магазині."
+        }
+      ],
+      "family": "location",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:d2d8108b13dc40cd7f0e2691b4fd1c7d97a8794328fac34a9aeb46f1c81cc6aa"
+      }
+    },
+    {
+      "id": "check-duration",
+      "rule": "duration",
+      "title_uk": "Як довго?",
+      "why_uk": "«Скільки часу триває» — «kaksi vuotta». «За який час щось зроблено» — «kahdessa vuodessa».",
+      "examples": [
+        {
+          "fi": "Opiskelin kaksi vuotta.",
+          "uk": "Я вчився (вчилася) два роки."
+        }
+      ],
+      "family": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:f2ad3f7c00cf915f1bdba3d51fe0ea89a0424026732189ab58d96babc8fc6e2a"
+      }
+    },
+    {
+      "id": "check-relative",
+      "rule": "relative",
+      "title_uk": "Який? Якого? Де?",
+      "why_uk": "Після іменника зазвичай «joka», а не «kuka» чи «mikä». Число «joka» бере від слова перед комою, а відмінок — від своєї ролі після коми: «ystävä, jota odotan».",
+      "examples": [
+        {
+          "fi": "Mies, jonka tapasin, on opettaja.",
+          "uk": "Чоловік, якого я зустрів (зустріла), — учитель."
+        },
+        {
+          "fi": "Kauppa, josta ostin takin, on kiinni.",
+          "uk": "Магазин, у якому я купив (купила) куртку, зачинений."
+        }
+      ],
+      "family": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:bcedafd7044619e186898b58119edb43c8342e51b20034a1272cbf30984e478c"
+      }
+    },
+    {
+      "id": "check-become",
+      "rule": "become",
+      "title_uk": "Ким чи яким стати?",
+      "why_uk": "Ким чи яким стають і на кого вчаться — форма на -ksi: «tulin iloiseksi». Про професію часто кажуть і так: «minusta tulee kokki».",
+      "examples": [
+        {
+          "fi": "Opiskelen sairaanhoitajaksi.",
+          "uk": "Вчуся на медсестру (медбрата)."
+        }
+      ],
+      "family": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:7b9b24c702346cd280fbd48f20db4f44268b9af5ff3ecea0a0a4d72c9a16843e"
+      }
+    },
+    {
+      "id": "check-as",
+      "rule": "as",
+      "title_uk": "Ким працювати?",
+      "why_uk": "Ким працюють — форма на -na/-nä.",
+      "examples": [
+        {
+          "fi": "Työskentelen kokkina.",
+          "uk": "Працюю кухарем (кухаркою)."
+        }
+      ],
+      "family": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:3764205c08a7d845985cc1dee05a1aedf80a192b29aad6043421822b23f82ae3"
+      }
+    },
+    {
+      "id": "check-language",
+      "rule": "language",
+      "title_uk": "Якою мовою?",
+      "why_uk": "Сказати чи написати «якою мовою» — форма на -ksi. Після «puhua, osata, oppia, ymmärtää» — партитив: «puhun ranskaa».",
+      "examples": [
+        {
+          "fi": "Sano se suomeksi.",
+          "uk": "Скажи це фінською."
+        },
+        {
+          "fi": "Osaatko saksaa?",
+          "uk": "Ти знаєш німецьку?"
+        }
+      ],
+      "family": "rektio",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:14efd4ac363725c2fd001a15c1e744aac6bcbdd3a1511e43a932a684c7d6edf6"
+      }
+    },
+    {
+      "id": "check-very",
+      "rule": "very",
+      "title_uk": "Дуже",
+      "why_uk": "«Дуже» перед прикметником — «hyvin, tosi, erittäin». «Paljon» — це «багато», а перед формою на -mpi — «набагато»: «paljon parempi».",
+      "examples": [
+        {
+          "fi": "Sää on erittäin kylmä.",
+          "uk": "Погода дуже холодна."
+        }
+      ],
+      "family": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:f71693da95e6c1006e82769d209efbde0373e9cb25016fc3e48deb603df32dbb"
+      }
+    },
+    {
+      "id": "check-more",
+      "rule": "more",
+      "title_uk": "Більший, цікавіший",
+      "why_uk": "Порівняння зазвичай утворюють закінченням -mpi, а не словом «enemmän» перед прикметником: «iso — isompi». Від «hyvä» — «parempi».",
+      "examples": [
+        {
+          "fi": "Tämä kirja on kiinnostavampi.",
+          "uk": "Ця книжка цікавіша."
+        }
+      ],
+      "family": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:e5e36dfa6abd2475cd322011d27e63f2ea691993310f0d674363c6cc7ce2a4fe"
+      }
+    },
+    {
+      "id": "check-superlative",
+      "rule": "superlative",
+      "title_uk": "Найбільший",
+      "why_uk": "«Найбільший із усіх» — форма на -in: «suurin, halvin». Від «hyvä» — «paras».",
+      "examples": [
+        {
+          "fi": "Se on maailman kaunein kaupunki.",
+          "uk": "Це найгарніше місто у світі."
+        }
+      ],
+      "family": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:c2e620577de70ba373a63c8b2188b47053968a0a45a8355c1c7ac55d0ebf96bf"
+      }
+    },
+    {
+      "id": "check-split",
+      "rule": "split",
+      "title_uk": "Два слова",
+      "why_uk": "Це пишуть окремо.",
+      "examples": [
+        {
+          "fi": "Tällä viikolla",
+          "uk": "цього тижня"
+        }
+      ],
+      "family": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:90a7a39c0d607c4ce2bbaa8d0f650286ee2fab2a7413fc038d85128412fe8304"
+      }
+    },
+    {
+      "id": "check-tell",
+      "rule": "tell",
+      "title_uk": "Сказати кому?",
+      "why_uk": "Кому кажуть, пишуть, дають чи дзвонять — форма на -lle, а в кого запитують — на -lta/-ltä.",
+      "examples": [
+        {
+          "fi": "Soitan äidille.",
+          "uk": "Дзвоню мамі."
+        },
+        {
+          "fi": "Kysyn opettajalta.",
+          "uk": "Питаю вчителя."
+        }
+      ],
+      "family": "rektio",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:47fda6c5ee5510f462fcf7616f4f6880359570129bd96b5e7f595dd272640db6"
+      }
+    },
+    {
+      "id": "check-these",
+      "rule": "these",
+      "title_uk": "Ці, ті, всі",
+      "why_uk": "«Tämä, tuo, se» мають те саме число й той самий відмінок, що й слово після них: «nämä talot», «tässä talossa». Після «monet, molemmat» і «kaikki» про людей — множина.",
+      "examples": [
+        {
+          "fi": "Nämä kengät ovat uudet.",
+          "uk": "Це взуття нове."
+        }
+      ],
+      "family": "nominals",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:528012439179426a8a069f1e55ea5aa8b0200b1599502046b8ac8080b219a853"
+      }
+    },
+    {
+      "id": "check-each",
+      "rule": "each",
+      "title_uk": "Кожного дня",
+      "why_uk": "«Joka» тут означає «кожен». Слово часу після нього стоїть в основній формі: «joka päivä, joka kesä».",
+      "examples": [
+        {
+          "fi": "Käyn uimassa joka viikko.",
+          "uk": "Ходжу плавати щотижня."
+        }
+      ],
+      "family": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:b70d8662622e3e136c01a32c5d65b4b9e24abf3c77610d80e246d89b2fd2eace"
+      }
+    },
+    {
+      "id": "check-any",
+      "rule": "any",
+      "title_uk": "Щось нове, нічого нового",
+      "why_uk": "Після «jotain, mitään, mitä» прикметник стоїть у партитиві, після «mitään» — також іменник. У заперечному реченні замість «jotain» кажуть «mitään».",
+      "examples": [
+        {
+          "fi": "Haluan jotain uutta.",
+          "uk": "Хочу чогось нового."
+        }
+      ],
+      "family": "nominals",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:9f83cae8df5876ad3e7a8d4abb5cc4e5b6e54c63dbdbfa07a4dd6462c687ad39"
+      }
+    },
+    {
+      "id": "check-also",
+      "rule": "also",
+      "title_uk": "Теж не",
+      "why_uk": "У заперечному реченні замість «myös» кажуть «myöskään».",
+      "examples": [
+        {
+          "fi": "En myöskään pidä kahvista.",
+          "uk": "Мені теж не подобається кава."
+        }
+      ],
+      "family": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:9101160a5e14c19a00ad31144dbf30ccee98e22ff27f4c876b847d3be41e7863"
+      }
+    },
+    {
+      "id": "check-and-not",
+      "rule": "and-not",
+      "title_uk": "І не",
+      "why_uk": "На письмі «ja» й «en, et, ei» з'єднують в одне слово: «enkä, etkä, eikä».",
+      "examples": [
+        {
+          "fi": "En syö lihaa enkä kalaa.",
+          "uk": "Не їм ні м'яса, ні риби."
+        }
+      ],
+      "family": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:c371c0c54ad4538ef6072c4116ee97cde3add433849ab043d65682cae25b0df2"
+      }
+    },
+    {
+      "id": "check-on-adjective",
+      "rule": "on-adjective",
+      "title_uk": "Можливо зробити",
+      "why_uk": "У звороті «можливо щось зробити» слово стоїть у партитиві: «on mahdollista».",
+      "examples": [
+        {
+          "fi": "On mahdollista tulla myöhemmin.",
+          "uk": "Можна прийти пізніше."
+        }
+      ],
+      "family": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:74b6a34abe466bcfa546854a1ba7a07815b7bb469bdb77c83548b9911cd8d176"
+      }
+    },
+    {
+      "id": "check-condition",
+      "rule": "condition",
+      "title_uk": "Якби",
+      "why_uk": "У реченні з «якби» обидві частини мають форму на -isi-: «asuisin», «ostaisin». Про минуле, яке не відбулося, — «olisin» і форма на -nut/-nyt: «olisin auttanut».",
+      "examples": [
+        {
+          "fi": "Jos minulla olisi aikaa, tulisin.",
+          "uk": "Якби я мав (мала) час, прийшов би (прийшла б)."
+        },
+        {
+          "fi": "Jos sataisi, jäisimme kotiin.",
+          "uk": "Якби йшов дощ, ми б залишилися вдома."
+        }
+      ],
+      "family": "verbs",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:f05c7de83d38b7ef4904e21089c8d73ce539249cf7b773ae864ccc42671242d3"
+      }
+    },
+    {
+      "id": "check-word-choice",
+      "rule": "word-choice",
+      "title_uk": "Тут пасує інше слово",
+      "why_uk": "Українською це може бути одне слово, а фінською — два різні. Тут потрібне інше.",
+      "examples": [
+        {
+          "fi": "Osaan uida.",
+          "uk": "Я вмію плавати."
+        }
+      ],
+      "family": null,
+      "words": {
+        "tuntea": "«Tietää» — знати факт, відповідь. «Tuntea» — знати людину чи місце.",
+        "opiskella": "«Oppia» — навчитися, уже вміти. «Opiskella» — вчити, вчитися якийсь час.",
+        "nousta": "«Nostaa» — підіймати щось. «Nousta» — підійматися, зростати само: ціна, температура.",
+        "vaihtaa": "«Muuttaa» — переїхати або змінити щось. «Vaihtaa» — замінити одне іншим: роботу, поїзд, одяг.",
+        "kertoa": "«Sanoa» — сказати слова. «Kertoa» — розповісти: історію, новину, про себе.",
+        "kysyä": "«Pyytää» — попросити щось або про щось. «Kysyä» — запитати.",
+        "pyytää": "«Kysyä» — запитати. «Pyytää» — попросити щось або про щось.",
+        "kuulla": "«Kuunnella» — слухати. «Kuulla» — почути, дізнатися.",
+        "vaan": "Після заперечення «не…, а…» — «vaan». «Mutta» — «але».",
+        "alkaa": "«Aloittaa» — починати щось: курс, роботу. «Alkaa» — починатися (урок, дощ) або, перед дієсловом, почати щось робити: «alan lukea».",
+        "loppua": "«Lopettaa» — хтось закінчує щось. «Loppua» — щось закінчується само.",
+        "rikkoutua": "«Rikkoa» — хтось ламає щось. «Rikkoutua» — щось зламалося само.",
+        "osata": "«Tietää» — знати факт, відповідь. «Osata» — вміти щось робити: плавати, готувати; а також знати мову.",
+        "soittaa": "«Pelata» — грати у футбол, шахи, комп'ютерну гру. «Soittaa» — грати на інструменті або дзвонити."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:a00f45f6e46d7fead6bdfc80484ce75a6647ce6a481eff357b674e45ad753721"
+      }
+    },
+    {
+      "id": "check-well",
+      "rule": "well",
+      "title_uk": "Добре, погано",
+      "why_uk": "Як щось роблять чи як почуваються — прислівник: «hyvin, huonosti, nopeasti», а «краще» — «paremmin».",
+      "examples": [
+        {
+          "fi": "Voin hyvin.",
+          "uk": "Почуваюся добре."
+        },
+        {
+          "fi": "Hän laulaa kauniisti.",
+          "uk": "Він (вона) гарно співає."
+        }
+      ],
+      "family": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:3988cbe04f933ccebfe65de31d010cf73864f12b5a0abd64357f4c0ac90aaca3"
+      }
+    },
+    {
+      "id": "check-clock",
+      "rule": "clock",
+      "title_uk": "О котрій?",
+      "why_uk": "«О котрій?» — «kello» або «klo» і число без закінчення: «kello kahdeksan». Без «kello» — «kahdeksalta»; «до котрої» — «kahdeksaan asti».",
+      "examples": [
+        {
+          "fi": "Tulen kello viisi.",
+          "uk": "Прийду о п'ятій."
+        }
+      ],
+      "family": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:8b7f730c2462596e08f06816cea479575ef492ded86ff5641a4bfe1199483bf3"
+      }
+    },
+    {
+      "id": "check-order",
+      "rule": "order",
+      "title_uk": "Порядок слів",
+      "why_uk": "Питання починають питальним словом або дієсловом із -ko/-kö; після «miksi» іде той, хто діє, а потім дієслово. Прикметник — перед іменником: «iso talo». «Ei» — перед дієсловом: «ei ole».",
+      "examples": [
+        {
+          "fi": "Onko sinulla aikaa?",
+          "uk": "Ти маєш час?"
+        }
+      ],
+      "family": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:a94e683a115b3eda2784d8aaa1a62819b7b4b6a29b1d6ffbfd9621aaa62c00be"
+      }
+    },
+    {
+      "id": "check-experiencer",
+      "rule": "experiencer",
+      "title_uk": "Хто це відчуває?",
+      "why_uk": "З «kiinnostaa, väsyttää, pelottaa, harmittaa» той, хто це відчуває, стоїть у партитиві: «minua, häntä».",
+      "examples": [
+        {
+          "fi": "Häntä väsyttää.",
+          "uk": "Він утомлений (вона втомлена)."
+        }
+      ],
+      "family": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:b81da6ff27368e9e4044f4f908ea4a54bf75b2d20d8b799ec61b985aaf77bc27"
+      }
+    },
+    {
+      "id": "check-passive",
+      "rule": "passive",
+      "title_uk": "Не сказано, хто робить",
+      "why_uk": "Коли не кажуть, хто саме це робить, дієслово стоїть у пасиві: «kutsutaan, kutsuttiin, on kutsuttu».",
+      "examples": [
+        {
+          "fi": "Talo rakennettiin nopeasti.",
+          "uk": "Будинок збудували швидко."
+        },
+        {
+          "fi": "Minulle soitettiin.",
+          "uk": "Мені зателефонували."
+        }
+      ],
+      "family": "verbs",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:3bf1aa729c6d2dddcef5b8cc194b68d1405895f8b2eac39d9e1ff8e441968a89"
+      }
+    },
+    {
+      "id": "check-indirect",
+      "rule": "indirect",
+      "title_uk": "Питання всередині речення",
+      "why_uk": "«Чи» фінською — частка -ko/-kö на дієслові, а не слово «jos».",
+      "examples": [
+        {
+          "fi": "Kysyin, onko kahvila auki.",
+          "uk": "Я запитав (запитала), чи кав'ярня відчинена."
+        }
+      ],
+      "family": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:8e3196a9954722e4ade9a10999eae3874445820cc6e2bd959677a3a41a397ebe"
+      }
+    },
+    {
+      "id": "check-extra-comma",
+      "rule": "extra-comma",
+      "title_uk": "Зайва кома",
+      "why_uk": "Перед «ja, tai» коми немає, якщо в обох частинах діє та сама людина чи річ. Після слів часу на початку речення її теж немає.",
+      "examples": [
+        {
+          "fi": "Söin aamupalan ja lähdin töihin.",
+          "uk": "Я поснідав (поснідала) й пішов (пішла) на роботу."
+        },
+        {
+          "fi": "Ensi kesänä matkustamme Viroon.",
+          "uk": "Наступного літа поїдемо до Естонії."
+        }
+      ],
+      "family": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:ce5b2f4c583e061cfadfd76b9d26d6be3ef0b937c05f562c14a0503a27c9ff7e"
+      }
+    },
+    {
+      "id": "check-travel",
+      "rule": "travel",
+      "title_uk": "Чим їдеш?",
+      "why_uk": "Транспорт, яким їдуть, стоїть у формі на -lla/-llä: «bussilla, junalla, autolla».",
+      "examples": [
+        {
+          "fi": "Matkustan laivalla.",
+          "uk": "Я подорожую кораблем."
+        }
+      ],
+      "family": "location",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:739f916526e0d2a77844213c2330903791e8a7a72a719cab6b916a991857c111"
+      }
+    },
+    {
+      "id": "check-predicate",
+      "rule": "predicate",
+      "title_uk": "Одна річ чи речовина?",
+      "why_uk": "Про одну річ прикметник стоїть в основній формі: «huone on kylmä». Партитив буває про те, що не рахують: «kahvi on kylmää».",
+      "examples": [
+        {
+          "fi": "Keittiö on pieni.",
+          "uk": "Кухня маленька."
+        }
+      ],
+      "family": "nominals",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:96feb7277baffe9795ab50665a044db242cb6fa0fc831483276e0c427388057b"
+      }
+    },
+    {
+      "id": "check-copula",
+      "rule": "copula",
+      "title_uk": "Пропущено «on»",
+      "why_uk": "Українською кажуть «він учитель», «тут тихо» — без дієслова. Фінською потрібне «on» (olen, ovat, oli…).",
+      "examples": [
+        {
+          "fi": "Ukkini on kalastaja.",
+          "uk": "Мій дідусь — рибалка."
+        },
+        {
+          "fi": "Täällä on kaunista.",
+          "uk": "Тут гарно."
+        }
+      ],
+      "family": "verbs",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-rozbir",
+        "content_hash": "sha256:648c4caa231187e76e2add46dec544f707ea5bcdfc58147fc86db8a9568aade9"
+      }
+    }
+  ]
+}

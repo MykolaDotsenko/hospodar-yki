@@ -4439,7 +4439,7 @@
         },
         {
           "file": "apps/web/e2e/writing-clinic.spec.ts",
-          "contains": "own text cues (prompted-self-repair): after the model the learner's own draft gets up to three questions, never the form; editing marks a place «змінено»; the new text is read afresh and a repeated place opens practice"
+          "contains": "own draft before the rewrite (prompted-self-repair): every place with its reason, the form behind a tap; the rewrite is checked while it is typed; the new text is read afresh and a repeated place opens practice"
         },
         {
           "file": "packages/domain/test/own-text.test.ts",
@@ -4448,6 +4448,14 @@
         {
           "file": "apps/web/src/content/ownText.test.ts",
           "contains": "own text cues never reach EXAM: only LEARN screens with a text of the learner's own import them"
+        },
+        {
+          "file": "apps/web/e2e/text-check.spec.ts",
+          "contains": "a draft with many places: five at once, the rest one tap away; every place has a reason; nothing is wider than a small phone"
+        },
+        {
+          "file": "apps/web/e2e/text-check.spec.ts",
+          "contains": "the breakdown works without a network and sends nothing anywhere"
         }
       ]
     },
@@ -4464,6 +4472,10 @@
         {
           "file": "apps/web/src/exam/examMachine.test.ts",
           "contains": "C-04: navigation is persisted first; reload resumes the same item with the typed answer"
+        },
+        {
+          "file": "apps/web/e2e/exam.spec.ts",
+          "contains": "after the finish an open answer can be read again — the learner's own words with their line breaks and a word count, in view beside the points to check and foldable; never before the finish, never for a choice or an empty answer"
         }
       ]
     },
@@ -7443,7 +7455,7 @@
         },
         {
           "file": "apps/web/e2e/writing-clinic.spec.ts",
-          "contains": "own text cues (prompted-self-repair): after the model the learner's own draft gets up to three questions, never the form; editing marks a place «змінено»; the new text is read afresh and a repeated place opens practice"
+          "contains": "own draft before the rewrite (prompted-self-repair): every place with its reason, the form behind a tap; the rewrite is checked while it is typed; the new text is read afresh and a repeated place opens practice"
         },
         {
           "file": "packages/domain/test/own-text.test.ts",
@@ -7455,11 +7467,11 @@
         },
         {
           "file": "apps/web/e2e/own-text-look.spec.ts",
-          "contains": "own text after a short task: one place with a question, an optional repair that is not stored, then the next place; the saved text stays the unaided one"
+          "contains": "own text after a short task: every place at once with its reason; the right form one tap away; the own repair is checked again and never stored"
         },
         {
           "file": "apps/web/e2e/own-text-look.spec.ts",
-          "contains": "own text after a short task: nothing noticed means nothing shown — silence never reads as «correct»"
+          "contains": "own text after a short task: a text without found places says only what the program saw — never «correct»"
         },
         {
           "file": "packages/domain/test/own-text.test.ts",
@@ -7480,9 +7492,21 @@
         {
           "file": "apps/web/e2e/own-to-general.spec.ts",
           "contains": "a sentence the app does not know is left to the learner, never called wrong (M3-05)"
+        },
+        {
+          "file": "packages/domain/test/finnish-check.test.ts",
+          "contains": "whole texts: at least the measured share of the places is found, next to nothing is marked elsewhere or in right texts"
+        },
+        {
+          "file": "apps/web/e2e/text-check.spec.ts",
+          "contains": "a draft with many places: five at once, the rest one tap away; every place has a reason; nothing is wider than a small phone"
+        },
+        {
+          "file": "packages/domain/test/finnish-check.test.ts",
+          "contains": "marks nothing in 260 correct sentences"
         }
       ],
-      "gap": "The rules see only part of the mistakes in the learner's own text (about a quarter in a blind set of AI-written learner texts), the same after every LEARN task that ends in the learner's own Finnish; content, style and rarer forms get no feedback without a person. No human review flow. 23.12.2026: «Від завдання до тексту» (24 tasks) lets the learner find what a Finnish task asks for, show each asked thing in the own text and add what is missing; whether the sentence really does it is the learner's own mark. 24.12.2026: «Фрази для листа» adds tone: six phrases for two readers typed from memory, then a letter; a phrase the bank does not know is never called wrong, and nobody judges the tone of the letter. 24.12.2026: «Від свого до загального» asks for a short own answer, shows how one author's answer grew, and asks for the own answer again, wider; the app compares only the single sentences, nobody rates the text."
+      "gap": "«Розбір тексту» sees about half of the mistakes in whole learner texts its rules have not met (71 of 141 in a kept-aside half; the texts are AI-written, not a learner corpus), the same after every LEARN task that ends in the learner's own Finnish; content, style and rarer forms get no feedback without a person. No human review flow. 23.12.2026: «Від завдання до тексту» (24 tasks) lets the learner find what a Finnish task asks for, show each asked thing in the own text and add what is missing; whether the sentence really does it is the learner's own mark. 24.12.2026: «Фрази для листа» adds tone: six phrases for two readers typed from memory, then a letter; a phrase the bank does not know is never called wrong, and nobody judges the tone of the letter. 24.12.2026: «Від свого до загального» asks for a short own answer, shows how one author's answer grew, and asks for the own answer again, wider; the app compares only the single sentences, nobody rates the text."
     },
     {
       "id": "LEARN-12",
@@ -7788,7 +7812,11 @@
         },
         {
           "file": "apps/web/e2e/writing-clinic.spec.ts",
-          "contains": "own text cues (prompted-self-repair): after the model the learner's own draft gets up to three questions, never the form; editing marks a place «змінено»; the new text is read afresh and a repeated place opens practice"
+          "contains": "own draft before the rewrite (prompted-self-repair): every place with its reason, the form behind a tap; the rewrite is checked while it is typed; the new text is read afresh and a repeated place opens practice"
+        },
+        {
+          "file": "apps/web/e2e/text-check.spec.ts",
+          "contains": "a draft with many places: five at once, the rest one tap away; every place has a reason; nothing is wider than a small phone"
         }
       ]
     },
@@ -16024,6 +16052,10 @@
         {
           "file": "apps/web/src/content/stemForms.test.ts",
           "contains": "«Майстерня» offers the set behind the form missed most often, and nothing for a mistake that is not about the stem"
+        },
+        {
+          "file": "packages/domain/test/finnish-check.test.ts",
+          "contains": "what repeats: the same kind of place in two of the latest texts, counted by texts, slips of the finger left out"
         }
       ],
       "gap": "«Майстерня слабких місць»: a family is a weak spot after wrong first answers on 2+ tasks; a set of up to 5 never-seen tasks mixed across confusable forms; a delayed check on a new task 7 days after the last practice. Since 22.12.2026 the families draw on 71 cloze tasks (9–21 per family; 8 new place tasks for -lla/-lta/-lle b1-g-064…071, round 2026-12-22-location; before that 35 new original tasks b1-g-029…063, proofread by the AI language editor in round 2026-12-20-cloze with its change log), so a set and its delayed check no longer run out after the first round; a test keeps every family at 9+ proofread tasks. At a weak spot the family first offers its «Що вирішує закінчення» set (understand the ending, then write it; structured-input-grammar) and returns to the workshop afterwards; it is never offered beside a due delayed check, and its answers do not count as practice of the family. Limits: task difficulty is not equated or measured on learners; after about two weak-spot rounds per family new tasks still run out; no comparison with ordinary practice has been run."
@@ -16042,7 +16074,7 @@
         },
         {
           "file": "apps/web/e2e/writing-clinic.spec.ts",
-          "contains": "own text cues (prompted-self-repair): after the model the learner's own draft gets up to three questions, never the form; editing marks a place «змінено»; the new text is read afresh and a repeated place opens practice"
+          "contains": "own draft before the rewrite (prompted-self-repair): every place with its reason, the form behind a tap; the rewrite is checked while it is typed; the new text is read afresh and a repeated place opens practice"
         },
         {
           "file": "packages/domain/test/own-text.test.ts",
@@ -16054,7 +16086,7 @@
         },
         {
           "file": "apps/web/e2e/own-text-look.spec.ts",
-          "contains": "own text after a short task: one place with a question, an optional repair that is not stored, then the next place; the saved text stays the unaided one"
+          "contains": "own text after a short task: every place at once with its reason; the right form one tap away; the own repair is checked again and never stored"
         },
         {
           "file": "packages/domain/test/own-text.test.ts",
@@ -16107,6 +16139,10 @@
         {
           "file": "packages/domain/test/two-listeners.test.ts",
           "contains": "what is missing in the own answer goes into the second telling; the second telling can be left out"
+        },
+        {
+          "file": "apps/web/e2e/text-check.spec.ts",
+          "contains": "a draft with many places: five at once, the rest one tap away; every place has a reason; nothing is wider than a small phone"
         }
       ]
     },
@@ -16187,7 +16223,7 @@
         },
         {
           "file": "apps/web/e2e/writing-clinic.spec.ts",
-          "contains": "own text cues (prompted-self-repair): after the model the learner's own draft gets up to three questions, never the form; editing marks a place «змінено»; the new text is read afresh and a repeated place opens practice"
+          "contains": "own draft before the rewrite (prompted-self-repair): every place with its reason, the form behind a tap; the rewrite is checked while it is typed; the new text is read afresh and a repeated place opens practice"
         },
         {
           "file": "packages/domain/test/own-text.test.ts",
@@ -16199,7 +16235,15 @@
         },
         {
           "file": "apps/web/e2e/own-text-look.spec.ts",
-          "contains": "own text after a short task: one place with a question, an optional repair that is not stored, then the next place; the saved text stays the unaided one"
+          "contains": "own text after a short task: every place at once with its reason; the right form one tap away; the own repair is checked again and never stored"
+        },
+        {
+          "file": "apps/web/e2e/text-check.spec.ts",
+          "contains": "a draft with many places: five at once, the rest one tap away; every place has a reason; nothing is wider than a small phone"
+        },
+        {
+          "file": "packages/domain/test/finnish-check.test.ts",
+          "contains": "whole texts: at least the measured share of the places is found, next to nothing is marked elsewhere or in right texts"
         }
       ]
     },
@@ -16252,6 +16296,10 @@
         {
           "file": "packages/domain/test/own-text.test.ts",
           "contains": "own text cues: at most three at a time, the message before the forms, and never two of one kind while another kind is waiting"
+        },
+        {
+          "file": "apps/web/e2e/text-check.spec.ts",
+          "contains": "a draft with many places: five at once, the rest one tap away; every place has a reason; nothing is wider than a small phone"
         }
       ]
     },
@@ -16484,7 +16532,7 @@
         },
         {
           "file": "apps/web/e2e/writing-clinic.spec.ts",
-          "contains": "own text cues (prompted-self-repair): after the model the learner's own draft gets up to three questions, never the form; editing marks a place «змінено»; the new text is read afresh and a repeated place opens practice"
+          "contains": "own draft before the rewrite (prompted-self-repair): every place with its reason, the form behind a tap; the rewrite is checked while it is typed; the new text is read afresh and a repeated place opens practice"
         },
         {
           "file": "apps/web/e2e/link-ideas.spec.ts",

@@ -109,6 +109,7 @@ test("after the finish an open answer can be read again — the learner's own wo
     await expect(page.getByText(`Tehtävä ${i + 1} / 9`)).toBeVisible();
   }
   await page.getByRole("textbox").fill("Hei!\nHaluaisin kysyä kurssista.");                       // writing, two lines
+  await expect(page.getByText("Розбір мови")).toHaveCount(0);                                     // EXAM-11: the language is broken down only after the finish
   await page.getByRole("button", { name: "Seuraava" }).click();
   await expect(page.getByText("Tehtävä 9 / 9")).toBeVisible();
   await page.getByRole("textbox").fill("Valitettavasti en pääse torstaina.");                     // a typed speaking plan
@@ -127,6 +128,10 @@ test("after the finish an open answer can be read again — the learner's own wo
   await expect(text).toHaveAttribute("lang", "fi");
   expect(await text.evaluate(e => e.textContent)).toBe("Hei!\nHaluaisin kysyä kurssista.");
   expect(await text.evaluate(e => getComputedStyle(e).whiteSpace)).toBe("pre-wrap");              // the line break stays a line break
+  const language = page.getByTestId("exam-text-check");
+  await expect(language).toHaveCount(2);                                                          // one for each own answer, none for a choice
+  await expect(language.first()).toHaveAttribute("data-ready", "yes");
+  await expect(language.first()).toContainText("не розуміє змісту, тож це не оцінка й не рівень");
   await expect(page.locator("ol.skill-lines > li", { hasText: "Missä huoltotyöt tehdään?" }).getByTestId("exam-own-text")).toHaveCount(0);
   await expect(page.locator("ol.skill-lines > li", { hasText: "Mitä pitää tehdä" }).getByTestId("exam-example")).toHaveCount(0);   // unanswered: no example
   await expect(page.locator("ol.skill-lines > li", { hasText: "Sinun pitää muuttaa" }).getByTestId("exam-own-text").locator("summary")).toHaveText("Твоя відповідь · 4 слова");

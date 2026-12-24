@@ -13,6 +13,7 @@ import { countUk, daysBetween, daysUk } from "../ui/formatUk.ts";
 import { ExamDeviceCheck } from "./ExamDeviceCheck.tsx";
 import { ThresholdRoute } from "../ui/MissionChrome.tsx";
 import { TaskAudio } from "../ui/TaskAudio.tsx";
+import { TextCheck } from "../ui/TextCheck.tsx";
 import { examReviewNotes, reviewSourceOf } from "../content/examReview.ts";
 import { ExamSourceReview } from "./ExamReview.tsx";
 import { recordingNextTimeUk, recordingProblemUk, useRecordingProblem } from "../ui/recording.ts";
@@ -388,6 +389,9 @@ function ExamResults({ items, session, repository, voiceStore, heading, error, b
                         <p className="own-answer-text" lang="fi">{session.answers[d.id]}</p>
                       </details>
                     )}
+                    {/* The attempt is over: the language of the own text is broken down here, never while it is being written. */}
+                    {(it.skill === "writing" || it.skill === "speaking") && (session.answers[d.id] ?? "").trim() !== "" &&
+                      <TextCheck id={`check-${d.id}`} testId="exam-text-check" level="h4" title="Розбір мови" text={session.answers[d.id]!} spoken={it.skill === "speaking"} />}
                     {d.voice === "stored" && <StoredVoice receipt={session.voiceReceipts[d.id]!} voiceStore={voiceStore} onUnverified={() => onUnverified(d.id)} />}
                     {points.length > 0 && <OwnCheck id={d.id} points={points} question={!it.requiredPoints?.length} marks={marks} onMark={mark(d.id, points.length)} />}</li>;
                 })}

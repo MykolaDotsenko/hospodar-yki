@@ -1,0 +1,121 @@
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { cutText, formUk, groupFindings, noteExample, noteFamily, placeStates, whyUk, type CheckFinding, type CheckRule, type PlaceState } from "@hospodar/domain";
+import { checkTexts } from "../check/textCheck.ts";
+import { CHECK_SOURCES_UK, noteFor } from "../content/textCheckNotes.ts";
+import { FinnishLetters } from "./FinnishLetters.tsx";
+import { countUk } from "./formatUk.ts";
+import { UkWithFi } from "./UkWithFi.tsx";
+
+const PLACES = ["місце", "місця", "місць"] as const;
+/** So many places are listed at once; the rest is one tap away, so that a first long text does not become a wall. */
+const AT_ONCE = 5;
+
+/** The findings in each text; null while the rules are still reading, «failed» when they could not be loaded on this device. */
+export function useTextChecks(texts: readonly string[], spoken = false): CheckFinding[][] | null | "failed" {
+  const key = texts.join("\u0000"), [got, setGot] = useState<{ key: string; found: CheckFinding[][] | "failed" } | null>(null);
+  useEffect(() => {
+    let live = true;
+    void checkTexts(texts, spoken).then(found => { if (live) setGot({ key, found }); }, () => { if (live) setGot({ key, found: "failed" }); });
+    return () => { live = false; };
+  }, [key, spoken]);
+  return got?.key === key ? got.found : null;
+}
+
+/** The learner's own text with every place marked and numbered as in the list below it. */
+function MarkedText({ text, places }: { text: string; places: readonly CheckFinding[] }) {
+  return <p className="own-answer-text check-text" lang="fi" data-testid="check-text">{cutText(text, places).map((p, i) => p.finding
+    ? <span key={i}><mark>{p.text}</mark><sup>{places.indexOf(p.finding) + 1}</sup></span> : <span key={i}>{p.text}</span>)}</p>;
+}
+/** The text as it reads with the right forms of the places the program is sure about. */
+function RightText({ text, places }: { text: string; places: readonly CheckFinding[] }) {
+  return <p className="own-answer-text check-text" lang="fi" data-testid="check-right-text">{cutText(text, places).map((p, i) => p.finding && p.finding.fix !== null
+    ? <strong key={i}>{p.finding.fix}</strong> : <span key={i}>{p.text}</span>)}</p>;
+}
+
+function Place({ f, n, state, shown, repeated, onShow }: { f: CheckFinding; n: number; state: PlaceState; shown: boolean; repeated: boolean; onShow: () => void }) {
+  const note = noteFor(f.rule), example = noteExample(note, f), form = formUk(f.form), right = useRef<HTMLParagraphElement>(null), asked = useRef(false);
+  useLayoutEffect(() => { if (shown && asked.current) { asked.current = false; right.current?.focus(); } }, [shown]);
+  return (
+    <li data-rule={f.rule} data-state={state}>
+      <p className="check-title"><span className="check-n">{n}</span> <strong><UkWithFi text={note.title_uk} /></strong></p>
+      <p className="cue-own">У тебе: <span lang="fi" className="learning-cue">{f.fragment}</span></p>
+      <p><UkWithFi text={whyUk(note, f)} /></p>
+      {example && <details className="cue-example"><summary>Приклад на іншому слові</summary><p><span lang="fi">{example.fi}</span> — <UkWithFi text={example.uk} /></p></details>}
+      {repeated && <p className="cue-state">Таке місце було й у чернетці.</p>}
+      {state === "changed" && !shown && <p className="cue-state">Змінено. Звір із правильною формою.</p>}
+      {state === "fixed" && !shown ? <p className="cue-state">Виправлено: <span lang="fi">{f.fix}</span></p>
+        : shown && f.fix !== null ? <p className="check-right" ref={right} tabIndex={-1} data-testid="check-right">Правильно: <strong lang="fi">{f.fix}</strong>
+          {form && f.form && <> — від <span lang="fi">{f.form.lemma}</span>, {form}</>}</p>
+        : f.fix !== null && <div className="actions"><button type="button" className="btn secondary" onClick={() => { asked.current = true; onShow(); }}>Показати правильно<span className="visually-hidden">, місце {n}</span></button></div>}
+    </li>
+  );
+}
+
+/**
+ * «Розбір твого тексту» (LEARN-11, LE-06; prompted-self-repair, feedback-uptake-not-rewriting): right after the text is saved,
+ * every place the rules on this device can see — what is wrong, why, an example on another word; the right form one tap away.
+ * The learner may first repair the text: it is checked again, and each place says whether it is fixed. Nothing of this is
+ * stored or scored, and the saved text stays the unaided one.
+ *
+ * `now`: the learner is editing the text elsewhere on the screen (the rewrite of the writing clinic), so no field of its own.
+ */
+export function TextCheck({ id, text, spoken = false, now, extra, practice, before, sources, title = "Розбір твого тексту", level: H = "h2", testId = "text-check" }: {
+  id: string; text: string; spoken?: boolean; now?: string; extra?: (taken: readonly CheckFinding[]) => ReactNode;
+  /** Rules that already spoke about an earlier text of the same task. */
+  before?: ReadonlySet<CheckRule>; sources?: string; practice?: (family: string) => { label: string; open: () => void } | null; title?: string; level?: "h2" | "h3" | "h4"; testId?: string;
+}) {
+  const uid = useId(), [mine, setMine] = useState<string | null>(null), [checked, setChecked] = useState(text), [shown, setShown] = useState<ReadonlySet<number>>(new Set()), [all, setAll] = useState(false), [whole, setWhole] = useState(false);
+  const field = useRef<HTMLTextAreaElement>(null), wholeText = useRef<HTMLHeadingElement>(null), editing = mine !== null;
+  useLayoutEffect(() => { if (editing) field.current?.focus(); }, [editing]);
+  useLayoutEffect(() => { if (whole) wholeText.current?.focus(); }, [whole]);
+  // the clinic's field: read again when the learner stops typing for a moment
+  const [pause, setPause] = useState(now ?? text);
+  useEffect(() => { if (now === undefined) return; const h = setTimeout(() => setPause(now), 500); return () => clearTimeout(h); }, [now]);
+  const edited = now === undefined ? checked : pause;
+  const first = useTextChecks([text], spoken), again = useTextChecks([edited], spoken);
+  const g = useMemo(() => Array.isArray(first) ? groupFindings(first[0]!) : null, [first]);
+  const states = useMemo(() => g && placeStates(g.places, text, edited, Array.isArray(again) ? again[0]! : g.places), [g, again, edited, text]);
+  const rest = extra?.(g ? [...g.places, ...g.tone] : []);
+  if (first === "failed") return rest ? <section className="own-text" aria-labelledby={`${uid}-t`} data-testid={testId}><H id={`${uid}-t`}>{title}</H>{rest}</section> : null;
+  const places = g?.places ?? [], listed = all ? places : places.slice(0, AT_ONCE), done = states?.filter(s => s !== "open").length ?? 0;
+  const families = practice ? [...new Set(places.flatMap(f => noteFamily(noteFor(f.rule), f) ?? []))].flatMap(f => { const p = practice(f); return p ? [{ f, ...p }] : []; }) : [];
+  const fixable = places.some(f => f.fix !== null);
+  return (
+    <section className="own-text text-check" aria-labelledby={`${uid}-t`} data-testid={testId} data-ready={g ? "yes" : "no"}>
+      <H id={`${uid}-t`}>{title}</H>
+      <p role="status">{!g ? "Розбираю текст…" : places.length > 0
+        ? <>Знайдено {countUk(places.length, PLACES)}, {places.length % 10 === 1 && places.length % 100 !== 11 ? "яке" : "які"} варто змінити.{edited !== text && <> Змінено: {done} з {places.length}.</>}</>
+        : "Помилок програма не побачила."}</p>
+      {g && <>
+        {places.length > 0 && <>
+          <MarkedText text={text} places={places} />
+          {now === undefined && (mine === null
+            ? <div className="actions"><button type="button" className="btn secondary" onClick={() => setMine(text)}>Спершу виправити самостійно</button></div>
+            : <>
+              <label className="field" htmlFor={`${uid}-f`}>Виправ свій текст і перевір ще раз. Поле лише для тебе: збережений текст не зміниться.</label>
+              <textarea ref={field} id={`${uid}-f`} className="answer" lang="fi" rows={5} value={mine} onChange={e => setMine(e.target.value)} />
+              <FinnishLetters target={`${uid}-f`} />
+              <div className="actions"><button type="button" className="btn" disabled={mine.trim() === "" || mine === checked} onClick={() => setChecked(mine)}>Перевірити ще раз</button></div>
+            </>)}
+          <ol className="cue-list check-list">
+            {listed.map((f, i) => <Place key={`${f.start}-${f.rule}`} f={f} n={i + 1} state={states![i]!} shown={shown.has(i)} repeated={before?.has(f.rule) ?? false} onShow={() => setShown(new Set([...shown, i]))} />)}
+          </ol>
+          {places.length > listed.length && <div className="actions"><button type="button" className="btn secondary" onClick={() => setAll(true)}>Показати ще {countUk(places.length - listed.length, PLACES)}</button></div>}
+        </>}
+        {g.tone.length > 0 && <>
+          <H className="check-sub">Розмовні форми</H>
+          <p>З другом так і пишуть. У листі до установи й тексті-думці — стандартна форма.</p>
+          <ul className="check-tone" data-testid="check-tone">{g.tone.map(f => <li key={f.start}><span lang="fi">{f.fragment}</span> → <strong lang="fi">{f.fix}</strong></li>)}</ul>
+        </>}
+        {g.doubts.length > 0 && <p data-testid="check-doubts">Перевір у словнику, програма цих слів не знає: {g.doubts.map((f, i) => <span key={f.start}>{i > 0 && ", "}<span lang="fi">{f.fragment}</span>{f.fix && <> (може, <span lang="fi">{f.fix}</span>?)</>}</span>)}.</p>}
+        {rest}
+        {fixable && now === undefined && (whole
+          ? <><H className="check-sub" ref={wholeText} tabIndex={-1}>Текст із виправленнями</H><RightText text={text} places={places} /></>
+          : <div className="actions"><button type="button" className="btn secondary" onClick={() => setWhole(true)}>Показати весь текст із виправленнями</button></div>)}
+        {families.length > 0 && <div className="actions">{families.map(l => <button key={l.f} type="button" className="btn secondary" onClick={l.open}>Потренувати: <UkWithFi text={l.label} /></button>)}</div>}
+        <p className="muted">Програма бачить лише частину помилок і не розуміє змісту, тож це не оцінка й не рівень.</p>
+        <details className="cue-example"><summary>Як це працює</summary><p>{CHECK_SOURCES_UK}</p>{sources && <p>{sources}</p>}</details>
+      </>}
+    </section>
+  );
+}

@@ -93,3 +93,4 @@ export * from "./actPhrases.ts";
 export * from "./ownWords.ts";
 export * from "./coreWords.ts";
 export * from "./twoListeners.ts";
+export * from "./textCheckNotes.ts";

@@ -617,6 +617,17 @@ html[data-mode="exam"] .panel.exam .eyebrow { color: var(--navy); }
 .cue-example summary { cursor: pointer; color: var(--navy); font-weight: 700; min-height: 24px; }
 .cue-state { font-weight: 700; }
 .cue-list > li[data-changed="yes"] .cue-own .learning-cue { text-decoration: line-through; }
+/* «Розбір твого тексту»: the text with numbered places, then one ruled row for each */
+.check-text { white-space: pre-line; line-height: 1.8; }
+.check-text mark { background: var(--cue-bg); color: var(--cue-text); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.check-text sup { font-weight: 700; margin-left: 2px; line-height: 1; }
+.check-n { display: inline-block; min-width: 1.4em; font-weight: 700; font-variant-numeric: tabular-nums; }
+.check-right { padding: var(--space-xs) 0; }
+.check-right strong { font-size: 1.1rem; }
+.check-list > li:not([data-state="open"]) .cue-own .learning-cue { text-decoration: line-through; }
+.check-sub { font-size: 1.05rem; margin: var(--space-base) 0 var(--space-xs); }
+.check-tone { list-style: none; padding: 0; margin: var(--space-xs) 0; }
+.check-tone li { padding: var(--space-xs) 0; border-top: 1px solid var(--stroke); }
 .workshop-list { list-style: none; padding: 0; margin: var(--space-base) 0; display: grid; gap: var(--space-base); }
 .workshop-family { padding: var(--space-md) 0 0; border-top: 2px solid var(--stroke); }
 .workshop-family[data-bottleneck="yes"] { border-top: 4px solid var(--forest); }

@@ -19,6 +19,8 @@
 
 **Оновлення 22.12.2026:** частину потреби «учень не знає, що змінити у своєму тексті» закрито без зовнішнього сервісу й без GPL-словника: 33 власні правила «Придивись до свого тексту» (`packages/domain/src/ownText.ts`) працюють на пристрої після збереженої чернетки, питають і не виправляють. Вони бачать лише частину помилок (вимір — у [ARCHITECTURE](../../docs/ARCHITECTURE.md)). Рішення щодо Voikko не змінено: EXPERIMENT після юридичної перевірки словника; він міг би додати те, чого правила не вміють, — перевірку, чи існує словоформа.
 
+**Оновлення 24.12.2026:** підказки замінив [«Розбір тексту»](../../knowledge/dictionaries/fi/README.md): 72 види місць, причина, приклад і правильна форма за дотиком. Дані — список слів Kotus (GNU LGPL) і відкриті корпуси, без Voikko й без мережі. На незнайомих текстах він знаходить близько половини помилок, тож питання зовнішньої перевірки лишається відкритим лише як добровільний додаток.
+
 ## Survey (English, search-result level)
 
 **How this was researched.** Web search only. Every page fetch failed in this session (youtube.com, noembed.com and kielibuusti.fi were not reachable), so **no page below was opened**. Each claim rests on a search-result title, snippet or search summary for the URL given. Treat every row as **UNVERIFIED-by-opening** and re-check it before building. Claims that even the search results did not settle are marked **UNVERIFIED**.

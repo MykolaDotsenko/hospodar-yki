@@ -16,7 +16,7 @@ export const cueCard = (rule: OwnTextRuleId): OwnTextCard | undefined => byRule.
 
 const words = ownTextWords(forms);
 /** Attribution of the word list (CC BY-SA 4.0, a selection of forms from three open sources). */
-export const WORD_FORMS_SOURCE_UK = "Правила перевіряють текст на цьому пристрої, нічого не надсилаючи. Перелік форм слів (CC BY-SA 4.0) вибрано й скорочено з відкритих джерел: "
+export const WORD_FORMS_SOURCE_UK = "Перелік форм слів для підказок (CC BY-SA 4.0) вибрано й скорочено з відкритих джерел: "
   + forms.provenance.map(p => `${p.title} — ${p.author}, ${p.license}`).join("; ") + ".";
 /** What the rules need beside the text itself: the kind of text and the everyday word forms. */
 export const cueContext = (kind: ClinicTaskKind | null): OwnTextContext => ({ kind, words });

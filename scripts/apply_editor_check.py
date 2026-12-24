@@ -80,6 +80,7 @@ ROWS: dict[str, object] = {
     f"{B1}/reading-library/graded-reading-v1.json": "items",
     f"{B1}/high-yield/writing-repair-clinic.json": "items",
     f"{B1}/high-yield/own-text-cues-v1.json": "items",
+    f"{B1}/high-yield/text-check-notes-v1.json": "items",
     f"{B1}/high-yield/peer-review-prompts-v1.json": None,
     f"{B1}/audio-long/lessons.json": "lessons",
     f"{B1}/audio-long/course-lessons-v1.json": "lessons",

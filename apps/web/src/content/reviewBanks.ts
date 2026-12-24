@@ -68,6 +68,7 @@ import novellas from "../../../../learning/exercises/b1/audio-long/human-novella
 import talks from "../../../../learning/exercises/b1/audio-long/human-talk-v1.json";
 import courseLessons from "../../../../learning/exercises/b1/audio-long/course-lessons-v1.json";
 import ownTextCues from "../../../../learning/exercises/b1/high-yield/own-text-cues-v1.json";
+import textCheckNotes from "../../../../learning/exercises/b1/high-yield/text-check-notes-v1.json";
 import coursePlan from "../../../../learning/plans/course-v1.json";
 import ykiParts from "../../../../learning/plans/yki-parts-v1.json";
 import listeningGlosses from "../../../../learning/exercises/b1/audio-long/listening-glosses-v1.json";
@@ -106,7 +107,7 @@ export const EXAM_ONLY_FILES = ["learning/exercises/b1/exam-patterns/mini-rehear
 /** Files a LEARN screen loads that hold no authored Finnish (Ukrainian criteria labels; a list of outbound links whose
  *  titles are the publishers' own; Ukrainian scenario roles, conditions and criteria; the generated list of word forms that
  *  the own-text rules look up and no screen shows): nothing for a reviewer. */
-export const NO_FINNISH_FILES = ["learning/exercises/b1/feedback-rubrics.json", "learning/exercises/b1/high-yield/independent-sources.json",
+export const NO_FINNISH_FILES = ["learning/exercises/b1/feedback-rubrics.json", "knowledge/dictionaries/fi/sources-v1.json", "learning/exercises/b1/high-yield/independent-sources.json",
   "learning/exercises/b1/scenarios/whole-task-v1.json", "knowledge/dictionaries/b1/word-forms-v1.json"];
 
 /** Mission catalogs in sources/ whose original Finnish task texts learners see; mirrors REVIEWABLE_SOURCE_CATALOGS in
@@ -288,6 +289,9 @@ export const reviewBanks: ReviewBank[] = [
   { id: "own-text-cues", title_uk: "Підказки до власного тексту учня", skills: ["writing", "grammar"], audio: false, source: ORIGINAL,
     where_uk: "Майстерня письма: на кроці переписування, після власної чернетки; питання до місця, яке знайшло правило, без правильної форми", walk: { screen: "writing", perItem: false },
     ...rows(ownTextCues, "items", `${B1}/high-yield/own-text-cues-v1.json`) },
+  { id: "text-check-notes", title_uk: "Пояснення до «Розбору тексту»", skills: ["writing", "grammar"], audio: false, source: ORIGINAL,
+    where_uk: "Усюди, де учень пише сам, і в результатах симуляції: чому місце варто змінити й приклад на іншому слові; саме місце й правильну форму знаходять правила на пристрої", walk: { screen: "writing", perItem: false },
+    ...rows(textCheckNotes, "items", `${B1}/high-yield/text-check-notes-v1.json`) },
   { id: "peer-review", title_uk: "Питання для партнера, який читає текст учня", skills: ["writing"], audio: false, source: ORIGINAL,
     where_uk: "Майстерня письма: після того як власний текст зафіксовано, учень сам надсилає його партнерові чи викладачеві з цими питаннями", walk: { screen: "writing", perItem: false },
     ...root(peerPrompts, `${B1}/high-yield/peer-review-prompts-v1.json`) },

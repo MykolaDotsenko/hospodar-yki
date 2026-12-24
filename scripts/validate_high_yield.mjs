@@ -33,7 +33,13 @@ ok(themes.size===9&&[...themes.values()].every(n=>n===2),"Two arguments per nine
 const cues=load(root+"own-text-cues-v1.json");
 ok(cues.length===33&&new Set(cues.map(c=>c.rule)).size===cues.length,"Own-text cues: one card per rule");
 for(const c of cues)ok(c.id===`cue-${c.rule}`&&c.title_uk&&/\?/.test(c.ask_uk)&&c.examples.length>=2&&c.examples.every(e=>e.fi&&e.uk),"Bad own-text cue "+c.id);
+// «Розбір тексту»: one explanation per rule of packages/domain finnishCheck.ts, an example on another word, and the authors of the word lists.
+const notes=load(root+"text-check-notes-v1.json");
+ok(notes.length===72&&new Set(notes.map(c=>c.rule)).size===notes.length,"Text check: one card per rule");
+for(const c of notes)ok(c.id===`check-${c.rule}`&&c.title_uk&&c.why_uk&&c.why_uk.length<=220&&c.examples.length&&c.examples.every(e=>e.fi&&e.uk&&!/[а-яіїєґ]/i.test(e.fi)),"Bad text-check card "+c.id);
+const lists=JSON.parse(fs.readFileSync("knowledge/dictionaries/fi/sources-v1.json","utf8")).sources;
+ok(lists.length===4&&lists.every(s=>s.title&&s.author&&s.license&&s.used_for),"Text check: licence and authors of the word lists");
 const forms=JSON.parse(fs.readFileSync("knowledge/dictionaries/b1/word-forms-v1.json","utf8"));
 ok(forms.license==="CC BY-SA 4.0"&&forms.provenance.length===3&&forms.provenance.every(s=>s.author&&s.license&&s.source_url),"Word forms: licence and authors");
 for(const k of ["one","many","inf","real"]){const words=forms[k].split(" ");ok(words.length===new Set(words).size&&words.every(x=>/^[a-zåäö-]+$/.test(x)),`Word forms: list ${k}`)}
-console.log(JSON.stringify({status:"PASS",own_text_cues:cues.length,paraphrases:p.length,answer_positions:[12,12],speaking:s.length,speech_acts:acts.length,writing:w.length,reading:r.length,reading_questions:total,opinion_tasks:opinion.length,opinion_themes:themes.size}));
+console.log(JSON.stringify({status:"PASS",own_text_cues:cues.length,text_check_notes:notes.length,paraphrases:p.length,answer_positions:[12,12],speaking:s.length,speech_acts:acts.length,writing:w.length,reading:r.length,reading_questions:total,opinion_tasks:opinion.length,opinion_themes:themes.size}));
