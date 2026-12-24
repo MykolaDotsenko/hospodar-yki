@@ -8,6 +8,7 @@ const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags([
 const controlled = (page: Page) => page.waitForFunction(() => navigator.serviceWorker.controller !== null);
 
 test("WEB-05: the app opens offline after one online visit; media is online_only until the learner saves a pack, then plays offline with ranges", async ({ page, context }) => {
+  test.slow();                                                              // the audio pack: over two thousand real files, each saved and read back
   await page.goto("./");
   await controlled(page);
   await page.getByRole("button", { name: "Офлайн-доступ" }).click();
@@ -29,7 +30,7 @@ test("WEB-05: the app opens offline after one online visit; media is online_only
 
   await page.getByRole("button", { name: "Офлайн-доступ" }).click();
   await packs.getByRole("button", { name: "Зберегти для офлайну" }).first().click();
-  await expect(page.getByText(/збережено для офлайну \(\d+ (?:файл|файли|файлів), перевірено розмір і контрольну суму\)/)).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText(/збережено для офлайну \(\d+ (?:файл|файли|файлів), перевірено розмір і контрольну суму\)/)).toBeVisible({ timeout: 60_000 });
   await expect(packs.locator("li").first()).toContainText("збережено для офлайну");
 
   // WEB-05: a stale same-URL audio response must NOT survive as a fake ready pack.
@@ -44,7 +45,7 @@ test("WEB-05: the app opens offline after one online visit; media is online_only
   }, audioUrl);
   await page.getByRole("button", { name: "На головну" }).click();
   await page.getByRole("button", { name: "Офлайн-доступ" }).click();
-  await expect(packs.locator("li").first()).toContainText("частково збережено");
+  await expect(packs.locator("li").first()).toContainText("частково збережено", { timeout: 20_000 });
   await packs.getByRole("button", { name: "Дозберегти" }).first().click();
   await expect(packs.locator("li").first()).toContainText("збережено для офлайну");
 

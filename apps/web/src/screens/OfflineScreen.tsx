@@ -17,7 +17,8 @@ const REASON_UK: Record<Exclude<DownloadResult, { ok: true }>["reason"], string>
 
 export function OfflineScreen({ onHome }: { onHome: () => void }) {
   const [manifest, setManifest] = useState<OfflineManifest | null | "loading">("loading");
-  const [rows, setRows] = useState<Row[]>([]);
+  /** Null: the saved files are still being checked (over two thousand of them can take a phone some seconds). */
+  const [rows, setRows] = useState<Row[] | null>(null);
   const [busy, setBusy] = useState<{ id: string; done: number; total: number } | null>(null);
   const [message, setMessage] = useState<{ text: string; error: boolean } | null>(null);
   const [estimate, setEstimate] = useState<{ usage: number; quota: number } | null>(null);
@@ -63,8 +64,9 @@ export function OfflineScreen({ onHome }: { onHome: () => void }) {
           <>
             <p aria-live="polite"><strong>Сам застосунок:</strong> {isOfflineReady() ? "відкривається без інтернету" : "ще готується до роботи без інтернету — відкрий сторінку ще раз з інтернетом"} ({sizeUk(manifest.shellBytes)}).</p>
             <p>Аудіо, фото й відео без інтернету працюють лише після того, як ти їх збережеш тут. Нічого не завантажується само.</p>
+            {rows === null && <p className="muted" role="status">Перевіряю збережені файли…</p>}
             <ul className="skill-lines" aria-label="Офлайн-пакети">
-              {rows.map(r => (
+              {(rows ?? []).map(r => (
                 <li key={r.pack.id}>
                   <strong>{r.pack.title_uk}</strong> · {sizeUk(r.pack.bytes)} · {countUk(r.pack.files.length, FILES)}<br />
                   Стан: <strong>{STATE_UK[r.state]}</strong>{r.state === "partial" ? ` (${r.cached} з ${r.pack.files.length})` : ""}
