@@ -47,8 +47,9 @@ export function ExamRun({ items, session, revision, saving, ready, dirty, rules,
   useEffect(() => {
     const before = came.current; came.current = place;
     setClosing(false);
-    if (before !== null && byItself) { window.scrollTo(0, 0); return; }
-    window.scrollTo(0, 0); top.current?.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+    if (before !== null && started && runsByItself(skill)) return;         // there the line «what happens now» has the focus
+    top.current?.focus({ preventScroll: true });
   }, [place]);                                                             // eslint-disable-line react-hooks/exhaustive-deps
   const running = (on: boolean) => { setByItself(on); onTalking(on); };
 
@@ -194,7 +195,7 @@ function ListeningPart({ pages, page, session, rules, started, ready, saving, se
   const [now, setNow] = useState<Now>("idle"), [until, setUntil] = useState(0), [hearing, setHearing] = useState<1 | 2>(1);
   const [queue, setQueue] = useState<ExamEvent[]>([]), [onward, setOnward] = useState(false);
   const { problem, recheck } = useRecordingProblem(src || null);
-  const live = useRef(false), counted = useRef(false);
+  const live = useRef(false), counted = useRef("");   // the hearing already counted: a retry after a break in the sound costs nothing
   const running = now !== "idle" && now !== "over";
   useEffect(() => { onRunning(running); }, [running]);                     // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => () => { live.current = false; audio.current?.pause(); onRunning(false); }, []);   // eslint-disable-line react-hooks/exhaustive-deps
@@ -203,7 +204,7 @@ function ListeningPart({ pages, page, session, rules, started, ready, saving, se
   const enter = () => { const step = listeningStepAt(playsUsed(session, page.sourceId)); if (step === "play") play(1); else wait(step); };
   function play(n: 1 | 2) {
     const a = audio.current;
-    counted.current = false; setHearing(n); setNow("play");
+    setHearing(n); setNow("play");
     if (!a || !src || problem === "unsupported" || problem === "offline_missing") { failed(); return; }
     if (a.error) a.load();
     a.currentTime = 0;
@@ -215,10 +216,10 @@ function ListeningPart({ pages, page, session, rules, started, ready, saving, se
     live.current = true;
     const a = audio.current;
     if (a && src) { a.muted = true; void a.play().then(() => { a.pause(); a.currentTime = 0; }, () => undefined).finally(() => { a.muted = false; }); }
+    status.current?.focus({ preventScroll: true });                         // «Jatka osaa» is about to go
     if (started) enter(); else send({ type: "PART_START", now: Date.now() });
-    requestAnimationFrame(() => status.current?.focus({ preventScroll: true }));
   }
-  function stop() { live.current = false; audio.current?.pause(); setNow("idle"); requestAnimationFrame(() => status.current?.focus({ preventScroll: true })); }
+  function stop() { live.current = false; audio.current?.pause(); status.current?.focus({ preventScroll: true }); setNow("idle"); }
   useEffect(() => { if (started && live.current) enter(); }, [started, page.sourceId]);   // eslint-disable-line react-hooks/exhaustive-deps
   // The pressed button, or the questions of the last recording, are gone: what happens now takes the focus in the same step.
   useLayoutEffect(() => { if (started && live.current) status.current?.focus({ preventScroll: true }); }, [started, page.sourceId]);
@@ -229,7 +230,7 @@ function ListeningPart({ pages, page, session, rules, started, ready, saving, se
     if (!onward) return;
     setOnward(false);
     const next = pages[pages.indexOf(page) + 1];
-    if (next) onNext(next.first); else { live.current = false; setNow("over"); requestAnimationFrame(() => status.current?.focus({ preventScroll: true })); }
+    if (next) onNext(next.first); else { live.current = false; status.current?.focus({ preventScroll: true }); setNow("over"); }
   });
   const [, tick] = useState(0), counting = now === "read" || now === "between" || now === "answer";
   useEffect(() => {
@@ -245,7 +246,10 @@ function ListeningPart({ pages, page, session, rules, started, ready, saving, se
     : now === "answer" ? "Viimeistele vastauksesi. Sivu vaihtuu itsestään." : now === "over" ? "Kuuntelun osa päättyi." : "";
   return (<>
     {src && <TaskAudio context="exam" bare src={src} label={`Äänite ${page.n}`} audioRef={audio}
-      onStarted={() => { if (now !== "play" || counted.current) return; counted.current = true; observe(page.sourceId, "heard");
+      onStarted={() => { const mine = `${page.sourceId}:${hearing}`;
+        if (now !== "play" || counted.current === mine) return;
+        counted.current = mine; observe(page.sourceId, "heard");
+        if (playsUsed(session, page.sourceId) >= hearing) return;
         setQueue(q => [...q, { type: "AUDIO_PLAYED", sourceId: page.sourceId, allowed: rules.playsAllowed, now: Date.now() }]); }}
       onEnded={() => { if (now === "play") wait(hearing === 1 ? "between" : "answer"); }} onError={() => { if (now === "play") failed(); }} />}
     {!started ? <>

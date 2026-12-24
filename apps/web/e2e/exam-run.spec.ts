@@ -160,6 +160,11 @@ test("listening in a run: a break and a reload go on from the recording in hand,
   await expect(text).toBeFocused();
   await text.pressSequentially("hakea");
   await expect(text).toHaveValue("Lasit voi hakea");
+  await recording(page).evaluate(a => a.dispatchEvent(new Event("error")));                          // the sound breaks off in the middle
+  await expect(listening(page)).toHaveAttribute("data-now", "problem");
+  await press(page, "Yritä uudelleen");
+  await expect(listening(page)).toHaveAttribute("data-now", "play"); await sounds(page);
+  await expect(page.getByTestId("run-now")).toContainText("1. kuuntelu");                             // the same hearing again, not the second one
   await press(page, "Keskeytä");
   await expect(page.getByTestId("run-now")).toContainText("Osa on keskeytetty.");
   await expect(page.getByTestId("run-now")).toBeFocused();
@@ -189,6 +194,19 @@ test("reading in a run: when the hour is over the part closes by itself, the ans
   await page.clock.fastForward("20:00");                                                          // a break takes nothing from the next part
   await start(page);
   await expect(page.getByTestId("part-time")).toHaveText(/55:00|54:5\d/);
+});
+
+test("writing alone in a run: when its 55 minutes are over nothing more can be written, the text stays and the results open", async ({ page }) => {
+  await open(page, "writing");
+  await start(page);
+  await page.getByRole("textbox").fill("Hei! Tulen lauantaina.");
+  await page.clock.fastForward("55:10");
+  await expect(page.locator("main")).toContainText("päätty");
+  await expect(page.getByRole("button", { name: "Seuraava" })).toHaveCount(0);
+  expect(await serious(page)).toEqual([]);
+  await press(page, "Lopeta ja näytä tulokset");
+  await expect(page.getByRole("heading", { name: /Tulokset/ })).toBeFocused();
+  await expect(page.locator(".answer-group[data-skill=writing]")).toContainText("Hei! Tulen lauantaina.");
 });
 
 test("speaking in a run without a microphone: the part says so in Ukrainian and goes on in writing, every task one page, to the results", async ({ page }) => {
