@@ -45,6 +45,7 @@ describe("S2 reviewer workspace banks (docs/29 stage 1, QL-01)", () => {
     const files = new Set(units.map(x => x.u.file));
     for (const f of loaded) {
       if (EXAM_ONLY_FILES.includes(f) || NO_FINNISH_FILES.includes(f)) continue;
+      if (f.endsWith("*") && EXAM_ONLY_FILES.some(x => x.startsWith(f.slice(0, -1)))) continue;            // the ten full sets
       const covered = f.endsWith("*") ? [...files].some(x => x.startsWith(f.slice(0, -1))) : files.has(f);
       expect(covered, f).toBe(true);
     }

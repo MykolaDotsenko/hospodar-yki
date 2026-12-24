@@ -39,6 +39,11 @@ describe("package for a human rater (TZ-EXAM-16, R04)", () => {
     expect(sounding).not.toContain("ei mukana tässä tiedostossa");
   });
 
+  it("a turn of a conversation the learner only heard: the reviewer reads what the other person said, then the task", () => {
+    const p = raterPackage([{ id: "t1", skill: "speaking", prompt: "Kysy hintaa.", line: { text_fi: "Mökki on vapaana. Mitä muuta haluatte tietää?" } } as RaterItem], {}, new Set(["t1"]), "Set", "2026-12-24");
+    expect(p.productions[0]!.prompt_fi).toBe("Keskustelukumppani: ”Mökki on vapaana. Mitä muuta haluatte tietää?” Tehtävä: Kysy hintaa.");
+  });
+
   it("the person's review is read back for the same attempt only; unknown answers and choices are dropped, never guessed", () => {
     const file = (over: object = {}) => JSON.stringify({ schema: "hospodar-rater-review-v1", session_id: "s-1", created: "2026-12-24", rater: " Maija\u202e ",
       items: [{ id: "w1", task: "partly", level: "3", good: "Selkeä pyyntö.", fix: "Päätteet: talossa." }, { id: "s1", task: "maybe", level: "C2", good: "", fix: "" }, { id: "zzz", level: "4" }, null], ...over });

@@ -17,29 +17,31 @@ const next = (page: Page) => page.getByRole("button", { name: "Seuraava" }).clic
 /** The large sets are one line until opened (the size of the set in hand is the open group). */
 const openLarge = (page: Page) => page.locator('.set-group[data-size="large"] > summary').click();
 
-test("exam practice forms: five mini and three large sets with their size; a mini set is called a practice subset, a large set covers 13 of 13 task families, 9 topics and 6 functions without being called a real exam; all sets together reach every family and topic", async ({ page }) => {
+test("exam practice forms: five mini, three middle and ten full sets with their size; a mini set is called a practice subset, a middle set covers 13 of 13 task families, 9 topics and 6 functions without being called a real exam; all sets together reach every family and topic", async ({ page }) => {
   await openSetup(page);
   const sets = page.locator("fieldset", { has: page.locator("legend", { hasText: "Набір завдань" }) }).first();
-  await expect(sets.locator('input[name="bp"]')).toHaveCount(8);
+  await expect(sets.locator('input[name="bp"]')).toHaveCount(18);
   await expect(sets.locator('[data-size="mini"] input')).toHaveCount(5);
   await expect(sets.locator('[data-size="large"] input')).toHaveCount(3);
+  await expect(sets.locator('[data-size="full"] input')).toHaveCount(10);
+  await expect(sets.locator("label", { hasText: "Повний набір 10" }).locator("small")).toContainText("71 завдання · ще не бачив(ла)");
   await expect(sets.getByText("Короткий набір C: здоров'я й довкілля")).toBeVisible();
-  await expect(sets.locator("label", { hasText: "Повний набір 1" }).locator("small")).toContainText("37 завдань · ще не бачив(ла)");
+  await expect(sets.locator("label", { hasText: "Середній набір 1" }).locator("small")).toContainText("37 завдань · ще не бачив(ла)");
   await expect(sets.locator("label", { hasText: "Короткий набір D" }).locator("small")).toContainText("15 завдань");
   await sets.getByLabel(/Короткий набір C/).check();
   const coverage = page.getByTestId("exam-coverage");
-  await expect(coverage.locator("summary")).toHaveText("Що охоплює цей набір: 8 з 13 типів завдань — тренувальна міні-форма, не повний іспит");
+  await expect(coverage.locator("summary")).toHaveText("Що охоплює цей набір: 8 з 13 типів завдань — тренувальний набір, не справжній іспит");
   await coverage.locator("summary").click();
   await expect(coverage).toContainText("аудіювання: вибір із трьох, так / ні, коротка відповідь");
   await expect(coverage).toContainText("Теми: 3 з 9. Комунікативні функції: 4 з 6.");
   await expect(page.getByTestId("exam-coverage-all")).toHaveText("Усі набори разом: 13 з 13 типів завдань, 9 з 9 тем.");
   // One size at a time: the large sets open on request; a learner's choice there folds nothing (the page would jump).
-  await expect(sets.getByLabel(/Повний набір 1/)).toBeHidden();
+  await expect(sets.getByLabel(/Середній набір 1/)).toBeHidden();
   await openLarge(page);
-  const before = await sets.getByLabel(/Повний набір 1/).boundingBox();
-  await sets.getByLabel(/Повний набір 1/).check();
+  const before = await sets.getByLabel(/Середній набір 1/).boundingBox();
+  await sets.getByLabel(/Середній набір 1/).check();
   await expect(sets.getByText("Короткий набір C: здоров'я й довкілля")).toBeVisible();
-  expect(await sets.getByLabel(/Повний набір 1/).boundingBox()).toEqual(before);
+  expect(await sets.getByLabel(/Середній набір 1/).boundingBox()).toEqual(before);
   await expect(coverage.locator("summary")).toHaveText("Що охоплює цей набір: 13 з 13 типів завдань — усі типи, теми й функції; обсяг і час не як на справжньому іспиті");
   await expect(coverage).toContainText("Теми: 9 з 9. Комунікативні функції: 6 з 6.");
   await expect(coverage.locator(".coverage-lines li")).toHaveText(["читання: вибір із трьох, так / ні, коротка відповідь", "аудіювання: вибір із трьох, так / ні, коротка відповідь", "письмо: особисте повідомлення, офіційний лист чи запит, думка з аргументами", "говоріння: розповідь, діалог, ситуації, думка"]);
@@ -90,7 +92,7 @@ test("a reading text in the rehearsal keeps its paragraphs (yki-constructive-ali
   await page.setViewportSize({ width: 390, height: 844 });
   await openSetup(page);
   await openLarge(page);
-  await page.getByLabel(/Повний набір 2/).check();
+  await page.getByLabel(/Середній набір 2/).check();
   for (const s of ["Письмо", "Аудіювання", "Говоріння"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
   await startRehearsal(page);
   await expect(page.getByText("Tehtävä 1 / 12")).toBeVisible();
@@ -107,7 +109,7 @@ test("a reading text in the rehearsal keeps its paragraphs (yki-constructive-ali
 test("exam bank form (speaking dialogue): every turn is its own task with the situation in view, in the order of the conversation; three writing tasks and four speaking parts in the large set; results name the part, nothing is marked", async ({ page }) => {
   await openSetup(page);
   await openLarge(page);
-  await page.getByLabel(/Повний набір 1/).check();
+  await page.getByLabel(/Середній набір 1/).check();
   for (const s of ["Читання", "Аудіювання"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
   await startRehearsal(page);
   await expect(page.getByText("Tehtävä 1 / 12")).toBeVisible();                       // 3 writing + 1 + 4 + 3 + 1 speaking

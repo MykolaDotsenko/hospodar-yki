@@ -25,6 +25,8 @@ describe("exam rules from the pinned profile (docs/29 stage 4; TZ-EXAM-07/08/12/
     for (const c of CRITICAL_PARAMETERS) {
       expect(c.id in PRACTICE_RULES).toBe(true);
       const v = PRACTICE_RULES[c.id]!;
+      // the speaking times of the practice rules follow the kind of task; an observed profile still needs a number of seconds
+      if (v === "by_task") { expect(c.id).toMatch(/^speaking\.(prep|response)_seconds$/); expect(isValidParameterValue(c.id, v)).toBe(false); continue; }
       expect(v === null ? c.id.startsWith("timing.") && c.id.endsWith("_minutes") : isValidParameterValue(c.id, v)).toBe(true);
     }
   });
@@ -66,7 +68,8 @@ describe("exam rules from the pinned profile (docs/29 stage 4; TZ-EXAM-07/08/12/
     expect(text("listening.plays_allowed")).toBe("без обмеження");
     expect(text("navigation.back_allowed")).toBe("так");
     expect(text("structure.subtest_order")).toBe("читання → аудіювання → письмо → говоріння");
-    expect(text("speaking.prep_seconds")).toBe("30 с");
+    expect(text("speaking.prep_seconds")).toBe("залежить від виду завдання; видно в самому завданні");
+    expect(ruleValueUk({ parameter: "speaking.prep_seconds", value: 30 })).toBe("30 с");
     expect(ruleValueUk({ parameter: "timing.reading_minutes", value: 60 })).toBe("60 хв");
   });
 

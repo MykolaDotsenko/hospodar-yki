@@ -13496,6 +13496,62 @@
         "knowledge/dictionaries/b1/live-phrases-v1.json"
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-24-taysi",
+      "checked_at": "2026-12-24",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-24",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-24-taysi.md",
+      "not_checked_uk": "Перевірено всі 180 одиниць десяти повних наборів: тексти, сценарії, питання, пояснення, завдання й зразки відповідей. На слух записів ніхто не перевіряв. Останні правки після розв'язування з текстами ще раз ніхто не розв'язував.",
+      "files": [
+        "learning/exercises/b1/exam-patterns/full-sets/set-01.json",
+        "learning/exercises/b1/exam-patterns/full-sets/set-02.json",
+        "learning/exercises/b1/exam-patterns/full-sets/set-03.json",
+        "learning/exercises/b1/exam-patterns/full-sets/set-04.json",
+        "learning/exercises/b1/exam-patterns/full-sets/set-05.json",
+        "learning/exercises/b1/exam-patterns/full-sets/set-06.json",
+        "learning/exercises/b1/exam-patterns/full-sets/set-07.json",
+        "learning/exercises/b1/exam-patterns/full-sets/set-08.json",
+        "learning/exercises/b1/exam-patterns/full-sets/set-09.json",
+        "learning/exercises/b1/exam-patterns/full-sets/set-10.json"
+      ],
+      "unchecked": []
+    },
+    {
+      "id": "2026-12-24-maasto",
+      "checked_at": "2026-12-24",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-24",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-24-maasto.md",
+      "not_checked_uk": "Перевірено дві одиниці, у яких замінено одне застаріле слово. На слух нових записів ніхто не перевіряв.",
+      "files": [
+        "learning/exercises/b1/reading-library/graded-reading-v1.json",
+        "learning/exercises/b1/exam-patterns/practice-forms-v2.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b11-jokamiehenoikeus"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex3-l-kansallispuisto"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

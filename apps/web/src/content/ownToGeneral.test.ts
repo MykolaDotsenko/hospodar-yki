@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { advanceGeneral, blankState, completeGeneral, createGeneral, plusLocalDays, type GeneralEvent, type GeneralSet } from "@hospodar/domain";
-import { examBlueprints } from "./exam.ts";
+import { examBank, examBlueprints } from "./exam.ts";
 import { writingTasks } from "./examTasks.ts";
 import { letterSets } from "./letterPhrases.ts";
 import { generalAll, generalNext, generalSets } from "./ownToGeneral.ts";
@@ -17,7 +17,7 @@ describe("«Від свого до загального» in the app (yki-constr
     for (const s of generalSets) expect(showsDraft(s.id), s.id).toBe(false);
   });
   it("no question asks what a rehearsal asks (EXAM-02, holdout-item-bank-and-calibration)", () => {
-    const exam = JSON.stringify(examBlueprints);
+    const exam = JSON.stringify([examBlueprints, examBank]);
     for (const q of questions) {
       expect(exam).not.toContain(q);
       // the subjects of the exam forms' writing and speaking tasks

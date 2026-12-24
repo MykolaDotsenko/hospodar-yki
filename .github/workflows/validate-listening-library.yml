@@ -8,6 +8,7 @@ on:
       - scripts/validate_listening_library.py
       - assets/audio/exam/**
       - learning/exercises/b1/exam-patterns/practice-forms-v2.json
+      - learning/exercises/b1/exam-patterns/full-sets/**
       - scripts/render_exam_audio.py
       - assets/audio/reading-library/**
       - learning/exercises/b1/reading-library/graded-reading-v1.json
@@ -70,6 +71,7 @@ on:
       - scripts/validate_listening_library.py
       - assets/audio/exam/**
       - learning/exercises/b1/exam-patterns/practice-forms-v2.json
+      - learning/exercises/b1/exam-patterns/full-sets/**
       - scripts/render_exam_audio.py
       - assets/audio/reading-library/**
       - learning/exercises/b1/reading-library/graded-reading-v1.json

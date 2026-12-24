@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { advanceFast, blankState, completeFast, createFast, fastClips, fastStops, heardCount, plusLocalDays, saidLine, standardLine, type FastEvent, type FastSet } from "@hospodar/domain";
-import { examBlueprints } from "./exam.ts";
+import { examBank, examBlueprints } from "./exam.ts";
 import { FAST_NOTE_UK, fastAll, fastNext, fastRecording, fastSets } from "./fastSpeech.ts";
 import { formChecksDue } from "./formChecks.ts";
 import { showsDraft } from "./release.ts";
@@ -37,7 +37,7 @@ describe("«Швидка розмовна фінська» in the app (evidence-
     expect(spoken).toBeGreaterThan(0.5);                                                                // most of them hold a form that is written otherwise
   });
   it("the key stands in every place about equally often, and no question repeats a rehearsal (E03-G05, EXAM-02)", () => {
-    const exam = JSON.stringify(examBlueprints);
+    const exam = JSON.stringify([examBlueprints, examBank]);
     for (const k of [0, 1, 2]) expect(questions.filter(q => q.correct_index === k).length / questions.length).toBeLessThanOrEqual(0.45);
     for (const q of questions) expect(exam).not.toContain(q.fi);
     for (const s of fastSets) for (const c of [s.main, s.delayed_check.clip]) for (const q of c.questions)

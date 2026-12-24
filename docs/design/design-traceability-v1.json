@@ -5387,9 +5387,13 @@
         {
           "file": "apps/web/e2e/several-texts.spec.ts",
           "contains": "several texts with a practice clock: it runs only while the page is open, can be taken away, and at its end keeps the answers as they are; then time and understanding are told apart (UIO-01, R7-06)"
+        },
+        {
+          "file": "apps/web/e2e/simulation.spec.ts",
+          "contains": "the full simulation, from the first text to the results (EXAM-02, EXAM-PILLAR-06): 28 questions on five texts, 28 on six recordings"
         }
       ],
-      "gap": "Eight practice sets (three of 37 tasks, no task shared) and one new exercise for each of the four parts; no full sets written and checked by people; OPH 2027 rules unverified."
+      "gap": "Eighteen practice sets (ten of them with 56 questions on texts and recordings, no task shared) and one new exercise for each of the four parts; no set was checked by a person; OPH 2027 rules unverified."
     },
     {
       "id": "QL-08",
@@ -6640,11 +6644,15 @@
         },
         {
           "file": "apps/web/e2e/simulation.spec.ts",
-          "contains": "the simulation starts from one choice: full or short, each with its size, own practice time and an unseen set"
+          "contains": "the simulation starts from one choice: full, middle or short, each with its size, own practice time and an unseen set"
         },
         {
           "file": "apps/web/src/gender-forms.test.ts",
           "contains": "one name for the exam practice (EXAM-PILLAR-01): the door, its button, the sets and the results say «симуляція»"
+        },
+        {
+          "file": "apps/web/e2e/simulation.spec.ts",
+          "contains": "the full simulation, from the first text to the results (EXAM-02, EXAM-PILLAR-06): 28 questions on five texts, 28 on six recordings"
         }
       ],
       "gap": "Full and subset practice sessions exist on eight sets (two older mini rehearsals, three mini sets and three large sets of 37 tasks from the EXAM-only bank, 21.–23.12.2026); since 23.12.2026 one choice starts a full simulation (a large set, own practice time per part) or a short one; none has a confirmed length or timing of the real exam; official partial-day profiles not modelled."
@@ -6715,7 +6723,11 @@
         },
         {
           "file": "apps/web/e2e/simulation.spec.ts",
-          "contains": "the simulation starts from one choice: full or short, each with its size, own practice time and an unseen set"
+          "contains": "the simulation starts from one choice: full, middle or short, each with its size, own practice time and an unseen set"
+        },
+        {
+          "file": "apps/web/e2e/exam-talk.spec.ts",
+          "contains": "a conversation in the simulation: one press starts it, every line is heard and not read, the own answer is recorded at once and the next line follows;"
         }
       ],
       "gap": "Finnish instructions before the start and again, closed, inside a part (23.12.2026); their Ukrainian meaning only in the results. No aids before finish; no browser translation, spellcheck, autocorrect or writing assistants in answer fields. Still open: moving back, time and number of plays come from a versioned profile, but no value in it has OPH evidence yet, so all of them are practice rules. 23.12.2026: the two ready formats follow what the YKI site of the University of Jyväskylä says about the test (each recording twice, no way back in speaking), still shown as practice rules because no profile value is confirmed from the demo."
@@ -6850,14 +6862,18 @@
         },
         {
           "file": "apps/web/e2e/exam-forms.spec.ts",
-          "contains": "exam practice forms: five mini and three large sets with their size; a mini set is called a practice subset, a large set covers 13 of 13 task families, 9 topics and 6 functions without being called a real exam; all sets together reach every family and topic"
+          "contains": "exam practice forms: five mini, three middle and ten full sets with their size; a mini set is called a practice subset, a middle set covers 13 of 13 task families, 9 topics and 6 functions without being called a real exam; all sets together reach every family and topic"
         },
         {
           "file": "apps/web/src/content/examForms.test.ts",
           "contains": "a rehearsal stays new: no speaking or writing task of LEARN asks for the topic of an exam-only task (EXAM-02, holdout-item-bank-and-calibration)"
+        },
+        {
+          "file": "apps/web/e2e/simulation.spec.ts",
+          "contains": "the full simulation, from the first text to the results (EXAM-02, EXAM-PILLAR-06): 28 questions on five texts, 28 on six recordings"
         }
       ],
-      "gap": "Eight practice sets, three of them with 37 tasks over all 13 task families; since 23.12.2026 no LEARN speaking or writing prompt shares its wording with an exam-only one (the two oldest mini sets are not covered); still a practice rehearsal: task counts, length and timing of the real exam are not reproduced (no verified 2027 parameters), and the listening recordings are one synthetic voice."
+      "gap": "Eighteen practice sets: five short, three of 37 tasks and, since 24.12.2026, ten of 71 tasks with 56 questions on texts and recordings; no LEARN speaking or writing prompt shares its topic with an exam-only one (the two oldest mini sets are not covered). Still a practice rehearsal: task counts, length and timing of the real exam are not reproduced (no verified 2027 parameters), and the recordings are one synthetic voice."
     },
     {
       "id": "EXAM-03",
@@ -12523,7 +12539,7 @@
           "contains": "Two existing mini forms have precisely 3+4+1+1 units, no fictitious full YKI claim"
         }
       ],
-      "gap": "Practice sets only: the largest have 37 tasks over all 13 task families (three sets, 23.12.2026); the number of tasks and the duration of the real exam are not verified, so no set is called a full test."
+      "gap": "Practice sets only: the largest have 71 tasks with 56 questions on texts and recordings (ten sets, 24.12.2026); the number of tasks and the duration of the real exam are not verified, so no set is called an official full test."
     },
     {
       "id": "G-EX-08",
@@ -14380,9 +14396,13 @@
         {
           "file": "apps/web/e2e/exam-forms.spec.ts",
           "contains": "exam bank form (speaking dialogue): every turn is its own task with the situation in view"
+        },
+        {
+          "file": "apps/web/e2e/exam-talk.spec.ts",
+          "contains": "a conversation in the simulation: one press starts it, every line is heard and not read, the own answer is recorded at once and the next line follows;"
         }
       ],
-      "gap": "Open and true/false listening, a dialogue of several turns and a narrative task are built in the practice sets. The audio is synthetic; licensed human recordings for the exam bank are missing."
+      "gap": "Open and true/false listening, a dialogue of several turns and a narrative task are built in the practice sets. The audio is synthetic; licensed human recordings for the exam bank are missing. Since 24.12.2026 the partner of a conversation is heard in the ten full sets and the answer is recorded right after each line."
     },
     {
       "id": "E03-G05",
@@ -14412,7 +14432,7 @@
           "contains": "the key stands in every place about equally often, and no question repeats a rehearsal (E03-G05, EXAM-02)"
         }
       ],
-      "gap": "Guarded are the cues a program can see (length, absolute words, a telling title, the order of the file) over the banks with three written options; the long texts keep their own trap notes. An AI editor solved the changed questions with the text (197 answers, none against the key) and named doubtful options (round 2026-12-23-vaihtoehdot). No learner has answered them: many items can still be guessed from general knowledge — a language model without the text got 98 of 109 on the new wording, 104 of 109 on the old one."
+      "gap": "Guarded are the cues a program can see (length, absolute words, a telling title, the order of the file) over the banks with three written options; the long texts keep their own trap notes. An AI editor solved the changed questions with the text (197 answers, none against the key) and named doubtful options (round 2026-12-23-vaihtoehdot). No learner has answered them: many items can still be guessed from general knowledge — a language model without the text got 98 of 109 on the new wording, 104 of 109 on the old one. 24.12.2026: the ten full sets were tested the same way: without the texts a language model first got 316 of 333 of the choice questions, after the questions were rewritten 216 of 333. The older banks have not been rewritten."
     },
     {
       "id": "E03-G06",
@@ -14943,14 +14963,18 @@
         },
         {
           "file": "apps/web/e2e/exam-forms.spec.ts",
-          "contains": "exam practice forms: five mini and three large sets with their size; a mini set is called a practice subset, a large set covers 13 of 13 task families, 9 topics and 6 functions without being called a real exam; all sets together reach every family and topic"
+          "contains": "exam practice forms: five mini, three middle and ten full sets with their size; a mini set is called a practice subset, a middle set covers 13 of 13 task families, 9 topics and 6 functions without being called a real exam; all sets together reach every family and topic"
         },
         {
           "file": "apps/web/e2e/exam-forms.spec.ts",
           "contains": "exam bank form (speaking dialogue): every turn is its own task with the situation in view, in the order of the conversation; three writing tasks and four speaking parts in the large set; results name the part, nothing is marked"
+        },
+        {
+          "file": "apps/web/e2e/simulation.spec.ts",
+          "contains": "the full simulation, from the first text to the results (EXAM-02, EXAM-PILLAR-06): 28 questions on five texts, 28 on six recordings"
         }
       ],
-      "gap": "Since 21.12.2026 a large practice set covers every one of the 13 task families in exam order (reading → listening → writing → speaking), and each part can be taken alone. It is not a full-length form: task counts per part and timing follow no verified E03 blueprint, the recordings are synthetic (one voice, not checked by ear), and the bank has one form's worth of items — a second unseen large set does not exist."
+      "gap": "Since 24.12.2026 ten sets of 71 tasks follow the exam order (reading → listening → writing → speaking) and each part can be taken alone; three middle sets cover every one of the 13 task families, 9 topics and 6 functions. Task counts per part and timing follow no verified E03 blueprint, and the recordings are synthetic (one voice, not checked by ear)."
     },
     {
       "id": "TZ-EXAM-07",
@@ -14980,7 +15004,7 @@
         },
         {
           "file": "apps/web/e2e/simulation.spec.ts",
-          "contains": "the simulation starts from one choice: full or short, each with its size, own practice time and an unseen set"
+          "contains": "the simulation starts from one choice: full, middle or short, each with its size, own practice time and an unseen set"
         },
         {
           "file": "packages/domain/test/exam-report.test.ts",
@@ -15089,9 +15113,13 @@
         {
           "file": "apps/web/e2e/exam-voice.spec.ts",
           "contains": "E06 + TZ-EXAM-11 in a dialogue (several speaking tasks in a row): a page-only recording and its notice stay with their turn; a preparation countdown left behind never runs on the next turn or opens the microphone there"
+        },
+        {
+          "file": "apps/web/e2e/exam-talk.spec.ts",
+          "contains": "a conversation in the simulation: one press starts it, every line is heard and not read, the own answer is recorded at once and the next line follows;"
         }
       ],
-      "gap": "Timed flow built (apps/web ExamVoice): preparation countdown → signal → recording starts by itself → response window auto-stops; learner may cancel or stop early; denied mic ends it honestly. Windows come from verified profile records speaking.prep_seconds/response_seconds, else labelled practice 30 s/60 s (OPH 2027 values unverified). Still missing: mic/headphone check before start (TZ-EXAM-17), real-device mic test (stubbed recorder in CI)."
+      "gap": "Timed flow built (apps/web ExamVoice): preparation countdown → signal → recording starts by itself → response window auto-stops; learner may cancel or stop early; denied mic ends it honestly. Windows come from verified profile records speaking.prep_seconds/response_seconds, else labelled practice 30 s/60 s (OPH 2027 values unverified). Still missing: mic/headphone check before start (TZ-EXAM-17), real-device mic test (stubbed recorder in CI). 24.12.2026: in the full sets a conversation runs by itself (line, signal, recording, next line) and every kind of speaking task has its own practice window."
     },
     {
       "id": "TZ-EXAM-12",
@@ -15176,11 +15204,11 @@
         },
         {
           "file": "packages/domain/test/exam-forms.test.ts",
-          "contains": "exam coverage of the sets: families are derived from what an item is; all sets together cover the 13 task families; each large set alone covers 13 families, 9 topics and 6 functions; a mini set stays a practice subset"
+          "contains": "exam coverage of the sets: families are derived from what an item is; all sets together cover the 13 task families; each large set alone covers 13 families, 9 topics and 6 functions; a full set covers the 13 families and says which topics it leaves out; a mini set stays a practice subset"
         },
         {
           "file": "apps/web/e2e/exam-forms.spec.ts",
-          "contains": "exam practice forms: five mini and three large sets with their size; a mini set is called a practice subset, a large set covers 13 of 13 task families, 9 topics and 6 functions without being called a real exam; all sets together reach every family and topic"
+          "contains": "exam practice forms: five mini, three middle and ten full sets with their size; a mini set is called a practice subset, a middle set covers 13 of 13 task families, 9 topics and 6 functions without being called a real exam; all sets together reach every family and topic"
         }
       ],
       "gap": "The coverage check runs on every set: families are derived from what an item is, topics and functions are declared per set and were confirmed by the language-editor round 2026-12-21-exam. The large set covers 13 families, 9 topics and 6 functions; the three new mini sets declare theirs; the two older mini sets (6 of 13 families) still declare no topics or functions. Coverage is structural: it says a family is present, not that its difficulty matches the exam."
@@ -15964,9 +15992,13 @@
         {
           "file": "apps/web/e2e/two-listeners.spec.ts",
           "contains": "two listeners: one matter is told to a close person, then to an office, a question comes unprepared, and only then the own answers are heard back, the lines sorted and possible answers shown; the voice is never stored (pragmatic-speech-acts, task-repetition-transfer, LEARN-10)"
+        },
+        {
+          "file": "apps/web/e2e/simulation.spec.ts",
+          "contains": "the full simulation, from the first text to the results (EXAM-02, EXAM-PILLAR-06): 28 questions on five texts, 28 on six recordings"
         }
       ],
-      "gap": "A 9 themes × 4 skills map is built and checked: every LEARN item carries its YKI skill; the six long listening lessons now live in their places; content gaps are an explicit register that may only shrink: the listening gaps were closed on 16.11.2026 by the saved synthetic theme recordings, the last four (writing: identity/culture/health/environment) on 19.12.2026 by four writing-clinic drafts b1-clinic-007…010 written by the AI language editor after its own check round ; then a separate AI language editor checked those four tasks on 19.12.2026. They are ungraded. Per-skill can-do lines are an editorial summary, not OPH criteria. Still missing: can-do per genre measured on unseen tasks (needs a held-out bank and human raters), and speaking cells count typed role-play/reactions, not recorded speech. 21.12.2026: the writing bank grew from 10 to 37 original tasks so that every one of the nine life places has all three YKI kinds of text (personal message, formal message, opinion); the list is grouped by kind; an AI language editor proofread the 27 new tasks (round 2026-12-21-writing). The tasks are not levelled against each other and the learner's own text is still not rated. 22.12.2026: every life place now lists its quests by the four exam parts in exam order (each place has all four), so the learner sees in the place itself which part of the exam is untouched there. 22.12.2026: the course by topic (LEARN-02) walks the same nine themes three times (A2.2, B1, B1+) and trains all four skills in every unit; its stage is an editorial estimate of the materials. 22.12.2026: a series of five short spoken situations trains the kind of answer the speaking part asks for — a quick reaction to an everyday situation; the optional 30 seconds are labelled a learning time, not an official YKI time, because the 2027 answer times are not verified. 23.12.2026: 37 words tasks are worded with (perustella, väittämä, enintään …) are a ready set of «Мій словник», each inside a short instruction; the results of a rehearsal lead to it. They were chosen by the author from everyday task wording, not counted in official instructions. 23.12.2026: twelve long texts of real genres are read as a whole with six questions at once (main point, details, what is implied, one short own answer), and a miss leads back to the sentence that decides; the length, number and kinds of questions are the project's choice, not a verified exam rule. 23.12.2026: coherence, one of the named writing criteria, has its own practice before whole texts («Зв'язати думки»); no rater has judged whether own texts became more coherent. 23.12.2026: 45 short voicemails, notices, news items and advertisements («Коротко на слух») ask for the main point and, apart from it, for exact times, prices, dates and numbers in the learner's own writing; the genres are those named for the paper exam, and how the digital exam asks is not known. 23.12.2026: telling about an event has its own practice («Розкажи, як було», 9 sets): the order of a heard story, the past tense its meaning asks for, the learner's own story twice. It is a task of the paper exam; how the digital exam asks is not known, and no rater has judged whether own stories became better. 23.12.2026: a simulated conversation that goes on after each answer has its own practice («Розмова телефоном»), with a practice window of 10–25 seconds by the learner's own choice; two samples of the paper exam in the repository are phone calls with such windows, and how the digital exam times a dialogue is not known. 23.12.2026: reading a writing task as the exam gives it has its own practice («Від завдання до тексту», 12 sets): everything asked for, the addressee and the tone, a text without a checklist, then each asked thing shown in it. The task shapes follow the public assessment material of the paper exam; how the digital exam shows a writing task is not known. 23.12.2026: «Підготовка до YKI» puts the preparation by exam part: the learner's own exam day and parts (a day may hold two of the four), and for each part a page with the confirmed facts and their source, what nobody has described, its exercises in turn and a rehearsal of this part alone. The order of exercises (the least tried kind first) is a design rule; whether it prepares better than the course by topic is not measured. 23.12.2026: 24 speaking situations of the kinds that were hardest in the 2011 data give a Finnish task with several asked things at once; whether each was done is the learner's own mark, and nobody has rated the answers. 23.12.2026: «Послухати двічі» gives 24 real recordings the exam's own form: questions first, two listenings, true or false and short answers; the statements are written for the app and were not tried with learners. 24.12.2026: «Кілька текстів разом» gives three texts and twelve questions under one practice time in the learner's own order; the number of texts and the minutes are the app's choice, because the exam publishes neither. 24.12.2026: the writing page also has «Фрази для листа»: the same thought to a friend and to an office, a newspaper or all residents, because the open criteria ask for a tone that fits the reader. 24.12.2026: the plan keeps whether level 4 is needed; the first level-4 exercise («Від свого до загального», writing) widens the learner's own short answer. The second, «Дві думки про одне» (reading), asks who of two writers thinks what and what a small word adds. The third, «Швидка розмовна фінська» (listening), asks what a speaker means in fast unscripted talk. The fourth, «Двом слухачам» (speaking), has the learner tell one matter to two listeners and answer a question at once. No text, recording or answer is given a level."
+      "gap": "A 9 themes × 4 skills map is built and checked: every LEARN item carries its YKI skill; the six long listening lessons now live in their places; content gaps are an explicit register that may only shrink: the listening gaps were closed on 16.11.2026 by the saved synthetic theme recordings, the last four (writing: identity/culture/health/environment) on 19.12.2026 by four writing-clinic drafts b1-clinic-007…010 written by the AI language editor after its own check round ; then a separate AI language editor checked those four tasks on 19.12.2026. They are ungraded. Per-skill can-do lines are an editorial summary, not OPH criteria. Still missing: can-do per genre measured on unseen tasks (needs a held-out bank and human raters), and speaking cells count typed role-play/reactions, not recorded speech. 21.12.2026: the writing bank grew from 10 to 37 original tasks so that every one of the nine life places has all three YKI kinds of text (personal message, formal message, opinion); the list is grouped by kind; an AI language editor proofread the 27 new tasks (round 2026-12-21-writing). The tasks are not levelled against each other and the learner's own text is still not rated. 22.12.2026: every life place now lists its quests by the four exam parts in exam order (each place has all four), so the learner sees in the place itself which part of the exam is untouched there. 22.12.2026: the course by topic (LEARN-02) walks the same nine themes three times (A2.2, B1, B1+) and trains all four skills in every unit; its stage is an editorial estimate of the materials. 22.12.2026: a series of five short spoken situations trains the kind of answer the speaking part asks for — a quick reaction to an everyday situation; the optional 30 seconds are labelled a learning time, not an official YKI time, because the 2027 answer times are not verified. 23.12.2026: 37 words tasks are worded with (perustella, väittämä, enintään …) are a ready set of «Мій словник», each inside a short instruction; the results of a rehearsal lead to it. They were chosen by the author from everyday task wording, not counted in official instructions. 23.12.2026: twelve long texts of real genres are read as a whole with six questions at once (main point, details, what is implied, one short own answer), and a miss leads back to the sentence that decides; the length, number and kinds of questions are the project's choice, not a verified exam rule. 23.12.2026: coherence, one of the named writing criteria, has its own practice before whole texts («Зв'язати думки»); no rater has judged whether own texts became more coherent. 23.12.2026: 45 short voicemails, notices, news items and advertisements («Коротко на слух») ask for the main point and, apart from it, for exact times, prices, dates and numbers in the learner's own writing; the genres are those named for the paper exam, and how the digital exam asks is not known. 23.12.2026: telling about an event has its own practice («Розкажи, як було», 9 sets): the order of a heard story, the past tense its meaning asks for, the learner's own story twice. It is a task of the paper exam; how the digital exam asks is not known, and no rater has judged whether own stories became better. 23.12.2026: a simulated conversation that goes on after each answer has its own practice («Розмова телефоном»), with a practice window of 10–25 seconds by the learner's own choice; two samples of the paper exam in the repository are phone calls with such windows, and how the digital exam times a dialogue is not known. 23.12.2026: reading a writing task as the exam gives it has its own practice («Від завдання до тексту», 12 sets): everything asked for, the addressee and the tone, a text without a checklist, then each asked thing shown in it. The task shapes follow the public assessment material of the paper exam; how the digital exam shows a writing task is not known. 23.12.2026: «Підготовка до YKI» puts the preparation by exam part: the learner's own exam day and parts (a day may hold two of the four), and for each part a page with the confirmed facts and their source, what nobody has described, its exercises in turn and a rehearsal of this part alone. The order of exercises (the least tried kind first) is a design rule; whether it prepares better than the course by topic is not measured. 23.12.2026: 24 speaking situations of the kinds that were hardest in the 2011 data give a Finnish task with several asked things at once; whether each was done is the learner's own mark, and nobody has rated the answers. 23.12.2026: «Послухати двічі» gives 24 real recordings the exam's own form: questions first, two listenings, true or false and short answers; the statements are written for the app and were not tried with learners. 24.12.2026: «Кілька текстів разом» gives three texts and twelve questions under one practice time in the learner's own order; the number of texts and the minutes are the app's choice, because the exam publishes neither. 24.12.2026: the writing page also has «Фрази для листа»: the same thought to a friend and to an office, a newspaper or all residents, because the open criteria ask for a tone that fits the reader. 24.12.2026: the plan keeps whether level 4 is needed; the first level-4 exercise («Від свого до загального», writing) widens the learner's own short answer. The second, «Дві думки про одне» (reading), asks who of two writers thinks what and what a small word adds. The third, «Швидка розмовна фінська» (listening), asks what a speaker means in fast unscripted talk. The fourth, «Двом слухачам» (speaking), has the learner tell one matter to two listeners and answer a question at once. No text, recording or answer is given a level. 24.12.2026: ten full simulations with 56 questions on texts and recordings each, a conversation that speaks, five situations in a row and a story with a choice of topic; the number of questions is the choice of this app, and no learner has compared the result with a real exam."
     },
     {
       "id": "human-anchor-calibration",
@@ -17640,7 +17672,7 @@
         },
         {
           "file": "apps/web/src/content/examForms.test.ts",
-          "contains": "exam-only bank: only content/exam.ts imports practice-forms-v2.json, and no other content file contains one of its ids"
+          "contains": "exam-only bank: only content/exam.ts loads practice-forms-v2.json and the full sets, only the list of sets is loaded early, and no other content file contains one of its ids"
         },
         {
           "file": "packages/domain/test/examPrep.test.ts",
@@ -17655,7 +17687,7 @@
           "contains": "a rehearsal stays new: no speaking or writing task of LEARN asks for the topic of an exam-only task (EXAM-02, holdout-item-bank-and-calibration)"
         }
       ],
-      "gap": "EXAM items are excluded from LEARN pools (reading, practice); since 21.12.2026 the EXAM-only bank (51 units, six sets, three of them large since 23.12.2026) is a file no LEARN module imports, and a test fails when one of its ids appears in any other content file. Since 23.12.2026 a test also compares the wording of every LEARN speaking and writing prompt with the 35 exam-only prompts and fails on a shared topic; 13 LEARN tasks that repeated a rehearsal topic got a different situation (round 2026-12-23-harjoitus). The comparison is by shared words, so the same idea in other words can still slip through, and the two oldest mini sets (A, B) are not covered: part of their tasks has long been in LEARN. Exposure control is built: the rehearsal tracks which practice set the learner has seen per skill (a speaking-only subtest exposes only that set's speaking), defaults to a set still unseen for the chosen skills, labels a repeat as familiar material, offers the day-14 re-check on an unseen set of the same size, keeps the last unseen set for it and says when none is left instead of recycling tasks. Exposure is keyed by set id, not by content version: a revised set still counts as seen (the conservative choice). Not yet: item calibration (difficulty/discrimination) — it needs response data from real learners in a consented pilot and parallel forms; the practice sets are not equated, so results across sets are never compared as a trend."
+      "gap": "EXAM items are excluded from LEARN pools (reading, practice); since 21.12.2026 the EXAM-only bank (51 units, six sets, three of them large since 23.12.2026) is a file no LEARN module imports, and a test fails when one of its ids appears in any other content file. Since 23.12.2026 a test also compares the wording of every LEARN speaking and writing prompt with the 35 exam-only prompts and fails on a shared topic; 13 LEARN tasks that repeated a rehearsal topic got a different situation (round 2026-12-23-harjoitus). The comparison is by shared words, so the same idea in other words can still slip through, and the two oldest mini sets (A, B) are not covered: part of their tasks has long been in LEARN. Exposure control is built: the rehearsal tracks which practice set the learner has seen per skill (a speaking-only subtest exposes only that set's speaking), defaults to a set still unseen for the chosen skills, labels a repeat as familiar material, offers the day-14 re-check on an unseen set of the same size, keeps the last unseen set for it and says when none is left instead of recycling tasks. Exposure is keyed by set id, not by content version: a revised set still counts as seen (the conservative choice). Not yet: item calibration (difficulty/discrimination) — it needs response data from real learners in a consented pilot and parallel forms; the practice sets are not equated, so results across sets are never compared as a trend. 24.12.2026: ten more sets of 71 tasks (560 questions on texts and recordings) stand in the exam-only bank, so a learner has eighteen unseen sets; they are not equated."
     },
     {
       "id": "learner-concept-map",

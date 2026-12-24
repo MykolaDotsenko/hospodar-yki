@@ -4,7 +4,7 @@
  */
 import { levelUk } from "./HumanReview.tsx";
 import { repeatedSkills, type ExamItem, type ExamSkill } from "@hospodar/domain";
-import { examBlueprints } from "../content/exam.ts";
+import { examBlueprints } from "../content/examSets.ts";
 import type { ExamHistoryRecord } from "../storage/examRepository.ts";
 
 export const SKILL_UK: Record<ExamItem["skill"], string> = { reading: "Читання", listening: "Аудіювання", writing: "Письмо", speaking: "Говоріння" };

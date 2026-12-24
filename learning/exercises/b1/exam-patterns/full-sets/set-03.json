@@ -1,0 +1,1156 @@
+{
+  "schema_version": "1.0.0",
+  "created_at": "2026-12-24",
+  "format": "exam_only_full_set",
+  "set": 3,
+  "rights": "original project texts written for this practice set; no external or official exam text or audio",
+  "not_official_yki": true,
+  "exact_digital_format_verified": false,
+  "human_cefr_calibrated": false,
+  "scope_warning": "Original practice set. Task families follow research/yki/yki-official-patterns-v2.json; the number of items (56 on texts and recordings), timing and screen behaviour are this app's own choice, not verified facts about the 2027 digital exam. \"aimed_at\" is the level the author wrote for, not a measured difficulty. Listening uses one synthetic voice in two variants. Open answers, writing and speaking are never scored; model answers are examples for after the attempt.",
+  "exam_only": "No LEARN module may load this file: an item here is first seen in an exam attempt.",
+  "audio": {
+    "human": false,
+    "checked_by_ear": false,
+    "voice": "Piper fi-harri-low; variant B is the same voice made higher"
+  },
+  "reading": [
+    {
+      "id": "full03-r-jaahalli-ilmoitukset",
+      "title_fi": "Jäähallin ja urheilupuiston ilmoitukset",
+      "aimed_at": "B1",
+      "genre": "notices",
+      "text_fi": "Yleisöluistelu. Lauantain yleisövuoro alkaa tällä viikolla vasta kello 15, sillä jäällä pelataan aamupäivällä nuorten turnaus. Sunnuntaina luistellaan tavalliseen tapaan kello 12–14. Mailoja ja kiekkoja ei saa käyttää yleisövuorolla.\n\nLuistinvuokraamo. Luistimia ja kypäriä vuokrataan kahvion tiskiltä. Alle 10-vuotiaan kypärä kuuluu luistinten hintaan, muilta siitä peritään kaksi euroa. Omat luistimet voi teroituttaa tiistaisin ja torstaisin. Tuo ne tiskille viimeistään edellisenä päivänä.\n\nPukuhuoneet 3 ja 4. Suihkut ovat putkivian vuoksi pois käytöstä arviolta perjantaihin asti. Muuten pukuhuoneita voi käyttää normaalisti. Suihkussa voi käydä uimahallin puolella, ja hallimestari antaa siihen pyydettäessä maksuttoman kulkuluvan.\n\nPururata. Radan valot sammutetaan jatkossa jo kello 22, tuntia aikaisemmin kuin ennen. Kyse ei ole säästämisestä, vaan lähitalojen asukkaat ovat toivoneet pimeämpiä iltoja. Lumen tultua rata muuttuu hiihtoladuksi, eikä siellä silloin saa kävellä eikä ulkoiluttaa koiraa.\n\nTekonurmikenttä. Arkisin kello 8–16 kenttää käyttävät lähikoulut, ja viikonloppuisin se on varattu urheiluseuroille. Arki-iltoina siellä saa pelata kuka tahansa ilman varausta. Jos pakkasta on yli kymmenen astetta, kenttä pidetään suljettuna, sillä nurmi voi silloin vahingoittua. Unohtuneet tavarat löytyvät portin vieressä olevasta kaapista, joka tyhjennetään kuukauden viimeisenä päivänä.",
+      "questions": [
+        {
+          "id": "full03-r-jaahalli-ilmoitukset-q1",
+          "type": "true_false",
+          "statement_fi": "Sunnuntain luisteluaika on turnauksen takia tavallista lyhyempi.",
+          "answer": false,
+          "evidence_fi": "Sunnuntaina luistellaan tavalliseen tapaan kello 12–14.",
+          "why_uk": "Турнір змінює тільки суботній час. У неділю катаються в той самий час, що й завжди."
+        },
+        {
+          "id": "full03-r-jaahalli-ilmoitukset-q2",
+          "type": "single_choice",
+          "prompt_fi": "Haluat hakea teroitetut luistimesi torstaina. Mikä on viimeinen päivä viedä ne tiskille?",
+          "options_fi": [
+            "Tiistai",
+            "Keskiviikko",
+            "Torstai"
+          ],
+          "correct_index": 1,
+          "evidence_fi": "Tuo ne tiskille viimeistään edellisenä päivänä.",
+          "why_uk": "Ковзани треба принести щонайпізніше напередодні, тобто в середу. Вівторок і четвер — це дні, коли їх гострять."
+        },
+        {
+          "id": "full03-r-jaahalli-ilmoitukset-q3",
+          "type": "single_choice",
+          "prompt_fi": "Keneltä saa luvan käydä uimahallin suihkussa?",
+          "options_fi": [
+            "Kahvion myyjältä",
+            "Uimavalvojalta",
+            "Hallimestarilta"
+          ],
+          "correct_index": 2,
+          "evidence_fi": "hallimestari antaa siihen pyydettäessä maksuttoman kulkuluvan",
+          "why_uk": "Безкоштовну перепустку дає завідувач льодової арени, треба лише попросити. У кафе видають лише ковзани й шоломи, а про рятувальника в басейні не йдеться."
+        },
+        {
+          "id": "full03-r-jaahalli-ilmoitukset-q4",
+          "type": "open",
+          "prompt_fi": "Miksi pururadan valot sammuvat nyt aikaisemmin?",
+          "model_answer_fi": "Lähellä asuvat haluavat pimeämpiä iltoja.",
+          "evidence_fi": "lähitalojen asukkaat ovat toivoneet pimeämpiä iltoja",
+          "why_uk": "Так попросили мешканці сусідніх будинків. Про економію в тексті сказано, що причина не в ній."
+        },
+        {
+          "id": "full03-r-jaahalli-ilmoitukset-q5",
+          "type": "single_choice",
+          "prompt_fi": "Pakkasta on viisi astetta. Milloin ystävykset voivat pelata tekonurmella ilman varausta?",
+          "options_fi": [
+            "Maanantaina kello 14",
+            "Sunnuntaina kello 12",
+            "Tiistaina kello 18"
+          ],
+          "correct_index": 2,
+          "evidence_fi": "Arki-iltoina siellä saa pelata kuka tahansa ilman varausta.",
+          "why_uk": "У будні ввечері поле відкрите для всіх. Удень його займають школи, у вихідні — спортивні клуби, а п'ять градусів морозу не заважають."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-taysi",
+        "content_hash": "sha256:ffe923afc9496766639e7b149912f6c539775073cc8ecb88302ff1dda5247101"
+      }
+    },
+    {
+      "id": "full03-r-rontgenkutsu",
+      "title_fi": "Kutsu röntgenkuvaukseen",
+      "aimed_at": "B1",
+      "genre": "message",
+      "text_fi": "Hyvä asiakas,\n\nsinulle on varattu aika olkapään röntgenkuvaukseen tiistaina 12.5. kello 9.40. Kuvausyksikkö sijaitsee sairaalan pohjakerroksessa. Suosittelemme ovea C. Se on kyllä kauempana pysäköintialueesta, mutta sieltä pääsee perille ilman portaita. Pääovikin on auki, mutta sen vieressä olevaa hissiä korjataan.\n\nIlmoittaudu odotustilan automaatilla henkilökortilla tai ajokortilla noin kymmenen minuuttia ennen varattua aikaa. Voit tulla aikaisemminkin: kellonaika ei ole aivan tarkka, sillä kutsumme asiakkaat sisään ilmoittautumisjärjestyksessä.\n\nKuvaukseen ei tarvitse valmistautua erityisesti: voit syödä, juoda ja ottaa lääkkeesi normaalisti. Älä kuitenkaan levitä aamulla olkapäähän voidetta, sillä se voi näkyä kuvassa. Kaulakorut ja muut metalliesineet voit ottaa pois vasta pukukopissa, jossa on lukollinen kaappi.\n\nItse kuvaus kestää vain muutaman minuutin. Hoitaja pyytää sinua olemaan hetken liikkumatta ja ottaa kuvat kahdesta tai kolmesta suunnasta. Kuvaaminen ei satu, mutta jos käden nostaminen on vaikeaa, sano siitä heti, niin etsimme sinulle paremman asennon. Saattajasi voi odottaa odotustilassa, mutta kuvaushuoneeseen hän ei voi tulla.\n\nEt saa tulosta heti mukaasi, eikä hoitaja voi kertoa, miltä kuvat näyttävät. Sinua hoitava lääkäri tutkii ne ja soittaa sinulle viimeistään viikon kuluttua.\n\nJos aika ei sovi sinulle, voit vaihtaa sen verkkopalvelussa vielä samana aamuna, kunhan teet sen ennen kello 8. Jos jätät tulematta etkä ole perunut aikaa, lähetämme sinulle laskun.\n\nYstävällisin terveisin kuvausyksikön henkilökunta",
+      "questions": [
+        {
+          "id": "full03-r-rontgenkutsu-q1",
+          "type": "single_choice",
+          "prompt_fi": "Miksi asiakasta neuvotaan käyttämään ovea C?",
+          "options_fi": [
+            "Sitä kautta ei tarvitse kulkea portaita.",
+            "Pääovi on suljettuna remontin takia.",
+            "Se on lähimpänä pysäköintialuetta."
+          ],
+          "correct_index": 0,
+          "evidence_fi": "sieltä pääsee perille ilman portaita",
+          "why_uk": "Звідти доходять без сходів, а біля головного входу ремонтують ліфт. Головні двері відчинені, а до стоянки звідти якраз далі."
+        },
+        {
+          "id": "full03-r-rontgenkutsu-q2",
+          "type": "true_false",
+          "statement_fi": "Ensin kuvataan ne asiakkaat, jotka ovat ilmoittautuneet ensimmäisinä.",
+          "answer": true,
+          "evidence_fi": "kutsumme asiakkaat sisään ilmoittautumisjärjestyksessä",
+          "why_uk": "Запрошують у тому порядку, у якому люди зареєструвалися. Тому записаний час неточний і прийти можна раніше."
+        },
+        {
+          "id": "full03-r-rontgenkutsu-q3",
+          "type": "single_choice",
+          "prompt_fi": "Mitä asiakkaan pitää muistaa jo kotona?",
+          "options_fi": [
+            "Aamulla ei saa ottaa särkylääkettä.",
+            "Olkapäähän ei saa laittaa voidetta.",
+            "Kaulakorut täytyy jättää kotiin."
+          ],
+          "correct_index": 1,
+          "evidence_fi": "Älä kuitenkaan levitä aamulla olkapäähän voidetta",
+          "why_uk": "Крем на плечі може бути видно на знімку. Прикраси знімають уже в кабінці для перевдягання, а ліки приймають як завжди."
+        },
+        {
+          "id": "full03-r-rontgenkutsu-q4",
+          "type": "single_choice",
+          "prompt_fi": "Miten asiakas saa tietää kuvauksen tuloksen?",
+          "options_fi": [
+            "Lääkäri ilmoittaa sen puhelimitse.",
+            "Hoitaja kertoo sen kuvauksen jälkeen.",
+            "Se ilmestyy sairaalan verkkopalveluun."
+          ],
+          "correct_index": 0,
+          "evidence_fi": "Sinua hoitava lääkäri tutkii ne ja soittaa sinulle viimeistään viikon kuluttua.",
+          "why_uk": "Лікар подивиться знімки й зателефонує. Медсестра результат сказати не може, а онлайн-сервіс — для зміни часу."
+        },
+        {
+          "id": "full03-r-rontgenkutsu-q5",
+          "type": "true_false",
+          "statement_fi": "Kuvauspäivän aamuna aikaa ei voi enää vaihtaa.",
+          "answer": false,
+          "evidence_fi": "voit vaihtaa sen verkkopalvelussa vielä samana aamuna",
+          "why_uk": "Час можна змінити онлайн ще того самого ранку, якщо встигнути до восьмої години."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-taysi",
+        "content_hash": "sha256:58fb5c459ee8e05bd3614557bf273129a48358fe43576e97d3cc18e5c096f650"
+      }
+    },
+    {
+      "id": "full03-r-vanha-koulu",
+      "title_fi": "Vanha koulu sai uuden elämän",
+      "aimed_at": "B1",
+      "genre": "article",
+      "text_fi": "Kun Lehtojärven koulu suljettiin kuusi vuotta sitten, kunta yritti ensin myydä rakennuksen. Ostajia ei löytynyt, joten talo aiottiin purkaa. Se oli kuitenkin kylän viimeinen yhteinen paikka. Siksi kyläläiset perustivat osuuskunnan ja ottivat rakennuksen hoitaakseen.\n\nNykyään entisessä käsityöluokassa on yhteinen verstas. Vuosimaksulla saa oman avaimen ja voi käyttää koneita mihin aikaan tahansa, kunhan on ensin suorittanut turvallisuuskurssin. Kurssia vetää eläkkeellä oleva puuseppä Raimo Aho, joka kävi aikoinaan samaa koulua. ”Luulin, että tänne tulisi lähinnä ikäisiäni miehiä. Nyt puolet kävijöistä on naisia, ja nuorin on viisitoistavuotias”, hän sanoo.\n\nYläkerran luokista tehtiin viisi vierashuonetta. Majatalon oli tarkoitus palvella kalastajia, mutta toisin kävi: useimmat yöpyjät ovat pyöräilijöitä, sillä kylän läpi kulkee suosittu retkireitti. Huoneissa on säilytetty liitutaulut, joihin vieraat kirjoittavat terveisiä seuraaville.\n\nAivan ilman riitoja ei ole selvitty. Osa kyläläisistä olisi halunnut verstaan sijasta kuntosalin, ja ensimmäisen talven lämmityslasku oli niin suuri, että osuuskunta joutui lainaamaan rahaa jäseniltään. Laina on nyt maksettu takaisin, ja uusi lämmitysjärjestelmä on puolittanut kulut.\n\nOsuuskunnan puheenjohtaja Nadia Rahimi muutti Lehtojärvelle miehensä työn vuoksi eikä tuntenut aluksi ketään. ”Nykyään en pääse kaupasta kotiin, ilman että joku pysäyttää minut juttelemaan. Talo tuottaa vähän voittoa, mutta minusta sen arvoa ei voi lukea tilinpäätöksestä.”\n\nSeuraavaksi osuuskunta aikoo kunnostaa koulun keittiön. Ajatuksena on, että kyläläiset voisivat vuokrata sen syntymäpäiviä ja muita tilaisuuksia varten. Omaa ravintolaa ei suunnitella, koska se vaatisi palkattua henkilökuntaa.",
+      "questions": [
+        {
+          "id": "full03-r-vanha-koulu-q1",
+          "type": "single_choice",
+          "prompt_fi": "Miksi kyläläiset halusivat pelastaa koulurakennuksen?",
+          "options_fi": [
+            "Kunta olisi myynyt tontin yritykselle.",
+            "Kylästä olisi puuttunut kokoontumispaikka.",
+            "Rakennus oli kylän vanhimpia taloja."
+          ],
+          "correct_index": 1,
+          "evidence_fi": "Se oli kuitenkin kylän viimeinen yhteinen paikka.",
+          "why_uk": "Школа була останнім спільним місцем у селі, тому жителі й заснували кооператив. Покупців муніципалітет якраз не знайшов, а про вік будинку не йдеться."
+        },
+        {
+          "id": "full03-r-vanha-koulu-q2",
+          "type": "true_false",
+          "statement_fi": "Kurssin jälkeen verstaalla saa työskennellä myös yöllä.",
+          "answer": true,
+          "evidence_fi": "voi käyttää koneita mihin aikaan tahansa, kunhan on ensin suorittanut turvallisuuskurssin",
+          "why_uk": "Хто сплатив внесок і пройшов курс безпеки, має власний ключ і може працювати будь-коли, навіть уночі."
+        },
+        {
+          "id": "full03-r-vanha-koulu-q3",
+          "type": "single_choice",
+          "prompt_fi": "Mikä verstaan kävijöissä yllätti Raimo Ahon?",
+          "options_fi": [
+            "Eläkeläisten suuri osuus",
+            "Naisten suuri osuus",
+            "Koululaisten suuri osuus"
+          ],
+          "correct_index": 1,
+          "evidence_fi": "Nyt puolet kävijöistä on naisia",
+          "why_uk": "Він чекав переважно чоловіків свого віку, а половина відвідувачів — жінки. Підліток згаданий лише як наймолодший."
+        },
+        {
+          "id": "full03-r-vanha-koulu-q4",
+          "type": "open",
+          "prompt_fi": "Ketkä yöpyvät majatalossa useimmin?",
+          "model_answer_fi": "Pyöräilijät.",
+          "evidence_fi": "useimmat yöpyjät ovat pyöräilijöitä",
+          "why_uk": "Найчастіше ночують велосипедисти, бо через село йде популярний маршрут. Рибалок лише планували приймати."
+        },
+        {
+          "id": "full03-r-vanha-koulu-q5",
+          "type": "single_choice",
+          "prompt_fi": "Miksi Nadia Rahimi muutti Lehtojärvelle?",
+          "options_fi": [
+            "Hän innostui koulun pelastamisesta.",
+            "Hän oli käynyt siellä koulua lapsena.",
+            "Hänen miehellään oli siellä työtä."
+          ],
+          "correct_index": 2,
+          "evidence_fi": "muutti Lehtojärvelle miehensä työn vuoksi",
+          "why_uk": "Вона приїхала через роботу чоловіка й спершу нікого тут не знала. До цієї школи колись ходив Раймо, а не вона."
+        },
+        {
+          "id": "full03-r-vanha-koulu-q6",
+          "type": "single_choice",
+          "prompt_fi": "Mihin kunnostettua keittiötä aiotaan käyttää?",
+          "options_fi": [
+            "Kyläläisten juhlien järjestämiseen",
+            "Myytävän leivän paistamiseen",
+            "Majatalon vieraiden aamiaisiin"
+          ],
+          "correct_index": 0,
+          "evidence_fi": "kyläläiset voisivat vuokrata sen syntymäpäiviä ja muita tilaisuuksia varten",
+          "why_uk": "Кухню здаватимуть жителям для днів народження та інших свят. Про хліб на продаж чи сніданки для гостей не йдеться, а ресторан не планують."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-taysi",
+        "content_hash": "sha256:f648f5be0fddea0d56358f2ef2c79e40891ce26e81a5bd0c84fe8fea1a82337d"
+      }
+    },
+    {
+      "id": "full03-r-kutsu-naapuri",
+      "title_fi": "Kutsu naapuri kahville",
+      "aimed_at": "B2",
+      "genre": "opinion",
+      "text_fi": "Yksinäisyydestä puhutaan kuin se olisi sairaus, johon tarvitaan asiantuntijoita, hankkeita ja puhelinpalveluja. Kannatan niitä kaikkia, mutta uskallan väittää, että halvin lääke asuu seinän takana.\n\nMuutin nykyiseen kotiini kolme vuotta sitten. Kahden vuoden ajan tunsin naapurini lähinnä ääninä: yksi yski, toinen soitti kitaraa. Sitten hissi hajosi, ja kannoin yläkerran rouvan ostokset hänen ovelleen. Hän pyysi minut sisään. Edellisen kerran hänellä oli ollut vieraita jouluna, ja nyt oli jo maaliskuu. Lähdin kahden tunnin kuluttua mukanani purkki luumuhilloa ja huono omatunto: miksi tähän oli tarvittu rikkinäinen hissi?\n\nTiedän, mitä moni nyt ajattelee. Meillä arvostetaan rauhaa, eikä kukaan halua tyrkyttää seuraansa. Samalla tavalla selitin asian itsellenikin. Olen kuitenkin alkanut epäillä, että kohteliaisuudeksi kutsuttu asia on usein pelkoa siitä, että toinen sanoo ei.\n\nKun kerroin ajatuksestani kotihoidossa työskentelevälle ystävälleni, hän muistutti, etteivät kaikki yksin asuvat ole yksinäisiä. Joku voi myös kokea kutsun säälinä. Hän on oikeassa. En siis enää kehota ketään soittamaan naapurin ovikelloa. Riittää, että kutsu on helppo ottaa vastaan ja yhtä helppo torjua: lappu postiluukusta, kysymys rappukäytävässä tai pyyntö lainata porakonetta.\n\nEn myöskään kuvittele, että kahvikupillinen korvaisi ammattiavun silloin, kun ihminen voi todella huonosti. Naapuri ei ole terapeutti, eikä hänen pidäkään olla. Mutta harva pahoittaa mielensä siitä, että häneltä kysytään, maistuisiko pulla.\n\nAion itse jatkaa ensi sunnuntaina. Kolmannessa kerroksessa asuu mies, jonka nimen tiedän vain ovesta. Jos hän kieltäytyy, syön pullat itse.",
+      "questions": [
+        {
+          "id": "full03-r-kutsu-naapuri-q1",
+          "type": "single_choice",
+          "prompt_fi": "Kuinka kauan kirjoittaja asui talossa, ennen kuin hän tutustui yläkerran naapuriin?",
+          "options_fi": [
+            "Kaksi vuotta",
+            "Puoli vuotta",
+            "Kolme vuotta"
+          ],
+          "correct_index": 0,
+          "evidence_fi": "Kahden vuoden ajan tunsin naapurini lähinnä ääninä",
+          "why_uk": "Два роки автор знав сусідів лише за звуками, а тоді зламався ліфт. Три роки минуло відтоді, як він переїхав."
+        },
+        {
+          "id": "full03-r-kutsu-naapuri-q2",
+          "type": "single_choice",
+          "prompt_fi": "Mistä kirjoittajan ja yläkerran naapurin tutustuminen alkoi?",
+          "options_fi": [
+            "Porakoneen lainaamisesta",
+            "Kitaran soittamisesta",
+            "Ostosten kantamisesta"
+          ],
+          "correct_index": 2,
+          "evidence_fi": "kannoin yläkerran rouvan ostokset hänen ovelleen",
+          "why_uk": "Ліфт не працював, і автор заніс сусідці покупки. Дриль згадано далі як приклад, а гітару він лише чув за стіною."
+        },
+        {
+          "id": "full03-r-kutsu-naapuri-q3",
+          "type": "single_choice",
+          "prompt_fi": "Mikä kirjoittajan mielestä usein estää ihmisiä kutsumasta naapuria?",
+          "options_fi": [
+            "Huoli siitä, että naapuri alkaa käydä liian usein",
+            "Huoli siitä, että naapuri pitää kutsua säälinä",
+            "Huoli siitä, että naapuri kieltäytyy tulemasta"
+          ],
+          "correct_index": 2,
+          "evidence_fi": "kohteliaisuudeksi kutsuttu asia on usein pelkoa siitä, että toinen sanoo ei",
+          "why_uk": "За ввічливістю часто ховається страх почути відмову. Про жалість каже друг автора, а про надто часті гостини не говорить ніхто."
+        },
+        {
+          "id": "full03-r-kutsu-naapuri-q4",
+          "type": "single_choice",
+          "prompt_fi": "Mistä kotihoidossa työskentelevä ystävä muistutti kirjoittajaa?",
+          "options_fi": [
+            "Yksin asuva ei välttämättä kaipaa seuraa.",
+            "Yksinäinen voi asua myös perheensä kanssa.",
+            "Yksinäinen ei välttämättä puhu asiasta."
+          ],
+          "correct_index": 0,
+          "evidence_fi": "etteivät kaikki yksin asuvat ole yksinäisiä",
+          "why_uk": "Друг нагадав, що не кожен, хто живе сам, почувається самотнім. Про самотність у сім'ї чи мовчання він не говорив."
+        },
+        {
+          "id": "full03-r-kutsu-naapuri-q5",
+          "type": "true_false",
+          "statement_fi": "Kirjoittaja neuvoo lukijoita soittamaan naapurin ovikelloa.",
+          "answer": false,
+          "evidence_fi": "En siis enää kehota ketään soittamaan naapurin ovikelloa.",
+          "why_uk": "Після розмови з другом автор уже цього не радить: досить записки, запитання на сходах чи прохання позичити дриль."
+        },
+        {
+          "id": "full03-r-kutsu-naapuri-q6",
+          "type": "open",
+          "prompt_fi": "Kenet kirjoittaja aikoo kutsua ensi sunnuntaina?",
+          "model_answer_fi": "Kolmannen kerroksen miehen.",
+          "evidence_fi": "Kolmannessa kerroksessa asuu mies, jonka nimen tiedän vain ovesta.",
+          "why_uk": "У неділю черга за чоловіком із третього поверху, якого автор ще не знає: його покличуть на каву з булочками."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-taysi",
+        "content_hash": "sha256:950acf63decde8ebdce2e3630242097392e1b1c3bc9fc14681cef8c38b7514f6"
+      }
+    },
+    {
+      "id": "full03-r-marjatilan-tyonjohtaja",
+      "title_fi": "Kesät pellolla, talvet toimistossa",
+      "aimed_at": "B2",
+      "genre": "feature",
+      "text_fi": "Kesäkuusta elokuuhun Sanna Peltola herää neljältä. Hän johtaa poimijoita marjatilalla, jonne hän itse tuli aikoinaan opiskelijana ansaitsemaan rahaa pitkää matkaa varten. Matka jäi tekemättä, mutta tilalta hän ei ole päässyt irti. Talvisin hän työskentelee kirjanpitäjänä.\n\nMiksi työt alkavat niin varhain? ”Viileä marja kestää kuljetuksen, lämmin ei. Yhdeltätoista pelto on jo hiljainen. Moni luulee, että lopetamme ihmisten takia, kun aurinko alkaa polttaa. Se on mukava etu, mutta syy on mansikassa.”\n\nSannan mukaan ensimmäinen viikko ei kerro uudesta työntekijästä vielä mitään: silloin jokaisen selkä on kipeä ja vauhti hidas. ”Toisen viikon lopussa näen, kuka jää. En katso nopeutta vaan sitä, laittaako ihminen huonot marjat sivuun silloinkin, kun kukaan ei valvo.”\n\nEnnen palkka riippui pelkästään siitä, montako laatikkoa poimija täytti. Nyt tilalla maksetaan tuntipalkka ja sen päälle pieni lisä laatikoista. Muutosta vastustivat juuri nopeimmat, jotka pelkäsivät ansioidensa pienenevän. ”Kävi toisin. Kun kiire helpotti, marjoja meni vähemmän hukkaan ja niistä saatiin parempi hinta. Se näkyi kaikkien tilillä.”\n\nPoimijoita tulee kahdeksasta maasta ja naapurikylästä. Yhteisen kielen puute ei Sannaa huoleta, mutta sää huolettaa. Viime kesänä satoi kolme viikkoa, ja töitä riitti vain muutamaksi tunniksi päivässä. ”Silloin on noloa soittaa aamulla ja pyytää ihmisiä jäämään asuntolaan. He ovat tulleet kaukaa tekemään töitä, eivät pelaamaan korttia.”\n\nAikooko hän joskus jäädä pysyvästi toimistoon? Sanna nauraa ja katsoo käsiään, joista punainen väri ei lähde ennen syyskuuta. ”Joka elokuussa vannon, että tämä oli viimeinen kesä. Huhtikuussa soitan isännälle ja kysyn, milloin aloitetaan.”",
+      "questions": [
+        {
+          "id": "full03-r-marjatilan-tyonjohtaja-q1",
+          "type": "single_choice",
+          "prompt_fi": "Mihin Sanna tarvitsi rahaa, kun hän tuli opiskelijana marjatilalle?",
+          "options_fi": [
+            "Opintoihinsa",
+            "Uuteen asuntoon",
+            "Matkustamiseen"
+          ],
+          "correct_index": 2,
+          "evidence_fi": "ansaitsemaan rahaa pitkää matkaa varten",
+          "why_uk": "Вона заробляла на довгу подорож, яка потім так і не відбулася. Про плату за навчання чи житло в тексті не йдеться."
+        },
+        {
+          "id": "full03-r-marjatilan-tyonjohtaja-q2",
+          "type": "single_choice",
+          "prompt_fi": "Miksi poiminta lopetetaan ennen puoltapäivää?",
+          "options_fi": [
+            "Poimijat eivät jaksa kuumassa auringossa.",
+            "Marjat on ehdittävä myydä saman päivän aikana.",
+            "Lämmenneet marjat pilaantuvat matkalla."
+          ],
+          "correct_index": 2,
+          "evidence_fi": "Viileä marja kestää kuljetuksen, lämmin ei.",
+          "why_uk": "Причина — ягода, яка теплою не витримує перевезення. Відпочинок від сонця — лише приємний додаток."
+        },
+        {
+          "id": "full03-r-marjatilan-tyonjohtaja-q3",
+          "type": "open",
+          "prompt_fi": "Mihin Sanna kiinnittää huomiota, kun hän arvioi uutta poimijaa?",
+          "model_answer_fi": "Siihen, erotteleeko poimija huonot marjat ilman valvontaa.",
+          "evidence_fi": "laittaako ihminen huonot marjat sivuun silloinkin, kun kukaan ei valvo",
+          "why_uk": "Для Санни важлива сумлінність, коли ніхто не дивиться. Швидкість вона прямо відкидає."
+        },
+        {
+          "id": "full03-r-marjatilan-tyonjohtaja-q4",
+          "type": "true_false",
+          "statement_fi": "Nopeimmatkin poimijat hyötyivät siitä, että palkkatapa muuttui.",
+          "answer": true,
+          "evidence_fi": "Se näkyi kaikkien tilillä.",
+          "why_uk": "Найшвидші боялися втратити заробіток, але вийшло інакше: ягоди продали дорожче, і виграли всі."
+        },
+        {
+          "id": "full03-r-marjatilan-tyonjohtaja-q5",
+          "type": "single_choice",
+          "prompt_fi": "Mikä tuntui Sannasta viime kesänä kiusalliselta?",
+          "options_fi": [
+            "Pyytää poimijoita jäämään pois töistä",
+            "Huomauttaa poimijoille huonoista marjoista",
+            "Puhua poimijoille ilman yhteistä kieltä"
+          ],
+          "correct_index": 0,
+          "evidence_fi": "Silloin on noloa soittaa aamulla ja pyytää ihmisiä jäämään asuntolaan.",
+          "why_uk": "Їй ніяково просити людей не виходити на роботу, бо вони приїхали здалеку саме працювати. Відсутність спільної мови її не турбує."
+        },
+        {
+          "id": "full03-r-marjatilan-tyonjohtaja-q6",
+          "type": "single_choice",
+          "prompt_fi": "Miten Sannan paluu tilalle yleensä sovitaan?",
+          "options_fi": [
+            "Isäntä soittaa keväällä Sannalle.",
+            "Sanna soittaa keväällä isännälle.",
+            "He sopivat siitä jo elokuussa."
+          ],
+          "correct_index": 1,
+          "evidence_fi": "Huhtikuussa soitan isännälle ja kysyn, milloin aloitetaan.",
+          "why_uk": "У квітні Санна сама дзвонить господареві й питає про початок. У серпні вона, навпаки, клянеться, що більше не прийде."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-taysi",
+        "content_hash": "sha256:74d6aa2589565d84f4ca66b83a88b7d043a4e11ff927e4e798591db1a0fecf0e"
+      }
+    }
+  ],
+  "listening": [
+    {
+      "id": "full03-l-kolme-viestia-hotelli",
+      "title_fi": "Kolme puhelinviestiä: hotelli, auto ja harjoitukset",
+      "aimed_at": "B1",
+      "genre": "messages",
+      "path": "assets/audio/exam/b1/full03-l-kolme-viestia-hotelli.ogg",
+      "synthetic_audio": true,
+      "speaker": "Piper Harri (low), one synthetic voice; a second speaker is the same voice made higher",
+      "speakers": [
+        "B",
+        "A",
+        "A"
+      ],
+      "segments_fi": [
+        "Hei, täällä Kaarina Nurmi hotelli Rantaportista. Olette varannut meiltä kahden hengen huoneen ensi viikonlopuksi. Valitettavasti saunaosastomme on silloin suljettu korjauksen takia. Voitte siirtää varauksen seuraavaan viikonloppuun samaan hintaan. Jos tulette alkuperäisenä aikana, saatte huoneesta kahdenkymmenen euron alennuksen.",
+        "Hei, Jari Kettunen katsastusasemalta. Autonne on nyt tarkastettu. Jarrut ja valot ovat kunnossa, mutta takarenkaat ovat niin kuluneet, etten voi hyväksyä autoa. Vaihtakaa renkaat ja tulkaa uudestaan kuukauden sisällä. Silloin katsomme vain renkaat, eikä käyntiä tarvitse varata.",
+        "Moi, tässä Olli, joukkueen valmentaja. Huomisen harjoitukset alkavat normaalisti kello viisi, mutta kentän nurmea korjataan, joten tavataan koulun liikuntasalissa. Ottakaa mukaan sisäkengät, sillä nappulakengillä sinne ei pääse. Sunnuntain pelistä kerron lisää, kun kuulen vastustajalta."
+      ],
+      "questions": [
+        {
+          "id": "full03-l-kolme-viestia-hotelli-q1",
+          "type": "single_choice",
+          "prompt_fi": "Missä tapauksessa asiakas saa hotellihuoneen halvemmalla?",
+          "options_fi": [
+            "Jos hän pitää kiinni alkuperäisestä ajankohdasta",
+            "Jos hän siirtää yöpymistä viikolla eteenpäin",
+            "Jos hän yöpyy hotellissa molemmat viikonloput"
+          ],
+          "correct_index": 0,
+          "evidence_fi": "Jos tulette alkuperäisenä aikana, saatte huoneesta kahdenkymmenen euron alennuksen.",
+          "why_uk": "Знижку дають, якщо приїхати в початковий час, коли сауна не працює. Якщо перенести бронювання, ціна лишиться та сама."
+        },
+        {
+          "id": "full03-l-kolme-viestia-hotelli-q2",
+          "type": "open",
+          "prompt_fi": "Miksi autoa ei hyväksytty katsastuksessa?",
+          "model_answer_fi": "Takarenkaat ovat liian kuluneet.",
+          "evidence_fi": "takarenkaat ovat niin kuluneet, etten voi hyväksyä autoa",
+          "why_uk": "Проблема в задніх шинах: вони стерті. Гальма й світло в порядку."
+        },
+        {
+          "id": "full03-l-kolme-viestia-hotelli-q3",
+          "type": "true_false",
+          "statement_fi": "Uusi käynti katsastusasemalla varataan puhelimitse.",
+          "answer": false,
+          "evidence_fi": "Silloin katsomme vain renkaat, eikä käyntiä tarvitse varata.",
+          "why_uk": "У записі сказано, що записуватися не треба: досить замінити шини й приїхати протягом місяця."
+        },
+        {
+          "id": "full03-l-kolme-viestia-hotelli-q4",
+          "type": "single_choice",
+          "prompt_fi": "Mikä huomisissa harjoituksissa on toisin kuin yleensä?",
+          "options_fi": [
+            "Paikka ja alkamisaika",
+            "Paikka ja valmentaja",
+            "Paikka ja varusteet"
+          ],
+          "correct_index": 2,
+          "evidence_fi": "Ottakaa mukaan sisäkengät, sillä nappulakengillä sinne ei pääse.",
+          "why_uk": "Тренування буде в залі, тож потрібне інше взуття. Починають у звичний час, а дзвонить сам тренер команди."
+        }
+      ],
+      "duration_seconds": 64.92,
+      "bytes": 320136,
+      "sha256": "ab4f6f6e3a9afb2704ce9eca1337a18a2a145cd780a3c0d6637b8a447ee20f91",
+      "script_sha256": "52e1f28dd15d2eddc741ea1fecda6b5aa0266a04a1d91065648708e7d73c715f",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-taysi",
+        "content_hash": "sha256:14a82e41ec6d81dd16ae90f07cbb922088a6d6354f354ba8ca55c0ff0e29947f"
+      }
+    },
+    {
+      "id": "full03-l-laivamatkan-siirto",
+      "title_fi": "Laivamatkan siirtäminen",
+      "aimed_at": "B1",
+      "genre": "call",
+      "path": "assets/audio/exam/b1/full03-l-laivamatkan-siirto.ogg",
+      "synthetic_audio": true,
+      "speaker": "Piper Harri (low), one synthetic voice; a second speaker is the same voice made higher",
+      "speakers": [
+        "B",
+        "A",
+        "B",
+        "A",
+        "B",
+        "A",
+        "B",
+        "A",
+        "B",
+        "A",
+        "B",
+        "A"
+      ],
+      "segments_fi": [
+        "Laivayhtiön asiakaspalvelu, Veera Lampi puhelimessa.",
+        "Hei, täällä Timo Saarela. Minulla on varaus risteilylle ensi perjantaiksi, mutta vaimoni joutuukin silloin töihin. Haluaisin siirtää matkaa.",
+        "Se onnistuu. Mihin ajankohtaan?",
+        "Mieluiten viikkoa myöhemmäksi, myös perjantaiksi.",
+        "Katsotaanpa. Sinä perjantaina ikkunalliset hytit on jo myyty. Sisähyttejä on vielä jäljellä. Sunnuntain laivalla olisi samanlainen hytti kuin teillä nyt.",
+        "Sunnuntai ei käy, pojan täytyy olla maanantaina koulussa. Eikä se ikkuna niin tärkeä ole, yöllähän siellä nukutaan. Otetaan perjantai.",
+        "Selvä. Sisähytti on halvempi, joten teille kuuluisi kolmekymmentä euroa takaisin. Muutoksesta peritään kuitenkin viidentoista euron maksu, jonka vähennän siitä.",
+        "Hyvä, jään siis silti voitolle.",
+        "Aivan niin. Entä illallinen, jonka varasitte neljälle? Siirränkö senkin?",
+        "Siirtäkää, mutta varatkaa vain kolme paikkaa. Anoppi ei pääse uutena päivänä mukaan.",
+        "Asia on kunnossa. Uusi lippu tulee teille tekstiviestinä vielä tänään. Vanha lippu ei enää kelpaa, joten poistakaa se, etteivät ne mene sekaisin.",
+        "Teen niin. Kiitos avusta, Veera!"
+      ],
+      "questions": [
+        {
+          "id": "full03-l-laivamatkan-siirto-q1",
+          "type": "open",
+          "prompt_fi": "Miksi Timo haluaa muuttaa matkan ajankohtaa?",
+          "model_answer_fi": "Hänen vaimonsa on silloin töissä.",
+          "evidence_fi": "vaimoni joutuukin silloin töihin",
+          "why_uk": "Дружина Тімо того дня працює. Це він каже на початку розмови."
+        },
+        {
+          "id": "full03-l-laivamatkan-siirto-q2",
+          "type": "single_choice",
+          "prompt_fi": "Miksi sunnuntain laiva ei sovi Timolle?",
+          "options_fi": [
+            "Pojalla on maanantaina koulua.",
+            "Vaimolla on maanantaina töitä.",
+            "Timolla on maanantaina kokous."
+          ],
+          "correct_index": 0,
+          "evidence_fi": "pojan täytyy olla maanantaina koulussa",
+          "why_uk": "Синові в понеділок до школи. Дружина Тімо працює в ту п'ятницю, на яку подорож замовляли спочатку."
+        },
+        {
+          "id": "full03-l-laivamatkan-siirto-q3",
+          "type": "single_choice",
+          "prompt_fi": "Kuinka paljon Timo saa takaisin?",
+          "options_fi": [
+            "Kolmekymmentä euroa",
+            "Neljäkymmentäviisi euroa",
+            "Viisitoista euroa"
+          ],
+          "correct_index": 2,
+          "evidence_fi": "Muutoksesta peritään kuitenkin viidentoista euron maksu, jonka vähennän siitä.",
+          "why_uk": "Каюта дешевша на тридцять євро, але з них віднімають п'ятнадцять за зміну. Отже, повертають п'ятнадцять, а не всю різницю."
+        },
+        {
+          "id": "full03-l-laivamatkan-siirto-q4",
+          "type": "true_false",
+          "statement_fi": "Koko neljän hengen seurue pääsee matkalle myös uutena päivänä.",
+          "answer": false,
+          "evidence_fi": "Anoppi ei pääse uutena päivänä mukaan.",
+          "why_uk": "Теща в новий день поїхати не може, тому й вечерю замовляють на трьох, а не на чотирьох."
+        },
+        {
+          "id": "full03-l-laivamatkan-siirto-q5",
+          "type": "single_choice",
+          "prompt_fi": "Mitä Veera neuvoo Timoa tekemään?",
+          "options_fi": [
+            "Vahvistamaan muutoksen tekstiviestillä",
+            "Poistamaan aikaisemman lipun",
+            "Varaamaan ruokailun laivalla uudelleen"
+          ],
+          "correct_index": 1,
+          "evidence_fi": "Vanha lippu ei enää kelpaa, joten poistakaa se",
+          "why_uk": "Старий квиток недійсний, тому його краще видалити. Повідомлення надішле компанія, а вечерю Веера вже перенесла сама."
+        }
+      ],
+      "duration_seconds": 87.19,
+      "bytes": 406664,
+      "sha256": "9a2a3a33e846b378079d7aade4b5b33e15af3267a4bcce78976b20cb3843afc9",
+      "script_sha256": "715535007a444a0f95e6ad7731edbe56b0f8eb40e5797fb5d7cbb4334f7bdb08",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-taysi",
+        "content_hash": "sha256:7c821acaed5147f29283c101abc961766159056a2fa0ab40b48aabb7bb7400fd"
+      }
+    },
+    {
+      "id": "full03-l-liikenne-ja-saa",
+      "title_fi": "Liikennetiedote ja sää",
+      "aimed_at": "B1",
+      "genre": "news",
+      "path": "assets/audio/exam/b1/full03-l-liikenne-ja-saa.ogg",
+      "synthetic_audio": true,
+      "speaker": "Piper Harri (low), one synthetic voice; a second speaker is the same voice made higher",
+      "speakers": [
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B"
+      ],
+      "segments_fi": [
+        "Ensin liikenne. Itäisellä kehätiellä Koivulan risteyksessä on sattunut kolmen auton kolari. Vakavilta vammoilta vältyttiin, mutta toinen kaista etelään päin on suljettu ainakin tunnin ajan.",
+        "Poliisi kehottaa valitsemaan toisen reitin. Vanha rantatie ei kuitenkaan ole nyt hyvä vaihtoehto, sillä se on tukossa rikkoutuneen rekan takia. Sujuvimmin matka etenee lentokentän kautta.",
+        "Junat kulkevat aikataulussa. Raitiovaunulinja neljä sen sijaan ajaa koko viikonlopun lyhyempää reittiä, koska kiskoja uusitaan torin laidalla. Loppumatkan voi tehdä bussilla samalla lipulla.",
+        "Sitten sää. Aamun sumu häviää puoleenpäivään mennessä, ja iltapäivällä aurinko näyttäytyy ajoittain. Lämpötila nousee vain pariin asteeseen.",
+        "Illalla pilvet lisääntyvät ja pohjoistuuli voimistuu. Yöllä sataa ensin vettä ja lopulta räntää. Aamuksi tiet voivat jäätyä, joten huomenna työmatkaan kannattaa varata lisäaikaa.",
+        "Viikonlopuksi sää kirkastuu ja samalla kylmenee. Sateita ei ole luvassa. Seuraavan liikennetiedotteen kuulette puolen tunnin kuluttua."
+      ],
+      "questions": [
+        {
+          "id": "full03-l-liikenne-ja-saa-q1",
+          "type": "true_false",
+          "statement_fi": "Kehätietä pääsee yhä ajamaan etelään.",
+          "answer": true,
+          "evidence_fi": "toinen kaista etelään päin on suljettu",
+          "why_uk": "Закрито лише одну смугу на південь, тож другою їхати можна. Поліція просто радить швидший шлях."
+        },
+        {
+          "id": "full03-l-liikenne-ja-saa-q2",
+          "type": "single_choice",
+          "prompt_fi": "Mitä reittiä autoilijoille suositellaan?",
+          "options_fi": [
+            "Vanhaa tietä rannan tuntumassa",
+            "Lentokentän ohi kulkevaa tietä",
+            "Koivulan läpi kulkevaa tietä"
+          ],
+          "correct_index": 1,
+          "evidence_fi": "Sujuvimmin matka etenee lentokentän kautta.",
+          "why_uk": "Найшвидше їхати через аеропорт. Стара дорога вздовж берега забита через зламану вантажівку, а біля Койвули сталася аварія."
+        },
+        {
+          "id": "full03-l-liikenne-ja-saa-q3",
+          "type": "open",
+          "prompt_fi": "Miksi raitiovaunulinja neljä ei aja viikonloppuna koko reittiään?",
+          "model_answer_fi": "Kiskoja vaihdetaan torin vieressä.",
+          "evidence_fi": "koska kiskoja uusitaan torin laidalla",
+          "why_uk": "Біля ринкової площі міняють колії, тому трамвай їде коротшим маршрутом. Решту шляху долають автобусом."
+        },
+        {
+          "id": "full03-l-liikenne-ja-saa-q4",
+          "type": "single_choice",
+          "prompt_fi": "Millainen sää on iltapäivällä?",
+          "options_fi": [
+            "Kylmä mutta välillä aurinkoinen",
+            "Sumuinen mutta melko lämmin",
+            "Tuulinen ja lopulta sateinen"
+          ],
+          "correct_index": 0,
+          "evidence_fi": "iltapäivällä aurinko näyttäytyy ajoittain",
+          "why_uk": "Удень часом визиратиме сонце, але буде лише кілька градусів тепла. Туман зникне до полудня, а вітер і дощ прийдуть увечері та вночі."
+        },
+        {
+          "id": "full03-l-liikenne-ja-saa-q5",
+          "type": "true_false",
+          "statement_fi": "Viikonloppuna on kuivaa ja nykyistä kylmempää.",
+          "answer": true,
+          "evidence_fi": "Sateita ei ole luvassa.",
+          "why_uk": "На вихідні проясниться, опадів не буде, але похолодає. Мокрий сніг обіцяють лише вночі."
+        }
+      ],
+      "duration_seconds": 73.87,
+      "bytes": 350852,
+      "sha256": "b7308060277288c57b35379dcfeded182c972301f316d200416c7919e6beb5bb",
+      "script_sha256": "33287b2d4aea44468edaf15bfaff33004222ea2a11f927487ad2e73814b7acae",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-taysi",
+        "content_hash": "sha256:12d37f9d3173dc931a63ed311b8af1e424c8e16f4d908df74be09ff10af58f0b"
+      }
+    },
+    {
+      "id": "full03-l-opettajasta-kuljettajaksi",
+      "title_fi": "Luokasta bussin rattiin",
+      "aimed_at": "B1",
+      "genre": "interview",
+      "path": "assets/audio/exam/b1/full03-l-opettajasta-kuljettajaksi.ogg",
+      "synthetic_audio": true,
+      "speaker": "Piper Harri (low), one synthetic voice; a second speaker is the same voice made higher",
+      "speakers": [
+        "B",
+        "A",
+        "B",
+        "A",
+        "B",
+        "A",
+        "B",
+        "A",
+        "B",
+        "A",
+        "B",
+        "A"
+      ],
+      "segments_fi": [
+        "Vieraanamme on Antti Rautio, joka jätti opettajan työn ja ajaa nyt kaupungin bussia. Antti, väsyitkö oppilaisiin?",
+        "Kaikki kysyvät samaa. En väsynyt, heitä minä kaipaan joka päivä. Minua uuvutti se, ettei työ loppunut koskaan. Kokeita korjasin vielä sunnuntai-iltana keittiön pöydän ääressä.",
+        "Miksi valitsit juuri bussin?",
+        "No, se lähti oikeastaan vitsistä. Luin lehdestä ääneen ilmoituksen kuljettajakoulutuksesta, ja vaimoni nauroi, että sinähän pysäköit pienenkin auton aina vinoon. Siitä sisuunnuin niin, että hain saman tien.",
+        "Ja pääsit. Mikä koulutuksessa oli vaikeinta?",
+        "Luulin, että isolla autolla ajaminen, mutta se sujui yllättävän hyvin. Vaikeampaa oli istua itse oppilaan paikalla ja olla neuvomatta opettajaa.",
+        "Onko vanhasta ammatista hyötyä ratin takana?",
+        "On, paljonkin. Kun perjantai-iltana takapenkillä huudetaan, en korota ääntäni. Pysäytän bussin, odotan hiljaa ja katson peiliin. Se toimi seitsemännellä luokalla, ja se toimii myös yöbussissa.",
+        "Entä palkka?",
+        "Se pieneni, turha sitä on kaunistella. Mutta kun vuoro loppuu, se todella loppuu.",
+        "Palaatko vielä joskus luokan eteen?",
+        "En kouluun. Keväästä lähtien opetan kuitenkin uusia kuljettajia yhtenä päivänä viikossa. Muut päivät ajan niin kuin ennenkin."
+      ],
+      "questions": [
+        {
+          "id": "full03-l-opettajasta-kuljettajaksi-q1",
+          "type": "single_choice",
+          "prompt_fi": "Miksi Antti luopui opettajan työstä?",
+          "options_fi": [
+            "Oppilaiden kanssa oli liian raskasta.",
+            "Työ vei häneltä myös vapaa-ajan.",
+            "Samat aiheet alkoivat kyllästyttää häntä."
+          ],
+          "correct_index": 1,
+          "evidence_fi": "Minua uuvutti se, ettei työ loppunut koskaan.",
+          "why_uk": "Робота не закінчувалася навіть у неділю ввечері. За учнями Антті сумує щодня, а про нудні теми він не говорить."
+        },
+        {
+          "id": "full03-l-opettajasta-kuljettajaksi-q2",
+          "type": "single_choice",
+          "prompt_fi": "Mistä Antti sai tietää kuljettajakoulutuksesta?",
+          "options_fi": [
+            "Lehdestä",
+            "Vaimoltaan",
+            "Entiseltä oppilaaltaan"
+          ],
+          "correct_index": 0,
+          "evidence_fi": "Luin lehdestä ääneen ilmoituksen kuljettajakoulutuksesta",
+          "why_uk": "Антті сам прочитав оголошення в газеті вголос. Дружина лише посміялася з його паркування."
+        },
+        {
+          "id": "full03-l-opettajasta-kuljettajaksi-q3",
+          "type": "true_false",
+          "statement_fi": "Isolla autolla ajaminen oli Antille helpompaa kuin hän oli odottanut.",
+          "answer": true,
+          "evidence_fi": "mutta se sujui yllättävän hyvin",
+          "why_uk": "Він думав, що це буде найважче, але їздити вийшло напрочуд добре. Важче було сидіти на місці учня й не повчати інструктора."
+        },
+        {
+          "id": "full03-l-opettajasta-kuljettajaksi-q4",
+          "type": "open",
+          "prompt_fi": "Mitä Antti tekee ensimmäiseksi, kun matkustajat huutavat?",
+          "model_answer_fi": "Hän pysäyttää bussin.",
+          "evidence_fi": "Pysäytän bussin, odotan hiljaa ja katson peiliin.",
+          "why_uk": "Він зупиняє автобус і мовчки чекає, як колись у класі. Голосу не підвищує."
+        },
+        {
+          "id": "full03-l-opettajasta-kuljettajaksi-q5",
+          "type": "single_choice",
+          "prompt_fi": "Mitä Antti kertoo tulevista suunnitelmistaan?",
+          "options_fi": [
+            "Hän opettaa osan viikosta koulussa.",
+            "Hän kouluttaa osan viikosta kuljettajia.",
+            "Hän siirtyy yövuoroista päivävuoroihin."
+          ],
+          "correct_index": 1,
+          "evidence_fi": "Keväästä lähtien opetan kuitenkin uusia kuljettajia yhtenä päivänä viikossa.",
+          "why_uk": "Навесні він раз на тиждень учитиме нових водіїв, а в інші дні їздитиме, як тепер. До школи не повертається."
+        }
+      ],
+      "duration_seconds": 93.95,
+      "bytes": 452431,
+      "sha256": "1bb7f495f7ded99fa08361766561898deff7c92c48eb30a192f9e1417a939ab5",
+      "script_sha256": "a4616a411698d94754e0f195279b5d96b7a0e2ab7060265ba338171c97ec8c19",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-taysi",
+        "content_hash": "sha256:1e75675375e61309a191af349b612caf66aa51e343b2d89261d9000e8d6ac076"
+      }
+    },
+    {
+      "id": "full03-l-sieniretken-ohjeet",
+      "title_fi": "Sieniretken ohjaaja puhuu",
+      "aimed_at": "B1",
+      "genre": "talk",
+      "path": "assets/audio/exam/b1/full03-l-sieniretken-ohjeet.ogg",
+      "synthetic_audio": true,
+      "speaker": "Piper Harri (low), one synthetic voice; a second speaker is the same voice made higher",
+      "speakers": [
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B"
+      ],
+      "segments_fi": [
+        "Tervetuloa sieniretkelle! Minä olen Helka, ja kuljemme tänään kolme tuntia näillä mäillä. Teidän ei tarvitse opetella kymmentä lajia. Olen tyytyväinen, jos tunnistatte illalla kaksi hyvää ruokasientä täysin varmasti.",
+        "Muovipussit voitte jättää autoon. Sieni tarvitsee ilmaa, ja pussissa se pilaantuu jo matkalla. Lainaan korin niille, joilla ei ole omaa.",
+        "Kun löydätte sienen, älkää leikatko sitä heti poikki. Kiertäkää se varovasti irti maasta, niin että koko jalka tulee mukaan. Juuri jalan alaosasta näkee usein, onko sieni myrkyllinen.",
+        "Moni kysyy puhelinsovelluksista, jotka tunnistavat sienen kuvasta. Minullakin on sellainen, ja tarkistan siitä joskus nimiä. Siihen, mitä panen pannulle, se ei kuitenkaan vaikuta.",
+        "Jos olette epävarmoja, pitäkää sieni erillään muista ja näyttäkää se minulle tauolla. Älkää heittäkö sitä pois, sillä juuri niistä opimme eniten.",
+        "Tapaamme kello kaksitoista nuotiopaikalla. Siellä puhdistamme saaliin, ja tarjoan jokaiselle paistettuja sieniä leivän päällä. Ne eivät ole teidän koreistanne, vaan keräsin ne itse eilen. Omat sienenne valmistatte vasta kotona."
+      ],
+      "questions": [
+        {
+          "id": "full03-l-sieniretken-ohjeet-q1",
+          "type": "single_choice",
+          "prompt_fi": "Milloin Helka on retken tulokseen tyytyväinen?",
+          "options_fi": [
+            "Kun osallistujat tuntevat pari ruokasientä hyvin.",
+            "Kun osallistujat tunnistavat myrkylliset sienet.",
+            "Kun osallistujat uskaltavat lähteä metsään yksin."
+          ],
+          "correct_index": 0,
+          "evidence_fi": "Olen tyytyväinen, jos tunnistatte illalla kaksi hyvää ruokasientä täysin varmasti.",
+          "why_uk": "Їй досить, щоб увечері всі впевнено впізнавали два їстівні гриби. Знати отруйні види чи ходити до лісу самому вона не вимагає."
+        },
+        {
+          "id": "full03-l-sieniretken-ohjeet-q2",
+          "type": "open",
+          "prompt_fi": "Miksi sienen jalka pitää ottaa kokonaan mukaan?",
+          "model_answer_fi": "Siitä näkee, onko sieni myrkyllinen.",
+          "evidence_fi": "Juuri jalan alaosasta näkee usein, onko sieni myrkyllinen.",
+          "why_uk": "Саме нижня частина ніжки часто показує, чи гриб отруйний. Тому його не зрізають одразу."
+        },
+        {
+          "id": "full03-l-sieniretken-ohjeet-q3",
+          "type": "true_false",
+          "statement_fi": "Osallistujien kannattaa ottaa mukaan myös sieniä, joita he eivät tunnista.",
+          "answer": true,
+          "evidence_fi": "Älkää heittäkö sitä pois, sillä juuri niistä opimme eniten.",
+          "why_uk": "Гриб, у якому не впевнені, кладуть окремо й показують Гелці на перерві. Викидати його не треба: на таких найбільше вчаться."
+        },
+        {
+          "id": "full03-l-sieniretken-ohjeet-q4",
+          "type": "single_choice",
+          "prompt_fi": "Mitä Helka sanoo osallistujien omista sienistä?",
+          "options_fi": [
+            "Ne paistetaan yhdessä nuotiolla.",
+            "Ne puhdistetaan vasta kotona.",
+            "Niistä tehdään ruokaa kotona."
+          ],
+          "correct_index": 2,
+          "evidence_fi": "Omat sienenne valmistatte vasta kotona.",
+          "why_uk": "Свої гриби учасники готують удома, а біля вогнища їдять ті, що Гелка зібрала вчора. Чистять здобич разом біля того ж вогнища."
+        }
+      ],
+      "duration_seconds": 79.73,
+      "bytes": 378401,
+      "sha256": "a29f76501a4aae8bf699c7ea0b953d32b85bdda3f9af43987f70a7624f179886",
+      "script_sha256": "373bc594f9ab74995bef705c3ee6a3ac33f85b1b9acd9666b6907fde1200886b",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-taysi",
+        "content_hash": "sha256:415521e46d9795a1e44357bfa1389acd042b6b007110fca6cf9a860034fd4036"
+      }
+    },
+    {
+      "id": "full03-l-kaupunki-vai-vaellus",
+      "title_fi": "Kaupunki vai vaellus?",
+      "aimed_at": "B2",
+      "genre": "discussion",
+      "path": "assets/audio/exam/b1/full03-l-kaupunki-vai-vaellus.ogg",
+      "synthetic_audio": true,
+      "speaker": "Piper Harri (low), one synthetic voice; a second speaker is the same voice made higher",
+      "speakers": [
+        "B",
+        "A",
+        "B",
+        "A",
+        "B",
+        "A",
+        "B",
+        "A",
+        "B",
+        "A",
+        "B",
+        "A",
+        "B",
+        "A"
+      ],
+      "segments_fi": [
+        "Petteri, meidän pitäisi päättää lomasta. Katsoin jo junia Lappiin.",
+        "Niin, Riikka, siitä minun pitikin puhua. Olen istunut koko kevään yksin koneen ääressä. Nyt kaipaan kahviloita, konsertteja ja ihmisiä.",
+        "Juuri siksihän sinun pitäisi päästä metsään! Viisi päivää ilman puhelinta tekisi hyvää.",
+        "Viime vuonna sanoit samaa, ja minulla oli rakot kantapäissä jo ensimmäisenä iltana.",
+        "No, ne kengät olivat uudet. Sanoinhan silloin, että niillä pitäisi kävellä ensin kotona.",
+        "Totta, siitä en voi syyttää sinua. Mutta eivät kengät ole se varsinainen syy. Kuljen aina viimeisenä ja tunnen, että muut odottavat minua. Ei se ole lomaa.",
+        "Ai. Mikset ole kertonut tuota aikaisemmin?",
+        "En halunnut pilata sinun lomaasi.",
+        "Voi, Petteri. Minä taas ahdistun kaupungissa kolmantena päivänä, kun koko ajan pitää maksaa ja valita jotakin.",
+        "Entä jos asuisimme kaupungissa, josta pääsee bussilla kansallispuistoon? Sinä voisit vaeltaa, ja minä kävisin konserteissa.",
+        "Hmm, mutta sittenhän olisimme koko viikon erillämme. Miksi silloin edes lähteä yhdessä?",
+        "Illat olisimme yhdessä. Ja lähden kanssasi yhdelle retkelle, kunhan yöksi palataan oikeaan sänkyyn.",
+        "Hyvä on, jos saan päättää sen retken päivän sään mukaan. Reitin pituuden valitset sinä.",
+        "Sovittu. Etsi sinä junat, niin minä varaan huoneen."
+      ],
+      "questions": [
+        {
+          "id": "full03-l-kaupunki-vai-vaellus-q1",
+          "type": "single_choice",
+          "prompt_fi": "Miksi Petteri haluaa viettää loman kaupungissa?",
+          "options_fi": [
+            "Hän haluaa levätä raskaan kevään jälkeen.",
+            "Hän on luvannut tavata siellä ystäviään.",
+            "Hän on viettänyt kevään enimmäkseen yksin."
+          ],
+          "correct_index": 2,
+          "evidence_fi": "Olen istunut koko kevään yksin koneen ääressä.",
+          "why_uk": "Усю весну він просидів сам за комп'ютером, тож тепер хоче кав'ярень, концертів і людей. Про відпочинок чи зустріч із друзями він не говорить."
+        },
+        {
+          "id": "full03-l-kaupunki-vai-vaellus-q2",
+          "type": "true_false",
+          "statement_fi": "Petteri sai viime vuonna rakkoja vasta vaelluksen lopussa.",
+          "answer": false,
+          "evidence_fi": "minulla oli rakot kantapäissä jo ensimmäisenä iltana",
+          "why_uk": "Мозолі з'явилися вже першого вечора, а не під кінець походу: взуття було нове й нерозношене."
+        },
+        {
+          "id": "full03-l-kaupunki-vai-vaellus-q3",
+          "type": "single_choice",
+          "prompt_fi": "Mikä Petteriä vaelluksissa eniten vaivaa?",
+          "options_fi": [
+            "Hän kokee, ettei häntä kuunnella.",
+            "Hän tuntee hidastavansa muita.",
+            "Hän pelkää saavansa rakkoja."
+          ],
+          "correct_index": 1,
+          "evidence_fi": "Kuljen aina viimeisenä ja tunnen, että muut odottavat minua.",
+          "why_uk": "Він завжди йде останнім і відчуває, що на нього чекають. Про взуття сам каже, що справжня причина не в ньому."
+        },
+        {
+          "id": "full03-l-kaupunki-vai-vaellus-q4",
+          "type": "true_false",
+          "statement_fi": "Riikka pelkää, että he näkisivät toisiaan lomalla liian vähän.",
+          "answer": true,
+          "evidence_fi": "Hmm, mutta sittenhän olisimme koko viikon erillämme.",
+          "why_uk": "Рійкка сумнівається: навіщо їхати разом, якщо весь тиждень бути нарізно. Петтері відповідає, що вечори вони проведуть удвох."
+        },
+        {
+          "id": "full03-l-kaupunki-vai-vaellus-q5",
+          "type": "single_choice",
+          "prompt_fi": "Mistä Riikka saa päättää?",
+          "options_fi": [
+            "Retken pituudesta",
+            "Retken ajankohdasta",
+            "Yöpymispaikasta"
+          ],
+          "correct_index": 1,
+          "evidence_fi": "jos saan päättää sen retken päivän sään mukaan",
+          "why_uk": "Рійкка вибирає день походу за погодою. Довжину маршруту визначає Петтері, і він же бронює кімнату."
+        }
+      ],
+      "duration_seconds": 99.41,
+      "bytes": 465996,
+      "sha256": "852305c7bd0419826a839930f856d2dc053a81ef2499553b123fe1c72c6b03ef",
+      "script_sha256": "1f39740589f2dd3aa23495c9156b295780ee83290c1622e7c917f8c32ca7483a",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-taysi",
+        "content_hash": "sha256:53584cdbf1c694323bba3e5d49cc0a1cc4e680708f5ffdb3cf943e09ea87f7ee"
+      }
+    }
+  ],
+  "writing": [
+    {
+      "id": "full03-w-viesti-uusi-vauva",
+      "kind": "message",
+      "prompt_fi": "Olet kuullut, että ystäväsi Laura sai viikko sitten tytön. Kirjoita Lauralle viesti. Onnittele perhettä, kysy, miten kotona jaksetaan, ehdota lyhyttä käyntiä ja tarjoa käytännön apua.",
+      "required_points_fi": [
+        "onnittelu",
+        "kysymys perheen voinnista",
+        "ehdotus käynnin ajasta",
+        "avun tarjoaminen"
+      ],
+      "model_answer_fi": "Hei Laura!\n\nKuulin Mikalta ihanan uutisen: teille on syntynyt tyttö! Lämpimät onnittelut koko perheelle. Miten te voitte, ja oletteko saaneet nukuttua?\n\nHaluaisin kovasti nähdä teidät, mutta vasta sitten, kun teille sopii. Olisiko ensi viikon lauantai-iltapäivä hyvä? En viivy pitkään, joten teidän ei tarvitse siivota eikä leipoa. Tuon mukanani lohikeittoa, josta riittää seuraavallekin päivälle.\n\nVoin myös käydä kaupassa tai ulkoiluttaa koiraanne, jos kaipaatte apua. Vastaa rauhassa, kun ehdit!\n\nTerveisin\nOksana",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-taysi",
+        "content_hash": "sha256:2c1eee964db3d911f073aed67d8efc0908cb36e974fe44a63968e51a29618c05"
+      }
+    },
+    {
+      "id": "full03-w-leikkipuiston-kunto",
+      "kind": "formal",
+      "prompt_fi": "Kotisi lähellä oleva leikkipuisto on mennyt huonoon kuntoon. Kirjoita kaupungin puisto-osastolle. Kerro, mikä puistossa on rikki, kuvaile vaaratilanne, pyydä korjausta ja kysy, milloin työt voisivat alkaa.",
+      "required_points_fi": [
+        "rikkinäiset laitteet ja puiston sijainti",
+        "tapahtunut vaaratilanne",
+        "korjauspyyntö",
+        "kysymys aikataulusta"
+      ],
+      "model_answer_fi": "Hyvä vastaanottaja,\n\nkirjoitan Koivurinteen leikkipuistosta, joka on Mäntykadun ja Kotitien kulmassa. Käyn siellä lasteni kanssa lähes päivittäin.\n\nPuiston kunto on huonontunut talven jälkeen selvästi. Toisen keinun ketju on poikki, kiipeilytelineestä on irronnut lautoja ja hiekkalaatikon reunassa on teräviä nauloja. Viime viikolla nelivuotias poikani kaatui ja sai naulasta haavan käteensä. Tällä kertaa selvisimme laastarilla, mutta seuraavalla kerralla voi käydä huonommin.\n\nPyydän, että puisto tarkastetaan ja rikkinäiset laitteet korjataan mahdollisimman pian. Vaaralliset laitteet pitäisi mielestäni sulkea jo ennen korjausta. Haluaisin myös tietää, milloin työt voisivat alkaa ja onko puistoon tulossa uusia välineitä.\n\nKiitos vastauksesta jo etukäteen.\n\nYstävällisin terveisin\nDaria Koval",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-taysi",
+        "content_hash": "sha256:2e20225164a3eb8b16189b328c1654960aeb66469c9790d5f7ab3d89a7e4bae1"
+      }
+    },
+    {
+      "id": "full03-w-palkka-ilmoitukseen",
+      "kind": "opinion",
+      "prompt_fi": "Verkkolehti kysyy lukijoiltaan, pitäisikö jokaisessa työpaikkailmoituksessa kertoa palkka. Kirjoita lehteen mielipiteesi. Kerro kantasi, anna sille kaksi perustelua ja vastaa myös siihen, mitä työnantajat voivat sanoa vastaan.",
+      "required_points_fi": [
+        "oma kanta",
+        "kaksi perustelua",
+        "työnantajien vastaväite ja vastaus siihen",
+        "johtopäätös"
+      ],
+      "model_answer_fi": "Palkka kuuluu työpaikkailmoitukseen\n\nKun ostan takin, näen hinnan, ennen kuin sovitan sitä. Työpaikkaa hakiessani joudun sen sijaan usein arvaamaan, paljonko työstä maksetaan. Minusta palkan pitäisi näkyä jokaisessa ilmoituksessa.\n\nEnsinnäkin se säästäisi aikaa. Kukaan ei hakisi paikkaa, jonka palkalla ei tule toimeen, ja työnantaja saisi vähemmän turhia hakemuksia. Toiseksi avoimuus olisi reilua. Nyt parhaan palkan saa usein se, joka uskaltaa pyytää, eikä se, joka osaa työn. Varsinkin nuoret ja alanvaihtajat pyytävät helposti liian vähän.\n\nTyönantajat sanovat, että palkka riippuu hakijan kokemuksesta. Se pitää paikkansa, mutta ilmoituksessa voisi hyvin kertoa palkan ala- ja ylärajan. Ymmärrän myös, etteivät yritykset halua paljastaa palkkojaan kilpailijoille. Hakijan oikeus tietää on minusta kuitenkin tärkeämpi.\n\nSiksi toivon, että ainakin suuret yritykset näyttäisivät tässä hyvää esimerkkiä. Muut seuraisivat pian perässä, kun parhaat hakijat alkaisivat valita avoimia työnantajia.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-taysi",
+        "content_hash": "sha256:ce5b40ffe303c828f56ef8fb75c645e182a23373a23fa7dea1e822805112021a"
+      }
+    }
+  ],
+  "speaking": [
+    {
+      "id": "full03-s-ihailtu-ihminen-tai-paikka",
+      "kind": "narrative",
+      "title_fi": "Kerro ihmisestä tai paikasta",
+      "prompt_fi": "Kerro jommastakummasta aiheesta.\n\nA. Ihminen, jota ihailet\nB. Paikka, johon haluaisit palata\n\nKerro, milloin tapasit hänet tai kävit siellä ensimmäisen kerran, mitä silloin tai myöhemmin tapahtui, mikä teki sinuun vaikutuksen ja mitä tekisit, jos tapaisitte tai pääsisit sinne uudelleen.",
+      "required_points_fi": [
+        "ensimmäinen tapaaminen tai käynti",
+        "jokin tapahtuma",
+        "mikä teki vaikutuksen",
+        "mitä tekisit seuraavalla kerralla"
+      ],
+      "model_answer_fi": "Kerron Irmasta, entisestä esimiehestäni, jota ihailen todella paljon. Tapasin hänet viisi vuotta sitten, kun tulin töihin pieneen hotelliin. Kerran tein ison virheen: varasin saman huoneen kahdelle perheelle, ja oli juhannus, joten koko kaupunki oli täynnä. Odotin, että Irma suuttuisi. Hän kuitenkin pyysi toiselta perheeltä itse anteeksi ja antoi heille oman mökkinsä avaimet. Vasta illalla hän istahti viereeni ja kysyi, miten voisimme välttää saman jatkossa. Se teki minuun vaikutuksen, koska hän kantoi vastuun eikä etsinyt syyllistä. Nyt Irma on eläkkeellä. Jos tapaisimme uudelleen, veisin hänet lounaalle ja kiittäisin. Kertoisin myös, että johdan nykyään itse pientä tiimiä ja yritän toimia samalla tavalla.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-taysi",
+        "content_hash": "sha256:ed7a21e4330d82b81a6dfb47c3485625360c872870609a3dca21f36cadf27360"
+      }
+    },
+    {
+      "id": "full03-s-soitto-autokouluun",
+      "kind": "dialogue",
+      "title_fi": "Soitto autokouluun",
+      "prompt_fi": "Haluat suorittaa ajokortin ja soitat autokouluun. Et ole ajanut autoa aikaisemmin. Olet maanantaista torstaihin töissä kello 8–16, ja perjantai on vapaapäiväsi. Haluat opetella ajamaan automaattivaihteisella autolla ja maksaa kurssin useassa erässä. Autokoulun työntekijä Jenni vastaa puhelimeen.",
+      "partner_voice": "B",
+      "turns": [
+        {
+          "id": "full03-s-soitto-autokouluun-t1",
+          "prompt_fi": "Tervehdi, sano nimesi ja kerro, miksi soitat.",
+          "line_fi": "Autokoulu Vihreä Aalto, Jenni puhelimessa, hei! Miten voin auttaa?",
+          "path": "assets/audio/exam/lines/full03-s-soitto-autokouluun-t1.ogg",
+          "synthetic_audio": true,
+          "model_answer_fi": "Hei, täällä on Andrij Melnyk. Haluaisin suorittaa ajokortin ja soitan kysyäkseni, milloin teillä alkaa seuraava kurssi.",
+          "duration_seconds": 5.38,
+          "bytes": 28891,
+          "sha256": "1c5db216d4fd7dc8ad96d1436477f408d09d8be8a0a74de8d52494af4a778a72",
+          "script_sha256": "6136e1a9a374e3543e06e953dd7590f8be94f77122f41829fbacf17e9feba2d0"
+        },
+        {
+          "id": "full03-s-soitto-autokouluun-t2",
+          "prompt_fi": "Valitse ryhmä ja kerro, miksi se sopii.",
+          "line_fi": "Mukava kuulla! Seuraava teoriakurssi alkaa kahden viikon kuluttua. Meillä on päiväryhmä ja iltaryhmä. Kumpi sopisi sinulle paremmin?",
+          "path": "assets/audio/exam/lines/full03-s-soitto-autokouluun-t2.ogg",
+          "synthetic_audio": true,
+          "model_answer_fi": "Iltaryhmä sopii paremmin, koska olen päivisin töissä neljään asti. Toivottavasti siellä on vielä tilaa.",
+          "duration_seconds": 9.43,
+          "bytes": 48946,
+          "sha256": "6d3cbe86b480b02e8407f53e932edc118bbdfa07ca6b39ed848018a57e4e471e",
+          "script_sha256": "6d6ca93bf503aa46abae9018ff1757584f260b19a19cc03bc33f93f544e496e7"
+        },
+        {
+          "id": "full03-s-soitto-autokouluun-t3",
+          "prompt_fi": "Kerro kokemuksestasi ja siitä, millaisella autolla haluat ajaa.",
+          "line_fi": "Hyvä, merkitsen sen muistiin. Sitten ajotunnit. Meillä voi harjoitella vaihteilla tai automaatilla. Oletko ajanut autoa aikaisemmin?",
+          "path": "assets/audio/exam/lines/full03-s-soitto-autokouluun-t3.ogg",
+          "synthetic_audio": true,
+          "model_answer_fi": "En ole koskaan ajanut autoa, joten aloitan ihan alusta. Haluaisin harjoitella automaattivaihteisella autolla, koska se tuntuu helpommalta.",
+          "duration_seconds": 9.73,
+          "bytes": 50316,
+          "sha256": "85ec593523da282a4224b1848494208473128c5b3c581d745fb92693c0b1d568",
+          "script_sha256": "75c3815fe4f3a31af2acd8fe16215c46af3d5c7df4e339ee4a837da86e8ee89f"
+        },
+        {
+          "id": "full03-s-soitto-autokouluun-t4",
+          "prompt_fi": "Kysy maksamisesta osissa ja lisätuntien hinnasta.",
+          "line_fi": "Selvä, siitä on hyvä lähteä liikkeelle. Koko kurssi ajotunteineen maksaa tuhat neljäsataa euroa. Onko sinulla kysyttävää hinnasta?",
+          "path": "assets/audio/exam/lines/full03-s-soitto-autokouluun-t4.ogg",
+          "synthetic_audio": true,
+          "model_answer_fi": "Olisiko mahdollista maksaa summa kolmessa erässä? Haluaisin myös tietää, paljonko yksi ylimääräinen ajotunti maksaa.",
+          "duration_seconds": 10.06,
+          "bytes": 52827,
+          "sha256": "53e8e248bdaebda7d7d457384a37a0ec96aab0f040ad700fc332b226117b3d5a",
+          "script_sha256": "1d3f3ca03d71b78c867ace5a52c62c28f8fc85b3ba36a76bbbf4c4fb18948708"
+        },
+        {
+          "id": "full03-s-soitto-autokouluun-t5",
+          "prompt_fi": "Ehdota päivää ja kellonaikaa, kiitä ja lopeta puhelu.",
+          "line_fi": "Hyviä kysymyksiä. Lähetän sinulle tarkan hinnaston vielä tänään. Ilmoittautumista varten sinun pitää käydä toimistollamme ja näyttää henkilökortti. Mikä päivä sopisi?",
+          "path": "assets/audio/exam/lines/full03-s-soitto-autokouluun-t5.ogg",
+          "synthetic_audio": true,
+          "model_answer_fi": "Pääsisin käymään perjantaina, koska se on vapaapäiväni. Sopisiko kello kymmenen? Kiitos avusta ja nähdään perjantaina!",
+          "duration_seconds": 10.98,
+          "bytes": 57597,
+          "sha256": "57d619f542ecb8bcca46572c2196468c5785a51f73519366914341fab6d6891f",
+          "script_sha256": "aecd5383c50fbb4acd3d7b44510a9ea76068e9d5ede53787783901004d7bd7bb"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-taysi",
+        "content_hash": "sha256:17568daa592ffde28a67cee00fb0a4c963b15045ecb27d89d6f63837e4142492"
+      }
+    },
+    {
+      "id": "full03-s-viisi-tilannetta-kampaajalta-portaisiin",
+      "kind": "situations",
+      "title_fi": "Viisi arjen tilannetta",
+      "prompt_fi": "Saat viisi tilannetta peräkkäin. Puhu jokaisessa niin kuin puhuisit oikealle ihmiselle.",
+      "turns": [
+        {
+          "id": "full03-s-viisi-tilannetta-kampaajalta-portaisiin-t1",
+          "prompt_fi": "Sinulla on aika kampaajalle. Bussi seisoi ruuhkassa, ja saavut paikalle puoli tuntia myöhässä. Kampaaja vilkaisee kelloa, kun astut sisään. Mitä sanot?",
+          "model_answer_fi": "Anteeksi, että olen näin paljon myöhässä, bussi seisoi ruuhkassa. Ehdittekö vielä leikata hiukseni, vai varaanko uuden ajan?"
+        },
+        {
+          "id": "full03-s-viisi-tilannetta-kampaajalta-portaisiin-t2",
+          "prompt_fi": "Työkaverisi on juuri saanut asiakkaalta ikävän viestin. Hän on kirjoittanut vihaisen vastauksen ja näyttää sitä sinulle ennen lähettämistä. Mitä sanot?",
+          "model_answer_fi": "Ymmärrän, että olet vihainen, mutta älä lähetä tuota vielä. Nuku yön yli ja lue se aamulla uudestaan, niin löydät varmasti rauhallisemmat sanat."
+        },
+        {
+          "id": "full03-s-viisi-tilannetta-kampaajalta-portaisiin-t3",
+          "prompt_fi": "Ostit torilta laatikon mansikoita. Kotona huomaat, että pohjalla olevat marjat ovat homeessa. Palaat laatikon kanssa myyjän luo. Mitä sanot?",
+          "model_answer_fi": "Hei, ostin nämä teiltä tunti sitten, mutta alimmat marjat ovat valitettavasti homeessa. Voisinko saada tilalle uuden laatikon tai rahat takaisin?"
+        },
+        {
+          "id": "full03-s-viisi-tilannetta-kampaajalta-portaisiin-t4",
+          "prompt_fi": "Veljesi on joukkueensa maalivahti. Joukkue hävisi loppuottelun viime minuutilla, ja nyt hän syyttää tappiosta itseään. Mitä sanot?",
+          "model_answer_fi": "Harmi, että siinä kävi noin, mutta ei se ollut sinun syysi. Ilman sinua joukkue ei olisi edes päässyt loppuotteluun."
+        },
+        {
+          "id": "full03-s-viisi-tilannetta-kampaajalta-portaisiin-t5",
+          "prompt_fi": "Kerrostalosi portaat on juuri maalattu, mutta varoituslappu on pudonnut lattialle. Tuntematon nainen on astumassa ensimmäiselle portaalle. Mitä sanot?",
+          "model_answer_fi": "Hetkinen, älkää astuko siihen! Portaat on juuri maalattu, ja maali on vielä märkää. Hissillä pääsee ylös."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-taysi",
+        "content_hash": "sha256:af88e3ab8b147e9a360f9ccd5feb1f2fff61bcfc81f0265e19a32ea93163da2e"
+      }
+    },
+    {
+      "id": "full03-s-valmismatka-vai-omatoimimatka",
+      "kind": "opinion",
+      "title_fi": "Valmismatka vai omatoimimatka?",
+      "prompt_fi": "Lomalle voi lähteä matkatoimiston valmismatkalla tai varata lennot ja hotellit omin päin. Kumpaa sinä suosit? Kerro mielipiteesi ja esimerkki omasta kokemuksestasi. Sano myös, kenelle suosittelisit toisenlaista matkaa.",
+      "required_points_fi": [
+        "oma kanta",
+        "perustelu ja oma esimerkki",
+        "kenelle toinen vaihtoehto sopii"
+      ],
+      "model_answer_fi": "Minusta omatoimimatka on yleensä parempi kuin valmismatka. Tärkein syy on vapaus: jos kaupunki tuntuu tylsältä, voin jatkaa matkaa seuraavana päivänä, eikä kukaan odota minua bussissa. Viime keväänä suunnittelin itse matkan Viroon. Löysin pienen saaren, jota ei ollut missään esitteessä, ja asuimme siellä kalastajan talossa. Se oli koko matkan paras osa. Tietysti itse järjestämisessä on oma vaivansa. Jos lento myöhästyy, ongelma pitää ratkaista yksin, kun taas valmismatkalla opas auttaa. Siksi ymmärrän hyvin, että pienten lasten vanhemmat tai ensimmäistä kertaa kauas lähtevät valitsevat valmiin paketin. Omille vanhemmilleni suosittelisin sitä itsekin. Mutta niin kauan kuin minulla riittää aikaa ja uteliaisuutta, teen suunnitelmat mieluummin itse, vaikka jotakin menisi joskus vikaan.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-taysi",
+        "content_hash": "sha256:fd2bb3fb23cd6706a88970623a3c44bef2c38b117a9862f222758c0da34c1006"
+      }
+    }
+  ]
+}

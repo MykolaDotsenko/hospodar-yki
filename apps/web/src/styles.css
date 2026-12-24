@@ -517,7 +517,13 @@ html[data-mode="exam"] .panel.exam .eyebrow { color: var(--navy); }
 .exam-review { margin-top: calc(-1 * var(--space-sm)); }
 .exam-review .learning-cue { font-size: inherit; }
 .exam-review > * + * { margin-top: var(--space-md); }
-.exam-prompt { font-weight: 700; }
+.exam-prompt { font-weight: 700; white-space: pre-line; }
+.as-written { white-space: pre-line; }
+/* The conversation: what happens now, the time left, two buttons — the same place in every turn. */
+.talk-left { margin: var(--space-sm) 0; font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.exam-line { padding: var(--space-md); border: 1px solid var(--stroke); background: var(--white); max-width: 35em; }
+.exam-talk + .why { margin-top: var(--space-md); }
+.exam-talk:is([data-phase="line"], [data-phase="read"], [data-phase="answer"], [data-phase="saving"]) + .why { display: none; }
 .exam-audio audio { width: 100%; }
 .exam-voice { margin: var(--space-base) 0; padding: var(--space-sm) var(--space-md); border: 1px solid var(--stroke); }
 .voice-status { border-top: 3px solid var(--navy); padding: 10px 14px; margin: var(--space-sm) 0; background: var(--surface-subtle); color: var(--ink); }

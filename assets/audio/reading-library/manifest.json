@@ -14,8 +14,8 @@
     "dataset_licence": "CC0-1.0"
   },
   "limits": "One synthetic voice at one pace: this is not multi-talker audio and does not replace recordings of several Finnish speakers. Nobody has listened to these files; a mispronounced word is possible.",
-  "total_seconds": 3491.29,
-  "total_bytes": 16984155,
+  "total_seconds": 3491.72,
+  "total_bytes": 16990487,
   "items": [
     {
       "id": "lib-a22-pesutupa",
@@ -230,11 +230,11 @@
       "id": "lib-b11-jokamiehenoikeus",
       "level": "B1.1",
       "path": "assets/audio/reading-library/lib-b11-jokamiehenoikeus.ogg",
-      "duration_seconds": 71.78,
-      "bytes": 339407,
-      "sha256": "79d3450dc172f574bbce9e0157de026621b394bc1f18fb3d5095f479060528e1",
-      "text_sha256": "d1d7186520c27093eb7c25542f2044d8c2b1e58ef9afbd011dd842959c8af2d1",
-      "spoken_sha256": "3fb4626a46f468bbfaea2c70899e2267876b75daa88b518245ffe3904ae7ace5",
+      "duration_seconds": 72.21,
+      "bytes": 345739,
+      "sha256": "abc10a0350e9a320db679471d159b17d1e95f3661d6420bd475fdad73a46c88f",
+      "text_sha256": "fb666fd044fa99d0fb275796f35065d74b1ec4a0651d142d39b5ec5885fcf556",
+      "spoken_sha256": "8b8ad710c49b2515cc8f4e8c98115e653b2c3557482424db211f62c66a8e3961",
       "sentences": 14
     },
     {

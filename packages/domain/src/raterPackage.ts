@@ -22,7 +22,7 @@ export const OPH_CRITERIA = Object.freeze({
 /** Choices for the rater only (keskitaso gives levels 3 and 4); the app never preselects or computes one. */
 export const RATER_LEVEL_CHOICES = Object.freeze(["alle 3", "3", "4", "ei arvioitavissa"]);
 
-export interface RaterItem { id: string; skill: "reading" | "listening" | "writing" | "speaking"; prompt: string }
+export interface RaterItem { id: string; skill: "reading" | "listening" | "writing" | "speaking"; prompt: string; line?: { text_fi: string } }
 export interface RaterProduction { id: string; skill: "writing" | "speaking"; prompt_fi: string; response_fi: string; voiceRecorded: boolean }
 export interface RaterPackage {
   schema: "hospodar-rater-package-v2"; session_id: string; created: string; set_title: string; productions: RaterProduction[];
@@ -33,7 +33,7 @@ export interface RaterPackage {
 export function raterPackage(items: readonly RaterItem[], answers: Readonly<Record<string, string>>, voiceIds: ReadonlySet<string>,
   setTitle: string, created: string, sessionId = ""): RaterPackage {
   const productions = items.filter((i): i is RaterItem & { skill: "writing" | "speaking" } => i.skill === "writing" || i.skill === "speaking")
-    .map(i => ({ id: i.id, skill: i.skill, prompt_fi: i.prompt, response_fi: String(answers[i.id] ?? "").trim(), voiceRecorded: voiceIds.has(i.id) }))
+    .map(i => ({ id: i.id, skill: i.skill, prompt_fi: i.line ? `Keskustelukumppani: ”${i.line.text_fi}” Tehtävä: ${i.prompt}` : i.prompt, response_fi: String(answers[i.id] ?? "").trim(), voiceRecorded: voiceIds.has(i.id) }))
     .filter(p => p.response_fi || p.voiceRecorded);
   if (!productions.length) throw new Error("NOTHING_TO_RATE");
   return {

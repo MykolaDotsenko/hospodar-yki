@@ -2,9 +2,14 @@
 import { parseVttCues, type ReviewNotes, type ReviewSource } from "@hospodar/domain";
 import notes from "../../../../learning/exercises/b1/exam-patterns/answer-review-v1.json";
 import starts from "../../../../assets/audio/exam/b1/segment-starts.json";
-import { examListening, examReading } from "./exam.ts";
+import { examBank, examListening, examReading } from "./exam.ts";
 
-export const examReviewNotes = (notes as unknown as { items: ReviewNotes[] }).items;
+/** The older bank has its notes in a file of their own; the full sets keep each note with its question. */
+export const examReviewNotes: readonly ReviewNotes[] = [...(notes as unknown as { items: ReviewNotes[] }).items,
+  ...[...examBank.reading, ...examBank.listening].flatMap(u => {
+    const questions = u.questions.flatMap(q => q.evidence_fi && q.why_uk ? [{ id: q.id, evidence_fi: q.evidence_fi, why_uk: q.why_uk }] : []);
+    return questions.length ? [{ id: `review-${u.id}`, source_id: u.id, questions }] : [];
+  })];
 
 const cues = import.meta.glob("../../../../assets/audio/long/b1/*.vtt", { query: "?raw", import: "default", eager: true }) as Record<string, string>;
 const measured = (starts as unknown as { recordings: Record<string, { audio_sha256: string; starts: number[] }> }).recordings;

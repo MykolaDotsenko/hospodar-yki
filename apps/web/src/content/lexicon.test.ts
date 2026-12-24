@@ -123,7 +123,7 @@ describe("the app's own words for «Мій словник»", () => {
       expect(lexicon.some(x => wordKey(x.fi) === wordKey(i.word_fi)), i.word_fi).toBe(true);          // found by typing it, whichever list has it
       expect([markAt(e.sentence_fi, e.mark ?? e.fi) !== null, e.place], i.word_fi).toEqual([true, null]);
       expect([i.meaning_uk, i.sentence_uk].every(t => /\p{Script=Cyrillic}/u.test(t) && !/[ыэъё]/iu.test(t)), i.word_fi).toBe(true);
-      expect(tasks, i.word_fi).not.toContain(i.sentence_fi);
+      if (i.sentence_fi.split(/\s+/).length > 2) expect(tasks, i.word_fi).not.toContain(i.sentence_fi);   // «Kiitos avusta!» belongs to everyone
       if (i.pos === "verb") expect(wordGrammar(i.word_fi)?.forms, i.word_fi).toMatch(/^(minä \S+ · hän \S+|\S+ · \S+) · on \S+$/u);
       else if (["noun", "adjective"].includes(i.pos) && !["viime", "eri", "kyse"].includes(i.word_fi)) expect(wordGrammar(i.word_fi)?.forms, i.word_fi).toMatch(/\S/u);
     }

@@ -1,7 +1,7 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
-  admitExamForm, bankExampleAnswer, bankFamilyRows, buildFormItems, createSession, finishSession, formCoverage, formCoverageBlocks,
+  admitExamForm, bankExampleAnswer, bankFamilyRows, bankModelAnswer, buildFormItems, createSession, finishSession, formCoverage, formCoverageBlocks,
   inspectExamBank, scoreSession, writeAnswer,
   type CoverageTaxonomy, type ExamBank, type ExamForm, type FamilyMappingRow,
 } from "../src/index.ts";
@@ -15,23 +15,29 @@ const taxonomy: CoverageTaxonomy = {
   topics: patterns.topic_taxonomy.map((t: { id: string }) => t.id),
   functions: patterns.communication_functions.map((f: { id: string }) => f.id),
 };
-const file = read("learning/exercises/b1/exam-patterns/practice-forms-v2.json");
-const bank = file as ExamBank;
-const forms = file.blueprints as ExamForm[];
+const DIR = "learning/exercises/b1/exam-patterns";
+const file = read(`${DIR}/practice-forms-v2.json`);
+const fullFiles = readdirSync(new URL(`${DIR}/full-sets/`, root)).sort().map((f: string) => read(`${DIR}/full-sets/${f}`));
+const banks = [file, ...fullFiles] as ExamBank[];
+const bank: ExamBank = { reading: banks.flatMap(b => b.reading), listening: banks.flatMap(b => b.listening), writing: banks.flatMap(b => b.writing), speaking: banks.flatMap(b => b.speaking) };
+const forms = read(`${DIR}/exam-sets-v1.json`).blueprints as ExamForm[];
 const minis = read("learning/exercises/b1/exam-patterns/mini-rehearsals-v1.json").blueprints as { id: string; skill_blocks: { item_id: string; question_ids?: string[] }[] }[];
 const mapping = [...(audit.family_mapping as FamilyMappingRow[]), ...bankFamilyRows(bank)];
 const coverage = (f: ExamForm) => formCoverage({ ...f, skill_blocks: formCoverageBlocks(f, bank), claim: "practice_subset" }, taxonomy, mapping);
 const clone = <T,>(x: T): T => JSON.parse(JSON.stringify(x));
 const large = forms.find(f => f.id === "yki-large-all-families")!;
-const larges = forms.filter(f => f.id.startsWith("yki-large-"));
+const middles = forms.filter(f => f.id.startsWith("yki-large-")), fulls = forms.filter(f => f.id.startsWith("yki-full-"));
+const larges = [...middles, ...fulls];
 
 describe("EXAM practice forms from the EXAM-only bank (TZ-EXAM-06/15, EXAM-PILLAR-02)", () => {
   it("exam bank: the stored bank and its forms have no structural defect; the file says it is practice, exam-only and synthetic-voiced", () => {
     expect(inspectExamBank(bank, forms, taxonomy)).toEqual([]);
-    expect(file.not_official_yki).toBe(true);
-    expect(file.exact_digital_format_verified).toBe(false);
-    expect(file.audio.human).toBe(false);
-    expect(file.audio.checked_by_ear).toBe(false);
+    for (const f of [file, ...fullFiles]) {
+      expect(f.not_official_yki).toBe(true);
+      expect(f.exact_digital_format_verified).toBe(false);
+      expect(f.audio.human).toBe(false);
+      expect(f.audio.checked_by_ear).toBe(false);
+    }
     expect(bank.listening.every(l => l.synthetic_audio === true)).toBe(true);
   });
 
@@ -58,11 +64,11 @@ describe("EXAM practice forms from the EXAM-only bank (TZ-EXAM-06/15, EXAM-PILLA
     expect(items.filter(i => i.sourceId === "ex2-s-ensimmainen-vuosi")).toHaveLength(1);
   });
 
-  it("exam coverage of the sets: families are derived from what an item is; all sets together cover the 13 task families; each large set alone covers 13 families, 9 topics and 6 functions; a mini set stays a practice subset", () => {
+  it("exam coverage of the sets: families are derived from what an item is; all sets together cover the 13 task families; each large set alone covers 13 families, 9 topics and 6 functions; a full set covers the 13 families and says which topics it leaves out; a mini set stays a practice subset", () => {
     const rows = bankFamilyRows(bank);
     expect(rows.map(r => r.pattern_id).sort()).toEqual([...taxonomy.families].sort());
-    expect(larges).toHaveLength(3);
-    for (const f of larges) {
+    expect([middles.length, fulls.length]).toEqual([3, 10]);
+    for (const f of middles) {
       const big = coverage(f);
       expect(big.families.missing, f.id).toEqual([]);
       expect(big.topics.missing, f.id).toEqual([]);
@@ -70,6 +76,19 @@ describe("EXAM practice forms from the EXAM-only bank (TZ-EXAM-06/15, EXAM-PILLA
       expect(big.complete, f.id).toBe(true);
       expect(admitExamForm({ ...f, skill_blocks: formCoverageBlocks(f, bank), claim: "full" }, taxonomy, mapping).ok, f.id).toBe(true);
     }
+    const REPAIR = /et (?:kuule|saa selvää|tunne)|etkä (?:kuule|saa selvää|ymmärrä)|ymmärrät vain osan|kuulet vain/i;   // the person did not catch it: ask to repeat or explain (F06)
+    for (const f of fulls) {
+      const c = coverage(f);
+      expect(c.families.missing, f.id).toEqual([]);
+      expect(c.topics.present.length, f.id).toBeGreaterThanOrEqual(6);
+      expect(c.functions.present, f.id).toEqual(expect.arrayContaining(["F01", "F02", "F03", "F04", "F05"]));
+      const reactions = buildFormItems(f, bank).filter(i => i.skill === "speaking" && /Mitä sanot\?$/.test(i.prompt));
+      expect(reactions, f.id).toHaveLength(5);
+      expect(c.functions.present.includes("F06"), f.id).toBe(reactions.some(i => REPAIR.test(i.prompt)));
+    }
+    const ten = fulls.map(coverage);
+    expect(new Set(ten.flatMap(c => c.topics.present)).size).toBe(9);
+    expect(new Set(ten.flatMap(c => c.functions.present)).size).toBe(6);
     for (const f of forms.filter(x => !larges.includes(x))) {
       const c = coverage(f);
       expect(c.complete, f.id).toBe(false);
@@ -89,7 +108,7 @@ describe("EXAM practice forms from the EXAM-only bank (TZ-EXAM-06/15, EXAM-PILLA
     const miniIds = new Set(minis.flatMap(m => m.skill_blocks.flatMap(b => [b.item_id, ...(b.question_ids ?? [])])));
     const bankIds = [...bank.reading, ...bank.listening].flatMap(u => [u.id, ...u.questions.map(q => q.id)])
       .concat(bank.writing.map(w => w.id), bank.speaking.flatMap(s => [s.id, ...(s.turns ?? []).map(t => t.id)]));
-    expect(bankIds.every(id => /^ex[234]-/.test(id))).toBe(true);
+    expect(bankIds.every(id => /^(ex[234]|full\d\d)-/.test(id))).toBe(true);
     expect(bankIds.filter(id => miniIds.has(id))).toEqual([]);
   });
 
@@ -103,6 +122,21 @@ describe("EXAM practice forms from the EXAM-only bank (TZ-EXAM-06/15, EXAM-PILLA
       const tf = buildFormItems(f, bank).filter(i => i.kind === "boolean");
       for (const v of ["true", "false"]) expect(tf.filter(i => i.correct === v).length, `${f.id}: ${v}`).toBeGreaterThanOrEqual(3);
     }
+  });
+
+  it("a full set: 56 questions on five texts and six recordings, three writing tasks and four speaking tasks; the partner of its conversation is heard and the words are not the task; every speaking and writing task has one possible answer for after the attempt (EXAM-PILLAR-02)", () => {
+    for (const f of fulls) {
+      const items = buildFormItems(f, bank), of = (k: string) => items.filter(i => i.skill === k), sources = (k: string) => new Set(of(k).map(i => i.sourceId)).size;
+      expect([of("reading").length, of("listening").length, sources("reading"), sources("listening"), of("writing").length], f.id).toEqual([28, 28, 5, 6, 3]);
+      expect(of("speaking").map(i => i.taskKind), f.id).toEqual(["narrative", ...Array(5).fill("dialogue"), ...Array(5).fill("situations"), "opinion"]);
+      for (const i of of("speaking")) {
+        expect(Boolean(i.line), i.id).toBe(i.taskKind === "dialogue");
+        if (i.line) { expect(i.prompt, i.id).not.toContain(i.line.text_fi); expect(i.passage).not.toContain(i.line.text_fi); expect(i.line.seconds).toBeGreaterThan(0); expect(i.line.origin).toBe("synthetic"); }
+      }
+      for (const i of [...of("writing"), ...of("speaking")]) expect(bankModelAnswer(bank, i.id), i.id).toBeTruthy();
+    }
+    expect(bankModelAnswer(bank, "ex2-w-muovikassit")).toBeNull();                        // the older bank has none, and none is made up
+    expect(bankModelAnswer(bank, buildFormItems(fulls[0]!, bank)[0]!.id)).toBeNull();     // a question has a key, not a model answer
   });
 
   it("open listening and reading answers are never scored; the example answer exists only for open questions", () => {
@@ -134,6 +168,11 @@ describe("EXAM practice forms from the EXAM-only bank (TZ-EXAM-06/15, EXAM-PILLA
     expect(broken((_b, f) => { f[0]!.topic_ids = ["T99"]; })).toContain("topics missing or unknown");
     expect(broken(b => { b.speaking.find(s => s.kind === "dialogue")!.turns = []; })).toContain("needs at least three turns");
     expect(broken(b => { b.listening[0]!.segments_fi = []; })).toContain("no script");
+    const talk = (b: ExamBank) => b.speaking.find(s => s.turns?.[0]?.line_fi)!;
+    expect(broken(b => { delete talk(b).turns![2]!.line_fi; delete talk(b).turns![2]!.path; })).toContain("heard in every turn of a dialogue or in none");
+    expect(broken(b => { delete talk(b).turns![0]!.path; })).toContain("needs its words and its recording");
+    expect(broken(b => { talk(b).turns![1]!.duration_seconds = 0; })).toContain("no measured length");
+    expect(broken(b => { b.listening.at(-1)!.speakers!.pop(); })).toContain("every segment needs its speaker");
     expect(broken(b => { b.reading[1]!.questions[0]!.id = b.reading[0]!.questions[0]!.id; })).toContain("id used twice");
   });
 });

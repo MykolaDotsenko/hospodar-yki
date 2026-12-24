@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { PRACTICE_SPEAKING_WINDOWS, speakingPhase, speakingWindows, type ExamProfile } from "../src/index.ts";
+import { PRACTICE_SPEAKING_WINDOWS, PRACTICE_TASK_WINDOWS, speakingPhase, speakingWindows, spokenSeconds, type ExamItem, type ExamProfile } from "../src/index.ts";
 
 const record = (parameter: string, value: number, verified: boolean) => ({
   parameter, value, source_url: verified ? "https://www.oph.fi/fi/example" : null, observed_on: verified ? "2026-11-01" : null,
@@ -15,6 +15,17 @@ describe("speaking as in the exam: preparation → signal → recording → resp
   });
   it("a profile whose prep/response records are verified drives the windows", () => {
     expect(speakingWindows(demo(true))).toEqual({ prepSeconds: 45, responseSeconds: 90, source: "profile" });
+  });
+  it("practice windows follow the kind of task: a talk has time to plan and to develop, a reply is short; after a line that was heard there is no preparation, also under a verified profile", () => {
+    const line: ExamItem["line"] = { text_fi: "Hei!", path: "assets/audio/exam/lines/x.ogg", seconds: 4.5, origin: "synthetic" };
+    for (const k of ["narrative", "opinion", "dialogue", "situations"] as const) expect(speakingWindows(null, { taskKind: k })).toEqual({ ...PRACTICE_TASK_WINDOWS[k], source: "practice" });
+    const [talk, reply] = [speakingWindows(null, { taskKind: "opinion" }), speakingWindows(null, { taskKind: "situations" })];
+    expect(talk.prepSeconds).toBeGreaterThan(reply.prepSeconds);
+    expect(talk.responseSeconds).toBeGreaterThan(reply.responseSeconds);
+    expect(speakingWindows(null, { taskKind: "dialogue", line })).toEqual({ prepSeconds: 0, responseSeconds: 20, source: "practice" });
+    expect(speakingWindows(demo(true), { taskKind: "dialogue", line })).toEqual({ prepSeconds: 0, responseSeconds: 90, source: "profile" });
+    expect(speakingWindows(null, {})).toEqual({ ...PRACTICE_SPEAKING_WINDOWS, source: "practice" });     // the older mini sets name no kind
+    expect([spokenSeconds({ taskKind: "opinion" }), spokenSeconds({ taskKind: "dialogue", line })]).toEqual([150, 24.5]);
   });
   it("phases follow the clock: preparation, then response, then over; seconds count down", () => {
     const w = { prepSeconds: 30, responseSeconds: 60 };

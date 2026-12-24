@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { blankState, courseMoves, PLACE_IDS } from "@hospodar/domain";
 import { courseCandidates, courseGoal, courseMissing, courseStages, courseStepMinutes, courseTask, courseUnits, moveTasks } from "./course.ts";
 import { discoverySets } from "./corpusDiscovery.ts";
-import { examBlueprints } from "./exam.ts";
+import { examBank, examBlueprints } from "./exam.ts";
 import { showsDraft } from "./release.ts";
 import { voiceSets } from "./voiceSentences.ts";
 import { linkSets } from "./linkIdeas.ts";
@@ -17,7 +17,7 @@ describe("LEARN-02 the course plan joined to the LEARN banks (learning/plans/cou
     expect(courseUnits).toHaveLength(27);
     expect(courseStages.map(s => courseUnits.filter(u => u.stage === s.id).map(u => u.place))).toEqual([[...PLACE_IDS], [...PLACE_IDS], [...PLACE_IDS]]);
     expect(new Set(ids).size).toBe(ids.length);
-    const exam = JSON.stringify(examBlueprints);
+    const exam = JSON.stringify([examBlueprints, examBank]);
     for (const id of ids) expect(exam, id).not.toContain(`"${id}"`);
     for (const id of ids) expect(courseTask(id).title.trim().length, id).toBeGreaterThan(0);
   });

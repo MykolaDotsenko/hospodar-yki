@@ -23,6 +23,10 @@ export interface ExamItem {
   id: string; skill: ExamSkill; kind: "choice" | "boolean" | "text"; sourceId: string; heading?: string; passage?: string;
   prompt: string; options?: string[]; correct?: number | string; audioPath?: string; audioOrigin?: "synthetic" | "human";
   requiredPoints?: string[];
+  /** Speaking tasks of the exam-only bank: what kind of task it is (its practice windows follow from it, examSpeaking.ts). */
+  taskKind?: "narrative" | "dialogue" | "situations" | "opinion";
+  /** A conversation turn whose partner is heard: the recording, and its words for the time after the attempt or a recording that cannot play. */
+  line?: { text_fi: string; path: string; seconds: number; origin: "synthetic" | "human" };
 }
 export interface ExamBlueprint { skill_blocks: { skill: string; item_id: string; question_ids?: string[] }[] }
 interface ReadingQ { id: string; type: string; prompt_fi?: string; statement_fi?: string; options_fi?: string[]; correct_index?: number; answer?: boolean }
@@ -155,7 +159,7 @@ export function createSession(blueprintId: string, minutes = 0, now: Date = new 
   if (practiceChoices !== null && !validPracticeChoices(practiceChoices)) throw new Error("Invalid practice choices");
   if (profile && !(/^[a-z0-9-]{3,60}$/.test(profile.id) && /^[0-9a-f]{8}$/.test(profile.hash))) throw new Error("Invalid exam profile");
   // `yki-large-…` is a v2 form of apps/web only (examForms.ts); the legacy app knows the mini sets alone.
-  if (!/^yki-(mini|large)-[a-z0-9-]+$/.test(blueprintId)) throw new Error("Unknown blueprint id");
+  if (!/^yki-(mini|large|full)-[a-z0-9-]+$/.test(blueprintId)) throw new Error("Unknown blueprint id");
   if (!(PRACTICE_LIMITS_MINUTES as readonly number[]).includes(minutes)) throw new Error("Unsupported practice timer");
   if (Number.isNaN(now.getTime())) throw new Error("Invalid now");
   if (sessionId !== null && !SESSION_ID.test(sessionId)) throw new Error("Invalid session id");

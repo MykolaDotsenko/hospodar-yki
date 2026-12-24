@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { advancePack, blankState, completePack, createPack, discoveryStatus, longChoices, longKey, longText, packOf, packProblems, packQuestions, packWords, plusLocalDays, type PackQuestion, type PackSet, type PackText, type TextPack } from "@hospodar/domain";
-import { examBlueprints } from "./exam.ts";
+import { examBank, examBlueprints } from "./exam.ts";
 import { formChecksDue } from "./formChecks.ts";
 import { longTexts } from "./longTexts.ts";
 import { libraryTexts, readingItems } from "./reading.ts";
@@ -60,7 +60,7 @@ describe("«Кілька текстів разом» in the app (yki-constructiv
   });
 
   it("the texts are new: none repeats a text of the library, of the long texts or of a rehearsal", () => {
-    const old = new Set([...libraryTexts, ...readingItems, ...longTexts].map(t => t.title_fi.toLocaleLowerCase("fi"))), exams = JSON.stringify(examBlueprints);
+    const old = new Set([...libraryTexts, ...readingItems, ...longTexts].map(t => t.title_fi.toLocaleLowerCase("fi"))), exams = JSON.stringify([examBlueprints, examBank]);
     for (const t of texts) {
       expect(old.has(t.title_fi.toLocaleLowerCase("fi")), t.title_fi).toBe(false);
       for (const p of t.blocks) if (p.kind === "paragraph" || p.kind === "list") for (const s of p.sentences_fi) if (words(s).length > 5) expect(exams.includes(s), s).toBe(false);

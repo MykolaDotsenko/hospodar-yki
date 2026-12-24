@@ -1793,7 +1793,7 @@
       "theme_uk": "Клімат і природа",
       "title_fi": "Marjaan ja sieneen – jokaisenoikeuksilla",
       "word_count": 111,
-      "text_fi": "Suomessa jokaisella on oikeus liikkua luonnossa, vaikka maa kuuluu jollekulle toiselle. Tätä kutsutaan jokaisenoikeuksiksi. Saat poimia metsästä marjoja, sieniä ja kukkia. Lupaa ei tarvitse kysyä maanomistajalta, eikä poimimisesta tarvitse maksaa. Muista kuitenkin, että pihoille ja puutarhoihin ei saa mennä. Pysy myös riittävän kaukana asunnoista, jotta asukkaiden rauha säilyy. Puita ei saa kaataa eikä oksia katkaista. Myös sammal ja jäkälä kuuluvat maanomistajalle. Nuotion saa tehdä vain maanomistajan luvalla. Metsäpalovaroituksen aikana avotuli on kokonaan kielletty, joten tarkista varoitukset ennen retkeä. Roskat viedään aina mukana pois. Luonnossa ei ole roskakoreja, eikä luontoon saa jättää mitään. Kun lähdet sieneen, ota mukaan sienikirja ja poimi vain lajeja, jotka tunnet varmasti. Osa suomalaisista sienistä on hengenvaarallisen myrkyllisiä.",
+      "text_fi": "Suomessa jokaisella on oikeus liikkua luonnossa, vaikka maa kuuluu jollekulle toiselle. Tätä kutsutaan jokaisenoikeuksiksi. Saat poimia metsästä marjoja, sieniä ja kukkia. Lupaa ei tarvitse kysyä maanomistajalta, eikä poimimisesta tarvitse maksaa. Muista kuitenkin, että pihoille ja puutarhoihin ei saa mennä. Pysy myös riittävän kaukana asunnoista, jotta asukkaiden rauha säilyy. Puita ei saa kaataa eikä oksia katkaista. Myös sammal ja jäkälä kuuluvat maanomistajalle. Nuotion saa tehdä vain maanomistajan luvalla. Maastopalovaroituksen aikana avotuli on kokonaan kielletty, joten tarkista varoitukset ennen retkeä. Roskat viedään aina mukana pois. Luonnossa ei ole roskakoreja, eikä luontoon saa jättää mitään. Kun lähdet sieneen, ota mukaan sienikirja ja poimi vain lajeja, jotka tunnet varmasti. Osa suomalaisista sienistä on hengenvaarallisen myrkyllisiä.",
       "questions": [
         {
           "id": "lib-b11-jokamiehenoikeus-gist",
@@ -1859,9 +1859,9 @@
           "base_uk": "nuotio — вогнище"
         },
         {
-          "term_fi": "Metsäpalovaroituksen",
+          "term_fi": "Maastopalovaroituksen",
           "gloss_uk": "попередження про лісові пожежі",
-          "base_uk": "metsäpalovaroitus — попередження про пожежну небезпеку"
+          "base_uk": "maastopalovaroitus — попередження про небезпеку пожежі в лісі й на траві"
         },
         {
           "term_fi": "hengenvaarallisen",
@@ -1877,8 +1877,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-vaihtoehdot",
-        "content_hash": "sha256:a2ee6e7baa0c7289a5d4b37f2cbcc110f1cebe7fe8c7ee240e26b2f883fe202c"
+        "round": "2026-12-24-maasto",
+        "content_hash": "sha256:524ee5e777ad45bedb31ea2ccd34d9e0cce22ed95dc2fe307c91ff501af964fa"
       }
     },
     {

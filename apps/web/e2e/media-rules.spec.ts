@@ -206,6 +206,26 @@ test("media rules · EXAM listening: quiet until started, no browser speed menu,
   await expect(page.getByText(/Kuuntelukertoja ei rajoiteta · harjoitussääntö/)).toBeVisible();      // unlimited replay stays labelled practice
 });
 
+test("media rules · EXAM conversation: silent until the learner starts the conversation; the partner's line has no controls, stays at 1× and is never written out", async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(navigator, "mediaDevices", { configurable: true, value: { getUserMedia: async () => ({ getTracks: () => [{ stop() {} }] }) } }));
+  await page.goto("./");
+  await openExam(page);
+  await page.locator('.set-group[data-size="full"] > summary').click();
+  await page.getByLabel(/Повний набір 1(?!0)/).check();
+  for (const s of ["Читання", "Аудіювання", "Письмо"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
+  await startRehearsal(page);
+  await page.getByRole("button", { name: "Seuraava" }).click();
+  const line = page.locator(".exam-talk audio[data-media-context=exam]");
+  await expect(line).toHaveCount(1);
+  expect(await line.evaluate(e => { const m = e as HTMLAudioElement; return [m.paused, m.autoplay, m.controls]; })).toEqual([true, false, false]);
+  await page.getByRole("button", { name: "Aloita keskustelu" }).click();
+  await expect(page.locator(".exam-talk")).toHaveAttribute("data-phase", "line");
+  await slowDownOutsideApp(page);
+  await expect.poll(() => rate(page)).toBe(1);
+  await expect(page.locator(".transcript, track")).toHaveCount(0);
+  await expect(page.getByTestId("talk-line")).toHaveCount(0);
+});
+
 test("media rules · rehearsal review: no replay before the finish; after it the recording is quiet until pressed, without the browser's speed menu, and no speed is reset", async ({ page }) => {
   await page.goto("./");
   await openExam(page);

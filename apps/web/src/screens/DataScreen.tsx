@@ -4,7 +4,7 @@ import type { LearnerRepository } from "../storage/learnerRepository.ts";
 import type { ExamRepository } from "../storage/examRepository.ts";
 import type { VoiceStore } from "../storage/voiceStore.ts";
 import type { WordStore } from "../storage/wordStore.ts";
-import { examContentVersion } from "../content/exam.ts";
+import { examContentVersion } from "../content/examSets.ts";
 import { inspectBrowserStorage, requestPersistentStorage, type BrowserStorageReport, type PersistenceRequest } from "../storage/browserStorageHealth.ts";
 import { Icon } from "../ui/icons.tsx";
 import { clearDeeds, hasDeeds } from "../storage/deeds.ts";

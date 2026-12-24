@@ -48,6 +48,9 @@ def main():
     exam_manifest=ROOT/"learning/exercises/b1/exam-patterns/practice-forms-v2.json"
     if exam_manifest.exists():
         exam={u["path"] for u in load("learning/exercises/b1/exam-patterns/practice-forms-v2.json")["listening"]}
+    for full in sorted((ROOT/"learning/exercises/b1/exam-patterns/full-sets").glob("*.json")):                     # the ten full sets: their recordings and the lines of their conversations
+        doc=load(str(full.relative_to(ROOT)))
+        exam|={u["path"] for u in doc["listening"]}|{t["path"] for u in doc["speaking"] for t in u.get("turns",[]) if "path" in t}
     read_aloud=set()
     read_aloud_manifest=ROOT/"assets/audio/reading-library/manifest.json"
     if read_aloud_manifest.exists():

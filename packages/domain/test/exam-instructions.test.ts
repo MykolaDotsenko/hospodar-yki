@@ -2,8 +2,10 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { buildFormItems, examInstructions, instructionsDuring, partSizeFi, partSizeUk, resolveExamRules, speakingWindows, type ExamBank, type ExamForm, type ExamInstructions, type ExamItem, type ExamRules, type ExamSkill, type PracticeChoices } from "../src/index.ts";
 
-const bank = JSON.parse(readFileSync(new URL("../../../learning/exercises/b1/exam-patterns/practice-forms-v2.json", import.meta.url), "utf8")) as ExamBank & { blueprints: (ExamForm & { id: string })[] };
-const items = buildFormItems(bank.blueprints.at(-1)!, bank);
+const read = (f: string) => JSON.parse(readFileSync(new URL(`../../../learning/exercises/b1/exam-patterns/${f}`, import.meta.url), "utf8"));
+const forms = read("exam-sets-v1.json").blueprints as ExamForm[];
+const items = buildFormItems(forms.find(f => f.id === "yki-large-3")!, read("practice-forms-v2.json") as ExamBank);
+const fullItems = buildFormItems(forms.find(f => f.id === "yki-full-01")!, read("full-sets/set-01.json") as ExamBank);
 const choices: PracticeChoices = { plays: "unlimited", backAllowed: true, reviewScreen: false, sectionLock: false };
 const make = (o: { items?: ExamItem[]; choices?: Partial<PracticeChoices>; rules?: Partial<ExamRules>; minutes?: number } = {}) => examInstructions({
   items: o.items ?? items, rules: { ...resolveExamRules(null, { ...choices, ...o.choices }), ...o.rules }, minutes: o.minutes ?? 0, windows: speakingWindows(null) });
@@ -80,6 +82,10 @@ describe("Finnish instructions before a rehearsal (EXAM-05, EXAM-PILLAR-04)", ()
     expect(fi(make(), "results")).toBe("Oikeat vastaukset näet vasta kokeen jälkeen. Ohjelma ei arvioi kirjoittamista eikä puhumista.");
     expect(fi(make({ rules: { spellcheck: true } }), "writing-spellcheck")).toBeUndefined();
     expect(fi(make({ rules: { counter: "words" } }), "writing-counter")).toContain("montako sanaa");
-    expect(fi(make(), "speaking-timed")).toContain("30 sekuntia aikaa valmistautua");
+    expect(fi(make({ items: only("speaking").map(({ taskKind: _, ...i }) => i) }), "speaking-timed")).toContain("30 sekuntia aikaa valmistautua");
+    // tasks of a known kind have their own times, shown with each task; a heard partner is announced only where there is one
+    expect(fi(make(), "speaking-timed")).not.toMatch(/\d/);
+    expect(fi(make(), "speaking-heard")).toBeUndefined();
+    expect(fi(make({ items: fullItems }), "speaking-heard")).toContain("Keskustelussa kuulet");
   });
 });

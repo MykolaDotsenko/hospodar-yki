@@ -1,7 +1,7 @@
 import { useId, useRef, useState } from "react";
 import { raterPackage, raterPackageHtml, readRaterReview, voiceEvidenceOf, type ExamItem, type ExamSession, type RaterNote, type RaterReview, type RaterReviewProblem } from "@hospodar/domain";
 import { RATER_FORM_SCRIPT } from "../content/raterForm.ts";
-import { examBlueprints } from "../content/exam.ts";
+import { examBlueprints } from "../content/examSets.ts";
 import type { VoiceStore } from "../storage/voiceStore.ts";
 import { countUk } from "../ui/formatUk.ts";
 

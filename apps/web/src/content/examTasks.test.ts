@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { advanceExamTask, blankState, completeExamTask, createExamTask, ownSentences, plusLocalDays, taskPoints, type ExamTask, type ExamTaskEvent, type ExamTaskSet } from "@hospodar/domain";
-import { examBlueprints } from "./exam.ts";
+import { examBank } from "./exam.ts";
 import { TASK_KINDS, writingTaskNext, writingTasks, writingTasksAll } from "./examTasks.ts";
 import { places } from "./places.ts";
 import { showsDraft } from "./release.ts";
@@ -21,7 +21,7 @@ describe("«Від завдання до тексту» in the app (LEARN-11, yk
   });
 
   it("no instruction repeats a rehearsal or the writing workshop word for word, and none asks for a rehearsal's topic", () => {
-    const known = `${JSON.stringify(examBlueprints)} ${JSON.stringify(clinicItems)}`;
+    const known = `${JSON.stringify(examBank)} ${JSON.stringify(clinicItems)}`;
     for (const t of writingTasks.flatMap(both)) {
       for (const p of t.parts) if (p.fi.split(/\s+/).length > 4) expect(known, p.fi).not.toContain(p.fi);
       expect(instruction(t), t.id).not.toMatch(/matkalaukku|muovikass|nelipäiväi|neljän päivän työviik|bussipysäk|hotelli|kamera[an]* lain|päiväkotipaik|löytökis/i);

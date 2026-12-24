@@ -19,6 +19,8 @@ import collocations from "../../../../learning/exercises/b1/grammar/corpus-collo
 import photoRun from "../screens/PhotoSituationRun.tsx?raw";
 import practiceForms from "../../../../learning/exercises/b1/exam-patterns/practice-forms-v2.json";
 
+const fullSets = Object.entries(import.meta.glob("../../../../learning/exercises/b1/exam-patterns/full-sets/*.json", { import: "default", eager: true }));
+
 /**
  * E03-G05: the wording of the options must not give the key away. A learner who has not understood the text can
  * still notice that the longest option is the right one, or that «aina», «vain» and «ei koskaan» stand only in
@@ -40,7 +42,7 @@ const BANKS: [string, unknown][] = [
   ["long recordings", longListening], ["course recordings", courseAudio], ["novellas", novellas], ["conversation", talks], ["fast speech", fast], ["theme recordings", themeAudio],
   ["filmed scenes", scenes], ["short recordings", shortRecordings], ["voice sentences", voices], ["video lessons", videos], ["reading library", library],
   ["reading pack and inference texts", [pack, inference]], ["the same in other words", paraphrase], ["masterclasses", masterclasses],
-  ["practice exam", practiceForms], ["what the examples have in common (Ukrainian)", [discovery, collocations]],
+  ["practice exam", practiceForms], ...fullSets.map(([file, set]): [string, unknown] => [`full practice exam ${file.slice(-7, -5)}`, set]), ["what the examples have in common (Ukrainian)", [discovery, collocations]],
 ];
 const ABSOLUTE = /(^|[^\p{L}])(aina|vain|varmasti|koskaan|kaikki|kaikille|kaikkien|jokainen|jokaisen|kokonaan|täysin|mitään|ketään|kukaan)(?=$|[^\p{L}])/iu;
 const share = (items: Item[], test: (i: Item, others: string[]) => boolean) =>

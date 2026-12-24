@@ -12,7 +12,7 @@ export function ExamCoverage({ blueprintId }: { blueprintId: string }) {
   const all = coverageOfAllSets();
   return (
     <details className="exam-coverage" data-testid="exam-coverage">
-      <summary>Що охоплює цей набір: {c.families.present.length} з {t.families.length} типів завдань{c.complete ? " — усі типи, теми й функції; обсяг і час не як на справжньому іспиті" : " — тренувальна міні-форма, не повний іспит"}</summary>
+      <summary>Що охоплює цей набір: {c.families.present.length} з {t.families.length} типів завдань{c.complete ? " — усі типи, теми й функції; обсяг і час не як на справжньому іспиті" : " — тренувальний набір, не справжній іспит"}</summary>
       <p className="muted">Повний іспит має охоплювати всі {t.families.length} типів завдань, {t.topics.length} тем і {t.functions.length} комунікативних функцій. Тут лише структура; відповідність цифровому іспиту 2027 не підтверджено.</p>
       <p><strong>Є:</strong></p>
       <FamilyLines families={c.families.present} />

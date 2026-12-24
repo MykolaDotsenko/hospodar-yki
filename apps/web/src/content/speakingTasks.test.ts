@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { advanceExamTask, blankState, completeExamTask, createExamTask, ownSentences, plusLocalDays, taskPoints, type ExamTask, type ExamTaskEvent, type ExamTaskSet } from "@hospodar/domain";
-import { examBlueprints } from "./exam.ts";
+import { examBank, examBlueprints } from "./exam.ts";
 import { writingTasks } from "./examTasks.ts";
 import { places } from "./places.ts";
 import { showsDraft } from "./release.ts";
@@ -22,7 +22,7 @@ describe("«Від завдання до відповіді» in the app (LEARN-
   });
 
   it("no situation repeats a rehearsal or a writing task word for word, and none asks for a rehearsal's topic", () => {
-    const known = `${JSON.stringify(examBlueprints)} ${JSON.stringify(writingTasks)}`;
+    const known = `${JSON.stringify([examBlueprints, examBank])} ${JSON.stringify(writingTasks)}`;
     for (const t of speakingTasks.flatMap(both)) {
       for (const p of t.parts) if (p.fi.split(/\s+/).length > 4) expect(known, p.fi).not.toContain(p.fi);
       expect(instruction(t), t.id).not.toMatch(/pesukone|kesätyö|teatteri|äänikirj|sosiaalisen median|avaime|pöytävarau/i);

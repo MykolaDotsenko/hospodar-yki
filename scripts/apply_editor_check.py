@@ -110,6 +110,7 @@ ROWS: dict[str, object] = {
     f"{B1}/diagnostics/baseline-v1.json": ["reading", "listening", "writing", "speaking"],
     f"{B1}/exam-patterns/practice-forms-v2.json": ["reading", "listening", "writing", "speaking"],
     f"{B1}/exam-patterns/answer-review-v1.json": "items",
+    **{f"{B1}/exam-patterns/full-sets/set-{n:02d}.json": ["reading", "listening", "writing", "speaking"] for n in range(1, 11)},
     f"{B1}/grammar/delayed-transfer-v1.json": "items",
     f"{B1}/high-yield/reading-inference-bank.json": "items",
     f"{B1}/audio-training/librivox-human.json": "items",

@@ -3,7 +3,7 @@ import { advanceBriefs, blankState, briefSentences, briefsOf, checkDetail, compl
 import { HOW } from "../screens/BriefRun.tsx";
 import { briefAll, briefAudio, briefSets, briefsNext, GENRE_UK } from "./briefs.ts";
 import { courseUnits } from "./course.ts";
-import { examBlueprints } from "./exam.ts";
+import { examBank, examBlueprints } from "./exam.ts";
 import { places } from "./places.ts";
 import { showsDraft } from "./release.ts";
 
@@ -15,7 +15,7 @@ describe("«Коротко на слух» in the app (yki-constructive-alignmen
   it("one proofread set for each life theme, every genre in the first runs, and no text of an exam form", () => {
     expect(briefSets.length).toBe(briefAll.length);
     expect(briefSets.filter(s => s.id !== "br-examday").map(s => s.place).sort()).toEqual(places.map(p => p.id).sort());      // beside them: the day of the test
-    const exam = JSON.stringify(examBlueprints);
+    const exam = JSON.stringify([examBlueprints, examBank]);
     for (const s of briefSets) expect(showsDraft(s.id), s.id).toBe(false);
     for (const b of all) expect(exam, b.id).not.toContain(b.text_fi);
     expect(new Set(briefSets.flatMap(s => s.briefs.map(b => b.genre)))).toEqual(new Set(Object.keys(GENRE_UK)));

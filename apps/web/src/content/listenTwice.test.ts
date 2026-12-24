@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { addDiagnostic, advanceTwice, blankState, completeTwice, createTwice, plusLocalDays, twiceOf, type TwiceClaim, type TwiceItem, type TwiceListen, type TwiceSet } from "@hospodar/domain";
-import { examBlueprints } from "./exam.ts";
+import { examBank, examBlueprints } from "./exam.ts";
 import { heardTwice, TWICE_KIND, twiceAll, twiceLesson, twiceMet, twiceNext, twicePlace, twiceRecording, twiceSets } from "./listenTwice.ts";
 import { earOffer } from "./nextByEar.ts";
 import { places } from "./places.ts";
@@ -60,7 +60,7 @@ describe("«Послухати двічі» in the app (yki-constructive-alignme
   });
 
   it("no question repeats one of the recording's own lesson or of a rehearsal, and none answers another", () => {
-    const exams = JSON.stringify(examBlueprints);
+    const exams = JSON.stringify([examBlueprints, examBank]);
     for (const l of all) {
       const old = twiceLesson(l)!.questions.map(q => words(q.prompt_fi).join(" "));
       for (const i of l.items) { expect(old, i.fi).not.toContain(words(i.fi).join(" ")); expect(exams, i.fi).not.toContain(i.fi); }
