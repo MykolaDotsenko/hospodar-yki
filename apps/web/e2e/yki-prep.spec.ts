@@ -153,6 +153,9 @@ test("level 4 is the learner's own choice: its exercises stand in a group of the
   await expect(harder.getByRole("button")).toHaveText([/Від свого до загального.*зроблено 0 з 8$/s, /Лист і думка: тон і доводи.*зроблено 0 з 12$/s]);
   await expect(page.locator("main")).toContainText("Ці вправи складніші. Бери їх, якщо тобі потрібен саме рівень 4.");
   await press(page, "До всіх частин");
+  await page.getByTestId("yki-speaking").click();
+  await expect(harder.getByRole("button")).toHaveText([/Двом слухачам.*зроблено 0 з \d+$/s, /Ситуації: тон і доводи.*зроблено 0 з 12$/s]);
+  await press(page, "До всіх частин");
   await page.getByTestId("yki-day").click();
   const level = page.getByRole("group", { name: "Який рівень тобі потрібен?" });
   await expect(level.getByRole("radio", { name: "3 або ще не знаю" })).toBeChecked();

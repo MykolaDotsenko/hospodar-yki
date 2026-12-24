@@ -65,7 +65,7 @@ const NUMERALS: Readonly<Record<string, readonly Row[]>> = {
   kymmenen: [["sg.nom", "kymmenen"], ["sg.gen", "kymmenen"], ["sg.par", "kymmentä"], ["sg.ine", "kymmenessä"], ["sg.ela", "kymmenestä"], ["sg.ill", "kymmeneen"], ["sg.ade", "kymmenellä"], ["sg.abl", "kymmeneltä"], ["sg.all", "kymmenelle"], ["sg.tra", "kymmeneksi"], ["pl.nom", "kymmenet"], ["pl.par", "kymmeniä"], ["pl.gen", "kymmenien"]],
 };
 const NUMERAL_LEMMAS = new Set("yksi kaksi kolme neljä viisi kuusi seitsemän kahdeksan yhdeksän kymmenen sata tuhat miljoona".split(" "));
-const SMALL_WORDS = "livenä vähäsen määrin poikin huom omaatuntoa omantunnon keskenään keskenämme keskenänne peräisin sikin sokin ja tai sekä mutta vaan eli sillä että jottet jotteivat jotta koska kun kuin jos vaikka joten jolloin ennen kuten ettei ettemme ettette etteivät etten ettet jottei jottemme jotten jolleivät ellei ellen elleivät mutten muttei muttemme miksei vaikkei eikä enkä etkä emmekä ettekä eivätkä älä älkää älkäämme älköön kyllä niin näin noin myös vain ihan aivan liian melko hyvin tosi todella erittäin aika esim esimerkiksi ynnä muun muassa eri joka viime ensi koko pikku avoinna etänä kauaa hei moi terve kiitos ole anteeksi terveisin terveisiä ps klo kpl eur noin per alle yli km cm mm kg jne ns nk krs puh os nro krt min tms ym mm engl kyseessä kyseeseen toimesta puoltapäivää puoltayötä uutenavuotena kuukausittain viikoittain".split(" ");
+const SMALL_WORDS = "livenä vähäsen määrin poikin huom omaatuntoa omantunnon keskenään keskenämme keskenänne peräisin sikin sokin ja tai sekä mutta vaan eli sillä että jottet jotteivat jotta koska kun kuin jos vaikka joten jolloin ennen kuten ettei ettemme ettette etteivät etten ettet jottei jottemme jotten jolleivät ellei ellen elleivät mutten muttei muttemme miksei vaikkei eikä enkä etkä emmekä ettekä eivätkä älä äläkä älkää älkääkä älkäämme älköön älköönkä älkööt kyllä niin näin noin myös vain ihan aivan liian melko hyvin tosi todella erittäin aika esim esimerkiksi ynnä muun muassa eri joka viime ensi koko pikku avoinna etänä kauaa hei moi terve kiitos ole anteeksi terveisin terveisiä ps klo kpl eur noin per alle yli km cm mm kg jne ns nk krs puh os nro krt min tms ym mm engl kyseessä kyseeseen toimesta puoltapäivää puoltayötä uutenavuotena vanhassakaupungissa vanhaankaupunkiin vanhankaupungin vanhastakaupungista vanhaakaupunkia kuukausittain viikoittain".split(" ");
 const SMALL = new Set(SMALL_WORDS);
 /** Common in speech and in messages between friends: never an error, but not the form of a letter to an office. */
 export const SPOKEN: Readonly<Record<string, string>> = {
@@ -319,10 +319,10 @@ export class FinnishLexicon {
     this.cache.set(w, out);
     return out;
   }
-  /** kanssa-ni, luokse-si, mukaa(n)-nsa, edellä-än: a postposition or an adverb with a possessive ending. */
+  /** kanssa-ni, luokse-si, mukaa(n)-nsa, tahalla(an)-ni, edellä-än: a postposition or an adverb with a possessive ending. */
   private owned(w: string): Reading[] {
     const bare = (b: string) => (this.fixed.get(b) ?? []).some(r => r.type === NOT_INFLECTED && r.tag === "");
-    for (const s of POSSESSIVE) if (w.endsWith(s)) { const b = w.slice(0, -s.length); for (const x of [b, `${b}n`, `${b.slice(0, -1)}i`]) if (x.length > 3 && bare(x)) return [{ lemma: x, cls: "word", type: NOT_INFLECTED, tag: "", poss: s }]; }
+    for (const s of POSSESSIVE) if (w.endsWith(s)) { const b = w.slice(0, -s.length); for (const x of [b, `${b}n`, `${b.slice(0, -1)}i`, `${b}${b.slice(-1)}n`]) if (x.length > 3 && bare(x)) return [{ lemma: x, cls: "word", type: NOT_INFLECTED, tag: "", poss: s }]; }
     if (/([aeiouyäö])\1n$/.test(w)) for (const x of [w.slice(0, -2), `${w.slice(0, -3)}i`]) if (x.length > 3 && bare(x)) return [{ lemma: x, cls: "word", type: NOT_INFLECTED, tag: "", poss: "Vn" }];
     return [];
   }

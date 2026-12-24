@@ -94,6 +94,11 @@ export function TaskSpeakRun({ set, mode, preview, onExit, exitLabel = "До с�
 
   const TITLE: Record<ExamTaskPhase, string> = { read: "Що просять у завданні?", key: "Що просять у завданні", answer: task.title_uk, cover: "Що є у твоїй відповіді?", add: "Чогось іще немає",
     weak: "Слабша відповідь", strong: "Сильніша відповідь", again: repeated ? "Послухай, що змінилося" : "Твоя відповідь ще раз", model: "Звір із завданням", done: "Готово" };
+  /** B2.1: what to listen for in the own answer — before it is said again, and beside the two takes. Never while speaking. */
+  const ownChecks = set.compare.checks_uk && <div data-testid="own-checks">
+    <h2>Запитай себе про свою відповідь</h2>
+    <ul>{set.compare.checks_uk.map(c => <li key={c}><UkWithFi text={c} /></li>)}</ul>
+  </div>;
   const problem = error && <p className="feedback error" role="alert">{error}</p>;
   const field = (id: string, label: string) => (<>
     <label className="field" htmlFor={id}>{label}</label>
@@ -186,7 +191,7 @@ export function TaskSpeakRun({ set, mode, preview, onExit, exitLabel = "До с�
 
       {phase === "weak" && (
         <form onSubmit={submitWeak} noValidate>
-          <p>Це інша відповідь на те саме завдання. Помилок у словах і закінченнях тут немає, але відповідь слабка.</p>
+          <p>Це інша відповідь на те саме завдання. {set.compare.complete ? "У ній сказано все, що просили, і помилок у словах та закінченнях немає. І все ж вона слабка." : "Помилок у словах і закінченнях тут немає, але відповідь слабка."}</p>
           <TaskAgain task={task} said />
           <OwnText fi={set.compare.weaker_fi} />
           <WeakReasons set={set} input={input} legend="Чому вона слабка? Обери дві причини." onToggle={i => toggle("reasons", i)} />
@@ -199,7 +204,7 @@ export function TaskSpeakRun({ set, mode, preview, onExit, exitLabel = "До с�
         <form onSubmit={submitTake} noValidate>
           <h2>Чому попередня відповідь слабка</h2>
           <WeakKey set={set} picked={session.weak!} />
-          <h2>Відповідь, у якій зроблено все</h2>
+          <h2>{set.compare.complete ? "Сильніша відповідь на те саме завдання" : "Відповідь, у якій зроблено все"}</h2>
           <Model task={task} />
           <TakeOne set={set} input={input} legend="Що візьмеш звідси у свою відповідь?" onTake={i => setInput(x => ({ ...x, take: i }))} />
           <p className="muted">Обидві відповіді написано для цієї вправи. Це не зразки рівнів YKI.</p>
@@ -210,8 +215,10 @@ export function TaskSpeakRun({ set, mode, preview, onExit, exitLabel = "До с�
       )}
 
       {phase === "again" && !repeated && (<>
-        <p>{written ? "Перечитай свою відповідь і зміни, що хочеш." : "Скажи все ще раз, не читаючи з екрана."}</p>
+        {!running && <p>{written ? "Перечитай свою відповідь і зміни, що хочеш." : ownChecks && lastTake ? "Спершу послухай себе, а потім дай відповідь ще раз, не читаючи з екрана." : "Дай відповідь ще раз, не читаючи з екрана."}</p>}
         {taken && <p>Ти береш: <strong lang="fi">{taken.fi}</strong> <span className="muted">— <UkWithFi text={taken.uk} /></span></p>}
+        {!running && ownChecks}
+        {!running && ownChecks && !written && lastTake && <><h2>Твоя відповідь</h2><Own answer={last!} take={lastTake} label="Твоя відповідь" /></>}
         {written ? (<>
           <OwnTextCues draft={last!.text} kind="message" now={input.text} />
           <form onSubmit={submitAgain} noValidate>
@@ -229,6 +236,7 @@ export function TaskSpeakRun({ set, mode, preview, onExit, exitLabel = "До с�
       </>)}
 
       {phase === "again" && repeated && (<>
+        {ownChecks}
         <h2>Перша відповідь</h2>
         <Own answer={session.own!} take={own.takes[FIRST]} label="Твоя перша відповідь" />
         <h2>Остання відповідь</h2>

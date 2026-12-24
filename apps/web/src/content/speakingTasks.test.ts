@@ -4,7 +4,7 @@ import { examBank, examBlueprints } from "./exam.ts";
 import { writingTasks } from "./examTasks.ts";
 import { places } from "./places.ts";
 import { showsDraft } from "./release.ts";
-import { SPEAKING_KINDS, speakingTaskNext, speakingTasks, speakingTasksAll, taskAnswerAudio } from "./speakingTasks.ts";
+import { basicSpeakingTasks, harderSpeakingTasks, SPEAKING_KINDS, speakingTaskNext, speakingTasks, speakingTasksAll, taskAnswerAudio } from "./speakingTasks.ts";
 import manifest from "../../../../assets/audio/task-answers/manifest.json";
 
 const both = (s: ExamTaskSet): ExamTask[] => [s.task, s.delayed_check.task];
@@ -14,10 +14,14 @@ const run = (s: ExamTaskSet) => ([{ type: "READ", marked: taskPoints(s.task).map
   { type: "WEAK", reasons: [0, 1] }, { type: "TAKE", which: 0 }, { type: "SKIP" }] as ExamTaskEvent[]).reduce((x, e) => advanceExamTask(x, s, e), createExamTask(s, "discover"));
 
 describe("«Від завдання до відповіді» in the app (LEARN-10, yki-constructive-alignment, pre-task-planning)", () => {
-  it("twelve proofread sets, three of each kind that was hard in the 2011 data, and every life theme has at least one", () => {
+  it("twelve proofread sets at B1 and twelve at B2.1: three of each kind that was hard in the 2011 data, and every life theme, at both levels", () => {
     expect(speakingTasks.length).toBe(speakingTasksAll.length);
-    for (const k of SPEAKING_KINDS) expect(speakingTasks.filter(s => s.kind === k.kind), k.kind).toHaveLength(3);
-    expect([...new Set(speakingTasks.map(s => s.place))].sort()).toEqual(places.map(p => p.id).sort());
+    expect(speakingTasks).toEqual([...basicSpeakingTasks, ...harderSpeakingTasks]);                       // the harder ones come after the others
+    for (const level of [basicSpeakingTasks, harderSpeakingTasks]) {
+      for (const k of SPEAKING_KINDS) expect(level.filter(s => s.kind === k.kind), k.kind).toHaveLength(3);
+      expect([...new Set(level.map(s => s.place))].sort()).toEqual(places.map(p => p.id).sort());
+    }
+    expect(basicSpeakingTasks.every(s => s.level.startsWith("B1"))).toBe(true);
     for (const s of speakingTasks) expect(showsDraft(s.id), s.id).toBe(false);
   });
 
@@ -37,15 +41,40 @@ describe("«Від завдання до відповіді» in the app (LEARN-
     expect(longest.length, "nor is the longest one always wrong").toBeGreaterThan(all.length * 0.2);
   });
 
-  it("the stronger answer can be said in one go: 40–70 words in more sentences than there are asked things; the weaker one is shorter", () => {
+  it("the addressee is not given away by its wording either: «й», «але», «без» stand in wrong answers as well, at both levels of both skills", () => {
+    const joined = /(^|\s)(і|й|та|але|без)\s/;
+    for (const bank of [writingTasks, speakingTasks]) for (const harder of [false, true]) {
+      const all = bank.filter(s => (s.level === "B2.1") === harder).flatMap(both);
+      const right = all.filter(t => joined.test(t.to.options_uk[t.to.answer]!)).length / all.length;
+      const wrong = all.flatMap(t => t.to.options_uk.filter((o, i) => i !== t.to.answer && joined.test(o))).length / (all.length * 2);
+      expect(right, `${bank[0]!.skill} ${harder}: ${right} : ${wrong}`).toBeLessThan(wrong * 2.3);
+      // nor by whom it names first: a word that opens four right answers or more opens wrong ones as well
+      const first = (o: string) => o.split(/[ ,]/)[0]!, wrongFirst = all.flatMap(t => t.to.options_uk.filter((_, i) => i !== t.to.answer).map(first));
+      const rightFirst = all.map(t => first(t.to.options_uk[t.to.answer]!));
+      for (const w of new Set(rightFirst)) if (rightFirst.filter(x => x === w).length > 3) expect(wrongFirst, w).toContain(w);
+    }
+  });
+
+  it("the stronger answer can be said in one go: 40–70 words at B1, 70–95 at B2.1, in more sentences than there are asked things; the weaker one is shorter", () => {
     for (const s of speakingTasks) {
       for (const t of both(s)) {
-        const n = wordCount(t.model_fi);
-        expect(n, t.id).toBeGreaterThanOrEqual(40); expect(n, t.id).toBeLessThanOrEqual(70);
+        const n = wordCount(t.model_fi), [min, max] = harderSpeakingTasks.includes(s) ? [70, 95] : [40, 70];
+        expect(n, t.id).toBeGreaterThanOrEqual(min); expect(n, t.id).toBeLessThanOrEqual(max);
         expect(ownSentences(t.model_fi).length, t.id).toBeGreaterThan(taskPoints(t).length);
       }
       expect(wordCount(s.compare.weaker_fi), s.id).toBeLessThan(wordCount(s.task.model_fi));
     }
+  });
+
+  it("B2.1: the weaker answer says everything asked and still loses on reasons or tone; three questions lead back to the own take (LEARN-10, prompted-self-repair)", () => {
+    for (const s of harderSpeakingTasks) {
+      for (const t of both(s)) expect(taskPoints(t).length, t.id).toBe(t.parts.some(p => p.letter) ? 3 : 4);  // what the other person says asks for something too
+      expect(s.compare.complete, s.id).toBe(true);
+      expect(s.compare.checks_uk, s.id).toHaveLength(3);
+      for (const c of s.compare.checks_uk!) expect(c, s.id).toMatch(/^Чи .+\?$/u);
+      expect(ownSentences(s.compare.weaker_fi).length, s.id).toBeGreaterThanOrEqual(taskPoints(s.task).length);
+    }
+    for (const s of basicSpeakingTasks) expect([s.compare.complete, s.compare.checks_uk], s.id).toEqual([undefined, undefined]);
   });
 
   it("every possible answer has one recording that can be said in a minute, by one synthetic voice that is named as such (its text: scripts/render_brief_audio.py --check)", () => {

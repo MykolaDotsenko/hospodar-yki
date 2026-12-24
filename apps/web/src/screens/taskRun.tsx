@@ -60,7 +60,7 @@ export function TaskKey({ task, read }: { task: ExamTask; read?: ExamTaskSession
       <ul className="skill-lines">{extra.map(i => <li key={i} lang="fi">{task.parts[i]!.fi}</li>)}</ul>
     </>}
     <h2>Кому й яким тоном</h2>
-    <p>{read && !right && <>Твій вибір: {task.to.options_uk[read.to]}. Правильно: </>}<strong>{read && !right ? task.to.options_uk[task.to.answer] : cap(task.to.options_uk[task.to.answer]!)}</strong>. <UkWithFi text={task.to.why_uk} /></p>
+    <p>{read && !right && <>Твій вибір: <UkWithFi text={task.to.options_uk[read.to]} />. Правильно: </>}<strong><UkWithFi text={read && !right ? task.to.options_uk[task.to.answer] : cap(task.to.options_uk[task.to.answer]!)} /></strong>. <UkWithFi text={task.to.why_uk} /></p>
     <h2>Слова завдання</h2>
     <ul className="skill-lines">{task.words.map(w => <li key={w.fi}><strong lang="fi">{w.fi}</strong> — <UkWithFi text={w.uk} /></li>)}</ul>
   </>);
@@ -79,7 +79,7 @@ export function TaskRead({ task, input, onMark, onTo, texts, problem, button, on
       <fieldset className="choices-set task-marks"><legend>Завдання</legend>{at(false).map(mark)}</fieldset>
       {at(true).length > 0 && <fieldset className="choices-set task-marks"><legend>{texts.letter}</legend>{at(true).map(mark)}</fieldset>}
       <fieldset className="choices-set"><legend>{texts.to}</legend>
-        {task.to.options_uk.map((o, i) => <label key={o} className="radio"><input type="radio" name="tt-to" checked={input.to === i} onChange={() => onTo(i)} /> <span>{cap(o)}</span></label>)}
+        {task.to.options_uk.map((o, i) => <label key={o} className="radio"><input type="radio" name="tt-to" checked={input.to === i} onChange={() => onTo(i)} /> <span><UkWithFi text={cap(o)} /></span></label>)}
       </fieldset>
       {problem}
       <div className="actions"><button type="submit" className="btn">{button}</button></div>

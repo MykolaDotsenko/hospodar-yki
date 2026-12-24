@@ -17,7 +17,7 @@ import { briefSets } from "./briefs.ts";
 import { toldSets } from "./toldStories.ts";
 import { callSets } from "./phoneCalls.ts";
 import { harderWritingTasks, writingTasks } from "./examTasks.ts";
-import { speakingTasks } from "./speakingTasks.ts";
+import { harderSpeakingTasks, speakingTasks } from "./speakingTasks.ts";
 import { twiceSets } from "./listenTwice.ts";
 import { listeningLessons, isNovella, isTalk } from "./listening.ts";
 import { externalMissions } from "./externalMissions.ts";
@@ -115,11 +115,11 @@ for (const s of twiceSets) {
   indexItems.push({ itemId: s.id, place: p, mission: true });
   questsBy.get(p)!.push({ view: "twice", part: "listening", itemId: s.id, kindUk: "Послухати двічі", title: s.title_uk, titleLang: "uk" });
 }
-/** «Від завдання до відповіді»: speaking situations where every asked thing is looked for in the own answer; a mission record too. */
+/** «Від завдання до відповіді»: speaking situations where every asked thing is looked for in the own answer; a mission record too. The harder ones say so in the row. */
 for (const s of speakingTasks) {
   const p = placeOfTheme(s.place); if (!p) continue;
   indexItems.push({ itemId: s.id, place: p, mission: true });
-  questsBy.get(p)!.push({ view: "taskspeak", part: "speaking", itemId: s.id, kindUk: "Від завдання до відповіді", title: s.title_uk, titleLang: "uk" });
+  questsBy.get(p)!.push({ view: "taskspeak", part: "speaking", itemId: s.id, kindUk: harderSpeakingTasks.includes(s) ? `Від завдання до відповіді ${s.level}` : "Від завдання до відповіді", title: s.title_uk, titleLang: "uk" });
 }
 /** «Розмова телефоном»: one set of calls per theme, under speaking; a mission record too, and never a step of «Ціла справа». */
 for (const s of callSets) {
