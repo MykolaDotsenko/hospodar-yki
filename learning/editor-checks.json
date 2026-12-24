@@ -9947,6 +9947,80 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-24-fraasit",
+      "checked_at": "2026-12-24",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-24",
+      "scope": [
+        "finnish",
+        "answer_keys",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-24-fraasit.md",
+      "not_checked_uk": "Перевірено 12 наборів фраз і крок «Фрази для листа» в частині «Письмо»; решту цієї частини вичитано раніше. Редактор не користувався словником і програмою розбору форм.",
+      "files": [
+        "learning/exercises/b1/exam-prep/letter-phrases-v1.json",
+        "learning/plans/yki-parts-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/exam-prep/letter-phrases-v1.json",
+          "id": "lp-alku-ja-loppu"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/letter-phrases-v1.json",
+          "id": "lp-kiittaa"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/letter-phrases-v1.json",
+          "id": "lp-perua"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/letter-phrases-v1.json",
+          "id": "lp-pyytaa"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/letter-phrases-v1.json",
+          "id": "lp-aika"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/letter-phrases-v1.json",
+          "id": "lp-kysya"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/letter-phrases-v1.json",
+          "id": "lp-kutsua"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/letter-phrases-v1.json",
+          "id": "lp-ongelma"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/letter-phrases-v1.json",
+          "id": "lp-neuvoa"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/letter-phrases-v1.json",
+          "id": "lp-mielipide"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/letter-phrases-v1.json",
+          "id": "lp-perustella"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/letter-phrases-v1.json",
+          "id": "lp-toinen-puoli"
+        },
+        {
+          "file": "learning/plans/yki-parts-v1.json",
+          "id": "yki-prep-writing"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

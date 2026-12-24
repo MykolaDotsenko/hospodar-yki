@@ -22,7 +22,7 @@ import { DIAGNOSTIC_SKILLS_UK } from "../content/diagnostic.ts";
 import type { ExamHistoryRecord } from "../storage/examRepository.ts";
 import { contentStatusUk } from "../content/release.ts";
 
-export type HomeTarget = "learn" | "words" | "course" | "yki" | "library" | "meaning" | "discovery" | "sounds" | "voices" | "briefs" | "told" | "calls" | "tasktext" | "taskspeak" | "twice" | "packs" | "scenes" | "longread" | "workshop" | "mission" | "exam" | "reading" | "listening" | "writing" | "dialogue" | "practice" | "masterclass" | "external" | "pictures" | "media"
+export type HomeTarget = "learn" | "words" | "course" | "yki" | "library" | "meaning" | "discovery" | "sounds" | "voices" | "briefs" | "told" | "calls" | "tasktext" | "letter" | "taskspeak" | "twice" | "packs" | "scenes" | "longread" | "workshop" | "mission" | "exam" | "reading" | "listening" | "writing" | "dialogue" | "practice" | "masterclass" | "external" | "pictures" | "media"
   | "diagnostic" | "retention" | "progress" | "import" | "data" | "offline";
 export const SKILL_VIEW: Record<Skill, HomeTarget> = { reading: "reading", listening: "listening", writing: "writing", speaking: "dialogue" };
 const ACCUSATIVE: Record<Skill, string> = { reading: "читання", listening: "аудіювання", writing: "письмо", speaking: "говоріння" };
@@ -53,6 +53,8 @@ function describe(a: TodayAction, recalls: RecallsDue = { external: a.count, pic
         why: `Чому зараз: минув тиждень після цього набору. Нові записи показують, чи чуєш зміст і точні дані без тексту.${a.count > 1 ? ` Таких перевірок зараз ${a.count}.` : ""}` };
       if (moves.form!.view === "tasktext") return { title: `Нове завдання для письма: минув тиждень після «${moves.form!.title_uk}».`, go: "tasktext", cta: "Почати завдання", form: moves.form,
         why: `Чому зараз: інше завдання такого самого виду показує, чи ти вже сам(а) помічаєш усе, що просять.${a.count > 1 ? ` Таких перевірок зараз ${a.count}.` : ""}` };
+      if (moves.form!.view === "letter") return { title: `Згадай фрази для листа: «${moves.form!.title_uk}».`, go: "letter", cta: "Згадати фрази", form: moves.form,
+        why: `Чому зараз: минув тиждень. Фрази з пам'яті й новий лист показують, що вже твоє.${a.count > 1 ? ` Таких перевірок зараз ${a.count}.` : ""}` };
       if (moves.form!.view === "twice") return { title: `Новий запис, який звучить двічі: минув тиждень після «${moves.form!.title_uk}».`, go: "twice", cta: "Слухати новий запис", form: moves.form,
         why: `Чому зараз: незнайомий запис показує, скільки ти розумієш на слух сам(а).${a.count > 1 ? ` Таких перевірок зараз ${a.count}.` : ""}` };
       if (moves.form!.view === "packs") return { title: `Три нові тексти разом: минув тиждень після «${moves.form!.title_uk}».`, go: "packs", cta: "Читати нові тексти", form: moves.form,

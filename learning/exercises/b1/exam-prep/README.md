@@ -5,6 +5,7 @@
 | Файл | Що в ньому | Походження й перевірка |
 |---|---|---|
 | [writing-tasks-v1.json](writing-tasks-v1.json) | 12 наборів «Від завдання до тексту», по 3 кожного виду: відповідь на лист, повідомлення, офіційний лист, думка (методи `yki-constructive-alignment`, `writing-revision`, `prompted-self-repair`, `spaced-retrieval`). У наборі два завдання фінською; до першого є слабший і сильніший текст | Написано для застосунку, вичитано мовним редактором-ШІ ([раунд](../../../editor-check-2026-12-23-tehtavat.md)) |
+| [letter-phrases-v1.json](letter-phrases-v1.json) | 12 наборів «Фрази для листа»: три думки, кожна двома тонами, і два листи різним читачам (методи `chunk-learning`, `yki-constructive-alignment`, `digital-task-literacy`, `spaced-retrieval`) | Написано для застосунку, люди й події вигадані. Вичитано мовним редактором-ШІ двічі ([раунд](../../../editor-check-2026-12-24-fraasit.md)) |
 | [speaking-tasks-v1.json](speaking-tasks-v1.json) | 12 наборів «Від завдання до відповіді», по 3 кожного виду: умовити, сказати, що щось не так, привітати, порадити (методи `yki-constructive-alignment`, `pre-task-planning`, `task-repetition-transfer`, `spaced-retrieval`). У наборі дві ситуації фінською; до першої є слабша й сильніша відповідь. [Записи відповідей](../../../../assets/audio/README.md) робить `scripts/render_brief_audio.py` | Написано для застосунку, вичитано мовним редактором-ШІ ([раунд](../../../editor-check-2026-12-23-puhuminen.md)) |
 | [listen-twice-v1.json](listen-twice-v1.json) | 12 наборів «Послухати двічі»: 6 розповідей і 6 живих розмов (методи `yki-constructive-alignment`, `evidence-guided-listening`, `spaced-retrieval`). У наборі два уривки записів, які вже є в застосунку; до кожного чотири твердження й два короткі питання | Питання написано для застосунку, вичитано мовним редактором-ШІ ([раунд](../../../editor-check-2026-12-23-kuuntelu.md)); автори, ліцензії й джерела записів – у [human-novellas-v1.json](../audio-long/human-novellas-v1.json) і [human-talk-v1.json](../audio-long/human-talk-v1.json) |
 | [several-texts-v1.json](several-texts-v1.json) | 6 наборів «Кілька текстів разом»: по два дні, у кожному три тексти різних жанрів і дванадцять питань (методи `yki-constructive-alignment`, `unseen-diagnostics`, `spaced-retrieval`). Разом 36 текстів і 144 питання | Тексти й питання написано для застосунку: люди, фірми й події вигадані. Вичитано мовним редактором-ШІ двічі ([раунд](../../../editor-check-2026-12-24-lukeminen.md)) |
@@ -18,6 +19,14 @@
 - `delayed_check` – інше завдання того самого виду, без слів і порівняння.
 - `model_fi` – один із можливих текстів чи відповідей, не зразок рівня YKI. Відповідь для говоріння має 40–70 слів; числа в ній написано словами, бо її озвучено.
 - `letter: true` – речення листа, на який відповідають, або репліка співрозмовника.
+
+**Правила банку «Фрази для листа»** ([`validateLetterSet`](../../../../packages/domain/src/letterPhrases.ts), `packages/domain/test/letter-phrases.test.ts`, `apps/web/src/content/letterPhrases.test.ts`):
+
+- `phrases[0]` – для першого читача (`sides_uk[0]`), `phrases[1]` – для другого. `uk` веде саме до цієї фрази й не збігається з іншими.
+- `key_fi` – слова, які несуть тон; їх виділено на екрані й шукають у листі учня як цілі слова.
+- `accepted_fi` – усе, що природно відповідає підказці `uk`, у вигляді `(a|b|)`. Нейтральний варіант записують обом читачам, щоб застосунок не сказав «так пишуть іншому».
+- `letter` і `delayed_check.letter` мають різних читачів. У `model_fi` є фрази свого читача й немає фраз іншого.
+- Завдання не повторюють симуляції, майстерні письма й «Від завдання до тексту».
 
 **Правила банку «Послухати двічі»** ([`validateTwiceSet`](../../../../packages/domain/src/listenTwice.ts), `apps/web/src/content/listenTwice.test.ts`):
 

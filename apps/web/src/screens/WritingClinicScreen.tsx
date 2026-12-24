@@ -4,6 +4,7 @@ import { addDiagnostic, clinicEvidence, clinicReducer, clinicView, startClinic, 
 import { clinicItems, contentFirstHint, FOCUS_UK, writingCriteria } from "../content/writingClinic.ts";
 import { linkNext } from "../content/linkIdeas.ts";
 import { writingTaskNext, writingTasks } from "../content/examTasks.ts";
+import { letterNext, letterSets } from "../content/letterPhrases.ts";
 import { places } from "../content/places.ts";
 import { FAMILIES, familyInfo, workshopItems } from "../content/workshop.ts";
 import { clinicPayload, validClinicDraft } from "../storage/clinicDraft.ts";
@@ -32,7 +33,7 @@ const KINDS: { kind: ClinicTaskKind; title: string; note: string }[] = [
 ];
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 
-export function WritingClinicScreen({ repository, snapshot, onSaved, onHome, initialId, back, onPractice, onLink, onTask }: {
+export function WritingClinicScreen({ repository, snapshot, onSaved, onHome, initialId, back, onPractice, onLink, onTask, onPhrases }: {
   repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onHome: () => void; initialId?: string | null;
   /** Opened as a step of a place's «Ціла справа»: leaving the task (done, save and exit, discard) returns to that place. */
   back?: { label: string; go: () => void };
@@ -42,6 +43,8 @@ export function WritingClinicScreen({ repository, snapshot, onSaved, onHome, ini
   onLink?: (setId: string) => void;
   /** «Від завдання до тексту»: one set, or (null) their list. */
   onTask?: (setId: string | null) => void;
+  /** «Фрази для листа»: one set, or (null) their list. */
+  onPhrases?: (setId: string | null) => void;
 }) {
   const [selected, setSelected] = useState<ClinicItem | null>(() => clinicItems.find(i => i.id === initialId) ?? null);
   const [loaded, setLoaded] = useState<Loaded>({ kind: "loading" });
@@ -96,7 +99,7 @@ export function WritingClinicScreen({ repository, snapshot, onSaved, onHome, ini
   const clear = () => { setSelected(null); setLoaded({ kind: "ready", draft: null, blocked: null }); };
   if (item) return <Clinic key={item.id} item={item} repository={repository} snapshot={snapshot} onSaved={onSaved}
     initialDraft={resume ? loaded.draft : null} onExit={back?.go ?? clear} onHome={back?.go ?? onHome} exitLabel={back?.label} onPractice={onPractice} />;
-  const done = knownTaskIds(snapshot.state), link = onLink ? linkNext(snapshot.state) : null, asked = onTask ? writingTaskNext(snapshot.state) : null;
+  const done = knownTaskIds(snapshot.state), link = onLink ? linkNext(snapshot.state) : null, asked = onTask ? writingTaskNext(snapshot.state) : null, phrases = onPhrases ? letterNext(snapshot.state) : null;
   return (
     <section className="panel" data-accent="writing" aria-labelledby="wc-title">
       <Eyebrow accent="writing">Навчання · письмо</Eyebrow>
@@ -115,6 +118,17 @@ export function WritingClinicScreen({ repository, snapshot, onSaved, onHome, ini
           </button></li>}
           <li><button type="button" className="choice" data-opens="tasktext:all" onClick={() => onTask(null)}>
             <span>Усі завдання</span><small>{countUk(2 * writingTasks.length, ["завдання", "завдання", "завдань"])}: лист, повідомлення, офіційний лист, думка</small>
+          </button></li>
+        </ul>
+      </>}
+      {onPhrases && <>
+        <h2>Фрази для листа</h2>
+        <ul className="choices" aria-label="Фрази для листа">
+          {phrases && <li><button type="button" className="choice" data-opens={`letter:${phrases.set.id}`} onClick={() => onPhrases(phrases.set.id)}>
+            <span>{phrases.set.title_uk}</span><small>{phrases.set.level} · {phrases.due ? "сьогодні: фрази з пам'яті й новий лист" : "та сама думка двом різним читачам: фрази з пам'яті, потім свій лист"}</small>
+          </button></li>}
+          <li><button type="button" className="choice" data-opens="letter:all" onClick={() => onPhrases(null)}>
+            <span>Усі набори</span><small>{countUk(letterSets.length, ["набір", "набори", "наборів"])} по шість фраз: від «привіт» до «підсумовуючи»</small>
           </button></li>
         </ul>
       </>}

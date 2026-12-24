@@ -923,3 +923,11 @@ input.plan-notes.own-day { width: auto; max-width: 100%; min-height: 44px; }   /
 }
 @media (min-width: 1100px) { .packs .split-task h2 { margin-top: 0; } }
 @media (min-width: 1100px) { .packs .split-source { top: 64px; max-height: calc(100vh - 64px - var(--space-base)); } }
+/* «Фрази для листа»: whom a phrase is for stands above what it says; a thought keeps its two phrases together */
+.letter-to { display: block; font-size: 1rem; font-weight: 700; margin-bottom: var(--space-xs); }
+.letter-sort > .choices-set { margin-top: 0; padding-block: var(--space-sm); border-top: 1px solid var(--stroke); }
+.letter-sort > .choices-set legend { margin-bottom: 0; font-weight: 450; }
+.letter-pairs h3 { margin: 0 0 var(--space-xs); font-size: 1rem; }
+.letter-pairs .letter-one > p { margin: 0; }
+.letter-one + .letter-one { margin-top: var(--space-md); }   /* what is said under a phrase stays with that phrase */
+.letter-fi { font-size: 1.1rem; }

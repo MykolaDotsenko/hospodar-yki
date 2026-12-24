@@ -87,7 +87,7 @@ test("a part's page: what is asked, what nobody knows, the exercises in turn wit
   await expect(facts).toContainText(text.unknown_uk);
   for (const s of text.sources) await expect(facts.locator(`a[href="${s.url}"]`)).toBeVisible();
   const steps = page.getByRole("list", { name: "Вправи цієї частини" }).getByRole("button");
-  await expect(steps).toHaveText([/Від завдання до тексту.*зроблено 0 з 12 · далі/s, /Зв'язати думки.*зроблено 0 з 10/s, /Майстерня письма.*зроблено 0 з 37/s]);
+  await expect(steps).toHaveText([/Від завдання до тексту.*зроблено 0 з 12 · далі/s, /Фрази для листа.*зроблено 0 з 12/s, /Зв'язати думки.*зроблено 0 з 10/s, /Майстерня письма.*зроблено 0 з 37/s]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   expect(await serious(page)).toEqual([]);
 
@@ -140,7 +140,7 @@ test("progress of a part: finished work is counted, the least tried kind comes n
   await page.getByTestId("nav-yki").click();
   await page.getByTestId("yki-writing").click();
   await expect(page.getByTestId("yki-step-tasktext")).toContainText("зроблено 1 з 12");
-  await expect(page.getByTestId("yki-part-go")).toHaveText("Далі: Зв'язати думки");     // the next kind before a second one of the same
+  await expect(page.getByTestId("yki-part-go")).toHaveText("Далі: Фрази для листа");     // the next kind before a second one of the same
   await expect(page.getByTestId("yki-facts")).not.toHaveAttribute("open", "");          // begun: the exercises come first
   await save("yt-w-uusi-tyo", "2026-12-14");
   await page.reload();

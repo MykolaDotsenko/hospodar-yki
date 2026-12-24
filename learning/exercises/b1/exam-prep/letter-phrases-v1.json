@@ -1,0 +1,1414 @@
+{
+  "schema_version": "1.0.0",
+  "id": "letter-phrases-2026-12",
+  "mode": "LEARN",
+  "created_at": "2026-12-24",
+  "type": "letter_phrases",
+  "origin": "original",
+  "is_official_yki": false,
+  "learn_only": true,
+  "purpose_uk": "«Фрази для листа»: та сама думка двом різним читачам. Спершу власні слова, потім розкласти фрази за тоном, згадати й надрукувати кожну, написати новий лист без них; через 7 днів — фрази з пам'яті й інший лист.",
+  "limits_uk": "Фрази, завдання й листи написано для застосунку. Перевіряється лише збіг із фразами набору та їхніми записаними варіантами; лист ніхто не оцінює. Це не завдання YKI і не зразки рівнів.",
+  "research": "research/yki/26-four-exam-parts-preparation-2026-12.md",
+  "sets": [
+    {
+      "id": "lp-alku-ja-loppu",
+      "level": "A2.2",
+      "title_uk": "Почати й закінчити лист",
+      "sides_uk": [
+        "другу чи подрузі",
+        "в установу"
+      ],
+      "start": {
+        "uk": "Напиши лише перший і останній рядок двох листів.",
+        "to_uk": [
+          "Другу чи подрузі",
+          "У міську установу, де ти нікого не знаєш"
+        ]
+      },
+      "points": [
+        {
+          "uk": "Привітатися",
+          "phrases": [
+            {
+              "uk": "Привіт, як справи?",
+              "fi": "Moi, mitä kuuluu?",
+              "key_fi": "Moi",
+              "accepted_fi": [
+                "(Moi|Moikka|Hei|Heippa|Terve|Moro), (mitä kuuluu|mitä sinulle kuuluu|mitä sulle kuuluu|miten menee|kuinka menee)?",
+                "(Moi|Moikka|Hei|Heippa|Terve|Moro), miten (sinulla|sulla) menee?"
+              ]
+            },
+            {
+              "uk": "Шановний адресате! (Ім'я невідоме.)",
+              "fi": "Hyvä vastaanottaja",
+              "key_fi": "Hyvä vastaanottaja",
+              "accepted_fi": [
+                "Arvoisa vastaanottaja"
+              ]
+            }
+          ]
+        },
+        {
+          "uk": "Попросити відповідь",
+          "phrases": [
+            {
+              "uk": "Відпиши, коли матимеш час!",
+              "fi": "Vastaa, kun ehdit!",
+              "key_fi": "kun ehdit",
+              "accepted_fi": [
+                "(Vastaa|Vastaile|Kirjoita|Vastaa mulle|Vastaa minulle), (kun|sitten kun) (ehdit|sinulla on aikaa|sulla on aikaa)!",
+                "(Vastaa|Kirjoita|Vastaa mulle|Vastaa minulle|Laita viestiä), kun (kerkeät|on aikaa)!",
+                "Laita viestiä, kun ehdit!"
+              ]
+            },
+            {
+              "uk": "Чекаю на вашу відповідь.",
+              "fi": "Odotan vastaustanne.",
+              "key_fi": "vastaustanne",
+              "accepted_fi": [
+                "(Odotan|Jään odottamaan) (vastaustanne|teidän vastaustanne).",
+                "(Odotan|Jään odottamaan) vastausta."
+              ]
+            }
+          ]
+        },
+        {
+          "uk": "Попрощатися",
+          "phrases": [
+            {
+              "uk": "Скоро побачимося!",
+              "fi": "Nähdään pian!",
+              "key_fi": "Nähdään",
+              "accepted_fi": [
+                "Nähdään (pian|taas pian|kohta)!",
+                "Tavataan pian!",
+                "Pian nähdään!"
+              ]
+            },
+            {
+              "uk": "З повагою",
+              "fi": "Ystävällisin terveisin",
+              "key_fi": "Ystävällisin terveisin",
+              "accepted_fi": [
+                "Ystävällisesti",
+                "Kunnioittavasti",
+                "Parhain terveisin"
+              ]
+            }
+          ]
+        }
+      ],
+      "rule_uk": "До установи лист починають словами «Hyvä vastaanottaja» або просто «Hei», а закінчують словами «Ystävällisin terveisin» і своїм ім'ям. Після «terveisin» коми не ставлять. Другу чи подрузі досить «Moi» і «Nähdään!».",
+      "letter": {
+        "to": 1,
+        "task_fi": "Olet ilmoittautunut kansalaisopiston suomen kurssille. Kirjoita opiston toimistoon. Kysy, mikä oppikirja kurssilla on ja mistä voit ostaa sen. Aloita ja lopeta viesti sopivalla tavalla.",
+        "task_uk": "Ти записався (записалася) на курс фінської в народному університеті (kansalaisopisto). Напиши в його канцелярію. Запитай, який на курсі підручник і де його можна купити. Почни й закінчи лист так, як годиться.",
+        "model_fi": "Hyvä vastaanottaja,\n\nolen ilmoittautunut suomen jatkokurssille, joka alkaa syyskuussa. Haluaisin hankkia oppikirjan jo etukäteen. Voisitteko kertoa, mikä kirja kurssilla on ja mistä sen voi ostaa? Löytyykö se ehkä myös kirjastosta?\n\nOdotan vastaustanne.\n\nYstävällisin terveisin\nSasha Koval",
+        "checks_uk": [
+          "Чи запитано і про книжку, і про те, де її купити?",
+          "Чи є вітання на початку й «terveisin» з іменем наприкінці?"
+        ]
+      },
+      "delayed_check": {
+        "letter": {
+          "to": 0,
+          "task_fi": "Entinen työkaverisi Leena on lähettänyt sinulle postikortin Espanjasta. Kirjoita hänelle viesti. Kiitä kortista, kerro, mitä sinulle kuuluu, ja kysy, milloin hän palaa Suomeen.",
+          "task_uk": "Леена, з якою ти раніше працював (працювала), надіслала тобі листівку з Іспанії. Напиши їй. Подякуй за листівку, розкажи, як у тебе справи, і запитай, коли вона повертається до Фінляндії.",
+          "model_fi": "Moi Leena!\n\nKiitos ihanasta kortista! Olipa kiva yllätys. Minulle kuuluu hyvää. Olen edelleen samassa työpaikassa ja syksyllä aloitin uuden harrastuksen, sulkapallon. Täällä sataa joka päivä, joten olen vähän kateellinen sinulle!\n\nMilloin palaat Suomeen? Vastaa, kun ehdit!\n\nNähdään pian!\nSasha",
+          "checks_uk": [
+            "Чи подяковано за листівку?",
+            "Чи є запитання про повернення?",
+            "Чи звучить лист по-дружньому від першого до останнього рядка?"
+          ]
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-fraasit",
+        "content_hash": "sha256:0d0ef26ae8ce890db82c427a46740713e91a34e716dbf07d69035ee9051f9d20"
+      }
+    },
+    {
+      "id": "lp-kiittaa",
+      "level": "A2.2",
+      "title_uk": "Подякувати",
+      "sides_uk": [
+        "другу чи подрузі",
+        "в установу"
+      ],
+      "start": {
+        "uk": "Тобі допомогли заповнити складний бланк. Подякуй одним-двома реченнями.",
+        "to_uk": [
+          "Другу чи подрузі",
+          "Працівникам установи"
+        ]
+      },
+      "points": [
+        {
+          "uk": "За повідомлення",
+          "phrases": [
+            {
+              "uk": "Дякую за твоє повідомлення!",
+              "fi": "Kiitos viestistäsi!",
+              "key_fi": "viestistäsi",
+              "accepted_fi": [
+                "(Kiitos|Kiitos paljon|Paljon kiitoksia|Kiitti) (viestistäsi|sinun viestistäsi|sun viestistä|viestistä)!",
+                "Kiitoksia (viestistäsi|viestistä)!",
+                "Kiitos kovasti viestistäsi!"
+              ]
+            },
+            {
+              "uk": "Дякую за ваше повідомлення.",
+              "fi": "Kiitos viestistänne.",
+              "key_fi": "viestistänne",
+              "accepted_fi": [
+                "(Kiitos|Kiitos paljon|Paljon kiitoksia|Kiitän) (viestistänne|teidän viestistänne|viestistä).",
+                "(Kiitän teitä|Kiitoksia) (viestistänne|viestistä)."
+              ]
+            }
+          ]
+        },
+        {
+          "uk": "За допомогу",
+          "phrases": [
+            {
+              "uk": "Дякую, що ти мені допоміг (допомогла)!",
+              "fi": "Kiitos, kun autoit minua!",
+              "key_fi": "kun autoit",
+              "accepted_fi": [
+                "(Kiitos|Kiitos paljon|Kiitos tosi paljon|Kiitti), (kun|että) autoit (minua|mua|)!",
+                "(Kiitos|Kiitos paljon|Kiitti) (avustasi|avusta)!"
+              ]
+            },
+            {
+              "uk": "Хочу подякувати вам за допомогу.",
+              "fi": "Haluan kiittää teitä avusta.",
+              "key_fi": "Haluan kiittää teitä",
+              "accepted_fi": [
+                "(Haluan|Haluaisin) kiittää (teitä|) (avusta|avustanne|saamastani avusta).",
+                "Kiitän teitä (avusta|avustanne).",
+                "(Kiitos|Kiitos paljon) (avusta|avustanne).",
+                "Kiitän (avusta|avustanne)."
+              ]
+            }
+          ]
+        },
+        {
+          "uk": "За запрошення",
+          "phrases": [
+            {
+              "uk": "Дякую за запрошення, прийду дуже охоче!",
+              "fi": "Kiitos kutsusta, tulen tosi mielelläni!",
+              "key_fi": "tosi mielelläni",
+              "accepted_fi": [
+                "(Kiitos|Kiitos paljon|Kiitti) (kutsusta|kutsustasi), (tulen|tuun) (tosi|todella|erittäin|hyvin|oikein|) mielelläni!"
+              ]
+            },
+            {
+              "uk": "Дякую за запрошення, охоче візьму участь у заході.",
+              "fi": "Kiitos kutsusta, osallistun mielelläni tilaisuuteen.",
+              "key_fi": "osallistun mielelläni",
+              "accepted_fi": [
+                "(Kiitos|Kiitos paljon|Paljon kiitoksia) (kutsusta|kutsustanne), osallistun (mielelläni tilaisuuteen|tilaisuuteen mielelläni|mielelläni tapahtumaan|tapahtumaan mielelläni).",
+                "Kiitän (kutsusta|kutsustanne) ja osallistun mielelläni (tilaisuuteen|tapahtumaan)."
+              ]
+            }
+          ]
+        }
+      ],
+      "rule_uk": "Чиє повідомлення, видно із закінчення: «viestistäsi» — твоє, «viestistänne» — ваше. До установи пишуть повніше: «Haluan kiittää teitä…». Те, за що дякують, стоїть у формі на -sta чи -stä: «avusta», «kutsusta», «viestistä».",
+      "letter": {
+        "to": 1,
+        "task_fi": "Kirjaston työntekijä auttoi sinua kirjoittamaan työhakemuksen. Nyt olet saanut työpaikan. Kirjoita kirjastoon. Kiitä avusta, kerro, mitä sen jälkeen tapahtui, ja kerro, miksi apu oli sinulle tärkeää.",
+        "task_uk": "Працівниця бібліотеки допомогла тобі написати заявку на вакансію. Тепер ти маєш роботу. Напиши в бібліотеку. Подякуй за допомогу, розкажи, що було далі, і поясни, чому ця допомога була для тебе важлива.",
+        "model_fi": "Hei,\n\nhaluan kiittää teitä avusta. Kävin kirjastossanne maaliskuussa, ja työntekijänne Tuula auttoi minua työhakemuksen kirjoittamisessa. Eilen sain hyvän uutisen: aloitan ensi kuussa työt leipomossa!\n\nEn olisi osannut kirjoittaa hakemusta yksin, joten apu oli minulle todella tärkeää. Terveisiä koko henkilökunnalle!\n\nYstävällisin terveisin\nSasha Koval",
+        "checks_uk": [
+          "Чи сказано, за що саме подяка?",
+          "Чи видно, чому допомога була важлива?"
+        ]
+      },
+      "delayed_check": {
+        "letter": {
+          "to": 0,
+          "task_fi": "Pudotit avaimesi pihalle. Naapurisi Pirjo löysi ne ja pani ne kirjekuoressa postiluukustasi sisään. Kirjoita hänelle viesti. Kiitä avusta, kerro, miksi olit jo huolissasi, ja ehdota, miten voisit kiittää häntä.",
+          "task_uk": "Ти загубив (загубила) у дворі ключі. Сусідка Пір'йо знайшла їх і вкинула в конверті у щілину для пошти у твоїх дверях. Напиши їй. Подякуй за допомогу, розкажи, чому ти вже хвилювався (хвилювалася), і запропонуй, як би ти міг (могла) їй віддячити.",
+          "model_fi": "Moi Pirjo!\n\nKiitos, kun autoit minua ja toit avaimet! Huomasin vasta bussissa, että ne olivat kadonneet, ja olin jo tosi huolissani. Pelkäsin, että lukko pitää vaihtaa.\n\nTuletko lauantaina meille kahville? Leivon omenapiirakkaa. Kiitos vielä kerran!\n\nTerveisin\nSasha",
+          "checks_uk": [
+            "Чи сказано, за що подяка?",
+            "Чи є пропозиція, як віддячити?"
+          ]
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-fraasit",
+        "content_hash": "sha256:ca121824704ba0d3af2fdb3dd15884b87cc2e9fea5ed18c4b2c8d793bb0254a8"
+      }
+    },
+    {
+      "id": "lp-perua",
+      "level": "A2.2",
+      "title_uk": "Скасувати й перепросити",
+      "sides_uk": [
+        "другу чи подрузі",
+        "в установу"
+      ],
+      "start": {
+        "uk": "У тебе домовлена зустріч, але захворіла дитина. Напиши, що не прийдеш, і перепроси.",
+        "to_uk": [
+          "Другу чи подрузі",
+          "У поліклініку"
+        ]
+      },
+      "points": [
+        {
+          "uk": "Сказати, що не вийде",
+          "phrases": [
+            {
+              "uk": "Я таки не зможу прийти.",
+              "fi": "En pääsekään tulemaan.",
+              "key_fi": "En pääsekään",
+              "accepted_fi": [
+                "En pääsekään (tulemaan|paikalle|).",
+                "En voikaan tulla.",
+                "En sittenkään (pääse tulemaan|pääse|voi tulla).",
+                "En (pääse|pysty) (tulemaan|sittenkään tulemaan|tulemaan sittenkään).",
+                "En voi (tulla|sittenkään tulla|tulla sittenkään).",
+                "En pystykään tulemaan."
+              ]
+            },
+            {
+              "uk": "На жаль, я не можу прийти в домовлений час.",
+              "fi": "Valitettavasti en pääse sovittuun aikaan.",
+              "key_fi": "Valitettavasti",
+              "accepted_fi": [
+                "Valitettavasti en (pääse|pääse tulemaan|voi tulla) (sovittuun aikaan|sovittuna aikana).",
+                "En valitettavasti (pääse|pääse tulemaan|voi tulla) (sovittuun aikaan|sovittuna aikana).",
+                "Valitettavasti en (pysty tulemaan|pääse paikalle) (sovittuun aikaan|sovittuna aikana)."
+              ]
+            }
+          ]
+        },
+        {
+          "uk": "Пояснити чому",
+          "phrases": [
+            {
+              "uk": "Дитина розхворілася.",
+              "fi": "Lapsi tuli kipeäksi.",
+              "key_fi": "tuli kipeäksi",
+              "accepted_fi": [
+                "(Lapsi|Lapseni|Mun lapsi|Minun lapseni|Meidän lapsi) (tuli kipeäksi|on tullut kipeäksi|on kipeä|on kipeänä).",
+                "Lapsi (sairastui|on sairastunut|on sairas|on sairaana)."
+              ]
+            },
+            {
+              "uk": "Моя дитина захворіла.",
+              "fi": "Lapseni on sairastunut.",
+              "key_fi": "on sairastunut",
+              "accepted_fi": [
+                "(Lapseni|Minun lapseni) (on sairastunut|sairastui|on sairaana|on sairas|on kipeä|on kipeänä|tuli kipeäksi).",
+                "Lapsi (on sairastunut|sairastui)."
+              ]
+            }
+          ]
+        },
+        {
+          "uk": "Перепросити",
+          "phrases": [
+            {
+              "uk": "Вибач, що попереджаю так пізно!",
+              "fi": "Sori, että ilmoitan näin myöhään!",
+              "key_fi": "Sori",
+              "accepted_fi": [
+                "(Sori|Sorry|Anteeksi), (että|kun) (ilmoitan|kerron|sanon|kirjoitan) näin myöhään!",
+                "(Sori|Sorry|Anteeksi), (että|kun) (ilmoitan|kerron|sanon|kirjoitan) vasta nyt!"
+              ]
+            },
+            {
+              "uk": "Перепрошую, що повідомляю так пізно.",
+              "fi": "Pahoittelen, että ilmoitan näin myöhään.",
+              "key_fi": "Pahoittelen",
+              "accepted_fi": [
+                "(Pahoittelen|Olen pahoillani|Pyydän anteeksi), että ilmoitan näin myöhään.",
+                "Pahoittelen myöhäistä ilmoitusta.",
+                "(Pahoittelen|Olen pahoillani|Pyydän anteeksi), että ilmoitan vasta nyt.",
+                "Anteeksi, että ilmoitan (näin myöhään|vasta nyt)."
+              ]
+            }
+          ]
+        }
+      ],
+      "rule_uk": "До установи пишуть «valitettavasti» (на жаль) і «pahoittelen» (перепрошую). «Sori» — лише другу чи подрузі, а «anteeksi» пасує обом. «En pääse» — не вийде, «en pääsekään» — таки не вийде: плани змінилися. «Tulla kipeäksi» звучить розмовніше, ніж «sairastua».",
+      "letter": {
+        "to": 1,
+        "task_fi": "Olet varannut ajan parturiin perjantaiksi 14. toukokuuta, mutta et pääse silloin. Kirjoita parturiin. Peru aika, kerro syy ja pyydä uutta aikaa seuraavalle viikolle.",
+        "task_uk": "Ти записався (записалася) до перукарні на п'ятницю, 14 травня, але в цей день не можеш. Напиши в перукарню. Скасуй запис, назви причину й попроси новий час на наступний тиждень.",
+        "model_fi": "Hei,\n\nminulla on teille aika perjantaina 14. toukokuuta kello 15. Valitettavasti en pääse sovittuun aikaan, koska olen silloin iltavuorossa. Haluaisin siis perua ajan. Pahoittelen, että ilmoitan näin myöhään.\n\nOlisiko teillä vapaita aikoja seuraavalla viikolla? Minulle sopisi parhaiten maanantai- tai tiistai-iltapäivä.\n\nYstävällisin terveisin\nSasha Koval",
+        "checks_uk": [
+          "Чи зрозуміло, про який запис ідеться?",
+          "Чи є і причина, і прохання про новий час?"
+        ]
+      },
+      "delayed_check": {
+        "letter": {
+          "to": 0,
+          "task_fi": "Olet luvannut lähteä ystäväsi Jeren kanssa sunnuntaina sieneen. Nyt et pääse. Kirjoita hänelle viesti. Kerro, miksi et pääse, pyydä anteeksi ja ehdota toista päivää.",
+          "task_uk": "Ти пообіцяв (пообіцяла) своєму другові Єре поїхати разом у неділю по гриби. Тепер не можеш. Напиши йому. Поясни причину, перепроси й запропонуй інший день.",
+          "model_fi": "Moi Jere!\n\nEn pääsekään sunnuntaina sieneen. Lapsi tuli kipeäksi, ja hänellä on korkea kuume. Sori, että ilmoitan näin myöhään! Odotin retkeä koko viikon.\n\nSopisiko sinulle ensi lauantai? Voin ottaa mukaan eväät ja ison korin. Toivottavasti metsässä on silloin vielä sieniä!\n\nTerveisin\nSasha",
+          "checks_uk": [
+            "Чи є причина й перепрошення?",
+            "Чи запропоновано точний день?"
+          ]
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-fraasit",
+        "content_hash": "sha256:22ac2d811eb8194d23061dff48431633260ffec464f58f63fddd7dba9a296241"
+      }
+    },
+    {
+      "id": "lp-pyytaa",
+      "level": "A2.2",
+      "title_uk": "Попросити про щось",
+      "sides_uk": [
+        "другу чи подрузі",
+        "в установу"
+      ],
+      "start": {
+        "uk": "Тобі потрібна допомога з документом фінською. Попроси про неї.",
+        "to_uk": [
+          "Друга чи подругу",
+          "Працівників установи"
+        ]
+      },
+      "points": [
+        {
+          "uk": "Попросити допомоги",
+          "phrases": [
+            {
+              "uk": "Чи не міг би ти (могла б ти) мені трохи допомогти?",
+              "fi": "Voisitko auttaa minua vähän?",
+              "key_fi": "Voisitko",
+              "accepted_fi": [
+                "(Voisitko|Voitko) auttaa (minua|mua) (vähän|hieman|hiukan|)?",
+                "(Voisitko|Voitko) (vähän|hieman|hiukan) auttaa (minua|mua)?",
+                "Auttaisitko (minua|mua) (vähän|hieman|hiukan|)?",
+                "(Voisitko|Voitko) auttaa vähän?"
+              ]
+            },
+            {
+              "uk": "Чи не могли б ви допомогти мені в цій справі?",
+              "fi": "Voisitteko auttaa minua tässä asiassa?",
+              "key_fi": "Voisitteko",
+              "accepted_fi": [
+                "(Voisitteko|Voitteko) auttaa minua (tässä asiassa|tässä)?",
+                "(Voisitteko|Voitteko) auttaa minua tämän asian kanssa?"
+              ]
+            }
+          ]
+        },
+        {
+          "uk": "Попросити надіслати",
+          "phrases": [
+            {
+              "uk": "Скинеш мені адресу?",
+              "fi": "Laitatko minulle osoitteen?",
+              "key_fi": "Laitatko",
+              "accepted_fi": [
+                "(Laitatko|Lähetätkö|Laittaisitko|Lähettäisitkö|Voitko laittaa|Voitko lähettää|Voisitko laittaa|Voisitko lähettää) (minulle|mulle) osoitteen?",
+                "(Laitatko|Lähetätkö|Voitko laittaa|Voitko lähettää|Voisitko laittaa|Voisitko lähettää) osoitteen (minulle|mulle|)?"
+              ]
+            },
+            {
+              "uk": "Прошу вас надіслати мені бланк.",
+              "fi": "Pyydän teitä lähettämään minulle lomakkeen.",
+              "key_fi": "Pyydän teitä",
+              "accepted_fi": [
+                "(Pyydän|Pyytäisin) teitä lähettämään (minulle lomakkeen|lomakkeen minulle|lomakkeen).",
+                "(Voisitteko|Voitteko) lähettää minulle lomakkeen?",
+                "Pyydän, että lähetätte (minulle lomakkeen|lomakkeen minulle)."
+              ]
+            }
+          ]
+        },
+        {
+          "uk": "Запитати дозволу",
+          "phrases": [
+            {
+              "uk": "Нічого, якщо я прийду трохи пізніше?",
+              "fi": "Sopiiko, että tulen vähän myöhemmin?",
+              "key_fi": "Sopiiko",
+              "accepted_fi": [
+                "(Sopiiko|Käykö|Haittaako|Sopiiko sinulle|Käykö sinulle), (että|jos) (tulen|tuun) (vähän|hieman|hiukan) myöhemmin?",
+                "(Onko ok|Onko okei|Sopiiko sulle|Käykö sulle|Haittaako sinua), (että|jos) (tulen|tuun) (vähän|hieman|hiukan) myöhemmin?",
+                "(Voinko|Voisinko|Saanko) tulla (vähän|hieman|hiukan) myöhemmin?"
+              ]
+            },
+            {
+              "uk": "Чи можна було б прийти трохи пізніше?",
+              "fi": "Olisiko mahdollista tulla vähän myöhemmin?",
+              "key_fi": "Olisiko mahdollista",
+              "accepted_fi": [
+                "(Olisiko|Onko) mahdollista tulla (vähän|hieman|hiukan) myöhemmin?",
+                "(Voisinko|Voinko) tulla (vähän|hieman|hiukan) myöhemmin?"
+              ]
+            }
+          ]
+        }
+      ],
+      "rule_uk": "«Voisitko» — до людини на «ти», «voisitteko» — на «ви». Частина -isi- робить прохання м'якшим: «voisitteko», «olisiko mahdollista». Після «pyydän teitä» дієслово стоїть у формі на -maan чи -mään. Багато установ самі пишуть на «sinä», тож «voisitko» там теж не помилка, але «voisitteko» звучить ввічливіше.",
+      "letter": {
+        "to": 1,
+        "task_fi": "Haet uutta työtä ja tarvitset työtodistuksen entiseltä työnantajaltasi. Kirjoita yrityksen toimistoon. Kerro, milloin olit yrityksessä ja mitä työtä teit, pyydä todistus ja kerro, mihin mennessä tarvitset sen.",
+        "task_uk": "Ти шукаєш нову роботу, і тобі потрібна довідка з попереднього місця роботи (työtodistus). Напиши в контору компанії. Скажи, коли ти там працював (працювала) і ким, попроси довідку й назви дату, до якої вона потрібна.",
+        "model_fi": "Hei,\n\nolin yrityksessänne varastotyöntekijänä vuosina 2023–2025. Haen nyt uutta työtä ja tarvitsen työtodistuksen. Pyydän teitä lähettämään sen minulle sähköpostilla.\n\nOlisiko mahdollista saada todistus viimeistään 20. maaliskuuta? Hakuaika päättyy seuraavana päivänä. Annan mielelläni lisätietoja, jos tarvitsette niitä.\n\nYstävällisin terveisin\nSasha Koval",
+        "checks_uk": [
+          "Чи сказано, коли й ким ти працював (працювала)?",
+          "Чи є і прохання, і дата?"
+        ]
+      },
+      "delayed_check": {
+        "letter": {
+          "to": 0,
+          "task_fi": "Olet ostanut uudet verhot, mutta ne ovat liian pitkät. Ystäväsi Riikka osaa ommella. Kirjoita hänelle. Kerro ongelmasta, pyydä apua ja kysy, milloin voisit tulla.",
+          "task_uk": "Ти купив (купила) нові штори, але вони задовгі. Твоя подруга Рійкка вміє шити. Напиши їй. Розкажи про проблему, попроси допомогти й запитай, коли можна прийти.",
+          "model_fi": "Moi Riikka!\n\nOstin vihdoin uudet verhot, mutta ne ovat ihan liian pitkät! Itse en osaa ommella yhtään. Voisitko auttaa minua vähän? Siinä ei varmaan mene kauan, ja tuon tietysti kakkua.\n\nMilloin sinulle sopisi? Sopiiko, että tulen torstaina töiden jälkeen?\n\nTerveisin\nSasha",
+          "checks_uk": [
+            "Чи зрозуміло, у чому проблема?",
+            "Чи є прохання й запитання про час?"
+          ]
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-fraasit",
+        "content_hash": "sha256:2d358428c2dcae1b4884e6a1ae6714ab611a2835ec5934a8d534666d2bf70ad2"
+      }
+    },
+    {
+      "id": "lp-aika",
+      "level": "A2.2",
+      "title_uk": "Домовитися про час",
+      "sides_uk": [
+        "другу чи подрузі",
+        "в установу"
+      ],
+      "start": {
+        "uk": "Запропонуй зустрітися в четвер.",
+        "to_uk": [
+          "Другу чи подрузі",
+          "Ремонтній фірмі, яка має до тебе прийти"
+        ]
+      },
+      "points": [
+        {
+          "uk": "Запропонувати день",
+          "phrases": [
+            {
+              "uk": "Побачимося в четвер?",
+              "fi": "Nähdäänkö torstaina?",
+              "key_fi": "Nähdäänkö",
+              "accepted_fi": [
+                "(Nähdäänkö|Tavataanko|Nähtäisiinkö) torstaina?",
+                "(Tapaammeko|Tavattaisiinko|Tapaisimmeko) torstaina?"
+              ]
+            },
+            {
+              "uk": "Мені найкраще підійшов би четвер.",
+              "fi": "Minulle sopisi parhaiten torstai.",
+              "key_fi": "Minulle sopisi",
+              "accepted_fi": [
+                "Minulle (sopisi|sopii) (parhaiten torstai|parhaiten torstaina|torstai parhaiten|torstai).",
+                "(Torstai|Torstaina) (sopisi|sopii) minulle parhaiten.",
+                "Torstai (sopisi|sopii) parhaiten minulle.",
+                "Torstai olisi minulle paras (päivä|)."
+              ]
+            }
+          ]
+        },
+        {
+          "uk": "Перенести",
+          "phrases": [
+            {
+              "uk": "Може, перенесемо на п'ятницю?",
+              "fi": "Siirretäänkö se perjantaille?",
+              "key_fi": "Siirretäänkö",
+              "accepted_fi": [
+                "(Siirretäänkö|Siirrettäisiinkö|Voidaanko siirtää|Voitaisiinko siirtää) (se|tapaaminen|) (perjantaille|perjantaihin)?",
+                "Mitä jos siirretään (se|tapaaminen) perjantaille?",
+                "(Siirrämmekö|Voimmeko siirtää|Voisimmeko siirtää) (sen|tapaamisen) (perjantaille|perjantaihin)?"
+              ]
+            },
+            {
+              "uk": "Хочу перенести свій запис на п'ятницю.",
+              "fi": "Haluaisin siirtää aikani perjantaille.",
+              "key_fi": "Haluaisin siirtää",
+              "accepted_fi": [
+                "(Haluaisin|Haluan) siirtää (aikani|ajan|varaukseni|varatun aikani) (perjantaille|perjantaihin).",
+                "(Haluaisin|Haluan) siirtää (ajanvaraukseni|varaamani ajan) (perjantaille|perjantaihin)."
+              ]
+            }
+          ]
+        },
+        {
+          "uk": "Підтвердити",
+          "phrases": [
+            {
+              "uk": "Супер, п'ятниця підходить!",
+              "fi": "Kiva, perjantai käy hyvin!",
+              "key_fi": "käy hyvin",
+              "accepted_fi": [
+                "(Kiva|Hienoa|Hyvä|Mahtavaa|Loistavaa|Joo|Selvä|Super), perjantai (käy|sopii) (minulle|mulle|) (hyvin|)!"
+              ]
+            },
+            {
+              "uk": "Підтверджую, що прийду в п'ятницю.",
+              "fi": "Vahvistan, että tulen perjantaina.",
+              "key_fi": "Vahvistan",
+              "accepted_fi": [
+                "(Vahvistan|Haluan vahvistaa|Voin vahvistaa), että tulen (paikalle|) perjantaina.",
+                "(Vahvistan|Haluan vahvistaa|Voin vahvistaa), että (pääsen perjantaina|pääsen paikalle perjantaina|tulen perjantaina paikalle)."
+              ]
+            }
+          ]
+        }
+      ],
+      "rule_uk": "Другу чи подрузі пропонують питанням: «Nähdäänkö…?», «Siirretäänkö…?». До установи пишуть «minulle sopisi…» і «haluaisin siirtää…». День, коли щось буде, — «torstaina» (у четвер). Перенести на день — «perjantaille» (на п'ятницю).",
+      "letter": {
+        "to": 1,
+        "task_fi": "Huoltoyhtiö tulee tarkistamaan asuntosi palovaroittimen tiistaina kello 10. Silloin et ole kotona. Kirjoita huoltoyhtiöön. Kerro, miksi aika ei sovi, ehdota toista aikaa ja kysy, kuinka kauan tarkastus kestää.",
+        "task_uk": "Обслуговча компанія будинку прийде перевірити в тебе датчик диму у вівторок о 10:00. Тебе тоді не буде вдома. Напиши їм. Поясни, чому цей час не підходить, запропонуй інший і запитай, скільки триває перевірка.",
+        "model_fi": "Hei,\n\nsain viestin, että tulette tarkistamaan palovaroittimeni tiistaina kello 10. Aika ei valitettavasti sovi, koska olen silloin töissä. Haluaisin siirtää ajan myöhemmäksi. Minulle sopisi parhaiten torstai-iltapäivä.\n\nKuinka kauan tarkastus kestää? Täytyykö minun itse olla paikalla?\n\nYstävällisin terveisin\nSasha Koval\nKoivutie 5 B 12",
+        "checks_uk": [
+          "Чи названо і причину, і інший день чи час?",
+          "Чи є запитання, скільки це триває?"
+        ]
+      },
+      "delayed_check": {
+        "letter": {
+          "to": 0,
+          "task_fi": "Ystäväsi Henna on luvannut opettaa sinua luistelemaan. Hän ehdottaa sunnuntaita, mutta sinulla on silloin muuta. Vastaa hänelle. Ehdota toista päivää ja kelloaikaa ja kysy, mitä sinun pitää ottaa mukaan.",
+          "task_uk": "Твоя подруга Генна обіцяла навчити тебе кататися на ковзанах. Вона пропонує неділю, але в тебе вже є плани. Відпиши їй. Запропонуй інший день і годину й запитай, що треба взяти з собою.",
+          "model_fi": "Moi Henna!\n\nIhanaa, että opetat minua! Sunnuntaina meille tulee vieraita. Siirretäänkö se lauantaille? Pääsen jäälle jo yhdeltätoista.\n\nMitä minun pitää ottaa mukaan? Luistimia minulla ei vielä ole. Voiko niitä vuokrata siellä? Ja tarvitsenko kypärän? Vähän jo jännittää!\n\nTerveisin\nSasha",
+          "checks_uk": [
+            "Чи запропоновано і день, і годину?",
+            "Чи є запитання, що взяти з собою?"
+          ]
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-fraasit",
+        "content_hash": "sha256:2ebff09e2eb6abb7cba63fa23f5cd80d1ecbebf02f2b238168b36c0be4ac972f"
+      }
+    },
+    {
+      "id": "lp-kysya",
+      "level": "B1",
+      "title_uk": "Запитати подробиці",
+      "sides_uk": [
+        "другу чи подрузі",
+        "в установу"
+      ],
+      "start": {
+        "uk": "Тебе зацікавив курс кераміки. Запитай, скільки він коштує й коли починається.",
+        "to_uk": [
+          "Людину, з якою дружиш і яка вже туди ходить",
+          "Організаторів курсу"
+        ]
+      },
+      "points": [
+        {
+          "uk": "Дізнатися більше",
+          "phrases": [
+            {
+              "uk": "Розкажи трохи більше про той курс!",
+              "fi": "Kerro vähän lisää siitä kurssista!",
+              "key_fi": "Kerro vähän lisää",
+              "accepted_fi": [
+                "(Kerro|Kerro minulle|Kerro mulle) (vähän lisää|lisää|vähän enemmän|enemmän) (siitä kurssista|kurssista)!",
+                "(Kerro|Kerro minulle|Kerro mulle) (vähän lisää|lisää|vähän enemmän|enemmän) tuosta kurssista!"
+              ]
+            },
+            {
+              "uk": "Хочу отримати більше інформації про курс.",
+              "fi": "Haluaisin lisätietoja kurssista.",
+              "key_fi": "Haluaisin lisätietoja",
+              "accepted_fi": [
+                "(Haluaisin|Haluan|Haluaisin saada|Tarvitsisin) (lisätietoja|lisätietoa|lisää tietoa) (kurssista|kurssistanne).",
+                "(Haluaisin|Haluan) saada (lisätietoja|lisätietoa|lisää tietoa|enemmän tietoa) (kurssista|kurssistanne)."
+              ]
+            }
+          ]
+        },
+        {
+          "uk": "Запитати ціну",
+          "phrases": [
+            {
+              "uk": "Скільки це коштує?",
+              "fi": "Paljonko se maksaa?",
+              "key_fi": "Paljonko se",
+              "accepted_fi": [
+                "(Paljonko|Kuinka paljon|Mitä) se maksaa?"
+              ]
+            },
+            {
+              "uk": "Чи могли б ви сказати, скільки коштує курс?",
+              "fi": "Voisitteko kertoa, paljonko kurssi maksaa?",
+              "key_fi": "Voisitteko kertoa",
+              "accepted_fi": [
+                "(Voisitteko|Voitteko) kertoa (minulle|), (paljonko|kuinka paljon|mitä) kurssi maksaa?",
+                "(Voisitteko|Voitteko) sanoa (minulle|), (paljonko|kuinka paljon|mitä) kurssi maksaa?"
+              ]
+            }
+          ]
+        },
+        {
+          "uk": "Запитати час",
+          "phrases": [
+            {
+              "uk": "О котрій це починається?",
+              "fi": "Monelta se alkaa?",
+              "key_fi": "Monelta",
+              "accepted_fi": [
+                "(Monelta|Mihin aikaan) se alkaa?"
+              ]
+            },
+            {
+              "uk": "Хочу довідатися, коли починається курс.",
+              "fi": "Tiedustelisin, milloin kurssi alkaa.",
+              "key_fi": "Tiedustelisin",
+              "accepted_fi": [
+                "(Tiedustelisin|Tiedustelen|Haluaisin tiedustella|Haluaisin tietää|Haluan tietää|Haluaisin kysyä|Haluan kysyä), (milloin|koska) kurssi alkaa.",
+                "(Haluan tiedustella|Kysyisin), (milloin|koska) kurssi alkaa."
+              ]
+            }
+          ]
+        }
+      ],
+      "rule_uk": "Другу чи подрузі ставлять пряме питання: «Paljonko se maksaa?». До установи питання часто вкладають у ввічливе речення: «Voisitteko kertoa, paljonko…», «Tiedustelisin, milloin…». Порядок слів після «paljonko» і «milloin» лишається той самий.",
+      "letter": {
+        "to": 1,
+        "task_fi": "Kaupunki vuokraa asukkaille pieniä viljelypalstoja. Haluaisit kasvattaa siellä vihanneksia. Kirjoita kaupungin asiakaspalveluun. Kysy, paljonko palsta maksaa, milloin viljelyn voi aloittaa ja onko paikalla vettä.",
+        "task_uk": "Місто здає мешканцям в оренду маленькі городні ділянки (viljelypalsta). Ти хочеш вирощувати там овочі. Напиши в міську службу. Запитай, скільки коштує ділянка, коли можна починати й чи є там вода.",
+        "model_fi": "Hei,\n\nolen kiinnostunut viljelypalstoista ja haluaisin lisätietoja niistä. En ole ennen vuokrannut palstaa Suomessa.\n\nVoisitteko kertoa, paljonko pieni palsta maksaa vuodessa? Tiedustelisin myös, milloin viljelyn voi aloittaa keväällä ja onko paikalla vettä kastelua varten. Asun Hervannassa, joten lähin alue olisi minulle paras.\n\nYstävällisin terveisin\nSasha Koval",
+        "checks_uk": [
+          "Чи є всі три запитання: ціна, початок, вода?",
+          "Чи звучать запитання ввічливо?"
+        ]
+      },
+      "delayed_check": {
+        "letter": {
+          "to": 0,
+          "task_fi": "Työkaverisi Essi käy tanssitunneilla ja on niistä innoissaan. Sinäkin haluaisit ehkä aloittaa. Kirjoita hänelle viesti. Kysy, millaista tunneilla on, paljonko ne maksavat ja voiko mukaan tulla ilman paria.",
+          "task_uk": "Ессі з твоєї роботи ходить на танці й у захваті від них. Ти теж думаєш почати. Напиши їй. Запитай, як проходять заняття, скільки вони коштують і чи можна прийти без пари.",
+          "model_fi": "Moi Essi!\n\nKuulin, että käyt tanssitunneilla. Kerro vähän lisää! Onko siellä paljon aloittelijoita, vai osaavatko kaikki jo tanssia? Minä en osaa yhtään.\n\nPaljonko se maksaa, ja voiko sinne tulla ilman paria? Ja monelta se alkaa? Pääsen töistä vasta viideltä.\n\nTerveisin\nSasha",
+          "checks_uk": [
+            "Чи є всі три запитання?",
+            "Чи звучать вони по-дружньому, без «voisitteko»?"
+          ]
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-fraasit",
+        "content_hash": "sha256:532b472900a971dc1ac92860cab35e1bcb6e550083217b83d2725bdbc3c5b05f"
+      }
+    },
+    {
+      "id": "lp-kutsua",
+      "level": "A2.2",
+      "title_uk": "Запросити",
+      "sides_uk": [
+        "другу чи подрузі",
+        "усім мешканцям будинку"
+      ],
+      "start": {
+        "uk": "У суботу у дворі свято. Запроси на нього.",
+        "to_uk": [
+          "Друга чи подругу",
+          "Усіх мешканців, в оголошенні на дверях"
+        ]
+      },
+      "points": [
+        {
+          "uk": "Покликати",
+          "phrases": [
+            {
+              "uk": "Приходь і ти на свято!",
+              "fi": "Tule mukaan juhliin!",
+              "key_fi": "Tule mukaan",
+              "accepted_fi": [
+                "(Tule|Tuu) (mukaan|sinäkin|säkin|sinäkin mukaan|) (juhliin|juhlaan|bileisiin)!",
+                "(Tule|Tuu) juhliin (sinäkin|säkin|mukaan)!"
+              ]
+            },
+            {
+              "uk": "Запрошуємо всіх мешканців на свято.",
+              "fi": "Kutsumme kaikki asukkaat juhliin.",
+              "key_fi": "Kutsumme kaikki",
+              "accepted_fi": [
+                "Kutsumme kaikki (asukkaat|talon asukkaat) (juhliin|juhlaan|mukaan juhliin).",
+                "Kutsumme (juhliin|juhlaan) kaikki (asukkaat|talon asukkaat)."
+              ]
+            }
+          ]
+        },
+        {
+          "uk": "Сказати, що буде",
+          "phrases": [
+            {
+              "uk": "Поїмо смачного й побалакаємо!",
+              "fi": "Syödään hyvin ja jutellaan!",
+              "key_fi": "jutellaan",
+              "accepted_fi": [
+                "Syödään (hyvin|jotain hyvää|jotain herkullista|hyvää ruokaa) ja (jutellaan|puhutaan|jutustellaan|höpötellään|rupatellaan)!",
+                "Syömme hyvin ja juttelemme!"
+              ]
+            },
+            {
+              "uk": "На частування будуть кава й булочки.",
+              "fi": "Tarjolla on kahvia ja pullaa.",
+              "key_fi": "Tarjolla on",
+              "accepted_fi": [
+                "(Tarjolla on|Vieraille on tarjolla|Tarjoamme|Tarjoamme vieraille) (kahvia ja pullaa|pullaa ja kahvia|kahvia ja pullia)."
+              ]
+            }
+          ]
+        },
+        {
+          "uk": "Попросити відповідь",
+          "phrases": [
+            {
+              "uk": "Скажи, чи прийдеш!",
+              "fi": "Kerro, pääsetkö!",
+              "key_fi": "Kerro, pääsetkö",
+              "accepted_fi": [
+                "(Kerro|Sano|Ilmoita|Laita viestiä|Kerro minulle|Kerro mulle), (pääsetkö|pääsetkö tulemaan|pääsetkö mukaan|tuletko)!",
+                "(Kerro|Sano|Ilmoita|Kerro minulle|Kerro mulle), voitko tulla!"
+              ]
+            },
+            {
+              "uk": "Просимо записатися не пізніше середи.",
+              "fi": "Pyydämme ilmoittautumaan keskiviikkoon mennessä.",
+              "key_fi": "Pyydämme ilmoittautumaan",
+              "accepted_fi": [
+                "Pyydämme (teitä|) ilmoittautumaan (keskiviikkoon mennessä|viimeistään keskiviikkona).",
+                "Ilmoittautukaa (keskiviikkoon mennessä|viimeistään keskiviikkona).",
+                "Pyydämme, että ilmoittaudutte (keskiviikkoon mennessä|viimeistään keskiviikkona).",
+                "Ilmoittautuminen (keskiviikkoon mennessä|viimeistään keskiviikkona)."
+              ]
+            }
+          ]
+        }
+      ],
+      "rule_uk": "Оголошення для всіх пишуть від «ми»: «kutsumme», «pyydämme». Друга чи подругу кличуть прямо: «Tule mukaan!». «Tarjolla on…» — звичні слова оголошень про те, чим пригощатимуть. «Keskiviikkoon mennessä» — не пізніше середи.",
+      "letter": {
+        "to": 1,
+        "task_fi": "Talosi pihalla pidetään lauantaina 24. huhtikuuta talkoot: pihaa siivotaan ja istutetaan kukkia. Kirjoita kaikille asukkaille kutsu ilmoitustaululle. Kerro kellonaika ja mitä töitä tehdään. Kerro, mitä tarjoatte, ja pyydä ihmisiä ilmoittautumaan.",
+        "task_uk": "У дворі твого будинку в суботу, 24 квітня, — толока: прибиратимуть двір і садитимуть квіти. Напиши запрошення для всіх мешканців на дошку оголошень. Назви годину й роботи. Скажи, чим пригощатимете, і попроси записатися.",
+        "model_fi": "Hyvät naapurit!\n\nKutsumme kaikki asukkaat pihatalkoisiin lauantaina 24. huhtikuuta kello 10–13. Haravoimme lehdet, pesemme penkit ja istutamme kukkia. Työkaluja on kaikille, mutta ottakaa omat hanskat mukaan.\n\nTalkoiden jälkeen tarjolla on keittoa, kahvia ja pullaa. Pyydämme ilmoittautumaan keskiviikkoon mennessä, jotta ruokaa riittää. Lista on ulko-ovessa.\n\nTervetuloa!\nSasha Koval, asunto 12",
+        "checks_uk": [
+          "Чи є година й роботи?",
+          "Чи сказано, чим пригощатимуть, і чи є прохання записатися?"
+        ]
+      },
+      "delayed_check": {
+        "letter": {
+          "to": 0,
+          "task_fi": "Haluat kokeilla uutta reseptiä. Kutsu ystäväsi Kaisla syömään. Kerro, mitä aiot laittaa ja milloin hän voi tulla. Kysy, onko jotain, mitä hän ei syö, ja pyydä vastausta.",
+          "task_uk": "Ти хочеш спробувати новий рецепт. Запроси на вечерю подругу Кайслу. Розкажи, що готуватимеш і коли можна прийти. Запитай, чи є щось, чого вона не їсть, і попроси відповісти.",
+          "model_fi": "Moi Kaisla!\n\nLöysin uuden reseptin ja haluaisin kokeilla sitä. Tule syömään perjantaina kuudelta! Teen uunilohta ja jälkiruoaksi mustikkapiirakkaa. Syödään hyvin ja jutellaan koko ilta!\n\nOnko jotain, mitä et syö? Voin tehdä myös kasvisruokaa. Kerro, pääsetkö, niin tiedän, paljonko ruokaa ostan.\n\nTerveisin\nSasha",
+          "checks_uk": [
+            "Чи є страва, день і година?",
+            "Чи є обидва запитання: чого не їсть і чи прийде?"
+          ]
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-fraasit",
+        "content_hash": "sha256:0998229c031a114f94586107890c84799ea938e8f7fc3b5f10ab3e4ffb30e989"
+      }
+    },
+    {
+      "id": "lp-ongelma",
+      "level": "B1",
+      "title_uk": "Повідомити про проблему",
+      "sides_uk": [
+        "другу чи подрузі",
+        "в установу"
+      ],
+      "start": {
+        "uk": "У спільній пральні будинку не працює пральна машина. Напиши про це.",
+        "to_uk": [
+          "Другу чи подрузі, просто щоб поділитися",
+          "В обслуговчу компанію будинку"
+        ]
+      },
+      "points": [
+        {
+          "uk": "Сказати, що сталося",
+          "phrases": [
+            {
+              "uk": "Уяви, пральна машина знову зламалася!",
+              "fi": "Arvaa mitä, pesukone meni taas rikki!",
+              "key_fi": "Arvaa mitä",
+              "accepted_fi": [
+                "(Arvaa mitä|Kuvittele), pesukone (meni taas rikki|meni rikki taas|rikkoutui taas|hajosi taas|on taas rikki)!"
+              ]
+            },
+            {
+              "uk": "Хочу повідомити, що пральна машина не працює.",
+              "fi": "Haluan ilmoittaa, että pesukone ei toimi.",
+              "key_fi": "Haluan ilmoittaa",
+              "accepted_fi": [
+                "(Haluan ilmoittaa|Haluaisin ilmoittaa|Ilmoitan), että pesukone (ei toimi|on rikki|on epäkunnossa).",
+                "(Haluan|Haluaisin) kertoa, että pesukone (ei toimi|on rikki|on epäkunnossa)."
+              ]
+            }
+          ]
+        },
+        {
+          "uk": "Сказати, що думаєш",
+          "phrases": [
+            {
+              "uk": "Мені це вже остогидло!",
+              "fi": "Olen ihan kyllästynyt tähän!",
+              "key_fi": "ihan kyllästynyt",
+              "accepted_fi": [
+                "(Olen|Oon|Mä oon|Mä olen|Minä olen) (ihan|tosi|aivan|niin|täysin|jo|jo ihan|) kyllästynyt tähän!"
+              ]
+            },
+            {
+              "uk": "Мене не влаштовує обслуговування.",
+              "fi": "En ole tyytyväinen palveluun.",
+              "key_fi": "En ole tyytyväinen",
+              "accepted_fi": [
+                "En ole tyytyväinen (palveluun|palveluunne|teidän palveluunne).",
+                "Olen tyytymätön (palveluun|palveluunne)."
+              ]
+            }
+          ]
+        },
+        {
+          "uk": "Сказати, чого хочеш",
+          "phrases": [
+            {
+              "uk": "Може, якось глянеш на неї?",
+              "fi": "Voisitko joskus vilkaista sitä?",
+              "key_fi": "vilkaista",
+              "accepted_fi": [
+                "(Voisitko|Voitko) (joskus|joku päivä|jonain päivänä) (vilkaista|katsoa) sitä?",
+                "(Voisitko|Voitko) (vilkaista|katsoa) sitä (joskus|joku päivä|jonain päivänä|)?",
+                "(Vilkaisisitko|Katsoisitko) sitä (joskus|joku päivä|jonain päivänä)?"
+              ]
+            },
+            {
+              "uk": "Сподіваюся, ви відремонтуєте її якнайшвидше.",
+              "fi": "Toivon, että korjaatte sen mahdollisimman pian.",
+              "key_fi": "mahdollisimman pian",
+              "accepted_fi": [
+                "(Toivon|Toivoisin), että (korjaatte|korjaisitte) (sen|koneen|pesukoneen) mahdollisimman (pian|nopeasti).",
+                "(Toivon|Toivoisin), että (korjaatte|korjaisitte) (sen|koneen|pesukoneen) niin pian kuin mahdollista.",
+                "Toivon, että voitte korjata (sen|koneen|pesukoneen) mahdollisimman (pian|nopeasti)."
+              ]
+            }
+          ]
+        }
+      ],
+      "rule_uk": "До установи коротко кажуть, що сталося і чого ти хочеш: «Haluan ilmoittaa, että…», «Toivon, että korjaatte…». Незадоволення звучить спокійно: «En ole tyytyväinen…». Після «tyytyväinen» і «kyllästynyt» питання «чим?» — це форма «mihin?»: «palveluun», «tähän».",
+      "letter": {
+        "to": 1,
+        "task_fi": "Talosi yhteinen sauna on ollut kolmella viime kerralla aivan kylmä. Kirjoita huoltoyhtiöön. Kerro, mikä saunassa on vialla ja milloin huomasit sen. Kerro, mitä toivot, ja pyydä vastausta.",
+        "task_uk": "Спільна сауна у твоєму будинку останні три рази була зовсім холодна. Напиши в обслуговчу компанію. Розкажи, що не так із сауною і коли ти це помітив (помітила). Скажи, чого очікуєш, і попроси відповісти.",
+        "model_fi": "Hei,\n\nhaluan ilmoittaa, että Rantakatu 8:n sauna ei lämpene kunnolla. Oma saunavuoroni on perjantaisin kello 19. Kolmella viime kerralla sauna on ollut aivan kylmä, vaikka kiuas on ollut päällä.\n\nMaksan vuorosta joka kuukausi, joten en ole tyytyväinen palveluun. Toivon, että korjaatte kiukaan mahdollisimman pian. Voisitteko ilmoittaa minulle, milloin se on kunnossa?\n\nYstävällisin terveisin\nSasha Koval",
+        "checks_uk": [
+          "Чи зрозуміло, що саме не так і відколи?",
+          "Чи сказано, чого ти очікуєш, і чи є прохання відповісти?"
+        ]
+      },
+      "delayed_check": {
+        "letter": {
+          "to": 0,
+          "task_fi": "Uusi tulostimesi ei toimi, ja tarvitset tärkeän paperin jo huomenna. Ystäväsi Niko ymmärtää tekniikkaa. Kirjoita hänelle viesti. Kerro, mitä tulostimelle on tapahtunut, miltä sinusta tuntuu ja mitä toivot häneltä.",
+          "task_uk": "Твій новий принтер не працює, а важливий папір потрібен уже завтра. Твій друг Ніко знається на техніці. Напиши йому повідомлення. Розкажи, що сталося з принтером, що ти відчуваєш і про що просиш.",
+          "model_fi": "Moi Niko!\n\nArvaa mitä, uusi tulostimeni ei toimi! Punainen valo vilkkuu, mutta paperia ei tule ulos. Olen käynnistänyt sen uudestaan kolme kertaa ja olen ihan kyllästynyt koko laitteeseen.\n\nTarvitsen yhden tärkeän paperin jo huomenna aamulla. Voisitko vilkaista sitä tänä iltana? Teen meille ruokaa!\n\nTerveisin\nSasha",
+          "checks_uk": [
+            "Чи зрозуміло, що сталося з принтером?",
+            "Чи є прохання й чи видно, чому це терміново?"
+          ]
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-fraasit",
+        "content_hash": "sha256:0833ce5fa4b1e0c3f5a176e1bf687ede7cd82a54ae19af5533f1c0db5cf9b304"
+      }
+    },
+    {
+      "id": "lp-neuvoa",
+      "level": "B1",
+      "title_uk": "Порадити й запропонувати",
+      "sides_uk": [
+        "другу чи подрузі",
+        "в установу"
+      ],
+      "start": {
+        "uk": "Тобі подобається один застосунок для вивчення мов. Порадь його.",
+        "to_uk": [
+          "Другу чи подрузі",
+          "Своїй мовній школі"
+        ]
+      },
+      "points": [
+        {
+          "uk": "Спробувати щось нове",
+          "phrases": [
+            {
+              "uk": "Спробуй цей застосунок!",
+              "fi": "Kokeile tätä sovellusta!",
+              "key_fi": "Kokeile",
+              "accepted_fi": [
+                "(Kokeile|Kokeilepa|Testaa|Kokeile vaikka) (tätä|sitä) (sovellusta|äppiä)!"
+              ]
+            },
+            {
+              "uk": "Пропоную, щоб ми спробували цей застосунок.",
+              "fi": "Ehdotan, että kokeilemme tätä sovellusta.",
+              "key_fi": "Ehdotan, että",
+              "accepted_fi": [
+                "(Ehdotan|Ehdottaisin), että (kokeilemme|kokeilisimme|kokeillaan|kokeiltaisiin) tätä sovellusta.",
+                "(Ehdotan|Ehdottaisin), että (testaamme|testaisimme) tätä sovellusta."
+              ]
+            }
+          ]
+        },
+        {
+          "uk": "Записуватися на прийом онлайн",
+          "phrases": [
+            {
+              "uk": "Тобі варто записатися на прийом онлайн.",
+              "fi": "Sinun kannattaa varata aika netissä.",
+              "key_fi": "Sinun kannattaa",
+              "accepted_fi": [
+                "(Sinun|Sun) (kannattaa|kannattaisi) varata aika (netissä|verkossa|netin kautta).",
+                "(Sinun|Sun) (kannattaa|kannattaisi) varata aika netistä."
+              ]
+            },
+            {
+              "uk": "Було б добре, якби на прийом можна було записатися онлайн.",
+              "fi": "Olisi hyvä, jos ajan voisi varata netissä.",
+              "key_fi": "Olisi hyvä, jos",
+              "accepted_fi": [
+                "Olisi (hyvä|hienoa), jos (ajan voisi varata|voisi varata ajan) (netissä|verkossa|netin kautta).",
+                "Olisi (hyvä|hienoa), jos (ajan voisi varata|voisi varata ajan) netistä.",
+                "Olisi (hyvä|hienoa), jos olisi mahdollista varata aika (netissä|verkossa|netin kautta)."
+              ]
+            }
+          ]
+        },
+        {
+          "uk": "Зробити щось разом",
+          "phrases": [
+            {
+              "uk": "А якщо підемо туди разом?",
+              "fi": "Mitä jos mennään sinne yhdessä?",
+              "key_fi": "Mitä jos",
+              "accepted_fi": [
+                "Mitä jos (mennään|mentäisiin|menisimme) sinne yhdessä?",
+                "Mennäänkö sinne yhdessä?",
+                "(Mitä|Entä) jos (me|) (mennään|mentäisiin|menisimme|menemme) sinne yhdessä?"
+              ]
+            },
+            {
+              "uk": "Чи могли б ми влаштувати спільну екскурсію?",
+              "fi": "Voisimmeko järjestää yhteisen retken?",
+              "key_fi": "Voisimmeko",
+              "accepted_fi": [
+                "(Voisimmeko|Voimmeko) (järjestää|tehdä) yhteisen (retken|ekskursion)?",
+                "(Voitaisiinko|Voidaanko) (järjestää|tehdä) yhteinen (retki|ekskursio)?"
+              ]
+            }
+          ]
+        }
+      ],
+      "rule_uk": "Другу чи подрузі радять прямо: «Kokeile!», «Sinun kannattaa…». В офіційному листі пропонують: «Ehdotan, että…», «Olisi hyvä, jos…», «Voisimmeko…?». Біля «kannattaa» людина стоїть у формі «sinun», а дія — у початковій формі: «varata».",
+      "letter": {
+        "to": 1,
+        "task_fi": "Kielikoulusi kysyy opiskelijoilta, miten kursseja voisi parantaa. Kirjoita koulun johtajalle. Kerro, mikä kurssilla on hyvää, tee kaksi ehdotusta ja perustele ne lyhyesti.",
+        "task_uk": "Твоя мовна школа питає студентів, як поліпшити курси. Напиши директорові школи. Скажи, що на курсі добре, зроби дві пропозиції й коротко їх поясни.",
+        "model_fi": "Hei,\n\nkiitos, että kysytte opiskelijoiden mielipidettä. Kurssilla on hyvä opettaja ja mukava ilmapiiri. Minulla on kuitenkin kaksi ehdotusta.\n\nEhdotan, että puhuisimme tunneilla enemmän pareittain, koska moni ei puhu suomea muualla. Lisäksi olisi hyvä, jos kuuntelisimme myös puhekieltä. Silloin ymmärtäisimme paremmin työkavereita ja naapureita.\n\nYstävällisin terveisin\nSasha Koval",
+        "checks_uk": [
+          "Чи сказано щось добре про курс?",
+          "Чи є дві пропозиції й причина до кожної?"
+        ]
+      },
+      "delayed_check": {
+        "letter": {
+          "to": 0,
+          "task_fi": "Ystäväsi Topin rahat loppuvat aina kesken kuukauden. Hän on pyytänyt sinulta neuvoa. Kirjoita hänelle. Anna kaksi neuvoa, kerro, mikä on auttanut sinua, ja ehdota jotain, mitä voisitte tehdä yhdessä.",
+          "task_uk": "У твого друга Топі гроші завжди закінчуються посеред місяця. Він просить поради. Напиши йому. Дай дві поради, розкажи, що допомогло тобі, і запропонуй щось зробити разом.",
+          "model_fi": "Moi Topi!\n\nTuttu ongelma! Sinun kannattaa kirjoittaa viikon ajan ylös kaikki, mitä ostat. Kokeile myös laittaa ruokaa valmiiksi kahdeksi päiväksi. Se on auttanut minua eniten, koska en enää osta lounasta kaupungilla.\n\nMitä jos laitetaan sunnuntaina ruokaa yhdessä? Minulla on iso kattila!\n\nTerveisin\nSasha",
+          "checks_uk": [
+            "Чи є дві різні поради?",
+            "Чи сказано, що допомогло тобі, і чи є спільний план?"
+          ]
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-fraasit",
+        "content_hash": "sha256:18bcc9d26307e8f8b466fee3238f2d38ca8ba2f3185be878d2e70f31a83ef25e"
+      }
+    },
+    {
+      "id": "lp-mielipide",
+      "level": "B1",
+      "title_uk": "Сказати свою думку",
+      "sides_uk": [
+        "другу чи подрузі",
+        "у газету чи на сайт"
+      ],
+      "start": {
+        "uk": "У твоєму районі хочуть зробити велопарковку з дахом. Ти за. Скажи про це.",
+        "to_uk": [
+          "Другу чи подрузі в чаті",
+          "У дописі для місцевої газети"
+        ]
+      },
+      "points": [
+        {
+          "uk": "Підтримати",
+          "phrases": [
+            {
+              "uk": "Як на мене, це дуже класна ідея!",
+              "fi": "Minusta se on tosi hyvä idea!",
+              "key_fi": "tosi hyvä",
+              "accepted_fi": [
+                "(Minusta|Musta|Minun mielestäni|Mun mielestä|Mielestäni) (se|tämä) on (tosi|todella) (hyvä|kiva|hieno) (idea|juttu|ajatus)!",
+                "(Se|Tämä) on (minusta|musta|mielestäni|mun mielestä) (tosi|todella) (hyvä|kiva|hieno) (idea|juttu|ajatus)!"
+              ]
+            },
+            {
+              "uk": "На мою думку, пропозицію варто підтримати.",
+              "fi": "Mielestäni ehdotusta kannattaa tukea.",
+              "key_fi": "Mielestäni",
+              "accepted_fi": [
+                "(Mielestäni|Minusta|Minun mielestäni) (ehdotusta|tätä ehdotusta) (kannattaa|pitäisi|pitää) tukea.",
+                "(Mielestäni|Minusta|Minun mielestäni) (kannattaa|pitäisi|pitää) tukea (ehdotusta|tätä ehdotusta)."
+              ]
+            }
+          ]
+        },
+        {
+          "uk": "Не погодитися",
+          "phrases": [
+            {
+              "uk": "Ні, я зовсім іншої думки!",
+              "fi": "Ei, olen ihan eri mieltä!",
+              "key_fi": "ihan eri mieltä",
+              "accepted_fi": [
+                "(Ei, olen|Olen|Ei, oon|Ei, minä olen) (ihan|aivan|täysin) eri mieltä!",
+                "(Ei, mä oon|Mä oon|Oon|Minä olen) (ihan|aivan|täysin) eri mieltä!"
+              ]
+            },
+            {
+              "uk": "Я не підтримую цієї пропозиції.",
+              "fi": "En kannata tätä ehdotusta.",
+              "key_fi": "En kannata",
+              "accepted_fi": [
+                "En (kannata|tue|voi kannattaa) (tätä ehdotusta|ehdotusta).",
+                "Vastustan tätä ehdotusta."
+              ]
+            }
+          ]
+        },
+        {
+          "uk": "Сказати, що важливо",
+          "phrases": [
+            {
+              "uk": "Було б класно, якби всі змогли долучитися!",
+              "fi": "Olisi kiva, jos kaikki pääsisivät mukaan!",
+              "key_fi": "Olisi kiva, jos",
+              "accepted_fi": [
+                "(Olisi|Olis|Ois) (kiva|kivaa|hienoa|mahtavaa), jos kaikki (pääsisivät|pääsis) mukaan!",
+                "(Olisi|Olis|Ois) (kiva|kivaa|hienoa|mahtavaa), jos kaikki voisivat (tulla mukaan|osallistua|olla mukana)!"
+              ]
+            },
+            {
+              "uk": "Важливо, щоб усі могли взяти участь.",
+              "fi": "On tärkeää, että kaikki voivat osallistua.",
+              "key_fi": "On tärkeää, että",
+              "accepted_fi": [
+                "On (tärkeää|tärkeätä), että kaikki (voivat|saavat|voisivat) osallistua.",
+                "On tärkeää, että kaikki (pystyvät osallistumaan|pääsevät mukaan).",
+                "Tärkeää on, että kaikki voivat osallistua."
+              ]
+            }
+          ]
+        }
+      ],
+      "rule_uk": "У газетному тексті пишуть «mielestäni», «kannatan», «en kannata», «on tärkeää, että…». Другу чи подрузі — «tosi hyvä», «ihan eri mieltä», «olisi kiva, jos…». Слова «tosi» та «ihan» у газетному тексті краще замінити на «todella» і «täysin».",
+      "letter": {
+        "to": 1,
+        "task_fi": "Paikallislehdessä ehdotetaan, että vanhan leikkipuiston paikalle tehtäisiin parkkipaikka. Kirjoita lehteen mielipiteesi. Kerro, kannatatko ehdotusta, perustele kantasi ja ehdota toista ratkaisua.",
+        "task_uk": "У місцевій газеті пропонують зробити парковку на місці старого дитячого майданчика. Напиши в газету свою думку. Скажи, чи підтримуєш пропозицію, поясни чому й запропонуй інше рішення.",
+        "model_fi": "En kannata ehdotusta, että leikkipuiston paikalle tehdään parkkipaikka. Leikkipuisto on alueen ainoa paikka, jossa pienet lapset voivat leikkiä turvallisesti ulkona. Siellä myös vanhemmat tutustuvat toisiinsa. On tärkeää, että tällaisia paikkoja on lähellä kotia.\n\nMielestäni autoille löytyy tilaa muualta. Esimerkiksi ostoskeskuksen parkkipaikka on iltaisin melkein tyhjä. Voisivatko asukkaat käyttää sitä?\n\nSasha Koval",
+        "checks_uk": [
+          "Чи ясно з першого речення, за ти чи проти?",
+          "Чи є причина й інше рішення?"
+        ]
+      },
+      "delayed_check": {
+        "letter": {
+          "to": 0,
+          "task_fi": "Ystäväsi Linnea miettii, hankkisiko hän koiran. Hän tekee pitkiä työpäiviä. Hän kysyy, mitä mieltä sinä olet. Vastaa hänelle. Kerro mielipiteesi ja syy siihen ja ehdota jotain muuta.",
+          "task_uk": "Твоя подруга Ліннеа думає, чи не завести собаку. У неї довгі робочі дні. Вона питає твоєї думки. Відпиши їй. Скажи, що думаєш і чому, і запропонуй щось інше.",
+          "model_fi": "Moi Linnea!\n\nMinusta koira on tosi hyvä idea, mutta ei ehkä juuri nyt. Olet töissä yhdeksän tuntia päivässä, ja koira joutuisi olemaan koko ajan yksin. Sille tulisi ikävä!\n\nOlisi kiva, jos voisit ensin hoitaa jonkun toisen koiraa viikonloppuisin. Naapurini etsii juuri apua. Kysynkö häneltä?\n\nTerveisin\nSasha",
+          "checks_uk": [
+            "Чи зрозуміло, що ти думаєш і чому?",
+            "Чи є інша пропозиція?"
+          ]
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-fraasit",
+        "content_hash": "sha256:eb668611090243c07406a632b945beb4e3b233000b277cb81c8c2f18c4fba20c"
+      }
+    },
+    {
+      "id": "lp-perustella",
+      "level": "B1+",
+      "title_uk": "Пояснити й навести приклад",
+      "sides_uk": [
+        "другу чи подрузі",
+        "у газету чи на сайт"
+      ],
+      "start": {
+        "uk": "Місто хоче закрити басейн у твоєму районі. Ти проти. Поясни чому.",
+        "to_uk": [
+          "Другу чи подрузі в чаті",
+          "У дописі для місцевої газети"
+        ]
+      },
+      "points": [
+        {
+          "uk": "Назвати причину",
+          "phrases": [
+            {
+              "uk": "Та не всі ж устигають туди вдень!",
+              "fi": "Eiväthän kaikki ehdi sinne päivällä!",
+              "key_fi": "Eiväthän kaikki",
+              "accepted_fi": [
+                "(Eiväthän|Eihän) kaikki (ehdi|pääse) sinne (päivällä|päivisin)!",
+                "(Kaikkihan eivät|Kaikki eivät|Ei kaikki) (ehdi|pääse) sinne (päivällä|päivisin)!"
+              ]
+            },
+            {
+              "uk": "Одна з причин у тому, що багато хто не встигає туди вдень.",
+              "fi": "Yksi syy on se, että monet eivät ehdi sinne päivällä.",
+              "key_fi": "Yksi syy on se, että",
+              "accepted_fi": [
+                "(Yksi syy on se|Yksi syy on|Yksi syistä on se), että (monet eivät|moni ei|monet ihmiset eivät) (ehdi|pääse) sinne (päivällä|päivisin)."
+              ]
+            }
+          ]
+        },
+        {
+          "uk": "Навести приклад",
+          "phrases": [
+            {
+              "uk": "Навіть наша бабуся ходить туди щотижня!",
+              "fi": "Meidän mummokin käy siellä joka viikko!",
+              "key_fi": "Meidän mummokin",
+              "accepted_fi": [
+                "(Meidän mummokin|Mummokin|Meidän mummikin|Isoäitinikin|Mummonikin) käy siellä (joka viikko|viikoittain)!",
+                "Jopa (meidän mummo|meidän mummi|mummo|isoäitini) käy siellä (joka viikko|viikoittain)!"
+              ]
+            },
+            {
+              "uk": "Наприклад, багато пенсіонерів ходить туди щотижня.",
+              "fi": "Esimerkiksi monet eläkeläiset käyvät siellä joka viikko.",
+              "key_fi": "Esimerkiksi",
+              "accepted_fi": [
+                "Esimerkiksi (monet eläkeläiset käyvät|moni eläkeläinen käy) siellä (joka viikko|viikoittain).",
+                "Esimerkiksi paljon eläkeläisiä käy siellä (joka viikko|viikoittain)."
+              ]
+            }
+          ]
+        },
+        {
+          "uk": "Зробити висновок",
+          "phrases": [
+            {
+              "uk": "Не можна ж його просто закрити!",
+              "fi": "Ei sitä voi vain sulkea!",
+              "key_fi": "Ei sitä voi",
+              "accepted_fi": [
+                "(Ei|Eihän) sitä (voi|saa) (vain|vaan|noin vain) sulkea!",
+                "Sitä ei (voi|saa) (vain|vaan|noin vain) sulkea!"
+              ]
+            },
+            {
+              "uk": "Тому басейн не слід закривати.",
+              "fi": "Siksi uimahallia ei pitäisi sulkea.",
+              "key_fi": "Siksi",
+              "accepted_fi": [
+                "(Siksi|Sen vuoksi|Sen takia|Tämän vuoksi|Tämän takia|Siitä syystä|Tästä syystä) (uimahallia|uima-allasta) ei (pitäisi|pidä|saa|saisi|tulisi|kannata) sulkea."
+              ]
+            }
+          ]
+        }
+      ],
+      "rule_uk": "У газетному тексті думка йде по порядку: причина («yksi syy on se, että…»), приклад («esimerkiksi…»), висновок («siksi…»). Другу чи подрузі те саме кажуть емоційніше: «Eiväthän kaikki ehdi!». Частка -han чи -hän тут — як наше «ж» або «адже».",
+      "letter": {
+        "to": 1,
+        "task_fi": "Kaupunki aikoo sulkea kaupunginosasi nuorisotalon, koska rahaa on vähän. Kirjoita mielipiteesi kaupungin verkkosivuille. Kerro, mitä mieltä olet, anna yksi syy ja yksi esimerkki ja kerro lopuksi, mitä kaupungin pitäisi tehdä.",
+        "task_uk": "Місто хоче закрити молодіжний центр (nuorisotalo) у твоєму районі, бо бракує грошей. Напиши свою думку на сайт міста. Скажи, що думаєш, наведи одну причину й один приклад і наприкінці скажи, що місту слід зробити.",
+        "model_fi": "Nuorisotaloa ei pidä sulkea. Yksi syy on se, että nuorilla ei ole alueella muuta paikkaa, jossa saa olla ilmaiseksi. Kahvilassa täytyy aina ostaa jotain.\n\nEsimerkiksi naapurini poika käy talolla kolme kertaa viikossa. Siellä hän on saanut ystäviä ja oppinut soittamaan kitaraa.\n\nSiksi kaupungin pitäisi säästää jossain muualla. Talo voisi myös olla auki harvempina päivinä.\n\nSasha Koval",
+        "checks_uk": [
+          "Чи є і причина, і приклад?",
+          "Чи сказано наприкінці, що робити місту?"
+        ]
+      },
+      "delayed_check": {
+        "letter": {
+          "to": 0,
+          "task_fi": "Ystäväsi Outi haluaisi oppia soittamaan pianoa, mutta hänen mielestään aikuinen ei enää opi. Olet eri mieltä. Kirjoita hänelle. Kerro, miksi aikuinenkin voi oppia, anna yksi esimerkki ja rohkaise häntä.",
+          "task_uk": "Твоя подруга Оуті хотіла б навчитися грати на піаніно, але думає, що дорослий цього вже не навчиться. Ти іншої думки. Напиши їй. Поясни, чому й дорослі можуть навчитися, наведи один приклад і підбадьор її.",
+          "model_fi": "Moi Outi!\n\nTotta kai aikuinenkin oppii! Eiväthän kaikki aloita lapsena. Aikuinen tietää, mitä haluaa, ja jaksaa harjoitella. Meidän mummokin alkoi tanssia vasta eläkkeellä, ja nyt hän käy tunneilla joka viikko.\n\nEi sitä voi tietää, jos ei kokeile! Varaa yksi tunti ja katso, miltä se tuntuu. Voin tulla mukaan.\n\nTerveisin\nSasha",
+          "checks_uk": [
+            "Чи є і пояснення, і приклад?",
+            "Чи є слова, які підбадьорюють?"
+          ]
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-fraasit",
+        "content_hash": "sha256:17f83dacdaaf30429ecff68e8ae5f20b2d26fcb7a93962cb31548ae79260dfe4"
+      }
+    },
+    {
+      "id": "lp-toinen-puoli",
+      "level": "B1+",
+      "title_uk": "Показати інший бік і підсумувати",
+      "sides_uk": [
+        "другу чи подрузі",
+        "у газету чи на сайт"
+      ],
+      "start": {
+        "uk": "Хтось думає піти вчитися, маючи роботу. Назви один плюс, один мінус і свій висновок.",
+        "to_uk": [
+          "Другу чи подрузі",
+          "У дописі на сайті"
+        ]
+      },
+      "points": [
+        {
+          "uk": "Назвати мінус",
+          "phrases": [
+            {
+              "uk": "Ну, мороки з цим чимало.",
+              "fi": "Onhan siinä aika iso homma.",
+              "key_fi": "Onhan siinä",
+              "accepted_fi": [
+                "(Onhan siinä|Onhan siinä kyllä|Siinä on|Siinä on kyllä) (aika iso homma|iso homma|aika paljon hommaa|paljon hommaa|aika paljon työtä|paljon työtä|aika paljon vaivaa|paljon vaivaa)."
+              ]
+            },
+            {
+              "uk": "З іншого боку, це забирає багато часу.",
+              "fi": "Toisaalta se vie paljon aikaa.",
+              "key_fi": "Toisaalta",
+              "accepted_fi": [
+                "Toisaalta (se|tämä) vie paljon aikaa.",
+                "Toisaalta siihen (menee|kuluu) paljon aikaa."
+              ]
+            }
+          ]
+        },
+        {
+          "uk": "Визнати й заперечити",
+          "phrases": [
+            {
+              "uk": "Так, це дорого, але воно того варте!",
+              "fi": "Joo, se on kallista, mutta se kannattaa!",
+              "key_fi": "mutta se kannattaa",
+              "accepted_fi": [
+                "(Joo|Juu|Kyllä), se on kallista, mutta (se kannattaa|kannattaa)!",
+                "(Joo|Juu|Kyllä), se on kallista, mutta (se on|on) sen arvoista!"
+              ]
+            },
+            {
+              "uk": "Хоч це й коштує чимало, користь від цього є.",
+              "fi": "Vaikka se maksaa paljon, siitä on hyötyä.",
+              "key_fi": "siitä on hyötyä",
+              "accepted_fi": [
+                "Vaikka se (maksaa paljon|on kallista), siitä on (hyötyä|paljon hyötyä).",
+                "Siitä on (hyötyä|paljon hyötyä), vaikka se (maksaa paljon|on kallista).",
+                "Vaikka se (maksaa paljon|on kallista), se on hyödyllistä."
+              ]
+            }
+          ]
+        },
+        {
+          "uk": "Підсумувати",
+          "phrases": [
+            {
+              "uk": "Усе одно варто спробувати!",
+              "fi": "Kannattaa silti kokeilla!",
+              "key_fi": "Kannattaa silti",
+              "accepted_fi": [
+                "(Kannattaa silti|Silti kannattaa) (kokeilla|yrittää)!",
+                "Kannattaa kuitenkin (kokeilla|yrittää)!",
+                "Kannattaa (kokeilla|yrittää) silti!"
+              ]
+            },
+            {
+              "uk": "Підсумовуючи, можна сказати, що переваг більше, ніж недоліків.",
+              "fi": "Yhteenvetona voi sanoa, että hyötyjä on enemmän kuin haittoja.",
+              "key_fi": "Yhteenvetona voi sanoa, että",
+              "accepted_fi": [
+                "(Yhteenvetona|Lopuksi) (voi sanoa|voidaan sanoa|voin sanoa), että (hyötyjä|etuja) on enemmän kuin haittoja.",
+                "(Yhteenvetona|Lopuksi) (voi sanoa|voidaan sanoa|voin sanoa), että (hyötyä on enemmän kuin haittaa|hyviä puolia on enemmän kuin huonoja).",
+                "Yhteenvetona (voi todeta|voidaan todeta|voisi sanoa), että (hyötyjä|etuja) on enemmän kuin haittoja."
+              ]
+            }
+          ]
+        }
+      ],
+      "rule_uk": "Текст переконує більше, коли видно й інший бік: «toisaalta…» (з іншого боку) або «vaikka…» (хоча). Наприкінці стоїть висновок: «yhteenvetona voi sanoa, että…». Другу чи подрузі те саме кажуть коротше: «Kannattaa silti!».",
+      "letter": {
+        "to": 1,
+        "task_fi": "Verkkosivulla keskustellaan siitä, pitäisikö suomalaisissa kouluissa olla koulupuvut. Kirjoita mielipiteesi. Kerro yksi hyvä ja yksi huono puoli ja kirjoita lopuksi, mitä itse ajattelet.",
+        "task_uk": "На одному сайті обговорюють, чи потрібна у фінських школах шкільна форма. Напиши свою думку. Назви один плюс, один мінус і наприкінці скажи, що думаєш ти.",
+        "model_fi": "Koulupuvuista olisi hyötyä, koska kaikilla olisi samanlaiset vaatteet. Silloin ketään ei kiusattaisi vanhojen vaatteiden takia. Myös aamut olisivat helpompia.\n\nToisaalta puvut maksavat paljon, ja lapsi tarvitsee joka vuosi uuden koon.\n\nYhteenvetona voi sanoa, että hyötyjä on enemmän kuin haittoja, jos koulu maksaa puvut. Muuten en kannattaisi niitä.\n\nSasha Koval",
+        "checks_uk": [
+          "Чи є і плюс, і мінус?",
+          "Чи видно наприкінці, що думаєш саме ти?"
+        ]
+      },
+      "delayed_check": {
+        "letter": {
+          "to": 0,
+          "task_fi": "Ystäväsi Joel haluaisi ostaa vanhan mökin. Se on halpa, mutta siellä ei ole sähköä. Hän kysyy, mitä ajattelet asiasta. Kirjoita hänelle. Kerro yksi hyvä ja yksi huono puoli ja sano lopuksi, mitä itse tekisit.",
+          "task_uk": "Твій друг Йоель хоче купити стару дачу. Вона дешева, але там немає електрики. Він питає, що ти думаєш. Напиши йому. Назви один плюс, один мінус і наприкінці скажи, що б ти зробив (зробила) сам (сама).",
+          "model_fi": "Moi Joel!\n\nMökki kuulostaa ihanalta! Järvi on ihan vieressä, ja siellä saa olla rauhassa. Onhan siinä kyllä aika iso homma, kun sähköäkään ei ole. Talvella siellä olisi tosi kylmä.\n\nKannattaa silti käydä katsomassa! Minä en ostaisi sitä heti, vaan vuokraisin sen ensin viikoksi. Saanko tulla mukaan?\n\nTerveisin\nSasha",
+          "checks_uk": [
+            "Чи є і плюс, і мінус?",
+            "Чи сказано, що б ти зробив (зробила) сам (сама)?"
+          ]
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-fraasit",
+        "content_hash": "sha256:8482f497970aedc721e53003a8c86aaa3f063ecf9433e308646c75ecf02d6ab1"
+      }
+    }
+  ]
+}

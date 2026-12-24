@@ -17,6 +17,7 @@ import { voiceSets } from "./voiceSentences.ts";
 import { toldSets } from "./toldStories.ts";
 import { callSets } from "./phoneCalls.ts";
 import { writingTasks } from "./examTasks.ts";
+import { letterSets } from "./letterPhrases.ts";
 import { speakingTasks } from "./speakingTasks.ts";
 import { twiceSets } from "./listenTwice.ts";
 import { packSets } from "./severalTexts.ts";
@@ -52,6 +53,7 @@ const TASKS: Record<string, () => CourseTask[]> = {
   lessons: () => session("listening"),
   voices: () => cardsOf(voiceSets),
   tasktext: () => cardsOf(writingTasks),
+  phrases: () => cardsOf(letterSets),
   links: () => cardsOf(linkSets),
   clinic: () => session("writing"),
   taskspeak: () => cardsOf(speakingTasks),

@@ -198,7 +198,7 @@ test("planning is optional: 'Без плану' goes straight to writing with no
 test("«відновлено» only after a real return: saving the own draft and going on does not claim the workshop was restored; a reload does", async ({ page }) => {
   await page.goto("./");
   await openTile(page, "nav-writing");
-  await page.locator("main ul button.choice:not([data-opens^='link:']):not([data-opens^='tasktext:'])").first().click();
+  await page.locator("main [data-opens^='task:']").first().click();
   await page.getByLabel(/Твій текст фінською/).fill("Hei! Kylpyhuoneessa on kosteutta. Huomasin sen viime viikolla. Voisitteko tulla katsomaan?");
   await page.getByRole("button", { name: /Готово — перевірити себе/ }).click();
   await page.getByRole("button", { name: "Зберегти чернетку й далі" }).click();
@@ -212,7 +212,7 @@ test("«відновлено» only after a real return: saving the own draft an
 test("a neutral word count under the own text: no target, no score", async ({ page }) => {
   await page.goto("./");
   await openTile(page, "nav-writing");
-  await page.locator("main ul button.choice:not([data-opens^='link:']):not([data-opens^='tasktext:'])").first().click();
+  await page.locator("main [data-opens^='task:']").first().click();
   await expect(page.getByTestId("word-count")).toHaveText("Слів: 0");
   await page.getByLabel(/Твій текст фінською/).fill("Hei! Kylpyhuoneessa on kosteutta, ja se on huono asia. Yhteys-tiedot alla.");
   await expect(page.getByTestId("word-count")).toHaveText("Слів: 11");

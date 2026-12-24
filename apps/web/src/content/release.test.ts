@@ -14,10 +14,10 @@ afterEach(() => { vi.unstubAllEnvs(); vi.doUnmock("../../../../learning/exercise
 async function pools(channel: "beta" | "release") {
   vi.resetModules();
   vi.stubEnv("VITE_HOSPODAR_CHANNEL", channel);
-  const [cloze, practice, dialogues, reading, clinic, listening, pictures, transfer, retention, media, diagnostic, exam, r08, release, peer, words, input, course, sounds, voices, scenes, long, briefs, told, calls, tasks, spoken, twice, packs] = await Promise.all([
+  const [cloze, practice, dialogues, reading, clinic, listening, pictures, transfer, retention, media, diagnostic, exam, r08, release, peer, words, input, course, sounds, voices, scenes, long, briefs, told, calls, tasks, spoken, twice, packs, letters] = await Promise.all([
     import("./cloze.ts"), import("./practice.ts"), import("./dialogues.ts"), import("./reading.ts"), import("./writingClinic.ts"),
     import("./listening.ts"), import("./pictureMissions.ts"), import("./transfer.ts"), import("./skillRetention.ts"), import("./media.ts"),
-    import("./diagnostic.ts"), import("./exam.ts"), import("./r08.ts"), import("./release.ts"), import("./peerReview.ts"), import("./words.ts"), import("./structuredInput.ts"), import("./course.ts"), import("./soundLength.ts"), import("./voiceSentences.ts"), import("./videoScenes.ts"), import("./longTexts.ts"), import("./briefs.ts"), import("./toldStories.ts"), import("./phoneCalls.ts"), import("./examTasks.ts"), import("./speakingTasks.ts"), import("./listenTwice.ts"), import("./severalTexts.ts")]);
+    import("./diagnostic.ts"), import("./exam.ts"), import("./r08.ts"), import("./release.ts"), import("./peerReview.ts"), import("./words.ts"), import("./structuredInput.ts"), import("./course.ts"), import("./soundLength.ts"), import("./voiceSentences.ts"), import("./videoScenes.ts"), import("./longTexts.ts"), import("./briefs.ts"), import("./toldStories.ts"), import("./phoneCalls.ts"), import("./examTasks.ts"), import("./speakingTasks.ts"), import("./listenTwice.ts"), import("./severalTexts.ts"), import("./letterPhrases.ts")]);
   const b = retention.skillRetentionBank;
   return {
     channel: release.CHANNEL,
@@ -26,7 +26,7 @@ async function pools(channel: "beta" | "release") {
       reading: reading.readingItems.map(i => i.id), writing: clinic.clinicItems.map(i => i.id), listening: listening.listeningLessons.map(l => l.id),
       allListening: listening.allListeningLessons.map(l => l.id), pictures: pictures.pictureMissions.map(m => m.lesson.lesson_id),
       transfer: transfer.transferBank.items.map(i => i.task_id), skillChecks: [...b.reading, ...b.listening, ...b.writing, ...b.speaking].map(i => i.id),
-      librivox: media.librivoxWorks.flatMap(w => w.narrators.flatMap(n => n.parts.map(p => p.id))), r08: r08.learnerR08Tasks.map(t => t.id), input: input.inputSets.map(s => s.id), sounds: sounds.soundSets.map(s => s.id), voices: voices.voiceSets.map(s => s.id), briefs: briefs.briefSets.map(s => s.id), told: told.toldSets.map(s => s.id), calls: calls.callSets.map(s => s.id), tasktext: tasks.writingTasks.map(s => s.id), taskspeak: spoken.speakingTasks.map(s => s.id), twice: twice.twiceSets.map(s => s.id), packs: packs.packSets.map(s => s.id), scenes: scenes.videoScenes.map(s => s.id), longread: long.longTexts.map(t => t.id),
+      librivox: media.librivoxWorks.flatMap(w => w.narrators.flatMap(n => n.parts.map(p => p.id))), r08: r08.learnerR08Tasks.map(t => t.id), input: input.inputSets.map(s => s.id), sounds: sounds.soundSets.map(s => s.id), voices: voices.voiceSets.map(s => s.id), briefs: briefs.briefSets.map(s => s.id), told: told.toldSets.map(s => s.id), calls: calls.callSets.map(s => s.id), tasktext: tasks.writingTasks.map(s => s.id), letter: letters.letterSets.map(s => s.id), taskspeak: spoken.speakingTasks.map(s => s.id), twice: twice.twiceSets.map(s => s.id), packs: packs.packSets.map(s => s.id), scenes: scenes.videoScenes.map(s => s.id), longread: long.longTexts.map(t => t.id),
       course: course.courseUnits.flatMap(u => [u.id, ...[...u.steps.flatMap(x => x.tasks), ...(u.back ? [u.back] : [])].map(t => t.id)]),
       listeningGlosses: listening.allListeningLessons.flatMap(l => { const g = listening.glossesFor(l); return g ? [g.id] : []; }),
     } as Record<string, string[]>,
@@ -54,7 +54,7 @@ describe("release mode (owner decision 20.12.2026): no review gate — learners 
     expect(p.channel).toBe("release");
     for (const [pool, ids] of Object.entries(p.entries))
       for (const id of ids) expect(withheld, `${pool}: ${id} was withheld by the editor`).not.toContain(id);
-    for (const pool of ["cloze", "practice", "dialogues", "reading", "writing", "listening", "pictures", "transfer", "skillChecks", "r08", "input", "sounds", "voices", "briefs", "told", "calls", "tasktext", "taskspeak", "twice", "packs", "scenes", "longread", "course"])
+    for (const pool of ["cloze", "practice", "dialogues", "reading", "writing", "listening", "pictures", "transfer", "skillChecks", "r08", "input", "sounds", "voices", "briefs", "told", "calls", "tasktext", "letter", "taskspeak", "twice", "packs", "scenes", "longread", "course"])
       expect(p.entries[pool]!.length, pool).toBeGreaterThan(0);
     expect(p.entries.writing).toContain("b1-clinic-007");
     expect(p.entries.pictures).toContain("a2-picture-pharmacy");

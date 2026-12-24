@@ -1195,6 +1195,14 @@ Screens were rendered as a learner preparing for YKI would see them; what looked
 - **Audio:** 24 possible answers, one synthetic voice (`assets/audio/task-answers/`, `scripts/render_brief_audio.py`), named as synthetic on the screen, compared with their text by a recogniser and by no person.
 - **Limits:** the situations follow what was hard in 2011 data, not the 2027 exam. The answers are not samples of YKI levels. No gain is claimed.
 
+**24.12.2026 – phrases for a letter (LEARN-11, chunk-learning, yki-constructive-alignment, digital-task-literacy, spaced-retrieval; QL-02, QL-07):** «Фрази для листа» stands on the writing screen and on the writing page of «Підготовка до YKI». Bank `learning/exercises/b1/exam-prep/letter-phrases-v1.json`: 12 sets, each with three thoughts said to two readers and two letters, editor round `2026-12-24-fraasit`. Domain `packages/domain/src/letterPhrases.ts`, screen `apps/web/src/screens/LetterPhraseRun.tsx`.
+
+- **Order:** the thought in own words for both readers, then whose phrase each one is, then six phrases typed from memory, then a new letter with no phrase in view, then the own letter beside a possible one.
+- **What the device can say:** a phrase is compared with the wordings listed in the bank (`(a|b|)` patterns). Missing dots, the other reader's tone, another phrase of the set and a word or two apart are told separately. A phrase the bank does not know is never called wrong. Only the first try counts.
+- **After seven days** the same phrases, every key after the last one, and a letter to the other reader.
+- **What is kept:** the counts as one ungraded record (`lp run s:5/6 w:4/6`), the letter as an ungraded writing answer. An unfinished run, with the phrase or letter being typed, waits in `hospodar-yki:web:letter-phrases-drafts:v1`.
+- **Limits:** no typing speed is shown and nobody rates the letter. The studies behind it are not about Finnish and were read as abstracts only; no gain is claimed. The sets are not in the course by topics.
+
 **23.12.2026 – from a task to a text (LEARN-11, yki-constructive-alignment, writing-revision, prompted-self-repair, spaced-retrieval; QL-02, QL-07):** «Від завдання до тексту» stands on the writing screen. The writing workshop gives its instructions in Ukrainian, point by point; the exam gives a Finnish text in which the learner has to find everything that is asked. Bank `learning/exercises/b1/exam-prep/writing-tasks-v1.json`: 12 sets of two tasks (reply, message, formal letter, opinion), editor round `2026-12-23-tehtavat`. Domain `packages/domain/src/examTasks.ts`, screen `apps/web/src/screens/TaskTextRun.tsx`.
 
 - **Read:** each sentence of the task is a box. The learner marks where something is asked and says to whom and in what tone to write; only then comes the key: found, missed, marked without need.
