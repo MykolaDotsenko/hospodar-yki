@@ -140,7 +140,7 @@ test("R11-11: after the whole browser is closed and opened again with no network
     await expect(page.getByRole("heading", { name: "Що сьогодні робимо?" })).toBeVisible();   // the shell from the device, no network
     await expect(page.getByRole("heading", { name: "Перший раз тут" })).toHaveCount(0);      // the goal record survived: no first run again
     await tileSays(page, "nav-writing", "Збережено відповідей: 2");  // the saved answers survived
-    await expect(page.getByTestId("exam-cycle")).toHaveText("Репетицію не завершено — відповіді збережено на цьому пристрої.");
+    await expect(page.getByTestId("exam-cycle")).toHaveText("Симуляцію не завершено — відповіді збережено на цьому пристрої.");
     await openExam(page);                                     // the exam code is on the device too
     await expect(page.getByText("Tehtävä 1 / 9")).toBeVisible();
     await expect(page.getByLabel("Kellarissa")).toBeChecked();                          // with the answer given before the restart

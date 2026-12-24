@@ -36,7 +36,7 @@ describe("editor check: which content still carries the draft note", () => {
     const { release } = await loadAll();
     const missing = reviewBanks.flatMap(b => b.units.filter(u => !release.tracesToUnits(u.id)).map(u => `${b.id}: ${u.id}`));
     expect(missing).toEqual([]);
-  });
+  }, 30_000); // loads every bank of the app afresh: about 4 s on a busy machine
   it("every LEARN unit is proofread, explicitly pending editor proofreading, or withheld for a named defect; never both checked and withheld", () => {
     const pending = learnUnits.filter(u => !isEditorCheckedItem(u.item) && !withheld.has(`${u.file}#${u.id}`));
     expect(pending.map(u => u.id).sort()).toEqual([...awaitingMediaEditor].sort());

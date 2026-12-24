@@ -76,13 +76,13 @@ export function ExamReport({ report, onCheck, onImprove, problems, children }: {
     <ul className="exam-points" aria-labelledby="ex-points" data-testid="exam-points">
       {report.parts.map(p => <PartRow key={p.skill} part={p} onCheck={() => onCheck(p.skill)} />)}
     </ul>
-    <p className="muted">Справжній YKI дає рівень за кожну частину окремо: нижче 3, 3 або 4. Як бали переходять у рівень, OPH не публікує, тому тут лише бали цієї репетиції — без рівня й без прогнозу.</p>
+    <p className="muted">Справжній YKI дає рівень за кожну частину окремо: нижче 3, 3 або 4. Як бали переходять у рівень, OPH не публікує, тому тут лише бали цієї симуляції — без рівня й без прогнозу.</p>
 
     <section aria-labelledby="ex-weak" data-testid="exam-weak">
       <h2 id="ex-weak">Слабкі місця</h2>
       {report.weak.length === 0
         ? <p>{report.parts.some(p => p.empty > 0) ? "Серед твоїх відповідей помилок не видно, але є завдання без відповіді: за ними не скажеш, що саме важко."
-            : unchecked.length ? "Помилок у завданнях із ключем немає. Решту відповідей перевір за пунктами вище." : unheard ? "Серед врахованих відповідей помилок немає." : "Ця репетиція слабких місць не показала."}</p>
+            : unchecked.length ? "Помилок у завданнях із ключем немає. Решту відповідей перевір за пунктами вище." : unheard ? "Серед врахованих відповідей помилок немає." : "Ця симуляція слабких місць не показала."}</p>
         : (<>
           <ul className="skill-lines">
             {report.weak.slice(0, SHOWN).map(w => <Weak key={`${w.skill}:${w.focus}`} spot={w} />)}
@@ -105,7 +105,7 @@ export function ExamReport({ report, onCheck, onImprove, problems, children }: {
       </>)}
       {unchecked.length > 0 && <p>{report.moves.length === 0 ? "Поради з'являться, коли перевіриш свої відповіді." : "Поради доповняться, коли перевіриш свої відповіді."}</p>}
       {unheard && <p><strong>Аудіювання:</strong> не перевірено, бо запис не прозвучав. {nextTime.length ? nextTime.join(" ") : "Перевір з'єднання та звук і пройди цю частину ще раз."}</p>}
-      {report.moves.length === 0 && unchecked.length === 0 && !unheard && <p>Слабких місць ця репетиція не показала. Далі — новий набір, а між репетиціями тримай усі чотири частини.</p>}
+      {report.moves.length === 0 && unchecked.length === 0 && !unheard && <p>Слабких місць ця симуляція не показала. Далі — новий набір, а між симуляціями тримай усі чотири частини.</p>}
       {children}
     </section>
   </>);

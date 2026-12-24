@@ -55,7 +55,7 @@ test("a reload on the instructions starts nothing: no rehearsal waits, the exam 
   await expect(instructions(page)).toBeVisible();
   await page.reload();                                                        // the app opens on Home
   await expect(page.locator(".today")).toBeVisible();
-  await expect(page.getByText("Репетицію не завершено")).toHaveCount(0);
+  await expect(page.getByText("Симуляцію не завершено")).toHaveCount(0);
   await openExam(page);
   await expect(page.getByRole("heading", { name: "Симуляція YKI" })).toBeVisible();
   await expect(page.getByRole("button", { name: /Ohjeet/ })).toBeVisible();

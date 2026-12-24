@@ -9918,6 +9918,35 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-24-nazva",
+      "checked_at": "2026-12-24",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-24",
+      "scope": [
+        "finnish",
+        "answer_keys",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-24-nazva.md",
+      "not_checked_uk": "Перевірено два змінені речення в блоках «Аудіювання» й «Письмо»; решту цих блоків вичитано раніше.",
+      "files": [
+        "learning/plans/yki-parts-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/plans/yki-parts-v1.json",
+          "id": "yki-prep-listening"
+        },
+        {
+          "file": "learning/plans/yki-parts-v1.json",
+          "id": "yki-prep-writing"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

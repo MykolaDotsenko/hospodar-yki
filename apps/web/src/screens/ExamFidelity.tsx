@@ -32,7 +32,7 @@ export function ExamFidelity({ profile, compact = false }: { profile: ExamProfil
       )}
       {panel.gaps.length > 0 && (
         <details>
-          <summary>Що ще не підтверджено ({panel.gaps.length}) — у репетиції ці правила тренувальні</summary>
+          <summary>Що ще не підтверджено ({panel.gaps.length}) — у симуляції ці правила тренувальні</summary>
           <ul>{panel.gaps.map(g => <li key={g}>{g}</li>)}</ul>
         </details>
       )}

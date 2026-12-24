@@ -201,7 +201,7 @@ test.describe("failed load", () => {
     const total = await answerAllAndFinish(page);
     await expectUnheard(page, total, "запис не завантажився");
     await expect(page.getByTestId("exam-points").locator("> li")).toHaveCount(1);   // a listening-only subtest lists only its own part
-    await page.getByRole("button", { name: "Нова репетиція" }).click();                // the history keeps it the same way
+    await page.getByRole("button", { name: "Нова симуляція" }).click();                // the history keeps it the same way
     await expect(page.locator(".exam-history li").first()).toContainText(`Аудіювання: ${total} не враховано (запис не прозвучав)`);
   });
 

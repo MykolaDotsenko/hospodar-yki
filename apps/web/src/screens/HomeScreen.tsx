@@ -191,7 +191,7 @@ export function HomeScreen({ state, go, session = null, onSession = () => {}, st
           <small>Перевір себе, як на іспиті: чотири частини поспіль, без підказок. Наприкінці — бали, слабкі місця й що повторити.</small>
           <small id="exam-note">Не офіційний YKI: правила цифрового іспиту 2027 ще не підтверджено.</small>
           {examLine && <small className="mode-status" data-testid="exam-cycle">{examLine.text}</small>}
-          <span className="mode-cta">{examLine?.cta ?? "Почати репетицію"} →</span>
+          <span className="mode-cta">{examLine?.cta ?? "Почати симуляцію"} →</span>
         </button>
       </nav>
 

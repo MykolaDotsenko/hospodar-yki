@@ -39,7 +39,7 @@ test("UX-05/UIO-08 progress: separate honest signals, actionable next step, no %
   const panel = page.getByRole("tabpanel");
   expect(await panel.innerText()).not.toMatch(/\d\s*%/);
   expect(await serious(page)).toEqual([]);
-  await page.getByRole("tab", { name: "Пробні іспити" }).click();
+  await page.getByRole("tab", { name: "Симуляції" }).click();
   await expect(page.getByRole("tabpanel")).toContainText("не змішуються");
 });
 

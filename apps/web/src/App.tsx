@@ -279,7 +279,7 @@ export function App({ repository, examRepository, voiceStore, wordStore, markUrl
           {focused ? (
             <span className="brand" data-testid="focus-brand">                {/* no way out but the exam's own buttons */}
               <img className="brand-mark" src={markUrl} alt="" width={46} height={46} />
-              <span><strong>Hospodar YKI</strong><small>Зосереджений режим репетиції</small></span>
+              <span><strong>Hospodar YKI</strong><small>Зосереджений режим симуляції</small></span>
             </span>
           ) : (
             <a className="brand" href="./" onClick={e => { e.preventDefault(); goTo("home"); }}>

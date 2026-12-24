@@ -36,7 +36,7 @@ async function speakingSubtest(page: Page) {
   await page.getByRole("button", { name: "Lopeta koe" }).click();
   await page.getByRole("button", { name: "Lopeta koe" }).click();
   await expect(page.getByRole("heading", { name: /Tulokset/ })).toBeVisible();
-  await page.getByRole("button", { name: "Нова репетиція" }).click();
+  await page.getByRole("button", { name: "Нова симуляція" }).click();
   await page.getByRole("button", { name: "Так, почати нову" }).click();                // own words: confirmed first (WCAG 3.3.4)
   await expect(page.locator(".exam-history li")).toHaveCount(1);
   await page.getByRole("button", { name: "На головну" }).click();
@@ -48,7 +48,7 @@ test("LEARN-16/WEB-07: my data — verified JSON export, then separate typed-con
   await speakingSubtest(page);
 
   await page.getByRole("button", { name: "Мій прогрес" }).click();          // exam history now visible in progress, separately
-  await page.getByRole("tab", { name: "Пробні іспити" }).click();
+  await page.getByRole("tab", { name: "Симуляції" }).click();
   await expect(page.locator(".exam-history li")).toContainText("Говоріння: 1 без оцінки");
   await page.getByRole("button", { name: "На головну" }).click();
 
@@ -56,7 +56,7 @@ test("LEARN-16/WEB-07: my data — verified JSON export, then separate typed-con
   await expect(page.getByRole("heading", { name: "Мої дані" })).toBeVisible();
   const stored = page.getByRole("list", { name: "Збережені дані" });
   await expect(stored).toContainText("Навчання: 1 місія");
-  await expect(stored).toContainText("Пробні іспити (окремо від навчання): 1 завершена репетиція");
+  await expect(stored).toContainText("Симуляції іспиту (окремо від навчання): 1 завершена симуляція");
   await expect(stored).not.toContainText(/ 0\b/);                                  // only what is there, no row of zeros
   expect(await serious(page)).toEqual([]);
 
@@ -71,20 +71,20 @@ test("LEARN-16/WEB-07: my data — verified JSON export, then separate typed-con
   await expect(page.locator("code.hash")).toHaveText(/^[0-9a-f]{64}$/);
 
   // EXAM erase: wrong word keeps the button disabled; the right one erases exam data only.
-  await page.getByLabel(/Усі пробні іспити, їхню історію, голосові записи/).check();
+  await page.getByLabel(/Усі симуляції іспиту, їхню історію, голосові записи/).check();
   await page.getByLabel(/введи слово ВИДАЛИТИ/).fill("так");
-  await expect(page.getByRole("button", { name: "Видалити пробні іспити" })).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Видалити симуляції" })).toBeDisabled();
   await page.getByLabel(/введи слово ВИДАЛИТИ/).fill("ВИДАЛИТИ");
-  await page.getByRole("button", { name: "Видалити пробні іспити" }).click();
-  await expect(page.getByText(/Пробні іспити видалено й перевірено/)).toBeVisible();
+  await page.getByRole("button", { name: "Видалити симуляції" }).click();
+  await expect(page.getByText(/Симуляції видалено й перевірено/)).toBeVisible();
   await expect(page.getByTestId("stored-exam")).toContainText("ще нічого не збережено");
   await expect(stored).toContainText("Навчання: 1 місія");                    // LEARN untouched
-  await expect(page.getByLabel(/Усі пробні іспити.*\(порожньо\)/)).toBeDisabled();
+  await expect(page.getByLabel(/Усі симуляції іспиту.*\(порожньо\)/)).toBeDisabled();
 
   await page.reload();                                                        // durable, not just UI state
   await expect(page.getByTestId("grammar-count")).toContainText(/пройдено 1 з \d+/);
   await openExam(page);
-  await expect(page.getByText("Ще немає завершених репетицій.")).toBeVisible();
+  await expect(page.getByText("Ще немає завершених симуляцій.")).toBeVisible();
   await page.getByRole("button", { name: "На головну" }).click();
 
   await page.getByRole("button", { name: "Мої дані: копія й видалення" }).click();

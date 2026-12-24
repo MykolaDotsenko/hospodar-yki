@@ -34,7 +34,7 @@ export interface DataExport {
   exam: { current: unknown | null; history: unknown[] };
 }
 
-const NOTICE_UK = "Копія твоїх даних з Hospodar YKI (нова вебверсія) на цьому пристрої. Навчання й пробні іспити — окремі розділи. " +
+const NOTICE_UK = "Копія твоїх даних з Hospodar YKI (нова вебверсія) на цьому пристрої. Навчання й симуляції іспиту — окремі розділи. " +
   "Тут немає оцінки рівня чи прогнозу YKI. Файл може містити твої власні тексти — зберігай його приватно.";
 
 export function countsOf(learn: { state: LearnerState; imports: unknown[]; words?: readonly unknown[] }, exam: { current: unknown | null; history: unknown[] }): DataExportCounts {

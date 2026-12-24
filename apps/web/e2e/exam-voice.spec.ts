@@ -67,9 +67,9 @@ test("E06: without consent a recording is page-only and does not survive reload;
   await page.getByRole("button", { name: "На головну" }).click();
   await page.getByRole("button", { name: "Мої дані: копія й видалення" }).click();
   await expect(page.getByRole("list", { name: "Збережені дані" })).toContainText("1 голосовий запис");
-  await page.getByLabel(/Усі пробні іспити, їхню історію, голосові записи/).check();
+  await page.getByLabel(/Усі симуляції іспиту, їхню історію, голосові записи/).check();
   await page.getByLabel(/введи слово ВИДАЛИТИ/).fill("ВИДАЛИТИ");
-  await page.getByRole("button", { name: "Видалити пробні іспити" }).click();
+  await page.getByRole("button", { name: "Видалити симуляції" }).click();
   await expect(page.getByRole("list", { name: "Збережені дані" })).not.toContainText("голосов");
 });
 
@@ -200,7 +200,7 @@ test("E06 + TZ-EXAM-11 in a dialogue (several speaking tasks in a row): a page-o
   await page.clock.install({ time: T_INSTALL });
   await page.goto("./");
   await openExam(page);
-  await page.getByLabel(/Міні-репетиція D/).check();
+  await page.getByLabel(/Короткий набір D/).check();
   for (const s of ["Читання", "Аудіювання", "Письмо"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
   await startRehearsal(page);
   await expect(page.getByText("Tehtävä 1 / 4")).toBeVisible();

@@ -17,7 +17,7 @@
   "blueprints": [
     {
       "id": "yki-mini-a-housing",
-      "title_uk": "Міні-репетиція A: житло та побут",
+      "title_uk": "Короткий набір A: житло та побут",
       "audience": "A2.2-B1 developing",
       "skill_blocks": [
         {
@@ -73,7 +73,7 @@
     },
     {
       "id": "yki-mini-b-work",
-      "title_uk": "Міні-репетиція B: робота та суспільство",
+      "title_uk": "Короткий набір B: робота та суспільство",
       "audience": "A2.2-B1 developing",
       "skill_blocks": [
         {

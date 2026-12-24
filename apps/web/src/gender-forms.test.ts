@@ -41,6 +41,12 @@ describe("gendered past tense in Ukrainian copy", () => {
     expect(found).toEqual([]);
   });
 
+  it("one name for the exam practice (EXAM-PILLAR-01): the door, its button, the sets and the results say «симуляція», never «репетиція» or «пробний іспит»", () => {
+    const said = [...files("apps/web/src/", /\.tsx?$/), ...files("packages/domain/src/", /\.ts$/), "learning/plans/yki-parts-v1.json", "learning/exercises/b1/exam-patterns/practice-forms-v2.json", "learning/exercises/b1/exam-patterns/mini-rehearsals-v1.json"];
+    const bad = said.flatMap(rel => ((readFileSync(new URL(rel, ROOT), "utf8") as string).match(/[^\n]{0,40}(?:репетиц|пробн[а-яіїє]+ іспит)[^\n]{0,20}/gi) ?? []).map(m => `${rel}: ${m}`));
+    expect(bad).toEqual([]);
+  });
+
   it("a bracket only appends an ending («(ла)», «(а)», «(ка)»); «повернувся(лася)», «певен(на)», «він(вона)», «заплановане(-их)» are reworded", () => {
     // The reader builds the other form by adding the bracket to the word; anything else makes a non-word («повернувсялася»).
     // A count is written with countUk («3 заплановані завдання»), a gendered phrase without the gendered word («Ти знову тут»).

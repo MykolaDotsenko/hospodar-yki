@@ -41,7 +41,7 @@ test("WEB-07: restore LEARN after explicit empty-profile check; preserve indepen
   await eraseLearn(page);
   await upload(page, backup);
   await expect(page.getByText(/Копію прочитано без втрати записів: 1 місія/)).toBeVisible();
-  await expect(page.getByText(/Пробні іспити та голосові записи з файлу не відновлюються/)).toBeVisible();
+  await expect(page.getByText(/Симуляції іспиту та голосові записи з файлу не відновлюються/)).toBeVisible();
   const label = page.getByLabel(/Підтверджую: відновлюю лише навчання/);
   await expect(page.getByRole("button", { name: "Відновити навчання" })).toBeDisabled();
   await label.check();

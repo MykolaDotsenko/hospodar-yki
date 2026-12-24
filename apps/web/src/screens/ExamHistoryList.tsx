@@ -13,7 +13,7 @@ export function ExamHistoryList({ history }: { history: ExamHistoryRecord[] | nu
   const repeats = history ? repeatedSkills(history) : new Map<string, ExamSkill[]>();
   return (
     <>
-      {history === null ? <p className="muted">Завантаження…</p> : history.length === 0 ? <p className="muted">Ще немає завершених репетицій.</p> : (
+      {history === null ? <p className="muted">Завантаження…</p> : history.length === 0 ? <p className="muted">Ще немає завершених симуляцій.</p> : (
         <ul className="skill-lines exam-history">
           {history.map(h => (
             <li key={h.sessionId}>

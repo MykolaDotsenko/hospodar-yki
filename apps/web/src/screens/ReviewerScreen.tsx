@@ -196,7 +196,7 @@ function Workspace({ onHome }: { onHome: () => void }) {
       <h1 id="bank-title"><UkWithFi text={bank.title_uk} /></h1>
       <p>Де бачить учень: {bank.where_uk}. Навички за замовчуванням: {bank.skills.map(s => REVIEW_SKILL_UK[s]).join(", ")}.{bank.audio ? " Є аудіо: перевір його разом із транскриптом." : ""}</p>
       <p data-testid="bank-progress">Твоїх рішень у цьому банку: <strong>{bank.units.filter(x => decisionFor(x)).length}</strong> з {bank.units.length}.</p>
-      {bank.heldOutForExam > 0 && <p className="muted">Ще {bank.heldOutForExam} одиниці цього файлу входять у пробний іспит, тому тут не показуються.</p>}
+      {bank.heldOutForExam > 0 && <p className="muted">Ще {bank.heldOutForExam} одиниці цього файлу входять у симуляцію іспиту, тому тут не показуються.</p>}
       {bank.walk && !bank.walk.perItem && <div className="actions"><button type="button" className="btn" onClick={() => go({ kind: "walk", bank: bank.id, index: null })}>Пройти банк як учень</button></div>}
       <ul className="choices review-units" aria-label="Одиниці банку">
         {bank.units.map((u, i) => {
@@ -286,7 +286,7 @@ function Banks({ banner, session, ready, statusOf, persist, open, onHome }: {
           </tbody>
         </table>
       </ScrollRegion>
-      <p className="muted">Завдання пробного іспиту тут не показано ({EXAM_ITEM_IDS.size} одиниць, з них {examHeld} у навчальних файлах, і файли форм {EXAM_ONLY_FILES.length}): їх рецензують окремо, щоб вони лишалися невідомими до спроби.</p>
+      <p className="muted">Завдання симуляції тут не показано ({EXAM_ITEM_IDS.size} одиниць, з них {examHeld} у навчальних файлах, і файли форм {EXAM_ONLY_FILES.length}): їх рецензують окремо, щоб вони лишалися невідомими до спроби.</p>
       <h2>Файл рецензій</h2>
       {stale.length > 0 && <p className="feedback warn" role="status">Рішень, які застаріли, бо одиниця змінилася після рецензії: {stale.length}. До файлу вони не потраплять — переглянь ці одиниці знову: {stale.map(d => unitOf(d)?.id ?? d.item_id).join(", ")}.</p>}
       <div className="actions">

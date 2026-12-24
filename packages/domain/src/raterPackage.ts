@@ -38,7 +38,7 @@ export function raterPackage(items: readonly RaterItem[], answers: Readonly<Reco
   return {
     schema: "hospodar-rater-package-v1", created, set_title: setTitle, productions, criteria: OPH_CRITERIA, level_choices: RATER_LEVEL_CHOICES,
     holistic_note_uk: "OPH оцінює цілісно: рівень не є сумою окремих вимірів. Виміри — орієнтир для коментаря.",
-    not_official_uk: "Тренувальна репетиція Hospodar YKI, не офіційний YKI. Застосунок не ставив жодної оцінки; рівень може визначити лише підготовлений оцінювач.",
+    not_official_uk: "Тренувальна симуляція Hospodar YKI, не офіційний YKI. Застосунок не ставив жодної оцінки; рівень може визначити лише підготовлений оцінювач.",
   };
 }
 

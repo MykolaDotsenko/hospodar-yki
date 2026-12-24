@@ -41,7 +41,7 @@ test("the exam day and parts are the learner's own choice: a countdown with two 
   await expect(day.getByRole("heading")).toBeFocused();
   await expect(day).toContainText("Запис відкриється 18.01.2027 і триватиме до 28.01.2027.");
   await expect(day).toContainText("Нову вправу варто почати до 05.02.2027");
-  await expect(day).toContainText("Репетицію варто почати до 29.01.2027");
+  await expect(day).toContainText("Симуляцію варто почати до 29.01.2027");
   await expect(page.getByRole("list", { name: "Частини іспиту" }).getByRole("button")).toHaveText([/Письмо/, /Говоріння/, /Читання.*не у твоєму плані/, /Аудіювання.*не у твоєму плані/]);
   expect(await page.locator("main").innerText()).not.toMatch(/твій рівень|ти готов|прогноз|\d\s*%/i);   // a count of days, never a forecast
   expect(await serious(page)).toEqual([]);

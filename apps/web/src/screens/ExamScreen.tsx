@@ -346,7 +346,7 @@ function ExamResults({ items, session, repository, voiceStore, heading, error, b
       <RecheckDue repository={repository} onJump={() => { newRehearsal.current?.scrollIntoView({ block: "center" }); newRehearsal.current?.focus(); }} />
       <ExamReport report={report} onCheck={check} onImprove={onImprove} problems={[...new Set(r.details.flatMap(d => d.problem ? [d.problem] : []))]}>
         {plan?.retestOn && !plan.noneLeft && <p data-testid="exam-next-retest">Повторна перевірка на незнайомому наборі ({titleOf(plan.unseenBlueprint)}) — з {uaDate(plan.retestOn)}, через 14 днів.</p>}
-        {plan?.noneLeft && <p className="muted" data-testid="exam-next-retest">Незнайомих наборів для цих навичок більше немає; повторна репетиція покаже знайомі завдання.</p>}
+        {plan?.noneLeft && <p className="muted" data-testid="exam-next-retest">Незнайомих наборів для цих навичок більше немає; повторна симуляція покаже знайомі завдання.</p>}
       </ExamReport>
       <h2>Відповіді по завданнях</h2>
       {r.details.some(d => d.status === "unheard") && <p className="muted" data-testid="exam-unheard-note">Не враховано — відповіді на аудіювання, коли запис на цьому пристрої так і не прозвучав. Без прослуховування вони не показують розуміння, тому не входять у бали; ключ нижче — для розбору.</p>}
@@ -470,10 +470,10 @@ function ExamSetup({ error, repository, onStart, onHome, instructions, onInstruc
       <p className="eyebrow">03 · Симуляція YKI</p>
       <h1 id="ex-setup">Симуляція YKI{forParts.length === 1 && <>: {SKILL_UK[forParts[0]!].toLowerCase()}</>}</h1>
       <p>{forParts.length === all.length ? "Чотири частини поспіль, як на іспиті." : forParts.length === 1 ? "Лише одна частина, в умовах іспиту." : `Твої частини поспіль, як на іспиті: ${forParts.map(k => SKILL_UK[k].toLowerCase()).join(", ")}.`} Під час симуляції підказок немає. Наприкінці — бали за кожну частину, слабкі місця й що покращити.</p>
-      {error && <p className="feedback error" role="alert">Не вдалося прочитати збережену репетицію ({error}).</p>}
-      {plan?.due && <p className="feedback warn" role="status" data-testid="exam-retest">Сьогодні — повторна перевірка: минуло 14 днів після репетиції {uaDate(plan.lastOn!)}. Незнайомий набір: {titleOf(plan.unseenBlueprint)}.</p>}
-      {plan && !plan.due && plan.retestOn && !plan.noneLeft && <p className="muted" data-testid="exam-retest">Повторна перевірка на незнайомому наборі ({titleOf(plan.unseenBlueprint)}) — з {uaDate(plan.retestOn)}, через 14 днів після останньої репетиції.</p>}
-      {plan?.noneLeft && <p className="muted" data-testid="exam-retest">Незнайомих наборів для цих навичок більше немає. Повторна репетиція покаже знайомі завдання; нові набори з'являться, коли банк завдань поповниться.</p>}
+      {error && <p className="feedback error" role="alert">Не вдалося прочитати збережену симуляцію ({error}).</p>}
+      {plan?.due && <p className="feedback warn" role="status" data-testid="exam-retest">Сьогодні — повторна перевірка: минуло 14 днів після симуляції {uaDate(plan.lastOn!)}. Незнайомий набір: {titleOf(plan.unseenBlueprint)}.</p>}
+      {plan && !plan.due && plan.retestOn && !plan.noneLeft && <p className="muted" data-testid="exam-retest">Повторна перевірка на незнайомому наборі ({titleOf(plan.unseenBlueprint)}) — з {uaDate(plan.retestOn)}, через 14 днів після останньої симуляції.</p>}
+      {plan?.noneLeft && <p className="muted" data-testid="exam-retest">Незнайомих наборів для цих навичок більше немає. Повторна симуляція покаже знайомі завдання; нові набори з'являться, коли банк завдань поповниться.</p>}
       {history === null ? <p className="muted" aria-busy="true">Завантаження…</p> : (<>
         <ExamFormats formats={formats} skills={forParts} onStart={f => toInstructions({ blueprint: f.blueprintId, minutes: 0, skills: forParts.length < all.length ? forParts : null, profile: practice, choices: f.choices })} />
         <p className="muted">{[forParts.includes("listening") ? "запис звучить двічі" : "", forParts.includes("speaking") ? "у говорінні назад не повернутися" : ""].filter(Boolean).join(", ").replace(/^./, c => c.toUpperCase())}{forParts.includes("listening") || forParts.includes("speaking") ? " — так пояснює іспит сайт YKI Університету Ювяскюля. " : ""}Завершена частина закривається. Часу на частини OPH не публікує, тож тут він навчальний. Це незалежна симуляція, не офіційний YKI.</p>
@@ -482,7 +482,7 @@ function ExamSetup({ error, repository, onStart, onHome, instructions, onInstruc
         <summary><strong>Налаштувати самостійно</strong> <span className="muted">· набір, частини, час, правила</span></summary>
       <fieldset className="choices-set set-list">
         <legend>Набір завдань</legend>
-        {([["mini", "Міні-репетиції", "по одному тексту, запису й завданню на навичку"], ["large", "Великі репетиції", "усі 13 типів завдань, у кожній інші"]] as const).map(([size, name, note]) => {
+        {([["mini", "Короткі набори", "по одному тексту, запису й завданню на навичку"], ["large", "Повні набори", "усі 13 типів завдань, у кожній інші"]] as const).map(([size, name, note]) => {
           const sets = examBlueprints.filter(b => setSizeOf(b.id) === size);
           const mine = setSizeOf(blueprint) === size;
           return sets.length > 0 && <details key={size} className="set-group" data-size={size} open={isOpen(size)}
@@ -510,7 +510,7 @@ function ExamSetup({ error, repository, onStart, onHome, instructions, onInstruc
       </fieldset>
       <details className="exam-conditions" data-testid="exam-conditions">
         {/* The usual practice conditions need no decision: the learner opens this only to change them (start stays near). */}
-        <summary>Умови репетиції: <span data-testid="exam-conditions-now">{[profile.title_uk, minutes ? `таймер ${minutes} хв` : "без таймера",
+        <summary>Умови симуляції: <span data-testid="exam-conditions-now">{[profile.title_uk, minutes ? `таймер ${minutes} хв` : "без таймера",
           ...(profile.kind === "PRACTICE" ? [choices.plays === "unlimited" ? "запис без обмеження" : choices.plays === 1 ? "запис 1 раз" : `запис ${choices.plays} рази`,
             choices.backAllowed ? "можна повертатися" : "без повернення"] : [])].join(" · ")}</span> <span className="muted">(змінити)</span></summary>
         <fieldset className="choices-set">
@@ -562,14 +562,14 @@ function ExamSetup({ error, repository, onStart, onHome, instructions, onInstruc
       </div>
       {skills.length === 0 && <p className="feedback error" role="alert">Обери хоча б одну навичку.</p>}
       </details>
-      <p className="muted">Далі — інструкції фінською: як діятиме саме ця репетиція. Час іще не йде, його запустить кнопка <span lang="fi">Aloita</span>. Переклад буде в результатах.</p>
+      <p className="muted">Далі — інструкції фінською: як діятиме саме ця симуляція. Час іще не йде, його запустить кнопка <span lang="fi">Aloita</span>. Переклад буде в результатах.</p>
       {skills.length > 0 && <ExamDeviceCheck skills={partial ? skills : null} results={devices} onResults={setDevices} />}
       {skills.length > 0 && <ExamKeyboardCheck skills={partial ? skills : null} />}
       {pending.length > 0 && <p className="muted" data-testid="device-pending">Ще не підтверджено: {pending.map(d => d === "headphones" ? "навушники" : "мікрофон").join(", ")}. Почати можна й так, але перевірка вбереже від технічної проблеми посеред завдання.</p>}
       <ExamFidelity profile={profile} />
       <ExamLook />
       <YkiAudioGuide skills={partial ? skills : null} />
-      <h2>Попередні репетиції</h2>
+      <h2>Попередні симуляції</h2>
       <ExamHistoryList history={history} />
       <div className="actions">
         {onPrep && <button type="button" className="btn secondary" onClick={onPrep}>Назад до підготовки</button>}
@@ -590,7 +590,7 @@ const uaDate = (d: string) => d.split("-").reverse().join(".");
 
 /**
  * TZ-EXAM-19: on the results of the latest rehearsal, the day its re-check on an unseen set is due (Home's «Пройти
- * повторну перевірку» lands here while those results are still open), with a way down to «Нова репетиція».
+ * повторну перевірку» lands here while those results are still open), with a way down to «Нова симуляція».
  */
 function RecheckDue({ repository, onJump }: { repository: ExamRepository; onJump: () => void }) {
   const [history, setHistory] = useState<ExamHistoryRecord[] | null>(null);
@@ -600,15 +600,15 @@ function RecheckDue({ repository, onJump }: { repository: ExamRepository; onJump
   const title = examBlueprints.find(b => b.id === plan.unseenBlueprint)?.title_uk;
   return (
     <div className="feedback" role="status" data-testid="exam-recheck-due">
-      <p>Сьогодні — повторна перевірка на незнайомому наборі ({title}): від репетиції {uaDate(plan.lastOn)} минуло {daysUk(daysBetween(plan.lastOn, localDate()))}.
-        Нижче — результати тієї репетиції; повторну перевірку почни кнопкою «Нова репетиція».</p>
-      <button type="button" className="link-btn" onClick={onJump}>Перейти до нової репетиції</button>
+      <p>Сьогодні — повторна перевірка на незнайомому наборі ({title}): від симуляції {uaDate(plan.lastOn)} минуло {daysUk(daysBetween(plan.lastOn, localDate()))}.
+        Нижче — результати тієї симуляції; повторну перевірку почни кнопкою «Нова симуляція».</p>
+      <button type="button" className="link-btn" onClick={onJump}>Перейти до нової симуляції</button>
     </div>
   );
 }
 
 /**
- * «Нова репетиція» removes the finished rehearsal from the device; its history keeps only the summary. When it holds the
+ * «Нова симуляція» removes the finished rehearsal from the device; its history keeps only the summary. When it holds the
  * learner's own words or voice, the learner confirms first and is told how to keep them (WCAG 3.3.4 Error Prevention:
  * deleting the learner's own data is confirmed). A rehearsal without them clears at once, as before.
  */
@@ -621,7 +621,7 @@ function NewRehearsal({ busy, buttonRef, onNew, onHome, ownTexts, ownVoices, pac
     ownVoices ? countUk(ownVoices, ["запис голосу", "записи голосу", "записів голосу"]) : ""].filter(Boolean).join(" і ");
   if (asking) return (
     <div className="exam-new-confirm" data-testid="exam-new-confirm">
-      <p ref={ask} tabIndex={-1}>Нова репетиція прибере цю з пристрою разом із твоїми відповідями — {what}. В історії лишиться тільки підсумок.
+      <p ref={ask} tabIndex={-1}>Нова симуляція прибере цю з пристрою разом із твоїми відповідями — {what}. В історії лишиться тільки підсумок.
         {packaged && " Письмо й говоріння можна спершу зберегти кнопкою «Завантажити пакет для викладача» вище."}</p>
       <div className="actions">
         <button type="button" className="btn" disabled={busy} onClick={onNew}>Так, почати нову</button>
@@ -631,7 +631,7 @@ function NewRehearsal({ busy, buttonRef, onNew, onHome, ownTexts, ownVoices, pac
   );
   return (
     <div className="actions">
-      <button ref={buttonRef} type="button" className="btn" disabled={busy} onClick={() => ownTexts + ownVoices > 0 ? setAsking(true) : onNew()}>Нова репетиція</button>
+      <button ref={buttonRef} type="button" className="btn" disabled={busy} onClick={() => ownTexts + ownVoices > 0 ? setAsking(true) : onNew()}>Нова симуляція</button>
       <button type="button" className="btn secondary" onClick={onHome}>На головну</button>
     </div>
   );

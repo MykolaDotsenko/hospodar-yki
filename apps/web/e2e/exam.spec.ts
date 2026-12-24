@@ -68,7 +68,7 @@ test("EXAM rehearsal (XState): no aids before finish, persisted navigation survi
   await page.reload();
   await openExam(page);
   await expect(page.getByRole("heading", { name: /Tulokset/ })).toBeVisible();   // finished state is durable
-  await page.getByRole("button", { name: "Нова репетиція" }).click();
+  await page.getByRole("button", { name: "Нова симуляція" }).click();
   await page.getByRole("button", { name: "Так, почати нову" }).click();          // it holds the learner's own words: confirmed first (WCAG 3.3.4)
   await expect(page.getByRole("heading", { name: "Симуляція YKI" })).toBeVisible();
 });
@@ -149,7 +149,7 @@ test("EXAM practice timer is labelled unofficial and visible; LEARN progress is 
 test("EXAM-03 subtest (speaking only) + draft autosave survives reload without navigation + EXAM-09 history after finish", async ({ page }) => {
   await page.goto("./");
   await openExam(page);
-  await expect(page.getByText("Ще немає завершених репетицій.")).toBeVisible();
+  await expect(page.getByText("Ще немає завершених симуляцій.")).toBeVisible();
   for (const s of ["Читання", "Аудіювання", "Письмо"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
   await expect(page.getByText(/не «офіційний частковий YKI»/)).toBeVisible();
   await startRehearsal(page);
@@ -163,16 +163,16 @@ test("EXAM-03 subtest (speaking only) + draft autosave survives reload without n
   await page.getByRole("button", { name: "Lopeta koe" }).click();
   await page.getByRole("button", { name: "Lopeta koe" }).click();
   await expect(page.getByRole("heading", { name: /Tulokset/ })).toBeVisible();
-  await page.getByRole("button", { name: "Нова репетиція" }).click();
+  await page.getByRole("button", { name: "Нова симуляція" }).click();
   // WCAG 3.3.4: the rehearsal holds the learner's own words, so clearing it is confirmed first — and can be cancelled.
   const confirm = page.getByTestId("exam-new-confirm");
-  await expect(confirm).toContainText("Нова репетиція прибере цю з пристрою разом із твоїми відповідями — 1 текст. В історії лишиться тільки підсумок.");
+  await expect(confirm).toContainText("Нова симуляція прибере цю з пристрою разом із твоїми відповідями — 1 текст. В історії лишиться тільки підсумок.");
   await expect(confirm).toContainText("Письмо й говоріння можна спершу зберегти кнопкою «Завантажити пакет для викладача» вище.");
   await expect(confirm.locator("p")).toBeFocused();
   await page.getByRole("button", { name: "Скасувати" }).click();
-  await expect(page.getByRole("button", { name: "Нова репетиція" })).toBeFocused();
+  await expect(page.getByRole("button", { name: "Нова симуляція" })).toBeFocused();
   await expect(page.getByTestId("exam-own-text")).toHaveCount(1);                       // nothing was cleared
-  await page.getByRole("button", { name: "Нова репетиція" }).click();
+  await page.getByRole("button", { name: "Нова симуляція" }).click();
   await page.getByRole("button", { name: "Так, почати нову" }).click();
   const history = page.locator(".exam-history li");
   await expect(history).toHaveCount(1);

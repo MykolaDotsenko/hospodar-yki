@@ -23,10 +23,10 @@ test("exam practice forms: five mini and three large sets with their size; a min
   await expect(sets.locator('input[name="bp"]')).toHaveCount(8);
   await expect(sets.locator('[data-size="mini"] input')).toHaveCount(5);
   await expect(sets.locator('[data-size="large"] input')).toHaveCount(3);
-  await expect(sets.getByText("Міні-репетиція C: здоров'я й довкілля")).toBeVisible();
-  await expect(sets.locator("label", { hasText: "Велика репетиція 1" }).locator("small")).toContainText("37 завдань · ще не бачив(ла)");
-  await expect(sets.locator("label", { hasText: "Міні-репетиція D" }).locator("small")).toContainText("15 завдань");
-  await sets.getByLabel(/Міні-репетиція C/).check();
+  await expect(sets.getByText("Короткий набір C: здоров'я й довкілля")).toBeVisible();
+  await expect(sets.locator("label", { hasText: "Повний набір 1" }).locator("small")).toContainText("37 завдань · ще не бачив(ла)");
+  await expect(sets.locator("label", { hasText: "Короткий набір D" }).locator("small")).toContainText("15 завдань");
+  await sets.getByLabel(/Короткий набір C/).check();
   const coverage = page.getByTestId("exam-coverage");
   await expect(coverage.locator("summary")).toHaveText("Що охоплює цей набір: 8 з 13 типів завдань — тренувальна міні-форма, не повний іспит");
   await coverage.locator("summary").click();
@@ -34,12 +34,12 @@ test("exam practice forms: five mini and three large sets with their size; a min
   await expect(coverage).toContainText("Теми: 3 з 9. Комунікативні функції: 4 з 6.");
   await expect(page.getByTestId("exam-coverage-all")).toHaveText("Усі набори разом: 13 з 13 типів завдань, 9 з 9 тем.");
   // One size at a time: the large sets open on request; a learner's choice there folds nothing (the page would jump).
-  await expect(sets.getByLabel(/Велика репетиція 1/)).toBeHidden();
+  await expect(sets.getByLabel(/Повний набір 1/)).toBeHidden();
   await openLarge(page);
-  const before = await sets.getByLabel(/Велика репетиція 1/).boundingBox();
-  await sets.getByLabel(/Велика репетиція 1/).check();
-  await expect(sets.getByText("Міні-репетиція C: здоров'я й довкілля")).toBeVisible();
-  expect(await sets.getByLabel(/Велика репетиція 1/).boundingBox()).toEqual(before);
+  const before = await sets.getByLabel(/Повний набір 1/).boundingBox();
+  await sets.getByLabel(/Повний набір 1/).check();
+  await expect(sets.getByText("Короткий набір C: здоров'я й довкілля")).toBeVisible();
+  expect(await sets.getByLabel(/Повний набір 1/).boundingBox()).toEqual(before);
   await expect(coverage.locator("summary")).toHaveText("Що охоплює цей набір: 13 з 13 типів завдань — усі типи, теми й функції; обсяг і час не як на справжньому іспиті");
   await expect(coverage).toContainText("Теми: 9 з 9. Комунікативні функції: 6 з 6.");
   await expect(coverage.locator(".coverage-lines li")).toHaveText(["читання: вибір із трьох, так / ні, коротка відповідь", "аудіювання: вибір із трьох, так / ні, коротка відповідь", "письмо: особисте повідомлення, офіційний лист чи запит, думка з аргументами", "говоріння: розповідь, діалог, ситуації, думка"]);
@@ -50,7 +50,7 @@ test("exam practice forms: five mini and three large sets with their size; a min
 
 test("exam bank form (listening true/false and open): a synthetic recording with its length, Oikein / Väärin and a short written answer, no key or example inside the attempt; after the finish the open answer is «Без ключа» beside its example", async ({ page }) => {
   await openSetup(page);
-  await page.getByLabel(/Міні-репетиція C/).check();
+  await page.getByLabel(/Короткий набір C/).check();
   for (const s of ["Читання", "Письмо", "Говоріння"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
   await startRehearsal(page);
   await expect(page.getByText("Tehtävä 1 / 5")).toBeVisible();
@@ -90,7 +90,7 @@ test("a reading text in the rehearsal keeps its paragraphs (yki-constructive-ali
   await page.setViewportSize({ width: 390, height: 844 });
   await openSetup(page);
   await openLarge(page);
-  await page.getByLabel(/Велика репетиція 2/).check();
+  await page.getByLabel(/Повний набір 2/).check();
   for (const s of ["Письмо", "Аудіювання", "Говоріння"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
   await startRehearsal(page);
   await expect(page.getByText("Tehtävä 1 / 12")).toBeVisible();
@@ -107,7 +107,7 @@ test("a reading text in the rehearsal keeps its paragraphs (yki-constructive-ali
 test("exam bank form (speaking dialogue): every turn is its own task with the situation in view, in the order of the conversation; three writing tasks and four speaking parts in the large set; results name the part, nothing is marked", async ({ page }) => {
   await openSetup(page);
   await openLarge(page);
-  await page.getByLabel(/Велика репетиція 1/).check();
+  await page.getByLabel(/Повний набір 1/).check();
   for (const s of ["Читання", "Аудіювання"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
   await startRehearsal(page);
   await expect(page.getByText("Tehtävä 1 / 12")).toBeVisible();                       // 3 writing + 1 + 4 + 3 + 1 speaking
@@ -139,7 +139,7 @@ test("exam bank form (speaking dialogue): every turn is its own task with the si
 test("review after a finished rehearsal (AC-20): nothing of it during the attempt; a wrong and a blank answer say why; the text comes back closed, with every answer's place marked by its question number", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 760 });
   await openSetup(page);
-  await page.getByLabel(/Міні-репетиція C/).check();
+  await page.getByLabel(/Короткий набір C/).check();
   for (const s of ["Письмо", "Аудіювання", "Говоріння"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
   await startRehearsal(page);
   await expect(page.getByText("Tehtävä 1 / 5")).toBeVisible();
@@ -169,7 +169,7 @@ test("review after a finished rehearsal (AC-20): nothing of it during the attemp
 
 test("review of a recording (evidence-guided-listening): after the finish the script is readable and a press plays the recording from roughly the place of that answer", async ({ page }) => {
   await openSetup(page);
-  await page.getByLabel(/Міні-репетиція C/).check();
+  await page.getByLabel(/Короткий набір C/).check();
   for (const s of ["Письмо", "Читання", "Говоріння"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
   await startRehearsal(page);
   for (let n = 2; n <= 5; n++) { await next(page); await expect(page.getByText(`Tehtävä ${n} / 5`)).toBeVisible(); }

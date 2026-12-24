@@ -30,7 +30,7 @@ const F = {
   picture: ["фото-місія", "фото-місії", "фото-місій"], diagnostic: ["діагностика", "діагностики", "діагностик"],
   practice: ["практична картка", "практичні картки", "практичних карток"], masterclass: ["майстер-клас", "майстер-класи", "майстер-класів"],
   external: ["місія із зовнішніми джерелами", "місії із зовнішніми джерелами", "місій із зовнішніми джерелами"],
-  rehearsal: ["завершена репетиція", "завершені репетиції", "завершених репетицій"], voice: ["голосовий запис", "голосові записи", "голосових записів"],
+  rehearsal: ["завершена симуляція", "завершені симуляції", "завершених симуляцій"], voice: ["голосовий запис", "голосові записи", "голосових записів"],
 } as const satisfies Record<string, Forms>;
 
 /**
@@ -222,19 +222,19 @@ export function DataScreen({ repository, examRepository, voiceStore, wordStore, 
               [loaded.listeningDraftPresent ? 1 : 0, F.listening], [loaded.dialogueDraftPresent ? 1 : 0, F.dialogue], [(loaded.pictureDraftPresent ? 1 : 0) + lessonDraftCounts().pictureRecall, F.picture],
               [loaded.diagnosticDraftPresent ? 1 : 0, F.diagnostic], [lessonDraftCounts().practice, F.practice], [lessonDraftCounts().masterclass, F.masterclass],
               [lessonDraftCounts().external, F.external]]);
-            const exam = [...(c!.examCurrent ? ["незавершена репетиція"] : []), ...present([[c!.examHistory, F.rehearsal], [voiceClips, F.voice]])];
+            const exam = [...(c!.examCurrent ? ["незавершена симуляція"] : []), ...present([[c!.examHistory, F.rehearsal], [voiceClips, F.voice]])];
             return <>
               <li data-testid="stored-learn"><strong>Навчання</strong>: {done.length ? done.join(", ") : "ще нічого не збережено"}</li>
               {drafts.length > 0 && <li data-testid="stored-drafts"><strong>Незавершене в навчанні</strong>: {drafts.join(", ")}</li>}
-              <li data-testid="stored-exam"><strong>Пробні іспити</strong> (окремо від навчання): {exam.length ? exam.join(", ") : "ще нічого не збережено"}</li>
+              <li data-testid="stored-exam"><strong>Симуляції іспиту</strong> (окремо від навчання): {exam.length ? exam.join(", ") : "ще нічого не збережено"}</li>
             </>;
           })()}
         </ul>
       )}
 
       <h2>Завантажити копію</h2>
-      <p>Один JSON-файл із завершеними відповідями й текстами, повтореннями, твоїм словником та історією пробних іспитів (без незавершених чернеток). Без оцінок рівня й без прогнозу YKI. Перед завантаженням файл перечитується й перевіряється.</p>
-      <p className="muted">Голосові записи (аудіо) у файл не входять, лише їхні квитанції (розмір, тривалість, контрольна сума). Також не експортуються незавершені чернетки місій навчання, майстерні письма, вправ читання, аудіювання, діалогів, фото-місій та діагностик. Заверши їх перед перенесенням браузера або пристрою. Прослухати аудіо можна в результатах репетиції. Твої власні картинки до слів теж лишаються тільки тут.</p>
+      <p>Один JSON-файл із завершеними відповідями й текстами, повтореннями, твоїм словником та історією симуляцій (без незавершених чернеток). Без оцінок рівня й без прогнозу YKI. Перед завантаженням файл перечитується й перевіряється.</p>
+      <p className="muted">Голосові записи (аудіо) у файл не входять, лише їхні квитанції (розмір, тривалість, контрольна сума). Також не експортуються незавершені чернетки місій навчання, майстерні письма, вправ читання, аудіювання, діалогів, фото-місій та діагностик. Заверши їх перед перенесенням браузера або пристрою. Прослухати аудіо можна в результатах симуляції. Твої власні картинки до слів теж лишаються тільки тут.</p>
       <div className="actions"><button type="button" className="btn" onClick={() => void download()}>Завантажити мої дані (JSON)</button></div>
       {exported && ("error" in exported
         ? <p className="feedback error" role="alert">Файл НЕ створено ({exported.error}). Дані не змінено — спробуй ще раз.</p>
@@ -242,7 +242,7 @@ export function DataScreen({ repository, examRepository, voiceStore, wordStore, 
       <p className="muted">Файл може містити твої власні тексти. Зберігай його приватно.</p>
 
       <h2>Відновити прогрес навчання з копії</h2>
-      <p>Обери JSON-файл, створений кнопкою «Завантажити мої дані» в цій версії Hospodar. Відновлюємо <strong>лише навчання</strong> — завдання, перші відповіді, повторення, словник, діагностику і старі квитанції імпорту. <strong>Пробні іспити та голосові записи з файлу не відновлюються</strong>, а пробні іспити, уже збережені тут, не змінюються.</p>
+      <p>Обери JSON-файл, створений кнопкою «Завантажити мої дані» в цій версії Hospodar. Відновлюємо <strong>лише навчання</strong> — завдання, перші відповіді, повторення, словник, діагностику і старі квитанції імпорту. <strong>Симуляції іспиту та голосові записи з файлу не відновлюються</strong>, а симуляції іспиту, уже збережені тут, не змінюються.</p>
       <p className="muted">Це не перевірка авторства файлу: JSON не має цифрового підпису. Дані перевіряються локально, без завантаження на сервер. Об'єднання двох профілів недоступне.</p>
       <label className="field" htmlFor="web-restore-file">Копія даних з цієї версії (.json, не більш як 8 МБ)</label>
       <input id="web-restore-file" type="file" accept=".json,application/json" disabled={restoreStatus === "working"}
@@ -250,14 +250,14 @@ export function DataScreen({ repository, examRepository, voiceStore, wordStore, 
       {restoreCheck && (restoreCheck.ok ? (
         <div className="feedback" role="status">
           <p>Копію прочитано без втрати записів: {present([[restoreCheck.counts.attempts, F.mission], [restoreCheck.counts.diagnostics, F.answer], [restoreCheck.counts.retention, F.check], [restoreCheck.counts.cards, F.card], [restoreCheck.counts.words ?? 0, F.word], [restoreCheck.counts.imports, F.receipt]]).join(", ") || "записів немає"}.</p>
-          {restoreCheck.hasExamData && <p>У копії також є пробні іспити — їх не буде відновлено.</p>}
+          {restoreCheck.hasExamData && <p>У копії також є симуляції іспиту — їх не буде відновлено.</p>}
         </div>
       ) : <p className="feedback error" role="alert">Копія непридатна для відновлення ({restoreCheck.reason}). Жодні дані не змінено.</p>)}
       {restoreCheck?.ok && restoreBlocked && <p className="feedback warn" role="status">Для відновлення потрібен порожній профіль навчання. Спершу збережи резервну копію поточного прогресу; існуючі дані автоматично не замінюються.</p>}
       {restoreCheck?.ok && !restoreBlocked && restoreStatus !== "done" && (
         <>
           <label className="radio"><input type="checkbox" checked={restoreConfirmed} onChange={e => setRestoreConfirmed(e.target.checked)} />
-            <span>Підтверджую: відновлюю лише навчання в порожній профіль; пробні іспити й аудіо не переносяться</span></label>
+            <span>Підтверджую: відновлюю лише навчання в порожній профіль; симуляції іспиту й аудіо не переносяться</span></label>
           <div className="actions"><button type="button" className="btn" disabled={!restoreConfirmed || restoreStatus === "working"} onClick={() => void restoreLearn()}>
             {restoreStatus === "working" ? "Відновлюю…" : "Відновити навчання"}</button></div>
         </>
@@ -272,13 +272,13 @@ export function DataScreen({ repository, examRepository, voiceStore, wordStore, 
       <ResearchPanel readState={async () => (await repository.read()).state} />
 
       <h2>Видалити</h2>
-      <p>Навчання й пробні іспити видаляються окремо. Видалення навчання охоплює всі незавершені місії, письмо, читання, аудіювання, діалоги, фото-місії, діагностики, практичні картки, майстер-класи, місії із зовнішніми джерелами, твій словник із картинками, твою мету, план «коли …, я …», приватні позначки «зробив(ла) це в житті», твою самоперевірку кроків «Цілої справи» та участь у дослідженні з обліком часу (вони в копію даних не входять). Видалення остаточне: копії на пристрої не лишається. Спершу краще завершити чернетку та завантажити копію.</p>
+      <p>Навчання й симуляції іспиту видаляються окремо. Видалення навчання охоплює всі незавершені місії, письмо, читання, аудіювання, діалоги, фото-місії, діагностики, практичні картки, майстер-класи, місії із зовнішніми джерелами, твій словник із картинками, твою мету, план «коли …, я …», приватні позначки «зробив(ла) це в житті», твою самоперевірку кроків «Цілої справи» та участь у дослідженні з обліком часу (вони в копію даних не входять). Видалення остаточне: копії на пристрої не лишається. Спершу краще завершити чернетку та завантажити копію.</p>
       <fieldset className="choices-set">
         <legend>Що видалити</legend>
         <label className="radio"><input type="radio" name="erase" checked={scope === "learn"} disabled={!c || (learnCount === 0 && snapshot.revision === 0 && !hasDeeds() && !hasScenarioChecks() && !hasStudyPlan() && !hasGoals() && !hasResearchData() && !hasPracticeDrafts())}
           onChange={() => { setScope("learn"); setErase("idle"); }} /> Увесь прогрес навчання{c && learnCount === 0 ? " (порожньо)" : ""}</label>
         <label className="radio"><input type="radio" name="erase" checked={scope === "exam"} disabled={!c || (examCount === 0 && !hasVideoExposure())}
-          onChange={() => { setScope("exam"); setErase("idle"); }} /> Усі пробні іспити, їхню історію, голосові записи й позначки переглянутих зразків відповідей{c && examCount === 0 && !hasVideoExposure() ? " (порожньо)" : ""}</label>
+          onChange={() => { setScope("exam"); setErase("idle"); }} /> Усі симуляції іспиту, їхню історію, голосові записи й позначки переглянутих зразків відповідей{c && examCount === 0 && !hasVideoExposure() ? " (порожньо)" : ""}</label>
       </fieldset>
       {scope && (
         <>
@@ -286,7 +286,7 @@ export function DataScreen({ repository, examRepository, voiceStore, wordStore, 
           <input id="erase-confirm" className="answer" autoComplete="off" value={typed} onChange={e => setTyped(e.target.value)} />
           <div className="actions">
             <button type="button" className="btn danger" disabled={!isDeleteConfirmed(typed) || erase === "working"} onClick={() => void runErase()}>
-              {erase === "working" ? "Видаляю…" : scope === "learn" ? "Видалити прогрес навчання" : "Видалити пробні іспити"}</button>
+              {erase === "working" ? "Видаляю…" : scope === "learn" ? "Видалити прогрес навчання" : "Видалити симуляції"}</button>
             <button type="button" className="btn secondary" onClick={() => { setScope(null); setTyped(""); }}>Скасувати</button>
           </div>
         </>
@@ -295,7 +295,7 @@ export function DataScreen({ repository, examRepository, voiceStore, wordStore, 
         ? erase.error.startsWith("LOCAL_CLEAR_FAILED")
           ? <p className="feedback error" role="alert">Прогрес навчання видалено, але браузер не стер частину окремих записів ({erase.error.replace("LOCAL_CLEAR_FAILED: ", "")}). Спробуй видалити ще раз.</p>
           : <p className="feedback error" role="alert">НЕ видалено ({erase.error === "REVISION_CONFLICT" ? "дані змінилися в іншій вкладці — онови сторінку й спробуй ще раз" : erase.error}). Дані лишилися як були.</p>
-        : <p className="feedback" role="status">{erase.done === "learn" ? "Прогрес навчання видалено й перевірено: сховище порожнє." : "Пробні іспити видалено й перевірено: сховище порожнє."}</p>)}
+        : <p className="feedback" role="status">{erase.done === "learn" ? "Прогрес навчання видалено й перевірено: сховище порожнє." : "Симуляції видалено й перевірено: сховище порожнє."}</p>)}
       <p className="muted">Попередня версія застосунку зберігає свій прогрес окремо; тут він не змінюється й не видаляється.</p>
       <div className="actions"><button type="button" className="btn secondary" onClick={onHome}>На головну</button></div>
     </section>

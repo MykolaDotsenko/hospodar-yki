@@ -48,7 +48,7 @@ test("exam rules: the writing editor follows the practice rules — no spellchec
 test("focused mode: inside an attempt no app navigation or settings; «Keskeytä» leaves only when saved and the attempt resumes", async ({ page }) => {
   await start(page, "Говоріння");
   await expect(page.locator("a.brand")).toHaveCount(0);
-  await expect(page.getByTestId("focus-brand")).toContainText("Зосереджений режим репетиції");
+  await expect(page.getByTestId("focus-brand")).toContainText("Зосереджений режим симуляції");
   await expect(page.getByRole("button", { name: "Спокійний режим" })).toHaveCount(0);
   await expect(page.locator("#theme, #font, a[href='#review']")).toHaveCount(0);
   await expect(page.locator("footer")).toContainText("Не є офіційним YKI");                // the disclaimer stays
@@ -130,7 +130,7 @@ test("practice choices: no going back, and a review screen of every task before 
   await page.getByRole("button", { name: "Lopeta koe" }).click();
   await expect(page.getByRole("heading", { name: /Tulokset/ })).toBeVisible();
 
-  await page.getByRole("button", { name: "Нова репетиція" }).click();
+  await page.getByRole("button", { name: "Нова симуляція" }).click();
 
   await page.locator("#ex-setup").waitFor(); await ownSettings(page);
   for (const s of ["Аудіювання", "Письмо", "Говоріння"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
@@ -178,10 +178,10 @@ test("model-answer exposure (MOCK-VID-08): marking that the model answers were w
 
   await page.getByRole("button", { name: "На головну" }).click();
   await page.getByRole("button", { name: "Мої дані: копія й видалення" }).click();
-  await page.getByLabel(/Усі пробні іспити, їхню історію, голосові записи/).check();
+  await page.getByLabel(/Усі симуляції іспиту, їхню історію, голосові записи/).check();
   await page.getByLabel(/введи слово ВИДАЛИТИ/).fill("ВИДАЛИТИ");
-  await page.getByRole("button", { name: /Видалити пробні іспити/ }).click();
-  await expect(page.getByText(/Пробні іспити видалено й перевірено/)).toBeVisible();
+  await page.getByRole("button", { name: /Видалити симуляції/ }).click();
+  await expect(page.getByText(/Симуляції видалено й перевірено/)).toBeVisible();
   expect(await page.evaluate(() => localStorage.getItem("hospodar-yki:web:video-exposure:v1"))).toBeNull();
 });
 

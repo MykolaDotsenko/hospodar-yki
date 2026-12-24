@@ -63,14 +63,14 @@ function Overview({ state, goals, onGoals, onPart, onRehearse, onHome, today, du
   return (
     <section className="panel course" aria-labelledby="yki-title">
       <h1 id="yki-title">Підготовка до YKI</h1>
-      <p>Кожна частина іспиту окремо: що в ній просять, на що зважати, які вправи робити й репетиція лише цієї частини.</p>
+      <p>Кожна частина іспиту окремо: що в ній просять, на що зважати, які вправи робити й симуляція лише цієї частини.</p>
       <ExamDay goals={goals} onGoals={onGoals} today={today} />
       <h2>{rest.length > 0 ? "Твої частини" : "Чотири частини"}</h2>
       {next && <div className="actions"><button type="button" className="btn" data-testid="yki-go" onClick={() => onPart(next)}>Далі: {PART_UK[next]}</button></div>}
       <ul className="choices" aria-label="Частини іспиту">{mine.map(s => row(s))}{rest.map(s => row(s, "не у твоєму плані"))}</ul>
       <h2>{rest.length > 0 ? "Твої частини разом" : "Усі частини разом"}</h2>
       <p>Нові завдання без підказок, одна частина за одною. Відповіді й розбір — наприкінці.</p>
-      <div className="actions"><button type="button" className="btn secondary" data-testid="yki-rehearse-all" onClick={() => onRehearse(null)}>До репетиції: {partsUk(mine)}</button></div>
+      <div className="actions"><button type="button" className="btn secondary" data-testid="yki-rehearse-all" onClick={() => onRehearse(null)}>До симуляції: {partsUk(mine)}</button></div>
       {ykiGeneral && (<>
         <h2>Що відомо про іспит</h2>
         <Bullets items={ykiGeneral.facts_uk} />
@@ -117,12 +117,12 @@ function Part({ skill, state, goals, history, onPart, onTask, onRehearse, onHome
         ))}
       </ul>
       <p className="muted">«Зроблено» — це завершені завдання, а не оцінка. Порядок вільний.</p>
-      <h2>Репетиція лише цієї частини</h2>
+      <h2>Симуляція лише цієї частини</h2>
       <p>{text.rehearsal_uk}</p>
-      <p className="muted" data-testid="yki-rehearsal">{[last ? `Остання репетиція: ${dateUk(last)}.` : null,
-        fresh === null ? null : fresh > 0 ? `Наборів, яких ти ще не бачив(ла): ${fresh}.${untried > 0 ? " Їх небагато, тож спершу спробуй кожен вид вправ." : ""}` : "Нових наборів для цієї частини вже немає: репетиція покаже знайомі завдання."].filter(Boolean).join(" ")}</p>
+      <p className="muted" data-testid="yki-rehearsal">{[last ? `Остання симуляція: ${dateUk(last)}.` : null,
+        fresh === null ? null : fresh > 0 ? `Наборів, яких ти ще не бачив(ла): ${fresh}.${untried > 0 ? " Їх небагато, тож спершу спробуй кожен вид вправ." : ""}` : "Нових наборів для цієї частини вже немає: симуляція покаже знайомі завдання."].filter(Boolean).join(" ")}</p>
       <div className="actions">
-        <button type="button" className="btn secondary" data-testid="yki-rehearse" onClick={() => onRehearse(skill)}>До репетиції: {PART_UK[skill]}</button>
+        <button type="button" className="btn secondary" data-testid="yki-rehearse" onClick={() => onRehearse(skill)}>До симуляції: {PART_UK[skill]}</button>
       </div>
       <div className="actions">
         <button type="button" className="btn secondary" onClick={() => onPart(null)}>До всіх частин</button>
@@ -155,7 +155,7 @@ function ExamDay({ goals, onGoals, today }: { goals: GoalRecord | null; onGoals:
       {day && reg && <li>{reg === "before" ? `Запис відкриється ${dateUk(day.registration_open)} і триватиме до ${dateUk(day.registration_close)}.` : reg === "open" ? `Запис відкрито до ${dateUk(day.registration_close)}.` : `Запис закрито ${dateUk(day.registration_close)}.`}</li>}
       {count.lastNewSet ? <li>Нову вправу варто почати до {dateUk(count.lastNewSet)}: тоді вона встигне повернутися через тиждень.</li>
         : count.daysLeft > 0 && <li>Нова вправа вже не встигне повернутися до іспиту. Краще бери те, що повернулося сьогодні, і знайомі завдання.</li>}
-      {count.lastRehearsal && <li>Репетицію варто почати до {dateUk(count.lastRehearsal)}: тоді через 14 днів перевіриш себе на новому наборі.</li>}
+      {count.lastRehearsal && <li>Симуляцію варто почати до {dateUk(count.lastRehearsal)}: тоді через 14 днів перевіриш себе на новому наборі.</li>}
     </ul>}
     <div className="actions">
       <button type="button" className="btn secondary" onClick={() => edit(true)}>{passed ? "Обрати інший день" : "Змінити день або частини"}</button>
