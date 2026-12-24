@@ -13552,6 +13552,80 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-24-kirje",
+      "checked_at": "2026-12-24",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-24",
+      "scope": [
+        "finnish",
+        "answer_keys",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-24-kirje.md",
+      "not_checked_uk": "Перевірено 12 наборів B2.1 вправи «Від завдання до тексту», крок «Лист і думка: тон і доводи» на сторінці «Письмо» й українські написи екрана. Набори B1 і решту сторінки «Письмо» вичитано раніше. Рівень B2.1 визначено на око. Редактор не користувався словником та програмою розбору форм.",
+      "files": [
+        "learning/exercises/b1/exam-prep/writing-tasks-v1.json",
+        "learning/plans/yki-parts-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/exam-prep/writing-tasks-v1.json",
+          "id": "yt-w-tyo-toisessa-kaupungissa"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/writing-tasks-v1.json",
+          "id": "yt-w-viulun-soitto"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/writing-tasks-v1.json",
+          "id": "yt-w-vuorovastaava"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/writing-tasks-v1.json",
+          "id": "yt-w-lainatut-rahat"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/writing-tasks-v1.json",
+          "id": "yt-w-ryhmatyo"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/writing-tasks-v1.json",
+          "id": "yt-w-kulttuuri-illat"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/writing-tasks-v1.json",
+          "id": "yt-w-vuokrankorotus"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/writing-tasks-v1.json",
+          "id": "yt-w-kaksi-ohjetta"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/writing-tasks-v1.json",
+          "id": "yt-w-liikuntasali"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/writing-tasks-v1.json",
+          "id": "yt-w-niityt"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/writing-tasks-v1.json",
+          "id": "yt-w-maksuton-bussi"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/writing-tasks-v1.json",
+          "id": "yt-w-juomaraha"
+        },
+        {
+          "file": "learning/plans/yki-parts-v1.json",
+          "id": "yki-prep-writing"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

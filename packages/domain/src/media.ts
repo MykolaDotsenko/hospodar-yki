@@ -93,6 +93,15 @@ function hash(s: string): number {
 }
 const hashedOrder = (salt: string, n: number): number[] =>
   Array.from({ length: n }, (_, i) => i).sort((a, b) => hash(`${salt}:${a}`) - hash(`${salt}:${b}`) || a - b);
+/**
+ * The order of a list with several right ones, fixed per id. `hashedOrder` keeps neighbours of the file side by side (0 with 1,
+ * 2 with 3), which is harmless with one key but shows which two belong together; this one swaps place by place instead.
+ */
+export function mixedOrder(id: string, n: number): number[] {
+  const order = Array.from({ length: n }, (_, i) => i);
+  for (let i = n - 1; i > 0; i--) { const j = (hash(`${id}:${i}`) >>> 7) % (i + 1); [order[i], order[j]] = [order[j]!, order[i]!]; }
+  return order;
+}
 export function shuffleOptions<T>(id: string, options: T[], correctIndex: number): { options: T[]; correct_index: number } {
   const order = hashedOrder(id, options.length);
   return { options: order.map(i => options[i]!), correct_index: order.indexOf(correctIndex) };

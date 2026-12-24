@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { advanceExamTask, completeExamTask, createExamTask, discoveryModeNow, discoveryStatus, examTaskDraft, examTaskOf, examTaskOutcomes, latestAnswer, localDate, restoreExamTaskDraft, taskPoints,
+import { advanceExamTask, completeExamTask, createExamTask, discoveryModeNow, discoveryStatus, examTaskDraft, examTaskOf, examTaskOutcomes, latestAnswer, localDate, reasonOrder, restoreExamTaskDraft, taskPoints,
   type ExamTask, type ExamTaskEvent, type ExamTaskInput, type ExamTaskMode, type ExamTaskResult, type ExamTaskSession, type ExamTaskSet, type LearnerState } from "@hospodar/domain";
 import { places } from "../content/places.ts";
 import { writeFailureAdvice } from "../storage/browserStorageHealth.ts";
@@ -86,11 +86,11 @@ export function TaskRead({ task, input, onMark, onTo, texts, problem, button, on
     </form>
   );
 }
-/** The four possible reasons why the weaker answer is weak; two of them matter. */
+/** The four possible reasons why the weaker answer is weak; two of them matter. Shown in an order of their own (`reasonOrder`), not the file's. */
 export function WeakReasons({ set, input, legend, onToggle }: { set: ExamTaskSet; input: ExamTaskInput; legend: string; onToggle: (i: number) => void }) {
   return (
     <fieldset className="choices-set"><legend>{legend}</legend>
-      {set.compare.reasons.map((r, i) => <label key={r.uk} className="radio"><input type="checkbox" checked={input.reasons.includes(i)} onChange={() => onToggle(i)} /> <span><UkWithFi text={r.uk} /></span></label>)}
+      {reasonOrder(set).map(i => <label key={i} className="radio"><input type="checkbox" checked={input.reasons.includes(i)} onChange={() => onToggle(i)} /> <span><UkWithFi text={set.compare.reasons[i]!.uk} /></span></label>)}
     </fieldset>
   );
 }

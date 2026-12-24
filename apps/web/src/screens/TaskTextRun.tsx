@@ -16,6 +16,7 @@ const COPY: TaskCopy = {
   intro: <>
     <p>Знаходиш у завданні все, що просять, пишеш, а потім показуєш це у своєму тексті. Далі порівнюєш слабший і сильніший текст і виправляєш свій.</p>
     <p>Навіщо: у завданні YKI часто кілька прохань, і бали втрачають тоді, коли виконано не всі.</p>
+    <p>Завдання B2.1 складніші: там важать іще й тон, доводи та погляд іншої людини.</p>
   </>,
 };
 
@@ -134,7 +135,7 @@ export function TaskTextRun({ set, mode, preview, onExit, exitLabel = "До сп
 
       {phase === "weak" && (
         <form onSubmit={submitWeak} noValidate>
-          <p>Це інший текст на те саме завдання. Помилок у словах і закінченнях тут немає, але текст слабкий.</p>
+          <p>Це інший текст на те саме завдання. {set.compare.complete ? "У ньому є все, що просили, і помилок у словах та закінченнях немає. І все ж він слабкий." : "Помилок у словах і закінченнях тут немає, але текст слабкий."}</p>
           <TaskAgain task={task} />
           <OwnText fi={set.compare.weaker_fi} />
           <WeakReasons set={set} input={input} legend="Чому він слабкий? Обери дві причини." onToggle={i => toggle("reasons", i)} />
@@ -147,7 +148,7 @@ export function TaskTextRun({ set, mode, preview, onExit, exitLabel = "До сп
         <form onSubmit={submitTake} noValidate>
           <h2>Чому попередній текст слабкий</h2>
           <WeakKey set={set} picked={session.weak!} />
-          <h2>Текст, у якому зроблено все</h2>
+          <h2>{set.compare.complete ? "Сильніший текст на те саме завдання" : "Текст, у якому зроблено все"}</h2>
           <OwnText fi={task.model_fi} />
           <TakeOne set={set} input={input} legend="Що візьмеш звідси у свій текст?" onTake={i => setInput(x => ({ ...x, take: i }))} />
           <p className="muted">Обидва тексти написано для цієї вправи. Це не зразки рівнів YKI.</p>
@@ -159,6 +160,10 @@ export function TaskTextRun({ set, mode, preview, onExit, exitLabel = "До сп
       {phase === "again" && (<>
         <p>Перечитай свій текст і зміни, що хочеш. Перший варіант теж збережеться.</p>
         {taken && <p>Ти береш: <strong lang="fi">{taken.fi}</strong> <span className="muted">— <UkWithFi text={taken.uk} /></span></p>}
+        {set.compare.checks_uk && <div data-testid="own-checks">
+          <h2>Запитай себе про свій текст</h2>
+          <ul>{set.compare.checks_uk.map(c => <li key={c}><UkWithFi text={c} /></li>)}</ul>
+        </div>}
         <OwnTextCues draft={latestAnswer(session).text} kind={clinicKind(set)} now={input.text} />
         <form onSubmit={submitAgain} noValidate>
           <TaskAgain task={task} />

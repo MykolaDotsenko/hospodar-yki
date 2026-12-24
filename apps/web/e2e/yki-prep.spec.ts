@@ -150,7 +150,7 @@ test("level 4 is the learner's own choice: its exercises stand in a group of the
   await open(page);
   await page.getByTestId("yki-writing").click();
   const harder = page.getByRole("list", { name: "Вправи для рівня 4" });
-  await expect(harder.getByRole("button")).toHaveText([/Від свого до загального.*зроблено 0 з 8$/s]);
+  await expect(harder.getByRole("button")).toHaveText([/Від свого до загального.*зроблено 0 з 8$/s, /Лист і думка: тон і доводи.*зроблено 0 з 12$/s]);
   await expect(page.locator("main")).toContainText("Ці вправи складніші. Бери їх, якщо тобі потрібен саме рівень 4.");
   await press(page, "До всіх частин");
   await page.getByTestId("yki-day").click();
@@ -163,7 +163,7 @@ test("level 4 is the learner's own choice: its exercises stand in a group of the
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem("hospodar-yki:web:goals:v1") ?? "{}").exam)).toEqual({ date: null, parts: ["reading", "listening", "writing", "speaking"], target: 4 });
   await page.getByTestId("yki-writing").click();
   await expect(page.locator("main")).toContainText("Тому ці вправи чергуються з рештою.");
-  await expect(harder.getByRole("button")).toHaveCount(1);
+  await expect(harder.getByRole("button")).toHaveCount(2);
   expect(await serious(page)).toEqual([]);
 });
 

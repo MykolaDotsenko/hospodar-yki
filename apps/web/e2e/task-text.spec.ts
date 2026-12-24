@@ -9,7 +9,7 @@ import { expect, test, type Page, openTile } from "./fixtures";
  */
 interface Part { fi: string; point_uk?: string; neutral?: true; letter?: true }
 interface Task { id: string; title_uk: string; parts: Part[]; to: { options_uk: string[]; answer: number; why_uk: string }; words: { fi: string; uk: string }[]; model_fi: string }
-interface Set_ { id: string; title_uk: string; task: Task; compare: { weaker_fi: string; reasons: { uk: string; right: boolean; why_uk: string }[]; take: { fi: string; uk: string }[] }; delayed_check: { task: Task } }
+interface Set_ { id: string; title_uk: string; task: Task; compare: { complete?: true; checks_uk?: string[]; weaker_fi: string; reasons: { uk: string; right: boolean; why_uk: string }[]; take: { fi: string; uk: string }[] }; delayed_check: { task: Task } }
 const { sets } = JSON.parse(readFileSync(new URL("../../../learning/exercises/b1/exam-prep/writing-tasks-v1.json", import.meta.url), "utf8")) as { sets: Set_[] };
 const set = sets.find(s => s.id === "yt-w-uusi-tyo")!;
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
@@ -180,4 +180,42 @@ test("from a task to a text, interrupted: the run and the open text come back; a
   await press(page, "Завершити");
   await expect(page.getByTestId("tasktext-done")).toContainText("Цей набір завершено.");
   expect((await stored(page)).rows.map(r => r.taskId).sort()).toEqual([`${set.id}-1`, `${set.id}-2`]);
+});
+
+test("B2.1: the weaker text does everything asked and still loses on tone and reasons; three questions then lead back to the own text (LEARN-11, writing-revision, prompted-self-repair)", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const harder = sets.find(s => s.id === "yt-w-vuokrankorotus")!, { task, compare } = harder;
+  await page.goto("./");
+  await page.getByTestId("nav-yki").click();
+  await page.getByTestId("yki-writing").click();
+  await page.getByTestId("yki-step-tone").click();
+  await expect(heading(page, "Що просять у завданні?")).toBeVisible();                                 // the step opens its first task at once
+  await openTask(page, harder.id);
+  await read(page, task, points(task));
+  await press(page, "Перевірити");
+  await expect(page.locator(".task-key > li")).toHaveCount(4);
+  await press(page, "Далі: писати");
+  await page.locator("#tt-text").fill("Hyvä Hannu Laakso,\n\nsain ilmoituksenne vuokran noususta. Korotus on minusta liian suuri. Ehdotan, että korotus on kolme prosenttia. Voimmeko keskustella asiasta?\n\nTerveisin\nSasha");
+  await press(page, "Далі: показати в тексті");
+  for (const start of ["Hyvä Hannu Laakso,", "Korotus on minusta", "Ehdotan, että", "Voimmeko keskustella"]) await show(page, start);
+
+  await expect(heading(page, "Слабший текст")).toBeFocused();
+  await expect(main(page)).toContainText("У ньому є все, що просили, і помилок у словах та закінченнях немає. І все ж він слабкий.");
+  for (const hidden of [compare.checks_uk![0]!, compare.reasons[0]!.why_uk, compare.take[0]!.uk]) await expect(main(page)).not.toContainText(hidden);
+  expect(await serious(page)).toEqual([]);
+  for (const r of compare.reasons.filter(x => !x.right)) await page.getByLabel(r.uk).check();
+  await press(page, "Перевірити");
+  await expect(page.locator(".skill-lines").first().locator("li").first()).toContainText("Слабке місце:");
+  await expect(main(page)).toContainText("Це не зразки рівнів YKI.");
+  await expect(main(page)).not.toContainText(compare.checks_uk![0]!);
+  await page.locator("[name=tt-take]").nth(2).check();
+  await press(page, "Далі: мій текст ще раз");
+
+  await expect(heading(page, "Твій текст ще раз")).toBeFocused();
+  await expect(page.getByTestId("own-checks").getByRole("listitem")).toHaveText(compare.checks_uk!);
+  expect(await serious(page)).toEqual([]);
+  await page.locator("#tt-again").fill("Hyvä Hannu Laakso,\n\nymmärrän, että kulut ovat kasvaneet, mutta näin suurta korotusta en voi hyväksyä.");
+  await press(page, "Зберегти й завершити");
+  await expect(page.getByTestId("tasktext-done")).toContainText("за твоєю позначкою: 4 з 4");
+  expect((await stored(page)).rows[0]).toMatchObject({ taskId: `${harder.id}-1`, status: "ungraded" });
 });

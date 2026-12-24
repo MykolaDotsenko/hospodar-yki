@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { advanceExamTask, blankState, completeExamTask, createExamTask, ownSentences, plusLocalDays, taskPoints, type ExamTask, type ExamTaskEvent, type ExamTaskSet } from "@hospodar/domain";
 import { examBank } from "./exam.ts";
-import { TASK_KINDS, writingTaskNext, writingTasks, writingTasksAll } from "./examTasks.ts";
+import { basicWritingTasks, harderWritingTasks, TASK_KINDS, writingTaskNext, writingTasks, writingTasksAll } from "./examTasks.ts";
 import { places } from "./places.ts";
 import { showsDraft } from "./release.ts";
 import { clinicItems } from "./writingClinic.ts";
@@ -13,10 +13,14 @@ const run = (s: ExamTaskSet) => ([{ type: "READ", marked: taskPoints(s.task).map
   { type: "WEAK", reasons: [0, 1] }, { type: "TAKE", which: 0 }, { type: "SKIP" }] as ExamTaskEvent[]).reduce((x, e) => advanceExamTask(x, s, e), createExamTask(s, "discover"));
 
 describe("«Від завдання до тексту» in the app (LEARN-11, yki-constructive-alignment, writing-revision)", () => {
-  it("twelve proofread sets, three of each kind, and every life theme has at least one", () => {
+  it("twelve proofread sets at B1 and twelve at B2.1: three of each kind, and every life theme, at both levels", () => {
     expect(writingTasks.length).toBe(writingTasksAll.length);
-    for (const k of TASK_KINDS) expect(writingTasks.filter(s => s.kind === k.kind), k.kind).toHaveLength(3);
-    expect([...new Set(writingTasks.map(s => s.place))].sort()).toEqual(places.map(p => p.id).sort());
+    expect(writingTasks).toEqual([...basicWritingTasks, ...harderWritingTasks]);                          // the harder ones come after the others
+    for (const level of [basicWritingTasks, harderWritingTasks]) {
+      for (const k of TASK_KINDS) expect(level.filter(s => s.kind === k.kind), k.kind).toHaveLength(3);
+      expect([...new Set(level.map(s => s.place))].sort()).toEqual(places.map(p => p.id).sort());
+    }
+    expect(basicWritingTasks.every(s => s.level === "B1")).toBe(true);
     for (const s of writingTasks) expect(showsDraft(s.id), s.id).toBe(false);
   });
 
@@ -39,12 +43,23 @@ describe("«Від завдання до тексту» in the app (LEARN-11, yk
   it("the stronger text does what it stands for: about as long as such a text is, in several sentences; the weaker one is shorter", () => {
     for (const s of writingTasks) {
       for (const t of both(s)) {
-        const n = wordCount(t.model_fi), [min, max] = s.kind === "opinion" ? [60, 100] : [40, 85];
+        const n = wordCount(t.model_fi), harder = harderWritingTasks.includes(s), [min, max] = s.kind === "opinion" ? (harder ? [95, 120] : [60, 100]) : harder ? [75, 110] : [40, 85];
         expect(n, t.id).toBeGreaterThanOrEqual(min); expect(n, t.id).toBeLessThanOrEqual(max);
         expect(ownSentences(t.model_fi).length, t.id).toBeGreaterThan(taskPoints(t).length);
       }
       expect(wordCount(s.compare.weaker_fi), s.id).toBeLessThan(wordCount(s.task.model_fi));
     }
+  });
+
+  it("B2.1: four things are asked, the weaker text does them all and is still short on reasons or tone, and three questions lead back to the own text (writing-revision, prompted-self-repair)", () => {
+    for (const s of harderWritingTasks) {
+      for (const t of both(s)) expect(taskPoints(t).length, t.id).toBe(t.parts.some(p => p.letter) ? 3 : 4);  // a letter brings its own three questions
+      expect(s.compare.complete, s.id).toBe(true);
+      expect(s.compare.checks_uk, s.id).toHaveLength(3);
+      for (const c of s.compare.checks_uk!) expect(c, s.id).toMatch(/^Чи .+\?$/u);
+      expect(ownSentences(s.compare.weaker_fi).length, s.id).toBeGreaterThan(taskPoints(s.task).length);
+    }
+    for (const s of basicWritingTasks) expect([s.compare.complete, s.compare.checks_uk], s.id).toEqual([undefined, undefined]);
   });
 
   it("beside the writing workshop stands one task: one due today first, else the next new one, else nothing; in its place it stands under writing", () => {
