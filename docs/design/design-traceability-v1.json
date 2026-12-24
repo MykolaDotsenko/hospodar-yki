@@ -1084,6 +1084,14 @@
         {
           "file": "apps/web/e2e/research-design.spec.ts",
           "contains": "internal requirement id shown to the learner"
+        },
+        {
+          "file": "apps/web/e2e/opening.spec.ts",
+          "contains": "a screen whose file does not arrive: the app stays, names it and offers to try again; the other sections still open"
+        },
+        {
+          "file": "apps/web/e2e/opening.spec.ts",
+          "contains": "the browser refuses the storage: no tile that leads to an empty page and no «Навчання працює», but the reason, what to check and a new try"
         }
       ]
     },
@@ -8476,6 +8484,14 @@
         {
           "file": "apps/web/src/storage/learnerRepository.test.ts",
           "contains": "errors are typed StorageError"
+        },
+        {
+          "file": "apps/web/e2e/opening.spec.ts",
+          "contains": "the browser's storage does not answer: after some seconds Home says so, says that nothing was deleted, and «Спробувати ще раз» opens it"
+        },
+        {
+          "file": "apps/web/e2e/opening.spec.ts",
+          "contains": "the browser refuses the storage: no tile that leads to an empty page and no «Навчання працює», but the reason, what to check and a new try"
         }
       ]
     },

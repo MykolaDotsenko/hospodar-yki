@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { examParts as partsOf, partProgress, YKI_SKILLS, type GoalRecord, type LearnerState, type OwnWordInput } from "@hospodar/domain";
 import { LearnScreen } from "./screens/LearnScreen.tsx";
 import { HomeScreen } from "./screens/HomeScreen.tsx";
@@ -11,6 +11,7 @@ import type { WordStore } from "./storage/wordStore.ts";
 import { studyWords } from "./content/myWords.ts";
 import { useWords } from "./ui/useWords.ts";
 import { lazyPart } from "./ui/lazyPart.ts";
+import { NotLoaded, NotRead, Opening } from "./ui/Opening.tsx";
 import { WordSaverContext } from "./ui/wordSaver.ts";
 import { MissionScreen } from "./screens/MissionScreen.tsx";
 import { ImportScreen } from "./screens/ImportScreen.tsx";
@@ -87,30 +88,33 @@ type View = "learn" | "words" | "course" | "yki" | "library" | "meaning" | "disc
 /**
  * Screens most learners do not open on every visit load on demand, so the first screen starts faster: the exam engine
  * (XState, exam screens), the media library (with its link catalog) and the reviewer workspace (beta only). The
- * offline app shell still precaches every chunk, so they open offline too (WEB-05).
+ * offline app shell still precaches every chunk, so they open offline too (WEB-05). A file that does not arrive before
+ * that leaves the app standing: the screen says so and offers to try again (ui/Opening.tsx).
  */
-const ExamScreen = lazy(() => import("./screens/ExamScreen.tsx").then(m => ({ default: m.ExamScreen })));
-const MediaScreen = lazy(() => import("./screens/MediaScreen.tsx").then(m => ({ default: m.MediaScreen })));
-const SoundScreen = lazy(() => import("./screens/SoundRun.tsx").then(m => ({ default: m.SoundScreen })));
-const LongReadingScreen = lazy(() => import("./screens/LongReadingScreen.tsx").then(m => ({ default: m.LongReadingScreen })));
-const SceneScreen = lazy(() => import("./screens/SceneRun.tsx").then(m => ({ default: m.SceneScreen })));
-const VoiceScreen = lazy(() => import("./screens/VoiceRun.tsx").then(m => ({ default: m.VoiceScreen })));
-const BriefScreen = lazy(() => import("./screens/BriefRun.tsx").then(m => ({ default: m.BriefScreen })));
-const ToldScreen = lazy(() => import("./screens/ToldRun.tsx").then(m => ({ default: m.ToldScreen })));
-const CallScreen = lazy(() => import("./screens/CallRun.tsx").then(m => ({ default: m.CallScreen })));
-const PacksScreen = lazy(() => import("./screens/PacksScreen.tsx").then(m => ({ default: m.PacksScreen })));
-const TwiceScreen = lazy(() => import("./screens/TwiceRun.tsx").then(m => ({ default: m.TwiceScreen })));
-const ListenersScreen = lazy(() => import("./screens/TwoListenersRun.tsx").then(m => ({ default: m.ListenersScreen })));
-const TaskSpeakScreen = lazy(() => import("./screens/TaskSpeakRun.tsx").then(m => ({ default: m.TaskSpeakScreen })));
-const TaskTextScreen = lazy(() => import("./screens/TaskTextRun.tsx").then(m => ({ default: m.TaskTextScreen })));
-const LetterPhraseScreen = lazy(() => import("./screens/LetterPhraseRun.tsx").then(m => ({ default: m.LetterPhraseScreen })));
-const ViewsScreen = lazy(() => import("./screens/ViewsRun.tsx").then(m => ({ default: m.ViewsScreen })));
-const FastScreen = lazy(() => import("./screens/FastRun.tsx").then(m => ({ default: m.FastScreen })));
-const GeneralScreen = lazy(() => import("./screens/GeneralRun.tsx").then(m => ({ default: m.GeneralScreen })));
-const WordsScreen = lazy(() => import("./screens/WordsScreen.tsx").then(m => ({ default: m.WordsScreen })));
-const ReviewerScreen = lazy(() => import("./screens/ReviewerScreen.tsx").then(m => ({ default: m.ReviewerScreen })));
+const ExamScreen = lazyPart(() => import("./screens/ExamScreen.tsx").then(m => m.ExamScreen), NotLoaded);
+const MediaScreen = lazyPart(() => import("./screens/MediaScreen.tsx").then(m => m.MediaScreen), NotLoaded);
+const SoundScreen = lazyPart(() => import("./screens/SoundRun.tsx").then(m => m.SoundScreen), NotLoaded);
+const LongReadingScreen = lazyPart(() => import("./screens/LongReadingScreen.tsx").then(m => m.LongReadingScreen), NotLoaded);
+const SceneScreen = lazyPart(() => import("./screens/SceneRun.tsx").then(m => m.SceneScreen), NotLoaded);
+const VoiceScreen = lazyPart(() => import("./screens/VoiceRun.tsx").then(m => m.VoiceScreen), NotLoaded);
+const BriefScreen = lazyPart(() => import("./screens/BriefRun.tsx").then(m => m.BriefScreen), NotLoaded);
+const ToldScreen = lazyPart(() => import("./screens/ToldRun.tsx").then(m => m.ToldScreen), NotLoaded);
+const CallScreen = lazyPart(() => import("./screens/CallRun.tsx").then(m => m.CallScreen), NotLoaded);
+const PacksScreen = lazyPart(() => import("./screens/PacksScreen.tsx").then(m => m.PacksScreen), NotLoaded);
+const TwiceScreen = lazyPart(() => import("./screens/TwiceRun.tsx").then(m => m.TwiceScreen), NotLoaded);
+const ListenersScreen = lazyPart(() => import("./screens/TwoListenersRun.tsx").then(m => m.ListenersScreen), NotLoaded);
+const TaskSpeakScreen = lazyPart(() => import("./screens/TaskSpeakRun.tsx").then(m => m.TaskSpeakScreen), NotLoaded);
+const TaskTextScreen = lazyPart(() => import("./screens/TaskTextRun.tsx").then(m => m.TaskTextScreen), NotLoaded);
+const LetterPhraseScreen = lazyPart(() => import("./screens/LetterPhraseRun.tsx").then(m => m.LetterPhraseScreen), NotLoaded);
+const ViewsScreen = lazyPart(() => import("./screens/ViewsRun.tsx").then(m => m.ViewsScreen), NotLoaded);
+const FastScreen = lazyPart(() => import("./screens/FastRun.tsx").then(m => m.FastScreen), NotLoaded);
+const GeneralScreen = lazyPart(() => import("./screens/GeneralRun.tsx").then(m => m.GeneralScreen), NotLoaded);
+const WordsScreen = lazyPart(() => import("./screens/WordsScreen.tsx").then(m => m.WordsScreen), NotLoaded);
+const ReviewerScreen = lazyPart(() => import("./screens/ReviewerScreen.tsx").then(m => m.ReviewerScreen), NotLoaded);
 const WordCatcher = lazyPart(() => import("./ui/WordCatcher.tsx").then(m => m.WordCatcher), () => null);
-const loadingScreen = <p className="muted" role="status">Відкриваю…</p>;
+const loadingScreen = <Opening />;
+/** Screens that open without the learning progress: the simulation has a store of its own. */
+const NO_PROGRESS: readonly View[] = ["exam", "offline", "review"];
 
 /** The reviewer workspace exists only in beta builds. */
 const initialView = (): View => (location.hash === "#review" && !IN_RELEASE ? "review" : "home");
@@ -248,7 +252,7 @@ export function App({ repository, examRepository, voiceStore, wordStore, markUrl
   const [goals, setGoals] = useState<GoalRecord | null>(readGoals);
   const examParts = prep ? [prep] : courseFrom === PLAN_MARK ? partsOf(goals?.exam) : undefined;
   useEffect(() => onGoalsChanged(() => setGoals(readGoals())), []);
-  const [loadError, setLoadError] = useState<string | null>(null);
+  const [notRead, setNotRead] = useState(false);
   const [appearance, setAppearance] = useState<Appearance>(readAppearance);
   useEffect(() => { applyAppearance(appearance); }, [appearance]);
   const [theme, setTheme] = useState<Theme>(readTheme);
@@ -266,7 +270,7 @@ export function App({ repository, examRepository, voiceStore, wordStore, markUrl
   useEffect(() => onUpdateReady(setUpdateReady), []);
 
   useEffect(() => {
-    repository.read().then(setSnapshot, e => setLoadError(String(e?.code ?? e)));
+    repository.read().then(setSnapshot, () => setNotRead(true));
   }, [repository]);
   // Home, «03 · Симуляція YKI» (TZ-EXAM-19): the rehearsal history and an open rehearsal, read from the exam's own store
   // (never LEARN storage) each time Home or «Підготовка до YKI» opens. The first Home waits for it briefly so the entry does not grow under the
@@ -336,17 +340,17 @@ export function App({ repository, examRepository, voiceStore, wordStore, markUrl
           <p className="plan-back scenario-banner" role="note" data-testid="yki-banner"><strong>Підготовка до YKI · День іспиту.</strong>{" "}
             <button type="button" className="link-btn" onClick={courseBack!.go}>Назад до сторінки</button></p>
         )}
-        {loadError && <p className="feedback error" role="alert">Не вдалося прочитати локальний прогрес ({loadError}). Навчання працює, але нічого не буде збережено.</p>}
+        {notRead && !NO_PROGRESS.includes(view) && <NotRead />}
         {view === "home" && IN_RELEASE && (
           <p className="feedback" role="status" data-testid="release-notice">Збірка випуску: завдань у ній зараз {RELEASED_TASKS}.
             {RELEASED_TASKS === 0 && " Поки що жодного — розділи покажуть «Тут ще порожньо»."}</p>
         )}
         {/* Home appears whole once the progress is read: drawn before, its tiles slid down under the learner's finger as the
             plan, the guide and the goal arrived above them (a tap meant for one tile hit another, or nothing). */}
-        {view === "home" && ((snapshot || loadError) && examCycle !== undefined && (words.loaded || words.failed) ? <HomeScreen state={snapshot?.state ?? null} go={v => goTo(v)}
+        {view === "home" && !notRead && (snapshot && examCycle !== undefined && (words.loaded || words.failed) ? <HomeScreen state={snapshot.state} go={v => goTo(v)}
           session={session} onSession={setSession} start={(v, id, course) => goTo(v, id, false, null, course ?? null)} goals={goals} onGoals={setGoals} examCycle={examCycle} words={allWords} /> : loadingScreen)}
-        {view === "learn" && (snapshot && (words.loaded || words.failed) ? <LearnScreen state={snapshot.state} guide={showGuide} go={v => goTo(v)} openPlace={id => { setPlace(id); goTo("place"); }} onHome={() => goTo("home")}
-          goals={goals} words={allWords} /> : !loadError && loadingScreen)}
+        {view === "learn" && !notRead && (snapshot && (words.loaded || words.failed) ? <LearnScreen state={snapshot.state} guide={showGuide} go={v => goTo(v)} openPlace={id => { setPlace(id); goTo("place"); }} onHome={() => goTo("home")}
+          goals={goals} words={allWords} /> : loadingScreen)}
         {view === "place" && place && snapshot && <PlaceScreen id={place} state={snapshot.state} guide={showGuide} onHome={() => goTo("home")}
           words={EMPTY_IN_RELEASE.words || !words.loaded ? null : { list: allWords, open: () => goTo("words", `set:${place}`) }}
           open={(v, id, note) => goTo(v, id, false,
