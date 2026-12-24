@@ -165,7 +165,7 @@ export function ExamVoice({ item, session, revision, voiceStore, send, disabled,
       <label className="radio" data-system-notice lang="uk">
         <input type="checkbox" checked={session.voiceConsent} disabled={disabled || recording || (session.voiceConsent && hasStored)}
           onChange={e => send({ type: "CONSENT", consent: e.target.checked, now: Date.now() })} />
-        <span>Зберігати мої голосові записи в цьому браузері, доки я їх не видалю або не почну нову репетицію.</span>
+        <span>Зберігати мої голосові записи в цьому браузері, доки я їх не видалю або не почну нову симуляцію.</span>
       </label>
       {session.voiceConsent && hasStored && <p className="muted" data-system-notice lang="uk">Щоб відкликати згоду, спершу видали збережені записи.</p>}
       {windows && !recording && timedStart === null && (

@@ -3,7 +3,7 @@
 
 Every text is synthesized sentence by sentence and joined with short silences at an unchanged speed: one OGG/Vorbis file
 per recording in assets/audio/short-recordings/ and assets/audio/told-stories/, one per line of a call in
-assets/audio/phone-calls/. The manifest of each folder keeps where
+assets/audio/phone-calls/, assets/audio/task-answers/. The manifest of each folder keeps where
 each sentence starts and ends, so a learner who missed something hears that sentence again and not the whole recording.
 The banks write numbers as words, so what is printed is what is said.
 
@@ -69,7 +69,11 @@ CALLS = Collection("learning/exercises/b1/speaking/phone-calls-v1.json", "assets
                    "The partner's lines of the phone calls of LEARN «Розмова телефоном», one recording for each line. Not an exam recording.",
                    f"One synthetic voice speaks for every partner: {LIMITS}",
                    lambda s: [{"id": f"{c['id']}-r{n}", "text_fi": t["partner_fi"]} for c in (s["call"], s["delayed_check"]["call"]) for n, t in enumerate(c["turns"], 1)])
-COLLECTIONS = (BRIEFS, STORIES, CALLS)
+ANSWERS = Collection("learning/exercises/b1/exam-prep/speaking-tasks-v1.json", "assets/audio/task-answers", "tts_task_answers", "possible answers to speaking tasks", "task-answer", (12, 60),
+                     "A possible answer to each speaking situation of LEARN «Від завдання до відповіді», heard only after the learner's own. Not an exam recording and not a sample of a YKI level.",
+                     f"One synthetic voice speaks for every learner's answer: {LIMITS}",
+                     lambda s: [{"id": t["id"], "text_fi": t["model_fi"]} for t in (s["task"], s["delayed_check"]["task"])])
+COLLECTIONS = (BRIEFS, STORIES, CALLS, ANSWERS)
 
 
 def sentences(text: str) -> list[str]:

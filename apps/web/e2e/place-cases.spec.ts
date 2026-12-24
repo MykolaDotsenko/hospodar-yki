@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { readFileSync } from "node:fs";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, type Page, openTile, tileSays } from "./fixtures";
 
 /** «Де, звідки, куди» (contrast-uk-fi, explicit-context-grammar; M01, IV2-04, IV2-AC-08): a place form built from the verb's question and the type of place. */
 type Relation = "in" | "from" | "into"; type Series = "inner" | "outer";
@@ -25,7 +25,7 @@ const rule = (page: Page) => page.locator(".discovery-rule").filter({ visible: t
 
 async function open(page: Page) {
   await page.goto("./");
-  await page.getByTestId("nav-meaning").click();
+  await openTile(page, "nav-meaning");
   const group = page.getByTestId("meaning-place");
   if (await group.getAttribute("open") === null) await group.locator("summary").click();
 }
@@ -109,7 +109,7 @@ test("place builder: the cards fall away after four words, an own explanation co
   // the same step after a reload, with the explanation still there
   await page.getByLabel(/Твій текст фінською/).fill("Unohdin avaimet kotiin.");
   await page.reload();
-  await page.getByTestId("nav-meaning").click();
+  await openTile(page, "nav-meaning");
   await row(page).click();
   await expect(page.getByTestId("stem-explained")).toContainText("Бо рукавички потрапили туди.");
   await expect(page.getByLabel(/Твій текст фінською/)).toHaveValue("Unohdin avaimet kotiin.");
@@ -132,8 +132,8 @@ test("place builder: seven days later four new sentences without cards, and no v
 
   await page.clock.setFixedTime(new Date("2026-12-30T09:00:00+02:00"));
   await page.reload();
-  await expect(page.getByTestId("nav-meaning")).toContainText("на сьогодні: 1");
-  await page.getByTestId("nav-meaning").click();
+  await tileSays(page, "nav-meaning", "на сьогодні: 1");
+  await openTile(page, "nav-meaning");
   await row(page).click();
   const words = set.delayed_check.words;
   for (const [i, w] of words.entries()) {

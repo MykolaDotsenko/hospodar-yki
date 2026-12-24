@@ -1,0 +1,1033 @@
+{
+  "schema_version": "1.0.0",
+  "purpose": "A possible answer to each speaking situation of LEARN «Від завдання до відповіді», heard only after the learner's own. Not an exam recording and not a sample of a YKI level.",
+  "texts": "learning/exercises/b1/exam-prep/speaking-tasks-v1.json",
+  "synthetic": true,
+  "speakers": 1,
+  "checked_by_ear": false,
+  "voice": {
+    "name": "Piper fi-harri-low",
+    "model_sha256": "208847719a1906e2af69dfabc3be4f192536beb1394e253e294690a8ea239853",
+    "sample_rate_hz": 16000,
+    "source": "https://github.com/rhasspy/piper/releases/tag/v0.0.2",
+    "dataset_licence": "CC0-1.0"
+  },
+  "limits": "One synthetic voice speaks for every learner's answer: this is not multi-talker audio and has no background noise. Nobody has listened to these files; a mispronounced word is possible.",
+  "sentences": "[start, end] of each sentence in seconds, in the order of the text",
+  "total_seconds": 709.69,
+  "total_bytes": 3425658,
+  "items": [
+    {
+      "id": "yt-s-ensiapu-1",
+      "level": "B1",
+      "path": "assets/audio/task-answers/yt-s-ensiapu-1.ogg",
+      "duration_seconds": 29.55,
+      "bytes": 144831,
+      "sha256": "ef6274181fe4cd41371dc7c17ee32a3a1b8a238ae92d5c5b8e524d1896262df4",
+      "text_sha256": "85dedec6e0864cf97e46f00ae86ea0f3764ac0027e5f7ea4158203d18f63af32",
+      "sentences": [
+        [
+          0.0,
+          2.38
+        ],
+        [
+          2.83,
+          9.6
+        ],
+        [
+          10.05,
+          14.02
+        ],
+        [
+          14.47,
+          16.82
+        ],
+        [
+          17.27,
+          22.36
+        ],
+        [
+          22.81,
+          26.59
+        ],
+        [
+          27.04,
+          29.55
+        ]
+      ]
+    },
+    {
+      "id": "yt-s-ensiapu-2",
+      "level": "B1",
+      "path": "assets/audio/task-answers/yt-s-ensiapu-2.ogg",
+      "duration_seconds": 28.19,
+      "bytes": 137171,
+      "sha256": "d49a7de39877df5fc7ee20023c2389531fd3c389b27c62116a6b24cddf605115",
+      "text_sha256": "f70dbfd50b231887a657fed42bd157296bc24f42ab364d6d3658a0c5f6304b8b",
+      "sentences": [
+        [
+          0.0,
+          3.44
+        ],
+        [
+          3.89,
+          8.96
+        ],
+        [
+          9.41,
+          14.53
+        ],
+        [
+          14.98,
+          17.86
+        ],
+        [
+          18.31,
+          22.41
+        ],
+        [
+          22.86,
+          25.03
+        ],
+        [
+          25.48,
+          28.19
+        ]
+      ]
+    },
+    {
+      "id": "yt-s-tallinna-1",
+      "level": "B1",
+      "path": "assets/audio/task-answers/yt-s-tallinna-1.ogg",
+      "duration_seconds": 31.05,
+      "bytes": 149453,
+      "sha256": "188201fb5ace204895d6025314c9a9d94dfc34169b2378eae5a237d9f3217476",
+      "text_sha256": "640de7de14868b3206fa98c1b32b0bc48d214422712cee01d52a4822d5b7c140",
+      "sentences": [
+        [
+          0.0,
+          9.26
+        ],
+        [
+          9.71,
+          12.15
+        ],
+        [
+          12.6,
+          14.48
+        ],
+        [
+          14.93,
+          20.84
+        ],
+        [
+          21.29,
+          23.08
+        ],
+        [
+          23.53,
+          29.02
+        ],
+        [
+          29.47,
+          31.05
+        ]
+      ]
+    },
+    {
+      "id": "yt-s-tallinna-2",
+      "level": "B1",
+      "path": "assets/audio/task-answers/yt-s-tallinna-2.ogg",
+      "duration_seconds": 31.56,
+      "bytes": 155020,
+      "sha256": "73a17f02eed9e6834ad36a5acf4b9008bc0343dde7bce6d20bfa2fed6d078f60",
+      "text_sha256": "7ff1029eca62f8e39ee56858956cd277cf083e75d7865c25607b22d053d2beba",
+      "sentences": [
+        [
+          0.0,
+          4.26
+        ],
+        [
+          4.71,
+          7.99
+        ],
+        [
+          8.44,
+          14.5
+        ],
+        [
+          14.95,
+          20.45
+        ],
+        [
+          20.9,
+          27.13
+        ],
+        [
+          27.58,
+          30.23
+        ],
+        [
+          30.68,
+          31.56
+        ]
+      ]
+    },
+    {
+      "id": "yt-s-talkoot-1",
+      "level": "B1",
+      "path": "assets/audio/task-answers/yt-s-talkoot-1.ogg",
+      "duration_seconds": 30.51,
+      "bytes": 141976,
+      "sha256": "1928eed2d918166d6a87163d2492dcf8e2cbb2365951a551e87c57c967c44c2c",
+      "text_sha256": "4d09ee42248fb91f2d0898aa86b3f8de40ddeb85933761c41eee6ffb8c56f029",
+      "sentences": [
+        [
+          0.0,
+          1.06
+        ],
+        [
+          1.51,
+          4.16
+        ],
+        [
+          4.61,
+          5.59
+        ],
+        [
+          6.04,
+          9.93
+        ],
+        [
+          10.38,
+          14.76
+        ],
+        [
+          15.21,
+          17.43
+        ],
+        [
+          17.88,
+          19.82
+        ],
+        [
+          20.27,
+          22.64
+        ],
+        [
+          23.09,
+          28.61
+        ],
+        [
+          29.06,
+          30.51
+        ]
+      ]
+    },
+    {
+      "id": "yt-s-talkoot-2",
+      "level": "B1",
+      "path": "assets/audio/task-answers/yt-s-talkoot-2.ogg",
+      "duration_seconds": 25.93,
+      "bytes": 126667,
+      "sha256": "1841b0fc30b28cc11fa7dbb26296664837de5687aaf1a84038af5984cda636b4",
+      "text_sha256": "9c805190a92407cdadcb674f0600c2bb988540931f471cb038e9be8375e02f2b",
+      "sentences": [
+        [
+          0.0,
+          2.64
+        ],
+        [
+          3.09,
+          7.03
+        ],
+        [
+          7.48,
+          12.48
+        ],
+        [
+          12.93,
+          18.02
+        ],
+        [
+          18.47,
+          23.53
+        ],
+        [
+          23.98,
+          25.93
+        ]
+      ]
+    },
+    {
+      "id": "yt-s-tiskit-1",
+      "level": "B1",
+      "path": "assets/audio/task-answers/yt-s-tiskit-1.ogg",
+      "duration_seconds": 27.66,
+      "bytes": 131646,
+      "sha256": "0b79c2abae826e78a84eac9470a3fb2fd1150c5f5bfd0b333084741ffeae62c0",
+      "text_sha256": "6fb55d844ed6e77b5c4bde67a544641e1816cc1f6b907258820367907c8c12fa",
+      "sentences": [
+        [
+          0.0,
+          2.48
+        ],
+        [
+          2.93,
+          5.22
+        ],
+        [
+          5.67,
+          12.5
+        ],
+        [
+          12.95,
+          17.94
+        ],
+        [
+          18.39,
+          20.15
+        ],
+        [
+          20.6,
+          25.77
+        ],
+        [
+          26.22,
+          27.66
+        ]
+      ]
+    },
+    {
+      "id": "yt-s-tiskit-2",
+      "level": "B1",
+      "path": "assets/audio/task-answers/yt-s-tiskit-2.ogg",
+      "duration_seconds": 29.88,
+      "bytes": 145107,
+      "sha256": "a2a4a5902dd217cedb8a98960fb128117f34cd840280eade29d12aff26815262",
+      "text_sha256": "5103ce1681e1d5afa0aadbbd227fc8a2f5531d3264bbb4c8edbb291ef33995ed",
+      "sentences": [
+        [
+          0.0,
+          5.34
+        ],
+        [
+          5.79,
+          8.99
+        ],
+        [
+          9.44,
+          11.14
+        ],
+        [
+          11.59,
+          16.65
+        ],
+        [
+          17.1,
+          20.34
+        ],
+        [
+          20.79,
+          23.96
+        ],
+        [
+          24.41,
+          29.88
+        ]
+      ]
+    },
+    {
+      "id": "yt-s-tapaaminen-1",
+      "level": "B1",
+      "path": "assets/audio/task-answers/yt-s-tapaaminen-1.ogg",
+      "duration_seconds": 25.81,
+      "bytes": 123450,
+      "sha256": "a84574760803b8c70ee6e30a5c4e3cc1a9cd687c19f8c2f77387a7e422ac8b1f",
+      "text_sha256": "ca0b51ab2047525df5ae894d47e3b54bdf9c043f908a7bb7e6a5bfb66c57644e",
+      "sentences": [
+        [
+          0.0,
+          0.9
+        ],
+        [
+          1.35,
+          2.88
+        ],
+        [
+          3.33,
+          6.76
+        ],
+        [
+          7.21,
+          11.65
+        ],
+        [
+          12.1,
+          14.09
+        ],
+        [
+          14.54,
+          18.68
+        ],
+        [
+          19.13,
+          21.13
+        ],
+        [
+          21.58,
+          23.5
+        ],
+        [
+          23.95,
+          25.81
+        ]
+      ]
+    },
+    {
+      "id": "yt-s-tapaaminen-2",
+      "level": "B1",
+      "path": "assets/audio/task-answers/yt-s-tapaaminen-2.ogg",
+      "duration_seconds": 26.49,
+      "bytes": 127194,
+      "sha256": "200677d3aeb0fdea0746e4a04a72319f59133c50b37393b26881e6c55cd7caa7",
+      "text_sha256": "ea50dfb72a057e0acd11df315af07f73fb058bd76efbfaa71004fbaf0f8c75bd",
+      "sentences": [
+        [
+          0.0,
+          0.86
+        ],
+        [
+          1.31,
+          4.18
+        ],
+        [
+          4.63,
+          6.45
+        ],
+        [
+          6.9,
+          12.84
+        ],
+        [
+          13.29,
+          15.72
+        ],
+        [
+          16.17,
+          18.54
+        ],
+        [
+          18.99,
+          23.07
+        ],
+        [
+          23.52,
+          26.49
+        ]
+      ]
+    },
+    {
+      "id": "yt-s-siivous-1",
+      "level": "B1",
+      "path": "assets/audio/task-answers/yt-s-siivous-1.ogg",
+      "duration_seconds": 30.35,
+      "bytes": 148615,
+      "sha256": "f49d6b36b5f872dd9c84aaa3c50db6eac534c8315374a156f9f8b2ac70137577",
+      "text_sha256": "4c00401e41c40016c3d8e79ab259f32fa9e92b84d257b27d5d68cf00b602933b",
+      "sentences": [
+        [
+          0.0,
+          2.11
+        ],
+        [
+          2.56,
+          7.68
+        ],
+        [
+          8.13,
+          13.92
+        ],
+        [
+          14.37,
+          17.05
+        ],
+        [
+          17.5,
+          21.62
+        ],
+        [
+          22.07,
+          25.72
+        ],
+        [
+          26.17,
+          30.35
+        ]
+      ]
+    },
+    {
+      "id": "yt-s-siivous-2",
+      "level": "B1",
+      "path": "assets/audio/task-answers/yt-s-siivous-2.ogg",
+      "duration_seconds": 33.26,
+      "bytes": 163381,
+      "sha256": "280e7b8f346b1b2c77c53b2e61866e7afe43a74c79395291998ac8b71b25f9b5",
+      "text_sha256": "6f70dbd453ee0a771d958bc7d013de8148fac0bca5afbba350ed2027c10c1e99",
+      "sentences": [
+        [
+          0.0,
+          1.7
+        ],
+        [
+          2.15,
+          7.3
+        ],
+        [
+          7.75,
+          13.84
+        ],
+        [
+          14.29,
+          17.57
+        ],
+        [
+          18.02,
+          23.16
+        ],
+        [
+          23.61,
+          27.71
+        ],
+        [
+          28.16,
+          30.01
+        ],
+        [
+          30.46,
+          33.26
+        ]
+      ]
+    },
+    {
+      "id": "yt-s-kansalaisuus-1",
+      "level": "B1",
+      "path": "assets/audio/task-answers/yt-s-kansalaisuus-1.ogg",
+      "duration_seconds": 25.45,
+      "bytes": 121438,
+      "sha256": "4e04cb9e20980c5b66ab796f7187ceaba9b155f02e69d05fcfe291de46907886",
+      "text_sha256": "a05bc574b0e7680682ec90b6e4601e01a6b2894430a8de6a5a64d89b468df07a",
+      "sentences": [
+        [
+          0.0,
+          0.8
+        ],
+        [
+          1.25,
+          3.14
+        ],
+        [
+          3.59,
+          5.67
+        ],
+        [
+          6.12,
+          8.36
+        ],
+        [
+          8.81,
+          16.06
+        ],
+        [
+          16.51,
+          18.23
+        ],
+        [
+          18.68,
+          20.11
+        ],
+        [
+          20.56,
+          25.45
+        ]
+      ]
+    },
+    {
+      "id": "yt-s-kansalaisuus-2",
+      "level": "B1",
+      "path": "assets/audio/task-answers/yt-s-kansalaisuus-2.ogg",
+      "duration_seconds": 27.39,
+      "bytes": 128865,
+      "sha256": "18639711f7dcef36f3da60b01ae8d1fb2128e54374a1937e31f211d4d5740eaf",
+      "text_sha256": "e5397aa0b480190f7549c260d5131135159d5cf03d6abcabed9a2cc008b0d682",
+      "sentences": [
+        [
+          0.0,
+          0.98
+        ],
+        [
+          1.43,
+          4.66
+        ],
+        [
+          5.11,
+          6.44
+        ],
+        [
+          6.89,
+          8.52
+        ],
+        [
+          8.97,
+          13.3
+        ],
+        [
+          13.75,
+          18.38
+        ],
+        [
+          18.83,
+          21.85
+        ],
+        [
+          22.3,
+          24.35
+        ],
+        [
+          24.8,
+          27.39
+        ]
+      ]
+    },
+    {
+      "id": "yt-s-elakkeelle-1",
+      "level": "B1+",
+      "path": "assets/audio/task-answers/yt-s-elakkeelle-1.ogg",
+      "duration_seconds": 31.6,
+      "bytes": 152906,
+      "sha256": "45a233c847be6cd905be0809367ccf90355db4abc745b82b2981d71628e5701d",
+      "text_sha256": "58226155f5ebe4facd4a7a49d3265b7d4b8a4ada6e8900d50f32d9afb0a40a73",
+      "sentences": [
+        [
+          0.0,
+          1.14
+        ],
+        [
+          1.59,
+          4.69
+        ],
+        [
+          5.14,
+          8.82
+        ],
+        [
+          9.27,
+          14.52
+        ],
+        [
+          14.97,
+          16.17
+        ],
+        [
+          16.62,
+          23.11
+        ],
+        [
+          23.56,
+          29.36
+        ],
+        [
+          29.81,
+          31.6
+        ]
+      ]
+    },
+    {
+      "id": "yt-s-elakkeelle-2",
+      "level": "B1+",
+      "path": "assets/audio/task-answers/yt-s-elakkeelle-2.ogg",
+      "duration_seconds": 30.33,
+      "bytes": 148378,
+      "sha256": "38411bbbae401b7794df3a7d55e67da0eb680887567e42172c552e29f09313bb",
+      "text_sha256": "4629cc4114fe8dd3bb7bb99be7b018c5c2dd5f8047e212ea8162fc06a4ed7cc3",
+      "sentences": [
+        [
+          0.0,
+          2.78
+        ],
+        [
+          3.23,
+          5.59
+        ],
+        [
+          6.04,
+          10.18
+        ],
+        [
+          10.63,
+          16.33
+        ],
+        [
+          16.78,
+          20.5
+        ],
+        [
+          20.95,
+          22.44
+        ],
+        [
+          22.89,
+          27.15
+        ],
+        [
+          27.6,
+          30.33
+        ]
+      ]
+    },
+    {
+      "id": "yt-s-nayttely-1",
+      "level": "B1",
+      "path": "assets/audio/task-answers/yt-s-nayttely-1.ogg",
+      "duration_seconds": 24.01,
+      "bytes": 114380,
+      "sha256": "937683314cc28b390b4cac173e1b97db0ed39b7e089e43272b80d47f92f6af7b",
+      "text_sha256": "693199beec25706bbf279bb2e7f71f290ac41416c67a405337de5696aa954bce",
+      "sentences": [
+        [
+          0.0,
+          1.46
+        ],
+        [
+          1.91,
+          3.54
+        ],
+        [
+          3.99,
+          9.27
+        ],
+        [
+          9.72,
+          14.65
+        ],
+        [
+          15.1,
+          17.88
+        ],
+        [
+          18.33,
+          19.91
+        ],
+        [
+          20.36,
+          24.01
+        ]
+      ]
+    },
+    {
+      "id": "yt-s-nayttely-2",
+      "level": "B1",
+      "path": "assets/audio/task-answers/yt-s-nayttely-2.ogg",
+      "duration_seconds": 30.42,
+      "bytes": 141689,
+      "sha256": "2474de903589f86e945e4c72a5874efdcc4f5984c885f64c33ae28a408522bcf",
+      "text_sha256": "aa13ec895be65dbc10a69dfea84b80226c7566ae0ed48806959fb1fbabf91136",
+      "sentences": [
+        [
+          0.0,
+          0.96
+        ],
+        [
+          1.41,
+          4.61
+        ],
+        [
+          5.06,
+          7.16
+        ],
+        [
+          7.61,
+          10.71
+        ],
+        [
+          11.16,
+          12.87
+        ],
+        [
+          13.32,
+          15.75
+        ],
+        [
+          16.2,
+          18.41
+        ],
+        [
+          18.86,
+          20.53
+        ],
+        [
+          20.98,
+          25.89
+        ],
+        [
+          26.34,
+          30.42
+        ]
+      ]
+    },
+    {
+      "id": "yt-s-niska-1",
+      "level": "B1",
+      "path": "assets/audio/task-answers/yt-s-niska-1.ogg",
+      "duration_seconds": 28.19,
+      "bytes": 136207,
+      "sha256": "a38d63ab38895cf98260e26de425142ee1424d3ed7c530448dbc8d4626517eed",
+      "text_sha256": "d7655fde9c194a618122b3184a3e06ccdc51aa73ce14983568923cacfc02b500",
+      "sentences": [
+        [
+          0.0,
+          1.94
+        ],
+        [
+          2.39,
+          5.06
+        ],
+        [
+          5.51,
+          9.41
+        ],
+        [
+          9.86,
+          13.64
+        ],
+        [
+          14.09,
+          17.37
+        ],
+        [
+          17.82,
+          19.95
+        ],
+        [
+          20.4,
+          25.87
+        ],
+        [
+          26.32,
+          28.19
+        ]
+      ]
+    },
+    {
+      "id": "yt-s-niska-2",
+      "level": "B1",
+      "path": "assets/audio/task-answers/yt-s-niska-2.ogg",
+      "duration_seconds": 32.57,
+      "bytes": 156977,
+      "sha256": "968e99c57f044bce709d4a6f29da3d594a2c909142ee992da6dd9759bb4abe69",
+      "text_sha256": "fc7860d9adcd4abf21d9924694c021fc03163374963a416de02a5c25a99bb216",
+      "sentences": [
+        [
+          0.0,
+          0.82
+        ],
+        [
+          1.27,
+          3.75
+        ],
+        [
+          4.2,
+          10.77
+        ],
+        [
+          11.22,
+          15.97
+        ],
+        [
+          16.42,
+          21.06
+        ],
+        [
+          21.51,
+          25.55
+        ],
+        [
+          26.0,
+          29.98
+        ],
+        [
+          30.43,
+          32.57
+        ]
+      ]
+    },
+    {
+      "id": "yt-s-asunto-1",
+      "level": "B1",
+      "path": "assets/audio/task-answers/yt-s-asunto-1.ogg",
+      "duration_seconds": 30.25,
+      "bytes": 147605,
+      "sha256": "3588f7b8afd23da7db90cf44560004d99fb4d0d3e2701fb9b8bc2ef4ba856819",
+      "text_sha256": "debae21d4637ee5d8dd517888dd2f9a758eea6b14298cb7da989c13dff185525",
+      "sentences": [
+        [
+          0.0,
+          2.13
+        ],
+        [
+          2.58,
+          6.82
+        ],
+        [
+          7.27,
+          12.16
+        ],
+        [
+          12.61,
+          18.28
+        ],
+        [
+          18.73,
+          26.15
+        ],
+        [
+          26.6,
+          30.25
+        ]
+      ]
+    },
+    {
+      "id": "yt-s-asunto-2",
+      "level": "B1",
+      "path": "assets/audio/task-answers/yt-s-asunto-2.ogg",
+      "duration_seconds": 31.87,
+      "bytes": 154965,
+      "sha256": "c5f2d6db7f5dfaa5d70fb4b57c4f2c6170c292a0379446d8344a4a303f9958ad",
+      "text_sha256": "7fbbf589bb815b7af6933b35fd221a75cd9c33301427fe7290911149b509a892",
+      "sentences": [
+        [
+          0.0,
+          2.21
+        ],
+        [
+          2.66,
+          9.28
+        ],
+        [
+          9.73,
+          12.34
+        ],
+        [
+          12.79,
+          15.99
+        ],
+        [
+          16.44,
+          21.66
+        ],
+        [
+          22.11,
+          25.39
+        ],
+        [
+          25.84,
+          30.03
+        ],
+        [
+          30.48,
+          31.87
+        ]
+      ]
+    },
+    {
+      "id": "yt-s-rahat-1",
+      "level": "B1+",
+      "path": "assets/audio/task-answers/yt-s-rahat-1.ogg",
+      "duration_seconds": 31.98,
+      "bytes": 154545,
+      "sha256": "fd0fd0a825ce2267c83475601d64c6bec2409f7ac47aa84a6ef47f87fea96bb8",
+      "text_sha256": "d76f85d8296e422025e4281ef6d55c9fb05de8408632585fbd19b5dbbcf4c538",
+      "sentences": [
+        [
+          0.0,
+          2.22
+        ],
+        [
+          2.67,
+          5.68
+        ],
+        [
+          6.13,
+          10.5
+        ],
+        [
+          10.95,
+          15.85
+        ],
+        [
+          16.3,
+          17.91
+        ],
+        [
+          18.36,
+          23.55
+        ],
+        [
+          24.0,
+          28.67
+        ],
+        [
+          29.12,
+          31.98
+        ]
+      ]
+    },
+    {
+      "id": "yt-s-rahat-2",
+      "level": "B1+",
+      "path": "assets/audio/task-answers/yt-s-rahat-2.ogg",
+      "duration_seconds": 35.39,
+      "bytes": 173192,
+      "sha256": "8304787b24179f21467e70d33e622c8aa10052a1e42426ffc52c50f4b3dc4c2d",
+      "text_sha256": "2b2931cb9733105714bda597970b4679354ea417a02b4ab8d7ad427d6e9b9d42",
+      "sentences": [
+        [
+          0.0,
+          1.89
+        ],
+        [
+          2.34,
+          4.45
+        ],
+        [
+          4.9,
+          10.23
+        ],
+        [
+          10.68,
+          13.53
+        ],
+        [
+          13.98,
+          18.28
+        ],
+        [
+          18.73,
+          23.11
+        ],
+        [
+          23.56,
+          27.68
+        ],
+        [
+          28.13,
+          32.77
+        ],
+        [
+          33.22,
+          35.39
+        ]
+      ]
+    }
+  ]
+}

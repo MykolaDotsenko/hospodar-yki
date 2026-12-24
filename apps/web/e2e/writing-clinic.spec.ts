@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, type Page, openTile } from "./fixtures";
 
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
   .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => v.id);
@@ -8,7 +8,7 @@ const MODEL_START = "Huomasin kylpyhuoneen seinässä tumman läikän";
 
 async function toTransfer(page: Page) {
   await page.goto("./");
-  await page.getByTestId("nav-writing").click();
+  await openTile(page, "nav-writing");
   await page.getByRole("button", { name: /Kosteusvaurio epäilyttää/ }).click();
   await expect(page.getByText(MODEL_START)).toHaveCount(0);
   await expect(page.getByText("Minulla on huono seinä")).toHaveCount(0);
@@ -66,7 +66,7 @@ test("IV-REQ-07 writing clinic: own draft first → spot issues → model after 
 
 test("own text cues (prompted-self-repair): after the model the learner's own draft gets up to three questions, never the form; editing marks a place «змінено»; the new text is read afresh and a repeated place opens practice", async ({ page }) => {
   await page.goto("./");
-  await page.getByTestId("nav-writing").click();
+  await openTile(page, "nav-writing");
   await page.getByRole("button", { name: /Kosteusvaurio epäilyttää/ }).click();
   await page.getByLabel(/Твій текст фінською/).fill("Minun kylpyhuone on märkä jo monta päivä. Minä menen työ joka aamu, koska olen kokki. Tulkaa heti.");
   await page.getByRole("button", { name: "Готово — перевірити себе" }).click();
@@ -103,7 +103,7 @@ test("own text cues (prompted-self-repair): after the model the learner's own dr
   expect(await serious(page)).toEqual([]);
   // the same place in two unaided texts is listed in the workshop, and practice opens a new task of those forms
   await page.goto("./");
-  await page.getByRole("button", { name: /Майстерня слабких місць/ }).first().click();
+  await openTile(page, "nav-workshop");
   const own = page.getByTestId("workshop-own-texts");
   await expect(own.locator("li")).toHaveCount(1);
   await expect(own).toContainText("Tulen koti");
@@ -141,7 +141,7 @@ test("final save conflict keeps the learner on the new-task step with their text
   await toTransfer(page);
   const other = await context.newPage();
   await other.goto("./");
-  await other.getByRole("button", { name: "Стартова діагностика" }).click();
+  await openTile(other, "nav-diagnostic");
   await other.getByLabel("Tapaamispäivä").check();
   await other.getByRole("button", { name: "Відповісти" }).click();
   await other.getByLabel("Täydellinen kielitaito").check();
@@ -159,7 +159,7 @@ test("final save conflict keeps the learner on the new-task step with their text
 test("pre-task planning: an optional own plan before writing stays in view while writing, comes back next to the model, and is absent in the new situation", async ({ page }) => {
   const PLAN = "huoltoyhtiölle: läikkä, kauanko, milloin kotona";
   await page.goto("./");
-  await page.getByTestId("nav-writing").click();
+  await openTile(page, "nav-writing");
   await page.getByRole("button", { name: /Kosteusvaurio epäilyttää/ }).click();
   await page.getByRole("button", { name: "Спершу скласти план (за бажанням)" }).click();
   await expect(page.locator(".plan-frame li")).toHaveCount(3);
@@ -186,7 +186,7 @@ test("pre-task planning: an optional own plan before writing stays in view while
 
 test("planning is optional: 'Без плану' goes straight to writing with no plan box", async ({ page }) => {
   await page.goto("./");
-  await page.getByTestId("nav-writing").click();
+  await openTile(page, "nav-writing");
   await page.getByRole("button", { name: /Kosteusvaurio epäilyttää/ }).click();
   await page.getByRole("button", { name: "Спершу скласти план (за бажанням)" }).click();
   await page.getByRole("button", { name: "Без плану" }).click();
@@ -197,22 +197,22 @@ test("planning is optional: 'Без плану' goes straight to writing with no
 
 test("«відновлено» only after a real return: saving the own draft and going on does not claim the workshop was restored; a reload does", async ({ page }) => {
   await page.goto("./");
-  await page.getByTestId("nav-writing").click();
-  await page.locator("main ul button.choice:not([data-opens^='link:'])").first().click();
+  await openTile(page, "nav-writing");
+  await page.locator("main ul button.choice:not([data-opens^='link:']):not([data-opens^='tasktext:'])").first().click();
   await page.getByLabel(/Твій текст фінською/).fill("Hei! Kylpyhuoneessa on kosteutta. Huomasin sen viime viikolla. Voisitteko tulla katsomaan?");
   await page.getByRole("button", { name: /Готово — перевірити себе/ }).click();
   await page.getByRole("button", { name: "Зберегти чернетку й далі" }).click();
   await expect(page.getByRole("heading", { name: "Знайди проблеми в чужій чернетці" })).toBeVisible();
   await expect(page.getByText(/відновлено з перевіреної чернетки/)).toHaveCount(0);       // nothing was restored
   await page.reload();
-  await page.getByTestId("nav-writing").click();
+  await openTile(page, "nav-writing");
   await expect(page.getByText(/відновлено з перевіреної чернетки/)).toBeVisible();        // now it was
 });
 
 test("a neutral word count under the own text: no target, no score", async ({ page }) => {
   await page.goto("./");
-  await page.getByTestId("nav-writing").click();
-  await page.locator("main ul button.choice:not([data-opens^='link:'])").first().click();
+  await openTile(page, "nav-writing");
+  await page.locator("main ul button.choice:not([data-opens^='link:']):not([data-opens^='tasktext:'])").first().click();
   await expect(page.getByTestId("word-count")).toHaveText("Слів: 0");
   await page.getByLabel(/Твій текст фінською/).fill("Hei! Kylpyhuoneessa on kosteutta, ja se on huono asia. Yhteys-tiedot alla.");
   await expect(page.getByTestId("word-count")).toHaveText("Слів: 11");
@@ -222,7 +222,7 @@ test("a neutral word count under the own text: no target, no score", async ({ pa
 test("a fresh workshop: the Finnish task comes before the save notice; nothing to discard → no discard button; own text brings it", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("./");
-  await page.getByTestId("nav-writing").click();
+  await openTile(page, "nav-writing");
   await page.getByRole("button", { name: /Kosteusvaurio epäilyttää/ }).click();
   const discard = page.getByRole("button", { name: "Відкинути незавершену чернетку" });
   await expect(discard).toHaveCount(0);
@@ -238,7 +238,7 @@ test("a fresh workshop: the Finnish task comes before the save notice; nothing t
 test("discarding a draft asks first (WCAG 3.3.4): «Залишити» keeps the text and gives focus back to the button; «Так, відкинути» removes it from the device, also after a reload", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("./");
-  await page.getByTestId("nav-writing").click();
+  await openTile(page, "nav-writing");
   await page.getByRole("button", { name: /Kosteusvaurio epäilyttää/ }).click();
   const field = page.getByLabel(/Твій текст фінською/);
   await field.fill(DRAFT);
@@ -254,14 +254,14 @@ test("discarding a draft asks first (WCAG 3.3.4): «Залишити» keeps the
   await expect(ask).toHaveCount(0);
   await expect(discard).toBeFocused();
   await page.reload();
-  await page.getByTestId("nav-writing").click();                                                 // the unfinished workshop reopens by itself
+  await openTile(page, "nav-writing");                                                 // the unfinished workshop reopens by itself
   await expect(field).toHaveValue(DRAFT);                                                        // kept on the device
   await discard.click();
   await page.getByRole("button", { name: "Так, відкинути" }).click();
   await page.getByRole("button", { name: /Kosteusvaurio epäilyttää/ }).click();
   await expect(field).toHaveValue("");
   await page.reload();
-  await page.getByTestId("nav-writing").click();
+  await openTile(page, "nav-writing");
   await page.getByRole("button", { name: /Kosteusvaurio epäilyttää/ }).click();
   await expect(field).toHaveValue("");                                                           // gone from the device
 });
@@ -275,7 +275,7 @@ test("peer-writing-with-prompts: once the own text is frozen, the learner may se
   });
   const sent = () => page.evaluate(() => (window as unknown as { __sent: string[] }).__sent);
   await page.goto("./");
-  await page.getByTestId("nav-writing").click();
+  await openTile(page, "nav-writing");
   await page.getByRole("button", { name: /Kosteusvaurio epäilyttää/ }).click();
   await expect(page.getByTestId("peer-share")).toHaveCount(0);                                   // the first attempt is the learner's own
   await page.getByLabel(/Твій текст фінською/).fill(DRAFT);
@@ -304,7 +304,7 @@ test("peer-writing-with-prompts: once the own text is frozen, the learner may se
   // waiting for the partner: the workshop keeps the frozen text, and the model stays closed
   await page.getByRole("button", { name: "Зберегти та вийти" }).click();
   await page.reload();
-  await page.getByTestId("nav-writing").click();
+  await openTile(page, "nav-writing");
   await expect(page.getByRole("heading", { name: "Перевір себе" })).toBeVisible();
   await expect(page.getByText(MODEL_START)).toHaveCount(0);
   await page.getByLabel("paikka").check();
@@ -322,7 +322,7 @@ test("peer-writing-with-prompts: once the own text is frozen, the learner may se
   expect(await serious(page)).toEqual([]);
   await page.getByRole("button", { name: "Зберегти та вийти" }).click();
   await page.reload();
-  await page.getByTestId("nav-writing").click();
+  await openTile(page, "nav-writing");
   await expect(page.getByRole("heading", { name: "Перепиши свій текст" })).toBeVisible();
   await page.getByTestId("peer-feedback").locator("summary").first().click();
   await expect(page.getByTestId("peer-feedback").getByLabel(/Встав відповідь партнера/)).toHaveValue("");   // never stored
@@ -348,7 +348,7 @@ test("peer-writing-with-prompts: once the own text is frozen, the learner may se
 
 test("writing list by the YKI kind of text: three groups (personal message, formal message, opinion) with their own progress; every row names its life place and state; an issue's kind is shown in Ukrainian, never as an internal key", async ({ page }) => {
   await page.goto("./");
-  await page.getByTestId("nav-writing").click();
+  await openTile(page, "nav-writing");
   const groups = { message: "Особисте повідомлення", formal: "Офіційне повідомлення", opinion: "Думка з аргументами" };
   const placeNames = new Set<string>();
   for (const title of Object.values(groups)) {
@@ -385,7 +385,7 @@ test("writing list by the YKI kind of text: three groups (personal message, form
 test("spoken forms in a formal message: named next to the learner's own text only after the draft is in, as a cue for the own rewrite; a text without them and a message to a friend get no such line", async ({ page }) => {
   const toModel = async (title: RegExp, text: string) => {
     await page.goto("./");
-    await page.getByTestId("nav-writing").click();
+    await openTile(page, "nav-writing");
     await page.getByRole("button", { name: title }).click();
     await page.getByLabel(/Твій текст фінською/).fill(text);
     await expect(page.getByTestId("clinic-spoken-left")).toHaveCount(0);                           // never while writing

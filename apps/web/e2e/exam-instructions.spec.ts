@@ -1,4 +1,4 @@
-import { expect, startRehearsal, test, type Page } from "./fixtures";
+import { expect, startRehearsal, test, type Page, openExam } from "./fixtures";
 
 /**
  * The Finnish instructions before a rehearsal (EXAM-05, EXAM-PILLAR-04): made from the rules this attempt will really
@@ -7,7 +7,7 @@ import { expect, startRehearsal, test, type Page } from "./fixtures";
 const CYRILLIC = /[\u0400-\u04FF]/;
 const openSetup = async (page: Page, ...leave: string[]) => {
   await page.goto("./");
-  await page.getByRole("button", { name: /Симуляція YKI/ }).click();
+  await openExam(page);
   for (const s of leave) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
 };
 const instructions = (page: Page) => page.getByTestId("exam-instructions");
@@ -55,9 +55,9 @@ test("a reload on the instructions starts nothing: no rehearsal waits, the exam 
   await expect(instructions(page)).toBeVisible();
   await page.reload();                                                        // the app opens on Home
   await expect(page.locator(".today")).toBeVisible();
-  await expect(page.getByText("Репетицію не завершено")).toHaveCount(0);
-  await page.getByRole("button", { name: /Симуляція YKI/ }).click();
-  await expect(page.getByRole("heading", { name: "Тренувальна репетиція" })).toBeVisible();
+  await expect(page.getByText("Симуляцію не завершено")).toHaveCount(0);
+  await openExam(page);
+  await expect(page.getByRole("heading", { name: "Симуляція YKI" })).toBeVisible();
   await expect(page.getByRole("button", { name: /Ohjeet/ })).toBeVisible();
 });
 

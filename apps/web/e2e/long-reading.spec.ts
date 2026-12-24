@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { readFileSync } from "node:fs";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, type Page, openTile } from "./fixtures";
 
 /** «Довгі тексти» (IV-05, IV-04, UC-03; yki-constructive-alignment, comprehensible-input, prompted-self-repair): a whole text of a real genre with six questions. */
 interface Question { id: string; type: "choice" | "true_false" | "open"; evidence_fi: string; prompt_fi?: string; statement_fi?: string; answer?: boolean; model_answer_fi?: string; options?: { text_fi: string; trap?: string; why_uk: string }[] }
@@ -15,7 +15,7 @@ const wrongOf = (q: Question) => q.type === "choice" ? q.options!.find(o => o.tr
 const pick = (page: Page, i: number, label: string) => page.locator("fieldset.choices-set").nth(i).getByRole("radio", { name: label, exact: true }).check();
 async function open(page: Page, t = text) {
   await page.goto("./");
-  await page.getByTestId("nav-longread").click();
+  await openTile(page, "nav-longread");
   await expect(page.getByRole("heading", { name: "Довгі тексти", level: 1 })).toBeVisible();
   await page.locator(`[data-opens="longread:${t.id}"]`).click();
   await expect(page.getByRole("heading", { name: "Прочитай і відповідай", level: 1 })).toBeFocused();
@@ -110,7 +110,7 @@ test("a long text keeps the unfinished work: answers, the look-up step and the o
   await pick(page, 0, keyOf(text.questions[0]!));
   await page.locator("#long-q6").fill("Pölyn takia");
   await page.reload();
-  await page.getByTestId("nav-longread").click();
+  await openTile(page, "nav-longread");
   await expect(page.locator(`[data-opens="longread:${text.id}"]`)).toContainText("незавершене");
   await page.locator(`[data-opens="longread:${text.id}"]`).click();
   await expect(page.getByTestId("lesson-restored")).toBeVisible();
@@ -118,7 +118,7 @@ test("a long text keeps the unfinished work: answers, the look-up step and the o
   await expect(page.locator("#long-q6")).toHaveValue("Pölyn takia");
   await answer(page, [2], "");
   await page.reload();
-  await page.getByTestId("nav-longread").click();
+  await openTile(page, "nav-longread");
   await page.locator(`[data-opens="longread:${text.id}"]`).click();
   await expect(page.getByRole("heading", { name: "Питання 2: подивись іще раз", level: 1 })).toBeVisible();   // the first answers stay as they were given
   await page.getByRole("radio", { name: text.questions[1]!.evidence_fi, exact: true }).check();
@@ -129,7 +129,7 @@ test("a long text keeps the unfinished work: answers, the look-up step and the o
   await page.getByRole("button", { name: "Далі: твій текст" }).click();
   await page.getByLabel(/Твій текст фінською/).fill("Hei! Asun B-rapussa.");
   await page.reload();
-  await page.getByTestId("nav-longread").click();
+  await openTile(page, "nav-longread");
   await page.locator(`[data-opens="longread:${text.id}"]`).click();
   await expect(page.getByLabel(/Твій текст фінською/)).toHaveValue("Hei! Asun B-rapussa.");
 });
@@ -172,7 +172,7 @@ test("text and questions together: on a phone one pinned button leads between th
 
 test("a long text belongs to its life place, but never to the twenty-minute «Ціла справа»", async ({ page }) => {
   await page.goto("./");
-  await page.getByTestId("place-housing").click();
+  await openTile(page, "place-housing");
   const quest = main(page).getByRole("button", { name: new RegExp(`Довгий текст · ${text.title_fi}`) });
   if (!await quest.first().isVisible()) await page.evaluate(() => document.querySelectorAll("details").forEach(d => { d.open = true; }));
   await expect(page.locator(".scenario-steps")).not.toContainText(text.title_fi);

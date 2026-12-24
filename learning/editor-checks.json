@@ -9610,6 +9610,343 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-23-tehtavat",
+      "checked_at": "2026-12-23",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-23",
+      "scope": [
+        "finnish",
+        "answer_keys",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-23-tehtavat.md",
+      "not_checked_uk": "Перевірено 24 завдання для письма у двох читаннях: вказівки й листи, що саме просять, адресата й тон, можливі та слабші тексти, причини й цитати. Слабший і сильніший текст не порівнювали з оціненими роботами YKI. Назви, ціни й порядок дій вигадані.",
+      "files": [
+        "learning/exercises/b1/exam-prep/writing-tasks-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/exam-prep/writing-tasks-v1.json",
+          "id": "yt-w-uusi-tyo"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/writing-tasks-v1.json",
+          "id": "yt-w-tulen-kylaan"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/writing-tasks-v1.json",
+          "id": "yt-w-tyopaikan-juhla"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/writing-tasks-v1.json",
+          "id": "yt-w-tiedote"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/writing-tasks-v1.json",
+          "id": "yt-w-peruutus"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/writing-tasks-v1.json",
+          "id": "yt-w-kirpputori"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/writing-tasks-v1.json",
+          "id": "yt-w-kadonnut-kirja"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/writing-tasks-v1.json",
+          "id": "yt-w-verkkopalvelu"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/writing-tasks-v1.json",
+          "id": "yt-w-kurssi-peruttu"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/writing-tasks-v1.json",
+          "id": "yt-w-kasvisruoka"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/writing-tasks-v1.json",
+          "id": "yt-w-verkkokurssi"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/writing-tasks-v1.json",
+          "id": "yt-w-parveke"
+        }
+      ],
+      "unchecked": []
+    },
+    {
+      "id": "2026-12-23-osat",
+      "checked_at": "2026-12-23",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-23",
+      "scope": [
+        "finnish",
+        "answer_keys",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-23-osat.md",
+      "not_checked_uk": "Перевірено п'ять текстів «Підготовки до YKI»: мову й твердження за дослідженням №26. Сторінки OPH і SOLKI ще раз не відкривали; вони можуть змінитися.",
+      "files": [
+        "learning/plans/yki-parts-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/plans/yki-parts-v1.json",
+          "id": "yki-prep-general"
+        },
+        {
+          "file": "learning/plans/yki-parts-v1.json",
+          "id": "yki-prep-reading"
+        },
+        {
+          "file": "learning/plans/yki-parts-v1.json",
+          "id": "yki-prep-listening"
+        },
+        {
+          "file": "learning/plans/yki-parts-v1.json",
+          "id": "yki-prep-writing"
+        },
+        {
+          "file": "learning/plans/yki-parts-v1.json",
+          "id": "yki-prep-speaking"
+        }
+      ],
+      "unchecked": []
+    },
+    {
+      "id": "2026-12-23-puhuminen",
+      "checked_at": "2026-12-23",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-23",
+      "scope": [
+        "finnish",
+        "answer_keys",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-23-puhuminen.md",
+      "not_checked_uk": "Перевірено 12 наборів для говоріння й перший крок частини «Говоріння». Записи відповідей зробив синтетичний голос, на слух їх ніхто не перевіряв.",
+      "files": [
+        "learning/exercises/b1/exam-prep/speaking-tasks-v1.json",
+        "learning/plans/yki-parts-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/exam-prep/speaking-tasks-v1.json",
+          "id": "yt-s-ensiapu"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/speaking-tasks-v1.json",
+          "id": "yt-s-tallinna"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/speaking-tasks-v1.json",
+          "id": "yt-s-talkoot"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/speaking-tasks-v1.json",
+          "id": "yt-s-tiskit"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/speaking-tasks-v1.json",
+          "id": "yt-s-tapaaminen"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/speaking-tasks-v1.json",
+          "id": "yt-s-siivous"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/speaking-tasks-v1.json",
+          "id": "yt-s-kansalaisuus"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/speaking-tasks-v1.json",
+          "id": "yt-s-elakkeelle"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/speaking-tasks-v1.json",
+          "id": "yt-s-nayttely"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/speaking-tasks-v1.json",
+          "id": "yt-s-niska"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/speaking-tasks-v1.json",
+          "id": "yt-s-asunto"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/speaking-tasks-v1.json",
+          "id": "yt-s-rahat"
+        },
+        {
+          "file": "learning/plans/yki-parts-v1.json",
+          "id": "yki-prep-speaking"
+        }
+      ],
+      "unchecked": []
+    },
+    {
+      "id": "2026-12-23-kuuntelu",
+      "checked_at": "2026-12-23",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-23",
+      "scope": [
+        "finnish",
+        "answer_keys",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-23-kuuntelu.md",
+      "not_checked_uk": "Перевірено 12 наборів для слухання й перший крок частини «Аудіювання». Редактор працював із текстами записів і самих записів не слухав.",
+      "files": [
+        "learning/exercises/b1/exam-prep/listen-twice-v1.json",
+        "learning/plans/yki-parts-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/exam-prep/listen-twice-v1.json",
+          "id": "tl-kauppa"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/listen-twice-v1.json",
+          "id": "tl-opinnot"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/listen-twice-v1.json",
+          "id": "tl-kotona"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/listen-twice-v1.json",
+          "id": "tl-teatteri"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/listen-twice-v1.json",
+          "id": "tl-apu"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/listen-twice-v1.json",
+          "id": "tl-paiva"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/listen-twice-v1.json",
+          "id": "tl-netti"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/listen-twice-v1.json",
+          "id": "tl-kieli"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/listen-twice-v1.json",
+          "id": "tl-tyokieli"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/listen-twice-v1.json",
+          "id": "tl-talo"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/listen-twice-v1.json",
+          "id": "tl-lupa"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/listen-twice-v1.json",
+          "id": "tl-tyopaiva"
+        },
+        {
+          "file": "learning/plans/yki-parts-v1.json",
+          "id": "yki-prep-listening"
+        }
+      ],
+      "unchecked": []
+    },
+    {
+      "id": "2026-12-24-lukeminen",
+      "checked_at": "2026-12-24",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-24",
+      "scope": [
+        "finnish",
+        "answer_keys",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-24-lukeminen.md",
+      "not_checked_uk": "Перевірено 6 наборів із 36 текстами й частину «Читання». Редактор не користувався словником і програмою розбору форм.",
+      "files": [
+        "learning/exercises/b1/exam-prep/several-texts-v1.json",
+        "learning/plans/yki-parts-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/exam-prep/several-texts-v1.json",
+          "id": "kt-yksi"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/several-texts-v1.json",
+          "id": "kt-kaksi"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/several-texts-v1.json",
+          "id": "kt-kolme"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/several-texts-v1.json",
+          "id": "kt-nelja"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/several-texts-v1.json",
+          "id": "kt-viisi"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/several-texts-v1.json",
+          "id": "kt-kuusi"
+        },
+        {
+          "file": "learning/plans/yki-parts-v1.json",
+          "id": "yki-prep-reading"
+        }
+      ],
+      "unchecked": []
+    },
+    {
+      "id": "2026-12-24-nazva",
+      "checked_at": "2026-12-24",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-24",
+      "scope": [
+        "finnish",
+        "answer_keys",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-24-nazva.md",
+      "not_checked_uk": "Перевірено два змінені речення в блоках «Аудіювання» й «Письмо»; решту цих блоків вичитано раніше.",
+      "files": [
+        "learning/plans/yki-parts-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/plans/yki-parts-v1.json",
+          "id": "yki-prep-listening"
+        },
+        {
+          "file": "learning/plans/yki-parts-v1.json",
+          "id": "yki-prep-writing"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

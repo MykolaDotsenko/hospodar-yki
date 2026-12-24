@@ -1063,7 +1063,7 @@
         },
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "home: two modes, honest exam status, no serious axe violations"
+          "contains": "home: three sections, honest exam status, no serious axe violations"
         }
       ]
     },
@@ -1075,7 +1075,7 @@
       "evidence": [
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "home: two modes, honest exam status, no serious axe violations"
+          "contains": "home: three sections, honest exam status, no serious axe violations"
         },
         {
           "file": "packages/domain/test/exam-profile.test.ts",
@@ -1099,7 +1099,11 @@
         },
         {
           "file": "apps/web/e2e/exam-prep.spec.ts",
-          "contains": "«Мій прогрес» → «Пробні іспити» names what comes next (TZ-EXAM-19) and keeps skipped tasks in the history (EXAM-09): an open rehearsal gets a row to continue it; after the finish the re-check date; on day 17 a row «Пройти повторну перевірку» — never a grade"
+          "contains": "«Мій прогрес» → «Симуляції» names what comes next (TZ-EXAM-19) and keeps skipped tasks in the history (EXAM-09): an open rehearsal gets a row to continue it; after the finish the re-check date; on day 17 a row «Пройти повторну перевірку» — never a grade"
+        },
+        {
+          "file": "apps/web/e2e/home.spec.ts",
+          "contains": "UX-05 three sections: Home offers learning Finnish, preparing for YKI and the simulation as three doors"
         }
       ]
     },
@@ -1719,7 +1723,7 @@
       "evidence": [
         {
           "file": "apps/web/e2e/places.spec.ts",
-          "contains": "Господар persona: guides on home and place screens only — never while answering, in feedback or in EXAM; hide and calm mode remove him"
+          "contains": "Господар persona: guides on the learning page and place screens only — never while answering, in feedback or in EXAM; hide and calm mode remove him"
         },
         {
           "file": "apps/web/e2e/places.spec.ts",
@@ -1752,7 +1756,7 @@
       "evidence": [
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "home: two modes, honest exam status, no serious axe violations"
+          "contains": "home: three sections, honest exam status, no serious axe violations"
         },
         {
           "file": "apps/web/e2e/focus.spec.ts",
@@ -1813,7 +1817,7 @@
         },
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "home: two modes, honest exam status, no serious axe violations"
+          "contains": "home: three sections, honest exam status, no serious axe violations"
         }
       ]
     },
@@ -2805,7 +2809,7 @@
         },
         {
           "file": "apps/web/e2e/first-run.spec.ts",
-          "contains": "first run: what the app is, the two modes, an optional real-life goal and an optional diagnostic; no level asked; one main action"
+          "contains": "first run: what the app is, the three sections, an optional real-life goal and an optional diagnostic; no level asked; one main action"
         },
         {
           "file": "apps/web/e2e/first-run.spec.ts",
@@ -5299,9 +5303,17 @@
         {
           "file": "apps/web/src/content/briefs.test.ts",
           "contains": "one proofread set for each life theme, every genre in the first runs, and no text of an exam form"
+        },
+        {
+          "file": "apps/web/e2e/listen-twice.spec.ts",
+          "contains": "a recording heard twice: questions first, answers after each listening, and only then the key with its place, the own comparison and the text (yki-constructive-alignment, evidence-guided-listening)"
+        },
+        {
+          "file": "apps/web/e2e/several-texts.spec.ts",
+          "contains": "several texts with a practice clock: it runs only while the page is open, can be taken away, and at its end keeps the answers as they are; then time and understanding are told apart (UIO-01, R7-06)"
         }
       ],
-      "gap": "Eight practice sets (three of 37 tasks, no task shared); no full sets written and checked by people; OPH 2027 rules unverified."
+      "gap": "Eight practice sets (three of 37 tasks, no task shared) and one new exercise for each of the four parts; no full sets written and checked by people; OPH 2027 rules unverified."
     },
     {
       "id": "QL-08",
@@ -5693,6 +5705,14 @@
         {
           "file": "apps/web/e2e/places.spec.ts",
           "contains": "Господарство: nine places, never locked; a door opens after the first own attempt and a key only for a correct first independent answer"
+        },
+        {
+          "file": "apps/web/src/content/ykiParts.test.ts",
+          "contains": "the texts promise no level, score, time or result"
+        },
+        {
+          "file": "apps/web/e2e/yki-prep.spec.ts",
+          "contains": "the exam day and parts are the learner's own choice: a countdown with two useful dates, kept after a reload, and Home proposes only the chosen parts"
         }
       ]
     },
@@ -5716,7 +5736,7 @@
         },
         {
           "file": "apps/web/e2e/first-run.spec.ts",
-          "contains": "first run: what the app is, the two modes, an optional real-life goal and an optional diagnostic; no level asked; one main action"
+          "contains": "first run: what the app is, the three sections, an optional real-life goal and an optional diagnostic; no level asked; one main action"
         },
         {
           "file": "packages/domain/test/goals.test.ts",
@@ -5724,7 +5744,11 @@
         },
         {
           "file": "apps/web/e2e/exam-prep.spec.ts",
-          "contains": "Home names the rehearsal cycle on the «02» entry (TZ-EXAM-19, MOT-02): no line without a goal or a rehearsal; the YKI goal says where to start; an open rehearsal is continued; after the finish the re-check date; from day 14 «Пройти повторну перевірку» with the days since — never a grade"
+          "contains": "Home names the rehearsal cycle on the «Симуляція YKI» entry (TZ-EXAM-19, MOT-02): no line without a goal or a rehearsal; the YKI goal says where to start; an open rehearsal is continued; after the finish the re-check date; from day 14 «Пройти повторну перевірку» with the days since — never a grade"
+        },
+        {
+          "file": "apps/web/e2e/yki-prep.spec.ts",
+          "contains": "the exam day and parts are the learner's own choice: a countdown with two useful dates, kept after a reload, and Home proposes only the chosen parts"
         }
       ],
       "note": "The goal «Скласти іспит YKI» now has an effect of its own: with no rehearsal yet, Home's «02» entry says where to start (how the exam looks, then one skill); it never filters or ranks anything else."
@@ -5950,6 +5974,10 @@
         {
           "file": "packages/domain/test/goals.test.ts",
           "contains": "a damaged record reads as no record (the first run shows again); a valid one survives a round trip"
+        },
+        {
+          "file": "apps/web/e2e/yki-prep.spec.ts",
+          "contains": "the exam day and parts are the learner's own choice: a countdown with two useful dates, kept after a reload, and Home proposes only the chosen parts"
         }
       ]
     },
@@ -6513,9 +6541,17 @@
         {
           "file": "apps/web/e2e/exam-forms.spec.ts",
           "contains": "exam bank form (speaking dialogue): every turn is its own task with the situation in view, in the order of the conversation; three writing tasks and four speaking parts in the large set; results name the part, nothing is marked"
+        },
+        {
+          "file": "apps/web/e2e/simulation.spec.ts",
+          "contains": "the simulation starts from one choice: full or short, each with its size, own practice time and an unseen set"
+        },
+        {
+          "file": "apps/web/src/gender-forms.test.ts",
+          "contains": "one name for the exam practice (EXAM-PILLAR-01): the door, its button, the sets and the results say «симуляція»"
         }
       ],
-      "gap": "Full and subset practice sessions exist on eight sets (two older mini rehearsals, three mini sets and three large sets of 37 tasks from the EXAM-only bank, 21.–23.12.2026); none has the length or timing of the real exam; official partial-day profiles not modelled."
+      "gap": "Full and subset practice sessions exist on eight sets (two older mini rehearsals, three mini sets and three large sets of 37 tasks from the EXAM-only bank, 21.–23.12.2026); since 23.12.2026 one choice starts a full simulation (a large set, own practice time per part) or a short one; none has a confirmed length or timing of the real exam; official partial-day profiles not modelled."
     },
     {
       "id": "EXAM-PILLAR-02",
@@ -6580,9 +6616,13 @@
         {
           "file": "apps/web/e2e/exam-instructions.spec.ts",
           "contains": "EXAM-PILLAR-04: inside the attempt the instructions stay Finnish and closed; their Ukrainian meaning and the word set come only with the results"
+        },
+        {
+          "file": "apps/web/e2e/simulation.spec.ts",
+          "contains": "the simulation starts from one choice: full or short, each with its size, own practice time and an unseen set"
         }
       ],
-      "gap": "Finnish instructions before the start and again, closed, inside a part (23.12.2026); their Ukrainian meaning only in the results. No aids before finish; no browser translation, spellcheck, autocorrect or writing assistants in answer fields. Still open: moving back, time and number of plays come from a versioned profile, but no value in it has OPH evidence yet, so all of them are practice rules."
+      "gap": "Finnish instructions before the start and again, closed, inside a part (23.12.2026); their Ukrainian meaning only in the results. No aids before finish; no browser translation, spellcheck, autocorrect or writing assistants in answer fields. Still open: moving back, time and number of plays come from a versioned profile, but no value in it has OPH evidence yet, so all of them are practice rules. 23.12.2026: the two ready formats follow what the YKI site of the University of Jyväskylä says about the test (each recording twice, no way back in speaking), still shown as practice rules because no profile value is confirmed from the demo."
     },
     {
       "id": "EXAM-PILLAR-05",
@@ -6630,6 +6670,14 @@
         {
           "file": "packages/domain/test/exam-answer-groups.test.ts",
           "contains": "every answer exactly once, parts in route order, each text or recording once with its title"
+        },
+        {
+          "file": "apps/web/e2e/simulation.spec.ts",
+          "contains": "results: points per part, weak spots and at most three things to improve, each opening an exercise of that part"
+        },
+        {
+          "file": "packages/domain/test/exam-report.test.ts",
+          "contains": "points per part: only questions with a key count, a missing answer is a lost point"
         }
       ]
     },
@@ -6662,7 +6710,7 @@
       "evidence": [
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "home: two modes, honest exam status, no serious axe violations"
+          "contains": "home: three sections, honest exam status, no serious axe violations"
         },
         {
           "file": "app/tests/e01-e02-official-demo-entrypoints.test.mjs",
@@ -6728,6 +6776,10 @@
         {
           "file": "apps/web/src/exam/examMachine.test.ts",
           "contains": "EXAM-03: a chosen subset (speaking only) contains exactly those items and survives a reload"
+        },
+        {
+          "file": "apps/web/e2e/yki-prep.spec.ts",
+          "contains": "a part's page: what is asked, what nobody knows, the exercises in turn with a way back, and a rehearsal of this part alone"
         }
       ]
     },
@@ -6856,14 +6908,22 @@
         },
         {
           "file": "apps/web/e2e/exam-prep.spec.ts",
-          "contains": "«Мій прогрес» → «Пробні іспити» names what comes next (TZ-EXAM-19) and keeps skipped tasks in the history (EXAM-09): an open rehearsal gets a row to continue it; after the finish the re-check date; on day 17 a row «Пройти повторну перевірку» — never a grade"
+          "contains": "«Мій прогрес» → «Симуляції» names what comes next (TZ-EXAM-19) and keeps skipped tasks in the history (EXAM-09): an open rehearsal gets a row to continue it; after the finish the re-check date; on day 17 a row «Пройти повторну перевірку» — never a grade"
         },
         {
           "file": "packages/domain/test/exam-forms.test.ts",
           "contains": "no button is a safe guess in the bank: the place of the key is spread over the three options, and the longest option is the key no more often than half the time (EXAM-09, QL-07)"
+        },
+        {
+          "file": "apps/web/e2e/simulation.spec.ts",
+          "contains": "results: points per part, weak spots and at most three things to improve, each opening an exercise of that part"
+        },
+        {
+          "file": "packages/domain/test/exam-report.test.ts",
+          "contains": "points per part: only questions with a key count, a missing answer is a lost point"
         }
       ],
-      "gap": "History records date, set, scope, content version and per-skill objective counts with the skipped tasks of each part (a skipped task is never hidden behind «0/1 із ключем»), and labels repeats of familiar material; unseen material is eight practice sets (three large ones, 23.12.2026), not equated in difficulty."
+      "gap": "History records date, set, scope, content version and per-skill objective counts with the skipped tasks of each part (a skipped task is never hidden behind «0/1 із ключем»), and labels repeats of familiar material; unseen material is eight practice sets (three large ones, 23.12.2026), not equated in difficulty. 23.12.2026: the results give points per part, weak spots by kind of question and at most three things to improve; points of two sets are not compared."
     },
     {
       "id": "EXAM-10",
@@ -6893,7 +6953,7 @@
         },
         {
           "file": "apps/web/e2e/exam-prep.spec.ts",
-          "contains": "«Мій прогрес» → «Пробні іспити» names what comes next (TZ-EXAM-19) and keeps skipped tasks in the history (EXAM-09): an open rehearsal gets a row to continue it; after the finish the re-check date; on day 17 a row «Пройти повторну перевірку» — never a grade",
+          "contains": "«Мій прогрес» → «Симуляції» names what comes next (TZ-EXAM-19) and keeps skipped tasks in the history (EXAM-09): an open rehearsal gets a row to continue it; after the finish the re-check date; on day 17 a row «Пройти повторну перевірку» — never a grade",
           "note": "A choice (radio) is saved at once on the tap, without the 1.2 s typing pause: the test freezes the page timers and still sees «Tallennettu.»."
         },
         {
@@ -6967,7 +7027,7 @@
       "evidence": [
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "home: two modes, honest exam status, no serious axe violations"
+          "contains": "home: three sections, honest exam status, no serious axe violations"
         },
         {
           "file": "app/tests/e01-e02-official-demo-entrypoints.test.mjs",
@@ -7107,6 +7167,14 @@
         {
           "file": "packages/domain/test/today.test.ts",
           "contains": "a chosen skill focus replaces the never/least-practised pick for new practice; due reviews still come first and a brand-new learner still starts with the diagnostic (MODE-05, LEARN-03, AC-09)"
+        },
+        {
+          "file": "apps/web/e2e/yki-prep.spec.ts",
+          "contains": "the exam day and parts are the learner's own choice: a countdown with two useful dates, kept after a reload, and Home proposes only the chosen parts"
+        },
+        {
+          "file": "apps/web/e2e/yki-prep.spec.ts",
+          "contains": "a part's page: what is asked, what nobody knows, the exercises in turn with a way back, and a rehearsal of this part alone"
         }
       ],
       "gap": "A focus steers new practice (Home's next step, the skill tile, a new session plan's «Нова справа» with every new task in that skill); reviews and delayed checks of all four skills still come first, by design (spaced retrieval), and each skill mission stays within its skill."
@@ -7291,9 +7359,13 @@
         {
           "file": "packages/domain/test/phone-calls.test.ts",
           "contains": "the own answers are looked at before any possible answer, each turn on its own, and speech is never scored"
+        },
+        {
+          "file": "apps/web/e2e/task-speak.spec.ts",
+          "contains": "from a task to an answer: every asked thing is found first, the answer is said without a list and heard back, what is missing is said again; a weaker answer and a stronger one with its recording follow only then"
         }
       ],
-      "gap": "Consent + text fallback + role-play plan exist. Since 19.12.2026 the learner may record the own spoken answer in the speaking practice cards (reaction, opinion) and the dialogue role-play — only after the own consent tick, only in this tab (never stored, sent or scored) — and hears it again beside the model or beside «Ти сказав(ла)» when the condition changes, then records the new reply; withdrawing the consent removes the take. Since 22.12.2026 the same optional recording runs through a series of five situations: one take per answer, heard again before the model. Since 23.12.2026 the delayed speaking checks (day 7, 14, 30) are answered aloud too, with the own take heard again beside the task points. The same day the three tellings of an opinion can be recorded round by round and heard again with their longest stops (fluency-432). The same day «Розмова телефоном» took turns by voice: the partner's recorded line, the own answer at once (one take per turn, only in the tab), the next line; the partner does not react to what was said. Still missing: any feedback on the recording (no ASR, no human listener — R04: no raw-audio access, no assessment), and real-device microphone tests."
+      "gap": "Consent + text fallback + role-play plan exist. Since 19.12.2026 the learner may record the own spoken answer in the speaking practice cards (reaction, opinion) and the dialogue role-play — only after the own consent tick, only in this tab (never stored, sent or scored) — and hears it again beside the model or beside «Ти сказав(ла)» when the condition changes, then records the new reply; withdrawing the consent removes the take. Since 22.12.2026 the same optional recording runs through a series of five situations: one take per answer, heard again before the model. Since 23.12.2026 the delayed speaking checks (day 7, 14, 30) are answered aloud too, with the own take heard again beside the task points. The same day the three tellings of an opinion can be recorded round by round and heard again with their longest stops (fluency-432). The same day «Розмова телефоном» took turns by voice: the partner's recorded line, the own answer at once (one take per turn, only in the tab), the next line; the partner does not react to what was said. Still missing: any feedback on the recording (no ASR, no human listener — R04: no raw-audio access, no assessment), and real-device microphone tests. The same day «Від завдання до відповіді» (24 situations) lets the learner hear the own take and mark which of the asked things are in it, then say what was missing; the mark is the learner's own."
     },
     {
       "id": "LEARN-11",
@@ -7332,9 +7404,13 @@
         {
           "file": "packages/domain/test/own-text.test.ts",
           "contains": "own text cues: the question fits the mistake — a word before kanssa, a time word, an occupation, a person called and a verb with its own case never get «where to?» or «what?»"
+        },
+        {
+          "file": "apps/web/e2e/task-text.spec.ts",
+          "contains": "from a task to a text: every asked place is found first, the text is written without a list, then each asked thing is shown in it; what is missing is added, a weaker and a stronger text follow only then"
         }
       ],
-      "gap": "The rules see only part of the mistakes in the learner's own text (about a quarter in a blind set of AI-written learner texts), the same after every LEARN task that ends in the learner's own Finnish; content, style and rarer forms get no feedback without a person. No human review flow."
+      "gap": "The rules see only part of the mistakes in the learner's own text (about a quarter in a blind set of AI-written learner texts), the same after every LEARN task that ends in the learner's own Finnish; content, style and rarer forms get no feedback without a person. No human review flow. 23.12.2026: «Від завдання до тексту» (24 tasks) lets the learner find what a Finnish task asks for, show each asked thing in the own text and add what is missing; whether the sentence really does it is the learner's own mark."
     },
     {
       "id": "LEARN-12",
@@ -7344,7 +7420,7 @@
       "evidence": [
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "home: two modes, honest exam status, no serious axe violations"
+          "contains": "home: three sections, honest exam status, no serious axe violations"
         },
         {
           "file": "apps/web/e2e/r06-r08.spec.ts",
@@ -7530,6 +7606,22 @@
         {
           "file": "apps/web/e2e/dictionary.spec.ts",
           "contains": "a Finnish word selected in a reading text is saved with its own sentence and no meaning is shown in the task; never in EXAM"
+        },
+        {
+          "file": "packages/domain/test/listen-twice.test.ts",
+          "contains": "the first answers may stay empty and are frozen; after the second listening every statement has an answer, an open one may stay empty"
+        },
+        {
+          "file": "packages/domain/test/listen-twice.test.ts",
+          "contains": "a lesson whose recording was already heard here, with its text, is a repeat and never a scored first attempt (LE-01)"
+        },
+        {
+          "file": "apps/web/e2e/listen-twice.spec.ts",
+          "contains": "a recording heard twice makes its lesson a repeat (LE-01): the questions of the lesson are practice then, and the reason is said"
+        },
+        {
+          "file": "apps/web/src/content/listenTwice.test.ts",
+          "contains": "a recording known from its lesson makes the run a repeat, and a recording heard here makes its lesson one (LE-01); the next one by ear is still unheard"
         }
       ]
     },
@@ -7738,7 +7830,7 @@
         },
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "home: two modes, honest exam status, no serious axe violations"
+          "contains": "home: three sections, honest exam status, no serious axe violations"
         }
       ],
       "gap": "10/20/30-minute plans with «Продовжити» on a half-done block and no streak exist. No reminders at all: opt-in reminders are not built (MOT-03 keeps the default at zero)."
@@ -7793,6 +7885,10 @@
         {
           "file": "apps/web/e2e/exam-rules.spec.ts",
           "contains": "exam rules: every rule of the attempt is listed with its status — all 19 practice today — and the attempt runs on them"
+        },
+        {
+          "file": "apps/web/src/content/ykiParts.test.ts",
+          "contains": "every part names confirmed facts with their source, what nobody knows, and at least three kinds of exercise that open"
         }
       ],
       "gap": "Six separate F1–F6 statuses (fidelity strip, never one %) and a status per critical rule are shown at runtime. Values themselves still await the OPH demo walkthrough."
@@ -7955,7 +8051,11 @@
       "evidence": [
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "home: two modes, honest exam status, no serious axe violations"
+          "contains": "home: three sections, honest exam status, no serious axe violations"
+        },
+        {
+          "file": "apps/web/e2e/home.spec.ts",
+          "contains": "UX-05 three sections: Home offers learning Finnish, preparing for YKI and the simulation as three doors"
         }
       ]
     },
@@ -8082,7 +8182,7 @@
         },
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "home: two modes, honest exam status, no serious axe violations"
+          "contains": "home: three sections, honest exam status, no serious axe violations"
         }
       ],
       "gap": "Single-skill choices in both modes not built; Screen reader (TalkBack/VoiceOver) and real devices not tested."
@@ -8522,7 +8622,7 @@
       "evidence": [
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "home: two modes, honest exam status, no serious axe violations"
+          "contains": "home: three sections, honest exam status, no serious axe violations"
         },
         {
           "file": "app/tests/e01-e02-official-demo-entrypoints.test.mjs",
@@ -8816,7 +8916,7 @@
       "evidence": [
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "home: two modes, honest exam status, no serious axe violations"
+          "contains": "home: three sections, honest exam status, no serious axe violations"
         },
         {
           "file": "app/tests/e01-e02-official-demo-entrypoints.test.mjs",
@@ -9542,7 +9642,7 @@
       "evidence": [
         {
           "file": "apps/web/e2e/places.spec.ts",
-          "contains": "Господар persona: guides on home and place screens only — never while answering, in feedback or in EXAM; hide and calm mode remove him"
+          "contains": "Господар persona: guides on the learning page and place screens only — never while answering, in feedback or in EXAM; hide and calm mode remove him"
         },
         {
           "file": "packages/domain/test/hospodar.test.ts",
@@ -9996,7 +10096,7 @@
       "evidence": [
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "home: two modes, honest exam status, no serious axe violations"
+          "contains": "home: three sections, honest exam status, no serious axe violations"
         }
       ]
     },
@@ -10214,8 +10314,8 @@
           "contains": "results lead into LEARN on other material; an interrupted rehearsal continues with a Finnish notice (EXAM-10)"
         },
         {
-          "file": "packages/domain/test/examPrep.test.ts",
-          "contains": "LEARN focus lists only skills with wrong or unanswered keyed tasks or ungraded productions — counts, no grade"
+          "file": "packages/domain/test/exam-report.test.ts",
+          "contains": "at most three things to do: first the tasks left empty, then the largest weak spot of each part"
         },
         {
           "file": "apps/web/e2e/exam-forms.spec.ts",
@@ -10224,6 +10324,10 @@
         {
           "file": "apps/web/src/content/examReview.test.ts",
           "contains": "every reading and listening question of every practice set has one place in its text or recording and one Ukrainian reason; no note is left over"
+        },
+        {
+          "file": "apps/web/e2e/simulation.spec.ts",
+          "contains": "results: points per part, weak spots and at most three things to improve, each opening an exercise of that part"
         }
       ]
     },
@@ -10308,7 +10412,7 @@
       "evidence": [
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "home: two modes, honest exam status, no serious axe violations"
+          "contains": "home: three sections, honest exam status, no serious axe violations"
         },
         {
           "file": "apps/web/e2e/focus.spec.ts",
@@ -10836,7 +10940,7 @@
       "evidence": [
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "home: two modes, honest exam status, no serious axe violations"
+          "contains": "home: three sections, honest exam status, no serious axe violations"
         },
         {
           "file": "app/tests/r08-motivation-core.test.mjs",
@@ -11375,7 +11479,7 @@
       "evidence": [
         {
           "file": "apps/web/e2e/mission.spec.ts",
-          "contains": "home: two modes, honest exam status, no serious axe violations"
+          "contains": "home: three sections, honest exam status, no serious axe violations"
         },
         {
           "file": "apps/web/e2e/offline.spec.ts",
@@ -12049,7 +12153,7 @@
         },
         {
           "file": "apps/web/e2e/exam.spec.ts",
-          "contains": "after the finish an open answer can be read again — the learner's own words with their line breaks, collapsed, with a word count; never before the finish, never for a choice or an empty answer"
+          "contains": "after the finish an open answer can be read again — the learner's own words with their line breaks and a word count, in view beside the points to check and foldable; never before the finish, never for a choice or an empty answer"
         }
       ]
     },
@@ -13644,7 +13748,7 @@
         },
         {
           "file": "apps/web/e2e/back-navigation.spec.ts",
-          "contains": "Back and Forward move between the app's own screens: a place, «Мій прогрес» and a skill list return to Home where the learner left it, focus on the heading; the app is never left"
+          "contains": "Back and Forward move between the app's own screens: a place, «Мій прогрес» and a skill list return to the screen they were opened from, where the learner left it, focus on the heading; the app is never left"
         },
         {
           "file": "apps/web/e2e/back-navigation.spec.ts",
@@ -14691,9 +14795,17 @@
         {
           "file": "packages/domain/test/exam-rules.test.ts",
           "contains": "exam rules: a verified rule the engine does not reproduce yet is said so, and the attempt keeps the practice behaviour"
+        },
+        {
+          "file": "apps/web/e2e/simulation.spec.ts",
+          "contains": "the simulation starts from one choice: full or short, each with its size, own practice time and an unseen set"
+        },
+        {
+          "file": "packages/domain/test/exam-report.test.ts",
+          "contains": "the ready formats: times follow the size of the part"
         }
       ],
-      "gap": "Monotonic practice timer with deadline refusal, speaking prep/response windows from the profile, and the interrupted (resumed) status exist. Per-part timers are now applied: timing.<part>_minutes comes from a verified profile record, else the learner may give each part its own practice time (10–60 min, set-up screen); the part clock starts when the part is first entered, runs on the wall clock with a high-watermark (a clock moved back gives no time back), is shown inside the attempt («Osan aika»), and survives a reload (a damaged clock fails closed). When it runs out, timing.on_expiry decides: practice «lock» closes the part and moves to the next open part (its own clock starts), a Finnish notice says so, and the closed part is never entered again; with no part left only finishing remains; a verified «submit» finishes the attempt. All values stay practice: no OPH 2027 part times are verified."
+      "gap": "Monotonic practice timer with deadline refusal, speaking prep/response windows from the profile, and the interrupted (resumed) status exist. Per-part timers are now applied: timing.<part>_minutes comes from a verified profile record, else the learner may give each part its own practice time (10–60 min, set-up screen); the part clock starts when the part is first entered, runs on the wall clock with a high-watermark (a clock moved back gives no time back), is shown inside the attempt («Osan aika»), and survives a reload (a damaged clock fails closed). When it runs out, timing.on_expiry decides: practice «lock» closes the part and moves to the next open part (its own clock starts), a Finnish notice says so, and the closed part is never entered again; with no part left only finishing remains; a verified «submit» finishes the attempt. All values stay practice: no OPH 2027 part times are verified. 23.12.2026: the full simulation sets an own practice time for every part, computed from the size of the part and always called practice time."
     },
     {
       "id": "TZ-EXAM-08",
@@ -14915,18 +15027,26 @@
         },
         {
           "file": "apps/web/e2e/exam.spec.ts",
-          "contains": "after the finish an open answer can be read again — the learner's own words with their line breaks, collapsed, with a word count; never before the finish, never for a choice or an empty answer"
+          "contains": "after the finish an open answer can be read again — the learner's own words with their line breaks and a word count, in view beside the points to check and foldable; never before the finish, never for a choice or an empty answer"
         },
         {
           "file": "apps/web/e2e/exam.spec.ts",
-          "contains": "an answered open reading question shows its authored example after the finish, beside «Без оцінки» (TZ-EXAM-16) — never a mark, never inside the attempt"
+          "contains": "an answered open reading question shows its authored example after the finish, beside «Без ключа» (TZ-EXAM-16) — never a mark, never inside the attempt"
         },
         {
           "file": "packages/domain/test/exam-answer-groups.test.ts",
           "contains": "every answer exactly once, parts in route order, each text or recording once with its title"
+        },
+        {
+          "file": "apps/web/e2e/simulation.spec.ts",
+          "contains": "results: points per part, weak spots and at most three things to improve, each opening an exercise of that part"
+        },
+        {
+          "file": "packages/domain/test/exam-report.test.ts",
+          "contains": "weak spots are kinds of question, the most missed first"
         }
       ],
-      "gap": "No grade is ever produced (tested); a package for a human S2 rater now exists — after a finished rehearsal the learner may download their writing and typed speaking answers with the prompts, the OPH criterion dimension names with links to the official PDFs and an empty rating form (the app never rates; voice stays on the device). Double-marked calibration does not exist (needs S2 raters). After the finish the learner can read each own writing/typed speaking answer again, collapsed, with its word count and line breaks — never a grade, never before the finish. An answered open reading question shows its authored example answer (S2-pending like every key) after the finish, beside «Без оцінки» and the learner's own words — an example to compare with, never a mark; an unanswered one shows none, as an unanswered choice shows no key."
+      "gap": "No grade is ever produced (tested); a package for a human S2 rater now exists — after a finished rehearsal the learner may download their writing and typed speaking answers with the prompts, the OPH criterion dimension names with links to the official PDFs and an empty rating form (the app never rates; voice stays on the device). Double-marked calibration does not exist (needs S2 raters). After the finish the learner can read each own writing/typed speaking answer again, collapsed, with its word count and line breaks — never a grade, never before the finish. An answered open reading question shows its authored example answer (S2-pending like every key) after the finish, beside «Без оцінки» and the learner's own words — an example to compare with, never a mark; an unanswered one shows none, as an unanswered choice shows no key. 23.12.2026: writing, speaking and open questions are checked by the learner against the points of the task, kept with the attempt's history and named as the learner's own check; never a grade."
     },
     {
       "id": "TZ-EXAM-17",
@@ -14997,8 +15117,8 @@
           "contains": "14 calendar days after the latest rehearsal an unseen set is the delayed re-check; when none is left the plan says so"
         },
         {
-          "file": "packages/domain/test/examPrep.test.ts",
-          "contains": "LEARN focus lists only skills with wrong or unanswered keyed tasks or ungraded productions — counts, no grade"
+          "file": "packages/domain/test/exam-report.test.ts",
+          "contains": "at most three things to do: first the tasks left empty, then the largest weak spot of each part"
         },
         {
           "file": "packages/domain/test/examPrep.test.ts",
@@ -15006,7 +15126,7 @@
         },
         {
           "file": "apps/web/e2e/exam-prep.spec.ts",
-          "contains": "Home names the rehearsal cycle on the «02» entry (TZ-EXAM-19, MOT-02): no line without a goal or a rehearsal; the YKI goal says where to start; an open rehearsal is continued; after the finish the re-check date; from day 14 «Пройти повторну перевірку» with the days since — never a grade"
+          "contains": "Home names the rehearsal cycle on the «Симуляція YKI» entry (TZ-EXAM-19, MOT-02): no line without a goal or a rehearsal; the YKI goal says where to start; an open rehearsal is continued; after the finish the re-check date; from day 14 «Пройти повторну перевірку» with the days since — never a grade"
         },
         {
           "file": "packages/domain/test/examPrep.test.ts",
@@ -15014,14 +15134,18 @@
         },
         {
           "file": "apps/web/e2e/exam-prep.spec.ts",
-          "contains": "«Мій прогрес» → «Пробні іспити» names what comes next (TZ-EXAM-19) and keeps skipped tasks in the history (EXAM-09): an open rehearsal gets a row to continue it; after the finish the re-check date; on day 17 a row «Пройти повторну перевірку» — never a grade"
+          "contains": "«Мій прогрес» → «Симуляції» names what comes next (TZ-EXAM-19) and keeps skipped tasks in the history (EXAM-09): an open rehearsal gets a row to continue it; after the finish the re-check date; on day 17 a row «Пройти повторну перевірку» — never a grade"
         },
         {
           "file": "apps/web/e2e/exam-forms.spec.ts",
           "contains": "review after a finished rehearsal (AC-20): nothing of it during the attempt; a wrong and a blank answer say why; the text comes back closed, with every answer's place marked by its question number"
+        },
+        {
+          "file": "apps/web/e2e/simulation.spec.ts",
+          "contains": "results: points per part, weak spots and at most three things to improve, each opening an exercise of that part"
         }
       ],
-      "gap": "After a rehearsal the results list a LEARN review per skill on other material (exam tasks never appear in LEARN), and 14 days after the latest rehearsal a set still unseen for those skills is offered as the delayed re-check; before that date, choosing the last unseen set says it would leave the re-check no new tasks (told, never blocked). Home's «02» entry names the cycle (an open rehearsal to continue, the last rehearsal with its re-check date, «Пройти повторну перевірку» from day 14 with the days since, or no unseen set left), and the results of the latest rehearsal say on that day where the re-check starts. «Мій прогрес» → «Пробні іспити» says the same under «Далі», with a row to the exam only when a rehearsal is open or the re-check is due. Only two mini sets exist, so the cycle ends quickly; the E01–E16 programme with an S2 bank is not built. Since 23.12.2026 the results also explain the finished tasks themselves: why each wrong, blank or open answer is what it is, and the text or recording once more with every answer's place marked — shown only after the finish, never saved, and never in LEARN, where training goes on with other material."
+      "gap": "After a rehearsal the results name at most three things to improve, each with an exercise of that part on other material (exam tasks never appear in LEARN), and 14 days after the latest rehearsal a set still unseen for those skills is offered as the delayed re-check; before that date, choosing the last unseen set says it would leave the re-check no new tasks (told, never blocked). Home's «Симуляція YKI» entry names the cycle (an open rehearsal to continue, the last rehearsal with its re-check date, «Пройти повторну перевірку» from day 14 with the days since, or no unseen set left), and the results of the latest rehearsal say on that day where the re-check starts. «Мій прогрес» → «Симуляції» says the same under «Далі», with a row to the exam only when a rehearsal is open or the re-check is due. Only two mini sets exist, so the cycle ends quickly; the E01–E16 programme with an S2 bank is not built. Since 23.12.2026 the results also explain the finished tasks themselves: why each wrong, blank or open answer is what it is, and the text or recording once more with every answer's place marked — shown only after the finish, never saved, and never in LEARN, where training goes on with other material."
     },
     {
       "id": "TZ-EXAM-20",
@@ -15383,9 +15507,29 @@
         {
           "file": "packages/domain/test/phone-calls.test.ts",
           "contains": "seven days later comes another call of the theme, without the message; both runs stay readable"
+        },
+        {
+          "file": "apps/web/e2e/task-text.spec.ts",
+          "contains": "from a task to a text, interrupted: the run and the open text come back; after seven days another task gives its key only after the own text"
+        },
+        {
+          "file": "apps/web/e2e/task-speak.spec.ts",
+          "contains": "from a task to an answer, written and interrupted: it comes back; after seven days another situation gives its key only after the own answer"
+        },
+        {
+          "file": "apps/web/e2e/listen-twice.spec.ts",
+          "contains": "a recording heard twice, interrupted: the step, the first answers and the finished listening come back; a week later another recording, its key only after the own answers (spaced-retrieval)"
+        },
+        {
+          "file": "packages/domain/test/listen-twice.test.ts",
+          "contains": "the first run comes back after seven days with the other recording; a known recording is saved as a repeat"
+        },
+        {
+          "file": "packages/domain/test/several-texts.test.ts",
+          "contains": "the first run comes back after seven days with three other texts, and both results can be read back"
         }
       ],
-      "gap": "Interim 1/3/7/14/30 heuristic (not learner-calibrated; FSRS is the separate fsrs-scheduler-chunks item). Scheduled after a failed retrieval: cloze items, self-reported problem chunks/rektio, and since 22.11.2026 also «Час дієслова й годинник» (a first choice that missed the key) and «Форма слова в реченні» (self-judged partly/different); a review of a seen keyed item is kept as ungraded practice, not a new scored first attempt. Saved task identities survive the 120-record diagnostic history cap and Web backup/restore; previously discarded legacy history cannot be reconstructed. Since 19.12.2026 also words the learner marked after their gloss in a LEARN reading text or long listening transcript: scheduled by the text's final save (marking is not a review: no failure counted), first back the next day in their own sentence, the own meaning recalled before the gloss, then an own new sentence; «same» climbs 1→3→7→14→30, anything else returns tomorrow; never served before due and never as a list to drill. (open production, transfer-oriented). Delayed 7/14/30 checks on new items exist for all four skills (speaking as a typed plan; small listening pool). The items are proofread by the AI language editor. The session plan excludes archived task prefixes when offering new tasks; archived IDs alone never count as newly completed plan items. Skill-check 7/14/30 windows keep their known start day when recent diagnostic history rolls over, even before the first delayed check. Since 18.12.2026 an external-source mission's later own recall comes back on the day its own Finnish task names (huomenna / seuraavana päivänä = 1, kahden / kolmen päivän päästä = 2 / 3, viikon päästä / kuluttua, seuraavalla / ensi viikolla = 7; a text without one unambiguous day stays an unscheduled suggestion), as a «Сьогодні» step after scheduled grammar, inside the «План заняття» review block (≈3 min, done only by its own record saved after the plan), in its life place (the row names the day and then opens the recall) and at the top of the mission list; it is answered once from memory without the source, a model or the earlier answer, saved ungraded, and only then shown beside the earlier text. A mission whose record left the bounded history is not rescheduled (no reminder rather than a wrong day). Since 19.12.2026 the same later recall (one shared rule, packages/domain/src/laterRecall.ts) also serves the live-voice picture missions: a lesson whose Finnish later task names its day (3 of the 5 A1.3–A2.2 lessons: huomenna = 1, viikon päästä / kuluttua = 7) comes back in «Фото-місії», in «Сьогодні» and in the «План заняття» review block, without photo, recording, model or the earlier answer; «myöhemmin» or no day stays a suggestion. One fixed delay per task, not an expanding schedule (research/pedagogy/27 §8: distributed practice helps L2 fluency at 1- and 7-day intervals alike in one EFL study; intervals in task-repetition research are rarely justified — so the saved record names the actual number of days); whether it improves delayed Finnish production is not measured. Six transport missions have a day-named recall: five next day, one after seven days; outcome research is pending. Outdoor round 20.12.2026: three complete publisher teaching recordings, one real photo and two link-only video missions; all six new tasks remain ungraded and labelled not yet proofread under the owner decision 20.12.2026. Recorded source text is not verified against the audio; captions and outcome evidence remain unchecked. Everyday intake 20.12.2026: four attributable Commons photos, four short individual phrase recordings and four link-only videos, all connected to LEARN ungraded first response and transfer with a named recall. Recording speech alignment and video captions/playback not independently verified; no measured effect or Android pack claim. 22.12.2026: the seven-day check of the form sets («Що вирішує закінчення», «Відкрий правило сам(а)») is now a «Сьогодні» step and part of the «План заняття» review, not only a list row; a finished course unit returns once after seven days with a new situation. Since 22.12.2026 also set phrases the learner marks beside an own reaction (up to five at a time; marking counts no review). 23.12.2026: «Мій словник» gives the learner's own words the same 1/3/7/14/30 days: recognition first, writing the word from the second step on, a missed word again in the same session; the schedule was not compared with another one. The lines of a filmed scene are asked once more from their meaning after seven days (23.12.2026). 23.12.2026: the ready sets now also hold the verbs, nouns and adjectives of each theme and linking words, so a learner can pick eight at a time; one review of word cards found larger effects for massed than for spaced practice, so the schedule stays a design choice. 23.12.2026: the same schedule can be answered by ear: a new word is understood in the recorded sentence, a known one is written as it sounds. 23.12.2026: a place described in a photo mission comes back after seven days with another, unmet photo (after the mission's own recall from memory, when it has one). 23.12.2026: each set of short recordings returns once after seven days with two recordings the learner has not heard. 23.12.2026: each told story returns once after seven days with a new topic for an own story and three new sentences. 23.12.2026: each theme of phone calls returns once after seven days with another call, without the plan and the phrases."
+      "gap": "Interim 1/3/7/14/30 heuristic (not learner-calibrated; FSRS is the separate fsrs-scheduler-chunks item). Scheduled after a failed retrieval: cloze items, self-reported problem chunks/rektio, and since 22.11.2026 also «Час дієслова й годинник» (a first choice that missed the key) and «Форма слова в реченні» (self-judged partly/different); a review of a seen keyed item is kept as ungraded practice, not a new scored first attempt. Saved task identities survive the 120-record diagnostic history cap and Web backup/restore; previously discarded legacy history cannot be reconstructed. Since 19.12.2026 also words the learner marked after their gloss in a LEARN reading text or long listening transcript: scheduled by the text's final save (marking is not a review: no failure counted), first back the next day in their own sentence, the own meaning recalled before the gloss, then an own new sentence; «same» climbs 1→3→7→14→30, anything else returns tomorrow; never served before due and never as a list to drill. (open production, transfer-oriented). Delayed 7/14/30 checks on new items exist for all four skills (speaking as a typed plan; small listening pool). The items are proofread by the AI language editor. The session plan excludes archived task prefixes when offering new tasks; archived IDs alone never count as newly completed plan items. Skill-check 7/14/30 windows keep their known start day when recent diagnostic history rolls over, even before the first delayed check. Since 18.12.2026 an external-source mission's later own recall comes back on the day its own Finnish task names (huomenna / seuraavana päivänä = 1, kahden / kolmen päivän päästä = 2 / 3, viikon päästä / kuluttua, seuraavalla / ensi viikolla = 7; a text without one unambiguous day stays an unscheduled suggestion), as a «Сьогодні» step after scheduled grammar, inside the «План заняття» review block (≈3 min, done only by its own record saved after the plan), in its life place (the row names the day and then opens the recall) and at the top of the mission list; it is answered once from memory without the source, a model or the earlier answer, saved ungraded, and only then shown beside the earlier text. A mission whose record left the bounded history is not rescheduled (no reminder rather than a wrong day). Since 19.12.2026 the same later recall (one shared rule, packages/domain/src/laterRecall.ts) also serves the live-voice picture missions: a lesson whose Finnish later task names its day (3 of the 5 A1.3–A2.2 lessons: huomenna = 1, viikon päästä / kuluttua = 7) comes back in «Фото-місії», in «Сьогодні» and in the «План заняття» review block, without photo, recording, model or the earlier answer; «myöhemmin» or no day stays a suggestion. One fixed delay per task, not an expanding schedule (research/pedagogy/27 §8: distributed practice helps L2 fluency at 1- and 7-day intervals alike in one EFL study; intervals in task-repetition research are rarely justified — so the saved record names the actual number of days); whether it improves delayed Finnish production is not measured. Six transport missions have a day-named recall: five next day, one after seven days; outcome research is pending. Outdoor round 20.12.2026: three complete publisher teaching recordings, one real photo and two link-only video missions; all six new tasks remain ungraded and labelled not yet proofread under the owner decision 20.12.2026. Recorded source text is not verified against the audio; captions and outcome evidence remain unchecked. Everyday intake 20.12.2026: four attributable Commons photos, four short individual phrase recordings and four link-only videos, all connected to LEARN ungraded first response and transfer with a named recall. Recording speech alignment and video captions/playback not independently verified; no measured effect or Android pack claim. 22.12.2026: the seven-day check of the form sets («Що вирішує закінчення», «Відкрий правило сам(а)») is now a «Сьогодні» step and part of the «План заняття» review, not only a list row; a finished course unit returns once after seven days with a new situation. Since 22.12.2026 also set phrases the learner marks beside an own reaction (up to five at a time; marking counts no review). 23.12.2026: «Мій словник» gives the learner's own words the same 1/3/7/14/30 days: recognition first, writing the word from the second step on, a missed word again in the same session; the schedule was not compared with another one. The lines of a filmed scene are asked once more from their meaning after seven days (23.12.2026). 23.12.2026: the ready sets now also hold the verbs, nouns and adjectives of each theme and linking words, so a learner can pick eight at a time; one review of word cards found larger effects for massed than for spaced practice, so the schedule stays a design choice. 23.12.2026: the same schedule can be answered by ear: a new word is understood in the recorded sentence, a known one is written as it sounds. 23.12.2026: a place described in a photo mission comes back after seven days with another, unmet photo (after the mission's own recall from memory, when it has one). 23.12.2026: each set of short recordings returns once after seven days with two recordings the learner has not heard. 23.12.2026: each told story returns once after seven days with a new topic for an own story and three new sentences. 23.12.2026: each theme of phone calls returns once after seven days with another call, without the plan and the phrases. 23.12.2026: each writing task set returns once after seven days with another task of the same kind, its key only after the own text. 23.12.2026: each speaking task set returns once after seven days with another situation of the same kind, its key only after the own answer. 23.12.2026: each set of «Послухати двічі» returns once after seven days with another recording, its key only after the own answers. 24.12.2026: each set of «Кілька текстів разом» returns once after seven days with three other texts."
     },
     {
       "id": "yki-constructive-alignment",
@@ -15510,9 +15654,57 @@
         {
           "file": "apps/web/e2e/phone-calls.spec.ts",
           "contains": "phone call: with the practice window the call goes on by itself; a refused microphone does not stop it (yki-constructive-alignment)"
+        },
+        {
+          "file": "apps/web/e2e/task-text.spec.ts",
+          "contains": "from a task to a text: every asked place is found first, the text is written without a list, then each asked thing is shown in it; what is missing is added, a weaker and a stronger text follow only then"
+        },
+        {
+          "file": "apps/web/src/content/examTasks.test.ts",
+          "contains": "the addressee is not given away: the right answer stands in every place, and its length says nothing"
+        },
+        {
+          "file": "apps/web/src/content/ykiParts.test.ts",
+          "contains": "every part names confirmed facts with their source, what nobody knows, and at least three kinds of exercise that open"
+        },
+        {
+          "file": "apps/web/src/content/ykiParts.test.ts",
+          "contains": "the exam days are exactly the dated OPH evidence: no day, part or registration date of our own"
+        },
+        {
+          "file": "apps/web/e2e/yki-prep.spec.ts",
+          "contains": "a part's page: what is asked, what nobody knows, the exercises in turn with a way back, and a rehearsal of this part alone"
+        },
+        {
+          "file": "apps/web/e2e/yki-prep.spec.ts",
+          "contains": "progress of a part: finished work is counted, the least tried kind comes next, and what returns today comes first"
+        },
+        {
+          "file": "apps/web/e2e/task-speak.spec.ts",
+          "contains": "from a task to an answer: every asked thing is found first, the answer is said without a list and heard back, what is missing is said again; a weaker answer and a stronger one with its recording follow only then"
+        },
+        {
+          "file": "apps/web/src/content/speakingTasks.test.ts",
+          "contains": "twelve proofread sets, three of each kind that was hard in the 2011 data, and every life theme has at least one"
+        },
+        {
+          "file": "apps/web/e2e/listen-twice.spec.ts",
+          "contains": "a recording heard twice: questions first, answers after each listening, and only then the key with its place, the own comparison and the text (yki-constructive-alignment, evidence-guided-listening)"
+        },
+        {
+          "file": "apps/web/src/content/listenTwice.test.ts",
+          "contains": "nothing gives a statement away: true and false are about even, neither is longer, and a true one does not copy the recording"
+        },
+        {
+          "file": "apps/web/e2e/several-texts.spec.ts",
+          "contains": "several texts at a time: the own order, empty places named once, a second look without a clock, and only then the keys with their places and the own comparison (yki-constructive-alignment, unseen-diagnostics)"
+        },
+        {
+          "file": "apps/web/src/content/severalTexts.test.ts",
+          "contains": "nothing gives an answer away: true and false are even, the right option is not the longest one, and strong words mark neither"
         }
       ],
-      "gap": "A 9 themes × 4 skills map is built and checked: every LEARN item carries its YKI skill; the six long listening lessons now live in their places; content gaps are an explicit register that may only shrink: the listening gaps were closed on 16.11.2026 by the saved synthetic theme recordings, the last four (writing: identity/culture/health/environment) on 19.12.2026 by four writing-clinic drafts b1-clinic-007…010 written by the AI language editor after its own check round ; then a separate AI language editor checked those four tasks on 19.12.2026. They are ungraded. Per-skill can-do lines are an editorial summary, not OPH criteria. Still missing: can-do per genre measured on unseen tasks (needs a held-out bank and human raters), and speaking cells count typed role-play/reactions, not recorded speech. 21.12.2026: the writing bank grew from 10 to 37 original tasks so that every one of the nine life places has all three YKI kinds of text (personal message, formal message, opinion); the list is grouped by kind; an AI language editor proofread the 27 new tasks (round 2026-12-21-writing). The tasks are not levelled against each other and the learner's own text is still not rated. 22.12.2026: every life place now lists its quests by the four exam parts in exam order (each place has all four), so the learner sees in the place itself which part of the exam is untouched there. 22.12.2026: the course by topic (LEARN-02) walks the same nine themes three times (A2.2, B1, B1+) and trains all four skills in every unit; its stage is an editorial estimate of the materials. 22.12.2026: a series of five short spoken situations trains the kind of answer the speaking part asks for — a quick reaction to an everyday situation; the optional 30 seconds are labelled a learning time, not an official YKI time, because the 2027 answer times are not verified. 23.12.2026: 37 words tasks are worded with (perustella, väittämä, enintään …) are a ready set of «Мій словник», each inside a short instruction; the results of a rehearsal lead to it. They were chosen by the author from everyday task wording, not counted in official instructions. 23.12.2026: twelve long texts of real genres are read as a whole with six questions at once (main point, details, what is implied, one short own answer), and a miss leads back to the sentence that decides; the length, number and kinds of questions are the project's choice, not a verified exam rule. 23.12.2026: coherence, one of the named writing criteria, has its own practice before whole texts («Зв'язати думки»); no rater has judged whether own texts became more coherent. 23.12.2026: 45 short voicemails, notices, news items and advertisements («Коротко на слух») ask for the main point and, apart from it, for exact times, prices, dates and numbers in the learner's own writing; the genres are those named for the paper exam, and how the digital exam asks is not known. 23.12.2026: telling about an event has its own practice («Розкажи, як було», 9 sets): the order of a heard story, the past tense its meaning asks for, the learner's own story twice. It is a task of the paper exam; how the digital exam asks is not known, and no rater has judged whether own stories became better. 23.12.2026: a simulated conversation that goes on after each answer has its own practice («Розмова телефоном»), with a practice window of 10–25 seconds by the learner's own choice; two samples of the paper exam in the repository are phone calls with such windows, and how the digital exam times a dialogue is not known."
+      "gap": "A 9 themes × 4 skills map is built and checked: every LEARN item carries its YKI skill; the six long listening lessons now live in their places; content gaps are an explicit register that may only shrink: the listening gaps were closed on 16.11.2026 by the saved synthetic theme recordings, the last four (writing: identity/culture/health/environment) on 19.12.2026 by four writing-clinic drafts b1-clinic-007…010 written by the AI language editor after its own check round ; then a separate AI language editor checked those four tasks on 19.12.2026. They are ungraded. Per-skill can-do lines are an editorial summary, not OPH criteria. Still missing: can-do per genre measured on unseen tasks (needs a held-out bank and human raters), and speaking cells count typed role-play/reactions, not recorded speech. 21.12.2026: the writing bank grew from 10 to 37 original tasks so that every one of the nine life places has all three YKI kinds of text (personal message, formal message, opinion); the list is grouped by kind; an AI language editor proofread the 27 new tasks (round 2026-12-21-writing). The tasks are not levelled against each other and the learner's own text is still not rated. 22.12.2026: every life place now lists its quests by the four exam parts in exam order (each place has all four), so the learner sees in the place itself which part of the exam is untouched there. 22.12.2026: the course by topic (LEARN-02) walks the same nine themes three times (A2.2, B1, B1+) and trains all four skills in every unit; its stage is an editorial estimate of the materials. 22.12.2026: a series of five short spoken situations trains the kind of answer the speaking part asks for — a quick reaction to an everyday situation; the optional 30 seconds are labelled a learning time, not an official YKI time, because the 2027 answer times are not verified. 23.12.2026: 37 words tasks are worded with (perustella, väittämä, enintään …) are a ready set of «Мій словник», each inside a short instruction; the results of a rehearsal lead to it. They were chosen by the author from everyday task wording, not counted in official instructions. 23.12.2026: twelve long texts of real genres are read as a whole with six questions at once (main point, details, what is implied, one short own answer), and a miss leads back to the sentence that decides; the length, number and kinds of questions are the project's choice, not a verified exam rule. 23.12.2026: coherence, one of the named writing criteria, has its own practice before whole texts («Зв'язати думки»); no rater has judged whether own texts became more coherent. 23.12.2026: 45 short voicemails, notices, news items and advertisements («Коротко на слух») ask for the main point and, apart from it, for exact times, prices, dates and numbers in the learner's own writing; the genres are those named for the paper exam, and how the digital exam asks is not known. 23.12.2026: telling about an event has its own practice («Розкажи, як було», 9 sets): the order of a heard story, the past tense its meaning asks for, the learner's own story twice. It is a task of the paper exam; how the digital exam asks is not known, and no rater has judged whether own stories became better. 23.12.2026: a simulated conversation that goes on after each answer has its own practice («Розмова телефоном»), with a practice window of 10–25 seconds by the learner's own choice; two samples of the paper exam in the repository are phone calls with such windows, and how the digital exam times a dialogue is not known. 23.12.2026: reading a writing task as the exam gives it has its own practice («Від завдання до тексту», 12 sets): everything asked for, the addressee and the tone, a text without a checklist, then each asked thing shown in it. The task shapes follow the public assessment material of the paper exam; how the digital exam shows a writing task is not known. 23.12.2026: «Підготовка до YKI» puts the preparation by exam part: the learner's own exam day and parts (a day may hold two of the four), and for each part a page with the confirmed facts and their source, what nobody has described, its exercises in turn and a rehearsal of this part alone. The order of exercises (the least tried kind first) is a design rule; whether it prepares better than the course by topic is not measured. 23.12.2026: 24 speaking situations of the kinds that were hardest in the 2011 data give a Finnish task with several asked things at once; whether each was done is the learner's own mark, and nobody has rated the answers. 23.12.2026: «Послухати двічі» gives 24 real recordings the exam's own form: questions first, two listenings, true or false and short answers; the statements are written for the app and were not tried with learners. 24.12.2026: «Кілька текстів разом» gives three texts and twelve questions under one practice time in the learner's own order; the number of texts and the minutes are the app's choice, because the exam publishes neither."
     },
     {
       "id": "human-anchor-calibration",
@@ -15717,6 +15909,10 @@
         {
           "file": "packages/domain/test/told-stories.test.ts",
           "contains": "first answers are frozen; a miss may be answered once more, and only what was missed is asked again"
+        },
+        {
+          "file": "packages/domain/test/exam-tasks.test.ts",
+          "contains": "every asked thing is looked for in the own text; what is missing can be added once, and the first look stays"
         }
       ]
     },
@@ -15836,6 +16032,10 @@
         {
           "file": "apps/web/e2e/told-stories.spec.ts",
           "contains": "told stories: seven days later a new own story first, then three new sentences; Home, the speaking screen and the place all lead there (spaced-retrieval)"
+        },
+        {
+          "file": "apps/web/e2e/task-speak.spec.ts",
+          "contains": "from a task to an answer: every asked thing is found first, the answer is said without a list and heard back, what is missing is said again; a weaker answer and a stronger one with its recording follow only then"
         }
       ]
     },
@@ -16052,9 +16252,17 @@
         {
           "file": "packages/domain/test/diagnostic.test.ts",
           "contains": "each run plays the first recording the learner has not met (recent, archive or a delayed check); when all are known the run has no listening part — a replay measures nothing"
+        },
+        {
+          "file": "packages/domain/test/several-texts.test.ts",
+          "contains": "time and understanding are told apart: empty and then right, wrong both times with its trap, spoiled, sure but wrong, and the text that took the time"
+        },
+        {
+          "file": "apps/web/src/content/severalTexts.test.ts",
+          "contains": "the texts are new: none repeats a text of the library, of the long texts or of a rehearsal"
         }
       ],
-      "gap": "One starting diagnostic of all four skills (since 19.12.2026 listening too: a recorded LEARN lesson the learner has not met, exposure-checked, first answers frozen and scored, keys and transcript after the last answer; a recording that cannot play may be skipped before the first answer, nothing scored; when every candidate is known the run has no listening part). Its listening answers are the listening start point; a later LEARN replay of that recording is a repeat. The re-checks on NEW items are the 7/14/30 delayed checks per skill (withheld reading texts and theme tasks, listening lessons the learner has not met). Since 22.11.2026 «Мій прогрес» shows per skill a separate line: the starting diagnostic and each day-7/14/30 check as its own point (first-answer counts for scored reading/listening, «з текстом чи повільніше — без оцінки» for supported listening, «збережено без оцінки» for writing/speaking, missed/due/unavailable said honestly), never summed, averaged, turned into a % or a level, with a note that the items' difficulty is not equated. Not yet: a separate held-out diagnostic bank written by people with equated forms, and re-checks beyond day 30 (only 3 withheld items per skill exist) — both need human-authored content. Saved listening question identities in the diagnostic archive also exclude previously answered lessons after history eviction; old discarded history and pre-save exposure remain unknown. Evicted delayed answers never create a skill start date. History already lost before the new archive cannot be reconstructed."
+      "gap": "One starting diagnostic of all four skills (since 19.12.2026 listening too: a recorded LEARN lesson the learner has not met, exposure-checked, first answers frozen and scored, keys and transcript after the last answer; a recording that cannot play may be skipped before the first answer, nothing scored; when every candidate is known the run has no listening part). Its listening answers are the listening start point; a later LEARN replay of that recording is a repeat. The re-checks on NEW items are the 7/14/30 delayed checks per skill (withheld reading texts and theme tasks, listening lessons the learner has not met). Since 22.11.2026 «Мій прогрес» shows per skill a separate line: the starting diagnostic and each day-7/14/30 check as its own point (first-answer counts for scored reading/listening, «з текстом чи повільніше — без оцінки» for supported listening, «збережено без оцінки» for writing/speaking, missed/due/unavailable said honestly), never summed, averaged, turned into a % or a level, with a note that the items' difficulty is not equated. Not yet: a separate held-out diagnostic bank written by people with equated forms, and re-checks beyond day 30 (only 3 withheld items per skill exist) — both need human-authored content. Saved listening question identities in the diagnostic archive also exclude previously answered lessons after history eviction; old discarded history and pre-save exposure remain unknown. Evicted delayed answers never create a skill start date. History already lost before the new archive cannot be reconstructed. 24.12.2026: a set of three unseen texts tells a lack of time (empty, then right without the clock) from a lack of understanding (wrong without any hurry); it is advice for one set, not a measured ability."
     },
     {
       "id": "writing-revision",
@@ -16071,6 +16279,14 @@
         {
           "file": "apps/web/e2e/link-ideas.spec.ts",
           "contains": "link ideas: a choppy text is edited in place; the model comes only after an own version and nothing is scored (writing-revision)"
+        },
+        {
+          "file": "apps/web/e2e/task-text.spec.ts",
+          "contains": "from a task to a text: every asked place is found first, the text is written without a list, then each asked thing is shown in it; what is missing is added, a weaker and a stronger text follow only then"
+        },
+        {
+          "file": "packages/domain/test/exam-tasks.test.ts",
+          "contains": "a weaker text is judged before the stronger one, one thing is taken, and the own text is revised; the check has none of it"
         }
       ]
     },
@@ -16351,9 +16567,13 @@
         {
           "file": "apps/web/src/content/phoneCalls.test.ts",
           "contains": "pre-task-planning: the course of the talk is Ukrainian, starts with who is calling and ends with a goodbye; a longer answer has a longer window"
+        },
+        {
+          "file": "apps/web/e2e/task-speak.spec.ts",
+          "contains": "from a task to an answer, with practice time: preparation and answer end by themselves and are called practice time; a refused microphone does not stop it"
         }
       ],
-      "gap": "Optional, untimed own plan in all three production places: before opinion monologues and before the dialogue role-play (hidden while answering, back next to the model / own reply; the dialogue frame includes a repair move for when the partner does not understand) and before writing in the writing clinic (an outline in view while writing, back next to the model). Never offered in independent transfers of the writing clinic; session only, never stored or scored; evidence labelled as after a plan. Effect on fluency/complexity not measured (needs a controlled study). 23.12.2026: «Розкажи, як було» offers four optional plan fields before the first own story and none before the new one a week later. 23.12.2026: before the first phone call of a theme the course of the talk and ready phrases are in view; the second call a week later has neither."
+      "gap": "Optional, untimed own plan in all three production places: before opinion monologues and before the dialogue role-play (hidden while answering, back next to the model / own reply; the dialogue frame includes a repair move for when the partner does not understand) and before writing in the writing clinic (an outline in view while writing, back next to the model). Never offered in independent transfers of the writing clinic; session only, never stored or scored; evidence labelled as after a plan. Effect on fluency/complexity not measured (needs a controlled study). 23.12.2026: «Розкажи, як було» offers four optional plan fields before the first own story and none before the new one a week later. 23.12.2026: before the first phone call of a theme the course of the talk and ready phrases are in view; the second call a week later has neither. 23.12.2026: in «Від завдання до відповіді» a 30 s preparation window can be chosen before an own spoken answer; it is called practice time, not exam time."
     },
     {
       "id": "chunk-learning",
@@ -16561,9 +16781,21 @@
         {
           "file": "packages/domain/test/phone-calls.test.ts",
           "contains": "a line that was read as text lets the call go on, and what it says is not counted as heard; writing never has a window"
+        },
+        {
+          "file": "apps/web/e2e/listen-twice.spec.ts",
+          "contains": "a recording heard twice: questions first, answers after each listening, and only then the key with its place, the own comparison and the text (yki-constructive-alignment, evidence-guided-listening)"
+        },
+        {
+          "file": "apps/web/src/content/listenTwice.test.ts",
+          "contains": "the questions follow the recording, and each has its place in it"
+        },
+        {
+          "file": "apps/web/e2e/media-rules.spec.ts",
+          "contains": "media rules · listening twice: silent until started, without controls and always at 1×; one listening counts only at its end, and there is no text, key or replay between the two"
         }
       ],
-      "gap": "Transcript and subtitles only after answering; evidence spans are highlighted in reading. In listening, only in the review with the text after the answers, the transcript now marks where each answer is said (evidence found exactly once in the transcript; missing or ambiguous evidence is not shown), and each key offers «Послухати, де це сказано (приблизно з N с)», which replays from the start of that sentence. The start is APPROXIMATE (the screen says so). Since 22.12.2026 it comes from known moments of the recording where they exist: for the 23 synthetic theme recordings the measured start of every sentence (assets/audio/tts/harri/sentence-starts.json: each sentence synthesised alone with the same Piper speaker, shares scaled to the real length, 69 of 193 starts confirmed by a silence in the recording itself; bound to the transcript and recording by hash; NOT checked by ear), for the four long lessons the subtitle cue that holds the quote; a recording with neither still uses the sentence's share of the transcript. The replay begins one second before that start. Every LEARN recording whose transcript is its own script now has it: the inference-text recordings, the four long lessons (16 quotes, AI-editor round 2026-12-22-listening) and, since 22.12.2026, the nine theme dialogues and nine theme notices (36 quotes, round 2026-12-22-evidence). The LibriVox story has none: its transcript is the printed book, not a transcription of the reading. Not yet: word-level alignment, and any check of the starts by ear (needs a person). Six transport missions now show excerpts of the publisher script only after a frozen response; these are not verified synchronized transcripts or graded answer keys. Outdoor round 20.12.2026: three complete publisher teaching recordings, one real photo and two link-only video missions; all six new tasks remain ungraded and labelled not yet proofread under the owner decision 20.12.2026. Recorded source text is not verified against the audio; captions and outcome evidence remain unchecked. Everyday intake 20.12.2026: four attributable Commons photos, four short individual phrase recordings and four link-only videos, all connected to LEARN ungraded first response and transfer with a named recall. Recording speech alignment and video captions/playback not independently verified; no measured effect or Android pack claim. 23.12.2026: three open-licence videos of real speakers (1–3 minutes) are listening lessons too, with captions, parts, quotes and replays; nobody checked their captions or times by listening. The 20 stories read aloud (23.12.2026) have quotes and replays from the caption line of each quote; their times come from automatic alignment, nobody checked them by ear. «Живі сцени» (23.12.2026): the quote of each answer comes from the printed script of the scene; the film itself opens on YouTube and the app cannot see whether it was watched. Since 23.12.2026 the place of the answer is used before the key as well: after a miss the learner hears that stretch again without the text and chooses once more (191 questions, 47 of 48 LEARN recordings); the stretches are as approximate as the times they come from. Since 23.12.2026 also after a finished rehearsal: the script of each of its recordings with the places of the answers and a replay from the measured start of the segment (0.6 s silences in the 12 bank recordings, subtitle cues in the two older ones), inside a segment by share of the text; not checked by ear. 23.12.2026: «На слух» in «Мій словник» meets a word in the recording of its sentence before its text (696 sentences, one synthetic voice, heard by a speech recogniser and not by a person; 17 words it did not make out are not asked by ear); the learner's own words have no recording. 23.12.2026: in «Коротко на слух» a missed time, price or number brings back the one sentence that holds it, from the measured place of that sentence; all 45 recordings are one synthetic voice without background noise, not checked by ear. 23.12.2026: in «Розкажи, як було» an event put out of its place brings back only the sentence that tells of it; the 9 stories are one synthetic voice, not checked by ear. Since 23.12.2026 also 15 passages of an unscripted conversation at an ordinary rate: own answers without the text, the place again after a mistake, quote in the captions, spoken → written forms last; the caption text was made by recognition and not checked by ear. 23.12.2026: 16 more passages from two other recordings, 54 questions, same path and the same limit (captions made by recognition). 23.12.2026: in «Розмова телефоном» three agreed facts are written down from memory after the call; a miss brings back the one line that holds it, and a line that had been read as text is not counted as heard; the 108 lines are one synthetic voice without line noise, not checked by ear."
+      "gap": "Transcript and subtitles only after answering; evidence spans are highlighted in reading. In listening, only in the review with the text after the answers, the transcript now marks where each answer is said (evidence found exactly once in the transcript; missing or ambiguous evidence is not shown), and each key offers «Послухати, де це сказано (приблизно з N с)», which replays from the start of that sentence. The start is APPROXIMATE (the screen says so). Since 22.12.2026 it comes from known moments of the recording where they exist: for the 23 synthetic theme recordings the measured start of every sentence (assets/audio/tts/harri/sentence-starts.json: each sentence synthesised alone with the same Piper speaker, shares scaled to the real length, 69 of 193 starts confirmed by a silence in the recording itself; bound to the transcript and recording by hash; NOT checked by ear), for the four long lessons the subtitle cue that holds the quote; a recording with neither still uses the sentence's share of the transcript. The replay begins one second before that start. Every LEARN recording whose transcript is its own script now has it: the inference-text recordings, the four long lessons (16 quotes, AI-editor round 2026-12-22-listening) and, since 22.12.2026, the nine theme dialogues and nine theme notices (36 quotes, round 2026-12-22-evidence). The LibriVox story has none: its transcript is the printed book, not a transcription of the reading. Not yet: word-level alignment, and any check of the starts by ear (needs a person). Six transport missions now show excerpts of the publisher script only after a frozen response; these are not verified synchronized transcripts or graded answer keys. Outdoor round 20.12.2026: three complete publisher teaching recordings, one real photo and two link-only video missions; all six new tasks remain ungraded and labelled not yet proofread under the owner decision 20.12.2026. Recorded source text is not verified against the audio; captions and outcome evidence remain unchecked. Everyday intake 20.12.2026: four attributable Commons photos, four short individual phrase recordings and four link-only videos, all connected to LEARN ungraded first response and transfer with a named recall. Recording speech alignment and video captions/playback not independently verified; no measured effect or Android pack claim. 23.12.2026: three open-licence videos of real speakers (1–3 minutes) are listening lessons too, with captions, parts, quotes and replays; nobody checked their captions or times by listening. The 20 stories read aloud (23.12.2026) have quotes and replays from the caption line of each quote; their times come from automatic alignment, nobody checked them by ear. «Живі сцени» (23.12.2026): the quote of each answer comes from the printed script of the scene; the film itself opens on YouTube and the app cannot see whether it was watched. Since 23.12.2026 the place of the answer is used before the key as well: after a miss the learner hears that stretch again without the text and chooses once more (191 questions, 47 of 48 LEARN recordings); the stretches are as approximate as the times they come from. Since 23.12.2026 also after a finished rehearsal: the script of each of its recordings with the places of the answers and a replay from the measured start of the segment (0.6 s silences in the 12 bank recordings, subtitle cues in the two older ones), inside a segment by share of the text; not checked by ear. 23.12.2026: «На слух» in «Мій словник» meets a word in the recording of its sentence before its text (696 sentences, one synthetic voice, heard by a speech recogniser and not by a person; 17 words it did not make out are not asked by ear); the learner's own words have no recording. 23.12.2026: in «Коротко на слух» a missed time, price or number brings back the one sentence that holds it, from the measured place of that sentence; all 45 recordings are one synthetic voice without background noise, not checked by ear. 23.12.2026: in «Розкажи, як було» an event put out of its place brings back only the sentence that tells of it; the 9 stories are one synthetic voice, not checked by ear. Since 23.12.2026 also 15 passages of an unscripted conversation at an ordinary rate: own answers without the text, the place again after a mistake, quote in the captions, spoken → written forms last; the caption text was made by recognition and not checked by ear. 23.12.2026: 16 more passages from two other recordings, 54 questions, same path and the same limit (captions made by recognition). 23.12.2026: in «Розмова телефоном» three agreed facts are written down from memory after the call; a miss brings back the one line that holds it, and a line that had been read as text is not counted as heard; the 108 lines are one synthetic voice without line noise, not checked by ear. 23.12.2026: «Послухати двічі» plays the exact place of each of 144 answers after two own rounds; half of the passages are conversations whose text comes from recognisers and was not checked by ear."
     },
     {
       "id": "finnish-quantity-dual-track",
@@ -16944,7 +17176,7 @@
         },
         {
           "file": "apps/web/e2e/exam-rules.spec.ts",
-          "contains": "set-up on a phone: the usual practice conditions are one summary line (open to change), so the way on is within three screens; the fidelity strip stays visible"
+          "contains": "set-up on a phone: the usual practice conditions are one summary line (open to change), so the way on is within three screens; how close it is to the real exam stands in one line with the six statuses behind it"
         }
       ],
       "gap": "Neutral computer-based rehearsal with labelled unofficial timer, per-part practice timers, practice navigation rules (back, review screen, section lock), focused mode, a headphone/microphone check and now a keyboard check on the set-up screen: one sample sentence tells whether ä/ö can be typed and whether the Ukrainian layout is on (Cyrillic look-alike letters), with how-to tips per system; advisory, never blocks, stores nothing, never inside the attempt. OPH 2027 UI (editor, special-letter buttons, layout) not verified (R02, human queue TZ-EXAM-01); no measure of whether this rehearsal reduces digital-format problems on the real exam."

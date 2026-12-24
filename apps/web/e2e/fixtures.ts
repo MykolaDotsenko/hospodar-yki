@@ -56,8 +56,34 @@ export const test = base.extend<{ languageOfParts: void }>({
 });
 /** From the exam set-up to the first task: the Finnish instructions, then «Aloita» (EXAM-05). */
 export async function startRehearsal(page: Page) {
+  await ownSettings(page);
   await page.getByRole("button", { name: /Ohjeet/ }).click();
   await expect(page.getByRole("heading", { name: "Ohjeet", level: 1 })).toBeVisible();
   await page.getByRole("button", { name: "Aloita", exact: true }).click();
+}
+/** From Home (or from the learning page itself) to a learning screen: the tiles live behind «01 · Вивчення фінської». */
+export async function openLearnPage(page: Page) {
+  const list = page.locator("#learn-title"), door = page.getByTestId("door-learn");
+  await expect(list.or(door).first()).toBeVisible({ timeout: 10_000 });
+  if (!(await list.isVisible())) { await door.click(); await expect(list).toBeVisible(); }
+}
+export async function openTile(page: Page, testId: string) {
+  await openLearnPage(page);
+  await page.getByTestId(testId).click();
+}
+/** What a tile of the learning page says (or does not say); leaves the page on Home. */
+export async function tileSays(page: Page, testId: string, text: string | RegExp) {
+  await openLearnPage(page); await expect(page.getByTestId(testId)).toContainText(text); await page.locator("header .brand").click();
+}
+export async function tileSilentOn(page: Page, testId: string, text: string | RegExp) {
+  await openLearnPage(page); await expect(page.getByTestId(testId)).toBeVisible(); await expect(page.getByTestId(testId)).not.toContainText(text); await page.locator("header .brand").click();
+}
+/** «03 · Симуляція YKI» from Home. On the set-up the learner's own settings are opened: most tests choose a set or a rule. */
+export async function openExam(page: Page) { await page.getByTestId("door-exam").click(); await ownSettings(page); }
+/** Opens «Налаштувати самостійно» when the set-up is on the screen (not in an attempt or on the results). */
+export async function ownSettings(page: Page) {
+  await page.locator("section.exam:not([aria-busy]) :is(h1, h2)").first().waitFor({ timeout: 10_000 });
+  const own = page.getByTestId("exam-own");
+  if (await own.count() && !(await own.evaluate(d => (d as HTMLDetailsElement).open))) await own.locator("summary").first().click();
 }
 export { expect };

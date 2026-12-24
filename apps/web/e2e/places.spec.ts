@@ -1,17 +1,18 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "./fixtures";
+import { expect, test, openTile, openExam, openLearnPage } from "./fixtures";
 import { openLearn, allQuests } from "./helpers.ts";
 
 /** «Моє господарство» — the name made visible, with game elements only where research allows (R08-MOT, GAM-01, UIO-09). */
 test("Господарство: nine places, never locked; a door opens after the first own attempt and a key only for a correct first independent answer", async ({ page }) => {
   await page.goto("./");
+  await openLearnPage(page);
   const tiles = page.locator(".estate-grid .place-tile");
   await expect(tiles).toHaveCount(9);
   await expect(page.locator(".place-tile[data-door=open]")).toHaveCount(0);        // nothing tried yet
   for (const t of await tiles.all()) await expect(t).toBeEnabled();                 // MOT-04: nothing is locked
   await expect(page.locator(".estate-count")).toContainText("Відчинено дверей: 0 з 9 · ключів: 0");
 
-  await page.getByTestId("place-identity").click();
+  await openTile(page, "place-identity");
   await expect(page.getByRole("heading", { name: "Я і моє життя" })).toBeVisible();
   await expect(page.getByTestId("place-door")).toContainText("ще зачинені");
   await expect(page.getByText(/Застосунок цього не перевіряє/)).toBeVisible();       // MOT-03: nothing is tracked by default
@@ -37,6 +38,7 @@ test("Господарство: nine places, never locked; a door opens after th
   await expect(page.getByText(/Збережено на цьому пристрої/)).toBeVisible();
 
   await page.goto("./");
+  await openLearnPage(page);
   const identity = page.getByTestId("place-identity");
   await expect(identity).toHaveAttribute("data-door", "open");
   await expect(identity).toContainText("ключів: 1 · спроб фінською: 2");           // 1 correct first answer; open answer + text = practice
@@ -49,13 +51,13 @@ test("Господарство: nine places, never locked; a door opens after th
 
   // EXAM never shows the game layer (MOT-01/15).
   await page.getByRole("button", { name: "На головну" }).click();
-  await page.getByRole("button", { name: /Симуляція YKI/ }).click();
+  await openExam(page);
   await expect(page.locator(".estate, .place-tile, .place-glyph")).toHaveCount(0);
 });
 
 test("private real-life deed mark (real-world-interaction, MOT-03 opt-in with revoke): only on this device, survives reload, never in progress, erased with LEARN data", async ({ page }) => {
   await page.goto("./");
-  await page.getByTestId("place-housing").click();
+  await openTile(page, "place-housing");
   const deed = page.getByTestId("deed");
   await deed.getByRole("button", { name: "Я зробив(ла) це в житті" }).click();
   await expect(deed.getByRole("status")).toContainText("Ти позначив(ла): зроблено");
@@ -64,15 +66,17 @@ test("private real-life deed mark (real-world-interaction, MOT-03 opt-in with re
     .filter(v => ["serious", "critical"].includes(v.impact ?? ""))).toEqual([]);
 
   await page.reload();
-  await page.getByTestId("place-housing").click();
+  await openTile(page, "place-housing");
   await expect(deed.getByRole("status")).toContainText("зроблено");                  // kept on this device
   await page.goto("./");
+  await openLearnPage(page);
   await expect(page.locator(".estate-count")).toContainText("Відчинено дверей: 0 з 9 · ключів: 0");   // no door, key or count from a deed
+  await page.locator("header .brand").click();
   await page.getByRole("button", { name: "Мій прогрес" }).click();
   await expect(page.locator("main")).not.toContainText("в житті");                   // never part of progress or a level
 
   await page.goto("./");
-  await page.getByTestId("place-housing").click();
+  await openTile(page, "place-housing");
   await deed.getByRole("button", { name: "Зняти позначку" }).click();                 // revocable
   await expect(deed.getByRole("status")).toHaveCount(0);
   await deed.getByRole("button", { name: "Я зробив(ла) це в житті" }).click();
@@ -84,17 +88,17 @@ test("private real-life deed mark (real-world-interaction, MOT-03 opt-in with re
   await page.getByRole("button", { name: "Видалити прогрес навчання" }).click();
   await expect.poll(() => page.evaluate(() => localStorage.getItem("hospodar-yki:web:deeds:v1"))).toBeNull();
   await page.goto("./");
-  await page.getByTestId("place-housing").click();
+  await openTile(page, "place-housing");
   await expect(deed.getByRole("status")).toHaveCount(0);
 });
 
 test("deed marks from two tabs never overwrite each other, and an erase in one tab is never resurrected by another", async ({ page, context }) => {
   const stored = () => page.evaluate(() => JSON.parse(localStorage.getItem("hospodar-yki:web:deeds:v1") ?? "null"));
   await page.goto("./");
-  await page.getByTestId("place-housing").click();
+  await openTile(page, "place-housing");
   const other = await context.newPage();
   await other.goto("./");
-  await other.getByTestId("place-work").click();                                      // both tabs read the empty log now
+  await openTile(other, "place-work");                                      // both tabs read the empty log now
   await page.getByTestId("deed").getByRole("button", { name: "Я зробив(ла) це в житті" }).click();
   await other.getByTestId("deed").getByRole("button", { name: "Я зробив(ла) це в житті" }).click();
   expect(Object.keys((await stored()).done).sort()).toEqual(["housing", "work"]);   // the second tab did not erase the first mark
@@ -110,9 +114,10 @@ test("deed marks from two tabs never overwrite each other, and an erase in one t
   expect(Object.keys((await stored()).done)).toEqual(["work"]);                       // housing is not resurrected
 });
 
-test("Господар persona: guides on home and place screens only — never while answering, in feedback or in EXAM; hide and calm mode remove him", async ({ page }) => {
+test("Господар persona: guides on the learning page and place screens only — never while answering, in feedback or in EXAM; hide and calm mode remove him", async ({ page }) => {
   await page.goto("./");
   const guide = page.locator("figure.hospodar");
+  await openLearnPage(page);
   await expect(guide).toHaveCount(1);
   await expect(guide.locator("figcaption")).toContainText("Я Господар");                // first visit greeting, real text
   await expect(guide.locator("svg")).toHaveAttribute("aria-hidden", "true");
@@ -131,14 +136,17 @@ test("Господар persona: guides on home and place screens only — never 
 
   // EXAM: never (MOT-15, UIO-10).
   await page.goto("./");
-  await page.getByRole("button", { name: /Симуляція YKI/ }).click();
+  await openExam(page);
   await expect(guide).toHaveCount(0);
 
   // One click hides him, and it persists; calm mode hides him too.
   await page.goto("./");
+  await openLearnPage(page);
+  await expect(guide).toHaveCount(1);
   await page.getByLabel("Показувати Господаря").uncheck();
   await expect(guide).toHaveCount(0);
   await page.reload();
+  await openLearnPage(page);
   await expect(guide).toHaveCount(0);
   await page.getByLabel("Показувати Господаря").check();
   await expect(guide).toHaveCount(1);
@@ -148,7 +156,7 @@ test("Господар persona: guides on home and place screens only — never 
 
 test("deed reflection (real-world-interaction): after a real-life mark an optional private note — how it went and what next time — comes back at the top of the place; removed with the mark", async ({ page }) => {
   await page.goto("./");
-  await page.getByTestId("place-housing").click();
+  await openTile(page, "place-housing");
   const deed = page.getByTestId("deed");
   await expect(page.getByTestId("deed-reflection")).toHaveCount(0);                      // nothing to reflect on before a mark
   await deed.getByRole("button", { name: "Я зробив(ла) це в житті" }).click();
@@ -163,7 +171,7 @@ test("deed reflection (real-world-interaction): after a real-life mark an option
     .filter(v => ["serious", "critical"].includes(v.impact ?? ""))).toEqual([]);
 
   await page.reload();
-  await page.getByTestId("place-housing").click();
+  await openTile(page, "place-housing");
   await expect(page.getByTestId("deed-last-time")).toContainText("Минулого разу в житті — частково");
   await expect(page.getByTestId("deed-last-time")).toContainText("Voisitteko puhua hitaammin?");
   await expect(page.getByTestId("deed-last-time")).toContainText("потренувати цю ситуацію");
@@ -172,7 +180,7 @@ test("deed reflection (real-world-interaction): after a real-life mark an option
   await expect(page.locator("main")).not.toContainText("hitaammin");                     // never part of progress
 
   await page.goto("./");
-  await page.getByTestId("place-housing").click();
+  await openTile(page, "place-housing");
   await deed.getByRole("button", { name: "Зняти позначку" }).click();                     // the reflection goes with the mark
   await expect(page.getByTestId("deed-last-time")).toHaveCount(0);
   expect(await page.evaluate(() => localStorage.getItem("hospodar-yki:web:deeds:v1"))).not.toContain("hitaammin");
@@ -180,7 +188,7 @@ test("deed reflection (real-world-interaction): after a real-life mark an option
 
 test("«Перед справою» warm-up (mobile-contextual-micropractice): phrases of this place, each shown only after the own recall; the first line to take along; nothing stored or scored", async ({ page }) => {
   await page.goto("./");
-  await page.getByTestId("place-services").click();
+  await openTile(page, "place-services");
   const before = await page.evaluate(() => JSON.stringify(Object.keys(localStorage).sort().map(k => [k, localStorage.getItem(k)])));
   const box = page.getByTestId("warm-up");
   await box.getByRole("button", { name: "Іду зараз — розминка на 2 хвилини" }).click();
@@ -213,7 +221,7 @@ test("«Перед справою» warm-up (mobile-contextual-micropractice): p
   expect(await page.evaluate(() => JSON.stringify(Object.keys(localStorage).sort().map(k => [k, localStorage.getItem(k)])))).toBe(before);   // nothing stored
 
   await page.reload();
-  await page.getByTestId("place-services").click();
+  await openTile(page, "place-services");
   await expect(page.getByTestId("warm-up-done")).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Іду зараз — розминка на 2 хвилини" })).toBeVisible();
 });
@@ -222,7 +230,7 @@ test("«Перед справою» at 320 px and 200 % text: the own-try and fi
   await page.setViewportSize({ width: 320, height: 720 });
   await page.goto("./");
   await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
-  await page.getByTestId("place-services").click();
+  await openTile(page, "place-services");
   const box = page.getByTestId("warm-up");
   const pageScroll = () => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   const fills = async (field: ReturnType<typeof box.getByLabel>) => {
@@ -243,7 +251,7 @@ test("«Перед справою» at 320 px and 200 % text: the own-try and fi
 
 test("«Перед справою»: the learner's own note from the last deed comes first in the warm-up", async ({ page }) => {
   await page.goto("./");
-  await page.getByTestId("place-services").click();
+  await openTile(page, "place-services");
   const deed = page.getByTestId("deed");
   await deed.getByRole("button", { name: "Я зробив(ла) це в житті" }).click();
   await deed.getByLabel("Частково").check();
@@ -256,7 +264,7 @@ test("«Перед справою»: the learner's own note from the last deed c
 test("a place by exam parts (yki-constructive-alignment, UIO-01, UIO-08): the four YKI parts in exam order, one quest to start with in each, the rest of a long part one step away and never locked; after an own attempt the part names the next one", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("./");
-  await page.getByTestId("place-travel").click();
+  await openTile(page, "place-travel");
   const quests = page.getByTestId("place-quests");
   // The exam's own parts first and in its order, then what belongs to no single part.
   await expect(quests.locator("h3")).toHaveText([
@@ -265,7 +273,7 @@ test("a place by exam parts (yki-constructive-alignment, UIO-01, UIO-08): the fo
   await expect(quests.locator("h3 [lang=fi]")).toHaveCount(4);
   // A long part shows ONE quest to start with; a short one is shown whole. Nothing is hidden for good.
   const writing = page.getByTestId("part-writing"), reading = page.getByTestId("part-reading"), world = page.getByTestId("part-world");
-  await expect(page.getByTestId("part-writing-count")).toHaveText("Ти вже пробував(ла): 0 з 4.");
+  await expect(page.getByTestId("part-writing-count")).toHaveText("Ти вже пробував(ла): 0 з 5.");
   await expect(writing.getByRole("list", { name: "Письмо: наступна справа" }).getByRole("button")).toHaveCount(1);
   await expect(writing.getByRole("list", { name: "Письмо: наступна справа" }).getByRole("button")).toContainText("Autolla vai bussilla?");
   await expect(reading.locator("details")).toHaveCount(0);                                    // three quests: no extra step
@@ -274,9 +282,9 @@ test("a place by exam parts (yki-constructive-alignment, UIO-01, UIO-08): the fo
   expect(visibleRows).toBeLessThanOrEqual(12);                                                // was one list of 37 rows
   await expect(page.locator("main")).not.toContainText(/замкнено до|відкриється після|спершу пройди/i);   // MOT-04: no gate
   const rest = writing.locator("details");
-  await expect(rest.locator("summary")).toHaveText("Ще 3 справи у цьому розділі");
+  await expect(rest.locator("summary")).toHaveText("Ще 4 справи у цьому розділі");
   await rest.locator("summary").click();
-  await expect(writing.getByRole("list", { name: "Письмо: решта справ" }).getByRole("button")).toHaveCount(3);
+  await expect(writing.getByRole("list", { name: "Письмо: решта справ" }).getByRole("button")).toHaveCount(4);
   for (const b of await writing.getByRole("button").all()) await expect(b).toBeEnabled();     // any of them opens at once
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   expect((await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze()).violations
@@ -286,8 +294,8 @@ test("a place by exam parts (yki-constructive-alignment, UIO-01, UIO-08): the fo
   await writing.getByRole("button", { name: /Письмо · Autolla vai bussilla\?/ }).click();
   await page.getByLabel(/Твій текст фінською|фінською/).first().fill("Minun mielestäni bussi on parempi, koska se on halvempi kuin auto.");
   await page.getByRole("button", { name: /Зберегти та вийти/ }).click();
-  await page.getByTestId("place-travel").click();
-  await expect(page.getByTestId("part-writing-count")).toHaveText("Ти вже пробував(ла): 0 з 4.");   // a draft is not an attempt yet
+  await openTile(page, "place-travel");
+  await expect(page.getByTestId("part-writing-count")).toHaveText("Ти вже пробував(ла): 0 з 5.");   // a draft is not an attempt yet
   // The long part the learner unfolded stays unfolded for this visit of the app.
   await expect(page.getByTestId("part-writing").locator("details")).toHaveAttribute("open", "");
   await expect(world.locator("details")).not.toHaveAttribute("open", "");

@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { chromium, expect, test, startRehearsal, type Page } from "./fixtures";
+import { chromium, expect, test, startRehearsal, type Page, openTile, openExam, tileSays } from "./fixtures";
 
 /** Service-worker E2E runs on Chromium only (Playwright's SW interception/offline emulation); unit tests cover the SW logic. */
 test.skip(({ browserName }) => browserName !== "chromium", "service-worker E2E is Chromium-only");
@@ -59,7 +59,7 @@ test("WEB-05: the app opens offline after one online visit; media is online_only
 test("WEB-06: a new version waits; it is never offered during the exam, only outside it, and applies on the learner's click", async ({ page }) => {
   await page.goto("./");
   await controlled(page);
-  await page.getByRole("button", { name: /Симуляція YKI/ }).click();
+  await openExam(page);
   await startRehearsal(page);
   await expect(page.getByText("Tehtävä 1 / 9")).toBeVisible();
   // Simulate a new deployment: a different script URL always installs a new worker into the same registration.
@@ -77,7 +77,7 @@ test("WEB-06: a new version waits; it is never offered during the exam, only out
   await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
   await expect(page.getByRole("heading", { name: "Що сьогодні робимо?" })).toBeVisible();
   expect(await page.evaluate(() => navigator.serviceWorker.controller!.scriptURL)).toContain("deploy=e2e");   // the new version controls the page
-  await page.getByRole("button", { name: /Симуляція YKI/ }).click();
+  await openExam(page);
   await expect(page.getByText("Tehtävä 1 / 9")).toBeVisible();                              // the rehearsal survived the update
 });
 
@@ -104,7 +104,7 @@ test("WEB-05: the first screen does not load the exam, media or reviewer code; t
 
   await context.setOffline(true);
   await page.reload();
-  await page.getByRole("button", { name: /Симуляція YKI/ }).click();                 // its chunk comes from the offline shell
+  await openExam(page);                 // its chunk comes from the offline shell
   await expect(page.getByRole("button", { name: /Ohjeet/ })).toBeVisible();
   await context.setOffline(false);
 });
@@ -116,7 +116,7 @@ test("R11-11: after the whole browser is closed and opened again with no network
   await page.goto("./");
   await controlled(page);
   await page.getByRole("button", { name: "Без знайомства — одразу до справ" }).click();   // a new learner: the goal record is written
-  await page.getByTestId("nav-practice").click();                                       // one phrase card: LEARN evidence in IndexedDB
+  await openTile(page, "nav-practice");                                       // one phrase card: LEARN evidence in IndexedDB
   await page.getByRole("button", { name: /Фрази для життя/ }).click();
   await page.getByRole("button", { name: /^Картка 1 / }).click();
   await page.getByRole("textbox").fill("muuttaa Suomeen");
@@ -127,7 +127,7 @@ test("R11-11: after the whole browser is closed and opened again with no network
   await page.getByRole("button", { name: "Зберегти й завершити" }).click();
   await expect(page.getByText(/Картку збережено/)).toBeVisible();
   await page.goto("./");
-  await page.getByRole("button", { name: /Симуляція YKI/ }).click();                    // an open rehearsal in the exam's own store
+  await openExam(page);                    // an open rehearsal in the exam's own store
   await startRehearsal(page);
   await page.getByLabel("Kellarissa").check();
   await expect(page.getByText("Tallennettu.", { exact: true })).toBeVisible();
@@ -139,9 +139,9 @@ test("R11-11: after the whole browser is closed and opened again with no network
     await page.goto("./");
     await expect(page.getByRole("heading", { name: "Що сьогодні робимо?" })).toBeVisible();   // the shell from the device, no network
     await expect(page.getByRole("heading", { name: "Перший раз тут" })).toHaveCount(0);      // the goal record survived: no first run again
-    await expect(page.getByTestId("nav-writing")).toContainText("Збережено відповідей: 2");  // the saved answers survived
-    await expect(page.getByTestId("exam-cycle")).toHaveText("Репетицію не завершено — відповіді збережено на цьому пристрої.");
-    await page.locator(".mode-entry-exam").click();                                     // the exam code is on the device too
+    await tileSays(page, "nav-writing", "Збережено відповідей: 2");  // the saved answers survived
+    await expect(page.getByTestId("exam-cycle")).toHaveText("Симуляцію не завершено — відповіді збережено на цьому пристрої.");
+    await openExam(page);                                     // the exam code is on the device too
     await expect(page.getByText("Tehtävä 1 / 9")).toBeVisible();
     await expect(page.getByLabel("Kellarissa")).toBeChecked();                          // with the answer given before the restart
   } finally { await second.close(); }

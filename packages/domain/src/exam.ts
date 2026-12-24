@@ -126,6 +126,8 @@ export interface PracticeChoices {
   sectionLock?: boolean;
   /** Optional TZ-EXAM-07: own practice time per part, in minutes (PART_MINUTES_OPTIONS); a part without one has no own time. */
   partMinutes?: Partial<Record<ExamSkill, number>>;
+  /** Optional: no way back inside the speaking part, also when other parts allow it (OPH says so of the computer test). */
+  speakingForward?: boolean;
 }
 export const PART_MINUTES_OPTIONS = Object.freeze([10, 15, 20, 30, 45, 60] as const);
 const validPartMinutes = (m: unknown) => !!m && typeof m === "object" && !Array.isArray(m) &&
@@ -137,7 +139,8 @@ export function validPracticeChoices(x: unknown): x is PracticeChoices {
   const keys = Object.keys(c);
   const optional = keys.filter(k => !["plays", "backAllowed", "reviewScreen"].includes(k));
   return (PRACTICE_PLAY_OPTIONS as readonly unknown[]).includes(c.plays) && typeof c.backAllowed === "boolean" && typeof c.reviewScreen === "boolean" &&
-    keys.length === 3 + optional.length && optional.every(k => (k === "sectionLock" && typeof c.sectionLock === "boolean") || (k === "partMinutes" && validPartMinutes(c.partMinutes)));
+    keys.length === 3 + optional.length && optional.every(k => (k === "sectionLock" && typeof c.sectionLock === "boolean") || (k === "partMinutes" && validPartMinutes(c.partMinutes)) ||
+      (k === "speakingForward" && typeof c.speakingForward === "boolean"));
 }
 const SESSION_ID = /^[a-zA-Z0-9_-]{3,60}$/;
 const TASK_ID = /^[a-z0-9_-]{1,110}$/i;

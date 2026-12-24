@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, type Page, openTile, openLearnPage } from "./fixtures";
 import { readFileSync } from "node:fs";
 import { DIAGNOSTIC_LISTENING_KEYS, throughDiagnosticListening } from "./helpers";
 
@@ -8,7 +8,7 @@ const SPOKEN = "Valitettavasti en pääse torstaina. Sopisiko perjantai tai maan
 const PRIVATE = "Tämä on minun henkilökohtainen keskeneräinen diagnostinen vastaukseni.";
 
 async function open(page: Page) {
-  await page.getByRole("button", { name: "Стартова діагностика" }).click();
+  await openTile(page, "nav-diagnostic");
 }
 async function start(page: Page) { await page.goto("./"); await open(page); }
 async function exit(page: Page) {
@@ -158,6 +158,7 @@ test("Diagnostic: no discard once the reading keys are shown; «ще раз» re
   await expect(await readingLine()).toContainText("2 з 2 перевірених відповідей правильні");
 
   await page.goto("./");
+  await openLearnPage(page);
   await page.getByRole("button", { name: "Стартова діагностика (ще раз)" }).click();
   await expect(page.getByTestId("dg-repeat")).toContainText("цього разу відповіді — повторення, без балу");
   await runReading();

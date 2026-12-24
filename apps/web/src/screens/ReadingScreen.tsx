@@ -13,6 +13,7 @@ import { MediationStep } from "./MediationStep.tsx";
 import { TrustNote } from "../ui/TrustNote.tsx";
 import { countUk, durationUk } from "../ui/formatUk.ts";
 import { TaskAudio } from "../ui/TaskAudio.tsx";
+import { packAbout, packSets, packsNext } from "../content/severalTexts.ts";
 import { debouncedSave } from "../ui/leaveFlush.ts";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 import { DiscardDraft } from "../ui/DiscardDraft.tsx";
@@ -24,10 +25,11 @@ type Loaded = { kind: "loading" } | { kind: "ready"; draft: ReadingDraftRow | nu
 const JUDGE_UK: Record<ReadingJudgement, string> = { same: "Те саме за змістом", partly: "Частково", different: "Інше" };
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 
-export function ReadingScreen({ repository, snapshot, onSaved, onHome, initialId, back, listenFirst }: {
+export function ReadingScreen({ repository, snapshot, onSaved, onHome, initialId, back, listenFirst, onPacks }: {
   repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onHome: () => void; initialId?: string | null;
   /** The library's «Спершу послухати»: a text with a read-aloud recording opens by ear first (never a resumed draft). */
   listenFirst?: boolean;
+  /** «Кілька текстів разом»: one set, or (null) their list. */ onPacks?: ((id: string | null) => void) | undefined;
   /** Opened as a step of a place's «Ціла справа»: leaving the task (done, save and exit, discard) returns to that place. */
   back?: { label: string; go: () => void };
 }) {
@@ -89,7 +91,7 @@ export function ReadingScreen({ repository, snapshot, onSaved, onHome, initialId
   if (item) return <Reading key={item.id} item={item} repository={repository} snapshot={snapshot}
     initialDraft={resume ? loaded.draft : null} onSaved={onSaved} onExit={back?.go ?? clear} onHome={back?.go ?? onHome} exitLabel={back?.label}
     listenFirst={Boolean(listenFirst)} />;
-  const done = knownTaskIds(snapshot.state);
+  const done = knownTaskIds(snapshot.state), pack = onPacks ? packsNext(snapshot.state) : null;
   return (
     <section className="panel" data-accent="reading" aria-labelledby="rd-title">
       <Eyebrow accent="reading">Навчання · читання</Eyebrow>
@@ -104,6 +106,22 @@ export function ReadingScreen({ repository, snapshot, onSaved, onHome, initialId
           </button></li>
         ))}
       </ul>
+      {onPacks && packSets.length > 0 && (
+        <>
+          <h2>Кілька текстів разом</h2>
+          <p className="muted">Як на іспиті: різні тексти разом, порядок обираєш сам(а). З відліком часу або без нього.</p>
+          <ul className="choices" aria-label="Кілька текстів разом">
+            {pack && <li><button type="button" className="choice" data-opens={`packs:${pack.set.id}`} onClick={() => onPacks(pack.set.id)}>
+              <span>{pack.set.title_uk}</span>
+              <small>{pack.set.level} · {pack.due ? "сьогодні: три нові тексти" : `${packAbout(pack.set.pack).genres_uk}`}</small>
+            </button></li>}
+            <li><button type="button" className="choice" data-opens="packs:all" onClick={() => onPacks(null)}>
+              <span>Усі набори</span>
+              <small>{countUk(packSets.length, ["набір", "набори", "наборів"])} по три тексти, до кожного ще три через тиждень</small>
+            </button></li>
+          </ul>
+        </>
+      )}
       <div className="actions"><button type="button" className="btn secondary" onClick={onHome}>На головну</button></div>
     </section>
   );

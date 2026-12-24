@@ -1,16 +1,16 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, type Page, openTile } from "./fixtures";
 
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
   .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => v.id);
 
 test("IV-REQ-05 reading: answer first; keys + exact evidence span with label only after; EXAM texts excluded; saved honestly; the open-answer self-check asks its question on screen", async ({ page }) => {
   await page.goto("./");
-  await page.getByTestId("nav-reading").click();
+  await openTile(page, "nav-reading");
   await expect(page.getByRole("button", { name: /Kirjaston kielikahvila/ })).toBeVisible();
   // EXAM-11: texts used by the mini YKI rehearsals are not offered in LEARN
   await expect(page.getByRole("button", { name: /Taloyhtiön|Asukas|ctx-reading-02/ })).toHaveCount(0);
-  expect(await page.locator(".choices .choice").count()).toBe(7);
+  await expect(page.locator('[data-opens^="text:"]')).toHaveCount(7);                                   // the rows of texts; below them stand the sets of «Кілька текстів разом»
   await page.getByRole("button", { name: /Kirjaston kielikahvila/ }).click();
   await expect(page.locator("mark.evidence-span")).toHaveCount(0);
   await expect(page.getByText("Lyhyt tutustumisharjoitus.", { exact: true })).toHaveCount(0);
@@ -78,7 +78,7 @@ test("a text read again is practice: the note says so before the questions, a ma
     return page.locator(".skill-lines li").filter({ has: page.locator("strong", { hasText: /^Читання$/ }) });
   };
   await page.goto("./");
-  await page.getByTestId("nav-reading").click();
+  await openTile(page, "nav-reading");
   await page.getByRole("button", { name: /^Kirjaston kielikahvila/ }).click();
   await expect(page.getByTestId("rd-repeat")).toHaveCount(0);                                         // the first reading is a first attempt
   await readOnce();
@@ -88,7 +88,7 @@ test("a text read again is practice: the note says so before the questions, a ma
   await expect(await readingLine()).toContainText("2 з 2 перевірених відповідей правильні; 1 без оцінки");
 
   await page.goto("./");
-  await page.getByTestId("nav-reading").click();
+  await openTile(page, "nav-reading");
   await page.getByRole("button", { name: /^Kirjaston kielikahvila/ }).click();
   await expect(page.getByTestId("rd-repeat")).toContainText("цього разу відповіді — повторення, без балу");
   await readOnce();
@@ -102,7 +102,7 @@ test("a text read again is practice: the note says so before the questions, a ma
 
 test("mediation after reading: explain the notice in Ukrainian to a friend without Finnish; no model, own self-check, ungraded", async ({ page }) => {
   await page.goto("./");
-  await page.getByTestId("nav-reading").click();
+  await openTile(page, "nav-reading");
   await page.getByRole("button", { name: /Kirjaston kielikahvila/ }).click();
   await page.getByLabel("Ei tarvitse").check();
   await page.getByRole("button", { name: "Відповісти" }).click();
@@ -132,7 +132,7 @@ test("mediation after reading: explain the notice in Ukrainian to a friend witho
 test("on a phone the next question takes the focus in place: no jump back above the whole text after each answer; the screen still opens at its heading", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("./");
-  await page.getByTestId("nav-reading").click();
+  await openTile(page, "nav-reading");
   await page.locator("main ul button.choice").first().click();
   await expect(page.getByRole("heading", { name: "Прочитай і відповідай" })).toBeFocused();
   await page.locator('main input[type="radio"]').first().check();
@@ -147,7 +147,7 @@ test("on a phone the next question takes the focus in place: no jump back above 
 
 test("word gloss on demand (glosses, IV2-01): one meaning at a time, dictionary form on request; answers after it are saved as supported, kept over a reload; no gloss in the new task", async ({ page }) => {
   await page.goto("./");
-  await page.getByTestId("nav-reading").click();
+  await openTile(page, "nav-reading");
   await page.getByRole("button", { name: /^Kirjaston kielikahvila/ }).click();
   const box = page.getByTestId("gloss-box");
   await expect(box).toContainText("пунктирним підкресленням");
@@ -167,7 +167,7 @@ test("word gloss on demand (glosses, IV2-01): one meaning at a time, dictionary 
   expect(await serious(page)).toEqual([]);
 
   await page.reload();                                                                             // the support record survives
-  await page.getByTestId("nav-reading").click();
+  await openTile(page, "nav-reading");
   await expect(page.getByText("Незавершене читання відновлено з цього пристрою.")).toBeVisible();
   await expect(page.getByTestId("gloss-rule")).toContainText("відповіді з питання 2");
   await page.getByLabel("Väärin").check();
@@ -189,7 +189,7 @@ test("word gloss on demand (glosses, IV2-01): one meaning at a time, dictionary 
 test("A10-06 (WCAG 2.4.11): with a word's meaning open — pinned to the bottom of the screen or of the text's column — nothing the keyboard moves to is hidden under it; closed, the page keeps no reserved space", async ({ page, browserName }) => {
   test.skip(browserName === "webkit", "WebKit does not tab to buttons by default (a platform setting), as in the R10-03 focus walk");
   await page.goto("./");
-  await page.getByTestId("nav-reading").click();
+  await openTile(page, "nav-reading");
   await page.getByRole("button", { name: /^Kirjaston kielikahvila/ }).click();
   for (const [width, height] of [[1024, 600], [390, 844], [320, 640]] as const) {
     await page.setViewportSize({ width, height });
@@ -224,7 +224,7 @@ test("A10-06 (WCAG 2.4.11): with a word's meaning open — pinned to the bottom 
 test("a tapped word's meaning opens in view: on a laptop the text's own column no longer leaves it below the screen, on a phone it is pinned to the bottom; the tapped word stays in view", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("./");
-  await page.getByTestId("nav-reading").click();
+  await openTile(page, "nav-reading");
   await page.getByRole("button", { name: /^Kirjaston kielikahvila/ }).click();
   const terms = page.locator(".reading-text .gloss-term");
   const box = page.getByTestId("gloss-box");
@@ -245,7 +245,7 @@ test("a tapped word's meaning opens in view: on a laptop the text's own column n
 test("wide screen (IV2-10): the text on the left and the question on the right are both in view; a phone keeps one column without sideways scroll", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("./");
-  await page.getByTestId("nav-reading").click();
+  await openTile(page, "nav-reading");
   await page.getByRole("button", { name: /^Kirjaston kielikahvila/ }).click();
   const text = page.locator(".reading-text"), question = page.getByRole("group", { name: /Питання 1 з 3/ });
   const [t, q] = [(await text.boundingBox())!, (await question.boundingBox())!];

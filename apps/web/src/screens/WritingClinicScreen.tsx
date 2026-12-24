@@ -3,6 +3,7 @@ import { addDiagnostic, clinicEvidence, clinicReducer, clinicView, startClinic, 
   clinicTaskKind, placeOfTheme, type ClinicEvent, type ClinicItem, type ClinicSession, type ClinicTaskKind, type LearnerState, knownTaskIds, localDate, workshopStatus } from "@hospodar/domain";
 import { clinicItems, contentFirstHint, FOCUS_UK, writingCriteria } from "../content/writingClinic.ts";
 import { linkNext } from "../content/linkIdeas.ts";
+import { writingTaskNext, writingTasks } from "../content/examTasks.ts";
 import { places } from "../content/places.ts";
 import { FAMILIES, familyInfo, workshopItems } from "../content/workshop.ts";
 import { clinicPayload, validClinicDraft } from "../storage/clinicDraft.ts";
@@ -19,6 +20,7 @@ import { DiscardDraft } from "../ui/DiscardDraft.tsx";
 import { SpokenForms } from "../ui/SpokenForms.tsx";
 import { OwnTextAfter, OwnTextCues } from "../ui/OwnTextCues.tsx";
 import { useSubScreen } from "../ui/useSubScreen.ts";
+import { countUk } from "../ui/formatUk.ts";
 
 type Snap = { state: LearnerState; revision: number };
 type Loaded = { kind: "loading" } | { kind: "ready"; draft: ClinicDraftRow | null; blocked: string | null };
@@ -30,7 +32,7 @@ const KINDS: { kind: ClinicTaskKind; title: string; note: string }[] = [
 ];
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 
-export function WritingClinicScreen({ repository, snapshot, onSaved, onHome, initialId, back, onPractice, onLink }: {
+export function WritingClinicScreen({ repository, snapshot, onSaved, onHome, initialId, back, onPractice, onLink, onTask }: {
   repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onHome: () => void; initialId?: string | null;
   /** Opened as a step of a place's «Ціла справа»: leaving the task (done, save and exit, discard) returns to that place. */
   back?: { label: string; go: () => void };
@@ -38,6 +40,8 @@ export function WritingClinicScreen({ repository, snapshot, onSaved, onHome, ini
   onPractice?: (taskId: string) => void;
   /** Opens the next set of «Зв'язати думки»: joining sentences before a whole text. */
   onLink?: (setId: string) => void;
+  /** «Від завдання до тексту»: one set, or (null) their list. */
+  onTask?: (setId: string | null) => void;
 }) {
   const [selected, setSelected] = useState<ClinicItem | null>(() => clinicItems.find(i => i.id === initialId) ?? null);
   const [loaded, setLoaded] = useState<Loaded>({ kind: "loading" });
@@ -92,7 +96,7 @@ export function WritingClinicScreen({ repository, snapshot, onSaved, onHome, ini
   const clear = () => { setSelected(null); setLoaded({ kind: "ready", draft: null, blocked: null }); };
   if (item) return <Clinic key={item.id} item={item} repository={repository} snapshot={snapshot} onSaved={onSaved}
     initialDraft={resume ? loaded.draft : null} onExit={back?.go ?? clear} onHome={back?.go ?? onHome} exitLabel={back?.label} onPractice={onPractice} />;
-  const done = knownTaskIds(snapshot.state), link = onLink ? linkNext(snapshot.state) : null;
+  const done = knownTaskIds(snapshot.state), link = onLink ? linkNext(snapshot.state) : null, asked = onTask ? writingTaskNext(snapshot.state) : null;
   return (
     <section className="panel" data-accent="writing" aria-labelledby="wc-title">
       <Eyebrow accent="writing">Навчання · письмо</Eyebrow>
@@ -103,6 +107,17 @@ export function WritingClinicScreen({ repository, snapshot, onSaved, onHome, ini
         <span>Перед текстом: {link.set.title_uk}</span>
         <small>{link.due ? "перевірка сьогодні: три нові пари" : "як зв'язати дві думки в одне речення · зв'язність є серед критеріїв письма YKI"}</small>
       </button></li></ul>}
+      {onTask && <>
+        <h2>Від завдання до тексту</h2>
+        <ul className="choices" aria-label="Від завдання до тексту">
+          {asked && <li><button type="button" className="choice" data-opens={`tasktext:${asked.set.id}`} onClick={() => onTask(asked.set.id)}>
+            <span>{asked.set.title_uk}</span><small>{asked.set.level} · {asked.due ? "сьогодні: нове завдання" : "знайди все, що просять, напиши й покажи це у своєму тексті"}</small>
+          </button></li>}
+          <li><button type="button" className="choice" data-opens="tasktext:all" onClick={() => onTask(null)}>
+            <span>Усі завдання</span><small>{countUk(2 * writingTasks.length, ["завдання", "завдання", "завдань"])}: лист, повідомлення, офіційний лист, думка</small>
+          </button></li>
+        </ul>
+      </>}
       {KINDS.map(k => {
         // Within a kind the rows follow the order of the life places, so the same place is found in the same spot of each group.
         const placeOrder = (i: ClinicItem) => { const n = places.findIndex(p => p.id === placeOfTheme(i.topic)); return n < 0 ? places.length : n; };

@@ -67,7 +67,7 @@ export function ProgressScreen({ state, examRepository, onHome, onLearn, onPract
   const practiceReviews = practiceDueNow.length;
   const wordReviews = practiceDueNow.filter(c => c.kind === "word").length;
   const today = localDate();
-  // TZ-EXAM-19: the same rehearsal-cycle line as Home's «02» entry — an open rehearsal or the re-check today gets a row
+  // TZ-EXAM-19: the same rehearsal-cycle line as Home's «03» entry — an open rehearsal or the re-check today gets a row
   // to the exam; a planned date or «no unseen set left» is only said. No goal here: with no rehearsal there is no line.
   const examStatus = history ? homeExamStatus({ history, blueprintIds: examBlueprints.map(b => b.id), today, ykiGoal: false, unfinished }) : null;
   const examLine = examStatus ? examCycleLine(examStatus, today) : null;
@@ -95,16 +95,16 @@ export function ProgressScreen({ state, examRepository, onHome, onLearn, onPract
       <h1 id="prog-title">Що вже вмієш і що далі</h1>
       <div className="tabs" role="tablist" aria-label="Розділ прогресу">
         <button type="button" role="tab" aria-selected={tab === "learn"} className="tab" onClick={() => setTab("learn")}>Навчання</button>
-        <button type="button" role="tab" aria-selected={tab === "exam"} className="tab" onClick={() => setTab("exam")}>Пробні іспити</button>
+        <button type="button" role="tab" aria-selected={tab === "exam"} className="tab" onClick={() => setTab("exam")}>Симуляції</button>
       </div>
       {tab === "exam" ? (
         <div role="tabpanel">
-          <p>Завершені тренувальні репетиції. Вони зберігаються окремо від навчання й не змішуються з ним: тут лише кількість відповідей із ключем, без оцінки й без прогнозу YKI.</p>
+          <p>Завершені тренувальні симуляції. Вони зберігаються окремо від навчання й не змішуються з ним: тут лише кількість відповідей із ключем, без оцінки й без прогнозу YKI.</p>
           {examLine && <>
             <h2>Далі</h2>
             <p data-testid="progress-exam-next">{examLine.text}</p>
             {examRow && <ul className="choices"><li><button type="button" className="choice" onClick={onExam}>{examLine.cta}</button></li></ul>}
-            <h2>Історія репетицій</h2>
+            <h2>Історія симуляцій</h2>
           </>}
           <ExamHistoryList history={history} />
         </div>

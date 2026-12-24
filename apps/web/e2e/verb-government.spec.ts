@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { readFileSync } from "node:fs";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, type Page, openTile, tileSays } from "./fixtures";
 
 /** «Дієслово вирішує відмінок» (chunk-learning, contrast-uk-fi; M3-06): the learner recalls the case a verb asks for; a week later the same verbs in new sentences. */
 interface Word { verb_fi: string; governs_fi: string; lemma_fi: string; prompt_fi: string; answer_fi: string; accepted_alternatives_fi: string[]; other_forms: { form_fi: string; case_uk: string }[]; spoken_forms_fi?: string[] }
@@ -17,7 +17,7 @@ const ruleShown = (page: Page) => page.locator(".discovery-rule").filter({ visib
 
 async function open(page: Page) {
   await page.goto("./");
-  await page.getByTestId("nav-meaning").click();
+  await openTile(page, "nav-meaning");
   const group = page.getByTestId("meaning-rektio");
   if (await group.getAttribute("open") === null) await group.locator("summary").click();
 }
@@ -97,8 +97,8 @@ test("verb government: seven days later the same six verbs come back in new sent
 
   await page.clock.setFixedTime(new Date("2026-12-30T09:00:00+02:00"));
   await page.reload();
-  await expect(page.getByTestId("nav-meaning")).toContainText("на сьогодні: 1");
-  await page.getByTestId("nav-meaning").click();
+  await tileSays(page, "nav-meaning", "на сьогодні: 1");
+  await openTile(page, "nav-meaning");
   await expect(row(page)).toContainText("перевірка сьогодні: ті самі дієслова, нові речення, без правила");
   await expect(row(page)).not.toContainText(set.focus_uk);
   await row(page).click();

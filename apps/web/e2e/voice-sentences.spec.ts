@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { readFileSync } from "node:fs";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, type Page, openTile, tileSays } from "./fixtures";
 
 /** «Речення двома голосами» (high-variability-phonetics, shadowing): meaning by ear in one voice, the missing words in another. */
 interface Item { text_fi: string; question_fi: string; options_fi: string[]; correct_index: number; gap_fi: string; translation_uk: string }
@@ -19,7 +19,7 @@ async function choose(page: Page, i: Item, right = true) { await hear(page); awa
 async function write(page: Page, text: string, button = "Порівняти із записом") { await hear(page); await page.getByLabel(/^Пропущені слова/).fill(text); await page.getByRole("button", { name: button }).click(); }
 async function open(page: Page) {
   await page.goto("./");
-  await page.getByTestId("nav-voices").click();
+  await openTile(page, "nav-voices");
   await expect(page.getByRole("heading", { name: "Речення двома голосами", level: 1 })).toBeVisible();
 }
 
@@ -50,7 +50,7 @@ test("one sentence in two voices: no text before the meaning is decided, the sec
   await expect(page.getByRole("button", { name: "Порівняти із записом" })).toBeDisabled();
   expect(await serious(page)).toEqual([]);
   await page.reload();                                                                           // mid-sentence: the same step, the choice kept
-  await page.getByTestId("nav-voices").click();
+  await openTile(page, "nav-voices");
   await expect(row(page)).toContainText("незавершене — продовжиться з того самого кроку");
   await row(page).click();
   await expect(page.getByTestId("lesson-restored")).toBeVisible();
@@ -108,9 +108,9 @@ test("one sentence in two voices: after seven days two new sentences come withou
 
   await page.clock.setFixedTime(new Date("2026-12-30T09:00:00+02:00"));
   await page.reload();
-  await expect(page.getByTestId("nav-voices")).toContainText("перевірка сьогодні: 1");
+  await tileSays(page, "nav-voices", "перевірка сьогодні: 1");
   await expect(main(page)).toContainText("Послухай нові речення двома голосами");
-  await page.getByTestId("nav-voices").click();
+  await openTile(page, "nav-voices");
   await expect(row(page)).toContainText("перевірка сьогодні: нові речення");
   await row(page).click();
   await expect(page.getByRole("heading", { name: "Речення 1 з 2: про що воно?" })).toBeVisible();

@@ -53,7 +53,10 @@ export interface ExamRules {
   rules: ExamRule[];
   verified: number; practice: number; notApplied: number;
   /** Typed accessors for the engine; each falls back to the practice value when the verified one is not applied. */
-  backAllowed: boolean; spellcheck: boolean; pasteAllowed: boolean; counter: "none" | "words" | "characters";
+  backAllowed: boolean;
+  /** No way back from a speaking task, although other parts allow it (the learner's choice or the ready formats). */
+  speakingForward: boolean;
+  spellcheck: boolean; pasteAllowed: boolean; counter: "none" | "words" | "characters";
   reviewScreen: boolean; playsAllowed: number | "unlimited"; pauseSeek: boolean;
   /** TZ-EXAM-08: once the learner moves on to the next part (subtest), the finished part is closed. */
   sectionLock: boolean;
@@ -64,7 +67,7 @@ export interface ExamRules {
 }
 /** Which practice rules the learner may choose (only where the profile has no verified value). */
 const CHOICE_PARAMS: Record<string, (c: PracticeChoices) => ParameterValue> = {
-  "listening.plays_allowed": c => c.plays, "navigation.back_allowed": c => c.backAllowed, "navigation.review_screen": c => c.reviewScreen,
+  "listening.plays_allowed": c => c.plays, "navigation.back_allowed": c => c.backAllowed && c.speakingForward ? "except_speaking" : c.backAllowed, "navigation.review_screen": c => c.reviewScreen,
   "navigation.section_lock": c => c.sectionLock === true,
   "timing.reading_minutes": c => c.partMinutes?.reading ?? null, "timing.listening_minutes": c => c.partMinutes?.listening ?? null,
   "timing.writing_minutes": c => c.partMinutes?.writing ?? null, "timing.speaking_minutes": c => c.partMinutes?.speaking ?? null,
@@ -89,7 +92,8 @@ export function resolveExamRules(profile: ExamProfile | null | undefined, choice
     verified: rules.filter(r => r.status === "verified").length,
     practice: rules.filter(r => r.status === "practice").length,
     notApplied: rules.filter(r => !r.applied).length,
-    backAllowed: used("navigation.back_allowed") === true,
+    backAllowed: used("navigation.back_allowed") === true || used("navigation.back_allowed") === "except_speaking",
+    speakingForward: used("navigation.back_allowed") === "except_speaking",
     spellcheck: used("writing.spellcheck") === true,
     pasteAllowed: used("writing.paste_allowed") === true,
     counter: used("writing.counter") as ExamRules["counter"],
@@ -110,7 +114,7 @@ export function ruleValueUk(rule: Pick<ExamRule, "parameter" | "value">): string
   if (typeof v === "boolean") return v ? "так" : "ні";
   const words: Record<string, string> = {
     unlimited: "без обмеження", lock: "відповіді блокуються", next_subtest: "перехід до наступної частини", submit: "спроба завершується",
-    learner: "учень починає сам", after_prep: "сам після часу на підготовку", none: "немає", words: "слова", characters: "символи",
+    learner: "учень починає сам", after_prep: "сам після часу на підготовку", except_speaking: "так, крім говоріння", none: "немає", words: "слова", characters: "символи",
     fi: "фінська", "fi+sv": "фінська й шведська", "fi+en": "фінська й англійська",
   };
   if (rule.parameter === "structure.subtest_order")
@@ -118,3 +122,6 @@ export function ruleValueUk(rule: Pick<ExamRule, "parameter" | "value">): string
   if (typeof v === "number") return rule.parameter.endsWith("_seconds") ? `${v} с` : rule.parameter.endsWith("_minutes") ? `${v} хв` : `${v}`;
   return words[v] ?? v;
 }
+
+/** May the learner go back from a task of this part? */
+export const backFrom = (rules: Pick<ExamRules, "backAllowed" | "speakingForward">, skill: string): boolean => rules.backAllowed && !(rules.speakingForward && skill === "speaking");

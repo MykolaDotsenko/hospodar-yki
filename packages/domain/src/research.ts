@@ -138,7 +138,7 @@ export interface ResearchExport {
     scored_answers: number | null; correct_answers: number | null }>;
   study_time: Array<{ day_index: number; area: StudyArea; seconds: number }>;
 }
-export const NEVER_EXPORTED = Object.freeze(["тексти учня (відповіді, нотатки, зачіпки, плани, роздуми)", "голос", "дати календаря", "ім'я, e-mail чи інші дані особи", "відповіді пробних іспитів"]);
+export const NEVER_EXPORTED = Object.freeze(["тексти учня (відповіді, нотатки, зачіпки, плани, роздуми)", "голос", "дати календаря", "ім'я, e-mail чи інші дані особи", "відповіді в симуляціях"]);
 
 const ordinal = (day: LocalDate) => { const [y, m, d] = day.split("-").map(Number) as [number, number, number]; return Math.floor(Date.UTC(y, m - 1, d) / 86400000); };
 const DELAYED = /^d(7|14|30)-/;

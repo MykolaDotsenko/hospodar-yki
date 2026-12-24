@@ -1,51 +1,30 @@
-import { wordsDue as dueWords, type StudyWord, courseMoves, courseUnitProgress, followedCourse, delayedTransferQueue, sameKindDue, dueCards, dueCheckDays, externalRecallsDue, focusSkill, homeExamStatus, missionsFinished, type DueCheckDay, goalPlaces, pictureRecallsDue, pictureRepeatsDue, hospodarHome, hospodarMoment, localDate, placeProgress, shouldWelcome, workshopStatus, practiceDue, skillPracticeCounts, skillRetentionQueue, todayPlan,
-  type CourseMove, type GoalRecord, type LearnerState, type PlaceId, type Skill, type TodayAction, knownTaskIds, LIBRARY_LEVELS } from "@hospodar/domain";
+import { examCountdown, planParts, wordsDue as dueWords, type StudyWord, courseMoves, courseUnitProgress, followedCourse, delayedTransferQueue, dueCards, dueCheckDays, externalRecallsDue, focusSkill, homeExamStatus, missionsFinished, type DueCheckDay, goalPlaces, pictureRecallsDue, pictureRepeatsDue, localDate, shouldWelcome, practiceDue, skillPracticeCounts, skillRetentionQueue, todayPlan,
+  type CourseMove, type GoalRecord, type LearnerState, type PlaceId, type Skill, type TodayAction, knownTaskIds } from "@hospodar/domain";
 import { courseTask, courseUnit, courseUnits, moveTasks } from "../content/course.ts";
 import { COURSE_STEP_UK, unitName } from "./CourseScreen.tsx";
+import { daysLeftUk, partsUk } from "./YkiPrepScreen.tsx";
 import { formChecksDue, type FormCheck } from "../content/formChecks.ts";
-import { placeIndex, places } from "../content/places.ts";
-import { FAMILIES, workshopItems } from "../content/workshop.ts";
-import { learnerR08Tasks } from "../content/r08.ts";
-import { inputSets } from "../content/structuredInput.ts";
-import { linkSets } from "../content/linkIdeas.ts";
-import { partsSets } from "../content/wordParts.ts";
-import { wordSets } from "../content/stemForms.ts";
-import { soundSets } from "../content/soundLength.ts";
-import { voiceSets } from "../content/voiceSentences.ts";
-import { videoScenes } from "../content/videoScenes.ts";
-import { longTexts } from "../content/longTexts.ts";
-import { discoverySets } from "../content/corpusDiscovery.ts";
-import { libraryTexts } from "../content/reading.ts";
-import { PlaceGlyph } from "../ui/PlaceGlyph.tsx";
-import { Hospodar } from "../ui/Hospodar.tsx";
 import { exercises } from "../content/cloze.ts";
 import { spacedCards } from "../content/words.ts";
 import { skillRetentionBank } from "../content/skillRetention.ts";
 import { transferBank } from "../content/transfer.ts";
 import { externalMissions } from "../content/externalMissions.ts";
 import { missionTitle, pictureBank, pictureMissions } from "../content/pictureMissions.ts";
-import { Icon, type IconName } from "../ui/icons.tsx";
-import { SKILL_FI, SKILL_UK } from "../ui/MissionChrome.tsx";
+import { Icon } from "../ui/icons.tsx";
 import { makeSession, PlanStart, SessionPlanPanel, type ActiveSession, type PlanTarget } from "./SessionPlanPanel.tsx";
 import { MyGoals, Welcome } from "./Welcome.tsx";
 import { StudyPlanBox } from "./StudyPlanBox.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
-import { checkDaysUk, countUk, daysUk, listUk } from "../ui/formatUk.ts";
+import { checkDaysUk, countUk, dateUk, listUk } from "../ui/formatUk.ts";
 import { examCycleLine } from "../ui/examCycle.ts";
 import { examBlueprints } from "../content/exam.ts";
-import { DIAGNOSTIC_SKILLS_UK, diagnosticFinished } from "../content/diagnostic.ts";
+import { DIAGNOSTIC_SKILLS_UK } from "../content/diagnostic.ts";
 import type { ExamHistoryRecord } from "../storage/examRepository.ts";
 import { contentStatusUk } from "../content/release.ts";
 
-export type HomeTarget = "words" | "course" | "library" | "meaning" | "discovery" | "sounds" | "voices" | "briefs" | "told" | "calls" | "scenes" | "longread" | "workshop" | "mission" | "exam" | "reading" | "listening" | "writing" | "dialogue" | "practice" | "masterclass" | "external" | "pictures" | "media"
+export type HomeTarget = "learn" | "words" | "course" | "yki" | "library" | "meaning" | "discovery" | "sounds" | "voices" | "briefs" | "told" | "calls" | "tasktext" | "taskspeak" | "twice" | "packs" | "scenes" | "longread" | "workshop" | "mission" | "exam" | "reading" | "listening" | "writing" | "dialogue" | "practice" | "masterclass" | "external" | "pictures" | "media"
   | "diagnostic" | "retention" | "progress" | "import" | "data" | "offline";
-const SKILL_VIEW: Record<Skill, HomeTarget> = { reading: "reading", listening: "listening", writing: "writing", speaking: "dialogue" };
-const SKILL_WHAT: Record<Skill, string> = {
-  reading: "Тексти з питаннями: спершу відповідь, потім доказ у тексті",
-  listening: "Записи: спершу слухаєш і відповідаєш, потім текст",
-  writing: "Майстерня письма: твій текст, розбір, нова ситуація",
-  speaking: "Діалоги з уточненнями і зміною умов",
-};
+export const SKILL_VIEW: Record<Skill, HomeTarget> = { reading: "reading", listening: "listening", writing: "writing", speaking: "dialogue" };
 const ACCUSATIVE: Record<Skill, string> = { reading: "читання", listening: "аудіювання", writing: "письмо", speaking: "говоріння" };
 
 /** A photo that comes back today in place of one described a week ago: its mission and the title of the earlier one. */
@@ -72,6 +51,14 @@ function describe(a: TodayAction, recalls: RecallsDue = { external: a.count, pic
         why: `Чому зараз: минув тиждень після цього набору. Нові речення показують, чи розумієш на слух, а не пам'ятаєш текст.${a.count > 1 ? ` Таких перевірок зараз ${a.count}.` : ""}` };
       if (moves.form!.view === "briefs") return { title: `Послухай нові короткі записи: «${moves.form!.title_uk}».`, go: "briefs", cta: "Послухати нові записи", form: moves.form,
         why: `Чому зараз: минув тиждень після цього набору. Нові записи показують, чи чуєш зміст і точні дані без тексту.${a.count > 1 ? ` Таких перевірок зараз ${a.count}.` : ""}` };
+      if (moves.form!.view === "tasktext") return { title: `Нове завдання для письма: минув тиждень після «${moves.form!.title_uk}».`, go: "tasktext", cta: "Почати завдання", form: moves.form,
+        why: `Чому зараз: інше завдання такого самого виду показує, чи ти вже сам(а) помічаєш усе, що просять.${a.count > 1 ? ` Таких перевірок зараз ${a.count}.` : ""}` };
+      if (moves.form!.view === "twice") return { title: `Новий запис, який звучить двічі: минув тиждень після «${moves.form!.title_uk}».`, go: "twice", cta: "Слухати новий запис", form: moves.form,
+        why: `Чому зараз: незнайомий запис показує, скільки ти розумієш на слух сам(а).${a.count > 1 ? ` Таких перевірок зараз ${a.count}.` : ""}` };
+      if (moves.form!.view === "packs") return { title: `Три нові тексти разом: минув тиждень після «${moves.form!.title_uk}».`, go: "packs", cta: "Читати нові тексти", form: moves.form,
+        why: `Чому зараз: незнайомі тексти показують, що ти встигаєш прочитати й зрозуміти сам(а).${a.count > 1 ? ` Таких перевірок зараз ${a.count}.` : ""}` };
+      if (moves.form!.view === "taskspeak") return { title: `Нове завдання для говоріння: минув тиждень після «${moves.form!.title_uk}».`, go: "taskspeak", cta: "Почати завдання", form: moves.form,
+        why: `Чому зараз: інша ситуація такого самого виду показує, чи ти вже сам(а) кажеш усе, що просять.${a.count > 1 ? ` Таких перевірок зараз ${a.count}.` : ""}` };
       if (moves.form!.view === "calls") return { title: `Новий дзвінок: минув тиждень після «${moves.form!.title_uk}».`, go: "calls", cta: "Почати дзвінок", form: moves.form,
         why: `Чому зараз: нова розмова на ту саму тему, без плану й готових фраз, показує, що ти вже справляєшся сам(а).${a.count > 1 ? ` Таких перевірок зараз ${a.count}.` : ""}` };
       if (moves.form!.view === "told") return { title: `Розкажи нову історію: минув тиждень після «${moves.form!.title_uk}».`, go: "told", cta: "Розказати нову історію", form: moves.form,
@@ -105,9 +92,9 @@ function describe(a: TodayAction, recalls: RecallsDue = { external: a.count, pic
   }
 }
 
-/** What the learner's rehearsals so far mean today (domain homeExamStatus), as the line and the action of the «02» entry. */
-export function HomeScreen({ state, go, openPlace, guide = false, session = null, onSession = () => {}, start = () => {}, goals = null, onGoals = () => {}, examCycle = null, words = [] }: {
-  state: LearnerState | null; go: (v: HomeTarget) => void; openPlace: (id: PlaceId) => void; guide?: boolean;
+/** What the learner's rehearsals so far mean today (domain homeExamStatus), as the line and the action of the «03» entry. */
+export function HomeScreen({ state, go, session = null, onSession = () => {}, start = () => {}, goals = null, onGoals = () => {}, examCycle = null, words = [] }: {
+  state: LearnerState | null; go: (v: HomeTarget) => void;
   /** «План заняття» (DEC-01 10/20/30): kept by App in memory only; when present it replaces the next-step card (one main action). */
   session?: ActiveSession | null; onSession?: (s: ActiveSession | null) => void; start?: (v: PlanTarget, id: string | null, course?: string | null) => void;
   /** The learner's own goals and the first-run mark (storage/goals.ts). */
@@ -120,11 +107,10 @@ export function HomeScreen({ state, go, openPlace, guide = false, session = null
   const welcome = shouldWelcome(state, goals);
   // TZ-EXAM-19 + MOT-02: the re-check 14 days after a rehearsal, an open rehearsal, or — for the YKI goal — where to start.
   const examStatus = examCycle && !welcome ? homeExamStatus({ history: examCycle.history, blueprintIds: examBlueprints.map(b => b.id), today: localDate(),
-    ykiGoal: goals?.goals.includes("yki") ?? false, unfinished: examCycle.unfinished }) : null;
+    ykiGoal: !!goals && (goals.goals.includes("yki") || !!goals.exam), unfinished: examCycle.unfinished }) : null;
   const examLine = examStatus ? examCycleLine(examStatus, localDate()) : null;
   const goalPlaceIds = goalPlaces(goals);
   const focus = focusSkill(goals);                       // MODE-05 / LEARN-03: the learner's own skill focus, or null
-  const done = state?.attempts.length ?? 0;
   // Grammar missions only, each counted once and past the bounded history (missionsFinished): photo, external and other
   // work is counted on its own tiles, so the line names what it counts instead of «Виконано місій: 0» after them.
   const finished = state ? missionsFinished(state, exercises.map(e => e.id)) : 0;
@@ -146,53 +132,19 @@ export function HomeScreen({ state, go, openPlace, guide = false, session = null
   const titleOf = (id: string) => missionTitle(pictureMissions.find(m => m.lesson.lesson_id === id)!);
   const photo = photosBack[0] && { id: photosBack[0].next.lesson_id, title: titleOf(photosBack[0].next.lesson_id), earlier: titleOf(photosBack[0].earlier.lesson_id) };
   // «Курс за темами» while the learner follows it: its open return and its next step lead the new tasks.
+  const exam = examCountdown(goals?.exam, localDate()), parts = planParts(goals?.exam, localDate());   // the learner's own exam day and parts
   const led = followedCourse(goals), kept = courseUnit(goals?.course?.at);
   const moves = state && led ? courseMoves(courseUnits, state, { at: led.at, goals: goalPlaceIds }) : [];
   const back = moves.find(m => m.kind === "return"), step = moves.find(m => m.kind === "step");
   const openMove = (m: CourseMove) => { const t = courseTask(moveTasks(m, state!)[0]!.id); start(t.view, t.id, m.unit.id); };
   const formChecks = state ? formChecksDue(state) : [];
-  const plan = state ? todayPlan({ delayedDue, wordsDue: wordsToday, phrasesDue, grammarDue, formChecksDue: formChecks.length, recallsDue, photoRepeatsDue: photosBack.length, practice, focus, course: led ? { returnsDue: moves.filter(m => m.kind === "return").length, hasStep: !!step } : null,
+  const plan = state ? todayPlan({ delayedDue, wordsDue: wordsToday, phrasesDue, grammarDue, formChecksDue: formChecks.length, recallsDue, photoRepeatsDue: photosBack.length, practice, focus, course: led ? { returnsDue: moves.filter(m => m.kind === "return").length, hasStep: !!step } : null, ...(parts ? { parts } : {}),
     hasAnyEvidence: state.attempts.length > 0 || knownTaskIds(state).size > 0 }) : [];
   const [first, ...rest] = plan.map(a => describe(a, recalls, checkDays, { back, step, form: formChecks[0], photo }, state));
   const act = (d: NonNullable<typeof first>) => d.move ? openMove(d.move) : d.form ? start(d.form.view, d.form.id) : d.photo ? start("pictures", d.photo.id) : go(d.go);
-  const tileState = (skill: Skill) => {
-    const q = skillQueue.find(x => x.skill === skill);
-    const saved = practice[skill] ? `Збережено відповідей: ${practice[skill]}` : "Ще не тренувалося";
-    const later = q?.due ? " · відкладена перевірка сьогодні" : q?.anchorDate && q.nextDay ? ` · перевірка через ${daysUk(q.nextDay - q.ageDays)}` : "";
-    return (skill === focus ? "Твій фокус · " : "") + saved + later;
-  };
-  const estate = state ? placeProgress(state, placeIndex) : [];
-  const doors = estate.filter(p => p.doorOpen).length, keys = estate.reduce((n, p) => n + p.keys, 0);
-  const workshop = state ? workshopStatus(state, FAMILIES, workshopItems, localDate()) : [];
-  const weakSpots = workshop.filter(w => w.isBottleneck).length, retestToday = workshop.some(w => w.retestDue);
-  const r08Due = state ? dueCards(state).filter(c => learnerR08Tasks.some(t => t.id === c.id)).length : 0;
-  const inputDue = formChecks.filter(f => f.view === "meaning").length, discoveryDue = formChecks.filter(f => f.view === "discovery").length, soundDue = formChecks.filter(f => f.view === "sounds").length, voiceDue = formChecks.filter(f => f.view === "voices").length, sceneDue = formChecks.filter(f => f.view === "scenes").length;
-  const libraryReturn = state ? sameKindDue(libraryTexts, state).length > 0 : false;
-  const more: { id: string; icon: IconName; label: string; note: string; to: HomeTarget }[] = [
-    ...(libraryTexts.length > 0 ? [{ id: "library", icon: "reading" as IconName, label: `Бібліотека для читання${libraryReturn ? " · новий текст того ж типу, що тиждень тому" : ""}`,
-      note: `${countUk(libraryTexts.length, ["текст", "тексти", "текстів"])} ${LIBRARY_LEVELS[0]}–${LIBRARY_LEVELS[LIBRARY_LEVELS.length - 1]}: обери один із трьох і читай заради змісту`, to: "library" as HomeTarget }] : []),
-    ...(longTexts.length > 0 ? [{ id: "longread", icon: "reading" as IconName, label: "Довгі тексти",
-      note: `${countUk(longTexts.length, ["текст", "тексти", "текстів"])}, як у житті: оголошення, лист, новина, думка — шість питань і розбір кожної помилки`, to: "longread" as HomeTarget }] : []),
-    { id: "workshop", icon: "grammar", label: `Майстерня слабких місць${retestToday ? " · перевірка сьогодні" : weakSpots ? ` · слабких місць: ${weakSpots}` : ""}`,
-      note: "Нові завдання впереміш на твої повторювані помилки", to: "workshop" },
-    ...(learnerR08Tasks.length + inputSets.length + wordSets.length + linkSets.length + partsSets.length > 0 ? [{ id: "meaning", icon: "grammar" as IconName, label: `Форма і значення${r08Due + inputDue > 0 ? ` · на сьогодні: ${r08Due + inputDue}` : ""}`,
-      note: "Що змінює закінчення, як змінюється саме слово, який відмінок вибирає дієслово, з чого складене довге слово і як зв'язати дві думки", to: "meaning" as HomeTarget }] : []),
-    ...(discoverySets.length > 0 ? [{ id: "discovery", icon: "grammar" as IconName, label: `Відкрий правило сам(а)${discoveryDue > 0 ? ` · перевірка сьогодні: ${discoveryDue}` : ""}`,
-      note: "Справжні фінські речення: форми слів, сталі звороти, розмовна мова — спершу твоя здогадка, потім правило", to: "discovery" as HomeTarget }] : []),
-    ...(soundSets.length > 0 ? [{ id: "sounds", icon: "listening" as IconName, label: `Довгі й короткі звуки${soundDue > 0 ? ` · перевірка сьогодні: ${soundDue}` : ""}`,
-      note: "Живі голоси: auton чи autoon? Одна довга літера змінює слово", to: "sounds" as HomeTarget }] : []),
-    ...(voiceSets.length > 0 ? [{ id: "voices", icon: "listening" as IconName, label: `Речення двома голосами${voiceDue > 0 ? ` · перевірка сьогодні: ${voiceDue}` : ""}`,
-      note: "Те саме речення читають двоє людей: спершу зміст, потім пропущені слова", to: "voices" as HomeTarget }] : []),
-    ...(videoScenes.length > 0 ? [{ id: "scenes", icon: "dialogue" as IconName, label: `Живі сцени${sceneDue > 0 ? ` · з пам'яті сьогодні: ${sceneDue}` : ""}`,
-      note: `${countUk(videoScenes.length, ["сцена", "сцени", "сцен"])} у ресторані на YouTube: зрозумій розмову, а тоді скажи те саме сам(а)`, to: "scenes" as HomeTarget }] : []),
-    { id: "practice", icon: "practice", label: `Практика без підказки${practiceDueNow.length > 0 ? ` · повторити ${practiceDueNow.length}` : ""}`, note: "П'ять ситуацій поспіль, фрази, власна думка", to: "practice" },
-    { id: "masterclass", icon: "steps", label: "Майстер-класи", note: "Урок на 25 хвилин: текст, виправлення, своя відповідь", to: "masterclass" },
-    { id: "external", icon: "listening", label: `Місії із зовнішніми джерелами${externalDue.length > 0 ? ` · з пам'яті сьогодні: ${externalDue.length}` : ""}`, note: "Записи OPH і Kielibuusti на сайтах видавців", to: "external" },
-    { id: "pictures", icon: "photo", label: `Фото-місії${pictureDue.length > 0 ? ` · з пам'яті сьогодні: ${pictureDue.length}` : ""}${photosBack.length > 0 ? ` · нове фото сьогодні: ${photosBack.length}` : ""}`, note: "Справжні місця у Фінляндії, деякі — з живим голосом", to: "pictures" },
-    { id: "media", icon: "media", label: "Медіатека", note: "Живі голоси й відео з джерелами", to: "media" },
-    { id: "diagnostic", icon: "start", label: state && diagnosticFinished(state) ? "Стартова діагностика (ще раз)" : "Стартова діагностика", note: "Короткі завдання без оцінки рівня", to: "diagnostic" },
-  ];
-
+  const at = step?.unit ?? back?.unit ?? (led ? kept : undefined);
+  const learnLine = at ? `Курс: ${unitName(at)} · кроків зроблено: ${courseUnitProgress(at, state!).complete} з ${at.steps.length}`
+    : wordsToday > 0 ? `У словнику на сьогодні: ${countUk(wordsToday, ["слово", "слова", "слів"])}` : null;
   return (
     <section aria-labelledby="home-title">
       <h1 id="home-title">Що сьогодні робимо?</h1>
@@ -210,95 +162,46 @@ export function HomeScreen({ state, go, openPlace, guide = false, session = null
               {rest.map(r => <li key={r.cta}><span><UkWithFi text={r.title} />{r.titleFi && <> <span lang="fi">{r.titleFi}</span></>}</span> <button type="button" className="btn secondary" onClick={() => act(r)}>{r.cta}</button></li>)}
             </ul>
           )}
-          {state && <PlanStart onPick={minutes => onSession(makeSession(state, { minutes, goals: goalPlaceIds, skill: focus }, led))} />}
+          {state && <PlanStart onPick={minutes => onSession(makeSession(state, { minutes, goals: goalPlaceIds, skill: focus, parts }, led))} />}
           {exercises.length > 0 && <p className="muted today-count" aria-live="polite" data-testid="grammar-count">Граматичні місії: пройдено <strong>{finished}</strong> з {exercises.length} · на повторення сьогодні: <strong>{grammarDue}</strong></p>}
         </section>
       )}
 
-      <div className="mode-gateway">
-        <button type="button" className="mode-entry mode-entry-learn" onClick={() => go("mission")}>
+      {/* Three doors, one question each (owner request 23.12.2026). Two modes stay underneath: 01 and 02 teach (help comes
+          after the own answer), 03 only tests (EXAM, no help). */}
+      <h2 id="doors-title" className="doors-title">Обери розділ</h2>
+      <nav className="mode-gateway" aria-labelledby="doors-title">
+        <button type="button" className="mode-entry mode-entry-learn" data-testid="door-learn" onClick={() => go("learn")}>
           <span className="mode-number">01</span>
-          <strong>Навчання</strong>
-          <small>Граматика в контексті: спершу власна відповідь, потім підказка й самовиправлення.</small>
-          <span className="mode-cta">{done ? "Продовжити" : "Почати місію"} →</span>
+          <strong>Вивчення фінської</strong>
+          <small>Курс за темами, словник, читання, слухання, письмо, говоріння й граматика. Підказки — після твоєї відповіді.</small>
+          {learnLine && <small className="mode-status">{learnLine}</small>}
+          <span className="mode-cta">Вчити фінську →</span>
         </button>
-        <button type="button" className="mode-entry mode-entry-exam" onClick={() => go("exam")} aria-describedby="exam-note">
+        <button type="button" className="mode-entry mode-entry-prep" data-testid="nav-yki" onClick={() => go("yki")}>
           <span className="mode-number">02</span>
+          <strong>Підготовка до YKI</strong>
+          <small>Чотири частини іспиту окремо: що просять, де гублять бали й вправи саме для цієї частини.</small>
+          {exam && <small className="mode-status">{daysLeftUk(exam.daysLeft)} · {exam.daysLeft < 0 ? "обери наступний день або прибери дату" : `${dateUk(goals!.exam!.date!)}, ${partsUk(goals!.exam!.parts)}`}</small>}
+          <span className="mode-cta">Готуватися →</span>
+        </button>
+        <button type="button" className="mode-entry mode-entry-exam" data-testid="door-exam" onClick={() => go("exam")} aria-describedby="exam-note">
+          <span className="mode-number">03</span>
           <strong>Симуляція YKI</strong>
-          <small id="exam-note">Тренувальна репетиція з 4 навичок, без підказок. Не офіційний YKI: правила цифрового іспиту 2027 ще не підтверджено.</small>
+          <small>Перевір себе, як на іспиті: чотири частини поспіль, без підказок. Наприкінці — бали, слабкі місця й що повторити.</small>
+          <small id="exam-note">Не офіційний YKI: правила цифрового іспиту 2027 ще не підтверджено.</small>
           {examLine && <small className="mode-status" data-testid="exam-cycle">{examLine.text}</small>}
-          <span className="mode-cta">{examLine?.cta ?? "Почати репетицію"} →</span>
+          <span className="mode-cta">{examLine?.cta ?? "Почати симуляцію"} →</span>
         </button>
-      </div>
+      </nav>
 
-      {state && (
-        <button type="button" className="more-tile course-entry" data-testid="nav-words" onClick={() => go("words")}>
-          <Icon name="words" size={22} /><span><strong>Мій словник{wordsToday > 0 ? ` · на сьогодні: ${wordsToday}` : ""}</strong>
-            <small>{words.length ? `${countUk(words.length, ["слово", "слова", "слів"])}: картки, написання, пари` : "Зберігай слова з текстів або свої та вчи їх картками, з реченням і фото"}</small></span>
-        </button>
+      {!welcome && state && (
+        <section aria-labelledby="own-title" className="own-plan">
+          <h2 id="own-title">Моя мета й мій план</h2>
+          <MyGoals record={goals} onSaved={onGoals} />
+          <StudyPlanBox onStart={skill => go(SKILL_VIEW[skill])} />
+        </section>
       )}
-      {courseUnits.length > 0 && state && (
-        <button type="button" className="more-tile course-entry" data-testid="nav-course" onClick={() => go("course")}>
-          <Icon name="steps" size={22} /><span><strong>Курс за темами: A2.2 → B1 → B1+</strong>
-            <small>{(() => {
-              const u = step?.unit ?? back?.unit ?? kept;
-              if (!u) return "Дев'ять тем іспиту, у кожній — усі чотири навички; через тиждень тема повертається";
-              const p = courseUnitProgress(u, state);
-              return `${led ? "Ти тут" : "Курс зупинено"}: ${unitName(u)} · кроків зроблено: ${p.complete} з ${p.steps.length}`;
-            })()}</small></span>
-        </button>
-      )}
-
-      {/* «Моє господарство»: the name made visible — life in Finland as nine places. Game elements only where research
-          allows them: free choice, never locked, a key only for a correct first independent answer, nothing decays (R08-MOT). */}
-      <nav className="estate" aria-labelledby="estate-title">
-        <h2 id="estate-title">Моє господарство у Фінляндії</h2>
-        {guide && state && <Hospodar says={hospodarHome(hospodarMoment(state, new Date()), new Date())} />}
-        <p className="estate-about">Господар — той, хто сам дає раду своїм справам. Обери місце: двері відчиняються після твоєї першої спроби,
-          ключ — за кожну правильну першу відповідь без підказки. Нічого не замкнено.</p>
-        {!!state?.archivedDiagnosticIds?.length && <p className="muted">Давні спроби залишають двері відчиненими. Ключі й спроби зберігаються за відомими першими результатами. Якщо результат давньої спроби невідомий, він не додається до лічильника.</p>}
-        {!welcome && state && <MyGoals record={goals} onSaved={onGoals} />}
-        {!welcome && state && <StudyPlanBox onStart={skill => go(SKILL_VIEW[skill])} />}
-        <ul className="estate-grid">
-          {places.map(pl => {
-            const p = estate.find(x => x.place === pl.id);
-            return (
-              <li key={pl.id}><button type="button" className="place-tile" data-testid={`place-${pl.id}`} data-door={p?.doorOpen ? "open" : "closed"} onClick={() => openPlace(pl.id)}>
-                <PlaceGlyph open={Boolean(p?.doorOpen)} />
-                <span className="place-tile-text"><strong>{pl.title_uk}</strong><span lang="fi" className="place-tile-fi">{pl.title_fi}</span>
-                  <small>{p?.doorOpen ? <><Icon name="key" size={15} /> ключів: {p.keys} · спроб фінською: {p.practice}</> : "Двері ще зачинені"}{goalPlaceIds.includes(pl.id) && " · твоя мета"}</small></span>
-              </button></li>
-            );
-          })}
-        </ul>
-        <p className="muted estate-count">Відчинено дверей: <strong>{doors}</strong> з {places.length} · ключів: <strong>{keys}</strong></p>
-      </nav>
-
-      <nav aria-labelledby="skills-title">
-        <h2 id="skills-title">Чотири навички</h2>
-        <ul className="skill-grid">
-          {(Object.keys(SKILL_VIEW) as Skill[]).map(skill => (
-            <li key={skill}>
-              <button type="button" className="skill-tile" data-accent={skill} data-testid={`nav-${skill}`} onClick={() => go(SKILL_VIEW[skill])}>
-                <span className="skill-tile-head"><Icon name={skill} size={24} /><strong>{SKILL_UK[skill]}</strong><span lang="fi" className="skill-tile-fi">{SKILL_FI[skill]}</span></span>
-                <span className="skill-tile-what">{SKILL_WHAT[skill]}</span>
-                <small>{tileState(skill)}</small>
-              </button>
-            </li>
-          ))}
-        </ul>
-      </nav>
-
-      <nav aria-labelledby="more-title">
-        <h2 id="more-title">Ще вправи</h2>
-        <ul className="more-grid">
-          {more.map(m => (
-            <li key={m.id}><button type="button" className="more-tile" data-testid={`nav-${m.id}`} onClick={() => go(m.to)}>
-              <Icon name={m.icon} size={22} /><span><strong>{m.label}</strong><small>{m.note}</small></span>
-            </button></li>
-          ))}
-        </ul>
-      </nav>
 
       <nav className="utility" aria-label="Прогрес і дані">
         <button type="button" className="link-btn" onClick={() => go("progress")}><Icon name="steps" size={18} /> Мій прогрес</button>

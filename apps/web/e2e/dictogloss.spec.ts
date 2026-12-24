@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, type Page, openTile } from "./fixtures";
 
 /** dictogloss: one short segment, heard at most twice → reconstruct from memory → transcript only after; ungraded. */
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
@@ -24,7 +24,7 @@ async function hearSegment(page: Page, button: string) {
 test("dictogloss: listen (max twice) → write from memory → only then the original, shared word forms marked, ungraded; next time the next segment", async ({ page }) => {
   test.setTimeout(75_000);
   await page.goto("./");
-  await page.getByTestId("nav-listening").click();
+  await openTile(page, "nav-listening");
   const item = page.getByRole("list", { name: "Диктоглос" }).getByRole("button", { name: /Kun verkkokaupan tilaus meni pieleen/ });
   await expect(item).toContainText("уривок 1 з 12");
   await expect(page.getByRole("list", { name: "Диктоглос" })).not.toContainText("Vesikatko");            // exam lessons stay out of LEARN
@@ -71,7 +71,7 @@ test.describe("a listen is one that was heard", () => {
     let fail = true;
     await page.route("**/*.ogg", route => fail ? route.abort() : route.continue());
     await page.goto("./");
-    await page.getByTestId("nav-listening").click();
+    await openTile(page, "nav-listening");
     await page.getByRole("list", { name: "Диктоглос" }).getByRole("button", { name: /Kun verkkokaupan tilaus meni pieleen/ }).click();
     await expect(page.getByRole("heading", { name: "Послухай уривок" })).toBeVisible();
     const notice = page.getByTestId("recording-problem");

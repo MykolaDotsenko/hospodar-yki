@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { readFileSync } from "node:fs";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, type Page, openTile, openExam, tileSays } from "./fixtures";
 
 /** Майстерня слабких місць (error-bottleneck-deliberate, interleaving-grammar; PSY-06, COG-10, GL-03). */
 const T0 = new Date("2026-11-03T09:00:00+02:00");
@@ -11,7 +11,7 @@ const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags([
 async function openWorkshop(page: Page) {
   await page.goto("./");
   await expect(page.locator(".today")).toBeVisible();
-  await page.getByTestId("nav-workshop").click();
+  await openTile(page, "nav-workshop");
   await expect(page.getByRole("heading", { name: "Майстерня слабких місць", level: 1 })).toBeVisible();
 }
 /** One full grammar mission with a deliberately wrong first answer and a wrong repair; returns to the workshop. */
@@ -59,7 +59,7 @@ test("workshop: two wrong FIRST answers make a family a weak spot; the set mixes
   expect(await page.locator("main").innerText()).not.toMatch(/рівень \d|\d\s*%|опанован|mastered/i);   // no level, percentage or mastery claim
   expect(await serious(page)).toEqual([]);
   await page.goto("./");
-  await expect(page.getByTestId("nav-workshop")).toContainText("слабких місць: 1");
+  await tileSays(page, "nav-workshop", "слабких місць: 1");
 
   // Seven days later the next new task is a delayed check; its first answer is reported as delayed evidence.
   await page.clock.setFixedTime(DAY7);
@@ -155,10 +155,10 @@ test("at a weak spot of verb government the set about the case after verbs stand
 test("workshop never appears in the exam, and a normal mission keeps its own LEARN label", async ({ page }) => {
   await page.goto("./");
   await expect(page.locator(".today")).toBeVisible();
-  await page.getByRole("button", { name: /Симуляція YKI/ }).click();
+  await openExam(page);
   await expect(page.locator(".workshop, [data-testid=nav-workshop]")).toHaveCount(0);
   await page.locator(".brand").click();
   await expect(page.locator(".today")).toBeVisible();
-  await page.getByRole("button", { name: /Навчання/ }).click();
+  await openTile(page, "nav-mission");
   await expect(page.locator(".eyebrow")).toContainText("Навчання · граматика в контексті");
 });

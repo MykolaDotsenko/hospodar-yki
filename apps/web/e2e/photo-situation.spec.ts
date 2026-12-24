@@ -1,6 +1,6 @@
 import { openPictures } from "./helpers.ts";
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, type Page, openTile } from "./fixtures";
 
 /**
  * Photo as a YKI situation (methods information-gap-decisions, task-based, yki-constructive-alignment): the photo holds
@@ -41,7 +41,7 @@ test("photo as a YKI situation: the fact from the photo first (frozen over a rel
   await page.getByRole("button", { name: "Далі: повідомлення" }).click();
 
   await page.reload();
-  await page.getByTestId("nav-pictures").click();                                                  // the unfinished one is not folded away
+  await openTile(page, "nav-pictures");                                                  // the unfinished one is not folded away
   const row = page.getByTestId("photo-situations").locator("details[open]").getByRole("listitem").first();
   await expect(row).toContainText("незавершене — продовжиться з того самого кроку");
   await row.getByRole("button").click();

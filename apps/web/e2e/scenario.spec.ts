@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, type Page, openTile } from "./fixtures";
 import { throughSecondListen } from "./helpers.ts";
 
 /** task-based: «Ціла справа» — one life situation per place, understand → say → write; done = own attempt, never a grade. */
@@ -8,7 +8,7 @@ const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags([
 const scenario = (page: Page) => page.locator("section.scenario");
 async function openServices(page: Page) {
   await page.goto("./");
-  await page.getByTestId("place-services").click();
+  await openTile(page, "place-services");
   await expect(page.getByRole("heading", { name: "Магазини та послуги", level: 1 })).toBeVisible();
 }
 
@@ -44,7 +44,7 @@ test("whole task in a place: ordered steps, the first opens its lesson directly,
 
 test("since every place has something to understand, say AND write, each offers its whole task — «Хто я» ends in its own writing task (a place missing one gets none: domain scenario test)", async ({ page }) => {
   await page.goto("./");
-  await page.getByTestId("place-identity").click();
+  await openTile(page, "place-identity");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await expect(scenario(page)).toHaveCount(1);
   await expect(scenario(page)).toContainText("Ensimmäinen viesti uudelle ystävälle");
@@ -83,7 +83,7 @@ test("whole task run (task-based): a role and goal; a purpose before understandi
   expect(await scenario(page).innerText()).not.toMatch(/\d\s*%|рівень|бал|B1/);
 
   await page.reload();
-  await page.getByTestId("place-services").click();
+  await openTile(page, "place-services");
   await expect(page.getByTestId("scenario-checked-listening")).toContainText("1 з 3");       // kept on this device
   await page.goto("./");
   await page.getByRole("button", { name: "Мій прогрес" }).click();
@@ -148,6 +148,6 @@ test("a step leads back to its whole task (task-based): save-and-exit returns to
   await expect(scenario(page).locator("li").nth(1)).toContainText("наступний крок");
   // Outside a whole task the same lesson still ends with its own list.
   await page.goto("./");
-  await page.getByTestId("nav-listening").click();
+  await openTile(page, "nav-listening");
   await expect(page.getByTestId("scenario-banner")).toHaveCount(0);
 });

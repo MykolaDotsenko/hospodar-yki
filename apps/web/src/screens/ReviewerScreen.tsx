@@ -28,9 +28,17 @@ import { VoiceRun } from "./VoiceRun.tsx";
 import { BriefRun } from "./BriefRun.tsx";
 import { ToldRun } from "./ToldRun.tsx";
 import { CallRun } from "./CallRun.tsx";
+import { TaskSpeakRun } from "./TaskSpeakRun.tsx";
+import { TwiceRun } from "./TwiceRun.tsx";
+import { PackRun } from "./PacksScreen.tsx";
+import { packsAll } from "../content/severalTexts.ts";
+import { TaskTextRun } from "./TaskTextRun.tsx";
 import { briefAll } from "../content/briefs.ts";
 import { toldAll } from "../content/toldStories.ts";
 import { callsAll } from "../content/phoneCalls.ts";
+import { writingTasksAll } from "../content/examTasks.ts";
+import { speakingTasksAll } from "../content/speakingTasks.ts";
+import { twiceAll } from "../content/listenTwice.ts";
 import { SceneRun } from "./SceneRun.tsx";
 import { LongReadingScreen } from "./LongReadingScreen.tsx";
 import { discoveryAll } from "../content/corpusDiscovery.ts";
@@ -188,7 +196,7 @@ function Workspace({ onHome }: { onHome: () => void }) {
       <h1 id="bank-title"><UkWithFi text={bank.title_uk} /></h1>
       <p>Де бачить учень: {bank.where_uk}. Навички за замовчуванням: {bank.skills.map(s => REVIEW_SKILL_UK[s]).join(", ")}.{bank.audio ? " Є аудіо: перевір його разом із транскриптом." : ""}</p>
       <p data-testid="bank-progress">Твоїх рішень у цьому банку: <strong>{bank.units.filter(x => decisionFor(x)).length}</strong> з {bank.units.length}.</p>
-      {bank.heldOutForExam > 0 && <p className="muted">Ще {bank.heldOutForExam} одиниці цього файлу входять у пробний іспит, тому тут не показуються.</p>}
+      {bank.heldOutForExam > 0 && <p className="muted">Ще {bank.heldOutForExam} одиниці цього файлу входять у симуляцію іспиту, тому тут не показуються.</p>}
       {bank.walk && !bank.walk.perItem && <div className="actions"><button type="button" className="btn" onClick={() => go({ kind: "walk", bank: bank.id, index: null })}>Пройти банк як учень</button></div>}
       <ul className="choices review-units" aria-label="Одиниці банку">
         {bank.units.map((u, i) => {
@@ -278,7 +286,7 @@ function Banks({ banner, session, ready, statusOf, persist, open, onHome }: {
           </tbody>
         </table>
       </ScrollRegion>
-      <p className="muted">Завдання пробного іспиту тут не показано ({EXAM_ITEM_IDS.size} одиниць, з них {examHeld} у навчальних файлах, і файли форм {EXAM_ONLY_FILES.length}): їх рецензують окремо, щоб вони лишалися невідомими до спроби.</p>
+      <p className="muted">Завдання симуляції тут не показано ({EXAM_ITEM_IDS.size} одиниць, з них {examHeld} у навчальних файлах, і файли форм {EXAM_ONLY_FILES.length}): їх рецензують окремо, щоб вони лишалися невідомими до спроби.</p>
       <h2>Файл рецензій</h2>
       {stale.length > 0 && <p className="feedback warn" role="status">Рішень, які застаріли, бо одиниця змінилася після рецензії: {stale.length}. До файлу вони не потраплять — переглянь ці одиниці знову: {stale.map(d => unitOf(d)?.id ?? d.item_id).join(", ")}.</p>}
       <div className="actions">
@@ -453,7 +461,7 @@ function Walk({ bank, unit, onExit }: { bank: ReviewBank; unit: ReviewUnit | nul
   const [sandbox, setSandbox] = useState<ReviewSandbox | null>(null);
   const [snapshot, setSnapshot] = useState<LearnerSnapshot | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const needsSandbox = !["r08", "discovery", "input", "stem", "sounds", "voices", "briefs", "told", "calls", "scenes"].includes(bank.walk?.screen ?? "");
+  const needsSandbox = !["r08", "discovery", "input", "stem", "sounds", "voices", "briefs", "told", "calls", "tasktext", "taskspeak", "twice", "packs", "scenes"].includes(bank.walk?.screen ?? "");
   useEffect(() => {
     if (!needsSandbox) return;
     let opened: ReviewSandbox | null = null, live = true;
@@ -497,6 +505,26 @@ function Walk({ bank, unit, onExit }: { bank: ReviewBank; unit: ReviewUnit | nul
     const set = voiceAll.find(x => x.id === unit?.id);
     if (!set) return <p className="feedback error" role="alert">Набір не знайдено.</p>;
     return <><p className="muted">{set.id}</p><VoiceRun key={set.id} set={set} mode="discover" preview onExit={exit} /></>;
+  }
+  if (bank.walk?.screen === "tasktext") {
+    const set = writingTasksAll.find(x => x.id === unit?.id);
+    if (!set) return <p className="feedback error" role="alert">Набір не знайдено.</p>;
+    return <><p className="muted">{set.id}</p><TaskTextRun key={set.id} set={set} mode="discover" preview onExit={exit} /></>;
+  }
+  if (bank.walk?.screen === "twice") {
+    const set = twiceAll.find(x => x.id === unit?.id);
+    if (!set) return <p className="feedback error" role="alert">Набір не знайдено.</p>;
+    return <><p className="muted">{set.id}</p><TwiceRun key={set.id} set={set} mode="discover" preview onExit={exit} /></>;
+  }
+  if (bank.walk?.screen === "packs") {
+    const set = packsAll.find(x => x.id === unit?.id);
+    if (!set) return <p className="feedback error" role="alert">Набір не знайдено.</p>;
+    return <><p className="muted">{set.id}</p><PackRun key={set.id} set={set} mode="discover" preview onExit={exit} /></>;
+  }
+  if (bank.walk?.screen === "taskspeak") {
+    const set = speakingTasksAll.find(x => x.id === unit?.id);
+    if (!set) return <p className="feedback error" role="alert">Набір не знайдено.</p>;
+    return <><p className="muted">{set.id}</p><TaskSpeakRun key={set.id} set={set} mode="discover" preview onExit={exit} /></>;
   }
   if (bank.walk?.screen === "calls") {
     const set = callsAll.find(x => x.id === unit?.id);

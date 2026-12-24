@@ -1,12 +1,12 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, type Page, openTile } from "./fixtures";
 import { readFileSync } from "node:fs";
 
 const FIRST = "Hei, haluan harjoitella suomea uudessa kielikahvilassa.";
 const DRAFT = "Tämä on yksityinen keskeneräinen vastaus dialogiin.";
 
 async function open(page: Page) {
-  await page.getByTestId("nav-speaking").click();
+  await openTile(page, "nav-speaking");
 }
 async function start(page: Page) {
   await page.goto("./"); await open(page);

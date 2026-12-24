@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, type Page, openTile } from "./fixtures";
 import { answerLessonQuestions, finishClaesLesson, openVideoLesson } from "./helpers.ts";
 
 /** Real speakers on video as listening lessons (CURATED-10, A11Y-03, UIO-02): own answers first, captions as help or afterwards. */
@@ -62,7 +62,7 @@ test("after a video one new recording is only heard (IV2-02): the same theme, a 
   await expect(page.locator("audio")).toHaveCount(1);
   await expect(page.getByText(/живий голос/).first()).toBeVisible();
   await page.goto("./");
-  await page.getByTestId("nav-listening").click();
+  await openTile(page, "nav-listening");
   await expect(page.getByText(title).first()).toBeVisible();                                        // an opened recording waits for its learner
 });
 
@@ -97,7 +97,7 @@ test("video lesson in parts (UIO-02): a real playback stops by itself after a pa
 
 test("video in the media library (A11Y-03): before its task the card offers the task, no player with captions; after the own answers the video is free to watch, always with captions", async ({ page }) => {
   await page.goto("./");
-  await page.getByTestId("nav-media").click();
+  await openTile(page, "nav-media");
   await page.getByRole("tab", { name: "Відео" }).click();
   await expect(page.locator("video")).toHaveCount(0);
   await expect(page.locator(".media-card")).toHaveCount(3);
@@ -108,7 +108,7 @@ test("video in the media library (A11Y-03): before its task the card offers the 
   await expect(page.getByText("Claes esittelee itsensä")).toBeVisible();
   await finishClaesLesson(page);
   await page.goto("./");
-  await page.getByTestId("nav-media").click();
+  await openTile(page, "nav-media");
   await page.getByRole("tab", { name: "Відео" }).click();
   await expect(page.locator("video")).toHaveCount(1);
   expect(await page.locator("video").evaluateAll(els => els.every(v => v.querySelector("track[kind=captions]") !== null && (v as HTMLVideoElement).preload === "none" && (v as HTMLVideoElement).paused))).toBe(true);

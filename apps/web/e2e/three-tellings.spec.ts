@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, type Page, openTile } from "./fixtures";
 
 /**
  * fluency-432 / LEARN-10: the same opinion aloud three times with less time each round, then one minute on a new topic. With the
@@ -35,7 +35,7 @@ test.beforeEach(async ({ page }) => {
 
 async function openTellings(page: Page) {
   await page.goto("./");
-  await page.getByTestId("nav-practice").click();
+  await openTile(page, "nav-practice");
   await page.getByRole("button", { name: /Моя думка/ }).click();
   await page.getByRole("button", { name: /^Картка 1 / }).click();
   await page.getByRole("textbox").fill("Mielestäni se ei ole helppoa, mutta harrastuksissa tutustuu ihmisiin.");

@@ -26,7 +26,7 @@ export function ExamLook() {
     <details className="exam-look" data-testid="exam-look">
       <summary>Як виглядає іспит: сторінки OPH, приклади організатора й відео (зовнішні посилання)</summary>
       {error && <p className="feedback error" role="alert">{error}</p>}
-      <p className="muted">Це підготовка перед репетицією. Усе відкривається на сайті автора. Приклади — не завдання минулих іспитів, а старі формати — не цифровий іспит 2027.</p>
+      <p className="muted">Це підготовка перед симуляцією. Усе відкривається на сайті автора. Приклади — не завдання минулих іспитів, а старі формати — не цифровий іспит 2027.</p>
       {GROUPS.map(g => {
         const rows = examLook.filter(l => l.group === g.id);
         return rows.length > 0 && (

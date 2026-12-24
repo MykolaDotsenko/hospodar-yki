@@ -32,6 +32,23 @@ describe("exam repository: erase my exam data (LEARN-16 control)", () => {
   });
 });
 
+describe("the learner's own check of open answers (EXAM-09, TZ-EXAM-16)", () => {
+  it("is kept with the finished attempt after a reopen; the finished checkpoint and the counts never change", async () => {
+    const db = name(), repo = createExamRepository(db), s = createSession("yki-mini-test", 0, T0, "sess-own1");
+    const c1 = await repo.commit(s, 0, null), c2 = await repo.finish(finishSession(s, T0), c1.revision, null, record("sess-own1"));
+    await repo.saveOwnMarks("sess-own1", { w1: [true, false, null] });
+    await repo.saveOwnMarks("sess-own1", { w1: [true, false, true], writing: [null, true, null] });
+    const again = createExamRepository(db), kept = (await again.history())[0]!;
+    expect(kept.ownMarks).toEqual({ w1: [true, false, true], writing: [null, true, null] });
+    expect({ ...kept, ownMarks: undefined }).toEqual({ ...record("sess-own1"), ownMarks: undefined });
+    expect((await again.read())!.revision).toBe(c2.revision);
+  });
+  it("a check of an attempt that is not in the history is refused, nothing is made up", async () => {
+    const repo = createExamRepository(name());
+    await expect(repo.saveOwnMarks("nobody", { w1: [true] })).rejects.toMatchObject({ code: "NOT_IN_HISTORY" });
+    expect(await repo.history()).toEqual([]);
+  });
+});
 
 describe("E07 exact Unicode readback of writing checkpoints", () => {
   it("returns a committed revision only after the stored Unicode draft and finished history match", async () => {

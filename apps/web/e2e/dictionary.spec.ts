@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, startRehearsal, type Page } from "./fixtures";
+import { expect, test, startRehearsal, type Page, openTile, openExam, tileSays } from "./fixtures";
 
 /**
  * «Мій словник» (methods spaced-retrieval, multimedia-dual-code, chunk-learning, keyword-mnemonic-retrieval,
@@ -11,7 +11,7 @@ const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags([
   .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => `${v.id}: ${v.nodes.map(n => n.target.join(" ")).join(", ")}`);
 const wide = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 const DAY1 = new Date("2026-12-20T09:00:00+02:00"), DAY2 = new Date("2026-12-21T09:00:00+02:00");
-const openWords = async (page: Page) => { await page.getByTestId("nav-words").click(); await expect(page.getByRole("heading", { level: 1, name: "Мій словник" })).toBeVisible(); };
+const openWords = async (page: Page) => { await openTile(page, "nav-words"); await expect(page.getByRole("heading", { level: 1, name: "Мій словник" })).toBeVisible(); };
 const field = (page: Page) => page.getByLabel("Фінське слово або фраза");
 
 /** An own word with its sentence, through the form. */
@@ -94,7 +94,7 @@ test("«Мій словник»: a word from the app in one tap, an own word wit
 
   await page.clock.setFixedTime(DAY2);
   await page.goto("./");                                                                          // kept on the device; Home names it on its day
-  await expect(page.getByTestId("nav-words")).toContainText("на сьогодні: 3");
+  await tileSays(page, "nav-words", "на сьогодні: 3");
   await expect(page.locator(".today")).toContainText("Повтори слова зі свого словника: 3 слова.");
   await page.getByRole("button", { name: "Вчити слова" }).click();
   await expect(page.getByTestId("word-count")).toContainText("На сьогодні: 3");
@@ -102,7 +102,7 @@ test("«Мій словник»: a word from the app in one tap, an own word wit
 
 test("«Мій словник»: a Finnish word selected in a reading text is saved with its own sentence and no meaning is shown in the task; never in EXAM", async ({ page }) => {
   await page.goto("./");
-  await page.getByTestId("nav-reading").click();
+  await openTile(page, "nav-reading");
   await page.getByRole("button", { name: /^Kirjaston kielikahvila/ }).click();
   const bar = page.getByTestId("word-catcher");
   await expect(bar).toBeHidden();
@@ -137,7 +137,7 @@ test("«Мій словник»: a Finnish word selected in a reading text is sa
   await expect(page.locator("#main")).toBeVisible();
 
   await page.goto("./");
-  await page.getByRole("button", { name: /Симуляція YKI/ }).click();
+  await openExam(page);
   await startRehearsal(page);
   await expect(page.getByText(/Tehtävä 1 \//)).toBeVisible();
   await expect(page.getByTestId("word-catcher")).toHaveCount(0);                                   // the exam has no dictionary
@@ -351,7 +351,7 @@ test("«Слова теми» (R8-16): a theme's own verbs, nouns and adjectives
   await page.clock.install({ time: DAY1 });
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto("./");
-  await page.getByTestId("place-housing").click();
+  await openTile(page, "place-housing");
   const row = page.getByTestId("place-words");
   await expect(row).toContainText("обери, які вчити");
   await row.click();                                                                               // from the theme's place straight to its words

@@ -41,6 +41,19 @@ describe("EXAM machine (XState) over the parity-tested domain policies", () => {
     expect(b.getSnapshot().context.session!.index).toBe(1);
     expect(b.getSnapshot().context.session!.answers[first.id]).toBe("1");
   });
+  it("speaking goes only forward when the attempt says so (EXAM-PILLAR-04): no way back from a speaking task, the other parts stay open", async () => {
+    const a = await boot(createExamRepository(db()));
+    a.send({ type: "START", blueprintId: ids[0]!, minutes: 0, now: T0, sessionId: "sess-forward", skills: ["writing", "speaking"],
+      practiceChoices: { plays: 2, backAllowed: true, reviewScreen: false, sectionLock: false, speakingForward: true } });
+    await settled(a);
+    const items = a.getSnapshot().context.items, first = items.findIndex(i => i.skill === "speaking");
+    expect(first).toBeGreaterThan(0);
+    for (let i = 1; i <= first; i++) { a.send({ type: "GOTO", index: i, now: T0 + i * 1000 }); await settled(a); }
+    expect(a.getSnapshot().context.session!.index).toBe(first);
+    a.send({ type: "GOTO", index: first - 1, now: T0 + 60_000 });
+    await settled(a);
+    expect(a.getSnapshot().context.session!.index).toBe(first);
+  });
   it("C-04 / EXAM-05: slow navigation stays on the old task until verified; reload before ACK sees old task", async () => {
     const name = db(), actual = createExamRepository(name);
     let release: (() => void) | undefined;

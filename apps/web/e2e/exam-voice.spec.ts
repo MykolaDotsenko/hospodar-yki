@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, startRehearsal, type Page } from "./fixtures";
+import { expect, test, startRehearsal, type Page, openExam } from "./fixtures";
 
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
   .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => `${v.id}: ${v.nodes.map(n => n.target.join(" ")).join(", ")}`);
@@ -22,7 +22,7 @@ test.beforeEach(async ({ page }) => {
 });
 async function speakingOnly(page: Page) {
   await page.goto("./");
-  await page.getByRole("button", { name: /Симуляція YKI/ }).click();
+  await openExam(page);
   for (const s of ["Читання", "Аудіювання", "Письмо"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
   await startRehearsal(page);
   await expect(page.getByText("Tehtävä 1 / 1")).toBeVisible();
@@ -44,7 +44,7 @@ test("E06: without consent a recording is page-only and does not survive reload;
   await expect(page.getByText("Nauhoitteesi (vain tällä sivulla)")).toBeVisible();
   await noLearningAids(page);
   await page.reload();
-  await page.getByRole("button", { name: /Симуляція YKI/ }).click();
+  await openExam(page);
   await expect(page.getByRole("button", { name: "Nauhoita vastaus" })).toBeVisible();   // nothing claimed after reload
 
   await consent(page).check();
@@ -55,21 +55,21 @@ test("E06: without consent a recording is page-only and does not survive reload;
   await noLearningAids(page);
   expect(await serious(page)).toEqual([]);
   await page.reload();
-  await page.getByRole("button", { name: /Симуляція YKI/ }).click();
+  await openExam(page);
   await expect(page.getByText("Tallennettu nauhoitteesi")).toBeVisible();              // re-verified bytes after reload
   await page.getByRole("button", { name: "Lopeta koe" }).click();
   await expect(page.getByText(/Haluatko lopettaa\? Vastaamatta: 0/)).toBeVisible();   // the spoken answer counts as answered
   await page.getByRole("button", { name: "Lopeta koe" }).click();
   await expect(page.getByRole("heading", { name: /Tulokset/ })).toBeVisible();
   await expect(page.getByText(/Твій запис \(\d+ с\) · без оцінки: оцінити може лише людина/)).toBeVisible();
-  await expect(page.locator(".skill-lines li", { hasText: "Говоріння" }).first()).toContainText("1 без оцінки");
+  await expect(page.getByTestId("exam-points").locator("li", { hasText: "Говоріння" })).toContainText("Автоматичних балів тут немає.");
 
   await page.getByRole("button", { name: "На головну" }).click();
   await page.getByRole("button", { name: "Мої дані: копія й видалення" }).click();
   await expect(page.getByRole("list", { name: "Збережені дані" })).toContainText("1 голосовий запис");
-  await page.getByLabel(/Усі пробні іспити, їхню історію, голосові записи/).check();
+  await page.getByLabel(/Усі симуляції іспиту, їхню історію, голосові записи/).check();
   await page.getByLabel(/введи слово ВИДАЛИТИ/).fill("ВИДАЛИТИ");
-  await page.getByRole("button", { name: "Видалити пробні іспити" }).click();
+  await page.getByRole("button", { name: "Видалити симуляції" }).click();
   await expect(page.getByRole("list", { name: "Збережені дані" })).not.toContainText("голосов");
 });
 
@@ -98,7 +98,7 @@ test("E06: a stored recording can be deleted, and a recording whose bytes vanish
     r.onerror = () => rej(r.error);
   }));
   await page.reload();
-  await page.getByRole("button", { name: /Симуляція YKI/ }).click();
+  await openExam(page);
   await expect(page.getByRole("alert")).toContainText("Збережений запис не знайдено або він пошкоджений");
   await expect(page.getByRole("button", { name: "Nauhoita vastaus" })).toBeVisible();
   await page.getByRole("button", { name: "Lopeta koe" }).click();
@@ -199,8 +199,8 @@ test("TZ-EXAM-11: a denied microphone ends the timed task honestly after prepara
 test("E06 + TZ-EXAM-11 in a dialogue (several speaking tasks in a row): a page-only recording and its notice stay with their turn; a preparation countdown left behind never runs on the next turn or opens the microphone there", async ({ page }) => {
   await page.clock.install({ time: T_INSTALL });
   await page.goto("./");
-  await page.getByRole("button", { name: /Симуляція YKI/ }).click();
-  await page.getByLabel(/Міні-репетиція D/).check();
+  await openExam(page);
+  await page.getByLabel(/Короткий набір D/).check();
   for (const s of ["Читання", "Аудіювання", "Письмо"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
   await startRehearsal(page);
   await expect(page.getByText("Tehtävä 1 / 4")).toBeVisible();

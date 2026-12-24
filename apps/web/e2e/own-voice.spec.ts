@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, type Page, openTile } from "./fixtures";
 
 /**
  * LEARN-10 / research #31 R04-L2: in a speaking practice card the learner may record the own spoken answer and hear it
@@ -24,7 +24,7 @@ test.beforeEach(async ({ page }) => {
 
 async function openReaction(page: Page) {
   await page.goto("./");
-  await page.getByTestId("nav-practice").click();
+  await openTile(page, "nav-practice");
   await page.getByRole("button", { name: /Реакція в ситуації/ }).click();
   await page.getByRole("button", { name: /^Картка 1 / }).click();
 }
@@ -83,7 +83,7 @@ test("LEARN-10: a spoken practice answer can be recorded after consent, heard ag
   expect(stored).toContain("voisitko auttaa minua hetken");                    // the typed text is the saved answer…
   expect(stored).not.toMatch(/blob:|\[BLOB|audio\/webm/);                       // …the voice is nowhere
   await page.reload();
-  await page.getByTestId("nav-practice").click();
+  await openTile(page, "nav-practice");
   await expect(page.locator("audio")).toHaveCount(0);
 });
 
@@ -110,7 +110,7 @@ test("LEARN-10: withdrawing the consent removes the take at once; a refused micr
 
 test("a written practice card has no recorder: the own voice is for spoken answers only", async ({ page }) => {
   await page.goto("./");
-  await page.getByTestId("nav-practice").click();
+  await openTile(page, "nav-practice");
   await page.getByRole("button", { name: /Фрази для життя/ }).click();
   await page.getByRole("button", { name: /^Картка 1 / }).click();
   await expect(page.getByRole("textbox")).toBeVisible();
@@ -119,7 +119,7 @@ test("a written practice card has no recorder: the own voice is for spoken answe
 
 test("LEARN-10 in a dialogue: the own role-play can be recorded, is heard again when the condition changes, and the changed reply gets its own take; nothing stored", async ({ page }) => {
   await page.goto("./");
-  await page.getByTestId("nav-speaking").click();
+  await openTile(page, "nav-speaking");
   await page.getByRole("button", { name: /Ensimmäinen kerta kielikahvilassa/ }).click();
   await page.getByLabel(/Твоя репліка фінською/).fill("Hei! Olen uusi täällä.");
   await page.getByRole("button", { name: "Сказати" }).click();

@@ -4,7 +4,7 @@
  */
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { audioStateOf, buildItems, createSession, finishSession, learnFocus, recordAudioState, scoreAttempt, scoreSession, writeAnswer,
+import { audioStateOf, buildItems, createSession, finishSession, examReport, recordAudioState, scoreAttempt, scoreSession, writeAnswer,
   type ExamItem, type ExamSession } from "../src/index.ts";
 
 const root = new URL("../../../", import.meta.url);
@@ -65,7 +65,9 @@ describe("R11-13 recording observations in an exam attempt", () => {
     for (const k of ["reading", "writing", "speaking"] as const) expect(r.bySkill[k]).toEqual(legacy.bySkill[k]);   // other parts untouched
     expect(r.officialGrade).toBeNull();
     expect(r.ykiPassPrediction).toBeNull();
-    expect(learnFocus(r.bySkill).find(f => f.skill === "listening")).toMatchObject({ wrong: 0, unheard: onSource.length });
+    const report = examReport(items, finishSession(s, T0), r.details, {});
+    expect(report.parts.find(p => p.skill === "listening")).toMatchObject({ unheard: onSource.length, empty: 0 });
+    expect(report.weak.some(w => w.skill === "listening")).toBe(false);
   });
   it("only a listening item's own recording counts: a mark on another id changes nothing, and nothing is revealed before finish", () => {
     const s = recordAudioState(allRight(createSession(blueprint.id, 0, T0, "sess-audio")), "some-other-recording", "unsupported");

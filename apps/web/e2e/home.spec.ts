@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, type Page, openTile, tileSays, tileSilentOn, openLearnPage, startRehearsal } from "./fixtures";
 
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
   .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => v.id);
@@ -14,6 +14,7 @@ test("UIO-01 home: one recommended next step with its reason; four skills with c
   await expect(today).toContainText(/Чому з цього:.*Рівень чи оцінку він не визначає/);     // visible reason, no level claim
   expect(await page.locator("main").innerText()).not.toMatch(/\d\s*%/);
 
+  await openLearnPage(page);                                                                // the four skills live behind «Вивчення фінської»
   const tiles = page.locator(".skill-tile");
   await expect(tiles).toHaveCount(4);
   for (const [id, uk, fi] of [["reading", "Читання", "Tekstin ymmärtäminen"], ["listening", "Аудіювання", "Puheen ymmärtäminen"],
@@ -36,7 +37,7 @@ test("UIO-01 home: one recommended next step with its reason; four skills with c
 
 test("home follows the learner: after first practice the next step names the skill never practised, with the reason", async ({ page }) => {
   await page.goto("./");
-  await page.getByTestId("nav-practice").click();
+  await openTile(page, "nav-practice");
   await page.getByRole("button", { name: /Фрази для життя/ }).click();
   await page.getByRole("button", { name: /^Картка 1 / }).click();
   await expect(page.locator(".threshold-route [aria-current=step]")).toHaveText(/Твоя відповідь/);   // shared mission route
@@ -52,14 +53,14 @@ test("home follows the learner: after first practice the next step names the ski
   await page.goto("./");
   await expect(page.locator(".today")).toContainText("Потренуй читання.");
   await expect(page.locator(".today")).toContainText("ще немає жодної твоєї відповіді");
-  await expect(page.getByTestId("nav-writing")).toContainText("Збережено відповідей: 2");
+  await tileSays(page, "nav-writing", "Збережено відповідей: 2");
   await page.locator(".today .btn:not(.secondary)").click();
   await expect(page.getByRole("heading", { name: "Читання з доказами" })).toBeVisible();
 });
 
 test("MODE-05/LEARN-03/AC-09 learning focus: chosen in «Моя мета» and kept on the device; Home's next step and a new plan follow it; back to all four, the next step follows the new choice at once and no answer is lost", async ({ page }) => {
   await page.goto("./");
-  await page.getByTestId("nav-practice").click();                                               // one phrase card: writing evidence
+  await openTile(page, "nav-practice");                                               // one phrase card: writing evidence
   await page.getByRole("button", { name: /Фрази для життя/ }).click();
   await page.getByRole("button", { name: /^Картка 1 / }).click();
   await page.getByRole("textbox").fill("muuttaa Suomeen");
@@ -82,8 +83,8 @@ test("MODE-05/LEARN-03/AC-09 learning focus: chosen in «Моя мета» and k
   await expect(page.getByTestId("learn-focus")).toHaveText("Фокус навчання: говоріння.");
   await expect(today).toContainText("Потренуй говоріння.");
   await expect(today).toContainText("Чому це: це твій фокус навчання. Змінити його можна в «Моя мета».");
-  await expect(page.getByTestId("nav-speaking")).toContainText("Твій фокус · Ще не тренувалося");
-  await expect(page.getByTestId("nav-reading")).not.toContainText("Твій фокус");
+  await tileSays(page, "nav-speaking", "Твій фокус · Ще не тренувалося");
+  await tileSilentOn(page, "nav-reading", "Твій фокус");
 
   await page.reload();                                                                           // kept on this device
   await expect(today).toContainText("Потренуй говоріння.");
@@ -100,8 +101,8 @@ test("MODE-05/LEARN-03/AC-09 learning focus: chosen in «Моя мета» and k
   await page.getByRole("radio", { name: /^Усі чотири навички по черзі/ }).check();
   await page.getByRole("button", { name: "Зберегти" }).click();
   await expect(today).toContainText("Потренуй читання.");                                      // the next step follows the new choice at once
-  await expect(page.getByTestId("nav-writing")).toContainText("Збережено відповідей: 2");      // no answer lost by either change
-  await expect(page.getByTestId("nav-speaking")).not.toContainText("Твій фокус");
+  await tileSays(page, "nav-writing", "Збережено відповідей: 2");      // no answer lost by either change
+  await tileSilentOn(page, "nav-speaking", "Твій фокус");
 });
 
 test("Home appears whole once the progress is read: on a slow device it says «Відкриваю…», and then no tile moves under the learner's finger", async ({ page }) => {
@@ -119,14 +120,14 @@ test("Home appears whole once the progress is read: on a slow device it says «�
   });
   await page.goto("./");
   await expect(page.getByText("Відкриваю…")).toBeVisible();
-  await expect(page.getByTestId("nav-media")).toHaveCount(0);                    // nothing to tap that will still move
-  const tile = page.getByTestId("nav-media");
+  await expect(page.getByTestId("door-exam")).toHaveCount(0);                    // nothing to tap that will still move
+  const tile = page.getByTestId("door-exam");
   await expect(tile).toBeVisible({ timeout: 10_000 });
   const first = await tile.boundingBox();
   await page.waitForTimeout(1500);
   expect(await tile.boundingBox()).toEqual(first);
   await tile.click();
-  await expect(page.getByRole("tab", { name: "Ілюстрації" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Симуляція YKI" })).toBeVisible();
 });
 
 test("before the app's script has arrived the page already shows the brand and «Відкриваю…», not a blank screen; the app then takes over in the same place", async ({ browser }) => {
@@ -181,20 +182,54 @@ test("a screen opened from low on Home starts at its top with its heading focuse
   const openFromLow = async (name: RegExp | string, heading: string | RegExp) => {
     const target = page.getByRole("button", { name });
     await target.scrollIntoViewIfNeeded();
-    expect(await page.evaluate(() => scrollY)).toBeGreaterThan(400);              // the learner really is low on Home
+    expect(await page.evaluate(() => scrollY)).toBeGreaterThan(400);              // the learner really is low on the page
     await target.click();
     await atTop(heading);
   };
   await openFromLow("Мої дані: копія й видалення", "Мої дані");
   await page.getByRole("button", { name: "На головну" }).first().click();
   await expect.poll(() => page.evaluate(() => Math.round(scrollY))).toBe(0);
+  await openLearnPage(page);
   await openFromLow(/Місії із зовнішніми джерелами/, "Місії із зовнішніми джерелами");
   await page.getByRole("button", { name: "На головну" }).first().click();
   await openFromLow("Мій прогрес", "Що вже вмієш і що далі");
   await page.getByRole("button", { name: "На головну" }).first().click();
+  await openLearnPage(page);
   const place = page.locator("[data-testid^=place-]").first();
   await place.scrollIntoViewIfNeeded();
   await place.click();
   await expect.poll(() => page.evaluate(() => Math.round(scrollY))).toBe(0);
   await expect(page.locator("main h1")).toBeFocused();
+});
+
+test("UX-05 three sections: Home offers learning Finnish, preparing for YKI and the simulation as three doors; the header names the section the learner is in and moves between them on every screen; an exam attempt hides the menu", async ({ page }) => {
+  for (const width of [320, 1000]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("./");
+    const doors = page.locator(".mode-entry");
+    await expect(doors).toHaveCount(3);
+    await expect(doors).toContainText([/01\s*Вивчення фінської/, /02\s*Підготовка до YKI/, /03\s*Симуляція YKI/]);
+    const menu = page.getByRole("navigation", { name: "Розділи" }), current = menu.locator("[aria-current=page]");
+    await expect(menu.getByRole("button")).toHaveCount(3);
+    await expect(current).toHaveCount(0);                                         // Home belongs to no section
+    for (const b of await menu.getByRole("button").all()) expect((await b.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+
+    await page.getByTestId("door-learn").click();
+    await expect(page.getByRole("heading", { level: 1, name: "Вивчення фінської" })).toBeFocused();
+    await expect(current).toHaveAccessibleName("Вивчення фінської");              // the whole name for a screen reader on a phone too
+    await openTile(page, "nav-reading");
+    await expect(current).toHaveAccessibleName("Вивчення фінської");              // a task screen still says where it belongs
+    await menu.getByRole("button", { name: "Підготовка до YKI" }).click();
+    await expect(page.getByRole("heading", { level: 1, name: "Підготовка до YKI" })).toBeFocused();
+    await expect(current).toHaveAccessibleName("Підготовка до YKI");
+    expect(await serious(page)).toEqual([]);
+    await menu.getByRole("button", { name: "Симуляція YKI" }).click();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Симуляція YKI");
+    await expect(current).toHaveAccessibleName("Симуляція YKI");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
+  }
+  await startRehearsal(page);
+  await expect(page.getByText(/Tehtävä 1 \//)).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "Розділи" })).toHaveCount(0);  // EXAM-PILLAR-04: no way into LEARN from an attempt
+  await expect(page.locator("header .pill")).toHaveText("03 · Симуляція YKI");
 });

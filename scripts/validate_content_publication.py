@@ -43,6 +43,7 @@ REVIEWABLE_SOURCE_CATALOGS = ("sources/audio/oph-adult-spoken-finnish-2026-10.js
                               "sources/publishers/publisher-episode-catalog.json")
 CONTENT_GLOBS = ("learning/exercises/**/*.json", "knowledge/dictionaries/**/*.json",
                  "learning/plans/course-v1.json",      # the course by themes: its texts are proofread too, so an edited step needs a new marker
+                 "learning/plans/yki-parts-v1.json",   # «Підготовка до YKI»: what is confirmed about each exam part, in the learner's words
                  *REVIEWABLE_SOURCE_CATALOGS)
 SCHEMA = "hospodar-review-card-v1"
 STATUSES = {"draft", "s2_reviewed", "published", "withdrawn"}

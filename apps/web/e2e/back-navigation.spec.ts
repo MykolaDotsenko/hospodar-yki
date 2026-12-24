@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, startRehearsal, type Page } from "./fixtures";
+import { expect, test, startRehearsal, type Page, openTile, openExam, openLearnPage } from "./fixtures";
 
 /**
  * R10 mobile / UIO-08: the phone's Back gesture moves between the app's own screens. The app used to write nothing into
@@ -9,13 +9,15 @@ const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags([
   .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => v.id);
 const h1 = (page: Page) => page.getByRole("heading", { level: 1 });
 
-test("Back and Forward move between the app's own screens: a place, «Мій прогрес» and a skill list return to Home where the learner left it, focus on the heading; the app is never left", async ({ page }) => {
+test("Back and Forward move between the app's own screens: a place, «Мій прогрес» and a skill list return to the screen they were opened from, where the learner left it, focus on the heading; the app is never left", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("./");
   await expect(page.locator(".today")).toBeVisible();
   const home = await h1(page).innerText();
 
-  // A place low on Home: Back returns to Home scrolled where the tile was, not to its top and not out of the app.
+  // A place low on the learning page: Back returns there scrolled where the tile was, not to its top and not out of the app.
+  await openLearnPage(page);
+  const learn = await h1(page).innerText();
   const tile = page.getByTestId("place-services");
   await tile.scrollIntoViewIfNeeded();
   const before = await page.evaluate(() => scrollY);
@@ -24,19 +26,25 @@ test("Back and Forward move between the app's own screens: a place, «Мій п�
   await expect(page.getByRole("heading", { name: "Магазини та послуги", level: 1 })).toBeVisible();
   await expect(page).toHaveTitle(/Магазини та послуги/);
   await page.goBack();
-  await expect(h1(page)).toHaveText(home);
-  await expect(page).toHaveTitle(/^Головна/);
+  await expect(h1(page)).toHaveText(learn);
+  await expect(page).toHaveTitle(/^Вивчення фінської/);
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(before);
   await expect(h1(page)).toBeFocused();                                       // a screen reader hears the screen it is on
   await expect(tile).toBeInViewport();
   await page.goForward();                                                     // Forward reopens it
   await expect(page.getByRole("heading", { name: "Магазини та послуги", level: 1 })).toBeVisible();
   await page.goBack();
-  await expect(h1(page)).toHaveText(home);
+  await expect(h1(page)).toHaveText(learn);
 
-  // A skill list and «Мій прогрес»: one Back each, always back on Home.
-  await page.getByTestId("nav-reading").click();
-  await expect(h1(page)).not.toHaveText(home);
+  await page.goBack();                                                        // and once more: Home
+  await expect(h1(page)).toHaveText(home);
+  await expect(page).toHaveTitle(/^Головна/);
+
+  // A skill list: Back to the learning page it was opened from, then Home; «Мій прогрес»: one Back.
+  await openTile(page, "nav-reading");
+  await expect(h1(page)).not.toHaveText(learn);
+  await page.goBack();
+  await expect(h1(page)).toHaveText(learn);
   await page.goBack();
   await expect(h1(page)).toHaveText(home);
   await page.getByRole("button", { name: "Мій прогрес" }).click();
@@ -53,7 +61,7 @@ test("Back and Forward move between the app's own screens: a place, «Мій п�
 
 test("Back from a «Ціла справа» step returns to its place with the step condition gone; a task's own draft comes back on Forward; history holds no learner text", async ({ page }) => {
   await page.goto("./");
-  await page.getByTestId("place-services").click();
+  await openTile(page, "place-services");
   await expect(page.getByRole("heading", { name: "Магазини та послуги", level: 1 })).toBeVisible();
   await page.locator("section.scenario").getByRole("button", { name: "Почати справу" }).click();
   await expect(page.getByTestId("scenario-banner")).toContainText("Ціла справа · Магазини та послуги.");
@@ -66,13 +74,13 @@ test("Back from a «Ціла справа» step returns to its place with the s
 
   // A writing task: the draft is the task's own (autosaved), Back and Forward reopen it; the history never holds it.
   await page.goBack();                                                        // Home
-  await page.getByTestId("nav-writing").click();
+  await openTile(page, "nav-writing");
   await page.getByRole("button", { name: /Kosteusvaurio epäilyttää/ }).click();
   const text = "Hei! Kylpyhuoneen seinässä on tumma läikkä.";
   await page.getByLabel(/Твій текст фінською/).fill(text);
   await expect(page.getByText("Чернетку збережено на цьому пристрої.")).toBeVisible({ timeout: 5000 });
   await page.goBack();
-  await expect(page.locator(".today")).toBeVisible();
+  await expect(page.locator("#learn-title")).toBeVisible();
   expect(await page.evaluate(() => JSON.stringify(history.state))).not.toContain("läikkä");
   await page.goForward();                                                     // the writing screen resumes its own saved draft
   await expect(page.getByText("Незавершену майстерню відновлено з перевіреної чернетки на цьому пристрої.")).toBeVisible();
@@ -81,7 +89,7 @@ test("Back from a «Ціла справа» step returns to its place with the s
 
 test("inside an exam attempt Back does not leave: the task stays, a marked Ukrainian system notice names the attempt's own way out; after the attempt Back works again", async ({ page }) => {
   await page.goto("./");
-  await page.getByRole("button", { name: /Симуляція YKI/ }).click();
+  await openExam(page);
   for (const s of ["Читання", "Аудіювання", "Письмо"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
   await startRehearsal(page);
   await expect(page.getByText(/Tehtävä 1 \//)).toBeVisible();
@@ -105,9 +113,9 @@ test("inside an exam attempt Back does not leave: the task stays, a marked Ukrai
   await page.getByRole("button", { name: "Keskeytä ja jatka myöhemmin" }).click();
   await expect(page.locator("a.brand")).toHaveCount(1);
   await expect(page.getByTestId("exam-back-notice")).toHaveCount(0);
-  await page.getByTestId("nav-reading").click();
+  await openTile(page, "nav-reading");
   await page.goBack();                                                        // outside the attempt Back works as anywhere
-  await expect(page.locator(".today")).toBeVisible();
+  await expect(page.locator("#learn-title")).toBeVisible();
 });
 
 test("the reviewer workspace: «На головну» leaves #review (a reload stays on Home), Back returns to the workspace", async ({ page }) => {
@@ -128,7 +136,7 @@ test("the reviewer workspace: «На головну» leaves #review (a reload s
 
 test("the «Перейти до змісту» skip link moves focus to the content and keeps the screen — it used to send the learner Home from any screen", async ({ page }) => {
   await page.goto("./");
-  await page.getByTestId("nav-writing").click();
+  await openTile(page, "nav-writing");
   await page.getByRole("button", { name: /Kosteusvaurio epäilyttää/ }).click();
   await page.getByLabel(/Твій текст фінською/).fill("Hei! Kylpyhuoneen seinässä on tumma läikkä.");
   const heading = await h1(page).innerText();
@@ -142,25 +150,25 @@ test("the «Перейти до змісту» skip link moves focus to the cont
 
 test("what was typed in the last moment before Back or the header link is saved: the learner's whole text comes back (the last words used to be lost)", async ({ page }) => {
   await page.goto("./");
-  await page.getByTestId("nav-writing").click();
+  await openTile(page, "nav-writing");
   await page.getByRole("button", { name: /Kosteusvaurio epäilyttää/ }).click();
   const box = page.getByLabel(/Твій текст фінською/);
   await box.pressSequentially("Hei! Kylpyhuoneessa on läikkä.", { delay: 5 });
   await page.goBack();                                                        // at once, inside the 650 ms pause: nothing saved yet
-  await expect(page.locator(".today")).toBeVisible();
-  await page.getByTestId("nav-writing").click();
+  await expect(page.locator("#learn-title")).toBeVisible();
+  await openTile(page, "nav-writing");
   await expect(box).toHaveValue("Hei! Kylpyhuoneessa on läikkä.");
   await box.click(); await page.keyboard.press("Control+End");               // go on writing at the end
   await box.pressSequentially(" Voitteko tulla?", { delay: 5 });
   await page.locator("a.brand").click();                                      // the header link, inside the pause
   await expect(page.locator(".today")).toBeVisible();
-  await page.getByTestId("nav-writing").click();
+  await openTile(page, "nav-writing");
   await expect(box).toHaveValue("Hei! Kylpyhuoneessa on läikkä. Voitteko tulla?");
 });
 
 test("a task's waiting save runs when the page is hidden (another app, the phone locks): the text survives the tab being discarded right after", async ({ page, context }) => {
   await page.goto("./");
-  await page.getByTestId("nav-writing").click();
+  await openTile(page, "nav-writing");
   await page.getByRole("button", { name: /Kosteusvaurio epäilyttää/ }).click();
   await page.getByLabel(/Твій текст фінською/).pressSequentially("Hei! Kylpyhuoneessa on läikkä.", { delay: 5 });
   await page.evaluate(() => {                                                 // the learner switches to another app
@@ -171,6 +179,6 @@ test("a task's waiting save runs when the page is hidden (another app, the phone
   await page.close({ runBeforeUnload: false });                              // the phone discards the tab
   const again = await context.newPage();
   await again.goto("./");
-  await again.getByTestId("nav-writing").click();
+  await openTile(again, "nav-writing");
   await expect(again.getByLabel(/Твій текст фінською/)).toHaveValue("Hei! Kylpyhuoneessa on läikkä.");
 });

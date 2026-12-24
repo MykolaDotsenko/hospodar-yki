@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { allQuests, openPictures, unfoldPictures } from "./helpers.ts";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, type Page, openTile, tileSays, openLearnPage } from "./fixtures";
 
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
   .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => v.id);
@@ -160,7 +160,7 @@ test("voice mission recall (spaced retrieval, MEM-01): on the day its Finnish la
   await expect(today.locator(".today-why")).toHaveText("Чому зараз: настав 7-й день після першої відповіді — письмо. Так видно, що справді залишилося в пам'яті.");
   const recallStep = today.getByRole("list", { name: "Також на сьогодні" }).getByRole("listitem").filter({ hasText: "з живим голосом" });
   await expect(recallStep).toContainText("Відповідай з пам'яті, без фото, запису й зразка: 1 фото-місія з живим голосом.");
-  await expect(page.getByTestId("nav-pictures")).toContainText("Фото-місії · з пам'яті сьогодні: 1");
+  await tileSays(page, "nav-pictures", "Фото-місії · з пам'яті сьогодні: 1");
   await recallStep.getByRole("button", { name: "Відповісти з пам'яті" }).click();
   const due = page.getByTestId("voice-recalls-due");
   await expect(due).toContainText("місію пройдено 01.12.2026 · відповісти з пам'яті");
@@ -177,7 +177,7 @@ test("voice mission recall (spaced retrieval, MEM-01): on the day its Finnish la
   await expect(page.getByRole("alert")).toContainText("Спершу напиши");
   await page.getByLabel(/Скажи вголос і запиши/).fill("Voitko puhua");
   await page.reload();                                                                             // a break keeps the text
-  await page.getByTestId("nav-pictures").click();
+  await openTile(page, "nav-pictures");
   await expect(page.getByTestId("voice-recalls-due")).toContainText("незавершена відповідь — продовжиться");
   await page.getByTestId("voice-recalls-due").getByRole("button", { name: /Магазин: попросити повторити/ }).click();
   await expect(page.getByTestId("voice-recall-restored")).toBeVisible();
@@ -225,8 +225,9 @@ test("voice mission recall in «План заняття»: the review block name
 test("a voice mission lives in its place: «Магазини та послуги» lists it with its level and opens it; the own answers open the door without any YKI map cell; on the named day the same row opens the recall", async ({ page }) => {
   await page.clock.install({ time: new Date("2026-12-01T10:00:00") });
   await page.goto("./");
+  await openLearnPage(page);
   await expect(page.getByTestId("place-services")).toHaveAttribute("data-door", "closed");
-  await page.getByTestId("place-services").click();
+  await openTile(page, "place-services");
   await allQuests(page);
   const row = () => page.getByTestId("place-quests").getByRole("button", { name: /Голос і фото A1\.3 · Ринок: числа й ціни/ });
   await expect(row()).toContainText("ще не пробував(ла)");
@@ -241,19 +242,21 @@ test("a voice mission lives in its place: «Магазини та послуги
   await page.getByRole("button", { name: "Зберегти й завершити" }).click();
   await expect(page.getByText(/Збережено на цьому пристрої без оцінки/)).toBeVisible();
   await page.goto("./");
+  await openLearnPage(page);
   const tile = page.getByTestId("place-services");
   await expect(tile).toHaveAttribute("data-door", "open");
   await expect(tile).toContainText("ключів: 0 · спроб фінською: 2");                                    // own answers, never keys
+  await page.locator("header .brand").click();
   await page.getByRole("button", { name: "Мій прогрес" }).click();
   await expect(page.getByTestId("yki-map-summary")).toContainText("Спробувано поєднань тема-навичка: 0 з");  // no YKI cell from an A1.3 mission
   await page.goto("./");
-  await page.getByTestId("place-services").click();
+  await openTile(page, "place-services");
   await allQuests(page);
   await expect(page.getByTestId("place-door")).toContainText("відчинені");
   await expect(row()).toContainText("ти вже пробував(ла) · з пам'яті — завтра (02.12.2026)");          // «Keksi huomenna …»
   await page.clock.setFixedTime(new Date("2026-12-02T09:00:00"));
   await page.goto("./");
-  await page.getByTestId("place-services").click();
+  await openTile(page, "place-services");
   await allQuests(page);
   await expect(row()).toContainText("сьогодні — з пам'яті, без фото, запису й зразка");
   await row().click();
@@ -264,7 +267,7 @@ test("a voice mission lives in its place: «Магазини та послуги
 
 test("search round 19.12.2026 (CURATED-10): a new open-licensed photo lives in its life place with its own mission — author and licence shown, no draft note, the row title does not give the first answer away", async ({ page }) => {
   await page.goto("./");
-  await page.getByTestId("place-health").click();
+  await openTile(page, "place-health");
   await allQuests(page);
   const list = await allQuests(page);
   await expect(list.getByRole("button", { name: /Фото-місія B1\.1 · Біля входу до лікарні/ })).toBeVisible();     // päivystys
@@ -337,7 +340,7 @@ test("everyday intake: a locally bundled Commons phrase and photo offer original
 
 test("photo missions by level: one level open with its next three rows, the others one line each; back from a folded row its level is open and the row has the focus", async ({ page }) => {
   await page.goto("./");
-  await page.getByTestId("nav-pictures").click();
+  await openTile(page, "nav-pictures");
   const list = page.getByTestId("photo-missions"), level = page.getByTestId("photo-missions-A2.2");
   await expect(list.locator(":scope > details")).toHaveCount(6);
   await expect(list.locator(":scope > details[open]")).toHaveCount(1);

@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, type Page, openTile, tileSays } from "./fixtures";
 
 /** «Значення → форма» for learners (explicit-context-grammar, structured-input-grammar, finnish-morph-contrast; R03/R08). */
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
@@ -14,7 +14,7 @@ async function openForms(page: Page) {
 async function openList(page: Page) {
   await page.goto("./");
   await expect(page.locator(".today")).toBeVisible();
-  await page.getByTestId("nav-meaning").click();
+  await openTile(page, "nav-meaning");
   await expect(page.getByRole("heading", { name: "Форма і значення", level: 1 })).toBeVisible();
   await openForms(page);
 }
@@ -40,7 +40,7 @@ test("R08 learner route: meaning first, then the form; the key only after an own
 
   // A reload mid-run: Home, then the same task continues at the repair step with the first answers kept.
   await page.reload();
-  await page.getByTestId("nav-meaning").click();
+  await openTile(page, "nav-meaning");
   await expect(rows.filter({ hasText: "Olen ___ (kauppa)." })).toContainText("незавершене — продовжиться з того самого кроку");
   await rows.filter({ hasText: "Olen ___ (kauppa)." }).click();
   await expect(page.getByTestId("lesson-restored")).toBeVisible();
@@ -64,7 +64,7 @@ test("R08 learner route: meaning first, then the form; the key only after an own
 
   // Saved for real: after a reload the row tells meaning and form apart, and no draft is left.
   await page.reload();
-  await page.getByTestId("nav-meaning").click();
+  await openTile(page, "nav-meaning");
   await openForms(page);
   await expect(rows.filter({ hasText: "Olen ___ (kauppa)." })).toContainText("уже пройдено · значення: так · форма: ще не та");
   expect(await page.evaluate(() => localStorage.getItem("hospodar-yki:web:r08-drafts:v1"))).toBeNull();
@@ -88,8 +88,8 @@ test("R08 learner route: a task done today comes back the next day — first in 
 
   await page.clock.setFixedTime(new Date("2026-12-22T09:00:00+02:00"));
   await page.reload();
-  await expect(page.getByTestId("nav-meaning")).toContainText("Форма і значення · на сьогодні: 1");
-  await page.getByTestId("nav-meaning").click();
+  await tileSays(page, "nav-meaning", "Форма і значення · на сьогодні: 1");
+  await openTile(page, "nav-meaning");
   await expect(rows.first()).toContainText("Olen ___ (kauppa).");
   await expect(rows.first()).toContainText("повторити сьогодні");
   // The next kauppa task: after its key, the finished one stands beside it — the same word, another meaning.
@@ -124,7 +124,7 @@ test("R08 learner route: when the browser keeps a run's draft after the run was 
   await expect(page.getByTestId("r08-done")).toContainText("Збережено на цьому пристрої");
   await page.reload();
   expect(await page.evaluate(() => localStorage.getItem("hospodar-yki:web:r08-drafts:v1") ?? "")).toContain("Odotan kahvilassa.");   // left behind
-  await page.getByTestId("nav-meaning").click();
+  await openTile(page, "nav-meaning");
   await openForms(page);
   await expect(rows.filter({ hasText: "Olen ___ (kauppa)." })).toContainText("уже пройдено · значення: так · форма: з першої спроби");
   await rows.filter({ hasText: "Olen ___ (kauppa)." }).click();
@@ -139,7 +139,7 @@ test("R08 learner route: a task that returns a week later asks the same meaning 
   for (const day of ["2026-12-01", "2026-12-02", "2026-12-05"]) {                                // the same sentence while it is being learnt
     await page.clock.setFixedTime(new Date(`${day}T09:00:00+02:00`));
     await page.reload();
-    await page.getByTestId("nav-meaning").click();
+    await openTile(page, "nav-meaning");
     await openForms(page);
     await expect(row).toContainText("Olen ___ (kauppa).");
     await row.click();
@@ -155,8 +155,8 @@ test("R08 learner route: a task that returns a week later asks the same meaning 
 
   await page.clock.setFixedTime(new Date("2026-12-12T09:00:00+02:00"));
   await page.reload();
-  await expect(page.getByTestId("nav-meaning")).toContainText("на сьогодні: 1");
-  await page.getByTestId("nav-meaning").click();
+  await tileSays(page, "nav-meaning", "на сьогодні: 1");
+  await openTile(page, "nav-meaning");
   await openForms(page);
   await expect(row).toContainText("Maito on ___ (jääkaappi).");
   await expect(row).toContainText("повторити сьогодні: нове речення");
@@ -166,7 +166,7 @@ test("R08 learner route: a task that returns a week later asks the same meaning 
   await page.getByRole("button", { name: /де\? — перебування/ }).click();
   await expect(page.getByLabel(/Впиши форму слова «jääkaappi» \(холодильник\)/)).toBeVisible();
   await page.reload();                                                                          // mid-run: the same new sentence
-  await page.getByTestId("nav-meaning").click();
+  await openTile(page, "nav-meaning");
   await openForms(page);
   await expect(row).toContainText("незавершене");
   await row.click();

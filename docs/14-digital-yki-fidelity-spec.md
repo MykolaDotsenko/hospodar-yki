@@ -9,6 +9,12 @@
 
 **Виправлено пропуск у календарі:** OPH має 8 дат (раніше два JSON мали 6), включно з **24.04 і 22.05** (повні чотири модулі), а **10.03, 12.05, 02.06** — часткові модульні дати. Реєстрація на **10.04 — 08–25.03**, початок за OPH **10:00** за часом Фінляндії. Оновлені [два джерельні календарі](../research/yki/official-yki-deep-audit-v2.json) й [source examples](../research/yki/yki-exam-examples-2026-10.json), а валідатори тепер захищають усі 8. `official_2027_strict_ui` залишається **OFF**, `F4/F5/F6` — `UNKNOWN/NOT CALIBRATED` до ручної/першоджерельної перевірки.
 
+## Що змінилося 23.12.2026: сторінки SOLKI й OPH про чотири частини
+
+Перечитано [сторінки чотирьох частин keskitaso](https://ykitesti.solki.jyu.fi/tutustu-testiin/) і [сторінку OPH про дні тестів](https://www.oph.fi/fi/koulutus-ja-tutkinnot/sopivan-yki-testin-valinta-ja-testipaivat). Вони кажуть: слухання звучить двічі, і перед завданням завжди є підготовка; у письмі три завдання, і виконати треба всі; у говорінні назад повернутися не можна, далі йдуть лише після сигналу; відкриті відповіді в читанні пишуть у поле під завданням; за помилку балів не знімають.
+
+**Це слова першоджерела для учасників, а не спостереження живого іспиту 2027.** Сторінка говоріння водночас згадує комп'ютер і зошит завдань, тож частина тексту могла лишитися зі старої форми. Тому профіль «точний цифровий 2027» лишається вимкненим, а невідомі параметри — порожніми. Записи: `recheck_2026_12_23` у [реєстрі доказів](../research/yki/yki-digital-fidelity-evidence-2026-10.json). Рішення для навчання: [№26](../research/yki/26-four-exam-parts-preparation-2026-12.md).
+
 ## Official 2027 digital exam update and audit gate (28.10.2026)
 
 [OPH digital pilot news, 18.09.2026](https://www.oph.fi/en/news/2026/digital-yki-tests-will-be-piloted-november-2026): Finnish keskitaso digitesti **07.11.2026**, Swedish **14.11.2026**; пілоти ще не відбулися станом на 28.10.2026. [OPH published spring-2027 Finnish dates](https://www.oph.fi/en/education-and-qualifications/selecting-right-yki-test-test-days): **всі весняні 2027 YKI suomi цифрові**, **10.04.2027 all four**, **12.05.2027 writing+listening**, **02.06.2027 reading+speaking**. Ці факти підтверджують **формат і розклад**, але **не** кількість digital завдань, navigation, Back/Next, time limits, replay/seek, mic event sequencing чи exact screen appearance.

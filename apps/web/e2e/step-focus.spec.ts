@@ -6,7 +6,7 @@
  * - a new step places its focus while it is drawn, so it never takes it from a field the learner already touched;
  * - the rule never puts the focus on a control: a second Enter or Space must not start anything.
  */
-import { expect, test, startRehearsal, type Page } from "./fixtures";
+import { expect, test, startRehearsal, type Page, openTile, openExam, ownSettings } from "./fixtures";
 
 const PHONE = { width: 390, height: 844 };
 const scrollTop = (page: Page) => page.evaluate(() => Math.round(window.scrollY));
@@ -20,7 +20,7 @@ async function startsAtItsHeading(page: Page) {
 /** The cafe dialogue up to its questions (own first line, the rest of the turns skipped). */
 async function toDialogueQuestions(page: Page) {
   await page.goto("./");
-  await page.getByTestId("nav-speaking").click();
+  await openTile(page, "nav-speaking");
   await page.getByRole("button", { name: /Ensimmäinen kerta kielikahvilassa/ }).click();
   await page.getByLabel(/Твоя репліка фінською/).fill("Hei! Olen uusi täällä.");
   await page.getByRole("button", { name: "Сказати" }).click();
@@ -37,8 +37,9 @@ async function toDialogueQuestions(page: Page) {
 test("EXAM rehearsal keeps the focus with the learner's work: a thinking pause does not stop the typing and a choice low on a long task does not throw it back to its top; a new task starts at its heading; the finish question takes the focus and «Jatka» gives it back (R10-02, EXAM-10)", async ({ page }) => {
   await page.setViewportSize(PHONE);
   await page.goto("./");
-  await page.getByRole("button", { name: /Симуляція YKI/ }).click();
-  await expect(page.getByRole("heading", { name: "Тренувальна репетиція" })).toBeFocused();   // the exam loads first: its heading still gets the focus
+  await page.getByTestId("door-exam").click();
+  await expect(page.getByRole("heading", { name: "Симуляція YKI" })).toBeFocused();   // the exam loads first: its heading still gets the focus
+  await ownSettings(page);
   await startRehearsal(page);
   await expect(page.getByText("Tehtävä 1 / 9")).toBeVisible();
   await expect(page.locator("main h1")).toBeFocused();
@@ -86,7 +87,7 @@ test("a card, a lesson or a mission opened from the end of a long list starts at
   const rows = page.locator("main .choices .choice");
 
   await page.goto("./");
-  await page.getByTestId("nav-practice").click();
+  await openTile(page, "nav-practice");
   await rows.filter({ hasText: "Форма слова в реченні" }).click();       // the last kind on the list: 120 cards
   await startsAtItsHeading(page);
   const cards = await rows.count();
@@ -101,7 +102,7 @@ test("a card, a lesson or a mission opened from the end of a long list starts at
   await expect(rows.filter({ hasText: "Форма слова в реченні" })).toBeInViewport();
 
   await page.goto("./");
-  await page.getByTestId("nav-masterclass").click();
+  await openTile(page, "nav-masterclass");
   await rows.last().click();
   await startsAtItsHeading(page);
   await page.getByRole("button", { name: "До списку майстер-класів" }).click();
@@ -109,7 +110,7 @@ test("a card, a lesson or a mission opened from the end of a long list starts at
   await expect(rows.last()).toBeInViewport();
 
   await page.goto("./");
-  await page.getByTestId("nav-external").click();
+  await openTile(page, "nav-external");
   await rows.last().click();
   await startsAtItsHeading(page);
   await page.getByRole("button", { name: "До списку місій" }).click();
@@ -117,7 +118,7 @@ test("a card, a lesson or a mission opened from the end of a long list starts at
   await expect(rows.last()).toBeInViewport();
 
   await page.goto("./");
-  await page.getByTestId("nav-listening").click();
+  await openTile(page, "nav-listening");
   await expect(page.getByRole("heading", { name: "Обери запис" })).toBeFocused();   // this screen first looks for a draft: its heading comes later
   const excerpts = page.locator('main ul[aria-label="Диктоглос"] .choice');
   await excerpts.last().click();
@@ -128,7 +129,7 @@ test("a card, a lesson or a mission opened from the end of a long list starts at
 test("inside a step the focus follows what the action brought: the own answer → its comparison, the next step → its first line, the next question → the question, a closed word meaning → the word (R10-02, A11Y-05)", async ({ page }) => {
   const focused = page.locator(":focus");
   await page.goto("./");
-  await page.getByTestId("nav-practice").click();
+  await openTile(page, "nav-practice");
   await page.locator("main .choices .choice", { hasText: "Фрази для життя" }).click();
   await page.locator("main .choices .choice").first().click();
   await page.locator("main textarea").fill("Olen asunut Suomessa kaksi vuotta.");
@@ -139,14 +140,14 @@ test("inside a step the focus follows what the action brought: the own answer �
   await expect(focused).toContainText("Нова ситуація");
 
   await page.goto("./");
-  await page.getByTestId("nav-masterclass").click();
+  await openTile(page, "nav-masterclass");
   await page.locator("main .choices .choice").first().click();
   await page.locator('main input[type="radio"]').first().check();
   await page.getByRole("button", { name: "Відповісти" }).click();
   await expect(focused).toContainText("Питання 2 з 2");                  // not the «Відповісти» of the question before
 
   await page.goto("./");
-  await page.getByTestId("nav-reading").click();
+  await openTile(page, "nav-reading");
   await page.locator("main .choices .choice").first().click();
   const word = page.locator(".gloss-term").first();
   await word.click();
@@ -169,7 +170,7 @@ test("the focus rule never puts the focus on a button: a form opens at its quest
   await expect(change).toBeFocused();
 
   // The test sound switches its own button off for a second and a half: the focus comes back to that same button.
-  await page.getByRole("button", { name: /Симуляція YKI/ }).click();
+  await openExam(page);
   const tone = page.getByRole("button", { name: /Програти тестовий звук/ });
   await tone.focus();
   await page.keyboard.press("Enter");
@@ -220,7 +221,7 @@ test("wide screen (IV2-10): while the dialogue's questions are answered the conv
 
 test("a field touched the moment a new step appears keeps the focus and the typed text: the step puts the focus on its heading as it is drawn, never after the learner has already acted", async ({ page }) => {
   await page.goto("./");
-  await page.getByRole("button", { name: /Навчання/ }).click();
+  await openTile(page, "nav-mission");
   const field = page.getByLabel("Впиши пропущену форму фінською");
   await field.fill("kirjasto");
   // The earliest a learner can touch the next step: as soon as its field is switched on again after the save.

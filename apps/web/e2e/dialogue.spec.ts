@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, type Page, openTile } from "./fixtures";
 
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
   .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => v.id);
@@ -7,7 +7,7 @@ const A1 = "Hei! Onko tässä kielikahvila?";
 
 test("IV-REQ-07 dialogue: learner replies first as speaker A; script line only after; answer before model; evidence cue after attempt; saved ungraded; the question stays beside the model while the learner compares", async ({ page }) => {
   await page.goto("./");
-  await page.getByTestId("nav-speaking").click();
+  await openTile(page, "nav-speaking");
   await page.getByRole("button", { name: /Ensimmäinen kerta kielikahvilassa/ }).click();
   await expect(page.getByText(A1)).toHaveCount(0);
   await expect(page.getByText("Kyllä on, tervetuloa!")).toHaveCount(0);
@@ -58,7 +58,7 @@ test("IV-REQ-07 dialogue: learner replies first as speaker A; script line only a
 
 test("graduated task sequencing in a dialogue: after the dialogue is saved, the own role-play again with one more move per step; ungraded self-check, stoppable; stopping says exactly what was and was not saved", async ({ page }) => {
   await page.goto("./");
-  await page.getByTestId("nav-speaking").click();
+  await openTile(page, "nav-speaking");
   await page.getByRole("button", { name: /Ensimmäinen kerta kielikahvilassa/ }).click();
   for (let i = 0; i < 4; i++) {
     if (i > 0) { await page.getByRole("button", { name: "Далі" }).click(); await page.getByRole("button", { name: "Далі" }).click(); }
@@ -98,7 +98,7 @@ test("graduated task sequencing in a dialogue: after the dialogue is saved, the 
 
 test("Negotiation: partner asks to clarify → second wording before the script → confirm; reload keeps it; condition changes only after own role-play", async ({ page }) => {
   await page.goto("./");
-  await page.getByTestId("nav-speaking").click();
+  await openTile(page, "nav-speaking");
   await page.getByRole("button", { name: /Soitto huoltoyhtiöön/ }).click();
   await page.getByLabel(/Твоя репліка фінською/).fill("Hei, ikkunasta tulee kylmää ilmaa.");
   await page.getByRole("button", { name: "Сказати" }).click();
@@ -121,7 +121,7 @@ test("Negotiation: partner asks to clarify → second wording before the script 
   await page.getByRole("button", { name: "Зберегти та вийти" }).click();                     // durable: reload cannot skip the confirmation
   await expect(page.getByRole("heading", { name: "Що сьогодні робимо?" })).toBeVisible();
   await page.reload();
-  await page.getByTestId("nav-speaking").click();
+  await openTile(page, "nav-speaking");
   await expect(page.getByText(/Незавершений діалог відновлено/)).toBeVisible();
   await expect(page.getByText("Huomasin ongelman seitsemän päivää sitten.")).toBeVisible();
   await expect(page.getByRole("button", { name: "Далі" })).toHaveCount(0);
@@ -158,7 +158,7 @@ test("Negotiation: partner asks to clarify → second wording before the script 
 test("pre-task planning before the role-play: optional own plan with a repair move, hidden while replying, back after the reply", async ({ page }) => {
   const PLAN = "tavoite: esittäytyä; sanat: uusi, harjoitella; jos ei ymmärrä: puhu hitaammin";
   await page.goto("./");
-  await page.getByTestId("nav-speaking").click();
+  await openTile(page, "nav-speaking");
   await page.getByRole("button", { name: /Ensimmäinen kerta kielikahvilassa/ }).click();
   await page.getByLabel(/Твоя репліка фінською/).fill("Hei! Olen uusi täällä.");
   await page.getByRole("button", { name: "Сказати" }).click();
@@ -195,7 +195,7 @@ test("pre-task planning before the role-play: optional own plan with a repair mo
 
 test("interlocutor ladder after a dialogue (pragmatic-speech-acts): the own role-play for a friend, a neighbour and an official; separate self-checks; replies side by side; ungraded; the note names the conversation, not a card", async ({ page }) => {
   await page.goto("./");
-  await page.getByTestId("nav-speaking").click();
+  await openTile(page, "nav-speaking");
   await page.getByRole("button", { name: /Ensimmäinen kerta kielikahvilassa/ }).click();
   for (let i = 0; i < 4; i++) {
     if (i > 0) { await page.getByRole("button", { name: "Далі" }).click(); await page.getByRole("button", { name: "Далі" }).click(); }
@@ -241,7 +241,7 @@ test("interlocutor ladder after a dialogue (pragmatic-speech-acts): the own role
 /** Finishes «Ensimmäinen kerta kielikahvilassa» through to the saved summary (skip-to-script path). */
 async function finishCafeDialogue(page: import("@playwright/test").Page) {
   await page.goto("./");
-  await page.getByTestId("nav-speaking").click();
+  await openTile(page, "nav-speaking");
   await page.getByRole("button", { name: /Ensimmäinen kerta kielikahvilassa/ }).click();
   for (let i = 0; i < 4; i++) {
     if (i > 0) { await page.getByRole("button", { name: "Далі" }).click(); await page.getByRole("button", { name: "Далі" }).click(); }
@@ -295,7 +295,7 @@ test("mediation after a dialogue (cefr-mediation-paraphrase): tell a friend who 
 
 test("task-based: before the first own word the learner sees who they are, whom they talk to and what they want; a goal for each own turn, never the Finnish line; no discard button before there is a draft", async ({ page }) => {
   await page.goto("./");
-  await page.getByTestId("nav-speaking").click();
+  await openTile(page, "nav-speaking");
   await page.getByRole("button", { name: /Ensimmäinen kerta kielikahvilassa/ }).click();
   await expect(page.getByTestId("dialogue-situation")).toContainText("Ти вперше в мовному кафе");
   await expect(page.getByTestId("dialogue-situation")).toContainText("Мета:");
@@ -320,7 +320,7 @@ test("task-based: before the first own word the learner sees who they are, whom 
 test("on a phone each new line of the conversation takes the focus where it is; the screen does not jump back to its heading at every turn", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("./");
-  await page.getByTestId("nav-speaking").click();
+  await openTile(page, "nav-speaking");
   await page.getByRole("button", { name: /Ensimmäinen kerta kielikahvilassa/ }).click();
   await expect(page.getByRole("heading", { name: "Розмова" })).toBeFocused();
   await page.getByLabel(/Твоя репліка фінською/).fill("Hei! Onko tämä kielikahvila?");
@@ -337,7 +337,7 @@ test("on a phone each new line of the conversation takes the focus where it is; 
 
 test("dialogue by ear (comprehensible-input, task-based): «Текстом» is the default; «На слух» plays the partner's newest line as a recording without its text, names the one synthetic voice nobody listened to and starts nothing by itself; the line's text comes with the learner's own reply or on request; the partner's «I did not understand» is heard the same way; the learner's own lines are never voiced", async ({ page }) => {
   await page.goto("./");
-  await page.getByTestId("nav-speaking").click();
+  await openTile(page, "nav-speaking");
   const asText = page.getByRole("button", { name: "Текстом" });
   const byEar = page.getByRole("button", { name: "На слух" });
   await expect(asText).toHaveAttribute("aria-pressed", "true");

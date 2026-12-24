@@ -46,7 +46,7 @@ export function InstructionsAgain({ data, skill }: { data: ExamInstructions; ski
 export function InstructionsMeaning({ data, onWords }: { data: ExamInstructions; onWords?: (() => void) | undefined }) {
   return (
     <details className="why" data-testid="exam-instructions-uk">
-      <summary>Інструкції перед репетицією: чи все було зрозуміло?</summary>
+      <summary>Інструкції перед симуляцією: чи все було зрозуміло?</summary>
       <ul className="exam-ohje">{[...data.general, ...data.parts.flatMap(p => p.lines)].map(l => <li key={l.id}><span lang="fi">{l.fi}</span><br /><span className="muted">{l.uk}</span></li>)}</ul>
       {onWords && <p>Слова, які трапляються в завданнях та інструкціях, зібрано в окремий набір. <button type="button" className="link-btn" onClick={onWords}>Відкрити набір слів</button></p>}
     </details>

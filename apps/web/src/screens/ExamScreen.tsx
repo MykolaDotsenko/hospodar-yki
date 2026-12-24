@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { createActor, type SnapshotFrom } from "xstate";
 import { reviewNote, sourceReview } from "@hospodar/domain";
-import { answerGroups, remainingSeconds, scoreAttempt, audioStateOf, type RecordingObservation, type RecordingProblemState, PRACTICE_LIMITS_MINUTES, type ExamItem, type ExamSkill, type SpeakingReceipt, voiceEvidenceOf , learnFocus, localDate, preferredBlueprint, repeatedSkills, retestPlan, setStatuses, usesUpRetest, speakingWindows, devicesPending, type DeviceResults } from "@hospodar/domain";
+import { answerGroups, remainingSeconds, scoreAttempt, audioStateOf, type RecordingObservation, type RecordingProblemState, PRACTICE_LIMITS_MINUTES, type ExamItem, type ExamSession, type ExamSkill, type SpeakingReceipt, voiceEvidenceOf, localDate, preferredBlueprint, repeatedSkills, retestPlan, setStatuses, usesUpRetest, speakingWindows, devicesPending, type DeviceResults } from "@hospodar/domain";
 import { createExamMachine } from "../exam/examMachine.ts";
 import { audioSecondsFor, audioUrlFor, examBlueprints, examContentVersion, exampleAnswerFor, itemsFor, setSizeOf } from "../content/exam.ts";
 import { durationFi } from "../ui/formatFi.ts";
@@ -27,6 +27,10 @@ import { ExamHistoryList, SKILL_UK } from "./ExamHistoryList.tsx";
 import { ExamCoverage } from "./ExamCoverage.tsx";
 import { RaterPackageButton } from "./RaterPackageButton.tsx";
 import { ExamKeyboardCheck } from "./ExamKeyboardCheck.tsx";
+import { ExamFormats } from "./ExamFormats.tsx";
+import { checkPoints, ExamReport, lookPoints, OwnCheck } from "./ExamReport.tsx";
+import { readyFormats } from "../content/simulation.ts";
+import { backFrom, examReport, ownMarksOf, withOwnMark, type OwnMarks } from "@hospodar/domain";
 import { YkiAudioGuide } from "./YkiAudioGuide.tsx";
 import { debouncedSave } from "../ui/leaveFlush.ts";
 
@@ -47,11 +51,14 @@ const wordsIn = (text: string) => text.trim().split(/\s+/).filter(Boolean).lengt
 const newId = () => "sess-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 type Machine = ReturnType<typeof createExamMachine>;
 
-export function ExamScreen({ repository, voiceStore, onHome, onLearn, onWords, onFocus, instructions = false, onInstructions }: { repository: ExamRepository; voiceStore: VoiceStore; onHome: () => void; onLearn?: (skill: ExamSkill) => void;
+export function ExamScreen({ repository, voiceStore, onHome, onImprove, onWords, onFocus, instructions = false, onInstructions, preset, onPrep }: { repository: ExamRepository; voiceStore: VoiceStore; onHome: () => void; /** From the results: the exercise that trains a weak spot, opened from its exam part. */
+  onImprove?: (skill: ExamSkill, kinds: readonly string[]) => void;
   /** After the finish: the ready set «Слова завдань та інструкцій». */
   onWords?: () => void;
   /** The Finnish instructions between the set-up and the start are a step of the app's history: Back returns to the set-up. */
   instructions?: boolean; onInstructions?: (open: boolean) => void;
+  /** Opened from «Підготовка до YKI»: the parts already ticked in the set-up (the learner may change them) and the way back. */
+  preset?: readonly ExamSkill[]; onPrep?: () => void;
   /** Focused mode (TZ-EXAM-17): true while an attempt is open, so the app hides its own navigation. */
   onFocus?: (on: boolean) => void }) {
   const actor = useMemo(() => createActor(createExamMachine(repository, itemsFor, examBlueprints.map(b => b.id), examContentVersion, voiceStore)), [repository, voiceStore]);
@@ -118,90 +125,13 @@ export function ExamScreen({ repository, voiceStore, onHome, onLearn, onWords, o
   useEffect(() => { onFocus?.(inAttempt); }, [onFocus, inAttempt]);
   useEffect(() => () => onFocus?.(false), [onFocus]);
   const busy = snap.matches("saving") || snap.matches("finishing") || snap.matches("clearing") || snap.matches("loading");
-  const newRehearsal = useRef<HTMLButtonElement>(null);
   const navBusy = busy || snap.matches("autosaving") || recording || snap.context.composingItemId !== null;
 
   if (snap.matches("loading")) return <section className="panel exam" aria-busy="true"><p lang="fi">Ladataan…</p></section>;
-  if (snap.matches("setup")) return <ExamSetup error={error} repository={repository} instructions={instructions} onInstructions={open => onInstructions?.(open)} onStart={(blueprintId, minutes, skills, profile, practiceChoices) => actor.send({ type: "START", blueprintId, minutes, skills, now: Date.now(), sessionId: newId(), profile: pinOf(profile), practiceChoices })} onHome={onHome} />;
+  if (snap.matches("setup")) return <ExamSetup error={error} repository={repository} preset={preset} onPrep={onPrep} instructions={instructions} onInstructions={open => onInstructions?.(open)} onStart={(blueprintId, minutes, skills, profile, practiceChoices) => actor.send({ type: "START", blueprintId, minutes, skills, now: Date.now(), sessionId: newId(), profile: pinOf(profile), practiceChoices })} onHome={onHome} />;
 
-  if (snap.matches("finished") || snap.matches("clearing")) {
-    const r = scoreAttempt(items, session!);
-    const used = profileById(session!.profileId);
-    return (
-      <section className="panel exam" aria-labelledby="ex-res">
-        <p className="eyebrow">02 · Симуляція YKI · <span lang="fi">harjoituskoe</span></p>
-        <h1 id="ex-res" ref={heading} tabIndex={-1}><span lang="fi">Tulokset</span> · Результати</h1>
-        <p className="qualification">Лише точність завдань із ключем. Письмо й говоріння не оцінюються автоматично. Це не офіційний YKI і не прогноз рівня.</p>
-        <RecheckDue repository={repository} onJump={() => { newRehearsal.current?.scrollIntoView({ block: "center" }); newRehearsal.current?.focus(); }} />
-        <ul className="skill-lines">
-          {/* only the parts of this attempt: a listening-only subtest is not four lines with three dashes */}
-          {(Object.keys(r.bySkill) as ExamItem["skill"][]).filter(k => items.some(i => i.skill === k)).map(k => {
-            const b = r.bySkill[k];
-            return <li key={k}><strong>{SKILL_UK[k]}</strong> <span lang="fi" className="muted">· {SKILL_FI[k]}</span><br />
-              {b.objective ? `${b.correct} з ${b.objective} із ключем правильні` : ""}{b.ungraded ? `${b.objective ? "; " : ""}${b.ungraded} без оцінки` : ""}{b.unanswered ? `${b.objective || b.ungraded ? "; " : ""}${b.unanswered} без відповіді` : ""}{b.unheard ? `${b.objective || b.ungraded || b.unanswered ? "; " : ""}${b.unheard} не враховано` : ""}{!b.objective && !b.ungraded && !b.unanswered && !b.unheard ? "—" : ""}</li>;
-          })}
-        </ul>
-        {r.details.some(d => d.status === "unheard") && <p className="muted" data-testid="exam-unheard-note">Не враховано — відповіді на аудіювання, коли запис на цьому пристрої так і не прозвучав. Без прослуховування вони не показують розуміння, тому не входять у підсумок; ключ є в переліку нижче.</p>}
-        <h2>Відповіді по завданнях</h2>
-        {/* Grouped like the attempt itself: by part, and inside reading/listening by its text or recording, so a learner
-            reviewing a mistake knows which part and which text it came from (the summary above names the same parts). */}
-        {answerGroups(items, r.details).map(g => (
-          <div key={g.skill} className="answer-group" data-skill={g.skill}>
-            <h3><span>{SKILL_UK[g.skill]}</span> <span lang="fi" className="muted">· {SKILL_FI[g.skill]}</span></h3>
-            {g.sources.map(src => (
-              <Fragment key={src.sourceId}>
-                {src.heading && <p className="answer-source">{g.skill === "listening" ? "Запис" : g.skill === "reading" ? "Текст" : "Завдання"}: <span lang="fi">{src.heading}</span></p>}
-                <ol className="skill-lines">
-                  {src.details.map(d => {
-                    const it = items.find(x => x.id === d.id)!;
-                    const shown = (v: string | number | undefined) => it.options && v !== undefined ? (it.kind === "boolean" ? (String(v) === "true" ? "Oikein" : "Väärin") : it.options[Number(v)]) : null;
-                    const key = shown(d.correct), mine = d.status === "incorrect" || d.status === "unheard" ? shown(session!.answers[d.id]) : null;
-                    return <li key={d.id}><span lang="fi">{it.prompt}</span><br />
-                      <strong>{{ correct: "Правильно", incorrect: "Неправильно", ungraded: "Без оцінки", unanswered: "Без відповіді", unheard: "Не враховано" }[d.status]}</strong>
-                      {d.problem && <> · {UNHEARD_UK[d.problem]}</>}
-                      {/* After the submission a wrong answer names the learner's own choice next to the key (a bare key read as «which one did I pick?»). */}
-                      {mine && <> · твоя відповідь: <span lang="fi">{mine}</span></>}
-                      {key && <> · ключ: <span lang="fi">{key}</span></>}
-                      {/* A short open reading or listening answer is not marked; like a key, its authored example follows the learner's own answer. */}
-                      {d.status === "ungraded" && (it.skill === "reading" || it.skill === "listening") && exampleAnswerFor(d.id) &&
-                        <> · приклад відповіді: <span lang="fi" data-testid="exam-example">{exampleAnswerFor(d.id)}</span></>}
-                      {/* Why the key is the key: beside every answer that was not right; a right one has its place in the review below. */}
-                      {d.status !== "correct" && reviewNote(session!, examReviewNotes, d.id) &&
-                        <><br /><span className="muted" data-testid="exam-why">{reviewNote(session!, examReviewNotes, d.id)!.why_uk}</span></>}
-                      {/* An open answer (writing, a typed speaking plan, a short reading answer) can be read again after the finish —
-                          the learner's own words, never a model or a mark. */}
-                      {!it.options && (session!.answers[d.id] ?? "").trim() !== "" && (
-                        <details className="why own-answer" data-testid="exam-own-text">
-                          <summary>Твоя відповідь · {countUk(wordsIn(session!.answers[d.id]!), WORDS)}</summary>
-                          <p className="own-answer-text" lang="fi">{session!.answers[d.id]}</p>
-                        </details>
-                      )}
-                      {d.voice === "stored" && <StoredVoice receipt={session!.voiceReceipts[d.id]!} voiceStore={voiceStore} onUnverified={() => actor.send({ type: "VOICE_UNVERIFIED", itemId: d.id })} />}</li>;
-                  })}
-                </ol>
-                {(() => {
-                  const stored = reviewSourceOf(src.sourceId);
-                  const review = stored && sourceReview(session!, stored, examReviewNotes, src.details.map(d => d.id));
-                  return review && <ExamSourceReview review={review} heading={src.heading ?? ""}
-                    audio={audioUrlFor(items.find(i => i.sourceId === src.sourceId)?.audioPath)} />;
-                })()}
-              </Fragment>
-            ))}
-          </div>
-        ))}
-        <InstructionsMeaning data={instructionsOf(items, used, session!.practiceChoices ?? null, session!.timeLimitMinutes ?? 0)} onWords={onWords} />
-        <RaterPackageButton items={items} session={session!} />
-        <NextSteps bySkill={r.bySkill} repository={repository} onLearn={onLearn}
-          problems={[...new Set(r.details.flatMap(d => d.problem ? [d.problem] : []))]} />
-        {error && <p className="feedback error" role="alert">Не вдалося очистити ({error}).</p>}
-        {used && <ExamFidelity profile={used} compact />}
-        <NewRehearsal busy={busy} buttonRef={newRehearsal} onNew={() => actor.send({ type: "NEW_REHEARSAL" })} onHome={onHome}
-          ownTexts={items.filter(i => !i.options && (session!.answers[i.id] ?? "").trim() !== "").length}
-          ownVoices={items.filter(i => voiceEvidenceOf(session!, i.id) === "stored").length}
-          packaged={items.some(i => (i.skill === "writing" || i.skill === "speaking") && (session!.answers[i.id] ?? "").trim() !== "")} />
-      </section>
-    );
-  }
+  if (snap.matches("finished") || snap.matches("clearing")) return <ExamResults items={items} session={session!} repository={repository} voiceStore={voiceStore} heading={heading}
+    error={error} busy={busy} onImprove={onImprove} onWords={onWords} onHome={onHome} onNew={() => actor.send({ type: "NEW_REHEARSAL" })} onUnverified={itemId => actor.send({ type: "VOICE_UNVERIFIED", itemId })} />;
 
   const item = items[session!.index]!;
   const answer = session!.answers[item.id] ?? "";
@@ -253,7 +183,7 @@ export function ExamScreen({ repository, voiceStore, onHome, onLearn, onWords, o
                 {items.map((x, i) => {
                   const done = !!(session!.answers[x.id] ?? "").trim() || !!voiceEvidenceOf(session!, x.id);
                   return <li key={x.id}>Tehtävä {i + 1} · {SKILL_FI[x.skill]}: <strong>{done ? "vastattu" : "vastaamatta"}</strong>
-                    {rules.backAllowed && i !== session!.index && !isPartClosed(session!, parts, i) && <> <button type="button" className="btn secondary"
+                    {backFrom(rules, item.skill) && i !== session!.index && !isPartClosed(session!, parts, i) && <> <button type="button" className="btn secondary"
                       onClick={() => { actor.send({ type: "CANCEL_FINISH" }); go(i); }}>Siirry tehtävään {i + 1}</button></>}</li>;
                 })}
               </ol>
@@ -291,7 +221,7 @@ export function ExamScreen({ repository, voiceStore, onHome, onLearn, onWords, o
       )}
       {(snap.matches("active") || snap.matches("saving") || snap.matches("saveError") || snap.matches("autosaving")) && (
         <div className="actions">
-          {rules.backAllowed && <button type="button" className="btn secondary" disabled={navBusy || session!.index === 0 || isPartClosed(session!, parts, session!.index - 1)} onClick={() => go(session!.index - 1)}>Edellinen</button>}
+          {backFrom(rules, item.skill) && <button type="button" className="btn secondary" disabled={navBusy || session!.index === 0 || isPartClosed(session!, parts, session!.index - 1)} onClick={() => go(session!.index - 1)}>Edellinen</button>}
           {session!.index < items.length - 1
             ? <button type="button" className="btn" disabled={navBusy} onClick={() => go(session!.index + 1)}>{busy ? "Tallennetaan…" : "Seuraava"}</button>
             : <button type="button" className="btn" ref={finishButton} disabled={navBusy} onClick={() => actor.send({ type: "REQUEST_FINISH" })}>Lopeta koe</button>}
@@ -374,7 +304,124 @@ function ExamItemView({ item, answer, onAnswer, onComposeStart, onComposeEnd, di
   );
 }
 
-function ExamSetup({ error, repository, onStart, onHome, instructions, onInstructions }: { error: string | null; repository: ExamRepository; instructions: boolean; onInstructions: (open: boolean) => void; onStart: (b: string, m: number, skills: ExamSkill[] | null, profile: ExamProfile, choices: PracticeChoices | null) => void; onHome: () => void }) {
+const RESULTS_OPEN = 15;
+/**
+ * The results (EXAM-09, EXAM-PILLAR-06, TZ-EXAM-16/19, AC-20): points per part, weak spots, what to improve; then the
+ * day of the re-check; then every answer with its key, its place in the text or recording and, for answers without a key,
+ * the learner's own check. Review happens on other material: exam tasks never appear in LEARN.
+ */
+function ExamResults({ items, session, repository, voiceStore, heading, error, busy, onImprove, onWords, onHome, onNew, onUnverified }: { items: ExamItem[]; session: ExamSession; repository: ExamRepository; voiceStore: VoiceStore;
+  heading: RefObject<HTMLHeadingElement | null>; error: string | null; busy: boolean; onImprove?: (skill: ExamSkill, kinds: readonly string[]) => void; onWords?: () => void; onHome: () => void; onNew: () => void; onUnverified: (itemId: string) => void }) {
+  const r = useMemo(() => scoreAttempt(items, session), [items, session]);
+  const used = profileById(session.profileId);
+  const newRehearsal = useRef<HTMLButtonElement>(null);
+  const [history, setHistory] = useState<ExamHistoryRecord[] | null>(null);
+  const [marks, setMarks] = useState<OwnMarks>({}), [marksError, setMarksError] = useState<string | null>(null);
+  const saves = useRef(Promise.resolve());
+  useEffect(() => { repository.history().then(h => { setHistory(h); setMarks(ownMarksOf(h.find(x => x.sessionId === session.sessionId)?.ownMarks)); }, () => setHistory([])); }, [repository, session.sessionId]);
+  const mark = (key: string, total: number) => (index: number, value: boolean) => {
+    const next = withOwnMark(marks, key, total, index, value);
+    setMarks(next);
+    // one save at a time: a second mark never meets the readback of the first
+    saves.current = saves.current.then(() => repository.saveOwnMarks(session.sessionId, next)).then(() => setMarksError(null), (e: unknown) => setMarksError((e as { code?: string }).code ?? "SAVE_FAILED"));
+  };
+  const report = useMemo(() => examReport(items, session, r.details, marks, session.practiceChoices?.partMinutes), [items, session, r, marks]);
+  const plan = history ? retestPlan(history, examBlueprints.map(b => b.id), localDate(), setSizeOf) : null;
+  const titleOf = (id: string | null | undefined) => examBlueprints.find(b => b.id === id)?.title_uk ?? "";
+  // A large set has some forty answers: each part is a closed row, so the points, the weak spots and the advice stay near.
+  const [open, setOpen] = useState<readonly ExamSkill[]>(() => items.length <= RESULTS_OPEN ? items.map(i => i.skill) : []);
+  const groups = useRef(new Map<ExamSkill, HTMLElement>());
+  const [target, setTarget] = useState<ExamSkill | null>(null);
+  useEffect(() => {
+    if (!target) return;
+    const el = groups.current.get(target)?.querySelector<HTMLElement>("[data-testid=own-check]");
+    el?.closest("li")?.scrollIntoView({ block: "start" }); el?.querySelector("input")?.focus({ preventScroll: true });
+    setTarget(null);
+  }, [target]);
+  const check = (skill: ExamSkill) => { setOpen(o => o.includes(skill) ? o : [...o, skill]); setTarget(skill); };
+  return (
+    <section className="panel exam" aria-labelledby="ex-res">
+      <p className="eyebrow">03 · Симуляція YKI · <span lang="fi">harjoituskoe</span></p>
+      <h1 id="ex-res" ref={heading} tabIndex={-1}><span lang="fi">Tulokset</span> · Результати</h1>
+      <RecheckDue repository={repository} onJump={() => { newRehearsal.current?.scrollIntoView({ block: "center" }); newRehearsal.current?.focus(); }} />
+      <ExamReport report={report} onCheck={check} onImprove={onImprove} problems={[...new Set(r.details.flatMap(d => d.problem ? [d.problem] : []))]}>
+        {plan?.retestOn && !plan.noneLeft && <p data-testid="exam-next-retest">Повторна перевірка на незнайомому наборі ({titleOf(plan.unseenBlueprint)}) — з {uaDate(plan.retestOn)}, через 14 днів.</p>}
+        {plan?.noneLeft && <p className="muted" data-testid="exam-next-retest">Незнайомих наборів для цих навичок більше немає; повторна симуляція покаже знайомі завдання.</p>}
+      </ExamReport>
+      <h2>Відповіді по завданнях</h2>
+      {r.details.some(d => d.status === "unheard") && <p className="muted" data-testid="exam-unheard-note">Не враховано — відповіді на аудіювання, коли запис на цьому пристрої так і не прозвучав. Без прослуховування вони не показують розуміння, тому не входять у бали; ключ нижче — для розбору.</p>}
+      {marksError && <p className="feedback error" role="alert">Твою перевірку не збережено ({marksError}). Вона лишилася на екрані; познач ще раз, щоб спробувати знову.</p>}
+      {/* Grouped like the attempt itself: by part, and inside reading/listening by its text or recording, so a learner
+          reviewing a mistake knows which part and which text it came from (the points above name the same parts). */}
+      {answerGroups(items, r.details).map(g => {
+        const productive = g.skill === "writing" || g.skill === "speaking" ? g.skill : null;
+        return (
+        <details key={g.skill} className="answer-group" data-skill={g.skill} open={open.includes(g.skill)} ref={el => { if (el) groups.current.set(g.skill, el); else groups.current.delete(g.skill); }}
+          onToggle={e => { const is = e.currentTarget.open; setOpen(o => is === o.includes(g.skill) ? o : is ? [...o, g.skill] : o.filter(k => k !== g.skill)); }}>
+          <summary><h3><span>{SKILL_UK[g.skill]}</span> <span lang="fi" className="muted">· {SKILL_FI[g.skill]}</span></h3></summary>
+          {g.sources.map(src => (
+            <Fragment key={src.sourceId}>
+              {src.heading && <p className="answer-source">{g.skill === "listening" ? "Запис" : g.skill === "reading" ? "Текст" : "Завдання"}: <span lang="fi">{src.heading}</span></p>}
+              <ol className="skill-lines">
+                {src.details.map(d => {
+                  const it = items.find(x => x.id === d.id)!;
+                  const shown = (v: string | number | undefined) => it.options && v !== undefined ? (it.kind === "boolean" ? (String(v) === "true" ? "Oikein" : "Väärin") : it.options[Number(v)]) : null;
+                  const key = shown(d.correct), mine = d.status === "incorrect" || d.status === "unheard" ? shown(session.answers[d.id]) : null;
+                  const points = d.status === "ungraded" ? checkPoints(it) : [];
+                  return <li key={d.id}><span lang="fi">{it.prompt}</span><br />
+                    <strong>{{ correct: "Правильно", incorrect: "Неправильно", ungraded: "Без ключа", unanswered: "Без відповіді", unheard: "Не враховано" }[d.status]}</strong>
+                    {d.problem && <> · {UNHEARD_UK[d.problem]}</>}
+                    {/* After the submission a wrong answer names the learner's own choice next to the key (a bare key read as «which one did I pick?»). */}
+                    {mine && <> · твоя відповідь: <span lang="fi">{mine}</span></>}
+                    {key && <> · ключ: <span lang="fi">{key}</span></>}
+                    {/* A short open reading or listening answer is not marked; like a key, its authored example follows the learner's own answer. */}
+                    {d.status === "ungraded" && (it.skill === "reading" || it.skill === "listening") && exampleAnswerFor(d.id) &&
+                      <> · приклад відповіді: <span lang="fi" data-testid="exam-example">{exampleAnswerFor(d.id)}</span></>}
+                    {/* Why the key is the key: beside every answer that was not right; a right one has its place in the review below. */}
+                    {d.status !== "correct" && reviewNote(session, examReviewNotes, d.id) &&
+                      <><br /><span className="muted" data-testid="exam-why">{reviewNote(session, examReviewNotes, d.id)!.why_uk}</span></>}
+                    {/* An open answer (writing, a typed speaking plan, a short reading answer) can be read again after the finish —
+                        the learner's own words, never a model or a mark. */}
+                    {!it.options && (session.answers[d.id] ?? "").trim() !== "" && (
+                      <details className="why own-answer" data-testid="exam-own-text" open={points.length > 0}>
+                        <summary>Твоя відповідь · {countUk(wordsIn(session.answers[d.id]!), WORDS)}</summary>
+                        <p className="own-answer-text" lang="fi">{session.answers[d.id]}</p>
+                      </details>
+                    )}
+                    {d.voice === "stored" && <StoredVoice receipt={session.voiceReceipts[d.id]!} voiceStore={voiceStore} onUnverified={() => onUnverified(d.id)} />}
+                    {points.length > 0 && <OwnCheck id={d.id} points={points} question={!it.requiredPoints?.length} marks={marks} onMark={mark(d.id, points.length)} />}</li>;
+                })}
+              </ol>
+              {(() => {
+                const stored = reviewSourceOf(src.sourceId);
+                const review = stored && sourceReview(session, stored, examReviewNotes, src.details.map(d => d.id));
+                return review && <ExamSourceReview review={review} heading={src.heading ?? ""}
+                  audio={audioUrlFor(items.find(i => i.sourceId === src.sourceId)?.audioPath)} />;
+              })()}
+            </Fragment>
+          ))}
+          {productive && g.sources.some(src => src.details.some(d => d.status === "ungraded")) && (<>
+            <h4>{productive === "writing" ? "Подивись на свої тексти загалом" : "Послухай або прочитай свої відповіді загалом"}</h4>
+            <p className="muted">Орієнтири — за відкритими критеріями рівня 3, переказаними простими словами. Це не оцінка.</p>
+            <OwnCheck id={productive} points={lookPoints(productive)} question marks={marks} onMark={mark(productive, lookPoints(productive).length)} />
+          </>)}
+        </details>);
+      })}
+      <InstructionsMeaning data={instructionsOf(items, used, session.practiceChoices ?? null, session.timeLimitMinutes ?? 0)} onWords={onWords} />
+      <RaterPackageButton items={items} session={session} />
+      {error && <p className="feedback error" role="alert">Не вдалося очистити ({error}).</p>}
+      {used && <ExamFidelity profile={used} compact />}
+      <NewRehearsal busy={busy} buttonRef={newRehearsal} onNew={onNew} onHome={onHome}
+        ownTexts={items.filter(i => !i.options && (session.answers[i.id] ?? "").trim() !== "").length}
+        ownVoices={items.filter(i => voiceEvidenceOf(session, i.id) === "stored").length}
+        packaged={items.some(i => (i.skill === "writing" || i.skill === "speaking") && (session.answers[i.id] ?? "").trim() !== "")} />
+    </section>
+  );
+}
+
+/** What «Ohjeet» leads to: one of the ready formats or the learner's own settings. */
+interface Run { blueprint: string; minutes: number; skills: ExamSkill[] | null; profile: ExamProfile; choices: PracticeChoices | null }
+function ExamSetup({ error, repository, onStart, onHome, instructions, onInstructions, preset, onPrep }: { preset?: readonly ExamSkill[]; onPrep?: () => void; error: string | null; repository: ExamRepository; instructions: boolean; onInstructions: (open: boolean) => void; onStart: (b: string, m: number, skills: ExamSkill[] | null, profile: ExamProfile, choices: PracticeChoices | null) => void; onHome: () => void }) {
   const [choices, setChoices] = useState<PracticeChoices>({ plays: "unlimited", backAllowed: true, reviewScreen: false, sectionLock: false });
   const [blueprint, setBlueprint] = useState(examBlueprints[0]!.id);
   const now = new Date();
@@ -382,7 +429,7 @@ function ExamSetup({ error, repository, onStart, onHome, instructions, onInstruc
   const profile = profileById(profileId)!;
   const [minutes, setMinutes] = useState(0);
   const all: ExamSkill[] = ["reading", "listening", "writing", "speaking"];
-  const [skills, setSkills] = useState<ExamSkill[]>(all);
+  const [skills, setSkills] = useState<ExamSkill[]>(() => preset?.length ? all.filter(k => preset.includes(k)) : all);
   const [history, setHistory] = useState<ExamHistoryRecord[] | null>(null);
   useEffect(() => { repository.history().then(setHistory, () => setHistory([])); }, [repository]);
   const partial = skills.length > 0 && skills.length < all.length;
@@ -409,22 +456,33 @@ function ExamSetup({ error, repository, onStart, onHome, instructions, onInstruc
   const [devices, setDevices] = useState<DeviceResults>({ headphones: "unchecked", microphone: "unchecked" });
   const pending = skills.length ? devicesPending(partial ? skills : null, devices) : [];
   // Only the learner's own «Ohjeet» opens the instructions: a reload on that step has lost the choices and shows the set-up.
-  const [asked, setAsked] = useState(false);
-  const start = () => onStart(blueprint, minutes, partial ? skills : null, profile, profile.kind === "PRACTICE" ? choices : null);
-  if (instructions && asked && skills.length > 0) return <InstructionsScreen onStart={start} onBack={() => onInstructions(false)}
-    data={instructionsOf(itemsFor(blueprint, partial ? skills : null), profile, profile.kind === "PRACTICE" ? choices : null, minutes)} />;
+  const [run, setRun] = useState<Run | null>(null);
+  const [ownOpen, setOwnOpen] = useState(false);          // stays as the learner left it, also after «Takaisin» from the instructions
+  if (instructions && run) return <InstructionsScreen onStart={() => onStart(run.blueprint, run.minutes, run.skills, run.profile, run.choices)} onBack={() => onInstructions(false)}
+    data={instructionsOf(itemsFor(run.blueprint, run.skills), run.profile, run.choices, run.minutes)} />;
+  const toInstructions = (r: Run) => { setRun(r); onInstructions(true); };
+  // The two ready formats: all four parts, or the parts the learner came for from «Підготовка до YKI».
+  const forParts = preset?.length ? all.filter(k => preset.includes(k)) : all;
+  const formats = history ? readyFormats(history, forParts, localDate()) : [];
+  const practice = examProfiles.find(p => p.kind === "PRACTICE")!;
   return (
     <section className="panel exam" aria-labelledby="ex-setup">
-      <p className="eyebrow">02 · Симуляція YKI</p>
-      <h1 id="ex-setup">Тренувальна репетиція</h1>
-      <p className="qualification">Незалежна тренувальна репетиція. Не офіційний YKI і не відтворення цифрового іспиту 2027: офіційні таймінги, навігацію й правила прослуховування ще не підтверджено. Під час репетиції немає підказок; результати — лише після завершення.</p>
-      {error && <p className="feedback error" role="alert">Не вдалося прочитати збережену репетицію ({error}).</p>}
-      {plan?.due && <p className="feedback warn" role="status" data-testid="exam-retest">Сьогодні — повторна перевірка: минуло 14 днів після репетиції {uaDate(plan.lastOn!)}. Незнайомий набір: {titleOf(plan.unseenBlueprint)}.</p>}
-      {plan && !plan.due && plan.retestOn && !plan.noneLeft && <p className="muted" data-testid="exam-retest">Повторна перевірка на незнайомому наборі ({titleOf(plan.unseenBlueprint)}) — з {uaDate(plan.retestOn)}, через 14 днів після останньої репетиції.</p>}
-      {plan?.noneLeft && <p className="muted" data-testid="exam-retest">Незнайомих наборів для цих навичок більше немає. Повторна репетиція покаже знайомі завдання; нові набори з'являться, коли банк завдань поповниться.</p>}
+      <p className="eyebrow">03 · Симуляція YKI</p>
+      <h1 id="ex-setup">Симуляція YKI{forParts.length === 1 && <>: {SKILL_UK[forParts[0]!].toLowerCase()}</>}</h1>
+      <p>{forParts.length === all.length ? "Чотири частини поспіль, як на іспиті." : forParts.length === 1 ? "Лише одна частина, в умовах іспиту." : `Твої частини поспіль, як на іспиті: ${forParts.map(k => SKILL_UK[k].toLowerCase()).join(", ")}.`} Під час симуляції підказок немає. Наприкінці — бали за кожну частину, слабкі місця й що покращити.</p>
+      {error && <p className="feedback error" role="alert">Не вдалося прочитати збережену симуляцію ({error}).</p>}
+      {plan?.due && <p className="feedback warn" role="status" data-testid="exam-retest">Сьогодні — повторна перевірка: минуло 14 днів після симуляції {uaDate(plan.lastOn!)}. Незнайомий набір: {titleOf(plan.unseenBlueprint)}.</p>}
+      {plan && !plan.due && plan.retestOn && !plan.noneLeft && <p className="muted" data-testid="exam-retest">Повторна перевірка на незнайомому наборі ({titleOf(plan.unseenBlueprint)}) — з {uaDate(plan.retestOn)}, через 14 днів після останньої симуляції.</p>}
+      {plan?.noneLeft && <p className="muted" data-testid="exam-retest">Незнайомих наборів для цих навичок більше немає. Повторна симуляція покаже знайомі завдання; нові набори з'являться, коли банк завдань поповниться.</p>}
+      {history === null ? <p className="muted" aria-busy="true">Завантаження…</p> : (<>
+        <ExamFormats formats={formats} skills={forParts} onStart={f => toInstructions({ blueprint: f.blueprintId, minutes: 0, skills: forParts.length < all.length ? forParts : null, profile: practice, choices: f.choices })} />
+        <p className="muted">{[forParts.includes("listening") ? "запис звучить двічі" : "", forParts.includes("speaking") ? "у говорінні назад не повернутися" : ""].filter(Boolean).join(", ").replace(/^./, c => c.toUpperCase())}{forParts.includes("listening") || forParts.includes("speaking") ? " — так пояснює іспит сайт YKI Університету Ювяскюля. " : ""}Завершена частина закривається. Часу на частини OPH не публікує, тож тут він навчальний. Це незалежна симуляція, не офіційний YKI.</p>
+      </>)}
+      <details className="exam-own" data-testid="exam-own" open={ownOpen} onToggle={e => setOwnOpen(e.currentTarget.open)}>
+        <summary><strong>Налаштувати самостійно</strong> <span className="muted">· набір, частини, час, правила</span></summary>
       <fieldset className="choices-set set-list">
         <legend>Набір завдань</legend>
-        {([["mini", "Міні-репетиції", "по одному тексту, запису й завданню на навичку"], ["large", "Великі репетиції", "усі 13 типів завдань, у кожній інші"]] as const).map(([size, name, note]) => {
+        {([["mini", "Короткі набори", "по одному тексту, запису й завданню на навичку"], ["large", "Повні набори", "усі 13 типів завдань, у кожній інші"]] as const).map(([size, name, note]) => {
           const sets = examBlueprints.filter(b => setSizeOf(b.id) === size);
           const mine = setSizeOf(blueprint) === size;
           return sets.length > 0 && <details key={size} className="set-group" data-size={size} open={isOpen(size)}
@@ -452,7 +510,7 @@ function ExamSetup({ error, repository, onStart, onHome, instructions, onInstruc
       </fieldset>
       <details className="exam-conditions" data-testid="exam-conditions">
         {/* The usual practice conditions need no decision: the learner opens this only to change them (start stays near). */}
-        <summary>Умови репетиції: <span data-testid="exam-conditions-now">{[profile.title_uk, minutes ? `таймер ${minutes} хв` : "без таймера",
+        <summary>Умови симуляції: <span data-testid="exam-conditions-now">{[profile.title_uk, minutes ? `таймер ${minutes} хв` : "без таймера",
           ...(profile.kind === "PRACTICE" ? [choices.plays === "unlimited" ? "запис без обмеження" : choices.plays === 1 ? "запис 1 раз" : `запис ${choices.plays} рази`,
             choices.backAllowed ? "можна повертатися" : "без повернення"] : [])].join(" · ")}</span> <span className="muted">(змінити)</span></summary>
         <fieldset className="choices-set">
@@ -499,20 +557,24 @@ function ExamSetup({ error, repository, onStart, onHome, instructions, onInstruc
           </fieldset>
         )}
       </details>
-      <ExamFidelity profile={profile} />
+      <div className="actions">
+        <button type="button" className="btn" disabled={skills.length === 0} onClick={() => toInstructions({ blueprint, minutes, skills: partial ? skills : null, profile, choices: profile.kind === "PRACTICE" ? choices : null })}><span lang="fi">Ohjeet</span> · Далі</button>
+      </div>
+      {skills.length === 0 && <p className="feedback error" role="alert">Обери хоча б одну навичку.</p>}
+      </details>
+      <p className="muted">Далі — інструкції фінською: як діятиме саме ця симуляція. Час іще не йде, його запустить кнопка <span lang="fi">Aloita</span>. Переклад буде в результатах.</p>
       {skills.length > 0 && <ExamDeviceCheck skills={partial ? skills : null} results={devices} onResults={setDevices} />}
       {skills.length > 0 && <ExamKeyboardCheck skills={partial ? skills : null} />}
       {pending.length > 0 && <p className="muted" data-testid="device-pending">Ще не підтверджено: {pending.map(d => d === "headphones" ? "навушники" : "мікрофон").join(", ")}. Почати можна й так, але перевірка вбереже від технічної проблеми посеред завдання.</p>}
-      <div className="actions">
-        <button type="button" className="btn" disabled={skills.length === 0} onClick={() => { setAsked(true); onInstructions(true); }}><span lang="fi">Ohjeet</span> · Далі</button>
-        <button type="button" className="btn secondary" onClick={onHome}>На головну</button>
-      </div>
-      <p className="muted">Далі — інструкції фінською: як діятиме саме ця репетиція. Час іще не йде, його запустить кнопка <span lang="fi">Aloita</span>. Переклад буде в результатах.</p>
-      {skills.length === 0 && <p className="feedback error" role="alert">Обери хоча б одну навичку.</p>}
+      <ExamFidelity profile={profile} />
       <ExamLook />
       <YkiAudioGuide skills={partial ? skills : null} />
-      <h2>Попередні репетиції</h2>
+      <h2>Попередні симуляції</h2>
       <ExamHistoryList history={history} />
+      <div className="actions">
+        {onPrep && <button type="button" className="btn secondary" onClick={onPrep}>Назад до підготовки</button>}
+        <button type="button" className="btn secondary" onClick={onHome}>На головну</button>
+      </div>
     </section>
   );
 }
@@ -527,12 +589,8 @@ function StoredVoice({ receipt, voiceStore, onUnverified }: { receipt: SpeakingR
 const uaDate = (d: string) => d.split("-").reverse().join(".");
 
 /**
- * TZ-EXAM-19, AC-20: after a rehearsal, review happens in LEARN on other material (exam tasks never appear there), and
- * 14 days later an unseen set is the delayed re-check. Counts only — never a level, a grade or a pass prediction.
- */
-/**
  * TZ-EXAM-19: on the results of the latest rehearsal, the day its re-check on an unseen set is due (Home's «Пройти
- * повторну перевірку» lands here while those results are still open), with a way down to «Нова репетиція».
+ * повторну перевірку» lands here while those results are still open), with a way down to «Нова симуляція».
  */
 function RecheckDue({ repository, onJump }: { repository: ExamRepository; onJump: () => void }) {
   const [history, setHistory] = useState<ExamHistoryRecord[] | null>(null);
@@ -542,15 +600,15 @@ function RecheckDue({ repository, onJump }: { repository: ExamRepository; onJump
   const title = examBlueprints.find(b => b.id === plan.unseenBlueprint)?.title_uk;
   return (
     <div className="feedback" role="status" data-testid="exam-recheck-due">
-      <p>Сьогодні — повторна перевірка на незнайомому наборі ({title}): від репетиції {uaDate(plan.lastOn)} минуло {daysUk(daysBetween(plan.lastOn, localDate()))}.
-        Нижче — результати тієї репетиції; повторну перевірку почни кнопкою «Нова репетиція».</p>
-      <button type="button" className="link-btn" onClick={onJump}>Перейти до нової репетиції</button>
+      <p>Сьогодні — повторна перевірка на незнайомому наборі ({title}): від симуляції {uaDate(plan.lastOn)} минуло {daysUk(daysBetween(plan.lastOn, localDate()))}.
+        Нижче — результати тієї симуляції; повторну перевірку почни кнопкою «Нова симуляція».</p>
+      <button type="button" className="link-btn" onClick={onJump}>Перейти до нової симуляції</button>
     </div>
   );
 }
 
 /**
- * «Нова репетиція» removes the finished rehearsal from the device; its history keeps only the summary. When it holds the
+ * «Нова симуляція» removes the finished rehearsal from the device; its history keeps only the summary. When it holds the
  * learner's own words or voice, the learner confirms first and is told how to keep them (WCAG 3.3.4 Error Prevention:
  * deleting the learner's own data is confirmed). A rehearsal without them clears at once, as before.
  */
@@ -563,7 +621,7 @@ function NewRehearsal({ busy, buttonRef, onNew, onHome, ownTexts, ownVoices, pac
     ownVoices ? countUk(ownVoices, ["запис голосу", "записи голосу", "записів голосу"]) : ""].filter(Boolean).join(" і ");
   if (asking) return (
     <div className="exam-new-confirm" data-testid="exam-new-confirm">
-      <p ref={ask} tabIndex={-1}>Нова репетиція прибере цю з пристрою разом із твоїми відповідями — {what}. В історії лишиться тільки підсумок.
+      <p ref={ask} tabIndex={-1}>Нова симуляція прибере цю з пристрою разом із твоїми відповідями — {what}. В історії лишиться тільки підсумок.
         {packaged && " Письмо й говоріння можна спершу зберегти кнопкою «Завантажити пакет для викладача» вище."}</p>
       <div className="actions">
         <button type="button" className="btn" disabled={busy} onClick={onNew}>Так, почати нову</button>
@@ -573,44 +631,11 @@ function NewRehearsal({ busy, buttonRef, onNew, onHome, ownTexts, ownVoices, pac
   );
   return (
     <div className="actions">
-      <button ref={buttonRef} type="button" className="btn" disabled={busy} onClick={() => ownTexts + ownVoices > 0 ? setAsking(true) : onNew()}>Нова репетиція</button>
+      <button ref={buttonRef} type="button" className="btn" disabled={busy} onClick={() => ownTexts + ownVoices > 0 ? setAsking(true) : onNew()}>Нова симуляція</button>
       <button type="button" className="btn secondary" onClick={onHome}>На головну</button>
     </div>
   );
 }
-
-function NextSteps({ bySkill, repository, onLearn, problems = [] }: { bySkill: Parameters<typeof learnFocus>[0]; repository: ExamRepository; onLearn?: (skill: ExamSkill) => void;
-  /** R11-13: recording problems behind «не враховано», for the next-time advice. */
-  problems?: RecordingProblemState[] }) {
-  const [history, setHistory] = useState<ExamHistoryRecord[] | null>(null);
-  useEffect(() => { repository.history().then(setHistory, () => setHistory([])); }, [repository]);
-  const focus = learnFocus(bySkill);
-  const plan = history ? retestPlan(history, examBlueprints.map(b => b.id), localDate(), setSizeOf) : null;
-  const title = examBlueprints.find(b => b.id === plan?.unseenBlueprint)?.title_uk;
-  return (
-    <section className="exam-next" aria-labelledby="ex-next">
-      <h2 id="ex-next">Що далі</h2>
-      {focus.length === 0 ? <p>У завданнях із ключем помилок і пропусків немає. Письмо й говоріння тут не оцінювалися.</p> : (<>
-        <p>Тренуй у Навчанні на інших завданнях: ці завдання іспиту там не з'являються.</p>
-        <ul className="skill-lines" aria-label="Розбір у Навчанні">
-          {focus.map(f => (
-            <li key={f.skill}><strong>{SKILL_UK[f.skill]}</strong>{" — "}
-              {[f.wrong ? countUk(f.wrong, ["неправильна відповідь", "неправильні відповіді", "неправильних відповідей"]) : "",
-                f.unanswered ? countUk(f.unanswered, ["завдання без відповіді", "завдання без відповіді", "завдань без відповіді"]) : "",
-                f.ungraded ? countUk(f.ungraded, ["відповідь без оцінки", "відповіді без оцінки", "відповідей без оцінки"]) : "",
-                f.unheard ? `${countUk(f.unheard, ["відповідь", "відповіді", "відповідей"])} не враховано: запис не прозвучав` : ""].filter(Boolean).join(", ")}.
-              {f.unheard > 0 && problems.map(p => recordingNextTimeUk(p)).filter(Boolean).map(t => <p key={t} className="muted">{t}</p>)}
-              {onLearn && <div className="actions"><button type="button" className="btn secondary" onClick={() => onLearn(f.skill)}>Тренувати: {SKILL_UK[f.skill].toLowerCase()}</button></div>}
-            </li>
-          ))}
-        </ul>
-      </>)}
-      {plan?.retestOn && !plan.noneLeft && <p data-testid="exam-next-retest">Повторна перевірка на незнайомому наборі ({title}) — з {uaDate(plan.retestOn)}, через 14 днів.</p>}
-      {plan?.noneLeft && <p className="muted" data-testid="exam-next-retest">Незнайомих наборів для цих навичок більше немає; повторна репетиція покаже знайомі завдання.</p>}
-    </section>
-  );
-}
-
 
 /**
  * The status of every rule this attempt runs by (EXAM-06, YKI-FID-01): observed in an OPH demo (with its date) or a

@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, type Page, openTile } from "./fixtures";
 import { brokenWords, allQuests, throughSecondListen } from "./helpers.ts";
 
 /** yki-constructive-alignment: the 9 YKI themes × 4 skills map, counts only; listening lessons now live in their places. */
@@ -23,7 +23,7 @@ test("YKI map: 9 themes × 4 skills, honest content gaps, counts only — and a 
   expect(await serious(page)).toEqual([]);
 
   await page.getByRole("button", { name: "На головну" }).click();
-  await page.getByTestId("place-services").click();
+  await openTile(page, "place-services");
   await (await allQuests(page)).getByRole("button", { name: /Аудіювання · Kun verkkokaupan tilaus meni pieleen/ }).click();
   await expect(page.getByRole("button", { name: "Пропустити й слухати" })).toBeVisible();         // the lesson itself, not the list
   await page.getByRole("button", { name: "Пропустити й слухати" }).click();

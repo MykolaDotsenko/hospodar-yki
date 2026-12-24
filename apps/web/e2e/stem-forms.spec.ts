@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { readFileSync } from "node:fs";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, type Page, openTile, tileSays } from "./fixtures";
 
 /** «Основа слова» (finnish-morph-contrast): the ending is given, the learner builds the stem; a day-7 check on new words before the rule. */
 interface Word { lemma_fi: string; prompt_fi: string; answer_fi: string; ending_fi: string; translation_uk: string }
@@ -15,7 +15,7 @@ const write = async (page: Page, form: string, button = "Перевірити") 
 
 async function open(page: Page) {
   await page.goto("./");
-  await page.getByTestId("nav-meaning").click();
+  await openTile(page, "nav-meaning");
   await expect(page.getByRole("heading", { name: "Форма і значення", level: 1 })).toBeVisible();
   const group = page.getByTestId("meaning-stem");
   if (await group.getAttribute("open") === null) await group.locator("summary").click();
@@ -50,7 +50,7 @@ test("the stem of a word: examples first and no rule before the first own form; 
   expect(await serious(page)).toEqual([]);
 
   await page.reload();                                                                          // mid-run: the same step, the first answer kept
-  await page.getByTestId("nav-meaning").click();
+  await openTile(page, "nav-meaning");
   await expect(row(page)).toContainText("незавершене — продовжиться з того самого кроку");
   await row(page).click();
   await expect(page.getByTestId("lesson-restored")).toBeVisible();
@@ -103,8 +103,8 @@ test("the stem of a word: seven days later four new words come before any key or
 
   await page.clock.setFixedTime(new Date("2026-12-30T09:00:00+02:00"));
   await page.reload();
-  await expect(page.getByTestId("nav-meaning")).toContainText("на сьогодні: 1");
-  await page.getByTestId("nav-meaning").click();
+  await tileSays(page, "nav-meaning", "на сьогодні: 1");
+  await openTile(page, "nav-meaning");
   await expect(row(page)).toContainText("перевірка сьогодні: нові слова, без правила");
   await expect(row(page)).not.toContainText(set.focus_uk);
   await row(page).click();

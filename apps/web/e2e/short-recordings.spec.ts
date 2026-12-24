@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { readFileSync } from "node:fs";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, type Page, openTile } from "./fixtures";
 
 /** «Коротко на слух» (yki-constructive-alignment, evidence-guided-listening, prompted-self-repair, spaced-retrieval): what a message is about, its exact time or number, and the learner's own call back. */
 interface Detail { prompt_fi: string; kind: string; answer_fi: string; evidence_fi: string }
@@ -19,7 +19,7 @@ const main = (page: Page) => page.locator("main");
 
 async function openList(page: Page) {
   await page.goto("./");
-  await page.getByTestId("nav-listening").click();
+  await openTile(page, "nav-listening");
   await page.getByRole("list", { name: "Коротко на слух" }).getByRole("button", { name: /Усі короткі записи/ }).click();
   await expect(heading(page, "Коротко на слух")).toBeVisible();
 }
@@ -101,7 +101,7 @@ test("short recordings: the answers open once the recording sounds; a miss bring
 test("short recordings: seven days later two new recordings, no key before the last answer, and Home, the listening screen and the place all lead to them (spaced-retrieval)", async ({ page }) => {
   await page.clock.install({ time: new Date("2026-12-23T09:00:00+02:00") });
   await page.goto("./");
-  await page.getByTestId("nav-listening").click();
+  await openTile(page, "nav-listening");
   await page.getByRole("list", { name: "Коротко на слух" }).getByRole("button", { name: new RegExp(set.title_uk) }).click();
   for (const b of set.briefs) { await answer(page, b); await press(page, b === set.briefs[2] ? "Далі: твоя відповідь" : "Далі: новий запис"); }
   await page.locator("#brief-reply").fill("Hei Petri, torstai ei sovi minulle. Voitteko tulla perjantaina?");
@@ -116,10 +116,10 @@ test("short recordings: seven days later two new recordings, no key before the l
   await page.clock.setFixedTime(new Date("2026-12-30T09:00:00+02:00"));
   await page.goto("./");
   await expect(main(page)).toContainText("Послухай нові короткі записи");
-  await page.getByTestId("place-housing").click();
+  await openTile(page, "place-housing");
   await expect(page.locator("li button", { hasText: "Коротко на слух" })).toContainText("сьогодні — нові записи");
   await page.goto("./");
-  await page.getByTestId("nav-listening").click();
+  await openTile(page, "nav-listening");
   await expect(page.getByRole("list", { name: "Коротко на слух" })).toContainText("перевірка сьогодні: нові записи");
   await page.getByRole("list", { name: "Коротко на слух" }).getByRole("button").first().click();
   const [a, b] = set.delayed_check.briefs;

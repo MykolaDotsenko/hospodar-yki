@@ -181,11 +181,12 @@ export interface DiagnosticEvidence { skill: Skill; taskId: string; status: "sco
  * first attempt. Reading a text again, listening again, repeating a masterclass or re-running the diagnostic keeps such
  * answers as ungraded practice with the match noted, so counts of checked answers stay first exposures only (the
  * practice cards do the same, see practiceEvidence). `state` is the state BEFORE this save; ungraded entries pass as they are.
+ * `met`: the recording itself was already worked with, text and all, in another exercise («Послухати двічі»): a repeat too.
  */
-export function keepFirstAttempts(state: Pick<LearnerState, "diagnostics" | "archivedDiagnosticIds">, evidence: readonly DiagnosticEvidence[]): DiagnosticEvidence[] {
-  return evidence.map(e => e.status === "scored" && hasDiagnosticEvidence(state, e.taskId)
+export function keepFirstAttempts(state: Pick<LearnerState, "diagnostics" | "archivedDiagnosticIds">, evidence: readonly DiagnosticEvidence[], met = false): DiagnosticEvidence[] {
+  return evidence.map(e => e.status === "scored" && (met || hasDiagnosticEvidence(state, e.taskId))
     ? { skill: e.skill, taskId: e.taskId, status: "ungraded" as const,
-        response: `[repeat: answered before with its key shown; matched the key: ${e.correct === true ? "yes" : "no"}]${e.response ? " " + e.response : ""}` }
+        response: `[repeat: ${hasDiagnosticEvidence(state, e.taskId) ? "answered before with its key shown" : "met before in another exercise, with its text"}; matched the key: ${e.correct === true ? "yes" : "no"}]${e.response ? " " + e.response : ""}` }
     : e);
 }
 

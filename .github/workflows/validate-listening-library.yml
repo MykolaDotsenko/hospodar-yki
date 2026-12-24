@@ -34,6 +34,8 @@ on:
       - learning/exercises/b1/speaking/told-stories-v1.json
       - assets/audio/phone-calls/**
       - learning/exercises/b1/speaking/phone-calls-v1.json
+      - assets/audio/task-answers/**
+      - learning/exercises/b1/exam-prep/speaking-tasks-v1.json
       - scripts/render_brief_audio.py
       - scripts/import_fleurs_human_audio.py
       - assets/audio/human/selkonovellit/**
@@ -83,6 +85,8 @@ on:
       - learning/exercises/b1/speaking/told-stories-v1.json
       - assets/audio/phone-calls/**
       - learning/exercises/b1/speaking/phone-calls-v1.json
+      - assets/audio/task-answers/**
+      - learning/exercises/b1/exam-prep/speaking-tasks-v1.json
       - scripts/render_brief_audio.py
       - scripts/import_fleurs_human_audio.py
       - assets/audio/human/selkonovellit/**

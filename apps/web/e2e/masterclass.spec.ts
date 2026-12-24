@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, type Page, openTile } from "./fixtures";
 
 const axe = async (page: Page) => {
   const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze();
@@ -11,7 +11,7 @@ const MODEL = "Ilmoittautuminen päättyy maanantaina, mutta voi sulkeutua aiemm
 
 async function openLesson(page: Page, title: RegExp) {
   await page.goto("./");
-  await page.getByTestId("nav-masterclass").click();
+  await openTile(page, "nav-masterclass");
   await page.getByRole("list", { name: "Майстер-класи" }).getByRole("button", { name: title }).click();
 }
 
@@ -133,7 +133,7 @@ test("pause and resume (COG-11): an unfinished masterclass survives a reload at 
   await page.getByRole("button", { name: "Відповісти" }).click();
   await expect(page.getByRole("list", { name: "Твої відповіді й ключі" })).toBeVisible();          // keys seen
   await page.reload();
-  await page.getByTestId("nav-masterclass").click();
+  await openTile(page, "nav-masterclass");
   const row = page.getByRole("list", { name: "Майстер-класи" }).getByRole("button", { name: /Määräajat ja poikkeukset/ });
   await expect(row).toContainText("незавершений — продовжиться з того самого місця");
   await row.click();
@@ -144,7 +144,7 @@ test("pause and resume (COG-11): an unfinished masterclass survives a reload at 
   await page.getByRole("button", { name: "Далі" }).click();
   await page.getByLabel(/Твоя краща версія/).fill("Ilmoittaudu maanantaihin mennessä.");
   await page.reload();
-  await page.getByTestId("nav-masterclass").click();
+  await openTile(page, "nav-masterclass");
   await page.getByRole("list", { name: "Майстер-класи" }).getByRole("button", { name: /Määräajat ja poikkeukset/ }).click();
   await expect(page.getByLabel(/Твоя краща версія/)).toHaveValue("Ilmoittaudu maanantaihin mennessä.");   // typing kept
   expect(await page.evaluate(() => localStorage.getItem("hospodar-yki:web:masterclass-drafts:v1"))).toContain("maanantaihin");

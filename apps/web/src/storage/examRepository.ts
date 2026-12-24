@@ -5,7 +5,7 @@
  * v2 (additive): `history` — one summary per finished rehearsal, written in the SAME transaction as the finish.
  */
 import Dexie, { type Table } from "dexie";
-import { isPracticeExpired, type ExamSession, type ExamSkill } from "@hospodar/domain";
+import { isPracticeExpired, ownMarksOf, type ExamSession, type ExamSkill, type OwnMarks } from "@hospodar/domain";
 import { StorageError } from "./learnerRepository.ts";
 
 export const EXAM_DB_NAME = "hospodar-yki:web-exam:v1";
@@ -18,6 +18,8 @@ export interface ExamHistoryRecord {
   bySkill: Record<ExamSkill, { correct: number; objective: number; ungraded: number; unanswered: number; unheard?: number }>;
   /** TZ-EXAM-02: profile id + content hash the attempt ran on (absent for attempts before profiles existed). */
   profileId?: string; profileHash?: string;
+  /** The learner's own check of the answers without a key, made after the finish (examReport.ts); never a mark. */
+  ownMarks?: OwnMarks;
 }
 
 class ExamDb extends Dexie {
@@ -38,6 +40,8 @@ export interface ExamRepository {
   finish(session: ExamSession, expectedRevision: number, skills: ExamSkill[] | null, record: ExamHistoryRecord): Promise<ExamCheckpoint>;
   clear(expectedRevision: number): Promise<void>;
   history(): Promise<ExamHistoryRecord[]>;
+  /** Keeps the learner's own check with the finished attempt's summary; the finished checkpoint itself never changes. */
+  saveOwnMarks(sessionId: string, marks: OwnMarks): Promise<void>;
   /** LEARN-16 control for exam data: erase the current rehearsal AND all history in one transaction (CAS), then verify. */
   eraseAll(expectedRevision: number): Promise<void>;
 }
@@ -141,6 +145,18 @@ export function createExamRepository(dbName: string = EXAM_DB_NAME, now: () => D
       } catch (e) { throw mapError(e); }
       if ((await db.checkpoints.count()) !== 0 || (await db.history.count()) !== 0)
         throw new StorageError("DELETE_NOT_VERIFIED", "Some exam data is still stored");
+    },
+    async saveOwnMarks(sessionId, marks) {
+      const clean = ownMarksOf(marks);
+      try {
+        await db.transaction("rw", db.history, async () => {
+          const record = await db.history.get(sessionId);
+          if (!record) throw new StorageError("NOT_IN_HISTORY", "This rehearsal is not in the history");
+          await db.history.put({ ...record, ownMarks: clean });
+        });
+        if (JSON.stringify((await db.history.get(sessionId))?.ownMarks) !== JSON.stringify(clean))
+          throw new StorageError("READBACK_MISMATCH", "Own marks differ from persisted data");
+      } catch (e) { throw mapError(e); }
     },
     async history() {
       try { return (await db.history.orderBy("finishedAt").reverse().toArray()); }

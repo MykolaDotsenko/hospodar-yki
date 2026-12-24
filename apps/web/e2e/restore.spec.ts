@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, type Page, openTile, tileSays, tileSilentOn } from "./fixtures";
 import { openLearn } from "./helpers.ts";
 
 /** User-level recovery of a NEW Web export, never a legacy V1 file. */
@@ -41,7 +41,7 @@ test("WEB-07: restore LEARN after explicit empty-profile check; preserve indepen
   await eraseLearn(page);
   await upload(page, backup);
   await expect(page.getByText(/Копію прочитано без втрати записів: 1 місія/)).toBeVisible();
-  await expect(page.getByText(/Пробні іспити та голосові записи з файлу не відновлюються/)).toBeVisible();
+  await expect(page.getByText(/Симуляції іспиту та голосові записи з файлу не відновлюються/)).toBeVisible();
   const label = page.getByLabel(/Підтверджую: відновлюю лише навчання/);
   await expect(page.getByRole("button", { name: "Відновити навчання" })).toBeDisabled();
   await label.check();
@@ -60,7 +60,7 @@ test("WEB-07: restore LEARN after explicit empty-profile check; preserve indepen
 
 test("keyword-mnemonic-retrieval: a problem phrase's own memory cue is exported, survives erase → restore → reload with its schedule", async ({ page }) => {
   await page.goto("./");
-  await page.getByTestId("nav-practice").click();
+  await openTile(page, "nav-practice");
   await page.getByRole("button", { name: /Фрази для життя/ }).click();
   await page.getByRole("button", { name: /^Картка 1 / }).click();
   await page.getByRole("textbox").fill("mennä Suomeen");
@@ -126,7 +126,7 @@ test("a second tab wins the race: restore is refused without overwriting its fir
 
 test("PSY-07 a text done long ago stays «уже прочитано» once its answers left the recent history (archive), and its repeat is still a repeat; Home says «ще раз» only after a finished diagnostic", async ({ page }) => {
   await page.goto("./");
-  await page.getByTestId("nav-reading").click();
+  await openTile(page, "nav-reading");
   await page.getByRole("button", { name: /^Kirjaston kielikahvila/ }).click();
   await page.getByLabel("Ei tarvitse").check();
   await page.getByRole("button", { name: "Відповісти" }).click();
@@ -141,8 +141,8 @@ test("PSY-07 a text done long ago stays «уже прочитано» once its a
   await expect(page.getByText(/відповіді з вибором — з першої спроби/)).toBeVisible();
   // A written retell is writing, not the starting diagnostic: no «ще раз» for a diagnostic never taken.
   await page.goto("./");
-  await expect(page.getByTestId("nav-diagnostic")).toContainText("Стартова діагностика");
-  await expect(page.getByTestId("nav-diagnostic")).not.toContainText("ще раз");
+  await tileSays(page, "nav-diagnostic", "Стартова діагностика");
+  await tileSilentOn(page, "nav-diagnostic", "ще раз");
 
   // As after 120 newer answers: the text's answers leave the recent history and only their ids stay in the archive.
   const backup = JSON.parse(await exportText(page));
@@ -157,7 +157,7 @@ test("PSY-07 a text done long ago stays «уже прочитано» once its a
   await expect(page.getByText(/Навчання відновлено та перечитано зі сховища/)).toBeVisible();
 
   await page.goto("./");
-  await page.getByTestId("nav-reading").click();
+  await openTile(page, "nav-reading");
   const row = page.getByRole("button", { name: /^Kirjaston kielikahvila/ });
   await expect(row).toContainText("уже прочитано");
   await row.click();
@@ -166,7 +166,7 @@ test("PSY-07 a text done long ago stays «уже прочитано» once its a
 
 test("MOT-04 progress counts every known answer: after the answers left the recent history (archive), the skill lines and the YKI map keep their totals, a skill trained before is never «ще не тренувалося», and Home never calls it untried", async ({ page }) => {
   await page.goto("./");
-  await page.getByTestId("nav-reading").click();
+  await openTile(page, "nav-reading");
   await page.getByRole("button", { name: /^Kirjaston kielikahvila/ }).click();
   await page.getByLabel("Ei tarvitse").check();
   await page.getByRole("button", { name: "Відповісти" }).click();

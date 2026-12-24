@@ -18,7 +18,7 @@ export function YkiMap({ state, onPlace }: { state: LearnerState; onPlace?: (id:
   return (
     <section className="yki-map" aria-labelledby="yki-map-title">
       <h2 id="yki-map-title">Карта підготовки: 9 тем YKI × 4 навички</h2>
-      <p className="muted">У клітинці — скільки завдань навчання ти вже спробував(ла) з доступних. «—» означає, що в застосунку для цього поєднання ще немає матеріалу; це не твоя слабкість. Завдання пробного іспиту тут не рахуються.</p>
+      <p className="muted">У клітинці — скільки завдань навчання ти вже спробував(ла) з доступних. «—» означає, що в застосунку для цього поєднання ще немає матеріалу; це не твоя слабкість. Завдання симуляції тут не рахуються.</p>
       <p data-testid="yki-map-summary">Спробувано поєднань тема-навичка: <strong>{m.triedCells}</strong> з {m.availableCells} доступних. Без матеріалу поки: {m.contentGaps.length}.</p>
       <ScrollRegion className="yki-map-scroll" label="Карта підготовки таблицею: гортай убік стрілками">
         <table className="yki-map-table">

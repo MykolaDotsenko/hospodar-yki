@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, type Page, openTile } from "./fixtures";
 
 /** Dialogues where the learner decides (negotiation-repair-dialogues): own words → which way → the partner reacts to it. */
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
@@ -8,7 +8,7 @@ const next = (page: Page) => page.getByRole("button", { name: "Далі", exact:
 const skip = (page: Page) => page.getByRole("button", { name: "Пропустити й подивитися сценарій" }).click();
 const open = async (page: Page) => {
   await page.goto("./");
-  await page.getByTestId("nav-speaking").click();
+  await openTile(page, "nav-speaking");
   await page.getByRole("list", { name: "Діалоги, де вирішуєш ти" }).getByRole("button", { name: /Juna on peruttu/ }).click();
 };
 const toDecision = async (page: Page) => {
@@ -34,7 +34,7 @@ test("dialogue decision: the learner answers an open goal in their own words, sa
   await page.getByRole("button", { name: "Зберегти та вийти" }).click();                       // the pending decision survives a reload
   await expect(page.getByRole("heading", { name: "Що сьогодні робимо?" })).toBeVisible();
   await page.reload();
-  await page.getByTestId("nav-speaking").click();
+  await openTile(page, "nav-speaking");
   await expect(page.getByText("Minä odotan junaa.")).toBeVisible();
   await decision.getByRole("button", { name: "Чекати на поїзд" }).click();
   await expect(page.getByText("Odotan mieluummin seuraavaa junaa.")).toBeVisible();
@@ -68,7 +68,7 @@ test("dialogue decision: the learner answers an open goal in their own words, sa
 
 test("dialogue decision by ear: the recording the learner hears after the decision belongs to the way they chose", async ({ page }) => {
   await page.goto("./");
-  await page.getByTestId("nav-speaking").click();
+  await openTile(page, "nav-speaking");
   await page.getByRole("button", { name: "На слух" }).click();
   await page.getByRole("button", { name: /Juna on peruttu/ }).click();
   await toDecision(page);

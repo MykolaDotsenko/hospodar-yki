@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { readFileSync } from "node:fs";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, type Page, openTile, tileSays } from "./fixtures";
 
 /** «Зв'язати думки» (explicit-context-grammar, yki-constructive-alignment, writing-revision, contrast-uk-fi): two sentences become one, then a choppy text. */
 interface Pair { a_fi: string; b_fi: string; say_uk: string; links_fi: string[]; answer_fi: string; also_fi: string[]; traps?: { text_fi: string; why_uk: string }[]; why_uk: string }
@@ -18,7 +18,7 @@ const write = async (page: Page, text: string, button = "Перевірити") 
 
 async function open(page: Page) {
   await page.goto("./");
-  await page.getByTestId("nav-meaning").click();
+  await openTile(page, "nav-meaning");
   const group = page.getByTestId("meaning-link");
   if (await group.getAttribute("open") === null) await group.locator("summary").click();
 }
@@ -107,7 +107,7 @@ test("link ideas: a choppy text is edited in place; the model comes only after a
 
   // the same step after a reload, with the edited text
   await page.reload();
-  await page.getByTestId("nav-meaning").click();
+  await openTile(page, "nav-meaning");
   await row(page).click();
   await expect(page.getByTestId("lesson-restored")).toBeVisible();
   await expect(field).toHaveValue(own);
@@ -146,8 +146,8 @@ test("link ideas: seven days later three new pairs, all written before any key o
 
   await page.clock.setFixedTime(new Date("2026-12-30T09:00:00+02:00"));
   await page.reload();
-  await expect(page.getByTestId("nav-meaning")).toContainText("на сьогодні: 1");
-  await page.getByTestId("nav-writing").click();
+  await tileSays(page, "nav-meaning", "на сьогодні: 1");
+  await openTile(page, "nav-writing");
   await page.getByRole("list", { name: "Перед текстом" }).getByRole("button").click();
   const [a, b, c] = set.delayed_check.pairs as [Pair, Pair, Pair];
   await expect(heading(page, "Пара 1 з 3")).toBeFocused();
