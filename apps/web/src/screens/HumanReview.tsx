@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from "react";
+import { useId, useLayoutEffect, useRef, useState } from "react";
 import { raterPackage, raterPackageHtml, readRaterReview, voiceEvidenceOf, type ExamItem, type ExamSession, type RaterNote, type RaterReview, type RaterReviewProblem } from "@hospodar/domain";
 import { RATER_FORM_SCRIPT } from "../content/raterForm.ts";
 import { examBlueprints } from "../content/examSets.ts";
@@ -41,7 +41,9 @@ async function dataUrl(bytes: ArrayBuffer, type: string): Promise<string> {
 export function HumanReview({ items, session, voiceStore, review, onReview }: { items: ExamItem[]; session: ExamSession; voiceStore: VoiceStore;
   review: RaterReview | null; onReview: (r: RaterReview | null) => Promise<void> }) {
   const uid = useId(), [error, setError] = useState<string | null>(null), [voice, setVoice] = useState(false), [busy, setBusy] = useState(false), [pasted, setPasted] = useState("");
-  const status = useRef<HTMLParagraphElement>(null);
+  // The focus goes to the line together with the line itself: on a slow device a frame can come before it.
+  const status = useRef<HTMLParagraphElement>(null), justLoaded = useRef(false);
+  useLayoutEffect(() => { if (review && justLoaded.current) { justLoaded.current = false; status.current?.focus(); } }, [review]);
   const voiceIds = new Set(items.filter(i => voiceEvidenceOf(session, i.id)).map(i => i.id));
   const stored = items.flatMap(i => voiceEvidenceOf(session, i.id) === "stored" && session.voiceReceipts[i.id] ? [session.voiceReceipts[i.id]!] : []);
   let ready = true;
@@ -64,7 +66,8 @@ export function HumanReview({ items, session, voiceStore, review, onReview }: { 
     let read: RaterReview;
     try { read = readRaterReview(text, session.sessionId, items.map(i => i.id)); }
     catch (e) { setError(PROBLEM_UK[(e as Error).message as RaterReviewProblem] ?? "Відгук не вдалося прочитати."); return; }
-    try { await onReview(read); setPasted(""); requestAnimationFrame(() => status.current?.focus()); } catch (e) { setError(`Відгук не збережено (${(e as { code?: string }).code ?? "SAVE_FAILED"}). Спробуй ще раз.`); }
+    justLoaded.current = true;
+    try { await onReview(read); setPasted(""); } catch (e) { justLoaded.current = false; setError(`Відгук не збережено (${(e as { code?: string }).code ?? "SAVE_FAILED"}). Спробуй ще раз.`); }
   }
   return (
     <section className="rater-package" data-testid="rater-package" aria-labelledby={`${uid}-t`}>
