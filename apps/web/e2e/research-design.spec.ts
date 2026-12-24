@@ -31,6 +31,8 @@ const SCREENS: Screen[] = [
   { name: "phone call", open: nav("speaking", async p => { await p.locator("[data-opens^='calls:pc-']").first().click(); }) },
   { name: "exam preparation", open: async p => { await p.getByTestId("nav-yki").click(); } },
   { name: "exam preparation, one part", open: async p => { await p.getByTestId("nav-yki").click(); await p.getByTestId("yki-writing").click(); } },
+  { name: "core words", open: async p => { await p.getByTestId("nav-yki").click(); await p.getByTestId("yki-core-words").click(); } },
+  { name: "core words: the meaning", open: async p => { await p.getByTestId("nav-yki").click(); await p.getByTestId("yki-core-words").click(); await p.getByTestId("core-go").click(); await p.getByRole("button", { name: "Показати значення" }).click(); } },
   { name: "letter phrases", open: nav("writing", async p => { await p.locator("[data-opens^='letter:lp-']").first().click(); }) },
   { name: "task to text", open: nav("writing", async p => { await p.locator("[data-opens^='tasktext:yt-']").first().click(); }) },
   { name: "told story", open: nav("speaking", async p => { await p.locator("[data-opens^='told:ta-']").first().click(); }) },

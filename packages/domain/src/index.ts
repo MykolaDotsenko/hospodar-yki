@@ -88,3 +88,4 @@ export * from "./ownText.ts";
 export * from "./reactionSeries.ts";
 export * from "./actPhrases.ts";
 export * from "./ownWords.ts";
+export * from "./coreWords.ts";

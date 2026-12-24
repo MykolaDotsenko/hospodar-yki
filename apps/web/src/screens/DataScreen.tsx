@@ -12,6 +12,7 @@ import { clearPracticeDrafts, hasPracticeDrafts, lessonDraftCounts } from "../st
 import { clearScenarioChecks, hasScenarioChecks } from "../storage/scenarioChecks.ts";
 import { clearStudyPlan, hasStudyPlan } from "../storage/studyPlan.ts";
 import { clearVideoExposure, hasVideoExposure } from "../storage/videoExposure.ts";
+import { clearCoreWords, hasCoreWords } from "../storage/coreWords.ts";
 import { clearGoals, hasGoals } from "../storage/goals.ts";
 import { clearResearch, hasResearchData } from "../storage/research.ts";
 import { ResearchPanel } from "./ResearchPanel.tsx";
@@ -122,7 +123,7 @@ export function DataScreen({ repository, examRepository, voiceStore, wordStore, 
         // erased snapshot even if a clear is refused (that error is then shown).
         // Each store is cleared on its own, research first (privacy), so one refused clear never leaves the others behind.
         const failed = ([["research", clearResearch], ["deeds", clearDeeds], ["scenario", clearScenarioChecks], ["plan", clearStudyPlan],
-          ["goals", clearGoals], ["drafts", clearPracticeDrafts]] as const).flatMap(([name, clear]) => { try { clear(); return []; } catch { return [name as string]; } });
+          ["goals", clearGoals], ["core words", clearCoreWords], ["drafts", clearPracticeDrafts]] as const).flatMap(([name, clear]) => { try { clear(); return []; } catch { return [name as string]; } });
         try { await wordStore.eraseAll(); } catch { failed.push("words"); }
         await onWords();
         onErased(next);
@@ -233,7 +234,7 @@ export function DataScreen({ repository, examRepository, voiceStore, wordStore, 
       )}
 
       <h2>Завантажити копію</h2>
-      <p>Один JSON-файл із завершеними відповідями й текстами, повтореннями, твоїм словником та історією симуляцій (без незавершених чернеток). Без оцінок рівня й без прогнозу YKI. Перед завантаженням файл перечитується й перевіряється.</p>
+      <p>Один JSON-файл із завершеними відповідями й текстами, повтореннями, твоїм словником та історією симуляцій. Без незавершених чернеток і без позначок «знаю» біля базових слів. Без оцінок рівня й без прогнозу YKI. Перед завантаженням файл перечитується й перевіряється.</p>
       <p className="muted">Голосові записи (аудіо) у файл не входять, лише їхні квитанції (розмір, тривалість, контрольна сума). Також не експортуються незавершені чернетки місій навчання, майстерні письма, вправ читання, аудіювання, діалогів, фото-місій та діагностик. Заверши їх перед перенесенням браузера або пристрою. Прослухати аудіо можна в результатах симуляції. Твої власні картинки до слів теж лишаються тільки тут.</p>
       <div className="actions"><button type="button" className="btn" onClick={() => void download()}>Завантажити мої дані (JSON)</button></div>
       {exported && ("error" in exported
@@ -272,10 +273,10 @@ export function DataScreen({ repository, examRepository, voiceStore, wordStore, 
       <ResearchPanel readState={async () => (await repository.read()).state} />
 
       <h2>Видалити</h2>
-      <p>Навчання й симуляції іспиту видаляються окремо. Видалення навчання охоплює всі незавершені місії, письмо, читання, аудіювання, діалоги, фото-місії, діагностики, практичні картки, майстер-класи, місії із зовнішніми джерелами, твій словник із картинками, твою мету, план «коли …, я …», приватні позначки «зробив(ла) це в житті», твою самоперевірку кроків «Цілої справи» та участь у дослідженні з обліком часу (вони в копію даних не входять). Видалення остаточне: копії на пристрої не лишається. Спершу краще завершити чернетку та завантажити копію.</p>
+      <p>Навчання й симуляції іспиту видаляються окремо. Видалення навчання охоплює всі незавершені місії, письмо, читання, аудіювання, діалоги, фото-місії, діагностики, практичні картки, майстер-класи, місії із зовнішніми джерелами, твій словник із картинками, позначки «знаю» біля базових слів, твою мету, план «коли …, я …», приватні позначки «зробив(ла) це в житті», твою самоперевірку кроків «Цілої справи» та участь у дослідженні з обліком часу (вони в копію даних не входять). Видалення остаточне: копії на пристрої не лишається. Спершу краще завершити чернетку та завантажити копію.</p>
       <fieldset className="choices-set">
         <legend>Що видалити</legend>
-        <label className="radio"><input type="radio" name="erase" checked={scope === "learn"} disabled={!c || (learnCount === 0 && snapshot.revision === 0 && !hasDeeds() && !hasScenarioChecks() && !hasStudyPlan() && !hasGoals() && !hasResearchData() && !hasPracticeDrafts())}
+        <label className="radio"><input type="radio" name="erase" checked={scope === "learn"} disabled={!c || (learnCount === 0 && snapshot.revision === 0 && !hasDeeds() && !hasScenarioChecks() && !hasStudyPlan() && !hasGoals() && !hasCoreWords() && !hasResearchData() && !hasPracticeDrafts())}
           onChange={() => { setScope("learn"); setErase("idle"); }} /> Увесь прогрес навчання{c && learnCount === 0 ? " (порожньо)" : ""}</label>
         <label className="radio"><input type="radio" name="erase" checked={scope === "exam"} disabled={!c || (examCount === 0 && !hasVideoExposure())}
           onChange={() => { setScope("exam"); setErase("idle"); }} /> Усі симуляції іспиту, їхню історію, голосові записи й позначки переглянутих зразків відповідей{c && examCount === 0 && !hasVideoExposure() ? " (порожньо)" : ""}</label>

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { Suspense, useEffect, useRef, useState, type FormEvent } from "react";
 import { addDiagnostic, glossMarks, localDate, markedWord, myPhrases, myWords, argumentMapPlan, readArgumentMap, ARGUMENT_MAP_SLOTS, ARGUMENT_NODE_MAX_CHARS, type ArgumentMap, completePractice, hasOwnCue, practiceSeenBefore, spacedOutcome, type SpacedOutcome, practiceDraft, restorePracticeDraft, isSpacedKind, nextPracticeCard, practiceDue, practiceReducer, practicePreview, practiceView, startPractice, stepUpFor, hasInterlocutorLadder, PRACTICE_MAX_CHARS, OWN_CUE_MAX_CHARS,
   type LearnerState, type PracticeCard, type PracticeEvent, type PracticeJudgement, type PracticeKind, type PracticeLine, type PracticeSession, knownTaskIds } from "@hospodar/domain";
 import { PRACTICE_KINDS, groupLabel, groupName, groupNote, practiceCards } from "../content/practice.ts";
@@ -17,13 +17,14 @@ import { seriesDrafts } from "../storage/practiceDrafts.ts";
 import { SeriesRun } from "./SeriesRun.tsx";
 import { InterlocutorShift } from "./InterlocutorShift.tsx";
 import { StepUp } from "./StepUp.tsx";
-import { ThreeTellings } from "./ThreeTellings.tsx";
+import { lazyPart } from "../ui/lazyPart.ts";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 import { OwnTakeRecorder, useTakeUrl } from "../ui/OwnTake.tsx";
 import { useSubScreen } from "../ui/useSubScreen.ts";
 import { OwnTextLook } from "../ui/OwnTextLook.tsx";
 
+const ThreeTellings = lazyPart(() => import("./ThreeTellings.tsx").then(m => m.ThreeTellings), () => <p className="muted" role="status">Вправу «Тричі розповісти» не вдалося завантажити. Перевір з'єднання й відкрий картку ще раз.</p>);
 type Snap = { state: LearnerState; revision: number };
 const JUDGE_UK: Record<PracticeJudgement, string> = { same: "Те саме за змістом", partly: "Частково", different: "Інакше" };
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
@@ -439,7 +440,7 @@ function PracticeRun({ card, review, repository, snapshot, onSaved, onNext, onLi
       )}
 
       {saved && s.phase === "done" && <OwnTextLook id="practice-own" texts={[s.transfer]} spoken={card.transferSkill === "speaking"} />}
-      {saved && card.kind === "opinion" && s.phase === "done" && <ThreeTellings card={card} repository={repository} snapshot={snapshot} onSaved={onSaved} />}
+      {saved && card.kind === "opinion" && s.phase === "done" && <Suspense fallback={null}><ThreeTellings card={card} repository={repository} snapshot={snapshot} onSaved={onSaved} /></Suspense>}
       {saved && stepUpFor(card) && s.phase === "done" && <StepUp card={card} situation={card.transfer} repository={repository} snapshot={snapshot} onSaved={onSaved} />}
       {saved && hasInterlocutorLadder(card) && s.phase === "done" && card.prompt[0] && <InterlocutorShift card={card} situation={card.prompt[0]} repository={repository} snapshot={snapshot} onSaved={onSaved} />}
 

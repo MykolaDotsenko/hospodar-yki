@@ -66,7 +66,22 @@ def load_inputs(bank: LineBank):
     return all_lines, forms
 
 
-def render(bank: LineBank, line: dict, said: str, tmp: pathlib.Path) -> dict:
+class OddTake(ValueError):
+    """The take is much too fast, slow, short or long: the voice sometimes swallows or drags a line."""
+
+
+def render(bank: LineBank, line: dict, said: str, tmp: pathlib.Path, takes: int = 5) -> dict:
+    """One recording. An odd take is thrown away and made again; a line that stays odd stops the run."""
+    for left in range(takes - 1, -1, -1):
+        try:
+            return one_take(bank, line, said, tmp)
+        except OddTake:
+            if left == 0:
+                raise
+    raise AssertionError("unreachable")
+
+
+def one_take(bank: LineBank, line: dict, said: str, tmp: pathlib.Path) -> dict:
     wav = tmp / "line.wav"
     run([PIPER, "--model", str(VOICE), "--output_file", str(wav)], input=(said + "\n").encode("utf-8"), timeout=180)
     target = bank.out / line["file"]
@@ -79,10 +94,10 @@ def render(bank: LineBank, line: dict, said: str, tmp: pathlib.Path) -> dict:
     seconds = duration_of(target)
     letters = sum(c.isalpha() for c in said)
     if not 0.8 <= seconds <= 20:
-        raise ValueError(f"{line['key']}: {seconds:.1f}s is outside 0.8–20 s")
+        raise OddTake(f"{line['key']}: {seconds:.1f}s is outside 0.8–20 s")
     # letters, not words: Finnish words differ too much in length. The recordings of this voice lie between 7.6 and 14.6 a second.
     if not 7.0 <= letters / seconds <= 16.0:
-        raise ValueError(f"{line['key']}: {letters} letters in {seconds:.1f}s is not a speaking pace — check the synthesis")
+        raise OddTake(f"{line['key']}: {letters} letters in {seconds:.1f}s is not a speaking pace — check the synthesis")
     return {"key": line["key"], "path": f"{bank.out_dir}/{line['file']}", "duration_seconds": round(seconds, 2), "bytes": len(data),
             "sha256": hashlib.sha256(data).hexdigest(), "text_sha256": sha(line["text_fi"]), "spoken_sha256": sha(said)}
 

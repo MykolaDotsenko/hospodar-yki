@@ -3,9 +3,8 @@
  * texts, recordings and photo missions (content/words.ts) — one list, one 1/3/7/14/30 schedule. A marked word keeps its
  * place in the learner's progress, so «Практика» and the dictionary never disagree about its day.
  */
-import { localDate, reviewCard, studyWordOf, studyWordOfCard, wordCardId, wordKey, wordsDue, type PlaceId, type LearnerState, type PracticeCard, type StudyWord } from "@hospodar/domain";
+import { localDate, reviewCard, studyWordOf, studyWordOfCard, wordCardId, wordsDue, type LearnerState, type PracticeCard, type StudyWord } from "@hospodar/domain";
 import type { StoredWord } from "../storage/wordStore.ts";
-import { themeWords } from "./lexicon.ts";
 import { photoWordItems } from "./photoWords.ts";
 import { wordCards } from "./words.ts";
 
@@ -17,11 +16,6 @@ export const markedStudyWords = (state: Pick<LearnerState, "cards"> | null): Stu
 /** Everything in the dictionary: own entries first (newest first), then marked words by the Finnish alphabet. */
 export const studyWords = (own: readonly StoredWord[], state: Pick<LearnerState, "cards"> | null): StudyWord[] =>
   [...own.map(o => studyWordOf(o.word)), ...markedStudyWords(state).sort((a, b) => a.fi.localeCompare(b.fi, "fi"))];
-/** The ready set of a place: how many words it has and how many of them are in the dictionary already. */
-export function themeWordCount(place: PlaceId, words: readonly Pick<StudyWord, "fi">[]): { total: number; mine: number } {
-  const set = themeWords(place), have = new Set(words.map(w => wordKey(w.fi)));
-  return { total: set.length, mine: set.filter(e => have.has(wordKey(e.fi))).length };
-}
 /** How many wait today, own and marked together. */
 export const wordsDueToday = (own: readonly StoredWord[], state: Pick<LearnerState, "cards"> | null): number => wordsDue(studyWords(own, state), localDate()).length;
 

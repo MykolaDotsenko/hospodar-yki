@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Voice the example sentences of the ready word sets of «Мій словник» with one synthetic voice (LEARN only).
 
-Every entry of the five dictionary banks becomes one short OGG/Vorbis file in assets/audio/words/, described in
+Every entry of the six dictionary banks becomes one short OGG/Vorbis file in assets/audio/words/, described in
 assets/audio/words/manifest.json (length, size, SHA-256, the hash of the printed sentence and of what was said) and listed
 in assets/audio/library.json. The app plays a recording only for a word that still has exactly this sentence, so a
 sentence the learner has changed is never paired with another recording.
@@ -30,7 +30,7 @@ from tts_lines import ROOT, LineBank  # noqa: E402
 FOLDER = "knowledge/dictionaries/b1"
 #: bank file -> the field that holds the sentence
 BANKS = {"theme-words-v1.json": "sentence_fi", "object-words-v1.json": "sentence_fi", "instruction-words-v1.json": "sentence_fi",
-         "contextual-chunks-v1.json": "context_fi", "rektio-v1.json": "example_fi"}
+         "contextual-chunks-v1.json": "context_fi", "rektio-v1.json": "example_fi", "core-words-v1.json": "sentence_fi"}
 
 
 def lines() -> list[dict]:
@@ -56,7 +56,7 @@ BANK = LineBank(
     noun="dictionary sentences", min_bytes=4000,
     about={"purpose": "The example sentence of each word in the ready sets of «Мій словник», read aloud, so a word can be met by ear before it is read. Not an exam recording.",
            "banks": [f"{FOLDER}/{b}" for b in BANKS],
-           "takes": "Checked with a speech recogniser on 2026-12-23: up to eight more takes where it misheard the asked word, the clearest kept; words still not made out are in not-by-ear.json."},
+           "takes": "Checked with a speech recogniser on 2026-12-23 and 2026-12-24: up to eight more takes where it misheard the asked word, the clearest kept; words still not made out are in not-by-ear.json."},
     limits="One synthetic male voice: this is not multi-talker audio and does not replace recordings of several Finnish speakers. "
            "Nobody has listened to these files; a mispronounced word is possible.")
 

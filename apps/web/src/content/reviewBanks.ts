@@ -36,6 +36,7 @@ import reactions from "../../../../learning/exercises/b1/high-yield/speaking-rea
 import speechActs from "../../../../learning/exercises/b1/high-yield/speech-acts-v1.json";
 import opinions from "../../../../learning/exercises/b1/high-yield/opinion-argumentation-v1.json";
 import chunks from "../../../../knowledge/dictionaries/b1/contextual-chunks-v1.json";
+import coreWords from "../../../../knowledge/dictionaries/b1/core-words-v1.json";
 import instructionWords from "../../../../knowledge/dictionaries/b1/instruction-words-v1.json";
 import objectWords from "../../../../knowledge/dictionaries/b1/object-words-v1.json";
 import themeWords from "../../../../knowledge/dictionaries/b1/theme-words-v1.json";
@@ -362,6 +363,9 @@ export const reviewBanks: ReviewBank[] = [
   { id: "instruction-words", title_uk: "Слова завдань та інструкцій (набір «Мого словника»)", skills: ["vocabulary", "reading"], audio: false, source: ORIGINAL,
     where_uk: "«Мій словник»: готовий набір «Слова завдань та інструкцій», пошук слова, картки, «Написати слово»; посилання на набір — у результатах симуляції", walk: null,
     ...rows(instructionWords, "items", "knowledge/dictionaries/b1/instruction-words-v1.json") },
+  { id: "core-words", title_uk: "Базові слова (найуживаніші слова, яких немає в наборах тем)", skills: ["vocabulary", "reading", "listening"], audio: false, source: ORIGINAL,
+    where_uk: "«Мій словник» → «Базові слова» і рядок «Базові слова» в «Підготовці до YKI»: перевірка «знаю / ще ні», далі картки, письмо й слухання у словнику", walk: null,
+    ...rows(coreWords, "items", "knowledge/dictionaries/b1/core-words-v1.json") },
   { id: "photo-situations", title_uk: "Фото → ситуація YKI (факт із фото, повідомлення, зміна ситуації)", skills: ["reading", "writing"], audio: false, source: ORIGINAL,
     where_uk: "Місії з фото: розділ «Фото → ситуація YKI» (лише для допущених фото)", walk: { screen: "pictures", perItem: false },
     ...rows(photoSituations, "items", "learning/exercises/a1/image-led/photo-situations-v1.json") },

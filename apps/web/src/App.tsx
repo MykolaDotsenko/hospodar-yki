@@ -8,9 +8,9 @@ import type { LearnerRepository } from "./storage/learnerRepository.ts";
 import type { ExamHistoryRecord, ExamRepository } from "./storage/examRepository.ts";
 import type { VoiceStore } from "./storage/voiceStore.ts";
 import type { WordStore } from "./storage/wordStore.ts";
-import { studyWords, themeWordCount } from "./content/myWords.ts";
+import { studyWords } from "./content/myWords.ts";
 import { useWords } from "./ui/useWords.ts";
-import { WordCatcher } from "./ui/WordCatcher.tsx";
+import { lazyPart } from "./ui/lazyPart.ts";
 import { WordSaverContext } from "./ui/wordSaver.ts";
 import { MissionScreen } from "./screens/MissionScreen.tsx";
 import { ImportScreen } from "./screens/ImportScreen.tsx";
@@ -101,6 +101,7 @@ const TaskTextScreen = lazy(() => import("./screens/TaskTextRun.tsx").then(m => 
 const LetterPhraseScreen = lazy(() => import("./screens/LetterPhraseRun.tsx").then(m => ({ default: m.LetterPhraseScreen })));
 const WordsScreen = lazy(() => import("./screens/WordsScreen.tsx").then(m => ({ default: m.WordsScreen })));
 const ReviewerScreen = lazy(() => import("./screens/ReviewerScreen.tsx").then(m => ({ default: m.ReviewerScreen })));
+const WordCatcher = lazyPart(() => import("./ui/WordCatcher.tsx").then(m => m.WordCatcher), () => null);
 const loadingScreen = <p className="muted" role="status">Відкриваю…</p>;
 
 /** The reviewer workspace exists only in beta builds. */
@@ -335,18 +336,19 @@ export function App({ repository, examRepository, voiceStore, wordStore, markUrl
         {view === "learn" && (snapshot && (words.loaded || words.failed) ? <LearnScreen state={snapshot.state} guide={showGuide} go={v => goTo(v)} openPlace={id => { setPlace(id); goTo("place"); }} onHome={() => goTo("home")}
           goals={goals} words={allWords} /> : !loadError && loadingScreen)}
         {view === "place" && place && snapshot && <PlaceScreen id={place} state={snapshot.state} guide={showGuide} onHome={() => goTo("home")}
-          words={EMPTY_IN_RELEASE.words || !words.loaded ? null : { ...themeWordCount(place, allWords), open: () => goTo("words", `set:${place}`) }}
+          words={EMPTY_IN_RELEASE.words || !words.loaded ? null : { list: allWords, open: () => goTo("words", `set:${place}`) }}
           open={(v, id, note) => goTo(v, id, false,
             note ? { place: places.find(p => p.id === place)?.title_uk ?? "", text: note } : null)} />}
         {view === "course" && !EMPTY_IN_RELEASE.course && snapshot && <CourseScreen unitId={startId} state={snapshot.state} goals={goals} onGoals={setGoals} onHome={() => goTo("home")}
           onUnit={id => goTo("course", id)} onTask={(t, id) => goTo(t.view, t.id, false, null, id)} />}
         {view === "yki" && !EMPTY_IN_RELEASE.yki && snapshot && <YkiPrepScreen part={isPart(startId) ? startId : null} state={snapshot.state} goals={goals} onGoals={setGoals} history={examCycle?.history ?? null} onHome={() => goTo("home")}
           onPart={part => goTo("yki", part)} onTask={(t, part) => goTo(t.view, t.id, false, null, partMark(part))}
-          onRehearse={part => goTo("exam", null, false, null, part ? partMark(part) : PLAN_MARK)} />}
+          onRehearse={part => goTo("exam", null, false, null, part ? partMark(part) : PLAN_MARK)}
+          core={EMPTY_IN_RELEASE.words || !words.loaded ? null : { words: allWords, open: () => goTo("words", "core") }} />}
         {view === "words" && snapshot && (words.failed ? <p className="feedback error" role="alert">Словник не вдалося прочитати. Нічого не змінено. <button type="button" className="btn secondary" onClick={() => void words.reload()}>Спробувати ще раз</button></p>
           : words.loaded ? <Suspense fallback={loadingScreen}><WordsScreen page={startId} go={id => goTo("words", id)} words={allWords} own={words.byId} unreadable={words.unreadable} store={wordStore} onWords={words.reload}
             repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} /></Suspense> : loadingScreen)}
-        {CATCH_VIEWS.includes(view) && !EMPTY_IN_RELEASE[view] && snapshot && <WordCatcher key={view} store={wordStore} words={allWords} from={VIEW_TITLE[view]} onAdded={words.reload} />}
+        {CATCH_VIEWS.includes(view) && !EMPTY_IN_RELEASE[view] && snapshot && <Suspense fallback={null}><WordCatcher key={view} store={wordStore} words={allWords} from={VIEW_TITLE[view]} onAdded={words.reload} /></Suspense>}
         {view === "offline" && <OfflineScreen onHome={() => goTo("home")} />}
         {view === "data" && snapshot && <DataScreen repository={repository} examRepository={examRepository} voiceStore={voiceStore} wordStore={wordStore} onWords={words.reload} snapshot={snapshot} onErased={s => { setSnapshot(s); setSession(null); setGoals(readGoals()); }} onHome={() => goTo("home")} />}
         {view === "exam" && !EMPTY_IN_RELEASE.exam && <Suspense fallback={loadingScreen}><ExamScreen repository={examRepository} voiceStore={voiceStore} onHome={() => goTo("home")} onFocus={onExamFocus}

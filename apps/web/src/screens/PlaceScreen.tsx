@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { clearDeedNote, deedDoneOn, deedNote, discoveryStatus, everTried, externalRecall, pictureRecall, pictureRepeatsDue, hospodarAtPlace, localDate, markDeed, placeParts, placeProgress, PLACE_PART_SHOWN_WHOLE, scenarioCheckOf, scenarioProgress, scriptedScenario, setDeedNote, setScenarioCheck, unmarkDeed, type ScriptedStep, DEED_NOTE_MAX_CHARS, DEED_WENT, type DeedLog, type DeedWent, type PlacePart, type LearnerState, type PlaceId, type YkiSkill } from "@hospodar/domain";
+import { Suspense, useEffect, useState } from "react";
+import { clearDeedNote, deedDoneOn, deedNote, discoveryStatus, everTried, externalRecall, pictureRecall, pictureRepeatsDue, hospodarAtPlace, localDate, markDeed, placeParts, placeProgress, PLACE_PART_SHOWN_WHOLE, scenarioCheckOf, scenarioProgress, scriptedScenario, setDeedNote, setScenarioCheck, unmarkDeed, type ScriptedStep, DEED_NOTE_MAX_CHARS, DEED_WENT, type DeedLog, type DeedWent, type PlacePart, type LearnerState, type PlaceId, type YkiSkill, type StudyWord } from "@hospodar/domain";
 import { onDeedsChanged, readDeeds, updateDeeds } from "../storage/deeds.ts";
 import { readScenarioChecks, updateScenarioChecks } from "../storage/scenarioChecks.ts";
 import { scenarioScriptFor } from "../content/scenarioScripts.ts";
@@ -8,11 +8,15 @@ import { Icon } from "../ui/icons.tsx";
 import { PlaceGlyph } from "../ui/PlaceGlyph.tsx";
 import { Hospodar } from "../ui/Hospodar.tsx";
 import { TrustNote } from "../ui/TrustNote.tsx";
+import { lazyPart } from "../ui/lazyPart.ts";
 import { WarmUpBox } from "./WarmUp.tsx";
 import { countUk, whenUk } from "../ui/formatUk.ts";
 import { externalMissions } from "../content/externalMissions.ts";
 import { pictureBank, pictureMissions } from "../content/pictureMissions.ts";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
+
+const WORDS_NOTE = "Слова й фрази з реченнями";
+const ThemeWordsNote = lazyPart(() => import("../ui/ThemeWordsNote.tsx").then(m => m.ThemeWordsNote), () => WORDS_NOTE);
 
 const PART_UK: Record<PlacePart, { title: string; fi?: string }> = {
   reading: { title: "Читання", fi: "Tekstin ymmärtäminen" }, listening: { title: "Аудіювання", fi: "Puheen ymmärtäminen" },
@@ -28,8 +32,8 @@ const OPENED = new Map<PlaceId, ReadonlySet<PlacePart>>();
  */
 export function PlaceScreen({ id, state, open, onHome, words = null, guide = false }: {
   id: PlaceId; state: LearnerState; open: (view: QuestView, itemId: string, scenarioNote?: string) => void; onHome: () => void; guide?: boolean;
-  /** The ready word set of this place in «Мій словник»: how many words it has, how many the learner already took. */
-  words?: { total: number; mine: number; open: () => void } | null;
+  /** The way to the ready word set of this place in «Мій словник», and the words already there. */
+  words?: { list: readonly StudyWord[]; open: () => void } | null;
 }) {
   const place = places.find(p => p.id === id)!;
   // Private real-life marks and reflections: one copy for the whole screen, so a saved reflection shows at the top at once.
@@ -220,10 +224,10 @@ export function PlaceScreen({ id, state, open, onHome, words = null, guide = fal
                 {pt.reason === null && " Нового тут не лишилося — повторити можна будь-що."}</p>
               <ul className="choices" aria-label={`${title}: ${whole ? "справи" : pt.reason === null ? "перша справа" : "наступна справа"}`}>
                 {(whole ? pt.quests : [first]).map(row)}
-                {pt.part === "phrases" && words && words.total > 0 && (
+                {pt.part === "phrases" && words && (
                   <li><button type="button" className="choice" data-testid="place-words" onClick={words.open}>
                     <span>Мій словник · Слова теми</span>
-                    <small>{countUk(words.total, ["слово чи фраза", "слова й фрази", "слів і фраз"])} із реченнями{words.mine > 0 ? ` · у словнику: ${words.mine}` : " · обери, які вчити"}</small></button></li>
+                    <small><Suspense fallback={WORDS_NOTE}><ThemeWordsNote place={id} words={words.list} /></Suspense></small></button></li>
                 )}
               </ul>
               {!whole && (

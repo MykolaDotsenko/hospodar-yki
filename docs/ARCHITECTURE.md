@@ -1400,3 +1400,15 @@ Screens were rendered as a learner preparing for YKI would see them; what looked
 - **The own check:** writing, speaking and open questions have no automatic points. Beside the own answer the learner marks what the task asked for as there or missing, and three questions per part taken in own words from the open level-3 criteria. The marks are kept with the history record (`ownMarks`); the finished checkpoint itself never changes.
 - **What to improve** opens an exercise of that part from «Підготовка до YKI», the first kind this build has; exam tasks never appear there.
 - **Limits:** no level, percentage or forecast. The real test gives a level per part and no table from points to levels is published. Sets are not equated in difficulty, so points of two rehearsals are not a trend. Whether the advice leads to more points is not measured.
+
+## 24.12.2026: «Базові слова», the most frequent words (R8-16; methods `spaced-retrieval`, `yki-constructive-alignment`)
+
+- **What was missing:** the word sets followed the nine themes. Of the 1000 most frequent content words in the corpora used for the count, the app's word banks held 131.
+- **What is there now:** `knowledge/dictionaries/b1/core-words-v1.json`, 709 words in six groups by frequency, each with a meaning, forms, the question of the verb, an original sentence with a translation and a recording. No theme or object set has these words.
+- **A round:** 15 words of one group. The word stands alone and the learner recalls its meaning; only then come the meaning, the sentence and the forms, and «Знаю» or «Ще ні» (`packages/domain/src/coreWords.ts`, `screens/CoreWords.tsx`). Each answer is stored at once; one that cannot be stored is said so and not counted.
+- **Where the words are learned:** only in «Мій словник», on its schedule. The unknown words of a round are ticked, and nothing is added before «Додати». Words left out wait under «Незнайомі, ще не в словнику».
+- **Moving on:** after 15 or more answers with at most one unknown word in 15 the next group is offered; the rest of the group stays open.
+- **Stored apart:** `hospodar-yki:web:core-words:v1` in `localStorage` holds only «знаю» or «ще ні» and the day. It is no attempt and no skill evidence, and it is erased together with the learning progress. It is not part of the progress copy yet.
+- **Start of the app:** the word banks now load with the screens that need them (`ui/lazyPart.ts`), so the start is lighter than before the 709 words came. A word selected before that script arrives is still offered.
+- **Recordings:** 706 new files (three sentences already had one). The voice sometimes swallows or drags a line, so `scripts/tts_lines.py` makes such a take again, up to five times. The speech recogniser misheard something in 119 of them; more takes were made and 110 replaced. Ten words it still did not make out are not asked by ear. Nobody has listened to the files.
+- **Limits:** the answer is the learner's own judgement, and people overestimate what they know. Counts are shown, never a level, a share or a vocabulary size. Evidence and counter-evidence: `research/yki/26-four-exam-parts-preparation-2026-12.md`.

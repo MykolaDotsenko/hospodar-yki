@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { daysUntil, examCountdown, examDaysAhead, examParts, goalRecord, localDate, nextPart, nextPartStep, partProgress, registrationOf, setStatuses, YKI_SKILLS,
-  type ExamPlan, type GoalRecord, type LearnerState, type PartStepProgress, type YkiSkill } from "@hospodar/domain";
+  type ExamPlan, type GoalRecord, type LearnerState, type PartStepProgress, type StudyWord, type YkiSkill } from "@hospodar/domain";
 import { examBlueprints } from "../content/exam.ts";
 import { formChecksDue } from "../content/formChecks.ts";
 import { checkedOn, officialDays, partSteps, partTarget, stepText, ykiGeneral, ykiPart, type PartSource, type PartTarget } from "../content/ykiParts.ts";
@@ -9,6 +9,9 @@ import { writeGoals } from "../storage/goals.ts";
 import { SKILL_FI, SKILL_UK } from "../ui/MissionChrome.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
 import { countUk, dateUk, daysUk, listUk } from "../ui/formatUk.ts";
+import { lazyPart } from "../ui/lazyPart.ts";
+
+const CoreWordsNote = lazyPart(() => import("../ui/CoreWordsNote.tsx").then(m => m.CoreWordsNote), () => null);
 
 const PART_UK: Record<YkiSkill, string> = { reading: "читання", listening: "аудіювання", writing: "письмо", speaking: "говоріння" };
 export const partsUk = (parts: readonly YkiSkill[]) => parts.length === YKI_SKILLS.length ? "усі чотири частини" : listUk(parts.map(p => PART_UK[p]));
@@ -23,6 +26,8 @@ export interface PrepProps {
   onPart: (p: YkiSkill | null) => void; onTask: (t: PartTarget, part: YkiSkill) => void;
   /** Opens the rehearsal set-up with this part alone; null: with the parts of the plan. */
   onRehearse: (part: YkiSkill | null) => void; onHome: () => void;
+  /** «Базові слова» of the dictionary, which every part of the exam leans on; null where the dictionary is not available. */
+  core: { words: readonly StudyWord[]; open: () => void } | null;
 }
 const progressOf = (skill: YkiSkill, state: LearnerState, due: ReadonlySet<string>) => partProgress(partSteps(skill), state, due);
 
@@ -47,7 +52,7 @@ function stepStatus(s: PartStepProgress, isNext: boolean): string {
   return parts.filter(Boolean).join(" · ");
 }
 
-function Overview({ state, goals, onGoals, onPart, onRehearse, onHome, today, due }: Inner) {
+function Overview({ state, goals, onGoals, onPart, onRehearse, onHome, core, today, due }: Inner) {
   const plan = goals?.exam ?? null, mine = examParts(plan).filter(s => ykiPart(s)), rest = YKI_SKILLS.filter(s => ykiPart(s) && !mine.includes(s));
   const looks = new Map([...mine, ...rest].map(s => [s, progressOf(s, state, due)]));
   const next = nextPart(mine.map(skill => ({ skill, progress: looks.get(skill)! })));
@@ -68,6 +73,12 @@ function Overview({ state, goals, onGoals, onPart, onRehearse, onHome, today, du
       <h2>{rest.length > 0 ? "Твої частини" : "Чотири частини"}</h2>
       {next && <div className="actions"><button type="button" className="btn" data-testid="yki-go" onClick={() => onPart(next)}>Далі: {PART_UK[next]}</button></div>}
       <ul className="choices" aria-label="Частини іспиту">{mine.map(s => row(s))}{rest.map(s => row(s, "не у твоєму плані"))}</ul>
+      {core && <>
+        <h2>Для кожної частини</h2>
+        <ul className="choices"><li><button type="button" className="choice" data-testid="yki-core-words" onClick={core.open}>
+          <span>Базові слова</span>
+          <small className="step-why">Без знайомих слів важко і читати, і слухати. Перевір найуживаніші, а незнайомі візьми у свій словник.</small>
+          <small><Suspense fallback=""><CoreWordsNote words={core.words} /></Suspense></small></button></li></ul></>}
       <h2>{rest.length > 0 ? "Твої частини разом" : "Усі частини разом"}</h2>
       <p>Нові завдання без підказок, одна частина за одною. Відповіді й розбір — наприкінці.</p>
       <div className="actions"><button type="button" className="btn secondary" data-testid="yki-rehearse-all" onClick={() => onRehearse(null)}>До симуляції: {partsUk(mine)}</button></div>
