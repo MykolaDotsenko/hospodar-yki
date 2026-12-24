@@ -147,4 +147,18 @@ describe("«Підготовка до YKI»: the learner's exam plan (yki-constr
     expect(factsOld("2027-01-20", first, "2027-03-22")).toBe(true);
     expect(factsOld("2026-10-01", first, "2026-12-01")).toBe(true);
   });
+  it("level 4 is the learner's own word: kept with the plan, and only then the harder kinds take their turn; without it they come last (yki-constructive-alignment)", () => {
+    expect(examPlanOf({ date: null, parts: [...ALL], target: 4 })).toEqual({ date: null, parts: [...ALL], target: 4 });
+    for (const target of [3, 5, "4", null]) expect(examPlanOf({ date: "2027-02-13", parts: [...ALL], target })).toEqual({ date: "2027-02-13", parts: [...ALL] });
+    const task = (id: string) => ({ id, store: "cards" as const, evidence: id });
+    const steps = [{ id: "a", tasks: [task("a1"), task("a2")] }, { id: "hard", level: 4 as const, tasks: [task("h1")] }];
+    const with_ = (ids: string[]) => { const state = blankState(); for (const id of ids) state.cards[id] = { stage: 1, due: "2027-01-01", reviews: 1, failures: 0, lastCorrect: true, lastReviewed: "2026-12-20T09:00:00.000Z" }; return state; };
+    const look = (done: string[], target?: 4, due: string[] = []) => partProgress(steps, with_(done), new Set(due), "2026-12-24", target);
+    expect(nextPartStep(look(["a1"]))).toMatchObject({ id: "a", next: "a2" });                       // not needed: the usual work goes on
+    expect(nextPartStep(look(["a1"], 4))).toMatchObject({ id: "hard", next: "h1", extra: false });     // needed: each kind in turn
+    expect(nextPartStep(look(["a1", "a2"]))).toMatchObject({ id: "hard", next: "h1", extra: true });    // nothing else is left
+    expect(nextPartStep(look(["h1"], undefined, ["h1"]))).toMatchObject({ id: "hard", due: ["h1"] });   // begun by choice: it comes back like the rest
+    expect(partTried(look(["a1"]))).toBe(true);
+    expect(partTried(look(["a1"], 4))).toBe(false);
+  });
 });

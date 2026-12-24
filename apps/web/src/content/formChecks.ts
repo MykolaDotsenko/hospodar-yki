@@ -12,6 +12,7 @@ import { toldSets } from "./toldStories.ts";
 import { callSets } from "./phoneCalls.ts";
 import { writingTasks } from "./examTasks.ts";
 import { letterSets } from "./letterPhrases.ts";
+import { generalSets } from "./ownToGeneral.ts";
 import { speakingTasks } from "./speakingTasks.ts";
 import { twiceSets } from "./listenTwice.ts";
 import { packSets } from "./severalTexts.ts";
@@ -21,14 +22,14 @@ import { soundSets } from "./soundLength.ts";
 import { voiceSets } from "./voiceSentences.ts";
 import { videoScenes } from "./videoScenes.ts";
 
-export interface FormCheck { id: string; title_uk: string; view: "meaning" | "discovery" | "sounds" | "voices" | "briefs" | "told" | "calls" | "tasktext" | "letter" | "taskspeak" | "twice" | "packs" | "scenes"; opens: string }
+export interface FormCheck { id: string; title_uk: string; view: "meaning" | "discovery" | "sounds" | "voices" | "briefs" | "told" | "calls" | "tasktext" | "letter" | "general" | "taskspeak" | "twice" | "packs" | "scenes"; opens: string }
 /** The screen a form set opens on. */
 export const formView = (id: string): FormCheck["view"] =>
-  [...inputSets, ...wordSets, ...linkSets, ...partsSets].some(s => s.id === id) ? "meaning" : soundSets.some(s => s.id === id) ? "sounds" : voiceSets.some(s => s.id === id) ? "voices" : briefSets.some(s => s.id === id) ? "briefs" : toldSets.some(s => s.id === id) ? "told" : callSets.some(s => s.id === id) ? "calls" : writingTasks.some(s => s.id === id) ? "tasktext" : letterSets.some(s => s.id === id) ? "letter" : speakingTasks.some(s => s.id === id) ? "taskspeak" : twiceSets.some(s => s.id === id) ? "twice" : packSets.some(s => s.id === id) ? "packs" : videoScenes.some(s => s.id === id) ? "scenes" : "discovery";
+  [...inputSets, ...wordSets, ...linkSets, ...partsSets].some(s => s.id === id) ? "meaning" : soundSets.some(s => s.id === id) ? "sounds" : voiceSets.some(s => s.id === id) ? "voices" : briefSets.some(s => s.id === id) ? "briefs" : toldSets.some(s => s.id === id) ? "told" : callSets.some(s => s.id === id) ? "calls" : writingTasks.some(s => s.id === id) ? "tasktext" : letterSets.some(s => s.id === id) ? "letter" : generalSets.some(s => s.id === id) ? "general" : speakingTasks.some(s => s.id === id) ? "taskspeak" : twiceSets.some(s => s.id === id) ? "twice" : packSets.some(s => s.id === id) ? "packs" : videoScenes.some(s => s.id === id) ? "scenes" : "discovery";
 export function formChecksDue(state: Pick<LearnerState, "cards">, today: string = localDate()): FormCheck[] {
   const due = (sets: readonly { id: string; title_uk: string }[], view: FormCheck["view"]) => sets.flatMap(s => {
     const st = discoveryStatus(s, state, today);
     return st.state === "due" ? [{ id: s.id, title_uk: s.title_uk, view, opens: st.opens }] : [];
   });
-  return [...due(inputSets, "meaning"), ...due(wordSets, "meaning"), ...due(linkSets, "meaning"), ...due(partsSets, "meaning"), ...due(discoverySets, "discovery"), ...due(soundSets, "sounds"), ...due(voiceSets, "voices"), ...due(briefSets, "briefs"), ...due(toldSets, "told"), ...due(callSets, "calls"), ...due(writingTasks, "tasktext"), ...due(letterSets, "letter"), ...due(speakingTasks, "taskspeak"), ...due(twiceSets, "twice"), ...due(packSets, "packs"), ...due(videoScenes, "scenes")].sort((a, b) => a.opens.localeCompare(b.opens));
+  return [...due(inputSets, "meaning"), ...due(wordSets, "meaning"), ...due(linkSets, "meaning"), ...due(partsSets, "meaning"), ...due(discoverySets, "discovery"), ...due(soundSets, "sounds"), ...due(voiceSets, "voices"), ...due(briefSets, "briefs"), ...due(toldSets, "told"), ...due(callSets, "calls"), ...due(writingTasks, "tasktext"), ...due(letterSets, "letter"), ...due(generalSets, "general"), ...due(speakingTasks, "taskspeak"), ...due(twiceSets, "twice"), ...due(packSets, "packs"), ...due(videoScenes, "scenes")].sort((a, b) => a.opens.localeCompare(b.opens));
 }

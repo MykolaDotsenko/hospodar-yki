@@ -1431,3 +1431,13 @@ Screens were rendered as a learner preparing for YKI would see them; what looked
 - **Its announcements:** the set `br-examday` of «Коротко на слух», five recordings by one synthetic voice (a changed place, devices collected, a sound check, a letter that did not arrive, the end of the test). They are said to be invented. They hold nothing about the screen, the time of a part or scoring.
 - **Its words:** «Слова дня іспиту» in the dictionary: 12 new words and six that other sets teach already.
 - **Limits:** the rules may change; the learner is sent to the official page. Whether the page prevents a lost attempt was not studied.
+
+## 24.12.2026: level 4 in the YKI preparation, «Від свого до загального» (LEARN-11; methods `yki-constructive-alignment`, `writing-revision`, `productive-paraphrasing`, `explicit-context-grammar`, `contrast-uk-fi`, `graduated-task-sequencing`)
+
+- **The level is the learner's word:** `exam.target: 4` in the goals record, or nothing («3 або ще не знаю»). A step of `learning/plans/yki-parts-v1.json` may carry `"level": 4`. With the target such steps take their turn like the rest; without it they come after everything else and do not make a part look unfinished (`packages/domain/src/examPlan.ts`). The part page shows them as a group of their own, «Для рівня 4».
+- **First such exercise:** bank `learning/exercises/b1/exam-prep/from-own-to-general-v1.json`, 8 sets (six B1+, two B2.1), 56 sentences, editor round `2026-12-24-yleistys`. Domain `packages/domain/src/ownToGeneral.ts`, screen `apps/web/src/screens/GeneralRun.tsx`; it opens from the writing screen and from the writing part.
+- **Order:** the learner's own short answer; two answers of one author to another question and three things the longer one adds; four personal sentences said about everybody, a hint and a second try before each key; the own answer again, which has to change before a possible text is shown.
+- **What the device can say:** a sentence is compared with the wordings in the bank. It tells apart a sentence that still speaks of «me», one that begins with the verb, missing dots, another order, a word or two apart. Anything else is left to the learner and never called wrong. Only the first try counts.
+- **After seven days** three new sentences, every key after the last one, and a new question.
+- **What is kept:** counts as one ungraded record (`ge run w:3/4 o:1 n:2/3`) and the texts as ungraded writing. An unfinished run waits in `hospodar-yki:web:own-to-general-drafts:v1`.
+- **Limits:** no text is called «level 4» and nobody rates the learner's text. The study behind the exercise describes 12 writers; no gain is claimed. Reading, listening and speaking have no level-4 step yet.

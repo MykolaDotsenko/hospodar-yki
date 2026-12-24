@@ -73,6 +73,7 @@ export * from "./toldStories.ts";
 export * from "./phoneCalls.ts";
 export * from "./examTasks.ts";
 export * from "./letterPhrases.ts";
+export * from "./ownToGeneral.ts";
 export * from "./listenTwice.ts";
 export * from "./soundLength.ts";
 export * from "./voiceSentences.ts";

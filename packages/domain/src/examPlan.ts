@@ -14,8 +14,9 @@ import { YKI_SKILLS, type YkiSkill } from "./places.ts";
 /** How many new exercises a week the learner wants for each part: their own choice, never proposed as enough. */
 export const WEEK_PACES = Object.freeze([1, 2, 3] as const);
 export type WeekPace = typeof WEEK_PACES[number];
-/** `parts` in the fixed order of YKI_SKILLS, never empty: all four when the learner narrowed nothing. No `pace`: nothing is counted by week. */
-export interface ExamPlan { date: string | null; parts: YkiSkill[]; pace?: WeekPace }
+/** `parts` in the fixed order of YKI_SKILLS, never empty: all four when the learner narrowed nothing. No `pace`: nothing is counted by week.
+ *  `target`: the learner needs level 4, so the harder kinds of exercise come in turn with the others. Their word, never the app's estimate. */
+export interface ExamPlan { date: string | null; parts: YkiSkill[]; pace?: WeekPace; target?: 4 }
 export interface OfficialExamDay { date: string; parts: YkiSkill[]; registration_open: string; registration_close: string }
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -34,10 +35,10 @@ export const factsOld = (checkedOn: string, firstExamDay: string, today: string)
 /** Tolerant reader: an impossible day reads as «no day yet», unknown parts are dropped, none left means all four. */
 export function examPlanOf(raw: unknown): ExamPlan | null {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
-  const r = raw as { date?: unknown; parts?: unknown; pace?: unknown }, listed = Array.isArray(r.parts) ? r.parts : [];
-  const parts = YKI_SKILLS.filter(s => listed.includes(s)), date = real(r.date) ? r.date : null, pace = WEEK_PACES.find(p => p === r.pace);
-  if (!date && !pace && (parts.length === 0 || parts.length === YKI_SKILLS.length)) return null;          // nothing was chosen
-  return { date, parts: parts.length ? parts : [...YKI_SKILLS], ...(pace ? { pace } : {}) };
+  const r = raw as { date?: unknown; parts?: unknown; pace?: unknown; target?: unknown }, listed = Array.isArray(r.parts) ? r.parts : [];
+  const parts = YKI_SKILLS.filter(s => listed.includes(s)), date = real(r.date) ? r.date : null, pace = WEEK_PACES.find(p => p === r.pace), target = r.target === 4;
+  if (!date && !pace && !target && (parts.length === 0 || parts.length === YKI_SKILLS.length)) return null;          // nothing was chosen
+  return { date, parts: parts.length ? parts : [...YKI_SKILLS], ...(pace ? { pace } : {}), ...(target ? { target: 4 as const } : {}) };
 }
 
 /** The parts the learner prepares for: all four without a plan. */
@@ -70,34 +71,37 @@ export function examCountdown(plan: ExamPlan | null | undefined, today: string):
 }
 
 type Evidence = Pick<LearnerState, "attempts" | "diagnostics" | "archivedDiagnosticIds" | "cards">;
-/** One step of a part: an exercise with the tasks it holds. `size`: so many tasks are done in one sitting (a series of five situations). */
-export interface PartStep { id: string; tasks: CourseTask[]; size?: number }
+/** One step of a part: an exercise with the tasks it holds. `size`: so many tasks are done in one sitting (a series of five situations).
+ *  `level`: made for what level 4 asks beyond level 3. */
+export interface PartStep { id: string; tasks: CourseTask[]; size?: number; level?: 4 }
 export interface PartStepProgress { id: string; done: number; total: number;
   /** Tasks of this step that come back today. */ due: string[]; /** The task to open: due, else the first not done, else null. */ next: string | null;
   /** Finished tasks, the one run longest ago first (`on` is empty when that day is no longer known), without those of today.
-   *  `again`: opening it is a new run; a finished set of cards only shows its texts and keys once more. */ known: { id: string; on: string; again: boolean }[] }
+   *  `again`: opening it is a new run; a finished set of cards only shows its texts and keys once more. */ known: { id: string; on: string; again: boolean }[];
+  /** Harder than the learner said they need: open to all, but proposed only after everything else. */ extra: boolean }
 
-export function partProgress(steps: readonly PartStep[], state: Evidence, dueIds: ReadonlySet<string> = new Set(), today: string = localDate()): PartStepProgress[] {
+export function partProgress(steps: readonly PartStep[], state: Evidence, dueIds: ReadonlySet<string> = new Set(), today: string = localDate(), target?: 4): PartStepProgress[] {
   return steps.map(s => {
     const open = s.tasks.filter(t => !courseTaskDone(t, state).done), due = s.tasks.filter(t => dueIds.has(t.id)).map(t => t.id);
     // A series picks its own situations, so no single one of them can be asked for again.
     const known = s.size ? [] : s.tasks.filter(t => !open.includes(t)).map(t => ({ id: t.id, on: courseTaskLastRun(t, state), again: t.store !== "cards" })).filter(t => t.on < today).sort((a, b) => a.on.localeCompare(b.on));
-    return { id: s.id, done: s.tasks.length - open.length, total: s.tasks.length, due, next: due[0] ?? open[0]?.id ?? null, known };
+    return { id: s.id, done: s.tasks.length - open.length, total: s.tasks.length, due, next: due[0] ?? open[0]?.id ?? null, known, extra: s.level === 4 && target !== 4 };
   });
 }
 
 /**
  * The step to take next: what comes back today first; then the steps in turn — the one tried least, in the order of the
- * part — so the learner meets each kind of work before repeating one. Null when nothing new is left.
+ * part — so the learner meets each kind of work before repeating one. The harder kinds take their turn when the learner
+ * needs level 4, and otherwise come last. Null when nothing new is left.
  */
 export function nextPartStep(progress: readonly PartStepProgress[]): PartStepProgress | null {
   const due = progress.find(p => p.due.length > 0);
   if (due) return due;
-  const open = progress.filter(p => p.next !== null);
+  const left = progress.filter(p => p.next !== null), usual = left.filter(p => !p.extra), open = usual.length ? usual : left;
   return open.length ? open.reduce((best, p) => p.done < best.done ? p : best) : null;
 }
 /** Every step of the part has been tried once: a rehearsal of this part alone now shows something new. */
-export const partTried = (progress: readonly PartStepProgress[]): boolean => progress.length > 0 && progress.every(p => p.done > 0 || p.total === 0);
+export const partTried = (progress: readonly PartStepProgress[]): boolean => progress.length > 0 && progress.every(p => p.done > 0 || p.total === 0 || p.extra);
 
 /** In the last days before the exam: what came back, then a known task to do again (the longest unseen first), then a
  *  finished set to look through — `turn` (the days left) gives another one every day, because looking leaves no trace.

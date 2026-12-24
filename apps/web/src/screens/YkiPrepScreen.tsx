@@ -32,7 +32,7 @@ export interface PrepProps {
   /** «День іспиту» and what opens from it: its recordings, and its words where the dictionary is available. */
   onDay: () => void; onDayBriefs: (id: string) => void; onDayWords: (() => void) | null;
 }
-const progressOf = (skill: YkiSkill, state: LearnerState, due: ReadonlySet<string>, today: string) => partProgress(partSteps(skill), state, due, today);
+const progressOf = (skill: YkiSkill, state: LearnerState, due: ReadonlySet<string>, today: string, plan: ExamPlan | null | undefined) => partProgress(partSteps(skill), state, due, today, plan?.target);
 /** «21.12–27.12»: the week the counts belong to. */
 const weekUk = (today: string) => { const { from, to } = weekOf(today); return `${dateUk(from).slice(0, 5)}–${dateUk(to).slice(0, 5)}`; };
 /** How much new work this week holds against the learner's own pace, over their parts: work above it does not make up for another part. */
@@ -67,7 +67,7 @@ function stepStatus(s: PartStepProgress, isNext: boolean): string {
 
 function Overview({ state, goals, history, onGoals, onPart, onRehearse, onHome, core, onDay, today, due }: Inner) {
   const plan = goals?.exam ?? null, mine = examParts(plan).filter(s => ykiPart(s)), rest = YKI_SKILLS.filter(s => ykiPart(s) && !mine.includes(s));
-  const looks = new Map([...mine, ...rest].map(s => [s, progressOf(s, state, due, today)]));
+  const looks = new Map([...mine, ...rest].map(s => [s, progressOf(s, state, due, today, plan)]));
   // The learner's own pace counts new work by week; in the last days before the exam nothing new is planned.
   const last = lastDays(plan, today), left = last ? daysUntil(plan!.date!, today) : null, over = !!plan?.date && daysUntil(plan.date, today) < 0, pace = last || over ? undefined : plan?.pace;
   const week = new Map(mine.map(s => [s, pace ? newThisWeek(partSteps(s), state, today) : 0]));
@@ -150,7 +150,7 @@ function DayPage({ state, goals, onPart, onDayBriefs, onDayWords, onHome, today 
 }
 
 function Part({ skill, state, goals, history, onPart, onTask, onRehearse, onHome, today, due }: Inner & { skill: YkiSkill }) {
-  const text = ykiPart(skill)!, look = progressOf(skill, state, due, today);
+  const text = ykiPart(skill)!, plan = goals?.exam ?? null, look = progressOf(skill, state, due, today, plan);
   const count = examCountdown(goals?.exam, today), known = lastDays(goals?.exam, today) ? familiarStep(look, count!.daysLeft) : null, next = known?.step ?? nextPartStep(look);
   // The facts stand open until the learner has begun this part; afterwards they are one tap away and the exercises come first.
   const [facts, setFacts] = useState(() => look.every(s => s.done === 0));
@@ -158,7 +158,18 @@ function Part({ skill, state, goals, history, onPart, onTask, onRehearse, onHome
   const mine = history?.filter(h => !h.skills || h.skills.includes(skill)) ?? [];
   const last = mine.map(h => localDate(new Date(h.finishedAt))).sort().at(-1) ?? null;
   const fresh = history ? setStatuses(history, examBlueprints.map(b => b.id), [skill]).filter(s => s.unseenForChoice).length : null;
-  const untried = look.filter(s => s.done === 0).length;
+  const untried = look.filter(s => s.done === 0 && !s.extra).length, isLevel4 = (s: PartStepProgress) => stepText(skill, s.id).level === 4;
+  const rows = (of: PartStepProgress[], label: string) => (
+      <ul className="choices" aria-label={label}>
+        {of.map(s => (
+          <li key={s.id}><button type="button" className="choice" data-testid={`yki-step-${s.id}`} onClick={() => go(s)}>
+            <span>{stepText(skill, s.id).title_uk}</span>
+            <small className="step-why"><UkWithFi text={stepText(skill, s.id).why_uk} /></small>
+            <small>{stepStatus(s, !known && s === next)}</small>
+          </button></li>
+        ))}
+      </ul>
+  );
   return (
     <section className="panel course" aria-labelledby="yki-part-title">
       <p className="eyebrow">Підготовка до YKI{count && count.daysLeft >= 0 && ` · ${daysLeftUk(count.daysLeft).toLowerCase()}`}</p>
@@ -174,15 +185,12 @@ function Part({ skill, state, goals, history, onPart, onTask, onRehearse, onHome
         <Sources list={text.sources} today={today} />
       </details>
       <h2>Вправи</h2>
-      <ul className="choices" aria-label="Вправи цієї частини">
-        {look.map(s => (
-          <li key={s.id}><button type="button" className="choice" data-testid={`yki-step-${s.id}`} onClick={() => go(s)}>
-            <span>{stepText(skill, s.id).title_uk}</span>
-            <small className="step-why"><UkWithFi text={stepText(skill, s.id).why_uk} /></small>
-            <small>{stepStatus(s, !known && s === next)}</small>
-          </button></li>
-        ))}
-      </ul>
+      {rows(look.filter(s => !isLevel4(s)), "Вправи цієї частини")}
+      {look.some(isLevel4) && <>
+        <h2>Для рівня 4</h2>
+        <p>{plan?.target === 4 ? "У плані позначено, що тобі потрібен рівень 4. Тому ці вправи чергуються з рештою." : "Ці вправи складніші. Бери їх, якщо тобі потрібен саме рівень 4."}</p>
+        {rows(look.filter(isLevel4), "Вправи для рівня 4")}
+      </>}
       <p className="muted">«Зроблено» — це завершені завдання, а не оцінка. Порядок вільний.</p>
       <h2>Симуляція лише цієї частини</h2>
       <p>{text.rehearsal_uk}</p>
@@ -234,6 +242,7 @@ function ExamDay({ goals, onGoals, today }: { goals: GoalRecord | null; onGoals:
         {!soon && registration && <li>{registration}</li>}
         {count.lastNewSet && <li>Нову вправу варто почати до {dateUk(count.lastNewSet)}: тоді вона встигне повернутися через тиждень.</li>}
         {count.lastRehearsal && <li>Симуляцію варто почати до {dateUk(count.lastRehearsal)}: тоді через 14 днів перевіриш себе на новому наборі.</li>}
+        {plan.target === 4 && <li>Потрібен рівень 4: складніші вправи чергуються з рештою.</li>}
         <li>{plan.pace ? `Темп: ${plan.pace} на тиждень для кожної частини.` : "Темп не обрано: вправи за тиждень не рахуються."}</li>
       </ul>
       <div className="actions"><button type="button" className="btn secondary" onClick={() => edit(true)}>Змінити план</button></div>
@@ -244,8 +253,8 @@ function ExamDay({ goals, onGoals, today }: { goals: GoalRecord | null; onGoals:
     </div>}
   </>);
   else body = (<>
-    <p>{plan ? `Дату ще не обрано. Готуєш: ${partsUk(plan.parts)}.` : "Обери день, і застосунок покаже, скільки лишилося й коли починати останні нові вправи. Дата зберігається лише на цьому пристрої."}</p>
-    <div className="actions"><button type="button" className="btn secondary" data-testid="yki-day" onClick={() => edit(true)}>Обрати день, частини й темп</button></div>
+    <p>{plan ? `Дату ще не обрано. Готуєш: ${partsUk(plan.parts)}.${plan.target === 4 ? " Потрібен рівень 4." : ""}` : "Обери день, і застосунок покаже, скільки лишилося й коли починати останні нові вправи. Дата зберігається лише на цьому пристрої."}</p>
+    <div className="actions"><button type="button" className="btn secondary" data-testid="yki-day" onClick={() => edit(true)}>Обрати день, частини, рівень і темп</button></div>
   </>);
   return (
     <section className="course-next" aria-labelledby="yki-day-title" data-testid="yki-exam-day">
@@ -263,11 +272,11 @@ function DayForm({ plan, today, error, onSave, onCancel }: { plan: ExamPlan | nu
   const held = (id: string): readonly YkiSkill[] => days.find(d => d.date === id)?.parts ?? YKI_SKILLS;
   const [parts, setParts] = useState<YkiSkill[]>(plan ? [...plan.parts] : [...held(pick)]);
   const choose = (id: string) => { setPick(id); setParts([...held(id)]); };
-  const [pace, setPace] = useState<WeekPace | 0>(plan?.pace ?? 0);
+  const [pace, setPace] = useState<WeekPace | 0>(plan?.pace ?? 0), [target, setTarget] = useState(plan?.target === 4);
   const date = pick === UNKNOWN ? null : pick === OTHER ? own : pick, late = pick === OTHER && own !== "" && daysUntil(own, today) < 0;
   const ready = parts.length > 0 && (pick !== OTHER || (own !== "" && !late));
   return (
-    <form onSubmit={e => { e.preventDefault(); if (ready) onSave({ date, parts, ...(pace ? { pace } : {}) }); }}>
+    <form onSubmit={e => { e.preventDefault(); if (ready) onSave({ date, parts, ...(pace ? { pace } : {}), ...(target ? { target: 4 as const } : {}) }); }}>
       <fieldset className="choices-set">
         <legend>День</legend>
         {days.map(d => (
@@ -290,6 +299,13 @@ function DayForm({ plan, today, error, onSave, onCancel }: { plan: ExamPlan | nu
         ))}
       </fieldset>
       {parts.length === 0 && <p className="feedback error" role="alert">Обери хоча б одну частину.</p>}
+      <fieldset className="choices-set">
+        <legend>Який рівень тобі потрібен?</legend>
+        <label className="radio"><input type="radio" name="yki-target" checked={!target} onChange={() => setTarget(false)} /> <span>3 або ще не знаю</span></label>
+        <label className="radio"><input type="radio" name="yki-target" checked={target} onChange={() => setTarget(true)} />{" "}
+          <span>4<small className="muted radio-note">складніші вправи чергуватимуться з рештою</small></span></label>
+      </fieldset>
+      <p className="muted">Який рівень потрібен саме тобі, скаже установа, до якої ти подаєш свідоцтво. Обидва рівні перевіряє той самий іспит.</p>
       <fieldset className="choices-set">
         <legend>Скільки нових вправ на тиждень?</legend>
         <label className="radio"><input type="radio" name="yki-pace" checked={pace === 0} onChange={() => setPace(0)} /> <span>Не рахувати</span></label>

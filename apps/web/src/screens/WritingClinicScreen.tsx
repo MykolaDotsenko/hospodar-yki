@@ -5,6 +5,7 @@ import { clinicItems, contentFirstHint, FOCUS_UK, writingCriteria } from "../con
 import { linkNext } from "../content/linkIdeas.ts";
 import { writingTaskNext, writingTasks } from "../content/examTasks.ts";
 import { letterNext, letterSets } from "../content/letterPhrases.ts";
+import { generalNext, generalSets } from "../content/ownToGeneral.ts";
 import { places } from "../content/places.ts";
 import { FAMILIES, familyInfo, workshopItems } from "../content/workshop.ts";
 import { clinicPayload, validClinicDraft } from "../storage/clinicDraft.ts";
@@ -33,7 +34,7 @@ const KINDS: { kind: ClinicTaskKind; title: string; note: string }[] = [
 ];
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 
-export function WritingClinicScreen({ repository, snapshot, onSaved, onHome, initialId, back, onPractice, onLink, onTask, onPhrases }: {
+export function WritingClinicScreen({ repository, snapshot, onSaved, onHome, initialId, back, onPractice, onLink, onTask, onPhrases, onGeneral }: {
   repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onHome: () => void; initialId?: string | null;
   /** Opened as a step of a place's «Ціла справа»: leaving the task (done, save and exit, discard) returns to that place. */
   back?: { label: string; go: () => void };
@@ -45,6 +46,8 @@ export function WritingClinicScreen({ repository, snapshot, onSaved, onHome, ini
   onTask?: (setId: string | null) => void;
   /** «Фрази для листа»: one set, or (null) their list. */
   onPhrases?: (setId: string | null) => void;
+  /** «Від свого до загального»: one set, or (null) their list. */
+  onGeneral?: (setId: string | null) => void;
 }) {
   const [selected, setSelected] = useState<ClinicItem | null>(() => clinicItems.find(i => i.id === initialId) ?? null);
   const [loaded, setLoaded] = useState<Loaded>({ kind: "loading" });
@@ -99,7 +102,7 @@ export function WritingClinicScreen({ repository, snapshot, onSaved, onHome, ini
   const clear = () => { setSelected(null); setLoaded({ kind: "ready", draft: null, blocked: null }); };
   if (item) return <Clinic key={item.id} item={item} repository={repository} snapshot={snapshot} onSaved={onSaved}
     initialDraft={resume ? loaded.draft : null} onExit={back?.go ?? clear} onHome={back?.go ?? onHome} exitLabel={back?.label} onPractice={onPractice} />;
-  const done = knownTaskIds(snapshot.state), link = onLink ? linkNext(snapshot.state) : null, asked = onTask ? writingTaskNext(snapshot.state) : null, phrases = onPhrases ? letterNext(snapshot.state) : null;
+  const done = knownTaskIds(snapshot.state), link = onLink ? linkNext(snapshot.state) : null, asked = onTask ? writingTaskNext(snapshot.state) : null, phrases = onPhrases ? letterNext(snapshot.state) : null, general = onGeneral ? generalNext(snapshot.state) : null;
   return (
     <section className="panel" data-accent="writing" aria-labelledby="wc-title">
       <Eyebrow accent="writing">Навчання · письмо</Eyebrow>
@@ -129,6 +132,17 @@ export function WritingClinicScreen({ repository, snapshot, onSaved, onHome, ini
           </button></li>}
           <li><button type="button" className="choice" data-opens="letter:all" onClick={() => onPhrases(null)}>
             <span>Усі набори</span><small>{countUk(letterSets.length, ["набір", "набори", "наборів"])} по шість фраз: від «привіт» до «підсумовуючи»</small>
+          </button></li>
+        </ul>
+      </>}
+      {onGeneral && <>
+        <h2>Від свого до загального</h2>
+        <ul className="choices" aria-label="Від свого до загального">
+          {general && <li><button type="button" className="choice" data-opens={`general:${general.set.id}`} onClick={() => onGeneral(general.set.id)}>
+            <span>{general.set.title_uk}</span><small>{general.set.level} · {general.due ? "сьогодні: нові речення й нове питання" : "розгорни свою думку: не лише про себе, інший бік, власний приклад"}</small>
+          </button></li>}
+          <li><button type="button" className="choice" data-opens="general:all" onClick={() => onGeneral(null)}>
+            <span>Усі набори</span><small>{countUk(generalSets.length, ["набір", "набори", "наборів"])}: можна, треба, так заведено, багато хто, можна було б та інші</small>
           </button></li>
         </ul>
       </>}

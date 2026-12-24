@@ -12962,6 +12962,64 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-24-yleistys",
+      "checked_at": "2026-12-24",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-24",
+      "scope": [
+        "finnish",
+        "answer_keys",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-24-yleistys.md",
+      "not_checked_uk": "Перевірено 8 наборів «Від свого до загального», крок цієї вправи на сторінці «Письмо» й українські написи екрана. Решту сторінки «Письмо» вичитано раніше. Редактор не користувався словником і програмою розбору форм.",
+      "files": [
+        "learning/exercises/b1/exam-prep/from-own-to-general-v1.json",
+        "learning/plans/yki-parts-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/exam-prep/from-own-to-general-v1.json",
+          "id": "ge-voi"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/from-own-to-general-v1.json",
+          "id": "ge-pitaa"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/from-own-to-general-v1.json",
+          "id": "ge-kun"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/from-own-to-general-v1.json",
+          "id": "ge-tapana"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/from-own-to-general-v1.json",
+          "id": "ge-ennen"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/from-own-to-general-v1.json",
+          "id": "ge-moni"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/from-own-to-general-v1.json",
+          "id": "ge-ehdotus"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/from-own-to-general-v1.json",
+          "id": "ge-kaksi-puolta"
+        },
+        {
+          "file": "learning/plans/yki-parts-v1.json",
+          "id": "yki-prep-writing"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

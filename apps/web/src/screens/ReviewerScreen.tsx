@@ -34,11 +34,13 @@ import { PackRun } from "./PacksScreen.tsx";
 import { packsAll } from "../content/severalTexts.ts";
 import { TaskTextRun } from "./TaskTextRun.tsx";
 import { LetterPhraseRun } from "./LetterPhraseRun.tsx";
+import { GeneralRun } from "./GeneralRun.tsx";
 import { briefAll } from "../content/briefs.ts";
 import { toldAll } from "../content/toldStories.ts";
 import { callsAll } from "../content/phoneCalls.ts";
 import { writingTasksAll } from "../content/examTasks.ts";
 import { letterAll } from "../content/letterPhrases.ts";
+import { generalAll } from "../content/ownToGeneral.ts";
 import { speakingTasksAll } from "../content/speakingTasks.ts";
 import { twiceAll } from "../content/listenTwice.ts";
 import { SceneRun } from "./SceneRun.tsx";
@@ -463,7 +465,7 @@ function Walk({ bank, unit, onExit }: { bank: ReviewBank; unit: ReviewUnit | nul
   const [sandbox, setSandbox] = useState<ReviewSandbox | null>(null);
   const [snapshot, setSnapshot] = useState<LearnerSnapshot | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const needsSandbox = !["r08", "discovery", "input", "stem", "sounds", "voices", "briefs", "told", "calls", "tasktext", "letter", "taskspeak", "twice", "packs", "scenes"].includes(bank.walk?.screen ?? "");
+  const needsSandbox = !["r08", "discovery", "input", "stem", "sounds", "voices", "briefs", "told", "calls", "tasktext", "letter", "general", "taskspeak", "twice", "packs", "scenes"].includes(bank.walk?.screen ?? "");
   useEffect(() => {
     if (!needsSandbox) return;
     let opened: ReviewSandbox | null = null, live = true;
@@ -517,6 +519,11 @@ function Walk({ bank, unit, onExit }: { bank: ReviewBank; unit: ReviewUnit | nul
     const set = letterAll.find(x => x.id === unit?.id);
     if (!set) return <p className="feedback error" role="alert">Набір не знайдено.</p>;
     return <><p className="muted">{set.id}</p><LetterPhraseRun key={set.id} set={set} mode="discover" preview onExit={exit} /></>;
+  }
+  if (bank.walk?.screen === "general") {
+    const set = generalAll.find(x => x.id === unit?.id);
+    if (!set) return <p className="feedback error" role="alert">Набір не знайдено.</p>;
+    return <><p className="muted">{set.id}</p><GeneralRun key={set.id} set={set} mode="discover" preview onExit={exit} /></>;
   }
   if (bank.walk?.screen === "twice") {
     const set = twiceAll.find(x => x.id === unit?.id);

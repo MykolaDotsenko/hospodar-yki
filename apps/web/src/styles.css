@@ -931,3 +931,5 @@ input.plan-notes.own-day { width: auto; max-width: 100%; min-height: 44px; }   /
 .letter-pairs .letter-one > p { margin: 0; }
 .letter-one + .letter-one { margin-top: var(--space-md); }   /* what is said under a phrase stays with that phrase */
 .letter-fi { font-size: 1.1rem; }
+/* «Від свого до загального»: the personal sentence is what the learner starts from, so it is as easy to read as the task */
+.general-from { font-size: 1.1rem; }

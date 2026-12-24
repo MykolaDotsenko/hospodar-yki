@@ -18,6 +18,7 @@ import { toldSets } from "./toldStories.ts";
 import { callSets } from "./phoneCalls.ts";
 import { writingTasks } from "./examTasks.ts";
 import { letterSets } from "./letterPhrases.ts";
+import { generalSets } from "./ownToGeneral.ts";
 import { speakingTasks } from "./speakingTasks.ts";
 import { twiceSets } from "./listenTwice.ts";
 import { packSets } from "./severalTexts.ts";
@@ -25,7 +26,8 @@ import { seriesItems, seriesReady, SERIES_ID } from "./reactionSeries.ts";
 import { taskById, type CourseView } from "./course.ts";
 
 export interface PartSource { title: string; url: string }
-interface StoredStep { id: string; title_uk: string; why_uk: string }
+/** `level: 4`: the step stands in its own group, for whoever needs level 4 (ExamPlan.target). */
+interface StoredStep { id: string; title_uk: string; why_uk: string; level?: 4 }
 export interface YkiPartText { id: string; skill: YkiSkill; facts_uk: string[]; watch_uk: string[]; unknown_uk: string; steps: StoredStep[]; rehearsal_uk: string; sources: PartSource[] }
 export interface YkiGeneralText { id: string; facts_uk: string[]; unknown_uk: string; sources: PartSource[] }
 /** The day itself: what the official pages say to do before it, to bring, to keep to and to expect after it. */
@@ -60,6 +62,7 @@ const TASKS: Record<string, () => CourseTask[]> = {
   tasktext: () => cardsOf(writingTasks),
   phrases: () => cardsOf(letterSets),
   links: () => cardsOf(linkSets),
+  general: () => cardsOf(generalSets),
   clinic: () => session("writing"),
   taskspeak: () => cardsOf(speakingTasks),
   series: () => seriesReady ? seriesItems.map(i => ({ id: i.id, store: "diagnostics", evidence: i.id })) : [],
@@ -69,7 +72,7 @@ const TASKS: Record<string, () => CourseTask[]> = {
 };
 export const STEP_KINDS = Object.keys(TASKS);
 const built = new Map<YkiSkill, PartStep[]>(YKI_SKILLS.map(skill => [skill,
-  (ykiPart(skill)?.steps ?? []).map(s => ({ id: s.id, tasks: TASKS[s.id]!(), ...(s.id === "series" ? { size: SERIES_SIZE } : {}) })).filter(s => s.tasks.length > 0)]));
+  (ykiPart(skill)?.steps ?? []).map(s => ({ id: s.id, tasks: TASKS[s.id]!(), ...(s.id === "series" ? { size: SERIES_SIZE } : {}), ...(s.level ? { level: s.level } : {}) })).filter(s => s.tasks.length > 0)]));
 export const partSteps = (skill: YkiSkill): readonly PartStep[] => built.get(skill) ?? [];
 export const stepText = (skill: YkiSkill, step: string): StoredStep => ykiPart(skill)!.steps.find(s => s.id === step)!;
 /** A situation opens as the series of five it belongs to; everything else opens as itself. */

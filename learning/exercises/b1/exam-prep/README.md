@@ -6,6 +6,7 @@
 |---|---|---|
 | [writing-tasks-v1.json](writing-tasks-v1.json) | 12 наборів «Від завдання до тексту», по 3 кожного виду: відповідь на лист, повідомлення, офіційний лист, думка (методи `yki-constructive-alignment`, `writing-revision`, `prompted-self-repair`, `spaced-retrieval`). У наборі два завдання фінською; до першого є слабший і сильніший текст | Написано для застосунку, вичитано мовним редактором-ШІ ([раунд](../../../editor-check-2026-12-23-tehtavat.md)) |
 | [letter-phrases-v1.json](letter-phrases-v1.json) | 12 наборів «Фрази для листа»: три думки, кожна двома тонами, і два листи різним читачам (методи `chunk-learning`, `yki-constructive-alignment`, `digital-task-literacy`, `spaced-retrieval`) | Написано для застосунку, люди й події вигадані. Вичитано мовним редактором-ШІ двічі ([раунд](../../../editor-check-2026-12-24-fraasit.md)) |
+| [from-own-to-general-v1.json](from-own-to-general-v1.json) | 8 наборів «Від свого до загального»: два тексти однієї людини, чотири особисті речення, сказані про всіх, і власна відповідь двічі (методи `yki-constructive-alignment`, `writing-revision`, `productive-paraphrasing`, `explicit-context-grammar`, `contrast-uk-fi`) | Написано для застосунку, люди й місця вигадані. Вичитано мовним редактором-ШІ двічі ([раунд](../../../editor-check-2026-12-24-yleistys.md)) |
 | [speaking-tasks-v1.json](speaking-tasks-v1.json) | 12 наборів «Від завдання до відповіді», по 3 кожного виду: умовити, сказати, що щось не так, привітати, порадити (методи `yki-constructive-alignment`, `pre-task-planning`, `task-repetition-transfer`, `spaced-retrieval`). У наборі дві ситуації фінською; до першої є слабша й сильніша відповідь. [Записи відповідей](../../../../assets/audio/README.md) робить `scripts/render_brief_audio.py` | Написано для застосунку, вичитано мовним редактором-ШІ ([раунд](../../../editor-check-2026-12-23-puhuminen.md)) |
 | [listen-twice-v1.json](listen-twice-v1.json) | 12 наборів «Послухати двічі»: 6 розповідей і 6 живих розмов (методи `yki-constructive-alignment`, `evidence-guided-listening`, `spaced-retrieval`). У наборі два уривки записів, які вже є в застосунку; до кожного чотири твердження й два короткі питання | Питання написано для застосунку, вичитано мовним редактором-ШІ ([раунд](../../../editor-check-2026-12-23-kuuntelu.md)); автори, ліцензії й джерела записів – у [human-novellas-v1.json](../audio-long/human-novellas-v1.json) і [human-talk-v1.json](../audio-long/human-talk-v1.json) |
 | [several-texts-v1.json](several-texts-v1.json) | 6 наборів «Кілька текстів разом»: по два дні, у кожному три тексти різних жанрів і дванадцять питань (методи `yki-constructive-alignment`, `unseen-diagnostics`, `spaced-retrieval`). Разом 36 текстів і 144 питання | Тексти й питання написано для застосунку: люди, фірми й події вигадані. Вичитано мовним редактором-ШІ двічі ([раунд](../../../editor-check-2026-12-24-lukeminen.md)) |
@@ -27,6 +28,15 @@
 - `accepted_fi` – усе, що природно відповідає підказці `uk`, у вигляді `(a|b|)`. Нейтральний варіант записують обом читачам, щоб застосунок не сказав «так пишуть іншому».
 - `letter` і `delayed_check.letter` мають різних читачів. У `model_fi` є фрази свого читача й немає фраз іншого.
 - Завдання не повторюють симуляції, майстерні письма й «Від завдання до тексту».
+
+**Правила банку «Від свого до загального»** ([`validateGeneralSet`](../../../../packages/domain/src/ownToGeneral.ts), `packages/domain/test/own-to-general.test.ts`, `apps/web/src/content/ownToGeneral.test.ts`):
+
+- `from_fi` говорить про «я» чи «ми», а жоден варіант відповіді цих форм не має.
+- `also_fi` – інші речення, які теж варто показати; `accepted_fi` – усе, що природно відповідає перекладу, у вигляді `(a|b|)`.
+- `pair.notice`: рівно три пункти правильні, кожен має своє речення в довшому тексті; хибні пояснено.
+- Ключів немає в текстах, які учень читає до них; у першому проході немає ключів перевірки через тиждень.
+- У кожному можливому тексті є власний приклад або думка. Питання не повторюють симуляції та інших завдань письма.
+- Рівень набору – складність мови, а не оцінка YKI.
 
 **Правила банку «Послухати двічі»** ([`validateTwiceSet`](../../../../packages/domain/src/listenTwice.ts), `apps/web/src/content/listenTwice.test.ts`):
 

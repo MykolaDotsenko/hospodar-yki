@@ -61,7 +61,7 @@ function Keyed({ pair, answer, bare }: { pair: LinkPair; answer?: LinkAnswer; ba
     </div>
   );
 }
-const resultUk = (r: LinkResult) => `Збіглося з ключем з першої спроби: ${r.right} з ${r.of}.${r.open > 0 ? ` Ще ${countUk(r.open, ["речення", "речення", "речень"])} порівнюєш ти, а не застосунок.` : ""}`;
+const resultUk = (r: LinkResult) => `Збіглося з ключем з першої спроби: ${r.right} з ${r.of}.${r.open > 0 ? ` З решти ${countUk(r.open, ["речення", "речення", "речень"])} застосунок не оцінює: порівняй із ключем.` : ""}`;
 
 /** A set between its runs: the rule, the sentences already met and the text; the pairs of the check only once they were answered. */
 export function LinkReread({ set, status, state, onExit, exitLabel = "До списку" }: { set: LinkSet; status: DiscoveryStatus; state: LearnerState; onExit: () => void; exitLabel?: string }) {
@@ -147,7 +147,7 @@ export function LinkRun({ set, mode, preview, onExit, exitLabel = "До спис
       try { linkDrafts.clear(set.id); } catch { /* saved; a draft from before this record is refused on restore */ }
     } catch (err) {
       setSaveState("idle");
-      setError(`Не збережено (${code(err)}). Твій текст нікуди не зник. ${writeFailureAdvice(err)}`);
+      setError(`Не збережено (${code(err)}). Твій текст лишається на цьому екрані. ${writeFailureAdvice(err)}`);
     } finally { busy.current = false; }
   }
   const submit = (e: FormEvent) => {

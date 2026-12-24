@@ -20,6 +20,7 @@ import { toldSets } from "./toldStories.ts";
 import { callSets } from "./phoneCalls.ts";
 import { writingTasks } from "./examTasks.ts";
 import { letterSets } from "./letterPhrases.ts";
+import { generalSets } from "./ownToGeneral.ts";
 import { speakingTasks } from "./speakingTasks.ts";
 import { twiceSets } from "./listenTwice.ts";
 import { packSets } from "./severalTexts.ts";
@@ -31,12 +32,12 @@ type StoredStage = { id: CourseStageId; title: string; about_uk: string };
 export const courseStages = (plan as unknown as { stages: StoredStage[] }).stages;
 const stored = learnerPool((plan as unknown as { items: StoredUnit[] }).items);
 
-export type CourseView = "reading" | "longread" | "listening" | "writing" | "dialogue" | "practice" | "meaning" | "discovery" | "voices" | "briefs" | "told" | "calls" | "tasktext" | "letter" | "taskspeak" | "twice" | "packs" | "pictures";
+export type CourseView = "reading" | "longread" | "listening" | "writing" | "dialogue" | "practice" | "meaning" | "discovery" | "voices" | "briefs" | "told" | "calls" | "tasktext" | "letter" | "general" | "taskspeak" | "twice" | "packs" | "pictures";
 /** One task of the course as the learner meets it: where it opens and what it is called. */
 export interface CourseTaskInfo extends CourseTask { view: CourseView; title: string; lang: "fi" | "uk"; minutes: number; skill: YkiSkill | null }
 
 /** Editorial estimates in minutes, shown as «≈» (not measured), like the ones of the session plan. */
-const CARD_MINUTES = 10, SET_MINUTES = 8, LINK_MINUTES = 12, PHOTO_MINUTES = 8, TOLD_MINUTES = 15, CALL_MINUTES = 12, TASK_MINUTES = 20, LETTER_MINUTES = 15, SAY_MINUTES = 12, TWICE_MINUTES = 10, PACK_TASK_MINUTES = 25;
+const CARD_MINUTES = 10, SET_MINUTES = 8, LINK_MINUTES = 12, PHOTO_MINUTES = 8, TOLD_MINUTES = 15, CALL_MINUTES = 12, TASK_MINUTES = 20, LETTER_MINUTES = 15, GENERAL_MINUTES = 15, SAY_MINUTES = 12, TWICE_MINUTES = 10, PACK_TASK_MINUTES = 25;
 function resolve(id: string): CourseTaskInfo | null {
   const t = sessionTasks.find(x => x.id === id);
   if (t) return { id, store: "diagnostics", evidence: t.donePrefix ?? t.prefix, view: t.view, title: t.title_fi, lang: "fi", minutes: t.minutes, skill: t.skill };
@@ -59,6 +60,8 @@ function resolve(id: string): CourseTaskInfo | null {
   if (asked) return { id, store: "cards", evidence: id, view: "tasktext", title: asked.title_uk, lang: "uk", minutes: TASK_MINUTES, skill: "writing" };
   const letter = letterSets.find(s => s.id === id);
   if (letter) return { id, store: "cards", evidence: id, view: "letter", title: letter.title_uk, lang: "uk", minutes: LETTER_MINUTES, skill: "writing" };
+  const general = generalSets.find(s => s.id === id);
+  if (general) return { id, store: "cards", evidence: id, view: "general", title: general.title_uk, lang: "uk", minutes: GENERAL_MINUTES, skill: "writing" };
   const spoken = speakingTasks.find(s => s.id === id);
   if (spoken) return { id, store: "cards", evidence: id, view: "taskspeak", title: spoken.title_uk, lang: "uk", minutes: SAY_MINUTES, skill: "speaking" };
   const twice = twiceSets.find(s => s.id === id);

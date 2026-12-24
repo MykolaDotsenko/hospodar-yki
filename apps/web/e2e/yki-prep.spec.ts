@@ -144,6 +144,29 @@ test("a part's page: what is asked, what nobody knows, the exercises in turn wit
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Письмо · Kirjoittaminen");
 });
 
+test("level 4 is the learner's own choice: its exercises stand in a group of their own, and come in turn only when the plan says so (yki-constructive-alignment)", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2026-12-23T10:00:00"));
+  await page.setViewportSize({ width: 390, height: 844 });
+  await open(page);
+  await page.getByTestId("yki-writing").click();
+  const harder = page.getByRole("list", { name: "Вправи для рівня 4" });
+  await expect(harder.getByRole("button")).toHaveText([/Від свого до загального.*зроблено 0 з 8$/s]);
+  await expect(page.locator("main")).toContainText("Ці вправи складніші. Бери їх, якщо тобі потрібен саме рівень 4.");
+  await press(page, "До всіх частин");
+  await page.getByTestId("yki-day").click();
+  const level = page.getByRole("group", { name: "Який рівень тобі потрібен?" });
+  await expect(level.getByRole("radio", { name: "3 або ще не знаю" })).toBeChecked();
+  await level.getByRole("radio", { name: /^4/ }).check();
+  expect(await serious(page)).toEqual([]);
+  await press(page, "Зберегти");
+  await expect(page.getByTestId("yki-exam-day")).toContainText("Готуєш: усі чотири частини. Потрібен рівень 4.");
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem("hospodar-yki:web:goals:v1") ?? "{}").exam)).toEqual({ date: null, parts: ["reading", "listening", "writing", "speaking"], target: 4 });
+  await page.getByTestId("yki-writing").click();
+  await expect(page.locator("main")).toContainText("Тому ці вправи чергуються з рештою.");
+  await expect(harder.getByRole("button")).toHaveCount(1);
+  expect(await serious(page)).toEqual([]);
+});
+
 test("progress of a part: finished work is counted, the least tried kind comes next, and what returns today comes first", async ({ page }) => {
   await page.clock.setFixedTime(new Date("2026-12-23T10:00:00"));
   await open(page);

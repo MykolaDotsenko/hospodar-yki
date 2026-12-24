@@ -188,7 +188,7 @@ export function LetterPhraseRun({ set, mode, preview, onExit, exitLabel = "До 
       try { letterDrafts.clear(set.id); } catch { /* saved; a draft from before this record is refused on restore */ }
     } catch (err) {
       setSaveState("idle");
-      setError(`Не збережено (${code(err)}). Твій лист нікуди не зник. ${writeFailureAdvice(err)}`);
+      setError(`Не збережено (${code(err)}). Твій лист лишається на цьому екрані. ${writeFailureAdvice(err)}`);
     } finally { busy.current = false; }
   }
   const empty = (s: string) => !/[\p{L}\p{N}]/u.test(s);
