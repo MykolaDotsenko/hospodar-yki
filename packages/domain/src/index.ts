@@ -47,6 +47,7 @@ export * from "./goals.ts";
 export * from "./mediaRules.ts";
 export * from "./locationCases.ts";
 export * from "./examRules.ts";
+export * from "./examRun.ts";
 export * from "./examInstructions.ts";
 export * from "./masterclass.ts";
 export * from "./externalMission.ts";

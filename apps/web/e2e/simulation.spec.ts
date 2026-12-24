@@ -1,5 +1,4 @@
 import AxeBuilder from "@axe-core/playwright";
-import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "./fixtures";
 
 /** «Симуляція YKI»: one choice to start, exam conditions inside, and an answer to «how did it go and what now» (EXAM-09, EXAM-PILLAR-01/06). */
@@ -28,69 +27,25 @@ async function walk(page: Page, tasks: number, answer: (n: number) => Promise<vo
 }
 const part = (page: Page, skill: string) => page.getByTestId("exam-points").locator(`[data-skill=${skill}]`);
 
-test("the simulation starts from one choice: full, middle or short, each with its size, own practice time and an unseen set; recordings sound twice and speaking has no way back, parts close; the own settings stay one tap away", async ({ page }) => {
+test("the simulation starts from one choice: full, middle or short, each with its size, own practice time and an unseen set; the timed ones run like the test day; the own settings stay one tap away", async ({ page }) => {
   await page.goto("./");
   await page.getByTestId("door-exam").click();
-  const full = page.getByTestId("format-full"), middle = page.getByTestId("format-large"), short = page.getByTestId("format-mini");
+  const full = page.getByTestId("format-full"), middle = page.getByTestId("format-large"), short = page.getByTestId("format-mini"), facts = page.getByTestId("run-facts");
   await expect(full).toContainText("71 завдання · до");
   await expect(full).toContainText("час на кожну частину");
-  await expect(full.locator(".exam-parts li")).toHaveText([/Читання 28 завдань · \d+ хв/, /Аудіювання 28 завдань · \d+ хв/, /Письмо 3 завдання · 45 хв/, /Говоріння 12 завдань · \d+ хв/]);
+  await expect(full.locator(".exam-parts li")).toHaveText([/Читання 28 завдань · 60 хв/, /Письмо 3 завдання · 55 хв/, /Аудіювання 28 завдань · \d+ хв/, /Говоріння 12 завдань · \d+ хв/]);
   await expect(full).toContainText("ці завдання ти ще не бачив(ла)");
-  await expect(middle).toContainText("37 завдань · до 1 год 50 хв, час на кожну частину");
+  await expect(middle).toContainText(/37 завдань · до 1 год \d+ хв, час на кожну частину/);
   await expect(short).toContainText("без таймера");
-  await expect(page.locator("main")).toContainText("Часу на частини OPH не публікує, тож тут він навчальний.");
-  await expect(page.locator("main")).toContainText("не офіційний YKI");
+  await expect(facts).toContainText("частини починаєш ти, між ними є перерва; аудіювання й говоріння йдуть самі");
+  await expect(facts).toContainText("Інший час і порядок частин ще не опубліковано, тут вони наші.");   // known and own are told apart
+  await expect(facts).toContainText("не офіційний YKI");
   await expect(page.getByLabel("Скільки разів можна слухати запис")).toBeHidden();             // the settings are folded: nothing to decide before the start
   expect(await serious(page)).toEqual([]);
-
   await page.getByRole("button", { name: "Почати середню" }).click();
-  const ohjeet = page.locator("main");
-  await expect(ohjeet).toContainText("Puhumisen osassa et voi palata edelliseen tehtävään.");
+  await expect(page.locator("main")).toContainText("Aloitat jokaisen osan itse.");
   await page.getByRole("button", { name: "Aloita", exact: true }).click();
-  await expect(page.getByText("Tehtävä 1 / 37")).toBeVisible();
-  await expect(page.getByTestId("exam-rules")).toContainText("Правила цієї спроби");
-  await next(page).click();
-  await expect(page.getByText("Tehtävä 2 / 37")).toBeVisible();
-  await expect(page.getByRole("button", { name: "Edellinen" })).toBeEnabled();                 // inside reading the learner may go back
-  for (let n = 3; n <= 13; n++) await next(page).click();
-  await expect(page.getByText("Tehtävä 13 / 37")).toBeVisible();
-  await expect(page.getByRole("button", { name: "Kuuntele äänite (jäljellä 2)" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Edellinen" })).toBeDisabled();                // the reading part is closed
-  for (let n = 14; n <= 30; n++) await next(page).click();
-  await expect(page.getByText("Tehtävä 30 / 37")).toBeVisible();
-  await expect(page.getByRole("button", { name: "Edellinen" })).toHaveCount(0);                // speaking: only forward
-});
-
-test("the full simulation, from the first text to the results (EXAM-02, EXAM-PILLAR-06): 28 questions on five texts, 28 on six recordings, three texts to write, then the told story, a conversation that speaks, situations and an opinion; two points of 56 for two right answers, and no example or key before the end", async ({ page }) => {
-  test.setTimeout(240_000);
-  const set = JSON.parse(readFileSync(new URL("../../../learning/exercises/b1/exam-patterns/full-sets/set-01.json", import.meta.url), "utf8"));
-  await begin(page, "Почати повну симуляцію");
-  await expect(page.locator("main")).toContainText("Keskustelussa kuulet toisen ihmisen puheenvuorot");
-  await page.getByRole("button", { name: "Aloita", exact: true }).click();
-  const at = (n: number) => expect(page.getByText(`Tehtävä ${n} / 71`)).toBeVisible();
-  /** Answers with the option the bank calls right (`right`), or leaves the task empty. */
-  const choose = async (q: { type: string; options_fi?: string[]; correct_index?: number; answer?: boolean }) =>               // by its text: the options stand in another order on the sheet
-    page.locator(".choices-set").getByLabel(q.type === "true_false" ? (q.answer ? "Oikein" : "Väärin") : q.options_fi![q.correct_index!]!, { exact: true }).check();
-  const reading = set.reading.flatMap((u: { questions: object[] }) => u.questions), listening = set.listening.flatMap((u: { questions: object[] }) => u.questions);
-  expect([reading.length, listening.length]).toEqual([28, 28]);
-  const heard = 29 + listening.findIndex((q: { type: string }) => q.type !== "open");             // the first question on a recording that has options
-  for (let n = 1; n <= 28; n++) { await at(n); if (n === 1) await choose(reading[0]); await next(page).click(); }
-  for (let n = 29; n <= 56; n++) { await at(n); if (n === heard) await choose(listening[n - 29]); if (n === 30) await expect(page.locator(".exam-passage")).toHaveCount(0); await next(page).click(); }
-  for (let n = 57; n <= 59; n++) { await at(n); await page.getByRole("textbox").fill("Hei! Kiitos viestistä. Tulen mielelläni."); await next(page).click(); }
-  await at(60);                                                                                  // the told story: one of two topics, each on its own line
-  expect((await page.locator(".exam-prompt").innerText()).split("\n").length).toBeGreaterThan(2);
-  await next(page).click();
-  await expect(page.locator(".exam-talk")).toBeVisible();                                     // the conversation is one sheet: the other person speaks
-  await expect(page.getByText(set.speaking.find((u: { kind: string }) => u.kind === "dialogue").turns[0].line_fi)).toHaveCount(0);
-  await expect(page.getByText(/ключ:|Можлива відповідь|Правильно/)).toHaveCount(0);
-  for (let n = 61; n <= 70; n++) { await at(n); await next(page).click(); }                       // five turns, five situations, then the opinion
-  await at(71);
-  await page.getByRole("button", { name: "Lopeta koe" }).click(); await page.getByRole("button", { name: "Lopeta koe" }).click();
-  await expect(page.getByRole("heading", { name: /Tulokset/ })).toBeFocused();
-  await expect(part(page, "reading").getByTestId("exam-points-n")).toHaveText(/^1 з \d+$/);
-  await expect(part(page, "listening").getByTestId("exam-points-n")).toHaveText(/^1 з \d+$/);
-  expect(await page.locator("main").innerText()).not.toMatch(NO_LEVEL);
-  expect(await serious(page)).toEqual([]);
+  await expect(page.getByTestId("run-intro")).toContainText("Aika alkaa, kun aloitat osan.");
 });
 
 test("results: points per part, weak spots and at most three things to improve, each opening an exercise of that part; the own check of writing and speaking is kept; no level, percentage or forecast", async ({ page }) => {

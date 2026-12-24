@@ -1,7 +1,7 @@
 import "fake-indexeddb/auto";
 import { describe, expect, it } from "vitest";
 import { createActor, waitFor } from "xstate";
-import { finishSession, scoreSession, voiceEvidenceOf, type SpeakingReceipt } from "@hospodar/domain";
+import { finishSession, runChoices, scoreSession, voiceEvidenceOf, type SpeakingReceipt } from "@hospodar/domain";
 import { createExamMachine, type VoiceCleanup } from "./examMachine.ts";
 import { createExamRepository, type ExamRepository } from "../storage/examRepository.ts";
 import { StorageError } from "../storage/learnerRepository.ts";
@@ -53,6 +53,43 @@ describe("EXAM machine (XState) over the parity-tested domain policies", () => {
     a.send({ type: "GOTO", index: first - 1, now: T0 + 60_000 });
     await settled(a);
     expect(a.getSnapshot().context.session!.index).toBe(first);
+  });
+  it("a run like the test day (EXAM-PILLAR-01/04): a part waits for its start and only then runs its clock; no answer before it, no way back in listening, and a reload keeps the order and the started part", async () => {
+    const name = db(), a = await boot(createExamRepository(name));
+    a.send({ type: "START", blueprintId: ids[0]!, minutes: 0, now: T0, sessionId: "sess-run", practiceChoices: runChoices({ reading: 10, writing: 55 }) });
+    await settled(a);
+    const at = () => a.getSnapshot().context, items = at().items;
+    expect([...new Set(items.map(i => i.skill))]).toEqual(["reading", "writing", "listening", "speaking"]);
+    const first = items[0]!;
+    a.send({ type: "ANSWER", itemId: first.id, value: "1", now: T0 + 1000 });
+    a.send({ type: "GOTO", index: 1, now: T0 + 1500 });
+    await settled(a);
+    expect([at().session!.answers[first.id], at().session!.index]).toEqual([undefined, 0]);          // the part has not begun
+    a.send({ type: "TICK", now: T0 + 3_600_000, elapsedMs: 3_600_000 });
+    await settled(a);
+    expect([at().session!.index, at().session!.partClock?.reading]).toEqual([0, undefined]);         // a pause before a part costs nothing
+    const T1 = T0 + 3_600_000;
+    a.send({ type: "PART_START", now: T1 });
+    await settled(a);
+    a.send({ type: "ANSWER", itemId: first.id, value: "1", now: T1 + 1000 });
+    const writing = items.findIndex(i => i.skill === "writing"), listening = items.findIndex(i => i.skill === "listening");
+    a.send({ type: "TICK", now: T1 + 11 * 60_000, elapsedMs: 11 * 60_000 });
+    await settled(a);
+    expect([at().session!.index, at().session!.answers[first.id], at().session!.partClock?.writing]).toEqual([writing, "1", undefined]);   // the time ran out: the next part waits for its own start
+    a.send({ type: "PART_START", now: T1 + 12 * 60_000 });
+    await settled(a);
+    a.send({ type: "GOTO", index: listening, now: T1 + 13 * 60_000 });
+    await settled(a);
+    a.send({ type: "PART_START", now: T1 + 14 * 60_000 });
+    await settled(a);
+    a.send({ type: "GOTO", index: listening + 1, now: T1 + 15 * 60_000 });
+    await settled(a);
+    a.send({ type: "GOTO", index: listening, now: T1 + 15 * 60_000 });
+    await settled(a);
+    expect(at().session!.index).toBe(listening + 1);
+    const b = await boot(createExamRepository(name));
+    expect(b.getSnapshot().context.items.map(i => i.id)).toEqual(items.map(i => i.id));
+    expect([b.getSnapshot().context.session!.index, Boolean(b.getSnapshot().context.session!.partClock?.listening)]).toEqual([listening + 1, true]);
   });
   it("C-04 / EXAM-05: slow navigation stays on the old task until verified; reload before ACK sees old task", async () => {
     const name = db(), actual = createExamRepository(name);

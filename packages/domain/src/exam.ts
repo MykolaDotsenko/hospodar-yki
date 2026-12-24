@@ -132,8 +132,11 @@ export interface PracticeChoices {
   partMinutes?: Partial<Record<ExamSkill, number>>;
   /** Optional: no way back inside the speaking part, also when other parts allow it (OPH says so of the computer test). */
   speakingForward?: boolean;
+  /** Optional: the attempt runs like a test day (examRun.ts): a page per text or recording, parts started one by one,
+   *  recordings and speaking tasks that run by themselves. */
+  likeExam?: boolean;
 }
-export const PART_MINUTES_OPTIONS = Object.freeze([10, 15, 20, 30, 45, 60] as const);
+export const PART_MINUTES_OPTIONS = Object.freeze([10, 15, 20, 30, 45, 55, 60] as const);
 const validPartMinutes = (m: unknown) => !!m && typeof m === "object" && !Array.isArray(m) &&
   Object.entries(m).every(([k, v]) => ["reading", "listening", "writing", "speaking"].includes(k) && (PART_MINUTES_OPTIONS as readonly unknown[]).includes(v));
 export const PRACTICE_PLAY_OPTIONS = Object.freeze(["unlimited", 2, 1] as const);
@@ -144,7 +147,7 @@ export function validPracticeChoices(x: unknown): x is PracticeChoices {
   const optional = keys.filter(k => !["plays", "backAllowed", "reviewScreen"].includes(k));
   return (PRACTICE_PLAY_OPTIONS as readonly unknown[]).includes(c.plays) && typeof c.backAllowed === "boolean" && typeof c.reviewScreen === "boolean" &&
     keys.length === 3 + optional.length && optional.every(k => (k === "sectionLock" && typeof c.sectionLock === "boolean") || (k === "partMinutes" && validPartMinutes(c.partMinutes)) ||
-      (k === "speakingForward" && typeof c.speakingForward === "boolean"));
+      ((k === "speakingForward" || k === "likeExam") && typeof c[k] === "boolean"));
 }
 const SESSION_ID = /^[a-zA-Z0-9_-]{3,60}$/;
 const TASK_ID = /^[a-z0-9_-]{1,110}$/i;

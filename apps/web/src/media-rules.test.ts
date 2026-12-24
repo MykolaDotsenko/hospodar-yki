@@ -77,7 +77,9 @@ const TASK_PLAYERS: { file: string; contexts: MediaContext[]; e2e: string; count
   // finish, a partner's line of a conversation again
   { file: "screens/ExamScreen.tsx", contexts: ["exam", "learn-after"], e2e: `${E2E} EXAM listening`, count: 3 },
   // the partner's line in a conversation of the simulation: no controls; it sounds once per turn, then the answer is recorded
-  { file: "screens/ExamTalk.tsx", contexts: ["exam"], e2e: `${E2E} EXAM conversation` },
+  { file: "screens/ExamTalk.tsx", contexts: ["exam"], e2e: `${E2E} EXAM conversation`, count: 2 },
+  // the listening part of a run like the test day: started by the learner, then every recording twice by itself, no controls
+  { file: "screens/ExamRun.tsx", contexts: ["exam"], e2e: `${E2E} EXAM listening part` },
   // the review after a finished rehearsal: the recording once more, from the place of an answer on the learner's press
   { file: "screens/ExamReview.tsx", contexts: ["learn-after"], e2e: `${E2E} rehearsal review` },
   // the read-aloud recording of a library text: by ear before the text (outside the task — the answers are reading
@@ -109,6 +111,8 @@ const PLAY_CALLS: Record<string, RegExp> = {
   "screens/CallRun.tsx": /function play\(i: number\)[\s\S]*?a\.play\(\)/,
   // the conversation of the simulation: the learner's press starts it, each later line follows the own answer
   "screens/ExamTalk.tsx": /function playLine\(\)[\s\S]*?a\.play\(\)/,
+  // the listening part of a run: «Aloita osa» or «Jatka osaa» starts it, then it follows the steps the learner was told about
+  "screens/ExamRun.tsx": /function play\(n: 1 \| 2\)[\s\S]*?a\.play\(\)/,
   "ui/ListenOnce.tsx": /function play\(\)[\s\S]*?a\.play\(\)/,
   "ui/PassageButton.tsx": /function play\(\)[\s\S]*?a\.play\(\)/,
   "screens/ExamScreen.tsx": /const start = \(\) => \{[\s\S]*?onPlayed\(\);[\s\S]*?a\.play\(\)/,
@@ -154,8 +158,11 @@ describe("media rules on every screen with audio or video (docs/29 stage 3)", ()
     expect(read("screens/DictoglossRun.tsx")).toMatch(/onClick=\{play\}/);
     expect(read("ui/EchoPlayer.tsx")).toMatch(/onClick=\{play\}/);
     expect(read("screens/CallRun.tsx").match(/\bplay\(at(?: \+ 1)?\)/g)).toHaveLength(4);                              // the start, the next line, once more, after a failure: each from a button of the call
-    expect(read("screens/ExamTalk.tsx").match(/\bplayLine\b/g)).toHaveLength(4);                                          // its definition, the start, the turn after an own answer, «hear the line only»
-    expect(read("screens/ExamTalk.tsx")).toMatch(/if \(goOn\.current\) \{ goOn\.current = false; playLine\(\); \}/);
+    expect(read("screens/ExamTalk.tsx").match(/\bplayLine\b/g)).toHaveLength(4);                                          // its definition, the turn in hand, «hear the line only» (a conversation and a run)
+    expect(read("screens/ExamTalk.tsx")).toMatch(/if \(goOn\.current\) \{ goOn\.current = false; begin\(\); \}/);
+    expect(read("screens/ExamTalk.tsx").match(/\bbegin\(\)/g)).toHaveLength(4);                                         // its definition, the learner's start, the start of the part, the turn after an own answer
+    expect(read("screens/ExamRun.tsx").match(/\bplay\([^)]*\)/g)).toHaveLength(6);                                          // each inside the started part or from «Yritä uudelleen»
+    expect(read("screens/ExamRun.tsx").match(/onClick=\{begin\}/g)).toHaveLength(2);                                      // «Aloita osa» and «Jatka osaa» only
     expect(read("screens/ListeningScreen.tsx")).toMatch(/s\.phase === "review"[\s\S]*?onClick=\{\(\) => playFrom\(/);   // only a button, only after the answers
     expect(read("screens/ExamReview.tsx")).toMatch(/onClick=\{\(\) => from\(/);
     expect(read("screens/ExamScreen.tsx")).toMatch(/onClick=\{start\}/);
