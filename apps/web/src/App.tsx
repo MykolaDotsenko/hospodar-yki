@@ -55,7 +55,7 @@ import { PlaceScreen } from "./screens/PlaceScreen.tsx";
 import { CourseScreen, COURSE_STEP_UK, unitName } from "./screens/CourseScreen.tsx";
 import { SKILL_UK } from "./ui/MissionChrome.tsx";
 import { YkiPrepScreen } from "./screens/YkiPrepScreen.tsx";
-import { isPart, partMark, partOfMark, partSteps, partTarget, PLAN_MARK } from "./content/ykiParts.ts";
+import { DAY_MARK, DAY_PAGE, isPart, partMark, partOfMark, partSteps, partTarget, PLAN_MARK } from "./content/ykiParts.ts";
 import { courseUnit, courseUnits } from "./content/course.ts";
 import { NotReviewedYet } from "./screens/NotReviewedYet.tsx";
 import { IN_RELEASE } from "./content/release.ts";
@@ -172,9 +172,9 @@ export function App({ repository, examRepository, voiceStore, wordStore, markUrl
   const scenarioBack = scenarioNote ? { label: "Назад до справи", go: () => { setPlace(place); goTo("place"); } } : undefined;
   const unit = courseUnit(courseFrom), unitStep = unit && startId ? unit.steps.findIndex(s => s.tasks.some(t => t.id === startId)) : -1;
   // «Підготовка до YKI»: the same mark names the exam part a task or a rehearsal was opened from.
-  const prep = partOfMark(courseFrom);
-  const section = view === "exam" || view === "yki" ? view : NO_SECTION.includes(view) ? null : prep ? "yki" : "learn";
-  const courseBack = unit ? { label: "Назад до блоку", go: () => goTo("course", unit.id) } : prep ? { label: "Назад до підготовки", go: () => goTo("yki", prep) } : undefined;
+  const prep = partOfMark(courseFrom), fromDay = courseFrom === DAY_MARK;
+  const section = view === "exam" || view === "yki" ? view : NO_SECTION.includes(view) ? null : prep || fromDay ? "yki" : "learn";
+  const courseBack = unit ? { label: "Назад до блоку", go: () => goTo("course", unit.id) } : prep ? { label: "Назад до підготовки", go: () => goTo("yki", prep) } : fromDay ? { label: "Назад до дня іспиту", go: () => goTo("yki", DAY_PAGE) } : undefined;
   const taskBack = scenarioBack ?? courseBack;
   // Research mode only (opt-in): active time on study screens, counted on this device (domain research.ts).
   useStudyMeter(EMPTY_IN_RELEASE[view] ? null : STUDY_AREA[view] ?? null);
@@ -324,6 +324,10 @@ export function App({ repository, examRepository, voiceStore, wordStore, markUrl
           <p className="plan-back scenario-banner" role="note" data-testid="yki-banner"><strong>Підготовка до YKI · {SKILL_UK[prep]}.</strong>{" "}
             <button type="button" className="link-btn" onClick={courseBack!.go}>Назад до частини</button></p>
         )}
+        {fromDay && startId && view !== "home" && view !== "yki" && (
+          <p className="plan-back scenario-banner" role="note" data-testid="yki-banner"><strong>Підготовка до YKI · День іспиту.</strong>{" "}
+            <button type="button" className="link-btn" onClick={courseBack!.go}>Назад до сторінки</button></p>
+        )}
         {loadError && <p className="feedback error" role="alert">Не вдалося прочитати локальний прогрес ({loadError}). Навчання працює, але нічого не буде збережено.</p>}
         {view === "home" && IN_RELEASE && (
           <p className="feedback" role="status" data-testid="release-notice">Збірка випуску: завдань у ній зараз {RELEASED_TASKS}.
@@ -341,10 +345,11 @@ export function App({ repository, examRepository, voiceStore, wordStore, markUrl
             note ? { place: places.find(p => p.id === place)?.title_uk ?? "", text: note } : null)} />}
         {view === "course" && !EMPTY_IN_RELEASE.course && snapshot && <CourseScreen unitId={startId} state={snapshot.state} goals={goals} onGoals={setGoals} onHome={() => goTo("home")}
           onUnit={id => goTo("course", id)} onTask={(t, id) => goTo(t.view, t.id, false, null, id)} />}
-        {view === "yki" && !EMPTY_IN_RELEASE.yki && snapshot && <YkiPrepScreen part={isPart(startId) ? startId : null} state={snapshot.state} goals={goals} onGoals={setGoals} history={examCycle?.history ?? null} onHome={() => goTo("home")}
+        {view === "yki" && !EMPTY_IN_RELEASE.yki && snapshot && <YkiPrepScreen part={isPart(startId) ? startId : null} day={startId === DAY_PAGE} state={snapshot.state} goals={goals} onGoals={setGoals} history={examCycle?.history ?? null} onHome={() => goTo("home")}
           onPart={part => goTo("yki", part)} onTask={(t, part) => goTo(t.view, t.id, false, null, partMark(part))}
           onRehearse={part => goTo("exam", null, false, null, part ? partMark(part) : PLAN_MARK)}
-          core={EMPTY_IN_RELEASE.words || !words.loaded ? null : { words: allWords, open: () => goTo("words", "core") }} />}
+          core={EMPTY_IN_RELEASE.words || !words.loaded ? null : { words: allWords, open: () => goTo("words", "core") }}
+          onDay={() => goTo("yki", DAY_PAGE)} onDayBriefs={id => goTo("briefs", id, false, null, DAY_MARK)} onDayWords={EMPTY_IN_RELEASE.words ? null : () => goTo("words", "set:examday", false, null, DAY_MARK)} />}
         {view === "words" && snapshot && (words.failed ? <p className="feedback error" role="alert">Словник не вдалося прочитати. Нічого не змінено. <button type="button" className="btn secondary" onClick={() => void words.reload()}>Спробувати ще раз</button></p>
           : words.loaded ? <Suspense fallback={loadingScreen}><WordsScreen page={startId} go={id => goTo("words", id)} words={allWords} own={words.byId} unreadable={words.unreadable} store={wordStore} onWords={words.reload}
             repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} /></Suspense> : loadingScreen)}

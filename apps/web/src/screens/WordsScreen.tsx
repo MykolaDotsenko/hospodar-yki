@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { localDate, PLACE_IDS, wordKey, wordReady, wordsDue, WORD_SESSION_SIZE, type PlaceId, type StudyWord } from "@hospodar/domain";
-import { entryInput, instructionWords, linkWords, lookUp, THEME_WORDS, themeVocabulary, themeWords, THINGS, type InstructionGroup, type LexiconEntry, type LinkGroup } from "../content/lexicon.ts";
+import { entryInput, examDayWords, instructionWords, linkWords, lookUp, THEME_WORDS, themeVocabulary, themeWords, THINGS, type InstructionGroup, type LexiconEntry, type LinkGroup } from "../content/lexicon.ts";
 import { withoutMarked } from "../content/myWords.ts";
 import { hearable } from "../content/wordAudio.ts";
 import { places } from "../content/places.ts";
@@ -38,6 +38,8 @@ export function WordsScreen({ page, go, onHome, unreadable, ...p }: StudyProps &
   if (page === "sets") return <Sets words={p.words} open={x => go(at("set", x))} onList={list} />;
   if (page === INSTRUCTION_SET) return <WordSet key={id} title="Слова завдань та інструкцій" lead="Цими словами формулюють завдання. Коли вони знайомі, увага лишається на самій відповіді. Познач ті, яких іще не знаєш."
     groups={INSTRUCTION_GROUPS.map(g => ({ title: g.title, entries: instructionWords(g.id) }))} {...p} back={{ label: "Інші теми", go: () => go("sets") }} onLearn={() => go("learn")} />;
+  if (page === DAY_SET) return <WordSet key={id} title="Слова дня іспиту" lead="Ці слова чутно й видно в день іспиту: у листі від місця проведення, на дверях, від наглядачів."
+    groups={dayGroups()} {...p} back={{ label: "Інші теми", go: () => go("sets") }} onLearn={() => go("learn")} />;
   if (page === LINK_SET) return <WordSet key={id} title="Слова, що зв'язують думки" lead="Без цих слів речення стоять окремо. Познач кілька, а потім використай їх у своєму тексті чи розповіді."
     groups={LINK_GROUPS.map(g => ({ title: g.title, entries: linkWords(g.id) }))} {...p} back={{ label: "Інші теми", go: () => go("sets") }} onLearn={() => go("learn")} />;
   if (part === "set" && PLACE_IDS.some(x => x === id)) return <ThemeSet key={id} place={id as PlaceId} {...p} onSets={() => go("sets")} onLearn={() => go("learn")} />;
@@ -178,18 +180,19 @@ function WordPage({ word, own, store, onWords, repository, snapshot, onSaved, on
   );
 }
 
-const INSTRUCTION_SET = "set:instructions", LINK_SET = "set:links";
+const INSTRUCTION_SET = "set:instructions", LINK_SET = "set:links", DAY_SET = "set:examday";
+const dayGroups = () => { const { before, there } = examDayWords(); return [{ title: "Запис, документ, час", entries: before }, { title: "На місці й після іспиту", entries: there }]; };
 const LINK_GROUPS: { id: LinkGroup; title: string }[] = [{ id: "because", title: "Причина, наслідок, мета" }, { id: "contrast", title: "Протиставлення й умова" }, { id: "add", title: "Доповнення й уточнення" }, { id: "time", title: "Порядок подій" }, { id: "attitude", title: "Ставлення й оцінка" }];
 const INSTRUCTION_GROUPS: { id: InstructionGroup; title: string }[] = [{ id: "answer", title: "Що треба зробити" }, { id: "task", title: "З чого складається завдання" }, { id: "conditions", title: "Час, запис і порядок" }];
 
-function Sets({ words, open, onList }: { words: readonly StudyWord[]; open: (id: PlaceId | "instructions" | "links") => void; onList: () => void }) {
+function Sets({ words, open, onList }: { words: readonly StudyWord[]; open: (id: PlaceId | "instructions" | "links" | "examday") => void; onList: () => void }) {
   const have = inDictionary(words), mineOf = (set: readonly LexiconEntry[]) => set.filter(e => have(e.fi)).length;
-  const more = [{ id: "links", title: "Слова, що зв'язують думки", set: LINK_GROUPS.flatMap(g => linkWords(g.id)) }, { id: "instructions", title: "Слова завдань та інструкцій", set: INSTRUCTION_GROUPS.flatMap(g => instructionWords(g.id)) }] as const;
+  const more = [{ id: "links", title: "Слова, що зв'язують думки", set: LINK_GROUPS.flatMap(g => linkWords(g.id)) }, { id: "instructions", title: "Слова завдань та інструкцій", set: INSTRUCTION_GROUPS.flatMap(g => instructionWords(g.id)) }, { id: "examday", title: "Слова дня іспиту", set: dayGroups().flatMap(g => g.entries) }] as const;
   return (
     <section className="panel" aria-labelledby="wset-title">
       <Eyebrow accent="reading">Мій словник</Eyebrow>
       <h1 id="wset-title" tabIndex={-1}>Готові набори за темами</h1>
-      <p>Дев'ять тем іспиту: дієслова, іменники, прикметники, предмети з фото та фрази. Окремо — слова, що зв'язують думки, і слова завдань. Кожне має речення.</p>
+      <p>Дев'ять тем іспиту: дієслова, іменники, прикметники, предмети з фото та фрази. Окремо — слова, що зв'язують думки, слова завдань і слова дня іспиту. Кожне має речення.</p>
       <ul className="choices">
         {places.map(pl => { const set = themeWords(pl.id), mine = mineOf(set);
           return set.length > 0 && <li key={pl.id}><button type="button" className="choice" onClick={() => open(pl.id)}><span>{pl.title_uk}</span>

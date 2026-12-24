@@ -222,3 +222,42 @@ test("«Цей тиждень»: the learner's own pace counts new work by week,
   await expect(page.getByTestId("yki-banner")).toContainText("Письмо.");
   await expect(page.getByRole("heading", { name: /Можлив(ий|і) лист/ })).toBeVisible();   // the finished set, with its letters to read again
 });
+
+test("«День іспиту» (yki-constructive-alignment, digital-task-literacy, YKI-FID-02): the official rules of the day with their date and what they do not say, first under the date when the exam is near; its announcements and words lead back here", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2026-12-24T10:00:00"));
+  await page.setViewportSize({ width: 390, height: 844 });
+  await open(page);
+  await page.getByTestId("yki-day-page").click();
+  await expect(page.getByRole("heading", { name: "День іспиту", level: 1 })).toBeFocused();
+  await expect(page.getByRole("heading", { level: 2 })).toHaveText(["Заздалегідь", "Візьми з собою", "Під час іспиту", "Після іспиту", "Зрозуміти оголошення цього дня"]);
+  const sheet = page.locator("section.panel");
+  await expect(sheet).toContainText("Водійські права, електронне посвідчення й фото документа не підходять");
+  await expect(sheet).toContainText("Чого ми не знаємо.");
+  await expect(sheet).toContainText("Перевірено 24.12.2026");
+  await expect(sheet.getByRole("link", { name: /Ennen YKI-testiä/ })).toHaveAttribute("href", "https://www.oph.fi/fi/koulutus-ja-tutkinnot/ennen-yki-testia");
+  expect(await serious(page)).toEqual([]);
+  // The recordings open with the way back to this page; the phone's Back does the same.
+  await page.getByTestId("yki-day-briefs").click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Запис 1 з 3: оголошення");
+  await expect(page.locator("section.panel")).toContainText("Навчання · День мовного тесту");
+  await expect(page.getByTestId("yki-banner")).toContainText("День іспиту");
+  await press(page, "Назад до сторінки");
+  await expect(page.getByRole("heading", { name: "День іспиту", level: 1 })).toBeVisible();
+  await page.getByTestId("yki-day-words").click();
+  await expect(page.getByRole("heading", { name: "Слова дня іспиту", level: 1 })).toBeVisible();
+  await expect(page.locator(".word-set").first()).toContainText("henkilöllisyystodistus");
+  await page.goBack();
+  await expect(page.getByRole("heading", { name: "День іспиту", level: 1 })).toBeVisible();
+  await press(page, "До всіх частин");
+  // Far from the exam the page stands among the rest; two weeks before it, right under the date.
+  const top = async (id: string) => (await page.getByTestId(id).boundingBox())!.y;
+  await page.getByTestId("yki-day").click();
+  await page.getByRole("radio", { name: /13\.02\.2027/ }).check();
+  await press(page, "Зберегти");
+  expect(await top("yki-day-page")).toBeGreaterThan(await top("yki-speaking"));
+  await page.clock.setFixedTime(new Date("2027-01-30T10:00:00"));
+  await page.reload();
+  await page.getByTestId("nav-yki").click();
+  expect(await top("yki-day-page")).toBeLessThan(await top("yki-reading"));
+  await expect(page.getByTestId("yki-day-page")).toHaveCount(1);
+});

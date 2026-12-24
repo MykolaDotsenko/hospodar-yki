@@ -28,12 +28,15 @@ export interface PartSource { title: string; url: string }
 interface StoredStep { id: string; title_uk: string; why_uk: string }
 export interface YkiPartText { id: string; skill: YkiSkill; facts_uk: string[]; watch_uk: string[]; unknown_uk: string; steps: StoredStep[]; rehearsal_uk: string; sources: PartSource[] }
 export interface YkiGeneralText { id: string; facts_uk: string[]; unknown_uk: string; sources: PartSource[] }
-type Stored = YkiPartText | YkiGeneralText;
+/** The day itself: what the official pages say to do before it, to bring, to keep to and to expect after it. */
+export interface YkiDayText { id: string; checked_on: string; sections: { id: string; title_uk: string; items_uk: string[] }[]; unknown_uk: string; sources: PartSource[] }
+type Stored = YkiPartText | YkiGeneralText | YkiDayText;
 
 const items = learnerPool((plan as unknown as { items: Stored[] }).items);
 export const officialDays = (plan as unknown as { official_days: OfficialExamDay[] }).official_days;
 export const checkedOn = (plan as { checked_on: string }).checked_on;
-export const ykiGeneral = items.find((i): i is YkiGeneralText => !("skill" in i)) ?? null;
+export const ykiGeneral = items.find((i): i is YkiGeneralText => i.id === "yki-prep-general") ?? null;
+export const ykiDay = items.find((i): i is YkiDayText => i.id === "yki-prep-day") ?? null;
 export const ykiPart = (skill: YkiSkill): YkiPartText | null => items.find((i): i is YkiPartText => "skill" in i && i.skill === skill) ?? null;
 
 export type PartView = CourseView | "library";
@@ -79,5 +82,10 @@ const FROM = "yki-";
 export const partMark = (skill: YkiSkill): string => `${FROM}${skill}`;
 /** The rehearsal of every part of the plan, opened from the hub. */
 export const PLAN_MARK = `${FROM}plan`;
+/** «День іспиту»: its page in the app's history, and the mark of a task opened from it. */
+export const DAY_PAGE = "day";
+export const DAY_MARK = `${FROM}${DAY_PAGE}`;
+/** The recordings of that day; null where this build has no such set. */
+export const dayBriefs = briefSets.find(s => s.id === "br-examday") ?? null;
 export const partOfMark = (mark: string | null | undefined): YkiSkill | null => YKI_SKILLS.find(s => partMark(s) === mark) ?? null;
 export const isPart = (id: string | null | undefined): id is YkiSkill => YKI_SKILLS.some(s => s === id);

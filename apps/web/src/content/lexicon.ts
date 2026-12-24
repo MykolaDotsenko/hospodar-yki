@@ -81,7 +81,7 @@ const objects = learnerPool((objectWords as unknown as { items: ObjectWord[] }).
  * only: no simulator task is quoted here.
  */
 interface InstructionWord { id: string; group: InstructionGroup; word_fi: string; meaning_uk: string; sentence_fi: string; mark_fi: string; sentence_uk: string }
-export type InstructionGroup = "answer" | "task" | "conditions";
+export type InstructionGroup = "answer" | "task" | "conditions" | "day";
 const instructionItems = learnerPool((instructionBank as unknown as { items: InstructionWord[] }).items);
 const instructionEntry = (i: InstructionWord): LexiconEntry => ({
   ref: i.id, fi: i.word_fi, uk: i.meaning_uk, sentence_fi: i.sentence_fi, sentence_uk: i.sentence_uk, mark: i.mark_fi, photoId: null,
@@ -166,6 +166,9 @@ for (const [i, entry] of [...themeItems.map(i => [i, themeEntry(i)] as const), .
 
 /** The entry of exactly this word or form, or null. */
 export const lookUp = (fi: string): LexiconEntry | null => byForm.get(wordKey(fi)) ?? null;
+/** The words of the exam day: a document, the time and the registration are taught in other sets already; the rest is the group «day». */
+const DAY_KNOWN = ["henkilöllisyystodistus", "voimassa", "ajoissa", "myöhästyä", "ilmoittautua", "perua"];
+export const examDayWords = (): { before: LexiconEntry[]; there: LexiconEntry[] } => ({ before: DAY_KNOWN.map(lookUp).filter(e => e !== null), there: instructionWords("day") });
 /** A meaning as it is searched: small letters, no apostrophes or stress marks, no notes in brackets. */
 const meaning = (uk: string) => uk.normalize("NFD").replace(/\u0301/g, "").normalize("NFC").toLocaleLowerCase("uk").replace(/['’ʼ]/g, "").replace(/\([^)]*\)/g, " ").trim();
 /**

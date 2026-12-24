@@ -3,7 +3,7 @@ import { CORE_GROUPS, CORE_ROUND, markAt, newOwnWord, PLACE_IDS, validOwnWord, w
 import { examBlueprints, itemsFor } from "./exam.ts";
 import exam from "../../../../learning/exercises/b1/exam-patterns/mini-rehearsals-v1.json";
 import newsWords from "../../../../knowledge/dictionaries/b1/frequency/yle-news-top10000-v1.1.1.tsv?raw";
-import { coreEntry, coreItems, entryInput, instructionWords, lexicon, linkWords, lookUp, MARKS, suggest, THEME_WORDS, themeVocabulary, themeWords, THINGS, wordGrammar } from "./lexicon.ts";
+import { coreEntry, coreItems, entryInput, examDayWords, instructionWords, lexicon, linkWords, lookUp, MARKS, suggest, THEME_WORDS, themeVocabulary, themeWords, THINGS, wordGrammar } from "./lexicon.ts";
 import { isThingPhoto, photoOf, pictures, wordPhotos } from "./media.ts";
 
 const NOW = new Date("2026-12-23T10:00:00");
@@ -94,7 +94,7 @@ describe("the app's own words for «Мій словник»", () => {
   });
 
   it("the words tasks are worded with are a set of their own (EXAM-05): translated, found by their form, in no theme, and quoting no simulator task", () => {
-    const groups = (["answer", "task", "conditions"] as const).map(instructionWords), set = groups.flat();
+    const groups = (["answer", "task", "conditions", "day"] as const).map(instructionWords), set = groups.flat();
     for (const g of groups) expect(g.length).toBeGreaterThanOrEqual(8);
     expect(set.map(e => e.fi)).toEqual(expect.arrayContaining(["perustella", "vaihtoehto", "väittämä", "tehtävänanto", "enintään", "vähintään"]));
     const tasks = [...examBlueprints.flatMap(b => itemsFor(b.id)).flatMap(i => [i.prompt, i.passage ?? ""])].join(" ");
@@ -105,6 +105,9 @@ describe("the app's own words for «Мій словник»", () => {
       expect(tasks, e.fi).not.toContain(e.sentence_fi);
     }
     expect(lookUp("perustele")).toMatchObject({ fi: "perustella", from: "Слова завдань" });
+    const day = examDayWords();                                                // the exam day: six words other sets teach already, and its own
+    expect(day.before.map(e => e.fi)).toEqual(["henkilöllisyystodistus", "voimassa", "ajoissa", "myöhästyä", "ilmoittautua", "perua"]);
+    expect(day.there.map(e => e.fi)).toEqual(expect.arrayContaining(["valvoja", "testipaikka", "kielletty", "todistus"]));
   });
 
   it("the core words (R8-16) are common words no other set has: a sentence with a translation, the forms a verb needs, six groups by frequency, no simulator text", () => {

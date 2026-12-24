@@ -632,7 +632,7 @@
                 {
                   "term_fi": "todistukset",
                   "gloss_uk": "свідоцтва",
-                  "base_uk": "todistus — свідоцтво, посвідка"
+                  "base_uk": "todistus — свідоцтво; довідка"
                 },
                 {
                   "term_fi": "pähkinäallergia",
@@ -870,8 +870,8 @@
       },
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-lukeminen",
-        "content_hash": "sha256:db7a1072afc48cb551724c59a28a79c8b1ccd178cedf6ba94308f74f2a10af10"
+        "round": "2026-12-24-paiva",
+        "content_hash": "sha256:6ba429264b8a8928c86144f9d10d84b02cbeac4ce1803e436308fdbff5a65308"
       }
     },
     {

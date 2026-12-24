@@ -1422,3 +1422,12 @@ Screens were rendered as a learner preparing for YKI would see them; what looked
 - **The last days:** when a new set can no longer return before the exam, the count goes away. The page then offers what came back, next a known task that was not run for the longest time, and else a finished set to look through. The parts take turns by the day. Until now the page advised against new work in that week and opened a new exercise at the same time.
 - **The next exercise first:** the dates and the plan stand behind «Дати й план». Only what cannot wait stays open: the registration from two weeks before it opens until it closes, and the last days.
 - **Limits:** the pace says nothing about how much work is enough. The evidence for such plans is mixed (`research/yki/26-four-exam-parts-preparation-2026-12.md`), and no effect was measured here.
+
+## 24.12.2026: «День іспиту» (methods `yki-constructive-alignment`, `digital-task-literacy`; YKI-FID-02)
+
+- **The page:** «Підготовка до YKI» → «День іспиту» (`#yki`, page `day`): what to do beforehand, what to bring, the rules of the day, what comes after. Every sentence is a paraphrase of two pages of Opetushallitus, with the date they were read and the links. The text is one item of `learning/plans/yki-parts-v1.json` and has its own `checked_on`.
+- **What is not known:** the official page still describes the paper test in places. The page says so and does not turn those details into rules of the digital test.
+- **When it is seen:** in the list for all parts; from 14 days before the exam day the learner chose, right under the date.
+- **Its announcements:** the set `br-examday` of «Коротко на слух», five recordings by one synthetic voice (a changed place, devices collected, a sound check, a letter that did not arrive, the end of the test). They are said to be invented. They hold nothing about the screen, the time of a part or scoring.
+- **Its words:** «Слова дня іспиту» in the dictionary: 12 new words and six that other sets teach already.
+- **Limits:** the rules may change; the learner is sent to the official page. Whether the page prevents a lost attempt was not studied.

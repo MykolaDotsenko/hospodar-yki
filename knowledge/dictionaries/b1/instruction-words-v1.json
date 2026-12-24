@@ -528,6 +528,174 @@
         "round": "2026-12-23-ohjeet",
         "content_hash": "sha256:2197d33785ba7d2c09c3bd5fd5e510b15e884cfe9804e4490c9a7ea809338230"
       }
+    },
+    {
+      "id": "iw-testipaikka",
+      "group": "day",
+      "word_fi": "testipaikka",
+      "meaning_uk": "місце проведення тесту",
+      "sentence_fi": "Testipaikka lähettää ohjeet ennen testipäivää.",
+      "mark_fi": "Testipaikka",
+      "sentence_uk": "Місце проведення надсилає вказівки ще перед днем тесту.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-paiva",
+        "content_hash": "sha256:b252f79686718be93d913f840005dce6492e8be3f893bcaa5d830c6f855c8867"
+      }
+    },
+    {
+      "id": "iw-valvoja",
+      "group": "day",
+      "word_fi": "valvoja",
+      "meaning_uk": "наглядач (наглядачка)",
+      "sentence_fi": "Jos tulee ongelma, kutsu valvoja paikalle.",
+      "mark_fi": "valvoja",
+      "sentence_uk": "Якщо виникне проблема, поклич наглядача.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-paiva",
+        "content_hash": "sha256:14ef27d5bb51d7eb0a0e233b7e550893c0ac220d0372618c8bb603e72f0aee80"
+      }
+    },
+    {
+      "id": "iw-osallistuja",
+      "group": "day",
+      "word_fi": "osallistuja",
+      "meaning_uk": "учасник (учасниця)",
+      "sentence_fi": "Kaikkien osallistujien pitää tulla ajoissa.",
+      "mark_fi": "osallistujien",
+      "sentence_uk": "Усі учасники мають прийти вчасно.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-paiva",
+        "content_hash": "sha256:9b10a4ad08ff17663d17896f870eb6859646534b927d297bd8c4bde47030c372"
+      }
+    },
+    {
+      "id": "iw-muistiinpano",
+      "group": "day",
+      "word_fi": "muistiinpano",
+      "meaning_uk": "нотатка (зазвичай у множині: muistiinpanot)",
+      "sentence_fi": "Tein muistiinpanoja paperille.",
+      "mark_fi": "muistiinpanoja",
+      "sentence_uk": "Я робив (робила) нотатки на папері.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-paiva",
+        "content_hash": "sha256:05e49432d62f65f308c7b11ac228cfc8bebf7dce4eb822b53ac44835820493cb"
+      }
+    },
+    {
+      "id": "iw-evaat",
+      "group": "day",
+      "word_fi": "eväät",
+      "meaning_uk": "їжа із собою (на перерву, у дорогу)",
+      "sentence_fi": "Syön eväät tauolla.",
+      "mark_fi": "eväät",
+      "sentence_uk": "На перерві я їм те, що взяв (взяла) із собою.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-paiva",
+        "content_hash": "sha256:3c63686b01ee8dfa5a87c5713b9d74ad09cbea8e7e8a0062777d0ff0bacc1309"
+      }
+    },
+    {
+      "id": "iw-kielletty",
+      "group": "day",
+      "word_fi": "kielletty",
+      "meaning_uk": "заборонений",
+      "sentence_fi": "Puhelimen käyttö on täällä kielletty.",
+      "mark_fi": "kielletty",
+      "sentence_uk": "Користуватися телефоном тут заборонено.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-paiva",
+        "content_hash": "sha256:593884e11ef2ebfc04d47c89096d00f83ba57d543bd1dffb75dc2ffea3588a9a"
+      }
+    },
+    {
+      "id": "iw-kirjautua",
+      "group": "day",
+      "word_fi": "kirjautua",
+      "meaning_uk": "увійти (в систему, у програму)",
+      "sentence_fi": "Kirjaudu koneelle omalla tunnuksellasi.",
+      "mark_fi": "Kirjaudu",
+      "sentence_uk": "Увійди в систему на комп'ютері зі своїм логіном.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-paiva",
+        "content_hash": "sha256:838e8025da9e6842432d322d78b0a1b74b5a52ac53999197a2379f1495930b2b"
+      }
+    },
+    {
+      "id": "iw-kayttajatunnus",
+      "group": "day",
+      "word_fi": "käyttäjätunnus",
+      "meaning_uk": "логін, ім'я користувача",
+      "sentence_fi": "Kirjoita käyttäjätunnus ja salasana.",
+      "mark_fi": "käyttäjätunnus",
+      "sentence_uk": "Введи логін і пароль.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-paiva",
+        "content_hash": "sha256:5517cfbe88f6b07339666fe2930ec51eb241938c64f33bdfbc35210fff510b0e"
+      }
+    },
+    {
+      "id": "iw-tallentaa",
+      "group": "day",
+      "word_fi": "tallentaa",
+      "meaning_uk": "зберігати (файл, текст); записувати (звук)",
+      "sentence_fi": "Tallenna teksti, ennen kuin suljet ohjelman.",
+      "mark_fi": "Tallenna",
+      "sentence_uk": "Збережи текст, перш ніж закрити програму.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-paiva",
+        "content_hash": "sha256:92a7c6b023e02fd7d962585723c628d8024c30c8602b9c3bbeb8a96035caa688"
+      }
+    },
+    {
+      "id": "iw-vilppi",
+      "group": "day",
+      "word_fi": "vilppi",
+      "meaning_uk": "обман, шахрайство (на іспиті)",
+      "sentence_fi": "Muiden vastausten katsominen on vilppiä.",
+      "mark_fi": "vilppiä",
+      "sentence_uk": "Дивитися в чужі відповіді – це обман.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-paiva",
+        "content_hash": "sha256:6a6ab53357428c661024ceedeedc1810bdd88649f7ebb62b7e7d14769a7dbbc0"
+      }
+    },
+    {
+      "id": "iw-arviointi",
+      "group": "day",
+      "word_fi": "arviointi",
+      "meaning_uk": "оцінювання",
+      "sentence_fi": "Tekstien arviointi kestää monta viikkoa.",
+      "mark_fi": "arviointi",
+      "sentence_uk": "Оцінювання текстів триває багато тижнів.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-paiva",
+        "content_hash": "sha256:9672b5756f39a1348ba14ad24ff928f5dcc5ecbb16c833ed73ab24ef4f2bd488"
+      }
+    },
+    {
+      "id": "iw-todistus",
+      "group": "day",
+      "word_fi": "todistus",
+      "meaning_uk": "свідоцтво (про іспит, навчання); довідка (від лікаря)",
+      "sentence_fi": "Sain eilen todistuksen postissa.",
+      "mark_fi": "todistuksen",
+      "sentence_uk": "Учора поштою мені прийшло свідоцтво.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-paiva",
+        "content_hash": "sha256:233430152690c5defcee6883af139c2c5a55a047eda05f3e57ddaddafce5cbca"
+      }
     }
   ]
 }

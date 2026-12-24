@@ -22,8 +22,8 @@
     "dataset_licence": "CC0-1.0"
   },
   "limits": "One synthetic male voice: this is not multi-talker audio and does not replace recordings of several Finnish speakers. Nobody has listened to these files; a mispronounced word is possible.",
-  "total_seconds": 3576.15,
-  "total_bytes": 23632929,
+  "total_seconds": 3608.76,
+  "total_bytes": 23847778,
   "items": [
     {
       "key": "tw-syntya",
@@ -4740,6 +4740,114 @@
       "sha256": "c0ca2e4c23011ae9e15ea0851e316bc6cc495e4f4a1cdc5aae3f6c70c64e0f0d",
       "text_sha256": "39b8e3084dac07ae36c12dc77fc36fccbd3595611f7d4201c4f9ece024ae4102",
       "spoken_sha256": "39b8e3084dac07ae36c12dc77fc36fccbd3595611f7d4201c4f9ece024ae4102"
+    },
+    {
+      "key": "iw-testipaikka",
+      "path": "assets/audio/words/iw-testipaikka.ogg",
+      "duration_seconds": 3.12,
+      "bytes": 21506,
+      "sha256": "688415481bd4ce4fbd51ffb70c92c820e97079d1829be9f79923866950bd71e0",
+      "text_sha256": "4193c6d6256a6abd28ee5b2354def2b638249b22ce8f8bea78d78436a7682272",
+      "spoken_sha256": "4193c6d6256a6abd28ee5b2354def2b638249b22ce8f8bea78d78436a7682272"
+    },
+    {
+      "key": "iw-valvoja",
+      "path": "assets/audio/words/iw-valvoja.ogg",
+      "duration_seconds": 3.36,
+      "bytes": 20384,
+      "sha256": "5918a75778191e6af0c7403fbcad06c9c63066fa194cd75b461f0ee3c2344eb2",
+      "text_sha256": "4ac347a61ecd6c9c2f87d7e545db46fecca8c3c2e7d11a1597f28d5a10ffafa1",
+      "spoken_sha256": "4ac347a61ecd6c9c2f87d7e545db46fecca8c3c2e7d11a1597f28d5a10ffafa1"
+    },
+    {
+      "key": "iw-osallistuja",
+      "path": "assets/audio/words/iw-osallistuja.ogg",
+      "duration_seconds": 3.01,
+      "bytes": 18972,
+      "sha256": "18eb13f21febaad21d3cbda7f7f04433e6171a2cb6ad9a9a3ba0a405ccb987d9",
+      "text_sha256": "1f4508201c0e510f6c80d6016b5c4ce545a22496c88361101f3f4e1feeac44cd",
+      "spoken_sha256": "1f4508201c0e510f6c80d6016b5c4ce545a22496c88361101f3f4e1feeac44cd"
+    },
+    {
+      "key": "iw-muistiinpano",
+      "path": "assets/audio/words/iw-muistiinpano.ogg",
+      "duration_seconds": 1.87,
+      "bytes": 13450,
+      "sha256": "3b6751706967e19f78914a5ef660dbd24d1575360816ccb3f887e170533a9b1c",
+      "text_sha256": "6559830474eb4e4aaa0cd46a0a0b786704210d4ce20f5961d477b14d5d139b67",
+      "spoken_sha256": "6559830474eb4e4aaa0cd46a0a0b786704210d4ce20f5961d477b14d5d139b67"
+    },
+    {
+      "key": "iw-evaat",
+      "path": "assets/audio/words/iw-evaat.ogg",
+      "duration_seconds": 1.86,
+      "bytes": 12831,
+      "sha256": "c31ee7e96e2a9a90488d0dd64fc5ef6ddb81f7668831cce4b21ee17e92198b29",
+      "text_sha256": "32ea65daa67e3ab8977f158fe7a046327a5218249159782571e381dc1ea7e3f0",
+      "spoken_sha256": "32ea65daa67e3ab8977f158fe7a046327a5218249159782571e381dc1ea7e3f0"
+    },
+    {
+      "key": "iw-kielletty",
+      "path": "assets/audio/words/iw-kielletty.ogg",
+      "duration_seconds": 2.61,
+      "bytes": 17089,
+      "sha256": "cf6a23f18ee395a5cc87a847be4d785164c026750a2ffa160ad1fbd611e1b17b",
+      "text_sha256": "41db98af6e82ace9190222a8821964a41b7bc673f9151078281564e5591cb6b0",
+      "spoken_sha256": "41db98af6e82ace9190222a8821964a41b7bc673f9151078281564e5591cb6b0"
+    },
+    {
+      "key": "iw-kirjautua",
+      "path": "assets/audio/words/iw-kirjautua.ogg",
+      "duration_seconds": 2.7,
+      "bytes": 17030,
+      "sha256": "957b2ea3a48b4f4866aa0ff79d00ec8429173d389d14aa7e18b65018e0b8c3e5",
+      "text_sha256": "f9d67a98f68513417cc3aa4be7b79e9767a8dbc21a6d5f346c3fab449396b14b",
+      "spoken_sha256": "f9d67a98f68513417cc3aa4be7b79e9767a8dbc21a6d5f346c3fab449396b14b"
+    },
+    {
+      "key": "iw-kayttajatunnus",
+      "path": "assets/audio/words/iw-kayttajatunnus.ogg",
+      "duration_seconds": 2.54,
+      "bytes": 17442,
+      "sha256": "79ac5ff1d82f3d8f0f4198ecb46388aa18087202915f137edcaa812248ecd041",
+      "text_sha256": "770c4df552a6d9f64f241262b15cbfd9af0debb4b32570d646e933f9a94103d0",
+      "spoken_sha256": "770c4df552a6d9f64f241262b15cbfd9af0debb4b32570d646e933f9a94103d0"
+    },
+    {
+      "key": "iw-tallentaa",
+      "path": "assets/audio/words/iw-tallentaa.ogg",
+      "duration_seconds": 3.1,
+      "bytes": 21175,
+      "sha256": "646ffc72843ab677b3a3035ee5b2881845d12759231c8e593dc807eb097ad878",
+      "text_sha256": "0195658fbb6c5209b876df376acef1ef9aba7e3738b9c5be2cb4719d8e163a10",
+      "spoken_sha256": "0195658fbb6c5209b876df376acef1ef9aba7e3738b9c5be2cb4719d8e163a10"
+    },
+    {
+      "key": "iw-vilppi",
+      "path": "assets/audio/words/iw-vilppi.ogg",
+      "duration_seconds": 3.22,
+      "bytes": 20227,
+      "sha256": "de7da029f0c2009b7caeb6e32e134619fcb0e2f9d4c4072303815c0c5a698ebf",
+      "text_sha256": "7dade0130dda25c545c9422751d6adfba3a81c3de279f24da4889203c7966933",
+      "spoken_sha256": "7dade0130dda25c545c9422751d6adfba3a81c3de279f24da4889203c7966933"
+    },
+    {
+      "key": "iw-arviointi",
+      "path": "assets/audio/words/iw-arviointi.ogg",
+      "duration_seconds": 2.85,
+      "bytes": 18651,
+      "sha256": "8c44a18d633cc044d0e2841bb775c167afb036d429a53358f95596acedcefc89",
+      "text_sha256": "cc4c557f0474f74b98d643e8298b49fbf69417ae341ad78080bec4c42a62ef95",
+      "spoken_sha256": "cc4c557f0474f74b98d643e8298b49fbf69417ae341ad78080bec4c42a62ef95"
+    },
+    {
+      "key": "iw-todistus",
+      "path": "assets/audio/words/iw-todistus.ogg",
+      "duration_seconds": 2.37,
+      "bytes": 16092,
+      "sha256": "c9397db52e573228f99b1a992a991ae8032e036909830862f51d8091cb19fba4",
+      "text_sha256": "2970d1dbe48c8b3fa27814948b723e01151a4fdd3db794a26d48ac05549f0c30",
+      "spoken_sha256": "2970d1dbe48c8b3fa27814948b723e01151a4fdd3db794a26d48ac05549f0c30"
     },
     {
       "key": "ctx-identity-001",

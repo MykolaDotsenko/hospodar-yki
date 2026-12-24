@@ -12878,6 +12878,90 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-24-paiva",
+      "checked_at": "2026-12-24",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-24",
+      "scope": [
+        "finnish",
+        "answer_keys",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-24-paiva.md",
+      "not_checked_uk": "Перевірено сторінку «День іспиту», набір записів про день мовного тесту, 12 слів і одне пояснення слова в «Кілька текстів разом» (решту цього набору вичитано раніше). Редактор не користувався словником і програмою розбору форм; записи людина не слухала.",
+      "files": [
+        "learning/plans/yki-parts-v1.json",
+        "learning/exercises/b1/listening/short-recordings-v1.json",
+        "knowledge/dictionaries/b1/instruction-words-v1.json",
+        "learning/exercises/b1/exam-prep/several-texts-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/plans/yki-parts-v1.json",
+          "id": "yki-prep-day"
+        },
+        {
+          "file": "learning/exercises/b1/listening/short-recordings-v1.json",
+          "id": "br-examday"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-testipaikka"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-valvoja"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-osallistuja"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-muistiinpano"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-evaat"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-kielletty"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-kirjautua"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-kayttajatunnus"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-tallentaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-vilppi"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-arviointi"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-todistus"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/several-texts-v1.json",
+          "id": "kt-yksi"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

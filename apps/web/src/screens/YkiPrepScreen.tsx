@@ -1,9 +1,9 @@
-import { Suspense, useEffect, useRef, useState, type ReactNode } from "react";
+import { Fragment, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { daysUntil, examCountdown, examDaysAhead, examParts, familiarStep, goalRecord, homeExamStatus, lastDays, localDate, newThisWeek, newUntilExam, nextPart, nextPartStep, partProgress,
   registrationOf, setStatuses, WEEK_PACES, weekOf, YKI_SKILLS, type ExamPlan, type GoalRecord, type LearnerState, type PartStepProgress, type StudyWord, type WeekPace, type YkiSkill } from "@hospodar/domain";
 import { examBlueprints } from "../content/exam.ts";
 import { formChecksDue } from "../content/formChecks.ts";
-import { checkedOn, officialDays, partSteps, partTarget, stepText, ykiGeneral, ykiPart, type PartSource, type PartTarget } from "../content/ykiParts.ts";
+import { checkedOn, dayBriefs, officialDays, partSteps, partTarget, stepText, ykiDay, ykiGeneral, ykiPart, type PartSource, type PartTarget } from "../content/ykiParts.ts";
 import type { ExamHistoryRecord } from "../storage/examRepository.ts";
 import { writeGoals } from "../storage/goals.ts";
 import { SKILL_FI, SKILL_UK } from "../ui/MissionChrome.tsx";
@@ -21,7 +21,7 @@ export const daysLeftUk = (n: number) => n > 1 ? `До іспиту ${daysUk(n)}
 const Bullets = ({ items }: { items: readonly string[] }) => <ul>{items.map(t => <li key={t}><UkWithFi text={t} /></li>)}</ul>;
 
 export interface PrepProps {
-  part: YkiSkill | null; state: LearnerState; goals: GoalRecord | null; onGoals: (r: GoalRecord) => void;
+  part: YkiSkill | null; /** «День іспиту» is open instead of the overview. */ day: boolean; state: LearnerState; goals: GoalRecord | null; onGoals: (r: GoalRecord) => void;
   /** The rehearsals of this device, or null while they are not read. */
   history: readonly ExamHistoryRecord[] | null;
   onPart: (p: YkiSkill | null) => void; onTask: (t: PartTarget, part: YkiSkill) => void;
@@ -29,6 +29,8 @@ export interface PrepProps {
   onRehearse: (part: YkiSkill | null) => void; onHome: () => void;
   /** «Базові слова» of the dictionary, which every part of the exam leans on; null where the dictionary is not available. */
   core: { words: readonly StudyWord[]; open: () => void } | null;
+  /** «День іспиту» and what opens from it: its recordings, and its words where the dictionary is available. */
+  onDay: () => void; onDayBriefs: (id: string) => void; onDayWords: (() => void) | null;
 }
 const progressOf = (skill: YkiSkill, state: LearnerState, due: ReadonlySet<string>, today: string) => partProgress(partSteps(skill), state, due, today);
 /** «21.12–27.12»: the week the counts belong to. */
@@ -47,12 +49,13 @@ export function weekLine(plan: ExamPlan | null | undefined, state: LearnerState,
  */
 export function YkiPrepScreen(p: PrepProps) {
   const today = localDate(), due = new Set(formChecksDue(p.state, today).map(f => f.id));
+  if (p.day && ykiDay) return <DayPage {...p} today={today} />;
   return p.part && ykiPart(p.part) ? <Part key={p.part} {...p} skill={p.part} today={today} due={due} /> : <Overview {...p} today={today} due={due} />;
 }
 type Inner = PrepProps & { today: string; due: ReadonlySet<string> };
 
-function Sources({ list }: { list: readonly PartSource[] }) {
-  return <p className="muted">Перевірено {dateUk(checkedOn)}: {list.map((s, i) => <span key={s.url}>{i > 0 && ", "}<a href={s.url} target="_blank" rel="noopener noreferrer"><span lang="fi">{s.title}</span> ↗</a></span>)}.</p>;
+function Sources({ list, on = checkedOn }: { list: readonly PartSource[]; on?: string }) {
+  return <p className="muted">Перевірено {dateUk(on)}: {list.map((s, i) => <span key={s.url}>{i > 0 && ", "}<a href={s.url} target="_blank" rel="noopener noreferrer"><span lang="fi">{s.title}</span> ↗</a></span>)}.</p>;
 }
 
 /** What a step of a part says about itself: what came back today, how much is done — a count, never a grade. */
@@ -61,7 +64,7 @@ function stepStatus(s: PartStepProgress, isNext: boolean): string {
   return parts.filter(Boolean).join(" · ");
 }
 
-function Overview({ state, goals, history, onGoals, onPart, onRehearse, onHome, core, today, due }: Inner) {
+function Overview({ state, goals, history, onGoals, onPart, onRehearse, onHome, core, onDay, today, due }: Inner) {
   const plan = goals?.exam ?? null, mine = examParts(plan).filter(s => ykiPart(s)), rest = YKI_SKILLS.filter(s => ykiPart(s) && !mine.includes(s));
   const looks = new Map([...mine, ...rest].map(s => [s, progressOf(s, state, due, today)]));
   // The learner's own pace counts new work by week; in the last days before the exam nothing new is planned.
@@ -79,22 +82,28 @@ function Overview({ state, goals, history, onGoals, onPart, onRehearse, onHome, 
       </button></li>
     );
   };
+  // «День іспиту» stands among the rest until the exam is near; then it is the first thing under the date.
+  const near = !over && !!plan?.date && daysUntil(plan.date, today) <= DAY_NEAR;
+  const dayRow = ykiDay && <li><button type="button" className="choice" data-testid="yki-day-page" onClick={onDay}>
+    <span>День іспиту</span>
+    <small className="step-why">Що зробити заздалегідь, що взяти з собою, чого не можна й коли буде результат.</small></button></li>;
   const cycle = history?.length ? homeExamStatus({ history, blueprintIds: examBlueprints.map(b => b.id), today, ykiGoal: false, unfinished: false }) : null;
   return (
     <section className="panel course" aria-labelledby="yki-title">
       <h1 id="yki-title">Підготовка до YKI</h1>
       {!plan?.date && <p>Кожна частина іспиту окремо: що в ній просять, на що зважати, які вправи робити й симуляція лише цієї частини.</p>}
       <ExamDay goals={goals} onGoals={onGoals} today={today} />
+      {near && dayRow && <ul className="choices">{dayRow}</ul>}
       <h2>{pace ? `Цей тиждень · ${weekUk(today)}` : last ? "Останні дні: лише знайоме" : rest.length > 0 ? "Твої частини" : "Чотири частини"}</h2>
       {met && <p role="status" data-testid="yki-week-met">Нове на цей тиждень зроблено. Далі — те, що повертається, або ще одна вправа, якщо хочеться.</p>}
       {next && <div className="actions"><button type="button" className={met && !back ? "btn secondary" : "btn"} data-testid="yki-go" onClick={() => onPart(next)}>{met && !back ? "Ще одна" : "Далі"}: {PART_UK[next]}</button></div>}
       <ul className="choices" aria-label="Частини іспиту">{mine.map(s => row(s))}{rest.map(s => row(s, "не у твоєму плані"))}</ul>
-      {core && <>
-        <h2>Для кожної частини</h2>
-        <ul className="choices"><li><button type="button" className="choice" data-testid="yki-core-words" onClick={core.open}>
+      {(core || (dayRow && !near)) && <>
+        <h2>Для всіх частин</h2>
+        <ul className="choices">{core && <li><button type="button" className="choice" data-testid="yki-core-words" onClick={core.open}>
           <span>Базові слова</span>
           <small className="step-why">Без знайомих слів важко і читати, і слухати. Перевір найуживаніші, а незнайомі візьми у свій словник.</small>
-          <small><Suspense fallback=""><CoreWordsNote words={core.words} /></Suspense></small></button></li></ul></>}
+          <small><Suspense fallback=""><CoreWordsNote words={core.words} /></Suspense></small></button></li>}{!near && dayRow}</ul></>}
       <h2>{rest.length > 0 ? "Твої частини разом" : "Усі частини разом"}</h2>
       <p>Нові завдання без підказок, одна частина за одною. Відповіді й розбір — наприкінці.</p>
       {cycle && <p className="muted" data-testid="yki-cycle">{examCycleLine(cycle, today).text}</p>}
@@ -106,6 +115,35 @@ function Overview({ state, goals, history, onGoals, onPart, onRehearse, onHome, 
         <Sources list={ykiGeneral.sources} />
       </>)}
       <div className="actions"><button type="button" className="btn secondary" onClick={onHome}>На головну</button></div>
+    </section>
+  );
+}
+
+/** «День іспиту» (EXAM-PILLAR-04, EXAM-05): what the official pages say about the day, then its announcements by ear and its words. */
+function DayPage({ state, goals, onPart, onDayBriefs, onDayWords, onHome, today }: PrepProps & { today: string }) {
+  const text = ykiDay!, count = examCountdown(goals?.exam, today), briefs = dayBriefs, card = briefs && state.cards[briefs.id];
+  return (
+    <section className="panel course" aria-labelledby="yki-day-title">
+      <p className="eyebrow">Підготовка до YKI{count && count.daysLeft >= 0 && ` · ${daysLeftUk(count.daysLeft).toLowerCase()}`}</p>
+      <h1 id="yki-day-title">День іспиту</h1>
+      {text.sections.map(s => <Fragment key={s.id}><h2>{s.title_uk}</h2><Bullets items={s.items_uk} /></Fragment>)}
+      <p className="muted"><strong>Чого ми не знаємо.</strong> <UkWithFi text={text.unknown_uk} /></p>
+      <Sources list={text.sources} on={text.checked_on} />
+      {(briefs || onDayWords) && <>
+        <h2>Зрозуміти оголошення цього дня</h2>
+        <ul className="choices">
+          {briefs && <li><button type="button" className="choice" data-testid="yki-day-briefs" onClick={() => onDayBriefs(briefs.id)}>
+            <span>Коротко на слух: день мовного тесту</span>
+            <small className="step-why">Вигадані повідомлення: дзвінок зі школи, вказівки перед тестом і після нього. Справжні вказівки дасть твоє місце проведення.</small>
+            {card && <small>{card.due && card.due <= today ? "сьогодні повернулося" : "зроблено"}</small>}</button></li>}
+          {onDayWords && <li><button type="button" className="choice" data-testid="yki-day-words" onClick={onDayWords}>
+            <span>Слова дня іспиту</span>
+            <small className="step-why">Документ, запис, наглядачі, нотатки, свідоцтво. Познач незнайомі, і вони підуть у твій словник.</small></button></li>}
+        </ul></>}
+      <div className="actions">
+        <button type="button" className="btn secondary" onClick={() => onPart(null)}>До всіх частин</button>
+        <button type="button" className="btn secondary" onClick={onHome}>На головну</button>
+      </div>
     </section>
   );
 }
@@ -163,6 +201,8 @@ function Part({ skill, state, goals, history, onPart, onTask, onRehearse, onHome
 const OTHER = "other", UNKNOWN = "unknown";
 /** Days before the registration opens from which it stands on the page without a tap. */
 const REGISTRATION_SOON = 14;
+/** Days before the exam from which «День іспиту» stands right under the date. */
+const DAY_NEAR = 14;
 /** The learner's exam day and parts: shown as a countdown with two useful dates, changed only by «Зберегти» (MOT-11). */
 function ExamDay({ goals, onGoals, today }: { goals: GoalRecord | null; onGoals: (r: GoalRecord) => void; today: string }) {
   const plan = goals?.exam ?? null, count = examCountdown(plan, today), passed = !!count && count.daysLeft < 0;
