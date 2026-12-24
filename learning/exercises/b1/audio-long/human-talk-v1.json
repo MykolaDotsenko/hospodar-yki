@@ -210,11 +210,11 @@
           "id": "talk-puhumaan-oppii-puhumalla-q2",
           "prompt_fi": "Mikä ei puhujan mielestä yksin riitä kielen oppimiseen?",
           "options_fi": [
-            "Kirjan lukeminen",
+            "Sanojen kuunteleminen",
             "Työn katsominen",
-            "Sanojen kuunteleminen"
+            "Kirjan lukeminen"
           ],
-          "correct_index": 0,
+          "correct_index": 2,
           "why_uk": "Мови не навчишся наодинці з книжкою: її вчаться, коли користуються нею.",
           "evidence_fi": "sitä ei opita yksin lukemalla"
         },
@@ -249,8 +249,8 @@
       "speak_uk": "Чого тобі вдалося навчитися фінською на ділі, а не з книжки? Розкажи, де це було і що саме.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-keskustelu",
-        "content_hash": "sha256:c0a7c78e41baaf99521fab2e3d0b2f092a645193a4094a708b35a1e1d3e33e34"
+        "round": "2026-12-24-asenne",
+        "content_hash": "sha256:13e25577eb580cc00cbfa1c5ead507bfb314903abef862832697da9876eaad29"
       }
     },
     {
@@ -353,10 +353,10 @@
           "prompt_fi": "Miksi oikea tilanne pelottaa?",
           "options_fi": [
             "Asiakkaat puhuvat murretta.",
-            "Kukaan ei auta uutta työntekijää.",
-            "Ei voi tietää, mitä toinen sanoo."
+            "Ei voi tietää, mitä toinen sanoo.",
+            "Kukaan ei auta uutta työntekijää."
           ],
-          "correct_index": 2,
+          "correct_index": 1,
           "why_uk": "У справжній ситуації може статися що завгодно, підготуватися до всього не вийде.",
           "evidence_fi": "koska sieltä voi tulla mitä tahansa"
         },
@@ -403,8 +403,8 @@
       "speak_uk": "Розкажи про ситуацію, коли у відповідь прозвучало щось несподіване фінською. Що було далі? Що можна було б сказати тепер?",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-keskustelu",
-        "content_hash": "sha256:6d260c05505ec651ee78190a83a281d85326db8338de5a9dcee1f54ce73289a2"
+        "round": "2026-12-24-asenne",
+        "content_hash": "sha256:c5038429b305fc1168d601ebd1f5c00dc3389ace56d59d12910ea84a35717f9a"
       }
     },
     {
@@ -530,11 +530,11 @@
           "id": "talk-viisi-kielta-q2",
           "prompt_fi": "Mitä luokassa voi puhujan mielestä saada?",
           "options_fi": [
-            "Apua oppimiseen",
             "Uusia ystäviä",
+            "Apua oppimiseen",
             "Kaiken tarvittavan kielitaidon"
           ],
-          "correct_index": 0,
+          "correct_index": 1,
           "why_uk": "Підручники й заняття дають лише допоміжні засоби.",
           "evidence_fi": "tietynlaisia apuvälineitä"
         },
@@ -581,8 +581,8 @@
       "speak_uk": "З ким і де ти говориш фінською? Назви одну справу, яку можна було б частіше робити фінською.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-keskustelu",
-        "content_hash": "sha256:472d81332b2f0e3eca1d12d0d43d2066b3517705029cd6ac091850c00729851f"
+        "round": "2026-12-24-asenne",
+        "content_hash": "sha256:bc1d4edc5936e49f78c4972f94427e6e48cf3c996079ad7e461583f78f278586"
       }
     },
     {
@@ -788,10 +788,10 @@
           "prompt_fi": "Kenen tehtävä on käyttää kieltä, jota ympärillä puhutaan?",
           "options_fi": [
             "Vain opettajan",
-            "Vain opiskelijan",
-            "Osaksi opiskelijan"
+            "Osaksi opiskelijan",
+            "Vain opiskelijan"
           ],
-          "correct_index": 2,
+          "correct_index": 1,
           "why_uk": "Частково за це відповідає й той, хто вчиться, але інші теж можуть допомогти.",
           "evidence_fi": "opiskelijan vastuulla myös osittain"
         }
@@ -818,8 +818,8 @@
       "speak_uk": "Ти в кав'ярні. Запитай, що лежить у вітрині й скільки це коштує, і зроби замовлення. Промов усю розмову вголос.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-keskustelu",
-        "content_hash": "sha256:797787c3f6ae1a8cc62539beec2ef1cba27240845b881d4bda4ad9201fbf0aca"
+        "round": "2026-12-24-asenne",
+        "content_hash": "sha256:b648b0cdaa4531f281d05f58ffcb9b33c4c0980634902782ccf3eae36cfe6bc7"
       }
     },
     {
@@ -850,11 +850,11 @@
           "id": "talk-luokka-ja-tyo-q2",
           "prompt_fi": "Mitä mieltä puhuja on omasta esimerkistään?",
           "options_fi": [
-            "Se on tosi hyvä.",
             "Se on vähän hassu.",
+            "Se on tosi hyvä.",
             "Se on liian pitkä."
           ],
-          "correct_index": 1,
+          "correct_index": 0,
           "why_uk": "Hölmö esimerkki — кумедний, трохи дурнуватий приклад.",
           "evidence_fi": "vähän hölmö esimerkki"
         },
@@ -901,8 +901,8 @@
       "speak_uk": "Порівняй, як ти говориш фінською на курсах і в житті. Де легше, де важче? Наведи приклад.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-keskustelu",
-        "content_hash": "sha256:9104b4316ffb40ee3e2928812e580bde04f643cd5ba61c380e610bf898b0a685"
+        "round": "2026-12-24-asenne",
+        "content_hash": "sha256:d594b54c8693c102d4b67c2f913765f3a7683f8955554e57451c72f17bda7f15"
       }
     },
     {
@@ -933,11 +933,11 @@
           "id": "talk-ensi-viikon-tavoite-q2",
           "prompt_fi": "Mikä on ohjaajan tehtävä?",
           "options_fi": [
-            "Rohkaista uusiin tilanteisiin",
+            "Arvioida työn tulokset",
             "Tehdä vaikeat asiat itse",
-            "Arvioida työn tulokset"
+            "Rohkaista uusiin tilanteisiin"
           ],
-          "correct_index": 0,
+          "correct_index": 2,
           "why_uk": "Керівник практики має «підштовхувати» людину до нових ситуацій.",
           "evidence_fi": "työntää niihin uusiin tilanteisiin"
         },
@@ -980,8 +980,8 @@
       "speak_uk": "Яка в тебе мета з фінської на наступний тиждень? Скажи, де, з ким і про що говоритимеш.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-keskustelu",
-        "content_hash": "sha256:0564b2051090488bc686ea535e3e6751bc5ec1064bb0199618f651f620292f1f"
+        "round": "2026-12-24-asenne",
+        "content_hash": "sha256:1812317a4d84dcbc0a57a7335ece32e6ef8056fec7531c8e35cf871b4d3fe1d6"
       }
     },
     {
@@ -1024,11 +1024,11 @@
           "id": "talk-jokainen-voi-auttaa-q3",
           "prompt_fi": "Mitä neuvon antaja kertoo?",
           "options_fi": [
-            "Mikä verbi on väärässä muodossa",
+            "Mitä tilanteessa tavallisesti sanotaan",
             "Mistä löytyy hyvä oppikirja",
-            "Mitä tilanteessa tavallisesti sanotaan"
+            "Mikä verbi on väärässä muodossa"
           ],
-          "correct_index": 2,
+          "correct_index": 0,
           "why_uk": "Потрібні не правила граматики, а практика: як це кажуть насправді.",
           "evidence_fi": "miten sitä kieltä käytetään"
         }
@@ -1059,8 +1059,8 @@
       "speak_uk": "Попроси фінською колегу про допомогу. Придумай ситуацію, у якій ти не знаєш, що кажуть клієнтові. Опиши її й запитай.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-keskustelu",
-        "content_hash": "sha256:aacf89340b006ef5321159a965bf780f85fdaabb02fa0fc899179f8f4d79b074"
+        "round": "2026-12-24-asenne",
+        "content_hash": "sha256:0949d844aacd25372d1ad8dc5099f65a63a3699e4adbdf4d2ca335990d6a5d27"
       }
     },
     {
@@ -1103,11 +1103,11 @@
           "id": "talk-selviytymisen-taso-q3",
           "prompt_fi": "Mitä vaatimuksille tapahtuu ajan myötä?",
           "options_fi": [
-            "Ne pysyvät samoina.",
             "Ne kasvavat hiukan.",
+            "Ne pysyvät samoina.",
             "Ne jäävät pois."
           ],
-          "correct_index": 1,
+          "correct_index": 0,
           "why_uk": "Спершу чекають одного, а трохи згодом — трохи більше.",
           "evidence_fi": "hetken päästä vähän enemmän"
         }
@@ -1138,8 +1138,8 @@
       "speak_uk": "Розкажи, що тобі вдавалося фінською рік тому і що вдається тепер. Який наступний маленький крок?",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-keskustelu",
-        "content_hash": "sha256:88d191305887ed0e5031c61b42e484d3eac36483356e32e019432af953999ac9"
+        "round": "2026-12-24-asenne",
+        "content_hash": "sha256:d14c3a8afbe9e489d4f36c709eff71c2012db4dc94848b7964ef93fb5906aa98"
       }
     },
     {
@@ -1694,11 +1694,11 @@
           "id": "talk-mita-jo-osaan-q1",
           "prompt_fi": "Miten hyvin Pete omasta mielestään osaa käyttää nettiä?",
           "options_fi": [
-            "Hän on vasta alussa.",
+            "Hän osaa opettaa muita.",
             "Hän osaa saman kuin muut.",
-            "Hän osaa opettaa muita."
+            "Hän on vasta alussa."
           ],
-          "correct_index": 0,
+          "correct_index": 2,
           "why_uk": "Він каже, що його вміння ще на самому початку.",
           "evidence_fi": "ihan alkutekijöissä"
         },
@@ -1757,8 +1757,8 @@
       "speak_uk": "Що ти вже вмієш робити фінською в інтернеті? Чого ще хочеш навчитися? Назви по дві речі.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-aanet",
-        "content_hash": "sha256:d2e2a992719d3ba7ee50401a83b9bc978c3be5ec9ffb8d6579b286e21b2cfd35"
+        "round": "2026-12-24-asenne",
+        "content_hash": "sha256:064f48f0c3f674a9383ee954e31d134db018f9f71b6e284702636ed0c9ed4263"
       }
     },
     {
@@ -1779,10 +1779,10 @@
           "prompt_fi": "Kuka ottaa uuden tulijan vastaan?",
           "options_fi": [
             "Talon johtaja",
-            "Joukko miehiä",
-            "Sosiaalityöntekijä"
+            "Sosiaalityöntekijä",
+            "Joukko miehiä"
           ],
-          "correct_index": 1,
+          "correct_index": 2,
           "why_uk": "На порозі зустрічає ціла компанія.",
           "evidence_fi": "Häntä on kohtaamassa miesjoukko"
         },
@@ -1833,8 +1833,8 @@
       "speak_uk": "Де у Фінляндії тебе добре прийняли? Розкажи про місце й людей.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-aanet",
-        "content_hash": "sha256:aedc7712eb78f3c4ae4fb910bc5122fdf1dc33c53c4d2c4b6280694a0425b466"
+        "round": "2026-12-24-asenne",
+        "content_hash": "sha256:0cb0375cf180b28dc2119cc90c43754bb472e0b7e4ed00e44bee2f3c9ec563c8"
       }
     },
     {
@@ -1879,10 +1879,10 @@
           "prompt_fi": "Miltä paikka voi ensin tuntua?",
           "options_fi": [
             "Liian hiljaiselta",
-            "Hieman oudolta",
-            "Tutulta ja kotoisalta"
+            "Tutulta ja kotoisalta",
+            "Hieman oudolta"
           ],
-          "correct_index": 1,
+          "correct_index": 2,
           "why_uk": "Спершу людина може здивуватися: що тут відбувається?",
           "evidence_fi": "vähän kummallista"
         }
@@ -1909,8 +1909,8 @@
       "speak_uk": "Чим відрізняється візит до установи від візиту до клубу чи товариства? Порівняй два місця, де ти бував (бувала).",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-aanet",
-        "content_hash": "sha256:ac1938bb61b763116070447545f553786f14b8e380aa89022589f2733dce9e1d"
+        "round": "2026-12-24-asenne",
+        "content_hash": "sha256:1cfe61a30168c6d0221e52799474ecf4ee6d7d9445801633d2f4b4ceb2afa460"
       }
     },
     {
@@ -2015,10 +2015,10 @@
           "prompt_fi": "Mitä talossa voi tehdä?",
           "options_fi": [
             "Opiskella kieliä",
-            "Korjata pyöriä",
-            "Pelailla ja lukea"
+            "Pelailla ja lukea",
+            "Korjata pyöriä"
           ],
-          "correct_index": 2,
+          "correct_index": 1,
           "why_uk": "Газети, телевізор, більярд, настільний теніс.",
           "evidence_fi": "lukea päivän lehdet"
         },
@@ -2053,8 +2053,8 @@
       "speak_uk": "Запроси друга на день відчинених дверей у знайоме тобі місце. Скажи, що там можна робити і скільки це коштує.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-aanet",
-        "content_hash": "sha256:2c0f740e7f53a5df455e86cdb2a9e5220318fe63b4298d118ae175b7ce1ff08c"
+        "round": "2026-12-24-asenne",
+        "content_hash": "sha256:a458a1904619a3ff625f2a3a9e275b4aec04467a8ad1fb1ce56708c34b090bf4"
       }
     },
     {
@@ -2098,11 +2098,11 @@
           "id": "talk-kuinka-pitkalle-q3",
           "prompt_fi": "Mitä mieltä hän on tästä?",
           "options_fi": [
-            "Hän pitää sitä liian hitaana.",
+            "Hän on tyytyväinen.",
             "Hän ei osaa sanoa.",
-            "Hän on tyytyväinen."
+            "Hän pitää sitä liian hitaana."
           ],
-          "correct_index": 2,
+          "correct_index": 0,
           "why_uk": "На його думку, це чудово.",
           "evidence_fi": "mun mielestä hieno asia"
         }
@@ -2125,8 +2125,8 @@
       "speak_uk": "У чому ти хочеш рухатися власним темпом? Розкажи, хто або що інколи тебе квапить.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-aanet",
-        "content_hash": "sha256:ba3c86fa46029dbbbb0a041371ae3d11d9eb5147a99a0a5b75f29ff13a9a6c47"
+        "round": "2026-12-24-asenne",
+        "content_hash": "sha256:ec57f3bf8ec8516185a1e639e22e554d13204251d5e84a0b7ca2557fe4a76461"
       }
     },
     {
@@ -2158,11 +2158,11 @@
           "id": "talk-keskustelun-jalkeen-q2",
           "prompt_fi": "Mitä toinen puhuja sanoo tähän?",
           "options_fi": [
-            "Hän on samaa mieltä.",
             "Hän epäilee asiaa.",
+            "Hän on samaa mieltä.",
             "Hän vaihtaa aihetta."
           ],
-          "correct_index": 0,
+          "correct_index": 1,
           "why_uk": "«Це справді так»: друга людина помічала те саме.",
           "evidence_fi": "Se on aivan totta"
         },
@@ -2205,8 +2205,8 @@
       "speak_uk": "Коли ти змінив (змінила) думку завдяки іншій людині? Розкажи, що думав (думала) раніше, що почув (почула) і що думаєш тепер.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-aanet",
-        "content_hash": "sha256:211e10be2031250adc0d866fff365b48c2ddbcecf4c4570c2abda30bea889f35"
+        "round": "2026-12-24-asenne",
+        "content_hash": "sha256:e29b0f00b12cbd9d0344e0797aba2c515ce3f291a89f66f20c16d72c7ea76a87"
       }
     },
     {
@@ -2346,11 +2346,11 @@
           "id": "talk-iltapaiva-talolla-q3",
           "prompt_fi": "Millainen viikko-ohjelma on?",
           "options_fi": [
-            "Joka päivä samanlainen",
+            "Vaihteleva",
             "Täynnä kokouksia",
-            "Vaihteleva"
+            "Joka päivä samanlainen"
           ],
-          "correct_index": 2,
+          "correct_index": 0,
           "why_uk": "У певні дні – спорт, в інші – культура.",
           "evidence_fi": "yritetään jakaa yleensä eri päiville"
         }
@@ -2385,8 +2385,8 @@
       "speak_uk": "Склади програму тижня для якоїсь групи: два дні спорту й один день культури. Розкажи, що робитимуть і чому.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-aanet",
-        "content_hash": "sha256:178d461aafa1cf00ad125e6f790a70ea84db882418821f1ef13e7a403621718a"
+        "round": "2026-12-24-asenne",
+        "content_hash": "sha256:4b2395e94cc7f8f916b8b6ec5f47675ecebf32d6fb3fa2248656104938a0d5b6"
       }
     },
     {
@@ -2526,11 +2526,11 @@
           "id": "talk-kaksi-sukupolvea-q3",
           "prompt_fi": "Mitä puhuja ajattelee avoimesta puheesta?",
           "options_fi": [
-            "Se menee pian ohi.",
             "Siitä on hyötyä.",
+            "Se menee pian ohi.",
             "Sitä on jo liikaa."
           ],
-          "correct_index": 1,
+          "correct_index": 0,
           "why_uk": "Якщо таких розмов побільшає, суспільство виграє.",
           "evidence_fi": "tuottaa sitä hyvää tullessaan"
         }
@@ -2565,8 +2565,8 @@
       "speak_uk": "Чим твоє покоління відрізняється від покоління твоїх батьків? Назви дві відмінності й скажи, що, на твою думку, краще.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-aanet",
-        "content_hash": "sha256:a2c0bf0e298c8200b3cc5f20560bf6dadd9d8b1800711a1a7099423fd1ad8913"
+        "round": "2026-12-24-asenne",
+        "content_hash": "sha256:f99f237787dd0644b867ecd74f3a40f81d937875125e0a34d71f590c0726c029"
       }
     }
   ]

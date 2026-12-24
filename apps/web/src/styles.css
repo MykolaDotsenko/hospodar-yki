@@ -910,6 +910,10 @@ mark.discovery-target, mark.photo-word { background: var(--cue-bg); color: var(-
 .twice-items .fi-letters + .muted { margin-top: var(--space-sm); }
 .twice-n { font-variant-numeric: tabular-nums; }
 .twice-missing { flex: 1 1 100%; margin: 0; font-weight: 700; color: var(--red); }
+.stance-questions { margin-block: var(--space-base); padding-left: 1.4em; font-size: 1.1rem; }
+.stance-questions > li + li { margin-top: var(--space-xs); }
+.stance-part { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-xs) var(--space-md); padding-block: var(--space-xs); border-top: 1px solid var(--stroke); }
+.stance-part > .radio { flex: 1 1 9em; }
 .place-builder legend { font-weight: 700; padding: 0 var(--space-sm) 0 0; }
 .place-builder .radio { margin-top: 0; }
 .place-figure { display: flex; align-items: center; gap: var(--space-base); margin: var(--space-sm) 0; color: var(--navy); }   /* picture and words side by side (IV2-10) */

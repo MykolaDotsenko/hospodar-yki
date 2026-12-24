@@ -63,7 +63,7 @@ test("fast speech: the meaning is asked before any text, missed words get one mo
   await toTheEnd(page);
   await pick(page, talk.questions[0]!, false);
   await press(page, "Далі: зупинки");
-  await expect(page.getByRole("alert")).toHaveText("Вибери відповідь на кожне питання, навіть якщо не певно.");
+  await expect(page.getByRole("alert")).toHaveText("Вибери відповідь на кожне питання, навіть якщо сумніваєшся.");
   await expect(page.locator("#fs-q1")).toBeFocused();
   await pick(page, talk.questions[1]!, true);
   await press(page, "Далі: зупинки");

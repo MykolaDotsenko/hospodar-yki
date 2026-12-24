@@ -24,6 +24,7 @@ import { twiceSets } from "./listenTwice.ts";
 import { packSets } from "./severalTexts.ts";
 import { viewSets } from "./twoViews.ts";
 import { fastSets } from "./fastSpeech.ts";
+import { stanceSets } from "./stance.ts";
 import { listenerSets } from "./twoListeners.ts";
 import { seriesItems, seriesReady, SERIES_ID } from "./reactionSeries.ts";
 import { taskById, type CourseView } from "./course.ts";
@@ -61,6 +62,7 @@ const TASKS: Record<string, () => CourseTask[]> = {
   library: () => libraryTexts.map(t => ({ id: t.id, store: "diagnostics", evidence: `${t.id}-transfer` })),
   twice: () => cardsOf(twiceSets),
   fast: () => cardsOf(fastSets),
+  stance: () => cardsOf(stanceSets),
   briefs: () => cardsOf(briefSets),
   lessons: () => session("listening"),
   voices: () => cardsOf(voiceSets),
