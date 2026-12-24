@@ -17,6 +17,7 @@ import { useSubScreen } from "../ui/useSubScreen.ts";
 import { Uk } from "./DiscoveryScreen.tsx";
 import type { R08Saving } from "./R08MissionScreen.tsx";
 import { OwnSpeechText } from "../ui/OwnSpeechText.tsx";
+import { voicesOfFolder } from "../content/readers.ts";
 
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 const RECORDINGS: [string, string, string] = ["запис", "записи", "записів"];
@@ -128,7 +129,7 @@ export function BriefScreen({ onHome, initialId, back, ...saving }: Omit<R08Savi
     </section>
   );
 }
-const Voice = () => <p className="muted">Усі записи читає один синтетичний голос, без шуму довкола; на слух їх ніхто не перевіряв. Живі голоси — в інших записах аудіювання.</p>;
+const Voice = () => <p className="muted">{voicesOfFolder("short-recordings", "Усі записи читає один синтетичний голос, без шуму довкола; на слух їх ніхто не перевіряв. Живі голоси — в інших записах аудіювання.")}</p>;
 
 /** A set between its runs and after them: the recordings met with their text; those of the check only once it was answered. */
 function BriefReread({ set, state, onExit, exitLabel = "До списку" }: { set: BriefSet; state: LearnerState; onExit: () => void; exitLabel?: string }) {

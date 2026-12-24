@@ -20,13 +20,14 @@ import { SpeakTurn } from "./SpeakTurn.tsx";
 import { cap, OwnText } from "./taskRun.tsx";
 import { OwnSpeechText } from "../ui/OwnSpeechText.tsx";
 import { OwnTextLook } from "../ui/OwnTextLook.tsx";
+import { voicesOfFolder } from "../content/readers.ts";
 
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 /** Two minutes are plenty for any turn of this talk. */
 const TAKE_MAX_MS = 120_000;
 /** The takes of one run: to the first listener, to the second one, the answer to the question, and the second listener again. */
 const CLOSE = 0, OFFICE = 1, REPLY = 2, AGAIN = 3;
-const Voice = () => <p className="muted">Обох слухачів і приклади озвучує один синтетичний голос; на слух записи ніхто не перевіряв.</p>;
+const Voice = () => <p className="muted">{voicesOfFolder("two-listeners", "Обох слухачів і приклади озвучує один синтетичний голос; на слух записи ніхто не перевіряв.")}</p>;
 /** Said wherever the key is explained: the key belongs to this talk, not to Finland. */
 const Address = () => <p className="muted">У Фінляндії <span lang="fi">sinä</span> часто кажуть і незнайомим, це не помилка. Тут правило просте: відповідай так, як слухач щойно звернувся до тебе, і тримайся цього до кінця.</p>;
 const toUk = (m: ListenerMatter, to: ListenerChoice) => cap(to === "both" ? "обом" : m[to].to_uk);

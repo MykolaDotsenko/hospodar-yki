@@ -1489,3 +1489,11 @@ Decisions and counter-evidence: [research/yki №27](../research/yki/27-no-rater
 - **«Запитати стороннього помічника»** (`ui/HelperRequest.tsx`): a ready request to copy. The app sends nothing.
 - Sounds of own takes are kept as blobs in a small registry (`ui/OwnTake.tsx`), because the content policy does not allow fetching a `blob:` address.
 - Not done: no packaged recogniser, no measured error rate on learners' speech, no trained raters, no study of the effect.
+
+### Living voices instead of the synthetic one (24.12.2026)
+
+Methods `high-variability-phonetics`, `evidence-guided-listening`, `spaced-retrieval`; R05. Most LEARN recordings are read by one synthetic voice. Two ways to change that:
+
+- **Dictionary words in living speech.** `knowledge/dictionaries/b1/live-phrases-v1.json` holds 163 short phrases with 310 words of the ready sets, cut from Google FLEURS (CC BY 4.0) by `scripts/import_fleurs_human_audio.py`: 182 recordings, 24 voices. `content/liveWords.ts` finds the phrase of a word. The card plays it after the answer and the word's page always; by ear, a word that has come back twice is asked in this new sentence and voice (`inNewVoice` in `domain/ownWords.ts`), and an own word without a recording of its sentence can be met by ear at all.
+- **A kit for people who read the app's texts aloud.** `scripts/recording_kit.py build` writes one Finnish page with a set of texts, a recorder and the consent (adult, native speaker, CC BY 4.0). It sends nothing and saves one file. `import` refuses a take without consent or of a changed text, trims silence, levels it and finds the places of sentences. `content/readers.ts` then plays the person instead of the synthetic file and the screens name the reader (`voicesOfFolder`). 1883 texts can be read; **nobody has read any yet**.
+- Not done: no human recordings from the kit, no recordings for the simulator, nobody has listened to the FLEURS cuts, no study of the effect.

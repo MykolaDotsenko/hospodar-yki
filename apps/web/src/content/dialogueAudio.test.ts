@@ -54,7 +54,8 @@ describe("the dialogue partner's lines by ear", () => {
     expect([m.synthetic, m.speakers, m.checked_by_ear]).toEqual([true, 1, false]);
     expect(m.limits).toMatch(/not multi-talker/);
     const screen = source("DialogueScreen.tsx");
-    expect(screen.match(/Голос синтетичний, один диктор на всі ролі; записи ніхто не прослуховував/g)!.length).toBeGreaterThanOrEqual(2);   // the list and the dialogue
+    expect(screen).toMatch(/const VOICES = voicesOfFolder\("dialogues", "Голос синтетичний, один диктор на всі ролі; записи ніхто не прослуховував\."\)/);
+    expect(screen.match(/\{VOICES\}/g)!.length).toBeGreaterThanOrEqual(2);   // the list and the dialogue
     expect(screen).not.toMatch(/живий голос|носі[йяї]|різні голоси/);
     expect(source("/exam.ts")).not.toContain("assets/audio/dialogues");
   });

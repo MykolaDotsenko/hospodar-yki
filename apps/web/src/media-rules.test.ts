@@ -83,8 +83,8 @@ const TASK_PLAYERS: { file: string; contexts: MediaContext[]; e2e: string; count
   { file: "screens/StructuredInputRun.tsx", contexts: ["learn-task", "learn-after"], e2e: `${E2E} form to meaning by ear` },
   // a phrase whose asked word is decided by ear: always at the usual speed until the answer (a slower one stretches the very sound asked about)
   { file: "screens/SoundRun.tsx", contexts: ["learn-task"], e2e: `${E2E} long and short sounds` },
-  // the sentence of a dictionary word: by ear before its text (the usual speed until the answer), or beside the answer
-  { file: "screens/WordStudy.tsx", contexts: ["learn-task", "learn-after"], e2e: `${E2E} dictionary word by ear` },
+  // the sentence of a dictionary word: by ear before its text (the usual speed until the answer), or beside the answer; there also one or two native voices
+  { file: "screens/WordStudy.tsx", contexts: ["learn-task", "learn-after"], e2e: `${E2E} dictionary word by ear`, count: 3 },
   // a whole sentence in two voices: the meaning, then its missing words, by ear at the usual speed; slower after the key (VoiceButtons)
   { file: "screens/VoiceRun.tsx", contexts: ["learn-task"], e2e: `${E2E} one sentence in two voices` },
   // a voicemail, notice, news item or advertisement: at the usual speed until its answers; whole and at any speed beside its text

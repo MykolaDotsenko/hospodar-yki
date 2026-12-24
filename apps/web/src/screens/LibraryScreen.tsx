@@ -21,6 +21,7 @@ import { TrustNote } from "../ui/TrustNote.tsx";
 import { countUk, durationUk } from "../ui/formatUk.ts";
 import { useSubScreen } from "../ui/useSubScreen.ts";
 import { ReadingScreen } from "./ReadingScreen.tsx";
+import { voicesOfFolder } from "../content/readers.ts";
 
 type Snap = { state: LearnerState; revision: number };
 
@@ -92,7 +93,7 @@ export function LibraryScreen({ repository, snapshot, onSaved, onHome, initialId
         <button type="button" className="btn secondary" aria-pressed={listenFirst} onClick={() => setListenFirst(true)}>Спершу послухати</button>
       </div>
       <p className="muted" data-testid="library-mode-note">{listenFirst
-        ? "Спершу запис тексту без тексту на екрані, потім текст і питання. Голос синтетичний, один диктор; записи ніхто не прослуховував — якщо слово звучить дивно, вір тексту."
+        ? `Спершу запис тексту без тексту на екрані, потім текст і питання. ${voicesOfFolder("reading-library", "Голос синтетичний, один диктор; записи ніхто не прослуховував — якщо слово звучить дивно, вір тексту.")}`
         : "Текст і питання одразу. Запис тексту можна послухати після перевірки відповідей."}</p>
       <h2 id="library-level">Рівень</h2>
       <div className="actions" role="group" aria-labelledby="library-level">

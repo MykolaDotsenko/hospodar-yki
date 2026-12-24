@@ -471,3 +471,38 @@ test.describe("a recording that does not load", () => {
     await expect(page.getByTestId("word-row").filter({ hasText: "häiritä" })).not.toContainText("на сьогодні");
   });
 });
+
+test("a dictionary word in living speech (high-variability-phonetics, evidence-guided-listening): an own word without a recording of its sentence is heard in a phrase read by a native speaker, with no text before the answer; the card and the word's page play the phrase after it, with its credit", async ({ page }) => {
+  await page.clock.install({ time: DAY1 });
+  await page.goto("./");
+  await openWords(page);
+  await page.getByRole("button", { name: "Додати перше слово" }).click();
+  await addOwn(page, "palkka", "зарплата", "Sain palkan eilen.");
+  await addOwn(page, "järvi", "озеро", "Mökki on järven rannalla.");
+  await addOwn(page, "sää", "погода", "Tänään on hyvä sää.");
+  await page.getByRole("button", { name: "До словника" }).click();
+  const run = page.getByTestId("word-study"), phrases: Record<string, string> = { palkka: "maksetaan jopa pientä palkkaa", järvi: "jokia ja järviä pitkin", sää: "Vaarallista säätä voi ilmetä" };
+  await page.getByRole("button", { name: /^На слух/ }).click();
+  for (let i = 0; i < 3; i++) {
+    await expect(run.getByRole("heading", { level: 1 })).toHaveText("Що ти чуєш?");
+    await expect(run.locator("[lang=fi]")).toHaveCount(0);
+    await expect(run.locator("audio")).toHaveCount(1);
+    await expect(run.locator("audio")).toHaveAttribute("src", /lw-\d+-1/);                            // the living voice, not the synthetic one
+    await expect(run).toContainText("Google FLEURS");
+    await page.locator("audio").evaluate(a => a.dispatchEvent(new Event("playing")));
+    await expect(async () => { await run.getByRole("button", { name: "Показати текст і значення" }).click({ timeout: 500 }); await expect(run.getByTestId("word-meaning")).toBeVisible({ timeout: 500 }); }).toPass();
+    const shown = (await run.textContent())!;
+    expect(Object.values(phrases).filter(p => shown.includes(p))).toHaveLength(1);
+    await expect(run.getByTestId("word-live")).toHaveCount(0);                                      // the same phrase is not offered a second time
+    if (i === 0) expect(await serious(page)).toEqual([]);
+    await expect(async () => { await run.getByRole("button", { name: "Так", exact: true }).click({ timeout: 500 }); await expect(run.getByRole("button", { name: "Так", exact: true })).toHaveCount(0, { timeout: 500 }); }).toPass();
+  }
+  await page.getByRole("button", { name: "До словника" }).click();
+  await page.getByTestId("word-row").filter({ hasText: "palkka" }).click();
+  const live = page.getByTestId("word-live");
+  await expect(live).toContainText(phrases.palkka!);
+  await expect(live).toContainText("CC BY 4.0");
+  await expect(live.locator("audio").first()).toHaveAttribute("src", /lw-\d+-1/);
+  expect(await serious(page)).toEqual([]);
+  expect(await wide(page)).toBeLessThanOrEqual(0);
+});

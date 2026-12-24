@@ -9,6 +9,7 @@ import manifest from "../../../../assets/audio/told-stories/manifest.json";
 import data from "../../../../learning/exercises/b1/speaking/told-stories-v1.json";
 import { nextSet } from "./nextSet.ts";
 import { learnerPool } from "./release.ts";
+import { recordingOf } from "./readers.ts";
 
 const bank = data as unknown as { frames: { fi: string; uk: string }[]; sets: ToldSet[] };
 export const toldAll: readonly ToldSet[] = bank.sets;
@@ -23,5 +24,5 @@ interface Row { id: string; path: string; duration_seconds: number; sentences: [
 const rows = (manifest as unknown as { items: Row[] }).items;
 const files = import.meta.glob("../../../../assets/audio/told-stories/*.ogg", { query: "?url", import: "default", eager: true }) as Record<string, string>;
 export interface StoryAudio { src: string; seconds: number; /** Where each sentence of the story sounds, in seconds. */ sentences: readonly [number, number][] }
-const audio = new Map(rows.map(r => [r.id, { src: files[`../../../../${r.path}`]!, seconds: r.duration_seconds, sentences: r.sentences }]));
+const audio = new Map(rows.map(r => [r.id, recordingOf(r, files[`../../../../${r.path}`]!)]));
 export const storyAudio = (s: Pick<ToldStory, "id">): StoryAudio => audio.get(s.id)!;

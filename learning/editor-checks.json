@@ -13478,6 +13478,24 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-24-elava",
+      "checked_at": "2026-12-24",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-24",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-24-elava.md",
+      "not_checked_uk": "Перевірено всі 163 фраз зі словами словника: текст, переклад і форму слова. На слух записів ніхто не перевіряв, їх звірили дві програми розпізнавання мовлення.",
+      "files": [
+        "knowledge/dictionaries/b1/live-phrases-v1.json"
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

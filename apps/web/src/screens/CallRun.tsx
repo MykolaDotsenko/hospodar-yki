@@ -21,6 +21,7 @@ import { HOW, Slip } from "./BriefRun.tsx";
 import { Uk } from "./DiscoveryScreen.tsx";
 import type { R08Saving } from "./R08MissionScreen.tsx";
 import { OwnSpeechText } from "../ui/OwnSpeechText.tsx";
+import { voicesOfFolder } from "../content/readers.ts";
 
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 /** One turn of a call is short; a longer take is cut off. */
@@ -33,7 +34,7 @@ const DID_UK: Record<CallDid, string> = { yes: "сказано все", partly: 
 /** What was heard and what was said are two results, said apart. */
 const resultUk = (r: CallResult) => `Почуто й записано правильно: ${r.notes.right} з ${r.notes.of}. Сказано все, що треба, на твою думку: ${r.did.yes} з ${r.did.of}.`;
 const placeUk = (s: CallSet) => places.find(p => p.id === s.place)?.title_uk ?? "";
-const Voice = () => <p className="muted">Усіх співрозмовників озвучує один синтетичний голос; на слух записи ніхто не перевіряв.</p>;
+const Voice = () => <p className="muted">{voicesOfFolder("phone-calls", "Усіх співрозмовників озвучує один синтетичний голос; на слух записи ніхто не перевіряв.")}</p>;
 
 /** The call written down: what the partner said, line by line, with a possible answer. */
 function Script({ call }: { call: PhoneCall }) {

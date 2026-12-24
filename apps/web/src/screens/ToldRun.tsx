@@ -17,6 +17,7 @@ import { useSubScreen } from "../ui/useSubScreen.ts";
 import { Uk } from "./DiscoveryScreen.tsx";
 import type { R08Saving } from "./R08MissionScreen.tsx";
 import { OwnSpeechText } from "../ui/OwnSpeechText.tsx";
+import { voicesOfFolder } from "../content/readers.ts";
 
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 /** A story takes a minute or two; a take is cut off after three minutes and heard only in this tab. */
@@ -93,7 +94,7 @@ function Forms({ gaps, first, right }: { gaps: readonly TenseGap[]; first?: read
   );
 }
 const Told = ({ title, text }: { title: string; text: string }) => <><p>{title}</p><p lang="fi" className="own-answer-text">{text}</p></>;
-const Voice = () => <p className="muted">Усі історії читає один синтетичний голос; на слух їх ніхто не перевіряв.</p>;
+const Voice = () => <p className="muted">{voicesOfFolder("told-stories", "Усі історії читає один синтетичний голос; на слух їх ніхто не перевіряв.")}</p>;
 
 /** «Розкажи, як було»: the sets, or one of them open. */
 export function ToldScreen({ onHome, initialId, back, ...saving }: Omit<R08Saving, "onNext"> & { onHome: () => void; initialId?: string | null; back?: { label: string; go: () => void } }) {

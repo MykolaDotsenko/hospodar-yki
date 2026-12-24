@@ -10,6 +10,7 @@ import manifest from "../../../../assets/audio/task-answers/manifest.json";
 import data from "../../../../learning/exercises/b1/exam-prep/speaking-tasks-v1.json";
 import { nextSet } from "./nextSet.ts";
 import { learnerPool } from "./release.ts";
+import { recordingOf } from "./readers.ts";
 
 export const speakingTasksAll: readonly ExamTaskSet[] = (data as unknown as { sets: ExamTaskSet[] }).sets;
 if (!speakingTasksAll.every(s => validateExamTaskSet(s) && s.skill === "speaking")) throw new Error("speaking-tasks-v1.json has an invalid set");
@@ -22,5 +23,5 @@ export const SPEAKING_KINDS: readonly { kind: string; title_uk: string }[] = [
 export const speakingTaskNext = (state: Pick<LearnerState, "cards">, today?: LocalDate) => nextSet(speakingTasks, state, today);
 
 const files = import.meta.glob("../../../../assets/audio/task-answers/*.ogg", { query: "?url", import: "default", eager: true }) as Record<string, string>;
-const answers = new Map((manifest as unknown as { items: { id: string; path: string; duration_seconds: number }[] }).items.map(r => [r.id, { src: files[`../../../../${r.path}`]!, seconds: r.duration_seconds }]));
+const answers = new Map((manifest as unknown as { items: { id: string; path: string; duration_seconds: number }[] }).items.map(r => [r.id, recordingOf(r, files[`../../../../${r.path}`]!)]));
 export const taskAnswerAudio = (task: Pick<ExamTask, "id">): { src: string; seconds: number } => answers.get(task.id)!;

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Lue ääneen – __TITLE__</title>
+<style>
+:root{color-scheme:light dark}
+body{font:18px/1.5 system-ui,sans-serif;max-width:46rem;margin:0 auto;padding:1rem;overflow-wrap:anywhere}
+fieldset{border:0;border-top:2px solid;margin:1.5rem 0;padding:1rem 0 0}legend{font-weight:700;padding:0 .5rem 0 0}
+label{display:block;margin:.6rem 0}input[type=text]{font:inherit;width:100%;max-width:24rem;padding:.5rem;box-sizing:border-box}
+input[type=checkbox]{width:1.3rem;height:1.3rem;vertical-align:middle;margin-right:.5rem}
+button{font:inherit;min-height:48px;padding:.5rem 1.1rem;margin:.3rem .4rem .3rem 0}button.main{font-weight:700}
+#line{white-space:pre-line;font-size:1.45rem;line-height:1.45;margin:1rem 0;border-top:1px solid;border-bottom:1px solid;padding:1rem 0}
+.muted{opacity:.8}audio{display:block;width:100%;max-width:30rem;margin:.6rem 0}
+</style>
+</head>
+<body>
+<h1>Lue ääneen suomeksi</h1>
+<p>Äänitteitä käytetään sovelluksessa, jolla ukrainankieliset aikuiset harjoittelevat suomea. Nyt suurimman osan lukee tietokoneääni. Sinun äänesi auttaa heitä ymmärtämään oikeaa puhetta.</p>
+<p><strong>Tämä sivu ei lähetä mitään.</strong> Äänitteet pysyvät tässä ikkunassa, kunnes tallennat paketin tiedostoksi ja annat sen itse eteenpäin. Avaa sivu Chromella, Edgellä tai Firefoxilla.</p>
+<fieldset><legend>1. Lukija ja lupa</legend>
+<label>Nimi tai nimimerkki. Se näkyy sovelluksessa äänitteen tekijänä.<br><input type="text" id="reader" maxlength="60" autocomplete="off"></label>
+<label><input type="checkbox" id="adult">Olen täysi-ikäinen.</label>
+<label><input type="checkbox" id="native">Suomi on äidinkieleni tai puhun sitä kuin äidinkieltäni.</label>
+<label><input type="checkbox" id="licence">Annan äänitteeni käyttöön lisenssillä <a href="https://creativecommons.org/licenses/by/4.0/deed.fi" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>: kuka tahansa saa käyttää ja muokata niitä, kun tekijä mainitaan. Lupaa ei voi perua niiltä, jotka ovat jo saaneet äänitteet.</label>
+</fieldset>
+<fieldset><legend>2. Lukeminen</legend>
+<p>Lue tavallisella nopeudella, niin kuin puhuisit ihmiselle. Pidä virkkeiden välissä lyhyt tauko. Hiljainen huone riittää. Jos luet väärin, äänitä uudestaan.</p>
+<p id="where" class="muted" role="status"></p>
+<p id="what" class="muted"></p>
+<div id="line" tabindex="-1"></div>
+<div><button id="rec" class="main" disabled>Äänitä</button><button id="prev">Edellinen</button><button id="next">Seuraava</button></div>
+<div id="take"></div>
+<p id="note" role="alert"></p>
+</fieldset>
+<fieldset><legend>3. Tallenna</legend>
+<p>Voit lopettaa milloin tahansa: osakin riittää. Tallenna tiedosto ennen kuin suljet sivun.</p>
+<button id="save" class="main" disabled>Tallenna paketti</button>
+<p id="saved" role="status"></p>
+</fieldset>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id), data = JSON.parse($("data").textContent), takes = new Map();
+  let at = 0, recorder = null, stream = null, dirty = false;
+  const allowed = () => $("reader").value.trim() && $("adult").checked && $("native").checked && $("licence").checked;
+  const show = move => {
+    const l = data.lines[at];
+    $("where").textContent = `Teksti ${at + 1} / ${data.lines.length} · äänitetty ${takes.size}`;
+    $("what").textContent = l.what || ""; $("line").textContent = l.text;
+    $("prev").disabled = at === 0 || !!recorder; $("next").disabled = at === data.lines.length - 1 || !!recorder;
+    $("rec").disabled = !allowed(); $("rec").textContent = recorder ? "Lopeta" : takes.has(l.id) ? "Äänitä uudestaan" : "Äänitä";
+    $("save").disabled = !takes.size || !allowed() || !!recorder;
+    $("take").replaceChildren(); const t = takes.get(l.id);
+    if (t && !recorder) { const a = document.createElement("audio"); a.controls = true; a.src = t.url; $("take").append(a); }
+    if (move) $("line").focus();
+  };
+  for (const id of ["reader", "adult", "native", "licence"]) $(id).addEventListener("input", () => show());
+  $("prev").onclick = () => { at--; show(true); }; $("next").onclick = () => { at++; show(true); };
+  $("rec").onclick = async () => {
+    if (recorder) { recorder.stop(); return; }
+    $("note").textContent = "";
+    try { stream = stream || await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: false, autoGainControl: false, noiseSuppression: false } }); }
+    catch { $("note").textContent = "Mikrofoni ei auennut. Salli mikrofoni selaimessa ja yritä uudestaan."; return; }
+    const type = ["audio/webm;codecs=opus", "audio/ogg;codecs=opus", "audio/mp4"].find(t => MediaRecorder.isTypeSupported(t)), parts = [], id = data.lines[at].id;
+    recorder = new MediaRecorder(stream, type ? { mimeType: type, audioBitsPerSecond: 96000 } : {});
+    recorder.ondataavailable = e => { if (e.data.size) parts.push(e.data); };
+    recorder.onstop = () => { const blob = new Blob(parts, { type: recorder.mimeType }); recorder = null;
+      if (blob.size) { if (takes.has(id)) URL.revokeObjectURL(takes.get(id).url); takes.set(id, { blob, url: URL.createObjectURL(blob) }); dirty = true; }
+      show(); };
+    recorder.start(); show();
+  };
+  const b64 = blob => new Promise(done => { const r = new FileReader(); r.onload = () => done(String(r.result).split(",")[1]); r.readAsDataURL(blob); });
+  $("save").onclick = async () => {
+    const out = [];
+    for (const l of data.lines) { const t = takes.get(l.id); if (t) out.push({ id: l.id, text_sha256: l.sha, type: t.blob.type, audio: await b64(t.blob) }); }
+    const pack = { schema: "__SCHEMA__", set: data.set, reader: $("reader").value.trim(), adult: true, native_speaker: true, licence: "CC BY 4.0", consented_on: new Date().toISOString().slice(0, 10), takes: out };
+    const a = document.createElement("a"), url = URL.createObjectURL(new Blob([JSON.stringify(pack)], { type: "application/json" }));
+    a.href = url; a.download = `luettu-${data.set}-${pack.consented_on}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(url), 60000);
+    dirty = false; $("saved").textContent = `Äänitteitä tallennettu: ${out.length}. Tiedosto on latauskansiossa.`;
+  };
+  addEventListener("beforeunload", e => { if (dirty) e.preventDefault(); });
+  show();
+})();
+</script>
+</body>
+</html>

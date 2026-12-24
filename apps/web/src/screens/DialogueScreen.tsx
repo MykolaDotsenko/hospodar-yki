@@ -24,6 +24,9 @@ import { DiscardDraft } from "../ui/DiscardDraft.tsx";
 import { useSubScreen } from "../ui/useSubScreen.ts";
 import { OwnTextLook } from "../ui/OwnTextLook.tsx";
 import { GlossBox, useWordGlosses } from "../ui/WordGlosses.tsx";
+import { voicesOfFolder } from "../content/readers.ts";
+
+const VOICES = voicesOfFolder("dialogues", "Голос синтетичний, один диктор на всі ролі; записи ніхто не прослуховував.");
 
 type Snap = { state: LearnerState; revision: number };
 const JUDGE_UK: Record<SelfJudgement, string> = { same: "Те саме за змістом", partly: "Частково", different: "Інше" };
@@ -173,7 +176,7 @@ export function DialogueScreen({ repository, snapshot, onSaved, onHome, initialI
         <button type="button" className="btn secondary" aria-pressed={byEar} onClick={() => setByEar(true)}>На слух</button>
       </div>
       <p className="muted" data-testid="dialogue-mode-note">{byEar
-        ? "Репліку співрозмовника спершу чуєш, відповідаєш — і лише тоді бачиш її текст. Голос синтетичний, один диктор на всі ролі; записи ніхто не прослуховував. Не розчув(ла) — покажи текст репліки."
+        ? `Репліку співрозмовника спершу чуєш, відповідаєш — і лише тоді бачиш її текст. ${VOICES} Не розчув(ла) — покажи текст репліки.`
         : "Репліки співрозмовника бачиш текстом, як у листуванні."}</p>
       {[{ id: "dl-list", title: "Діалоги", note: null, of: dialogues.filter(d => !d.fork) },
         { id: "dl-decide", title: "Діалоги, де вирішуєш ти", of: dialogues.filter(d => d.fork),
@@ -410,7 +413,7 @@ function Dialogue({ item, repository, snapshot, initialDraft, onSaved, onExit, o
             <div className="situation" data-testid="dialogue-situation"><p><strong>Ситуація.</strong> {v.situation_uk}</p></div>
           )}
           {byEar && s.phase === "turns" && (
-            <p className="muted" data-testid="dialogue-voice-note">Репліки співрозмовника — на слух. Голос синтетичний, один диктор на всі ролі; записи ніхто не прослуховував. Не розчув(ла) — покажи текст репліки.</p>
+            <p className="muted" data-testid="dialogue-voice-note">Репліки співрозмовника — на слух. {VOICES} Не розчув(ла) — покажи текст репліки.</p>
           )}
           {s.phase !== "roleplay" && s.phase !== "transfer" && s.phase !== "done" && (
             <ol className="dialogue" aria-label="Репліки" ref={lines}>

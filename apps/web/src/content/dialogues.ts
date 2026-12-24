@@ -4,6 +4,7 @@ import data from "../../../../learning/exercises/b1/contextual/dialogues-v1.json
 import moves from "../../../../learning/exercises/b1/contextual/negotiation-moves-v1.json";
 import partnerLines from "../../../../assets/audio/dialogues/manifest.json";
 import { builtFrom, isOffered, knownUnits, learnerPool } from "./release.ts";
+import { readerSrc } from "./readers.ts";
 
 const items = learnerPool((data as unknown as { items: DialogueItem[] }).items);
 if (!items.every(validateDialogue)) throw new Error("dialogues-v1.json has an invalid item");
@@ -23,7 +24,7 @@ const partnerFiles = import.meta.glob("../../../../assets/audio/dialogues/*.ogg"
 const partnerRows = (partnerLines as unknown as { items: { key: string; path: string }[] }).items;
 const partnerUrl = (key: string): string | null => {
   const row = partnerRows.find(r => r.key === key);
-  return (row && Object.entries(partnerFiles).find(([k]) => k.endsWith("/" + row.path))?.[1]) ?? null;
+  return (row && (readerSrc(row.path) ?? Object.entries(partnerFiles).find(([k]) => k.endsWith("/" + row.path))?.[1])) ?? null;
 };
 /** The recording of a partner's line (by its turn index; after the other decision — of that continuation), or null. */
 export const partnerAudio = (d: DialogueItem, turn: number, route?: DialogueRoute | null): string | null =>
