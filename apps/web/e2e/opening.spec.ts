@@ -53,6 +53,8 @@ test("a screen whose file does not arrive: the app stays, names it and offers to
   await expect(page.getByRole("heading", { name: "Що сьогодні робимо?" })).toBeVisible();
   await page.getByTestId("door-exam").click();
   await expect(page.getByRole("heading", { name: "Симуляція YKI" })).toBeVisible();
+  // Safari keeps a failed <link rel="modulepreload"> over a reload (WebKit bug 270357), and the new try failed there: none is made.
+  expect(await page.locator("link[rel=modulepreload]").count()).toBe(0);
 });
 
 test("the browser refuses the storage: no tile that leads to an empty page and no «Навчання працює», but the reason, what to check and a new try", async ({ page }) => {

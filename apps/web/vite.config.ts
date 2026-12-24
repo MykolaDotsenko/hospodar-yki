@@ -15,6 +15,9 @@ export default defineConfig(({ mode }) => ({
   base: "./",
   server: { fs: { allow: [repoRoot] } },
   // Captions stay files of their own: a small one inlined as a data: URL is refused by the app's own CSP (media-src 'self').
-  build: { assetsInlineLimit: file => file.endsWith(".vtt") ? false : undefined, outDir: "dist", sourcemap: loadEnv(mode, process.cwd(), "VITE_").VITE_HOSPODAR_CHANNEL !== "release" },
+  // No <link rel="modulepreload">: Safari keeps a preload that failed (WebKit bug 270357) and answers every later import of that
+  // file with the old failure, after a reload too, so «Спробувати ще раз» could not help (e2e/opening.spec.ts). The files of a
+  // screen are asked for one round trip later; after the first visit they come from the offline copy.
+  build: { modulePreload: false, assetsInlineLimit: file => file.endsWith(".vtt") ? false : undefined, outDir: "dist", sourcemap: loadEnv(mode, process.cwd(), "VITE_").VITE_HOSPODAR_CHANNEL !== "release" },
   test: { environment: "node", include: ["src/**/*.test.ts"] },
 }));
