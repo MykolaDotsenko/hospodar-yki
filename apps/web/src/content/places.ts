@@ -16,7 +16,7 @@ import { PRACTICE_KINDS, practiceCards } from "./practice.ts";
 import { briefSets } from "./briefs.ts";
 import { toldSets } from "./toldStories.ts";
 import { callSets } from "./phoneCalls.ts";
-import { writingTasks } from "./examTasks.ts";
+import { harderWritingTasks, writingTasks } from "./examTasks.ts";
 import { speakingTasks } from "./speakingTasks.ts";
 import { twiceSets } from "./listenTwice.ts";
 import { listeningLessons, isNovella, isTalk } from "./listening.ts";
@@ -103,11 +103,11 @@ for (const s of briefSets) {
   indexItems.push({ itemId: s.id, place: p, mission: true });
   questsBy.get(p)!.push({ view: "briefs", part: "listening", itemId: s.id, kindUk: "Коротко на слух", title: s.title_uk, titleLang: "uk" });
 }
-/** «Від завдання до тексту»: writing tasks where every asked thing is shown in the own text; a mission record too, and never a step of «Ціла справа». */
+/** «Від завдання до тексту»: writing tasks where every asked thing is shown in the own text; a mission record too, and never a step of «Ціла справа». The harder ones say so in the row. */
 for (const s of writingTasks) {
   const p = placeOfTheme(s.place); if (!p) continue;
   indexItems.push({ itemId: s.id, place: p, mission: true });
-  questsBy.get(p)!.push({ view: "tasktext", part: "writing", itemId: s.id, kindUk: "Від завдання до тексту", title: s.title_uk, titleLang: "uk" });
+  questsBy.get(p)!.push({ view: "tasktext", part: "writing", itemId: s.id, kindUk: harderWritingTasks.includes(s) ? `Від завдання до тексту ${s.level}` : "Від завдання до тексту", title: s.title_uk, titleLang: "uk" });
 }
 /** «Послухати двічі»: real recordings heard twice, with statements and short questions; a mission record too. */
 for (const s of twiceSets) {
