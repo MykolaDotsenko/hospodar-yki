@@ -18,6 +18,8 @@ const heading = (page: Page, name: string | RegExp) => page.getByRole("heading",
 const press = (page: Page, name: string | RegExp) => page.getByRole("button", { name, exact: true }).click();
 const main = (page: Page) => page.locator("main");
 const tab = (page: Page, n: number) => page.locator(`.pack-bar [data-tab="${n}"]`);
+/** A finger on the pinned row: `click()` may first scroll the page to centre the tab, and then the place left is no longer the learner's. */
+const tapTab = async (page: Page, n: number) => { const b = (await tab(page, n).boundingBox())!; await page.mouse.click(b.x + b.width / 2, b.y + b.height / 2); };
 const item = (page: Page, i: number) => page.locator(".twice-items > li").nth(i % 4);
 /** Question `i` of the pack, answered right or wrong on the text that is open; the text is opened first when it is another one. */
 async function answer(page: Page, p: Pack, i: number, right = true) {
@@ -225,9 +227,9 @@ test("several texts on a small phone: the three texts and the time stay in one r
   await expect(page.getByRole("heading", { level: 2, name: "Питання 1–4" })).toBeFocused();
   expect(await covered()).toBeLessThanOrEqual(1);
   const at = await page.evaluate(() => scrollY);
-  await tab(page, 2).click();
+  await tapTab(page, 2);
   await expect(page.getByRole("heading", { level: 2, name: set.pack.texts[1]!.title_fi })).toBeInViewport();
-  await tab(page, 1).click();
+  await tapTab(page, 1);
   await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(at - 3);
   expect(await page.evaluate(() => scrollY)).toBeLessThan(at + 3);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
