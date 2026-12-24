@@ -4,6 +4,7 @@ import { addDiagnostic, dialogueEvidence, dialogueGlosses, dialogueOnRoute, dial
 import { callNext, callSets } from "../content/phoneCalls.ts";
 import { speakingTaskNext, speakingTasks } from "../content/speakingTasks.ts";
 import { toldNext, toldSets } from "../content/toldStories.ts";
+import { listenersNext, listenerSets } from "../content/twoListeners.ts";
 import { clarificationAudio, dialogueByEar, dialogues, partnerAudio } from "../content/dialogues.ts";
 import { TaskAudio } from "../ui/TaskAudio.tsx";
 import { dialoguePayload, validDialogueDraft } from "../storage/dialogueDraft.ts";
@@ -32,7 +33,7 @@ const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAIL
 /** An own spoken role-play (a few turns), cut off after three minutes; heard only in this tab. */
 const DIALOGUE_TAKE_MAX_MS = 180_000;
 
-export function DialogueScreen({ repository, snapshot, onSaved, onHome, initialId, back, onEcho, onSeries, onStories, onCalls, onTask }: { repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onHome: () => void; initialId?: string | null;
+export function DialogueScreen({ repository, snapshot, onSaved, onHome, initialId, back, onEcho, onSeries, onStories, onCalls, onTask, onListeners }: { repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onHome: () => void; initialId?: string | null;
   /** Opened as a step of a place's «Ціла справа»: leaving the task (done, save and exit, discard) returns to that place. */
   back?: { label: string; go: () => void };
   /** shadowing: the dialogues are text only, so the speaking area points to a live voice — the echo player of the media library. */
@@ -44,7 +45,9 @@ export function DialogueScreen({ repository, snapshot, onSaved, onHome, initialI
   /** «Розмова телефоном»: one set of calls, or (null) their list. */
   onCalls?: (id: string | null) => void;
   /** «Від завдання до відповіді»: one situation, or (null) their list. */
-  onTask?: (id: string | null) => void }) {
+  onTask?: (id: string | null) => void;
+  /** «Двом слухачам» (pragmatic-speech-acts, yki-constructive-alignment): one matter told to two listeners, or the list of matters. */
+  onListeners?: (id: string | null) => void }) {
   const [selected, setSelected] = useState<DialogueItem | null>(() => dialogues.find(d => d.id === initialId) ?? null);
   // «На слух»: the partner's lines are heard before they are read. The learner's choice on this screen; not stored.
   const [byEar, setByEar] = useState(false);
@@ -105,7 +108,7 @@ export function DialogueScreen({ repository, snapshot, onSaved, onHome, initialI
   if (item) return <Dialogue key={`${item.id}:${run}`} item={item} repository={repository} snapshot={snapshot}
     initialDraft={resume ? loaded.draft : null} onSaved={onSaved} onExit={back?.go ?? clear} onAgain={again} onHome={back?.go ?? onHome} exitLabel={back?.label}
     byEar={byEar && dialogueByEar(item)} />;
-  const done = knownTaskIds(snapshot.state), story = toldNext(snapshot.state), phone = callNext(snapshot.state), asked = speakingTaskNext(snapshot.state);
+  const done = knownTaskIds(snapshot.state), story = toldNext(snapshot.state), phone = callNext(snapshot.state), asked = speakingTaskNext(snapshot.state), matter = listenersNext(snapshot.state);
   return (
     <section className="panel" data-accent="speaking" aria-labelledby="dl-title">
       <Eyebrow accent="speaking">Навчання · розмова</Eyebrow>
@@ -128,6 +131,17 @@ export function DialogueScreen({ repository, snapshot, onSaved, onHome, initialI
           </button></li>}
           <li><button type="button" className="choice" data-opens="taskspeak:all" onClick={() => onTask(null)}>
             <span>Усі ситуації</span><small>{countUk(2 * speakingTasks.length, ["завдання", "завдання", "завдань"])}: умовити, поскаржитися, привітати, порадити</small>
+          </button></li>
+        </ul>
+      </>}
+      {onListeners && <>
+        <h2>Двом слухачам</h2>
+        <ul className="choices" aria-label="Двом слухачам">
+          {matter && <li><button type="button" className="choice" data-opens={`listeners:${matter.set.id}`} onClick={() => onListeners(matter.set.id)}>
+            <span>{matter.set.title_uk}</span><small>{matter.set.level} · {matter.due ? "сьогодні: нова справа" : "та сама справа близькій людині, потім установі"}</small>
+          </button></li>}
+          <li><button type="button" className="choice" data-opens="listeners:all" onClick={() => onListeners(null)}>
+            <span>Усі справи</span><small>{countUk(2 * listenerSets.length, ["справа", "справи", "справ"])}: місто, робота, здоров'я, діти, служби, довкілля</small>
           </button></li>
         </ul>
       </>}

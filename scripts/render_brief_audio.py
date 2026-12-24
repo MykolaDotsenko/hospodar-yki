@@ -3,7 +3,7 @@
 
 Every text is synthesized sentence by sentence and joined with short silences at an unchanged speed: one OGG/Vorbis file
 per recording in assets/audio/short-recordings/ and assets/audio/told-stories/, one per line of a call in
-assets/audio/phone-calls/, assets/audio/task-answers/. The manifest of each folder keeps where
+assets/audio/phone-calls/, assets/audio/task-answers/ and assets/audio/two-listeners/. The manifest of each folder keeps where
 each sentence starts and ends, so a learner who missed something hears that sentence again and not the whole recording.
 The banks write numbers as words, so what is printed is what is said.
 
@@ -73,7 +73,13 @@ ANSWERS = Collection("learning/exercises/b1/exam-prep/speaking-tasks-v1.json", "
                      "A possible answer to each speaking situation of LEARN «Від завдання до відповіді», heard only after the learner's own. Not an exam recording and not a sample of a YKI level.",
                      f"One synthetic voice speaks for every learner's answer: {LIMITS}",
                      lambda s: [{"id": t["id"], "text_fi": t["model_fi"]} for t in (s["task"], s["delayed_check"]["task"])])
-COLLECTIONS = (BRIEFS, STORIES, CALLS, ANSWERS)
+LISTENERS = Collection("learning/exercises/b1/exam-prep/two-listeners-v1.json", "assets/audio/two-listeners", "tts_two_listeners", "lines and possible answers for two listeners", "listener-line", (0.8, 45),
+                       "How each of the two listeners opens the talk, the one question, and a possible answer to each, for LEARN «Двом слухачам». Not an exam recording and not a sample of a YKI level.",
+                       f"One synthetic voice speaks for every listener and every possible answer: {LIMITS}",
+                       lambda s: [{"id": f"{m['id']}-{what}", "text_fi": text} for m in (s["main"], s["delayed_check"]["matter"]) for what, text in (
+                           ("opens-a", m["a"]["opens_fi"]), ("opens-b", m["b"]["opens_fi"]), ("ask", m["ask"]["fi"]),
+                           ("model-a", m["models"]["a_fi"]), ("model-b", m["models"]["b_fi"]), ("model-ask", m["models"]["ask_fi"]))])
+COLLECTIONS = (BRIEFS, STORIES, CALLS, ANSWERS, LISTENERS)
 
 
 def sentences(text: str) -> list[str]:

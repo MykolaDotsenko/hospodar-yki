@@ -1440,7 +1440,7 @@ Screens were rendered as a learner preparing for YKI would see them; what looked
 - **What the device can say:** a sentence is compared with the wordings in the bank. It tells apart a sentence that still speaks of «me», one that begins with the verb, missing dots, another order, a word or two apart. Anything else is left to the learner and never called wrong. Only the first try counts.
 - **After seven days** three new sentences, every key after the last one, and a new question.
 - **What is kept:** counts as one ungraded record (`ge run w:3/4 o:1 n:2/3`) and the texts as ungraded writing. An unfinished run waits in `hospodar-yki:web:own-to-general-drafts:v1`.
-- **Limits:** no text is called «level 4» and nobody rates the learner's text. The study behind the exercise describes 12 writers; no gain is claimed. Speaking has no level-4 step yet.
+- **Limits:** no text is called «level 4» and nobody rates the learner's text. The study behind the exercise describes 12 writers; no gain is claimed.
 
 ## 24.12.2026: «Дві думки про одне», the level-4 step of reading (methods `yki-constructive-alignment`, `graduated-task-sequencing`, `explicit-context-grammar`, `prompted-self-repair`, `spaced-retrieval`)
 
@@ -1460,3 +1460,13 @@ Screens were rendered as a learner preparing for YKI would see them; what looked
 - **After seven days:** a third passage, two questions and three stops, every key after the last answer.
 - **What is kept:** one ungraded record of counts (`fs run q:1>2/2 w:9>12/14 p:5/7`). An unfinished run waits in `hospodar-yki:web:fast-speech-drafts:v1`.
 - **Limits:** the texts come from three recognisers; doubtful words were scored against the sound, nobody has listened to them. Stopping and writing was used to study listening; no study was found that teaches Finnish this way with a delayed test, so no gain is claimed (`research/yki/26-four-exam-parts-preparation-2026-12.md`).
+
+## 24.12.2026: «Двом слухачам», the level-4 step of speaking (methods `pragmatic-speech-acts`, `yki-constructive-alignment`, `task-repetition-transfer`, `pre-task-planning`, `prompted-self-repair`, `spaced-retrieval`)
+
+- **Bank:** `learning/exercises/b1/exam-prep/two-listeners-v1.json`, 6 sets (three B1+, three B2.1). A set has a first matter and another one for a week later: one listener close to the learner, one who is not, three lines each speaker opens or ends with, six lines to sort. Editor round `2026-12-24-kuulijat`. Domain `packages/domain/src/twoListeners.ts`, screen `apps/web/src/screens/TwoListenersRun.tsx`; it opens from the dialogues screen and from the speaking part of the preparation.
+- **Order:** the words of the matter are one tap away, and practice time (preparation, then answer) can be switched on; the first listener is heard, the learner answers aloud (or in writing); the second listener is heard, the learner answers again; a general question, answered at once; the own answers are heard again and three things are marked; six lines are sorted (first, second, both), once; then the key, the possible answers and three things that changed between them; the answer to the second listener once more, with only what the learner marked as missing in view. This last turn can be left out.
+- **What the key rests on:** only what was heard, that is how each listener addressed the learner. A line marked «both» addresses nobody. The informal «sinä» in an office is not called an error anywhere.
+- **After seven days:** the other matter with no words, no title that would translate its key word, and every key after the last answer.
+- **Audio:** 72 lines and possible answers (14.5 min, 4.4 MB) in `assets/audio/two-listeners`, one synthetic voice, named as synthetic on the screen. `scripts/render_brief_audio.py --check` ties each file to its text.
+- **What is kept:** one ungraded record of counts (`tl run l:5/6 m:2/3 q:heard`). The recording of the voice stays in the open tab. An unfinished run waits in `hospodar-yki:web:two-listeners-drafts:v1`.
+- **Limits:** nobody rates the speech, and the three marks are the learner's own. No study was found that repeats one matter for two listeners and measures speaking later (`research/yki/26-four-exam-parts-preparation-2026-12.md`), so no gain is claimed.

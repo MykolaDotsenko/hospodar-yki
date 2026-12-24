@@ -24,6 +24,7 @@ import { twiceSets } from "./listenTwice.ts";
 import { packSets } from "./severalTexts.ts";
 import { viewSets } from "./twoViews.ts";
 import { fastSets } from "./fastSpeech.ts";
+import { listenerSets } from "./twoListeners.ts";
 import { seriesItems, seriesReady, SERIES_ID } from "./reactionSeries.ts";
 import { taskById, type CourseView } from "./course.ts";
 
@@ -72,6 +73,7 @@ const TASKS: Record<string, () => CourseTask[]> = {
   series: () => seriesReady ? seriesItems.map(i => ({ id: i.id, store: "diagnostics", evidence: i.id })) : [],
   calls: () => cardsOf(callSets),
   told: () => cardsOf(toldSets),
+  listeners: () => cardsOf(listenerSets),
   opinion: () => practiceCards.filter(c => c.kind === "opinion").map(c => ({ id: c.id, store: "diagnostics", evidence: `${c.id}-transfer` })),
 };
 export const STEP_KINDS = Object.keys(TASKS);

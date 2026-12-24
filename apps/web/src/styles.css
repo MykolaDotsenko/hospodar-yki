@@ -273,6 +273,8 @@ code.hash { overflow-wrap: anywhere; word-break: break-all; font-size: .85em; }
 .series-moves { list-style: none; padding: 0; margin: var(--space-md) 0; border-top: 1px solid var(--stroke); }
 .series-moves li { padding: var(--space-sm) 0; border-bottom: 1px solid var(--stroke); }
 .own-answer-text { margin: var(--space-sm) 0 0; white-space: pre-wrap; overflow-wrap: anywhere; max-width: 34em; }
+.said-line > .btn { margin-block: var(--space-xs) var(--space-md); }
+audio + .own-rows, .own-answer-text + .own-rows { margin-top: var(--space-base); }
 /* A list of things to open is a ruled register: one row each, a chevron at the end of the row, no boxes. */
 .choices { list-style: none; padding: 0; margin: var(--space-md) 0 0; display: grid; border-top: 1px solid var(--stroke); }
 /* Block, not grid: WebKit sizes a fieldset grid column to max-content, so a long Finnish question never wrapped (R10-16). */

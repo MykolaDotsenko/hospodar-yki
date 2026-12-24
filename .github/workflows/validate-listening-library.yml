@@ -35,6 +35,7 @@ on:
       - assets/audio/phone-calls/**
       - learning/exercises/b1/speaking/phone-calls-v1.json
       - assets/audio/task-answers/**
+      - assets/audio/two-listeners/**
       - learning/exercises/b1/exam-prep/speaking-tasks-v1.json
       - scripts/render_brief_audio.py
       - scripts/import_fleurs_human_audio.py
@@ -46,6 +47,7 @@ on:
       - learning/exercises/b1/audio-long/human-talk-v1.json
       - assets/audio/human/nopea-puhe/**
       - learning/exercises/b1/exam-prep/fast-speech-v1.json
+      - learning/exercises/b1/exam-prep/two-listeners-v1.json
       - learning/exercises/b1/audio-long/listening-glosses-v1.json
       - scripts/validate_human_novellas.py
       - scripts/validate_human_talk.py
@@ -91,6 +93,7 @@ on:
       - assets/audio/phone-calls/**
       - learning/exercises/b1/speaking/phone-calls-v1.json
       - assets/audio/task-answers/**
+      - assets/audio/two-listeners/**
       - learning/exercises/b1/exam-prep/speaking-tasks-v1.json
       - scripts/render_brief_audio.py
       - scripts/import_fleurs_human_audio.py
@@ -102,6 +105,7 @@ on:
       - learning/exercises/b1/audio-long/human-talk-v1.json
       - assets/audio/human/nopea-puhe/**
       - learning/exercises/b1/exam-prep/fast-speech-v1.json
+      - learning/exercises/b1/exam-prep/two-listeners-v1.json
       - learning/exercises/b1/audio-long/listening-glosses-v1.json
       - scripts/validate_human_novellas.py
       - scripts/validate_human_talk.py

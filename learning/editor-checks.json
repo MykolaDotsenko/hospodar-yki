@@ -13120,6 +13120,56 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-24-kuulijat",
+      "checked_at": "2026-12-24",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-24",
+      "scope": [
+        "finnish",
+        "answer_keys",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-24-kuulijat.md",
+      "not_checked_uk": "Перевірено 6 наборів «Двом слухачам», крок цієї вправи на сторінці «Говоріння» й українські написи екрана. Решту сторінки «Говоріння» вичитано раніше. Редактор не чув записів і не користувався словником та програмою розбору форм.",
+      "files": [
+        "learning/exercises/b1/exam-prep/two-listeners-v1.json",
+        "learning/plans/yki-parts-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/exam-prep/two-listeners-v1.json",
+          "id": "tl-valot"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/two-listeners-v1.json",
+          "id": "tl-tyovuorot"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/two-listeners-v1.json",
+          "id": "tl-harrastus"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/two-listeners-v1.json",
+          "id": "tl-soitto"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/two-listeners-v1.json",
+          "id": "tl-verkossa"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/two-listeners-v1.json",
+          "id": "tl-roskat"
+        },
+        {
+          "file": "learning/plans/yki-parts-v1.json",
+          "id": "yki-prep-speaking"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [
