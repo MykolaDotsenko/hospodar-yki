@@ -1,6 +1,6 @@
 import { Suspense, useEffect, useRef, useState, type ReactNode } from "react";
-import { daysUntil, examCountdown, examDaysAhead, examParts, goalRecord, localDate, nextPart, nextPartStep, partProgress, registrationOf, setStatuses, YKI_SKILLS,
-  type ExamPlan, type GoalRecord, type LearnerState, type PartStepProgress, type StudyWord, type YkiSkill } from "@hospodar/domain";
+import { daysUntil, examCountdown, examDaysAhead, examParts, familiarStep, goalRecord, homeExamStatus, lastDays, localDate, newThisWeek, newUntilExam, nextPart, nextPartStep, partProgress,
+  registrationOf, setStatuses, WEEK_PACES, weekOf, YKI_SKILLS, type ExamPlan, type GoalRecord, type LearnerState, type PartStepProgress, type StudyWord, type WeekPace, type YkiSkill } from "@hospodar/domain";
 import { examBlueprints } from "../content/exam.ts";
 import { formChecksDue } from "../content/formChecks.ts";
 import { checkedOn, officialDays, partSteps, partTarget, stepText, ykiGeneral, ykiPart, type PartSource, type PartTarget } from "../content/ykiParts.ts";
@@ -8,7 +8,8 @@ import type { ExamHistoryRecord } from "../storage/examRepository.ts";
 import { writeGoals } from "../storage/goals.ts";
 import { SKILL_FI, SKILL_UK } from "../ui/MissionChrome.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
-import { countUk, dateUk, daysUk, listUk } from "../ui/formatUk.ts";
+import { examCycleLine } from "../ui/examCycle.ts";
+import { dateUk, daysUk, listUk } from "../ui/formatUk.ts";
 import { lazyPart } from "../ui/lazyPart.ts";
 
 const CoreWordsNote = lazyPart(() => import("../ui/CoreWordsNote.tsx").then(m => m.CoreWordsNote), () => null);
@@ -29,7 +30,15 @@ export interface PrepProps {
   /** «Базові слова» of the dictionary, which every part of the exam leans on; null where the dictionary is not available. */
   core: { words: readonly StudyWord[]; open: () => void } | null;
 }
-const progressOf = (skill: YkiSkill, state: LearnerState, due: ReadonlySet<string>) => partProgress(partSteps(skill), state, due);
+const progressOf = (skill: YkiSkill, state: LearnerState, due: ReadonlySet<string>, today: string) => partProgress(partSteps(skill), state, due, today);
+/** «21.12–27.12»: the week the counts belong to. */
+const weekUk = (today: string) => { const { from, to } = weekOf(today); return `${dateUk(from).slice(0, 5)}–${dateUk(to).slice(0, 5)}`; };
+/** How much new work this week holds against the learner's own pace, over their parts: work above it does not make up for another part. */
+export function weekLine(plan: ExamPlan | null | undefined, state: LearnerState, today: string): string | null {
+  if (!plan?.pace || lastDays(plan, today) || (plan.date !== null && daysUntil(plan.date, today) < 0)) return null;
+  const mine = plan.parts.filter(s => partSteps(s).length > 0), done = mine.reduce((n, s) => n + Math.min(plan.pace!, newThisWeek(partSteps(s), state, today)), 0);
+  return `Нових вправ цього тижня: ${done} з ${mine.length * plan.pace}`;
+}
 
 /**
  * «Підготовка до YKI» (yki-constructive-alignment, LEARN-02, EXAM-PILLAR-04; research/yki/26 §7): the four parts of the exam,
@@ -52,26 +61,33 @@ function stepStatus(s: PartStepProgress, isNext: boolean): string {
   return parts.filter(Boolean).join(" · ");
 }
 
-function Overview({ state, goals, onGoals, onPart, onRehearse, onHome, core, today, due }: Inner) {
+function Overview({ state, goals, history, onGoals, onPart, onRehearse, onHome, core, today, due }: Inner) {
   const plan = goals?.exam ?? null, mine = examParts(plan).filter(s => ykiPart(s)), rest = YKI_SKILLS.filter(s => ykiPart(s) && !mine.includes(s));
-  const looks = new Map([...mine, ...rest].map(s => [s, progressOf(s, state, due)]));
-  const next = nextPart(mine.map(skill => ({ skill, progress: looks.get(skill)! })));
+  const looks = new Map([...mine, ...rest].map(s => [s, progressOf(s, state, due, today)]));
+  // The learner's own pace counts new work by week; in the last days before the exam nothing new is planned.
+  const last = lastDays(plan, today), left = last ? daysUntil(plan!.date!, today) : null, over = !!plan?.date && daysUntil(plan.date, today) < 0, pace = last || over ? undefined : plan?.pace;
+  const week = new Map(mine.map(s => [s, pace ? newThisWeek(partSteps(s), state, today) : 0]));
+  const next = nextPart(mine.map(skill => ({ skill, progress: looks.get(skill)!, week: week.get(skill)! })), left);
+  const met = !!pace && mine.every(s => week.get(s)! >= pace), back = next !== null && looks.get(next)!.some(s => s.due.length > 0);
   const row = (s: YkiSkill, extra: string | null = null) => {
-    const look = looks.get(s)!, step = nextPartStep(look), back = look.reduce((n, x) => n + x.due.length, 0);
+    const look = looks.get(s)!, known = left === null ? null : familiarStep(look, left), step = known?.step ?? nextPartStep(look), returned = look.reduce((n, x) => n + x.due.length, 0);
     return (
       <li key={s}><button type="button" className="choice" data-testid={`yki-${s}`} onClick={() => onPart(s)}>
         <span>{SKILL_UK[s]} <span lang="fi" className="muted">· {SKILL_FI[s]}</span></span>
-        <small>{[back > 0 ? `сьогодні повернулося: ${back}` : null, step ? `далі: ${stepText(s, step.id).title_uk}` : "усі вправи пройдено", extra].filter(Boolean).join(" · ")}</small>
+        <small>{[pace && !extra ? `нових: ${week.get(s)!} з ${pace}` : null, returned > 0 ? `сьогодні повернулося: ${returned}` : null,
+          step ? `${known && !known.due ? "знайоме" : "далі"}: ${stepText(s, step.id).title_uk}` : "усі вправи пройдено", extra].filter(Boolean).join(" · ")}</small>
       </button></li>
     );
   };
+  const cycle = history?.length ? homeExamStatus({ history, blueprintIds: examBlueprints.map(b => b.id), today, ykiGoal: false, unfinished: false }) : null;
   return (
     <section className="panel course" aria-labelledby="yki-title">
       <h1 id="yki-title">Підготовка до YKI</h1>
-      <p>Кожна частина іспиту окремо: що в ній просять, на що зважати, які вправи робити й симуляція лише цієї частини.</p>
+      {!plan?.date && <p>Кожна частина іспиту окремо: що в ній просять, на що зважати, які вправи робити й симуляція лише цієї частини.</p>}
       <ExamDay goals={goals} onGoals={onGoals} today={today} />
-      <h2>{rest.length > 0 ? "Твої частини" : "Чотири частини"}</h2>
-      {next && <div className="actions"><button type="button" className="btn" data-testid="yki-go" onClick={() => onPart(next)}>Далі: {PART_UK[next]}</button></div>}
+      <h2>{pace ? `Цей тиждень · ${weekUk(today)}` : last ? "Останні дні: лише знайоме" : rest.length > 0 ? "Твої частини" : "Чотири частини"}</h2>
+      {met && <p role="status" data-testid="yki-week-met">Нове на цей тиждень зроблено. Далі — те, що повертається, або ще одна вправа, якщо хочеться.</p>}
+      {next && <div className="actions"><button type="button" className={met && !back ? "btn secondary" : "btn"} data-testid="yki-go" onClick={() => onPart(next)}>{met && !back ? "Ще одна" : "Далі"}: {PART_UK[next]}</button></div>}
       <ul className="choices" aria-label="Частини іспиту">{mine.map(s => row(s))}{rest.map(s => row(s, "не у твоєму плані"))}</ul>
       {core && <>
         <h2>Для кожної частини</h2>
@@ -81,6 +97,7 @@ function Overview({ state, goals, onGoals, onPart, onRehearse, onHome, core, tod
           <small><Suspense fallback=""><CoreWordsNote words={core.words} /></Suspense></small></button></li></ul></>}
       <h2>{rest.length > 0 ? "Твої частини разом" : "Усі частини разом"}</h2>
       <p>Нові завдання без підказок, одна частина за одною. Відповіді й розбір — наприкінці.</p>
+      {cycle && <p className="muted" data-testid="yki-cycle">{examCycleLine(cycle, today).text}</p>}
       <div className="actions"><button type="button" className="btn secondary" data-testid="yki-rehearse-all" onClick={() => onRehearse(null)}>До симуляції: {partsUk(mine)}</button></div>
       {ykiGeneral && (<>
         <h2>Що відомо про іспит</h2>
@@ -94,11 +111,11 @@ function Overview({ state, goals, onGoals, onPart, onRehearse, onHome, core, tod
 }
 
 function Part({ skill, state, goals, history, onPart, onTask, onRehearse, onHome, today, due }: Inner & { skill: YkiSkill }) {
-  const text = ykiPart(skill)!, look = progressOf(skill, state, due), next = nextPartStep(look);
-  const count = examCountdown(goals?.exam, today);
+  const text = ykiPart(skill)!, look = progressOf(skill, state, due, today);
+  const count = examCountdown(goals?.exam, today), known = lastDays(goals?.exam, today) ? familiarStep(look, count!.daysLeft) : null, next = known?.step ?? nextPartStep(look);
   // The facts stand open until the learner has begun this part; afterwards they are one tap away and the exercises come first.
   const [facts, setFacts] = useState(() => look.every(s => s.done === 0));
-  const go = (s: PartStepProgress) => onTask(partTarget(s.id, s.next ?? partSteps(skill).find(x => x.id === s.id)!.tasks[0]!.id), skill);
+  const go = (s: PartStepProgress, id: string | null = s.next) => onTask(partTarget(s.id, id ?? partSteps(skill).find(x => x.id === s.id)!.tasks[0]!.id), skill);
   const mine = history?.filter(h => !h.skills || h.skills.includes(skill)) ?? [];
   const last = mine.map(h => localDate(new Date(h.finishedAt))).sort().at(-1) ?? null;
   const fresh = history ? setStatuses(history, examBlueprints.map(b => b.id), [skill]).filter(s => s.unseenForChoice).length : null;
@@ -107,7 +124,7 @@ function Part({ skill, state, goals, history, onPart, onTask, onRehearse, onHome
     <section className="panel course" aria-labelledby="yki-part-title">
       <p className="eyebrow">Підготовка до YKI{count && count.daysLeft >= 0 && ` · ${daysLeftUk(count.daysLeft).toLowerCase()}`}</p>
       <h1 id="yki-part-title">{SKILL_UK[skill]} <span lang="fi" className="muted">· {SKILL_FI[skill]}</span></h1>
-      {next ? <div className="actions"><button type="button" className="btn" data-testid="yki-part-go" onClick={() => go(next)}>{next.due.length > 0 ? "Повернулося сьогодні" : "Далі"}: {stepText(skill, next.id).title_uk}</button></div>
+      {next ? <div className="actions"><button type="button" className="btn" data-testid="yki-part-go" onClick={() => go(next, known?.id)}>{next.due.length > 0 ? "Повернулося сьогодні" : known ? "Знайоме" : "Далі"}: {stepText(skill, next.id).title_uk}</button></div>
         : <p role="status">Усі вправи цієї частини пройдено. Будь-яку можна взяти ще раз.</p>}
       <details className="part-rest" open={facts} onToggle={e => { if (e.currentTarget.open !== facts) setFacts(e.currentTarget.open); }} data-testid="yki-facts">
         <summary>Що просить ця частина</summary>
@@ -123,7 +140,7 @@ function Part({ skill, state, goals, history, onPart, onTask, onRehearse, onHome
           <li key={s.id}><button type="button" className="choice" data-testid={`yki-step-${s.id}`} onClick={() => go(s)}>
             <span>{stepText(skill, s.id).title_uk}</span>
             <small className="step-why"><UkWithFi text={stepText(skill, s.id).why_uk} /></small>
-            <small>{stepStatus(s, s === next)}</small>
+            <small>{stepStatus(s, !known && s === next)}</small>
           </button></li>
         ))}
       </ul>
@@ -144,6 +161,8 @@ function Part({ skill, state, goals, history, onPart, onTask, onRehearse, onHome
 }
 
 const OTHER = "other", UNKNOWN = "unknown";
+/** Days before the registration opens from which it stands on the page without a tap. */
+const REGISTRATION_SOON = 14;
 /** The learner's exam day and parts: shown as a countdown with two useful dates, changed only by «Зберегти» (MOT-11). */
 function ExamDay({ goals, onGoals, today }: { goals: GoalRecord | null; onGoals: (r: GoalRecord) => void; today: string }) {
   const plan = goals?.exam ?? null, count = examCountdown(plan, today), passed = !!count && count.daysLeft < 0;
@@ -158,24 +177,34 @@ function ExamDay({ goals, onGoals, today }: { goals: GoalRecord | null; onGoals:
   }
   const edit = (on: boolean) => { moved.current = true; setError(null); setEditing(on); };
   const day = plan?.date ? officialDays.find(d => d.date === plan.date) ?? null : null, reg = day ? registrationOf(day, today) : null;
+  const registration = !day || !reg ? null : reg === "before" ? `Запис відкриється ${dateUk(day.registration_open)} і триватиме до ${dateUk(day.registration_close)}.`
+    : reg === "open" ? `Запис відкрито до ${dateUk(day.registration_close)}.` : `Запис закрито ${dateUk(day.registration_close)}.`;
+  const soon = reg === "open" || (reg === "before" && daysUntil(day!.registration_open, today) <= REGISTRATION_SOON);
   let body: ReactNode;
   if (editing) body = <DayForm plan={passed ? null : plan} today={today} error={error} onSave={save} onCancel={() => edit(false)} />;
   else if (count && plan) body = (<>
     <p>{dateUk(plan.date!)} · {partsUk(plan.parts)}</p>
-    {!passed && <ul>
-      {day && reg && <li>{reg === "before" ? `Запис відкриється ${dateUk(day.registration_open)} і триватиме до ${dateUk(day.registration_close)}.` : reg === "open" ? `Запис відкрито до ${dateUk(day.registration_close)}.` : `Запис закрито ${dateUk(day.registration_close)}.`}</li>}
-      {count.lastNewSet ? <li>Нову вправу варто почати до {dateUk(count.lastNewSet)}: тоді вона встигне повернутися через тиждень.</li>
-        : count.daysLeft > 0 && <li>Нова вправа вже не встигне повернутися до іспиту. Краще бери те, що повернулося сьогодні, і знайомі завдання.</li>}
-      {count.lastRehearsal && <li>Симуляцію варто почати до {dateUk(count.lastRehearsal)}: тоді через 14 днів перевіриш себе на новому наборі.</li>}
-    </ul>}
-    <div className="actions">
-      <button type="button" className="btn secondary" onClick={() => edit(true)}>{passed ? "Обрати інший день" : "Змінити день або частини"}</button>
-      {passed && <button type="button" className="btn secondary" onClick={() => save(null)}>Прибрати дату</button>}
-    </div>
+    {/* What cannot wait stands open: the registration, when it is open or near, and the last days. The rest is one tap away. */}
+    {!passed && soon && <p>{registration}</p>}
+    {!passed && !count.lastNewSet && count.daysLeft > 0 && <p>Нова вправа вже не встигне повернутися до іспиту. Краще бери те, що повернулося сьогодні, і знайомі завдання.</p>}
+    {!passed && <details className="part-rest" data-testid="yki-dates">
+      <summary>Дати й план</summary>
+      <ul>
+        {!soon && registration && <li>{registration}</li>}
+        {count.lastNewSet && <li>Нову вправу варто почати до {dateUk(count.lastNewSet)}: тоді вона встигне повернутися через тиждень.</li>}
+        {count.lastRehearsal && <li>Симуляцію варто почати до {dateUk(count.lastRehearsal)}: тоді через 14 днів перевіриш себе на новому наборі.</li>}
+        <li>{plan.pace ? `Темп: ${plan.pace} на тиждень для кожної частини.` : "Темп не обрано: вправи за тиждень не рахуються."}</li>
+      </ul>
+      <div className="actions"><button type="button" className="btn secondary" onClick={() => edit(true)}>Змінити план</button></div>
+    </details>}
+    {passed && <div className="actions">
+      <button type="button" className="btn secondary" onClick={() => edit(true)}>Обрати інший день</button>
+      <button type="button" className="btn secondary" onClick={() => save(null)}>Прибрати дату</button>
+    </div>}
   </>);
   else body = (<>
     <p>{plan ? `Дату ще не обрано. Готуєш: ${partsUk(plan.parts)}.` : "Обери день, і застосунок покаже, скільки лишилося й коли починати останні нові вправи. Дата зберігається лише на цьому пристрої."}</p>
-    <div className="actions"><button type="button" className="btn secondary" data-testid="yki-day" onClick={() => edit(true)}>Обрати день і частини</button></div>
+    <div className="actions"><button type="button" className="btn secondary" data-testid="yki-day" onClick={() => edit(true)}>Обрати день, частини й темп</button></div>
   </>);
   return (
     <section className="course-next" aria-labelledby="yki-day-title" data-testid="yki-exam-day">
@@ -193,10 +222,11 @@ function DayForm({ plan, today, error, onSave, onCancel }: { plan: ExamPlan | nu
   const held = (id: string): readonly YkiSkill[] => days.find(d => d.date === id)?.parts ?? YKI_SKILLS;
   const [parts, setParts] = useState<YkiSkill[]>(plan ? [...plan.parts] : [...held(pick)]);
   const choose = (id: string) => { setPick(id); setParts([...held(id)]); };
+  const [pace, setPace] = useState<WeekPace | 0>(plan?.pace ?? 0);
   const date = pick === UNKNOWN ? null : pick === OTHER ? own : pick, late = pick === OTHER && own !== "" && daysUntil(own, today) < 0;
   const ready = parts.length > 0 && (pick !== OTHER || (own !== "" && !late));
   return (
-    <form onSubmit={e => { e.preventDefault(); if (ready) onSave({ date, parts }); }}>
+    <form onSubmit={e => { e.preventDefault(); if (ready) onSave({ date, parts, ...(pace ? { pace } : {}) }); }}>
       <fieldset className="choices-set">
         <legend>День</legend>
         {days.map(d => (
@@ -219,6 +249,15 @@ function DayForm({ plan, today, error, onSave, onCancel }: { plan: ExamPlan | nu
         ))}
       </fieldset>
       {parts.length === 0 && <p className="feedback error" role="alert">Обери хоча б одну частину.</p>}
+      <fieldset className="choices-set">
+        <legend>Скільки нових вправ на тиждень?</legend>
+        <label className="radio"><input type="radio" name="yki-pace" checked={pace === 0} onChange={() => setPace(0)} /> <span>Не рахувати</span></label>
+        {WEEK_PACES.map(n => { const all = late ? null : newUntilExam(date || null, n, today); return (
+          <label key={n} className="radio"><input type="radio" name="yki-pace" checked={pace === n} onChange={() => setPace(n)} />{" "}
+            <span>{n} на кожну частину{all !== null && <small className="muted radio-note">до іспиту — приблизно {all}</small>}</span></label>
+        ); })}
+      </fieldset>
+      <p className="muted">Це твій орієнтир, а не норма: пропущене не переноситься, у понеділок лічба починається знову.</p>
       <p className="muted">Дні перевірено {dateUk(checkedOn)}. Нові завдання на головній братимуться з обраних частин; повторення приходитимуть, як і раніше.</p>
       {error && <p className="feedback error" role="alert">{error}</p>}
       <div className="actions">

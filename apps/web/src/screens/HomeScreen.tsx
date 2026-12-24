@@ -2,7 +2,7 @@ import { examCountdown, planParts, wordsDue as dueWords, type StudyWord, courseM
   type CourseMove, type GoalRecord, type LearnerState, type PlaceId, type Skill, type TodayAction, knownTaskIds } from "@hospodar/domain";
 import { courseTask, courseUnit, courseUnits, moveTasks } from "../content/course.ts";
 import { COURSE_STEP_UK, unitName } from "./CourseScreen.tsx";
-import { daysLeftUk, partsUk } from "./YkiPrepScreen.tsx";
+import { daysLeftUk, partsUk, weekLine } from "./YkiPrepScreen.tsx";
 import { formChecksDue, type FormCheck } from "../content/formChecks.ts";
 import { exercises } from "../content/cloze.ts";
 import { spacedCards } from "../content/words.ts";
@@ -135,6 +135,7 @@ export function HomeScreen({ state, go, session = null, onSession = () => {}, st
   const photo = photosBack[0] && { id: photosBack[0].next.lesson_id, title: titleOf(photosBack[0].next.lesson_id), earlier: titleOf(photosBack[0].earlier.lesson_id) };
   // «Курс за темами» while the learner follows it: its open return and its next step lead the new tasks.
   const exam = examCountdown(goals?.exam, localDate()), parts = planParts(goals?.exam, localDate());   // the learner's own exam day and parts
+  const week = state ? weekLine(goals?.exam, state, localDate()) : null;
   const led = followedCourse(goals), kept = courseUnit(goals?.course?.at);
   const moves = state && led ? courseMoves(courseUnits, state, { at: led.at, goals: goalPlaceIds }) : [];
   const back = moves.find(m => m.kind === "return"), step = moves.find(m => m.kind === "step");
@@ -185,6 +186,7 @@ export function HomeScreen({ state, go, session = null, onSession = () => {}, st
           <strong>Підготовка до YKI</strong>
           <small>Чотири частини іспиту окремо: що просять, де гублять бали й вправи саме для цієї частини.</small>
           {exam && <small className="mode-status">{daysLeftUk(exam.daysLeft)} · {exam.daysLeft < 0 ? "обери наступний день або прибери дату" : `${dateUk(goals!.exam!.date!)}, ${partsUk(goals!.exam!.parts)}`}</small>}
+          {week && <small className="mode-status" data-testid="yki-week">{week}</small>}
           <span className="mode-cta">Готуватися →</span>
         </button>
         <button type="button" className="mode-entry mode-entry-exam" data-testid="door-exam" onClick={() => go("exam")} aria-describedby="exam-note">

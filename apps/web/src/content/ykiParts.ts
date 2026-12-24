@@ -4,7 +4,7 @@
  * exercises themselves come from their own banks through the same registry as the course, so no EXAM item, no withheld
  * item and no task that does not exist can stand here. A kind with nothing left in a release build is left out.
  */
-import { YKI_SKILLS, type CourseTask, type OfficialExamDay, type PartStep, type YkiSkill } from "@hospodar/domain";
+import { SERIES_SIZE, YKI_SKILLS, type CourseTask, type OfficialExamDay, type PartStep, type YkiSkill } from "@hospodar/domain";
 import plan from "../../../../learning/plans/yki-parts-v1.json";
 import { learnerPool } from "./release.ts";
 import { sessionTasks } from "./session.ts";
@@ -64,7 +64,7 @@ const TASKS: Record<string, () => CourseTask[]> = {
 };
 export const STEP_KINDS = Object.keys(TASKS);
 const built = new Map<YkiSkill, PartStep[]>(YKI_SKILLS.map(skill => [skill,
-  (ykiPart(skill)?.steps ?? []).map(s => ({ id: s.id, tasks: TASKS[s.id]!() })).filter(s => s.tasks.length > 0)]));
+  (ykiPart(skill)?.steps ?? []).map(s => ({ id: s.id, tasks: TASKS[s.id]!(), ...(s.id === "series" ? { size: SERIES_SIZE } : {}) })).filter(s => s.tasks.length > 0)]));
 export const partSteps = (skill: YkiSkill): readonly PartStep[] => built.get(skill) ?? [];
 export const stepText = (skill: YkiSkill, step: string): StoredStep => ykiPart(skill)!.steps.find(s => s.id === step)!;
 /** A situation opens as the series of five it belongs to; everything else opens as itself. */

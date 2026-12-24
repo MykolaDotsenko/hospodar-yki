@@ -13,6 +13,23 @@ const open = async (page: Page) => {
   await expect(page.getByRole("heading", { name: "Підготовка до YKI", level: 1 })).toBeFocused();
 };
 
+/** A finished set in the learner's stored history, as the app itself writes it. */
+const saveSet = (page: Page, id: string, day: string, reviews = 1) => page.evaluate(({ id, day, blank, reviews }) => new Promise<void>((done, fail) => {
+  const req = indexedDB.open("hospodar-yki:web:v1");
+  req.onerror = () => fail(req.error);
+  req.onsuccess = () => {
+    const tx = req.result.transaction("learner", "readwrite"), store = tx.objectStore("learner"), get = store.get("current");
+    get.onsuccess = () => {
+      const row = get.result ?? { id: "current", revision: 1, state: blank, updatedAt: `${day}T09:00:00.000Z` }, at = `${day}T09:00:00.000Z`;
+      row.state.cards[id] = { stage: 1, due: new Date(Date.parse(at) + 7 * 86400000).toISOString().slice(0, 10), reviews, failures: 0, lastCorrect: true, lastReviewed: at };
+      row.state.attempts.push({ taskId: id, firstAnswer: "x", firstCorrect: true, finalCorrect: true, transfer: "x", completedAt: at });
+      if (store.keyPath === null) store.put(row, "current"); else store.put(row);
+    };
+    tx.oncomplete = () => { req.result.close(); done(); };
+    tx.onerror = () => fail(tx.error);
+  };
+}), { id, day, reviews, blank: blankState() });
+
 test("the exam day and parts are the learner's own choice: a countdown with two useful dates, kept after a reload, and Home proposes only the chosen parts", async ({ page }) => {
   await page.clock.setFixedTime(new Date("2026-12-23T10:00:00"));
   await page.setViewportSize({ width: 390, height: 844 });
@@ -39,6 +56,8 @@ test("the exam day and parts are the learner's own choice: a countdown with two 
   await press(page, "Зберегти");
   await expect(day.getByRole("heading")).toHaveText("До іспиту 52 дні");
   await expect(day.getByRole("heading")).toBeFocused();
+  await expect(page.getByTestId("yki-dates")).not.toHaveAttribute("open", "");           // the next exercise first, the dates one tap away
+  await page.getByTestId("yki-dates").locator("summary").click();
   await expect(day).toContainText("Запис відкриється 18.01.2027 і триватиме до 28.01.2027.");
   await expect(day).toContainText("Нову вправу варто почати до 05.02.2027");
   await expect(day).toContainText("Симуляцію варто почати до 29.01.2027");
@@ -49,6 +68,15 @@ test("the exam day and parts are the learner's own choice: a countdown with two 
   await expect(page.getByTestId("nav-yki")).toContainText("До іспиту 52 дні");
   await expect(page.getByTestId("nav-yki")).toContainText("13.02.2027, письмо й говоріння");
   expect(await stored()).toEqual({ date: "2027-02-13", parts: ["writing", "speaking"] });
+  // The registration is near, then open: it stands on the page without a tap.
+  for (const [today, line] of [["2027-01-04", "Запис відкриється 18.01.2027 і триватиме до 28.01.2027."], ["2027-01-20", "Запис відкрито до 28.01.2027."]] as const) {
+    await page.clock.setFixedTime(new Date(`${today}T10:00:00`));
+    await page.reload();
+    await page.getByTestId("nav-yki").click();
+    await expect(page.getByTestId("yki-dates")).not.toHaveAttribute("open", "");
+    await expect(day.getByText(line)).toBeVisible();
+    await press(page, "На головну");
+  }
   // A day behind asks for the next one; «Прибрати дату» leaves no plan.
   await page.clock.setFixedTime(new Date("2027-02-14T10:00:00"));
   await page.reload();
@@ -120,33 +148,77 @@ test("progress of a part: finished work is counted, the least tried kind comes n
   await page.clock.setFixedTime(new Date("2026-12-23T10:00:00"));
   await open(page);
   await press(page, "На головну");
-  const save = (id: string, day: string) => page.evaluate(({ id, day, blank }) => new Promise<void>((done, fail) => {
-    const req = indexedDB.open("hospodar-yki:web:v1");
-    req.onerror = () => fail(req.error);
-    req.onsuccess = () => {
-      const tx = req.result.transaction("learner", "readwrite"), store = tx.objectStore("learner"), get = store.get("current");
-      get.onsuccess = () => {
-        const row = get.result ?? { id: "current", revision: 1, state: blank, updatedAt: `${day}T09:00:00.000Z` }, at = `${day}T09:00:00.000Z`;
-        row.state.cards[id] = { stage: 1, due: new Date(Date.parse(at) + 7 * 86400000).toISOString().slice(0, 10), reviews: 1, failures: 0, lastCorrect: true, lastReviewed: at };
-        row.state.attempts.push({ taskId: id, firstAnswer: "x", firstCorrect: true, finalCorrect: true, transfer: "x", completedAt: at });
-        if (store.keyPath === null) store.put(row, "current"); else store.put(row);
-      };
-      tx.oncomplete = () => { req.result.close(); done(); };
-      tx.onerror = () => fail(tx.error);
-    };
-  }), { id, day, blank: blankState() });
-  await save("yt-w-uusi-tyo", "2026-12-22");
+  await saveSet(page, "yt-w-uusi-tyo", "2026-12-22");
   await page.reload();
   await page.getByTestId("nav-yki").click();
   await page.getByTestId("yki-writing").click();
   await expect(page.getByTestId("yki-step-tasktext")).toContainText("зроблено 1 з 12");
   await expect(page.getByTestId("yki-part-go")).toHaveText("Далі: Фрази для листа");     // the next kind before a second one of the same
   await expect(page.getByTestId("yki-facts")).not.toHaveAttribute("open", "");          // begun: the exercises come first
-  await save("yt-w-uusi-tyo", "2026-12-14");
+  await saveSet(page, "yt-w-uusi-tyo", "2026-12-14");
   await page.reload();
   await page.getByTestId("nav-yki").click();
   await expect(page.getByTestId("yki-go")).toHaveText("Далі: письмо");
   await page.getByTestId("yki-writing").click();
   await expect(page.getByTestId("yki-part-go")).toHaveText("Повернулося сьогодні: Від завдання до тексту");
   await expect(page.getByTestId("yki-step-tasktext")).toContainText("сьогодні повернулося: 1");
+});
+
+test("«Цей тиждень»: the learner's own pace counts new work by week, carries nothing over, and the last days offer only what is known (MOT-04)", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2026-12-24T10:00:00"));                 // a Thursday
+  await page.setViewportSize({ width: 390, height: 844 });
+  await open(page);
+  await expect(page.getByRole("heading", { name: "Чотири частини" })).toBeVisible();   // without a pace nothing is counted by week
+  await expect(page.locator("main")).not.toContainText("цього тижня");
+  await page.getByTestId("yki-day").click();
+  const day = page.getByTestId("yki-exam-day"), pace = day.getByRole("group", { name: "Скільки нових вправ на тиждень?" });
+  await expect(pace.getByRole("radio", { name: "Не рахувати" })).toBeChecked();
+  await day.getByRole("radio", { name: /13\.02\.2027/ }).check();
+  await expect(pace.getByRole("radio", { name: /^2 на кожну частину/ })).toHaveAccessibleName(/до іспиту — приблизно 14$/);
+  await pace.getByRole("radio", { name: /^1 на кожну частину/ }).check();
+  await expect(day).toContainText("пропущене не переноситься");
+  expect(await serious(page)).toEqual([]);
+  await press(page, "Зберегти");
+  const parts = page.getByRole("list", { name: "Частини іспиту" }).getByRole("button");
+  await expect(page.getByRole("heading", { name: "Цей тиждень · 21.12–27.12" })).toBeVisible();
+  await expect(parts).toHaveText([/нових: 0 з 1/, /нових: 0 з 1/, /нових: 0 з 1/, /нових: 0 з 1/]);
+  await press(page, "На головну");
+  await expect(page.getByTestId("yki-week")).toHaveText("Нових вправ цього тижня: 0 з 4");
+
+  // One new exercise in reading and in writing: the next part is one with none yet; work above the pace adds nothing for the others.
+  for (const id of ["yt-w-uusi-tyo", "lp-kiittaa", "kt-yksi"]) await saveSet(page, id, "2026-12-23");
+  await page.reload();
+  await expect(page.getByTestId("yki-week")).toHaveText("Нових вправ цього тижня: 2 з 4");
+  await page.getByTestId("nav-yki").click();
+  await expect(parts).toHaveText([/Читання.*нових: 1 з 1/, /Аудіювання.*нових: 0 з 1/, /Письмо.*нових: 2 з 1/, /Говоріння.*нових: 0 з 1/]);
+  await expect(page.getByTestId("yki-go")).toHaveText("Далі: аудіювання");
+  for (const id of ["br-housing", "yt-s-tallinna"]) await saveSet(page, id, "2026-12-24");
+  await page.reload();
+  await page.getByTestId("nav-yki").click();
+  await expect(page.getByTestId("yki-week-met")).toHaveText("Нове на цей тиждень зроблено. Далі — те, що повертається, або ще одна вправа, якщо хочеться.");
+  await expect(page.getByTestId("yki-go")).toHaveText(/^Ще одна: /);
+  expect(await serious(page)).toEqual([]);
+
+  // A new week starts from nothing and says nothing about the one before.
+  await page.clock.setFixedTime(new Date("2026-12-28T10:00:00"));
+  await page.reload();
+  await page.getByTestId("nav-yki").click();
+  await expect(page.getByRole("heading", { name: "Цей тиждень · 28.12–03.01" })).toBeVisible();
+  await expect(parts.first()).toContainText("нових: 0 з 1");
+  expect(await page.locator("main").innerText()).not.toMatch(/відста|пропустив|минулого тижня|серія|\d\s*%/i);
+
+  // The last week before the exam: no count and nothing new, only what came back or was not seen for the longest time.
+  await page.clock.setFixedTime(new Date("2027-02-08T10:00:00"));
+  for (const id of ["yt-w-uusi-tyo", "lp-kiittaa", "kt-yksi", "br-housing", "yt-s-tallinna"]) await saveSet(page, id, "2027-02-01", 2);
+  await page.reload();
+  await expect(page.getByTestId("yki-week")).toHaveCount(0);
+  await page.getByTestId("nav-yki").click();
+  await expect(page.getByRole("heading", { name: "Останні дні: лише знайоме" })).toBeVisible();
+  await expect(page.getByTestId("yki-writing")).toContainText("знайоме: Фрази для листа");
+  await expect(page.getByTestId("yki-go")).toHaveText("Далі: говоріння");                 // the parts take turns by the day
+  await page.getByTestId("yki-writing").click();
+  await expect(page.getByTestId("yki-part-go")).toHaveText("Знайоме: Фрази для листа");
+  await page.getByTestId("yki-part-go").click();
+  await expect(page.getByTestId("yki-banner")).toContainText("Письмо.");
+  await expect(page.getByRole("heading", { name: /Можлив(ий|і) лист/ })).toBeVisible();   // the finished set, with its letters to read again
 });
