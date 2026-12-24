@@ -1,0 +1,1914 @@
+{
+  "schema_version": "1.0.0",
+  "id": "two-views-2026-12",
+  "mode": "LEARN",
+  "created_at": "2026-12-24",
+  "type": "two_views",
+  "origin": "original",
+  "is_official_yki": false,
+  "learn_only": true,
+  "purpose_uk": "«Дві думки про одне»: двоє людей пишуть про те саме питання; учень вирішує, хто так вважає (один, інший, обоє чи ніхто), потім — що автор насправді має на увазі коротким словом (muka, sentään, -han …), і відповідає сам. Через 7 днів інші автори, інше питання і ті самі слова в нових реченнях.",
+  "note_uk": "Авторські навчальні тексти: люди й події вигадані. Рівень B1+–B2.1 визначено всередині проєкту, це не рівень YKI.",
+  "limits_uk": "Перевіряється, чи знайдено автора думки і чи зрозуміло маленьке слово саме в цьому реченні. Власна відповідь не оцінюється, рівень не називається. Ефект вправи не виміряно.",
+  "research": "research/yki/26-four-exam-parts-preparation-2026-12.md",
+  "sets": [
+    {
+      "id": "kk-kassa",
+      "skill": "reading",
+      "level": "B1+",
+      "title_uk": "Каса без касира",
+      "words": [
+        {
+          "word_fi": "muka",
+          "rule_uk": "«Нібито»: так кажуть або так мало бути, але автор у це не вірить.",
+          "example_fi": "Hänellä oli muka kiire, mutta hän istui kahvilassa tunnin.",
+          "example_uk": "Людина нібито поспішала, а в кав'ярні просиділа годину."
+        },
+        {
+          "word_fi": "sentään",
+          "rule_uk": "«Принаймні, хоча б»: загалом погано, але щось одне все-таки добре.",
+          "example_fi": "Satoi koko päivän, mutta teltta sentään pysyi kuivana.",
+          "example_uk": "Цілий день дощило, але принаймні намет лишився сухим."
+        },
+        {
+          "word_fi": "tuskin",
+          "rule_uk": "«Навряд чи». Заперечення вже всередині слова, тому «ei» поруч немає.",
+          "example_fi": "Tuskin hän enää tulee, kello on jo yhdeksän.",
+          "example_uk": "Навряд чи ця людина ще прийде: вже дев'ята."
+        }
+      ],
+      "first": {
+        "question_fi": "Ovatko itsepalvelukassat hyvä asia?",
+        "question_uk": "Каси самообслуговування — це добре?",
+        "a": {
+          "name_fi": "Kirsi",
+          "who_fi": "61, entinen myyjä",
+          "title_fi": "Kassalla pitää olla ihminen",
+          "paragraphs_fi": [
+            [
+              "Lähikauppani poisti keväällä kolme kassaa neljästä.",
+              "Tilalle tuli kahdeksan konetta, joiden piti muka lyhentää jonoja.",
+              "Odotan yhtä kauan kuin ennenkin, mutta nyt jokainen seisoo yksin ruudun edessä.",
+              "Jos kone ei tunnista tuotetta, apua saa odottaa.",
+              "Hinnatkaan eivät ole laskeneet senttiäkään."
+            ],
+            [
+              "Istuin itse kassalla yli kaksikymmentä vuotta, joten tiedän, mistä puhun.",
+              "Äitini on 84-vuotias, eikä hän näe ruudun pientä tekstiä.",
+              "Muutama sana kassalla oli usein hänen päivänsä ainoa keskustelu.",
+              "En silti vaadi koneita pois.",
+              "Toivon vain, että jokaisessa kaupassa olisi aina auki edes yksi kassa, jolla istuu ihminen."
+            ]
+          ],
+          "glosses": [
+            {
+              "term_fi": "ruudun",
+              "gloss_uk": "екрана",
+              "base_uk": "ruutu — екран; клітинка"
+            },
+            {
+              "term_fi": "lyhentää",
+              "gloss_uk": "скоротити",
+              "base_uk": "lyhentää — скорочувати, від lyhyt"
+            }
+          ]
+        },
+        "b": {
+          "name_fi": "Otso",
+          "who_fi": "27, vuorotyössä",
+          "title_fi": "Minulle kone on helpotus",
+          "paragraphs_fi": [
+            [
+              "Käyn kaupassa yleensä iltavuoron jälkeen, kun en jaksa enää jutella kenenkään kanssa.",
+              "Silloin on hienoa, että voin maksaa ostokseni itse ja lähteä.",
+              "Ostan usein vain maitoa ja jotain iltapalaa.",
+              "Moni pelkää, että koneet vievät työpaikat.",
+              "Kaupassa, jossa minä käyn, myyjiä on yhtä monta kuin ennen: he täyttävät hyllyjä ja neuvovat asiakkaita."
+            ],
+            [
+              "Täydellisiä koneet eivät ole.",
+              "Viime viikolla kone väitti, että leipäni oli banaani.",
+              "Myyjä sentään tuli heti auttamaan, ja asia oli selvä minuutissa.",
+              "Kassalla istuminen on sitä paitsi raskasta työtä, josta moni saa selkävaivoja.",
+              "Vanhoja ihmisiä ei saa pakottaa koneelle, siitä olen samaa mieltä.",
+              "Tuskin kukaan silti haluaa takaisin aikaan, jolloin lauantaisin jonotettiin puoli tuntia."
+            ]
+          ],
+          "glosses": [
+            {
+              "term_fi": "iltavuoron",
+              "gloss_uk": "вечірньої зміни",
+              "base_uk": "iltavuoro — вечірня зміна"
+            },
+            {
+              "term_fi": "väitti",
+              "gloss_uk": "стверджувала",
+              "base_uk": "väittää — стверджувати"
+            },
+            {
+              "term_fi": "pakottaa",
+              "gloss_uk": "змушувати",
+              "base_uk": "pakottaa — змушувати, від pakko"
+            }
+          ]
+        },
+        "statements": [
+          {
+            "fi": "Asiakas ei säästä rahaa, vaikka hän tekee itse kassan työn.",
+            "answer": "a",
+            "a_fi": "Hinnatkaan eivät ole laskeneet senttiäkään.",
+            "why_uk": "Kirsi пише, що ціни не знизилися. Otso про ціни не згадує."
+          },
+          {
+            "fi": "Iäkkäille pitää jättää mahdollisuus maksaa ihmiselle.",
+            "answer": "both",
+            "a_fi": "Toivon vain, että jokaisessa kaupassa olisi aina auki edes yksi kassa, jolla istuu ihminen.",
+            "b_fi": "Vanhoja ihmisiä ei saa pakottaa koneelle, siitä olen samaa mieltä.",
+            "why_uk": "Kirsi хоче, щоб одна каса з людиною працювала завжди. Otso теж проти того, щоб літніх людей змушували користуватися машиною."
+          },
+          {
+            "fi": "Myyjiä ei ole vähemmän, vaikka koneet tulivat.",
+            "answer": "b",
+            "a_fi": "Lähikauppani poisti keväällä kolme kassaa neljästä.",
+            "b_fi": "Kaupassa, jossa minä käyn, myyjiä on yhtä monta kuin ennen: he täyttävät hyllyjä ja neuvovat asiakkaita.",
+            "why_uk": "Так пише Otso про магазин, куди ходить. Kirsi пише про каси, а не про кількість працівників."
+          },
+          {
+            "fi": "Itsepalvelukassat pitäisi poistaa kaupoista.",
+            "answer": "neither",
+            "a_fi": "En silti vaadi koneita pois.",
+            "b_fi": "Silloin on hienoa, että voin maksaa ostokseni itse ja lähteä.",
+            "why_uk": "Kirsi не любить цих машин, але й прибрати їх не вимагає. Для Otso вони зручні."
+          },
+          {
+            "fi": "Kaupassa käynti voi olla yksinäiselle tärkeä hetki.",
+            "answer": "a",
+            "a_fi": "Muutama sana kassalla oli usein hänen päivänsä ainoa keskustelu.",
+            "why_uk": "Для матері Kirsi кілька слів на касі часто були єдиною розмовою за день."
+          },
+          {
+            "fi": "Joskus on mukavaa hoitaa ostokset puhumatta.",
+            "answer": "b",
+            "a_fi": "Muutama sana kassalla oli usein hänen päivänsä ainoa keskustelu.",
+            "b_fi": "Käyn kaupassa yleensä iltavuoron jälkeen, kun en jaksa enää jutella kenenkään kanssa.",
+            "why_uk": "Otso після вечірньої зміни не має сил на розмови. Для матері Kirsi розмова на касі, навпаки, була цінною."
+          }
+        ],
+        "tones": [
+          {
+            "sentence_fi": "Tilalle tuli kahdeksan konetta, joiden piti muka lyhentää jonoja.",
+            "mark_fi": "muka",
+            "options_uk": [
+              "Черги мали скоротитися, але цього не сталося",
+              "Черги справді стали коротшими",
+              "Черги скоротяться, коли всі звикнуть"
+            ],
+            "why_uk": "Далі сказано: чекати доводиться стільки ж, як і раніше. «Muka» показує, що автор обіцянці не вірить."
+          },
+          {
+            "sentence_fi": "Myyjä sentään tuli heti auttamaan, ja asia oli selvä minuutissa.",
+            "mark_fi": "sentään",
+            "options_uk": [
+              "З машиною вийшло погано, але допомога хоча б прийшла",
+              "Машина помилилася, і продавець не допоміг",
+              "Продавець прийшов, хоча допомога була не потрібна"
+            ],
+            "why_uk": "Машина помилилася, і це погано. «Sentään» виділяє те, що все-таки було добре."
+          },
+          {
+            "sentence_fi": "Tuskin kukaan silti haluaa takaisin aikaan, jolloin lauantaisin jonotettiin puoli tuntia.",
+            "mark_fi": "Tuskin",
+            "options_uk": [
+              "Мабуть, ніхто не хоче, щоб було як колись",
+              "Дехто дуже хотів би, щоб усе було як колись",
+              "Для Otso краще, щоб було як колись"
+            ],
+            "why_uk": "«Tuskin kukaan» — навряд чи хтось. Отже, на думку Otso, давні черги нікому не потрібні."
+          }
+        ],
+        "own": {
+          "task_fi": "Kumman kanssa olet enemmän samaa mieltä, Kirsin vai Otson? Miksi? Kirjoita 3–4 lausetta.",
+          "task_uk": "З ким ти більше погоджуєшся й чому? Напиши 3–4 речення.",
+          "model_fi": "Olen enemmän samaa mieltä Kirsin kanssa. Minustakin kaupassa pitää olla ainakin yksi kassa, jolla on ihminen, koska kaikki eivät osaa käyttää koneita. Otso on oikeassa siinä, että kone on nopea, jos ostoksia on vähän. Itse käytän konetta vain silloin, kun ostan maitoa ja leipää."
+        }
+      },
+      "delayed_check": {
+        "question_fi": "Sopivatko kuljetusrobotit kaupunkiin?",
+        "question_uk": "Чи місце роботам-кур'єрам у місті?",
+        "a": {
+          "name_fi": "Helmi",
+          "who_fi": "45, kahden lapsen äiti",
+          "title_fi": "Jalkakäytävä on kävelijöitä varten",
+          "paragraphs_fi": [
+            [
+              "Kaupunginosassamme ajaa nyt kymmenen pientä robottia, jotka vievät ihmisille ruokaa.",
+              "Ne osaavat muka väistää kaikkia.",
+              "Eilen yksi niistä pysähtyi lastenvaunujeni eteen eikä liikkunut mihinkään.",
+              "Vanhempi poikani tietysti rakastaa niitä ja haluaa joka kerta jäädä katsomaan.",
+              "Talvella, kun jalkakäytävä on kapea, tilanne tuskin paranee."
+            ],
+            [
+              "Robotit voisivat kulkea pyörätiellä.",
+              "Kieltää niitä en halua, sillä naapurini ei pääse itse kauppaan ja saa nyt ruokansa kotiin."
+            ]
+          ],
+          "glosses": [
+            {
+              "term_fi": "väistää",
+              "gloss_uk": "об'їжджати, поступатися дорогою",
+              "base_uk": "väistää — ухилятися, давати дорогу"
+            },
+            {
+              "term_fi": "lastenvaunujeni",
+              "gloss_uk": "мого дитячого візка",
+              "base_uk": "lastenvaunut — дитячий візок"
+            }
+          ]
+        },
+        "b": {
+          "name_fi": "Rami",
+          "who_fi": "33, asuu kolmannessa kerroksessa",
+          "title_fi": "Hiljaisempi katu",
+          "paragraphs_fi": [
+            [
+              "Ennen kadullamme ajoi joka ilta monta pakettiautoa.",
+              "Nyt siitä menee robotti, joka ei haise eikä pidä ääntä.",
+              "Ikkunankin voi taas pitää auki koko illan."
+            ],
+            [
+              "Kerran se jäi lumeen kiinni.",
+              "Se oli sentään pysähtynyt tien sivuun eikä keskelle suojatietä, ja auttaminen vei minulta puoli minuuttia.",
+              "Liikuntarajoitteisille robotti on suuri apu.",
+              "Pyörätielle en niitä päästäisi, koska siellä ajetaan lujaa."
+            ]
+          ],
+          "glosses": [
+            {
+              "term_fi": "Liikuntarajoitteisille",
+              "gloss_uk": "людям, яким важко пересуватися",
+              "base_uk": "liikuntarajoitteinen — людина, якій важко пересуватися"
+            },
+            {
+              "term_fi": "suojatietä",
+              "gloss_uk": "пішохідного переходу",
+              "base_uk": "suojatie — пішохідний перехід"
+            },
+            {
+              "term_fi": "lujaa",
+              "gloss_uk": "швидко",
+              "base_uk": "lujaa — швидко; сильно"
+            }
+          ]
+        },
+        "statements": [
+          {
+            "fi": "Pyöräilijät ja robotit voivat liikkua samassa paikassa.",
+            "answer": "a",
+            "a_fi": "Robotit voisivat kulkea pyörätiellä.",
+            "b_fi": "Pyörätielle en niitä päästäisi, koska siellä ajetaan lujaa.",
+            "why_uk": "Helmi пропонує велодоріжку, Rami саме туди роботів пускати не радить."
+          },
+          {
+            "fi": "Robotti auttaa ihmisiä, joiden on vaikea käydä ostoksilla.",
+            "answer": "both",
+            "a_fi": "Kieltää niitä en halua, sillä naapurini ei pääse itse kauppaan ja saa nyt ruokansa kotiin.",
+            "b_fi": "Liikuntarajoitteisille robotti on suuri apu.",
+            "why_uk": "Helmi згадує сусіда, якому важко дістатися до магазину; Rami — людей, яким важко пересуватися."
+          },
+          {
+            "fi": "Jalkakäytävällä roboteista on haittaa kävelijöille.",
+            "answer": "a",
+            "a_fi": "Eilen yksi niistä pysähtyi lastenvaunujeni eteen eikä liikkunut mihinkään.",
+            "b_fi": "Se oli sentään pysähtynyt tien sivuun eikä keskelle suojatietä, ja auttaminen vei minulta puoli minuuttia.",
+            "why_uk": "Робот став просто перед візком Helmi. На вулиці Rami він застряг збоку й нікому не заважав."
+          },
+          {
+            "fi": "Asuinalue on rauhallisempi kuin aikaisemmin.",
+            "answer": "b",
+            "b_fi": "Nyt siitä menee robotti, joka ei haise eikä pidä ääntä.",
+            "why_uk": "Rami порівнює: колись щовечора їздили фургони, тепер тихо."
+          }
+        ],
+        "tones": [
+          {
+            "sentence_fi": "Ne osaavat muka väistää kaikkia.",
+            "mark_fi": "muka",
+            "options_uk": [
+              "Кажуть, що вміють, але з досвіду видно інше",
+              "Роботи справді всім дають дорогу",
+              "Роботи поки не вміють, але скоро навчаться давати дорогу"
+            ],
+            "why_uk": "Далі робот зупинився просто перед візком. «Muka» — «нібито»."
+          },
+          {
+            "sentence_fi": "Se oli sentään pysähtynyt tien sivuun eikä keskelle suojatietä, ja auttaminen vei minulta puoli minuuttia.",
+            "mark_fi": "sentään",
+            "options_uk": [
+              "Робот застряг, але хоча б нікому не заважав",
+              "Робот застряг у найгіршому місці",
+              "Робот зупинився збоку навмисно"
+            ],
+            "why_uk": "Застрягти — погано, але місце виявилося вдалим. Саме це виділяє «sentään»."
+          },
+          {
+            "sentence_fi": "Talvella, kun jalkakäytävä on kapea, tilanne tuskin paranee.",
+            "mark_fi": "tuskin",
+            "options_uk": [
+              "Узимку, мабуть, краще не стане",
+              "Узимку, мабуть, стане трохи краще",
+              "Поки що невідомо, як буде взимку"
+            ],
+            "why_uk": "«Tuskin paranee» — навряд чи покращиться."
+          }
+        ],
+        "own": {
+          "task_fi": "Kumman kanssa olet enemmän samaa mieltä, Helmin vai Ramin? Miksi? Kirjoita 3–4 lausetta.",
+          "task_uk": "З ким ти більше погоджуєшся й чому? Напиши 3–4 речення.",
+          "model_fi": "Olen enemmän samaa mieltä Ramin kanssa, koska autot tekevät kadusta meluisan ja vaarallisen. Pieni robotti ei häiritse minua. Helmi on kuitenkin oikeassa siinä, että jalkakäytävällä pitää mahtua kulkemaan lastenvaunujen kanssa. Siksi robotin pitäisi aina antaa tietä ihmisille."
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-kaksi",
+        "content_hash": "sha256:24e8f6113c78b6bbadd50c48d44e3f91f3a9e55dc0401f597e21e7f90de1898d"
+      }
+    },
+    {
+      "id": "kk-raketit",
+      "skill": "reading",
+      "level": "B1+",
+      "title_uk": "Феєрверки на Новий рік",
+      "words": [
+        {
+          "word_fi": "toki",
+          "rule_uk": "«Звісно»: автор із чимось погоджується. Головне зазвичай каже далі, після «mutta».",
+          "example_fi": "Uusi asunto on toki pieni, mutta sen paikka on erinomainen.",
+          "example_uk": "Нова квартира, звісно, мала, але розташована чудово."
+        },
+        {
+          "word_fi": "peräti",
+          "rule_uk": "«Аж»: число чи кількість здаються авторові дуже великими.",
+          "example_fi": "Jono oli peräti sata metriä pitkä.",
+          "example_uk": "Черга була завдовжки аж сто метрів."
+        },
+        {
+          "word_fi": "nimittäin",
+          "rule_uk": "«Річ у тім, що; бо»: пояснює щойно сказане. Стоїть усередині речення.",
+          "example_fi": "En pääse tänään, minulla on nimittäin kuumetta.",
+          "example_uk": "Сьогодні не прийду: річ у тім, що в мене температура."
+        }
+      ],
+      "first": {
+        "question_fi": "Pitäisikö omien rakettien ampuminen kieltää uutenavuotena?",
+        "question_uk": "Чи варто заборонити власні феєрверки на Новий рік?",
+        "a": {
+          "name_fi": "Jarmo",
+          "who_fi": "52, koiranomistaja",
+          "title_fi": "Yksi yhteinen ilotulitus riittää",
+          "paragraphs_fi": [
+            [
+              "Koirani pelkää raketteja niin paljon, ettei se viime uutenavuotena syönyt mitään koko päivänä.",
+              "Kahtena vuonna olen ajanut sen kanssa yöksi metsään ja nukkunut autossa.",
+              "Kerrostalossamme on peräti yksitoista koiraa, ja jokainen niistä tärisee sinä yönä sängyn alla."
+            ],
+            [
+              "En silti halua viedä juhlaa keneltäkään.",
+              "Ehdotan, että kaupunki järjestäisi yhden ilotulituksen rannalla jo kello kahdeksalta, jotta pienetkin lapset ehtisivät nähdä sen.",
+              "Omien rakettien ampuminen pitäisi sen sijaan kieltää.",
+              "Aamulla pihalla on nimittäin roskia, joita kukaan ei kerää.",
+              "Kerran koirani astui palaneeseen rakettiin, ja jouduimme lähtemään eläinlääkäriin."
+            ]
+          ],
+          "glosses": [
+            {
+              "term_fi": "ilotulituksen",
+              "gloss_uk": "феєрверк",
+              "base_uk": "ilotulitus — феєрверк, салют"
+            },
+            {
+              "term_fi": "tärisee",
+              "gloss_uk": "тремтить",
+              "base_uk": "täristä — тремтіти"
+            },
+            {
+              "term_fi": "ampuminen",
+              "gloss_uk": "запускання",
+              "base_uk": "ampua — стріляти, запускати"
+            }
+          ]
+        },
+        "b": {
+          "name_fi": "Niina",
+          "who_fi": "38, kahden lapsen äiti",
+          "title_fi": "Perinne kuuluu meille kaikille",
+          "paragraphs_fi": [
+            [
+              "Uudenvuodenaatto on lapsilleni koko talven kohokohta.",
+              "He saavat valita kaupasta yhden raketin, ja siitä puhutaan viikkoja.",
+              "Raketit ovat toki kalliita, mutta me ostamme niitä vain muutaman ja ammumme ne yhdessä naapureiden kanssa.",
+              "Kaupungin yhteinen ilotulitus on hyvä lisä, mutta sinne on meiltä matkaa kaksikymmentä kilometriä, eikä yöllä kulje busseja."
+            ],
+            [
+              "Kiellon sijaan tarvitaan selvät säännöt: raketteja saisi ampua vain tunnin ajan, ja roskat pitäisi kerätä heti.",
+              "Suojalasit ovat meillä jokaisella, myös aikuisilla.",
+              "Eläimiä säälin minäkin.",
+              "Siksi varoitamme aina alakerran naapuria, jolla on vanha kissa."
+            ]
+          ],
+          "glosses": [
+            {
+              "term_fi": "kohokohta",
+              "gloss_uk": "найяскравіша подія",
+              "base_uk": "kohokohta — найяскравіший момент"
+            },
+            {
+              "term_fi": "säälin",
+              "gloss_uk": "мені шкода",
+              "base_uk": "sääliä — жаліти"
+            },
+            {
+              "term_fi": "varoitamme",
+              "gloss_uk": "попереджаємо",
+              "base_uk": "varoittaa — попереджати"
+            }
+          ]
+        },
+        "statements": [
+          {
+            "fi": "Kaikki eivät pääse helposti kaupungin järjestämään juhlaan.",
+            "answer": "b",
+            "b_fi": "Kaupungin yhteinen ilotulitus on hyvä lisä, mutta sinne on meiltä matkaa kaksikymmentä kilometriä, eikä yöllä kulje busseja.",
+            "why_uk": "Niina живе за двадцять кілометрів, а нічних автобусів немає."
+          },
+          {
+            "fi": "On hyvä, jos kaupunki järjestää kaikille ilotulituksen.",
+            "answer": "both",
+            "a_fi": "Ehdotan, että kaupunki järjestäisi yhden ilotulituksen rannalla jo kello kahdeksalta, jotta pienetkin lapset ehtisivät nähdä sen.",
+            "b_fi": "Kaupungin yhteinen ilotulitus on hyvä lisä, mutta sinne on meiltä matkaa kaksikymmentä kilometriä, eikä yöllä kulje busseja.",
+            "why_uk": "Jarmo саме це й пропонує. Niina теж називає спільний феєрверк добрим доповненням, хоча їхати далеко."
+          },
+          {
+            "fi": "Tavalliset ihmiset eivät saisi ampua raketteja.",
+            "answer": "a",
+            "a_fi": "Omien rakettien ampuminen pitäisi sen sijaan kieltää.",
+            "b_fi": "Kiellon sijaan tarvitaan selvät säännöt: raketteja saisi ampua vain tunnin ajan, ja roskat pitäisi kerätä heti.",
+            "why_uk": "Jarmo за заборону. Niina замість заборони хоче чітких правил."
+          },
+          {
+            "fi": "Eläimille uudenvuodenaatto on vaikea ilta.",
+            "answer": "both",
+            "a_fi": "Koirani pelkää raketteja niin paljon, ettei se viime uutenavuotena syönyt mitään koko päivänä.",
+            "b_fi": "Eläimiä säälin minäkin.",
+            "why_uk": "Jarmo пише про свого собаку. Niina теж шкодує тварин і попереджає сусіда знизу, у якого старий кіт."
+          },
+          {
+            "fi": "Uutta vuotta pitäisi juhlia kokonaan ilman raketteja.",
+            "answer": "neither",
+            "a_fi": "Ehdotan, että kaupunki järjestäisi yhden ilotulituksen rannalla jo kello kahdeksalta, jotta pienetkin lapset ehtisivät nähdä sen.",
+            "b_fi": "Raketit ovat toki kalliita, mutta me ostamme niitä vain muutaman ja ammumme ne yhdessä naapureiden kanssa.",
+            "why_uk": "Jarmo проти власних ракет, але не проти спільного феєрверка. Niina запускає ракети й сама."
+          },
+          {
+            "fi": "Rakettien pitäisi näkyä taivaalla jo ennen lasten nukkumaanmenoa.",
+            "answer": "a",
+            "a_fi": "Ehdotan, että kaupunki järjestäisi yhden ilotulituksen rannalla jo kello kahdeksalta, jotta pienetkin lapset ehtisivät nähdä sen.",
+            "why_uk": "Восьма вечора замість півночі — пропозиція Jarmo, щоб побачили й малі діти."
+          }
+        ],
+        "tones": [
+          {
+            "sentence_fi": "Raketit ovat toki kalliita, mutta me ostamme niitä vain muutaman ja ammumme ne yhdessä naapureiden kanssa.",
+            "mark_fi": "toki",
+            "options_uk": [
+              "Ракети дорогі, але це не причина від них відмовлятися",
+              "Ракети надто дорогі, краще їх не купувати",
+              "Ракети насправді зовсім не дорогі"
+            ],
+            "why_uk": "«Toki» погоджується з ціною, а головне стоїть після «mutta»: купують небагато й запускають разом."
+          },
+          {
+            "sentence_fi": "Kerrostalossamme on peräti yksitoista koiraa, ja jokainen niistä tärisee sinä yönä sängyn alla.",
+            "mark_fi": "peräti",
+            "options_uk": [
+              "Одинадцять собак в одному будинку — це багато",
+              "В одному будинку могло б бути й більше собак",
+              "Собак у будинку приблизно одинадцять, точно не відомо"
+            ],
+            "why_uk": "«Peräti» — «аж»: число точне, і авторові воно здається великим."
+          },
+          {
+            "sentence_fi": "Aamulla pihalla on nimittäin roskia, joita kukaan ei kerää.",
+            "mark_fi": "nimittäin",
+            "options_uk": [
+              "Через сміття власні ракети варто заборонити",
+              "Сміття з'явиться, якщо заборонити власні ракети",
+              "Сміття — інша тема, вона з ракетами не пов'язана"
+            ],
+            "why_uk": "«Nimittäin» пояснює попереднє речення, а воно було про заборону."
+          }
+        ],
+        "own": {
+          "task_fi": "Kumman kanssa olet enemmän samaa mieltä, Jarmon vai Niinan? Miksi? Kirjoita 3–4 lausetta.",
+          "task_uk": "З ким ти більше погоджуєшся й чому? Напиши 3–4 речення.",
+          "model_fi": "Olen enemmän samaa mieltä Niinan kanssa. Selvät säännöt ovat parempi ratkaisu kuin kielto, koska juhla on monelle perheelle tärkeä. Jarmo on kuitenkin oikeassa siinä, että roskat jäävät usein pihalle. Meidän talossamme sovimme viime vuonna, että jokainen siivoaa omat rakettinsa aamulla."
+        }
+      },
+      "delayed_check": {
+        "question_fi": "Saako koiran tuoda ravintolaan?",
+        "question_uk": "Чи можна з собакою до ресторану?",
+        "a": {
+          "name_fi": "Silja",
+          "who_fi": "50, kahvilan omistaja",
+          "title_fi": "Koirat ovat tervetulleita",
+          "paragraphs_fi": [
+            [
+              "Kahvilaani saa tulla koiran kanssa.",
+              "Koirat käyttäytyvät hyvin, ne ovat nimittäin rauhallisempia kuin moni asiakas.",
+              "Moni vanhempi ihminen tulee meille juuri siksi, ettei lemmikkiä tarvitse jättää yksin kotiin.",
+              "Vuodessa olen saanut vain yhden valituksen."
+            ],
+            [
+              "Koirat toki haisevat sadepäivinä, mutta lattian voi pestä.",
+              "En vaadi, että muut ravintolat tekisivät samoin.",
+              "Jokainen yrittäjä saa päättää asiasta itse."
+            ]
+          ],
+          "glosses": [
+            {
+              "term_fi": "valituksen",
+              "gloss_uk": "скаргу",
+              "base_uk": "valitus — скарга, від valittaa"
+            },
+            {
+              "term_fi": "yrittäjä",
+              "gloss_uk": "підприємець",
+              "base_uk": "yrittäjä — підприємець"
+            }
+          ]
+        },
+        "b": {
+          "name_fi": "Olavi",
+          "who_fi": "44, allerginen",
+          "title_fi": "Syön mieluummin ilman koiria",
+          "paragraphs_fi": [
+            [
+              "Silmäni alkavat vuotaa, jos viereisessä pöydässä on koira.",
+              "Keskustassa on peräti yhdeksän ravintolaa, joihin koiran saa tuoda.",
+              "Minulle jää kolme.",
+              "Ennen kuin varaan pöydän, soitan aina paikkaan ja kysyn asiasta."
+            ],
+            [
+              "Koirissa itsessään ei ole mitään vikaa, eivätkä ne haittaa minua ulkona terassilla.",
+              "Toivon, että ravintolan ovessa kerrottaisiin selvästi, saako sinne tulla koiran kanssa.",
+              "Kieltoa en kaipaa, sillä yrittäjä tuntee asiakkaansa parhaiten."
+            ]
+          ],
+          "glosses": [
+            {
+              "term_fi": "vuotaa",
+              "gloss_uk": "сльозитися",
+              "base_uk": "vuotaa — текти, сльозитися"
+            },
+            {
+              "term_fi": "kaipaa",
+              "gloss_uk": "(не) потребую",
+              "base_uk": "kaivata — потребувати; сумувати за"
+            }
+          ]
+        },
+        "statements": [
+          {
+            "fi": "Koirista valitetaan usein.",
+            "answer": "neither",
+            "a_fi": "Vuodessa olen saanut vain yhden valituksen.",
+            "why_uk": "До Silja за рік надійшла лише одна скарга. Olavi пише про свою алергію, а не про чужі скарги."
+          },
+          {
+            "fi": "Ravintolan pitää saada itse valita, ottaako se vastaan koiria.",
+            "answer": "both",
+            "a_fi": "Jokainen yrittäjä saa päättää asiasta itse.",
+            "b_fi": "Kieltoa en kaipaa, sillä yrittäjä tuntee asiakkaansa parhaiten.",
+            "why_uk": "Обоє лишають рішення власникові, навіть Olavi з алергією."
+          },
+          {
+            "fi": "Asiakkaan pitäisi nähdä jo ulkona, mikä sääntö paikassa on.",
+            "answer": "b",
+            "b_fi": "Toivon, että ravintolan ovessa kerrottaisiin selvästi, saako sinne tulla koiran kanssa.",
+            "why_uk": "Olavi хоче, щоб про це було написано на дверях."
+          },
+          {
+            "fi": "Koirasta on vähemmän häiriötä kuin joistakin asiakkaista.",
+            "answer": "a",
+            "a_fi": "Koirat käyttäytyvät hyvin, ne ovat nimittäin rauhallisempia kuin moni asiakas.",
+            "b_fi": "Koirissa itsessään ei ole mitään vikaa, eivätkä ne haittaa minua ulkona terassilla.",
+            "why_uk": "Silja жартома порівнює собак із клієнтами. Olavi лише каже, що самі собаки не винні."
+          }
+        ],
+        "tones": [
+          {
+            "sentence_fi": "Koirat toki haisevat sadepäivinä, mutta lattian voi pestä.",
+            "mark_fi": "toki",
+            "options_uk": [
+              "Запах буває, але це не заважає пускати собак",
+              "Через неприємний запах собак у дощ краще не пускати",
+              "Собаки насправді не пахнуть, навіть коли мокрі"
+            ],
+            "why_uk": "Після «toki» — те, з чим автор погоджується; після «mutta» — головне."
+          },
+          {
+            "sentence_fi": "Keskustassa on peräti yhdeksän ravintolaa, joihin koiran saa tuoda.",
+            "mark_fi": "peräti",
+            "options_uk": [
+              "Дев'ять таких ресторанів — це дуже багато",
+              "Дев'ять таких ресторанів — це замало для центру",
+              "Таких ресторанів приблизно дев'ять, ніхто не рахував"
+            ],
+            "why_uk": "Для людини з алергією це багато: їй лишається три."
+          },
+          {
+            "sentence_fi": "Koirat käyttäytyvät hyvin, ne ovat nimittäin rauhallisempia kuin moni asiakas.",
+            "mark_fi": "nimittäin",
+            "options_uk": [
+              "Це доказ, що собаки поводяться добре",
+              "Це виняток: зазвичай собаки поводяться погано",
+              "Це порада, як собакам поводитися краще"
+            ],
+            "why_uk": "«Nimittäin» обґрунтовує те, що сказано до нього."
+          }
+        ],
+        "own": {
+          "task_fi": "Kumman kanssa olet enemmän samaa mieltä, Siljan vai Olavin? Miksi? Kirjoita 3–4 lausetta.",
+          "task_uk": "З ким ти більше погоджуєшся й чому? Напиши 3–4 речення.",
+          "model_fi": "Olen enemmän samaa mieltä Olavin kanssa, vaikka minulla ei ole allergiaa. On reilua kertoa ovessa, saako paikkaan tulla koiran kanssa. Silloin jokainen voi valita itse. Silja on oikeassa siinä, että koirat ovat usein rauhallisia, mutta kaikki eivät halua syödä niiden vieressä."
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-kaksi",
+        "content_hash": "sha256:0d66d68b717c874e7dfc3798ceeb8d02db4372546a2aa495db477aa257223aae"
+      }
+    },
+    {
+      "id": "kk-teitittely",
+      "skill": "reading",
+      "level": "B1+",
+      "title_uk": "«Ти» чи «ви» до клієнта",
+      "words": [
+        {
+          "word_fi": "-han / -hän",
+          "rule_uk": "«Адже, ж»: тут нагадує те, що, на думку автора, усі й так знають. Це не питання: питання має -ko / -kö.",
+          "example_fi": "Mennään kävellen, sinnehän on vain kilometri.",
+          "example_uk": "Ходімо пішки, туди ж лише кілометр."
+        },
+        {
+          "word_fi": "kai",
+          "rule_uk": "«Мабуть»: автор припускає, а не знає точно.",
+          "example_fi": "Bussi on kai taas myöhässä.",
+          "example_uk": "Автобус, мабуть, знову запізнюється."
+        },
+        {
+          "word_fi": "muutenkin",
+          "rule_uk": "«І так, і без того»: так є й без щойно названої причини.",
+          "example_fi": "Älä osta lisää kukkia, niitä on muutenkin liikaa.",
+          "example_uk": "Не купуй більше квітів, їх і так забагато."
+        }
+      ],
+      "first": {
+        "question_fi": "Pitäisikö asiakasta teititellä?",
+        "question_uk": "Чи варто звертатися до клієнта на «ви»?",
+        "a": {
+          "name_fi": "Leena",
+          "who_fi": "67, eläkkeellä",
+          "title_fi": "Pieni sana, suuri kunnioitus",
+          "paragraphs_fi": [
+            [
+              "Soitin viime viikolla pankkiin, ja virkailija kysyi heti: ”Mitä sulle kuuluu?”",
+              "En ole hänen kaverinsa.",
+              "Kun olin nuori, teitittelimme jopa naapureita.",
+              "Kun myyjä sanoo heti sinä, minusta tuntuu kuin minulle yritettäisiin myydä jotain ylimääräistä.",
+              "Asiakas ja myyjä eivät tunne toisiaan, ja te-sana kertoo sen kauniisti.",
+              "Onhan se vain yksi pieni sana, eikä se maksa mitään."
+            ],
+            [
+              "Tiedän, että moni pitää minua tämän takia vanhanaikaisena.",
+              "Lapsen ei tarvitse sanoa minulle te.",
+              "Nuorille teitittelyä ei kai enää opeteta edes koulussa.",
+              "Toivoisin, että asiakaspalvelussa aloitettaisiin aina teitittelemällä.",
+              "Asiakas voi sitten itse ehdottaa sinuttelua."
+            ]
+          ],
+          "glosses": [
+            {
+              "term_fi": "vanhanaikaisena",
+              "gloss_uk": "старомодною",
+              "base_uk": "vanhanaikainen — старомодний, із vanha + aika"
+            },
+            {
+              "term_fi": "teitittelemällä",
+              "gloss_uk": "зі звертання на «ви»",
+              "base_uk": "teititellä — звертатися на «ви»"
+            },
+            {
+              "term_fi": "sinuttelua",
+              "gloss_uk": "(перейти) на «ти»",
+              "base_uk": "sinutella — звертатися на «ти»"
+            }
+          ]
+        },
+        "b": {
+          "name_fi": "Matias",
+          "who_fi": "24, hotellin vastaanotossa",
+          "title_fi": "Te-sana on kuin seinä",
+          "paragraphs_fi": [
+            [
+              "Työskentelen hotellin vastaanotossa ja sinuttelen melkein kaikkia vieraita.",
+              "Kerran sanoin te noin viisikymppiselle miehelle, ja hän loukkaantui: ”Olenko minä muka niin vanha?”",
+              "Hänen vaimonsa alkoi nauraa, mutta minua hävetti koko illan.",
+              "Suomessa ollaan muutenkin varovaisia, joten te-sana tekee keskustelusta vielä jäykemmän."
+            ],
+            [
+              "Kohteliaisuus kuuluu äänestä ja näkyy siinä, että kuuntelee.",
+              "Jotkut työkaverini kiertävät ongelman eivätkä sano sinä eivätkä te.",
+              "Iäkkäitä vieraita teitittelen tietysti aina.",
+              "Jos joku teitittelee minua, vastaan samalla tavalla.",
+              "Kaikille sopivaa sääntöä ei ole."
+            ]
+          ],
+          "glosses": [
+            {
+              "term_fi": "vastaanotossa",
+              "gloss_uk": "на рецепції",
+              "base_uk": "vastaanotto — рецепція, приймання"
+            },
+            {
+              "term_fi": "loukkaantui",
+              "gloss_uk": "образився",
+              "base_uk": "loukkaantua — ображатися"
+            },
+            {
+              "term_fi": "jäykemmän",
+              "gloss_uk": "скутішою",
+              "base_uk": "jäykkä — жорсткий, скутий"
+            }
+          ]
+        },
+        "statements": [
+          {
+            "fi": "Lasten pitäisi teititellä aikuisia.",
+            "answer": "neither",
+            "a_fi": "Lapsen ei tarvitse sanoa minulle te.",
+            "why_uk": "Leena прямо пише, що від дітей цього не чекає. Matias про дітей не згадує."
+          },
+          {
+            "fi": "Joku voi pahoittaa mielensä teitittelystä.",
+            "answer": "b",
+            "a_fi": "Asiakas ja myyjä eivät tunne toisiaan, ja te-sana kertoo sen kauniisti.",
+            "b_fi": "Kerran sanoin te noin viisikymppiselle miehelle, ja hän loukkaantui: ”Olenko minä muka niin vanha?”",
+            "why_uk": "Matias розповідає саме такий випадок. Для Leena «ви», навпаки, гарне слово."
+          },
+          {
+            "fi": "Vanhalle asiakkaalle on syytä sanoa te.",
+            "answer": "both",
+            "a_fi": "Toivoisin, että asiakaspalvelussa aloitettaisiin aina teitittelemällä.",
+            "b_fi": "Iäkkäitä vieraita teitittelen tietysti aina.",
+            "why_uk": "Leena хоче, щоб на «ви» починали з кожним клієнтом. Matias літнім гостям завжди каже «ви»."
+          },
+          {
+            "fi": "Tuntemattomalle ei pidä puhua kuin ystävälle.",
+            "answer": "a",
+            "a_fi": "En ole hänen kaverinsa.",
+            "b_fi": "Työskentelen hotellin vastaanotossa ja sinuttelen melkein kaikkia vieraita.",
+            "why_uk": "Leena відразу дає зрозуміти: працівник банку — не друг. Matias майже з усіма гостями на «ти»."
+          },
+          {
+            "fi": "Kohtelias voi olla, vaikka sanoisi sinä.",
+            "answer": "b",
+            "a_fi": "Asiakas ja myyjä eivät tunne toisiaan, ja te-sana kertoo sen kauniisti.",
+            "b_fi": "Kohteliaisuus kuuluu äänestä ja näkyy siinä, että kuuntelee.",
+            "why_uk": "Для Matias ввічливість — це голос і вміння слухати. Для Leena саме слово має вагу."
+          },
+          {
+            "fi": "Sinä-sanaan voi siirtyä, kun asiakas pyytää sitä.",
+            "answer": "a",
+            "a_fi": "Asiakas voi sitten itse ehdottaa sinuttelua.",
+            "b_fi": "Työskentelen hotellin vastaanotossa ja sinuttelen melkein kaikkia vieraita.",
+            "why_uk": "Leena: спершу «ви», а перейти на «ти» пропонує клієнт. Matias відразу починає з «ти»."
+          }
+        ],
+        "tones": [
+          {
+            "sentence_fi": "Onhan se vain yksi pieni sana, eikä se maksa mitään.",
+            "mark_fi": "Onhan",
+            "options_uk": [
+              "Адже це лише одне маленьке слово",
+              "Чи справді це лише одне маленьке слово?",
+              "Через це слово все коштує дорожче"
+            ],
+            "why_uk": "«Onhan» схоже на питання, але питанням було б «onko». Тут автор нагадує очевидне."
+          },
+          {
+            "sentence_fi": "Nuorille teitittelyä ei kai enää opeteta edes koulussa.",
+            "mark_fi": "kai",
+            "options_uk": [
+              "Це здогад: точно Leena цього не знає",
+              "Leena точно знає: цього не вчать",
+              "Leena вимагає, щоб цього вчили"
+            ],
+            "why_uk": "«Kai» — «мабуть»: припущення без перевірки."
+          },
+          {
+            "sentence_fi": "Suomessa ollaan muutenkin varovaisia, joten te-sana tekee keskustelusta vielä jäykemmän.",
+            "mark_fi": "muutenkin",
+            "options_uk": [
+              "Люди обережні в розмові й без цього слова",
+              "Люди стають обережними лише через це слово",
+              "Люди обережні тільки з літніми"
+            ],
+            "why_uk": "«Muutenkin» — «і так»: розмова вже обережна, а «te» робить її ще скутішою."
+          }
+        ],
+        "own": {
+          "task_fi": "Kumman kanssa olet enemmän samaa mieltä, Leenan vai Matiaksen? Miksi? Kirjoita 3–4 lausetta.",
+          "task_uk": "З ким ти більше погоджуєшся й чому? Напиши 3–4 речення.",
+          "model_fi": "Olen enemmän samaa mieltä Matiaksen kanssa. Minusta on tärkeintä, että työntekijä on ystävällinen ja kuuntelee. Leena on kuitenkin oikeassa siinä, ettei tuntemattomalle voi puhua ihan miten vain. Kotimaassani teititellään enemmän, ja siksi sanon täälläkin vanhoille ihmisille te."
+        }
+      },
+      "delayed_check": {
+        "question_fi": "Voiko kylään tulla ilmoittamatta?",
+        "question_uk": "Чи можна прийти в гості без попередження?",
+        "a": {
+          "name_fi": "Aino",
+          "who_fi": "58, asuu omakotitalossa",
+          "title_fi": "Ovi on auki",
+          "paragraphs_fi": [
+            [
+              "Lapsena asuin kylässä, jossa naapurit tulivat käymään kysymättä.",
+              "Kukaan ei pitänyt sitä outona, vaikka aamiaisastiat olivat vielä pöydässä.",
+              "Nykyään ystävätkin varaavat ajan kuin hammaslääkärille.",
+              "Onhan jokaisella joskus puoli tuntia aikaa."
+            ],
+            [
+              "Luokseni saa tulla koska tahansa ennen iltakahdeksaa.",
+              "Kahvia riittää aina, eikä minua haittaa, jos lapsenlasten lelut ovat lattialla."
+            ]
+          ],
+          "glosses": [
+            {
+              "term_fi": "kysymättä",
+              "gloss_uk": "не питаючи",
+              "base_uk": "kysyä — питати; -matta/-mättä — «не роблячи»"
+            },
+            {
+              "term_fi": "koska tahansa",
+              "gloss_uk": "будь-коли",
+              "base_uk": "koska tahansa — будь-коли"
+            }
+          ]
+        },
+        "b": {
+          "name_fi": "Joel",
+          "who_fi": "36, tekee töitä kotona",
+          "title_fi": "Soita ensin",
+          "paragraphs_fi": [
+            [
+              "Kun ovikello soi yllättäen, säikähdän.",
+              "Teen töitä kotona, ja aikaa on muutenkin vähän.",
+              "Kerran ystäväni tuli juuri, kun olin tärkeässä videokokouksessa.",
+              "Vieraista pidän kovasti, mutta haluan tietää etukäteen, milloin he tulevat.",
+              "Yksi viesti riittää."
+            ],
+            [
+              "Siivoamisesta en stressaa: vieras tulee tapaamaan minua eikä lattiaa.",
+              "Vanhempani eivät kai koskaan opi soittamaan, sillä he seisovat ovella joka toinen sunnuntai.",
+              "Heille olen antanut luvan tulla soittamatta."
+            ]
+          ],
+          "glosses": [
+            {
+              "term_fi": "säikähdän",
+              "gloss_uk": "лякаюся",
+              "base_uk": "säikähtää — злякатися"
+            },
+            {
+              "term_fi": "etukäteen",
+              "gloss_uk": "заздалегідь",
+              "base_uk": "etukäteen — заздалегідь"
+            }
+          ]
+        },
+        "statements": [
+          {
+            "fi": "Vieraan olisi hyvä lähettää ensin viesti.",
+            "answer": "b",
+            "a_fi": "Luokseni saa tulla koska tahansa ennen iltakahdeksaa.",
+            "b_fi": "Vieraista pidän kovasti, mutta haluan tietää etukäteen, milloin he tulevat.",
+            "why_uk": "Joel хоче знати заздалегідь. До Aino можна приходити будь-коли до восьмої вечора."
+          },
+          {
+            "fi": "Kodin ei tarvitse olla siisti, kun vieras tulee.",
+            "answer": "both",
+            "a_fi": "Kahvia riittää aina, eikä minua haittaa, jos lapsenlasten lelut ovat lattialla.",
+            "b_fi": "Siivoamisesta en stressaa: vieras tulee tapaamaan minua eikä lattiaa.",
+            "why_uk": "Обоє не переймаються безладом: в Aino на підлозі іграшки онуків, Joel через прибирання не нервує."
+          },
+          {
+            "fi": "Ystävien tapaamisesta on tullut liian virallista.",
+            "answer": "a",
+            "a_fi": "Nykyään ystävätkin varaavat ajan kuin hammaslääkärille.",
+            "why_uk": "Порівняння зі стоматологом показує, що Aino це не до душі."
+          },
+          {
+            "fi": "Vieraat ovat tervetulleita.",
+            "answer": "both",
+            "a_fi": "Luokseni saa tulla koska tahansa ennen iltakahdeksaa.",
+            "b_fi": "Vieraista pidän kovasti, mutta haluan tietää etukäteen, milloin he tulevat.",
+            "why_uk": "Гостям раді обоє. Різниця лише в тому, чи треба попередити."
+          }
+        ],
+        "tones": [
+          {
+            "sentence_fi": "Onhan jokaisella joskus puoli tuntia aikaa.",
+            "mark_fi": "Onhan",
+            "options_uk": [
+              "Кожен же іноді має пів години",
+              "Чи має кожен іноді пів години?",
+              "Мало хто має навіть пів години"
+            ],
+            "why_uk": "«-han» нагадує очевидне. Питання було б «onko»."
+          },
+          {
+            "sentence_fi": "Vanhempani eivät kai koskaan opi soittamaan, sillä he seisovat ovella joka toinen sunnuntai.",
+            "mark_fi": "kai",
+            "options_uk": [
+              "Мабуть, вони так і не звикнуть телефонувати",
+              "Вони вже звикли щоразу спершу телефонувати",
+              "Вони точно більше ніколи не прийдуть"
+            ],
+            "why_uk": "«Kai» — припущення: судячи з їхніх візитів, звичка не з'явиться."
+          },
+          {
+            "sentence_fi": "Teen töitä kotona, ja aikaa on muutenkin vähän.",
+            "mark_fi": "muutenkin",
+            "options_uk": [
+              "Часу мало й без несподіваних гостей",
+              "Часу мало лише через несподіваних гостей",
+              "Час минає швидше, коли приходять гості"
+            ],
+            "why_uk": "«Muutenkin» — «і так, і без того»."
+          }
+        ],
+        "own": {
+          "task_fi": "Kumman kanssa olet enemmän samaa mieltä, Ainon vai Joelin? Miksi? Kirjoita 3–4 lausetta.",
+          "task_uk": "З ким ти більше погоджуєшся й чому? Напиши 3–4 речення.",
+          "model_fi": "Olen enemmän samaa mieltä Joelin kanssa, koska teen itsekin joskus töitä kotona. Lyhyt viesti ennen vierailua riittää minulle. Aino on kuitenkin oikeassa siinä, että ystäviä pitäisi tavata useammin ilman kalenteria. Lapsuudenkodissani ovi oli aina auki, ja kaipaan sitä välillä."
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-kaksi",
+        "content_hash": "sha256:6fe6a1072461fe103b43be5edce17533dcf0ecb7b437ca89ee39235de67b3c9b"
+      }
+    },
+    {
+      "id": "kk-auto",
+      "skill": "reading",
+      "level": "B2.1",
+      "title_uk": "Власне авто чи спільне",
+      "words": [
+        {
+          "word_fi": "-kin",
+          "rule_uk": "після дієслова, коли чекали іншого (часто після «mutta»): «а от, усе-таки» — вийшло не так, як думали. Якщо очікування справдилося, -kin означає «і справді»: Lupasin soittaa, ja soitinkin. Після іменника чи займенника частіше «теж»: minäkin.",
+          "example_fi": "Luulin, että kauppa on kiinni, mutta se olikin auki.",
+          "example_uk": "Здавалося, що магазин зачинено, а він виявився відчиненим."
+        },
+        {
+          "word_fi": "suinkaan",
+          "rule_uk": "«Зовсім не, аж ніяк»: сильне заперечення, стоїть разом із «ei».",
+          "example_fi": "Matka ei suinkaan ollut helppo.",
+          "example_uk": "Подорож була зовсім не легкою."
+        },
+        {
+          "word_fi": "tosin",
+          "rule_uk": "«Щоправда»: застереження до сказаного. Головна думка лишається.",
+          "example_fi": "Asunto on hyvä, vuokra on tosin korkea.",
+          "example_uk": "Квартира хороша, щоправда, оренда висока."
+        }
+      ],
+      "first": {
+        "question_fi": "Tarvitseeko perhe oman auton?",
+        "question_uk": "Чи потрібне родині власне авто?",
+        "a": {
+          "name_fi": "Emilia",
+          "who_fi": "35, kolmen lapsen äiti",
+          "title_fi": "Luovuimme omasta autosta",
+          "paragraphs_fi": [
+            [
+              "Myimme auton vuosi sitten ja aloimme käyttää yhteiskäyttöautoja.",
+              "Pelkäsin, että lasten harrastukset jäisivät väliin, mutta kaikki onnistuikin helposti.",
+              "Varaan auton puhelimella, ja se seisoo kadun toisella puolella.",
+              "Lyhyet matkat lapset pyöräilevät nyt itse, ja he ovat siitä ylpeitä.",
+              "Säästämme yli kaksisataa euroa kuussa.",
+              "Huolto ja renkaiden vaihto eivät ole enää meidän huolenamme."
+            ],
+            [
+              "Jouluna autoja ei tosin riittänyt kaikille, ja pääsimme mummolaan vasta päivää myöhemmin.",
+              "Naapurit ihmettelivät päätöstämme aluksi, mutta kaksi perhettä on jo tehnyt samoin.",
+              "Joillekin oma auto on silti välttämätön, esimerkiksi niille, jotka asuvat kaukana palveluista."
+            ]
+          ],
+          "glosses": [
+            {
+              "term_fi": "Huolto",
+              "gloss_uk": "обслуговування (авто)",
+              "base_uk": "huolto — технічне обслуговування"
+            },
+            {
+              "term_fi": "yhteiskäyttöautoja",
+              "gloss_uk": "спільні авто (каршеринг)",
+              "base_uk": "yhteiskäyttöauto — авто спільного користування"
+            },
+            {
+              "term_fi": "välttämätön",
+              "gloss_uk": "необхідне",
+              "base_uk": "välttämätön — конче потрібний"
+            }
+          ]
+        },
+        "b": {
+          "name_fi": "Tapio",
+          "who_fi": "48, asuu maalla",
+          "title_fi": "Ilman autoa en pääsisi töihin",
+          "paragraphs_fi": [
+            [
+              "Asun kahdenkymmenen kilometrin päässä lähimmästä kaupasta, ja bussi kulkee kahdesti päivässä.",
+              "Yhteiskäyttöautoja täällä ei ole yhtään.",
+              "Talvella kotitieni on aamuviideltä usein vielä täynnä lunta."
+            ],
+            [
+              "En suinkaan ole autojen ystävä: auto vie rahani ja joka kevät yhden kokonaisen viikonlopun.",
+              "Ilman sitä en kuitenkaan ehtisi aamuvuoroon.",
+              "Jos unohdan ostaa maitoa, en lähde hakemaan sitä enää samana iltana.",
+              "Naapurin kanssa ajamme samalla autolla aina, kun työvuorot sopivat yhteen.",
+              "Kaupungissa ostaisin heti bussikortin.",
+              "Toivon, että päättäjät muistaisivat meidätkin, kun he nostavat polttoaineen veroa."
+            ]
+          ],
+          "glosses": [
+            {
+              "term_fi": "päättäjät",
+              "gloss_uk": "ті, хто ухвалює рішення",
+              "base_uk": "päättäjä — особа, що ухвалює рішення"
+            },
+            {
+              "term_fi": "polttoaineen",
+              "gloss_uk": "пального",
+              "base_uk": "polttoaine — пальне"
+            }
+          ]
+        },
+        "statements": [
+          {
+            "fi": "Syrjässä asuva ei pärjää ilman omaa autoa.",
+            "answer": "both",
+            "a_fi": "Joillekin oma auto on silti välttämätön, esimerkiksi niille, jotka asuvat kaukana palveluista.",
+            "b_fi": "Ilman sitä en kuitenkaan ehtisi aamuvuoroon.",
+            "why_uk": "Emilia визнає це за тими, хто живе далеко від послуг; Tapio живе саме так."
+          },
+          {
+            "fi": "Juhlapyhinä yhteiset autot voivat loppua kesken.",
+            "answer": "a",
+            "a_fi": "Jouluna autoja ei tosin riittänyt kaikille, ja pääsimme mummolaan vasta päivää myöhemmin.",
+            "b_fi": "Yhteiskäyttöautoja täällä ei ole yhtään.",
+            "why_uk": "На Різдво машин не вистачило, і родина Emilia поїхала на день пізніше. У Tapio таких авто немає взагалі."
+          },
+          {
+            "fi": "Muutos oli helpompi kuin etukäteen näytti.",
+            "answer": "a",
+            "a_fi": "Pelkäsin, että lasten harrastukset jäisivät väliin, mutta kaikki onnistuikin helposti.",
+            "why_uk": "Emilia боялася за дитячі гуртки, а вийшло легко."
+          },
+          {
+            "fi": "Kaupungissa oman auton voisi kieltää kokonaan.",
+            "answer": "neither",
+            "a_fi": "Joillekin oma auto on silti välttämätön, esimerkiksi niille, jotka asuvat kaukana palveluista.",
+            "b_fi": "Kaupungissa ostaisin heti bussikortin.",
+            "why_uk": "Про заборону не пише ніхто. У місті Tapio вистачило б автобуса, але це власний вибір, а не заборона."
+          },
+          {
+            "fi": "Oma auto tulee kalliiksi.",
+            "answer": "both",
+            "a_fi": "Säästämme yli kaksisataa euroa kuussa.",
+            "b_fi": "En suinkaan ole autojen ystävä: auto vie rahani ja joka kevät yhden kokonaisen viikonlopun.",
+            "why_uk": "Emilia без авто заощаджує понад двісті євро на місяць. У Tapio воно «забирає гроші»."
+          },
+          {
+            "fi": "Kaupunkilaiselle riittäisi julkinen liikenne.",
+            "answer": "b",
+            "b_fi": "Kaupungissa ostaisin heti bussikortin.",
+            "why_uk": "У місті Tapio вистачило б автобуса. Emilia користується спільним авто, про автобуси не пише."
+          }
+        ],
+        "tones": [
+          {
+            "sentence_fi": "Pelkäsin, että lasten harrastukset jäisivät väliin, mutta kaikki onnistuikin helposti.",
+            "mark_fi": "onnistuikin",
+            "options_uk": [
+              "Усе вдалося, хоча були побоювання",
+              "Усе вдалося саме так, як і передбачалося",
+              "Удалося також і все інше"
+            ],
+            "why_uk": "-kin після дієслова тут не «теж», а «всупереч очікуванню»."
+          },
+          {
+            "sentence_fi": "En suinkaan ole autojen ystävä: auto vie rahani ja joka kevät yhden kokonaisen viikonlopun.",
+            "mark_fi": "suinkaan",
+            "options_uk": [
+              "Tapio зовсім не любить автомобілів",
+              "Tapio любить автомобілі, але не дуже",
+              "Tapio любить автомобілі, хоч вони й дорогі"
+            ],
+            "why_uk": "«Ei suinkaan» — «аж ніяк не». Авто потрібне, але не улюблене."
+          },
+          {
+            "sentence_fi": "Jouluna autoja ei tosin riittänyt kaikille, ja pääsimme mummolaan vasta päivää myöhemmin.",
+            "mark_fi": "tosin",
+            "options_uk": [
+              "Був один мінус, але загалом рішення добре",
+              "Продати авто було помилкою",
+              "Так буває щоразу, коли потрібне авто"
+            ],
+            "why_uk": "«Tosin» додає застереження. Головна думка — що без власного авто добре — лишається."
+          }
+        ],
+        "own": {
+          "task_fi": "Kumman kanssa olet enemmän samaa mieltä, Emilian vai Tapion? Miksi? Kirjoita 3–4 lausetta.",
+          "task_uk": "З ким ти більше погоджуєшся й чому? Напиши 3–4 речення.",
+          "model_fi": "Olen enemmän samaa mieltä Emilian kanssa, koska asun kaupungissa ja pääsen melkein joka paikkaan bussilla. Auton tarvitsen vain pari kertaa vuodessa. Tapio on kuitenkin oikeassa siinä, että maalla tilanne on aivan toinen. Siellä bussi, joka kulkee kaksi kertaa päivässä, ei riitä kenellekään."
+        }
+      },
+      "delayed_check": {
+        "question_fi": "Kannattaako hankkia oma mökki?",
+        "question_uk": "Чи варто купувати власну дачу?",
+        "a": {
+          "name_fi": "Raili",
+          "who_fi": "63, mökin omistaja",
+          "title_fi": "Mökki on toinen koti",
+          "paragraphs_fi": [
+            [
+              "Perheellämme on ollut mökki järven rannalla neljäkymmentä vuotta.",
+              "Työtä siinä riittää: viime kesänä korjasimme katon ja laiturin.",
+              "Halpaa tämä ei suinkaan ole.",
+              "Joka kevät mietin, jaksanko vielä yhden kesän."
+            ],
+            [
+              "Luulin, että lapsenlapset kyllästyisivät ilman nettiä, mutta he viihtyivätkin siellä koko heinäkuun.",
+              "Paikka, jossa tuntee jokaisen kiven, on minulle tärkeämpi kuin raha."
+            ]
+          ],
+          "glosses": [
+            {
+              "term_fi": "laiturin",
+              "gloss_uk": "причал",
+              "base_uk": "laituri — причал; платформа"
+            },
+            {
+              "term_fi": "kyllästyisivät",
+              "gloss_uk": "занудьгують",
+              "base_uk": "kyllästyä — знудитися, втратити інтерес"
+            }
+          ]
+        },
+        "b": {
+          "name_fi": "Kimmo",
+          "who_fi": "39, kahden pojan isä",
+          "title_fi": "Vuokraan mieluummin",
+          "paragraphs_fi": [
+            [
+              "Vuokraamme joka kesä mökin eri paikasta.",
+              "Viikon jälkeen jätän avaimen pöydälle, eikä katto ole minun ongelmani.",
+              "Parhaat mökit pitää tosin varata jo tammikuussa.",
+              "Kerran saimme huonon mökin, jossa sauna ei lämmennyt, mutta nyt sille jo nauretaan."
+            ],
+            [
+              "Omasta mökistä maksaisimme koko vuoden, vaikka ehtisimme sinne vain kesällä.",
+              "Poikamme ovat oppineet uimaan viidessä eri järvessä."
+            ]
+          ],
+          "glosses": [
+            {
+              "term_fi": "avaimen",
+              "gloss_uk": "ключ",
+              "base_uk": "avain — ключ"
+            },
+            {
+              "term_fi": "Vuokraamme",
+              "gloss_uk": "орендуємо",
+              "base_uk": "vuokrata — орендувати; здавати"
+            }
+          ]
+        },
+        "statements": [
+          {
+            "fi": "Tuttu paikka merkitsee enemmän kuin säästö.",
+            "answer": "a",
+            "a_fi": "Paikka, jossa tuntee jokaisen kiven, on minulle tärkeämpi kuin raha.",
+            "b_fi": "Vuokraamme joka kesä mökin eri paikasta.",
+            "why_uk": "Raili цінує місце, де знайомий кожен камінь. Kimmo щоліта обирає нове."
+          },
+          {
+            "fi": "Kesäloma pitää suunnitella hyvissä ajoin.",
+            "answer": "b",
+            "b_fi": "Parhaat mökit pitää tosin varata jo tammikuussa.",
+            "why_uk": "Найкращі будиночки, за словами Kimmo, треба бронювати вже в січні."
+          },
+          {
+            "fi": "Oman mökin pitäminen maksaa paljon.",
+            "answer": "both",
+            "a_fi": "Halpaa tämä ei suinkaan ole.",
+            "b_fi": "Omasta mökistä maksaisimme koko vuoden, vaikka ehtisimme sinne vain kesällä.",
+            "why_uk": "Raili каже це з досвіду. Kimmo зауважує: за власний будиночок довелося б платити цілий рік."
+          },
+          {
+            "fi": "Ikävästäkin kokemuksesta voi jäädä hauska muisto.",
+            "answer": "b",
+            "b_fi": "Kerran saimme huonon mökin, jossa sauna ei lämmennyt, mutta nyt sille jo nauretaan.",
+            "why_uk": "Одного разу Kimmo не пощастило з будиночком, а тепер із цього вже сміються. Raili такого випадку не згадує."
+          }
+        ],
+        "tones": [
+          {
+            "sentence_fi": "Luulin, että lapsenlapset kyllästyisivät ilman nettiä, mutta he viihtyivätkin siellä koko heinäkuun.",
+            "mark_fi": "viihtyivätkin",
+            "options_uk": [
+              "Онукам сподобалося, хоча в Raili були сумніви",
+              "Онукам сподобалося, як і очікувалося",
+              "Онукам там теж стало нудно"
+            ],
+            "why_uk": "-kin після дієслова тут показує: вийшло не так, як здавалося."
+          },
+          {
+            "sentence_fi": "Halpaa tämä ei suinkaan ole.",
+            "mark_fi": "suinkaan",
+            "options_uk": [
+              "Це зовсім не дешево",
+              "Це коштує не надто дорого",
+              "Це дешевше, ніж здається"
+            ],
+            "why_uk": "«Ei suinkaan» — «аж ніяк не»."
+          },
+          {
+            "sentence_fi": "Parhaat mökit pitää tosin varata jo tammikuussa.",
+            "mark_fi": "tosin",
+            "options_uk": [
+              "Незручність є, але орендувати все одно краще",
+              "Через цю незручність орендувати будиночок не варто",
+              "Забронювати можна лише в січні"
+            ],
+            "why_uk": "«Tosin» — «щоправда»: невеликий мінус до сказаного раніше."
+          }
+        ],
+        "own": {
+          "task_fi": "Kumman kanssa olet enemmän samaa mieltä, Railin vai Kimmon? Miksi? Kirjoita 3–4 lausetta.",
+          "task_uk": "З ким ти більше погоджуєшся й чому? Напиши 3–4 речення.",
+          "model_fi": "Olen enemmän samaa mieltä Kimmon kanssa. Meillä ei olisi aikaa korjata omaa mökkiä, ja haluamme nähdä uusia paikkoja. Raili on kuitenkin oikeassa siinä, että lapset viihtyvät mökillä ilman nettiäkin. Ehkä vuokraamme ensi kesänä saman mökin toisen kerran."
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-kaksi",
+        "content_hash": "sha256:f202094f1f87fffb9a5c1567140a6d79ce6aa344899c0205f7077aa9d7825f9f"
+      }
+    },
+    {
+      "id": "kk-konttori",
+      "skill": "reading",
+      "level": "B2.1",
+      "title_uk": "Один великий офіс на всіх",
+      "words": [
+        {
+          "word_fi": "näköjään",
+          "rule_uk": "«Схоже, як видно»: висновок із того, що автор бачить.",
+          "example_fi": "Naapurit ovat näköjään lomalla, sillä heidän ikkunansa ovat olleet pimeinä koko viikon.",
+          "example_uk": "Сусіди, схоже, у відпустці: їхні вікна темні цілий тиждень."
+        },
+        {
+          "word_fi": "edes",
+          "rule_uk": "разом із «ei» — «навіть не»: немає й найменшого, на що можна було б сподіватися.",
+          "example_fi": "Hän ei vastannut edes viestiin.",
+          "example_uk": "Відповіді не було навіть на повідомлення."
+        },
+        {
+          "word_fi": "lienee",
+          "rule_uk": "«Мабуть, імовірно»: книжна форма дієслова olla, автор припускає.",
+          "example_fi": "Syy lienee yksinkertainen.",
+          "example_uk": "Причина, мабуть, проста."
+        }
+      ],
+      "first": {
+        "question_fi": "Onko avokonttori hyvä paikka tehdä töitä?",
+        "question_uk": "Чи добре працювати у відкритому офісі?",
+        "a": {
+          "name_fi": "Hanna",
+          "who_fi": "41, kirjanpitäjä",
+          "title_fi": "Tarvitsen oven, jonka voi sulkea",
+          "paragraphs_fi": [
+            [
+              "Firmamme muutti syksyllä tiloihin, joissa kenelläkään ei ole omaa huonetta.",
+              "Johtaja lupasi, että ideat alkavat liikkua.",
+              "Ne liikkuvat näköjään vain kahviautomaatilla, niin kuin ennenkin.",
+              "Minä kuuntelen koko päivän muiden puheluita, eikä minulla ole edes omaa hyllyä.",
+              "Monet istuvat kuulokkeet päässä, eikä kukaan uskalla häiritä heitä."
+            ],
+            [
+              "Kun lasken palkkoja, yksikin virhe tulee kalliiksi.",
+              "Tarkkaa työtä teen nyt kotona kahtena päivänä viikossa, ja se on auttanut.",
+              "Avoin tila sopii ryhmätyöhön, mutta keskittymistä varten tarvitaan pieniä huoneita."
+            ]
+          ],
+          "glosses": [
+            {
+              "term_fi": "tiloihin",
+              "gloss_uk": "у приміщення",
+              "base_uk": "tila — приміщення, простір; стан"
+            },
+            {
+              "term_fi": "keskittymistä",
+              "gloss_uk": "зосередження",
+              "base_uk": "keskittyä — зосереджуватися"
+            }
+          ]
+        },
+        "b": {
+          "name_fi": "Aleksi",
+          "who_fi": "26, asiakasneuvoja",
+          "title_fi": "Opin kuuntelemalla muita",
+          "paragraphs_fi": [
+            [
+              "Aloitin työssäni ilman mitään kokemusta.",
+              "Kuulin joka päivä, miten muut puhuvat asiakkaille, ja opin kuukaudessa enemmän kuin kurssilla.",
+              "Kun joku sai vaikean puhelun hoidettua, kysyin heti, miten se onnistui.",
+              "Omassa huoneessa en olisi uskaltanut kysyä mitään.",
+              "Nyt autan itse uusia työntekijöitä samalla tavalla."
+            ],
+            [
+              "Melu väsyttää iltapäivisin minuakin, ja silloin laitan kuulokkeet päähän.",
+              "Muutamasta hiljaisesta huoneesta olisi varmasti hyötyä.",
+              "Syynä avokonttoriin lienee ollut raha, mutta tulos on minusta hyvä.",
+              "Kotona työskentelen harvoin, koska kaipaan ääniä ympärilleni."
+            ]
+          ],
+          "glosses": [
+            {
+              "term_fi": "uskaltanut",
+              "gloss_uk": "наважився б",
+              "base_uk": "uskaltaa — наважуватися"
+            },
+            {
+              "term_fi": "kuulokkeet",
+              "gloss_uk": "навушники",
+              "base_uk": "kuulokkeet — навушники"
+            },
+            {
+              "term_fi": "Melu",
+              "gloss_uk": "шум",
+              "base_uk": "melu — шум, гамір"
+            }
+          ]
+        },
+        "statements": [
+          {
+            "fi": "Uusi työntekijä pääsee avokonttorissa nopeasti alkuun.",
+            "answer": "b",
+            "b_fi": "Kuulin joka päivä, miten muut puhuvat asiakkaille, ja opin kuukaudessa enemmän kuin kurssilla.",
+            "why_uk": "За місяць серед колег Aleksi дізнається більше, ніж на курсі."
+          },
+          {
+            "fi": "Muiden puhe ei koskaan häiritse työntekoa.",
+            "answer": "neither",
+            "a_fi": "Minä kuuntelen koko päivän muiden puheluita, eikä minulla ole edes omaa hyllyä.",
+            "b_fi": "Melu väsyttää iltapäivisin minuakin, ja silloin laitan kuulokkeet päähän.",
+            "why_uk": "Заважає обом: Hanna скаржиться на чужі дзвінки, Aleksi після обіду надягає навушники."
+          },
+          {
+            "fi": "Toimistossa pitäisi olla myös paikkoja, joissa on hiljaista.",
+            "answer": "both",
+            "a_fi": "Avoin tila sopii ryhmätyöhön, mutta keskittymistä varten tarvitaan pieniä huoneita.",
+            "b_fi": "Muutamasta hiljaisesta huoneesta olisi varmasti hyötyä.",
+            "why_uk": "Тут обоє згодні: потрібні невеликі тихі кімнати."
+          },
+          {
+            "fi": "Kotona saa tehtyä työn, joka vaatii tarkkuutta.",
+            "answer": "a",
+            "a_fi": "Tarkkaa työtä teen nyt kotona kahtena päivänä viikossa, ja se on auttanut.",
+            "b_fi": "Kotona työskentelen harvoin, koska kaipaan ääniä ympärilleni.",
+            "why_uk": "Точну роботу Hanna тепер робить удома. Aleksi вдома працює рідко."
+          },
+          {
+            "fi": "Uudet tilat eivät ole tuoneet uusia ideoita.",
+            "answer": "a",
+            "a_fi": "Ne liikkuvat näköjään vain kahviautomaatilla, niin kuin ennenkin.",
+            "why_uk": "Керівництво обіцяло ідеї, а Hanna змін не бачить."
+          },
+          {
+            "fi": "Täydessä hiljaisuudessa ei ole mukava tehdä töitä.",
+            "answer": "b",
+            "a_fi": "Avoin tila sopii ryhmätyöhön, mutta keskittymistä varten tarvitaan pieniä huoneita.",
+            "b_fi": "Kotona työskentelen harvoin, koska kaipaan ääniä ympärilleni.",
+            "why_uk": "Aleksi потребує звуків довкола. Hanna, навпаки, тиші."
+          }
+        ],
+        "tones": [
+          {
+            "sentence_fi": "Ne liikkuvat näköjään vain kahviautomaatilla, niin kuin ennenkin.",
+            "mark_fi": "näköjään",
+            "options_uk": [
+              "Судячи з побаченого, нових ідей не побільшало",
+              "Нових ідей стало набагато більше",
+              "Про ідеї Hanna нічого не може сказати"
+            ],
+            "why_uk": "«Näköjään» — висновок зі спостереження, тут ще й з іронією: усе як було."
+          },
+          {
+            "sentence_fi": "Minä kuuntelen koko päivän muiden puheluita, eikä minulla ole edes omaa hyllyä.",
+            "mark_fi": "edes",
+            "options_uk": [
+              "Немає навіть своєї полиці",
+              "Немає нічого, крім своєї полиці",
+              "Своя полиця Hanna не потрібна"
+            ],
+            "why_uk": "«Ei … edes» називає найменше, що мало б бути, а його немає."
+          },
+          {
+            "sentence_fi": "Syynä avokonttoriin lienee ollut raha, mutta tulos on minusta hyvä.",
+            "mark_fi": "lienee",
+            "options_uk": [
+              "Причиною, мабуть, були гроші",
+              "Причиною точно були лише гроші",
+              "Причиною були зовсім не гроші"
+            ],
+            "why_uk": "«Lienee ollut» — «мабуть, були»: Aleksi здогадується."
+          }
+        ],
+        "own": {
+          "task_fi": "Kumman kanssa olet enemmän samaa mieltä, Hannan vai Aleksin? Miksi? Kirjoita 3–4 lausetta.",
+          "task_uk": "З ким ти більше погоджуєшся й чому? Напиши 3–4 речення.",
+          "model_fi": "Olen enemmän samaa mieltä Hannan kanssa, koska en pysty keskittymään, jos joku puhuu vieressäni. Tarvitsen hiljaisuutta varsinkin silloin, kun kirjoitan suomeksi. Aleksi on oikeassa siinä, että uusi työntekijä oppii paljon kuuntelemalla muita. Paras ratkaisu olisi toimisto, jossa on sekä avoin tila että pieniä huoneita."
+        }
+      },
+      "delayed_check": {
+        "question_fi": "Pitäisikö työajalla saada liikkua?",
+        "question_uk": "Чи варто дозволити спорт у робочий час?",
+        "a": {
+          "name_fi": "Eeva",
+          "who_fi": "49, sihteeri",
+          "title_fi": "Viikon paras tunti",
+          "paragraphs_fi": [
+            [
+              "Työpaikallamme saa keskiviikkoisin liikkua tunnin työajalla.",
+              "Ensin nauroin koko ajatukselle, mutta nyt odotan keskiviikkoa jo maanantaina.",
+              "Selkäni on parempi, ja poissaolojakin on näköjään vähemmän: kahvihuone on nyt täynnä joka aamu."
+            ],
+            [
+              "Ketään ei pakoteta, ja yksi kollegani tekee senkin tunnin töitä.",
+              "Palkka juoksee koko ajan, ja se lienee monelle tärkein syy osallistua."
+            ]
+          ],
+          "glosses": [
+            {
+              "term_fi": "pakoteta",
+              "gloss_uk": "(нікого не) змушують",
+              "base_uk": "pakottaa — змушувати, від pakko"
+            },
+            {
+              "term_fi": "poissaolojakin",
+              "gloss_uk": "і пропусків роботи",
+              "base_uk": "poissaolo — відсутність"
+            }
+          ]
+        },
+        "b": {
+          "name_fi": "Ville",
+          "who_fi": "31, myyntityössä",
+          "title_fi": "Liikun omalla ajallani",
+          "paragraphs_fi": [
+            [
+              "En halua hikoilla pomoni vieressä.",
+              "Käyn mielelläni lenkillä, mutta illalla ja omassa seurassani.",
+              "Työkaverini ovat mukavia, mutta näen heitä jo kahdeksan tuntia päivässä.",
+              "Työpaikallamme ei ole edes suihkua, joten kokous heti tunnin jälkeen on kaikille kiusallinen."
+            ],
+            [
+              "Firma voisi antaa saman rahan jokaisen omaan harrastukseen.",
+              "Se, joka haluaa liikkua yhdessä, saa tietysti tehdä niin."
+            ]
+          ],
+          "glosses": [
+            {
+              "term_fi": "hikoilla",
+              "gloss_uk": "пітніти",
+              "base_uk": "hikoilla — пітніти"
+            },
+            {
+              "term_fi": "kiusallinen",
+              "gloss_uk": "незручна",
+              "base_uk": "kiusallinen — ніяковий, незручний"
+            }
+          ]
+        },
+        "statements": [
+          {
+            "fi": "Yhteinen tunti on tehnyt ihmisistä terveempiä.",
+            "answer": "a",
+            "a_fi": "Selkäni on parempi, ja poissaolojakin on näköjään vähemmän: kahvihuone on nyt täynnä joka aamu.",
+            "why_uk": "Eeva пише: спині легше, відсутніх, схоже, менше."
+          },
+          {
+            "fi": "Osallistumisen pitää olla vapaaehtoista.",
+            "answer": "both",
+            "a_fi": "Ketään ei pakoteta, ja yksi kollegani tekee senkin tunnin töitä.",
+            "b_fi": "Se, joka haluaa liikkua yhdessä, saa tietysti tehdä niin.",
+            "why_uk": "В Eeva нікого не змушують. Ville теж лишає кожному вибір."
+          },
+          {
+            "fi": "Työnantajan ei pitäisi maksaa liikunnasta.",
+            "answer": "neither",
+            "a_fi": "Palkka juoksee koko ajan, ja se lienee monelle tärkein syy osallistua.",
+            "b_fi": "Firma voisi antaa saman rahan jokaisen omaan harrastukseen.",
+            "why_uk": "Для Eeva це найкраща година тижня, ще й оплачена. Ville хоче, щоб фірма платила за власне захоплення кожного."
+          },
+          {
+            "fi": "Raha pitäisi käyttää toisella tavalla.",
+            "answer": "b",
+            "b_fi": "Firma voisi antaa saman rahan jokaisen omaan harrastukseen.",
+            "why_uk": "Ville радить витратити ці гроші на власне захоплення кожного."
+          }
+        ],
+        "tones": [
+          {
+            "sentence_fi": "Selkäni on parempi, ja poissaolojakin on näköjään vähemmän: kahvihuone on nyt täynnä joka aamu.",
+            "mark_fi": "näköjään",
+            "options_uk": [
+              "Eeva судить із повної кімнати для кави",
+              "Eeva наводить точну статистику",
+              "Eeva сумнівається, що завдяки спорту щось змінилося"
+            ],
+            "why_uk": "«Näköjään» — «судячи з того, що видно»: чисел немає, є спостереження."
+          },
+          {
+            "sentence_fi": "Työpaikallamme ei ole edes suihkua, joten kokous heti tunnin jälkeen on kaikille kiusallinen.",
+            "mark_fi": "edes",
+            "options_uk": [
+              "Немає навіть душової",
+              "Немає нічого, крім душової",
+              "Душова є, але нею не користуються"
+            ],
+            "why_uk": "«Ei … edes» — «навіть не»: бракує елементарного."
+          },
+          {
+            "sentence_fi": "Palkka juoksee koko ajan, ja se lienee monelle tärkein syy osallistua.",
+            "mark_fi": "lienee",
+            "options_uk": [
+              "Мабуть, багато хто приходить через оплату",
+              "Точно відомо, що всі приходять через оплату",
+              "Через оплату ніхто б не приходив"
+            ],
+            "why_uk": "«Lienee» — «мабуть, є»: здогад про інших людей."
+          }
+        ],
+        "own": {
+          "task_fi": "Kumman kanssa olet enemmän samaa mieltä, Eevan vai Villen? Miksi? Kirjoita 3–4 lausetta.",
+          "task_uk": "З ким ти більше погоджуєшся й чому? Напиши 3–4 речення.",
+          "model_fi": "Olen enemmän samaa mieltä Eevan kanssa. Monella ei ole illalla aikaa eikä voimia liikkua, joten tunti työajalla auttaa heitä. Ville on oikeassa siinä, että kaikki eivät halua urheilla kollegoiden kanssa. Itse kävisin mieluiten kävelyllä jonkun työkaverin kanssa."
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-kaksi",
+        "content_hash": "sha256:a86bdd91ddb3c4148534fcfe8d5a226569b0267fcf4c3736455428222d9800f6"
+      }
+    },
+    {
+      "id": "kk-lahjat",
+      "skill": "reading",
+      "level": "B2.1",
+      "title_uk": "Подарунки між дорослими",
+      "words": [
+        {
+          "word_fi": "kunhan",
+          "rule_uk": "«Аби лиш, головне щоб»: єдина умова, за якої автор погоджується.",
+          "example_fi": "Voit tulla milloin vain, kunhan soitat ensin.",
+          "example_uk": "Приходь будь-коли, аби лиш спершу подзвонити."
+        },
+        {
+          "word_fi": "pikemminkin",
+          "rule_uk": "«Радше, точніше»: автор виправляє перше слово, влучніше стоїть далі.",
+          "example_fi": "Elokuva ei ollut surullinen vaan pikemminkin outo.",
+          "example_uk": "Фільм був не сумний, а радше дивний."
+        },
+        {
+          "word_fi": "turha",
+          "rule_uk": "«On turha» + дієслово на -a / -ä — «немає сенсу, марно»: робити це не варто, бо нічого не дасть.",
+          "example_fi": "On turha odottaa, viimeinen bussi meni jo.",
+          "example_uk": "Чекати марно, останній автобус уже поїхав."
+        }
+      ],
+      "first": {
+        "question_fi": "Pitäisikö aikuisten antaa toisilleen joululahjoja?",
+        "question_uk": "Чи варто дорослим дарувати одне одному подарунки на Різдво?",
+        "a": {
+          "name_fi": "Maija",
+          "who_fi": "55, viiden lapsen äiti",
+          "title_fi": "Lahja kertoo, että muistan",
+          "paragraphs_fi": [
+            [
+              "Meidän perheessämme jokainen aikuinen antaa jokaiselle jotain pientä.",
+              "Hinnalla ei ole väliä, kunhan lahja on itse mietitty.",
+              "Kirjoitan vuoden aikana muistiin, mistä kukin puhuu ja mitä hän kaipaa.",
+              "Viime jouluna sain pojaltani kuvan yhteisestä retkestämme, ja se on yhä keittiön seinällä.",
+              "Joskus paketissa on vain purkki itse tehtyä hilloa."
+            ],
+            [
+              "Stressi on kyllä tuttu minullekin.",
+              "Joulua edeltävällä viikolla kauppoihin on turha mennä, jos haluaa pysyä hyvällä tuulella.",
+              "Siksi aloitan jo lokakuussa.",
+              "Pelkkä raha kirjekuoressa ei tunnu minusta lahjalta."
+            ]
+          ],
+          "glosses": [
+            {
+              "term_fi": "edeltävällä",
+              "gloss_uk": "(на тижні) перед",
+              "base_uk": "edeltävä — той, що передує"
+            },
+            {
+              "term_fi": "hyvällä tuulella",
+              "gloss_uk": "у доброму настрої",
+              "base_uk": "tuuli — вітер; тут: настрій"
+            },
+            {
+              "term_fi": "kirjekuoressa",
+              "gloss_uk": "у конверті",
+              "base_uk": "kirjekuori — конверт"
+            }
+          ]
+        },
+        "b": {
+          "name_fi": "Joonas",
+          "who_fi": "29, suurperheen nuorin",
+          "title_fi": "Aika on paras lahja",
+          "paragraphs_fi": [
+            [
+              "Meitä on suvussa neljätoista, ja ennen jokainen osti lahjan jokaiselle.",
+              "Tammikuussa kukaan ei enää muistanut, mitä oli saanut ja keneltä.",
+              "Joulukuu ei ollut iloinen vaan pikemminkin kuin toinen työ.",
+              "Pelkäsin, että äiti loukkaantuisi, kun ehdotin muutosta, mutta hän olikin helpottunut.",
+              "Nyt arvomme jokaiselle yhden sukulaisen, jolle lahja hankitaan."
+            ],
+            [
+              "Lapset saavat tietysti omat pakettinsa.",
+              "Säästyneellä rahalla vuokraamme tammikuussa mökin, jossa olemme koko viikonlopun yhdessä.",
+              "Itse tehty lahja ilahduttaa minuakin enemmän kuin kallis tavara, mutta lahjojen ostamisesta ei saa tulla pakkoa."
+            ]
+          ],
+          "glosses": [
+            {
+              "term_fi": "suvussa",
+              "gloss_uk": "у родині",
+              "base_uk": "suku — рід, уся родина"
+            },
+            {
+              "term_fi": "arvomme",
+              "gloss_uk": "тягнемо жереб",
+              "base_uk": "arpoa — тягнути жереб"
+            },
+            {
+              "term_fi": "ilahduttaa",
+              "gloss_uk": "тішить",
+              "base_uk": "ilahduttaa — тішити, радувати"
+            }
+          ]
+        },
+        "statements": [
+          {
+            "fi": "Aikuiselle riittää yksi paketti.",
+            "answer": "b",
+            "a_fi": "Meidän perheessämme jokainen aikuinen antaa jokaiselle jotain pientä.",
+            "b_fi": "Nyt arvomme jokaiselle yhden sukulaisen, jolle lahja hankitaan.",
+            "why_uk": "У родині Joonas кожен дарує одній людині. У родині Maija — кожен кожному."
+          },
+          {
+            "fi": "Lahjojen hankkiminen voi olla raskasta.",
+            "answer": "both",
+            "a_fi": "Stressi on kyllä tuttu minullekin.",
+            "b_fi": "Joulukuu ei ollut iloinen vaan pikemminkin kuin toinen työ.",
+            "why_uk": "Maija знає цей стрес, а для Joonas грудень був «як друга робота»."
+          },
+          {
+            "fi": "Raha ei ole oikea lahja.",
+            "answer": "a",
+            "a_fi": "Pelkkä raha kirjekuoressa ei tunnu minusta lahjalta.",
+            "why_uk": "Гроші в конверті для Maija не подарунок. Joonas пише про гроші, які родина заощадила."
+          },
+          {
+            "fi": "Lahjan arvo ei ole sen hinnassa.",
+            "answer": "both",
+            "a_fi": "Hinnalla ei ole väliä, kunhan lahja on itse mietitty.",
+            "b_fi": "Itse tehty lahja ilahduttaa minuakin enemmän kuin kallis tavara, mutta lahjojen ostamisesta ei saa tulla pakkoa.",
+            "why_uk": "Для Maija ціна не важлива. Joonas більше тішить зроблене власноруч, ніж дороге."
+          },
+          {
+            "fi": "Lapsillekaan ei tarvitse ostaa mitään.",
+            "answer": "neither",
+            "a_fi": "Meidän perheessämme jokainen aikuinen antaa jokaiselle jotain pientä.",
+            "b_fi": "Lapset saavat tietysti omat pakettinsa.",
+            "why_uk": "У Maija кожен дорослий дарує щось кожному, а Joonas прямо каже, що діти свої пакунки отримують."
+          },
+          {
+            "fi": "Ostokset kannattaa tehdä hyvissä ajoin.",
+            "answer": "a",
+            "a_fi": "Siksi aloitan jo lokakuussa.",
+            "why_uk": "Maija починає вже в жовтні, щоб не йти до магазинів перед святом."
+          }
+        ],
+        "tones": [
+          {
+            "sentence_fi": "Hinnalla ei ole väliä, kunhan lahja on itse mietitty.",
+            "mark_fi": "kunhan",
+            "options_uk": [
+              "Важливо одне: щоб подарунок був обдуманий",
+              "Ціна важлива так само, як задум",
+              "Обдуманий подарунок завжди дешевший"
+            ],
+            "why_uk": "«Kunhan» вводить єдину умову. Про ціну вже сказано: вона не важлива."
+          },
+          {
+            "sentence_fi": "Joulukuu ei ollut iloinen vaan pikemminkin kuin toinen työ.",
+            "mark_fi": "pikemminkin",
+            "options_uk": [
+              "Грудень був радше схожий на другу роботу",
+              "Грудень був і радісний, і повний роботи",
+              "На роботі в грудні було радісніше, ніж удома"
+            ],
+            "why_uk": "Перше слово автор відкидає (ei iloinen), а влучніше ставить після «pikemminkin»."
+          },
+          {
+            "sentence_fi": "Joulua edeltävällä viikolla kauppoihin on turha mennä, jos haluaa pysyä hyvällä tuulella.",
+            "mark_fi": "turha",
+            "options_uk": [
+              "Іти туди немає сенсу: лише зіпсуєш настрій",
+              "Іти туди можна, якщо є гарний настрій",
+              "Іти туди не вийде: перед святом магазини зачинені"
+            ],
+            "why_uk": "«On turha mennä» — «немає сенсу йти»."
+          }
+        ],
+        "own": {
+          "task_fi": "Kumman kanssa olet enemmän samaa mieltä, Maijan vai Joonaksen? Miksi? Kirjoita 3–4 lausetta.",
+          "task_uk": "З ким ти більше погоджуєшся й чому? Напиши 3–4 речення.",
+          "model_fi": "Olen enemmän samaa mieltä Joonaksen kanssa. Aikuisilla on jo melkein kaikki, mitä he tarvitsevat, ja yhteinen viikonloppu on parempi muisto kuin tavara. Maija on oikeassa siinä, että pieni ja mietitty lahja voi ilahduttaa vuosia. Meillä kotona aikuiset antavat toisilleen vain jotain hyvää syötävää."
+        }
+      },
+      "delayed_check": {
+        "question_fi": "Pitäisikö museoon päästä aina ilmaiseksi?",
+        "question_uk": "Чи має вхід до музею бути завжди безкоштовним?",
+        "a": {
+          "name_fi": "Noora",
+          "who_fi": "34, museon opas",
+          "title_fi": "Ovet auki kaikille",
+          "paragraphs_fi": [
+            [
+              "Museoomme pääsi viime kesänä viikon ajan ilmaiseksi, ja sinne tuli ihmisiä, jotka eivät olleet koskaan käyneet museossa.",
+              "Hinta siis pelottaa monia.",
+              "Eräs mies kertoi asuneensa samalla kadulla kolmekymmentä vuotta, mutta tämä oli hänen ensimmäinen käyntinsä.",
+              "Vieraat eivät kiirehtineet vaan pikemminkin jäivät juttelemaan oppaiden kanssa."
+            ],
+            [
+              "Erikoisnäyttelystä saa minusta periä maksun, kunhan perusnäyttelyyn pääsee aina ilmaiseksi.",
+              "Museo säilyttää yhteisiä muistojamme, ja siksi sen pitää kuulua kaikille."
+            ]
+          ],
+          "glosses": [
+            {
+              "term_fi": "perusnäyttelyyn",
+              "gloss_uk": "на основну, постійну виставку",
+              "base_uk": "perusnäyttely — постійна виставка"
+            },
+            {
+              "term_fi": "Erikoisnäyttelystä",
+              "gloss_uk": "за тимчасову виставку",
+              "base_uk": "erikoisnäyttely — тимчасова тематична виставка"
+            },
+            {
+              "term_fi": "periä",
+              "gloss_uk": "брати (плату)",
+              "base_uk": "periä — стягувати плату; успадковувати"
+            },
+            {
+              "term_fi": "kiirehtineet",
+              "gloss_uk": "поспішали",
+              "base_uk": "kiirehtiä — поспішати"
+            }
+          ]
+        },
+        "b": {
+          "name_fi": "Erik",
+          "who_fi": "57, talouspäällikkö",
+          "title_fi": "Jonkun on maksettava",
+          "paragraphs_fi": [
+            [
+              "Oppaiden palkat ja lämmitys maksavat, vaikka lippu olisi ilmainen.",
+              "Suuren osan niistä kaupunki maksaa jo nyt meidän verorahoillamme.",
+              "On turha luvata ilmaista museota, jos ovet pitää samalla sulkea kahtena päivänä viikossa."
+            ],
+            [
+              "Itse maksan kympin mielelläni, mutta lapsilta en pyytäisi mitään.",
+              "Museot ovat tärkeitä, ja juuri siksi niillä pitää olla rahaa."
+            ]
+          ],
+          "glosses": [
+            {
+              "term_fi": "lämmitys",
+              "gloss_uk": "опалення",
+              "base_uk": "lämmitys — опалення, від lämmin"
+            },
+            {
+              "term_fi": "kympin",
+              "gloss_uk": "десятку",
+              "base_uk": "kymppi — десять євро, «десятка»"
+            }
+          ]
+        },
+        "statements": [
+          {
+            "fi": "Mistään näyttelystä ei saisi pyytää rahaa.",
+            "answer": "neither",
+            "a_fi": "Erikoisnäyttelystä saa minusta periä maksun, kunhan perusnäyttelyyn pääsee aina ilmaiseksi.",
+            "b_fi": "Itse maksan kympin mielelläni, mutta lapsilta en pyytäisi mitään.",
+            "why_uk": "Noora погоджується на плату за тимчасову виставку, Erik — на квиток для дорослих."
+          },
+          {
+            "fi": "Lipun hinnan takia osa ihmisistä jää kotiin.",
+            "answer": "a",
+            "a_fi": "Hinta siis pelottaa monia.",
+            "why_uk": "Noora робить висновок із безкоштовного тижня: прийшли ті, хто раніше не ходив."
+          },
+          {
+            "fi": "Yhteiskunta tarvitsee museoita.",
+            "answer": "both",
+            "a_fi": "Museo säilyttää yhteisiä muistojamme, ja siksi sen pitää kuulua kaikille.",
+            "b_fi": "Museot ovat tärkeitä, ja juuri siksi niillä pitää olla rahaa.",
+            "why_uk": "Сперечаються вони про гроші, а не про те, чи потрібні музеї."
+          },
+          {
+            "fi": "Lyhyemmät aukioloajat olisivat huono ratkaisu.",
+            "answer": "b",
+            "b_fi": "On turha luvata ilmaista museota, jos ovet pitää samalla sulkea kahtena päivänä viikossa.",
+            "why_uk": "На думку Erik, безкоштовний музей, зачинений два дні на тиждень, нічого не дає."
+          }
+        ],
+        "tones": [
+          {
+            "sentence_fi": "Erikoisnäyttelystä saa minusta periä maksun, kunhan perusnäyttelyyn pääsee aina ilmaiseksi.",
+            "mark_fi": "kunhan",
+            "options_uk": [
+              "Плата можлива, якщо основна виставка безкоштовна",
+              "Плата потрібна, бо основна виставка безкоштовна",
+              "Плати не має бути ні за основну, ні за тимчасову виставку"
+            ],
+            "why_uk": "«Kunhan» називає умову, за якої Noora погоджується."
+          },
+          {
+            "sentence_fi": "Vieraat eivät kiirehtineet vaan pikemminkin jäivät juttelemaan oppaiden kanssa.",
+            "mark_fi": "pikemminkin",
+            "options_uk": [
+              "Гості не поспішали, а радше лишалися поговорити",
+              "Гості поспішали, але встигали поговорити",
+              "Гості швидше йшли далі, якщо гід говорив надто багато"
+            ],
+            "why_uk": "«Ei … vaan pikemminkin»: перше відкинуто, правильне — далі."
+          },
+          {
+            "sentence_fi": "On turha luvata ilmaista museota, jos ovet pitää samalla sulkea kahtena päivänä viikossa.",
+            "mark_fi": "turha",
+            "options_uk": [
+              "Така обіцянка не має сенсу",
+              "Така обіцянка дуже потрібна",
+              "Таку обіцянку вже всім дали"
+            ],
+            "why_uk": "«On turha luvata» — «марно обіцяти»."
+          }
+        ],
+        "own": {
+          "task_fi": "Kumman kanssa olet enemmän samaa mieltä, Nooran vai Erikin? Miksi? Kirjoita 3–4 lausetta.",
+          "task_uk": "З ким ти більше погоджуєшся й чому? Напиши 3–4 речення.",
+          "model_fi": "Olen enemmän samaa mieltä Nooran kanssa, koska lippu on monelle perheelle liian kallis. Kun museo oli kerran ilmainen, menin sinne lasten kanssa, ja viivyimme siellä monta tuntia. Erik on kuitenkin oikeassa siinä, että jonkun on maksettava palkat. Pieni maksu erikoisnäyttelystä on minusta hyvä ratkaisu."
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-kaksi",
+        "content_hash": "sha256:39bc14f48c949ea665c54dafc30443bec9ded0a4f30ba2afbbe29ec8b84898fa"
+      }
+    }
+  ]
+}

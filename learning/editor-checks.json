@@ -13020,6 +13020,56 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-24-kaksi",
+      "checked_at": "2026-12-24",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-24",
+      "scope": [
+        "finnish",
+        "answer_keys",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-24-kaksi.md",
+      "not_checked_uk": "Перевірено 6 наборів «Дві думки про одне», крок цієї вправи на сторінці «Читання» й українські написи екрана. Решту сторінки «Читання» вичитано раніше. Редактор не користувався словником і програмою розбору форм.",
+      "files": [
+        "learning/exercises/b1/exam-prep/two-views-v1.json",
+        "learning/plans/yki-parts-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/exam-prep/two-views-v1.json",
+          "id": "kk-kassa"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/two-views-v1.json",
+          "id": "kk-raketit"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/two-views-v1.json",
+          "id": "kk-teitittely"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/two-views-v1.json",
+          "id": "kk-auto"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/two-views-v1.json",
+          "id": "kk-konttori"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/two-views-v1.json",
+          "id": "kk-lahjat"
+        },
+        {
+          "file": "learning/plans/yki-parts-v1.json",
+          "id": "yki-prep-reading"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

@@ -22,7 +22,7 @@ import { DIAGNOSTIC_SKILLS_UK } from "../content/diagnostic.ts";
 import type { ExamHistoryRecord } from "../storage/examRepository.ts";
 import { contentStatusUk } from "../content/release.ts";
 
-export type HomeTarget = "learn" | "words" | "course" | "yki" | "library" | "meaning" | "discovery" | "sounds" | "voices" | "briefs" | "told" | "calls" | "tasktext" | "letter" | "general" | "taskspeak" | "twice" | "packs" | "scenes" | "longread" | "workshop" | "mission" | "exam" | "reading" | "listening" | "writing" | "dialogue" | "practice" | "masterclass" | "external" | "pictures" | "media"
+export type HomeTarget = "learn" | "words" | "course" | "yki" | "library" | "meaning" | "discovery" | "sounds" | "voices" | "briefs" | "told" | "calls" | "tasktext" | "letter" | "general" | "taskspeak" | "twice" | "packs" | "views" | "scenes" | "longread" | "workshop" | "mission" | "exam" | "reading" | "listening" | "writing" | "dialogue" | "practice" | "masterclass" | "external" | "pictures" | "media"
   | "diagnostic" | "retention" | "progress" | "import" | "data" | "offline";
 export const SKILL_VIEW: Record<Skill, HomeTarget> = { reading: "reading", listening: "listening", writing: "writing", speaking: "dialogue" };
 const ACCUSATIVE: Record<Skill, string> = { reading: "читання", listening: "аудіювання", writing: "письмо", speaking: "говоріння" };
@@ -59,6 +59,8 @@ function describe(a: TodayAction, recalls: RecallsDue = { external: a.count, pic
         why: `Чому зараз: минув щонайменше тиждень. Нові речення й нове питання допоможуть побачити, що запам'яталося.${a.count > 1 ? ` Таких перевірок зараз ${a.count}.` : ""}` };
       if (moves.form!.view === "twice") return { title: `Новий запис, який звучить двічі: минув тиждень після «${moves.form!.title_uk}».`, go: "twice", cta: "Слухати новий запис", form: moves.form,
         why: `Чому зараз: незнайомий запис показує, скільки ти розумієш на слух сам(а).${a.count > 1 ? ` Таких перевірок зараз ${a.count}.` : ""}` };
+      if (moves.form!.view === "views") return { title: `Двоє інших авторів, нове питання: минув тиждень після «${moves.form!.title_uk}».`, go: "views", cta: "Читати нові тексти", form: moves.form,
+        why: `Чому зараз: ті самі маленькі слова стоять у нових реченнях. Побачиш, чи чуєш тон у незнайомому тексті.${a.count > 1 ? ` Таких перевірок зараз ${a.count}.` : ""}` };
       if (moves.form!.view === "packs") return { title: `Три нові тексти разом: минув тиждень після «${moves.form!.title_uk}».`, go: "packs", cta: "Читати нові тексти", form: moves.form,
         why: `Чому зараз: незнайомі тексти показують, що ти встигаєш прочитати й зрозуміти сам(а).${a.count > 1 ? ` Таких перевірок зараз ${a.count}.` : ""}` };
       if (moves.form!.view === "taskspeak") return { title: `Нове завдання для говоріння: минув тиждень після «${moves.form!.title_uk}».`, go: "taskspeak", cta: "Почати завдання", form: moves.form,

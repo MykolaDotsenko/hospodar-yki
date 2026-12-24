@@ -933,3 +933,14 @@ input.plan-notes.own-day { width: auto; max-width: 100%; min-height: 44px; }   /
 .letter-fi { font-size: 1.1rem; }
 /* «Від свого до загального»: the personal sentence is what the learner starts from, so it is as easy to read as the task */
 .general-from { font-size: 1.1rem; }
+
+/* «Дві думки про одне»: two writers in one column, the statements beside them */
+.views .long-text + .long-text { margin-top: var(--space-lg); padding-top: var(--space-lg); border-top: 1px solid var(--stroke); }
+.views-quotes { padding-left: 0; list-style: none; }
+.views-look { width: 100%; }
+.call-did > .views-look + .radio { margin-top: 0; }   /* four short answers at one height */
+.views .split-task h2 { margin-top: var(--space-lg); }
+.views .fi-letters + .why { margin-top: var(--space-base); }
+.views details[open] > summary { margin-bottom: var(--space-base); }
+@media (min-width: 1100px) { .views .split-task h2 { margin-top: 0; } }
+.call-script .views-quotes li { border: 0; padding-block: var(--space-xs) 0; }

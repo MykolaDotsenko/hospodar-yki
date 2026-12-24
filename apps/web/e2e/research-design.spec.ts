@@ -36,6 +36,7 @@ const SCREENS: Screen[] = [
   { name: "core words: the meaning", open: async p => { await p.getByTestId("nav-yki").click(); await p.getByTestId("yki-core-words").click(); await p.getByTestId("core-go").click(); await p.getByRole("button", { name: "Показати значення" }).click(); } },
   { name: "letter phrases", open: nav("writing", async p => { await p.locator("[data-opens^='letter:lp-']").first().click(); }) },
   { name: "own to general", open: nav("writing", async p => { await p.locator("[data-opens^='general:ge-']").first().click(); }) },
+  { name: "two views", open: nav("reading", async p => { await p.locator("[data-opens^='views:kk-']").first().click(); }) },
   { name: "task to text", open: nav("writing", async p => { await p.locator("[data-opens^='tasktext:yt-']").first().click(); }) },
   { name: "told story", open: nav("speaking", async p => { await p.locator("[data-opens^='told:ta-']").first().click(); }) },
   { name: "five situations: start", open: nav("speaking", async p => { await p.getByTestId("dialogue-to-series").click(); }) },
@@ -294,7 +295,7 @@ test("AC-43 / COG-05: after feedback the single form cue never borrows a skill c
 test("A10-12 page titled (WCAG 2.4.2): every screen names itself in the tab title, never the bare app name; a place adds its own name; one h1 and no skipped heading level", async ({ page }) => {
   test.setTimeout(120_000);
   const expected: Record<string, string> = {
-    "home": "Головна", "cloze mission": "Граматика в контексті", "reading item": "Читання", "listening item": "Аудіювання", "short recordings": "Коротко на слух", "a recording heard twice": "Послухати двічі", "several texts at a time": "Кілька текстів разом", "phone call": "Розмова телефоном", "task to text": "Від завдання до тексту", "letter phrases": "Фрази для листа", "own to general": "Від свого до загального", "told story": "Розкажи, як було",
+    "home": "Головна", "cloze mission": "Граматика в контексті", "reading item": "Читання", "listening item": "Аудіювання", "short recordings": "Коротко на слух", "a recording heard twice": "Послухати двічі", "several texts at a time": "Кілька текстів разом", "phone call": "Розмова телефоном", "task to text": "Від завдання до тексту", "letter phrases": "Фрази для листа", "own to general": "Від свого до загального", "two views": "Дві думки про одне", "told story": "Розкажи, як було",
     "writing item": "Письмо", "dialogue item": "Говоріння", "practice card": "Практика без підказки", "picture mission": "Фото-місії",
     "media library": "Медіатека", "place (Моє господарство)": "Житло та побут · Моє господарство", "workshop (слабкі місця)": "Майстерня слабких місць",
     "diagnostic": "Стартова діагностика", "progress": "Мій прогрес", "my data": "Мої дані", "offline": "Офлайн-доступ",

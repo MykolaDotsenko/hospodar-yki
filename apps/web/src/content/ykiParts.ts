@@ -22,6 +22,7 @@ import { generalSets } from "./ownToGeneral.ts";
 import { speakingTasks } from "./speakingTasks.ts";
 import { twiceSets } from "./listenTwice.ts";
 import { packSets } from "./severalTexts.ts";
+import { viewSets } from "./twoViews.ts";
 import { seriesItems, seriesReady, SERIES_ID } from "./reactionSeries.ts";
 import { taskById, type CourseView } from "./course.ts";
 
@@ -51,6 +52,7 @@ const session = (view: string): CourseTask[] => sessionTasks.filter(t => t.view 
 /** The tasks behind each kind of exercise, in the order of their own bank. */
 const TASKS: Record<string, () => CourseTask[]> = {
   packs: () => cardsOf(packSets),
+  views: () => cardsOf(viewSets),
   longread: () => session("longread"),
   evidence: () => session("reading"),
   parts: () => cardsOf(partsSets),

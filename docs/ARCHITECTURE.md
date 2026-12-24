@@ -1440,4 +1440,13 @@ Screens were rendered as a learner preparing for YKI would see them; what looked
 - **What the device can say:** a sentence is compared with the wordings in the bank. It tells apart a sentence that still speaks of «me», one that begins with the verb, missing dots, another order, a word or two apart. Anything else is left to the learner and never called wrong. Only the first try counts.
 - **After seven days** three new sentences, every key after the last one, and a new question.
 - **What is kept:** counts as one ungraded record (`ge run w:3/4 o:1 n:2/3`) and the texts as ungraded writing. An unfinished run waits in `hospodar-yki:web:own-to-general-drafts:v1`.
-- **Limits:** no text is called «level 4» and nobody rates the learner's text. The study behind the exercise describes 12 writers; no gain is claimed. Reading, listening and speaking have no level-4 step yet.
+- **Limits:** no text is called «level 4» and nobody rates the learner's text. The study behind the exercise describes 12 writers; no gain is claimed. Listening and speaking have no level-4 step yet.
+
+## 24.12.2026: «Дві думки про одне», the level-4 step of reading (methods `yki-constructive-alignment`, `graduated-task-sequencing`, `explicit-context-grammar`, `prompted-self-repair`, `spaced-retrieval`)
+
+- **Bank:** `learning/exercises/b1/exam-prep/two-views-v1.json`, 6 sets (three B1+, three B2.1): 24 short texts by invented people, 60 statements, 36 sentences with 18 small words (muka, toki, -han, kunhan …). Editor round `2026-12-24-kaksi`. Domain `packages/domain/src/twoViews.ts`, screen `apps/web/src/screens/ViewsRun.tsx`; it opens from the reading screen and from the reading part of the preparation.
+- **Order:** both texts and six statements in other words (one writer, the other, both, neither); the missed ones once more beside each writer's own sentence, still without a key; the keys; three small words, each explained right after the choice; an own answer of 3–4 sentences, then a possible one.
+- **After seven days:** two other writers, another question, four statements and the same small words in new sentences, every key after the last answer.
+- **What the bank must keep** (`viewSetProblems` and `two-views.test.ts`): a statement never repeats four words of a text; every key is shown by the writer's own sentence; each run has a thought both share; the last answer cannot be found by elimination; by length the right meaning is the shortest, the middle and the longest about equally often.
+- **What is kept:** counts of first answers as one ungraded record (`kk run w:4>6/6 t:2/3`) and the own answers as ungraded writing. An unfinished run waits in `hospodar-yki:web:two-views-drafts:v1`.
+- **Limits:** the learner is never asked to use the small words. No study was found that teaches second-language readers the writer's stance with a delayed test, so no gain is claimed (`research/yki/26-four-exam-parts-preparation-2026-12.md`).
