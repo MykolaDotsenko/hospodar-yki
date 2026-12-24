@@ -86,7 +86,7 @@ export function clauses(kit: Kit, i: number): void {
   /* --- after a negation --- */
   const no = k.r.find(r => r.cls === "neg");
   if (no && no.tag === "pres.sg3" && near(k, n) && every(n, r => /^(past|pres)\.pass$/.test(r.tag))) { const r = n!.r[0]!; put("negation", "form", n!, n!, r.tag === "past.pass" ? lex.partTtu(r.lemma) : conj(r.lemma, "pass.neg"), r.lemma); }
-  if (/^(jotain|jotakin)$/.test(k.low) && negative && !before.some(x => some(x, r => r.cls === "neg" && !!r.clitic))) put("any", "form", k, k, "mitään", "mitään");
+  if (/^(jotain|jotakin)$/.test(k.low) && negative && !before.some(x => /^(jos|kun|mikäli)$/.test(x.low) || some(x, r => r.cls === "neg" && !!r.clitic))) put("any", "form", k, k, "mitään", "mitään");
   if (k.low === "mutta" && p && !/,/.test(k.gap) && near(p, k) && negative && every(p, nominal) && some(n, r => nominal(r) && p.r.some(x => x.tag === r.tag)) && ends(n) && !later.some(x => some(x, finite) && every(x, verbish))) put("word-choice", "form", k, k, "vaan", "vaan");
   if (no && PERSONAL.test(no.tag) && near(k, n)) { const v = t[after(i)], q = v ? phrase(next(t.indexOf(v))) : null; if (v && some(v, r => r.part === "nut" && /^(ymmärtää|nähdä|kuulla|saada|löytää|lukea|ostaa|tehdä|syödä|muistaa|tietää|huomata|katsoa)$/.test(r.lemma)) && q && q.tags.every(x => /^(sg|pl)\.nom$/.test(x)) && q.head.every(r => r.cls === "noun") && ends(t[q.b])) put("none", "form", t[q.a]!, t[q.b]!, turn(q, "par"), q.head[0]!.lemma); }
   if (k.low === "ilman" && near(k, n) && some(n, r => /^inf3\.abe$/.test(r.tag))) put("before", "form", k, n!, like(k.text, n!.low), "ilman");

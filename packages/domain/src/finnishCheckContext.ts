@@ -110,6 +110,7 @@ export function context(kit: Kit, i: number): void {
     const many = PEOPLE.test(k.low) && some(k, r => r.tag === "pl.nom") || every(k, r => noun(r) && r.tag === "pl.nom" && !r.poss), a = before.findIndex(x => some(x, r => r.tag === "pl.nom"));
     const lead = a < 0 ? before : before.slice(0, a), rest = a < 0 ? [] : before.slice(a), of = every(n, r => r.lemma === "olla");
     if (many && !some(k, r => r.tag === "sg.nom") && lead.every(x => every(x, r => /^sg\.(ine|ade|ess|gen)$/.test(r.tag) || r.cls === "word") || CONJ.test(x.low)) && !(of && (lead.some(x => some(x, r => /\.ade$/.test(r.tag))) || t.slice(i + 2, i + 5).some(x => some(x, r => r.part === "ttu" || r.part === "tava" || r.tag === "inf1" || r.tag.endsWith("nom") && r.cls === "noun")))) && rest.every(x => some(x, r => r.tag === "pl.nom"))
+      && !(t[i + 2]?.low === "itse" && ends(t[i + 2]!) && !PEOPLE.test(k.low))                                              // asiat näkee itse: anyone sees them
       && !(t[i + 2]?.cap && lex.isPerson(t[i + 2]!.text)) && !later.slice(1).some(x => every(x, r => r.tag === "sg.nom" && (r.cls === "noun" || r.cls === "pron")))) {
       const f = n!.r.find(r => finite(r) && r.tag.endsWith("sg3"))!; put("person", "form", n!, n!, f.cls === "neg" ? "eivät" : conj(f.lemma, f.tag.replace("sg3", "pl3")), f.lemma);
     }
