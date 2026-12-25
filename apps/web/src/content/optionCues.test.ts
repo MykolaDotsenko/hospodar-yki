@@ -20,6 +20,9 @@ import discovery from "../../../../learning/exercises/b1/grammar/corpus-discover
 import wordParts from "../../../../learning/exercises/b1/grammar/word-parts-v1.json";
 import collocations from "../../../../learning/exercises/b1/grammar/corpus-collocations-v1.json";
 import photoRun from "../screens/PhotoSituationRun.tsx?raw";
+import baseline from "../../../../learning/exercises/b1/diagnostics/baseline-v1.json";
+import longTexts from "../../../../learning/exercises/b1/long-texts/long-texts-v1.json";
+import several from "../../../../learning/exercises/b1/exam-prep/several-texts-v1.json";
 import practiceForms from "../../../../learning/exercises/b1/exam-patterns/practice-forms-v2.json";
 
 const fullSets = Object.entries(import.meta.glob("../../../../learning/exercises/b1/exam-patterns/full-sets/*.json", { import: "default", eager: true }));
@@ -47,6 +50,8 @@ const BANKS: [string, unknown][] = [
   ["reading pack and inference texts", [pack, inference]], ["the same in other words", paraphrase], ["masterclasses", masterclasses],
   ["practice exam", practiceForms], ...fullSets.map(([file, set]): [string, unknown] => [`full practice exam ${file.slice(-7, -5)}`, set]), ["what the examples have in common (Ukrainian)", [discovery, collocations]],
 ];
+const themes = Object.values(import.meta.glob("../../../../learning/exercises/b1/themes/0*.json", { import: "default", eager: true }));
+BANKS.push(["themes and the starting diagnostic", [themes, baseline]]);
 const ABSOLUTE = /(^|[^\p{L}])(aina|vain|varmasti|koskaan|kaikki|kaikille|kaikkien|jokainen|jokaisen|kokonaan|täysin|mitään|ketään|kukaan)(?=$|[^\p{L}])/iu;
 const share = (items: Item[], test: (i: Item, others: string[]) => boolean) =>
   items.filter(i => test(i, i.options.filter((_, n) => n !== i.key))).length / items.length;
@@ -67,6 +72,27 @@ describe("the wording of the options does not give the key away (E03-G05)", () =
     const inKeys = share(items, i => ABSOLUTE.test(i.options[i.key]!));
     const wrong = items.flatMap(i => i.options.filter((__, n) => n !== i.key));
     expect(wrong.filter(o => ABSOLUTE.test(o)).length / wrong.length).toBeLessThanOrEqual(inKeys + 0.1);
+  });
+
+  // «Oikein» or «Väärin» must not pay off as a habit, and a word like «aina» must not mean «Väärin» by itself.
+  it("statements to be judged are true about as often as false, and a sweeping word stands in both", () => {
+    const said: { text: string; answer: boolean }[] = [];
+    const walk = (node: unknown): void => {
+      if (Array.isArray(node)) return node.forEach(walk);
+      if (!node || typeof node !== "object") return;
+      const o = node as Record<string, unknown>;
+      const text = [o.statement_fi, o.fi, o.prompt_fi].find((x): x is string => typeof x === "string");
+      const answer = [o.answer, o.is_true, o.true].find((x): x is boolean => typeof x === "boolean");
+      if (text && answer !== undefined) said.push({ text, answer });
+      Object.values(o).forEach(walk);
+    };
+    walk([several, longTexts, pack, inference, practiceForms]);
+    expect(said.length).toBeGreaterThanOrEqual(100);
+    const trueShare = (xs: typeof said) => xs.filter(s => s.answer).length / xs.length;
+    expect(trueShare(said)).toBeGreaterThanOrEqual(0.4);
+    expect(trueShare(said)).toBeLessThanOrEqual(0.6);
+    const sweeping = said.filter(s => ABSOLUTE.test(s.text));
+    expect(sweeping.length < 6 || trueShare(sweeping) >= 0.25).toBe(true);
   });
 
   // Three questions, keys always on three different places: whoever is sure of two answers has the third for nothing.

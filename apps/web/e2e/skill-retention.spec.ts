@@ -53,21 +53,21 @@ test("GL-03 reading: day-7 check on a withheld text; first answers frozen; keys 
   await expect(page.getByText("Korjaustyö ja kulku porraskäytävässä")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Граматика в новій ситуації" })).toHaveCount(0);   // one task on the screen
   await expect(page.getByText(/Правильно з першої спроби|Ще не так/)).toHaveCount(0);
-  await page.getByLabel("Pääovesta").check();                                             // wrong on purpose
+  await page.getByLabel("Avaimet on vaihdettu uusiin").check();                                             // wrong on purpose
   await page.getByRole("button", { name: "Відповісти" }).click();
   await expect(page.getByText("Питання 2 з 4")).toBeVisible();
-  await expect(page.getByLabel("Pääovesta")).toHaveCount(0);                              // frozen: no way back
-  await page.getByLabel("Väärin").check();
+  await expect(page.getByLabel("Avaimet on vaihdettu uusiin")).toHaveCount(0);                              // frozen: no way back
+  await page.getByLabel("Oikein").check();
   await page.getByRole("button", { name: "Відповісти" }).click();
   await page.getByLabel(/Mihin mennessä/).fill("Perjantaina.");
   await page.getByRole("button", { name: "Відповісти" }).click();
   await expect(page.getByText(/Правильно з першої спроби|Ще не так/)).toHaveCount(0);
-  await page.getByLabel("Oikein").check();
+  await page.getByLabel("Väärin").check();
   await page.getByRole("button", { name: "Відповісти" }).click();
   await expect(page.getByText("Перевірку збережено на цьому пристрої.")).toBeVisible();
   await expect(page.getByText("Ще не так").first()).toBeVisible();
-  await expect(page.getByText("Sisäpihan ovesta")).toBeVisible();
-  await expect(page.locator(".skill-lines li").first()).toContainText(/Твоя відповідь: Pääovesta\s*Ще не так · ключ: Sisäpihan ovesta/);  // the key is named as the key
+  await expect(page.getByText("Pääovesta ei pääse sisään")).toBeVisible();
+  await expect(page.locator(".skill-lines li").first()).toContainText(/Твоя відповідь: Avaimet on vaihdettu uusiin\s*Ще не так · ключ: Pääovesta ei pääse sisään/);  // the key is named as the key
   await page.getByRole("button", { name: "Готово" }).click();
   await page.reload();
   await page.getByRole("button", { name: "Пройти" }).click();
@@ -262,13 +262,13 @@ test("unseen-diagnostics: per-skill line in progress — the start and each new-
   await page.clock.install({ time: T0 });
   await page.goto("./");
   await openTile(page, "nav-diagnostic");
-  await page.getByLabel("Tapaamispäivä").check();
+  await page.getByLabel("Keskiviikkona").check();
   await page.getByRole("button", { name: "Відповісти" }).click();
-  await page.getByLabel("Täydellinen kielitaito").check();                                // wrong on purpose
+  await page.getByLabel("Kello 18", { exact: true }).check();                                // wrong on purpose
   await page.getByRole("button", { name: "Відповісти" }).click();
   await page.getByRole("button", { name: "Зберегти й далі: аудіювання" }).click();
   const [k1, k2, , k4] = DIAGNOSTIC_LISTENING_KEYS;
-  await throughDiagnosticListening(page, [k1, k2, "Hän haluaisi siirtää palaveria", k4]);                  // one wrong on purpose
+  await throughDiagnosticListening(page, [k1, k2, "Hän seurasi karttaa puhelimesta", k4]);                  // one wrong on purpose
   await page.goto("./");
   await page.getByRole("button", { name: "Мій прогрес" }).click();
   const reading = page.getByTestId("check-line-reading");
@@ -286,13 +286,13 @@ test("unseen-diagnostics: per-skill line in progress — the start and each new-
   await openChecks(page);
   await page.getByRole("button", { name: "Пройти перевірку дня 7" }).first().click();
   await expect(page.getByText("Korjaustyö ja kulku porraskäytävässä")).toBeVisible();
-  await page.getByLabel("Pääovesta").check();                                             // wrong on purpose
+  await page.getByLabel("Avaimet on vaihdettu uusiin").check();                                             // wrong on purpose
   await page.getByRole("button", { name: "Відповісти" }).click();
-  await page.getByLabel("Väärin").check();
+  await page.getByLabel("Oikein").check();
   await page.getByRole("button", { name: "Відповісти" }).click();
   await page.getByLabel(/Mihin mennessä/).fill("Perjantaina.");
   await page.getByRole("button", { name: "Відповісти" }).click();
-  await page.getByLabel("Oikein").check();
+  await page.getByLabel("Väärin").check();
   await page.getByRole("button", { name: "Відповісти" }).click();
   await expect(page.getByText("Перевірку збережено на цьому пристрої.")).toBeVisible();
   await page.goto("./");

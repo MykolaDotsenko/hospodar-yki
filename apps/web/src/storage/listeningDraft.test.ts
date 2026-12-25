@@ -101,11 +101,11 @@ describe("LEARN Listening: words marked in the review after the own answers", ()
 });
 
 describe("LEARN listening in parts (UIO-02): the checkpoint replays the alternation of recording and questions", () => {
-  const P = listeningLessons.find(l => l.id === "b1long-05-taloyhtion-pihatalkoot")!;      // parts of 1, 2 and 1 questions
+  const P = listeningLessons.find(l => l.id === "talk-lahihoitajan-opinnot")!;             // parts of 1, 2 and 1 questions
   const whole = listeningLessons.find(l => !l.parts)!;
   const ok = (s: ListeningSession, input = "") => validListeningDraft(listeningPayload(s, input, P), P);
   const step = (s: ListeningSession, ...events: Parameters<typeof listeningReducer>[2][]) => events.reduce((x, e) => listeningReducer(x, P, e), s);
-  const answer = (i: number) => ({ type: "ANSWER" as const, questionId: P.questions[i]!.id, optionIndex: 0 });
+  const answer = (i: number) => ({ type: "ANSWER" as const, questionId: P.questions[i]!.id, optionIndex: P.questions[i]!.correct_index });   // right answers: no second try before the keys
   it("every LEARN long lesson with cues and evidence has parts; a lesson without them has none", () => {
     expect(listeningLessons.filter(l => l.parts).map(l => l.id)).toEqual(
       ["b1long-03-verkkokaupan-palautus", "b1long-04-muuttunut-bussireitti", "b1long-05-taloyhtion-pihatalkoot", "b1long-06-uimahallin-uusi-ryhma",

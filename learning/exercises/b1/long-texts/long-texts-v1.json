@@ -483,11 +483,11 @@
           "id": "long-services-lamppu-4",
           "type": "true_false",
           "kind": "detail",
-          "statement_fi": "Olenan pitää lähettää lattialamppu takaisin yritykselle.",
+          "statement_fi": "Olena saa rahallista hyvitystä lattialampun naarmusta.",
           "answer": false,
           "trap": "opposite",
-          "why_uk": "«Ei tarvitse lähettää» — не треба надсилати: лампу можна залишити собі.",
-          "evidence_fi": "Lattialamppua sinun ei tarvitse lähettää takaisin, vaan saat pitää sen ilmaiseksi."
+          "why_uk": "За подряпину окремо не платять, бо лампа й так лишається в Олени безкоштовно. Вартість доставки повертають у будь-якому разі, але це не за подряпину.",
+          "evidence_fi": "Koska lamppu jää sinulle, emme voi antaa naarmusta erikseen hyvitystä."
         },
         {
           "id": "long-services-lamppu-5",
@@ -567,8 +567,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-pitkattekstit",
-        "content_hash": "sha256:7c2f16f07e20111460f4bda8d006cd80941994188e5fa36b6271af699f5663ff"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:8b832b45bc1d1af84185718a00e4e662fddc7fb7aeb4d240f009c523d4fc5315"
       }
     },
     {
@@ -738,11 +738,11 @@
           "id": "long-health-terveysasema-4",
           "type": "true_false",
           "kind": "detail",
-          "statement_fi": "Tulkkia pitää pyytää ennen käyntiä.",
+          "statement_fi": "Lapsen käyttämättä jääneestä ajasta ei tule laskua.",
           "answer": true,
-          "trap": "word",
-          "why_uk": "«Jo silloin, kun varaat aikaa» — ще тоді, коли записуєшся, тобто до візиту.",
-          "evidence_fi": "Jos tarvitset tulkin, kerro siitä jo silloin, kun varaat aikaa: tulkki on sinulle maksuton."
+          "trap": "opposite",
+          "why_uk": "50 євро платять дорослі, які не скасували візит. Молодшим 18 років рахунку не надсилають.",
+          "evidence_fi": "Alle 18-vuotiaille laskua ei lähetetä."
         },
         {
           "id": "long-health-terveysasema-5",
@@ -824,8 +824,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-pitkattekstit",
-        "content_hash": "sha256:d27f54c1a47231623ee5b4f051dcaa48d9a3c10dfc3fccbb837c6884b4035b9b"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:ff8d21874536541b709daa0ad7f4943e7da42e3d7bef6541bd79a03555dd22c1"
       }
     },
     {
@@ -973,11 +973,11 @@
           "id": "long-travel-yojuna-4",
           "type": "true_false",
           "kind": "detail",
-          "statement_fi": "Katjan hytissä oli oma vessa.",
+          "statement_fi": "Ravintolavaunussa istunut opettaja matkusti reittiä ensimmäistä kertaa.",
           "answer": false,
-          "trap": "opposite",
-          "why_uk": "Туалет був «käytävällä» — у коридорі.",
-          "evidence_fi": "Suihku ja vessa olivat käytävällä, mutta ne olivat siistejä, eikä niihin tarvinnut jonottaa."
+          "trap": "word",
+          "why_uk": "Уперше їхала родина поруч. Учитель на пенсії їздить цим маршрутом уже сорок років.",
+          "evidence_fi": "Samassa pöydässä istui eläkkeellä oleva opettaja, joka oli matkustanut samaa reittiä jo neljäkymmentä vuotta."
         },
         {
           "id": "long-travel-yojuna-5",
@@ -1058,8 +1058,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-pitkattekstit",
-        "content_hash": "sha256:6f7c690078e2d9cf217e3d7ddf1d67ca798bdf1dba3573833eae5ff5d80780f7"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:c2f3adc5a3239cf1f9b8e5e6cd6a3baf2c4855d3d592848c0d560429980880b3"
       }
     },
     {
@@ -1205,10 +1205,10 @@
           "id": "long-work-ohjaaja-3",
           "type": "true_false",
           "kind": "detail",
-          "statement_fi": "Andrei sai opiskeluaikana palkkaa.",
+          "statement_fi": "Andrei sai palkkaa jo opiskeluaikanaan.",
           "answer": true,
           "trap": "word",
-          "why_uk": "Oppisopimus — навчання на робочому місці з оплатою: «palkallista työtä». Доходи були менші, але були.",
+          "why_uk": "«Oppisopimus» — навчання на робочому місці: більша частина навчання була оплачуваною роботою («palkallista työtä») у школі.",
           "evidence_fi": "Opiskelin oppisopimuksella, eli suurin osa opinnoista oli palkallista työtä koulussa."
         },
         {
@@ -1314,8 +1314,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-pitkattekstit",
-        "content_hash": "sha256:10e8b8fa2f622bed1de3f7331c26eae3e9a457b2155da6c52f07f773b8e3a033"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:c121d6f6dade6c636559ec899c2e5a8a8d618aeb1648139ca56c1fba722773fb"
       }
     },
     {
@@ -1457,11 +1457,11 @@
           "id": "long-society-kirjasto-4",
           "type": "true_false",
           "kind": "detail",
-          "statement_fi": "Pääkirjastosta pääsee bussilla kotiin Harjulaan vielä kello 20.",
-          "answer": false,
+          "statement_fi": "Kirjoittaja ei ole lainannut tänä vuonna yhtään kirjaa.",
+          "answer": true,
           "trap": "opposite",
-          "why_uk": "Після сьомої вечора автобуса назад уже немає.",
-          "evidence_fi": "Bussilla matka kestää vaihdon takia lähes tunnin, eikä iltaseitsemän jälkeen pääse enää takaisin."
+          "why_uk": "Авторка ходить до бібліотеки майже щотижня, але цього року книжок не брала: там вона заповнює заяви, допомагає сусідам і вчить фінську.",
+          "evidence_fi": "Tänä vuonna en ole lainannut yhtään kirjaa."
         },
         {
           "id": "long-society-kirjasto-5",
@@ -1543,8 +1543,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-pitkattekstit",
-        "content_hash": "sha256:60a6139eb5cbc2ac253874740c8523aa66ff7be3602f03dfda52d0fb93f3ee59"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:6a333bb73807adcbe98cd7101cb6df3ef9e733e256953b220cc951eed925ca53"
       }
     },
     {
@@ -1691,11 +1691,11 @@
           "id": "long-environment-ruokajate-4",
           "type": "true_false",
           "kind": "detail",
-          "statement_fi": "Ruokajäte väheni kaikissa perheissä.",
+          "statement_fi": "Ostoslista auttoi Niemisen perhettä enemmän kuin kaappiin katsominen.",
           "answer": false,
-          "trap": "opposite",
-          "why_uk": "У шести родинах кількість не змінилася, а у двох навіть зросла.",
-          "evidence_fi": "Kuudessa perheessä jätteen määrä pysyi samana, ja kahdessa se jopa kasvoi."
+          "trap": "word",
+          "why_uk": "Ніємінен каже навпаки: список допоміг менше, ніж він думав, а важливіше було зазирнути в шафу перед виходом.",
+          "evidence_fi": "Tärkeämpää oli katsoa kaappiin, ennen kuin lähtee kotoa."
         },
         {
           "id": "long-environment-ruokajate-5",
@@ -1777,8 +1777,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-pitkattekstit",
-        "content_hash": "sha256:9b406d5090ee4adf63cc376482e942346aefc06d41962ce06edb402c27a4b379"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:0f18d88e602045cebee949df4c530d4b92e6673467abf246dfacce27e6f9f014"
       }
     },
     {
@@ -1928,11 +1928,11 @@
           "id": "long-culture-puhelimet-4",
           "type": "true_false",
           "kind": "detail",
-          "statement_fi": "Samuli kuvaa itsekin konserteissa, mutta vain vähän.",
-          "answer": true,
-          "trap": "opposite",
-          "why_uk": "Лише першу пісню, а тоді телефон іде в кишеню. Заборону він критикує, але й сам обмежується.",
-          "evidence_fi": "Itse kuvaan ensimmäisen kappaleen ja laitan puhelimen sitten taskuun."
+          "statement_fi": "Riikka on nähnyt, miten yleisö laittoi puhelimet pois esiintyjän pyynnöstä.",
+          "answer": false,
+          "trap": "word",
+          "why_uk": "Про це розповідає Самулі, і для нього це доказ, що заборона не потрібна. Рііка пише про театр, де телефони здають у гардероб.",
+          "evidence_fi": "olen nähnyt, miten koko sali laittoi puhelimet pois yhden lauseen jälkeen"
         },
         {
           "id": "long-culture-puhelimet-5",
@@ -2014,8 +2014,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-pitkattekstit",
-        "content_hash": "sha256:afad59bb2114a2628f4a65d338b779de05116a74dd1c2c94118095124b326765"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:50de39c98b06892160635b219f105e1aeb90c191635571ea09129e7a9ff832ce"
       }
     },
     {
@@ -2161,11 +2161,11 @@
           "id": "long-identity-nimi-4",
           "type": "true_false",
           "kind": "detail",
-          "statement_fi": "Uutta työkaveria hävetti, kun muut eivät osanneet sanoa hänen nimeään.",
-          "answer": false,
-          "trap": "opposite",
-          "why_uk": "Соромно було авторці, а людині, яка називала своє ім'я, — зовсім ні.",
-          "evidence_fi": "Häntä ei hävettänyt lainkaan, vaikka minua hävetti hänen puolestaan."
+          "statement_fi": "Viikon päästä kaikki osasivat sanoa uuden työkaverin nimen.",
+          "answer": true,
+          "trap": "word",
+          "why_uk": "Пробували всі відразу, а за тиждень («viikon päästä») ім'я виходило вже в усіх.",
+          "evidence_fi": "Sitten kaikki yrittivät, ja viikon päästä nimi onnistui jo kaikilta."
         },
         {
           "id": "long-identity-nimi-5",
@@ -2247,8 +2247,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-pitkattekstit",
-        "content_hash": "sha256:14c9ddf1b6766c1f3534dae97d3b3619ab0eccd9304bfc6c082051b0887beb5e"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:ca256b8e3193a2850bf7be0a0d9c6918ea3086405fcc4bc5f9381f12cf993034"
       }
     },
     {
@@ -2427,11 +2427,11 @@
           "id": "long-work-varasto-4",
           "type": "true_false",
           "kind": "inference",
-          "statement_fi": "Hakemus kannattaa lähettää vasta 20. lokakuuta.",
+          "statement_fi": "Ennen hakemista voi soittaa ja kysyä lisää työstä.",
           "answer": false,
           "trap": "word",
-          "why_uk": "20 жовтня — останній день, але співбесіди починаються раніше, тож краще не чекати.",
-          "evidence_fi": "Haastattelemme hakijoita jo hakuaikana, joten älä odota viimeiseen päivään."
+          "why_uk": "Телефоном на запитання не відповідають, відповіді треба шукати на сайті.",
+          "evidence_fi": "Emme vastaa kysymyksiin puhelimessa, mutta verkkosivuillamme on vastauksia tavallisimpiin kysymyksiin."
         },
         {
           "id": "long-work-varasto-5",
@@ -2513,8 +2513,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-pitkattekstit",
-        "content_hash": "sha256:f2906b2946de00dc747a1992a9e54667516276f228689fd30d947064236b5253"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:e3ca5ea26878087bb2199d89785abb82bc34d8a15666337f65cd09a8f5807174"
       }
     },
     {
@@ -2692,11 +2692,11 @@
           "id": "long-society-kansalaisopisto-4",
           "type": "true_false",
           "kind": "detail",
-          "statement_fi": "Voit joutua maksamaan kurssista, jolla et ole käynyt kertaakaan.",
+          "statement_fi": "Suurin osa varasijalla olleista jäi viime syksynä ilman paikkaa.",
           "answer": true,
           "trap": "opposite",
-          "why_uk": "Якщо скасувати пізніше ніж за сім днів, платити треба, навіть якщо не ходиш.",
-          "evidence_fi": "Sen jälkeen kurssista pitää maksaa, vaikka et osallistuisi siihen."
+          "why_uk": "На курс потрапив кожен третій із резерву, отже дві третини місця не отримали.",
+          "evidence_fi": "Viime syksynä joka kolmas varasijalla ollut pääsi lopulta kurssille."
         },
         {
           "id": "long-society-kansalaisopisto-5",
@@ -2778,8 +2778,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-pitkattekstit",
-        "content_hash": "sha256:765df91ff078203df82d913a4f4afe7a0ceb4a23ffb4271a17a04289ab04acdf"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:33b056bcc59910370d1a4493ec5feb868cef40cc24a3347c3641d6e21febb2c2"
       }
     },
     {
@@ -2938,11 +2938,11 @@
           "id": "long-health-palautuminen-4",
           "type": "true_false",
           "kind": "detail",
-          "statement_fi": "Omar käy uimassa, ennen kuin hän menee kotiin.",
-          "answer": true,
+          "statement_fi": "Omar käy raskaan työpäivän jälkeen kuntosalilla.",
+          "answer": false,
           "trap": "word",
-          "why_uk": "«Suoraan töistä» — просто з роботи, не заходячи додому.",
-          "evidence_fi": "Nykyään käyn uimassa kolme kertaa viikossa suoraan töistä."
+          "why_uk": "До спортзалу Омара кличуть колеги, але йому там не подобається. Після роботи він ходить плавати.",
+          "evidence_fi": "Työkaverit houkuttelevat minua kuntosalille, mutta siellä joku katsoo aina, paljonko nostan."
         },
         {
           "id": "long-health-palautuminen-5",
@@ -3024,8 +3024,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-pitkattekstit",
-        "content_hash": "sha256:f060ca5bcc056732a2fbafb7e5360aa1a1bd25b053e8813fc162ee8fca1e44f0"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:05f351081c9527eff8a024fa4f7c1dd4229c0002603dbd68f9c956d9b67f6ef7"
       }
     }
   ]

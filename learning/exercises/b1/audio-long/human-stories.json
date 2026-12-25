@@ -25,46 +25,46 @@
       "official_yki": false,
       "questions": [
         {
-          "prompt_fi": "Miksi prinssi oli murheellinen alussa?",
+          "prompt_fi": "Miksi prinssi palasi matkaltaan ilman puolisoa?",
           "options_fi": [
-            "Hän ei ollut löytänyt todellista prinsessaa",
-            "Hän oli menettänyt laivansa",
-            "Kuningas kielsi häntä matkustamasta"
+            "Hän ei ollut varma, olivatko prinsessat aitoja",
+            "Hän ei kelvannut yhdellekään prinsessalle",
+            "Hän löysi matkaltaan liian vähän prinsessoja"
           ],
           "correct_index": 0
         },
         {
-          "prompt_fi": "Millainen sää oli, kun prinsessa tuli kaupungin portille?",
+          "prompt_fi": "Kuka avasi portin, kun siihen koputettiin?",
           "options_fi": [
-            "Kova ukkosmyrsky",
-            "Aurinkoinen ja lämmin päivä",
-            "Kova pakkanen ja lumisade"
+            "Vanha kuningas itse",
+            "Nuori prinssi itse",
+            "Kaupungin vanha vartija"
           ],
           "correct_index": 0
         },
         {
-          "prompt_fi": "Mitä kuningatar pani vuoteen pohjalle?",
+          "prompt_fi": "Mitä kuningatar teki, kun vieras sanoi olevansa prinsessa?",
           "options_fi": [
-            "Herneen",
-            "Kiven",
-            "Omenan"
+            "Hän poistui puhumatta epäilyksestään",
+            "Hän sanoi epäilevänsä vierasta",
+            "Hän toivotti vieraan iloisesti tervetulleeksi"
           ],
           "correct_index": 0
         },
         {
-          "prompt_fi": "Mitä tapahtui lopuksi herneelle?",
+          "prompt_fi": "Mitä prinsessa tiesi aamulla vuoteestaan?",
           "options_fi": [
-            "Se vietiin museoon",
-            "Se istutettiin puutarhaan",
-            "Se annettiin hevoselle"
+            "Siinä oli jotain, mutta hän ei tiennyt mitä",
+            "Siinä oli herne, jonka hän oli itse löytänyt",
+            "Siinä oli liikaa patjoja, joten hän ei nukkunut"
           ],
           "correct_index": 0
         }
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-20-final",
-        "content_hash": "sha256:42fd193b2ea96fc747e0b8569c0dff2a4065594972b893234f5976a07ba55dc7"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:d338890a4b3ebbaf87136f613f0b87dddd5fb499cfcc69f9badd2591b6d84df6"
       }
     }
   ],

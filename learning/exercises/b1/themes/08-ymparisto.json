@@ -15,27 +15,27 @@
     "questions": [
       {
         "type": "single_choice",
-        "prompt_fi": "Mitä uuteen astiaan saa laittaa?",
+        "prompt_fi": "Mikä astia on jätehuoneen oikeassa reunassa?",
         "options": [
-          "Muovileluja",
-          "Tyhjiä muovipakkauksia",
-          "Lasipulloja"
+          "Muovipakkausten astia",
+          "Lasipakkausten astia",
+          "Muovilelujen astia"
         ],
         "correct_index": 1,
-        "explanation_uk": "У новий контейнер приймають порожні пластикові упаковки.",
-        "evidence_fi": "Sinne saa laittaa tyhjät muovipakkaukset",
+        "explanation_uk": "Біля правого краю стоїть контейнер для скляних упаковок. Новий контейнер — для пластикових, а іграшки здають окремо.",
+        "evidence_fi": "Lasipakkauksille on oma astia jätehuoneen oikeassa reunassa",
         "id": "08-ymparisto-r-q1"
       },
       {
         "type": "single_choice",
-        "prompt_fi": "Missä lajitteluilta pidetään?",
+        "prompt_fi": "Mitä talossa tapahtuu ensi torstaina?",
         "options": [
-          "Kerhohuoneessa",
-          "Jätehuoneessa",
-          "Sisäpihalla"
+          "Asukkaille neuvotaan lajittelua",
+          "Jätehuoneeseen tuodaan uusi astia",
+          "Lasiastia siirretään eri paikkaan"
         ],
         "correct_index": 0,
-        "explanation_uk": "У тексті сказано: «kerhohuoneessa» — у клубній кімнаті будинку.",
+        "explanation_uk": "У четвер буде «lajitteluilta» — вечір про сортування. Новий контейнер уже стоїть, а контейнер для скла нікуди не переносять.",
         "evidence_fi": "Taloyhtiö järjestää ensi torstaina lyhyen lajitteluillan kerhohuoneessa",
         "id": "08-ymparisto-r-q2"
       }
@@ -44,8 +44,8 @@
     "kind": "reading_comprehension",
     "editor_check": {
       "schema": "hospodar-editor-check-v1",
-      "round": "2026-12-23-vaihtoehdot",
-      "content_hash": "sha256:5585ac0a310d2992e80de5ba251147463c8f8bf24e812a378147772c26cb4412"
+      "round": "2026-12-25-kysymykset",
+      "content_hash": "sha256:e4b7d913df12d7a88e522c281dac978f6c006993c14b9b493ad2f5dc5bbfe058"
     }
   },
   "listening": {
@@ -79,28 +79,28 @@
     "questions": [
       {
         "type": "single_choice",
-        "prompt_fi": "Mitä osallistujien kannattaa tuoda itse?",
+        "prompt_fi": "Minkä asian kutsuttu asukas haluaa tietää ensin?",
         "options": [
-          "Harava",
-          "Hanskat",
-          "Jätesäkit"
+          "Talkoiden ohjelman",
+          "Talkoiden alkamisajan",
+          "Tarvittavat välineet"
         ],
         "correct_index": 1,
-        "explanation_uk": "Рукавички варто принести; граблі й мішки для сміття є у житлового товариства.",
-        "evidence_fi": "Hanskat kannattaa ottaa mukaan, mutta haravat ja jätesäkit löytyvät taloyhtiöltä",
+        "explanation_uk": "Перше запитання — о котрій починають. Про інструменти сусід питає пізніше, а про роботи йому розповідають без запитання.",
+        "evidence_fi": "Mihin aikaan ne alkavat?",
         "id": "08-ymparisto-l-q1"
       },
       {
         "type": "single_choice",
-        "prompt_fi": "Milloin siivoustalkoot alkavat?",
+        "prompt_fi": "Mitä pihalla tehdään roskien keräämisen lisäksi?",
         "options": [
-          "Kello 10",
-          "Kello 11",
-          "Kello 12"
+          "Laitetaan maahan uusia kasveja",
+          "Leikataan pihan vanhoja pensaita",
+          "Korjataan pihan rikkinäisiä penkkejä"
         ],
         "correct_index": 0,
-        "explanation_uk": "Початок о 10; другий співрозмовник прийде приблизно об 11.",
-        "evidence_fi": "Kello kymmeneltä",
+        "explanation_uk": "«Istutamme muutaman pensaan» — посадимо кілька кущів, а не підстрижемо старі.",
+        "evidence_fi": "Me keräämme roskia ja istutamme muutaman pensaan",
         "id": "08-ymparisto-l-q2"
       }
     ],
@@ -111,8 +111,8 @@
     "recommended_tts_or_recording": "human Finnish voice preferred; browser TTS only if Finnish voice quality verified",
     "editor_check": {
       "schema": "hospodar-editor-check-v1",
-      "round": "2026-12-22-evidence",
-      "content_hash": "sha256:581feda652dec9bd0e57ec5ee309f65b45b95aaeb263338bf7394577555a2be0"
+      "round": "2026-12-25-kysymykset",
+      "content_hash": "sha256:765318bdc9bb83669ff3ed8ef9e09a723f1d673004915655e4554310c6973d3f"
     }
   },
   "speaking": [

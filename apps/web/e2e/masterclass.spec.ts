@@ -22,22 +22,22 @@ test("masterclass (CURATED-09): own answers first; key, better version and model
   await expect(page.getByText(CORRECTED)).toHaveCount(0);
   await expect(page.getByText(MODEL, { exact: false })).toHaveCount(0);
   await axe(page);
-  await page.getByLabel("Keskiviikkona").check();
+  await page.getByLabel("Tiistai").check();
   await page.getByRole("button", { name: "Відповісти" }).click();
   await expect(page.getByText(/Правильно з першої спроби|Ще не так/)).toHaveCount(0);           // no key between the two questions
   await expect(page.locator(".mc-input mark")).toHaveCount(0);                                    // nor a marked place
-  await page.getByLabel("Ei, se on auki maanantaihin asti").check();
+  await page.getByLabel("Torstaina").check();
   await page.getByRole("button", { name: "Відповісти" }).click();
   const results = page.getByRole("list", { name: "Твої відповіді й ключі" });
   await expect(results.locator("li").nth(0)).toContainText("Правильно з першої спроби");
   await expect(results.locator("li").nth(1)).toContainText("Ще не так");
-  await expect(results.locator("li").nth(1)).toContainText("Kyllä, jos ryhmä tulee täyteen");
+  await expect(results.locator("li").nth(1)).toContainText("Keskiviikkona");
   await expect(page.getByRole("radio")).toHaveCount(0);                                            // answers frozen
   // With the keys the place of each answer is marked in the text itself (as in reading), not only quoted below.
   const marks = page.locator(".mc-input mark.evidence-span");
   await expect(marks).toHaveCount(2);
-  await expect(marks.nth(0)).toContainText("järjestetään keskiviikkona ← питання 1");
-  await expect(marks.nth(1)).toContainText("mikäli ryhmä täyttyy ← питання 2");
+  await expect(marks.nth(0)).toContainText("järjestetään keskiviikkona ← питання 2");
+  await expect(marks.nth(1)).toContainText("lähetä viesti viimeistään tiistaina ← питання 1");
   await expect(results.locator("li").nth(0)).toContainText("Де це в тексті (підсвічено вище)");
   await page.getByRole("button", { name: "Далі" }).click();
 
@@ -79,9 +79,9 @@ test("masterclass (CURATED-09): own answers first; key, better version and model
 test("a masterclass done again is practice: its two questions are no new first answers and the reading count stays the first run (LE-01)", async ({ page }) => {
   const runLesson = async () => {
     await openLesson(page, /Määräajat ja poikkeukset/);
-    await page.getByLabel("Keskiviikkona").check();
+    await page.getByLabel("Tiistai").check();
     await page.getByRole("button", { name: "Відповісти" }).click();
-    await page.getByLabel("Ei, se on auki maanantaihin asti").check();
+    await page.getByLabel("Torstaina").check();
     await page.getByRole("button", { name: "Відповісти" }).click();
     const results = page.getByRole("list", { name: "Твої відповіді й ключі" });
     await expect(results.locator("li")).toHaveCount(2);
@@ -127,9 +127,9 @@ test("masterclass (CURATED-09): a listening masterclass says its text is not the
 
 test("pause and resume (COG-11): an unfinished masterclass survives a reload at the same step with its frozen answers; finishing leaves no draft", async ({ page }) => {
   await openLesson(page, /Määräajat ja poikkeukset/);
-  await page.getByLabel("Keskiviikkona").check();
+  await page.getByLabel("Tiistai").check();
   await page.getByRole("button", { name: "Відповісти" }).click();
-  await page.getByLabel("Ei, se on auki maanantaihin asti").check();
+  await page.getByLabel("Torstaina").check();
   await page.getByRole("button", { name: "Відповісти" }).click();
   await expect(page.getByRole("list", { name: "Твої відповіді й ключі" })).toBeVisible();          // keys seen
   await page.reload();

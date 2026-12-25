@@ -9,16 +9,16 @@ async function throughReading(page: Page, listening: readonly string[] = DIAGNOS
   await openTile(page, "nav-diagnostic");
   await expect(page.locator(".learning-cue")).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Відкинути чернетку" })).toHaveCount(0);   // nothing to discard yet
-  await page.getByLabel("Tapaamispäivä").check();
+  await page.getByLabel("Keskiviikkona").check();
   await expect(page.getByRole("button", { name: "Відкинути чернетку" })).toBeVisible();
   await page.getByRole("button", { name: "Відповісти" }).click();
-  await page.getByLabel("Täydellinen kielitaito").check();       // wrong on purpose
+  await page.getByLabel("Kello 18", { exact: true }).check();       // wrong on purpose
   await page.getByRole("button", { name: "Відповісти" }).click();
   await expect(page.getByRole("heading", { name: "Читання: що вийшло" })).toBeVisible();
   // A wrong answer names both the learner's own choice and the key — a bare form read as «my answer».
   const lines = page.locator("ol.skill-lines li");
-  await expect(lines.nth(0)).toContainText("Правильно з першої спроби · Tapaamispäivä");
-  await expect(lines.nth(1)).toContainText("Ще не так · твоя відповідь: Täydellinen kielitaito · ключ: Ei kumpaakaan näistä");
+  await expect(lines.nth(0)).toContainText("Правильно з першої спроби · Keskiviikkona");
+  await expect(lines.nth(1)).toContainText("Ще не так · твоя відповідь: Kello 18 · ключ: Kello 18.30");
   await page.getByRole("button", { name: "Зберегти й далі: аудіювання" }).click();
   await throughDiagnosticListening(page, listening);
 }
@@ -33,7 +33,7 @@ async function throughWriting(page: Page) {
 
 test("UX-06 diagnostic: reading keys only after answers; writing/speaking ungraded self-check; no level; saved per step", async ({ page }) => {
   const [k1, , k3, k4] = DIAGNOSTIC_LISTENING_KEYS;
-  await throughReading(page, [k1, "Vaihtamaan toiseen bussiin", k3, k4]);
+  await throughReading(page, [k1, "Vanhalla työpaikan pysäkillä", k3, k4]);
   await expect(page.getByRole("heading", { name: "Письмо" })).toBeVisible();
   expect(await serious(page)).toEqual([]);
   await throughWriting(page);
@@ -97,7 +97,7 @@ test("on a phone the second reading question takes the focus in place; the step 
   await page.goto("./");
   await openTile(page, "nav-diagnostic");
   await expect(page.getByRole("heading", { name: "Читання" })).toBeFocused();
-  await page.getByLabel("Tapaamispäivä").check();
+  await page.getByLabel("Keskiviikkona").check();
   await page.getByRole("button", { name: "Відповісти" }).click();
   const next = page.locator(".question-focus", { hasText: "Питання 2 з" });
   await expect(next).toBeFocused();
@@ -155,9 +155,9 @@ test("PER-01 diagnostic listening: a recording this browser cannot play is said 
   await page.addInitScript(() => { HTMLMediaElement.prototype.canPlayType = () => ""; });
   await page.goto("./");
   await openTile(page, "nav-diagnostic");
-  await page.getByLabel("Tapaamispäivä").check();
+  await page.getByLabel("Keskiviikkona").check();
   await page.getByRole("button", { name: "Відповісти" }).click();
-  await page.getByLabel("Ei kumpaakaan näistä").check();
+  await page.getByLabel("Kello 18.30").check();
   await page.getByRole("button", { name: "Відповісти" }).click();
   await page.getByRole("button", { name: "Зберегти й далі: аудіювання" }).click();
   const notice = page.getByTestId("recording-problem");
@@ -182,9 +182,9 @@ test("PER-01 diagnostic listening: a recording this browser cannot play is said 
 test("strategic audio notes in the diagnostic listening: own notes while listening (answers stay scored), back next to the keys, never stored — not even in the draft", async ({ page }) => {
   await page.goto("./");
   await openTile(page, "nav-diagnostic");
-  await page.getByLabel("Tapaamispäivä").check();
+  await page.getByLabel("Keskiviikkona").check();
   await page.getByRole("button", { name: "Відповісти" }).click();
-  await page.getByLabel("Ei kumpaakaan näistä").check();
+  await page.getByLabel("Kello 18.30").check();
   await page.getByRole("button", { name: "Відповісти" }).click();
   await page.getByRole("button", { name: "Зберегти й далі: аудіювання" }).click();
   await page.locator("details.audio-notes summary").click();
@@ -217,9 +217,9 @@ test("PER-01 at 320 px the diagnostic's listening step and its review reflow wit
   const fits = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1);
   await page.goto("./");
   await openTile(page, "nav-diagnostic");
-  await page.getByLabel("Tapaamispäivä").check();
+  await page.getByLabel("Keskiviikkona").check();
   await page.getByRole("button", { name: "Відповісти" }).click();
-  await page.getByLabel("Ei kumpaakaan näistä").check();
+  await page.getByLabel("Kello 18.30").check();
   await page.getByRole("button", { name: "Відповісти" }).click();
   await page.getByRole("button", { name: "Зберегти й далі: аудіювання" }).click();
   await page.locator("details.audio-notes summary").click();

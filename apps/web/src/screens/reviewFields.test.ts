@@ -25,7 +25,7 @@ describe("S2 reviewer workspace: what a reviewer is shown about a key (QL-01)", 
     const reading = reviewBanks.find(b => b.id === "reading")!.units.find(u => u.id === "ctx-reading-01-identity")!;
     const q1 = (reading.item.questions as Record<string, unknown>[])[0]!;
     expect(q1.correct_index).toBe(1);
-    expect(resolveKey(q1, "correct_index")).toEqual({ option: "Ei tarvitse" });   // not «Kyllä, joka kerta», the first one counted from 1
+    expect(resolveKey(q1, "correct_index")).toEqual({ option: "Kun oikea sana puuttuu" });   // not the first one, counted from 1
     // a Ukrainian option list (corpus-discovery hypothesis) resolves too, and says it is Ukrainian, so it is never marked lang="fi"
     expect(resolveKey({ options_uk: ["Так вимагає дієслово", "Це місце"], correct_index: 0 }, "correct_index")).toEqual({ option: "Так вимагає дієслово", uk: true });
   });

@@ -32,54 +32,54 @@
         {
           "id": "b1plus-nimi-q1",
           "format": "single_choice",
-          "prompt_fi": "Miksi Svjatoslavia alettiin kutsua Samiksi?",
+          "prompt_fi": "Mitä esihenkilö teki ensin, kun hän näki nimen listassa?",
           "options_fi": [
-            "Hän oli käyttänyt nimeä jo aikaisemmassa työpaikassa.",
-            "Se tuntui muista helpommalta kuin hänen oma nimensä.",
-            "Varastossa oli jo toinen Svjatoslav."
+            "Hän naurahti ystävällisesti.",
+            "Hän oli hetken aivan hiljaa.",
+            "Hän yritti lukea sen ääneen."
           ],
           "correct_index": 1,
-          "why_uk": "Колегам було важко вимовити його ім'я, тож хтось запропонував простіше.",
-          "evidence_fi": "koska se olisi kaikille helpompaa"
+          "why_uk": "«Hiljeni hetkeksi» – на мить замовк. Сам прочитати ім'я він не спробував, а обережно спитав, як його вимовляти.",
+          "evidence_fi": "esihenkilö katsoi listaa ja hiljeni hetkeksi"
         },
         {
           "id": "b1plus-nimi-q2",
           "format": "single_choice",
-          "prompt_fi": "Mitä Svjatoslav ajatteli uudesta nimestä myöhemmin?",
+          "prompt_fi": "Kenelle Svjatoslav kertoi ensin, että nimi Sami häiritsi häntä?",
           "options_fi": [
-            "Se oli hänestä hauska vitsi.",
-            "Se auttoi häntä tutustumaan muihin.",
-            "Se ei tuntunut hänestä omalta."
+            "Omalle esihenkilölleen.",
+            "Lähimmälle työkaverilleen.",
+            "Siskolleen."
           ],
           "correct_index": 2,
-          "why_uk": "З часом нове ім'я почало здаватися йому чужим.",
-          "evidence_fi": "uusi nimi alkoi kuitenkin tuntua oudolta"
+          "why_uk": "Уперше він розповів про це сестрі телефоном. На роботі доти нікому не казав, що це ім'я йому заважає.",
+          "evidence_fi": "Eräänä iltana hän kertoi asiasta siskolleen puhelimessa"
         },
         {
           "id": "b1plus-nimi-q3",
           "format": "single_choice",
-          "prompt_fi": "Mitä Svjatoslav ymmärsi siskonsa kysymyksen jälkeen?",
+          "prompt_fi": "Miten Svjatoslav otti asian lopulta esille työpaikalla?",
           "options_fi": [
-            "Hän ei ollut kertonut toivettaan kenellekään töissä.",
-            "Nimi Sami oli helpompi myös hänelle itselleen.",
-            "Työkaverit eivät halunneet oppia hänen nimeään."
+            "Kirjoittamalla kahvihuoneen taululle.",
+            "Pyytämällä keskustelua esihenkilön kanssa.",
+            "Lähettämällä viestin työkavereille."
           ],
           "correct_index": 0,
-          "why_uk": "Він зрозумів, що сам жодного разу не сказав про це на роботі.",
-          "evidence_fi": "Svjatoslav joutui myöntämään, ettei ollut puhunut siitä kenellekään"
+          "why_uk": "Він написав своє ім'я по складах на дошці в кімнаті для кави. Розмови з керівником не просив: той сам вибачився пізніше.",
+          "evidence_fi": "Seuraavana maanantaina hän kirjoitti nimensä kahvihuoneen taululle"
         },
         {
           "id": "b1plus-nimi-q4",
           "format": "single_choice",
-          "prompt_fi": "Mitä esihenkilö lupasi muuttaa?",
+          "prompt_fi": "Kenen nimi oli Svjatoslavista vaikea sanoa?",
           "options_fi": [
-            "Kaikkien nimet kirjoitetaan kahvihuoneen taululle.",
-            "Uudelta työntekijältä kysytään, mikä nimi hänelle sopii.",
-            "Työpaikalla käytetään tästä lähtien vain sukunimiä."
+            "Erään työkaverin.",
+            "Esihenkilön.",
+            "Erään asiakkaan."
           ],
           "correct_index": 1,
-          "why_uk": "Відтепер кожного нового працівника питатимуть, як до нього звертатися.",
-          "evidence_fi": "jokaiselta uudelta työntekijältä kysytään, millä nimellä"
+          "why_uk": "Йому не вдавалося вимовити прізвище керівника – Yrjölä, і на наступній перерві його теж тренували.",
+          "evidence_fi": "ettei hän osannut lausua esihenkilön sukunimeä"
         }
       ],
       "training_only": true,
@@ -94,8 +94,8 @@
       "text_sha256": "f4434eae445fe71cf92c2fd12acd511e49013bf3794f9513a178dc58c51b9e63",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-vaihtoehdot",
-        "content_hash": "sha256:9d549f99a3af2ba0781f243f0822e4ef24859f057bcfa2f992ac308358b09c7e"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:9bfc5d2146832bd703800186c45e976fd9bd25e4c8733f83b9c216e2a92bcf29"
       }
     },
     {
@@ -124,54 +124,54 @@
         {
           "id": "b1plus-yksio-q1",
           "format": "single_choice",
-          "prompt_fi": "Mikä teki päätöksestä vaikean?",
+          "prompt_fi": "Mistä Maksymin olisi pitänyt luopua yksiön takia?",
           "options_fi": [
-            "Yksiö oli kaukana Maksymin työpaikasta.",
-            "Yksiö vapautuisi vasta syksyllä.",
-            "Yksiössä asuminen maksaisi selvästi enemmän."
+            "Omasta autostaan.",
+            "Lyhyestä työmatkasta.",
+            "Kesän lomamatkasta."
           ],
           "correct_index": 2,
-          "why_uk": "Оренда окремого помешкання була майже на двісті євро вища.",
-          "evidence_fi": "yksiön vuokra oli lähes kaksisataa euroa suurempi"
+          "why_uk": "Заощаджень вистачило б на заставу, лише якби він відмовився від літньої поїздки. До роботи з нового помешкання якраз було близько.",
+          "evidence_fi": "jos kesän matka jäisi pois"
         },
         {
           "id": "b1plus-yksio-q2",
           "format": "single_choice",
-          "prompt_fi": "Mitä Riikka kertoi yksin asumisesta?",
+          "prompt_fi": "Mitä työkaveri Riikka neuvoi Maksymia tekemään?",
           "options_fi": [
-            "Siinä on sekä hyviä että huonoja puolia.",
-            "Se on lopulta halvempaa kuin yhteisasunto.",
-            "Hän aikoo muuttaa takaisin yhteisasuntoon."
+            "Pohtimaan, mitä hän kodilta toivoo.",
+            "Muuttamaan yksin niin pian kuin voi.",
+            "Puhumaan ensin kämppäkavereilleen."
           ],
           "correct_index": 0,
-          "why_uk": "Їй подобається тиша, але спочатку вечори здавалися довгими.",
-          "evidence_fi": "nauttivansa hiljaisuudesta, mutta myönsi, että alussa illat olivat tuntuneet pitkiltä"
+          "why_uk": "На думку Рійкки, варто подумати, чого насправді хочеться від дому. Поговорити зі співмешканцями Максим вирішив сам.",
+          "evidence_fi": "Hänen mielestään kannattaa miettiä, mitä kodilta oikeastaan haluaa"
         },
         {
           "id": "b1plus-yksio-q3",
           "format": "single_choice",
-          "prompt_fi": "Miksi kämppäkaverit yllättyivät?",
+          "prompt_fi": "Mistä Maksym valitti kämppäkavereilleen?",
           "options_fi": [
-            "He olivat juuri siivonneet koko asunnon.",
-            "He eivät tienneet, että jokin häiritsi Maksymia.",
-            "He luulivat, että Maksym oli jo löytänyt yksiön."
+            "Kovasta musiikista öisin.",
+            "Vieraista myöhään illalla.",
+            "Maksamattomista laskuista."
           ],
           "correct_index": 1,
-          "why_uk": "Досі ніхто ні на що не скаржився, тож вони не знали про проблему.",
-          "evidence_fi": "kukaan ei ollut aiemmin valittanut mistään"
+          "why_uk": "Його дратували пізні гості й брудний посуд. Про музику чи рахунки він не казав.",
+          "evidence_fi": "myöhäiset vieraat ja likaiset astiat olivat alkaneet ärsyttää häntä"
         },
         {
           "id": "b1plus-yksio-q4",
           "format": "single_choice",
-          "prompt_fi": "Mitä Maksym lopulta päätti?",
+          "prompt_fi": "Mitä Maksym ilmoitti yksiön vuokranantajalle?",
           "options_fi": [
-            "Hän jää toistaiseksi ja säästää rahaa muuttoon.",
-            "Hän vuokraa yksiön ja muuttaa siihen kesäkuussa.",
-            "Hän pyytää kämppäkavereitaan muuttamaan pois."
+            "Hän ei aio vuokrata yksiötä.",
+            "Hän tarvitsee kuukauden miettimisaikaa.",
+            "Hän haluaisi muuttaa vasta syksyllä."
           ],
           "correct_index": 0,
-          "why_uk": "Він лишається до осені й відкладає гроші на заставу.",
-          "evidence_fi": "hän jäisi yhteisasuntoon syksyyn asti ja säästäisi"
+          "why_uk": "Він ввічливо відмовився від помешкання («ettei ota asuntoa»). Місяць він дав на випробування нових правил удома, а не просив у власника.",
+          "evidence_fi": "Yksiön vuokranantajalle hän ilmoitti kohteliaasti, ettei ota asuntoa"
         }
       ],
       "training_only": true,
@@ -186,8 +186,8 @@
       "text_sha256": "e6569ae6da98f4821bc72e17ca7ebdc8626d3deb9882af9560742a5f5ccdb6fc",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-vaihtoehdot",
-        "content_hash": "sha256:0bb437bdfaf032ef89af2b4862f766ecd720c72d6bc215ba5cd3fd0c323da74f"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:08459400fefb8890ced87e94db6f29dd4ec7bbdb6a210309f7aac7622b241678"
       }
     },
     {
@@ -216,54 +216,54 @@
         {
           "id": "b1plus-kehityskeskustelu-q1",
           "format": "single_choice",
-          "prompt_fi": "Miksi Olena hermostui kutsusta?",
+          "prompt_fi": "Mistä Olena sai tietää, mitä keskustelussa tehdään?",
           "options_fi": [
-            "Hän oli juuri tehnyt töissä pahan virheen.",
-            "Hän ei halunnut puhua esihenkilön kanssa suomea.",
-            "Hän oli tottunut siihen, että palaute on kielteistä."
+            "Esihenkilön viestistä.",
+            "Työpaikan kirjallisista ohjeista.",
+            "Työkaverin selityksestä."
           ],
           "correct_index": 2,
-          "why_uk": "Раніше їй давали відгук лише тоді, коли щось ішло не так.",
-          "evidence_fi": "hän oli saanut palautetta vain silloin, kun jokin oli mennyt vikaan"
+          "why_uk": "Як проходить така розмова, Олені пояснив хтось із колег («työkaveri»): говорять про роботу, сили й побажання. Після самого запрошення вона не знала, чого чекати.",
+          "evidence_fi": "Työkaveri rauhoitteli häntä ja selitti"
         },
         {
           "id": "b1plus-kehityskeskustelu-q2",
           "format": "single_choice",
-          "prompt_fi": "Miten Olena valmistautui keskusteluun?",
+          "prompt_fi": "Mistä esihenkilö kiitti Olenaa?",
           "options_fi": [
-            "Hän teki itselleen lyhyen muistilistan.",
-            "Hän harjoitteli vastauksia työkaverin kanssa.",
-            "Hän pyysi kysymykset etukäteen esihenkilöltä."
+            "Siitä, että ruoka valmistui ajoissa.",
+            "Siitä, että hän auttoi muita kiireessä.",
+            "Siitä, että hän oppi kieltä nopeasti."
           ],
           "correct_index": 0,
-          "why_uk": "Вона записала три речі, про які хотіла сказати.",
-          "evidence_fi": "kirjoittamalla muistiin kolme asiaa"
+          "why_uk": "Керівник подякував за точність і за те, що їжа завжди готова вчасно.",
+          "evidence_fi": "että ruoka oli aina valmiina ajoissa"
         },
         {
           "id": "b1plus-kehityskeskustelu-q3",
           "format": "single_choice",
-          "prompt_fi": "Mitä Olenan pitäisi tehdä toisin?",
+          "prompt_fi": "Mikä työssä jännitti Olenaa edelleen?",
           "options_fi": [
-            "Työskennellä kiireessä nopeammin.",
-            "Pyytää muilta apua, kun on kiire.",
-            "Vastata puhelimeen useammin."
+            "Uusien työntekijöiden ohjaaminen.",
+            "Puhuminen tavarantoimittajien kanssa.",
+            "Asiakkaiden valituksiin vastaaminen."
           ],
           "correct_index": 1,
-          "why_uk": "Керівник радить просити про допомогу, а не робити все самій.",
-          "evidence_fi": "teki usein kaiken itse eikä pyytänyt apua"
+          "why_uk": "Олена зізналася, що її досі хвилюють дзвінки постачальникам («tavarantoimittaja»).",
+          "evidence_fi": "puhelut tavarantoimittajien kanssa jännittivät häntä edelleen"
         },
         {
           "id": "b1plus-kehityskeskustelu-q4",
           "format": "single_choice",
-          "prompt_fi": "Mitä opinnoista sovittiin?",
+          "prompt_fi": "Mitä uutta Olena teki seuraavalla viikolla?",
           "options_fi": [
-            "Olena aloittaa ne heti seuraavan kuukauden alussa.",
-            "Niistä luovutaan, koska ne vievät liikaa aikaa.",
-            "Olena ottaa asiasta selvää, ja siihen palataan pian."
+            "Hän hoiti ensimmäisen puhelun yksin.",
+            "Hän ilmoittautui kokin koulutukseen.",
+            "Hän antoi muiden auttaa ruuhkassa."
           ],
           "correct_index": 2,
-          "why_uk": "Вона з'ясує варіанти, а за місяць вони повернуться до цієї розмови.",
-          "evidence_fi": "Olena selvittää eri vaihtoehdot ja että asiasta puhutaan uudelleen"
+          "why_uk": "Наступного тижня вона вперше попросила допомоги в найбільший наплив. Дзвонити самостійно вона мала б аж згодом, а варіанти навчання ще треба було з'ясувати.",
+          "evidence_fi": "Seuraavalla viikolla hän pyysi ensimmäistä kertaa apua keskellä pahinta ruuhkaa"
         }
       ],
       "training_only": true,
@@ -278,8 +278,8 @@
       "text_sha256": "d7f641e36d55d64125425c36f2a242c7303d865cabfd2d4682fb779a4361bd1a",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-vaihtoehdot",
-        "content_hash": "sha256:caf6706c2299b8ba5baf099b16e09a02467782b51ba80683e95e0fb67ea9a5d4"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:42ad8a0a4cb02138a72836701a0deb6ad091747fc48e32ac302021069b79ab81"
       }
     }
   ]

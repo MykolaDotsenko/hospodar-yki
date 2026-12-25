@@ -30,50 +30,50 @@
       "word_count": 256,
       "questions": [
         {
-          "prompt_fi": "Mikä aiheutti vesikatkon?",
+          "prompt_fi": "Mistä Liisa sai tietää katkon syyn?",
           "options_fi": [
-            "Rikkoutunut vesiputki",
-            "Vika Liisan keittiössä",
-            "Kylpyhuoneen remontti"
+            "Taloyhtiön viestistä",
+            "Huoltoyhtiön puhelusta",
+            "Saman talon naapurilta"
           ],
           "correct_index": 0,
-          "why_uk": "Неподалік зламалася труба, і вранці почали ремонт.",
+          "why_uk": "Про зламану трубу Лійса прочитала в повідомленні від taloyhtiö. До служби обслуговування вона подзвонила вже потім, щоб спитати поради.",
           "id": "b1long-1-q1",
           "format": "single_choice"
         },
         {
-          "prompt_fi": "Milloin veden arvioitiin palaavan?",
+          "prompt_fi": "Mitä huoltoyhtiö neuvoi Liisaa tekemään?",
           "options_fi": [
-            "Kello kahdeksaan mennessä",
-            "Kello kahteen mennessä",
-            "Noin tunnin kuluttua"
+            "Sulkemaan kotinsa hanat kunnolla",
+            "Olemaan käyttämättä pesukonetta",
+            "Keittämään veden ennen juomista"
           ],
           "correct_index": 1,
-          "why_uk": "Орієнтовно до 14:00, точний час був невідомий.",
+          "why_uk": "Радили купити питної води в магазині й не вмикати пральну машину («välttämään pesukoneen käyttöä»). Про кип'ятіння чи закриті крани не йшлося.",
           "id": "b1long-1-q2",
           "format": "single_choice"
         },
         {
-          "prompt_fi": "Miten Liisa ratkaisi ystävien tapaamisen?",
+          "prompt_fi": "Miten Liisa suhtautui työkaverin ehdotukseen?",
           "options_fi": [
-            "Siirsi tapaamisen iltaan",
-            "Siirsi tapaamisen kahvilaan",
-            "Kutsui ystävät kotiin illaksi"
+            "Hän siirsi vierailun toiselle päivälle",
+            "Hän halusi tavata ystävät samana päivänä",
+            "Hän halusi ottaa ystävät silti kotiinsa"
           ],
           "correct_index": 1,
-          "why_uk": "Вона змінила місце зустрічі на кафе, а не скасувала її.",
+          "why_uk": "Колега радив перенести гостину на інший день, а Лійса не хотіла відмовлятися від зустрічі й запропонувала друзям кафе того самого дня.",
           "id": "b1long-1-q3",
           "format": "single_choice"
         },
         {
-          "prompt_fi": "Miksi Liisa antoi veden juosta hetken?",
+          "prompt_fi": "Mitä Liisa teki iltapäivällä?",
           "options_fi": [
-            "Vesi oli aluksi sameaa",
-            "Hän odotti lämmintä vettä",
-            "Hän täytti juomavesipulloja"
+            "Hän kokeili kotona hanoja",
+            "Hän osti kaupasta juomavettä",
+            "Hän soitti huoltoyhtiöön"
           ],
           "correct_index": 0,
-          "why_uk": "Вода після ремонту спочатку була мутною.",
+          "why_uk": "Коли прийшла звістка про ремонт, Лійса зайшла додому перевірити крани. До служби вона дзвонила ще вранці, і тоді ж їй радили купити води.",
           "id": "b1long-1-q4",
           "format": "single_choice"
         }
@@ -100,8 +100,8 @@
       "exam_like_not_official": true,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-vaihtoehdot",
-        "content_hash": "sha256:f8a9e2da1496cc6266a14692149ab14d52bc55ae8afcaae0c394fe6c8f3d8714"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:04119a36cd6642f4487b5e20990745bfeb0386a89ad67fbd47b1da2a16149f1d"
       }
     },
     {
@@ -131,50 +131,50 @@
       "word_count": 249,
       "questions": [
         {
-          "prompt_fi": "Mikä oli Markuksen suurin harjoittelutarve?",
+          "prompt_fi": "Mistä Markus sai tietää kurssista?",
           "options_fi": [
-            "Keskustelu ja puhelut",
-            "Kirjoittaminen ja kielioppi",
-            "Lukeminen ja sanasto"
+            "Kirjaston ilmoituksesta",
+            "Oppilaitoksen verkkosivuilta",
+            "Työkaverin vihjeestä"
           ],
           "correct_index": 0,
-          "why_uk": "Він хотів більше розмовної практики, особливо телефонних дзвінків.",
+          "why_uk": "Оголошення про новий вечірній курс він побачив у бібліотеці. З колегою пізніше домовлявся про зміни.",
           "id": "b1long-2-q1",
           "format": "single_choice"
         },
         {
-          "prompt_fi": "Mitä opettaja sanoi poissaoloista?",
+          "prompt_fi": "Miksi kurssilla piti opettajan mukaan käydä säännöllisesti?",
           "options_fi": [
-            "Poissaolosta piti ilmoittaa etukäteen",
-            "Tehtävät ja yhteenvedon sai jälkikäteen",
-            "Poissaolon sai korvata toisessa ryhmässä"
+            "Kurssi päättyi suulliseen kokeeseen",
+            "Harjoituksia tehtiin parin kanssa",
+            "Poissa olleet eivät saaneet tehtäviä"
           ],
           "correct_index": 1,
-          "why_uk": "Після пропуску можна отримати завдання та короткий підсумок.",
+          "why_uk": "Більшість вправ робили в парах, тому важливо було приходити регулярно. Завдання після пропуску якраз давали.",
           "id": "b1long-2-q2",
           "format": "single_choice"
         },
         {
-          "prompt_fi": "Miten työvuoroista sovittiin?",
+          "prompt_fi": "Mitä esihenkilö ei voinut luvata Markukselle?",
           "options_fi": [
-            "Muutosta kokeiltaisiin ensin kuukausi",
-            "Vuorot vaihtuisivat pysyvästi toisiin päiviin",
-            "Markus kävisi kurssilla vapaapäivinään"
+            "Että joka tiistai-ilta on vapaa",
+            "Että työpaikka maksaa kurssin",
+            "Että työkaveri suostuu vaihtoon"
           ],
           "correct_index": 0,
-          "why_uk": "Керівник запропонував випробувати зміну графіка на місяць.",
+          "why_uk": "Керівник не міг пообіцяти зміни графіка на всі тижні й запропонував спробувати перший місяць. З колегою Маркус домовився сам.",
           "id": "b1long-2-q3",
           "format": "single_choice"
         },
         {
-          "prompt_fi": "Mikä auttoi Markusta onnistumaan paremmin?",
+          "prompt_fi": "Mitä Markus ajatteli valmiista fraaseista?",
           "options_fi": [
-            "Työkaverin antama esimerkki",
-            "Uusi yritys palautteen jälkeen",
-            "Puhelun kirjoittaminen etukäteen"
+            "Ne tekivät puheesta luontevaa",
+            "Niistä oli apua alkuvaiheessa",
+            "Ne olivat vaikeita muistaa"
           ],
           "correct_index": 1,
-          "why_uk": "Нова спроба після зворотного зв'язку допомогла найкраще.",
+          "why_uk": "Готові фрази допомагали спочатку («aluksi»), але найважливішим було навчитися ставити додаткові запитання («kysymään lisää»).",
           "id": "b1long-2-q4",
           "format": "single_choice"
         }
@@ -201,8 +201,8 @@
       "exam_like_not_official": true,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-vaihtoehdot",
-        "content_hash": "sha256:d679ddee379a9e579cec7dd2d3daae67f3d1c9956e5ba2f16635f0413537daf3"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:b2d3aaa9d3301d4351851a27a7a615120e03b342eaa01a9390d6de94bb339936"
       }
     },
     {
@@ -245,43 +245,43 @@
           "evidence_fi": "paketissa oli vääränvärinen takki"
         },
         {
-          "prompt_fi": "Mitä vaihtoehtoja kauppa tarjosi?",
+          "prompt_fi": "Mikä oli Sofialle aluksi epäselvää?",
           "options_fi": [
-            "Vaihtoa tai rahojen palautusta",
-            "Alennusta tai ilmaista toimitusta",
-            "Takin korjausta tai lahjakorttia"
+            "Mitä ohjetta pitää noudattaa",
+            "Mistä asiakaspalvelun sivu löytyy",
+            "Miten kuva liitetään viestiin"
           ],
           "correct_index": 0,
-          "why_uk": "Запропонували обмін або повернення коштів.",
+          "why_uk": "На сторінці було кілька варіантів повернення, і Софія не одразу зрозуміла, який підходить їй. Саму сторінку вона знайшла, а фото долучила.",
           "id": "b1long-3-q2",
           "format": "single_choice",
-          "evidence_fi": "tuotteen vaihtamista oikeaan väriin tai maksun palauttamista"
+          "evidence_fi": "eikä ollut heti selvää, mikä niistä sopi hänen tilanteeseensa"
         },
         {
-          "prompt_fi": "Miksi Sofia kysyi toimitusajasta?",
+          "prompt_fi": "Miksi asiakaspalvelija ei luvannut tarkkaa päivää?",
           "options_fi": [
-            "Hän tarvitsi takin seuraavalla viikolla",
-            "Hän halusi verrata kauppoja keskenään",
-            "Hän aikoi hakea paketin heti töiden jälkeen"
+            "Uusi paketti oli vielä lähettämättä",
+            "Oikeanlainen takki oli loppunut",
+            "Palautus ei ollut vielä perillä"
           ],
           "correct_index": 0,
-          "why_uk": "Куртка була потрібна наступного тижня.",
+          "why_uk": "Точний день не хотіли називати, доки нову посилку не відправлено. Потрібна куртка на складі була.",
           "id": "b1long-3-q3",
           "format": "single_choice",
-          "evidence_fi": "hän tarvitsi sen jo seuraavalla viikolla"
+          "evidence_fi": "Hän ei halunnut luvata tarkkaa päivää ennen kuin uusi paketti oli lähetetty"
         },
         {
-          "prompt_fi": "Miksi Sofia säilytti palautuskuitin?",
+          "prompt_fi": "Mistä Sofia oli epävarma maanantaina?",
           "options_fi": [
-            "Todistaakseen palautuksen",
-            "Saadakseen takista alennusta",
-            "Seuratakseen pakettia"
+            "Ehtiikö takki perille ennen matkaa",
+            "Hyväksyykö kauppa palautuksen",
+            "Onko uusi takki sopivan kokoinen"
           ],
           "correct_index": 0,
-          "why_uk": "Щоб мати доказ повернення товару.",
+          "why_uk": "У понеділок куртка вирушила зі складу, але Софія не знала, чи встигне вона до поїздки на вихідних.",
           "id": "b1long-3-q4",
           "format": "single_choice",
-          "evidence_fi": "jotta voisi myöhemmin todistaa lähettäneensä tuotteen takaisin"
+          "evidence_fi": "ei vielä tiennyt, ehtisikö se saapua ennen viikonlopun matkaa"
         }
       ],
       "training_only": true,
@@ -306,8 +306,8 @@
       "exam_like_not_official": true,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-vaihtoehdot",
-        "content_hash": "sha256:9d0e8fd8e43ab955542c20f013ab95f0500c073bd51fcd5223b37b2bc20831be"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:ee4926bd3fd945364c84374c3207be8a63ae6806a6ba1301b38438a93ec48faa"
       }
     },
     {
@@ -337,56 +337,56 @@
       "word_count": 244,
       "questions": [
         {
-          "prompt_fi": "Miksi bussireitti oli muuttunut?",
+          "prompt_fi": "Mikä sovelluksen ehdottamassa reitissä oli huonoa?",
           "options_fi": [
-            "Putkiremontin takia",
-            "Uuden aikataulun takia",
-            "Keskustan ruuhkan takia"
+            "Bussia olisi pitänyt vaihtaa",
+            "Loppumatka olisi pitänyt kävellä",
+            "Bussi olisi lähtenyt liian myöhään"
           ],
           "correct_index": 0,
-          "why_uk": "Причина — ремонт труб на вулиці.",
+          "why_uk": "На автобус, який радив застосунок, треба було б пересідати на півдорозі. Іти пішки запропонував уже водій.",
           "id": "b1long-4-q1",
           "format": "single_choice",
-          "evidence_fi": "Läheisellä kadulla tehtiin putkiremonttia"
+          "evidence_fi": "siihen olisi pitänyt vaihtaa matkan puolivälissä"
         },
         {
-          "prompt_fi": "Mitä kuljettaja suositteli?",
+          "prompt_fi": "Missä Anttia neuvottiin jäämään pois bussista?",
           "options_fi": [
-            "Kävelemään matkan loppuosan",
-            "Vaihtamaan toiseen bussiin",
-            "Jäämään pois vanhalla pysäkillä"
+            "Seuraavalla isolla pysäkillä",
+            "Vanhalla työpaikan pysäkillä",
+            "Keskustan viimeisellä pysäkillä"
           ],
           "correct_index": 0,
-          "why_uk": "Вийти на великій зупинці й пройти пішки.",
+          "why_uk": "Водій порадив вийти на наступній великій зупинці. На старій зупинці біля роботи автобус тепер не спиняється.",
           "id": "b1long-4-q2",
           "format": "single_choice",
-          "evidence_fi": "Hän neuvoi Anttia jäämään pois seuraavalla suurella pysäkillä ja kävelemään loppumatkan"
+          "evidence_fi": "Hän neuvoi Anttia jäämään pois seuraavalla suurella pysäkillä"
         },
         {
-          "prompt_fi": "Mitä Antti kertoi työkaverilleen?",
+          "prompt_fi": "Miten Antti varmisti, että hän jäi pois oikeassa paikassa?",
           "options_fi": [
-            "Hän saattaisi hieman myöhästyä",
-            "Hän ei ehtisi palaveriin",
-            "Hän haluaisi siirtää palaveria"
+            "Hän kuunteli kuulutuksia",
+            "Hän seurasi karttaa puhelimesta",
+            "Hän pyysi toista matkustajaa auttamaan"
           ],
           "correct_index": 0,
-          "why_uk": "Попередив про можливе невелике запізнення.",
+          "why_uk": "Дорогою Антті уважніше, ніж зазвичай, слухав оголошення зупинок. Застосунок у телефоні він відкривав раніше, коли шукав інший маршрут.",
           "id": "b1long-4-q3",
           "format": "single_choice",
-          "evidence_fi": "saapuisi ehkä muutaman minuutin myöhemmin"
+          "evidence_fi": "Matkan aikana Antti kuunteli pysäkkikuulutuksia tavallista tarkemmin"
         },
         {
-          "prompt_fi": "Kuinka kauan poikkeusreittiä saatettiin käyttää?",
+          "prompt_fi": "Mitä hyötyä poikkeusreitistä oli tekstin mukaan Antille?",
           "options_fi": [
-            "Noin kaksi viikkoa",
-            "Noin kaksi kuukautta",
-            "Keskiviikkoon asti"
+            "Hän sai harjoitella kieltä",
+            "Hän sai aamuisin liikuntaa",
+            "Hän oppi tuntemaan keskustaa"
           ],
           "correct_index": 0,
-          "why_uk": "Орієнтовно два тижні.",
+          "why_uk": "Для Антті це була добра нагода потренуватися розуміти оголошення фінською й ставити запитання.",
           "id": "b1long-4-q4",
           "format": "single_choice",
-          "evidence_fi": "poikkeusreittiä käytettäisiin mahdollisesti kaksi viikkoa"
+          "evidence_fi": "Samalla hän sai hyvän tilaisuuden harjoitella suomalaisia liikenneilmoituksia"
         }
       ],
       "training_only": true,
@@ -411,8 +411,8 @@
       "exam_like_not_official": true,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-vaihtoehdot",
-        "content_hash": "sha256:73a416ec26d23c43af61bd1f6aa3282d2fce9d742b5e59f22c9ea0d4bd9951b2"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:e03e8dfe293c20fb68ce40b2d7661173d29183e4bd814ec791bbdfbbbf6d4438"
       }
     },
     {
@@ -442,56 +442,56 @@
       "word_count": 244,
       "questions": [
         {
-          "prompt_fi": "Mihin talkoissa keskityttiin?",
+          "prompt_fi": "Miksi piha näytti epäsiistiltä?",
           "options_fi": [
-            "Helppoihin siivous- ja istutustöihin",
-            "Leikkipaikan ja penkkien korjaamiseen",
-            "Vanhojen puiden kaatamiseen"
+            "Pensaat olivat kasvaneet isoiksi",
+            "Nurmikkoa ei ollut leikattu",
+            "Kukat olivat kuihtuneet talvella"
           ],
           "correct_index": 0,
-          "why_uk": "На толоці робили лише прості роботи: збирали сміття й садили квіти. Більші ремонти й небезпечні завдання лишили професіоналам.",
+          "why_uk": "Кущі надто розрослися, а біля дитячого майданчика лежало старе гілля. Про газон чи зів'ялі квіти не сказано.",
           "id": "b1long-5-q1",
           "format": "single_choice",
-          "evidence_fi": "Talkoissa keskityttäisiin vain helppoihin töihin, kuten roskien keräämiseen ja kukkien istuttamiseen"
+          "evidence_fi": "Pensaat olivat kasvaneet liian suuriksi"
         },
         {
-          "prompt_fi": "Miksi asukkaille tehtiin kysely?",
+          "prompt_fi": "Miten talkoisiin ilmoittauduttiin?",
           "options_fi": [
-            "Jotta heidän toiveensa otettaisiin huomioon",
-            "Jotta tiedettäisiin, ketkä tulevat talkoisiin",
-            "Jotta talkoille löytyisi sopiva päivä"
+            "Kirjoittamalla nimi listaan",
+            "Lähettämällä viesti hallitukselle",
+            "Vastaamalla verkkokyselyyn"
           ],
           "correct_index": 0,
-          "why_uk": "Опитування визначало пріоритети спільних закупівель.",
+          "why_uk": "На дошці оголошень висів список, куди вписували ім'я. Опитування в інтернеті було про закупівлі, а не про участь.",
           "id": "b1long-5-q2",
           "format": "single_choice",
-          "evidence_fi": "Ennen hankintoja hallitus pyysi asukkailta mielipiteitä verkkokyselyn avulla"
+          "evidence_fi": "Ilmoitustaululle laitettiin lista, johon asukkaat saivat kirjoittaa nimensä"
         },
         {
-          "prompt_fi": "Mikä oli monelle tärkeämpää?",
+          "prompt_fi": "Mitä kyselyssä toivottiin eniten?",
           "options_fi": [
-            "Uusi penkki",
-            "Uudet kukat",
-            "Siisti leikkipaikka"
+            "Uutta penkkiä",
+            "Lisää kukkia",
+            "Parempaa leikkipaikkaa"
           ],
           "correct_index": 0,
-          "why_uk": "Лавка виявилась важливішою для багатьох.",
+          "why_uk": "Для багатьох лавка була важливіша за додаткові квіти. Більше рослин хотів один із сусідів.",
           "id": "b1long-5-q3",
           "format": "single_choice",
           "evidence_fi": "penkki oli monelle tärkeämpi kuin ylimääräiset kukkaistutukset"
         },
         {
-          "prompt_fi": "Mitä hankinnasta päätettiin talkoopäivänä?",
+          "prompt_fi": "Miksi hankinnasta ei päätetty heti?",
           "options_fi": [
-            "Pyydetään ensin tarjoukset",
-            "Ostetaan penkki seuraavalla viikolla",
-            "Siirretään asia seuraavaan kevääseen"
+            "Se vaikuttaisi yhteisiin kuluihin",
+            "Asukkaat olivat siitä eri mieltä",
+            "Saadut tarjoukset olivat liian kalliita"
           ],
           "correct_index": 0,
-          "why_uk": "Вирішили спочатку дізнатися ціну і зібрати пропозиції.",
+          "why_uk": "З рішенням не поспішали, бо покупка вплине на спільні витрати всіх мешканців. Цінові пропозиції правління ще тільки мало зібрати.",
           "id": "b1long-5-q4",
           "format": "single_choice",
-          "evidence_fi": "Hallitus lupasi selvittää uuden penkin hinnan ja pyytää tarjoukset ennen seuraavaa kokousta"
+          "evidence_fi": "koska hankinta vaikuttaisi kaikkien yhteisiin kustannuksiin"
         }
       ],
       "training_only": true,
@@ -516,8 +516,8 @@
       "exam_like_not_official": true,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-vaihtoehdot",
-        "content_hash": "sha256:d509276c07cb19d099b84fae1de2cdbcb93f6ed667b0e2ab55935920f532bc27"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:e37bca156e3179f4fae902b3522779e2d080ffc28ce495676280f7beefcddc42"
       }
     },
     {
@@ -547,17 +547,17 @@
       "word_count": 248,
       "questions": [
         {
-          "prompt_fi": "Miksi Emilia halusi uuden harrastuksen?",
+          "prompt_fi": "Mistä Emilia sai idean vesiliikuntaan?",
           "options_fi": [
-            "Parantaakseen arjen jaksamista",
-            "Tutustuakseen uusiin ihmisiin",
-            "Oppiakseen uimaan paremmin"
+            "Ystävän ehdotuksesta",
+            "Uimahallin verkkosivuilta",
+            "Työpaikan ilmoituksesta"
           ],
           "correct_index": 0,
-          "why_uk": "Довгі робочі дні втомлювали Емілію більше, ніж зазвичай, тож вона хотіла регулярніше рухатися, щоб мати сили на щодень (arjen jaksaminen). Далі в записі інші учасники групи називають ту саму причину: «arjen jaksamisen parantamiseksi».",
+          "why_uk": "Спробувати групу запропонувала подруга чи друг («ystävä»). На сайт басейну Емілія зайшла вже після цього.",
           "id": "b1long-6-q1",
           "format": "single_choice",
-          "evidence_fi": "pitkät työpäivät väsyttivät häntä tavallista enemmän. Hän halusi liikkua säännöllisemmin"
+          "evidence_fi": "Ystävä ehdotti, että Emilia kokeilisi"
         },
         {
           "prompt_fi": "Mitä kurssimaksu kattoi?",
@@ -573,30 +573,30 @@
           "evidence_fi": "kurssimaksu kattoi ohjauksen, mutta sisäänpääsy maksettiin erikseen"
         },
         {
-          "prompt_fi": "Miten ohjaaja suhtautui osallistujien taitoihin?",
+          "prompt_fi": "Mitä Emilia teki ensimmäisen tunnin alussa?",
           "options_fi": [
-            "Jokainen sai edetä omaa tahtiaan",
-            "Kaikkien piti oppia liikkeet tarkasti",
-            "Aloittelijoille neuvottiin helpompi ryhmä"
+            "Hän katsoi muista mallia",
+            "Hän pyysi ohjaajalta apua",
+            "Hän jäi altaan reunalle"
           ],
           "correct_index": 0,
-          "why_uk": "Можна було працювати у власному темпі.",
+          "why_uk": "Спочатку Емілія робила рухи обережно й дивилася, як роблять інші: «seurasi muiden esimerkkiä».",
           "id": "b1long-6-q3",
           "format": "single_choice",
-          "evidence_fi": "jokainen sai edetä oman kuntonsa mukaan"
+          "evidence_fi": "Aluksi Emilia teki liikkeet varovasti ja seurasi muiden esimerkkiä"
         },
         {
-          "prompt_fi": "Mikä saattoi auttaa Emiliaa voimaan paremmin?",
+          "prompt_fi": "Kuinka kauan Emilia aikoi ainakin käydä ryhmässä?",
           "options_fi": [
-            "Liikunta ja uudet ystävät",
-            "Lyhyemmät työpäivät ja lepo",
-            "Terveellisempi ruokavalio"
+            "Kevääseen asti",
+            "Jouluun asti",
+            "Kesään asti"
           ],
           "correct_index": 0,
-          "why_uk": "Поліпшення могло бути і від активності, і від соціального спілкування.",
+          "why_uk": "Емілія вирішила ходити «ainakin kevääseen asti» – щонайменше до весни.",
           "id": "b1long-6-q4",
           "format": "single_choice",
-          "evidence_fi": "johtuiko muutos vain liikunnasta vai myös uusista ystävistä"
+          "evidence_fi": "Emilia päätti jatkaa ryhmässä ainakin kevääseen asti"
         }
       ],
       "training_only": true,
@@ -621,8 +621,8 @@
       "exam_like_not_official": true,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-vaihtoehdot",
-        "content_hash": "sha256:f5c7b12afe342809b92eb80629557ffc48ee7acf38ef4a1da60e1f89400325ea"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:5792360655d10ec26fb58b92deebc40b52ff960414a2847eaf28425d67fa5793"
       }
     }
   ],

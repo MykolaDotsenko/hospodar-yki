@@ -77,7 +77,9 @@ describe("strategic audio notes (strategic-audio-notes)", () => {
 describe("listening in parts (UIO-02 active media boundaries, LEARN only)", () => {
   const vtt = (l: ListeningLesson) => parseVttCues(readFileSync(new URL(`../../../${l.subtitles_path}`, import.meta.url), "utf8"));
   const withParts = (l: ListeningLesson): ListeningLesson => ({ ...l, parts: listeningParts(l.questions, vtt(l), l.duration_seconds) ?? undefined });
-  const P = withParts(lessons.find(l => l.id === "b1long-05-taloyhtion-pihatalkoot")!);       // two questions share a part
+  // The stored lesson has one question in each part; here the third asks about the same stretch as the second, so two share a part.
+  const stored = lessons.find(l => l.id === "b1long-05-taloyhtion-pihatalkoot")!;
+  const P = withParts({ ...stored, questions: stored.questions.map((q, i) => i === 2 ? { ...q, evidence_fi: "Mukaan pystyi tulemaan vaikka vain puoleksi tunniksi" } : q) });
   const go = (events: Parameters<typeof listeningReducer>[2][], from = startListening(P)) => events.reduce((s, e) => listeningReducer(s, P, e), from);
   const answer = (i: number, pick = P.questions[i]!.correct_index) => ({ type: "ANSWER" as const, questionId: P.questions[i]!.id, optionIndex: pick });
   const begin = [{ type: "SKIP_PREDICTION" as const }, { type: "AUDIO_STARTED" as const }, { type: "LISTEN_IN_PARTS" as const, on: true }];

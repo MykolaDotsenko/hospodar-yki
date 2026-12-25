@@ -25,7 +25,7 @@ test("Господарство: nine places, never locked; a door opens after th
   // A place opens its real mission directly: the reading text of this life situation.
   await (await allQuests(page)).getByRole("button", { name: /Читання · Kirjaston kielikahvila/ }).click();
   await expect(page.getByRole("heading", { name: "Прочитай і відповідай" })).toBeVisible();
-  await page.getByLabel("Ei tarvitse").check();                                     // correct first answer
+  await page.getByLabel("Kun oikea sana puuttuu").check();                                     // correct first answer
   await page.getByRole("button", { name: "Відповісти" }).click();
   await page.getByLabel("Oikein").check();                                          // wrong first answer
   await page.getByRole("button", { name: "Відповісти" }).click();

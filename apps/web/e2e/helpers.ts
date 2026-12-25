@@ -59,8 +59,8 @@ export async function charsPerLine(page: Page, selector: string): Promise<number
 }
 
 /** The keys of the starting diagnostic's first listening recording (PER-01: «Muuttunut bussireitti», a LEARN lesson). */
-export const DIAGNOSTIC_LISTENING_KEYS = ["Putkiremontin takia", "Kävelemään matkan loppuosan",
-  "Hän saattaisi hieman myöhästyä", "Noin kaksi viikkoa"] as const;
+export const DIAGNOSTIC_LISTENING_KEYS = ["Bussia olisi pitänyt vaihtaa", "Seuraavalla isolla pysäkillä",
+  "Hän kuunteli kuulutuksia", "Hän sai harjoitella kieltä"] as const;
 
 /**
  * Starting diagnostic, listening part (PER-01): the questions stay closed until the recording sounds; start it, give one

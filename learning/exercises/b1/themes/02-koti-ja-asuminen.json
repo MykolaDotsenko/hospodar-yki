@@ -15,28 +15,28 @@
     "questions": [
       {
         "type": "single_choice",
-        "prompt_fi": "Mihin aikaan vettä ei suunnitelman mukaan tule?",
+        "prompt_fi": "Mihin aikaan asukkaan pitää ottaa yhteyttä huoltoon, jos vettä ei vieläkään tule?",
         "options": [
-          "Kello 9–13",
-          "Kello 9–14",
-          "Kello 13–17"
+          "Kello 14",
+          "Kello 13",
+          "Kello 15"
         ],
         "correct_index": 0,
-        "explanation_uk": "У повідомленні: «kello 9–13».",
-        "evidence_fi": "keskiviikkona 4. marraskuuta kello 9–13. Tänä aikana kylmää ja lämmintä vettä ei tule asuntoihin",
+        "explanation_uk": "Роботи мають тривати з 9 до 13, але звертатися просять, лише якщо води немає до 14-ї.",
+        "evidence_fi": "Mikäli vettä ei tule kello 14 mennessä, ottakaa yhteyttä huoltoyhtiöön",
         "id": "02-koti-ja-asuminen-r-q1"
       },
       {
         "type": "single_choice",
-        "prompt_fi": "Mitä pitää tehdä, jos vettä ei tule vielä kello 14?",
+        "prompt_fi": "Mistä huoltoyhtiön yhteystiedot löytyvät?",
         "options": [
-          "Varata juomavettä astioihin",
-          "Soittaa huoltoyhtiöön",
-          "Odottaa seuraavaan päivään"
+          "Tiedotteen lopusta",
+          "Porraskäytävästä",
+          "Taloyhtiön verkkosivuilta"
         ],
         "correct_index": 1,
-        "explanation_uk": "У повідомленні сказано звернутися до обслуговувальної компанії («huoltoyhtiö»).",
-        "evidence_fi": "Mikäli vettä ei tule kello 14 mennessä, ottakaa yhteyttä huoltoyhtiöön",
+        "explanation_uk": "Контакти висять на дошці оголошень у під'їзді («porraskäytävä»). У самому повідомленні номера немає.",
+        "evidence_fi": "Yhteystiedot löytyvät porraskäytävän ilmoitustaululta",
         "id": "02-koti-ja-asuminen-r-q2"
       }
     ],
@@ -44,8 +44,8 @@
     "kind": "reading_comprehension",
     "editor_check": {
       "schema": "hospodar-editor-check-v1",
-      "round": "2026-12-23-vaihtoehdot",
-      "content_hash": "sha256:8a1229f8c2520e50676e33009396f4f16b19d7bfa32e759ec41cb1586369c398"
+      "round": "2026-12-25-kysymykset",
+      "content_hash": "sha256:b1188474da677da24c732f12710eeb10f644f7c25d5ee17123e46c5098c9322f"
     }
   },
   "listening": {
@@ -79,15 +79,15 @@
     "questions": [
       {
         "type": "single_choice",
-        "prompt_fi": "Mikä asunnossa on vialla?",
+        "prompt_fi": "Missä viallinen hana on?",
         "options": [
-          "Lämmitys ei toimi",
-          "Hana vuotaa",
-          "Ikkuna ei mene kiinni"
+          "Keittiössä",
+          "Kylpyhuoneessa",
+          "Pihalla"
         ],
         "correct_index": 1,
-        "explanation_uk": "Мешканець каже: «Hana vuotaa edelleen» — кран досі протікає.",
-        "evidence_fi": "Hana vuotaa edelleen",
+        "explanation_uk": "Майстер телефонує щодо крана у ванній («kylpyhuoneen hanasta»).",
+        "evidence_fi": "Soitan kylpyhuoneen hanasta",
         "id": "02-koti-ja-asuminen-l-q1"
       },
       {
@@ -111,8 +111,8 @@
     "recommended_tts_or_recording": "human Finnish voice preferred; browser TTS only if Finnish voice quality verified",
     "editor_check": {
       "schema": "hospodar-editor-check-v1",
-      "round": "2026-12-22-evidence",
-      "content_hash": "sha256:4390aca118131954fe69abcb928d5a76ce969ceaafd305e69503d5131a3e105c"
+      "round": "2026-12-25-kysymykset",
+      "content_hash": "sha256:0ebaee51da19da509655f5e27818482c73e1556428233fc1997761632fb5ef80"
     }
   },
   "speaking": [

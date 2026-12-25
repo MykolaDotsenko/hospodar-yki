@@ -15,28 +15,28 @@
     "questions": [
       {
         "type": "single_choice",
-        "prompt_fi": "Mihin ohjelmaan pitää ilmoittautua etukäteen?",
+        "prompt_fi": "Mikä alkaa tiedotteen mukaan kello 13?",
         "options": [
-          "Valokuvanäyttelyn esittelyyn",
-          "Kirjoitustyöpajaan",
-          "Kahvilan musiikkiin"
+          "Kirjoitustyöpaja",
+          "Näyttelyn esittely",
+          "Konsertti kahvilassa"
         ],
         "correct_index": 1,
-        "explanation_uk": "Вимога реєстрації стосується kirjoitustyöpaja.",
-        "evidence_fi": "Työpajaan osallistuminen maksaa neljä euroa, ja siihen pitää ilmoittautua",
+        "explanation_uk": "О 13-й починається знайомство з фотовиставкою. Майстерня письма — о 15-й, а для музики в кафе точного часу не названо.",
+        "evidence_fi": "Kello 13 alkaa maksuton valokuvanäyttelyn esittely",
         "id": "04-kulttuuri-r-q1"
       },
       {
         "type": "single_choice",
-        "prompt_fi": "Milloin ilmoittautuminen päättyy?",
+        "prompt_fi": "Mitä kirjoitustyöpajasta kerrotaan?",
         "options": [
-          "Torstaina",
-          "Perjantaina",
-          "Lauantaina"
+          "Se maksaa muutaman euron",
+          "Se on tarkoitettu aikuisille",
+          "Sinne voi tulla ilmoittautumatta"
         ],
         "correct_index": 0,
-        "explanation_uk": "Зазначено «viimeistään torstaina».",
-        "evidence_fi": "viimeistään torstaina",
+        "explanation_uk": "Участь у майстерні коштує чотири євро. Діти теж можуть прийти (молодші 12 років — з дорослим), але записатися треба до четверга.",
+        "evidence_fi": "Työpajaan osallistuminen maksaa neljä euroa",
         "id": "04-kulttuuri-r-q2"
       }
     ],
@@ -44,8 +44,8 @@
     "kind": "reading_comprehension",
     "editor_check": {
       "schema": "hospodar-editor-check-v1",
-      "round": "2026-12-22-evidence",
-      "content_hash": "sha256:7481764cd4ac2ea1ffe08c7c81e7acb686f6bbc356548f5d4a00bcc234548d05"
+      "round": "2026-12-25-kysymykset",
+      "content_hash": "sha256:92711011e0897ab11c3236e65e592c10a1c1812da2034978c9c08d35fefc7916"
     }
   },
   "listening": {
@@ -83,28 +83,28 @@
     "questions": [
       {
         "type": "single_choice",
-        "prompt_fi": "Miksi lauantain näytös ei sovi?",
+        "prompt_fi": "Miksi he eivät mene elokuviin lauantaina?",
         "options": [
-          "Se on liian kallis",
-          "Toinen henkilö on töissä",
-          "Elokuva on loppuunmyyty"
+          "Elokuva ei kiinnosta toista",
+          "Näytös alkaa liian aikaisin",
+          "Liput ovat liian kalliita"
         ],
         "correct_index": 1,
-        "explanation_uk": "Робоча зміна закінчується о сьомій, а сеанс починається о шостій.",
+        "explanation_uk": "Сеанс о шостій, а робота закінчується о сьомій, тож він зарано. Ціну названо, але на неї ніхто не скаржиться.",
         "evidence_fi": "Kuudelta en ehdi, koska olen töissä seitsemään",
         "id": "04-kulttuuri-l-q1"
       },
       {
         "type": "single_choice",
-        "prompt_fi": "Milloin he aikovat mennä elokuviin?",
+        "prompt_fi": "Mitä elokuvasta kerrotaan?",
         "options": [
-          "Sunnuntaina kello 17",
-          "Lauantaina kello 18",
-          "Sunnuntaina kello 19"
+          "Se on tehty Suomessa",
+          "Se on saanut palkinnon",
+          "Se perustuu romaaniin"
         ],
         "correct_index": 0,
-        "explanation_uk": "Недільний сеанс починається о п'ятій (17:00).",
-        "evidence_fi": "Sunnuntaina on toinen näytös kello viisi",
+        "explanation_uk": "«Kotimainen» — вітчизняний, тобто фінський. Це комедія; про нагороди чи книжку в розмові не згадують.",
+        "evidence_fi": "Kotimainen komedia alkaa kuudelta",
         "id": "04-kulttuuri-l-q2"
       }
     ],
@@ -115,8 +115,8 @@
     "recommended_tts_or_recording": "human Finnish voice preferred; browser TTS only if Finnish voice quality verified",
     "editor_check": {
       "schema": "hospodar-editor-check-v1",
-      "round": "2026-12-22-evidence",
-      "content_hash": "sha256:3e607a821fc794969aaf131661195d48f0cb147086f24f1ea6603ccc16f7150e"
+      "round": "2026-12-25-kysymykset",
+      "content_hash": "sha256:aee97a55c85b1705ce8fb0915b26f460ead381d3774c300b27f0a62d04ff61ac"
     }
   },
   "speaking": [

@@ -19,7 +19,7 @@ test("words met in reading come back the next day: marked after the gloss (kept 
   await page.getByRole("button", { name: /^Kirjaston kielikahvila/ }).click();
   const box = page.getByTestId("gloss-box");
   await expect(page.getByTestId("mark-word")).toHaveCount(0);                                        // nothing to mark before a meaning is open
-  await page.getByLabel("Ei tarvitse").check();
+  await page.getByLabel("Kun oikea sana puuttuu").check();
   await page.getByRole("button", { name: "Відповісти" }).click();
   await page.getByRole("button", { name: "kokoontuu" }).click();
   const mark = box.getByRole("checkbox", { name: "Повторити це слово згодом" });
