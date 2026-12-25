@@ -1550,6 +1550,14 @@ Twelve B2.1 sets join the bank of «Від завдання до відпові�
 - **After seven days:** another person and another recording, one listening, three answers, then the key.
 - **Not claimed:** the official description of level 4 we could read does not name attitude or hints; the step says so on the screen. The text comes from recognisers and no person has compared it by ear; the keys rest on what is said, the speakers were not asked. B2.1 is an estimate.
 
+## 24.12.2026: «Хід думки», the second level-4 step of reading (methods `yki-constructive-alignment`, `graduated-task-sequencing`, `prompted-self-repair`, `spaced-retrieval`)
+
+- **Bank:** `learning/exercises/b1/exam-prep/thought-line-v1.json`, 8 sets at B2.1: 16 original texts (first ones 220–290 words, later ones 160–190), 80 questions. Editor round `2026-12-24-ajatus`. Domain `packages/domain/src/thoughtLine.ts`, screen `apps/web/src/screens/ThoughtRun.tsx`; it opens from the reading screen, from the reading part of the preparation and from the plan.
+- **Order:** the text with five questions, one of each kind (main idea, why it is said, what a word points to, what follows, how the writer sees it); what each paragraph does, one description too many; a second look at the missed questions with that scheme and without a key; the keys with their sentences in the text; an own retelling and opinion; a possible answer beside it. Nothing missed: no second look.
+- **What is kept:** one ungraded record (`ak run q:3>4/5 m:5/5 x:…`, `x` names the kinds missed at first) and the own Finnish as ungraded writing. After two texts the list counts first answers by kind. An unfinished run waits in `hospodar-yki:web:thought-line-drafts:v1`.
+- **After seven days:** another text with the same five kinds, no scheme, every key kept back until the last answer.
+- **Not claimed:** without the texts a language model still found 75 of 80 keys, although the options were rewritten twice; the count says nothing about a level. No person has read the texts yet. B2.1 is an estimate.
+
 ## 24.12.2026: a simulation that runs like the test day (EXAM-02, EXAM-PILLAR-01/03/04, YKI-FID-02, TZ-EXAM-07/08/11; methods `digital-task-literacy`, `yki-constructive-alignment`)
 
 Sources, what is known and what is only our own rule: [research/yki №28](../research/yki/28-simulation-that-runs-like-the-test-day-2026-12.md).

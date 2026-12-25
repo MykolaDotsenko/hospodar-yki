@@ -4,6 +4,7 @@ import courseAudio from "../../../../learning/exercises/b1/audio-long/course-les
 import novellas from "../../../../learning/exercises/b1/audio-long/human-novellas-v1.json";
 import fast from "../../../../learning/exercises/b1/exam-prep/fast-speech-v1.json";
 import stance from "../../../../learning/exercises/b1/exam-prep/stance-v1.json";
+import thought from "../../../../learning/exercises/b1/exam-prep/thought-line-v1.json";
 import talks from "../../../../learning/exercises/b1/audio-long/human-talk-v1.json";
 import themeAudio from "../../../../learning/exercises/b1/audio-training/index.json";
 import scenes from "../../../../learning/exercises/b1/listening/video-scenes-v1.json";
@@ -41,7 +42,7 @@ const keyed = (node: unknown, found: Item[] = []): Item[] => {
   return found;
 };
 const BANKS: [string, unknown][] = [
-  ["long recordings", longListening], ["course recordings", courseAudio], ["novellas", novellas], ["conversation", talks], ["fast speech", fast], ["attitude", stance], ["theme recordings", themeAudio],
+  ["long recordings", longListening], ["course recordings", courseAudio], ["novellas", novellas], ["conversation", talks], ["fast speech", fast], ["attitude", stance], ["a writer's thought", thought], ["theme recordings", themeAudio],
   ["filmed scenes", scenes], ["short recordings", shortRecordings], ["voice sentences", voices], ["video lessons", videos], ["reading library", library],
   ["reading pack and inference texts", [pack, inference]], ["the same in other words", paraphrase], ["masterclasses", masterclasses],
   ["practice exam", practiceForms], ...fullSets.map(([file, set]): [string, unknown] => [`full practice exam ${file.slice(-7, -5)}`, set]), ["what the examples have in common (Ukrainian)", [discovery, collocations]],
