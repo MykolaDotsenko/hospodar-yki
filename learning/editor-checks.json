@@ -16411,6 +16411,45 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-25-harjoitustesti",
+      "checked_at": "2026-12-25",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-25",
+      "scope": [
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-25-harjoitustesti.md",
+      "not_checked_uk": "Тренувальні тести переглянуто автоматично в браузері: на слух їх ніхто не слухав і на справжньому пристрої не проходив. Справжнього іспиту 2027 року ми не бачили.",
+      "files": [
+        "learning/plans/yki-parts-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/plans/yki-parts-v1.json",
+          "id": "yki-prep-general"
+        },
+        {
+          "file": "learning/plans/yki-parts-v1.json",
+          "id": "yki-prep-reading"
+        },
+        {
+          "file": "learning/plans/yki-parts-v1.json",
+          "id": "yki-prep-listening"
+        },
+        {
+          "file": "learning/plans/yki-parts-v1.json",
+          "id": "yki-prep-writing"
+        },
+        {
+          "file": "learning/plans/yki-parts-v1.json",
+          "id": "yki-prep-speaking"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

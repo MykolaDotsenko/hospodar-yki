@@ -37,9 +37,16 @@ describe("«Підготовка до YKI»: the four parts (yki-constructive-al
     expect(new Set(YKI_SKILLS.flatMap(s => ykiPart(s)!.steps.map(x => x.id))).size).toBe(STEP_KINDS.length);     // none left over, none in two parts
   });
 
-  it("the texts promise no level, score, time or result", () => {
+  it("the texts promise no level, score or result, and name a time only where they say it comes from the practice test", () => {
     const all = JSON.stringify([ykiGeneral, ykiDay, ...YKI_SKILLS.map(ykiPart)]);
-    expect(all).not.toMatch(/гаранту|складеш|твій рівень|ти готов|прогноз|\d+\s*(хв|секунд)/i);
+    expect(all).not.toMatch(/гаранту|складеш|твій рівень|ти готов|прогноз/i);
+    const strings: string[] = [];
+    const walk = (v: unknown): void => { if (typeof v === "string") strings.push(v); else if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v === "object") Object.values(v).forEach(walk); };
+    walk([ykiGeneral, ykiDay, ...YKI_SKILLS.map(ykiPart)]);
+    const timed = strings.filter(x => /\d+\s*(хв|секунд)/i.test(x));
+    expect(timed.length).toBeGreaterThanOrEqual(5);                                            // reading, listening (twice), writing, speaking
+    for (const x of timed) expect(x, x).toMatch(/тренувальн(ому|ий|ого) тест/);
+    for (const part of YKI_SKILLS.map(ykiPart)) expect(part!.sources.some(src => src.url === "https://www.oph.fi/fi/koulutus-ja-tutkinnot/ennen-yki-testia"), part!.id).toBe(true);
   });
 
   it("«День іспиту» is told from the official pages alone, dated, with what they do not say; its recordings are there", () => {

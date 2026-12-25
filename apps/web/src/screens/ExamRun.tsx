@@ -1,7 +1,9 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { audioStateOf, instructionsDuring, listeningPace, listeningStepAt, pageAt, partRemainingSeconds, partSizeFi, partStarted, playsUsed, RUN_ORDER, runPages, runsByItself, speakingWindows,
-  voiceEvidenceOf, type ExamInstructions, type ExamItem, type ExamProfile, type ExamRules, type ExamSession, type ExamSkill, type ListeningStep, type RecordingObservation, type RunPage } from "@hospodar/domain";
-import { audioUrlFor } from "../content/exam.ts";
+import { useEffect, useMemo, useRef, useState, type MutableRefObject, type ReactNode } from "react";
+import { createPortal } from "react-dom";
+import { hearingSeconds, hearingStepAt, hearingSteps, instructionsDuring, pageAt, partRemainingSeconds, partSizeFi, partStarted, playsUsed, RUN_LEAST_WORDS, RUN_ORDER, runPages, runsByItself, speakingWindows,
+  voiceEvidenceOf, type ExamInstructions, type ExamItem, type ExamProfile, type ExamRules, type ExamSession, type ExamSkill, type HearingStep, type RecordingObservation, type RunPage } from "@hospodar/domain";
+import { audioSecondsFor, audioUrlFor } from "../content/exam.ts";
+import { hearingPartsFor } from "../content/examHearing.ts";
 import type { ExamEvent } from "../exam/examMachine.ts";
 import type { VoiceStore } from "../storage/voiceStore.ts";
 import { SKILL_FI } from "../ui/MissionChrome.tsx";
@@ -9,16 +11,18 @@ import { recordingProblemUk, useRecordingProblem } from "../ui/recording.ts";
 import { TaskAudio } from "../ui/TaskAudio.tsx";
 import { AnswerField, ChoiceField } from "./ExamAnswer.tsx";
 import { ExamTalk } from "./ExamTalk.tsx";
-import { mmss, signal } from "./ExamVoice.tsx";
+import { mmss } from "./ExamVoice.tsx";
 
 /**
- * «Як на іспиті» (EXAM-PILLAR-01/03/04, YKI-FID-02, TZ-EXAM-07/08/11): a rehearsal that runs like the test day. What it
- * follows and what is only this simulator's own rule stands in domain/examRun.ts and research/yki/28.
+ * «Як на іспиті» (EXAM-PILLAR-01/03/04, YKI-FID-02, TZ-EXAM-07/08/11): a simulation that runs like the test day. What it
+ * follows and what is only this simulator's own rule stands in domain/examRun.ts and research/yki/28 and 29.
  *
  *  - Every part waits for «Aloita osa»: its clock starts there, and the screen before it is the break.
- *  - Reading and writing: one page per text or task with all its questions; back and forth until the part is closed.
- *  - Listening and speaking run by themselves from the first page to the last. The learner's own press starts the sound and
- *    the microphone; «Keskeytä» stops both. No way back, no way to hear or say it again.
+ *  - Reading, listening and writing: one page per text, recording or task with all its questions; back and forth until
+ *    the part is closed. The time left can be hidden.
+ *  - A recording is started by the learner, once. It then runs through both hearings and the pauses for answering; it can
+ *    be stopped, never wound back.
+ *  - Speaking runs by itself from the first task to the last: no way back, no way to say it again.
  *  - Nothing here gives a hint, a key or a comment; the attempt itself, its storage and its results are the same as before.
  */
 type Send = (e: ExamEvent) => void;
@@ -37,7 +41,8 @@ export function ExamRun({ items, session, revision, saving, ready, dirty, rules,
   const at = parts.indexOf(skill as typeof parts[number]), lastPart = at === parts.length - 1;
   const started = partStarted(session, skill);
   const left = partRemainingSeconds(session, skill, rules.partMinutes[skill], new Date());
-  const [closing, setClosing] = useState(false), [byItself, setByItself] = useState(false);
+  const [closing, setClosing] = useState(false), [byItself, setByItself] = useState(false), [clockOff, setClockOff] = useState(false);
+  const [slot, setSlot] = useState<HTMLDivElement | null>(null), hearings = useRef<Record<string, HearingPlace>>({});
   const top = useRef<HTMLHeadingElement>(null);
   const go = (index: number) => send({ type: "GOTO", index, now: Date.now() });
   const finish = () => { send({ type: "REQUEST_FINISH" }); send({ type: "CONFIRM_FINISH", now: Date.now() }); };
@@ -61,7 +66,7 @@ export function ExamRun({ items, session, revision, saving, ready, dirty, rules,
       {ended && <p lang="fi">Osa {SKILL_FI[ended]} on päättynyt{ranOut ? ", koska aika loppui" : ""}. Siihen ei voi enää palata. Voit pitää nyt tauon.</p>}
       <p className="muted" lang="fi">{partSizeFi(part)}</p>
       <ul className="exam-ohje" lang="fi">{part.lines.map(l => <li key={l.id}>{l.fi}</li>)}</ul>
-      <p lang="fi">{runsByItself(skill) ? "Kun aloitat osan, se etenee itsestään loppuun asti." : "Aika alkaa, kun aloitat osan."}</p>
+      {(runsByItself(skill) || rules.partMinutes[skill]) && <p lang="fi">{runsByItself(skill) ? "Kun aloitat osan, se etenee itsestään loppuun asti." : "Aika alkaa, kun aloitat osan."}</p>}
     </div>
   );
   const over = (
@@ -72,17 +77,20 @@ export function ExamRun({ items, session, revision, saving, ready, dirty, rules,
   );
   return (
     <section className="panel exam exam-run" aria-labelledby="ex-item" translate="no" data-exam-attempt data-skill={skill} lang="fi">
-      <div className="exam-bar">
-        <span className="pill">Harjoituskoe · epävirallinen</span>
-        <span>Osa {at + 1} / {parts.length}</span>
-        {left !== null && <strong className="run-clock" aria-live="off" data-testid="part-time">Aikaa jäljellä {mmss(left)}</strong>}
+      <div className="run-top">
+        <div className="exam-bar">
+          <span className="pill">Harjoituskoe · epävirallinen</span>
+          <span>Osa {at + 1} / {parts.length}</span>
+          {left !== null && <span className="run-time">
+            {!clockOff && <strong className="run-clock" aria-live="off" data-testid="part-time">Aikaa jäljellä {mmss(left)}</strong>}
+            <button type="button" className="run-clock-switch" aria-pressed={clockOff} data-testid="part-time-switch" onClick={() => setClockOff(x => !x)}>{clockOff ? "Näytä aika" : "Piilota aika"}</button>
+          </span>}
+        </div>
+        <div ref={setSlot} />
       </div>
       <h1 id="ex-item" ref={top} tabIndex={-1} lang="fi">{SKILL_FI[skill]}</h1>
       {resumed && changed}
-      {skill === "listening" ? (
-        <ListeningPart key="listening" pages={pages.filter(p => p.skill === "listening")} page={page} session={session} rules={rules} started={started} ready={ready} saving={saving}
-          send={send} observe={observe} onRunning={running} onNext={go} intro={intro} over={over} />
-      ) : skill === "speaking" ? (
+      {skill === "speaking" ? (
         <ExamTalk key="speaking" turns={items.filter(i => i.skill === "speaking")} item={page.items[0]!} session={session} revision={revision} voiceStore={voiceStore}
           windows={speakingWindows(profile, page.items[0]!)} send={send} ready={ready} onTalking={running} onNext={() => go(session.index + 1)}
           run={{ started, onBegin: () => send({ type: "PART_START", now: Date.now() }), intro, after: over,
@@ -92,6 +100,10 @@ export function ExamRun({ items, session, revision, saving, ready, dirty, rules,
         <div className="actions"><button type="button" className="btn" disabled={!ready} onClick={() => send({ type: "PART_START", now: Date.now() })}>Aloita osa</button></div>
       </> : <>
         <PageRow pages={pages.filter(p => p.skill === skill)} page={page} session={session} disabled={!ready} onGo={go} />
+        {skill === "listening" && <>
+          {page.items[0]!.heading && <h2>{page.items[0]!.heading}</h2>}
+          <Hearing key={page.sourceId} page={page} from={page.first - pages.find(p => p.skill === skill)!.first + 1} session={session} rules={rules} ready={ready} send={send} observe={observe} places={hearings} slot={slot} />
+        </>}
         <div className={`run-page${page.items[0]!.passage ? " with-text" : ""}`}>
           {page.items[0]!.passage && (
             <div className="run-text" tabIndex={0} role="region" aria-labelledby="run-heading">
@@ -149,6 +161,7 @@ function Questions({ page, session, rules, disabled, send, from = 1, typed = fal
         return (
           <div key={item.id} className="run-open">
             {!typed && item.skill === "writing" && <p className="exam-prompt">{item.prompt}</p>}
+            {!typed && item.skill === "writing" && item.textKind && <p data-testid="least-words">Kirjoita vähintään {RUN_LEAST_WORDS[item.textKind]} sanaa.</p>}
             <AnswerField item={item} rows={item.skill === "reading" || item.skill === "listening" ? 2 : undefined} answer={answer} onAnswer={set} rules={rules} disabled={disabled} label={own ? "Vastauksesi" : `${from + i}. ${item.prompt}`}
               onComposeStart={() => send({ type: "COMPOSE_START", itemId: item.id })} onComposeEnd={value => send({ type: "COMPOSE_END", itemId: item.id, value, now: Date.now() })} />
           </div>
@@ -180,103 +193,127 @@ function EndPart({ pages, session, last, disabled, onGo, onEnd, onStay }: { page
 }
 
 /**
- * The listening part: read the questions, hear the recording, a pause, hear it again, finish the answers, the next one. The
- * questions stay on the page all the time, as on the sheet of the test. A play counts when the recording really sounds;
- * after a break in the attempt it goes on from there. A recording that cannot play stops the run and says so: no time and
- * no play is taken for it.
+ * One recording of the listening part, as in the official practice test (research/yki/29): the learner starts it, once.
+ * It then runs by itself — time to read the questions, the whole recording, and the second hearing, in parts with the
+ * answer time after each part where the recording can be cut honestly, else whole. It can be stopped and goes on from the
+ * same place; it cannot be wound back or started again. The questions stay on the page all the time and can be answered
+ * and changed until the part ends.
+ *
+ * A hearing counts when the recording really sounds; after a break in the attempt a hearing that was begun is used. A
+ * recording that cannot play says so and takes no hearing. Leaving the page stops the recording; its place is kept while
+ * the part is open.
  */
-type Now = ListeningStep | "idle" | "problem" | "over";
-function ListeningPart({ pages, page, session, rules, started, ready, saving, send, observe, onRunning, onNext, intro, over }: {
-  pages: RunPage[]; page: RunPage; session: ExamSession; rules: ExamRules; started: boolean; ready: boolean; saving: boolean; send: Send;
-  observe: (sourceId: string, state: RecordingObservation) => void; onRunning: (on: boolean) => void; onNext: (index: number) => void; intro: ReactNode; over: ReactNode;
+export interface HearingPlace { step: number; /** Seconds left of a pause, or the place in the recording. */ rest: number | null; done: boolean }
+type Now = "new" | "run" | "stopped" | "problem" | "done";
+const range = (a: number, b: number) => a === b ? `kysymys ${a}` : `kysymykset ${a}–${b}`;
+function Hearing({ page, from, session, rules, ready, send, observe, places, slot }: {
+  page: RunPage; /** The number of the page's first question in the part. */ from: number; session: ExamSession; rules: ExamRules; ready: boolean; send: Send;
+  observe: (sourceId: string, state: RecordingObservation) => void; places: MutableRefObject<Record<string, HearingPlace>>; slot: HTMLElement | null;
 }) {
-  const src = audioUrlFor(page.items[0]!.audioPath) ?? "", pace = useMemo(() => listeningPace(page.items), [page]);
+  const id = page.sourceId, src = audioUrlFor(page.items[0]!.audioPath) ?? "";
+  const parts = useMemo(() => hearingPartsFor(id, page.items.map(i => i.id)), [id, page]);
+  const steps = useMemo(() => hearingSteps(page.items, parts), [page, parts]);
+  const kept = useRef(places.current[id] ?? (at => at === 0 ? null : { step: at, rest: null, done: at >= steps.length })(hearingStepAt(steps, playsUsed(session, id)))).current;
   const audio = useRef<HTMLAudioElement>(null), status = useRef<HTMLDivElement>(null);
-  const [now, setNow] = useState<Now>("idle"), [until, setUntil] = useState(0), [hearing, setHearing] = useState<1 | 2>(1);
-  const [queue, setQueue] = useState<ExamEvent[]>([]), [onward, setOnward] = useState(false);
+  const [now, setNow] = useState<Now>(kept ? kept.done ? "done" : "stopped" : "new"), [at, setAt] = useState(kept?.step ?? 0), [until, setUntil] = useState(0);
+  const [queue, setQueue] = useState<ExamEvent[]>([]);
   const { problem, recheck } = useRecordingProblem(src || null);
-  const live = useRef(false), counted = useRef("");   // the hearing already counted: a retry after a break in the sound costs nothing
-  const running = now !== "idle" && now !== "over";
-  useEffect(() => { onRunning(running); }, [running]);                     // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => () => { live.current = false; audio.current?.pause(); onRunning(false); }, []);   // eslint-disable-line react-hooks/exhaustive-deps
+  const rest = useRef<number | null>(kept?.rest ?? null), counted = useRef(0);   // the hearing already counted: a retry after a break in the sound costs nothing
+  const live = useRef({ now, at, until }); live.current = { now, at, until };
+  const step: HearingStep | undefined = steps[at];
+  // Leaving the page stops the sound and keeps the place.
+  useEffect(() => () => {
+    const { now, at, until } = live.current, a = audio.current, s = steps[at];
+    a?.pause();
+    if (now === "new") return;
+    places.current[id] = now === "done" ? { step: steps.length, rest: null, done: true }
+      : { step: at, rest: now !== "run" ? rest.current : s?.kind === "play" ? a?.currentTime ?? null : Math.max(0, (until - Date.now()) / 1000), done: false };
+  }, []);                                                                  // eslint-disable-line react-hooks/exhaustive-deps
 
-  const wait = (step: "read" | "between" | "answer") => { setUntil(Date.now() + pace[step] * 1000); setNow(step); };
-  const enter = () => { const step = listeningStepAt(playsUsed(session, page.sourceId)); if (step === "play") play(1); else wait(step); };
-  function play(n: 1 | 2) {
+  function failed() { observe(id, problem ?? "failed"); setNow("problem"); }
+  function sound(place: number) {
     const a = audio.current;
-    setHearing(n); setNow("play");
     if (!a || !src || problem === "unsupported" || problem === "offline_missing") { failed(); return; }
     if (a.error) a.load();
-    a.currentTime = 0;
+    a.currentTime = place;
     void a.play().catch((e: unknown) => { if ((e as { name?: string } | null)?.name !== "AbortError") failed(); });
   }
-  function failed() { observe(page.sourceId, problem ?? "failed"); setNow("problem"); }
-  /** «Aloita osa» and «Jatka osaa» are the learner's own press: they start the run, and iOS lets the player sound later. */
-  function begin() {
-    live.current = true;
-    const a = audio.current;
-    if (a && src) { a.muted = true; void a.play().then(() => { a.pause(); a.currentTime = 0; }, () => undefined).finally(() => { a.muted = false; }); }
-    status.current?.focus({ preventScroll: true });                         // «Jatka osaa» is about to go
-    if (started) enter(); else send({ type: "PART_START", now: Date.now() });
+  /** Enters a step: a pause counts down, a stretch of the recording sounds; `resume` is where it was stopped. */
+  function enter(i: number, resume: number | null = null) {
+    const s = steps[i];
+    rest.current = null;
+    if (!s) { setAt(steps.length); setNow("done"); return; }
+    setAt(i); setNow("run");
+    if (s.kind === "play") sound(resume ?? s.from ?? 0); else setUntil(Date.now() + (resume ?? s.seconds ?? 0) * 1000);
   }
-  function stop() { live.current = false; audio.current?.pause(); status.current?.focus({ preventScroll: true }); setNow("idle"); }
-  useEffect(() => { if (started && live.current) enter(); }, [started, page.sourceId]);   // eslint-disable-line react-hooks/exhaustive-deps
-  // The pressed button, or the questions of the last recording, are gone: what happens now takes the focus in the same step.
-  useLayoutEffect(() => { if (started && live.current) status.current?.focus({ preventScroll: true }); }, [started, page.sourceId]);
-  // One step at a time: the attempt takes a new event only when the last one is saved.
+  /** The learner's own press starts or continues the recording, and iOS lets the player sound after the pauses. */
+  function press() {
+    const a = audio.current;
+    if (a && src && steps[at]?.kind !== "play") { a.muted = true; void a.play().then(() => { a.pause(); }, () => undefined).finally(() => { a.muted = false; }); }
+    status.current?.focus({ preventScroll: true });                         // the pressed button is about to go
+    enter(at, rest.current);
+  }
+  function stop() {
+    const a = audio.current;
+    rest.current = step?.kind === "play" ? a?.currentTime ?? null : Math.max(0, (until - Date.now()) / 1000);
+    a?.pause(); status.current?.focus({ preventScroll: true }); setNow("stopped");
+  }
+  // One step at a time: the attempt takes a counted hearing only when the last event is saved.
+  useEffect(() => { if (ready && queue.length > 0) { const [first, ...later] = queue; setQueue(later); send(first!); } });
+  const [, tick] = useState(0), running = now === "run" && !!step;
   useEffect(() => {
-    if (!ready) return;
-    if (queue.length > 0) { const [first, ...rest] = queue; setQueue(rest); send(first!); return; }
-    if (!onward) return;
-    setOnward(false);
-    const next = pages[pages.indexOf(page) + 1];
-    if (next) onNext(next.first); else { live.current = false; status.current?.focus({ preventScroll: true }); setNow("over"); }
-  });
-  const [, tick] = useState(0), counting = now === "read" || now === "between" || now === "answer";
-  useEffect(() => {
-    if (!counting) return;
+    if (!running) return;
     const t = setInterval(() => {
-      if (Date.now() < until) { tick(x => x + 1); return; }
-      if (now === "answer") { setUntil(Infinity); signal(); setOnward(true); } else play(now === "read" ? 1 : 2);
-    }, 250);
+      const { at, until } = live.current, s = steps[at], a = audio.current;
+      if (!s) return;
+      if (s.kind !== "play") { if (Date.now() < until) tick(x => x + 1); else enter(at + 1); }
+      else if (a && s.to != null && !a.paused && a.currentTime >= s.to - 0.25) { a.pause(); enter(at + 1); }   // the part ends in the silence before the next sentence
+    }, 200);
     return () => clearInterval(t);
-  }, [counting, now, until]);                                              // eslint-disable-line react-hooks/exhaustive-deps
-  const left = Number.isFinite(until) ? Math.max(0, Math.ceil((until - Date.now()) / 1000)) : 0;
-  const says = now === "read" ? "Lue kysymykset. Äänite alkaa pian." : now === "play" ? `Äänite soi. ${hearing}. kuuntelu.` : now === "between" ? "Kuulet äänitteen pian uudelleen."
-    : now === "answer" ? "Viimeistele vastauksesi. Sivu vaihtuu itsestään." : now === "over" ? "Kuuntelun osa päättyi." : "";
+  }, [running, at]);                                                       // eslint-disable-line react-hooks/exhaustive-deps
+
+  const numbers = (items: readonly string[]) => { const n = page.items.flatMap((x, i) => items.includes(x.id) ? [from + i] : []); return range(n[0]!, n[n.length - 1]!); };
+  const of = parts ? ` ${step?.part} / ${parts.length}` : "";
+  const says = now === "new" ? `Äänitettä ei ole vielä käynnistetty. Kuulet sen kaksi kertaa${parts ? ": ensin kokonaan, sitten osissa" : ""}.`
+    : now === "done" ? "Äänite on kuunneltu. Voit muuttaa vastauksiasi, kunnes osa päättyy."
+    : now === "stopped" ? "Äänite on pysäytetty." : now === "problem" || !step ? ""
+    : step.kind === "play" ? `Äänite soi. ${step.hearing}. kuuntelu${step.part ? `, osa${of}` : ""}.`
+    : step.kind === "answer" ? step.part ? `Vastausaika: osa${of}, ${numbers(parts![step.part - 1]!.items)}.` : "Vastausaika."
+    : step.part ? `Osa${of}. Lue ${numbers(parts![step.part - 1]!.items)}.` : at === 0 ? "Lue kysymykset. Äänite alkaa pian." : "Kuulet äänitteen pian uudelleen.";
+  const left = Math.max(0, Math.ceil((until - Date.now()) / 1000));
+  const line = (
+    <div className="run-status" data-testid="listening-run" data-now={now === "run" ? step!.kind : now} data-step={at}>
+      <div className="talk-status" ref={status} tabIndex={-1} role="status" data-testid="run-now">
+        {says && <p className="voice-status">{says}</p>}
+        {now === "problem" && <p className="voice-status warn" data-system-notice lang="uk">{recordingProblemUk(problem ?? "failed", src)} Прослуховування не витрачено.</p>}
+      </div>
+      {running && step!.kind !== "play" && <p className="talk-left" data-testid="talk-left">Aikaa {mmss(left)}</p>}
+    </div>
+  );
   return (<>
     {src && <TaskAudio context="exam" bare src={src} label={`Äänite ${page.n}`} audioRef={audio}
-      onStarted={() => { const mine = `${page.sourceId}:${hearing}`;
-        if (now !== "play" || counted.current === mine) return;
-        counted.current = mine; observe(page.sourceId, "heard");
-        if (playsUsed(session, page.sourceId) >= hearing) return;
-        setQueue(q => [...q, { type: "AUDIO_PLAYED", sourceId: page.sourceId, allowed: rules.playsAllowed, now: Date.now() }]); }}
-      onEnded={() => { if (now === "play") wait(hearing === 1 ? "between" : "answer"); }} onError={() => { if (now === "play") failed(); }} />}
-    {!started ? <>
-      {intro}
-      <div className="actions"><button type="button" className="btn" disabled={!ready} onClick={begin}>Aloita osa</button></div>
-    </> : <div data-testid="listening-run" data-now={now}>
-      <p className="muted" data-testid="run-task">Äänite {page.n} / {page.of}</p>
-      <div className="run-status">
-        <div className="talk-status" ref={status} tabIndex={-1} role="status" data-testid="run-now">
-          {says && <p className="voice-status">{says}</p>}
-          {now === "problem" && <p className="voice-status warn" data-system-notice lang="uk">{recordingProblemUk(problem ?? "failed", src)} Прослуховування не витрачено, час зупинено.</p>}
-          {now === "idle" && <p className="voice-status">Osa on keskeytetty.</p>}
-        </div>
-        {counting && <p className="talk-left" data-testid="talk-left">Aikaa {mmss(left)}</p>}
-      </div>
-      {now === "over" ? over : <>
-        <div className="actions">
-          {now === "idle" ? <button type="button" className="btn" disabled={!ready} onClick={begin}>Jatka osaa</button>
-            : <button type="button" className="btn secondary" onClick={stop}>Keskeytä</button>}
-          {now === "problem" && <>
-            <button type="button" className="btn" onClick={() => { recheck(); audio.current?.load(); play(hearing); }}>Yritä uudelleen</button>
-            <button type="button" className="btn secondary" onClick={() => wait("answer")}>Jatka ilman äänitettä</button>
-          </>}
-        </div>
-        {page.items[0]!.heading && <h2>{page.items[0]!.heading}</h2>}
-        <Questions key={page.sourceId} page={page} session={session} rules={rules} disabled={saving} send={send} from={page.first - pages[0]!.first + 1} />
+      onStarted={() => {
+        const { now, at } = live.current, hearing = steps[at]?.hearing;
+        if (now !== "run" || !hearing || counted.current >= hearing) return;
+        counted.current = hearing; observe(id, "heard");
+        if (playsUsed(session, id) < hearing) setQueue(q => [...q, { type: "AUDIO_PLAYED", sourceId: id, allowed: rules.playsAllowed, now: Date.now() }]);
+      }}
+      onEnded={() => { const { now, at } = live.current; if (now === "run" && steps[at]?.kind === "play") enter(at + 1); }}
+      onError={() => { const { now, at } = live.current; if (now === "run" && steps[at]?.kind === "play") failed(); }} />}
+    {slot ? createPortal(line, slot) : line}
+    <div className="actions">
+      {now === "new" && <button type="button" className="btn" onClick={press}>Käynnistä äänite</button>}
+      {now === "stopped" && <button type="button" className="btn" onClick={press}>Jatka äänitettä</button>}
+      {now === "run" && <button type="button" className="btn secondary" onClick={stop}>Pysäytä äänite</button>}
+      {now === "problem" && <>
+        <button type="button" className="btn" onClick={() => { recheck(); audio.current?.load(); enter(at, rest.current); }}>Yritä uudelleen</button>
+        <button type="button" className="btn secondary" onClick={() => enter(steps.length)}>Jatka ilman äänitettä</button>
       </>}
-    </div>}
+    </div>
+    <ul className="hearing-plan muted" data-testid="hearing-plan">
+      <li>Kesto vastausaikoineen noin {Math.ceil(hearingSeconds(steps, audioSecondsFor(id) ?? 0) / 60)} min.</li>
+      {parts ? parts.map((p, i) => <li key={i} aria-current={now === "run" && step?.part === i + 1 ? "step" : undefined}>Osa {i + 1}: {numbers(p.items)}, vastausaika {steps.find(x => x.kind === "answer" && x.part === i + 1)!.seconds} s</li>)
+        : <li>Kuulet koko äänitteen kaksi kertaa. Vastausaika lopuksi {steps[steps.length - 1]!.seconds} s.</li>}
+    </ul>
   </>);
 }

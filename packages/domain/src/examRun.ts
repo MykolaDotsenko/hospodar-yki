@@ -1,27 +1,30 @@
 /**
- * «Як на іспиті» (EXAM-PILLAR-01/03/04, YKI-FID-02, TZ-EXAM-07/08/11; docs/14, research/yki/28): how an attempt runs when it
- * should feel like the test day and not like a list of exercises. Pure data and pure functions; the screen only follows them.
+ * «Як на іспиті» (EXAM-PILLAR-01/03/04, YKI-FID-02, TZ-EXAM-07/08/11; docs/14, research/yki/28 and 29): how an attempt runs
+ * when it should feel like the test day and not like a list of exercises. Pure data and pure functions; the screen only
+ * follows them.
  *
- * What public sources say, and what follows here:
+ * Where each rule comes from (research/yki/29, the four practice tests of the Finnish National Agency for Education, seen
+ * on 25.12.2026 — practice tests, not the live test):
+ *  - stated there about the real test: reading 60 minutes, listening 45, writing 60; answers are saved when the time ends;
+ *    every listening task is heard twice, cannot be heard again, can be paused; in speaking there is no way back;
+ *  - seen there: a text stands with all its questions; the candidate starts each recording, which holds both hearings and
+ *    the pauses for answering — mostly first whole, then in parts with the answer time printed beside each part (10 seconds
+ *    per choice, some 20 per open answer); writing shows a word counter and a least number of words (40, 40, 70); speaking
+ *    is led by one recording from the first task to the last;
  *  - reading and writing are usually done in a classroom, listening and speaking in a language studio (OPH) → the two pairs
- *    stand together, with a break before each part. The real order of the parts is not published: this one is ours;
- *  - a text or a recording stands with all its questions, the open answer is written in the box under the task (University
- *    of Jyväskylä) → one page per source, not one question per page;
- *  - every recording of this level is heard twice and there is always time to prepare; the time stands in the task → the part
- *    runs by itself: read the questions, hear, a pause, hear again, finish the answers, next recording;
- *  - in speaking every task has its preparation and answer time, the page is changed at the signal and there is no way
- *    back → the part runs by itself from the first task to the last;
- *  - the writing part of the test before 2027 took 55 minutes (OPH, «Yleiset kielitutkinnot 30 vuotta», p. 103).
+ *    stand together, with a break before each part. The real order of the parts is not published: this one is ours.
  *
- * How many seconds each step takes in the 2027 test is not published. The numbers below are this simulator's own.
+ * The seconds for reading the questions before a recording or a part are this simulator's own.
  */
 import type { ExamItem, ExamSession, ExamSkill } from "./exam.ts";
 
 export const RUN_ORDER = Object.freeze(["reading", "writing", "listening", "speaking"] as const);
-/** The parts that run by themselves once started: no way back, no early exit from a task. */
-export const runsByItself = (skill: string): boolean => skill === "listening" || skill === "speaking";
-/** Minutes of the two parts with a clock of their own. Writing: as on paper; reading: this simulator's own figure. */
-export const RUN_MINUTES = Object.freeze({ reading: 60, writing: 55 } as const);
+/** The part that runs by itself once started: no way back, no early exit from a task. */
+export const runsByItself = (skill: string): boolean => skill === "speaking";
+/** Minutes of the three parts with a clock: what the official practice tests say of the real test (research/yki/29). */
+export const RUN_MINUTES = Object.freeze({ reading: 60, writing: 60, listening: 45 } as const);
+/** The least number of words the writing tasks of the official practice test ask for, by kind of task. */
+export const RUN_LEAST_WORDS = Object.freeze({ message: 40, formal: 40, opinion: 70 } as const);
 
 /** The same tasks in the order of the run; inside a part nothing moves. */
 export const inRunOrder = (items: readonly ExamItem[]): ExamItem[] => RUN_ORDER.flatMap(k => items.filter(i => i.skill === k));
@@ -43,22 +46,81 @@ export const pageAt = (pages: readonly RunPage[], index: number): RunPage => [..
 /** In a run a part begins only when the learner starts it; the start is kept with the attempt. */
 export const partStarted = (session: Pick<ExamSession, "partClock">, skill: ExamSkill): boolean => Boolean(session.partClock?.[skill]);
 
-/* ---------- listening: the part that plays by itself ---------- */
-export interface ListeningPace { /** To read the questions before the recording. */ read: number; /** Between the two plays. */ between: number; /** To finish the answers. */ answer: number }
+/* ---------- listening: one press starts a recording, which then runs through both hearings ---------- */
 const words = (s: string | undefined) => (s ?? "").trim().split(/\s+/).filter(Boolean).length;
 const step5 = (n: number, min: number, max: number) => Math.min(max, Math.max(min, Math.ceil(n / 5) * 5));
-/** Two words a second to read the questions and their options; five seconds per choice and twenty-five per written answer to finish. */
-export function listeningPace(items: readonly Pick<ExamItem, "kind" | "prompt" | "options">[]): ListeningPace {
-  const toRead = items.reduce((n, i) => n + words(i.prompt) + (i.kind === "choice" ? (i.options ?? []).reduce((m, o) => m + words(o), 0) : 0), 0);
-  const open = items.filter(i => i.kind === "text").length;
-  return { read: step5(toRead / 2, 15, 90), between: 10, answer: step5(10 + (items.length - open) * 5 + open * 25, 15, 120) };
+type Asked = Pick<ExamItem, "id" | "kind" | "prompt" | "options">;
+const toRead = (items: readonly Asked[]) => items.reduce((n, i) => n + words(i.prompt) + (i.kind === "choice" ? (i.options ?? []).reduce((m, o) => m + words(o), 0) : 0), 0);
+/** As printed beside the parts of the official practice test: ten seconds per choice, twenty per written answer. */
+export const answerSeconds = (items: readonly Pick<ExamItem, "kind">[]): number => items.reduce((n, i) => n + (i.kind === "text" ? 20 : 10), 0);
+
+/** A stretch of the recording heard on its own at the second hearing, with the questions answered after it. */
+export interface HearingPart { from: number; /** null = to the end of the recording. */ to: number | null; items: string[] }
+/**
+ * The parts of the second hearing, or null when the recording cannot be cut honestly and is heard twice whole. Every
+ * question needs its evidence in exactly one segment of the script and the questions must follow the recording. Two parts
+ * for up to three questions, otherwise up to three; a cut is only made between two segments, one segment after the answer
+ * where that does not run into the next answer, so the answer is not always the last thing heard.
+ */
+export function hearingParts(questions: readonly { id: string; evidence: string | null | undefined }[], segments: readonly { start: number; text: string }[]): HearingPart[] | null {
+  if (questions.length < 2 || segments.length < 2) return null;
+  const at: number[] = [];
+  for (const q of questions) {
+    const ev = q.evidence?.trim();
+    if (!ev) return null;
+    const found = segments.flatMap((s, i) => s.text.includes(ev) ? [i] : []);
+    if (found.length !== 1 || (at.length && found[0]! < at[at.length - 1]!)) return null;
+    at.push(found[0]!);
+  }
+  const gaps = at.flatMap((s, i) => i < at.length - 1 && s < at[i + 1]! ? [i] : []);   // after which question a cut may fall
+  if (gaps.length === 0) return null;
+  const most = questions.length >= 4 ? 2 : 1;
+  let best: { size: number; cuts: number[] } | null = null;
+  const consider = (cuts: number[]) => {
+    const ends = [...cuts, questions.length - 1], size = Math.max(...ends.map((e, i) => e - (i ? ends[i - 1]! : -1)));
+    if (!best || size < best.size || (size === best.size && cuts.length > best.cuts.length)) best = { size, cuts };
+  };
+  for (const a of gaps) { consider([a]); if (most === 2) for (const b of gaps) if (b > a) consider([a, b]); }
+  const cuts = best!.cuts;
+  let from = 0, first = 0;
+  return [...cuts, questions.length - 1].map((last, i) => {
+    const next = i < cuts.length ? at[last + 1]! : null;
+    const endSegment = next === null ? null : at[last]! + 1 < next ? at[last]! + 1 : at[last]!;
+    const to = endSegment === null ? null : segments[endSegment + 1]!.start;
+    const part = { from, to, items: questions.slice(first, last + 1).map(q => q.id) };
+    from = to ?? from; first = last + 1;
+    return part;
+  });
 }
-export type ListeningStep = "read" | "play" | "between" | "answer";
-/** Where a recording goes on after a break in the attempt: a play that was started is used, as in the test room. */
-export const listeningStepAt = (playsUsed: number): ListeningStep => playsUsed === 0 ? "read" : playsUsed === 1 ? "between" : "answer";
-export function listeningSeconds(items: readonly ExamItem[], audioSecondsOf: (sourceId: string) => number | null): number {
-  return runPages(items.filter(i => i.skill === "listening")).reduce((n, p) => {
-    const pace = listeningPace(p.items);
-    return n + pace.read + pace.between + pace.answer + 2 * (audioSecondsOf(p.sourceId) ?? 0);
-  }, 0);
+
+export interface HearingStep {
+  kind: "read" | "play" | "answer"; /** Countdown steps. */ seconds?: number;
+  /** Play steps: where in the recording, and which hearing. */ from?: number; to?: number | null; hearing?: 1 | 2;
+  /** From 1; absent when the whole recording is meant. */ part?: number;
+}
+/**
+ * What one press on «Toista» sets going. In parts: read the questions, the whole recording, then for each part a moment
+ * to read, the part, and the printed answer time. Twice whole: read, the recording, a short pause, the recording, the
+ * answer time.
+ */
+export function hearingSteps(items: readonly Asked[], parts: readonly HearingPart[] | null): HearingStep[] {
+  const read = step5(toRead(items) / 2, 15, 90);
+  if (!parts) return [{ kind: "read", seconds: read }, { kind: "play", from: 0, to: null, hearing: 1 }, { kind: "read", seconds: 10 },
+    { kind: "play", from: 0, to: null, hearing: 2 }, { kind: "answer", seconds: answerSeconds(items) }];
+  return [{ kind: "read", seconds: read }, { kind: "play", from: 0, to: null, hearing: 1 }, ...parts.flatMap((p, i): HearingStep[] => {
+    const own = items.filter(x => p.items.includes(x.id));
+    return [{ kind: "read", seconds: step5(toRead(own) / 2, 10, 15), part: i + 1 }, { kind: "play", from: p.from, to: p.to, hearing: 2, part: i + 1 },
+      { kind: "answer", seconds: answerSeconds(own), part: i + 1 }];
+  })];
+}
+/** Where a recording goes on after a break in the attempt: a hearing that was started is used, as in the test room. */
+export const hearingStepAt = (steps: readonly HearingStep[], playsUsed: number): number =>
+  playsUsed <= 0 ? 0 : playsUsed === 1 ? steps.findIndex(s => s.kind === "play") + 1 : steps.length;
+/** Seconds one recording takes from the press to the last answer pause. */
+export const hearingSeconds = (steps: readonly HearingStep[], audioSeconds: number): number =>
+  steps.reduce((n, s) => n + (s.kind === "play" ? (s.to ?? audioSeconds) - (s.from ?? 0) : s.seconds ?? 0), 0);
+export function listeningSeconds(items: readonly ExamItem[], audioSecondsOf: (sourceId: string) => number | null,
+  partsOf: (sourceId: string, itemIds: readonly string[]) => HearingPart[] | null = () => null): number {
+  return runPages(items.filter(i => i.skill === "listening"))
+    .reduce((n, p) => n + hearingSeconds(hearingSteps(p.items, partsOf(p.sourceId, p.items.map(i => i.id))), audioSecondsOf(p.sourceId) ?? 0), 0);
 }

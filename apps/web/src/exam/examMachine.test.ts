@@ -54,9 +54,9 @@ describe("EXAM machine (XState) over the parity-tested domain policies", () => {
     await settled(a);
     expect(a.getSnapshot().context.session!.index).toBe(first);
   });
-  it("a run like the test day (EXAM-PILLAR-01/04): a part waits for its start and only then runs its clock; no answer before it, no way back in listening, and a reload keeps the order and the started part", async () => {
+  it("a run like the test day (EXAM-PILLAR-01/04): a part waits for its start and only then runs its clock; no answer before it, a way back between the recordings, a listening part that closes when its time is over, and a reload keeps the order and the started part", async () => {
     const name = db(), a = await boot(createExamRepository(name));
-    a.send({ type: "START", blueprintId: ids[0]!, minutes: 0, now: T0, sessionId: "sess-run", practiceChoices: runChoices({ reading: 10, writing: 55 }) });
+    a.send({ type: "START", blueprintId: ids[0]!, minutes: 0, now: T0, sessionId: "sess-run", practiceChoices: runChoices({ reading: 10, writing: 60, listening: 45 }) });
     await settled(a);
     const at = () => a.getSnapshot().context, items = at().items;
     expect([...new Set(items.map(i => i.skill))]).toEqual(["reading", "writing", "listening", "speaking"]);
@@ -86,10 +86,17 @@ describe("EXAM machine (XState) over the parity-tested domain policies", () => {
     await settled(a);
     a.send({ type: "GOTO", index: listening, now: T1 + 15 * 60_000 });
     await settled(a);
-    expect(at().session!.index).toBe(listening + 1);
+    expect(at().session!.index).toBe(listening);                                                     // back to an earlier recording, as in the official practice test
+    a.send({ type: "GOTO", index: listening + 1, now: T1 + 16 * 60_000 });
+    await settled(a);
     const b = await boot(createExamRepository(name));
     expect(b.getSnapshot().context.items.map(i => i.id)).toEqual(items.map(i => i.id));
     expect([b.getSnapshot().context.session!.index, Boolean(b.getSnapshot().context.session!.partClock?.listening)]).toEqual([listening + 1, true]);
+    // The 45 minutes of the listening part run out: the part closes and speaking waits for its own start.
+    const speaking = items.findIndex(i => i.skill === "speaking");
+    a.send({ type: "TICK", now: T1 + 14 * 60_000 + 46 * 60_000, elapsedMs: 60 * 60_000 });
+    await settled(a);
+    expect([at().session!.index, at().session!.partClock?.speaking]).toEqual([speaking, undefined]);
   });
   it("C-04 / EXAM-05: slow navigation stays on the old task until verified; reload before ACK sees old task", async () => {
     const name = db(), actual = createExamRepository(name);

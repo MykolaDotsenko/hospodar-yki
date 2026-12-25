@@ -16,6 +16,7 @@
 import { type ExamItem, type ExamSession, type ExamSkill, PART_MINUTES_OPTIONS, partRemainingSeconds, type PracticeChoices } from "./exam.ts";
 import type { AttemptDetail } from "./examAudio.ts";
 import { EXAM_SKILLS } from "./examPrep.ts";
+import { RUN_MINUTES } from "./examRun.ts";
 import { spokenSeconds } from "./examSpeaking.ts";
 
 /* ---------- the two ready formats of the simulation ---------- */
@@ -47,10 +48,22 @@ export function partVolume(items: readonly ExamItem[], skill: ExamSkill, audioSe
  */
 export const simulationChoices = (partMinutes: Partial<Record<ExamSkill, number>> | null): PracticeChoices =>
   ({ plays: 2, backAllowed: true, reviewScreen: false, sectionLock: true, speakingForward: true, ...(partMinutes ? { partMinutes } : {}) });
-/** The conditions of a run like the test day (examRun.ts): reading and writing have a clock, listening and speaking run by themselves. */
-export function runChoices(minutes: { reading?: number; writing?: number }): PracticeChoices {
+/**
+ * The conditions of a run like the test day (examRun.ts): reading, listening and writing have a clock, speaking runs by
+ * itself.
+ */
+export function runChoices(minutes: { reading?: number; writing?: number; listening?: number }): PracticeChoices {
   const own = Object.fromEntries(Object.entries(minutes).filter(([, m]) => typeof m === "number")) as Partial<Record<ExamSkill, number>>;
   return { ...simulationChoices(Object.keys(own).length ? own : null), reviewScreen: true, likeExam: true };
+}
+/**
+ * The clock of the listening part: the 45 minutes stated for the real test when all recordings with both hearings fit
+ * into them with a tenth to spare (the full sets do); otherwise, and for a shorter set, the shortest practice time that
+ * leaves a quarter more than the recordings take, as the official practice test does.
+ */
+export function listeningMinutes(hearingSeconds: number, full: boolean): number {
+  if (full && hearingSeconds * 1.1 <= RUN_MINUTES.listening * 60) return RUN_MINUTES.listening;
+  return PART_MINUTES_OPTIONS.find(m => m * 60 >= hearingSeconds * 1.25) ?? PART_MINUTES_OPTIONS[PART_MINUTES_OPTIONS.length - 1]!;
 }
 
 /* ---------- the learner's own check ---------- */

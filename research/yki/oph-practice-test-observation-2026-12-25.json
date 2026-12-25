@@ -1,0 +1,91 @@
+{
+  "schema": "hospodar-oph-practice-test-observation-v1",
+  "observed_on": "2026-12-25",
+  "observer": "automated browser pass (Chromium 1366x768, Finnish locale, simulated microphone); nobody listened by ear and no real device was used",
+  "is_human_walkthrough": false,
+  "what_it_is": "The four Finnish intermediate practice tests that the Finnish National Agency for Education links from its page «Ennen YKI-testiä». They are practice tests, not the live test: no time limit, nothing is assessed, answers are deleted on closing.",
+  "rights": "Only how the screens behave and what the pages state about the real test is recorded here. No task text, recording or picture of the practice tests is stored in this repository.",
+  "entry_page": "https://www.oph.fi/fi/koulutus-ja-tutkinnot/ennen-yki-testia",
+  "tests": {
+    "reading": "https://yki-uat.inspera.com/player/?assessmentRunId=556943021&context=exam",
+    "listening": "https://yki-uat.inspera.com/player/?assessmentRunId=562180026&context=exam",
+    "writing": "https://yki-uat.inspera.com/player/?assessmentRunId=561868854&context=exam",
+    "speaking": "https://yki-uat.inspera.com/player/?assessmentRunId=562180811&context=exam"
+  },
+  "stated_about_the_real_test": {
+    "reading_minutes": 60,
+    "listening_minutes": 45,
+    "writing_minutes": 60,
+    "speaking_minutes": null,
+    "when_time_ends": "answers are saved automatically",
+    "listening": "every task is heard twice; a recording cannot be listened to again, but the playback can be paused",
+    "speaking": "the tasks are seen and heard; each task can be answered once; the next page is opened at the sound signal with one click; there is no way back to an earlier task",
+    "writing": "all three tasks must be done",
+    "look": "text size and colours can be changed from the top right corner; in speaking there is a minute for it before the test and the settings should not be changed during it"
+  },
+  "seen_in_the_practice_test": {
+    "frame": {
+      "top_bar": ["candidate id", "connection state", "messages", "options menu"],
+      "options_menu": ["go to submission page", "language of the frame: English, Swedish, Finnish", "contrast: default, inverted, yellow on black", "text size: regular, large, extra large", "hide or show remaining time"],
+      "bottom_bar": "an opening page, one numbered button per task with «not attempted» or «attempted», a closing page and a review page",
+      "arrows": "previous and next at the bottom right; in speaking only next",
+      "review_page": "says how many tasks are unattempted and lists every task with its kind; a filter shows only the unattempted ones",
+      "flag_for_later": false
+    },
+    "reading": {
+      "tasks": 8, "items": 33, "text_words_min": 44, "text_words_max": 180,
+      "layout": "the text on the left, its questions on the right, a divider between them that can be dragged; the questions scroll on their own",
+      "task_head": "task number, the kind of text in one word, one line of instruction",
+      "item_kinds": {"true_false": 11, "choice_of_three": 13, "open": 9},
+      "open_answer": "a plain three-line box under each question; some questions ask for two things",
+      "clear_choices_button": true,
+      "free_movement_between_tasks": true
+    },
+    "listening": {
+      "tasks": 8,
+      "recording_seconds": [162, 293, 385, 267, 251, 265, 101, 210],
+      "start": "the candidate presses play on each task", "candidate_presses_play": true,
+      "plays": 1, "pause": true, "seek": false, "volume": true,
+      "after_the_end": "the play button is locked",
+      "leaving_the_page": "the playback stops and can be continued from the same place",
+      "free_movement_between_tasks": true,
+      "one_recording_holds": "both hearings and the pauses for answering",
+      "formats": {"first_whole_then_in_parts": 6, "twice_whole": 2},
+      "answer_time_printed_per_part_seconds": [10, 20, 30, 40],
+      "answer_time_rule_seen": "10 seconds per true/false or choice question; 15 to 20 seconds per open question",
+      "measured_pauses": "in the four recordings measured, a pause of 12 to 17 seconds stands before a part and the pause after it is the printed answer time plus one or two seconds",
+      "item_kinds": ["true_false", "choice_of_three", "open"]
+    },
+    "writing": {
+      "tasks": 3,
+      "kinds": ["message to a friend", "message to an office", "opinion text with a choice between two topics"],
+      "minimum_words": [40, 40, 70],
+      "box": "a plain box under the task, nine lines, not resizable, no toolbar",
+      "counter": "words", "spellcheck": false, "paste_blocked_in_practice_test": false,
+      "task_points": "the message tasks list what to write as bullet points, some marked «two things»"
+    },
+    "speaking": {
+      "one_recording_runs_the_whole_test": true, "recording_seconds": 1731,
+      "candidate_starts": "one press on play at the very beginning; after that no pause and no rewind",
+      "steps": [
+        {"step": "a minute to set text size and contrast", "seconds": 60},
+        {"step": "say your family name, then your first name", "answer_seconds": 10},
+        {"step": "task 1: telling about a topic", "prep_seconds": 60, "answer_seconds": 90},
+        {"step": "task 2: two conversations of six turns each; the partner is heard, the own turn is described in brackets", "answer_seconds_per_turn": [10, 15, 20, 25]},
+        {"step": "task 3: five situations; each is read, then heard, then answered", "read_seconds": 22, "answer_seconds_per_situation": [20, 25, 30]},
+        {"step": "task 4: opinion on one of two topics", "prep_seconds": 120, "answer_seconds": 120},
+        {"step": "say your first and family name", "answer_seconds": 10}
+      ],
+      "back": false,
+      "recording_widget_shown_in_practice_test": false
+    }
+  },
+  "not_shown_by_the_practice_test": [
+    "the order of the four parts on the test day",
+    "how the remaining time looks and warns in the live test (the practice test has no time limit)",
+    "how the live speaking test records the voice and whether a microphone check precedes it",
+    "whether pasting is blocked on the test centre's computer",
+    "the length of the speaking part as a stated figure",
+    "how many tasks and questions the live test has"
+  ]
+}

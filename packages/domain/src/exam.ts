@@ -25,6 +25,8 @@ export interface ExamItem {
   requiredPoints?: string[];
   /** Speaking tasks of the exam-only bank: what kind of task it is (its practice windows follow from it, examSpeaking.ts). */
   taskKind?: "narrative" | "dialogue" | "situations" | "opinion";
+  /** Writing tasks of the exam-only bank: a message to someone close, a message to an office or a firm, an opinion. */
+  textKind?: "message" | "formal" | "opinion";
   /** A conversation turn whose partner is heard: the recording, and its words for the time after the attempt or a recording that cannot play. */
   line?: { text_fi: string; path: string; seconds: number; origin: "synthetic" | "human" };
 }

@@ -14,7 +14,7 @@ import type { ExamHistoryRecord, ExamRepository } from "../storage/examRepositor
 import type { VoiceStore } from "../storage/voiceStore.ts";
 import { ExamVoice, useVerifiedClip } from "./ExamVoice.tsx";
 import { ExamFidelity } from "./ExamFidelity.tsx";
-import { countUk, daysBetween, daysUk } from "../ui/formatUk.ts";
+import { countUk, dateUk, daysBetween, daysUk } from "../ui/formatUk.ts";
 import { ExamDeviceCheck } from "./ExamDeviceCheck.tsx";
 import { ThresholdRoute } from "../ui/MissionChrome.tsx";
 import { TaskAudio } from "../ui/TaskAudio.tsx";
@@ -24,7 +24,7 @@ import { ExamSourceReview } from "./ExamReview.tsx";
 import { recordingNextTimeUk, recordingProblemUk, useRecordingProblem } from "../ui/recording.ts";
 import { backToRow } from "../ui/stepStart.ts";
 import { examProfileFile, examProfiles, pinOf, profileById } from "../content/examProfiles.ts";
-import { endsPart, examProfileHash, isPartClosed, partRemainingSeconds, PART_MINUTES_OPTIONS, playsUsed, profileAvailability, resolveExamRules, ruleValueUk, PRACTICE_PLAY_OPTIONS, type ExamProfile, type ExamRules, type PracticeChoices } from "@hospodar/domain";
+import { endsPart, examProfileHash, isPartClosed, partRemainingSeconds, PART_MINUTES_OPTIONS, playsUsed, PRACTICE_TEST_SEEN_ON, RUN_MINUTES, profileAvailability, resolveExamRules, ruleValueUk, PRACTICE_PLAY_OPTIONS, type ExamProfile, type ExamRules, type PracticeChoices } from "@hospodar/domain";
 import { examInstructions, type ExamInstructions } from "@hospodar/domain";
 import { InstructionsAgain, InstructionsMeaning, InstructionsScreen } from "./ExamInstructions.tsx";
 import { ExamLook } from "./ExamLook.tsx";
@@ -455,13 +455,18 @@ function PossibleAnswer({ text }: { text: string }) {
   );
 }
 
-/** What makes the timed formats like the test day, and which of it is known: only for the parts in hand. The rest of the course stands in «Ohjeet». */
+/**
+ * What makes the timed formats like the test day, and where it comes from: only for the parts in hand. What the practice
+ * tests of the Finnish National Agency for Education say or show (research/yki/29) is named as theirs, with the day they
+ * were looked at; a practice test is not the live test. The rest of the course stands in «Ohjeet».
+ */
 function RunFacts({ parts }: { parts: readonly ExamSkill[] }) {
   const has = (k: ExamSkill) => parts.includes(k), several = parts.length > 1;
-  const known = [has("listening") && "запис звучить двічі", has("speaking") && "у говорінні назад не повернутися", has("writing") && "на письмо до 2027 року давали 55 хвилин"].filter(Boolean).join("; ");
-  const flows = has("listening") && has("speaking") ? "аудіювання й говоріння йдуть самі" : has("listening") ? "аудіювання йде саме" : has("speaking") ? "говоріння йде саме" : "";
+  const times = [has("reading") && `читання ${RUN_MINUTES.reading} хв`, has("listening") && `аудіювання ${RUN_MINUTES.listening}`, has("writing") && `письмо ${RUN_MINUTES.writing}`].filter(Boolean).join(", ");
+  const known = [times, has("listening") && "кожен запис вмикаєш ти, він звучить двічі", has("speaking") && "у говорінні назад не повернутися"].filter(Boolean).join("; ");
   return (
-    <p className="muted" data-testid="run-facts"><strong>Повна й середня — як на іспиті:</strong> {[several ? "частини починаєш ти, між ними є перерва" : "", flows || "час іде від початку частини"].filter(Boolean).join("; ")}.{known && ` Відомо із джерел YKI: ${known}.`} {several ? "Інший час і порядок частин ще не опубліковано, тут вони наші." : "Інший час ще не опубліковано, тут він наш."} Це незалежна симуляція, не офіційний YKI.</p>
+    <p className="muted" data-testid="run-facts"><strong>Повна й середня — як на іспиті:</strong> {[several ? "частини починаєш ти, між ними є перерва" : "", has("speaking") ? "говоріння йде саме" : "час іде від початку частини"].filter(Boolean).join("; ")}.
+      {known && ` За тренувальними тестами OPH (переглянуто ${dateUk(PRACTICE_TEST_SEEN_ON)}): ${known}.`} {several ? "Порядок частин і час середньої — наші." : "Час середньої — наш."} Це незалежна симуляція, не офіційний YKI.</p>
   );
 }
 
@@ -691,12 +696,13 @@ function NewRehearsal({ busy, buttonRef, onNew, onHome, ownTexts, ownVoices, pac
 function ExamRulesList({ rules }: { rules: ExamRules }) {
   return (
     <details className="exam-rules" data-system-notice lang="uk" data-testid="exam-rules">
-      <summary>Правила цієї спроби: {rules.verified} з {rules.rules.length} підтверджено, {rules.practice} тренувальних</summary>
+      <summary>Правила цієї спроби: {rules.verified} з {rules.rules.length} підтверджено, {rules.practice} тренувальних{rules.seen > 0 && ` (з них ${rules.seen} — як у тренувальному тесті Управління освіти)`}</summary>
       <ul>
         {rules.rules.map(r => (
           <li key={r.parameter} data-rule={r.parameter} data-status={r.status}>
             <strong>{r.label_uk}:</strong> {ruleValueUk(r)} —{" "}
-            {r.status === "practice" ? (r.chosen ? "тренувальне правило, яке ти обрав(ла) перед стартом" : "тренувальне правило: у справжньому іспиті 2027 може бути інакше (не підтверджено)")
+            {r.status === "practice" ? (r.seen ? `тренувальне правило: так у тренувальному тесті Управління освіти Фінляндії (переглянуто ${dateUk(r.seen)}); у справжньому іспиті 2027 може бути інакше`
+              : r.chosen ? "тренувальне правило, яке ти обрав(ла) перед стартом" : "тренувальне правило: у справжньому іспиті 2027 може бути інакше (не підтверджено)")
               : r.applied ? `спостережено в демо OPH ${r.observed_on}` : `спостережено в демо OPH ${r.observed_on}, симулятор ще не відтворює — діє тренувальне`}
           </li>
         ))}

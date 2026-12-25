@@ -15,7 +15,7 @@ const cues = import.meta.glob("../../../../assets/audio/long/b1/*.vtt", { query:
 const measured = (starts as unknown as { recordings: Record<string, { audio_sha256: string; starts: number[] }> }).recordings;
 
 /** Known starts of the script's segments: measured in the exam recordings, or the subtitle cues of the two older ones. */
-function startsOf(l: ReturnType<typeof examListening>): number[] {
+export function startsOf(l: ReturnType<typeof examListening>): number[] {
   if (!l) return [];
   const m = measured[l.id];
   if (m) return m.audio_sha256 === l.sha256 ? m.starts : [];

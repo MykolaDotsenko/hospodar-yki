@@ -25,7 +25,7 @@ describe("speaking as in the exam: preparation → signal → recording → resp
     expect(speakingWindows(null, { taskKind: "dialogue", line })).toEqual({ prepSeconds: 0, responseSeconds: 20, source: "practice" });
     expect(speakingWindows(demo(true), { taskKind: "dialogue", line })).toEqual({ prepSeconds: 0, responseSeconds: 90, source: "profile" });
     expect(speakingWindows(null, {})).toEqual({ ...PRACTICE_SPEAKING_WINDOWS, source: "practice" });     // the older mini sets name no kind
-    expect([spokenSeconds({ taskKind: "opinion" }), spokenSeconds({ taskKind: "dialogue", line })]).toEqual([150, 24.5]);
+    expect([spokenSeconds({ taskKind: "opinion" }), spokenSeconds({ taskKind: "dialogue", line })]).toEqual([240, 24.5]);                 // an opinion: two minutes to prepare and two to speak, as in the official practice test
   });
   it("phases follow the clock: preparation, then response, then over; seconds count down", () => {
     const w = { prepSeconds: 30, responseSeconds: 60 };
