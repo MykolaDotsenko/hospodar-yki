@@ -16,6 +16,8 @@ import { PRACTICE_KINDS, practiceCards } from "./practice.ts";
 import { briefSets } from "./briefs.ts";
 import { toldSets } from "./toldStories.ts";
 import { callSets } from "./phoneCalls.ts";
+import { dealSets } from "./deals.ts";
+import { matters } from "./matters.ts";
 import { harderWritingTasks, writingTasks } from "./examTasks.ts";
 import { harderSpeakingTasks, speakingTasks } from "./speakingTasks.ts";
 import { twiceSets } from "./listenTwice.ts";
@@ -50,7 +52,7 @@ const LIFE: Record<PlaceId, { goal_uk: string; deed_uk: string }> = {
   society: { goal_uk: "Впоратися з офіційними справами: Kela, курси, онлайн-послуги міста.", deed_uk: "Відкрий сайт свого міста фінською й знайди одну сторінку, яка тобі справді потрібна." },
 };
 
-export type QuestView = "reading" | "listening" | "dialogue" | "writing" | "practice" | "external" | "pictures" | "scenes" | "longread" | "briefs" | "told" | "calls" | "tasktext" | "taskspeak" | "twice";
+export type QuestView = "reading" | "listening" | "dialogue" | "writing" | "practice" | "external" | "pictures" | "scenes" | "longread" | "briefs" | "told" | "calls" | "deals" | "matters" | "tasktext" | "taskspeak" | "twice";
 export interface Quest { view: QuestView; itemId: string; kindUk: string; title: string; titleLang: "fi" | "uk"; practiceKind?: PracticeKind; count?: number;
   /** The scenes of one filmed conversation, in order: one row opens the next of them. */ sceneIds?: string[];
   /** Where the place lists it: one of the four exam parts, the phrase cards of no single part, or photo/voice/source missions. */ part: PlacePart;
@@ -126,6 +128,18 @@ for (const s of callSets) {
   const p = placeOfTheme(s.place); if (!p) continue;
   indexItems.push({ itemId: s.id, place: p, mission: true });
   questsBy.get(p)!.push({ view: "calls", part: "speaking", itemId: s.id, kindUk: "Розмова телефоном", title: s.title_uk, titleLang: "uk" });
+}
+/** «Домовитися»: one set of talks with an own card per theme, under speaking; a mission record too, and never a step of «Ціла справа». */
+for (const s of dealSets) {
+  const p = placeOfTheme(s.place); if (!p) continue;
+  indexItems.push({ itemId: s.id, place: p, mission: true });
+  questsBy.get(p)!.push({ view: "deals", part: "speaking", itemId: s.id, kindUk: "Домовитися", title: s.title_uk, titleLang: "uk" });
+}
+/** «Справа на 20 хвилин»: one long matter in the themes that have one; it holds all four skills together and stands under speaking. */
+for (const m of matters) {
+  const p = placeOfTheme(m.place); if (!p) continue;
+  indexItems.push({ itemId: m.id, place: p, mission: true });
+  questsBy.get(p)!.push({ view: "matters", part: "speaking", itemId: m.id, kindUk: "Справа на 20 хвилин", title: m.title_uk, titleLang: "uk" });
 }
 /** «Розкажи, як було»: one story per theme, under speaking; a mission record too, and never a step of «Ціла справа». */
 for (const s of toldSets) {

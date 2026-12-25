@@ -162,7 +162,7 @@ test("Spaced retrieval of grammar choices: a wrong tense choice returns the next
   await page.getByRole("button", { name: "До списку карток" }).click();
   await page.getByRole("button", { name: "На головну" }).click();
   await page.getByRole("button", { name: "Мій прогрес" }).click();
-  await expect(page.locator(".skill-lines li").filter({ has: page.locator("strong", { hasText: /^Читання$/ }) }))
+  await expect(page.getByTestId("skill-totals").locator("> li").filter({ has: page.locator("strong", { hasText: /^Читання$/ }) }))
     .toContainText("1 з 2 перевірених відповідей правильні; 2 без оцінки");          // two first answers scored; the two repeats are not
 });
 
@@ -295,7 +295,7 @@ test("graduated task sequencing: after a saved reaction card, the same situation
 
   await page.goto("./");
   await page.getByRole("button", { name: "Мій прогрес" }).click();
-  await expect(page.locator(".skill-lines li").filter({ has: page.locator("strong", { hasText: /^Говоріння$/ }) })).toContainText("без оцінки");
+  await expect(page.getByTestId("skill-totals").locator("> li").filter({ has: page.locator("strong", { hasText: /^Говоріння$/ }) })).toContainText("без оцінки");
 });
 
 test("interlocutor change stopped before the first save says nothing was saved and names the typed reply it did not keep; the section does not just vanish", async ({ page }) => {

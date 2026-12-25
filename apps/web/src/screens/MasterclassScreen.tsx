@@ -12,6 +12,8 @@ import { UkWithFi } from "../ui/UkWithFi.tsx";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 import { useSubScreen } from "../ui/useSubScreen.ts";
 import { OwnTextLook } from "../ui/OwnTextLook.tsx";
+import { TaskKind } from "../ui/TaskKind.tsx";
+import { levelOf } from "../content/taskLabels.ts";
 
 type Snap = { state: LearnerState; revision: number };
 const JUDGE_UK: Record<MasterclassJudgement, string> = { same: "Те саме за змістом", partly: "Частково", different: "Інакше" };
@@ -43,7 +45,7 @@ export function MasterclassScreen({ repository, snapshot, onSaved, onHome, onLis
         {masterclasses.map((m, i) => (
           <li key={m.id}><button type="button" className="choice" data-opens={`lesson:${m.id}`} onClick={() => setOpen(m)}>
             <span lang="fi">{i + 1}. {m.title_fi}</span>
-            <small>{MASTERCLASS_SKILL_UK[m.skill]} · <UkWithFi text={m.goal_uk} /> · {m.id in masterclassDrafts.read() ? "незавершений — продовжиться з того самого місця" : done.has(`${m.id}-transfer`) ? "уже пройдено" : "ще не пройдено"}</small>
+            <small>{MASTERCLASS_SKILL_UK[m.skill]} · {levelOf(m.id)} · <UkWithFi text={m.goal_uk} /> · {m.id in masterclassDrafts.read() ? "незавершений — продовжиться з того самого місця" : done.has(`${m.id}-transfer`) ? "уже пройдено" : "ще не пройдено"}</small>
           </button></li>
         ))}
       </ul>
@@ -116,8 +118,9 @@ function MasterclassRun({ m, repository, snapshot, onSaved, onListening, onNext,
 
   return (
     <section className="panel" data-accent={accent(m)} aria-labelledby="mc-run">
-      <Eyebrow accent={accent(m)}>Майстер-клас · {MASTERCLASS_SKILL_UK[m.skill]} · {m.level}</Eyebrow>
+      <Eyebrow accent={accent(m)}>Майстер-клас · {MASTERCLASS_SKILL_UK[m.skill]}</Eyebrow>
       <h1 id="mc-run" lang="fi">{m.title_fi}</h1>
+      <TaskKind id={m.id} answered={s.phase === "done"} />
       <ThresholdRoute steps={STEPS} current={STEP_INDEX[s.phase]} accent={accent(m)} />
       <TrustNote of={m} />
       {kept && !saved && <p className="feedback" role="status" data-testid="lesson-restored">Незавершений урок відновлено з цього пристрою — з того самого кроку; дані відповіді не змінюються.</p>}

@@ -16,6 +16,7 @@ import { OwnSpeechText } from "../ui/OwnSpeechText.tsx";
 import { OwnTextLook } from "../ui/OwnTextLook.tsx";
 import { voicesOfFolder } from "../content/readers.ts";
 import { startStep } from "../ui/stepStart.ts";
+import { TaskKind } from "../ui/TaskKind.tsx";
 
 /** An own take is cut off after three minutes: long enough for any of these answers. */
 const TAKE_MAX_MS = 180_000;
@@ -118,6 +119,7 @@ export function TaskSpeakRun({ set, mode, preview, onExit, exitLabel = "До с�
       {preview && <p className="reviewer-banner" role="note">Перегляд для рецензента. Відповіді не зберігаються.</p>}
       <p className="eyebrow">{COPY.crumb}</p>
       <h1 id="tt-title" ref={heading} tabIndex={-1}>{TITLE[phase]}</h1>
+      <TaskKind id={set.id} />
       {learner && kept && saveState !== "saved" && <p className="feedback" role="status" data-testid="lesson-restored">Незавершене завдання відновлено з цього пристрою — з того самого місця. Записи голосу не зберігаються.</p>}
       {draftError && <p className="feedback warn" role="alert">{draftError}</p>}
 

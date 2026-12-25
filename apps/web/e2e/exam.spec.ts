@@ -148,7 +148,7 @@ test("EXAM practice timer is labelled unofficial and visible; LEARN progress is 
   await page.goto("./");
   await page.getByRole("button", { name: "Мій прогрес" }).click();
   for (const skill of ["Читання", "Аудіювання", "Письмо", "Говоріння"])
-    await expect(page.locator(".skill-lines li").filter({ has: page.locator("strong", { hasText: new RegExp(`^${skill}$`) }) })).toContainText("Ще не тренувалося");
+    await expect(page.getByTestId("skill-totals").locator("> li").filter({ has: page.locator("strong", { hasText: new RegExp(`^${skill}$`) }) })).toContainText("Ще не тренувалося");
 });
 
 test("EXAM-03 subtest (speaking only) + draft autosave survives reload without navigation + EXAM-09 history after finish", async ({ page }) => {

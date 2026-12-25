@@ -54,7 +54,7 @@ test("IV-REQ-04: learner-started audio first; no text or key before answering; k
   await expect(page.getByText(/Самостійні відповіді записано окремо/)).toBeVisible();
   await page.goto("./");
   await page.getByRole("button", { name: "Мій прогрес" }).click();
-  await expect(page.locator(".skill-lines li", { hasText: "Аудіювання" })).toContainText("з 4 перевірених відповідей правильні; 0 без оцінки");
+  await expect(page.getByTestId("skill-totals").locator("> li", { hasText: "Аудіювання" })).toContainText("з 4 перевірених відповідей правильні; 0 без оцінки");
 });
 
 test("a recording listened to again is practice: no second «Правильно» first answer, a repeat note, and the scored count stays the first listen (LE-01)", async ({ page }) => {
@@ -68,7 +68,7 @@ test("a recording listened to again is practice: no second «Правильно�
   const listeningLine = async () => {
     await page.goto("./");
     await page.getByRole("button", { name: "Мій прогрес" }).click();
-    return page.locator(".skill-lines li", { hasText: "Аудіювання" });
+    return page.getByTestId("skill-totals").locator("> li", { hasText: "Аудіювання" });
   };
   await listenOnce();
   await expect(page.getByText(/Самостійні відповіді записано окремо/)).toBeVisible();
@@ -118,7 +118,7 @@ test("mediation after listening: explain what you heard to a friend without Finn
   await page.goto("./");
   await page.getByRole("button", { name: "Мій прогрес" }).click();
   // The relay is kept as ungraded listening evidence; the four checked answers stay exactly as they were.
-  await expect(page.locator(".skill-lines li", { hasText: "Аудіювання" })).toContainText("з 4 перевірених відповідей правильні; 1 без оцінки");
+  await expect(page.getByTestId("skill-totals").locator("> li", { hasText: "Аудіювання" })).toContainText("з 4 перевірених відповідей правильні; 1 без оцінки");
 });
 
 test("the fairy tale read by a person: its text comes after the answers as whole paragraphs, without the marks of its plain-text edition, with explained words", async ({ page }) => {
@@ -178,7 +178,7 @@ test("glosses in a listening transcript: none before the own answers, not even i
   await expect(page.getByText(/Самостійні відповіді записано окремо/)).toBeVisible();          // a gloss after the answers changes none of them
   await page.goto("./");
   await page.getByRole("button", { name: "Мій прогрес" }).click();
-  await expect(page.locator(".skill-lines li", { hasText: "Аудіювання" })).toContainText("з 4 перевірених відповідей правильні; 0 без оцінки");
+  await expect(page.getByTestId("skill-totals").locator("> li", { hasText: "Аудіювання" })).toContainText("з 4 перевірених відповідей правильні; 0 без оцінки");
 
   // The transcript as support before the answers carries no glosses: the words come only after the own answers.
   await page.goto("./");
@@ -202,7 +202,7 @@ test("support before answering (transcript) is allowed for accessibility but sav
   await expect(page.getByText(/збережено без оцінки/)).toBeVisible();
   await page.goto("./");
   await page.getByRole("button", { name: "Мій прогрес" }).click();
-  await expect(page.locator(".skill-lines li", { hasText: "Аудіювання" })).toContainText("0 з 0 перевірених відповідей правильні; 4 без оцінки");
+  await expect(page.getByTestId("skill-totals").locator("> li", { hasText: "Аудіювання" })).toContainText("0 з 0 перевірених відповідей правильні; 4 без оцінки");
 });
 
 test("slower speed keeps pitch and marks the attempt as supported", async ({ page }) => {
@@ -230,7 +230,7 @@ test("strategic audio notes: optional own notes while listening and answering, b
   await expect(page.getByText(/Самостійні відповіді записано окремо/)).toBeVisible();          // own notes are not "support"
   await page.goto("./");
   await page.getByRole("button", { name: "Мій прогрес" }).click();
-  await expect(page.locator(".skill-lines li", { hasText: "Аудіювання" })).toContainText("з 4 перевірених відповідей правильні; 0 без оцінки");
+  await expect(page.getByTestId("skill-totals").locator("> li", { hasText: "Аудіювання" })).toContainText("з 4 перевірених відповідей правильні; 0 без оцінки");
 });
 
 test("saved theme recording (CURATED-09): a place's notice is a listening lesson; text and the slower recording only after the answers", async ({ page }) => {
@@ -471,7 +471,7 @@ test("listening in parts (UIO-02): chosen before the first answer; the recording
   await expect(page.getByText(/Самостійні відповіді записано окремо для аудіювання/)).toBeVisible();   // not «з підтримкою»
   await page.goto("./");
   await page.getByRole("button", { name: "Мій прогрес" }).click();
-  await expect(page.locator(".skill-lines li", { hasText: "Аудіювання" })).toContainText("з 4 перевірених відповідей правильні; 0 без оцінки");
+  await expect(page.getByTestId("skill-totals").locator("> li", { hasText: "Аудіювання" })).toContainText("з 4 перевірених відповідей правильні; 0 без оцінки");
 });
 
 test("listening in parts: a real playback stops by itself in the pause after the part and keeps its position (Chromium decodes the recording)", async ({ page, browserName }) => {
@@ -561,7 +561,7 @@ test("a missed answer sends the ear back to its place first (IV-04, prompted-sel
   await expect(page.getByText(/Самостійні відповіді записано окремо/)).toBeVisible();
   await page.goto("./");
   await page.getByRole("button", { name: "Мій прогрес" }).click();
-  await expect(page.locator(".skill-lines li", { hasText: "Аудіювання" })).toContainText(`${hits} з 4 перевірених відповідей`);
+  await expect(page.getByTestId("skill-totals").locator("> li", { hasText: "Аудіювання" })).toContainText(`${hits} з 4 перевірених відповідей`);
 });
 
 test("starting the recording again while a question is open keeps the choice already made; only sending it moves on", async ({ page }) => {

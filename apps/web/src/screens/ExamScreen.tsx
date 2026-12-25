@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { createActor, type SnapshotFrom } from "xstate";
-import { reviewNote, sourceReview } from "@hospodar/domain";
+import { examKinds, reviewNote, sourceReview } from "@hospodar/domain";
 import { answerGroups, taskPinOf, tasksUnknown, remainingSeconds, scoreAttempt, audioStateOf, type RecordingObservation, type RecordingProblemState, PRACTICE_LIMITS_MINUTES, type ExamItem, type ExamSession, type ExamSkill, type SpeakingReceipt, voiceEvidenceOf, localDate, preferredBlueprint, repeatedSkills, retestPlan, setStatuses, usesUpRetest, speakingWindows, devicesPending, type DeviceResults } from "@hospodar/domain";
 import { createExamMachine } from "../exam/examMachine.ts";
 import { audioSecondsFor, audioUrlFor, examBlueprints, examContentVersion, exampleAnswerFor, itemsFor, modelAnswerFor, setSizeOf } from "../content/exam.ts";
@@ -40,6 +40,7 @@ import { readyFormats } from "../content/simulation.ts";
 import { backFrom, inRunOrder, examReport, ownMarksOf, withOwnMark, type OwnMarks, type RaterReview } from "@hospodar/domain";
 import { YkiAudioGuide } from "./YkiAudioGuide.tsx";
 import { debouncedSave } from "../ui/leaveFlush.ts";
+import { examLabelOf } from "../content/examLabels.ts";
 
 /** The Finnish instructions of an attempt, or of the choices on the set-up screen: the same data gives the same sentences. */
 const instructionsOf = (items: readonly ExamItem[], profile: ExamProfile | null, choices: PracticeChoices | null, minutes: number): ExamInstructions =>
@@ -329,6 +330,7 @@ function ExamResults({ items, session, repository, voiceStore, heading, error, b
     saves.current = saves.current.then(() => repository.saveOwnMarks(session.sessionId, next)).then(() => setMarksError(null), (e: unknown) => setMarksError((e as { code?: string }).code ?? "SAVE_FAILED"));
   };
   const report = useMemo(() => examReport(items, session, r.details, marks, session.practiceChoices?.partMinutes), [items, session, r, marks]);
+  const kinds = useMemo(() => (["reading", "listening"] as const).map(skill => ({ skill, rows: examKinds(items, r.details, examLabelOf, skill) })), [items, r]);
   const human = Object.fromEntries((["writing", "speaking"] as const).map(k => [k, (review?.items ?? []).flatMap(n => n.level && items.find(i => i.id === n.id)?.skill === k ? [levelUk(n.level)] : [])]));
   const plan = history ? retestPlan(history, examBlueprints.map(b => b.id), localDate(), setSizeOf) : null;
   const titleOf = (id: string | null | undefined) => examBlueprints.find(b => b.id === id)?.title_uk ?? "";
@@ -348,7 +350,7 @@ function ExamResults({ items, session, repository, voiceStore, heading, error, b
       <p className="eyebrow">03 · Симуляція YKI · <span lang="fi">harjoituskoe</span></p>
       <h1 id="ex-res" ref={heading} tabIndex={-1}><span lang="fi">Tulokset</span> · Результати</h1>
       <RecheckDue repository={repository} onJump={() => { newRehearsal.current?.scrollIntoView({ block: "center" }); newRehearsal.current?.focus(); }} />
-      <ExamReport report={report} human={human} onCheck={check} onImprove={onImprove} problems={[...new Set(r.details.flatMap(d => d.problem ? [d.problem] : []))]}>
+      <ExamReport report={report} kinds={kinds} human={human} onCheck={check} onImprove={onImprove} problems={[...new Set(r.details.flatMap(d => d.problem ? [d.problem] : []))]}>
         {plan?.retestOn && !plan.noneLeft && <p data-testid="exam-next-retest">Повторна перевірка на незнайомому наборі ({titleOf(plan.unseenBlueprint)}) — з {uaDate(plan.retestOn)}, через 14 днів.</p>}
         {plan?.noneLeft && <p className="muted" data-testid="exam-next-retest">Незнайомих наборів для цих навичок більше немає; повторна симуляція покаже знайомі завдання.</p>}
       </ExamReport>

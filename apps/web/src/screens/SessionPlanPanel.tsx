@@ -20,7 +20,7 @@ import { checkDaysUk, countUk, turnUk } from "../ui/formatUk.ts";
 /** A plan lives only in memory for this page visit (MOT-11: nothing about it is stored without consent). */
 /** `course`: the unit the learner goes from while «Курс за темами» leads the new tasks (goals.ts), null when it does not. */
 export interface ActiveSession { plan: SessionPlan; choice: SessionChoice; course: { at: string | null } | null }
-export type PlanTarget = "meaning" | "discovery" | "sounds" | "voices" | "briefs" | "told" | "calls" | "tasktext" | "letter" | "general" | "taskspeak" | "twice" | "packs" | "views" | "thought" | "fast" | "stance" | "listeners" | "scenes" | "longread" | "reading" | "listening" | "writing" | "dialogue" | "practice" | "mission" | "retention" | "workshop" | "external" | "pictures";
+export type PlanTarget = "meaning" | "discovery" | "sounds" | "voices" | "briefs" | "told" | "calls" | "deals" | "matters" | "tasktext" | "letter" | "general" | "taskspeak" | "twice" | "packs" | "views" | "thought" | "fast" | "stance" | "listeners" | "scenes" | "longread" | "reading" | "listening" | "writing" | "dialogue" | "practice" | "mission" | "retention" | "workshop" | "external" | "pictures";
 
 const KIND_UK: Record<SessionBlock["kind"], string> = { review: "Повторення", weak_spot: "Слабке місце", new_task: "Нова справа" };
 const placeTitle = (id: PlaceId | null) => (id ? places.find(p => p.id === id)?.title_uk ?? null : null);

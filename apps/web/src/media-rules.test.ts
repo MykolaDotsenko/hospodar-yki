@@ -51,6 +51,9 @@ const RAW: { file: string; tag: "audio" | "video"; context: MediaContext; e2e: s
   { file: "ui/ListenOnce.tsx", tag: "audio", context: "learn-task", e2e: `${E2E} listening twice`, why: "no player controls; one listening from beginning to end at the usual speed, started, paused and continued only by the learner's button" },
   { file: "screens/CallRun.tsx", tag: "audio", context: "learn-task", e2e: `${E2E} phone call`, why: "no controls; the partner of a phone call: one line after another at the usual speed, each after the learner's own «Готово» or at the end of the practice window the learner has chosen" },
   { file: "screens/CallRun.tsx", tag: "audio", context: "own-recording", e2e: "", why: "the own answers of a phone call, heard again once it is over, on request, only in the tab" },
+  { file: "screens/DealTalk.tsx", tag: "audio", context: "learn-task", e2e: `${E2E} agreeing`, why: "no controls; the partner of a branching talk: one line at the usual speed, the next one only after the learner's own answer and decision" },
+  { file: "screens/DealTalk.tsx", tag: "audio", context: "own-recording", e2e: "", why: "the own answers of a talk, heard again once it is over, on request, only in the tab" },
+  { file: "screens/MatterRun.tsx", tag: "audio", context: "own-recording", e2e: "", why: "the own answer from the other side or the matter told from memory, heard before three questions about it, on request, only in the tab" },
   { file: "screens/TaskSpeakRun.tsx", tag: "audio", context: "own-recording", e2e: "", why: "the own answer to a speaking task, heard to see whether everything asked for is in it, on request, only in the tab" },
   { file: "screens/TwoListenersRun.tsx", tag: "audio", context: "own-recording", e2e: "", why: "the own answers to two listeners, heard to see how each was spoken to and what each was told, on request, only in the tab" },
   { file: "ui/OwnTake.tsx", tag: "audio", context: "own-recording", e2e: "", why: "the learner's own take (an echo phrase, a spoken practice answer, a role-play), played back on request, only in the tab" },
@@ -96,6 +99,7 @@ const TASK_PLAYERS: { file: string; contexts: MediaContext[]; e2e: string; count
   // a whole sentence in two voices: the meaning, then its missing words, by ear at the usual speed; slower after the key (VoiceButtons)
   { file: "screens/VoiceRun.tsx", contexts: ["learn-task"], e2e: `${E2E} one sentence in two voices` },
   // a voicemail, notice, news item or advertisement: at the usual speed until its answers; whole and at any speed beside its text
+  { file: "screens/MatterRun.tsx", contexts: ["learn-task"], e2e: `${E2E} agreeing`, count: 1 },
   { file: "screens/BriefRun.tsx", contexts: ["learn-task", "learn-after"], e2e: `${E2E} short recordings`, count: 2 },
   // a told story: at the usual speed until its order is answered; whole and at any speed beside its text
   { file: "screens/ToldRun.tsx", contexts: ["learn-task", "learn-after"], e2e: `${E2E} told stories`, count: 2 },
@@ -110,6 +114,7 @@ const PLAY_CALLS: Record<string, RegExp> = {
   "screens/DictoglossRun.tsx": /function play\(\)[\s\S]*?a\.play\(\)/,
   "ui/EchoPlayer.tsx": /function play\(\)[\s\S]*?a\.play\(\)/,
   "ui/VoiceButtons.tsx": /function play\(id[\s\S]*?a\.play\(\)/,
+  "screens/DealTalk.tsx": /function play\(id: string\)[\s\S]*?a\.play\(\)/,
   "screens/CallRun.tsx": /function play\(i: number\)[\s\S]*?a\.play\(\)/,
   // the conversation of the simulation: the learner's press starts it, each later line follows the own answer
   "screens/ExamTalk.tsx": /function playLine\(\)[\s\S]*?a\.play\(\)/,
@@ -160,6 +165,7 @@ describe("media rules on every screen with audio or video (docs/29 stage 3)", ()
     expect(read("screens/DictoglossRun.tsx")).toMatch(/onClick=\{play\}/);
     expect(read("ui/EchoPlayer.tsx")).toMatch(/onClick=\{play\}/);
     expect(read("screens/CallRun.tsx").match(/\bplay\(at(?: \+ 1)?\)/g)).toHaveLength(4);                              // the start, the next line, once more, after a failure: each from a button of the call
+    expect(read("screens/DealTalk.tsx").match(/\bplay\([^)]*\)/g)).toHaveLength(8);                                       // its definition, a.play(), the next line after the own answer or decision, the start, going on, once more, after a failure
     expect(read("screens/ExamTalk.tsx").match(/\bplayLine\b/g)).toHaveLength(4);                                          // its definition, the turn in hand, «hear the line only» (a conversation and a run)
     expect(read("screens/ExamTalk.tsx")).toMatch(/if \(goOn\.current\) \{ goOn\.current = false; begin\(\); \}/);
     expect(read("screens/ExamTalk.tsx").match(/\bbegin\(\)/g)).toHaveLength(4);                                         // its definition, the learner's start, the start of the part, the turn after an own answer

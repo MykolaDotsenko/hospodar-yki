@@ -29,6 +29,7 @@ import { photoSituations, type PhotoSituationEntry } from "../content/photoSitua
 import { PhotoSituationRun } from "./PhotoSituationRun.tsx";
 import { situationDrafts } from "../storage/practiceDrafts.ts";
 import { startStep } from "../ui/stepStart.ts";
+import { TaskKind } from "../ui/TaskKind.tsx";
 
 type Snap = { state: LearnerState; revision: number };
 type Mission = (typeof pictureMissions)[number];
@@ -370,8 +371,9 @@ function PictureMission({ m, repository, snapshot, initialDraft, onSaved, onExit
   );
   return (
     <section className="panel" data-accent="speaking" aria-labelledby="pmm-title" data-layout={v.showPicture ? "split" : undefined}>
-      <Eyebrow accent="speaking">Навчання · {audio ? "голос і фото" : "фото-місія"} · {lesson.level}</Eyebrow>
+      <Eyebrow accent="speaking">Навчання · {audio ? "голос і фото" : "фото-місія"}</Eyebrow>
       <h1 id="pmm-title" ref={heading} tabIndex={-1}>{title}</h1>
+      <TaskKind id={lesson.lesson_id} />
       {audio && lesson.title_uk && s.phase !== "transfer" && <p className="muted">{lesson.title_uk}</p>}
       <ThresholdRoute steps={[audio ? "Твоя відповідь" : "Твій опис", "Приклади", "Нова ситуація"]} current={{ look: 0, support: 1, transfer: 2, done: 3 }[s.phase]} accent="speaking" />
       <TrustNote of={m} />

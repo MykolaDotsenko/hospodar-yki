@@ -1,6 +1,8 @@
 import manifest from "../../../../assets/audio/human/readers/manifest.json";
 import dialogues from "../../../../assets/audio/dialogues/manifest.json";
 import calls from "../../../../assets/audio/phone-calls/manifest.json";
+import deals from "../../../../assets/audio/deals/manifest.json";
+import matters from "../../../../assets/audio/matters/manifest.json";
 import briefs from "../../../../assets/audio/short-recordings/manifest.json";
 import sentences from "../../../../assets/audio/structured-input/manifest.json";
 import answers from "../../../../assets/audio/task-answers/manifest.json";
@@ -38,6 +40,6 @@ export const recordingOf = (row: Row, synthetic: string): Voiced => voicedBy(row
 export const readerName = (path: string): string | null => takes.get(path)?.row.reader ?? null;
 /** The take of a person for this recording, or null: for lists that keep only the file. */
 export const readerSrc = (path: string): string | null => takes.get(path)?.src ?? null;
-const TOTAL: Record<string, number> = { "short-recordings": briefs.items.length, "phone-calls": calls.items.length, "task-answers": answers.items.length, "told-stories": stories.items.length,
+const TOTAL: Record<string, number> = { "short-recordings": briefs.items.length, "phone-calls": calls.items.length, deals: deals.items.length, matters: matters.items.length, "task-answers": answers.items.length, "told-stories": stories.items.length,
   "two-listeners": listeners.items.length, "reading-library": library.items.length, dialogues: dialogues.items.length, "structured-input": sentences.items.length };
 export const voicesOfFolder = (folder: string, synthetic: string): string => voiceNote(items, folder, TOTAL[folder]!, synthetic);

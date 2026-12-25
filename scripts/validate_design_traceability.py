@@ -265,7 +265,7 @@ HUMAN_GATE = re.compile(r"manual|legal|walkthrough|real[- ]device|unverified|ver
 # Loaded files with no authored Finnish (Ukrainian criteria labels; outbound links titled by their publishers): nothing for
 # a language editor. Mirrors NO_FINNISH_FILES in apps/web/src/content/reviewBanks.ts (scripts/tests checks they agree).
 NO_FINNISH_FILES = ("knowledge/dictionaries/b1/word-forms-v1.json", "knowledge/dictionaries/fi/sources-v1.json", "learning/exercises/b1/feedback-rubrics.json", "learning/exercises/b1/high-yield/independent-sources.json",
-                    "learning/exercises/b1/scenarios/whole-task-v1.json")
+                    "learning/exercises/b1/scenarios/whole-task-v1.json", "learning/plans/task-labels-v1.json")
 
 
 def loaded_content(root: Path = ROOT) -> list[tuple[str, int]]:

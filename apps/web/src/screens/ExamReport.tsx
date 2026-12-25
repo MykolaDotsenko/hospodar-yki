@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { examReport, ownPoints, PART_LOOKS, type ExamItem, type ExamReport as Report, type ExamSkill, type NextMove, type OwnMarks, type PartLook, type PartScore, type RecordingProblemState, type WeakFocus, type WeakSpot } from "@hospodar/domain";
+import { examReport, ownPoints, PART_LOOKS, type ExamItem, type ExamReport as Report, type ExamSkill, type Genre, type KindCount, type NextMove, type OwnMarks, type PartLook, type PartScore, type RecordingProblemState, type WeakFocus, type WeakSpot } from "@hospodar/domain";
+import { genreUk } from "../content/taskLabels.ts";
 import { countUk } from "../ui/formatUk.ts";
 import { recordingNextTimeUk } from "../ui/recording.ts";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
@@ -59,10 +60,13 @@ const EMPTY_KINDS: Record<ExamSkill, readonly string[]> = { reading: ["packs", "
 export const moveKinds = (m: NextMove): readonly string[] => m.kind === "empty" ? EMPTY_KINDS[m.skill] : HELP[m.skill][m.focus]!.kinds;
 export const focusUk = (w: Pick<WeakSpot, "skill" | "focus">): string => FOCUS_UK[w.skill][w.focus]!;
 
+const lowerFirst = (s: string) => s[0]!.toLowerCase() + s.slice(1);
 /** The largest weak spots stand in view; a full list of ten would only say «everything is bad». */
 const SHOWN = 5;
 const Weak = ({ spot: w }: { spot: WeakSpot }) => <li><strong>{SKILL_UK[w.skill]}</strong> — <UkWithFi text={focusUk(w)} /><span className="muted">{" · "}{w.missed}&nbsp;з&nbsp;{w.of}</span></li>;
-export function ExamReport({ report, human = {}, onCheck, onImprove, problems, children }: { report: Report;
+export function ExamReport({ report, human = {}, onCheck, onImprove, problems, kinds = [], children }: { report: Report;
+  /** Keyed answers of this attempt by genre of the text, hardest first (E03-G02). */
+  kinds?: readonly { skill: ExamSkill; rows: readonly KindCount<Genre>[] }[];
   /** Levels a person gave to single answers of a part (HumanReview.tsx), in the order of the tasks. */
   human?: Partial<Record<string, string[]>>;
   /** Opens the own check of a part in the answers below. */
@@ -93,6 +97,12 @@ export function ExamReport({ report, human = {}, onCheck, onImprove, problems, c
           {report.weak.length > SHOWN && <details><summary>Ще {report.weak.length - SHOWN}</summary><ul className="skill-lines">{report.weak.slice(SHOWN).map(w => <Weak key={`${w.skill}:${w.focus}`} spot={w} />)}</ul></details>}
           <p className="muted">Питань кожного виду мало, тож це підказка, куди подивитися, а не остаточний висновок.</p>
         </>)}
+      {kinds.some(k => k.rows.length > 1) && (<>
+        <h3 id="ex-kinds">За видом тексту</h3>
+        <ul className="skill-lines" aria-labelledby="ex-kinds" data-testid="exam-kinds">
+          {kinds.filter(k => k.rows.length > 1).map(k => <li key={k.skill}><strong>{SKILL_UK[k.skill]}</strong> — правильно: {k.rows.map((r, i) => <span key={r.kind}>{i > 0 && ", "}{lowerFirst(genreUk(r.kind))} {r.right}&nbsp;з&nbsp;{r.of}</span>)}</li>)}
+        </ul>
+      </>)}
     </section>
 
     <section className="exam-next" aria-labelledby="ex-next">

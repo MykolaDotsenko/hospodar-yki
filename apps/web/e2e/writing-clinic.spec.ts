@@ -61,7 +61,7 @@ test("IV-REQ-07 writing clinic: own draft first → spot issues → model after 
   expect(await serious(page)).toEqual([]);
   await page.goto("./");
   await page.getByRole("button", { name: "Мій прогрес" }).click();
-  await expect(page.locator(".skill-lines li").filter({ has: page.locator("strong", { hasText: /^Письмо$/ }) })).toContainText("3 без оцінки");
+  await expect(page.getByTestId("skill-totals").locator("> li").filter({ has: page.locator("strong", { hasText: /^Письмо$/ }) })).toContainText("3 без оцінки");
 });
 
 test("own draft before the rewrite (prompted-self-repair): every place with its reason, the form behind a tap; the rewrite is checked while it is typed; the new text is read afresh and a repeated place opens practice", async ({ page }) => {
@@ -134,7 +134,7 @@ test("graduated task sequencing in the writing clinic: after the task is saved, 
   await expect(page.getByTestId("stepup-done")).toContainText("Ускладнень пройдено: 1 з 3");
   await page.goto("./");
   await page.getByRole("button", { name: "Мій прогрес" }).click();
-  await expect(page.locator(".skill-lines li").filter({ has: page.locator("strong", { hasText: /^Письмо$/ }) })).toContainText("4 без оцінки");
+  await expect(page.getByTestId("skill-totals").locator("> li").filter({ has: page.locator("strong", { hasText: /^Письмо$/ }) })).toContainText("4 без оцінки");
 });
 
 test("final save conflict keeps the learner on the new-task step with their text (no fake 'done')", async ({ page, context }) => {
@@ -358,8 +358,8 @@ test("writing list by the YKI kind of text: three groups (personal message, form
     const notes = await rows.locator("small").allTextContents();
     const inGroup = new Set<string>();
     for (const note of notes) {
-      expect(note).toMatch(/^.+ · (ще не пройдено|уже пройдено)$/u);     // «<place> · <state>», no task count, no internal id
-      inGroup.add(note.split(" · ")[0]!);
+      expect(note).toMatch(/^[AB][\d.+–AB]* · [^·]+ · (ще не пройдено|уже пройдено)$/u);   // «<level> · <place> · <state>», no task count, no internal id
+      inGroup.add(note.split(" · ")[1]!);
     }
     expect(inGroup.size).toBe(9);                                           // all nine life places in every kind of text
     inGroup.forEach(n => placeNames.add(n));

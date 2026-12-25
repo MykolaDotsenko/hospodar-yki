@@ -123,7 +123,7 @@ test("several texts at a time: the own order, empty places named once, a second 
   await expect(advice).toContainText(`${second[0]! + 1}: неправильно й без поспіху`);
   await expect(advice).toContainText(`${first.at(-1)! + 1}: перевірка допомогла.`);
   await expect(advice).toContainText(`${first[0]! + 1}: перша відповідь здавалася певною, але була неправильна`);
-  await expect(main(page)).toContainText("Час на кожен текст");
+  await expect(main(page)).toContainText("Час і мета кожного тексту");
   expect(await serious(page)).toEqual([]);
   const rows = await stored(page);
   expect(rows).toHaveLength(1);

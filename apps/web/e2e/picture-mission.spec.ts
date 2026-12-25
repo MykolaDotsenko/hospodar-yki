@@ -35,7 +35,7 @@ test("IV-REQ-06 picture mission: unassisted first, models + Ukrainian gloss only
   await expect(page.getByText(/Збережено на цьому пристрої без оцінки/)).toBeVisible();
   await page.goto("./");
   await page.getByRole("button", { name: "Мій прогрес" }).click();
-  await expect(page.locator(".skill-lines li").filter({ has: page.locator("strong", { hasText: /^Письмо$/ }) })).toContainText("2 без оцінки");
+  await expect(page.getByTestId("skill-totals").locator("> li").filter({ has: page.locator("strong", { hasText: /^Письмо$/ }) })).toContainText("2 без оцінки");
 });
 
 test("wide screen (IV2-10): the photo on the left stays in view while the learner writes about it on the right; a phone keeps one column without sideways scroll", async ({ page, browser }) => {
@@ -119,7 +119,7 @@ test("A1.3–A2.2 live voice + photo (audio-visual lessons): the learner starts 
   await expect(page.getByTestId("voice-missions").getByRole("button", { name: /Магазин: попросити повторити/ })).toContainText("уже пройдено");
   await page.goto("./");
   await page.getByRole("button", { name: "Мій прогрес" }).click();
-  await expect(page.locator(".skill-lines li").filter({ has: page.locator("strong", { hasText: /^Письмо$/ }) })).toContainText("2 без оцінки");
+  await expect(page.getByTestId("skill-totals").locator("> li").filter({ has: page.locator("strong", { hasText: /^Письмо$/ }) })).toContainText("2 без оцінки");
 });
 
 /** Finish a live-voice mission (on whatever day the page clock says): first answer, models, new situation, saved ungraded. */
@@ -197,8 +197,8 @@ test("voice mission recall (spaced retrieval, MEM-01): on the day its Finnish la
   await page.reload();
   await expect(page.getByRole("button", { name: /Відпові(сти|дай) з пам'яті/ })).toHaveCount(0);
   await page.getByRole("button", { name: "Мій прогрес" }).click();
-  await expect(page.locator(".skill-lines li").filter({ has: page.locator("strong", { hasText: /^Говоріння$/ }) })).toContainText("1 без оцінки");
-  await expect(page.locator(".skill-lines li").filter({ has: page.locator("strong", { hasText: /^Письмо$/ }) })).toContainText("2 без оцінки");
+  await expect(page.getByTestId("skill-totals").locator("> li").filter({ has: page.locator("strong", { hasText: /^Говоріння$/ }) })).toContainText("1 без оцінки");
+  await expect(page.getByTestId("skill-totals").locator("> li").filter({ has: page.locator("strong", { hasText: /^Письмо$/ }) })).toContainText("2 без оцінки");
 });
 
 test("voice mission recall in «План заняття»: the review block names a live-voice mission; «Почати» opens the recall itself; saving it marks the block done", async ({ page }) => {

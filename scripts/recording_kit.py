@@ -56,7 +56,7 @@ def sets() -> dict[str, dict]:
            "reading-library": {"title": "lyhyet tekstit", "lines": [{"replaces": f"{render_library_audio.OUT_DIR}/{i['id']}.ogg", "text": i["title_fi"] + ("" if i["title_fi"][-1] in "?!." else ".") + "\n\n" + i["text_fi"]}
                                for i in json.loads((ROOT / render_library_audio.TEXTS).read_text(encoding="utf-8"))["items"]]}}
     titles = {"short-recordings": "viestit, kuulutukset ja uutiset", "told-stories": "kerrotut tapahtumat", "phone-calls": "puhelinkeskustelujen repliikit",
-              "task-answers": "vastaukset puhetehtäviin", "two-listeners": "repliikit kahdelle kuulijalle"}
+              "task-answers": "vastaukset puhetehtäviin", "two-listeners": "repliikit kahdelle kuulijalle", "deals": "sopimiskeskustelujen repliikit", "matters": "pitkien asioiden viestit ja repliikit"}
     for c in render_brief_audio.COLLECTIONS:
         name = c.out_dir.rsplit("/", 1)[1]
         out[name] = {"title": titles[name], "lines": [{"replaces": f"{c.out_dir}/{r['id']}.ogg", "text": r["text_fi"]} for r in c.recordings()]}

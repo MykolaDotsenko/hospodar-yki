@@ -54,8 +54,8 @@ test("UX-06 diagnostic: reading keys only after answers; writing/speaking ungrad
   await expect(page).toHaveTitle(/^Письмо/);
   await page.goto("./");
   await page.getByRole("button", { name: "Мій прогрес" }).click();
-  await expect(page.locator(".skill-lines li").filter({ has: page.locator("strong", { hasText: /^Письмо$/ }) })).toContainText("1 без оцінки");
-  await expect(page.locator(".skill-lines li").filter({ has: page.locator("strong", { hasText: /^Говоріння$/ }) })).toContainText("1 без оцінки");
+  await expect(page.getByTestId("skill-totals").locator("> li").filter({ has: page.locator("strong", { hasText: /^Письмо$/ }) })).toContainText("1 без оцінки");
+  await expect(page.getByTestId("skill-totals").locator("> li").filter({ has: page.locator("strong", { hasText: /^Говоріння$/ }) })).toContainText("1 без оцінки");
 });
 
 test("speaking voice needs explicit consent; recording stays in the tab and only a flag is saved", async ({ page }) => {
@@ -145,7 +145,7 @@ test("PER-01 diagnostic listening: the recording answered here is «уже пр�
   await expect(page.getByText(/Це повторення: відповіді збережено без балу/)).toBeVisible();
   await page.goto("./");
   await page.getByRole("button", { name: "Мій прогрес" }).click();
-  await expect(page.locator(".skill-lines li").filter({ has: page.locator("strong", { hasText: /^Аудіювання$/ }) }))
+  await expect(page.getByTestId("skill-totals").locator("> li").filter({ has: page.locator("strong", { hasText: /^Аудіювання$/ }) }))
     .toContainText("4 з 4 перевірених відповідей правильні");                          // the repeat adds no first answer
   await expect(page.getByTestId("check-line-listening")).toContainText("Початкова діагностика");
   await expect(page.getByTestId("check-line-listening")).toContainText("4 з 4 перших відповідей правильні");
@@ -176,7 +176,7 @@ test("PER-01 diagnostic listening: a recording this browser cannot play is said 
   await page.goto("./");
   await page.getByRole("button", { name: "Мій прогрес" }).click();
   await expect(page.getByTestId("check-line-listening")).toHaveText(/^Перевірки на нових завданнях — через 7, 14 і 30 днів/);
-  await expect(page.locator(".skill-lines li").filter({ has: page.locator("strong", { hasText: /^Аудіювання$/ }) })).not.toContainText("правильні");
+  await expect(page.getByTestId("skill-totals").locator("> li").filter({ has: page.locator("strong", { hasText: /^Аудіювання$/ }) })).not.toContainText("правильні");
 });
 
 test("strategic audio notes in the diagnostic listening: own notes while listening (answers stay scored), back next to the keys, never stored — not even in the draft", async ({ page }) => {

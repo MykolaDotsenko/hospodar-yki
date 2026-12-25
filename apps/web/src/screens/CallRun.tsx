@@ -23,6 +23,7 @@ import type { R08Saving } from "./R08MissionScreen.tsx";
 import { OwnSpeechText } from "../ui/OwnSpeechText.tsx";
 import { voicesOfFolder } from "../content/readers.ts";
 import { startStep } from "../ui/stepStart.ts";
+import { TaskKind } from "../ui/TaskKind.tsx";
 
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 /** One turn of a call is short; a longer take is cut off. */
@@ -312,6 +313,7 @@ export function CallRun({ set, mode, preview, onExit, exitLabel = "До спис
       {preview && <p className="reviewer-banner" role="note">Перегляд для рецензента. Відповіді не зберігаються.</p>}
       <p className="eyebrow"><span>{phase === "call" ? `Розмова телефоном · репліка\u00a0${at + 1}\u00a0з\u00a0${call.turns.length}` : "Навчання · розмова телефоном"}</span></p>
       <h1 id="call-title" ref={heading} tabIndex={-1}>{title}</h1>
+      <TaskKind id={set.id} answered={phase === "done"} />
       {learner && kept && saveState !== "saved" && <p className="feedback" role="status" data-testid="lesson-restored">Незавершену розмову відновлено з цього пристрою — з того самого місця. Записи голосу не зберігаються, тож їх уже немає.</p>}
       {draftError && <p className="feedback warn" role="alert">{draftError}</p>}
       {/* The partner's voice: no controls, one line at a time, started by the learner's own button (or window). */}

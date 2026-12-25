@@ -53,7 +53,7 @@ test("IV-REQ-05 reading: answer first; keys + exact evidence span with label onl
   await expect(page.getByText(/Збережено на цьому пристрої/)).toBeVisible();
   await page.goto("./");
   await page.getByRole("button", { name: "Мій прогрес" }).click();
-  await expect(page.locator(".skill-lines li").filter({ has: page.locator("strong", { hasText: /^Читання$/ }) })).toContainText("1 з 2 перевірених відповідей правильні; 1 без оцінки");
+  await expect(page.getByTestId("skill-totals").locator("> li").filter({ has: page.locator("strong", { hasText: /^Читання$/ }) })).toContainText("1 з 2 перевірених відповідей правильні; 1 без оцінки");
 });
 
 test("a text read again is practice: the note says so before the questions, a match reads «Збігається з ключем» with a repeat note, and the checked-answer counts stay first exposures (LE-01)", async ({ page }) => {
@@ -75,7 +75,7 @@ test("a text read again is practice: the note says so before the questions, a ma
   const readingLine = async () => {
     await page.goto("./");
     await page.getByRole("button", { name: "Мій прогрес" }).click();
-    return page.locator(".skill-lines li").filter({ has: page.locator("strong", { hasText: /^Читання$/ }) });
+    return page.getByTestId("skill-totals").locator("> li").filter({ has: page.locator("strong", { hasText: /^Читання$/ }) });
   };
   await page.goto("./");
   await openTile(page, "nav-reading");

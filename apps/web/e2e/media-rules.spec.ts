@@ -41,7 +41,7 @@ async function answerLesson(page: Page) {
 const listeningLine = async (page: Page) => {
   await page.goto("./");
   await page.getByRole("button", { name: "Мій прогрес" }).click();
-  return page.locator(".skill-lines li", { hasText: "Аудіювання" });
+  return page.getByTestId("skill-totals").locator("> li", { hasText: "Аудіювання" });
 };
 
 test("media rules · LEARN listening: quiet until started; a slower speed from outside the app waits at 1× until the help is saved; then ungraded", async ({ page }) => {
@@ -649,4 +649,35 @@ test("media rules · listening twice: silent until started, without controls and
   await expect(page.getByText("У записі:")).toHaveCount(0);
   await expect(box.getByRole("button", { name: /^Слухати вдруге/ })).toBeVisible();
   expect(await quiet(page)).toBe(true);
+});
+
+test("media rules · agreeing: silent until the learner starts; each line sounds once, at 1×, without controls, and the next one only after the own answer and decision; the message of a long matter waits for its button too", async ({ page }) => {
+  await page.goto("./");
+  await openTile(page, "nav-speaking");
+  await page.locator('[data-opens="deals:all"]').click();
+  await page.locator('[data-opens="deals:dl-housing"]').click();
+  const line = page.locator("audio");
+  await expect(line).toHaveCount(1);
+  await expect(line).toHaveAttribute("data-media-context", "learn-task");
+  expect(await line.evaluate(e => { const m = e as HTMLAudioElement; return [m.paused, m.autoplay, m.controls, m.preload, m.currentSrc]; })).toEqual([true, false, false, "none", ""]);
+  await page.getByRole("button", { name: /Почати розмову/ }).click();
+  await expect.poll(() => line.evaluate(e => (e as HTMLAudioElement).src)).toMatch(/dl-housing-1-a\b.*\.ogg$/);
+  await slowDownOutsideApp(page);
+  await expect.poll(() => rate(page)).toBe(1);
+  await expect(page.locator(".call-now")).toHaveAttribute("data-line", "mine", { timeout: 20_000 });
+  expect(await line.evaluate(e => (e as HTMLAudioElement).paused)).toBe(true);
+  await expect(page.getByTestId("deal-line-text")).toHaveCount(0);
+
+  await page.goto("./");
+  await openTile(page, "nav-speaking");
+  await page.locator('[data-opens="matters:all"]').click();
+  await page.locator('[data-opens="matters:mt-outing"]').click();
+  await page.getByRole("button", { name: "Почати", exact: true }).click();
+  await page.locator("input[name=matter-fits]").first().check();
+  for (const box of await page.locator(".deal-fate").all()) await box.locator("input").first().check();
+  await page.getByRole("button", { name: "Перевірити", exact: true }).click();
+  await page.getByRole("button", { name: "Далі: повідомлення" }).click();
+  const all = await page.locator("audio").evaluateAll(l => l.map(e => { const m = e as HTMLAudioElement; return [m.dataset["mediaContext"], m.paused, m.autoplay, m.preload]; }));
+  expect(all.length).toBeGreaterThan(0);
+  for (const a of all) expect(a).toEqual(["learn-task", true, false, "none"]);
 });

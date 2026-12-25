@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Voice «Коротко на слух», the stories of «Розкажи, як було» and the partner of «Розмова телефоном» with one synthetic voice (LEARN, never EXAM).
+"""Voice «Коротко на слух», the stories of «Розкажи, як було» and the partners of «Розмова телефоном», «Домовитися» and «Справа на 20 хвилин» with one synthetic voice (LEARN, never EXAM).
 
 Every text is synthesized sentence by sentence and joined with short silences at an unchanged speed: one OGG/Vorbis file
 per recording in assets/audio/short-recordings/ and assets/audio/told-stories/, one per line of a call in
-assets/audio/phone-calls/, assets/audio/task-answers/ and assets/audio/two-listeners/. The manifest of each folder keeps where
+assets/audio/phone-calls/, and the same in assets/audio/task-answers/, assets/audio/two-listeners/, assets/audio/deals/ and assets/audio/matters/. The manifest of each folder keeps where
 each sentence starts and ends, so a learner who missed something hears that sentence again and not the whole recording.
 The banks write numbers as words, so what is printed is what is said.
 
@@ -55,8 +55,8 @@ class Collection:
         return self.out / "manifest.json"
 
     def recordings(self) -> list[dict]:
-        sets = json.loads((ROOT / self.bank).read_text(encoding="utf-8"))["sets"]
-        return [{**t, "level": s["level"], "place": s["place"]} for s in sets for t in self.texts(s)]
+        bank = json.loads((ROOT / self.bank).read_text(encoding="utf-8"))
+        return [{**t, "level": s["level"], "place": s["place"]} for s in bank.get("sets") or bank["items"] for t in self.texts(s)]
 
 
 BRIEFS = Collection("learning/exercises/b1/listening/short-recordings-v1.json", "assets/audio/short-recordings", "tts_short_recordings", "short recordings", "short-recording", (8, 45),
@@ -79,7 +79,15 @@ LISTENERS = Collection("learning/exercises/b1/exam-prep/two-listeners-v1.json", 
                        lambda s: [{"id": f"{m['id']}-{what}", "text_fi": text} for m in (s["main"], s["delayed_check"]["matter"]) for what, text in (
                            ("opens-a", m["a"]["opens_fi"]), ("opens-b", m["b"]["opens_fi"]), ("ask", m["ask"]["fi"]),
                            ("model-a", m["models"]["a_fi"]), ("model-b", m["models"]["b_fi"]), ("model-ask", m["models"]["ask_fi"]))])
-COLLECTIONS = (BRIEFS, STORIES, CALLS, ANSWERS, LISTENERS)
+DEALS = Collection("learning/exercises/b1/speaking/deals-v1.json", "assets/audio/deals", "tts_deals", "lines of talks with own facts", "deal-line", (0.8, 25),
+                   "The partner's lines of the talks of LEARN «Домовитися», one recording for each line of every way through a talk. Not an exam recording.",
+                   f"One synthetic voice speaks for every partner: {LIMITS}",
+                   lambda s: [{"id": f"{t['id']}-{line['id']}", "text_fi": line["partner_fi"]} for t in (s["talk"], s["delayed_check"]["talk"]) for line in t["nodes"] + t["ends"]])
+MATTERS = Collection("learning/exercises/b1/scenarios/matters-v1.json", "assets/audio/matters", "tts_matters", "messages and lines of longer matters", "matter-line", (0.8, 30),
+                     "The voice message of each matter of LEARN «Справа на 20 хвилин» and the partner's lines of its talk, one recording for each line of every way. Not an exam recording.",
+                     f"One synthetic voice speaks for every caller and partner: {LIMITS}",
+                     lambda m: [{"id": f"{m['id']}-voice", "text_fi": m["voice"]["text_fi"]}] + [{"id": f"{m['talk']['id']}-{line['id']}", "text_fi": line["partner_fi"]} for line in m["talk"]["nodes"] + m["talk"]["ends"]])
+COLLECTIONS = (BRIEFS, STORIES, CALLS, ANSWERS, LISTENERS, DEALS, MATTERS)
 
 
 def sentences(text: str) -> list[str]:
@@ -120,7 +128,7 @@ def render(c: Collection, item: dict, tmp: pathlib.Path) -> dict:
     run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(joined), "-vn", "-map_metadata", "-1",
          "-fflags", "+bitexact", "-flags:a", "+bitexact", "-c:a", "libvorbis", "-q:a", "4", "-serial_offset", "1", str(target)], timeout=180)
     data, seconds, words = target.read_bytes(), duration_of(target), len(item["text_fi"].split())
-    if not data.startswith(b"OggS") or not c.seconds[0] <= seconds <= c.seconds[1] or not 1.0 <= words / seconds <= 3.2:
+    if not data.startswith(b"OggS") or not c.seconds[0] <= seconds <= c.seconds[1] or not (0.6 if words < 4 else 1.0) <= words / seconds <= 3.2:  # a name on the phone is one long word
         raise ValueError(f"{item['id']}: {words} words in {seconds:.1f} s, {len(data)} bytes — check the synthesis")
     return {"id": item["id"], "level": item["level"], "path": f"{c.out_dir}/{item['id']}.ogg", "duration_seconds": round(seconds, 2), "bytes": len(data),
             "sha256": hashlib.sha256(data).hexdigest(), "text_sha256": sha(item["text_fi"]), "sentences": spans}

@@ -17,6 +17,8 @@ import { useSubScreen } from "../ui/useSubScreen.ts";
 import { Uk } from "./DiscoveryScreen.tsx";
 import type { R08Saving } from "./R08MissionScreen.tsx";
 import { startStep } from "../ui/stepStart.ts";
+import { TaskKind } from "../ui/TaskKind.tsx";
+import { rowLabel } from "../content/taskLabels.ts";
 
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 const placeUk = (s: TwiceSet) => places.find(p => p.id === s.place)?.title_uk ?? "";
@@ -79,7 +81,7 @@ export function TwiceScreen({ onHome, initialId, back, ...saving }: Omit<R08Savi
                 <li key={s.id}><button type="button" className="choice" data-opens={`twice:${s.id}`} onClick={() => setOpen({ set: s, mode: discoveryModeNow(statusOf(s)) })}>
                   <span>{s.title_uk}</span>
                   <span className="choice-uk">{placeUk(s)}</span>
-                  <small>{s.level} · {durationUk(r.span[1] - r.span[0])} · {note(s)}</small>
+                  <small>{rowLabel(s.id)} · {durationUk(r.span[1] - r.span[0])} · {note(s)}</small>
                 </button></li>
               ); })}
             </ul>
@@ -231,6 +233,7 @@ export function TwiceRun({ set, mode, preview, onExit, exitLabel = "До спи�
       {preview && <p className="reviewer-banner" role="note">Перегляд для рецензента. Відповіді не зберігаються.</p>}
       <p className="eyebrow"><span>Підготовка до YKI · {check ? "новий запис через тиждень" : set.title_uk}</span></p>
       <h1 id="twice-title" ref={heading} tabIndex={-1}>{title}</h1>
+      <TaskKind id={set.id} answered={phase === "done"} />
       {learner && kept && saveState !== "saved" && <p className="feedback" role="status" data-testid="lesson-restored">Незавершене завдання відновлено з цього пристрою — з того самого кроку; дані відповіді збережено.</p>}
       {draftError && <p className="feedback warn" role="alert">{draftError}</p>}
 

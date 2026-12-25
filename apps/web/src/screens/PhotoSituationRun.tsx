@@ -12,6 +12,7 @@ import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
 import { OwnTextLook } from "../ui/OwnTextLook.tsx";
 import { startStep } from "../ui/stepStart.ts";
+import { TaskKind } from "../ui/TaskKind.tsx";
 
 type Snap = { state: LearnerState; revision: number };
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
@@ -87,8 +88,9 @@ export function PhotoSituationRun({ entry, repository, snapshot, onSaved, onExit
 
   return (
     <section className="panel" data-accent="speaking" aria-labelledby="ps-title">
-      <p className="eyebrow">Навчання · фото → ситуація YKI · {item.level}</p>
+      <p className="eyebrow">Навчання · фото → ситуація YKI</p>
       <h1 id="ps-title" ref={heading} tabIndex={-1}>{title}</h1>
+      <TaskKind id={item.id} />
       <ThresholdRoute steps={["Факт із фото", "Повідомлення", "Нова ситуація"]} current={step} accent="speaking" />
       <TrustNote of={item}>Навчальна ситуація: фото справжнє, люди й відповіді вигадані. Тексти не оцінюються автоматично.</TrustNote>
       {kept && saveState !== "saved" && <p className="feedback" role="status" data-testid="lesson-restored">Незавершене завдання відновлено з цього пристрою — з того самого кроку; перша відповідь не змінюється.</p>}

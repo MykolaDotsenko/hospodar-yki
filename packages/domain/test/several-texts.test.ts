@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { advancePack, blankState, completePack, createPack, discoveryStatus, emptyPackInput, localDate, longWordCount, packDraft, packEmpty, packFindings, packLeft, packMissionResult, packOutcomes, packProblems, packQuestions, packResult,
+import { advancePack, blankState, completePack, createPack, discoveryStatus, emptyPackInput, localDate, longWordCount, packDraft, packEmpty, packFindings, packLeft, packMissionResult, packOutcomes, packParts, packProblems, packQuestions, packResult,
   packTextOf, packToCompare, plusLocalDays, replayPack, restorePackDraft, validatePackSet, type LongGenre, type PackAnswer, type PackEvent, type PackQuestion, type PackSet, type PackText, type TextPack } from "../src/index.ts";
 
 const LINES = ["Kellari siivotaan torstaina.", "Ota nauha laatikosta.", "Pyörät viedään varastoon.", "Ovi on kiinni aamulla."], EVID = ["torstaina", "laatikosta", "varastoon", "kiinni aamulla"];
@@ -93,6 +93,10 @@ describe("«Кілька текстів разом» (yki-constructive-alignment
     const later = new Date("2026-12-14T09:00:00");
     expect(discoveryStatus(set, one, localDate(later)).state).toBe("due");
     const two = completePack(one, run([start, { ...round, clock: "off" } as PackEvent, look, compare], "check"), set, later);
+    // Which kind of text was harder (E03-G02): each text apart, from the stored answers; a place left empty says nothing about the text.
+    expect(packParts(two.attempts, set, "discover")).toEqual([{ right: 2, of: 3 }, { right: 2, of: 3 }, { right: 0, of: 1 }]);
+    expect(packParts(blankState().attempts, set, "discover")).toBeNull();
+    expect(packParts([{ ...two.attempts.find(a => a.grammarTag.startsWith("kt run"))!, firstAnswer: "a · b" }], set, "discover")).toBeNull();
     expect(packOutcomes("kt-test", two.attempts)).toMatchObject({ run: { keyed: { first: 4, second: 7, of: 9 }, empty: 4, seconds: [120, 700, 80], minutes: 15 }, check: { minutes: 0 } });
     expect(discoveryStatus(set, two, localDate(later)).state).toBe("done");
   });

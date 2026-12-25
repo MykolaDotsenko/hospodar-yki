@@ -91,7 +91,7 @@ test("LEARN Listening: persisted transcript support stays ungraded after reload 
   await page.getByRole("button", { name: "До списку записів" }).click();
   await page.getByRole("button", { name: "На головну" }).click();
   await page.getByRole("button", { name: "Мій прогрес" }).click();
-  await expect(page.locator(".skill-lines li", { hasText: "Аудіювання" })).toContainText("0 з 0 перевірених відповідей правильні; 4 без оцінки");
+  await expect(page.getByTestId("skill-totals").locator("> li", { hasText: "Аудіювання" })).toContainText("0 з 0 перевірених відповідей правильні; 4 без оцінки");
 });
 
 test("LEARN Listening: slow-speed support persists and cannot be reclassified as independent", async ({ page }) => {

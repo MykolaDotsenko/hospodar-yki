@@ -52,8 +52,8 @@ test("IV-REQ-07 dialogue: learner replies first as speaker A; script line only a
   await expect(page.getByText(/Збережено на цьому пристрої без оцінки/)).toBeVisible();
   await page.goto("./");
   await page.getByRole("button", { name: "Мій прогрес" }).click();
-  await expect(page.locator(".skill-lines li").filter({ has: page.locator("strong", { hasText: /^Говоріння$/ }) })).toContainText("2 без оцінки");
-  await expect(page.locator(".skill-lines li").filter({ has: page.locator("strong", { hasText: /^Читання$/ }) })).toContainText("2 без оцінки");
+  await expect(page.getByTestId("skill-totals").locator("> li").filter({ has: page.locator("strong", { hasText: /^Говоріння$/ }) })).toContainText("2 без оцінки");
+  await expect(page.getByTestId("skill-totals").locator("> li").filter({ has: page.locator("strong", { hasText: /^Читання$/ }) })).toContainText("2 без оцінки");
 });
 
 test("graduated task sequencing in a dialogue: after the dialogue is saved, the own role-play again with one more move per step; ungraded self-check, stoppable; stopping says exactly what was and was not saved", async ({ page }) => {
@@ -93,7 +93,7 @@ test("graduated task sequencing in a dialogue: after the dialogue is saved, the 
   await expect(page.getByTestId("stepup-done")).toHaveText("Ускладнень пройдено: 1 з 3. Текст збережено без оцінки; перевіряв(ла) ти сам(а). Текст останнього кроку не збережено: «Зберегти крок» не натиснуто.");
   await page.goto("./");
   await page.getByRole("button", { name: "Мій прогрес" }).click();
-  await expect(page.locator(".skill-lines li").filter({ has: page.locator("strong", { hasText: /^Говоріння$/ }) })).toContainText("3 без оцінки");
+  await expect(page.getByTestId("skill-totals").locator("> li").filter({ has: page.locator("strong", { hasText: /^Говоріння$/ }) })).toContainText("3 без оцінки");
 });
 
 test("Negotiation: partner asks to clarify → second wording before the script → confirm; reload keeps it; condition changes only after own role-play", async ({ page }) => {
@@ -152,7 +152,7 @@ test("Negotiation: partner asks to clarify → second wording before the script 
   await expect(page.getByText(/повторення іншими словами, твої репліки у своїй ситуації і відповідь на змінену умову/)).toBeVisible();
   await page.goto("./");
   await page.getByRole("button", { name: "Мій прогрес" }).click();
-  await expect(page.locator(".skill-lines li").filter({ has: page.locator("strong", { hasText: /^Говоріння$/ }) })).toContainText("3 без оцінки");
+  await expect(page.getByTestId("skill-totals").locator("> li").filter({ has: page.locator("strong", { hasText: /^Говоріння$/ }) })).toContainText("3 без оцінки");
 });
 
 test("pre-task planning before the role-play: optional own plan with a repair move, hidden while replying, back after the reply", async ({ page }) => {
@@ -235,7 +235,7 @@ test("interlocutor ladder after a dialogue (pragmatic-speech-acts): the own role
   await expect(compare.getByRole("status")).toContainText("Збережено без оцінки: 3 з 3");
   await page.goto("./");
   await page.getByRole("button", { name: "Мій прогрес" }).click();
-  await expect(page.locator(".skill-lines li").filter({ has: page.locator("strong", { hasText: /^Говоріння$/ }) })).toContainText("5 без оцінки");
+  await expect(page.getByTestId("skill-totals").locator("> li").filter({ has: page.locator("strong", { hasText: /^Говоріння$/ }) })).toContainText("5 без оцінки");
 });
 
 /** Finishes «Ensimmäinen kerta kielikahvilassa» through to the saved summary (skip-to-script path). */
@@ -290,7 +290,7 @@ test("mediation after a dialogue (cefr-mediation-paraphrase): tell a friend who 
   await expect(page.getByTestId("mediation-done")).toContainText("без оцінки");
   await page.goto("./");
   await page.getByRole("button", { name: "Мій прогрес" }).click();
-  await expect(page.locator(".skill-lines li").filter({ has: page.locator("strong", { hasText: /^Читання$/ }) })).toContainText("3 без оцінки");   // 2 dialogue questions + the relay
+  await expect(page.getByTestId("skill-totals").locator("> li").filter({ has: page.locator("strong", { hasText: /^Читання$/ }) })).toContainText("3 без оцінки");   // 2 dialogue questions + the relay
 });
 
 test("task-based: before the first own word the learner sees who they are, whom they talk to and what they want; a goal for each own turn, never the Finnish line; no discard button before there is a draft", async ({ page }) => {

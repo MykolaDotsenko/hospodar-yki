@@ -23,6 +23,7 @@ import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 import { OwnTakeRecorder, useTakeUrl } from "../ui/OwnTake.tsx";
 import { useSubScreen } from "../ui/useSubScreen.ts";
 import { OwnTextLook } from "../ui/OwnTextLook.tsx";
+import { TaskKind } from "../ui/TaskKind.tsx";
 
 const ThreeTellings = lazyPart(() => import("./ThreeTellings.tsx").then(m => m.ThreeTellings), () => <p className="muted" role="status">Вправу «Тричі розповісти» не вдалося завантажити. Перевір з'єднання й відкрий картку ще раз.</p>);
 type Snap = { state: LearnerState; revision: number };
@@ -292,6 +293,7 @@ function PracticeRun({ card, review, repository, snapshot, onSaved, onNext, onLi
         : s.phase === "plan" || s.phase === "attempt"                         // the case IS the answer: named only after the own one
           ? (card.kind === "rektio" ? "Відмінок вирішуєш сам(а)" : "Форму вирішуєш сам(а)")
           : <><span lang="fi">{groupName(card.group)}</span>{groupNote(card.group) && ` (${groupNote(card.group)})`}</>}</h1>
+      <TaskKind id={card.id} />
       <ThresholdRoute steps={routeSteps} current={routeIndex} accent={card.attemptSkill} />
       <TrustNote of={card} />
       {kept && !saved && <p className="feedback" role="status" data-testid="practice-restored">Незавершену картку відновлено з цього пристрою{kept.session.phase !== "attempt" ? " — твоя перша відповідь лишилася такою, як була" : ""}.</p>}

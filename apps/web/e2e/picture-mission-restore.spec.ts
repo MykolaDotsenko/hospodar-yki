@@ -58,7 +58,7 @@ test("Picture v8: independent first text/phase, support and unguided transfer su
   await expect(page.getByRole("heading", { name: "Фото-місії" })).toBeVisible();
   await page.getByRole("button", { name: "На головну" }).click();
   await page.getByRole("button", { name: "Мій прогрес" }).click();
-  await expect(page.locator(".skill-lines li").filter({ has: page.locator("strong", { hasText: /^Письмо$/ }) })).toContainText("2 без оцінки");
+  await expect(page.getByTestId("skill-totals").locator("> li").filter({ has: page.locator("strong", { hasText: /^Письмо$/ }) })).toContainText("2 без оцінки");
 });
 
 test("Picture v8: second tab stale checkpoint cannot overwrite or reveal newer phase", async ({ page, context }) => {

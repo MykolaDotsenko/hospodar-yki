@@ -79,7 +79,7 @@ test("LEARN Writing Clinic: spot/model/rewrite/transfer checkpoints preserve bou
   await expect(page.getByRole("heading", { name: "Майстерня письма" })).toBeVisible();
   await page.getByRole("button", { name: "На головну" }).click();
   await page.getByRole("button", { name: "Мій прогрес" }).click();
-  await expect(page.locator(".skill-lines li").filter({ has: page.locator("strong", { hasText: /^Письмо$/ }) })).toContainText("3 без оцінки");
+  await expect(page.getByTestId("skill-totals").locator("> li").filter({ has: page.locator("strong", { hasText: /^Письмо$/ }) })).toContainText("3 без оцінки");
 });
 
 test("LEARN Writing Clinic: stale second tab cannot replace a newer Finnish answer", async ({ page, context }) => {

@@ -219,7 +219,7 @@ test("LE-01 after a delayed listening check showed its keys, the same recording 
   const line = async () => {
     await page.goto("./");
     await page.getByRole("button", { name: "Мій прогрес" }).click();
-    return (await page.locator(".skill-lines li", { hasText: "Аудіювання" }).first().innerText()).match(/(\d+) з (\d+) перевірених відповідей правильні/)?.slice(1);
+    return (await page.getByTestId("skill-totals").locator("> li", { hasText: "Аудіювання" }).first().innerText()).match(/(\d+) з (\d+) перевірених відповідей правильні/)?.slice(1);
   };
   const before = await line();
   expect(before).toBeDefined();

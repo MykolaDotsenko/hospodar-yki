@@ -15,6 +15,8 @@ import { Highlighted, Uk } from "./DiscoveryScreen.tsx";
 import type { R08Saving } from "./R08MissionScreen.tsx";
 import { cap, OwnText, wordsIn } from "./taskRun.tsx";
 import { startStep } from "../ui/stepStart.ts";
+import { TaskKind } from "../ui/TaskKind.tsx";
+import { rowLabel } from "../content/taskLabels.ts";
 
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 const ALL = Array.from({ length: LETTER_PHRASES }, (_, n) => n), SIDES: readonly LetterSide[] = [0, 1];
@@ -99,7 +101,7 @@ export function LetterPhraseScreen({ onHome, initialId, back, ...saving }: Omit<
         {sets.map(s => (
           <li key={s.id}><button type="button" className="choice" data-opens={`letter:${s.id}`} onClick={() => setOpen({ set: s, mode: discoveryModeNow(statusOf(s)) })}>
             <span>{s.title_uk}</span>
-            <small>{s.level} · {note(s)}</small>
+            <small>{rowLabel(s.id)} · {note(s)}</small>
           </button></li>
         ))}
       </ul>
@@ -217,6 +219,7 @@ export function LetterPhraseRun({ set, mode, preview, onExit, exitLabel = "До 
       {preview && <p className="reviewer-banner" role="note">Перегляд для рецензента. Відповіді не зберігаються.</p>}
       <p className="eyebrow">Навчання · {check ? "фрази через тиждень" : "фрази для листа"}</p>
       <h1 id="letter-title" ref={heading} tabIndex={-1}>{title}</h1>
+      <TaskKind id={set.id} answered={phase === "done"} />
       {learner && kept && saveState !== "saved" && <p className="feedback" role="status" data-testid="lesson-restored">Незавершене завдання відновлено з цього пристрою — з того самого місця.</p>}
       {draftError && <p className="feedback warn" role="alert">{draftError}</p>}
 

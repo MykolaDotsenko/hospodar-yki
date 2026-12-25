@@ -18,6 +18,8 @@ import { GlossBox, useWordGlosses } from "../ui/WordGlosses.tsx";
 import type { R08Saving } from "./R08MissionScreen.tsx";
 import { cap, OwnText } from "./taskRun.tsx";
 import { startStep } from "../ui/stepStart.ts";
+import { TaskKind } from "../ui/TaskKind.tsx";
+import { rowLabel } from "../content/taskLabels.ts";
 
 /**
  * «Ставлення й натяк» (evidence-guided-listening, yki-constructive-alignment, graduated-task-sequencing, spaced-retrieval;
@@ -125,7 +127,7 @@ export function StanceScreen({ onHome, initialId, back, ...saving }: Omit<R08Sav
           <li key={s.id}><button type="button" className="choice" data-opens={`stance:${s.id}`} onClick={() => setOpen({ set: s, mode: discoveryModeNow(statusOf(s)) })}>
             <span>{s.title_uk}</span>
             <span className="choice-uk"><UkWithFi text={clip.scene_uk} /></span>
-            <small>{s.level} · {durationUk(clip.seconds)} · {note(s)}</small>
+            <small>{rowLabel(s.id)} · {durationUk(clip.seconds)} · {note(s)}</small>
           </button></li>
         ); })}
       </ul>
@@ -245,6 +247,7 @@ export function StanceRun({ set, mode, preview, onExit, exitLabel = "До спи
       {preview && <p className="reviewer-banner" role="note">Перегляд для рецензента. Відповіді не зберігаються.</p>}
       <p className="eyebrow">{EYEBROW} · {check ? "інша людина через тиждень" : "ставлення й натяк"}</p>
       <h1 id="stance-title" ref={heading} tabIndex={-1}>{title}</h1>
+      <TaskKind id={set.id} answered={phase === "done"} />
       {learner && kept && saveState !== "saved" && <p className="feedback" role="status" data-testid="lesson-restored">Незавершене завдання відновлено з цього пристрою — з того самого місця.</p>}
       {draftError && <p className="feedback warn" role="alert">{draftError}</p>}
 

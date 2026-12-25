@@ -40,7 +40,7 @@ test("video lesson (A11Y-03, CURATED-10): a real speaker, own answers without ca
   expect(await serious(page)).toEqual([]);
   await page.goto("./");
   await page.getByRole("button", { name: "Мій прогрес" }).click();
-  await expect(page.locator(".skill-lines li", { hasText: "Аудіювання" })).toContainText("з 5 перевірених відповідей правильні; 0 без оцінки");
+  await expect(page.getByTestId("skill-totals").locator("> li", { hasText: "Аудіювання" })).toContainText("з 5 перевірених відповідей правильні; 0 без оцінки");
 });
 
 test("after a video one new recording is only heard (IV2-02): the same theme, a real voice, no picture, captions or key before the answers; one tap opens it, and it waits there after a reload", async ({ page }) => {

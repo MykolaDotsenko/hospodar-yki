@@ -197,3 +197,31 @@ test("review of a recording (evidence-guided-listening): after the finish the sc
   await expect.poll(() => review.locator("audio").evaluate(a => (a as HTMLAudioElement).currentTime)).toBeGreaterThanOrEqual(m * 60 + sec);
   expect(await serious(page)).toEqual([]);
 });
+
+test("after the finish the answers are also told by kind of text, in counts; during the attempt no task names its genre, purpose or level (E03-G02, EXAM-02)", async ({ page }) => {
+  await openSetup(page);
+  await openLarge(page);
+  await page.getByLabel(/Середній набір 1/).check();
+  for (const s of ["Письмо", "Аудіювання", "Говоріння"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
+  await startRehearsal(page);
+  const total = Number(/\/ (\d+)/.exec(await page.getByText(/^Tehtävä 1 \/ \d+$/).innerText())![1]);
+  let keyed = 0;
+  for (let n = 1; n <= total; n++) {
+    await expect(page.getByText(`Tehtävä ${n} / ${total}`)).toBeVisible();
+    await expect(page.getByTestId("task-kind")).toHaveCount(0);
+    const options = page.locator(".choices-set input[type=radio]");
+    if (await options.count()) { keyed++; await options.first().check(); }
+    if (n < total) await next(page);
+  }
+  await expect(page.getByTestId("exam-kinds")).toHaveCount(0);
+  await page.getByRole("button", { name: "Lopeta koe" }).click(); await page.getByRole("button", { name: "Lopeta koe" }).click();
+  await expect(page.getByRole("heading", { name: /Tulokset/ })).toBeVisible();
+  const kinds = page.getByTestId("exam-kinds");
+  await expect(kinds.getByRole("listitem")).toHaveCount(1);                                          // reading only: the part that was sat
+  const counts = [...(await kinds.innerText()).matchAll(/(\d+)\s*з\s*(\d+)/g)].map(m => Number(m[2]));
+  expect(counts.length).toBeGreaterThan(1);
+  expect(counts.reduce((a, b) => a + b, 0)).toBe(keyed);                                             // open answers have no key and are not counted
+  expect(await kinds.innerText()).not.toMatch(/%|B1|B2/);
+  expect(await serious(page)).toEqual([]);
+  if (process.env.SHOT) await page.getByTestId("exam-weak").screenshot({ path: `${process.env.SHOT}/exam-kinds.png` });
+});

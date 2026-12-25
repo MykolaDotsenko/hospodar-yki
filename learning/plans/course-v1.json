@@ -1054,7 +1054,8 @@
           "kind": "speaking",
           "ids": [
             "ctx-dialog-10",
-            "ta-identity"
+            "ta-identity",
+            "dl-identity"
           ]
         },
         {
@@ -1067,8 +1068,8 @@
       "return_id": "b1-react-007",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-keskustelu",
-        "content_hash": "sha256:b48dddddf6f26494409d9167be6f0d0cd6b8677a7410b66e267f71ef8c1467e7"
+        "round": "2026-12-25-sopiminen",
+        "content_hash": "sha256:30c427ea0aa593cc3115f7a2055b2ac96c7e1396305c5b750968404e83c02fc1"
       }
     },
     {
@@ -1111,7 +1112,8 @@
           "kind": "speaking",
           "ids": [
             "ctx-dialog-11",
-            "ta-housing"
+            "ta-housing",
+            "dl-housing"
           ]
         },
         {
@@ -1124,8 +1126,8 @@
       "return_id": "b1-picture-laundry-reservation",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-kertomukset",
-        "content_hash": "sha256:173e4ba77deb310adc2e87eb68dd4d00cb69fca8ebc6b7ed685b5c3c29705b09"
+        "round": "2026-12-25-sopiminen",
+        "content_hash": "sha256:338e91adbe993e383448b695580c43d6dfbf4fede94e801a30fe21fa79dd05e3"
       }
     },
     {
@@ -1169,7 +1171,8 @@
           "kind": "speaking",
           "ids": [
             "ctx-dialog-12",
-            "ta-services"
+            "ta-services",
+            "dl-services"
           ]
         },
         {
@@ -1182,8 +1185,8 @@
       "return_id": "b1-picture-local-services",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-keskustelu",
-        "content_hash": "sha256:92fdc27c8b585276922015d090760958fd014c51f10dee481785e6a98d5e21a7"
+        "round": "2026-12-25-sopiminen",
+        "content_hash": "sha256:1a5f358f13060c8c7e1b031e802f35d73e6703bd655cf41e78c24bd1af189098"
       }
     },
     {
@@ -1226,7 +1229,8 @@
           "kind": "speaking",
           "ids": [
             "ctx-dialog-13",
-            "ta-culture"
+            "ta-culture",
+            "dl-culture"
           ]
         },
         {
@@ -1239,8 +1243,8 @@
       "return_id": "b1-picture-sauna-sign",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-kertomukset",
-        "content_hash": "sha256:4f618e80eb197856d97f49559cbe32fce3bb555291cb414fd635ce2c3ff7dfb7"
+        "round": "2026-12-25-sopiminen",
+        "content_hash": "sha256:75ae74ccf2fcf1a61d8366d5bdad05d9f596a6be1bb9378e50fa6512ea2bbdd7"
       }
     },
     {
@@ -1283,7 +1287,8 @@
           "kind": "speaking",
           "ids": [
             "ctx-dialog-14",
-            "ta-travel"
+            "ta-travel",
+            "dl-travel"
           ]
         },
         {
@@ -1296,8 +1301,8 @@
       "return_id": "b1-picture-closed-underpass",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-kertomukset",
-        "content_hash": "sha256:950a7519bcfddd021d359083135b9366ef60291397e45c7ef656554a64327337"
+        "round": "2026-12-25-sopiminen",
+        "content_hash": "sha256:30f04e408c5a5171f0d987a0c04fff0aacff2a3b4a7226c3daa080cf0a0d0604"
       }
     },
     {
@@ -1340,7 +1345,8 @@
           "kind": "speaking",
           "ids": [
             "ctx-dialog-15",
-            "ta-health"
+            "ta-health",
+            "dl-health"
           ]
         },
         {
@@ -1353,8 +1359,8 @@
       "return_id": "b1-picture-emergency",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-kertomukset",
-        "content_hash": "sha256:de4ba151700569b1ede51918166ba92903cb2af720a77b238f87e2e01140f886"
+        "round": "2026-12-25-sopiminen",
+        "content_hash": "sha256:efb84fc0bd43839f58b2c37f73a86978c2e090ebc2193cecc767e9098fab2b99"
       }
     },
     {
@@ -1454,7 +1460,8 @@
           "kind": "speaking",
           "ids": [
             "ctx-dialog-17",
-            "ta-environment"
+            "ta-environment",
+            "dl-environment"
           ]
         },
         {
@@ -1467,8 +1474,8 @@
       "return_id": "b1-picture-airport-recycling",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-kertomukset",
-        "content_hash": "sha256:f47a56a4f225fc26d68f6f757ff2be925fe94c14a881438cc4735e193a2f6a3f"
+        "round": "2026-12-25-sopiminen",
+        "content_hash": "sha256:6e4aaa76d32ef9dcdf37eca23320b4e8f5623b6dc510179a200951f48e835396"
       }
     },
     {
@@ -2414,7 +2421,8 @@
         {
           "kind": "speaking",
           "ids": [
-            "yt-s-oma-idea"
+            "yt-s-oma-idea",
+            "dl-work"
           ]
         },
         {
@@ -2427,8 +2435,8 @@
       "return_id": "kk-konttori",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kurssi",
-        "content_hash": "sha256:d03e140afd3d35adddec12beae94dae0888fa5f3e66c55f60476158f628b9b44"
+        "round": "2026-12-25-sopiminen",
+        "content_hash": "sha256:1c1347d5970e3bcd77deaecbd2d47e16fdb48cffe1bec654659f4fd4e11f095c"
       }
     },
     {
@@ -2523,7 +2531,8 @@
         {
           "kind": "speaking",
           "ids": [
-            "yt-s-suojatie"
+            "yt-s-suojatie",
+            "dl-society"
           ]
         },
         {
@@ -2536,8 +2545,8 @@
       "return_id": "yt-s-paatos",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kurssi",
-        "content_hash": "sha256:cc68e0a3c0aa248a92987d7e582d39c5a8fac12105fe6795aa1cef6ecdd9b3e6"
+        "round": "2026-12-25-sopiminen",
+        "content_hash": "sha256:0b7772d4bb235aee76f0a86df8936a78d7ff6526ac261bba87c78f18e83d3fba"
       }
     }
   ]

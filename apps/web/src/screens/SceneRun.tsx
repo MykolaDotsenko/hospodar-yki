@@ -18,6 +18,7 @@ import { Uk } from "./DiscoveryScreen.tsx";
 import type { R08Saving } from "./R08MissionScreen.tsx";
 import { startStep } from "../ui/stepStart.ts";
 import { VideoGone } from "../ui/VideoGone.tsx";
+import { TaskKind } from "../ui/TaskKind.tsx";
 
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 const SCENES: [string, string, string] = ["сцена", "сцени", "сцен"], LINES: [string, string, string] = ["репліка", "репліки", "реплік"];
@@ -236,6 +237,7 @@ export function SceneRun({ scene, mode, preview, onExit, saving, after }: { scen
       {preview && <p className="reviewer-banner" role="note">Перегляд для рецензента. Відповіді не зберігаються.</p>}
       <p className="eyebrow"><span>{check ? "Навчання · репліки через тиждень" : `${videoOf(scene).title_uk} · сцена ${scene.order}`}</span></p>
       <h1 id="scene-title" ref={heading} tabIndex={-1}>{title}</h1>
+      <TaskKind id={scene.id} answered={session.phase === "done"} />
       {learner && kept && saveState !== "saved" && <p className="feedback" role="status" data-testid="lesson-restored">Незавершене завдання відновлено з цього пристрою — з того самого кроку; дані відповіді збережено.</p>}
       {draftError && <p className="feedback warn" role="alert">{draftError}</p>}
 

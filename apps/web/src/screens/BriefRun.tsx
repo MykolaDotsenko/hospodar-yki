@@ -19,6 +19,8 @@ import type { R08Saving } from "./R08MissionScreen.tsx";
 import { OwnSpeechText } from "../ui/OwnSpeechText.tsx";
 import { voicesOfFolder } from "../content/readers.ts";
 import { startStep } from "../ui/stepStart.ts";
+import { genresUk } from "../content/taskLabels.ts";
+import { TaskKind } from "../ui/TaskKind.tsx";
 
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 const RECORDINGS: [string, string, string] = ["запис", "записи", "записів"];
@@ -121,7 +123,7 @@ export function BriefScreen({ onHome, initialId, back, ...saving }: Omit<R08Savi
           <li key={s.id}><button type="button" className="choice" data-opens={`briefs:${s.id}`} onClick={() => setOpen({ set: s, mode: discoveryModeNow(statusOf(s)) })}>
             <span>{s.title_uk}</span>
             <span className="choice-uk">{placeUk(s)}</span>
-            <small>{s.level} · {countUk(s.briefs.length, RECORDINGS)} · {note(s)}</small>
+            <small>{genresUk(s.briefs.map(b => b.id))} · {s.level} · {note(s)}</small>
           </button></li>
         ))}
       </ul>
@@ -295,13 +297,14 @@ export function BriefRun({ set, mode, preview, onExit, exitLabel = "До спи�
 
       {phase === "key" && brief && (<>
         {repaired && <p className="feedback" role="status">З другого разу почуто все. У підсумку рахується лише перша спроба.</p>}
+        <TaskKind id={brief.id} answered />
         <Answered brief={brief} answer={answer} />
         <div className="actions"><button type="button" className="btn" onClick={() => act({ type: "CONTINUE" })}>{session.answers.length < briefs.length ? "Далі: новий запис" : "Далі: твоя відповідь"}</button></div>
       </>)}
 
       {phase === "keys" && (<>
         <p className="feedback" role="status">{resultUk(briefResult(session))}</p>
-        <ul className="skill-lines">{briefs.map((b, i) => <li key={b.id}><h2>Запис {i + 1}: {GENRE_UK[b.genre]}</h2><p><Uk text={b.situation_uk} /></p><Answered brief={b} answer={session.answers[i]} inList /></li>)}</ul>
+        <ul className="skill-lines">{briefs.map((b, i) => <li key={b.id}><h2>Запис {i + 1}: {GENRE_UK[b.genre]}</h2><TaskKind id={b.id} answered /><p><Uk text={b.situation_uk} /></p><Answered brief={b} answer={session.answers[i]} inList /></li>)}</ul>
         <div className="actions"><button type="button" className="btn" onClick={() => act({ type: "CONTINUE" })}>Далі: твоя відповідь</button></div>
       </>)}
 

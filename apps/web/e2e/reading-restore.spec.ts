@@ -60,7 +60,7 @@ test("Reading: save first answer and editorial phase checkpoints; reload cannot 
   await expect(page.getByRole("heading", { name: "Читання з доказами" })).toBeVisible();
   await page.getByRole("button", { name: "На головну" }).click();
   await page.getByRole("button", { name: "Мій прогрес" }).click();
-  await expect(page.locator(".skill-lines li").filter({ has: page.locator("strong", { hasText: /^Читання$/ }) })).toContainText("1 з 2 перевірених відповідей правильні; 1 без оцінки");
+  await expect(page.getByTestId("skill-totals").locator("> li").filter({ has: page.locator("strong", { hasText: /^Читання$/ }) })).toContainText("1 з 2 перевірених відповідей правильні; 1 без оцінки");
 });
 
 test("Reading: stale second tab cannot silently advance, discard or overwrite an independently answered question", async ({ page, context }) => {

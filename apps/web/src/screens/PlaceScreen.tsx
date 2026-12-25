@@ -82,6 +82,14 @@ export function PlaceScreen({ id, state, open, onHome, words = null, guide = fal
       const b = briefOf(q);
       return b.state === "new" ? "відповідаєш одразу, вголос · ще не пробував(ла)" : b.state === "due" ? "ти вже пробував(ла) · сьогодні — новий дзвінок" : b.state === "waiting" ? `ти вже пробував(ла) · новий дзвінок — ${whenUk(b.opens, today)}` : "пройдено";
     }
+    if (q.view === "deals") {
+      const b = briefOf(q);
+      return b.state === "new" ? "твоя картка, твої рішення · ще не пробував(ла)" : b.state === "due" ? "ти вже пробував(ла) · сьогодні — нова розмова" : b.state === "waiting" ? `ти вже пробував(ла) · нова розмова — ${whenUk(b.opens, today)}` : "обидві розмови пройдено";
+    }
+    if (q.view === "matters") {
+      const b = briefOf(q);
+      return b.state === "new" ? "від першої пропозиції до зміни планів · ще не пробував(ла)" : b.state === "due" ? "пройдено · сьогодні — розповісти з пам'яті" : b.state === "waiting" ? `пройдено · розповісти з пам'яті — ${whenUk(b.opens, today)}` : "пройдено до кінця";
+    }
     if (q.view === "told") {
       const b = briefOf(q);
       return b.state === "new" ? "історія на слух, потім твоя · ще не пробував(ла)" : b.state === "due" ? "ти вже пробував(ла) · сьогодні — нова історія" : b.state === "waiting" ? `ти вже пробував(ла) · нова історія — ${whenUk(b.opens, today)}` : "пройдено";
@@ -113,7 +121,7 @@ export function PlaceScreen({ id, state, open, onHome, words = null, guide = fal
   // The place by exam parts: one next quest per part, the rest one step away (placeParts).
   const parts = placeParts(place.quests, q => {
     if (q.view === "scenes") { const s = scenesOf(q); return { started: s.some(x => x.state !== "new"), finished: s.every(x => x.state !== "new"), due: s.some(x => x.state === "due") }; }
-    if (q.view === "briefs" || q.view === "told" || q.view === "calls" || q.view === "tasktext" || q.view === "taskspeak" || q.view === "twice") { const b = briefOf(q).state; return { started: b !== "new", finished: b !== "new", due: b === "due" }; }
+    if (q.view === "briefs" || q.view === "told" || q.view === "calls" || q.view === "deals" || q.view === "matters" || q.view === "tasktext" || q.view === "taskspeak" || q.view === "twice") { const b = briefOf(q).state; return { started: b !== "new", finished: b !== "new", due: b === "due" }; }
     const due = recallOf(q)?.state === "due" || (q.view === "pictures" && q.itemId === newPhoto);
     if (q.view !== "practice") { const t = tried(q.taskPrefix ?? q.itemId); return { started: t, finished: t, due }; }
     const ids = practiceIdsOf(id, q.practiceKind!);
