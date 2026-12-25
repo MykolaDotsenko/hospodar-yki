@@ -1053,3 +1053,7 @@ input.plan-notes.own-day, input.plan-notes[type="time"] { width: auto; max-width
 .matter-offer p { margin: 0; }
 .matter-steps { margin-block: var(--space-xs) var(--space-md); padding-left: 1.4em; }
 .matter-steps li + li { margin-top: var(--space-xs); }
+/* The kind of a task (genre, purpose, level) sits close under its title: one quiet line, never a badge. */
+h1:has(+ .task-kind) { margin-bottom: var(--space-xs); }
+.task-kind { margin: 0 0 var(--space-base); }
+.skill-lines .task-kind { margin: 0; }

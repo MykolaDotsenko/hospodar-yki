@@ -16,6 +16,8 @@ import { countUk, durationUk, whenUk } from "../ui/formatUk.ts";
 import { useSubScreen } from "../ui/useSubScreen.ts";
 import type { R08Saving } from "./R08MissionScreen.tsx";
 import { startStep } from "../ui/stepStart.ts";
+import { levelOf } from "../content/taskLabels.ts";
+import { TaskKind } from "../ui/TaskKind.tsx";
 
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 const nums = (at: readonly number[]) => at.map(i => i + 1).join(", ").replace(/, (?=\d+$)/, " і ");
@@ -318,7 +320,7 @@ export function PackRun({ set, mode, preview, onExit, exitLabel = "До спис
       {phase === "plan" && (<>
         <p>Глянь, що є, і виріши, з чого почати. Порядок вільний: можна почати з третього тексту, лишити важке питання й повернутися до нього.</p>
         <ol className="pack-plan">
-          {pack.texts.map(t => <li key={t.id}><strong lang="fi">{t.title_fi}</strong><span className="muted">{t.genre_uk} · {countUk(t.word_count, WORDS)} · {kindsUk(t)}</span></li>)}
+          {pack.texts.map(t => <li key={t.id}><strong lang="fi">{t.title_fi}</strong><span className="muted">{t.genre_uk} · {levelOf(t.id)} · {countUk(t.word_count, WORDS)} · {kindsUk(t)}</span></li>)}
         </ol>
         <h2 id="packs-time">Скільки часу взяти?</h2>
         <ul className="choices" aria-labelledby="packs-time">
@@ -409,8 +411,8 @@ export function PackRun({ set, mode, preview, onExit, exitLabel = "До спис
           {learner && check && <p>Цей набір завершено.</p>}
         </div>
         <Advice session={session} set={set} result={result} />
-        <h2>Час на кожен текст</h2>
-        <ul className="skill-lines">{pack.texts.map((t, i) => <li key={t.id}>{durationUk(session.seconds[i]!)} — <span lang="fi">{t.title_fi}</span></li>)}</ul>
+        <h2>Час і мета кожного тексту</h2>
+        <ul className="skill-lines">{pack.texts.map((t, i) => <li key={t.id}>{durationUk(session.seconds[i]!)} — <span lang="fi">{t.title_fi}</span><TaskKind id={t.id} answered /></li>)}</ul>
         <div className="actions">
           {learner && saving!.onNext && <button type="button" className="btn" onClick={saving!.onNext}>Наступний набір</button>}
           <button type="button" className={learner && saving!.onNext ? "btn secondary" : "btn"} onClick={onExit}>{exitLabel}</button>

@@ -21,6 +21,7 @@ import { GlossBox, useWordGlosses } from "../ui/WordGlosses.tsx";
 import { countUk } from "../ui/formatUk.ts";
 import { useSubScreen } from "../ui/useSubScreen.ts";
 import { startStep } from "../ui/stepStart.ts";
+import { TaskKind } from "../ui/TaskKind.tsx";
 
 type Snap = { state: LearnerState; revision: number };
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
@@ -167,8 +168,9 @@ function LongReadingRun({ text, repository, snapshot, onSaved, onExit, exitLabel
 
   return (
     <section className="panel" data-accent="reading" data-layout={s.phase === "answer" ? "split" : undefined} aria-labelledby="long-title">
-      <Eyebrow accent="reading">Довгі тексти · {text.genre_uk} · {text.level}</Eyebrow>
+      <Eyebrow accent="reading">Навчання · довгі тексти</Eyebrow>
       <h1 id="long-title" ref={heading} tabIndex={-1}>{title}</h1>
+      <TaskKind id={text.id} answered={s.phase === "done"} />
       <ThresholdRoute steps={["Питання", "Розбір", "Твій текст"]} current={{ answer: 0, repair: 1, repair_key: 1, review: 1, own: 2, done: 3 }[s.phase]} accent="reading" />
       {s.phase === "answer" && <TrustNote of={text}>Навчальний текст: люди, фірми й місця вигадані.</TrustNote>}
       {kept && saveState !== "saved" && <p className="feedback" role="status" data-testid="lesson-restored">Незавершене читання відновлено з цього пристрою — з того самого кроку.</p>}

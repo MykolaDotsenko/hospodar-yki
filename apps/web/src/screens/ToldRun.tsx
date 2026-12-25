@@ -19,6 +19,7 @@ import type { R08Saving } from "./R08MissionScreen.tsx";
 import { OwnSpeechText } from "../ui/OwnSpeechText.tsx";
 import { voicesOfFolder } from "../content/readers.ts";
 import { startStep } from "../ui/stepStart.ts";
+import { TaskKind } from "../ui/TaskKind.tsx";
 
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 /** A story takes a minute or two; a take is cut off after three minutes and heard only in this tab. */
@@ -289,6 +290,7 @@ export function ToldRun({ set, mode, preview, onExit, exitLabel = "До спис
       {preview && <p className="reviewer-banner" role="note">Перегляд для рецензента. Відповіді не зберігаються.</p>}
       <p className="eyebrow"><span>Навчання · {check ? "через тиждень" : set.title_uk}</span></p>
       <h1 id="told-title" ref={heading} tabIndex={-1}>{title}</h1>
+      <TaskKind id={set.id} answered={phase === "done"} />
       {learner && kept && saveState !== "saved" && <p className="feedback" role="status" data-testid="lesson-restored">Незавершене завдання відновлено з цього пристрою — з того самого кроку; дані відповіді збережено.</p>}
       {draftError && <p className="feedback warn" role="alert">{draftError}</p>}
 

@@ -112,12 +112,12 @@ export const EXAM_ITEM_IDS = new Set((exam as unknown as { blueprints: { skill_b
 /** Content files that hold only EXAM configuration or forms: reviewed in the sealed exam process, not here. */
 export const EXAM_ONLY_FILES = ["learning/exercises/b1/exam-patterns/mini-rehearsals-v1.json", "learning/exercises/b1/exam-patterns/exam-profiles-v1.json",
   "learning/exercises/b1/exam-patterns/practice-forms-v2.json", "learning/exercises/b1/exam-patterns/answer-review-v1.json",
-  "learning/exercises/b1/exam-patterns/exam-sets-v1.json", ...Array.from({ length: 10 }, (_, i) => `learning/exercises/b1/exam-patterns/full-sets/set-${String(i + 1).padStart(2, "0")}.json`)];
+  "learning/exercises/b1/exam-patterns/exam-sets-v1.json", "learning/exercises/b1/exam-patterns/exam-task-labels-v1.json", ...Array.from({ length: 10 }, (_, i) => `learning/exercises/b1/exam-patterns/full-sets/set-${String(i + 1).padStart(2, "0")}.json`)];
 /** Files a LEARN screen loads that hold no authored Finnish (Ukrainian criteria labels; a list of outbound links whose
  *  titles are the publishers' own; Ukrainian scenario roles, conditions and criteria; the generated list of word forms that
- *  the own-text rules look up and no screen shows): nothing for a reviewer. */
+ *  the own-text rules look up and no screen shows; the genre, purpose and level of each task): nothing for a reviewer. */
 export const NO_FINNISH_FILES = ["learning/exercises/b1/feedback-rubrics.json", "knowledge/dictionaries/fi/sources-v1.json", "learning/exercises/b1/high-yield/independent-sources.json",
-  "learning/exercises/b1/scenarios/whole-task-v1.json", "knowledge/dictionaries/b1/word-forms-v1.json"];
+  "learning/exercises/b1/scenarios/whole-task-v1.json", "knowledge/dictionaries/b1/word-forms-v1.json", "learning/plans/task-labels-v1.json"];
 
 /** Mission catalogs in sources/ whose original Finnish task texts learners see; mirrors REVIEWABLE_SOURCE_CATALOGS in
  *  scripts/validate_content_publication.py (reviewBanks.test.ts checks they agree). */

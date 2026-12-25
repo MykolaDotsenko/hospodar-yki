@@ -19,6 +19,7 @@ import { Highlighted, Uk } from "./DiscoveryScreen.tsx";
 import type { R08Saving } from "./R08MissionScreen.tsx";
 import { cap, OwnText } from "./taskRun.tsx";
 import { startStep } from "../ui/stepStart.ts";
+import { TaskKind } from "../ui/TaskKind.tsx";
 
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 const nums = (xs: readonly number[]) => xs.map(i => i + 1).join(", ");
@@ -244,6 +245,7 @@ export function ViewsRun({ set, mode, preview, onExit, exitLabel = "До спи�
       {preview && <p className="reviewer-banner" role="note">Перегляд для рецензента. Відповіді не зберігаються.</p>}
       <p className="eyebrow">Підготовка до YKI · {check ? "перевірка через тиждень" : "дві думки про одне"}</p>
       <h1 id="views-title" ref={heading} tabIndex={-1}>{title}</h1>
+      <TaskKind id={set.id} answered={phase === "done"} />
       {learner && kept && saveState !== "saved" && <p className="feedback" role="status" data-testid="lesson-restored">Незавершене завдання відновлено з цього пристрою — з того самого місця.</p>}
       {draftError && <p className="feedback warn" role="alert">{draftError}</p>}
 

@@ -21,6 +21,7 @@ import { HOW, Slip } from "./BriefRun.tsx";
 import { DealCard, DealElsewhere, DealFateFields, DealFateKey, DealOwn, HeardKey, useDealTalk } from "./DealTalk.tsx";
 import { Uk } from "./DiscoveryScreen.tsx";
 import type { R08Saving } from "./R08MissionScreen.tsx";
+import { TaskKind } from "../ui/TaskKind.tsx";
 
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 /** One answer of a talk is short; a longer take is cut off. */
@@ -238,6 +239,7 @@ export function DealRun({ set, mode, unsaved = null, onExit, exitLabel = "До �
       {unsaved === "reviewer" && <p className="reviewer-banner" role="note">Перегляд для рецензента. Відповіді не зберігаються.</p>}
       <p className="eyebrow"><span>{phase === "talk" || phase === "way" ? `Домовитися · відповідь\u00a0${session.said.length + 1}` : "Навчання · домовитися"}</span></p>
       <h1 id="deal-title" ref={heading} tabIndex={-1}>{title}</h1>
+      <TaskKind id={set.id} answered={phase === "done"} />
       {unsaved === "again" && phase === "ready" && <p className="feedback" role="status">Та сама розмова для вправи. Виріши інакше; ця спроба не записується.</p>}
       {learner && kept && saveState !== "saved" && <p className="feedback" role="status" data-testid="lesson-restored">Незавершену розмову відновлено з цього пристрою — з того самого місця. Записи голосу не зберігаються, тож їх уже немає.</p>}
       {draftError && <p className="feedback warn" role="alert">{draftError}</p>}

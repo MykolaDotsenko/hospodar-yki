@@ -27,6 +27,7 @@ import { useSubScreen } from "../ui/useSubScreen.ts";
 import { OwnTextLook } from "../ui/OwnTextLook.tsx";
 import { GlossBox, useWordGlosses } from "../ui/WordGlosses.tsx";
 import { voicesOfFolder } from "../content/readers.ts";
+import { TaskKind } from "../ui/TaskKind.tsx";
 
 const VOICES = voicesOfFolder("dialogues", "Голос синтетичний, один диктор на всі ролі; записи ніхто не прослуховував.");
 
@@ -428,6 +429,7 @@ function Dialogue({ item, repository, snapshot, initialDraft, onSaved, onExit, o
     <section className="panel" data-accent="speaking" aria-labelledby="dlg-title" data-layout={split ? "split" : undefined}>
       <Eyebrow accent="speaking">Навчання · розмова · <span lang="fi">{item.title_fi}</span></Eyebrow>
       <h1 id="dlg-title" ref={heading} tabIndex={-1}>{title}</h1>
+      <TaskKind id={item.id} />
       <ThresholdRoute steps={item.negotiation ? ["Розмова", "Що ти зрозумів(ла)", "Твоя ситуація", "Зміна умови"] : ["Розмова", "Що ти зрозумів(ла)", "Твоя ситуація"]}
         current={item.negotiation ? { turns: 0, questions: 1, roleplay: 2, transfer: 3, done: 4 }[s.phase] : { turns: 0, questions: 1, roleplay: 2, transfer: 2, done: 3 }[s.phase]} accent="speaking" />
       <TrustNote of={item} />

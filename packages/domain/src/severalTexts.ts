@@ -21,7 +21,7 @@
  */
 import { DISCOVERY_CHECK_DAYS, discoveryModeNow, discoveryStatus } from "./corpusDiscovery.ts";
 import { completeMission, localDate, plusLocalDays, type LearnerState, type LocalDate, type MissionResult } from "./learner.ts";
-import { longAnswerText, longCorrect, longEvidence, longText, longTrap, longWordCount, LONG_ANSWER_MAX, LONG_TRAPS, type LongAnswer, type LongBlock, type LongGenre, type LongQuestion, type LongTrap } from "./longReading.ts";
+import { longAnswerText, longCorrect, longEvidence, longKey, longText, longTrap, longWordCount, LONG_ANSWER_MAX, LONG_TRAPS, type LongAnswer, type LongBlock, type LongGenre, type LongQuestion, type LongTrap } from "./longReading.ts";
 import { validWordGlosses, type ReadingGloss } from "./reading.ts";
 
 export const PACK_TEXTS = 3, PACK_QUESTIONS = 4, PACK_KEYED = 9;
@@ -157,6 +157,19 @@ export function packResult(s: Answered, set: PackSet): PackResult {
     open: { yes: (s.looks ?? []).filter(x => x === "yes").length, partly: (s.looks ?? []).filter(x => x === "partly").length, of: PACK_ALL - PACK_KEYED },
     empty: s.first ? packEmpty(qs, s.first).length : 0, seconds: [...s.seconds], minutes: s.minutes ?? 0 };
 }
+/** How a place left empty stands in the record. */
+const EMPTY_TEXT = "—";
+/** Right first answers with a key, each text apart: which kind of text was harder (taskLabels.ts). A place left empty says
+ *  that time ran out, not that the text was hard, so it is not asked here. Read from the answers as they were stored; null
+ *  when they cannot be told apart with certainty. */
+export function packParts(attempts: LearnerState["attempts"], set: PackSet, mode: PackSession["mode"]): { right: number; of: number }[] | null {
+  const a = attempts.find(x => x.taskId === set.id && x.grammarTag.startsWith(mode === "check" ? "kt d7 " : "kt run ")), qs = packQuestions(packOf(set, mode));
+  const said = a?.firstAnswer.split(" · ") ?? [];
+  if (said.length !== qs.length) return null;                                       // no record, or a written answer holds the separator itself
+  const out = Array.from({ length: PACK_TEXTS }, () => ({ right: 0, of: 0 }));
+  qs.forEach((q, i) => { if (q.type !== "open" && said[i] !== EMPTY_TEXT) { const t = out[packTextOf(i)]!; t.of++; if (said[i] === longAnswerText(q, longKey(q)!)) t.right++; } });
+  return out;
+}
 /** What this run itself shows: question numbers less one. */
 export interface PackFindings {
   /** Empty in the round, right without the clock: time was missing, not understanding. */ late: number[];
@@ -179,7 +192,7 @@ export function packFindings(s: Answered, set: PackSet): PackFindings {
   if (all >= 60 && s.seconds[most]! * 2 >= all && s.first && packEmpty(qs, s.first).some(i => packTextOf(i) !== most)) out.slow = most;
   return out;
 }
-const written = (qs: PackQuestion[], answers: PackAnswer[] | null): string => qs.map((q, i) => { const a = answers?.[i]; return packBlank(a) ? "—" : longAnswerText(q, a!); }).join(" · ").slice(0, 900);
+const written = (qs: PackQuestion[], answers: PackAnswer[] | null): string => qs.map((q, i) => { const a = answers?.[i]; return packBlank(a) ? EMPTY_TEXT : longAnswerText(q, a!); }).join(" · ").slice(0, 900);
 export function packMissionResult(s: PackSession, set: PackSet): MissionResult {
   if (s.setId !== set.id) throw new TypeError("Session belongs to another set");
   if (s.preview) throw new TypeError("A reviewer preview is never learner evidence");

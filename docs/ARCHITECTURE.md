@@ -1594,3 +1594,11 @@ Sources, what is known and what is only our own rule: [research/yki №28](../re
 - **A stop in the middle:** every step is replayed from `hospodar-yki:web:matter-drafts:v1`; takes of the own voice are gone after a reload, and the screen says so.
 - **Audio:** 43 recordings (7.6 min, 2.3 MB) in `assets/audio/matters`, one synthetic voice.
 - **Limits:** the 20 minutes are an estimate from the length of the steps, not measured with learners. There are four matters, not one for each theme.
+
+## 25.12.2026: genre, purpose and level of every task; «Які тексти даються важче» (E03-G02, UX-05; method `yki-constructive-alignment`)
+
+- **Labels:** `learning/plans/task-labels-v1.json` (771 units of the LEARN and preparation banks, rights per bank, and the banks that have no labels with the reason) and `learning/exercises/b1/exam-patterns/exam-task-labels-v1.json` (239 units, exam code only). One string per unit: `<skill> <genre> <purpose> <level>`. Eleven genres, eight purposes. `taskLabels.test.ts` fails when a new unit has no label.
+- **On the screen:** one line under the title of a task (`ui/TaskKind.tsx`) and genre and level in the lists. In reading and listening the purpose appears only after the answers, because a question may ask for it.
+- **Progress:** `packages/domain/src/taskLabels.ts` counts first answers with a key by genre, purpose and difficulty, from the records that already exist; nothing new is stored. A genre is called harder only with at least 3 texts and 12 answers on both sides, a gap of 15 points and 1.96 standard errors. Then up to three tasks of that genre that are not done yet are offered. Writing and speaking show only which genres were tried.
+- **Simulation:** after the finish the keyed answers are also told by genre. Nothing of it is shown during an attempt, and no LEARN module loads the exam labels.
+- **Limits:** the labels were assigned by an AI editor and the levels are not calibrated with learners. Texts differ in difficulty too, so the view says where to practise, not why. A test of several genres at once can still name one by chance.

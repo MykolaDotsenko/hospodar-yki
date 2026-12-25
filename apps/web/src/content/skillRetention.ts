@@ -37,6 +37,9 @@ const valid = validateSkillRetentionBank(built);
 if (!valid && !IN_RELEASE) throw new Error("skill retention bank is invalid");
 export const skillRetentionBank = valid ? built : { ...built, reading: [], listening: [], writing: [], speaking: [] };
 export const skillChecksAvailable = valid;
+/** Ids only, for counting answers already given (kindTexts.ts): neither the recordings nor the questions leave this module. */
+export const listeningCheckIds: readonly { id: string; questions: readonly { id: string }[] }[] = (heldOut as unknown as { lessons: { id: string; questions: { id: string }[] }[] }).lessons
+  .map(l => ({ id: l.id, questions: l.questions.map(q => ({ id: q.id })) }));
 
 const heldAudio = import.meta.glob("../../../../assets/audio/held-out/*.ogg", { query: "?url", import: "default", eager: true }) as Record<string, string>;
 const heldVtt = import.meta.glob("../../../../assets/audio/held-out/*.vtt", { query: "?url", import: "default", eager: true }) as Record<string, string>;

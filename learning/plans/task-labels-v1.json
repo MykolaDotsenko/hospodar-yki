@@ -1,0 +1,1159 @@
+{
+ "schema_version": "1.0.0",
+ "created_at": "2026-12-25",
+ "title": "What kind of text or task each unit is: genre, purpose, difficulty (E03-G02)",
+ "how_to_read": "units: \"<skill> <genre> <purpose> <level>\". A set of several texts has one entry for each text. The level is what the author aimed at, the same as in the bank file; it is not calibrated on learners.",
+ "what_it_is_not": "Not a list of official YKI genres and not a measure of a learner's level. Labels were assigned by an AI editor from the texts, not by a person.",
+ "genres": {
+  "message": {
+   "uk": "Повідомлення"
+  },
+  "letter": {
+   "uk": "Лист до установи"
+  },
+  "notice": {
+   "uk": "Оголошення"
+  },
+  "guide": {
+   "uk": "Інструкція"
+  },
+  "news": {
+   "uk": "Новина або стаття"
+  },
+  "ad": {
+   "uk": "Реклама"
+  },
+  "opinion": {
+   "uk": "Думка"
+  },
+  "story": {
+   "uk": "Розповідь"
+  },
+  "conversation": {
+   "uk": "Розмова"
+  },
+  "talk": {
+   "uk": "Виступ"
+  },
+  "description": {
+   "uk": "Опис"
+  }
+ },
+ "purposes": {
+  "inform": {
+   "uk": "повідомити"
+  },
+  "instruct": {
+   "uk": "пояснити або порадити, що робити"
+  },
+  "ask": {
+   "uk": "попросити або домовитися"
+  },
+  "invite": {
+   "uk": "запросити або зацікавити"
+  },
+  "persuade": {
+   "uk": "переконати"
+  },
+  "argue": {
+   "uk": "висловити думку"
+  },
+  "tell": {
+   "uk": "розповісти"
+  },
+  "social": {
+   "uk": "підтримати стосунки"
+  }
+ },
+ "banks": [
+  {
+   "bank": "reading-library",
+   "rights": "original project text",
+   "units": {
+    "lib-a21-uusi-ryhma": "reading message social A2.1",
+    "lib-a21-uusi-koti": "reading story tell A2.1",
+    "lib-a21-kahvila-kaneli": "reading notice inform A2.1",
+    "lib-a21-laulamme-yhdessa": "reading notice invite A2.1",
+    "lib-a21-tulen-lauantaina": "reading message ask A2.1",
+    "lib-a21-flunssa": "reading guide instruct A2.1",
+    "lib-a21-ensimmainen-tyopaiva": "reading message instruct A2.1",
+    "lib-a21-paiva-jarvella": "reading story tell A2.1",
+    "lib-a21-neuvonta-auttaa": "reading guide instruct A2.1",
+    "lib-a21-uimahalli-avataan": "reading news inform A2.1",
+    "lib-a21-metsassa-vai-salilla": "reading opinion argue A2.1",
+    "lib-a22-pesutupa": "reading notice inform A2.2",
+    "lib-a22-muuttoapu": "reading message ask A2.2",
+    "lib-a22-uimahalli": "reading news inform A2.2",
+    "lib-a22-ensimmainen-talvi": "reading story tell A2.2",
+    "lib-a22-ajanvaraus": "reading guide instruct A2.2",
+    "lib-a22-pyorailen": "reading opinion argue A2.2",
+    "lib-a22-kirpputori": "reading notice invite A2.2",
+    "lib-a22-poissa-kurssilta": "reading message inform A2.2",
+    "lib-a22-mokkiviikonloppu": "reading story tell A2.2",
+    "lib-a22-bussireitti": "reading news inform A2.2",
+    "lib-b11-tyokalukirjasto": "reading news inform B1.1",
+    "lib-b11-etatyo": "reading opinion argue B1.1",
+    "lib-b11-muuttaessa": "reading guide instruct B1.1",
+    "lib-b11-harjoittelu": "reading story tell B1.1",
+    "lib-b11-reklamaatio": "reading letter ask B1.1",
+    "lib-b11-pihatalkoot": "reading notice invite B1.1",
+    "lib-b11-havikkiruoka": "reading news inform B1.1",
+    "lib-b11-kaksi-kielta": "reading story tell B1.1",
+    "lib-b11-kasvisruoka": "reading opinion argue B1.1",
+    "lib-b11-jokamiehenoikeus": "reading guide instruct B1.1",
+    "lib-b11-kuntalaisaloite": "reading guide instruct B1.1",
+    "lib-b12-vuokrat": "reading news inform B1.2",
+    "lib-b12-joukkoliikenne": "reading opinion argue B1.2",
+    "lib-b12-ruoka-apu": "reading story tell B1.2",
+    "lib-b12-vesivahinko": "reading guide instruct B1.2",
+    "lib-b12-melu": "reading letter ask B1.2",
+    "lib-b12-lukupiiri": "reading news invite B1.2",
+    "lib-b12-kellot": "reading opinion argue B1.2",
+    "lib-b12-vuoropaallikko": "reading notice invite B1.2",
+    "lib-b12-hoitajana": "reading story tell B1.2",
+    "lib-b12-sahkonkulutus": "reading news inform B1.2",
+    "lib-b12-mista-kotoisin": "reading opinion argue B1.2",
+    "lib-b12-nettivaraus": "reading news inform B1.2",
+    "lib-b21-tekoaly": "reading news inform B2.1",
+    "lib-b21-omaishoito": "reading news inform B2.1",
+    "lib-b21-kouluruoka": "reading opinion argue B2.1",
+    "lib-b21-talvipyoraily": "reading opinion argue B2.1",
+    "lib-b21-kieli-tyossa": "reading story tell B2.1",
+    "lib-b21-sahkokatko": "reading story tell B2.1",
+    "lib-b21-reklamaatio": "reading guide instruct B2.1",
+    "lib-b21-huijausviestit": "reading guide instruct B2.1",
+    "lib-b21-putkiremontti": "reading notice inform B2.1",
+    "lib-b21-opinnot-tyon-ohessa": "reading message ask B2.1"
+   }
+  },
+  {
+   "bank": "long-texts",
+   "rights": "original project text",
+   "units": {
+    "long-housing-ikkunat": "reading notice inform B1",
+    "long-services-lamppu": "reading letter ask B1",
+    "long-health-terveysasema": "reading guide instruct B1",
+    "long-travel-yojuna": "reading story tell B1",
+    "long-work-ohjaaja": "reading conversation tell B1+",
+    "long-society-kirjasto": "reading opinion argue B1+",
+    "long-environment-ruokajate": "reading news inform B1+",
+    "long-culture-puhelimet": "reading opinion argue B1+",
+    "long-identity-nimi": "reading opinion argue B1+",
+    "long-work-varasto": "reading ad invite B1",
+    "long-society-kansalaisopisto": "reading guide instruct B1",
+    "long-health-palautuminen": "reading conversation tell B1+"
+   }
+  },
+  {
+   "bank": "several-texts",
+   "rights": "original project text",
+   "units": {
+    "kt-yksi-1a": "reading notice instruct B1",
+    "kt-yksi-1b": "reading message inform B1",
+    "kt-yksi-1c": "reading news inform B1+",
+    "kt-yksi-2a": "reading guide instruct B1",
+    "kt-yksi-2b": "reading message inform B1",
+    "kt-yksi-2c": "reading news inform B1+",
+    "kt-kaksi-1a": "reading message invite B1",
+    "kt-kaksi-1b": "reading guide instruct B1",
+    "kt-kaksi-1c": "reading news inform B1+",
+    "kt-kaksi-2a": "reading notice inform B1",
+    "kt-kaksi-2b": "reading message instruct B1",
+    "kt-kaksi-2c": "reading news inform B1+",
+    "kt-kolme-1a": "reading opinion argue B1+",
+    "kt-kolme-1b": "reading guide instruct B1",
+    "kt-kolme-1c": "reading message instruct B1",
+    "kt-kolme-2a": "reading guide instruct B1",
+    "kt-kolme-2b": "reading news inform B1+",
+    "kt-kolme-2c": "reading message ask B1",
+    "kt-nelja-1a": "reading message ask B1",
+    "kt-nelja-1b": "reading conversation tell B1+",
+    "kt-nelja-1c": "reading notice inform B1",
+    "kt-nelja-2a": "reading notice invite B1",
+    "kt-nelja-2b": "reading message ask B1",
+    "kt-nelja-2c": "reading news inform B1+",
+    "kt-viisi-1a": "reading opinion argue B1+",
+    "kt-viisi-1b": "reading message inform B1",
+    "kt-viisi-1c": "reading notice inform B1",
+    "kt-viisi-2a": "reading message ask B1",
+    "kt-viisi-2b": "reading guide instruct B1",
+    "kt-viisi-2c": "reading opinion argue B1+",
+    "kt-kuusi-1a": "reading news inform B1+",
+    "kt-kuusi-1b": "reading notice inform B1",
+    "kt-kuusi-1c": "reading message ask B1",
+    "kt-kuusi-2a": "reading message instruct B1",
+    "kt-kuusi-2b": "reading notice instruct B1",
+    "kt-kuusi-2c": "reading opinion argue B1+"
+   }
+  },
+  {
+   "bank": "reading",
+   "rights": "original project text",
+   "units": {
+    "ctx-reading-01-identity": "reading notice invite A2.2–B1",
+    "ctx-reading-04-culture": "reading ad invite A2.2–B1",
+    "ctx-reading-05-travel": "reading notice inform A2.2–B1",
+    "ctx-reading-06-health": "reading guide instruct A2.2–B1",
+    "ctx-reading-07-work": "reading message inform A2.2–B1",
+    "ctx-reading-08-environment": "reading notice instruct A2.2–B1",
+    "ctx-reading-09-society": "reading guide instruct A2.2–B1"
+   }
+  },
+  {
+   "bank": "inference",
+   "rights": "original project text",
+   "units": {
+    "b1-read-inference-001": "reading notice inform B1",
+    "b1-read-inference-002": "reading notice inform B1",
+    "b1-read-inference-003": "reading notice inform B1",
+    "b1-read-inference-004": "reading notice inform B1",
+    "b1-read-inference-005": "reading notice inform B1"
+   }
+  },
+  {
+   "bank": "thought-line",
+   "rights": "original project text",
+   "units": {
+    "ak-palaute": "reading opinion argue B2.1",
+    "ak-kone-vastaa": "reading opinion argue B2.1",
+    "ak-talkoot": "reading opinion argue B2.1",
+    "ak-unikello": "reading opinion argue B2.1",
+    "ak-niitty": "reading opinion argue B2.1",
+    "ak-arvio": "reading opinion argue B2.1",
+    "ak-kirje": "reading opinion argue B2.1",
+    "ak-kultareunat": "reading opinion argue B2.1"
+   }
+  },
+  {
+   "bank": "two-views",
+   "rights": "original project text",
+   "units": {
+    "kk-kassa": "reading opinion argue B1+",
+    "kk-raketit": "reading opinion argue B1+",
+    "kk-teitittely": "reading opinion argue B1+",
+    "kk-auto": "reading opinion argue B2.1",
+    "kk-konttori": "reading opinion argue B2.1",
+    "kk-lahjat": "reading opinion argue B2.1"
+   }
+  },
+  {
+   "bank": "diagnostic",
+   "rights": "original project text",
+   "units": {
+    "b1-diagnostic-v1-reading": "reading notice inform B1",
+    "b1-diagnostic-v1-listening": "listening conversation ask B1"
+   }
+  },
+  {
+   "bank": "start-step",
+   "rights": "original project text",
+   "units": {
+    "start-lower-text": "reading message ask A2.1",
+    "start-upper-text": "reading story tell B2.1",
+    "start-lower-recording": "listening message invite A2.1",
+    "start-upper-recording": "listening opinion argue B2.1"
+   }
+  },
+  {
+   "bank": "themes",
+   "rights": "original project text",
+   "units": {
+    "01-mina-ja-taustani-reading-01": "reading story tell A2.2–B1",
+    "01-mina-ja-taustani-listening-01": "listening conversation social A2.2–B1",
+    "01-mina-ja-taustani-speaking-01": "speaking talk social A2.2–B1",
+    "01-mina-ja-taustani-speaking-02": "speaking conversation social A2.2–B1",
+    "01-mina-ja-taustani-writing-01": "writing message social A2.2–B1",
+    "01-mina-ja-taustani-writing-02": "writing opinion argue A2.2–B1",
+    "02-koti-ja-asuminen-reading-01": "reading notice inform A2.2–B1",
+    "02-koti-ja-asuminen-listening-01": "listening conversation ask A2.2–B1",
+    "02-koti-ja-asuminen-speaking-01": "speaking conversation ask A2.2–B1",
+    "02-koti-ja-asuminen-speaking-02": "speaking opinion argue A2.2–B1",
+    "02-koti-ja-asuminen-writing-01": "writing letter ask A2.2–B1",
+    "02-koti-ja-asuminen-writing-02": "writing message ask A2.2–B1",
+    "03-kaupat-ja-palvelut-reading-01": "reading guide instruct A2.2–B1",
+    "03-kaupat-ja-palvelut-listening-01": "listening conversation ask A2.2–B1",
+    "03-kaupat-ja-palvelut-speaking-01": "speaking conversation ask A2.2–B1",
+    "03-kaupat-ja-palvelut-speaking-02": "speaking opinion argue A2.2–B1",
+    "03-kaupat-ja-palvelut-writing-01": "writing letter ask A2.2–B1",
+    "03-kaupat-ja-palvelut-writing-02": "writing message tell A2.2–B1",
+    "04-kulttuuri-reading-01": "reading notice invite A2.2–B1",
+    "04-kulttuuri-listening-01": "listening conversation ask A2.2–B1",
+    "04-kulttuuri-speaking-01": "speaking conversation invite A2.2–B1",
+    "04-kulttuuri-speaking-02": "speaking opinion argue A2.2–B1",
+    "04-kulttuuri-writing-01": "writing message invite A2.2–B1",
+    "04-kulttuuri-writing-02": "writing opinion argue A2.2–B1",
+    "05-matkustaminen-reading-01": "reading notice inform A2.2–B1",
+    "05-matkustaminen-listening-01": "listening conversation ask A2.2–B1",
+    "05-matkustaminen-speaking-01": "speaking conversation ask A2.2–B1",
+    "05-matkustaminen-speaking-02": "speaking opinion argue A2.2–B1",
+    "05-matkustaminen-writing-01": "writing letter ask A2.2–B1",
+    "05-matkustaminen-writing-02": "writing message tell A2.2–B1",
+    "06-terveys-ja-hyvinvointi-reading-01": "reading notice invite A2.2–B1",
+    "06-terveys-ja-hyvinvointi-listening-01": "listening conversation ask A2.2–B1",
+    "06-terveys-ja-hyvinvointi-speaking-01": "speaking conversation ask A2.2–B1",
+    "06-terveys-ja-hyvinvointi-speaking-02": "speaking opinion argue A2.2–B1",
+    "06-terveys-ja-hyvinvointi-writing-01": "writing letter ask A2.2–B1",
+    "06-terveys-ja-hyvinvointi-writing-02": "writing opinion argue A2.2–B1",
+    "07-tyo-reading-01": "reading notice inform A2.2–B1",
+    "07-tyo-listening-01": "listening conversation ask A2.2–B1",
+    "07-tyo-speaking-01": "speaking conversation ask A2.2–B1",
+    "07-tyo-speaking-02": "speaking opinion argue A2.2–B1",
+    "07-tyo-writing-01": "writing message ask A2.2–B1",
+    "07-tyo-writing-02": "writing message invite A2.2–B1",
+    "08-ymparisto-reading-01": "reading guide instruct A2.2–B1",
+    "08-ymparisto-listening-01": "listening conversation invite A2.2–B1",
+    "08-ymparisto-speaking-01": "speaking conversation invite A2.2–B1",
+    "08-ymparisto-speaking-02": "speaking opinion argue A2.2–B1",
+    "08-ymparisto-writing-01": "writing letter persuade A2.2–B1",
+    "08-ymparisto-writing-02": "writing opinion argue A2.2–B1",
+    "09-yhteiskunta-reading-01": "reading notice inform A2.2–B1",
+    "09-yhteiskunta-listening-01": "listening conversation ask A2.2–B1",
+    "09-yhteiskunta-speaking-01": "speaking conversation ask A2.2–B1",
+    "09-yhteiskunta-speaking-02": "speaking opinion argue A2.2–B1",
+    "09-yhteiskunta-writing-01": "writing letter ask A2.2–B1",
+    "09-yhteiskunta-writing-02": "writing opinion argue A2.2–B1"
+   }
+  },
+  {
+   "bank": "short-recordings",
+   "rights": "original project text, synthetic voice",
+   "units": {
+    "br-housing-1": "listening notice inform A2.2",
+    "br-housing-2": "listening ad invite A2.2",
+    "br-housing-3": "listening message ask A2.2",
+    "br-housing-4": "listening notice inform A2.2",
+    "br-housing-5": "listening message ask A2.2",
+    "br-services-1": "listening notice inform A2.2",
+    "br-services-2": "listening ad invite A2.2",
+    "br-services-3": "listening message inform A2.2",
+    "br-services-4": "listening ad invite A2.2",
+    "br-services-5": "listening message inform A2.2",
+    "br-travel-1": "listening notice inform A2.2",
+    "br-travel-2": "listening ad invite A2.2",
+    "br-travel-3": "listening message inform A2.2",
+    "br-travel-4": "listening notice inform A2.2",
+    "br-travel-5": "listening message inform A2.2",
+    "br-health-1": "listening notice inform B1",
+    "br-health-2": "listening news inform B1",
+    "br-health-3": "listening message inform B1",
+    "br-health-4": "listening ad invite B1",
+    "br-health-5": "listening message ask B1",
+    "br-work-1": "listening ad invite B1",
+    "br-work-2": "listening notice inform B1",
+    "br-work-3": "listening message ask B1",
+    "br-work-4": "listening news inform B1",
+    "br-work-5": "listening message ask B1",
+    "br-identity-1": "listening ad invite B1",
+    "br-identity-2": "listening news inform B1",
+    "br-identity-3": "listening message invite B1",
+    "br-identity-4": "listening notice instruct B1",
+    "br-identity-5": "listening message social B1",
+    "br-culture-1": "listening ad invite B1",
+    "br-culture-2": "listening notice inform B1",
+    "br-culture-3": "listening message ask B1",
+    "br-culture-4": "listening news inform B1",
+    "br-culture-5": "listening message inform B1",
+    "br-environment-1": "listening news inform B1+",
+    "br-environment-2": "listening notice inform B1+",
+    "br-environment-3": "listening message instruct B1+",
+    "br-environment-4": "listening news inform B1+",
+    "br-environment-5": "listening message ask B1+",
+    "br-society-1": "listening news inform B1+",
+    "br-society-2": "listening notice instruct B1+",
+    "br-society-3": "listening message ask B1+",
+    "br-society-4": "listening notice inform B1+",
+    "br-society-5": "listening message invite B1+",
+    "br-examday-1": "listening notice instruct B1",
+    "br-examday-2": "listening notice instruct B1",
+    "br-examday-3": "listening message inform B1",
+    "br-examday-4": "listening message ask B1",
+    "br-examday-5": "listening notice instruct B1"
+   }
+  },
+  {
+   "bank": "listening",
+   "rights": "original project text, synthetic voice",
+   "units": {
+    "b1long-03-verkkokaupan-palautus": "listening story tell B1",
+    "b1long-04-muuttunut-bussireitti": "listening story tell B1",
+    "b1long-05-taloyhtion-pihatalkoot": "listening story tell B1+",
+    "b1long-06-uimahallin-uusi-ryhma": "listening story tell B1"
+   }
+  },
+  {
+   "bank": "course-listening",
+   "rights": "original project text, synthetic voice",
+   "units": {
+    "b1plus-nimi": "listening story tell B1+",
+    "b1plus-yksio": "listening story tell B1+",
+    "b1plus-kehityskeskustelu": "listening story tell B1+",
+    "a21-tarja": "listening message social A2.1",
+    "a21-huoltomies": "listening message ask A2.1",
+    "a21-tarjoukset": "listening ad invite A2.1",
+    "a21-perhepaiva": "listening notice invite A2.1",
+    "a21-juna-ouluun": "listening notice inform A2.1",
+    "a21-uusi-laakariaika": "listening message ask A2.1",
+    "a21-sarin-vuoro": "listening message ask A2.1",
+    "a21-viikonlopun-saa": "listening news inform A2.1",
+    "a21-henkilokortti": "listening message inform A2.1",
+    "b21-saunavuoro": "listening opinion argue B2.1",
+    "b21-museo-ilman-teksteja": "listening opinion argue B2.1",
+    "b21-yojunalla": "listening opinion argue B2.1",
+    "b21-lupiinit": "listening opinion argue B2.1"
+   }
+  },
+  {
+   "bank": "video-lessons",
+   "rights": "see the rights of each video in the bank file",
+   "units": {
+    "video-jenni": "listening talk tell B1+",
+    "video-claes": "listening talk tell B1",
+    "video-kinola": "listening talk tell B1+"
+   }
+  },
+  {
+   "bank": "human-novellas",
+   "rights": "VIERKO, CC BY-SA 4.0; credits in the bank file",
+   "units": {
+    "novella-paivan-yllatys": "listening story tell A2.2",
+    "novella-ihan-yksinkertaista": "listening story tell A2.2",
+    "novella-sola-ravintolassa": "listening story tell A2.2",
+    "novella-lampimampi": "listening story tell A2.2",
+    "novella-minusta-tulee-myyja": "listening story tell A2.2",
+    "novella-mina-pidan-kokkaamisesta": "listening story tell A2.2",
+    "novella-leo-ja-mats": "listening story tell B1",
+    "novella-uusi-koti": "listening story tell B1",
+    "novella-autohallin-siivouspaiva": "listening story tell B1",
+    "novella-hoitaja-puhelimessa": "listening story tell B1",
+    "novella-cola-maistuu-ihmeelta": "listening story tell B1",
+    "novella-mahmud-ja-tyokaverin-sormi": "listening story tell B1",
+    "novella-hoitaja-nakee-kaiken": "listening story tell B1",
+    "novella-hengeton": "listening story tell B1",
+    "novella-serhiin-unelma": "listening story tell B1",
+    "novella-unelmia-tietokoneluokassa": "listening story tell B1",
+    "novella-mina-ymmarsin-kaiken": "listening story tell B1",
+    "novella-arviointi-yllattaa": "listening story tell B1",
+    "novella-aina-kannattaa-yrittaa": "listening story tell B1",
+    "novella-hyrisen-kuin-moottori": "listening story tell B1+"
+   }
+  },
+  {
+   "bank": "human-talk",
+   "rights": "open-licensed recordings from aoe.fi; licence and credits of each in the bank file",
+   "units": {
+    "talk-puheen-perusteella": "listening conversation tell B1+",
+    "talk-haastattelu": "listening conversation tell B1+",
+    "talk-puhumaan-oppii-puhumalla": "listening conversation tell B1+",
+    "talk-kitara": "listening conversation tell B1",
+    "talk-jatsibandi": "listening conversation tell B1+",
+    "talk-kielisopimus": "listening conversation tell B2.1",
+    "talk-viisi-kielta": "listening conversation tell B1+",
+    "talk-nyt-puhutaankin-englantia": "listening conversation tell B1+",
+    "talk-hyvaa-huomenta": "listening conversation tell B1",
+    "talk-joka-paiva-suomeksi": "listening conversation tell B1",
+    "talk-luokka-ja-tyo": "listening conversation tell B1+",
+    "talk-ensi-viikon-tavoite": "listening conversation tell B1+",
+    "talk-jokainen-voi-auttaa": "listening conversation tell B1+",
+    "talk-selviytymisen-taso": "listening conversation tell B1+",
+    "talk-viesti-menee-perille": "listening conversation tell B2.1",
+    "talk-nettiin-luvalla": "listening conversation tell B1+",
+    "talk-kadesta-pitaen": "listening conversation tell B1+",
+    "talk-arki-muuttuu": "listening conversation tell B1+",
+    "talk-lahihoitajan-opinnot": "listening conversation tell B1+",
+    "talk-nelikymppisena": "listening conversation tell B1+",
+    "talk-mita-jo-osaan": "listening conversation tell B1",
+    "talk-ovesta-sisaan": "listening conversation tell B1",
+    "talk-ei-tiskia": "listening conversation tell B1+",
+    "talk-miten-kaikki-alkoi": "listening conversation tell B1",
+    "talk-avoimet-ovet": "listening conversation tell B1",
+    "talk-kuinka-pitkalle": "listening conversation tell B1+",
+    "talk-keskustelun-jalkeen": "listening conversation tell B2.1",
+    "talk-maanantai-toissa": "listening conversation tell B1+",
+    "talk-iltapaiva-talolla": "listening conversation tell B1+",
+    "talk-ensimmaiset-paivat": "listening conversation tell B2.1",
+    "talk-kaksi-sukupolvea": "listening conversation tell B1+"
+   }
+  },
+  {
+   "bank": "held-listening",
+   "rights": "original project text, synthetic voice",
+   "units": {
+    "hold-pyorapaja": "listening talk instruct B1",
+    "hold-talviuinti": "listening talk instruct B1",
+    "hold-lainaamo": "listening talk instruct B1"
+   }
+  },
+  {
+   "bank": "listen-twice",
+   "rights": "recordings of human-novellas and human-talk",
+   "units": {
+    "tl-kauppa": "listening story tell A2.2",
+    "tl-opinnot": "listening story tell A2.2",
+    "tl-kotona": "listening story tell B1",
+    "tl-teatteri": "listening story tell B1",
+    "tl-apu": "listening story tell B1",
+    "tl-paiva": "listening story tell A2.2",
+    "tl-netti": "listening conversation tell B1",
+    "tl-kieli": "listening conversation tell B1+",
+    "tl-tyokieli": "listening conversation tell B1+",
+    "tl-talo": "listening conversation tell B1",
+    "tl-lupa": "listening conversation tell B1+",
+    "tl-tyopaiva": "listening conversation tell B1+"
+   }
+  },
+  {
+   "bank": "fast-speech",
+   "rights": "recordings of human-talk",
+   "units": {
+    "fs-miesten-talo": "listening conversation tell B1+",
+    "fs-uusi-tyontekija": "listening conversation tell B1+",
+    "fs-virheeton-kieli": "listening conversation tell B1+",
+    "fs-luokan-ovi": "listening conversation tell B2.1",
+    "fs-monta-kielta": "listening conversation tell B2.1",
+    "fs-hoitajan-kieli": "listening conversation tell B2.1"
+   }
+  },
+  {
+   "bank": "stance",
+   "rights": "open-licensed recordings; credits in the bank file",
+   "units": {
+    "sn-kauppaan": "listening conversation argue B2.1",
+    "sn-kehu": "listening conversation argue B2.1",
+    "sn-oma-tyo": "listening conversation argue B2.1",
+    "sn-moite": "listening conversation argue B2.1",
+    "sn-tyokaveri": "listening conversation argue B2.1",
+    "sn-alku-ja-loppu": "listening conversation argue B2.1",
+    "sn-voimat": "listening conversation argue B2.1",
+    "sn-hinta": "listening conversation argue B2.1"
+   }
+  },
+  {
+   "bank": "video-scenes",
+   "rights": "Omnia, CC BY-SA 4.0",
+   "units": {
+    "vs-kaverit-1": "listening conversation ask B1",
+    "vs-kaverit-2": "listening conversation ask B1",
+    "vs-kaverit-3": "listening conversation ask B1",
+    "vs-kaverit-4": "listening conversation ask B1",
+    "vs-kaverit-5": "listening conversation ask B1+",
+    "vs-kaverit-6": "listening conversation ask B1",
+    "vs-pariskunta-1": "listening conversation ask B1",
+    "vs-pariskunta-2": "listening conversation ask B1",
+    "vs-pariskunta-3": "listening conversation ask B1",
+    "vs-pariskunta-4": "listening conversation ask B1",
+    "vs-perhe-1": "listening conversation ask B1",
+    "vs-perhe-2": "listening conversation ask A2.2",
+    "vs-perhe-3": "listening conversation ask B1",
+    "vs-perhe-4": "listening conversation ask B1",
+    "vs-perhe-5": "listening conversation ask A2.2",
+    "vs-perhe-6": "listening conversation ask B1"
+   }
+  },
+  {
+   "bank": "training-listening",
+   "rights": "original project text, synthetic voice",
+   "units": {
+    "01-mina-ja-taustani-dialogue": "listening conversation social A2.2–B1",
+    "01-mina-ja-taustani-notice": "listening story tell A2.2–B1",
+    "02-koti-ja-asuminen-dialogue": "listening conversation ask A2.2–B1",
+    "02-koti-ja-asuminen-notice": "listening notice inform A2.2–B1",
+    "03-kaupat-ja-palvelut-dialogue": "listening conversation ask A2.2–B1",
+    "03-kaupat-ja-palvelut-notice": "listening guide instruct A2.2–B1",
+    "04-kulttuuri-dialogue": "listening conversation ask A2.2–B1",
+    "04-kulttuuri-notice": "listening notice invite A2.2–B1",
+    "05-matkustaminen-dialogue": "listening conversation ask A2.2–B1",
+    "05-matkustaminen-notice": "listening notice inform A2.2–B1",
+    "06-terveys-ja-hyvinvointi-dialogue": "listening conversation ask A2.2–B1",
+    "06-terveys-ja-hyvinvointi-notice": "listening notice invite A2.2–B1",
+    "07-tyo-dialogue": "listening conversation ask A2.2–B1",
+    "07-tyo-notice": "listening notice inform A2.2–B1",
+    "08-ymparisto-dialogue": "listening conversation invite A2.2–B1",
+    "08-ymparisto-notice": "listening guide instruct A2.2–B1",
+    "09-yhteiskunta-dialogue": "listening conversation ask A2.2–B1",
+    "09-yhteiskunta-notice": "listening notice inform A2.2–B1",
+    "b1-read-inference-004-audio": "listening notice inform B1–B2",
+    "b1-read-inference-005-audio": "listening notice inform B1–B2"
+   }
+  },
+  {
+   "bank": "story",
+   "rights": "public domain (LibriVox, Project Gutenberg)",
+   "units": {
+    "human-prinsessa-complete": "listening story tell B1+–B2"
+   }
+  },
+  {
+   "bank": "librivox",
+   "rights": "public domain (LibriVox)",
+   "units": {
+    "librivox-tuija-rautatie-01": "listening story tell B1+–B2",
+    "librivox-tuija-rautatie-02": "listening story tell B1+–B2",
+    "librivox-tuija-rautatie-03": "listening story tell B1+–B2",
+    "librivox-tuija-rautatie-04": "listening story tell B1+–B2",
+    "librivox-tuija-rautatie-05": "listening story tell B1+–B2",
+    "librivox-mari-laulu-01": "listening story tell B1+–B2",
+    "librivox-mari-laulu-02": "listening story tell B1+–B2",
+    "librivox-mari-laulu-03": "listening story tell B1+–B2",
+    "librivox-mari-laulu-04": "listening story tell B1+–B2",
+    "librivox-mari-laulu-05": "listening story tell B1+–B2",
+    "librivox-teemu-laulu-01": "listening story tell B1+–B2",
+    "librivox-teemu-laulu-02": "listening story tell B1+–B2",
+    "librivox-teemu-laulu-03": "listening story tell B1+–B2",
+    "librivox-teemu-laulu-04": "listening story tell B1+–B2",
+    "librivox-teemu-laulu-05": "listening story tell B1+–B2"
+   }
+  },
+  {
+   "bank": "video-questions",
+   "rights": "see the rights of each video in the bank file",
+   "units": {
+    "jenni-puhekieli": "listening talk tell B1+",
+    "kinola-helsinki": "listening talk tell B1+",
+    "claes-esittely": "listening talk tell B1"
+   }
+  },
+  {
+   "bank": "writing-tasks",
+   "rights": "original project text",
+   "units": {
+    "yt-w-uusi-tyo": "writing message social B1",
+    "yt-w-tulen-kylaan": "writing message ask B1",
+    "yt-w-tyopaikan-juhla": "writing message ask B1",
+    "yt-w-tiedote": "writing message inform B1",
+    "yt-w-peruutus": "writing message inform B1",
+    "yt-w-kirpputori": "writing message ask B1",
+    "yt-w-kadonnut-kirja": "writing letter ask B1",
+    "yt-w-verkkopalvelu": "writing letter ask B1",
+    "yt-w-kurssi-peruttu": "writing letter ask B1",
+    "yt-w-kasvisruoka": "writing opinion argue B1",
+    "yt-w-verkkokurssi": "writing opinion argue B1",
+    "yt-w-parveke": "writing opinion argue B1",
+    "yt-w-tyo-toisessa-kaupungissa": "writing message instruct B2.1",
+    "yt-w-viulun-soitto": "writing message ask B2.1",
+    "yt-w-vuorovastaava": "writing message ask B2.1",
+    "yt-w-lainatut-rahat": "writing message ask B2.1",
+    "yt-w-ryhmatyo": "writing message ask B2.1",
+    "yt-w-kulttuuri-illat": "writing message invite B2.1",
+    "yt-w-vuokrankorotus": "writing letter persuade B2.1",
+    "yt-w-kaksi-ohjetta": "writing letter inform B2.1",
+    "yt-w-liikuntasali": "writing letter persuade B2.1",
+    "yt-w-niityt": "writing opinion argue B2.1",
+    "yt-w-maksuton-bussi": "writing opinion argue B2.1",
+    "yt-w-juomaraha": "writing opinion argue B2.1"
+   }
+  },
+  {
+   "bank": "letter-phrases",
+   "rights": "original project text",
+   "units": {
+    "lp-alku-ja-loppu": "writing message social A2.2",
+    "lp-kiittaa": "writing message social A2.2",
+    "lp-perua": "writing message ask A2.2",
+    "lp-pyytaa": "writing message ask A2.2",
+    "lp-aika": "writing message ask A2.2",
+    "lp-kysya": "writing message ask B1",
+    "lp-kutsua": "writing message invite A2.2",
+    "lp-ongelma": "writing message inform B1",
+    "lp-neuvoa": "writing message instruct B1",
+    "lp-mielipide": "writing opinion argue B1",
+    "lp-perustella": "writing opinion argue B1+",
+    "lp-toinen-puoli": "writing opinion argue B1+"
+   }
+  },
+  {
+   "bank": "own-to-general",
+   "rights": "original project text",
+   "units": {
+    "ge-voi": "writing opinion argue B1+",
+    "ge-pitaa": "writing opinion argue B1+",
+    "ge-kun": "writing opinion argue B1+",
+    "ge-tapana": "writing opinion argue B1+",
+    "ge-ennen": "writing opinion argue B1+",
+    "ge-moni": "writing opinion argue B1+",
+    "ge-ehdotus": "writing opinion argue B2.1",
+    "ge-kaksi-puolta": "writing opinion argue B2.1"
+   }
+  },
+  {
+   "bank": "clinic",
+   "rights": "original project text",
+   "units": {
+    "b1-clinic-001": "writing letter ask B1",
+    "b1-clinic-002": "writing letter ask B1",
+    "b1-clinic-003": "writing letter ask B1",
+    "b1-clinic-004": "writing message ask B1",
+    "b1-clinic-005": "writing opinion argue B1",
+    "b1-clinic-006": "writing opinion argue B1",
+    "b1-clinic-007": "writing message social B1",
+    "b1-clinic-008": "writing message invite B1",
+    "b1-clinic-009": "writing letter ask B1",
+    "b1-clinic-010": "writing opinion argue B1",
+    "b1-clinic-011": "writing letter ask B1",
+    "b1-clinic-012": "writing opinion argue B1",
+    "b1-clinic-013": "writing message social B1",
+    "b1-clinic-014": "writing message invite B1",
+    "b1-clinic-015": "writing opinion argue B1",
+    "b1-clinic-016": "writing letter inform B1",
+    "b1-clinic-017": "writing message ask B1",
+    "b1-clinic-018": "writing opinion argue B1",
+    "b1-clinic-019": "writing letter ask B1",
+    "b1-clinic-020": "writing letter ask B1",
+    "b1-clinic-021": "writing opinion argue B1",
+    "b1-clinic-022": "writing message social B1",
+    "b1-clinic-023": "writing message ask B1",
+    "b1-clinic-024": "writing letter ask B1",
+    "b1-clinic-025": "writing opinion argue B1",
+    "b1-clinic-026": "writing message inform B1",
+    "b1-clinic-027": "writing opinion argue B1",
+    "b1-clinic-028": "writing letter ask B1",
+    "b1-clinic-029": "writing message ask B1",
+    "b1-clinic-030": "writing letter persuade B1",
+    "b1-clinic-031": "writing opinion argue B1",
+    "b1-clinic-032": "writing message ask B1",
+    "b1-clinic-033": "writing letter ask B1",
+    "b1-clinic-034": "writing opinion argue B1",
+    "b1-clinic-035": "writing message ask B1",
+    "b1-clinic-036": "writing letter ask B1",
+    "b1-clinic-037": "writing opinion argue B1",
+    "b1-clinic-038": "writing message social A2.1",
+    "b1-clinic-039": "writing message tell A2.1",
+    "b1-clinic-040": "writing message ask A2.1",
+    "b1-clinic-041": "writing message invite A2.1",
+    "b1-clinic-042": "writing message ask A2.1",
+    "b1-clinic-043": "writing message inform A2.1",
+    "b1-clinic-044": "writing message inform A2.1",
+    "b1-clinic-045": "writing message invite A2.1",
+    "b1-clinic-046": "writing message inform A2.1",
+    "b1-clinic-047": "writing message inform A2.1"
+   }
+  },
+  {
+   "bank": "photo-situations",
+   "rights": "original project text; photo credits in the picture register",
+   "units": {
+    "ps-helsinki-ekopiste-pysakointihalli": "writing message instruct A2.1",
+    "ps-turku-pullonpalautus": "writing letter inform A2.2",
+    "ps-tampere-kaupin-kampus-pysakki": "writing message instruct A2.2",
+    "ps-tampere-raitiovaunu-hameenkatu": "writing message inform A2.2",
+    "ps-vuosaari-hyvinvointikeskus-kela": "writing message invite B1.1",
+    "ps-oulu-aanestyspaikka": "writing message instruct B1.1",
+    "ps-jyvaskyla-nova-paivystys": "writing message instruct B1.1",
+    "ps-helsinki-herttoniemi-lainausautomaatti": "writing message instruct A2.2",
+    "ps-helsinki-malmin-poliisitalo": "writing message instruct B1.1",
+    "ps-helsinki-lauttasaari-pumppu": "writing message instruct A2.1",
+    "ps-helsinki-uusi-sauna-pukuhuone": "writing message invite B1.1",
+    "ps-kajaani-sairaala-opaste": "writing message instruct A2.2",
+    "ps-helsinki-pasila-pakettiautomaatti": "writing message inform A2.1",
+    "ps-piha-lapikulku-kielletty": "writing message social B1.1",
+    "ps-helsinki-hameentie-katutyo": "writing message inform B1.2",
+    "ps-jarvenpaa-just-opasteet": "writing message instruct A2.2",
+    "ps-vantaa-myyrmaki-kirjasto-varaukset": "writing message ask A2.2",
+    "ps-tori-lihapiirakka-hinta": "writing message ask A1.3",
+    "ps-pirkkala-ei-talvikunnossapitoa": "writing message instruct A2.2",
+    "ps-helsinki-valurinkatu-alikulku": "writing message instruct B1.1",
+    "ps-jyvaskyla-siirtokehotus": "writing message inform B1.1",
+    "ps-helsinki-ekopiste-pysakointihalli-notice": "reading notice instruct A2.1",
+    "ps-turku-pullonpalautus-notice": "reading notice inform A2.2",
+    "ps-tampere-kaupin-kampus-pysakki-notice": "reading notice inform A2.2",
+    "ps-tampere-raitiovaunu-hameenkatu-notice": "reading notice inform A2.2",
+    "ps-vuosaari-hyvinvointikeskus-kela-notice": "reading notice inform B1.1",
+    "ps-oulu-aanestyspaikka-notice": "reading notice inform B1.1",
+    "ps-jyvaskyla-nova-paivystys-notice": "reading notice inform B1.1",
+    "ps-helsinki-herttoniemi-lainausautomaatti-notice": "reading notice instruct A2.2",
+    "ps-helsinki-malmin-poliisitalo-notice": "reading notice inform B1.1",
+    "ps-helsinki-lauttasaari-pumppu-notice": "reading notice instruct A2.1",
+    "ps-helsinki-uusi-sauna-pukuhuone-notice": "reading notice instruct B1.1",
+    "ps-kajaani-sairaala-opaste-notice": "reading notice inform A2.2",
+    "ps-helsinki-pasila-pakettiautomaatti-notice": "reading notice inform A2.1",
+    "ps-piha-lapikulku-kielletty-notice": "reading notice instruct B1.1",
+    "ps-helsinki-hameentie-katutyo-notice": "reading notice inform B1.2",
+    "ps-jarvenpaa-just-opasteet-notice": "reading notice inform A2.2",
+    "ps-vantaa-myyrmaki-kirjasto-varaukset-notice": "reading notice instruct A2.2",
+    "ps-tori-lihapiirakka-hinta-notice": "reading notice inform A1.3",
+    "ps-pirkkala-ei-talvikunnossapitoa-notice": "reading notice instruct A2.2",
+    "ps-helsinki-valurinkatu-alikulku-notice": "reading notice instruct B1.1",
+    "ps-jyvaskyla-siirtokehotus-notice": "reading notice instruct B1.1"
+   }
+  },
+  {
+   "bank": "picture",
+   "rights": "original project text; photo credits in the picture register",
+   "units": {
+    "a1-picture-market": "speaking description tell A1.3",
+    "a1-picture-shop": "speaking description tell A1.3",
+    "a1-picture-housing": "speaking description tell A2.1",
+    "a1-picture-bus": "speaking description tell A2.1",
+    "a2-picture-library": "speaking description tell A2.1",
+    "a2-picture-train": "speaking description tell A2.2",
+    "a2-picture-health-centre": "speaking description tell B1.1",
+    "a1-picture-cafe": "speaking description tell A1.3",
+    "a2-picture-tram-stop": "speaking description tell A2.1",
+    "a2-picture-tram-winter": "speaking description tell A2.2",
+    "a1-picture-tram-13": "speaking description tell A1.3",
+    "a2-picture-pharmacy": "speaking description tell A2.2",
+    "a2-picture-bottle-return": "speaking description tell A2.1",
+    "b1-picture-kela-centre": "speaking description tell B1.1",
+    "b1-picture-emergency": "speaking description tell B1.1",
+    "a2-picture-waste-yard": "speaking description tell A2.2",
+    "a2-picture-recycling-bins": "speaking description tell A2.1",
+    "a2-picture-ecopoint": "speaking description tell A2.2",
+    "b1-picture-airport-recycling": "speaking description tell B1.1",
+    "b1-picture-police": "speaking description tell B1.1",
+    "b1-picture-polling-station": "speaking description tell B1.2",
+    "a2-picture-school": "speaking description tell A2.2",
+    "a1-picture-pharmacy": "speaking description tell A1.3",
+    "a2-picture-kela": "speaking description tell A2.2",
+    "b1-picture-local-services": "speaking description tell B1.1",
+    "b2-picture-shared-outdoor-spaces": "speaking description tell B2.1",
+    "a2-picture-library-machine": "speaking description tell A2.2",
+    "a1-picture-checkout": "speaking description tell A1.3",
+    "b1-picture-laundry-reservation": "speaking description tell B1.1",
+    "b2-picture-heritage-reuse": "speaking description tell B2.1",
+    "a2-picture-water-pump": "speaking description tell A2.1",
+    "a2-picture-closed-bench": "speaking description tell A2.2",
+    "b1-picture-sauna-sign": "speaking description tell B1.1",
+    "a2-picture-hospital-signpost": "speaking description tell A2.2",
+    "a2-picture-parcel-locker": "speaking description tell A2.1",
+    "b1-picture-yard-path": "speaking description tell B1.1",
+    "b1-picture-street-works": "speaking description tell B1.2",
+    "a1-picture-classroom": "speaking description tell A1.3",
+    "a2-picture-mail-carrier": "speaking description tell A2.1",
+    "a2-picture-health-centre-doors": "speaking description tell A2.2",
+    "a2-picture-reading-hall": "speaking description tell A2.1",
+    "a2-picture-park-flea-market": "speaking description tell A2.1",
+    "b1-picture-neighbourhood-event": "speaking description tell B1.2",
+    "a2-picture-construction-site": "speaking description tell A2.2",
+    "a2-picture-library-reservations": "speaking description tell A2.2",
+    "b1-picture-woodturning": "speaking description tell B1.1",
+    "b1-picture-old-drying-rack": "speaking description tell B1.2",
+    "a1-picture-market-food": "speaking description tell A1.3",
+    "a2-picture-no-winter-care": "speaking description tell A2.2",
+    "b1-picture-closed-underpass": "speaking description tell B1.1",
+    "b1-picture-move-your-car": "speaking description tell B1.1"
+   }
+  },
+  {
+   "bank": "audio-visual",
+   "rights": "task: original project text; recordings and photos under open licences, credits in the media registers",
+   "units": {
+    "av-a13-market-numbers": "listening conversation ask A1.3",
+    "av-a13-shop-repair": "listening conversation ask A1.3",
+    "av-a21-bus-metro-transfer": "listening conversation ask A2.1",
+    "av-a21-library-clarify": "listening conversation ask A2.1",
+    "av-a22-train-new-plan": "listening conversation ask A2.2",
+    "av-a22-julkiset-1": "listening conversation ask A2.2",
+    "av-a21-julkiset-2": "listening conversation ask A2.1",
+    "av-a21-julkiset-3": "listening conversation ask A2.1",
+    "av-a21-julkiset-4": "listening conversation ask A2.1",
+    "av-a21-julkiset-5": "listening conversation ask A2.1",
+    "av-a22-julkiset-6": "listening conversation ask A2.2",
+    "av-a21-koirasuomea-1": "listening conversation ask A2.1",
+    "av-a22-koirasuomea-2": "listening conversation ask A2.2",
+    "av-b11-koirasuomea-3": "listening conversation ask B1.1",
+    "av-a13-checkout-price": "listening conversation ask A1.3",
+    "av-a13-library-directions": "listening conversation ask A1.3",
+    "av-a13-neighbour-smalltalk": "listening conversation ask A1.3",
+    "av-a21-cafe-food": "listening conversation ask A2.1"
+   }
+  },
+  {
+   "bank": "speaking-tasks",
+   "rights": "original project text",
+   "units": {
+    "yt-s-ensiapu": "speaking conversation persuade B1",
+    "yt-s-tallinna": "speaking conversation persuade B1",
+    "yt-s-talkoot": "speaking conversation persuade B1",
+    "yt-s-tiskit": "speaking conversation social B1",
+    "yt-s-tapaaminen": "speaking conversation social B1",
+    "yt-s-siivous": "speaking conversation ask B1",
+    "yt-s-kansalaisuus": "speaking conversation social B1",
+    "yt-s-elakkeelle": "speaking talk social B1+",
+    "yt-s-nayttely": "speaking conversation social B1",
+    "yt-s-niska": "speaking conversation instruct B1",
+    "yt-s-asunto": "speaking conversation instruct B1",
+    "yt-s-rahat": "speaking conversation instruct B1+",
+    "yt-s-yoajo": "speaking conversation persuade B2.1",
+    "yt-s-virkistys": "speaking conversation persuade B2.1",
+    "yt-s-suojatie": "speaking conversation persuade B2.1",
+    "yt-s-oma-idea": "speaking conversation social B2.1",
+    "yt-s-lomaohjelma": "speaking conversation social B2.1",
+    "yt-s-tyomaa": "speaking conversation ask B2.1",
+    "yt-s-kultahaat": "speaking talk social B2.1",
+    "yt-s-syntymapaiva": "speaking conversation social B2.1",
+    "yt-s-myyja": "speaking conversation social B2.1",
+    "yt-s-kotikieli": "speaking conversation instruct B2.1",
+    "yt-s-paatos": "speaking conversation instruct B2.1",
+    "yt-s-maraton": "speaking conversation instruct B2.1"
+   }
+  },
+  {
+   "bank": "two-listeners",
+   "rights": "original project text",
+   "units": {
+    "tl-valot": "speaking conversation ask B1+",
+    "tl-tyovuorot": "speaking conversation ask B1+",
+    "tl-harrastus": "speaking conversation ask B1+",
+    "tl-soitto": "speaking conversation ask B2.1",
+    "tl-verkossa": "speaking conversation ask B2.1",
+    "tl-roskat": "speaking conversation ask B2.1"
+   }
+  },
+  {
+   "bank": "reaction",
+   "rights": "original project text",
+   "units": {
+    "b1-react-001": "speaking conversation ask A2.2–B1+",
+    "b1-react-002": "speaking conversation ask A2.2–B1+",
+    "b1-react-003": "speaking conversation social A2.2–B1+",
+    "b1-react-004": "speaking conversation ask A2.2–B1+",
+    "b1-react-005": "speaking conversation ask A2.2–B1+",
+    "b1-react-006": "speaking conversation ask A2.2–B1+",
+    "b1-react-007": "speaking conversation argue A2.2–B1+",
+    "b1-react-008": "speaking conversation ask A2.2–B1+",
+    "b1-react-009": "speaking conversation inform A2.2–B1+",
+    "b1-react-010": "speaking conversation ask A2.2–B1+",
+    "b1-react-011": "speaking conversation argue A2.2–B1+",
+    "b1-react-012": "speaking conversation ask A2.2–B1+",
+    "b1-react-013": "speaking conversation instruct A2.2–B1+",
+    "b1-react-014": "speaking conversation ask A2.2–B1+",
+    "b1-react-015": "speaking conversation ask A2.2–B1+",
+    "b1-react-016": "speaking conversation ask A2.2–B1+",
+    "b1-react-017": "speaking conversation ask A2.2–B1+",
+    "b1-react-018": "speaking conversation ask A2.2–B1+",
+    "b1-react-019": "speaking conversation social A2.2–B1+",
+    "b1-react-020": "speaking conversation inform A2.2–B1+",
+    "b1-react-021": "speaking conversation social A2.2–B1+",
+    "b1-react-022": "speaking conversation invite A2.2–B1+",
+    "b1-react-023": "speaking conversation ask A2.2–B1+",
+    "b1-react-024": "speaking conversation social A2.2–B1+",
+    "b1-react-025": "speaking conversation ask A2.2–B1+",
+    "b1-react-026": "speaking conversation ask A2.2–B1+",
+    "b1-react-027": "speaking conversation ask A2.2–B1+",
+    "b1-react-028": "speaking conversation inform A2.2–B1+",
+    "b1-react-029": "speaking conversation ask A2.2–B1+",
+    "b1-react-030": "speaking conversation social A2.2–B1+",
+    "b1-react-031": "speaking conversation invite A2.2–B1+",
+    "b1-react-032": "speaking conversation ask A2.2–B1+",
+    "b1-react-033": "speaking conversation social A2.2–B1+",
+    "b1-react-034": "speaking conversation ask A2.2–B1+",
+    "b1-react-035": "speaking conversation social A2.2–B1+",
+    "b1-react-036": "speaking conversation instruct A2.2–B1+",
+    "b1-react-037": "speaking conversation ask A2.2–B1+",
+    "b1-react-038": "speaking conversation inform A2.2–B1+",
+    "b1-react-039": "speaking conversation inform A2.2–B1+",
+    "b1-react-040": "speaking conversation instruct A2.2–B1+",
+    "b1-react-041": "speaking conversation ask A2.2–B1+",
+    "b1-react-042": "speaking conversation ask A2.2–B1+",
+    "b1-react-043": "speaking conversation inform A2.2–B1+",
+    "b1-react-044": "speaking conversation ask A2.2–B1+",
+    "b1-react-045": "speaking conversation social A2.2–B1+",
+    "b1-react-046": "speaking conversation inform A2.2–B1+",
+    "b1-react-047": "speaking conversation instruct A2.2–B1+",
+    "b1-react-048": "speaking conversation invite A2.2–B1+",
+    "b1-react-049": "speaking conversation ask A2.2–B1+",
+    "b1-react-050": "speaking conversation inform A2.2–B1+",
+    "b1-react-051": "speaking conversation ask A2.2–B1+",
+    "b1-react-052": "speaking conversation ask A2.2–B1+",
+    "b1-react-053": "speaking conversation social A2.2–B1+",
+    "b1-react-054": "speaking conversation argue A2.2–B1+"
+   }
+  },
+  {
+   "bank": "opinion",
+   "rights": "original project text",
+   "units": {
+    "opinion-001": "speaking opinion argue B1",
+    "opinion-002": "speaking opinion argue B1",
+    "opinion-003": "speaking opinion argue B1",
+    "opinion-004": "speaking opinion argue B1",
+    "opinion-005": "speaking opinion argue B1",
+    "opinion-006": "speaking opinion argue B1",
+    "opinion-007": "speaking opinion argue B1",
+    "opinion-008": "speaking opinion argue B1",
+    "opinion-009": "speaking opinion argue B1",
+    "opinion-010": "speaking opinion argue B1",
+    "opinion-011": "speaking opinion argue B1",
+    "opinion-012": "speaking opinion argue B1",
+    "opinion-013": "speaking opinion argue B1",
+    "opinion-014": "speaking opinion argue B1",
+    "opinion-015": "speaking opinion argue B1",
+    "opinion-016": "speaking opinion argue B1",
+    "opinion-017": "speaking opinion argue B1",
+    "opinion-018": "speaking opinion argue B1"
+   }
+  },
+  {
+   "bank": "dialogue",
+   "rights": "original project text",
+   "units": {
+    "ctx-dialog-01": "speaking conversation social A2.2–B1",
+    "ctx-dialog-02": "speaking conversation ask A2.2–B1",
+    "ctx-dialog-03": "speaking conversation ask A2.2–B1",
+    "ctx-dialog-04": "speaking conversation ask A2.2–B1",
+    "ctx-dialog-05": "speaking conversation ask A2.2–B1",
+    "ctx-dialog-06": "speaking conversation ask A2.2–B1",
+    "ctx-dialog-07": "speaking conversation ask A2.2–B1",
+    "ctx-dialog-08": "speaking conversation ask A2.2–B1",
+    "ctx-dialog-09": "speaking conversation ask A2.2–B1",
+    "ctx-dialog-10": "speaking conversation social B1",
+    "ctx-dialog-11": "speaking conversation ask B1",
+    "ctx-dialog-12": "speaking conversation ask B1",
+    "ctx-dialog-13": "speaking conversation ask B1",
+    "ctx-dialog-14": "speaking conversation ask B1",
+    "ctx-dialog-15": "speaking conversation ask B1",
+    "ctx-dialog-16": "speaking conversation ask B1",
+    "ctx-dialog-17": "speaking conversation ask B1",
+    "ctx-dialog-18": "speaking conversation ask B1",
+    "ctx-dialog-19": "speaking conversation social A2.1",
+    "ctx-dialog-20": "speaking conversation ask A2.1"
+   }
+  },
+  {
+   "bank": "phone-calls",
+   "rights": "original project text, synthetic voice",
+   "units": {
+    "pc-identity": "speaking conversation ask B1",
+    "pc-housing": "speaking conversation ask B1",
+    "pc-services": "speaking conversation ask B1",
+    "pc-culture": "speaking conversation ask B1",
+    "pc-travel": "speaking conversation ask B1",
+    "pc-health": "speaking conversation ask B1",
+    "pc-work": "speaking conversation ask B1",
+    "pc-environment": "speaking conversation ask B1",
+    "pc-society": "speaking conversation ask B1"
+   }
+  },
+  {
+   "bank": "deals",
+   "rights": "original project text, synthetic voice",
+   "units": {
+    "dl-identity": "speaking conversation ask B1",
+    "dl-housing": "speaking conversation ask B1",
+    "dl-services": "speaking conversation ask B1",
+    "dl-culture": "speaking conversation ask B1",
+    "dl-travel": "speaking conversation ask B1",
+    "dl-health": "speaking conversation ask B1",
+    "dl-work": "speaking conversation ask B2.1",
+    "dl-environment": "speaking conversation ask B1",
+    "dl-society": "speaking conversation ask B2.1"
+   }
+  },
+  {
+   "bank": "told-stories",
+   "rights": "original project text, synthetic voice",
+   "units": {
+    "ta-identity": "speaking story tell B1",
+    "ta-housing": "speaking story tell B1",
+    "ta-services": "speaking story tell B1",
+    "ta-culture": "speaking story tell B1",
+    "ta-travel": "speaking story tell B1",
+    "ta-health": "speaking story tell B1",
+    "ta-work": "speaking story tell B1",
+    "ta-environment": "speaking story tell B1",
+    "ta-society": "speaking story tell B1"
+   }
+  },
+  {
+   "bank": "matters",
+   "rights": "original project text, synthetic voice",
+   "units": {
+    "mt-outing": "speaking conversation ask B1",
+    "mt-glasses": "speaking conversation ask B1",
+    "mt-fleamarket": "speaking conversation ask B1",
+    "mt-pipes": "speaking conversation ask B2.1",
+    "mt-outing-offers": "reading ad invite B1",
+    "mt-glasses-offers": "reading ad invite B1",
+    "mt-fleamarket-offers": "reading ad invite B1",
+    "mt-pipes-offers": "reading ad invite B2.1",
+    "mt-outing-voice": "listening message inform B1",
+    "mt-glasses-voice": "listening message inform B1",
+    "mt-fleamarket-voice": "listening message inform B1",
+    "mt-pipes-voice": "listening message inform B2.1"
+   }
+  },
+  {
+   "bank": "masterclasses",
+   "rights": "original project text",
+   "units": {
+    "yki-masterclass-01-reading-deadline": "reading notice inform A2.2–B1+",
+    "yki-masterclass-02-reading-conditions": "reading guide instruct A2.2–B1+",
+    "yki-masterclass-03-listening-gist": "reading notice inform A2.2–B1+",
+    "yki-masterclass-04-listening-purpose": "reading conversation ask A2.2–B1+",
+    "yki-masterclass-05-speaking-negotiation": "speaking conversation ask A2.2–B1+",
+    "yki-masterclass-06-speaking-narrative": "speaking story tell A2.2–B1+",
+    "yki-masterclass-07-speaking-opinion": "speaking opinion argue A2.2–B1+",
+    "yki-masterclass-08-writing-formal": "writing letter ask A2.2–B1+",
+    "yki-masterclass-09-writing-informal": "writing message ask A2.2–B1+",
+    "yki-masterclass-10-puhekieli-register": "writing message ask A2.2–B1+",
+    "yki-masterclass-11-digital-typing": "writing letter inform A2.2–B1+",
+    "yki-masterclass-12-integrated-mission": "writing conversation ask A2.2–B1+"
+   }
+  }
+ ],
+ "not_labelled": [
+  {
+   "why": "Sentence-level practice of a form or a sound: there is no whole text with a genre and a purpose.",
+   "banks": [
+    "cloze",
+    "r08",
+    "r08-later",
+    "structured-input",
+    "stem-forms",
+    "place-cases",
+    "verb-government",
+    "object-case",
+    "link-ideas",
+    "word-parts",
+    "sound-length",
+    "voice-sentences",
+    "discovery",
+    "collocations",
+    "spoken",
+    "paraphrase",
+    "rektio",
+    "tenses",
+    "clock",
+    "forms",
+    "transfer",
+    "held-grammar"
+   ]
+  },
+  {
+   "why": "Words and phrases, not texts.",
+   "banks": [
+    "chunk",
+    "photo-words",
+    "object-words",
+    "theme-words",
+    "instruction-words",
+    "core-words",
+    "live-phrases",
+    "speech-acts"
+   ]
+  },
+  {
+   "why": "Helps, translations and plans around tasks that have their own label.",
+   "banks": [
+    "negotiation",
+    "reading-glosses",
+    "listening-glosses",
+    "own-text-cues",
+    "text-check-notes",
+    "peer-review",
+    "course",
+    "yki-parts"
+   ]
+  },
+  {
+   "why": "The material is on somebody else's site and its text is not in the app, so a label would be a guess from the title. The level its publisher or our catalogue gives is shown.",
+   "banks": [
+    "missions-oph",
+    "missions-open",
+    "missions-dialogues",
+    "missions-video",
+    "media-library-youtube",
+    "media-library-yle"
+   ]
+  }
+ ]
+}

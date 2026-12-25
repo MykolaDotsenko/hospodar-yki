@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { calibrationSummary, delayedTransferQueue, grammarCheckResults, HISTORY_LIMIT, skillTotals, dueCards, externalRecallsDue, homeExamStatus, independentCheckTimeline, isSpacedKind, localDate, nextExternalRecallDay, nextPictureRecallDay, nextPictureRepeatDay, nextReviewDay, pictureRecallsDue, pictureRepeatsDue, practiceDue, skillRetentionQueue, type LearnerState, type PlaceId, type Skill, type TimelinePoint } from "@hospodar/domain";
 import { baseline, DIAGNOSTIC_PRODUCTION_IDS } from "../content/diagnostic.ts";
 import { grammarChecks } from "../content/grammarCheck.ts";
@@ -14,7 +14,12 @@ import { ExamHistoryList } from "./ExamHistoryList.tsx";
 import { examBlueprints } from "../content/examSets.ts";
 import { examCycleLine } from "../ui/examCycle.ts";
 import { YkiMap } from "./YkiMap.tsx";
+import type { CourseTaskInfo } from "../content/course.ts";
+import { lazyPart } from "../ui/lazyPart.ts";
 import { countUk, dateUk, whenUk } from "../ui/formatUk.ts";
+
+/** Counts over every bank of the app: they come with their own script. */
+const TextKinds = lazyPart(() => import("./TextKinds.tsx").then(m => m.TextKinds), () => <p className="muted">Огляд за видами текстів зараз не завантажився. Він з'явиться, коли буде з'єднання.</p>);
 
 const SKILLS: Array<{ id: Skill; uk: string; fi: string }> = [
   { id: "reading", uk: "Читання", fi: "Tekstin ymmärtäminen" }, { id: "listening", uk: "Аудіювання", fi: "Puheen ymmärtäminen" },
@@ -46,7 +51,7 @@ function pointText(p: TimelinePoint, objective: boolean): string {
 }
 
 /** UX-05 / UIO-08 / IV-REQ-09: separate signals per skill, actionable next steps, no %, no level. */
-export function ProgressScreen({ state, examRepository, onHome, onLearn, onPractice, onRetention, onPlace, onExternal = () => {}, onPictures = () => {}, onExam }: { state: LearnerState; examRepository: ExamRepository; onHome: () => void; onLearn: () => void; onPractice: () => void; onRetention: () => void; onPlace?: (id: PlaceId) => void; onExternal?: () => void; onPictures?: () => void; onExam?: () => void }) {
+export function ProgressScreen({ state, examRepository, onHome, onLearn, onPractice, onRetention, onPlace, onExternal = () => {}, onPictures = () => {}, onExam, onTask }: { state: LearnerState; onTask?: (task: CourseTaskInfo) => void; examRepository: ExamRepository; onHome: () => void; onLearn: () => void; onPractice: () => void; onRetention: () => void; onPlace?: (id: PlaceId) => void; onExternal?: () => void; onPictures?: () => void; onExam?: () => void }) {
   const [tab, setTab] = useState<"learn" | "exam">("learn");
   const [history, setHistory] = useState<ExamHistoryRecord[] | null>(null);
   const [unfinished, setUnfinished] = useState(false);
@@ -170,6 +175,7 @@ export function ProgressScreen({ state, examRepository, onHome, onLearn, onPract
           {SKILLS.some(s => totals[s.id].older > 0) && <p className="muted" data-testid="skills-older">Тут усі відповіді, відомі на цьому пристрої. Пристрій тримає докладно останні {HISTORY_LIMIT}; з давніших лишився результат першої спроби, без тексту.</p>}
           <p className="muted">Кожна перевірка — інше, нове для тебе завдання; їхня складність не вирівняна, тому точки не складаються в лінію рівня — порівнюй їх обережно.</p>
           <p className="muted">Це твої відповіді на цьому пристрої, а не рівень B1 і не прогноз YKI.</p>
+          <Suspense fallback={null}><TextKinds state={state} onTask={onTask} /></Suspense>
           <YkiMap state={state} onPlace={onPlace} />
         </div>
       )}

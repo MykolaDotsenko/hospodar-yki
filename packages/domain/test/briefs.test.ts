@@ -105,7 +105,7 @@ describe("«Коротко на слух» (yki-constructive-alignment, evidence
 
   it("the check gives no text, key or second try before its last recording; the result keeps the two kinds apart, and the check closes the set (spaced-retrieval)", () => {
     const first = run([right, on, { type: "ANSWER", gist: 0, details: ["15.30", ""] }, { type: "SKIP_AGAIN" }, on, right, on, { type: "SUBMIT_REPLY", answer: "Hei Mia!" }]);
-    expect(briefMissionResult(first, set)).toMatchObject({ taskId: "br-housing", grammarTag: "br run g:3/3 d:5/6", firstAnswer: "15.30, 04012 · 15.30, — · 15.30, 04012", firstCorrect: false, transferText: "Hei Mia!" });
+    expect(briefMissionResult(first, set)).toMatchObject({ taskId: "br-housing", grammarTag: "br run g:3/3 d:5/6 p:3/3,2/3,3/3", firstAnswer: "15.30, 04012 · 15.30, — · 15.30, 04012", firstCorrect: false, transferText: "Hei Mia!" });
     const state = completeBriefs(blankState(), first, set, day);
     expect(discoveryStatus(set, state, plusLocalDays(day, 6)).state).toBe("waiting");
     expect(discoveryStatus(set, state, plusLocalDays(day, 7)).state).toBe("due");
@@ -116,7 +116,7 @@ describe("«Коротко на слух» (yki-constructive-alignment, evidence
     const later = new Date("2026-12-14T09:00:00");
     const done = completeBriefs(state, [on, { type: "SUBMIT_REPLY", answer: "Kiitos soitosta." } as BriefEvent].reduce((x, e) => advanceBriefs(x, set, e), s), set, later);
     expect(discoveryStatus(set, done, plusLocalDays(later, 1)).state).toBe("done");
-    expect(briefOutcomes(set.id, done.attempts)).toEqual({ run: { gist: { right: 3, of: 3 }, details: { right: 5, of: 6 } }, check: { gist: { right: 1, of: 2 }, details: { right: 2, of: 4 } } });
+    expect(briefOutcomes(set.id, done.attempts)).toEqual({ run: { gist: { right: 3, of: 3 }, details: { right: 5, of: 6 }, parts: [{ right: 3, of: 3 }, { right: 2, of: 3 }, { right: 3, of: 3 }] }, check: { gist: { right: 1, of: 2 }, details: { right: 2, of: 4 }, parts: [{ right: 0, of: 3 }, { right: 3, of: 3 }] } });
     expect(() => briefMissionResult({ ...first, preview: true }, set)).toThrow();
     expect(() => briefMissionResult(run([right]), set)).toThrow();
   });

@@ -29,6 +29,8 @@ import { debouncedSave } from "../ui/leaveFlush.ts";
 import { DiscardDraft } from "../ui/DiscardDraft.tsx";
 import { useSubScreen } from "../ui/useSubScreen.ts";
 import { OwnSpeechText } from "../ui/OwnSpeechText.tsx";
+import { TaskKind } from "../ui/TaskKind.tsx";
+import { rowLabel } from "../content/taskLabels.ts";
 
 const QUESTIONS = ["питання", "питання", "питань"] as const;
 /** From this length on the screen advises listening in parts (an editorial threshold, not a measured one). */
@@ -199,7 +201,7 @@ export function ListeningScreen({ repository, snapshot, onSaved, onHome, initial
             {videoLessons.map(l => (
               <li key={l.id}><button type="button" className="choice" data-opens={`lesson:${l.id}`} onClick={() => setSelected(l)}>
                 <span lang="fi">{l.title_fi}</span>
-                <small>{l.level_target} · {durationUk(l.duration_seconds)} · {countUk(l.questions.length, QUESTIONS)}{heardUk(l) ? " · уже переглянуто" : ""}</small>
+                <small>{rowLabel(l.id)} · {durationUk(l.duration_seconds)} · {countUk(l.questions.length, QUESTIONS)}{heardUk(l) ? " · уже переглянуто" : ""}</small>
               </button></li>
             ))}
           </ul>
@@ -235,7 +237,7 @@ export function ListeningScreen({ repository, snapshot, onSaved, onHome, initial
         {recordings.map(l => (
           <li key={l.id}><button type="button" className="choice" data-opens={`lesson:${l.id}`} onClick={() => setSelected(l)}>
             <span lang="fi">{l.title_fi}</span>
-            <small>{/tts/i.test(l.narrators_type) ? "синтетичний голос" : "живий голос"} · {durationUk(l.duration_seconds)} · {countUk(l.questions.length, QUESTIONS)}{heardUk(l) ? " · уже прослухано" : ""}</small>
+            <small>{rowLabel(l.id)} · {/tts/i.test(l.narrators_type) ? "синтетичний голос" : "живий голос"} · {durationUk(l.duration_seconds)} · {countUk(l.questions.length, QUESTIONS)}{heardUk(l) ? " · уже прослухано" : ""}</small>
           </button></li>
         ))}
       </ul>
@@ -584,6 +586,7 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
     <section className="panel" data-accent="listening" aria-labelledby="lm-title">
       <Eyebrow accent="listening">Навчання · аудіювання</Eyebrow>
       <h1 id="lm-title" ref={heading} tabIndex={-1}>{titles[s.phase]}</h1>
+      <TaskKind id={lesson.id} answered={s.phase === "done"} />
       <ThresholdRoute steps={["Прогноз", "Слухання", "Питання", "Перевірка", "З текстом"]} current={{ predict: 0, listen: 1, questions: 2, second: 3, feedback: 3, review: 4, done: 5 }[s.phase]} accent="listening" />
       <TrustNote of={lesson} />
       {restoredAtOpen && s.phase !== "done" && <p className="feedback" role="status">Незавершене аудіювання відновлено з цього пристрою.</p>}

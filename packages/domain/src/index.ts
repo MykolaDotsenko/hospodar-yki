@@ -92,6 +92,7 @@ export * from "./longReading.ts";
 export * from "./severalTexts.ts";
 export * from "./twoViews.ts";
 export * from "./thoughtLine.ts";
+export * from "./taskLabels.ts";
 export * from "./fastSpeech.ts";
 export * from "./stance.ts";
 export * from "./readingLibrary.ts";

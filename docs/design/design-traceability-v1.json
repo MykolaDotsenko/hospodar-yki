@@ -1153,6 +1153,10 @@
         {
           "file": "apps/web/e2e/learn-page.spec.ts",
           "contains": "the learning page: every exercise stands once, under the skill it trains; the folded line names what is inside; all five strands end within two phone screens (UX-05, UIO-01)"
+        },
+        {
+          "file": "apps/web/e2e/text-kinds.spec.ts",
+          "contains": "before the first task progress says in one sentence what will stand here, without empty rows (E03-G02)"
         }
       ]
     },
@@ -2943,7 +2947,7 @@
       "id": "GL-06",
       "source": "research/pedagogy/26-global-effective-language-learning-2026-10.md",
       "summary": "User agency/game/design: micro-missions, optional cues/subtitles, competence feedback, reduced motion",
-      "status": "PARTIAL",
+      "status": "ENFORCED",
       "evidence": [
         {
           "file": "apps/web/e2e/r06-r08.spec.ts",
@@ -2972,9 +2976,12 @@
         {
           "file": "apps/web/e2e/first-run.spec.ts",
           "contains": "goals can be changed or cleared at any time, steer the session plan with a visible reason, and go with LEARN data"
+        },
+        {
+          "file": "apps/web/e2e/first-run.spec.ts",
+          "contains": "if-then plan (micro-missions, R08-MOT): optional, in the learner's own words; «Почати зараз» opens the chosen skill; no reminder or count; changed, deleted and erased with LEARN data"
         }
-      ],
-      "gap": "Choice, calm mode, honest progress, the «Моє господарство» place layer (keys for verified first answers only), a 10/20/30-minute plan and the learner's own real-life goals (first run, «Моя мета») exist. The R08-MOT if-then plan with a personal cue («коли …, я …») is not built."
+      ]
     },
     {
       "id": "GL-07",
@@ -3377,7 +3384,7 @@
       "id": "AUD-05",
       "source": "docs/11-mvp-product-requirements.md",
       "summary": "Feedback separates task success, fluency, grammar, pronunciation; pronunciation only with validated anchors, else 'not assessed'",
-      "status": "PARTIAL",
+      "status": "ENFORCED",
       "evidence": [
         {
           "file": "packages/domain/test/parity.test.ts",
@@ -3386,9 +3393,17 @@
         {
           "file": "packages/domain/test/diagnostic.test.ts",
           "contains": "speaking accepts a text plan or a session-only voice flag; empty is refused; audio is never in evidence"
+        },
+        {
+          "file": "apps/web/e2e/text-check.spec.ts",
+          "contains": "after the last text the learner may look at it by the published criteria: five questions for writing, the task first, no sum and no level; the first «ні» says where to begin (R4-01, R4-02)"
+        },
+        {
+          "file": "apps/web/src/content/ykiCriteria.test.ts",
+          "contains": "writing and speaking have questions of their own, the task first, and each says what both levels expect"
         }
       ],
-      "gap": "Speaking is always 'not assessed' (ungraded) — honest; a separate own check for task, connection and form is still to be built (R4-02); no rater is planned (DEC-07)."
+      "note": "Speaking stays 'not assessed'; the learner's own check asks about the task, connection, forms and clarity separately. No rater is planned (DEC-07)."
     },
     {
       "id": "AUD-06",
@@ -5556,7 +5571,7 @@
       "id": "QL-05",
       "source": "docs/28-product-quality-niche-leadership-strategy.md",
       "summary": "Design for understanding: meaningful photos/motion, constant colour meaning, captions",
-      "status": "PARTIAL",
+      "status": "ENFORCED",
       "evidence": [
         {
           "file": "apps/web/e2e/dialogue.spec.ts",
@@ -5565,9 +5580,12 @@
         {
           "file": "apps/web/e2e/media.spec.ts",
           "contains": "pictures: alt text, credit + licence link, ungraded description; uncaptioned video never playable (A11Y-03); illustrations credited"
+        },
+        {
+          "file": "apps/web/e2e/location-scheme.spec.ts",
+          "contains": "SENS-08 one short motion on the learner's press: a mark goes into the place once, or out of it, and is gone; nothing moves by itself, and the still picture, words and table are the same without it — no button with reduced motion, in the calm view or where nothing moves"
         }
-      ],
-      "gap": "No case-motion animation (SENS-08/UIO-06)."
+      ]
     },
     {
       "id": "QL-06",
@@ -6428,9 +6446,13 @@
         {
           "file": "packages/domain/test/goals.test.ts",
           "contains": "goals prefer their places among equals in the session plan, with a visible reason"
+        },
+        {
+          "file": "apps/web/e2e/first-run.spec.ts",
+          "contains": "if-then plan (micro-missions, R08-MOT): optional, in the learner's own words; «Почати зараз» opens the chosen skill; no reminder or count; changed, deleted and erased with LEARN data"
         }
       ],
-      "gap": "The web app has a 10/20/30-minute plan with reasons and manual choice, real-life goals and a plan up to the exam day, each tested in browsers and proofread by the AI language editor. Not built: the if-then plan with a personal cue; Android."
+      "gap": "The web app has a 10/20/30-minute plan with reasons and manual choice, real-life goals, the if-then plan with a personal cue and a plan up to the exam day, each tested in browsers and proofread by the AI language editor. Not built: Android."
     },
     {
       "id": "CURATED-01",
@@ -6522,9 +6544,13 @@
         {
           "file": "apps/web/e2e/practice.spec.ts",
           "contains": "clock card (CURATED-09): choose the time first; the clock face that shows the answer appears only after; then an own sentence"
+        },
+        {
+          "file": "apps/web/e2e/location-scheme.spec.ts",
+          "contains": "SENS-08 one short motion on the learner's press: a mark goes into the place once, or out of it, and is gone; nothing moves by itself, and the still picture, words and table are the same without it — no button with reduced motion, in the calm view or where nothing moves"
         }
       ],
-      "gap": "Photos and SVGs with credit; grammar motion/timeline interactions not built (SENS-08, UIO-06)."
+      "gap": "Photos, schemes, SVGs and one short case motion with credit; no interactive timeline of tenses."
     },
     {
       "id": "CURATED-05",
@@ -12968,7 +12994,7 @@
       "id": "G-EX-05",
       "source": "research/yki/exam-e01-e16-research-validation-plan-2026-10.md",
       "summary": "Honest productive assessment: calibrated human review or visible UNGRADED",
-      "status": "PARTIAL",
+      "status": "ENFORCED",
       "evidence": [
         {
           "file": "app/tests/exam-core.test.mjs",
@@ -12977,9 +13003,17 @@
         {
           "file": "app/tests/e06-speaking-evidence-policy.test.mjs",
           "contains": "Typed notes alone are not speaking evidence and no official grade is emitted"
+        },
+        {
+          "file": "apps/web/e2e/text-check.spec.ts",
+          "contains": "after the last text the learner may look at it by the published criteria: five questions for writing, the task first, no sum and no level; the first «ні» says where to begin (R4-01, R4-02)"
+        },
+        {
+          "file": "apps/web/src/content/ykiCriteria.test.ts",
+          "contains": "writing and speaking have questions of their own, the task first, and each says what both levels expect"
         }
       ],
-      "gap": "The visible «no grade» way is built and stays; human calibration is not planned (DEC-07). Partial: the check of the own answer by the official criteria is not built yet (R4-01)."
+      "note": "The visible «no grade» way with an own check by the published criteria; human calibration is not planned (DEC-07)."
     },
     {
       "id": "G-EX-06",
@@ -14007,14 +14041,21 @@
       "id": "V3-AC-08",
       "source": "sources/youtube/YOUTUBE-AND-PUBLISHERS-HIGH-VALUE-ROUND3-2026-10.md",
       "summary": "External fallback if embedding is blocked; link rot tracked separately",
-      "status": "PARTIAL",
+      "status": "ENFORCED",
       "evidence": [
         {
           "file": "apps/web/e2e/media.spec.ts",
           "contains": "external sources are link-only cards: https, new tab, noopener, no iframe/embed"
+        },
+        {
+          "file": "scripts/tests/test_check_youtube_links.py",
+          "contains": "test_a_new_link_without_a_check_is_a_problem"
+        },
+        {
+          "file": "apps/web/src/content/linkStatus.test.ts",
+          "contains": "YTP-14 every video a learner can press has been asked about, and a gone one is named by its id in any form of the link"
         }
-      ],
-      "gap": "Link-only fallback is the default; link-rot tracking not built (YTP-14)."
+      ]
     },
     {
       "id": "V3-AC-09",
@@ -14992,8 +15033,38 @@
       "id": "E03-G02",
       "source": "research/yki/e03-construct-task-coverage-audit-2026-10.json",
       "summary": "Per-genre/functions and B1/B2 demand annotated on each original task with source/rights",
-      "status": "NOT_YET",
-      "plan": "Open gate in the audit (NOT_DONE)."
+      "status": "ENFORCED",
+      "evidence": [
+        {
+          "file": "apps/web/src/content/taskLabels.test.ts",
+          "contains": "every unit of every task bank has a label, or its bank says why it has none; no label is left over"
+        },
+        {
+          "file": "apps/web/src/content/taskLabels.test.ts",
+          "contains": "the level and the genre say the same as the task itself where it names them"
+        },
+        {
+          "file": "apps/web/src/content/taskLabels.test.ts",
+          "contains": "before the answers a reading or listening task does not name its purpose: a question may ask for it"
+        },
+        {
+          "file": "apps/web/src/content/taskLabels.test.ts",
+          "contains": "every task of the simulation is labelled in the exam-only file, and no LEARN module loads it"
+        },
+        {
+          "file": "apps/web/e2e/text-kinds.spec.ts",
+          "contains": "progress names the kind of text that goes worse, in counts, and opens a task of that kind; its purpose is not told before the answers (E03-G02, UX-05)"
+        },
+        {
+          "file": "apps/web/e2e/exam-forms.spec.ts",
+          "contains": "after the finish the answers are also told by kind of text, in counts; during the attempt no task names its genre, purpose or level (E03-G02, EXAM-02)"
+        },
+        {
+          "file": "packages/domain/test/task-labels.test.ts",
+          "contains": "a finished simulation is told by genre: an empty place, an unheard recording and an open question are left out"
+        }
+      ],
+      "note": "25.12.2026: 771 labels in learning/plans/task-labels-v1.json and 239 in exam-task-labels-v1.json (genre, purpose, level), rights named per bank; banks of word and grammar drills are listed with the reason why they have none. Labels were assigned by an AI editor and the levels are not calibrated: a hint where to practise, not a measured difficulty."
     },
     {
       "id": "E03-G03",

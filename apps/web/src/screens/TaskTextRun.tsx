@@ -10,6 +10,7 @@ import { UkWithFi } from "../ui/UkWithFi.tsx";
 import type { R08Saving } from "./R08MissionScreen.tsx";
 import { cap, OwnText, TakeOne, TaskAgain, TaskKey, TaskRead, TaskResult, TaskScreen, TaskText, useTaskRun, WeakKey, WeakReasons, wordsIn, type TaskCopy, type TaskRunProps } from "./taskRun.tsx";
 import { startStep } from "../ui/stepStart.ts";
+import { TaskKind } from "../ui/TaskKind.tsx";
 
 const clinicKind = (s: ExamTaskSet): ClinicTaskKind => s.kind === "formal" || s.kind === "opinion" ? s.kind : "message";
 const COPY: TaskCopy = {
@@ -88,6 +89,7 @@ export function TaskTextRun({ set, mode, preview, onExit, exitLabel = "До сп
       {preview && <p className="reviewer-banner" role="note">Перегляд для рецензента. Відповіді не зберігаються.</p>}
       <p className="eyebrow">{COPY.crumb}</p>
       <h1 id="tt-title" ref={heading} tabIndex={-1}>{TITLE[phase]}</h1>
+      <TaskKind id={set.id} />
       {learner && kept && saveState !== "saved" && <p className="feedback" role="status" data-testid="lesson-restored">Незавершене завдання відновлено з цього пристрою — з того самого місця.</p>}
       {draftError && <p className="feedback warn" role="alert">{draftError}</p>}
 

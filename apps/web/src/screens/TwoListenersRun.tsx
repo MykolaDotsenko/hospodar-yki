@@ -22,6 +22,7 @@ import { OwnSpeechText } from "../ui/OwnSpeechText.tsx";
 import { OwnTextLook } from "../ui/OwnTextLook.tsx";
 import { voicesOfFolder } from "../content/readers.ts";
 import { startStep } from "../ui/stepStart.ts";
+import { TaskKind } from "../ui/TaskKind.tsx";
 
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 /** Two minutes are plenty for any turn of this talk. */
@@ -280,6 +281,7 @@ export function ListenersRun({ set, mode, preview, onExit, exitLabel = "До с�
       {preview && <p className="reviewer-banner" role="note">Перегляд для рецензента. Відповіді не зберігаються.</p>}
       <p className="eyebrow">Підготовка до YKI · {check ? "нова справа через тиждень" : "двом слухачам"}</p>
       <h1 id="tl-title" ref={heading} tabIndex={-1}>{TITLE[phase]}</h1>
+      <TaskKind id={set.id} />
       {learner && kept && saveState !== "saved" && <p className="feedback" role="status" data-testid="lesson-restored">Незавершене завдання відновлено з цього пристрою — з того самого місця. Записи голосу не зберігаються.</p>}
       {draftError && <p className="feedback warn" role="alert">{draftError}</p>}
 

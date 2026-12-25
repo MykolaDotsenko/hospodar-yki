@@ -21,6 +21,8 @@ import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 import { DiscardDraft } from "../ui/DiscardDraft.tsx";
 import { useSubScreen } from "../ui/useSubScreen.ts";
 import { OwnTextLook } from "../ui/OwnTextLook.tsx";
+import { TaskKind } from "../ui/TaskKind.tsx";
+import { rowLabel } from "../content/taskLabels.ts";
 
 type Snap = { state: LearnerState; revision: number };
 type Loaded = { kind: "loading" } | { kind: "ready"; draft: ReadingDraftRow | null; blocked: string | null };
@@ -106,7 +108,7 @@ export function ReadingScreen({ repository, snapshot, onSaved, onHome, initialId
         {evidenceReadingItems.map(i => (
           <li key={i.id}><button type="button" className="choice" data-opens={`text:${i.id}`} onClick={() => setSelected(i)}>
             <span lang="fi">{i.title_fi}</span>
-            <small>{countUk(i.questions.length, ["питання", "питання", "питань"])}{done.has(`${i.id}-transfer`) ? " · уже прочитано" : ""}</small>
+            <small>{rowLabel(i.id)} · {countUk(i.questions.length, ["питання", "питання", "питань"])}{done.has(`${i.id}-transfer`) ? " · уже прочитано" : ""}</small>
           </button></li>
         ))}
       </ul>
@@ -338,6 +340,7 @@ function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, on
     <section className="panel" data-accent="reading" data-layout="split" aria-labelledby="rdm-title">
       <Eyebrow accent="reading">Навчання · читання · <span lang="fi">{item.title_fi}</span></Eyebrow>
       <h1 id="rdm-title" ref={heading} tabIndex={-1}>{title}</h1>
+      <TaskKind id={item.id} answered={s.phase === "done"} />
       <ThresholdRoute steps={byEar ? ["Слухання", "Питання", "Перевірка", "Нова ситуація"] : ["Питання", "Перевірка", "Нова ситуація"]}
         current={listening ? 0 : { questions: 0, feedback: 1, transfer: 2, done: 3 }[s.phase] + (byEar ? 1 : 0)} accent="reading" />
       <TrustNote of={item} />

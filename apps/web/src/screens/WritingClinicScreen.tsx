@@ -26,6 +26,8 @@ import { OwnTextAfter, OwnTextCues } from "../ui/OwnTextCues.tsx";
 import { useSubScreen } from "../ui/useSubScreen.ts";
 import { countUk } from "../ui/formatUk.ts";
 import { startStep } from "../ui/stepStart.ts";
+import { TaskKind } from "../ui/TaskKind.tsx";
+import { levelOf } from "../content/taskLabels.ts";
 
 type Snap = { state: LearnerState; revision: number };
 type Loaded = { kind: "loading" } | { kind: "ready"; draft: ClinicDraftRow | null; blocked: string | null };
@@ -161,7 +163,7 @@ export function WritingClinicScreen({ repository, snapshot, onSaved, onHome, ini
             {of.map(i => { const place = places.find(p => p.id === placeOfTheme(i.topic)); return (
               <li key={i.id}><button type="button" className="choice" data-opens={`task:${i.id}`} onClick={() => setSelected(i)}>
                 <span lang="fi">{i.title_fi}</span>
-                <small>{place ? `${place.title_uk} · ` : ""}{done.has(i.id + "-transfer") ? "уже пройдено" : "ще не пройдено"}</small>
+                <small>{levelOf(i.id)} · {place ? `${place.title_uk} · ` : ""}{done.has(i.id + "-transfer") ? "уже пройдено" : "ще не пройдено"}</small>
               </button></li>
             ); })}
           </ul>
@@ -352,6 +354,7 @@ function Clinic({ item, repository, snapshot, initialDraft, onSaved, onExit, onH
     <section className="panel" data-accent="writing" aria-labelledby="cl-title">
       <Eyebrow accent="writing">Навчання · майстерня письма · <span lang="fi">{item.title_fi}</span></Eyebrow>
       <h1 id="cl-title" ref={heading} tabIndex={-1}>{titles[s.phase]}</h1>
+      <TaskKind id={item.id} />
       <ThresholdRoute steps={["Твій текст", "Розбір", "Переписування", "Нова ситуація"]}
         current={{ write: 0, selfcheck: 0, spot: 1, issues: 1, model: 1, rewrite: 2, transfer: 3, done: 4 }[s.phase]} accent="writing" />
       <TrustNote of={item}>Без автоматичної оцінки.</TrustNote>

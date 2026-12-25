@@ -219,7 +219,7 @@ export function advanceBriefs(s: BriefSession, set: BriefSet, ev: BriefEvent): B
 }
 
 /** Right first answers: what it is about, and the exact things, apart. */
-export interface BriefResult { gist: { right: number; of: number }; details: { right: number; of: number } }
+export interface BriefResult { gist: { right: number; of: number }; details: { right: number; of: number }; /** Each recording apart, in the order of the set; records made before 25.12.2026 have none. */ parts?: { right: number; of: number }[] }
 export const briefResult = (s: Pick<BriefSession, "answers">): BriefResult => {
   const d = s.answers.flatMap(a => a.detailsRight);
   return { gist: { right: s.answers.filter(a => a.gistRight).length, of: s.answers.length }, details: { right: d.filter(Boolean).length, of: d.length } };
@@ -230,7 +230,7 @@ export function briefMissionResult(s: BriefSession, set: BriefSet): MissionResul
   if (s.preview) throw new TypeError("A reviewer preview is never learner evidence");
   if (s.phase !== "done" || !s.reply) throw new TypeError("The run is not finished");
   const r = briefResult(s);
-  return { taskId: set.id, grammarTag: `br ${s.mode === "check" ? "d7" : "run"} g:${r.gist.right}/${r.gist.of} d:${r.details.right}/${r.details.of}`,
+  return { taskId: set.id, grammarTag: `br ${s.mode === "check" ? "d7" : "run"} g:${r.gist.right}/${r.gist.of} d:${r.details.right}/${r.details.of} p:${s.answers.map(a => `${Number(a.gistRight) + a.detailsRight.filter(Boolean).length}/${1 + a.detailsRight.length}`).join(",")}`,
     firstAnswer: s.answers.map(a => a.first.details.map(x => x || "—").join(", ")).join(" · "), firstCorrect: r.gist.right === r.gist.of && r.details.right === r.details.of,
     secondAnswer: "", repairCorrect: null, transferText: s.reply.answer || "[said aloud]" };
 }
@@ -240,12 +240,14 @@ export function completeBriefs(state: LearnerState, s: BriefSession, set: BriefS
   if (s.mode === "discover") next.cards[set.id] = { ...next.cards[set.id]!, due: plusLocalDays(now, DISCOVERY_CHECK_DAYS) };
   return next;
 }
+/** «3/3,2/3»: right and asked, part by part. */
+export const readParts = (raw: string): { right: number; of: number }[] => raw.split(",").map(x => { const [right, of] = x.split("/").map(Number); return { right: right || 0, of: of || 0 }; });
 /** The two runs still in the recent history (null: not done, or the record has left it). */
 export function briefOutcomes(setId: string, attempts: LearnerState["attempts"]): { run: BriefResult | null; check: BriefResult | null } {
   const find = (kind: "run" | "d7"): BriefResult | null => {
     for (const a of attempts) {
-      const m = a.taskId === setId ? /^br (run|d7) g:(\d+)\/(\d+) d:(\d+)\/(\d+)$/.exec(a.grammarTag) : null;
-      if (m && m[1] === kind) return { gist: { right: Number(m[2]), of: Number(m[3]) }, details: { right: Number(m[4]), of: Number(m[5]) } };
+      const m = a.taskId === setId ? /^br (run|d7) g:(\d+)\/(\d+) d:(\d+)\/(\d+)(?: p:([\d/,]+))?$/.exec(a.grammarTag) : null;
+      if (m && m[1] === kind) return { gist: { right: Number(m[2]), of: Number(m[3]) }, details: { right: Number(m[4]), of: Number(m[5]) }, ...(m[6] ? { parts: readParts(m[6]) } : {}) };
     }
     return null;
   };
