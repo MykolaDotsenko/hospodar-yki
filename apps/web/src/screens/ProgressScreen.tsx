@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
-import { calibrationSummary, delayedTransferQueue, HISTORY_LIMIT, skillTotals, dueCards, externalRecallsDue, homeExamStatus, independentCheckTimeline, isSpacedKind, localDate, nextExternalRecallDay, nextPictureRecallDay, nextPictureRepeatDay, nextReviewDay, pictureRecallsDue, pictureRepeatsDue, practiceDue, skillRetentionQueue, type LearnerState, type PlaceId, type Skill, type TimelinePoint } from "@hospodar/domain";
+import { calibrationSummary, delayedTransferQueue, grammarCheckResults, HISTORY_LIMIT, skillTotals, dueCards, externalRecallsDue, homeExamStatus, independentCheckTimeline, isSpacedKind, localDate, nextExternalRecallDay, nextPictureRecallDay, nextPictureRepeatDay, nextReviewDay, pictureRecallsDue, pictureRepeatsDue, practiceDue, skillRetentionQueue, type LearnerState, type PlaceId, type Skill, type TimelinePoint } from "@hospodar/domain";
 import { baseline, DIAGNOSTIC_PRODUCTION_IDS } from "../content/diagnostic.ts";
+import { grammarChecks } from "../content/grammarCheck.ts";
+import { FAMILIES, familyInfo } from "../content/workshop.ts";
 import { skillRetentionBank } from "../content/skillRetention.ts";
 import { exercises } from "../content/cloze.ts";
 import { spacedCards } from "../content/words.ts";
@@ -55,7 +57,8 @@ export function ProgressScreen({ state, examRepository, onHome, onLearn, onPract
   const a = state.attempts;
   const independent = a.filter(x => x.firstCorrect).length;
   const guided = a.filter(x => !x.firstCorrect && x.repairCorrect).length;
-  const queue = delayedTransferQueue(state, transferBank);
+  const queue = [...delayedTransferQueue(state, transferBank), ...grammarChecks(state)];
+  const formResults = grammarCheckResults(state, FAMILIES);
   const skillQueue = skillRetentionQueue(state, skillRetentionBank);
   const retDone = queue.reduce((n, q) => n + q.completed.length, 0) + skillQueue.reduce((n, q) => n + q.completed.length, 0);
   const retMissed = queue.reduce((n, q) => n + q.missed.length, 0) + skillQueue.reduce((n, q) => n + q.missed.length, 0);
@@ -134,8 +137,9 @@ export function ProgressScreen({ state, examRepository, onHome, onLearn, onPract
           {a.length >= HISTORY_LIMIT && <p className="muted" data-testid="grammar-history-limit">Граматика: тут рахуються останні {HISTORY_LIMIT} місій — старіші записи цей пристрій не зберігає.</p>}
           <h2>Відкладені перевірки 7 / 14 / 30</h2>
           <ul>
-            <li>Виконано (без оцінки): <strong>{retDone}</strong></li>
+            <li>Виконано: <strong>{retDone}</strong></li>
             <li>Пропущено вікон: <strong>{retMissed}</strong> — пропуск не зараховується заднім числом</li>
+            {formResults.map(r => <li key={`${r.family}-${r.day}`} data-testid="form-check-result">{familyInfo(r.family).title_uk}, день {r.day}: {r.correct} з {r.of} нових речень правильно з першої спроби</li>)}
           </ul>
           <h2>Чотири навички</h2>
           <ul className="skill-lines">

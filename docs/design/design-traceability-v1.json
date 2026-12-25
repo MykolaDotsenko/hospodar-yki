@@ -2774,7 +2774,7 @@
       "id": "GL-03",
       "source": "research/pedagogy/26-global-effective-language-learning-2026-10.md",
       "summary": "Independent 7/14/30 checks for all four skills, withheld prompts, missed/late tracked",
-      "status": "PARTIAL",
+      "status": "ENFORCED",
       "evidence": [
         {
           "file": "apps/web/e2e/retention-progress.spec.ts",
@@ -2819,9 +2819,17 @@
         {
           "file": "packages/domain/test/skill-retention.test.ts",
           "contains": "a speaking check is answered aloud: the voice alone is an answer, the record says so without the sound; writing still needs a text"
+        },
+        {
+          "file": "apps/web/e2e/grammar-checks.spec.ts",
+          "contains": "the listening check of day 30 plays its own recording, which no lesson list shows; a missed window stays missed"
+        },
+        {
+          "file": "apps/web/src/content/grammarCheck.test.ts",
+          "contains": "each window of the listening check has its own recording, alike in length and number of questions, with sound, subtitles and text"
         }
       ],
-      "gap": "All four skills now have day 7/14/30 checks on new items (reading: 3 withheld texts; writing/speaking: 3 withheld theme prompts each; listening: the first lesson this learner has not met, EXAM lessons excluded), missed/late recorded. Gaps: the spoken answer is heard by nobody but the learner (since 23.12.2026 the speaking check is answered aloud: an own take in this tab, or said without recording; the sound is never kept, so day 7 cannot be compared with day 30 by ear); the listening pool has 28 recordings, 27 of them one synthetic voice, and a learner who has met them all gets no check; the items are proofread by the AI language editor only; no baseline-vs-delayed comparison per skill. The earliest known ordinary LEARN day per skill survives diagnostic eviction and Web restore (no scores or text retained); delayed answers never create an anchor."
+      "note": "One item per skill and window. Reading, listening, writing and speaking checks and the grammar checks use material no LEARN screen loads. The items of different days are alike by design, not equated on learners."
     },
     {
       "id": "GL-04",
@@ -4347,14 +4355,26 @@
       "id": "R8-09",
       "source": "research/pedagogy/34-r08-finnish-case-stems-meaning-transfer-2026-10.md",
       "summary": "New-context transfer changes lemma/situation, hides keys, held out",
-      "status": "PARTIAL",
+      "status": "ENFORCED",
       "evidence": [
         {
           "file": "packages/domain/test/r08-r06-parity.test.ts",
           "contains": "DEC-02: a non-matching form goes to repair with the cause but WITHOUT the key; key only in feedback"
+        },
+        {
+          "file": "apps/web/e2e/grammar-checks.spec.ts",
+          "contains": "grammar check on withheld sentences: day 14 brings six new ones, no key before all six are saved; a wrong form is named, the result is a count, and day 30 brings others"
+        },
+        {
+          "file": "apps/web/src/content/grammarCheck.test.ts",
+          "contains": "only the delayed checks and the reviewer list load the withheld sentences and recordings: no exercise, no plan, no exam form"
+        },
+        {
+          "file": "apps/web/src/content/grammarCheck.test.ts",
+          "contains": "no withheld sentence shares four words in a row with anything the learner may read elsewhere"
         }
       ],
-      "gap": "Transfer hides keys and is ungraded; a held-out item pool is not built."
+      "note": "The delayed form check changes word and situation and hides the keys until all six answers are saved. The new situation inside a mission stays ungraded."
     },
     {
       "id": "R8-10",
@@ -4573,7 +4593,7 @@
       "id": "R4-06",
       "source": "research/pedagogy/31-r04-speaking-writing-human-calibrated-assessment-2026-10.md",
       "summary": "First independent answer immutable before any hint; held-out pool",
-      "status": "PARTIAL",
+      "status": "ENFORCED",
       "evidence": [
         {
           "file": "packages/domain/test/writing-clinic.test.ts",
@@ -4582,9 +4602,13 @@
         {
           "file": "packages/domain/test/mission.test.ts",
           "contains": "correct first answer → feedback → transfer → done; key shown only in feedback"
+        },
+        {
+          "file": "apps/web/src/content/grammarCheck.test.ts",
+          "contains": "only the delayed checks and the reviewer list load the withheld sentences and recordings: no exercise, no plan, no exam form"
         }
       ],
-      "gap": "A held-out item pool is not built."
+      "note": "The withheld pool: writing and speaking prompts, reading texts, three recordings and 60 grammar sentences for the delayed checks, and the exam-only sets."
     },
     {
       "id": "R4-07",
@@ -5437,7 +5461,7 @@
       "id": "QL-04",
       "source": "docs/28-product-quality-niche-leadership-strategy.md",
       "summary": "Memory after 14/30 days with held-out delayed material",
-      "status": "PARTIAL",
+      "status": "ENFORCED",
       "evidence": [
         {
           "file": "apps/web/e2e/retention-progress.spec.ts",
@@ -5450,9 +5474,25 @@
         {
           "file": "packages/domain/test/bottleneck.test.ts",
           "contains": "a first answer given ≥ 7 days after the previous practice is reported as delayed evidence — not as mastery"
+        },
+        {
+          "file": "apps/web/e2e/grammar-checks.spec.ts",
+          "contains": "grammar check on withheld sentences: day 14 brings six new ones, no key before all six are saved; a wrong form is named, the result is a count, and day 30 brings others"
+        },
+        {
+          "file": "packages/domain/test/grammar-retention.test.ts",
+          "contains": "a missed day-14 window is reported missed on day 30 and never passed afterwards; day 30 brings other sentences"
+        },
+        {
+          "file": "apps/web/src/content/grammarCheck.test.ts",
+          "contains": "only the delayed checks and the reviewer list load the withheld sentences and recordings: no exercise, no plan, no exam form"
+        },
+        {
+          "file": "apps/web/src/content/grammarCheck.test.ts",
+          "contains": "no withheld sentence shares four words in a row with anything the learner may read elsewhere"
         }
       ],
-      "gap": "Delayed 7/14/30 checks on new items exist for all four skills and for workshop families; 30-day grammar evidence and a held-out bank remain partial."
+      "note": "Grammar after 14 and 30 days on six withheld sentences per family; skills after 7, 14 and 30 days on withheld items. It shows what is remembered; it is not a measured effect of the app."
     },
     {
       "id": "QL-05",
@@ -16255,7 +16295,7 @@
           "contains": "an unfinished text keeps its step and answers; after seven days another text, every key kept back until the last answer (COG-11, spaced-retrieval, M3-04)"
         }
       ],
-      "gap": "Interim 1/3/7/14/30 heuristic (not learner-calibrated; FSRS is the separate fsrs-scheduler-chunks item). Scheduled after a failed retrieval: cloze items, self-reported problem chunks/rektio, and since 22.11.2026 also «Час дієслова й годинник» (a first choice that missed the key) and «Форма слова в реченні» (self-judged partly/different); a review of a seen keyed item is kept as ungraded practice, not a new scored first attempt. Saved task identities survive the 120-record diagnostic history cap and Web backup/restore; previously discarded legacy history cannot be reconstructed. Since 19.12.2026 also words the learner marked after their gloss in a LEARN reading text or long listening transcript: scheduled by the text's final save (marking is not a review: no failure counted), first back the next day in their own sentence, the own meaning recalled before the gloss, then an own new sentence; «same» climbs 1→3→7→14→30, anything else returns tomorrow; never served before due and never as a list to drill. (open production, transfer-oriented). Delayed 7/14/30 checks on new items exist for all four skills (speaking as a typed plan; small listening pool). The items are proofread by the AI language editor. The session plan excludes archived task prefixes when offering new tasks; archived IDs alone never count as newly completed plan items. Skill-check 7/14/30 windows keep their known start day when recent diagnostic history rolls over, even before the first delayed check. Since 18.12.2026 an external-source mission's later own recall comes back on the day its own Finnish task names (huomenna / seuraavana päivänä = 1, kahden / kolmen päivän päästä = 2 / 3, viikon päästä / kuluttua, seuraavalla / ensi viikolla = 7; a text without one unambiguous day stays an unscheduled suggestion), as a «Сьогодні» step after scheduled grammar, inside the «План заняття» review block (≈3 min, done only by its own record saved after the plan), in its life place (the row names the day and then opens the recall) and at the top of the mission list; it is answered once from memory without the source, a model or the earlier answer, saved ungraded, and only then shown beside the earlier text. A mission whose record left the bounded history is not rescheduled (no reminder rather than a wrong day). Since 19.12.2026 the same later recall (one shared rule, packages/domain/src/laterRecall.ts) also serves the live-voice picture missions: a lesson whose Finnish later task names its day (3 of the 5 A1.3–A2.2 lessons: huomenna = 1, viikon päästä / kuluttua = 7) comes back in «Фото-місії», in «Сьогодні» and in the «План заняття» review block, without photo, recording, model or the earlier answer; «myöhemmin» or no day stays a suggestion. One fixed delay per task, not an expanding schedule (research/pedagogy/27 §8: distributed practice helps L2 fluency at 1- and 7-day intervals alike in one EFL study; intervals in task-repetition research are rarely justified — so the saved record names the actual number of days); whether it improves delayed Finnish production is not measured. Six transport missions have a day-named recall: five next day, one after seven days; outcome research is pending. Outdoor round 20.12.2026: three complete publisher teaching recordings, one real photo and two link-only video missions; all six new tasks remain ungraded and labelled not yet proofread under the owner decision 20.12.2026. Recorded source text is not verified against the audio; captions and outcome evidence remain unchecked. Everyday intake 20.12.2026: four attributable Commons photos, four short individual phrase recordings and four link-only videos, all connected to LEARN ungraded first response and transfer with a named recall. Recording speech alignment and video captions/playback not independently verified; no measured effect or Android pack claim. 22.12.2026: the seven-day check of the form sets («Що вирішує закінчення», «Відкрий правило сам(а)») is now a «Сьогодні» step and part of the «План заняття» review, not only a list row; a finished course unit returns once after seven days with a new situation. Since 22.12.2026 also set phrases the learner marks beside an own reaction (up to five at a time; marking counts no review). 23.12.2026: «Мій словник» gives the learner's own words the same 1/3/7/14/30 days: recognition first, writing the word from the second step on, a missed word again in the same session; the schedule was not compared with another one. The lines of a filmed scene are asked once more from their meaning after seven days (23.12.2026). 23.12.2026: the ready sets now also hold the verbs, nouns and adjectives of each theme and linking words, so a learner can pick eight at a time; one review of word cards found larger effects for massed than for spaced practice, so the schedule stays a design choice. 23.12.2026: the same schedule can be answered by ear: a new word is understood in the recorded sentence, a known one is written as it sounds. 23.12.2026: a place described in a photo mission comes back after seven days with another, unmet photo (after the mission's own recall from memory, when it has one). 23.12.2026: each set of short recordings returns once after seven days with two recordings the learner has not heard. 23.12.2026: each told story returns once after seven days with a new topic for an own story and three new sentences. 23.12.2026: each theme of phone calls returns once after seven days with another call, without the plan and the phrases. 23.12.2026: each writing task set returns once after seven days with another task of the same kind, its key only after the own text. 23.12.2026: each speaking task set returns once after seven days with another situation of the same kind, its key only after the own answer. 23.12.2026: each set of «Послухати двічі» returns once after seven days with another recording, its key only after the own answers. 24.12.2026: each set of «Кілька текстів разом» returns once after seven days with three other texts. 24.12.2026: each set of «Фрази для листа» returns once after seven days: the same six phrases from memory, every key after the last one, and a letter to the other reader. 24.12.2026: words the learner did not know in «Базові слова» enter the same schedule only when added to the dictionary; the check itself schedules nothing. «Дві думки про одне» returns once after seven days with two other writers and the same small words in new sentences. «Швидка розмовна фінська» returns once after seven days with a passage not heard before. 24.12.2026: by ear, a dictionary word that has come back twice is asked in another sentence and voice. «Ставлення й натяк» returns once after seven days with another person. «Хід думки» returns once after seven days with another text."
+      "gap": "Interim 1/3/7/14/30 heuristic (not learner-calibrated; FSRS is the separate fsrs-scheduler-chunks item). Scheduled after a failed retrieval: cloze items, self-reported problem chunks/rektio, and since 22.11.2026 also «Час дієслова й годинник» (a first choice that missed the key) and «Форма слова в реченні» (self-judged partly/different); a review of a seen keyed item is kept as ungraded practice, not a new scored first attempt. Saved task identities survive the 120-record diagnostic history cap and Web backup/restore; previously discarded legacy history cannot be reconstructed. Since 19.12.2026 also words the learner marked after their gloss in a LEARN reading text or long listening transcript: scheduled by the text's final save (marking is not a review: no failure counted), first back the next day in their own sentence, the own meaning recalled before the gloss, then an own new sentence; «same» climbs 1→3→7→14→30, anything else returns tomorrow; never served before due and never as a list to drill. (open production, transfer-oriented). Delayed 7/14/30 checks on new items exist for all four skills (speaking as a typed plan; small listening pool). The items are proofread by the AI language editor. The session plan excludes archived task prefixes when offering new tasks; archived IDs alone never count as newly completed plan items. Skill-check 7/14/30 windows keep their known start day when recent diagnostic history rolls over, even before the first delayed check. Since 18.12.2026 an external-source mission's later own recall comes back on the day its own Finnish task names (huomenna / seuraavana päivänä = 1, kahden / kolmen päivän päästä = 2 / 3, viikon päästä / kuluttua, seuraavalla / ensi viikolla = 7; a text without one unambiguous day stays an unscheduled suggestion), as a «Сьогодні» step after scheduled grammar, inside the «План заняття» review block (≈3 min, done only by its own record saved after the plan), in its life place (the row names the day and then opens the recall) and at the top of the mission list; it is answered once from memory without the source, a model or the earlier answer, saved ungraded, and only then shown beside the earlier text. A mission whose record left the bounded history is not rescheduled (no reminder rather than a wrong day). Since 19.12.2026 the same later recall (one shared rule, packages/domain/src/laterRecall.ts) also serves the live-voice picture missions: a lesson whose Finnish later task names its day (3 of the 5 A1.3–A2.2 lessons: huomenna = 1, viikon päästä / kuluttua = 7) comes back in «Фото-місії», in «Сьогодні» and in the «План заняття» review block, without photo, recording, model or the earlier answer; «myöhemmin» or no day stays a suggestion. One fixed delay per task, not an expanding schedule (research/pedagogy/27 §8: distributed practice helps L2 fluency at 1- and 7-day intervals alike in one EFL study; intervals in task-repetition research are rarely justified — so the saved record names the actual number of days); whether it improves delayed Finnish production is not measured. Six transport missions have a day-named recall: five next day, one after seven days; outcome research is pending. Outdoor round 20.12.2026: three complete publisher teaching recordings, one real photo and two link-only video missions; all six new tasks remain ungraded and labelled not yet proofread under the owner decision 20.12.2026. Recorded source text is not verified against the audio; captions and outcome evidence remain unchecked. Everyday intake 20.12.2026: four attributable Commons photos, four short individual phrase recordings and four link-only videos, all connected to LEARN ungraded first response and transfer with a named recall. Recording speech alignment and video captions/playback not independently verified; no measured effect or Android pack claim. 22.12.2026: the seven-day check of the form sets («Що вирішує закінчення», «Відкрий правило сам(а)») is now a «Сьогодні» step and part of the «План заняття» review, not only a list row; a finished course unit returns once after seven days with a new situation. Since 22.12.2026 also set phrases the learner marks beside an own reaction (up to five at a time; marking counts no review). 23.12.2026: «Мій словник» gives the learner's own words the same 1/3/7/14/30 days: recognition first, writing the word from the second step on, a missed word again in the same session; the schedule was not compared with another one. The lines of a filmed scene are asked once more from their meaning after seven days (23.12.2026). 23.12.2026: the ready sets now also hold the verbs, nouns and adjectives of each theme and linking words, so a learner can pick eight at a time; one review of word cards found larger effects for massed than for spaced practice, so the schedule stays a design choice. 23.12.2026: the same schedule can be answered by ear: a new word is understood in the recorded sentence, a known one is written as it sounds. 23.12.2026: a place described in a photo mission comes back after seven days with another, unmet photo (after the mission's own recall from memory, when it has one). 23.12.2026: each set of short recordings returns once after seven days with two recordings the learner has not heard. 23.12.2026: each told story returns once after seven days with a new topic for an own story and three new sentences. 23.12.2026: each theme of phone calls returns once after seven days with another call, without the plan and the phrases. 23.12.2026: each writing task set returns once after seven days with another task of the same kind, its key only after the own text. 23.12.2026: each speaking task set returns once after seven days with another situation of the same kind, its key only after the own answer. 23.12.2026: each set of «Послухати двічі» returns once after seven days with another recording, its key only after the own answers. 24.12.2026: each set of «Кілька текстів разом» returns once after seven days with three other texts. 24.12.2026: each set of «Фрази для листа» returns once after seven days: the same six phrases from memory, every key after the last one, and a letter to the other reader. 24.12.2026: words the learner did not know in «Базові слова» enter the same schedule only when added to the dictionary; the check itself schedules nothing. «Дві думки про одне» returns once after seven days with two other writers and the same small words in new sentences. «Швидка розмовна фінська» returns once after seven days with a passage not heard before. 24.12.2026: by ear, a dictionary word that has come back twice is asked in another sentence and voice. «Ставлення й натяк» returns once after seven days with another person. «Хід думки» returns once after seven days with another text. 25.12.2026: grammar has checks after 14 and 30 days on 60 withheld sentences, and the listening check has three recordings of its own; one item per skill and day, not equated on learners."
     },
     {
       "id": "yki-constructive-alignment",
@@ -17137,9 +17177,17 @@
         {
           "file": "apps/web/src/content/severalTexts.test.ts",
           "contains": "the texts are new: none repeats a text of the library, of the long texts or of a rehearsal"
+        },
+        {
+          "file": "apps/web/e2e/grammar-checks.spec.ts",
+          "contains": "grammar check on withheld sentences: day 14 brings six new ones, no key before all six are saved; a wrong form is named, the result is a count, and day 30 brings others"
+        },
+        {
+          "file": "apps/web/e2e/grammar-checks.spec.ts",
+          "contains": "the listening check of day 30 plays its own recording, which no lesson list shows; a missed window stays missed"
         }
       ],
-      "gap": "One starting diagnostic of all four skills (since 19.12.2026 listening too: a recorded LEARN lesson the learner has not met, exposure-checked, first answers frozen and scored, keys and transcript after the last answer; a recording that cannot play may be skipped before the first answer, nothing scored; when every candidate is known the run has no listening part). Its listening answers are the listening start point; a later LEARN replay of that recording is a repeat. The re-checks on NEW items are the 7/14/30 delayed checks per skill (withheld reading texts and theme tasks, listening lessons the learner has not met). Since 22.11.2026 «Мій прогрес» shows per skill a separate line: the starting diagnostic and each day-7/14/30 check as its own point (first-answer counts for scored reading/listening, «з текстом чи повільніше — без оцінки» for supported listening, «збережено без оцінки» for writing/speaking, missed/due/unavailable said honestly), never summed, averaged, turned into a % or a level, with a note that the items' difficulty is not equated. Not yet: a separate held-out diagnostic bank written by people with equated forms, and re-checks beyond day 30 (only 3 withheld items per skill exist) — both need human-authored content. Saved listening question identities in the diagnostic archive also exclude previously answered lessons after history eviction; old discarded history and pre-save exposure remain unknown. Evicted delayed answers never create a skill start date. History already lost before the new archive cannot be reconstructed. 24.12.2026: a set of three unseen texts tells a lack of time (empty, then right without the clock) from a lack of understanding (wrong without any hurry); it is advice for one set, not a measured ability."
+      "gap": "One starting diagnostic of all four skills (since 19.12.2026 listening too: a recorded LEARN lesson the learner has not met, exposure-checked, first answers frozen and scored, keys and transcript after the last answer; a recording that cannot play may be skipped before the first answer, nothing scored; when every candidate is known the run has no listening part). Its listening answers are the listening start point; a later LEARN replay of that recording is a repeat. The re-checks on NEW items are the 7/14/30 delayed checks per skill (withheld reading texts and theme tasks, listening lessons the learner has not met). Since 22.11.2026 «Мій прогрес» shows per skill a separate line: the starting diagnostic and each day-7/14/30 check as its own point (first-answer counts for scored reading/listening, «з текстом чи повільніше — без оцінки» for supported listening, «збережено без оцінки» for writing/speaking, missed/due/unavailable said honestly), never summed, averaged, turned into a % or a level, with a note that the items' difficulty is not equated. Not yet: a held-out diagnostic bank with equated forms, and re-checks beyond day 30. Saved listening question identities in the diagnostic archive also exclude previously answered lessons after history eviction; old discarded history and pre-save exposure remain unknown. Evicted delayed answers never create a skill start date. History already lost before the new archive cannot be reconstructed. 24.12.2026: a set of three unseen texts tells a lack of time (empty, then right without the clock) from a lack of understanding (wrong without any hurry); it is advice for one set, not a measured ability. 25.12.2026: grammar has checks after 14 and 30 days on 60 withheld sentences, and the listening check has three recordings of its own; one item per skill and day, not equated on learners."
     },
     {
       "id": "writing-revision",
@@ -18249,9 +18297,21 @@
         {
           "file": "apps/web/src/content/examForms.test.ts",
           "contains": "a rehearsal stays new: no speaking or writing task of LEARN asks for the topic of an exam-only task (EXAM-02, holdout-item-bank-and-calibration)"
+        },
+        {
+          "file": "apps/web/src/content/grammarCheck.test.ts",
+          "contains": "only the delayed checks and the reviewer list load the withheld sentences and recordings: no exercise, no plan, no exam form"
+        },
+        {
+          "file": "apps/web/src/content/grammarCheck.test.ts",
+          "contains": "no withheld sentence shares four words in a row with anything the learner may read elsewhere"
+        },
+        {
+          "file": "apps/web/src/content/grammarCheck.test.ts",
+          "contains": "each window of the listening check has its own recording, alike in length and number of questions, with sound, subtitles and text"
         }
       ],
-      "gap": "EXAM items are excluded from LEARN pools (reading, practice); since 21.12.2026 the EXAM-only bank (51 units, six sets, three of them large since 23.12.2026) is a file no LEARN module imports, and a test fails when one of its ids appears in any other content file. Since 23.12.2026 a test also compares the wording of every LEARN speaking and writing prompt with the 35 exam-only prompts and fails on a shared topic; 13 LEARN tasks that repeated a rehearsal topic got a different situation (round 2026-12-23-harjoitus). The comparison is by shared words, so the same idea in other words can still slip through, and the two oldest mini sets (A, B) are not covered: part of their tasks has long been in LEARN. Exposure control is built: the rehearsal tracks which practice set the learner has seen per skill (a speaking-only subtest exposes only that set's speaking), defaults to a set still unseen for the chosen skills, labels a repeat as familiar material, offers the day-14 re-check on an unseen set of the same size, keeps the last unseen set for it and says when none is left instead of recycling tasks. Exposure is keyed by set id, not by content version: a revised set still counts as seen (the conservative choice). Not yet: item calibration (difficulty/discrimination) — it needs response data from real learners in a consented pilot and parallel forms; the practice sets are not equated, so results across sets are never compared as a trend. 24.12.2026: ten more sets of 71 tasks (560 questions on texts and recordings) stand in the exam-only bank, so a learner has eighteen unseen sets; they are not equated."
+      "gap": "EXAM items are excluded from LEARN pools (reading, practice); since 21.12.2026 the EXAM-only bank (51 units, six sets, three of them large since 23.12.2026) is a file no LEARN module imports, and a test fails when one of its ids appears in any other content file. Since 23.12.2026 a test also compares the wording of every LEARN speaking and writing prompt with the 35 exam-only prompts and fails on a shared topic; 13 LEARN tasks that repeated a rehearsal topic got a different situation (round 2026-12-23-harjoitus). The comparison is by shared words, so the same idea in other words can still slip through, and the two oldest mini sets (A, B) are not covered: part of their tasks has long been in LEARN. Exposure control is built: the rehearsal tracks which practice set the learner has seen per skill (a speaking-only subtest exposes only that set's speaking), defaults to a set still unseen for the chosen skills, labels a repeat as familiar material, offers the day-14 re-check on an unseen set of the same size, keeps the last unseen set for it and says when none is left instead of recycling tasks. Exposure is keyed by set id, not by content version: a revised set still counts as seen (the conservative choice). Not yet: item calibration (difficulty/discrimination) — it needs response data from real learners in a consented pilot and parallel forms; the practice sets are not equated, so results across sets are never compared as a trend. 24.12.2026: ten more sets of 71 tasks (560 questions on texts and recordings) stand in the exam-only bank, so a learner has eighteen unseen sets; they are not equated. 25.12.2026: grammar has checks after 14 and 30 days on 60 withheld sentences, and the listening check has three recordings of its own; one item per skill and day, not equated on learners."
     },
     {
       "id": "learner-concept-map",

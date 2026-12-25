@@ -71,8 +71,8 @@ export function listUk(words: readonly string[]): string {
 export function checkDaysUk(days: readonly DueCheckDay[]): string {
   const what = (d: DueCheckDay) => listUk(d.areas.map(a => AREA_UK[a]));
   if (days.length === 0) return "";
-  if (days.length === 1) return `настав ${days[0]!.day}-й день після першої відповіді — ${what(days[0]!)}`;
-  return `настали дні перевірки після першої відповіді: ${days.map(d => `${d.day}-й — ${what(d)}`).join("; ")}`;
+  if (days.length === 1) return `настав ${days[0]!.day}-й день після початку практики — ${what(days[0]!)}`;
+  return `настали дні перевірки після початку практики: ${days.map(d => `${d.day}-й — ${what(d)}`).join("; ")}`;
 }
 
 /** Why this part of the exam now (domain skillTurn.ts). `first`: it stands first in the turn, so «найменше» is true of it. */

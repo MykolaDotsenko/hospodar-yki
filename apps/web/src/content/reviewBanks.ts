@@ -83,6 +83,8 @@ import photoWords from "../../../../learning/exercises/a1/image-led/photo-words-
 import photoSituations from "../../../../learning/exercises/a1/image-led/photo-situations-v1.json";
 import baseline from "../../../../learning/exercises/b1/diagnostics/baseline-v1.json";
 import transfer from "../../../../learning/exercises/b1/grammar/delayed-transfer-v1.json";
+import heldListening from "../../../../learning/exercises/b1/held-out/listening-checks-v1.json";
+import heldGrammar from "../../../../learning/exercises/b1/held-out/grammar-checks-v1.json";
 import inference from "../../../../learning/exercises/b1/high-yield/reading-inference-bank.json";
 import librivox from "../../../../learning/exercises/b1/audio-training/librivox-human.json";
 import audioVisual from "../../../../learning/exercises/a1/audio-visual/lessons.json";
@@ -409,6 +411,12 @@ export const reviewBanks: ReviewBank[] = [
   { id: "transfer", title_uk: "Відкладене перенесення граматики", skills: ["writing"], audio: false, source: ORIGINAL,
     where_uk: "Відкладена перевірка через 7/14/30 днів (тут показано повністю)", walk: null,
     ...rows(transfer, "items", `${B1}/grammar/delayed-transfer-v1.json`) },
+  { id: "held-listening", title_uk: "Аудіювання для відкладених перевірок", skills: ["listening"], audio: true, source: ORIGINAL,
+    where_uk: "«Через 7 / 14 / 30 днів» → Аудіювання (тут показано повністю); в уроках цих записів немає", walk: null,
+    ...rows(heldListening, "lessons", `${B1}/held-out/listening-checks-v1.json`) },
+  { id: "held-grammar", title_uk: "Граматика для перевірок через 14 і 30 днів", skills: ["grammar"], audio: false, source: ORIGINAL,
+    where_uk: "«Через 7 / 14 / 30 днів» → «Форми в нових реченнях» (тут показано повністю); у вправах цих речень немає", walk: null,
+    ...rows(heldGrammar, "items", `${B1}/held-out/grammar-checks-v1.json`) },
   { id: "inference", title_uk: "Читання між рядків (відкладені перевірки)", skills: ["reading"], audio: false, source: ORIGINAL,
     where_uk: "Відкладена перевірка читання (тут показано повністю)", walk: null,
     ...rows(inference, "items", `${B1}/high-yield/reading-inference-bank.json`) },

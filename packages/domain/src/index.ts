@@ -24,6 +24,7 @@ export * from "./bothWays.ts";
 export * from "./photoWords.ts";
 export * from "./echo.ts";
 export * from "./skillRetention.ts";
+export * from "./grammarRetention.ts";
 export * from "./examProfile.ts";
 export * from "./today.ts";
 export * from "./skillTurn.ts";

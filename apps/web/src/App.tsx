@@ -455,7 +455,7 @@ export function App({ repository, examRepository, voiceStore, wordStore, markUrl
         {view === "listening" && !EMPTY_IN_RELEASE.listening && snapshot && <ListeningScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} initialId={startId} back={taskBack}
           onBriefs={EMPTY_IN_RELEASE.briefs ? undefined : id => goTo("briefs", id)} onTwice={EMPTY_IN_RELEASE.twice ? undefined : id => goTo("twice", id)}
           onFast={EMPTY_IN_RELEASE.fast ? undefined : id => goTo("fast", id)} onStance={EMPTY_IN_RELEASE.stance ? undefined : id => goTo("stance", id)} />}
-        {view === "retention" && snapshot && <RetentionScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} />}
+        {view === "retention" && snapshot && <RetentionScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} onWorkshop={EMPTY_IN_RELEASE.workshop ? undefined : () => goTo("workshop")} />}
         {view === "progress" && snapshot && <ProgressScreen state={snapshot.state} examRepository={examRepository} onHome={() => goTo("home")} onLearn={() => goTo("mission")} onPractice={() => goTo("practice")} onRetention={() => goTo("retention")} onExternal={() => goTo("external")} onPictures={() => goTo("pictures")} onExam={() => goTo("exam")} onPlace={id => { setPlace(id); goTo("place"); }} />}
         {view === "import" && snapshot && <ImportScreen repository={repository} current={snapshot} onImported={s => { setSnapshot(s); setSession(null); }} onHome={() => goTo("home")} />}
         {view === "review" && !IN_RELEASE && <Suspense fallback={loadingScreen}><ReviewerScreen onHome={() => { leaveReview(); goTo("home"); }} /></Suspense>}

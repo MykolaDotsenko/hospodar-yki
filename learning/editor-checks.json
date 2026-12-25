@@ -15359,6 +15359,280 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-25-varasto",
+      "checked_at": "2026-12-25",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-25",
+      "scope": [
+        "finnish",
+        "answer_keys",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-25-varasto.md",
+      "not_checked_uk": "Записи озвучив синтетичний голос, люди їх не слухали. Чи однаково важкі перевірки різних днів, на учнях не міряли.",
+      "files": [
+        "learning/exercises/b1/held-out/grammar-checks-v1.json",
+        "learning/exercises/b1/held-out/listening-checks-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/held-out/grammar-checks-v1.json",
+          "id": "hold-g-location-14-1"
+        },
+        {
+          "file": "learning/exercises/b1/held-out/grammar-checks-v1.json",
+          "id": "hold-g-location-14-2"
+        },
+        {
+          "file": "learning/exercises/b1/held-out/grammar-checks-v1.json",
+          "id": "hold-g-location-14-3"
+        },
+        {
+          "file": "learning/exercises/b1/held-out/grammar-checks-v1.json",
+          "id": "hold-g-location-14-4"
+        },
+        {
+          "file": "learning/exercises/b1/held-out/grammar-checks-v1.json",
+          "id": "hold-g-location-14-5"
+        },
+        {
+          "file": "learning/exercises/b1/held-out/grammar-checks-v1.json",
+          "id": "hold-g-location-14-6"
+        },
+        {
+          "file": "learning/exercises/b1/held-out/grammar-checks-v1.json",
+          "id": "hold-g-location-30-1"
+        },
+        {
+          "file": "learning/exercises/b1/held-out/grammar-checks-v1.json",
+          "id": "hold-g-location-30-2"
+        },
+        {
+          "file": "learning/exercises/b1/held-out/grammar-checks-v1.json",
+          "id": "hold-g-location-30-3"
+        },
+        {
+          "file": "learning/exercises/b1/held-out/grammar-checks-v1.json",
+          "id": "hold-g-location-30-4"
+        },
+        {
+          "file": "learning/exercises/b1/held-out/grammar-checks-v1.json",
+          "id": "hold-g-location-30-5"
+        },
+        {
+          "file": "learning/exercises/b1/held-out/grammar-checks-v1.json",
+          "id": "hold-g-location-30-6"
+        },
+        {
+          "file": "learning/exercises/b1/held-out/grammar-checks-v1.json",
+          "id": "hold-g-rektio-14-1"
+        },
+        {
+          "file": "learning/exercises/b1/held-out/grammar-checks-v1.json",
+          "id": "hold-g-rektio-14-2"
+        },
+        {
+          "file": "learning/exercises/b1/held-out/grammar-checks-v1.json",
+          "id": "hold-g-rektio-14-3"
+        },
+        {
+          "file": "learning/exercises/b1/held-out/grammar-checks-v1.json",
+          "id": "hold-g-rektio-14-4"
+        },
+        {
+          "file": "learning/exercises/b1/held-out/grammar-checks-v1.json",
+          "id": "hold-g-rektio-14-5"
+        },
+        {
+          "file": "learning/exercises/b1/held-out/grammar-checks-v1.json",
+          "id": "hold-g-rektio-14-6"
+        },
+        {
+          "file": "learning/exercises/b1/held-out/grammar-checks-v1.json",
+          "id": "hold-g-rektio-30-1"
+        },
+        {
+          "file": "learning/exercises/b1/held-out/grammar-checks-v1.json",
+          "id": "hold-g-rektio-30-2"
+        },
+        {
+          "file": "learning/exercises/b1/held-out/grammar-checks-v1.json",
+          "id": "hold-g-rektio-30-3"
+        },
+        {
+          "file": "learning/exercises/b1/held-out/grammar-checks-v1.json",
+          "id": "hold-g-rektio-30-4"
+        },
+        {
+          "file": "learning/exercises/b1/held-out/grammar-checks-v1.json",
+          "id": "hold-g-rektio-30-5"
+        },
+        {
+          "file": "learning/exercises/b1/held-out/grammar-checks-v1.json",
+          "id": "hold-g-rektio-30-6"
+        },
+        {
+          "file": "learning/exercises/b1/held-out/grammar-checks-v1.json",
+          "id": "hold-g-past-14-1"
+        },
+        {
+          "file": "learning/exercises/b1/held-out/grammar-checks-v1.json",
+          "id": "hold-g-past-14-2"
+        },
+        {
+          "file": "learning/exercises/b1/held-out/grammar-checks-v1.json",
+          "id": "hold-g-past-14-3"
+        },
+        {
+          "file": "learning/exercises/b1/held-out/grammar-checks-v1.json",
+          "id": "hold-g-past-14-4"
+        },
+        {
+          "file": "learning/exercises/b1/held-out/grammar-checks-v1.json",
+          "id": "hold-g-past-14-5"
+        },
+        {
+          "file": "learning/exercises/b1/held-out/grammar-checks-v1.json",
+          "id": "hold-g-past-14-6"
+        },
+        {
+          "file": "learning/exercises/b1/held-out/grammar-checks-v1.json",
+          "id": "hold-g-past-30-1"
+        },
+        {
+          "file": "learning/exercises/b1/held-out/grammar-checks-v1.json",
+          "id": "hold-g-past-30-2"
+        },
+        {
+          "file": "learning/exercises/b1/held-out/grammar-checks-v1.json",
+          "id": "hold-g-past-30-3"
+        },
+        {
+          "file": "learning/exercises/b1/held-out/grammar-checks-v1.json",
+          "id": "hold-g-past-30-4"
+        },
+        {
+          "file": "learning/exercises/b1/held-out/grammar-checks-v1.json",
+          "id": "hold-g-past-30-5"
+        },
+        {
+          "file": "learning/exercises/b1/held-out/grammar-checks-v1.json",
+          "id": "hold-g-past-30-6"
+        },
+        {
+          "file": "learning/exercises/b1/held-out/grammar-checks-v1.json",
+          "id": "hold-g-verbs-14-1"
+        },
+        {
+          "file": "learning/exercises/b1/held-out/grammar-checks-v1.json",
+          "id": "hold-g-verbs-14-2"
+        },
+        {
+          "file": "learning/exercises/b1/held-out/grammar-checks-v1.json",
+          "id": "hold-g-verbs-14-3"
+        },
+        {
+          "file": "learning/exercises/b1/held-out/grammar-checks-v1.json",
+          "id": "hold-g-verbs-14-4"
+        },
+        {
+          "file": "learning/exercises/b1/held-out/grammar-checks-v1.json",
+          "id": "hold-g-verbs-14-5"
+        },
+        {
+          "file": "learning/exercises/b1/held-out/grammar-checks-v1.json",
+          "id": "hold-g-verbs-14-6"
+        },
+        {
+          "file": "learning/exercises/b1/held-out/grammar-checks-v1.json",
+          "id": "hold-g-verbs-30-1"
+        },
+        {
+          "file": "learning/exercises/b1/held-out/grammar-checks-v1.json",
+          "id": "hold-g-verbs-30-2"
+        },
+        {
+          "file": "learning/exercises/b1/held-out/grammar-checks-v1.json",
+          "id": "hold-g-verbs-30-3"
+        },
+        {
+          "file": "learning/exercises/b1/held-out/grammar-checks-v1.json",
+          "id": "hold-g-verbs-30-4"
+        },
+        {
+          "file": "learning/exercises/b1/held-out/grammar-checks-v1.json",
+          "id": "hold-g-verbs-30-5"
+        },
+        {
+          "file": "learning/exercises/b1/held-out/grammar-checks-v1.json",
+          "id": "hold-g-verbs-30-6"
+        },
+        {
+          "file": "learning/exercises/b1/held-out/grammar-checks-v1.json",
+          "id": "hold-g-nominals-14-1"
+        },
+        {
+          "file": "learning/exercises/b1/held-out/grammar-checks-v1.json",
+          "id": "hold-g-nominals-14-2"
+        },
+        {
+          "file": "learning/exercises/b1/held-out/grammar-checks-v1.json",
+          "id": "hold-g-nominals-14-3"
+        },
+        {
+          "file": "learning/exercises/b1/held-out/grammar-checks-v1.json",
+          "id": "hold-g-nominals-14-4"
+        },
+        {
+          "file": "learning/exercises/b1/held-out/grammar-checks-v1.json",
+          "id": "hold-g-nominals-14-5"
+        },
+        {
+          "file": "learning/exercises/b1/held-out/grammar-checks-v1.json",
+          "id": "hold-g-nominals-14-6"
+        },
+        {
+          "file": "learning/exercises/b1/held-out/grammar-checks-v1.json",
+          "id": "hold-g-nominals-30-1"
+        },
+        {
+          "file": "learning/exercises/b1/held-out/grammar-checks-v1.json",
+          "id": "hold-g-nominals-30-2"
+        },
+        {
+          "file": "learning/exercises/b1/held-out/grammar-checks-v1.json",
+          "id": "hold-g-nominals-30-3"
+        },
+        {
+          "file": "learning/exercises/b1/held-out/grammar-checks-v1.json",
+          "id": "hold-g-nominals-30-4"
+        },
+        {
+          "file": "learning/exercises/b1/held-out/grammar-checks-v1.json",
+          "id": "hold-g-nominals-30-5"
+        },
+        {
+          "file": "learning/exercises/b1/held-out/grammar-checks-v1.json",
+          "id": "hold-g-nominals-30-6"
+        },
+        {
+          "file": "learning/exercises/b1/held-out/listening-checks-v1.json",
+          "id": "hold-pyorapaja"
+        },
+        {
+          "file": "learning/exercises/b1/held-out/listening-checks-v1.json",
+          "id": "hold-talviuinti"
+        },
+        {
+          "file": "learning/exercises/b1/held-out/listening-checks-v1.json",
+          "id": "hold-lainaamo"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

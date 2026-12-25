@@ -10,6 +10,7 @@ import { SKILL_UK } from "../ui/MissionChrome.tsx";
 import { formChecksDue, type FormCheck } from "../content/formChecks.ts";
 import { exercises } from "../content/cloze.ts";
 import { spacedCards } from "../content/words.ts";
+import { grammarChecks } from "../content/grammarCheck.ts";
 import { skillRetentionBank } from "../content/skillRetention.ts";
 import { transferBank } from "../content/transfer.ts";
 import { externalMissions } from "../content/externalMissions.ts";
@@ -43,7 +44,7 @@ function describe(a: TodayAction, recalls: RecallsDue = { external: a.count, pic
   moves: { back?: CourseMove; step?: CourseMove; form?: FormCheck; photo?: NewPhoto; open?: Unfinished | null; prep?: PrepMove | null; prepWhy?: string } = {}, state: LearnerState | null = null): Step {
   switch (a.kind) {
     case "delayed_check": return { title: "Сьогодні є відкладена перевірка: нове завдання без підказки.", go: "retention", cta: "Пройти",
-      why: `Чому зараз: ${checkDays.length ? checkDaysUk(checkDays) : "минуло 7, 14 або 30 днів після першої відповіді"}. Так видно, що справді залишилося в пам'яті.` };
+      why: `Чому зараз: ${checkDays.length ? checkDaysUk(checkDays) : "минуло 7, 14 або 30 днів після початку практики"}. Так видно, що справді залишилося в пам'яті.` };
     case "word_review": return { title: `Повтори слова зі свого словника: ${countUk(a.count, ["слово", "слова", "слів"])}.`, go: "words", cta: "Вчити слова",
       why: "Чому зараз: настав запланований день повторення саме цих слів." };
     case "phrase_review": return { title: `Повтори фрази, які минулого разу не вдалося згадати: ${a.count}.`, go: "practice", cta: "Повторити фрази",
@@ -145,7 +146,7 @@ export function HomeScreen({ state, go, session = null, onSession = () => {}, st
   const phrasesDue = practiceDueNow.filter(c => c.kind !== "word").length;   // words marked in texts are the dictionary's
   const wordsToday = dueWords(words).length;
   const skillQueue = state ? skillRetentionQueue(state, skillRetentionBank) : [];
-  const transferQueue = state ? delayedTransferQueue(state, transferBank) : [];
+  const transferQueue = state ? [...delayedTransferQueue(state, transferBank), ...grammarChecks(state)] : [];
   const delayedDue = transferQueue.filter(q => q.due).length + skillQueue.filter(q => q.due).length;
   const checkDays = dueCheckDays(skillQueue, transferQueue);
   const practice = state ? skillPracticeCounts(state) : { reading: 0, listening: 0, writing: 0, speaking: 0 };

@@ -73,8 +73,8 @@ describe("why a delayed check is due, in Ukrainian (UIO-08)", () => {
   });
   it("names the day after the first answer and what is checked; several days each with their own areas", () => {
     expect(checkDaysUk([])).toBe("");
-    expect(checkDaysUk([{ day: 7, areas: ["reading", "writing", "speaking"] }])).toBe("настав 7-й день після першої відповіді — читання, письмо й говоріння");
+    expect(checkDaysUk([{ day: 7, areas: ["reading", "writing", "speaking"] }])).toBe("настав 7-й день після початку практики — читання, письмо й говоріння");
     expect(checkDaysUk([{ day: 7, areas: ["grammar"] }, { day: 14, areas: ["reading", "listening"] }]))
-      .toBe("настали дні перевірки після першої відповіді: 7-й — граматика; 14-й — читання і аудіювання");
+      .toBe("настали дні перевірки після початку практики: 7-й — граматика; 14-й — читання і аудіювання");
   });
 });

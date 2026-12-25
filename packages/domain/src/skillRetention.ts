@@ -7,7 +7,8 @@
  *              reported as missed and never passed retroactively (same semantics as retention.ts)
  *   reading    a withheld text (never in a LEARN pool or EXAM), one question at a time, first answer frozen;
  *              keys + model answers only after the attempt is durably saved
- *   listening  a recorded lesson this learner has NOT met before (first exposure) and not used by EXAM;
+ *   listening  the withheld recording of that day (no LEARN screen or EXAM form loads it; the three are alike in length,
+ *              voice and number of questions); without one, a lesson this learner has NOT met before (first exposure);
  *              audio must be started first; text or a slower speed before answering is allowed for
  *              accessibility but then the attempt is saved as supported / ungraded (the same rule as the
  *              listening mission, mediaRules.ts). A slower speed shows no text and does not replace listening.
@@ -39,7 +40,8 @@ export interface SkillRetentionBank {
   reading: ObjectiveCheckItem[];       // index 0/1/2 = day 7/14/30 (withheld from LEARN and EXAM)
   writing: ProductionCheckItem[];      // index 0/1/2 = day 7/14/30
   speaking: ProductionCheckItem[];     // index 0/1/2 = day 7/14/30
-  listening: ObjectiveCheckItem[];     // pool: the first lesson this learner has not met is used
+  listening: ObjectiveCheckItem[];     // pool: the first lesson this learner has not met, when no withheld recording serves
+  listeningWithheld?: ObjectiveCheckItem[];   // index 0/1/2 = day 7/14/30
 }
 export const RETENTION_SKILLS: Skill[] = ["reading", "listening", "writing", "speaking"];
 export type SkillCheckItem = { kind: "objective"; item: ObjectiveCheckItem } | { kind: "production"; item: ProductionCheckItem };
@@ -81,10 +83,11 @@ export function validateSkillRetentionBank(b: SkillRetentionBank): boolean {
     (q.type === "true_false" && typeof q.answer === "boolean") || (q.type === "open" && typeof q.model_answer_fi === "string"));
   const obj = (i: ObjectiveCheckItem) => /^[a-z\d_-]{1,90}$/i.test(i.id) && i.questions.length > 0 && i.questions.every(qOk);
   const prod = (i: ProductionCheckItem) => /^[a-z\d_-]{1,90}$/i.test(i.id) && i.prompt_fi.trim().length > 0 && i.required_points_fi.length > 0;
-  const ids = [...b.reading, ...b.listening, ...b.writing, ...b.speaking].map(i => i.id);
+  const heard = [...b.listening, ...(b.listeningWithheld ?? [])];
+  const ids = [...b.reading, ...heard, ...b.writing, ...b.speaking].map(i => i.id);
   return typeof b.version === "string" && b.version.length > 0 && new Set(ids).size === ids.length &&
     b.reading.length >= 3 && b.reading.every(i => obj(i) && typeof i.text_fi === "string") &&
-    b.listening.every(i => obj(i) && !!i.audio && i.questions.every(q => q.type !== "open")) &&
+    [0, 3].includes(b.listeningWithheld?.length ?? 0) && heard.every(i => obj(i) && !!i.audio && i.questions.every(q => q.type !== "open")) &&
     b.writing.length >= 3 && b.writing.every(prod) && b.speaking.length >= 3 && b.speaking.every(prod);
 }
 
@@ -116,7 +119,7 @@ export function skillRetentionQueue(state: Pick<LearnerState, "diagnostics" | "r
       const production = skill === "writing" ? bank.writing[idx] : skill === "speaking" ? bank.speaking[idx] : undefined;
       if (skill === "reading") check = objective ? { kind: "objective", item: objective } : null;
       else if (skill === "writing" || skill === "speaking") check = production ? { kind: "production", item: production } : null;
-      else { const fresh = bank.listening.find(l => !met(state, l)); check = fresh ? { kind: "objective", item: fresh } : null; }
+      else { const held = bank.listeningWithheld?.[idx], fresh = held && !met(state, held) ? held : bank.listening.find(l => !met(state, l)); check = fresh ? { kind: "objective", item: fresh } : null; }
     }
     return {
       skill, anchorDate, ageDays: age,
@@ -266,6 +269,8 @@ export function heldOutReadingIds(inference: readonly { id: string }[], examItem
 export function buildSkillRetentionBank(input: {
   version: string; inference: InferenceText[]; themeTasks: ThemeTask[]; writingIds: string[]; speakingIds: string[];
   listening: ListeningLike[]; examItemIds: string[];
+  /** The three recordings made for the checks, day 7, 14 and 30 in this order. */
+  listeningWithheld?: ListeningLike[];
 }): SkillRetentionBank {
   const pick = (ids: string[]) => ids.map(id => {
     const t = input.themeTasks.find(x => x.id === id);
@@ -274,6 +279,9 @@ export function buildSkillRetentionBank(input: {
   });
   const exam = new Set(input.examItemIds);
   // JSON round-trip drops undefined optional fields (exactOptionalPropertyTypes) and detaches from source objects.
+  const heard = (l: ListeningLike) => ({ id: l.id, title_fi: l.title_fi,
+    audio: { path: l.path, transcript_path: l.transcript_path, subtitles_path: l.subtitles_path, credit: l.credit?.credit },
+    questions: l.questions.map(q => ({ id: q.id, type: "single_choice" as const, prompt_fi: q.prompt_fi, options_fi: q.options_fi, correct_index: q.correct_index, why_uk: q.why_uk })) });
   return JSON.parse(JSON.stringify({
     version: input.version,
     reading: input.inference.filter(i => heldOutReadingIds(input.inference, input.examItemIds).includes(i.id)).map(i => ({ id: i.id, title_fi: i.title_fi, text_fi: i.text_fi,
@@ -281,9 +289,8 @@ export function buildSkillRetentionBank(input: {
         correct_index: q.correct_index, answer: q.answer, model_answer_fi: q.model_answer_fi, why_uk: q.explanation_uk })) })),
     writing: pick(input.writingIds),
     speaking: pick(input.speakingIds),
-    listening: input.listening.filter(l => !exam.has(l.id)).map(l => ({ id: l.id, title_fi: l.title_fi,
-      audio: { path: l.path, transcript_path: l.transcript_path, subtitles_path: l.subtitles_path, credit: l.credit?.credit },
-      questions: l.questions.map(q => ({ id: q.id, type: "single_choice" as const, prompt_fi: q.prompt_fi, options_fi: q.options_fi, correct_index: q.correct_index, why_uk: q.why_uk })) })),
+    listening: input.listening.filter(l => !exam.has(l.id)).map(heard),
+    listeningWithheld: input.listeningWithheld?.map(heard),
   })) as SkillRetentionBank;
 }
 

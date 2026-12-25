@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { blockProgress, localDate, delayedTransferQueue, dueCheckDays, planSession, PLACE_IDS, SESSION_MINUTES, skillRetentionQueue, skillRetentionTaskId, YKI_SKILLS,
+import { blockProgress, localDate, delayedTransferQueue, grammarCheckTaskId, dueCheckDays, planSession, PLACE_IDS, SESSION_MINUTES, skillRetentionQueue, skillRetentionTaskId, YKI_SKILLS,
   type DueCheckDay, type LearnerState, type PlaceId, type SessionBlock, type SessionChoice, type SessionMinutes, type SessionPlan, type YkiSkill } from "@hospodar/domain";
 import { PLAN_DRAFTS, sessionCandidates, taskInfo } from "../content/session.ts";
 import { courseCandidates, courseTask, courseUnit } from "../content/course.ts";
@@ -12,6 +12,7 @@ import { SKILL_UK } from "../ui/MissionChrome.tsx";
 import { Icon } from "../ui/icons.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
 import { pictureMissions } from "../content/pictureMissions.ts";
+import { grammarChecks } from "../content/grammarCheck.ts";
 import { skillRetentionBank } from "../content/skillRetention.ts";
 import { transferBank } from "../content/transfer.ts";
 import { checkDaysUk, countUk, turnUk } from "../ui/formatUk.ts";
@@ -46,7 +47,7 @@ function describe(b: SessionBlock, checkDays: readonly DueCheckDay[] = [], first
     const parts = [n("delayed") && `відкладена перевірка — ${n("delayed")}`, phrases && `фрази — ${phrases}`, words && `мої слова — ${words}`, n("grammar") && `граматика — ${n("grammar")}`, n("form") && `форма на нових реченнях — ${n("form")}`,
       n("recall") && `відповідь з пам'яті — ${n("recall")}`, n("photo") && `нове фото — ${n("photo")}`].filter(Boolean);
     const why = [b.reasons.includes("DELAYED_CHECK_DUE")
-      ? `${checkDays.length ? checkDaysUk(checkDays) : "минуло 7, 14 або 30 днів після першої відповіді"} — так видно, що справді залишилося в пам'яті` : null,
+      ? `${checkDays.length ? checkDaysUk(checkDays) : "минуло 7, 14 або 30 днів після початку практики"} — так видно, що справді залишилося в пам'яті` : null,
       b.reasons.includes("PHRASES_DUE") || b.reasons.includes("GRAMMAR_DUE") ? "настав запланований день повторення" : null,
       b.reasons.includes("FORM_CHECK_DUE") ? "минув тиждень, відколи ти розбирав(ла) форму" : null,
       b.reasons.includes("RECALL_DUE") ? `настав день, який назвало завдання ${recallKinds(b)}` : null,
@@ -91,7 +92,7 @@ export function SessionPlanPanel({ state, session, onSession, go }: {
     if (ids.size === 0) return [];
     const at = new Date(plan.createdAt);
     return dueCheckDays(skillRetentionQueue(state, skillRetentionBank, at).filter(q => ids.has(skillRetentionTaskId(q.skill))),
-      delayedTransferQueue(state, transferBank, at).filter(q => ids.has(q.taskId)));
+      [...delayedTransferQueue(state, transferBank, at).filter(q => ids.has(q.taskId)), ...grammarChecks(state, at).filter(q => ids.has(grammarCheckTaskId(q.family)))]);
   };
 
   function open(b: SessionBlock, i: number) {

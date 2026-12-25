@@ -15,6 +15,8 @@ on:
       - scripts/render_library_audio.py
       - assets/audio/long/**
       - learning/exercises/b1/audio-long/course-lessons-v1.json
+      - assets/audio/held-out/**
+      - learning/exercises/b1/held-out/**
       - scripts/render_course_listening.py
       - assets/audio/dialogues/**
       - learning/exercises/b1/contextual/dialogues-v1.json
@@ -81,6 +83,8 @@ on:
       - scripts/render_library_audio.py
       - assets/audio/long/**
       - learning/exercises/b1/audio-long/course-lessons-v1.json
+      - assets/audio/held-out/**
+      - learning/exercises/b1/held-out/**
       - scripts/render_course_listening.py
       - assets/audio/dialogues/**
       - learning/exercises/b1/contextual/dialogues-v1.json

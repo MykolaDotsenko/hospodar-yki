@@ -66,7 +66,7 @@ test("IV-REQ-03: day-7 delayed check appears only after 7 real days, is saved un
   await page.reload();
   await expect(page.getByText("Сьогодні є відкладена перевірка")).toHaveCount(0);
   await page.getByRole("button", { name: "Мій прогрес" }).click();
-  await expect(page.getByText("Виконано (без оцінки):")).toContainText("1");
+  await expect(page.getByRole("listitem").filter({ hasText: /^Виконано: / })).toContainText("1");
 });
 
 test("LE-10: own earlier Finnish sentence remains hidden until delayed answer is durably saved", async ({ page }) => {
@@ -114,7 +114,7 @@ test("IV-REQ-03: complete two due novel transfers one by one without merging or 
   await page.reload();
   await expect(page.getByText("Сьогодні є відкладена перевірка")).toHaveCount(0);
   await page.getByRole("button", { name: "Мій прогрес" }).click();
-  await expect(page.getByText("Виконано (без оцінки):")).toContainText("2");
+  await expect(page.getByRole("listitem").filter({ hasText: /^Виконано: / })).toContainText("2");
   const content = await page.getByRole("tabpanel").innerText();
   expect(content).not.toMatch(/офіційний рівень|YKI 3|\d+\s*%/i);
   expect(await serious(page)).toEqual([]);

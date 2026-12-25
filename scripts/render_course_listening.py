@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Record the long listening lessons of the course with one synthetic voice (LEARN, never EXAM).
+"""Record the long listening lessons of the course, and the withheld ones of the delayed checks, with one synthetic voice.
 
-For every lesson of learning/exercises/b1/audio-long/course-lessons-v1.json each sentence is synthesized on its own and
+Two banks, both LEARN and never EXAM: learning/exercises/b1/audio-long/course-lessons-v1.json (files in assets/audio/long/b1/)
+and learning/exercises/b1/held-out/listening-checks-v1.json, which only the checks after 7, 14 and 30 days may load (files in
+assets/audio/held-out/, apart from everything a lesson screen looks through). Each sentence is synthesized on its own and
 joined with short silences; the speed is never changed. Written per lesson: an OGG/Vorbis file, WebVTT subtitles (one cue
-per stored segment, timed from the samples themselves) and the plain transcript, all in assets/audio/long/b1/ beside the
-older long lessons. The measured fields (length, size, SHA-256, paths) are stored in the lesson, because the app reads a
+per stored segment, timed from the samples themselves) and the plain transcript. The measured fields (length, size, SHA-256, paths) are stored in the lesson, because the app reads a
 lesson from one place; the file is listed in assets/audio/library.json.
 
 A lesson carries an editor check bound to its whole content, the measured fields included: proofread the text first,
@@ -30,9 +31,11 @@ import wave
 
 from render_library_audio import LIBRARY, MODEL_SHA, NOT_SPEAKABLE, PIPER, ROOT, VOICE, duration_of, run
 
-LESSONS = "learning/exercises/b1/audio-long/course-lessons-v1.json"
-OUT_DIR = "assets/audio/long/b1"
-KIND = "tts_course_listening"
+# (bank, folder of its files, kind in library.json, the library's key for the bank)
+BANKS = (
+    ("learning/exercises/b1/audio-long/course-lessons-v1.json", "assets/audio/long/b1", "tts_course_listening", "course_listening_manifest"),
+    ("learning/exercises/b1/held-out/listening-checks-v1.json", "assets/audio/held-out", "tts_delayed_check", "delayed_check_manifest"),
+)
 SEGMENT_GAP, SENTENCE_GAP = 0.8, 0.45
 MEASURED = ("path", "subtitles_path", "transcript_path", "duration_seconds", "bytes", "sha256", "text_sha256")
 
@@ -59,7 +62,7 @@ def text_sha(lesson: dict) -> str:
     return hashlib.sha256(transcript(lesson).encode("utf-8")).hexdigest()
 
 
-def render(lesson: dict, tmp: pathlib.Path) -> dict:
+def render(lesson: dict, out_dir: str, tmp: pathlib.Path) -> dict:
     fmt = None
     frames_all = bytearray()
     times = []
@@ -93,7 +96,7 @@ def render(lesson: dict, tmp: pathlib.Path) -> dict:
     joined = tmp / "joined.wav"
     with wave.open(str(joined), "wb") as out:
         out.setnchannels(fmt[0]); out.setsampwidth(fmt[1]); out.setframerate(fmt[2]); out.writeframes(bytes(frames_all))
-    base = f"{OUT_DIR}/{lesson['id']}"
+    base = f"{out_dir}/{lesson['id']}"
     target = ROOT / f"{base}.ogg"
     run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(joined), "-vn", "-map_metadata", "-1",
          "-fflags", "+bitexact", "-flags:a", "+bitexact", "-c:a", "libvorbis", "-q:a", "4", "-serial_offset", "1", str(target)], timeout=300)
@@ -132,16 +135,21 @@ def problems(lesson: dict) -> list[str]:
     return errors
 
 
+def lessons_of(bank: str) -> dict:
+    return json.loads((ROOT / bank).read_text(encoding="utf-8"))
+
+
 def check() -> list[str]:
-    doc = json.loads((ROOT / LESSONS).read_text(encoding="utf-8"))
-    errors = [e for l in doc["lessons"] for e in problems(l)]
+    errors = []
     lib = {e["path"]: e for e in json.loads(LIBRARY.read_text(encoding="utf-8"))["entries"]}
-    for l in doc["lessons"]:
-        e = lib.get(l.get("path", ""))
-        if not e or e.get("synthetic") is not True or e.get("actual_human") is not False or e.get("kind") != KIND:
-            errors.append(f"{l['id']}: assets/audio/library.json must list it as synthetic, not human")
-        if l.get("narrators_type") != "single_finnish_tts":
-            errors.append(f"{l['id']}: must say that the voice is synthetic")
+    for bank, _, kind, _ in BANKS:
+        for l in lessons_of(bank)["lessons"]:
+            errors += problems(l)
+            e = lib.get(l.get("path", ""))
+            if not e or e.get("synthetic") is not True or e.get("actual_human") is not False or e.get("kind") != kind:
+                errors.append(f"{l['id']}: assets/audio/library.json must list it as synthetic, not human")
+            if l.get("narrators_type") != "single_finnish_tts":
+                errors.append(f"{l['id']}: must say that the voice is synthetic")
     return errors
 
 
@@ -151,31 +159,33 @@ def main(argv: list[str]) -> int:
         for e in errors:
             print("FAIL:", e)
         if not errors:
-            rows = json.loads((ROOT / LESSONS).read_text(encoding="utf-8"))["lessons"]
-            print(f"PASS: {len(rows)} synthetic course recordings match their lessons "
+            rows = [l for bank, *_ in BANKS for l in lessons_of(bank)["lessons"]]
+            print(f"PASS: {len(rows)} synthetic course and check recordings match their lessons "
                   f"({sum(r['duration_seconds'] for r in rows) / 60:.1f} min; one voice, not checked by ear)")
         return 1 if errors else 0
     if not VOICE.is_file() or hashlib.sha256(VOICE.read_bytes()).hexdigest() != MODEL_SHA:
         raise SystemExit(f"Piper voice not found or SHA mismatch: {VOICE}")
-    doc = json.loads((ROOT / LESSONS).read_text(encoding="utf-8"))
-    for lesson in doc["lessons"]:
-        if problems(lesson):
-            with tempfile.TemporaryDirectory() as t:
-                lesson.update(render(lesson, pathlib.Path(t)))
-            print(f"recorded {lesson['id']}: {lesson['duration_seconds']} s, {lesson['bytes']} bytes", flush=True)
-    (ROOT / LESSONS).write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     lib = json.loads(LIBRARY.read_text(encoding="utf-8"))
-    lib["entries"] = [e for e in lib["entries"] if e.get("kind") != KIND]
-    for l in doc["lessons"]:
-        lib["entries"].append({
-            "id": l["id"], "kind": KIND, "path": l["path"], "synthetic": True, "actual_human": False,
-            "license": "original_project_speech", "author": "Hospodar YKI / Piper Harri (low)",
-            "source_page": "https://github.com/MykolaDotsenko/hospodar-yki", "duration_seconds": l["duration_seconds"],
-            "level": l["level_target"], "topic": l["topic"], "transcript_ref": l["transcript_path"], "subtitles_ref": l["subtitles_path"],
-            "lesson_ref": LESSONS, "qa": "machine_checked_not_checked_by_ear"})
-    lib["counts"][KIND] = len(doc["lessons"])
+    for bank, out_dir, kind, key in BANKS:
+        doc = lessons_of(bank)
+        (ROOT / out_dir).mkdir(parents=True, exist_ok=True)
+        for lesson in doc["lessons"]:
+            if problems(lesson):
+                with tempfile.TemporaryDirectory() as t:
+                    lesson.update(render(lesson, out_dir, pathlib.Path(t)))
+                print(f"recorded {lesson['id']}: {lesson['duration_seconds']} s, {lesson['bytes']} bytes", flush=True)
+        (ROOT / bank).write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        lib["entries"] = [e for e in lib["entries"] if e.get("kind") != kind]
+        for l in doc["lessons"]:
+            lib["entries"].append({
+                "id": l["id"], "kind": kind, "path": l["path"], "synthetic": True, "actual_human": False,
+                "license": "original_project_speech", "author": "Hospodar YKI / Piper Harri (low)",
+                "source_page": "https://github.com/MykolaDotsenko/hospodar-yki", "duration_seconds": l["duration_seconds"],
+                "level": l["level_target"], "topic": l["topic"], "transcript_ref": l["transcript_path"], "subtitles_ref": l["subtitles_path"],
+                "lesson_ref": bank, "qa": "machine_checked_not_checked_by_ear"})
+        lib["counts"][kind] = len(doc["lessons"])
+        lib[key] = bank
     lib["counts"]["total_files"] = len(lib["entries"])
-    lib["course_listening_manifest"] = LESSONS
     LIBRARY.write_text(json.dumps(lib, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return 0
 

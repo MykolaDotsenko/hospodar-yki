@@ -13,6 +13,7 @@ import { pictureBank, pictureMissions } from "../content/pictureMissions.ts";
 import { placeIndex, places } from "../content/places.ts";
 import { learnerR08Tasks } from "../content/r08.ts";
 import { libraryTexts } from "../content/reading.ts";
+import { grammarChecks } from "../content/grammarCheck.ts";
 import { skillRetentionBank } from "../content/skillRetention.ts";
 import { soundSets } from "../content/soundLength.ts";
 import { wordSets } from "../content/stemForms.ts";
@@ -56,7 +57,7 @@ export function LearnScreen({ state, go, openPlace, onHome, guide = false, goals
   const goalPlaceIds = goalPlaces(goals), focus = focusSkill(goals), practice = skillPracticeCounts(state);
   const grammarDue = dueCards(state).filter(c => exercises.some(e => e.id === c.id)).length;
   const practiceDueNow = practiceDue(state, spacedCards), wordsToday = dueWords(words).length;
-  const skillQueue = skillRetentionQueue(state, skillRetentionBank), delayedDue = [...delayedTransferQueue(state, transferBank), ...skillQueue].filter(q => q.due).length;
+  const skillQueue = skillRetentionQueue(state, skillRetentionBank), delayedDue = [...delayedTransferQueue(state, transferBank), ...grammarChecks(state), ...skillQueue].filter(q => q.due).length;
   const externalDue = externalRecallsDue(externalMissions, state), pictureDue = pictureRecallsDue(pictureMissions.map(m => m.lesson), state);
   const photosBack = pictureRepeatsDue(pictureBank(state), state);
   const led = followedCourse(goals), kept = courseUnit(goals?.course?.at);
