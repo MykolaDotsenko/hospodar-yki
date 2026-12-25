@@ -4,8 +4,8 @@ import { expect, test, type Page } from "./fixtures";
 
 /**
  * The simulation that runs like the test day (EXAM-PILLAR-01/03/04, EXAM-02, YKI-FID-02): every part is started by the learner;
- * reading and writing by pages with a clock; listening and speaking by themselves. The browser clock is moved by the test, a
- * recording is ended by the test, the microphone is a fake one.
+ * reading, writing and listening by pages with a clock, each recording started by the learner and heard twice; speaking by
+ * itself. The browser clock is moved by the test, a recording is ended by the test, the microphone is a fake one.
  */
 type Q = { type: string; prompt_fi: string; options_fi?: string[]; correct_index?: number; answer?: boolean };
 const set = JSON.parse(readFileSync(new URL("../../../learning/exercises/b1/exam-patterns/full-sets/set-01.json", import.meta.url), "utf8")) as {
@@ -28,11 +28,18 @@ const now = (page: Page, v: string) => async () => (await listening(page).getAtt
 const phase = (page: Page, v: string) => async () => (await talk(page).getAttribute("data-phase")) === v;
 const answer = async (page: Page, q: Q, n: number) =>                                          // by its text: the options stand in another order on the sheet
   page.getByRole("group", { name: `${n}. ${q.prompt_fi}`, exact: true }).getByLabel(q.type === "true_false" ? (q.answer ? "Oikein" : "Väärin") : q.options_fi![q.correct_index!]!, { exact: true }).check();
-/** One recording heard twice, from its reading time to its last seconds. */
-async function hearTwice(page: Page) {
-  await until(page, now(page, "play")); await expect(page.getByTestId("run-now")).toContainText("1. kuuntelu"); await sounds(page); await ends(page);
-  await until(page, now(page, "play")); await expect(page.getByTestId("run-now")).toContainText("2. kuuntelu"); await sounds(page); await ends(page);
-  await expect(listening(page)).toHaveAttribute("data-now", "answer");
+/** One recording from the learner's press to its last answer pause: the whole of it, then its parts (or the whole once more). */
+async function hear(page: Page) {
+  const state = () => listening(page).getAttribute("data-now"), said: string[] = [];
+  await press(page, "Käynnistä äänite");
+  for (let i = 0; i < 8; i++) {
+    await until(page, async () => ["play", "done"].includes((await state())!));
+    if (await state() === "done") break;
+    said.push((await page.getByTestId("run-now").innerText()).trim());
+    await sounds(page); await ends(page);
+  }
+  await expect(listening(page)).toHaveAttribute("data-now", "done");
+  return said;
 }
 /** The recording has really begun: only then a play is counted. */
 const sounds = (page: Page) => expect.poll(() => recording(page).evaluate(a => (a as HTMLAudioElement).currentTime > 0 || (a as HTMLAudioElement).played.length > 0)).toBe(true);
@@ -68,7 +75,7 @@ test.beforeEach(async ({ page }) => {
   await page.clock.install();
 });
 
-test("a full simulation like the test day, from the first text to the results: 28 questions on five texts, three texts to write, 28 questions on six recordings that play twice by themselves, four speaking tasks that follow each other; a closed part stays closed, no key before the end, two points of 56 for two right answers", async ({ page }) => {
+test("a full simulation like the test day, from the first text to the results: 28 questions on five texts in an hour, three texts to write in an hour with their least words and a word counter, 28 questions on six recordings in 45 minutes — each started by the learner, heard whole and then in parts — four speaking tasks that follow each other; the time can be hidden, a closed part stays closed, no key before the end, two points of 56 for two right answers", async ({ page }) => {
   test.setTimeout(240_000);
   const reading = set.reading.flatMap(u => u.questions), heard = set.listening.flatMap(u => u.questions);
   expect([reading.length, heard.length]).toEqual([28, 28]);
@@ -80,6 +87,11 @@ test("a full simulation like the test day, from the first text to the results: 2
   expect(await serious(page)).toEqual([]);
   await start(page);
   await expect(page.getByTestId("part-time")).toHaveText(/60:00|59:5\d/);
+  await press(page, "Piilota aika");                                                              // as in the official practice test: the time left can be put away
+  await expect(page.getByTestId("part-time")).toHaveCount(0);
+  await expect(page.getByTestId("part-time-switch")).toBeFocused();
+  await press(page, "Näytä aika");
+  await expect(page.getByTestId("part-time")).toBeVisible();
   await expect(page.locator(".run-questions > *")).toHaveCount(set.reading[0]!.questions.length);  // the text with all its questions
   await answer(page, reading[0]!, 1);
   await expect(page.locator(".run-pages button").first()).toContainText(`1 / ${set.reading[0]!.questions.length}`);
@@ -100,30 +112,48 @@ test("a full simulation like the test day, from the first text to the results: 2
 
   await part(page, "Kirjoittaminen");
   await expect(page.getByTestId("run-intro")).toContainText("Osa Tekstin ymmärtäminen on päättynyt. Siihen ei voi enää palata. Voit pitää nyt tauon.");
-  await expect(page.getByTestId("run-intro")).toContainText("3 tehtävää · 55 minuuttia");
+  await expect(page.getByTestId("run-intro")).toContainText("3 tehtävää · 60 minuuttia");
   await start(page);
+  await expect(page.getByTestId("part-time")).toHaveText(/60:00|59:5\d/);
+  await expect(page.getByTestId("least-words")).toHaveText("Kirjoita vähintään 40 sanaa.");
   for (let n = 1; n <= 3; n++) { await page.getByRole("textbox").fill("Hei! Kiitos viestistä. Tulen mielelläni."); if (n < 3) await press(page, "Seuraava"); await expect(page.locator(".run-pages [aria-current=page]")).toContainText(`Tehtävä ${Math.min(n + 1, 3)}`); }
+  await expect(page.getByTestId("exam-counter")).toHaveText("Sanoja: 5");
+  await expect(page.getByTestId("least-words")).toHaveText("Kirjoita vähintään 70 sanaa.");       // the third text is the opinion
   await press(page, "Lopeta osa");
   await expect(end).toContainText("Olet vastannut kaikkiin tehtäviin.");
   await end.getByRole("button", { name: "Lopeta osa" }).click();
 
   await part(page, "Puheen ymmärtäminen");
+  await expect(page.getByTestId("run-intro")).toContainText("28 tehtävää · 45 minuuttia");
   await start(page);
-  let first = 1;
+  await expect(page.getByTestId("part-time")).toHaveText(/45:00|44:5\d/);
+  let first = 1, inParts = 0;
   for (const [i, unit] of set.listening.entries()) {
-    await expect(page.getByTestId("run-task")).toHaveText(`Äänite ${i + 1} / 6`);
-    await until(page, now(page, "read"));
-    await expect(page.locator(".run-questions > *")).toHaveCount(unit.questions.length);           // read before it sounds
+    await expect(page.locator(".run-pages [aria-current=page]")).toContainText(`Äänite ${i + 1}`);
+    await expect(listening(page)).toHaveAttribute("data-now", "new");                              // nothing sounds before the learner's own press
+    expect(await recording(page).evaluate(a => (a as HTMLAudioElement).paused)).toBe(true);
+    await expect(page.locator(".run-questions > *")).toHaveCount(unit.questions.length);           // the questions can be read before it sounds
     await expect(page.locator(".exam-passage")).toHaveCount(0);
-    await expect(page.getByRole("button", { name: /Seuraava|Edellinen|Kuuntele/ })).toHaveCount(0);   // nothing to press: the part runs
     if (i === 0) { const k = unit.questions.findIndex(q => q.type !== "open"); await answer(page, unit.questions[k]!, first + k); expect(await serious(page)).toEqual([]); }
-    await hearTwice(page);
+    const said = await hear(page);
+    expect(said[0]).toBe("Äänite soi. 1. kuuntelu.");
+    expect(said.slice(1).every(t => t.startsWith("Äänite soi. 2. kuuntelu"))).toBe(true);
+    const parts = await page.getByTestId("hearing-plan").locator("li").count() - 1;
+    if (said.length > 2) { inParts++; expect(said).toHaveLength(1 + parts); expect(said.at(-1)).toBe(`Äänite soi. 2. kuuntelu, osa ${parts} / ${parts}.`); }
+    else expect(said).toHaveLength(2);                                                             // a recording that cannot be cut honestly: twice whole
+    await expect(page.getByRole("button", { name: /Käynnistä äänite|Jatka äänitettä|Pysäytä äänite/ })).toHaveCount(0);   // heard: it cannot be started again
     first += unit.questions.length;
-    if (i < 5) await until(page, async () => (await page.getByTestId("run-task").textContent()) === `Äänite ${i + 2} / 6`);
+    if (i < 5) await press(page, "Seuraava");
   }
-  await until(page, now(page, "over"));
-  await expect(page.getByTestId("run-now")).toBeFocused();
-  await press(page, "Jatka");
+  expect(inParts).toBeGreaterThanOrEqual(4);
+  await page.locator(".run-pages button").first().click();                                         // back to the first recording: its answer stays, the recording stays used
+  await expect(page.locator(".choices-set input:checked")).toHaveCount(1);
+  await expect(page.getByTestId("run-now")).toContainText("Äänite on kuunneltu.");
+  await expect(page.getByRole("button", { name: "Käynnistä äänite" })).toHaveCount(0);
+  await page.locator(".run-pages button").last().click();
+  await press(page, "Lopeta osa");
+  await expect(end).toContainText("Vastaamatta:");
+  await end.getByRole("button", { name: "Lopeta osa" }).click();
 
   await part(page, "Puhuminen");
   await expect(page.getByText(/ключ:|Можлива відповідь|Правильно/)).toHaveCount(0);
@@ -148,11 +178,15 @@ test("a full simulation like the test day, from the first text to the results: 2
   expect(await serious(page)).toEqual([]);
 });
 
-test("listening in a run: a break and a reload go on from the recording in hand, a play once begun is used; typing goes on while the recording starts; nothing takes the focus away", async ({ page }) => {
+test("listening in a run: the learner starts a recording and can stop it; leaving the page stops it and keeps its place; after a reload a hearing once begun is used; typing goes on while the recording starts; nothing takes the focus away", async ({ page }) => {
   test.setTimeout(90_000);
   await open(page, "listening");
   await expect(page.getByText("Osa 1 / 1")).toBeVisible();
   await start(page);
+  await expect(page.getByTestId("run-now")).toContainText("Äänitettä ei ole vielä käynnistetty.");
+  await page.clock.runFor(60_000);
+  await expect(listening(page)).toHaveAttribute("data-now", "new");                                // only the part's clock runs
+  await press(page, "Käynnistä äänite");
   await expect(page.getByTestId("run-now")).toBeFocused();
   const text = page.getByRole("textbox").first();                                                  // the first recording has an open question
   await text.click(); await text.pressSequentially("Lasit voi ");
@@ -165,20 +199,47 @@ test("listening in a run: a break and a reload go on from the recording in hand,
   await press(page, "Yritä uudelleen");
   await expect(listening(page)).toHaveAttribute("data-now", "play"); await sounds(page);
   await expect(page.getByTestId("run-now")).toContainText("1. kuuntelu");                             // the same hearing again, not the second one
-  await press(page, "Keskeytä");
-  await expect(page.getByTestId("run-now")).toContainText("Osa on keskeytetty.");
+  await press(page, "Pysäytä äänite");
+  await expect(page.getByTestId("run-now")).toContainText("Äänite on pysäytetty.");
   await expect(page.getByTestId("run-now")).toBeFocused();
+  expect(await recording(page).evaluate(a => (a as HTMLAudioElement).paused)).toBe(true);
   await page.clock.runFor(120_000);
-  await expect(listening(page)).toHaveAttribute("data-now", "idle");                                // nothing runs while it is stopped
+  await expect(listening(page)).toHaveAttribute("data-now", "stopped");                             // nothing runs while it is stopped
+  await press(page, "Seuraava");                                                                   // free movement between the recordings
+  await expect(page.locator(".run-pages [aria-current=page]")).toContainText("Äänite 2");
+  await expect(listening(page)).toHaveAttribute("data-now", "new");
+  await press(page, "Edellinen");
+  await expect(listening(page)).toHaveAttribute("data-now", "stopped");                             // its place is kept
+  await expect(page.getByRole("button", { name: "Käynnistä äänite" })).toHaveCount(0);
+  await press(page, "Jatka äänitettä");
+  await expect(listening(page)).toHaveAttribute("data-now", "play");
+  await expect(page.getByTestId("run-now")).toContainText("1. kuuntelu");
+  await press(page, "Pysäytä äänite");
   await press(page, "Keskeytä ja jatka myöhemmin");
   await page.reload();
   await page.getByTestId("section-exam").click();
   await expect(page.getByText("Jatkat keskeytynyttä harjoitusta.")).toBeVisible();
   await expect(page.getByRole("textbox").first()).toHaveValue("Lasit voi hakea");
-  await press(page, "Jatka osaa");
-  await expect(listening(page)).toHaveAttribute("data-now", "between");                             // the first play is not given again
+  await expect(listening(page)).toHaveAttribute("data-now", "stopped");
+  await press(page, "Jatka äänitettä");
   await until(page, now(page, "play"));
-  await expect(page.getByTestId("run-now")).toContainText("2. kuuntelu");
+  await expect(page.getByTestId("run-now")).toContainText("2. kuuntelu");                             // the first hearing is not given again
+});
+
+test("listening in a run: when its 45 minutes are over the part closes by itself, also in the middle of a recording, and the answers stay", async ({ page }) => {
+  await open(page, "listening");
+  await start(page);
+  await press(page, "Käynnistä äänite");
+  await page.getByRole("textbox").first().fill("Lasit voi hakea");
+  await page.clock.fastForward("44:00");
+  await expect(page.getByTestId("part-time")).toHaveText(/0:\d\d|1:00/);
+  await page.clock.fastForward("01:10");
+  await expect(page.locator("main")).toContainText("päätty");
+  await expect(page.getByRole("button", { name: /Käynnistä äänite|Jatka äänitettä|Seuraava/ })).toHaveCount(0);
+  expect(await page.locator("audio").evaluateAll(all => all.every(a => (a as HTMLAudioElement).paused))).toBe(true);
+  await press(page, "Lopeta ja näytä tulokset");
+  await expect(page.getByRole("heading", { name: /Tulokset/ })).toBeFocused();
+  await expect(page.locator(".answer-group[data-skill=listening]")).toContainText("Lasit voi hakea");
 });
 
 test("reading in a run: when the hour is over the part closes by itself, the answers stay and the next part waits for its own start", async ({ page }) => {
@@ -193,14 +254,16 @@ test("reading in a run: when the hour is over the part closes by itself, the ans
   await expect(page.locator(".exam-run h1")).toBeFocused();
   await page.clock.fastForward("20:00");                                                          // a break takes nothing from the next part
   await start(page);
-  await expect(page.getByTestId("part-time")).toHaveText(/55:00|54:5\d/);
+  await expect(page.getByTestId("part-time")).toHaveText(/60:00|59:5\d/);
 });
 
-test("writing alone in a run: when its 55 minutes are over nothing more can be written, the text stays and the results open", async ({ page }) => {
+test("writing alone in a run: when its hour is over nothing more can be written, the text stays and the results open", async ({ page }) => {
   await open(page, "writing");
   await start(page);
   await page.getByRole("textbox").fill("Hei! Tulen lauantaina.");
-  await page.clock.fastForward("55:10");
+  await page.clock.fastForward("59:00");
+  await expect(page.getByRole("textbox")).toBeEnabled();                                          // the 55 minutes of the paper test are not the limit any more
+  await page.clock.fastForward("01:10");
   await expect(page.locator("main")).toContainText("päätty");
   await expect(page.getByRole("button", { name: "Seuraava" })).toHaveCount(0);
   expect(await serious(page)).toEqual([]);
@@ -226,18 +289,23 @@ test("speaking in a run without a microphone: the part says so in Ukrainian and 
 
 test.describe("a recording that does not load", () => {
   test.use({ serviceWorkers: "block" });                                                          // the service worker would fetch the file itself, out of reach of page.route
-  test("listening in a run: a recording that cannot play stops the run in Ukrainian, no play is taken; the learner tries again or goes on without it", async ({ page }) => {
+  test("listening in a run: a recording that cannot play says so in Ukrainian and takes no hearing; the learner tries again or goes on without it", async ({ page }) => {
     await page.route(/\.(mp3|ogg|opus|m4a|wav)(\?|$)/, r => r.abort());
     await open(page, "listening");
     await start(page);
+    await press(page, "Käynnistä äänite");
     await until(page, now(page, "problem"));
-    await expect(page.getByTestId("run-now")).toContainText("Прослуховування не витрачено, час зупинено.");
+    await expect(page.getByTestId("run-now")).toContainText("Прослуховування не витрачено.");
     await page.clock.runFor(180_000);
     await expect(listening(page)).toHaveAttribute("data-now", "problem");
     expect(await serious(page)).toEqual([]);
+    await press(page, "Yritä uudelleen");
+    await expect(listening(page)).toHaveAttribute("data-now", "problem");
     await press(page, "Jatka ilman äänitettä");
-    await expect(listening(page)).toHaveAttribute("data-now", "answer");
-    await until(page, async () => (await page.getByTestId("run-task").textContent()) === "Äänite 2 / 6");
+    await expect(listening(page)).toHaveAttribute("data-now", "done");
+    await press(page, "Seuraava");
+    await expect(page.locator(".run-pages [aria-current=page]")).toContainText("Äänite 2");
+    await expect(listening(page)).toHaveAttribute("data-now", "new");
   });
 });
 

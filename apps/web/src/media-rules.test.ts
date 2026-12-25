@@ -118,8 +118,8 @@ const PLAY_CALLS: Record<string, RegExp> = {
   "screens/CallRun.tsx": /function play\(i: number\)[\s\S]*?a\.play\(\)/,
   // the conversation of the simulation: the learner's press starts it, each later line follows the own answer
   "screens/ExamTalk.tsx": /function playLine\(\)[\s\S]*?a\.play\(\)/,
-  // the listening part of a run: «Aloita osa» or «Jatka osaa» starts it, then it follows the steps the learner was told about
-  "screens/ExamRun.tsx": /function play\(n: 1 \| 2\)[\s\S]*?a\.play\(\)/,
+  // a recording of a run: «Käynnistä äänite» or «Jatka äänitettä» starts it, then it follows the steps the learner was told about
+  "screens/ExamRun.tsx": /function sound\(place: number\)[\s\S]*?a\.play\(\)/,
   "ui/ListenOnce.tsx": /function play\(\)[\s\S]*?a\.play\(\)/,
   "ui/PassageButton.tsx": /function play\(\)[\s\S]*?a\.play\(\)/,
   "screens/ExamScreen.tsx": /const start = \(\) => \{[\s\S]*?onPlayed\(\);[\s\S]*?a\.play\(\)/,
@@ -169,8 +169,9 @@ describe("media rules on every screen with audio or video (docs/29 stage 3)", ()
     expect(read("screens/ExamTalk.tsx").match(/\bplayLine\b/g)).toHaveLength(4);                                          // its definition, the turn in hand, «hear the line only» (a conversation and a run)
     expect(read("screens/ExamTalk.tsx")).toMatch(/if \(goOn\.current\) \{ goOn\.current = false; begin\(\); \}/);
     expect(read("screens/ExamTalk.tsx").match(/\bbegin\(\)/g)).toHaveLength(4);                                         // its definition, the learner's start, the start of the part, the turn after an own answer
-    expect(read("screens/ExamRun.tsx").match(/\bplay\([^)]*\)/g)).toHaveLength(6);                                          // each inside the started part or from «Yritä uudelleen»
-    expect(read("screens/ExamRun.tsx").match(/onClick=\{begin\}/g)).toHaveLength(2);                                      // «Aloita osa» and «Jatka osaa» only
+    expect(read("screens/ExamRun.tsx").match(/\ba\.play\(\)/g)).toHaveLength(2);                                          // the stretch that sounds, and the silent unlock inside the learner's own press
+    expect(read("screens/ExamRun.tsx").match(/\bsound\(/g)).toHaveLength(2);                                              // its definition, and the step of a recording the learner started
+    expect(read("screens/ExamRun.tsx").match(/onClick=\{press\}/g)).toHaveLength(2);                                      // «Käynnistä äänite» and «Jatka äänitettä» only
     expect(read("screens/ListeningScreen.tsx")).toMatch(/s\.phase === "review"[\s\S]*?onClick=\{\(\) => playFrom\(/);   // only a button, only after the answers
     expect(read("screens/ExamReview.tsx")).toMatch(/onClick=\{\(\) => from\(/);
     expect(read("screens/ExamScreen.tsx")).toMatch(/onClick=\{start\}/);

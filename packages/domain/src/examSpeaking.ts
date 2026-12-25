@@ -13,14 +13,14 @@ import { isVerifiedRecord, type ExamProfile } from "./examProfile.ts";
 /** Practice values, labelled as such on screen; not OPH figures. */
 export const PRACTICE_SPEAKING_WINDOWS = Object.freeze({ prepSeconds: 30, responseSeconds: 60 });
 /**
- * Practice windows by the kind of task: a talk needs time to plan and to develop, an answer in a conversation is short
- * and comes at once. Their order of size follows the older public sample test of the University of Jyväskylä
- * (docs/14: a talk about a minute and a half after a minute's preparation, a reply some 10–25 seconds); the 2027 times
- * are not verified, so these stay practice values. After a line that was heard there is no preparation.
+ * Practice windows by the kind of task. A talk and an opinion follow the official practice test (research/yki/29: a
+ * minute to prepare and a minute and a half to tell; two minutes and two minutes for the opinion); a situation is read for
+ * some twenty seconds and answered in twenty to thirty; a reply in a conversation takes ten to twenty-five seconds and
+ * follows the partner's line at once. A practice test is not the live test of 2027, so these stay practice values.
  */
 export const PRACTICE_TASK_WINDOWS = Object.freeze({
-  narrative: { prepSeconds: 60, responseSeconds: 90 }, opinion: { prepSeconds: 60, responseSeconds: 90 },
-  dialogue: { prepSeconds: 10, responseSeconds: 20 }, situations: { prepSeconds: 15, responseSeconds: 25 },
+  narrative: { prepSeconds: 60, responseSeconds: 90 }, opinion: { prepSeconds: 120, responseSeconds: 120 },
+  dialogue: { prepSeconds: 10, responseSeconds: 20 }, situations: { prepSeconds: 20, responseSeconds: 30 },
   line: { prepSeconds: 0, responseSeconds: 20 },
 });
 type SpokenTask = Pick<ExamItem, "taskKind" | "line">;

@@ -538,7 +538,13 @@ html[data-mode="exam"] .panel.exam .eyebrow { color: var(--navy); }
 .exam-audio audio { width: 100%; }
 /* A run like the test day (ExamRun): what happens now and the time left stay in view; on a wide screen the text stands beside its questions. */
 .run-clock { font-variant-numeric: tabular-nums; }
-.exam-run:is([data-skill="reading"], [data-skill="writing"]) .exam-bar { position: sticky; top: 0; z-index: 1; padding-block: var(--space-xs); background: var(--white); border-bottom: 1px solid var(--stroke); }
+.exam-run:is([data-skill="reading"], [data-skill="writing"], [data-skill="listening"]) .run-top { position: sticky; top: 0; z-index: 1; padding-block: var(--space-xs); background: var(--white); border-bottom: 1px solid var(--stroke); margin-bottom: var(--space-md); }
+.run-top .exam-bar { margin-bottom: 0; }
+.run-top .run-status { position: static; border-bottom: 0; margin-bottom: 0; }
+.run-time { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); }
+.run-clock-switch { min-height: 44px; padding: 0 var(--space-xs); border: 0; background: none; color: var(--navy); font: inherit; text-decoration: underline; cursor: pointer; }
+.hearing-plan { list-style: none; padding: 0; margin: var(--space-sm) 0 var(--space-md); }
+.hearing-plan li[aria-current="step"] { color: var(--ink); font-weight: 700; }
 .run-status { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-md); background: var(--white); border-bottom: 1px solid var(--stroke); margin-bottom: var(--space-md); }
 .run-status .talk-status { flex: 1 1 16rem; }
 .run-status .talk-left { font-size: 1.4rem; }

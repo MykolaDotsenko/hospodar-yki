@@ -33,12 +33,13 @@ test("the simulation starts from one choice: full, middle or short, each with it
   const full = page.getByTestId("format-full"), middle = page.getByTestId("format-large"), short = page.getByTestId("format-mini"), facts = page.getByTestId("run-facts");
   await expect(full).toContainText("71 завдання · до");
   await expect(full).toContainText("час на кожну частину");
-  await expect(full.locator(".exam-parts li")).toHaveText([/Читання 28 завдань · 60 хв/, /Письмо 3 завдання · 55 хв/, /Аудіювання 28 завдань · \d+ хв/, /Говоріння 12 завдань · \d+ хв/]);
+  await expect(full.locator(".exam-parts li")).toHaveText([/Читання 28 завдань · 60 хв/, /Письмо 3 завдання · 60 хв/, /Аудіювання 28 завдань · 45 хв/, /Говоріння 12 завдань · \d+ хв/]);
   await expect(full).toContainText("ці завдання ти ще не бачив(ла)");
-  await expect(middle).toContainText(/37 завдань · до 1 год \d+ хв, час на кожну частину/);
+  await expect(middle).toContainText(/37 завдань · до \d год \d+ хв, час на кожну частину/);
   await expect(short).toContainText("без таймера");
-  await expect(facts).toContainText("частини починаєш ти, між ними є перерва; аудіювання й говоріння йдуть самі");
-  await expect(facts).toContainText("Інший час і порядок частин ще не опубліковано, тут вони наші.");   // known and own are told apart
+  await expect(facts).toContainText("частини починаєш ти, між ними є перерва; говоріння йде саме");
+  await expect(facts).toContainText("За тренувальними тестами OPH (переглянуто 25.12.2026): читання 60 хв, аудіювання 45, письмо 60; кожен запис вмикаєш ти, він звучить двічі; у говорінні назад не повернутися.");
+  await expect(facts).toContainText("Порядок частин і час середньої — наші.");           // what a practice test shows and what is our own are told apart
   await expect(facts).toContainText("не офіційний YKI");
   await expect(page.getByLabel("Скільки разів можна слухати запис")).toBeHidden();             // the settings are folded: nothing to decide before the start
   expect(await serious(page)).toEqual([]);

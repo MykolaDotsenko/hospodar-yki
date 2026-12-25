@@ -266,7 +266,7 @@ test("media rules · EXAM conversation: silent until the learner starts the conv
   await expect(page.getByTestId("talk-line")).toHaveCount(0);
 });
 
-test("media rules · EXAM listening part: silent until «Aloita osa»; the recording has no controls, stays at 1×, and its text stands nowhere", async ({ page }) => {
+test("media rules · EXAM listening part: silent until the learner starts the recording; it has no controls, stays at 1×, and its text stands nowhere", async ({ page }) => {
   await page.goto("./");
   await page.getByTestId("nav-yki").click();
   await page.getByTestId("yki-listening").click();
@@ -274,9 +274,12 @@ test("media rules · EXAM listening part: silent until «Aloita osa»; the recor
   await page.getByRole("button", { name: "Почати повну симуляцію" }).click();
   await page.getByRole("button", { name: "Aloita", exact: true }).click();
   const recording = page.locator(".exam-run audio[data-media-context=exam]");
-  await expect(recording).toHaveCount(1);
-  expect(await recording.evaluate(e => { const m = e as HTMLAudioElement; return [m.paused, m.autoplay, m.controls, m.preload]; })).toEqual([true, false, false, "none"]);
+  await expect(recording).toHaveCount(0);                                                           // before the part begins there is nothing that could sound
   await page.getByRole("button", { name: "Aloita osa" }).click();
+  await expect(page.getByTestId("listening-run")).toHaveAttribute("data-now", "new");
+  await expect(recording).toHaveCount(1);
+  expect(await recording.evaluate(e => { const m = e as HTMLAudioElement; return [m.paused, m.autoplay, m.controls, m.preload]; })).toEqual([true, false, false, "none"]);   // the part has begun, the recording waits for its own press
+  await page.getByRole("button", { name: "Käynnistä äänite" }).click();
   await expect(page.getByTestId("listening-run")).toHaveAttribute("data-now", "read");
   await slowDownOutsideApp(page);
   await expect.poll(() => rate(page)).toBe(1);

@@ -97,7 +97,7 @@ export function buildFormItems(form: ExamForm, bank: ExamBank): ExamItem[] {
     } else if (skill === "writing") {
       const w = bank.writing.find(x => x.id === block.item_id);
       if (!w) throw new Error(`Missing writing task ${block.item_id}`);
-      items.push({ id: w.id, skill, kind: "text", sourceId: w.id, prompt: w.prompt_fi, requiredPoints: w.required_points_fi ?? [] });
+      items.push({ id: w.id, skill, kind: "text", sourceId: w.id, prompt: w.prompt_fi, requiredPoints: w.required_points_fi ?? [], textKind: w.kind });
     } else {
       const s = bank.speaking.find(x => x.id === block.item_id);
       if (!s) throw new Error(`Missing speaking task ${block.item_id}`);

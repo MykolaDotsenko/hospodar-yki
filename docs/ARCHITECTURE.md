@@ -1575,6 +1575,17 @@ Sources, what is known and what is only our own rule: [research/yki №28](../re
 - **Unlike the test room:** «Keskeytä» may stop listening and speaking at any time.
 - **Not claimed:** nobody has observed the live 2027 screen. The reading time, the seconds of listening and the order of the parts are ours, every rule is shown as practice, `LIVE_2027_VERIFIED` stays off, and no study has compared the two ways to rehearse.
 
+## 25.12.2026: the run follows the OPH practice tests (EXAM-PILLAR-03/04, YKI-FID-02, TZ-EXAM-07/10/11/12; methods `digital-task-literacy`, `yki-constructive-alignment`)
+
+Source: [research/yki №29](../research/yki/29-what-the-digital-yki-test-looks-like-2026-12.md) and its record `research/yki/oph-practice-test-observation-2026-12-25.json` (an automated browser pass, not a person's walkthrough). It replaces the listening and timing notes of the section above.
+
+- **Times:** `RUN_MINUTES` = reading 60, writing 60, listening 45 for the full format; the middle one takes the smallest practice time that holds its recordings (`listeningMinutes`). Listening is now a clocked, paged part like reading: «Edellinen», «Seuraava», «Lopeta osa»; only speaking runs by itself.
+- **A recording:** `hearingParts` cuts it where the evidence sentence of each question stands in the script, in the order of the questions (measured starts in `assets/audio/exam/b1/segment-starts.json`); `hearingSteps` makes the plan: read, whole hearing, then per part read, hearing and answer time (10 s per choice, 20 s per written answer). A recording that cannot be cut honestly is heard twice whole. `apps/web/src/content/examHearing.ts` joins the bank and the cuts; nothing of the evidence is shown.
+- **Screen:** `Hearing` in `screens/ExamRun.tsx`. The learner starts each recording once, may stop and continue it, never winds it back; leaving the page stops it and keeps its place (in memory), a reload uses a hearing once begun (`hearingStepAt` from the saved plays). The status line stands in the sticky top block with the part's clock, which can be hidden.
+- **Writing and speaking:** word counter and «Kirjoita vähintään N sanaa» (`RUN_LEAST_WORDS`: 40, 40, 70); opinion 120 s + 120 s, a situation up to 30 s (`PRACTICE_TASK_WINDOWS`).
+- **Rules:** `AS_PRACTICE_TEST` in `examRules.ts` marks the practice rules whose value equals what the practice test shows (`seen` = date); the profile stays empty and `status` stays `practice`.
+- **Not claimed:** the order of the parts, the number of tasks and the live speaking screen are unknown; nobody listened by ear or used a real device.
+
 ## 25.12.2026: «Домовитися», a talk in which the learner knows what the partner does not (IV-07, IV-REQ-07; methods `information-gap-decisions`, `negotiation-repair-dialogues`, `pre-task-planning`, `evidence-guided-listening`, `spaced-retrieval`)
 
 - **Bank:** `learning/exercises/b1/speaking/deals-v1.json`, 9 sets, one per life theme, two talks each. Editor round `2026-12-25-sopiminen`. Domain `packages/domain/src/deals.ts`, screens `apps/web/src/screens/DealRun.tsx` and `DealTalk.tsx`.
