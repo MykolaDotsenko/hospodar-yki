@@ -74,3 +74,10 @@ export function checkDaysUk(days: readonly DueCheckDay[]): string {
   if (days.length === 1) return `настав ${days[0]!.day}-й день після першої відповіді — ${what(days[0]!)}`;
   return `настали дні перевірки після першої відповіді: ${days.map(d => `${d.day}-й — ${what(d)}`).join("; ")}`;
 }
+
+/** Why this part of the exam now (domain skillTurn.ts). `first`: it stands first in the turn, so «найменше» is true of it. */
+export const turnUk = (t: { reason: string; days: number; right: number; of: number }, first = true): string =>
+  t.reason === "never_practised" ? "з цієї навички ще немає жодної твоєї відповіді"
+    : t.reason === "weaker" ? `тут більше помилок: з останніх ${t.of} перших відповідей правильних ${t.right}`
+      : t.days === 0 ? "за останні чотири тижні тут не було жодного дня практики"
+        : `${first ? "тут найменше днів практики" : "днів практики тут"} за останні чотири тижні: ${t.days}`;

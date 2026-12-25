@@ -222,6 +222,28 @@ describe("EXAM machine (XState) over the parity-tested domain policies", () => {
     const cp = (await repo.read())!;
     expect([cp.revision, cp.session.answers[w.id], cp.session.index]).toEqual([before + 1, "Hei! Haluaisin tietää kurssista.", 0]);
   });
+  it("UC-09: an app update between two visits never puts an answer beside another option: the choice of a reworded question is taken out and saved so, the rest stays; a finished attempt is left as it is", async () => {
+    const name = db(); const repo = createExamRepository(name);
+    const a = await boot(repo);
+    a.send({ type: "START", blueprintId: ids[0]!, minutes: 0, now: T0, sessionId: "sess-pin", skills: ["reading"] });
+    await settled(a);
+    const [x, y] = a.getSnapshot().context.items.filter(i => i.options);
+    a.send({ type: "ANSWER", itemId: x!.id, value: "1", now: T0 + 1000 });
+    a.send({ type: "ANSWER", itemId: y!.id, value: "0", now: T0 + 1500 });
+    a.send({ type: "AUTOSAVE" });
+    await waitFor(a, s => s.matches("active") && !s.context.dirty);
+    const updated: typeof itemsFor = (id, skills) => itemsFor(id, skills).map(i => i.id === x!.id ? { ...i, options: [...i.options!].reverse() } : i);
+    const open = async () => { const m = createActor(createExamMachine(createExamRepository(name), updated, ids, "test-v2")).start(); await waitFor(m, s => !s.matches("loading")); return m; };
+    const b = await open();
+    expect(b.getSnapshot().context.dropped).toEqual([x!.id]);
+    expect(b.getSnapshot().context.session!.answers).toEqual({ [y!.id]: "0" });
+    expect(b.getSnapshot().context.dirty).toBe(true);
+    b.send({ type: "AUTOSAVE" });
+    await waitFor(b, s => s.matches("active") && !s.context.dirty);
+    expect((await repo.read())!.session.answers).toEqual({ [y!.id]: "0" });
+    const c = await open();                                                                  // told once, not at every opening
+    expect([c.getSnapshot().context.dropped, c.getSnapshot().context.dirty]).toEqual([[], false]);
+  });
   it("EXAM-09: finishing writes the checkpoint and a history record atomically; history outlives a new rehearsal", async () => {
     const repo = createExamRepository(db());
     const a = await boot(repo);

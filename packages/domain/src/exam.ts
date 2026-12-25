@@ -120,6 +120,8 @@ export interface ExamSession {
   partClock?: Partial<Record<ExamPart, { startedAt: string; highWaterMs: number }>>;
   /** R11-13 (examAudio.ts): per recording (sourceId), whether it sounded on this device or which problem was shown. */
   audio?: Record<string, "heard" | "unsupported" | "offline_missing" | "failed">;
+  /** UC-09 (examPin.ts): what each question and its options were when the answers were given. */
+  tasks?: { stamps: Record<string, string>; dropped?: string[]; late?: true };
 }
 export type ExamPart = ExamSkill;
 const PARTS: readonly string[] = ["reading", "listening", "writing", "speaking"];

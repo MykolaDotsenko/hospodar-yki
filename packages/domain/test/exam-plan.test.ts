@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { blankState, examCountdown, examDaysAhead, examParts, examPlanOf, factsOld, goalRecord, familiarStep, lastDays, newThisWeek, newUntilExam, nextPart, nextPartStep, parseGoalRecord, partProgress, partTried, planParts, planSession, registrationOf, todayPlan,
-  weekOf, type LearnerState, type OfficialExamDay } from "../src/index.ts";
+  weekOf, type LearnerState, type OfficialExamDay, type SkillTurn } from "../src/index.ts";
+const turns = (days: Record<"reading" | "listening" | "writing" | "speaking", number>): SkillTurn[] => (Object.entries(days) as [SkillTurn["skill"], number][]).sort((a, b) => a[1] - b[1])
+  .map(([skill, n]) => ({ skill, reason: n ? "least_practised" : "never_practised", days: n, right: 0, of: 0 }));
 
 const ALL = ["reading", "listening", "writing", "speaking"] as const;
 const day = (date: string, open: string, close: string, parts = [...ALL] as OfficialExamDay["parts"]): OfficialExamDay => ({ date, parts, registration_open: open, registration_close: close });
@@ -121,8 +123,8 @@ describe("«Підготовка до YKI»: the learner's exam plan (yki-constr
   });
 
   it("«Сьогодні» offers new practice only from the parts the learner takes; what is due from other skills still comes", () => {
-    const base = { delayedDue: 1, phrasesDue: 0, grammarDue: 0, hasAnyEvidence: true, practice: { reading: 5, listening: 0, writing: 2, speaking: 9 } };
-    expect(todayPlan({ ...base, parts: ["writing", "speaking"] })).toEqual([{ kind: "delayed_check", reason: "due_today", count: 1, skill: null }, { kind: "skill_practice", reason: "least_practised", count: 2, skill: "writing" }]);
+    const base = { delayedDue: 1, phrasesDue: 0, grammarDue: 0, hasAnyEvidence: true, turns: turns({ reading: 5, listening: 0, writing: 2, speaking: 9 }) };
+    expect(todayPlan({ ...base, parts: ["writing", "speaking"] })).toMatchObject([{ kind: "delayed_check", reason: "due_today", count: 1, skill: null }, { kind: "skill_practice", reason: "least_practised", count: 2, skill: "writing" }]);
     expect(todayPlan({ ...base, parts: [] }).at(-1)).toMatchObject({ skill: "listening", reason: "never_practised" });
   });
 

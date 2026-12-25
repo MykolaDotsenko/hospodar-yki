@@ -11,6 +11,7 @@
  * Never used in EXAM before the attempt is handed in.
  */
 import { isBack } from "./finnishForms.ts";
+import { otherReading } from "./formImpact.ts";
 import { FinnishLexicon, SPOKEN, spellingDistance, writtenForm, type Reading } from "./finnishLexicon.ts";
 import { cased, ends, every, finite, lemmaIs, like, near, nominal, set, some, tokens, ADAPTED, ADVERB, ASKING, BEING, BUYING, CLAUSE_WORD, CONJ, COPULA, FREE, GOING, GOVERNS, HAS_OBJECT, INF1, INF3, INNER, INSTRUMENT, LANGUAGE, MASS, MEASURE, MONTH, ONLY_ONTO, ONTO, ORDINAL, OUTER_TOWNS, PARTITIVE_AFTER, PARTITIVE_BEFORE, PERSON, POST, PRONOUN, RELATIVE, STATE, STOP_BEFORE_CLAUSE, SPAN, TIME, TO_PERSON, WEEKDAY, WITH_GENITIVE, type Kit, type Phrase, type Tok } from "./finnishCheckBase.ts";
 import { ADJECTIVE_ASKS, HOLDS, looksLocal, patterns } from "./finnishCheckPatterns.ts";
@@ -381,6 +382,7 @@ export function checkFinnish(text: string, lex: FinnishLexicon, opts: { spoken?:
     const r = rs.find(x => x.lemma === f.lemma) ?? (f.asks ? rs.find(x => x.tag.endsWith(f.asks!)) : undefined) ?? (rs.length === 1 ? rs[0] : undefined);
     if (r) f.form = { lemma: r.lemma, tag: r.tag };
   }
+  for (const f of shown) { const other = otherReading(f, lex, text); if (other) f.other = other; }
   return shown.sort((a, b) => a.start - b.start);
 }
 /** The text with every correction the program is sure of put in. */

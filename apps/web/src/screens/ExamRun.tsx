@@ -22,12 +22,12 @@ import { mmss, signal } from "./ExamVoice.tsx";
  *  - Nothing here gives a hint, a key or a comment; the attempt itself, its storage and its results are the same as before.
  */
 type Send = (e: ExamEvent) => void;
-export function ExamRun({ items, session, revision, saving, ready, dirty, rules, profile, instructions, voiceStore, send, observe, onTalking, onHome, resumed, rulesList, children }: {
+export function ExamRun({ items, session, revision, saving, ready, dirty, rules, profile, instructions, voiceStore, send, observe, onTalking, onHome, resumed, changed, rulesList, children }: {
   items: ExamItem[]; session: ExamSession; revision: number;
   /** A step is being saved: nothing may be answered. */ saving: boolean;
   /** At rest: the next step may be saved. */ ready: boolean; dirty: boolean;
   rules: ExamRules; profile: ExamProfile | null; instructions: ExamInstructions; voiceStore: VoiceStore; send: Send;
-  observe: (sourceId: string, state: RecordingObservation) => void; onTalking: (on: boolean) => void; onHome: () => void; resumed: boolean;
+  observe: (sourceId: string, state: RecordingObservation) => void; onTalking: (on: boolean) => void; onHome: () => void; resumed: boolean; /** The notice of an attempt that goes on after a break. */ changed: ReactNode;
   /** The rules of this attempt, each with where it comes from. */ rulesList: ReactNode;
   /** Notices about saving and the closed lists every attempt has. */ children: ReactNode;
 }) {
@@ -78,7 +78,7 @@ export function ExamRun({ items, session, revision, saving, ready, dirty, rules,
         {left !== null && <strong className="run-clock" aria-live="off" data-testid="part-time">Aikaa jäljellä {mmss(left)}</strong>}
       </div>
       <h1 id="ex-item" ref={top} tabIndex={-1} lang="fi">{SKILL_FI[skill]}</h1>
-      {resumed && <p className="exam-resumed" role="status" lang="fi">Jatkat keskeytynyttä harjoitusta. Vastauksesi on tallennettu.</p>}
+      {resumed && changed}
       {skill === "listening" ? (
         <ListeningPart key="listening" pages={pages.filter(p => p.skill === "listening")} page={page} session={session} rules={rules} started={started} ready={ready} saving={saving}
           send={send} observe={observe} onRunning={running} onNext={go} intro={intro} over={over} />

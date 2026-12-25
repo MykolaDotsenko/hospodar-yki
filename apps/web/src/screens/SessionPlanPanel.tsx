@@ -14,7 +14,7 @@ import { UkWithFi } from "../ui/UkWithFi.tsx";
 import { pictureMissions } from "../content/pictureMissions.ts";
 import { skillRetentionBank } from "../content/skillRetention.ts";
 import { transferBank } from "../content/transfer.ts";
-import { checkDaysUk, countUk } from "../ui/formatUk.ts";
+import { checkDaysUk, countUk, turnUk } from "../ui/formatUk.ts";
 
 /** A plan lives only in memory for this page visit (MOT-11: nothing about it is stored without consent). */
 /** `course`: the unit the learner goes from while «Курс за темами» leads the new tasks (goals.ts), null when it does not. */
@@ -38,7 +38,7 @@ function recallKinds(b: SessionBlock): string {
 }
 
 /** What the learner reads for a block: the thing to do and why now. Never a level, score or prediction. */
-function describe(b: SessionBlock, checkDays: readonly DueCheckDay[] = []): { title: string; titleLang?: "fi"; place: string | null; why: string } {
+function describe(b: SessionBlock, checkDays: readonly DueCheckDay[] = [], first = true): { title: string; titleLang?: "fi"; place: string | null; why: string } {
   if (b.kind === "review") {
     const n = (k: string) => b.items.filter(i => i.kind === k).length;
     // a due practice card is a phrase or task — or a word the learner marked in a text (named as a word)
@@ -71,8 +71,7 @@ function describe(b: SessionBlock, checkDays: readonly DueCheckDay[] = []): { ti
   const why = [b.reasons.includes("CHOSEN_SKILL") ? "ти обрав(ла) цю навичку" : null,
     b.reasons.includes("CHOSEN_PLACE") ? "ти обрав(ла) це місце" : null,
     b.reasons.includes("GOAL_PLACE") ? "це місце — твоя мета" : null,
-    b.reasons.includes("NEVER_PRACTISED_SKILL") ? "з цієї навички ще немає жодної твоєї відповіді" : null,
-    b.reasons.includes("LEAST_PRACTISED_SKILL") ? `тут найменше практики серед чотирьох навичок (збережено відповідей: ${b.exposure})` : null,
+    b.turn ? turnUk(b.turn, first) : null,
     "ти ще не пробував(ла) це завдання"].filter(Boolean);
   return { title: t ? t.title_fi : b.items[0]!.id, titleLang: "fi", place: placeTitle(b.place), why: `Чому: ${why.join("; ")}.` };
 }
@@ -137,7 +136,7 @@ export function SessionPlanPanel({ state, session, onSession, go }: {
       {plan.blocks.length === 0 && plan.missing === null && <p className="feedback" role="status">Поки немає завдань для плану на цьому пристрої.</p>}
       <ol className="plan-blocks">
         {plan.blocks.map((b, i) => {
-          const d = describe(b, checkDaysOf(b)), p = progress[i]!, main = i === current;
+          const d = describe(b, checkDaysOf(b), plan.blocks.findIndex(x => x.kind === "new_task") === i), p = progress[i]!, main = i === current;
           return (
             <li key={`${b.kind}-${i}`} data-testid="plan-block" data-kind={b.kind} data-done={p.complete ? "yes" : "no"}>
               <p className="plan-kind">{KIND_UK[b.kind]}{b.skill ? ` · ${SKILL_UK[b.skill]}` : ""} · ≈ {b.minutes} хв</p>

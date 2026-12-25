@@ -11,6 +11,7 @@
  * keyed count, named as such in the results — never «wrong», never «unanswered». A learner who simply did not press
  * play gets no mark (that is their choice, as in a real exam). Not an OPH rule: practice scoring only.
  */
+import { isTaskChanged } from "./examPin.ts";
 import { scoreSession, type ExamDetail, type ExamItem, type ExamSession, type ExamSkill } from "./exam.ts";
 
 export type RecordingProblemState = "unsupported" | "offline_missing" | "failed";
@@ -34,8 +35,8 @@ export function recordAudioState(session: ExamSession, sourceId: string, state: 
   return { ...session, audio: { ...(session.audio ?? {}), [sourceId]: state } };
 }
 
-export type AttemptCount = { correct: number; objective: number; ungraded: number; unanswered: number; unheard?: number };
-export type AttemptDetail = Omit<ExamDetail, "status"> & { status: ExamDetail["status"] | "unheard"; problem?: RecordingProblemState };
+export type AttemptCount = { correct: number; objective: number; ungraded: number; unanswered: number; unheard?: number; changed?: number };
+export type AttemptDetail = Omit<ExamDetail, "status"> & { status: ExamDetail["status"] | "unheard" | "changed"; problem?: RecordingProblemState };
 
 /** Only after finish (scoreSession throws before). Objective keys only; never a YKI grade or pass prediction. */
 export function scoreAttempt(items: ExamItem[], session: ExamSession) {
@@ -43,6 +44,13 @@ export function scoreAttempt(items: ExamItem[], session: ExamSession) {
   const bySkill = Object.fromEntries(Object.entries(base.bySkill).map(([k, v]) => [k, { ...v }])) as Record<ExamSkill, AttemptCount>;
   const details: AttemptDetail[] = base.details.map(d => {
     const item = items.find(i => i.id === d.id);
+    // UC-09: a choice whose question was reworded after the attempt says nothing about the question as it is now.
+    if (item && isTaskChanged(session, item) && (d.status === "correct" || d.status === "incorrect")) {
+      const b = bySkill[item.skill];
+      b.objective--; if (d.status === "correct") b.correct--;
+      b.changed = (b.changed ?? 0) + 1;
+      return { id: d.id, skill: d.skill, status: "changed" };
+    }
     const state = item?.skill === "listening" ? audioStateOf(session, item.sourceId) : null;
     if (!item || state === null || state === "heard") return d;
     const b = bySkill[item.skill];

@@ -55,3 +55,52 @@ test("the breakdown works without a network and sends nothing anywhere", async (
   await context.setOffline(false);
   expect(sent).toEqual([]);
 });
+
+const FLOW = "Hei Mari! Muutimme uudessa asunnossa lauantaina. Asunto on valoisa. En nuku siellä hyvin. Vaikka naapurit ovat mukavia, mutta heidän koiransa haukkuu yöllä. Tule käymään pian! Terveisin Oleh";
+test("the course of thought comes before the forms: the program's question, the learner's own mark, and the words only after the relation is named; a form that says another thing stands first (R04-T02, R04-T04)", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await draft(page, FLOW);
+  const box = page.getByTestId("own-text-cues"), flow = box.getByTestId("own-flow");
+  await expect(flow.locator("[data-rule='link-double']")).toContainText("Або vaikka, або mutta");
+  await expect(box.getByTestId("check-other-list")).toContainText("Ця форма відповідає на питання «де?», а тут потрібне «куди?».");
+  expect(await flow.evaluate(f => Boolean(f.compareDocumentPosition(document.querySelector("[data-testid=check-text]")!) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
+  const at = flow.getByLabel("En nuku siellä hyvin.");
+  await expect(flow.getByLabel("Що робить це речення?")).toHaveCount(0);
+  for (const plain of ["Hei Mari!", "Terveisin Oleh"]) await expect(flow.getByLabel(plain)).toHaveCount(0);          // a greeting and a farewell need no link
+  await at.check();
+  await expect(flow).not.toContainText("kuitenkin");                                     // no word before the relation
+  await flow.getByLabel("Що робить це речення?").selectOption({ label: "Каже протилежне" });
+  await expect(flow).toContainText("kuitenkin");
+  await flow.getByLabel("Що робить це речення?").selectOption({ label: "Читач і так зрозуміє" });
+  await expect(flow).toContainText("Коротке речення — теж добре речення.");
+  await expect(flow).not.toContainText("kuitenkin");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+  expect(await serious(page)).toEqual([]);
+  await page.getByLabel(/Твій переписаний текст/).fill(FLOW.replace(", mutta heidän", ", heidän"));
+  await expect(flow.locator("[data-rule='link-double']")).toHaveAttribute("data-state", "changed");
+  await at.uncheck();
+  await expect(flow.getByLabel("Що робить це речення?")).toHaveCount(0);
+});
+
+test("after the last text the learner may look at it by the published criteria: five questions for writing, the task first, no sum and no level; the first «ні» says where to begin (R4-01, R4-02)", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await draft(page, FLOW);
+  await page.getByLabel(/Твій переписаний текст/).fill(FLOW);
+  await page.getByRole("button", { name: "Далі: нова ситуація" }).click();
+  await page.getByLabel(/Твій новий текст/).fill(FLOW);
+  await page.getByRole("button", { name: "Зберегти й завершити" }).click();
+  const look = page.getByTestId("criteria-writing");
+  await look.locator("summary").click();
+  await expect(look.locator("[data-point]")).toHaveCount(5);
+  await expect(look.locator("[data-point]").first()).toContainText("Чи є в тексті все, про що просило завдання?");
+  await expect(look.getByTestId("criteria-next")).toHaveCount(0);
+  await look.locator("[data-point=forms]").getByLabel("Ні").check();
+  await expect(look.getByTestId("criteria-next")).toContainText("форма каже щось інше");
+  await look.locator("[data-point=linked]").getByLabel("Ні").check();                      // earlier in the list, so it comes first
+  await expect(look.getByTestId("criteria-next")).toContainText("на якому читач спиниться");
+  for (const p of ["task", "linked", "reader", "words", "forms"]) await look.locator(`[data-point=${p}]`).getByLabel("Так").check();
+  await expect(look.getByTestId("criteria-next")).toHaveCount(0);
+  await expect(look).not.toContainText(/твій рівень|\d+ з 5|бал/i);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+  expect(await serious(page)).toEqual([]);
+});

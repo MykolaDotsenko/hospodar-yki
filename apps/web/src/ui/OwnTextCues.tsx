@@ -60,8 +60,8 @@ export function OwnTextCues({ draft, kind, now }: { draft: string; kind: ClinicT
  * After the new situation: what became of the draft's places in the rewrite, and the breakdown of the new text, written
  * without the model. A kind of place that was in the draft too leads to practice of those forms (error-bottleneck-deliberate).
  */
-export function OwnTextAfter({ draft, rewrite, fresh, kind, practice }: {
-  draft: string; rewrite: string; fresh: string; kind: ClinicTaskKind | null; practice?: (family: string) => { label: string; open: () => void } | null;
+export function OwnTextAfter({ draft, rewrite, fresh, kind, practice, onTrain }: {
+  draft: string; rewrite: string; fresh: string; kind: ClinicTaskKind | null; practice?: (family: string) => { label: string; open: () => void } | null; onTrain?: (setId: string) => void;
 }) {
   const found = useTextChecks([draft, rewrite]);
   const cues = useMemo(() => cuesFor(fresh, kind, true).shown, [fresh, kind]);
@@ -71,7 +71,7 @@ export function OwnTextAfter({ draft, rewrite, fresh, kind, practice }: {
   return (
     <div data-testid="own-text-after">
       {before.length > 0 && <p>У чернетці місць, які варто змінити, було {before.length}; у переписаному тексті з них лишилося {left}.</p>}
-      <TextCheck id="own-after" testId="own-text-new" title="Розбір нового тексту" sources={WORD_FORMS_SOURCE_UK} text={fresh} before={had} {...(practice ? { practice } : {})}
+      <TextCheck id="own-after" testId="own-text-new" title="Розбір нового тексту" sources={WORD_FORMS_SOURCE_UK} text={fresh} before={had} {...(practice ? { practice } : {})} {...(onTrain ? { onTrain } : {})}
         extra={taken => { const rest = notNamed(cues, taken); return rest.length > 0 && <ExtraCues cues={rest} kind={kind} />; }} />
     </div>
   );

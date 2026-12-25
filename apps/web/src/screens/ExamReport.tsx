@@ -72,6 +72,7 @@ export function ExamReport({ report, human = {}, onCheck, onImprove, problems, c
   problems: readonly RecordingProblemState[]; children?: ReactNode }) {
   const unchecked = report.parts.filter(p => p.own.left > 0);
   // Silence is not a weak spot and not a success either: listening was simply not checked (R11-13).
+  const changed = report.parts.some(p => p.changed > 0);
   const unheard = report.parts.some(p => p.unheard > 0), nextTime = [...new Set(problems.map(x => recordingNextTimeUk(x)).filter(Boolean))];
   return (<>
     <h2 id="ex-points">Твої бали</h2>
@@ -84,7 +85,7 @@ export function ExamReport({ report, human = {}, onCheck, onImprove, problems, c
       <h2 id="ex-weak">Слабкі місця</h2>
       {report.weak.length === 0
         ? <p>{report.parts.some(p => p.empty > 0) ? "Серед твоїх відповідей помилок не видно, але є завдання без відповіді: за ними не скажеш, що саме важко."
-            : unchecked.length ? "Помилок у завданнях із ключем немає. Решту відповідей перевір за пунктами вище." : unheard ? "Серед врахованих відповідей помилок немає." : "Ця симуляція слабких місць не показала."}</p>
+            : unchecked.length ? "Помилок у завданнях із ключем немає. Решту відповідей перевір за пунктами вище." : unheard || changed ? "Серед врахованих відповідей помилок немає." : "Ця симуляція слабких місць не показала."}</p>
         : (<>
           <ul className="skill-lines">
             {report.weak.slice(0, SHOWN).map(w => <Weak key={`${w.skill}:${w.focus}`} spot={w} />)}
@@ -107,7 +108,7 @@ export function ExamReport({ report, human = {}, onCheck, onImprove, problems, c
       </>)}
       {unchecked.length > 0 && <p>{report.moves.length === 0 ? "Поради з'являться, коли перевіриш свої відповіді." : "Поради доповняться, коли перевіриш свої відповіді."}</p>}
       {unheard && <p><strong>Аудіювання:</strong> не перевірено, бо запис не прозвучав. {nextTime.length ? nextTime.join(" ") : "Перевір з'єднання та звук і пройди цю частину ще раз."}</p>}
-      {report.moves.length === 0 && unchecked.length === 0 && !unheard && <p>Слабких місць ця симуляція не показала. Далі — новий набір, а між симуляціями тримай усі чотири частини.</p>}
+      {report.moves.length === 0 && unchecked.length === 0 && !unheard && !changed && <p>Слабких місць ця симуляція не показала. Далі — новий набір, а між симуляціями тримай усі чотири частини.</p>}
       {children}
     </section>
   </>);
@@ -118,6 +119,7 @@ function PartRow({ part: p, human, onCheck }: { part: PartScore; human: string[]
     human.length ? `рівень, на думку людини: ${human.join(", ")}` : "",
     p.empty ? `${countUk(p.empty, TASKS)} без відповіді` : "",
     p.unheard ? `${p.unheard} не враховано: запис не прозвучав` : "",
+    p.changed ? `${p.changed} не враховано: питання змінилося` : "",
     p.minutes !== null && p.usedMinutes !== null ? `час: ${p.usedMinutes} з ${p.minutes} хв` : "",
   ].filter(Boolean);
   return (
@@ -125,7 +127,7 @@ function PartRow({ part: p, human, onCheck }: { part: PartScore; human: string[]
       <div className="exam-points-row"><strong>{SKILL_UK[p.skill]}</strong>
         {p.of > 0 ? <span className="exam-points-n" data-testid="exam-points-n">{p.points} з {p.of}</span>
           : p.own.of > 0 && p.own.left === 0 ? <span className="exam-points-n" data-testid="exam-points-n">{p.own.yes} з {p.own.of}</span>
-          : <span className="muted">{p.unheard === p.tasks ? "—" : "чекає на тебе"}</span>}</div>
+          : <span className="muted">{p.unheard + p.changed === p.tasks ? "—" : "чекає на тебе"}</span>}</div>
       {notes.length > 0 && <p className="muted">{notes.join(" · ")}</p>}
       {p.own.of > 0 && (
         <p>{p.own.left > 0

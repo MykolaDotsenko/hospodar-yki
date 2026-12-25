@@ -1,6 +1,6 @@
 /** The word lists (knowledge/dictionaries/fi, files of their own) and the rules together: loaded only when a text is checked. */
 import type { CheckFinding } from "@hospodar/domain";
-import { checkFinnish, FinnishLexicon } from "@hospodar/domain/finnish";
+import { checkFinnish, FinnishLexicon, linkFindings } from "@hospodar/domain/finnish";
 import classesUrl from "../../../../knowledge/dictionaries/fi/word-classes-v1.json?url";
 import typesUrl from "../../../../knowledge/dictionaries/fi/inflection-types-v1.json?url";
 
@@ -14,5 +14,6 @@ const load = async () => { const [c, t] = await Promise.all([get<Omit<Words, "wo
 export async function runCheck(texts: readonly string[], spoken: boolean): Promise<CheckFinding[][]> {
   lexicon ??= load().catch(e => { lexicon = null; throw e; });                 // a failed read is tried again with the next text
   const lex = await lexicon;
-  return texts.map(t => checkFinnish(t.normalize("NFC"), lex, { spoken }));
+  // how the thoughts hold together is read in written texts only: speech strings them with «ja» and «sitten», and may
+  return texts.map(t => t.normalize("NFC")).map(t => [...checkFinnish(t, lex, { spoken }), ...(spoken ? [] : linkFindings(t, lex))]);
 }

@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { examTaskResult, latestAnswer, localDate, PRACTICE_SPEAKING_WINDOWS as TIME, type ExamTask, type ExamTaskPhase, type OwnAnswer } from "@hospodar/domain";
 import { SPEAKING_KINDS, speakingTasks, taskAnswerAudio } from "../content/speakingTasks.ts";
+import { CriteriaLook } from "../ui/CriteriaLook.tsx";
 import { useCallTakes, type Take } from "../ui/callTakes.ts";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 import { whenUk } from "../ui/formatUk.ts";
@@ -272,6 +273,7 @@ export function TaskSpeakRun({ set, mode, preview, onExit, exitLabel = "До с�
         </div>
         {written && <><h2>Твоя відповідь</h2><OwnText fi={(session.again ?? last!).text} /><OwnTextLook id="taskspeak-look" texts={[(session.again ?? last!).text]} spoken /></>}
         {(own.takes[AGAIN] ?? lastTake) && <OwnSpeechText id="taskspeak" url={(own.takes[AGAIN] ?? lastTake)!.url} />}
+        <CriteriaLook skill="speaking" />
         <div className="actions">
           {learner && saving!.onNext && <button type="button" className="btn" onClick={saving!.onNext}>Наступне завдання</button>}
           <button type="button" className={learner && saving!.onNext ? "btn secondary" : "btn"} onClick={onExit}>{exitLabel}</button>

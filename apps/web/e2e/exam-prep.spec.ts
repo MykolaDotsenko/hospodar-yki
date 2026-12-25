@@ -245,3 +245,62 @@ test("results lead into LEARN on other material; an interrupted rehearsal contin
   await expect(page.locator("html")).toHaveAttribute("data-mode", "learn");
   await expect(page.getByTestId("yki-banner")).toContainText("Підготовка до YKI · Аудіювання.");      // an exercise of this exam part, with a way back to the part
 });
+
+test("UC-09: an update between two visits never shows an answer the learner did not give: the choice of a reworded question is taken out and said so; after the finish it is neither shown nor counted; an old attempt says it cannot know", async ({ page }) => {
+  await page.clock.install({ time: T0 });
+  await openSetUp(page);
+  for (const s of ["Аудіювання", "Письмо", "Говоріння"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
+  await startRehearsal(page);
+  await page.getByLabel("Siirtämään pyykinpesu toiseen aikaan").check();
+  await expect(page.getByText("Tallennettu.")).toBeVisible();
+  await page.getByRole("button", { name: "Seuraava" }).click();
+  await expect(page.getByText("Tehtävä 2 /")).toBeVisible();
+  await page.locator(".exam input[type=radio]").first().check();
+  await expect(page.getByText("Tallennettu.")).toBeVisible();
+  /** The question as it is now is no longer the one the learner answered: its stored stamp is another one. */
+  const reworded = (n: number | "all") => page.evaluate(async n => {
+    const db = await new Promise<IDBDatabase>((ok, no) => { const r = indexedDB.open("hospodar-yki:web-exam:v1"); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+    await new Promise<void>((ok, no) => {
+      const t = db.transaction("checkpoints", "readwrite"), store = t.objectStore("checkpoints"), g = store.get("current");
+      g.onsuccess = () => { const row = g.result; if (n === "all") delete row.session.tasks; else row.session.tasks.stamps[Object.keys(row.session.answers)[n]!] = "0badc0de"; store.put(row); };
+      t.oncomplete = () => ok(); t.onerror = () => no(t.error);
+    });
+    db.close();
+  }, n);
+  await reworded(0);
+  await openSetUpAgain(page);
+  await expect(page.getByText("Yksi tehtävä on muuttunut tauon aikana, joten sen vanha vastaus on poistettu.")).toBeVisible();
+  await expect(page.locator(".exam input[type=radio]").first()).toBeChecked();                 // the other answer stays
+  await expect(page.getByText("Tallennettu.")).toBeVisible();
+  await page.getByRole("button", { name: "Edellinen" }).click();
+  await expect(page.getByLabel("Siirtämään pyykinpesu toiseen aikaan")).not.toBeChecked();
+  expect(await serious(page)).toEqual([]);
+  await page.getByLabel("Siirtämään pyykinpesu toiseen aikaan").check();                        // the new question can be answered
+  await expect(page.getByText("Tallennettu.")).toBeVisible();
+  while (await page.getByRole("button", { name: "Seuraava" }).count()) { const was = await page.getByText(/^Tehtävä \d+ \//).innerText(); await page.getByRole("button", { name: "Seuraava" }).click(); await expect(page.getByText(was)).toHaveCount(0); }
+  await page.getByRole("button", { name: "Lopeta koe" }).click(); await page.getByRole("button", { name: "Lopeta koe" }).click();
+  await expect(page.getByRole("heading", { name: /Tulokset/ })).toBeVisible();
+  const group = page.locator('.answer-group[data-skill="reading"]'), first = group.getByRole("listitem").first();
+  await expect(first).toContainText("Правильно");
+  await expect(page.getByTestId("exam-changed-note")).toHaveCount(0);
+  const points = await page.getByTestId("exam-points-n").innerText();
+
+  await reworded(1);                                                                          // answered anew above, so it is the later of the two
+  await openSetUpAgain(page);
+  await expect(page.getByTestId("exam-changed-note")).toBeVisible();
+  await expect(first).toContainText("Не враховано · питання змінилося");
+  await expect(first).not.toContainText("ключ:");
+  await expect(page.getByTestId("exam-points")).toContainText("1 не враховано: питання змінилося");
+  await expect(page.getByTestId("exam-points-n")).not.toHaveText(points);
+  expect(await serious(page)).toEqual([]);
+
+  await reworded("all");
+  await openSetUpAgain(page);
+  await expect(page.getByTestId("exam-unknown-note")).toBeVisible();
+  await expect(page.getByTestId("exam-changed-note")).toHaveCount(0);
+});
+async function openSetUpAgain(page: Page) {
+  await page.goto("./");
+  await expect(page.locator(".today")).toBeVisible();
+  await openExam(page);
+}

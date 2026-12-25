@@ -1,10 +1,11 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import {
   completeMission, completedSentence, confidenceNote, type Confidence, isSpokenForm, locationSchemeFor, missionReducer, missionResult, missionView, normalizeFinnish, onlyDotsDiffer, startMission,
-  type LearnerState, type MissionPhase, type MissionState, MissionError,
+  type LearnerState, type MissionPhase, type MissionState, MissionError, helpLevel, type HelpLevel,
 } from "@hospodar/domain";
 import { exercises, type ClozeExercise } from "../content/cloze.ts";
-import { repairQuestionFor } from "../content/repairCues.ts";
+import { repairExampleFor, repairQuestionFor } from "../content/repairCues.ts";
+import { FAMILIES, workshopItems } from "../content/workshop.ts";
 import { recommend, type Recommendation } from "../content/selection.ts";
 import type { LearnerRepository } from "../storage/learnerRepository.ts";
 import { clozeFingerprint, validMissionDraft, type MissionDraftPayload } from "../storage/missionDraft.ts";
@@ -46,6 +47,18 @@ export function selectExercise(state: LearnerState): { exercise: ClozeExercise; 
 
 type SaveStatus = { kind: "idle" } | { kind: "saving" } | { kind: "saved" } | { kind: "error"; code: string };
 
+/** What a missed answer gets: an example and a question at first, the question later, and once the form is known nothing until asked (LE-03). */
+function RepairHelp({ tag, level }: { tag: string | undefined; level: HelpLevel }) {
+  const [asked, setAsked] = useState(false), example = level === "example" ? repairExampleFor(tag) : null, question = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => { if (asked) question.current?.focus(); }, [asked]);
+  if (level === "own" && !asked) return <span data-testid="help-own">Поки не так. Такі завдання тобі вже вдавалися, тож спершу спробуй без підказки.{" "}
+    <button type="button" className="linkish" onClick={() => setAsked(true)}>Показати підказку</button></span>;
+  return <>
+    <span ref={question} tabIndex={-1} data-testid="help-question">Поки не так. {repairQuestionFor(tag)}</span>
+    {example && <span className="repair-example" data-testid="help-example">Так змінюється інше слово: <span lang="fi">{example.base}</span> → <span lang="fi">{example.fi.split(/[[\]]/).map((t, i) => i % 2 ? <strong key={i}>{t}</strong> : t)}</span> — {example.uk}</span>}
+  </>;
+}
+
 export function MissionScreen({ repository, snapshot, onSaved, onHome, initialTaskId, workshop }: {
   repository: LearnerRepository;
   snapshot: { state: LearnerState; revision: number };
@@ -85,6 +98,7 @@ export function MissionScreen({ repository, snapshot, onSaved, onHome, initialTa
   const busy = useRef(false);
   const heading = useRef<HTMLHeadingElement>(null);
   const view = missionView(mission);
+  const help = useMemo(() => helpLevel(snapshot.state, task.id, task.grammar_tag ?? "", FAMILIES.find(f => f.tags.includes(task.grammar_tag ?? ""))?.tags ?? [], workshopItems), [snapshot.state, task]);
   const reachedRepair = mission.firstCorrect === false;
   const steps = useMemo(() => STEPS.filter(s => s.phase !== "repair" || reachedRepair || mission.phase === "answer"), [reachedRepair, mission.phase]);
   const current = steps.findIndex(s => s.phase === mission.phase);
@@ -291,7 +305,7 @@ export function MissionScreen({ repository, snapshot, onSaved, onHome, initialTa
                 {" "}<span lang="fi">o</span> чи <span lang="fi">ö</span>. У фінській це різні звуки, а голосна закінчення підлаштовується під голосні
                 слова: <span lang="fi">talossa</span>, але <span lang="fi">kylässä</span>.<span className="fi-letters-note"> Немає <span lang="fi">ä</span>
                 {" "}чи <span lang="fi">ö</span> на клавіатурі — є кнопки під полем.</span></span>
-            : <>Поки не так. {repairQuestionFor(task.grammar_tag)}</>}
+            : <RepairHelp key={task.id} tag={task.grammar_tag} level={help} />}
           {" "}{isSpokenForm(task, mission.firstAnswer) ? "Її" : "Правильну форму"} покажемо після другої спроби.</p>
       )}
       {view.showKey && (

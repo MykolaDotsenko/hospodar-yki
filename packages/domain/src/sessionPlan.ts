@@ -8,8 +8,8 @@
  *      another photo of a place described a week ago (the same evidence order as «Сьогодні»). At most 10 minutes; what does not fit waits for another day —
  *      never a catch-up quota (MOT-04).
  *   2. Слабке місце — the «Майстерня» set of a grammar family with repeated first-answer errors (re-test first).
- *   3. Нова справа — a task the learner has never tried, ranked by the parity-tested R06 ranker over the four YKI skills
- *      (least-practised skill first; exposure, never mastery). Every session of 20 minutes or more keeps 10 minutes for
+ *   3. Нова справа — a task the learner has never tried, from the skill whose turn it is (skillTurn.ts: never practised,
+ *      then weaker, then practised on the fewest days), ranked inside it by the parity-tested R06 ranker. Every session of 20 minutes or more keeps 10 minutes for
  *      something new. Several new tasks go to different skills unless the learner chose one skill.
  *      While the learner follows «Курс за темами» (course.ts) and picks no skill or place, the new part is the course
  *      instead: its open return first, then its next steps in the course order; a step too long for the time left (a
@@ -21,6 +21,7 @@ import type { LearnerState } from "./learner.ts";
 import type { CourseStepKind } from "./course.ts";
 import { YKI_SKILLS, type PlaceId, type YkiSkill } from "./places.ts";
 import { rankR06Tasks, type R06Task } from "./r06.ts";
+import { skillTurns, type SkillTurn } from "./skillTurn.ts";
 
 export const SESSION_MINUTES = Object.freeze([10, 20, 30] as const);
 export type SessionMinutes = typeof SESSION_MINUTES[number];
@@ -75,7 +76,7 @@ export interface SessionChoice {
 }
 export type SessionReason =
   | "DELAYED_CHECK_DUE" | "PHRASES_DUE" | "GRAMMAR_DUE" | "FORM_CHECK_DUE" | "RECALL_DUE" | "PHOTO_REPEAT_DUE" | "WEAK_SPOT_RETEST_DUE" | "WEAK_SPOT"
-  | "COURSE_STEP" | "COURSE_RETURN" | "NEW_TASK" | "NEVER_PRACTISED_SKILL" | "LEAST_PRACTISED_SKILL" | "CHOSEN_SKILL" | "CHOSEN_PLACE" | "GOAL_PLACE";
+  | "COURSE_STEP" | "COURSE_RETURN" | "NEW_TASK" | "NEVER_PRACTISED_SKILL" | "WEAKER_SKILL" | "LEAST_PRACTISED_SKILL" | "CHOSEN_SKILL" | "CHOSEN_PLACE" | "GOAL_PLACE";
 export interface SessionBlock {
   kind: "review" | "weak_spot" | "new_task";
   minutes: number;
@@ -87,8 +88,8 @@ export interface SessionBlock {
   reasons: SessionReason[];
   /** Review only: due items left for another day (shown, never demanded). */
   later: number;
-  /** New task only: saved answers in this skill so far (exposure, not mastery). */
-  exposure: number | null;
+  /** New task only, unless the learner chose the skill: the numbers behind the turn (skillTurn.ts). */
+  turn: SkillTurn | null;
   /** New task only, while the learner follows the course: the unit and the step it comes from. */
   course?: { unit: string; step: CourseStepKind | "return" };
 }
@@ -103,13 +104,6 @@ const matches = (taskId: unknown, prefix: string) => typeof taskId === "string" 
 const iso = (d: Date) => { if (!(d instanceof Date) || Number.isNaN(d.getTime())) throw new TypeError("Invalid date"); return d.toISOString(); };
 const localDay = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
-/** Saved answers per YKI skill — exactly what the R06 ranker balances (exposure, never a judgement of quality). */
-export function skillExposure(state: Pick<LearnerState, "attempts" | "diagnostics">): Record<YkiSkill, number> {
-  const out: Record<YkiSkill, number> = { reading: 0, listening: 0, writing: 0, speaking: 0 };
-  for (const e of [...(state.attempts ?? []), ...(state.diagnostics ?? [])] as { skill?: string }[])
-    if (e && (YKI_SKILLS as readonly string[]).includes(e.skill as string)) out[e.skill as YkiSkill] += 1;
-  return out;
-}
 /** Has the learner ever saved anything for this task? (A first attempt is never re-planned as "new".) */
 export const everTried = (state: Pick<LearnerState, "diagnostics" | "archivedDiagnosticIds">, prefix: string) =>
   (state.archivedDiagnosticIds ?? []).some(id => matches(id, prefix)) || (state.diagnostics ?? []).some(d => matches(d.taskId, prefix));
@@ -144,7 +138,7 @@ export function planSession(state: LearnerState, candidates: SessionCandidates, 
     if (taken.length) {
       const minutes = taken.reduce((n, i) => n + REVIEW_COST[i.kind as keyof typeof REVIEW_COST], 0);
       const kinds = new Set(taken.map(i => i.kind));
-      blocks.push({ kind: "review", minutes, items: taken, skill: null, place: null, family: null, later: reviewQueue.length - taken.length, exposure: null,
+      blocks.push({ kind: "review", minutes, items: taken, skill: null, place: null, family: null, later: reviewQueue.length - taken.length, turn: null,
         reasons: [...(kinds.has("delayed") ? ["DELAYED_CHECK_DUE" as const] : []), ...(kinds.has("phrase") ? ["PHRASES_DUE" as const] : []),
           ...(kinds.has("grammar") ? ["GRAMMAR_DUE" as const] : []), ...(kinds.has("form") ? ["FORM_CHECK_DUE" as const] : []), ...(kinds.has("recall") ? ["RECALL_DUE" as const] : []),
           ...(kinds.has("photo") ? ["PHOTO_REPEAT_DUE" as const] : [])] });
@@ -155,7 +149,7 @@ export function planSession(state: LearnerState, candidates: SessionCandidates, 
   // 2. Слабке місце.
   const weak = candidates.weakSpot;
   if (weak && weak.set.length > 0 && remaining - reserve >= WEAK_SPOT_MINUTES) {
-    blocks.push({ kind: "weak_spot", minutes: WEAK_SPOT_MINUTES, skill: null, place: null, family: weak.family, later: 0, exposure: null,
+    blocks.push({ kind: "weak_spot", minutes: WEAK_SPOT_MINUTES, skill: null, place: null, family: weak.family, later: 0, turn: null,
       items: weak.set.map(id => ({ kind: "weak" as const, id, store: "attempts" as const, prefix: id, done: id })),
       reasons: [weak.retestDue ? "WEAK_SPOT_RETEST_DUE" : "WEAK_SPOT"] });
     remaining -= WEAK_SPOT_MINUTES;
@@ -167,16 +161,15 @@ export function planSession(state: LearnerState, candidates: SessionCandidates, 
     if (newCount >= MAX_NEW_TASKS) break;
     if (!c.items.length || !Number.isInteger(c.minutes) || c.minutes < 1 || c.minutes > remaining) continue;
     if (c.step === "return" && blocks.some(b => b.course?.step === "return")) continue;          // one return per plan: the rest wait
-    blocks.push({ kind: "new_task", minutes: c.minutes, items: c.items, skill: c.skill, place: c.place, family: null, later: 0, exposure: null,
+    blocks.push({ kind: "new_task", minutes: c.minutes, items: c.items, skill: c.skill, place: c.place, family: null, later: 0, turn: null,
       reasons: [c.step === "return" ? "COURSE_RETURN" : "COURSE_STEP"], course: { unit: c.unit, step: c.step } });
     remaining -= c.minutes; newCount += 1;
   }
 
   // 3b. Нова справа: never-tried LEARN tasks, R06-ranked over four skills, each fitting the time left.
-  const exposure = skillExposure(state);
   const goals = (choice.goals ?? []).filter(g => typeof g === "string");
   const taken = choice.skill == null && choice.parts?.length ? choice.parts : YKI_SKILLS;
-  const least = Math.min(...taken.map(s => exposure[s]));
+  const turns = skillTurns(state, localDay(now), taken);
   const usable = candidates.tasks.filter(t => t && !t.examOnly && (t.releasable || opts.allowDrafts) && !everTried(state, t.prefix) &&
     (choice.skill == null ? taken.includes(t.skill) : t.skill === choice.skill) && (choice.place == null || t.place === choice.place) &&
     Number.isInteger(t.minutes) && t.minutes >= 1);
@@ -184,25 +177,23 @@ export function planSession(state: LearnerState, candidates: SessionCandidates, 
   const usedSkills = new Set<YkiSkill>();
   const planned = new Set<string>();
   while (newCount < MAX_NEW_TASKS && remaining >= 1 && !blocks.some(b => b.course)) {
-    const pool = usable.filter(t => !planned.has(t.id) && (choice.skill != null || !usedSkills.has(t.skill)) && t.minutes <= remaining);
+    const fits = usable.filter(t => !planned.has(t.id) && t.minutes <= remaining);
+    const turn = choice.skill != null ? null : turns.find(x => !usedSkills.has(x.skill) && fits.some(t => t.skill === x.skill));
+    const pool = turn === null ? fits : fits.filter(t => t.skill === turn?.skill);
     if (!pool.length) break;
     const r06: R06Task[] = pool.map(t => ({ id: t.id, skill: t.skill, reviewStatus: t.releasable ? "editor_checked" : "labelled_draft",
       redistributionCleared: true, offlineAvailable: true, estimatedMinutes: t.minutes, ...(t.place ? { topic: t.place } : {}) }));
     const ranked = rankR06Tasks({ tasks: r06, state: state as never, today: localDay(now),
       availableMinutes: Math.min(remaining, 180), skills: YKI_SKILLS, allowLabelledDrafts: opts.allowDrafts,
       preferredSkills: choice.skill ? [choice.skill] : [], preferredTopics: choice.place ? [choice.place] : [...goals] });
-    // Equal scores: the same skill order as «Сьогодні» (reading → listening → writing → speaking), then R06's own order.
-    const [top] = ranked.filter(r => r.score === ranked[0]?.score)
-      .sort((a, b) => YKI_SKILLS.indexOf(a.skill as YkiSkill) - YKI_SKILLS.indexOf(b.skill as YkiSkill));
-    const task = top ? byId.get(top.taskId) : undefined;
+    const task = ranked[0] ? byId.get(ranked[0].taskId) : undefined;
     if (!task) break;
     const reasons: SessionReason[] = ["NEW_TASK"];
-    if (exposure[task.skill] === 0) reasons.push("NEVER_PRACTISED_SKILL");
-    else if (exposure[task.skill] === least && choice.skill == null) reasons.push("LEAST_PRACTISED_SKILL");
+    if (turn) reasons.push(({ never_practised: "NEVER_PRACTISED_SKILL", weaker: "WEAKER_SKILL", least_practised: "LEAST_PRACTISED_SKILL" } as const)[turn.reason]);
     if (choice.skill) reasons.push("CHOSEN_SKILL");
     if (choice.place) reasons.push("CHOSEN_PLACE");
     else if (task.place && goals.includes(task.place)) reasons.push("GOAL_PLACE");
-    blocks.push({ kind: "new_task", minutes: task.minutes, skill: task.skill, place: task.place, family: null, later: 0, exposure: exposure[task.skill], reasons,
+    blocks.push({ kind: "new_task", minutes: task.minutes, skill: task.skill, place: task.place, family: null, later: 0, turn: turn ?? null, reasons,
       items: [{ kind: "task", id: task.id, store: "diagnostics", prefix: task.prefix, done: task.donePrefix ?? task.prefix }] });
     planned.add(task.id); usedSkills.add(task.skill); remaining -= task.minutes; newCount += 1;
   }

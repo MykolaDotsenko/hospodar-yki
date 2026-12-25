@@ -1159,7 +1159,7 @@
           "contains": "Diagnostic v9: independent answers, text, self-check and skill-evidence are replayed across real reloads"
         }
       ],
-      "gap": "Diagnostic: mic optional (consent, text fallback) and each step persisted before moving on. No adaptive 4-skill daily mix yet; an interrupted diagnostic continues at the same step with the text typed so far."
+      "gap": "Diagnostic: mic optional (consent, text fallback) and each step persisted before moving on. The four-skill mix exists (LEARN-01) and every answer is saved as it is given; no test yet walks a plan through a change of skill or place half-way."
     },
     {
       "id": "UX-07",
@@ -1283,21 +1283,40 @@
           "contains": "audio controls fit panels and media has no automatic sound on page render"
         }
       ],
-      "gap": "Quiet by default enforced; separate controls arrive with audio",
+      "gap": "Quiet by default enforced; there is no sound or music channel in the app, so there is nothing to control separately (SENS-10 and SENS-11 are not built).",
       "plan": "G2-c part 2 (audio, diagnostics, 4 skills, progress)"
     },
     {
       "id": "SENS-06",
       "source": "research/design/18-multisensory-learning-interface-evidence-2026-10.md",
       "summary": "Meaning-first feedback → small grammar highlight → fading",
-      "status": "PARTIAL",
+      "status": "ENFORCED",
       "evidence": [
         {
           "file": "apps/web/e2e/focus.spec.ts",
           "contains": "focus budget and orientation hold on every mission step"
+        },
+        {
+          "file": "packages/domain/test/help-level.test.ts",
+          "contains": "example → question → own: nothing right yet, something right, the form known and three in a row"
+        },
+        {
+          "file": "packages/domain/test/help-level.test.ts",
+          "contains": "the help comes back with a miss, and fades again only after three more"
+        },
+        {
+          "file": "apps/web/e2e/fading-help.spec.ts",
+          "contains": "fading help: with nothing right yet a miss brings a question and a worked example on another word"
+        },
+        {
+          "file": "apps/web/e2e/fading-help.spec.ts",
+          "contains": "fading help: when the last ones came out alone there is no help at first; one tap brings the question, and the new situation after it has none"
+        },
+        {
+          "file": "apps/web/src/content/repairCues.test.ts",
+          "contains": "every form has one worked example on a word the bank never asks for, so it gives no key away (LE-03)"
         }
-      ],
-      "gap": "Cue fading over repetitions not built"
+      ]
     },
     {
       "id": "SENS-07",
@@ -1421,9 +1440,17 @@
         {
           "file": "apps/web/e2e/listening.spec.ts",
           "contains": "IV-REQ-04: learner-started audio first; no text or key before answering; keys then transcript+subtitles; scored"
+        },
+        {
+          "file": "apps/web/e2e/listening.spec.ts",
+          "contains": "listening in parts (UIO-02): chosen before the first answer"
+        },
+        {
+          "file": "packages/domain/test/listening.test.ts",
+          "contains": "parts: cut only at subtitle cue ends, in the order of the recording"
         }
       ],
-      "gap": "Captions after submit done; questions at semantic media boundaries need segment-aligned items"
+      "gap": "Captions come after the answers. Questions at the end of a meaningful part exist in «Частинами» (UIO-02), chosen by the learner; the boundaries come from the subtitles and the pauses, not from a person."
     },
     {
       "id": "MULTI-05",
@@ -1972,9 +1999,17 @@
         {
           "file": "apps/web/e2e/listening.spec.ts",
           "contains": "IV-REQ-04: learner-started audio first; no text or key before answering; keys then transcript+subtitles; scored"
+        },
+        {
+          "file": "apps/web/e2e/listening.spec.ts",
+          "contains": "listening in parts (UIO-02): chosen before the first answer"
+        },
+        {
+          "file": "packages/domain/test/listening.test.ts",
+          "contains": "parts: cut only at subtitle cue ends, in the order of the recording"
         }
       ],
-      "gap": "Questions come after the whole recording; no verified meaningful segments with a question between them (see UIO-02)."
+      "gap": "«Частинами» (since 22.12.2026) stops a LEARN recording at the end of a part and asks about what was just heard; it is the learner's choice, not the default, and stands only where the subtitles allow an honest cut. The parts are shorter than 2–5 minutes, because the recordings are."
     },
     {
       "id": "COG-04",
@@ -1993,9 +2028,17 @@
         {
           "file": "apps/web/e2e/media.spec.ts",
           "contains": "open recordings (COG-04): easiest first, dialect samples as their own group after them"
+        },
+        {
+          "file": "apps/web/e2e/listening.spec.ts",
+          "contains": "listening in parts (UIO-02): chosen before the first answer"
+        },
+        {
+          "file": "packages/domain/test/listening.test.ts",
+          "contains": "parts: cut only at subtitle cue ends, in the order of the recording"
         }
       ],
-      "gap": "Listening asks gist→detail after the full clip. In the media library every open recording now has a task (a gist note for talk, «repeat aloud» for a short phrase) and is listed easiest first with dialect samples as their own group; notes stay ungraded; no between-fragment questions."
+      "gap": "Gist first, then detail; between-part questions stand in «Частинами» (UIO-02) for LEARN recordings and the three open-licence videos, when the learner chooses it. In the media library every open recording has one task and is listed easiest first; notes stay ungraded, and there are no questions between its fragments."
     },
     {
       "id": "COG-05",
@@ -4458,15 +4501,33 @@
       "id": "R4-01",
       "source": "research/pedagogy/31-r04-speaking-writing-human-calibrated-assessment-2026-10.md",
       "summary": "OPH level 3/4 speaking/writing criterion mapping reviewed by S2",
-      "status": "NOT_YET",
-      "plan": "Map the official descriptions of levels 3 and 4 (paraphrased, linked) to the learner's own check of writing and of speaking; checked by the AI language editor, never a level."
+      "status": "ENFORCED",
+      "evidence": [
+        {
+          "file": "apps/web/e2e/text-check.spec.ts",
+          "contains": "after the last text the learner may look at it by the published criteria: five questions for writing"
+        },
+        {
+          "file": "apps/web/src/content/ykiCriteria.test.ts",
+          "contains": "writing and speaking have questions of their own, the task first, and each says what both levels expect"
+        }
+      ]
     },
     {
       "id": "R4-02",
       "source": "research/pedagogy/31-r04-speaking-writing-human-calibrated-assessment-2026-10.md",
       "summary": "Speaking vs writing dimensions independent; task success first",
-      "status": "NOT_YET",
-      "plan": "After R4-01: separate checks for speaking and writing after the own answer, the task first, then connection, tone and form; no sum and no level."
+      "status": "ENFORCED",
+      "evidence": [
+        {
+          "file": "apps/web/e2e/text-check.spec.ts",
+          "contains": "after the last text the learner may look at it by the published criteria: five questions for writing"
+        },
+        {
+          "file": "apps/web/src/content/ykiCriteria.test.ts",
+          "contains": "writing and speaking have questions of their own, the task first, and each says what both levels expect"
+        }
+      ]
     },
     {
       "id": "R4-03",
@@ -6252,8 +6313,18 @@
       "id": "MOT-18",
       "source": "research/gameplay/02-r08-motivation-autonomy-habits-2026-10.md",
       "summary": "Separate production PR with Web+Android QA, migration, S2 copy, rollback",
-      "status": "NOT_YET",
-      "plan": "No motivation/plan feature exists in apps/web (only the isolated reference app/r08-motivation-core.mjs)."
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "file": "apps/web/e2e/session-plan.spec.ts",
+          "contains": "manual choice: a chosen skill that does not fit the time is said honestly"
+        },
+        {
+          "file": "packages/domain/test/goals.test.ts",
+          "contains": "goals prefer their places among equals in the session plan, with a visible reason"
+        }
+      ],
+      "gap": "The web app has a 10/20/30-minute plan with reasons and manual choice, real-life goals and a plan up to the exam day, each tested in browsers and proofread by the AI language editor. Not built: the if-then plan with a personal cue; Android."
     },
     {
       "id": "CURATED-01",
@@ -7191,6 +7262,10 @@
         {
           "file": "apps/web/e2e/step-focus.spec.ts",
           "contains": "EXAM rehearsal keeps the focus with the learner's work: a thinking pause does not stop the typing and a choice low on a long task does not throw it back to its top"
+        },
+        {
+          "file": "apps/web/src/exam/examMachine.test.ts",
+          "contains": "UC-09: an app update between two visits never puts an answer beside another option"
         }
       ]
     },
@@ -7311,8 +7386,7 @@
       "id": "LEARN-01",
       "source": "docs/15-two-modes-skill-scopes.md",
       "summary": "Adaptive Mix (recommended) alternating all four skills by real gaps and SRS",
-      "status": "PARTIAL",
-      "plan": "4-skill scheduler on top of the R06 ranker (currently cloze only).",
+      "status": "ENFORCED",
       "evidence": [
         {
           "file": "apps/web/e2e/session-plan.spec.ts",
@@ -7325,9 +7399,24 @@
         {
           "file": "apps/web/e2e/session-plan.spec.ts",
           "contains": "manual choice: a chosen skill that does not fit the time is said honestly; a longer session offers it; a chosen place filters"
+        },
+        {
+          "file": "packages/domain/test/skill-turn.test.ts",
+          "contains": "days of practice count, not answers: a recording with ten answers is one day, as a letter is"
+        },
+        {
+          "file": "packages/domain/test/skill-turn.test.ts",
+          "contains": "writing and speaking are never called weaker, and a weaker part takes every second turn at most"
+        },
+        {
+          "file": "packages/domain/test/session-plan.test.ts",
+          "contains": "a weaker part leads the new work, with its numbers, and the next task goes to another part (LEARN-01, AC-02)"
+        },
+        {
+          "file": "apps/web/e2e/session-plan.spec.ts",
+          "contains": "mix by real gaps: «Сьогодні» and the plan start with the weaker part and say its numbers; the next task is from another part (LEARN-01, AC-02)"
         }
-      ],
-      "gap": "Home's 10/20/30-minute plan mixes skills: due reviews first, then a weak spot, then new tasks in different skills, each with its reason and a manual choice of skill or place. Not yet: it is planned per session and stored nowhere (no persistent «mix» mode), and alternation follows the plan's order, not measured per-skill gaps."
+      ]
     },
     {
       "id": "LEARN-02",
@@ -7702,7 +7791,7 @@
           "contains": "B2.1: four things are asked, the weaker text does them all and is still short on reasons or tone, and three questions lead back to the own text"
         }
       ],
-      "gap": "«Розбір тексту» sees about half of the mistakes in whole learner texts its rules have not met (71 of 141 in a kept-aside half; the texts are AI-written, not a learner corpus), the same after every LEARN task that ends in the learner's own Finnish; content, style and rarer forms get no feedback without a person. 24.12.2026: a person's opinion on a simulation's answers can be asked for in a file and kept beside them; the writing workshop has only the partner's questions and a ready request to copy. 23.12.2026: «Від завдання до тексту» (24 tasks) lets the learner find what a Finnish task asks for, show each asked thing in the own text and add what is missing; whether the sentence really does it is the learner's own mark. 24.12.2026: «Фрази для листа» adds tone: six phrases for two readers typed from memory, then a letter; a phrase the bank does not know is never called wrong, and nobody judges the tone of the letter. 24.12.2026: «Від свого до загального» asks for a short own answer, shows how one author's answer grew, and asks for the own answer again, wider; the app compares only the single sentences, nobody rates the text. 24.12.2026: twelve B2.1 sets (24 whole letters, messages and opinions) where the weaker text does everything asked and loses on tone, reasons or one-sidedness; three questions then lead back to the own text, and nobody checks the answers."
+      "gap": "«Розбір тексту» sees about half of the mistakes in whole learner texts its rules have not met (71 of 141 in a kept-aside half; the texts are AI-written, not a learner corpus), the same after every LEARN task that ends in the learner's own Finnish; content, style and rarer forms get no feedback without a person. 24.12.2026: a person's opinion on a simulation's answers can be asked for in a file and kept beside them; the writing workshop has only the partner's questions and a ready request to copy. 23.12.2026: «Від завдання до тексту» (24 tasks) lets the learner find what a Finnish task asks for, show each asked thing in the own text and add what is missing; whether the sentence really does it is the learner's own mark. 24.12.2026: «Фрази для листа» adds tone: six phrases for two readers typed from memory, then a letter; a phrase the bank does not know is never called wrong, and nobody judges the tone of the letter. 24.12.2026: «Від свого до загального» asks for a short own answer, shows how one author's answer grew, and asks for the own answer again, wider; the app compares only the single sentences, nobody rates the text. 24.12.2026: twelve B2.1 sets (24 whole letters, messages and opinions) where the weaker text does everything asked and loses on tone, reasons or one-sidedness; three questions then lead back to the own text, and nobody checks the answers. 25.12.2026: the breakdown now asks about the course of thought before the forms, sets apart the forms that say another thing, and offers the learner's own look by the published criteria of levels 3 and 4."
     },
     {
       "id": "LEARN-12",
@@ -7962,9 +8051,25 @@
         {
           "file": "apps/web/e2e/writing-clinic.spec.ts",
           "contains": "IV-REQ-07 writing clinic: own draft first → spot issues → model after attempt → rewrite diff → new task without model, all ungraded"
+        },
+        {
+          "file": "packages/domain/test/help-level.test.ts",
+          "contains": "example → question → own: nothing right yet, something right, the form known and three in a row"
+        },
+        {
+          "file": "packages/domain/test/help-level.test.ts",
+          "contains": "the help comes back with a miss, and fades again only after three more"
+        },
+        {
+          "file": "apps/web/e2e/fading-help.spec.ts",
+          "contains": "fading help: with nothing right yet a miss brings a question and a worked example on another word"
+        },
+        {
+          "file": "apps/web/e2e/fading-help.spec.ts",
+          "contains": "fading help: when the last ones came out alone there is no help at first; one tap brings the question, and the new situation after it has none"
         }
       ],
-      "gap": "Model-after-attempt exists; systematic fading over repetitions not built (SENS-06)."
+      "gap": "In the grammar missions the help after a miss fades by the learner's own first answers: worked example → question → own try with the question a tap away; a miss brings it back. Listening, reading, writing and speaking tasks give the same help every time."
     },
     {
       "id": "LE-04",
@@ -10449,8 +10554,7 @@
       "id": "AC-02",
       "source": "docs/15-two-modes-skill-scopes.md",
       "summary": "Learning → mix: all four skills, adaptive alternation, no blind random",
-      "status": "PARTIAL",
-      "plan": "With LEARN-01.",
+      "status": "ENFORCED",
       "evidence": [
         {
           "file": "apps/web/e2e/session-plan.spec.ts",
@@ -10463,9 +10567,24 @@
         {
           "file": "apps/web/e2e/session-plan.spec.ts",
           "contains": "manual choice: a chosen skill that does not fit the time is said honestly; a longer session offers it; a chosen place filters"
+        },
+        {
+          "file": "packages/domain/test/skill-turn.test.ts",
+          "contains": "days of practice count, not answers: a recording with ten answers is one day, as a letter is"
+        },
+        {
+          "file": "packages/domain/test/skill-turn.test.ts",
+          "contains": "writing and speaking are never called weaker, and a weaker part takes every second turn at most"
+        },
+        {
+          "file": "packages/domain/test/session-plan.test.ts",
+          "contains": "a weaker part leads the new work, with its numbers, and the next task goes to another part (LEARN-01, AC-02)"
+        },
+        {
+          "file": "apps/web/e2e/session-plan.spec.ts",
+          "contains": "mix by real gaps: «Сьогодні» and the plan start with the weaker part and say its numbers; the next task is from another part (LEARN-01, AC-02)"
         }
-      ],
-      "gap": "Home's 10/20/30-minute plan mixes skills: due reviews first, then a weak spot, then new tasks in different skills, each with its reason and a manual choice of skill or place. Not yet: it is planned per session and stored nowhere (no persistent «mix» mode), and alternation follows the plan's order, not measured per-skill gaps."
+      ]
     },
     {
       "id": "AC-03",
@@ -10707,9 +10826,13 @@
         {
           "file": "apps/web/e2e/exam-prep.spec.ts",
           "contains": "after a rehearsal: LEARN review per skill, the next rehearsal defaults to an UNSEEN set, a repeat is named as one, day 14 offers the re-check"
+        },
+        {
+          "file": "packages/domain/test/exam-pin.test.ts",
+          "contains": "nothing changed: the very same session comes back, so nothing is saved"
         }
       ],
-      "gap": "Content version and per-skill metrics recorded; repeats of familiar sets are labelled; tasks repeat once the two mini sets are used; never a YKI prediction."
+      "gap": "Content version and per-skill metrics recorded; repeats of familiar sets are labelled; tasks repeat only when all eighteen sets are used; never a YKI prediction."
     },
     {
       "id": "AC-22",
@@ -11137,7 +11260,7 @@
       "id": "AC-49",
       "source": "docs/15-two-modes-skill-scopes.md",
       "summary": "Different help levels for novice/advanced without changing goals; help gone in transfer",
-      "status": "PARTIAL",
+      "status": "ENFORCED",
       "evidence": [
         {
           "file": "apps/web/e2e/picture-mission.spec.ts",
@@ -11146,9 +11269,24 @@
         {
           "file": "packages/domain/test/writing-clinic.test.ts",
           "contains": "spot → issues reports found/missed by sentence, then the model; model hidden again in transfer"
+        },
+        {
+          "file": "packages/domain/test/help-level.test.ts",
+          "contains": "example → question → own: nothing right yet, something right, the form known and three in a row"
+        },
+        {
+          "file": "packages/domain/test/help-level.test.ts",
+          "contains": "the help comes back with a miss, and fades again only after three more"
+        },
+        {
+          "file": "apps/web/e2e/fading-help.spec.ts",
+          "contains": "fading help: with nothing right yet a miss brings a question and a worked example on another word"
+        },
+        {
+          "file": "apps/web/e2e/fading-help.spec.ts",
+          "contains": "fading help: when the last ones came out alone there is no help at first; one tap brings the question, and the new situation after it has none"
         }
-      ],
-      "gap": "Help disappears in transfer; no novice/advanced help levels."
+      ]
     },
     {
       "id": "AC-50",
@@ -12567,9 +12705,21 @@
         {
           "file": "apps/web/src/storage/learnerRepository.test.ts",
           "contains": "a v1 database opened by the v2 schema keeps its learner row"
+        },
+        {
+          "file": "packages/domain/test/exam-pin.test.ts",
+          "contains": "a choice whose question changed is taken out of a running attempt, never shown as another option; own texts and other choices stay"
+        },
+        {
+          "file": "packages/domain/test/exam-pin.test.ts",
+          "contains": "a finished attempt is not rewritten: the changed choice is not counted as right or wrong and has no key beside it"
+        },
+        {
+          "file": "apps/web/e2e/exam-prep.spec.ts",
+          "contains": "UC-09: an update between two visits never shows an answer the learner did not give"
         }
       ],
-      "gap": "No content-version pinning per attempt in apps/web."
+      "gap": "Since 25.12.2026 a simulation keeps a stamp of every question and its options: a choice whose question was reworded is taken out of a running attempt or left out of finished results, and said so; LEARN drafts were already tied to a content hash. The old wording itself is not kept, so it cannot be shown again; an attempt from before the stamps only says that it cannot know. No update of a packaged app is tested."
     },
     {
       "id": "UC-10",
@@ -13013,8 +13163,22 @@
       "id": "R04-T02",
       "source": "research/pedagogy/31-r04-speaking-writing-human-calibrated-assessment-2026-10.md",
       "summary": "Фрагменти не зв'язуються, адресату важко стежити — COHERENCE_BREAK (P0) — Не карати за простий B1 синтаксис",
-      "status": "NOT_YET",
-      "plan": "A cue after the own text for places where thoughts are not connected; plain B1 sentences are never called an error; no rater."
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "file": "packages/domain/test/own-text-flow.test.ts",
+          "contains": "a plain B1 text is never questioned: nothing in 24 plain and 24 richer texts"
+        },
+        {
+          "file": "packages/domain/test/own-text-flow.test.ts",
+          "contains": "the program sees few of the gaps and says no more: fewer than one clear gap in five"
+        },
+        {
+          "file": "apps/web/e2e/text-check.spec.ts",
+          "contains": "the course of thought comes before the forms: the program's question, the learner's own mark"
+        }
+      ],
+      "gap": "«Чи видно читачеві хід думки?» stands before the forms after every own text of four sentences or more: the learner reads as somebody else, marks a sentence, says what it does and then sees the words for it. The program's own questions are precise and rare: in learner-like texts its rules had not met it named 1 of 22 clear gaps, and nothing in 48 connected texts; plain short sentences are never named. Whether a thought is missing nobody tells the learner. Speech gets the learner's own reading only."
     },
     {
       "id": "R04-T03",
@@ -13033,8 +13197,18 @@
       "id": "R04-T04",
       "source": "research/pedagogy/31-r04-speaking-writing-human-calibrated-assessment-2026-10.md",
       "summary": "Механічні форми змінюють/ускладнюють зміст — FORM_IMPACT (P1), crossref R03 M01–M09 — Не штрафувати acceptable variants",
-      "status": "NOT_YET",
-      "plan": "A cue after the own text that sets a form which changes the meaning apart from one that does not; valid variants are never named; no rater."
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "file": "packages/domain/test/own-text-flow.test.ts",
+          "contains": "a form that is only not yet right is not called another thing"
+        },
+        {
+          "file": "apps/web/e2e/text-check.spec.ts",
+          "contains": "the course of thought comes before the forms: the program's question, the learner's own mark"
+        }
+      ],
+      "gap": "A form that is right Finnish for another thought («muutimme uudessa asunnossa», «kuin insinööri», «en ole auto», «talo rakensi») stands first, with what it says and what is needed; the others follow, and valid variants are not named. Five kinds only, none of them met in the kept-aside half of the test sentences, so how often it helps is not known; no claim that a reader would misunderstand."
     },
     {
       "id": "R04-T05",
@@ -14974,8 +15148,17 @@
       "id": "E07-G01",
       "source": "research/yki/e07-writing-editor-evidence-2026-10.json",
       "summary": "Three historical writing families covered by original, licensed, S2-reviewed Finnish tasks (not copied official items)",
-      "status": "NOT_YET",
-      "plan": "List the exam-only writing tasks by family (informal, formal, opinion) with a test; proofread by the AI language editor, no teacher review."
+      "status": "ENFORCED",
+      "evidence": [
+        {
+          "file": "apps/web/src/content/examForms.test.ts",
+          "contains": "exam coverage offered to the learner: all sets together reach 13 of 13 task families and 9 of 9 topics"
+        },
+        {
+          "file": "packages/domain/test/exam-coverage.test.ts",
+          "contains": "exam coverage: a form that claims to be a full exam is refused with every missing family, topic or function"
+        }
+      ]
     },
     {
       "id": "E07-G02",
@@ -16563,6 +16746,10 @@
         {
           "file": "apps/web/e2e/thought-line.spec.ts",
           "contains": "the missed questions come once more with the scheme of the text and without a key, then the keys, then an own retelling (yki-constructive-alignment, prompted-self-repair, LE-01)"
+        },
+        {
+          "file": "apps/web/e2e/fading-help.spec.ts",
+          "contains": "fading help: when the last ones came out alone there is no help at first; one tap brings the question, and the new situation after it has none"
         }
       ]
     },
