@@ -198,8 +198,8 @@ test("item-writing cues beside a key: «clearly the longest» and «only option 
   const keyRow = () => page.locator(".review-key").filter({ has: page.locator("dt", { hasText: /^correct_index/ }) }).first();
   const TEXTS = "Тексти для читання";
   const cases: [string, RegExp, string | null][] = [
-    ["Теми YKI: тексти, діалоги, завдання, фрази", /Uusi lajitteluohje/, "ключ помітно найдовший із варіантів — уважний учень може вгадати за довжиною; вирішуєш ти"],
-    [TEXTS, /Liikuntaryhmän kokeilukerta/, "ключ дослівно є в тексті, а інших варіантів там немає — його можна знайти пошуком слова, не розуміючи; вирішуєш ти"],
+    ["Сталі звороти: яке дієслово? Речення з корпусу UD Finnish-FTB (CC BY 4.0)", /Звернути увагу/, "ключ помітно найдовший із варіантів — уважний учень може вгадати за довжиною; вирішуєш ти"],
+    [TEXTS, /Lauantain poikkeusreitti/, "ключ дослівно є в тексті, а інших варіантів там немає — його можна знайти пошуком слова, не розуміючи; вирішуєш ти"],
     [TEXTS, /Kirjaston kielikahvila/, null],
   ];
   for (const [bank, title, cue] of cases) {

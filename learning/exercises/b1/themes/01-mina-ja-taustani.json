@@ -15,28 +15,28 @@
     "questions": [
       {
         "type": "single_choice",
-        "prompt_fi": "Milloin Nadia muutti Turkuun?",
+        "prompt_fi": "Mitä Nadian uimaharrastuksesta kerrotaan?",
         "options": [
-          "Viime syksynä",
-          "Viime keväänä",
-          "Tammikuussa"
+          "Se ei ole vielä alkanut",
+          "Se alkoi viime syksynä",
+          "Se on tuonut hänelle ystäviä"
         ],
         "correct_index": 0,
-        "explanation_uk": "У першому реченні вказано «viime syksynä».",
-        "evidence_fi": "Nadia muutti Turkuun viime syksynä",
+        "explanation_uk": "Плавати Надя хоче почати лише наступного місяця й ще шукає групу. Друзів вона знайшла в мовному кафе, а восени переїхала.",
+        "evidence_fi": "Ensi kuussa hän haluaa aloittaa uimaharrastuksen",
         "id": "01-mina-ja-taustani-r-q1"
       },
       {
         "type": "single_choice",
-        "prompt_fi": "Miksi kielikahvila on ollut Nadialle hyödyllinen?",
+        "prompt_fi": "Mitä Nadia uskaltaa tehdä nyt, mutta ei uskaltanut aluksi?",
         "options": [
-          "Hän on saanut työn keskustan kahvilasta",
-          "Hän on saanut ystäviä ja rohkeutta puhua",
-          "Hän on löytänyt sieltä sopivan uimaryhmän"
+          "Puhua työkavereiden kanssa",
+          "Pyytää apua kaupassa",
+          "Mennä mukaan uimaryhmään"
         ],
         "correct_index": 1,
-        "explanation_uk": "Мовне кафе («kielikahvila») допомогло знайти друзів та сміливіше говорити фінською.",
-        "evidence_fi": "Hän on saanut kaksi uutta ystävää ja uskaltaa nykyään kysyä neuvoa myös kaupassa",
+        "explanation_uk": "Тепер Надя наважується питати поради і в крамниці. Колег вона знала від початку, а групу для плавання ще шукає.",
+        "evidence_fi": "uskaltaa nykyään kysyä neuvoa myös kaupassa",
         "id": "01-mina-ja-taustani-r-q2"
       }
     ],
@@ -44,8 +44,8 @@
     "kind": "reading_comprehension",
     "editor_check": {
       "schema": "hospodar-editor-check-v1",
-      "round": "2026-12-23-vaihtoehdot",
-      "content_hash": "sha256:b5082db79874714a51dee0273429374b5ccbd6726d3de6facf70012f5ab0dadd"
+      "round": "2026-12-25-kysymykset",
+      "content_hash": "sha256:e833aa4a2de64ac0a0dfc927e81fcae2c450f8e81c4fba39337f8c1c66440106"
     }
   },
   "listening": {
@@ -79,28 +79,28 @@
     "questions": [
       {
         "type": "single_choice",
-        "prompt_fi": "Miksi Leo muutti paikkakunnalle?",
+        "prompt_fi": "Milloin Leo muutti nykyiselle paikkakunnalleen?",
         "options": [
-          "Opiskelun vuoksi",
-          "Työn vuoksi",
-          "Perheensä vuoksi"
+          "Keväällä",
+          "Kesällä",
+          "Syksyllä"
         ],
         "correct_index": 1,
-        "explanation_uk": "Лео каже «työn takia» — тобто через роботу (те саме, що «työn vuoksi»).",
+        "explanation_uk": "Лео каже «kesällä» — влітку: він переїхав через роботу.",
         "evidence_fi": "Muutin tänne kesällä työn takia",
         "id": "01-mina-ja-taustani-l-q1"
       },
       {
         "type": "single_choice",
-        "prompt_fi": "Missä keskusteluryhmä kokoontuu?",
+        "prompt_fi": "Mitä Leo kuulee Sannalta?",
         "options": [
-          "Kirjastossa",
-          "Kahvilassa",
-          "Koulun ruokalassa"
+          "Torstaisin voi keskustella suomeksi ryhmässä",
+          "Kurssin tunnit pidetään kirjastossa",
+          "Kurssille voi osallistua myös netissä"
         ],
         "correct_index": 0,
-        "explanation_uk": "Санна каже, що група збирається в бібліотеці («kirjastossa»).",
-        "evidence_fi": "meillä on pieni keskusteluryhmä kirjastossa torstaisin",
+        "explanation_uk": "Після курсу щочетверга збирається розмовна група. У бібліотеці проходить саме вона, а не заняття курсу.",
+        "evidence_fi": "Kurssin jälkeen meillä on pieni keskusteluryhmä kirjastossa torstaisin",
         "id": "01-mina-ja-taustani-l-q2"
       }
     ],
@@ -111,8 +111,8 @@
     "recommended_tts_or_recording": "human Finnish voice preferred; browser TTS only if Finnish voice quality verified",
     "editor_check": {
       "schema": "hospodar-editor-check-v1",
-      "round": "2026-12-22-evidence",
-      "content_hash": "sha256:0e1fcce5e5e3837c113e92f611e5a26dfaab564ffb75a120c45042120866ea08"
+      "round": "2026-12-25-kysymykset",
+      "content_hash": "sha256:43a2c8ad1cb0dc4d159ec433287d099547eef40fb78e45b6f4709b9c0def5e49"
     }
   },
   "speaking": [

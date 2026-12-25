@@ -48,39 +48,39 @@
         "questions": [
           {
             "kind": "gist",
-            "fi": "Miten leivän myynti kaupassa alkoi?",
+            "fi": "Miten leipä pääsi puhujan mukaan kauppaan?",
             "options_fi": [
-              "Puhuja tapasi johtajan maalaistorilla.",
-              "Kaupan johtaja soitti puhujalle ensin.",
-              "Puhuja vei leipää itse maistettavaksi."
+              "Johtaja löysi sen maalaistorilta.",
+              "Asiakkaat kyselivät sitä kaupasta.",
+              "Puhuja meni itse tarjoamaan sitä."
             ],
             "correct_index": 2,
-            "evidence_fi": "vetäsin siitä leivästä kannikkapalasen ja annoin hänelle",
-            "why_uk": "Господар прийшов сам, із хлібом і ножем. На ярмарках хліб продавали раніше, директора він там не зустрічав."
+            "evidence_fi": "menin paikallisen Prisman johtajan juttusille",
+            "why_uk": "Мовець сам прийшов до директора з хлібом і ножем. На ярмарках хліб продавали раніше, але директора він там не зустрічав."
           },
           {
             "kind": "stance",
-            "fi": "Millä sävyllä puhuja kertoo käynnistään?",
+            "fi": "Miten johtaja otti leivän vastaan?",
             "options_fi": [
-              "Huvittuneena: kauppa syntyi hetkessä.",
-              "Katkerasti: häntä ei otettu vakavasti.",
-              "Epävarmasti: hän ei muista tarkkaan."
+              "Innostui ja pyysi leipää heti myyntiin",
+              "Kiitti ja lupasi palata asiaan myöhemmin",
+              "Halusi ensin tietää, mitä leipä maksaa"
             ],
             "correct_index": 0,
-            "evidence_fi": "Se pari kertaa siitä purasi ja nielasi ja maistatteli",
-            "why_uk": "Він розігрує сцену, як анекдот: директор відкусив, проковтнув і відразу попросив привезти хліб на ранок."
+            "evidence_fi": "Aamulla saa tuuva tätä heijän hyllyyn",
+            "why_uk": "Директор кілька разів відкусив, похвалив і відразу захотів хліб на полицю вже на ранок. Про ціну мови не було, а рішення він не відкладав."
           },
           {
             "kind": "reason",
-            "fi": "Mitä puhujan vastaus johtajalle antaa ymmärtää?",
+            "fi": "Miten puhuja vastaa johtajan pyyntöön?",
             "options_fi": [
-              "Leipää ei ehditä saada valmiiksi aamuksi.",
-              "Leipää ei haluta myydä isossa kaupassa.",
-              "Leivän hinnasta pitäisi ensin sopia."
+              "Lupaa tuoda leipää vähän myöhemmin",
+              "Lupaa tuoda leipää jo seuraavana aamuna",
+              "Pyytää aikaa asian miettimiseen"
             ],
             "correct_index": 0,
             "evidence_fi": "ei vielä aamulla, mutta ylihuomenna kyllä voijaan tuuva",
-            "why_uk": "Він не відмовляє: на ранок не вийде, а післязавтра — так. Отже, потрібен час, щоб спекти."
+            "why_uk": "Господар не поспішає: на ранок хліба не буде, а післязавтра («ylihuomenna») — будь ласка. Часу на роздуми він не просить."
           }
         ],
         "place": {
@@ -173,27 +173,27 @@
           "questions": [
             {
               "kind": "gist",
-              "fi": "Mikä oli johtajan mukaan alussa vaikeaa?",
+              "fi": "Mikä vaihe oli johtajan mukaan vaikea?",
               "options_fi": [
-                "Leipää ei riittänyt kaikille.",
-                "Leipää oli hankala säilyttää.",
-                "Leipää pidettiin liian kalliina."
+                "Kun ostajia oli enemmän kuin leipää",
+                "Kun asiakkaat eivät vielä tunteneet leipää",
+                "Kun hinnasta ei päästy sopimukseen"
               ],
               "correct_index": 0,
               "evidence_fi": "tuotetta ei ollu enää iltaasiakkaalle riittävästi",
-              "why_uk": "Хліб розкуповували так швидко, що вечірнім покупцям його бракувало. Про ціну й зберігання не йдеться."
+              "why_uk": "Хліб розкуповували так швидко, що вечірнім покупцям його бракувало, і вони скаржилися. Невідомим хліб не був — навпаки."
             },
             {
               "kind": "stance",
-              "fi": "Miten johtaja puhuu leivästä ja sen tekijöistä?",
+              "fi": "Mistä ominaisuudesta johtaja kiittää leivän tekijöitä?",
               "options_fi": [
-                "Arvostavasti: hän antaa heille kiitosta.",
-                "Asiallisesti: hän ei ota mitään kantaa.",
-                "Kriittisesti: määrä kasvoi liian hitaasti."
+                "Rohkeudesta",
+                "Täsmällisyydestä",
+                "Kärsivällisyydestä"
               ],
               "correct_index": 0,
               "evidence_fi": "he ovat olleet rohkeita ja nostaneet kapasiteettia",
-              "why_uk": "Хліб — «niin erinomaista», а виробників названо сміливими. Це похвала, хоч і діловою мовою."
+              "why_uk": "Він називає їх сміливими, бо вони збільшили виробництво. Точності чи терпіння він не згадує."
             },
             {
               "kind": "reason",
@@ -266,8 +266,8 @@
       },
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-asenne",
-        "content_hash": "sha256:237d128c3c566e6dc3bd0ae353ab2c359be0b70b13bf2da68130c3166e3346c0"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:67eb26c4d6d7c1e0b23703009ee141f4ea82f4851ed08dfd3b94333e5a6f7189"
       }
     },
     {
@@ -306,39 +306,39 @@
         "questions": [
           {
             "kind": "gist",
-            "fi": "Missä puhujan leipomo eroaa isoista leipomoista?",
+            "fi": "Millaisen kuvan puhuja antaa omasta leipomostaan?",
             "options_fi": [
-              "Siellä jokaisella on oma työnsä.",
-              "Siellä leivotaan enemmän käsin.",
-              "Siellä leipä valmistuu nopeammin."
+              "Koneilla tehdään paljon, ja kukin valvoo omaa vaihettaan.",
+              "Käsin tehdään paljon, ja sama ihminen osaa monta työtä.",
+              "Käsin tehdään paljon, ja kukin hoitaa omaa vaihettaan."
             ],
             "correct_index": 1,
-            "evidence_fi": "tää on niin enemmän käsityötä",
-            "why_uk": "Машин мало, більше ручної роботи. А про «свою роботу в кожного» — навпаки: тут кожен уміє все."
+            "evidence_fi": "Meillä kaikki työntekijät pystyy tekemään kaikkia työvaiheita",
+            "why_uk": "Машин мало, а кожен працівник уміє все: місити, пекти, нарізати й возити. Сталого поділу на етапи немає."
           },
           {
             "kind": "stance",
-            "fi": "Mitä puhuja tarkoittaa sanoessaan: ”Me ei päästä kehumaan”?",
+            "fi": "Mitä puhuja ajattelee, kun hän sanoo: ”Me ei päästä kehumaan”?",
             "options_fi": [
-              "Hän toivoo, että he saisivat uusia koneita.",
-              "Hän häpeää sitä, että työ on niin hidasta.",
-              "Hän vitsailee: käsityö on heille kunnia-asia."
+              "Kehuminen on heistä huonoa tapaa.",
+              "Koneiden puute on heille ongelma.",
+              "Käsityö on heille ylpeyden aihe."
             ],
             "correct_index": 2,
             "evidence_fi": "Täällä joka leipä rakkaudella pyöritetään",
-            "why_uk": "Завод хвалиться, що хліба не торкалася рука людини. Пекарка каже «нам таким не похвалитися» — і тут-таки додає, що в них кожен хліб формують із любов'ю."
+            "why_uk": "Це лише схоже на вибачення. Відразу після цього сказано, що кожен хліб тут формують із любов'ю: ручною працею в пекарні пишаються."
           },
           {
             "kind": "reason",
-            "fi": "Mitä puhuja vihjaa isojen leipomoiden leivästä?",
+            "fi": "Mitä varten isossa leipomossa käytetään puhujan mukaan lisäaineita?",
             "options_fi": [
-              "Siihen tarvitaan paljon lisäaineita.",
-              "Se maksaa enemmän kuin käsin tehty.",
-              "Se vanhenee kaupassa liian nopeasti."
+              "Jotta leipä ylipäänsä onnistuisi",
+              "Jotta leipä säilyisi pitempään",
+              "Jotta leipä maksaisi vähemmän"
             ],
             "correct_index": 0,
-            "evidence_fi": "käytetty paljon jauhonparanteita ja muita nostatusaineita",
-            "why_uk": "Спершу похвала: дуже гігієнічно. А після «mutta» — головне: без добавок такий хліб не вийде."
+            "evidence_fi": "saahaan se leipä sitte toimimaan ja siitä tulee syötävää",
+            "why_uk": "Натяк дошкульний: без добавок такий хліб, мовляв, і не вдався б. Про термін зберігання чи ціну не сказано."
           }
         ],
         "place": {
@@ -436,39 +436,39 @@
           "questions": [
             {
               "kind": "gist",
-              "fi": "Mitä opettajat neuvovat aloittelijoille?",
+              "fi": "Miten opettajat neuvovat aloittamaan?",
               "options_fi": [
-                "Sopimaan ensin tarkat säännöt",
-                "Kokeilemaan ensin lyhyen aikaa",
-                "Pyytämään ensin johtajan lupaa"
+                "Kokeneen opettajan johdolla",
+                "Rajatun ajan kokeilulla",
+                "Itselle tutulla oppiaineella"
               ],
               "correct_index": 1,
-              "evidence_fi": "kokeillaan ensin tällästä, miten se lähtee toimimaan",
-              "why_uk": "Домовитися про короткий пробний період, а далі міняти, що треба."
+              "evidence_fi": "Voi sitä ensin sopia vaikka jostakin lyhyestä kokeilujaksosta",
+              "why_uk": "Вони радять домовитися про короткий пробний період, а потім дивитися, що змінити."
             },
             {
               "kind": "stance",
-              "fi": "Miten varoitus ”varo vaan” on tarkoitettu?",
+              "fi": "Miksi opettajat sanovat ”varo vaan”?",
               "options_fi": [
-                "Leikillään: työtapaan ihastuu helposti.",
-                "Vakavasti: työtapa on liian raskas.",
-                "Epävarmasti: kokemusta on vielä vähän."
-              ],
-              "correct_index": 0,
-              "evidence_fi": "Tää vie mukanaan",
-              "why_uk": "Застерігають ніби від чогось поганого, а причина приємна: ця робота затягує."
-            },
-            {
-              "kind": "reason",
-              "fi": "Miksi he sanovat, että paluuta ei ole?",
-              "options_fi": [
-                "Yksin opettaminen ei enää houkuta.",
-                "Oppilaat tottuvat uuteen opettajaan.",
-                "Koulu ei anna muuttaa sopimusta."
+                "Yksin ei enää halua opettaa.",
+                "Työparin kanssa voi riitautua.",
+                "Työ vie paljon vapaa-aikaa."
               ],
               "correct_index": 0,
               "evidence_fi": "ei välttämättä oo enää paluuta semmoseen yksin tehtävään työhön",
-              "why_uk": "Хто спробував працювати вдвох, тому вже не хочеться назад до роботи наодинці."
+              "why_uk": "Це жартівливе застереження: спільна робота так затягує, що працювати наодинці вже не хочеться. Нічого поганого після «varo vaan» не названо."
+            },
+            {
+              "kind": "reason",
+              "fi": "Mitä yhteisopetus puhujan mukaan vaatii?",
+              "options_fi": [
+                "Sitoutumista ajatukseen",
+                "Lupaa koulun johdolta",
+                "Kokemusta monesta aineesta"
+              ],
+              "correct_index": 0,
+              "evidence_fi": "pitäähän siihen sitoutua tietenki, siihen ajatukseen",
+              "why_uk": "Після жарту йде серйозне: треба справді прийняти саму ідею й триматися її («sitoutua»). Про дозвіл чи досвід не йдеться."
             }
           ],
           "place": {
@@ -528,8 +528,8 @@
       },
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-asenne",
-        "content_hash": "sha256:538f522cd41e17e065d556edef7cbdd7d83abd2ddb9d2b3bb414d0a5382ee22f"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:5b0b8551c83d41de61e628ac717a7d06d31c0f75814dfdf23ce2b7124f0e7d65"
       }
     },
     {
@@ -568,39 +568,39 @@
         "questions": [
           {
             "kind": "gist",
-            "fi": "Mistä puhuja kertoo?",
+            "fi": "Mitä puhuja on kirjoittanut leivän tarraan?",
             "options_fi": [
-              "Miten leivän tarraan tuli runoja",
-              "Miten asiakkaat keksivät leivälle runoja",
-              "Miten runokirjaa myydään leivän kanssa"
+              "Lyhyitä runoja",
+              "Leipäohjeita",
+              "Tarinoita tilasta"
             ],
             "correct_index": 0,
             "evidence_fi": "kuus riviä tätä runonpätkää",
-            "why_uk": "На наліпці знайшлося місце: спершу для чотирьох рядків, потім для шести. Це віршики або афоризми."
+            "why_uk": "На наліпці, після обов'язкових даних, лишилося місце для віршика або афоризму: спершу чотири рядки, потім шість."
           },
           {
             "kind": "stance",
-            "fi": "Miten puhuja suhtautuu runoihinsa?",
+            "fi": "Miten puhuja suhtautuu keksimiinsä teksteihin?",
             "options_fi": [
-              "Hän pitää niitä tärkeämpinä kuin leipää.",
-              "Hän vähättelee niitä, vaikka niistä pidetään.",
-              "Hän on kyllästynyt niiden kirjoittamiseen."
+              "Ne ovat hänestä hauskin osa työtä.",
+              "Ne eivät ole hänestä oikeaa työtä.",
+              "Ne ovat hänestä jo raskas velvollisuus."
             ],
             "correct_index": 1,
-            "evidence_fi": "kun pystyy tekemään oikeita töitä",
-            "why_uk": "Відгуки дуже добрі, віршів уже сотні, люди питають про книжку. А «справжня робота» для нього — щось інше, не вірші."
+            "evidence_fi": "Nyt on vielä ihan mukavaa, kun pystyy tekemään oikeita töitä",
+            "why_uk": "«Oikeita töitä» — «справжня робота» для нього щось інше, тож тексти він применшує. Проте вони й досі час від часу з'являються, тягарем він їх не називає."
           },
           {
             "kind": "reason",
-            "fi": "Mitä hän antaa ymmärtää runokirjasta?",
+            "fi": "Miksi puhuja keksii tekstejä yhä?",
             "options_fi": [
-              "Se ilmestyy, kun runoja on tarpeeksi.",
-              "Se ei hänen mielestään kiinnostaisi lukijoita.",
-              "Se saa odottaa, koska muu työ on tärkeämpää."
+              "Se käy häneltä helposti.",
+              "Leipä myy niillä paremmin.",
+              "Muut ovat kehuneet niitä."
             ],
             "correct_index": 2,
-            "evidence_fi": "No ehkä joskus, kun joutaa",
-            "why_uk": "Книжка — «може, колись, як буде час». А поки є сили, він робить «справжню роботу», тож книжка почекає."
+            "evidence_fi": "se palaute on ollu kyllä niin hyvä",
+            "why_uk": "Відгуки («palaute») такі добрі, що тексти досі час від часу з'являються. Легко не було: довші вірші важче римувати."
           }
         ],
         "place": {
@@ -688,39 +688,39 @@
           "questions": [
             {
               "kind": "gist",
-              "fi": "Miksi puhuja tekee tätä työtä?",
+              "fi": "Mitä puhuja vastaa, kun kysytään, millaista myllärin työ on?",
               "options_fi": [
-                "Koska se on tuottavaa",
-                "Koska muita tekijöitä ei ole",
-                "Koska se on suvun perinne"
+                "Se on raskasta, mutta siihen tottuu.",
+                "Hän ei voi verrata sitä muuhun.",
+                "Se on samanlaista kuin muu maatyö."
               ],
               "correct_index": 1,
-              "evidence_fi": "tehny oon, kun ei kukkaan muukaan",
-              "why_uk": "Він робить це, бо більше нікому. Про гроші чи родинну традицію не йдеться."
+              "evidence_fi": "en oo oikeastaan paljon muuta työtä tehny",
+              "why_uk": "Він каже, що не вміє відповісти: іншої роботи майже не знав, тож порівняти нема з чим."
             },
             {
               "kind": "stance",
               "fi": "Miten puhuja suhtautuu työhönsä?",
               "options_fi": [
-                "Arkisesti: hän ei tee siitä numeroa.",
-                "Katkerasti: se sitoo hänet myllyyn.",
-                "Innostuneesti: se on hänen intohimonsa."
+                "Hän ei erityisemmin nauti siitä.",
+                "Hänen olisi vaikea luopua siitä.",
+                "Hän pitää sitä kunnia-asiana."
               ],
               "correct_index": 0,
-              "evidence_fi": "en minä nyt sillä viisiin, että tätä työtä varsinaisesti himoitsisin",
-              "why_uk": "Не захоплення й не образа: робив, бо треба було. Про те, що робота його не тримає, він каже прямо."
+              "evidence_fi": "en minä nyt sillä viisiin, että tätä työtä varsinaisesti himoitsisin tai nauttisin hirvittävän paljon",
+              "why_uk": "Він прямо каже, що робота його нічим не прив'язує і великої втіхи не дає. Робить, бо більше нікому."
             },
             {
               "kind": "reason",
-              "fi": "Miksi myllyn myymistä ei tarvitse harkita?",
+              "fi": "Miksi mylly ei vaihda omistajaa?",
               "options_fi": [
-                "Mylly on luvattu sukulaisille.",
-                "Kukaan ei ole kysynyt sitä.",
-                "Myllystä saisi liian vähän rahaa."
+                "Hinnasta ei ole päästy sopuun.",
+                "Siitä ei ole tullut kyselyjä.",
+                "Puhuja ei halua myydä vieraalle."
               ],
               "correct_index": 1,
               "evidence_fi": "ei ainakaan kukkaan kysele",
-              "why_uk": "Немає ні покупців, ні орендарів: ніхто навіть не питає."
+              "why_uk": "Немає ні покупців, ні орендарів: ніхто навіть не питає. Тож і про ціну ні з ким говорити."
             }
           ],
           "place": {
@@ -785,8 +785,8 @@
       },
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-asenne",
-        "content_hash": "sha256:7c80d0eb03ecd73993bc84ea5553f92409c18acdcdb1e2d6ccc97e13688cd3f5"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:2cbaa6e018ed533bca4544e1ab3b286f753413960c551ae03e119c72739ca45b"
       }
     },
     {
@@ -820,39 +820,39 @@
         "questions": [
           {
             "kind": "gist",
-            "fi": "Mikä puhujan mielestä on vaikeinta?",
+            "fi": "Mistä koulun järjestelyistä puhuja antaa esimerkin?",
             "options_fi": [
-              "Että oppilaat ovat keskenään erilaisia",
-              "Että työparin kanssa on usein eri mieltä",
-              "Että käytännön järjestelyt eivät tue työtä"
+              "Yhteisestä suunnitteluajasta",
+              "Luokkahuoneiden koosta",
+              "Opettajien lukujärjestyksistä"
             ],
             "correct_index": 2,
-            "evidence_fi": "käytännön järjestelyt mahdollistais sen yhteisopettajuuden",
-            "why_uk": "Ідеться про розклад і про підтримку школи, а не про учнів чи колегу."
+            "evidence_fi": "esimerkiksi lukujärjestyksillä on iso merkitys",
+            "why_uk": "Приклад — розклад: якщо уроки в різний час і змінити їх не можна, викладати разом важко."
           },
           {
             "kind": "stance",
-            "fi": "Millä sävyllä puhuja arvostelee?",
+            "fi": "Mitä puhuja ajattelee koulun järjestelyistä?",
             "options_fi": [
-              "Suoraan: hän syyttää koulun johtoa.",
-              "Varovasti: hän ei nimeä syyllistä.",
-              "Leikkisästi: hän ei ole tosissaan."
+              "Ne muuttuvat hänestä liian usein.",
+              "Ne auttavat hänestä liian vähän.",
+              "Ne maksavat hänestä liian paljon."
             ],
             "correct_index": 1,
-            "evidence_fi": "sitä jaksamista ei kuitenkaan välttämättä enää siihen oo",
-            "why_uk": "Критика є, але пом'якшена: «якщо», «ніби», «не обов'язково». Винних ніхто не називає."
+            "evidence_fi": "se oli ihan poikkeuksellista sillon viime vuonna, että me saatiin sen matikan tunti järjestettyä",
+            "why_uk": "Навіть один спільний урок математики вдалося влаштувати лише як виняток. Отже, розклад і порядки в школі спільному викладанню мало допомагають."
           },
           {
             "kind": "reason",
-            "fi": "Mitä hän vihjaa opettajien jaksamisesta?",
+            "fi": "Mikä vie puhujan mukaan opettajien voimia?",
             "options_fi": [
-              "Voimat kuluvat muuhun kuin yhteiseen työhön.",
-              "Yhteinen työ väsyttää enemmän kuin tavallinen.",
-              "Voimia olisi, jos palkka olisi parempi."
+              "Muut tehtävät",
+              "Vilkkaat ryhmät",
+              "Pitkät päivät"
             ],
             "correct_index": 0,
             "evidence_fi": "jos aikaa käytetään paljon tavallaan muihin asioihin",
-            "why_uk": "Час і сили йдуть на інше, тож на спільні уроки їх може не лишитися, хоч користь від них є."
+            "why_uk": "Час іде на інші справи, тож на спільні уроки снаги вже може не бути. Про галасливі класи чи довгі дні не сказано."
           }
         ],
         "place": {
@@ -950,39 +950,39 @@
           "questions": [
             {
               "kind": "gist",
-              "fi": "Mistä puhuja antaa esimerkin?",
+              "fi": "Mitä puhuja kertoo säädösten hyvistä puolista?",
               "options_fi": [
-                "Viljan kylvämisestä",
-                "Viljan kuivaamisesta",
-                "Viljan myymisestä"
+                "Hän antaa niistä esimerkin tilalta.",
+                "Hän mainitsee ne mutta ei avaa niitä.",
+                "Hän ei mainitse niitä sanallakaan."
               ],
               "correct_index": 1,
-              "evidence_fi": "tämä viljan kuivaaminen",
-              "why_uk": "Приклад один: як висушити зерно в сушарні, де сушать і звичайне."
+              "evidence_fi": "omat hyvät ja huonot puolensa",
+              "why_uk": "Сказано, що є і добре, і погане, але приклад наведено лише поганого — сушіння зерна. Це м'який спосіб критикувати."
             },
             {
               "kind": "stance",
-              "fi": "Mitä mieltä puhuja on säädöksistä?",
+              "fi": "Mikä säädöksissä on puhujan mielestä huonoa?",
               "options_fi": [
-                "Ne ovat selkeitä ja hyviä.",
-                "Ne ovat turhia ja vanhoja.",
-                "Ne ovat osin liian jäykkiä."
+                "Ne muuttuvat liian usein.",
+                "Ne tulevat liian kalliiksi.",
+                "Ne joustavat liian vähän."
               ],
               "correct_index": 2,
               "evidence_fi": "vähän kaipais joustavuutta",
-              "why_uk": "Спершу обережно: є і добре, і погане. Далі — чого бракує: гнучкості. Скасувати правила не просить."
+              "why_uk": "Є і добре, і погане, а бракує «joustavuutta» — гнучкості. Про часті зміни чи витрати не сказано."
             },
             {
               "kind": "reason",
-              "fi": "Mikä esimerkissä on hankalaa?",
+              "fi": "Mikä esimerkissä tekee työstä hankalaa?",
               "options_fi": [
-                "Lupa maksaa liian paljon",
-                "Papereita tarvitaan liian monta",
-                "Tarkastaja käy liian usein"
+                "Sopivan ajan löytäminen",
+                "Asiakirjojen määrä",
+                "Koneiden puhdistaminen"
               ],
               "correct_index": 1,
               "evidence_fi": "aika monen paperin soppa",
-              "why_uk": "Щоб зробити все законно, треба багато паперів — «суп із паперів»."
+              "why_uk": "«Monen paperin soppa» — «суп із паперів»: щоб зробити все законно, їх треба багато."
             }
           ],
           "place": {
@@ -1052,8 +1052,8 @@
       },
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-asenne",
-        "content_hash": "sha256:374e986ff2a65865dab11803d76d5e6741846da2b903ae0bde621f14e0ea2200"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:a9a7c87c44be06ca70b2b342a15aa55430e6f9c5f548147782a2e802d38d5059"
       }
     },
     {
@@ -1092,39 +1092,39 @@
         "questions": [
           {
             "kind": "gist",
-            "fi": "Mistä puhujat kertovat?",
+            "fi": "Miten Samulin tapa toimia vaikutti puhujaan?",
             "options_fi": [
-              "Miksi he vaihtoivat työpaikkaa",
-              "Miten oppilaat jaettiin ryhmiin",
-              "Millaista uuden työn alku oli"
+              "Hän kaipasi välillä selvempiä neuvoja.",
+              "Hän oppi seuraamaan ohjeita tarkasti.",
+              "Hän alkoi luottaa omaan työhönsä."
             ],
             "correct_index": 2,
-            "evidence_fi": "syksyn alotusta uuessa työpaikassa",
-            "why_uk": "Перша осінь на новій роботі й те, як допомагав колега."
+            "evidence_fi": "Siinä sai myös itellesä semmosta varmuutta siihen omaan työhön ja tekemiseen",
+            "why_uk": "«Sai varmuutta» — з'явилася впевненість у власній роботі. Порад не бракувало: на запитання Samuli завжди відповідав."
           },
           {
             "kind": "stance",
-            "fi": "Miten puhujat suhtautuvat Samuliin?",
+            "fi": "Mitä puhuja arvostaa Samulin tavassa toimia?",
             "options_fi": [
-              "Varovasti: hän ei osannut neuvoa.",
-              "Ärtyneinä: hän vahti heitä liikaa.",
-              "Kiitollisina: hän luotti heihin."
+              "Sitä, että hän auttoi paperitöissä",
+              "Sitä, että hän antoi valmiit säännöt",
+              "Sitä, että hän ei vahtinut vierestä"
             ],
             "correct_index": 2,
-            "evidence_fi": "Samuli antaa mun ite myös tehä",
-            "why_uk": "Колега не стояв над душею, а давав робити по-своєму, і від цього додавалося впевненості."
+            "evidence_fi": "Samuli ei oo koko ajan niskan takana varmistelemassa",
+            "why_uk": "«Niskan takana» — стояти над душею: Samuli цього не робив. Готових правил він теж не давав: казав свою думку, але не як єдину правильну."
           },
           {
             "kind": "reason",
-            "fi": "Mitä puhuja vihjaa lopussa?",
+            "fi": "Miten Samulilla oli tapana vastata kysymyksiin?",
             "options_fi": [
-              "Samulin tapa vie liikaa aikaa.",
-              "Jos joku määräilisi, työ ei sujuisi.",
-              "Yksi oikea tapa olisi helpompi."
+              "Hän kertoi, miten asia on ennen hoidettu.",
+              "Hän kertoi oman kantansa yhtenä vaihtoehtona.",
+              "Hän pyysi kysyjää miettimään vastausta ensin itse."
             ],
             "correct_index": 1,
-            "evidence_fi": "Ehkei homma toimisikaan, jos ois joku",
-            "why_uk": "«Може, й не вийшло б, якби хтось казав: лише так» — тобто добре, що Samuli не такий."
+            "evidence_fi": "ei oo kuitenkaan semmosta yksiselitteistä yhtä oikeaa vaihtoehtoa",
+            "why_uk": "Відповідь була завжди: «я думаю так», але з додатком, що єдиного правильного рішення немає."
           }
         ],
         "place": {
@@ -1217,39 +1217,39 @@
           "questions": [
             {
               "kind": "gist",
-              "fi": "Miten leivän myynti kehittyi?",
+              "fi": "Mitä puhuja arvostaa Tiinassa?",
               "options_fi": [
-                "Ensin isoon kauppaan, sitten puotiin",
-                "Ensin ulkomaille, sitten kotimaahan",
-                "Ensin puotiin, sitten isoon kauppaan"
+                "Tarkkuutta",
+                "Rehellisyyttä",
+                "Iloisuutta"
               ],
               "correct_index": 2,
-              "evidence_fi": "kunnes sitten tämä ensimmäisenä kauppana Prisma",
-              "why_uk": "Спершу хліб возили до сільської крамниці, а першим великим магазином стала Prisma."
+              "evidence_fi": "Hän oli jotenkin niin iloinen ja positiivinen ihminen",
+              "why_uk": "Tiina запам'яталася веселою й світлою людиною, тому її й порівняно із сонцем. Про точність чи чесність не сказано."
             },
             {
               "kind": "stance",
-              "fi": "Miten puhuja suhtautuu Tiinaan?",
+              "fi": "Mitä puhuja sanoo suhteestaan Tiinaan?",
               "options_fi": [
-                "Varauksella: Tiina oli liian puhelias.",
-                "Kohteliaasti: Tiina on hyvä työntekijä.",
-                "Lämpimästi: Tiina toi taloon iloa."
+                "Se lämpeni vähitellen.",
+                "Se liittyy lähinnä työhön.",
+                "Se oli lämmin heti alusta."
               ],
               "correct_index": 2,
-              "evidence_fi": "aurinko tuli tupaan",
-              "why_uk": "Про роботу тут ні слова: Tiina увійшла, наче сонце, і це сонце світить досі."
+              "evidence_fi": "jo sillon tuntu, että aurinko tuli tupaan",
+              "why_uk": "Уже з першого приходу Tiina здалося, що до хати зайшло сонце, і це тепло триває досі."
             },
             {
               "kind": "reason",
-              "fi": "Mitä puhuja vihjaa alkuvuosista?",
+              "fi": "Mitä puhuja ei olisi alkuvuosina uskonut?",
               "options_fi": [
-                "Leipä oli silloin parempaa.",
-                "Menestys ei ollut itsestään selvä.",
-                "Työtä oli silloin vähemmän."
+                "Että työ vie näin paljon aikaa",
+                "Että toiminta sujuu näin hyvin",
+                "Että Tiina viihtyy näin pitkään"
               ],
               "correct_index": 1,
               "evidence_fi": "ei sillon varmaan alkuvuosina ois uskonu",
-              "why_uk": "У перші роки вона й сама не повірила б, що все піде так добре."
+              "why_uk": "Не вірилося, що справа піде так добре. З Tiina, навпаки, вже з першого дня було радісно, і здивування тут немає."
             }
           ],
           "place": {
@@ -1305,8 +1305,8 @@
       },
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-asenne",
-        "content_hash": "sha256:798c8c7acd2919f3ffe9ee81b34a8d9ed0aa98d14cfccef8618e0eb43da62f85"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:1b6dfc648880e427e14e902724abddf1d99bb8d57b0087ca00f08621ff1580f2"
       }
     },
     {
@@ -1345,39 +1345,39 @@
         "questions": [
           {
             "kind": "gist",
-            "fi": "Mistä puhuja kertoo?",
+            "fi": "Miten puhuja päätyi leipuriksi?",
             "options_fi": [
-              "Miten hän aloitti leipomisen",
-              "Miten leipomo muutti koululle",
-              "Miten hän opetti leipomista"
+              "Muut ehdottivat sitä hänelle.",
+              "Hän haki avointa leipurin paikkaa.",
+              "Hän oli oppinut työn kotona."
             ],
             "correct_index": 0,
-            "evidence_fi": "rupeisitko leipomaan",
-            "why_uk": "Від першої пропозиції до роботи на кухні: як людина стала пекаркою."
+            "evidence_fi": "rupesivat ehottelemaan mulle",
+            "why_uk": "Наприкінці дев'яностих інші почали пропонувати: чи не спробувати пекти. Ідея була не її власна."
           },
           {
             "kind": "stance",
-            "fi": "Miten puhujan asenne muuttui?",
+            "fi": "Miten puhujan suhde leipomiseen muuttui?",
             "options_fi": [
-              "Ensin hän innostui, sitten hän väsyi.",
-              "Ensin hän epäröi, sitten hän luopui.",
-              "Ensin hän kieltäytyi, sitten hän innostui."
+              "Ensin se jännitti, sitten siitä tuli tavallista.",
+              "Ensin se innosti, sitten se alkoi väsyttää.",
+              "Ensin se oli liian raskasta, sitten se innosti."
             ],
             "correct_index": 2,
             "evidence_fi": "sillon minä innostuin sitte siitä",
-            "why_uk": "Спершу «я за це не візьмуся», а коли з'явилися піч і машина — захопилася."
+            "why_uk": "Замісивши тісто руками, пекарка відмовилася так працювати. Захоплення прийшло, коли з'явилися електропіч і тістоміс."
           },
           {
             "kind": "reason",
-            "fi": "Mikä sai hänet muuttamaan mielensä?",
+            "fi": "Mitä ilman puhuja ei olisi ryhtynyt leipomaan?",
             "options_fi": [
-              "Leivästä luvattiin hyvä palkka.",
-              "Toinen leipuri tuli auttamaan.",
-              "Raskain osa siirtyi koneille."
+              "Omaa keittiötä",
+              "Toista leipuria",
+              "Sopivia koneita"
             ],
             "correct_index": 2,
             "evidence_fi": "Kaisa sai hommattua näitä vehkeitä siihen, eli sähköuunin ja alustuskoneen",
-            "why_uk": "Електрична піч і тістомісильна машина: місити руками більше не треба."
+            "why_uk": "Умова була ясна: не місити руками й не пекти в дров'яній печі. Коли Kaisa дістала електропіч і тістоміс, справа пішла."
           }
         ],
         "place": {
@@ -1470,39 +1470,39 @@
           "questions": [
             {
               "kind": "gist",
-              "fi": "Mitä myllylle puhujan mukaan käy?",
+              "fi": "Mitä puhuja sanoo myllyn tulevaisuudesta?",
               "options_fi": [
-                "Se lopettaa joskus lähivuosina.",
-                "Se saa pian uudet kivet.",
-                "Se siirtyy uudelle myllärille."
+                "Aikaa on vielä joitakin vuosia.",
+                "Nuorempi tekijä on jo tulossa.",
+                "Viimeinen vuosi on jo alkanut."
               ],
               "correct_index": 0,
               "evidence_fi": "No, se ei oo kovin pitkä",
-              "why_uk": "Жорна зітруться, нових немає де взяти, і наступника теж немає."
+              "why_uk": "Майбутнє «не дуже довге»: камені ще кілька років витримають, а потім — кінець. Наступника немає, але й останнім цей рік не названо."
             },
             {
               "kind": "stance",
-              "fi": "Miten puhuja puhuu myllyn tulevaisuudesta?",
+              "fi": "Mistä puhuja vitsailee lopuksi?",
               "options_fi": [
-                "Vihaisesti: hän syyttää muita.",
-                "Toiveikkaasti: hän odottaa apua.",
-                "Tyynesti: hän jopa vitsailee."
+                "Omista tuloistaan",
+                "Omasta kuulostaan",
+                "Omasta jaksamisestaan"
               ],
               "correct_index": 2,
               "evidence_fi": "jos ei tuossa lopu miehet ennen sitä",
-              "why_uk": "«Якщо раніше не скінчаться чоловіки» — жарт про себе: він може не витримати раніше, ніж жорна."
+              "why_uk": "«Якщо раніше не скінчаться чоловіки» — жарт про себе: сили можуть вичерпатися ще раніше, ніж зупиниться млин."
             },
             {
               "kind": "reason",
-              "fi": "Miksi uusia kiviä on vaikea saada?",
+              "fi": "Mikä pysäyttää myllyn puhujan mukaan viimeistään?",
               "options_fi": [
-                "Niiden tuonti on kielletty.",
-                "Niiden hinta on noussut.",
-                "Niiden tekijä on lopettanut."
+                "Viljan puute",
+                "Puhujan ikä",
+                "Kivien kuluminen"
               ],
               "correct_index": 2,
-              "evidence_fi": "on lopettanu sen homman",
-              "why_uk": "Майстер, який робив останню пару, більше цим не займається, а інших у Фінляндії мірошник не знає."
+              "evidence_fi": "sitten kun tämä kivipari loppuu, niin sitten viimestään loppuu jauhanta",
+              "why_uk": "«Viimestään» — щонайпізніше: коли зітруться ці жорна, млин стане, бо нових узяти ніде. Сам мірошник може не витримати й раніше, але це не остання межа."
             }
           ],
           "place": {
@@ -1563,8 +1563,8 @@
       },
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-asenne",
-        "content_hash": "sha256:bd81f1b1722c81b9ba799b84abe21ae12ea1ce9d2f24832415df64869776ee40"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:223ac292c9406cbc3f3eafb106817d525ddb50b9486cbdb0bb7083eb292106bd"
       }
     },
     {
@@ -1603,39 +1603,39 @@
         "questions": [
           {
             "kind": "gist",
-            "fi": "Mikä puhujan työssä on raskainta?",
+            "fi": "Mitä puhuja sanoo pitkistä työpäivistä?",
             "options_fi": [
-              "Pitkät päivät kiireisinä aikoina",
-              "Huoli siitä, riittävätkö rahat",
-              "Työn yksitoikkoisuus talvella"
+              "Hän jaksaa niitä pari peräkkäin.",
+              "Hän on tottunut niihin vuosissa.",
+              "Hän väsyy jo ensimmäisen jälkeen."
             ],
             "correct_index": 0,
-            "evidence_fi": "pitkäksi venyvät päivät",
-            "why_uk": "Навесні й восени — на тракторі з ранку до вечора, часом майже без сну."
+            "evidence_fi": "Yhen, kaks päivää jaksaa pitkästikin tehä vaikka ilman yöunia",
+            "why_uk": "День чи два можна працювати довго, навіть без сну. Важко стає, коли так триває далі."
           },
           {
             "kind": "stance",
-            "fi": "Miten puhuja suhtautuu työhönsä?",
+            "fi": "Mikä puhujasta on työssä parasta?",
             "options_fi": [
-              "Se väsyttää, eikä se palkitse.",
-              "Se väsyttää, mutta se palkitsee.",
-              "Se on kevyttä, kun siihen tottuu."
+              "Vapaus päättää omista päivistä",
+              "Kiitos, joka tulee ostajilta",
+              "Työskentely ulkona luonnossa"
             ],
             "correct_index": 1,
-            "evidence_fi": "aina se on mukavaa ja antaa lisää voimia",
-            "why_uk": "Важко, і про це сказано прямо. Але добрий урожай і слова покупців дають сили робити далі."
+            "evidence_fi": "Paras palaute on sitten vielä, kun se tullee sieltä asiakkaalta asti",
+            "why_uk": "Тішать добрий урожай і слова пекарів, але «paras palaute» — найкращий відгук — той, що приходить від покупця. Він додає сили працювати далі."
           },
           {
             "kind": "reason",
-            "fi": "Mikä auttaa häntä jaksamaan?",
+            "fi": "Miksi perheen kanssa oleminen on puhujalle tärkeää kiireen aikana?",
             "options_fi": [
-              "Apu naapureilta",
-              "Aika perheen kanssa",
-              "Harrastus illalla"
+              "Perhe muistuttaa häntä levosta.",
+              "Perhe auttaa häntä jaksamaan.",
+              "Perhe auttaa häntä tilan töissä."
             ],
             "correct_index": 1,
-            "evidence_fi": "Kun siinä vähän kerkee niitten kanssa olla",
-            "why_uk": "Навіть у найгарячішу пору він знаходить трохи часу для рідних, і тоді витримати легко."
+            "evidence_fi": "se pittää jollain tavalla järjissään sitten sillonkin pahimman kiireenkin aikaan",
+            "why_uk": "«Pitää järjissään» — не дає збожеволіти: трохи часу з рідними, і найгарячішу пору легше витримати."
           }
         ],
         "place": {
@@ -1733,39 +1733,39 @@
           "questions": [
             {
               "kind": "gist",
-              "fi": "Millaista leipomotyö puhujan mielestä on?",
+              "fi": "Miten puhuja kuvaa leipomista?",
               "options_fi": [
-                "Helppoa mutta yksinäistä",
-                "Yksitoikkoista mutta kevyttä",
-                "Vaihtelevaa mutta fyysistä"
+                "Se näyttää vaikealta mutta on helppoa.",
+                "Se näyttää rauhalliselta mutta on kiireistä.",
+                "Se näyttää yksitoikkoiselta mutta on vaihtelevaa."
               ],
               "correct_index": 2,
-              "evidence_fi": "joka taikina erilainen",
-              "why_uk": "Кожне тісто інше, тож не нудно. А мішки й діжі важкі."
+              "evidence_fi": "Vaikka se vaikuttaa, että se on yksitoikkosta, mutta ei se sitä oo",
+              "why_uk": "Збоку робота здається одноманітною, але кожне тісто й кожне борошно інші. Про поспіх чи легкість не йдеться."
             },
             {
               "kind": "stance",
-              "fi": "Miten hän suhtautuu aikaisiin aamuihin?",
+              "fi": "Mitä puhuja toivoisi leivän ostajilta?",
               "options_fi": [
-                "Hän valittaa tosissaan ja etsii muuta työtä.",
-                "Hän valittaa leikillään mutta hyväksyy ne.",
-                "Hän nauttii niistä eikä valita lainkaan."
+                "Että he maksaisivat leivästä enemmän",
+                "Että he söisivät leipänsä myöhemmin",
+                "Että he tilaisivat leipänsä ajoissa"
               ],
               "correct_index": 1,
               "evidence_fi": "ois ihan kiva, jos ihmiset haluais lämmintä leipää vasta puolenpäivän aikaan",
-              "why_uk": "Бажання жартівливе: хай би люди хотіли теплого хліба лише опівдні. А далі — «зате» є й користь."
+              "why_uk": "Напівжартома: якби люди хотіли теплого хліба аж опівдні, не треба було б вставати о четвертій."
             },
             {
               "kind": "reason",
-              "fi": "Mitä hyötyä hän näkee aikaisessa herätyksessä?",
+              "fi": "Miksi puhujalle riittää vapaa-ajalla lenkkeily?",
               "options_fi": [
-                "Päivästä jää aikaa muuhun.",
-                "Leipä ehtii jäähtyä kunnolla.",
-                "Matkalla töihin ei ole ruuhkaa."
+                "Työ kasvattaa jo voimaa.",
+                "Muuhun ei jää aikaa.",
+                "Kuntosali maksaa liikaa."
               ],
               "correct_index": 0,
-              "evidence_fi": "siinä on sitte päivää jälellä tehä kaikkee muuta",
-              "why_uk": "Рано встала — рано закінчила, і решта дня вільна."
+              "evidence_fi": "ei tarvi välttämättä punttisalille lähteä",
+              "why_uk": "На роботі доводиться піднімати важкі мішки й діжі, тож тренажерна зала не потрібна. А часу після роботи якраз лишається чимало."
             }
           ],
           "place": {
@@ -1821,8 +1821,8 @@
       },
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-asenne",
-        "content_hash": "sha256:a617268651d8490fc0025d7ccb5bd9bc831ecf176540b9bddbac1163fdf18d14"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:4a33808fd4c9396adea706d2c2e3b51a869c35bafb6ada1ace5f1ce88c2fb8a4"
       }
     },
     {
@@ -1861,39 +1861,39 @@
         "questions": [
           {
             "kind": "gist",
-            "fi": "Miten leipä myy kaupassa?",
+            "fi": "Miksi leipä on johtajan mukaan kaupalle tärkeä tuote?",
             "options_fi": [
-              "Se häviää halvemmille leiville.",
-              "Se myy lähinnä kesällä.",
-              "Se on kaupan kärkituotteita."
+              "Se tuo kauppaan uusia asiakkaita.",
+              "Se säilyy hyllyssä muita pitempään.",
+              "Siitä kertyy kaupalle paljon rahaa."
             ],
             "correct_index": 2,
-            "evidence_fi": "merkittävin yksittäinen tuote",
-            "why_uk": "У грошах це найвагоміший окремий товар, перше або друге місце серед свого виду хліба."
+            "evidence_fi": "euromääräisesti puhutaan ykkös-kakkossijasta",
+            "why_uk": "Він щоразу каже «euromääräisesti» — у грошах: за виторгом цей хліб на першому-другому місці серед житніх. Про нових покупців чи термін зберігання не сказано."
           },
           {
             "kind": "stance",
-            "fi": "Millaisena johtaja haluaa esittää kaupan osuuden?",
+            "fi": "Mitä johtaja sanoo kaupan omasta osuudesta?",
             "options_fi": [
-              "Kohtuullisena: kauppa ei ahnehdi.",
-              "Liian pienenä: kauppa tekee tappiota.",
-              "Suurena: kauppa kantaa kaikki riskit."
+              "Kauppa voisi ottaa enemmänkin.",
+              "Kauppa ottaa saman kuin muista.",
+              "Kauppa jää itse tappiolle."
             ],
             "correct_index": 0,
             "evidence_fi": "me emme ota tässä tuotteessa sitä viimeistä katetta",
-            "why_uk": "Він каже: своє беремо, але не до останнього цента. Так боронять себе від закиду, хоч закиду ніхто й не робив."
+            "why_uk": "Своє магазин бере, але «останнього» прибутку з цього хліба не вичавлює. Про збитки він не говорить."
           },
           {
             "kind": "reason",
-            "fi": "Mitä hän myöntää puhuessaan euroista?",
+            "fi": "Mitä johtaja sanoo leivän hinnasta?",
             "options_fi": [
-              "Tekijälle maksetaan liian vähän.",
-              "Kauppakin tarvitsee leivän tuottoa.",
-              "Leivän hintaa on jo laskettu."
+              "Hän arvelee, että se nousee pian.",
+              "Hän myöntää, että se on korkea.",
+              "Hän lupaa, että se laskee vielä."
             ],
             "correct_index": 1,
-            "evidence_fi": "euroilla me kaikki eletään tässä asiassa",
-            "why_uk": "«Усі ми тут живемо з цих грошей» — отже, і магазин. Далі він каже, що ці гроші йдуть і на витрати магазину."
+            "evidence_fi": "kalliimpi kuin nämä massatuotteet",
+            "why_uk": "Він прямо визнає, що хліб помітно дорожчий за масовий. Про майбутні зміни ціни не говорить."
           }
         ],
         "place": {
@@ -1977,39 +1977,39 @@
           "questions": [
             {
               "kind": "gist",
-              "fi": "Mistä puhuja haluaa muistuttaa?",
+              "fi": "Mitä puhuja toivoo leivän ostajilta?",
               "options_fi": [
-                "Miten raskasta viljelijän työ on",
-                "Miten harva enää viljelee viljaa",
-                "Miten vähän viljelijä leivästä saa"
+                "Että he ostaisivat leipää suoraan tilalta",
+                "Että he hyväksyisivät korkeamman hinnan",
+                "Että he miettisivät, kenelle raha menee"
               ],
               "correct_index": 2,
-              "evidence_fi": "siinä on ehkä viis prosenttia sitä viljelijän osuutta",
-              "why_uk": "З ціни хліба фермерові дістається, за його словами, десь п'ять відсотків."
+              "evidence_fi": "Jos asiakas muistas, että kun leivän ostaa, niin siinä on ehkä viis prosenttia sitä viljelijän osuutta siinä leivässä",
+              "why_uk": "«Jos asiakas muistas» — якби ж покупець пам'ятав, що фермерові дістається десь п'ять відсотків. Платити більше мовець не просить."
             },
             {
               "kind": "stance",
-              "fi": "Mitä mieltä puhuja on viljelijöiden moittimisesta?",
+              "fi": "Mistä viljelijöitä puhujan mukaan moititaan?",
               "options_fi": [
-                "Se on hänestä aiheellista.",
-                "Se on hänestä epäreilua.",
-                "Se on hänestä harvinaista."
+                "Liian suurista tuista",
+                "Liian kovista hinnoista",
+                "Liian hitaista muutoksista"
               ],
               "correct_index": 1,
-              "evidence_fi": "Jos asiakas muistas",
-              "why_uk": "«Якби ж покупець пам'ятав…» — тобто докоряють, бо не знають, скільки насправді має фермер."
+              "evidence_fi": "ne riistää hirmu hinnat siinä leivässä",
+              "why_uk": "Кажуть, ніби фермери деруть за хліб страшні гроші. Мовець із цим не згоден: їхня частка в ціні мала."
             },
             {
               "kind": "reason",
-              "fi": "Millä hän perustelee kantansa?",
+              "fi": "Mitä tapahtuisi, jos viljelijä luopuisi omasta osuudestaan?",
               "options_fi": [
-                "Viljelijän koneet maksavat paljon.",
-                "Leipä on muualla vielä kalliimpaa.",
-                "Ilmainen vilja ei juuri laskisi hintaa."
+                "Leipä halpenisi selvästi.",
+                "Kauppa ottaisi rahat itselleen.",
+                "Hinta tuskin muuttuisi."
               ],
               "correct_index": 2,
-              "evidence_fi": "niin ei se hirviin paljon se leipä halpene",
-              "why_uk": "Навіть якби фермер віддав зерно задарма, хліб майже не подешевшав би: решту ціни складає інше."
+              "evidence_fi": "ei se hirviin paljon se leipä halpene",
+              "why_uk": "Навіть якби фермер віддав свою частку задарма, хліб майже не подешевшав би: решту ціни складає інше. Цим мовець захищає фермерів."
             }
           ],
           "place": {
@@ -2070,8 +2070,8 @@
       },
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-asenne",
-        "content_hash": "sha256:c37a79a0cffc446b3b9d5c62f4e85cbd420d5be5bc15234bb34b7ea6eb01eec5"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:555850808aa2920efb1dcb8635009753f8e4e47b82f0b0a9c75f6ea7c1c88eeb"
       }
     }
   ]

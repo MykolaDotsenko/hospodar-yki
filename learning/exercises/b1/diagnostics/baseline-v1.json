@@ -13,31 +13,31 @@
     "questions": [
       {
         "id": "d-r1",
-        "prompt_fi": "Mikä muuttuu marraskuussa?",
+        "prompt_fi": "Minä päivänä kielikahvila oli ennen marraskuuta?",
         "options": [
-          "Tapaamispaikka",
-          "Tapaamispäivä",
-          "Osallistumismaksu"
+          "Maanantaina",
+          "Keskiviikkona",
+          "Torstaina"
         ],
         "correct_index": 1,
-        "explanation_uk": "Змінюється день із середи на понеділок."
+        "explanation_uk": "Раніше збиралися по середах («keskiviikkoisin»). Понеділок — це новий день."
       },
       {
         "id": "d-r2",
-        "prompt_fi": "Mitä osallistujalta vaaditaan?",
+        "prompt_fi": "Mihin aikaan kielikahvila päättyy?",
         "options": [
-          "Ennakkoilmoittautuminen",
-          "Täydellinen kielitaito",
-          "Ei kumpaakaan näistä"
+          "Kello 17.30",
+          "Kello 18",
+          "Kello 18.30"
         ],
         "correct_index": 2,
-        "explanation_uk": "Не вимагається ні реєстрація, ні ідеальна фінська."
+        "explanation_uk": "Зустрічі тривають «kello 17–18.30», тобто закінчуються о пів на сьому."
       }
     ],
     "editor_check": {
       "schema": "hospodar-editor-check-v1",
-      "round": "2026-12-19",
-      "content_hash": "sha256:2007e83b256cdc7f6c524ef7c6473dd1f072d2621c4a56c5f682be829f4f8cc7"
+      "round": "2026-12-25-kysymykset",
+      "content_hash": "sha256:0629943e2e479cc117c5b150d7d96f2f4841d722837f6ee442b418234af84464"
     }
   },
   "listening": {
@@ -71,31 +71,31 @@
     "questions": [
       {
         "id": "d-l1",
-        "prompt_fi": "Mitä asiakas haluaa?",
+        "prompt_fi": "Mitä varten asiakas tarvitsee huoneen?",
         "options": [
-          "Varata huoneen",
-          "Lainata kirjan",
-          "Perua kurssin"
+          "Ryhmän keskustelua varten",
+          "Kokeeseen lukemista varten",
+          "Elokuvan katsomista varten"
         ],
         "correct_index": 0,
-        "explanation_uk": "Потрібна кімната для дискусійної групи."
+        "explanation_uk": "Кімната потрібна для невеликої розмовної групи («keskusteluryhmälle»)."
       },
       {
         "id": "d-l2",
-        "prompt_fi": "Mitä varaukseen tarvitaan?",
+        "prompt_fi": "Mihin aikaan huone on vapaa?",
         "options": [
-          "Maksu etukäteen",
-          "Nimi ja sähköposti",
-          "Passin kopio"
+          "Kello 16–18",
+          "Kello 18–20",
+          "Kello 17–19"
         ],
         "correct_index": 1,
-        "explanation_uk": "Працівник просить ім'я й email."
+        "explanation_uk": "«Kuudesta kahdeksaan» — з шостої до восьмої вечора, тобто 18–20."
       }
     ],
     "editor_check": {
       "schema": "hospodar-editor-check-v1",
-      "round": "2026-12-19",
-      "content_hash": "sha256:02d2d4ee8406d5739ec7781c0632c3da6b53ebd817bd6a51414979b8c9672c24"
+      "round": "2026-12-25-kysymykset",
+      "content_hash": "sha256:477f6e7b408de818f058c9f867f810b8453c839f8908a78ba3bf82f7d5934626"
     }
   },
   "speaking": [

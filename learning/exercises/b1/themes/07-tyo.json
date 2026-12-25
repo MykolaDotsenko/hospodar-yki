@@ -15,28 +15,28 @@
     "questions": [
       {
         "type": "single_choice",
-        "prompt_fi": "Milloin koulutus järjestetään?",
+        "prompt_fi": "Mitä koulutuksen jälkeen tapahtuu?",
         "options": [
-          "Maanantaisin iltapäivällä",
-          "Perjantaisin iltapäivällä",
-          "Maanantaisin aamupäivällä"
+          "Uusia taitoja harjoitellaan pareittain",
+          "Osallistujat tekevät lyhyen kokeen",
+          "Osallistujille annetaan todistus"
         ],
         "correct_index": 0,
-        "explanation_uk": "Навчання відбувається по понеділках після обіду, з 15 до 17 («maanantai-iltapäivänä kello 15–17»).",
-        "evidence_fi": "Koulutus alkaa maanantaina 2. marraskuuta ja jatkuu kolmena maanantai-iltapäivänä kello 15–17",
+        "explanation_uk": "Після навчання нові вміння можна відпрацьовувати вдвох із колегою. Про іспит чи сертифікат не йдеться.",
+        "evidence_fi": "Koulutuksen jälkeen osallistujat voivat harjoitella uusia taitojaan työpareittain",
         "id": "07-tyo-r-q1"
       },
       {
         "type": "single_choice",
-        "prompt_fi": "Mitä osallistujan pitää tehdä ennen koulutusta?",
+        "prompt_fi": "Miten koulutus järjestetään?",
         "options": [
-          "Maksaa osallistumismaksu",
-          "Ilmoittautua henkilöstöosastolle",
-          "Valita itselleen työpari"
+          "Yhtenä pitkänä työpäivänä",
+          "Muutamana iltapäivänä",
+          "Kolmena aamuna peräkkäin"
         ],
         "correct_index": 1,
-        "explanation_uk": "Потрібно надіслати заявку до відділу кадрів («henkilöstöosastolle»).",
-        "evidence_fi": "Ilmoittautumiset pyydetään lähettämään henkilöstöosastolle viimeistään perjantaina",
+        "explanation_uk": "Навчання йде по понеділках після обіду, з 15 до 17, а не вранці й не одним днем.",
+        "evidence_fi": "jatkuu kolmena maanantai-iltapäivänä kello 15–17",
         "id": "07-tyo-r-q2"
       }
     ],
@@ -44,8 +44,8 @@
     "kind": "reading_comprehension",
     "editor_check": {
       "schema": "hospodar-editor-check-v1",
-      "round": "2026-12-23-vaihtoehdot",
-      "content_hash": "sha256:7a31dc3fd2f395a7b7d16f07463ca10d1ac90c7a97e699c959ceb322d1f4062a"
+      "round": "2026-12-25-kysymykset",
+      "content_hash": "sha256:f4a41709bc6e1fd979183bf2f8141f9e5230014dc64797d0577ff41034214b65"
     }
   },
   "listening": {
@@ -79,15 +79,15 @@
     "questions": [
       {
         "type": "single_choice",
-        "prompt_fi": "Minkä vuoron ensimmäinen puhuja haluaa vaihtaa?",
+        "prompt_fi": "Jos vaihto onnistuu, mihin aikaan ensimmäinen puhuja on töissä perjantaina?",
         "options": [
-          "Aamuvuoron",
-          "Iltavuoron",
-          "Yövuoron"
+          "Kahdesta kymmeneen",
+          "Kahdeksasta neljään",
+          "Kymmenestä kuuteen"
         ],
         "correct_index": 1,
-        "explanation_uk": "Той, хто просить помінятися, каже, що має вечірню зміну з 14 до 22.",
-        "evidence_fi": "Minulla on iltavuoro kahdesta kymmeneen",
+        "explanation_uk": "Після обміну перший співрозмовник бере ранкову зміну колеги: з восьмої до четвертої. З другої до десятої — це його теперішня зміна.",
+        "evidence_fi": "Minulla on aamuvuoro kahdeksasta neljään",
         "id": "07-tyo-l-q1"
       },
       {
@@ -111,8 +111,8 @@
     "recommended_tts_or_recording": "human Finnish voice preferred; browser TTS only if Finnish voice quality verified",
     "editor_check": {
       "schema": "hospodar-editor-check-v1",
-      "round": "2026-12-23-vaihtoehdot",
-      "content_hash": "sha256:1b5f41d05616b1e48e61f9bc0e60f54932b1940a75ca796e12e55a746007ea25"
+      "round": "2026-12-25-kysymykset",
+      "content_hash": "sha256:13fa93ce1aca04c809c562d849ac22e53dad0f7d6119bb27b9647b89c63f11d9"
     }
   },
   "speaking": [

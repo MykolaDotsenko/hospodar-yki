@@ -130,7 +130,7 @@ test("R11-11: after the whole browser is closed and opened again with no network
   await page.goto("./");
   await openExam(page);                    // an open rehearsal in the exam's own store
   await startRehearsal(page);
-  await page.getByLabel("Kellarissa").check();
+  await page.getByLabel("Siirtämään pyykinpesu toiseen aikaan").check();
   await expect(page.getByText("Tallennettu.", { exact: true })).toBeVisible();
   await first.close();                                                                  // the browser process ends
 
@@ -144,6 +144,6 @@ test("R11-11: after the whole browser is closed and opened again with no network
     await expect(page.getByTestId("exam-cycle")).toHaveText("Симуляцію не завершено — відповіді збережено на цьому пристрої.");
     await openExam(page);                                     // the exam code is on the device too
     await expect(page.getByText("Tehtävä 1 / 9")).toBeVisible();
-    await expect(page.getByLabel("Kellarissa")).toBeChecked();                          // with the answer given before the restart
+    await expect(page.getByLabel("Siirtämään pyykinpesu toiseen aikaan")).toBeChecked();                          // with the answer given before the restart
   } finally { await second.close(); }
 });

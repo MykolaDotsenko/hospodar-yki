@@ -27,28 +27,28 @@
       "questions": [
         {
           "type": "single_choice",
-          "prompt_fi": "Miksi Leo muutti paikkakunnalle?",
+          "prompt_fi": "Milloin Leo muutti nykyiselle paikkakunnalleen?",
           "options": [
-            "Opiskelun vuoksi",
-            "Työn vuoksi",
-            "Perheensä vuoksi"
+            "Keväällä",
+            "Kesällä",
+            "Syksyllä"
           ],
           "correct_index": 1,
-          "explanation_uk": "Лео каже «työn takia» — тобто через роботу (те саме, що «työn vuoksi»).",
+          "explanation_uk": "Лео каже «kesällä» — влітку: він переїхав через роботу.",
           "evidence_fi": "Muutin tänne kesällä työn takia",
           "id": "01-mina-ja-taustani-l-q1"
         },
         {
           "type": "single_choice",
-          "prompt_fi": "Missä keskusteluryhmä kokoontuu?",
+          "prompt_fi": "Mitä Leo kuulee Sannalta?",
           "options": [
-            "Kirjastossa",
-            "Kahvilassa",
-            "Koulun ruokalassa"
+            "Torstaisin voi keskustella suomeksi ryhmässä",
+            "Kurssin tunnit pidetään kirjastossa",
+            "Kurssille voi osallistua myös netissä"
           ],
           "correct_index": 0,
-          "explanation_uk": "Санна каже, що група збирається в бібліотеці («kirjastossa»).",
-          "evidence_fi": "meillä on pieni keskusteluryhmä kirjastossa torstaisin",
+          "explanation_uk": "Після курсу щочетверга збирається розмовна група. У бібліотеці проходить саме вона, а не заняття курсу.",
+          "evidence_fi": "Kurssin jälkeen meillä on pieni keskusteluryhmä kirjastossa torstaisin",
           "id": "01-mina-ja-taustani-l-q2"
         }
       ],
@@ -82,8 +82,8 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-22-evidence",
-        "content_hash": "sha256:189ff2d2281f1a391bc41ede0939315b4cda894d0a6ec5afefcd873d6d7c42c3"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:e782d748f75636763b364b6312dd0fdec262c8d4562253329f4fc057d07024dd"
       }
     },
     {
@@ -94,28 +94,28 @@
       "questions": [
         {
           "type": "single_choice",
-          "prompt_fi": "Milloin Nadia muutti Turkuun?",
+          "prompt_fi": "Mitä Nadian uimaharrastuksesta kerrotaan?",
           "options": [
-            "Viime syksynä",
-            "Viime keväänä",
-            "Tammikuussa"
+            "Se ei ole vielä alkanut",
+            "Se alkoi viime syksynä",
+            "Se on tuonut hänelle ystäviä"
           ],
           "correct_index": 0,
-          "explanation_uk": "У першому реченні вказано «viime syksynä».",
-          "evidence_fi": "Nadia muutti Turkuun viime syksynä",
+          "explanation_uk": "Плавати Надя хоче почати лише наступного місяця й ще шукає групу. Друзів вона знайшла в мовному кафе, а восени переїхала.",
+          "evidence_fi": "Ensi kuussa hän haluaa aloittaa uimaharrastuksen",
           "id": "01-mina-ja-taustani-r-q1"
         },
         {
           "type": "single_choice",
-          "prompt_fi": "Miksi kielikahvila on ollut Nadialle hyödyllinen?",
+          "prompt_fi": "Mitä Nadia uskaltaa tehdä nyt, mutta ei uskaltanut aluksi?",
           "options": [
-            "Hän on saanut työn keskustan kahvilasta",
-            "Hän on saanut ystäviä ja rohkeutta puhua",
-            "Hän on löytänyt sieltä sopivan uimaryhmän"
+            "Puhua työkavereiden kanssa",
+            "Pyytää apua kaupassa",
+            "Mennä mukaan uimaryhmään"
           ],
           "correct_index": 1,
-          "explanation_uk": "Мовне кафе («kielikahvila») допомогло знайти друзів та сміливіше говорити фінською.",
-          "evidence_fi": "Hän on saanut kaksi uutta ystävää ja uskaltaa nykyään kysyä neuvoa myös kaupassa",
+          "explanation_uk": "Тепер Надя наважується питати поради і в крамниці. Колег вона знала від початку, а групу для плавання ще шукає.",
+          "evidence_fi": "uskaltaa nykyään kysyä neuvoa myös kaupassa",
           "id": "01-mina-ja-taustani-r-q2"
         }
       ],
@@ -158,8 +158,8 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-vaihtoehdot",
-        "content_hash": "sha256:0e2134e6de499bca81922dec0468dffb6aed430562e1bb2f3a8dc321d3467744"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:86985d4a7e7d0d44c6ee67765cf7ad8ce74e9f3b4c410aa111d133988d028445"
       }
     },
     {
@@ -170,15 +170,15 @@
       "questions": [
         {
           "type": "single_choice",
-          "prompt_fi": "Mikä asunnossa on vialla?",
+          "prompt_fi": "Missä viallinen hana on?",
           "options": [
-            "Lämmitys ei toimi",
-            "Hana vuotaa",
-            "Ikkuna ei mene kiinni"
+            "Keittiössä",
+            "Kylpyhuoneessa",
+            "Pihalla"
           ],
           "correct_index": 1,
-          "explanation_uk": "Мешканець каже: «Hana vuotaa edelleen» — кран досі протікає.",
-          "evidence_fi": "Hana vuotaa edelleen",
+          "explanation_uk": "Майстер телефонує щодо крана у ванній («kylpyhuoneen hanasta»).",
+          "evidence_fi": "Soitan kylpyhuoneen hanasta",
           "id": "02-koti-ja-asuminen-l-q1"
         },
         {
@@ -225,8 +225,8 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-22-evidence",
-        "content_hash": "sha256:9a2c9444e2db7f6fb9eefa298912affec939493befd0616ff402209d446fd73b"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:fdf7d64afc148ce2b8cd3a988844ddc1d6b4f6504062e5d37bb4e0876fdcccfb"
       }
     },
     {
@@ -237,28 +237,28 @@
       "questions": [
         {
           "type": "single_choice",
-          "prompt_fi": "Mihin aikaan vettä ei suunnitelman mukaan tule?",
+          "prompt_fi": "Mihin aikaan asukkaan pitää ottaa yhteyttä huoltoon, jos vettä ei vieläkään tule?",
           "options": [
-            "Kello 9–13",
-            "Kello 9–14",
-            "Kello 13–17"
+            "Kello 14",
+            "Kello 13",
+            "Kello 15"
           ],
           "correct_index": 0,
-          "explanation_uk": "У повідомленні: «kello 9–13».",
-          "evidence_fi": "keskiviikkona 4. marraskuuta kello 9–13. Tänä aikana kylmää ja lämmintä vettä ei tule asuntoihin",
+          "explanation_uk": "Роботи мають тривати з 9 до 13, але звертатися просять, лише якщо води немає до 14-ї.",
+          "evidence_fi": "Mikäli vettä ei tule kello 14 mennessä, ottakaa yhteyttä huoltoyhtiöön",
           "id": "02-koti-ja-asuminen-r-q1"
         },
         {
           "type": "single_choice",
-          "prompt_fi": "Mitä pitää tehdä, jos vettä ei tule vielä kello 14?",
+          "prompt_fi": "Mistä huoltoyhtiön yhteystiedot löytyvät?",
           "options": [
-            "Varata juomavettä astioihin",
-            "Soittaa huoltoyhtiöön",
-            "Odottaa seuraavaan päivään"
+            "Tiedotteen lopusta",
+            "Porraskäytävästä",
+            "Taloyhtiön verkkosivuilta"
           ],
           "correct_index": 1,
-          "explanation_uk": "У повідомленні сказано звернутися до обслуговувальної компанії («huoltoyhtiö»).",
-          "evidence_fi": "Mikäli vettä ei tule kello 14 mennessä, ottakaa yhteyttä huoltoyhtiöön",
+          "explanation_uk": "Контакти висять на дошці оголошень у під'їзді («porraskäytävä»). У самому повідомленні номера немає.",
+          "evidence_fi": "Yhteystiedot löytyvät porraskäytävän ilmoitustaululta",
           "id": "02-koti-ja-asuminen-r-q2"
         }
       ],
@@ -301,8 +301,8 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-vaihtoehdot",
-        "content_hash": "sha256:39cf384fe1313f3bd33e65879968de55f67cd626b702872224a62641fb2d6e33"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:1f751db108b8e284f73379e1989c127877b02a18e6ed3c3c65875abe3016afdf"
       }
     },
     {
@@ -313,28 +313,28 @@
       "questions": [
         {
           "type": "single_choice",
-          "prompt_fi": "Mitä asiakas oli tilannut?",
+          "prompt_fi": "Miksi paketin takki oli väärä?",
           "options": [
-            "Koon L takin",
-            "Koon M takin",
-            "Koon S takin"
+            "Se oli väärän värinen",
+            "Se oli liian suuri",
+            "Se oli liian pieni"
           ],
           "correct_index": 1,
-          "explanation_uk": "У замовленні був розмір M, а в посилці — L.",
+          "explanation_uk": "Замовляли розмір M, а прийшов L — більший, ніж треба.",
           "evidence_fi": "Tilasin koon M, mutta paketissa oli koko L",
           "id": "03-kaupat-ja-palvelut-l-q1"
         },
         {
           "type": "single_choice",
-          "prompt_fi": "Miten uusi toimitus vahvistetaan?",
+          "prompt_fi": "Milloin asiakas sai väärän takin?",
           "options": [
-            "Tekstiviestillä, jossa on noutokoodi",
-            "Kirjeellä, jossa on palautustarra",
-            "Sähköpostilla, jossa on seurantakoodi"
+            "Päivää ennen soittoa",
+            "Viikkoa ennen soittoa",
+            "Samana päivänä kuin soitti"
           ],
           "correct_index": 2,
-          "explanation_uk": "Служба підтримки пообіцяла надіслати код відстеження на електронну пошту.",
-          "evidence_fi": "Saatte seurantakoodin sähköpostiin",
+          "explanation_uk": "Покупець каже «sain tänään paketin»: посилка прийшла того самого дня, коли він зателефонував.",
+          "evidence_fi": "sain tänään paketin",
           "id": "03-kaupat-ja-palvelut-l-q2"
         }
       ],
@@ -368,8 +368,8 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-vaihtoehdot",
-        "content_hash": "sha256:0d4819a646089c9b470092474e1ad6c3251cd325ee628d795a4138863fe47503"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:250f172a3a872e2645a92035456ab315da0d45a61b55739d4458c61288f47de2"
       }
     },
     {
@@ -380,28 +380,28 @@
       "questions": [
         {
           "type": "single_choice",
-          "prompt_fi": "Milloin käyttämättömän tuotteen voi palauttaa kaupan ohjeen mukaan?",
+          "prompt_fi": "Mitä asiakas saa sähköpostiin, kun hän on täyttänyt lomakkeen?",
           "options": [
-            "30 päivän kuluessa tilaamisesta",
-            "30 päivän kuluessa vastaanottamisesta",
-            "Kahden työpäivän kuluessa vastaanottamisesta"
+            "Vahvistuksen rahan palautuksesta",
+            "Kortin, jossa on osoite",
+            "Ohjeen tuotteen pakkaamisesta"
           ],
           "correct_index": 1,
-          "explanation_uk": "Зазначено 30 днів від отримання.",
-          "evidence_fi": "voivat palauttaa käyttämättömän tuotteen 30 päivän kuluessa tilauksen vastaanottamisesta",
+          "explanation_uk": "Після заповнення форми на пошту приходить «osoitekortti» — картка з адресою для посилки. Про лист щодо грошей чи пакування не йдеться.",
+          "evidence_fi": "jonka jälkeen sähköpostiin tulee osoitekortti",
           "id": "03-kaupat-ja-palvelut-r-q1"
         },
         {
           "type": "single_choice",
-          "prompt_fi": "Mitä asiakkaan pitää tehdä ensin, jos tuote on viallinen?",
+          "prompt_fi": "Mitä ohje vaatii, kun tuote palautetaan?",
           "options": [
-            "Olla yhteydessä asiakaspalveluun",
-            "Täyttää lomake verkkosivulla",
-            "Palauttaa tuote osoitekortilla"
+            "Tuotteen osat pitää lähettää mukana",
+            "Palautuksen syy pitää kertoa puhelimessa",
+            "Palautuksesta pitää maksaa etukäteen"
           ],
           "correct_index": 0,
-          "explanation_uk": "Для дефектного товару спершу треба зв'язатися зі службою підтримки.",
-          "evidence_fi": "Jos tuote on viallinen, asiakkaan pitää ottaa ensin yhteyttä asiakaspalveluun",
+          "explanation_uk": "Разом із товаром треба повернути все, що було в упаковці. Дзвінка чи оплати повернення інструкція не вимагає.",
+          "evidence_fi": "Tuotteen mukana pitää palauttaa kaikki pakkauksessa olleet osat",
           "id": "03-kaupat-ja-palvelut-r-q2"
         }
       ],
@@ -444,8 +444,8 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-vaihtoehdot",
-        "content_hash": "sha256:98be884aa96af1039ab13e8028753348a2c725d35890a21182ad11f1160fa1ae"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:8067e595e89751a6b83e4d6efc5522a806a3cec4623d1f74f7d76cf092746db1"
       }
     },
     {
@@ -456,28 +456,28 @@
       "questions": [
         {
           "type": "single_choice",
-          "prompt_fi": "Miksi lauantain näytös ei sovi?",
+          "prompt_fi": "Miksi he eivät mene elokuviin lauantaina?",
           "options": [
-            "Se on liian kallis",
-            "Toinen henkilö on töissä",
-            "Elokuva on loppuunmyyty"
+            "Elokuva ei kiinnosta toista",
+            "Näytös alkaa liian aikaisin",
+            "Liput ovat liian kalliita"
           ],
           "correct_index": 1,
-          "explanation_uk": "Робоча зміна закінчується о сьомій, а сеанс починається о шостій.",
+          "explanation_uk": "Сеанс о шостій, а робота закінчується о сьомій, тож він зарано. Ціну названо, але на неї ніхто не скаржиться.",
           "evidence_fi": "Kuudelta en ehdi, koska olen töissä seitsemään",
           "id": "04-kulttuuri-l-q1"
         },
         {
           "type": "single_choice",
-          "prompt_fi": "Milloin he aikovat mennä elokuviin?",
+          "prompt_fi": "Mitä elokuvasta kerrotaan?",
           "options": [
-            "Sunnuntaina kello 17",
-            "Lauantaina kello 18",
-            "Sunnuntaina kello 19"
+            "Se on tehty Suomessa",
+            "Se on saanut palkinnon",
+            "Se perustuu romaaniin"
           ],
           "correct_index": 0,
-          "explanation_uk": "Недільний сеанс починається о п'ятій (17:00).",
-          "evidence_fi": "Sunnuntaina on toinen näytös kello viisi",
+          "explanation_uk": "«Kotimainen» — вітчизняний, тобто фінський. Це комедія; про нагороди чи книжку в розмові не згадують.",
+          "evidence_fi": "Kotimainen komedia alkaa kuudelta",
           "id": "04-kulttuuri-l-q2"
         }
       ],
@@ -511,8 +511,8 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-22-evidence",
-        "content_hash": "sha256:79f0d647fcc59227fe3a0285781fc753122b8a87c37ceefbd3a1b6ce04bf64e7"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:0421fa338c2ff2a2381ef2a8baf403ab41181928dce614785aaf80a0b849630d"
       }
     },
     {
@@ -523,28 +523,28 @@
       "questions": [
         {
           "type": "single_choice",
-          "prompt_fi": "Mihin ohjelmaan pitää ilmoittautua etukäteen?",
+          "prompt_fi": "Mikä alkaa tiedotteen mukaan kello 13?",
           "options": [
-            "Valokuvanäyttelyn esittelyyn",
-            "Kirjoitustyöpajaan",
-            "Kahvilan musiikkiin"
+            "Kirjoitustyöpaja",
+            "Näyttelyn esittely",
+            "Konsertti kahvilassa"
           ],
           "correct_index": 1,
-          "explanation_uk": "Вимога реєстрації стосується kirjoitustyöpaja.",
-          "evidence_fi": "Työpajaan osallistuminen maksaa neljä euroa, ja siihen pitää ilmoittautua",
+          "explanation_uk": "О 13-й починається знайомство з фотовиставкою. Майстерня письма — о 15-й, а для музики в кафе точного часу не названо.",
+          "evidence_fi": "Kello 13 alkaa maksuton valokuvanäyttelyn esittely",
           "id": "04-kulttuuri-r-q1"
         },
         {
           "type": "single_choice",
-          "prompt_fi": "Milloin ilmoittautuminen päättyy?",
+          "prompt_fi": "Mitä kirjoitustyöpajasta kerrotaan?",
           "options": [
-            "Torstaina",
-            "Perjantaina",
-            "Lauantaina"
+            "Se maksaa muutaman euron",
+            "Se on tarkoitettu aikuisille",
+            "Sinne voi tulla ilmoittautumatta"
           ],
           "correct_index": 0,
-          "explanation_uk": "Зазначено «viimeistään torstaina».",
-          "evidence_fi": "viimeistään torstaina",
+          "explanation_uk": "Участь у майстерні коштує чотири євро. Діти теж можуть прийти (молодші 12 років — з дорослим), але записатися треба до четверга.",
+          "evidence_fi": "Työpajaan osallistuminen maksaa neljä euroa",
           "id": "04-kulttuuri-r-q2"
         }
       ],
@@ -587,8 +587,8 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-22-evidence",
-        "content_hash": "sha256:a355e8468592d9cdfaf36d696b9cbfcfbf39b4de401214f3f40b908c8c01e0be"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:e44614e840e1c0fa9e0d4ae9e47ecbc5b9edb60feeca5ee4f3b1f2bfabec7e8a"
       }
     },
     {
@@ -599,28 +599,28 @@
       "questions": [
         {
           "type": "single_choice",
-          "prompt_fi": "Miksi toinen bussi on parempi?",
+          "prompt_fi": "Miksi pysäkillä olevaa bussia ei suositella?",
           "options": [
-            "Se kiertää sairaalan kautta",
-            "Se menee nopeammin keskustaan",
-            "Se ajaa suoraan asemalle"
+            "Se ei mene keskustaan",
+            "Se ajaa pidempää reittiä",
+            "Se lähtee vasta myöhemmin"
           ],
           "correct_index": 1,
-          "explanation_uk": "Автобусом номер шість до центру можна дістатися швидше.",
-          "evidence_fi": "keskustaan pääsee nopeammin bussilla numero kuusi",
+          "explanation_uk": "Цей автобус теж їде до центру, але робить гак через лікарню, тому шостий швидший.",
+          "evidence_fi": "Tämä bussi kiertää sairaalan kautta",
           "id": "05-matkustaminen-l-q1"
         },
         {
           "type": "single_choice",
-          "prompt_fi": "Minne nopeampi bussi pysähtyy?",
+          "prompt_fi": "Mitä kysyjä kertoo itsestään?",
           "options": [
-            "Torin lähelle",
-            "Sairaalan pihaan",
-            "Rautatieaseman eteen"
+            "Hänellä on pian tapaaminen",
+            "Hän on matkalla sairaalaan",
+            "Hän on myöhässä töistä"
           ],
           "correct_index": 0,
-          "explanation_uk": "У розмові сказано, що шостий автобус зупиняється «torin lähellä» — біля ринкової площі.",
-          "evidence_fi": "Se pysähtyy torin lähellä",
+          "explanation_uk": "За пів години в нього зустріч. Лікарню згадано лише тому, що повз неї їде автобус.",
+          "evidence_fi": "Minulla on tapaaminen puolen tunnin kuluttua",
           "id": "05-matkustaminen-l-q2"
         }
       ],
@@ -654,8 +654,8 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-vaihtoehdot",
-        "content_hash": "sha256:7d9a09cb2caf8cfac42fe838ed03a19c6db0a6125fdbca9b57e83e9d0c59b018"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:726cbc82468a3e189011ab644ca336bba10f077ee7255f1fd6e83e0511679a0f"
       }
     },
     {
@@ -666,28 +666,28 @@
       "questions": [
         {
           "type": "single_choice",
-          "prompt_fi": "Miltä raiteelta juna lähtee?",
+          "prompt_fi": "Mikä lähtöraide matkustajan lippuun on merkitty?",
           "options": [
-            "Raiteelta kaksi",
-            "Raiteelta neljä",
-            "Raiteelta kuusi"
+            "Raide neljä",
+            "Raide kaksi",
+            "Raide kolme"
           ],
           "correct_index": 1,
-          "explanation_uk": "Повідомлено нову колію №4.",
-          "evidence_fi": "Juna lähtee poikkeuksellisesti raiteelta neljä",
+          "explanation_uk": "У квитку стоїть друга колія. Четверта — це та, з якої поїзд відправиться насправді.",
+          "evidence_fi": "ei raiteelta kaksi, kuten lipussa lukee",
           "id": "05-matkustaminen-r-q1"
         },
         {
           "type": "single_choice",
-          "prompt_fi": "Miksi jatkoyhteys kannattaa tarkistaa?",
+          "prompt_fi": "Miksi juna on myöhässä?",
           "options": [
-            "Koska juna myöhästyy",
-            "Koska juna kulkee toista reittiä",
-            "Koska juna perutaan"
+            "Juna on pitänyt tarkastaa",
+            "Raiteella on tehty korjauksia",
+            "Toinen juna on ollut tiellä"
           ],
           "correct_index": 0,
-          "explanation_uk": "Затримка 15 хв може вплинути на пересадку.",
-          "evidence_fi": "juna Tampereelle on noin 15 minuuttia myöhässä",
+          "explanation_uk": "Причина затримки — «tekninen tarkastus», технічна перевірка. Колія інша, але про її ремонт нічого не сказано.",
+          "evidence_fi": "noin 15 minuuttia myöhässä teknisen tarkastuksen vuoksi",
           "id": "05-matkustaminen-r-q2"
         }
       ],
@@ -730,8 +730,8 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-vaihtoehdot",
-        "content_hash": "sha256:7938baee9c4361c9653fd29c984b81de44b73b1350737c0156ae09a39913d6d6"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:fdd76d5dbd03c50ea58e870b005fbd9ffbfebbb9844687076471dd04bc8646ad"
       }
     },
     {
@@ -742,28 +742,28 @@
       "questions": [
         {
           "type": "single_choice",
-          "prompt_fi": "Miksi soittaja ottaa yhteyttä?",
+          "prompt_fi": "Kenen ehdotuksesta uusi päivä valitaan?",
           "options": [
-            "Hän haluaa siirtää ajan",
-            "Hän ei saanut vahvistusta",
-            "Hän haluaa perua ajan kokonaan"
+            "Soittajan",
+            "Työntekijän",
+            "Lääkärin"
           ],
           "correct_index": 0,
-          "explanation_uk": "Мета дзвінка — перенести запис: на запитання «Haluatteko siirtää ajan toiselle päivälle?» клієнт відповідає «Kyllä».",
-          "evidence_fi": "minulla on aika torstaina kello yhdeksän, mutta en pääse silloin tulemaan",
+          "explanation_uk": "День пропонує той, хто телефонує: «Kävisikö perjantai iltapäivällä?» Працівник лише називає вільну годину.",
+          "evidence_fi": "Kävisikö perjantai iltapäivällä?",
           "id": "06-terveys-ja-hyvinvointi-l-q1"
         },
         {
           "type": "single_choice",
-          "prompt_fi": "Milloin uusi aika on?",
+          "prompt_fi": "Milloin soittajan piti alun perin tulla terveysasemalle?",
           "options": [
-            "Torstaina 9.00",
-            "Perjantaina 14.30",
-            "Perjantaina 16.30"
+            "Perjantaina iltapäivällä",
+            "Torstaina aamulla",
+            "Maanantaina aamulla"
           ],
           "correct_index": 1,
-          "explanation_uk": "Адміністратор запропонував п'ятницю о 14:30.",
-          "evidence_fi": "Perjantaina on vapaa aika kello neljätoista kolmekymmentä",
+          "explanation_uk": "Перший запис був на четвер о дев'ятій. П'ятниця після обіду — це вже новий час.",
+          "evidence_fi": "minulla on aika torstaina kello yhdeksän",
           "id": "06-terveys-ja-hyvinvointi-l-q2"
         }
       ],
@@ -797,8 +797,8 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-vaihtoehdot",
-        "content_hash": "sha256:f87ebc77e7e93a35861d7d26888374800ab03bc096a2717acbf342e6c29f04fa"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:a3edee18378a88cf6f23a88097e39f2889e48c0e1f85272261bd0239b6c3386f"
       }
     },
     {
@@ -809,27 +809,27 @@
       "questions": [
         {
           "type": "single_choice",
-          "prompt_fi": "Kuinka usein ryhmä kokoontuu?",
+          "prompt_fi": "Kuinka kauan ryhmä kokoontuu?",
           "options": [
-            "Joka maanantai",
-            "Joka perjantai",
-            "Kaksi kertaa kuussa"
+            "Noin kaksi kuukautta",
+            "Noin yhden kuukauden",
+            "Noin puoli vuotta"
           ],
           "correct_index": 0,
-          "explanation_uk": "Група збирається щопонеділка.",
+          "explanation_uk": "Вісім разів, раз на тиждень — це приблизно два місяці.",
           "evidence_fi": "Ryhmä kokoontuu kahdeksan kertaa, aina maanantaisin kello 18",
           "id": "06-terveys-ja-hyvinvointi-r-q1"
         },
         {
           "type": "single_choice",
-          "prompt_fi": "Paljonko koko kahdeksan kerran jakso maksaa?",
+          "prompt_fi": "Miten ryhmästä maksetaan?",
           "options": [
-            "8 euroa",
-            "20 euroa",
-            "40 euroa"
+            "Jokaisesta kerrasta erikseen",
+            "Yhdellä maksulla koko jaksosta",
+            "Liikuntakeskuksen kuukausikortilla"
           ],
           "correct_index": 1,
-          "explanation_uk": "Ціна всього циклу — 20 євро.",
+          "explanation_uk": "20 євро — це плата за весь цикл («koko jaksolta»), а не за одне заняття чи місяць.",
           "evidence_fi": "Osallistumismaksu on 20 euroa koko jaksolta",
           "id": "06-terveys-ja-hyvinvointi-r-q2"
         }
@@ -873,8 +873,8 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-vaihtoehdot",
-        "content_hash": "sha256:0e347984a9ca064688e9ab046c3cedff36efec52c01c0c7f4d5d30bc817c99b3"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:f667323e23b18176a89e7513aefcc396cf0a08ddd15000a2d590e28db582071b"
       }
     },
     {
@@ -885,15 +885,15 @@
       "questions": [
         {
           "type": "single_choice",
-          "prompt_fi": "Minkä vuoron ensimmäinen puhuja haluaa vaihtaa?",
+          "prompt_fi": "Jos vaihto onnistuu, mihin aikaan ensimmäinen puhuja on töissä perjantaina?",
           "options": [
-            "Aamuvuoron",
-            "Iltavuoron",
-            "Yövuoron"
+            "Kahdesta kymmeneen",
+            "Kahdeksasta neljään",
+            "Kymmenestä kuuteen"
           ],
           "correct_index": 1,
-          "explanation_uk": "Той, хто просить помінятися, каже, що має вечірню зміну з 14 до 22.",
-          "evidence_fi": "Minulla on iltavuoro kahdesta kymmeneen",
+          "explanation_uk": "Після обміну перший співрозмовник бере ранкову зміну колеги: з восьмої до четвертої. З другої до десятої — це його теперішня зміна.",
+          "evidence_fi": "Minulla on aamuvuoro kahdeksasta neljään",
           "id": "07-tyo-l-q1"
         },
         {
@@ -940,8 +940,8 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-vaihtoehdot",
-        "content_hash": "sha256:d85728f3e2b1950b08ceca0af1287a95e4ef218883325d72be3a44d66434598c"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:f0b550a97f2d0ce0ca17cc721bc5c3186d6bd575259ae9b01eccf44775d0c128"
       }
     },
     {
@@ -952,28 +952,28 @@
       "questions": [
         {
           "type": "single_choice",
-          "prompt_fi": "Milloin koulutus järjestetään?",
+          "prompt_fi": "Mitä koulutuksen jälkeen tapahtuu?",
           "options": [
-            "Maanantaisin iltapäivällä",
-            "Perjantaisin iltapäivällä",
-            "Maanantaisin aamupäivällä"
+            "Uusia taitoja harjoitellaan pareittain",
+            "Osallistujat tekevät lyhyen kokeen",
+            "Osallistujille annetaan todistus"
           ],
           "correct_index": 0,
-          "explanation_uk": "Навчання відбувається по понеділках після обіду, з 15 до 17 («maanantai-iltapäivänä kello 15–17»).",
-          "evidence_fi": "Koulutus alkaa maanantaina 2. marraskuuta ja jatkuu kolmena maanantai-iltapäivänä kello 15–17",
+          "explanation_uk": "Після навчання нові вміння можна відпрацьовувати вдвох із колегою. Про іспит чи сертифікат не йдеться.",
+          "evidence_fi": "Koulutuksen jälkeen osallistujat voivat harjoitella uusia taitojaan työpareittain",
           "id": "07-tyo-r-q1"
         },
         {
           "type": "single_choice",
-          "prompt_fi": "Mitä osallistujan pitää tehdä ennen koulutusta?",
+          "prompt_fi": "Miten koulutus järjestetään?",
           "options": [
-            "Maksaa osallistumismaksu",
-            "Ilmoittautua henkilöstöosastolle",
-            "Valita itselleen työpari"
+            "Yhtenä pitkänä työpäivänä",
+            "Muutamana iltapäivänä",
+            "Kolmena aamuna peräkkäin"
           ],
           "correct_index": 1,
-          "explanation_uk": "Потрібно надіслати заявку до відділу кадрів («henkilöstöosastolle»).",
-          "evidence_fi": "Ilmoittautumiset pyydetään lähettämään henkilöstöosastolle viimeistään perjantaina",
+          "explanation_uk": "Навчання йде по понеділках після обіду, з 15 до 17, а не вранці й не одним днем.",
+          "evidence_fi": "jatkuu kolmena maanantai-iltapäivänä kello 15–17",
           "id": "07-tyo-r-q2"
         }
       ],
@@ -1016,8 +1016,8 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-vaihtoehdot",
-        "content_hash": "sha256:7a0d1b02a4c268ccfb3e4c7525c19133d3ba2cf6ab99b7d9e250dd8996370038"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:84ecc8107873542ed77974072f66206453782e0bd2ba7ee2011c9420d5093e44"
       }
     },
     {
@@ -1028,28 +1028,28 @@
       "questions": [
         {
           "type": "single_choice",
-          "prompt_fi": "Mitä osallistujien kannattaa tuoda itse?",
+          "prompt_fi": "Minkä asian kutsuttu asukas haluaa tietää ensin?",
           "options": [
-            "Harava",
-            "Hanskat",
-            "Jätesäkit"
+            "Talkoiden ohjelman",
+            "Talkoiden alkamisajan",
+            "Tarvittavat välineet"
           ],
           "correct_index": 1,
-          "explanation_uk": "Рукавички варто принести; граблі й мішки для сміття є у житлового товариства.",
-          "evidence_fi": "Hanskat kannattaa ottaa mukaan, mutta haravat ja jätesäkit löytyvät taloyhtiöltä",
+          "explanation_uk": "Перше запитання — о котрій починають. Про інструменти сусід питає пізніше, а про роботи йому розповідають без запитання.",
+          "evidence_fi": "Mihin aikaan ne alkavat?",
           "id": "08-ymparisto-l-q1"
         },
         {
           "type": "single_choice",
-          "prompt_fi": "Milloin siivoustalkoot alkavat?",
+          "prompt_fi": "Mitä pihalla tehdään roskien keräämisen lisäksi?",
           "options": [
-            "Kello 10",
-            "Kello 11",
-            "Kello 12"
+            "Laitetaan maahan uusia kasveja",
+            "Leikataan pihan vanhoja pensaita",
+            "Korjataan pihan rikkinäisiä penkkejä"
           ],
           "correct_index": 0,
-          "explanation_uk": "Початок о 10; другий співрозмовник прийде приблизно об 11.",
-          "evidence_fi": "Kello kymmeneltä",
+          "explanation_uk": "«Istutamme muutaman pensaan» — посадимо кілька кущів, а не підстрижемо старі.",
+          "evidence_fi": "Me keräämme roskia ja istutamme muutaman pensaan",
           "id": "08-ymparisto-l-q2"
         }
       ],
@@ -1083,8 +1083,8 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-22-evidence",
-        "content_hash": "sha256:e26cd54c6969d14153296b0863af2a910077744f05f92a24e970fefb1847a0af"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:be7afb261ac0b7869ec8a74432fa61e41798e0e92ce04934ee35a3a363d2fc73"
       }
     },
     {
@@ -1095,27 +1095,27 @@
       "questions": [
         {
           "type": "single_choice",
-          "prompt_fi": "Mitä uuteen astiaan saa laittaa?",
+          "prompt_fi": "Mikä astia on jätehuoneen oikeassa reunassa?",
           "options": [
-            "Muovileluja",
-            "Tyhjiä muovipakkauksia",
-            "Lasipulloja"
+            "Muovipakkausten astia",
+            "Lasipakkausten astia",
+            "Muovilelujen astia"
           ],
           "correct_index": 1,
-          "explanation_uk": "У новий контейнер приймають порожні пластикові упаковки.",
-          "evidence_fi": "Sinne saa laittaa tyhjät muovipakkaukset",
+          "explanation_uk": "Біля правого краю стоїть контейнер для скляних упаковок. Новий контейнер — для пластикових, а іграшки здають окремо.",
+          "evidence_fi": "Lasipakkauksille on oma astia jätehuoneen oikeassa reunassa",
           "id": "08-ymparisto-r-q1"
         },
         {
           "type": "single_choice",
-          "prompt_fi": "Missä lajitteluilta pidetään?",
+          "prompt_fi": "Mitä talossa tapahtuu ensi torstaina?",
           "options": [
-            "Kerhohuoneessa",
-            "Jätehuoneessa",
-            "Sisäpihalla"
+            "Asukkaille neuvotaan lajittelua",
+            "Jätehuoneeseen tuodaan uusi astia",
+            "Lasiastia siirretään eri paikkaan"
           ],
           "correct_index": 0,
-          "explanation_uk": "У тексті сказано: «kerhohuoneessa» — у клубній кімнаті будинку.",
+          "explanation_uk": "У четвер буде «lajitteluilta» — вечір про сортування. Новий контейнер уже стоїть, а контейнер для скла нікуди не переносять.",
           "evidence_fi": "Taloyhtiö järjestää ensi torstaina lyhyen lajitteluillan kerhohuoneessa",
           "id": "08-ymparisto-r-q2"
         }
@@ -1159,8 +1159,8 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-vaihtoehdot",
-        "content_hash": "sha256:7dbf76908061d2992ea2ea3855cd2175d9f544a3d4b1bf3734b438ea0b9bb61e"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:9088935a8252f5654258032219004b216f073489e915fe6f8758f0c49cfb0bcc"
       }
     },
     {
@@ -1171,28 +1171,28 @@
       "questions": [
         {
           "type": "single_choice",
-          "prompt_fi": "Milloin kursseille voi alkaa ilmoittautua?",
+          "prompt_fi": "Mitä neuvontapisteessä voidaan tehdä?",
           "options": [
-            "Ensi maanantaina",
-            "Jo tänään",
-            "Ensi tiistaina"
+            "Näyttää kurssien verkko-osoite",
+            "Ottaa vastaan ilmoittautumisia",
+            "Auttaa lomakkeen täyttämisessä"
           ],
           "correct_index": 0,
-          "explanation_uk": "Реєстрація починається наступного понеділка.",
-          "evidence_fi": "Ilmoittautuminen tehdään verkossa ensi maanantaista alkaen",
+          "explanation_uk": "Працівник може показати адресу сайту. Записуються через інтернет, а з формою допомагають у бібліотеці.",
+          "evidence_fi": "voin näyttää sinulle osoitteen",
           "id": "09-yhteiskunta-l-q1"
         },
         {
           "type": "single_choice",
-          "prompt_fi": "Mistä saa apua lomakkeen täyttämiseen?",
+          "prompt_fi": "Milloin kysyjä voi hakea kurssille?",
           "options": [
-            "Kirjaston digituesta",
-            "Kaupungin verkkosivuilta",
-            "Kurssin opettajalta"
+            "Vasta ensi viikolla",
+            "Jo tänään verkossa",
+            "Tiistaina tiskillä"
           ],
           "correct_index": 0,
-          "explanation_uk": "Співробітник скеровує до бібліотечної цифрової підтримки.",
-          "evidence_fi": "Kirjastossa on digitukea tiistaisin",
+          "explanation_uk": "Запис відкриється наступного понеділка в інтернеті. На стійці не записують, а по вівторках у бібліотеці допомагають із формою.",
+          "evidence_fi": "Ilmoittautuminen tehdään verkossa ensi maanantaista alkaen",
           "id": "09-yhteiskunta-l-q2"
         }
       ],
@@ -1226,8 +1226,8 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-vaihtoehdot",
-        "content_hash": "sha256:d96b0d981e8c910af2a3e96aaba097779cdd048d0ae78cfeee4f8a68c51d7c5b"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:dcdeea2482e7acab87a72e7d215b78c815021631aca882ce1aa6ff10ddb70fea"
       }
     },
     {
@@ -1238,28 +1238,28 @@
       "questions": [
         {
           "type": "single_choice",
-          "prompt_fi": "Pitääkö digitukeen varata aika?",
+          "prompt_fi": "Kuka digitukea antaa?",
           "options": [
-            "Kyllä, verkossa",
-            "Ei tarvitse",
-            "Kyllä, palvelupisteessä"
+            "Kirjaston työntekijät",
+            "Vapaaehtoiset neuvojat",
+            "Tietotekniikan opiskelijat"
           ],
           "correct_index": 1,
-          "explanation_uk": "Чітко сказано «eikä aikaa tarvitse varata etukäteen».",
-          "evidence_fi": "eikä aikaa tarvitse varata etukäteen",
+          "explanation_uk": "Консультують волонтери («vapaaehtoiset»). У бібліотечному пункті обслуговування можна лише дізнатися більше про послугу.",
+          "evidence_fi": "Vapaaehtoiset neuvovat esimerkiksi sähköpostin käytössä",
           "id": "09-yhteiskunta-r-q1"
         },
         {
           "type": "single_choice",
-          "prompt_fi": "Mitä vapaaehtoiset eivät tee?",
+          "prompt_fi": "Minä päivänä digitukea saa?",
           "options": [
-            "He eivät neuvo sähköpostin käytössä",
-            "He eivät selitä sähköisiä lomakkeita",
-            "He eivät hoida asiakkaan pankkiasioita"
+            "Maanantaisin",
+            "Torstaisin",
+            "Tiistaisin"
           ],
           "correct_index": 2,
-          "explanation_uk": "Банківські операції не виконуються.",
-          "evidence_fi": "Palvelussa ei kuitenkaan hoideta asiakkaan pankkiasioita",
+          "explanation_uk": "Цифрова допомога працює щовівторка («tiistaisin»), з 16 до 18.",
+          "evidence_fi": "Digitukea saa tiistaisin kello 16–18",
           "id": "09-yhteiskunta-r-q2"
         }
       ],
@@ -1302,8 +1302,8 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-vaihtoehdot",
-        "content_hash": "sha256:64fd464d73e3a905e198ac47f0e6722e5342264be1c5c3debd59dc82cab67be2"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:92090654ed199d6f41088e0eb31a434c544d85f55a20aba83045be9545d011a0"
       }
     },
     {
@@ -1314,23 +1314,23 @@
       "questions": [
         {
           "type": "single_choice",
-          "prompt_fi": "Miten taloon kuljetaan tiistaina kello 13?",
+          "prompt_fi": "Mikä talossa on toisin tiistaina kello 13?",
           "options_fi": [
-            "Pääovesta",
-            "Sisäpihan ovesta",
-            "Autotallin kautta"
+            "Huoltoyhtiö ei päivystä",
+            "Pääovesta ei pääse sisään",
+            "Avaimet on vaihdettu uusiin"
           ],
           "correct_index": 1,
-          "evidence_fi": "kulku tapahtuu sisäpihan ovesta",
-          "explanation_uk": "Точний час потрапляє у вікно, коли головні двері зачинені.",
+          "evidence_fi": "Tiistaina kello 12–15 talon pääovi pidetään työmaan takia lukittuna",
+          "explanation_uk": "У вівторок з 12 до 15 головні двері замкнені, заходять через двір. Свої ключі підходять і до дверей у дворі, а черговий відповідає цілодобово.",
           "id": "b1-read-inference-001-q1"
         },
         {
           "type": "true_false",
-          "statement_fi": "Hissin arvioidaan olevan poissa käytöstä koko seuraavan viikon.",
-          "answer": false,
+          "statement_fi": "Hissin korjaamiseen on varattu kolme päivää.",
+          "answer": true,
           "evidence_fi": "ensi viikon maanantaista keskiviikkoon",
-          "explanation_uk": "Три дні — не весь наступний тиждень.",
+          "explanation_uk": "Ремонт триває з понеділка до середи, тобто три дні. Раніше він може закінчитися, але про це повідомлять окремо.",
           "id": "b1-read-inference-001-q2"
         },
         {
@@ -1344,10 +1344,10 @@
         },
         {
           "type": "true_false",
-          "statement_fi": "Korjaus voi valmistua ennen keskiviikkoa.",
-          "answer": true,
-          "evidence_fi": "Korjaus voi valmistua keskiviikkoa aikaisemmin",
-          "explanation_uk": "Може завершитися раніше, але немає гарантії.",
+          "statement_fi": "Suurten tavaroiden kuljettaminen portaissa on kielletty korjauksen ajan.",
+          "answer": false,
+          "evidence_fi": "välttämään suurten tavaroiden kuljettamista porraskäytävässä ruuhka-aikoina",
+          "explanation_uk": "Просять лише уникати цього в години пік («ruuhka-aikoina»). Повної заборони немає.",
           "id": "b1-read-inference-001-q4"
         }
       ],
@@ -1390,8 +1390,8 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:32ea486cb796f5a01ba7bd906b01166b501929cffbb023d38807e8ffaf7d5f2c"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:05d66d90ba908ffe9fd23271888a08cb0822c04009e0adcd00f8941fa9091476"
       }
     },
     {
@@ -1402,23 +1402,23 @@
       "questions": [
         {
           "type": "single_choice",
-          "prompt_fi": "Miksi työvuorolistat julkaistaan aikaisemmin?",
+          "prompt_fi": "Missä tilanteessa työntekijä voi soittaa esihenkilölle?",
           "options_fi": [
-            "Jotta vapaa-aikaa olisi helpompi suunnitella",
-            "Jotta vuoroja voisi vaihtaa ilman hyväksyntää",
-            "Jotta sairauspoissaoloja tulisi vähemmän"
+            "Kun perheessä on kiireellinen asia",
+            "Kun sähköinen järjestelmä ei toimi",
+            "Kun vuoron vaihdosta on sovittu"
           ],
           "correct_index": 0,
-          "evidence_fi": "helpottaa työntekijöiden vapaa-ajan suunnittelua",
-          "explanation_uk": "Причина — зручніше планування позаробочого часу.",
+          "evidence_fi": "Kiireellisissä perhetilanteissa työntekijä voi edelleen soittaa suoraan esihenkilölle",
+          "explanation_uk": "Дзвонити напряму можна в термінових сімейних ситуаціях. Обмін змінами погоджують у системі, а якщо вона не працює, запит надсилають електронною поштою.",
           "id": "b1-read-inference-002-q1"
         },
         {
           "type": "true_false",
-          "statement_fi": "Työkaverien suullinen sopimus riittää vuoron vaihtamiseen.",
+          "statement_fi": "Julkaistuun työvuorolistaan ei tehdä enää muutoksia.",
           "answer": false,
-          "evidence_fi": "Pelkkä suullinen sopimus ei siis enää riitä.",
-          "explanation_uk": "Тепер потрібне погодження в системі.",
+          "evidence_fi": "Työvuorolista voi muuttua vielä julkaisun jälkeen",
+          "explanation_uk": "Графік може змінитися і після публікації, наприклад через чиюсь хворобу.",
           "id": "b1-read-inference-002-q2"
         },
         {
@@ -1432,10 +1432,10 @@
         },
         {
           "type": "true_false",
-          "statement_fi": "Julkaisun jälkeen tehdyistä työvuorolistan muutoksista ilmoitetaan työntekijöille erikseen.",
-          "answer": true,
-          "evidence_fi": "tällaisista muutoksista ilmoitetaan työntekijöille erikseen",
-          "explanation_uk": "Про зміни після публікації повідомляють окремо.",
+          "statement_fi": "Uuden järjestelmän koulutus on jo pidetty.",
+          "answer": false,
+          "evidence_fi": "Henkilöstö saa koulutuksen uuden järjestelmän käyttöön ensi tiistaina",
+          "explanation_uk": "Навчання ще попереду: воно відбудеться наступного вівторка («ensi tiistaina»).",
           "id": "b1-read-inference-002-q4"
         }
       ],
@@ -1478,8 +1478,8 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-vaihtoehdot",
-        "content_hash": "sha256:21bbffe6cda67c4d6779a045afb3442da2f2cb468944bc647113e9852dffc18b"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:c845419fda5e815a392f41b770e60ffd54b5f161bda7d67e8d1a8da7674c7c17"
       }
     },
     {
@@ -1490,23 +1490,23 @@
       "questions": [
         {
           "type": "single_choice",
-          "prompt_fi": "Miksi paketti vietiin lähikauppaan?",
+          "prompt_fi": "Mitä asiakas voi tehdä, jos hän ei ehdi hakea pakettia ajoissa?",
           "options_fi": [
-            "Automaatti oli täynnä",
-            "Asiakas valitsi noutopisteen",
-            "Automaatti oli rikki"
+            "Ottaa yhteyttä kuljetusyritykseen",
+            "Pyytää kaupasta pidempää säilytystä",
+            "Siirtää paketin automaattiin"
           ],
           "correct_index": 0,
-          "evidence_fi": "automaatti oli täynnä toimituspäivänä",
-          "explanation_uk": "Заміна місця не була вибором покупця.",
+          "evidence_fi": "hänen tulee ottaa yhteyttä kuljetusyritykseen ennen määräajan päättymistä",
+          "explanation_uk": "Звертатися треба до перевізника, і то до кінця терміну. Працівники магазину продовжити зберігання не можуть.",
           "id": "b1-read-inference-003-q1"
         },
         {
           "type": "true_false",
-          "statement_fi": "Lähikaupan henkilökunta voi pidentää paketin säilytysaikaa.",
+          "statement_fi": "Asiakas oli itse valinnut noutopaikaksi lähikaupan.",
           "answer": false,
-          "evidence_fi": "henkilökunta ei voi pidentää säilytysaikaa",
-          "explanation_uk": "Право продовжити термін не у персоналу магазину.",
+          "evidence_fi": "asiakas valitsi tilatessaan pakettiautomaatin",
+          "explanation_uk": "Покупець вибрав поштомат, а посилку привезли в магазин, бо поштомат був заповнений.",
           "id": "b1-read-inference-003-q2"
         },
         {
@@ -1520,10 +1520,10 @@
         },
         {
           "type": "true_false",
-          "statement_fi": "Paketti on noudettavissa seitsemän päivää saapumisesta.",
+          "statement_fi": "Seitsemän päivän säilytysaika alkaa siitä, kun paketti tulee noutopisteeseen.",
           "answer": true,
           "evidence_fi": "Paketti säilytetään noutopisteessä seitsemän päivää saapumisesta.",
-          "explanation_uk": "У тексті прямо вказаний термін з моменту прибуття.",
+          "explanation_uk": "Сім днів рахують від прибуття посилки («saapumisesta»), а не від дня замовлення.",
           "id": "b1-read-inference-003-q4"
         }
       ],
@@ -1566,8 +1566,8 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-vaihtoehdot",
-        "content_hash": "sha256:319aa7484af654058cff126e74ff8c0185310b5e65d741607a1c5b4dd1d926a9"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:5b06a7a7e919df68c9ced7fdfd8176cbab41ed5f98379ca4397e12ca5300c52c"
       }
     },
     {
@@ -1591,10 +1591,10 @@
         },
         {
           "type": "true_false",
-          "statement_fi": "Poikkeusreitin vuoksi liput ovat tavallista halvempia.",
+          "statement_fi": "Tapahtuman aikana alueelle ei saa pysäköidä.",
           "answer": false,
-          "evidence_fi": "Liput maksavat normaalin hinnan.",
-          "explanation_uk": "Про зміну ціни не сказано; ціна звичайна.",
+          "evidence_fi": "pysäköintipaikkoja on rajoitetusti",
+          "explanation_uk": "Місць для паркування мало, але вони є. Саме тому організатори радять громадський транспорт.",
           "id": "b1-read-inference-004-q2"
         },
         {
@@ -1608,10 +1608,10 @@
         },
         {
           "type": "true_false",
-          "statement_fi": "Bussit palaavat tavalliselle reitille heti, jos juoksutapahtuma loppuu aikaisin.",
-          "answer": false,
-          "evidence_fi": "vasta sitten, kun katujen avaaminen on turvallista",
-          "explanation_uk": "Потрібна додаткова умова безпеки.",
+          "statement_fi": "Kello 17 linjat 6 ja 12 ajavat taas tavallista reittiä.",
+          "answer": true,
+          "evidence_fi": "Linjat 6 ja 12 käyttävät poikkeusreittiä kello 9–16",
+          "explanation_uk": "Змінений маршрут діє з 9 до 16, тож о 17-й автобуси вже їздять як звичайно.",
           "id": "b1-read-inference-004-q4"
         }
       ],
@@ -1654,8 +1654,8 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-vaihtoehdot",
-        "content_hash": "sha256:2ae091507761e8c10df8641f2ca271f6d2c627932fd14c090d342d09f5b51d86"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:0e90b8e7900f90b16c7802eaee8cd83d1e0f73d5ef37e7b37c1c249279f9cfc6"
       }
     },
     {
@@ -1674,15 +1674,15 @@
           ],
           "correct_index": 1,
           "evidence_fi": "Torstaisin järjestetään lyhyt avoin neuvonta, johon voi osallistua ilman ajanvarausta.",
-          "explanation_uk": "Потрібно розрізнити вівторок за записом і четвер без запису.",
+          "explanation_uk": "У четвер консультація відкрита для всіх, записуватися не треба. А на зустріч у вівторок по обіді потрібно записатися заздалегідь.",
           "id": "b1-read-inference-005-q1"
         },
         {
           "type": "true_false",
-          "statement_fi": "Ohjaajat voivat täyttää virallisen hakemuksen asiakkaan puolesta.",
-          "answer": false,
-          "evidence_fi": "eivät kuitenkaan täytä virallisia hakemuksia asiakkaan puolesta",
-          "explanation_uk": "Інструктор пояснює, але не оформлює за клієнта.",
+          "statement_fi": "Palvelua kokeillaan ensin kolme kuukautta.",
+          "answer": true,
+          "evidence_fi": "palvelua kokeillaan aluksi kolmen kuukauden ajan",
+          "explanation_uk": "Спочатку послугу випробують протягом трьох місяців, а потім вирішать, що робити далі.",
           "id": "b1-read-inference-005-q2"
         },
         {
@@ -1696,10 +1696,10 @@
         },
         {
           "type": "true_false",
-          "statement_fi": "Kirjasto lupaa tulkin jokaiseen tapaamiseen.",
-          "answer": false,
-          "evidence_fi": "ei ole mahdollisuutta järjestää tulkkia jokaiseen tapaamiseen",
-          "explanation_uk": "Потрібно заздалегідь запитати; гарантії немає.",
+          "statement_fi": "Palvelun jatko riippuu asiakkaiden palautteesta.",
+          "answer": true,
+          "evidence_fi": "sen jatkosta päätetään asiakaspalautteen perusteella",
+          "explanation_uk": "Чи працюватиме послуга далі, вирішать на основі відгуків клієнтів («asiakaspalaute»).",
           "id": "b1-read-inference-005-q4"
         }
       ],
@@ -1742,8 +1742,8 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-vaihtoehdot",
-        "content_hash": "sha256:1367c828675be8b5f03503587378c2e684534da9674450cece3ac52a5f6080f7"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:99a514bafb682d3e943e3c5e4f470a12d2daaca7b72ba03a9584528ae4446c5e"
       }
     }
   ]

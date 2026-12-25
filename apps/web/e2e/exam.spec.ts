@@ -54,14 +54,14 @@ test("EXAM rehearsal (XState): no aids before finish, persisted navigation survi
   expect(rows.filter(t => /Неправильно/.test(t) && !/твоя відповідь: .+ · ключ:/.test(t))).toEqual([]);
   expect(rows.filter(t => /Без відповіді/.test(t) && /твоя відповідь/.test(t))).toEqual([]);
   expect(rows.filter(t => /Правильно|Неправильно/.test(t))).toHaveLength(1);           // only the first item was answered
-  expect(rows.find(t => /Неправильно/.test(t))).toContain("твоя відповідь: Pihalla · ключ: Kellarissa");   // its first shown option is wrong
+  expect(rows.find(t => /Неправильно/.test(t))).toMatch(/твоя відповідь: (?!Siirtämään)[^·]+ · ключ: Siirtämään pyykinpesu toiseen aikaan/);   // its first shown option is wrong
   // The answers by part, as the attempt ran them: the part as a heading, its text or recording named once above its questions.
   const groups = page.locator(".answer-group");
   await expect(groups.locator("h3")).toHaveText(["Читання · Tekstin ymmärtäminen", "Аудіювання · Puheen ymmärtäminen", "Письмо · Kirjoittaminen", "Говоріння · Puhuminen"]);
   await expect(page.locator('.answer-group[data-skill="reading"] .answer-source')).toHaveText("Текст: Taloyhtiön vesikatko");
   await expect(page.locator('.answer-group[data-skill="listening"] .answer-source')).toHaveText("Запис: Vesikatko ja huoltokäynti");
   await expect(page.locator('.answer-group[data-skill="writing"] .answer-source, .answer-group[data-skill="speaking"] .answer-source')).toHaveCount(0);
-  await expect(page.locator('.answer-group[data-skill="reading"] li').first()).toContainText("твоя відповідь: Pihalla · ключ: Kellarissa");
+  await expect(page.locator('.answer-group[data-skill="reading"] li').first()).toContainText("· ключ: Siirtämään pyykinpesu toiseen aikaan");
   await expect(page.locator('.answer-group[data-skill="listening"] li')).toHaveCount(4);
   await expect(page.getByText(/%|B1|taitotaso 3/)).toHaveCount(0);
   expect(await serious(page)).toEqual([]);
@@ -132,7 +132,7 @@ test("after the finish an open answer can be read again — the learner's own wo
   await expect(language).toHaveCount(2);                                                          // one for each own answer, none for a choice
   await expect(language.first()).toHaveAttribute("data-ready", "yes");
   await expect(language.first()).toContainText("не розуміє змісту, тож це не оцінка й не рівень");
-  await expect(page.locator("ol.skill-lines > li", { hasText: "Missä huoltotyöt tehdään?" }).getByTestId("exam-own-text")).toHaveCount(0);
+  await expect(page.locator("ol.skill-lines > li", { hasText: "Mitä asukkaita pyydetään tekemään?" }).getByTestId("exam-own-text")).toHaveCount(0);
   await expect(page.locator("ol.skill-lines > li", { hasText: "Mitä pitää tehdä" }).getByTestId("exam-example")).toHaveCount(0);   // unanswered: no example
   await expect(page.locator("ol.skill-lines > li", { hasText: "Sinun pitää muuttaa" }).getByTestId("exam-own-text").locator("summary")).toHaveText("Твоя відповідь · 4 слова");
   expect(await serious(page)).toEqual([]);

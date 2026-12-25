@@ -157,9 +157,9 @@ test("media rules · dictogloss: nothing plays until the learner's button, no te
 test("media rules · diagnostic listening: quiet until started, the questions stay closed until it sounds, no text before the last answer; a slower speed goes back to 1× (a probe has no help); afterwards the text and a free replay", async ({ page }) => {
   await page.goto("./");
   await openTile(page, "nav-diagnostic");
-  await page.getByLabel("Tapaamispäivä").check();
+  await page.getByLabel("Keskiviikkona").check();
   await page.getByRole("button", { name: "Відповісти" }).click();
-  await page.getByLabel("Ei kumpaakaan näistä").check();
+  await page.getByLabel("Kello 18.30").check();
   await page.getByRole("button", { name: "Відповісти" }).click();
   await page.getByRole("button", { name: "Зберегти й далі: аудіювання" }).click();
   await expect(page.getByRole("heading", { name: "Аудіювання", exact: true })).toBeVisible();

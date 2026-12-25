@@ -21,39 +21,39 @@
       "questions": [
         {
           "id": "video-jenni-q1",
-          "prompt_fi": "Mitä Jenni on huomannut, kun hän on asunut ulkomailla?",
+          "prompt_fi": "Mikä amerikkalaisilla on Jennin mukaan toisin kuin suomalaisilla?",
           "options_fi": [
-            "Suomalaiset matkustavat paljon.",
-            "Ihmiset ovat eri maissa erilaisia.",
-            "Ihmiset ovat kaikkialla samanlaisia."
+            "Tapa kehua vieraita",
+            "Tunne kiusallisesta hiljaisuudesta",
+            "Tarve puhua omasta työstä"
           ],
           "correct_index": 1,
-          "why_uk": "Вона каже, що помітила, які різні люди у Фінляндії та в інших місцях.",
-          "evidence_fi": "miten erilaista niinku ihmiset on Suomessa ja muualla"
+          "why_uk": "«Awkward silence» — незручна мовчанка: в американців таке відчуття є, а у фінів, за її словами, майже немає.",
+          "evidence_fi": "mitä amerikkalaisilla on"
         },
         {
           "id": "video-jenni-q2",
-          "prompt_fi": "Millaista on Jennin mukaan olla hiljaa, kun on kylässä Suomessa?",
+          "prompt_fi": "Mitä Jenni ajattelee itsestään, kun hän käy Suomessa?",
           "options_fi": [
-            "Se ei ole outoa.",
-            "Se ei ole kohteliasta.",
-            "Se on kiusallista."
+            "Hän puhuu liikaa.",
+            "Hän puhuu liian kovaa.",
+            "Hän puhuu liian nopeasti."
           ],
           "correct_index": 0,
-          "why_uk": "«Se ei oo niinku outoa» — мовчати в гостях у Фінляндії не дивно.",
-          "evidence_fi": "ja se ei oo niinku outoa, jos sä oot vaan hiljaa"
+          "why_uk": "Вона звикла до американської культури, тож у Фінляндії, як їй здається, говорить забагато. Про гучність чи темп не сказано.",
+          "evidence_fi": "mun mielestä mä puhun liikaa yleensä"
         },
         {
           "id": "video-jenni-q3",
-          "prompt_fi": "Mitä amerikkalaiset Jennin mukaan ajattelevat suomalaisista?",
+          "prompt_fi": "Millaiselta Jenni itse vaikuttaa monen mielestä Amerikassa?",
           "options_fi": [
-            "He ovat hiljaisia mutta ystävällisiä.",
-            "He ovat iloisia ja avoimia.",
-            "He ovat hiljaisia ja joskus ilkeitä."
+            "Rauhalliselta",
+            "Ujolta",
+            "Töykeältä"
           ],
           "correct_index": 2,
-          "why_uk": "Американці, яких вона питала, вважають фінів дуже тихими, а часом і злими.",
-          "evidence_fi": "et ne on niinku hirveen hiljaisia ja joskus niinku ilkeitä"
+          "why_uk": "Їй кажуть, що вона здається злою чи грубою («ilkeä tai törkeä»), і лише тому, що говорить менше за інших.",
+          "evidence_fi": "jotenkin ilkeä tai törkeä"
         },
         {
           "id": "video-jenni-q4",
@@ -71,45 +71,45 @@
           "id": "video-jenni-q5",
           "prompt_fi": "Miksi Suomi ei Jennin mielestä oikein ole hänen kotinsa?",
           "options_fi": [
-            "Hän ei enää pidä Suomesta.",
+            "Hän käy siellä nykyään harvoin.",
             "Hänellä ei ole siellä kavereita.",
-            "Hän ei ole käynyt siellä vuosiin."
+            "Häntä pidetään siellä vieraana."
           ],
           "correct_index": 1,
-          "why_uk": "Вона давно не живе у Фінляндії й не має там друзів. Але приїжджає щороку, зазвичай двічі, і дуже любить цю країну.",
+          "why_uk": "Вона давно там не живе й не має там друзів. Але приїжджає щороку, зазвичай двічі, тож «рідко» не підходить.",
           "evidence_fi": "mulla ei oo yhtään kavereita siellä"
         },
         {
           "id": "video-jenni-q6",
-          "prompt_fi": "Mitä Jennin pitää saada pian?",
+          "prompt_fi": "Mitä Jenni sanoo itsestään?",
           "options_fi": [
-            "Uusi asunto",
-            "Uusi työpaikka",
-            "Uusi viisumi"
+            "Hän on muuttunut hyvin vähän.",
+            "Hän ei ole enää suomalainen.",
+            "Hän on osittain amerikkalainen."
           ],
           "correct_index": 2,
-          "why_uk": "Вона не знає, скільки ще зможе жити в Нью-Йорку, бо скоро потрібна нова віза.",
-          "evidence_fi": "koska mun pitää saada uusi viisumi kohta"
+          "why_uk": "У дечому («jossain jutuissa») вона більше американка, ніж фінка, хоча Фінляндію дуже любить.",
+          "evidence_fi": "enemmän amerikkalainen kun suomalainen"
         },
         {
           "id": "video-jenni-q7",
-          "prompt_fi": "Mikä on Jennin mielestä tärkeää?",
+          "prompt_fi": "Mitä Jenni ajattelee tulevasta asuinpaikastaan?",
           "options_fi": [
-            "Yrittää ymmärtää muita ihmisiä",
-            "Puhua enemmän vieraiden kanssa",
-            "Puhua yhtä paljon kuin muut"
+            "Se voi olla melkein missä tahansa.",
+            "Se on lopulta luultavasti Suomessa.",
+            "Se on toivottavasti yhä New York."
           ],
           "correct_index": 0,
-          "why_uk": "Наприкінці вона каже, що важливо намагатися зрозуміти всіх інших.",
-          "evidence_fi": "se on vaan tärkeetä niinku yrittää ymmärtää kaikkia muita"
+          "why_uk": "Вона не мусить ні їхати до Фінляндії, ні лишатися в Нью-Йорку: може податися куди захоче.",
+          "evidence_fi": "minne ikinä mä haluun"
         }
       ],
       "speak_fi": "Onko hiljaisuus sinusta mukavaa vai kiusallista, kun olet kylässä? Kerro mielipiteesi ja yksi esimerkki. Vertaa myös Suomea ja omaa kotimaatasi.",
       "speak_uk": "Тиша в гостях тобі приємна чи від неї ніяково? Скажи свою думку й наведи один приклад. Порівняй також Фінляндію зі своєю країною.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-video",
-        "content_hash": "sha256:35ce2ce9f40a31600b187ec0f63a8add6cfa76f62a8d19b1a6f00e90dcaaab11"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:51257e1f19e000c7ff93c6f1ba2379b4b4a08a9ccc8fd31310ec5bdb0dd3795f"
       }
     },
     {
@@ -129,71 +129,71 @@
       "questions": [
         {
           "id": "video-claes-q1",
-          "prompt_fi": "Mikä Claes Andersson on ammatiltaan?",
+          "prompt_fi": "Minkä työnsä Claes mainitsee ensin?",
           "options_fi": [
-            "Opettaja",
-            "Toimittaja",
-            "Lääkäri"
+            "Kirjailijan työn",
+            "Kansanedustajan työn",
+            "Lääkärin työn"
           ],
           "correct_index": 2,
-          "why_uk": "Він каже: за фахом лікар, психіатр і психотерапевт.",
-          "evidence_fi": "Olen ammatiltani lääkäri"
+          "why_uk": "Одразу після імені він називає фах: лікар, психіатр, психотерапевт. Далі йдуть письмо, політика й джаз.",
+          "evidence_fi": "Olen ammatiltani lääkäri ja psykiatri"
         },
         {
           "id": "video-claes-q2",
-          "prompt_fi": "Mitä hän on tehnyt koko elämänsä ajan?",
+          "prompt_fi": "Mitä hän on tehnyt läpi koko elämänsä?",
           "options_fi": [
-            "Kirjoittanut",
-            "Matkustanut",
-            "Maalannut"
+            "Kirjoittanut tekstejä",
+            "Soittanut musiikkia",
+            "Toiminut politiikassa"
           ],
           "correct_index": 0,
-          "why_uk": "Усе життя він писав: вірші, прозу, п'єси, колонки, есе.",
+          "why_uk": "«Koko elämäni aikana» сказано про письмо: вірші, прозу, п'єси. Про джаз мова йде лише в теперішньому часі, а політика тривала певні роки.",
           "evidence_fi": "kirjoittanut koko elämäni aikana runoja"
         },
         {
           "id": "video-claes-q3",
-          "prompt_fi": "Kuinka kauan hän oli kulttuuriministerinä?",
+          "prompt_fi": "Mitä hän kertoo poliittisesta urastaan?",
           "options_fi": [
-            "14 vuotta",
-            "Kolme vuotta",
-            "Kahdeksan vuotta"
+            "Miksi hän lähti mukaan",
+            "Missä tehtävissä hän toimi",
+            "Mitä hän sai aikaan"
           ],
           "correct_index": 1,
-          "why_uk": "14 років — депутат, 8 — голова партії, 3 — міністр культури.",
-          "evidence_fi": "kolme vuotta kulttuuriministerinä"
+          "why_uk": "Він лише перелічує посади й роки: депутат, голова партії, міністр культури. Причин і здобутків не називає.",
+          "evidence_fi": "kahdeksan vuotta Vasemmistoliiton puheenjohtaja"
         },
         {
           "id": "video-claes-q4",
-          "prompt_fi": "Mitä hän tekee nykyään kirjoittamisen lisäksi?",
+          "prompt_fi": "Miten hän soittaa nykyään?",
           "options_fi": [
-            "Hän hoitaa potilaita.",
-            "Hän johtaa puoluetta.",
-            "Hän soittaa jatsia."
+            "Yksin ilman yhtyettä",
+            "Isossa orkesterissa",
+            "Kolmen hengen yhtyeessä"
           ],
           "correct_index": 2,
-          "why_uk": "Він і далі пише та багато грає джаз зі своїм тріо.",
+          "why_uk": "«Trio» — гурт із трьох музикантів.",
           "evidence_fi": "soitan paljon jatsia oman trioni kanssa"
         },
         {
           "id": "video-claes-q5",
-          "prompt_fi": "Mitä hän ajattelee elämästään?",
+          "prompt_fi": "Mistä aiheesta lopun lainaus kertoo?",
           "options_fi": [
-            "Hän on pettynyt uraansa.",
-            "Hän on tyytyväinen kokemuksiinsa.",
-            "Hän kaipaa takaisin politiikkaan."
+            "Rakkaudesta",
+            "Kuolemasta",
+            "Vapaudesta"
           ],
           "correct_index": 1,
-          "why_uk": "Він на пенсії й задоволений усім, що було в його житті. Він каже «tyytyväinen siitä», а літературною мовою — «tyytyväinen siihen».",
-          "evidence_fi": "tyytyväinen siitä kaikesta, mitä minä olen saanut kokea elämässäni"
+          "why_uk": "Він цитує Густафа Фредінга: «Треба звикати бути мертвим».",
+          "evidence_fi": "Täytyy totuttautua olemaan kuollut."
         }
       ],
       "speak_fi": "Esittele itsesi samalla tavalla: kuka olet, mikä olet ammatiltasi, mitä olet tehnyt aikaisemmin ja mitä teet nykyään.",
       "speak_uk": "Представся так само: хто ти, який у тебе фах, чим доводилося займатися раніше й чим ти займаєшся тепер.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-video",
-        "content_hash": "sha256:630b7c9c35def01dd9685926696fe101fb95407df5224cf05f057f6f8f3db509"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:3727dc97d2e22d4b9c885aa95c25909de5f618b8fabba541e24b737934aa5ea4"
       }
     },
     {
@@ -225,15 +225,15 @@
         },
         {
           "id": "video-kinola-q2",
-          "prompt_fi": "Mikä Kinolassa oli erikoista?",
+          "prompt_fi": "Miksi Kinolan valkokangas oli vinossa?",
           "options_fi": [
-            "Valkokangas oli vinossa.",
-            "Tuolit olivat hyvin vanhoja.",
-            "Valkokankaita oli kaksi."
+            "Konehuone ei ollut keskellä.",
+            "Sali oli talon kulmassa.",
+            "Edessä oli paksu pylväs."
           ],
           "correct_index": 0,
-          "why_uk": "Екран установили навскіс, бо кінобудка була не посередині зали.",
-          "evidence_fi": "Kinolan valkokangas oli vinoon asennettu"
+          "why_uk": "Кінобудка була не посередині щодо зали. Колони нагадує лише пізніша назва Pylvässali.",
+          "evidence_fi": "ei ollut teatterisaliin nähden rakennettu keskelle"
         },
         {
           "id": "video-kinola-q3",
@@ -249,11 +249,11 @@
         },
         {
           "id": "video-kinola-q4",
-          "prompt_fi": "Millaisena paikkana nuoremmat sukupolvet muistavat Kinolan?",
+          "prompt_fi": "Mitä Kinolan tiloissa tehtiin, kun elokuvateatteri oli suljettu?",
           "options_fi": [
-            "Ravintolana",
-            "Teatterin näyttämönä",
-            "Kirjakauppana"
+            "Järjestettiin tansseja",
+            "Esitettiin näytelmiä",
+            "Pidettiin konsertteja"
           ],
           "correct_index": 1,
           "why_uk": "Кінотеатр закрили 1960 року; молодші пам'ятають це місце як сцену театру Ryhmäteatteri.",
@@ -261,23 +261,23 @@
         },
         {
           "id": "video-kinola-q5",
-          "prompt_fi": "Mitä kaupunkilegenda kertoo talon ensimmäisestä suunnitelmasta?",
+          "prompt_fi": "Mikä tieto ikkunoista on puhujan mukaan totta?",
           "options_fi": [
-            "Taloon ei aiottu tehdä ikkunoita.",
-            "Talosta piti tulla sairaala.",
-            "Taloon ei haluttu elokuvateatteria."
+            "Ne olivat jo ensimmäisessä piirustuksessa.",
+            "Ne lisättiin piirustuksiin vasta myöhemmin.",
+            "Ne haluttiin ensin jättää talosta pois."
           ],
           "correct_index": 0,
-          "why_uk": "За легендою, вікон не планували зовсім. Мабуть, тому, що будинок замовив фонд сліпих («Sokeitten säätiö»). У відео одразу сказано, що це лише легенда.",
-          "evidence_fi": "että siihen ei tulisi ikkunoita ollenkaan"
+          "why_uk": "Вікна були вже на першому кресленні. Що їх спершу не планували, — лише міська легенда.",
+          "evidence_fi": "Ikkunat siihen saatiin kyllä heti ensimmäisen piirustuksen myötä"
         }
       ],
       "speak_fi": "Kerro jostakin vanhasta rakennuksesta tai paikasta kotikaupungissasi: missä se on, mitä siellä oli ennen ja mitä siellä on nyt.",
       "speak_uk": "Розкажи про якусь стару будівлю чи місце у своєму місті: де це, що там було раніше і що є тепер.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-video",
-        "content_hash": "sha256:c454669d6dd04c5d37fa92f0b72c6284a5f88a2f9624b9735ee0391b81d7f408"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:56a073e74fcc31315818a058946b1f21c437d712b0c757e5a3ad100eed2c1c35"
       }
     }
   ]

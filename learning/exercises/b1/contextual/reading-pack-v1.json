@@ -17,22 +17,22 @@
         {
           "id": "ctx-reading-01-identity-q1",
           "type": "single_choice",
-          "prompt_fi": "Pitääkö osallistumisesta maksaa?",
+          "prompt_fi": "Milloin ohjaaja auttaa?",
           "options_fi": [
-            "Kyllä, joka kerta",
-            "Ei tarvitse",
-            "Kyllä, ensimmäisellä kerralla"
+            "Kun ryhmä on liian suuri",
+            "Kun oikea sana puuttuu",
+            "Kun keskustelu loppuu kesken"
           ],
           "correct_index": 1,
-          "evidence_fi": "eikä osallistuminen maksa mitään",
+          "evidence_fi": "Ohjaaja auttaa, jos sopiva sana ei tule mieleen",
           "scoring": "exact_choice"
         },
         {
           "id": "ctx-reading-01-identity-q2",
           "type": "true_false",
-          "statement_fi": "Tapaamisissa keskitytään pääasiassa kielioppisääntöihin.",
+          "statement_fi": "Kielikahvilaan mahtuu enintään kaksikymmentä ihmistä.",
           "answer": false,
-          "evidence_fi": "Kielikahvila ei ole tavallinen kielioppikurssi",
+          "evidence_fi": "Jos osallistujia tulee yli kaksikymmentä, heidät jaetaan kahteen ryhmään",
           "scoring": "exact_boolean"
         },
         {
@@ -52,8 +52,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-vaihtoehdot",
-        "content_hash": "sha256:9235fd191e7081a0aff6cd146300e5e22a652273fe2637e1216ef323388c8125"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:c46f5ae2c237c9f60c6bfc46b6eafb5fad1600b43757d6018ef007328849b4b3"
       }
     },
     {
@@ -66,22 +66,22 @@
         {
           "id": "ctx-reading-02-housing-q1",
           "type": "single_choice",
-          "prompt_fi": "Missä huoltotyöt tehdään?",
+          "prompt_fi": "Mitä asukkaita pyydetään tekemään?",
           "options_fi": [
-            "Kellarissa",
-            "Asunnoissa",
-            "Pihalla"
+            "Siirtämään pyykinpesu toiseen aikaan",
+            "Päästämään työntekijät asuntoon",
+            "Ilmoittamaan, kun vesi palaa"
           ],
           "correct_index": 0,
-          "evidence_fi": "Huolto tehdään kellarissa",
+          "evidence_fi": "välttämään pesukoneen käyttöä töiden aikana",
           "scoring": "exact_choice"
         },
         {
           "id": "ctx-reading-02-housing-q2",
           "type": "true_false",
-          "statement_fi": "Vesi katkaistaan vain kylmävesiputkista.",
-          "answer": false,
-          "evidence_fi": "Katko koskee sekä lämmintä että kylmää vettä",
+          "statement_fi": "Suunnitelman mukaan vesikatko kestää enintään kuusi tuntia.",
+          "answer": true,
+          "evidence_fi": "Vesi katkaistaan kaikista asunnoista kello 9 ja palautetaan viimeistään kello 15",
           "scoring": "exact_boolean"
         },
         {
@@ -101,8 +101,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-vaihtoehdot",
-        "content_hash": "sha256:c9a00dfa3a0d5cfcf66a79e0d767ca982899273ec2cbdc7905a1e2b7237b99ad"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:b3eb9b93a7ed5a1d9815f3cbfac577a4f8bcf2de7db81bd62cb516ff141adc5f"
       }
     },
     {
@@ -115,22 +115,22 @@
         {
           "id": "ctx-reading-03-services-q1",
           "type": "single_choice",
-          "prompt_fi": "Mitä vaihtoehtoja asiakkaalla on, kun palautettu tuote on saapunut?",
+          "prompt_fi": "Mitä viestin mukana on lähetetty?",
           "options_fi": [
-            "Uusi laite tai rahat takaisin",
-            "Uusi laite tai ilmainen korjaus",
-            "Rahat takaisin tai lahjakortti"
+            "Koodi laitteen palauttamista varten",
+            "Todistus laitteen takuusta",
+            "Kuitti uuden laitteen tilauksesta"
           ],
           "correct_index": 0,
-          "evidence_fi": "voit valita uuden laitteen tai rahojen palautuksen",
+          "evidence_fi": "palautuskoodia, joka on tämän viestin liitteenä",
           "scoring": "exact_choice"
         },
         {
           "id": "ctx-reading-03-services-q2",
           "type": "true_false",
-          "statement_fi": "Uusi laite toimitetaan varmasti viikon sisällä.",
-          "answer": false,
-          "evidence_fi": "varastotilanne voi pidentää toimitusaikaa",
+          "statement_fi": "Uutta laitetta voi joutua odottamaan yli viikon.",
+          "answer": true,
+          "evidence_fi": "Uuden laitteen toimitus kestää tavallisesti noin viikon, mutta varastotilanne voi pidentää toimitusaikaa",
           "scoring": "exact_boolean"
         },
         {
@@ -150,8 +150,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-vaihtoehdot",
-        "content_hash": "sha256:dfc1f53db5182c1a2d4be0c6b9e179e5351c0aad445552f61f7d43a06c2a8618"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:81f121f8db49fbc8a6917dc0edc768d9f44e727aba060d5529bf31b2fbfe3c32"
       }
     },
     {
@@ -164,22 +164,22 @@
         {
           "id": "ctx-reading-04-culture-q1",
           "type": "single_choice",
-          "prompt_fi": "Mikä vaihtoehto on maksullinen?",
+          "prompt_fi": "Mitä kokeilukerralla tehdään ensin?",
           "options_fi": [
-            "Kokeilukerta",
-            "Jatkoryhmä",
-            "Ohjaajan neuvo"
+            "Venytellään rauhallisesti",
+            "Kuunnellaan ohjaajan neuvoja",
+            "Valitaan itselle sopiva ryhmä"
           ],
           "correct_index": 1,
-          "evidence_fi": "jatkoryhmä on kuitenkin maksullinen",
+          "evidence_fi": "Ohjaaja kertoo aluksi, miten harjoitukset tehdään turvallisesti",
           "scoring": "exact_choice"
         },
         {
           "id": "ctx-reading-04-culture-q2",
           "type": "true_false",
-          "statement_fi": "Kokeilukerralle pitää ilmoittautua verkossa.",
+          "statement_fi": "Syksyn ryhmään pääsee ilman ilmoittautumista.",
           "answer": false,
-          "evidence_fi": "Kokeilukerralle ei tarvitse ilmoittautua",
+          "evidence_fi": "siihen pitää ilmoittautua etukäteen verkkopalvelussa",
           "scoring": "exact_boolean"
         },
         {
@@ -199,8 +199,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-19",
-        "content_hash": "sha256:0cd8a54ff5f766dea86d160e7be5d9edd6f62a48b8facbf71c92aec7a3d03347"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:c7636a7e3570df8c5cec2a3c2602aee3145621e9acb4db625d29b1844848000f"
       }
     },
     {
@@ -208,16 +208,16 @@
       "title_fi": "Lauantain poikkeusreitti",
       "genre": "transport",
       "level_hint": "A2.2-B1 (uncalibrated)",
-      "text_fi": "Keskustassa järjestetään lauantaina suuri tapahtuma. Sen vuoksi bussilinja 12 kulkee poikkeusreittiä kello 10–18. Bussi ei pysähdy tänä aikana Kauppatorilla, vaan lähin käytössä oleva pysäkki sijaitsee kirjaston edessä. Aikataulu on muuten voimassa, mutta ruuhkat voivat pidentää matka-aikaa. Matkustajien kannattaa tarkistaa reittiopas ennen lähtöä ja varata ylimääräistä aikaa. Sunnuntaina linja kulkee jälleen normaalisti, ellei jokin yllättävä tilanne aiheuta muutoksia. Bussinkuljettajalta voi kysyä, missä kannattaa jäädä pois kyydistä. Erityisesti lääkäriaikaa tai junayhteyttä varten matkustavien kannattaa huomioida mahdollinen myöhästyminen.",
+      "text_fi": "Keskustassa järjestetään lauantaina suuri tapahtuma. Sen vuoksi bussilinja 12 kulkee poikkeusreittiä kello 10–18. Bussi ei pysähdy tänä aikana Kauppatorilla, vaan lähin käytössä oleva pysäkki sijaitsee kirjaston edessä. Aikataulu on muuten voimassa, mutta ruuhkat voivat pidentää matka-aikaa. Matkustajien kannattaa tarkistaa reittiopas ennen lähtöä ja varata ylimääräistä aikaa. Sunnuntaina linja kulkee jälleen normaalisti, ellei jokin yllättävä tilanne aiheuta muutoksia. Bussinkuljettajalta voi kysyä, missä kannattaa jäädä pois kyydistä. Erityisesti lääkäriin tai junalle matkustavien kannattaa huomioida mahdollinen myöhästyminen.",
       "questions": [
         {
           "id": "ctx-reading-05-travel-q1",
           "type": "single_choice",
-          "prompt_fi": "Mikä pysäkki korvaa Kauppatorin?",
+          "prompt_fi": "Missä on lähin pysäkki, kun bussi ei pysähdy torilla?",
           "options_fi": [
-            "Rautatieaseman vieressä oleva pysäkki",
-            "Kirjaston edessä oleva pysäkki",
-            "Terveyskeskuksen pysäkki"
+            "Rautatieaseman edessä",
+            "Kirjaston edessä",
+            "Kauppakeskuksen edessä"
           ],
           "correct_index": 1,
           "evidence_fi": "lähin käytössä oleva pysäkki sijaitsee kirjaston edessä",
@@ -226,7 +226,7 @@
         {
           "id": "ctx-reading-05-travel-q2",
           "type": "true_false",
-          "statement_fi": "Poikkeusreitti jatkuu varmasti sunnuntaina.",
+          "statement_fi": "Linja 12 palaa tavalliselle reitilleen vasta maanantaina.",
           "answer": false,
           "evidence_fi": "Sunnuntaina linja kulkee jälleen normaalisti",
           "scoring": "exact_boolean"
@@ -248,8 +248,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-vaihtoehdot",
-        "content_hash": "sha256:5c06b41b17c434f0b601cb65d76dc003a009a5789b0314711284769431ff3c18"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:d07e10ccb82cb2821b5329dfb61f802e755b95d35c807208f923355da2ba9c5b"
       }
     },
     {
@@ -262,22 +262,22 @@
         {
           "id": "ctx-reading-06-health-q1",
           "type": "single_choice",
-          "prompt_fi": "Mitä aiemmin varatulle ajalle tapahtuu?",
+          "prompt_fi": "Miksi ajanvarausta muutetaan?",
           "options_fi": [
-            "Se peruuntuu automaattisesti",
-            "Se pysyy voimassa",
-            "Se täytyy varata uudelleen"
+            "Jotta kiireelliset potilaat pääsisivät hoitoon nopeammin",
+            "Jotta puhelimessa ei tarvitsisi jonottaa niin paljon",
+            "Jotta asiakkaat peruisivat aikoja harvemmin"
           ],
           "correct_index": 1,
-          "evidence_fi": "Aiemmat varaukset pysyvät voimassa",
+          "evidence_fi": "Uuden käytännön tarkoitus on vähentää puhelinjonoja",
           "scoring": "exact_choice"
         },
         {
           "id": "ctx-reading-06-health-q2",
           "type": "true_false",
-          "statement_fi": "Vastauksen saa aina tasan kahdessa päivässä.",
-          "answer": false,
-          "evidence_fi": "ruuhka voi pidentää odotusaikaa",
+          "statement_fi": "Vastausta viestiin voi joutua odottamaan yli kaksi arkipäivää.",
+          "answer": true,
+          "evidence_fi": "Viesteihin vastataan yleensä kahden arkipäivän kuluessa, mutta ruuhka voi pidentää odotusaikaa",
           "scoring": "exact_boolean"
         },
         {
@@ -297,8 +297,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-vaihtoehdot",
-        "content_hash": "sha256:1e8555699d7e5795ae4dc37e89d55a05335abf9046464117d9d4ffd5ee5aabed"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:8d1ea01b5092a8df1e7c32c94badee16ad3131b15e7a8e12e8c0601e3a3b8def"
       }
     },
     {
@@ -311,22 +311,22 @@
         {
           "id": "ctx-reading-07-work-q1",
           "type": "single_choice",
-          "prompt_fi": "Mitä tehdään koulutuksen lopussa?",
+          "prompt_fi": "Milloin otetaan yhteyttä koulutuspäällikköön?",
           "options_fi": [
-            "Harjoitellaan keskustelua pienryhmässä",
-            "Katsotaan esimerkkejä asiakastilanteista",
-            "Sovitaan seuraavista työvuoroista"
+            "Jos ei pääse paikalle toisena päivänä",
+            "Jos työvuoro on koulutuksen aikana",
+            "Jos haluaa vaihtaa harjoitusryhmää"
           ],
           "correct_index": 0,
-          "evidence_fi": "lopuksi jokainen osallistuja harjoittelee keskustelua pienessä ryhmässä",
+          "evidence_fi": "Jos et pääse toisena koulutuspäivänä paikalle, ota yhteyttä koulutuspäällikköön",
           "scoring": "exact_choice"
         },
         {
           "id": "ctx-reading-07-work-q2",
           "type": "true_false",
-          "statement_fi": "Kaikki harjoitukset voidaan varmasti suorittaa myöhemmin.",
+          "statement_fi": "Koulutus alkaa keskustelulla pienissä ryhmissä.",
           "answer": false,
-          "evidence_fi": "Hän selvittää, voisiko osan harjoituksista suorittaa myöhemmin",
+          "evidence_fi": "Aluksi katsotaan esimerkkejä",
           "scoring": "exact_boolean"
         },
         {
@@ -346,8 +346,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-vaihtoehdot",
-        "content_hash": "sha256:c11f8b7b70a6cb5cff4efabd178a2447e93f9489e6460fd11210f4b64de35a11"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:4fc428a4064487145e9b1d3a1e07403e91dfbca17057b9d72ece599ce5d3e4e3"
       }
     },
     {
@@ -360,21 +360,21 @@
         {
           "id": "ctx-reading-08-environment-q1",
           "type": "single_choice",
-          "prompt_fi": "Mikä uusi astia jätekatokseen tulee?",
+          "prompt_fi": "Mitä kartongin astialle tehdään?",
           "options_fi": [
-            "Muovipakkausten keräysastia",
-            "Pienten sähkölaitteiden keräysastia",
-            "Kartongin keräysastia"
+            "Se saa uuden paikan",
+            "Se vaihdetaan isompaan",
+            "Se poistetaan katoksesta"
           ],
           "correct_index": 0,
-          "evidence_fi": "uusi keräysastia muovipakkauksille",
+          "evidence_fi": "kartongin keräysastia siirretään lähemmäs ovea",
           "scoring": "exact_choice"
         },
         {
           "id": "ctx-reading-08-environment-q2",
           "type": "true_false",
-          "statement_fi": "Muovipakkaukset pitää pestä täysin puhtaiksi.",
-          "answer": false,
+          "statement_fi": "Muovipakkaus kelpaa astiaan, vaikka se olisi vähän likainen.",
+          "answer": true,
           "evidence_fi": "niiden ei tarvitse olla täysin puhtaita",
           "scoring": "exact_boolean"
         },
@@ -395,8 +395,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-vaihtoehdot",
-        "content_hash": "sha256:f624b9f3790d4b51da0f5cd2cbb0603b8daf4e16b5a6b1c4684171504e83baf8"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:e02abf3051457a75ce535907f61b293dddea2d051d7e0ffaa81066f81d4354e7"
       }
     },
     {
@@ -409,22 +409,22 @@
         {
           "id": "ctx-reading-09-society-q1",
           "type": "single_choice",
-          "prompt_fi": "Milloin kurssipaikka on vahvistettu?",
+          "prompt_fi": "Milloin kurssimaksu maksetaan?",
           "options_fi": [
-            "Kun ilmoittautumislomake on lähetetty",
-            "Kun vahvistusviesti on saapunut",
-            "Kun kurssimaksu on maksettu"
+            "Heti ilmoittautumisen yhteydessä",
+            "Kun opisto on lähettänyt ohjeet",
+            "Ensimmäisellä kurssikerralla"
           ],
           "correct_index": 1,
-          "evidence_fi": "Saat erillisen vahvistusviestin, kun ilmoittautuminen on käsitelty",
+          "evidence_fi": "Kurssimaksua ei pidä maksaa, ennen kuin saat maksua koskevat ohjeet",
           "scoring": "exact_choice"
         },
         {
           "id": "ctx-reading-09-society-q2",
           "type": "true_false",
-          "statement_fi": "Ilmoittautua voi vain verkossa.",
+          "statement_fi": "Tarkat tiedot alennuksista löytyvät verkkopalvelusta.",
           "answer": false,
-          "evidence_fi": "voit ilmoittautua myös puhelimitse",
+          "evidence_fi": "mahdollisista alennuksista saa lisätietoa neuvonnasta",
           "scoring": "exact_boolean"
         },
         {
@@ -444,8 +444,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-vaihtoehdot",
-        "content_hash": "sha256:3ff22192093f45201db1e75ae2cde2f00c133589a6bbdbe5ad4c0ef9614254a3"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:c2514f264372b53de01661b2e8f28d1af4920fd960aac54e40061dc0163d19ea"
       }
     }
   ]

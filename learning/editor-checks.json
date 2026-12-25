@@ -14088,6 +14088,1220 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-25-kysymykset",
+      "checked_at": "2026-12-25",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-25",
+      "scope": [
+        "finnish",
+        "answer_keys",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-25-kysymykset.md",
+      "not_checked_uk": "Перевірено змінені питання, варіанти, цитати й пояснення; самі тексти й записи не змінювалися. Останні правки (близько 25 питань) після розв'язування з текстом ще раз ніхто не розв'язував. Редактор не користувався словником та програмою розбору форм.",
+      "files": [
+        "learning/exercises/b1/audio-long/course-lessons-v1.json",
+        "learning/exercises/b1/audio-long/human-novellas-v1.json",
+        "learning/exercises/b1/audio-long/human-stories.json",
+        "learning/exercises/b1/audio-long/human-talk-v1.json",
+        "learning/exercises/b1/audio-long/lessons.json",
+        "learning/exercises/b1/audio-training/index.json",
+        "learning/exercises/b1/contextual/reading-pack-v1.json",
+        "learning/exercises/b1/diagnostics/baseline-v1.json",
+        "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+        "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+        "learning/exercises/b1/exam-prep/fast-speech-v1.json",
+        "learning/exercises/b1/exam-prep/several-texts-v1.json",
+        "learning/exercises/b1/exam-prep/stance-v1.json",
+        "learning/exercises/b1/high-yield/reading-inference-bank.json",
+        "learning/exercises/b1/listening/short-recordings-v1.json",
+        "learning/exercises/b1/listening/video-scenes-v1.json",
+        "learning/exercises/b1/listening/voice-sentences-v1.json",
+        "learning/exercises/b1/long-texts/long-texts-v1.json",
+        "learning/exercises/b1/masterclasses/lessons.json",
+        "learning/exercises/b1/reading-library/graded-reading-v1.json",
+        "learning/exercises/b1/themes/01-mina-ja-taustani.json",
+        "learning/exercises/b1/themes/02-koti-ja-asuminen.json",
+        "learning/exercises/b1/themes/03-kaupat-ja-palvelut.json",
+        "learning/exercises/b1/themes/04-kulttuuri.json",
+        "learning/exercises/b1/themes/05-matkustaminen.json",
+        "learning/exercises/b1/themes/06-terveys-ja-hyvinvointi.json",
+        "learning/exercises/b1/themes/07-tyo.json",
+        "learning/exercises/b1/themes/08-ymparisto.json",
+        "learning/exercises/b1/themes/09-yhteiskunta.json",
+        "learning/exercises/video/video-lessons-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/audio-long/course-lessons-v1.json",
+          "id": "b1plus-nimi"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/course-lessons-v1.json",
+          "id": "b1plus-yksio"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/course-lessons-v1.json",
+          "id": "b1plus-kehityskeskustelu"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-novellas-v1.json",
+          "id": "novella-paivan-yllatys"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-novellas-v1.json",
+          "id": "novella-ihan-yksinkertaista"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-novellas-v1.json",
+          "id": "novella-sola-ravintolassa"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-novellas-v1.json",
+          "id": "novella-lampimampi"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-novellas-v1.json",
+          "id": "novella-minusta-tulee-myyja"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-novellas-v1.json",
+          "id": "novella-mina-pidan-kokkaamisesta"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-novellas-v1.json",
+          "id": "novella-leo-ja-mats"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-novellas-v1.json",
+          "id": "novella-uusi-koti"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-novellas-v1.json",
+          "id": "novella-autohallin-siivouspaiva"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-novellas-v1.json",
+          "id": "novella-hoitaja-puhelimessa"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-novellas-v1.json",
+          "id": "novella-cola-maistuu-ihmeelta"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-novellas-v1.json",
+          "id": "novella-mahmud-ja-tyokaverin-sormi"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-novellas-v1.json",
+          "id": "novella-hoitaja-nakee-kaiken"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-novellas-v1.json",
+          "id": "novella-hengeton"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-novellas-v1.json",
+          "id": "novella-serhiin-unelma"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-novellas-v1.json",
+          "id": "novella-unelmia-tietokoneluokassa"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-novellas-v1.json",
+          "id": "novella-mina-ymmarsin-kaiken"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-novellas-v1.json",
+          "id": "novella-arviointi-yllattaa"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-novellas-v1.json",
+          "id": "novella-aina-kannattaa-yrittaa"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-novellas-v1.json",
+          "id": "novella-hyrisen-kuin-moottori"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-stories.json",
+          "id": "human-prinsessa-complete"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-puheen-perusteella"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-haastattelu"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-puhumaan-oppii-puhumalla"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-kitara"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-jatsibandi"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-kielisopimus"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-viisi-kielta"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-nyt-puhutaankin-englantia"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-hyvaa-huomenta"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-joka-paiva-suomeksi"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-luokka-ja-tyo"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-ensi-viikon-tavoite"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-jokainen-voi-auttaa"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-selviytymisen-taso"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-viesti-menee-perille"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-nettiin-luvalla"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-kadesta-pitaen"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-arki-muuttuu"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-lahihoitajan-opinnot"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-nelikymppisena"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-mita-jo-osaan"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-ovesta-sisaan"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-ei-tiskia"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-miten-kaikki-alkoi"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-avoimet-ovet"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-kuinka-pitkalle"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-keskustelun-jalkeen"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-maanantai-toissa"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-iltapaiva-talolla"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-ensimmaiset-paivat"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-kaksi-sukupolvea"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/lessons.json",
+          "id": "b1long-01-vesikatko-ja-huoltokaynti"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/lessons.json",
+          "id": "b1long-02-kurssi-ja-tyovuorot"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/lessons.json",
+          "id": "b1long-03-verkkokaupan-palautus"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/lessons.json",
+          "id": "b1long-04-muuttunut-bussireitti"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/lessons.json",
+          "id": "b1long-05-taloyhtion-pihatalkoot"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/lessons.json",
+          "id": "b1long-06-uimahallin-uusi-ryhma"
+        },
+        {
+          "file": "learning/exercises/b1/audio-training/index.json",
+          "id": "01-mina-ja-taustani-dialogue"
+        },
+        {
+          "file": "learning/exercises/b1/audio-training/index.json",
+          "id": "01-mina-ja-taustani-notice"
+        },
+        {
+          "file": "learning/exercises/b1/audio-training/index.json",
+          "id": "02-koti-ja-asuminen-dialogue"
+        },
+        {
+          "file": "learning/exercises/b1/audio-training/index.json",
+          "id": "02-koti-ja-asuminen-notice"
+        },
+        {
+          "file": "learning/exercises/b1/audio-training/index.json",
+          "id": "03-kaupat-ja-palvelut-dialogue"
+        },
+        {
+          "file": "learning/exercises/b1/audio-training/index.json",
+          "id": "03-kaupat-ja-palvelut-notice"
+        },
+        {
+          "file": "learning/exercises/b1/audio-training/index.json",
+          "id": "04-kulttuuri-dialogue"
+        },
+        {
+          "file": "learning/exercises/b1/audio-training/index.json",
+          "id": "04-kulttuuri-notice"
+        },
+        {
+          "file": "learning/exercises/b1/audio-training/index.json",
+          "id": "05-matkustaminen-dialogue"
+        },
+        {
+          "file": "learning/exercises/b1/audio-training/index.json",
+          "id": "05-matkustaminen-notice"
+        },
+        {
+          "file": "learning/exercises/b1/audio-training/index.json",
+          "id": "06-terveys-ja-hyvinvointi-dialogue"
+        },
+        {
+          "file": "learning/exercises/b1/audio-training/index.json",
+          "id": "06-terveys-ja-hyvinvointi-notice"
+        },
+        {
+          "file": "learning/exercises/b1/audio-training/index.json",
+          "id": "07-tyo-dialogue"
+        },
+        {
+          "file": "learning/exercises/b1/audio-training/index.json",
+          "id": "07-tyo-notice"
+        },
+        {
+          "file": "learning/exercises/b1/audio-training/index.json",
+          "id": "08-ymparisto-dialogue"
+        },
+        {
+          "file": "learning/exercises/b1/audio-training/index.json",
+          "id": "08-ymparisto-notice"
+        },
+        {
+          "file": "learning/exercises/b1/audio-training/index.json",
+          "id": "09-yhteiskunta-dialogue"
+        },
+        {
+          "file": "learning/exercises/b1/audio-training/index.json",
+          "id": "09-yhteiskunta-notice"
+        },
+        {
+          "file": "learning/exercises/b1/audio-training/index.json",
+          "id": "b1-read-inference-001-audio"
+        },
+        {
+          "file": "learning/exercises/b1/audio-training/index.json",
+          "id": "b1-read-inference-002-audio"
+        },
+        {
+          "file": "learning/exercises/b1/audio-training/index.json",
+          "id": "b1-read-inference-003-audio"
+        },
+        {
+          "file": "learning/exercises/b1/audio-training/index.json",
+          "id": "b1-read-inference-004-audio"
+        },
+        {
+          "file": "learning/exercises/b1/audio-training/index.json",
+          "id": "b1-read-inference-005-audio"
+        },
+        {
+          "file": "learning/exercises/b1/contextual/reading-pack-v1.json",
+          "id": "ctx-reading-01-identity"
+        },
+        {
+          "file": "learning/exercises/b1/contextual/reading-pack-v1.json",
+          "id": "ctx-reading-02-housing"
+        },
+        {
+          "file": "learning/exercises/b1/contextual/reading-pack-v1.json",
+          "id": "ctx-reading-03-services"
+        },
+        {
+          "file": "learning/exercises/b1/contextual/reading-pack-v1.json",
+          "id": "ctx-reading-04-culture"
+        },
+        {
+          "file": "learning/exercises/b1/contextual/reading-pack-v1.json",
+          "id": "ctx-reading-05-travel"
+        },
+        {
+          "file": "learning/exercises/b1/contextual/reading-pack-v1.json",
+          "id": "ctx-reading-06-health"
+        },
+        {
+          "file": "learning/exercises/b1/contextual/reading-pack-v1.json",
+          "id": "ctx-reading-07-work"
+        },
+        {
+          "file": "learning/exercises/b1/contextual/reading-pack-v1.json",
+          "id": "ctx-reading-08-environment"
+        },
+        {
+          "file": "learning/exercises/b1/contextual/reading-pack-v1.json",
+          "id": "ctx-reading-09-society"
+        },
+        {
+          "file": "learning/exercises/b1/diagnostics/baseline-v1.json",
+          "id": "b1-diagnostic-v1-reading"
+        },
+        {
+          "file": "learning/exercises/b1/diagnostics/baseline-v1.json",
+          "id": "b1-diagnostic-v1-listening"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex2-r-terveysasema"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex2-r-museoiden-yo"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex2-r-asukasilta"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex2-r-keittioapulainen"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex2-r-parvekeremontti"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex2-r-puhelimet-koulussa"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex3-r-kaupunkipyorat"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex3-r-toimisto-muuttaa"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex3-r-harrastusmaksut"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex4-r-ensiapukurssi"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex4-r-leipomo"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex4-r-katupuut"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex2-l-lajittelu"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex2-l-juna-myohassa"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex2-l-pyorakorjaamo"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex2-l-tyoterveys"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex2-l-opas-savonlinna"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex2-l-menovinkit"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex3-l-nayttoaika"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex3-l-teatterikierros"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex3-l-kansallispuisto"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex4-l-muuttofirma"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex4-l-liikuntaneuvoja"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ex4-l-paikallisuutiset"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ctx-reading-02-housing"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-ctx-reading-03-services"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-b1long-01-vesikatko-ja-huoltokaynti"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/answer-review-v1.json",
+          "id": "review-b1long-02-kurssi-ja-tyovuorot"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex2-r-terveysasema"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex2-r-museoiden-yo"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex2-r-asukasilta"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex2-r-keittioapulainen"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex2-r-parvekeremontti"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex2-r-puhelimet-koulussa"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex3-r-kaupunkipyorat"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex3-r-toimisto-muuttaa"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex3-r-harrastusmaksut"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex4-r-ensiapukurssi"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex4-r-leipomo"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex4-r-katupuut"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex2-l-lajittelu"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex2-l-juna-myohassa"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex2-l-pyorakorjaamo"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex2-l-tyoterveys"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex2-l-opas-savonlinna"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex2-l-menovinkit"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex3-l-nayttoaika"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex3-l-teatterikierros"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex3-l-kansallispuisto"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex4-l-muuttofirma"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex4-l-liikuntaneuvoja"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/practice-forms-v2.json",
+          "id": "ex4-l-paikallisuutiset"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/fast-speech-v1.json",
+          "id": "fs-miesten-talo"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/fast-speech-v1.json",
+          "id": "fs-uusi-tyontekija"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/fast-speech-v1.json",
+          "id": "fs-virheeton-kieli"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/fast-speech-v1.json",
+          "id": "fs-luokan-ovi"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/fast-speech-v1.json",
+          "id": "fs-monta-kielta"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/fast-speech-v1.json",
+          "id": "fs-hoitajan-kieli"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/several-texts-v1.json",
+          "id": "kt-yksi"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/several-texts-v1.json",
+          "id": "kt-kaksi"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/several-texts-v1.json",
+          "id": "kt-kolme"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/several-texts-v1.json",
+          "id": "kt-nelja"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/several-texts-v1.json",
+          "id": "kt-viisi"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/several-texts-v1.json",
+          "id": "kt-kuusi"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/stance-v1.json",
+          "id": "sn-kauppaan"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/stance-v1.json",
+          "id": "sn-kehu"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/stance-v1.json",
+          "id": "sn-oma-tyo"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/stance-v1.json",
+          "id": "sn-moite"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/stance-v1.json",
+          "id": "sn-tyokaveri"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/stance-v1.json",
+          "id": "sn-alku-ja-loppu"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/stance-v1.json",
+          "id": "sn-voimat"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/stance-v1.json",
+          "id": "sn-hinta"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/reading-inference-bank.json",
+          "id": "b1-read-inference-001"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/reading-inference-bank.json",
+          "id": "b1-read-inference-002"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/reading-inference-bank.json",
+          "id": "b1-read-inference-003"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/reading-inference-bank.json",
+          "id": "b1-read-inference-004"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/reading-inference-bank.json",
+          "id": "b1-read-inference-005"
+        },
+        {
+          "file": "learning/exercises/b1/listening/short-recordings-v1.json",
+          "id": "br-housing"
+        },
+        {
+          "file": "learning/exercises/b1/listening/short-recordings-v1.json",
+          "id": "br-services"
+        },
+        {
+          "file": "learning/exercises/b1/listening/short-recordings-v1.json",
+          "id": "br-travel"
+        },
+        {
+          "file": "learning/exercises/b1/listening/short-recordings-v1.json",
+          "id": "br-health"
+        },
+        {
+          "file": "learning/exercises/b1/listening/short-recordings-v1.json",
+          "id": "br-work"
+        },
+        {
+          "file": "learning/exercises/b1/listening/short-recordings-v1.json",
+          "id": "br-identity"
+        },
+        {
+          "file": "learning/exercises/b1/listening/short-recordings-v1.json",
+          "id": "br-culture"
+        },
+        {
+          "file": "learning/exercises/b1/listening/short-recordings-v1.json",
+          "id": "br-environment"
+        },
+        {
+          "file": "learning/exercises/b1/listening/short-recordings-v1.json",
+          "id": "br-society"
+        },
+        {
+          "file": "learning/exercises/b1/listening/short-recordings-v1.json",
+          "id": "br-examday"
+        },
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-kaverit-1"
+        },
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-kaverit-2"
+        },
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-kaverit-3"
+        },
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-kaverit-4"
+        },
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-kaverit-5"
+        },
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-kaverit-6"
+        },
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-pariskunta-1"
+        },
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-pariskunta-2"
+        },
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-pariskunta-3"
+        },
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-pariskunta-4"
+        },
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-perhe-1"
+        },
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-perhe-2"
+        },
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-perhe-3"
+        },
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-perhe-4"
+        },
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-perhe-5"
+        },
+        {
+          "file": "learning/exercises/b1/listening/video-scenes-v1.json",
+          "id": "vs-perhe-6"
+        },
+        {
+          "file": "learning/exercises/b1/listening/voice-sentences-v1.json",
+          "id": "vx-matkalla"
+        },
+        {
+          "file": "learning/exercises/b1/listening/voice-sentences-v1.json",
+          "id": "vx-tyo"
+        },
+        {
+          "file": "learning/exercises/b1/listening/voice-sentences-v1.json",
+          "id": "vx-turvallisuus"
+        },
+        {
+          "file": "learning/exercises/b1/listening/voice-sentences-v1.json",
+          "id": "vx-luonto"
+        },
+        {
+          "file": "learning/exercises/b1/listening/voice-sentences-v1.json",
+          "id": "vx-kulttuuri"
+        },
+        {
+          "file": "learning/exercises/b1/listening/voice-sentences-v1.json",
+          "id": "vx-viranomaiset"
+        },
+        {
+          "file": "learning/exercises/b1/long-texts/long-texts-v1.json",
+          "id": "long-services-lamppu"
+        },
+        {
+          "file": "learning/exercises/b1/long-texts/long-texts-v1.json",
+          "id": "long-health-terveysasema"
+        },
+        {
+          "file": "learning/exercises/b1/long-texts/long-texts-v1.json",
+          "id": "long-travel-yojuna"
+        },
+        {
+          "file": "learning/exercises/b1/long-texts/long-texts-v1.json",
+          "id": "long-work-ohjaaja"
+        },
+        {
+          "file": "learning/exercises/b1/long-texts/long-texts-v1.json",
+          "id": "long-society-kirjasto"
+        },
+        {
+          "file": "learning/exercises/b1/long-texts/long-texts-v1.json",
+          "id": "long-environment-ruokajate"
+        },
+        {
+          "file": "learning/exercises/b1/long-texts/long-texts-v1.json",
+          "id": "long-culture-puhelimet"
+        },
+        {
+          "file": "learning/exercises/b1/long-texts/long-texts-v1.json",
+          "id": "long-identity-nimi"
+        },
+        {
+          "file": "learning/exercises/b1/long-texts/long-texts-v1.json",
+          "id": "long-work-varasto"
+        },
+        {
+          "file": "learning/exercises/b1/long-texts/long-texts-v1.json",
+          "id": "long-society-kansalaisopisto"
+        },
+        {
+          "file": "learning/exercises/b1/long-texts/long-texts-v1.json",
+          "id": "long-health-palautuminen"
+        },
+        {
+          "file": "learning/exercises/b1/masterclasses/lessons.json",
+          "id": "yki-masterclass-01-reading-deadline"
+        },
+        {
+          "file": "learning/exercises/b1/masterclasses/lessons.json",
+          "id": "yki-masterclass-02-reading-conditions"
+        },
+        {
+          "file": "learning/exercises/b1/masterclasses/lessons.json",
+          "id": "yki-masterclass-03-listening-gist"
+        },
+        {
+          "file": "learning/exercises/b1/masterclasses/lessons.json",
+          "id": "yki-masterclass-04-listening-purpose"
+        },
+        {
+          "file": "learning/exercises/b1/masterclasses/lessons.json",
+          "id": "yki-masterclass-05-speaking-negotiation"
+        },
+        {
+          "file": "learning/exercises/b1/masterclasses/lessons.json",
+          "id": "yki-masterclass-06-speaking-narrative"
+        },
+        {
+          "file": "learning/exercises/b1/masterclasses/lessons.json",
+          "id": "yki-masterclass-07-speaking-opinion"
+        },
+        {
+          "file": "learning/exercises/b1/masterclasses/lessons.json",
+          "id": "yki-masterclass-08-writing-formal"
+        },
+        {
+          "file": "learning/exercises/b1/masterclasses/lessons.json",
+          "id": "yki-masterclass-09-writing-informal"
+        },
+        {
+          "file": "learning/exercises/b1/masterclasses/lessons.json",
+          "id": "yki-masterclass-10-puhekieli-register"
+        },
+        {
+          "file": "learning/exercises/b1/masterclasses/lessons.json",
+          "id": "yki-masterclass-11-digital-typing"
+        },
+        {
+          "file": "learning/exercises/b1/masterclasses/lessons.json",
+          "id": "yki-masterclass-12-integrated-mission"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-a22-pesutupa"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-a22-muuttoapu"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-a22-uimahalli"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-a22-ensimmainen-talvi"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-a22-ajanvaraus"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-a22-pyorailen"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-a22-kirpputori"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-a22-poissa-kurssilta"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-a22-mokkiviikonloppu"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-a22-bussireitti"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b11-tyokalukirjasto"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b11-etatyo"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b11-muuttaessa"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b11-harjoittelu"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b11-reklamaatio"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b11-pihatalkoot"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b11-havikkiruoka"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b11-kaksi-kielta"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b11-kasvisruoka"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b11-jokamiehenoikeus"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b11-kuntalaisaloite"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b12-vuokrat"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b12-joukkoliikenne"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b12-ruoka-apu"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b12-vesivahinko"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b12-melu"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b12-lukupiiri"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b12-kellot"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b12-vuoropaallikko"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b12-hoitajana"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b12-sahkonkulutus"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b12-mista-kotoisin"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b12-nettivaraus"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b21-tekoaly"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b21-omaishoito"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b21-kouluruoka"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b21-talvipyoraily"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b21-kieli-tyossa"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b21-sahkokatko"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b21-reklamaatio"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b21-huijausviestit"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b21-putkiremontti"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-b21-opinnot-tyon-ohessa"
+        },
+        {
+          "file": "learning/exercises/b1/themes/01-mina-ja-taustani.json",
+          "id": "01-mina-ja-taustani-reading-01"
+        },
+        {
+          "file": "learning/exercises/b1/themes/01-mina-ja-taustani.json",
+          "id": "01-mina-ja-taustani-listening-01"
+        },
+        {
+          "file": "learning/exercises/b1/themes/02-koti-ja-asuminen.json",
+          "id": "02-koti-ja-asuminen-reading-01"
+        },
+        {
+          "file": "learning/exercises/b1/themes/02-koti-ja-asuminen.json",
+          "id": "02-koti-ja-asuminen-listening-01"
+        },
+        {
+          "file": "learning/exercises/b1/themes/03-kaupat-ja-palvelut.json",
+          "id": "03-kaupat-ja-palvelut-reading-01"
+        },
+        {
+          "file": "learning/exercises/b1/themes/03-kaupat-ja-palvelut.json",
+          "id": "03-kaupat-ja-palvelut-listening-01"
+        },
+        {
+          "file": "learning/exercises/b1/themes/04-kulttuuri.json",
+          "id": "04-kulttuuri-reading-01"
+        },
+        {
+          "file": "learning/exercises/b1/themes/04-kulttuuri.json",
+          "id": "04-kulttuuri-listening-01"
+        },
+        {
+          "file": "learning/exercises/b1/themes/05-matkustaminen.json",
+          "id": "05-matkustaminen-reading-01"
+        },
+        {
+          "file": "learning/exercises/b1/themes/05-matkustaminen.json",
+          "id": "05-matkustaminen-listening-01"
+        },
+        {
+          "file": "learning/exercises/b1/themes/06-terveys-ja-hyvinvointi.json",
+          "id": "06-terveys-ja-hyvinvointi-reading-01"
+        },
+        {
+          "file": "learning/exercises/b1/themes/06-terveys-ja-hyvinvointi.json",
+          "id": "06-terveys-ja-hyvinvointi-listening-01"
+        },
+        {
+          "file": "learning/exercises/b1/themes/07-tyo.json",
+          "id": "07-tyo-reading-01"
+        },
+        {
+          "file": "learning/exercises/b1/themes/07-tyo.json",
+          "id": "07-tyo-listening-01"
+        },
+        {
+          "file": "learning/exercises/b1/themes/08-ymparisto.json",
+          "id": "08-ymparisto-reading-01"
+        },
+        {
+          "file": "learning/exercises/b1/themes/08-ymparisto.json",
+          "id": "08-ymparisto-listening-01"
+        },
+        {
+          "file": "learning/exercises/b1/themes/09-yhteiskunta.json",
+          "id": "09-yhteiskunta-reading-01"
+        },
+        {
+          "file": "learning/exercises/b1/themes/09-yhteiskunta.json",
+          "id": "09-yhteiskunta-listening-01"
+        },
+        {
+          "file": "learning/exercises/video/video-lessons-v1.json",
+          "id": "video-jenni"
+        },
+        {
+          "file": "learning/exercises/video/video-lessons-v1.json",
+          "id": "video-claes"
+        },
+        {
+          "file": "learning/exercises/video/video-lessons-v1.json",
+          "id": "video-kinola"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

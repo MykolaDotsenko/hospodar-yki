@@ -15,27 +15,27 @@
     "questions": [
       {
         "type": "single_choice",
-        "prompt_fi": "Kuinka usein ryhmä kokoontuu?",
+        "prompt_fi": "Kuinka kauan ryhmä kokoontuu?",
         "options": [
-          "Joka maanantai",
-          "Joka perjantai",
-          "Kaksi kertaa kuussa"
+          "Noin kaksi kuukautta",
+          "Noin yhden kuukauden",
+          "Noin puoli vuotta"
         ],
         "correct_index": 0,
-        "explanation_uk": "Група збирається щопонеділка.",
+        "explanation_uk": "Вісім разів, раз на тиждень — це приблизно два місяці.",
         "evidence_fi": "Ryhmä kokoontuu kahdeksan kertaa, aina maanantaisin kello 18",
         "id": "06-terveys-ja-hyvinvointi-r-q1"
       },
       {
         "type": "single_choice",
-        "prompt_fi": "Paljonko koko kahdeksan kerran jakso maksaa?",
+        "prompt_fi": "Miten ryhmästä maksetaan?",
         "options": [
-          "8 euroa",
-          "20 euroa",
-          "40 euroa"
+          "Jokaisesta kerrasta erikseen",
+          "Yhdellä maksulla koko jaksosta",
+          "Liikuntakeskuksen kuukausikortilla"
         ],
         "correct_index": 1,
-        "explanation_uk": "Ціна всього циклу — 20 євро.",
+        "explanation_uk": "20 євро — це плата за весь цикл («koko jaksolta»), а не за одне заняття чи місяць.",
         "evidence_fi": "Osallistumismaksu on 20 euroa koko jaksolta",
         "id": "06-terveys-ja-hyvinvointi-r-q2"
       }
@@ -44,8 +44,8 @@
     "kind": "reading_comprehension",
     "editor_check": {
       "schema": "hospodar-editor-check-v1",
-      "round": "2026-12-23-vaihtoehdot",
-      "content_hash": "sha256:17e0f991008cd97d70830a489f4a655286e6563d6a24cec3b9fe3cc44d12c5d2"
+      "round": "2026-12-25-kysymykset",
+      "content_hash": "sha256:ec9864d08398d3fe61ffa83c5a5e61116e12023613d065336f1b134dd55086e8"
     }
   },
   "listening": {
@@ -83,28 +83,28 @@
     "questions": [
       {
         "type": "single_choice",
-        "prompt_fi": "Miksi soittaja ottaa yhteyttä?",
+        "prompt_fi": "Kenen ehdotuksesta uusi päivä valitaan?",
         "options": [
-          "Hän haluaa siirtää ajan",
-          "Hän ei saanut vahvistusta",
-          "Hän haluaa perua ajan kokonaan"
+          "Soittajan",
+          "Työntekijän",
+          "Lääkärin"
         ],
         "correct_index": 0,
-        "explanation_uk": "Мета дзвінка — перенести запис: на запитання «Haluatteko siirtää ajan toiselle päivälle?» клієнт відповідає «Kyllä».",
-        "evidence_fi": "minulla on aika torstaina kello yhdeksän, mutta en pääse silloin tulemaan",
+        "explanation_uk": "День пропонує той, хто телефонує: «Kävisikö perjantai iltapäivällä?» Працівник лише називає вільну годину.",
+        "evidence_fi": "Kävisikö perjantai iltapäivällä?",
         "id": "06-terveys-ja-hyvinvointi-l-q1"
       },
       {
         "type": "single_choice",
-        "prompt_fi": "Milloin uusi aika on?",
+        "prompt_fi": "Milloin soittajan piti alun perin tulla terveysasemalle?",
         "options": [
-          "Torstaina 9.00",
-          "Perjantaina 14.30",
-          "Perjantaina 16.30"
+          "Perjantaina iltapäivällä",
+          "Torstaina aamulla",
+          "Maanantaina aamulla"
         ],
         "correct_index": 1,
-        "explanation_uk": "Адміністратор запропонував п'ятницю о 14:30.",
-        "evidence_fi": "Perjantaina on vapaa aika kello neljätoista kolmekymmentä",
+        "explanation_uk": "Перший запис був на четвер о дев'ятій. П'ятниця після обіду — це вже новий час.",
+        "evidence_fi": "minulla on aika torstaina kello yhdeksän",
         "id": "06-terveys-ja-hyvinvointi-l-q2"
       }
     ],
@@ -115,8 +115,8 @@
     "recommended_tts_or_recording": "human Finnish voice preferred; browser TTS only if Finnish voice quality verified",
     "editor_check": {
       "schema": "hospodar-editor-check-v1",
-      "round": "2026-12-23-vaihtoehdot",
-      "content_hash": "sha256:d462b6af0134090616482bb4aa1fa8901b6dd9ba1764e206948bfdf01afb2d65"
+      "round": "2026-12-25-kysymykset",
+      "content_hash": "sha256:15c3a4c4eb993d26c491db78ecd81fc94c353a1ec6ba3dc4d0e24b5038e9bdcc"
     }
   },
   "speaking": [

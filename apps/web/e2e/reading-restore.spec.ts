@@ -21,11 +21,11 @@ async function resume(page: Page) {
 
 test("Reading: save first answer and editorial phase checkpoints; reload cannot reveal keys early", async ({ page }) => {
   await start(page);
-  await page.getByLabel("Ei tarvitse").check();
+  await page.getByLabel("Kun oikea sana puuttuu").check();
   await page.getByRole("button", { name: "Зберегти та вийти" }).click();
   await resume(page);
   await expect(page.getByRole("heading", { name: "Прочитай і відповідай" })).toBeVisible();
-  await expect(page.getByLabel("Ei tarvitse")).toBeChecked();
+  await expect(page.getByLabel("Kun oikea sana puuttuu")).toBeChecked();
   await expect(page.locator("mark.evidence-span")).toHaveCount(0);
   await expect(page.getByText("Lyhyt tutustumisharjoitus.", { exact: true })).toHaveCount(0);
   const a11y = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze();
@@ -65,13 +65,13 @@ test("Reading: save first answer and editorial phase checkpoints; reload cannot 
 
 test("Reading: stale second tab cannot silently advance, discard or overwrite an independently answered question", async ({ page, context }) => {
   await start(page);
-  await page.getByLabel("Ei tarvitse").check();
+  await page.getByLabel("Kun oikea sana puuttuu").check();
   await page.getByRole("button", { name: "Зберегти та вийти" }).click();
   await openReading(page);
   const stale = await context.newPage();
   await stale.goto("./");
   await openReading(stale);
-  await expect(stale.getByLabel("Ei tarvitse")).toBeChecked();
+  await expect(stale.getByLabel("Kun oikea sana puuttuu")).toBeChecked();
   await page.getByRole("button", { name: "Відповісти" }).click();
   await expect(page.getByText(/Питання 2 з 3/)).toBeVisible();
   await stale.getByRole("button", { name: "Відповісти" }).click();
@@ -84,7 +84,7 @@ test("Reading: stale second tab cannot silently advance, discard or overwrite an
 
 test("Reading: privacy inventory, fail-closed restore and explicit erasure include unfinished checkpoints", async ({ page }) => {
   await start(page);
-  await page.getByLabel("Ei tarvitse").check();
+  await page.getByLabel("Kun oikea sana puuttuu").check();
   await page.getByRole("button", { name: "Зберегти та вийти" }).click();
   await page.getByRole("button", { name: "Мої дані: копія й видалення" }).click();
   await expect(page.getByTestId("stored-drafts").getByText(/1 вправа читання/)).toBeVisible();

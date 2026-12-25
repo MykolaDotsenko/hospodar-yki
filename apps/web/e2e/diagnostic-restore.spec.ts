@@ -23,10 +23,10 @@ async function resume(page: Page) {
 test("Diagnostic v9: independent answers, text, self-check and skill-evidence are replayed across real reloads", async ({ page }) => {
   await start(page);
   await expect(page.locator(".learning-cue")).toHaveCount(0);
-  await page.getByLabel("Tapaamispäivä").check();
+  await page.getByLabel("Keskiviikkona").check();
   await exit(page);
   await resume(page);
-  await expect(page.getByLabel("Tapaamispäivä")).toBeChecked();
+  await expect(page.getByLabel("Keskiviikkona")).toBeChecked();
   await expect(page.locator(".learning-cue")).toHaveCount(0);
   await page.getByRole("button", { name: "Відповісти" }).click();
   await expect(page.getByText(/Питання 2 з 2/)).toBeVisible();
@@ -34,7 +34,7 @@ test("Diagnostic v9: independent answers, text, self-check and skill-evidence ar
   await resume(page);
   await expect(page.getByText(/Питання 2 з 2/)).toBeVisible();
   await expect(page.locator(".learning-cue")).toHaveCount(0);
-  await page.getByLabel("Täydellinen kielitaito").check();
+  await page.getByLabel("Kello 18", { exact: true }).check();
   await page.getByRole("button", { name: "Відповісти" }).click();
   await expect(page.getByRole("heading", { name: "Читання: що вийшло" })).toBeVisible();
   await exit(page); await resume(page);
@@ -92,9 +92,9 @@ test("Diagnostic v9: independent answers, text, self-check and skill-evidence ar
 
 test("Diagnostic self-check: ticks given in one quick burst all stay ticked, are saved, survive a reload and the summary names none as missing", async ({ page }) => {
   await start(page);
-  await page.getByLabel("Tapaamispäivä").check();
+  await page.getByLabel("Keskiviikkona").check();
   await page.getByRole("button", { name: "Відповісти" }).click();
-  await page.getByLabel("Ei kumpaakaan näistä").check();
+  await page.getByLabel("Kello 18.30").check();
   await page.getByRole("button", { name: "Відповісти" }).click();
   await page.getByRole("button", { name: "Зберегти й далі: аудіювання" }).click();
   await throughDiagnosticListening(page);
@@ -126,9 +126,9 @@ test("Diagnostic self-check: ticks given in one quick burst all stay ticked, are
 
 test("Diagnostic: no discard once the reading keys are shown; «ще раз» repeats the questions as practice and the reading count stays the first run (LE-01, MOT-07)", async ({ page }) => {
   const runReading = async () => {
-    await page.getByLabel("Tapaamispäivä").check();
+    await page.getByLabel("Keskiviikkona").check();
     await page.getByRole("button", { name: "Відповісти" }).click();
-    await page.getByLabel("Ei kumpaakaan näistä").check();
+    await page.getByLabel("Kello 18.30").check();
     await page.getByRole("button", { name: "Відповісти" }).click();
     await expect(page.getByRole("heading", { name: "Читання: що вийшло" })).toBeVisible();
   };
@@ -165,7 +165,7 @@ test("Diagnostic: no discard once the reading keys are shown; «ще раз» re
   await expect(page.getByText("Правильно з першої спроби")).toHaveCount(0);
   await expect(page.getByText("Збігається з ключем · повторення")).toHaveCount(2);
   // The reading questions repeat; the listening part plays another recording, one not met yet — a first answer again.
-  await runRest(["Takin väri", "Vaihtoa tai rahojen palautusta", "Hän tarvitsi takin seuraavalla viikolla", "Todistaakseen palautuksen"]);
+  await runRest(["Takin väri", "Mitä ohjetta pitää noudattaa", "Uusi paketti oli vielä lähettämättä", "Ehtiikö takki perille ennen matkaa"]);
   const summary = page.getByRole("status").filter({ hasText: /Аудіювання:/ });
   await expect(summary).toContainText("Читання: 2 з 2 збіглися з ключем — це повторення тих самих питань, без балу");
   await expect(summary).toContainText("Аудіювання: «Kun verkkokaupan tilaus meni pieleen»: 4 з 4 з першої спроби");
@@ -175,11 +175,11 @@ test("Diagnostic: no discard once the reading keys are shown; «ще раз» re
 
 test("Diagnostic v9: a competing tab cannot rewrite a frozen answer or leak reading keys", async ({ page, context }) => {
   await start(page);
-  await page.getByLabel("Tapaamispäivä").check();
+  await page.getByLabel("Keskiviikkona").check();
   await exit(page); await open(page);
   const stale = await context.newPage();
   await stale.goto("./"); await open(stale);
-  await expect(stale.getByLabel("Tapaamispäivä")).toBeChecked();
+  await expect(stale.getByLabel("Keskiviikkona")).toBeChecked();
   await page.getByRole("button", { name: "Відповісти" }).click();
   await expect(page.getByText(/Питання 2 з 2/)).toBeVisible();
   await stale.getByRole("button", { name: "Відповісти" }).click();
@@ -192,9 +192,9 @@ test("Diagnostic v9: a competing tab cannot rewrite a frozen answer or leak read
 
 test("Diagnostic v9: private unfinished text stays outside portable JSON and is removed by typed-confirmation wipe", async ({ page }) => {
   await start(page);
-  await page.getByLabel("Tapaamispäivä").check();
+  await page.getByLabel("Keskiviikkona").check();
   await page.getByRole("button", { name: "Відповісти" }).click();
-  await page.getByLabel("Täydellinen kielitaito").check();
+  await page.getByLabel("Kello 18", { exact: true }).check();
   await page.getByRole("button", { name: "Відповісти" }).click();
   await page.getByRole("button", { name: "Зберегти й далі: аудіювання" }).click();
   await throughDiagnosticListening(page);
@@ -230,9 +230,9 @@ test("Diagnostic: injected IDB quota abort rolls back evidence AND phase; reload
     };
   });
   await start(page);
-  await page.getByLabel("Tapaamispäivä").check();
+  await page.getByLabel("Keskiviikkona").check();
   await page.getByRole("button", { name: "Відповісти" }).click();
-  await page.getByLabel("Täydellinen kielitaito").check();
+  await page.getByLabel("Kello 18", { exact: true }).check();
   await page.getByRole("button", { name: "Відповісти" }).click();
   await expect(page.getByRole("heading", { name: "Читання: що вийшло" })).toBeVisible();
   await page.evaluate(() => { (window as unknown as { __diagnosticQuotaFault: boolean }).__diagnosticQuotaFault = true; });

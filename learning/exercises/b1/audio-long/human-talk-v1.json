@@ -18,50 +18,50 @@
       "questions": [
         {
           "id": "talk-puheen-perusteella-q1",
-          "prompt_fi": "Mitä joskus väitetään?",
+          "prompt_fi": "Mistä kielitaidon tason väitetään näkyvän?",
           "options_fi": [
-            "Taso selviää, kun juttelee oppijan kanssa.",
-            "Oppija puhuu paremmin kuin kirjoittaa.",
-            "Taso nousee, kun käy enemmän kursseilla."
+            "Lyhyestä juttelusta",
+            "Ääntämisen selvyydestä",
+            "Puheen nopeudesta"
           ],
           "correct_index": 0,
-          "why_uk": "Твердження, з якого починається розмова: рівень мови нібито можна визначити з того, як людина говорить.",
-          "evidence_fi": "kielitaitotason pystyy päättelemään puheen perusteella"
+          "why_uk": "За твердженням, досить трохи поговорити («hetken aikaa»), щоб побачити рівень. Про вимову чи швидкість не сказано.",
+          "evidence_fi": "jos oppijan kanssa puhuu hetken aikaa"
         },
         {
           "id": "talk-puheen-perusteella-q2",
-          "prompt_fi": "Miten puhuja kuvaa omaa englantiaan?",
+          "prompt_fi": "Mistä puhujan oman englannin sujuminen riippuu?",
           "options_fi": [
-            "Se on unohtunut melkein kokonaan.",
-            "Se on parempi kuin muilla opettajilla.",
-            "Se sujuu välillä hyvin, välillä huonosti."
+            "Siitä, kenen kanssa hän puhuu",
+            "Siitä, montako kuulijaa on",
+            "Siitä, millainen päivä on"
           ],
           "correct_index": 2,
-          "why_uk": "Одного дня англійська «йде» сама, іншого — зовсім ні.",
-          "evidence_fi": "jonain päivinä se sujuu ja sit toisina päivinä ei lähe yhtään"
+          "why_uk": "Одного дня англійська «йде» сама, іншого — зовсім ні. Співрозмовників він не згадує.",
+          "evidence_fi": "niin jonain päivinä se sujuu"
         },
         {
           "id": "talk-puheen-perusteella-q3",
-          "prompt_fi": "Mikä jää puhujan mielestä juttelussa näkemättä?",
+          "prompt_fi": "Minkä asian puhuja myöntää?",
           "options_fi": [
-            "Kuinka nopeasti oppija oppii",
-            "Miten oppija osaa kirjoittaa",
-            "Kuinka monta sanaa oppija osaa"
+            "Arvioijat ovat usein eri mieltä.",
+            "Juttelu kertoo oppijasta jotakin.",
+            "Omaa kieltä on vaikea arvioida."
           ],
           "correct_index": 1,
-          "why_uk": "Письмові вміння в розмові не проявляються зовсім.",
-          "evidence_fi": "kirjalliset taidot"
+          "why_uk": "«Toki siitä nyt jotain voi päätellä» — дещо з розмови справді зрозуміло, хоч письмових умінь і не видно.",
+          "evidence_fi": "siitä nyt jotain voi päätellä"
         },
         {
           "id": "talk-puheen-perusteella-q4",
-          "prompt_fi": "Milloin puhe voi sujua oikein hyvin?",
+          "prompt_fi": "Millaisesta aiheesta puhe voi sujua erityisen hyvin?",
           "options_fi": [
-            "Kun aihe on puhujalle tuttu",
-            "Kun toinen puhuu hitaasti",
-            "Kun aikaa on tarpeeksi"
+            "Entuudestaan tutusta",
+            "Itseä kiinnostavasta",
+            "Etukäteen harjoitellusta"
           ],
           "correct_index": 0,
-          "why_uk": "Це залежить і від теми: на знайому тему говорити легше.",
+          "why_uk": "Мовець каже саме про знайому тему («tuttu aihe»), а не про цікаву чи підготовлену.",
           "evidence_fi": "jos sattuu juttelemaan tutusta aiheesta"
         }
       ],
@@ -95,8 +95,8 @@
       "speak_uk": "Коли твоя фінська йде добре, а коли — ні? Розкажи про дві ситуації й поясни, звідки різниця.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-keskustelu",
-        "content_hash": "sha256:dd653aedd463c0fcd0ded3d7017b616a9c5b15d6b0cefc235f78e66590a14b80"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:de935f7f643a27110ff2d8b0a7802318a115c2d9ad5727358579287695ff7bc8"
       }
     },
     {
@@ -113,39 +113,39 @@
       "questions": [
         {
           "id": "talk-haastattelu-q1",
-          "prompt_fi": "Mitä työnantajat puhujan mielestä haluaisivat?",
+          "prompt_fi": "Mitä puhuja pitää aivan selvänä?",
           "options_fi": [
-            "Lyhyempiä haastatteluja",
-            "Keinoja mitata kielitaitoa",
-            "Kielikursseja työpaikalle"
+            "Että hakijat jännittävät paljon",
+            "Että myöhemmin tulee yllätyksiä",
+            "Että kieli paranee työn ohessa"
           ],
           "correct_index": 1,
-          "why_uk": "Роботодавці хотіли б мати різні інструменти, щоб оцінити рівень мови: сама співбесіда цього не показує.",
-          "evidence_fi": "erilaisia arviointityökaluja"
+          "why_uk": "Якщо судити лише зі співбесіди, несподіванок не уникнути: «Se on ihan selvä».",
+          "evidence_fi": "Pelkästään sen perusteella tulee yllätyksiä eteen."
         },
         {
           "id": "talk-haastattelu-q2",
-          "prompt_fi": "Miksi hakijan suomi voi kuulostaa haastattelussa heikolta?",
+          "prompt_fi": "Mistä voi johtua, että hakijan suomi kuulostaa haastattelussa todellista heikommalta?",
           "options_fi": [
-            "Hän ei ole harjoitellut vastauksia.",
-            "Hän ei tunne ammatin sanoja.",
-            "Tilanne on hänelle outo."
+            "Hän ei ehdi miettiä vastauksia.",
+            "Hän ei tunne alan sanastoa.",
+            "Tällainen keskustelu on hänelle outo."
           ],
           "correct_index": 2,
-          "why_uk": "Сама ситуація співбесіди незвична, тому мова здається слабшою, ніж вона є на роботі.",
+          "why_uk": "Причина — незвична сама ситуація співбесіди («vieras»). Про брак часу чи фахових слів не сказано.",
           "evidence_fi": "se haastattelutilanne on vieras"
         },
         {
           "id": "talk-haastattelu-q3",
-          "prompt_fi": "Mitä voi tapahtua, jos haastatteluun valmistautuu hyvin?",
+          "prompt_fi": "Miksi joku voi kuulostaa haastattelussa taitavammalta kuin onkaan?",
           "options_fi": [
-            "Suomi kuulostaa paremmalta kuin töissä.",
-            "Haastattelija esittää helpompia kysymyksiä.",
-            "Työn aloittaminen sujuu nopeammin."
+            "Hän on valmistautunut huolella.",
+            "Hän puhuu nopeasti ja rohkeasti.",
+            "Hän hallitsee alan tärkeät sanat."
           ],
           "correct_index": 0,
-          "why_uk": "Підготовлена людина справляє дуже добре враження, а на роботі все виглядає інакше.",
-          "evidence_fi": "hänen kielitaitonsa vaikuttaa hirveän hyvältä"
+          "why_uk": "Prepata — готуватися: людина так добре підготувалася, що мова здається чудовою, а на роботі все інакше.",
+          "evidence_fi": "hän on prepannu siihen työhaastatteluun niin hyvin"
         }
       ],
       "spoken_forms": [
@@ -178,8 +178,8 @@
       "speak_uk": "Ти на співбесіді. Тебе питають: «Як у вас із фінською на роботі?» Дай відповідь і наведи один приклад.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-keskustelu",
-        "content_hash": "sha256:4ade6692ef5d91159646551db126191ab9747e3b19661972967ea6583e8350c9"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:249e40ba81ae1379d1f33bac3e4437bcb3dd45ed57e6007e6ff6f52b26901e9f"
       }
     },
     {
@@ -196,38 +196,38 @@
       "questions": [
         {
           "id": "talk-puhumaan-oppii-puhumalla-q1",
-          "prompt_fi": "Mitä muuta kuin työtä harjoittelija opettelee?",
+          "prompt_fi": "Mitä puhujan mielestä pitäisi hyväksyä?",
           "options_fi": [
-            "Työpaikan sääntöjä",
-            "Työssä tarvittavaa kieltä",
-            "Asiakkaiden nimiä"
+            "Että opiskelija tekee työssä virheitä",
+            "Että opiskelija vasta opettelee kieltä",
+            "Että opiskelija tekee työt hitaammin"
           ],
           "correct_index": 1,
-          "why_uk": "Людина на практиці вчиться не лише роботи, а й мови, потрібної в цій роботі.",
-          "evidence_fi": "sitä työhön liittyvää kieltä"
+          "why_uk": "Варто прийняти, що людина на практиці ще вчить мову. Про помилки чи повільну роботу тут не сказано.",
+          "evidence_fi": "tää opiskelija on kielenoppija"
         },
         {
           "id": "talk-puhumaan-oppii-puhumalla-q2",
-          "prompt_fi": "Mikä ei puhujan mielestä yksin riitä kielen oppimiseen?",
+          "prompt_fi": "Mikä ei puhujan mielestä riitä kielen oppimiseen?",
           "options_fi": [
-            "Sanojen kuunteleminen",
-            "Työn katsominen",
-            "Kirjan lukeminen"
+            "Muiden kuunteleminen",
+            "Kurssilla istuminen",
+            "Itsekseen lukeminen"
           ],
           "correct_index": 2,
-          "why_uk": "Мови не навчишся наодинці з книжкою: її вчаться, коли користуються нею.",
-          "evidence_fi": "sitä ei opita yksin lukemalla"
+          "why_uk": "Мови не навчишся наодинці з книжкою. Курси й слухання інших мовець тут не згадує.",
+          "evidence_fi": "sitä ei opita yksin lukemalla jotain kirjaa"
         },
         {
           "id": "talk-puhumaan-oppii-puhumalla-q3",
-          "prompt_fi": "Missä oppii puhumaan työasioista?",
+          "prompt_fi": "Mitä puhuja sanoo työelämän tilanteista?",
           "options_fi": [
-            "Kielikurssilla opettajan kanssa",
-            "Kotona ennen työpäivää",
-            "Työssä, oikeissa tilanteissa"
+            "Niistä pitää lukea ennen harjoittelua.",
+            "Niistä voi puhua ensin luokassa.",
+            "Niistä oppii puhumaan paikan päällä."
           ],
           "correct_index": 2,
-          "why_uk": "Говорити про робочі ситуації вчаться, говорячи саме в них.",
+          "why_uk": "Говорити про робочі ситуації вчаться саме в них, на місці, а не заздалегідь із книжки.",
           "evidence_fi": "puhumalla työelämän tilanteissa"
         }
       ],
@@ -249,8 +249,8 @@
       "speak_uk": "Чого тобі вдалося навчитися фінською на ділі, а не з книжки? Розкажи, де це було і що саме.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-asenne",
-        "content_hash": "sha256:13e25577eb580cc00cbfa1c5ead507bfb314903abef862832697da9876eaad29"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:747905ff31de1d12a5108bc48f19a2347321bb6d742417c584fa2b1acf66bee9"
       }
     },
     {
@@ -269,25 +269,25 @@
           "id": "talk-kitara-q1",
           "prompt_fi": "Mihin puhuja vertaa kielen oppimista?",
           "options_fi": [
-            "Videoiden tekemiseen",
-            "Soittamiseen",
-            "Laulamiseen"
+            "Uimaan oppimiseen",
+            "Kitaran soittamiseen",
+            "Autolla ajamiseen"
           ],
           "correct_index": 1,
-          "why_uk": "Мову порівнюють із грою на гітарі: дивитися, як грають інші, замало.",
+          "why_uk": "Мову порівнюють із грою на гітарі: від самого перегляду відео грати не навчишся.",
           "evidence_fi": "soittaan kitaraakaan"
         },
         {
           "id": "talk-kitara-q2",
-          "prompt_fi": "Miksi opettajan esimerkki ei vielä riitä?",
+          "prompt_fi": "Mihin puhuja rinnastaa opettajan antaman mallin?",
           "options_fi": [
-            "Pitää itse harjoitella.",
-            "Opettaja puhuu liian nopeasti.",
-            "Esimerkkejä on liikaa."
+            "Netissä olevaan videoon",
+            "Kirjassa olevaan ohjeeseen",
+            "Ystävän antamaan neuvoon"
           ],
           "correct_index": 0,
-          "why_uk": "Почути від викладача «так кажуть» — ще не означає вміти. Треба тренуватися самостійно.",
-          "evidence_fi": "Vaan täytyy harjotella"
+          "why_uk": "Відео «ось так грають» і слова викладача «ось так кажуть» для нього те саме: без вправ це не працює.",
+          "evidence_fi": "et opettaja sanoo, että näin sanotaan"
         }
       ],
       "spoken_forms": [
@@ -320,8 +320,8 @@
       "speak_uk": "Чого тобі вдалося навчитися завдяки довгим тренуванням? Розкажи, як проходили тренування, і порівняй із вивченням фінської.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-keskustelu",
-        "content_hash": "sha256:d7237dc48d3a2ce599bf1a337652389e38a5bd9d793fd6ae185208bbfaf5e003"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:0d1eb71cc6f605f00826a59066018793a946fc11dfa94231a18a3801096a9ab4"
       }
     },
     {
@@ -338,39 +338,39 @@
       "questions": [
         {
           "id": "talk-jatsibandi-q1",
-          "prompt_fi": "Mitä opiskelijat sanovat koulun harjoituksista?",
+          "prompt_fi": "Mitä opiskelijat sanovat koulussa tehdyistä dialogeista?",
           "options_fi": [
-            "Ne ovat liian helppoja.",
-            "Niissä tuntee olonsa turvalliseksi.",
+            "Ne tuntuvat melko teennäisiltä.",
+            "Niitä ei tarvitse pelätä.",
             "Niitä on liian vähän."
           ],
           "correct_index": 1,
-          "why_uk": "Студенти кажуть, що вправлятися в навчальному закладі безпечно: діалоги підготовано заздалегідь.",
+          "why_uk": "«Turvallista» — безпечно: у навчальному закладі страху немає.",
           "evidence_fi": "se on turvallista"
         },
         {
           "id": "talk-jatsibandi-q2",
-          "prompt_fi": "Miksi oikea tilanne pelottaa?",
+          "prompt_fi": "Miksi aito tilanne pelottaa opiskelijaa?",
           "options_fi": [
-            "Asiakkaat puhuvat murretta.",
-            "Ei voi tietää, mitä toinen sanoo.",
-            "Kukaan ei auta uutta työntekijää."
+            "Hän ei tiedä, ymmärtääkö toinen.",
+            "Hän ei tiedä, mitä toinen sanoo.",
+            "Hän ei tiedä, kuka voi auttaa."
           ],
           "correct_index": 1,
-          "why_uk": "У справжній ситуації може статися що завгодно, підготуватися до всього не вийде.",
+          "why_uk": "Лякає те, що почути можна будь-що. Чи зрозуміє співрозмовник і хто допоможе — про це не йдеться.",
           "evidence_fi": "koska sieltä voi tulla mitä tahansa"
         },
         {
           "id": "talk-jatsibandi-q3",
-          "prompt_fi": "Millainen on työelämä puhujan vertauksessa?",
+          "prompt_fi": "Mitä koulu puhujan mielestä pystyy antamaan?",
           "options_fi": [
-            "Kuin bändi, joka soittaa ilman nuotteja",
-            "Kuin kitaratunti, jolla opettaja auttaa",
-            "Kuin konsertti, jossa istutaan hiljaa"
+            "Tilaisuuden kokeilla vähän",
+            "Vahvan pohjan työelämään",
+            "Rohkeuden puhua vapaasti"
           ],
           "correct_index": 0,
-          "why_uk": "Робота — як джазовий гурт, що імпровізує: треба встигнути вступити.",
-          "evidence_fi": "jatsbändi, joka improvisoi"
+          "why_uk": "У порівнянні з гітарою заклад дає лише раз спробувати побренькати. А в роботі, як у джазі, імпровізують, і до цього ще треба вправлятися.",
+          "evidence_fi": "kokeile kerran, miten rämpytetään"
         }
       ],
       "spoken_forms": [
@@ -403,8 +403,8 @@
       "speak_uk": "Розкажи про ситуацію, коли у відповідь прозвучало щось несподіване фінською. Що було далі? Що можна було б сказати тепер?",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-asenne",
-        "content_hash": "sha256:c5038429b305fc1168d601ebd1f5c00dc3389ace56d59d12910ea84a35717f9a"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:6ade21a13d61ae5871e28147b1415e60d29a8e090ec32f649a6a566a1abde8c7"
       }
     },
     {
@@ -421,51 +421,51 @@
       "questions": [
         {
           "id": "talk-kielisopimus-q1",
-          "prompt_fi": "Milloin kielisopimus tehdään?",
+          "prompt_fi": "Mitä harjoittelijan kanssa käydään läpi?",
           "options_fi": [
-            "Harjoittelun viimeisellä viikolla",
-            "Kun tulee ensimmäinen ongelma",
-            "Ennen harjoittelun alkua"
+            "Miten hänen taitoaan testataan",
+            "Mitä kursseja hän voi käydä",
+            "Mitä hänen olisi hyvä oppia"
           ],
           "correct_index": 2,
-          "why_uk": "Мовну угоду складають на папері ще до початку практики.",
-          "evidence_fi": "ennen kuin vaikka työharjottelu alkaa"
+          "why_uk": "«Kielellisiä tavoitteita» — мовні цілі, тобто чого людина має навчитися. Про тести й курси не сказано.",
+          "evidence_fi": "käydään läpi semmosia kielellisiä tavoitteita"
         },
         {
           "id": "talk-kielisopimus-q2",
-          "prompt_fi": "Mistä sovitaan etukäteen?",
+          "prompt_fi": "Mitä selvitetään, kun paperi tehdään?",
           "options_fi": [
-            "Miten virheistä saa huomauttaa",
-            "Kuinka monta kurssia käydään",
-            "Kuka kääntää paperit englanniksi"
+            "Miten toisen virheisiin puututaan",
+            "Mitä kieltä tauoilla käytetään",
+            "Kenelle ongelmista kerrotaan"
           ],
           "correct_index": 0,
-          "why_uk": "Домовляються, чи можна тебе виправляти і в який спосіб.",
+          "why_uk": "Обговорюють, чи можна виправляти людину і яким способом.",
           "evidence_fi": "saako sua korjata"
         },
         {
           "id": "talk-kielisopimus-q3",
-          "prompt_fi": "Mitä tapahtuu, jos hankalista tilanteista ei puhuta heti?",
+          "prompt_fi": "Mitä puhuja sanoo esimerkissään itsestään?",
           "options_fi": [
-            "Ne unohtuvat vähitellen.",
-            "Ne tuntuvat yhä ikävämmiltä.",
-            "Ne siirtyvät esimiehelle."
+            "Hän korjaa muita liian helposti.",
+            "Hänen oma englantinsa on puutteellista.",
+            "Hän pelkää hankalia keskusteluja."
           ],
           "correct_index": 1,
-          "why_uk": "Що довше мовчати про незручну ситуацію, то незручнішою вона стає.",
-          "evidence_fi": "sitä kiusallisemmaks ne muuttuu"
+          "why_uk": "У прикладі мовець зізнається, що й сам не дуже добре говорить англійською. Отже, труднощі можуть бути з обох боків.",
+          "evidence_fi": "mä en ite puhu hirveen hyvää englantia"
         },
         {
           "id": "talk-kielisopimus-q4",
-          "prompt_fi": "Mitä sopimus auttaa tekemään?",
+          "prompt_fi": "Mikä tekee ongelmista entistä kiusallisempia?",
           "options_fi": [
-            "Puhumaan ongelmista ajoissa",
-            "Löytämään uuden paikan",
-            "Saamaan paremman todistuksen"
+            "Se, että niistä puhutaan liian myöhään",
+            "Se, että niistä puhutaan muiden kuullen",
+            "Se, että niistä puhutaan englanniksi"
           ],
           "correct_index": 0,
-          "why_uk": "З угодою можливі труднощі обговорюють наперед.",
-          "evidence_fi": "niitä voi käydä etukäteen läpi"
+          "why_uk": "Ситуація стає дедалі незручнішою, якщо її не обговорити одразу. Про сторонніх слухачів не йдеться.",
+          "evidence_fi": "jos niitä ei käsitellä heti"
         }
       ],
       "spoken_forms": [
@@ -498,8 +498,8 @@
       "speak_uk": "Ти починаєш працювати на новому місці. Скажи керівникові, як тебе краще виправляти і що робитимеш, коли чогось не зрозумієш.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-keskustelu",
-        "content_hash": "sha256:6e48113deba15d6f875508ef4796ba0800ecdf0752a981ded5da130ea4dea508"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:5807218b81bbbcccf312c0a9f22ba9d81ba18f12362bab4056a2f50245be2479"
       }
     },
     {
@@ -516,39 +516,39 @@
       "questions": [
         {
           "id": "talk-viisi-kielta-q1",
-          "prompt_fi": "Miten nämä ihmiset olivat oppineet monta kieltä?",
+          "prompt_fi": "Missä puhuja on tavannut monen kielen osaajia?",
           "options_fi": [
-            "He olivat käyneet pitkiä kursseja.",
-            "He olivat asuneet lapsena ulkomailla.",
-            "He olivat puhuneet niitä arjessa."
+            "Kansalaisopiston iltakurssilla",
+            "Sairaalan työharjoittelussa",
+            "Maahanmuuttajien koulutuksessa"
           ],
           "correct_index": 2,
-          "why_uk": "Мов вони ніколи не вчили на курсах, а засвоїли, бо ними користувалися.",
-          "evidence_fi": "vaan käyttämällä"
+          "why_uk": "Мовець має досвід інтеграційних курсів («kotoutumiskoulutus») і часто зустрічав там таких людей.",
+          "evidence_fi": "Mulla on tausta kotoutumiskoulutuksessa"
         },
         {
           "id": "talk-viisi-kielta-q2",
-          "prompt_fi": "Mitä luokassa voi puhujan mielestä saada?",
+          "prompt_fi": "Mitä opiskelija saa puhujan mukaan oppitunneilta?",
           "options_fi": [
-            "Uusia ystäviä",
-            "Apua oppimiseen",
-            "Kaiken tarvittavan kielitaidon"
+            "Aitoja puhetilanteita",
+            "Välineitä puhumiseen",
+            "Kontakteja työpaikoille"
           ],
           "correct_index": 1,
-          "why_uk": "Підручники й заняття дають лише допоміжні засоби.",
+          "why_uk": "«Apuvälineitä» — допоміжні засоби. Справжнє спілкування мовець пов'язує з партнером, друзями й роботою, а не з уроками.",
           "evidence_fi": "tietynlaisia apuvälineitä"
         },
         {
           "id": "talk-viisi-kielta-q3",
-          "prompt_fi": "Mikä puhujan mielestä kuuluu nopeasti opiskelijan puheesta?",
+          "prompt_fi": "Kenen kanssa opiskelija voi puhua suomea puhujan esimerkin mukaan?",
           "options_fi": [
-            "Se, mistä maasta hän on tullut",
-            "Se, puhuuko hän suomea luokan ulkopuolella",
-            "Se, montako oppikirjaa hän on lukenut"
+            "Naapurin kanssa",
+            "Puolison kanssa",
+            "Lasten kanssa"
           ],
           "correct_index": 1,
-          "why_uk": "Одразу чути, коли людина справді користується фінською: з партнером, друзями чи на роботі.",
-          "evidence_fi": "rupee kuulumaan niistä opiskelijoista, jos heillä on vaikka suomalainen puoliso, jonka kanssa he voi puhua"
+          "why_uk": "Приклади мовця — фінський партнер, друзі, робота. Сусідів і дітей він не згадує.",
+          "evidence_fi": "jos heillä on vaikka suomalainen puoliso"
         }
       ],
       "spoken_forms": [
@@ -581,8 +581,8 @@
       "speak_uk": "З ким і де ти говориш фінською? Назви одну справу, яку можна було б частіше робити фінською.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-asenne",
-        "content_hash": "sha256:bc1d4edc5936e49f78c4972f94427e6e48cf3c996079ad7e461583f78f278586"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:27645c725659a0d42f262aca7f6e2ab45106be266fa47fb326b0091637e116d1"
       }
     },
     {
@@ -599,39 +599,39 @@
       "questions": [
         {
           "id": "talk-nyt-puhutaankin-englantia-q1",
-          "prompt_fi": "Mitä puhuja kritisoi?",
+          "prompt_fi": "Milloin englanti tulee mukaan keskusteluun?",
           "options_fi": [
-            "Sitä, että englantia opetetaan liikaa",
-            "Sitä, että keskustelu vaihtuu englanniksi",
-            "Sitä, että suomea puhutaan liian nopeasti"
+            "Kun suomenkielinen sana on hukassa",
+            "Kun toinen on jo aloittanut suomeksi",
+            "Kun paikalle tulee uusi ihminen"
           ],
           "correct_index": 1,
-          "why_uk": "Людина говорить фінською, а співрозмовники раптом переходять на англійську.",
-          "evidence_fi": "nyt puhutaanki englantia"
+          "why_uk": "Мовця дратує саме це: людина говорить фінською, а їй відповідають англійською. Про забуте слово не сказано.",
+          "evidence_fi": "okei, se puhuu suomee, nyt puhutaanki englantia"
         },
         {
           "id": "talk-nyt-puhutaankin-englantia-q2",
-          "prompt_fi": "Miksi se on huono asia?",
+          "prompt_fi": "Mitä haittaa kielen vaihtamisesta on puhujan mielestä?",
           "options_fi": [
-            "Toinen ei pääse käyttämään suomea.",
-            "Toinen ei ymmärrä englantia.",
-            "Keskustelu kestää kauemmin."
+            "Toinen jää vaille harjoitusta.",
+            "Toinen pitää suomeaan huonona.",
+            "Toinen alkaa vältellä keskusteluja."
           ],
           "correct_index": 0,
-          "why_uk": "Так у людини забирають нагоду користуватися фінською.",
-          "evidence_fi": "evätään ne mahollisuudet"
+          "why_uk": "Evätä mahdollisuus — позбавити нагоди: людина не може користуватися фінською. Про її почуття мовець не говорить.",
+          "evidence_fi": "me jotenki evätään ne mahollisuudet"
         },
         {
           "id": "talk-nyt-puhutaankin-englantia-q3",
-          "prompt_fi": "Millaista suomalaisten englanti puhujan mielestä usein on?",
+          "prompt_fi": "Mikä on puhujan mielestä väärin?",
           "options_fi": [
-            "Kohteliasta",
-            "Sujuvaa",
-            "Kömpelöä"
+            "Suomea vaaditaan, vaikka sitä ei opeteta.",
+            "Englantia hävetään, vaikka sitä osataan hyvin.",
+            "Englantiin vaihdetaan, vaikka sitä osataan huonosti."
           ],
           "correct_index": 2,
-          "why_uk": "Sönköttää — говорити невиразно, затинаючись; а vajavainen означає «недосконалий».",
-          "evidence_fi": "vajavaisella englannillamme"
+          "why_uk": "Vajavainen — недосконалий, sönköttää — говорити незграбно. Англійська слабка, а на неї все одно переходять.",
+          "evidence_fi": "meillä on vajavaisella englannillamme"
         }
       ],
       "spoken_forms": [
@@ -664,8 +664,8 @@
       "speak_uk": "У крамниці ти говориш фінською, а тобі відповідають англійською. Що ти скажеш? Як продовжиш розмову фінською?",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-keskustelu",
-        "content_hash": "sha256:d86ad308382aee78fc01debf171867c0a6844f0226e5ea813e91b48273cc6afb"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:f59a3738447895908fb628533a76a4914896d22047d77ee5cb82d259586b3b7f"
       }
     },
     {
@@ -682,38 +682,38 @@
       "questions": [
         {
           "id": "talk-hyvaa-huomenta-q1",
-          "prompt_fi": "Mitä opiskelija huomaa, kun hänelle puhutaan suomea?",
+          "prompt_fi": "Mitä suomen puhuminen viestii opiskelijoille?",
           "options_fi": [
-            "Suomea todella käytetään täällä.",
-            "Suomi on vaikeampaa kuin englanti.",
-            "Opettaja ei osaa muita kieliä."
+            "Suomi on täällä käytössä.",
+            "Heidän taitoihinsa luotetaan.",
+            "He kuuluvat jo joukkoon."
           ],
           "correct_index": 0,
-          "why_uk": "Навіть якщо зрозуміло не все, людина бачить: фінська — жива мова, нею тут користуються.",
-          "evidence_fi": "suomi on elävä kieli, jota käytetään meidän yhteisössä"
+          "why_uk": "Навіть якщо зрозуміло не все, видно: фінська — жива мова, нею тут користуються. Про довіру до студентів не сказано.",
+          "evidence_fi": "suomi on elävä kieli"
         },
         {
           "id": "talk-hyvaa-huomenta-q2",
-          "prompt_fi": "Minkä tervehdyksen puhuja ottaa esimerkiksi?",
+          "prompt_fi": "Mitä voisi puhujan mielestä hyvin sanoa suomeksi?",
           "options_fi": [
-            "Iltatervehdyksen",
-            "Aamutervehdyksen",
-            "Puhelintervehdyksen"
+            "Kiitos avusta",
+            "Hyvää huomenta",
+            "Hyvää viikonloppua"
           ],
           "correct_index": 1,
-          "why_uk": "Приклад — ранкове вітання: можна було б сказати його фінською.",
+          "why_uk": "Приклад — ранкове вітання: кажуть «good morning», хоча можна й фінською.",
           "evidence_fi": "kun vois sanoo hyvää huomenta"
         },
         {
           "id": "talk-hyvaa-huomenta-q3",
-          "prompt_fi": "Mitä englannin käyttö kertoo opiskelijalle?",
+          "prompt_fi": "Millaisen viestin englanti lähettää opiskelijalle puhujan mielestä?",
           "options_fi": [
-            "Että hän puhuu englantia hyvin",
-            "Että kurssi on alkanut",
-            "Että englanti on tärkeämpi kieli"
+            "Hänen suomensa ei ole tarpeeksi hyvää.",
+            "Hänelle halutaan olla ystävällisiä.",
+            "Suomi ei ole täällä etusijalla."
           ],
           "correct_index": 2,
-          "why_uk": "Коли навіть вітаються англійською, складається враження, що важлива саме вона.",
+          "why_uk": "Складається враження, що важлива саме англійська, а не фінська. Рівень самого студента мовець не оцінює.",
           "evidence_fi": "englanti on nyt tää tärkee kieli"
         }
       ],
@@ -743,8 +743,8 @@
       "speak_uk": "Які дрібниці ти щодня кажеш фінською? Придумай ще три ситуації, де можна перейти на фінську.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-keskustelu",
-        "content_hash": "sha256:ebe97a5f9179090226c868c549cafec0d0427eaaa229df073cc2a2311688e13f"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:f89e7f03507ef6fefce1e79794455ec99bd3bbb5efb1a3463d50f61d41d48045"
       }
     },
     {
@@ -761,39 +761,39 @@
       "questions": [
         {
           "id": "talk-joka-paiva-suomeksi-q1",
-          "prompt_fi": "Mitä opiskelijoita neuvotaan tekemään?",
+          "prompt_fi": "Mitä kahvin ostajan kannattaa kysyä puhujan mielestä?",
           "options_fi": [
-            "Kirjoittamaan päiväkirjaa suomeksi",
-            "Käyttämään suomea päivittäin",
-            "Katsomaan televisiota suomeksi"
+            "Milloin myymälä suljetaan",
+            "Paljonko ostos maksaa",
+            "Mitä myyjä suosittelee"
           ],
           "correct_index": 1,
-          "why_uk": "Порада проста: щодня сказати щось фінською.",
-          "evidence_fi": "sanokaa jotain joka päivä suomeksi"
+          "why_uk": "Радять спитати ціну й вимовити числа. Про поради продавця чи години роботи не сказано.",
+          "evidence_fi": "sitä hintaa"
         },
         {
           "id": "talk-joka-paiva-suomeksi-q2",
-          "prompt_fi": "Mitä kahvilassa voi harjoitella?",
+          "prompt_fi": "Mitä vitriinistä kannattaa lukea?",
           "options_fi": [
-            "Numeroiden sanomista",
-            "Kohteliasta valittamista",
-            "Reseptin lukemista"
+            "Tuotteiden nimiä",
+            "Tuotteiden ainesosia",
+            "Tuotteiden alkuperämaita"
           ],
           "correct_index": 0,
-          "why_uk": "Можна спитати ціну й вимовити числа фінською.",
-          "evidence_fi": "puhukaa ne numerot"
+          "why_uk": "У вітрині радять прочитати, як що називається.",
+          "evidence_fi": "mitä niitten nimi on"
         },
         {
           "id": "talk-joka-paiva-suomeksi-q3",
-          "prompt_fi": "Kenen tehtävä on käyttää kieltä, jota ympärillä puhutaan?",
+          "prompt_fi": "Mitä puhuja lisää lopuksi?",
           "options_fi": [
-            "Vain opettajan",
-            "Osaksi opiskelijan",
-            "Vain opiskelijan"
+            "Opiskelijat yrittävät jo paljon.",
+            "Vastuuta kannetaan yhdessä.",
+            "Kahvila oli pelkkä esimerkki."
           ],
           "correct_index": 1,
-          "why_uk": "Частково за це відповідає й той, хто вчиться, але інші теж можуть допомогти.",
-          "evidence_fi": "opiskelijan vastuulla myös osittain"
+          "why_uk": "Спершу йдеться про відповідальність студента, а потім — уточнення: лише частково, бо «ми» теж можемо дещо зробити.",
+          "evidence_fi": "kyl me voidaan tehdä asioita"
         }
       ],
       "spoken_forms": [
@@ -818,8 +818,8 @@
       "speak_uk": "Ти в кав'ярні. Запитай, що лежить у вітрині й скільки це коштує, і зроби замовлення. Промов усю розмову вголос.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-asenne",
-        "content_hash": "sha256:b648b0cdaa4531f281d05f58ffcb9b33c4c0980634902782ccf3eae36cfe6bc7"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:f4c97e411008000f58988d2304fea90597d679121d92f6b4b5bca521f1cca606"
       }
     },
     {
@@ -836,39 +836,39 @@
       "questions": [
         {
           "id": "talk-luokka-ja-tyo-q1",
-          "prompt_fi": "Mitä opiskelija luokassa osaa arvata?",
+          "prompt_fi": "Mitä opiskelija päättelee puhujan esimerkissä?",
           "options_fi": [
-            "Milloin on hänen vuoronsa vastata",
-            "Millaisen arvosanan hän saa",
-            "Mitä kirjan seuraavassa luvussa on"
+            "Milloin on hänen vuoronsa",
+            "Mikä on oikea vastaus",
+            "Kuka auttaa tarvittaessa"
           ],
           "correct_index": 0,
-          "why_uk": "Якщо питають сусіда за попередньою партою, далі, мабуть, спитають мене — можна підготуватися.",
+          "why_uk": "Якщо питають сусіда попереду, далі, мабуть, черга цього студента. Самої відповіді він ще не знає.",
           "evidence_fi": "seuraavaa kysymystä kysytään multa"
         },
         {
           "id": "talk-luokka-ja-tyo-q2",
-          "prompt_fi": "Mitä mieltä puhuja on omasta esimerkistään?",
+          "prompt_fi": "Mitä puhuja ajattelee omasta esimerkistään?",
           "options_fi": [
-            "Se on vähän hassu.",
-            "Se on tosi hyvä.",
-            "Se on liian pitkä."
+            "Se on hieman typerä mutta osuva.",
+            "Se on hauska mutta harvinainen.",
+            "Se on tärkeä mutta vaikea."
           ],
           "correct_index": 0,
-          "why_uk": "Hölmö esimerkki — кумедний, трохи дурнуватий приклад.",
+          "why_uk": "Hölmö — дурнуватий. Але мовець додає, що в класі справді все таке передбачуване, тож приклад влучний і зовсім не рідкісний.",
           "evidence_fi": "vähän hölmö esimerkki"
         },
         {
           "id": "talk-luokka-ja-tyo-q3",
-          "prompt_fi": "Mikä työpaikalla on toisin?",
+          "prompt_fi": "Miksi työssä on vaikea varautua tuleviin tilanteisiin?",
           "options_fi": [
-            "Siellä kysytään vähemmän.",
-            "Siellä saa enemmän apua.",
-            "Siellä ei tiedä, mitä tapahtuu."
+            "Asiakkaat vaihtuvat jatkuvasti.",
+            "Ohjeita annetaan liian vähän.",
+            "Yhtä aikaa tapahtuu monta asiaa."
           ],
           "correct_index": 2,
-          "why_uk": "На роботі стільки всього змінюється, що статися може будь-що.",
-          "evidence_fi": "mitä tahansa voi tapahtua"
+          "why_uk": "«Paljon liikkuvia osia» — багато рухомих частин: усе змінюється одночасно. Клієнтів чи вказівок мовець не згадує.",
+          "evidence_fi": "siel on nii paljon liikkuvia osia"
         }
       ],
       "spoken_forms": [
@@ -901,8 +901,8 @@
       "speak_uk": "Порівняй, як ти говориш фінською на курсах і в житті. Де легше, де важче? Наведи приклад.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-asenne",
-        "content_hash": "sha256:d594b54c8693c102d4b67c2f913765f3a7683f8955554e57451c72f17bda7f15"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:743c1107f54df20002b30a5075b03f6c60e231a86a7d2ccfe7bef180584e27c0"
       }
     },
     {
@@ -919,38 +919,38 @@
       "questions": [
         {
           "id": "talk-ensi-viikon-tavoite-q1",
-          "prompt_fi": "Mitä opiskelija usein tekee itse?",
+          "prompt_fi": "Mitä opiskelijalta ei puhujan mielestä pidä vaatia?",
           "options_fi": [
-            "Hän pyytää lisää töitä.",
-            "Hän valitsee tutut tilanteet.",
-            "Hän korjaa muiden virheitä."
+            "Nopeita päätöksiä",
+            "Ylivoimaisia asioita",
+            "Virheetöntä puhetta"
           ],
           "correct_index": 1,
-          "why_uk": "Людина сама легко тримається безпечної зони, де все знайоме.",
-          "evidence_fi": "pysyttelemään turvallisella vyöhykkeellä"
+          "why_uk": "Студентові не треба стикатися з тим, що для нього неможливе. Про безпомилкове мовлення тут не йдеться.",
+          "evidence_fi": "hänelle mahdotonta"
         },
         {
           "id": "talk-ensi-viikon-tavoite-q2",
-          "prompt_fi": "Mikä on ohjaajan tehtävä?",
+          "prompt_fi": "Mitä ohjaajan pitää puhujan mielestä tehdä?",
           "options_fi": [
-            "Arvioida työn tulokset",
-            "Tehdä vaikeat asiat itse",
-            "Rohkaista uusiin tilanteisiin"
+            "Antaa opiskelijan edetä omaan tahtiin",
+            "Näyttää opiskelijalle ensin mallia",
+            "Vaatia opiskelijalta jotakin uutta"
           ],
           "correct_index": 2,
-          "why_uk": "Керівник практики має «підштовхувати» людину до нових ситуацій.",
-          "evidence_fi": "työntää niihin uusiin tilanteisiin"
+          "why_uk": "Сам студент легко лишається в безпечній зоні, тому його треба «штовхати» («työntää») до нових ситуацій і давати конкретні цілі.",
+          "evidence_fi": "Opiskelijaa pitää työntää niihin uusiin tilanteisiin"
         },
         {
           "id": "talk-ensi-viikon-tavoite-q3",
-          "prompt_fi": "Millainen tavoite annetaan esimerkkinä?",
+          "prompt_fi": "Mikä on opiskelijan ensi viikon tavoite puhujan esimerkissä?",
           "options_fi": [
-            "Kirjoita raportti loppuun",
-            "Tutustu uusiin asiakkaisiin",
-            "Puhu kokouksessa"
+            "Vastata yksin puhelimeen",
+            "Esitellä osastoa vieraille",
+            "Ottaa puheenvuoro palaverissa"
           ],
           "correct_index": 2,
-          "why_uk": "Приклад мети: наступного тижня взяти участь у нараді й висловитися на ній.",
+          "why_uk": "Приклад мети: піти на нараду фахівців і взяти там слово. Телефону й гостей у прикладі немає.",
           "evidence_fi": "sinä käytät siellä puheenvuoroja"
         }
       ],
@@ -980,8 +980,8 @@
       "speak_uk": "Яка в тебе мета з фінської на наступний тиждень? Скажи, де, з ким і про що говоритимеш.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-asenne",
-        "content_hash": "sha256:1812317a4d84dcbc0a57a7335ece32e6ef8056fec7531c8e35cf871b4d3fe1d6"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:79d56cfdd9b622ab0c94595e98306fa141ab2c0c8e59cbd61d32c6ae75b895a5"
       }
     },
     {
@@ -998,39 +998,39 @@
       "questions": [
         {
           "id": "talk-jokainen-voi-auttaa-q1",
-          "prompt_fi": "Mitä työkavereilta toivotaan?",
+          "prompt_fi": "Mitä kielitietoisuus vaatii työkavereilta puhujan mielestä?",
           "options_fi": [
-            "Että he opettavat kielioppia",
-            "Että he antavat toisen käyttää kieltä",
-            "Että he puhuvat hyvin hitaasti"
+            "Selkeää ja hidasta puhetta",
+            "Tilaisuuksien antamista toiselle",
+            "Virheiden ystävällistä korjaamista"
           ],
           "correct_index": 1,
-          "why_uk": "Від колег не чекають, що вони стануть учителями мови: досить давати нагоду нею користуватися.",
+          "why_uk": "Головне — давати людині нагоду користуватися мовою. Повільне мовлення чи виправлення мовець не називає.",
           "evidence_fi": "me annetaan niitä mahollisuuksia"
         },
         {
           "id": "talk-jokainen-voi-auttaa-q2",
-          "prompt_fi": "Miksi työkaveri osaa neuvoa?",
+          "prompt_fi": "Miksi työkaverit osaavat puhujan mielestä neuvoa?",
           "options_fi": [
-            "Hän tuntee työn tilanteet.",
-            "Hän on opiskellut kieliä.",
-            "Hän on harjoittelun ohjaaja."
+            "Asia on heille entuudestaan tuttu.",
+            "He puhuvat suomea äidinkielenään.",
+            "He ovat saaneet siihen koulutuksen."
           ],
           "correct_index": 0,
-          "why_uk": "Що кажуть пацієнтові в такій ситуації, колега знає з власної роботи.",
+          "why_uk": "Радити легко, бо справа їм самим знайома («itelle tuttua asiaa»). Ні рідну мову, ні навчання мовець причиною не називає.",
           "evidence_fi": "kun se on itelle tuttua asiaa"
         },
         {
           "id": "talk-jokainen-voi-auttaa-q3",
-          "prompt_fi": "Mitä neuvon antaja kertoo?",
+          "prompt_fi": "Mitä neuvojan ei tarvitse tehdä?",
           "options_fi": [
-            "Mitä tilanteessa tavallisesti sanotaan",
-            "Mistä löytyy hyvä oppikirja",
-            "Mikä verbi on väärässä muodossa"
+            "Selittää sääntöjä",
+            "Korjata ääntämistä",
+            "Keksiä esimerkkejä"
           ],
           "correct_index": 0,
-          "why_uk": "Потрібні не правила граматики, а практика: як це кажуть насправді.",
-          "evidence_fi": "miten sitä kieltä käytetään"
+          "why_uk": "Правил граматики пояснювати не треба, досить сказати, як це кажуть на практиці. Вимову й приклади мовець не згадує.",
+          "evidence_fi": "mitään kielioppisääntöjä"
         }
       ],
       "spoken_forms": [
@@ -1059,8 +1059,8 @@
       "speak_uk": "Попроси фінською колегу про допомогу. Придумай ситуацію, у якій ти не знаєш, що кажуть клієнтові. Опиши її й запитай.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-asenne",
-        "content_hash": "sha256:0949d844aacd25372d1ad8dc5099f65a63a3699e4adbdf4d2ca335990d6a5d27"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:d1ede3d5d364442dddc23d019b58b40e62e8f3459072702e4cb0791040bf9e25"
       }
     },
     {
@@ -1077,39 +1077,39 @@
       "questions": [
         {
           "id": "talk-selviytymisen-taso-q1",
-          "prompt_fi": "Miten alussa kannattaa ajatella?",
+          "prompt_fi": "Mihin puhuja kehottaa luottamaan?",
           "options_fi": [
-            "Taito kasvaa vähitellen.",
-            "Virheet pitää korjata heti.",
-            "Vaikeat tilanteet voi jättää pois."
+            "Siihen, että kieli paranee hiljalleen",
+            "Siihen, että muut auttavat pulassa",
+            "Siihen, että virheet annetaan anteeksi"
           ],
           "correct_index": 0,
-          "why_uk": "Спершу важко, але варто вірити: мова потроху розвивається.",
-          "evidence_fi": "pikkuhiljaa kehittyy"
+          "why_uk": "«Pikkuhiljaa» — потроху: треба вірити, що мова розвивається.",
+          "evidence_fi": "se oikeasti pikkuhiljaa kehittyy"
         },
         {
           "id": "talk-selviytymisen-taso-q2",
-          "prompt_fi": "Mikä voi olla aivan alussa hieno saavutus?",
+          "prompt_fi": "Mitä puhujan mukaan pitää miettiä?",
           "options_fi": [
-            "Puhelun soittaminen",
-            "Pitkän tekstin lukeminen",
-            "Tervehtiminen suomeksi"
+            "Mitä opiskelija pelkää eniten",
+            "Mitä opiskelija haluaa oppia",
+            "Mitä opiskelijalta voi odottaa"
           ],
           "correct_index": 2,
-          "why_uk": "Якщо людина хвилюється навіть привітатися фінською, то вітання — уже чудовий крок.",
-          "evidence_fi": "jännittää tervehtiä suomeks"
+          "why_uk": "Треба подумати, чого можна вимагати від студента з певним рівнем. Страх згадано лише далі, у прикладі.",
+          "evidence_fi": "jota kunkin tasoselta opiskelijalta voidaan vaatia"
         },
         {
           "id": "talk-selviytymisen-taso-q3",
-          "prompt_fi": "Mitä vaatimuksille tapahtuu ajan myötä?",
+          "prompt_fi": "Mikä on puhujan esimerkissä hieno asia?",
           "options_fi": [
-            "Ne kasvavat hiukan.",
-            "Ne pysyvät samoina.",
-            "Ne jäävät pois."
+            "Se, että joku uskaltaa tervehtiä",
+            "Se, että joku uskaltaa pyytää neuvoa",
+            "Se, että joku uskaltaa vastata puhelimeen"
           ],
           "correct_index": 0,
-          "why_uk": "Спершу чекають одного, а трохи згодом — трохи більше.",
-          "evidence_fi": "hetken päästä vähän enemmän"
+          "why_uk": "Якщо людині страшно навіть привітатися фінською, але вона це робить, — це вже чудово.",
+          "evidence_fi": "sehän on silloin mahtavaa, et hän pystyy siihen"
         }
       ],
       "spoken_forms": [
@@ -1138,8 +1138,8 @@
       "speak_uk": "Розкажи, що тобі вдавалося фінською рік тому і що вдається тепер. Який наступний маленький крок?",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-asenne",
-        "content_hash": "sha256:d14c3a8afbe9e489d4f36c709eff71c2012db4dc94848b7964ef93fb5906aa98"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:41015b8f3f083527f40a6b3f78f745f3d7bde5cc5cca2c0b329b8650745bf47d"
       }
     },
     {
@@ -1156,26 +1156,26 @@
       "questions": [
         {
           "id": "talk-viesti-menee-perille-q1",
-          "prompt_fi": "Milloin tilanne on puhujan mielestä onnistunut?",
+          "prompt_fi": "Mikä ratkaisee, onko viestintä onnistunut?",
           "options_fi": [
-            "Kun puhuja ei tee virheitä",
-            "Kun viestillä on toivottu vaikutus",
-            "Kun molemmat puhuvat yhtä paljon"
+            "Se, onko puhe tarpeeksi selvää",
+            "Se, reagoiko toinen toivotusti",
+            "Se, kysyykö toinen lisää"
           ],
           "correct_index": 1,
-          "why_uk": "Ситуація вдалася, якщо слухач робить або думає те, чого хотів мовець.",
-          "evidence_fi": "mitä se lähettäjä toivoo"
+          "why_uk": "Важливий наслідок: чи робить або думає слухач те, чого хотів мовець. Сама ж мова може бути якою завгодно простою.",
+          "evidence_fi": "mitä se vastaanottaja tekee tai ajattelee"
         },
         {
           "id": "talk-viesti-menee-perille-q2",
-          "prompt_fi": "Millainen kieli puhujan mielestä riittää?",
+          "prompt_fi": "Mikä ei puhujan mielestä estä viestiä onnistumasta?",
           "options_fi": [
-            "Hyvin yksinkertainen",
-            "Kohtelias ja virallinen",
-            "Täysin virheetön"
+            "Yksinkertainen kieli",
+            "Vieras korostus",
+            "Hidas puhetahti"
           ],
           "correct_index": 0,
-          "why_uk": "Мова може бути й найпростішою, якщо повідомлення спрацьовує.",
+          "why_uk": "Simppeli — простий. Про акцент чи темп мовець не говорить.",
           "evidence_fi": "kuinka simppeliä kieltä"
         }
       ],
@@ -1201,8 +1201,8 @@
       "speak_uk": "Розкажи про ситуацію, коли тобі вистачило найпростіших фінських слів. Чого ти хотів (хотіла) і що зробила інша людина?",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-keskustelu",
-        "content_hash": "sha256:b4ce1b609f8233bfc697d6505c6b8f765aa706f9b114b4f3630b6a89cf2cd15c"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:12d6c4ea6840910fa26b7ac5ae2b35046d61c87371e6f4649f5896022973e602"
       }
     },
     {
@@ -1223,47 +1223,47 @@
           "prompt_fi": "Mihin luvan voi saada?",
           "options_fi": [
             "Virastoasioiden hoitamiseen",
-            "Pelien pelaamiseen",
-            "Ystäville soittamiseen"
+            "Yhteydenpitoon perheen kanssa",
+            "Opintojen suorittamiseen"
           ],
           "correct_index": 0,
-          "why_uk": "Ідеться про справи в Kela чи в службі зайнятості.",
+          "why_uk": "Ідеться про справи в Kela чи в службі зайнятості («työkkäri»).",
           "evidence_fi": "on se sit Kela tai työkkäri"
         },
         {
           "id": "talk-nettiin-luvalla-q2",
-          "prompt_fi": "Kenen päätöstä odotetaan?",
+          "prompt_fi": "Kuka päättää, saako luvan?",
           "options_fi": [
-            "Opettajan",
-            "Kelan virkailijan",
-            "Johtajan"
+            "Lähin ohjaaja",
+            "Usea työntekijä yhdessä",
+            "Joku johtajista"
           ],
           "correct_index": 2,
-          "why_uk": "Прохання йде до керівника, і вирішує він.",
+          "why_uk": "Прохання йде «jollekin johtajalle» — комусь із керівників.",
           "evidence_fi": "jollekin johtajalle"
         },
         {
           "id": "talk-nettiin-luvalla-q3",
-          "prompt_fi": "Kuinka kauan odotus voi kestää?",
+          "prompt_fi": "Mikä puhujaa harmittaa?",
           "options_fi": [
-            "Pari tuntia",
-            "Viikon tai pari",
-            "Muutaman kuukauden"
+            "Hakemus pitää täyttää hyvin tarkasti.",
+            "Päätöstä pitää odottaa pitkään.",
+            "Kielteistä päätöstä ei perustella."
           ],
           "correct_index": 1,
-          "why_uk": "Дозволу інколи чекають тиждень або два.",
-          "evidence_fi": "viikko tai kakski"
+          "why_uk": "Дозволу можна чекати тиждень або два — «pitkä prosessi». На правила заповнення чи відмови без пояснень він не скаржиться.",
+          "evidence_fi": "Siin saattaa mennä viikko tai kakski"
         },
         {
           "id": "talk-nettiin-luvalla-q4",
-          "prompt_fi": "Mitä odottaessa voi käydä?",
+          "prompt_fi": "Mitä luvan hakemisesta usein seuraa?",
           "options_fi": [
-            "Into katoaa.",
-            "Ohjeet muuttuvat.",
-            "Kone hajoaa."
+            "Asia ei enää kiinnosta.",
+            "Asian hoitaa lopulta joku muu.",
+            "Asia hoidetaan puhelimella."
           ],
           "correct_index": 0,
-          "why_uk": "Поки чекаєш дозволу, справа перестає бути цікавою.",
+          "why_uk": "Інтерес згасає («laantuu»), і вся справа вже не цікавить.",
           "evidence_fi": "laantuu se mielenkiintoki"
         }
       ],
@@ -1301,8 +1301,8 @@
       "speak_uk": "Коли тобі доводилося просити дозволу або довго чекати рішення? Розкажи, про що йшлося і що ти зробив (зробила).",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-aanet",
-        "content_hash": "sha256:db03f8dc5ef5b922f6282f9bb4dcbfb44398326bbf9d0695b887719f55e3aee8"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:f3cd1ebd636feee405ac1e72b903305982e1d6a1d82f0810ea62d9f426be72cc"
       }
     },
     {
@@ -1320,46 +1320,46 @@
       "questions": [
         {
           "id": "talk-kadesta-pitaen-q1",
-          "prompt_fi": "Kuka näytti Petelle, miten Kelassa asioidaan?",
+          "prompt_fi": "Missä Pete oppi hoitamaan Kela-asioita?",
           "options_fi": [
-            "Kelan virkailija",
-            "Ohjaaja",
-            "Vanha ystävä"
+            "Vankilan kurssilla",
+            "Yhteisöhoidossa",
+            "Kelan toimistossa"
           ],
           "correct_index": 1,
-          "why_uk": "Допомагав наставник у закладі, де Pete проходив лікування.",
-          "evidence_fi": "siellä ohjaaja on näyttäny"
+          "why_uk": "Допомогли заклади «yhteisöhoito» (лікування у спільноті): там показав наставник. На курсі у в'язниці вчили іншого.",
+          "evidence_fi": "mua on auttanu yhteisöhoidon paikat"
         },
         {
           "id": "talk-kadesta-pitaen-q2",
-          "prompt_fi": "Mitä tapahtui, kun asia oli näytetty monta kertaa?",
+          "prompt_fi": "Mitä tarvittiin, ennen kuin Pete uskalsi yrittää itse?",
           "options_fi": [
-            "Pete rohkaistui kokeilemaan.",
-            "Pete pyysi lisää aikaa.",
-            "Pete kirjoitti ohjeet paperille."
+            "Sama asia näytettiin useasti.",
+            "Ohjeet kirjoitettiin paperille.",
+            "Joku istui vieressä loppuun asti."
           ],
           "correct_index": 0,
-          "why_uk": "Після кількох показів він наважився спробувати сам.",
-          "evidence_fi": "alkanu itte uskaltaa yrittää"
+          "why_uk": "Наставник показував те саме, може, й чотири рази, і лише тоді вистачило сміливості.",
+          "evidence_fi": "neljä kertaa näyttäny"
         },
         {
           "id": "talk-kadesta-pitaen-q3",
-          "prompt_fi": "Miten verkkopankin käyttöä opetettiin?",
+          "prompt_fi": "Mitä Pete kertoo verkkopankista?",
           "options_fi": [
-            "Lukemalla ohjekirjaa",
-            "Katsomalla videoita",
-            "Opastamalla vaihe vaiheelta"
+            "Sitä hän ei ole vielä uskaltanut kokeilla.",
+            "Sitä hän opetteli käyttämään aivan yksin.",
+            "Sen käytössä häntä opastettiin tarkasti."
           ],
           "correct_index": 2,
-          "why_uk": "«Kädestä pitäen» – показати крок за кроком, ніби тримаючи за руку.",
-          "evidence_fi": "kädest pitäen, et miten se juttu toimii"
+          "why_uk": "«Kädestä pitäen» — показати докладно, ніби ведучи за руку. Сам він почав пробувати вже потім.",
+          "evidence_fi": "näytetty kädest pitäen"
         },
         {
           "id": "talk-kadesta-pitaen-q4",
           "prompt_fi": "Mitä vankilan kurssilla opeteltiin?",
           "options_fi": [
             "Tiedon etsimistä",
-            "Kuvien lähettämistä",
+            "Hakemusten lähettämistä",
             "Laskujen maksamista"
           ],
           "correct_index": 0,
@@ -1397,8 +1397,8 @@
       "speak_uk": "Хто показував тобі щось крок за кроком? Розкажи, чого ти навчився (навчилася) і як саме тебе вчили.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-aanet",
-        "content_hash": "sha256:1c00d6fd80457dc026bc6b79ea0c02f58b38107cd12b346c5443a3985a6e9bb8"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:7c5ed7352104f531fd580e4325afc3f805e33d47b6f992757cce0a98bc220688"
       }
     },
     {
@@ -1418,36 +1418,36 @@
           "id": "talk-arki-muuttuu-q1",
           "prompt_fi": "Mitä Peten ei enää tarvitse tehdä?",
           "options_fi": [
-            "Tehdä pitkiä työpäiviä",
-            "Maksaa kursseista",
-            "Juosta virastoissa"
+            "Kysellä ystäviltä",
+            "Lähettää kirjeitä",
+            "Hoitaa asioita puhelimessa"
           ],
           "correct_index": 2,
-          "why_uk": "Більше не треба телефонувати й бігати по установах.",
-          "evidence_fi": "ei tarvii soitella tai ravaa tuolla toimistoissa"
+          "why_uk": "Справи він робить у мережі, тож дзвонити вже не треба. Листів і друзів він не згадує.",
+          "evidence_fi": "et ei tarvii soitella"
         },
         {
           "id": "talk-arki-muuttuu-q2",
-          "prompt_fi": "Mitä hän tekee netissä työn takia?",
+          "prompt_fi": "Mihin Pete sanoo tarvitsevansa digitaitoja työssä?",
           "options_fi": [
-            "Kirjoittaa viestejä ja etsii tietoa",
-            "Tekee listoja ja laskuja",
-            "Katsoo videoita ja uutisia"
+            "Viestien lähettämiseen",
+            "Työvuorojen katsomiseen",
+            "Raporttien laatimiseen"
           ],
           "correct_index": 0,
-          "why_uk": "Він надсилає листи й шукає інформацію.",
-          "evidence_fi": "lähetellä sähköpostei tai ettii tietoo netistä"
+          "why_uk": "Він називає електронні листи й пошук інформації. Графіків чи звітів у розповіді немає.",
+          "evidence_fi": "Tarvii lähetellä sähköpostei"
         },
         {
           "id": "talk-arki-muuttuu-q3",
-          "prompt_fi": "Miten hän suhtautuu vaikeisiin asioihin?",
+          "prompt_fi": "Miten Pete suhtautuu koulun vaikeisiin asioihin?",
           "options_fi": [
-            "Hän antaa ne muille.",
-            "Hän kokeilee niitä uteliaana.",
-            "Hän jättää ne myöhemmäksi."
+            "Ne hermostuttavat häntä kovasti.",
+            "Ne herättävät hänen uteliaisuutensa.",
+            "Ne saavat hänet pyytämään apua."
           ],
           "correct_index": 1,
-          "why_uk": "Складне він пробує з цікавістю.",
+          "why_uk": "Складне він пробує «mielenkiinnolla» — із цікавістю.",
           "evidence_fi": "mielenkiinnolla lähtee kokeilee niitä"
         }
       ],
@@ -1481,8 +1481,8 @@
       "speak_uk": "Яке вміння полегшило твої будні у Фінляндії? Розкажи, як було раніше і як тепер.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-aanet",
-        "content_hash": "sha256:29aa2b05d70bc0f0d975521faa944dff37cff0a47d1c68714b9dcc54b01678c2"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:c9dbe99528a2765f0b17dc0ce91d44aed61035615f6510d956cf4fb1ddc2498e"
       }
     },
     {
@@ -1500,50 +1500,50 @@
       "questions": [
         {
           "id": "talk-lahihoitajan-opinnot-q1",
-          "prompt_fi": "Mitä Pete miettii huolissaan?",
+          "prompt_fi": "Missä Peten mielestä on nyt suurin haaste?",
           "options_fi": [
-            "Riittävätkö rahat kirjoihin",
-            "Riittävätkö voimat töihin",
-            "Selviääkö hän loppuun asti"
+            "Opintojen tahdissa",
+            "Ajan riittämisessä",
+            "Omissa ajatuksissa"
           ],
           "correct_index": 2,
-          "why_uk": "Найбільше він боїться, що не впорається.",
-          "evidence_fi": "pelkää, et selviiks mä tästä"
+          "why_uk": "«Korvien välissä» — «між вухами», тобто в голові: найважче — власні думки й страх не впоратися. Про темп навчання чи брак часу він не каже.",
+          "evidence_fi": "omis korvien välissä"
         },
         {
           "id": "talk-lahihoitajan-opinnot-q2",
-          "prompt_fi": "Miten hän on pärjännyt tähän asti?",
+          "prompt_fi": "Mitä Pete kertoo tähänastisista opinnoistaan?",
           "options_fi": [
-            "Hän on päässyt kaikesta yli.",
-            "Yksi kurssi on kesken.",
-            "Tehtävät ovat myöhässä."
+            "Mikään ei ole ollut hänelle liikaa.",
+            "Yksi kurssi piti aloittaa uudestaan.",
+            "Alussa oli vaikeampaa kuin nyt."
           ],
           "correct_index": 0,
-          "why_uk": "Досі не було такого, з чим він би не впорався.",
+          "why_uk": "Досі не траплялося такого, з чим він би не впорався. Початок із теперішнім часом він не порівнює.",
           "evidence_fi": "mistä ei ois selvinny"
         },
         {
           "id": "talk-lahihoitajan-opinnot-q3",
-          "prompt_fi": "Mitä hän tekee, jos tulee pulma?",
+          "prompt_fi": "Miten pulmat Peten mukaan ratkeavat?",
           "options_fi": [
-            "Lukee ohjeet uudelleen",
-            "Pyytää neuvoa",
-            "Odottaa seuraavaan päivään"
+            "Yrittämällä uudelleen",
+            "Kysymällä muilta",
+            "Miettimällä rauhassa"
           ],
           "correct_index": 1,
-          "why_uk": "Він певен: якщо запитати, усе вийде.",
+          "why_uk": "«Kysymällä selviää» — якщо запитати, усе вийде.",
           "evidence_fi": "ihan varmaan kysymällä selviää"
         },
         {
           "id": "talk-lahihoitajan-opinnot-q4",
-          "prompt_fi": "Mitä häneltä vielä puuttuu?",
+          "prompt_fi": "Mitä Pete sanoo itseluottamuksestaan?",
           "options_fi": [
-            "Aikaa opiskella",
-            "Työkokemusta",
-            "Uskoa omiin kykyihin"
+            "Se on kasvanut opiskellessa.",
+            "Se vaihtelee päivästä toiseen.",
+            "Se on toistaiseksi heikko."
           ],
           "correct_index": 2,
-          "why_uk": "Він ще не дуже довіряє власним умінням.",
+          "why_uk": "Він ще не дуже довіряє своїм умінням. Що впевненості побільшало або що вона міняється, він не каже.",
           "evidence_fi": "ei oo niin luottavainen vielä"
         }
       ],
@@ -1577,8 +1577,8 @@
       "speak_uk": "Що було для тебе найважчим у навчанні чи роботі у Фінляндії? Розкажи також, що допомогло.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-aanet",
-        "content_hash": "sha256:16d9e51b18b04e3dd5dc97f2bc997dbb97210d0d2d0955bb7733335f8541c041"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:3baab7e03c5435340ff28a14d18d540664b44dd469e4cb3581cd96f49d6d5bd0"
       }
     },
     {
@@ -1596,51 +1596,51 @@
       "questions": [
         {
           "id": "talk-nelikymppisena-q1",
-          "prompt_fi": "Mitä avun saaminen vaatii?",
+          "prompt_fi": "Mitä Pete sanoo avusta?",
           "options_fi": [
-            "Hyvää kielitaitoa",
-            "Kirjallista hakemusta",
-            "Rohkeutta"
+            "Sitä on ollut välillä vaikea löytää.",
+            "Sitä annetaan helpommin nuorille.",
+            "Sitä on kyllä saatavilla."
           ],
           "correct_index": 2,
-          "why_uk": "Допомога є, якщо наважишся попросити.",
-          "evidence_fi": "jos sitä uskaltaa pyytää"
+          "why_uk": "«Kyllähän sitä saa»: допомога є, треба лише наважитися попросити. Молодь він згадує з іншого приводу: вона вчиться цього раніше.",
+          "evidence_fi": "Kyllähän sitä saa"
         },
         {
           "id": "talk-nelikymppisena-q2",
-          "prompt_fi": "Miksi aikuista voi hävettää?",
+          "prompt_fi": "Mikä Petestä tuntuu nololta?",
           "options_fi": [
-            "Muut ovat oppineet saman nuorina.",
-            "Kurssilla kaikki tuntevat hänet.",
-            "Opettaja on häntä nuorempi."
+            "Muut ovat oppineet saman paljon aiemmin.",
+            "Häntä neuvovat paljon nuoremmat ihmiset.",
+            "Hän kysyy samaa asiaa monta kertaa."
           ],
           "correct_index": 0,
-          "why_uk": "Інші вчаться цього ще в юності, а йому доводиться в сорок.",
+          "why_uk": "Інші вчаться цього замолоду. Про вік тих, хто допомагає, він не говорить.",
           "evidence_fi": "toiset opettelee jo ihan normaalisti nuorena"
         },
         {
           "id": "talk-nelikymppisena-q3",
-          "prompt_fi": "Millaisia nämä taidot ovat monelle?",
+          "prompt_fi": "Mitä Pete ajattelee näistä taidoista?",
           "options_fi": [
-            "Melko turhia",
-            "Aivan tavallisia",
-            "Todella vaikeita"
+            "Niiden oppiminen vie vuosia.",
+            "Niiden pitäisi olla jo hallussa.",
+            "Niiden tarve vähenee myöhemmin."
           ],
           "correct_index": 1,
-          "why_uk": "Для багатьох це щось само собою зрозуміле.",
-          "evidence_fi": "pitäis olla itsestäänselvyyksii"
+          "why_uk": "Itsestäänselvyys — щось само собою зрозуміле: такі речі, на його думку, вже мало б уміти.",
+          "evidence_fi": "mitkä pitäis olla itsestäänselvyyksii"
         },
         {
           "id": "talk-nelikymppisena-q4",
-          "prompt_fi": "Missä asioissa Pete on saanut apua?",
+          "prompt_fi": "Mitä avun saaminen Peten mielestä vaatii?",
           "options_fi": [
-            "Ei juuri missään",
-            "Muutamissa harvoissa",
-            "Kaikissa"
+            "Että yrittää ensin itse",
+            "Että kuuntelee ohjeita",
+            "Että kertoo tarpeestaan"
           ],
           "correct_index": 2,
-          "why_uk": "Щойно вистачало сміливості попросити, допомагали з будь-чим.",
-          "evidence_fi": "on saanu joka asiaan"
+          "why_uk": "«Avata suun» — відкрити рота, тобто сказати, що потрібна допомога. Спершу пробувати самому він не радить.",
+          "evidence_fi": "kuhan vaan osaa avata suun"
         }
       ],
       "spoken_forms": [
@@ -1673,8 +1673,8 @@
       "speak_uk": "Коли тобі було важко попросити про допомогу? Розкажи про ситуацію й про те, чим усе закінчилося.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-aanet",
-        "content_hash": "sha256:cabf532059cf45959c2e7269ecdb569d4dcf52b8c2b32f77de188048114420d7"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:b04b72231c86a2c13283db71381c9343a7c4dfea741ac9493979a96ffdaac564"
       }
     },
     {
@@ -1704,26 +1704,26 @@
         },
         {
           "id": "talk-mita-jo-osaan-q2",
-          "prompt_fi": "Mitkä asiat hoituvat netissä jo nyt?",
+          "prompt_fi": "Minkä asian Pete kertoo jo hoitavansa netissä?",
           "options_fi": [
-            "Ostokset ja matkat",
-            "Työvuorot ja lomat",
-            "Hakemukset ja laskut"
+            "Matkojen varaamisen",
+            "Ajan varaamisen lääkärille",
+            "Hakemusten täyttämisen"
           ],
           "correct_index": 2,
-          "why_uk": "Подати заяву, глянути свої виплати, оплатити рахунки – це він уже вміє.",
+          "why_uk": "Anomus — заява. Їх він уже заповнює в мережі; подорожей і лікаря не згадує.",
           "evidence_fi": "täyttää anomukset netissä"
         },
         {
           "id": "talk-mita-jo-osaan-q3",
-          "prompt_fi": "Missä hän tarvitsee lisää taitoa?",
+          "prompt_fi": "Mihin Peten mielestä tarvitaan paljon taitoa?",
           "options_fi": [
-            "Kuvien ottamisessa",
-            "Tekstien laatimisessa",
-            "Tiedon etsimisessä"
+            "Kuvien muokkaamiseen",
+            "Tekstin tuottamiseen",
+            "Tiedon arvioimiseen"
           ],
           "correct_index": 1,
-          "why_uk": "Він каже, що для письма треба ще багато вмінь.",
+          "why_uk": "Він наводить приклад: писати щось — для цього потрібно багато вміння.",
           "evidence_fi": "esimerkiks johonki kirjottamiseen"
         }
       ],
@@ -1757,8 +1757,8 @@
       "speak_uk": "Що ти вже вмієш робити фінською в інтернеті? Чого ще хочеш навчитися? Назви по дві речі.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-asenne",
-        "content_hash": "sha256:064f48f0c3f674a9383ee954e31d134db018f9f71b6e284702636ed0c9ed4263"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:ffcbb090d5a3c842e60584bbab16ac8b33e39ce4d857a4ea0f8269b1254e3363"
       }
     },
     {
@@ -1778,37 +1778,37 @@
           "id": "talk-ovesta-sisaan-q1",
           "prompt_fi": "Kuka ottaa uuden tulijan vastaan?",
           "options_fi": [
-            "Talon johtaja",
-            "Sosiaalityöntekijä",
-            "Joukko miehiä"
+            "Talon työntekijä",
+            "Oma tukihenkilö",
+            "Muut kävijät"
           ],
           "correct_index": 2,
-          "why_uk": "На порозі зустрічає ціла компанія.",
+          "why_uk": "На порозі зустрічає гурт чоловіків, що сюди ходять, а не якась одна призначена людина.",
           "evidence_fi": "Häntä on kohtaamassa miesjoukko"
         },
         {
           "id": "talk-ovesta-sisaan-q2",
-          "prompt_fi": "Millaisia ihmisiä talossa käy?",
+          "prompt_fi": "Mikä talon väkeä yhdistää puhujan mukaan?",
           "options_fi": [
-            "Eri maista tulleita, kaikenikäisiä",
-            "Lähiseudun asukkaita, samanikäisiä",
-            "Nuoria, jotka etsivät työtä"
+            "Yhdessä rakennettu arki",
+            "Samanlainen elämäntilanne",
+            "Samat kiinnostuksen kohteet"
           ],
           "correct_index": 0,
-          "why_uk": "Люди різного віку з усього світу, кожен зі своєю історією.",
-          "evidence_fi": "tullu eri puolilta maailmaa"
+          "why_uk": "Люди тут дуже різні — за віком, походженням, досвідом, — але разом облаштовують спільні будні.",
+          "evidence_fi": "yhteistä arkee ja toimintaa"
         },
         {
           "id": "talk-ovesta-sisaan-q3",
-          "prompt_fi": "Mitä talo lupaa tulijalle?",
+          "prompt_fi": "Mitä Mattila haluaa kertoa tulijalle?",
           "options_fi": [
-            "Rahaa ja asunnon",
-            "Ammatin ja todistuksen",
-            "Kavereita ja puuhaa"
+            "Täällä saa neuvoja ongelmiin.",
+            "Täällä saa olla rauhassa.",
+            "Täällä pääsee mukaan porukkaan."
           ],
           "correct_index": 2,
-          "why_uk": "Тут можна знайти друзів і заняття до душі.",
-          "evidence_fi": "Täältä saat ystäviä"
+          "why_uk": "Обіцяють друзів, заняття й місце у спільноті. Порад чи тиші не обіцяють.",
+          "evidence_fi": "Tulet osalliseksi jostakin yhteisöstä"
         }
       ],
       "spoken_forms": [
@@ -1833,8 +1833,8 @@
       "speak_uk": "Де у Фінляндії тебе добре прийняли? Розкажи про місце й людей.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-asenne",
-        "content_hash": "sha256:0cb0375cf180b28dc2119cc90c43754bb472e0b7e4ed00e44bee2f3c9ec563c8"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:78953d2aee61458565aebc3c294a2394218ef6e108f845e776d8053e371870d3"
       }
     },
     {
@@ -1852,39 +1852,39 @@
       "questions": [
         {
           "id": "talk-ei-tiskia-q1",
-          "prompt_fi": "Mitä talossa on haluttu välttää?",
+          "prompt_fi": "Millaista vaikutelmaa talossa on haluttu välttää?",
           "options_fi": [
-            "Liian suuria ryhmiä",
-            "Meteliä ja kiirettä",
-            "Jakoa henkilökuntaan ja asiakkaisiin"
+            "Että tilaa valvotaan",
+            "Että aikaa on vähän",
+            "Että joku on toista ylempänä"
           ],
           "correct_index": 2,
-          "why_uk": "Тут не хочуть, щоб працівники стояли вище за відвідувачів.",
+          "why_uk": "«Hierarkkinen asetelma» — коли працівник стоїть вище за відвідувача. Про нагляд чи брак часу не йдеться.",
           "evidence_fi": "hierarkkista työntekijä-kävijä-asetelmaa"
         },
         {
           "id": "talk-ei-tiskia-q2",
-          "prompt_fi": "Mitä tulijan ei tarvitse tehdä?",
+          "prompt_fi": "Mikä virastoista tuttu asia talosta puuttuu puhujan mukaan?",
           "options_fi": [
-            "Hoitaa paperitöitä",
-            "Varata aikaa",
-            "Keittää kahvia"
+            "Täytettävät paperit",
+            "Varattavat ajat",
+            "Vuoronumerot"
           ],
           "correct_index": 0,
-          "why_uk": "Жодних бланків, які треба заповнювати.",
+          "why_uk": "Мовець перелічує, чого тут немає: табличок з іменами, стійки, тек і бланків.",
           "evidence_fi": "hän ei kohtaa mappeja ja lomakkeita"
         },
         {
           "id": "talk-ei-tiskia-q3",
-          "prompt_fi": "Miltä paikka voi ensin tuntua?",
+          "prompt_fi": "Mitä tulija saattaa ensin ajatella?",
           "options_fi": [
-            "Liian hiljaiselta",
-            "Tutulta ja kotoisalta",
-            "Hieman oudolta"
+            "Kenen kanssa täällä voi jutella?",
+            "Milloin tänne saa tulla uudestaan?",
+            "Mitä ihmettä täällä tapahtuu?"
           ],
           "correct_index": 2,
-          "why_uk": "Спершу людина може здивуватися: що тут відбувається?",
-          "evidence_fi": "vähän kummallista"
+          "why_uk": "Місце може видатися трохи дивним: «стривайте, що тут діється?»",
+          "evidence_fi": "hetkinen, mitä täs on menossa"
         }
       ],
       "spoken_forms": [
@@ -1909,8 +1909,8 @@
       "speak_uk": "Чим відрізняється візит до установи від візиту до клубу чи товариства? Порівняй два місця, де ти бував (бувала).",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-asenne",
-        "content_hash": "sha256:1cfe61a30168c6d0221e52799474ecf4ee6d7d9445801633d2f4b4ceb2afa460"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:d2ad02bfd658768949d20c56260d48cc6597d8d4b77982f942e05c189a9851b1"
       }
     },
     {
@@ -1928,38 +1928,38 @@
       "questions": [
         {
           "id": "talk-miten-kaikki-alkoi-q1",
-          "prompt_fi": "Keneltä puhuja kuuli talosta?",
+          "prompt_fi": "Mitä kautta puhuja tuli mukaan Mattilan toimintaan?",
           "options_fi": [
-            "Naapurilta",
-            "Vanhalta tutulta",
-            "Lääkäriltä"
+            "Lehdessä oli juttu talosta.",
+            "Hänen ystävänsä kävi siellä jo.",
+            "Työntekijä kutsui hänet sinne."
           ],
           "correct_index": 1,
-          "why_uk": "Він зустрів давнього друга, який туди ходив.",
-          "evidence_fi": "tapasin vanhan ystävän"
+          "why_uk": "Він зустрів давнього друга, який уже ходив до Mattila й розповів про неї.",
+          "evidence_fi": "joka sitten oli Mattilan asiakkaana, kävijänä"
         },
         {
           "id": "talk-miten-kaikki-alkoi-q2",
-          "prompt_fi": "Kauanko hän on käynyt siellä?",
+          "prompt_fi": "Kauanko puhuja on käynyt Mattilassa?",
           "options_fi": [
-            "Noin neljä kuukautta",
-            "Yli kymmenen vuotta",
+            "Vuoden verran",
+            "Pari vuotta",
             "Noin neljä vuotta"
           ],
           "correct_index": 2,
-          "why_uk": "«Nelisen» – приблизно чотири.",
+          "why_uk": "«Nelisen» — приблизно чотири.",
           "evidence_fi": "nelisen vuotta"
         },
         {
           "id": "talk-miten-kaikki-alkoi-q3",
-          "prompt_fi": "Kuinka usein hän käy talossa?",
+          "prompt_fi": "Mikä Mattila on puhujalle nykyään?",
           "options_fi": [
-            "Joka viikko",
-            "Joka päivä",
-            "Kerran kuussa"
+            "Viikoittainen tapa",
+            "Jokapäiväinen tuki",
+            "Satunnainen vaihtelu"
           ],
           "correct_index": 0,
-          "why_uk": "Для нього це вже звичка: щотижня.",
+          "why_uk": "Він каже, що це стало звичкою («rutiiniksi»): приходить щотижня, а не щодня і не час від часу.",
           "evidence_fi": "viikottain käyn täällä"
         }
       ],
@@ -1981,8 +1981,8 @@
       "speak_uk": "Як ти знайшов (знайшла) важливе для себе місце чи заняття? Розкажи від початку до сьогодні.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-aanet",
-        "content_hash": "sha256:c1e5117032922ef1061b6ee07f2a7407a51bec3fc6023a83b59f4026839473f1"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:c3c625ccc55e14111544dac44e7508bc77e47e4c9a98766121cdf21594e1cd4d"
       }
     },
     {
@@ -2000,38 +2000,38 @@
       "questions": [
         {
           "id": "talk-avoimet-ovet-q1",
-          "prompt_fi": "Paljonko kahvi maksaa?",
+          "prompt_fi": "Mitä puhuja sanoo kahvitarjoilusta?",
           "options_fi": [
-            "Ei mitään",
-            "Kaksi euroa",
-            "Viisikymmentä senttiä"
+            "Se on ilmaista.",
+            "Se on edullista.",
+            "Se on runsasta."
           ],
           "correct_index": 0,
-          "why_uk": "Кава й чай тут безплатні.",
+          "why_uk": "«Maksutta» — безплатно, а не просто дешево.",
           "evidence_fi": "Maksutta kahvia"
         },
         {
           "id": "talk-avoimet-ovet-q2",
-          "prompt_fi": "Mitä talossa voi tehdä?",
+          "prompt_fi": "Minkä ajanvietteen puhuja mainitsee?",
           "options_fi": [
-            "Opiskella kieliä",
-            "Pelailla ja lukea",
-            "Korjata pyöriä"
+            "Musiikin soittamisen",
+            "Television katselun",
+            "Tietokoneen käyttämisen"
           ],
           "correct_index": 1,
-          "why_uk": "Газети, телевізор, більярд, настільний теніс.",
-          "evidence_fi": "lukea päivän lehdet"
+          "why_uk": "Серед занять названо газети, телевізор, приставку, більярд і настільний теніс. Музики й комп'ютера в переліку немає.",
+          "evidence_fi": "katsella televisiota"
         },
         {
           "id": "talk-avoimet-ovet-q3",
-          "prompt_fi": "Mitä käynnillä saa selville?",
+          "prompt_fi": "Mitä hyötyä tutustumisesta on puhujan mukaan?",
           "options_fi": [
-            "Milloin lääkäri on paikalla",
-            "Mitä muuta talossa järjestetään",
-            "Missä on vapaita työpaikkoja"
+            "Tulija voi alkaa vapaaehtoiseksi.",
+            "Tulija kuulee muusta ohjelmasta.",
+            "Tulija voi perustaa oman ryhmän."
           ],
           "correct_index": 1,
-          "why_uk": "Хто заходить, дізнається й про іншу діяльність дому.",
+          "why_uk": "Хто заходить познайомитися, дізнається й про іншу діяльність Mattila.",
           "evidence_fi": "tietoa Mattilan muusta toiminnasta"
         }
       ],
@@ -2053,8 +2053,8 @@
       "speak_uk": "Запроси друга на день відчинених дверей у знайоме тобі місце. Скажи, що там можна робити і скільки це коштує.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-asenne",
-        "content_hash": "sha256:a458a1904619a3ff625f2a3a9e275b4aec04467a8ad1fb1ce56708c34b090bf4"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:61207fb24eeb3ba9c871d6b98239bd806bddb3cd88ea95a12c708253869bb030"
       }
     },
     {
@@ -2072,39 +2072,39 @@
       "questions": [
         {
           "id": "talk-kuinka-pitkalle-q1",
-          "prompt_fi": "Millä vauhdilla talo tulee tutuksi?",
+          "prompt_fi": "Mistä puhuja kertoo?",
           "options_fi": [
-            "Ohjelman mukaan viikoittain",
-            "Niin nopeasti kuin itse haluaa",
-            "Työntekijän aikataulun mukaan"
+            "Siitä, miten Mattilaan löydetään",
+            "Siitä, miten Mattilaan sitoudutaan",
+            "Siitä, miten Mattilaa kehitetään"
           ],
           "correct_index": 1,
-          "why_uk": "Кожен іде своїм темпом.",
-          "evidence_fi": "sen miehen omaan tahtiin"
+          "why_uk": "Тема — поглиблення стосунків із Mattila, а не те, як туди потрапляють чи що там змінюють.",
+          "evidence_fi": "Mattila-suhteen syventäminen"
         },
         {
           "id": "talk-kuinka-pitkalle-q2",
-          "prompt_fi": "Mitä puhuja ei ole kokenut?",
+          "prompt_fi": "Mitä puhuja sanoo omasta kokemuksestaan?",
           "options_fi": [
-            "Pakottamista",
-            "Yksinäisyyttä",
-            "Ystävyyttä"
+            "Häntä ei ole hoputettu.",
+            "Häntä ei ole arvosteltu.",
+            "Häntä ei ole unohdettu."
           ],
           "correct_index": 0,
-          "why_uk": "Ніхто не квапить і не тисне.",
-          "evidence_fi": "kukaan ei hoputa"
+          "why_uk": "Hoputtaa — підганяти: ніхто його не квапить і не тисне. Критики він не згадує.",
+          "evidence_fi": "kukaan ei hoputa, kukaan ei painosta"
         },
         {
           "id": "talk-kuinka-pitkalle-q3",
-          "prompt_fi": "Mitä mieltä hän on tästä?",
+          "prompt_fi": "Mitä mies saa Mattilassa itse päättää?",
           "options_fi": [
-            "Hän on tyytyväinen.",
-            "Hän ei osaa sanoa.",
-            "Hän pitää sitä liian hitaana."
+            "Miten läheinen suhteesta tulee",
+            "Missä ryhmissä hän käy",
+            "Milloin hän tulee paikalle"
           ],
           "correct_index": 0,
-          "why_uk": "На його думку, це чудово.",
-          "evidence_fi": "mun mielestä hieno asia"
+          "why_uk": "Він сам визначає, наскільки глибокими будуть стосунки з Mattila. Про групи чи час приходу тут не сказано.",
+          "evidence_fi": "kuinka syvälle ja kuinka pitkälle"
         }
       ],
       "spoken_forms": [
@@ -2125,8 +2125,8 @@
       "speak_uk": "У чому ти хочеш рухатися власним темпом? Розкажи, хто або що інколи тебе квапить.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-asenne",
-        "content_hash": "sha256:ec57f3bf8ec8516185a1e639e22e554d13204251d5e84a0b7ca2557fe4a76461"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:59177abfd015637e15b26dd5c3aa47b7cd07f05368e80c20cc5fc050ba00fb18"
       }
     },
     {
@@ -2144,39 +2144,39 @@
       "questions": [
         {
           "id": "talk-keskustelun-jalkeen-q1",
-          "prompt_fi": "Mitä illalla voi tajuta?",
+          "prompt_fi": "Kenen sanoja mies miettii illalla kotona?",
           "options_fi": [
-            "Jokin kysymys jäi kysymättä.",
-            "Toisella oli uusi näkökulma.",
-            "Ryhmässä oltiin liian kauan."
+            "Ryhmän vetäjän",
+            "Toisen osallistujan",
+            "Oman ystävänsä"
           ],
           "correct_index": 1,
-          "why_uk": "Хтось із групи показав справу з боку, про який сам не думав.",
-          "evidence_fi": "en oo huomannu tota puolta asiasta"
+          "why_uk": "Новий погляд на справу підказав «joku ryhmän jäsen» — хтось із учасників групи.",
+          "evidence_fi": "minkä joku ryhmän jäsen vaan toi esille"
         },
         {
           "id": "talk-keskustelun-jalkeen-q2",
-          "prompt_fi": "Mitä toinen puhuja sanoo tähän?",
+          "prompt_fi": "Miten toinen puhuja vastaa tähän?",
           "options_fi": [
-            "Hän epäilee asiaa.",
-            "Hän on samaa mieltä.",
-            "Hän vaihtaa aihetta."
+            "Hän on kokenut asian toisin.",
+            "Hän on huomannut saman itse.",
+            "Hän haluaa kuulla esimerkin."
           ],
           "correct_index": 1,
-          "why_uk": "«Це справді так»: друга людина помічала те саме.",
-          "evidence_fi": "Se on aivan totta"
+          "why_uk": "«Se on aivan totta»: друга людина помічала те саме.",
+          "evidence_fi": "itsekin on huomannu sen"
         },
         {
           "id": "talk-keskustelun-jalkeen-q3",
-          "prompt_fi": "Mitä keskustellessa alkaa pohtia?",
+          "prompt_fi": "Mihin omia arvoja joutuu vertaamaan?",
           "options_fi": [
-            "Muiden virheitä",
-            "Ryhmän sääntöjä",
-            "Omaa ajatteluaan"
+            "Siihen, mitä ajatteli nuorempana",
+            "Siihen, mitä kotona on opetettu",
+            "Siihen, mitä toinen on kokenut"
           ],
           "correct_index": 2,
-          "why_uk": "Доводиться переглядати власні уявлення, думки й навіть цінності.",
-          "evidence_fi": "omia käsityksiään"
+          "why_uk": "Власні погляди доводиться бачити на тлі іншого життєвого досвіду. Про юність чи виховання не йдеться.",
+          "evidence_fi": "toisenlaista elämänkokemusta vasten"
         }
       ],
       "spoken_forms": [
@@ -2205,8 +2205,8 @@
       "speak_uk": "Коли ти змінив (змінила) думку завдяки іншій людині? Розкажи, що думав (думала) раніше, що почув (почула) і що думаєш тепер.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-asenne",
-        "content_hash": "sha256:e29b0f00b12cbd9d0344e0797aba2c515ce3f291a89f66f20c16d72c7ea76a87"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:69ae4379f03ae0c5363b6648bb2528bc9005c009cdd3b69c63d36f1eb6a854b0"
       }
     },
     {
@@ -2224,51 +2224,51 @@
       "questions": [
         {
           "id": "talk-maanantai-toissa-q1",
-          "prompt_fi": "Mitä työntekijä tekee aamulla ensin?",
+          "prompt_fi": "Mitä työntekijä tekee aamulla ensimmäiseksi?",
           "options_fi": [
-            "Avaa ovet kävijöille",
-            "Vastaa puhelimeen",
-            "Tarkistaa, mitä puuttuu"
+            "Lukee sähköpostit",
+            "Käy ostoksilla",
+            "Tarkistaa tarvikkeet"
           ],
           "correct_index": 2,
-          "why_uk": "Спершу – перевірити, чи є кава, печиво, молоко й папір.",
+          "why_uk": "Спершу — перевірити, чи все є. Далі магазин, а пошта аж потім.",
           "evidence_fi": "tsekkaan, että onko täällä kaikki tarvikkeet"
         },
         {
           "id": "talk-maanantai-toissa-q2",
-          "prompt_fi": "Miten hän pääsee ostoksille?",
+          "prompt_fi": "Mitä kauppamatkasta kerrotaan?",
           "options_fi": [
-            "Autolla tai jalan",
-            "Bussilla tai pyörällä",
-            "Kaverin kyydillä"
+            "Kulkutapa vaihtelee.",
+            "Kaveri tulee mukaan.",
+            "Ostokset tuodaan bussilla."
           ],
           "correct_index": 0,
-          "why_uk": "Або бере машину, або йде пішки.",
+          "why_uk": "Іноді машиною, іноді пішки. Ні супутника, ні автобуса в розповіді немає.",
           "evidence_fi": "otan auton alle tai sitten lähen kävellen"
         },
         {
           "id": "talk-maanantai-toissa-q3",
-          "prompt_fi": "Mistä hän saa tiedon tapaamisesta?",
+          "prompt_fi": "Mitä sähköpostissa voi olla?",
           "options_fi": [
-            "Ilmoitustaululta",
-            "Sähköpostista",
-            "Työkaverilta"
+            "Toive uudesta ryhmästä",
+            "Tieto verkoston kokouksesta",
+            "Vahvistus tilauksesta"
           ],
           "correct_index": 1,
-          "why_uk": "Запрошення приходить листом.",
-          "evidence_fi": "availen sähköpostit ja siellä saattaa olla esimerkiks tullu viesti"
+          "why_uk": "У листі може бути, що наступного дня збирається чоловіча мережа («miesverkoston tapaaminen»).",
+          "evidence_fi": "seuraavana päivänä on vaikka joku miesverkoston tapaaminen"
         },
         {
           "id": "talk-maanantai-toissa-q4",
-          "prompt_fi": "Milloin tapaaminen on?",
+          "prompt_fi": "Kuinka pian työntekijä voi joutua lähtemään muualle?",
           "options_fi": [
-            "Saman päivän iltana",
-            "Viikon päästä",
-            "Heti tiistaina"
+            "Vielä samana iltana",
+            "Viimeistään perjantaina",
+            "Heti seuraavana aamuna"
           ],
           "correct_index": 2,
-          "why_uk": "Понеділок – сьогодні, зустріч – наступного ранку, тобто у вівторок.",
-          "evidence_fi": "seuraavana päivänä on vaikka joku miesverkoston tapaaminen"
+          "why_uk": "Лист приходить у понеділок, а вже наступного ранку треба їхати.",
+          "evidence_fi": "seuraavana aamuna sitte sinne"
         }
       ],
       "spoken_forms": [
@@ -2301,8 +2301,8 @@
       "speak_uk": "Як минає твій ранок у понеділок? Розкажи по черзі, що ти робиш у перші дві години.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-aanet",
-        "content_hash": "sha256:8c3b75799e4797024d0dcd067f28bedab9fa503bae174ba86b9e77e8b35643ea"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:1acc2fdcd415300c6f4d62232c0dc3b7a88dabd9a8b024cfb2f5554f3e73d9eb"
       }
     },
     {
@@ -2320,15 +2320,15 @@
       "questions": [
         {
           "id": "talk-iltapaiva-talolla-q1",
-          "prompt_fi": "Mihin aikaan talo aukeaa?",
+          "prompt_fi": "Mihin aikaan ovet avataan?",
           "options_fi": [
-            "Kahdeltatoista tai yhdeltä",
-            "Kahdelta tai kolmelta",
-            "Vasta neljän jälkeen"
+            "Kahdentoista tai yhden aikaan",
+            "Kahden tai kolmen aikaan",
+            "Neljän tai viiden aikaan"
           ],
           "correct_index": 0,
-          "why_uk": "О дванадцятій або о тринадцятій, тобто о першій дня.",
-          "evidence_fi": "kello kolmetoista tai kello kaksitoista"
+          "why_uk": "О тринадцятій, тобто о першій дня, або о дванадцятій.",
+          "evidence_fi": "kello kolmetoista"
         },
         {
           "id": "talk-iltapaiva-talolla-q2",
@@ -2344,14 +2344,14 @@
         },
         {
           "id": "talk-iltapaiva-talolla-q3",
-          "prompt_fi": "Millainen viikko-ohjelma on?",
+          "prompt_fi": "Mitkä ohjelmat yritetään pitää eri päivinä?",
           "options_fi": [
-            "Vaihteleva",
-            "Täynnä kokouksia",
-            "Joka päivä samanlainen"
+            "Liikunta ja kulttuuri",
+            "Liikunta ja keskustelut",
+            "Kulttuuri ja keskustelut"
           ],
           "correct_index": 0,
-          "why_uk": "У певні дні – спорт, в інші – культура.",
+          "why_uk": "У певні дні — спорт, в інші — культура. Розмови ж бувають, коли чоловіки приходять на каву.",
           "evidence_fi": "yritetään jakaa yleensä eri päiville"
         }
       ],
@@ -2385,8 +2385,8 @@
       "speak_uk": "Склади програму тижня для якоїсь групи: два дні спорту й один день культури. Розкажи, що робитимуть і чому.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-asenne",
-        "content_hash": "sha256:4b2395e94cc7f8f916b8b6ec5f47675ecebf32d6fb3fa2248656104938a0d5b6"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:17e4d0f5272d39eb5ff2b0339c33467c1d3d80c9faa5c4a62b72f240f2758c6d"
       }
     },
     {
@@ -2404,51 +2404,51 @@
       "questions": [
         {
           "id": "talk-ensimmaiset-paivat-q1",
-          "prompt_fi": "Millaisia miehet olivat työntekijän aloittaessa?",
+          "prompt_fi": "Mikä ei alussa mennyt aivan työntekijän toiveiden mukaan?",
           "options_fi": [
-            "Uteliaita",
-            "Varovaisia",
-            "Kärsimättömiä"
+            "Hän sai opastusta toivottua vähemmän.",
+            "Miehet juttelivat toivottua vähemmän.",
+            "Kävijöitä tuli toivottua vähemmän."
           ],
           "correct_index": 1,
-          "why_uk": "У перші дні вони не дуже наважувалися розпитувати й говорити.",
-          "evidence_fi": "miehet ei ensimmäisten päivien aikana välttämättä hirveesti uskaltanu kysellä tai jutella"
+          "why_uk": "Перші дні чоловіки не дуже наважувалися розпитувати й говорити. Їхню кількість чи власне навчання працівник не згадує.",
+          "evidence_fi": "jutella niin paljo, ku oisin toivonu"
         },
         {
           "id": "talk-ensimmaiset-paivat-q2",
-          "prompt_fi": "Mitä tapahtui, kun tultiin tutuiksi?",
+          "prompt_fi": "Kuinka pian miehet alkoivat ehdottaa asioita?",
           "options_fi": [
-            "Talo sai uudet säännöt.",
-            "Työntekijä vaihtui.",
-            "Syntyi ehdotuksia."
+            "Parin kuukauden kuluttua",
+            "Vasta syksyn tullessa",
+            "Alle viikossa"
           ],
           "correct_index": 2,
-          "why_uk": "За кілька днів пішло: «А може, зробимо таке?»",
-          "evidence_fi": "niitä ideoita on sitte heränny"
+          "why_uk": "Вистачило кількох днів знайомства — і почалися пропозиції.",
+          "evidence_fi": "muutamien päivien tuttavuuden kautta"
         },
         {
           "id": "talk-ensimmaiset-paivat-q3",
-          "prompt_fi": "Mitä miehet ovat toivoneet?",
+          "prompt_fi": "Mikä ohjelma on syntynyt miesten toiveesta?",
           "options_fi": [
-            "Retkiä luontoon",
-            "Kielikursseja",
-            "Konsertteja"
+            "Retket metsään",
+            "Illat saunassa",
+            "Käynnit kalassa"
           ],
           "correct_index": 0,
-          "why_uk": "З їхніх побажань виросли, зокрема, походи до лісу.",
+          "why_uk": "З побажань чоловіків виросли, зокрема, походи до лісу («metsäretkiä»).",
           "evidence_fi": "esimerkiks tälläsiä metsäretkiä"
         },
         {
           "id": "talk-ensimmaiset-paivat-q4",
           "prompt_fi": "Mikä työntekijästä tuntuu hyvältä?",
           "options_fi": [
-            "Rauhallinen työpäivä",
-            "Vapaa viikonloppu",
-            "Yhteinen aikaansaannos"
+            "Se, että miehet kiittävät häntä",
+            "Se, että miehet palaavat taas",
+            "Se, että yhdessä syntyy jotakin"
           ],
           "correct_index": 2,
-          "why_uk": "Гарні моменти – коли разом придумали, зробили й щось вийшло.",
-          "evidence_fi": "yhdessä ideoidaan ja tehdään ja saadaan jotain aikaiseks"
+          "why_uk": "Гарні моменти — коли разом придумали, зробили й щось вийшло. Про подяку не йдеться.",
+          "evidence_fi": "saadaan jotain aikaiseks"
         }
       ],
       "spoken_forms": [
@@ -2481,8 +2481,8 @@
       "speak_uk": "Якими були твої перші дні на новому місці? Розкажи, що змінилося, коли люди стали знайомими.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-aanet",
-        "content_hash": "sha256:1e456ccb778b058704b5774b2edb300017ee55c29a3d648b70db88b881595e52"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:7c2101373e4c3d6986bb48dc29e06d8a6b76363cbb53afe3eb68f0667abc8352"
       }
     },
     {
@@ -2500,39 +2500,39 @@
       "questions": [
         {
           "id": "talk-kaksi-sukupolvea-q1",
-          "prompt_fi": "Mistä nuoret miehet puhuvat nykyään?",
+          "prompt_fi": "Mistä nuoret miehet puhuvat puhujan mukaan avoimesti?",
           "options_fi": [
-            "Palkastaan",
-            "Terveydestään",
+            "Terveydestä",
+            "Rahahuolista",
             "Isyydestä"
           ],
           "correct_index": 2,
-          "why_uk": "Про батьківство тепер говорять відкрито.",
+          "why_uk": "«Isänä oleminen» — батьківство. Здоров'я й грошей мовець не називає.",
           "evidence_fi": "puhutaan isänä olemisesta avoimesti"
         },
         {
           "id": "talk-kaksi-sukupolvea-q2",
-          "prompt_fi": "Millaisia nuoret miehet ovat puhujan sukupolveen verrattuna?",
+          "prompt_fi": "Miten puhuja vertaa nuoria miehiä omaan ikäluokkaansa?",
           "options_fi": [
             "Nuoret ovat viisaampia.",
-            "Nuoret ovat arempia.",
-            "Eroa ei juuri ole."
+            "Nuoret ovat rohkeampia.",
+            "Nuoret ovat lempeämpiä."
           ],
           "correct_index": 0,
-          "why_uk": "Він вважає, що молодь значно розумніша, ніж було його покоління.",
+          "why_uk": "Fiksumpi — розумніший. Слів про сміливість чи лагідність він не вживає.",
           "evidence_fi": "huomattavasti jo fiksumpia"
         },
         {
           "id": "talk-kaksi-sukupolvea-q3",
-          "prompt_fi": "Mitä puhuja ajattelee avoimesta puheesta?",
+          "prompt_fi": "Mitä puhuja uskoo avoimen puheen leviämisestä?",
           "options_fi": [
-            "Siitä on hyötyä.",
-            "Se menee pian ohi.",
-            "Sitä on jo liikaa."
+            "Siitä seuraa hyviä asioita.",
+            "Se lähentää isiä ja lapsia.",
+            "Se tapahtuu joka tapauksessa."
           ],
           "correct_index": 0,
-          "why_uk": "Якщо таких розмов побільшає, суспільство виграє.",
-          "evidence_fi": "tuottaa sitä hyvää tullessaan"
+          "why_uk": "Якщо таких розмов у суспільстві побільшає, це, на його думку, принесе добро («tuottaa sitä hyvää»). Про стосунки з дітьми він не говорить, а поширення для нього — лише можливість («jos»).",
+          "evidence_fi": "niin se tuottaa sitä hyvää tullessaan"
         }
       ],
       "spoken_forms": [
@@ -2565,8 +2565,8 @@
       "speak_uk": "Чим твоє покоління відрізняється від покоління твоїх батьків? Назви дві відмінності й скажи, що, на твою думку, краще.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-asenne",
-        "content_hash": "sha256:f99f237787dd0644b867ecd74f3a40f81d937875125e0a34d71f590c0726c029"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:f625f12d5533bdc301fe8883800b9d1237ccae8465831207063e70f79255ce51"
       }
     }
   ]

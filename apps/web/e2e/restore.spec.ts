@@ -128,7 +128,7 @@ test("PSY-07 a text done long ago stays «уже прочитано» once its a
   await page.goto("./");
   await openTile(page, "nav-reading");
   await page.getByRole("button", { name: /^Kirjaston kielikahvila/ }).click();
-  await page.getByLabel("Ei tarvitse").check();
+  await page.getByLabel("Kun oikea sana puuttuu").check();
   await page.getByRole("button", { name: "Відповісти" }).click();
   await page.getByLabel("Väärin").check();
   await page.getByRole("button", { name: "Відповісти" }).click();
@@ -168,7 +168,7 @@ test("MOT-04 progress counts every known answer: after the answers left the rece
   await page.goto("./");
   await openTile(page, "nav-reading");
   await page.getByRole("button", { name: /^Kirjaston kielikahvila/ }).click();
-  await page.getByLabel("Ei tarvitse").check();
+  await page.getByLabel("Kun oikea sana puuttuu").check();
   await page.getByRole("button", { name: "Відповісти" }).click();
   await page.getByLabel("Väärin").check();
   await page.getByRole("button", { name: "Відповісти" }).click();

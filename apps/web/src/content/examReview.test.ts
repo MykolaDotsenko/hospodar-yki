@@ -1,7 +1,8 @@
 /** The review after a rehearsal: every reading and listening question of every set has its place and its reason; EXAM-only. */
 import { describe, expect, it } from "vitest";
 import { answerGroups, reviewNote, sourceReview } from "@hospodar/domain";
-import { examBlueprints, itemsFor } from "./exam.ts";
+import { examBank, examBlueprints, itemsFor } from "./exam.ts";
+import older from "../../../../learning/exercises/b1/exam-patterns/answer-review-v1.json";
 import { examReviewNotes, reviewSourceOf } from "./examReview.ts";
 
 const done = { finishedAt: "2026-12-23T10:00:00.000Z" };
@@ -24,6 +25,20 @@ describe("review after a finished rehearsal (AC-20, evidence-guided-listening)",
       }
     }
     expect(examReviewNotes.flatMap(n => n.questions.map(q => q.id)).sort()).toEqual(sources.flatMap(([, s]) => s.ids).sort());
+  });
+  // The notes of the older bank stand in a file of their own: when a question was reworded, its reason went on explaining the old one.
+  it("a reason explains the question that is asked now, and no two questions of a text or recording rest on the same words (E03-G05)", () => {
+    const keyed = [...examBank.reading, ...examBank.listening].flatMap(u => u.questions).filter(q => q.type !== "open");
+    const own = (older as { items: { source_id: string; questions: { id: string; explains_fi?: string; evidence_fi: string }[] }[] }).items;
+    const notes = new Map(own.flatMap(n => n.questions).map(q => [q.id, q.explains_fi]));
+    const checked = keyed.filter(q => notes.has(q.id));
+    expect(checked.length).toBeGreaterThanOrEqual(80);
+    for (const q of checked) {
+      const key = q.type === "true_false" ? (q.answer ? "Oikein" : "Väärin") : q.options_fi![q.correct_index!];
+      expect(notes.get(q.id), q.id).toBe(`${q.prompt_fi ?? q.statement_fi} → ${key}`);
+    }
+    for (const n of own) for (const a of n.questions) for (const b of n.questions)
+      if (a.id !== b.id) expect(b.evidence_fi.includes(a.evidence_fi), `${a.id} / ${b.id}`).toBe(false);
   });
   it("every exam recording has the known starts of its segments, so the replay of a place is never a share of the whole recording", () => {
     for (const [id, { skill }] of sources) {

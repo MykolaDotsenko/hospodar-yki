@@ -17,7 +17,7 @@ test("IV-REQ-05 reading: answer first; keys + exact evidence span with label onl
   expect(await serious(page)).toEqual([]);
   await page.getByRole("button", { name: "Відповісти" }).click();
   await expect(page.getByRole("alert")).toContainText("Спершу дай відповідь");
-  await page.getByLabel("Ei tarvitse").check();
+  await page.getByLabel("Kun oikea sana puuttuu").check();
   await page.getByRole("button", { name: "Відповісти" }).click();
   await expect(page.getByRole("button", { name: "Відкинути чернетку" })).toBeVisible();   // no key seen yet: may discard
   await page.getByLabel("Oikein").check();                                  // wrong on purpose (statement is false)
@@ -27,12 +27,12 @@ test("IV-REQ-05 reading: answer first; keys + exact evidence span with label onl
   await expect(page.getByRole("heading", { name: "Що вийшло і де це в тексті" })).toBeVisible();
   await expect(page.locator("mark.evidence-span")).toHaveCount(3);
   await expect(page.locator("mark.evidence-span").first()).toContainText("← питання");
-  await expect(page.locator("mark.evidence-span", { hasText: "eikä osallistuminen maksa mitään" })).toContainText("← питання 1");
+  await expect(page.locator("mark.evidence-span", { hasText: "Ohjaaja auttaa, jos sopiva sana ei tule mieleen" })).toContainText("← питання 1");
   await expect(page.getByText("Правильно з першої спроби")).toHaveCount(1);
   await expect(page.getByText("Ще не так")).toHaveCount(1);
   // the own wrong choice is named beside the key, never a bare key after «Ще не так»
   await expect(page.locator("ol.skill-lines > li").nth(1)).toContainText("Ще не так · твоя відповідь: Oikein · ключ: Väärin");
-  await expect(page.locator("ol.skill-lines > li").nth(0)).toContainText("Правильно з першої спроби · Ei tarvitse");
+  await expect(page.locator("ol.skill-lines > li").nth(0)).toContainText("Правильно з першої спроби · Kun oikea sana puuttuu");
   await expect(page.locator("ol.skill-lines > li").nth(0)).not.toContainText("твоя відповідь");
   // the keys are on screen: no discard that would let the same text be first-answered again with them known (MOT-07)
   await expect(page.getByRole("button", { name: "Відкинути чернетку" })).toHaveCount(0);
@@ -58,7 +58,7 @@ test("IV-REQ-05 reading: answer first; keys + exact evidence span with label onl
 
 test("a text read again is practice: the note says so before the questions, a match reads «Збігається з ключем» with a repeat note, and the checked-answer counts stay first exposures (LE-01)", async ({ page }) => {
   const readOnce = async () => {
-    await page.getByLabel("Ei tarvitse").check();
+    await page.getByLabel("Kun oikea sana puuttuu").check();
     await page.getByRole("button", { name: "Відповісти" }).click();
     await page.getByLabel("Väärin").check();
     await page.getByRole("button", { name: "Відповісти" }).click();
@@ -93,7 +93,7 @@ test("a text read again is practice: the note says so before the questions, a ma
   await expect(page.getByTestId("rd-repeat")).toContainText("цього разу відповіді — повторення, без балу");
   await readOnce();
   await expect(page.getByText("Правильно з першої спроби")).toHaveCount(0);                        // never a second «first attempt»
-  await expect(page.locator("ol.skill-lines > li").nth(0)).toContainText("Збігається з ключем · Ei tarvitse");
+  await expect(page.locator("ol.skill-lines > li").nth(0)).toContainText("Збігається з ключем · Kun oikea sana puuttuu");
   await expect(page.getByTestId("repeat-1")).toHaveText("Повторення: на це питання ти вже відповідав(ла) — без балу.");
   await finish();
   await expect(page.getByText(/відповіді з вибором — повторення, без балу/)).toBeVisible();
@@ -104,7 +104,7 @@ test("mediation after reading: explain the notice in Ukrainian to a friend witho
   await page.goto("./");
   await openTile(page, "nav-reading");
   await page.getByRole("button", { name: /Kirjaston kielikahvila/ }).click();
-  await page.getByLabel("Ei tarvitse").check();
+  await page.getByLabel("Kun oikea sana puuttuu").check();
   await page.getByRole("button", { name: "Відповісти" }).click();
   await page.getByLabel("Väärin").check();
   await page.getByRole("button", { name: "Відповісти" }).click();
@@ -155,7 +155,7 @@ test("word gloss on demand (glosses, IV2-01): one meaning at a time, dictionary 
   await expect(box).toContainText("пунктирним підкресленням");
   await expect(page.getByTestId("gloss-rule")).toContainText("якщо відкриєш його");
   await expect(page.locator(".reading-text .gloss-term")).toHaveCount(6);
-  await page.getByLabel("Ei tarvitse").check();                                                   // question 1 answered independently
+  await page.getByLabel("Kun oikea sana puuttuu").check();                                                   // question 1 answered independently
   await page.getByRole("button", { name: "Відповісти" }).click();
   await page.getByRole("button", { name: "kokoontuu" }).click();
   await expect(box.getByRole("status")).toHaveText("kokoontuu — збирається, зустрічається");
@@ -254,7 +254,7 @@ test("wide screen (IV2-10): the text on the left and the question on the right a
   expect(q.x).toBeGreaterThan(t.x + t.width);                                                  // side by side
   expect(q.y).toBeLessThan(800);                                                                // the question is on the first screen
   expect(t.width).toBeLessThanOrEqual(700);                                                    // a readable measure, not the whole width
-  await page.getByLabel("Ei tarvitse").check();
+  await page.getByLabel("Kun oikea sana puuttuu").check();
   await page.getByRole("button", { name: "Відповісти" }).click();
   await expect(page.getByRole("group", { name: /Питання 2 з 3/ })).toBeInViewport();
 

@@ -142,9 +142,9 @@ test("final save conflict keeps the learner on the new-task step with their text
   const other = await context.newPage();
   await other.goto("./");
   await openTile(other, "nav-diagnostic");
-  await other.getByLabel("Tapaamispäivä").check();
+  await other.getByLabel("Keskiviikkona").check();
   await other.getByRole("button", { name: "Відповісти" }).click();
-  await other.getByLabel("Täydellinen kielitaito").check();
+  await other.getByLabel("Kello 18", { exact: true }).check();
   await other.getByRole("button", { name: "Відповісти" }).click();
   await other.getByRole("button", { name: "Зберегти й далі: аудіювання" }).click();
   await expect(other.getByRole("heading", { name: "Аудіювання", exact: true })).toBeVisible();

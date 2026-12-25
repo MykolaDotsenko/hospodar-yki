@@ -5,8 +5,8 @@
  * every paragraph. One text = three questions in a fixed order, each first answer frozen (reading.ts runs it):
  *
  *   1. open      «Mistä tekstissä on kyse?» — the learner's own one-sentence gist, ungraded, compared afterwards
- *   2. choice    the main idea (scored when answered without a gloss)
- *   3. choice    one «miksi?» inference (scored when answered without a gloss)
+ *   2. choice    the main point of the whole text, asked in words that fit the text (scored without a gloss)
+ *   3. choice    a reason, a consequence or an inference from another place (scored without a gloss)
  *
  * then keys with the exact place in the text, then a new speaking or writing situation without the text.
  *
@@ -45,7 +45,8 @@ export interface LibraryText extends ReadingItem {
 }
 
 const OPEN_PROMPT = "Mistä tekstissä on kyse? Kirjoita yksi lause omin sanoin.";
-const MAIN_PROMPT = "Mikä on tekstin tärkein ajatus?";
+/** A question of its own, not the same sentence over every text: with it the key was found without the text (E03-G05). */
+const asks = (prompt: string | undefined): boolean => !!prompt && /^\p{Lu}.{9,}\?$/u.test(prompt.trim());
 /** Finnish words of a text, as the library counts them (word_count must match it). */
 export const countFinnishWords = (text: string): number => (text.match(/[\p{L}\p{N}-]+/gu) ?? []).length;
 
@@ -57,8 +58,8 @@ export function validateLibraryText(x: unknown): x is LibraryText {
   const [gist, main, why, ...rest] = t.questions;
   return rest.length === 0 && !!gist && !!main && !!why &&
     gist.id === `${t.id}-gist` && gist.type === "open" && gist.prompt_fi === OPEN_PROMPT &&
-    main.id === `${t.id}-main` && main.type === "single_choice" && main.prompt_fi === MAIN_PROMPT && main.options_fi!.length === 3 &&
-    why.id === `${t.id}-why` && why.type === "single_choice" && /^Miksi /.test(why.prompt_fi ?? "") && why.options_fi!.length === 3;
+    main.id === `${t.id}-main` && main.type === "single_choice" && asks(main.prompt_fi) && !/^Miksi /.test(main.prompt_fi!) && main.options_fi!.length === 3 &&
+    why.id === `${t.id}-why` && why.type === "single_choice" && asks(why.prompt_fi) && why.prompt_fi !== main.prompt_fi && why.options_fi!.length === 3;
 }
 
 type State = Pick<LearnerState, "diagnostics" | "archivedDiagnosticIds" | "archivedFirstDiagnostics">;

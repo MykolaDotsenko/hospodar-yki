@@ -120,37 +120,37 @@
       ],
       "questions": [
         {
-          "prompt_fi": "Onko asiakkailla pöytävaraus?",
+          "prompt_fi": "Mitä alkuruokalautasella on?",
           "options_fi": [
-            "On, ja pöytä on kolmelle hengelle.",
-            "Ei ole, mutta vapaa pöytä löytyy.",
-            "Ei ole, ja ravintola on täynnä."
+            "Katkarapuja ja salaattia",
+            "Savuporoa ja leipää",
+            "Possua ja juureksia"
           ],
           "correct_index": 1,
-          "evidence_fi": "tilaa näyttäisi löytyvän",
-          "why_uk": "На запитання про бронювання гість відповідає «Ei ollu», а офіціант перевіряє й знаходить місце."
+          "evidence_fi": "sisältää savupororieskarullan sekä saaristolaisleipää",
+          "why_uk": "На закуску — рулетик із копченою олениною («savuporo») і хліб із лососевим мусом. Креветки й свинина — серед основних страв."
         },
         {
-          "prompt_fi": "Mikä pääruoka on vegaaninen?",
+          "prompt_fi": "Monesko pääruoka on tarjoilijan mukaan vegaaninen?",
           "options_fi": [
-            "Teriyaki-lohi",
-            "Katkarapusalaatti",
-            "Selleripihvi"
+            "Ensimmäinen",
+            "Toinen",
+            "Neljäs"
           ],
           "correct_index": 2,
           "evidence_fi": "Tämä viimeinen annos on muuten myös vegaaninen",
-          "why_uk": "Останньою з основних страв офіціант називає стейк із селери й одразу додає, що він веганський."
+          "why_uk": "Офіціант каже це про «viimeinen annos» — останню страву, а основних страв чотири. Перша — зі свининою, друга — з лососем."
         },
         {
-          "prompt_fi": "Mitä Skånen perunat ovat?",
+          "prompt_fi": "Mitä Skånen perunoissa on?",
           "options_fi": [
-            "Paistettuja perunakuutioita, joissa on sipulia",
-            "Kokonaisia uuniperunoita, joiden päällä on persiljaa",
-            "Kylmää perunasalaattia, jossa on valkoviiniä"
+            "Kermaa ja valkoviiniä",
+            "Sieniä ja salviaa",
+            "Tomaattia ja avokadoa"
           ],
           "correct_index": 0,
-          "evidence_fi": "kuutioituja perunoita, jotka on paistettu sipulin ja valkosipulin kanssa",
-          "why_uk": "«Kuutioituja» — нарізані кубиками, «paistettu» — підсмажені на пательні."
+          "evidence_fi": "sitten lisätään kermaa ja valkoviiniä",
+          "why_uk": "До смаженої картоплі додають вершки й біле вино. Гриби та шавлія — у страві із селерою, помідори й авокадо — у салаті з креветками."
         }
       ],
       "lines": [
@@ -230,8 +230,8 @@
       "own_fi": "Tulet ravintolaan ystäväsi kanssa ilman varausta. Kysy, onko tilaa. Pyydä sitten tarjoilijaa kertomaan yhdestä annoksesta, jota et tunne.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-vaihtoehdot",
-        "content_hash": "sha256:667344fe1e35870795b3701eb4c52f67460d326e375ebec026b18c8c466a7943"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:59728a8e1ec3285f37c72889e560f6223458dbeb5a341abf77169def1a1fb7f2"
       }
     },
     {
@@ -329,15 +329,15 @@
       ],
       "questions": [
         {
-          "prompt_fi": "Miksi sipuli pitää jättää pois yhdestä annoksesta?",
+          "prompt_fi": "Yksi asiakas ei voi syödä sipulia. Missä hänen annoksensa osassa sitä on?",
           "options_fi": [
-            "Asiakas ei pidä sen mausta.",
-            "Asiakas ei voi syödä sitä.",
-            "Sipuli on loppunut keittiöstä."
+            "Kastikkeessa",
+            "Vihanneksissa",
+            "Riisin joukossa"
           ],
           "correct_index": 1,
-          "evidence_fi": "kun mä en voi syödä sitä",
-          "why_uk": "«Kun» тут означає «бо»: гість пояснює, чому питає про цибулю."
+          "evidence_fi": "wokkikasviksissa on sipulia",
+          "why_uk": "Офіціант каже, що цибуля є в «wokkikasvikset» — смажених овочах, і обіцяє попросити кухню її не класти."
         },
         {
           "prompt_fi": "Yksi asiakas muuttaa tilaustaan. Mitä hän ottaa lohen sijasta?",
@@ -351,15 +351,15 @@
           "why_uk": "Офіціант повторює зміну: замість лосося — стейк із селери."
         },
         {
-          "prompt_fi": "Mitä asiakkaat juovat?",
+          "prompt_fi": "Mitkä juomat pöytään tilataan?",
           "options_fi": [
-            "Kaksi ottaa kuplavettä jäillä ja yksi kokiksen.",
-            "Kaksi ottaa tavallista vettä ja yksi kokiksen jäillä.",
-            "Yksi ottaa vettä, yksi kokiksen ja yksi kuplavettä."
+            "Kaksi kuplavettä ja yksi kokis",
+            "Kaksi tavallista vettä ja yksi kokis",
+            "Tavallinen vesi, kokis ja kuplavesi"
           ],
           "correct_index": 2,
           "evidence_fi": "Saisinks mä kuplavettä jäillä",
-          "why_uk": "Троє гостей замовляють по черзі: вода, кола й газована вода з льодом."
+          "why_uk": "У цій сцені замовляють три різні напої: звичайну воду, колу й газовану воду. Лід просять до коли й газованої води."
         }
       ],
       "lines": [
@@ -445,8 +445,8 @@
       "own_fi": "Olet lounaalla ravintolassa. Tilaa ruoka ja juoma. Kerro myös, mitä et voi syödä. Muuta sitten mielesi ja pyydä tarjoilijaa vaihtamaan annos toiseen.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-vaihtoehdot",
-        "content_hash": "sha256:fe1448b6e8f7c94c2fc4955e8013cdeba84bb53a258660c8973344a7617a468f"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:1311fb8950af683fac6509407e776655df3296bfc552643fe1559d8f1324105e"
       }
     },
     {
@@ -519,26 +519,26 @@
           "why_uk": "«Tiputin» — я впустив (впустила): ніж упав на підлогу, тож гість просить новий."
         },
         {
-          "prompt_fi": "Onko alkuruuassa sipulia?",
+          "prompt_fi": "Mitä tarjoilija vastaa, kun asiakas kysyy alkuruuan sipulista?",
           "options_fi": [
-            "On, ja tarjoilija lupaa vaihtaa annoksen.",
-            "Ehkä. Tarjoilija lähtee kysymään keittiöstä.",
-            "Ei ole. Tarjoilija on kysynyt keittiöltä."
+            "Että hän lähtee kysymään keittiöstä",
+            "Että hän tuo tilalle toisen annoksen",
+            "Että hän on jo kysynyt keittiöstä"
           ],
           "correct_index": 2,
-          "evidence_fi": "nämä coctailpalat eivät sisällä sipulia",
-          "why_uk": "Офіціант уже питав на кухні: у закусках цибулі немає."
+          "evidence_fi": "Kysyin keittiöltä jo aiemmin",
+          "why_uk": "«Jo aiemmin» — ще раніше: офіціант уже спитав на кухні, тому відповідає одразу. Іти питати чи міняти закуску не треба."
         },
         {
-          "prompt_fi": "Mitä vikaa pääruuassa on?",
+          "prompt_fi": "Mikä pääruoka ei ole sellainen kuin asiakas pyysi?",
           "options_fi": [
-            "Se on kylmää.",
-            "Se on väärää kalaa.",
-            "Siinä on sipulia."
+            "Selleripihvi",
+            "Possunniska",
+            "Teriyakilohi"
           ],
           "correct_index": 2,
-          "evidence_fi": "Tässä on sipulia",
-          "why_uk": "Гість просив страву без цибулі, а цибуля в ній є: «Mä en voi syödä tätä»."
+          "evidence_fi": "Mä tilasin ruokaa ilman sipulia",
+          "why_uk": "Скаржиться гість, якому щойно принесли лосося: просили без цибулі, а вона там є. До стейка із селери й свинини зауважень немає."
         }
       ],
       "lines": [
@@ -612,8 +612,8 @@
       "own_fi": "Olet ravintolassa ja saat annoksen, jossa on jotain, mitä et voi syödä. Kerro ongelmasta tarjoilijalle ja pyydä uusi annos.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-asenne",
-        "content_hash": "sha256:fbb541a47432230ad06459ea1e947bc3ad603be060a6f3bad956c513cd88f393"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:3a351ad970ceef0d5a0b4302626bbf4ccb7d43a5be73581dbe69e010b6be3c45"
       }
     },
     {
@@ -731,37 +731,37 @@
       ],
       "questions": [
         {
-          "prompt_fi": "Mitä tarjoilija tuo asiakkaalle, jonka annoksessa oli sipulia?",
+          "prompt_fi": "Mistä asiakas on huolissaan, kun väärä annos viedään pois?",
           "options_fi": [
-            "Suolasirottimen",
-            "Uuden lohiannoksen",
-            "Vaniljamuffinssin"
+            "Siitä, onko uudessa annoksessa sama virhe",
+            "Siitä, miten kauan uutta annosta pitää odottaa",
+            "Siitä, pitääkö uudesta annoksesta maksaa lisää"
           ],
           "correct_index": 1,
-          "evidence_fi": "tässä uusi lohiannos ilman sipulia",
-          "why_uk": "Офіціант забрав тарілку й приніс нову порцію, уже без цибулі."
+          "evidence_fi": "Ei kai siinä mee liian kauaa",
+          "why_uk": "Гість питає, чи це не надто довго. Що помилка не повториться, обіцяє сам офіціант, його про це не питали."
         },
         {
-          "prompt_fi": "Mitä yhden asiakkaan mielestä ruuasta puuttuu?",
+          "prompt_fi": "Mitä kaksi asiakasta sanoo ruuasta?",
           "options_fi": [
-            "Suolaa",
-            "Pippuria",
-            "Kastiketta"
+            "Toisen mielestä siinä on liian vähän suolaa.",
+            "Toisen mielestä siinä on liian paljon suolaa.",
+            "Molempien mielestä se on juuri sopivaa."
           ],
           "correct_index": 0,
           "evidence_fi": "mut kaipais lisää suolaa",
-          "why_uk": "«Kaipaa suolaa» — бракує солі. Тому офіціант іде по сільничку."
+          "why_uk": "Один гість усім задоволений, а другий каже «kaipais lisää suolaa» — солі бракує. Тому офіціант іде по сільничку."
         },
         {
-          "prompt_fi": "Miksi yksi asiakas ei ota omenastruudelia?",
+          "prompt_fi": "Miksi päivän jälkiruoka ei sovi yhdelle asiakkaalle?",
           "options_fi": [
-            "Hän ei pidä lehtitaikinasta.",
-            "Hän on allerginen omenalle.",
-            "Hän on jo aivan kylläinen."
+            "Siinä on vaniljaa.",
+            "Siinä on omenaa.",
+            "Siinä on lehtitaikinaa."
           ],
           "correct_index": 1,
           "evidence_fi": "mä oon allerginen omenalle",
-          "why_uk": "Через алергію на яблука гість питає про заміну, і йому пропонують ванільний мафін."
+          "why_uk": "У гостя алергія на яблука, а десерт дня — яблучний штрудель. Ваніль є якраз у мафіні, який пропонують замість нього."
         }
       ],
       "lines": [
@@ -842,8 +842,8 @@
       "own_fi": "Tarjoilija kysyy, miltä ruoka maistui. Kerro, mikä oli hyvää ja mikä ei. Kysy sitten jälkiruuasta ja kerro, mille olet allerginen.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-asenne",
-        "content_hash": "sha256:2c8e7d39cf442c54d6c8b7e6221d6cbfca363ba87fb4ad08fa9efe356bf62bb4"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:b5714a8b4eeb8eeb3004aad86ddc8822b7be07b7fa32a8b88341f6a6413aea73"
       }
     },
     {
@@ -931,35 +931,35 @@
         {
           "prompt_fi": "Mikä juomatilauksessa meni väärin?",
           "options_fi": [
-            "Asiakas jäi kokonaan ilman juomaa.",
-            "Asiakas sai teetä, vaikka hän tilasi kahvia.",
-            "Asiakas sai kahvia, vaikka hän tilasi teetä."
+            "Asiakas sai mustaa kahvia, vaikka hän pyysi maitoa.",
+            "Asiakas sai teetä, vaikka hän oli tilannut kahvia.",
+            "Asiakas sai kahvia, vaikka hän oli tilannut teetä."
           ],
           "correct_index": 2,
           "evidence_fi": "mulle piti tulla teetä",
-          "why_uk": "«Mulle piti tulla teetä» — мені мали принести чай."
+          "why_uk": "Каву принесли всім трьом, а один гість каже: «mulle piti tulla teetä» — мені мали принести чай."
         },
         {
-          "prompt_fi": "Mitä olisi voinut tapahtua, jos asiakas ei olisi huomannut sipulia?",
+          "prompt_fi": "Mitä ystävä sanoo, kun toinenkin asia menee vikaan?",
           "options_fi": [
-            "Hän olisi joutunut odottamaan kauemmin.",
-            "Hän olisi saanut väärän jälkiruuan.",
-            "Hänen vatsansa olisi tullut kipeäksi."
-          ],
-          "correct_index": 2,
-          "evidence_fi": "ois menny ilta pilalle vatsakivun takia",
-          "why_uk": "«Vatsakivun takia» — через біль у животі. Через це вечір був би зіпсований."
-        },
-        {
-          "prompt_fi": "Miten ravintola korvaa virheen?",
-          "options_fi": [
-            "Asiakas saa lahjakortin.",
-            "Asiakas saa hyvityksen laskussa.",
-            "Asiakas saa toisen jälkiruuan."
+            "Tarjoilija on huolimaton.",
+            "Asiakkaalla on huono onni.",
+            "Ravintolassa on liian kiire."
           ],
           "correct_index": 1,
-          "evidence_fi": "hyvitetään tätä tapahtunutta sulle sitten siinä loppulaskussa",
-          "why_uk": "«Hyvittää» — компенсувати: у рахунку сума буде меншою."
+          "evidence_fi": "aika huono tuuri kyllä",
+          "why_uk": "«Huono tuuri» — не щастить. Подруга чи друг не звинувачує ні офіціанта, ні ресторан, а співчуває."
+        },
+        {
+          "prompt_fi": "Mistä asiakas valittaa, kun hän saa lopulta oikean juoman?",
+          "options_fi": [
+            "Siitä, että juomaa piti odottaa",
+            "Siitä, että lasku on liian suuri",
+            "Siitä, että ruuassa oli sipulia"
+          ],
+          "correct_index": 2,
+          "evidence_fi": "pakko sanoo et se sipulijuttu oli vähä huono",
+          "why_uk": "Про чекання гість бурчить лише друзям. Офіціантові він каже про «sipulijuttu» — випадок із цибулею: від неї міг розболітися живіт."
         }
       ],
       "lines": [
@@ -1058,8 +1058,8 @@
       "own_fi": "Olet ravintolassa, ja tilauksessasi on ollut jo kaksi virhettä. Kerro tarjoilijalle kohteliaasti, mitä on tapahtunut ja mitä toivot.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-asenne",
-        "content_hash": "sha256:36f8633715e9190e91dcba0cb798544b96fd92601ddc737e9fea2873b01d128b"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:a11756fffca0fef383a98bd1c327485ff9a9c2643c1eb67c9a9308d8c86d996f"
       }
     },
     {
@@ -1148,18 +1148,18 @@
           "why_uk": "«Lähimaksu» — безконтактна оплата, тут — телефоном."
         },
         {
-          "prompt_fi": "Mikä virhe toisessa laskussa on?",
+          "prompt_fi": "Mitä toinen asiakas huomauttaa laskustaan?",
           "options_fi": [
-            "Siinä on väärä pääruoka.",
-            "Siinä on väärä juoma.",
-            "Siinä on yksi annos liikaa."
+            "Siihen on merkitty väärä pääruoka.",
+            "Siihen on merkitty väärä juoma.",
+            "Siihen on merkitty yksi annos liikaa."
           ],
           "correct_index": 1,
           "evidence_fi": "Mulla oli kuplavesi eikä kokis",
-          "why_uk": "У рахунку була кола, а гість каже, що в нього була газована вода."
+          "why_uk": "У цій сцені гість каже, що в рахунку стоїть кола, а має бути газована вода. Офіціант відразу це виправляє."
         },
         {
-          "prompt_fi": "Kuinka paljon possunniska ja kivennäisvesi maksavat yhteensä?",
+          "prompt_fi": "Kuinka paljon toinen asiakas maksaa, kun lasku on korjattu?",
           "options_fi": [
             "11,50 euroa",
             "14,50 euroa",
@@ -1167,7 +1167,7 @@
           ],
           "correct_index": 2,
           "evidence_fi": "kivennäisvettä tekis kolmetoista viiskymmentä",
-          "why_uk": "Зі зміною напою сума зменшилася з 14,50 до 13,50."
+          "why_uk": "Після виправлення сума зменшилася з 14,50 до 13,50. А 11,50 заплатив перший гість."
         }
       ],
       "lines": [
@@ -1241,8 +1241,8 @@
       "own_fi": "Laskussasi on juoma, jota et tilannut. Kerro virheestä tarjoilijalle ja kysy, mikä oikea summa on. Kerro myös, miten haluat maksaa.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-kohtaukset",
-        "content_hash": "sha256:5a3c550e78d5394572b6add39eae1e1a5eccb7b9b7ab9a45e8b18cafbed3d7fa"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:f6ed2e0f852e23873cd646c23d9c2d70ed6ce8797725cea75972a74690acf8b1"
       }
     },
     {
@@ -1318,8 +1318,8 @@
         {
           "prompt_fi": "Mihin aikaan pöytä on varattu?",
           "options_fi": [
-            "Kello viideksi",
             "Kello seitsemäksi",
+            "Kello kahdeksaksi",
             "Kello kuudeksi"
           ],
           "correct_index": 2,
@@ -1327,15 +1327,15 @@
           "why_uk": "«Kello kuusi» — о шостій. Далі офіціант питає прізвище."
         },
         {
-          "prompt_fi": "Mitä toinen asiakas ei voi syödä?",
+          "prompt_fi": "Mistä toinen asiakas ei pidä?",
           "options_fi": [
-            "Kalaa",
-            "Juustoa",
-            "Kanaa"
+            "Tulisesta ruuasta",
+            "Vuohenjuustosta",
+            "Punajuuresta"
           ],
           "correct_index": 0,
-          "evidence_fi": "Mä oon allerginen kalalle",
-          "why_uk": "В одного з гостей алергія на рибу, і гостре він теж не любить."
+          "evidence_fi": "enkä tykkää oikeen tulisesta ruuasta",
+          "why_uk": "Крім алергії, є ще одне: гостре цьому гостеві не дуже до смаку. Козячий сир і буряк — це закуска, яку офіціант потім радить."
         },
         {
           "prompt_fi": "Mitä tarjoilija suosittelee?",
@@ -1442,8 +1442,8 @@
       "own_fi": "Olet varannut pöydän ravintolasta. Kerro tarjoilijalle, mihin aikaan ja millä nimellä pöytä on varattu. Kerro myös, mitä et voi syödä, ja pyydä suositusta.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-asenne",
-        "content_hash": "sha256:dd72568ca3669912b126f0d65c0005d9d95e3916b5e7aad6b121a38e5eae7b7d"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:2055fb1bba64abfb800390edcf9ae5e51875e2681810090d37978c7d751d04b6"
       }
     },
     {
@@ -1521,26 +1521,26 @@
       ],
       "questions": [
         {
-          "prompt_fi": "Mitä kasvismenyyn pääruuassa on jauhelihan tilalla?",
+          "prompt_fi": "Mitä kasvismenyyn alkuruuassa on?",
           "options_fi": [
-            "Soijarouhetta",
             "Nyhtökauraa",
-            "Papuja"
+            "Soijarouhetta",
+            "Vuohenjuustoa"
           ],
           "correct_index": 0,
-          "evidence_fi": "jauhelihan tilalla on soijarouhetta",
-          "why_uk": "«Tilalla» — замість: у цій страві фарш замінено соєю."
+          "evidence_fi": "kasvistaco, joka sisältää nyhtökauraa",
+          "why_uk": "У закусці, тако, — «nyhtökaura», м'ясозамінник із вівса. Соя замість фаршу — в основній страві, а козячий сир був у тижневому меню."
         },
         {
-          "prompt_fi": "Miksi menyy numero kaksi ei sovi toiselle asiakkaalle?",
+          "prompt_fi": "Mitä asiakkaat päättävät listan pidemmästä menyystä?",
           "options_fi": [
-            "Siinä on kalaa.",
-            "Se on liian tulista.",
-            "Se on liian kallis."
+            "He aikovat syödä sen toisella kerralla.",
+            "He tilaavat sen tänään molemmille.",
+            "He jättävät sen väliin allergian takia."
           ],
           "correct_index": 0,
-          "evidence_fi": "siellä on pääruuassa lohta",
-          "why_uk": "Ще на початку вечора один із гостей сказав, що має алергію на рибу, а тут в основній страві — лосось."
+          "evidence_fi": "Me voidaan sit myöhemmin tulla syömään toi listalla pidempi menyy",
+          "why_uk": "«Myöhemmin» — іншим разом: сьогодні вони беруть тижневе меню, а по довше хочуть прийти згодом. Алергія стосувалася риби в меню номер два."
         },
         {
           "prompt_fi": "Mitä asiakkaat tilaavat juotavaksi?",
@@ -1640,8 +1640,8 @@
       "own_fi": "Olet ravintolassa ystäväsi kanssa. Kysy tarjoilijalta, mitä yksi annos sisältää. Vertaa sitä toiseen annokseen ja tilaa teille molemmille ruoka ja juoma.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-asenne",
-        "content_hash": "sha256:1dd1444519b9dbe3b5250ea915a428dce25c073d616b704c4c4b717d20ba1482"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:1721a3ca11fc05600c467fc878e6ba446093fd277c10ca1cb3988583fedcb71b"
       }
     },
     {
@@ -1751,37 +1751,37 @@
       ],
       "questions": [
         {
-          "prompt_fi": "Miksi asiakkaat eivät tilaa enää mitään?",
+          "prompt_fi": "Miksi asiakkaat eivät ota cocktaileja?",
           "options_fi": [
-            "He ovat syöneet tarpeeksi.",
-            "Heillä on kiire kotiin.",
-            "Ruoka ei ollut hyvää."
+            "He ovat syöneet vatsansa täyteen.",
+            "He aikovat ajaa vielä autolla.",
+            "He lähtevät huomenna aikaisin töihin."
           ],
           "correct_index": 0,
           "evidence_fi": "mullon vatsa täys",
-          "why_uk": "«Vatsa täys» — ситий (сита). Їжу вони хвалять."
-        },
-        {
-          "prompt_fi": "Miten he maksavat?",
-          "options_fi": [
-            "Kumpikin maksaa oman osansa.",
-            "Toinen maksaa vain viinin.",
-            "Kaikki tulee samaan laskuun."
-          ],
-          "correct_index": 2,
-          "evidence_fi": "Voi laittaa kaikki samaan laskuun",
-          "why_uk": "Офіціант питає «samasta vai erikseen», і вони вибирають один рахунок."
+          "why_uk": "Вони відмовляються, бо наїлися. Думка піти ще кудись з'являється лише потім, а завтра в них вихідний."
         },
         {
           "prompt_fi": "Kuinka paljon he maksavat?",
           "options_fi": [
             "95,50 euroa",
-            "85,50 euroa",
-            "95,15 euroa"
+            "89,50 euroa",
+            "79,50 euroa"
           ],
           "correct_index": 0,
           "evidence_fi": "yhdeksänkymmentäviisi euroa ja viisikymmentä senttiä",
           "why_uk": "Два меню й пляшка вина разом — 95,50 євро."
+        },
+        {
+          "prompt_fi": "Miten lasku maksetaan?",
+          "options_fi": [
+            "Kortilla, ja kuitti otetaan",
+            "Käteisellä, ja kuitti otetaan",
+            "Kortilla, eikä kuittia oteta"
+          ],
+          "correct_index": 2,
+          "evidence_fi": "Kortilla, kiitos",
+          "why_uk": "Платять карткою, а на питання про чек відповідають «Ei kiitos»."
         }
       ],
       "lines": [
@@ -1877,8 +1877,8 @@
       "own_fi": "Olet syönyt ravintolassa ystäväsi kanssa. Kerro tarjoilijalle, miltä ruoka maistui. Kieltäydy kohteliaasti jälkiruuasta ja pyydä lasku.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-asenne",
-        "content_hash": "sha256:90c8057c767a4bc347ad5b68314f842cf1756f0cf588f9d118f23fa091323ed4"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:3e7854d33da7bb6d985156540b6d17d14e5c2648d4f5b1fb4229e72dd68a7f3e"
       }
     },
     {
@@ -1920,15 +1920,15 @@
       ],
       "questions": [
         {
-          "prompt_fi": "Mitä asiakkaat etsivät?",
+          "prompt_fi": "Mitä baarissa on usein iltaisin?",
           "options_fi": [
-            "Hotellia yöksi",
-            "Kahvilaa, joka on auki myöhään",
-            "Baaria, jossa on musiikkia"
+            "Bändi, joka soittaa tanssimusiikkia",
+            "Karaoke, jossa asiakkaat laulavat",
+            "Laulaja, joka esiintyy yksin"
           ],
           "correct_index": 2,
-          "evidence_fi": "jotain kivaa baaria? Johon mennä jatkaan iltaa, jossa olis vaikka livemusiikkia",
-          "why_uk": "Вони шукають бар і додають: «vaikka livemusiikkia»."
+          "evidence_fi": "aika usein on trubaduuri soittamassa näin iltaisin",
+          "why_uk": "«Trubaduuri» — співак, який сам собі грає, зазвичай на гітарі. Тож це не гурт і не караоке."
         },
         {
           "prompt_fi": "Mihin suuntaan ulko-ovelta lähdetään?",
@@ -2018,8 +2018,8 @@
       "own_fi": "Olet ravintolassa kaupungissa, jota et tunne hyvin. Kysy tarjoilijalta, onko lähellä mukavaa kahvilaa. Neuvo sitten tie sinne ystävällesi, joka odottaa ravintolan ovella.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-asenne",
-        "content_hash": "sha256:794e33c036ddec21f7d9cf1a810dcee24b9d37694ce28dd08f6131694d4e1d9e"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:6c983593637f1896cdd9d08865bc8c80d73299192b128d9592fae6bbdefe68d0"
       }
     },
     {
@@ -2121,37 +2121,37 @@
       ],
       "questions": [
         {
-          "prompt_fi": "Millainen sää on?",
+          "prompt_fi": "Mitä perheen kengistä selviää?",
           "options_fi": [
-            "Lämmin ja aurinkoinen",
-            "Huono ja märkä",
-            "Kylmä mutta kuiva"
+            "Lapsi kasteli kenkänsä lätäkössä.",
+            "Lapsen kengät pysyivät kuivina.",
+            "Isän kengät pysyivät kuivina."
           ],
           "correct_index": 1,
-          "evidence_fi": "Tuol on kyllä aika huono sää",
-          "why_uk": "Погода погана, ще й взуття намокло: «kengät ehti kuitenkin kastua»."
+          "evidence_fi": "Näillä voi kävellä vaikka lätäkössä",
+          "why_uk": "Тато каже, що взуття встигло намокнути. А в дитини ні: в її взутті можна йти хоч по калюжі."
         },
         {
-          "prompt_fi": "Miksi perhe odottaa hetken?",
+          "prompt_fi": "Mitä perhe voi tarjoilijan mukaan tehdä, kun se odottaa pöytää?",
           "options_fi": [
-            "Pöytä vapautuu vasta hetken päästä.",
-            "Keittiö avataan vasta myöhemmin.",
-            "Yksi perheenjäsen on vielä autossa."
+            "Jättää takit naulakkoon",
+            "Tilata jo juomat",
+            "Käydä vielä ulkona"
           ],
           "correct_index": 0,
-          "evidence_fi": "vapautuu just kohta yks pöytä",
-          "why_uk": "«Vapautuu just kohta» — от-от звільниться."
+          "evidence_fi": "takki voi jättää sitten naulakkoon",
+          "why_uk": "Стіл от-от звільниться: зачекати можна тут, а куртки повісити на вішак — «naulakko». Про напої офіціант не каже."
         },
         {
-          "prompt_fi": "Mitä lapsi haluaisi syödä?",
+          "prompt_fi": "Millaista ruokaa äiti haluaisi?",
           "options_fi": [
-            "Samaa lohta kuin kotona",
-            "Kevyen gluteenittoman annoksen",
-            "Hampurilaisen ja ranskalaisia"
+            "Mahdollisimman kevyttä",
+            "Mahdollisimman täyttävää",
+            "Mahdollisimman kasvipohjaista"
           ],
           "correct_index": 2,
-          "evidence_fi": "Mä haluaisin hampparin",
-          "why_uk": "«Hamppari» і «ranskikset» — розмовні назви бургера й картоплі фрі."
+          "evidence_fi": "Mä yritän muuttaa mun ruokavaliota vegaanisempaan suuntaan",
+          "why_uk": "Мама хоче харчуватися більш по-веганському. Легке любить бабуся, а ситне шукає тато."
         }
       ],
       "lines": [
@@ -2233,8 +2233,8 @@
       "own_fi": "Tulet lounaalle perheesi kanssa ilman varausta. Kysy, onko tilaa neljälle. Kerro sitten, mitä kukin teistä haluaisi syödä.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-vaihtoehdot",
-        "content_hash": "sha256:596de6bf701e2a409b57d651242dcbba8091835b73cb111785ebf05e259c8382"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:ecd0a3237675cd2fdde1a7c75021e599605b86d4de1323172dd0bbebc0fabb5f"
       }
     },
     {
@@ -2278,13 +2278,13 @@
         {
           "prompt_fi": "Mitä lounaan hintaan kuuluu?",
           "options_fi": [
-            "Pääruoka, juoma ja lasten annos",
-            "Keitto ja kolme eri pääruokaa",
-            "Alkuruoka, pääruoka ja jälkiruoka"
+            "Pääruoka, jälkiruoka ja kahvi",
+            "Salaatti, pääruoka ja jälkiruoka",
+            "Keitto, pääruoka ja jälkiruoka"
           ],
           "correct_index": 2,
-          "evidence_fi": "Lounaaseen kuuluu alkuruoka, pääruoka ja jälkiruoka",
-          "why_uk": "«Kuulua» вимагає форми «куди»: «lounaaseen», «hintaan». Три основні страви — це вибір, а не весь обід."
+          "evidence_fi": "tällä päiväksi alkuruoka tomaattikeitto",
+          "why_uk": "Перша страва сьогодні — томатний суп. Салат із козячим сиром — одна з трьох основних страв на вибір, а про каву тут не йдеться."
         },
         {
           "prompt_fi": "Mitä on jälkiruuaksi?",
@@ -2298,15 +2298,15 @@
           "why_uk": "Десерт сьогодні — шоколадний торт."
         },
         {
-          "prompt_fi": "Millaisen annoksen lapsi voi saada?",
+          "prompt_fi": "Kuka perheestä kysyy lasten ruokalistaa?",
           "options_fi": [
-            "Annoksen lasten listalta",
-            "Pienemmän annoksen",
-            "Ilmaisen annoksen"
+            "Äiti",
+            "Isä",
+            "Isoäiti"
           ],
           "correct_index": 1,
-          "evidence_fi": "annosta voi pienentää lapsen mukaan",
-          "why_uk": "Дитячого меню немає, але порцію можуть зменшити."
+          "evidence_fi": "Onko teillä lasten listaa erikseen",
+          "why_uk": "Про дитяче меню питає тато. Бабуся перед цим розпитує про обіди та ціну. Окремого меню немає, але порцію можуть зменшити."
         }
       ],
       "lines": [
@@ -2370,8 +2370,8 @@
       "own_fi": "Olet lounasravintolassa. Kysy, mitä lounaan hintaan kuuluu ja mitä tänään on tarjolla. Kysy myös pienempää annosta lapselle.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-asenne",
-        "content_hash": "sha256:8b1dcb63d2ebe55a03d66160259ef8fb0ffb39b3029fbcf4017b94014ce6b599"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:b7ed0186cc592eb1a296e84c820f7468c2ff1803bf807455157a5bb5baac1e10"
       }
     },
     {
@@ -2513,37 +2513,37 @@
       ],
       "questions": [
         {
-          "prompt_fi": "Miksi isä kysyy täyttävää annosta?",
+          "prompt_fi": "Mitä tarjoilija sanoo isälle päivän ruuista?",
           "options_fi": [
-            "Hänellä on kova nälkä.",
-            "Hän syö vain kerran päivässä.",
-            "Hän ei pidä salaatista."
+            "Ne ovat aika kevyitä.",
+            "Ne ovat aika tulisia.",
+            "Ne ovat jo vähissä."
           ],
           "correct_index": 0,
-          "evidence_fi": "Mullon aika kova nälkä",
-          "why_uk": "«Täyttävä» — ситний. Тато дуже голодний."
+          "evidence_fi": "Valitettavasti meillä on tällä päivällä aika kevyt ruoka",
+          "why_uk": "Тато хоче ситного, а офіціант каже «valitettavasti»: на жаль, сьогодні їжа досить легка. Проте запіканку з баклажанів радить."
         },
         {
-          "prompt_fi": "Miksi vuohenjuustosalaatti sopii isoäidille?",
+          "prompt_fi": "Mitä äiti pyytää vielä tilauksen jälkeen?",
           "options_fi": [
-            "Se on vegaaninen ja halpa.",
-            "Se on kevyt ja gluteeniton.",
-            "Siinä on lohta ja perunaa."
+            "Ranskalaisia",
+            "Melonia",
+            "Jäätelöä"
           ],
           "correct_index": 1,
-          "evidence_fi": "Meidän kevyin ruoka on toi vuohenjuustosalaatti ja se on myös gluteeniton",
-          "why_uk": "Бабуся просила щось легке й без глютену: салат підходить за обома умовами."
+          "evidence_fi": "voisko saada melonia lautaselle",
+          "why_uk": "Мама передає прохання: чи можна покласти на тарілку диню. Офіціант спитає на кухні."
         },
         {
-          "prompt_fi": "Mitä lapsi juo?",
+          "prompt_fi": "Mitä isä ja isoäiti tilaavat juotavaksi?",
           "options_fi": [
-            "Omenamehua",
             "Kivennäisvettä",
-            "Vettä"
+            "Omenamehua",
+            "Tavallista vettä"
           ],
           "correct_index": 0,
-          "evidence_fi": "Saisinko mä omppumehua",
-          "why_uk": "«Omppu» — розмовне слово замість «omena» (яблуко)."
+          "evidence_fi": "kaks kivennäisvettä ja yks omenamehu",
+          "why_uk": "Дві мінеральні води — для тата й бабусі, сік — для дитини. Звичайну воду подають до обіду й так."
         }
       ],
       "lines": [
@@ -2622,8 +2622,8 @@
       "own_fi": "Olet lounaalla. Kerro, millaista ruokaa haluat ja mitä et syö. Pyydä tarjoilijaa auttamaan valinnassa ja tilaa myös juoma.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-asenne",
-        "content_hash": "sha256:8bdd43f2a0b806a3025c0d000d510e72d2d5c953e79f200b7b723e6ec2d8a8ca"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:2c1a92b05ea477ff71e523a668acde05fe506fd449ceb9f2ee66c021376db36d"
       }
     },
     {
@@ -2697,37 +2697,37 @@
       ],
       "questions": [
         {
-          "prompt_fi": "Mistä lapsi ei pitänyt?",
+          "prompt_fi": "Mitä isä sanoo lapselle selleristä?",
           "options_fi": [
-            "Kalasta",
-            "Selleristä",
-            "Perunasta"
+            "Sitä kannattaa maistaa uudelleen.",
+            "Moni muukaan ei pidä siitä.",
+            "Se sopii hyvin kalan kanssa."
           ],
           "correct_index": 1,
-          "evidence_fi": "Se on selleriä",
-          "why_uk": "Рибу дитина хвалить, а не смакувало їй те, що тато називає селерою."
+          "evidence_fi": "josta moni ei tykkää",
+          "why_uk": "Дитині селера не засмакувала, і тато не вмовляє, а погоджується: цей овоч багатьом не до смаку."
         },
         {
-          "prompt_fi": "Millaista munakoisovuoka oli äidin mielestä?",
+          "prompt_fi": "Mitä äiti sanoo isoäidille munakoisovuoasta?",
           "options_fi": [
-            "Liian tulista",
-            "Hyvin maustettua",
-            "Liian tomaattista"
+            "Se olisi ollut isoäidille liian tulista.",
+            "Isoäitikin olisi pitänyt siitä.",
+            "Isoäidin oma ruoka oli parempaa."
           ],
           "correct_index": 1,
-          "evidence_fi": "oli aika hyvin maustettua",
-          "why_uk": "Мама відкидає «liian tulista» і «liian tomaattista»: запіканка була добре приправлена."
+          "evidence_fi": "luulen, että sä oisit tykännyt siitä kans",
+          "why_uk": "«Sä oisit tykännyt siitä kans» — тобі б теж сподобалося. Гострою запіканка, за словами мами, якраз не була."
         },
         {
-          "prompt_fi": "Mitkä maut isoäidin mielestä sopivat yhteen?",
+          "prompt_fi": "Mistä muusta kuin salaatista isoäiti piti?",
           "options_fi": [
-            "Verkkomeloni ja paprika",
-            "Tomaatti ja vuohenjuusto",
-            "Hunaja ja vuohenjuusto"
+            "Lapsen kalasta",
+            "Isän vuoasta",
+            "Alkuruuasta"
           ],
           "correct_index": 2,
-          "evidence_fi": "hunaja ja vuohenjuusto makuina sopii tosi hyvin yhteen",
-          "why_uk": "У салаті бабусі були мед і козячий сир, і ці смаки, на її думку, пасують один до одного."
+          "evidence_fi": "Mä tykkäsin kyllä siitä alkuruuastakin",
+          "why_uk": "Суфікс «-kin» — «теж»: крім салату, бабусі сподобалася й закуска, м'який на смак суп. Рибу хвалить дитина, а запіканку — тато й мама."
         }
       ],
       "lines": [
@@ -2849,8 +2849,8 @@
       "own_fi": "Kerro ystävällesi ravintolasta, jossa kävit. Mitä söit? Mistä pidit ja mistä et pitänyt? Kerro myös, miksi.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-asenne",
-        "content_hash": "sha256:4ef8ed3d3669c26e52d20a61333bdb5211deb38eaf6ec0ed35bee6e6b3abe9a0"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:2595b3e4b2ef1a07ec715622f8358d7e885b3b582ed5f672083a5eba6044db60"
       }
     },
     {
@@ -2923,26 +2923,26 @@
           "why_uk": "Шоколадний торт — веганський, а без глютену — полуничний."
         },
         {
-          "prompt_fi": "Miten isä juo kahvinsa?",
+          "prompt_fi": "Miten isoäiti juo kahvinsa?",
           "options_fi": [
-            "Sokerin kanssa",
-            "Maidon kanssa",
-            "Mustana"
+            "Mustana",
+            "Kauramaidon kanssa",
+            "Tavallisen maidon kanssa"
           ],
           "correct_index": 2,
-          "evidence_fi": "Mä otan kahvin ihan mustana",
-          "why_uk": "«Mustana» — чорною, без молока."
+          "evidence_fi": "kahvia mä ottasin mielellään maidon kanssa",
+          "why_uk": "Бабуся п'є каву з молоком. Чорну замовляє тато, а вівсяне молоко просить мама."
         },
         {
-          "prompt_fi": "Haluaako lapsi lisää mehua?",
+          "prompt_fi": "Miksi lapselle ei tuoda lisää mehua?",
           "options_fi": [
-            "Haluaa, yhden lasin.",
-            "Haluaa, mutta vasta jälkiruuan kanssa.",
-            "Ei halua, hänellä on tarpeeksi."
+            "Mehu on loppunut keittiöstä.",
+            "Äiti ei anna lupaa siihen.",
+            "Lapsella on sitä vielä."
           ],
           "correct_index": 2,
           "evidence_fi": "tää riittää",
-          "why_uk": "«Tää riittää» — цього досить."
+          "why_uk": "Офіціант бачить, що сік іще є, і питає, чи принести ще. Дитина сама каже: «tää riittää» — цього вистачить."
         }
       ],
       "lines": [
@@ -3022,8 +3022,8 @@
       "own_fi": "Olet kahvilassa. Tilaa jälkiruoka ja kahvi ja kerro, miten juot kahvisi. Jos sinulla on allergia tai erityisruokavalio, kysy myös, sopiiko jälkiruoka sinulle.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-asenne",
-        "content_hash": "sha256:421fd0d0c1ce978db8956a617415e5e5fe86825199753691cc45f421c729f9fc"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:821d560d2554641572cbaef7c4f4f47d29ceb8a8770e3f51395932f311ec5d1d"
       }
     },
     {
@@ -3133,37 +3133,37 @@
       ],
       "questions": [
         {
-          "prompt_fi": "Miten isä maksaa oman ruokansa?",
+          "prompt_fi": "Mitä isä maksaa kortilla?",
           "options_fi": [
-            "Lounassetelillä",
-            "Käteisellä",
-            "Pankkikortilla"
+            "Muiden ateriat",
+            "Oman ateriansa",
+            "Pelkät juomat"
           ],
           "correct_index": 0,
-          "evidence_fi": "oman aterian lounarilla",
-          "why_uk": "«Lounari» — розмовна назва обіднього талона, «lounasseteli»."
+          "evidence_fi": "Mä voisin maksaa oman aterian lounarilla ja kaikki muut samalle laskulle",
+          "why_uk": "За себе тато дає обідній талон — «lounari», а решту рахунку платить карткою."
         },
         {
           "prompt_fi": "Kuinka paljon lasku on yhteensä?",
           "options_fi": [
             "43 euroa",
             "53 euroa",
-            "34 euroa"
+            "45 euroa"
           ],
           "correct_index": 0,
           "evidence_fi": "Se on sitten 43 euroa yhteensä",
           "why_uk": "Три обіди, дві мінеральні води і сік разом коштують 43 євро."
         },
         {
-          "prompt_fi": "Mitä isoäiti aikoo tehdä?",
+          "prompt_fi": "Mitä isoäiti kertoo aikovansa tehdä?",
           "options_fi": [
-            "Kirjoittaa ravintolasta arvostelun",
-            "Suositella ravintolan lounasta ystävilleen",
-            "Tulla huomenna uudestaan"
+            "Tulla pian uudestaan syömään",
+            "Kehua lounasta tutuilleen",
+            "Kokeilla samoja ruokia kotona"
           ],
           "correct_index": 1,
           "evidence_fi": "aion kyllä suositella tätä teiän lounasta",
-          "why_uk": "«Aion suositella» — збираюся порадити."
+          "why_uk": "«Aion suositella» — збираюся порадити: бабуся розповість про обід друзям. Приходити ще запрошує офіціант."
         }
       ],
       "lines": [
@@ -3249,8 +3249,8 @@
       "own_fi": "Pyydä lasku. Kerro, että haluat maksaa oman osasi erikseen, ja kysy, käykö lounasseteli. Kiitä lopuksi ja kerro, mitä pidit ruuasta.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-asenne",
-        "content_hash": "sha256:63e2e5fce919f42df24c1a30ec62d234ecee7c9a3a92a705cd3f3faba53f9c6b"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:17f4c99c2cb01fe51d6b5099435a80fc571ef81e1bdf7e4a1b3870bdfca4cc10"
       }
     }
   ]

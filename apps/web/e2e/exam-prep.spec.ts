@@ -192,7 +192,7 @@ test("«Мій прогрес» → «Симуляції» names what comes next
   await openSetUp(page);
   await startRehearsal(page);
   await page.clock.pauseAt(T0.getTime() + 60_000);                                       // timers stand still: no typing pause can end
-  await page.getByLabel("Kellarissa").check();
+  await page.getByLabel("Siirtämään pyykinpesu toiseen aikaan").check();
   await expect(page.getByText("Tallennettu.", { exact: true })).toBeVisible();           // a choice is saved at once (EXAM-10)
   await page.clock.resume();
   await page.goto("./");                                                                 // left mid-rehearsal
@@ -200,7 +200,7 @@ test("«Мій прогрес» → «Симуляції» names what comes next
   await expect(page.getByTestId("progress-exam-next")).toHaveText("Симуляцію не завершено — відповіді збережено на цьому пристрої.");
   await page.getByRole("button", { name: "Продовжити симуляцію" }).click();
   await expect(page.getByText("Tehtävä 1 / 9")).toBeVisible();                           // the exam screen continues it
-  await expect(page.getByLabel("Kellarissa")).toBeChecked();
+  await expect(page.getByLabel("Siirtämään pyykinpesu toiseen aikaan")).toBeChecked();
   for (let n = 1; n < 9; n++) await page.getByRole("button", { name: "Seuraava" }).click();
   await page.getByRole("button", { name: "Lopeta koe" }).click();
   await page.getByRole("button", { name: "Lopeta koe" }).click();
@@ -228,7 +228,7 @@ test("«Мій прогрес» → «Симуляції» names what comes next
 test("results lead into LEARN on other material; an interrupted rehearsal continues with a Finnish notice (EXAM-10)", async ({ page }) => {
   await openSetUp(page);
   await startRehearsal(page);
-  await page.getByLabel("Kellarissa").check();
+  await page.getByLabel("Siirtämään pyykinpesu toiseen aikaan").check();
   await page.getByRole("button", { name: "Seuraava" }).click();
   await expect(page.getByText("Tehtävä 2 / 9")).toBeVisible();
   await page.reload();

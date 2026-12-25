@@ -64,7 +64,7 @@ test("exam bank form (listening true/false and open): a synthetic recording with
   await page.locator('input[type="radio"]').first().check();
   await next(page); await expect(page.getByText("Tehtävä 2 / 5")).toBeVisible();
   await next(page); await expect(page.getByText("Tehtävä 3 / 5")).toBeVisible();
-  await expect(page.locator("legend", { hasText: "Biojätteen saa viedä astiaan tavallisessa muovipussissa." })).toBeVisible();
+  await expect(page.locator("legend", { hasText: "Likainen muovipakkaus kuuluu sekajätteeseen." })).toBeVisible();
   await expect(page.locator("label.radio")).toHaveText(["Oikein", "Väärin"]);
   await page.getByLabel("Väärin").check();
   await next(page); await next(page);
@@ -145,26 +145,27 @@ test("review after a finished rehearsal (AC-20): nothing of it during the attemp
   for (const s of ["Письмо", "Аудіювання", "Говоріння"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
   await startRehearsal(page);
   await expect(page.getByText("Tehtävä 1 / 5")).toBeVisible();
-  await page.getByLabel("Hänen pitää perua aika itse ja varata uusi aika verkossa.").check();              // wrong
+  await page.getByLabel("Ne pysyvät voimassa, mutta paikka vaihtuu.").check();              // wrong
   await noLearningAids(page);
   await expect(page.getByTestId("exam-review")).toHaveCount(0);
   await expect(page.getByTestId("exam-why")).toHaveCount(0);
   await next(page);
-  await page.getByLabel("Puhelimella tai verkossa").check();                                              // right
+  await page.getByLabel("Jonottamaan aikaa paikan päällä").check();                                              // right
   for (let n = 3; n <= 5; n++) { await next(page); await expect(page.getByText(`Tehtävä ${n} / 5`)).toBeVisible(); }
   await page.getByRole("button", { name: "Lopeta koe" }).click(); await page.getByRole("button", { name: "Lopeta koe" }).click();
   await expect(page.getByRole("heading", { name: /Tulokset/ })).toBeVisible();
   const answers = page.locator('.answer-group[data-skill="reading"] ol > li');
   await expect(answers.nth(0).getByTestId("exam-why")).toContainText("поліклініка телефонує сама");
   await expect(answers.nth(1).getByTestId("exam-why")).toHaveCount(0);                                     // right: its place is in the text below
-  await expect(answers.nth(2).getByTestId("exam-why")).toContainText("завжди потрібен запис");              // left blank
+  await expect(answers.nth(2).getByTestId("exam-why")).toContainText("Направлення лабораторія бачить у комп'ютері");              // left blank
   const review = page.getByTestId("exam-review");
   await expect(review).toHaveCount(1);
   await expect(review.getByTestId("exam-review-text")).toBeHidden();
   await review.locator("summary").click();
   await expect(review.getByTestId("exam-review-text").locator("p")).toHaveCount(5);
   await expect(review.locator("mark")).toHaveCount(5);
-  await expect(review.locator("mark").first()).toHaveText("terveysasema soittaa sinulle ja sopii uuden ajan ← питання 1");
+  await expect(review.locator("mark").first()).toContainText("uusi avataan torstaina 4.3. ← питання 4");             // in the order of the text
+  await expect(review.locator("mark").nth(1)).toHaveText("terveysasema soittaa sinulle ja sopii uuden ajan ← питання 1");
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   expect(await serious(page)).toEqual([]);
 });

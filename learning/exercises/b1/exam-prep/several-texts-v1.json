@@ -85,41 +85,41 @@
                 "id": "kt-yksi-1a-1",
                 "type": "true_false",
                 "kind": "detail",
-                "statement_fi": "Talossa on enemmän pyöriä kuin asuntoja.",
+                "statement_fi": "Nauhaan kirjoitetaan omistajan puhelinnumero.",
                 "answer": true,
                 "trap": "opposite",
-                "why_uk": "Велосипедів понад сто, а квартир лише 42.",
-                "evidence_fi": "yli sata pyörää, mutta asuntoja on vain 42"
+                "why_uk": "На стрічці мають бути номер квартири й номер телефону.",
+                "evidence_fi": "Kirjoita nauhaan asuntosi numero ja puhelinnumerosi."
               },
               {
                 "id": "kt-yksi-1a-2",
                 "type": "true_false",
                 "kind": "detail",
-                "statement_fi": "Nauhan saa huoltoyhtiöstä.",
+                "statement_fi": "Pyörä pitää merkitä nauhalla viimeistään perjantaina.",
                 "answer": false,
                 "trap": "outside",
-                "why_uk": "Стрічки лежать у коробці біля дошки оголошень. Обслуговувальної фірми в тексті немає.",
-                "evidence_fi": "Ota punainen nauha laatikosta"
+                "why_uk": "Стрічку треба прикріпити не пізніше неділі, 16 травня. П'ятницю в тексті не названо.",
+                "evidence_fi": "Kiinnitä nauha ohjaustankoon viimeistään sunnuntaina 16.5."
               },
               {
                 "id": "kt-yksi-1a-3",
                 "type": "true_false",
-                "kind": "detail",
-                "statement_fi": "Pyörä ilman nauhaa viedään toukokuussa kierrätyskeskukseen.",
-                "answer": false,
-                "trap": "word",
-                "why_uk": "Спершу такі велосипеди стоять на складі до кінця серпня. Лише потім їх віддають.",
-                "evidence_fi": "siirretään varastoon kesän ajaksi"
+                "kind": "inference",
+                "statement_fi": "Siivouspäivänä kellariin pääsee taas iltapäivällä.",
+                "answer": true,
+                "trap": "opposite",
+                "why_uk": "Підвал зачинено лише з 8 до 14, тож після другої туди знову можна зайти.",
+                "evidence_fi": "Siivouspäivänä kellari on suljettu kello 8–14."
               },
               {
                 "id": "kt-yksi-1a-4",
                 "type": "true_false",
-                "kind": "inference",
-                "statement_fi": "Torstaiaamuna kellarista ei saa pyörää.",
-                "answer": true,
-                "trap": "opposite",
-                "why_uk": "Прибирають у четвер, і з 8 до 14 підвал зачинено.",
-                "evidence_fi": "Siivouspäivänä kellari on suljettu kello 8–14."
+                "kind": "detail",
+                "statement_fi": "Lastenvaunut saa jättää kellariin, jos niissä on nauha.",
+                "answer": false,
+                "trap": "word",
+                "why_uk": "Стрічками позначають велосипеди. Дитячі візки в підвалі залишати не можна.",
+                "evidence_fi": "Kellariin ei saa jättää autonrenkaita, lastenvaunuja eikä huonekaluja."
               }
             ]
           },
@@ -507,41 +507,41 @@
                   "id": "kt-yksi-2a-1",
                   "type": "true_false",
                   "kind": "detail",
-                  "statement_fi": "Uusi kortti pitää tilata verkkopankista.",
-                  "answer": false,
-                  "trap": "opposite",
-                  "why_uk": "Банк надсилає картку сам, замовляти її не треба.",
-                  "evidence_fi": "joten sinun ei tarvitse tilata sitä"
+                  "statement_fi": "Uusi kortti lähetetään noin kuukautta ennen kuin vanha vanhenee.",
+                  "answer": true,
+                  "trap": "word",
+                  "why_uk": "Нова картка їде додому приблизно за місяць до того, як закінчиться термін старої. Тиждень — це межа, коли вже треба телефонувати.",
+                  "evidence_fi": "Lähetämme uuden kortin kotiisi noin kuukautta aikaisemmin"
                 },
                 {
                   "id": "kt-yksi-2a-2",
                   "type": "true_false",
-                  "kind": "inference",
-                  "statement_fi": "Ensimmäisellä kerralla kortilla ei voi maksaa ilman tunnuslukua.",
-                  "answer": true,
-                  "trap": "opposite",
-                  "why_uk": "Безконтактна оплата запрацює лише після першої оплати з PIN-кодом.",
-                  "evidence_fi": "Lähimaksu toimii vasta sen jälkeen."
+                  "kind": "detail",
+                  "statement_fi": "Vanha kortti pitää palauttaa pankkiin.",
+                  "answer": false,
+                  "trap": "word",
+                  "why_uk": "Стару картку розрізають і викидають, повертати її не треба.",
+                  "evidence_fi": "Leikkaa vanha kortti palasiksi ja heitä se roskiin."
                 },
                 {
                   "id": "kt-yksi-2a-3",
                   "type": "true_false",
                   "kind": "detail",
-                  "statement_fi": "Uuden kortin mukana tulee uusi tunnusluku.",
+                  "statement_fi": "Uudessa kortissa on sama numero kuin vanhassa.",
                   "answer": false,
                   "trap": "word",
-                  "why_uk": "PIN-код лишається той самий. Зміниться номер картки.",
-                  "evidence_fi": "Tunnusluku on sama kuin ennen"
+                  "why_uk": "Номер картки зміниться. Тим самим лишається PIN-код.",
+                  "evidence_fi": "Kortin numero sen sijaan muuttuu."
                 },
                 {
                   "id": "kt-yksi-2a-4",
                   "type": "true_false",
-                  "kind": "detail",
-                  "statement_fi": "Kuukausimaksuja varten uusi numero pitää ilmoittaa itse.",
-                  "answer": true,
-                  "trap": "opposite",
-                  "why_uk": "Сервісам, які щомісяця знімають гроші, новий номер повідомляє власник картки.",
-                  "evidence_fi": "Kerro uusi numero niille palveluille"
+                  "kind": "inference",
+                  "statement_fi": "Jos uusi kortti ei tule, ensimmäiseksi pitää soittaa pankkiin.",
+                  "answer": false,
+                  "trap": "word",
+                  "why_uk": "Спершу треба перевірити свою адресу в інтернет-банку. Телефонують пізніше, якщо картки немає за тиждень до кінця терміну старої.",
+                  "evidence_fi": "Tarkista verkkopankista, että osoitteesi on oikein."
                 }
               ]
             },
@@ -870,8 +870,8 @@
       },
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-paiva",
-        "content_hash": "sha256:6ba429264b8a8928c86144f9d10d84b02cbeac4ce1803e436308fdbff5a65308"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:8875d94ae34c2f6c93d18155fc8fc5697715fea95fc85c2e707ad2f15a765f2f"
       }
     },
     {
@@ -1120,41 +1120,41 @@
                 "id": "kt-kaksi-1b-1",
                 "type": "true_false",
                 "kind": "detail",
-                "statement_fi": "Vuoropäällikölle riittää tekstiviesti.",
-                "answer": false,
+                "statement_fi": "Vuoropäälliköllä ei ole aamulla aikaa lukea viestejä.",
+                "answer": true,
                 "trap": "opposite",
-                "why_uk": "Треба саме зателефонувати: вранці начальник зміни не встигає читати повідомлень.",
-                "evidence_fi": "Tekstiviesti ei riitä"
+                "why_uk": "Саме тому про хворобу треба повідомляти дзвінком: вранці начальник зміни не встигає читати повідомлень.",
+                "evidence_fi": "Tekstiviesti ei riitä, sillä hän ei ehdi lukea viestejä aamulla."
               },
               {
                 "id": "kt-kaksi-1b-2",
                 "type": "true_false",
                 "kind": "detail",
-                "statement_fi": "Puhelussa saa jättää kertomatta, mikä sinua vaivaa.",
+                "statement_fi": "Viikon poissaoloon kelpaa hoitajan todistus.",
                 "answer": true,
                 "trap": "opposite",
-                "why_uk": "Називати хворобу не треба, досить сказати, скільки днів тебе не буде.",
-                "evidence_fi": "Sairauden nimeä sinun ei tarvitse kertoa."
+                "why_uk": "Якщо хворіти довше ніж три дні, потрібна довідка «hoitajan tai lääkärin»: підійде й від медсестри, не лише від лікаря.",
+                "evidence_fi": "Jos olet poissa pidempään, tarvitset hoitajan tai lääkärin todistuksen."
               },
               {
                 "id": "kt-kaksi-1b-3",
                 "type": "true_false",
-                "kind": "inference",
-                "statement_fi": "Viiden päivän poissaoloon tarvitaan todistus.",
-                "answer": true,
-                "trap": "opposite",
-                "why_uk": "Власного повідомлення досить на три дні. П'ять днів — це довше.",
-                "evidence_fi": "Jos olet poissa pidempään, tarvitset hoitajan tai lääkärin todistuksen."
+                "kind": "detail",
+                "statement_fi": "Todistus lähetetään henkilöstöosastolle.",
+                "answer": false,
+                "trap": "outside",
+                "why_uk": "Довідку надсилають до відділу зарплати («palkanlaskenta»), а не до відділу кадрів і не начальникові зміни.",
+                "evidence_fi": "Lähetä se palkanlaskentaan, ei vuoropäällikölle."
               },
               {
                 "id": "kt-kaksi-1b-4",
                 "type": "true_false",
-                "kind": "detail",
-                "statement_fi": "Todistus annetaan vuoropäällikölle.",
+                "kind": "inference",
+                "statement_fi": "Nopeasti parantunut voi palata samana päivänä, jos hän soittaa aamulla.",
                 "answer": false,
                 "trap": "word",
-                "why_uk": "Начальникові зміни телефонують, а довідку надсилають до відділу зарплати.",
-                "evidence_fi": "Lähetä se palkanlaskentaan"
+                "why_uk": "Про раніше повернення треба сказати за день, щоб встигли скласти зміни. Зранку телефонують, коли захворіли.",
+                "evidence_fi": "Jos paranet aikaisemmin kuin arvelit, soita jo päivää ennen paluuta."
               }
             ]
           },
@@ -1394,42 +1394,42 @@
                 {
                   "id": "kt-kaksi-2a-1",
                   "type": "true_false",
-                  "kind": "inference",
-                  "statement_fi": "Maanantaina järvessä voi taas uida.",
-                  "answer": false,
-                  "trap": "word",
-                  "why_uk": "У понеділок воду лише перевірять ще раз. Що покаже перевірка, невідомо.",
-                  "evidence_fi": "ennen kuin tilanne on tarkistettu uudelleen maanantaina"
+                  "kind": "detail",
+                  "statement_fi": "Levää nähtiin vedessä samana päivänä, jona tiedote kirjoitettiin.",
+                  "answer": true,
+                  "trap": "opposite",
+                  "why_uk": "«Tänään» — сьогодні: водорості бачили того самого дня, коли написали оголошення.",
+                  "evidence_fi": "Hiekkarannan vedessä on tänään nähty runsaasti sinilevää."
                 },
                 {
                   "id": "kt-kaksi-2a-2",
                   "type": "true_false",
-                  "kind": "detail",
-                  "statement_fi": "Levä voi olla haitallista myös eläimille.",
-                  "answer": true,
-                  "trap": "opposite",
-                  "why_uk": "Просять пильнувати й собак: вода легко потрапляє їм до рота.",
-                  "evidence_fi": "Ole erityisen varovainen pienten lasten ja koirien kanssa"
+                  "kind": "inference",
+                  "statement_fi": "Tilanne tarkistetaan uudelleen jo viikonloppuna.",
+                  "answer": false,
+                  "trap": "word",
+                  "why_uk": "Воду перевірять ще раз у понеділок («maanantaina»), а не у вихідні. До того часу купатися не радять.",
+                  "evidence_fi": "Uimista ei suositella ennen kuin tilanne on tarkistettu uudelleen maanantaina."
                 },
                 {
                   "id": "kt-kaksi-2a-3",
                   "type": "true_false",
                   "kind": "detail",
-                  "statement_fi": "Rannan kioski on levän takia kiinni.",
-                  "answer": false,
-                  "trap": "opposite",
-                  "why_uk": "Кіоск, майданчик для волейболу й дитячий майданчик працюють як завжди.",
-                  "evidence_fi": "toimivat niin kuin ennenkin"
+                  "statement_fi": "Järviveden nielemisestä voi nousta kuume.",
+                  "answer": true,
+                  "trap": "word",
+                  "why_uk": "Від проковтнутої води може піднятися температура й заболіти живіт. Шкіру й очі подразнює сам дотик.",
+                  "evidence_fi": "Jos vettä nielee, siitä voi tulla kuumetta ja vatsakipua."
                 },
                 {
                   "id": "kt-kaksi-2a-4",
                   "type": "true_false",
                   "kind": "detail",
-                  "statement_fi": "Rannalla voi käydä suihkussa.",
+                  "statement_fi": "Kivilahdessa voi uida huoletta.",
                   "answer": true,
-                  "trap": "opposite",
-                  "why_uk": "У душі водопровідна вода, а не озерна.",
-                  "evidence_fi": "Suihkuissa on kaupungin vesijohtovettä"
+                  "trap": "word",
+                  "why_uk": "Ківілахті — найближчий чистий пляж («puhdas ranta»), туди їде п'ятий автобус.",
+                  "evidence_fi": "Lähin puhdas ranta on Kivilahti, jonne pääsee bussilla 5."
                 }
               ]
             },
@@ -1739,8 +1739,8 @@
       },
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-lukeminen",
-        "content_hash": "sha256:cf466dc7d02ee421616df8eae432f64b0baacbe571092159d554f3870c19f9c3"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:d4de9266c33416254fbb20adc04dfa7ab69a88676db3f571d4205003ef30a5fe"
       }
     },
     {
@@ -1987,41 +1987,41 @@
                 "id": "kt-kolme-1b-1",
                 "type": "true_false",
                 "kind": "detail",
-                "statement_fi": "Ennen koetta ei saa juoda edes vettä.",
-                "answer": false,
-                "trap": "opposite",
-                "why_uk": "Склянку води можна випити навіть уранці. Не можна кави.",
-                "evidence_fi": "Lasillisen vettä voit juoda vielä aamullakin."
+                "statement_fi": "Seitsemän minuuttia myöhässä tuleva joutuu hankkimaan uuden ajan.",
+                "answer": true,
+                "trap": "word",
+                "why_uk": "Межа — п'ять хвилин. Хто спізнився на сім, має записатися наново.",
+                "evidence_fi": "Jos myöhästyt yli viisi minuuttia, joudut varaamaan uuden ajan."
               },
               {
                 "id": "kt-kolme-1b-2",
                 "type": "true_false",
                 "kind": "detail",
-                "statement_fi": "Omat lääkkeet otetaan yleensä vasta kokeen jälkeen.",
-                "answer": true,
-                "trap": "opposite",
-                "why_uk": "Ліки — після аналізу, хіба що лікар сказав інакше.",
-                "evidence_fi": "Ota lääkkeet vasta kokeen jälkeen"
+                "statement_fi": "Edellisenä iltana syöminen pitää lopettaa jo kahdeksalta.",
+                "answer": false,
+                "trap": "word",
+                "why_uk": "Їсти можна до 22-ї, тож о восьмій зупинятися ще не треба.",
+                "evidence_fi": "Älä syö mitään kello 22 jälkeen."
               },
               {
                 "id": "kt-kolme-1b-3",
                 "type": "true_false",
                 "kind": "detail",
-                "statement_fi": "Ennen koetta pitää olla hetki rauhassa paikallaan.",
-                "answer": true,
-                "trap": "opposite",
-                "why_uk": "Чверть години треба посидіти, бо поспіх може змінити результат.",
-                "evidence_fi": "Istu odotustilassa vartti"
+                "statement_fi": "Ennen koetta riittää istua odotustilassa kymmenen minuuttia.",
+                "answer": false,
+                "trap": "word",
+                "why_uk": "«Vartti» — чверть години, тобто п'ятнадцять хвилин. Десяти замало.",
+                "evidence_fi": "Istu odotustilassa vartti ennen omaa aikaasi, sillä kiire voi muuttaa tulosta."
               },
               {
                 "id": "kt-kolme-1b-4",
                 "type": "true_false",
                 "kind": "detail",
-                "statement_fi": "Tuloksia pitää odottaa, kunnes lääkäri soittaa.",
-                "answer": false,
-                "trap": "word",
-                "why_uk": "Результати зазвичай видно в мережі вже наступного дня. Лікар телефонує, лише коли потрібні ще обстеження.",
-                "evidence_fi": "Tulokset näkyvät verkossa yleensä seuraavana päivänä."
+                "statement_fi": "Lääkärin puhelu tarkoittaa, että tutkimuksia tarvitaan lisää.",
+                "answer": true,
+                "trap": "opposite",
+                "why_uk": "Звичайні результати просто з'являються в мережі. Лікар телефонує, лише коли потрібні ще обстеження.",
+                "evidence_fi": "Lääkäri soittaa vain, jos tarvitaan lisää tutkimuksia."
               }
             ]
           },
@@ -2276,41 +2276,41 @@
                   "id": "kt-kolme-2a-1",
                   "type": "true_false",
                   "kind": "inference",
-                  "statement_fi": "Sama asunto voi varata huoneen joka viikonlopuksi.",
+                  "statement_fi": "Lauantain ja sunnuntain varaus maksaa yhteensä 15 euroa.",
                   "answer": false,
-                  "trap": "opposite",
-                  "why_uk": "Одна квартира бронює не більше двох разів на місяць.",
-                  "evidence_fi": "enintään kaksi kertaa kuukaudessa"
+                  "trap": "word",
+                  "why_uk": "«Päivältä» — за день, тож за два дні вихідних вийде 30 євро.",
+                  "evidence_fi": "viikonloppuisin se maksaa 15 euroa päivältä"
                 },
                 {
                   "id": "kt-kolme-2a-2",
                   "type": "true_false",
-                  "kind": "inference",
-                  "statement_fi": "Tiistaina huoneesta ei tarvitse maksaa.",
-                  "answer": true,
-                  "trap": "opposite",
-                  "why_uk": "Вівторок — будень, а в будні кімната безкоштовна.",
-                  "evidence_fi": "Arkisin huone on ilmainen"
+                  "kind": "detail",
+                  "statement_fi": "Juhlissa musiikkia saa soittaa vielä puoli yhdeltätoista.",
+                  "answer": false,
+                  "trap": "word",
+                  "why_uk": "«Puoli yhdeltätoista» — о 22:30, а музику вимикають уже о 22:00.",
+                  "evidence_fi": "Musiikki lopetetaan kello 22."
                 },
                 {
                   "id": "kt-kolme-2a-3",
                   "type": "true_false",
-                  "kind": "detail",
-                  "statement_fi": "Vanhemmat voivat varata huoneen lapselle ja lähteä itse kotiin.",
-                  "answer": false,
+                  "kind": "inference",
+                  "statement_fi": "Juhlien siivousta ei voi jättää seuraavaan päivään.",
+                  "answer": true,
                   "trap": "opposite",
-                  "why_uk": "Хто забронював, має бути на місці весь час, навіть якщо це дитяче свято.",
-                  "evidence_fi": "Varaajan pitää olla paikalla koko ajan"
+                  "why_uk": "Прибрати треба того самого дня.",
+                  "evidence_fi": "Siivoa huone saman päivän aikana ja vie roskat pihan jäteastioihin."
                 },
                 {
                   "id": "kt-kolme-2a-4",
                   "type": "true_false",
                   "kind": "detail",
-                  "statement_fi": "Rikkoutunut tuoli ei yleensä maksa mitään, jos siitä kertoo heti.",
-                  "answer": true,
-                  "trap": "opposite",
-                  "why_uk": "Якщо відразу сказати управителеві, справа зазвичай обходиться без рахунку.",
-                  "evidence_fi": "Silloin asia selviää yleensä ilman laskua."
+                  "statement_fi": "Huoneen avain viedään juhlien jälkeen huoltoyhtiöön.",
+                  "answer": false,
+                  "trap": "outside",
+                  "why_uk": "Ключ кидають у поштову скриньку під дошкою оголошень. Обслуговувальної фірми в тексті немає.",
+                  "evidence_fi": "Avain palautetaan ilmoitustaulun alla olevaan postilaatikkoon."
                 }
               ]
             },
@@ -2616,8 +2616,8 @@
       },
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-lukeminen",
-        "content_hash": "sha256:31d50c9c57f751a0f053de87036266699de152d57bb41242488afab3ee43c145"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:29b2dc345492450eeb6c162a79a58cbbf3219219930735893cb7128ba7f3098e"
       }
     },
     {
@@ -3026,41 +3026,41 @@
                 "id": "kt-nelja-1c-1",
                 "type": "true_false",
                 "kind": "detail",
-                "statement_fi": "Automaatti on jatkossa rakennuksen ulkopuolella.",
-                "answer": true,
+                "statement_fi": "Automaatti siirtyy toiseen paikkaan kauppakeskuksen sisällä.",
+                "answer": false,
                 "trap": "opposite",
-                "why_uk": "Нове місце надворі, біля дверей паркінгу.",
+                "why_uk": "Нове місце надворі («ulkona»), біля дверей паркінгу.",
                 "evidence_fi": "Uusi paikka on ulkona parkkitalon oven vieressä."
               },
               {
                 "id": "kt-nelja-1c-2",
                 "type": "true_false",
-                "kind": "detail",
-                "statement_fi": "Ennen siirtoa tullut paketti tarvitsee uuden koodin.",
-                "answer": false,
+                "kind": "inference",
+                "statement_fi": "Automaatti on taas käytössä jo siirtopäivän iltana.",
+                "answer": true,
                 "trap": "opposite",
-                "why_uk": "Код лишається той самий, лише часу дають на два дні більше.",
-                "evidence_fi": "Niiden noutokoodi ei muutu"
+                "why_uk": "Автомат не працює лише з 6 до 18, тож увечері того самого дня ним уже можна користуватися.",
+                "evidence_fi": "Automaatti on pois käytöstä 8.11. kello 6–18."
               },
               {
                 "id": "kt-nelja-1c-3",
                 "type": "true_false",
-                "kind": "inference",
-                "statement_fi": "Paketin voi hakea myös yöllä.",
-                "answer": true,
-                "trap": "opposite",
-                "why_uk": "Автомат працюватиме цілодобово.",
-                "evidence_fi": "automaatti toimii ympäri vuorokauden"
+                "kind": "detail",
+                "statement_fi": "Pakettien noutoaika pysyy siirrosta huolimatta samana.",
+                "answer": false,
+                "trap": "word",
+                "why_uk": "Не змінюється код, а часу на отримання дають на два дні більше.",
+                "evidence_fi": "Niiden noutokoodi ei muutu, ja noutoaikaan lisätään kaksi päivää."
               },
               {
                 "id": "kt-nelja-1c-4",
                 "type": "true_false",
                 "kind": "detail",
-                "statement_fi": "Kauppakeskuksen työntekijät voivat selvittää, missä kadonnut paketti on.",
+                "statement_fi": "Automaatti on öisin suljettu.",
                 "answer": false,
                 "trap": "opposite",
-                "why_uk": "Працівники центру не бачать даних про посилки. Телефонувати треба перевізникові.",
-                "evidence_fi": "Kauppakeskuksen henkilökunta ei näe pakettien tietoja."
+                "why_uk": "«Ympäri vuorokauden» — цілодобово: на новому місці посилку можна забрати й уночі.",
+                "evidence_fi": "Uudessa paikassa automaatti toimii ympäri vuorokauden."
               }
             ]
           }
@@ -3151,31 +3151,31 @@
                   "id": "kt-nelja-2a-2",
                   "type": "true_false",
                   "kind": "detail",
-                  "statement_fi": "Sateisena keskiviikkona tapaaminen jää pois.",
-                  "answer": false,
+                  "statement_fi": "Sateella keskustellaan kirjaston lasten puolella.",
+                  "answer": true,
                   "trap": "opposite",
-                  "why_uk": "Коли дощить, збираються в дитячому відділі бібліотеки.",
+                  "why_uk": "У дощ збираються в дитячому відділі бібліотеки («lastenosasto»).",
                   "evidence_fi": "Jos sataa, menemme kirjaston lastenosastolle."
                 },
                 {
                   "id": "kt-nelja-2a-3",
                   "type": "true_false",
                   "kind": "detail",
-                  "statement_fi": "Kielikahvilassa voi olla myös hiljaa.",
-                  "answer": true,
+                  "statement_fi": "Jos paikka vaihtuu sateen takia, siitä saa viestin.",
+                  "answer": false,
                   "trap": "opposite",
-                  "why_uk": "Говорити не примушують, можна прийти й просто слухати.",
-                  "evidence_fi": "eikä kenenkään ole pakko puhua"
+                  "why_uk": "Повідомлення не надсилають: перед виходом треба самостійно глянути на погоду.",
+                  "evidence_fi": "Siitä ei lähetetä viestiä, joten katso säätä ennen lähtöä."
                 },
                 {
                   "id": "kt-nelja-2a-4",
                   "type": "true_false",
                   "kind": "detail",
-                  "statement_fi": "Tapaamisia on kesäkuusta elokuuhun joka viikko.",
-                  "answer": false,
-                  "trap": "word",
-                  "why_uk": "У липні перерва: ведучі у відпустці.",
-                  "evidence_fi": "Heinäkuussa vetäjät ovat lomalla"
+                  "statement_fi": "Kielikahvilassa ei saa kesällä kahvia järjestäjiltä.",
+                  "answer": true,
+                  "trap": "opposite",
+                  "why_uk": "Попри назву, кавою в парку не пригощають, але можна принести своє.",
+                  "evidence_fi": "Kahvia emme puistossa tarjoa, mutta omat eväät saa ottaa mukaan."
                 }
               ]
             },
@@ -3490,8 +3490,8 @@
       },
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-lukeminen",
-        "content_hash": "sha256:f7b3dd8172a09452f1160fde81010db608390b4e5046a80b8ca6d997391acacf"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:e7fbe68e1e4737ac1ef22d47b4d97155ef3930f1076b6bf9a3ea91f0c1239b81"
       }
     },
     {
@@ -3890,41 +3890,41 @@
                 "id": "kt-viisi-1c-1",
                 "type": "true_false",
                 "kind": "detail",
-                "statement_fi": "Jään yli voi nyt ajaa autolla.",
+                "statement_fi": "Lautta ei kulje, koska jää on liian heikkoa.",
                 "answer": false,
                 "trap": "word",
-                "why_uk": "Лід уже заслабкий для дороги.",
-                "evidence_fi": "jää on liian heikkoa jäätielle"
+                "why_uk": "Для порома крига, навпаки, ще затовста. Заслабка вона для дороги по льоду.",
+                "evidence_fi": "jää on liian heikkoa jäätielle ja liian paksua lautalle"
               },
               {
                 "id": "kt-viisi-1c-2",
                 "type": "true_false",
                 "kind": "detail",
-                "statement_fi": "Vuoro voi jäädä ajamatta sään takia.",
-                "answer": true,
-                "trap": "opposite",
-                "why_uk": "За сильного вітру й туману частину рейсів скасовують.",
-                "evidence_fi": "Kovalla tuulella ja sumussa vuoroja jää pois."
+                "statement_fi": "Hyvällä säällä alus kulkee kaksi kertaa päivässä.",
+                "answer": false,
+                "trap": "word",
+                "why_uk": "Якщо погода дозволяє, судно ходить чотири рази на день. Двічі на тиждень привозять продукти.",
+                "evidence_fi": "Alus kulkee neljä kertaa päivässä, jos sää sallii."
               },
               {
                 "id": "kt-viisi-1c-3",
                 "type": "true_false",
-                "kind": "detail",
-                "statement_fi": "Alukseen pääsee siinä järjestyksessä, jossa ihmiset tulevat rantaan.",
-                "answer": false,
-                "trap": "opposite",
-                "why_uk": "Першими беруть тих, хто їде до лікаря, на навчання чи на роботу.",
-                "evidence_fi": "Ensin otetaan ne, jotka ovat menossa lääkäriin"
+                "kind": "inference",
+                "statement_fi": "Torstai-iltana tehty ruokatilaus ei ehdi perjantaiksi.",
+                "answer": true,
+                "trap": "word",
+                "why_uk": "На п'ятницю замовляють у четвер до 12-ї, тож увечері вже пізно.",
+                "evidence_fi": "Tee tilaus edellisenä päivänä ennen kello 12."
               },
               {
                 "id": "kt-viisi-1c-4",
                 "type": "true_false",
-                "kind": "inference",
-                "statement_fi": "Perjantain ruoat pitää tilata viimeistään torstaiaamupäivällä.",
+                "kind": "detail",
+                "statement_fi": "Toukokuussa saareen kuljetaan yleensä taas lautalla.",
                 "answer": true,
                 "trap": "word",
-                "why_uk": "Замовляють напередодні до 12-ї, тобто на п'ятницю — у четвер.",
-                "evidence_fi": "Tee tilaus edellisenä päivänä ennen kello 12."
+                "why_uk": "Пором зазвичай повертається наприкінці квітня, тож у травні він уже ходить.",
+                "evidence_fi": "Lautta palaa reitille, kun jäät ovat lähteneet, tavallisesti huhtikuun lopussa."
               }
             ]
           }
@@ -4188,41 +4188,41 @@
                   "id": "kt-viisi-2b-1",
                   "type": "true_false",
                   "kind": "inference",
-                  "statement_fi": "Ennakkoon voi äänestää vielä perjantaina ennen vaaleja.",
+                  "statement_fi": "Ohjeessa kerrotaan, milloin ennakkoäänestys alkaa.",
                   "answer": false,
-                  "trap": "word",
-                  "why_uk": "Дострокове голосування закінчується у вівторок перед виборчою неділею.",
-                  "evidence_fi": "Ennakkoäänestys päättyy tiistaina"
+                  "trap": "outside",
+                  "why_uk": "У пам'ятці названо лише день, коли дострокове голосування закінчується («päättyy»), а про початок не сказано.",
+                  "evidence_fi": "Ennakkoäänestys päättyy tiistaina ennen vaalisunnuntaita."
                 },
                 {
                   "id": "kt-viisi-2b-2",
                   "type": "true_false",
                   "kind": "detail",
-                  "statement_fi": "Ilmoituskortin unohtaminen ei estä äänestämistä.",
+                  "statement_fi": "Ohjeessa mainitaan kirjasto esimerkkinä äänestyspaikasta.",
                   "answer": true,
-                  "trap": "opposite",
-                  "why_uk": "Картка лише пришвидшує справу. Головне — документ із фото.",
-                  "evidence_fi": "ilman sitäkin voi äänestää"
+                  "trap": "word",
+                  "why_uk": "Як приклад місця, де можна проголосувати достроково, названо бібліотеку дорогою на роботу.",
+                  "evidence_fi": "esimerkiksi kirjastossa työmatkasi varrella"
                 },
                 {
                   "id": "kt-viisi-2b-3",
                   "type": "true_false",
-                  "kind": "detail",
-                  "statement_fi": "Lippuun kirjoitetaan ehdokkaan numero ja nimi.",
-                  "answer": false,
-                  "trap": "opposite",
-                  "why_uk": "Пишуть лише номер, без імені.",
-                  "evidence_fi": "Kirjoita lippuun ehdokkaan numero, ei nimeä."
+                  "kind": "inference",
+                  "statement_fi": "Ilman ilmoituskorttia äänestäminen kestää kauemmin.",
+                  "answer": true,
+                  "trap": "word",
+                  "why_uk": "Картка «nopeuttaa asiaa» — пришвидшує справу. Отже, без неї проголосувати можна, але це триває довше.",
+                  "evidence_fi": "Kotiin tullut ilmoituskortti nopeuttaa asiaa, mutta ilman sitäkin voi äänestää."
                 },
                 {
                   "id": "kt-viisi-2b-4",
                   "type": "true_false",
-                  "kind": "inference",
-                  "statement_fi": "Jos mieli muuttuu ennakkoäänestyksen jälkeen, on jo myöhäistä.",
-                  "answer": true,
+                  "kind": "detail",
+                  "statement_fi": "Ohjeen mukaan avustajan valitsee vaalitoimisto.",
+                  "answer": false,
                   "trap": "opposite",
-                  "why_uk": "Хто проголосував достроково, у день виборів удруге не голосує.",
-                  "evidence_fi": "et voi äänestää uudelleen vaalipäivänä"
+                  "why_uk": "«Jonka valitset itse»: помічника виборець обирає сам. Не може ним бути лише кандидат.",
+                  "evidence_fi": "Voit ottaa mukaan avustajan, jonka valitset itse."
                 }
               ]
             },
@@ -4378,8 +4378,8 @@
       },
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-lukeminen",
-        "content_hash": "sha256:217e24863bfd76246eaa1ce399948da0f28e2243168fe519e8cbfcbb94b977d7"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:2828b27a39799f1b4f0c29d1ed5a081f52bd5744deb87402a707fab68935b211"
       }
     },
     {
@@ -4612,16 +4612,6 @@
               {
                 "id": "kt-kuusi-1b-1",
                 "type": "true_false",
-                "kind": "detail",
-                "statement_fi": "Likaiset vaatteet pestään edelleen työpaikalla.",
-                "answer": false,
-                "trap": "opposite",
-                "why_uk": "З 20 вересня одяг пере пральня, а не заклад.",
-                "evidence_fi": "työvaatteita ei enää pestä talossa"
-              },
-              {
-                "id": "kt-kuusi-1b-2",
-                "type": "true_false",
                 "kind": "inference",
                 "statement_fi": "Taskuun jäänyttä avainta on turha odottaa takaisin.",
                 "answer": true,
@@ -4630,24 +4620,34 @@
                 "evidence_fi": "pesula ei palauta niihin unohtuneita tavaroita"
               },
               {
+                "id": "kt-kuusi-1b-2",
+                "type": "true_false",
+                "kind": "detail",
+                "statement_fi": "Puhtaat vaatteet tuodaan pukuhuoneen oven viereen.",
+                "answer": false,
+                "trap": "word",
+                "why_uk": "Чистий одяг чекає у власній шафці. Біля дверей роздягальні лишають брудний.",
+                "evidence_fi": "Puhtaat vaatteet löydät omasta lokerostasi kahden päivän kuluttua."
+              },
+              {
                 "id": "kt-kuusi-1b-3",
                 "type": "true_false",
                 "kind": "detail",
-                "statement_fi": "Omaa nimeä ei tarvitse laittaa vaatteisiin.",
-                "answer": true,
-                "trap": "opposite",
-                "why_uk": "На одязі вже є номер, тож мітки з іменем не потрібні.",
-                "evidence_fi": "Nimilappuja ei tarvitse ommella"
+                "statement_fi": "Uusia työvaatteita sovitetaan pukuhuoneessa.",
+                "answer": false,
+                "trap": "word",
+                "why_uk": "Приміряють у кімнаті для кави («kahvihuone»). Біля роздягальні лишають брудний одяг.",
+                "evidence_fi": "Sovita uusia vaatteita torstaina 16.9. kahvihuoneessa."
               },
               {
                 "id": "kt-kuusi-1b-4",
                 "type": "true_false",
                 "kind": "detail",
-                "statement_fi": "Rikkinäinen paita jätetään siniseen säkkiin.",
-                "answer": false,
-                "trap": "word",
-                "why_uk": "Синій мішок — для брудного одягу, порваний кладуть у червоний.",
-                "evidence_fi": "laita se punaiseen säkkiin"
+                "statement_fi": "Rikkinäisistä työvaatteista huolehtii pesula.",
+                "answer": true,
+                "trap": "opposite",
+                "why_uk": "Порваний одяг кладуть у червоний мішок, а пральня його лагодить або надсилає новий.",
+                "evidence_fi": "Pesula korjaa sen tai lähettää uuden."
               }
             ]
           },
@@ -5045,42 +5045,42 @@
                 {
                   "id": "kt-kuusi-2b-1",
                   "type": "true_false",
-                  "kind": "inference",
-                  "statement_fi": "Auton voi siirtää vielä keskiviikkona kello kahdeksan.",
-                  "answer": false,
+                  "kind": "detail",
+                  "statement_fi": "Lumi viedään samana päivänä pois kahdelta kadulta.",
+                  "answer": true,
                   "trap": "word",
-                  "why_uk": "Роботи починаються о сьомій, і до того часу машини вже не має бути.",
-                  "evidence_fi": "Siirrä autosi toiselle kadulle ennen töiden alkua."
+                  "why_uk": "У середу прибирають сніг і з Койвукату, і з Леппякату.",
+                  "evidence_fi": "Koivukadun ja Leppäkadun lumet viedään pois keskiviikkona 27.1."
                 },
                 {
                   "id": "kt-kuusi-2b-2",
                   "type": "true_false",
-                  "kind": "detail",
-                  "statement_fi": "Kadulle jätetystä autosta tulee kuluja.",
+                  "kind": "inference",
+                  "statement_fi": "Auto saa olla kadulla vielä keskiviikkona kello kuusi aamulla.",
                   "answer": true,
-                  "trap": "opposite",
-                  "why_uk": "Машину перевезуть, і власник отримає рахунок приблизно на 150 євро.",
-                  "evidence_fi": "Siirrosta tulee omistajalle noin 150 euron lasku."
+                  "trap": "word",
+                  "why_uk": "Роботи починаються в середу о сьомій, а машину треба переставити до їхнього початку. О шостій ще не пізно.",
+                  "evidence_fi": "Siirrä autosi toiselle kadulle ennen töiden alkua."
                 },
                 {
                   "id": "kt-kuusi-2b-3",
                   "type": "true_false",
                   "kind": "detail",
-                  "statement_fi": "Jalkakäytävä on suljettu töiden ajan.",
+                  "statement_fi": "Liikennemerkit tuodaan kadulle päivää ennen töitä.",
                   "answer": false,
-                  "trap": "opposite",
-                  "why_uk": "Тротуаром можна ходити весь час, лише подалі від машин.",
-                  "evidence_fi": "Jalkakäytävällä saa kulkea koko ajan"
+                  "trap": "word",
+                  "why_uk": "Знаки з'являються за два дні до робіт, тобто вже в понеділок.",
+                  "evidence_fi": "Liikennemerkit tuodaan paikalle kaksi päivää aikaisemmin."
                 },
                 {
                   "id": "kt-kuusi-2b-4",
                   "type": "true_false",
                   "kind": "detail",
-                  "statement_fi": "Sään vuoksi työt voivat alkaa päivää myöhemmin.",
-                  "answer": true,
-                  "trap": "opposite",
-                  "why_uk": "Якщо вночі сильно засніжить, роботи перенесуть на четвер.",
-                  "evidence_fi": "työt siirtyvät torstaihin"
+                  "statement_fi": "Auton siirtäminen maksaa omistajalle alle sata euroa.",
+                  "answer": false,
+                  "trap": "word",
+                  "why_uk": "Рахунок за перевезення — близько 150 євро, тобто більше ніж сто.",
+                  "evidence_fi": "Siirrosta tulee omistajalle noin 150 euron lasku."
                 }
               ]
             },
@@ -5241,8 +5241,8 @@
       },
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-lukeminen",
-        "content_hash": "sha256:b594bdc2f9204fbe1d9c6a335155a0d8ce499ab65550bca5c50c68753cecac81"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:04729f075def7ff1537bdbedfeec2a5c8c6dbbb66b67696a79d81164e499b536"
       }
     }
   ]

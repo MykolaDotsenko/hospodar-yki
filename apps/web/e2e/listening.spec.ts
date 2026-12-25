@@ -392,11 +392,11 @@ test("first answers are honest evidence: the options are shown in a fixed per-qu
   shownFirst.forEach((chosen, i) => expect(verdicts[i]).toBe(chosen.trim() === keys[i]!.trim() ? "Правильно" : "Ще не так"));
 });
 
-/** The ends of the parts of «Muuttunut bussireitti», from its own subtitle file: cues 3, 7 and 9 (the fourth part runs to the end). */
+/** The ends of the parts of «Muuttunut bussireitti», from its own subtitle file: cues 5, 7 and 10 (the fourth part runs to the end). */
 const busPartEnds = (): number[] => {
   const raw = readFileSync(new URL("../../../assets/audio/long/b1/b1long-04-muuttunut-bussireitti.vtt", import.meta.url), "utf8");
   const ends = [...raw.matchAll(/--> (\d\d):(\d\d):(\d\d)\.(\d\d\d)/g)].map(m => Number(m[1]) * 3600 + Number(m[2]) * 60 + Number(m[3]) + Number(m[4]) / 1000);
-  return [ends[2]!, ends[6]!, ends[8]!];
+  return [ends[4]!, ends[6]!, ends[9]!];
 };
 /** The player reports this position (as a real playback would on its way): works the same in every browser, with no decoding. */
 const reach = (page: Page, seconds: number) => page.locator("audio").evaluate((a, t) => {

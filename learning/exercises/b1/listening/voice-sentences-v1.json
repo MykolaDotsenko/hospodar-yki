@@ -27,55 +27,55 @@
       "items": [
         {
           "text_fi": "Koska alueen sisäiset linja-autot ovat usein täysiä, on suositeltavaa ostaa lippu muutama päivä etukäteen.",
-          "question_fi": "Mitä matkustajalle neuvotaan?",
+          "question_fi": "Mitä matkoja neuvo koskee?",
           "options_fi": [
-            "Osta lippu ajoissa.",
-            "Osta lippu kuljettajalta.",
-            "Valitse juna bussin sijaan."
+            "Bussimatkoja yhdellä alueella.",
+            "Pitkiä bussimatkoja maan halki.",
+            "Yöjunia kaupunkien välillä."
           ],
           "correct_index": 0,
           "gap_fi": "muutama päivä etukäteen",
           "translation_uk": "Автобуси в межах цього району часто переповнені, тож квиток радять купувати за кілька днів наперед.",
-          "why_uk": "«On suositeltavaa» — радять, рекомендують. «Muutama päivä etukäteen» — за кілька днів наперед."
+          "why_uk": "«Alueen sisäiset linja-autot» — автобуси в межах одного району. Саме вони часто переповнені, тож квиток радять («on suositeltavaa») купувати наперед."
         },
         {
           "text_fi": "Yli kahdesta matkustajasta peritään lisämaksu, joten vaihtoehto saattaa olla tarpeettoman kallis.",
-          "question_fi": "Milloin joutuu maksamaan enemmän?",
+          "question_fi": "Kenelle vaihtoehto tulee kalliiksi?",
           "options_fi": [
-            "Kun matkustaa yksin.",
-            "Kun matka kestää yli kaksi tuntia.",
-            "Kun matkustajia on yli kaksi."
+            "Yksin matkustavalle.",
+            "Kahdelle ystävälle.",
+            "Kolmen hengen ryhmälle."
           ],
           "correct_index": 2,
           "gap_fi": "peritään lisämaksu",
           "translation_uk": "Якщо пасажирів більше ніж двоє, беруть доплату, тож цей варіант може виявитися невиправдано дорогим.",
-          "why_uk": "«Peritään» — пасив: стягують, беруть. «Yli kahdesta matkustajasta» — з більш ніж двох пасажирів."
+          "why_uk": "Доплату беруть з більш ніж двох пасажирів: «yli kahdesta matkustajasta», тобто вже з трьох. «Peritään» — пасив: стягують, беруть."
         },
         {
           "text_fi": "Nykyään lentomatkoja varataan harvoin suoraan lentoyhtiöltä ennen kuin ensin etsitään ja verrataan hintoja.",
-          "question_fi": "Mitä useimmat tekevät ennen lennon varaamista?",
+          "question_fi": "Mikä on nykyään harvinaista?",
           "options_fi": [
-            "Soittavat lentoyhtiöön.",
-            "Etsivät halvinta lentoa.",
-            "Kysyvät neuvoa ystäviltä."
+            "Etsiä halpaa lentoa netistä.",
+            "Varata heti lentoyhtiöltä.",
+            "Lentää lomalle ulkomaille."
           ],
           "correct_index": 1,
           "gap_fi": "verrataan hintoja",
           "translation_uk": "Тепер авіаквитки рідко бронюють прямо в авіакомпанії, не пошукавши й не порівнявши спершу ціни.",
-          "why_uk": "«Harvoin … ennen kuin» — рідко, поки спершу не. «Verrataan» — порівнюють."
+          "why_uk": "«Harvoin … ennen kuin» — рідко, поки спершу не: мало хто бронює прямо в авіакомпанії, не порівнявши цін. Шукати дешевше — якраз звична річ."
         },
         {
           "text_fi": "Kaikki muutokset ja pyynnöt tulisi kuitenkin ohjata ensin matkatoimiston kautta eikä suoraan hotelliin.",
-          "question_fi": "Kenelle kerrotaan ensin, jos varaus muuttuu?",
+          "question_fi": "Mihin muutoksesta ilmoitetaan?",
           "options_fi": [
-            "Hotellille.",
-            "Lentoyhtiölle.",
-            "Matkatoimistolle."
+            "Hotelliin eikä matkatoimistoon.",
+            "Sekä hotelliin että matkatoimistoon.",
+            "Matkatoimistoon eikä hotelliin."
           ],
           "correct_index": 2,
           "gap_fi": "tulisi kuitenkin ohjata",
           "translation_uk": "Однак усі зміни й прохання слід спершу передавати через турагентство, а не прямо в готель.",
-          "why_uk": "«Tulisi … ohjata» — слід би спрямовувати. «Kautta» з родовим відмінком — через: «matkatoimiston kautta»."
+          "why_uk": "«Matkatoimiston kautta eikä suoraan hotelliin» — через турагентство, а не прямо в готель. «Kautta» — через, з родовим відмінком."
         }
       ],
       "say": [
@@ -86,16 +86,16 @@
         "items": [
           {
             "text_fi": "Yöjunissa konduktööri saattaa kerätä passit, jotta untasi ei tarvitse häiritä.",
-            "question_fi": "Miksi konduktööri voi ottaa passin?",
+            "question_fi": "Mitä passille voi tapahtua yöjunassa?",
             "options_fi": [
-              "Jotta matkustaja ei hukkaa passiaan.",
-              "Jotta matkustaja saa nukkua rauhassa.",
-              "Jotta rajatarkastus sujuu yöllä nopeammin."
+              "Se tarkistetaan keskellä yötä.",
+              "Se otetaan matkustajalta talteen.",
+              "Se tarkistetaan ennen nousua junaan."
             ],
             "correct_index": 1,
             "gap_fi": "ei tarvitse häiritä",
             "translation_uk": "У нічних потягах провідник може зібрати паспорти, щоб потім не довелося тебе будити.",
-            "why_uk": "«Jotta» — щоб. «Untasi ei tarvitse häiritä» — твій сон не треба порушувати."
+            "why_uk": "Провідник може зібрати паспорти («kerätä passit»), щоб уночі нікого не будити. «Jotta» — щоб."
           },
           {
             "text_fi": "Kaikissa tapauksissa varaus tulee tehdä puhelimitse suoraan lentoyhtiön kanssa.",
@@ -114,8 +114,8 @@
       },
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-voices",
-        "content_hash": "sha256:09846776db5154408f80c045877db80074b11af6f7991ac3893f1cbe1b45b275"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:14b27e902608b440feb82564e6cda09cb2559b1fbb78d67c17c4e72f8284fc60"
       }
     },
     {
@@ -127,55 +127,55 @@
       "items": [
         {
           "text_fi": "Opiskelijaviisumeita koskevat yleensä eri vaatimukset ja erilaiset hakuprosessit kuin turisti- ja työviisumeja.",
-          "question_fi": "Mitä opiskelijaviisumista sanotaan?",
+          "question_fi": "Mitä viisumien hakemisesta sanotaan?",
           "options_fi": [
-            "Sen saa nopeammin ja helpommin kuin turistiviisumin.",
-            "Sitä ei haeta samalla tavalla kuin turistiviisumia.",
-            "Sitä ei tarvita lyhyttä kurssia varten."
+            "Työ- ja opiskelijaviisumia haetaan samalla tavalla.",
+            "Opiskelijan viisumia haetaan toisin kuin muita.",
+            "Turistin viisumia haetaan toisin kuin muita."
           ],
           "correct_index": 1,
           "gap_fi": "eri vaatimukset",
           "translation_uk": "Для студентських віз зазвичай діють інші вимоги й інший порядок подання заяви, ніж для туристичних і робочих.",
-          "why_uk": "«Koskea» з партитивом — стосуватися: «opiskelijaviisumeita». «Hakuprosessi» — порядок подання заяви, від «hakea»."
+          "why_uk": "Для студентської візи вимоги й порядок подання інші, ніж для туристичної та робочої: «eri … kuin turisti- ja työviisumeja». «Koskea» з партитивом — стосуватися; «hakuprosessi» — порядок подання заяви."
         },
         {
           "text_fi": "Sopusointu työpaikalla on ehdottoman tärkeää. Henkilökohtaisten saavutusten sijaan korostetaan ryhmätyötä.",
-          "question_fi": "Mitä työpaikalla pidetään tärkeänä?",
+          "question_fi": "Mikä sopii tällaiselle työpaikalle huonoimmin?",
           "options_fi": [
-            "Yhdessä tekemistä.",
-            "Omaa uraa ja saavutuksia.",
-            "Nopeaa työtahtia."
+            "Riitely työkaverin kanssa.",
+            "Myöhästyminen palaverista.",
+            "Kovin pitkä kahvitauko."
           ],
           "correct_index": 0,
           "gap_fi": "korostetaan ryhmätyötä",
           "translation_uk": "Злагода на роботі надзвичайно важлива. Наголос роблять не на особистих досягненнях, а на командній роботі.",
-          "why_uk": "«Saavutusten sijaan» — замість досягнень. «Korostetaan» — наголошують."
+          "why_uk": "«Sopusointu» — злагода, і вона тут «ehdottoman tärkeää» — надзвичайно важлива, тож найбільше шкодить сварка. «Saavutusten sijaan» — замість досягнень."
         },
         {
           "text_fi": "Luokkaretket ovat tärkeä osa opetusta. Usein opettaja haluaisi viedä oppilaat paikkoihin, mihin ei pääse linja-autolla.",
           "question_fi": "Mikä luokkaretkissä on vaikeaa?",
           "options_fi": [
-            "Oppilaat eivät halua lähteä.",
-            "Retket maksavat kouluille liikaa.",
-            "Kaikkialle ei pääse bussilla."
+            "Löytää kaikkia kiinnostava paikka.",
+            "Löytää sopiva päivä koulutyön keskeltä.",
+            "Päästä perille toivottuun paikkaan."
           ],
           "correct_index": 2,
           "gap_fi": "tärkeä osa opetusta",
           "translation_uk": "Екскурсії з класом — важлива частина навчання. Учитель часто хотів би повезти учнів туди, куди автобусом не дістатися.",
-          "why_uk": "«Päästä» — потрапити, дістатися: «ei pääse». Чим? Адесив: «linja-autolla»."
+          "why_uk": "Учитель хотів би повезти учнів туди, «mihin ei pääse linja-autolla» — куди не дістатися автобусом. «Päästä» — потрапити, дістатися."
         },
         {
           "text_fi": "Tyypillisesti näihin opetusohjelmiin osallistumisesta peritään kurssimaksu.",
-          "question_fi": "Onko opetus ilmaista?",
+          "question_fi": "Mistä joutuu yleensä maksamaan?",
           "options_fi": [
-            "On, kaikille.",
-            "Ei yleensä.",
-            "On, mutta vain opiskelijoille."
+            "Jaettavista kirjoista.",
+            "Opetukseen osallistumisesta.",
+            "Ilmoittautumisen perumisesta."
           ],
           "correct_index": 1,
           "gap_fi": "peritään kurssimaksu",
           "translation_uk": "Зазвичай за участь у цих навчальних програмах беруть плату за курс.",
-          "why_uk": "«Tyypillisesti» — зазвичай. «Periä» з елативом (-sta) — брати плату за щось: «osallistumisesta»."
+          "why_uk": "«Periä» з елативом (-sta) — брати плату за щось: «osallistumisesta», за участь. «Tyypillisesti» — зазвичай."
         }
       ],
       "say": [
@@ -186,36 +186,36 @@
         "items": [
           {
             "text_fi": "Matkustaminen ja oppiminen on yhä suositumpi vaihtoehto välivuotta suunnittelevien parissa.",
-            "question_fi": "Ketkä haluavat entistä useammin matkustaa ja oppia samalla?",
+            "question_fi": "Mitä välivuotta suunnitteleva haluaa entistä useammin?",
             "options_fi": [
-              "Välivuotta suunnittelevat.",
-              "Eläkkeelle jääneet.",
-              "Työtä etsivät."
+              "Nähdä maailmaa ja opiskella.",
+              "Tehdä työtä ja säästää rahaa.",
+              "Levätä ja miettiä tulevaisuutta."
             ],
             "correct_index": 0,
             "gap_fi": "yhä suositumpi vaihtoehto",
             "translation_uk": "Подорожувати й водночас учитися — дедалі популярніший варіант серед тих, хто планує рік перерви.",
-            "why_uk": "«Yhä» з вищим ступенем — дедалі: «yhä suositumpi», дедалі популярніший. «Välivuosi» — рік перерви в навчанні."
+            "why_uk": "«Matkustaminen ja oppiminen» — подорожі разом із навчанням. «Yhä» з вищим ступенем — дедалі; «välivuosi» — рік перерви в навчанні."
           },
           {
             "text_fi": "Kurssilla käydään yleensä läpi kaikki tässä käsitellyt aiheet paljon yksityiskohtaisemmin ja yleensä yhdistettynä käytännön kokemukseen.",
-            "question_fi": "Miten aiheita käsitellään kurssilla?",
+            "question_fi": "Mitä kurssin opetukseen yleensä kuuluu?",
             "options_fi": [
-              "Lyhyesti ja vain teoriassa.",
-              "Itsenäisesti verkossa, omassa tahdissa.",
-              "Perusteellisesti ja itse tekemällä."
+              "Kirjallinen koe kurssin lopussa.",
+              "Aiheita, joita tässä ei käsitellä.",
+              "Harjoittelua oikeissa tilanteissa."
             ],
             "correct_index": 2,
             "gap_fi": "käytännön kokemukseen",
             "translation_uk": "На курсі зазвичай розглядають усі згадані тут теми набагато докладніше й здебільшого разом із практикою.",
-            "why_uk": "«Käydä läpi» — розглядати, проходити (тему). «Yhdistettynä» з ілативом — у поєднанні з чимось: «kokemukseen»."
+            "why_uk": "Теми ті самі, що й тут («tässä käsitellyt aiheet»), але докладніше й разом із практикою. «Yhdistettynä» з ілативом — у поєднанні з чимось; «käydä läpi» — розглядати."
           }
         ]
       },
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-voices",
-        "content_hash": "sha256:001fbfb4527f03faa5d768a768dd0f8ad47a97a95895384e1fabd807a232ab5d"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:39eb2914e2bafa3f46b4d13ecd48c16fbb67a9cef5efa264f0970bc4da5ced76"
       }
     },
     {
@@ -227,55 +227,55 @@
       "items": [
         {
           "text_fi": "Yleisin syy talvionnettomuuksille on teiden, jalkakäytävien ja erityisesti portaiden liukkaus.",
-          "question_fi": "Miksi talvella sattuu onnettomuuksia?",
+          "question_fi": "Kenelle talvi on lauseen mukaan vaarallinen?",
           "options_fi": [
-            "Koska on pimeää.",
-            "Koska ajetaan liian kovaa.",
-            "Koska on liukasta."
+            "Järven jäällä kulkeville.",
+            "Pimeässä ajaville.",
+            "Kadulla käveleville."
           ],
           "correct_index": 2,
           "gap_fi": "erityisesti portaiden",
           "translation_uk": "Найчастіша причина зимових нещасних випадків — слизькі дороги, тротуари й особливо сходи.",
-          "why_uk": "«Liukkaus» — слизькість, від «liukas». Що слизьке — у родовому: «teiden, jalkakäytävien, portaiden»."
+          "why_uk": "Названо дороги, тротуари («jalkakäytävien») і сходи — саме там ходять пішки. «Liukkaus» — слизькість, від «liukas»; про темряву не йдеться."
         },
         {
           "text_fi": "Joillakin alueilla riittää, että vettä keitetään yhden minuutin ajan, toisilla alueilla tarvitaan useita minuutteja.",
-          "question_fi": "Kuinka kauan vettä pitää keittää?",
+          "question_fi": "Mistä veden keittoaika riippuu?",
           "options_fi": [
-            "Aina yhden minuutin.",
-            "Se riippuu paikasta.",
-            "Se riippuu veden määrästä."
+            "Veden määrästä.",
+            "Paikasta, jossa ollaan.",
+            "Veden lämpötilasta."
           ],
           "correct_index": 1,
           "gap_fi": "Joillakin alueilla riittää",
           "translation_uk": "В одних місцевостях досить кип'ятити воду одну хвилину, в інших потрібно кілька хвилин.",
-          "why_uk": "«Riittää, että…» — досить, щоб… «Minuutin ajan» — протягом хвилини."
+          "why_uk": "В одних місцевостях досить хвилини, в інших («toisilla alueilla») треба кілька. «Riittää, että…» — досить, щоб…"
         },
         {
           "text_fi": "Voin kuumetta ja kipeää kurkkua lukuun ottamatta hyvin ja olen tarpeeksi hyvässä kunnossa pystyäkseni huolehtimaan töistäni etänä.",
-          "question_fi": "Miten puhuja voi?",
+          "question_fi": "Mitä puhuja aikoo tehdä?",
           "options_fi": [
-            "Hän on vähän sairas mutta jaksaa tehdä töitä.",
-            "Hän on niin sairas, ettei jaksa nousta sängystä.",
-            "Hän on jo aivan terve."
+            "Hoitaa työnsä kotoa käsin.",
+            "Levätä, kunnes on terve.",
+            "Mennä tänään työpaikalle."
           ],
           "correct_index": 0,
           "gap_fi": "kuumetta ja kipeää kurkkua",
           "translation_uk": "Якщо не зважати на температуру й біль у горлі, почуваюся добре й маю досить сил, щоб виконувати свою роботу віддалено.",
-          "why_uk": "«Lukuun ottamatta» з партитивом — окрім, за винятком. «Etänä» — віддалено."
+          "why_uk": "Він чи вона має досить сил, щоб працювати «etänä» — віддалено. «Lukuun ottamatta» з партитивом — окрім, за винятком."
         },
         {
           "text_fi": "Nauti alkoholijuomia kohtuudella. Alkoholi vaikuttaa kaikkiin eri tavalla, ja on tärkeää tuntea omat rajasi.",
           "question_fi": "Mikä neuvo alkoholista annetaan?",
           "options_fi": [
-            "Älä juo alkoholia lainkaan.",
-            "Älä juo liikaa.",
-            "Älä juo tyhjään vatsaan."
+            "Syö jotain ennen juomista.",
+            "Opi, paljonko itse kestät.",
+            "Juo välillä lasillinen vettä."
           ],
           "correct_index": 1,
           "gap_fi": "tuntea omat rajasi",
           "translation_uk": "Уживай алкогольні напої помірно. Алкоголь діє на всіх по-різному, тож важливо знати свою межу.",
-          "why_uk": "«Vaikuttaa» з ілативом — впливати на: «kaikkiin». «Kohtuudella» — помірно."
+          "why_uk": "Радять знати свою межу, бо алкоголь діє на всіх по-різному. «Vaikuttaa» — з ілативом: «kaikkiin». «Kohtuudella» — помірно. Про їжу й воду не йдеться."
         }
       ],
       "say": [
@@ -286,36 +286,36 @@
         "items": [
           {
             "text_fi": "Ensinnäkin valaisimen katkaisijan pitää olla pois päältä tai johto irrotettuna.",
-            "question_fi": "Mitä pitää tehdä ensin?",
+            "question_fi": "Mitä laitetta ohje koskee?",
             "options_fi": [
-              "Vaihtaa valaisimeen uusi johto.",
-              "Puhdistaa valaisin.",
-              "Katkaista valaisimesta virta."
+              "Uunia.",
+              "Pesukonetta.",
+              "Lamppua."
             ],
             "correct_index": 2,
             "gap_fi": "pois päältä",
             "translation_uk": "По-перше, вимикач світильника має бути вимкнений або шнур від'єднаний.",
-            "why_uk": "«Pois päältä» — вимкнений; «päällä» — увімкнений."
+            "why_uk": "«Valaisin» — світильник, від «valaista». «Pois päältä» — вимкнений; «päällä» — увімкнений."
           },
           {
             "text_fi": "Paikalliset viranomaiset kehottavat tehtaan lähellä asuvia pysymään sisätiloissa, sammuttamaan ilmastointilaitteet ja välttämään hanaveden juomista.",
-            "question_fi": "Mitä tehtaan lähellä asuvien pitää tehdä?",
+            "question_fi": "Mitä ilmastoinnista ja hanaveden juomisesta sanotaan?",
             "options_fi": [
-              "Jäädä kotiin.",
-              "Lähteä heti kotoa.",
-              "Juoda paljon vettä."
+              "Molempia pitää välttää.",
+              "Ilmastointi sopii, juominen ei.",
+              "Juominen sopii, ilmastointi ei."
             ],
             "correct_index": 0,
             "gap_fi": "pysymään sisätiloissa",
             "translation_uk": "Місцева влада закликає тих, хто живе біля заводу, залишатися в приміщенні, вимкнути кондиціонери й не пити води з крана.",
-            "why_uk": "«Kehottaa» — закликати: кого — партитив («asuvia»), що робити — форма «-maan/-mään»: «pysymään, sammuttamaan, välttämään»."
+            "why_uk": "Кондиціонери закликають вимкнути («sammuttamaan»), а воду з крана не пити («välttämään»). «Kehottaa» — закликати: далі форма «-maan/-mään»."
           }
         ]
       },
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-voices",
-        "content_hash": "sha256:df9c2572e9f0eb85df00b53e212a8817b0902115fc7115d9aed299dde967c721"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:4aea16b463f67677b89007e6caa7f461a4a1758615ee12879de8e944bec6d169"
       }
     },
     {
@@ -327,55 +327,55 @@
       "items": [
         {
           "text_fi": "Suomi on erinomainen veneilykohde. Tuhansien järvien maassa on myös tuhansia saaria, sekä järvissä että rannikon saaristoissa.",
-          "question_fi": "Mitä Suomesta kerrotaan?",
+          "question_fi": "Miksi Suomeen kannattaa matkustaa?",
           "options_fi": [
-            "Siellä on hyvä veneillä.",
-            "Siellä on hyvä kalastaa.",
-            "Siellä on hyvä vaeltaa."
+            "Veneellä pääsee monenlaisille vesille.",
+            "Järvistä saa paljon hyvää kalaa.",
+            "Rannikolla on hienoja uimarantoja."
           ],
           "correct_index": 0,
           "gap_fi": "tuhansia saaria",
           "translation_uk": "Фінляндія — чудове місце для подорожей на човні. У країні тисяч озер є й тисячі островів — і на озерах, і в архіпелагах біля узбережжя.",
-          "why_uk": "«Sekä … että» — і…, і…: і в озерах, і біля узбережжя. «Tuhansia saaria» — тисячі островів, партитив множини."
+          "why_uk": "«Veneilykohde» — місце для подорожей на човні. «Sekä … että» — і…, і…: і на озерах, і біля узбережжя."
         },
         {
           "text_fi": "Patikointi on ulkoilmaharraste, joka koostuu kävelystä luonnonympäristössä, usein vaellusreiteillä.",
-          "question_fi": "Mitä tässä harrastuksessa tehdään?",
+          "question_fi": "Mikä sopii kuvattuun harrastukseen?",
           "options_fi": [
-            "Pyöräillään metsässä.",
-            "Kävellään luonnossa.",
-            "Juostaan kilpaa."
+            "Juoksulenkki kaupungin puistossa.",
+            "Kävelyretki kansallispuistossa.",
+            "Kalastusretki järven rannalla."
           ],
           "correct_index": 1,
           "gap_fi": "usein vaellusreiteillä",
           "translation_uk": "Піший туризм — це заняття на свіжому повітрі: ходіння серед природи, часто туристичними стежками.",
-          "why_uk": "«Koostua» з елативом — складатися з чогось: «kävelystä»."
+          "why_uk": "«Koostua» з елативом — складатися з чогось: «kävelystä luonnonympäristössä», з ходіння серед природи."
         },
         {
           "text_fi": "Biisonit, hirvet, karhut ja melkein kaikki suuret eläimet voivat hyökätä, vaikka ne saattavat näyttää hyvinkin säyseiltä.",
-          "question_fi": "Miksi suurten eläinten lähellä pitää olla varovainen?",
+          "question_fi": "Mistä eläimistä lauseessa varoitetaan?",
           "options_fi": [
-            "Ne pelkäävät ihmistä.",
-            "Ne levittävät ihmisille vaarallisia tauteja.",
-            "Ne käyvät joskus ihmisen kimppuun."
+            "Nälkäisistä petoeläimistä.",
+            "Poikasiaan suojelevista emoista.",
+            "Useimmista suurista lajeista."
           ],
           "correct_index": 2,
           "gap_fi": "voivat hyökätä",
           "translation_uk": "Бізони, лосі, ведмеді й майже всі великі тварини можуть напасти, навіть якщо здаються цілком сумирними.",
-          "why_uk": "«Näyttää» з аблативом — здаватися якимось: «säyseiltä», сумирними."
+          "why_uk": "«Melkein kaikki suuret eläimet» — майже всі великі тварини, навіть лосі. «Näyttää» з аблативом — здаватися якимось: «säyseiltä», сумирними."
         },
         {
           "text_fi": "Alueella asuu myös tavattoman paljon erilaisia eläin- ja lintulajeja.",
-          "question_fi": "Millainen alueen luonto on?",
+          "question_fi": "Mitä alueesta kerrotaan?",
           "options_fi": [
-            "Siellä elää monenlaisia eläimiä.",
-            "Siellä kasvaa harvinaisia kasveja.",
-            "Siellä ei juuri ole eläimiä."
+            "Siellä elää lukuisia lintulajeja.",
+            "Siellä kasvaa harvinaisia puita.",
+            "Siellä asuu hyvin vähän ihmisiä."
           ],
           "correct_index": 0,
           "gap_fi": "tavattoman paljon",
           "translation_uk": "У цій місцевості живе ще й надзвичайно багато різних видів тварин і птахів.",
-          "why_uk": "«Tavattoman» — надзвичайно. Після «paljon» — партитив: «lintulajeja»."
+          "why_uk": "Йдеться про безліч видів тварин і птахів. «Tavattoman» — надзвичайно; після «paljon» — партитив: «lintulajeja»."
         }
       ],
       "say": [
@@ -386,36 +386,36 @@
         "items": [
           {
             "text_fi": "Jäisillä ja lumisilla teillä kitkaa on vähän, etkä voi ajaa samalla tavalla kuin ajaisit asfaltilla.",
-            "question_fi": "Mikä jäisellä tiellä on ongelmana?",
+            "question_fi": "Mihin lumista tietä verrataan?",
             "options_fi": [
-              "Tie on liian kapea.",
-              "Valaistus on huono.",
-              "Renkaiden pito on huono."
+              "Soratiehen.",
+              "Märkään tiehen.",
+              "Asfalttitiehen."
             ],
             "correct_index": 2,
             "gap_fi": "etkä voi ajaa",
             "translation_uk": "На обледенілих і засніжених дорогах зчеплення мале, тож їхати так, як асфальтом, не можна.",
-            "why_uk": "«Kitka» — тертя, зчеплення. «Etkä» — і ти не: «ja» та «et» в одному слові."
+            "why_uk": "На снігу не можна їхати так, як «ajaisit asfaltilla» — їхалося б асфальтом. «Kitka» — тертя, зчеплення; «etkä» — і ти не: «ja» та «et» в одному слові."
           },
           {
             "text_fi": "Lumisade tai tuulessa lentävä lumi sekä ajoneuvon ikkunoihin kertynyt kosteus tai jää saattavat myös heikentää näkyvyyttä.",
-            "question_fi": "Miksi autosta näkee huonosti?",
+            "question_fi": "Mikä voi haitata kuljettajaa?",
             "options_fi": [
-              "Pimeän tien takia.",
-              "Lumen ja kosteiden ikkunoiden takia.",
-              "Vastaantulevien autojen valojen takia."
+              "Matalalta paistava aurinko.",
+              "Märkä tai jäinen ikkuna.",
+              "Muiden autojen kirkkaat valot."
             ],
             "correct_index": 1,
             "gap_fi": "heikentää näkyvyyttä",
             "translation_uk": "Снігопад або гнаний вітром сніг, а також волога чи лід на вікнах автомобіля теж можуть погіршувати видимість.",
-            "why_uk": "«Näkyvyys» — видимість, від «näkyä». «Heikentää» — послаблювати, погіршувати."
+            "why_uk": "Названо сніг і вологу чи лід на вікнах: «ikkunoihin kertynyt kosteus tai jää». «Näkyvyys» — видимість, від «näkyä»."
           }
         ]
       },
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-voices",
-        "content_hash": "sha256:e4adbe3686c9f9a86a3f9e2067272593fb28866cc584e9c6f9de27b482732ad5"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:ae5f245cdc1bf7029e1bff13a734e2378bbad2b49a420c257422500ee7e99545"
       }
     },
     {
@@ -427,55 +427,55 @@
       "items": [
         {
           "text_fi": "Jos kuvan ottaminen jostakin ei ole sallittua, videon kuvaamista ei pidä edes harkita.",
-          "question_fi": "Milloin videota ei saa kuvata?",
+          "question_fi": "Mitä videokuvaamisesta sanotaan?",
           "options_fi": [
-            "Kun esitys on alkanut.",
-            "Kun valokuvaaminen on kielletty.",
-            "Kun paikalla on lapsia."
+            "Se käy, vaikka valokuvia ei saa ottaa.",
+            "Valokuvauskielto koskee sitäkin.",
+            "Siihen pitää pyytää erikseen lupa."
           ],
           "correct_index": 1,
           "gap_fi": "ei ole sallittua",
           "translation_uk": "Якщо фотографувати щось не дозволено, про відеозйомку не варто й думати.",
-          "why_uk": "«Sallittu» — дозволений. «Ei pidä edes harkita» — не варто навіть розглядати."
+          "why_uk": "Де не можна фотографувати, там про відео «ei pidä edes harkita» — не варто навіть думати. «Sallittu» — дозволений."
         },
         {
           "text_fi": "Joillakin festivaaleilla on erillisiä leirintäalueita lapsiperheille.",
-          "question_fi": "Mitä perheille on tarjolla?",
+          "question_fi": "Mitä lapsiperheille on joskus tarjolla?",
           "options_fi": [
             "Halvempia lippuja.",
-            "Ohjelmaa lapsille joka päivä.",
+            "Omia esityksiä.",
             "Omia telttapaikkoja."
           ],
           "correct_index": 2,
           "gap_fi": "erillisiä leirintäalueita",
           "translation_uk": "На деяких фестивалях для сімей з дітьми є окремі зони кемпінгу.",
-          "why_uk": "«Joillakin festivaaleilla» — на деяких фестивалях. «Erillinen» — окремий."
+          "why_uk": "«Erillinen» — окремий: для сімей є свої зони з наметами. «Joillakin festivaaleilla» — на деяких фестивалях."
         },
         {
           "text_fi": "Sanomattakin on selvää, että jos osaat jotakin romaanista kieltä, niin portugalin oppiminen on helpompaa.",
-          "question_fi": "Kenen on helpompi oppia portugalia?",
+          "question_fi": "Sukulaiskieli auttaa portugalin oppimisessa. Miten varma puhuja on tästä?",
           "options_fi": [
-            "Sen, joka osaa jotakin sukulaiskieltä.",
-            "Sen, joka on asunut Portugalissa.",
-            "Sen, joka aloittaa lapsena."
+            "Hän ei epäile sitä lainkaan.",
+            "Hän pitää sitä mahdollisena.",
+            "Hän epäilee sitä hieman."
           ],
           "correct_index": 0,
           "gap_fi": "Sanomattakin on selvää",
           "translation_uk": "Зрозуміло й без слів: якщо знаєш якусь романську мову, вивчити португальську легше.",
-          "why_uk": "«Sanomattakin on selvää» — і без слів зрозуміло; «-matta» означає «без цієї дії»: «sanomatta» — не кажучи."
+          "why_uk": "«Sanomattakin on selvää» — і без слів зрозуміло: сумніву немає. «-matta» означає «без цієї дії»: «sanomatta» — не кажучи."
         },
         {
           "text_fi": "Jos haluat olla tapahtumien lähellä, sinun tarvitsee saapua ajoissa paikalle saadaksesi leirintäpaikan läheltä musiikkia.",
-          "question_fi": "Miten saa hyvän leirintäpaikan?",
+          "question_fi": "Mitä aikaisin tuleva voi saada?",
           "options_fi": [
-            "Maksamalla enemmän.",
-            "Varaamalla netistä.",
-            "Tulemalla aikaisin."
+            "Halvemman lipun portilta.",
+            "Rauhallisen kohdan metsän reunasta.",
+            "Telttapaikan esiintymislavan läheltä."
           ],
           "correct_index": 2,
           "gap_fi": "saapua ajoissa paikalle",
           "translation_uk": "Якщо хочеш бути ближче до подій, треба приїхати завчасно, щоб отримати місце для намету поближче до музики.",
-          "why_uk": "«Saadaksesi» — щоб тобі дісталося, замість «jotta saat». У ствердженні звичайно кажуть «sinun pitää»; «tarvitsee» — здебільшого в запереченні: «ei tarvitse»."
+          "why_uk": "Хто приїде завчасно, отримає місце «läheltä musiikkia» — ближче до музики. «Saadaksesi» — щоб тобі дісталося, замість «jotta saat». У ствердженні звичайно кажуть «sinun pitää»; «tarvitsee» — здебільшого в запереченні."
         }
       ],
       "say": [
@@ -486,36 +486,36 @@
         "items": [
           {
             "text_fi": "Monissa osissa maailmaa vilkuttaminen on ystävällinen ele, joka merkitsee tervehtimistä.",
-            "question_fi": "Mitä tämä ele usein tarkoittaa?",
+            "question_fi": "Mitä vilkuttamisesta sanotaan?",
             "options_fi": [
-              "Kiitosta.",
-              "Tervehdystä.",
-              "Avunpyyntöä."
+              "Se voi loukata ihmisiä.",
+              "Sillä tervehditään eri maissa.",
+              "Se ymmärretään joka maassa."
             ],
             "correct_index": 1,
             "gap_fi": "Monissa osissa maailmaa",
             "translation_uk": "У багатьох частинах світу махати рукою — це дружній жест, який означає вітання.",
-            "why_uk": "«Vilkuttaa» — махати рукою. «Merkitä» — означати."
+            "why_uk": "«Vilkuttaa» — махати рукою; у багатьох місцях це дружнє вітання. Багато — ще не всюди. «Merkitä» — означати."
           },
           {
             "text_fi": "Siitä huolimatta eri puolilla maailmaa on monia omintakeisia kahvinjuontitapoja, jotka ovat kokemisen arvoisia.",
-            "question_fi": "Mitä kahvista sanotaan?",
+            "question_fi": "Mitä puhuja ehdottaa kahvin ystävälle?",
             "options_fi": [
-              "Sitä juodaan eri maissa eri tavoin.",
-              "Se maistuu kaikkialla melkein samalta.",
-              "Sitä juodaan vuosi vuodelta enemmän."
+              "Tutustumista eri maiden tapoihin.",
+              "Kahvin ostamista matkamuistoksi.",
+              "Kahvin keittämistä itse matkalla."
             ],
             "correct_index": 0,
             "gap_fi": "kokemisen arvoisia",
             "translation_uk": "Попри це, у різних куточках світу є багато своєрідних способів пити каву, які варто спробувати.",
-            "why_uk": "«Arvoinen» з родовим — вартий чогось: «kokemisen arvoisia». «Omintakeinen» — своєрідний."
+            "why_uk": "Різні країни мають своєрідні («omintakeisia») способи пити каву, і їх варто спробувати. «Arvoinen» з родовим — вартий чогось."
           }
         ]
       },
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-voices",
-        "content_hash": "sha256:aafe46d92ce2f793beed9c6e3225680334539a89e7aeef15e019af10e21ee6cb"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:8ae14be44a65c2094a6b37aa8e28b81d61f57bf6acc4650988da078b4246d924"
       }
     },
     {
@@ -527,55 +527,55 @@
       "items": [
         {
           "text_fi": "Vaatimuksiin saattaa kuulua lomakkeen täyttäminen paikallisella poliisiasemalla tai käynti maahanmuuttovirastossa.",
-          "question_fi": "Mitä ihmiseltä voidaan vaatia?",
+          "question_fi": "Missä voi joutua käymään?",
           "options_fi": [
-            "Todistusta työnantajalta.",
-            "Maksua etukäteen.",
-            "Käyntiä virastossa."
+            "Oman maan suurlähetystössä.",
+            "Kaupungin sosiaalitoimistossa.",
+            "Paikkakunnan poliisiasemalla."
           ],
           "correct_index": 2,
           "gap_fi": "lomakkeen täyttäminen",
           "translation_uk": "Серед вимог може бути заповнення бланка в місцевому відділку поліції або візит до міграційної служби.",
-          "why_uk": "«Kuulua» з ілативом — належати до чогось: «vaatimuksiin saattaa kuulua», серед вимог може бути."
+          "why_uk": "Названо місцевий відділок поліції («paikallisella poliisiasemalla») і міграційну службу. «Kuulua» з ілативом — належати до чогось: «vaatimuksiin»."
         },
         {
           "text_fi": "Jokaisella maalla on myös omat lakinsa siitä, mitä pakollisia varusteita autossa tulee olla.",
-          "question_fi": "Mitä varusteita autossa pitää olla?",
+          "question_fi": "Mistä joka maa päättää lauseen mukaan itse?",
           "options_fi": [
-            "Se riippuu maasta.",
-            "Varusteet ovat samat kaikissa maissa.",
-            "Se riippuu auton koosta."
+            "Auton varusteista.",
+            "Ajokortin hinnasta.",
+            "Nopeusrajoituksista."
           ],
           "correct_index": 0,
           "gap_fi": "omat lakinsa",
           "translation_uk": "У кожній країні є й свої закони про те, яке спорядження обов'язково має бути в автомобілі.",
-          "why_uk": "«Tulee olla» — має бути. «Pakollinen» — обов'язковий."
+          "why_uk": "Йдеться про обов'язкове спорядження в авто: «pakollisia varusteita». «Tulee olla» — має бути."
         },
         {
           "text_fi": "Yleisesti ottaen pidemmän ajan viettäminen missä tahansa vieraassa maassa vaatii viisumin hankkimisen etukäteen.",
-          "question_fi": "Milloin viisumi pitää yleensä hankkia, jos aikoo olla ulkomailla pitkään?",
+          "question_fi": "Milloin viisumi yleensä vaaditaan?",
           "options_fi": [
-            "Vasta perillä.",
-            "Ennen matkaa.",
-            "Rajalla."
+            "Kun menee ulkomaille töihin.",
+            "Kun jää maahan pitkäksi aikaa.",
+            "Kun matkustaa maahan usein."
           ],
           "correct_index": 1,
           "gap_fi": "missä tahansa vieraassa maassa",
           "translation_uk": "Загалом, щоб провести довший час у будь-якій чужій країні, треба заздалегідь отримати візу.",
-          "why_uk": "«Yleisesti ottaen» — загалом. «Missä tahansa vieraassa maassa» — у будь-якій чужій країні."
+          "why_uk": "«Pidemmän ajan viettäminen» — довше перебування: саме для нього потрібна віза. «Yleisesti ottaen» — загалом."
         },
         {
           "text_fi": "Tulovero muodostuu eri maissa eri tavoin, ja veroprosentit sekä veroluokat vaihtelevat suuresti maittain.",
-          "question_fi": "Mitä tuloverosta sanotaan?",
+          "question_fi": "Mistä verosta puhutaan?",
           "options_fi": [
-            "Se vaihtelee maasta toiseen.",
-            "Se on suunnilleen sama kaikkialla.",
-            "Se nousee joka vuosi."
+            "Palkasta maksettavasta.",
+            "Ostoksista maksettavasta.",
+            "Asunnosta maksettavasta."
           ],
           "correct_index": 0,
           "gap_fi": "eri maissa eri tavoin",
           "translation_uk": "Прибутковий податок у різних країнах визначають по-різному, а податкові ставки й категорії дуже відрізняються від країни до країни.",
-          "why_uk": "«Maittain» — по країнах, у кожній своє. «Vaihdella» — різнитися, змінюватися."
+          "why_uk": "«Tulovero» — прибутковий податок: «tulot» — доходи, зокрема зарплата. «Maittain» — по країнах, у кожній своє."
         }
       ],
       "say": [
@@ -586,36 +586,36 @@
         "items": [
           {
             "text_fi": "Vaikka kolme ihmistä oli talossa auton törmätessä siihen, kukaan heistä ei loukkaantunut.",
-            "question_fi": "Mitä uutisessa kerrotaan?",
+            "question_fi": "Mitä talossa olleille tapahtui?",
             "options_fi": [
-              "Talo syttyi palamaan.",
-              "Auto ajoi päin taloa.",
-              "Kolme ihmistä loukkaantui."
+              "Yksi loukkaantui lievästi.",
+              "He selvisivät ilman vammoja.",
+              "He ehtivät ulos ajoissa."
             ],
             "correct_index": 1,
             "gap_fi": "kukaan heistä",
             "translation_uk": "Хоча в будинку, коли в нього врізалася машина, було троє людей, ніхто з них не постраждав.",
-            "why_uk": "«Auton törmätessä» — коли машина врізалася: стисла форма замість «kun auto törmäsi»."
+            "why_uk": "Усі троє були в будинку, коли в нього врізалася машина, але ніхто не постраждав. «Auton törmätessä» — стисла форма замість «kun auto törmäsi»."
           },
           {
             "text_fi": "Viranomaisten vahvistettua äänestäjän henkilöllisyyden äänestäjä pudottaa kirjekuoren vaaliuurnaan ja allekirjoittaa äänestysluettelon.",
-            "question_fi": "Mitä tarkistetaan ennen äänestämistä?",
+            "question_fi": "Mihin äänestäjä kirjoittaa nimensä?",
             "options_fi": [
-              "Missä äänestäjä asuu.",
-              "Onko äänestäjä jo äänestänyt.",
-              "Kuka äänestäjä on."
+              "Äänestyslippuun.",
+              "Erilliseen lomakkeeseen.",
+              "Äänestäjien luetteloon."
             ],
             "correct_index": 2,
             "gap_fi": "pudottaa kirjekuoren vaaliuurnaan",
             "translation_uk": "Коли посадовці підтвердять особу виборця, він опускає конверт у виборчу скриньку й розписується в списку виборців.",
-            "why_uk": "«Viranomaisten vahvistettua» — після того як посадовці підтвердили. «Henkilöllisyys» — особа."
+            "why_uk": "«Allekirjoittaa äänestysluettelon» — розписується в списку виборців. «Viranomaisten vahvistettua» — після того як посадовці підтвердили; «henkilöllisyys» — особа."
           }
         ]
       },
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-voices",
-        "content_hash": "sha256:dc5d9830c55394be90c475e65f8b25f83c41bd12cc4688ff50ed99baed89ad34"
+        "round": "2026-12-25-kysymykset",
+        "content_hash": "sha256:f1f4f9621436d97ea59fa6ee911392b647834901ba35e87321037e4332a3adfd"
       }
     }
   ]

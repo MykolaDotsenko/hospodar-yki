@@ -14667,10 +14667,14 @@
         },
         {
           "file": "apps/web/src/content/optionCues.test.ts",
-          "contains": "%s: neither «take the longest» nor «take the shortest» works, and a key is rarely much longer than the rest"
+          "contains": "statements to be judged are true about as often as false, and a sweeping word stands in both"
+        },
+        {
+          "file": "apps/web/src/content/examReview.test.ts",
+          "contains": "a reason explains the question that is asked now, and no two questions of a text or recording rest on the same words (E03-G05)"
         }
       ],
-      "gap": "Guarded are the cues a program can see (length, absolute words, a telling title, the order of the file) over the banks with three written options; the long texts keep their own trap notes. An AI editor solved the changed questions with the text (197 answers, none against the key) and named doubtful options (round 2026-12-23-vaihtoehdot). No learner has answered them: many items can still be guessed from general knowledge — a language model without the text got 98 of 109 on the new wording, 104 of 109 on the old one. 24.12.2026: the ten full sets were tested the same way: without the texts a language model first got 316 of 333 of the choice questions, after the questions were rewritten 216 of 333. The older banks have not been rewritten. 24.12.2026: in «Хід думки» a language model without the texts found 78 of 80 keys, after two rewritings 75 of 80; its sure guesses fell from 41 to 21. The main idea of a reasonable essay can be guessed."
+      "gap": "Guarded are the cues a program can see (length, absolute words, a telling title, the order of the file) over the banks with three written options; the long texts keep their own trap notes. An AI editor solved the changed questions with the text (197 answers, none against the key) and named doubtful options (round 2026-12-23-vaihtoehdot). No learner has answered them: many items can still be guessed from general knowledge — a language model without the text got 98 of 109 on the new wording, 104 of 109 on the old one. 24.12.2026: the ten full sets were tested the same way: without the texts a language model first got 316 of 333 of the choice questions, after the questions were rewritten 216 of 333. 25.12.2026: the older banks (797 questions) were rewritten the same way: without the texts a language model first found 741 keys, 520 of them surely, afterwards 555, 96 of them surely (round 2026-12-25-kysymykset); the main idea of a sensible text stays easy to guess, above all in the reading library (78 of 86). 24.12.2026: in «Хід думки» a language model without the texts found 78 of 80 keys, after two rewritings 75 of 80; its sure guesses fell from 41 to 21. The main idea of a reasonable essay can be guessed."
     },
     {
       "id": "E03-G06",

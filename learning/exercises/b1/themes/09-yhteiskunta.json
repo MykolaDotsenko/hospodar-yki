@@ -15,28 +15,28 @@
     "questions": [
       {
         "type": "single_choice",
-        "prompt_fi": "Pitääkö digitukeen varata aika?",
+        "prompt_fi": "Kuka digitukea antaa?",
         "options": [
-          "Kyllä, verkossa",
-          "Ei tarvitse",
-          "Kyllä, palvelupisteessä"
+          "Kirjaston työntekijät",
+          "Vapaaehtoiset neuvojat",
+          "Tietotekniikan opiskelijat"
         ],
         "correct_index": 1,
-        "explanation_uk": "Чітко сказано «eikä aikaa tarvitse varata etukäteen».",
-        "evidence_fi": "eikä aikaa tarvitse varata etukäteen",
+        "explanation_uk": "Консультують волонтери («vapaaehtoiset»). У бібліотечному пункті обслуговування можна лише дізнатися більше про послугу.",
+        "evidence_fi": "Vapaaehtoiset neuvovat esimerkiksi sähköpostin käytössä",
         "id": "09-yhteiskunta-r-q1"
       },
       {
         "type": "single_choice",
-        "prompt_fi": "Mitä vapaaehtoiset eivät tee?",
+        "prompt_fi": "Minä päivänä digitukea saa?",
         "options": [
-          "He eivät neuvo sähköpostin käytössä",
-          "He eivät selitä sähköisiä lomakkeita",
-          "He eivät hoida asiakkaan pankkiasioita"
+          "Maanantaisin",
+          "Torstaisin",
+          "Tiistaisin"
         ],
         "correct_index": 2,
-        "explanation_uk": "Банківські операції не виконуються.",
-        "evidence_fi": "Palvelussa ei kuitenkaan hoideta asiakkaan pankkiasioita",
+        "explanation_uk": "Цифрова допомога працює щовівторка («tiistaisin»), з 16 до 18.",
+        "evidence_fi": "Digitukea saa tiistaisin kello 16–18",
         "id": "09-yhteiskunta-r-q2"
       }
     ],
@@ -44,8 +44,8 @@
     "kind": "reading_comprehension",
     "editor_check": {
       "schema": "hospodar-editor-check-v1",
-      "round": "2026-12-23-vaihtoehdot",
-      "content_hash": "sha256:4a8754ceefd310bd447b9f52a576532b0931f8d62c9b94cceb4781192da057ff"
+      "round": "2026-12-25-kysymykset",
+      "content_hash": "sha256:2b421c5582aec93ae8a8d54dffee0d745d06e0de6f501642689ffc10a1be8c38"
     }
   },
   "listening": {
@@ -79,28 +79,28 @@
     "questions": [
       {
         "type": "single_choice",
-        "prompt_fi": "Milloin kursseille voi alkaa ilmoittautua?",
+        "prompt_fi": "Mitä neuvontapisteessä voidaan tehdä?",
         "options": [
-          "Ensi maanantaina",
-          "Jo tänään",
-          "Ensi tiistaina"
+          "Näyttää kurssien verkko-osoite",
+          "Ottaa vastaan ilmoittautumisia",
+          "Auttaa lomakkeen täyttämisessä"
         ],
         "correct_index": 0,
-        "explanation_uk": "Реєстрація починається наступного понеділка.",
-        "evidence_fi": "Ilmoittautuminen tehdään verkossa ensi maanantaista alkaen",
+        "explanation_uk": "Працівник може показати адресу сайту. Записуються через інтернет, а з формою допомагають у бібліотеці.",
+        "evidence_fi": "voin näyttää sinulle osoitteen",
         "id": "09-yhteiskunta-l-q1"
       },
       {
         "type": "single_choice",
-        "prompt_fi": "Mistä saa apua lomakkeen täyttämiseen?",
+        "prompt_fi": "Milloin kysyjä voi hakea kurssille?",
         "options": [
-          "Kirjaston digituesta",
-          "Kaupungin verkkosivuilta",
-          "Kurssin opettajalta"
+          "Vasta ensi viikolla",
+          "Jo tänään verkossa",
+          "Tiistaina tiskillä"
         ],
         "correct_index": 0,
-        "explanation_uk": "Співробітник скеровує до бібліотечної цифрової підтримки.",
-        "evidence_fi": "Kirjastossa on digitukea tiistaisin",
+        "explanation_uk": "Запис відкриється наступного понеділка в інтернеті. На стійці не записують, а по вівторках у бібліотеці допомагають із формою.",
+        "evidence_fi": "Ilmoittautuminen tehdään verkossa ensi maanantaista alkaen",
         "id": "09-yhteiskunta-l-q2"
       }
     ],
@@ -111,8 +111,8 @@
     "recommended_tts_or_recording": "human Finnish voice preferred; browser TTS only if Finnish voice quality verified",
     "editor_check": {
       "schema": "hospodar-editor-check-v1",
-      "round": "2026-12-23-vaihtoehdot",
-      "content_hash": "sha256:0bbc746ff96ca367eb05054e3efaccde3a88dfa0d0551589c8499cd8d9f66457"
+      "round": "2026-12-25-kysymykset",
+      "content_hash": "sha256:889b406afefa295311a98349bbad2da4261332f5001d4bbba3624a7755fbfe24"
     }
   },
   "speaking": [
