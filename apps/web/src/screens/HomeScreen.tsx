@@ -3,6 +3,10 @@ import { examCountdown, planParts, wordsDue as dueWords, type StudyWord, courseM
 import { courseTask, courseUnit, courseUnits, moveTasks } from "../content/course.ts";
 import { COURSE_STEP_UK, unitName } from "./CourseScreen.tsx";
 import { daysLeftUk, partsUk, weekLine } from "./YkiPrepScreen.tsx";
+import { partMark, partSteps, stepText } from "../content/ykiParts.ts";
+import { prepMove, type PrepMove } from "../content/ykiToday.ts";
+import type { Unfinished } from "./unfinished.ts";
+import { SKILL_UK } from "../ui/MissionChrome.tsx";
 import { formChecksDue, type FormCheck } from "../content/formChecks.ts";
 import { exercises } from "../content/cloze.ts";
 import { spacedCards } from "../content/words.ts";
@@ -10,7 +14,6 @@ import { skillRetentionBank } from "../content/skillRetention.ts";
 import { transferBank } from "../content/transfer.ts";
 import { externalMissions } from "../content/externalMissions.ts";
 import { missionTitle, pictureBank, pictureMissions } from "../content/pictureMissions.ts";
-import { Icon } from "../ui/icons.tsx";
 import { makeSession, PlanStart, SessionPlanPanel, type ActiveSession, type PlanTarget } from "./SessionPlanPanel.tsx";
 import { MyGoals, Welcome } from "./Welcome.tsx";
 import { StudyPlanBox } from "./StudyPlanBox.tsx";
@@ -32,10 +35,12 @@ type NewPhoto = { id: string; title: string; earlier: string };
 /** Later own recalls open today, by kind of mission; `first` is where the oldest one waits. */
 type RecallsDue = { external: number; pictures: number; first: "external" | "pictures" };
 
+/** One recommended step: what the learner reads and where its button leads. `task`: the task it opens, when it is one. */
+interface Step { title: string; titleFi?: string; why: string; cta: string; go: HomeTarget; task?: string | null; move?: CourseMove; form?: FormCheck; photo?: NewPhoto; open?: Unfinished; prep?: PrepMove }
 /** What the learner reads for each recommended step: the action, why now, and the button. Never a level or a score. */
 /** `checkDays`: the delayed checks open today by day (dueCheckDays), so «why now» names the day and what is checked. */
 function describe(a: TodayAction, recalls: RecallsDue = { external: a.count, pictures: 0, first: "external" }, checkDays: readonly DueCheckDay[] = [],
-  moves: { back?: CourseMove; step?: CourseMove; form?: FormCheck; photo?: NewPhoto } = {}, state: LearnerState | null = null): { title: string; titleFi?: string; why: string; cta: string; go: HomeTarget; move?: CourseMove; form?: FormCheck; photo?: NewPhoto } {
+  moves: { back?: CourseMove; step?: CourseMove; form?: FormCheck; photo?: NewPhoto; open?: Unfinished | null; prep?: PrepMove | null; prepWhy?: string } = {}, state: LearnerState | null = null): Step {
   switch (a.kind) {
     case "delayed_check": return { title: "Сьогодні є відкладена перевірка: нове завдання без підказки.", go: "retention", cta: "Пройти",
       why: `Чому зараз: ${checkDays.length ? checkDaysUk(checkDays) : "минуло 7, 14 або 30 днів після першої відповіді"}. Так видно, що справді залишилося в пам'яті.` };
@@ -90,11 +95,17 @@ function describe(a: TodayAction, recalls: RecallsDue = { external: a.count, pic
       why: `Чому зараз: минув тиждень після фото «${moves.photo!.earlier}». Та сама тема, але це фото ти ще не описував(ла), тож видно, що вже скажеш без прикладів.${a.count > 1 ? ` Таких фото зараз ${a.count}.` : ""}` };
     case "course_return": return { title: `Курс · ${unitName(moves.back!.unit)}: нова ситуація.`, go: "course", cta: "Відкрити нову ситуацію", move: moves.back,
       why: `Чому зараз: минув тиждень після блоку. Та сама тема, але без його текстів, — так видно, що залишилося в пам'яті.${a.count > 1 ? ` Таких тем зараз ${a.count}.` : ""}` };
+    case "resume": { const o = moves.open!;
+      return { title: `Продовж незакінчене: ${o.lang === "uk" ? `«${o.title}».` : ""}`.trim(), ...(o.lang === "fi" ? { titleFi: o.title } : {}), go: o.view, cta: "Продовжити вправу", open: o, task: o.id,
+        why: `Чому це: вправу розпочато, але не завершено (${dateUk(localDate(new Date(o.savedAt)))}). Твої відповіді збережено на цьому пристрої.` }; }
+    case "prep_step": { const p = moves.prep!;
+      return { title: `Підготовка до YKI · ${SKILL_UK[p.skill]}: ${p.target ? stepText(p.skill, p.step).title_uk : "що просить ця частина й перша вправа"}.`, go: "yki", cta: p.target ? "Почати вправу" : "Відкрити частину",
+        prep: p, task: p.target?.id ?? null, why: moves.prepWhy! }; }
     case "course_step": {
       const m = moves.step as Extract<CourseMove, { kind: "step" }>, step = m.unit.steps[m.step]!, many = step.kind === "phrases";
       const t = courseTask(((state && moveTasks(m, state)[0]) ?? step.tasks[0]!).id);       // the task the button opens
       return { title: `Курс · ${unitName(m.unit)}. ${COURSE_STEP_UK[step.kind]}${many ? `: ${countUk(step.tasks.length, ["картка", "картки", "карток"])}` : t.lang === "uk" ? `: ${t.title}` : ":"}`,
-        ...(!many && t.lang === "fi" ? { titleFi: t.title } : {}), go: "course", cta: "Продовжити курс", move: m,
+        ...(!many && t.lang === "fi" ? { titleFi: t.title } : {}), go: "course", cta: "Продовжити курс", move: m, task: t.id,
         why: `Чому це: наступний крок твого курсу, ${m.step + 1} з ${m.unit.steps.length} у цьому блоці. Змінити фокус можна в «Моя мета».` };
     }
     case "diagnostic": return { title: `Почни з короткого знайомства: по одному завданню на ${listUk(DIAGNOSTIC_SKILLS_UK)}.`, go: "diagnostic", cta: "Почати діагностику",
@@ -107,16 +118,18 @@ function describe(a: TodayAction, recalls: RecallsDue = { external: a.count, pic
 }
 
 /** What the learner's rehearsals so far mean today (domain homeExamStatus), as the line and the action of the «03» entry. */
-export function HomeScreen({ state, go, session = null, onSession = () => {}, start = () => {}, goals = null, onGoals = () => {}, examCycle = null, words = [] }: {
+export function HomeScreen({ state, go, session = null, onSession = () => {}, start = () => {}, goals = null, onGoals = () => {}, examCycle = null, words = [], unfinished = null }: {
   state: LearnerState | null; go: (v: HomeTarget) => void;
   /** «План заняття» (DEC-01 10/20/30): kept by App in memory only; when present it replaces the next-step card (one main action). */
-  session?: ActiveSession | null; onSession?: (s: ActiveSession | null) => void; start?: (v: PlanTarget, id: string | null, course?: string | null) => void;
+  session?: ActiveSession | null; onSession?: (s: ActiveSession | null) => void; start?: (v: PlanTarget | HomeTarget, id: string | null, course?: string | null) => void;
   /** The learner's own goals and the first-run mark (storage/goals.ts). */
   goals?: GoalRecord | null; onGoals?: (r: GoalRecord) => void;
   /** The rehearsal history and whether a rehearsal is open, read from the exam's own store (null: not read). */
   examCycle?: { history: ExamHistoryRecord[]; unfinished: boolean } | null;
   /** «Мій словник»: own entries and marked words (content/myWords.ts). */
   words?: readonly StudyWord[];
+  /** The lesson left in the middle lately (screens/unfinished.ts), or null. */
+  unfinished?: Unfinished | null;
 }) {
   const welcome = shouldWelcome(state, goals);
   // TZ-EXAM-19 + MOT-02: the re-check 14 days after a rehearsal, an open rehearsal, or — for the YKI goal — where to start.
@@ -137,6 +150,7 @@ export function HomeScreen({ state, go, session = null, onSession = () => {}, st
   const delayedDue = transferQueue.filter(q => q.due).length + skillQueue.filter(q => q.due).length;
   const checkDays = dueCheckDays(skillQueue, transferQueue);
   const practice = state ? skillPracticeCounts(state) : { reading: 0, listening: 0, writing: 0, speaking: 0 };
+  const answers = Object.values(practice).reduce((n, x) => n + x, 0);
   const externalDue = state ? externalRecallsDue(externalMissions, state) : [];
   const pictureDue = state ? pictureRecallsDue(pictureMissions.map(m => m.lesson), state) : [];
   const recallsDue = externalDue.length + pictureDue.length;
@@ -153,10 +167,20 @@ export function HomeScreen({ state, go, session = null, onSession = () => {}, st
   const back = moves.find(m => m.kind === "return"), step = moves.find(m => m.kind === "step");
   const openMove = (m: CourseMove) => { const t = courseTask(moveTasks(m, state!)[0]!.id); start(t.view, t.id, m.unit.id); };
   const formChecks = state ? formChecksDue(state) : [];
-  const plan = state ? todayPlan({ delayedDue, wordsDue: wordsToday, phrasesDue, grammarDue, formChecksDue: formChecks.length, recallsDue, photoRepeatsDue: photosBack.length, practice, focus, course: led ? { returnsDue: moves.filter(m => m.kind === "return").length, hasStep: !!step } : null, ...(parts ? { parts } : {}),
+  // The learner's own exam preparation is a step of the day like the course: the same part «Підготовка до YKI» would name.
+  const prep = state && !welcome ? prepMove(state, goals, localDate()) : null;
+  const small = (t: string) => t.replace(/^./, c => c.toLowerCase());
+  const prepWhy = `Чому це: ${[exam && exam.daysLeft >= 0 ? small(daysLeftUk(exam.daysLeft)) : goals?.exam?.pace ? null : "твоя мета — скласти YKI", week && small(week)].filter(Boolean).join(", ")}. ${
+    prep?.because === "back" ? "Сьогодні повернулася вправа цієї частини." : prep?.because === "last" ? "В останні дні — лише знайоме." : "Обрано частину, з якої зроблено найменше."}`;
+  const plan = state ? todayPlan({ unfinished: unfinished && { diagnostic: unfinished.view === "diagnostic" }, prep: prep && { leads: prep.leads }, delayedDue, wordsDue: wordsToday, phrasesDue, grammarDue, formChecksDue: formChecks.length, recallsDue, photoRepeatsDue: photosBack.length, practice, focus, course: led ? { returnsDue: moves.filter(m => m.kind === "return").length, hasStep: !!step } : null, ...(parts ? { parts } : {}),
     hasAnyEvidence: state.attempts.length > 0 || knownTaskIds(state).size > 0 }) : [];
-  const [first, ...rest] = plan.map(a => describe(a, recalls, checkDays, { back, step, form: formChecks[0], photo }, state));
-  const act = (d: NonNullable<typeof first>) => d.move ? openMove(d.move) : d.form ? start(d.form.view, d.form.id) : d.photo ? start("pictures", d.photo.id) : go(d.go);
+  // The unfinished lesson may be the very task the course or the preparation offers next: then it is said once.
+  const steps = plan.map(a => describe(a, recalls, checkDays, { back, step, form: formChecks[0], photo, open: unfinished, prep, prepWhy }, state)).filter((d, _, all) => d.open || !d.task || !all.some(x => x.open && x.task === d.task));
+  const [first, ...rest] = steps;
+  /** Where an unfinished lesson belongs, so its screen leads back there: the unit of the course or the part of the exam. */
+  const markOf = (id: string | null) => !id ? null : step?.kind === "step" && step.unit.steps[step.step]!.tasks.some(t => t.id === id) ? step.unit.id
+    : prep && partSteps(prep.skill).some(s => s.tasks.some(t => t.id === id)) ? partMark(prep.skill) : null;
+  const act = (d: Step) => d.open ? start(d.open.view, d.open.id, markOf(d.open.id)) : d.prep ? (d.prep.target ? start(d.prep.target.view, d.prep.target.id, partMark(d.prep.skill)) : start("yki", d.prep.skill)) : d.move ? openMove(d.move) : d.form ? start(d.form.view, d.form.id) : d.photo ? start("pictures", d.photo.id) : go(d.go);
   const at = step?.unit ?? back?.unit ?? (led ? kept : undefined);
   const learnLine = at ? `Курс: ${unitName(at)} · кроків зроблено: ${courseUnitProgress(at, state!).complete} з ${at.steps.length}`
     : wordsToday > 0 ? `У словнику на сьогодні: ${countUk(wordsToday, ["слово", "слова", "слів"])}` : null;
@@ -173,30 +197,29 @@ export function HomeScreen({ state, go, session = null, onSession = () => {}, st
           <p className="today-why">{first.why}</p>
           <div className="actions"><button type="button" className="btn" onClick={() => act(first)}>{first.cta}</button></div>
           {rest.length > 0 && (
-            <ul className="today-rest" aria-label="Також на сьогодні">
-              {rest.map(r => <li key={r.cta}><span><UkWithFi text={r.title} />{r.titleFi && <> <span lang="fi">{r.titleFi}</span></>}</span> <button type="button" className="btn secondary" onClick={() => act(r)}>{r.cta}</button></li>)}
+            <ul className="choices today-rest" aria-label="Також на сьогодні">
+              {rest.map(r => <li key={r.cta}><button type="button" className="choice" onClick={() => act(r)}><span><UkWithFi text={r.title} />{r.titleFi && <> <span lang="fi">{r.titleFi}</span></>}</span></button></li>)}
             </ul>
           )}
           {state && <PlanStart onPick={minutes => onSession(makeSession(state, { minutes, goals: goalPlaceIds, skill: focus, parts }, led))} />}
-          {exercises.length > 0 && <p className="muted today-count" aria-live="polite" data-testid="grammar-count">Граматичні місії: пройдено <strong>{finished}</strong> з {exercises.length} · на повторення сьогодні: <strong>{grammarDue}</strong></p>}
         </section>
       )}
 
       {/* Three doors, one question each (owner request 23.12.2026). Two modes stay underneath: 01 and 02 teach (help comes
           after the own answer), 03 only tests (EXAM, no help). */}
-      <h2 id="doors-title" className="doors-title">Обери розділ</h2>
+      <h2 id="doors-title" className="doors-title">{welcome ? "Три розділи" : "Обери розділ"}</h2>
       <nav className="mode-gateway" aria-labelledby="doors-title">
         <button type="button" className="mode-entry mode-entry-learn" data-testid="door-learn" onClick={() => go("learn")}>
           <span className="mode-number">01</span>
           <strong>Вивчення фінської</strong>
-          <small>Курс за темами, словник, читання, слухання, письмо, говоріння й граматика. Підказки — після твоєї відповіді.</small>
+          <small>На щодень: курс за темами, словник, чотири навички й граматика.</small>
           {learnLine && <small className="mode-status">{learnLine}</small>}
           <span className="mode-cta">Вчити фінську →</span>
         </button>
         <button type="button" className="mode-entry mode-entry-prep" data-testid="nav-yki" onClick={() => go("yki")}>
           <span className="mode-number">02</span>
           <strong>Підготовка до YKI</strong>
-          <small>Чотири частини іспиту окремо: що просять, де гублять бали й вправи саме для цієї частини.</small>
+          <small>Перед іспитом: що просить кожна з чотирьох частин і вправи саме для неї.</small>
           {exam && <small className="mode-status">{daysLeftUk(exam.daysLeft)} · {exam.daysLeft < 0 ? "обери наступний день або прибери дату" : `${dateUk(goals!.exam!.date!)}, ${partsUk(goals!.exam!.parts)}`}</small>}
           {week && <small className="mode-status" data-testid="yki-week">{week}</small>}
           <span className="mode-cta">Готуватися →</span>
@@ -204,7 +227,7 @@ export function HomeScreen({ state, go, session = null, onSession = () => {}, st
         <button type="button" className="mode-entry mode-entry-exam" data-testid="door-exam" onClick={() => go("exam")} aria-describedby="exam-note">
           <span className="mode-number">03</span>
           <strong>Симуляція YKI</strong>
-          <small>Перевір себе, як на іспиті: чотири частини поспіль, без підказок. Наприкінці — бали, слабкі місця й що повторити.</small>
+          <small>Щоб перевірити себе: як на іспиті, без підказок. Наприкінці — бали й слабкі місця.</small>
           <small id="exam-note">Не офіційний YKI: правила цифрового іспиту 2027 ще не підтверджено.</small>
           {examLine && <small className="mode-status" data-testid="exam-cycle">{examLine.text}</small>}
           <span className="mode-cta">{examLine?.cta ?? "Почати симуляцію"} →</span>
@@ -213,14 +236,15 @@ export function HomeScreen({ state, go, session = null, onSession = () => {}, st
 
       {!welcome && state && (
         <section aria-labelledby="own-title" className="own-plan">
-          <h2 id="own-title">Моя мета й мій план</h2>
+          <h2 id="own-title">Моя мета й мій прогрес</h2>
+          <ul className="choices"><li><button type="button" className="choice" onClick={() => go("progress")}><span>Мій прогрес</span>
+            <small>Збережено відповідей: {answers}{exercises.length > 0 && <span data-testid="grammar-count"> · Граматичні місії: пройдено {finished} з {exercises.length}</span>}</small></button></li></ul>
           <MyGoals record={goals} onSaved={onGoals} />
           <StudyPlanBox onStart={skill => go(SKILL_VIEW[skill])} />
         </section>
       )}
 
-      <nav className="utility" aria-label="Прогрес і дані">
-        <button type="button" className="link-btn" onClick={() => go("progress")}><Icon name="steps" size={18} /> Мій прогрес</button>
+      <nav className="utility" aria-label="Дані й офлайн-доступ">
         <button type="button" className="link-btn" onClick={() => go("data")}>Мої дані: копія й видалення</button>
         <button type="button" className="link-btn" onClick={() => go("offline")}>Офлайн-доступ</button>
         <button type="button" className="link-btn" onClick={() => go("import")}>Перенести прогрес з попередньої версії</button>

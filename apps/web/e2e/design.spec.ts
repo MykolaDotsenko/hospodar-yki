@@ -66,6 +66,7 @@ test("DESIGN-11 authored form language: two typefaces loaded from the app itself
   expect(await px(page, "h1", "font-family")).toMatch(/^"?Arsenal/);
   expect(external).toEqual([]);                                                       // nothing fetched from another origin
   await page.locator("header .brand").click();
+  await expect(page.locator(".today")).toBeVisible();                                 // Home is drawn whole once its data is read
 
   const audit = () => page.evaluate(() => {
     const els = [...document.querySelectorAll<HTMLElement>("body *")].filter(e => e.getClientRects().length > 0);

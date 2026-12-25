@@ -8,17 +8,21 @@ const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags([
   .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => v.id);
 const GOALS = "hospodar-yki:web:goals:v1";
 const stored = (page: Page) => page.evaluate(k => localStorage.getItem(k), GOALS);
+/** The goals wait one tap away, so the way to begin stands on the first screen. */
+const openGoals = (page: Page) => welcome(page).getByText("Обрати, що тобі потрібно фінською").click();
 const welcome = (page: Page) => page.getByRole("region", { name: "Перший раз тут" });
 
-test("first run: what the app is, the three sections, an optional real-life goal and an optional diagnostic; no level asked; one main action", async ({ page }) => {
+test("first run: what the app is, the three sections, an optional real-life goal and an optional diagnostic; no level asked; one main action, on the first screen of a phone", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 740 });
   await page.goto("./");
   await expect(welcome(page)).toBeVisible();
   await expect(page.getByRole("heading", { name: "Перший раз тут" })).toBeFocused();
   await expect(page.getByRole("heading", { name: "Твій наступний крок" })).toHaveCount(0);   // the first run takes the card's place
-  await expect(welcome(page)).toContainText("01 · Вивчення фінської");
-  await expect(welcome(page)).toContainText("02 · Підготовка до YKI");
-  await expect(welcome(page)).toContainText("03 · Симуляція YKI");
-  await expect(welcome(page)).toContainText("Це не офіційний YKI");
+  await expect(welcome(page).getByRole("button", { name: "Почати з короткого знайомства" })).toBeInViewport({ ratio: 1 });
+  const sections = page.getByRole("navigation", { name: "Три розділи" });                    // each section explains itself once, on its own door
+  await expect(sections.getByRole("button")).toContainText([/01\s*Вивчення фінської/, /02\s*Підготовка до YKI/, /03\s*Симуляція YKI.*Не офіційний YKI/]);
+  await expect(welcome(page).getByRole("checkbox")).toHaveCount(0);
+  await openGoals(page);
   await expect(welcome(page).getByRole("checkbox")).toHaveCount(10);                        // nine life places + YKI
   await expect(welcome(page).locator(".btn:not(.secondary)")).toHaveCount(1);
   expect(await welcome(page).innerText()).not.toMatch(/твій рівень|який у тебе рівень|A1|A2|B1|B2|вік|країна/i);
@@ -28,6 +32,7 @@ test("first run: what the app is, the three sections, an optional real-life goal
 
   await welcome(page).getByLabel(/Житло та побут/).check();
   await welcome(page).getByLabel(/Робота та навчання/).check();
+  await expect(welcome(page).locator("summary")).toHaveText("Що тобі потрібно фінською: обрано 2");
   await welcome(page).getByRole("button", { name: "Без знайомства — одразу до справ" }).click();
 
   await expect(welcome(page)).toHaveCount(0);
@@ -57,6 +62,7 @@ test("the short diagnostic is offered, not required: «Почати з коро�
 
 test("goals can be changed or cleared at any time, steer the session plan with a visible reason, and go with LEARN data", async ({ page }) => {
   await page.goto("./");
+  await openGoals(page);
   await welcome(page).getByLabel(/Робота та навчання/).check();
   await welcome(page).getByRole("button", { name: "Без знайомства — одразу до справ" }).click();
 
@@ -94,6 +100,7 @@ test("320 px first run: no horizontal scroll, every goal and both buttons reacha
     expect(box!.height).toBeGreaterThanOrEqual(44);
     expect(box!.x + box!.width).toBeLessThanOrEqual(320);
   }
+  await openGoals(page);
   for (const label of await welcome(page).locator(".goal-choice label").all()) {
     const box = (await label.boundingBox())!;
     expect(box.height).toBeGreaterThanOrEqual(44);

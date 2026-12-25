@@ -88,8 +88,10 @@ export const focusSkill = (record: GoalRecord | null): YkiSkill | null => record
 export const goalPlaces = (record: GoalRecord | null): PlaceId[] =>
   (record?.goals ?? []).filter((g): g is PlaceId => g !== "yki");
 
-/** The first run is for a learner who has saved nothing yet and has not closed it before. */
-export function shouldWelcome(state: Pick<LearnerState, "attempts" | "diagnostics" | "retention"> | null, record: GoalRecord | null): boolean {
+/** The first run is for a learner who has saved nothing yet and has not closed it before. Answers that left the recent
+ *  history (the archive) count: a learner whose old progress was restored is not new, and needs the way to «Мій прогрес». */
+export function shouldWelcome(state: Pick<LearnerState, "attempts" | "diagnostics" | "retention" | "archivedDiagnosticIds"> | null, record: GoalRecord | null): boolean {
   if (!state || record) return false;
-  return (state.attempts?.length ?? 0) === 0 && (state.diagnostics?.length ?? 0) === 0 && (state.retention?.length ?? 0) === 0;
+  return (state.attempts?.length ?? 0) === 0 && (state.diagnostics?.length ?? 0) === 0 && (state.retention?.length ?? 0) === 0
+    && (state.archivedDiagnosticIds?.length ?? 0) === 0;
 }

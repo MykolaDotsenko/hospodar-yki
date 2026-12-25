@@ -210,8 +210,10 @@ test("UX-05 three sections: Home offers learning Finnish, preparing for YKI and 
     await expect(doors).toHaveCount(3);
     await expect(doors).toContainText([/01\s*Вивчення фінської/, /02\s*Підготовка до YKI/, /03\s*Симуляція YKI/]);
     const menu = page.getByRole("navigation", { name: "Розділи" }), current = menu.locator("[aria-current=page]");
-    await expect(menu.getByRole("button")).toHaveCount(3);
-    await expect(current).toHaveCount(0);                                         // Home belongs to no section
+    await expect(menu.getByRole("button")).toHaveCount(4);
+    await expect(current).toHaveAccessibleName("Головна");                        // Home belongs to no section, but the menu leads there
+    const rows = await menu.getByRole("button").evaluateAll(els => new Set(els.map(e => Math.round(e.getBoundingClientRect().top))).size);
+    expect(rows).toBe(1);                                                         // one row, also on a 320 px phone
     for (const b of await menu.getByRole("button").all()) expect((await b.boundingBox())!.height).toBeGreaterThanOrEqual(44);
 
     await page.getByTestId("door-learn").click();
@@ -226,10 +228,67 @@ test("UX-05 three sections: Home offers learning Finnish, preparing for YKI and 
     await menu.getByRole("button", { name: "Симуляція YKI" }).click();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Симуляція YKI");
     await expect(current).toHaveAccessibleName("Симуляція YKI");
+    await menu.getByRole("button", { name: "Головна" }).click();
+    await expect(page.getByRole("heading", { level: 1, name: "Що сьогодні робимо?" })).toBeFocused();
+    await expect(current).toHaveAccessibleName("Головна");
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
   }
+  await page.getByTestId("section-exam").click();
   await startRehearsal(page);
   await expect(page.getByText(/Tehtävä 1 \//)).toBeVisible();
   await expect(page.getByRole("navigation", { name: "Розділи" })).toHaveCount(0);  // EXAM-PILLAR-04: no way into LEARN from an attempt
   await expect(page.locator("header .pill")).toHaveText("03 · Симуляція YKI");
+});
+
+test("Home gives back the lesson left in the middle, before anything new, and it opens where it was left (COG-11, AC-19)", async ({ page }) => {
+  const today = page.locator(".today"), card = page.getByRole("button", { name: "Продовжити вправу" });
+  await page.goto("./");
+  await expect(today).toBeVisible();
+  await expect(card).toHaveCount(0);                                                       // nothing begun: nothing to continue
+  await openTile(page, "nav-reading");
+  await page.locator('[data-opens="thought:all"]').click();
+  await page.locator('[data-opens^="thought:"]').first().click();
+  const title = await page.locator("main h1").innerText();
+  await page.getByRole("radio").first().check();
+  await page.getByRole("navigation", { name: "Розділи" }).getByRole("button", { name: "Головна" }).click();
+  await expect(today.locator(".today-title")).toContainText("Продовж незакінчене");
+  await expect(today.locator(".today-why")).toContainText("Твої відповіді збережено на цьому пристрої");
+  await expect(today.locator(".btn:not(.secondary)")).toHaveCount(1);
+  expect(await serious(page)).toEqual([]);
+  await page.reload();
+  await card.click();
+  await expect(page.locator("main h1")).toHaveText(title);
+  await expect(page.getByRole("radio").first()).toBeChecked();
+});
+
+test("with an exam day and a weekly pace Home's next step is the learner's own preparation, the same part «Підготовка до YKI» names; the course stands after it (yki-constructive-alignment, LEARN-15)", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2026-12-24T10:00:00"));
+  await page.addInitScript(() => localStorage.setItem("hospodar-yki:web:goals:v1", JSON.stringify({ version: 1, goals: ["yki"], seen: "2026-12-20", course: { on: true, at: null },
+    exam: { date: "2027-02-13", parts: ["reading", "listening", "writing", "speaking"], pace: 1 } })));
+  await page.goto("./");
+  const today = page.locator(".today"), rest = page.getByRole("list", { name: "Також на сьогодні" }).getByRole("button");
+  await expect(today.locator(".today-title")).toContainText("Курс ·");                      // a new learner: the course and the diagnostic, the exam after them
+  await expect(rest).toContainText([/знайомства/, /Підготовка до YKI · Читання: що просить ця частина/]);
+  // One saved answer: from now on the week's exam work goes first.
+  await openTile(page, "nav-practice");
+  await page.getByRole("button", { name: /Фрази для життя/ }).click();
+  await page.getByRole("button", { name: /^Картка 1 / }).click();
+  await page.getByRole("textbox").fill("muuttaa Suomeen");
+  await page.getByRole("button", { name: "Відповісти" }).click();
+  await page.getByRole("button", { name: "Те саме за змістом" }).click();
+  await page.getByRole("button", { name: "Далі" }).click();
+  await page.getByRole("textbox").fill("Muutin Suomeen viime vuonna.");
+  await page.getByRole("button", { name: "Зберегти й завершити" }).click();
+  await expect(page.getByText(/Картку збережено/)).toBeVisible();
+  await page.goto("./");
+  await expect(today.locator(".today-title")).toHaveText("Підготовка до YKI · Читання: що просить ця частина й перша вправа.");
+  await expect(today.locator(".today-why")).toHaveText("Чому це: до іспиту 51 день, нових вправ цього тижня: 0 з 4. Обрано частину, з якої зроблено найменше.");
+  await expect(rest.first()).toContainText("Курс ·");
+  expect(await today.innerText()).not.toMatch(/\d\s*%|готовність|рівень/i);
+  expect(await serious(page)).toEqual([]);
+  await today.getByRole("button", { name: "Відкрити частину" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Читання");
+  await expect(page.getByRole("navigation", { name: "Розділи" }).locator("[aria-current=page]")).toHaveAccessibleName("Підготовка до YKI");
+  await page.getByTestId("section-yki").click();
+  await expect(page.getByTestId("yki-go")).toHaveText("Далі: читання");                      // the two screens name the same part
 });

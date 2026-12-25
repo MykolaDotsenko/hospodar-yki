@@ -215,7 +215,7 @@ test("MOT-04 progress counts every known answer: after the answers left the rece
   await expect(page.getByTestId("skills-older")).toContainText("з давніших лишився результат першої спроби, без тексту");
   expect(after.map).toBe(before.map);                                                   // the YKI map keeps the tried theme
   await page.goto("./");
-  await page.getByRole("button", { name: "Без знайомства — одразу до справ" }).click();     // the goal was erased with LEARN
+  await expect(page.getByRole("heading", { name: "Перший раз тут" })).toHaveCount(0);        // old answers only, and no goal: still not a new learner
   await expect(page.getByText("Чому це: з цієї навички ще немає жодної твоєї відповіді.")).toHaveCount(1);   // listening/speaking only…
   await expect(page.locator(".today")).not.toContainText(/Читання|Письмо/);                // …never reading or writing
 });

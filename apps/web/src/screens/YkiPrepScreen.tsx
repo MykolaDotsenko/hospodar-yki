@@ -4,6 +4,7 @@ import { daysUntil, examCountdown, examDaysAhead, examParts, familiarStep, goalR
 import { examBlueprints } from "../content/examSets.ts";
 import { formChecksDue } from "../content/formChecks.ts";
 import { checkedOn, dayBriefs, officialDays, oldFacts, partSteps, partTarget, stepText, ykiDay, ykiGeneral, ykiPart, type PartSource, type PartTarget } from "../content/ykiParts.ts";
+import { partToday, prepToday } from "../content/ykiToday.ts";
 import type { ExamHistoryRecord } from "../storage/examRepository.ts";
 import { writeGoals } from "../storage/goals.ts";
 import { SKILL_FI, SKILL_UK } from "../ui/MissionChrome.tsx";
@@ -32,7 +33,6 @@ export interface PrepProps {
   /** «День іспиту» and what opens from it: its recordings, and its words where the dictionary is available. */
   onDay: () => void; onDayBriefs: (id: string) => void; onDayWords: (() => void) | null;
 }
-const progressOf = (skill: YkiSkill, state: LearnerState, due: ReadonlySet<string>, today: string, plan: ExamPlan | null | undefined) => partProgress(partSteps(skill), state, due, today, plan?.target);
 /** «21.12–27.12»: the week the counts belong to. */
 const weekUk = (today: string) => { const { from, to } = weekOf(today); return `${dateUk(from).slice(0, 5)}–${dateUk(to).slice(0, 5)}`; };
 /** How much new work this week holds against the learner's own pace, over their parts: work above it does not make up for another part. */
@@ -66,13 +66,7 @@ function stepStatus(s: PartStepProgress, isNext: boolean): string {
 }
 
 function Overview({ state, goals, history, onGoals, onPart, onRehearse, onHome, core, onDay, today, due }: Inner) {
-  const plan = goals?.exam ?? null, mine = examParts(plan).filter(s => ykiPart(s)), rest = YKI_SKILLS.filter(s => ykiPart(s) && !mine.includes(s));
-  const looks = new Map([...mine, ...rest].map(s => [s, progressOf(s, state, due, today, plan)]));
-  // The learner's own pace counts new work by week; in the last days before the exam nothing new is planned.
-  const last = lastDays(plan, today), left = last ? daysUntil(plan!.date!, today) : null, over = !!plan?.date && daysUntil(plan.date, today) < 0, pace = last || over ? undefined : plan?.pace;
-  const week = new Map(mine.map(s => [s, pace ? newThisWeek(partSteps(s), state, today) : 0]));
-  const next = nextPart(mine.map(skill => ({ skill, progress: looks.get(skill)!, week: week.get(skill)! })), left);
-  const met = !!pace && mine.every(s => week.get(s)! >= pace), back = next !== null && looks.get(next)!.some(s => s.due.length > 0);
+  const plan = goals?.exam ?? null, { mine, rest, progress: looks, last, left, over, pace, week, next, met, back } = prepToday(state, goals, today, due);
   const row = (s: YkiSkill, extra: string | null = null) => {
     const look = looks.get(s)!, known = left === null ? null : familiarStep(look, left), step = known?.step ?? nextPartStep(look), returned = look.reduce((n, x) => n + x.due.length, 0);
     return (
@@ -150,7 +144,7 @@ function DayPage({ state, goals, onPart, onDayBriefs, onDayWords, onHome, today 
 }
 
 function Part({ skill, state, goals, history, onPart, onTask, onRehearse, onHome, today, due }: Inner & { skill: YkiSkill }) {
-  const text = ykiPart(skill)!, plan = goals?.exam ?? null, look = progressOf(skill, state, due, today, plan);
+  const text = ykiPart(skill)!, plan = goals?.exam ?? null, look = partToday(skill, state, due, today, plan?.target);
   const count = examCountdown(goals?.exam, today), known = lastDays(goals?.exam, today) ? familiarStep(look, count!.daysLeft) : null, next = known?.step ?? nextPartStep(look);
   // The facts stand open until the learner has begun this part; afterwards they are one tap away and the exercises come first.
   const [facts, setFacts] = useState(() => look.every(s => s.done === 0));
