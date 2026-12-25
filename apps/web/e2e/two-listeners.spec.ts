@@ -216,8 +216,7 @@ test("two listeners after seven days: Home names the new matter; no words, no ke
 
   await page.clock.setFixedTime(new Date("2026-12-14T09:00:00"));
   await page.reload();
-  await expect(main(page)).toContainText(`Нова справа для двох слухачів: минув тиждень після вправи «${set.title_uk}».`);
-  await press(page, "Почати нову справу");
+  await page.locator(".today").getByRole("button", { name: `Нова справа для двох слухачів: минув тиждень після вправи «${set.title_uk}».` }).click();   // the speaking check stands first
   await expect(heading(page, "Нова справа")).toBeVisible();
   await expect(main(page)).toContainText("Підказок сьогодні немає, приклади — наприкінці.");
   for (const t of [later.title_uk, ...later.words.map(w => w.uk), ...help(later)]) await expect(main(page)).not.toContainText(t);

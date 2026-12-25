@@ -38,6 +38,7 @@ describe("learner goals and the first run (MOT-02, MOT-11; docs/29 stage 3)", ()
     expect(shouldWelcome(blankState(), null)).toBe(true);
     expect(shouldWelcome(blankState(), goalRecord([], "2026-11-16"))).toBe(false);          // closed without choosing: still closed
     expect(shouldWelcome(addDiagnostic(blankState(), { skill: "reading", taskId: "r1", status: "scored", correct: true }), null)).toBe(false);
+    expect(shouldWelcome({ ...blankState(), archivedDiagnosticIds: ["r1"] }, null)).toBe(false);   // only old answers known: not new
     expect(shouldWelcome(null, null)).toBe(false);                                             // progress not loaded yet: show nothing
   });
   it("goals prefer their places among equals in the session plan, with a visible reason; skill balance still comes first", () => {
