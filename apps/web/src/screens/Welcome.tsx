@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { followedCourse, goalRecord, localDate, LEARNER_GOAL_IDS, YKI_SKILLS, type GoalRecord, type LearnerGoal, type YkiSkill } from "@hospodar/domain";
+import { focusChoice, followedCourse, goalRecord, localDate, LEARNER_GOAL_IDS, YKI_SKILLS, type GoalRecord, type LearnerGoal, type YkiSkill } from "@hospodar/domain";
 import { courseUnit, courseUnits } from "../content/course.ts";
 import { unitName } from "./CourseScreen.tsx";
 import { places } from "../content/places.ts";
@@ -35,10 +35,11 @@ function GoalChoice({ value, onChange, legend }: { value: LearnerGoal[]; onChang
 const FOCUS_NAME: Record<YkiSkill, string> = { reading: "читання", listening: "аудіювання", writing: "письмо", speaking: "говоріння" };
 
 /** What leads the new tasks: one skill, «Курс за темами», or (null) all four skills in turn. */
-type Focus = YkiSkill | "course" | null;
+type Focus = YkiSkill | "course" | readonly YkiSkill[] | null;
+const isMix = (f: Focus): f is readonly YkiSkill[] => Array.isArray(f);
 
 /**
- * «Фокус навчання» (MODE-02, MODE-05, LEARN-03): all four skills in turn (recommended), the course by topics, or one skill
+ * «Фокус навчання» (MODE-02, MODE-05, LEARN-03): all four skills in turn (recommended), the course by topics, one skill, or two or three
  * whose new tasks come first. Only «Моя мета» asks it, never the first run: one more question there would delay the first task.
  */
 function FocusChoice({ value, onChange }: { value: Focus; onChange: (v: Focus) => void }) {
@@ -53,6 +54,15 @@ function FocusChoice({ value, onChange }: { value: Focus; onChange: (v: Focus) =
         <label key={k} className="radio"><input type="radio" name="learn-focus" checked={value === k} onChange={() => onChange(k)} />{" "}
           <span>{SKILL_UK[k]} <span lang="fi" className="muted">·{"\u00a0"}{SKILL_FI[k]}</span></span></label>
       ))}
+      <label className="radio"><input type="radio" name="learn-focus" checked={isMix(value)} onChange={() => onChange([])} />{" "}
+        <span>Дві або три навички <span className="muted">— по черзі лише з обраних</span></span></label>
+      {isMix(value) && <fieldset className="choices-set focus-mix">
+        <legend>Обери дві або три</legend>
+        {YKI_SKILLS.map(k => (
+          <label key={k} className="radio"><input type="checkbox" checked={value.includes(k)}
+            onChange={e => onChange(YKI_SKILLS.filter(s => s === k ? e.target.checked : value.includes(s)))} />{" "}<span>{SKILL_UK[k]}</span></label>
+        ))}
+      </fieldset>}
     </fieldset>
   );
 }
@@ -98,11 +108,12 @@ export function Welcome({ onDone }: { onDone: (record: GoalRecord, next: "diagno
 export function MyGoals({ record, onSaved }: { record: GoalRecord | null; onSaved: (r: GoalRecord) => void }) {
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState<LearnerGoal[]>(record?.goals ?? []);
-  const led = followedCourse(record), stored: Focus = led ? "course" : record?.focus ?? null, at = courseUnit(led?.at);
+  const led = followedCourse(record), stored: Focus = led ? "course" : focusChoice(record), at = courseUnit(led?.at);
   const [focus, setFocus] = useState<Focus>(stored);
   const [error, setError] = useState<string | null>(null);
   const names = goalNames(record?.goals ?? []);
   function save() {
+    if (isMix(focus) && (focus.length < 2 || focus.length > 3)) { setError(focus.length > 3 ? "Обрано всі чотири: познач дві або три чи обери «Усі чотири навички по черзі»." : "Познач дві або три навички."); return; }
     const next = goalRecord(draft, record?.seen ?? localDate(), focus === "course" ? null : focus, { on: focus === "course", at: record?.course?.at ?? null }, record?.exam);   // the place in the course and the exam day are kept
     try { writeGoals(next); onSaved(next); setEditing(false); setError(null); }
     catch { setError("Не вдалося зберегти на цьому пристрої. Попередній вибір не змінено."); }
@@ -110,8 +121,8 @@ export function MyGoals({ record, onSaved }: { record: GoalRecord | null; onSave
   return (
     <div className="my-goals">
       <p><strong>Моя мета:</strong> {names.length ? names.join(", ") : "ще не обрано"}.{" "}
-        <span data-testid="learn-focus"><strong>Фокус навчання:</strong> {led ? `курс за темами${at ? ` (${unitName(at)})` : ""}` : record?.focus ? FOCUS_NAME[record.focus] : "усі чотири навички по черзі"}.</span>{" "}
-        {!editing && <button type="button" className="link-btn" onClick={() => { setDraft(record?.goals ?? []); setFocus(stored); setEditing(true); }}>Змінити мету</button>}</p>
+        <span data-testid="learn-focus"><strong>Фокус навчання:</strong> {led ? `курс за темами${at ? ` (${unitName(at)})` : ""}` : record?.focus ? FOCUS_NAME[record.focus] : record?.mix ? `${listUk(record.mix.map(k => FOCUS_NAME[k]))} по черзі` : "усі чотири навички по черзі"}.</span>{" "}
+        {!editing && <button type="button" className="link-btn" onClick={() => { setDraft(record?.goals ?? []); setFocus(stored); setError(null); setEditing(true); }}>Змінити мету</button>}</p>
       {editing && (
         <>
           <GoalChoice value={draft} onChange={setDraft} legend="Що тобі треба робити фінською? Можна кілька або жодного" />

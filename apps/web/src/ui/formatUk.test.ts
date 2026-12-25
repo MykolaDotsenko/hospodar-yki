@@ -10,15 +10,15 @@ describe("Ukrainian lengths and counts for learner labels", () => {
     expect(durationUk(-3)).toBe("0 с");
     expect(durationUk(Number.NaN)).toBe("0 с");
   });
-  it("a size reads in Ukrainian: decimal comma, ГБ from 1024 МБ — never «2.2 МБ» or «10242 МБ»", () => {
+  it("a size reads in Ukrainian: decimal comma, ГБ from 1024 МБ — never «2.2 МБ» or «10242 МБ»; the number and its unit stay on one line", () => {
     const MB = 1024 * 1024;
-    expect(sizeUk(2.2 * MB)).toBe("2,2 МБ");
-    expect(sizeUk(23.4 * MB)).toBe("23 МБ");
-    expect(sizeUk(8 * MB)).toBe("8 МБ");
-    expect(sizeUk(10242 * MB)).toBe("10 ГБ");
-    expect(sizeUk(1.5 * 1024 * MB)).toBe("1,5 ГБ");
-    expect(sizeUk(0.04 * MB)).toBe("менш як 0,1 МБ");
-    expect(sizeUk(-1)).toBe("0 МБ");
+    expect(sizeUk(2.2 * MB)).toBe("2,2\u00a0МБ");
+    expect(sizeUk(23.4 * MB)).toBe("23\u00a0МБ");
+    expect(sizeUk(8 * MB)).toBe("8\u00a0МБ");
+    expect(sizeUk(10242 * MB)).toBe("10\u00a0ГБ");
+    expect(sizeUk(1.5 * 1024 * MB)).toBe("1,5\u00a0ГБ");
+    expect(sizeUk(0.04 * MB)).toBe("менш як 0,1\u00a0МБ");
+    expect(sizeUk(-1)).toBe("0\u00a0МБ");
   });
   it("the noun agrees with the number", () => {
     const q = ["питання", "питання", "питань"] as const;

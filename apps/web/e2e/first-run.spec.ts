@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page, openTile, tileSays, tileSilentOn } from "./fixtures";
 
@@ -148,7 +149,7 @@ test("if-then plan (micro-missions, R08-MOT): optional, in the learner's own wor
   const box = page.getByTestId("study-plan");
   await expect(box.getByRole("button", { name: "Почати зараз" })).toHaveCount(0);           // nothing is planned for the learner
   await box.locator("summary").click();
-  await expect(box).toContainText("Нагадувань не буде");
+  await expect(box).toContainText("Сам план не нагадує");
   await box.getByRole("button", { name: "Зберегти план" }).click();
   await expect(box.getByRole("alert")).toContainText("своїми словами");
   await box.getByLabel(/Коли\? Своїми словами/).fill("коли сідаю в автобус до роботи");
@@ -175,4 +176,39 @@ test("if-then plan (micro-missions, R08-MOT): optional, in the learner's own wor
   await page.getByRole("button", { name: "Видалити прогрес навчання" }).click();
   await expect(page.getByText(/Прогрес навчання видалено й перевірено/)).toBeVisible();
   expect(await page.evaluate(() => localStorage.getItem("hospodar-yki:web:study-plan:v1"))).toBeNull();
+});
+
+test("LE-12/COG-12 reminders only for those who ask: a file for the learner's own calendar with their days and daytime hour, up to the day before the exam; no permission asked, no notification, nothing kept", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2026-12-25T12:00:00"));
+  await page.addInitScript(() => {
+    const w = window as unknown as { __asked: number };
+    w.__asked = 0;
+    if (typeof Notification !== "undefined") Notification.requestPermission = () => { w.__asked++; return Promise.resolve("denied" as NotificationPermission); };
+  });
+  await page.goto("./");
+  await page.evaluate(() => localStorage.setItem("hospodar-yki:web:goals:v1", JSON.stringify({ version: 1, goals: ["yki"], seen: "2026-12-20", exam: { date: "2027-01-16" } })));
+  await page.reload();
+  const box = page.getByTestId("reminders");
+  await expect(box).not.toHaveAttribute("open", "");                                  // nothing is offered twice or by itself
+  await box.locator("summary").click();
+  await expect(box).toContainText("Застосунок сам не нагадує й не надсилає сповіщень");
+  await expect(box).toContainText("до дня перед іспитом");
+  const kept = await page.evaluate(() => JSON.stringify(localStorage));
+  const make = box.getByRole("button", { name: "Зробити файл для календаря" });
+  await make.click();
+  await expect(box.getByRole("alert")).toHaveText("Познач хоча б один день.");
+  await box.getByLabel("понеділок").check();
+  await box.getByLabel("четвер").check();
+  await box.getByLabel("О котрій?").fill("23:30");
+  await make.click();
+  await expect(box.getByRole("alert")).toHaveText("Обери час від 7:00 до 21:00.");
+  await box.getByLabel("О котрій?").fill("17:45");
+  await box.getByLabel("10 хв").check();
+  const [file] = await Promise.all([page.waitForEvent("download"), make.click()]);
+  expect(file.suggestedFilename()).toBe("finska-nahaduvannia.ics");
+  const ics = readFileSync(await file.path(), "utf8");
+  for (const line of ["DTSTART:20261228T174500", "DURATION:PT10M", "RRULE:FREQ=WEEKLY;BYDAY=MO,TH;UNTIL=20270115T235959"]) expect(ics).toContain(line);
+  await expect(box.getByRole("status")).toContainText("Перше нагадування — 28.12.2026, останнє — не пізніше 15.01.2027");
+  expect(await page.evaluate(() => (window as unknown as { __asked: number }).__asked)).toBe(0);
+  expect(await page.evaluate(() => JSON.stringify(localStorage))).toBe(kept);
 });

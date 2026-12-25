@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { type OfflineManifest, type OfflinePack, type PackState } from "../pwa/manifest.ts";
-import { downloadPack, isOfflineReady, loadManifest, packStatus, removePack, type DownloadResult } from "../pwa/offline.ts";
+import { isOfflineReady, loadManifest, packStatus, removePack } from "../pwa/offline.ts";
+import { save, SAVE_PROBLEM_UK, useSaving } from "../pwa/saving.ts";
 import { countUk, sizeUk } from "../ui/formatUk.ts";
 
 const FILES = ["файл", "файли", "файлів"] as const;
@@ -11,15 +12,13 @@ const FILES = ["файл", "файли", "файлів"] as const;
  */
 type Row = { pack: OfflinePack; state: PackState; cached: number };
 const STATE_UK: Record<PackState, string> = { downloaded: "збережено для офлайну", partial: "частково збережено", online_only: "лише з інтернетом" };
-const REASON_UK: Record<Exclude<DownloadResult, { ok: true }>["reason"], string> = {
-  NETWORK: "немає з'єднання", HTTP: "файл недоступний на сервері", SIZE_MISMATCH: "файл пошкоджено під час завантаження", HASH_MISMATCH: "файл не збігається з перевіреною версією", QUOTA_OR_DISK_FULL: "бракує місця на пристрої", CACHE_READBACK_FAILED: "не вдалося перевірити файл у локальному кеші",
-};
 
 export function OfflineScreen({ onHome }: { onHome: () => void }) {
   const [manifest, setManifest] = useState<OfflineManifest | null | "loading">("loading");
   /** Null: the saved files are still being checked (over two thousand of them can take a phone some seconds). */
   const [rows, setRows] = useState<Row[] | null>(null);
-  const [busy, setBusy] = useState<{ id: string; done: number; total: number } | null>(null);
+  /** Also a saving begun from a task. */
+  const busy = useSaving(), saving = busy !== null;
   const [message, setMessage] = useState<{ text: string; error: boolean } | null>(null);
   const [estimate, setEstimate] = useState<{ usage: number; quota: number } | null>(null);
   const supported = typeof caches !== "undefined" && "serviceWorker" in navigator;
@@ -35,16 +34,17 @@ export function OfflineScreen({ onHome }: { onHome: () => void }) {
       setMessage({ text: "Не вдалося перевірити офлайн-файли в браузері. Не розраховуй на них без інтернету.", error: true });
     }
   }
-  useEffect(() => { void loadManifest().then(m => { setManifest(m); if (m && supported) void refresh(m); }); }, []);
+  useEffect(() => { void loadManifest().then(setManifest); }, []);
+  // Read again whenever a saving ends, also one that was started elsewhere.
+  useEffect(() => { if (manifest && manifest !== "loading" && supported && !saving) void refresh(manifest); }, [manifest, saving]);
 
   async function download(pack: OfflinePack) {
     if (manifest === null || manifest === "loading") return;
-    setMessage(null); setBusy({ id: pack.id, done: 0, total: pack.files.length });
-    const r = await downloadPack(pack, caches, (done, total) => setBusy({ id: pack.id, done, total }));
-    setBusy(null);
+    setMessage(null);
+    const r = await save(pack);
+    if (!r) return;
     setMessage(r.ok ? { text: `«${pack.title_uk}» збережено для офлайну (${countUk(r.files, FILES)}, перевірено розмір і контрольну суму).`, error: false }
-      : { text: `НЕ збережено повністю: ${REASON_UK[r.reason]} (${r.failedUrl.split("/").pop()}). Уже збережені файли лишилися; спробуй ще раз.`, error: true });
-    await refresh(manifest);
+      : { text: `НЕ збережено повністю: ${SAVE_PROBLEM_UK[r.reason]} (${r.failedUrl.split("/").pop()}). Уже збережені файли лишилися; спробуй ще раз.`, error: true });
   }
   async function remove(pack: OfflinePack) {
     if (manifest === null || manifest === "loading") return;

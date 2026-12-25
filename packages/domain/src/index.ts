@@ -59,6 +59,7 @@ export * from "./externalMission.ts";
 export * from "./laterRecall.ts";
 export * from "./examLook.ts";
 export * from "./studyPlan.ts";
+export * from "./reminders.ts";
 export * from "./videoExposure.ts";
 export * from "./examCoverage.ts";
 export * from "./examForms.ts";

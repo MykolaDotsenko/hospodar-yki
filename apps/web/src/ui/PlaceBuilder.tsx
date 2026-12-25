@@ -1,5 +1,5 @@
 import { locationCasesOf, LOCATION_SERIES, type LocationRelation, type LocationSeries, type PlaceChoice } from "@hospodar/domain";
-import { PlacePicture } from "./LocationScheme.tsx";
+import { MovingPlace, PlacePicture } from "./LocationScheme.tsx";
 
 /**
  * IV2-04 «Visual explanation builder» for the forms of a place (research/ux №20; packages/domain/src/stemForms.ts, part
@@ -21,7 +21,7 @@ export const PlaceWords = ({ place }: { place: PlaceChoice }) => <><span lang="f
 export function PlaceFigure({ id, place, children }: { id: string; place: PlaceChoice; children: React.ReactNode }) {
   return (
     <figure className="place-figure">
-      <PlacePicture relation={place.relation} series={place.series} labelledBy={id} />
+      <MovingPlace relation={place.relation} series={place.series} labelledBy={id} />
       <figcaption id={id}>{children}</figcaption>
     </figure>
   );

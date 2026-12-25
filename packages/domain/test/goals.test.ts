@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addDiagnostic, blankState, focusSkill, goalPlaces, goalRecord, LEARNER_GOAL_IDS, parseGoalRecord, planSession, shouldWelcome,
+import { addDiagnostic, blankState, focusChoice, focusMix, YKI_SKILLS, focusSkill, goalPlaces, goalRecord, LEARNER_GOAL_IDS, parseGoalRecord, planSession, shouldWelcome,
   type SessionCandidates, type SessionTask } from "../src/index.ts";
 
 const NOW = new Date("2026-11-16T09:00:00+02:00");
@@ -20,6 +20,16 @@ describe("learner goals and the first run (MOT-02, MOT-11; docs/29 stage 3)", ()
     for (const bad of [null, "x", { version: 2, goals: [], seen: "2026-11-16" }, { version: 1, goals: "work", seen: "2026-11-16" }, { version: 1, goals: [], seen: "yesterday" }])
       expect(parseGoalRecord(bad)).toBeNull();
     expect(parseGoalRecord({ version: 1, goals: ["work", "mars"], seen: "2026-11-16" })).toEqual({ version: 1, goals: ["work"], seen: "2026-11-16" });
+  });
+  it("MODE-02 two or three skills of the learner's choice are kept in the fixed order; one of them is a focus, none or all four is no choice, and the course takes over (LEARN-03)", () => {
+    const mixed = goalRecord(["work"], "2026-12-25", ["speaking", "reading", "reading", "grammar"]);
+    expect(mixed).toEqual({ version: 1, goals: ["work"], seen: "2026-12-25", mix: ["reading", "speaking"] });
+    const stored = parseGoalRecord(JSON.parse(JSON.stringify(mixed)));
+    expect(stored).toEqual(mixed);
+    expect([focusMix(stored), focusSkill(stored), focusChoice(stored)]).toEqual([["reading", "speaking"], null, ["reading", "speaking"]]);
+    expect(goalRecord([], "2026-12-25", ["writing"])).toMatchObject({ focus: "writing" });
+    for (const none of [[], [...YKI_SKILLS], ["grammar"]]) expect(focusChoice(goalRecord([], "2026-12-25", none))).toBeNull();
+    expect(goalRecord([], "2026-12-25", ["reading", "writing"], { on: true, at: null })).not.toHaveProperty("mix");
   });
   it("a learning focus is one of the four YKI skills or none (all four in turn); unknown values read as none, an older record without one stays valid (MODE-05, LEARN-03)", () => {
     expect(goalRecord(["work"], "2026-11-16", "writing")).toEqual({ version: 1, goals: ["work"], seen: "2026-11-16", focus: "writing" });

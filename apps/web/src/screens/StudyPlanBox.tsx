@@ -41,7 +41,7 @@ export function StudyPlanBox({ onStart }: { onStart: (skill: Skill) => void }) {
   return (
     <details className="study-plan" data-testid="study-plan" open={editing}>
       <summary>{plan ? "Змінити план «коли …, я …»" : "Скласти план «коли …, я …» (за бажанням)"}</summary>
-      <p className="muted">Обери звичну мить свого дня, після якої займешся фінською. Комусь такий план допомагає, комусь ні. Нагадувань не буде, пропустити день — нормально, нічого не згорає.</p>
+      <p className="muted">Обери звичну мить свого дня, після якої займешся фінською. Комусь такий план допомагає, комусь ні. Сам план не нагадує, пропустити день — нормально, нічого не згорає.</p>
       <label className="field" htmlFor="plan-cue">Коли? Своїми словами — наприклад, «коли сідаю в автобус до роботи»</label>
       <input id="plan-cue" className="plan-notes" autoComplete="off" maxLength={STUDY_PLAN_CUE_MAX} value={cue} onChange={e => setCue(e.target.value)} />
       <fieldset className="choices-set">

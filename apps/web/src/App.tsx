@@ -88,7 +88,7 @@ import { useStudyMeter } from "./ui/useStudyMeter.ts";
 import { screenKey, useAppHistory, type Nav } from "./ui/useAppHistory.ts";
 import { flushOnLeave } from "./ui/leaveFlush.ts";
 import { onWaitingLine, watchSteps } from "./ui/stepStart.ts";
-import { applyAppearance, applyFont, applyGuide, applyLetters, applyTheme, readAppearance, readFont, readGuide, readLetters, readTheme, type Appearance, type FontChoice, type Theme } from "./appearance.ts";
+import { applyAppearance, applyContrast, applyFont, applyGuide, applyLetters, applyTheme, readAppearance, readContrast, readFont, readGuide, readLetters, readTheme, type Appearance, type Contrast, type FontChoice, type Theme } from "./appearance.ts";
 
 type View = "learn" | "words" | "course" | "yki" | "library" | "meaning" | "discovery" | "sounds" | "voices" | "briefs" | "told" | "calls" | "tasktext" | "letter" | "general" | "taskspeak" | "twice" | "packs" | "views" | "thought" | "fast" | "stance" | "listeners" | "scenes" | "longread" | "workshop" | "place" | "home" | "mission" | "review" | "import" | "retention" | "progress" | "listening" | "diagnostic" | "startcheck" | "writing" | "dialogue" | "media" | "pictures" | "reading" | "practice" | "masterclass" | "external" | "exam" | "data" | "offline";
 /**
@@ -265,6 +265,8 @@ export function App({ repository, examRepository, voiceStore, wordStore, markUrl
   useEffect(() => { applyAppearance(appearance); }, [appearance]);
   const [theme, setTheme] = useState<Theme>(readTheme);
   useEffect(() => { applyTheme(theme); }, [theme]);
+  const [contrast, setContrast] = useState<Contrast>(readContrast);
+  useEffect(() => applyContrast(contrast), [contrast]);
   const [font, setFont] = useState<FontChoice>(readFont);
   useEffect(() => { applyFont(font); }, [font]);
   const [guide, setGuide] = useState<boolean>(readGuide);
@@ -477,6 +479,10 @@ export function App({ repository, examRepository, voiceStore, wordStore, markUrl
         <p className="theme-choice"><label htmlFor="theme">Тема</label>{" "}
           <select id="theme" value={theme} onChange={e => setTheme(e.target.value as Theme)}>
             <option value="system">Як у системі</option><option value="light">Світла</option><option value="dark">Темна</option>
+          </select></p>
+        <p className="theme-choice"><label htmlFor="contrast">Контраст</label>{" "}
+          <select id="contrast" value={contrast} onChange={e => setContrast(e.target.value as Contrast)}>
+            <option value="system">Як у системі</option><option value="normal">Звичайний</option><option value="high">Високий</option>
           </select></p>
         <p className="font-choice"><label htmlFor="font">Шрифт</label>{" "}
           <select id="font" value={font} onChange={e => setFont(e.target.value as FontChoice)}>

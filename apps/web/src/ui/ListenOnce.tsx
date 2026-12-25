@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Icon } from "./icons.tsx";
+import { KeepOffline } from "./KeepOffline.tsx";
 import { recordingProblemUk, useRecordingProblem } from "./recording.ts";
 
 /** Air on both sides of a passage; a passage that ends in the middle of speech brings its own (`air`). */
@@ -58,6 +59,7 @@ export function ListenOnce({ src, span, whole, about, heard, startLabel, doneTex
         <span className="listen-clock">{state === "still" ? clock(length) : `${clock(at)} з ${clock(length)}`}</span>
       </>}
       {!heard && problem && <p className="feedback warn" role="alert" data-testid="recording-problem" data-problem={problem}>{recordingProblemUk(problem, src)} Прослуховування не зараховано: спробуй ще раз, коли запис буде доступний.</p>}
+      {!heard && <KeepOffline src={src} problem={problem} />}
       <audio ref={audio} preload="none" src={src} data-media-context="learn-task" onTimeUpdate={look} onEnded={finish} onRateChange={e => { if (e.currentTarget.playbackRate !== 1) e.currentTarget.playbackRate = 1; }} onError={() => { failed(); setState("still"); }} />
     </div>
   );

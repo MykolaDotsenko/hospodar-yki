@@ -17,8 +17,8 @@ export function durationUk(seconds: number): string {
 export function sizeUk(bytes: number): string {
   const mb = Math.max(0, Number.isFinite(bytes) ? bytes : 0) / 1024 / 1024;
   const [value, unit] = mb >= 1024 ? [mb / 1024, "ГБ"] : [mb, "МБ"];
-  if (value > 0 && value < 0.05) return "менш як 0,1 МБ";
-  return `${new Intl.NumberFormat("uk", { maximumFractionDigits: value < 10 ? 1 : 0 }).format(value)} ${unit}`;
+  if (value > 0 && value < 0.05) return "менш як 0,1\u00a0МБ";
+  return `${new Intl.NumberFormat("uk", { maximumFractionDigits: value < 10 ? 1 : 0 }).format(value)}\u00a0${unit}`;
 }
 
 /** Ukrainian noun form for a count: forms = [one, few, many], e.g. ["питання", "питання", "питань"]. */

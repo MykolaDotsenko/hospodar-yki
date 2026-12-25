@@ -347,7 +347,7 @@ function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, on
           <p>Послухай запис — стільки разів, скільки треба. Тексту поки немає: спробуй зрозуміти на слух, про що йдеться. Потім відкриєш текст і питання.</p>
           <figure className="player">
             <figcaption><Icon name="listening" /> <span lang="fi">{item.title_fi}</span> · {voiceUk}</figcaption>
-            <TaskAudio context="library" src={readAloud.url} label={`Äänite: ${item.title_fi}`}
+            <TaskAudio keep context="library" src={readAloud.url} label={`Äänite: ${item.title_fi}`}
               hint="Можна відкрити текст і читати без запису." />
           </figure>
           <label className="field" htmlFor="rd-heard">Що ти зрозумів(ла) на слух? Одне речення — фінською або українською.</label>

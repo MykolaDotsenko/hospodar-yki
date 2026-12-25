@@ -1,4 +1,4 @@
-import { examCountdown, planParts, wordsDue as dueWords, type StudyWord, courseMoves, courseUnitProgress, followedCourse, delayedTransferQueue, dueCards, dueCheckDays, externalRecallsDue, focusSkill, homeExamStatus, missionsFinished, type DueCheckDay, goalPlaces, pictureRecallsDue, pictureRepeatsDue, localDate, shouldWelcome, practiceDue, skillPracticeCounts, skillTurns, skillRetentionQueue, todayPlan,
+import { examCountdown, planParts, wordsDue as dueWords, type StudyWord, courseMoves, courseUnitProgress, followedCourse, delayedTransferQueue, dueCards, dueCheckDays, externalRecallsDue, focusMix, focusSkill, homeExamStatus, missionsFinished, type DueCheckDay, goalPlaces, pictureRecallsDue, pictureRepeatsDue, localDate, shouldWelcome, practiceDue, skillPracticeCounts, skillTurns, skillRetentionQueue, todayPlan,
   type CourseMove, type GoalRecord, type LearnerState, type PlaceId, type Skill, type TodayAction, knownTaskIds } from "@hospodar/domain";
 import { courseTask, courseUnit, courseUnits, moveTasks } from "../content/course.ts";
 import { COURSE_STEP_UK, unitName } from "./CourseScreen.tsx";
@@ -17,6 +17,7 @@ import { externalMissions } from "../content/externalMissions.ts";
 import { missionTitle, pictureBank, pictureMissions } from "../content/pictureMissions.ts";
 import { makeSession, PlanStart, SessionPlanPanel, type ActiveSession, type PlanTarget } from "./SessionPlanPanel.tsx";
 import { MyGoals, Welcome } from "./Welcome.tsx";
+import { ReminderBox } from "./ReminderBox.tsx";
 import { StudyPlanBox } from "./StudyPlanBox.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
 import { checkDaysUk, countUk, dateUk, listUk, turnUk } from "../ui/formatUk.ts";
@@ -138,6 +139,7 @@ export function HomeScreen({ state, go, session = null, onSession = () => {}, st
   const examLine = examStatus ? examCycleLine(examStatus, localDate()) : null;
   const goalPlaceIds = goalPlaces(goals);
   const focus = focusSkill(goals);                       // MODE-05 / LEARN-03: the learner's own skill focus, or null
+  const mix = focusMix(goals);                           // MODE-02: two or three skills of their choice, or null
   // Grammar missions only, each counted once and past the bounded history (missionsFinished): photo, external and other
   // work is counted on its own tiles, so the line names what it counts instead of «Виконано місій: 0» after them.
   const finished = state ? missionsFinished(state, exercises.map(e => e.id)) : 0;
@@ -160,7 +162,7 @@ export function HomeScreen({ state, go, session = null, onSession = () => {}, st
   const titleOf = (id: string) => missionTitle(pictureMissions.find(m => m.lesson.lesson_id === id)!);
   const photo = photosBack[0] && { id: photosBack[0].next.lesson_id, title: titleOf(photosBack[0].next.lesson_id), earlier: titleOf(photosBack[0].earlier.lesson_id) };
   // «Курс за темами» while the learner follows it: its open return and its next step lead the new tasks.
-  const exam = examCountdown(goals?.exam, localDate()), parts = planParts(goals?.exam, localDate());   // the learner's own exam day and parts
+  const exam = examCountdown(goals?.exam, localDate()), parts = mix ?? planParts(goals?.exam, localDate());   // the learner's own exam day and parts
   const week = state ? weekLine(goals?.exam, state, localDate()) : null;
   const led = followedCourse(goals), kept = courseUnit(goals?.course?.at);
   const moves = state && led ? courseMoves(courseUnits, state, { at: led.at, goals: goalPlaceIds }) : [];
@@ -172,7 +174,7 @@ export function HomeScreen({ state, go, session = null, onSession = () => {}, st
   const small = (t: string) => t.replace(/^./, c => c.toLowerCase());
   const prepWhy = `Чому це: ${[exam && exam.daysLeft >= 0 ? small(daysLeftUk(exam.daysLeft)) : goals?.exam?.pace ? null : "твоя мета — скласти YKI", week && small(week)].filter(Boolean).join(", ")}. ${
     prep?.because === "back" ? "Сьогодні повернулася вправа цієї частини." : prep?.because === "last" ? "В останні дні — лише знайоме." : "Обрано частину, з якої зроблено найменше."}`;
-  const plan = state ? todayPlan({ unfinished: unfinished && { diagnostic: unfinished.view === "diagnostic" }, prep: prep && { leads: prep.leads }, delayedDue, wordsDue: wordsToday, phrasesDue, grammarDue, formChecksDue: formChecks.length, recallsDue, photoRepeatsDue: photosBack.length, turns: skillTurns(state, localDate()), focus, course: led ? { returnsDue: moves.filter(m => m.kind === "return").length, hasStep: !!step } : null, ...(parts ? { parts } : {}),
+  const plan = state ? todayPlan({ unfinished: unfinished && { diagnostic: unfinished.view === "diagnostic" }, prep: prep && { leads: prep.leads }, delayedDue, wordsDue: wordsToday, phrasesDue, grammarDue, formChecksDue: formChecks.length, recallsDue, photoRepeatsDue: photosBack.length, turns: skillTurns(state, localDate()), focus, mix, course: led ? { returnsDue: moves.filter(m => m.kind === "return").length, hasStep: !!step } : null, ...(parts ? { parts } : {}),
     hasAnyEvidence: state.attempts.length > 0 || knownTaskIds(state).size > 0 }) : [];
   // The unfinished lesson may be the very task the course or the preparation offers next: then it is said once.
   const steps = plan.map(a => describe(a, recalls, checkDays, { back, step, form: formChecks[0], photo, open: unfinished, prep, prepWhy }, state)).filter((d, _, all) => d.open || !d.task || !all.some(x => x.open && x.task === d.task));
@@ -241,6 +243,7 @@ export function HomeScreen({ state, go, session = null, onSession = () => {}, st
             <small>Збережено відповідей: {answers}{exercises.length > 0 && <span data-testid="grammar-count"> · Граматичні місії: пройдено {finished} з {exercises.length}</span>}</small></button></li></ul>
           <MyGoals record={goals} onSaved={onGoals} />
           <StudyPlanBox onStart={skill => go(SKILL_VIEW[skill])} />
+          <ReminderBox exam={goals?.exam?.date} />
         </section>
       )}
 

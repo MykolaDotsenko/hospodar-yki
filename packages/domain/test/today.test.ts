@@ -32,6 +32,14 @@ describe("today: one recommended next step with a visible reason (UIO-01, UIO-08
     expect(todayPlan({ ...base, turns: turns({ reading: 5, listening: 0, writing: 0, speaking: 2 }) })[0]).toMatchObject({ kind: "skill_practice", reason: "never_practised", count: 0, skill: "listening" });
     expect(todayPlan({ ...base, turns: turns({ reading: 5, listening: 3, writing: 7, speaking: 3 }) })[0]).toMatchObject({ kind: "skill_practice", reason: "least_practised", count: 3, skill: "listening" });
   });
+  it("MODE-02 with two or three skills chosen, the one of them whose turn it is comes next with its own reason, before the exam step and after everything due", () => {
+    const now = turns({ reading: 3, listening: 0, writing: 2, speaking: 5 }), mix = ["reading", "writing"] as const;
+    const [first] = todayPlan({ ...base, turns: now, mix });
+    expect(first).toMatchObject({ kind: "skill_practice", skill: now.find(t => t.skill === "reading" || t.skill === "writing")!.skill });
+    expect(todayPlan({ ...base, turns: now, mix: null })[0]).toMatchObject({ skill: "listening" });
+    expect(todayPlan({ ...base, turns: now, mix, parts: ["speaking"] })[0]!.skill).toBe(first!.skill);
+    expect(todayPlan({ ...base, turns: now, mix, delayedDue: 1, prep: { leads: false } }).map(a => a.kind)).toEqual(["delayed_check", "skill_practice", "prep_step"]);
+  });
   it("a chosen skill focus replaces the never/least-practised pick for new practice; due reviews still come first and a brand-new learner still starts with the diagnostic (MODE-05, LEARN-03, AC-09)", () => {
     const now = turns({ reading: 5, listening: 0, writing: 7, speaking: 3 });
     expect(todayPlan({ ...base, turns: now, focus: "writing" })[0]).toMatchObject({ kind: "skill_practice", reason: "chosen_focus", count: 0, skill: "writing" });

@@ -191,6 +191,10 @@
         {
           "file": "apps/web/e2e/research-design.spec.ts",
           "contains": "DESIGN-05/R10-14 forced colours (Chromium): controls keep visible borders, focus stays visible, statuses remain text"
+        },
+        {
+          "file": "apps/web/e2e/calm.spec.ts",
+          "contains": "COLOR-07/COLOR-18 high contrast changes the presentation only: every text at 7:1 or more in light and dark, the same words, answers and key policy; it follows the device until the learner chooses, and persists"
         }
       ],
       "gap": "Screen readers (TalkBack/VoiceOver/NVDA) and real devices not tested; forced colours emulated in Chromium only.",
@@ -480,14 +484,22 @@
       "id": "COLOR-07",
       "source": "docs/15-two-modes-skill-scopes.md",
       "summary": "Calm / high-contrast change presentation only",
-      "status": "PARTIAL",
+      "status": "ENFORCED",
       "evidence": [
         {
           "file": "apps/web/e2e/calm.spec.ts",
           "contains": "DESIGN-16 calm mode: fewer fills, no decoration, same content and answer policy; persists"
+        },
+        {
+          "file": "apps/web/e2e/calm.spec.ts",
+          "contains": "COLOR-07/COLOR-18 high contrast changes the presentation only: every text at 7:1 or more in light and dark, the same words, answers and key policy; it follows the device until the learner chooses, and persists"
+        },
+        {
+          "file": "scripts/tests/test_validate_design_tokens.py",
+          "contains": "test_high_contrast_needs_the_enhanced_minimum_in_light_and_dark"
         }
       ],
-      "gap": "High-contrast variant not built"
+      "note": "«Контраст» at the foot of the page (as the device says, ordinary, high) since 25.12.2026: two palettes of brand/tokens.json, every declared text pair at 7:1 or more. Checked in Chromium, not with people who need it."
     },
     {
       "id": "COLOR-08",
@@ -670,14 +682,22 @@
       "id": "COLOR-18",
       "source": "docs/15-two-modes-skill-scopes.md",
       "summary": "Calm/high-contrast never change tasks, SRS metrics or keys",
-      "status": "PARTIAL",
+      "status": "ENFORCED",
       "evidence": [
         {
           "file": "apps/web/e2e/calm.spec.ts",
           "contains": "DESIGN-16 calm mode: fewer fills, no decoration, same content and answer policy; persists"
+        },
+        {
+          "file": "apps/web/e2e/calm.spec.ts",
+          "contains": "COLOR-07/COLOR-18 high contrast changes the presentation only: every text at 7:1 or more in light and dark, the same words, answers and key policy; it follows the device until the learner chooses, and persists"
+        },
+        {
+          "file": "scripts/tests/test_validate_design_tokens.py",
+          "contains": "test_high_contrast_needs_the_enhanced_minimum_in_light_and_dark"
         }
       ],
-      "gap": "High-contrast variant not built"
+      "note": "«Контраст» at the foot of the page (as the device says, ordinary, high) since 25.12.2026: two palettes of brand/tokens.json, every declared text pair at 7:1 or more. Checked in Chromium, not with people who need it."
     },
     {
       "id": "COLOR-19",
@@ -874,7 +894,7 @@
           "contains": "UIO-06 outer cases: a place task in -lla/-lta/-lle gets a platform, not a house — on / off / onto, the own form in the outer rows of the table; a means («bussilla») gets no picture"
         }
       ],
-      "gap": "Built for both series of location cases in the LEARN cloze mission: a house for -ssa/-sta/-Vn (8 items with an editor's spatial meaning) and a platform for -lla/-lta/-lle (9 items; 8 of them new tasks of 22.12.2026, editor round 2026-12-22-location). The static table shows both series, the own form in its row, and a note that the series of a place name is often lexical (asemalla but kaupassa). A means («bussilla»), a person («naapurille») or a case without an editor's spatial meaning gets no picture. ENFORCED is the guarded rule (after the attempt, on request, static equivalent, no motion), not a learning effect: UX-I03 (visual vs static) NOT RUN. Since 23.12.2026 the learner also builds the same picture in «Де, звідки, куди» (IV2-04). Other grammar families have no picture."
+      "gap": "Built for both series of location cases in the LEARN cloze mission: a house for -ssa/-sta/-Vn (8 items with an editor's spatial meaning) and a platform for -lla/-lta/-lle (9 items; 8 of them new tasks of 22.12.2026, editor round 2026-12-22-location). The static table shows both series, the own form in its row, and a note that the series of a place name is often lexical (asemalla but kaupassa). A means («bussilla»), a person («naapurille») or a case without an editor's spatial meaning gets no picture. ENFORCED is the guarded rule (after the attempt, on request, static equivalent; since 25.12.2026 one short motion on the learner's press only, SENS-08), not a learning effect: UX-I03 (visual vs static) NOT RUN. Since 23.12.2026 the learner also builds the same picture in «Де, звідки, куди» (IV2-04). Other grammar families have no picture."
     },
     {
       "id": "UIO-07",
@@ -1342,8 +1362,14 @@
       "id": "SENS-08",
       "source": "research/design/18-multisensory-learning-interface-evidence-2026-10.md",
       "summary": "Short controlled motion animation (-ssa/-sta/-Vn) with static twin",
-      "status": "NOT_YET",
-      "plan": "motion experiment after G2-c"
+      "status": "ENFORCED",
+      "evidence": [
+        {
+          "file": "apps/web/e2e/location-scheme.spec.ts",
+          "contains": "SENS-08 one short motion on the learner's press: a mark goes into the place once, or out of it, and is gone; nothing moves by itself, and the still picture, words and table are the same without it — no button with reduced motion, in the calm view or where nothing moves"
+        }
+      ],
+      "note": "25.12.2026: «Показати рух» in the scheme of a place (missions) and in «Де, звідки, куди»: a mark goes into the place or out of it once, 1.2 s, on the learner's press; the still picture, words and table say the same. The evidence on animation is contradictory (the source says to test it against the static picture), so it is an extra, never a step; motion against static was NOT compared with learners."
     },
     {
       "id": "SENS-09",
@@ -2239,7 +2265,7 @@
       "id": "COG-12",
       "source": "research/pedagogy/27-cognitive-memory-attention-psychology-2026-10.md",
       "summary": "No night marathons; flexible opt-in reminders; no 'study right before sleep' advice",
-      "status": "PARTIAL",
+      "status": "ENFORCED",
       "evidence": [
         {
           "file": "packages/domain/test/retention-parity.test.ts",
@@ -2248,9 +2274,21 @@
         {
           "file": "apps/web/e2e/research-design.spec.ts",
           "contains": "R10/DESIGN-14 every screen: landmarks, lang, axe, target sizes, 320–390 px reflow and 200 % text, focus never hidden; no engagement theatre, notification prompts or tracking"
+        },
+        {
+          "file": "apps/web/e2e/first-run.spec.ts",
+          "contains": "LE-12/COG-12 reminders only for those who ask: a file for the learner's own calendar with their days and daytime hour, up to the day before the exam; no permission asked, no notification, nothing kept"
+        },
+        {
+          "file": "packages/domain/test/reminders.test.ts",
+          "contains": "LE-12 the calendar file has the learner's own days, time and length, and always an end: the day before the exam, else eight weeks"
+        },
+        {
+          "file": "packages/domain/test/reminders.test.ts",
+          "contains": "COG-12/PSY-08 no reminder in the night, none without a day; the words count nothing and press nobody"
         }
       ],
-      "gap": "No streaks, loss framing or notification prompts on any screen (guarded); opt-in reminders and a study-hours setting are not built."
+      "note": "25.12.2026: reminders are opt-in and live in the learner's own calendar: the app makes an .ics file with chosen days, a time between 7:00 and 21:00 and an end (the day before the exam, else eight weeks). It sends no notification and asks no permission (MOT-03). The file was checked by its text, not opened in every calendar app."
     },
     {
       "id": "COG-13",
@@ -2465,14 +2503,26 @@
       "id": "PSY-08",
       "source": "research/pedagogy/27-cognitive-memory-attention-psychology-2026-10.md",
       "summary": "Flexible time, short finishable missions, opt-in reminders, no night streak pressure",
-      "status": "PARTIAL",
+      "status": "ENFORCED",
       "evidence": [
         {
           "file": "packages/domain/test/retention-parity.test.ts",
           "contains": "a missed day-7 window is reported missed on day 14, never passed retroactively"
+        },
+        {
+          "file": "apps/web/e2e/first-run.spec.ts",
+          "contains": "LE-12/COG-12 reminders only for those who ask: a file for the learner's own calendar with their days and daytime hour, up to the day before the exam; no permission asked, no notification, nothing kept"
+        },
+        {
+          "file": "packages/domain/test/reminders.test.ts",
+          "contains": "LE-12 the calendar file has the learner's own days, time and length, and always an end: the day before the exam, else eight weeks"
+        },
+        {
+          "file": "packages/domain/test/reminders.test.ts",
+          "contains": "COG-12/PSY-08 no reminder in the night, none without a day; the words count nothing and press nobody"
         }
       ],
-      "gap": "No reminders or streaks exist; return after missed days is honest; opt-in reminders and study-hours setting not built."
+      "note": "25.12.2026: reminders are opt-in and live in the learner's own calendar: the app makes an .ics file with chosen days, a time between 7:00 and 21:00 and an end (the day before the exam, else eight weeks). It sends no notification and asks no permission (MOT-03). The file was checked by its text, not opened in every calendar app."
     },
     {
       "id": "PSY-09",
@@ -8283,7 +8333,7 @@
       "id": "LE-12",
       "source": "docs/15-two-modes-skill-scopes.md",
       "summary": "Short missions, 'Continue', opt-in reminders, no forced streaks",
-      "status": "PARTIAL",
+      "status": "ENFORCED",
       "evidence": [
         {
           "file": "apps/web/e2e/session-plan.spec.ts",
@@ -8296,9 +8346,21 @@
         {
           "file": "apps/web/e2e/mission.spec.ts",
           "contains": "home: three sections, honest exam status, no serious axe violations"
+        },
+        {
+          "file": "apps/web/e2e/first-run.spec.ts",
+          "contains": "LE-12/COG-12 reminders only for those who ask: a file for the learner's own calendar with their days and daytime hour, up to the day before the exam; no permission asked, no notification, nothing kept"
+        },
+        {
+          "file": "packages/domain/test/reminders.test.ts",
+          "contains": "LE-12 the calendar file has the learner's own days, time and length, and always an end: the day before the exam, else eight weeks"
+        },
+        {
+          "file": "packages/domain/test/reminders.test.ts",
+          "contains": "COG-12/PSY-08 no reminder in the night, none without a day; the words count nothing and press nobody"
         }
       ],
-      "gap": "10/20/30-minute plans with «Продовжити» on a half-done block and no streak exist. No reminders at all: opt-in reminders are not built (MOT-03 keeps the default at zero)."
+      "note": "25.12.2026: reminders are opt-in and live in the learner's own calendar: the app makes an .ics file with chosen days, a time between 7:00 and 21:00 and an end (the day before the exam, else eight weeks). It sends no notification and asks no permission (MOT-03). The file was checked by its text, not opened in every calendar app."
     },
     {
       "id": "LE-13",
@@ -8544,7 +8606,7 @@
       "id": "MODE-02",
       "source": "docs/11-mvp-product-requirements.md",
       "summary": "learn offers adaptive_mix (recommended), structured course and skill focus",
-      "status": "PARTIAL",
+      "status": "ENFORCED",
       "evidence": [
         {
           "file": "apps/web/e2e/session-plan.spec.ts",
@@ -8565,9 +8627,21 @@
         {
           "file": "packages/domain/test/course.test.ts",
           "contains": "leads the new tasks only while it is on, and keeps the place in the course when the learner changes the focus"
+        },
+        {
+          "file": "apps/web/e2e/home.spec.ts",
+          "contains": "MODE-02 a mix of the learner's own: two or three skills take turns, one or four are asked again, the plan takes new tasks from the chosen ones only, and it is kept on the device"
+        },
+        {
+          "file": "packages/domain/test/today.test.ts",
+          "contains": "MODE-02 with two or three skills chosen, the one of them whose turn it is comes next with its own reason, before the exam step and after everything due"
+        },
+        {
+          "file": "packages/domain/test/goals.test.ts",
+          "contains": "MODE-02 two or three skills of the learner's choice are kept in the fixed order; one of them is a focus, none or all four is no choice, and the course takes over (LEARN-03)"
         }
       ],
-      "gap": "«Фокус навчання» in «Моя мета» offers the recommended mix (default), the course by topic (LEARN-02, since 22.12.2026) and one skill; the session plan still lets the learner pick a skill or place for one session. Not built: a custom mix of two or three skills."
+      "note": "«Фокус навчання» in «Моя мета»: the recommended mix of all four (default), the course by topic, one skill, or since 25.12.2026 two or three skills that take turns. Reviews and delayed checks still come from every skill; the session plan lets the learner pick a skill or place for one session."
     },
     {
       "id": "MODE-03",
@@ -10514,6 +10588,10 @@
         {
           "file": "apps/web/e2e/research-design.spec.ts",
           "contains": "SD-G04/R7-12 reduced motion and SD-G08 dark theme: no transition anywhere, dark palette, AA contrast on every screen"
+        },
+        {
+          "file": "apps/web/e2e/location-scheme.spec.ts",
+          "contains": "SENS-08 one short motion on the learner's press: a mark goes into the place once, or out of it, and is gone; nothing moves by itself, and the still picture, words and table are the same without it — no button with reduced motion, in the calm view or where nothing moves"
         }
       ]
     },
@@ -12604,14 +12682,22 @@
       "id": "UC-02",
       "source": "research/user-cases/core-flows-v1.md",
       "summary": "Commuter studies offline; missing pack offers optional download, never forced multi-GB",
-      "status": "PARTIAL",
+      "status": "ENFORCED",
       "evidence": [
         {
           "file": "apps/web/e2e/offline.spec.ts",
           "contains": "WEB-05: the app opens offline after one online visit; media is online_only until the learner saves a pack, then plays offline with ranges"
+        },
+        {
+          "file": "apps/web/e2e/recording-problem.spec.ts",
+          "contains": "UC-02 the task itself offers to keep its recording: closed and silent until asked, this one recording or the whole pack with their sizes, never by itself; saved, it plays without internet"
+        },
+        {
+          "file": "apps/web/src/pwa/offline.test.ts",
+          "contains": "UC-02 a recording is found in its pack by its address, and one saving at a time runs, whichever screen began it"
         }
       ],
-      "gap": "Packs are offered on the «Офлайн-доступ» screen; a missing-pack prompt inside a mission is not built."
+      "note": "25.12.2026: under the main recording of a task a closed line «Слухати без інтернету» offers this one recording or its pack, each with its size; a recording that was missing without internet offers the same as soon as the network is back. Not in the exam. A saving goes on while the learner works, but not after the page is closed."
     },
     {
       "id": "UC-03",
@@ -13773,8 +13859,22 @@
       "id": "YTP-14",
       "source": "sources/youtube/YOUTUBE-LEARNING-CATALOG.md",
       "summary": "Periodic link/availability verification; broken → 'unavailable' without losing notes",
-      "status": "NOT_YET",
-      "plan": "Scheduled link check via approved interfaces."
+      "status": "ENFORCED",
+      "evidence": [
+        {
+          "file": "scripts/tests/test_check_youtube_links.py",
+          "contains": "test_one_bad_answer_is_asked_again"
+        },
+        {
+          "file": "apps/web/src/content/linkStatus.test.ts",
+          "contains": "YTP-14 every video a learner can press has been asked about, and a gone one is named by its id in any form of the link"
+        },
+        {
+          "file": ".github/workflows/check-youtube-links.yml",
+          "contains": "python3 scripts/check_youtube_links.py --check"
+        }
+      ],
+      "note": "scripts/check_youtube_links.py asks YouTube's public oEmbed endpoint about every linked video (124 on 25.12.2026, all there) and writes sources/youtube/link-status.json; a weekly workflow turns red when one disappears or returns, and a person commits the new file. The app says «Це відео зараз недоступне» before the link; the task, notes and answers stay. Whether a video plays in every country or still says the same is not checked."
     },
     {
       "id": "V3-AC-01",
@@ -16060,7 +16160,7 @@
       "evidence": [
         {
           "file": "apps/web/e2e/practice.spec.ts",
-          "contains": "Spaced retrieval: a phrase judged 'partly' returns the next day; a recalled one is never scheduled"
+          "contains": "Spaced retrieval: a phrase judged 'partly' returns the next day to be understood and then to be said without the model; a recalled one is never scheduled"
         },
         {
           "file": "packages/domain/test/spaced-kinds.test.ts",
@@ -17585,7 +17685,7 @@
         },
         {
           "file": "apps/web/e2e/practice.spec.ts",
-          "contains": "Spaced retrieval: a phrase judged 'partly' returns the next day; a recalled one is never scheduled"
+          "contains": "Spaced retrieval: a phrase judged 'partly' returns the next day to be understood and then to be said without the model; a recalled one is never scheduled"
         },
         {
           "file": "apps/web/e2e/reaction-series.spec.ts",

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { courseMoves, courseUnitProgress, delayedTransferQueue, dueCards, externalRecallsDue, focusSkill, followedCourse, goalPlaces, hospodarHome, hospodarMoment, LIBRARY_LEVELS, localDate, missionsFinished, pictureRecallsDue, pictureRepeatsDue,
+import { courseMoves, courseUnitProgress, delayedTransferQueue, dueCards, externalRecallsDue, focusMix, focusSkill, followedCourse, goalPlaces, hospodarHome, hospodarMoment, LIBRARY_LEVELS, localDate, missionsFinished, pictureRecallsDue, pictureRepeatsDue,
   placeProgress, practiceDue, sameKindDue, skillPracticeCounts, skillRetentionQueue, wordsDue as dueWords, workshopStatus, type GoalRecord, type LearnerState, type PlaceId, type Skill, type StudyWord } from "@hospodar/domain";
 import { courseUnit, courseUnits } from "../content/course.ts";
 import { exercises } from "../content/cloze.ts";
@@ -54,7 +54,7 @@ let unfolded: ReadonlySet<Strand> = new Set();
 export function LearnScreen({ state, go, openPlace, onHome, guide = false, goals = null, words = [] }: {
   state: LearnerState; go: (v: HomeTarget) => void; openPlace: (id: PlaceId) => void; onHome: () => void; guide?: boolean; goals?: GoalRecord | null; words?: readonly StudyWord[];
 }) {
-  const goalPlaceIds = goalPlaces(goals), focus = focusSkill(goals), practice = skillPracticeCounts(state);
+  const goalPlaceIds = goalPlaces(goals), focus = focusSkill(goals), mix = focusMix(goals), practice = skillPracticeCounts(state);
   const grammarDue = dueCards(state).filter(c => exercises.some(e => e.id === c.id)).length;
   const practiceDueNow = practiceDue(state, spacedCards), wordsToday = dueWords(words).length;
   const skillQueue = skillRetentionQueue(state, skillRetentionBank), delayedDue = [...delayedTransferQueue(state, transferBank), ...grammarChecks(state), ...skillQueue].filter(q => q.due).length;
@@ -70,7 +70,7 @@ export function LearnScreen({ state, go, openPlace, onHome, guide = false, goals
     const q = skillQueue.find(x => x.skill === skill);
     const saved = practice[skill] ? `Збережено відповідей: ${practice[skill]}` : "Ще не тренувалося";
     const later = q?.due ? " · відкладена перевірка сьогодні" : q?.anchorDate && q.nextDay ? ` · перевірка через ${daysUk(q.nextDay - q.ageDays)}` : "";
-    return (skill === focus ? "Твій фокус · " : "") + saved + later;
+    return (skill === focus || mix?.includes(skill) ? "Твій фокус · " : "") + saved + later;
   };
   const estate = placeProgress(state, placeIndex);
   const doors = estate.filter(p => p.doorOpen).length, keys = estate.reduce((n, p) => n + p.keys, 0);

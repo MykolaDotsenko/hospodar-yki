@@ -17,6 +17,7 @@ import { useSubScreen } from "../ui/useSubScreen.ts";
 import { Uk } from "./DiscoveryScreen.tsx";
 import type { R08Saving } from "./R08MissionScreen.tsx";
 import { startStep } from "../ui/stepStart.ts";
+import { VideoGone } from "../ui/VideoGone.tsx";
 
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 const SCENES: [string, string, string] = ["сцена", "сцени", "сцен"], LINES: [string, string, string] = ["репліка", "репліки", "реплік"];
@@ -151,6 +152,7 @@ function SceneReread({ scene, state, onExit }: { scene: VideoScene; state: Learn
       {status.state === "waiting" && <p className="feedback" role="status">Репліки з пам'яті — {whenUk(status.opens, localDate())}. До того дня краще сюди не зазирати: тоді побачиш, що справді залишилося.</p>}
       {o.run && <p>{runUk(o.run)}</p>}
       {o.check && <p>Через тиждень з пам'яті: {o.check.right} з {o.check.of}.</p>}
+      <VideoGone url={sceneUrl(videoOf(scene), scene, false)} />
       <p className="actions"><SceneLink scene={scene} label="Сцена на YouTube" /> <SceneLink scene={scene} subtitled label="Із субтитрами" /></p>
       <SceneScript scene={scene} />
       <h2>Питання</h2><SceneKey scene={scene} answers={[]} />
@@ -241,6 +243,7 @@ export function SceneRun({ scene, mode, preview, onExit, saving, after }: { scen
         <p>{scene.situation_uk}</p>
         <TrustNote of={scene} />
         <p>Прочитай питання, а тоді дивись сцену без субтитрів: <span className="time-range">{times(scene)}</span>. Час приблизний.</p>
+        <VideoGone url={sceneUrl(videoOf(scene), scene, false)} />
         <p className="actions"><SceneLink scene={scene} label="Відкрити сцену на YouTube" /></p>
         <details><summary>Відео не відкривається?</summary><p className="muted">Для нього потрібен інтернет, а іноді YouTube прибирає відео. Повернись до сцени пізніше: вибрані відповіді залишаться, у прогрес нічого не запишеться.</p></details>
         <form onSubmit={e => { e.preventDefault(); if (chosen === asked) act({ type: "ANSWER", options: picks as number[] }); }}>

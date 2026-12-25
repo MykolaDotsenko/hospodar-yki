@@ -41,7 +41,7 @@ test("YKI map: 9 themes × 4 skills, honest content gaps, counts only — and a 
   await openProgress(page);
   const services = map(page).locator("tr[data-place=services] td").nth(1);                         // listening column
   await expect(services).toHaveAttribute("data-cell", "tried");
-  await expect(services).toContainText("1/9");                                                  // the long lesson, the theme dialogue and notice, two stories read aloud, a passage of the conversation
+  await expect(services).toContainText("1/10");                                                  // the long lesson, the theme dialogue and notice, two stories read aloud, the first step of the topic, a passage of the conversation
   await expect(page.getByTestId("yki-map-summary")).toContainText("1 з 36 доступних");
   await map(page).getByRole("button", { name: "Магазини та послуги" }).click();
   await expect(page.getByRole("heading", { name: "Магазини та послуги", level: 1 })).toBeVisible();

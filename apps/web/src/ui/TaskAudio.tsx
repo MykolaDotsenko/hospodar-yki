@@ -2,6 +2,7 @@ import { useEffect, useRef, type ReactNode, type Ref } from "react";
 import { mediaRules, NORMAL_RATE, rateVerdict, type MediaContext } from "@hospodar/domain";
 import { recordingNextTimeUk, recordingProblemUk, useRecordingProblem, type RecordingProblem } from "./recording.ts";
 import { focusQuietly } from "./stepStart.ts";
+import { KeepOffline } from "./KeepOffline.tsx";
 
 /**
  * The one player for a task recording: the LEARN listening mission, the delayed listening check and the EXAM
@@ -25,7 +26,7 @@ import { focusQuietly } from "./stepStart.ts";
  * with the screen's own honest way on (`hint`, e.g. the transcript as support). A bare player leaves the notice to its
  * screen (`onError`).
  */
-export function TaskAudio({ context, src, label, audioRef, onStarted, onSlower, supportRecorded, children, bare = false, onEnded, onError, onProblem, hint, video }: {
+export function TaskAudio({ context, src, label, audioRef, onStarted, onSlower, supportRecorded, children, bare = false, onEnded, onError, onProblem, hint, video, keep = false }: {
   context: MediaContext; src: string; label?: string; audioRef?: Ref<HTMLAudioElement>;
   /** The recording really sounds (the media «playing» event). A ▶ that never produces sound — offline, an unsupported
    * format, a failed load — is not «heard», so it never opens the questions as an unsupported first attempt (R11-13). */
@@ -36,6 +37,8 @@ export function TaskAudio({ context, src, label, audioRef, onStarted, onSlower, 
   onProblem?: (p: RecordingProblem | null) => void;
   /** The screen's honest alternative, shown after the notice (never a fallback recording). */
   hint?: ReactNode;
+  /** The main recording of a task: the way to keep it on the device is offered under it at any time, closed (UC-02). */
+  keep?: boolean;
   /** The recording is a video: its still picture, and its captions once they may be seen. */
   video?: { poster: string | null; captions: string | null };
 }) {
@@ -99,5 +102,6 @@ export function TaskAudio({ context, src, label, audioRef, onStarted, onSlower, 
         {problem === "failed" && <button type="button" className="btn secondary" onClick={retry}>Спробувати ще раз</button>}
       </div>
     )}
+    {context !== "exam" && !bare && <KeepOffline key={src} src={src} problem={problem} always={keep} video={!!video} />}
   </>);
 }

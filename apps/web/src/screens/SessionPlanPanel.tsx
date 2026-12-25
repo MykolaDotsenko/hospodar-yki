@@ -121,7 +121,7 @@ export function SessionPlanPanel({ state, session, onSession, go }: {
       <div className="plan-choice">
         <label className="field" htmlFor="plan-skill">Нова справа — навичка</label>
         <select id="plan-skill" value={choice.skill ?? ""} onChange={e => rechoose({ skill: (e.target.value || null) as YkiSkill | null })}>
-          <option value="">Будь-яка</option>
+          <option value="">{choice.parts?.length && choice.parts.length < YKI_SKILLS.length ? `З обраних: ${choice.parts.map(s => SKILL_UK[s].toLowerCase()).join(", ")}` : "Будь-яка"}</option>
           {YKI_SKILLS.map(s => <option key={s} value={s}>{SKILL_UK[s]}</option>)}
         </select>
         <label className="field" htmlFor="plan-place">Місце</label>

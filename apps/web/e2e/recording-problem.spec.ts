@@ -92,6 +92,54 @@ test.describe("offline", () => {
   });
 });
 
+test.describe("UC-02 saving from the task", () => {
+  test.skip(({ browserName }) => browserName !== "chromium", "offline + service-worker E2E is Chromium-only (as offline.spec.ts)");
+
+  test("UC-02 the task itself offers to keep its recording: closed and silent until asked, this one recording or the whole pack with their sizes, never by itself; saved, it plays without internet", async ({ page, context }) => {
+    const lists: string[] = [];
+    page.on("request", r => { if (/offline-manifest\.json/.test(r.url())) lists.push(r.url()); });
+    await page.goto("./");
+    await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
+    await context.setOffline(true);
+    await openListening(page);
+    const notice = page.getByTestId("recording-problem"), offer = page.getByTestId("keep-offline");
+    await expect(notice).toHaveAttribute("data-problem", "offline_missing");
+    await expect(page.getByText("Коли інтернет повернеться, запис можна буде зберегти прямо тут.")).toBeVisible();
+    await expect(offer).toHaveCount(0);                                        // nothing to press that cannot work now
+    await context.setOffline(false);
+    await expect(notice).toHaveCount(0);
+    await expect(offer).toHaveAttribute("open", "");                           // it was missed a moment ago: now it can be helped
+    const one = offer.getByRole("button", { name: /^Лише цей запис · .+МБ$/ });
+    await expect(one).toBeVisible();
+    await expect(offer.getByRole("button", { name: /^Усі короткі записи · \d+ МБ$/ })).toBeVisible();
+    expect(await page.evaluate(async () => (await (await caches.open("hospodar-media-v1")).keys()).length)).toBe(0);   // nothing by itself
+    expect(await serious(page)).toEqual([]);
+    await one.click();
+    await expect(offer.getByRole("status")).toContainText("Збережено: запис працюватиме й без інтернету.");
+    await expect(one).toHaveCount(0);
+    expect(await page.evaluate(async () => (await (await caches.open("hospodar-media-v1")).keys()).length)).toBe(1);   // this one, not the pack
+    await expect(page.getByRole("heading", { name: "Слухай" })).toBeVisible();                                          // the task never moved
+
+    await context.setOffline(true);
+    await page.reload();
+    await expect(page.locator(".today")).toBeVisible();
+    await openTile(page, "nav-listening");                                     // the task begun before the reload opens by itself
+    await expect(page.locator("audio")).toHaveCount(1);
+    await expect(notice).toHaveCount(0);
+    expect(await page.locator("audio").evaluate(async a => { const m = a as HTMLAudioElement; m.muted = true; await m.play(); await new Promise(r => setTimeout(r, 300)); return m.currentTime > 0; })).toBe(true);
+    await context.setOffline(false);
+    lists.length = 0;
+    await expect(offer).not.toHaveAttribute("open", "");                       // an ordinary day: one closed line, and no list of files asked for
+    expect(lists).toEqual([]);
+    await offer.getByText("Слухати без інтернету").click();
+    await expect(offer).toContainText("Цей запис вже збережено на пристрої.");
+    await expect(one).toHaveCount(0);
+    await page.getByRole("button", { name: "Зберегти та вийти" }).click();
+    await page.getByRole("button", { name: "Офлайн-доступ" }).click();
+    await expect(page.getByRole("list", { name: "Офлайн-пакети" }).getByRole("listitem").first()).toContainText(/частково збережено \(1 з \d+\)/);
+  });
+});
+
 test("a format this browser cannot play: the LEARN player names it; in the EXAM the counted listen stays unspent with its button off", async ({ page }) => {
   await page.addInitScript(() => { HTMLMediaElement.prototype.canPlayType = () => ""; });
   await page.goto("./");
