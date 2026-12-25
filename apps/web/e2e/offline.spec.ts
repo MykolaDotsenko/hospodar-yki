@@ -17,8 +17,8 @@ test("WEB-05: the app opens offline after one online visit; media is online_only
   await expect(packs.locator("li").first()).toContainText("лише з інтернетом");
   // Sizes and counts read in Ukrainian: «2,2 МБ», «85 файлів» — never «2.2 МБ» or a quota of «10242 МБ».
   const offlineText = await page.locator("main").innerText();
-  expect(offlineText).toMatch(/\d+(,\d)? (МБ|ГБ)/);
-  expect(offlineText).not.toMatch(/\d\.\d+ ?(МБ|ГБ|MB)|\d{4,} ?МБ/);
+  expect(offlineText).toMatch(/\d+(,\d)?\u00a0(МБ|ГБ)/);
+  expect(offlineText).not.toMatch(/\d\.\d+\s?(МБ|ГБ|MB)|\d{4,}\s?МБ/);
   expect(await serious(page)).toEqual([]);
   const audioUrl = await page.evaluate(async () => (await (await fetch("./offline-manifest.json")).json()).packs[0].files[0].url as string);
 
