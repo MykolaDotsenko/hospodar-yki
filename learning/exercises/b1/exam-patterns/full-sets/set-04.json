@@ -7,7 +7,7 @@
   "not_official_yki": true,
   "exact_digital_format_verified": false,
   "human_cefr_calibrated": false,
-  "scope_warning": "Original practice set. Task families follow research/yki/yki-official-patterns-v2.json; the number of items (56 on texts and recordings), timing and screen behaviour are this app's own choice, not verified facts about the 2027 digital exam. \"aimed_at\" is the level the author wrote for, not a measured difficulty. Listening uses one synthetic voice in two variants. Open answers, writing and speaking are never scored; model answers are examples for after the attempt.",
+  "scope_warning": "Original practice set. Task families follow research/yki/yki-official-patterns-v2.json; the number of items (61 on texts and recordings: the reading part has eight texts and 33 items, the speaking part two conversations of six turns, as seen in the practice test of the Finnish National Agency for Education; the listening part is this app's own six recordings), timing and screen behaviour are this app's own choice, not verified facts about the 2027 digital exam. \"aimed_at\" is the level the author wrote for, not a measured difficulty. Listening uses one synthetic voice in two variants. Open answers, writing and speaking are never scored; model answers are examples for after the attempt.",
   "exam_only": "No LEARN module may load this file: an item here is first seen in an exam attempt.",
   "audio": {
     "human": false,
@@ -15,6 +15,88 @@
     "voice": "Piper fi-harri-low; variant B is the same voice made higher"
   },
   "reading": [
+    {
+      "id": "full04-r-kesan-puistoruokailu",
+      "title_fi": "Kesän puistoruokailu",
+      "aimed_at": "B1",
+      "genre": "notice",
+      "text_fi": "Kesän puistoruokailu alkaa 2. kesäkuuta\n\nKoivupuiston leikkipuistossa tarjotaan kesällä lämmin ateria arkisin kello 12. Ruoka on maksutonta, ja se on tarkoitettu alle 16-vuotiaille. Ilmoittautua ei tarvitse.\n\nJokainen tuo mukanaan oman lautasen ja lusikan. Astioita ei voi lainata puistosta, eikä niitä pestä siellä. Aikuisille ruokaa ei tarjota, mutta omat eväät saa syödä lasten seurassa.\n\nAteria syödään ulkona. Kovalla sateella ruoka jaetaan puistorakennuksen eteisessä mukaan otettavaksi, joten ota silloin mukaan kannellinen astia.\n\nJuhannusaattona ruokailua ei järjestetä. Ruokalista on puiston ilmoitustaululla.\n\nLeikkipuiston ohjaajat",
+      "questions": [
+        {
+          "id": "full04-r-kesan-puistoruokailu-q1",
+          "type": "true_false",
+          "statement_fi": "Vanhempi saa puistossa saman aterian kuin lapsi.",
+          "answer": false,
+          "evidence_fi": "Aikuisille ruokaa ei tarjota, mutta omat eväät saa syödä lasten seurassa.",
+          "why_uk": "Дорослим їжу не видають; вони можуть лише з'їсти поруч із дітьми те, що принесли із собою."
+        },
+        {
+          "id": "full04-r-kesan-puistoruokailu-q2",
+          "type": "true_false",
+          "statement_fi": "Rankkasateella ateria annetaan mukaan eikä sitä syödä puiston pihalla.",
+          "answer": true,
+          "evidence_fi": "Kovalla sateella ruoka jaetaan puistorakennuksen eteisessä mukaan otettavaksi, joten ota silloin mukaan kannellinen astia.",
+          "why_uk": "У сильний дощ їжу видають у передпокої паркової будівлі, щоб її забрали із собою, тому потрібен посуд із кришкою."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-koe",
+        "content_hash": "sha256:1f3ddfdb67e4e3efcdb82e578b9fa1f97ff73723b7d2332e8b067e6a4541b402"
+      }
+    },
+    {
+      "id": "full04-r-elakelahja-tyokaverille",
+      "title_fi": "Lahja eläkkeelle jäävälle Pirjolle",
+      "aimed_at": "B1",
+      "genre": "message",
+      "text_fi": "Hei työkaverit!\n\nPirjo jää eläkkeelle kuun lopussa, ja ajattelimme ostaa hänelle yhteisen lahjan. Hän aikoo vihdoin opetella soittamaan pianoa, joten keräämme rahaa musiikkiliikkeen lahjakorttiin.\n\nSopiva summa on 5–10 euroa, mutta jokainen antaa sen verran kuin haluaa. Tuokaa raha minulle käteisenä viimeistään torstaina, koska käyn ostamassa lahjakortin perjantaiaamuna. Kortti, johon voitte kirjoittaa nimenne, on taukohuoneen pöydällä.\n\nLäksiäiskahvit juodaan perjantaina kello 14 neuvotteluhuoneessa. Älkää kertoko Pirjolle, sillä tämä on yllätys!\n\nSirpa varastolta",
+      "questions": [
+        {
+          "id": "full04-r-elakelahja-tyokaverille-q1",
+          "type": "true_false",
+          "statement_fi": "Rahan voi antaa Sirpalle vielä perjantaina kahvitilaisuudessa.",
+          "answer": false,
+          "evidence_fi": "Tuokaa raha minulle käteisenä viimeistään torstaina, koska käyn ostamassa lahjakortin perjantaiaamuna.",
+          "why_uk": "Гроші треба принести не пізніше четверга, бо подарунковий сертифікат Сірпа купує вже в п'ятницю вранці."
+        },
+        {
+          "id": "full04-r-elakelahja-tyokaverille-q2",
+          "type": "open",
+          "prompt_fi": "Millaisen lahjan työkaverit ostavat Pirjolle?",
+          "model_answer_fi": "Musiikkiliikkeen lahjakortin.",
+          "evidence_fi": "Hän aikoo vihdoin opetella soittamaan pianoa, joten keräämme rahaa musiikkiliikkeen lahjakorttiin.",
+          "why_uk": "Пірйо хоче навчитися грати на піаніно, тому колеги купують їй подарунковий сертифікат музичної крамниці."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-koe",
+        "content_hash": "sha256:e633d31040fc7007164e7ed9093867a2cd75ee6fa7a4ffeac0a84feaa4872cb2"
+      }
+    },
+    {
+      "id": "full04-r-ikkunanpesu-kotiin",
+      "title_fi": "Ikkunanpesu kotiisi",
+      "aimed_at": "B1",
+      "genre": "ad",
+      "text_fi": "Kevätaurinko paljastaa likaiset ikkunat. Me pesemme ne puolestasi!\n\nPesemme kerrostaloasunnon ikkunat sisältä, ulkoa ja lasien välistä. Yksiön ikkunoiden pesu maksaa 60 euroa ja kaksion 80 euroa. Lasitetun parvekkeen pesusta veloitamme 30 euroa lisää.\n\nEläkeläiset saavat hinnoista kymmenen prosentin alennuksen. Jos varaat pesun ennen huhtikuun loppua, pesemme parvekelasit ilmaiseksi.\n\nTyö kestää noin kaksi tuntia, eikä sinun tarvitse olla sen aikana kotona, jos jätät avaimen huoltoyhtiöön. Varaa aika verkkosivuillamme.\n\nAnun ja Kallen ikkunanpesu",
+      "questions": [
+        {
+          "id": "full04-r-ikkunanpesu-kotiin-q1",
+          "type": "open",
+          "prompt_fi": "Mitä asiakkaan pitää tehdä, jos hän ei ole pesun aikana kotona?",
+          "model_answer_fi": "Jättää avain huoltoyhtiöön.",
+          "evidence_fi": "eikä sinun tarvitse olla sen aikana kotona, jos jätät avaimen huoltoyhtiöön",
+          "why_uk": "Бути вдома під час миття вікон не обов'язково, якщо залишити ключ у компанії, що обслуговує будинок."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-koe",
+        "content_hash": "sha256:5b864712851f219e1d655dcc41dc9258e4fbf88d0afd339b8a4ab9b86ffe48ff"
+      }
+    },
     {
       "id": "full04-r-syysmarkkinat",
       "title_fi": "Syysmarkkinoiden ilmoitukset",
@@ -999,10 +1081,14 @@
         "ratkaisuehdotus"
       ],
       "model_answer_fi": "Koira toimistoon – mutta yhteisillä säännöillä\n\nEntisellä työpaikallani kollega toi koiransa toimistoon ensin yhtenä perjantaina ja pian joka viikko. Tunnelma parani: ihmiset pitivät taukoja ja juttelivat toisilleen. Minusta lemmikin saisi tuoda työpaikalle, kunhan työkaverit suostuvat siihen.\n\nKoirasta on hyötyä muillekin kuin omistajalle. Se saa ihmiset nousemaan tuolilta, ja lyhyt kävely kirkastaa ajatuksia. Lisäksi omistajan ei tarvitse murehtia, miten eläin pärjää yksin kotona pitkän päivän.\n\nToisaalta joku voi olla allerginen tai pelätä koiria. Hänen oikeutensa tehdä työtä rauhassa on tietenkin tärkeämpi kuin minun iloni. Siksi asiasta pitäisi kysyä koko työyhteisöltä, ja osa huoneista kannattaisi pitää eläinvapaina.\n\nEn siis kannata täyttä kieltoa enkä täyttä vapautta. Ehdotan kolmen kuukauden kokeilua, jonka jälkeen kaikilta kysytään nimettömästi, jatketaanko. Silloin päätös perustuisi kokemukseen eikä pelkkiin arvauksiin.",
+      "alternative": {
+        "prompt_fi": "Kaupunkisi joukkoliikenteen asiakaslehti pohtii, pitäisikö busseissa ja junissa kieltää puhelut ja musiikin soittaminen ilman kuulokkeita. Kirjoita lehteen mielipiteesi. Kerro kantasi, perustele sitä, käsittele jokin vastustajien huoli ja esitä lopuksi, miten asia pitäisi ratkaista.",
+        "model_answer_fi": "Hiljaisempi bussi on kaikkien etu\n\nIstun bussissa tunnin joka päivä. Lähes joka matkalla joku puhuu puhelimeen niin kovaa, että koko bussi kuulee hänen asiansa, tai katsoo videoita ilman kuulokkeita. Minusta kovaääniset puhelut ja musiikki pitäisi kieltää ainakin osassa bussia.\n\nMoni lepää matkalla työpäivän jälkeen tai lukee tenttiin. Bussista ei voi lähteä pois kesken matkan, joten melu on pakko vain kestää. Huonosti kuulevalle se on vielä hankalampaa, koska pysäkkikuulutukset hukkuvat meluun. Kuljettajankin on helpompi keskittyä liikenteeseen, kun takana on rauhallista.\n\nKiellon vastustajat muistuttavat, että joskus on pakko vastata, kun päiväkodista tai töistä soitetaan. Se on totta, eikä lyhyt ja hiljainen puhelu häiritse ketään.\n\nSiksi en kieltäisi puhelimia kokonaan. Ehdotan, että bussin etuosa merkitään hiljaiseksi alueeksi ja että muualla musiikkia kuunnellaan vain kuulokkeilla. Selkeä tarra ikkunassa riittäisi muistutukseksi."
+      },
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-taysi",
-        "content_hash": "sha256:8c71e073f8b05f9f518d2934830b38ed4ddee3e91f118f5bb59132853648d6f0"
+        "round": "2026-12-25-koe",
+        "content_hash": "sha256:dbed84f0bd147c533d85c4542d7e557d29133efb7fee7231198b4eabfaad18a9"
       }
     }
   ],
@@ -1042,7 +1128,8 @@
           "duration_seconds": 6.3,
           "bytes": 35494,
           "sha256": "320a82f9537b418202d611a3434d83540905fe323e18266370f0d411b969d008",
-          "script_sha256": "d053682a59fa98b11cbde0246c2ead343a3876d42a2530e1d0cfd0aa41000c4e"
+          "script_sha256": "d053682a59fa98b11cbde0246c2ead343a3876d42a2530e1d0cfd0aa41000c4e",
+          "answer_seconds": 20
         },
         {
           "id": "full04-s-juhlatilan-vuokraus-t2",
@@ -1054,7 +1141,8 @@
           "duration_seconds": 10.82,
           "bytes": 59992,
           "sha256": "83f91e90293c6e5df974ed020d2310f647cb8a8eff9c635e32ac4fb530085a85",
-          "script_sha256": "fca0a28e8c1ba6eb855fc1e8c76b5eebe24b77cdf6056d0ee4709ea5e56a922c"
+          "script_sha256": "fca0a28e8c1ba6eb855fc1e8c76b5eebe24b77cdf6056d0ee4709ea5e56a922c",
+          "answer_seconds": 20
         },
         {
           "id": "full04-s-juhlatilan-vuokraus-t3",
@@ -1066,7 +1154,8 @@
           "duration_seconds": 8.62,
           "bytes": 46671,
           "sha256": "ffff2e786204b73212129731c1c6dbb8d6aac1c84dad84853fa40a817654857b",
-          "script_sha256": "951b3a77cf7869ff50e57bd14c057a80b039ee6be545e491fb0791208da05a69"
+          "script_sha256": "951b3a77cf7869ff50e57bd14c057a80b039ee6be545e491fb0791208da05a69",
+          "answer_seconds": 20
         },
         {
           "id": "full04-s-juhlatilan-vuokraus-t4",
@@ -1078,25 +1167,132 @@
           "duration_seconds": 11.28,
           "bytes": 62247,
           "sha256": "cb283673ea024a12b33256302857bca37ca29ab578b3f11eccb782ffa3c6f634",
-          "script_sha256": "7cf509ce2218b4aff356022a4fd575542f55d857c376ba5e6520e709f8c09e61"
+          "script_sha256": "7cf509ce2218b4aff356022a4fd575542f55d857c376ba5e6520e709f8c09e61",
+          "answer_seconds": 25
         },
         {
           "id": "full04-s-juhlatilan-vuokraus-t5",
-          "prompt_fi": "Ehdota käyntiaikaa, kysy pysäköinnistä ja kiitä.",
+          "prompt_fi": "Ehdota käyntiaikaa ja kysy pysäköinnistä.",
           "line_fi": "Selvä, merkitsen toiveenne muistiin. Tilaa kannattaa tulla katsomaan, ennen kuin allekirjoitamme sopimuksen. Milloin teille sopisi käydä täällä?",
           "path": "assets/audio/exam/lines/full04-s-juhlatilan-vuokraus-t5.ogg",
           "synthetic_audio": true,
-          "model_answer_fi": "Pääsisin tulemaan keskiviikkona puoli kuudelta. Voiko auton jättää pihalle? Kiitos paljon ja näkemiin!",
+          "model_answer_fi": "Pääsisin tulemaan keskiviikkona puoli kuudelta. Onko talon pihalla muuten tilaa vieraiden autoille?",
           "duration_seconds": 10.14,
           "bytes": 56300,
           "sha256": "32f3c0e530c9c6182a8e590f2f8a8e356cfdd640bee077837e12f7495cdb30f9",
-          "script_sha256": "abd33e8ef6965b405d0f48269505df4cfb19e389111d343fdd5df6349a1f0144"
+          "script_sha256": "abd33e8ef6965b405d0f48269505df4cfb19e389111d343fdd5df6349a1f0144",
+          "answer_seconds": 20
+        },
+        {
+          "id": "full04-s-juhlatilan-vuokraus-t6",
+          "prompt_fi": "Kiitä ja lopeta puhelu.",
+          "line_fi": "Se aika käy hyvin, olen täällä iltaisin kahdeksaan asti. Pihalle mahtuu parikymmentä autoa, eikä pysäköinti maksa mitään. Tervetuloa katsomaan!",
+          "path": "assets/audio/exam/lines/full04-s-juhlatilan-vuokraus-t6.ogg",
+          "synthetic_audio": true,
+          "model_answer_fi": "Hienoa, kiitos paljon! Nähdään keskiviikkona, näkemiin!",
+          "answer_seconds": 10,
+          "duration_seconds": 11.09,
+          "bytes": 60302,
+          "sha256": "8f26bc093a9068d5b2b1c8b95e45eae29550a0c019ed046561a3d4089fa31ceb",
+          "script_sha256": "5e683e96f622e82a5fc823797f70f3c72985f2b01417502ed5e200ceabd0ba49"
         }
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-taysi",
-        "content_hash": "sha256:2345ac01b858bd5bfc68acf5bc8b1774b735dec102ae1a7161abe55826caffb2"
+        "round": "2026-12-25-koe",
+        "content_hash": "sha256:6fe1d7801c84a35fbdbbbf9a392f9a9e7df158065c9aca98b44a02d774d146c5"
+      }
+    },
+    {
+      "id": "full04-s-viikonloppumatka-tallinnaan",
+      "kind": "dialogue",
+      "title_fi": "Viikonloppumatka Tallinnaan",
+      "prompt_fi": "Haluat lähteä ystäväsi Yasminin kanssa lokakuussa viikonloppumatkalle Tallinnaan. Et ole koskaan käynyt Tallinnassa, ja haluaisit nähdä vanhankaupungin. Haluat matkustaa laivalla, koska se on halvempaa ja pelkäät vähän lentämistä. Nukut huonosti vieraiden ihmisten seurassa, joten haluat kahden hengen hotellihuoneen. Tapaat Yasminin kahvilassa.",
+      "partner_voice": "B",
+      "turns": [
+        {
+          "id": "full04-s-viikonloppumatka-tallinnaan-t1",
+          "prompt_fi": "Tervehdi ja ehdota matkakohdetta.",
+          "line_fi": "Moi, sanoit, että haluaisit lähteä lokakuussa jonnekin viikonlopuksi. Minne sinä ajattelit, että mentäisiin?",
+          "path": "assets/audio/exam/lines/full04-s-viikonloppumatka-tallinnaan-t1.ogg",
+          "synthetic_audio": true,
+          "model_answer_fi": "Moi Yasmin! Ajattelin Tallinnaa. Sinne on lyhyt matka, ja viikonlopussa ehtii nähdä jo paljon.",
+          "answer_seconds": 15,
+          "duration_seconds": 7.65,
+          "bytes": 40502,
+          "sha256": "0a802466352c046e93352e202c44779cb7095da7491205c9e835da7e78064dea",
+          "script_sha256": "c6ac16fb8d430ad1705ff971c6da6119f4dea12900c236e1c35a4ecc6b1444b2"
+        },
+        {
+          "id": "full04-s-viikonloppumatka-tallinnaan-t2",
+          "prompt_fi": "Kerro, mikä sinua siellä kiinnostaa.",
+          "line_fi": "Hyvä ajatus, minä olen käynyt siellä viimeksi vuosia sitten. Mitä sinä haluaisit siellä nähdä tai tehdä?",
+          "path": "assets/audio/exam/lines/full04-s-viikonloppumatka-tallinnaan-t2.ogg",
+          "synthetic_audio": true,
+          "model_answer_fi": "En ole käynyt siellä koskaan, joten haluaisin ainakin kävellä vanhassakaupungissa. Olisi mukava myös istua jossain kahvilassa ja syödä hyvin.",
+          "answer_seconds": 20,
+          "duration_seconds": 6.92,
+          "bytes": 37391,
+          "sha256": "b0fdbcbc45191f84939699de2b6d77d5510f9a7db51f6efaa465d640f089eac4",
+          "script_sha256": "6f3fc78c231496fa5c5efe381514c6b30eb9bec735ae695355e28fe29e54dc0c"
+        },
+        {
+          "id": "full04-s-viikonloppumatka-tallinnaan-t3",
+          "prompt_fi": "Valitse toinen ja perustele valintasi.",
+          "line_fi": "Sinne pääsee laivalla parissa tunnissa tai lentäen puolessa tunnissa, mutta lento on kalliimpi. Kummalla sinä haluaisit mennä?",
+          "path": "assets/audio/exam/lines/full04-s-viikonloppumatka-tallinnaan-t3.ogg",
+          "synthetic_audio": true,
+          "model_answer_fi": "Mennään laivalla. Se on halvempi, ja rehellisesti sanottuna pelkään vähän lentämistä.",
+          "answer_seconds": 25,
+          "duration_seconds": 8.02,
+          "bytes": 42939,
+          "sha256": "3f5607ed4d288143ba875eefa6ae242e635be5be51cd67123bfb9d6ee77104c8",
+          "script_sha256": "8424fe34d8e009b38293d38dab8358bbd2ab7d4a683ee8446509ff9c62472a4e"
+        },
+        {
+          "id": "full04-s-viikonloppumatka-tallinnaan-t4",
+          "prompt_fi": "Kysy, mikä viikonloppu hänelle sopii.",
+          "line_fi": "Hyvä, tehdään niin. Lokakuussa minulla on kyllä aika paljon menoja, joten päivästä pitää vielä sopia.",
+          "path": "assets/audio/exam/lines/full04-s-viikonloppumatka-tallinnaan-t4.ogg",
+          "synthetic_audio": true,
+          "model_answer_fi": "Mikä viikonloppu sinulle sitten sopisi? Minä pääsen milloin vain, kunhan tiedän päivän pari viikkoa etukäteen.",
+          "answer_seconds": 20,
+          "duration_seconds": 6.63,
+          "bytes": 35915,
+          "sha256": "c5bee87bf862e3e5966fa4e55c238eb32082aa98e627d90df82b747272e0d21b",
+          "script_sha256": "c3b53d380fd24c278b2c36cdf2456996d90e5d671d355e48483678cfdf172c00"
+        },
+        {
+          "id": "full04-s-viikonloppumatka-tallinnaan-t5",
+          "prompt_fi": "Kieltäydy kohteliaasti ja ehdota muuta majoitusta.",
+          "line_fi": "Minulle sopii lokakuun toinen viikonloppu. Varataanko sängyt halvasta hostellista, jossa nukutaan kahdeksan hengen huoneessa?",
+          "path": "assets/audio/exam/lines/full04-s-viikonloppumatka-tallinnaan-t5.ogg",
+          "synthetic_audio": true,
+          "model_answer_fi": "Hinta on varmasti hyvä, mutta nukun huonosti vieraiden ihmisten seurassa. Otettaisiinko mieluummin kahden hengen huone hotellista?",
+          "answer_seconds": 20,
+          "duration_seconds": 8.6,
+          "bytes": 45732,
+          "sha256": "af11a8da5dc4744938e77c3b7ccdd8418eb50f75b9ecbe59a8b8163e1cd66a20",
+          "script_sha256": "0babaeb344b31247c1cd50f399320236e644f3a554ad62a4fb752210517fe3dd"
+        },
+        {
+          "id": "full04-s-viikonloppumatka-tallinnaan-t6",
+          "prompt_fi": "Suostu ehdotukseen ja lopeta keskustelu.",
+          "line_fi": "Hyvä on, sekin sopii minulle. Minä varaan matkaliput tänä iltana, jos sinä etsit meille majoituksen.",
+          "path": "assets/audio/exam/lines/full04-s-viikonloppumatka-tallinnaan-t6.ogg",
+          "synthetic_audio": true,
+          "model_answer_fi": "Sovittu, etsin meille huoneen viikonlopun aikana. Kiitos, Yasmin, tästä tulee hauskaa. Nähdään!",
+          "answer_seconds": 15,
+          "duration_seconds": 7.19,
+          "bytes": 38677,
+          "sha256": "c6f81d8e32e060331d46010041369251b9e07540eab03d8cd9f340fd8ffa125d",
+          "script_sha256": "4795a383a8035f400e871521e98f1e02571547d67af1d7d0190cf71edfc05a8e"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-koe",
+        "content_hash": "sha256:81d2d284b8bd7eda1918364b535cfe48b3260c536ddc891a39318d961478e1de"
       }
     },
     {
@@ -1108,33 +1304,68 @@
         {
           "id": "full04-s-viisi-tilannetta-hississa-ja-asemalla-t1",
           "prompt_fi": "Naapurisi, eläkkeellä oleva bussinkuljettaja, kertoo hississä, että hänen ensimmäinen runokirjansa julkaistaan syksyllä. Hän näyttää ujolta mutta onnelliselta. Mitä sanot?",
-          "model_answer_fi": "Ihanko totta? Lämpimät onnittelut, tuohan on hieno uutinen! Haluan ehdottomasti lukea kirjan, kun se ilmestyy."
+          "model_answer_fi": "Ihanko totta? Lämpimät onnittelut, tuohan on hieno uutinen! Haluan ehdottomasti lukea kirjan, kun se ilmestyy.",
+          "answer_seconds": 20,
+          "path": "assets/audio/exam/lines/full04-s-viisi-tilannetta-hississa-ja-asemalla-t1.ogg",
+          "synthetic_audio": true,
+          "duration_seconds": 12.64,
+          "bytes": 68231,
+          "sha256": "6b98e2d27447e14e620d1118d305160d0bfa716bab42fbdfe0701f891e1f7e93",
+          "script_sha256": "c19dbe3b0838a4619f3cae14078b7629da178bbbd1637637371175e5b3c2eb1b"
         },
         {
           "id": "full04-s-viisi-tilannetta-hississa-ja-asemalla-t2",
           "prompt_fi": "Asemalla kuulutetaan, että junasi lähtee toiselta raiteelta. Melun takia et kuule raiteen numeroa. Lähellä seisoo konduktööri. Mitä sanot?",
-          "model_answer_fi": "Anteeksi, en saanut kuulutuksesta selvää. Voisitteko sanoa, miltä raiteelta Oulun juna nyt lähtee?"
+          "model_answer_fi": "Anteeksi, en saanut kuulutuksesta selvää. Voisitteko sanoa, miltä raiteelta Oulun juna nyt lähtee?",
+          "answer_seconds": 20,
+          "path": "assets/audio/exam/lines/full04-s-viisi-tilannetta-hississa-ja-asemalla-t2.ogg",
+          "synthetic_audio": true,
+          "duration_seconds": 9.58,
+          "bytes": 53177,
+          "sha256": "19c8e13cd0d4ea4c46940734768f11fba8b6a88b39b47dc4ee8a1a54c3c8eeb3",
+          "script_sha256": "3aa43ab2e002b62a673ece6874c5299cc9876bf91377714c75834859a651c1d8"
         },
         {
           "id": "full04-s-viisi-tilannetta-hississa-ja-asemalla-t3",
           "prompt_fi": "Haet housusi ompelijalta, joka lyhensi ne. Kotona peilin edessä huomaat, että toinen lahje on selvästi lyhyempi. Viet housut takaisin. Mitä sanot?",
-          "model_answer_fi": "Hei, hain nämä housut eilen, mutta lahkeet ovat valitettavasti eripituiset. Voisitteko korjata ne, mieluiten ilman lisämaksua?"
+          "model_answer_fi": "Hei, hain nämä housut eilen, mutta lahkeet ovat valitettavasti eripituiset. Voisitteko korjata ne, mieluiten ilman lisämaksua?",
+          "answer_seconds": 25,
+          "path": "assets/audio/exam/lines/full04-s-viisi-tilannetta-hississa-ja-asemalla-t3.ogg",
+          "synthetic_audio": true,
+          "duration_seconds": 10.67,
+          "bytes": 57576,
+          "sha256": "fdf0893cb3bcce9545e669d7b703ba65283bee2bfee0e73829c504ba94e97131",
+          "script_sha256": "40972282e7b30f4d61ef63c84fba094f75b0b5a1ac2010ca46a2d9789e0623cb"
         },
         {
           "id": "full04-s-viisi-tilannetta-hississa-ja-asemalla-t4",
           "prompt_fi": "Enosi on saanut viestin, jossa pankki muka pyytää häntä kirjautumaan linkin kautta. Hän istuu vieressäsi ja on juuri avaamassa linkkiä. Mitä sanot?",
-          "model_answer_fi": "Älä avaa sitä! Pankki ei koskaan lähetä tuollaisia viestejä, se on varmasti huijaus. Poista viesti ja soita pankkiin itse."
+          "model_answer_fi": "Älä avaa sitä! Pankki ei koskaan lähetä tuollaisia viestejä, se on varmasti huijaus. Poista viesti ja soita pankkiin itse.",
+          "answer_seconds": 20,
+          "path": "assets/audio/exam/lines/full04-s-viisi-tilannetta-hississa-ja-asemalla-t4.ogg",
+          "synthetic_audio": true,
+          "duration_seconds": 10.46,
+          "bytes": 59293,
+          "sha256": "2107013810bb90a8ee1e01ce8300bba7e3d98a7b8533354fac193a7dac0f9579",
+          "script_sha256": "9d5a5a40efa3f5f49a4ef0368c01a4fdddc84543c9100b25bd77532481e9da00"
         },
         {
           "id": "full04-s-viisi-tilannetta-hississa-ja-asemalla-t5",
           "prompt_fi": "Naapuri kerää nimiä adressiin, jossa vaaditaan pihan pallopelien kieltämistä. Sinusta lasten pitää saada pelata. Hän ojentaa sinulle kynän. Mitä sanot?",
-          "model_answer_fi": "Kiitos, mutta en allekirjoita tätä, koska minusta lapset tarvitsevat paikan peleilleen. Voisimme kyllä sopia yhdessä, mihin aikaan pihalla saa pelata."
+          "model_answer_fi": "Kiitos, mutta en allekirjoita tätä, koska minusta lapset tarvitsevat paikan peleilleen. Voisimme kyllä sopia yhdessä, mihin aikaan pihalla saa pelata.",
+          "answer_seconds": 25,
+          "path": "assets/audio/exam/lines/full04-s-viisi-tilannetta-hississa-ja-asemalla-t5.ogg",
+          "synthetic_audio": true,
+          "duration_seconds": 10.9,
+          "bytes": 61813,
+          "sha256": "623fe6ba17175d6c59b1e82874b0f87623b09ea64eb2d215b77ea1d9d12bbcf5",
+          "script_sha256": "c74bc22c6b2109d607a48b5c7ffb66cd0093b07f0b8782e293bbae78a056c753"
         }
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-taysi",
-        "content_hash": "sha256:cc3e3f270eddefc905284a800820c97362b78388b55ca3081363fb7f92c508e0"
+        "round": "2026-12-25-koe",
+        "content_hash": "sha256:a7b139c540794d0a91490a14c97ea0863189a83c2daf7c859027c8cfe5e9312a"
       }
     },
     {
@@ -1148,10 +1379,15 @@
         "muutoksen vaikeudet"
       ],
       "model_answer_fi": "Minusta koulupäivä voisi alkaa yhdeksältä ainakin yläkoulussa ja lukiossa. Teini-ikäinen ei yleensä nukahda aikaisin, vaikka hänet lähetettäisiin sänkyyn yhdeksältä. Kun herätyskello soi puoli seitsemältä, hän istuu ensimmäisen tunnin puoliksi unessa. Oma poikani on hyvä esimerkki: tiistaisin hänen koulunsa alkaa myöhemmin, ja silloin hän syö aamupalan ja jopa juttelee minulle. Muutoksesta tulisi tietysti myös hankaluuksia. Moni vanhempi lähtee töihin seitsemältä, ja pieni koululainen jäisi aamuksi yksin. Lisäksi harrastukset siirtyisivät myöhempään iltaan. Siksi pienimmille pitäisi järjestää aamutoimintaa tai heidän koulunsa voisi alkaa kahdeksalta niin kuin nytkin. Isommille antaisin kuitenkin tunnin lisää unta. Uskon, että virkeinä he oppisivat enemmän.",
+      "alternative": {
+        "title_fi": "Yhteinen ateria joka ilta?",
+        "prompt_fi": "Joissakin perheissä syödään joka ilta yhdessä saman pöydän ääressä, toisissa jokainen syö silloin, kun ehtii. Olisiko yhteinen ilta-ateria kaikille perheille parempi? Sano kantasi, perustele se ja kerro, mitä vaikeuksia muutoksesta voisi tulla.",
+        "model_answer_fi": "Minusta perheen kannattaa syödä yhdessä aina, kun se on mahdollista. Ruokapöytä on usein päivän ainoa paikka, jossa kaikki ovat yhtä aikaa samassa huoneessa ilman puhelinta. Siinä kuulee, mitä koulussa tapahtui ja mikä toista vaivaa. Meillä kotona teini-ikäinen tytär ei vastaa kysymyksiin eteisessä, mutta perunoita kuoriessaan hän alkaa yhtäkkiä kertoa päivästään. Lisäksi lapset oppivat pöydässä syömään muutakin kuin makaronia, kun he näkevät, mitä muut ottavat lautaselleen. Helppoa tämä ei tietenkään ole. Toinen vanhempi voi olla iltavuorossa, ja lasten harjoitukset alkavat juuri silloin, kun ruoka olisi valmista. Jos yhteisestä ateriasta tehdään pakko, siitä tulee vain uusi riidan aihe. Siksi en vaatisi sitä joka päivä. Minusta riittää, että perhe sopii kolme iltaa viikossa ja pitää niistä kiinni. Muina päivinä jokainen saa lämmittää ruokansa silloin, kun ehtii."
+      },
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-taysi",
-        "content_hash": "sha256:1e2060510ac7c5b5b1cdb5bd4190a80ad7c2e1870836f04167ef53d015eaf1e0"
+        "round": "2026-12-25-koe",
+        "content_hash": "sha256:ff51d2ad1c1e42cc9e3a2f0c4be8b0cfbf6a9eaa831d7d41c6a5d1551cbc6c9c"
       }
     }
   ]

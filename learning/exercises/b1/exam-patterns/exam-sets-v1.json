@@ -368,6 +368,18 @@
       "skill_blocks": [
         {
           "skill": "reading",
+          "item_id": "full01-r-jatekatoksen-uudet-ohjeet"
+        },
+        {
+          "skill": "reading",
+          "item_id": "full01-r-paketti-automaatissa"
+        },
+        {
+          "skill": "reading",
+          "item_id": "full01-r-lasten-sukset-myydaan"
+        },
+        {
+          "skill": "reading",
           "item_id": "full01-r-leirintaalue-taulu"
         },
         {
@@ -432,6 +444,10 @@
         },
         {
           "skill": "speaking",
+          "item_id": "full01-s-yhteinen-esitelma"
+        },
+        {
+          "skill": "speaking",
           "item_id": "full01-s-viisi-tilannetta-a"
         },
         {
@@ -460,6 +476,18 @@
         "F05"
       ],
       "skill_blocks": [
+        {
+          "skill": "reading",
+          "item_id": "full02-r-poistumisharjoitus-keskiviikkona"
+        },
+        {
+          "skill": "reading",
+          "item_id": "full02-r-arviointikeskustelun-ajanvaraus"
+        },
+        {
+          "skill": "reading",
+          "item_id": "full02-r-siivooja-toimistotaloon"
+        },
         {
           "skill": "reading",
           "item_id": "full02-r-matkakeskus-tiedotteet"
@@ -526,6 +554,10 @@
         },
         {
           "skill": "speaking",
+          "item_id": "full02-s-kesalomien-sopiminen"
+        },
+        {
+          "skill": "speaking",
           "item_id": "full02-s-viisi-tilannetta-b"
         },
         {
@@ -556,6 +588,18 @@
         "F05"
       ],
       "skill_blocks": [
+        {
+          "skill": "reading",
+          "item_id": "full03-r-katujen-kevatpesu"
+        },
+        {
+          "skill": "reading",
+          "item_id": "full03-r-lautapeli-ilta-perjantaina"
+        },
+        {
+          "skill": "reading",
+          "item_id": "full03-r-ompelukurssi-aloittelijoille"
+        },
         {
           "skill": "reading",
           "item_id": "full03-r-jaahalli-ilmoitukset"
@@ -622,6 +666,10 @@
         },
         {
           "skill": "speaking",
+          "item_id": "full03-s-yhteinen-kirpputoripoyta"
+        },
+        {
+          "skill": "speaking",
           "item_id": "full03-s-viisi-tilannetta-kampaajalta-portaisiin"
         },
         {
@@ -652,6 +700,18 @@
         "F06"
       ],
       "skill_blocks": [
+        {
+          "skill": "reading",
+          "item_id": "full04-r-kesan-puistoruokailu"
+        },
+        {
+          "skill": "reading",
+          "item_id": "full04-r-elakelahja-tyokaverille"
+        },
+        {
+          "skill": "reading",
+          "item_id": "full04-r-ikkunanpesu-kotiin"
+        },
         {
           "skill": "reading",
           "item_id": "full04-r-syysmarkkinat"
@@ -718,6 +778,10 @@
         },
         {
           "skill": "speaking",
+          "item_id": "full04-s-viikonloppumatka-tallinnaan"
+        },
+        {
+          "skill": "speaking",
           "item_id": "full04-s-viisi-tilannetta-hississa-ja-asemalla"
         },
         {
@@ -748,6 +812,18 @@
         "F06"
       ],
       "skill_blocks": [
+        {
+          "skill": "reading",
+          "item_id": "full05-r-suutari-lomalla"
+        },
+        {
+          "skill": "reading",
+          "item_id": "full05-r-kimppakyyti-toihin"
+        },
+        {
+          "skill": "reading",
+          "item_id": "full05-r-kielikahvila-kirjastossa"
+        },
         {
           "skill": "reading",
           "item_id": "full05-r-lentoaseman-tiedotteet"
@@ -814,6 +890,10 @@
         },
         {
           "skill": "speaking",
+          "item_id": "full05-s-yhteinen-viljelypalsta"
+        },
+        {
+          "skill": "speaking",
           "item_id": "full05-s-arjen-tilanteita-viisi"
         },
         {
@@ -845,6 +925,18 @@
         "F05"
       ],
       "skill_blocks": [
+        {
+          "skill": "reading",
+          "item_id": "full06-r-matonpesupaikka-avataan"
+        },
+        {
+          "skill": "reading",
+          "item_id": "full06-r-hammashoitolan-uusi-aika"
+        },
+        {
+          "skill": "reading",
+          "item_id": "full06-r-mansikoiden-itsepoiminta"
+        },
         {
           "skill": "reading",
           "item_id": "full06-r-kevaan-kurssit"
@@ -911,6 +1003,10 @@
         },
         {
           "skill": "speaking",
+          "item_id": "full06-s-uuden-tyokaverin-opastus"
+        },
+        {
+          "skill": "speaking",
           "item_id": "full06-s-viisi-arjen-hetkea"
         },
         {
@@ -942,6 +1038,18 @@
         "F06"
       ],
       "skill_blocks": [
+        {
+          "skill": "reading",
+          "item_id": "full07-r-taukohuoneen-jaakaappi"
+        },
+        {
+          "skill": "reading",
+          "item_id": "full07-r-turnauksen-uusi-paikka"
+        },
+        {
+          "skill": "reading",
+          "item_id": "full07-r-kuntosalin-syystarjous"
+        },
         {
           "skill": "reading",
           "item_id": "full07-r-elainpuiston-ilmoitukset"
@@ -1008,6 +1116,10 @@
         },
         {
           "skill": "speaking",
+          "item_id": "full07-s-kissa-hoitoon-naapurille"
+        },
+        {
+          "skill": "speaking",
           "item_id": "full07-s-viisi-tilannetta-viesti"
         },
         {
@@ -1038,6 +1150,18 @@
         "F05"
       ],
       "skill_blocks": [
+        {
+          "skill": "reading",
+          "item_id": "full08-r-influenssarokotukset-terveysasemalla"
+        },
+        {
+          "skill": "reading",
+          "item_id": "full08-r-koulukuvaus-tiistaina"
+        },
+        {
+          "skill": "reading",
+          "item_id": "full08-r-kesateatterin-naytokset"
+        },
         {
           "skill": "reading",
           "item_id": "full08-r-hotellin-huonekansio"
@@ -1104,6 +1228,10 @@
         },
         {
           "skill": "speaking",
+          "item_id": "full08-s-kertaus-ennen-koetta"
+        },
+        {
+          "skill": "speaking",
           "item_id": "full08-s-viisi-tilannetta-taksi"
         },
         {
@@ -1135,6 +1263,18 @@
         "F06"
       ],
       "skill_blocks": [
+        {
+          "skill": "reading",
+          "item_id": "full09-r-paivakodin-kesapaivystys"
+        },
+        {
+          "skill": "reading",
+          "item_id": "full09-r-silmalasit-valmiina"
+        },
+        {
+          "skill": "reading",
+          "item_id": "full09-r-ensiapukurssi-asukastalolla"
+        },
         {
           "skill": "reading",
           "item_id": "full09-r-varaston-tiedotteet"
@@ -1201,6 +1341,10 @@
         },
         {
           "skill": "speaking",
+          "item_id": "full09-s-yhteinen-liikuntaharrastus"
+        },
+        {
+          "skill": "speaking",
           "item_id": "full09-s-viisi-tilannetta-junasta-bussijonoon"
         },
         {
@@ -1232,6 +1376,18 @@
         "F05"
       ],
       "skill_blocks": [
+        {
+          "skill": "reading",
+          "item_id": "full10-r-ilmanvaihdon-puhdistus"
+        },
+        {
+          "skill": "reading",
+          "item_id": "full10-r-koiran-rokotusmuistutus"
+        },
+        {
+          "skill": "reading",
+          "item_id": "full10-r-polttopuita-myydaan"
+        },
         {
           "skill": "reading",
           "item_id": "full10-r-puutarhamyymalan-ohjelaput"
@@ -1295,6 +1451,10 @@
         {
           "skill": "speaking",
           "item_id": "full10-s-kukat-aidin-juhliin"
+        },
+        {
+          "skill": "speaking",
+          "item_id": "full10-s-kokkausilta-ystavan-kanssa"
         },
         {
           "skill": "speaking",

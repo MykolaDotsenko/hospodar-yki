@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { PRACTICE_SPEAKING_WINDOWS, PRACTICE_TASK_WINDOWS, speakingPhase, speakingWindows, spokenSeconds, type ExamItem, type ExamProfile } from "../src/index.ts";
+import { NAME_SECONDS, PRACTICE_SPEAKING_WINDOWS, PRACTICE_TASK_WINDOWS, TALK_READ_SECONDS, speakingPhase, speakingWindows, spokenSeconds, type ExamItem, type ExamProfile } from "../src/index.ts";
 
 const record = (parameter: string, value: number, verified: boolean) => ({
   parameter, value, source_url: verified ? "https://www.oph.fi/fi/example" : null, observed_on: verified ? "2026-11-01" : null,
@@ -27,6 +27,17 @@ describe("speaking as in the exam: preparation → signal → recording → resp
     expect(speakingWindows(null, {})).toEqual({ ...PRACTICE_SPEAKING_WINDOWS, source: "practice" });     // the older mini sets name no kind
     expect([spokenSeconds({ taskKind: "opinion" }), spokenSeconds({ taskKind: "dialogue", line })]).toEqual([240, 24.5]);                 // an opinion: two minutes to prepare and two to speak, as in the official practice test
   });
+  it("a turn may set its own answer time, as the practice test does; a situation that is read aloud adds the length of its recording; the name takes ten seconds and a conversation's situation twenty", () => {
+    const sound = { path: "assets/audio/exam/lines/x.ogg", seconds: 9, origin: "synthetic" as const };
+    expect(speakingWindows(null, { taskKind: "dialogue", line: { text_fi: "Hei!", ...sound }, answerSeconds: 10 })).toEqual({ prepSeconds: 0, responseSeconds: 10, source: "practice" });
+    expect(speakingWindows(null, { taskKind: "situations", said: sound, answerSeconds: 25 })).toEqual({ prepSeconds: 20, responseSeconds: 25, source: "practice" });
+    expect(speakingWindows(null, { taskKind: "situations", said: sound })).toEqual({ prepSeconds: 20, responseSeconds: 30, source: "practice" });
+    expect(spokenSeconds({ taskKind: "situations", said: sound, answerSeconds: 25 })).toBe(20 + 9 + 25);              // read, hear, answer
+    expect(spokenSeconds({ taskKind: "dialogue", line: { text_fi: "Hei!", ...sound }, answerSeconds: 15 })).toBe(9 + 15);
+    expect(spokenSeconds({ taskKind: "narrative", answerSeconds: 5 })).toBe(60 + 5);
+    expect([NAME_SECONDS, TALK_READ_SECONDS]).toEqual([10, 20]);
+  });
+
   it("phases follow the clock: preparation, then response, then over; seconds count down", () => {
     const w = { prepSeconds: 30, responseSeconds: 60 };
     expect(speakingPhase(w, 0, 0)).toEqual({ phase: "prep", secondsLeft: 30 });

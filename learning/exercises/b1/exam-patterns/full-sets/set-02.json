@@ -7,7 +7,7 @@
   "not_official_yki": true,
   "exact_digital_format_verified": false,
   "human_cefr_calibrated": false,
-  "scope_warning": "Original practice set. Task families follow research/yki/yki-official-patterns-v2.json; the number of items (56 on texts and recordings), timing and screen behaviour are this app's own choice, not verified facts about the 2027 digital exam. \"aimed_at\" is the level the author wrote for, not a measured difficulty. Listening uses one synthetic voice in two variants. Open answers, writing and speaking are never scored; model answers are examples for after the attempt.",
+  "scope_warning": "Original practice set. Task families follow research/yki/yki-official-patterns-v2.json; the number of items (61 on texts and recordings: the reading part has eight texts and 33 items, the speaking part two conversations of six turns, as seen in the practice test of the Finnish National Agency for Education; the listening part is this app's own six recordings), timing and screen behaviour are this app's own choice, not verified facts about the 2027 digital exam. \"aimed_at\" is the level the author wrote for, not a measured difficulty. Listening uses one synthetic voice in two variants. Open answers, writing and speaking are never scored; model answers are examples for after the attempt.",
   "exam_only": "No LEARN module may load this file: an item here is first seen in an exam attempt.",
   "audio": {
     "human": false,
@@ -15,6 +15,88 @@
     "voice": "Piper fi-harri-low; variant B is the same voice made higher"
   },
   "reading": [
+    {
+      "id": "full02-r-poistumisharjoitus-keskiviikkona",
+      "title_fi": "Poistumisharjoitus työpaikalla",
+      "aimed_at": "B1",
+      "genre": "notice",
+      "text_fi": "Poistumisharjoitus keskiviikkona\n\nTalossamme järjestetään keskiviikkona poistumisharjoitus. Palohälytys soi aamupäivällä, mutta tarkkaa kellonaikaa emme kerro etukäteen.\n\nKun kuulet hälytyksen, jätä työsi kesken ja poistu lähimmästä uloskäynnistä. Hissiä ei saa käyttää. Älä palaa hakemaan takkia tai laukkua, vaikka ulkona olisi kylmä. Jos luonasi on vieras, ota hänet mukaasi.\n\nKokoonnumme pysäköintialueen lipputangon luona. Siellä kerrosten turvallisuusvastaavat laskevat oman väkensä. Sisälle saa palata vasta, kun vastaava antaa luvan. Harjoitus kestää noin 20 minuuttia.\n\nEtätyöpäivää ei tarvitse harjoituksen takia siirtää.\n\nKiinteistöpäällikkö Jouni Lahtela",
+      "questions": [
+        {
+          "id": "full02-r-poistumisharjoitus-keskiviikkona-q1",
+          "type": "true_false",
+          "statement_fi": "Henkilökunnalle on ilmoitettu hälytyksen tarkka alkamisaika.",
+          "answer": false,
+          "evidence_fi": "Palohälytys soi aamupäivällä, mutta tarkkaa kellonaikaa emme kerro etukäteen.",
+          "why_uk": "У тексті сказано, що тривога пролунає в першій половині дня, але точного часу заздалегідь не повідомляють."
+        },
+        {
+          "id": "full02-r-poistumisharjoitus-keskiviikkona-q2",
+          "type": "true_false",
+          "statement_fi": "Kotona työskentelevän ei tarvitse tulla toimistolle harjoituksen vuoksi.",
+          "answer": true,
+          "evidence_fi": "Etätyöpäivää ei tarvitse harjoituksen takia siirtää.",
+          "why_uk": "День дистанційної роботи через навчальну евакуацію переносити не треба, тому той, хто працює вдома, до офісу не приходить."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-koe",
+        "content_hash": "sha256:82bb4609acaad6568f3bfeb1126bf8049fe40fbdb324d7074e3668d8c2350b9b"
+      }
+    },
+    {
+      "id": "full02-r-arviointikeskustelun-ajanvaraus",
+      "title_fi": "Arviointikeskustelujen ajanvaraus",
+      "aimed_at": "B1",
+      "genre": "message",
+      "text_fi": "Hei 3B-luokan huoltajat!\n\nSyksyn arviointikeskustelut pidetään marraskuun kahdella viimeisellä viikolla. Keskustelu kestää 20 minuuttia, ja oppilas osallistuu siihen itse.\n\nVaratkaa aika sähköisestä varauslistasta, joka aukeaa ensi maanantaina kello 18. Aikoja on tiistaisin ja torstaisin kello 14–18. Jos mikään niistä ei sovi, kirjoittakaa minulle, niin etsimme toisen ajan.\n\nKeskustelu käydään luokassa. Etäyhteys on mahdollinen vain silloin, kun huoltaja asuu toisella paikkakunnalla. Tulkki on tilattava viimeistään viikkoa ennen tapaamista, joten kertokaa tarpeesta heti varauksen yhteydessä.\n\nTerveisin Marjut Kivelä, luokanopettaja",
+      "questions": [
+        {
+          "id": "full02-r-arviointikeskustelun-ajanvaraus-q1",
+          "type": "true_false",
+          "statement_fi": "Toisessa kaupungissa asuva huoltaja voi osallistua keskusteluun verkon kautta.",
+          "answer": true,
+          "evidence_fi": "Etäyhteys on mahdollinen vain silloin, kun huoltaja asuu toisella paikkakunnalla.",
+          "why_uk": "Дистанційно можна долучитися лише тоді, коли хтось із батьків живе в іншому населеному пункті, а це саме такий випадок."
+        },
+        {
+          "id": "full02-r-arviointikeskustelun-ajanvaraus-q2",
+          "type": "open",
+          "prompt_fi": "Mitä huoltajan pitää tehdä, jos mikään tarjotuista ajoista ei käy?",
+          "model_answer_fi": "Kirjoittaa opettajalle viesti.",
+          "evidence_fi": "Jos mikään niistä ei sovi, kirjoittakaa minulle, niin etsimme toisen ajan.",
+          "why_uk": "Якщо жоден запропонований час не підходить, треба написати вчительці, і тоді разом знайдуть інший."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-koe",
+        "content_hash": "sha256:85b4e0f6da060840320459c78300ff8b6b41e321888c977e15594a9957072a27"
+      }
+    },
+    {
+      "id": "full02-r-siivooja-toimistotaloon",
+      "title_fi": "Iltatyötä siivoojalle",
+      "aimed_at": "B1",
+      "genre": "ad",
+      "text_fi": "Etsimme siivoojaa toimistotaloon!\n\nTyö tehdään maanantaista torstaihin kello 17–20, kun toimistot ovat tyhjillään. Perjantait ja viikonloput ovat vapaita. Paikka sopii hyvin esimerkiksi opiskelijalle.\n\nAiempaa kokemusta et tarvitse, sillä opetamme koneiden ja pesuaineiden käytön kahtena ensimmäisenä iltana. Niiltäkin illoilta maksetaan täysi palkka. Suomea ei tarvitse puhua sujuvasti, kunhan ymmärrät kirjalliset työohjeet.\n\nTyö alkaa elokuun alussa. Täytä hakulomake verkkosivuillamme. Soitamme haastatteluun kutsuttaville viikon kuluessa.\n\nSiivouspalvelun rekrytointi",
+      "questions": [
+        {
+          "id": "full02-r-siivooja-toimistotaloon-q1",
+          "type": "open",
+          "prompt_fi": "Millaista suomen kielen taitoa siivoojalta vaaditaan?",
+          "model_answer_fi": "Kirjallisten työohjeiden ymmärtämistä.",
+          "evidence_fi": "Suomea ei tarvitse puhua sujuvasti, kunhan ymmärrät kirjalliset työohjeet.",
+          "why_uk": "Вільно говорити фінською не обов'язково, досить розуміти письмові робочі інструкції."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-koe",
+        "content_hash": "sha256:936d69263ea8bc8f4f368216bdfea6cabfca28cc5b5a55374cde5c6285def49b"
+      }
+    },
     {
       "id": "full02-r-matkakeskus-tiedotteet",
       "title_fi": "Matkakeskuksen tiedotteet",
@@ -990,13 +1072,17 @@
         "oma näkemys",
         "oma havainto tai kokemus",
         "toisenlainen näkemys",
-        "neuvo perheille"
+        "neuvo lopuksi"
       ],
       "model_answer_fi": "Lautasen vieminen koneeseen ei ole palkkatyötä\n\nMinusta tavallisista kotitöistä ei pidä maksaa lapselle. Koti on yhteinen, eikä kukaan maksa minullekaan pyykin pesemisestä. Jos jokaisella tehtävällä on hinta, lapsi oppii kysymään ensin, mitä hän auttamisesta hyötyy.\n\nNaapuriperheessä kokeiltiin maksamista. Aluksi astianpesukone tyhjeni ennätysvauhtia, mutta kuukauden kuluttua kymmenvuotias ilmoitti, ettei hän tarvitse sillä viikolla rahaa. Koneen tyhjensi sitten isä.\n\nToisaalta on totta, että itse ansaittu raha opettaa. Lapsi miettii tarkemmin, mihin sen käyttää. Siksi isommista urakoista, kuten auton pesemisestä, voi mielestäni maksaa pienen palkkion.\n\nNeuvoni on pitää nämä kaksi asiaa erillään. Lapsi saa viikkorahan joka tapauksessa, jotta hän oppii käyttämään rahaa, ja tekee muutaman sovitun kotityön, koska kuuluu perheeseen. Lisätyöstä voi neuvotella, kuten aikuisetkin tekevät.",
+      "alternative": {
+        "prompt_fi": "Työelämää käsittelevä lehti kerää lukijoiden ajatuksia siitä, pitäisikö työpaikan yhteisiin illanviettoihin osallistua, vaikka ei haluaisi. Kirjoita lehteen lyhyt teksti. Tee selväksi oma näkemyksesi, käytä apuna jotakin, mitä olet itse nähnyt tai kokenut, pohdi myös toisenlaista näkemystä ja anna lopuksi neuvo työpaikoille.",
+        "model_answer_fi": "Illanvietto ei ole työtehtävä\n\nMinusta kenenkään ei pidä tuntea, että pikkujouluihin tai kesäjuhliin on pakko tulla. Vapaa-aika on jokaisen omaa aikaa, ja hyvä työkaveri voi olla, vaikka lähtisi kotiin heti neljältä.\n\nEdellisessä työpaikassani juhlia oli monta kertaa vuodessa. Eräs kollegani hoiti yksin kahta lasta eikä päässyt koskaan mukaan. Maanantaisin muut nauroivat perjantain jutuille, eikä kukaan selittänyt niitä hänelle. Vähitellen hän jäi porukan ulkopuolelle, vaikka teki työnsä hyvin.\n\nToisaalta ymmärrän niitä, joiden mielestä yhteiset illat ovat tärkeitä. Kun ihmisiin tutustuu muuallakin kuin kokouksissa, apua on helpompi pyytää ja riidat selviävät nopeammin. Se on totta, ja siksi juhlia ei pidä lopettaa.\n\nNeuvoni työpaikoille on, että osa yhteisestä ohjelmasta järjestetään työajalla, esimerkiksi pitkänä lounaana. Silloin kaikki pääsevät mukaan. Iltajuhliin saa tietysti kutsua, mutta kenenkään ei pidä joutua selittelemään poisjääntiään."
+      },
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-taysi",
-        "content_hash": "sha256:923125b4267dfe3b55ac6e9a42694d897608408c2d2163e0c95ea5c88abd9815"
+        "round": "2026-12-25-koe",
+        "content_hash": "sha256:62b43428220a6ae0cdaac8c08ecff3ee098052738f1aaacfdc683e6dd1a0bc6f"
       }
     }
   ],
@@ -1036,7 +1122,8 @@
           "duration_seconds": 5.9,
           "bytes": 32016,
           "sha256": "cb616f9a6bb077418a3e9ff886f01d3a5301e33bd519aa9c99788663becb33ae",
-          "script_sha256": "09b458985fe2395a1aea11b808ac35adb345963ddedb83905b90b537799e8d05"
+          "script_sha256": "09b458985fe2395a1aea11b808ac35adb345963ddedb83905b90b537799e8d05",
+          "answer_seconds": 20
         },
         {
           "id": "full02-s-soitto-elainlaakariin-t2",
@@ -1048,7 +1135,8 @@
           "duration_seconds": 8.76,
           "bytes": 46003,
           "sha256": "3d0042ee686487ad03f18e3d12ae5d50abad840db8b73329c88b3dbc7d151b2b",
-          "script_sha256": "e97e0d75fb7040cf4d2499594eaf9f299b39324b82581abe11e16f8822fcf1f7"
+          "script_sha256": "e97e0d75fb7040cf4d2499594eaf9f299b39324b82581abe11e16f8822fcf1f7",
+          "answer_seconds": 25
         },
         {
           "id": "full02-s-soitto-elainlaakariin-t3",
@@ -1060,7 +1148,8 @@
           "duration_seconds": 9.37,
           "bytes": 49280,
           "sha256": "138fe3590cc2a46247ae293872d3629bac01bb1528c04e4fc7ed078b5fadd92a",
-          "script_sha256": "f9f509b7810d5d52216da7eb5ac16c57c6460f8ae4b754be709df82fa738b097"
+          "script_sha256": "f9f509b7810d5d52216da7eb5ac16c57c6460f8ae4b754be709df82fa738b097",
+          "answer_seconds": 25
         },
         {
           "id": "full02-s-soitto-elainlaakariin-t4",
@@ -1072,25 +1161,132 @@
           "duration_seconds": 9.48,
           "bytes": 50442,
           "sha256": "50373d5d64bd49533dae41e7d1531855e81b6e912b430cd755a723b9cad54ad6",
-          "script_sha256": "22965724430d6af7caa3c91861053d2c3ceba0f5a0359e9254b40fd7afba7fde"
+          "script_sha256": "22965724430d6af7caa3c91861053d2c3ceba0f5a0359e9254b40fd7afba7fde",
+          "answer_seconds": 20
         },
         {
           "id": "full02-s-soitto-elainlaakariin-t5",
-          "prompt_fi": "Kysy vielä yksi asia ja kiitä.",
+          "prompt_fi": "Kiitä neuvosta ja kysy, saako kissa syödä ennen käyntiä.",
           "line_fi": "Laittakaa kuljetuslaatikkoon jokin tuttu huopa ja peittäkää laatikko liinalla. Jos vointi huononee, soittakaa meille heti. Onko teillä vielä jotain kysyttävää?",
           "path": "assets/audio/exam/lines/full02-s-soitto-elainlaakariin-t5.ogg",
           "synthetic_audio": true,
-          "model_answer_fi": "Voinko antaa Nellille ruokaa samana päivänä, vai pitääkö sen olla syömättä? Kiitos paljon avusta!",
+          "model_answer_fi": "Kiitos neuvosta, teen niin. Saanko antaa Nellille ruokaa ennen käyntiä, vai pitääkö sen olla syömättä?",
           "duration_seconds": 10.6,
           "bytes": 55466,
           "sha256": "f4b109bf4f9a95858e602d6b46705596f8468c7fda60e8769a5d3290d03632d9",
-          "script_sha256": "6ab3a5979a169c342f218cf3b5447142590aa0360f34ef41c84652038c2db54e"
+          "script_sha256": "6ab3a5979a169c342f218cf3b5447142590aa0360f34ef41c84652038c2db54e",
+          "answer_seconds": 20
+        },
+        {
+          "id": "full02-s-soitto-elainlaakariin-t6",
+          "prompt_fi": "Kiitä ja lopeta puhelu.",
+          "line_fi": "Ruokaa saa tarjota aivan tavalliseen tapaan, ja raikasta vettä pitää olla koko ajan saatavilla. Muuta teidän ei tarvitse tehdä. Nähdään huomenna!",
+          "path": "assets/audio/exam/lines/full02-s-soitto-elainlaakariin-t6.ogg",
+          "synthetic_audio": true,
+          "model_answer_fi": "Selvä, kiitos paljon avusta. Nähdään huomenna, kuulemiin!",
+          "answer_seconds": 10,
+          "duration_seconds": 9.53,
+          "bytes": 50585,
+          "sha256": "dbc42725ef4bd8e74c7db3d325586fcfc6359552d9b09ac6445f97b2794c7098",
+          "script_sha256": "6f310af6afc4424a32c453d1178c30698b9456ce62b47f262e737dbeeefb3fa6"
         }
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-taysi",
-        "content_hash": "sha256:88e60c74d0991259b82cf2dc2b264d93ba09ad700017ef129d0a241d0aefdf8c"
+        "round": "2026-12-25-koe",
+        "content_hash": "sha256:04caf608a9479d5f4112d4cf948cabf44ed705f1d7dcfa5380659446a01b9fd8"
+      }
+    },
+    {
+      "id": "full02-s-kesalomien-sopiminen",
+      "kind": "dialogue",
+      "title_fi": "Kesälomista sopiminen",
+      "prompt_fi": "Työskentelet varastossa. Sinä ja työkaverisi Teemu olette molemmat toivoneet lomaa heinäkuun kahdeksi ensimmäiseksi viikoksi, mutta esimiehen mukaan vain toinen teistä voi olla silloin poissa. Sinulle ne viikot ovat tärkeät, koska vanhempasi tulevat silloin ulkomailta käymään ja lentoliput on jo ostettu. Juhannusviikolla olet matkoilla, mutta elokuussa ylimääräiset työvuorot sopivat sinulle hyvin. Juttelet Teemun kanssa kahvihuoneessa.",
+      "partner_voice": "A",
+      "turns": [
+        {
+          "id": "full02-s-kesalomien-sopiminen-t1",
+          "prompt_fi": "Tervehdi ja ehdota, että sovitte asiasta keskenänne.",
+          "line_fi": "Moi, kuulitko jo, että pomon mukaan me emme voi olla lomalla yhtä aikaa? Mitä sinä siitä ajattelet?",
+          "path": "assets/audio/exam/lines/full02-s-kesalomien-sopiminen-t1.ogg",
+          "synthetic_audio": true,
+          "model_answer_fi": "Moi Teemu! Kuulin, ja se oli vähän ikävä yllätys. Minusta meidän kannattaa sopia asiasta keskenämme, ennen kuin pomo päättää puolestamme.",
+          "answer_seconds": 20,
+          "duration_seconds": 6.83,
+          "bytes": 39164,
+          "sha256": "d1cae8d68f90bb7c2171de8863cb8034002d6b3811c7422295498ab6ebec2ab8",
+          "script_sha256": "d9abd30bc47cbde82ddbd0492e7247bd968d3793e5fed4d30a760affbddfe558"
+        },
+        {
+          "id": "full02-s-kesalomien-sopiminen-t2",
+          "prompt_fi": "Kerro syy lomatoiveeseesi.",
+          "line_fi": "Sovitaan vain. Minäkin toivoin heinäkuun kahta ensimmäistä viikkoa, joten jommankumman on joustettava. Miksi juuri ne viikot ovat sinulle tärkeät?",
+          "path": "assets/audio/exam/lines/full02-s-kesalomien-sopiminen-t2.ogg",
+          "synthetic_audio": true,
+          "model_answer_fi": "Vanhempani tulevat silloin ulkomailta käymään, ja lentoliput on jo ostettu. En ole nähnyt heitä kahteen vuoteen.",
+          "answer_seconds": 20,
+          "duration_seconds": 9.74,
+          "bytes": 54342,
+          "sha256": "44003f3b35fcb46bb113a9884d6c1ce4f5f4a825726ca5ba5a7d901f45024bce",
+          "script_sha256": "8524476c37255db71b6308abc08b2b8e24c59855bf614c9a269f19b6ff2c4364"
+        },
+        {
+          "id": "full02-s-kesalomien-sopiminen-t3",
+          "prompt_fi": "Kysy, voisiko hän siirtää lomaansa myöhemmäksi.",
+          "line_fi": "Ymmärrän, tuo on hyvä syy. Minä ajattelin vain olla mökillä, mutta en oikein tiedä, mitä nyt tehdään.",
+          "path": "assets/audio/exam/lines/full02-s-kesalomien-sopiminen-t3.ogg",
+          "synthetic_audio": true,
+          "model_answer_fi": "Voisitko sinä mitenkään siirtää lomaasi vähän myöhemmäksi, vaikka heinäkuun loppuun? Mökillä on silloinkin vielä lämmintä.",
+          "answer_seconds": 20,
+          "duration_seconds": 7.1,
+          "bytes": 40271,
+          "sha256": "9b5a8ad6e3b4ef4afe33f98cd6574461b1cc45979c0ae4d9d705a4ff66d9ba8b",
+          "script_sha256": "9b819421cadabaa3dab6d822175a706a741769f13bda2d07e38ec5203d2f9e84"
+        },
+        {
+          "id": "full02-s-kesalomien-sopiminen-t4",
+          "prompt_fi": "Valitse toinen ja perustele valintasi.",
+          "line_fi": "Ehkä voisin, jos sinä ottaisit vastineeksi yhden iltavuoroni joko juhannusviikolla tai elokuun alussa. Kumpi sinulle sopisi?",
+          "path": "assets/audio/exam/lines/full02-s-kesalomien-sopiminen-t4.ogg",
+          "synthetic_audio": true,
+          "model_answer_fi": "Otan sen elokuun vuoron. Juhannusviikolla olen matkoilla, mutta elokuussa vanhempani ovat jo lähteneet, joten minulla on aikaa.",
+          "answer_seconds": 25,
+          "duration_seconds": 9.02,
+          "bytes": 50874,
+          "sha256": "b086ac9a9595c59aaf1c9f822b887ad19dd2fce1c420c5aa851e30526568c177",
+          "script_sha256": "f615aa4e1a6b4e59ac234c35fea52d91d70070270b8ca1a9eca77e615b566190"
+        },
+        {
+          "id": "full02-s-kesalomien-sopiminen-t5",
+          "prompt_fi": "Ehdota, miten ja milloin kerrotte esimiehelle.",
+          "line_fi": "Hyvä, se sopii minulle, mutta pomo pitää vielä saada mukaan. Miten meidän sinun mielestäsi kannattaisi kertoa tästä hänelle?",
+          "path": "assets/audio/exam/lines/full02-s-kesalomien-sopiminen-t5.ogg",
+          "synthetic_audio": true,
+          "model_answer_fi": "Mennään kertomaan hänelle yhdessä heti kahvitauon jälkeen. Silloin hän näkee, että olemme molemmat tyytyväisiä ratkaisuun.",
+          "answer_seconds": 20,
+          "duration_seconds": 7.79,
+          "bytes": 45080,
+          "sha256": "4bde17bafaefeb173b2979d89d0c2d926ff53763b754a323114ef9b759687539",
+          "script_sha256": "44f59fd33ce5978976fc540ccfdba4da870aa04cbed25b6c6541dddca5be7bc9"
+        },
+        {
+          "id": "full02-s-kesalomien-sopiminen-t6",
+          "prompt_fi": "Kiitä joustavuudesta ja lopeta keskustelu.",
+          "line_fi": "Tehdään niin. Tuskin hänellä on mitään tätä vastaan, kunhan työt tulevat tehdyiksi. Kiva, että asia selvisi näin helposti!",
+          "path": "assets/audio/exam/lines/full02-s-kesalomien-sopiminen-t6.ogg",
+          "synthetic_audio": true,
+          "model_answer_fi": "Kiitos, Teemu, että joustit. Tämä merkitsee minulle paljon. Nähdään kohta pomon huoneessa!",
+          "answer_seconds": 10,
+          "duration_seconds": 8.83,
+          "bytes": 48962,
+          "sha256": "351cea84c023a67fbb5242a20418e3f4902fe04e9a39a17a45d7debbe5e5d613",
+          "script_sha256": "efe903f4aa9ca855d3c20c772bce719bc654314789af5b7a276ee2e08fe520d8"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-koe",
+        "content_hash": "sha256:dbaab86beb1cd9c175e75e1ccda003665b59c30b079161cf3097c7ea97b7aa2d"
       }
     },
     {
@@ -1102,33 +1298,68 @@
         {
           "id": "full02-s-viisi-tilannetta-b-t1",
           "prompt_fi": "Työkaverisi Arto on opiskellut iltaisin kaksi vuotta sähköasentajaksi. Eilen hän sai todistuksen. Tapaat hänet aamulla hississä. Mitä sanot?",
-          "model_answer_fi": "Onneksi olkoon, Arto! Kuulin, että sait eilen todistuksen. Kaksi vuotta iltaopintoja työn ohella on hieno saavutus. Tätä pitää juhlia kahvilla!"
+          "model_answer_fi": "Onneksi olkoon, Arto! Kuulin, että sait eilen todistuksen. Kaksi vuotta iltaopintoja työn ohella on hieno saavutus. Tätä pitää juhlia kahvilla!",
+          "answer_seconds": 20,
+          "path": "assets/audio/exam/lines/full02-s-viisi-tilannetta-b-t1.ogg",
+          "synthetic_audio": true,
+          "duration_seconds": 10.7,
+          "bytes": 59537,
+          "sha256": "69c4991fee666f919ea1f3e501bbdbb253a82fd4493a95114f2f9ba7bff1d180",
+          "script_sha256": "24b7ad9760ca794be447e8130627cd55362dc0c6e821061b4fdad0f652706650"
         },
         {
           "id": "full02-s-viisi-tilannetta-b-t2",
           "prompt_fi": "Talosi oven edessä on jäinen kohta, jossa olet itse juuri kaatunut. Tuntematon vanhempi rouva kävelee suoraan sitä kohti kauppakassien kanssa. Mitä sanot?",
-          "model_answer_fi": "Varovasti, siinä on todella liukasta! Kaaduin itse samaan kohtaan äsken. Kiertäkää mieluummin nurmikon kautta, minä voin ottaa kassinne."
+          "model_answer_fi": "Varovasti, siinä on todella liukasta! Kaaduin itse samaan kohtaan äsken. Kiertäkää mieluummin nurmikon kautta, minä voin ottaa kassinne.",
+          "answer_seconds": 20,
+          "path": "assets/audio/exam/lines/full02-s-viisi-tilannetta-b-t2.ogg",
+          "synthetic_audio": true,
+          "duration_seconds": 10.22,
+          "bytes": 57711,
+          "sha256": "a65b711bfd5a2f0d30aa20d00d175474cb7126353eaee421328c9341d28e2b9a",
+          "script_sha256": "2dea4e8cfdcc64c61eed2ec7f04b73afdbf428c9a4cb19fad4a1ca69eba31641"
         },
         {
           "id": "full02-s-viisi-tilannetta-b-t3",
           "prompt_fi": "Siskosi mielestä hänen palkkansa on liian pieni. Hän ei kuitenkaan tiedä, miten ottaisi asian puheeksi pomonsa kanssa, ja toivoo sinulta vinkkejä. Mitä sanot?",
-          "model_answer_fi": "Kirjoita ensin paperille, mitä uusia tehtäviä olet saanut tänä vuonna. Pyydä sitten pomolta erillinen aika, älä ota asiaa puheeksi käytävällä. Voimme vaikka harjoitella yhdessä."
+          "model_answer_fi": "Kirjoita ensin paperille, mitä uusia tehtäviä olet saanut tänä vuonna. Pyydä sitten pomolta erillinen aika, älä ota asiaa puheeksi käytävällä. Voimme vaikka harjoitella yhdessä.",
+          "answer_seconds": 30,
+          "path": "assets/audio/exam/lines/full02-s-viisi-tilannetta-b-t3.ogg",
+          "synthetic_audio": true,
+          "duration_seconds": 10.74,
+          "bytes": 59702,
+          "sha256": "cecc2d3f13d74a712eae7433aec2c71468a93a276f85ef8d0f9a6ab5392fe824",
+          "script_sha256": "5a9114c940537c6f3ea50d21f456943318e71b3376819fb4713947b543de2cfa"
         },
         {
           "id": "full02-s-viisi-tilannetta-b-t4",
           "prompt_fi": "Olet teettänyt valokuvaamossa ison perhekuvan lahjaksi isoäidillesi. Kun avaat paketin tiskillä, kuvassa on aivan vieras perhe. Juhlat ovat jo huomenna. Mitä sanot?",
-          "model_answer_fi": "Anteeksi, mutta tässä taitaa olla sekaannus, sillä nämä ihmiset eivät ole meidän perhettämme. Löytyykö oikea kuva teiltä, vai ehdittekö tehdä sen tänään? Tarvitsen sen lahjaksi jo huomenna."
+          "model_answer_fi": "Anteeksi, mutta tässä taitaa olla sekaannus, sillä nämä ihmiset eivät ole meidän perhettämme. Löytyykö oikea kuva teiltä, vai ehdittekö tehdä sen tänään? Tarvitsen sen lahjaksi jo huomenna.",
+          "answer_seconds": 30,
+          "path": "assets/audio/exam/lines/full02-s-viisi-tilannetta-b-t4.ogg",
+          "synthetic_audio": true,
+          "duration_seconds": 12.42,
+          "bytes": 67468,
+          "sha256": "27d19bd45e9e4d122826626eaf25c8a5e013dc48502f0ad49e84d31876b38be5",
+          "script_sha256": "cb78c48b7780264fbde3cade3a391ffe523f69fb3cfdb9448cb9bcffdf12d221"
         },
         {
           "id": "full02-s-viisi-tilannetta-b-t5",
           "prompt_fi": "Puhelimeesi soittaa ystävällinen myyjä, joka tarjoaa lehteä puoleen hintaan. Et halua tilata mitään, mutta hän jatkaa puhumista. Mitä sanot?",
-          "model_answer_fi": "Anteeksi, että keskeytän. Tarjous on varmasti hyvä, mutta luen lehdet kirjastossa enkä tilaa niitä kotiin. Hyvää päivänjatkoa!"
+          "model_answer_fi": "Anteeksi, että keskeytän. Tarjous on varmasti hyvä, mutta luen lehdet kirjastossa enkä tilaa niitä kotiin. Hyvää päivänjatkoa!",
+          "answer_seconds": 20,
+          "path": "assets/audio/exam/lines/full02-s-viisi-tilannetta-b-t5.ogg",
+          "synthetic_audio": true,
+          "duration_seconds": 10.59,
+          "bytes": 57465,
+          "sha256": "cbaebf59b873a0c2eef1bc389673a9a88ec3069b1e293b42ba8f32af3003a95f",
+          "script_sha256": "8bcdb01fbd74f200862db21ce777016d65c35be92e0a28adf9805d9b1dd75e4e"
         }
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-taysi",
-        "content_hash": "sha256:17e9945f844b09d3947ccb570f68840ec517d3291a56b0b3b34f498b87ac6016"
+        "round": "2026-12-25-koe",
+        "content_hash": "sha256:014bac8a1dd3d2d1018805dc91e294ddbf4880b5f46615a34fe60f1c8c511a47"
       }
     },
     {
@@ -1142,10 +1373,15 @@
         "oma valinta nyt"
       ],
       "model_answer_fi": "Minusta nuoren aikuisen kannattaa aluksi asua vuokralla. Harva kaksikymppinen tietää, missä kaupungissa hän on töissä viiden vuoden päästä. Vuokra-asunnosta pääsee lähtemään nopeasti, mutta oman asunnon myyminen voi kestää puoli vuotta. Lisäksi omistaja maksaa isot remontit itse, ja se voi olla nuorelle ikävä yllätys. Toisaalta ymmärrän niitä, jotka haluavat ostaa. Kun lyhentää lainaa, raha ei mene vuokranantajalle, vaan siitä jää jotain itselle. Omassa kodissa voi myös maalata seinät vaikka vihreiksi eikä tarvitse kysyä keneltäkään lupaa. Itse valitsisin juuri nyt vuokra-asunnon, koska en ole vielä varma, jäänkö tähän kaupunkiin. Jos saan täältä vakituisen työn, alan luultavasti säästää omaa asuntoa varten. Ensin työ ja sitten laina, niin minä ajattelen.",
+      "alternative": {
+        "title_fi": "Luokassa vai verkossa?",
+        "prompt_fi": "Kumpi sopii työssäkäyvälle aikuiselle paremmin, luokassa pidettävä kurssi vai verkkokurssi? Kerro, mitä ajattelet, ja perustele. Mainitse myös jotain hyvää toisesta vaihtoehdosta ja kerro, kumman itse valitsisit juuri nyt.",
+        "model_answer_fi": "Minusta työssäkäyvälle aikuiselle sopii yleensä paremmin kurssi, jossa tavataan oikeasti luokassa. Työpäivän jälkeen on vaikea avata tietokonetta uudestaan, ja kotona on aina jotain muuta tekemistä, vaikka pyykit tai tiskit. Kun kurssi on tiettynä iltana tietyssä paikassa, sinne tulee lähdettyä. Luokassa voi myös kysyä heti, jos ei ymmärrä, ja muilta opiskelijoilta oppii paljon. Tauolla tutustuu ihmisiin, ja sekin on aikuiselle tärkeää. Toisaalta verkkokurssissa on hyvät puolensa. Sitä voi tehdä silloin, kun itselle sopii, vaikka aamulla ennen töitä tai bussissa. Jos asuu kaukana tai tekee vuorotyötä, se voi olla ainoa mahdollisuus. Itse valitsisin juuri nyt kuitenkin luokassa pidettävän kurssin. Kokeilin viime vuonna verkkokurssia, ja se jäi kesken jo kolmannella viikolla, koska kukaan ei huomannut, että olin poissa. Tarvitsen opettajan, joka kysyy, missä kotitehtävät ovat."
+      },
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-taysi",
-        "content_hash": "sha256:e57aa7836194442a2006d49f517812353e56fa361198077af33486289958b363"
+        "round": "2026-12-25-koe",
+        "content_hash": "sha256:fac5bd57b7c83b540b9821c0a4b1b58d08277204f0cfc79779deba0524ddd551"
       }
     }
   ]

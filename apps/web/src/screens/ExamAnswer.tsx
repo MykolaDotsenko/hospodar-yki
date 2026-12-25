@@ -12,6 +12,8 @@ export function ChoiceField({ item, answer, onAnswer, disabled, n }: { item: Exa
         const val = item.kind === "boolean" ? (index === 0 ? "true" : "false") : String(index);
         return <label key={`${item.id}-${index}`} className="radio"><input type="radio" name={`ex-${item.id}`} checked={answer === val} onChange={() => onAnswer(val)} /> <span lang="fi">{text_fi}</span></label>;
       })}
+      {/* As in the practice tests of the Finnish National Agency for Education: a choice can be taken back, and the question is then unanswered again. */}
+      {answer !== "" && <button type="button" className="link-btn clear-choice" lang="fi" onClick={() => onAnswer("")}>Tyhjennä valinta</button>}
     </fieldset>
   );
 }

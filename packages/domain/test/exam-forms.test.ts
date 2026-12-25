@@ -1,8 +1,8 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
-  admitExamForm, bankExampleAnswer, bankFamilyRows, bankModelAnswer, buildFormItems, createSession, finishSession, formCoverage, formCoverageBlocks,
-  inspectExamBank, scoreSession, writeAnswer,
+  admitExamForm, bankExampleAnswer, bankFamilyRows, bankModelAnswer, bankModelAnswers, buildFormItems, createSession, finishSession, formCoverage, formCoverageBlocks,
+  inspectExamBank, scoreSession, writeAnswer, TOPIC_CHOICE_FI,
   type CoverageTaxonomy, type ExamBank, type ExamForm, type FamilyMappingRow,
 } from "../src/index.ts";
 
@@ -124,16 +124,32 @@ describe("EXAM practice forms from the EXAM-only bank (TZ-EXAM-06/15, EXAM-PILLA
     }
   });
 
-  it("a full set: 56 questions on five texts and six recordings, three writing tasks and four speaking tasks; the partner of its conversation is heard and the words are not the task; every speaking and writing task has one possible answer for after the attempt (EXAM-PILLAR-02)", () => {
+  it("a full set as the practice test is built: 33 reading questions on eight texts, 28 on six recordings, three writing tasks, a telling, two conversations of six turns, five situations and an opinion; the partner is heard and never read, a situation is read and heard; an opinion offers two topics with a possible answer for each (EXAM-PILLAR-02, TZ-EXAM-06)", () => {
     for (const f of fulls) {
       const items = buildFormItems(f, bank), of = (k: string) => items.filter(i => i.skill === k), sources = (k: string) => new Set(of(k).map(i => i.sourceId)).size;
-      expect([of("reading").length, of("listening").length, sources("reading"), sources("listening"), of("writing").length], f.id).toEqual([28, 28, 5, 6, 3]);
-      expect(of("speaking").map(i => i.taskKind), f.id).toEqual(["narrative", ...Array(5).fill("dialogue"), ...Array(5).fill("situations"), "opinion"]);
+      expect([of("reading").length, of("listening").length, sources("reading"), sources("listening"), of("writing").length], f.id).toEqual([33, 28, 8, 6, 3]);
+      expect(of("speaking").map(i => i.taskKind), f.id).toEqual(["narrative", ...Array(12).fill("dialogue"), ...Array(5).fill("situations"), "opinion"]);
+      expect(new Set(of("speaking").filter(i => i.taskKind === "dialogue").map(i => i.sourceId)).size, f.id).toBe(2);
       for (const i of of("speaking")) {
         expect(Boolean(i.line), i.id).toBe(i.taskKind === "dialogue");
+        expect(Boolean(i.said), i.id).toBe(i.taskKind === "situations");
         if (i.line) { expect(i.prompt, i.id).not.toContain(i.line.text_fi); expect(i.passage).not.toContain(i.line.text_fi); expect(i.line.seconds).toBeGreaterThan(0); expect(i.line.origin).toBe("synthetic"); }
+        if (i.said) { expect(i.said.seconds, i.id).toBeGreaterThan(0); expect(i.said.origin).toBe("synthetic"); }
+        // the answer times seen in the practice test: 10–25 s for a turn of a conversation, 20–30 s for a situation
+        if (i.taskKind === "dialogue") expect([10, 15, 20, 25], i.id).toContain(i.answerSeconds);
+        else if (i.taskKind === "situations") expect([20, 25, 30], i.id).toContain(i.answerSeconds);
+        else expect(i.answerSeconds, i.id).toBeUndefined();
       }
-      for (const i of [...of("writing"), ...of("speaking")]) expect(bankModelAnswer(bank, i.id), i.id).toBeTruthy();
+      const opinions = [of("writing").at(-1)!, of("speaking").at(-1)!];
+      for (const i of [...of("writing"), ...of("speaking")]) {
+        const two = opinions.includes(i);
+        expect(Boolean(i.twoTopics), i.id).toBe(two);
+        expect(bankModelAnswers(bank, i.id), i.id).toHaveLength(two ? 2 : 1);
+        if (two) { expect(i.prompt.startsWith(TOPIC_CHOICE_FI[i.skill as "writing" | "speaking"]), i.id).toBe(true); expect(i.prompt, i.id).toMatch(/\n\nA\. [\s\S]+\n\nB\. /); }
+        expect(bankModelAnswer(bank, i.id), i.id).toBe(bankModelAnswers(bank, i.id)[0]);
+      }
+      // the reading part opens with the short everyday texts and its three kinds of question are all there
+      expect(of("reading").slice(0, 5).map(i => i.kind), f.id).toEqual(["boolean", "boolean", "boolean", "text", "text"]);                 // a notice with two statements, a message with a statement and a question, an advertisement with a question
     }
     expect(bankModelAnswer(bank, "ex2-w-muovikassit")).toBeNull();                        // the older bank has none, and none is made up
     expect(bankModelAnswer(bank, buildFormItems(fulls[0]!, bank)[0]!.id)).toBeNull();     // a question has a key, not a model answer
@@ -169,9 +185,19 @@ describe("EXAM practice forms from the EXAM-only bank (TZ-EXAM-06/15, EXAM-PILLA
     expect(broken(b => { b.speaking.find(s => s.kind === "dialogue")!.turns = []; })).toContain("needs at least three turns");
     expect(broken(b => { b.listening[0]!.segments_fi = []; })).toContain("no script");
     const talk = (b: ExamBank) => b.speaking.find(s => s.turns?.[0]?.line_fi)!;
-    expect(broken(b => { delete talk(b).turns![2]!.line_fi; delete talk(b).turns![2]!.path; })).toContain("heard in every turn of a dialogue or in none");
+    expect(broken(b => { delete talk(b).turns![2]!.line_fi; delete talk(b).turns![2]!.path; })).toContain("every turn of a conversation or of a set of situations is heard, or none");
     expect(broken(b => { delete talk(b).turns![0]!.path; })).toContain("needs its words and its recording");
     expect(broken(b => { talk(b).turns![1]!.duration_seconds = 0; })).toContain("no measured length");
+    // what the practice test added: a second topic only for an opinion and never the same one; a situation heard in its own words; an answer time a person can use
+    const opinion = (b: ExamBank) => b.speaking.find(x => x.alternative)!, essay = (b: ExamBank) => b.writing.find(x => x.alternative)!;
+    expect(broken(b => { opinion(b).alternative!.prompt_fi = opinion(b).prompt_fi; })).toContain("a second topic belongs to an opinion task");
+    expect(broken(b => { essay(b).alternative!.prompt_fi = " "; })).toContain("a second topic belongs to an opinion task");
+    expect(broken(b => { b.writing.find(x => x.kind !== "opinion")!.alternative = { prompt_fi: "Kirjoita jostain muusta." }; })).toContain("a second topic belongs to an opinion task");
+    const said = (b: ExamBank) => b.speaking.find(x => x.kind === "situations" && x.turns?.[0]?.path)!;
+    expect(broken(b => { said(b).turns![0]!.line_fi = "Hei!"; })).toContain("a situation is heard in its own words");
+    expect(broken(b => { delete said(b).turns![3]!.path; })).toContain("every turn of a conversation or of a set of situations is heard, or none");
+    expect(broken(b => { said(b).turns![1]!.answer_seconds = 300; })).toContain("answer time out of ra");
+    expect(broken(b => { talk(b).turns![1]!.answer_seconds = 12.5; })).toContain("answer time out of ra");
     expect(broken(b => { b.listening.at(-1)!.speakers!.pop(); })).toContain("every segment needs its speaker");
     expect(broken(b => { b.reading[1]!.questions[0]!.id = b.reading[0]!.questions[0]!.id; })).toContain("id used twice");
   });

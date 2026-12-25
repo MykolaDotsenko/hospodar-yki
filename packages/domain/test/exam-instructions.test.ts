@@ -75,8 +75,9 @@ describe("Finnish instructions before a rehearsal (EXAM-05, EXAM-PILLAR-04)", ()
   it("exam instructions: a part explains only the ways of answering it has, and nothing unmarked is promised a mark", () => {
     const reading = only("reading"), choice = reading.filter(i => i.kind === "choice");
     const ids = (i: ExamInstructions) => i.parts[0]!.lines.map(l => l.id);
-    expect(ids(make({ items: choice }))).toEqual(["reading-what", "reading-choice"]);
-    expect(ids(make({ items: reading }))).toEqual(["reading-what", ...(["choice", "boolean", "text"] as const).filter(k => reading.some(i => i.kind === k)).map(k => `reading-${k === "text" ? "open" : k}`)]);
+    expect(ids(make({ items: choice }))).toEqual(["reading-what", "reading-choice", "reading-clear"]);                  // a choice can be taken back, and the part says how
+    expect(ids(make({ items: reading }))).toEqual(["reading-what", ...(["choice", "boolean", "clear", "text"] as const).filter(k => k === "clear" || reading.some(i => i.kind === k)).map(k => `reading-${k === "text" ? "open" : k}`)]);
+    expect(ids(make({ items: reading.filter(i => i.kind === "text") }))).not.toContain("reading-clear");
     expect(fi(make({ items: choice }), "results")).toBe("Oikeat vastaukset näet vasta kokeen jälkeen.");
     expect(fi(make({ items: only("speaking") }), "results")).toBe("Ohjelma ei arvioi puhumista.");
     expect(fi(make(), "results")).toBe("Oikeat vastaukset näet vasta kokeen jälkeen. Ohjelma ei arvioi kirjoittamista eikä puhumista.");

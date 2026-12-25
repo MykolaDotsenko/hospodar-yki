@@ -7,8 +7,11 @@ import { expect, openExam, startRehearsal, test, type Page } from "./fixtures";
  * conversation goes on by itself. The fake recorder gives a few bytes; the partner's lines are ended by the test.
  */
 const set = JSON.parse(readFileSync(new URL("../../../learning/exercises/b1/exam-patterns/full-sets/set-03.json", import.meta.url), "utf8")) as {
-  speaking: { kind: string; title_fi: string; turns?: { prompt_fi: string; line_fi?: string; model_answer_fi: string }[]; model_answer_fi?: string }[] };
+  speaking: { kind: string; title_fi: string; turns?: { prompt_fi: string; line_fi?: string; model_answer_fi: string; answer_seconds?: number }[]; model_answer_fi?: string }[] };
 const talk = set.speaking.find(s => s.kind === "dialogue")!, turns = talk.turns!;
+/** One telling, two conversations, the situations and an opinion: every turn is a task of its own. */
+const ALL = set.speaking.reduce((n, s) => n + (s.turns?.length ?? 1), 0), LAST_TURN = 1 + turns.length;
+const secondsOf = (i: number) => turns[i]!.answer_seconds ?? 20;
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
   .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => `${v.id}: ${v.nodes[0]?.target}`);
 const box = (page: Page) => page.locator(".exam-talk");
@@ -29,7 +32,7 @@ async function atTheTalk(page: Page) {
   await page.getByLabel(/Повний набір 3/).check();
   for (const s of ["Читання", "Аудіювання", "Письмо"]) await page.getByLabel(new RegExp(`${s} ·`)).uncheck();
   await startRehearsal(page);
-  await expect(page.getByText("Tehtävä 1 / 12")).toBeVisible();
+  await expect(page.getByText(`Tehtävä 1 / ${ALL}`)).toBeVisible();
   await press(page, "Seuraava");
   await expect(page.getByRole("heading", { name: talk.title_fi })).toBeVisible();
 }
@@ -54,18 +57,19 @@ test.beforeEach(async ({ page }) => {
 
 test("a conversation in the simulation: one press starts it, every line is heard and not read, the own answer is recorded at once and the next line follows; the microphone is off at the end; the lines and a possible answer stand only in the results", async ({ page }) => {
   await atTheTalk(page);
-  await expect(box(page)).toContainText("sinulla on 20 sekuntia aikaa vastata");
+  await expect(box(page)).toContainText(`sinulla on ${secondsOf(0)} sekuntia aikaa vastata`);   // each turn has its own time, as in the practice test
   await expect(box(page)).toContainText("virallista vuoden 2027 aikaa ei ole vahvistettu");
   expect(await mics(page)).toEqual([0, 0, 0]);
   expect(await serious(page)).toEqual([]);
   await press(page, "Aloita keskustelu");
   for (const [i, t] of turns.entries()) {
-    await expect(page.getByText(`Tehtävä ${i + 2} / 12`)).toBeVisible();
+    await expect(page.getByText(`Tehtävä ${i + 2} / ${ALL}`)).toBeVisible();
     await expect(box(page)).toContainText(`Puheenvuoro ${i + 1} / ${turns.length}`);
     await expect(box(page)).toContainText(t.prompt_fi);
     await expect(page.locator("main")).not.toContainText(t.line_fi!);
     await lineEnds(page);
-    await expect(page.getByTestId("talk-left")).toHaveText(/Aikaa 0:(20|1\d)/);
+    const full = secondsOf(i);
+    await expect(page.getByTestId("talk-left")).toHaveText(new RegExp(`Aikaa 0:(${[full, full - 1, full - 2].map(n => String(n).padStart(2, "0")).join("|")})`));
     await expect(page.getByRole("button", { name: "Seuraava" })).toBeDisabled();                 // nothing else while the microphone is on
     expect(await onBody(page)).toBe(false);
     if (i === 1) expect(await serious(page)).toEqual([]);
@@ -76,7 +80,7 @@ test("a conversation in the simulation: one press starts it, every line is heard
   expect(await mics(page)).toEqual([1, 1, turns.length]);                                         // one microphone for the whole conversation, and it is off
   await box(page).getByText("Kuuntele vastauksesi").click();
   await expect(box(page).locator("audio[aria-label^=Vastauksesi]")).toHaveCount(turns.length);
-  for (let n = 7; n <= 12; n++) { await press(page, "Seuraava"); await expect(page.getByText(`Tehtävä ${n} / 12`)).toBeVisible(); }
+  for (let n = LAST_TURN + 1; n <= ALL; n++) { await press(page, "Seuraava"); await expect(page.getByText(`Tehtävä ${n} / ${ALL}`)).toBeVisible(); }
   await press(page, "Lopeta koe"); await press(page, "Lopeta koe");
   await expect(page.getByRole("heading", { name: /Tulokset/ })).toBeFocused();
   const speaking = page.locator(".answer-group[data-skill=speaking]");
@@ -113,7 +117,7 @@ test.describe("a line that does not load", () => {
     await expect(page.getByTestId("talk-left")).toBeVisible();
     await expect(box(page)).toHaveAttribute("data-phase", "answer", { timeout: 15_000 });
     await press(page, "Valmis");
-    await expect(page.getByText("Tehtävä 4 / 12")).toBeVisible();
+    await expect(page.getByText(`Tehtävä 4 / ${ALL}`)).toBeVisible();
     await expect(page.getByTestId("talk-line")).toHaveCount(0);
     await press(page, "Keskeytä keskustelu");
     await page.getByText("Kirjoita vastaus, jos et voi nauhoittaa").click();
@@ -134,7 +138,7 @@ test("a conversation in the simulation keeps the answers only with consent, and 
   await expect(box(page)).toHaveAttribute("data-phase", "over");
   await page.reload();
   await page.getByTestId("section-exam").click();
-  await expect(page.getByText("Tehtävä 6 / 12")).toBeVisible();                                   // committed turn by turn: nothing is lost
+  await expect(page.getByText(`Tehtävä ${LAST_TURN} / ${ALL}`)).toBeVisible();                                   // committed turn by turn: nothing is lost
   await expect(box(page)).toContainText("Vastaus on nauhoitettu.");
   await press(page, "Poista nauhoitteet");
   await press(page, "Kyllä, poista nauhoitteet");

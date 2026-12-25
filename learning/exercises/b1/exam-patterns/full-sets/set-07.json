@@ -7,7 +7,7 @@
   "not_official_yki": true,
   "exact_digital_format_verified": false,
   "human_cefr_calibrated": false,
-  "scope_warning": "Original practice set. Task families follow research/yki/yki-official-patterns-v2.json; the number of items (56 on texts and recordings), timing and screen behaviour are this app's own choice, not verified facts about the 2027 digital exam. \"aimed_at\" is the level the author wrote for, not a measured difficulty. Listening uses one synthetic voice in two variants. Open answers, writing and speaking are never scored; model answers are examples for after the attempt.",
+  "scope_warning": "Original practice set. Task families follow research/yki/yki-official-patterns-v2.json; the number of items (61 on texts and recordings: the reading part has eight texts and 33 items, the speaking part two conversations of six turns, as seen in the practice test of the Finnish National Agency for Education; the listening part is this app's own six recordings), timing and screen behaviour are this app's own choice, not verified facts about the 2027 digital exam. \"aimed_at\" is the level the author wrote for, not a measured difficulty. Listening uses one synthetic voice in two variants. Open answers, writing and speaking are never scored; model answers are examples for after the attempt.",
   "exam_only": "No LEARN module may load this file: an item here is first seen in an exam attempt.",
   "audio": {
     "human": false,
@@ -15,6 +15,88 @@
     "voice": "Piper fi-harri-low; variant B is the same voice made higher"
   },
   "reading": [
+    {
+      "id": "full07-r-taukohuoneen-jaakaappi",
+      "title_fi": "Taukohuoneen jääkaappi",
+      "aimed_at": "B1",
+      "genre": "notice",
+      "text_fi": "Taukohuoneen jääkaappi tyhjennetään perjantaisin\n\nJääkaappi on ollut viime viikkoina niin täynnä, ettei eväille löydy tilaa. Siksi siivooja tyhjentää sen 1.10. alkaen joka perjantai kello 15.\n\nRoskiin menevät ruoat, joihin ei ole merkitty omistajan nimeä ja päivämäärää. Myös nimikoitu ruoka heitetään pois, jos päiväys on yli viikon vanha. Avaamattomat juomat saavat jäädä kaappiin.\n\nTyhjennetyt rasiat nostetaan tiskipöydälle, ja ne pitää hakea maanantaihin mennessä. Tarroja ja kyniä on jääkaapin ovessa olevassa kotelossa.\n\nKahvimaito ostetaan edelleen yhteisestä kassasta, eikä sitä tarvitse merkitä.\n\nTyösuojeluvaltuutettu Pirkko Lampinen",
+      "questions": [
+        {
+          "id": "full07-r-taukohuoneen-jaakaappi-q1",
+          "type": "true_false",
+          "statement_fi": "Nimellä merkitty eväs saa olla jääkaapissa niin kauan kuin omistaja haluaa.",
+          "answer": false,
+          "evidence_fi": "Myös nimikoitu ruoka heitetään pois, jos päiväys on yli viikon vanha.",
+          "why_uk": "Підписану їжу теж викидають, якщо від дати на ній минуло понад тиждень, тож тримати її в холодильнику скільки завгодно не можна."
+        },
+        {
+          "id": "full07-r-taukohuoneen-jaakaappi-q2",
+          "type": "true_false",
+          "statement_fi": "Siivooja jättää perjantaina kaappiin mehupurkin, jota ei ole avattu.",
+          "answer": true,
+          "evidence_fi": "Avaamattomat juomat saavat jäädä kaappiin.",
+          "why_uk": "Викидають їжу без імені та дати, але невідкриті напої дозволено залишати в холодильнику."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-koe",
+        "content_hash": "sha256:cdbd2cd843cfe07e13f457175736ff007a2f1fe803a3332e47b8fbb67657d684"
+      }
+    },
+    {
+      "id": "full07-r-turnauksen-uusi-paikka",
+      "title_fi": "Valmentajan viesti vanhemmille",
+      "aimed_at": "B1",
+      "genre": "message",
+      "text_fi": "Hei joukkueen vanhemmat!\n\nLauantain turnaus pelataan sittenkin Mäntylän tekonurmella, koska oma kenttämme on sateiden jäljiltä liian pehmeä. Ensimmäinen ottelu alkaa kello 10, ja pelaajien pitää olla paikalla jo kello 9.15.\n\nYhteiskuljetusta ei ole, joten sopikaa kyydeistä keskenänne. Pelipaidat jaan kentällä, mutta omat säärisuojat ja juomapullo pitää ottaa mukaan.\n\nKahvioon tarvitaan vielä kaksi aikuista kello 11–13. Ilmoittautukaa minulle torstaihin mennessä.\n\nTerveisin valmentaja Niko",
+      "questions": [
+        {
+          "id": "full07-r-turnauksen-uusi-paikka-q1",
+          "type": "true_false",
+          "statement_fi": "Turnaus siirrettiin toiseen paikkaan, koska joukkueen omalla kentällä ei voi nyt pelata.",
+          "answer": true,
+          "evidence_fi": "koska oma kenttämme on sateiden jäljiltä liian pehmeä",
+          "why_uk": "Турнір перенесли, бо власне поле команди після дощів надто м'яке для гри."
+        },
+        {
+          "id": "full07-r-turnauksen-uusi-paikka-q2",
+          "type": "open",
+          "prompt_fi": "Mitä varusteita pelaajan pitää tuoda kotoa?",
+          "model_answer_fi": "Säärisuojat ja juomapullo.",
+          "evidence_fi": "omat säärisuojat ja juomapullo pitää ottaa mukaan",
+          "why_uk": "Ігрові футболки тренер роздасть на полі, а щитки й пляшку для води кожен приносить сам."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-koe",
+        "content_hash": "sha256:35371aa8d988364da616b76efdb27da0a0131b5d1a61bb8d8beb799cebccd6b7"
+      }
+    },
+    {
+      "id": "full07-r-kuntosalin-syystarjous",
+      "title_fi": "Kuntosalin syystarjous",
+      "aimed_at": "B1",
+      "genre": "ad",
+      "text_fi": "Syksy on paras aika aloittaa!\n\nPuistotien kuntosali tarjoaa uusille asiakkaille ensimmäisen kuukauden 19 eurolla. Sen jälkeen jäsenyys maksaa 39 euroa kuukaudessa, ja sen voi lopettaa milloin tahansa ilman irtisanomisaikaa.\n\nHintaan kuuluvat kuntosalin käyttö ja ryhmäliikuntatunnit. Opastettu aloituskäynti on maksuton, mutta se pitää varata etukäteen vastaanotosta. Sali on auki joka päivä kello 6–22.\n\nTarjous on voimassa 30.9. asti. Tule tutustumaan!",
+      "questions": [
+        {
+          "id": "full07-r-kuntosalin-syystarjous-q1",
+          "type": "open",
+          "prompt_fi": "Paljonko jäsenyys maksaa ensimmäisen kuukauden jälkeen?",
+          "model_answer_fi": "39 euroa kuukaudessa.",
+          "evidence_fi": "Sen jälkeen jäsenyys maksaa 39 euroa kuukaudessa",
+          "why_uk": "Перший місяць коштує дев'ятнадцять євро, а далі абонемент обходиться в тридцять дев'ять євро на місяць."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-koe",
+        "content_hash": "sha256:4089a375ba25e3b60154db14f77c395246942718caeb7b4d6708f4466386dda4"
+      }
+    },
     {
       "id": "full07-r-elainpuiston-ilmoitukset",
       "title_fi": "Eläinpuiston ilmoitukset",
@@ -990,16 +1072,20 @@
       "kind": "opinion",
       "prompt_fi": "Paikallislehti harkitsee sääntöä, jonka mukaan sen verkkosivuilla saisi kommentoida uutisia vain omalla nimellä. Kirjoita lehden mielipideosastoon. Kerro mielipiteesi, anna sille kaksi perustelua, käsittele jokin vastaväite ja ehdota lopuksi, miten lehden pitäisi toimia.",
       "required_points_fi": [
-        "oma kanta nimen käyttöön",
+        "oma kanta sääntöön",
         "kaksi perustelua",
         "vastaväite ja vastaus siihen",
-        "ehdotus lehdelle"
+        "ehdotus toimintatavaksi"
       ],
       "model_answer_fi": "Oma nimi ensin, nimimerkki poikkeuksena\n\nLehden pitäisi mielestäni vaatia kommentoijilta oman nimen käyttöä mutta jättää ovi hieman raolleen.\n\nEnsinnäkin nimi hillitsee. Harva haukkuu naapuriaan torilla, kun muut näkevät, kuka puhuu. Nimimerkin takana sama ihminen saattaa kirjoittaa lauseita, joita hän seuraavana aamuna häpeäisi. Toiseksi nimi lisää luottamusta. Jos joku kehuu uutta kauppakeskusta, haluan tietää, onko hän tavallinen asiakas vai rakennusyhtiön johtaja.\n\nOn totta, etteivät kaikki voi puhua avoimesti. Esimerkiksi hoitaja, joka kertoo työpaikkansa ongelmista, voi pelätä esimiehensä reaktiota. Hänen kokemuksensa on silti tärkeä, ja ilman nimimerkkiä se jäisi kuulematta.\n\nEhdotankin, että oma nimi olisi pääsääntö. Nimimerkkiä saisi käyttää, jos toimitus tietää kirjoittajan nimen ja hyväksyy syyn. Näin keskustelu pysyisi asiallisena, eikä arkoja aiheita silti vaiettaisi kuoliaaksi.",
+      "alternative": {
+        "prompt_fi": "Asuinalueesi koulu harkitsee sääntöä, jonka mukaan vanhemmat eivät saisi enää tuoda lapsiaan autolla koulun pihaan. Kirjoita koulun vanhempainyhdistyksen tiedotteeseen. Kerro mielipiteesi, anna sille kaksi perustelua, käsittele jokin vastaväite ja ehdota lopuksi, miten koulun pitäisi toimia.",
+        "model_answer_fi": "Koulun piha kuuluu lapsille\n\nKoulu harkitsee sääntöä, jonka mukaan oppilaita ei saisi enää tuoda autolla pihaan asti. Minusta sääntö on tarpeellinen.\n\nEnsinnäkin piha on aamuisin vaarallinen. Kymmenessä minuutissa portista ajaa sisään kymmeniä autoja, ja ne peruuttavat pienten koululaisten keskellä. Viime syksynä yksi ensimmäisen luokan oppilas oli jäädä auton alle. Toiseksi lapsi hyötyy siitä, että hän kävelee edes osan matkasta. Hän herää kunnolla, oppii liikkumaan liikenteessä ja ehtii jutella kavereiden kanssa ennen tuntia.\n\nMoni vanhempi sanoo, että matka on pitkä tai että reitillä on vilkas risteys. Se on hyvä syy tuoda lapsi autolla, mutta ei syy ajaa pihaan asti. Lapsen voi jättää vähän kauemmas.\n\nEhdotan, että koulu merkitsee urheilukentän pysäköintialueelle saattopaikan, josta on kouluun kolmensadan metrin kävely. Risteykseen tarvitaan aamuisin aikuinen valvoja. Pihaan saisi ajaa vain, jos lapsella on esimerkiksi jalka kipsissä."
+      },
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-taysi",
-        "content_hash": "sha256:f8b190bdb5a66ef040b6a5ace8d60c1d046cc0be3c1a4350ba7e2f83fccf3cb5"
+        "round": "2026-12-25-koe",
+        "content_hash": "sha256:4ee34670c73b60cf303e56789aa5ccdb0dc84bbb172c293c760fdef438f2f2fc"
       }
     }
   ],
@@ -1039,7 +1125,8 @@
           "duration_seconds": 5.38,
           "bytes": 31698,
           "sha256": "e5d73ee4af21c05eefb02dd194506bfb032d5a70386ffdf099472c2df629dfd4",
-          "script_sha256": "599cb5ee7d4a6e459dccd77caa346a95f056e6c79e242b38de3c5aa09621c6ee"
+          "script_sha256": "599cb5ee7d4a6e459dccd77caa346a95f056e6c79e242b38de3c5aa09621c6ee",
+          "answer_seconds": 20
         },
         {
           "id": "full07-s-kaytetty-kirjoituspoyta-t2",
@@ -1051,7 +1138,8 @@
           "duration_seconds": 7.15,
           "bytes": 41200,
           "sha256": "5b18f1e51e69df0ce72b9d84f881c16ed76f25e41be39334730c10cc896af412",
-          "script_sha256": "ff579eaa1e8017ec4f514567f94d5eb6deee06a13ff11874d602196d2a49fced"
+          "script_sha256": "ff579eaa1e8017ec4f514567f94d5eb6deee06a13ff11874d602196d2a49fced",
+          "answer_seconds": 20
         },
         {
           "id": "full07-s-kaytetty-kirjoituspoyta-t3",
@@ -1063,7 +1151,8 @@
           "duration_seconds": 8.42,
           "bytes": 47331,
           "sha256": "72d8eba41f43cf8d6ca5a17b0e3ac5d6866a2068b292f23bbd1e1a02a54deb2e",
-          "script_sha256": "96ac90fcb82c577b90a8fe18aed646348e84b82e2103b52e0252399c53463b89"
+          "script_sha256": "96ac90fcb82c577b90a8fe18aed646348e84b82e2103b52e0252399c53463b89",
+          "answer_seconds": 20
         },
         {
           "id": "full07-s-kaytetty-kirjoituspoyta-t4",
@@ -1075,25 +1164,132 @@
           "duration_seconds": 7.73,
           "bytes": 43999,
           "sha256": "508a093163abcc866b7fc2e26159c85fdfce088c77fce1be9c865acc2ac99863",
-          "script_sha256": "7b5efaac6aafd8bed76450f41e6a06bdd82214e709c76bed9a48c3ec688abf6e"
+          "script_sha256": "7b5efaac6aafd8bed76450f41e6a06bdd82214e709c76bed9a48c3ec688abf6e",
+          "answer_seconds": 20
         },
         {
           "id": "full07-s-kaytetty-kirjoituspoyta-t5",
-          "prompt_fi": "Kysy maksutavasta ja lopeta puhelu kohteliaasti.",
+          "prompt_fi": "Kysy, miten voit maksaa pöydän.",
           "line_fi": "Kyllä se onnistuu, kolmistaan se menee helposti. Osoite on Koivukatu kuusi, toinen kerros. Onko sinulla vielä jotakin kysyttävää?",
           "path": "assets/audio/exam/lines/full07-s-kaytetty-kirjoituspoyta-t5.ogg",
           "synthetic_audio": true,
-          "model_answer_fi": "Haluatko rahat käteisenä vai tilille? Kiitos paljon, nähdään torstaina!",
+          "model_answer_fi": "On vielä yksi asia. Miten haluat, että maksan pöydän? Käykö käteinen, vai siirränkö rahat puhelimella?",
           "duration_seconds": 9.44,
           "bytes": 51094,
           "sha256": "1a58bbc147639884181b8feab4a2c920c3e4b6c7fe7b1b09363a47669bf7d7ce",
-          "script_sha256": "b278b5bcd6dfdb889569b773d2394f3f49d0dfab03d2b41f0dfd8c6e53fb5cec"
+          "script_sha256": "b278b5bcd6dfdb889569b773d2394f3f49d0dfab03d2b41f0dfd8c6e53fb5cec",
+          "answer_seconds": 20
+        },
+        {
+          "id": "full07-s-kaytetty-kirjoituspoyta-t6",
+          "prompt_fi": "Kiitä ja lopeta puhelu kohteliaasti.",
+          "line_fi": "Käteinen käy hyvin, mutta voit maksaa myös puhelimella, jos se on sinulle helpompaa. Soita, kun olet pihalla, niin tulen avaamaan alaoven. Nähdään!",
+          "path": "assets/audio/exam/lines/full07-s-kaytetty-kirjoituspoyta-t6.ogg",
+          "synthetic_audio": true,
+          "model_answer_fi": "Selvä, kiitos paljon! Nähdään torstaina. Hei hei!",
+          "answer_seconds": 10,
+          "duration_seconds": 10.21,
+          "bytes": 55520,
+          "sha256": "b3a1556fb6d8a0d44442cf15a7eed0b549eaaaf5e5052d0bf575cec36b06faa0",
+          "script_sha256": "22c38cfdc7dad744d1b4044d2813b8452cd29ab45ab2d331661b74c4c427cf91"
         }
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-taysi",
-        "content_hash": "sha256:335e71c9df58c92215159fb6f6f63e0e8eb715af7b755fd004670fd55e58f831"
+        "round": "2026-12-25-koe",
+        "content_hash": "sha256:e149398eef4ceb49cf55b6ff255747af8cb9bcd80cd778f759eecf1d8bd79544"
+      }
+    },
+    {
+      "id": "full07-s-kissa-hoitoon-naapurille",
+      "kind": "dialogue",
+      "title_fi": "Kissa hoitoon naapurille",
+      "prompt_fi": "Olet lähdössä työmatkalle ja soitat naapurisi Tuijan ovikelloa, koska tarvitset kissallesi Nupulle hoitajan. Olet poissa lauantaista seuraavaan lauantaihin. Nuppu syö aamulla ja illalla, ja ruoka on keittiön alakaapissa. Voit viedä avaimen naapurille perjantai-iltana, mutta torstaina olet töissä myöhään.",
+      "partner_voice": "B",
+      "turns": [
+        {
+          "id": "full07-s-kissa-hoitoon-naapurille-t1",
+          "prompt_fi": "Tervehdi ja pyydä apua kissan hoitoon.",
+          "line_fi": "No hei, tule vain sisään! Oliko sinulla jotain asiaa, vai tulitko muuten vain käymään?",
+          "path": "assets/audio/exam/lines/full07-s-kissa-hoitoon-naapurille-t1.ogg",
+          "synthetic_audio": true,
+          "model_answer_fi": "Hei, Tuija! Lähden työmatkalle ja tarvitsisin Nupulle hoitajan. Voisitko sinä auttaa?",
+          "answer_seconds": 20,
+          "duration_seconds": 6.32,
+          "bytes": 33538,
+          "sha256": "3d090880b9b0fd40a7ebd70b351da55755b8416d70481b0a6a882dd55c8d296a",
+          "script_sha256": "654e3b91af35b7d5f3539c8301a6417ba4992b31d403425aeabe9e5f1ec333a3"
+        },
+        {
+          "id": "full07-s-kissa-hoitoon-naapurille-t2",
+          "prompt_fi": "Kerro, milloin lähdet ja milloin palaat.",
+          "line_fi": "Totta kai voin, Nuppuhan on ihana kissa. Milloin sinä lähdet, ja kuinka kauan olet poissa?",
+          "path": "assets/audio/exam/lines/full07-s-kissa-hoitoon-naapurille-t2.ogg",
+          "synthetic_audio": true,
+          "model_answer_fi": "Lähden lauantaina aamulla ja palaan seuraavana lauantaina. Olen siis poissa tasan viikon.",
+          "answer_seconds": 20,
+          "duration_seconds": 5.94,
+          "bytes": 31517,
+          "sha256": "730942c6506cb15e30c03a0b253d5e87b2bda36c36a6fc7eb2c4c447c788ed34",
+          "script_sha256": "528e3f6a9c35b8301807f8888d473bc9db34a728bafa663cd5b6a4eb561194ce"
+        },
+        {
+          "id": "full07-s-kissa-hoitoon-naapurille-t3",
+          "prompt_fi": "Selitä, miten kissaa hoidetaan.",
+          "line_fi": "Se viikko sopii minulle hyvin. Minulla ei ole koskaan ollut kissaa, joten mitä minun pitää tehdä?",
+          "path": "assets/audio/exam/lines/full07-s-kissa-hoitoon-naapurille-t3.ogg",
+          "synthetic_audio": true,
+          "model_answer_fi": "Se on helppoa. Nuppu syö aamulla ja illalla, ja ruoka on keittiön alakaapissa. Anna sille myös raikasta vettä joka päivä.",
+          "answer_seconds": 25,
+          "duration_seconds": 5.93,
+          "bytes": 32624,
+          "sha256": "7a841ffefa6f0cd3968511dc96a6c518bc508f5995897a48c52fb584910980ae",
+          "script_sha256": "f4e8ed783b2c119141dc2325aee739b75576e3bf72f20faee6d15ba4c98c7dfd"
+        },
+        {
+          "id": "full07-s-kissa-hoitoon-naapurille-t4",
+          "prompt_fi": "Valitse toinen ja perustele valintasi.",
+          "line_fi": "Kuulostaa helpolta. Käynkö Nupun luona sekä aamulla että illalla, vai riittääkö yksi pidempi käynti illalla?",
+          "path": "assets/audio/exam/lines/full07-s-kissa-hoitoon-naapurille-t4.ogg",
+          "synthetic_audio": true,
+          "model_answer_fi": "Olisi hyvä, jos kävisit kaksi kertaa päivässä. Nuppu on tottunut syömään aamulla, ja se ikävystyy, jos se on koko päivän yksin.",
+          "answer_seconds": 25,
+          "duration_seconds": 7.75,
+          "bytes": 41636,
+          "sha256": "306f51990d5e92316e6cf028f0d45cff16876f7928edeb75abb79499a38ebd52",
+          "script_sha256": "88608fe965290dd7ae2d90aa74b56ded9d01dc984bdae6ba03b952d06abc87e9"
+        },
+        {
+          "id": "full07-s-kissa-hoitoon-naapurille-t5",
+          "prompt_fi": "Kieltäydy kohteliaasti ja ehdota toista päivää.",
+          "line_fi": "Selvä, tehdään niin. Tarvitsen vielä avaimen, joten voisitko tuoda sen minulle torstai-iltana?",
+          "path": "assets/audio/exam/lines/full07-s-kissa-hoitoon-naapurille-t5.ogg",
+          "synthetic_audio": true,
+          "model_answer_fi": "Torstaina en valitettavasti ehdi, koska olen töissä myöhään. Sopisiko perjantai-ilta? Voin tuoda avaimen vaikka kuudelta.",
+          "answer_seconds": 20,
+          "duration_seconds": 6.91,
+          "bytes": 36235,
+          "sha256": "c2835279398bbb084bd471fe7648ba487fedbd0cbef2a69feae5fe492c0240d1",
+          "script_sha256": "c366c5f9c12a00c81887b838092581b50d3fc1a0c3d049ffee4d386403041c6a"
+        },
+        {
+          "id": "full07-s-kissa-hoitoon-naapurille-t6",
+          "prompt_fi": "Kiitä ja lupaa tuoda tuliaisia.",
+          "line_fi": "Se käy hyvin, olen kotona koko illan. Lähde sitten rauhassa matkalle, kyllä me Nupun kanssa pärjäämme.",
+          "path": "assets/audio/exam/lines/full07-s-kissa-hoitoon-naapurille-t6.ogg",
+          "synthetic_audio": true,
+          "model_answer_fi": "Kiitos tosi paljon, tämä on minulle iso apu! Tuon sinulle matkalta jotain hyvää.",
+          "answer_seconds": 15,
+          "duration_seconds": 7.03,
+          "bytes": 37958,
+          "sha256": "a58ee33a4117655178983fb072d10a821ca9e3495be50d68751effaf0c478b86",
+          "script_sha256": "bc41e7dd37c10d4265ac0ae427dfca907c90c762c2dbecc5b9e0de8aba3e7822"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-koe",
+        "content_hash": "sha256:c91e157ad79208be523e765c61c80079864ae7b7854a4bc05626f250db80a465"
       }
     },
     {
@@ -1105,33 +1301,68 @@
         {
           "id": "full07-s-viisi-tilannetta-viesti-t1",
           "prompt_fi": "Lähetit vahingossa esimiehellesi viestin, joka oli tarkoitettu ystävällesi. Valitit siinä tylsästä työpäivästä. Nyt esimies tulee vastaan käytävällä. Mitä sanot?",
-          "model_answer_fi": "Anteeksi se äskeinen viesti, se oli tarkoitettu ystävälleni. Olin vain väsynyt, oikeasti viihdyn täällä hyvin. Toivottavasti et pahastunut."
+          "model_answer_fi": "Anteeksi se äskeinen viesti, se oli tarkoitettu ystävälleni. Olin vain väsynyt, oikeasti viihdyn täällä hyvin. Toivottavasti et pahastunut.",
+          "answer_seconds": 25,
+          "path": "assets/audio/exam/lines/full07-s-viisi-tilannetta-viesti-t1.ogg",
+          "synthetic_audio": true,
+          "duration_seconds": 11.38,
+          "bytes": 64674,
+          "sha256": "c68e8e8dce26c2c5fd47637e8448c2a8706a0f7cb15ca780b0ecd0c29f87df31",
+          "script_sha256": "a58ca98ed886fb62c044a5e6139c4a199375699f432bc568b3f7c1df67d4db81"
         },
         {
           "id": "full07-s-viisi-tilannetta-viesti-t2",
           "prompt_fi": "Työkaverisi ei läpäissyt ajokoetta, vaikka oli harjoitellut sitä varten monta kuukautta. Hän istuu kahvihuoneessa hiljaa ja näyttää surulliselta. Mitä sanot?",
-          "model_answer_fi": "Voi, onpa harmi. Tiedän, miten paljon teit työtä sen eteen. Moni pääsee läpi vasta toisella kerralla, ja sinä osaat jo ajaa hyvin."
+          "model_answer_fi": "Voi, onpa harmi. Tiedän, miten paljon teit työtä sen eteen. Moni pääsee läpi vasta toisella kerralla, ja sinä osaat jo ajaa hyvin.",
+          "answer_seconds": 20,
+          "path": "assets/audio/exam/lines/full07-s-viisi-tilannetta-viesti-t2.ogg",
+          "synthetic_audio": true,
+          "duration_seconds": 10.9,
+          "bytes": 60584,
+          "sha256": "f7432255eb99e79aec3437c5edb5a38d33a18d1dfffb30e2b08adf22e15c1f2d",
+          "script_sha256": "61c71a8b934b60bbe712e6358c1c12e5444ae389724e4abf2cba979d3f1f3b06"
         },
         {
           "id": "full07-s-viisi-tilannetta-viesti-t3",
           "prompt_fi": "Kollegasi käyttää niin vahvaa hajuvettä, että saat siitä päänsärkyä joka päivä. Istutte samassa huoneessa. Hän on mukava, etkä halua loukata häntä. Mitä sanot?",
-          "model_answer_fi": "Kuule, tätä on vähän vaikea sanoa, mutta saan voimakkaista tuoksuista päänsärkyä. Voisitko käyttää hajuvettä töissä vähemmän? Se auttaisi minua paljon."
+          "model_answer_fi": "Kuule, tätä on vähän vaikea sanoa, mutta saan voimakkaista tuoksuista päänsärkyä. Voisitko käyttää hajuvettä töissä vähemmän? Se auttaisi minua paljon.",
+          "answer_seconds": 30,
+          "path": "assets/audio/exam/lines/full07-s-viisi-tilannetta-viesti-t3.ogg",
+          "synthetic_audio": true,
+          "duration_seconds": 11.82,
+          "bytes": 65326,
+          "sha256": "0ec4f8eda5799348537aea8ad4cfab51a3fef4b7fd636f7c338b26e3681602b6",
+          "script_sha256": "e80cf5f4cb259589937097e04053448fc7665c22f9d48b02d3bd21e1e034d001"
         },
         {
           "id": "full07-s-viisi-tilannetta-viesti-t4",
           "prompt_fi": "Olet työhaastattelussa. Johtaja esittää pitkän kysymyksen, ja siinä on sana, jota et tunne. Et halua vastata väärään asiaan. Mitä sanot?",
-          "model_answer_fi": "Anteeksi, en ole varma, ymmärsinkö kysymyksen oikein. Voisitteko sanoa sen toisin sanoin, niin osaan vastata paremmin?"
+          "model_answer_fi": "Anteeksi, en ole varma, ymmärsinkö kysymyksen oikein. Voisitteko sanoa sen toisin sanoin, niin osaan vastata paremmin?",
+          "answer_seconds": 20,
+          "path": "assets/audio/exam/lines/full07-s-viisi-tilannetta-viesti-t4.ogg",
+          "synthetic_audio": true,
+          "duration_seconds": 10.3,
+          "bytes": 57798,
+          "sha256": "94e347cd7df0df5dfab631dfa135fb10e064144aa4d905cd51b52082d75202e1",
+          "script_sha256": "b74d93275e6443690985fc6c0da00c179bc768c314bf27841a9cc422b3b65eeb"
         },
         {
           "id": "full07-s-viisi-tilannetta-viesti-t5",
           "prompt_fi": "Ystäväsi on perustamassa verkkokauppaa ja pyytää, että lainaisit hänelle siihen kaksituhatta euroa. Et halua antaa rahaa, mutta ystävyys on sinulle tärkeä. Mitä sanot?",
-          "model_answer_fi": "Hienoa, että uskallat yrittää! Rahaa en kuitenkaan voi lainata, koska en halua sekoittaa sitä ystävyyteen. Autan mielelläni vaikka nettisivujen tekemisessä."
+          "model_answer_fi": "Hienoa, että uskallat yrittää! Rahaa en kuitenkaan voi lainata, koska en halua sekoittaa sitä ystävyyteen. Autan mielelläni vaikka nettisivujen tekemisessä.",
+          "answer_seconds": 30,
+          "path": "assets/audio/exam/lines/full07-s-viisi-tilannetta-viesti-t5.ogg",
+          "synthetic_audio": true,
+          "duration_seconds": 11.86,
+          "bytes": 65529,
+          "sha256": "1537fd30e54ade1353c5453f01ef31299907fbfeca53b32aea5adf5ae9b7520a",
+          "script_sha256": "abba3b322a76de26aad927f21ab5b690ca17375040d37b5cb33149b30c5ef288"
         }
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-taysi",
-        "content_hash": "sha256:d573fa5757a0b9126cc47ae3ce3cb93961cbe26403557bde86fe298e098338cf"
+        "round": "2026-12-25-koe",
+        "content_hash": "sha256:4d16e84ad5b745f8bf1befb7ae6c0a1712c4556987a39c853b6136544fb152d3"
       }
     },
     {
@@ -1145,10 +1376,15 @@
         "ehdotus ratkaisuksi"
       ],
       "model_answer_fi": "Minä kannatan teatteria. Meitä on seitsemän, ja olohuoneessa käy yleensä samalla tavalla: ensin odotetaan myöhästyneitä, sitten joku kertoo työpäivästään, ja lopulta elokuvaa seuraa kunnolla enää kaksi. Teatterissa valot sammuvat ja puhelimet pysyvät taskussa. Viime syksynä näin isolta kankaalta dokumentin pohjoisen joista. Olin katsonut sen alkua jo kotona ja pitänyt sitä tylsänä, mutta teatterissa se teki minuun suuren vaikutuksen. Ymmärrän silti niitä, joiden mielestä liput ovat kalliita. Raha ei saisi ratkaista, kuka pääsee mukaan. Ehdotan siis, että vuorottelemme. Joka toinen kuukausi menemme teatteriin halpaan päivänäytökseen, ja joka toinen kuukausi joku kutsuu muut kotiinsa ja vieraat tuovat syötävää. Kokeillaan tätä kevääseen asti ja päätetään sitten uudelleen.",
+      "alternative": {
+        "title_fi": "Pallopeli vai kävelylenkki?",
+        "prompt_fi": "Työporukkasi aikoo liikkua yhdessä kerran viikossa työpäivän jälkeen. Osa haluaisi varata salin ja pelata salibandya, osa lähtisi mieluummin kävelylle luontoon. Kerro, kumpaa sinä kannatat ja miksi. Ota huomioon myös niiden toiveet, jotka ovat eri mieltä, ja ehdota ratkaisua.",
+        "model_answer_fi": "Minä kannatan kävelyä. Meitä on töissä viisitoista, ja nuorin on kaksikymmentäviisi ja vanhin kuusikymmentä. Salibandy on hauska peli, mutta kaikki eivät uskalla tai voi juosta mailan kanssa. Luulen, että kentälle tulisivat lopulta vain ne viisi, jotka liikkuvat muutenkin paljon. Kävelylle sen sijaan pääsee jokainen, eikä siihen tarvita varusteita tai salivuoroa. Kävellessä ehtii myös jutella. Viime keväänä kävelin kerran työkaverin kanssa bussipysäkille ja opin hänestä puolessa tunnissa enemmän kuin kahdessa vuodessa toimistolla. Ymmärrän kyllä niitä, joiden mielestä kävely on tylsää. He haluavat hikoilla ja kilpailla, ja pelissä työasiat unohtuvat nopeasti. Ehdotan siksi, että kävelemme kolmena viikkona kuukaudessa ja kuukauden viimeisellä viikolla varaamme salin. Silloin saa pelata tai tulla vain kannustamaan. Kesällä voisimme kokeilla myös jotain uutta, vaikka mölkkyä."
+      },
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-taysi",
-        "content_hash": "sha256:95a2924bb9bef77badae166e531cab5f8fc77925ee3fb881169391f4a2699153"
+        "round": "2026-12-25-koe",
+        "content_hash": "sha256:e76541410561b872811d4f8d330d3a95875783ebf4b48880956d6fff66b4decc"
       }
     }
   ]

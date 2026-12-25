@@ -5651,10 +5651,10 @@
         },
         {
           "file": "apps/web/e2e/exam-run.spec.ts",
-          "contains": "a full simulation like the test day, from the first text to the results: 28 questions on five texts in an hour, three texts to write in an hour with their least words and a word counter, 28 questions on six recordings in 45 minutes"
+          "contains": "a full simulation like the test day, from the first text to the results: 33 questions on eight texts in an hour, three texts to write in an hour with their least words and a word counter, 28 questions on six recordings in 45 minutes"
         }
       ],
-      "gap": "Eighteen practice sets (ten of them with 56 questions on texts and recordings, no task shared) and one new exercise for each of the four parts; no set was checked by a person; OPH 2027 rules unverified."
+      "gap": "Eighteen practice sets (ten of them with 61 questions on texts and recordings, no task shared) and one new exercise for each of the four parts; no set was checked by a person; OPH 2027 rules unverified."
     },
     {
       "id": "QL-08",
@@ -6937,7 +6937,7 @@
         },
         {
           "file": "apps/web/e2e/exam-run.spec.ts",
-          "contains": "a full simulation like the test day, from the first text to the results: 28 questions on five texts in an hour, three texts to write in an hour with their least words and a word counter, 28 questions on six recordings in 45 minutes"
+          "contains": "a full simulation like the test day, from the first text to the results: 33 questions on eight texts in an hour, three texts to write in an hour with their least words and a word counter, 28 questions on six recordings in 45 minutes"
         },
         {
           "file": "apps/web/src/exam/examMachine.test.ts",
@@ -6959,9 +6959,13 @@
         {
           "file": "app/tests/e01-e02-official-demo-entrypoints.test.mjs",
           "contains": "E01 source recheck dated and 2027 exact mode still blocked"
+        },
+        {
+          "file": "packages/domain/test/exam-forms.test.ts",
+          "contains": "a full set as the practice test is built: 33 reading questions on eight texts, 28 on six recordings, three writing tasks, a telling, two conversations of six turns, five situations and an opinion"
         }
       ],
-      "gap": "Legacy ledger + E01 gate keep 2027-exact OFF; F4–F6 unverified."
+      "gap": "Legacy ledger + E01 gate keep 2027-exact OFF; F4–F6 unverified. 25.12.2026: the full sets follow the construct the OPH practice tests show (research/yki 29, second step): 33 reading questions on eight texts, two conversations, heard situations, a choice of two opinion topics. Listening has six recordings, not eight."
     },
     {
       "id": "EXAM-PILLAR-03",
@@ -6987,10 +6991,18 @@
         },
         {
           "file": "apps/web/e2e/exam-run.spec.ts",
-          "contains": "a full simulation like the test day, from the first text to the results: 28 questions on five texts in an hour, three texts to write in an hour with their least words and a word counter, 28 questions on six recordings in 45 minutes"
+          "contains": "a full simulation like the test day, from the first text to the results: 33 questions on eight texts in an hour, three texts to write in an hour with their least words and a word counter, 28 questions on six recordings in 45 minutes"
+        },
+        {
+          "file": "packages/domain/test/exam-forms.test.ts",
+          "contains": "a full set as the practice test is built: 33 reading questions on eight texts, 28 on six recordings, three writing tasks, a telling, two conversations of six turns, five situations and an opinion"
+        },
+        {
+          "file": "apps/web/src/content/examForms.test.ts",
+          "contains": "the partner's lines: both conversations of a full set are heard and its five situations are read aloud"
         }
       ],
-      "gap": "25.12.2026: the four practice tests OPH links were gone through in a browser by an automated pass and what their screens do and state about the real test is written down (research/yki/oph-practice-test-observation-2026-12-25.json, research/yki 29). The timed simulation now follows it: an hour to read, 45 minutes to listen, an hour to write, each recording started by the learner and heard whole and then in parts, pause without rewind, word counter, least words, opinion 2 + 2 minutes. Still open: nobody listened by ear or used a real device, so the profile stays empty and every rule is a practice rule; the practice tests do not show the order of the parts, the number of tasks of the live test or its speaking screen; eight short reading texts, two six-turn conversations and a choice of two opinion topics need new content."
+      "gap": "25.12.2026: the four practice tests OPH links were gone through in a browser by an automated pass and what their screens do and state about the real test is written down (research/yki/oph-practice-test-observation-2026-12-25.json, research/yki 29). The timed simulation now follows it: an hour to read, 45 minutes to listen, an hour to write, each recording started by the learner and heard whole and then in parts, pause without rewind, word counter, least words, opinion 2 + 2 minutes. Still open: nobody listened by ear or used a real device, so the profile stays empty and every rule is a practice rule; the practice tests do not show the order of the parts, the number of tasks of the live test or its speaking screen; listening still has six recordings where the practice test has eight. Second step of 25.12.2026: the ten full sets are built like the practice tests: eight reading texts with 33 questions (three short ones first), a third writing task and a spoken opinion with a choice of two topics, two conversations of six turns, five situations that are read and heard, the name said at both ends of speaking (never recorded)."
     },
     {
       "id": "EXAM-PILLAR-04",
@@ -7032,7 +7044,7 @@
         },
         {
           "file": "apps/web/e2e/exam-run.spec.ts",
-          "contains": "a full simulation like the test day, from the first text to the results: 28 questions on five texts in an hour, three texts to write in an hour with their least words and a word counter, 28 questions on six recordings in 45 minutes"
+          "contains": "a full simulation like the test day, from the first text to the results: 33 questions on eight texts in an hour, three texts to write in an hour with their least words and a word counter, 28 questions on six recordings in 45 minutes"
         },
         {
           "file": "packages/domain/test/exam-run.test.ts",
@@ -7041,9 +7053,17 @@
         {
           "file": "apps/web/e2e/exam-run.spec.ts",
           "contains": "listening in a run: the learner starts a recording and can stop it; leaving the page stops it and keeps its place; after a reload a hearing once begun is used"
+        },
+        {
+          "file": "apps/web/e2e/exam-run.spec.ts",
+          "contains": "the frame of an attempt as in the practice test: «Asetukset» inside the attempt sets the text size and the colours, the choice stays after a reload and leaves with the attempt; a choice can be cleared"
+        },
+        {
+          "file": "apps/web/e2e/exam-run.spec.ts",
+          "contains": "listening in a run: the loudness is set by the learner and stays for the next recording"
         }
       ],
-      "gap": "Finnish instructions before the start and again, closed, inside a part (23.12.2026); their Ukrainian meaning only in the results. No aids before finish; no browser translation, spellcheck, autocorrect or writing assistants in answer fields. Still open: moving back, time and number of plays come from a versioned profile, but no value in it has OPH evidence yet, so all of them are practice rules. 23.12.2026: the two ready formats follow what the YKI site of the University of Jyväskylä says about the test (each recording twice, no way back in speaking), still shown as practice rules because no profile value is confirmed from the demo. 25.12.2026: the ready formats now follow the OPH practice tests (research/yki 29): a way back inside every part but speaking, a recording started by the learner."
+      "gap": "Finnish instructions before the start and again, closed, inside a part (23.12.2026); their Ukrainian meaning only in the results. No aids before finish; no browser translation, spellcheck, autocorrect or writing assistants in answer fields. Still open: moving back, time and number of plays come from a versioned profile, but no value in it has OPH evidence yet, so all of them are practice rules. 23.12.2026: the two ready formats follow what the YKI site of the University of Jyväskylä says about the test (each recording twice, no way back in speaking), still shown as practice rules because no profile value is confirmed from the demo. 25.12.2026: the ready formats now follow the OPH practice tests (research/yki 29): a way back inside every part but speaking, a recording started by the learner. Second step: inside an attempt a menu changes text size (three steps) and colours and can hide the time, a chosen option can be cleared, the loudness of a recording can be set; the look ends with the attempt. The palettes are the app's own, not the test's."
     },
     {
       "id": "EXAM-PILLAR-05",
@@ -7191,14 +7211,14 @@
         },
         {
           "file": "apps/web/e2e/exam-run.spec.ts",
-          "contains": "a full simulation like the test day, from the first text to the results: 28 questions on five texts in an hour, three texts to write in an hour with their least words and a word counter, 28 questions on six recordings in 45 minutes"
+          "contains": "a full simulation like the test day, from the first text to the results: 33 questions on eight texts in an hour, three texts to write in an hour with their least words and a word counter, 28 questions on six recordings in 45 minutes"
         },
         {
           "file": "packages/domain/test/exam-run.test.ts",
           "contains": "exam run: its rules are practice rules"
         }
       ],
-      "gap": "Eighteen practice sets: five short, three of 37 tasks and, since 24.12.2026, ten of 71 tasks with 56 questions on texts and recordings; no LEARN speaking or writing prompt shares its topic with an exam-only one (the two oldest mini sets are not covered). Still a practice rehearsal: task counts, length and timing of the real exam are not reproduced (no verified 2027 parameters), and the recordings are one synthetic voice. The 55 minutes of writing come from the test before 2027; every other time is ours."
+      "gap": "Eighteen practice sets: five short, three of 37 tasks and, since 24.12.2026, ten of 83 tasks with 61 questions on texts and recordings; no LEARN speaking or writing prompt shares its topic with an exam-only one (the two oldest mini sets are not covered). Still a practice rehearsal: task counts, length and timing of the real exam are not reproduced (no verified 2027 parameters), and the recordings are one synthetic voice. The 55 minutes of writing come from the test before 2027; every other time is ours."
     },
     {
       "id": "EXAM-03",
@@ -7317,7 +7337,7 @@
           "contains": "exam forms: parts stay contiguous in exam order; listening asks true/false and open questions too; a dialogue is one recorded turn per item under one source"
         }
       ],
-      "gap": "Eighteen unseen practice sets, ten of 71 tasks, over all 13 task families and nine topics, proofread by the AI language editor. The recordings are synthetic and labelled so; no recordings are commissioned and no person reviews the bank (DEC-07)."
+      "gap": "Eighteen unseen practice sets, ten of 83 tasks, over all 13 task families and nine topics, proofread by the AI language editor. The recordings are synthetic and labelled so; no recordings are commissioned and no person reviews the bank (DEC-07)."
     },
     {
       "id": "EXAM-08",
@@ -13072,10 +13092,10 @@
         },
         {
           "file": "apps/web/e2e/exam-run.spec.ts",
-          "contains": "a full simulation like the test day, from the first text to the results: 28 questions on five texts in an hour, three texts to write in an hour with their least words and a word counter, 28 questions on six recordings in 45 minutes"
+          "contains": "a full simulation like the test day, from the first text to the results: 33 questions on eight texts in an hour, three texts to write in an hour with their least words and a word counter, 28 questions on six recordings in 45 minutes"
         }
       ],
-      "gap": "Practice sets only: the largest have 71 tasks with 56 questions on texts and recordings (ten sets, 24.12.2026); the number of tasks and the duration of the real exam are not verified, so no set is called an official full test."
+      "gap": "Practice sets only: the largest have 83 tasks with 61 questions on texts and recordings (ten sets, rebuilt 25.12.2026 after the OPH practice tests); the number of tasks and the duration of the real exam are not verified, so no set is called an official full test."
     },
     {
       "id": "G-EX-08",
@@ -15725,10 +15745,14 @@
         },
         {
           "file": "apps/web/e2e/exam-run.spec.ts",
-          "contains": "a full simulation like the test day, from the first text to the results: 28 questions on five texts in an hour, three texts to write in an hour with their least words and a word counter, 28 questions on six recordings in 45 minutes"
+          "contains": "a full simulation like the test day, from the first text to the results: 33 questions on eight texts in an hour, three texts to write in an hour with their least words and a word counter, 28 questions on six recordings in 45 minutes"
+        },
+        {
+          "file": "packages/domain/test/exam-forms.test.ts",
+          "contains": "a full set as the practice test is built: 33 reading questions on eight texts, 28 on six recordings, three writing tasks, a telling, two conversations of six turns, five situations and an opinion"
         }
       ],
-      "gap": "Since 24.12.2026 ten sets of 71 tasks follow the exam order (reading → listening → writing → speaking) and each part can be taken alone; three middle sets cover every one of the 13 task families, 9 topics and 6 functions. Task counts per part and timing follow no verified E03 blueprint, and the recordings are synthetic (one voice, not checked by ear)."
+      "gap": "Since 24.12.2026 ten sets of 83 tasks follow the exam order (reading → listening → writing → speaking) and each part can be taken alone; three middle sets cover every one of the 13 task families, 9 topics and 6 functions. Task counts per part and timing follow no verified E03 blueprint, and the recordings are synthetic (one voice, not checked by ear). 25.12.2026: the sets follow the build of the OPH practice tests in reading, writing and speaking (33 questions on eight texts; choice of two topics; two conversations, five heard situations); listening keeps six recordings, the practice test has eight."
     },
     {
       "id": "TZ-EXAM-07",
@@ -15866,9 +15890,13 @@
         {
           "file": "apps/web/e2e/exam-run.spec.ts",
           "contains": "listening in a run: when its 45 minutes are over the part closes by itself, also in the middle of a recording, and the answers stay"
+        },
+        {
+          "file": "apps/web/e2e/exam-run.spec.ts",
+          "contains": "listening in a run: the loudness is set by the learner and stays for the next recording"
         }
       ],
-      "gap": "Playback rules now come from the profile or the learner's practice choice: plays per recording are counted before the play and persisted (a reload never gives one back), limited plays or no pause/seek switch to the exam's own play button with no seek bar, and the speed stays 1×. The player loads nothing ahead, so its own clock reads 0:00 until played (with counted plays there is no clock at all): every listening task says the recording's length in Finnish beside it («Äänitteen kesto 2 min 23 s»), as LEARN listening does. The headphone check exists (advisory). Human speakers for the simulation are not planned (DEC-07; synthetic voices, labelled). Missing: verified OPH 2027 playback values. 25.12.2026: in the full and the middle simulation the learner starts each recording once; it is heard whole and then in parts with answer time after each part (ten seconds per choice, twenty per written answer), can be stopped and never wound back, and leaving its page stops it and keeps its place, as in the OPH practice test (automated observation, not a profile value)."
+      "gap": "Playback rules now come from the profile or the learner's practice choice: plays per recording are counted before the play and persisted (a reload never gives one back), limited plays or no pause/seek switch to the exam's own play button with no seek bar, and the speed stays 1×. The player loads nothing ahead, so its own clock reads 0:00 until played (with counted plays there is no clock at all): every listening task says the recording's length in Finnish beside it («Äänitteen kesto 2 min 23 s»), as LEARN listening does. The headphone check exists (advisory). Human speakers for the simulation are not planned (DEC-07; synthetic voices, labelled). Missing: verified OPH 2027 playback values. 25.12.2026: in the full and the middle simulation the learner starts each recording once; it is heard whole and then in parts with answer time after each part (ten seconds per choice, twenty per written answer), can be stopped and never wound back, and leaving its page stops it and keeps its place, as in the OPH practice test (automated observation, not a profile value). Second step: the loudness of a recording can be set inside the attempt, as the practice test allows."
     },
     {
       "id": "TZ-EXAM-11",
@@ -15899,9 +15927,17 @@
         {
           "file": "packages/domain/test/exam-run.test.ts",
           "contains": "exam run: the times and the rules named as the practice test's are the ones written down from it"
+        },
+        {
+          "file": "apps/web/src/content/examForms.test.ts",
+          "contains": "the partner's lines: both conversations of a full set are heard and its five situations are read aloud"
+        },
+        {
+          "file": "packages/domain/test/examSpeaking.test.ts",
+          "contains": "a turn may set its own answer time, as the practice test does; a situation that is read aloud adds the length of its recording; the name takes ten seconds"
         }
       ],
-      "gap": "Timed flow built (apps/web ExamVoice): preparation countdown → signal → recording starts by itself → response window auto-stops; learner may cancel or stop early; denied mic ends it honestly. Windows come from verified profile records speaking.prep_seconds/response_seconds, else labelled practice 30 s/60 s (OPH 2027 values unverified). Still missing: mic/headphone check before start (TZ-EXAM-17), real-device mic test (stubbed recorder in CI). 24.12.2026: in the full sets a conversation runs by itself (line, signal, recording, next line) and every kind of speaking task has its own practice window. 25.12.2026: practice windows follow the OPH practice test where it shows them (telling 60 s + 90 s, opinion 120 s + 120 s, a situation up to 30 s); the instructions say that the practice test asks for the name and that this practice does not record it."
+      "gap": "Timed flow built (apps/web ExamVoice): preparation countdown → signal → recording starts by itself → response window auto-stops; learner may cancel or stop early; denied mic ends it honestly. Windows come from verified profile records speaking.prep_seconds/response_seconds, else labelled practice 30 s/60 s (OPH 2027 values unverified). Still missing: mic/headphone check before start (TZ-EXAM-17), real-device mic test (stubbed recorder in CI). 24.12.2026: in the full sets a conversation runs by itself (line, signal, recording, next line) and every kind of speaking task has its own practice window. 25.12.2026: practice windows follow the OPH practice test where it shows them (telling 60 s + 90 s, opinion 120 s + 120 s, a situation up to 30 s); the instructions say that the practice test asks for the name and that this practice does not record it. Second step: the name is said at the start and the end (ten seconds, the microphone stays off), a conversation is read for twenty seconds and then heard line by line with its own answer time for each turn (10–25 s), a situation is read and heard and answered in 20–30 s."
     },
     {
       "id": "TZ-EXAM-12",
@@ -15931,14 +15967,18 @@
         },
         {
           "file": "apps/web/e2e/exam-run.spec.ts",
-          "contains": "a full simulation like the test day, from the first text to the results: 28 questions on five texts in an hour, three texts to write in an hour with their least words and a word counter, 28 questions on six recordings in 45 minutes"
+          "contains": "a full simulation like the test day, from the first text to the results: 33 questions on eight texts in an hour, three texts to write in an hour with their least words and a word counter, 28 questions on six recordings in 45 minutes"
         },
         {
           "file": "packages/domain/test/exam-run.test.ts",
           "contains": "exam run: the times and the rules named as the practice test's are the ones written down from it"
+        },
+        {
+          "file": "packages/domain/test/exam-forms.test.ts",
+          "contains": "a full set as the practice test is built: 33 reading questions on eight texts, 28 on six recordings, three writing tasks, a telling, two conversations of six turns, five situations and an opinion"
         }
       ],
-      "gap": "Paste, counter and spellcheck now come from the profile (practice: paste allowed, no counter, no spellcheck; a verified value is applied). Autocorrect, autocomplete, translation and writing-assistant hooks stay off; the OPH 2027 editor behaviour is unverified. 25.12.2026: in the full and the middle simulation a word counter and the least number of words (40, 40, 70) stand under the task, as in the OPH practice test; spellcheck stays off."
+      "gap": "Paste, counter and spellcheck now come from the profile (practice: paste allowed, no counter, no spellcheck; a verified value is applied). Autocorrect, autocomplete, translation and writing-assistant hooks stay off; the OPH 2027 editor behaviour is unverified. 25.12.2026: in the full and the middle simulation a word counter and the least number of words (40, 40, 70) stand under the task, as in the OPH practice test; spellcheck stays off. Second step: the third writing task offers two topics, and the result shows a possible answer for each."
     },
     {
       "id": "TZ-EXAM-13",
@@ -15972,7 +16012,7 @@
           "contains": "after a rehearsal: LEARN review per skill, the next rehearsal defaults to an UNSEEN set, a repeat is named as one, day 14 offers the re-check"
         }
       ],
-      "gap": "Exposure is tracked per set and skill; a repeat mock serves an unseen set or says none is left, and repeats are labelled. Ten full sets of 71 tasks stand since 24.12.2026, proofread by the AI language editor; review by teachers is not planned (DEC-07). The sets are not equated."
+      "gap": "Exposure is tracked per set and skill; a repeat mock serves an unseen set or says none is left, and repeats are labelled. Ten full sets of 83 tasks stand since 24.12.2026, proofread by the AI language editor; review by teachers is not planned (DEC-07). The sets are not equated."
     },
     {
       "id": "TZ-EXAM-15",
@@ -16818,7 +16858,7 @@
         },
         {
           "file": "apps/web/e2e/exam-run.spec.ts",
-          "contains": "a full simulation like the test day, from the first text to the results: 28 questions on five texts in an hour, three texts to write in an hour with their least words and a word counter, 28 questions on six recordings in 45 minutes"
+          "contains": "a full simulation like the test day, from the first text to the results: 33 questions on eight texts in an hour, three texts to write in an hour with their least words and a word counter, 28 questions on six recordings in 45 minutes"
         },
         {
           "file": "apps/web/e2e/task-text.spec.ts",
@@ -16843,9 +16883,13 @@
         {
           "file": "packages/domain/test/today.test.ts",
           "contains": "the learner's own exam preparation leads new work while its week is open, stands behind the course or the focus afterwards, and never comes before reviews or the starting diagnostic"
+        },
+        {
+          "file": "packages/domain/test/exam-forms.test.ts",
+          "contains": "a full set as the practice test is built: 33 reading questions on eight texts, 28 on six recordings, three writing tasks, a telling, two conversations of six turns, five situations and an opinion"
         }
       ],
-      "gap": "A 9 themes × 4 skills map is built and checked: every LEARN item carries its YKI skill; the six long listening lessons now live in their places; content gaps are an explicit register that may only shrink: the listening gaps were closed on 16.11.2026 by the saved synthetic theme recordings, the last four (writing: identity/culture/health/environment) on 19.12.2026 by four writing-clinic drafts b1-clinic-007…010 written by the AI language editor after its own check round ; then a separate AI language editor checked those four tasks on 19.12.2026. They are ungraded. Per-skill can-do lines are an editorial summary, not OPH criteria. Still missing: can-do per genre measured on unseen tasks (needs a held-out bank and human raters), and speaking cells count typed role-play/reactions, not recorded speech. 21.12.2026: the writing bank grew from 10 to 37 original tasks so that every one of the nine life places has all three YKI kinds of text (personal message, formal message, opinion); the list is grouped by kind; an AI language editor proofread the 27 new tasks (round 2026-12-21-writing). The tasks are not levelled against each other and the learner's own text is still not rated. 22.12.2026: every life place now lists its quests by the four exam parts in exam order (each place has all four), so the learner sees in the place itself which part of the exam is untouched there. 22.12.2026: the course by topic (LEARN-02) walks the same nine themes three times (A2.2, B1, B1+) and trains all four skills in every unit; its stage is an editorial estimate of the materials. 22.12.2026: a series of five short spoken situations trains the kind of answer the speaking part asks for — a quick reaction to an everyday situation; the optional 30 seconds are labelled a learning time, not an official YKI time, because the 2027 answer times are not verified. 23.12.2026: 37 words tasks are worded with (perustella, väittämä, enintään …) are a ready set of «Мій словник», each inside a short instruction; the results of a rehearsal lead to it. They were chosen by the author from everyday task wording, not counted in official instructions. 23.12.2026: twelve long texts of real genres are read as a whole with six questions at once (main point, details, what is implied, one short own answer), and a miss leads back to the sentence that decides; the length, number and kinds of questions are the project's choice, not a verified exam rule. 23.12.2026: coherence, one of the named writing criteria, has its own practice before whole texts («Зв'язати думки»); no rater has judged whether own texts became more coherent. 23.12.2026: 45 short voicemails, notices, news items and advertisements («Коротко на слух») ask for the main point and, apart from it, for exact times, prices, dates and numbers in the learner's own writing; the genres are those named for the paper exam, and how the digital exam asks is not known. 23.12.2026: telling about an event has its own practice («Розкажи, як було», 9 sets): the order of a heard story, the past tense its meaning asks for, the learner's own story twice. It is a task of the paper exam; how the digital exam asks is not known, and no rater has judged whether own stories became better. 23.12.2026: a simulated conversation that goes on after each answer has its own practice («Розмова телефоном»), with a practice window of 10–25 seconds by the learner's own choice; two samples of the paper exam in the repository are phone calls with such windows, and how the digital exam times a dialogue is not known. 23.12.2026: reading a writing task as the exam gives it has its own practice («Від завдання до тексту», 12 sets): everything asked for, the addressee and the tone, a text without a checklist, then each asked thing shown in it. The task shapes follow the public assessment material of the paper exam; how the digital exam shows a writing task is not known. 23.12.2026: «Підготовка до YKI» puts the preparation by exam part: the learner's own exam day and parts (a day may hold two of the four), and for each part a page with the confirmed facts and their source, what nobody has described, its exercises in turn and a rehearsal of this part alone. The order of exercises (the least tried kind first) is a design rule; whether it prepares better than the course by topic is not measured. 23.12.2026: 24 speaking situations of the kinds that were hardest in the 2011 data give a Finnish task with several asked things at once; whether each was done is the learner's own mark, and nobody has rated the answers. 23.12.2026: «Послухати двічі» gives 24 real recordings the exam's own form: questions first, two listenings, true or false and short answers; the statements are written for the app and were not tried with learners. 24.12.2026: «Кілька текстів разом» gives three texts and twelve questions under one practice time in the learner's own order; the number of texts and the minutes are the app's choice, because the exam publishes neither. 24.12.2026: the writing page also has «Фрази для листа»: the same thought to a friend and to an office, a newspaper or all residents, because the open criteria ask for a tone that fits the reader. 24.12.2026: the plan keeps whether level 4 is needed; the first level-4 exercise («Від свого до загального», writing) widens the learner's own short answer. The second, «Дві думки про одне» (reading), asks who of two writers thinks what and what a small word adds. The third, «Швидка розмовна фінська» (listening), asks what a speaker means in fast unscripted talk. The fourth, «Двом слухачам» (speaking), has the learner tell one matter to two listeners and answer a question at once. No text, recording or answer is given a level. 24.12.2026: ten full simulations with 56 questions on texts and recordings each, a conversation that speaks, five situations in a row and a story with a choice of topic; the number of questions is the choice of this app, and no learner has compared the result with a real exam. The fifth, «Лист і думка: тон і доводи» (writing), compares whole letters and opinions at B2.1 by their tone and reasons. The sixth, «Ставлення й натяк» (listening), asks how a speaker sees the matter; the official description of level 4 we could read does not name this, and the step says so. The seventh, «Хід думки» (reading, B2.1), asks for the line of an argument: the main idea, why something is said, what a word points to, what follows, how the writer sees it."
+      "gap": "A 9 themes × 4 skills map is built and checked: every LEARN item carries its YKI skill; the six long listening lessons now live in their places; content gaps are an explicit register that may only shrink: the listening gaps were closed on 16.11.2026 by the saved synthetic theme recordings, the last four (writing: identity/culture/health/environment) on 19.12.2026 by four writing-clinic drafts b1-clinic-007…010 written by the AI language editor after its own check round ; then a separate AI language editor checked those four tasks on 19.12.2026. They are ungraded. Per-skill can-do lines are an editorial summary, not OPH criteria. Still missing: can-do per genre measured on unseen tasks (needs a held-out bank and human raters), and speaking cells count typed role-play/reactions, not recorded speech. 21.12.2026: the writing bank grew from 10 to 37 original tasks so that every one of the nine life places has all three YKI kinds of text (personal message, formal message, opinion); the list is grouped by kind; an AI language editor proofread the 27 new tasks (round 2026-12-21-writing). The tasks are not levelled against each other and the learner's own text is still not rated. 22.12.2026: every life place now lists its quests by the four exam parts in exam order (each place has all four), so the learner sees in the place itself which part of the exam is untouched there. 22.12.2026: the course by topic (LEARN-02) walks the same nine themes three times (A2.2, B1, B1+) and trains all four skills in every unit; its stage is an editorial estimate of the materials. 22.12.2026: a series of five short spoken situations trains the kind of answer the speaking part asks for — a quick reaction to an everyday situation; the optional 30 seconds are labelled a learning time, not an official YKI time, because the 2027 answer times are not verified. 23.12.2026: 37 words tasks are worded with (perustella, väittämä, enintään …) are a ready set of «Мій словник», each inside a short instruction; the results of a rehearsal lead to it. They were chosen by the author from everyday task wording, not counted in official instructions. 23.12.2026: twelve long texts of real genres are read as a whole with six questions at once (main point, details, what is implied, one short own answer), and a miss leads back to the sentence that decides; the length, number and kinds of questions are the project's choice, not a verified exam rule. 23.12.2026: coherence, one of the named writing criteria, has its own practice before whole texts («Зв'язати думки»); no rater has judged whether own texts became more coherent. 23.12.2026: 45 short voicemails, notices, news items and advertisements («Коротко на слух») ask for the main point and, apart from it, for exact times, prices, dates and numbers in the learner's own writing; the genres are those named for the paper exam, and how the digital exam asks is not known. 23.12.2026: telling about an event has its own practice («Розкажи, як було», 9 sets): the order of a heard story, the past tense its meaning asks for, the learner's own story twice. It is a task of the paper exam; how the digital exam asks is not known, and no rater has judged whether own stories became better. 23.12.2026: a simulated conversation that goes on after each answer has its own practice («Розмова телефоном»), with a practice window of 10–25 seconds by the learner's own choice; two samples of the paper exam in the repository are phone calls with such windows, and how the digital exam times a dialogue is not known. 23.12.2026: reading a writing task as the exam gives it has its own practice («Від завдання до тексту», 12 sets): everything asked for, the addressee and the tone, a text without a checklist, then each asked thing shown in it. The task shapes follow the public assessment material of the paper exam; how the digital exam shows a writing task is not known. 23.12.2026: «Підготовка до YKI» puts the preparation by exam part: the learner's own exam day and parts (a day may hold two of the four), and for each part a page with the confirmed facts and their source, what nobody has described, its exercises in turn and a rehearsal of this part alone. The order of exercises (the least tried kind first) is a design rule; whether it prepares better than the course by topic is not measured. 23.12.2026: 24 speaking situations of the kinds that were hardest in the 2011 data give a Finnish task with several asked things at once; whether each was done is the learner's own mark, and nobody has rated the answers. 23.12.2026: «Послухати двічі» gives 24 real recordings the exam's own form: questions first, two listenings, true or false and short answers; the statements are written for the app and were not tried with learners. 24.12.2026: «Кілька текстів разом» gives three texts and twelve questions under one practice time in the learner's own order; the number of texts and the minutes are the app's choice, because the exam publishes neither. 24.12.2026: the writing page also has «Фрази для листа»: the same thought to a friend and to an office, a newspaper or all residents, because the open criteria ask for a tone that fits the reader. 24.12.2026: the plan keeps whether level 4 is needed; the first level-4 exercise («Від свого до загального», writing) widens the learner's own short answer. The second, «Дві думки про одне» (reading), asks who of two writers thinks what and what a small word adds. The third, «Швидка розмовна фінська» (listening), asks what a speaker means in fast unscripted talk. The fourth, «Двом слухачам» (speaking), has the learner tell one matter to two listeners and answer a question at once. No text, recording or answer is given a level. 24.12.2026: ten full simulations with 56 questions on texts and recordings each, a conversation that speaks, five situations in a row and a story with a choice of topic; the number of questions is the choice of this app, and no learner has compared the result with a real exam. The fifth, «Лист і думка: тон і доводи» (writing), compares whole letters and opinions at B2.1 by their tone and reasons. The sixth, «Ставлення й натяк» (listening), asks how a speaker sees the matter; the official description of level 4 we could read does not name this, and the step says so. The seventh, «Хід думки» (reading, B2.1), asks for the line of an argument: the main idea, why something is said, what a word points to, what follows, how the writer sees it. 25.12.2026: the ten full simulations are built like the OPH practice tests in reading, writing and speaking (research/yki 29, second step)."
     },
     {
       "id": "human-anchor-calibration",
@@ -18541,10 +18585,14 @@
         },
         {
           "file": "apps/web/e2e/exam-run.spec.ts",
-          "contains": "a full simulation like the test day, from the first text to the results: 28 questions on five texts in an hour, three texts to write in an hour with their least words and a word counter, 28 questions on six recordings in 45 minutes"
+          "contains": "a full simulation like the test day, from the first text to the results: 33 questions on eight texts in an hour, three texts to write in an hour with their least words and a word counter, 28 questions on six recordings in 45 minutes"
+        },
+        {
+          "file": "apps/web/e2e/exam-run.spec.ts",
+          "contains": "the frame of an attempt as in the practice test: «Asetukset» inside the attempt sets the text size and the colours, the choice stays after a reload and leaves with the attempt; a choice can be cleared"
         }
       ],
-      "gap": "Neutral computer-based rehearsal with labelled unofficial timer, per-part practice timers, practice navigation rules (back, review screen, section lock), focused mode, a headphone/microphone check and now a keyboard check on the set-up screen: one sample sentence tells whether ä/ö can be typed and whether the Ukrainian layout is on (Cyrillic look-alike letters), with how-to tips per system; advisory, never blocks, stores nothing, never inside the attempt. OPH 2027 UI (editor, special-letter buttons, layout) not verified (R02, human queue TZ-EXAM-01); no measure of whether this rehearsal reduces digital-format problems on the real exam. 24.12.2026: phrases for a letter are typed, not chosen, with ä/ö keys under the field and missing dots named; no typing speed is shown, because the link between typing speed and writing results is weak (research/yki 26)."
+      "gap": "Neutral computer-based rehearsal with labelled unofficial timer, per-part practice timers, practice navigation rules (back, review screen, section lock), focused mode, a headphone/microphone check and now a keyboard check on the set-up screen: one sample sentence tells whether ä/ö can be typed and whether the Ukrainian layout is on (Cyrillic look-alike letters), with how-to tips per system; advisory, never blocks, stores nothing, never inside the attempt. OPH 2027 UI (editor, special-letter buttons, layout) not verified (R02, human queue TZ-EXAM-01); no measure of whether this rehearsal reduces digital-format problems on the real exam. 24.12.2026: phrases for a letter are typed, not chosen, with ä/ö keys under the field and missing dots named; no typing speed is shown, because the link between typing speed and writing results is weak (research/yki 26). 25.12.2026: the attempt has the frame of the OPH practice tests: a settings menu (text size, colours, hidden time), a clear-choice button and a loudness control, so their use is rehearsed before the test day."
     },
     {
       "id": "productive-paraphrasing",

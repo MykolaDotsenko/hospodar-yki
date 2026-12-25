@@ -543,6 +543,14 @@ html[data-mode="exam"] .panel.exam .eyebrow { color: var(--navy); }
 .run-top .run-status { position: static; border-bottom: 0; margin-bottom: 0; }
 .run-time { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); }
 .run-clock-switch { min-height: 44px; padding: 0 var(--space-xs); border: 0; background: none; color: var(--navy); font: inherit; text-decoration: underline; cursor: pointer; }
+.run-options { display: flex; flex-wrap: wrap; gap: var(--space-sm) var(--space-md); margin: 0 0 var(--space-md); padding: var(--space-md); border: 1px solid var(--stroke); background: var(--white); }
+.run-options > div { display: grid; gap: var(--space-xs); flex: 1 1 13rem; max-width: 22rem; }
+.run-options select { min-height: 44px; width: 100%; padding: 0 var(--space-md); border: 1.5px solid var(--input-border); background: var(--white); color: var(--ink); }
+.run-volume { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); margin: var(--space-sm) 0; }
+.run-volume input { flex: 1 1 10rem; max-width: 16rem; min-height: 44px; accent-color: var(--navy); }
+/* The text size chosen inside an attempt (exam/attemptView.ts): everything is set in rem, so the whole attempt grows with it. */
+:root[data-attempt-text="large"] { font-size: 118%; }
+:root[data-attempt-text="xlarge"] { font-size: 137%; }
 .hearing-plan { list-style: none; padding: 0; margin: var(--space-sm) 0 var(--space-md); }
 .hearing-plan li[aria-current="step"] { color: var(--ink); font-weight: 700; }
 .run-status { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-md); background: var(--white); border-bottom: 1px solid var(--stroke); margin-bottom: var(--space-md); }

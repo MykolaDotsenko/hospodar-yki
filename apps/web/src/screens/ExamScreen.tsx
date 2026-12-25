@@ -3,7 +3,7 @@ import { createActor, type SnapshotFrom } from "xstate";
 import { examKinds, reviewNote, sourceReview } from "@hospodar/domain";
 import { answerGroups, taskPinOf, tasksUnknown, remainingSeconds, scoreAttempt, audioStateOf, type RecordingObservation, type RecordingProblemState, PRACTICE_LIMITS_MINUTES, type ExamItem, type ExamSession, type ExamSkill, type SpeakingReceipt, voiceEvidenceOf, localDate, preferredBlueprint, repeatedSkills, retestPlan, setStatuses, usesUpRetest, speakingWindows, devicesPending, type DeviceResults } from "@hospodar/domain";
 import { createExamMachine } from "../exam/examMachine.ts";
-import { audioSecondsFor, audioUrlFor, examBlueprints, examContentVersion, exampleAnswerFor, itemsFor, modelAnswerFor, setSizeOf } from "../content/exam.ts";
+import { audioSecondsFor, audioUrlFor, examBlueprints, examContentVersion, exampleAnswerFor, itemsFor, modelAnswersFor, setSizeOf } from "../content/exam.ts";
 import type { SetSize } from "../content/examSets.ts";
 import { ExamTalk } from "./ExamTalk.tsx";
 import { AnswerField, ChoiceField } from "./ExamAnswer.tsx";
@@ -405,7 +405,7 @@ function ExamResults({ items, session, repository, voiceStore, heading, error, b
                     {(it.skill === "writing" || it.skill === "speaking") && (session.answers[d.id] ?? "").trim() !== "" && <HelperRequest skill={it.skill} prompt={it.prompt} text={session.answers[d.id]!} />}
                     {review?.items.some(n => n.id === d.id) && <RaterNoteView note={review.items.find(n => n.id === d.id)!} review={review} />}
                     {points.length > 0 && <OwnCheck id={d.id} points={points} question={!it.requiredPoints?.length} marks={marks} onMark={mark(d.id, points.length)} />}
-                    {modelAnswerFor(d.id) && <PossibleAnswer text={modelAnswerFor(d.id)!} />}</li>;
+                    {modelAnswersFor(d.id).length > 0 && <PossibleAnswer texts={modelAnswersFor(d.id)} />}</li>;
                 })}
               </ol>
               {(() => {
@@ -444,13 +444,16 @@ function HeardLine({ line }: { line: NonNullable<ExamItem["line"]> }) {
     {url && <TaskAudio context="learn-after" src={url} label="Репліка співрозмовника" />}
   </>);
 }
-/** One way to answer a writing or speaking task, shown only after the attempt and only when asked for: never a key. */
-function PossibleAnswer({ text }: { text: string }) {
+/** One way to answer a writing or speaking task (one for each topic the task offered), shown only after the attempt and only when asked for: never a key. */
+function PossibleAnswer({ texts }: { texts: string[] }) {
   return (
     <details className="why" data-testid="exam-model">
-      <summary>Можлива відповідь</summary>
-      {text.split(/\n{2,}|\n/).map((p, i) => <p key={i} lang="fi">{p}</p>)}
-      <p className="muted">Це один із можливих варіантів. Твоя відповідь може бути іншою й теж доброю.</p>
+      <summary>{texts.length > 1 ? "Можливі відповіді (тема A і тема B)" : "Можлива відповідь"}</summary>
+      {texts.map((text, n) => <Fragment key={n}>
+        {texts.length > 1 && <h4 lang="fi">Aihe {"AB"[n]}</h4>}
+        {text.split(/\n{2,}|\n/).map((p, i) => <p key={i} lang="fi">{p}</p>)}
+      </Fragment>)}
+      <p className="muted">{texts.length > 1 ? "Це можливі варіанти для кожної з двох тем." : "Це один із можливих варіантів."} Твоя відповідь може бути іншою й теж доброю.</p>
     </details>
   );
 }
@@ -533,7 +536,7 @@ function ExamSetup({ error, repository, onStart, onHome, instructions, onInstruc
         <summary><strong>Налаштувати самостійно</strong> <span className="muted">· набір, частини, час, правила</span></summary>
       <fieldset className="choices-set set-list">
         <legend>Набір завдань</legend>
-        {([["mini", "Короткі набори", "по одному тексту, запису й завданню на навичку"], ["large", "Середні набори", "усі 13 типів завдань"], ["full", "Повні набори", "56 запитань до текстів і записів, усі 13 типів завдань"]] as const).map(([size, name, note]) => {
+        {([["mini", "Короткі набори", "по одному тексту, запису й завданню на навичку"], ["large", "Середні набори", "усі 13 типів завдань"], ["full", "Повні набори", "61 запитання до текстів і записів, усі 13 типів завдань"]] as const).map(([size, name, note]) => {
           const sets = examBlueprints.filter(b => setSizeOf(b.id) === size);
           const mine = setSizeOf(blueprint) === size;
           return sets.length > 0 && <details key={size} className="set-group" data-size={size} open={isOpen(size)}

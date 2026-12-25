@@ -1,10 +1,10 @@
 /**
- * The three ready formats of «Симуляція YKI» (EXAM-PILLAR-01/04, TZ-EXAM-07/13/14): a full one (56 questions on texts and
+ * The three ready formats of «Симуляція YKI» (EXAM-PILLAR-01/04, TZ-EXAM-07/13/14): a full one (61 questions on texts and
  * recordings; an hour to read, an hour to write and 45 minutes to listen, as the official practice tests say of the real test), a middle one with the same kinds of task and its own times, and a short
  * one (a mini set, no clock). Which tasks: a set of that size the learner has not seen
  * for these parts; when none is left, the one seen longest ago, and the screen says that it is a repeat.
  */
-import { listeningMinutes, listeningSeconds, partVolume, preferredBlueprint, RUN_MINUTES, RUN_ORDER, runChoices, setStatuses, simulationChoices, simulationMinutes, usesUpRetest, type ExamSkill, type PracticeChoices, type PrepAttempt } from "@hospodar/domain";
+import { NAME_SECONDS, listeningMinutes, listeningSeconds, partVolume, preferredBlueprint, RUN_MINUTES, RUN_ORDER, runChoices, setStatuses, simulationChoices, simulationMinutes, usesUpRetest, type ExamSkill, type PracticeChoices, type PrepAttempt } from "@hospodar/domain";
 import { audioSecondsFor, itemsFor } from "./exam.ts";
 import { hearingPartsFor } from "./examHearing.ts";
 import { examBlueprints, setSizeOf, type SetSize } from "./examSets.ts";
@@ -29,7 +29,7 @@ export function readyFormats(history: readonly PrepAttempt[], skills: readonly E
     const parts = (timed ? RUN_ORDER.filter(k => skills.includes(k)) : skills).map(skill => {
       const v = partVolume(items, skill, audioSecondsFor);
       return { skill, tasks: v.tasks, minutes: !timed ? simulationMinutes(skill, v)
-        : skill === "listening" ? listeningMinutes(listeningSeconds(items, audioSecondsFor, hearingPartsFor), size === "full") : skill === "speaking" ? Math.ceil(v.speakSeconds / 60)
+        : skill === "listening" ? listeningMinutes(listeningSeconds(items, audioSecondsFor, hearingPartsFor), size === "full") : skill === "speaking" ? Math.ceil((v.speakSeconds + 2 * NAME_SECONDS) / 60)
         : skill === "writing" ? RUN_MINUTES.writing : simulationMinutes(skill, v) };
     });
     const clock = (skill: ExamSkill) => parts.find(p => p.skill === skill)?.minutes;

@@ -22,7 +22,7 @@ describe("a run like the test day (EXAM-PILLAR-01/04, YKI-FID-02)", () => {
         expect(own.map(p => [p.n, p.of])).toEqual(own.map((_, i) => [i + 1, own.length]));
         if (k !== "speaking") expect(new Set(own.map(p => p.sourceId)).size).toBe(own.length);
       }
-      expect(RUN_ORDER.map(k => pages.filter(p => p.skill === k).length)).toEqual([5, 3, 6, 12]);
+      expect(RUN_ORDER.map(k => pages.filter(p => p.skill === k).length)).toEqual([8, 3, 6, 19]);
     }
     const pages = runPages(run);
     expect(pageAt(pages, 0)).toBe(pages[0]);

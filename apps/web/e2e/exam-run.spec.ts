@@ -7,9 +7,9 @@ import { expect, test, type Page } from "./fixtures";
  * reading, writing and listening by pages with a clock, each recording started by the learner and heard twice; speaking by
  * itself. The browser clock is moved by the test, a recording is ended by the test, the microphone is a fake one.
  */
-type Q = { type: string; prompt_fi: string; options_fi?: string[]; correct_index?: number; answer?: boolean };
+type Q = { type: string; prompt_fi?: string; statement_fi?: string; options_fi?: string[]; correct_index?: number; answer?: boolean };
 const set = JSON.parse(readFileSync(new URL("../../../learning/exercises/b1/exam-patterns/full-sets/set-01.json", import.meta.url), "utf8")) as {
-  reading: { questions: Q[] }[]; listening: { questions: Q[]; transcript_fi?: string }[]; speaking: { kind: string; prompt_fi: string; turns?: { prompt_fi: string; line_fi?: string }[] }[] };
+  reading: { questions: Q[] }[]; listening: { questions: Q[]; transcript_fi?: string }[]; speaking: { kind: string; prompt_fi: string; alternative?: { prompt_fi: string }; turns?: { prompt_fi: string; line_fi?: string; path?: string }[] }[] };
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
   .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => `${v.id}: ${v.nodes[0]?.target}`);
 const overflow = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
@@ -27,7 +27,7 @@ async function until(page: Page, reached: () => Promise<boolean>, step = 3000) {
 const now = (page: Page, v: string) => async () => (await listening(page).getAttribute("data-now")) === v;
 const phase = (page: Page, v: string) => async () => (await talk(page).getAttribute("data-phase")) === v;
 const answer = async (page: Page, q: Q, n: number) =>                                          // by its text: the options stand in another order on the sheet
-  page.getByRole("group", { name: `${n}. ${q.prompt_fi}`, exact: true }).getByLabel(q.type === "true_false" ? (q.answer ? "Oikein" : "Väärin") : q.options_fi![q.correct_index!]!, { exact: true }).check();
+  page.getByRole("group", { name: `${n}. ${q.prompt_fi ?? q.statement_fi}`, exact: true }).getByLabel(q.type === "true_false" ? (q.answer ? "Oikein" : "Väärin") : q.options_fi![q.correct_index!]!, { exact: true }).check();
 /** One recording from the learner's press to its last answer pause: the whole of it, then its parts (or the whole once more). */
 async function hear(page: Page) {
   const state = () => listening(page).getAttribute("data-now"), said: string[] = [];
@@ -75,13 +75,13 @@ test.beforeEach(async ({ page }) => {
   await page.clock.install();
 });
 
-test("a full simulation like the test day, from the first text to the results: 28 questions on five texts in an hour, three texts to write in an hour with their least words and a word counter, 28 questions on six recordings in 45 minutes — each started by the learner, heard whole and then in parts — four speaking tasks that follow each other; the time can be hidden, a closed part stays closed, no key before the end, two points of 56 for two right answers", async ({ page }) => {
+test("a full simulation like the test day, from the first text to the results: 33 questions on eight texts in an hour, three texts to write in an hour with their least words and a word counter, 28 questions on six recordings in 45 minutes — each started by the learner, heard whole and then in parts — the speaking part with the name at its start and end, two conversations, situations that are also heard and an opinion on one of two topics; the time can be hidden, a closed part stays closed, no key before the end, two points of 61 for two right answers", async ({ page }) => {
   test.setTimeout(240_000);
   const reading = set.reading.flatMap(u => u.questions), heard = set.listening.flatMap(u => u.questions);
-  expect([reading.length, heard.length]).toEqual([28, 28]);
+  expect([set.reading.length, reading.length, heard.length]).toEqual([8, 33, 28]);
   await open(page);
   await part(page, "Tekstin ymmärtäminen");
-  await expect(page.getByTestId("run-intro")).toContainText("28 tehtävää · 60 minuuttia");
+  await expect(page.getByTestId("run-intro")).toContainText("33 tehtävää · 60 minuuttia");
   await expect(page.locator(".exam-passage")).toHaveCount(0);                                     // nothing to read before the clock runs
   await expect(page.getByTestId("part-time")).toHaveCount(0);
   expect(await serious(page)).toEqual([]);
@@ -96,14 +96,14 @@ test("a full simulation like the test day, from the first text to the results: 2
   await answer(page, reading[0]!, 1);
   await expect(page.locator(".run-pages button").first()).toContainText(`1 / ${set.reading[0]!.questions.length}`);
   expect(await serious(page)).toEqual([]);
-  for (let n = 2; n <= 5; n++) { await press(page, "Seuraava"); await expect(page.locator(".run-pages [aria-current=page]")).toContainText(`Teksti ${n}`); }
+  for (let n = 2; n <= 8; n++) { await press(page, "Seuraava"); await expect(page.locator(".run-pages [aria-current=page]")).toContainText(`Teksti ${n}`); }
   await page.locator(".run-pages button").first().click();                                        // back inside the part
   await expect(page.locator(".choices-set input:checked")).toHaveCount(1);
   await page.locator(".run-pages button").last().click();
   await press(page, "Lopeta osa");
   const end = page.getByTestId("run-end");
   await expect(end).toBeFocused();
-  await expect(end).toContainText(`Teksti 1: ${set.reading[0]!.questions.length - 1} tehtävää`);
+  await expect(end).toContainText("Teksti 1: 1 tehtävä ");                                        // the first notice has two statements, one is answered
   await end.getByRole("button", { name: "Siirry: teksti 1" }).click();
   await expect(page.locator(".run-pages [aria-current=page]")).toContainText("Teksti 1");
   await page.locator(".run-pages button").last().click();
@@ -158,24 +158,94 @@ test("a full simulation like the test day, from the first text to the results: 2
   await part(page, "Puhuminen");
   await expect(page.getByText(/ключ:|Можлива відповідь|Правильно/)).toHaveCount(0);
   await start(page);
-  await expect(talk(page)).toHaveAttribute("data-phase", "prep");
-  const turns = set.speaking.flatMap(u => u.turns?.length ? u.turns.map(t => ({ ...t, of: u.kind })) : [{ prompt_fi: u.prompt_fi, line_fi: undefined, of: u.kind }]);
-  expect(turns).toHaveLength(12);
+  // as in the practice test, the part begins and ends with the name: ten seconds, nothing recorded, the task not yet shown
+  await expect(talk(page)).toHaveAttribute("data-phase", "name");
+  await expect(page.getByTestId("talk-status")).toHaveText("Sano sukunimesi ja etunimesi. Nimeä ei nauhoiteta.");
+  await expect(talk(page).locator(".exam-prompt")).toHaveCount(0);
+  await until(page, phase(page, "prep"), 1000);
+  expect(await page.evaluate(() => (window as unknown as { takes: number }).takes)).toBe(0);
+  const turns = set.speaking.flatMap(u => u.turns?.length ? u.turns.map((t, i) => ({ ...t, of: u.kind, first: i === 0 }))
+    : [{ prompt_fi: u.alternative ? "Valitse toinen aiheista (A tai B)" : u.prompt_fi, line_fi: undefined, path: undefined, of: u.kind, first: true }]);
+  expect(turns.map(t => t.of).filter((k, i, a) => a.indexOf(k) === i)).toEqual(["narrative", "dialogue", "situations", "opinion"]);
+  expect(turns).toHaveLength(19);                                                                 // a telling, two conversations of six turns, five situations, an opinion
+  expect(set.speaking.at(-1)!.alternative).toBeTruthy();
   for (const [i, t] of turns.entries()) {
-    await expect(talk(page).locator(".exam-prompt")).toContainText(t.prompt_fi.split("\n")[0]!);
-    if (t.line_fi) { await until(page, phase(page, "line")); await expect(page.locator("main")).not.toContainText(t.line_fi); await ends(page); }
-    else { await expect(talk(page)).toHaveAttribute("data-phase", "prep"); await until(page, phase(page, "answer")); }
+    const said = talk(page).locator(".exam-prompt");
+    await expect(said).toContainText(t.prompt_fi.split("\n")[0]!);
+    if (t.of === "opinion") await expect(said).toContainText(`B. ${set.speaking.at(-1)!.alternative!.prompt_fi.split("\n")[0]!}`);   // two topics, one to choose
+    if (t.line_fi) {
+      if (t.first) { await expect(talk(page)).toHaveAttribute("data-phase", "prep"); await expect(page.getByTestId("talk-status")).toHaveText("Lue tilanne. Keskustelu alkaa kohta."); }
+      await until(page, phase(page, "line")); await expect(page.locator("main")).not.toContainText(t.line_fi); await ends(page);
+    } else if (t.path) {                                                                          // a situation: read on the screen, then heard, then answered
+      await expect(talk(page)).toHaveAttribute("data-phase", "prep");
+      await expect(page.getByTestId("talk-status")).toHaveText("Lue tilanne. Kuulet sen kohta.");
+      await until(page, phase(page, "line")); await expect(said).toBeVisible(); await ends(page);
+    } else { await expect(talk(page)).toHaveAttribute("data-phase", "prep"); await until(page, phase(page, "answer")); }
     await expect(talk(page)).toHaveAttribute("data-phase", "answer");
     await expect(page.getByRole("button", { name: /Valmis|Seuraava/ })).toHaveCount(0);            // an answer ends at its signal, not earlier
-    if (i < turns.length - 1) await until(page, async () => (await talk(page).locator(".exam-prompt").innerText()).startsWith(turns[i + 1]!.prompt_fi.split("\n")[0]!) && !(await phase(page, "answer")()));
+    if (i < turns.length - 1) await until(page, async () => (await said.innerText()).startsWith(turns[i + 1]!.prompt_fi.split("\n")[0]!) && !(await phase(page, "answer")()));
   }
-  await until(page, phase(page, "over"));
-  expect(await page.evaluate(() => { const w = window as unknown as { mics: number; stopped: number; takes: number }; return [w.mics, w.stopped, w.takes]; })).toEqual([1, 1, 12]);   // one microphone, off at the end
+  await until(page, phase(page, "name"));
+  await expect(page.getByTestId("talk-status")).toHaveText("Sano vielä etunimesi ja sukunimesi. Nimeä ei nauhoiteta.");
+  expect(await page.evaluate(() => { const w = window as unknown as { mics: number; stopped: number; takes: number }; return [w.mics, w.stopped, w.takes]; })).toEqual([1, 1, 19]);   // one microphone, off before the name
+  await until(page, phase(page, "over"), 1000);
+  expect(await page.evaluate(() => (window as unknown as { takes: number }).takes)).toBe(19);
   await press(page, "Näytä tulokset");
   await expect(page.getByRole("heading", { name: /Tulokset/ })).toBeFocused();
   for (const k of ["reading", "listening"]) await expect(page.getByTestId("exam-points").locator(`[data-skill=${k}]`).getByTestId("exam-points-n")).toHaveText(/^1 з \d+$/);
   expect(await page.locator("main").innerText()).not.toMatch(/твій рівень|\d\s*%|прогноз складання|складеш|taso [A-C1-6]/i);
   expect(await serious(page)).toEqual([]);
+});
+
+test("the frame of an attempt as in the practice test: «Asetukset» inside the attempt sets the text size and the colours, the choice stays after a reload and leaves with the attempt; a choice can be cleared; the loudness of a recording is the learner's own", async ({ page }) => {
+  const root = () => page.evaluate(() => { const d = document.documentElement; return [d.dataset.attemptText ?? "", d.dataset.theme ?? "", d.dataset.contrast ?? "", Math.round(parseFloat(getComputedStyle(d).fontSize))]; });
+  await page.setViewportSize({ width: 390, height: 800 });
+  await open(page);
+  expect(await root()).toEqual(["", "", "", 16]);
+  await press(page, "Asetukset");
+  const options = page.getByTestId("attempt-options");
+  await expect(options).toBeFocused();
+  await options.getByLabel("Tekstin koko").selectOption({ label: "Erittäin suuri" });
+  await options.getByLabel("Värit").selectOption({ label: "Tumma, suuri kontrasti" });
+  expect(await root()).toEqual(["xlarge", "dark", "high", 22]);
+  expect(await page.evaluate(() => [localStorage.getItem("hospodar-yki:web:theme"), localStorage.getItem("hospodar-yki:web:contrast")])).toEqual([null, null]);   // the app's own look is not rewritten
+  await press(page, "Asetukset");
+  await expect(options).toHaveCount(0);
+  await start(page);
+  expect(await overflow(page)).toBeLessThanOrEqual(0);                                            // the largest text on a phone: nothing runs off the side
+  expect(await serious(page)).toEqual([]);
+
+  await answer(page, set.reading[0]!.questions[0]!, 1);
+  await expect(page.locator(".choices-set input:checked")).toHaveCount(1);
+  await press(page, "Tyhjennä valinta");                                                          // as the practice test's «clear my choice»
+  await expect(page.locator(".choices-set input:checked")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Tyhjennä valinta" })).toHaveCount(0);
+  await expect(page.locator(".run-pages button").first()).toContainText(`0 / ${set.reading[0]!.questions.length}`);
+
+  await page.reload();
+  expect(await root()).toEqual(["", "", "", 16]);                                                 // outside the attempt the app looks as the learner set it
+  await page.getByTestId("section-exam").click();
+  await expect(page.getByText("Jatkat keskeytynyttä harjoitusta.")).toBeVisible();
+  expect(await root()).toEqual(["xlarge", "dark", "high", 22]);                                   // the attempt comes back as it looked
+  await expect(page.locator(".choices-set input:checked")).toHaveCount(0);                        // the cleared answer was saved as no answer
+  await press(page, "Keskeytä ja jatka myöhemmin");
+  await expect(page.locator(".exam-run")).toHaveCount(0);
+  expect(await root()).toEqual(["", "", "", 16]);
+});
+
+test("listening in a run: the loudness is set by the learner and stays for the next recording", async ({ page }) => {
+  await open(page, "listening");
+  await start(page);
+  const loud = page.getByTestId("run-volume");
+  await expect(page.getByLabel("Äänenvoimakkuus")).toHaveValue("100");
+  await loud.fill("40");
+  expect(await recording(page).evaluate(a => (a as HTMLAudioElement).volume)).toBeCloseTo(0.4, 5);
+  await hear(page);
+  await press(page, "Seuraava");
+  await expect(page.locator(".run-pages [aria-current=page]")).toContainText("Äänite 2");
+  await expect(page.getByTestId("run-volume")).toHaveValue("40");
+  expect(await recording(page).evaluate(a => (a as HTMLAudioElement).volume)).toBeCloseTo(0.4, 5);
+  await expect(page.getByRole("button", { name: /Kelaa|Alusta/ })).toHaveCount(0);                 // loudness and a pause, never a way to move inside the recording
 });
 
 test("listening in a run: the learner starts a recording and can stop it; leaving the page stops it and keeps its place; after a reload a hearing once begun is used; typing goes on while the recording starts; nothing takes the focus away", async ({ page }) => {
@@ -277,14 +347,14 @@ test("speaking in a run without a microphone: the part says so in Ukrainian and 
   await page.evaluate(() => { (window as unknown as { refuse: boolean }).refuse = true; });
   await start(page);
   await expect(page.getByTestId("talk-status")).toContainText("Немає дозволу на мікрофон.");
-  for (let i = 1; i <= 12; i++) {
+  for (let i = 1; i <= 19; i++) {
     await page.getByRole("textbox").fill(`Vastaus ${i}`);
-    await press(page, i < 12 ? "Seuraava tehtävä" : "Lopeta osa");
-    if (i < 12) await expect(page.getByRole("textbox")).toHaveValue("");
+    await press(page, i < 19 ? "Seuraava tehtävä" : "Lopeta osa");
+    if (i < 19) await expect(page.getByRole("textbox")).toHaveValue("");
   }
   await press(page, "Näytä tulokset");
   await expect(page.getByRole("heading", { name: /Tulokset/ })).toBeFocused();
-  await expect(page.locator(".answer-group[data-skill=speaking]")).toContainText("Vastaus 12");
+  await expect(page.locator(".answer-group[data-skill=speaking]")).toContainText("Vastaus 19");
 });
 
 test.describe("a recording that does not load", () => {

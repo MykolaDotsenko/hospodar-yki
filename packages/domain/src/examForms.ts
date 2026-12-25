@@ -9,7 +9,9 @@
  *  - a task family is DERIVED from what the item is (skill + question type, or the stored kind of a writing / speaking
  *    task) — a form never declares the families it covers;
  *  - listening may ask true/false and open questions; an open answer is never scored (as in reading);
- *  - a speaking dialogue or a set of situations is several turns, each its own item under one shared source.
+ *  - a speaking dialogue or a set of situations is several turns, each its own item under one shared source;
+ *  - an opinion task (to write or to speak) may offer a second topic: the task then asks to choose one of the two, as the
+ *    practice tests of the Finnish National Agency for Education do; both possible answers stand in the results.
  *
  * Practice only: original items, synthetic audio named as such, no official timing, no YKI grade.
  */
@@ -34,18 +36,25 @@ export interface BankListening {
 export const WRITING_KINDS = ["message", "formal", "opinion"] as const;
 export const SPEAKING_KINDS = ["narrative", "dialogue", "situations", "opinion"] as const;
 /** `model_answer_fi`: one possible answer, shown after the attempt beside the learner's own; never a key. */
-export interface BankWriting { id: string; kind: typeof WRITING_KINDS[number]; prompt_fi: string; required_points_fi: string[]; model_answer_fi?: string }
+export interface BankTopic { title_fi?: string; prompt_fi: string; model_answer_fi?: string }
+export interface BankWriting { id: string; kind: typeof WRITING_KINDS[number]; prompt_fi: string; required_points_fi: string[]; model_answer_fi?: string;
+  /** Topic B of an opinion task; `prompt_fi` is then topic A and the required points fit both. */
+  alternative?: BankTopic }
 /**
  * One speaking part. `turns` (dialogue, situations): each turn is recorded on its own; without turns the part is one answer.
  * A dialogue turn with `line_fi` is heard, not read: `prompt_fi` then says only what the learner has to do.
+ * A situation with a `path` and no `line_fi` is read on the screen and then heard: the recording says `prompt_fi` itself.
+ * `answer_seconds`: how long this answer may be in a run like the test day.
  */
 export interface BankSpeakingTurn {
   id: string; prompt_fi: string; model_answer_fi?: string;
-  line_fi?: string; path?: string; duration_seconds?: number; synthetic_audio?: boolean;
+  line_fi?: string; path?: string; duration_seconds?: number; synthetic_audio?: boolean; answer_seconds?: number;
 }
 export interface BankSpeaking {
   id: string; kind: typeof SPEAKING_KINDS[number]; title_fi: string; prompt_fi: string; required_points_fi?: string[];
   turns?: BankSpeakingTurn[]; model_answer_fi?: string;
+  /** Topic B of an opinion task; `prompt_fi` is then topic A and the required points fit both. */
+  alternative?: BankTopic;
   /** Which of the two voice variants of the bank's recordings speaks the partner's lines (for the renderer). */
   partner_voice?: "A" | "B";
 }
@@ -62,6 +71,13 @@ const WRITING_FAMILY: Record<BankWriting["kind"], string> = { message: "WRITING_
 const SPEAKING_FAMILY: Record<BankSpeaking["kind"], string> = {
   narrative: "SPEAKING_NARRATIVE", dialogue: "SPEAKING_DIALOGUE", situations: "SPEAKING_SITUATIONS", opinion: "SPEAKING_OPINION",
 };
+
+/** The line above two topics, in the language of the attempt. */
+export const TOPIC_CHOICE_FI = Object.freeze({ writing: "Valitse toinen aiheista (A tai B) ja kirjoita siitä.", speaking: "Valitse toinen aiheista (A tai B) ja kerro siitä mielipiteesi." });
+/** The task as the learner reads it: one topic as it is, two topics under the line that asks to choose. */
+export const topicPrompt = (skill: "writing" | "speaking", unit: { prompt_fi: string; alternative?: BankTopic }): string =>
+  unit.alternative ? `${TOPIC_CHOICE_FI[skill]}\n\nA. ${unit.prompt_fi}\n\nB. ${unit.alternative.prompt_fi}` : unit.prompt_fi;
+const soundOf = (t: BankSpeakingTurn) => ({ path: t.path!, seconds: t.duration_seconds ?? 0, origin: t.synthetic_audio === false ? "human" as const : "synthetic" as const });
 
 function questionItem(skill: "reading" | "listening", unit: BankReading | BankListening, q: BankQuestion): ExamItem {
   const kind = q.type === "single_choice" ? "choice" : q.type === "true_false" ? "boolean" : "text";
@@ -97,14 +113,15 @@ export function buildFormItems(form: ExamForm, bank: ExamBank): ExamItem[] {
     } else if (skill === "writing") {
       const w = bank.writing.find(x => x.id === block.item_id);
       if (!w) throw new Error(`Missing writing task ${block.item_id}`);
-      items.push({ id: w.id, skill, kind: "text", sourceId: w.id, prompt: w.prompt_fi, requiredPoints: w.required_points_fi ?? [], textKind: w.kind });
+      items.push({ id: w.id, skill, kind: "text", sourceId: w.id, prompt: topicPrompt("writing", w), requiredPoints: w.required_points_fi ?? [], textKind: w.kind, ...(w.alternative ? { twoTopics: true } : {}) });
     } else {
       const s = bank.speaking.find(x => x.id === block.item_id);
       if (!s) throw new Error(`Missing speaking task ${block.item_id}`);
       if (s.turns?.length) for (const t of s.turns)
         items.push({ id: t.id, skill, kind: "text", sourceId: s.id, heading: s.title_fi, passage: s.prompt_fi, prompt: t.prompt_fi, requiredPoints: [], taskKind: s.kind,
-          ...(t.line_fi && t.path ? { line: { text_fi: t.line_fi, path: t.path, seconds: t.duration_seconds ?? 0, origin: t.synthetic_audio === false ? "human" as const : "synthetic" as const } } : {}) });
-      else items.push({ id: s.id, skill, kind: "text", sourceId: s.id, prompt: s.prompt_fi, requiredPoints: s.required_points_fi ?? [], taskKind: s.kind });
+          ...(t.line_fi && t.path ? { line: { text_fi: t.line_fi, ...soundOf(t) } } : t.path ? { said: soundOf(t) } : {}),
+          ...(t.answer_seconds ? { answerSeconds: t.answer_seconds } : {}) });
+      else items.push({ id: s.id, skill, kind: "text", sourceId: s.id, prompt: topicPrompt("speaking", s), requiredPoints: s.required_points_fi ?? [], taskKind: s.kind, ...(s.alternative ? { twoTopics: true } : {}) });
     }
   }
   if (new Set(items.map(x => x.id)).size !== items.length) throw new Error(`Duplicate item ID in form ${form.id}`);
@@ -144,6 +161,13 @@ export function bankModelAnswer(bank: ExamBank, itemId: string): string | null {
   const found = bank.writing.find(w => w.id === itemId) ?? bank.speaking.find(s => s.id === itemId && !s.turns?.length)
     ?? bank.speaking.flatMap(s => s.turns ?? []).find(t => t.id === itemId);
   return found?.model_answer_fi?.trim() || null;
+}
+
+/** Every possible answer of a task: one, or one for each of its two topics (A, then B). */
+export function bankModelAnswers(bank: ExamBank, itemId: string): string[] {
+  const unit = bank.writing.find(w => w.id === itemId) ?? bank.speaking.find(s => s.id === itemId && !s.turns?.length);
+  const all = unit ? [unit.model_answer_fi, unit.alternative?.model_answer_fi] : [bank.speaking.flatMap(s => s.turns ?? []).find(t => t.id === itemId)?.model_answer_fi];
+  return all.map(a => a?.trim() ?? "").filter(Boolean);
 }
 
 const AUDIO_PATH = /^assets\/audio\/[a-z0-9/_-]+\.ogg$/;
@@ -191,6 +215,7 @@ export function inspectExamBank(bank: ExamBank, forms: readonly ExamForm[], taxo
     if (!(WRITING_KINDS as readonly string[]).includes(w.kind)) errors.push(`${w.id}: unknown writing kind`);
     if (!text(w.prompt_fi)) errors.push(`${w.id}: no prompt`);
     if (!Array.isArray(w.required_points_fi) || w.required_points_fi.length < 2 || !w.required_points_fi.every(text)) errors.push(`${w.id}: a writing task names at least two required points`);
+    if (w.alternative && (w.kind !== "opinion" || !text(w.alternative.prompt_fi) || w.alternative.prompt_fi.trim() === w.prompt_fi.trim())) errors.push(`${w.id}: a second topic belongs to an opinion task and differs from the first`);
   }
   for (const s of bank.speaking) {
     ids.push(s.id);
@@ -199,10 +224,13 @@ export function inspectExamBank(bank: ExamBank, forms: readonly ExamForm[], taxo
     const multi = s.kind === "dialogue" || s.kind === "situations";
     if (multi && (!Array.isArray(s.turns) || s.turns.length < 3)) errors.push(`${s.id}: a ${s.kind} part needs at least three turns`);
     if (!multi && s.turns?.length) errors.push(`${s.id}: a ${s.kind} part is one answer, not turns`);
+    if (s.alternative && (s.kind !== "opinion" || !text(s.alternative.prompt_fi) || s.alternative.prompt_fi.trim() === s.prompt_fi.trim())) errors.push(`${s.id}: a second topic belongs to an opinion task and differs from the first`);
     const heard = (s.turns ?? []).filter(t => t.line_fi !== undefined || t.path !== undefined);
-    if (heard.length > 0 && (s.kind !== "dialogue" || heard.length !== s.turns!.length)) errors.push(`${s.id}: the partner is heard in every turn of a dialogue or in none`);
+    if (heard.length > 0 && (!multi || heard.length !== s.turns!.length)) errors.push(`${s.id}: every turn of a conversation or of a set of situations is heard, or none`);
+    if (heard.some(t => (t.line_fi !== undefined) !== (s.kind === "dialogue"))) errors.push(`${s.id}: a partner's line belongs to a conversation; a situation is heard in its own words`);
+    for (const t of s.turns ?? []) if (t.answer_seconds !== undefined && !(Number.isInteger(t.answer_seconds) && t.answer_seconds >= 5 && t.answer_seconds <= 60)) errors.push(`${t.id}: answer time out of range`);
     for (const t of heard) {
-      if (!text(t.line_fi) || !text(t.path) || !AUDIO_PATH.test(t.path)) errors.push(`${t.id}: a heard line needs its words and its recording`);
+      if ((s.kind === "dialogue" && !text(t.line_fi)) || !text(t.path) || !AUDIO_PATH.test(t.path)) errors.push(`${t.id}: a heard line needs its words and its recording`);
       if (typeof t.synthetic_audio !== "boolean") errors.push(`${t.id}: must say whether the voice is synthetic`);
       if (!(typeof t.duration_seconds === "number" && t.duration_seconds > 0)) errors.push(`${t.id}: no measured length`);
     }
