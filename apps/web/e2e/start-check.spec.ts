@@ -108,14 +108,19 @@ test("RANGE-01 after a perfect diagnostic a harder text and recording may lead t
   await expect(page.getByTestId("course-advice")).toContainText("Радимо: B2.1.");
 });
 
-test("RANGE-01 a recording that does not play never blocks the advice: the learner finishes on reading alone", async ({ page }) => {
-  await diagnostic(page, false);
-  await page.context().route(/start-lower-recording.*\.ogg/, r => r.abort());
-  await page.getByRole("button", { name: /^Уточнити: простіший/ }).click();
-  for (const q of text("lower").questions) await answer(page, q, false);
-  await page.getByRole("button", { name: "Далі: короткий запис" }).click();
-  await page.locator("audio").evaluate((a: HTMLAudioElement) => a.play().catch(() => undefined));
-  await page.getByRole("button", { name: "Завершити без запису" }).click();
-  await expect(page.getByRole("radio", { name: /^A1\.3–A2\.1 —/ })).toBeChecked();
-  await expect(page.getByTestId("start-why")).toContainText("Простіший текст: правильно 0 з 3.");
+test.describe("a recording that does not load", () => {
+  // The service worker would fetch the file itself; only Chromium lets a test reach its requests (PR #252, WebKit 4/4).
+  test.use({ serviceWorkers: "block" });
+
+  test("RANGE-01 a recording that does not play never blocks the advice: the learner finishes on reading alone", async ({ page }) => {
+    await diagnostic(page, false);
+    await page.route(/start-lower-recording.*\.ogg/, r => r.abort());
+    await page.getByRole("button", { name: /^Уточнити: простіший/ }).click();
+    for (const q of text("lower").questions) await answer(page, q, false);
+    await page.getByRole("button", { name: "Далі: короткий запис" }).click();
+    await page.locator("audio").evaluate((a: HTMLAudioElement) => a.play().catch(() => undefined));
+    await page.getByRole("button", { name: "Завершити без запису" }).click();
+    await expect(page.getByRole("radio", { name: /^A1\.3–A2\.1 —/ })).toBeChecked();
+    await expect(page.getByTestId("start-why")).toContainText("Простіший текст: правильно 0 з 3.");
+  });
 });
