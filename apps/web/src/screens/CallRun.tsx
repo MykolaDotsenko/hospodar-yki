@@ -22,6 +22,7 @@ import { Uk } from "./DiscoveryScreen.tsx";
 import type { R08Saving } from "./R08MissionScreen.tsx";
 import { OwnSpeechText } from "../ui/OwnSpeechText.tsx";
 import { voicesOfFolder } from "../content/readers.ts";
+import { startStep } from "../ui/stepStart.ts";
 
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 /** One turn of a call is short; a longer take is cut off. */
@@ -179,7 +180,7 @@ export function CallRun({ set, mode, preview, onExit, exitLabel = "До спис
   const call = callOf(set, session.mode), check = session.mode === "check", phase = session.phase;
   const at = Math.min(session.said.length, call.turns.length - 1), turn = call.turns[at]!, src = callLine(call, at).src;
   const { problem, failed, recheck } = useRecordingProblem(phase === "call" ? src : null);
-  useLayoutEffect(() => { heading.current?.focus(); }, [phase]);
+  useLayoutEffect(() => { startStep(heading.current); }, [phase]);
   // A button of the call that has gone takes the focus with it: it returns to the text that came, or to the heading.
   useLayoutEffect(() => { if (phase === "call" && document.activeElement === document.body) (lineText.current ?? heading.current)?.focus({ preventScroll: true }); }, [line, read, asked]);
   useEffect(() => {

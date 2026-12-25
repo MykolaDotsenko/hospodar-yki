@@ -17,6 +17,7 @@ import { useSubScreen } from "../ui/useSubScreen.ts";
 import { GlossBox, useWordGlosses } from "../ui/WordGlosses.tsx";
 import type { R08Saving } from "./R08MissionScreen.tsx";
 import { cap, OwnText } from "./taskRun.tsx";
+import { startStep } from "../ui/stepStart.ts";
 
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 const nums = (xs: readonly number[]) => xs.map(i => i + 1).join(", ");
@@ -165,7 +166,7 @@ export function ThoughtRun({ set, mode, preview, onExit, exitLabel = "До сп�
   const asked = phase === "look" ? thoughtMissed(session, set) : part.questions.map((_, i) => i);
   const result = thoughtResult(session, set), placed = input.places.filter(p => p !== null).length;
 
-  useLayoutEffect(() => { heading.current?.focus(); }, [phase]);
+  useLayoutEffect(() => { startStep(heading.current); }, [phase]);
   useEffect(() => {
     if (!learner || saveState === "saved") return;
     try {

@@ -16,6 +16,7 @@ import { durationUk, whenUk } from "../ui/formatUk.ts";
 import { useSubScreen } from "../ui/useSubScreen.ts";
 import { Uk } from "./DiscoveryScreen.tsx";
 import type { R08Saving } from "./R08MissionScreen.tsx";
+import { startStep } from "../ui/stepStart.ts";
 
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 const placeUk = (s: TwiceSet) => places.find(p => p.id === s.place)?.title_uk ?? "";
@@ -171,7 +172,7 @@ export function TwiceRun({ set, mode, preview, onExit, exitLabel = "До спи�
   const [savedDue, setSavedDue] = useState<string | null>(null);
   const busy = useRef(false), heading = useRef<HTMLHeadingElement>(null);
   const { phase } = session, check = mode === "check", listening = phase === "first" || phase === "second";
-  useLayoutEffect(() => { heading.current?.focus(); }, [phase]);
+  useLayoutEffect(() => { startStep(heading.current); }, [phase]);
   useEffect(() => {
     if (!learner || saveState === "saved") return;
     try {

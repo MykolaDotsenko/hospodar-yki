@@ -11,6 +11,7 @@ import { PhotoFigure } from "../ui/PhotoFigure.tsx";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
 import { OwnTextLook } from "../ui/OwnTextLook.tsx";
+import { startStep } from "../ui/stepStart.ts";
 
 type Snap = { state: LearnerState; revision: number };
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
@@ -37,7 +38,7 @@ export function PhotoSituationRun({ entry, repository, snapshot, onSaved, onExit
   const busy = useRef(false);
   const heading = useRef<HTMLHeadingElement>(null);
   const v = situationView(s, item);
-  useLayoutEffect(() => { heading.current?.focus(); }, [s.phase]);
+  useLayoutEffect(() => { startStep(heading.current); }, [s.phase]);
   useEffect(() => {
     if (saveState === "saved") return;
     try {

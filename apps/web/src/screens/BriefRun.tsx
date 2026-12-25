@@ -18,6 +18,7 @@ import { Uk } from "./DiscoveryScreen.tsx";
 import type { R08Saving } from "./R08MissionScreen.tsx";
 import { OwnSpeechText } from "../ui/OwnSpeechText.tsx";
 import { voicesOfFolder } from "../content/readers.ts";
+import { startStep } from "../ui/stepStart.ts";
 
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 const RECORDINGS: [string, string, string] = ["запис", "записи", "записів"];
@@ -181,7 +182,7 @@ export function BriefRun({ set, mode, preview, onExit, exitLabel = "До спи�
   const briefs = briefsOf(set, session.mode), check = session.mode === "check", { phase } = session, at = briefAt(session), brief = briefs[at], answer = session.answers[at];
   const heardIt = sounded === at;
   const missed = answer && phase === "again" ? briefMissed(answer) : null;
-  useLayoutEffect(() => { heading.current?.focus(); }, [phase, at]);
+  useLayoutEffect(() => { startStep(heading.current); }, [phase, at]);
   useEffect(() => {
     if (!learner || saveState === "saved") return;
     try {

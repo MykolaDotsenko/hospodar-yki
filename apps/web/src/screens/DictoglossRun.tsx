@@ -8,7 +8,7 @@ import { TrustNote } from "../ui/TrustNote.tsx";
 import { Icon } from "../ui/icons.tsx";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 import { recordingNextTimeUk, recordingProblemUk, useRecordingProblem } from "../ui/recording.ts";
-import { backToRow } from "../ui/stepStart.ts";
+import { backToRow, startStep } from "../ui/stepStart.ts";
 
 type Snap = { state: LearnerState; revision: number };
 const JUDGE_UK: Record<DictoglossJudgement, string> = { most: "Майже все", main: "Головне", little: "Небагато" };
@@ -40,7 +40,7 @@ export function DictoglossRun({ lesson, cue, cueIndex, cueCount, audioUrl, repos
   const rec = useRecordingProblem(audioUrl);
   const blocked = rec.problem === "unsupported" || rec.problem === "offline_missing";
   const heading = useRef<HTMLHeadingElement>(null);
-  useLayoutEffect(() => { heading.current?.focus(); }, [s.phase]);            // each step starts at its heading, like every other run
+  useLayoutEffect(() => { startStep(heading.current); }, [s.phase]);            // each step starts at its heading, like every other run
   // After the segment the learner is back at the row of the listen button (it was off while the segment sounded).
   const listenRow = useRef<HTMLDivElement>(null), listenButton = useRef<HTMLButtonElement>(null), sounded = useRef(false);
   useEffect(() => {

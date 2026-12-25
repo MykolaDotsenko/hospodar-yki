@@ -18,6 +18,7 @@ import { Uk } from "./DiscoveryScreen.tsx";
 import type { R08Saving } from "./R08MissionScreen.tsx";
 import { OwnSpeechText } from "../ui/OwnSpeechText.tsx";
 import { voicesOfFolder } from "../content/readers.ts";
+import { startStep } from "../ui/stepStart.ts";
 
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 /** A story takes a minute or two; a take is cut off after three minutes and heard only in this tab. */
@@ -217,7 +218,7 @@ export function ToldRun({ set, mode, preview, onExit, exitLabel = "До спис
   const busy = useRef(false);
   const heading = useRef<HTMLHeadingElement>(null);
   const { phase, story, gaps, check, order, tenses } = { phase: session.phase, story: set.story, gaps: tensesOf(set, session.mode), check: session.mode === "check", order: session.order, tenses: session.tenses };
-  useLayoutEffect(() => { heading.current?.focus(); }, [phase]);
+  useLayoutEffect(() => { startStep(heading.current); }, [phase]);
   useEffect(() => {
     if (!learner || saveState === "saved") return;
     try {

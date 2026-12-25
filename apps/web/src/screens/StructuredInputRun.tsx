@@ -11,6 +11,7 @@ import { whenUk } from "../ui/formatUk.ts";
 import { OwnTextLook } from "../ui/OwnTextLook.tsx";
 import { Highlighted, Uk } from "./DiscoveryScreen.tsx";
 import type { R08Saving } from "./R08MissionScreen.tsx";
+import { startStep } from "../ui/stepStart.ts";
 
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 export const meaningUk = (m: InputMeaning) => `${m.right} з ${m.of}${m.byEar > 0 ? ` (на слух — ${m.byEar})` : ""}`;
@@ -95,7 +96,7 @@ export function StructuredInputRun({ set, mode, byEar, preview, onExit, exitLabe
   const at = inputAt(session), item = items[at];
   const audio = item ? inputAudio(set.id, session.mode, at) : null;
   const heardOnly = byEar && audio !== null && shown !== at;
-  useLayoutEffect(() => { heading.current?.focus(); }, [session.phase, at]);
+  useLayoutEffect(() => { startStep(heading.current); }, [session.phase, at]);
   useEffect(() => {
     if (!learner || saveState === "saved") return;
     try {

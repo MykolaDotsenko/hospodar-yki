@@ -8,6 +8,7 @@ import { countUk, whenUk } from "../ui/formatUk.ts";
 import { OwnTextLook } from "../ui/OwnTextLook.tsx";
 import { Highlighted, Uk } from "./DiscoveryScreen.tsx";
 import type { R08Saving } from "./R08MissionScreen.tsx";
+import { startStep } from "../ui/stepStart.ts";
 
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 /** What the sentence would be compared by: capitals, stops and commas aside. */
@@ -113,7 +114,7 @@ export function LinkRun({ set, mode, preview, onExit, exitLabel = "До спис
   const at = asked || keyed ? linkAt(session) : -1, pair = pairs[at], answer = session.answers[at];
   const left = linkLeft(session), result = linkResult(session);
   const unchanged = phase === "repair" && !!answer && same(input, answer.answer);
-  useLayoutEffect(() => { heading.current?.focus(); }, [phase, at]);
+  useLayoutEffect(() => { startStep(heading.current); }, [phase, at]);
   useEffect(() => {
     if (!learner || saveState === "saved") return;
     try {

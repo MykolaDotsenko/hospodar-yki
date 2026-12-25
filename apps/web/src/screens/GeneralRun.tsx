@@ -14,6 +14,7 @@ import { useSubScreen } from "../ui/useSubScreen.ts";
 import { Uk } from "./DiscoveryScreen.tsx";
 import type { R08Saving } from "./R08MissionScreen.tsx";
 import { cap, OwnText, wordsIn } from "./taskRun.tsx";
+import { startStep } from "../ui/stepStart.ts";
 
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 const BLANK: GeneralInput = { text: "", picked: [] };
@@ -184,7 +185,7 @@ export function GeneralRun({ set, mode, preview, onExit, exitLabel = "До сп�
   // A right sentence leads straight on; what it was, and why, is said above the next one.
   const done = [...session.answers.map((a, i) => ({ at: i, answer: a.answer, verdict: a.verdict })), ...session.again].pop();
   const came = !check && done?.verdict === "match" && events[events.length - 1]?.type !== "CONTINUE" ? { ...done, item: items[done.at]! } : null;
-  useLayoutEffect(() => { heading.current?.focus(); }, [phase, at]);
+  useLayoutEffect(() => { startStep(heading.current); }, [phase, at]);
   useEffect(() => {
     if (!learner || saveState === "saved") return;
     try {

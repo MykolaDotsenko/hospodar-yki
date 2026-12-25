@@ -14,6 +14,7 @@ import { SpokenForms } from "../ui/SpokenForms.tsx";
 import { countUk, whenUk } from "../ui/formatUk.ts";
 import { useSubScreen } from "../ui/useSubScreen.ts";
 import { OwnTextLook } from "../ui/OwnTextLook.tsx";
+import { startStep } from "../ui/stepStart.ts";
 
 type Snap = { state: LearnerState; revision: number };
 export interface DiscoverySaving { repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onNext: (() => void) | null; onMission?: (id: string) => void }
@@ -197,7 +198,7 @@ export function DiscoveryRun({ set, mode, preview, onExit, exitLabel = "До с�
   const check = session.mode === "check";
   const register = set.kind === "register";
   const heard = (set.heard_in ?? []).flatMap(id => pictureMissions.find(m => m.lesson.lesson_id === id) ?? []);
-  useLayoutEffect(() => { heading.current?.focus(); }, [session.phase]);
+  useLayoutEffect(() => { startStep(heading.current); }, [session.phase]);
   useEffect(() => {
     if (!learner || saveState === "saved") return;
     try {

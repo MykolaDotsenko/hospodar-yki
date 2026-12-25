@@ -18,6 +18,7 @@ import { GlossBox, useWordGlosses } from "../ui/WordGlosses.tsx";
 import { Highlighted, Uk } from "./DiscoveryScreen.tsx";
 import type { R08Saving } from "./R08MissionScreen.tsx";
 import { cap, OwnText } from "./taskRun.tsx";
+import { startStep } from "../ui/stepStart.ts";
 
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 const nums = (xs: readonly number[]) => xs.map(i => i + 1).join(", ");
@@ -186,7 +187,7 @@ export function ViewsRun({ set, mode, preview, onExit, exitLabel = "До спи�
   const asked = phase === "look" ? viewMissed(session, set) : part.statements.map((_, i) => i);
   const result = viewResult(session, set);
 
-  useLayoutEffect(() => { heading.current?.focus(); }, [phase, at]);
+  useLayoutEffect(() => { startStep(heading.current); }, [phase, at]);
   useEffect(() => {
     if (!learner || saveState === "saved") return;
     try {

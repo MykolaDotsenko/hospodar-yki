@@ -21,6 +21,7 @@ import { StemReread, StemRun } from "./StemRun.tsx";
 import { LinkReread, LinkRun } from "./LinkRun.tsx";
 import { PartsReread, WordPartsRun } from "./WordPartsRun.tsx";
 import { voicesOfFolder } from "../content/readers.ts";
+import { startStep } from "../ui/stepStart.ts";
 
 type Snap = { state: LearnerState; revision: number };
 /** A learner run saves through the ordinary mission store; a reviewer preview has none and records nothing. */
@@ -340,7 +341,7 @@ export function R08MissionScreen({ task: base, preview, onExit, saving }: { task
   const returnsNew = !!card && (r08SentenceNow(base, learnerR08Sentences, saved!.attempts, card, new Date(`${card.due}T12:00:00`))?.n ?? 0) !== (task.sentence_n ?? 0);
   // The editor's cause of a wrong form; the research code (M01…M04) is for reviewers only, never a learner's label.
   const cause = (f: keyof typeof R08_FAMILY_UK) => preview ? R08_FAMILY_UK[f] : R08_FAMILY_UK[f].replace(/ \(M\d+\)/, "");
-  useLayoutEffect(() => { heading.current?.focus(); }, [session.phase]);
+  useLayoutEffect(() => { startStep(heading.current); }, [session.phase]);
   useEffect(() => {
     if (!learner || saveState === "saved") return;
     try {

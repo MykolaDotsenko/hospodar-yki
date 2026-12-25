@@ -17,6 +17,7 @@ import { GlossBox, useWordGlosses } from "../ui/WordGlosses.tsx";
 import { Uk } from "./DiscoveryScreen.tsx";
 import type { R08Saving } from "./R08MissionScreen.tsx";
 import { cap } from "./taskRun.tsx";
+import { startStep } from "../ui/stepStart.ts";
 
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 /** A place cut out of running speech ends where its last word ends. */
@@ -179,7 +180,7 @@ export function FastRun({ set, mode, preview, onExit, exitLabel = "До спис
   // The stops of the first passage are counted apart from those of the second one.
   const inPlace = !check && at >= FAST_STOPS, n = inPlace ? at - FAST_STOPS + 1 : at + 1, of = check ? stops.length : inPlace ? stops.length - FAST_STOPS : FAST_STOPS;
 
-  useLayoutEffect(() => { heading.current?.focus(); }, [phase, at]);
+  useLayoutEffect(() => { startStep(heading.current); }, [phase, at]);
   useEffect(() => {
     if (!learner || saveState === "saved") return;
     try {

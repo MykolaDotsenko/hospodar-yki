@@ -9,6 +9,7 @@ import { OwnTextLook } from "../ui/OwnTextLook.tsx";
 import { PlaceBuilder, PlaceFigure, PlaceWords, relationFi } from "../ui/PlaceBuilder.tsx";
 import { Highlighted, Uk } from "./DiscoveryScreen.tsx";
 import type { R08Saving } from "./R08MissionScreen.tsx";
+import { startStep } from "../ui/stepStart.ts";
 
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 /** What the pair starts from: the dictionary form (kauppa → kaupassa), in a government set the verb and its question (pitää mistä? → kahvista). */
@@ -129,7 +130,7 @@ export function StemRun({ set, mode, preview, onExit, exitLabel = "До спис
   const asked = phase === "word" || phase === "repair" || phase === "again", keyed = phase === "key" || phase === "again_key";
   const at = asked || keyed ? stemAt(session) : -1, word = words[at], answer = session.answers[at];
   const left = stemLeft(session), result = stemResult(session, set), cards = phase === "word" && placeCards(set, session.mode, at);
-  useLayoutEffect(() => { heading.current?.focus(); }, [phase, at]);
+  useLayoutEffect(() => { startStep(heading.current); }, [phase, at]);
   useEffect(() => {
     if (!learner || saveState === "saved") return;
     try {

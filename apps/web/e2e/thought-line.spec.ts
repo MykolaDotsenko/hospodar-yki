@@ -167,3 +167,22 @@ test("the preparation page of the reading part leads to the exercise as a level-
   await expect(page.getByLabel(part.moves[0]!.uk, { exact: true })).toBeFocused();                       // back to the very place
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
+
+test("a new step starts at its heading on a phone also in a browser that does not scroll to what gets the focus (R10-02)", async ({ page }) => {
+  // WebKit left the learner in the middle of the text here once: the page must move by itself, not by `focus()`.
+  await page.addInitScript(() => {
+    const focus = HTMLElement.prototype.focus;
+    HTMLElement.prototype.focus = function () { focus.call(this, { preventScroll: true }); };
+  });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("./");
+  await page.getByTestId("nav-yki").click();
+  await page.getByTestId("yki-reading").click();
+  await page.getByTestId("yki-step-thought").click();
+  for (let i = 0; i < 5; i++) await choose(page, part.questions[i]!, i);
+  expect(await page.evaluate(() => scrollY)).toBeGreaterThan(800);                                       // really low on the page
+  await press(page, "Далі: абзаци");
+  await expect(page.locator("main h1")).toBeFocused();
+  await expect(page.locator("main h1")).toBeInViewport({ ratio: 1 });
+  await expect(page.getByTestId("pane-jump")).toHaveText("До описів · розставлено 0 з 5");
+});

@@ -14059,6 +14059,10 @@
         {
           "file": "apps/web/e2e/step-focus.spec.ts",
           "contains": "a field touched the moment a new step appears keeps the focus and the typed text: the step puts the focus on its heading as it is drawn, never after the learner has already acted"
+        },
+        {
+          "file": "apps/web/e2e/thought-line.spec.ts",
+          "contains": "a new step starts at its heading on a phone also in a browser that does not scroll to what gets the focus (R10-02)"
         }
       ],
       "gap": "The browser's and the phone's Back/Forward move between the app's own screens (each screen change is a history entry that names only the screen — no learner text; Back returns to where the learner left a screen, focus on its heading). Inside one screen Back does not step back through its own states: from a text opened from a list it returns to the screen before the list, not to the list. Where the learner is after an action is one rule (apps/web/src/ui/stepStart.ts, useSubScreen.ts): a card, lesson, mission, text or recording opened from a list starts at its top with its heading in focus, and the list comes back at the row it was opened from; inside a step the focus follows what the action brought (the comparison, the next step's first line, the next question) without moving the page, instead of falling to <body> — and never onto a control, so a second Enter or Space starts nothing (a control that came instead is one Tab away, through its row; only the pressed control itself, switched off for under five seconds, gets the focus back); a screen whose heading arrives after its content loads still gets the focus on it. In the EXAM rehearsal saving never takes the focus: before, the heading took it at every autosave, so typing stopped after each thinking pause in a writing task and a choice low on a long task threw the page to its top. The exam's «delete the recording?» opens with the focus on «Peruuta» and the notice takes it after a deletion. Screen reader (TalkBack/VoiceOver) and real devices not tested."
