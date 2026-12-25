@@ -1,8 +1,8 @@
 import { Suspense, useEffect, useRef, useState, type FormEvent } from "react";
-import { addDiagnostic, glossMarks, localDate, markedWord, myPhrases, myWords, argumentMapPlan, readArgumentMap, ARGUMENT_MAP_SLOTS, ARGUMENT_NODE_MAX_CHARS, type ArgumentMap, completePractice, hasOwnCue, practiceSeenBefore, spacedOutcome, type SpacedOutcome, practiceDraft, restorePracticeDraft, isSpacedKind, nextPracticeCard, practiceDue, practiceReducer, practicePreview, practiceView, startPractice, stepUpFor, hasInterlocutorLadder, PRACTICE_MAX_CHARS, OWN_CUE_MAX_CHARS,
+import { addDiagnostic, asksMeaning, glossMarks, localDate, markedWord, myPhrases, myWords, argumentMapPlan, readArgumentMap, ARGUMENT_MAP_SLOTS, ARGUMENT_NODE_MAX_CHARS, type ArgumentMap, completePractice, hasOwnCue, practiceSeenBefore, spacedOutcome, type SpacedOutcome, practiceDraft, restorePracticeDraft, isSpacedKind, nextPracticeCard, practiceDue, practiceReducer, practicePreview, practiceView, startPractice, stepUpFor, hasInterlocutorLadder, PRACTICE_MAX_CHARS, OWN_CUE_MAX_CHARS,
   type LearnerState, type PracticeCard, type PracticeEvent, type PracticeJudgement, type PracticeKind, type PracticeLine, type PracticeSession, knownTaskIds } from "@hospodar/domain";
 import { PRACTICE_KINDS, groupLabel, groupName, groupNote, practiceCards } from "../content/practice.ts";
-import { isMarkedKind, PHRASE_KIND, spacedCards, WORD_KIND } from "../content/words.ts";
+import { cardToday, isMarkedKind, PHRASE_KIND, spacedCards, WORD_KIND } from "../content/words.ts";
 import { PhraseList, PhrasesScheduled } from "../ui/PhraseList.tsx";
 import { dateUk, daysUk } from "../ui/formatUk.ts";
 import { illustrations } from "../content/media.ts";
@@ -27,6 +27,8 @@ import { OwnTextLook } from "../ui/OwnTextLook.tsx";
 const ThreeTellings = lazyPart(() => import("./ThreeTellings.tsx").then(m => m.ThreeTellings), () => <p className="muted" role="status">Вправу «Тричі розповісти» не вдалося завантажити. Перевір з'єднання й відкрий картку ще раз.</p>);
 type Snap = { state: LearnerState; revision: number };
 const JUDGE_UK: Record<PracticeJudgement, string> = { same: "Те саме за змістом", partly: "Частково", different: "Інакше" };
+/** A word written into its sentence is compared letter by letter, not by meaning. */
+const JUDGE_WORD_UK: Record<PracticeJudgement, string> = { same: "Так, точно", partly: "Майже", different: "Ні" };
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 /** An own spoken answer to a practice card: a short reaction or opinion, cut off after two minutes. */
 const OWN_ANSWER_MAX_MS = 120_000;
@@ -39,7 +41,8 @@ const OWN_ANSWER_MAX_MS = 120_000;
 export function PracticeScreen({ repository, snapshot, onSaved, onHome, initialCardId, back, run }: { repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onHome: () => void; initialCardId?: string | null;
   /** Opened as a step of «Курс за темами»: `run` names the step's cards, taken one after another; leaving goes back to the unit. */
   back?: { label: string; go: () => void }; run?: readonly string[] }) {
-  const start = spacedCards.find(c => c.id === initialCardId) ?? null;    // opened from a place or from the session plan
+  const facing = (c: PracticeCard): PracticeCard => cardToday(c, snapshot.state.cards[c.id], localDate(), readPracticeDrafts()[c.id] ?? null);   // COG-09: understood on one return, said on the next
+  const [start] = useState(() => { const c = spacedCards.find(x => x.id === initialCardId); return c ? facing(c) : null; });    // opened from a place or from the session plan
   const [kind, setKind] = useState<PracticeKind | null>(start?.kind ?? null);
   const [card, setCard] = useState<PracticeCard | null>(start);
   const [series, setSeries] = useState(initialCardId === SERIES_ID && seriesReady);   // «П'ять ситуацій поспіль»
@@ -56,7 +59,7 @@ export function PracticeScreen({ repository, snapshot, onSaved, onHome, initialC
   const [onlyNew, setOnlyNew] = useState(false);
   const [voiceConsent, setVoiceConsent] = useState(false);              // own-voice consent: stays from card to card; takes do not
   const chooseKind = (k: PracticeKind | null) => { setKind(k); setTheme(""); setOnlyNew(false); };
-  const open = (c: PracticeCard | null) => { setCard(c); setRunId(n => n + 1); };
+  const open = (c: PracticeCard | null) => { setCard(c && facing(c)); setRunId(n => n + 1); };
   useSubScreen(series ? "series" : card ? `card:${card.id}` : kind ? `kind:${kind}` : "kinds", card || series ? runId : 0);   // a card starts at its top; the list returns to its row
 
   if (series) return <SeriesRun key={`series-${runId}`} repository={repository} snapshot={snapshot} onSaved={onSaved} onExit={() => setSeries(false)} onAgain={() => setRunId(n => n + 1)} />;
@@ -268,12 +271,13 @@ function PracticeRun({ card, review, repository, snapshot, onSaved, onNext, onLi
   }
   const meta = PRACTICE_KINDS.find(k => k.kind === card.kind) ?? (card.kind === "phrase" ? PHRASE_KIND : WORD_KIND);
   // A word marked in a text: the own answer is its meaning in Ukrainian; the gloss is the «model» (words.ts).
-  const word = card.kind === "word";
+  const word = card.kind === "word", inUk = asksMeaning(card);               // inUk: the first answer is a meaning
   const asked = markedWord(card) ?? "";
   const planning = card.kind === "opinion";                                // pre-task planning only before a monologue
   const routeSteps = card.kind === "paraphrase" ? ["Твій вибір", "Пояснення", "Своїми словами", "Нова ситуація"]
     : card.kind === "time" ? ["Твій вибір", "Пояснення", "Нова ситуація"]
-    : word ? ["Твоє значення", "Переклад", "Нове речення"]
+    : inUk ? ["Твоє значення", "Переклад", word ? "Нове речення" : "Нова ситуація"]
+    : word ? ["Твоє слово", "Слово", "Нове речення"]
     : planning ? ["План і відповідь", "Зразок", "Нова ситуація"] : ["Твоя відповідь", "Зразок", "Нова ситуація"];
   // The optional plan shares the first step with the answer, so a skipped plan is never announced as "done".
   const routeIndex = card.kind === "paraphrase" ? { plan: 0, attempt: 0, reveal: 1, recall: 2, transfer: 3, done: 4 }[s.phase]
@@ -292,7 +296,8 @@ function PracticeRun({ card, review, repository, snapshot, onSaved, onNext, onLi
       <TrustNote of={card} />
       {kept && !saved && <p className="feedback" role="status" data-testid="practice-restored">Незавершену картку відновлено з цього пристрою{kept.session.phase !== "attempt" ? " — твоя перша відповідь лишилася такою, як була" : ""}.</p>}
       {draftError && <p className="feedback warn" role="alert">{draftError}</p>}
-      {review && s.phase === "attempt" && <p className="muted">{word ? "Згадай значення сам(а): переклад з'явиться після твоєї відповіді." : "Повторення: згадай без зразка."}</p>}
+      {review && s.phase === "attempt" && <p className="muted">{card.turned ? (inUk ? "Цього разу спершу зрозумій фразу. Наступного повторення скажеш її фінською сам(а)." : "Минулого разу ти зрозумів(ла) це слово. Тепер напиши його сам(а).")
+        : inUk ? "Згадай значення сам(а): переклад з'явиться після твоєї відповіді." : "Повторення: згадай без зразка."}</p>}
       {v.prompt.length > 0 && <Lines lines={v.prompt} />}
 
       {s.phase === "plan" && v.planFrame_uk && (
@@ -342,10 +347,11 @@ function PracticeRun({ card, review, repository, snapshot, onSaved, onNext, onLi
             </fieldset>
           ) : (
             <>
-              <label className="field" htmlFor="pr-first">{word ? <>Що означає «<span lang="fi">{asked}</span>» у цьому реченні? Напиши українською, своїми словами (без оцінки)</>
+              <label className="field" htmlFor="pr-first">{inUk ? <>Що означає {word ? <>«<span lang="fi">{asked}</span>» у цьому реченні</> : "ця фраза"}? Напиши українською, своїми словами (без оцінки)</>
+                : word ? "Яке фінське слово пропущено? Напиши його так, як треба в реченні (без оцінки)"
                 : card.kind === "phrase" ? "Скажи фразу вголос і запиши її фінською (без оцінки)" : card.attemptSkill === "speaking" ? "Скажи вголос і запиши свої репліки фінською (без оцінки)" : "Твоя відповідь фінською (без зразка, без оцінки)"}</label>
-              <textarea id="pr-first" className="answer" lang={word ? "uk" : "fi"} rows={3} maxLength={PRACTICE_MAX_CHARS} value={value} onChange={e => setValue(e.target.value)} />
-              {!word && <FinnishLetters target="pr-first" />}
+              <textarea id="pr-first" className="answer" lang={inUk ? "uk" : "fi"} rows={3} maxLength={PRACTICE_MAX_CHARS} value={value} onChange={e => setValue(e.target.value)} />
+              {!inUk && <FinnishLetters target="pr-first" />}
               {card.attemptSkill === "speaking" && (
                 <OwnTakeRecorder consent={voiceConsent} onConsent={onVoiceConsent} url={take} onUrl={setTake} maxMs={OWN_ANSWER_MAX_MS}
                   audioLabel="Твій запис відповіді" deniedHint="Скажи вголос без запису й запиши текстом."
@@ -355,13 +361,13 @@ function PracticeRun({ card, review, repository, snapshot, onSaved, onNext, onLi
           )}
           {error && <p className="feedback error" role="alert">{error}</p>}
           <div className="actions"><button type="submit" className="btn">Відповісти</button></div>
-          <p className="muted">Перша відповідь фіксується. {word ? "Переклад" : "Зразок"} з'явиться після неї. Можна зробити перерву: незавершена картка збережеться на цьому пристрої й продовжиться з того самого місця{v.canPlan || s.plan !== undefined ? " (власний план не зберігається — картку з планом краще завершити за раз)" : ""}.</p>
+          <p className="muted">Перша відповідь фіксується. {inUk ? "Переклад" : word ? "Слово" : "Зразок"} з'явиться після неї. Можна зробити перерву: незавершена картка збережеться на цьому пристрої й продовжиться з того самого місця{v.canPlan || s.plan !== undefined ? " (власний план не зберігається — картку з планом краще завершити за раз)" : ""}.</p>
         </form>
       )}
 
       {s.phase === "reveal" && v.reveal && (
         <>
-          <p><strong>Твоя відповідь:</strong> <span lang={word ? "uk" : "fi"}>{v.first}</span></p>
+          <p><strong>Твоя відповідь:</strong> <span lang={inUk ? "uk" : "fi"}>{v.first}</span></p>
           {v.plan && <PlanBack plan={v.plan} />}
           {v.key_fi !== null && <p className="feedback" role="status"><strong>{v.correct ? (review ? "Згадано на повторенні" : "Правильно з першої спроби") : "Ще не так"}</strong> · <span lang="fi">{v.key_fi}</span></p>}
           <Lines lines={v.reveal} />
@@ -388,16 +394,17 @@ function PracticeRun({ card, review, repository, snapshot, onSaved, onNext, onLi
           })()}
           {v.needsJudgement && (
             <fieldset className="choices-set judge-set">
-              <legend>{word ? "Твоє пояснення передає те саме значення, що й переклад?" : "Твоя відповідь передає те саме, що й зразок?"} <span className="muted">(оцінюєш ти — це не бал)</span></legend>
+              <legend>{inUk ? "Твоє пояснення передає те саме значення, що й переклад?" : word ? "Ти написав(ла) те саме слово в тій самій формі?" : "Твоя відповідь передає те саме, що й зразок?"} <span className="muted">(оцінюєш ти — це не бал)</span></legend>
               <div className="actions">
               {(Object.keys(JUDGE_UK) as PracticeJudgement[]).map(j => (
-                <button key={j} type="button" className="btn secondary" aria-pressed={v.judged === j} onClick={() => step({ type: "JUDGE", judgement: j })}>{JUDGE_UK[j]}</button>
+                <button key={j} type="button" className="btn secondary" aria-pressed={v.judged === j} onClick={() => step({ type: "JUDGE", judgement: j })}>{(word && !inUk ? JUDGE_WORD_UK : JUDGE_UK)[j]}</button>
               ))}
             </div>
             </fieldset>
           )}
-          {v.needsJudgement && <p className="muted">{word ? "Це самооцінка, не автоматична перевірка: те саме значення можна сказати різними словами."
-            : "Це самооцінка, не автоматична перевірка: правильних варіантів фінською буває кілька."}{isSpacedKind(card) && ` Якщо «частково» чи «інакше» — ${word ? "слово повернеться завтра" : hasOwnCue(card) ? "фраза повернеться" : "завдання повернеться"} на повторення (1, 3, 7, 14, 30 днів).`}</p>}
+          {v.needsJudgement && <p className="muted">{inUk ? "Це самооцінка, не автоматична перевірка: те саме значення можна сказати різними словами."
+            : word ? "Це самооцінка, не автоматична перевірка: порівняй кожну літеру, крапки над ä та ö теж."
+            : "Це самооцінка, не автоматична перевірка: правильних варіантів фінською буває кілька."}{isSpacedKind(card) && ` Якщо ${word && !inUk ? "«майже» чи «ні»" : "«частково» чи «інакше»"} — ${word ? "слово повернеться завтра" : hasOwnCue(card) ? "фраза повернеться" : "завдання повернеться"} на повторення (1, 3, 7, 14, 30 днів).`}</p>}
           {offerCue && (
             <div className="own-cue-step">
               <label className="field" htmlFor="pr-cue">Своя зачіпка для пам'яті (за бажанням)</label>
@@ -446,7 +453,7 @@ function PracticeRun({ card, review, repository, snapshot, onSaved, onNext, onLi
 
       {saved && <p className="feedback" role="status"><Icon name="ok" /> Картку збережено на цьому пристрої. Тексти — без оцінки.
         {outcome?.kind === "back_tomorrow" && (card.choice ? " Це завдання повторимо завтра: вибір не збігся з ключем."
-          : word ? " Це слово повторимо завтра: ти позначив(ла), що значення ще не згадуєш точно."
+          : word ? (inUk ? " Це слово повторимо завтра: ти позначив(ла), що значення ще не згадуєш точно." : " Це слово повторимо завтра: ти позначив(ла), що ще не пишеш його точно.")
           : hasOwnCue(card) ? " Цю фразу повторимо завтра: ти позначив(ла), що ще не згадуєш її точно."
           : " Це завдання повторимо завтра: ти позначив(ла), що твоя відповідь відрізняється.")}
         {outcome?.kind === "next_in" && ` Наступне повторення — через ${daysUk(outcome.days)}.`}

@@ -2140,18 +2140,26 @@
       "id": "COG-09",
       "source": "research/pedagogy/27-cognitive-memory-attention-psychology-2026-10.md",
       "summary": "Alternate FI→meaning comprehension and situation→FI production",
-      "status": "PARTIAL",
+      "status": "ENFORCED",
       "evidence": [
         {
-          "file": "apps/web/e2e/listening.spec.ts",
-          "contains": "IV-REQ-04: learner-started audio first; no text or key before answering; keys then transcript+subtitles; scored"
+          "file": "packages/domain/test/both-ways.test.ts",
+          "contains": "both ways: every return changes the direction, a miss starts from understanding again, and the longest interval asks the learner to say it"
         },
         {
-          "file": "apps/web/e2e/picture-mission.spec.ts",
-          "contains": "IV-REQ-06 picture mission: unassisted first, models + Ukrainian gloss only after, transfer without photo or translation; ungraded"
+          "file": "packages/domain/test/both-ways.test.ts",
+          "contains": "both ways: every phrase of the banks turns into a valid card that shows the Finnish and keeps its meaning for after the answer; rektio never turns"
+        },
+        {
+          "file": "packages/domain/test/both-ways.test.ts",
+          "contains": "both ways: «Мій словник» follows the same rule, with a text and by ear"
+        },
+        {
+          "file": "apps/web/e2e/reaction-series.spec.ts",
+          "contains": "set phrases marked while looking back return the next day to be understood and the day after to be said from the meaning; compared by the learner, ungraded"
         }
       ],
-      "gap": "Both directions exist in separate missions; no deliberate alternation in scheduling."
+      "note": "Words and set phrases only; in rektio, form and tense tasks the form itself is the question. The rule follows one small study of word pairs with a one-day outcome; it is not a measured effect of this app."
     },
     {
       "id": "COG-10",
@@ -17501,7 +17509,7 @@
         },
         {
           "file": "apps/web/e2e/reaction-series.spec.ts",
-          "contains": "set phrases marked while looking back return the next day: asked from the meaning, compared by the learner, used in an own situation; ungraded"
+          "contains": "set phrases marked while looking back return the next day to be understood and the day after to be said from the meaning; compared by the learner, ungraded"
         },
         {
           "file": "apps/web/src/content/lexicon.test.ts",

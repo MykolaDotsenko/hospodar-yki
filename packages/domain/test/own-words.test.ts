@@ -74,7 +74,7 @@ describe("«Мій словник»: adding a word", () => {
 });
 
 describe("«Мій словник»: learning (spaced-retrieval, COG-01, COG-08)", () => {
-  it("recognition first, writing the word from the second step of the schedule on; the learner may choose either", () => {
+  it("recognition first, writing the word on its next return, then in turn; the learner may choose either", () => {
     expect(taskOf(study("talo"), "learn")).toBe("meaning");
     expect(taskOf(study("talo", "дім", { stage: 1 }), "learn")).toBe("write");
     expect(taskOf(study("talo", "дім", { stage: 4 }), "cards")).toBe("meaning");

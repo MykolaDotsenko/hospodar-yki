@@ -6,7 +6,7 @@
  * published sets, so it has none today, and a text an EXAM rehearsal uses carries no glosses at all. A card is served
  * only once the learner has marked its word (it is in their schedule); the cards are never a list to drill.
  */
-import { validatePracticeCard, wordCard, type PracticeCard } from "@hospodar/domain";
+import { cardForReturn, validatePracticeCard, wordCard, type PracticeCard } from "@hospodar/domain";
 import { readingGlossSet, readingGlossStatus, readingItems } from "./reading.ts";
 import { builtFrom } from "./release.ts";
 import { glossesFor, listeningLessons, mediaFor } from "./listening.ts";
@@ -31,6 +31,11 @@ export const wordCards = built as PracticeCard[];
 /** Everything the 1/3/7/14/30 schedule may serve: the practice banks and the learner's marked words and set phrases. */
 export const spacedCards: PracticeCard[] = [...practiceCards, ...wordCards, ...phraseCards];
 if (new Set(spacedCards.map(c => c.id)).size !== spacedCards.length) throw new Error("two review cards share an id");
+/** The card as it comes back today, understood on one return and said on the next (COG-09); its draft note stays that of the stored card. */
+export const cardToday = (card: PracticeCard, ...at: [Parameters<typeof cardForReturn>[1], string, Parameters<typeof cardForReturn>[3]]): PracticeCard => {
+  const facing = cardForReturn(card, ...at);
+  return facing === card ? card : builtFrom(facing, card);
+};
 /** How «Практика» names the learner's own marked words (not a bank of its own: listed only once a word is marked). */
 export const WORD_KIND = { kind: "word" as const, title: "Мої слова",
   about: "Слова, які ти позначив(ла) під час читання, аудіювання чи фото-місії: згадай значення в реченні, потім ужий слово у власному реченні. Ці самі слова є в «Моєму словнику», розклад спільний." };

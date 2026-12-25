@@ -19,6 +19,7 @@
  * Pure and framework independent: storage and pictures live in apps/web.
  */
 import { INTERVAL_DAYS, localDate, updateCard, type Card, type LocalDate } from "./learner.ts";
+import { directionAt } from "./bothWays.ts";
 import { glossBaseParts } from "./words.ts";
 import type { PracticeCard } from "./practice.ts";
 
@@ -252,10 +253,10 @@ export type WordTask = "meaning" | "write" | "name" | "hear" | "dictate";
 export type WordMode = "learn" | "cards" | "write" | "photo" | "hear";
 /** Tasks whose answer stays in the learner's head: the learner compares it and says how it went. */
 export const selfJudged = (task: WordTask): boolean => task === "meaning" || task === "hear";
-/** «Вчити» and «На слух»: first recognise the word, from the second step of the schedule on produce it. */
+/** «Вчити» and «На слух»: the word is understood, on its next return produced, then understood again (bothWays.ts). */
 export const taskOf = (w: Pick<StudyWord, "card">, mode: WordMode): WordTask =>
   mode === "cards" ? "meaning" : mode === "write" ? "write" : mode === "photo" ? "name"
-    : mode === "hear" ? (w.card.stage >= 1 ? "dictate" : "hear") : w.card.stage >= 1 ? "write" : "meaning";
+    : mode === "hear" ? (directionAt(w.card.stage) === "say" ? "dictate" : "hear") : directionAt(w.card.stage) === "say" ? "write" : "meaning";
 
 /** By ear, a word that already came back once is asked in a sentence it was not learned in, read by another voice, when there is one. */
 export const NEW_VOICE_FROM_STAGE = 2;

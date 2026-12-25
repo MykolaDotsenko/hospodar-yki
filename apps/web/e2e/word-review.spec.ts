@@ -96,6 +96,22 @@ test("words met in reading come back the next day: marked after the gloss (kept 
   await expect(page.getByText(/Сьогодні на повторення/)).toHaveCount(0);
   await page.getByTestId("my-words").click();
   await expect(page.getByRole("list", { name: "Мої слова" }).getByRole("button")).toContainText("наступне повторення 22.12.2026");
+
+  // Its next return asks the other way round (COG-09): the meaning is given, the word is written into the same sentence.
+  await page.clock.setFixedTime(new Date("2026-12-22T09:00:00+02:00"));
+  await page.goto("./");
+  await openTile(page, "nav-practice");
+  await page.getByRole("button", { name: "Повторити" }).click();
+  await expect(page.locator(".skill-lines")).toContainText("збирається, зустрічається");
+  await expect(page.locator(".skill-lines")).toContainText("Ryhmä _____ keskiviikkoisin kello 17–18.30.");
+  await expect(page.locator("main")).not.toContainText(/kokoontu/);
+  await expect(page.locator("#pr-first")).toHaveAttribute("lang", "fi");
+  await expect(page.locator(".draft-note")).toHaveCount(0);
+  expect(await serious(page)).toEqual([]);
+  await page.getByLabel(/Яке фінське слово пропущено/).fill("kokoontuu");
+  await page.getByRole("button", { name: "Відповісти" }).click();
+  await expect(page.locator(".skill-lines").last()).toContainText("Ryhmä kokoontuu keskiviikkoisin");
+  await expect(page.getByText("Ти написав(ла) те саме слово в тій самій формі?")).toBeVisible();
 });
 
 test("a word met in a listening transcript: marked in the review after the own answers, kept over a reload, back the next day as a sentence from the recording", async ({ page }) => {
