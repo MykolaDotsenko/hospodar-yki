@@ -658,6 +658,7 @@ html[data-mode="exam"] .panel.exam .eyebrow { color: var(--navy); }
 .check-right { padding: var(--space-xs) 0; }
 .check-right strong { font-size: 1.1rem; }
 .check-list > li:not([data-state="open"]) .cue-own .learning-cue { text-decoration: line-through; }
+.repair-example { display: block; margin: var(--space-xs) 0; }
 .own-flow, .criteria-look { margin: var(--space-base) 0; border-top: 1px solid var(--stroke); border-bottom: 1px solid var(--stroke); padding: var(--space-xs) 0; }
 .own-flow > summary, .criteria-look > summary { cursor: pointer; font-weight: 700; color: var(--navy); min-height: 44px; display: list-item; padding: var(--space-xs) 0; }
 .flow-list { list-style: none; padding: 0; margin: var(--space-xs) 0; }

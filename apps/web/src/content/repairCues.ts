@@ -71,6 +71,43 @@ export const CUE_READ_AGAINST: Readonly<Record<string, readonly string[]>> = Obj
   perfect_plural: ["b1-g-028", "b1-g-047"],
 });
 
+/**
+ * One worked example of each form on another word (LE-03: example → question → own): shown only while no task of the form has
+ * come out at the first try. `base` is the dictionary form, the brackets mark what became of it. No word of an example is asked
+ * for in the bank, so it never gives a key away.
+ */
+export interface RepairExample { base: string; fi: string; uk: string }
+const EXAMPLES: Readonly<Record<string, RepairExample>> = Object.freeze({
+  illatiivi: { base: "puisto", fi: "Lähdemme [puistoon].", uk: "Ми йдемо в парк." },
+  elatiivi: { base: "hotelli", fi: "Lähdemme [hotellista] aamulla.", uk: "Ми виїжджаємо з готелю вранці." },
+  inessiivi: { base: "kahvila", fi: "Istumme [kahvilassa].", uk: "Ми сидимо в кафе." },
+  allatiivi: { base: "sisko", fi: "Lähetän [siskolle] viestin.", uk: "Я надсилаю сестрі повідомлення." },
+  ablatiivi: { base: "tuoli", fi: "Nouse [tuolilta]!", uk: "Встань зі стільця!" },
+  rektio_partitiivi: { base: "koira", fi: "Etsimme [koiraa].", uk: "Ми шукаємо собаку." },
+  partitiivi: { base: "leipä", fi: "Meillä ei ole [leipää].", uk: "У нас немає хліба." },
+  imperfekti: { base: "odottaa", fi: "Eilen me [odotimme] junaa.", uk: "Учора ми чекали на поїзд." },
+  perfekti: { base: "oppia", fi: "Anna [on oppinut] paljon.", uk: "Анна багато чого навчилася." },
+  negation: { base: "muistaa", fi: "En [muista] nimeä.", uk: "Я не пам'ятаю імені." },
+  konditionaali: { base: "auttaa", fi: "Me [auttaisimme] sinua mielellämme.", uk: "Ми б охоче тобі допомогли." },
+  politeness: { base: "lainata", fi: "[Lainaisitko] minulle kynää?", uk: "Чи не позичиш мені ручку?" },
+  rektio_elatiivi: { base: "matka", fi: "Kerro [matkasta]!", uk: "Розкажи про подорож!" },
+  adessiivi: { base: "sohva", fi: "Kissa nukkuu [sohvalla].", uk: "Кіт спить на дивані." },
+  object: { base: "lippu", fi: "Ostan huomenna [lipun].", uk: "Завтра я куплю квиток." },
+  numerals: { base: "tuoli", fi: "Tarvitsemme neljä [tuolia].", uk: "Нам потрібні чотири стільці." },
+  plural: { base: "auto", fi: "Nämä [autot] ovat vanhoja.", uk: "Ці машини старі." },
+  necessity: { base: "Anna, levätä", fi: "[Annan] täytyy [levätä].", uk: "Анні треба відпочити." },
+  passive_past: { base: "rakentaa", fi: "Talo [rakennettiin] vuonna 1990.", uk: "Дім збудували 1990 року." },
+  past_negation: { base: "soittaa", fi: "He eivät [soittaneet] eilen.", uk: "Вони вчора не дзвонили." },
+  genetiivi: { base: "talo", fi: "Auto on [talon] takana.", uk: "Машина за будинком." },
+  verb_type_4: { base: "siivota", fi: "Me [siivoamme] lauantaisin.", uk: "Ми прибираємо щосуботи." },
+  verb_type_1: { base: "istua", fi: "Me [istumme] puistossa.", uk: "Ми сидимо в парку." },
+  kpt: { base: "odottaa", fi: "Minä [odotan] junaa.", uk: "Я чекаю на поїзд." },
+  plural_verb: { base: "odottaa", fi: "Vieraat [odottavat] taksia.", uk: "Гості чекають на таксі." },
+  perfect_plural: { base: "saapua", fi: "Vieraat ovat jo [saapuneet].", uk: "Гості вже приїхали." },
+});
+export const repairExampleFor = (grammarTag: string | null | undefined): RepairExample | null =>
+  grammarTag && Object.hasOwn(EXAMPLES, grammarTag) ? EXAMPLES[grammarTag]! : null;
+
 const FALLBACK = "Перечитай зміст усього речення: яку роль має пропуск? Перевір правило для цієї конструкції, потім спробуй ще раз.";
 
 export function repairQuestionFor(grammarTag: string | null | undefined): string {

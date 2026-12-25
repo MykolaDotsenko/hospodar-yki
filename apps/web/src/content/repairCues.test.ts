@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { exercises } from "./cloze.ts";
-import { coveredRepairTags, CUE_READ_AGAINST, repairQuestionFor } from "./repairCues.ts";
+import { coveredRepairTags, CUE_READ_AGAINST, repairExampleFor, repairQuestionFor } from "./repairCues.ts";
 
 /** Productive Finnish content remains S2_PENDING. Tests validate the release
  * boundary and content-type routing, not linguistic correctness or efficacy. */
@@ -44,6 +44,19 @@ describe("R03 / COG-05 contextual repair prompts", () => {
     expect(repairQuestionFor("konditionaali")).toMatch(/бажання/u);                   // «Ottaisin mielelläni …» is a wish, not a condition
     expect(repairQuestionFor("rektio_elatiivi")).toMatch(/вираз/u);                   // «Kiitos ___ (apu)!» depends on a noun
     expect(repairQuestionFor("plural")).toMatch(/якщо є прикметник/u);                // «Lapset menevät …» has no adjective
+  });
+  it("every form has one worked example on a word the bank never asks for, so it gives no key away (LE-03)", () => {
+    const words = (t: string) => t.toLocaleLowerCase("fi-FI").match(/\p{L}+/gu) ?? [], keys = new Set(exercises.flatMap(t => words(t.answer_fi)).filter(w => w.length > 3));
+    const bases = new Set(exercises.flatMap(t => words(/\(([^),]+)/.exec(t.prompt_fi)?.[1] ?? "")));
+    for (const tag of coveredRepairTags()) {
+      const e = repairExampleFor(tag)!;
+      expect(e, tag).not.toBeNull();
+      expect(e.fi, tag).toMatch(/\[[^\]]+\]/u);
+      expect(words(e.fi).filter(w => keys.has(w)), tag).toEqual([]);
+      expect(words(e.base).filter(w => bases.has(w)), tag).toEqual([]);
+    }
+    expect(repairExampleFor("unknown-new-tag")).toBeNull();
+    expect(repairExampleFor("__proto__")).toBeNull();
   });
   it("never guesses an error type for an unknown, empty or inherited tag", () => {
     const base = repairQuestionFor("unknown-new-tag");

@@ -134,6 +134,13 @@ test("exam bank form (speaking dialogue): every turn is its own task with the si
   await expect(page.locator('.answer-group[data-skill="speaking"] .answer-source')).toHaveText(["Завдання: Keskustelu: pöytävaraus puhelimessa", "Завдання: Tilanteet: bussissa, ystävän kanssa ja naapurin ovella"]);
   await expect(page.locator('.answer-group[data-skill="writing"] li')).toHaveCount(3);
   await expect(page.locator('.answer-group[data-skill="speaking"] li')).toHaveCount(9);
+  for (const [skill, n] of [["writing", 5], ["speaking", 7]] as const) {                    // R4-02: what each level expects, nothing to tick beside the results' own questions
+    const look = page.getByTestId(`criteria-${skill}`);
+    await look.locator("summary").click();
+    await expect(look.locator("li")).toHaveCount(n);
+    await expect(look.getByRole("radio")).toHaveCount(0);
+    await look.locator("summary").click();
+  }
   await expect(page.locator(".answer-group li").filter({ hasText: /Правильно|Неправильно|ключ:|приклад відповіді/ })).toHaveCount(0);
   await expect(page.getByTestId("exam-points").locator("[data-skill=writing]")).toContainText("2 завдання без відповіді");
 });

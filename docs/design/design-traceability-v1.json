@@ -1290,14 +1290,33 @@
       "id": "SENS-06",
       "source": "research/design/18-multisensory-learning-interface-evidence-2026-10.md",
       "summary": "Meaning-first feedback → small grammar highlight → fading",
-      "status": "PARTIAL",
+      "status": "ENFORCED",
       "evidence": [
         {
           "file": "apps/web/e2e/focus.spec.ts",
           "contains": "focus budget and orientation hold on every mission step"
+        },
+        {
+          "file": "packages/domain/test/help-level.test.ts",
+          "contains": "example → question → own: nothing right yet, something right, the form known and three in a row"
+        },
+        {
+          "file": "packages/domain/test/help-level.test.ts",
+          "contains": "the help comes back with a miss, and fades again only after three more"
+        },
+        {
+          "file": "apps/web/e2e/fading-help.spec.ts",
+          "contains": "fading help: with nothing right yet a miss brings a question and a worked example on another word"
+        },
+        {
+          "file": "apps/web/e2e/fading-help.spec.ts",
+          "contains": "fading help: when the last ones came out alone there is no help at first; one tap brings the question, and the new situation after it has none"
+        },
+        {
+          "file": "apps/web/src/content/repairCues.test.ts",
+          "contains": "every form has one worked example on a word the bank never asks for, so it gives no key away (LE-03)"
         }
-      ],
-      "gap": "Cue fading over repetitions not built"
+      ]
     },
     {
       "id": "SENS-07",
@@ -8018,9 +8037,25 @@
         {
           "file": "apps/web/e2e/writing-clinic.spec.ts",
           "contains": "IV-REQ-07 writing clinic: own draft first → spot issues → model after attempt → rewrite diff → new task without model, all ungraded"
+        },
+        {
+          "file": "packages/domain/test/help-level.test.ts",
+          "contains": "example → question → own: nothing right yet, something right, the form known and three in a row"
+        },
+        {
+          "file": "packages/domain/test/help-level.test.ts",
+          "contains": "the help comes back with a miss, and fades again only after three more"
+        },
+        {
+          "file": "apps/web/e2e/fading-help.spec.ts",
+          "contains": "fading help: with nothing right yet a miss brings a question and a worked example on another word"
+        },
+        {
+          "file": "apps/web/e2e/fading-help.spec.ts",
+          "contains": "fading help: when the last ones came out alone there is no help at first; one tap brings the question, and the new situation after it has none"
         }
       ],
-      "gap": "Model-after-attempt exists; systematic fading over repetitions not built (SENS-06)."
+      "gap": "In the grammar missions the help after a miss fades by the learner's own first answers: worked example → question → own try with the question a tap away; a miss brings it back. Listening, reading, writing and speaking tasks give the same help every time."
     },
     {
       "id": "LE-04",
@@ -11197,7 +11232,7 @@
       "id": "AC-49",
       "source": "docs/15-two-modes-skill-scopes.md",
       "summary": "Different help levels for novice/advanced without changing goals; help gone in transfer",
-      "status": "PARTIAL",
+      "status": "ENFORCED",
       "evidence": [
         {
           "file": "apps/web/e2e/picture-mission.spec.ts",
@@ -11206,9 +11241,24 @@
         {
           "file": "packages/domain/test/writing-clinic.test.ts",
           "contains": "spot → issues reports found/missed by sentence, then the model; model hidden again in transfer"
+        },
+        {
+          "file": "packages/domain/test/help-level.test.ts",
+          "contains": "example → question → own: nothing right yet, something right, the form known and three in a row"
+        },
+        {
+          "file": "packages/domain/test/help-level.test.ts",
+          "contains": "the help comes back with a miss, and fades again only after three more"
+        },
+        {
+          "file": "apps/web/e2e/fading-help.spec.ts",
+          "contains": "fading help: with nothing right yet a miss brings a question and a worked example on another word"
+        },
+        {
+          "file": "apps/web/e2e/fading-help.spec.ts",
+          "contains": "fading help: when the last ones came out alone there is no help at first; one tap brings the question, and the new situation after it has none"
         }
-      ],
-      "gap": "Help disappears in transfer; no novice/advanced help levels."
+      ]
     },
     {
       "id": "AC-50",
@@ -16668,6 +16718,10 @@
         {
           "file": "apps/web/e2e/thought-line.spec.ts",
           "contains": "the missed questions come once more with the scheme of the text and without a key, then the keys, then an own retelling (yki-constructive-alignment, prompted-self-repair, LE-01)"
+        },
+        {
+          "file": "apps/web/e2e/fading-help.spec.ts",
+          "contains": "fading help: when the last ones came out alone there is no help at first; one tap brings the question, and the new situation after it has none"
         }
       ]
     },
