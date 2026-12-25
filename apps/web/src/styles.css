@@ -1037,3 +1037,19 @@ input.plan-notes.own-day, input.plan-notes[type="time"] { width: auto; max-width
 .fast-line { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-md); padding: 0; margin-block: var(--space-md); list-style: none; font-size: 1.1rem; font-weight: 700; }
 .fast-pairs { margin-block: var(--space-md); }
 .fast-pairs > li { padding-block: var(--space-xs); }
+/* «Домовитися»: what only the learner knows stands beside the whole talk, ruled off like a slip of paper */
+.deal-card { margin-block: var(--space-md); padding-block: var(--space-sm); border-block: 1px solid var(--stroke); }
+.deal-card h2, .deal-card h3 { margin: 0 0 var(--space-xs); font-size: 1rem; }
+.deal-card ul { margin: 0; padding-left: 1.2em; }
+.deal-card li + li { margin-top: var(--space-xs); }
+.deal-fate + .deal-fate { padding-top: var(--space-base); border-top: 1px solid var(--stroke); }
+.deal-end { font-size: 1.1rem; }
+/* «Справа на 20 хвилин»: letters keep their lines, offers are ruled rows of one sheet. */
+.matter-letter { white-space: pre-line; }
+.matter-letter + .why { margin-top: var(--space-md); }
+.deal-card + .matter-offer, .deal-card + .call-now { border-top: 0; }
+.matter-offer { padding-block: var(--space-md); border-top: 1px solid var(--stroke); max-width: 40em; }
+.matter-offer h2 { margin: 0 0 var(--space-xs); font-size: 1.1rem; }
+.matter-offer p { margin: 0; }
+.matter-steps { margin-block: var(--space-xs) var(--space-md); padding-left: 1.4em; }
+.matter-steps li + li { margin-top: var(--space-xs); }

@@ -79,6 +79,8 @@ export * from "./spokenNumbers.ts";
 export * from "./briefs.ts";
 export * from "./toldStories.ts";
 export * from "./phoneCalls.ts";
+export * from "./deals.ts";
+export * from "./matters.ts";
 export * from "./examTasks.ts";
 export * from "./letterPhrases.ts";
 export * from "./ownToGeneral.ts";

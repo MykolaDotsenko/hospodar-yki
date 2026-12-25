@@ -1574,3 +1574,23 @@ Sources, what is known and what is only our own rule: [research/yki №28](../re
 - **When something fails:** a recording that cannot play stops the run, takes no play and offers to try again or go on; without a microphone the speaking part goes on in writing; a failed save keeps the answer and asks to retry.
 - **Unlike the test room:** «Keskeytä» may stop listening and speaking at any time.
 - **Not claimed:** nobody has observed the live 2027 screen. The reading time, the seconds of listening and the order of the parts are ours, every rule is shown as practice, `LIVE_2027_VERIFIED` stays off, and no study has compared the two ways to rehearse.
+
+## 25.12.2026: «Домовитися», a talk in which the learner knows what the partner does not (IV-07, IV-REQ-07; methods `information-gap-decisions`, `negotiation-repair-dialogues`, `pre-task-planning`, `evidence-guided-listening`, `spaced-retrieval`)
+
+- **Bank:** `learning/exercises/b1/speaking/deals-v1.json`, 9 sets, one per life theme, two talks each. Editor round `2026-12-25-sopiminen`. Domain `packages/domain/src/deals.ts`, screens `apps/web/src/screens/DealRun.tsx` and `DealTalk.tsx`.
+- **The gap:** a card with four or five conditions stays beside the talk. The partner's lines offer things that break some of them, and only the learner can notice it.
+- **The decisions:** a talk is a graph of lines. The learner answers aloud or in writing first; only then are the possible decisions named, and the learner marks the one taken. The partner's next line and the end follow it. `validateDealSet` walks every path and refuses a line nobody can reach.
+- **Afterwards:** exact things that were heard, with a second listening of the missed place; what became of each condition (kept, given up, not spoken of) and which answer decided it; the own answers, three marks by the learner, a possible answer, and what the partner would have said on the other ways.
+- **What is kept:** one ungraded record of counts (`dl run n:1/2 f:3/4 d:5/5`). A talk already held can be gone through another way, and that is not recorded. An unfinished one waits in `hospodar-yki:web:deal-drafts:v1`; the own voice stays in the tab. After seven days another talk with another card.
+- **Audio:** 160 lines (21.7 min, 6.7 MB) in `assets/audio/deals`, one synthetic voice.
+- **Limits:** speech is not recognised, so the partner reacts to the mark and not to the words. No effect on real agreements is measured.
+
+## 25.12.2026: «Справа на 20 хвилин», one matter through four skills (IV-07; methods `task-based`, `information-gap-decisions`, `negotiation-repair-dialogues`, `writing-revision`, `spaced-retrieval`)
+
+- **Bank:** `learning/exercises/b1/scenarios/matters-v1.json`, 4 matters. Editor round `2026-12-25-asia`. Domain `packages/domain/src/matters.ts`, screen `apps/web/src/screens/MatterRun.tsx`; the talk is the one of «Домовитися» (`useDealTalk`).
+- **Order:** one role, one goal and one card of five conditions. Three offers, one of which suits; a voice message with news; the talk; a change of plans that has to be answered in writing; an answer from the other side, which has its own card. The next step is never told before.
+- **Before the key:** each step is answered first. A missed detail of the message is heard again at its place; the first answer is what counts. A message that was read is not counted as heard.
+- **What is kept:** reading and listening are scored by first answers, the talk, the letter and the reply are ungraded (`mt run r:3/3 v:2/2 n:2/3 f:4/5 d:5/6`). The five results stand apart and are never added up. After seven days the matter is told from memory to somebody who knows nothing of it.
+- **A stop in the middle:** every step is replayed from `hospodar-yki:web:matter-drafts:v1`; takes of the own voice are gone after a reload, and the screen says so.
+- **Audio:** 43 recordings (7.6 min, 2.3 MB) in `assets/audio/matters`, one synthetic voice.
+- **Limits:** the 20 minutes are an estimate from the length of the steps, not measured with learners. There are four matters, not one for each theme.

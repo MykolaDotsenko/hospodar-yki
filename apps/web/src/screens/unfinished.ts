@@ -19,7 +19,7 @@ import { soundSets } from "../content/soundLength.ts";
 import { videoScenes } from "../content/videoScenes.ts";
 import { clinicItems } from "../content/writingClinic.ts";
 import type { LearnerRepository } from "../storage/learnerRepository.ts";
-import { callDrafts, briefDrafts, discoveryDrafts, externalDrafts, fastDrafts, generalDrafts, inputDrafts, letterDrafts, linkDrafts, listenerDrafts, longDrafts, masterclassDrafts, packDrafts, partsDrafts,
+import { callDrafts, dealDrafts, matterDrafts, briefDrafts, discoveryDrafts, externalDrafts, fastDrafts, generalDrafts, inputDrafts, letterDrafts, linkDrafts, listenerDrafts, longDrafts, masterclassDrafts, packDrafts, partsDrafts,
   pictureRecallDrafts, r08Drafts, readPracticeDrafts, recallDrafts, sceneDrafts, SERIES_DRAFT_ID, seriesDrafts, situationDrafts, soundDrafts, stanceDrafts, stemDrafts, taskDrafts, thoughtDrafts, toldDrafts, twiceDrafts, viewDrafts, voiceDrafts } from "../storage/practiceDrafts.ts";
 import type { HomeTarget } from "./HomeScreen.tsx";
 import type { PlanTarget } from "./SessionPlanPanel.tsx";
@@ -37,7 +37,7 @@ const external = (id: string, start: string): Found | null => { const t = outsid
 
 /** Every store of unfinished lessons in localStorage, with how an entry of it opens. unfinished.test.ts: none is missing. */
 export const KEPT: readonly { read: () => Record<string, { savedAt: string }>; open: (id: string) => Found | null }[] = [
-  ...[{ read: readPracticeDrafts }, inputDrafts, stemDrafts, linkDrafts, partsDrafts, discoveryDrafts, briefDrafts, toldDrafts, callDrafts, taskDrafts, letterDrafts, generalDrafts, twiceDrafts, packDrafts, viewDrafts,
+  ...[{ read: readPracticeDrafts }, inputDrafts, stemDrafts, linkDrafts, partsDrafts, discoveryDrafts, briefDrafts, toldDrafts, callDrafts, dealDrafts, matterDrafts, taskDrafts, letterDrafts, generalDrafts, twiceDrafts, packDrafts, viewDrafts,
     thoughtDrafts, fastDrafts, stanceDrafts, listenerDrafts, voiceDrafts, longDrafts].map(s => ({ read: s.read, open: task })),
   { read: seriesDrafts.read, open: id => id === SERIES_DRAFT_ID ? uk("practice", SERIES_ID, "П'ять ситуацій поспіль") : null },
   { read: masterclassDrafts.read, open: id => uk("masterclass", null, masterclasses.find(m => m.id === id) && "Майстер-клас") },   // its list marks which one

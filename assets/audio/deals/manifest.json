@@ -1,0 +1,3697 @@
+{
+  "schema_version": "1.0.0",
+  "purpose": "The partner's lines of the talks of LEARN «Домовитися», one recording for each line of every way through a talk. Not an exam recording.",
+  "texts": "learning/exercises/b1/speaking/deals-v1.json",
+  "synthetic": true,
+  "speakers": 1,
+  "checked_by_ear": false,
+  "voice": {
+    "name": "Piper fi-harri-low",
+    "model_sha256": "208847719a1906e2af69dfabc3be4f192536beb1394e253e294690a8ea239853",
+    "sample_rate_hz": 16000,
+    "source": "https://github.com/rhasspy/piper/releases/tag/v0.0.2",
+    "dataset_licence": "CC0-1.0"
+  },
+  "limits": "One synthetic voice speaks for every partner: this is not multi-talker audio and has no background noise. Nobody has listened to these files; a mispronounced word is possible.",
+  "sentences": "[start, end] of each sentence in seconds, in the order of the text",
+  "total_seconds": 1300.9,
+  "total_bytes": 6677943,
+  "items": [
+    {
+      "id": "dl-identity-1-a",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-identity-1-a.ogg",
+      "duration_seconds": 11.09,
+      "bytes": 55686,
+      "sha256": "4a25d9fc73869a43bb8c9e45544aad18da887e9a070cb49d6f9153327ad44449",
+      "text_sha256": "7f2266b88c1ffb8018a6ac6e77d68e4dd23632b754a34adb37c97e8f42df03bb",
+      "sentences": [
+        [
+          0.0,
+          0.62
+        ],
+        [
+          1.07,
+          6.64
+        ],
+        [
+          7.09,
+          9.43
+        ],
+        [
+          9.88,
+          11.09
+        ]
+      ]
+    },
+    {
+      "id": "dl-identity-1-b",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-identity-1-b.ogg",
+      "duration_seconds": 9.77,
+      "bytes": 45805,
+      "sha256": "fe2d3ae8c7b1acd37411334b48ab79a2b03f746d77343ebf047b98230951b38b",
+      "text_sha256": "d082a4e068efe84d1933e4bf6659480b425f8745220cd19adb5414a55559d59e",
+      "sentences": [
+        [
+          0.0,
+          0.7
+        ],
+        [
+          1.15,
+          2.79
+        ],
+        [
+          3.24,
+          5.4
+        ],
+        [
+          5.85,
+          7.94
+        ],
+        [
+          8.39,
+          9.77
+        ]
+      ]
+    },
+    {
+      "id": "dl-identity-1-c",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-identity-1-c.ogg",
+      "duration_seconds": 12.42,
+      "bytes": 60918,
+      "sha256": "99e7c88a89207851c39f1139372d50989ad8e106a10333925f810a7681477447",
+      "text_sha256": "0b2501ff82ef64a17abdfe3074b7001d2924c0f906a17be5694e53b205f3d48b",
+      "sentences": [
+        [
+          0.0,
+          3.18
+        ],
+        [
+          3.63,
+          5.44
+        ],
+        [
+          5.89,
+          8.05
+        ],
+        [
+          8.5,
+          10.6
+        ],
+        [
+          11.05,
+          12.42
+        ]
+      ]
+    },
+    {
+      "id": "dl-identity-1-d",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-identity-1-d.ogg",
+      "duration_seconds": 6.04,
+      "bytes": 30512,
+      "sha256": "011c60648bc2938a8613c4304c2dffe04408552bc28cb369b24bc5a7073817b4",
+      "text_sha256": "c563ae232acd72e17748d9b25cf47ad834e1d642664780459bf7d50a3d1c570f",
+      "sentences": [
+        [
+          0.0,
+          0.69
+        ],
+        [
+          1.14,
+          3.17
+        ],
+        [
+          3.62,
+          6.04
+        ]
+      ]
+    },
+    {
+      "id": "dl-identity-1-e",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-identity-1-e.ogg",
+      "duration_seconds": 8.56,
+      "bytes": 42907,
+      "sha256": "774f7106231702d41b889d0fc36adb760baea741e90b9cc9818dc4ff5cec2797",
+      "text_sha256": "0f800ec1f0aaf163f7f33ca5c4556aa6f993c41784be144c87207e8358a64d21",
+      "sentences": [
+        [
+          0.0,
+          1.3
+        ],
+        [
+          1.75,
+          5.7
+        ],
+        [
+          6.15,
+          8.56
+        ]
+      ]
+    },
+    {
+      "id": "dl-identity-1-f",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-identity-1-f.ogg",
+      "duration_seconds": 11.82,
+      "bytes": 55821,
+      "sha256": "19a324fdb3867a94ec4349018308464111db5ca8184fc543fd5836ccb69a0430",
+      "text_sha256": "1fa1f51a2f3550d6b2fe30d80698344bc0c9fe2d5b561b9b16448e1d3ff4209a",
+      "sentences": [
+        [
+          0.0,
+          1.62
+        ],
+        [
+          2.07,
+          4.0
+        ],
+        [
+          4.45,
+          7.12
+        ],
+        [
+          7.57,
+          10.36
+        ],
+        [
+          10.81,
+          11.82
+        ]
+      ]
+    },
+    {
+      "id": "dl-identity-1-g",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-identity-1-g.ogg",
+      "duration_seconds": 9.17,
+      "bytes": 44895,
+      "sha256": "3981b16e52743234807486fb964fc9307db7ff5800cbe99cfee1f1a68edf70ce",
+      "text_sha256": "55f138ef9041a5cd58dd313926259125a026a8cae830de3906122ff4820011af",
+      "sentences": [
+        [
+          0.0,
+          1.36
+        ],
+        [
+          1.81,
+          4.48
+        ],
+        [
+          4.93,
+          7.72
+        ],
+        [
+          8.17,
+          9.17
+        ]
+      ]
+    },
+    {
+      "id": "dl-identity-1-x",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-identity-1-x.ogg",
+      "duration_seconds": 5.59,
+      "bytes": 28476,
+      "sha256": "016e619dd88e0ee7b8561f47465ac68caf29e1f4d6d4a05e1aa3fef1641a3978",
+      "text_sha256": "43a1a964395952aea08a303dfde0bcbcc538b500c472f1c43b865a5bc32cf895",
+      "sentences": [
+        [
+          0.0,
+          0.67
+        ],
+        [
+          1.12,
+          3.52
+        ],
+        [
+          3.97,
+          5.59
+        ]
+      ]
+    },
+    {
+      "id": "dl-identity-1-y",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-identity-1-y.ogg",
+      "duration_seconds": 7.97,
+      "bytes": 40045,
+      "sha256": "0baf9ba0d85bf1779f09cce1b860b6a92658b4a7bb4e377cc020e8ec947fffdf",
+      "text_sha256": "f6abeceec887893d9c42260ee0288384e965342a5fbab7263a27159dd13fc231",
+      "sentences": [
+        [
+          0.0,
+          3.1
+        ],
+        [
+          3.55,
+          5.91
+        ],
+        [
+          6.36,
+          7.97
+        ]
+      ]
+    },
+    {
+      "id": "dl-identity-2-a",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-identity-2-a.ogg",
+      "duration_seconds": 11.64,
+      "bytes": 59422,
+      "sha256": "faf40bd450a73eba8ddd7eef850555be1c0b23631a197dc5917cf1d6b3676151",
+      "text_sha256": "644b99aad5c48e2ae0e9275abaa3b36708777084e0201eebf3d9520e03ed7662",
+      "sentences": [
+        [
+          0.0,
+          2.66
+        ],
+        [
+          3.11,
+          9.12
+        ],
+        [
+          9.57,
+          11.64
+        ]
+      ]
+    },
+    {
+      "id": "dl-identity-2-b",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-identity-2-b.ogg",
+      "duration_seconds": 8.55,
+      "bytes": 41917,
+      "sha256": "04161d867f5d55b47b3e613835ec36d50f4146a4414d84060eef0f3825a56d0d",
+      "text_sha256": "29c40698e7a75a3c3d5f6713c6a5fb9873fbd5dfd0e48143680203989ff9524a",
+      "sentences": [
+        [
+          0.0,
+          0.8
+        ],
+        [
+          1.25,
+          4.31
+        ],
+        [
+          4.76,
+          6.76
+        ],
+        [
+          7.21,
+          8.55
+        ]
+      ]
+    },
+    {
+      "id": "dl-identity-2-c",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-identity-2-c.ogg",
+      "duration_seconds": 9.89,
+      "bytes": 49374,
+      "sha256": "1b79cc8caed6f3ebc17c8836ba110b6e02b5193ba0485b1010e9c54ffdf64d17",
+      "text_sha256": "1bb0844d3f2d9069c6296069b9707d6cdfb85b53490e9caef123c9154250fdc1",
+      "sentences": [
+        [
+          0.0,
+          2.14
+        ],
+        [
+          2.59,
+          5.65
+        ],
+        [
+          6.1,
+          8.1
+        ],
+        [
+          8.55,
+          9.89
+        ]
+      ]
+    },
+    {
+      "id": "dl-identity-2-d",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-identity-2-d.ogg",
+      "duration_seconds": 6.07,
+      "bytes": 32107,
+      "sha256": "816353745330780bff1cbe9e4ea396df730ef90126c258e5c1b6549014592d33",
+      "text_sha256": "8a410fb46fca58f3bd96f0bc2533aaff0b25c66b6ab0de22d0192f07f596dd5c",
+      "sentences": [
+        [
+          0.0,
+          0.7
+        ],
+        [
+          1.15,
+          4.87
+        ],
+        [
+          5.32,
+          6.07
+        ]
+      ]
+    },
+    {
+      "id": "dl-identity-2-e",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-identity-2-e.ogg",
+      "duration_seconds": 13.1,
+      "bytes": 64277,
+      "sha256": "0a59092f733234ab94ccad29c3abbc6a659922a83cd4d76c749e17545a0279dd",
+      "text_sha256": "f989adf10a90121357358ab51b980f475f028a8d6ee53e9b0521f5512ebcc927",
+      "sentences": [
+        [
+          0.0,
+          1.36
+        ],
+        [
+          1.81,
+          5.39
+        ],
+        [
+          5.84,
+          7.35
+        ],
+        [
+          7.8,
+          11.89
+        ],
+        [
+          12.34,
+          13.1
+        ]
+      ]
+    },
+    {
+      "id": "dl-identity-2-f",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-identity-2-f.ogg",
+      "duration_seconds": 6.92,
+      "bytes": 35980,
+      "sha256": "87398d7c6387c83a583170a8b188d84be0b28436537631dea7760ab81b7db115",
+      "text_sha256": "2d6c27f64962a4507e84e957827c3f5d26d1b61b8b4f21b42831116dedaeeae3",
+      "sentences": [
+        [
+          0.0,
+          0.67
+        ],
+        [
+          1.12,
+          3.87
+        ],
+        [
+          4.32,
+          6.92
+        ]
+      ]
+    },
+    {
+      "id": "dl-identity-2-g",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-identity-2-g.ogg",
+      "duration_seconds": 9.59,
+      "bytes": 49500,
+      "sha256": "17b5fd95fac4475cd4c19d5793db1edc3f839a06e3feb91efb6052e1cf3f031a",
+      "text_sha256": "b35a064eb040934a24fd474d7c23f010226e8b626c4a89fbd6cb942eabed6604",
+      "sentences": [
+        [
+          0.0,
+          3.34
+        ],
+        [
+          3.79,
+          6.55
+        ],
+        [
+          7.0,
+          9.59
+        ]
+      ]
+    },
+    {
+      "id": "dl-identity-2-x",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-identity-2-x.ogg",
+      "duration_seconds": 9.88,
+      "bytes": 48601,
+      "sha256": "6b144a5d757d5af3d348220aa1e273053c3616848fe0d92df0fb0f898f0bddce",
+      "text_sha256": "7048a3e8f92c0982dea1673e11debd6c55238a509b7e2422f62e3bc6d0940330",
+      "sentences": [
+        [
+          0.0,
+          1.36
+        ],
+        [
+          1.81,
+          5.39
+        ],
+        [
+          5.84,
+          7.73
+        ],
+        [
+          8.18,
+          9.88
+        ]
+      ]
+    },
+    {
+      "id": "dl-identity-2-y",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-identity-2-y.ogg",
+      "duration_seconds": 7.54,
+      "bytes": 38555,
+      "sha256": "a7eaf140851aba5a7a20fff18c670aa0934dda0eadee998619a6ca78075be629",
+      "text_sha256": "7d09d48158f0584e9ebb377ca80d2e486fed6b1d1a92a8556519da71be78bdb5",
+      "sentences": [
+        [
+          0.0,
+          1.36
+        ],
+        [
+          1.81,
+          5.39
+        ],
+        [
+          5.84,
+          7.54
+        ]
+      ]
+    },
+    {
+      "id": "dl-housing-1-a",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-housing-1-a.ogg",
+      "duration_seconds": 4.16,
+      "bytes": 22992,
+      "sha256": "a8b753a12987739b85e7b823ca9986fc4d69fe62df4122f5c9659384141f6e4f",
+      "text_sha256": "32ab6b8ed6cd0a3640d820e461c86cb47c5be7cd3b33bf9d3e0e539908059841",
+      "sentences": [
+        [
+          0.0,
+          2.4
+        ],
+        [
+          2.85,
+          4.16
+        ]
+      ]
+    },
+    {
+      "id": "dl-housing-1-b",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-housing-1-b.ogg",
+      "duration_seconds": 7.49,
+      "bytes": 39338,
+      "sha256": "75ce62e0b88618af10f6e8cdc4d1eee81b233baedf7ed64ff303b2f717294d72",
+      "text_sha256": "fa548230037fc229c5ae5d7d9203cf67015494babfb8c8a642dfeba1d96618f2",
+      "sentences": [
+        [
+          0.0,
+          0.99
+        ],
+        [
+          1.44,
+          5.59
+        ],
+        [
+          6.04,
+          7.49
+        ]
+      ]
+    },
+    {
+      "id": "dl-housing-1-c",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-housing-1-c.ogg",
+      "duration_seconds": 7.85,
+      "bytes": 37231,
+      "sha256": "003c22eb7f2f394038510c0ef5afd901a5e0c28bea7dd1f0f3e2e6005661fd15",
+      "text_sha256": "7802b7bf19901397310dbea73502ea6bd02206f2c88f2d93fcb15fa0f82beec7",
+      "sentences": [
+        [
+          0.0,
+          1.1
+        ],
+        [
+          1.55,
+          3.09
+        ],
+        [
+          3.54,
+          6.24
+        ],
+        [
+          6.69,
+          7.85
+        ]
+      ]
+    },
+    {
+      "id": "dl-housing-1-d",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-housing-1-d.ogg",
+      "duration_seconds": 8.18,
+      "bytes": 42067,
+      "sha256": "8d043b7bfdaf4f401576ee39696bd858816b106a73c44470182ec31202eadb8f",
+      "text_sha256": "646829eebfab5ce8c76f36b8bb7baca2083efab19cd48e1e82f4b18c9ad420cc",
+      "sentences": [
+        [
+          0.0,
+          4.24
+        ],
+        [
+          4.69,
+          6.98
+        ],
+        [
+          7.43,
+          8.18
+        ]
+      ]
+    },
+    {
+      "id": "dl-housing-1-e",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-housing-1-e.ogg",
+      "duration_seconds": 8.02,
+      "bytes": 38141,
+      "sha256": "5ea3667ef2c133a7f3812b68969d19b6ae09dda5c0a18e1a62fe5ee3a83db986",
+      "text_sha256": "5e95ec87f0b71364316e898894165be97247c4c5c65ba2e5625e79fd7102cb0f",
+      "sentences": [
+        [
+          0.0,
+          0.72
+        ],
+        [
+          1.17,
+          3.27
+        ],
+        [
+          3.72,
+          6.42
+        ],
+        [
+          6.87,
+          8.02
+        ]
+      ]
+    },
+    {
+      "id": "dl-housing-1-f",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-housing-1-f.ogg",
+      "duration_seconds": 11.43,
+      "bytes": 57496,
+      "sha256": "bc217602bbad03fe7551a0a5b58d6118839bdfa4d08f1e517fff48cee0e9dc52",
+      "text_sha256": "9e83c11f2f34bc9651ba420e8ca5b6d0588c42bf6a3b891693e06289368019ea",
+      "sentences": [
+        [
+          0.0,
+          1.81
+        ],
+        [
+          2.26,
+          6.8
+        ],
+        [
+          7.25,
+          9.96
+        ],
+        [
+          10.41,
+          11.43
+        ]
+      ]
+    },
+    {
+      "id": "dl-housing-1-g",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-housing-1-g.ogg",
+      "duration_seconds": 5.17,
+      "bytes": 27865,
+      "sha256": "34f29ed9f1e0457846150002dcb924570925c20d732e24639db892aa6c815bb4",
+      "text_sha256": "803beda7a9614324ddd2df74ebeaa6464df9528acd76891586039910d5e0cb94",
+      "sentences": [
+        [
+          0.0,
+          1.1
+        ],
+        [
+          1.55,
+          5.17
+        ]
+      ]
+    },
+    {
+      "id": "dl-housing-1-x",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-housing-1-x.ogg",
+      "duration_seconds": 7.81,
+      "bytes": 39733,
+      "sha256": "6b56a8ea9a8ebce15799b2d6958290d1dc3135a7f25fbf6c98af955f0d4084d5",
+      "text_sha256": "77aabd8de7556d038f2ac43c2cb0a47df2608958713b3f84dc1f092538902e6a",
+      "sentences": [
+        [
+          0.0,
+          1.78
+        ],
+        [
+          2.23,
+          4.99
+        ],
+        [
+          5.44,
+          7.81
+        ]
+      ]
+    },
+    {
+      "id": "dl-housing-1-y",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-housing-1-y.ogg",
+      "duration_seconds": 4.45,
+      "bytes": 24750,
+      "sha256": "d8c50976d81840f1ffeacba8958cfd0b04ccdc57288bf9425f828981390fbf54",
+      "text_sha256": "7e6ae4739bc4d399124a5dee86cd90deddd4504490f5b8c96472553bd15751c5",
+      "sentences": [
+        [
+          0.0,
+          1.36
+        ],
+        [
+          1.81,
+          4.45
+        ]
+      ]
+    },
+    {
+      "id": "dl-housing-2-a",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-housing-2-a.ogg",
+      "duration_seconds": 7.8,
+      "bytes": 39539,
+      "sha256": "984f8ea7ef01270ff838f6b0a6f63e6d2ae3dde75e7bac34006c8377188952bc",
+      "text_sha256": "fc9ace898046e026fcdf11560d1de9f6f70506e3f9862f781c64badd755d09ec",
+      "sentences": [
+        [
+          0.0,
+          1.55
+        ],
+        [
+          2.0,
+          3.71
+        ],
+        [
+          4.16,
+          7.8
+        ]
+      ]
+    },
+    {
+      "id": "dl-housing-2-b",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-housing-2-b.ogg",
+      "duration_seconds": 9.57,
+      "bytes": 48259,
+      "sha256": "fd766f99b286116537c9edfd7a67ebdbf3b5482c6dcfedfc3b5be29c38b209b5",
+      "text_sha256": "afb510023fbfd658f8d4442420ed2851a0dcf17f7c4843ac2adfc38ca86da085",
+      "sentences": [
+        [
+          0.0,
+          1.52
+        ],
+        [
+          1.97,
+          7.97
+        ],
+        [
+          8.42,
+          9.57
+        ]
+      ]
+    },
+    {
+      "id": "dl-housing-2-c",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-housing-2-c.ogg",
+      "duration_seconds": 11.16,
+      "bytes": 54517,
+      "sha256": "a13b9d0260a7af833d0fe70bf966033cc55c1b32a26c02eeed6d41396eb51698",
+      "text_sha256": "bb0f59fa961ebd47dbc8b259d91e27315fc094d6b113950861ad8a9056e50171",
+      "sentences": [
+        [
+          0.0,
+          1.06
+        ],
+        [
+          1.51,
+          5.92
+        ],
+        [
+          6.37,
+          9.24
+        ],
+        [
+          9.69,
+          11.16
+        ]
+      ]
+    },
+    {
+      "id": "dl-housing-2-d",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-housing-2-d.ogg",
+      "duration_seconds": 13.0,
+      "bytes": 63824,
+      "sha256": "6aeea6f9f2b2d38b7ea21044d0fb35e345f0232f76eabfb72597e73a41defac7",
+      "text_sha256": "20c7ee697a8a16e278aecfd8378810b9077815278e58290ab5894df4b696ec70",
+      "sentences": [
+        [
+          0.0,
+          2.9
+        ],
+        [
+          3.35,
+          7.76
+        ],
+        [
+          8.21,
+          11.08
+        ],
+        [
+          11.53,
+          13.0
+        ]
+      ]
+    },
+    {
+      "id": "dl-housing-2-e",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-housing-2-e.ogg",
+      "duration_seconds": 3.51,
+      "bytes": 19016,
+      "sha256": "e46f4372aed07c52f4636015eb6cc429cde5ac45b40dd492007d50501ad3e062",
+      "text_sha256": "20bdfcb5bee80e9ea794d981231a9898955028a01a838e398ee29392de2aaa1e",
+      "sentences": [
+        [
+          0.0,
+          1.1
+        ],
+        [
+          1.55,
+          3.51
+        ]
+      ]
+    },
+    {
+      "id": "dl-housing-2-f",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-housing-2-f.ogg",
+      "duration_seconds": 11.32,
+      "bytes": 58489,
+      "sha256": "4d1c700b9aeabc0132116ac160c81c026040f104d2770d8148157fc4e104644b",
+      "text_sha256": "5c085693b0d642b19614fd99787e34bad655396e67ed5787ab9cd3202cfeb9bf",
+      "sentences": [
+        [
+          0.0,
+          1.18
+        ],
+        [
+          1.63,
+          8.91
+        ],
+        [
+          9.36,
+          11.32
+        ]
+      ]
+    },
+    {
+      "id": "dl-housing-2-x",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-housing-2-x.ogg",
+      "duration_seconds": 8.31,
+      "bytes": 44894,
+      "sha256": "61446c0a6f3144af8e199721443c3a834beddd2481a7fad0573274184b42b664",
+      "text_sha256": "02573435b8efa00d8eb541da9b9902b14dcfad7b8372c3e3479277489ad0f782",
+      "sentences": [
+        [
+          0.0,
+          4.59
+        ],
+        [
+          5.04,
+          8.31
+        ]
+      ]
+    },
+    {
+      "id": "dl-housing-2-y",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-housing-2-y.ogg",
+      "duration_seconds": 5.49,
+      "bytes": 29612,
+      "sha256": "5a6578d633b2025922c3d0caf3bd79484aab63521b823b9b3f6611f6b825fce0",
+      "text_sha256": "8375a3be41ba55c8f5847dc02ea5ef868528cd5527d0016a4d6cba2d2064e73e",
+      "sentences": [
+        [
+          0.0,
+          3.26
+        ],
+        [
+          3.71,
+          5.49
+        ]
+      ]
+    },
+    {
+      "id": "dl-services-1-a",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-services-1-a.ogg",
+      "duration_seconds": 2.03,
+      "bytes": 11399,
+      "sha256": "a953ca67fb3ede8f78dca45d9f3cbbf79938c71d78722b85cdb2699e9d117b28",
+      "text_sha256": "b3055bd9a69693ab2c776bd6c2416d6f750a03d9ea6fd9d62e7fb9096ddd0624",
+      "sentences": [
+        [
+          0.0,
+          0.45
+        ],
+        [
+          0.9,
+          2.03
+        ]
+      ]
+    },
+    {
+      "id": "dl-services-1-b",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-services-1-b.ogg",
+      "duration_seconds": 7.81,
+      "bytes": 40569,
+      "sha256": "eb1961a95fcae558fc6201442544d2bd8d3c01b7290f0287d98863028474b90e",
+      "text_sha256": "eb656d2c16081d0c7334b119a0a784411bc471da79bf4807da9771532ac81210",
+      "sentences": [
+        [
+          0.0,
+          0.98
+        ],
+        [
+          1.43,
+          6.21
+        ],
+        [
+          6.66,
+          7.81
+        ]
+      ]
+    },
+    {
+      "id": "dl-services-1-c",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-services-1-c.ogg",
+      "duration_seconds": 6.66,
+      "bytes": 33920,
+      "sha256": "8ee4cf23579aa841665c975218abfdb034c6ab69a92d2d835f88ee839c3b7ef6",
+      "text_sha256": "70507be4c5c5f8bbb44b470e0eca2552524e1eb906ed11c1826ad9b8bac0a7c1",
+      "sentences": [
+        [
+          0.0,
+          1.1
+        ],
+        [
+          1.55,
+          4.47
+        ],
+        [
+          4.92,
+          6.66
+        ]
+      ]
+    },
+    {
+      "id": "dl-services-1-d",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-services-1-d.ogg",
+      "duration_seconds": 8.28,
+      "bytes": 39863,
+      "sha256": "b7d105ffe1a79dd743dc8b7b105103b96a732c69cdd21b403c61ddf608a0dea9",
+      "text_sha256": "a386b81026bec3c692e781c9318beacc709bfc8dd55be4a515cab7b1a4984816",
+      "sentences": [
+        [
+          0.0,
+          1.81
+        ],
+        [
+          2.26,
+          4.83
+        ],
+        [
+          5.28,
+          6.9
+        ],
+        [
+          7.35,
+          8.28
+        ]
+      ]
+    },
+    {
+      "id": "dl-services-1-e",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-services-1-e.ogg",
+      "duration_seconds": 7.36,
+      "bytes": 40015,
+      "sha256": "391642af1d2d5eb9bf2345a2d9997fbfb052b33cbefe4e3db83739d10366169b",
+      "text_sha256": "92a20c26a20396c2751b94e2740fae284e926528a033b679170b0271e58c1c99",
+      "sentences": [
+        [
+          0.0,
+          4.93
+        ],
+        [
+          5.38,
+          7.36
+        ]
+      ]
+    },
+    {
+      "id": "dl-services-1-f",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-services-1-f.ogg",
+      "duration_seconds": 5.32,
+      "bytes": 27079,
+      "sha256": "79df950b8e744f5a2a80dc27cfcf2451738b1c4a4d988495d15a5330305d4084",
+      "text_sha256": "bf50cf2b7812bbb97c3d98cea3ccf907e893227d4f9e8176f15b5bccc91f2e5e",
+      "sentences": [
+        [
+          0.0,
+          1.36
+        ],
+        [
+          1.81,
+          3.39
+        ],
+        [
+          3.84,
+          5.32
+        ]
+      ]
+    },
+    {
+      "id": "dl-services-1-x",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-services-1-x.ogg",
+      "duration_seconds": 9.89,
+      "bytes": 50835,
+      "sha256": "c9a997c2bfc11dbb4528ba727f01058cad91d80e41d8cf3181d0bd8d7536fe61",
+      "text_sha256": "e4dc7946e25d50727ff9112ed9c005ba0d26257d121d166de2cf1fd0553baa01",
+      "sentences": [
+        [
+          0.0,
+          1.28
+        ],
+        [
+          1.73,
+          4.61
+        ],
+        [
+          5.06,
+          9.89
+        ]
+      ]
+    },
+    {
+      "id": "dl-services-1-y",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-services-1-y.ogg",
+      "duration_seconds": 10.58,
+      "bytes": 56372,
+      "sha256": "7718d60b51c6f0de4e04cd7bc54538b25eb418f752b01b7e05ed1e1bf29856cd",
+      "text_sha256": "0d4a8ec2877af3eace8a1103e9f7edffc10c4579d738c27dea83bab5e8078414",
+      "sentences": [
+        [
+          0.0,
+          2.93
+        ],
+        [
+          3.38,
+          5.3
+        ],
+        [
+          5.75,
+          10.58
+        ]
+      ]
+    },
+    {
+      "id": "dl-services-2-a",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-services-2-a.ogg",
+      "duration_seconds": 3.78,
+      "bytes": 20548,
+      "sha256": "0793a94c05fda82be769e6228e12de891b036beded2ee3e4e9d2c088958a7b8a",
+      "text_sha256": "19158ff7b74dabdbddd8a6c4023f4b78c2468fc1fe4a107b5b25ce8acb2b2e68",
+      "sentences": [
+        [
+          0.0,
+          2.08
+        ],
+        [
+          2.53,
+          3.78
+        ]
+      ]
+    },
+    {
+      "id": "dl-services-2-b",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-services-2-b.ogg",
+      "duration_seconds": 9.49,
+      "bytes": 48569,
+      "sha256": "93bc6139341a41e08ca42dbd300a1853de3abdc98c6c5b7a43f6e22760d4e9c9",
+      "text_sha256": "4b1759ce51e8b7050455721c9c580fa164f2f1ab66a66e72a38b67f8c1b075d9",
+      "sentences": [
+        [
+          0.0,
+          3.31
+        ],
+        [
+          3.76,
+          7.92
+        ],
+        [
+          8.37,
+          9.49
+        ]
+      ]
+    },
+    {
+      "id": "dl-services-2-c",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-services-2-c.ogg",
+      "duration_seconds": 7.25,
+      "bytes": 38093,
+      "sha256": "67fb4a1e86f97a1176ee3ce732f445623902311aa146315e8e7f9a976ff3f960",
+      "text_sha256": "d3670e0c1d1aca74947b8d8b7826f845e1128ac8527db8acdd71604d5b7252d2",
+      "sentences": [
+        [
+          0.0,
+          1.86
+        ],
+        [
+          2.31,
+          5.46
+        ],
+        [
+          5.91,
+          7.25
+        ]
+      ]
+    },
+    {
+      "id": "dl-services-2-d",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-services-2-d.ogg",
+      "duration_seconds": 8.71,
+      "bytes": 45649,
+      "sha256": "3257569658c71a3af300182fb7319bccaa9407edad84a182103083206c0eecf5",
+      "text_sha256": "b6ea113a1edff512419282d1cd738e6a0427dc98417889097e4ada22bbc635a7",
+      "sentences": [
+        [
+          0.0,
+          3.31
+        ],
+        [
+          3.76,
+          6.91
+        ],
+        [
+          7.36,
+          8.71
+        ]
+      ]
+    },
+    {
+      "id": "dl-services-2-e",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-services-2-e.ogg",
+      "duration_seconds": 9.41,
+      "bytes": 48330,
+      "sha256": "88a0ef92432cd405ecb9cd985481f5bf9a7f88e8c602a1ef38609d65eb31df86",
+      "text_sha256": "fd6867662c00f4bb3ca3b4eb88085c2ece7a5bbc08fa4b78d7b196e2e9988795",
+      "sentences": [
+        [
+          0.0,
+          4.14
+        ],
+        [
+          4.59,
+          8.07
+        ],
+        [
+          8.52,
+          9.41
+        ]
+      ]
+    },
+    {
+      "id": "dl-services-2-g",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-services-2-g.ogg",
+      "duration_seconds": 8.6,
+      "bytes": 44386,
+      "sha256": "5a015ec9b6458b8085c28af868fb3f1aa34e93ec30ffe4f27e71270cf50024b4",
+      "text_sha256": "ce5f9192471ba06b7ff58a2b084576acd8e2c325e87944811875c9e5057e3528",
+      "sentences": [
+        [
+          0.0,
+          0.9
+        ],
+        [
+          1.35,
+          7.25
+        ],
+        [
+          7.7,
+          8.6
+        ]
+      ]
+    },
+    {
+      "id": "dl-services-2-h",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-services-2-h.ogg",
+      "duration_seconds": 7.73,
+      "bytes": 39824,
+      "sha256": "89694bbaabbaa84d7b4f3fa1c8a226ebbe7845eed1edf8421f99a114cf85d9be",
+      "text_sha256": "38ff4856f1431f4a1c253ff62a816e56594d89b14b4ef4c4b439b11d9484ba5c",
+      "sentences": [
+        [
+          0.0,
+          2.88
+        ],
+        [
+          3.33,
+          6.39
+        ],
+        [
+          6.84,
+          7.73
+        ]
+      ]
+    },
+    {
+      "id": "dl-services-2-f",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-services-2-f.ogg",
+      "duration_seconds": 4.79,
+      "bytes": 25503,
+      "sha256": "a5d456f7555897241d506b4767ed280ea96a43a60cd7cef65b96a8b943493445",
+      "text_sha256": "c47f50ad71d4e55d0ab6d3beeb42438f685f6f46701bd0e6b4a85b46162e01fa",
+      "sentences": [
+        [
+          0.0,
+          2.45
+        ],
+        [
+          2.9,
+          4.79
+        ]
+      ]
+    },
+    {
+      "id": "dl-services-2-x",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-services-2-x.ogg",
+      "duration_seconds": 7.25,
+      "bytes": 39423,
+      "sha256": "ce23c4325f879b85b7886fa9eaa8298c287790ddf740e7af1c8030e368e1f565",
+      "text_sha256": "50881588a88c1b23cd9240fb19d93aabbcc1ad16407cebd98ce858ba91c27702",
+      "sentences": [
+        [
+          0.0,
+          2.61
+        ],
+        [
+          3.06,
+          7.25
+        ]
+      ]
+    },
+    {
+      "id": "dl-services-2-y",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-services-2-y.ogg",
+      "duration_seconds": 6.18,
+      "bytes": 34363,
+      "sha256": "1c78b3bd4802eb18f8a533b418caf61bb3c0ee878cebb43a70c953d30c3ee936",
+      "text_sha256": "079bf09fe44bd28c8385bb68c8b989811c60dab7657aef4a35a4f5a6c0ddb43e",
+      "sentences": [
+        [
+          0.0,
+          1.54
+        ],
+        [
+          1.99,
+          6.18
+        ]
+      ]
+    },
+    {
+      "id": "dl-culture-1-a",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-culture-1-a.ogg",
+      "duration_seconds": 9.7,
+      "bytes": 48212,
+      "sha256": "b5f47f274ab744190c3e05ca6429118a99a6dc8ba94c5414f0f9cf00dab8ef6b",
+      "text_sha256": "8f1ce239c07851bce0c1960e5a0484acc844a192ec626b6d56fcb3dc8a38ef1e",
+      "sentences": [
+        [
+          0.0,
+          1.5
+        ],
+        [
+          1.95,
+          5.33
+        ],
+        [
+          5.78,
+          8.05
+        ],
+        [
+          8.5,
+          9.7
+        ]
+      ]
+    },
+    {
+      "id": "dl-culture-1-b",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-culture-1-b.ogg",
+      "duration_seconds": 5.57,
+      "bytes": 28051,
+      "sha256": "205ad3a3c38efefb2423202e99cd23eabe2dbce2c1b49c811381cfd620986294",
+      "text_sha256": "1d5b330037ef051d280e9fcc188fb9b2dbbe7a931cece455e9e5ffa783b4548e",
+      "sentences": [
+        [
+          0.0,
+          0.78
+        ],
+        [
+          1.23,
+          3.57
+        ],
+        [
+          4.02,
+          5.57
+        ]
+      ]
+    },
+    {
+      "id": "dl-culture-1-c",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-culture-1-c.ogg",
+      "duration_seconds": 7.17,
+      "bytes": 36579,
+      "sha256": "b8f77e86f57d805b78a7f858738f1e067e5f9584253dae807588b9df7e030293",
+      "text_sha256": "e84d6f93caa9bd2df185389850c61cc3e886650969702ab9121b717086e2f3d6",
+      "sentences": [
+        [
+          0.0,
+          2.38
+        ],
+        [
+          2.83,
+          5.17
+        ],
+        [
+          5.62,
+          7.17
+        ]
+      ]
+    },
+    {
+      "id": "dl-culture-1-d",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-culture-1-d.ogg",
+      "duration_seconds": 8.12,
+      "bytes": 41899,
+      "sha256": "190294dc39f87cf8ceb3d5ebfd30b7c182a07042dc58fd15aa69108aea23d187",
+      "text_sha256": "a40f5bec78ac54fc3067b20f4bb750b65292e97a97da33b50a8447e5251b8057",
+      "sentences": [
+        [
+          0.0,
+          1.68
+        ],
+        [
+          2.13,
+          5.49
+        ],
+        [
+          5.94,
+          8.12
+        ]
+      ]
+    },
+    {
+      "id": "dl-culture-1-e",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-culture-1-e.ogg",
+      "duration_seconds": 13.29,
+      "bytes": 62905,
+      "sha256": "b2fc5d12cf67da48272bc4947263c6346b3341397883f91f378241d6b8a9d78f",
+      "text_sha256": "42984667af5b13193b171f1c449e061df9bac5eaa81243e4a8eb50dc382cbe32",
+      "sentences": [
+        [
+          0.0,
+          1.49
+        ],
+        [
+          1.94,
+          5.6
+        ],
+        [
+          6.05,
+          6.85
+        ],
+        [
+          7.3,
+          10.66
+        ],
+        [
+          11.11,
+          13.29
+        ]
+      ]
+    },
+    {
+      "id": "dl-culture-1-f",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-culture-1-f.ogg",
+      "duration_seconds": 6.48,
+      "bytes": 34291,
+      "sha256": "f62f3fa223f75319df30cd05f68a62c209ba5b169e86d3cc9c412d85f547ce6f",
+      "text_sha256": "3ceb75c3fe50a4ead46a6f803b0e3e1d07ba679e98f3ba84244e24cd92f22bb9",
+      "sentences": [
+        [
+          0.0,
+          1.02
+        ],
+        [
+          1.47,
+          3.83
+        ],
+        [
+          4.28,
+          6.48
+        ]
+      ]
+    },
+    {
+      "id": "dl-culture-1-g",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-culture-1-g.ogg",
+      "duration_seconds": 7.57,
+      "bytes": 38953,
+      "sha256": "86eeed4aa29d2b15b8399838e055b3ce6aeb3fdf93b0fae2508fc3774ac6699a",
+      "text_sha256": "06646b76dce73a582986a547175eeb250aa38a333d179e9a79c14a0c2d58d32d",
+      "sentences": [
+        [
+          0.0,
+          2.27
+        ],
+        [
+          2.72,
+          5.31
+        ],
+        [
+          5.76,
+          7.57
+        ]
+      ]
+    },
+    {
+      "id": "dl-culture-1-h",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-culture-1-h.ogg",
+      "duration_seconds": 6.56,
+      "bytes": 34407,
+      "sha256": "6c6cdcf79583ec9c297d2f21b106e7350caf771b81e8c1f99237e64b749b8bc0",
+      "text_sha256": "4dc80a803079932d67c56b0037734d074c8952be0ed7ef816c094a2c0a6a8cd3",
+      "sentences": [
+        [
+          0.0,
+          1.28
+        ],
+        [
+          1.73,
+          3.91
+        ],
+        [
+          4.36,
+          6.56
+        ]
+      ]
+    },
+    {
+      "id": "dl-culture-1-x",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-culture-1-x.ogg",
+      "duration_seconds": 6.56,
+      "bytes": 34132,
+      "sha256": "156b19002d2c484a9bc117734d2e61f298b1f4a8cdeea8d7cb4242b11e2c9d16",
+      "text_sha256": "aa975f660740143089bb0bfc9a713dd308aac43fb440c7c339aa03e55153de4f",
+      "sentences": [
+        [
+          0.0,
+          1.22
+        ],
+        [
+          1.67,
+          3.83
+        ],
+        [
+          4.28,
+          6.56
+        ]
+      ]
+    },
+    {
+      "id": "dl-culture-1-y",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-culture-1-y.ogg",
+      "duration_seconds": 3.83,
+      "bytes": 21855,
+      "sha256": "ac88edb910806c254d2ae6472a7e953b62a0a7d7d3a5ff8f1c13b5a55f01cf8f",
+      "text_sha256": "c5cb8f9b7ffe7a9ad21a64cbb5d59328c847004f5e44a61871a16f5b1519fd6d",
+      "sentences": [
+        [
+          0.0,
+          1.22
+        ],
+        [
+          1.67,
+          3.83
+        ]
+      ]
+    },
+    {
+      "id": "dl-culture-1-z",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-culture-1-z.ogg",
+      "duration_seconds": 5.94,
+      "bytes": 30444,
+      "sha256": "9a0d01778d3ac6ade11a9cd58b17c490369ac41fc905288ee041623592af0e08",
+      "text_sha256": "8bb378696dad1b5a7aac14bdf49b4416300558305eada0dacb9359d083958b89",
+      "sentences": [
+        [
+          0.0,
+          1.22
+        ],
+        [
+          1.67,
+          3.83
+        ],
+        [
+          4.28,
+          5.94
+        ]
+      ]
+    },
+    {
+      "id": "dl-culture-2-a",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-culture-2-a.ogg",
+      "duration_seconds": 7.38,
+      "bytes": 37154,
+      "sha256": "7e62d9216459376a17b95bbd73de9c2a73114df81ff8be0a2a41240546d5ddec",
+      "text_sha256": "558111835b4497eefb66dd83ef8a0e446b540911514538fc83517ad445642e0d",
+      "sentences": [
+        [
+          0.0,
+          2.67
+        ],
+        [
+          3.12,
+          5.49
+        ],
+        [
+          5.94,
+          7.38
+        ]
+      ]
+    },
+    {
+      "id": "dl-culture-2-b",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-culture-2-b.ogg",
+      "duration_seconds": 10.42,
+      "bytes": 52440,
+      "sha256": "bcb0669ef7c23451392357e3c772758cdb22ced1479092f9322f2e7eb52eaaa0",
+      "text_sha256": "a643654728ca61c4e1e129501b2f14af698444b7b9baa4e2b2efd74e034f9f0c",
+      "sentences": [
+        [
+          0.0,
+          3.76
+        ],
+        [
+          4.21,
+          8.8
+        ],
+        [
+          9.25,
+          10.42
+        ]
+      ]
+    },
+    {
+      "id": "dl-culture-2-c",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-culture-2-c.ogg",
+      "duration_seconds": 10.6,
+      "bytes": 51473,
+      "sha256": "7c2894784e40b089cad67033828107a23e39f0ca99c023439f3ad6876b8969ca",
+      "text_sha256": "802aadca62eb872d8a9fca1dea7127b050dadfc8dfda712189da821fe0c34563",
+      "sentences": [
+        [
+          0.0,
+          0.5
+        ],
+        [
+          0.95,
+          3.94
+        ],
+        [
+          4.39,
+          8.98
+        ],
+        [
+          9.43,
+          10.6
+        ]
+      ]
+    },
+    {
+      "id": "dl-culture-2-d",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-culture-2-d.ogg",
+      "duration_seconds": 10.05,
+      "bytes": 50413,
+      "sha256": "58c4392ec577a8d45cf1d015c396084c1c9da362d8df12d8b6fce72170a9d372",
+      "text_sha256": "745d26d958387a6ef6a8a246ab885a99207e888e7de6536a90697db484838098",
+      "sentences": [
+        [
+          0.0,
+          0.82
+        ],
+        [
+          1.27,
+          4.47
+        ],
+        [
+          4.92,
+          7.73
+        ],
+        [
+          8.18,
+          10.05
+        ]
+      ]
+    },
+    {
+      "id": "dl-culture-2-e",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-culture-2-e.ogg",
+      "duration_seconds": 14.36,
+      "bytes": 70671,
+      "sha256": "c10d9f257dc0c056fdbf4f09ad61d6fdfe11b5510590625903fca7aae1207777",
+      "text_sha256": "35cfdd2f7e0307a0e8434f251f21f67ca5d56277dab1d192221bf7da77bb9a6e",
+      "sentences": [
+        [
+          0.0,
+          3.36
+        ],
+        [
+          3.81,
+          5.12
+        ],
+        [
+          5.57,
+          8.77
+        ],
+        [
+          9.22,
+          12.04
+        ],
+        [
+          12.49,
+          14.36
+        ]
+      ]
+    },
+    {
+      "id": "dl-culture-2-f",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-culture-2-f.ogg",
+      "duration_seconds": 5.12,
+      "bytes": 27475,
+      "sha256": "80cfb04861d9a3f4196dbc82b205eaf1fde74af1cf81266db903b925248e21b6",
+      "text_sha256": "0b98f303037b9a5f1f78022d17f140eb1a0922e1107146d2b13eddab897ad815",
+      "sentences": [
+        [
+          0.0,
+          2.82
+        ],
+        [
+          3.27,
+          5.12
+        ]
+      ]
+    },
+    {
+      "id": "dl-culture-2-g",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-culture-2-g.ogg",
+      "duration_seconds": 6.0,
+      "bytes": 32500,
+      "sha256": "ad5390bcc1802110eef81a12d2996ba8bbacbacabd7b9a48688046e41cf8ebfa",
+      "text_sha256": "d4c30d851b2e663960a18069adef336421c340e0af217332facc9c5592026cb3",
+      "sentences": [
+        [
+          0.0,
+          3.7
+        ],
+        [
+          4.15,
+          6.0
+        ]
+      ]
+    },
+    {
+      "id": "dl-culture-2-x",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-culture-2-x.ogg",
+      "duration_seconds": 7.59,
+      "bytes": 39527,
+      "sha256": "8689ef7e992b38adee50845aade55731c3aad857203620d82d7e406a76a627c6",
+      "text_sha256": "d62cd9f5a7ba7c4347a89ced0ab0bd83e50ac1abdc92e0eb1467ae540988d4c5",
+      "sentences": [
+        [
+          0.0,
+          3.07
+        ],
+        [
+          3.52,
+          6.07
+        ],
+        [
+          6.52,
+          7.59
+        ]
+      ]
+    },
+    {
+      "id": "dl-culture-2-y",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-culture-2-y.ogg",
+      "duration_seconds": 4.59,
+      "bytes": 25328,
+      "sha256": "13507dacc0c48cde372652a45a0e899c3bce8f3097a905e0e72c4315539bcca8",
+      "text_sha256": "e0ed6c196c46220c7e2e5442125e65ef9fad1851e7fae07f83713bfe5134c857",
+      "sentences": [
+        [
+          0.0,
+          3.07
+        ],
+        [
+          3.52,
+          4.59
+        ]
+      ]
+    },
+    {
+      "id": "dl-travel-1-a",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-travel-1-a.ogg",
+      "duration_seconds": 11.99,
+      "bytes": 58674,
+      "sha256": "5d0382c6cf4c497b0f042f6519c3315bdea161394ba8e35e0473453a21f48f6d",
+      "text_sha256": "357fb4f7552baf34c8648fee24371fb878948ea6654da6e23298265506144da6",
+      "sentences": [
+        [
+          0.0,
+          1.36
+        ],
+        [
+          1.81,
+          3.65
+        ],
+        [
+          4.1,
+          10.39
+        ],
+        [
+          10.84,
+          11.99
+        ]
+      ]
+    },
+    {
+      "id": "dl-travel-1-b",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-travel-1-b.ogg",
+      "duration_seconds": 7.12,
+      "bytes": 36471,
+      "sha256": "79ef7378bf2ee86df503e81871d706697e88034ea0e3c3852512933dc8cecde8",
+      "text_sha256": "ce8c2d5bd348acd03b6eb59196251bf4c026f0f05849f1a9f53824827ac18fb2",
+      "sentences": [
+        [
+          0.0,
+          1.1
+        ],
+        [
+          1.55,
+          4.83
+        ],
+        [
+          5.28,
+          7.12
+        ]
+      ]
+    },
+    {
+      "id": "dl-travel-1-c",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-travel-1-c.ogg",
+      "duration_seconds": 11.67,
+      "bytes": 57242,
+      "sha256": "3230c37d4384976f985479c1aa7a658bbd29f79f655b0427096ab24d7e7b4454",
+      "text_sha256": "5353d50630e1c04abab1da2f054add607f2f59c4b077d71bc85d93b4b13b8e5e",
+      "sentences": [
+        [
+          0.0,
+          2.69
+        ],
+        [
+          3.14,
+          5.65
+        ],
+        [
+          6.1,
+          9.38
+        ],
+        [
+          9.83,
+          11.67
+        ]
+      ]
+    },
+    {
+      "id": "dl-travel-1-d",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-travel-1-d.ogg",
+      "duration_seconds": 8.96,
+      "bytes": 46365,
+      "sha256": "359d7338aa7aa00262d86914110ecf0005b8d45219a77b603639da30064263fb",
+      "text_sha256": "3563b7aae78f1479f692a2724afc1026cd91db4d54659485e5fabf358add6689",
+      "sentences": [
+        [
+          0.0,
+          3.2
+        ],
+        [
+          3.65,
+          7.76
+        ],
+        [
+          8.21,
+          8.96
+        ]
+      ]
+    },
+    {
+      "id": "dl-travel-1-e",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-travel-1-e.ogg",
+      "duration_seconds": 8.29,
+      "bytes": 42764,
+      "sha256": "b3cfc020d69eb31b0434ef9fa9e96955616c30f31b4c180695589a0e971124ca",
+      "text_sha256": "dba102e292a54a9fc013d5013c5fff67bf2bcbd639340df27675c07781473c2f",
+      "sentences": [
+        [
+          0.0,
+          2.53
+        ],
+        [
+          2.98,
+          7.09
+        ],
+        [
+          7.54,
+          8.29
+        ]
+      ]
+    },
+    {
+      "id": "dl-travel-1-f",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-travel-1-f.ogg",
+      "duration_seconds": 3.44,
+      "bytes": 18978,
+      "sha256": "f2598235b98c5717f108350c8a2b513ed93af22ed7d4b5476ec812b769aa8be7",
+      "text_sha256": "91bb0d6ba5c95a6aa991eef7a1f47a1786ab99738053a5652aeed0fe332b6382",
+      "sentences": [
+        [
+          0.0,
+          1.25
+        ],
+        [
+          1.7,
+          3.44
+        ]
+      ]
+    },
+    {
+      "id": "dl-travel-1-g",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-travel-1-g.ogg",
+      "duration_seconds": 4.96,
+      "bytes": 27056,
+      "sha256": "72d3e1e160d5a01a4c1b000b49b6a89420295e16bd790846e0d872514c42b019",
+      "text_sha256": "f6fa345f6c60818b61acdfacd876661b3900139964bc32fcf55d3bbf162a7f63",
+      "sentences": [
+        [
+          0.0,
+          2.77
+        ],
+        [
+          3.22,
+          4.96
+        ]
+      ]
+    },
+    {
+      "id": "dl-travel-1-x",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-travel-1-x.ogg",
+      "duration_seconds": 5.94,
+      "bytes": 30439,
+      "sha256": "57531eaa6acfcff367fe318c6172c8f9db38ec2b3683566fb2663d861d96d5d6",
+      "text_sha256": "5ade28762a948b3b182b092f82e24e6ffc91d947be38d5371bfab14c228fd5c7",
+      "sentences": [
+        [
+          0.0,
+          0.66
+        ],
+        [
+          1.11,
+          4.0
+        ],
+        [
+          4.45,
+          5.94
+        ]
+      ]
+    },
+    {
+      "id": "dl-travel-1-y",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-travel-1-y.ogg",
+      "duration_seconds": 5.94,
+      "bytes": 30439,
+      "sha256": "57531eaa6acfcff367fe318c6172c8f9db38ec2b3683566fb2663d861d96d5d6",
+      "text_sha256": "5ade28762a948b3b182b092f82e24e6ffc91d947be38d5371bfab14c228fd5c7",
+      "sentences": [
+        [
+          0.0,
+          0.66
+        ],
+        [
+          1.11,
+          4.0
+        ],
+        [
+          4.45,
+          5.94
+        ]
+      ]
+    },
+    {
+      "id": "dl-travel-2-a",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-travel-2-a.ogg",
+      "duration_seconds": 4.74,
+      "bytes": 25052,
+      "sha256": "50e932ae68115350bfdde2f914de455e717cfc45b1fae39d8c3315b8147665e4",
+      "text_sha256": "93c6f019becc4e01ca0ceed8c08f0d93f50f36e099d1b76a2cd4edfea79183aa",
+      "sentences": [
+        [
+          0.0,
+          3.04
+        ],
+        [
+          3.49,
+          4.74
+        ]
+      ]
+    },
+    {
+      "id": "dl-travel-2-b",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-travel-2-b.ogg",
+      "duration_seconds": 7.91,
+      "bytes": 40200,
+      "sha256": "ec3997261d40d32ace4bccbc3ec7cdb6bbcdfad01fe43de2f90fac2237002e0b",
+      "text_sha256": "1be8edcf99dc71ad3130ea66f2a0e4d02a804aef6de1af5eab191271a5d436a3",
+      "sentences": [
+        [
+          0.0,
+          3.02
+        ],
+        [
+          3.47,
+          6.43
+        ],
+        [
+          6.88,
+          7.91
+        ]
+      ]
+    },
+    {
+      "id": "dl-travel-2-d",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-travel-2-d.ogg",
+      "duration_seconds": 7.43,
+      "bytes": 38534,
+      "sha256": "58077c1accd3b4fced265fa77b7780978468bbeaf1526a1008a7639335ea9aab",
+      "text_sha256": "e21f6ef4338d4d584daefbb19087be4e8ba212b39e67187dd7542abaa3a43b00",
+      "sentences": [
+        [
+          0.0,
+          2.26
+        ],
+        [
+          2.71,
+          5.95
+        ],
+        [
+          6.4,
+          7.43
+        ]
+      ]
+    },
+    {
+      "id": "dl-travel-2-e",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-travel-2-e.ogg",
+      "duration_seconds": 6.18,
+      "bytes": 32894,
+      "sha256": "b8643318ed9d879091c133dd8fe449ede9d5013ce6ce4037181b4e3b785d9657",
+      "text_sha256": "a811d3c914e492b31a2cb53d61d029a712e3df2c4f4d15cd866601892f9cd625",
+      "sentences": [
+        [
+          0.0,
+          4.83
+        ],
+        [
+          5.28,
+          6.18
+        ]
+      ]
+    },
+    {
+      "id": "dl-travel-2-c",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-travel-2-c.ogg",
+      "duration_seconds": 8.02,
+      "bytes": 40426,
+      "sha256": "649b7eeb737d19ffe07ff1a9ea5c0f89aff65ababb6cd7830451f238ff2fa1c6",
+      "text_sha256": "a577ebbeb11b43481a9a149740e3afc84eae3e8f4a60a2e9c130ffb7738335e6",
+      "sentences": [
+        [
+          0.0,
+          2.46
+        ],
+        [
+          2.91,
+          6.13
+        ],
+        [
+          6.58,
+          8.02
+        ]
+      ]
+    },
+    {
+      "id": "dl-travel-2-f",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-travel-2-f.ogg",
+      "duration_seconds": 11.08,
+      "bytes": 54124,
+      "sha256": "faddc494e894b91c54c095bba8be43964ea321a43ff5a77208c0eb3cb852757e",
+      "text_sha256": "a63a126806dd763e49a6cd317bcb5766110d4abfc5f9e2db943c464ebe3ba1c4",
+      "sentences": [
+        [
+          0.0,
+          3.12
+        ],
+        [
+          3.57,
+          5.7
+        ],
+        [
+          6.15,
+          8.8
+        ],
+        [
+          9.25,
+          11.08
+        ]
+      ]
+    },
+    {
+      "id": "dl-travel-2-g",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-travel-2-g.ogg",
+      "duration_seconds": 6.74,
+      "bytes": 33873,
+      "sha256": "80ccf796d42441e229eb86c9329b105c69d68a89f6277e02a63fd68c8c9f4088",
+      "text_sha256": "3ebf769d325d639850d7fa6937172e0285eff31c976bedc80cd3b2bba5571955",
+      "sentences": [
+        [
+          0.0,
+          1.36
+        ],
+        [
+          1.81,
+          4.47
+        ],
+        [
+          4.92,
+          6.74
+        ]
+      ]
+    },
+    {
+      "id": "dl-travel-2-x",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-travel-2-x.ogg",
+      "duration_seconds": 8.34,
+      "bytes": 43326,
+      "sha256": "e554b16703c499b0b353b4206f6aacafb8132b1c34001725adbbb52e14b63ab2",
+      "text_sha256": "bb110e6be74c72d8b34fcfa2378ee5ce9f13e20222e61babb574f30125a52b31",
+      "sentences": [
+        [
+          0.0,
+          1.09
+        ],
+        [
+          1.54,
+          6.82
+        ],
+        [
+          7.27,
+          8.34
+        ]
+      ]
+    },
+    {
+      "id": "dl-travel-2-y",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-travel-2-y.ogg",
+      "duration_seconds": 2.77,
+      "bytes": 18093,
+      "sha256": "1e298659a06a8105aa4fad82b1855702bdf4dde195476f03c1b169970227affe",
+      "text_sha256": "1be7c90abb917676604e587611dd89bff8baff337957513d766cfd2a91347c41",
+      "sentences": [
+        [
+          0.0,
+          2.77
+        ]
+      ]
+    },
+    {
+      "id": "dl-health-1-a",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-health-1-a.ogg",
+      "duration_seconds": 5.31,
+      "bytes": 29280,
+      "sha256": "fd24454f4debbde52d96ba6b80946df49864b425e67a202250f27520f2205870",
+      "text_sha256": "aa7827cd31199a1de5f06857f0b7a9087f667fb8c507008b21bbf154c19ab16c",
+      "sentences": [
+        [
+          0.0,
+          2.06
+        ],
+        [
+          2.51,
+          5.31
+        ]
+      ]
+    },
+    {
+      "id": "dl-health-1-b",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-health-1-b.ogg",
+      "duration_seconds": 9.52,
+      "bytes": 49073,
+      "sha256": "3f8928a6153b7dfd832ef116623aef1f1699b7f44a15f21f5b3941a6dcc7569a",
+      "text_sha256": "7a0caff9165bec1348ccac9e1e12d64607d98f8bec5b9731fbe0f9ca184f67b1",
+      "sentences": [
+        [
+          0.0,
+          1.78
+        ],
+        [
+          2.23,
+          6.02
+        ],
+        [
+          6.47,
+          9.52
+        ]
+      ]
+    },
+    {
+      "id": "dl-health-1-c",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-health-1-c.ogg",
+      "duration_seconds": 7.88,
+      "bytes": 40413,
+      "sha256": "bdef8a39050cc06d00b1bd78bcdcdb233c477ab30f178d4b72e974704dcd3d2e",
+      "text_sha256": "258105c4939fd648d6b44eb5828eeb74a484ce135f9086f7e4f51f1af389769f",
+      "sentences": [
+        [
+          0.0,
+          3.54
+        ],
+        [
+          3.99,
+          6.11
+        ],
+        [
+          6.56,
+          7.88
+        ]
+      ]
+    },
+    {
+      "id": "dl-health-1-d",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-health-1-d.ogg",
+      "duration_seconds": 9.88,
+      "bytes": 48604,
+      "sha256": "66b7479448212f47fd9df4b2bf391d06ceae127eda85e7a47fc08e3512e423fe",
+      "text_sha256": "09466b2ba019a3e7f7d9ecb174d3e7d1b397624f8ff02d8e49d26de4a416dc54",
+      "sentences": [
+        [
+          0.0,
+          1.1
+        ],
+        [
+          1.55,
+          4.07
+        ],
+        [
+          4.52,
+          8.12
+        ],
+        [
+          8.57,
+          9.88
+        ]
+      ]
+    },
+    {
+      "id": "dl-health-1-e",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-health-1-e.ogg",
+      "duration_seconds": 8.92,
+      "bytes": 44509,
+      "sha256": "b19a441690dc085ea5c0550f44d58e654a789a0ba97259f69bab60a362fa8272",
+      "text_sha256": "d739e203f7f4fbfa09099f22f54bb9e455aa5ffe4800e608d99e6935447837cd",
+      "sentences": [
+        [
+          0.0,
+          1.17
+        ],
+        [
+          1.62,
+          7.31
+        ],
+        [
+          7.76,
+          8.92
+        ]
+      ]
+    },
+    {
+      "id": "dl-health-1-g",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-health-1-g.ogg",
+      "duration_seconds": 11.33,
+      "bytes": 58933,
+      "sha256": "9d1b28ec172db1726e3ab255315c2618db721ccd3954d7ae757cae9dca404c4c",
+      "text_sha256": "b426d8d9f3dbe8a704cac1204ba6eec91b891d955091581e3e8bb430fc45a8b1",
+      "sentences": [
+        [
+          0.0,
+          6.8
+        ],
+        [
+          7.25,
+          9.86
+        ],
+        [
+          10.31,
+          11.33
+        ]
+      ]
+    },
+    {
+      "id": "dl-health-1-f",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-health-1-f.ogg",
+      "duration_seconds": 9.41,
+      "bytes": 45888,
+      "sha256": "228669f825f90ac8d29f4e455b323b1e59da7acdf7b971ef38401d951ff86533",
+      "text_sha256": "92d0b0f01a8ba2ec161f726fb2c7b8b7f4574e39beefb62354627409148b692a",
+      "sentences": [
+        [
+          0.0,
+          0.7
+        ],
+        [
+          1.15,
+          3.75
+        ],
+        [
+          4.2,
+          7.43
+        ],
+        [
+          7.88,
+          9.41
+        ]
+      ]
+    },
+    {
+      "id": "dl-health-1-x",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-health-1-x.ogg",
+      "duration_seconds": 6.05,
+      "bytes": 30156,
+      "sha256": "fefd2e1bb8c73dd2eeaa543e83102e8e0e6992cb35c957bd3aff8d57fcf8a9cd",
+      "text_sha256": "3c4fb71c4cc78a7fe04c6d22f436208f0fe58fa61226f7ec0614b499a04ae980",
+      "sentences": [
+        [
+          0.0,
+          1.1
+        ],
+        [
+          1.55,
+          4.18
+        ],
+        [
+          4.63,
+          6.05
+        ]
+      ]
+    },
+    {
+      "id": "dl-health-1-y",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-health-1-y.ogg",
+      "duration_seconds": 6.29,
+      "bytes": 31620,
+      "sha256": "ca155c7d847a13d596bfab662192adc156d85c6cd636071f64692df6bd5d4726",
+      "text_sha256": "7118b7c63b192e0fc5fe85a4462b4fa69c17ae5d54d473f65365b80e9274dda7",
+      "sentences": [
+        [
+          0.0,
+          1.36
+        ],
+        [
+          1.81,
+          4.42
+        ],
+        [
+          4.87,
+          6.29
+        ]
+      ]
+    },
+    {
+      "id": "dl-health-2-a",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-health-2-a.ogg",
+      "duration_seconds": 6.87,
+      "bytes": 35886,
+      "sha256": "10f06c7c9dc16ab8207c22a93af47bfa6bfa5c07a9862649abcbd3ce26b3fa6c",
+      "text_sha256": "c6672e6504fd1a1c15db3e578acc066bf669d3f4362db744aa5bf2f57a02f554",
+      "sentences": [
+        [
+          0.0,
+          2.69
+        ],
+        [
+          3.14,
+          6.87
+        ]
+      ]
+    },
+    {
+      "id": "dl-health-2-b",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-health-2-b.ogg",
+      "duration_seconds": 8.18,
+      "bytes": 41925,
+      "sha256": "eabba92e57ae41e3bd6336088fa4aa6bd25610b37afed5a9e712e7de6b34c7b2",
+      "text_sha256": "c2a92ea1312b039454bd898666a56c1cfdc665e5e8dab410ffcba6f7f752bca4",
+      "sentences": [
+        [
+          0.0,
+          2.72
+        ],
+        [
+          3.17,
+          6.47
+        ],
+        [
+          6.92,
+          8.18
+        ]
+      ]
+    },
+    {
+      "id": "dl-health-2-c",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-health-2-c.ogg",
+      "duration_seconds": 7.27,
+      "bytes": 36246,
+      "sha256": "ba4ab584d3ea7e1fe96c9c35bd955e7f7c9dc54f7438f8d76c6ed4c3da4c5d3b",
+      "text_sha256": "c20ed9938a551ecd66dc030f82b382ca9c8544351763b9eb68aedab0240848d2",
+      "sentences": [
+        [
+          0.0,
+          1.1
+        ],
+        [
+          1.55,
+          5.41
+        ],
+        [
+          5.86,
+          7.27
+        ]
+      ]
+    },
+    {
+      "id": "dl-health-2-d",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-health-2-d.ogg",
+      "duration_seconds": 10.13,
+      "bytes": 50228,
+      "sha256": "2b14e1971ea2c2207d647d20388406a018293be418bf6e1630c924eac4da0903",
+      "text_sha256": "16a5b2368acfe3da667b92c9dc73e6403d31b0ee46aa4a07d095ea9f597326b0",
+      "sentences": [
+        [
+          0.0,
+          2.18
+        ],
+        [
+          2.63,
+          4.27
+        ],
+        [
+          4.72,
+          8.42
+        ],
+        [
+          8.87,
+          10.13
+        ]
+      ]
+    },
+    {
+      "id": "dl-health-2-e",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-health-2-e.ogg",
+      "duration_seconds": 10.79,
+      "bytes": 53605,
+      "sha256": "87e73aa7fc6665dbf5562c4650b006b002fb6daa85605dcb98358a2ac3acb196",
+      "text_sha256": "0634d109f1285432c9f6bd2a3e5c5c3422ce403b6941ca323a28a766a74bc00a",
+      "sentences": [
+        [
+          0.0,
+          1.95
+        ],
+        [
+          2.4,
+          6.43
+        ],
+        [
+          6.88,
+          9.44
+        ],
+        [
+          9.89,
+          10.79
+        ]
+      ]
+    },
+    {
+      "id": "dl-health-2-f",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-health-2-f.ogg",
+      "duration_seconds": 6.37,
+      "bytes": 32438,
+      "sha256": "ce43f90dcc22e68299b54bd4e27f235fea9d3f37e0f400a4669fbb5e9683fe7d",
+      "text_sha256": "8435302a08f69ceb57cea2f45376c260808aa17a1fb96c87210e7446f2c93745",
+      "sentences": [
+        [
+          0.0,
+          1.1
+        ],
+        [
+          1.55,
+          4.67
+        ],
+        [
+          5.12,
+          6.37
+        ]
+      ]
+    },
+    {
+      "id": "dl-health-2-x",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-health-2-x.ogg",
+      "duration_seconds": 7.07,
+      "bytes": 38065,
+      "sha256": "f1edb2109eee795861a75f79f1c331a07e5755a6f55cd362ff5b3e6b3e1c4cad",
+      "text_sha256": "aede5d5be7f081552a6e0c17bb28d95506430391cc0e7fe50542ecc0a21a7a64",
+      "sentences": [
+        [
+          0.0,
+          1.36
+        ],
+        [
+          1.81,
+          7.07
+        ]
+      ]
+    },
+    {
+      "id": "dl-health-2-y",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-health-2-y.ogg",
+      "duration_seconds": 9.17,
+      "bytes": 46253,
+      "sha256": "02d1e9ee8509bf0726811ce0e8b440de71c932a95cb547f16aa57fa39e72620b",
+      "text_sha256": "8c546ae12c24b7143ec9d0ee7741859b4cc63b68bb96e36de97d453182f80246",
+      "sentences": [
+        [
+          0.0,
+          1.3
+        ],
+        [
+          1.75,
+          3.46
+        ],
+        [
+          3.91,
+          9.17
+        ]
+      ]
+    },
+    {
+      "id": "dl-work-1-a",
+      "level": "B2.1",
+      "path": "assets/audio/deals/dl-work-1-a.ogg",
+      "duration_seconds": 11.4,
+      "bytes": 57483,
+      "sha256": "7b898c6bc86bb61df5b53f3cfe08282012a5f864321d7fb4d066c027c92edb95",
+      "text_sha256": "8e2a11bc2e145f01194a9a07226460ee23fcdae3e6eb464ab7abcead5d05dbf4",
+      "sentences": [
+        [
+          0.0,
+          2.32
+        ],
+        [
+          2.77,
+          5.14
+        ],
+        [
+          5.59,
+          8.61
+        ],
+        [
+          9.06,
+          11.4
+        ]
+      ]
+    },
+    {
+      "id": "dl-work-1-b",
+      "level": "B2.1",
+      "path": "assets/audio/deals/dl-work-1-b.ogg",
+      "duration_seconds": 9.78,
+      "bytes": 49702,
+      "sha256": "ce1a5600b04a5da18f939ab1d7460ef4f39397aa1e5903a6758d73c73013bc3d",
+      "text_sha256": "72dd3b6e34eb70d821ff0cbd2aabb9326a23669be6c69d0d5d8dc41a11f494dd",
+      "sentences": [
+        [
+          0.0,
+          2.06
+        ],
+        [
+          2.51,
+          8.16
+        ],
+        [
+          8.61,
+          9.78
+        ]
+      ]
+    },
+    {
+      "id": "dl-work-1-c",
+      "level": "B2.1",
+      "path": "assets/audio/deals/dl-work-1-c.ogg",
+      "duration_seconds": 9.51,
+      "bytes": 49107,
+      "sha256": "a3db176da0792d68ebca0e13cfa3fffe3c6e38fb5bc2279205564e88b32b42cb",
+      "text_sha256": "3345262ecb453df69aac80d4622727f19687787679c58355610581f4c94bb758",
+      "sentences": [
+        [
+          0.0,
+          2.22
+        ],
+        [
+          2.67,
+          7.62
+        ],
+        [
+          8.07,
+          9.51
+        ]
+      ]
+    },
+    {
+      "id": "dl-work-1-d",
+      "level": "B2.1",
+      "path": "assets/audio/deals/dl-work-1-d.ogg",
+      "duration_seconds": 10.85,
+      "bytes": 54722,
+      "sha256": "b9110257968ebbe7496da128ad50afecd3799ccfc38ca3a02dc7fb9d67fbcdce",
+      "text_sha256": "d414571eac99c64a3727a5db302a20b9c39327f14ac7f8e604c629edf6b62724",
+      "sentences": [
+        [
+          0.0,
+          1.04
+        ],
+        [
+          1.49,
+          5.97
+        ],
+        [
+          6.42,
+          10.85
+        ]
+      ]
+    },
+    {
+      "id": "dl-work-1-e",
+      "level": "B2.1",
+      "path": "assets/audio/deals/dl-work-1-e.ogg",
+      "duration_seconds": 8.66,
+      "bytes": 45626,
+      "sha256": "bf9820a7a9339420810e6d35cf867a542702940f71a398251b18680e5c1b865d",
+      "text_sha256": "47cd9b7a600c735696b5baa0b0228bc7719646b5f8628412a489fe4496e4d072",
+      "sentences": [
+        [
+          0.0,
+          3.2
+        ],
+        [
+          3.65,
+          8.66
+        ]
+      ]
+    },
+    {
+      "id": "dl-work-1-f",
+      "level": "B2.1",
+      "path": "assets/audio/deals/dl-work-1-f.ogg",
+      "duration_seconds": 12.32,
+      "bytes": 63886,
+      "sha256": "9d76bf7aa538293fe62f2214b16e497425282c35cb0c7fafed4f988bb9ccfdda",
+      "text_sha256": "f33d190facd488cc19a77df8f2f7d50332b8cc64b5f77fc57d09a2d8a4fc27ea",
+      "sentences": [
+        [
+          0.0,
+          2.37
+        ],
+        [
+          2.82,
+          8.69
+        ],
+        [
+          9.14,
+          12.32
+        ]
+      ]
+    },
+    {
+      "id": "dl-work-1-x",
+      "level": "B2.1",
+      "path": "assets/audio/deals/dl-work-1-x.ogg",
+      "duration_seconds": 8.61,
+      "bytes": 44839,
+      "sha256": "6e8e0c4aaae779894d5c2f618bd38d5603140cba8ea1b1ef45ee5b75eafc42a3",
+      "text_sha256": "6d4ecd0c7f07221fd8897a26c956d59737b9c04b9ca38cee48b20e70f7e12e78",
+      "sentences": [
+        [
+          0.0,
+          1.36
+        ],
+        [
+          1.81,
+          5.38
+        ],
+        [
+          5.83,
+          8.61
+        ]
+      ]
+    },
+    {
+      "id": "dl-work-1-y",
+      "level": "B2.1",
+      "path": "assets/audio/deals/dl-work-1-y.ogg",
+      "duration_seconds": 6.77,
+      "bytes": 35953,
+      "sha256": "408dcd9958f39af42dc3a6112ce1e42666eaf268e5196906946c526ae1a6315c",
+      "text_sha256": "8f999a3adb1c47b6a306bedb56c0692f7a768307966f4fa182700b8daed1c2f0",
+      "sentences": [
+        [
+          0.0,
+          2.35
+        ],
+        [
+          2.8,
+          6.77
+        ]
+      ]
+    },
+    {
+      "id": "dl-work-1-z",
+      "level": "B2.1",
+      "path": "assets/audio/deals/dl-work-1-z.ogg",
+      "duration_seconds": 7.36,
+      "bytes": 40360,
+      "sha256": "fb3a75060b9069bd2445e1e4c685e6919110011db3ad1a01e21abac92faac6a1",
+      "text_sha256": "94ea66114061e95febc81dfed7e72d678913d667b58deab158e7e5f6bbb5fb09",
+      "sentences": [
+        [
+          0.0,
+          2.94
+        ],
+        [
+          3.39,
+          7.36
+        ]
+      ]
+    },
+    {
+      "id": "dl-work-2-a",
+      "level": "B2.1",
+      "path": "assets/audio/deals/dl-work-2-a.ogg",
+      "duration_seconds": 9.4,
+      "bytes": 48247,
+      "sha256": "b3635708c0d87e89da6914d42aeedb7b0ffb31a6bbfa1352dfd4dc90539a5ef7",
+      "text_sha256": "2d7a8aef488cb8efb750d6252ca274aa3772dd483411b700dd991f74fd3db4e7",
+      "sentences": [
+        [
+          0.0,
+          1.39
+        ],
+        [
+          1.84,
+          7.73
+        ],
+        [
+          8.18,
+          9.4
+        ]
+      ]
+    },
+    {
+      "id": "dl-work-2-b",
+      "level": "B2.1",
+      "path": "assets/audio/deals/dl-work-2-b.ogg",
+      "duration_seconds": 8.26,
+      "bytes": 44851,
+      "sha256": "c081a350f4dc3d2da0ef9410d722102a03e07bbce57c50fd030c610dd1384318",
+      "text_sha256": "c95845105cd8853f866c9bdead0f51bc2542151591704d4d0d8e7a0491b1e6a1",
+      "sentences": [
+        [
+          0.0,
+          6.29
+        ],
+        [
+          6.74,
+          8.26
+        ]
+      ]
+    },
+    {
+      "id": "dl-work-2-c",
+      "level": "B2.1",
+      "path": "assets/audio/deals/dl-work-2-c.ogg",
+      "duration_seconds": 9.25,
+      "bytes": 48239,
+      "sha256": "4ef3a16d310e978ffe3c82ed3c93e5a0aba672527a78f96f0fb2cdf17aaceff8",
+      "text_sha256": "ac583a13d0af25ffb047dfd86ffd900b3e862bfc6c49e630089d95046d18ee0c",
+      "sentences": [
+        [
+          0.0,
+          1.06
+        ],
+        [
+          1.51,
+          7.65
+        ],
+        [
+          8.1,
+          9.25
+        ]
+      ]
+    },
+    {
+      "id": "dl-work-2-d",
+      "level": "B2.1",
+      "path": "assets/audio/deals/dl-work-2-d.ogg",
+      "duration_seconds": 14.33,
+      "bytes": 73368,
+      "sha256": "7ed095838fee412bb31393347d924082a2d7cfb345814f9440c36e838455c355",
+      "text_sha256": "b7c2689086a88c542a4ea6172b63d4a5e52d0c0209c9b940ad1800ef0d91fcba",
+      "sentences": [
+        [
+          0.0,
+          2.1
+        ],
+        [
+          2.55,
+          6.13
+        ],
+        [
+          6.58,
+          12.72
+        ],
+        [
+          13.17,
+          14.33
+        ]
+      ]
+    },
+    {
+      "id": "dl-work-2-e",
+      "level": "B2.1",
+      "path": "assets/audio/deals/dl-work-2-e.ogg",
+      "duration_seconds": 6.79,
+      "bytes": 34631,
+      "sha256": "89206f5c9c7a514709c2ed207a9242407ac01d59136879c5d23340c26e9cb1ba",
+      "text_sha256": "b44f8a550b00b52d051bc6cd8fdde36a9525a074879b5ac11cd2f273e725dfd0",
+      "sentences": [
+        [
+          0.0,
+          1.1
+        ],
+        [
+          1.55,
+          5.25
+        ],
+        [
+          5.7,
+          6.79
+        ]
+      ]
+    },
+    {
+      "id": "dl-work-2-f",
+      "level": "B2.1",
+      "path": "assets/audio/deals/dl-work-2-f.ogg",
+      "duration_seconds": 8.98,
+      "bytes": 46359,
+      "sha256": "2a2df7957d4ecfe0fdaa7730f1debe95439b69446020f8585ceaa2f9bb241c9e",
+      "text_sha256": "7ffb1c5b7a3dabab4cd3c1f06eee1a7d139c9bb4b3e21f49253b689dfa216518",
+      "sentences": [
+        [
+          0.0,
+          3.3
+        ],
+        [
+          3.75,
+          7.44
+        ],
+        [
+          7.89,
+          8.98
+        ]
+      ]
+    },
+    {
+      "id": "dl-work-2-g",
+      "level": "B2.1",
+      "path": "assets/audio/deals/dl-work-2-g.ogg",
+      "duration_seconds": 11.38,
+      "bytes": 56345,
+      "sha256": "d0ca464a4126ad5788b861c2ae07dc2c934f8e53cf840ad8e12feccf86922435",
+      "text_sha256": "1cfe2102fb101f3e71dc12c4d2275f6038bce41dc5d606f610e1eabd132a294d",
+      "sentences": [
+        [
+          0.0,
+          1.63
+        ],
+        [
+          2.08,
+          6.79
+        ],
+        [
+          7.24,
+          9.62
+        ],
+        [
+          10.07,
+          11.38
+        ]
+      ]
+    },
+    {
+      "id": "dl-work-2-x",
+      "level": "B2.1",
+      "path": "assets/audio/deals/dl-work-2-x.ogg",
+      "duration_seconds": 5.73,
+      "bytes": 31415,
+      "sha256": "b574812538c8d877ad8accd7ddb8a82dfb16f2e34b23885972deb12c09e8ddff",
+      "text_sha256": "80804ac41d9a0c43b7204fd644933955855c5485129ee2a2eca6e04dfefc1435",
+      "sentences": [
+        [
+          0.0,
+          1.94
+        ],
+        [
+          2.39,
+          5.73
+        ]
+      ]
+    },
+    {
+      "id": "dl-work-2-y",
+      "level": "B2.1",
+      "path": "assets/audio/deals/dl-work-2-y.ogg",
+      "duration_seconds": 4.9,
+      "bytes": 26421,
+      "sha256": "31ddaae8fd4b55ec53587cf515bed0fda6db90fe7524137112dbf120089d44bf",
+      "text_sha256": "69223e899933e5639ddb20c8148d8ff3b6d931878c95bd85015068e3c206a120",
+      "sentences": [
+        [
+          0.0,
+          3.18
+        ],
+        [
+          3.63,
+          4.9
+        ]
+      ]
+    },
+    {
+      "id": "dl-work-2-z",
+      "level": "B2.1",
+      "path": "assets/audio/deals/dl-work-2-z.ogg",
+      "duration_seconds": 5.03,
+      "bytes": 28116,
+      "sha256": "3d4ac7ba48c24c51a81c6c46d8424a5fbcb9af5c630d6d06d47e25f6962d536d",
+      "text_sha256": "0d0a3407cbf0a8193e23e1ef3154d51145d20ca68cf4805d0175634a4910d4d7",
+      "sentences": [
+        [
+          0.0,
+          1.9
+        ],
+        [
+          2.35,
+          5.03
+        ]
+      ]
+    },
+    {
+      "id": "dl-environment-1-a",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-environment-1-a.ogg",
+      "duration_seconds": 7.01,
+      "bytes": 36246,
+      "sha256": "a4009d6d8e729eed88f1929677798813eff6961e8a5b9cf78f374c20f6e58f07",
+      "text_sha256": "a8697774747497bd2c193d84db870222563a8b7d0e7cbae88b8e8bc7b9828ab2",
+      "sentences": [
+        [
+          0.0,
+          0.45
+        ],
+        [
+          0.9,
+          3.7
+        ],
+        [
+          4.15,
+          7.01
+        ]
+      ]
+    },
+    {
+      "id": "dl-environment-1-b",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-environment-1-b.ogg",
+      "duration_seconds": 9.27,
+      "bytes": 45498,
+      "sha256": "691a0e2b2afd901cd1f480c7f31363948df5be044800c0fdd21e03909f59b038",
+      "text_sha256": "88ede04ab5152d7e823d3d1f4d18350e8aa76b8d196748b56d138911197681a4",
+      "sentences": [
+        [
+          0.0,
+          1.23
+        ],
+        [
+          1.68,
+          6.23
+        ],
+        [
+          6.68,
+          7.92
+        ],
+        [
+          8.37,
+          9.27
+        ]
+      ]
+    },
+    {
+      "id": "dl-environment-1-c",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-environment-1-c.ogg",
+      "duration_seconds": 8.21,
+      "bytes": 43747,
+      "sha256": "3ae72cf7128a800a588de4804483f7536d8642da40ce80cff0e6f3c8aedeaaec",
+      "text_sha256": "13a0bbf98c0f33ca2bf044aaeb54dfc0d0b065a0839476126c2631d530c18e2a",
+      "sentences": [
+        [
+          0.0,
+          1.06
+        ],
+        [
+          1.51,
+          6.1
+        ],
+        [
+          6.55,
+          8.21
+        ]
+      ]
+    },
+    {
+      "id": "dl-environment-1-d",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-environment-1-d.ogg",
+      "duration_seconds": 11.35,
+      "bytes": 56873,
+      "sha256": "cd8a20052c4182adb0248d37023f131fc718efa52c12b8a4bc542ee910092af7",
+      "text_sha256": "604f337cde1ab10fc6c2fbcd76f84841fe0e39db7b67389f0a608db2a0f4a2d1",
+      "sentences": [
+        [
+          0.0,
+          0.78
+        ],
+        [
+          1.23,
+          4.19
+        ],
+        [
+          4.64,
+          9.24
+        ],
+        [
+          9.69,
+          11.35
+        ]
+      ]
+    },
+    {
+      "id": "dl-environment-1-e",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-environment-1-e.ogg",
+      "duration_seconds": 8.07,
+      "bytes": 42337,
+      "sha256": "f1eec5e6682bc3dd7eef69eb6bc7d6c4b11cb95b041ac237d970122da9ee46c4",
+      "text_sha256": "d2fb0ee53d44566f1300908f5b1caebca41f134aa3a1cab1f823540f7178256f",
+      "sentences": [
+        [
+          0.0,
+          1.12
+        ],
+        [
+          1.57,
+          5.54
+        ],
+        [
+          5.99,
+          8.07
+        ]
+      ]
+    },
+    {
+      "id": "dl-environment-1-f",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-environment-1-f.ogg",
+      "duration_seconds": 10.13,
+      "bytes": 52850,
+      "sha256": "53c7a8bfdafa6198b9cf869f7715527172dda7dd24a4a5b765403bf2af0fe3dd",
+      "text_sha256": "8f6a42c6d695e9e3ad610e2f52cce3658af3e9a8eddf796bf87efd971aa8b228",
+      "sentences": [
+        [
+          0.0,
+          3.18
+        ],
+        [
+          3.63,
+          7.6
+        ],
+        [
+          8.05,
+          10.13
+        ]
+      ]
+    },
+    {
+      "id": "dl-environment-1-g",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-environment-1-g.ogg",
+      "duration_seconds": 6.79,
+      "bytes": 36979,
+      "sha256": "990ba1d41ec6ccd3434b2243e4c795b5bb5ce6af0af43925eba7e770f0166fcb",
+      "text_sha256": "0f8c122fa7bbfd4efd26a3ead8a5641cb40c36c2055db6683ac9cb59aae67610",
+      "sentences": [
+        [
+          0.0,
+          3.79
+        ],
+        [
+          4.24,
+          6.79
+        ]
+      ]
+    },
+    {
+      "id": "dl-environment-1-x",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-environment-1-x.ogg",
+      "duration_seconds": 7.0,
+      "bytes": 35849,
+      "sha256": "4544ece67e48681c21eee3348168cb88bd7990c36935912c4a86cf35bb1943ea",
+      "text_sha256": "06a7ad4f136c34d2b5e89c89dcb3a5a4d25badf1822edf2a7dfc5cfb6da8c2a9",
+      "sentences": [
+        [
+          0.0,
+          1.1
+        ],
+        [
+          1.55,
+          4.35
+        ],
+        [
+          4.8,
+          7.0
+        ]
+      ]
+    },
+    {
+      "id": "dl-environment-1-y",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-environment-1-y.ogg",
+      "duration_seconds": 8.98,
+      "bytes": 46352,
+      "sha256": "52f411dfd48e1feb313f99b67c3fd8595af46fbb93474e31447750d4adfc05a1",
+      "text_sha256": "53601ac0179caca0c307a9bba0e60110bdcaf0739d57cf8be3b0c665da48d1d8",
+      "sentences": [
+        [
+          0.0,
+          3.09
+        ],
+        [
+          3.54,
+          6.34
+        ],
+        [
+          6.79,
+          8.98
+        ]
+      ]
+    },
+    {
+      "id": "dl-environment-1-z",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-environment-1-z.ogg",
+      "duration_seconds": 8.05,
+      "bytes": 42492,
+      "sha256": "ce48439a3f34077e6771a45565358f71c3e5a55c608722e38a571eec26d27428",
+      "text_sha256": "a6080284e58322916550359e4d64591c040492bdde842bfc9363e89d6885675c",
+      "sentences": [
+        [
+          0.0,
+          1.73
+        ],
+        [
+          2.18,
+          5.41
+        ],
+        [
+          5.86,
+          8.05
+        ]
+      ]
+    },
+    {
+      "id": "dl-environment-2-a",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-environment-2-a.ogg",
+      "duration_seconds": 4.11,
+      "bytes": 22706,
+      "sha256": "7957398a172f1623128a8ee2937e1570ffa28c9a401bb8feaabf56004e1959e4",
+      "text_sha256": "0f19269add0b3e612c1044ba83fff3d5d0f067da0e35178b2c8bf9d9b1028a99",
+      "sentences": [
+        [
+          0.0,
+          2.42
+        ],
+        [
+          2.87,
+          4.11
+        ]
+      ]
+    },
+    {
+      "id": "dl-environment-2-b",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-environment-2-b.ogg",
+      "duration_seconds": 9.32,
+      "bytes": 46215,
+      "sha256": "93a402752fec6f4ab81d70f67f8bac1af7d79169c07f2ae6554956b4a89d406d",
+      "text_sha256": "5bb7d5ba64c71d99de50cb44b2db253120993a7a29d9cb1a00d1a98a84ef3fd5",
+      "sentences": [
+        [
+          0.0,
+          1.1
+        ],
+        [
+          1.55,
+          3.59
+        ],
+        [
+          4.04,
+          5.86
+        ],
+        [
+          6.31,
+          9.32
+        ]
+      ]
+    },
+    {
+      "id": "dl-environment-2-c",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-environment-2-c.ogg",
+      "duration_seconds": 6.29,
+      "bytes": 31914,
+      "sha256": "fef501537c0be66b6a674c312bfa91ab6f3d86dc96978c9dcefdd3aafbd6d075",
+      "text_sha256": "71e269941fb71518947c94e3d39f1a2891b79cc257445be6c31a57ec23ba7303",
+      "sentences": [
+        [
+          0.0,
+          1.1
+        ],
+        [
+          1.55,
+          4.51
+        ],
+        [
+          4.96,
+          6.29
+        ]
+      ]
+    },
+    {
+      "id": "dl-environment-2-d",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-environment-2-d.ogg",
+      "duration_seconds": 9.24,
+      "bytes": 48118,
+      "sha256": "fd856170a648c99399365ceccca53891c03cdd35eca1639819d983ca84690dbd",
+      "text_sha256": "d19d5ff1c51b9fa6a8ee3f303db17560318d08278edef0b6a01b58a20f3ce536",
+      "sentences": [
+        [
+          0.0,
+          4.05
+        ],
+        [
+          4.5,
+          7.46
+        ],
+        [
+          7.91,
+          9.24
+        ]
+      ]
+    },
+    {
+      "id": "dl-environment-2-e",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-environment-2-e.ogg",
+      "duration_seconds": 3.99,
+      "bytes": 22516,
+      "sha256": "2159ec28588ebe452e9ed8c15247414f4a3fde5599e098d3c93abcc9d8fe3b77",
+      "text_sha256": "235910a00cd92247cd49913b5c7b1ca08d4e98922dcdd973f51ba5ca304043af",
+      "sentences": [
+        [
+          0.0,
+          1.1
+        ],
+        [
+          1.55,
+          3.99
+        ]
+      ]
+    },
+    {
+      "id": "dl-environment-2-f",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-environment-2-f.ogg",
+      "duration_seconds": 6.4,
+      "bytes": 35667,
+      "sha256": "a7aba17c5f506572bccecd6de63fd2b22e6bf07594e69ff75cceed431b160d9b",
+      "text_sha256": "9c0eb0960851237fc157d7a67570992312e27f86ee28099577a00cb111f65e94",
+      "sentences": [
+        [
+          0.0,
+          3.52
+        ],
+        [
+          3.97,
+          6.4
+        ]
+      ]
+    },
+    {
+      "id": "dl-environment-2-x",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-environment-2-x.ogg",
+      "duration_seconds": 8.53,
+      "bytes": 44811,
+      "sha256": "f2e971781c2cd6d300d87fd1d1bf1efa2e4d3a70608b381419f68fefcd8e1e20",
+      "text_sha256": "ea0681b25ac57463b87558f7bdacf97d7cf4554b5baa93ad0296c451652c5011",
+      "sentences": [
+        [
+          0.0,
+          1.36
+        ],
+        [
+          1.81,
+          5.63
+        ],
+        [
+          6.08,
+          8.53
+        ]
+      ]
+    },
+    {
+      "id": "dl-environment-2-y",
+      "level": "B1",
+      "path": "assets/audio/deals/dl-environment-2-y.ogg",
+      "duration_seconds": 10.45,
+      "bytes": 51560,
+      "sha256": "74da1828e1efde18578986080060c4a319dc1051c9df17fa590eb20be0f6e182",
+      "text_sha256": "ed02650d31314bfc89f5e1fe74d75bae90760eaef6dff382b2962c9279c45ebf",
+      "sentences": [
+        [
+          0.0,
+          1.09
+        ],
+        [
+          1.54,
+          3.95
+        ],
+        [
+          4.4,
+          7.56
+        ],
+        [
+          8.01,
+          10.45
+        ]
+      ]
+    },
+    {
+      "id": "dl-society-1-a",
+      "level": "B2.1",
+      "path": "assets/audio/deals/dl-society-1-a.ogg",
+      "duration_seconds": 9.49,
+      "bytes": 48969,
+      "sha256": "dde5b3ae7f92d1ceb0ea0a78c5b74d287b827896760fd77d207583562eb0241f",
+      "text_sha256": "b93cf20a39a9c2ce16e654af2f4e30927a1a4269bac0a51e6d95dc2b6cf91a3e",
+      "sentences": [
+        [
+          0.0,
+          2.13
+        ],
+        [
+          2.58,
+          4.75
+        ],
+        [
+          5.2,
+          9.49
+        ]
+      ]
+    },
+    {
+      "id": "dl-society-1-b",
+      "level": "B2.1",
+      "path": "assets/audio/deals/dl-society-1-b.ogg",
+      "duration_seconds": 8.64,
+      "bytes": 45263,
+      "sha256": "c7231c596f8744054b6a1657eb73559ab002024fe390a6bd95c8b32cd676bfee",
+      "text_sha256": "b5050389e6b3fbc1fe4b04ee023acd4fa203889ec2feb02a110eda34c32cb8bf",
+      "sentences": [
+        [
+          0.0,
+          1.25
+        ],
+        [
+          1.7,
+          6.63
+        ],
+        [
+          7.08,
+          8.64
+        ]
+      ]
+    },
+    {
+      "id": "dl-society-1-c",
+      "level": "B2.1",
+      "path": "assets/audio/deals/dl-society-1-c.ogg",
+      "duration_seconds": 10.44,
+      "bytes": 54213,
+      "sha256": "9faaea37aeb9aa6c2f3e5429469c59880d37227f11c0417a459120ea57557208",
+      "text_sha256": "8b458600571dc2bdade14f4f0e19f8171e5c3e76ee17dc17e7a572fecbecc52e",
+      "sentences": [
+        [
+          0.0,
+          1.1
+        ],
+        [
+          1.55,
+          7.28
+        ],
+        [
+          7.73,
+          10.44
+        ]
+      ]
+    },
+    {
+      "id": "dl-society-1-d",
+      "level": "B2.1",
+      "path": "assets/audio/deals/dl-society-1-d.ogg",
+      "duration_seconds": 10.68,
+      "bytes": 56048,
+      "sha256": "c68e6311333fc8b2ecd3e7500e714818c01a3cc5604d919df402fa680ca36da4",
+      "text_sha256": "5677e5e33e4fd38dec768b3a476c2e56cb03f14f84ac5f74a21cae7a80c6cdfa",
+      "sentences": [
+        [
+          0.0,
+          4.72
+        ],
+        [
+          5.17,
+          8.88
+        ],
+        [
+          9.33,
+          10.68
+        ]
+      ]
+    },
+    {
+      "id": "dl-society-1-e",
+      "level": "B2.1",
+      "path": "assets/audio/deals/dl-society-1-e.ogg",
+      "duration_seconds": 11.94,
+      "bytes": 61530,
+      "sha256": "1cbcc7df817e2ebd611ebb83c59016a554253b66f2c832d9b3a9acdaf87d7502",
+      "text_sha256": "d53d08b98586248824955de52b6ead0b29b67e1ea03692e260781475d29d5b63",
+      "sentences": [
+        [
+          0.0,
+          1.06
+        ],
+        [
+          1.51,
+          8.59
+        ],
+        [
+          9.04,
+          11.94
+        ]
+      ]
+    },
+    {
+      "id": "dl-society-1-x",
+      "level": "B2.1",
+      "path": "assets/audio/deals/dl-society-1-x.ogg",
+      "duration_seconds": 6.08,
+      "bytes": 33524,
+      "sha256": "9796ee289b0cb6c75328f5a70363b03ef22e65a20a7b2320e11f83c3b10743c5",
+      "text_sha256": "59adc9551a3a389ec98b43ffcec9ecc543c1ef03a10b3e65146246f9e5edd21b",
+      "sentences": [
+        [
+          0.0,
+          1.76
+        ],
+        [
+          2.21,
+          6.08
+        ]
+      ]
+    },
+    {
+      "id": "dl-society-1-y",
+      "level": "B2.1",
+      "path": "assets/audio/deals/dl-society-1-y.ogg",
+      "duration_seconds": 7.67,
+      "bytes": 39401,
+      "sha256": "42c01cf9911881c32c1892e8bb2d351c40f76b8c92a8b3c4a94d06a0b9cffc73",
+      "text_sha256": "47f9ba28304aa5dd8482e1c6c26732698fd56d942e21891160cee695c9af2343",
+      "sentences": [
+        [
+          0.0,
+          1.36
+        ],
+        [
+          1.81,
+          4.05
+        ],
+        [
+          4.5,
+          7.67
+        ]
+      ]
+    },
+    {
+      "id": "dl-society-2-a",
+      "level": "B2.1",
+      "path": "assets/audio/deals/dl-society-2-a.ogg",
+      "duration_seconds": 4.95,
+      "bytes": 27086,
+      "sha256": "3228d2802cd35fcd1f320ccb5f1ec7cd90b2a401887ae6b3868fbac0a8020d10",
+      "text_sha256": "2699a26389e977032ae12eabb7e41995c726601624c88a6612276a07837632e8",
+      "sentences": [
+        [
+          0.0,
+          1.76
+        ],
+        [
+          2.21,
+          4.95
+        ]
+      ]
+    },
+    {
+      "id": "dl-society-2-b",
+      "level": "B2.1",
+      "path": "assets/audio/deals/dl-society-2-b.ogg",
+      "duration_seconds": 10.77,
+      "bytes": 54894,
+      "sha256": "3cf01f81c74ee4f9001c78b49fd7bea40031d72ff0918090287828d6a171032a",
+      "text_sha256": "953e31263aee8f160f56c917d02fc5721430bfae7d31cac8ab28a6db6549dd38",
+      "sentences": [
+        [
+          0.0,
+          2.21
+        ],
+        [
+          2.66,
+          9.17
+        ],
+        [
+          9.62,
+          10.77
+        ]
+      ]
+    },
+    {
+      "id": "dl-society-2-c",
+      "level": "B2.1",
+      "path": "assets/audio/deals/dl-society-2-c.ogg",
+      "duration_seconds": 7.83,
+      "bytes": 40767,
+      "sha256": "b72b6ee6291e9fc5fa4f6f5f8a21b2665516112751b42c3a969368eb915c554b",
+      "text_sha256": "089e451556056ee2eac24c4bf8746f6429430d30ae26b6bf905d0d816f5186ac",
+      "sentences": [
+        [
+          0.0,
+          1.1
+        ],
+        [
+          1.55,
+          4.18
+        ],
+        [
+          4.63,
+          7.83
+        ]
+      ]
+    },
+    {
+      "id": "dl-society-2-d",
+      "level": "B2.1",
+      "path": "assets/audio/deals/dl-society-2-d.ogg",
+      "duration_seconds": 8.98,
+      "bytes": 46788,
+      "sha256": "1c413c7cceab3fecbe1fd573de49c77ab2e20f3ea91cb0382669318055967419",
+      "text_sha256": "95dbf1d9ec1052cd980aa8d5a74cdbaae791108cf1d1c2c1316fadfa9ca32e01",
+      "sentences": [
+        [
+          0.0,
+          2.3
+        ],
+        [
+          2.75,
+          7.36
+        ],
+        [
+          7.81,
+          8.98
+        ]
+      ]
+    },
+    {
+      "id": "dl-society-2-e",
+      "level": "B2.1",
+      "path": "assets/audio/deals/dl-society-2-e.ogg",
+      "duration_seconds": 6.05,
+      "bytes": 32402,
+      "sha256": "085c46c38b8ed0277f42281ddf35a1348914029b3ffa1ff14c017db8f9c5abe0",
+      "text_sha256": "e50618bcf68226b06a55dc5e092a00a6e02a00e49df37c34178e8a14aaa6a358",
+      "sentences": [
+        [
+          0.0,
+          1.84
+        ],
+        [
+          2.29,
+          6.05
+        ]
+      ]
+    },
+    {
+      "id": "dl-society-2-f",
+      "level": "B2.1",
+      "path": "assets/audio/deals/dl-society-2-f.ogg",
+      "duration_seconds": 10.95,
+      "bytes": 57058,
+      "sha256": "17d194e39ab3e8f19078063edd26ed0e36e67145c06d19d1b29ce8596e30fb61",
+      "text_sha256": "4004ad258e63fc06c91c98c1fdcf39b22db42368ad74cfd94a16abcac7f1aeed",
+      "sentences": [
+        [
+          0.0,
+          1.81
+        ],
+        [
+          2.26,
+          6.74
+        ],
+        [
+          7.19,
+          10.95
+        ]
+      ]
+    },
+    {
+      "id": "dl-society-2-x",
+      "level": "B2.1",
+      "path": "assets/audio/deals/dl-society-2-x.ogg",
+      "duration_seconds": 7.31,
+      "bytes": 39409,
+      "sha256": "ba35e9839f0dda95c525dd81fa8dce775268d75fc249ddb4ae58d9a2c0012c37",
+      "text_sha256": "4704074918369cdb6656df8ea1e15b015aba7fe001708ed3249ad71c98dd529e",
+      "sentences": [
+        [
+          0.0,
+          2.37
+        ],
+        [
+          2.82,
+          7.31
+        ]
+      ]
+    },
+    {
+      "id": "dl-society-2-y",
+      "level": "B2.1",
+      "path": "assets/audio/deals/dl-society-2-y.ogg",
+      "duration_seconds": 6.31,
+      "bytes": 34109,
+      "sha256": "a978085aab2a810509b22f74f552ccd5de7994b8130ac2fa4174c4a0b8ee5691",
+      "text_sha256": "640d32fedef84a88d29ffd6dc7211810fedef62684b02c9bef311bf54e9fc9dd",
+      "sentences": [
+        [
+          0.0,
+          1.36
+        ],
+        [
+          1.81,
+          6.31
+        ]
+      ]
+    }
+  ]
+}

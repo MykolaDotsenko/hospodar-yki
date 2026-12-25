@@ -1739,9 +1739,17 @@
         {
           "file": "apps/web/e2e/dialogue.spec.ts",
           "contains": "IV-REQ-07 dialogue: learner replies first as speaker A; script line only after; answer before model; evidence cue after attempt; saved ungraded"
+        },
+        {
+          "file": "apps/web/e2e/deals.spec.ts",
+          "contains": "deal: the own card stands beside the talk, the ways come only after the own answer, and the partner goes on along the way that was marked; then what was heard, what became of the card, the own answers, possible ones and the ways not gone (IV-07, IV-REQ-07, information-gap-decisions, negotiation-repair-dialogues)"
+        },
+        {
+          "file": "apps/web/e2e/deals.spec.ts",
+          "contains": "deal: after seven days another talk with another card and no ready phrases; a talk already held can be tried another way, and that is not recorded (spaced-retrieval, IV-REQ-07)"
         }
       ],
-      "gap": "Built: writing clinic (draft → feedback → rewrite → new task) and linear dialogues where the learner takes speaker A's turns (reply first, script line as one possible variant). Since 22.12.2026 nine dialogues hold an open decision and the partner reacts to it, 21 photo situations hold an information gap, and every partner line can be heard in one synthetic voice. Not built: branching on the learner's own wording and recordings by several people."
+      "gap": "Built: writing clinic (draft → feedback → rewrite → new task), linear dialogues with own replies first, nine dialogues with one open decision, 21 photo situations with an information gap, and since 25.12.2026 «Домовитися»: 18 talks with an own card and up to seven decisions, which can be gone through another way. Not built: branching on the learner's own wording. The lines sound in one synthetic voice."
     },
     {
       "id": "IV-REQ-08",
@@ -10097,14 +10105,34 @@
       "id": "IV-07",
       "source": "research/ux/18-interactive-visual-learning-evidence-2026-10.md",
       "summary": "Branching information gap with an interlocutor",
-      "status": "PARTIAL",
+      "status": "ENFORCED",
       "evidence": [
         {
           "file": "apps/web/e2e/dialogue-decision.spec.ts",
           "contains": "dialogue decision: the learner answers an open goal in their own words, says which way, and the partner reacts to that; after the end the same conversation can go the other way"
+        },
+        {
+          "file": "apps/web/e2e/deals.spec.ts",
+          "contains": "deal: the own card stands beside the talk, the ways come only after the own answer, and the partner goes on along the way that was marked; then what was heard, what became of the card, the own answers, possible ones and the ways not gone (IV-07, IV-REQ-07, information-gap-decisions, negotiation-repair-dialogues)"
+        },
+        {
+          "file": "apps/web/e2e/deals.spec.ts",
+          "contains": "deal: the same talk decided otherwise goes and ends otherwise; written answers and the place in the talk survive a reload, and the talk starts again only from the learner's button (IV-07, AC-40)"
+        },
+        {
+          "file": "packages/domain/test/deals.test.ts",
+          "contains": "every way through every talk has at least two decisions, two exact things and an own card that matters, and nothing on the screen says what to decide"
+        },
+        {
+          "file": "packages/domain/test/deals.test.ts",
+          "contains": "the partner's next line follows the way the learner marked, and the ways come only after the own answer"
+        },
+        {
+          "file": "apps/web/e2e/matters.spec.ts",
+          "contains": "a matter goes through reading, a voice message, a talk, a letter and the other side; the key of a step comes only after the own answer, the next step is not told before, and a reload goes on from the same place (IV-07, task-based)"
         }
       ],
-      "gap": "Nine B1 dialogues branch at one open decision: the partner reacts to the way the learner marked. The partner does not read the learner's wording, there is one decision with two ways per dialogue, and the learner sees no information the partner lacks except in the 21 photo situations."
+      "note": "25.12.2026: «Домовитися» (9 themes, 18 talks) and the talk inside «Справа на 20 хвилин» (4 matters): the learner has a card the partner does not know of, decides two to seven times, and the partner's next line and the end follow each decision. Limits: speech is not recognised, so the partner reacts to the way the learner marks and not to the wording; one synthetic voice; no measured effect on real conversations."
     },
     {
       "id": "IV-08",
@@ -16768,9 +16796,25 @@
         {
           "file": "apps/web/e2e/photo-situation.spec.ts",
           "contains": "photo as a YKI situation: the fact from the photo first (frozen over a reload), own message, self-check, model, then a changed situation without the photo"
+        },
+        {
+          "file": "apps/web/e2e/matters.spec.ts",
+          "contains": "a matter goes through reading, a voice message, a talk, a letter and the other side; the key of a step comes only after the own answer, the next step is not told before, and a reload goes on from the same place (IV-07, task-based)"
+        },
+        {
+          "file": "apps/web/e2e/matters.spec.ts",
+          "contains": "a matter said aloud: one microphone for the talk and one for the other side, no take is kept; a message that was read is not counted as heard; a week later the matter is told from memory (spaced-retrieval, LEARN-10)"
+        },
+        {
+          "file": "packages/domain/test/matters.test.ts",
+          "contains": "every matter of the bank holds together: one card for the offers and the talk, one offer that suits, one broken row for each other, keys that stand in the texts"
+        },
+        {
+          "file": "packages/domain/test/matters.test.ts",
+          "contains": "the steps follow one another on every way through the talk, and nothing of the next step is there before the own answer"
         }
       ],
-      "gap": "«Ціла справа» per place: one life situation as understand (reading/listening) → say (dialogue) → write (clinic), built from existing proofread LEARN items, since 19.12.2026 in all 9 places (identity, culture, health and environment got their writing step from the new clinic drafts b1-clinic-007…010 and a scripted run each); a step is done after an own attempt, text-supported listening is shown as supported, success = done yourself, never a grade. The run is now a 20-minute scenario in all 9 places: a role and goal, a purpose before each understanding step, a changed condition before each own production (carried as a note above the task screen) and 2–3 explicit task-success criteria per step that the learner checks after it (self-report, kept on this device, never a grade; scripts are Ukrainian editorial drafts). Since 18.12.2026 every one of the 9 dialogues also opens with a Ukrainian situation (who you are, whom you talk to, «Мета: …») and a goal for each own turn (what to do, never the Finnish words; a guard refuses a leak) — editorial texts, proofread in round 2026-12-19. Still missing: the changed condition is not built into the item itself (the partner's lines and prompts stay as authored), no human check of task success, and writing/speaking stay ungraded until human raters. Archived step identities preserve attempted status without reconstructing independence; completed steps can be revisited with their original scenario condition, including supported listening. Completion reports attempts, not proof of task success or a newly completed run. Leaving a step (done, save and exit, discard) now returns to its place, where the step's self-check and the next step wait; outside a whole task the same lesson still ends with its own list. The housing story now names all three problems its steps are about (the tap in the recording, the draughty window in the dialogue, the damp in the writing task) instead of only the damp, the listening purpose asks only what the recording says, and the travel and work writing conditions ask what their writing tasks ask; the scripts are editorial texts."
+      "gap": "«Ціла справа» per place: one life situation as understand (reading/listening) → say (dialogue) → write (clinic), built from existing proofread LEARN items, since 19.12.2026 in all 9 places (identity, culture, health and environment got their writing step from the new clinic drafts b1-clinic-007…010 and a scripted run each); a step is done after an own attempt, text-supported listening is shown as supported, success = done yourself, never a grade. The run is now a 20-minute scenario in all 9 places: a role and goal, a purpose before each understanding step, a changed condition before each own production (carried as a note above the task screen) and 2–3 explicit task-success criteria per step that the learner checks after it (self-report, kept on this device, never a grade; scripts are Ukrainian editorial drafts). Since 18.12.2026 every one of the 9 dialogues also opens with a Ukrainian situation (who you are, whom you talk to, «Мета: …») and a goal for each own turn (what to do, never the Finnish words; a guard refuses a leak) — editorial texts, proofread in round 2026-12-19. Still missing: the changed condition is not built into the item itself (the partner's lines and prompts stay as authored), no human check of task success, and writing/speaking stay ungraded until human raters. Archived step identities preserve attempted status without reconstructing independence; completed steps can be revisited with their original scenario condition, including supported listening. Completion reports attempts, not proof of task success or a newly completed run. Leaving a step (done, save and exit, discard) now returns to its place, where the step's self-check and the next step wait; outside a whole task the same lesson still ends with its own list. The housing story now names all three problems its steps are about (the tap in the recording, the draughty window in the dialogue, the damp in the writing task) instead of only the damp, the listening purpose asks only what the recording says, and the travel and work writing conditions ask what their writing tasks ask; the scripts are editorial texts. 25.12.2026: «Справа на 20 хвилин» (4 matters: work, health, environment, housing) builds the changed condition into the matter itself: one role and one card of conditions through three offers, a voice message, a talk that follows the learner's decisions, a letter when the plans change, and an answer from the other side; a week later the matter is told from memory. Five themes have no such matter yet, and the 20 minutes are an estimate from the length of the steps."
     },
     {
       "id": "error-bottleneck-deliberate",
@@ -17266,9 +17310,21 @@
         {
           "file": "apps/web/e2e/phone-calls.spec.ts",
           "contains": "phone call: the plan and the phrases before it, then each answer at once; the own voice is kept apart turn by turn, only in the tab; what was agreed, the own answers, then possible ones (LEARN-10, negotiation-repair-dialogues, pre-task-planning)"
+        },
+        {
+          "file": "apps/web/e2e/deals.spec.ts",
+          "contains": "deal: the own card stands beside the talk, the ways come only after the own answer, and the partner goes on along the way that was marked; then what was heard, what became of the card, the own answers, possible ones and the ways not gone (IV-07, IV-REQ-07, information-gap-decisions, negotiation-repair-dialogues)"
+        },
+        {
+          "file": "packages/domain/test/deals.test.ts",
+          "contains": "the partner's next line follows the way the learner marked, and the ways come only after the own answer"
+        },
+        {
+          "file": "apps/web/e2e/matters.spec.ts",
+          "contains": "a matter goes through reading, a voice message, a talk, a letter and the other side; the key of a step comes only after the own answer, the next step is not told before, and a reload goes on from the same place (IV-07, task-based)"
         }
       ],
-      "gap": "All 18 dialogues have a clarification request (second wording before the script, then self-confirmation) and a changed condition after the learner's own role-play. Since 22.12.2026 nine of them (B1, one per theme) hold an open decision: the learner answers in their own words, marks which way they decided, and the partner's next lines, the questions and their evidence follow that way; the same conversation can then be done the other way. Gaps: the partner reacts to the decision the learner marks, not to the wording (nothing reads the learner's text, and no one checks that the text says what was marked); one decision with two ways per dialogue; clarification requests and condition changes are fixed editorial lines (3 and 6); the lines can be heard («На слух») only in ONE synthetic voice, not checked by ear — no human recordings of several speakers; no measured effect on spoken interaction. 23.12.2026: «Розмова телефоном» (9 sets, 18 calls): the partner's line sounds and the learner answers at once; asking for the line again is always possible, and something agreed changes afterwards. The next line comes whatever was said, so it cannot react to the answer."
+      "gap": "All 18 dialogues have a clarification request (second wording before the script, then self-confirmation) and a changed condition after the learner's own role-play. Since 22.12.2026 nine of them (B1, one per theme) hold an open decision: the learner answers in their own words, marks which way they decided, and the partner's next lines, the questions and their evidence follow that way; the same conversation can then be done the other way. Gaps: the partner reacts to the decision the learner marks, not to the wording (nothing reads the learner's text, and no one checks that the text says what was marked); one decision with two ways per dialogue; clarification requests and condition changes are fixed editorial lines (3 and 6); the lines can be heard («На слух») only in ONE synthetic voice, not checked by ear — no human recordings of several speakers; no measured effect on spoken interaction. 23.12.2026: «Розмова телефоном» (9 sets, 18 calls): the partner's line sounds and the learner answers at once; asking for the line again is always possible, and something agreed changes afterwards. The next line comes whatever was said, so it cannot react to the answer. 25.12.2026: «Домовитися» and the talk inside «Справа на 20 хвилин» have several decisions each (two to seven), the partner offers something that breaks a condition of the learner's own card, and the learner has to notice it and propose something else; the wording is still not read by anything."
     },
     {
       "id": "unseen-diagnostics",
@@ -17671,9 +17727,13 @@
         {
           "file": "apps/web/e2e/task-speak.spec.ts",
           "contains": "from a task to an answer, with practice time: preparation and answer end by themselves and are called practice time; a refused microphone does not stop it"
+        },
+        {
+          "file": "apps/web/e2e/deals.spec.ts",
+          "contains": "deal: after seven days another talk with another card and no ready phrases; a talk already held can be tried another way, and that is not recorded (spaced-retrieval, IV-REQ-07)"
         }
       ],
-      "gap": "Optional, untimed own plan in all three production places: before opinion monologues and before the dialogue role-play (hidden while answering, back next to the model / own reply; the dialogue frame includes a repair move for when the partner does not understand) and before writing in the writing clinic (an outline in view while writing, back next to the model). Never offered in independent transfers of the writing clinic; session only, never stored or scored; evidence labelled as after a plan. Effect on fluency/complexity not measured (needs a controlled study). 23.12.2026: «Розкажи, як було» offers four optional plan fields before the first own story and none before the new one a week later. 23.12.2026: before the first phone call of a theme the course of the talk and ready phrases are in view; the second call a week later has neither. 23.12.2026: in «Від завдання до відповіді» a 30 s preparation window can be chosen before an own spoken answer; it is called practice time, not exam time. 24.12.2026: «Двом слухачам» can be done with the same practice time for preparation, off unless chosen."
+      "gap": "Optional, untimed own plan in all three production places: before opinion monologues and before the dialogue role-play (hidden while answering, back next to the model / own reply; the dialogue frame includes a repair move for when the partner does not understand) and before writing in the writing clinic (an outline in view while writing, back next to the model). Never offered in independent transfers of the writing clinic; session only, never stored or scored; evidence labelled as after a plan. Effect on fluency/complexity not measured (needs a controlled study). 23.12.2026: «Розкажи, як було» offers four optional plan fields before the first own story and none before the new one a week later. 23.12.2026: before the first phone call of a theme the course of the talk and ready phrases are in view; the second call a week later has neither. 23.12.2026: in «Від завдання до відповіді» a 30 s preparation window can be chosen before an own spoken answer; it is called practice time, not exam time. 24.12.2026: «Двом слухачам» can be done with the same practice time for preparation, off unless chosen. 25.12.2026: before the first talk of «Домовитися» the own card and ready phrases can be read as long as needed; the talk a week later has the card alone."
     },
     {
       "id": "chunk-learning",
@@ -18551,9 +18611,33 @@
         {
           "file": "apps/web/e2e/photo-situation.spec.ts",
           "contains": "photo zoom: on a phone the photo a task is about can be enlarged inside its frame — the signs become readable, the page never scrolls sideways, and the first answer is untouched"
+        },
+        {
+          "file": "apps/web/e2e/deals.spec.ts",
+          "contains": "deal: the own card stands beside the talk, the ways come only after the own answer, and the partner goes on along the way that was marked; then what was heard, what became of the card, the own answers, possible ones and the ways not gone (IV-07, IV-REQ-07, information-gap-decisions, negotiation-repair-dialogues)"
+        },
+        {
+          "file": "apps/web/e2e/deals.spec.ts",
+          "contains": "deal: the same talk decided otherwise goes and ends otherwise; written answers and the place in the talk survive a reload, and the talk starts again only from the learner's button (IV-07, AC-40)"
+        },
+        {
+          "file": "packages/domain/test/deals.test.ts",
+          "contains": "every way through every talk has at least two decisions, two exact things and an own card that matters, and nothing on the screen says what to decide"
+        },
+        {
+          "file": "packages/domain/test/deals.test.ts",
+          "contains": "what became of the own card has a key that follows from the way gone; to give something up is a decision and is said as such"
+        },
+        {
+          "file": "apps/web/src/content/deals.test.ts",
+          "contains": "no screen before the answer tells what could be said: neither the ways nor the own card stand in the partner's lines or in what the learner is asked to do"
+        },
+        {
+          "file": "apps/web/e2e/matters.spec.ts",
+          "contains": "a matter goes through reading, a voice message, a talk, a letter and the other side; the key of a step comes only after the own answer, the next step is not told before, and a reload goes on from the same place (IV-07, task-based)"
         }
       ],
-      "gap": "21 original situations on admitted real photos (A1.3–B1.2), 12 of them on photos added on 22.12.2026 because their sign holds a fact; AI-editor proofread (rounds 2026-12-20-photosituations, 2026-12-22-photos and 2026-12-22-situations: a library self-service machine and a police building by a station, both on photos already in the app). Since 22.12.2026 the photo can be enlarged inside its frame («Збільшити фото»), because at phone width the signs the task needs were too small to read. The hidden fact sits on the photo, not with a partner: no two-learner information gap, and the consequence is a fixed scripted change, not a branch chosen by the learner's decision. Transfer to new photos and real places is not measured."
+      "gap": "Since 25.12.2026 the hidden fact also sits with the learner and not with the partner: «Домовитися» (9 sets, 18 talks; rounds 2026-12-25-sopiminen) and «Справа на 20 хвилин» (4 matters; round 2026-12-25-asia). The learner decides several times, the partner's next line follows, and afterwards the learner says what became of each condition. 21 original situations on admitted real photos (A1.3–B1.2), 12 of them on photos added on 22.12.2026 because their sign holds a fact; AI-editor proofread (rounds 2026-12-20-photosituations, 2026-12-22-photos and 2026-12-22-situations: a library self-service machine and a police building by a station, both on photos already in the app). Since 22.12.2026 the photo can be enlarged inside its frame («Збільшити фото»), because at phone width the signs the task needs were too small to read. In the photo situations the consequence stays a fixed scripted change. There is no gap between two learners, and the partner reacts to the marked decision, not to the wording. Transfer to new photos and real places is not measured."
     },
     {
       "id": "phonemic-minimal-pairs",

@@ -31,6 +31,8 @@ import writingTasksBank from "../../../../learning/exercises/b1/exam-prep/writin
 import letterPhrasesBank from "../../../../learning/exercises/b1/exam-prep/letter-phrases-v1.json";
 import ownToGeneralBank from "../../../../learning/exercises/b1/exam-prep/from-own-to-general-v1.json";
 import phoneCalls from "../../../../learning/exercises/b1/speaking/phone-calls-v1.json";
+import dealsBank from "../../../../learning/exercises/b1/speaking/deals-v1.json";
+import mattersBank from "../../../../learning/exercises/b1/scenarios/matters-v1.json";
 import toldStories from "../../../../learning/exercises/b1/speaking/told-stories-v1.json";
 import longTexts from "../../../../learning/exercises/b1/long-texts/long-texts-v1.json";
 import videoScenes from "../../../../learning/exercises/b1/listening/video-scenes-v1.json";
@@ -92,7 +94,7 @@ import audioVisual from "../../../../learning/exercises/a1/audio-visual/lessons.
 import peerPrompts from "../../../../learning/exercises/b1/high-yield/peer-review-prompts-v1.json";
 
 type Json = Record<string, unknown>;
-export type WalkScreen = "mission" | "r08" | "input" | "stem" | "link" | "parts" | "discovery" | "sounds" | "voices" | "briefs" | "told" | "calls" | "tasktext" | "letter" | "general" | "taskspeak" | "twice" | "packs" | "views" | "thought" | "fast" | "stance" | "listeners" | "scenes" | "longread" | "practice" | "dialogue" | "reading" | "writing" | "listening" | "pictures" | "diagnostic" | "media" | "masterclass" | "external";
+export type WalkScreen = "mission" | "r08" | "input" | "stem" | "link" | "parts" | "discovery" | "sounds" | "voices" | "briefs" | "told" | "calls" | "deals" | "matters" | "tasktext" | "letter" | "general" | "taskspeak" | "twice" | "packs" | "views" | "thought" | "fast" | "stance" | "listeners" | "scenes" | "longread" | "practice" | "dialogue" | "reading" | "writing" | "listening" | "pictures" | "diagnostic" | "media" | "masterclass" | "external";
 export interface ReviewUnit { file: string; id: string; item: Json; label: string;
   /** Language of the label as written (a `_fi` field holding Ukrainian is «uk»); none for an id or a name. */
   labelLang?: "fi" | "uk" }
@@ -241,6 +243,12 @@ export const reviewBanks: ReviewBank[] = [
   { id: "phone-calls", title_uk: "Розмова телефоном: дзвінки, де треба відповідати одразу", skills: ["speaking", "listening"], audio: true, source: ORIGINAL,
     where_uk: "Говоріння → «Розмова телефоном»; також у своїй темі в «Моєму господарстві»: перший дзвінок (тут); через 7 днів — другий дзвінок набору", walk: { screen: "calls", perItem: true },
     ...rows(phoneCalls, "sets", `${B1}/speaking/phone-calls-v1.json`) },
+  { id: "deals", title_uk: "Домовитися: розмови з власною карткою, де кожне рішення змінює відповідь співрозмовника", skills: ["speaking", "listening"], audio: true, source: ORIGINAL,
+    where_uk: "Говоріння → «Домовитися»; також у своїй темі в «Моєму господарстві»: перша розмова (тут); через 7 днів — друга розмова набору", walk: { screen: "deals", perItem: true },
+    ...rows(dealsBank, "sets", `${B1}/speaking/deals-v1.json`) },
+  { id: "matters", title_uk: "Справа на 20 хвилин: пропозиції, повідомлення, розмова, зміна планів і відповідь з іншого боку", skills: ["reading", "listening", "speaking", "writing"], audio: true, source: ORIGINAL,
+    where_uk: "Говоріння → «Справа на 20 хвилин»; також у своїй темі в «Моєму господарстві»: уся справа (тут); через 7 днів — розповідь з пам'яті", walk: { screen: "matters", perItem: true },
+    ...rows(mattersBank, "items", `${B1}/scenarios/matters-v1.json`) },
   { id: "told-stories", title_uk: "Розкажи, як було: історії про подію й минулі часи", skills: ["speaking", "listening"], audio: true, source: ORIGINAL,
     where_uk: "Говоріння → «Розкажи, як було»; також у своїй темі в «Моєму господарстві»: перший прохід (тут); через 7 днів — нова власна історія й три нові речення набору", walk: { screen: "told", perItem: true },
     ...rows(toldStories, "sets", `${B1}/speaking/told-stories-v1.json`) },

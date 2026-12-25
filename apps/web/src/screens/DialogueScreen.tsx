@@ -2,6 +2,8 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type FormEvent }
 import { addDiagnostic, dialogueEvidence, dialogueGlosses, dialogueOnRoute, dialogueText, dialogueReducer, dialogueView, startDialogue, DialogueError, DIALOGUE_MAX_CHARS, DIALOGUE_PLAN_FRAME_UK, DIALOGUE_PLAN_MAX_CHARS,
   type DialogueEvent, type DialogueItem, type DialogueSession, type LearnerState, type SelfJudgement, knownTaskIds } from "@hospodar/domain";
 import { callNext, callSets } from "../content/phoneCalls.ts";
+import { dealNext, dealSets } from "../content/deals.ts";
+import { matterNext, matters } from "../content/matters.ts";
 import { speakingTaskNext, speakingTasks } from "../content/speakingTasks.ts";
 import { toldNext, toldSets } from "../content/toldStories.ts";
 import { listenersNext, listenerSets } from "../content/twoListeners.ts";
@@ -36,7 +38,7 @@ const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAIL
 /** An own spoken role-play (a few turns), cut off after three minutes; heard only in this tab. */
 const DIALOGUE_TAKE_MAX_MS = 180_000;
 
-export function DialogueScreen({ repository, snapshot, onSaved, onHome, initialId, back, onEcho, onSeries, onStories, onCalls, onTask, onListeners }: { repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onHome: () => void; initialId?: string | null;
+export function DialogueScreen({ repository, snapshot, onSaved, onHome, initialId, back, onEcho, onSeries, onStories, onCalls, onDeals, onMatters, onTask, onListeners }: { repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onHome: () => void; initialId?: string | null;
   /** Opened as a step of a place's «Ціла справа»: leaving the task (done, save and exit, discard) returns to that place. */
   back?: { label: string; go: () => void };
   /** shadowing: the dialogues are text only, so the speaking area points to a live voice — the echo player of the media library. */
@@ -47,6 +49,10 @@ export function DialogueScreen({ repository, snapshot, onSaved, onHome, initialI
   onStories?: (id: string | null) => void;
   /** «Розмова телефоном»: one set of calls, or (null) their list. */
   onCalls?: (id: string | null) => void;
+  /** «Домовитися»: talks where the learner has a card the partner does not know of. */
+  onDeals?: (id: string | null) => void;
+  /** «Справа на 20 хвилин»: one matter from its first offer to the change nobody planned. */
+  onMatters?: (id: string | null) => void;
   /** «Від завдання до відповіді»: one situation, or (null) their list. */
   onTask?: (id: string | null) => void;
   /** «Двом слухачам» (pragmatic-speech-acts, yki-constructive-alignment): one matter told to two listeners, or the list of matters. */
@@ -111,7 +117,7 @@ export function DialogueScreen({ repository, snapshot, onSaved, onHome, initialI
   if (item) return <Dialogue key={`${item.id}:${run}`} item={item} repository={repository} snapshot={snapshot}
     initialDraft={resume ? loaded.draft : null} onSaved={onSaved} onExit={back?.go ?? clear} onAgain={again} onHome={back?.go ?? onHome} exitLabel={back?.label}
     byEar={byEar && dialogueByEar(item)} />;
-  const done = knownTaskIds(snapshot.state), story = toldNext(snapshot.state), phone = callNext(snapshot.state), asked = speakingTaskNext(snapshot.state), matter = listenersNext(snapshot.state);
+  const done = knownTaskIds(snapshot.state), story = toldNext(snapshot.state), phone = callNext(snapshot.state), deal = dealNext(snapshot.state), long = matterNext(snapshot.state), asked = speakingTaskNext(snapshot.state), matter = listenersNext(snapshot.state);
   return (
     <section className="panel" data-accent="speaking" aria-labelledby="dl-title">
       <Eyebrow accent="speaking">Навчання · розмова</Eyebrow>
@@ -145,6 +151,28 @@ export function DialogueScreen({ repository, snapshot, onSaved, onHome, initialI
           </button></li>}
           <li><button type="button" className="choice" data-opens="listeners:all" onClick={() => onListeners(null)}>
             <span>Усі справи</span><small>{countUk(2 * listenerSets.length, ["справа", "справи", "справ"])}: місто, робота, здоров'я, діти, служби, довкілля</small>
+          </button></li>
+        </ul>
+      </>}
+      {onMatters && <>
+        <h2>Справа на 20 хвилин</h2>
+        <ul className="choices" aria-label="Справа на 20 хвилин">
+          {long && <li><button type="button" className="choice" data-opens={`matters:${long.set.id}`} onClick={() => onMatters(long.set.id)}>
+            <span>{long.set.title_uk}</span><small>{long.set.level} · {long.due ? "сьогодні: розповісти з пам'яті" : "прочитати, прослухати, домовитися, написати"}</small>
+          </button></li>}
+          <li><button type="button" className="choice" data-opens="matters:all" onClick={() => onMatters(null)}>
+            <span>Усі справи</span><small>{countUk(matters.length, ["справа", "справи", "справ"])}: робота, здоров'я, двір, житло</small>
+          </button></li>
+        </ul>
+      </>}
+      {onDeals && <>
+        <h2>Домовитися</h2>
+        <ul className="choices" aria-label="Домовитися">
+          {deal && <li><button type="button" className="choice" data-opens={`deals:${deal.set.id}`} onClick={() => onDeals(deal.set.id)}>
+            <span>{deal.set.title_uk}</span><small>{deal.set.level} · {deal.due ? "сьогодні: нова розмова" : "ти знаєш те, чого не знає співрозмовник, і вирішуєш"}</small>
+          </button></li>}
+          <li><button type="button" className="choice" data-opens="deals:all" onClick={() => onDeals(null)}>
+            <span>Усі розмови</span><small>{countUk(2 * dealSets.length, ["розмова", "розмови", "розмов"])}, по дві на кожну тему</small>
           </button></li>
         </ul>
       </>}

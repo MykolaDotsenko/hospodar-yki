@@ -16275,6 +16275,142 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-25-sopiminen",
+      "checked_at": "2026-12-25",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-25",
+      "scope": [
+        "finnish",
+        "answer_keys",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-25-sopiminen.md",
+      "not_checked_uk": "Записи озвучив один синтетичний голос, люди їх не слухали. Чи вдається учням справді домовлятися краще, не міряли.",
+      "files": [
+        "learning/exercises/b1/speaking/deals-v1.json",
+        "learning/plans/course-v1.json",
+        "learning/plans/yki-parts-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/speaking/deals-v1.json",
+          "id": "dl-identity"
+        },
+        {
+          "file": "learning/exercises/b1/speaking/deals-v1.json",
+          "id": "dl-housing"
+        },
+        {
+          "file": "learning/exercises/b1/speaking/deals-v1.json",
+          "id": "dl-services"
+        },
+        {
+          "file": "learning/exercises/b1/speaking/deals-v1.json",
+          "id": "dl-culture"
+        },
+        {
+          "file": "learning/exercises/b1/speaking/deals-v1.json",
+          "id": "dl-travel"
+        },
+        {
+          "file": "learning/exercises/b1/speaking/deals-v1.json",
+          "id": "dl-health"
+        },
+        {
+          "file": "learning/exercises/b1/speaking/deals-v1.json",
+          "id": "dl-work"
+        },
+        {
+          "file": "learning/exercises/b1/speaking/deals-v1.json",
+          "id": "dl-environment"
+        },
+        {
+          "file": "learning/exercises/b1/speaking/deals-v1.json",
+          "id": "dl-society"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1-identity"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1-housing"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1-services"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1-culture"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1-travel"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1-health"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1-environment"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b21-work"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b21-society"
+        },
+        {
+          "file": "learning/plans/yki-parts-v1.json",
+          "id": "yki-prep-speaking"
+        }
+      ],
+      "unchecked": []
+    },
+    {
+      "id": "2026-12-25-asia",
+      "checked_at": "2026-12-25",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-25",
+      "scope": [
+        "finnish",
+        "answer_keys",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-25-asia.md",
+      "not_checked_uk": "Записи озвучив один синтетичний голос, люди їх не слухали. Чи триває справа саме 20 хвилин і чи допомагає вона, не міряли.",
+      "files": [
+        "learning/exercises/b1/scenarios/matters-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/scenarios/matters-v1.json",
+          "id": "mt-outing"
+        },
+        {
+          "file": "learning/exercises/b1/scenarios/matters-v1.json",
+          "id": "mt-glasses"
+        },
+        {
+          "file": "learning/exercises/b1/scenarios/matters-v1.json",
+          "id": "mt-fleamarket"
+        },
+        {
+          "file": "learning/exercises/b1/scenarios/matters-v1.json",
+          "id": "mt-pipes"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

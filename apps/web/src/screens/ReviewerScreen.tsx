@@ -28,6 +28,10 @@ import { VoiceRun } from "./VoiceRun.tsx";
 import { BriefRun } from "./BriefRun.tsx";
 import { ToldRun } from "./ToldRun.tsx";
 import { CallRun } from "./CallRun.tsx";
+import { DealRun } from "./DealRun.tsx";
+import { MatterRun } from "./MatterRun.tsx";
+import { mattersAll } from "../content/matters.ts";
+import { dealsAll } from "../content/deals.ts";
 import { TaskSpeakRun } from "./TaskSpeakRun.tsx";
 import { TwiceRun } from "./TwiceRun.tsx";
 import { PackRun } from "./PacksScreen.tsx";
@@ -475,7 +479,7 @@ function Walk({ bank, unit, onExit }: { bank: ReviewBank; unit: ReviewUnit | nul
   const [sandbox, setSandbox] = useState<ReviewSandbox | null>(null);
   const [snapshot, setSnapshot] = useState<LearnerSnapshot | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const needsSandbox = !["r08", "discovery", "input", "stem", "sounds", "voices", "briefs", "told", "calls", "tasktext", "letter", "general", "taskspeak", "twice", "packs", "views", "thought", "fast", "stance", "listeners", "scenes"].includes(bank.walk?.screen ?? "");
+  const needsSandbox = !["r08", "discovery", "input", "stem", "sounds", "voices", "briefs", "told", "calls", "deals", "matters", "tasktext", "letter", "general", "taskspeak", "twice", "packs", "views", "thought", "fast", "stance", "listeners", "scenes"].includes(bank.walk?.screen ?? "");
   useEffect(() => {
     if (!needsSandbox) return;
     let opened: ReviewSandbox | null = null, live = true;
@@ -579,6 +583,16 @@ function Walk({ bank, unit, onExit }: { bank: ReviewBank; unit: ReviewUnit | nul
     const set = callsAll.find(x => x.id === unit?.id);
     if (!set) return <p className="feedback error" role="alert">Набір не знайдено.</p>;
     return <><p className="muted">{set.id}</p><CallRun key={set.id} set={set} mode="discover" preview onExit={exit} /></>;
+  }
+  if (bank.walk?.screen === "deals") {
+    const set = dealsAll.find(x => x.id === unit?.id);
+    if (!set) return <p className="feedback error" role="alert">Набір не знайдено.</p>;
+    return <><p className="muted">{set.id}</p><DealRun key={set.id} set={set} mode="discover" unsaved="reviewer" onExit={exit} /></>;
+  }
+  if (bank.walk?.screen === "matters") {
+    const matter = mattersAll.find(x => x.id === unit?.id);
+    if (!matter) return <p className="feedback error" role="alert">Набір не знайдено.</p>;
+    return <><p className="muted">{matter.id}</p><MatterRun key={matter.id} matter={matter} mode="discover" unsaved="reviewer" onExit={exit} /></>;
   }
   if (bank.walk?.screen === "told") {
     const set = toldAll.find(x => x.id === unit?.id);

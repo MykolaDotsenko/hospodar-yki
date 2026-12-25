@@ -27,7 +27,7 @@ import { DIAGNOSTIC_SKILLS_UK } from "../content/diagnostic.ts";
 import type { ExamHistoryRecord } from "../storage/examRepository.ts";
 import { contentStatusUk } from "../content/release.ts";
 
-export type HomeTarget = "learn" | "words" | "course" | "yki" | "library" | "meaning" | "discovery" | "sounds" | "voices" | "briefs" | "told" | "calls" | "tasktext" | "letter" | "general" | "taskspeak" | "twice" | "packs" | "views" | "thought" | "fast" | "stance" | "listeners" | "scenes" | "longread" | "workshop" | "mission" | "exam" | "reading" | "listening" | "writing" | "dialogue" | "practice" | "masterclass" | "external" | "pictures" | "media"
+export type HomeTarget = "learn" | "words" | "course" | "yki" | "library" | "meaning" | "discovery" | "sounds" | "voices" | "briefs" | "told" | "calls" | "deals" | "matters" | "tasktext" | "letter" | "general" | "taskspeak" | "twice" | "packs" | "views" | "thought" | "fast" | "stance" | "listeners" | "scenes" | "longread" | "workshop" | "mission" | "exam" | "reading" | "listening" | "writing" | "dialogue" | "practice" | "masterclass" | "external" | "pictures" | "media"
   | "diagnostic" | "retention" | "progress" | "import" | "data" | "offline";
 export const SKILL_VIEW: Record<Skill, HomeTarget> = { reading: "reading", listening: "listening", writing: "writing", speaking: "dialogue" };
 const ACCUSATIVE: Record<Skill, string> = { reading: "читання", listening: "аудіювання", writing: "письмо", speaking: "говоріння" };
@@ -82,6 +82,10 @@ function describe(a: TodayAction, recalls: RecallsDue = { external: a.count, pic
         why: `Чому зараз: інша ситуація такого самого виду показує, чи ти вже сам(а) кажеш усе, що просять.${a.count > 1 ? ` Таких перевірок зараз ${a.count}.` : ""}` };
       if (moves.form!.view === "calls") return { title: `Новий дзвінок: минув тиждень після «${moves.form!.title_uk}».`, go: "calls", cta: "Почати дзвінок", form: moves.form,
         why: `Чому зараз: нова розмова на ту саму тему, без плану й готових фраз, показує, що ти вже справляєшся сам(а).${a.count > 1 ? ` Таких перевірок зараз ${a.count}.` : ""}` };
+      if (moves.form!.view === "deals") return { title: `Домовся ще раз, з іншою карткою: минув тиждень після «${moves.form!.title_uk}».`, go: "deals", cta: "Почати розмову", form: moves.form,
+        why: `Чому зараз: інші умови й інший співрозмовник, а готових фраз уже немає. Побачиш, чи помічаєш сам(а), що тобі не підходить.${a.count > 1 ? ` Таких перевірок зараз ${a.count}.` : ""}` };
+      if (moves.form!.view === "matters") return { title: `Розкажи з пам'яті: минув тиждень після справи «${moves.form!.title_uk}».`, go: "matters", cta: "Розповісти", form: moves.form,
+        why: `Чому зараз: переказати справу людині, яка нічого не знає, – це вже твої слова, без тексту перед очима.${a.count > 1 ? ` Таких перевірок зараз ${a.count}.` : ""}` };
       if (moves.form!.view === "told") return { title: `Розкажи нову історію: минув тиждень після «${moves.form!.title_uk}».`, go: "told", cta: "Розказати нову історію", form: moves.form,
         why: `Чому зараз: нова тема без плану й готових фраз показує, що ти вже розповідаєш сам(а).${a.count > 1 ? ` Таких перевірок зараз ${a.count}.` : ""}` };
       if (moves.form!.view === "scenes") return { title: `Скажи з пам'яті репліки зі сцени «${moves.form!.title_uk}».`, go: "scenes", cta: "Згадати репліки", form: moves.form,

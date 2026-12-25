@@ -16,6 +16,7 @@ import { briefSets } from "./briefs.ts";
 import { voiceSets } from "./voiceSentences.ts";
 import { toldSets } from "./toldStories.ts";
 import { callSets } from "./phoneCalls.ts";
+import { dealSets } from "./deals.ts";
 import { basicWritingTasks, harderWritingTasks } from "./examTasks.ts";
 import { letterSets } from "./letterPhrases.ts";
 import { generalSets } from "./ownToGeneral.ts";
@@ -78,6 +79,7 @@ const TASKS: Record<string, () => CourseTask[]> = {
   situations: () => cardsOf(harderSpeakingTasks),
   series: () => seriesReady ? seriesItems.map(i => ({ id: i.id, store: "diagnostics", evidence: i.id })) : [],
   calls: () => cardsOf(callSets),
+  deals: () => cardsOf(dealSets),
   told: () => cardsOf(toldSets),
   listeners: () => cardsOf(listenerSets),
   opinion: () => practiceCards.filter(c => c.kind === "opinion").map(c => ({ id: c.id, store: "diagnostics", evidence: `${c.id}-transfer` })),

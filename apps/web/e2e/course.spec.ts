@@ -30,7 +30,7 @@ const finish = (page: Page, unit: string, day: string, only?: readonly string[])
       const row = get.result, sample = row.state.diagnostics.at(-1), at = `${day}T09:00:00.000Z`, nextWeek = new Date(Date.parse(at) + 7 * 86400000).toISOString().slice(0, 10);
       const add = (taskId: string, skill: string) => row.state.diagnostics.push({ ...sample, taskId, skill, status: "ungraded", completedAt: at });
       for (const s of steps) for (const id of s.ids) {
-        if (s.kind === "form" || id.startsWith("vx-") || id.startsWith("ta-") || id.startsWith("pc-")) {
+        if (s.kind === "form" || id.startsWith("vx-") || id.startsWith("ta-") || id.startsWith("pc-") || id.startsWith("dl-")) {
           row.state.cards[id] = { stage: 1, due: nextWeek, reviews: 1, failures: 0, lastCorrect: true, lastReviewed: at };
           row.state.attempts.push({ taskId: id, firstAnswer: "x", firstCorrect: true, finalCorrect: true, transfer: "x", completedAt: at });
         } else if (s.kind === "listening") add(s.heard[id]!, "listening");

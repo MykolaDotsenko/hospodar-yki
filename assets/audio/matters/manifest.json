@@ -1,0 +1,1066 @@
+{
+  "schema_version": "1.0.0",
+  "purpose": "The voice message of each matter of LEARN «Справа на 20 хвилин» and the partner's lines of its talk, one recording for each line of every way. Not an exam recording.",
+  "texts": "learning/exercises/b1/scenarios/matters-v1.json",
+  "synthetic": true,
+  "speakers": 1,
+  "checked_by_ear": false,
+  "voice": {
+    "name": "Piper fi-harri-low",
+    "model_sha256": "208847719a1906e2af69dfabc3be4f192536beb1394e253e294690a8ea239853",
+    "sample_rate_hz": 16000,
+    "source": "https://github.com/rhasspy/piper/releases/tag/v0.0.2",
+    "dataset_licence": "CC0-1.0"
+  },
+  "limits": "One synthetic voice speaks for every caller and partner: this is not multi-talker audio and has no background noise. Nobody has listened to these files; a mispronounced word is possible.",
+  "sentences": "[start, end] of each sentence in seconds, in the order of the text",
+  "total_seconds": 457.36,
+  "total_bytes": 2318461,
+  "items": [
+    {
+      "id": "mt-outing-voice",
+      "level": "B1",
+      "path": "assets/audio/matters/mt-outing-voice.ogg",
+      "duration_seconds": 20.89,
+      "bytes": 102408,
+      "sha256": "ec1a5147896243cb9f87d3bd256d110f615c65b68b2df0b231f7d8e22e124a78",
+      "text_sha256": "49f56372668e76ea6a370e4c05cdc8d2586c98ac32857628c114467ec7bbb97e",
+      "sentences": [
+        [
+          0.0,
+          3.28
+        ],
+        [
+          3.73,
+          5.47
+        ],
+        [
+          5.92,
+          11.24
+        ],
+        [
+          11.69,
+          14.65
+        ],
+        [
+          15.1,
+          18.12
+        ],
+        [
+          18.57,
+          20.89
+        ]
+      ]
+    },
+    {
+      "id": "mt-outing-1-a",
+      "level": "B1",
+      "path": "assets/audio/matters/mt-outing-1-a.ogg",
+      "duration_seconds": 3.58,
+      "bytes": 22932,
+      "sha256": "99c05483727bcbd051137873fbd3b7552df3a4adefb3973509465dda6948e9b8",
+      "text_sha256": "b67b4c026d7d15e84b2761d753cb0ead3d3c256668273f4d169c96dba6a901fd",
+      "sentences": [
+        [
+          0.0,
+          3.58
+        ]
+      ]
+    },
+    {
+      "id": "mt-outing-1-b",
+      "level": "B1",
+      "path": "assets/audio/matters/mt-outing-1-b.ogg",
+      "duration_seconds": 15.93,
+      "bytes": 80265,
+      "sha256": "c307633fdf686666759df3ebefa633bdb48aea8bd1e425853de123b79d61c78b",
+      "text_sha256": "8cf237d3fec7510efc4c38d51ac98cdbde35c6e41dfab3ea0e10d0e9759700e5",
+      "sentences": [
+        [
+          0.0,
+          1.39
+        ],
+        [
+          1.84,
+          4.74
+        ],
+        [
+          5.19,
+          8.8
+        ],
+        [
+          9.25,
+          13.48
+        ],
+        [
+          13.93,
+          15.93
+        ]
+      ]
+    },
+    {
+      "id": "mt-outing-1-c",
+      "level": "B1",
+      "path": "assets/audio/matters/mt-outing-1-c.ogg",
+      "duration_seconds": 7.46,
+      "bytes": 38677,
+      "sha256": "6b22dff90a85f99e40f6a7fb192b5dde597f3cec3fd7f28d9803aabb4eb08d9b",
+      "text_sha256": "7769dea676cd3f9703bef6924b9c65ea45b9ebd94c33d2e316d4fd1942cd1569",
+      "sentences": [
+        [
+          0.0,
+          2.42
+        ],
+        [
+          2.87,
+          5.65
+        ],
+        [
+          6.1,
+          7.46
+        ]
+      ]
+    },
+    {
+      "id": "mt-outing-1-d",
+      "level": "B1",
+      "path": "assets/audio/matters/mt-outing-1-d.ogg",
+      "duration_seconds": 9.41,
+      "bytes": 48045,
+      "sha256": "5547f682a71f64052b1ba6bc879a48e8cdf5e311ac54d34fc233d2705afe111b",
+      "text_sha256": "98fb82cbd059bae601b2b01a12b1833011e46e9b5c71ae2c5af506f3571d5731",
+      "sentences": [
+        [
+          0.0,
+          2.78
+        ],
+        [
+          3.23,
+          7.65
+        ],
+        [
+          8.1,
+          9.41
+        ]
+      ]
+    },
+    {
+      "id": "mt-outing-1-e",
+      "level": "B1",
+      "path": "assets/audio/matters/mt-outing-1-e.ogg",
+      "duration_seconds": 13.24,
+      "bytes": 67160,
+      "sha256": "72a71e081de878409c15f602a1f67ee15de9caabc91bec6bb1b3c8b78c78cb06",
+      "text_sha256": "65e2c4e00b9acdbda96a2d17ec8e9c194c7c555c1014e6db349fecfe350d0906",
+      "sentences": [
+        [
+          0.0,
+          5.42
+        ],
+        [
+          5.87,
+          11.63
+        ],
+        [
+          12.08,
+          13.24
+        ]
+      ]
+    },
+    {
+      "id": "mt-outing-1-f",
+      "level": "B1",
+      "path": "assets/audio/matters/mt-outing-1-f.ogg",
+      "duration_seconds": 5.07,
+      "bytes": 28609,
+      "sha256": "b4948af6b255f73777bb17bb24f393feed16b525468bd354317be27df69100f8",
+      "text_sha256": "08fb3a78b61cc274e0b5666df873efaba99d1e27ec51ee8797a92fd638f6abf4",
+      "sentences": [
+        [
+          0.0,
+          2.06
+        ],
+        [
+          2.51,
+          5.07
+        ]
+      ]
+    },
+    {
+      "id": "mt-outing-1-g",
+      "level": "B1",
+      "path": "assets/audio/matters/mt-outing-1-g.ogg",
+      "duration_seconds": 10.0,
+      "bytes": 50344,
+      "sha256": "3811cc4b6cabe47fd230b34a2c00ad28170a5ededa6726e80e4a6925c37a2a30",
+      "text_sha256": "1d55904c7bc32235b0138c8c88597195d03010d7892d92e4aa3636c584e245ca",
+      "sentences": [
+        [
+          0.0,
+          2.82
+        ],
+        [
+          3.27,
+          6.99
+        ],
+        [
+          7.44,
+          10.0
+        ]
+      ]
+    },
+    {
+      "id": "mt-outing-1-h",
+      "level": "B1",
+      "path": "assets/audio/matters/mt-outing-1-h.ogg",
+      "duration_seconds": 10.66,
+      "bytes": 53570,
+      "sha256": "5dccb7610895e161870fed6646618d27e1ce604259b40362c1f02f244bbf1e9c",
+      "text_sha256": "796db77cc8410235f261824da551a3dbfbbdc82d04fd370e4b6b92610b4075f8",
+      "sentences": [
+        [
+          0.0,
+          1.89
+        ],
+        [
+          2.34,
+          7.14
+        ],
+        [
+          7.59,
+          10.66
+        ]
+      ]
+    },
+    {
+      "id": "mt-outing-1-x",
+      "level": "B1",
+      "path": "assets/audio/matters/mt-outing-1-x.ogg",
+      "duration_seconds": 10.77,
+      "bytes": 53537,
+      "sha256": "7cfec5755caca27fc06ea0db3773cdd6bd719c3915427df45e859c7157d495a3",
+      "text_sha256": "5f89d43f15e3a55eb321e247b8a0b6630841298db54f9aa684194c23cde59c67",
+      "sentences": [
+        [
+          0.0,
+          1.78
+        ],
+        [
+          2.23,
+          6.39
+        ],
+        [
+          6.84,
+          9.51
+        ],
+        [
+          9.96,
+          10.77
+        ]
+      ]
+    },
+    {
+      "id": "mt-outing-1-y",
+      "level": "B1",
+      "path": "assets/audio/matters/mt-outing-1-y.ogg",
+      "duration_seconds": 5.44,
+      "bytes": 26445,
+      "sha256": "3c6ce608233bbebf55ab20fdc679859a5e18323c77d816c7312edeedbfac9b57",
+      "text_sha256": "879112768b88674a5db177f7c9b50048ec6c1da9d95eac120350c0422ff3f216",
+      "sentences": [
+        [
+          0.0,
+          1.06
+        ],
+        [
+          1.51,
+          4.18
+        ],
+        [
+          4.63,
+          5.44
+        ]
+      ]
+    },
+    {
+      "id": "mt-glasses-voice",
+      "level": "B1",
+      "path": "assets/audio/matters/mt-glasses-voice.ogg",
+      "duration_seconds": 20.38,
+      "bytes": 101759,
+      "sha256": "42e3a0d37dc412b3289b142e88fa756ddfd4abc244e73081e553d3e0e19f0743",
+      "text_sha256": "45284ce08911378874c75b3c63ecfe7b699b420728b7008723d8cbd33dc2d06d",
+      "sentences": [
+        [
+          0.0,
+          3.15
+        ],
+        [
+          3.6,
+          7.49
+        ],
+        [
+          7.94,
+          13.08
+        ],
+        [
+          13.53,
+          16.97
+        ],
+        [
+          17.42,
+          20.38
+        ]
+      ]
+    },
+    {
+      "id": "mt-glasses-1-a",
+      "level": "B1",
+      "path": "assets/audio/matters/mt-glasses-1-a.ogg",
+      "duration_seconds": 3.46,
+      "bytes": 21188,
+      "sha256": "f115c640d1a7117a2b2e3390df2d4b514977da396069b630b11a803baa68c66c",
+      "text_sha256": "e587af281d58174cb7bb66fe83587af982fba35fc1efc2a459524aa9f227a624",
+      "sentences": [
+        [
+          0.0,
+          3.46
+        ]
+      ]
+    },
+    {
+      "id": "mt-glasses-1-b",
+      "level": "B1",
+      "path": "assets/audio/matters/mt-glasses-1-b.ogg",
+      "duration_seconds": 7.83,
+      "bytes": 39904,
+      "sha256": "b2ec1257482a2a3b3df5f7e673eef2941eda7f02b79962efcd331be1f46beab8",
+      "text_sha256": "6bff04e0e6fc654d56f0697c4bb521d3ef1f17ceca89f363d7cbfb9923031ebd",
+      "sentences": [
+        [
+          0.0,
+          1.97
+        ],
+        [
+          2.42,
+          6.15
+        ],
+        [
+          6.6,
+          7.83
+        ]
+      ]
+    },
+    {
+      "id": "mt-glasses-1-c",
+      "level": "B1",
+      "path": "assets/audio/matters/mt-glasses-1-c.ogg",
+      "duration_seconds": 8.07,
+      "bytes": 41290,
+      "sha256": "98d9008f6e7166293ade6245daffa8af28319802d73f07cf61125e4e8ede659f",
+      "text_sha256": "df0dc6c05a291c674f9697b138cc51cbc7e9fac267f53d22ba3ca266de6911d9",
+      "sentences": [
+        [
+          0.0,
+          2.37
+        ],
+        [
+          2.82,
+          5.2
+        ],
+        [
+          5.65,
+          8.07
+        ]
+      ]
+    },
+    {
+      "id": "mt-glasses-1-d",
+      "level": "B1",
+      "path": "assets/audio/matters/mt-glasses-1-d.ogg",
+      "duration_seconds": 10.26,
+      "bytes": 50594,
+      "sha256": "88be27535515142ba13635431037985e3d8ff7b1f2c6517384cbb4415d5d4e94",
+      "text_sha256": "650a62d7fa17ae20fcf9594b58b7d5260f1b664d63b1dedefd9cb9f0122f24f4",
+      "sentences": [
+        [
+          0.0,
+          1.04
+        ],
+        [
+          1.49,
+          5.44
+        ],
+        [
+          5.89,
+          7.4
+        ],
+        [
+          7.85,
+          10.26
+        ]
+      ]
+    },
+    {
+      "id": "mt-glasses-1-e",
+      "level": "B1",
+      "path": "assets/audio/matters/mt-glasses-1-e.ogg",
+      "duration_seconds": 10.52,
+      "bytes": 53821,
+      "sha256": "c65acdb79c08ad42441f63ce06f810ee8872974202d60ca6c1fad5c017e86a01",
+      "text_sha256": "191cfdd9e2d1ebd3b3694236b47bfa3d30e1b7e4f7622cb22a633345e67db315",
+      "sentences": [
+        [
+          0.0,
+          3.65
+        ],
+        [
+          4.1,
+          8.93
+        ],
+        [
+          9.38,
+          10.52
+        ]
+      ]
+    },
+    {
+      "id": "mt-glasses-1-f",
+      "level": "B1",
+      "path": "assets/audio/matters/mt-glasses-1-f.ogg",
+      "duration_seconds": 14.47,
+      "bytes": 73512,
+      "sha256": "3806701e5484eccfde164e4927dfa2115eccdb3340306866338e2098e170a667",
+      "text_sha256": "55b8a8288dbfbd6e009040ffefdaef967fe8135e9dfc928ed2951037e8073772",
+      "sentences": [
+        [
+          0.0,
+          3.2
+        ],
+        [
+          3.65,
+          7.04
+        ],
+        [
+          7.49,
+          12.21
+        ],
+        [
+          12.66,
+          14.47
+        ]
+      ]
+    },
+    {
+      "id": "mt-glasses-1-g",
+      "level": "B1",
+      "path": "assets/audio/matters/mt-glasses-1-g.ogg",
+      "duration_seconds": 9.14,
+      "bytes": 47360,
+      "sha256": "3a5754ff4181928458c54a52cf28deb2a3ac52458377988f5c5518e4a58fec1a",
+      "text_sha256": "c9d32935d16f30d177517e39d6e77bce7f76d3c124a8fbf97acd381492dee846",
+      "sentences": [
+        [
+          0.0,
+          0.94
+        ],
+        [
+          1.39,
+          6.88
+        ],
+        [
+          7.33,
+          9.14
+        ]
+      ]
+    },
+    {
+      "id": "mt-glasses-1-h",
+      "level": "B1",
+      "path": "assets/audio/matters/mt-glasses-1-h.ogg",
+      "duration_seconds": 14.09,
+      "bytes": 70900,
+      "sha256": "d7d5ceb1bcbf5634a281fc16bc98d3c52f67b98ccc63be6d4a1c91daa0879c8b",
+      "text_sha256": "1be3fa140e46b934e6e2d3f094f63c9e234e30747928010b6ea78b395f4e1ce8",
+      "sentences": [
+        [
+          0.0,
+          2.3
+        ],
+        [
+          2.75,
+          8.23
+        ],
+        [
+          8.68,
+          11.83
+        ],
+        [
+          12.28,
+          14.09
+        ]
+      ]
+    },
+    {
+      "id": "mt-glasses-1-x",
+      "level": "B1",
+      "path": "assets/audio/matters/mt-glasses-1-x.ogg",
+      "duration_seconds": 11.25,
+      "bytes": 56958,
+      "sha256": "b9a19425de8b751e8b8938011bdf701d35261b581f5dbfb3590dcc9372ed7252",
+      "text_sha256": "d447c037ea561848fba038432ac40d294e2e6e390b4ef7801807f72dcbbf2d6a",
+      "sentences": [
+        [
+          0.0,
+          3.62
+        ],
+        [
+          4.07,
+          6.75
+        ],
+        [
+          7.2,
+          9.99
+        ],
+        [
+          10.44,
+          11.25
+        ]
+      ]
+    },
+    {
+      "id": "mt-glasses-1-y",
+      "level": "B1",
+      "path": "assets/audio/matters/mt-glasses-1-y.ogg",
+      "duration_seconds": 10.41,
+      "bytes": 52299,
+      "sha256": "31079dbebc0fd9625d8197976f870befa5dd5b775aa580425b5961084e262d30",
+      "text_sha256": "d28b690c2231a968bef0553a159da2c3fa6985b21982d76a9deb7482ad066002",
+      "sentences": [
+        [
+          0.0,
+          2.93
+        ],
+        [
+          3.38,
+          5.91
+        ],
+        [
+          6.36,
+          9.14
+        ],
+        [
+          9.59,
+          10.41
+        ]
+      ]
+    },
+    {
+      "id": "mt-fleamarket-voice",
+      "level": "B1",
+      "path": "assets/audio/matters/mt-fleamarket-voice.ogg",
+      "duration_seconds": 17.86,
+      "bytes": 89494,
+      "sha256": "10af8e272fab2a108792990f8107a288b5413990013423d5417533d3ae619977",
+      "text_sha256": "7e27920fcc3ceff884c0c6b56c6b6086218cc583802d6c86e110a5eb8e3c7da5",
+      "sentences": [
+        [
+          0.0,
+          3.09
+        ],
+        [
+          3.54,
+          6.13
+        ],
+        [
+          6.58,
+          11.76
+        ],
+        [
+          12.21,
+          17.86
+        ]
+      ]
+    },
+    {
+      "id": "mt-fleamarket-1-a",
+      "level": "B1",
+      "path": "assets/audio/matters/mt-fleamarket-1-a.ogg",
+      "duration_seconds": 3.15,
+      "bytes": 20386,
+      "sha256": "212121f38d54d6d4d14050a981f4dc179391681da1ce292a8f07be52dddc5561",
+      "text_sha256": "f2d47a4ea34a6ebffa4ce20235197a6644cf4f95209d6fe5f0d0cbeb4937158c",
+      "sentences": [
+        [
+          0.0,
+          3.15
+        ]
+      ]
+    },
+    {
+      "id": "mt-fleamarket-1-b",
+      "level": "B1",
+      "path": "assets/audio/matters/mt-fleamarket-1-b.ogg",
+      "duration_seconds": 9.89,
+      "bytes": 51265,
+      "sha256": "f3799541333bdb93095fde90306f16ad99f3e900d1696660c6be19191e582ba5",
+      "text_sha256": "aaf75eb129c19d25de8128d217448553a5a8ce3756f886f44fa212ac22d22895",
+      "sentences": [
+        [
+          0.0,
+          1.38
+        ],
+        [
+          1.83,
+          8.23
+        ],
+        [
+          8.68,
+          9.89
+        ]
+      ]
+    },
+    {
+      "id": "mt-fleamarket-1-c",
+      "level": "B1",
+      "path": "assets/audio/matters/mt-fleamarket-1-c.ogg",
+      "duration_seconds": 6.88,
+      "bytes": 34933,
+      "sha256": "7e99d1b76e40ecd35385cf7dcaac39ae9561499eef787d751c7eb832ba2ef317",
+      "text_sha256": "0bfc5ebdc958d3aedbecbdccb80c07ddff372ae860e6daec9cd1ce9fe0230a2e",
+      "sentences": [
+        [
+          0.0,
+          2.22
+        ],
+        [
+          2.67,
+          5.07
+        ],
+        [
+          5.52,
+          6.88
+        ]
+      ]
+    },
+    {
+      "id": "mt-fleamarket-1-d",
+      "level": "B1",
+      "path": "assets/audio/matters/mt-fleamarket-1-d.ogg",
+      "duration_seconds": 6.92,
+      "bytes": 34493,
+      "sha256": "8356b7ee8a78262513350de60fb0980954d4b31cb6fb5bf809baf55fdcb44bb0",
+      "text_sha256": "a93e6400d209dbe475ba5365ba7bf7015a1b823549fb2c9b315d56fc7bcfc3cf",
+      "sentences": [
+        [
+          0.0,
+          2.26
+        ],
+        [
+          2.71,
+          5.11
+        ],
+        [
+          5.56,
+          6.92
+        ]
+      ]
+    },
+    {
+      "id": "mt-fleamarket-1-e",
+      "level": "B1",
+      "path": "assets/audio/matters/mt-fleamarket-1-e.ogg",
+      "duration_seconds": 10.15,
+      "bytes": 51546,
+      "sha256": "db9f7e3a20d33d75f195bbad40296dfab9b361a5f8825119bc62984580f6e635",
+      "text_sha256": "6ea4f6d5c69737b52cf0332dd40783e7fcd68f459af9c66ee438eb07fabce35f",
+      "sentences": [
+        [
+          0.0,
+          1.76
+        ],
+        [
+          2.21,
+          8.95
+        ],
+        [
+          9.4,
+          10.15
+        ]
+      ]
+    },
+    {
+      "id": "mt-fleamarket-1-f",
+      "level": "B1",
+      "path": "assets/audio/matters/mt-fleamarket-1-f.ogg",
+      "duration_seconds": 9.97,
+      "bytes": 49064,
+      "sha256": "e62f2f26f44b062da377c3fed0da64ab0d9bd8011b2a4cf204e81491e4a13964",
+      "text_sha256": "1350601ce2bfb00f8989622eeac252fdf1babb5377fcbefeb07c52d4f0e4fd3b",
+      "sentences": [
+        [
+          0.0,
+          0.94
+        ],
+        [
+          1.39,
+          5.68
+        ],
+        [
+          6.13,
+          8.77
+        ],
+        [
+          9.22,
+          9.97
+        ]
+      ]
+    },
+    {
+      "id": "mt-fleamarket-1-g",
+      "level": "B1",
+      "path": "assets/audio/matters/mt-fleamarket-1-g.ogg",
+      "duration_seconds": 10.1,
+      "bytes": 52809,
+      "sha256": "68786a76d61680277ae291e73ac91bc27e38e8a608de3f82ed5d35a7cb3359f9",
+      "text_sha256": "ae534b877228cfaec2802350d6c5929a02e47b141ff653e2fc257b9d10cef64c",
+      "sentences": [
+        [
+          0.0,
+          5.3
+        ],
+        [
+          5.75,
+          8.5
+        ],
+        [
+          8.95,
+          10.1
+        ]
+      ]
+    },
+    {
+      "id": "mt-fleamarket-1-h",
+      "level": "B1",
+      "path": "assets/audio/matters/mt-fleamarket-1-h.ogg",
+      "duration_seconds": 8.08,
+      "bytes": 40324,
+      "sha256": "c3c751089791d80fcee9d952442b23beeb426682f03fc31a0ef88a13c8a57f03",
+      "text_sha256": "bdbb3ffb2267055e241e37bf3302a0b21ccbfa3d4d0eba93d5f074ffa21ed3ae",
+      "sentences": [
+        [
+          0.0,
+          1.06
+        ],
+        [
+          1.51,
+          5.36
+        ],
+        [
+          5.81,
+          8.08
+        ]
+      ]
+    },
+    {
+      "id": "mt-fleamarket-1-x",
+      "level": "B1",
+      "path": "assets/audio/matters/mt-fleamarket-1-x.ogg",
+      "duration_seconds": 10.98,
+      "bytes": 53869,
+      "sha256": "d7fe30ad7cf7b5b1d28990c20af762a45d09cda338647fd0b08635ab8ee66317",
+      "text_sha256": "dfcb115a11ee3a35ca85ddfd52b8da5a793ddd54740a34d2c0690bae9ed9a486",
+      "sentences": [
+        [
+          0.0,
+          3.17
+        ],
+        [
+          3.62,
+          5.78
+        ],
+        [
+          6.23,
+          8.96
+        ],
+        [
+          9.41,
+          10.98
+        ]
+      ]
+    },
+    {
+      "id": "mt-fleamarket-1-y",
+      "level": "B1",
+      "path": "assets/audio/matters/mt-fleamarket-1-y.ogg",
+      "duration_seconds": 8.02,
+      "bytes": 40704,
+      "sha256": "cf80c4f625e7c106e6f113d187765082c9d748dc6b95018107d83b73703cef50",
+      "text_sha256": "5e91ad8217453f34236df189902435509cb8a241bb54d0053eeb816fc56ca22c",
+      "sentences": [
+        [
+          0.0,
+          2.62
+        ],
+        [
+          3.07,
+          6.0
+        ],
+        [
+          6.45,
+          8.02
+        ]
+      ]
+    },
+    {
+      "id": "mt-pipes-voice",
+      "level": "B2.1",
+      "path": "assets/audio/matters/mt-pipes-voice.ogg",
+      "duration_seconds": 23.56,
+      "bytes": 116715,
+      "sha256": "107c563a48b7ad5f720fcbb47e234453b484c97907aba9958aef13e2ab97f1eb",
+      "text_sha256": "6e1d9c74c44bf9da32c304e294a20d4f7fa736dfaecd93d56ffeeab5015f45c7",
+      "sentences": [
+        [
+          0.0,
+          1.84
+        ],
+        [
+          2.29,
+          4.18
+        ],
+        [
+          4.63,
+          11.6
+        ],
+        [
+          12.05,
+          15.91
+        ],
+        [
+          16.36,
+          20.55
+        ],
+        [
+          21.0,
+          23.56
+        ]
+      ]
+    },
+    {
+      "id": "mt-pipes-1-a",
+      "level": "B2.1",
+      "path": "assets/audio/matters/mt-pipes-1-a.ogg",
+      "duration_seconds": 1.36,
+      "bytes": 10082,
+      "sha256": "6b3afd0af2f988be83998ede7513b6d9b0e3e65763abebf9f6dd8b0e337c2af8",
+      "text_sha256": "f62f5fa557781f72dd32398efd689e9b457db41c166e7f6bfe9c77a3952bda0a",
+      "sentences": [
+        [
+          0.0,
+          1.36
+        ]
+      ]
+    },
+    {
+      "id": "mt-pipes-1-b",
+      "level": "B2.1",
+      "path": "assets/audio/matters/mt-pipes-1-b.ogg",
+      "duration_seconds": 10.39,
+      "bytes": 53380,
+      "sha256": "361ec28ce4776edbfde7c8a90eb808c77928f529d8e33704c7cd589a96d54c8d",
+      "text_sha256": "1fbcccadf70c1ef1eaa9bd2d95a9879fbebf1ca8fad0116000e8b4829505f645",
+      "sentences": [
+        [
+          0.0,
+          1.38
+        ],
+        [
+          1.83,
+          7.71
+        ],
+        [
+          8.16,
+          10.39
+        ]
+      ]
+    },
+    {
+      "id": "mt-pipes-1-c",
+      "level": "B2.1",
+      "path": "assets/audio/matters/mt-pipes-1-c.ogg",
+      "duration_seconds": 11.11,
+      "bytes": 55503,
+      "sha256": "cc6003f57bd2518d46ec9c160ec2b32824b1f141307248e1cfce58383e5f7537",
+      "text_sha256": "d1066090aa3bfb0e101b3e340367255eec19e69e3cc9711cde1be568295280c8",
+      "sentences": [
+        [
+          0.0,
+          1.78
+        ],
+        [
+          2.23,
+          5.57
+        ],
+        [
+          6.02,
+          11.11
+        ]
+      ]
+    },
+    {
+      "id": "mt-pipes-1-d",
+      "level": "B2.1",
+      "path": "assets/audio/matters/mt-pipes-1-d.ogg",
+      "duration_seconds": 13.91,
+      "bytes": 68279,
+      "sha256": "923e45323274ca2c827d261113fcc44cab564d931aebcc14ca06270aec72b99d",
+      "text_sha256": "afa209ba0d3bbc782d708e70d3f8743f4cdf54a759e0bff781ec1746c201aa97",
+      "sentences": [
+        [
+          0.0,
+          2.59
+        ],
+        [
+          3.04,
+          4.95
+        ],
+        [
+          5.4,
+          12.02
+        ],
+        [
+          12.47,
+          13.91
+        ]
+      ]
+    },
+    {
+      "id": "mt-pipes-1-e",
+      "level": "B2.1",
+      "path": "assets/audio/matters/mt-pipes-1-e.ogg",
+      "duration_seconds": 15.45,
+      "bytes": 76365,
+      "sha256": "11ac65411145b573874a2bce99d35735516e325cc34f92585ae0730882424026",
+      "text_sha256": "40ae6e30449bfb1592a52bd0871e5cd6b39cd3d42daac027142b8da9efacf531",
+      "sentences": [
+        [
+          0.0,
+          4.13
+        ],
+        [
+          4.58,
+          6.48
+        ],
+        [
+          6.93,
+          13.56
+        ],
+        [
+          14.01,
+          15.45
+        ]
+      ]
+    },
+    {
+      "id": "mt-pipes-1-f",
+      "level": "B2.1",
+      "path": "assets/audio/matters/mt-pipes-1-f.ogg",
+      "duration_seconds": 11.86,
+      "bytes": 59247,
+      "sha256": "b62df6b1bf45014a8b434061fa748386b4f010f1d4b1f05b977d961f19197921",
+      "text_sha256": "aebe00e911025426ba8fa6b73e6bcf11b9f7f1936fb31439e96aaacd50bbe1c2",
+      "sentences": [
+        [
+          0.0,
+          1.97
+        ],
+        [
+          2.42,
+          3.87
+        ],
+        [
+          4.32,
+          10.13
+        ],
+        [
+          10.58,
+          11.86
+        ]
+      ]
+    },
+    {
+      "id": "mt-pipes-1-g",
+      "level": "B2.1",
+      "path": "assets/audio/matters/mt-pipes-1-g.ogg",
+      "duration_seconds": 15.37,
+      "bytes": 73865,
+      "sha256": "96decbf41f92cd6ae2ad88844caa430cea4c4f5198fb4de54dcc51e21e9a51a8",
+      "text_sha256": "b38aee2b867713b789f026fcbe5251b4bf5e29f320616128148f3705b5b40a59",
+      "sentences": [
+        [
+          0.0,
+          3.09
+        ],
+        [
+          3.54,
+          5.47
+        ],
+        [
+          5.92,
+          7.38
+        ],
+        [
+          7.83,
+          13.64
+        ],
+        [
+          14.09,
+          15.37
+        ]
+      ]
+    },
+    {
+      "id": "mt-pipes-1-x",
+      "level": "B2.1",
+      "path": "assets/audio/matters/mt-pipes-1-x.ogg",
+      "duration_seconds": 11.06,
+      "bytes": 56847,
+      "sha256": "a91efc08eefeaa3ff31be5044a869e546828521ace20b45a295cae48ff14a6e2",
+      "text_sha256": "d802c35b2e0114ee6b5464b162e1a12e483163ae39ba732b48bab18e7b307fcb",
+      "sentences": [
+        [
+          0.0,
+          2.3
+        ],
+        [
+          2.75,
+          5.07
+        ],
+        [
+          5.52,
+          11.06
+        ]
+      ]
+    },
+    {
+      "id": "mt-pipes-1-y",
+      "level": "B2.1",
+      "path": "assets/audio/matters/mt-pipes-1-y.ogg",
+      "duration_seconds": 8.96,
+      "bytes": 47714,
+      "sha256": "827daa88b16c6b30e74c337054093249db086c70d000705cbef02dc5a3ab5472",
+      "text_sha256": "b94b8b697d386b9d7a8715a16b747999f86e69b74848c44cdfa41ce928e9d356",
+      "sentences": [
+        [
+          0.0,
+          3.41
+        ],
+        [
+          3.86,
+          8.96
+        ]
+      ]
+    }
+  ]
+}
