@@ -37,7 +37,7 @@ export function showAttemptView(v: AttemptView, keep = true) {
   const root = document.documentElement;
   if (v.text === "normal") delete root.dataset.attemptText; else root.dataset.attemptText = v.text;
   ownAppearance();
-  if (v.colours === "dark" || v.colours === "dark-contrast") root.dataset.theme = "dark";
+  if (v.colours !== "own") root.dataset.theme = v.colours === "contrast" ? "light" : "dark";   // four choices, four looks, also when the app itself is dark
   if (v.colours === "contrast" || v.colours === "dark-contrast") root.dataset.contrast = "high";
   if (!keep) return;
   try { if (v.text === "normal" && v.colours === "own") localStorage.removeItem(KEY); else localStorage.setItem(KEY, JSON.stringify(v)); } catch { /* preference only */ }

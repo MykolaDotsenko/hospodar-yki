@@ -220,6 +220,7 @@ test("the frame of an attempt as in the practice test: «Asetukset» inside the 
   await press(page, "Tyhjennä valinta");                                                          // as the practice test's «clear my choice»
   await expect(page.locator(".choices-set input:checked")).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Tyhjennä valinta" })).toHaveCount(0);
+  await expect(page.locator(".choices-set").first()).toBeFocused();                               // the button is gone: a keyboard goes on from its question
   await expect(page.locator(".run-pages button").first()).toContainText(`0 / ${set.reading[0]!.questions.length}`);
 
   await page.reload();
@@ -246,6 +247,41 @@ test("listening in a run: the loudness is set by the learner and stays for the n
   await expect(page.getByTestId("run-volume")).toHaveValue("40");
   expect(await recording(page).evaluate(a => (a as HTMLAudioElement).volume)).toBeCloseTo(0.4, 5);
   await expect(page.getByRole("button", { name: /Kelaa|Alusta/ })).toHaveCount(0);                 // loudness and a pause, never a way to move inside the recording
+});
+
+test("listening in a run where the device keeps the loudness to itself (iPhone): no slider that would do nothing", async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(HTMLMediaElement.prototype, "volume", { configurable: true, get: () => 1, set: () => undefined }));
+  await open(page, "listening");
+  await start(page);
+  await expect(page.getByRole("button", { name: "Käynnistä äänite" })).toBeVisible();
+  await expect(page.getByTestId("run-volume")).toHaveCount(0);
+});
+
+test("speaking in a run found again after its last answer: the saved answer is not recorded again, only the name is left", async ({ page }) => {
+  test.setTimeout(150_000);
+  await open(page, "speaking");
+  await page.locator(".exam-talk input[type=checkbox]").check();                                   // the answers stay on the device
+  await start(page);
+  let answers = 0, before = "";
+  for (let i = 0; i < 400; i++) {
+    const p = (await talk(page).getAttribute("data-phase"))!;
+    if (p === "answer" && before !== "answer") answers++;
+    if (p === "name" && answers > 0) break;
+    before = p;
+    if (p === "line") await ends(page); else await page.clock.runFor(2500);
+    await page.waitForTimeout(15);
+  }
+  expect(answers).toBe(19);
+  await expect(page.getByTestId("talk-status")).toContainText("Sano vielä etunimesi ja sukunimesi.");
+  await page.reload();
+  await page.getByTestId("section-exam").click();
+  await expect(talk(page)).toHaveAttribute("data-phase", "idle");
+  await press(page, "Jatka osaa");
+  await expect(talk(page)).toHaveAttribute("data-phase", "name");
+  await expect(page.getByTestId("talk-status")).toContainText("Sano vielä etunimesi ja sukunimesi.");
+  await until(page, phase(page, "over"), 1000);
+  expect(await page.evaluate(() => { const w = window as unknown as { mics: number; takes: number }; return [w.mics, w.takes]; })).toEqual([0, 0]);   // no microphone and no second take
+  await expect(page.getByRole("button", { name: "Näytä tulokset" })).toBeVisible();
 });
 
 test("listening in a run: the learner starts a recording and can stop it; leaving the page stops it and keeps its place; after a reload a hearing once begun is used; typing goes on while the recording starts; nothing takes the focus away", async ({ page }) => {

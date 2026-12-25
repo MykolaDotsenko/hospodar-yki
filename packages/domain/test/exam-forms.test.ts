@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
-  admitExamForm, bankExampleAnswer, bankFamilyRows, bankModelAnswer, bankModelAnswers, buildFormItems, createSession, finishSession, formCoverage, formCoverageBlocks,
+  admitExamForm, bankExampleAnswer, bankFamilyRows, bankModelAnswers, buildFormItems, createSession, finishSession, formCoverage, formCoverageBlocks,
   inspectExamBank, scoreSession, writeAnswer, TOPIC_CHOICE_FI,
   type CoverageTaxonomy, type ExamBank, type ExamForm, type FamilyMappingRow,
 } from "../src/index.ts";
@@ -146,13 +146,12 @@ describe("EXAM practice forms from the EXAM-only bank (TZ-EXAM-06/15, EXAM-PILLA
         expect(Boolean(i.twoTopics), i.id).toBe(two);
         expect(bankModelAnswers(bank, i.id), i.id).toHaveLength(two ? 2 : 1);
         if (two) { expect(i.prompt.startsWith(TOPIC_CHOICE_FI[i.skill as "writing" | "speaking"]), i.id).toBe(true); expect(i.prompt, i.id).toMatch(/\n\nA\. [\s\S]+\n\nB\. /); }
-        expect(bankModelAnswer(bank, i.id), i.id).toBe(bankModelAnswers(bank, i.id)[0]);
       }
       // the reading part opens with the short everyday texts and its three kinds of question are all there
       expect(of("reading").slice(0, 5).map(i => i.kind), f.id).toEqual(["boolean", "boolean", "boolean", "text", "text"]);                 // a notice with two statements, a message with a statement and a question, an advertisement with a question
     }
-    expect(bankModelAnswer(bank, "ex2-w-muovikassit")).toBeNull();                        // the older bank has none, and none is made up
-    expect(bankModelAnswer(bank, buildFormItems(fulls[0]!, bank)[0]!.id)).toBeNull();     // a question has a key, not a model answer
+    expect(bankModelAnswers(bank, "ex2-w-muovikassit")).toEqual([]);                        // the older bank has none, and none is made up
+    expect(bankModelAnswers(bank, buildFormItems(fulls[0]!, bank)[0]!.id)).toEqual([]);     // a question has a key, not a model answer
   });
 
   it("open listening and reading answers are never scored; the example answer exists only for open questions", () => {

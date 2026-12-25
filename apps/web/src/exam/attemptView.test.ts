@@ -53,6 +53,14 @@ describe("the look of an attempt, set from inside it (EXAM-PILLAR-03, TZ-EXAM-10
     expect(readAttemptView()).toEqual({ text: "normal", colours: "own" });
   });
 
+  it("the four colour choices are four different looks, also when the app itself is dark", () => {
+    store.set("hospodar-yki:web:theme", "dark");
+    const looks = ATTEMPT_COLOURS.map(c => { showAttemptView({ text: "normal", colours: c.id }); return `${root.dataset.theme} ${root.dataset.contrast ?? "normal"}`; });
+    expect(looks).toEqual(["dark normal", "dark normal", "light high", "dark high"]);   // «Oletus» is the app's own look, here the dark one
+    leaveAttemptView();
+    expect(root.dataset).toEqual({ theme: "dark" });
+  });
+
   it("the run offers the options from its top bar, applies the kept look when it opens and drops it when it closes; the sizes are steps of the root size", () => {
     expect(run).toContain('data-testid="attempt-options-switch" onClick={() => setOptions(x => !x)}>Asetukset</button>');
     expect(run).toContain("useEffect(() => { showAttemptView(readAttemptView(), false); return leaveAttemptView; }, []);");

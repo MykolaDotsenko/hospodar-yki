@@ -218,6 +218,12 @@ function EndPart({ pages, session, last, disabled, onGo, onEnd, onStay }: { page
 
 /** How loud the recordings of this attempt play: set once, kept from recording to recording while the page lives. */
 let loudness = 1;
+/** On iPhone and iPad a page cannot set the loudness (it reads back as 1): there the device's own buttons do it, and no slider is shown. */
+function pageSetsLoudness(): boolean {
+  const probe = document.createElement("audio");
+  probe.volume = 0.5;
+  return probe.volume === 0.5;
+}
 
 /**
  * One recording of the listening part, as in the official practice test (research/yki/29): the learner starts it, once.
@@ -288,6 +294,7 @@ function Hearing({ page, from, session, rules, ready, send, observe, places, slo
   // One step at a time: the attempt takes a counted hearing only when the last event is saved.
   useEffect(() => { if (audio.current) audio.current.volume = loudness; }, [src]);
   useEffect(() => { if (ready && queue.length > 0) { const [first, ...later] = queue; setQueue(later); send(first!); } });
+  const [slider] = useState(pageSetsLoudness);
   const [, tick] = useState(0), running = now === "run" && !!step;
   useEffect(() => {
     if (!running) return;
@@ -338,7 +345,7 @@ function Hearing({ page, from, session, rules, ready, send, observe, places, slo
         <button type="button" className="btn secondary" onClick={() => enter(steps.length)}>Jatka ilman äänitettä</button>
       </>}
     </div>
-    {src && <label className="run-volume">Äänenvoimakkuus
+    {src && slider && <label className="run-volume">Äänenvoimakkuus
       <input type="range" min={0} max={100} step={10} defaultValue={Math.round(loudness * 100)} data-testid="run-volume"
         onChange={e => { loudness = Number(e.target.value) / 100; if (audio.current) audio.current.volume = loudness; }} /></label>}
     <ul className="hearing-plan muted" data-testid="hearing-plan">

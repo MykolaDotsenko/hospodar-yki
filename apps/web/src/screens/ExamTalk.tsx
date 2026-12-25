@@ -123,6 +123,9 @@ export function ExamTalk({ turns, item, session, revision, voiceStore, send, rea
   const noMic = run ? "Немає дозволу на мікрофон. Частину можна пройти письмово: напиши відповідь і перейди далі." : "Немає дозволу на мікрофон. Послухай репліку й напиши відповідь нижче.";
   async function start() {
     setNotice(null); setAsking(false);
+    // Found again after a reload with this answer already on the device: it is not said again, the part goes on after it.
+    const said = !!run?.started && !!voiceEvidenceOf(session, item.id);
+    if (said && last) { sayName("end"); return; }
     if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === "undefined") {
       setNotice({ text: run ? "Цей браузер не підтримує запис. Частину можна пройти письмово: напиши відповідь і перейди далі." : "Цей браузер не підтримує запис. Послухай репліку й напиши відповідь нижче.", error: false });
       if (run && !run.started) run.onBegin();
@@ -132,6 +135,7 @@ export function ExamTalk({ turns, item, session, revision, voiceStore, send, rea
     catch { setNotice({ text: noMic, error: false }); if (run && !run.started) run.onBegin(); return; }
     if (run) unlock();
     if (run && !run.started) { goOn.current = true; run.onBegin(); return; }
+    if (said) { goOn.current = true; onNext(); return; }
     begin();
   }
   /** iOS lets a page play later only what the learner's own press has once started: the first line, unheard. */

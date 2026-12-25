@@ -156,14 +156,7 @@ export function bankExampleAnswer(bank: ExamBank, itemId: string): string | null
   return null;
 }
 
-/** One possible answer to a writing or speaking task (a turn has its own), or null. For the time after the attempt. */
-export function bankModelAnswer(bank: ExamBank, itemId: string): string | null {
-  const found = bank.writing.find(w => w.id === itemId) ?? bank.speaking.find(s => s.id === itemId && !s.turns?.length)
-    ?? bank.speaking.flatMap(s => s.turns ?? []).find(t => t.id === itemId);
-  return found?.model_answer_fi?.trim() || null;
-}
-
-/** Every possible answer of a task: one, or one for each of its two topics (A, then B). */
+/** Every possible answer of a task: one, or one for each of its two topics (A, then B); none where the bank has none. For the time after the attempt. */
 export function bankModelAnswers(bank: ExamBank, itemId: string): string[] {
   const unit = bank.writing.find(w => w.id === itemId) ?? bank.speaking.find(s => s.id === itemId && !s.turns?.length);
   const all = unit ? [unit.model_answer_fi, unit.alternative?.model_answer_fi] : [bank.speaking.flatMap(s => s.turns ?? []).find(t => t.id === itemId)?.model_answer_fi];
