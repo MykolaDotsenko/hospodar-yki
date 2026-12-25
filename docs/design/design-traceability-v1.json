@@ -738,6 +738,10 @@
         {
           "file": "apps/web/e2e/first-run.spec.ts",
           "contains": "first run: what the app is, the three sections, an optional real-life goal and an optional diagnostic; no level asked; one main action, on the first screen of a phone"
+        },
+        {
+          "file": "apps/web/e2e/learn-page.spec.ts",
+          "contains": "the learning page: every exercise stands once, under the skill it trains; the folded line names what is inside; all five strands end within two phone screens (UX-05, UIO-01)"
         }
       ]
     },
@@ -988,6 +992,10 @@
         {
           "file": "apps/web/e2e/home.spec.ts",
           "contains": "Home gives back the lesson left in the middle, before anything new, and it opens where it was left (COG-11, AC-19)"
+        },
+        {
+          "file": "apps/web/e2e/learn-page.spec.ts",
+          "contains": "the learning page: a folded line says how much of it came back today, and an unfolded strand is still unfolded after Back from an exercise (UIO-08)"
         }
       ]
     },
@@ -1120,6 +1128,10 @@
         {
           "file": "apps/web/e2e/home.spec.ts",
           "contains": "UX-05 three sections: Home offers learning Finnish, preparing for YKI and the simulation as three doors"
+        },
+        {
+          "file": "apps/web/e2e/learn-page.spec.ts",
+          "contains": "the learning page: every exercise stands once, under the skill it trains; the folded line names what is inside; all five strands end within two phone screens (UX-05, UIO-01)"
         }
       ]
     },

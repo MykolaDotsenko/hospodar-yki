@@ -1,4 +1,5 @@
-import { courseMoves, courseUnitProgress, delayedTransferQueue, dueCards, externalRecallsDue, focusSkill, followedCourse, goalPlaces, hospodarHome, hospodarMoment, LIBRARY_LEVELS, localDate, pictureRecallsDue, pictureRepeatsDue,
+import { useState } from "react";
+import { courseMoves, courseUnitProgress, delayedTransferQueue, dueCards, externalRecallsDue, focusSkill, followedCourse, goalPlaces, hospodarHome, hospodarMoment, LIBRARY_LEVELS, localDate, missionsFinished, pictureRecallsDue, pictureRepeatsDue,
   placeProgress, practiceDue, sameKindDue, skillPracticeCounts, skillRetentionQueue, wordsDue as dueWords, workshopStatus, type GoalRecord, type LearnerState, type PlaceId, type Skill, type StudyWord } from "@hospodar/domain";
 import { courseUnit, courseUnits } from "../content/course.ts";
 import { exercises } from "../content/cloze.ts";
@@ -31,17 +32,23 @@ import { unitName } from "./CourseScreen.tsx";
 import { SKILL_VIEW, type HomeTarget } from "./HomeScreen.tsx";
 
 const SKILL_WHAT: Record<Skill, string> = {
-  reading: "Тексти з питаннями: спершу відповідь, потім доказ у тексті",
-  listening: "Записи: спершу слухаєш і відповідаєш, потім текст",
-  writing: "Майстерня письма: твій текст, розбір, нова ситуація",
-  speaking: "Діалоги з уточненнями і зміною умов",
+  reading: "Тексти з питаннями",
+  listening: "Записи з питаннями",
+  writing: "Листи, повідомлення, твоя думка",
+  speaking: "Діалоги, дзвінки, ситуації, розповідь",
 };
-type Tile = { id: string; icon: IconName; label: string; note: string; to: HomeTarget };
+/** `name`: how the folded line calls the exercise; `due`: what of it came back today. */
+type Tile = { id: string; icon: IconName; label: string; note: string; to: HomeTarget; name: string; due: number };
+type Strand = Skill | "grammar";
+/** Strands the learner unfolded on this visit: Back from an exercise shows the page as it was left. */
+let unfolded: ReadonlySet<Strand> = new Set();
 
 /**
- * «01 · Вивчення фінської» (owner request 23.12.2026; MODE-01/02, UX-05): everything that teaches the language, in one
- * place and in one order — the route (course, own dictionary), the four skills, life by places, then exercises by what
- * they train. Preparation by exam part and the simulation have their own doors on Home and in the header.
+ * «01 · Вивчення фінської» (owner requests 23.12 and 25.12.2026; MODE-01/02, UX-05): everything that teaches the language,
+ * each exercise in exactly one place. First what is for every day (course, own dictionary); then what to train — the four
+ * skills and grammar, each with its main exercises one tap away and the rest folded under it, named and with what came
+ * back today; then life by places; then lessons that take all skills at once. Preparation by exam part and the simulation
+ * have their own doors on Home and in the header.
  */
 export function LearnScreen({ state, go, openPlace, onHome, guide = false, goals = null, words = [] }: {
   state: LearnerState; go: (v: HomeTarget) => void; openPlace: (id: PlaceId) => void; onHome: () => void; guide?: boolean; goals?: GoalRecord | null; words?: readonly StudyWord[];
@@ -70,51 +77,59 @@ export function LearnScreen({ state, go, openPlace, onHome, guide = false, goals
   const weakSpots = workshop.filter(w => w.isBottleneck).length, retestToday = workshop.some(w => w.retestDue);
   const r08Due = dueCards(state).filter(c => learnerR08Tasks.some(t => t.id === c.id)).length;
   const libraryReturn = sameKindDue(libraryTexts, state).length > 0;
-  const groups: { title: string; items: Tile[] }[] = [
-    { title: "Граматика й будова слова", items: [
-    ...(exercises.length > 0 ? [{ id: "mission", icon: "grammar" as IconName, label: `Граматика в контексті${grammarDue > 0 ? ` · повторити сьогодні: ${grammarDue}` : ""}`,
-      note: "Речення з пропуском: спершу твоя відповідь, потім підказка й самовиправлення", to: "mission" as HomeTarget }] : []),
-    { id: "workshop", icon: "grammar", label: `Майстерня слабких місць${retestToday ? " · перевірка сьогодні" : weakSpots ? ` · слабких місць: ${weakSpots}` : ""}`,
-      note: "Нові завдання впереміш на твої повторювані помилки", to: "workshop" },
-    ...(learnerR08Tasks.length + inputSets.length + wordSets.length + linkSets.length + partsSets.length > 0 ? [{ id: "meaning", icon: "grammar" as IconName, label: `Форма і значення${r08Due + inputDue > 0 ? ` · на сьогодні: ${r08Due + inputDue}` : ""}`,
-      note: "Що змінює закінчення, як змінюється саме слово, який відмінок вибирає дієслово, з чого складене довге слово і як зв'язати дві думки", to: "meaning" as HomeTarget }] : []),
-    ...(discoverySets.length > 0 ? [{ id: "discovery", icon: "grammar" as IconName, label: `Відкрий правило сам(а)${discoveryDue > 0 ? ` · перевірка сьогодні: ${discoveryDue}` : ""}`,
-      note: "Справжні фінські речення: форми слів, сталі звороти, розмовна мова — спершу твоя здогадка, потім правило", to: "discovery" as HomeTarget }] : []),
-    ] },
-    { title: "Слухати живу фінську", items: [
-    ...(soundSets.length > 0 ? [{ id: "sounds", icon: "listening" as IconName, label: `Довгі й короткі звуки${soundDue > 0 ? ` · перевірка сьогодні: ${soundDue}` : ""}`,
-      note: "Живі голоси: auton чи autoon? Одна довга літера змінює слово", to: "sounds" as HomeTarget }] : []),
-    ...(voiceSets.length > 0 ? [{ id: "voices", icon: "listening" as IconName, label: `Речення двома голосами${voiceDue > 0 ? ` · перевірка сьогодні: ${voiceDue}` : ""}`,
-      note: "Те саме речення читають двоє людей: спершу зміст, потім пропущені слова", to: "voices" as HomeTarget }] : []),
-    ...(videoScenes.length > 0 ? [{ id: "scenes", icon: "dialogue" as IconName, label: `Живі сцени${sceneDue > 0 ? ` · з пам'яті сьогодні: ${sceneDue}` : ""}`,
-      note: `${countUk(videoScenes.length, ["сцена", "сцени", "сцен"])} у ресторані на YouTube: зрозумій розмову, а тоді скажи те саме сам(а)`, to: "scenes" as HomeTarget }] : []),
-    { id: "media", icon: "media", label: "Медіатека", note: "Живі голоси й відео з джерелами", to: "media" },
-    { id: "external", icon: "listening", label: `Місії із зовнішніми джерелами${externalDue.length > 0 ? ` · з пам'яті сьогодні: ${externalDue.length}` : ""}`, note: "Записи OPH і Kielibuusti на сайтах видавців", to: "external" },
-    ] },
-    { title: "Читати більше", items: [
-    ...(libraryTexts.length > 0 ? [{ id: "library", icon: "reading" as IconName, label: `Бібліотека для читання${libraryReturn ? " · новий текст того ж типу, що тиждень тому" : ""}`,
-      note: `${countUk(libraryTexts.length, ["текст", "тексти", "текстів"])} ${LIBRARY_LEVELS[0]}–${LIBRARY_LEVELS[LIBRARY_LEVELS.length - 1]}: обери один із трьох і читай заради змісту`, to: "library" as HomeTarget }] : []),
-    ...(longTexts.length > 0 ? [{ id: "longread", icon: "reading" as IconName, label: "Довгі тексти",
-      note: `${countUk(longTexts.length, ["текст", "тексти", "текстів"])}, як у житті: оголошення, лист, новина, думка — шість питань і розбір кожної помилки`, to: "longread" as HomeTarget }] : []),
-    ] },
-    { title: "Говорити й писати", items: [
-    { id: "practice", icon: "practice", label: `Практика без підказки${practiceDueNow.length > 0 ? ` · повторити ${practiceDueNow.length}` : ""}`, note: "П'ять ситуацій поспіль, фрази, власна думка", to: "practice" },
-    { id: "pictures", icon: "photo", label: `Фото-місії${pictureDue.length > 0 ? ` · з пам'яті сьогодні: ${pictureDue.length}` : ""}${photosBack.length > 0 ? ` · нове фото сьогодні: ${photosBack.length}` : ""}`, note: "Справжні місця у Фінляндії, деякі — з живим голосом", to: "pictures" },
-    { id: "masterclass", icon: "steps", label: "Майстер-класи", note: "Урок на 25 хвилин: текст, виправлення, своя відповідь", to: "masterclass" },
-    ] },
-    { title: "Почати з малого", items: [
-    { id: "diagnostic", icon: "start", label: diagnosticFinished(state) ? "Стартова діагностика (ще раз)" : "Стартова діагностика", note: "Короткі завдання без оцінки рівня", to: "diagnostic" },
-    ] },
-  ];
-  const tile = (m: Tile) => (
+  const finished = missionsFinished(state, exercises.map(e => e.id));
+  const more: Record<Strand, Tile[]> = {
+    reading: [
+      ...(libraryTexts.length > 0 ? [{ id: "library", icon: "reading" as IconName, name: "бібліотека", due: libraryReturn ? 1 : 0, label: `Бібліотека для читання${libraryReturn ? " · новий текст того ж типу, що тиждень тому" : ""}`,
+        note: `${countUk(libraryTexts.length, ["текст", "тексти", "текстів"])} ${LIBRARY_LEVELS[0]}–${LIBRARY_LEVELS[LIBRARY_LEVELS.length - 1]}: обери один із трьох і читай заради змісту`, to: "library" as HomeTarget }] : []),
+      ...(longTexts.length > 0 ? [{ id: "longread", icon: "reading" as IconName, name: "довгі тексти", due: 0, label: "Довгі тексти",
+        note: `${countUk(longTexts.length, ["текст", "тексти", "текстів"])}, як у житті: оголошення, лист, новина, думка — шість питань і розбір кожної помилки`, to: "longread" as HomeTarget }] : []),
+    ],
+    listening: [
+      ...(soundSets.length > 0 ? [{ id: "sounds", icon: "listening" as IconName, name: "довгі й короткі звуки", due: soundDue, label: `Довгі й короткі звуки${soundDue > 0 ? ` · перевірка сьогодні: ${soundDue}` : ""}`,
+        note: "Живі голоси: auton чи autoon? Одна довга літера змінює слово", to: "sounds" as HomeTarget }] : []),
+      ...(voiceSets.length > 0 ? [{ id: "voices", icon: "listening" as IconName, name: "речення двома голосами", due: voiceDue, label: `Речення двома голосами${voiceDue > 0 ? ` · перевірка сьогодні: ${voiceDue}` : ""}`,
+        note: "Те саме речення читають двоє людей: спершу зміст, потім пропущені слова", to: "voices" as HomeTarget }] : []),
+      ...(videoScenes.length > 0 ? [{ id: "scenes", icon: "media" as IconName, name: "живі сцени", due: sceneDue, label: `Живі сцени${sceneDue > 0 ? ` · з пам'яті сьогодні: ${sceneDue}` : ""}`,
+        note: `${countUk(videoScenes.length, ["сцена", "сцени", "сцен"])} у ресторані на YouTube: зрозумій розмову, а тоді скажи те саме сам(а)`, to: "scenes" as HomeTarget }] : []),
+      { id: "media", icon: "media", name: "медіатека", due: 0, label: "Медіатека", note: "Живі голоси й відео з джерелами", to: "media" },
+      { id: "external", icon: "listening", name: "зовнішні джерела", due: externalDue.length, label: `Місії із зовнішніми джерелами${externalDue.length > 0 ? ` · з пам'яті сьогодні: ${externalDue.length}` : ""}`, note: "Записи OPH і Kielibuusti на сайтах видавців", to: "external" },
+    ],
+    writing: [],
+    speaking: [
+      { id: "practice", icon: "practice", name: "практика без підказки", due: practiceDueNow.length, label: `Практика без підказки${practiceDueNow.length > 0 ? ` · повторити ${practiceDueNow.length}` : ""}`, note: "П'ять ситуацій поспіль, фрази, власна думка", to: "practice" },
+      { id: "pictures", icon: "photo", name: "фото-місії", due: pictureDue.length + photosBack.length, label: `Фото-місії${pictureDue.length > 0 ? ` · з пам'яті сьогодні: ${pictureDue.length}` : ""}${photosBack.length > 0 ? ` · нове фото сьогодні: ${photosBack.length}` : ""}`, note: "Справжні місця у Фінляндії, деякі — з живим голосом", to: "pictures" },
+    ],
+    grammar: [
+      { id: "workshop", icon: "grammar", name: "майстерня слабких місць", due: retestToday ? 1 : 0, label: `Майстерня слабких місць${retestToday ? " · перевірка сьогодні" : weakSpots ? ` · слабких місць: ${weakSpots}` : ""}`,
+        note: "Нові завдання впереміш на твої повторювані помилки", to: "workshop" },
+      ...(learnerR08Tasks.length + inputSets.length + wordSets.length + linkSets.length + partsSets.length > 0 ? [{ id: "meaning", icon: "grammar" as IconName, name: "форма і значення", due: r08Due + inputDue, label: `Форма і значення${r08Due + inputDue > 0 ? ` · на сьогодні: ${r08Due + inputDue}` : ""}`,
+        note: "Закінчення, основа слова, відмінок після дієслова, складені слова, зв'язок двох думок", to: "meaning" as HomeTarget }] : []),
+      ...(discoverySets.length > 0 ? [{ id: "discovery", icon: "grammar" as IconName, name: "відкрий правило", due: discoveryDue, label: `Відкрий правило сам(а)${discoveryDue > 0 ? ` · перевірка сьогодні: ${discoveryDue}` : ""}`,
+        note: "Справжні фінські речення: спершу твоя здогадка, потім правило", to: "discovery" as HomeTarget }] : []),
+    ],
+  };
+  const [open, setOpen] = useState(unfolded);
+  const toggle = (id: Strand, on: boolean) => { if (on === unfolded.has(id)) return; const next = new Set(unfolded); if (on) next.add(id); else next.delete(id); unfolded = next; setOpen(next); };
+  const row = (m: Pick<Tile, "id" | "icon" | "label" | "note" | "to">) => (
     <li key={m.id}><button type="button" className="more-tile" data-testid={`nav-${m.id}`} onClick={() => go(m.to)}>
       <Icon name={m.icon} size={22} /><span><strong>{m.label}</strong><small>{m.note}</small></span>
     </button></li>
   );
+  /** The rest of a strand, folded: the line names every exercise in it and what of them came back today. */
+  const rest = (id: Strand) => {
+    const items = more[id], due = items.reduce((n, m) => n + m.due, 0);
+    return items.length > 0 && (
+      <details className="part-rest strand-more" open={open.has(id)} onToggle={e => toggle(id, e.currentTarget.open)} data-testid={`more-${id}`}>
+        <summary><span>Ще {countUk(items.length, ["вид вправ", "види вправ", "видів вправ"])}{due > 0 && ` · на сьогодні: ${due}`}<small>{items.map(m => m.name).join(", ")}</small></span></summary>
+        <ul className="more-grid">{items.map(row)}</ul>
+      </details>
+    );
+  };
   return (
     <section aria-labelledby="learn-title">
       <h1 id="learn-title">Вивчення фінської</h1>
-      <p className="lead">Спершу твоя власна відповідь, потім підказка й самовиправлення. Те, що не вдалося, повернеться через кілька днів.</p>
+      <p className="lead">Спершу відповідаєш сам(а), потім підказка. Що не вдалося — повернеться за кілька днів.</p>
 
       <nav aria-labelledby="route-title">
         <h2 id="route-title">Щодня</h2>
@@ -133,22 +148,31 @@ export function LearnScreen({ state, go, openPlace, onHome, guide = false, goals
             <Icon name="words" size={22} /><span><strong>Мій словник{wordsToday > 0 ? ` · на сьогодні: ${wordsToday}` : ""}</strong>
               <small>{words.length ? `${countUk(words.length, ["слово", "слова", "слів"])}: картки, написання, пари` : "Зберігай слова з текстів або свої та вчи їх картками, з реченням і фото"}</small></span>
           </button></li>
-          {delayedDue > 0 && tile({ id: "retention", icon: "start", label: `Відкладені перевірки · на сьогодні: ${delayedDue}`, note: "Нове завдання без підказки через 7, 14 або 30 днів", to: "retention" })}
+          {delayedDue > 0 && row({ id: "retention", icon: "start", label: `Відкладені перевірки · на сьогодні: ${delayedDue}`, note: "Нове завдання без підказки через 7, 14 або 30 днів", to: "retention" })}
         </ul>
       </nav>
 
       <nav aria-labelledby="skills-title">
-        <h2 id="skills-title">Чотири навички</h2>
+        <h2 id="skills-title">Що тренувати</h2>
         <ul className="skill-grid">
           {(Object.keys(SKILL_VIEW) as Skill[]).map(skill => (
             <li key={skill}>
               <button type="button" className="skill-tile" data-accent={skill} data-testid={`nav-${skill}`} onClick={() => go(SKILL_VIEW[skill])}>
                 <span className="skill-tile-head"><Icon name={skill} size={24} /><strong>{SKILL_UK[skill]}</strong><span lang="fi" className="skill-tile-fi">{SKILL_FI[skill]}</span></span>
-                <span className="skill-tile-what">{SKILL_WHAT[skill]}</span>
-                <small>{tileState(skill)}</small>
+                <span className="skill-tile-what">{SKILL_WHAT[skill]} <small>{tileState(skill)}</small></span>
               </button>
+              {rest(skill)}
             </li>
           ))}
+          <li>
+            {exercises.length > 0 && (
+              <button type="button" className="skill-tile" data-accent="grammar" data-testid="nav-mission" onClick={() => go("mission")}>
+                <span className="skill-tile-head"><Icon name="grammar" size={24} /><strong>Граматика</strong><span lang="fi" className="skill-tile-fi">Kielioppi</span></span>
+                <span className="skill-tile-what">Речення з пропуском <small>Пройдено {finished} з {exercises.length}{grammarDue > 0 && ` · повторити сьогодні: ${grammarDue}`}</small></span>
+              </button>
+            )}
+            {rest("grammar")}
+          </li>
         </ul>
       </nav>
 
@@ -157,8 +181,7 @@ export function LearnScreen({ state, go, openPlace, onHome, guide = false, goals
       <nav className="estate" aria-labelledby="estate-title">
         <h2 id="estate-title">Моє господарство у Фінляндії</h2>
         {guide && <Hospodar says={hospodarHome(hospodarMoment(state, new Date()), new Date())} />}
-        <p className="estate-about">Господар — той, хто сам дає раду своїм справам. Обери місце: двері відчиняються після твоєї першої спроби,
-          ключ — за кожну правильну першу відповідь без підказки. Нічого не замкнено.</p>
+        <p className="estate-about">Двері відчиняє твоя перша спроба, ключ — правильна перша відповідь без підказки. Нічого не замкнено.</p>
         {!!state.archivedDiagnosticIds?.length && <p className="muted">Давні спроби залишають двері відчиненими. Ключі й спроби зберігаються за відомими першими результатами. Якщо результат давньої спроби невідомий, він не додається до лічильника.</p>}
         <ul className="estate-grid">
           {places.map(pl => {
@@ -167,7 +190,8 @@ export function LearnScreen({ state, go, openPlace, onHome, guide = false, goals
               <li key={pl.id}><button type="button" className="place-tile" data-testid={`place-${pl.id}`} data-door={p?.doorOpen ? "open" : "closed"} onClick={() => openPlace(pl.id)}>
                 <PlaceGlyph open={Boolean(p?.doorOpen)} />
                 <span className="place-tile-text"><strong>{pl.title_uk}</strong><span lang="fi" className="place-tile-fi">{pl.title_fi}</span>
-                  <small>{p?.doorOpen ? <><Icon name="key" size={15} /> ключів: {p.keys} · спроб фінською: {p.practice}</> : "Двері ще зачинені"}{goalPlaceIds.includes(pl.id) && " · твоя мета"}</small></span>
+                  {p?.doorOpen ? <small><Icon name="key" size={15} /> ключів: {p.keys} · спроб фінською: {p.practice}{goalPlaceIds.includes(pl.id) && " · твоя мета"}</small>
+                    : <>{goalPlaceIds.includes(pl.id) && <small>твоя мета</small>}<span className="visually-hidden">двері ще зачинені</span></>}</span>
               </button></li>
             );
           })}
@@ -176,13 +200,11 @@ export function LearnScreen({ state, go, openPlace, onHome, guide = false, goals
       </nav>
 
       <nav aria-labelledby="more-title">
-        <h2 id="more-title">Вправи за видом</h2>
-        {groups.filter(g => g.items.length > 0).map((g, i) => (
-          <div key={g.title} role="group" aria-labelledby={`more-${i}`} className="more-group">
-            <h3 id={`more-${i}`}>{g.title}</h3>
-            <ul className="more-grid">{g.items.map(tile)}</ul>
-          </div>
-        ))}
+        <h2 id="more-title">Усі навички разом</h2>
+        <ul className="more-grid">
+          {row({ id: "masterclass", icon: "steps", label: "Майстер-класи", note: "Урок на 25 хвилин: текст, виправлення, своя відповідь", to: "masterclass" })}
+          {row({ id: "diagnostic", icon: "start", label: diagnosticFinished(state) ? "Стартова діагностика (ще раз)" : "Стартова діагностика", note: "Короткі завдання без оцінки рівня", to: "diagnostic" })}
+        </ul>
       </nav>
       <div className="actions"><button type="button" className="btn secondary" onClick={onHome}>На головну</button></div>
     </section>

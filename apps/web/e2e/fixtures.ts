@@ -69,6 +69,9 @@ export async function openLearnPage(page: Page) {
 }
 export async function openTile(page: Page, testId: string) {
   await openLearnPage(page);
+  // An exercise of a skill may stand folded under its row: unfold it the way a learner does.
+  const fold = page.locator(`details:not([open]):has([data-testid="${testId}"])`);
+  if (await fold.count()) await fold.locator("summary").click();
   await page.getByTestId(testId).click();
 }
 /** What a tile of the learning page says (or does not say); leaves the page on Home. */
@@ -76,7 +79,7 @@ export async function tileSays(page: Page, testId: string, text: string | RegExp
   await openLearnPage(page); await expect(page.getByTestId(testId)).toContainText(text); await page.locator("header .brand").click();
 }
 export async function tileSilentOn(page: Page, testId: string, text: string | RegExp) {
-  await openLearnPage(page); await expect(page.getByTestId(testId)).toBeVisible(); await expect(page.getByTestId(testId)).not.toContainText(text); await page.locator("header .brand").click();
+  await openLearnPage(page); await expect(page.getByTestId(testId)).toBeAttached(); await expect(page.getByTestId(testId)).not.toContainText(text); await page.locator("header .brand").click();
 }
 /** «03 · Симуляція YKI» from Home. On the set-up the learner's own settings are opened: most tests choose a set or a rule. */
 export async function openExam(page: Page) { await page.getByTestId("door-exam").click(); await ownSettings(page); }

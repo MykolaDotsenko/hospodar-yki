@@ -15,7 +15,7 @@ test("UIO-01 home: one recommended next step with its reason; four skills with c
   expect(await page.locator("main").innerText()).not.toMatch(/\d\s*%/);
 
   await openLearnPage(page);                                                                // the four skills live behind «Вивчення фінської»
-  const tiles = page.locator(".skill-tile");
+  const tiles = page.locator(".skill-tile:not([data-accent=grammar])");
   await expect(tiles).toHaveCount(4);
   for (const [id, uk, fi] of [["reading", "Читання", "Tekstin ymmärtäminen"], ["listening", "Аудіювання", "Puheen ymmärtäminen"],
     ["writing", "Письмо", "Kirjoittaminen"], ["speaking", "Говоріння", "Puhuminen"]] as const) {
@@ -190,6 +190,7 @@ test("a screen opened from low on Home starts at its top with its heading focuse
   await page.getByRole("button", { name: "На головну" }).first().click();
   await expect.poll(() => page.evaluate(() => Math.round(scrollY))).toBe(0);
   await openLearnPage(page);
+  await page.getByTestId("more-listening").locator("summary").click();
   await openFromLow(/Місії із зовнішніми джерелами/, "Місії із зовнішніми джерелами");
   await page.getByRole("button", { name: "На головну" }).first().click();
   await openFromLow("Мій прогрес", "Що вже вмієш і що далі");

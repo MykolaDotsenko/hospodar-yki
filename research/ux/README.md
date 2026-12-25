@@ -1,5 +1,7 @@
 # UX / accessibility / interaction evidence
 
+**25.12.2026 — [№24: «Вивчення фінської», one system instead of four](24-learning-page-one-system-2026-12.md):** the learning page measured before and after (4697 → 3134 px on a phone), folding evidence with its counter-evidence. No learner study.
+
 **25.12.2026 — [№23: Home and moving between sections](23-home-and-moving-between-sections-2026-12.md):** measured own screens, visible-menu evidence with its limits, one next step that knows unfinished work and the exam plan. No learner study.
 
 **R10 28.10.2026: [№22 official WCAG 2.2, Android and Finland Traficom research + current HTML/CSS source audit, 20 acceptance gates, real-device QA matrix](22-r10-accessibility-mobile-qa-2026-10.md).** Added [real CSS contrast/mobile usability adjustments](../../app/styles.css) and [EXAM narrow layout](../../app/exam.css), with [12 source-level Node regression checks](../../app/tests/r10-accessibility-contract.test.mjs). **Real TalkBack/VoiceOver/360px render, user sessions and complete WCAG/EN 301 549 compliance NOT TESTED/CERTIFIED**; no scientifically measured Finnish gain.

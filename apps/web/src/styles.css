@@ -150,18 +150,26 @@ nav > h2 { margin-top: var(--space-xl); padding-top: var(--space-sm); border-top
 .skill-grid, .more-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 var(--space-lg); }
 .skill-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
 .more-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); border-top: 1px solid var(--stroke); }
-.skill-tile { position: relative; width: 100%; height: 100%; min-height: 44px; display: flex; flex-direction: column; gap: var(--space-xs); text-align: left; padding: var(--space-md) 36px var(--space-base) var(--space-sm); background: none; color: var(--ink);
+.skill-tile { position: relative; width: 100%; min-height: 44px; display: flex; flex-direction: column; gap: var(--space-xs); text-align: left; padding: var(--space-md) 36px var(--space-base) var(--space-sm); background: none; color: var(--ink);
   border: 1px solid transparent; border-top: 4px solid var(--forest); cursor: pointer; }
 .skill-tile:hover, .more-tile:hover { background: var(--white); }
 .skill-tile[data-accent="reading"] { border-top-color: var(--skill-reading); }
 .skill-tile[data-accent="listening"] { border-top-color: var(--skill-listening); }
 .skill-tile[data-accent="writing"] { border-top-color: var(--skill-writing); }
 .skill-tile[data-accent="speaking"] { border-top-color: var(--skill-speaking); }
+.skill-tile[data-accent="grammar"] { border-top-color: var(--ink); }   /* not a fifth skill colour: grammar serves the four */
+.skill-tile[data-accent="grammar"] .skill-tile-head { color: var(--ink); }
+.skill-grid { align-items: start; }
+.skill-grid > li:last-child { grid-column: 1 / -1; }
+/* The rest of a strand, folded under its row: the line names what is inside, so nothing has to be guessed. */
+.strand-more { border-top: 1px solid var(--stroke); padding-left: var(--space-sm); }
+.strand-more > summary small { display: block; color: var(--muted); font-size: .9rem; font-weight: 450; }
+.strand-more > .more-grid { margin-bottom: var(--space-md); }
 .skill-tile-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px var(--space-sm); color: var(--forest); }
 .skill-tile-head .icon { align-self: center; }
 .skill-tile-head strong { font-size: 1.3rem; color: var(--ink); }
 .skill-tile-fi { font-size: .95rem; font-weight: 600; }
-.skill-tile-what { font-size: 1rem; }
+.skill-tile-what { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-md); font-size: 1rem; }
 .skill-tile small, .more-tile small { color: var(--muted); font-size: .9rem; }
 .more-tile { position: relative; width: 100%; height: 100%; min-height: 56px; display: flex; align-items: center; gap: var(--space-md); text-align: left; padding: 10px 36px 10px var(--space-sm); background: none; color: var(--navy);
   border: 1px solid transparent; border-bottom-color: var(--stroke); cursor: pointer; }
@@ -169,7 +177,6 @@ nav > h2 { margin-top: var(--space-xl); padding-top: var(--space-sm); border-top
 .more-tile strong { color: var(--ink); }
 .own-plan { margin-top: var(--space-xl); border-top: 2px solid var(--ink); }
 .own-plan > .choices + * { margin-top: var(--space-base); }
-.more-group h3 { margin: var(--space-lg) 0 var(--space-xs); }
 .utility { display: flex; flex-wrap: wrap; gap: 0 var(--space-lg); margin: var(--space-lg) 0 0; padding-top: var(--space-md); border-top: 1px solid var(--stroke); }
 .utility button { text-align: left; }
 .link-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--navy); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
