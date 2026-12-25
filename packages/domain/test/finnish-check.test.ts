@@ -69,7 +69,7 @@ describe("«Розбір тексту»: rules on the device, no network, no gra
   });
   it("every rule has met a mistake it corrects", () => {
     const met = new Set([...set.wrong.map(x => x.text), ...ONE.map(x => x[1]), "Haluan ostaa pölynimurrin.", "Mä oon kotona.", "Hän opettaja."].flatMap(t => checkFinnish(t, lex).map(f => f.rule)));
-    expect(CHECK_RULES.filter(r => !met.has(r))).toEqual([]);
+    expect(CHECK_RULES.filter(r => !r.startsWith("link-") && !met.has(r))).toEqual([]);      // the link rules correct nothing: own-text-flow.test.ts
   });
   it("relaxed forms are not mistakes: apart from the rest, and silent in the learner's own speech", () => {
     const g = groupFindings(checkFinnish("Mä oon kotona ja sä tuut kohta.", lex));

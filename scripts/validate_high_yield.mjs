@@ -35,7 +35,7 @@ ok(cues.length===33&&new Set(cues.map(c=>c.rule)).size===cues.length,"Own-text c
 for(const c of cues)ok(c.id===`cue-${c.rule}`&&c.title_uk&&/\?/.test(c.ask_uk)&&c.examples.length>=2&&c.examples.every(e=>e.fi&&e.uk),"Bad own-text cue "+c.id);
 // «Розбір тексту»: one explanation per rule of packages/domain finnishCheck.ts, an example on another word, and the authors of the word lists.
 const notes=load(root+"text-check-notes-v1.json");
-ok(notes.length===72&&new Set(notes.map(c=>c.rule)).size===notes.length,"Text check: one card per rule");
+ok(notes.length===81&&new Set(notes.map(c=>c.rule)).size===notes.length,"Text check: one card per rule");
 for(const c of notes)ok(c.id===`check-${c.rule}`&&c.title_uk&&c.why_uk&&c.why_uk.length<=220&&c.examples.length&&c.examples.every(e=>e.fi&&e.uk&&!/[а-яіїєґ]/i.test(e.fi)),"Bad text-check card "+c.id);
 const lists=JSON.parse(fs.readFileSync("knowledge/dictionaries/fi/sources-v1.json","utf8")).sources;
 ok(lists.length===4&&lists.every(s=>s.title&&s.author&&s.license&&s.used_for),"Text check: licence and authors of the word lists");

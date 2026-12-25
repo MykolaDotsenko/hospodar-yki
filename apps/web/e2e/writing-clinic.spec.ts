@@ -124,7 +124,7 @@ test("graduated task sequencing in the writing clinic: after the task is saved, 
   await expect(constraints.first()).toContainText("конкретну деталь");
   await expect(page.getByText(MODEL_START)).toHaveCount(0);                                 // own text again, never the model
   await page.getByLabel(/Твоя відповідь фінською/).fill(DRAFT + " Läikkä on noin 20 senttiä leveä.");
-  await page.getByLabel("Так").check();
+  await page.getByRole("radio", { name: "Так" }).check();
   expect(await serious(page)).toEqual([]);
   await page.getByRole("button", { name: "Зберегти крок" }).click();
   await expect(page.getByRole("heading", { name: "Ускладнення 2 з 3" })).toBeVisible();

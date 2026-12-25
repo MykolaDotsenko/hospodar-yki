@@ -658,6 +658,17 @@ html[data-mode="exam"] .panel.exam .eyebrow { color: var(--navy); }
 .check-right { padding: var(--space-xs) 0; }
 .check-right strong { font-size: 1.1rem; }
 .check-list > li:not([data-state="open"]) .cue-own .learning-cue { text-decoration: line-through; }
+.own-flow, .criteria-look { margin: var(--space-base) 0; border-top: 1px solid var(--stroke); border-bottom: 1px solid var(--stroke); padding: var(--space-xs) 0; }
+.own-flow > summary, .criteria-look > summary { cursor: pointer; font-weight: 700; color: var(--navy); min-height: 44px; display: list-item; padding: var(--space-xs) 0; }
+.flow-list { list-style: none; padding: 0; margin: var(--space-xs) 0; }
+.flow-list > li { padding: var(--space-xs) 0; }
+.flow-list > li > p { margin: 0; }
+.flow-ask { margin: var(--space-xs) 0 var(--space-sm) 1.9rem; }
+.flow-ask select { max-width: 100%; }
+.criteria-levels { margin: var(--space-xs) 0 0; }
+.criteria-levels > div { display: grid; grid-template-columns: 5.2rem minmax(0, 1fr); gap: var(--space-xs); padding: 2px 0; }
+.criteria-levels dt { font-weight: 700; color: var(--muted); }
+.criteria-levels dd { margin: 0; }
 .check-sub { font-size: 1.05rem; margin: var(--space-base) 0 var(--space-xs); }
 .check-tone { list-style: none; padding: 0; margin: var(--space-xs) 0; }
 .check-tone li { padding: var(--space-xs) 0; border-top: 1px solid var(--stroke); }

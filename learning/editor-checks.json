@@ -15302,6 +15302,63 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-25-zvyazok",
+      "checked_at": "2026-12-25",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-25",
+      "scope": [
+        "finnish",
+        "answer_keys",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-25-zvyazok.md",
+      "not_checked_uk": "Перевірено дев'ять нових карток, назви зв'язків між реченнями й переказ критеріїв рівнів 3 і 4. Чи допомагають вони учневі, ніхто не міряв.",
+      "files": [
+        "learning/exercises/b1/high-yield/text-check-notes-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-link-who"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-link-which"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-link-where"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-link-promise"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-link-double"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-link-koska"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-link-ja"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-link-same"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-link-why"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

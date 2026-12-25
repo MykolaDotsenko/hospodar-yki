@@ -3,15 +3,30 @@
  * The learner sees every place first; the right form stands behind a tap (prompted-self-repair), and nothing is scored.
  */
 
-export type CheckLayer = "form" | "spelling" | "tone";
+/** `link`: how the thoughts hold together; always a question to the learner, never a mistake (textLinks.ts). */
+export type CheckLayer = "form" | "spelling" | "tone" | "link";
 export const CHECK_RULES = [
   "word-form", "word-spelling", "word-dots", "word-length", "word-unknown", "spoken", "agree", "person", "negation", "necessity", "have", "age", "infinitive", "purpose",
   "quantity", "much", "number-verb", "government", "adposition", "adposition-order", "before", "none", "where-to", "where", "when", "month", "last-week", "tense",
   "perfect", "possessive", "compound", "capital", "small-letter", "sentence-start", "comma", "kuin", "kun", "repeat", "plural-predicate", "object", "object-must", "ask",
   "buy-where", "duration", "relative", "become", "very", "more", "imperative", "split", "tell", "these", "word-choice", "well", "clock", "order", "each", "any", "also",
   "and-not", "on-adjective", "as", "language", "condition", "superlative", "experiencer", "passive", "indirect", "extra-comma", "travel", "predicate", "copula",
+  "link-who", "link-which", "link-where", "link-promise", "link-double", "link-koska", "link-ja", "link-same", "link-why",
 ] as const;
 export type CheckRule = (typeof CHECK_RULES)[number];
+/** A form that is right Finnish for another meaning (formImpact.ts, R04-T04). */
+export type PlaceQuestion = "where" | "from" | "to";
+export type OtherReading =
+  /** the verb lives with both endings, and this one answers another question of place: «muutin asunnossa» */
+  | { kind: "place"; said: PlaceQuestion; needed: PlaceQuestion }
+  /** «kerroin hänestä» = about, «kerroin häneltä» = from; meant: to */
+  | { kind: "whom"; said: "about" | "from" }
+  /** the thing seems to do itself what is done to it: «talo rakensi» */
+  | { kind: "doer" }
+  /** «kuin insinööri»: like one, not as one */
+  | { kind: "like" }
+  /** «en ole auto»: I am not a car */
+  | { kind: "am" };
 export interface CheckFinding {
   rule: CheckRule; layer: CheckLayer; start: number; end: number; fragment: string;
   /** false: the program only doubts — the word is not in its lists, or the nearest word is far from what was written */
@@ -24,6 +39,8 @@ export interface CheckFinding {
   asks?: string;
   /** Which form the last word of `fix` is («sg.ine», «pres.sg1»), and the word itself. */
   form?: { lemma: string; tag: string };
+  /** What the written form says instead, when it says another thing; absent when it is only not yet right. */
+  other?: OtherReading;
 }
 
 export interface TextCheckNote {
@@ -46,11 +63,13 @@ export interface TextCheckGroups {
   places: CheckFinding[];
   /** Relaxed forms: fine to a friend, not in a formal text. */
   tone: CheckFinding[];
+  /** Places where the reader may lose the thought: a question each, in the order of the text. */
+  links: CheckFinding[];
   /** Words no list has, or whose nearest word is far: only a question to the learner. */
   doubts: CheckFinding[];
 }
 export function groupFindings(findings: readonly CheckFinding[]): TextCheckGroups {
-  return { places: findings.filter(f => f.sure && f.layer !== "tone"), tone: findings.filter(f => f.sure && f.layer === "tone"), doubts: findings.filter(f => !f.sure) };
+  return { places: findings.filter(f => f.sure && f.layer !== "tone" && f.layer !== "link"), tone: findings.filter(f => f.sure && f.layer === "tone"), links: findings.filter(f => f.layer === "link"), doubts: findings.filter(f => !f.sure && f.layer !== "link") };
 }
 /** The text cut at the findings, so that a screen can mark each place: every character of the text is in exactly one piece. */
 export function cutText(text: string, findings: readonly CheckFinding[]): { text: string; finding: CheckFinding | null }[] {
@@ -92,6 +111,11 @@ export function formUk(f: CheckFinding["form"]): string | null {
 /** The explanation of one finding: the word it is about and the case that word asks for are put into the card's text. */
 export const whyUk = (note: Pick<TextCheckNote, "why_uk" | "words">, f: CheckFinding): string =>
   note.words?.[f.lemma ?? ""] ?? (f.asks ? note.why_uk.replace("{need}", caseUk(f.asks)) : note.why_uk.replace(": {need}", "")).replace("{lemma}", f.lemma ?? f.fragment);
+const ASKED: Readonly<Record<PlaceQuestion, string>> = { where: "«де?»", from: "«звідки?»", to: "«куди?»" };
+/** What the written form says instead of the thought (R04-T04), in one sentence. */
+export const otherUk = (o: OtherReading): string => o.kind === "place" ? `Ця форма відповідає на питання ${ASKED[o.said]}, а тут потрібне ${ASKED[o.needed]}.`
+  : o.kind === "whom" ? (o.said === "about" ? "Ця форма каже «про кого?», а тут потрібне «кому?»." : "Ця форма каже «від кого?», а тут потрібне «кому?».")
+  : o.kind === "doer" ? "Так виходить, що це зробила сама річ." : o.kind === "like" ? "Слово «kuin» означає «схожий на», а не «у ролі»." : "Так виходить «я є», а не «у мене є».";
 /** An example on ANOTHER word than the learner's own, and without the right form itself: that one stays behind the tap. */
 export function noteExample(note: TextCheckNote, f: Pick<CheckFinding, "fragment" | "lemma"> & { fix?: string | null }): TextCheckNote["examples"][number] | null {
   const stem = (s: string) => new Set((s.toLocaleLowerCase("fi-FI").match(/\p{L}{4,}/gu) ?? []).map(w => w.slice(0, 4)));

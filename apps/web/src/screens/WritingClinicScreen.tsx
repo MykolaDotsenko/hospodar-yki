@@ -11,6 +11,7 @@ import { FAMILIES, familyInfo, workshopItems } from "../content/workshop.ts";
 import { clinicPayload, validClinicDraft } from "../storage/clinicDraft.ts";
 import type { ClinicDraftRow, LearnerRepository } from "../storage/learnerRepository.ts";
 import { writeFailureAdvice } from "../storage/browserStorageHealth.ts";
+import { CriteriaLook } from "../ui/CriteriaLook.tsx";
 import { HelperRequest } from "../ui/HelperRequest.tsx";
 import { Eyebrow, ThresholdRoute } from "../ui/MissionChrome.tsx";
 import { TrustNote } from "../ui/TrustNote.tsx";
@@ -103,7 +104,7 @@ export function WritingClinicScreen({ repository, snapshot, onSaved, onHome, ini
   const item = resume ?? selected;
   const clear = () => { setSelected(null); setLoaded({ kind: "ready", draft: null, blocked: null }); };
   if (item) return <Clinic key={item.id} item={item} repository={repository} snapshot={snapshot} onSaved={onSaved}
-    initialDraft={resume ? loaded.draft : null} onExit={back?.go ?? clear} onHome={back?.go ?? onHome} exitLabel={back?.label} onPractice={onPractice} />;
+    initialDraft={resume ? loaded.draft : null} onExit={back?.go ?? clear} onHome={back?.go ?? onHome} exitLabel={back?.label} onPractice={onPractice} onLink={onLink} />;
   const done = knownTaskIds(snapshot.state), link = onLink ? linkNext(snapshot.state) : null, asked = onTask ? writingTaskNext(snapshot.state) : null, phrases = onPhrases ? letterNext(snapshot.state) : null, general = onGeneral ? generalNext(snapshot.state) : null;
   return (
     <section className="panel" data-accent="writing" aria-labelledby="wc-title">
@@ -171,9 +172,9 @@ export function WritingClinicScreen({ repository, snapshot, onSaved, onHome, ini
   );
 }
 
-function Clinic({ item, repository, snapshot, initialDraft, onSaved, onExit, onHome, exitLabel, onPractice }: {
+function Clinic({ item, repository, snapshot, initialDraft, onSaved, onExit, onHome, exitLabel, onPractice, onLink }: {
   item: ClinicItem; repository: LearnerRepository; snapshot: Snap; initialDraft: ClinicDraftRow | null;
-  onSaved: (s: Snap) => void; onExit: () => void; onHome: () => void; exitLabel?: string; onPractice?: (taskId: string) => void;
+  onSaved: (s: Snap) => void; onExit: () => void; onHome: () => void; exitLabel?: string; onPractice?: (taskId: string) => void; onLink?: (setId: string) => void;
 }) {
   // Shown only when this screen OPENED from a kept draft — not when a later save re-reads it (that is no restore).
   const [restoredAtOpen] = useState(() => Boolean(initialDraft));
@@ -492,7 +493,8 @@ function Clinic({ item, repository, snapshot, initialDraft, onSaved, onExit, onH
           <OwnTextAfter draft={s.draft} rewrite={s.rewrite} fresh={s.transfer} kind={clinicTaskKind(item)} practice={onPractice && (family => {
             const next = workshopStatus(snap.current.state, FAMILIES, workshopItems, localDate()).find(f => f.family === family)?.set[0];
             return next ? { label: familyInfo(family).title_uk, open: () => onPractice(next) } : null;
-          })} />
+          })} {...(onLink ? { onTrain: onLink } : {})} />
+          <CriteriaLook skill="writing" />
           <HelperRequest skill="writing" prompt={item.prompt_fi} text={s.rewrite} />
           <div className="actions"><button type="button" className="btn" onClick={onExit}>{exitLabel ?? "До списку завдань"}</button></div>
         </div>

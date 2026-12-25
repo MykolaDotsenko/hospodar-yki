@@ -1413,6 +1413,168 @@
         "round": "2026-12-24-rozbir",
         "content_hash": "sha256:648c4caa231187e76e2add46dec544f707ea5bcdfc58147fc86db8a9568aade9"
       }
+    },
+    {
+      "id": "check-link-who",
+      "rule": "link-who",
+      "title_uk": "Хто це?",
+      "why_uk": "Раніше в тексті цієї людини немає, тож читач не знає, про кого мова. Спершу назви її, а далі пиши hän.",
+      "examples": [
+        {
+          "fi": "Naapurini soitti. Hän kysyi avaimia.",
+          "uk": "Подзвонила сусідка. Вона питала про ключі."
+        }
+      ],
+      "family": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-zvyazok",
+        "content_hash": "sha256:f483130e3896617888a521ecd6d9b551e83c4a57cb6cbf08233fce35df1291ec"
+      }
+    },
+    {
+      "id": "check-link-which",
+      "rule": "link-which",
+      "title_uk": "Хто з двох?",
+      "why_uk": "Перед цим названо двох людей, і hän може бути будь-ким із них. Повтори ім'я чи слово, яке називає цю людину.",
+      "examples": [
+        {
+          "fi": "Tapasimme Marin ja Timon. Timo oli väsynyt.",
+          "uk": "Ми зустріли Марі й Тімо. Тімо був утомлений."
+        }
+      ],
+      "family": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-zvyazok",
+        "content_hash": "sha256:15ea20186a080e1eda835a05ddbaff3e5a3ad468469f386e5c70bf927e6e7718"
+      }
+    },
+    {
+      "id": "check-link-where",
+      "rule": "link-where",
+      "title_uk": "Де саме?",
+      "why_uk": "Слова siellä, sieltä, sinne показують на місце, а в тексті його ще не названо. Спершу назви місце.",
+      "examples": [
+        {
+          "fi": "Käyn usein uimahallissa. Siellä on rauhallista.",
+          "uk": "Я часто ходжу в басейн. Там спокійно."
+        }
+      ],
+      "family": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-zvyazok",
+        "content_hash": "sha256:694a68e5e5dd4b88d1ab073cd49cecdd2c74ac8a2cb74ab3281b07cc235c03e1"
+      }
+    },
+    {
+      "id": "check-link-promise",
+      "rule": "link-promise",
+      "title_uk": "Обіцяно більше, ніж сказано",
+      "why_uk": "Ти кажеш, скільки буде причин чи пунктів, а далі їх менше. Читач чекатиме решти. Допиши її або прибери число.",
+      "examples": [
+        {
+          "fi": "On kaksi vaihtoehtoa. Voin tulla aamulla. Toinen vaihtoehto on ilta.",
+          "uk": "Є два варіанти. Можу прийти вранці. Другий варіант — вечір."
+        }
+      ],
+      "family": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-zvyazok",
+        "content_hash": "sha256:0fbc08de1716fd8466463a5ad26f70710fa5757709c7a88382de01f8c90c140e"
+      }
+    },
+    {
+      "id": "check-link-double",
+      "rule": "link-double",
+      "title_uk": "Або vaikka, або mutta",
+      "why_uk": "Обидва слова кажуть те саме: «хоча» й «але». Фінською досить одного, інакше читач шукає ще одну думку.",
+      "examples": [
+        {
+          "fi": "Vaikka satoi, lähdimme ulos.",
+          "uk": "Хоч дощило, ми вийшли надвір."
+        }
+      ],
+      "family": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-zvyazok",
+        "content_hash": "sha256:53fc5f4930cd1b1afea1451f5357f0ca16738674ee9281c321712a9e3bbd46ce"
+      }
+    },
+    {
+      "id": "check-link-koska",
+      "rule": "link-koska",
+      "title_uk": "Двічі koska в одному реченні",
+      "why_uk": "Читачеві важко зрозуміти, що є причиною чого. Лиши одну причину тут, а другу дай окремим реченням.",
+      "examples": [
+        {
+          "fi": "Jäimme kotiin, koska satoi. Olimme myös väsyneitä.",
+          "uk": "Ми лишилися вдома, бо дощило. А ще ми втомилися."
+        }
+      ],
+      "family": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-zvyazok",
+        "content_hash": "sha256:9367ccae358609ba7b0732b8b85aa7a6b74f3f7f3b0a1da3a2d6c265ee48bf40"
+      }
+    },
+    {
+      "id": "check-link-ja",
+      "rule": "link-ja",
+      "title_uk": "Багато думок через ja",
+      "why_uk": "Ja лише додає, а як думки пов'язані, не каже. Десь тут постав крапку або назви зв'язок: потім, тому, але.",
+      "examples": [
+        {
+          "fi": "Kävimme kaupassa. Sen jälkeen laitoimme ruokaa.",
+          "uk": "Ми сходили в магазин. Після цього готували їсти."
+        }
+      ],
+      "family": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-zvyazok",
+        "content_hash": "sha256:3b1d227eebfc83e56c60f49645b48d4e3c00cde2d9212d7d05d21861237e9ca0"
+      }
+    },
+    {
+      "id": "check-link-same",
+      "rule": "link-same",
+      "title_uk": "Кілька речень починаються однаково",
+      "why_uk": "Кілька речень починаються словом {lemma}. Читач бачить перелік, а не хід думки. Одне з них почни інакше: з часу, місця чи людини.",
+      "examples": [
+        {
+          "fi": "Illalla soitimme äidille.",
+          "uk": "Увечері ми подзвонили мамі."
+        }
+      ],
+      "family": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-zvyazok",
+        "content_hash": "sha256:864fa4b6b10421405f75b5c5eea207798dd51a3cdeab1e0fe3c3ec3b86328689"
+      }
+    },
+    {
+      "id": "check-link-why",
+      "rule": "link-why",
+      "title_uk": "Прохання без пояснення",
+      "why_uk": "Ти просиш, а чому, не сказано. Читач може перепитати. Одне речення про причину часто економить йому час.",
+      "examples": [
+        {
+          "fi": "Voinko tulla myöhemmin? Bussini on myöhässä.",
+          "uk": "Чи можна мені прийти пізніше? Мій автобус спізнюється."
+        }
+      ],
+      "family": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-zvyazok",
+        "content_hash": "sha256:b51ccaf44c89f113d9e89f30c7f11c77d0e66329f6f2d3d3783a301fbcc9ae38"
+      }
     }
   ]
 }

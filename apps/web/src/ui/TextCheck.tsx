@@ -1,8 +1,9 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { cutText, formUk, groupFindings, noteExample, noteFamily, placeStates, whyUk, type CheckFinding, type CheckRule, type PlaceState } from "@hospodar/domain";
+import { cutText, formUk, groupFindings, noteExample, noteFamily, otherUk, placeStates, whyUk, type CheckFinding, type CheckRule, type PlaceState } from "@hospodar/domain";
 import { checkTexts } from "../check/textCheck.ts";
 import { CHECK_SOURCES_UK, noteFor } from "../content/textCheckNotes.ts";
 import { FinnishLetters } from "./FinnishLetters.tsx";
+import { OwnTextFlow } from "./OwnTextFlow.tsx";
 import { countUk } from "./formatUk.ts";
 import { UkWithFi } from "./UkWithFi.tsx";
 
@@ -39,6 +40,7 @@ function Place({ f, n, state, shown, repeated, onShow }: { f: CheckFinding; n: n
     <li data-rule={f.rule} data-state={state}>
       <p className="check-title"><span className="check-n">{n}</span> <strong><UkWithFi text={note.title_uk} /></strong></p>
       <p className="cue-own">У тебе: <span lang="fi" className="learning-cue">{f.fragment}</span></p>
+      {f.other && <p data-testid="check-other"><strong>{otherUk(f.other)}</strong></p>}
       <p><UkWithFi text={whyUk(note, f)} /></p>
       {example && <details className="cue-example"><summary>Приклад на іншому слові</summary><p><span lang="fi">{example.fi}</span> — <UkWithFi text={example.uk} /></p></details>}
       {repeated && <p className="cue-state">Таке місце було й у чернетці.</p>}
@@ -59,10 +61,10 @@ function Place({ f, n, state, shown, repeated, onShow }: { f: CheckFinding; n: n
  *
  * `now`: the learner is editing the text elsewhere on the screen (the rewrite of the writing clinic), so no field of its own.
  */
-export function TextCheck({ id, text, spoken = false, now, extra, practice, before, sources, title = "Розбір твого тексту", level: H = "h2", testId = "text-check" }: {
+export function TextCheck({ id, text, spoken = false, now, extra, practice, before, sources, onTrain, title = "Розбір твого тексту", level: H = "h2", testId = "text-check" }: {
   id: string; text: string; spoken?: boolean; now?: string; extra?: (taken: readonly CheckFinding[]) => ReactNode;
   /** Rules that already spoke about an earlier text of the same task. */
-  before?: ReadonlySet<CheckRule>; sources?: string; practice?: (family: string) => { label: string; open: () => void } | null; title?: string; level?: "h2" | "h3" | "h4"; testId?: string;
+  before?: ReadonlySet<CheckRule>; sources?: string; onTrain?: (setId: string) => void; practice?: (family: string) => { label: string; open: () => void } | null; title?: string; level?: "h2" | "h3" | "h4"; testId?: string;
 }) {
   const uid = useId(), [mine, setMine] = useState<string | null>(null), [checked, setChecked] = useState(text), [shown, setShown] = useState<ReadonlySet<number>>(new Set()), [all, setAll] = useState(false), [whole, setWhole] = useState(false);
   const field = useRef<HTMLTextAreaElement>(null), wholeText = useRef<HTMLHeadingElement>(null), editing = mine !== null;
@@ -75,10 +77,13 @@ export function TextCheck({ id, text, spoken = false, now, extra, practice, befo
   const first = useTextChecks([text], spoken), again = useTextChecks([edited], spoken);
   const g = useMemo(() => Array.isArray(first) ? groupFindings(first[0]!) : null, [first]);
   const states = useMemo(() => g && placeStates(g.places, text, edited, Array.isArray(again) ? again[0]! : g.places), [g, again, edited, text]);
+  const linkStates = useMemo(() => g ? placeStates(g.links, text, edited, Array.isArray(again) ? again[0]! : g.links) : [], [g, again, edited, text]);
   const rest = extra?.(g ? [...g.places, ...g.tone] : []);
   if (first === "failed") return rest ? <section className="own-text" aria-labelledby={`${uid}-t`} data-testid={testId}><H id={`${uid}-t`}>{title}</H>{rest}</section> : null;
-  const places = g?.places ?? [], listed = all ? places : places.slice(0, AT_ONCE), done = states?.filter(s => s !== "open").length ?? 0;
+  // a form that says another thing stops the reader; the others are mostly understood as they are, so they come after
+  const places = g?.places ?? [], other = places.filter(f => f.other), plain = places.filter(f => !f.other), listed = [...other, ...(all ? plain : plain.slice(0, Math.max(0, AT_ONCE - other.length)))], done = states?.filter(s => s !== "open").length ?? 0;
   const families = practice ? [...new Set(places.flatMap(f => noteFamily(noteFor(f.rule), f) ?? []))].flatMap(f => { const p = practice(f); return p ? [{ f, ...p }] : []; }) : [];
+  const row = (f: CheckFinding) => { const i = places.indexOf(f); return <Place key={`${f.start}-${f.rule}`} f={f} n={i + 1} state={states![i]!} shown={shown.has(i)} repeated={before?.has(f.rule) ?? false} onShow={() => setShown(new Set([...shown, i]))} />; };
   const fixable = places.some(f => f.fix !== null);
   return (
     <section className="own-text text-check" aria-labelledby={`${uid}-t`} data-testid={testId} data-ready={g ? "yes" : "no"}>
@@ -87,6 +92,7 @@ export function TextCheck({ id, text, spoken = false, now, extra, practice, befo
         ? <>Знайдено {countUk(places.length, PLACES)}, {places.length % 10 === 1 && places.length % 100 !== 11 ? "яке" : "які"} варто змінити.{edited !== text && <> Змінено: {done} з {places.length}.</>}</>
         : "Помилок програма не побачила."}</p>
       {g && <>
+        <OwnTextFlow key={text} text={text} notes={g.links} states={linkStates} {...(onTrain ? { onTrain } : {})} />
         {places.length > 0 && <>
           <MarkedText text={text} places={places} />
           {now === undefined && (mine === null
@@ -97,9 +103,12 @@ export function TextCheck({ id, text, spoken = false, now, extra, practice, befo
               <FinnishLetters target={`${uid}-f`} />
               <div className="actions"><button type="button" className="btn" disabled={mine.trim() === "" || mine === checked} onClick={() => setChecked(mine)}>Перевірити ще раз</button></div>
             </>)}
-          <ol className="cue-list check-list">
-            {listed.map((f, i) => <Place key={`${f.start}-${f.rule}`} f={f} n={i + 1} state={states![i]!} shown={shown.has(i)} repeated={before?.has(f.rule) ?? false} onShow={() => setShown(new Set([...shown, i]))} />)}
-          </ol>
+          {other.length > 0 && <>
+            <H className="check-sub">Тут написано не те, що ти маєш на увазі</H>
+            <ol className="cue-list check-list" data-testid="check-other-list">{listed.filter(f => f.other).map(row)}</ol>
+            {plain.length > 0 && <H className="check-sub">Решта форм</H>}
+          </>}
+          {listed.some(f => !f.other) && <ol className="cue-list check-list">{listed.filter(f => !f.other).map(row)}</ol>}
           {places.length > listed.length && <div className="actions"><button type="button" className="btn secondary" onClick={() => setAll(true)}>Показати ще {countUk(places.length - listed.length, PLACES)}</button></div>}
         </>}
         {g.tone.length > 0 && <>

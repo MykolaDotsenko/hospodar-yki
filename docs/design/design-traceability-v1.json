@@ -4482,15 +4482,33 @@
       "id": "R4-01",
       "source": "research/pedagogy/31-r04-speaking-writing-human-calibrated-assessment-2026-10.md",
       "summary": "OPH level 3/4 speaking/writing criterion mapping reviewed by S2",
-      "status": "NOT_YET",
-      "plan": "Map the official descriptions of levels 3 and 4 (paraphrased, linked) to the learner's own check of writing and of speaking; checked by the AI language editor, never a level."
+      "status": "ENFORCED",
+      "evidence": [
+        {
+          "file": "apps/web/e2e/text-check.spec.ts",
+          "contains": "after the last text the learner may look at it by the published criteria: five questions for writing"
+        },
+        {
+          "file": "apps/web/src/content/ykiCriteria.test.ts",
+          "contains": "writing and speaking have questions of their own, the task first, and each says what both levels expect"
+        }
+      ]
     },
     {
       "id": "R4-02",
       "source": "research/pedagogy/31-r04-speaking-writing-human-calibrated-assessment-2026-10.md",
       "summary": "Speaking vs writing dimensions independent; task success first",
-      "status": "NOT_YET",
-      "plan": "After R4-01: separate checks for speaking and writing after the own answer, the task first, then connection, tone and form; no sum and no level."
+      "status": "ENFORCED",
+      "evidence": [
+        {
+          "file": "apps/web/e2e/text-check.spec.ts",
+          "contains": "after the last text the learner may look at it by the published criteria: five questions for writing"
+        },
+        {
+          "file": "apps/web/src/content/ykiCriteria.test.ts",
+          "contains": "writing and speaking have questions of their own, the task first, and each says what both levels expect"
+        }
+      ]
     },
     {
       "id": "R4-03",
@@ -7740,7 +7758,7 @@
           "contains": "B2.1: four things are asked, the weaker text does them all and is still short on reasons or tone, and three questions lead back to the own text"
         }
       ],
-      "gap": "«Розбір тексту» sees about half of the mistakes in whole learner texts its rules have not met (71 of 141 in a kept-aside half; the texts are AI-written, not a learner corpus), the same after every LEARN task that ends in the learner's own Finnish; content, style and rarer forms get no feedback without a person. 24.12.2026: a person's opinion on a simulation's answers can be asked for in a file and kept beside them; the writing workshop has only the partner's questions and a ready request to copy. 23.12.2026: «Від завдання до тексту» (24 tasks) lets the learner find what a Finnish task asks for, show each asked thing in the own text and add what is missing; whether the sentence really does it is the learner's own mark. 24.12.2026: «Фрази для листа» adds tone: six phrases for two readers typed from memory, then a letter; a phrase the bank does not know is never called wrong, and nobody judges the tone of the letter. 24.12.2026: «Від свого до загального» asks for a short own answer, shows how one author's answer grew, and asks for the own answer again, wider; the app compares only the single sentences, nobody rates the text. 24.12.2026: twelve B2.1 sets (24 whole letters, messages and opinions) where the weaker text does everything asked and loses on tone, reasons or one-sidedness; three questions then lead back to the own text, and nobody checks the answers."
+      "gap": "«Розбір тексту» sees about half of the mistakes in whole learner texts its rules have not met (71 of 141 in a kept-aside half; the texts are AI-written, not a learner corpus), the same after every LEARN task that ends in the learner's own Finnish; content, style and rarer forms get no feedback without a person. 24.12.2026: a person's opinion on a simulation's answers can be asked for in a file and kept beside them; the writing workshop has only the partner's questions and a ready request to copy. 23.12.2026: «Від завдання до тексту» (24 tasks) lets the learner find what a Finnish task asks for, show each asked thing in the own text and add what is missing; whether the sentence really does it is the learner's own mark. 24.12.2026: «Фрази для листа» adds tone: six phrases for two readers typed from memory, then a letter; a phrase the bank does not know is never called wrong, and nobody judges the tone of the letter. 24.12.2026: «Від свого до загального» asks for a short own answer, shows how one author's answer grew, and asks for the own answer again, wider; the app compares only the single sentences, nobody rates the text. 24.12.2026: twelve B2.1 sets (24 whole letters, messages and opinions) where the weaker text does everything asked and loses on tone, reasons or one-sidedness; three questions then lead back to the own text, and nobody checks the answers. 25.12.2026: the breakdown now asks about the course of thought before the forms, sets apart the forms that say another thing, and offers the learner's own look by the published criteria of levels 3 and 4."
     },
     {
       "id": "LEARN-12",
@@ -13067,8 +13085,22 @@
       "id": "R04-T02",
       "source": "research/pedagogy/31-r04-speaking-writing-human-calibrated-assessment-2026-10.md",
       "summary": "Фрагменти не зв'язуються, адресату важко стежити — COHERENCE_BREAK (P0) — Не карати за простий B1 синтаксис",
-      "status": "NOT_YET",
-      "plan": "A cue after the own text for places where thoughts are not connected; plain B1 sentences are never called an error; no rater."
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "file": "packages/domain/test/own-text-flow.test.ts",
+          "contains": "a plain B1 text is never questioned: nothing in 24 plain and 24 richer texts"
+        },
+        {
+          "file": "packages/domain/test/own-text-flow.test.ts",
+          "contains": "the program sees few of the gaps and says no more: fewer than one clear gap in five"
+        },
+        {
+          "file": "apps/web/e2e/text-check.spec.ts",
+          "contains": "the course of thought comes before the forms: the program's question, the learner's own mark"
+        }
+      ],
+      "gap": "«Чи видно читачеві хід думки?» stands before the forms after every own text of four sentences or more: the learner reads as somebody else, marks a sentence, says what it does and then sees the words for it. The program's own questions are precise and rare: in learner-like texts its rules had not met it named 1 of 22 clear gaps, and nothing in 48 connected texts; plain short sentences are never named. Whether a thought is missing nobody tells the learner. Speech gets the learner's own reading only."
     },
     {
       "id": "R04-T03",
@@ -13087,8 +13119,18 @@
       "id": "R04-T04",
       "source": "research/pedagogy/31-r04-speaking-writing-human-calibrated-assessment-2026-10.md",
       "summary": "Механічні форми змінюють/ускладнюють зміст — FORM_IMPACT (P1), crossref R03 M01–M09 — Не штрафувати acceptable variants",
-      "status": "NOT_YET",
-      "plan": "A cue after the own text that sets a form which changes the meaning apart from one that does not; valid variants are never named; no rater."
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "file": "packages/domain/test/own-text-flow.test.ts",
+          "contains": "a form that is only not yet right is not called another thing"
+        },
+        {
+          "file": "apps/web/e2e/text-check.spec.ts",
+          "contains": "the course of thought comes before the forms: the program's question, the learner's own mark"
+        }
+      ],
+      "gap": "A form that is right Finnish for another thought («muutimme uudessa asunnossa», «kuin insinööri», «en ole auto», «talo rakensi») stands first, with what it says and what is needed; the others follow, and valid variants are not named. Five kinds only, none of them met in the kept-aside half of the test sentences, so how often it helps is not known; no claim that a reader would misunderstand."
     },
     {
       "id": "R04-T05",

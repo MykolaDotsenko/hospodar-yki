@@ -8,6 +8,7 @@ import type { SetSize } from "../content/examSets.ts";
 import { ExamTalk } from "./ExamTalk.tsx";
 import { AnswerField, ChoiceField } from "./ExamAnswer.tsx";
 import { ExamRun } from "./ExamRun.tsx";
+import { CriteriaLook } from "../ui/CriteriaLook.tsx";
 import { durationFi } from "../ui/formatFi.ts";
 import type { ExamHistoryRecord, ExamRepository } from "../storage/examRepository.ts";
 import type { VoiceStore } from "../storage/voiceStore.ts";
@@ -417,6 +418,7 @@ function ExamResults({ items, session, repository, voiceStore, heading, error, b
             <h4>{productive === "writing" ? "Подивись на свої тексти загалом" : "Послухай або прочитай свої відповіді загалом"}</h4>
             <p className="muted">Орієнтири — за відкритими критеріями рівня 3, переказаними простими словами. Це не оцінка.</p>
             <OwnCheck id={productive} points={lookPoints(productive)} question marks={marks} onMark={mark(productive, lookPoints(productive).length)} />
+            <CriteriaLook skill={productive} ask={false} />
           </>)}
         </details>);
       })}

@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { examTaskResult, latestAnswer, localDate, ownSentences, type ClinicTaskKind, type ExamTaskPhase, type ExamTaskSet } from "@hospodar/domain";
 import { TASK_KINDS, writingTasks } from "../content/examTasks.ts";
+import { CriteriaLook } from "../ui/CriteriaLook.tsx";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 import { whenUk } from "../ui/formatUk.ts";
 import { OwnTextCues } from "../ui/OwnTextCues.tsx";
@@ -196,6 +197,7 @@ export function TaskTextRun({ set, mode, preview, onExit, exitLabel = "До сп
         <h2>Твій текст</h2>
         <OwnText fi={(session.again ?? latestAnswer(session)).text} />
         {check && <OwnTextLook id="tt-look" texts={[latestAnswer(session).text]} />}
+        <CriteriaLook skill="writing" />
         <div className="actions">
           {learner && saving!.onNext && <button type="button" className="btn" onClick={saving!.onNext}>Наступне завдання</button>}
           <button type="button" className={learner && saving!.onNext ? "btn secondary" : "btn"} onClick={onExit}>{exitLabel}</button>
