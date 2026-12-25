@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addDiagnostic, blankState, dueCheckDays, HISTORY_LIMIT, skillPracticeCounts, skillTotals, todayPlan, type TodayInput } from "../src/index.ts";
+import { addDiagnostic, blankState, dueCheckDays, HISTORY_LIMIT, leftOpen, skillPracticeCounts, skillTotals, todayPlan, type TodayInput } from "../src/index.ts";
 
 const base: TodayInput = { delayedDue: 0, phrasesDue: 0, grammarDue: 0, hasAnyEvidence: true, practice: { reading: 4, listening: 4, writing: 4, speaking: 4 } };
 
@@ -38,6 +38,31 @@ describe("today: one recommended next step with a visible reason (UIO-01, UIO-08
     expect(todayPlan({ ...base, practice, delayedDue: 1, focus: "writing" }).map(a => a.kind)).toEqual(["delayed_check", "skill_practice"]);
     expect(todayPlan({ ...base, hasAnyEvidence: false, practice: { reading: 0, listening: 0, writing: 0, speaking: 0 }, focus: "speaking" }))
       .toEqual([{ kind: "diagnostic", reason: "start_here", count: 0, skill: null }]);
+  });
+  it("a lesson left in the middle comes back before anything new and after everything whose day has come, and stays reachable on a full day (COG-11, AC-19)", () => {
+    const unfinished = { diagnostic: false };
+    expect(todayPlan({ ...base, unfinished }).map(a => [a.kind, a.reason])).toEqual([["resume", "left_open"], ["skill_practice", "least_practised"]]);
+    expect(todayPlan({ ...base, unfinished, wordsDue: 3, course: { returnsDue: 0, hasStep: true } }).map(a => a.kind)).toEqual(["word_review", "resume", "course_step"]);
+    expect(todayPlan({ ...base, unfinished, delayedDue: 1, wordsDue: 3, phrasesDue: 1, grammarDue: 2 }).map(a => a.kind)).toEqual(["delayed_check", "word_review", "resume"]);
+    // The starting diagnostic left in the middle is one step, not two.
+    expect(todayPlan({ ...base, hasAnyEvidence: false, unfinished: { diagnostic: true } }).map(a => a.kind)).toEqual(["resume"]);
+    expect(todayPlan({ ...base, hasAnyEvidence: false, unfinished }).map(a => a.kind)).toEqual(["resume", "diagnostic"]);
+  });
+  it("only the latest lesson of the last seven days counts as left open: Home is not a pile of debts (MOT-04)", () => {
+    const now = new Date("2026-12-25T10:00:00Z"), at = (id: string, savedAt: string) => ({ id, savedAt });
+    const drafts = [at("a", "2026-12-20T10:00:00Z"), at("b", "2026-12-24T09:00:00Z"), at("c", "2026-12-01T10:00:00Z"), at("d", "not a date")];
+    expect(leftOpen(drafts, now)?.id).toBe("b");
+    expect(leftOpen([drafts[2]!, drafts[3]!], now)).toBeNull();
+    expect(leftOpen([], now)).toBeNull();
+  });
+  it("the learner's own exam preparation leads new work while its week is open, stands behind the course or the focus afterwards, and never comes before reviews or the starting diagnostic", () => {
+    const course = { returnsDue: 0, hasStep: true }, leads = { leads: true }, later = { leads: false };
+    expect(todayPlan({ ...base, prep: leads, course }).map(a => [a.kind, a.reason])).toEqual([["prep_step", "exam_day"], ["course_step", "chosen_course"]]);
+    expect(todayPlan({ ...base, prep: later, course }).map(a => a.kind)).toEqual(["course_step", "prep_step"]);
+    expect(todayPlan({ ...base, prep: later, focus: "writing" }).map(a => a.kind)).toEqual(["skill_practice", "prep_step"]);
+    expect(todayPlan({ ...base, prep: leads }).map(a => a.kind)).toEqual(["prep_step"]);                       // instead of a second, vaguer «practise reading»
+    expect(todayPlan({ ...base, prep: leads, delayedDue: 1 }).map(a => a.kind)).toEqual(["delayed_check", "prep_step"]);
+    expect(todayPlan({ ...base, prep: leads, hasAnyEvidence: false }).map(a => a.kind)).toEqual(["diagnostic", "prep_step"]);
   });
   it("is deterministic and never produces a level, percentage or readiness claim; bad counts are treated as zero", () => {
     const input = { ...base, delayedDue: -1, phrasesDue: Number.NaN, grammarDue: 1.5 };

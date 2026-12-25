@@ -58,9 +58,10 @@ function FocusChoice({ value, onChange }: { value: Focus; onChange: (v: Focus) =
 }
 
 /**
- * «Перший запуск» (docs/29 stage 3; MOT-02; R08-MOT §3): what the app is, its three sections in plain words, an optional
- * real-life goal, and an optional short diagnostic. No level is asked or invented; nothing is stored until a button
- * is pressed, and then only on this device.
+ * «Перший запуск» (docs/29 stage 3; MOT-02; R08-MOT §3): what the app is, an optional short diagnostic, and an optional
+ * real-life goal one tap away. The way to begin stands on the first screen of a phone; the three sections explain
+ * themselves on their own doors right below. No level is asked or invented; nothing is stored until a button is pressed,
+ * and then only on this device.
  */
 export function Welcome({ onDone }: { onDone: (record: GoalRecord, next: "diagnostic" | "home") => void }) {
   const [goals, setGoals] = useState<LearnerGoal[]>([]);
@@ -77,15 +78,12 @@ export function Welcome({ onDone }: { onDone: (record: GoalRecord, next: "diagno
     <section className="today welcome" aria-labelledby="welcome-title">
       <h2 id="welcome-title" className="today-kicker" ref={heading} tabIndex={-1}>Перший раз тут</h2>
       <p className="today-title">Фінська для життя у Фінляндії. Пояснення — українською, практика — фінською.</p>
-      <p className="today-why">Акаунта немає. Усе, що ти робиш, зберігається лише на цьому пристрої й нікуди не надсилається.</p>
-      <h3 className="welcome-h">Три розділи</h3>
-      <dl className="welcome-modes">
-        <div><dt>01 · Вивчення фінської</dt><dd>Спершу твоя власна відповідь, потім підказка, самовиправлення й нова ситуація. Те, що не вдалося, повернеться на повторення через 1, 3, 7, 14 і 30 днів.</dd></div>
-        <div><dt>02 · Підготовка до YKI</dt><dd>Кожна частина іспиту окремо: що в ній просять, де гублять бали й що саме тренувати.</dd></div>
-        <div><dt>03 · Симуляція YKI</dt><dd>Чотири частини поспіль без підказок. Бали, слабкі місця й поради — лише після завершення. Це не офіційний YKI: правила цифрового іспиту 2027 ще не підтверджено.</dd></div>
-      </dl>
-      <GoalChoice value={goals} onChange={setGoals} legend="Що тобі треба робити фінською? За бажанням, можна кілька" />
-      <p className="muted">Вибір лише підкаже, з чого почати: усі місця й навички однаково доступні. Змінити його можна будь-коли («Моя мета» на головній), стерти — разом із прогресом у «Мої дані».</p>
+      <p className="today-why">Акаунта немає. Усе зберігається лише на цьому пристрої й нікуди не надсилається.</p>
+      <details className="welcome-goals">
+        <summary>{goals.length ? `Що тобі потрібно фінською: обрано ${goals.length}` : "Обрати, що тобі потрібно фінською (за бажанням)"}</summary>
+        <GoalChoice value={goals} onChange={setGoals} legend="Що тобі треба робити фінською? Можна кілька" />
+        <p className="muted">Вибір лише підкаже, з чого почати: усі місця й навички однаково доступні. Змінити його можна будь-коли («Моя мета» на головній).</p>
+      </details>
       {error && <p className="feedback error" role="alert">{error}</p>}
       <div className="actions">
         <button type="button" className="btn" onClick={() => finish("diagnostic")}>Почати з короткого знайомства</button>

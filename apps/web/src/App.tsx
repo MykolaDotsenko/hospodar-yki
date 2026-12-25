@@ -80,6 +80,8 @@ import { examBlueprints } from "./content/examSets.ts";
 import { WorkshopScreen } from "./screens/WorkshopScreen.tsx";
 import { PLACE_IDS, type PlaceId } from "@hospodar/domain";
 import type { StudyArea } from "@hospodar/domain";
+import { Icon } from "./ui/icons.tsx";
+import { unfinishedLesson, type Unfinished } from "./screens/unfinished.ts";
 import { useStudyMeter } from "./ui/useStudyMeter.ts";
 import { screenKey, useAppHistory, type Nav } from "./ui/useAppHistory.ts";
 import { flushOnLeave } from "./ui/leaveFlush.ts";
@@ -154,7 +156,7 @@ const VIEW_TITLE: Record<View, string> = {
 const VIEWS = Object.keys(VIEW_TITLE) as View[];
 /** Where a selected Finnish word can be saved: LEARN tasks and texts. Not in the exam, the delayed checks, the diagnostic or the reviewer's keys. */
 const CATCH_VIEWS: readonly View[] = ["course", "library", "mission", "meaning", "discovery", "sounds", "voices", "briefs", "told", "calls", "tasktext", "letter", "general", "taskspeak", "twice", "packs", "views", "thought", "fast", "stance", "listeners", "scenes", "longread", "workshop", "place", "reading", "listening", "writing", "dialogue", "practice", "masterclass", "external", "pictures", "media"];
-/** The three doors of Home, on every screen (owner request 23.12.2026). An exercise opened from «Підготовка до YKI» stays there. */
+/** The three doors of Home, on every screen after the way to Home itself (owner requests 23.12 and 25.12.2026). An exercise opened from «Підготовка до YKI» stays there. */
 const SECTIONS = [{ view: "learn", name: "Вивчення", of: "фінської" }, { view: "yki", name: "Підготовка", of: "до YKI" }, { view: "exam", name: "Симуляція", of: "YKI" }] as const;
 const NO_SECTION: readonly View[] = ["home", "progress", "data", "offline", "import", "review"];
 const HOME: Nav<View, PlaceId> = { view: "home", place: null, startId: null, workshop: false, note: null, course: null };
@@ -290,6 +292,16 @@ export function App({ repository, examRepository, voiceStore, wordStore, markUrl
     ).finally(() => clearTimeout(timer));
     return () => { live = false; clearTimeout(timer); };
   }, [view, examRepository]);
+  // The lesson left in the middle (COG-11), read each time Home opens and waited for in the same way. Forgotten when Home
+  // closes: the learner may finish it before coming back, and Home must not offer it for a moment.
+  const [leftOver, setLeftOver] = useState<Unfinished | null | undefined>(undefined);
+  useEffect(() => {
+    if (view !== "home") return;
+    let live = true;
+    const timer = setTimeout(() => { if (live) setLeftOver(l => l ?? null); }, 800);
+    unfinishedLesson(repository).then(l => { if (live) setLeftOver(l); }, () => { if (live) setLeftOver(null); }).finally(() => clearTimeout(timer));
+    return () => { live = false; clearTimeout(timer); setLeftOver(undefined); };
+  }, [view, repository]);
 
   return (
     <>
@@ -312,6 +324,7 @@ export function App({ repository, examRepository, voiceStore, wordStore, markUrl
         </div>
         {!focused && (
           <nav className="wrap sections" aria-label="Розділи">
+            <button type="button" className="section-home" aria-current={view === "home" ? "page" : undefined} data-testid="section-home" onClick={() => goTo("home")}><Icon name="home" size={22} /><span>Головна</span></button>
             {SECTIONS.map(x => <button key={x.view} type="button" aria-current={section === x.view ? "page" : undefined} data-testid={`section-${x.view}`} onClick={() => goTo(x.view)}>{x.name}<span className="section-of"> {x.of}</span></button>)}
           </nav>
         )}
@@ -351,8 +364,8 @@ export function App({ repository, examRepository, voiceStore, wordStore, markUrl
         )}
         {/* Home appears whole once the progress is read: drawn before, its tiles slid down under the learner's finger as the
             plan, the guide and the goal arrived above them (a tap meant for one tile hit another, or nothing). */}
-        {view === "home" && !notRead && (snapshot && examCycle !== undefined && (words.loaded || words.failed) ? <HomeScreen state={snapshot.state} go={v => goTo(v)}
-          session={session} onSession={setSession} start={(v, id, course) => goTo(v, id, false, null, course ?? null)} goals={goals} onGoals={setGoals} examCycle={examCycle} words={allWords} /> : loadingScreen)}
+        {view === "home" && !notRead && (snapshot && examCycle !== undefined && leftOver !== undefined && (words.loaded || words.failed) ? <HomeScreen state={snapshot.state} go={v => goTo(v)}
+          session={session} onSession={setSession} start={(v, id, course) => goTo(v, id, false, null, course ?? null)} goals={goals} onGoals={setGoals} examCycle={examCycle} words={allWords} unfinished={leftOver ?? null} /> : loadingScreen)}
         {view === "learn" && !notRead && (snapshot && (words.loaded || words.failed) ? <LearnScreen state={snapshot.state} guide={showGuide} go={v => goTo(v)} openPlace={id => { setPlace(id); goTo("place"); }} onHome={() => goTo("home")}
           goals={goals} words={allWords} /> : loadingScreen)}
         {view === "place" && place && snapshot && <PlaceScreen id={place} state={snapshot.state} guide={showGuide} onHome={() => goTo("home")}

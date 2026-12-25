@@ -88,9 +88,10 @@ nav > h2 { margin-top: var(--space-xl); padding-top: var(--space-sm); border-top
 .theme-choice select, .font-choice select { min-height: 44px; max-width: 100%; padding: 0 var(--space-md); border: 1.5px solid var(--input-border); background: var(--white); color: var(--ink); }
 
 /* The three sections under the brand on every screen: words on one ink rule; the open one stands on a thicker rule. */
-.sections { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.4rem), 1fr)); gap: 0 var(--space-sm); }   /* three across; one under another when the text is enlarged (R10-16) */
+.sections { display: flex; flex-wrap: wrap; gap: 0 var(--space-sm); }   /* Home and the three sections in one row; they wrap when the text is enlarged (R10-16) */
 .sections > * { min-height: 48px; padding: var(--space-xs) 2px; border: 0; border-bottom: 5px solid transparent; background: none; color: var(--ink); font: inherit; font-size: .98rem; line-height: 1.2; text-align: left; }
-.sections > button { cursor: pointer; }
+.sections > button { flex: 1 1 auto; cursor: pointer; }
+.sections > .section-home { flex-grow: 0; margin-right: var(--space-lg); min-width: 44px; display: flex; align-items: center; gap: 6px; }
 .sections > button:hover { border-bottom-color: var(--stroke); }
 .sections > button[aria-current="page"] { border-bottom-color: var(--navy); color: var(--navy); font-weight: 700; }
 
@@ -121,16 +122,11 @@ nav > h2 { margin-top: var(--space-xl); padding-top: var(--space-sm); border-top
 .today-title { margin: 0; font-size: clamp(1.25rem, 3vw, 1.6rem); font-weight: 700; line-height: 1.25; max-width: 30em; }
 .today-why { margin: var(--space-xs) 0 0; color: var(--muted); max-width: 40em; }
 .today .actions { margin-top: var(--space-md); }
-.today-rest { list-style: none; margin: var(--space-base) 0 0; padding: 0; }
-.today-rest li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm) var(--space-base); padding: var(--space-sm) 0; border-top: 1px solid var(--stroke); }
-.today-rest li > span { flex: 1 1 16em; }
-.today-count { margin: var(--space-md) 0 0; font-size: .9rem; }
+.today .choices { margin-top: var(--space-lg); }
+.today-rest .choice > :first-child { font-weight: 450; }   /* the main button above stays the one loud thing on the sheet */
 /* «Перший запуск»: the first-run sheet takes the next-step card's place (one main action); the two modes as a short list. */
-.welcome-h { font-size: 1.1rem; margin: var(--space-base) 0 var(--space-xs); }
-.welcome-modes { margin: 0; display: grid; }
-.welcome-modes div { padding: var(--space-sm) 0; border-top: 1px solid var(--stroke); }
-.welcome-modes dt { font-weight: 700; color: var(--navy); }
-.welcome-modes dd { margin: 2px 0 0; max-width: 40em; }
+.welcome-goals { margin-top: var(--space-md); }
+.welcome-goals > summary { min-height: 44px; display: list-item; padding-block: 10px; font-weight: 700; color: var(--navy); cursor: pointer; }
 .goal-choice legend { font-size: 1.05rem; }
 .my-goals { margin: 0 0 var(--space-md); }
 .my-goals p { margin: 0; }
@@ -172,6 +168,7 @@ nav > h2 { margin-top: var(--space-xl); padding-top: var(--space-sm); border-top
 .more-tile strong, .more-tile small { display: block; }
 .more-tile strong { color: var(--ink); }
 .own-plan { margin-top: var(--space-xl); border-top: 2px solid var(--ink); }
+.own-plan > .choices + * { margin-top: var(--space-base); }
 .more-group h3 { margin: var(--space-lg) 0 var(--space-xs); }
 .utility { display: flex; flex-wrap: wrap; gap: 0 var(--space-lg); margin: var(--space-lg) 0 0; padding-top: var(--space-md); border-top: 1px solid var(--stroke); }
 .utility button { text-align: left; }
@@ -360,9 +357,10 @@ code { font-size: .9em; background: var(--surface-subtle); padding: 0 4px; }
   .brand { gap: var(--space-sm); min-width: 0; }
   .brand small { max-width: 9.6em; margin-top: 2px; }
   .topbar-inner .toggle { flex: 1 1 min-content; max-width: max-content; white-space: normal; padding-inline: 8px; line-height: 1.15; }   /* takes the next row only when the text is enlarged */
-  .section-of { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }   /* the name in full stays for a screen reader */
+  .sections > .section-home { justify-content: center; margin-right: 0; }
+  .section-of, .section-home > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }   /* the name in full stays for a screen reader */
 }
-@media (max-width: 359px) { .brand small { display: none; } }   /* a 320 px phone: the name on one line, the motto steps back */
+@media (max-width: 359px) { .brand small { display: none; } .sections { gap: 0 var(--space-xs); } .sections > * { font-size: .92rem; } }   /* a 320 px phone: the name on one line, the motto steps back */
 /* Calm / low-stimulation appearance: same content, labels and states; fewer fills and no motion. */
 .toggle { cursor: pointer; min-height: 44px; color: var(--ink); background: none; }
 .toggle[aria-pressed="true"] { background: var(--navy); color: var(--white); border-color: var(--navy); }

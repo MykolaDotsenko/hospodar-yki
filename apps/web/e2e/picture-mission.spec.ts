@@ -147,7 +147,7 @@ test("voice mission recall (spaced retrieval, MEM-01): on the day its Finnish la
   await expect(page.getByTestId("voice-missions").getByRole("button", { name: /Магазин: попросити повторити/ }))
     .toContainText("уже пройдено · з пам'яті — через 7 днів (08.12.2026)");
   await page.goto("./");
-  await expect(page.getByRole("button", { name: "Відповісти з пам'яті" })).toHaveCount(0);           // nothing before the day
+  await expect(page.getByRole("button", { name: /Відпові(сти|дай) з пам'яті/ })).toHaveCount(0);           // nothing before the day
   await page.getByRole("button", { name: "Мій прогрес" }).click();
   await expect(page.getByTestId("next-review")).toContainText("Наступне повторення — через 7 днів (08.12.2026): 1 завдання.");
 
@@ -161,7 +161,7 @@ test("voice mission recall (spaced retrieval, MEM-01): on the day its Finnish la
   const recallStep = today.getByRole("list", { name: "Також на сьогодні" }).getByRole("listitem").filter({ hasText: "з живим голосом" });
   await expect(recallStep).toContainText("Відповідай з пам'яті, без фото, запису й зразка: 1 фото-місія з живим голосом.");
   await tileSays(page, "nav-pictures", "Фото-місії · з пам'яті сьогодні: 1");
-  await recallStep.getByRole("button", { name: "Відповісти з пам'яті" }).click();
+  await recallStep.getByRole("button").click();
   const due = page.getByTestId("voice-recalls-due");
   await expect(due).toContainText("місію пройдено 01.12.2026 · відповісти з пам'яті");
   await due.getByRole("button", { name: /Магазин: попросити повторити/ }).click();
@@ -195,7 +195,7 @@ test("voice mission recall (spaced retrieval, MEM-01): on the day its Finnish la
   await expect(page.getByTestId("voice-missions").getByRole("button", { name: /Магазин: попросити повторити/ }))
     .toContainText("уже пройдено · з пам'яті — зроблено");
   await page.reload();
-  await expect(page.getByRole("button", { name: "Відповісти з пам'яті" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /Відпові(сти|дай) з пам'яті/ })).toHaveCount(0);
   await page.getByRole("button", { name: "Мій прогрес" }).click();
   await expect(page.locator(".skill-lines li").filter({ has: page.locator("strong", { hasText: /^Говоріння$/ }) })).toContainText("1 без оцінки");
   await expect(page.locator(".skill-lines li").filter({ has: page.locator("strong", { hasText: /^Письмо$/ }) })).toContainText("2 без оцінки");

@@ -183,7 +183,7 @@ test("Home names the recording the button opens, also when the step has a second
   await page.goto("./");
   await expect(page.locator(".today")).toContainText("Курс · Я і моє життя · B1. Послухай:");
   const title = (await page.locator(".today [lang=fi]").first().innerText()).trim();
-  await page.getByRole("button", { name: "Продовжити курс" }).click();                             // opens the recording itself
+  await page.locator(".today").getByRole("button", { name: /^Курс · Я і моє життя/ }).click();        // opens the recording itself
   await expect(page.getByRole("heading", { level: 1, name: "Про що, на твою думку, буде запис?" })).toBeVisible();
   await expect(page.locator("main").getByText(title, { exact: true }).first()).toBeVisible();   // Home and the task call it the same
 });

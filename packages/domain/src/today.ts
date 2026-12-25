@@ -11,17 +11,20 @@
  *   5. a later own recall the learner was given at the end of a mission — external source or live voice + photo (the day it named has come)
  *   6. another photo of a place described a week ago (pictureRepeat.ts)
  *   7. a course unit finished a week ago comes back with a new situation (course.ts; only while the learner follows the course)
- *   8. the next step of the course, while the learner follows it (LEARN-02: an explicit choice, like the focus below)
- *   9. brand-new learner → the short starting diagnostic
- *  10. without the course: the skill the learner chose as «фокус навчання» (MODE-05, LEARN-03, changeable any time);
+ *   8. what the learner left unfinished in the last week (COG-11): before anything new, after everything whose day has come
+ *   9. the next step of the learner's own exam preparation, while its week still asks for work (examPlan.ts); otherwise it
+ *      stands behind the course or the focus, which are the learner's explicit choices too
+ *  10. the next step of the course, while the learner follows it (LEARN-02: an explicit choice, like the focus below)
+ *  11. brand-new learner → the short starting diagnostic
+ *  12. without the course and without an exam step: the skill the learner chose as «фокус навчання» (MODE-05, LEARN-03, changeable any time);
  *      without a focus, a skill with no practice yet, otherwise the least practised skill (four skills get equal opportunity;
  *      only the parts of the learner's own exam plan, when they take fewer than four)
  * Deterministic, explainable, never a level or readiness estimate. The learner can always choose something else.
  */
 import { skillTotals, type LearnerState, type Skill } from "./learner.ts";
 
-export type TodayKind = "delayed_check" | "word_review" | "phrase_review" | "grammar_review" | "form_check" | "own_recall" | "photo_repeat" | "course_return" | "course_step" | "diagnostic" | "skill_practice";
-export type TodayReason = "due_today" | "missed_last_time" | "scheduled_today" | "named_day" | "week_later" | "chosen_course" | "start_here" | "never_practised" | "least_practised" | "chosen_focus";
+export type TodayKind = "delayed_check" | "word_review" | "phrase_review" | "grammar_review" | "form_check" | "own_recall" | "photo_repeat" | "course_return" | "resume" | "prep_step" | "course_step" | "diagnostic" | "skill_practice";
+export type TodayReason = "due_today" | "missed_last_time" | "scheduled_today" | "named_day" | "week_later" | "left_open" | "exam_day" | "chosen_course" | "start_here" | "never_practised" | "least_practised" | "chosen_focus";
 export interface TodayAction { kind: TodayKind; reason: TodayReason; count: number; skill: Skill | null }
 export interface TodayInput {
   delayedDue: number; phrasesDue: number; grammarDue: number;
@@ -42,6 +45,17 @@ export interface TodayInput {
   formChecksDue?: number;
   /** The course the learner follows (goals.ts followedCourse): how many of its returns are open and whether a step is left. */
   course?: { returnsDue: number; hasStep: boolean } | null;
+  /** A lesson left unfinished on this device lately (leftOpen). `diagnostic`: it is the starting diagnostic itself. */
+  unfinished?: { diagnostic: boolean } | null;
+  /** The next step of the learner's own exam preparation; `leads`: this week's work is not done yet, or the exam is days away. */
+  prep?: { leads: boolean } | null;
+}
+/** Days an unfinished lesson stays on Home. Older ones wait in their own lists: Home is about today, not a pile of debts. */
+export const LEFT_OPEN_DAYS = 7;
+/** The latest of the lessons left unfinished within that time (by the moment it was last saved), or null. */
+export function leftOpen<T extends { savedAt: string }>(drafts: readonly T[], now: Date = new Date()): T | null {
+  const from = now.getTime() - LEFT_OPEN_DAYS * 86_400_000;
+  return drafts.filter(d => Date.parse(d.savedAt) >= from).reduce<T | null>((last, d) => (!last || Date.parse(d.savedAt) > Date.parse(last.savedAt) ? d : last), null);
 }
 const SKILL_ORDER: Skill[] = ["reading", "listening", "writing", "speaking"];
 const count = (n: number) => (Number.isInteger(n) && n > 0 ? n : 0);
@@ -88,18 +102,24 @@ export function todayPlan(input: TodayInput): TodayAction[] {
   if (count(input.recallsDue ?? 0)) plan.push({ kind: "own_recall", reason: "named_day", count: count(input.recallsDue ?? 0), skill: null });
   if (count(input.photoRepeatsDue ?? 0)) plan.push({ kind: "photo_repeat", reason: "week_later", count: count(input.photoRepeatsDue ?? 0), skill: null });
   if (input.course && count(input.course.returnsDue)) plan.push({ kind: "course_return", reason: "week_later", count: count(input.course.returnsDue), skill: null });
-  const courseLeads = !!input.course?.hasStep;
+  const resume: TodayAction | null = input.unfinished ? { kind: "resume", reason: "left_open", count: 1, skill: null } : null;
+  const prep: TodayAction | null = input.prep ? { kind: "prep_step", reason: "exam_day", count: 0, skill: null } : null;
+  if (resume) plan.push(resume);
+  const courseLeads = !!input.course?.hasStep, prepFirst = !!prep && input.prep!.leads && input.hasAnyEvidence;
+  if (prepFirst) plan.push(prep);
   if (courseLeads) plan.push({ kind: "course_step", reason: "chosen_course", count: 0, skill: null });
-  if (!input.hasAnyEvidence) plan.push({ kind: "diagnostic", reason: "start_here", count: 0, skill: null });
+  if (!input.hasAnyEvidence) { if (!input.unfinished?.diagnostic) plan.push({ kind: "diagnostic", reason: "start_here", count: 0, skill: null }); }
   else if (courseLeads) { /* the course decides which skill comes next */ }
   else if (input.focus && SKILL_ORDER.includes(input.focus))
     plan.push({ kind: "skill_practice", reason: "chosen_focus", count: count(input.practice[input.focus]), skill: input.focus });
-  else {
+  else if (!prep) {
     const taken = SKILL_ORDER.filter(s => input.parts?.includes(s)), among = taken.length ? taken : SKILL_ORDER;
     const never = among.find(s => count(input.practice[s]) === 0);
     const least = [...among].sort((a, b) => count(input.practice[a]) - count(input.practice[b]) || SKILL_ORDER.indexOf(a) - SKILL_ORDER.indexOf(b))[0]!;
     plan.push(never ? { kind: "skill_practice", reason: "never_practised", count: 0, skill: never }
       : { kind: "skill_practice", reason: "least_practised", count: count(input.practice[least]), skill: least });
   }
-  return plan.slice(0, 3);
+  if (prep && !prepFirst) plan.push(prep);
+  // However much has come back today, the way into the lesson left in the middle stays on the page.
+  return resume && plan.indexOf(resume) > 2 ? [...plan.slice(0, 2), resume] : plan.slice(0, 3);
 }
