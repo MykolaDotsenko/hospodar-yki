@@ -358,8 +358,8 @@ test("writing list by the YKI kind of text: three groups (personal message, form
     const notes = await rows.locator("small").allTextContents();
     const inGroup = new Set<string>();
     for (const note of notes) {
-      expect(note).toMatch(/^.+ · (ще не пройдено|уже пройдено)$/u);     // «<place> · <state>», no task count, no internal id
-      inGroup.add(note.split(" · ")[0]!);
+      expect(note).toMatch(/^[AB][\d.+–AB]* · [^·]+ · (ще не пройдено|уже пройдено)$/u);   // «<level> · <place> · <state>», no task count, no internal id
+      inGroup.add(note.split(" · ")[1]!);
     }
     expect(inGroup.size).toBe(9);                                           // all nine life places in every kind of text
     inGroup.forEach(n => placeNames.add(n));
