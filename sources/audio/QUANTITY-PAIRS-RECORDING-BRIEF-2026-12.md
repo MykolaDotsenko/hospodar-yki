@@ -1,5 +1,7 @@
 # Recording brief: Finnish length pairs from several speakers (20.12.2026)
 
+> **Closed 25.12.2026 (owner decision DEC-07): no recordings are commissioned.** Kept as a record; nothing in the app waits for it.
+
 For: the owner or anyone recording for Hospodar YKI. Unblocks `finnish-quantity-dual-track`,
 `phonemic-minimal-pairs`, `high-variability-phonetics`, `visual-acoustic-speech-feedback` (R05, research #32).
 Why: Ukrainian has no phonemic vowel or consonant length, and in Finnish it changes the meaning (tuli «вогонь» —

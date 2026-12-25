@@ -162,14 +162,32 @@ class MethodCoverageTests(unittest.TestCase):
 
     def test_blocker_must_be_known_and_only_on_open_methods(self):
         method(self.doc, "keyword-mnemonic-retrieval")["blocked_by"] = "LAZINESS"
-        method(self.doc, "prompted-self-repair")["blocked_by"] = "LICENSED_HUMAN_AUDIO"
+        method(self.doc, "prompted-self-repair")["blocked_by"] = "OTHER_LEARNERS_OR_TEACHER"
         self.assertEqual(sum("blocked_by must be" in e for e in check_methods(self.doc, REGISTRY)), 2)
+
+    def test_nothing_waits_for_raters_or_commissioned_recordings(self):
+        """Owner decision 25.12.2026 (DEC-07)."""
+        for old in ("LICENSED_HUMAN_AUDIO", "HUMAN_RATERS_OR_STUDY"):
+            doc = copy.deepcopy(DOC); method(doc, "shadowing")["blocked_by"] = old
+            self.assertTrue(any("shadowing: blocked_by must be" in e for e in check_methods(doc, REGISTRY)))
+        for r in DOC["requirements"]:
+            if r["status"] in ("NOT_YET", "STUDY_NOT_RUN"):
+                self.assertNotRegex(r["plan"], r"(?i)rater calibration|calibrated|blinded|S2 review|native speakers|commissioned", r["id"])
+
+    def test_dropped_needs_a_reason_and_a_recorded_decision(self):
+        r = find(self.doc, "R4-04"); self.assertEqual(r["status"], "DROPPED")
+        r["decision"] = "DEC-99"
+        find(self.doc, "R4-05").pop("reason")
+        errors = check(self.doc)
+        for rid in ("R4-04", "R4-05"):
+            self.assertIn(f"{rid}: DROPPED needs a reason and a DECIDED decision", errors)
 
     def test_next_lists_buildable_gaps_by_priority_and_hides_done_or_excluded(self):
         text = next_steps(self.doc, REGISTRY)
         free = text.split("LEARN methods waiting for")[0]
         self.assertIn("interleaving-grammar", free)
-        self.assertNotIn("finnish-quantity-dual-track", free)            # needs licensed human audio
+        self.assertIn("finnish-quantity-dual-track", free)               # DEC-07: finished on open recordings, waits for nobody
+        self.assertNotIn("collaborative-writing", free)                   # needs another learner
         self.assertNotIn("prompted-self-repair", text)                    # enforced
         self.assertNotIn("hybrid-ai-teacher-loop", text)                  # excluded by product decision
         self.assertLess(free.index(" P0 "), free.index(" P1 "))
@@ -183,7 +201,9 @@ class MethodCoverageTests(unittest.TestCase):
         self.assertNotIn("teacher review", text)                                     # owner decision 20.12.2026: no teacher-review gate
         self.assertFalse(any("S2" in line for line in text.splitlines() if re.match(r"\d\. ", line)), text[:300])
         self.assertNotIn("contextual-chunks-v1.json", text)                          # proofreading content is not human-only work
-        self.assertIn("finnish-quantity-dual-track", text)                           # waits for human recordings
+        self.assertNotIn("finnish-quantity-dual-track", text)                        # DEC-07: no recordings are waited for
+        self.assertIn("collaborative-writing", text)
+        self.assertIn("TZ-EXAM-01", text)                                            # the official demos still need a person
         self.assertNotIn("interleaving-grammar", text)                               # buildable by code → not a human task
         self.assertIn("Human studies not run", text)
 

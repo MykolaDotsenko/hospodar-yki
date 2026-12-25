@@ -9,7 +9,8 @@ must have an honest status:
   PARTIAL        — evidence as above + a stated gap;
   NOT_YET        — a plan step;
   STUDY_NOT_RUN  — a plan for the human study (no product-effect claim);
-  SUPERSEDED     — the newer rule that replaces it.
+  SUPERSEDED     — the newer rule that replaces it;
+  DROPPED        — deliberately not pursued: a recorded owner decision and what the product does instead.
 No ID may be missing or invented; open product decisions must be listed with options.
 
 The matrix also carries `methods`: one honest status for EVERY method of the canonical registry
@@ -19,7 +20,7 @@ learning effectiveness cannot silently stay unused. `--next` prints what an AI a
     python3 scripts/validate_design_traceability.py            # check (CI)
     python3 scripts/validate_design_traceability.py --report   # print coverage table
     python3 scripts/validate_design_traceability.py --next     # research not yet used: what to build next
-    python3 scripts/validate_design_traceability.py --human    # work only people can do: recordings, raters, studies
+    python3 scripts/validate_design_traceability.py --human    # work only people can do (owner decision 25.12.2026: no raters, no commissioned recordings)
 Static only: it proves that tests exist and are referenced, not that the design teaches better.
 """
 from __future__ import annotations
@@ -37,7 +38,7 @@ ID = re.compile(r"\b(YTP-\d{2}|V3-AC-\d{2}|IV4-AC-\d{2}|V5-AC-\d{2}|MOCK-VID-\d{
                 r"|R[4-8]-\d{2}|R11-\d{2}|M3-\d{2}|SD-G\d{2}|QL-\d{2}|MOT-\d{2}"
                 r"|TZ-EXAM-\d{2}|EXAM-PILLAR-\d{2}|EXAM-\d{2}|LEARN-\d{2}|LE-\d{2}|YKI-FID-\d{2}|CURATED-\d{2}|MODE-\d{2}|MVP-\d{2}|PER-\d{2}|SIM-\d{2}|AC-\d{2}"
                 r"|ARCH-\d{2}|C-\d{2}|REL-\d{2}|ANDR-\d{2}|WEB-\d{2}|UC-\d{2}|G-EX-\d{2}|UX-L\d{2}|RANGE-\d{2}|MEDIA-IMG-\d{2}|GRAM-TENSE-\d{2}|RIGHTS-\d{2})\b")
-STATUSES = {"ENFORCED", "PARTIAL", "NOT_YET", "STUDY_NOT_RUN", "SUPERSEDED"}
+STATUSES = {"ENFORCED", "PARTIAL", "NOT_YET", "STUDY_NOT_RUN", "SUPERSEDED", "DROPPED"}
 
 # Completeness gate: an ID *defined* anywhere in docs/ or research/ (first table cell, list item or bold) must
 # either be a traced requirement or belong to a family that is deliberately not a requirement (reason given).
@@ -128,6 +129,7 @@ def check(doc: dict, root: Path = ROOT) -> list[str]:
         errors.append(f"requirements defined in sources but missing from the matrix: {missing}")
     if extra:
         errors.append(f"matrix ids not defined in any source: {extra}")
+    decided = {x.get("id") for x in doc.get("decisions", []) if x.get("status") == "DECIDED"}
     for r in reqs:
         rid, st = r.get("id"), r.get("status")
         if st not in STATUSES:
@@ -154,6 +156,8 @@ def check(doc: dict, root: Path = ROOT) -> list[str]:
             errors.append(f"{rid}: {st} needs a plan")
         if st == "SUPERSEDED" and not r.get("superseded_by"):
             errors.append(f"{rid}: SUPERSEDED needs superseded_by")
+        if st == "DROPPED" and (not r.get("reason") or r.get("decision") not in decided):
+            errors.append(f"{rid}: DROPPED needs a reason and a DECIDED decision")
     for d in doc.get("decisions", []):
         if d.get("status") not in ("OPEN", "DECIDED") or len(d.get("options", [])) < 2 or not d.get("question"):
             errors.append(f"{d.get('id')}: decision needs question, ≥2 options and OPEN/DECIDED status")
@@ -167,7 +171,8 @@ def check(doc: dict, root: Path = ROOT) -> list[str]:
 
 METHOD_STATUSES = {"ENFORCED", "PARTIAL", "NOT_YET", "EXCLUDED"}
 # Owner decision 20.12.2026: a teacher (S2) review is no longer a gate — an AI language-editor round proofreads content.
-BLOCKERS = {"LICENSED_HUMAN_AUDIO", "HUMAN_RATERS_OR_STUDY", "OTHER_LEARNERS_OR_TEACHER"}
+# Owner decision 25.12.2026 (DEC-07): nothing waits for Finnish raters or commissioned recordings of native speakers.
+BLOCKERS = {"OTHER_LEARNERS_OR_TEACHER"}
 EXAM_FAMILIES = re.compile(r"^(TZ-EXAM|EXAM(-PILLAR)?|EXV|YKI-FID|SIM|G-EX|E0[3567]-G|MOCK-VID)-?\d")
 CONTENT_GLOBS = ("learning/exercises/**/*.json", "knowledge/dictionaries/**/*.json")
 CONTENT_USERS = ("apps/web/src/content/*.ts", "app/*.mjs", "app/*.html")
@@ -254,7 +259,7 @@ def next_steps(doc: dict, registry: list[dict], root: Path = ROOT) -> str:
     return "\n".join(out)
 
 
-HUMAN_GATE = re.compile(r"human|manual|rater|consent|legal|recording|walkthrough", re.I)
+HUMAN_GATE = re.compile(r"manual|legal|walkthrough|real[- ]device|unverified|verified OPH", re.I)
 
 
 # Loaded files with no authored Finnish (Ukrainian criteria labels; outbound links titled by their publishers): nothing for
@@ -280,21 +285,21 @@ def loaded_content(root: Path = ROOT) -> list[tuple[str, int]]:
 
 
 def human_queue(doc: dict, registry: list[dict], root: Path = ROOT) -> str:
-    """Everything code cannot close. The product cannot be called effective before these are done (docs/28, R12)."""
+    """What code cannot close and the owner has not dropped."""
     reg = {m["id"]: m for m in registry}
     out: list[str] = []
-    labels = {"LICENSED_HUMAN_AUDIO": "1. Methods that need licensed recordings of several human Finnish speakers",
-              "HUMAN_RATERS_OR_STUDY": "2. Methods that need calibrated human raters",
-              "OTHER_LEARNERS_OR_TEACHER": "3. Methods that need a partner or teacher"}
+    labels = {"OTHER_LEARNERS_OR_TEACHER": "1. Methods that need a partner"}
     for b, label in labels.items():
         rows = sorted((m for m in doc.get("methods", []) if m.get("blocked_by") == b), key=lambda m: -reg[m["id"]]["score"])
         out += [f"{label} ({len(rows)}):"] + [f"   {reg[m['id']]['priority']} {reg[m['id']]['score']:>3} {m['id']}: {m.get('gap') or m.get('plan')}" for m in rows]
     exam = [r for r in doc["requirements"] if EXAM_FAMILIES.match(r["id"]) and r["status"] in ("PARTIAL", "NOT_YET")
             and HUMAN_GATE.search(str(r.get("gap") or r.get("plan")))]
-    out += [f"4. EXAM simulator gates that need a person ({len(exam)}):"] + [f"   {r['id']}: {r.get('gap') or r.get('plan')}" for r in exam]
+    out += [f"2. EXAM simulator gates that need a person (official demos, devices, legal reading) ({len(exam)}):"] + [f"   {r['id']}: {r.get('gap') or r.get('plan')}" for r in exam]
     studies = [r for r in doc["requirements"] if r["status"] == "STUDY_NOT_RUN"]
-    out += [f"5. Human studies not run: {len(studies)}. Until a consented, equal-time study with blind scoring by Finnish raters on day 14/30 exists, "
-            "no claim of better learning than competitors is allowed (R12, docs/28)."]
+    dropped = sum(r["status"] == "DROPPED" for r in doc["requirements"])
+    out += [f"3. Human studies not run: {len(studies)} (usability and recognition; no raters needed).",
+            f"Not in the queue: {dropped} requirements dropped by the owner's decision DEC-07 (raters, commissioned recordings, rater-scored studies). "
+            "The price: no level for writing or speaking and no claim of better learning than competitors (R12, docs/28)."]
     return "\n".join(out)
 
 
@@ -304,7 +309,7 @@ def summary(doc: dict) -> str:
     open_dec = sum(d["status"] == "OPEN" for d in doc.get("decisions", []))
     m = Counter(x["status"] for x in doc.get("methods", []))
     return (f"{n} design/UX/pedagogy requirements: ENFORCED {c['ENFORCED']} ({100 * c['ENFORCED'] // n} %), PARTIAL {c['PARTIAL']}, "
-            f"NOT_YET {c['NOT_YET']}, STUDY_NOT_RUN {c['STUDY_NOT_RUN']}, SUPERSEDED {c['SUPERSEDED']}; open decisions {open_dec}; "
+            f"NOT_YET {c['NOT_YET']}, STUDY_NOT_RUN {c['STUDY_NOT_RUN']}, SUPERSEDED {c['SUPERSEDED']}, DROPPED {c['DROPPED']}; open decisions {open_dec}; "
             f"{sum(m.values())} learning methods: ENFORCED {m['ENFORCED']}, PARTIAL {m['PARTIAL']}, NOT_YET {m['NOT_YET']}, EXCLUDED {m['EXCLUDED']}")
 
 
