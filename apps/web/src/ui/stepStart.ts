@@ -49,6 +49,18 @@ export function focusQuietly(el: HTMLElement): void {
   el.focus({ preventScroll: true });
 }
 
+/**
+ * A new step of the same screen starts at its heading, and the heading is on the screen. The page is moved here, not
+ * left to `focus()`: in WebKit a step was seen to begin in the middle of its text, with the heading far above.
+ * A heading that is already in view moves nothing.
+ */
+export function startStep(heading: HTMLElement | null): void {
+  if (!heading) return;
+  const { top, bottom } = heading.getBoundingClientRect();
+  if (top < 0 || bottom > window.innerHeight) window.scrollTo(0, 0);
+  heading.focus({ preventScroll: true });
+}
+
 /** The waiting line this file itself put the focus on while the screen's heading had not come yet. */
 let waitingLine: HTMLElement | null = null;
 /** True while the focus is still on that line: nobody chose it, so the screen's heading may take the focus over. */

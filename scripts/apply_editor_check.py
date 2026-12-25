@@ -56,6 +56,7 @@ ROWS: dict[str, object] = {
     f"{B1}/exam-prep/listen-twice-v1.json": "sets",
     f"{B1}/exam-prep/several-texts-v1.json": "sets",
     f"{B1}/exam-prep/two-views-v1.json": "sets",
+    f"{B1}/exam-prep/thought-line-v1.json": "sets",
     f"{B1}/exam-prep/fast-speech-v1.json": "sets",
     f"{B1}/exam-prep/stance-v1.json": "sets",
     f"{B1}/exam-prep/two-listeners-v1.json": "sets",

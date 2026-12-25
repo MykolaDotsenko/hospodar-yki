@@ -28,6 +28,7 @@ import { wordCards } from "../content/words.ts";
 import { photoSituations, type PhotoSituationEntry } from "../content/photoSituations.ts";
 import { PhotoSituationRun } from "./PhotoSituationRun.tsx";
 import { situationDrafts } from "../storage/practiceDrafts.ts";
+import { startStep } from "../ui/stepStart.ts";
 
 type Snap = { state: LearnerState; revision: number };
 type Mission = (typeof pictureMissions)[number];
@@ -223,7 +224,7 @@ function PictureMission({ m, repository, snapshot, initialDraft, onSaved, onExit
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [rate, setRate] = useState<number>(NORMAL_RATE);
   const v = pictureView(s, lesson);
-  useLayoutEffect(() => { heading.current?.focus(); setRate(NORMAL_RATE); }, [s.phase]);     // a new step's player starts at 1×
+  useLayoutEffect(() => { startStep(heading.current); setRate(NORMAL_RATE); }, [s.phase]);     // a new step's player starts at 1×
 
   function checkpoint(state: PictureSession, input: string): Promise<void> {
     const payload = picturePayload(state, input, m);

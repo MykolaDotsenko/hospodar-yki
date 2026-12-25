@@ -1,0 +1,2382 @@
+{
+  "schema_version": "1.0",
+  "created_at": "2026-12-24",
+  "method_ids": [
+    "yki-constructive-alignment",
+    "graduated-task-sequencing",
+    "prompted-self-repair",
+    "spaced-retrieval"
+  ],
+  "purpose": "«Хід думки»: довший текст рівня B2.1, у якому думку автора треба простежити від абзацу до абзацу: головна думка, навіщо щось сказано, з чим це пов'язано, що випливає, з яким ставленням",
+  "level_note": "B2.1 — оцінка авторів завдань, на учнях не перевірена.",
+  "provenance": "Оригінальні тексти для Hospodar YKI; люди, місця, книжки й заклади вигадані.",
+  "is_official_exam": false,
+  "sets": [
+    {
+      "id": "ak-palaute",
+      "skill": "reading",
+      "level": "B2.1",
+      "title_uk": "Оцініть нас від одного до п'яти",
+      "first": {
+        "title_fi": "Hymynaama ei kerro mitään",
+        "from_fi": "Kolumni, sanomalehti",
+        "scene_uk": "Колонка в газеті про кнопки з усмішками й зірочки за обслуговування",
+        "paragraphs_fi": [
+          [
+            "Kaupan ovella seisoo laite, jossa on neljä naamaa: kaksi vihreää ja iloista, kaksi punaista ja vihaista.",
+            "Laite on juuri siinä, missä ihmiset kaivavat taskustaan autonavaimia, joten kukaan ei oikeastaan pysähdy sen eteen.",
+            "Painan vihreää joka kerta, vaikka en ole edes ehtinyt miettiä, millaista palvelu oli.",
+            "Olen siis tyytyväinen asiakas, ainakin tilastoissa."
+          ],
+          [
+            "Palautetta kysytään nykyään kaikesta.",
+            "Hammaslääkärin jälkeen puhelimeen tulee viesti, paketin jälkeen toinen.",
+            "Kirjastossa pyydetään tähtiä, uimahallissa hymyä, ja taksinkuljettaja muistuttaa arviosta jo ennen kuin matka on ohi.",
+            "Viime viikolla minua pyydettiin arvioimaan, miten hyvin yritys oli pyytänyt minulta palautetta.",
+            "Sekin sai neljä tähteä."
+          ],
+          [
+            "Ymmärrän kyllä, mistä tämä johtuu.",
+            "Kun asiakkaita on tuhansia, heitä kaikkia ei voi haastatella, ja joskus numeroista näkee nopeasti, että jokin on pielessä.",
+            "Numero on halpa ja nopea, ja sitä on helppo verrata viime vuoden numeroon.",
+            "Jos naamat muuttuvat punaisiksi joka perjantai, esimies tietää, että silloin tarvitaan lisää väkeä.",
+            "Eräällä terveysasemalla jonot lyhenivät, kun punaisia naamoja alettiin laskea tunneittain."
+          ],
+          [
+            "Naama ei kuitenkaan kerro, miksi.",
+            "Punainen voi tarkoittaa pitkää jonoa, kylmää kahvia tai sitä, että asiakkaalla oli huono aamu jo ennen kuin hän lähti kotoa.",
+            "Siskoni työskentelee puhelinpalvelussa, ja osa hänen palkastaan riippuu tähdistä.",
+            "Keväällä hänen tuloksensa romahti, koska yrityksen laskuissa oli virhe.",
+            "Hän oli puhelimessa aamusta iltaan ja pahoitteli asiaa, johon ei ollut itse voinut vaikuttaa.",
+            "Asiakkaat antoivat yhden tähden laskusta, mutta sen sai siskoni, joka oli juuri korjannut asian.",
+            "Kukaan ei soittanut hänelle ja kysynyt, mitä oli tapahtunut."
+          ],
+          [
+            "En vaadi, että laitteet viedään pois.",
+            "Niistä on hyötyä, kun muistamme, mitä ne osaavat ja mitä eivät.",
+            "Toivoisin vain, että joku joskus kysyisi yhden oikean kysymyksen ja jäisi kuuntelemaan vastausta.",
+            "Siihen ei tarvita uutta tekniikkaa, vain vähän aikaa ja kaksi tuolia.",
+            "Itse aion aloittaa pienestä: kun seuraavan kerran saan hyvää palvelua, sanon sen ihmiselle enkä koneelle."
+          ]
+        ],
+        "questions": [
+          {
+            "kind": "infer",
+            "fi": "Mitä vihreän naaman painaminen kertoo kirjoittajasta?",
+            "options_fi": [
+              "Hän haluaa tukea myyjiä.",
+              "Hän vastaa ajattelematta.",
+              "Hän on pitänyt palvelusta."
+            ],
+            "correct_index": 1,
+            "why_uk": "Кнопку натиснуто ще до того, як автор устигає подумати про обслуговування. «Задоволений клієнт» тут іронія: таким автор є лише в статистиці.",
+            "evidence_fi": "Painan vihreää joka kerta, vaikka en ole edes ehtinyt miettiä, millaista palvelu oli."
+          },
+          {
+            "kind": "tone",
+            "fi": "Miten kirjoittaja suhtautuu viime viikon pyyntöön?",
+            "options_fi": [
+              "Se painostaa häntä.",
+              "Se huvittaa häntä.",
+              "Se tekee hänet uteliaaksi."
+            ],
+            "correct_index": 1,
+            "why_uk": "Просять оцінити саме прохання про оцінку. Автор не сердиться, а показує, як це смішно: «Sekin sai neljä tähteä».",
+            "evidence_fi": "Viime viikolla minua pyydettiin arvioimaan, miten hyvin yritys oli pyytänyt minulta palautetta."
+          },
+          {
+            "kind": "role",
+            "fi": "Miksi kirjoittaja kertoo siskostaan?",
+            "options_fi": [
+              "osoittaakseen, ettei luku kerro tapahtumien syytä",
+              "osoittaakseen, että puhelinpalvelussa tehdään virheitä",
+              "osoittaakseen, että asiakkaat arvostelevat liian lempeästi"
+            ],
+            "correct_index": 0,
+            "why_uk": "Абзац починається словами «Naama ei kuitenkaan kerro, miksi». Історія сестри це доводить: зірка впала через рахунок, а не через її роботу.",
+            "evidence_fi": "Asiakkaat antoivat yhden tähden laskusta, mutta sen sai siskoni, joka oli juuri korjannut asian."
+          },
+          {
+            "kind": "link",
+            "fi": "Mikä on ”sen” lauseessa ”sen sai siskoni”?",
+            "options_fi": [
+              "huono arvio",
+              "kiitos avusta",
+              "virheellinen lasku"
+            ],
+            "correct_index": 0,
+            "why_uk": "«Sen» стоїть замість «yhden tähden»: одну зірку поставили за рахунок, а дістала її сестра.",
+            "evidence_fi": "Asiakkaat antoivat yhden tähden laskusta, mutta sen sai siskoni, joka oli juuri korjannut asian."
+          },
+          {
+            "kind": "main",
+            "fi": "Mikä on tekstin pääajatus?",
+            "options_fi": [
+              "Asiakkaan pitää antaa palautetta rehellisemmin.",
+              "Nopea arvio ei voi korvata oikeaa keskustelua.",
+              "Huono palaute kuormittaa työntekijöitä liikaa."
+            ],
+            "correct_index": 1,
+            "why_uk": "Автор не проти кнопок, але хоче справжнього запитання й того, хто вислухає відповідь.",
+            "evidence_fi": "Toivoisin vain, että joku joskus kysyisi yhden oikean kysymyksen ja jäisi kuuntelemaan vastausta."
+          }
+        ],
+        "glosses": [
+          {
+            "term_fi": "tilastoissa",
+            "gloss_uk": "у статистиці",
+            "base_uk": "tilasto — статистика"
+          },
+          {
+            "term_fi": "pielessä",
+            "gloss_uk": "не гаразд",
+            "base_uk": "olla pielessä — бути не так, як слід"
+          },
+          {
+            "term_fi": "väkeä",
+            "gloss_uk": "людей",
+            "base_uk": "väki — люди, народ"
+          },
+          {
+            "term_fi": "romahti",
+            "gloss_uk": "різко впав",
+            "base_uk": "romahtaa — обвалитися"
+          },
+          {
+            "term_fi": "riippuu",
+            "gloss_uk": "залежить",
+            "base_uk": "riippua — залежати (jostakin)"
+          }
+        ],
+        "moves": [
+          {
+            "uk": "Показує проблему на власній звичці",
+            "cue_fi": "vaikka en ole edes ehtinyt miettiä",
+            "shows_uk": "автор сам(а) робить те, з чого далі жартує"
+          },
+          {
+            "uk": "Показує, що це тепер усюди",
+            "cue_fi": "nykyään kaikesta",
+            "shows_uk": "після цих слів ідуть приклади один за одним"
+          },
+          {
+            "uk": "Визнає, що в цьому є сенс",
+            "cue_fi": "Ymmärrän kyllä",
+            "shows_uk": "так починають, коли погоджуються лише частково; далі чекай на «але»"
+          },
+          {
+            "uk": "Заперечує щойно сказане й доводить це історією",
+            "cue_fi": "ei kuitenkaan",
+            "shows_uk": "думка повертає в інший бік"
+          },
+          {
+            "uk": "Каже, чого хоче насправді",
+            "cue_fi": "Toivoisin vain",
+            "shows_uk": "м'яке прохання замість вимоги"
+          }
+        ],
+        "extra_move_uk": "Розповідає, чим закінчилося опитування покупців",
+        "own": {
+          "model_fi": "Kirjoittajan mielestä hymynaamat ja tähdet kertovat palvelusta liian vähän, koska niistä ei näe syytä. Huonon arvion voi saada ihminen, joka ei ole tehnyt virhettä. Olen melkein samaa mieltä, mutta kiireessä painan itsekin mieluummin nappia.",
+          "need_uk": [
+            "що швидка оцінка не показує причини",
+            "чому це несправедливо: приклад або його зміст",
+            "твоя думка одним реченням"
+          ]
+        }
+      },
+      "delayed_check": {
+        "title_fi": "Kysy, jos on kysyttävää",
+        "from_fi": "Kolumni, ammattilehti",
+        "scene_uk": "Колонка у фаховому журналі про перші тижні на новій роботі",
+        "paragraphs_fi": [
+          [
+            "Uudelle työntekijälle sanotaan ensimmäisenä päivänä aina sama lause: kysy, jos on kysyttävää.",
+            "Sen sanoo pomo, sen sanovat työkaverit, ja yleensä se lukee vielä tervetulokirjeen lopussa.",
+            "Se on ystävällinen lause.",
+            "Se on myös melko hyödytön."
+          ],
+          [
+            "Aloitin syksyllä työt kirjapainossa.",
+            "Sain avaimen, kaapin ja kuulonsuojaimet, ja kahvihuone esiteltiin minulle kahteen kertaan.",
+            "En kysynyt mitään, sillä en tiennyt, mitä en tiennyt.",
+            "Vasta kolmannella viikolla huomasin, että kaikki muut täyttivät iltapäivisin lomakkeen, josta minulle ei ollut puhuttu.",
+            "Siihen merkittiin päivän aikana käytetty paperi, ja jos merkintä puuttui, seuraavan aamun tilaus myöhästyi.",
+            "”Etkö sinä tiennyt?” kysyi työkaverini, aidosti ihmeissään."
+          ],
+          [
+            "Kiire on tietysti totta.",
+            "Syksyllä painetaan joulukortit ja kalenterit, ja koneet käyvät iltaan asti.",
+            "Kokenut työntekijä ei voi kulkea uuden vieressä koko päivää, ja osa asioista opitaan vain tekemällä.",
+            "Juuri siksi ensimmäiset viikot kannattaisi suunnitella etukäteen.",
+            "Silloin kukaan ei joudu miettimään kesken työpäivän, kenen tehtävä oli kertoa mitäkin."
+          ],
+          [
+            "Meillä asia korjattiin lopulta paperilla.",
+            "Listassa on kaksikymmentä asiaa, jotka jokainen uusi saa tietää ensimmäisen viikon aikana, ja lomake on niistä ensimmäinen.",
+            "Kohdat käydään läpi yhdessä pöydän ääressä, eikä yhtäkään niistä sanota ohimennen käytävällä.",
+            "Listan kirjoitti pomon pyynnöstä se, joka tiesi parhaiten, mitä uudelle unohdetaan kertoa.",
+            "Minä siis."
+          ]
+        ],
+        "questions": [
+          {
+            "kind": "tone",
+            "fi": "Mitä mieltä kirjoittaja on tutusta lauseesta?",
+            "options_fi": [
+              "Se on tärkeä mutta unohtuu kiireessä.",
+              "Se on ystävällinen mutta alentuva.",
+              "Se on hyvää tarkoittava mutta turha."
+            ],
+            "correct_index": 2,
+            "why_uk": "Одразу дві оцінки поряд: доброзичливе речення, та майже без користі.",
+            "evidence_fi": "Se on myös melko hyödytön."
+          },
+          {
+            "kind": "infer",
+            "fi": "Miksi kirjoittaja ei kysynyt lomakkeesta aikaisemmin?",
+            "options_fi": [
+              "Hän ei osannut epäillä, että jotakin puuttui.",
+              "Hän halusi oppia työn itse tekemällä.",
+              "Hän ei uskaltanut häiritä kiireisiä työkavereita."
+            ],
+            "correct_index": 0,
+            "why_uk": "Не можна запитати про те, про існування чого не знаєш. Про страх у тексті не сказано.",
+            "evidence_fi": "En kysynyt mitään, sillä en tiennyt, mitä en tiennyt."
+          },
+          {
+            "kind": "role",
+            "fi": "Mitä työkaverin kysymys osoittaa lukijalle?",
+            "options_fi": [
+              "Kysymiseen suhtaudutaan työpaikalla torjuvasti.",
+              "Tuttu asia tuntuu muista itsestään selvältä.",
+              "Uuden työntekijän virheistä puhutaan muille."
+            ],
+            "correct_index": 1,
+            "why_uk": "Колега щиро здивовано питає: йому й на думку не спало, що новій людині цього не сказали.",
+            "evidence_fi": "”Etkö sinä tiennyt?” kysyi työkaverini, aidosti ihmeissään."
+          },
+          {
+            "kind": "link",
+            "fi": "Mikä on se syy, johon sanat ”juuri siksi” viittaavat?",
+            "options_fi": [
+              "Kokeneilla ei ole aikaa olla koko ajan apuna.",
+              "Uusi työntekijä oppii parhaiten virheistään.",
+              "Uusi työntekijä ujostelee aluksi muita."
+            ],
+            "correct_index": 0,
+            "why_uk": "Перед цим сказано, чому поруч із новою людиною ніхто не може бути цілий день. З цього й випливає висновок.",
+            "evidence_fi": "Kokenut työntekijä ei voi kulkea uuden vieressä koko päivää, ja osa asioista opitaan vain tekemällä."
+          },
+          {
+            "kind": "main",
+            "fi": "Mikä on tekstin pääajatus?",
+            "options_fi": [
+              "Uuden työntekijän ensimmäiset viikot pitää suunnitella.",
+              "Uudelle työntekijälle pitää antaa aikaa erehtyä.",
+              "Uutta työntekijää pitää rohkaista kysymään enemmän."
+            ],
+            "correct_index": 0,
+            "why_uk": "Більше запитань не допомогло б: людина не знала, про що питати. Тому автор хоче, щоб перші тижні планували заздалегідь.",
+            "evidence_fi": "Juuri siksi ensimmäiset viikot kannattaisi suunnitella etukäteen."
+          }
+        ],
+        "glosses": [
+          {
+            "term_fi": "kirjapainossa",
+            "gloss_uk": "у друкарні",
+            "base_uk": "kirjapaino — друкарня"
+          },
+          {
+            "term_fi": "aidosti",
+            "gloss_uk": "щиро",
+            "base_uk": "aito — справжній, щирий"
+          },
+          {
+            "term_fi": "ihmeissään",
+            "gloss_uk": "здивовано",
+            "base_uk": "olla ihmeissään — дивуватися"
+          },
+          {
+            "term_fi": "etukäteen",
+            "gloss_uk": "заздалегідь"
+          }
+        ]
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-ajatus",
+        "content_hash": "sha256:4916b5f9b4164c11c7c0532558bfe3403b648919f2bbfd0565823affc8c5f9af"
+      }
+    },
+    {
+      "id": "ak-kone-vastaa",
+      "skill": "reading",
+      "level": "B2.1",
+      "title_uk": "Відповідає машина",
+      "first": {
+        "title_fi": "Antakaa meille myös ihminen",
+        "from_fi": "Lukijan mielipide",
+        "scene_uk": "Лист читача про чат-бота в обслуговуванні клієнтів",
+        "paragraphs_fi": [
+          [
+            "Muutin kesällä ja halusin, että lehteni tulee uuteen osoitteeseen.",
+            "Varauduin pitkään odotukseen, sillä edellisellä kerralla olin kuunnellut puhelimessa samaa musiikkia lähes tunnin.",
+            "Kirjoitin lehden verkkosivulla keskusteluikkunaan yhden lauseen, kone vastasi, ja asia oli selvä.",
+            "Niin sen pitääkin olla."
+          ],
+          [
+            "Elokuussa äitini kuoli.",
+            "Hänelläkin oli tilaus, ja se piti lopettaa.",
+            "Kirjoitin lyhyesti, mistä oli kyse, sillä pitkiin selityksiin en juuri silloin pystynyt.",
+            "Samassa ikkunassa sama iloinen kone kysyi, miksi äitini oli tyytymätön, ja tarjosi hänelle kolmea kuukautta puoleen hintaan.",
+            "Luin viestin kaksi kertaa, ennen kuin uskoin, että siinä todella luki niin."
+          ],
+          [
+            "Yrityksillä on hyvät syyt käyttää koneita.",
+            "Asiakkaan ei tarvitse odottaa aamua, eikä kukaan halua vastata samaan kysymykseen sataa kertaa päivässä.",
+            "Yövuorosta tuleva saa vastauksen silloin, kun hänellä on aikaa kysyä, ja sekin on hyvää palvelua.",
+            "Kun asia on tavallinen, suurin osa meistä ei edes huomaa eroa.",
+            "Minäkään en kesällä miettinyt, kuka tai mikä osoitteeni oikeastaan muutti."
+          ],
+          [
+            "Elämä ei kuitenkaan aina ole tavallista.",
+            "Kun vastasin koneelle, että äitini on kuollut, se neuvoi minua yrittämään myöhemmin uudelleen.",
+            "Yritin illalla, ja vastaus oli täsmälleen sama.",
+            "Puhelinnumeroa etsin puoli tuntia, ja löysin sen lopulta tilausehtojen viimeiseltä sivulta.",
+            "Nainen, joka vastasi, sanoi ensin: ”Otan osaa.”",
+            "Se on lyhyt lause, eikä se ratkaissut mitään, mutta sen jälkeen jaksoin etsiä asiakasnumeron.",
+            "Sitten hän hoiti asian kahdessa minuutissa.",
+            "En muista hänen nimeään, mutta äänen muistan yhä."
+          ],
+          [
+            "Ehdotukseni on halpa.",
+            "En pyydä, että puhelinpalveluun palkataan sata uutta ihmistä.",
+            "Antakaa koneen hoitaa osoitteet, mutta laittakaa jokaiseen ikkunaan näkyvä nappi, josta pääsee ihmisen luo.",
+            "Sitä ei tarvita usein.",
+            "Mutta kun sitä tarvitaan, sitä tarvitaan heti."
+          ]
+        ],
+        "questions": [
+          {
+            "kind": "role",
+            "fi": "Miksi kirjoittaja kertoo ensin muutostaan?",
+            "options_fi": [
+              "osoittaakseen, että tavallinenkin asia vie koneelta aikaa",
+              "osoittaakseen, että kone oli jo silloin epäystävällinen",
+              "osoittaakseen, että kone hoitaa helpon asian hyvin"
+            ],
+            "correct_index": 2,
+            "why_uk": "Перша історія закінчується схваленням: «Niin sen pitääkin olla». Отже, далі критикує не ворог машин.",
+            "evidence_fi": "Niin sen pitääkin olla."
+          },
+          {
+            "kind": "infer",
+            "fi": "Miten kone epäonnistui?",
+            "options_fi": [
+              "Se ei ymmärtänyt, miksi tilaus lopetettiin.",
+              "Se ohjasi asiakkaan väärään palveluun.",
+              "Se käytti epäkohteliaita sanoja."
+            ],
+            "correct_index": 0,
+            "why_uk": "Машина була чемна й навіть запропонувала знижку. Але вона питає, чим незадоволена людина, яка померла.",
+            "evidence_fi": "Samassa ikkunassa sama iloinen kone kysyi, miksi äitini oli tyytymätön, ja tarjosi hänelle kolmea kuukautta puoleen hintaan."
+          },
+          {
+            "kind": "tone",
+            "fi": "Mitä kirjoittaja arvostaa puhelimeen vastanneessa naisessa?",
+            "options_fi": [
+              "Hän pahoitteli virhettä.",
+              "Hän osoitti ensin myötätuntoa.",
+              "Hän muisti asiakkaan entuudestaan."
+            ],
+            "correct_index": 1,
+            "why_uk": "Спершу слова співчуття, потім справа. Цей порядок і протиставлено машині.",
+            "evidence_fi": "Nainen, joka vastasi, sanoi ensin: ”Otan osaa.”"
+          },
+          {
+            "kind": "link",
+            "fi": "Mitä ei lopun mukaan tarvita usein?",
+            "options_fi": [
+              "koneen neuvoja",
+              "yhteyttä ihmiseen",
+              "uusia työntekijöitä"
+            ],
+            "correct_index": 1,
+            "why_uk": "«Sitä» вказує на кнопку, що веде до людини, з попереднього речення.",
+            "evidence_fi": "Sitä ei tarvita usein."
+          },
+          {
+            "kind": "main",
+            "fi": "Mitä kirjoittaja vaatii yrityksiltä?",
+            "options_fi": [
+              "Puhelin on parempi kuin kone helpoissakin asioissa.",
+              "Kone riittää, kunhan se oppii kohteliaammaksi.",
+              "Koneen rinnalla pitää olla tie ihmisen luo."
+            ],
+            "correct_index": 2,
+            "why_uk": "З простими справами машина й так упоралася, а чемною вона вже була. Потрібна лише видна кнопка, що веде до людини.",
+            "evidence_fi": "Antakaa koneen hoitaa osoitteet, mutta laittakaa jokaiseen ikkunaan näkyvä nappi, josta pääsee ihmisen luo."
+          }
+        ],
+        "glosses": [
+          {
+            "term_fi": "tyytymätön",
+            "gloss_uk": "незадоволена",
+            "base_uk": "tyytymätön — незадоволений"
+          },
+          {
+            "term_fi": "tilausehtojen",
+            "gloss_uk": "умов передплати",
+            "base_uk": "tilausehdot — умови замовлення, передплати"
+          },
+          {
+            "term_fi": "Otan osaa",
+            "gloss_uk": "співчуваю",
+            "base_uk": "ottaa osaa — співчувати (у горі)"
+          },
+          {
+            "term_fi": "näkyvä",
+            "gloss_uk": "помітна",
+            "base_uk": "näkyvä — видимий, помітний"
+          }
+        ],
+        "moves": [
+          {
+            "uk": "Розповідає про випадок, коли все вдалося",
+            "cue_fi": "Niin sen pitääkin olla",
+            "shows_uk": "автор погоджується з таким порядком"
+          },
+          {
+            "uk": "Розповідає про випадок, коли те саме не спрацювало",
+            "cue_fi": "Samassa ikkunassa sama iloinen kone",
+            "shows_uk": "двічі «той самий»: ситуація інша, а машина не змінилася"
+          },
+          {
+            "uk": "Визнає, що компанії мають рацію",
+            "cue_fi": "hyvät syyt",
+            "shows_uk": "спершу визнано доводи іншого боку"
+          },
+          {
+            "uk": "Показує, чого машині бракує",
+            "cue_fi": "ei kuitenkaan",
+            "shows_uk": "думка повертає в інший бік"
+          },
+          {
+            "uk": "Пропонує, що зробити",
+            "cue_fi": "Ehdotukseni on halpa",
+            "shows_uk": "пропозицію названо прямо"
+          }
+        ],
+        "extra_move_uk": "Рахує, скільки компанія заощадила на машині",
+        "own": {
+          "model_fi": "Kirjoittaja hyväksyy sen, että kone hoitaa helpot asiat. Vaikeassa tilanteessa kone ei kuitenkaan ymmärrä ihmistä, ja siksi yhteys työntekijään pitää löytyä heti. Olen samaa mieltä, koska olen itsekin etsinyt puhelinnumeroa turhaan.",
+          "need_uk": [
+            "що прості справи можна лишити машині",
+            "навіщо потрібна людина: важка чи незвичайна ситуація",
+            "твоя думка одним реченням"
+          ]
+        }
+      },
+      "delayed_check": {
+        "title_fi": "Kortti, joka tuntee naapurini",
+        "from_fi": "Lukijan mielipide",
+        "scene_uk": "Лист читача про картку постійного покупця",
+        "paragraphs_fi": [
+          [
+            "Kassalla minulta kysytään joka kerta, onko minulla kanta-asiakaskorttia.",
+            "Ei ole.",
+            "Myyjä katsoo minua silloin vähän surullisesti, kuin olisin unohtanut lompakkoni kotiin.",
+            "Takanani joku kaivaa jo omaansa esille."
+          ],
+          [
+            "Kortista on hyötyä, sitä en kiellä.",
+            "Naapurini laski, että hän säästi viime vuonna melkein kaksisataa euroa, ja lapsiperheelle se on iso raha.",
+            "Hän suunnittelee viikon ruoat tarjousten mukaan ja tietää, minä päivänä juusto on halvinta.",
+            "Kortin avulla kauppa voi myös varoittaa nopeasti, jos jokin tuote on vaarallinen.",
+            "Minulle kukaan ei soittaisi."
+          ],
+          [
+            "Hinnasta sen sijaan puhutaan vähän.",
+            "Naapurini maksaa alennuksensa tiedolla: kauppa tietää, milloin hän laihduttaa ja milloin rahat ovat lopussa.",
+            "Kukaan ei ole varastanut näitä tietoja, vaan hän on antanut ne itse, ostos kerrallaan.",
+            "Kun kysyin, häiritseekö se häntä, hän nauroi ja sanoi, ettei hänellä ole mitään salattavaa.",
+            "Seuraavalla viikolla hän sai tarjouksen melatoniinista, jota oli ostanut kerran.",
+            "Silloin hän ei enää nauranut."
+          ],
+          [
+            "En neuvo ketään heittämään korttia pois.",
+            "Jokainen laskee itse, mikä omassa elämässä on kallista ja mikä halpaa.",
+            "Kannattaa vain muistaa, ettei alennus ole lahja.",
+            "Siitä maksetaan, vaikka hintaa ei lue missään.",
+            "Minä maksan maidostani muutaman sentin enemmän ja pidän päänsärkyni omana tietonani."
+          ]
+        ],
+        "questions": [
+          {
+            "kind": "tone",
+            "fi": "Millä tavalla kirjoittaja kuvaa hetkeä kassalla?",
+            "options_fi": [
+              "leikillisesti",
+              "syyllisyyttä tuntien",
+              "ylpeillen"
+            ],
+            "correct_index": 0,
+            "why_uk": "Порівняння із забутим удома гаманцем жартівливе: насправді нічого сумного не сталося.",
+            "evidence_fi": "Myyjä katsoo minua silloin vähän surullisesti, kuin olisin unohtanut lompakkoni kotiin."
+          },
+          {
+            "kind": "role",
+            "fi": "Miksi kirjoittaja mainitsee naapurin säästöt?",
+            "options_fi": [
+              "kertoakseen, miksi hän harkitsee korttia itsekin",
+              "osoittaakseen, että naapuri liioittelee",
+              "myöntääkseen, että kortista on todellista hyötyä"
+            ],
+            "correct_index": 2,
+            "why_uk": "Спершу автор чесно називає користь: «sitä en kiellä». Лише потім іде заперечення.",
+            "evidence_fi": "Naapurini laski, että hän säästi viime vuonna melkein kaksisataa euroa, ja lapsiperheelle se on iso raha."
+          },
+          {
+            "kind": "link",
+            "fi": "Mitä ”hinta” tässä tekstissä tarkoittaa?",
+            "options_fi": [
+              "asiakkaan tietoja",
+              "kalliimpaa ruokaa muille",
+              "kortin vuosimaksua"
+            ],
+            "correct_index": 0,
+            "why_uk": "Наступне речення пояснює: сусід платить за знижку відомостями про себе.",
+            "evidence_fi": "Naapurini maksaa alennuksensa tiedolla: kauppa tietää, milloin hän laihduttaa ja milloin rahat ovat lopussa."
+          },
+          {
+            "kind": "infer",
+            "fi": "Miksi naapuri lakkasi nauramasta?",
+            "options_fi": [
+              "Hän huomasi, miten paljon hänestä tiedetään.",
+              "Hän huomasi, että tarjous oli muita kalliimpi.",
+              "Hän sai tarjouksen, joka kuului toiselle."
+            ],
+            "correct_index": 0,
+            "why_uk": "Пропозиція купити мелатонін показала йому, що магазин знає про його здоров'я. Прямо цього не сказано.",
+            "evidence_fi": "Seuraavalla viikolla hän sai tarjouksen melatoniinista, jota oli ostanut kerran."
+          },
+          {
+            "kind": "main",
+            "fi": "Mikä on tekstin pääajatus?",
+            "options_fi": [
+              "Alennus saa ostamaan enemmän kuin tarvitsee.",
+              "Alennuksesta maksetaan omilla tiedoilla.",
+              "Alennuksen maksavat lopulta muut asiakkaat."
+            ],
+            "correct_index": 1,
+            "why_uk": "Про зайві покупки й про чужі гроші тут не йдеться. Платять відомостями про себе: «Naapurini maksaa alennuksensa tiedolla».",
+            "evidence_fi": "Kannattaa vain muistaa, ettei alennus ole lahja."
+          }
+        ],
+        "glosses": [
+          {
+            "term_fi": "kanta-asiakaskorttia",
+            "gloss_uk": "картки постійного покупця",
+            "base_uk": "kanta-asiakaskortti — картка постійного покупця"
+          },
+          {
+            "term_fi": "laihduttaa",
+            "gloss_uk": "худне",
+            "base_uk": "laihduttaa — худнути (навмисно)"
+          },
+          {
+            "term_fi": "salattavaa",
+            "gloss_uk": "чого приховувати",
+            "base_uk": "salata — приховувати"
+          },
+          {
+            "term_fi": "päänsärkyni",
+            "gloss_uk": "свій головний біль",
+            "base_uk": "päänsärky — головний біль"
+          }
+        ]
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-ajatus",
+        "content_hash": "sha256:f2395213fc4a90ad0896e697861ac8a3d849e4f35c68eed55839d6a3120a1412"
+      }
+    },
+    {
+      "id": "ak-talkoot",
+      "skill": "reading",
+      "level": "B2.1",
+      "title_uk": "Подвір'я, на яке ніхто не вийшов",
+      "first": {
+        "title_fi": "Kolmekymmentä haravaa ja viisi ihmistä",
+        "from_fi": "Taloyhtiön lehti, puheenjohtajan palsta",
+        "scene_uk": "Газета житлового товариства: чому на весняне прибирання подвір'я майже ніхто не прийшов",
+        "paragraphs_fi": [
+          [
+            "Toukokuun ensimmäisenä lauantaina taloyhtiömme pihalla oli kolmekymmentä haravaa ja viisi ihmistä.",
+            "Yksi heistä oli tullut väärään taloon.",
+            "Makkaraa riitti.",
+            "Aurinko paistoi, grilli oli kuuma, ja kahvia oli keitetty kahteen suureen termoskannuun.",
+            "Keräsimme lehdet kahdessa tunnissa ja istuimme sitten penkeillä katsomassa muiden ikkunoita."
+          ],
+          [
+            "Vielä kymmenen vuotta sitten piha oli talkoopäivänä täynnä.",
+            "Lapset kuljettivat lehtiä kottikärryillä, ja joku toi aina liikaa pullaa.",
+            "Nyt monet asuvat talossa vain vuoden tai kaksi, ja moni on töissä myös lauantaisin.",
+            "Keväällä kutsu laitettiin jokaiseen postiluukkuun, mutta vastauksia tuli kolme.",
+            "Hallitus löysi helpon ratkaisun: ensi vuonna haravoinnin tekee yritys, ja jokainen maksaa siitä muutaman euron kuukaudessa."
+          ],
+          [
+            "Päätös on järkevä.",
+            "Piha tulee siistiksi, kukaan ei satuta selkäänsä, eikä kenenkään tarvitse keksiä, miksi juuri silloin on pakko lähteä mökille.",
+            "Hintakin on kohtuullinen, kun sen jakaa sadan asunnon kesken.",
+            "Äänestin itsekin päätöksen puolesta."
+          ],
+          [
+            "Silti minusta tuntuu, että myimme jotakin halvalla.",
+            "Talkoissa tutustuin aikoinaan Railaan, joka nykyään kastelee kukkani, ja Samiriin, jolta saan lainata poraa.",
+            "Kummankaan kanssa en olisi tullut puhuneeksi hississä, sillä siellä meillä on tapana katsoa numeroita.",
+            "Yritys vie lehdet, mutta se ei esittele naapureita toisilleen.",
+            "Kun hana alkaa vuotaa sunnuntaina, tarvitsen jonkun, jonka ovikelloa uskallan soittaa."
+          ],
+          [
+            "Siksi ehdotan, että pidämme toukokuun lauantain mutta jätämme haravat varastoon.",
+            "Grilli on kuuma kello kaksitoista, eikä ohjelmaa ole.",
+            "Mukaan saa tulla viideksi minuutiksi tai koko iltapäiväksi, eikä kukaan merkitse nimiä listaan.",
+            "Jos paikalle tulee viisi ihmistä, heitä on yhtä monta kuin tänä vuonna.",
+            "Toivottavasti kaikki osaavat tällä kertaa oikeaan taloon."
+          ]
+        ],
+        "questions": [
+          {
+            "kind": "infer",
+            "fi": "Mitä mökkimatkoista voi päätellä?",
+            "options_fi": [
+              "Ne olivat usein tekosyitä.",
+              "Ne alkoivat yleensä toukokuussa.",
+              "Ne maksoivat enemmän kuin talkoot."
+            ],
+            "correct_index": 0,
+            "why_uk": "«Keksiä» означає «вигадати». Тож поїздка на дачу часто була лише відмовкою.",
+            "evidence_fi": "Piha tulee siistiksi, kukaan ei satuta selkäänsä, eikä kenenkään tarvitse keksiä, miksi juuri silloin on pakko lähteä mökille."
+          },
+          {
+            "kind": "tone",
+            "fi": "Miten kirjoittaja suhtautuu hallituksen päätökseen?",
+            "options_fi": [
+              "Hän hyväksyy sen mutta pelkää kuluja.",
+              "Hän hyväksyy sen mutta on haikea.",
+              "Hän vastustaa sitä mutta vaikenee."
+            ],
+            "correct_index": 1,
+            "why_uk": "Автор голосує «за» і вважає ціну помірною, але додає «Silti…»: щось від цього втрачено.",
+            "evidence_fi": "Silti minusta tuntuu, että myimme jotakin halvalla."
+          },
+          {
+            "kind": "link",
+            "fi": "Mitä kirjoittajan mukaan myytiin halvalla?",
+            "options_fi": [
+              "asukkaiden vapaus päättää",
+              "tapa tutustua naapureihin",
+              "talon yhteinen piha"
+            ],
+            "correct_index": 1,
+            "why_uk": "Далі пояснено, що саме: на толоці люди знайомилися. Йдеться не про речі.",
+            "evidence_fi": "Yritys vie lehdet, mutta se ei esittele naapureita toisilleen."
+          },
+          {
+            "kind": "role",
+            "fi": "Miksi tekstissä puhutaan Railasta ja Samirista?",
+            "options_fi": [
+              "osoituksena siitä, mitä yhteinen työ antoi",
+              "osoituksena siitä, ketkä yhä tulevat talkoisiin",
+              "osoituksena siitä, että palveluksista pitää maksaa"
+            ],
+            "correct_index": 0,
+            "why_uk": "Обоє — приклад того, що дала спільна праця: Райла поливає квіти, Самір позичає авторові дриль.",
+            "evidence_fi": "Talkoissa tutustuin aikoinaan Railaan, joka nykyään kastelee kukkani, ja Samiriin, jolta saan lainata poraa."
+          },
+          {
+            "kind": "main",
+            "fi": "Mitä kirjoittaja ehdottaa?",
+            "options_fi": [
+              "Tavataan pihalla, vaikka työn tekee yritys.",
+              "Pidetään talkoot, kun useampi on kotona.",
+              "Haravoidaan itse ja jätetään yritys pois."
+            ],
+            "correct_index": 0,
+            "why_uk": "Граблі лишаються в коморі, а зустріч усе одно відбудеться.",
+            "evidence_fi": "Siksi ehdotan, että pidämme toukokuun lauantain mutta jätämme haravat varastoon."
+          }
+        ],
+        "glosses": [
+          {
+            "term_fi": "haravaa",
+            "gloss_uk": "граблів",
+            "base_uk": "harava — граблі"
+          },
+          {
+            "term_fi": "talkoopäivänä",
+            "gloss_uk": "у день толоки",
+            "base_uk": "talkoot — толока, спільна безоплатна праця"
+          },
+          {
+            "term_fi": "satuta",
+            "gloss_uk": "не пошкодить",
+            "base_uk": "satuttaa — поранити, пошкодити"
+          },
+          {
+            "term_fi": "poraa",
+            "gloss_uk": "дриль",
+            "base_uk": "pora — дриль, свердло"
+          },
+          {
+            "term_fi": "aikoinaan",
+            "gloss_uk": "свого часу"
+          }
+        ],
+        "moves": [
+          {
+            "uk": "Починає зі смішної картини невдачі",
+            "cue_fi": "kolmekymmentä haravaa ja viisi ihmistä",
+            "shows_uk": "два числа поряд уже все кажуть"
+          },
+          {
+            "uk": "Пояснює, чому стало інакше, і що вирішено",
+            "cue_fi": "Vielä kymmenen vuotta sitten",
+            "shows_uk": "порівняно «тоді» й «тепер»"
+          },
+          {
+            "uk": "Погоджується з рішенням",
+            "cue_fi": "Päätös on järkevä",
+            "shows_uk": "згоду названо прямо, далі йдуть причини"
+          },
+          {
+            "uk": "Називає те, що втрачено",
+            "cue_fi": "Silti minusta tuntuu",
+            "shows_uk": "«Silti» — «і все ж»: згода була неповною"
+          },
+          {
+            "uk": "Пропонує зробити трохи інакше",
+            "cue_fi": "Siksi ehdotan",
+            "shows_uk": "висновок із попереднього абзацу"
+          }
+        ],
+        "extra_move_uk": "Скаржиться на роботу фірми",
+        "own": {
+          "model_fi": "Kirjoittajan mielestä on järkevää, että yritys haravoi pihan. Talkoissa naapurit kuitenkin tutustuivat toisiinsa, ja siksi hän haluaa säilyttää yhteisen päivän ilman työtä. Minusta ehdotus on hyvä, koska en itse tunne naapureitani.",
+          "need_uk": [
+            "що автор погоджується з рішенням",
+            "що втрачено і що він пропонує",
+            "твоя думка одним реченням"
+          ]
+        }
+      },
+      "delayed_check": {
+        "title_fi": "Pyörät, joilla kukaan ei aja",
+        "from_fi": "Kaupunginosalehti, asukkaan palsta",
+        "scene_uk": "Районна газета: мешканець пише про старі велосипеди в підвалі будинку",
+        "paragraphs_fi": [
+          [
+            "Talomme pyörävarasto on täynnä, mutta pyöräilijöitä talossa on kolme.",
+            "Loput pyörät seisovat samassa paikassa vuodesta toiseen, renkaat tyhjinä ja ketjut ruosteessa.",
+            "Se, joka haluaa ulos omallaan, joutuu ensin siirtämään neljä muuta."
+          ],
+          [
+            "Keväällä hallitus pyysi jokaista kiinnittämään pyöräänsä nimilapun.",
+            "Pyörät, joissa ei olisi lappua kesäkuussa, vietäisiin kierrätykseen.",
+            "Asiasta kerrottiin rappukäytävässä, sähköpostilla ja vielä hississä.",
+            "Ajattelin, että nyt varasto viimein tyhjenee.",
+            "Kesäkuussa jokaisessa pyörässä oli lappu.",
+            "Osa lapuista oli jopa päällystetty muovilla sateen varalta, vaikka varasto on sisällä."
+          ],
+          [
+            "En naura naapureilleni, sillä yksi lapuista on minun.",
+            "Sillä pyörällä opetin tyttäreni ajamaan, ja hän on nyt kolmekymmentäkaksi.",
+            "Satula on haljennut, ja toinen poljin puuttuu.",
+            "Järki sanoo, että pyörä on romua.",
+            "Järki ei kuitenkaan ollut mukana, kun kirjoitin lappuun nimeni."
+          ],
+          [
+            "Ehkä meiltä kysyttiin väärin.",
+            "Lappu ei maksanut mitään, eikä se vaatinut päätöstä.",
+            "Jos olisi kysytty, kuka ajaa pyörällään tänä kesänä, vastaus olisi ollut kolme.",
+            "Kun kysytään, kuka haluaa luopua omastaan, vastaus on aina: joku muu.",
+            "Olen huomannut saman vaatekaapilla ja kirjahyllyllä.",
+            "Syksyllä vien pyöräni korjattavaksi ja annan sen tyttärenpojalleni.",
+            "Siihen asti se vie tilaa niin kuin muidenkin."
+          ]
+        ],
+        "questions": [
+          {
+            "kind": "infer",
+            "fi": "Mitä kesäkuun laput kertovat?",
+            "options_fi": [
+              "Moni oli ymmärtänyt pyynnön väärin.",
+              "Pyörät haluttiin pitää, vaikka niitä ei käytetty.",
+              "Moni aikoi aloittaa pyöräilyn uudelleen."
+            ],
+            "correct_index": 1,
+            "why_uk": "Їздять лише троє, а підписано всі: отже, річ не в їзді. Просто ніхто не захотів віддати свій велосипед.",
+            "evidence_fi": "Kesäkuussa jokaisessa pyörässä oli lappu."
+          },
+          {
+            "kind": "tone",
+            "fi": "Miten kirjoittaja puhuu itsestään?",
+            "options_fi": [
+              "Hän häpeää, ettei korjannut pyörää ajoissa.",
+              "Hän pitää itseään muita järkevämpänä.",
+              "Hän myöntää olevansa kuin muut."
+            ],
+            "correct_index": 2,
+            "why_uk": "З сусідів автор не сміється, бо один із папірців — його власний.",
+            "evidence_fi": "En naura naapureilleni, sillä yksi lapuista on minun."
+          },
+          {
+            "kind": "link",
+            "fi": "Mitä kirjoittaja tarkoittaa, kun hän sanoo, ettei järki ollut mukana?",
+            "options_fi": [
+              "Hän totteli muita.",
+              "Hän seurasi tunnettaan.",
+              "Hän toimi kiireessä."
+            ],
+            "correct_index": 1,
+            "why_uk": "Поряд пояснено, чим дорогий велосипед: на ньому вчилася їздити донька.",
+            "evidence_fi": "Järki ei kuitenkaan ollut mukana, kun kirjoitin lappuun nimeni."
+          },
+          {
+            "kind": "role",
+            "fi": "Miksi kirjoittaja keksii uusia kysymyksiä?",
+            "options_fi": [
+              "näyttääkseen, että hallitus unohti kertoa syyn",
+              "näyttääkseen, että kysymys ohjaa vastausta",
+              "näyttääkseen, että pyöräilijöitä on enemmän"
+            ],
+            "correct_index": 1,
+            "why_uk": "Два запитання про ті самі велосипеди дають зовсім різні відповіді.",
+            "evidence_fi": "Jos olisi kysytty, kuka ajaa pyörällään tänä kesänä, vastaus olisi ollut kolme."
+          },
+          {
+            "kind": "main",
+            "fi": "Mistä teksti pohjimmiltaan kertoo?",
+            "options_fi": [
+              "Yhteisistä säännöistä pitää kertoa selvemmin.",
+              "Harrastuksen voi aloittaa uudelleen.",
+              "Omasta tavarasta on vaikea luopua."
+            ],
+            "correct_index": 2,
+            "why_uk": "Прохання всі зрозуміли, а їздити більше ніхто не став. Велосипеди — лише приклад: ніхто не хоче розлучатися зі своїм.",
+            "evidence_fi": "Kun kysytään, kuka haluaa luopua omastaan, vastaus on aina: joku muu."
+          }
+        ],
+        "glosses": [
+          {
+            "term_fi": "ruosteessa",
+            "gloss_uk": "іржаві",
+            "base_uk": "ruoste — іржа"
+          },
+          {
+            "term_fi": "nimilapun",
+            "gloss_uk": "папірець з іменем",
+            "base_uk": "nimilappu — ярлик з іменем"
+          },
+          {
+            "term_fi": "romua",
+            "gloss_uk": "брухт",
+            "base_uk": "romu — мотлох, брухт"
+          },
+          {
+            "term_fi": "luopua",
+            "gloss_uk": "відмовитися",
+            "base_uk": "luopua — відмовитися (jostakin)"
+          }
+        ]
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-ajatus",
+        "content_hash": "sha256:81eb015c21aac8b2393b5b803f951f7ff974e3f729fb3472cd9c9bdc16b7d725"
+      }
+    },
+    {
+      "id": "ak-unikello",
+      "skill": "reading",
+      "level": "B2.1",
+      "title_uk": "Годинник знає, як ти спав(ла)",
+      "first": {
+        "title_fi": "Kello tietää, miten nukuin",
+        "from_fi": "Kolumni, terveyslehti",
+        "scene_uk": "Колонка в журналі про здоров'я: пристрої, що вимірюють сон",
+        "paragraphs_fi": [
+          [
+            "Heräsin eilen virkeänä.",
+            "Linnut lauloivat, kahvi tuoksui, ja ehdin jo suunnitella pitkää lenkkiä.",
+            "Sitten katsoin kelloani, ja se kertoi, että olin nukkunut huonosti.",
+            "Loppupäivän olin väsynyt.",
+            "Lenkki jäi tekemättä."
+          ],
+          [
+            "Unta mittaava laite on nykyään monella tuttavallani.",
+            "Se laskee, kuinka kauan nukumme ja kuinka usein heräämme.",
+            "Jotkin laitteet kertovat myös, milloin kannattaisi juoda päivän viimeinen kahvi tai sulkea televisio.",
+            "Aamulla ruudulla on numero, ja numeroita vertaillaan töissä kahvipöydässä.",
+            "Yksi oli nukkunut kahdeksankymmenen pisteen edestä, toinen vain kuudenkymmenen, ja jälkimmäiselle haettiin kahvia.",
+            "Palkintoja ei vielä jaeta."
+          ],
+          [
+            "Unta tutkivan ystäväni mukaan laitteista voi olla apua.",
+            "Jos numero on huono monta viikkoa, se voi olla syy mennä lääkäriin.",
+            "Lääkäri ei hoida numeroa, mutta sen avulla keskustelu pääsee nopeammin alkuun.",
+            "Itsekin menen nykyään aikaisemmin nukkumaan, koska kello muistuttaa siitä.",
+            "Ennen istuin helposti puoleenyöhön asti lukemassa uutisia, joita en aamulla enää muistanut."
+          ],
+          [
+            "Ongelma alkaa, kun uskomme numeroa enemmän kuin itseämme.",
+            "Ystäväni tapaa työssään ihmisiä, jotka ennen nukkuivat hyvin mutta valvovat nyt, koska he pelkäävät saavansa huonon tuloksen.",
+            "He makaavat pimeässä ja laskevat, montako tuntia on vielä jäljellä.",
+            "Mitä enemmän he yrittävät, sitä huonommin uni tulee.",
+            "Uni on siitä hankala harrastus, että siinä ei voi harjoitella kovemmin."
+          ],
+          [
+            "En ole heittänyt kelloa pois.",
+            "Se näyttää yhä ajan, ja siinä se on erittäin hyvä.",
+            "Olen kuitenkin muuttanut järjestystä: ensin kysyn itseltäni, miltä minusta tuntuu, ja vasta kahvin jälkeen katson, mitä mieltä kello on.",
+            "Useimmiten olemme samaa mieltä.",
+            "Kun emme ole, luotan siihen, joka on oikeasti nukkunut."
+          ]
+        ],
+        "questions": [
+          {
+            "kind": "infer",
+            "fi": "Miksi kirjoittaja oli väsynyt loppupäivän?",
+            "options_fi": [
+              "Hän oli nähnyt kellonsa tuloksen.",
+              "Hän oli mennyt nukkumaan liian myöhään.",
+              "Hän oli herännyt yöllä monta kertaa."
+            ],
+            "correct_index": 0,
+            "why_uk": "Зранку людина почувалася бадьорою, а втома прийшла після числа на екрані. Що було вночі, не сказано.",
+            "evidence_fi": "Sitten katsoin kelloani, ja se kertoi, että olin nukkunut huonosti."
+          },
+          {
+            "kind": "tone",
+            "fi": "Miltä kahvipöydän keskustelu kirjoittajasta näyttää?",
+            "options_fi": [
+              "hyödylliseltä neuvonnalta",
+              "turhalta pelottelulta",
+              "hassulta kilpailulta"
+            ],
+            "correct_index": 2,
+            "why_uk": "«Нагород поки що не роздають» — жарт: люди змагаються, хто краще спить.",
+            "evidence_fi": "Palkintoja ei vielä jaeta."
+          },
+          {
+            "kind": "role",
+            "fi": "Mitä varten ystävä mainitaan ensimmäisen kerran?",
+            "options_fi": [
+              "Hänen avullaan selitetään, miksi uni on tärkeää.",
+              "Hänen avullaan osoitetaan mittausten virheet.",
+              "Hänen avullaan kerrotaan laitteiden hyvistä puolista."
+            ],
+            "correct_index": 2,
+            "why_uk": "Спершу фахова думка на користь пристроїв, і лише в наступному абзаці — проблема.",
+            "evidence_fi": "Unta tutkivan ystäväni mukaan laitteista voi olla apua."
+          },
+          {
+            "kind": "link",
+            "fi": "Keneen tai mihin sanat ”oikeasti nukkunut” viittaavat?",
+            "options_fi": [
+              "kirjoittajan kelloon",
+              "kirjoittajaan itseensä",
+              "kirjoittajan ystävään"
+            ],
+            "correct_index": 1,
+            "why_uk": "Годинник лише рахує. Спала людина, тож останнє слово за нею.",
+            "evidence_fi": "Kun emme ole, luotan siihen, joka on oikeasti nukkunut."
+          },
+          {
+            "kind": "main",
+            "fi": "Mikä on tekstin pääajatus?",
+            "options_fi": [
+              "Mittarin lukuihin ei voi luottaa, koska ne ovat epätarkkoja.",
+              "Mittari auttaa, kun sen ohjeita noudattaa joka ilta.",
+              "Omaa oloa kannattaa kuunnella ennen kuin katsoo mittaria."
+            ],
+            "correct_index": 2,
+            "why_uk": "Числа названо корисними, і про їхні похибки не йдеться. Годинник лишається, але міняється порядок: спершу власне відчуття, потім число.",
+            "evidence_fi": "Olen kuitenkin muuttanut järjestystä: ensin kysyn itseltäni, miltä minusta tuntuu, ja vasta kahvin jälkeen katson, mitä mieltä kello on."
+          }
+        ],
+        "glosses": [
+          {
+            "term_fi": "virkeänä",
+            "gloss_uk": "бадьорим",
+            "base_uk": "virkeä — бадьорий"
+          },
+          {
+            "term_fi": "ruudulla",
+            "gloss_uk": "на екрані",
+            "base_uk": "ruutu — екран; клітинка"
+          },
+          {
+            "term_fi": "valvovat",
+            "gloss_uk": "не сплять",
+            "base_uk": "valvoa — не спати"
+          },
+          {
+            "term_fi": "hankala",
+            "gloss_uk": "незручне, складне",
+            "base_uk": "hankala — складний, незручний"
+          }
+        ],
+        "moves": [
+          {
+            "uk": "Починає з випадку, який змушує усміхнутися",
+            "cue_fi": "Loppupäivän olin väsynyt",
+            "shows_uk": "коротке речення без пояснення: висновок робиш ти"
+          },
+          {
+            "uk": "Описує, як це виглядає довкола",
+            "cue_fi": "nykyään monella tuttavallani",
+            "shows_uk": "від власного випадку до багатьох людей"
+          },
+          {
+            "uk": "Називає користь",
+            "cue_fi": "voi olla apua",
+            "shows_uk": "обережна згода"
+          },
+          {
+            "uk": "Показує, коли користь стає шкодою",
+            "cue_fi": "Ongelma alkaa, kun",
+            "shows_uk": "межу названо прямо"
+          },
+          {
+            "uk": "Каже, як чинить тепер",
+            "cue_fi": "Olen kuitenkin muuttanut",
+            "shows_uk": "не відмова, а інший порядок"
+          }
+        ],
+        "extra_move_uk": "Пояснює, скільки годин треба спати",
+        "own": {
+          "model_fi": "Kirjoittajan mielestä unta mittaavasta kellosta voi olla hyötyä, mutta numeroon ei pidä uskoa sokeasti. Jotkut alkavat valvoa, koska he pelkäävät huonoa tulosta. Olen samaa mieltä: jos tunnen itseni virkeäksi, en tarvitse konetta kertomaan, miten nukuin.",
+          "need_uk": [
+            "що від пристрою може бути користь",
+            "у чому небезпека: числу вірять більше, ніж собі",
+            "твоя думка одним реченням"
+          ]
+        }
+      },
+      "delayed_check": {
+        "title_fi": "Ihan hyvin, kiitos",
+        "from_fi": "Sairaanhoitajan blogi",
+        "scene_uk": "Блог медсестри чи медбрата: що люди кажуть і чого не кажуть на прийомі",
+        "paragraphs_fi": [
+          [
+            "Vastaanotolla kuulen joka päivä saman vastauksen.",
+            "Kysyn, miten menee, ja potilas sanoo: ”Ihan hyvin, kiitos.”",
+            "Ääni on reipas ja hymy leveä.",
+            "Sitten hän istuu tuolille niin varovasti, että minunkin selkääni sattuu."
+          ],
+          [
+            "Kiltti potilas ei halua olla vaivaksi.",
+            "Hän pyytää anteeksi, että tuli, ja kehuu ensin säätä ja uusia verhoja.",
+            "Hän tietää, että aikaa on vähän, ja kertoo tärkeimmän vasta ovella, takki päällä: ”Niin, ja rintaan vähän pistää.”",
+            "Silloin me molemmat istumme takaisin.",
+            "Siihen mennessä olemme puhuneet kymmenen minuuttia vain polvesta."
+          ],
+          [
+            "Ymmärrän, mistä tämä tulee.",
+            "Monelle on opetettu, ettei pidä valittaa, ja jonossa on aina joku, jolla on pahempi vaiva.",
+            "Oma äitini kertoi kipeästä ranteestaan vasta, kun ihmettelin, miksi hän kaatoi kahvia vasemmalla kädellä.",
+            "Kohteliaisuus on kaunis tapa.",
+            "Vastaanotolla se voi olla vaarallinen."
+          ],
+          [
+            "Siksi olen muuttanut kysymystäni.",
+            "En enää kysy, miten menee, vaan mikä on vaikeinta juuri nyt.",
+            "Se tuntuu ehkä suoralta, mutta viidessä minuutissa ehdimme pidemmälle kuin ennen viidessätoista.",
+            "Joskus vastaus on polvi, joskus lasku, jota ei voi maksaa, ja joskus pitkä hiljaisuus.",
+            "Ja takki saa jäädä naulaan."
+          ]
+        ],
+        "questions": [
+          {
+            "kind": "infer",
+            "fi": "Mitä hoitaja huomaa, kun potilas istuu?",
+            "options_fi": [
+              "Potilaalla on kiire.",
+              "Potilasta jännittää.",
+              "Potilaalla on kipuja."
+            ],
+            "correct_index": 2,
+            "why_uk": "Людина каже «добре», а сідає дуже обережно: рухи суперечать словам.",
+            "evidence_fi": "Sitten hän istuu tuolille niin varovasti, että minunkin selkääni sattuu."
+          },
+          {
+            "kind": "link",
+            "fi": "Miksi molemmat istuvat takaisin?",
+            "options_fi": [
+              "Hoitajan pitää vielä kirjoittaa resepti.",
+              "Potilas mainitsee vakavan oireen.",
+              "Potilas haluaa jatkaa jutteluaan."
+            ],
+            "correct_index": 1,
+            "why_uk": "Коле в грудях — це може бути небезпечно, тож прийом починається наново.",
+            "evidence_fi": "Hän tietää, että aikaa on vähän, ja kertoo tärkeimmän vasta ovella, takki päällä: ”Niin, ja rintaan vähän pistää.”"
+          },
+          {
+            "kind": "role",
+            "fi": "Mikä on kolmannen kappaleen tehtävä?",
+            "options_fi": [
+              "Se osoittaa, että jonot ovat liian pitkiä.",
+              "Se neuvoo, miten vaivoista kerrotaan lyhyesti.",
+              "Se selittää, miksi vaivoista vaietaan."
+            ],
+            "correct_index": 2,
+            "why_uk": "Абзац називає причини: так навчили, і завжди є хтось, кому гірше.",
+            "evidence_fi": "Monelle on opetettu, ettei pidä valittaa, ja jonossa on aina joku, jolla on pahempi vaiva."
+          },
+          {
+            "kind": "tone",
+            "fi": "Miten kirjoittaja suhtautuu kiltteihin potilaisiin?",
+            "options_fi": [
+              "kunnioittaen mutta etäisesti",
+              "huvittuneesti mutta kärsimättömästi",
+              "lämpimästi mutta huolestuneena"
+            ],
+            "correct_index": 2,
+            "why_uk": "Ввічливість названо гарною звичкою, а поряд стоїть «небезпечна»: тепло й тривога разом.",
+            "evidence_fi": "Vastaanotolla se voi olla vaarallinen."
+          },
+          {
+            "kind": "main",
+            "fi": "Mitä kirjoittaja on oppinut?",
+            "options_fi": [
+              "Vaivat kannattaa kirjoittaa etukäteen muistiin.",
+              "Tarkka kysymys tuo tärkeimmän asian esiin.",
+              "Vastaanotolle pitäisi varata enemmän aikaa."
+            ],
+            "correct_index": 1,
+            "why_uk": "Більше часу автор не просить: за п'ять хвилин тепер дізнається більше, ніж раніше за п'ятнадцять. Змінилося лише запитання.",
+            "evidence_fi": "Se tuntuu ehkä suoralta, mutta viidessä minuutissa ehdimme pidemmälle kuin ennen viidessätoista."
+          }
+        ],
+        "glosses": [
+          {
+            "term_fi": "vaivaksi",
+            "gloss_uk": "тягарем",
+            "base_uk": "vaiva — клопіт; недуга"
+          },
+          {
+            "term_fi": "pistää",
+            "gloss_uk": "коле",
+            "base_uk": "pistää — колоти"
+          },
+          {
+            "term_fi": "valittaa",
+            "gloss_uk": "скаржитися",
+            "base_uk": "valittaa — скаржитися"
+          },
+          {
+            "term_fi": "naulaan",
+            "gloss_uk": "на вішаку",
+            "base_uk": "naula — цвях; гачок вішака"
+          }
+        ]
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-ajatus",
+        "content_hash": "sha256:c7bb07dd0034ceb7b9b1f93eed1d07b52545b387fed86e3da569d38b5d0d0484"
+      }
+    },
+    {
+      "id": "ak-niitty",
+      "skill": "reading",
+      "level": "B2.1",
+      "title_uk": "Подвір'я, яке не косять",
+      "first": {
+        "title_fi": "Naapurin mielestä olen laiska",
+        "from_fi": "Lukijan kirjoitus, puutarhalehti",
+        "scene_uk": "Допис читача в журналі про сад: чому трава на подвір'ї висока",
+        "paragraphs_fi": [
+          [
+            "Lakkasin kesäkuussa leikkaamasta nurmikkoani.",
+            "Naapurini Kauko on liian kohtelias sanoakseen mitään.",
+            "Kun juttelemme aidan yli, puhumme säästä, lapsenlapsista ja joskus auton renkaista.",
+            "Hän on kuitenkin tarjonnut minulle ruohonleikkuriaan jo kolme kertaa.",
+            "Viimeksi tankki oli valmiiksi täynnä."
+          ],
+          [
+            "Kyse ei ole laiskuudesta, vaikka myönnän, että lauantait ovat muuttuneet mukavammiksi.",
+            "Luin talvella, että perhosilla ja mehiläisillä on yhä vähemmän paikkoja, joissa kasvaa kukkia.",
+            "Lyhyt nurmikko on niille kuin tyhjä jääkaappi.",
+            "Siksi annoin ruohon kasvaa ja jäin katsomaan, mitä maasta nousee.",
+            "Ensin tuli voikukkia, sitten kissankelloja ja lopulta jotakin, jonka nimeä en vieläkään tiedä."
+          ],
+          [
+            "Kauko on toista mieltä, ja osittain hän on oikeassa.",
+            "Pitkässä heinässä viihtyvät myös punkit, ja lapsenlapset tarvitsevat paikan, jossa voi potkia palloa.",
+            "Yksi punkki löytyi heinäkuussa koiran korvan takaa.",
+            "Sitä paitsi siisti piha on monelle tapa näyttää, että täällä asuu ihminen, joka välittää."
+          ],
+          [
+            "Siksi tein kompromissin.",
+            "Pihan reunat saavat kasvaa vapaasti, mutta keskellä on pieni kenttä, ja sinne vie leikattu polku.",
+            "Reunat leikkaan kerran syksyllä, kun kukinta on ohi.",
+            "Polku on tärkeämpi kuin uskoin: siitä näkee, että villi reuna on suunniteltu eikä unohdettu.",
+            "Vieraat kulkevat polkua pitkin kentälle asti ja kehuvat kukkia, joita en ole itse istuttanut.",
+            "Kauko kysyi heti sinä iltana, kun polku oli valmis, mitä siemeniä olin käyttänyt."
+          ],
+          [
+            "En tiedä, pelastaako minun pihani yhtäkään perhosta.",
+            "Mutta jos joka toisella pihalla olisi muutama metri niittyä, kukkia riittäisi jo monelle.",
+            "Perhonen ei kysy, kenen nimi postilaatikossa lukee.",
+            "Kauko ei ole luvannut mitään.",
+            "Viime viikolla hänen leikkurinsa kuitenkin kiersi hyvin varovasti yhden päivänkakkaran."
+          ]
+        ],
+        "questions": [
+          {
+            "kind": "tone",
+            "fi": "Miten Kauko näyttää mielipiteensä?",
+            "options_fi": [
+              "avoimesti, pihasta huomauttamalla",
+              "epäsuorasti, apua tarjoamalla",
+              "vaivihkaa, muille valittamalla"
+            ],
+            "correct_index": 1,
+            "why_uk": "Він нічого не каже, але тричі пропонує косарку. Це ввічливий натяк.",
+            "evidence_fi": "Hän on kuitenkin tarjonnut minulle ruohonleikkuriaan jo kolme kertaa."
+          },
+          {
+            "kind": "link",
+            "fi": "Mihin ”siksi” viittaa lauseessa ”siksi annoin ruohon kasvaa”?",
+            "options_fi": [
+              "mukavampiin lauantaihin",
+              "hyönteisten vaikeuksiin",
+              "naapurin tarjoukseen"
+            ],
+            "correct_index": 1,
+            "why_uk": "Перед цим ідеться про комах: квітів дедалі менше, а коротка трава для них — порожній холодильник. Вільніші суботи — приємний наслідок, а не причина.",
+            "evidence_fi": "Luin talvella, että perhosilla ja mehiläisillä on yhä vähemmän paikkoja, joissa kasvaa kukkia."
+          },
+          {
+            "kind": "role",
+            "fi": "Miksi kirjoittaja kertoo leikatusta polusta?",
+            "options_fi": [
+              "Se osoittaa, että naapuri sai vaatimuksensa läpi.",
+              "Se osoittaa, että pihan hoito vie nyt vähemmän aikaa.",
+              "Se osoittaa, että pihasta pidetään huolta."
+            ],
+            "correct_index": 2,
+            "why_uk": "За скошеною стежкою видно, що високу траву лишили навмисно. Це відповідь на закид у лінощах.",
+            "evidence_fi": "Polku on tärkeämpi kuin uskoin: siitä näkee, että villi reuna on suunniteltu eikä unohdettu."
+          },
+          {
+            "kind": "infer",
+            "fi": "Mitä viimeinen lause vihjaa Kaukosta?",
+            "options_fi": [
+              "Hän haluaa säästää omaa vaivaansa.",
+              "Hänen mielensä on ehkä muuttumassa.",
+              "Hän on yhä loukkaantunut pihasta."
+            ],
+            "correct_index": 1,
+            "why_uk": "Він нічого не обіцяв, але квітку обминув. Висновок робиш ти: вчинок каже більше за слова.",
+            "evidence_fi": "Viime viikolla hänen leikkurinsa kuitenkin kiersi hyvin varovasti yhden päivänkakkaran."
+          },
+          {
+            "kind": "main",
+            "fi": "Mikä on tekstin pääajatus?",
+            "options_fi": [
+              "Pihatöitä kannattaa vähentää oman jaksamisen vuoksi.",
+              "Pihan hoidosta on hyvä sopia yhteiset säännöt.",
+              "Pienestäkin villistä alueesta voi olla apua."
+            ],
+            "correct_index": 2,
+            "why_uk": "Автор не радить усім припинити косити, а показує: якби кілька метрів лишив кожен другий, квітів уже вистачило б.",
+            "evidence_fi": "Mutta jos joka toisella pihalla olisi muutama metri niittyä, kukkia riittäisi jo monelle."
+          }
+        ],
+        "glosses": [
+          {
+            "term_fi": "nurmikkoani",
+            "gloss_uk": "свій газон",
+            "base_uk": "nurmikko — газон"
+          },
+          {
+            "term_fi": "ruohonleikkuriaan",
+            "gloss_uk": "свою косарку",
+            "base_uk": "ruohonleikkuri — газонокосарка"
+          },
+          {
+            "term_fi": "punkit",
+            "gloss_uk": "кліщі",
+            "base_uk": "punkki — кліщ"
+          },
+          {
+            "term_fi": "niittyä",
+            "gloss_uk": "луки",
+            "base_uk": "niitty — лука"
+          },
+          {
+            "term_fi": "päivänkakkaran",
+            "gloss_uk": "ромашку",
+            "base_uk": "päivänkakkara — королиця, велика ромашка"
+          },
+          {
+            "term_fi": "siemeniä",
+            "gloss_uk": "насіння",
+            "base_uk": "siemen — насінина"
+          }
+        ],
+        "moves": [
+          {
+            "uk": "Показує суперечку, про яку ніхто не говорить уголос",
+            "cue_fi": "liian kohtelias sanoakseen mitään",
+            "shows_uk": "ввічливе мовчання теж є відповіддю"
+          },
+          {
+            "uk": "Відкидає закид і називає справжню причину",
+            "cue_fi": "Kyse ei ole laiskuudesta",
+            "shows_uk": "заперечено те, що могли подумати"
+          },
+          {
+            "uk": "Визнає доводи іншого",
+            "cue_fi": "osittain hän on oikeassa",
+            "shows_uk": "«osittain» — частково: згода неповна"
+          },
+          {
+            "uk": "Розповідає, як вдалося поєднати обидві потреби",
+            "cue_fi": "tein kompromissin",
+            "shows_uk": "рішення між двома крайнощами"
+          },
+          {
+            "uk": "Висловлює надію, що й інші зроблять так само",
+            "cue_fi": "Mutta jos joka toisella pihalla",
+            "shows_uk": "«якби» показує бажане, а не те, що вже є"
+          }
+        ],
+        "extra_move_uk": "Радить, яку косарку купити",
+        "own": {
+          "model_fi": "Kirjoittaja antaa osan pihastaan kasvaa vapaasti, jotta perhoset ja mehiläiset löytävät kukkia. Hän ymmärtää myös naapuriaan ja pitää siksi pihan keskiosan lyhyenä. Minusta ratkaisu on hyvä, sillä molemmat saavat jotakin.",
+          "need_uk": [
+            "навіщо трава лишається високою",
+            "що автор робить, щоб подвір'я не здавалося занедбаним",
+            "твоя думка одним реченням"
+          ]
+        }
+      },
+      "delayed_check": {
+        "title_fi": "Metsä, jolla ei ole nimeä",
+        "from_fi": "Lukijan kirjoitus, paikallislehti",
+        "scene_uk": "Допис у місцевій газеті про лісок біля школи, де планують будувати",
+        "paragraphs_fi": [
+          [
+            "Koulun takana on metsä, jolla ei ole nimeä.",
+            "Kaupungin kartalla se on tontti numero neljä.",
+            "Sain tietää numeron syksyllä, kun asukkaat kutsuttiin kokoukseen kuulemaan rakentamisesta.",
+            "Siihen asti olin sanonut sitä vain metsäksi."
+          ],
+          [
+            "Metsässä ei ole mitään erityistä.",
+            "Siellä ei kasva harvinaisia kukkia, eikä kukaan tule sinne kaukaa.",
+            "Siellä on polku, jota pitkin pääsee kouluun, ja kivi, jolla kolme sukupolvea on syönyt eväitä.",
+            "Elokuussa sieltä saa mustikoita juuri sen verran, että ne ehtii syödä ennen kotiovea."
+          ],
+          [
+            "Kaupunki tarvitsee asuntoja, ja jonnekin ne on rakennettava.",
+            "Asuntoa jonottava perhe ei varmasti itke yhden kiven takia.",
+            "Olen itsekin asunut tyttäreni sohvalla, kun vuokra-asuntoa ei löytynyt, joten tiedän, mistä puhun.",
+            "Silti kokouksessa laskettiin puut, neliöt ja eurot, mutta kukaan ei laskenut ihmisiä, jotka kävelevät polulla joka aamu."
+          ],
+          [
+            "Minä laskin.",
+            "Yhtenä tiistaina heitä oli tunnin aikana satakaksitoista.",
+            "Joukossa oli koululaisia, lastenvaunujen työntäjiä ja mies, joka oli kulkenut samaa reittiä jo omana kouluaikanaan.",
+            "Lähetin luvun kaupungille, ja vastauksessa kiitettiin mielenkiinnosta.",
+            "En pyydä, että metsä jätetään koskematta.",
+            "Pyydän, että talot piirretään polun viereen eikä sen päälle."
+          ]
+        ],
+        "questions": [
+          {
+            "kind": "role",
+            "fi": "Miksi kirjoittaja mainitsee tontin numeron?",
+            "options_fi": [
+              "osoittaakseen, miten eri tavalla paikka nähdään",
+              "osoittaakseen, että asiasta on päätetty salassa",
+              "osoittaakseen, että metsä on luonnolle arvokas"
+            ],
+            "correct_index": 0,
+            "why_uk": "Для мешканців це ліс без назви, для міста — номер на мапі. Два погляди поставлено поряд.",
+            "evidence_fi": "Kaupungin kartalla se on tontti numero neljä."
+          },
+          {
+            "kind": "infer",
+            "fi": "Miksi metsä on asukkaille tärkeä?",
+            "options_fi": [
+              "Siellä saa olla rauhassa muilta.",
+              "Se on osa heidän jokapäiväistä elämäänsä.",
+              "Siellä kasvaa harvinaisia lajeja."
+            ],
+            "correct_index": 1,
+            "why_uk": "Нічого особливого там немає. Але стежкою ходять до школи, а на камені їли вже три покоління.",
+            "evidence_fi": "Siellä on polku, jota pitkin pääsee kouluun, ja kivi, jolla kolme sukupolvea on syönyt eväitä."
+          },
+          {
+            "kind": "link",
+            "fi": "Mitä kirjoittaja laski?",
+            "options_fi": [
+              "metsän puita",
+              "kokouksen osallistujia",
+              "polun käyttäjiä"
+            ],
+            "correct_index": 2,
+            "why_uk": "«Minä laskin» відповідає на попереднє речення: людей на стежці ніхто не порахував.",
+            "evidence_fi": "Silti kokouksessa laskettiin puut, neliöt ja eurot, mutta kukaan ei laskenut ihmisiä, jotka kävelevät polulla joka aamu."
+          },
+          {
+            "kind": "tone",
+            "fi": "Miltä kaupungin vastaus kirjoittajasta luultavasti tuntui?",
+            "options_fi": [
+              "kohteliaalta mutta tyhjältä",
+              "yllättävältä mutta lupaavalta",
+              "yksityiskohtaiselta mutta vaikealta"
+            ],
+            "correct_index": 0,
+            "why_uk": "Подякували за інтерес, а про саме число нічого не сказали. Відповідь чемна, але порожня.",
+            "evidence_fi": "Lähetin luvun kaupungille, ja vastauksessa kiitettiin mielenkiinnosta."
+          },
+          {
+            "kind": "main",
+            "fi": "Mitä kirjoittaja haluaa?",
+            "options_fi": [
+              "Talot rakennetaan niin, että polku säilyy.",
+              "Asukkaat saavat äänestää rakentamisesta.",
+              "Metsä säilytetään rakentamatta luonnon vuoksi."
+            ],
+            "correct_index": 0,
+            "why_uk": "Залишити ліс незайманим автор не просить. Будувати можна, але поряд зі стежкою.",
+            "evidence_fi": "Pyydän, että talot piirretään polun viereen eikä sen päälle."
+          }
+        ],
+        "glosses": [
+          {
+            "term_fi": "tontti",
+            "gloss_uk": "ділянка",
+            "base_uk": "tontti — ділянка під забудову"
+          },
+          {
+            "term_fi": "sukupolvea",
+            "gloss_uk": "покоління",
+            "base_uk": "sukupolvi — покоління"
+          },
+          {
+            "term_fi": "eväitä",
+            "gloss_uk": "їжу, взяту з собою",
+            "base_uk": "eväät — їжа в дорогу"
+          },
+          {
+            "term_fi": "koskematta",
+            "gloss_uk": "незайманим",
+            "base_uk": "koskea — торкатися"
+          }
+        ]
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-ajatus",
+        "content_hash": "sha256:d6d1886d69c307b22eb443e1a51fcf93ab1101d6bfa6c363e688e791ba1f0eb5"
+      }
+    },
+    {
+      "id": "ak-arvio",
+      "skill": "reading",
+      "level": "B2.1",
+      "title_uk": "Рецензія: варто чи ні?",
+      "first": {
+        "title_fi": "Kirja, jossa sataa lunta",
+        "from_fi": "Kirja-arvio, kulttuurilehti",
+        "scene_uk": "Рецензія на роман, у якому майже нічого не відбувається",
+        "paragraphs_fi": [
+          [
+            "Romaanissa Lumityöt mies luo lunta.",
+            "Sitten hän juo kahvia ja luo lisää lunta.",
+            "Kahdensadan sivun aikana tapahtuu suunnilleen näin paljon, enkä silti malttanut laskea kirjaa kädestäni.",
+            "Luin sen kahdessa illassa, ja toisena niistä unohdin perunat hellalle."
+          ],
+          [
+            "Kirjailija on tehnyt pitkän uran postinkantajana.",
+            "Se näkyy.",
+            "Hän tietää, miltä piha kuulostaa aamukuudelta ja mitä postilaatikosta voi päätellä ihmisestä.",
+            "Yksi kirjan parhaista kohdista kertoo vain siitä, miltä kuulostaa, kun sanomalehti putoaa lattialle asunnossa, jossa ei enää asu ketään.",
+            "Päähenkilö Reino ei puhu tunteistaan, mutta eräänä aamuna hän luo lumet myös naapurin pihalta, ja lukija ymmärtää kaiken tarpeellisen."
+          ],
+          [
+            "Kaikki eivät tästä pidä.",
+            "Lukupiirissämme kaksi jätti kirjan kesken, ja heidän arvostelunsa oli reilu: alku vaatii kärsivällisyyttä.",
+            "Ensimmäiset viisikymmentä sivua eivät kerro, kuka Reino on tai miksi hän asuu yksin.",
+            "Keskellä on myös luku kalastuksesta, jonka yli voi hyvällä omallatunnolla hypätä.",
+            "Minä luin senkin, mutta en muista siitä muuta kuin kylmät varpaat."
+          ],
+          [
+            "Loppu kuitenkin palkitsee ne, jotka jaksavat.",
+            "Pienet asiat, joiden ohi luin alussa, saavat viimeisissä luvuissa merkityksen.",
+            "En kerro, mitä keväällä paljastuu, kun lumi sulaa.",
+            "Se ei ole mikään rikos eikä suuri salaisuus, vaan asia, jonka tarkka lukija olisi voinut arvata.",
+            "Sen verran sanon, että palasin heti kirjan alkuun, ja ensimmäinen luku oli muuttunut aivan toiseksi."
+          ],
+          [
+            "En suosittele kirjaa rannalle enkä lentokoneeseen.",
+            "Suosittelen sitä marraskuuhun, kun on pimeää eikä kenelläkään ole kiire.",
+            "Silloin sen hitaus ei häiritse vaan rauhoittaa.",
+            "Ja jos teillä on naapuri, joka tekee lumityöt kysymättä, ostakaa hänellekin yksi."
+          ]
+        ],
+        "questions": [
+          {
+            "kind": "tone",
+            "fi": "Mitä arvostelija sanoo kirjan tapahtumista?",
+            "options_fi": [
+              "Niitä on vähän, mutta se ei haittaa.",
+              "Niitä on vähän, ja siksi kirja väsyttää.",
+              "Niitä on paljon, ja siksi kirja vaatii tarkkuutta."
+            ],
+            "correct_index": 0,
+            "why_uk": "«Enkä silti malttanut…» — і все ж не вдавалося відкласти книжку. Перші речення лише здаються насмішкою.",
+            "evidence_fi": "Kahdensadan sivun aikana tapahtuu suunnilleen näin paljon, enkä silti malttanut laskea kirjaa kädestäni."
+          },
+          {
+            "kind": "link",
+            "fi": "Mikä kirjasta näkyy arvostelijan mielestä?",
+            "options_fi": [
+              "kirjailijan rakkaus luontoon",
+              "kirjailijan työkokemus",
+              "kirjailijan kiire"
+            ],
+            "correct_index": 1,
+            "why_uk": "«Se» — це роки роботи листоношею з попереднього речення. Далі наведено, що саме автор роману знає.",
+            "evidence_fi": "Hän tietää, miltä piha kuulostaa aamukuudelta ja mitä postilaatikosta voi päätellä ihmisestä."
+          },
+          {
+            "kind": "infer",
+            "fi": "Mitä Reinon teko eräänä aamuna kertoo?",
+            "options_fi": [
+              "Hän on kyllästynyt naapuriinsa.",
+              "Hän epäilee naapuriaan jostakin.",
+              "Hän ajattelee myös naapuriaan."
+            ],
+            "correct_index": 2,
+            "why_uk": "Почуттів Рейно не називає. Їх видно з учинку: сніг прибрано й сусідові.",
+            "evidence_fi": "Päähenkilö Reino ei puhu tunteistaan, mutta eräänä aamuna hän luo lumet myös naapurin pihalta, ja lukija ymmärtää kaiken tarpeellisen."
+          },
+          {
+            "kind": "role",
+            "fi": "Miksi arvostelija kertoo lukupiiristään?",
+            "options_fi": [
+              "perustellakseen, miksi hänkin jätti kirjan kesken",
+              "osoittaakseen, että loppuratkaisu yllätti kaikki",
+              "tuodakseen esiin myös kirjan heikkouksia"
+            ],
+            "correct_index": 2,
+            "why_uk": "Чесна рецензія називає й слабкі місця: повільний початок і зайвий розділ. Сам рецензент книжку дочитує.",
+            "evidence_fi": "Lukupiirissämme kaksi jätti kirjan kesken, ja heidän arvostelunsa oli reilu: alku vaatii kärsivällisyyttä."
+          },
+          {
+            "kind": "main",
+            "fi": "Kenelle kirja arvostelijan mielestä sopii?",
+            "options_fi": [
+              "lukijalle, joka ei odota nopeita käänteitä",
+              "lukijalle, joka etsii kevyttä lomalukemista",
+              "lukijalle, joka haluaa ratkaista rikoksen"
+            ],
+            "correct_index": 0,
+            "why_uk": "Не для пляжу й не для літака, а для темного листопада, коли ніхто не поспішає. Злочину в книжці немає.",
+            "evidence_fi": "Suosittelen sitä marraskuuhun, kun on pimeää eikä kenelläkään ole kiire."
+          }
+        ],
+        "glosses": [
+          {
+            "term_fi": "luo lunta",
+            "gloss_uk": "прибирає сніг",
+            "base_uk": "luoda lunta — прибирати, відкидати сніг"
+          },
+          {
+            "term_fi": "malttanut",
+            "gloss_uk": "міг (могла) змусити себе",
+            "base_uk": "malttaa — мати терпіння"
+          },
+          {
+            "term_fi": "kärsivällisyyttä",
+            "gloss_uk": "терпіння",
+            "base_uk": "kärsivällisyys — терпіння"
+          },
+          {
+            "term_fi": "omallatunnolla",
+            "gloss_uk": "із (чистим) сумлінням",
+            "base_uk": "omatunto — сумління"
+          },
+          {
+            "term_fi": "paljastuu",
+            "gloss_uk": "відкривається",
+            "base_uk": "paljastua — виявитися, відкритися"
+          }
+        ],
+        "moves": [
+          {
+            "uk": "Дивує: ніби сварить книжку, а відірватися від неї несила",
+            "cue_fi": "enkä silti malttanut",
+            "shows_uk": "«silti» перевертає сказане перед ним"
+          },
+          {
+            "uk": "Пояснює, звідки в книжці правда",
+            "cue_fi": "Se näkyy",
+            "shows_uk": "коротке речення збирає сказане про автора роману"
+          },
+          {
+            "uk": "Передає критику й погоджується з нею",
+            "cue_fi": "arvostelunsa oli reilu",
+            "shows_uk": "чужу думку названо справедливою"
+          },
+          {
+            "uk": "Повертається до похвали",
+            "cue_fi": "Loppu kuitenkin palkitsee",
+            "shows_uk": "«kuitenkin» — після критики знову добре"
+          },
+          {
+            "uk": "Радить, кому й коли читати",
+            "cue_fi": "Suosittelen sitä marraskuuhun",
+            "shows_uk": "порада наприкінці рецензії"
+          }
+        ],
+        "extra_move_uk": "Переказує, чим закінчується роман",
+        "own": {
+          "model_fi": "Arvostelijan mielestä kirja on hidas, mutta se palkitsee kärsivällisen lukijan. Hän mainitsee myös heikkouksia, esimerkiksi vaikean alun. En ole varma, jaksaisinko lukea sen, koska pidän enemmän jännittävistä kirjoista.",
+          "need_uk": [
+            "що книжка повільна, але варта часу",
+            "яку слабкість названо",
+            "чи хочеться тобі її прочитати й чому"
+          ]
+        }
+      },
+      "delayed_check": {
+        "title_fi": "Kolme ruokaa, ei enempää",
+        "from_fi": "Ravintola-arvio, kaupunkilehti",
+        "scene_uk": "Відгук про ресторан, де в меню лише три страви",
+        "paragraphs_fi": [
+          [
+            "Uuden satamaravintolan ruokalista mahtuisi postikortille.",
+            "Se on kirjoitettu käsin, ja päivämäärä vaihtuu joka aamu.",
+            "Valittavana on kolme annosta, eikä niihin tehdä muutoksia.",
+            "Sama lista on myös seinällä, isoin kirjaimin.",
+            "Kun pyysin perunoiden tilalle riisiä, tarjoilija hymyili ja toi perunat."
+          ],
+          [
+            "Ensimmäiset viisi minuuttia olin loukkaantunut.",
+            "Katselin merta ja mietin, miten voi olla näin vaikeaa sanoa asiakkaalle kyllä.",
+            "Sitten maistoin perunoita."
+          ],
+          [
+            "Kun keittiö tekee vain kolmea ruokaa, se osaa ne.",
+            "Annokset tulivat pöytään kymmenessä minuutissa, eikä yhtäkään tarvinnut lähettää takaisin.",
+            "Kala oli ostettu samana aamuna, ja leipä oli vielä kuumaa.",
+            "Perunoihin oli käytetty vain voita, suolaa ja ilmeisesti hyvin paljon aikaa.",
+            "Hinta sen sijaan yllättää: kahvista ja vedestäkin maksetaan erikseen.",
+            "Allergioista kannattaa puhua jo varatessa, sillä paikan päällä vaihtoehtoja ei ole.",
+            "Jälkiruokia on vain yksi, ja se loppuu usein ennen kahdeksaa."
+          ],
+          [
+            "Perhejuhliin en paikkaa valitsisi, koska aina on joku, joka ei syö kalaa.",
+            "Isoa pöytää ei myöskään ole, sillä paikkoja on yhteensä vain kaksikymmentä.",
+            "Mutta jos on väsynyt tekemään päätöksiä, täällä saa levätä.",
+            "Joku muu on jo valinnut, ja vielä hyvin."
+          ]
+        ],
+        "questions": [
+          {
+            "kind": "infer",
+            "fi": "Mitä tarjoilijan hymy tarkoitti?",
+            "options_fi": [
+              "Toive toteutettaisiin myöhemmin.",
+              "Vastaus oli ei.",
+              "Riisi maksaisi enemmän."
+            ],
+            "correct_index": 1,
+            "why_uk": "Принесли картоплю: отже, відповідь була «ні», хоч уголос цього не сказали.",
+            "evidence_fi": "Kun pyysin perunoiden tilalle riisiä, tarjoilija hymyili ja toi perunat."
+          },
+          {
+            "kind": "tone",
+            "fi": "Miten arvostelijan mieli muuttui?",
+            "options_fi": [
+              "Epäluulo vaihtui huvittuneisuudeksi.",
+              "Ärtymys vaihtui mielihyväksi.",
+              "Innostus vaihtui pettymykseksi."
+            ],
+            "correct_index": 1,
+            "why_uk": "Образа тривала п'ять хвилин, «Sitten maistoin perunoita». Наступний абзац показує, що сподобалося.",
+            "evidence_fi": "Sitten maistoin perunoita."
+          },
+          {
+            "kind": "role",
+            "fi": "Miksi arvostelija puhuu hinnasta ja allergioista?",
+            "options_fi": [
+              "varoittaakseen ikävistä yllätyksistä",
+              "verratakseen paikkaa muihin ravintoloihin",
+              "perustellakseen, miksi hän ei palaa"
+            ],
+            "correct_index": 0,
+            "why_uk": "Після похвали йде «sen sijaan»: про це читачеві теж краще знати заздалегідь.",
+            "evidence_fi": "Hinta sen sijaan yllättää: kahvista ja vedestäkin maksetaan erikseen."
+          },
+          {
+            "kind": "link",
+            "fi": "Mistä asiakas saa täällä levätä?",
+            "options_fi": [
+              "valitsemisesta",
+              "kaupungin melusta",
+              "työpäivän kiireestä"
+            ],
+            "correct_index": 0,
+            "why_uk": "Далі сказано: хтось уже вибрав за тебе, та ще й добре.",
+            "evidence_fi": "Mutta jos on väsynyt tekemään päätöksiä, täällä saa levätä."
+          },
+          {
+            "kind": "main",
+            "fi": "Mikä on arvion pääajatus?",
+            "options_fi": [
+              "Pienessä paikassa hinta nousee helposti liikaa.",
+              "Hyvä ruoka ei korvaa joustamatonta palvelua.",
+              "Lyhyt lista on paikan vahvuus, ei puute."
+            ],
+            "correct_index": 2,
+            "why_uk": "Образа минула, щойно з'явилася картопля. Кухня вміє свої три страви, хоч для родинного свята місце незручне.",
+            "evidence_fi": "Kun keittiö tekee vain kolmea ruokaa, se osaa ne."
+          }
+        ],
+        "glosses": [
+          {
+            "term_fi": "mahtuisi",
+            "gloss_uk": "вмістилося б",
+            "base_uk": "mahtua — уміщатися"
+          },
+          {
+            "term_fi": "tilalle",
+            "gloss_uk": "замість",
+            "base_uk": "tilalle — на місце, замість"
+          },
+          {
+            "term_fi": "loukkaantunut",
+            "gloss_uk": "ображений (ображена)",
+            "base_uk": "loukkaantua — образитися"
+          },
+          {
+            "term_fi": "erikseen",
+            "gloss_uk": "окремо"
+          }
+        ]
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-ajatus",
+        "content_hash": "sha256:d377ea6929d1748490824e9b9d1052749d1128ec3b8f22230a5b0c3feed9e301"
+      }
+    },
+    {
+      "id": "ak-kirje",
+      "skill": "reading",
+      "level": "B2.1",
+      "title_uk": "Лист, якого ніхто не зрозумів",
+      "first": {
+        "title_fi": "Tuhat kirjettä, joita ei ymmärretty",
+        "from_fi": "Puheenvuoro, virkamiesten lehti",
+        "scene_uk": "Працівник установи пише колегам про мову офіційних листів",
+        "paragraphs_fi": [
+          [
+            "Viime vuonna lähetin tuhannelle ihmiselle kirjeen, jota juuri kukaan ei ymmärtänyt.",
+            "Kirje oli oikein, ja lakimies oli tarkistanut sen kahdesti.",
+            "Siinä oli jokainen tarvittava tieto, ja silti moni luuli jääneensä ilman rahaa.",
+            "Puhelin soi kolme viikkoa.",
+            "Eniten soittivat ne, joiden asia oli jo kunnossa."
+          ],
+          [
+            "Työskentelen virastossa, joka käsittelee tukihakemuksia.",
+            "Kirjoitamme varovasti, sillä väärästä sanasta voi tulla valitus.",
+            "Siksi lauseet kasvavat: jokaiseen lisätään poikkeus, ja poikkeukseen toinen.",
+            "Pisimmässä niistä oli yhdeksän pilkkua, ja sen lopussa en itsekään muistanut, miten se oli alkanut.",
+            "Lopulta tekstissä on kaikki muu paitsi vastaus siihen, saako ihminen rahaa."
+          ],
+          [
+            "Moni kollegani pelkää, että selkeä kieli on epätarkkaa tai jopa lapsellista.",
+            "Yksi heistä kysyi, aiommeko seuraavaksi lisätä kirjeisiin kuvia.",
+            "Pelko ei ole turha.",
+            "Jos jätämme jotakin tärkeää pois, siitä kärsii juuri se, jota yritämme auttaa."
+          ],
+          [
+            "Kokeilimme kuitenkin.",
+            "Valitsimme yhden kirjeen ja pyysimme muutamaa asiakasta etsimään siitä vastauksen.",
+            "He löysivät sen toisen sivun lopusta, jos löysivät.",
+            "Uuden kirjeen ensimmäinen lause on: ”Saat tukea 240 euroa kuukaudessa.”",
+            "Vasta sen jälkeen tulevat ehdot, ja lain kohdat ovat lopussa niille, jotka niitä tarvitsevat.",
+            "Mitään ei poistettu, vain järjestys muuttui.",
+            "Puheluita tuli puolet vähemmän, eikä valituksia tullut yhtään enempää."
+          ],
+          [
+            "Olen oppinut, ettei vaikea teksti ole merkki tarkkuudesta.",
+            "Usein se on merkki siitä, että kirjoittaja on ajatellut omaa turvaansa enemmän kuin lukijaa.",
+            "En syytä tästä ketään muuta, sillä olen itse kirjoittanut näitä kirjeitä kaksitoista vuotta.",
+            "Sanon tämän itselleni joka kerta, kun kirjoitan sanan ”mikäli”."
+          ]
+        ],
+        "questions": [
+          {
+            "kind": "infer",
+            "fi": "Miksi puhelin soi kolme viikkoa?",
+            "options_fi": [
+              "Tukien maksaminen oli myöhässä.",
+              "Lukijat eivät saaneet kirjeestä selvää.",
+              "Moni sai kielteisen päätöksen."
+            ],
+            "correct_index": 1,
+            "why_uk": "Автор не пояснює дзвінків. Їхню причину видно з першого речення: листа ніхто не зрозумів.",
+            "evidence_fi": "Viime vuonna lähetin tuhannelle ihmiselle kirjeen, jota juuri kukaan ei ymmärtänyt."
+          },
+          {
+            "kind": "role",
+            "fi": "Miksi kirjoittaja ottaa kollegojen pelon esiin?",
+            "options_fi": [
+              "vastatakseen siihen seuraavaksi kokeilun tuloksilla",
+              "perustellakseen, miksi vanha kirje oli parempi",
+              "osoittaakseen, että muutos tehtiin liian nopeasti"
+            ],
+            "correct_index": 0,
+            "why_uk": "Спершу страх визнано («Pelko ei ole turha»), а тоді показано на досліді, що нічого поганого не сталося.",
+            "evidence_fi": "Kokeilimme kuitenkin."
+          },
+          {
+            "kind": "link",
+            "fi": "Mikä uudessa kirjeessä muuttui?",
+            "options_fi": [
+              "kirjeen pituus",
+              "ehtojen sisältö",
+              "asioiden järjestys"
+            ],
+            "correct_index": 2,
+            "why_uk": "Нічого не викреслено, змінився лише порядок: спершу гроші, потім умови.",
+            "evidence_fi": "Mitään ei poistettu, vain järjestys muuttui."
+          },
+          {
+            "kind": "tone",
+            "fi": "Miten kirjoittaja puhuu omasta työstään?",
+            "options_fi": [
+              "ylpeästi mutta vaatimattomasti",
+              "itsekriittisesti mutta leikkisästi",
+              "puolustellen ja muita syyttäen"
+            ],
+            "correct_index": 1,
+            "why_uk": "Останнє речення — жарт про себе: урочисте «mikäli» і досі проситься в текст.",
+            "evidence_fi": "Sanon tämän itselleni joka kerta, kun kirjoitan sanan ”mikäli”."
+          },
+          {
+            "kind": "main",
+            "fi": "Mikä on tekstin pääajatus?",
+            "options_fi": [
+              "Hyvä teksti on ennen kaikkea tarkka.",
+              "Hyvä teksti ajattelee ensin lukijaa.",
+              "Hyvä teksti jättää yksityiskohdat pois."
+            ],
+            "correct_index": 1,
+            "why_uk": "Подробиці лишилися на місці, а старий точний лист не зрозуміли. Важкий текст часто лише захищає того, хто пише.",
+            "evidence_fi": "Usein se on merkki siitä, että kirjoittaja on ajatellut omaa turvaansa enemmän kuin lukijaa."
+          }
+        ],
+        "glosses": [
+          {
+            "term_fi": "virastossa",
+            "gloss_uk": "в установі",
+            "base_uk": "virasto — державна установа"
+          },
+          {
+            "term_fi": "valitus",
+            "gloss_uk": "скарга",
+            "base_uk": "valitus — скарга, оскарження"
+          },
+          {
+            "term_fi": "poikkeus",
+            "gloss_uk": "виняток",
+            "base_uk": "poikkeus — виняток"
+          },
+          {
+            "term_fi": "ehdot",
+            "gloss_uk": "умови",
+            "base_uk": "ehto — умова"
+          },
+          {
+            "term_fi": "mikäli",
+            "gloss_uk": "якщо (офіційно)",
+            "base_uk": "mikäli — якщо (в офіційних листах; те саме, що jos)"
+          }
+        ],
+        "moves": [
+          {
+            "uk": "Починає з власної невдачі",
+            "cue_fi": "jota juuri kukaan ei ymmärtänyt",
+            "shows_uk": "«juuri kukaan ei» — майже ніхто"
+          },
+          {
+            "uk": "Пояснює, чому тексти стають важкими",
+            "cue_fi": "Siksi lauseet kasvavat",
+            "shows_uk": "від причини до наслідку"
+          },
+          {
+            "uk": "Передає чужий сумнів і визнає його",
+            "cue_fi": "Pelko ei ole turha",
+            "shows_uk": "сумнів узято серйозно"
+          },
+          {
+            "uk": "Доводить свою думку дослідом",
+            "cue_fi": "Kokeilimme kuitenkin",
+            "shows_uk": "далі йдуть числа до й після"
+          },
+          {
+            "uk": "Робить загальний висновок",
+            "cue_fi": "Olen oppinut",
+            "shows_uk": "від одного випадку до правила"
+          }
+        ],
+        "extra_move_uk": "Просить читачів частіше телефонувати до установи",
+        "own": {
+          "model_fi": "Kirjoittajan mielestä viranomaisen kirjeessä pitää kertoa ensin se, mikä lukijalle on tärkeintä. Ehtoja ei tarvitse poistaa, mutta ne voi laittaa loppuun. Olen samaa mieltä, koska olen itse saanut kirjeitä, joita en ymmärtänyt ilman apua.",
+          "need_uk": [
+            "що найважливіше для читача має стояти на початку",
+            "що умови можна лишити, змінивши порядок",
+            "твоя думка або досвід одним реченням"
+          ]
+        }
+      },
+      "delayed_check": {
+        "title_fi": "Tunti viikossa",
+        "from_fi": "Puheenvuoro, järjestölehti",
+        "scene_uk": "Волонтер у денному центрі для літніх людей пише про межі своєї допомоги",
+        "paragraphs_fi": [
+          [
+            "”Tarvitsemme lisää vapaaehtoisia”, sanotaan taas joka puolella.",
+            "Niin sanovat sairaalat, koulut, urheiluseurat ja tämäkin lehti.",
+            "Olen auttanut vanhusten päiväkeskuksessa kuusi vuotta, ja lause tekee minut sekä ylpeäksi että epäluuloiseksi."
+          ],
+          [
+            "Ylpeäksi siksi, että tiedän, mitä yksi tunti voi merkitä.",
+            "Luen Aarnelle torstaisin lehteä.",
+            "Hän kommentoi jokaista otsikkoa, ja minä olen yleensä eri mieltä, osittain tahallani.",
+            "Hän on kuullut uutiset jo radiosta, mutta radiolle ei voi väittää vastaan.",
+            "Viime viikolla meillä meni koko tunti yhteen uutiseen, ja molemmat lähtivät kotiin tyytyväisinä."
+          ],
+          [
+            "Epäluuloiseksi siksi, että tehtäväni ovat kasvaneet.",
+            "Ensin luin lehteä, sitten autoin ruokailussa, ja viime talvena minua pyydettiin hoitajan tilalle, kun tämä oli sairaana.",
+            "Paikalla oli neljätoista vanhusta ja yksi työntekijä.",
+            "Kieltäydyin, ja minulla oli koko viikonlopun huono omatunto.",
+            "Sitä ei olisi pitänyt olla.",
+            "Kukaan ei ollut moittinut minua, päinvastoin: vastaukseni otettiin vastaan hyvin ystävällisesti."
+          ],
+          [
+            "Vapaaehtoinen tuo sen, mihin hoitajalla ei ole aikaa.",
+            "Hän ei voi korvata hoitajaa, jota ei ole palkattu.",
+            "Lääkkeet ja vastuu kuuluvat ihmiselle, jolla on koulutus, työvuorot ja palkka.",
+            "Jos raja katoaa, vapaaehtoiset väsyvät ja lähtevät, ja Aarne saa lukea lehtensä yksin."
+          ]
+        ],
+        "questions": [
+          {
+            "kind": "infer",
+            "fi": "Miksi Aarne haluaa, että hänelle luetaan?",
+            "options_fi": [
+              "Hän kaipaa jotakuta, jonka kanssa väitellä.",
+              "Hän näkee nykyään huonosti.",
+              "Hän ei seuraa uutisia muuten."
+            ],
+            "correct_index": 0,
+            "why_uk": "Новини він уже знає. Але з радіо не посперечаєшся, тож йому потрібна людина.",
+            "evidence_fi": "Hän on kuullut uutiset jo radiosta, mutta radiolle ei voi väittää vastaan."
+          },
+          {
+            "kind": "role",
+            "fi": "Mitä tehtävien luettelo osoittaa?",
+            "options_fi": [
+              "Vapaaehtoinen oppii vähitellen ammatin.",
+              "Vapaaehtoisesta tulee vähitellen ystävä.",
+              "Vapaaehtoiselta pyydetään vähitellen enemmän."
+            ],
+            "correct_index": 2,
+            "why_uk": "Спершу газета, потім обіди, потім робота замість медпрацівника: кожен крок більший.",
+            "evidence_fi": "Ensin luin lehteä, sitten autoin ruokailussa, ja viime talvena minua pyydettiin hoitajan tilalle, kun tämä oli sairaana."
+          },
+          {
+            "kind": "link",
+            "fi": "Mitä kirjoittajan mielestä ”ei olisi pitänyt olla”?",
+            "options_fi": [
+              "kieltäytymistä",
+              "huonoa omaatuntoa",
+              "hoitajan sairaslomaa"
+            ],
+            "correct_index": 1,
+            "why_uk": "Перед цим ідеться про докори сумління на всі вихідні. Ніхто автора не картав: каятися не було в чому.",
+            "evidence_fi": "Kieltäydyin, ja minulla oli koko viikonlopun huono omatunto."
+          },
+          {
+            "kind": "tone",
+            "fi": "Miten kirjoittaja suhtautuu lauseeseen ”tarvitsemme lisää vapaaehtoisia”?",
+            "options_fi": [
+              "innostuneena mutta kiireisenä",
+              "kiitollisena mutta väsyneenä",
+              "ylpeänä mutta varuillaan"
+            ],
+            "correct_index": 2,
+            "why_uk": "Одне й те саме речення викликає гордість і недовіру; два наступні абзаци пояснюють обидва почуття.",
+            "evidence_fi": "Olen auttanut vanhusten päiväkeskuksessa kuusi vuotta, ja lause tekee minut sekä ylpeäksi että epäluuloiseksi."
+          },
+          {
+            "kind": "main",
+            "fi": "Mikä on tekstin pääajatus?",
+            "options_fi": [
+              "Vapaaehtoisia tarvitaan nykyistä enemmän.",
+              "Vapaaehtoiset ansaitsevat enemmän kiitosta.",
+              "Vapaaehtoistyöllä pitää olla selvä raja."
+            ],
+            "correct_index": 2,
+            "why_uk": "Заклик «потрібно більше волонтерів» автор слухає насторожено. Допомога цінна, поки не підміняє найманого працівника.",
+            "evidence_fi": "Jos raja katoaa, vapaaehtoiset väsyvät ja lähtevät, ja Aarne saa lukea lehtensä yksin."
+          }
+        ],
+        "glosses": [
+          {
+            "term_fi": "epäluuloiseksi",
+            "gloss_uk": "недовірливим",
+            "base_uk": "epäluuloinen — недовірливий"
+          },
+          {
+            "term_fi": "väittää vastaan",
+            "gloss_uk": "заперечити",
+            "base_uk": "väittää vastaan — сперечатися, заперечувати"
+          },
+          {
+            "term_fi": "Kieltäydyin",
+            "gloss_uk": "Я відмовився (відмовилася)",
+            "base_uk": "kieltäytyä — відмовитися"
+          },
+          {
+            "term_fi": "omatunto",
+            "gloss_uk": "сумління",
+            "base_uk": "huono omatunto — докори сумління"
+          },
+          {
+            "term_fi": "korvata",
+            "gloss_uk": "замінити",
+            "base_uk": "korvata — замінити"
+          }
+        ]
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-ajatus",
+        "content_hash": "sha256:9aa09aa1fe9931c5cb304694db0db3a794cdd8be181feb96858078a09bc6e08c"
+      }
+    },
+    {
+      "id": "ak-kultareunat",
+      "skill": "reading",
+      "level": "B2.1",
+      "title_uk": "Коробка, яку ніхто не відкриває",
+      "first": {
+        "title_fi": "Kaksitoista kuppia laatikossa",
+        "from_fi": "Essee, aikakauslehti",
+        "scene_uk": "Есе про успадкований посуд, яким ніхто не користується",
+        "paragraphs_fi": [
+          [
+            "Mummoni kahvikupeissa on kultareunat, ja kuppeja oli pitkään kaksitoista.",
+            "Ne ovat muuttaneet mukanani neljä kertaa, aina samassa laatikossa.",
+            "Yhtä monta kertaa olen avannut laatikon vain tarkistaakseni, ettei mikään ole mennyt rikki.",
+            "Sitten olen sulkenut sen ja nostanut takaisin ylähyllylle."
+          ],
+          [
+            "Kun kyselin tuttaviltani, jokaisella oli oma laatikkonsa.",
+            "Jotkut laskivat ääntään, kun kertoivat siitä.",
+            "Yhdellä siinä oli pöytäliinoja, toisella hopealusikoita.",
+            "Kolmannella siinä oli viulu, jota kukaan perheessä ei ollut koskaan oppinut soittamaan.",
+            "Kukaan ei käyttänyt niitä, eikä kukaan voinut antaa niitä pois.",
+            "Kierrätyskeskus ei kultareunaisia kuppeja enää ota, koska niitä on siellä jo kolme hyllyllistä."
+          ],
+          [
+            "On helppo sanoa, että tavara on vain tavaraa ja muisto on päässä.",
+            "Niin kirjoitetaan siivousoppaissa, ja varmasti moni hengittää kevyemmin, kun kaapit ovat tyhjät.",
+            "Minun muistini ei kuitenkaan ole niin hyvä.",
+            "Vasta kun pidän kuppia kädessäni, kuulen mummon sanovan: ”Ota toinenkin pulla.”",
+            "Samalla palaavat keittiön tuoksu ja radion ääni."
+          ],
+          [
+            "Viime syksynä yksi kupeista meni rikki, kun tyttäreni joi siitä luvatta kaakaota.",
+            "Olin töissä ja sain asiasta kuvan puhelimeeni: viisi palasta ja pitkä anteeksipyyntö.",
+            "Illalla hän itki, ja minä huomasin yllätyksekseni hengittäväni kevyemmin.",
+            "Laatikko oli nyt auki, eikä taivas ollut pudonnut."
+          ],
+          [
+            "Nykyään juomme kupeista joka sunnuntai.",
+            "Niitä on jäljellä yhdeksän, ja määrä pienenee hiljalleen.",
+            "Rikkoutuneiden palat olen laittanut kukkaruukun pohjalle, joten nekin ovat käytössä.",
+            "Luulen, että mummo pitäisi enemmän yhdeksästä käytetystä kupista kuin kahdestatoista pakatusta.",
+            "Varma en voi olla, mutta pullaa meillä on aina tarjolla."
+          ]
+        ],
+        "questions": [
+          {
+            "kind": "infer",
+            "fi": "Mitä laatikon avaaminen kertoo?",
+            "options_fi": [
+              "Kuppeja varjeltiin mutta ei käytetty.",
+              "Kuppeja pidettiin hyvin kalliina.",
+              "Kupeista yritettiin luopua."
+            ],
+            "correct_index": 0,
+            "why_uk": "Коробку відкривали лише для того, щоб перевірити, чи все ціле. Пити з чашок нікому не спадало на думку.",
+            "evidence_fi": "Yhtä monta kertaa olen avannut laatikon vain tarkistaakseni, ettei mikään ole mennyt rikki."
+          },
+          {
+            "kind": "role",
+            "fi": "Miksi kirjoittaja mainitsee siivousoppaat?",
+            "options_fi": [
+              "kertoakseen, mistä sai rohkeutta luopua kupeista",
+              "osoittaakseen, että arvoesineet kannattaa pakata hyvin",
+              "esittääkseen ajatuksen, johon ei itse yhdy"
+            ],
+            "correct_index": 2,
+            "why_uk": "Поширену думку подано чемно, а потім стоїть «ei kuitenkaan»: з автором так не виходить.",
+            "evidence_fi": "Niin kirjoitetaan siivousoppaissa, ja varmasti moni hengittää kevyemmin, kun kaapit ovat tyhjät."
+          },
+          {
+            "kind": "tone",
+            "fi": "Miltä kirjoittajasta tuntui, kun kuppi meni rikki?",
+            "options_fi": [
+              "Hän oli pettynyt tyttäreensä.",
+              "Hän tunsi yllättäen helpotusta.",
+              "Hän halusi antaa loputkin pois."
+            ],
+            "correct_index": 1,
+            "why_uk": "«Hengittää kevyemmin» — відчути полегшення. Для автора це несподіванка: «yllätyksekseni».",
+            "evidence_fi": "Illalla hän itki, ja minä huomasin yllätyksekseni hengittäväni kevyemmin."
+          },
+          {
+            "kind": "link",
+            "fi": "Mitä kirjoittaja tarkoittaa taivaalla, joka ei pudonnut?",
+            "options_fi": [
+              "Muut kupit säilyivät ehjinä.",
+              "Rikkoutunut kuppi voitiin korjata.",
+              "Pelätty asia ei ollutkaan kauhea."
+            ],
+            "correct_index": 2,
+            "why_uk": "Образний вислів: сталося те, чого так боялися, а світ не завалився. Решта чашок теж потроху б'ється.",
+            "evidence_fi": "Laatikko oli nyt auki, eikä taivas ollut pudonnut."
+          },
+          {
+            "kind": "main",
+            "fi": "Mikä on tekstin pääajatus?",
+            "options_fi": [
+              "Muisto säilyy, vaikka esineestä luopuu.",
+              "Muisto elää käytössä paremmin kuin kaapissa.",
+              "Muistoesine pitää säilyttää lapsille ehjänä."
+            ],
+            "correct_index": 1,
+            "why_uk": "Пораду «пам'ять у голові» автор відкидає, чашок не віддає і не ховає. З них п'ють щонеділі, і бабуся ніби поруч.",
+            "evidence_fi": "Luulen, että mummo pitäisi enemmän yhdeksästä käytetystä kupista kuin kahdestatoista pakatusta."
+          }
+        ],
+        "glosses": [
+          {
+            "term_fi": "kultareunat",
+            "gloss_uk": "золоті обідки",
+            "base_uk": "kultareuna — золотий обідок"
+          },
+          {
+            "term_fi": "hyllyllistä",
+            "gloss_uk": "повні полиці",
+            "base_uk": "hyllyllinen — повна полиця чогось"
+          },
+          {
+            "term_fi": "luvatta",
+            "gloss_uk": "без дозволу",
+            "base_uk": "lupa — дозвіл"
+          },
+          {
+            "term_fi": "hiljalleen",
+            "gloss_uk": "потроху"
+          }
+        ],
+        "moves": [
+          {
+            "uk": "Знайомить із річчю та з дивною звичкою",
+            "cue_fi": "vain tarkistaakseni",
+            "shows_uk": "мета лише одна: перевірити"
+          },
+          {
+            "uk": "Показує, що так роблять усі",
+            "cue_fi": "jokaisella oli oma laatikkonsa",
+            "shows_uk": "від себе до інших"
+          },
+          {
+            "uk": "Сперечається з поширеною порадою",
+            "cue_fi": "On helppo sanoa, että",
+            "shows_uk": "так вводять думку, яку зараз заперечать"
+          },
+          {
+            "uk": "Розповідає випадок, який усе змінив",
+            "cue_fi": "Viime syksynä",
+            "shows_uk": "один день замість звичного стану"
+          },
+          {
+            "uk": "Каже, як стало тепер",
+            "cue_fi": "Nykyään",
+            "shows_uk": "протилежність до першого абзацу"
+          }
+        ],
+        "extra_move_uk": "Пояснює, скільки коштує старий посуд",
+        "own": {
+          "model_fi": "Kirjoittaja säilytti mummonsa kuppeja pitkään laatikossa, koska hän pelkäsi niiden menevän rikki. Kun yksi kuppi hajosi, hän ymmärsi, että niitä pitää käyttää. Olen samaa mieltä: meilläkin on kaunis astiasto, josta kukaan ei syö.",
+          "need_uk": [
+            "чому чашки лежали в коробці",
+            "що змінилося й чому",
+            "твоя думка або приклад одним реченням"
+          ]
+        }
+      },
+      "delayed_check": {
+        "title_fi": "Yhdeksäntuhatta kuvaa",
+        "from_fi": "Essee, valokuvauslehti",
+        "scene_uk": "Есе про фотографії в телефоні й старі паперові знімки",
+        "paragraphs_fi": [
+          [
+            "Puhelimessani on yhdeksäntuhatta kuvaa.",
+            "Noin kolmesataa niistä esittää samaa koiraa samalla sohvalla.",
+            "Lapsuudestani on kuvia neljätoista.",
+            "Säilytän niitä kirjekuoressa, jonka kulmat ovat pehmenneet."
+          ],
+          [
+            "Ne neljätoista osaan ulkoa.",
+            "Yhdessä seison laiturilla, takki on napitettu väärin, ja tiedän, kuka kameran takana nauroi.",
+            "Toisessa isä nukkuu ruohikolla sanomalehti kasvoillaan.",
+            "Uusista kuvista en aina tiedä edes sitä, missä kaupungissa ne on otettu.",
+            "Selaan niitä bussissa peukalolla, ja kuukausi menee ohi yhden pysäkin aikana."
+          ],
+          [
+            "En kaipaa aikaa, jolloin kuvia sai ottaa kaksikymmentäneljä ja puolet epäonnistui.",
+            "Filmi maksoi, kehittäminen maksoi, ja tulosta odotettiin kaksi viikkoa.",
+            "Siskoni asuu Kanadassa, ja kuvien ansiosta tunnen hänen lapsensa.",
+            "Aamulla näen heidän lumiukkonsa ennen kuin se on ehtinyt sulaa.",
+            "Määrässä ei ole mitään pahaa, kunhan joku joskus katsoo kuvia."
+          ],
+          [
+            "Tein siis itselleni säännön.",
+            "Joulukuussa valitsen vuoden kuvista kaksitoista ja tilaan ne paperille.",
+            "Kaksitoista on vähän, joten jokaisesta kuvasta pitää osata sanoa, miksi juuri se jää.",
+            "Valitseminen kestää kokonaisen illan, ja se on yllättäen vuoden parhaita iltoja.",
+            "Koira pääsi viimeksi mukaan kahteen."
+          ]
+        ],
+        "questions": [
+          {
+            "kind": "role",
+            "fi": "Mitä alun luvuilla osoitetaan?",
+            "options_fi": [
+              "Määrä ja merkitys ovat eri asioita.",
+              "Vanhat kuvat olivat teknisesti parempia.",
+              "Lemmikistä on tullut perheelle tärkein."
+            ],
+            "correct_index": 0,
+            "why_uk": "Дев'ять тисяч поряд із чотирнадцятьма. Далі видно, які з них пам'ятають.",
+            "evidence_fi": "Lapsuudestani on kuvia neljätoista."
+          },
+          {
+            "kind": "infer",
+            "fi": "Mitä vanhoista kuvista voi päätellä?",
+            "options_fi": [
+              "Kirjoittaja muistaa niihin liittyvät hetket.",
+              "Kirjoittaja katselee niitä enää harvoin.",
+              "Kirjoittaja haluaisi palata lapsuuteensa."
+            ],
+            "correct_index": 0,
+            "why_uk": "Людина знає навіть, хто сміявся за камерою, хоч на знімку цього не видно.",
+            "evidence_fi": "Yhdessä seison laiturilla, takki on napitettu väärin, ja tiedän, kuka kameran takana nauroi."
+          },
+          {
+            "kind": "tone",
+            "fi": "Miten kirjoittaja suhtautuu aikaan, jolloin kuvattiin filmille?",
+            "options_fi": [
+              "Hän pitää sitä huolettomampana.",
+              "Hän ei haluaisi sitä takaisin.",
+              "Hän ikävöi sitä yhä."
+            ],
+            "correct_index": 1,
+            "why_uk": "Можна чекати туги за минулим, але автор прямо каже «En kaipaa» і називає користь нових знімків.",
+            "evidence_fi": "En kaipaa aikaa, jolloin kuvia sai ottaa kaksikymmentäneljä ja puolet epäonnistui."
+          },
+          {
+            "kind": "link",
+            "fi": "Mihin ongelmaan sääntö on ratkaisu?",
+            "options_fi": [
+              "Kuvat epäonnistuvat usein.",
+              "Kuvat jäävät helposti katsomatta.",
+              "Kuvia otetaan nykyään liikaa."
+            ],
+            "correct_index": 1,
+            "why_uk": "«Siis» пов'язує правило з попереднім реченням: багато знімків — це не погано, аби лиш їх хтось дивився.",
+            "evidence_fi": "Määrässä ei ole mitään pahaa, kunhan joku joskus katsoo kuvia."
+          },
+          {
+            "kind": "main",
+            "fi": "Mikä on tekstin pääajatus?",
+            "options_fi": [
+              "Kuvista on iloa, kun niitä ottaa harvemmin.",
+              "Kuvista on iloa, kun ne ottaa huolella.",
+              "Kuvista on iloa, kun niistä valitsee osan."
+            ],
+            "correct_index": 2,
+            "why_uk": "Автор не радить фотографувати менше. Радість приносить вечір, коли вибираєш.",
+            "evidence_fi": "Valitseminen kestää kokonaisen illan, ja se on yllättäen vuoden parhaita iltoja."
+          }
+        ],
+        "glosses": [
+          {
+            "term_fi": "laiturilla",
+            "gloss_uk": "на причалі",
+            "base_uk": "laituri — причал; платформа"
+          },
+          {
+            "term_fi": "napitettu",
+            "gloss_uk": "застебнута",
+            "base_uk": "napittaa — застібати на ґудзики"
+          },
+          {
+            "term_fi": "kaipaa",
+            "gloss_uk": "сумую",
+            "base_uk": "kaivata — сумувати, тужити"
+          },
+          {
+            "term_fi": "kunhan",
+            "gloss_uk": "аби лиш",
+            "base_uk": "kunhan — аби, якщо тільки"
+          },
+          {
+            "term_fi": "säännön",
+            "gloss_uk": "правило",
+            "base_uk": "sääntö — правило"
+          }
+        ]
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-24-ajatus",
+        "content_hash": "sha256:b75872d553f53005344de229a7979dfd9742d603238d41f2e327c1b14a926b5c"
+      }
+    }
+  ]
+}

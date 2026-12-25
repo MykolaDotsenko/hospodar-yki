@@ -13,6 +13,7 @@ import { OWN_TAKE_CONSENT_UK, dropSound, soundUrl, useTakeRecorder } from "../ui
 import { decodeSpeech, wavOf } from "../ui/ownSpeech.ts";
 import { PassageButton } from "../ui/PassageButton.tsx";
 import { OwnSpeechText } from "../ui/OwnSpeechText.tsx";
+import { startStep } from "../ui/stepStart.ts";
 
 type Snap = { state: LearnerState; revision: number };
 const FEEL_UK: Record<FluencyFeel, string> = { easier: "Легше", same: "Так само", harder: "Важче" };
@@ -115,7 +116,7 @@ export function ThreeTellings({ card, repository, snapshot, onSaved }: { card: P
   useEffect(() => { if (left === 0) finish(); }, [left]);
   const stage = saved && round !== NEW_TOPIC ? "saved" : compare && round !== NEW_TOPIC ? "compare" : round === null ? "start" : `${round}:${running ? "on" : "off"}`;
   const first = useRef(stage);
-  useLayoutEffect(() => { if (stage !== first.current) { first.current = ""; heading.current?.focus(); } }, [stage]);   // the pressed button is gone: the new step takes the focus
+  useLayoutEffect(() => { if (stage !== first.current) { first.current = ""; startStep(heading.current); } }, [stage]);   // the pressed button is gone: the new step takes the focus
 
   async function begin(n: number) {
     setError(null);

@@ -23,6 +23,7 @@ import { basicSpeakingTasks, harderSpeakingTasks } from "./speakingTasks.ts";
 import { twiceSets } from "./listenTwice.ts";
 import { packSets } from "./severalTexts.ts";
 import { viewSets } from "./twoViews.ts";
+import { thoughtSets } from "./thoughtLine.ts";
 import { fastSets } from "./fastSpeech.ts";
 import { stanceSets } from "./stance.ts";
 import { listenerSets } from "./twoListeners.ts";
@@ -56,6 +57,7 @@ const session = (view: string): CourseTask[] => sessionTasks.filter(t => t.view 
 const TASKS: Record<string, () => CourseTask[]> = {
   packs: () => cardsOf(packSets),
   views: () => cardsOf(viewSets),
+  thought: () => cardsOf(thoughtSets),
   longread: () => session("longread"),
   evidence: () => session("reading"),
   parts: () => cardsOf(partsSets),

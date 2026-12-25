@@ -16,6 +16,7 @@ import { NextByEar } from "../ui/NextByEar.tsx";
 import { useSubScreen } from "../ui/useSubScreen.ts";
 import { Uk } from "./DiscoveryScreen.tsx";
 import type { R08Saving } from "./R08MissionScreen.tsx";
+import { startStep } from "../ui/stepStart.ts";
 
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 const SCENES: [string, string, string] = ["сцена", "сцени", "сцен"], LINES: [string, string, string] = ["репліка", "репліки", "реплік"];
@@ -182,7 +183,7 @@ export function SceneRun({ scene, mode, preview, onExit, saving, after }: { scen
   const busy = useRef(false);
   const heading = useRef<HTMLHeadingElement>(null);
   const check = session.mode === "check", at = sceneLineAt(session), line = scene.lines[at]!, form = session.forms[at], of = scene.lines.length;
-  useLayoutEffect(() => { heading.current?.focus(); }, [session.phase, at]);
+  useLayoutEffect(() => { startStep(heading.current); }, [session.phase, at]);
   useEffect(() => {
     if (!learner || saveState === "saved") return;
     try {

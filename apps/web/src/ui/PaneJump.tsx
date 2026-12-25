@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type RefObject } from "react";
  * On a phone the text and its questions stand one under the other: one pinned button takes the learner to the other of
  * the two and back to the very place they left (a wide screen shows both side by side and has no such button).
  */
-export function PaneJump({ text, questions, answered, of }: { text: RefObject<HTMLHeadingElement | null>; questions: RefObject<HTMLHeadingElement | null>; answered: number; of: number }) {
+export function PaneJump({ text, questions, answered, of, there = "До питань · відповідей" }: { text: RefObject<HTMLHeadingElement | null>; questions: RefObject<HTMLHeadingElement | null>; answered: number; of: number; /** What the button says from the text, before «2 з 5». */ there?: string }) {
   const [below, setBelow] = useState(false);
   const left = useRef<{ text: number | null; questions: number | null; control: HTMLElement | null }>({ text: null, questions: null, control: null });
   const bar = useRef<HTMLDivElement>(null);
@@ -30,8 +30,8 @@ export function PaneJump({ text, questions, answered, of }: { text: RefObject<HT
   };
   // The control last used among the questions keeps its focus on the way back.
   useEffect(() => {
-    const on = (e: FocusEvent) => { const el = e.target as HTMLElement; if (el.closest?.("[data-pane='questions']") && el.matches("input, textarea")) left.current.control = el; };
+    const on = (e: FocusEvent) => { const el = e.target as HTMLElement; if (el.closest?.("[data-pane='questions']") && el.matches("input, textarea, select")) left.current.control = el; };
     document.addEventListener("focusin", on); return () => document.removeEventListener("focusin", on);
   }, []);
-  return <div className="pane-jump" ref={bar}><button type="button" className="btn secondary" onClick={jump} data-testid="pane-jump">{below ? "До тексту" : `До питань · відповідей ${answered} з ${of}`}</button></div>;
+  return <div className="pane-jump" ref={bar}><button type="button" className="btn secondary" onClick={jump} data-testid="pane-jump">{below ? "До тексту" : `${there} ${answered} з ${of}`}</button></div>;
 }

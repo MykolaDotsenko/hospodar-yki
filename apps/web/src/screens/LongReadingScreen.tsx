@@ -20,6 +20,7 @@ import { UkWithFi } from "../ui/UkWithFi.tsx";
 import { GlossBox, useWordGlosses } from "../ui/WordGlosses.tsx";
 import { countUk } from "../ui/formatUk.ts";
 import { useSubScreen } from "../ui/useSubScreen.ts";
+import { startStep } from "../ui/stepStart.ts";
 
 type Snap = { state: LearnerState; revision: number };
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
@@ -118,7 +119,7 @@ function LongReadingRun({ text, repository, snapshot, onSaved, onExit, exitLabel
   const busy = useRef(false);
   const heading = useRef<HTMLHeadingElement>(null), textTitle = useRef<HTMLHeadingElement>(null), questionsTitle = useRef<HTMLHeadingElement>(null);
   const glosses = useWordGlosses(longText(text), text.glosses);
-  useLayoutEffect(() => { heading.current?.focus(); }, [s.phase, s.repairs.length]);
+  useLayoutEffect(() => { startStep(heading.current); }, [s.phase, s.repairs.length]);
   useEffect(() => {
     if (preview || saveState === "saved") return;
     try {

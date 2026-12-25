@@ -11,8 +11,9 @@ export const TRAP: Record<LongTrap, { name: string; advice: string }> = {
 };
 
 /** The text laid out as its genre is: headings, lists, a table, the header lines of an e-mail, a journalist's questions. */
-export function LongTextView({ text, marks, glosses, titleRef, id = "long-text-title" }: {
+export function LongTextView({ text, marks, glosses, titleRef, id = "long-text-title", numbered }: {
   text: Pick<LongText, "title_fi" | "from_fi" | "blocks">; titleRef?: RefObject<HTMLHeadingElement | null>; /** The heading's id: another one for a second text on the page. */ id?: string;
+  /** Every paragraph carries its number (a task speaks of paragraphs by it). */ numbered?: boolean;
   /** Question numbers by the line that decides them (review only). */ marks?: ReadonlyMap<number, number[]>;
   /** Marks explained words of a printed run that starts at this place (review only). */ glosses?: ReturnType<typeof useWordGlosses>;
 }) {
@@ -36,7 +37,7 @@ export function LongTextView({ text, marks, glosses, titleRef, id = "long-text-t
               const inner = marks?.has(l.unit ?? -1) ? <mark className="learning-cue evidence-span">{run(c.text, c.start)}{n === l.cells!.length - 1 && cue(l.unit)}</mark> : run(c.text, c.start);
               return n === 0 ? <th key={c.start} scope="row">{inner}</th> : <td key={c.start}>{inner}</td>; })}</tr>)}</tbody>
           </table>);
-        return <p key={i}>{p.lines.map((l, n) => <Fragment key={l.start}>{n > 0 && " "}{line(l)}</Fragment>)}</p>;
+        return <p key={i}>{numbered && <span className="para-n" data-para={i + 1}>{i + 1}</span>}{p.lines.map((l, n) => <Fragment key={l.start}>{n > 0 && " "}{line(l)}</Fragment>)}</p>;
       })}
     </article>
   );

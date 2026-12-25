@@ -14030,6 +14030,64 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-24-ajatus",
+      "checked_at": "2026-12-24",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-24",
+      "scope": [
+        "finnish",
+        "answer_keys",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-24-ajatus.md",
+      "not_checked_uk": "Перевірено 8 наборів «Хід думки», крок цієї вправи на сторінці «Читання» й українські написи екрана. Решту сторінки «Читання» вичитано раніше. Останні правки після третього розв'язування ще раз ніхто не розв'язував. Рівень B2.1 визначено на око. Редактор не користувався словником та програмою розбору форм.",
+      "files": [
+        "learning/exercises/b1/exam-prep/thought-line-v1.json",
+        "learning/plans/yki-parts-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/exam-prep/thought-line-v1.json",
+          "id": "ak-palaute"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/thought-line-v1.json",
+          "id": "ak-kone-vastaa"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/thought-line-v1.json",
+          "id": "ak-talkoot"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/thought-line-v1.json",
+          "id": "ak-unikello"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/thought-line-v1.json",
+          "id": "ak-niitty"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/thought-line-v1.json",
+          "id": "ak-arvio"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/thought-line-v1.json",
+          "id": "ak-kirje"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/thought-line-v1.json",
+          "id": "ak-kultareunat"
+        },
+        {
+          "file": "learning/plans/yki-parts-v1.json",
+          "id": "yki-prep-reading"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

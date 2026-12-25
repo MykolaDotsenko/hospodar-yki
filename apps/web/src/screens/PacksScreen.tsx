@@ -15,6 +15,7 @@ import { GlossBox, useWordGlosses } from "../ui/WordGlosses.tsx";
 import { countUk, durationUk, whenUk } from "../ui/formatUk.ts";
 import { useSubScreen } from "../ui/useSubScreen.ts";
 import type { R08Saving } from "./R08MissionScreen.tsx";
+import { startStep } from "../ui/stepStart.ts";
 
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 const nums = (at: readonly number[]) => at.map(i => i + 1).join(", ").replace(/, (?=\d+$)/, " і ");
@@ -213,7 +214,7 @@ export function PackRun({ set, mode, preview, onExit, exitLabel = "До спис
   const { phase } = session, { at } = input, answering = phase === "round" || phase === "look";
   const text = pack.texts[at]!, from = at * PACK_QUESTIONS, left = phase === "round" ? packLeft(session.minutes, input) : null;
 
-  useLayoutEffect(() => { places.current = [null, null, null]; heading.current?.focus(); }, [phase]);
+  useLayoutEffect(() => { places.current = [null, null, null]; startStep(heading.current); }, [phase]);
   // The time belongs to the text on screen, and only while the page is looked at.
   useEffect(() => {
     if (phase !== "round") return;

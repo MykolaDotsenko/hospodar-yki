@@ -9,6 +9,7 @@ import { OwnTextLook } from "../ui/OwnTextLook.tsx";
 import { KeepWord } from "../ui/WordGlosses.tsx";
 import { Highlighted, Uk } from "./DiscoveryScreen.tsx";
 import type { R08Saving } from "./R08MissionScreen.tsx";
+import { startStep } from "../ui/stepStart.ts";
 
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 /** Understanding and building are two results, said apart (E03-G02: never one score). */
@@ -101,7 +102,7 @@ export function WordPartsRun({ set, mode, preview, onExit, exitLabel = "До с�
   const onWord = phase === "word" || phase === "retry" || phase === "word_key", onBuild = phase === "build" || phase === "repair" || phase === "build_key";
   const word = onWord ? half.words[at] : undefined, met = onWord ? session.words[at] : undefined;
   const build = onBuild ? half.build[at] : undefined, built = onBuild ? session.build[at] : undefined;
-  useLayoutEffect(() => { heading.current?.focus(); }, [phase, at]);
+  useLayoutEffect(() => { startStep(heading.current); }, [phase, at]);
   useEffect(() => {
     if (!learner || saveState === "saved") return;
     try {

@@ -21,6 +21,7 @@ import { cap, OwnText } from "./taskRun.tsx";
 import { OwnSpeechText } from "../ui/OwnSpeechText.tsx";
 import { OwnTextLook } from "../ui/OwnTextLook.tsx";
 import { voicesOfFolder } from "../content/readers.ts";
+import { startStep } from "../ui/stepStart.ts";
 
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 /** Two minutes are plenty for any turn of this talk. */
@@ -206,7 +207,7 @@ export function ListenersRun({ set, mode, preview, onExit, exitLabel = "До с�
   const busy = useRef(false), heading = useRef<HTMLHeadingElement>(null);
   const { phase } = session, written = session.a ? !session.a.aloud : chosen === "written", lacking = listenerMissing(session);
 
-  useLayoutEffect(() => { heading.current?.focus(); }, [phase, repeated]);
+  useLayoutEffect(() => { startStep(heading.current); }, [phase, repeated]);
   useEffect(() => {
     if (!learner || saveState === "saved") return;
     try {

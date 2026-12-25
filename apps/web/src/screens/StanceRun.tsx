@@ -17,6 +17,7 @@ import { useSubScreen } from "../ui/useSubScreen.ts";
 import { GlossBox, useWordGlosses } from "../ui/WordGlosses.tsx";
 import type { R08Saving } from "./R08MissionScreen.tsx";
 import { cap, OwnText } from "./taskRun.tsx";
+import { startStep } from "../ui/stepStart.ts";
 
 /**
  * «Ставлення й натяк» (evidence-guided-listening, yki-constructive-alignment, graduated-task-sequencing, spaced-retrieval;
@@ -178,7 +179,7 @@ export function StanceRun({ set, mode, preview, onExit, exitLabel = "До спи
   const busy = useRef(false), heading = useRef<HTMLHeadingElement>(null);
   const { phase } = session, result = stanceResult(session, set);
 
-  useLayoutEffect(() => { heading.current?.focus(); }, [phase]);
+  useLayoutEffect(() => { startStep(heading.current); }, [phase]);
   useEffect(() => {
     if (!learner || saveState === "saved") return;
     try {

@@ -14,6 +14,7 @@ import { useSubScreen } from "../ui/useSubScreen.ts";
 import { Highlighted, Uk } from "./DiscoveryScreen.tsx";
 import type { R08Saving } from "./R08MissionScreen.tsx";
 import { cap, OwnText, wordsIn } from "./taskRun.tsx";
+import { startStep } from "../ui/stepStart.ts";
 
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 const ALL = Array.from({ length: LETTER_PHRASES }, (_, n) => n), SIDES: readonly LetterSide[] = [0, 1];
@@ -156,7 +157,7 @@ export function LetterPhraseRun({ set, mode, preview, onExit, exitLabel = "До 
   // A right phrase leads straight on; what it was is said above the next one. Before the letter only that it came: no phrase is in view there.
   const done = [...session.answers.map((a, i) => ({ n: order[i]!, answer: a.answer, verdict: a.verdict })), ...session.again.map(a => ({ ...a, n: order[a.at]! }))].pop();
   const came = !check && done?.verdict === "match" && events[events.length - 1]?.type !== "CONTINUE" ? done : null;
-  useLayoutEffect(() => { heading.current?.focus(); }, [phase, at]);
+  useLayoutEffect(() => { startStep(heading.current); }, [phase, at]);
   useEffect(() => {
     if (!learner || saveState === "saved") return;
     try {

@@ -15,6 +15,7 @@ import { countUk, durationUk } from "../ui/formatUk.ts";
 import { TaskAudio } from "../ui/TaskAudio.tsx";
 import { packAbout, packSets, packsNext } from "../content/severalTexts.ts";
 import { viewSets, viewsNext } from "../content/twoViews.ts";
+import { thoughtNext, thoughtSets } from "../content/thoughtLine.ts";
 import { debouncedSave } from "../ui/leaveFlush.ts";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 import { DiscardDraft } from "../ui/DiscardDraft.tsx";
@@ -26,11 +27,12 @@ type Loaded = { kind: "loading" } | { kind: "ready"; draft: ReadingDraftRow | nu
 const JUDGE_UK: Record<ReadingJudgement, string> = { same: "Те саме за змістом", partly: "Частково", different: "Інше" };
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 
-export function ReadingScreen({ repository, snapshot, onSaved, onHome, initialId, back, listenFirst, onPacks, onViews }: {
+export function ReadingScreen({ repository, snapshot, onSaved, onHome, initialId, back, listenFirst, onPacks, onViews, onThought }: {
   repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onHome: () => void; initialId?: string | null;
   /** The library's «Спершу послухати»: a text with a read-aloud recording opens by ear first (never a resumed draft). */
   listenFirst?: boolean;
   /** «Кілька текстів разом»: one set, or (null) their list. */ onPacks?: ((id: string | null) => void) | undefined;
+  /** «Хід думки»: one set, or (null) their list. */ onThought?: ((id: string | null) => void) | undefined;
   /** «Дві думки про одне»: one set, or (null) their list. */ onViews?: ((id: string | null) => void) | undefined;
   /** Opened as a step of a place's «Ціла справа»: leaving the task (done, save and exit, discard) returns to that place. */
   back?: { label: string; go: () => void };
@@ -93,7 +95,7 @@ export function ReadingScreen({ repository, snapshot, onSaved, onHome, initialId
   if (item) return <Reading key={item.id} item={item} repository={repository} snapshot={snapshot}
     initialDraft={resume ? loaded.draft : null} onSaved={onSaved} onExit={back?.go ?? clear} onHome={back?.go ?? onHome} exitLabel={back?.label}
     listenFirst={Boolean(listenFirst)} />;
-  const done = knownTaskIds(snapshot.state), pack = onPacks ? packsNext(snapshot.state) : null, views = onViews ? viewsNext(snapshot.state) : null;
+  const done = knownTaskIds(snapshot.state), pack = onPacks ? packsNext(snapshot.state) : null, views = onViews ? viewsNext(snapshot.state) : null, thought = onThought ? thoughtNext(snapshot.state) : null;
   return (
     <section className="panel" data-accent="reading" aria-labelledby="rd-title">
       <Eyebrow accent="reading">Навчання · читання</Eyebrow>
@@ -136,6 +138,22 @@ export function ReadingScreen({ repository, snapshot, onSaved, onHome, initialId
             <li><button type="button" className="choice" data-opens="views:all" onClick={() => onViews(null)}>
               <span>Усі набори</span>
               <small>{countUk(viewSets.length, ["набір", "набори", "наборів"])}, до кожного ще два тексти через тиждень</small>
+            </button></li>
+          </ul>
+        </>
+      )}
+      {onThought && thoughtSets.length > 0 && (
+        <>
+          <h2>Хід думки</h2>
+          <p className="muted">Один автор, довший текст: куди веде думка, навіщо приклад, що сказано лише натяком.</p>
+          <ul className="choices" aria-label="Хід думки">
+            {thought && <li><button type="button" className="choice" data-opens={`thought:${thought.set.id}`} onClick={() => onThought(thought.set.id)}>
+              <span>{thought.set.title_uk}</span>
+              <small>{thought.set.level} · {thought.due ? "сьогодні: новий текст" : "наступний текст"}</small>
+            </button></li>}
+            <li><button type="button" className="choice" data-opens="thought:all" onClick={() => onThought(null)}>
+              <span>Усі тексти</span>
+              <small>{countUk(thoughtSets.length, ["текст", "тексти", "текстів"])}, до кожного ще один через тиждень</small>
             </button></li>
           </ul>
         </>

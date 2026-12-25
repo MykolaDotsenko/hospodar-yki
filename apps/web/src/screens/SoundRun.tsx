@@ -17,6 +17,7 @@ import { countUk, whenUk } from "../ui/formatUk.ts";
 import { useSubScreen } from "../ui/useSubScreen.ts";
 import { Highlighted, Uk } from "./DiscoveryScreen.tsx";
 import type { R08Saving } from "./R08MissionScreen.tsx";
+import { startStep } from "../ui/stepStart.ts";
 
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 const VOICES: [string, string, string] = ["голос", "голоси", "голосів"];
@@ -166,7 +167,7 @@ export function SoundRun({ set, mode, preview, onExit, exitLabel = "До спи�
   const check = session.mode === "check", at = soundAt(session), item = items[at];
   const place = session.phase === "write" ? "w" as const : at, clip = session.phase === "listen" || session.phase === "write" ? soundVoices(set.id, session.mode, place)[0] : undefined;
   const heardIt = sounded === `${session.phase}:${place}`;
-  useLayoutEffect(() => { heading.current?.focus(); }, [session.phase, at]);
+  useLayoutEffect(() => { startStep(heading.current); }, [session.phase, at]);
   useEffect(() => {
     if (!learner || saveState === "saved") return;
     try {

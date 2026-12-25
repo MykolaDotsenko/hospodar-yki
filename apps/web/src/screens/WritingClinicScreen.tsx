@@ -24,6 +24,7 @@ import { SpokenForms } from "../ui/SpokenForms.tsx";
 import { OwnTextAfter, OwnTextCues } from "../ui/OwnTextCues.tsx";
 import { useSubScreen } from "../ui/useSubScreen.ts";
 import { countUk } from "../ui/formatUk.ts";
+import { startStep } from "../ui/stepStart.ts";
 
 type Snap = { state: LearnerState; revision: number };
 type Loaded = { kind: "loading" } | { kind: "ready"; draft: ClinicDraftRow | null; blocked: string | null };
@@ -195,7 +196,7 @@ function Clinic({ item, repository, snapshot, initialDraft, onSaved, onExit, onH
   const [planStep, setPlanStep] = useState<"none" | "editing" | "done">("none");
   const [plan, setPlan] = useState("");
   const ownPlan = planStep === "done" && plan.trim() ? plan.trim() : null;
-  useLayoutEffect(() => { heading.current?.focus(); }, [s.phase]);
+  useLayoutEffect(() => { startStep(heading.current); }, [s.phase]);
 
   function currentText() {
     // onInput captures the exact value synchronously even before React commits a fast final change.

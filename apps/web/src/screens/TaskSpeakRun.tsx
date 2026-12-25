@@ -14,6 +14,7 @@ import { cap, OwnText, TakeOne, TaskAgain, TaskKey, TaskRead, TaskResult, TaskSc
 import { OwnSpeechText } from "../ui/OwnSpeechText.tsx";
 import { OwnTextLook } from "../ui/OwnTextLook.tsx";
 import { voicesOfFolder } from "../content/readers.ts";
+import { startStep } from "../ui/stepStart.ts";
 
 /** An own take is cut off after three minutes: long enough for any of these answers. */
 const TAKE_MAX_MS = 180_000;
@@ -57,7 +58,7 @@ export function TaskSpeakRun({ set, mode, preview, onExit, exitLabel = "До с�
   const [repeated, setRepeated] = useState(false);                            // the last answer has been said once more, not saved yet
   const heading = useRef<HTMLHeadingElement>(null);
   const check = session.mode === "check", phase = session.phase, written = session.own ? !session.own.aloud : chosen === "written";
-  useLayoutEffect(() => { heading.current?.focus(); }, [phase, repeated]);
+  useLayoutEffect(() => { startStep(heading.current); }, [phase, repeated]);
   const last = session.own && latestAnswer(session), lastTake = own.takes[session.added ? ADDED : FIRST];
 
   const submitRead = submit(() => {

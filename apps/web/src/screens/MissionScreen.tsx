@@ -18,6 +18,7 @@ import { UkWithFi } from "../ui/UkWithFi.tsx";
 import { debouncedSave } from "../ui/leaveFlush.ts";
 import { DiscardDraft } from "../ui/DiscardDraft.tsx";
 import { OwnTextLook } from "../ui/OwnTextLook.tsx";
+import { startStep } from "../ui/stepStart.ts";
 
 const STEPS: Array<{ phase: MissionPhase; label: string }> = [
   { phase: "answer", label: "Спроба" },
@@ -93,7 +94,7 @@ export function MissionScreen({ repository, snapshot, onSaved, onHome, initialTa
   // Placed while the step is drawn (layout effect, like every step focus): a later one took the focus from a field the
   // learner had already touched, and what they typed next was lost.
   const [restarts, setRestarts] = useState(0);
-  useLayoutEffect(() => { if (ready && !blocked) heading.current?.focus(); }, [ready, blocked, mission.phase, task.id, restarts]);
+  useLayoutEffect(() => { if (ready && !blocked) startStep(heading.current); }, [ready, blocked, mission.phase, task.id, restarts]);
 
   useEffect(() => {
     let alive = true;
