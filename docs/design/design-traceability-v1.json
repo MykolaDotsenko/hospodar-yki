@@ -1,6 +1,6 @@
 {
   "schema": "hospodar-design-traceability-v1",
-  "updated": "2026-12-22",
+  "updated": "2026-12-25",
   "purpose": "Every design/UX requirement from the canonical spec and research has an honest implementation status; ENFORCED and PARTIAL entries point to tests that exist. Checked by scripts/validate_design_traceability.py. Status describes the product, not a learning effect.",
   "sources": [
     "docs/15-two-modes-skill-scopes.md",
@@ -45,7 +45,8 @@
     "PARTIAL": "some automated evidence; gap stated",
     "NOT_YET": "not built; plan step stated",
     "STUDY_NOT_RUN": "requires a human study; plan stated",
-    "SUPERSEDED": "replaced by a newer canonical rule"
+    "SUPERSEDED": "replaced by a newer canonical rule",
+    "DROPPED": "deliberately not pursued; decision names the owner decision and reason says what the product does instead"
   },
   "requirements": [
     {
@@ -1265,7 +1266,7 @@
           "contains": "one sentence in two voices: no text before the meaning is decided, the second voice only for the missing words; the key brings the text, the translation and both voices; an unfinished run resumes; meaning and words are reported apart"
         }
       ],
-      "gap": "Real human voices now in apps/web (24 readers in «Довгі й короткі звуки»; 36 sentences read by two people each in «Речення двома голосами»; LibriVox: one text read by 2 narrators + a 3rd work; Commons dialogue/monologues/phrases; 6 SKN dialect samples; a human-read story as a listening mission). Still missing: conversational multi-talker B1 recordings with checked transcripts and questions (R05 rights + S2); LibriVox is literary read speech."
+      "gap": "Real human voices now in apps/web (24 readers in «Довгі й короткі звуки»; 36 sentences read by two people each in «Речення двома голосами»; LibriVox: one text read by 2 narrators + a 3rd work; Commons dialogue/monologues/phrases; 6 SKN dialect samples; a human-read story as a listening mission). Since 23.12.2026 three real conversations have questions as well. LibriVox is literary read speech; captions of the conversations were not compared by ear. No recordings are commissioned (DEC-07)."
     },
     {
       "id": "SENS-05",
@@ -2798,7 +2799,7 @@
           "contains": "meaning and words are counted apart, speaking leaves no result, and a preview is never learner evidence"
         }
       ],
-      "gap": "Same text in several human voices, and «Довгі й короткі звуки»: 6 sets of natural phrases in which only the length of a sound differs, hearing kept apart from saying. «Речення двома голосами»: one sentence in two voices, first its meaning, then its words. Missing: consented recordings made for this purpose (tuli/tuuli/tulli) and any feedback on the learner's pronunciation."
+      "gap": "Same text in several human voices, and «Довгі й короткі звуки»: 6 sets of natural phrases in which only the length of a sound differs, hearing kept apart from saying. «Речення двома голосами»: one sentence in two voices, first its meaning, then its words. Not built: any feedback on the learner's pronunciation. No recordings are made for this purpose (DEC-07)."
     },
     {
       "id": "GL-05",
@@ -2862,8 +2863,9 @@
       "id": "GL-07",
       "source": "research/pedagogy/26-global-effective-language-learning-2026-10.md",
       "summary": "Controlled research R-L01…05 with consent and a strong control; no invented uplift",
-      "status": "STUDY_NOT_RUN",
-      "plan": "R01 preregistration-ready draft; recruitment, consent and day-14/30 blinded S2 outcomes not started."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No study scored by Finnish raters is planned; no claim of a measured learning effect or of better learning than another product is made."
     },
     {
       "id": "GL-08",
@@ -3002,7 +3004,7 @@
           "contains": "the screen says who reads: nobody yet, some of the recordings, or all of them — and never calls a synthetic voice a person"
         }
       ],
-      "gap": "Transcript only after answering; real human voices; long and short sounds in 24 voices with new voices in the seven-day check; whole sentences in two voices. Licensed two-speaker puhekieli dialogues with questions are not built. 24.12.2026: 182 more recordings of native readers for 310 dictionary words. A recording kit lets people replace the synthetic voice text by text; no such recording exists yet."
+      "gap": "Transcript only after answering; real human voices; long and short sounds in 24 voices with new voices in the seven-day check; whole sentences in two voices. Three open-licensed conversations with questions stand since 23.12.2026, captions not compared by ear. 24.12.2026: 182 more recordings of native readers for 310 dictionary words. A recording kit exists and is unused; no recordings are commissioned (DEC-07)."
     },
     {
       "id": "R06",
@@ -3184,8 +3186,18 @@
       "id": "AUD-01",
       "source": "docs/11-mvp-product-requirements.md",
       "summary": "Modern everyday 2–3-min multi-speaker B1 dialogues with text, gist/detail/inference questions and attribution",
-      "status": "NOT_YET",
-      "plan": "R05 intake: licensed/consented recordings + S2-checked transcripts and questions; none imported yet."
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "file": "apps/web/src/content/talks.test.ts",
+          "contains": "every saved passage of the three recordings is a listening lesson with captions, the credit, licence and page of its own recording"
+        },
+        {
+          "file": "apps/web/e2e/talk.spec.ts",
+          "contains": "unscripted conversation (kirja-puhe): own answers without the text; then the text as it was said"
+        }
+      ],
+      "gap": "Built from open-licensed recordings: 31 passages of three real conversations (CC BY 4.0 / CC BY-SA 4.0) with captions, questions and credit. The passages last 19–68 seconds, not 2–3-minute everyday scenes, and the captions were not compared by ear. No recordings are commissioned (DEC-07); more only from open sources."
     },
     {
       "id": "AUD-02",
@@ -3259,7 +3271,7 @@
           "contains": "speaking accepts a text plan or a session-only voice flag; empty is refused; audio is never in evidence"
         }
       ],
-      "gap": "Speaking is always 'not assessed' (ungraded) — honest; differentiated feedback by dimension needs calibrated human review (R04)."
+      "gap": "Speaking is always 'not assessed' (ungraded) — honest; a separate own check for task, connection and form is still to be built (R4-02); no rater is planned (DEC-07)."
     },
     {
       "id": "AUD-06",
@@ -3610,8 +3622,9 @@
       "id": "R7-16",
       "source": "research/ux/21-r07-meaningful-interactive-finnish-ux-2026-10.md",
       "summary": "Human outcome/harms vs strong equal-time comparator, blinded day-14/30, nulls reported",
-      "status": "STUDY_NOT_RUN",
-      "plan": "Controlled equal-time human study with blinded delayed (day-14/30) unseen outcomes; NOT RUN."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No study scored by Finnish raters is planned; no claim of a measured learning effect or of better learning than another product is made."
     },
     {
       "id": "R7-17",
@@ -3683,15 +3696,26 @@
       "id": "R5-03",
       "source": "research/pedagogy/32-r05-multitalker-phonetic-transfer-2026-10.md",
       "summary": "≥1 verified A2/B1 multi-talker everyday task with gist/detail + self-repair (S2)",
-      "status": "NOT_YET",
-      "plan": "R05 Stage A: rights-cleared two-voice everyday dialogue + S2 questions (AUD-01)."
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "file": "apps/web/src/content/talks.test.ts",
+          "contains": "every saved passage of the three recordings is a listening lesson with captions, the credit, licence and page of its own recording"
+        },
+        {
+          "file": "apps/web/e2e/talk.spec.ts",
+          "contains": "unscripted conversation (kirja-puhe): own answers without the text; then the text as it was said"
+        }
+      ],
+      "gap": "Real two- and three-voice conversations with gist and detail questions, an own second listening after a mistake and an own turn. Proofread by the AI language editor; the captions were not compared by ear."
     },
     {
       "id": "R5-04",
       "source": "research/pedagogy/32-r05-multitalker-phonetic-transfer-2026-10.md",
       "summary": "Target phoneme/length contrast human-verified",
-      "status": "NOT_YET",
-      "plan": "«Довгі й короткі звуки» uses 121 licensed clips whose contrast two recognisers confirmed; nobody has listened to them. Needs a person who checks each contrast by ear, and tuli/tuuli/tulli recorded for the purpose."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "Nobody is asked to check the contrasts by ear: the 121 open-licensed clips stay as two recognisers confirmed them, and the screens say so."
     },
     {
       "id": "R5-05",
@@ -3811,8 +3835,9 @@
       "id": "R5-12",
       "source": "research/pedagogy/32-r05-multitalker-phonetic-transfer-2026-10.md",
       "summary": "Native voices have dated signed releases; personal data blocked",
-      "status": "NOT_YET",
-      "plan": "Only for new project recordings (none yet); release forms before import."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No new project recordings are made, so there are no release forms; only open-licensed recordings with credit and licence are used."
     },
     {
       "id": "R5-13",
@@ -3831,8 +3856,9 @@
       "id": "R5-14",
       "source": "research/pedagogy/32-r05-multitalker-phonetic-transfer-2026-10.md",
       "summary": "Day-14/30 unseen comprehension + speaking vs matched active control",
-      "status": "STUDY_NOT_RUN",
-      "plan": "Controlled equal-time human study with blinded delayed (day-14/30) unseen outcomes; NOT RUN."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No study scored by Finnish raters is planned; no claim of a measured learning effect or of better learning than another product is made."
     },
     {
       "id": "R5-15",
@@ -4123,8 +4149,9 @@
       "id": "R6-17",
       "source": "research/pedagogy/33-r06-transparent-adaptive-finnish-learning-2026-10.md",
       "summary": "Controlled time-matched blinded day-14/30 real-user evaluation",
-      "status": "STUDY_NOT_RUN",
-      "plan": "Controlled equal-time human study with blinded delayed (day-14/30) unseen outcomes; NOT RUN."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No study scored by Finnish raters is planned; no claim of a measured learning effect or of better learning than another product is made."
     },
     {
       "id": "R6-18",
@@ -4398,8 +4425,9 @@
       "id": "R8-17",
       "source": "research/pedagogy/34-r08-finnish-case-stems-meaning-transfer-2026-10.md",
       "summary": "Delayed outcomes vs strong active equivalent with CIs and harms",
-      "status": "STUDY_NOT_RUN",
-      "plan": "Controlled equal-time human study with blinded delayed (day-14/30) unseen outcomes; NOT RUN."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No study scored by Finnish raters is planned; no claim of a measured learning effect or of better learning than another product is made."
     },
     {
       "id": "R8-18",
@@ -4431,14 +4459,14 @@
       "source": "research/pedagogy/31-r04-speaking-writing-human-calibrated-assessment-2026-10.md",
       "summary": "OPH level 3/4 speaking/writing criterion mapping reviewed by S2",
       "status": "NOT_YET",
-      "plan": "S2 reviewer maps OPH criteria to the two formative rubrics."
+      "plan": "Map the official descriptions of levels 3 and 4 (paraphrased, linked) to the learner's own check of writing and of speaking; checked by the AI language editor, never a level."
     },
     {
       "id": "R4-02",
       "source": "research/pedagogy/31-r04-speaking-writing-human-calibrated-assessment-2026-10.md",
       "summary": "Speaking vs writing dimensions independent; task success first",
       "status": "NOT_YET",
-      "plan": "Formative rubric UI after S2 mapping (R4-01)."
+      "plan": "After R4-01: separate checks for speaking and writing after the own answer, the task first, then connection, tone and form; no sum and no level."
     },
     {
       "id": "R4-03",
@@ -4460,15 +4488,17 @@
       "id": "R4-04",
       "source": "research/pedagogy/31-r04-speaking-writing-human-calibrated-assessment-2026-10.md",
       "summary": "2+ blind human raters on a calibration subset with adjudication logs",
-      "status": "STUDY_NOT_RUN",
-      "plan": "Rater calibration study; NOT RUN."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No rater calibration: writing and speaking stay without a level; the learner compares with the task's points, a possible answer and exact on-device cues."
     },
     {
       "id": "R4-05",
       "source": "research/pedagogy/31-r04-speaking-writing-human-calibrated-assessment-2026-10.md",
       "summary": "Agreement reported with kappa/ICC and CIs, not correlation",
-      "status": "STUDY_NOT_RUN",
-      "plan": "Part of the R4-04 calibration study; NOT RUN."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No rater calibration, so there is no agreement to report; writing and speaking stay without a level."
     },
     {
       "id": "R4-06",
@@ -4588,8 +4618,9 @@
       "id": "R4-11",
       "source": "research/pedagogy/31-r04-speaking-writing-human-calibrated-assessment-2026-10.md",
       "summary": "Longitudinal day-14/30 speaking/writing vs matched active comparator",
-      "status": "STUDY_NOT_RUN",
-      "plan": "Controlled equal-time human study with blinded delayed (day-14/30) unseen outcomes; NOT RUN."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No study scored by Finnish raters is planned; no claim of a measured learning effect or of better learning than another product is made."
     },
     {
       "id": "R4-12",
@@ -5159,8 +5190,9 @@
       "id": "SD-G11",
       "source": "research/design/19-r05-sound-visual-design-transfer-2026-10.md",
       "summary": "Efficacy on independent day-14 language actions, not satisfaction",
-      "status": "STUDY_NOT_RUN",
-      "plan": "Controlled equal-time human study with blinded delayed (day-14/30) unseen outcomes; NOT RUN."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No study scored by Finnish raters is planned; no claim of a measured learning effect or of better learning than another product is made."
     },
     {
       "id": "SD-G12",
@@ -5791,8 +5823,9 @@
       "id": "R11-19",
       "source": "research/architecture/r11-offline-integrity-resilience-2026-10.md",
       "summary": "Efficacy study with matched pedagogy/time and blind day-14/30 metrics",
-      "status": "STUDY_NOT_RUN",
-      "plan": "Controlled equal-time human study with blinded delayed (day-14/30) unseen outcomes; NOT RUN."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No study scored by Finnish raters is planned; no claim of a measured learning effect or of better learning than another product is made."
     },
     {
       "id": "R11-20",
@@ -6211,8 +6244,9 @@
       "id": "MOT-17",
       "source": "research/gameplay/02-r08-motivation-autonomy-habits-2026-10.md",
       "summary": "Comparable independent day-14/30 communication outcome; harms reported",
-      "status": "STUDY_NOT_RUN",
-      "plan": "Controlled equal-time human study with blinded delayed (day-14/30) unseen outcomes; NOT RUN."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No study scored by Finnish raters is planned; no claim of a measured learning effect or of better learning than another product is made."
     },
     {
       "id": "MOT-18",
@@ -6334,7 +6368,7 @@
           "contains": "media library: licensed voices with credit, learner-started, same text in two voices; axe clean"
         }
       ],
-      "gap": "Human voices exist only as literary readings/dialects; modern multi-speaker dialogues not licensed (AUD-01)."
+      "gap": "Human voices: read sentences, stories, dialects and three real conversations under open licences; most lessons are one synthetic voice, labelled so, and no recordings are commissioned (DEC-07)."
     },
     {
       "id": "CURATED-06",
@@ -7057,8 +7091,18 @@
       "id": "EXAM-07",
       "source": "docs/15-two-modes-skill-scopes.md",
       "summary": "Enough unique S2-reviewed items, live voices, genres and speaking types",
-      "status": "NOT_YET",
-      "plan": "S2-authored held-out bank + licensed multi-voice audio (R05)."
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "file": "apps/web/src/content/examForms.test.ts",
+          "contains": "a rehearsal stays new: no speaking or writing task of LEARN asks for the topic of an exam-only task (EXAM-02, holdout-item-bank-and-calibration)"
+        },
+        {
+          "file": "packages/domain/test/exam-forms.test.ts",
+          "contains": "exam forms: parts stay contiguous in exam order; listening asks true/false and open questions too; a dialogue is one recorded turn per item under one source"
+        }
+      ],
+      "gap": "Eighteen unseen practice sets, ten of 71 tasks, over all 13 task families and nine topics, proofread by the AI language editor. The recordings are synthetic and labelled so; no recordings are commissioned and no person reviews the bank (DEC-07)."
     },
     {
       "id": "EXAM-08",
@@ -7504,7 +7548,7 @@
           "contains": "media library: licensed voices with credit, learner-started, same text in two voices; axe clean"
         }
       ],
-      "gap": "No puhekieli multi-speaker dialogues with inference questions yet (AUD-01)."
+      "gap": "31 passages of real spoken conversations have questions, 16 more ask for the attitude; most other lessons are one synthetic voice."
     },
     {
       "id": "LEARN-10",
@@ -8256,7 +8300,7 @@
           "contains": "after a large set the next unseen set offered is a large one, after a mini set a mini one; only when none of that size is left is another size offered (EXAM-11, YKI-FID-06)"
         }
       ],
-      "gap": "A held-out bank checked by people is not built."
+      "gap": "Eighteen exam-only sets are kept apart from LEARN and proofread by the AI language editor; a check by people is not planned (DEC-07). The sets are not equated."
     },
     {
       "id": "YKI-FID-07",
@@ -9353,7 +9397,7 @@
           "contains": "only the letters that differ are marked, in both words"
         }
       ],
-      "gap": "The quantity lab is built on natural phrases; after the answer the two words stand side by side with the differing letters marked. No rhythm view of the recording, and no isolated tuli/tuuli recordings."
+      "gap": "The quantity lab is built on natural phrases; after the answer the two words stand side by side with the differing letters marked. No rhythm view of the recording, and isolated tuli/tuuli recordings are not planned (DEC-07)."
     },
     {
       "id": "IV2-08",
@@ -9699,8 +9743,9 @@
       "id": "IV2-AC-18",
       "source": "research/ux/20-multimodal-interactive-learning-2026-10.md",
       "summary": "Experiments record immediate and delayed outcomes plus drop-off/cognitive load",
-      "status": "STUDY_NOT_RUN",
-      "plan": "Controlled equal-time human study with blinded delayed (day-14/30) unseen outcomes; NOT RUN."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No study scored by Finnish raters is planned; no claim of a measured learning effect or of better learning than another product is made."
     },
     {
       "id": "IV-01",
@@ -9871,7 +9916,7 @@
           "contains": "long and short sounds: the phrase stays unwritten until the ear has decided"
         }
       ],
-      "gap": "Built with natural phrases from licensed human recordings in which only the length of a sound differs. No recording of the isolated words tuli/tuuli made for this purpose."
+      "gap": "Built with natural phrases from licensed human recordings in which only the length of a sound differs. A recording of the isolated words tuli/tuuli is not planned (DEC-07)."
     },
     {
       "id": "IV-11",
@@ -11040,8 +11085,9 @@
       "id": "AC-46",
       "source": "docs/15-two-modes-skill-scopes.md",
       "summary": "A/B metrics separate meaning comprehension and form correctness; no YKI promises",
-      "status": "STUDY_NOT_RUN",
-      "plan": "Controlled equal-time human study with blinded delayed (day-14/30) unseen outcomes; NOT RUN."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No study scored by Finnish raters is planned; no claim of a measured learning effect or of better learning than another product is made."
     },
     {
       "id": "AC-47",
@@ -12617,7 +12663,7 @@
           "contains": "Typed notes alone are not speaking evidence and no official grade is emitted"
         }
       ],
-      "gap": "UNGRADED implemented; calibration NOT RUN."
+      "gap": "The visible «no grade» way is built and stays; human calibration is not planned (DEC-07). Partial: the check of the own answer by the official criteria is not built yet (R4-01)."
     },
     {
       "id": "G-EX-06",
@@ -12669,50 +12715,57 @@
       "id": "G-EX-08",
       "source": "research/yki/exam-e01-e16-research-validation-plan-2026-10.md",
       "summary": "Consented matched comparison, preregistration, blinded unseen day-14/30 outcomes",
-      "status": "STUDY_NOT_RUN",
-      "plan": "Controlled equal-time human study with blinded delayed (day-14/30) unseen outcomes; NOT RUN."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No study scored by Finnish raters is planned; no claim of a measured learning effect or of better learning than another product is made."
     },
     {
       "id": "UX-L01",
       "source": "research/ux/learning-impact-evaluation-protocol.md",
       "summary": "No-effect vs meaningful semantic visual cue for Finnish case use, day-14 novel writing",
-      "status": "STUDY_NOT_RUN",
-      "plan": "Controlled equal-time human study with blinded delayed (day-14/30) unseen outcomes; NOT RUN."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No study scored by Finnish raters is planned; no claim of a measured learning effect or of better learning than another product is made."
     },
     {
       "id": "UX-L02",
       "source": "research/ux/learning-impact-evaluation-protocol.md",
       "summary": "Spaced independent retrieval vs rereading, matched time/exposure, day-7/14 unseen production",
-      "status": "STUDY_NOT_RUN",
-      "plan": "Controlled equal-time human study with blinded delayed (day-14/30) unseen outcomes; NOT RUN."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No study scored by Finnish raters is planned; no claim of a measured learning effect or of better learning than another product is made."
     },
     {
       "id": "UX-L03",
       "source": "research/ux/learning-impact-evaluation-protocol.md",
       "summary": "Captions/transcript timing + control vs accessible baseline on new listening comprehension",
-      "status": "STUDY_NOT_RUN",
-      "plan": "Controlled equal-time human study with blinded delayed (day-14/30) unseen outcomes; NOT RUN."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No study scored by Finnish raters is planned; no claim of a measured learning effect or of better learning than another product is made."
     },
     {
       "id": "UX-L04",
       "source": "research/ux/learning-impact-evaluation-protocol.md",
       "summary": "User-controlled audio cues vs quiet baseline on effort, comprehension, delayed recall",
-      "status": "STUDY_NOT_RUN",
-      "plan": "Controlled equal-time human study with blinded delayed (day-14/30) unseen outcomes; NOT RUN."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No study scored by Finnish raters is planned; no claim of a measured learning effect or of better learning than another product is made."
     },
     {
       "id": "UX-L05",
       "source": "research/ux/learning-impact-evaluation-protocol.md",
       "summary": "NPC information-gap conversation vs plain equivalent, day-14 oral transfer",
-      "status": "STUDY_NOT_RUN",
-      "plan": "Controlled equal-time human study with blinded delayed (day-14/30) unseen outcomes; NOT RUN."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No study scored by Finnish raters is planned; no claim of a measured learning effect or of better learning than another product is made."
     },
     {
       "id": "UX-L06",
       "source": "research/ux/learning-impact-evaluation-protocol.md",
       "summary": "Self-chosen 10/20-min missions vs fixed length at equal cumulative dose",
-      "status": "STUDY_NOT_RUN",
-      "plan": "Controlled equal-time human study with blinded delayed (day-14/30) unseen outcomes; NOT RUN."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No study scored by Finnish raters is planned; no claim of a measured learning effect or of better learning than another product is made."
     },
     {
       "id": "RANGE-01",
@@ -12895,43 +12948,49 @@
       "id": "PSY-E01",
       "source": "research/pedagogy/27-cognitive-memory-attention-psychology-2026-10.md",
       "summary": "3–5-хв meaningful chunks + retrieval between segments — Same Finnish content and exposure, equal-time coherent explanation + active elaboration with feedback — Day-14 new-context…",
-      "status": "STUDY_NOT_RUN",
-      "plan": "Human study — NOT RUN: needs consent, equal-time strong comparator and blinded delayed unseen Finnish outcomes (see source)."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No study scored by Finnish raters is planned; no claim of a measured learning effect or of better learning than another product is made."
     },
     {
       "id": "PSY-E02",
       "source": "research/pedagogy/27-cognitive-memory-attention-psychology-2026-10.md",
       "summary": "Targeted after-error feedback, self-repair, new-context task — Same time/amount of meaningful elaboration and comparable feedback but no explicit self-repair — Day-14 functional…",
-      "status": "STUDY_NOT_RUN",
-      "plan": "Human study — NOT RUN: needs consent, equal-time strong comparator and blinded delayed unseen Finnish outcomes (see source)."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No study scored by Finnish raters is planned; no claim of a measured learning effect or of better learning than another product is made."
     },
     {
       "id": "PSY-E03",
       "source": "research/pedagogy/27-cognitive-memory-attention-psychology-2026-10.md",
       "summary": "Calm focused UI — Equally accessible and meaningful, more decorative study UI (without confounding study time) — Day-14 transfer + comprehension, eye/attention comfort and a11y",
-      "status": "STUDY_NOT_RUN",
-      "plan": "Human study — NOT RUN: needs consent, equal-time strong comparator and blinded delayed unseen Finnish outcomes (see source)."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No study scored by Finnish raters is planned; no claim of a measured learning effect or of better learning than another product is made."
     },
     {
       "id": "PSY-E04",
       "source": "research/pedagogy/27-cognitive-memory-attention-psychology-2026-10.md",
       "summary": "Later interleave similar Finnish case contrasts after initial teaching — Blocking of the same contrasts, comparable instruction and practice — Day-14 novel-context case…",
-      "status": "STUDY_NOT_RUN",
-      "plan": "Human study — NOT RUN: needs consent, equal-time strong comparator and blinded delayed unseen Finnish outcomes (see source)."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No study scored by Finnish raters is planned; no claim of a measured learning effect or of better learning than another product is made."
     },
     {
       "id": "PSY-E05",
       "source": "research/pedagogy/27-cognitive-memory-attention-psychology-2026-10.md",
       "summary": "Optional voluntary pause/focus reset — No prompted break, ability to pause remains for everyone — Task completion + perceived fatigue, no forced exposure; true language gains…",
-      "status": "STUDY_NOT_RUN",
-      "plan": "Human study — NOT RUN: needs consent, equal-time strong comparator and blinded delayed unseen Finnish outcomes (see source)."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No study scored by Finnish raters is planned; no claim of a measured learning effect or of better learning than another product is made."
     },
     {
       "id": "R03-H01",
       "source": "research/pedagogy/30-r03-finnish-morphology-ukrainian-learner-evidence-2026-10.md",
       "summary": "Randomised follow-up: targeted stem + meaning + feedback + novel-task vs equally reviewed meaningful practice with feedback; primary day-14 unseen writing morphosyntax",
-      "status": "STUDY_NOT_RUN",
-      "plan": "Human study — NOT RUN: needs consent, equal-time strong comparator and blinded delayed unseen Finnish outcomes (see source)."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No study scored by Finnish raters is planned; no claim of a measured learning effect or of better learning than another product is made."
     },
     {
       "id": "R04-T01",
@@ -12955,7 +13014,7 @@
       "source": "research/pedagogy/31-r04-speaking-writing-human-calibrated-assessment-2026-10.md",
       "summary": "Фрагменти не зв'язуються, адресату важко стежити — COHERENCE_BREAK (P0) — Не карати за простий B1 синтаксис",
       "status": "NOT_YET",
-      "plan": "Reviewer feedback code for coherence breaks (R04 rubric, S2-calibrated)."
+      "plan": "A cue after the own text for places where thoughts are not connected; plain B1 sentences are never called an error; no rater."
     },
     {
       "id": "R04-T03",
@@ -12975,14 +13034,15 @@
       "source": "research/pedagogy/31-r04-speaking-writing-human-calibrated-assessment-2026-10.md",
       "summary": "Механічні форми змінюють/ускладнюють зміст — FORM_IMPACT (P1), crossref R03 M01–M09 — Не штрафувати acceptable variants",
       "status": "NOT_YET",
-      "plan": "Form-impact code linked to R03 M01–M09 after S2 calibration."
+      "plan": "A cue after the own text that sets a form which changes the meaning apart from one that does not; valid variants are never named; no rater."
     },
     {
       "id": "R04-T05",
       "source": "research/pedagogy/31-r04-speaking-writing-human-calibrated-assessment-2026-10.md",
       "summary": "Слухач не може розрізнити ключову інформацію в аудіо — INTELLIGIBILITY_TARGET (P0) — Не діагностувати за transcript alone; accent ≠ fail",
-      "status": "NOT_YET",
-      "plan": "Intelligibility target needs consented audio + calibrated human listeners."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "Intelligibility cannot be judged without listeners, and the app does not judge it: the learner hears the own take beside the model."
     },
     {
       "id": "R04-T06",
@@ -13020,218 +13080,249 @@
       "id": "R05-H01",
       "source": "research/pedagogy/32-r05-multitalker-phonetic-transfer-2026-10.md",
       "summary": "P0, NOT RUN) — 3 independent voices vs one voice, equivalent script/time and meaningful feedback — day 14 unseen voice gist/details; day 30 novel situation — Voices/accent…",
-      "status": "STUDY_NOT_RUN",
-      "plan": "Human study — NOT RUN: needs consent, equal-time strong comparator and blinded delayed unseen Finnish outcomes (see source)."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No study scored by Finnish raters is planned; no claim of a measured learning effect or of better learning than another product is made."
     },
     {
       "id": "R05-H02",
       "source": "research/pedagogy/32-r05-multitalker-phonetic-transfer-2026-10.md",
       "summary": "P0, NOT RUN) — Minimal-pair acoustic training + meaningful production vs time-matched meaning practice — day 14 unseen perceptual contrast and separate human-rated speaking —…",
-      "status": "STUDY_NOT_RUN",
-      "plan": "Human study — NOT RUN: needs consent, equal-time strong comparator and blinded delayed unseen Finnish outcomes (see source)."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No study scored by Finnish raters is planned; no claim of a measured learning effect or of better learning than another product is made."
     },
     {
       "id": "R05-H03",
       "source": "research/pedagogy/32-r05-multitalker-phonetic-transfer-2026-10.md",
       "summary": "P1, NOT RUN) — Caption after first answer vs immediate caption, content/time matched — day 14 no-caption new talker vocabulary/comprehension — Transcript leak; differences in…",
-      "status": "STUDY_NOT_RUN",
-      "plan": "Human study — NOT RUN: needs consent, equal-time strong comparator and blinded delayed unseen Finnish outcomes (see source)."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No study scored by Finnish raters is planned; no claim of a measured learning effect or of better learning than another product is made."
     },
     {
       "id": "R05-H04",
       "source": "research/pedagogy/32-r05-multitalker-phonetic-transfer-2026-10.md",
       "summary": "P1, NOT RUN) — One relevant still image vs no image/3 decorative images — day 14 gist + delayed new context; cognitive-load self-report — Surface task simplification confound",
-      "status": "STUDY_NOT_RUN",
-      "plan": "Human study — NOT RUN: needs consent, equal-time strong comparator and blinded delayed unseen Finnish outcomes (see source)."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No study scored by Finnish raters is planned; no claim of a measured learning effect or of better learning than another product is made."
     },
     {
       "id": "R06-H01",
       "source": "research/pedagogy/33-r06-transparent-adaptive-finnish-learning-2026-10.md",
       "summary": "P0 — Transparent multi-skill error/due/exposure weighted ranker vs high-quality level-aware fixed-spaced task order with same content, media, feedback, duration and choice — Blind…",
-      "status": "STUDY_NOT_RUN",
-      "plan": "Human study — NOT RUN: needs consent, equal-time strong comparator and blinded delayed unseen Finnish outcomes (see source)."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No study scored by Finnish raters is planned; no claim of a measured learning effect or of better learning than another product is made."
     },
     {
       "id": "R06-H02",
       "source": "research/pedagogy/33-r06-transparent-adaptive-finnish-learning-2026-10.md",
       "summary": "P1 — Exact same task order, \"Why this task?\" plus override vs normal transparent task picker — Held-out Finnish task success, burden, dropout and override frequency; not…",
-      "status": "STUDY_NOT_RUN",
-      "plan": "Human study — NOT RUN: needs consent, equal-time strong comparator and blinded delayed unseen Finnish outcomes (see source)."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No study scored by Finnish raters is planned; no claim of a measured learning effect or of better learning than another product is made."
     },
     {
       "id": "R06-H03",
       "source": "research/pedagogy/33-r06-transparent-adaptive-finnish-learning-2026-10.md",
       "summary": "P1 — Targeted independently confirmed R03 grammar errors vs exposure-balanced review with same due schedule — New morphological meaning-in-context and novel writing, not trained…",
-      "status": "STUDY_NOT_RUN",
-      "plan": "Human study — NOT RUN: needs consent, equal-time strong comparator and blinded delayed unseen Finnish outcomes (see source)."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No study scored by Finnish raters is planned; no claim of a measured learning effect or of better learning than another product is made."
     },
     {
       "id": "R06-H04",
       "source": "research/pedagogy/33-r06-transparent-adaptive-finnish-learning-2026-10.md",
       "summary": "P2 — After consented sufficient histories: HLR/memory-optimized scheduling vs deterministic strong baseline — Calibration of recall prediction and blinded new communication…",
-      "status": "STUDY_NOT_RUN",
-      "plan": "Human study — NOT RUN: needs consent, equal-time strong comparator and blinded delayed unseen Finnish outcomes (see source)."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No study scored by Finnish raters is planned; no claim of a measured learning effect or of better learning than another product is made."
     },
     {
       "id": "R06-H05",
       "source": "research/pedagogy/33-r06-transparent-adaptive-finnish-learning-2026-10.md",
       "summary": "P1 — Dense after-failure scaffold vs immediate forced spaced review — Novel day-14 success in difficulty-matched Finnish chunks and learner frustration/dropout",
-      "status": "STUDY_NOT_RUN",
-      "plan": "Human study — NOT RUN: needs consent, equal-time strong comparator and blinded delayed unseen Finnish outcomes (see source)."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No study scored by Finnish raters is planned; no claim of a measured learning effect or of better learning than another product is made."
     },
     {
       "id": "R07-H01",
       "source": "research/ux/21-r07-meaningful-interactive-finnish-ux-2026-10.md",
       "summary": "P0) feedback stage: identical Finnish authentic task, content and tutoring feedback; A meaning-first staged reveal after first independent response vs B same depth feedback…",
-      "status": "STUDY_NOT_RUN",
-      "plan": "Human study — NOT RUN: needs consent, equal-time strong comparator and blinded delayed unseen Finnish outcomes (see source)."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No study scored by Finnish raters is planned; no claim of a measured learning effect or of better learning than another product is made."
     },
     {
       "id": "R07-H02",
       "source": "research/ux/21-r07-meaningful-interactive-finnish-ux-2026-10.md",
       "summary": "P0) listening pause prompt: A voluntary replay and one semantic pause question vs B uninterrupted playback then equally active matched recall. Same speakers/audio, same total time…",
-      "status": "STUDY_NOT_RUN",
-      "plan": "Human study — NOT RUN: needs consent, equal-time strong comparator and blinded delayed unseen Finnish outcomes (see source)."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No study scored by Finnish raters is planned; no claim of a measured learning effect or of better learning than another product is made."
     },
     {
       "id": "R07-H03",
       "source": "research/ux/21-r07-meaningful-interactive-finnish-ux-2026-10.md",
       "summary": "P1) semantic visual: A *meaning-congruent* apartment/timetable/timeline near input vs B same semantic information in simple static text, match detail level/time. Outcome day14…",
-      "status": "STUDY_NOT_RUN",
-      "plan": "Human study — NOT RUN: needs consent, equal-time strong comparator and blinded delayed unseen Finnish outcomes (see source)."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No study scored by Finnish raters is planned; no claim of a measured learning effect or of better learning than another product is made."
     },
     {
       "id": "R07-H04",
       "source": "research/ux/21-r07-meaningful-interactive-finnish-ux-2026-10.md",
       "summary": "P1) interactive role scene: A task-driven branching dialog with one relevant choice+production vs B task-driven linear clip and equal productive turns. Match content/audio/time;…",
-      "status": "STUDY_NOT_RUN",
-      "plan": "Human study — NOT RUN: needs consent, equal-time strong comparator and blinded delayed unseen Finnish outcomes (see source)."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No study scored by Finnish raters is planned; no claim of a measured learning effect or of better learning than another product is made."
     },
     {
       "id": "R07-H05",
       "source": "research/ux/21-r07-meaningful-interactive-finnish-ux-2026-10.md",
       "summary": "P1) optional calm sound and visual motion: A optional restrained nonverbal orientation cue with explicit off switch vs B full silence/static. Both do *not* overlay Finnish speech;…",
-      "status": "STUDY_NOT_RUN",
-      "plan": "Human study — NOT RUN: needs consent, equal-time strong comparator and blinded delayed unseen Finnish outcomes (see source)."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No study scored by Finnish raters is planned; no claim of a measured learning effect or of better learning than another product is made."
     },
     {
       "id": "R07-H06",
       "source": "research/ux/21-r07-meaningful-interactive-finnish-ux-2026-10.md",
       "summary": "P2) aesthetic art direction: current warm Nordic design vs stripped high-contrast equivalent with exact same Finnish text, controls, assets and duration; prefer within-person…",
-      "status": "STUDY_NOT_RUN",
-      "plan": "Human study — NOT RUN: needs consent, equal-time strong comparator and blinded delayed unseen Finnish outcomes (see source)."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No study scored by Finnish raters is planned; no claim of a measured learning effect or of better learning than another product is made."
     },
     {
       "id": "R07-H07",
       "source": "research/ux/21-r07-meaningful-interactive-finnish-ux-2026-10.md",
       "summary": "P1) 2D exploration tax: B comparable non-game task, A low-density 2D playable scene; time/content matched and media rights cleared, primary day14 communicative Finnish performance…",
-      "status": "STUDY_NOT_RUN",
-      "plan": "Human study — NOT RUN: needs consent, equal-time strong comparator and blinded delayed unseen Finnish outcomes (see source)."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No study scored by Finnish raters is planned; no claim of a measured learning effect or of better learning than another product is made."
     },
     {
       "id": "R08-MOT-H01",
       "source": "research/gameplay/02-r08-motivation-autonomy-habits-2026-10.md",
       "summary": "P0) autonomy/meaning vs neutral strong learning UI: A optional real-life goals+5/10/20 min plus calm progress; B identical S2 lessons/feedback/time + clear neutral task browser,…",
-      "status": "STUDY_NOT_RUN",
-      "plan": "Human study — NOT RUN: needs consent, equal-time strong comparator and blinded delayed unseen Finnish outcomes (see source)."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No study scored by Finnish raters is planned; no claim of a measured learning effect or of better learning than another product is made."
     },
     {
       "id": "SD-H01",
       "source": "research/design/19-r05-sound-visual-design-transfer-2026-10.md",
       "summary": "Quiet player vs optional status cues after learner action — Day-14 unseen Finnish gist, time-to-answer, distraction and opt-out; don't optimize by clicks",
-      "status": "STUDY_NOT_RUN",
-      "plan": "Human study — NOT RUN: needs consent, equal-time strong comparator and blinded delayed unseen Finnish outcomes (see source)."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No study scored by Finnish raters is planned; no claim of a measured learning effect or of better learning than another product is made."
     },
     {
       "id": "SD-H02",
       "source": "research/design/19-r05-sound-visual-design-transfer-2026-10.md",
       "summary": "One relevant context image vs none vs 3 decorative — Day-14 novel Finnish situation comprehension + cognitive-load report",
-      "status": "STUDY_NOT_RUN",
-      "plan": "Human study — NOT RUN: needs consent, equal-time strong comparator and blinded delayed unseen Finnish outcomes (see source)."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No study scored by Finnish raters is planned; no claim of a measured learning effect or of better learning than another product is made."
     },
     {
       "id": "SD-H03",
       "source": "research/design/19-r05-sound-visual-design-transfer-2026-10.md",
       "summary": "Post-first-answer captions vs instant captions — Day-14 unseen voice no-caption gist/detail, form knowledge",
-      "status": "STUDY_NOT_RUN",
-      "plan": "Human study — NOT RUN: needs consent, equal-time strong comparator and blinded delayed unseen Finnish outcomes (see source)."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No study scored by Finnish raters is planned; no claim of a measured learning effect or of better learning than another product is made."
     },
     {
       "id": "SD-H04",
       "source": "research/design/19-r05-sound-visual-design-transfer-2026-10.md",
       "summary": "Quiet world screen vs optional instrumental map music — Session choice + next-day/14d language tasks, hearing fatigue; no EXAM SFX",
-      "status": "STUDY_NOT_RUN",
-      "plan": "Human study — NOT RUN: needs consent, equal-time strong comparator and blinded delayed unseen Finnish outcomes (see source)."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No study scored by Finnish raters is planned; no claim of a measured learning effect or of better learning than another product is made."
     },
     {
       "id": "SD-H05",
       "source": "research/design/19-r05-sound-visual-design-transfer-2026-10.md",
       "summary": "Warm route/map UX vs plain navigation with identical tasks — Day-14 new-situation communicative success, cost/time, dropout; results may be null",
-      "status": "STUDY_NOT_RUN",
-      "plan": "Human study — NOT RUN: needs consent, equal-time strong comparator and blinded delayed unseen Finnish outcomes (see source)."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No study scored by Finnish raters is planned; no claim of a measured learning effect or of better learning than another product is made."
     },
     {
       "id": "SD-H06",
       "source": "research/design/19-r05-sound-visual-design-transfer-2026-10.md",
       "summary": "Silent meaningful error explanation vs same with optional chime after submission — Day-14 self-repair / new-context writing, anxiety, screen-reader interference",
-      "status": "STUDY_NOT_RUN",
-      "plan": "Human study — NOT RUN: needs consent, equal-time strong comparator and blinded delayed unseen Finnish outcomes (see source)."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No study scored by Finnish raters is planned; no claim of a measured learning effect or of better learning than another product is made."
     },
     {
       "id": "UX-I01",
       "source": "research/ux/20-multimodal-interactive-learning-2026-10.md",
       "summary": "P0 — Коротка Finnish dialogue with paused comprehension→production question vs same length/media/time with equally meaningful post-listening task but without in-play interruption…",
-      "status": "STUDY_NOT_RUN",
-      "plan": "Human study — NOT RUN: needs consent, equal-time strong comparator and blinded delayed unseen Finnish outcomes (see source)."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No study scored by Finnish raters is planned; no claim of a measured learning effect or of better learning than another product is made."
     },
     {
       "id": "UX-I02",
       "source": "research/ux/20-multimodal-interactive-learning-2026-10.md",
       "summary": "P0 — First-try → staged \"meaning→form\" feedback → self-repair vs same teacher-verified quality/content/time feedback delivered immediately all at once without staged UI —…",
-      "status": "STUDY_NOT_RUN",
-      "plan": "Human study — NOT RUN: needs consent, equal-time strong comparator and blinded delayed unseen Finnish outcomes (see source)."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No study scored by Finnish raters is planned; no claim of a measured learning effect or of better learning than another product is made."
     },
     {
       "id": "UX-I03",
       "source": "research/ux/20-multimodal-interactive-learning-2026-10.md",
       "summary": "P1 — Один semantic interactive -ssa/-sta/-Vn visual vs equally informative static Finnish explanation + same output demands/time — Нові cases production and comprehension day-14,…",
-      "status": "STUDY_NOT_RUN",
-      "plan": "Human study — NOT RUN: needs consent, equal-time strong comparator and blinded delayed unseen Finnish outcomes (see source)."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No study scored by Finnish raters is planned; no claim of a measured learning effect or of better learning than another product is made."
     },
     {
       "id": "UX-I04",
       "source": "research/ux/20-multimodal-interactive-learning-2026-10.md",
       "summary": "P1 — Actionable next-step 4-skill dashboard vs minimal text next-step with same curriculum/SRS/contact time — 14/30-day novel 4-skill transfer; analytics accuracy, data…",
-      "status": "STUDY_NOT_RUN",
-      "plan": "Human study — NOT RUN: needs consent, equal-time strong comparator and blinded delayed unseen Finnish outcomes (see source)."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No study scored by Finnish raters is planned; no claim of a measured learning effect or of better learning than another product is made."
     },
     {
       "id": "UX-S01",
       "source": "research/design/18-multisensory-learning-interface-evidence-2026-10.md",
       "summary": "P0: color/form — Meaning-first explanation + single semantic cue після independent response — Такий самий текст/feedback без кольорового виділення — day-14 independent new-context…",
-      "status": "STUDY_NOT_RUN",
-      "plan": "Human study — NOT RUN: needs consent, equal-time strong comparator and blinded delayed unseen Finnish outcomes (see source)."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No study scored by Finnish raters is planned; no claim of a measured learning effect or of better learning than another product is made."
     },
     {
       "id": "UX-S02",
       "source": "research/design/18-multisensory-learning-interface-evidence-2026-10.md",
       "summary": "P0: L2 captions — Навчальні Finnish subtitles з дозволеним toggle/timing — Ідентичне аудіо/час; plain text or alternative caption arrangement залежно від accessibility — day-14…",
-      "status": "STUDY_NOT_RUN",
-      "plan": "Human study — NOT RUN: needs consent, equal-time strong comparator and blinded delayed unseen Finnish outcomes (see source)."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No study scored by Finnish raters is planned; no claim of a measured learning effect or of better learning than another product is made."
     },
     {
       "id": "UX-S03",
       "source": "research/design/18-multisensory-learning-interface-evidence-2026-10.md",
       "summary": "P1: grammar motion — User-triggered 2D рух в/із/до місця (talossa/talosta/taloon) + static fallback — Статичне зрозуміле фото зі стрілками + така сама практика — day-14 delayed…",
-      "status": "STUDY_NOT_RUN",
-      "plan": "Human study — NOT RUN: needs consent, equal-time strong comparator and blinded delayed unseen Finnish outcomes (see source)."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No study scored by Finnish raters is planned; no claim of a measured learning effect or of better learning than another product is made."
     },
     {
       "id": "UX-S04",
       "source": "research/design/18-multisensory-learning-interface-evidence-2026-10.md",
       "summary": "P2: music and SFX — Вибір добровільного тихого instrumental ambience / nonverbal feedback — Тиша, рівні час/контент; збереження право вимкнути sound — retention at day-14, writing…",
-      "status": "STUDY_NOT_RUN",
-      "plan": "Human study — NOT RUN: needs consent, equal-time strong comparator and blinded delayed unseen Finnish outcomes (see source)."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No study scored by Finnish raters is planned; no claim of a measured learning effect or of better learning than another product is made."
     },
     {
       "id": "YTP-01",
@@ -14435,8 +14526,9 @@
       "id": "R10-19",
       "source": "research/ux/22-r10-accessibility-mobile-qa-2026-10.md",
       "summary": "Task completion, recovery and blinded day-14 transfer measured without discrimination",
-      "status": "STUDY_NOT_RUN",
-      "plan": "Human study — NOT RUN: consent, equal-time strong comparator, blinded delayed unseen Finnish outcomes."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No study scored by Finnish raters is planned; no claim of a measured learning effect or of better learning than another product is made."
     },
     {
       "id": "R10-20",
@@ -14449,36 +14541,41 @@
       "id": "R-L01",
       "source": "research/pedagogy/26-global-effective-language-learning-2026-10.md",
       "summary": "Error-targeted spaced retrieval with feedback + new context vs strong control",
-      "status": "STUDY_NOT_RUN",
-      "plan": "Human study — NOT RUN: consent, equal-time strong comparator, blinded delayed unseen Finnish outcomes."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No study scored by Finnish raters is planned; no claim of a measured learning effect or of better learning than another product is made."
     },
     {
       "id": "R-L02",
       "source": "research/pedagogy/26-global-effective-language-learning-2026-10.md",
       "summary": "Several natural Finnish speakers + phonetic training vs single voice",
-      "status": "STUDY_NOT_RUN",
-      "plan": "Human study — NOT RUN: consent, equal-time strong comparator, blinded delayed unseen Finnish outcomes."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No study scored by Finnish raters is planned; no claim of a measured learning effect or of better learning than another product is made."
     },
     {
       "id": "R-L03",
       "source": "research/pedagogy/26-global-effective-language-learning-2026-10.md",
       "summary": "Realistic written/oral task repetition with feedback vs strong control",
-      "status": "STUDY_NOT_RUN",
-      "plan": "Human study — NOT RUN: consent, equal-time strong comparator, blinded delayed unseen Finnish outcomes."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No study scored by Finnish raters is planned; no claim of a measured learning effect or of better learning than another product is made."
     },
     {
       "id": "R-L04",
       "source": "research/pedagogy/26-global-effective-language-learning-2026-10.md",
       "summary": "Graded extensive reading vs matched intensive practice",
-      "status": "STUDY_NOT_RUN",
-      "plan": "Human study — NOT RUN: consent, equal-time strong comparator, blinded delayed unseen Finnish outcomes."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No study scored by Finnish raters is planned; no claim of a measured learning effect or of better learning than another product is made."
     },
     {
       "id": "R-L05",
       "source": "research/pedagogy/26-global-effective-language-learning-2026-10.md",
       "summary": "Metacognitive planning/reflection vs matched practice",
-      "status": "STUDY_NOT_RUN",
-      "plan": "Human study — NOT RUN: consent, equal-time strong comparator, blinded delayed unseen Finnish outcomes."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No study scored by Finnish raters is planned; no claim of a measured learning effect or of better learning than another product is made."
     },
     {
       "id": "E03-G01",
@@ -14508,8 +14605,9 @@
       "id": "E03-G03",
       "source": "research/yki/e03-construct-task-coverage-audit-2026-10.json",
       "summary": "Two independent Finnish S2 reviewers on released original task prompts, keys, alternatives; conflicts adjudicated",
-      "status": "NOT_YET",
-      "plan": "Two independent S2 reviewers on released items."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No review by teachers (owner decision 20.12.2026) and no raters; the quality bar is the owner-accepted AI language-editor round, named as such."
     },
     {
       "id": "E03-G04",
@@ -14530,7 +14628,7 @@
           "contains": "a conversation in the simulation: one press starts it, every line is heard and not read, the own answer is recorded at once and the next line follows;"
         }
       ],
-      "gap": "Open and true/false listening, a dialogue of several turns and a narrative task are built in the practice sets. The audio is synthetic; licensed human recordings for the exam bank are missing. Since 24.12.2026 the partner of a conversation is heard in the ten full sets and the answer is recorded right after each line."
+      "gap": "Open and true/false listening, a dialogue of several turns and a narrative task are built in the practice sets. The audio is synthetic; no human recordings are planned for it (DEC-07). Since 24.12.2026 the partner of a conversation is heard in the ten full sets and the answer is recorded right after each line."
     },
     {
       "id": "E03-G05",
@@ -14607,8 +14705,9 @@
       "id": "E03-G08",
       "source": "research/yki/e03-construct-task-coverage-audit-2026-10.json",
       "summary": "User outcomes for E03 item diversity validated in distinct pilot, discrimination and fairness checked with adequate samples",
-      "status": "STUDY_NOT_RUN",
-      "plan": "Human study — NOT RUN: consent, equal-time strong comparator, blinded delayed unseen Finnish outcomes."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No study scored by Finnish raters is planned; no claim of a measured learning effect or of better learning than another product is made."
     },
     {
       "id": "E05-G01",
@@ -14631,8 +14730,9 @@
       "id": "E05-G02",
       "source": "research/yki/e05-authentic-listening-audit-2026-10.json",
       "summary": "Two independent Finnish S2 teachers sign off naturalness, semantic validity, language level and acceptable answer variants",
-      "status": "NOT_YET",
-      "plan": "Open gate in the audit (NOT_DONE)."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No review by teachers (owner decision 20.12.2026) and no raters; the quality bar is the owner-accepted AI language-editor round, named as such."
     },
     {
       "id": "E05-G03",
@@ -14714,22 +14814,38 @@
       "id": "E05-G08",
       "source": "research/yki/e05-authentic-listening-audit-2026-10.json",
       "summary": "Pilot compares real new-voice audio-only comprehension and delayed transfer, counterbalanced at equal exposure",
-      "status": "STUDY_NOT_RUN",
-      "plan": "Human study — NOT RUN: consent, equal-time strong comparator, blinded delayed unseen Finnish outcomes."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No study scored by Finnish raters is planned; no claim of a measured learning effect or of better learning than another product is made."
     },
     {
       "id": "E06-G01",
       "source": "research/yki/e06-speaking-evidence-audit-2026-10.json",
       "summary": "Source-backed original four family item bank reviewed by two independent S2 teachers",
-      "status": "NOT_YET",
-      "plan": "Open gate in the audit (OPEN)."
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "file": "packages/domain/test/exam-forms.test.ts",
+          "contains": "exam forms: parts stay contiguous in exam order; listening asks true/false and open questions too; a dialogue is one recorded turn per item under one source"
+        },
+        {
+          "file": "apps/web/e2e/exam-forms.spec.ts",
+          "contains": "exam bank form (speaking dialogue): every turn is its own task with the situation in view"
+        },
+        {
+          "file": "apps/web/e2e/exam-talk.spec.ts",
+          "contains": "a conversation in the simulation: one press starts it, every line is heard and not read, the own answer is recorded at once and the next line follows;"
+        }
+      ],
+      "gap": "The speaking families (dialogue, situations, narrative, opinion) stand in the exam-only bank, original and proofread by the AI language editor; review by two teachers is not planned."
     },
     {
       "id": "E06-G02",
       "source": "research/yki/e06-speaking-evidence-audit-2026-10.json",
       "summary": "Authorized production voice and interlocutor rights/consent",
-      "status": "NOT_YET",
-      "plan": "Open gate in the audit (OPEN)."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No commissioned voices: the partner in the simulation is a synthetic voice, labelled as such."
     },
     {
       "id": "E06-G03",
@@ -14796,8 +14912,9 @@
       "id": "E06-G06",
       "source": "research/yki/e06-speaking-evidence-audit-2026-10.json",
       "summary": "Independent calibrated Finnish S2 raters with adjudication and no auto-grade substitution",
-      "status": "NOT_YET",
-      "plan": "Open gate in the audit (OPEN)."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No review by teachers (owner decision 20.12.2026) and no raters; the quality bar is the owner-accepted AI language-editor round, named as such."
     },
     {
       "id": "E06-G07",
@@ -14845,22 +14962,24 @@
       "id": "E06-G09",
       "source": "research/yki/e06-speaking-evidence-audit-2026-10.json",
       "summary": "Day 14/30 unseen speaking transfer outcome compared fairly with human blind assessment",
-      "status": "STUDY_NOT_RUN",
-      "plan": "Human study — NOT RUN: consent, equal-time strong comparator, blinded delayed unseen Finnish outcomes."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No study scored by Finnish raters is planned; no claim of a measured learning effect or of better learning than another product is made."
     },
     {
       "id": "E07-G01",
       "source": "research/yki/e07-writing-editor-evidence-2026-10.json",
       "summary": "Three historical writing families covered by original, licensed, S2-reviewed Finnish tasks (not copied official items)",
       "status": "NOT_YET",
-      "plan": "S2-authored item bank; five E07 briefs exist only as BRIEF_ONLY_NOT_S2_REVIEWED."
+      "plan": "List the exam-only writing tasks by family (informal, formal, opinion) with a test; proofread by the AI language editor, no teacher review."
     },
     {
       "id": "E07-G02",
       "source": "research/yki/e07-writing-editor-evidence-2026-10.json",
       "summary": "Two independent Finnish S2 teachers approve genre, recipient, purpose, required points and valid alternatives",
-      "status": "NOT_YET",
-      "plan": "Two-person S2 review (human)."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No review by teachers (owner decision 20.12.2026) and no raters; the quality bar is the owner-accepted AI language-editor round, named as such."
     },
     {
       "id": "E07-G03",
@@ -14960,7 +15079,7 @@
           "contains": "Official YKI 3/4 output cannot be produced by formative tool"
         }
       ],
-      "gap": "No grade is ever produced (tested); human-calibrated feedback after finish is not built (needs calibrated S2 raters, R04)."
+      "gap": "No grade is ever produced (tested); human-calibrated feedback is not planned (DEC-07); after the finish the learner checks the own text against the points of the task, with exact on-device cues in LEARN."
     },
     {
       "id": "E07-G08",
@@ -14996,8 +15115,9 @@
       "id": "E07-G10",
       "source": "research/yki/e07-writing-editor-evidence-2026-10.json",
       "summary": "Independent day-14/30 new-genre/recipient writing transfer vs matched baseline, blinded S2 raters",
-      "status": "STUDY_NOT_RUN",
-      "plan": "Controlled human study with blinded S2 raters; NOT RUN."
+      "status": "DROPPED",
+      "decision": "DEC-07",
+      "reason": "No study scored by Finnish raters is planned; no claim of a measured learning effect or of better learning than another product is made."
     },
     {
       "id": "TZ-EXAM-01",
@@ -15230,7 +15350,7 @@
           "contains": "a recording's length inside the exam reads as Finnish writes it: «24 s», «1 min», «2 min 23 s», whole seconds"
         }
       ],
-      "gap": "Playback rules now come from the profile or the learner's practice choice: plays per recording are counted before the play and persisted (a reload never gives one back), limited plays or no pause/seek switch to the exam's own play button with no seek bar, and the speed stays 1×. The player loads nothing ahead, so its own clock reads 0:00 until played (with counted plays there is no clock at all): every listening task says the recording's length in Finnish beside it («Äänitteen kesto 2 min 23 s»), as LEARN listening does. The headphone check exists (advisory). Missing: several human speakers with cleared rights (licensed audio, human queue) and verified OPH 2027 playback values."
+      "gap": "Playback rules now come from the profile or the learner's practice choice: plays per recording are counted before the play and persisted (a reload never gives one back), limited plays or no pause/seek switch to the exam's own play button with no seek bar, and the speed stays 1×. The player loads nothing ahead, so its own clock reads 0:00 until played (with counted plays there is no clock at all): every listening task says the recording's length in Finnish beside it («Äänitteen kesto 2 min 23 s»), as LEARN listening does. The headphone check exists (advisory). Human speakers for the simulation are not planned (DEC-07; synthetic voices, labelled). Missing: verified OPH 2027 playback values."
     },
     {
       "id": "TZ-EXAM-11",
@@ -15322,7 +15442,7 @@
           "contains": "after a rehearsal: LEARN review per skill, the next rehearsal defaults to an UNSEEN set, a repeat is named as one, day 14 offers the re-check"
         }
       ],
-      "gap": "Exposure is tracked per set and skill; a repeat mock serves an unseen set or says none is left, and repeats are labelled. The held-out bank of original S2-reviewed full forms does not exist (human)."
+      "gap": "Exposure is tracked per set and skill; a repeat mock serves an unseen set or says none is left, and repeats are labelled. Ten full sets of 71 tasks stand since 24.12.2026, proofread by the AI language editor; review by teachers is not planned (DEC-07). The sets are not equated."
     },
     {
       "id": "TZ-EXAM-15",
@@ -15396,7 +15516,7 @@
           "contains": "weak spots are kinds of question, the most missed first"
         }
       ],
-      "gap": "No grade is ever produced (tested); a package for a human S2 rater now exists — after a finished rehearsal the learner may download their writing and typed speaking answers with the prompts, the OPH criterion dimension names with links to the official PDFs and an empty rating form (the app never rates; voice stays on the device). Double-marked calibration does not exist (needs S2 raters). After the finish the learner can read each own writing/typed speaking answer again, collapsed, with its word count and line breaks — never a grade, never before the finish. An answered open reading question shows its authored example answer (S2-pending like every key) after the finish, beside «Без оцінки» and the learner's own words — an example to compare with, never a mark; an unanswered one shows none, as an unanswered choice shows no key. 23.12.2026: writing, speaking and open questions are checked by the learner against the points of the task, kept with the attempt's history and named as the learner's own check; never a grade."
+      "gap": "No grade is ever produced (tested); a package for a human S2 rater now exists — after a finished rehearsal the learner may download their writing and typed speaking answers with the prompts, the OPH criterion dimension names with links to the official PDFs and an empty rating form (the app never rates; voice stays on the device). Double-marked calibration is not planned (DEC-07), so no level is ever shown. After the finish the learner can read each own writing/typed speaking answer again, collapsed, with its word count and line breaks — never a grade, never before the finish. An answered open reading question shows its authored example answer (S2-pending like every key) after the finish, beside «Без оцінки» and the learner's own words — an example to compare with, never a mark; an unanswered one shows none, as an unanswered choice shows no key. 23.12.2026: writing, speaking and open questions are checked by the learner against the points of the task, kept with the attempt's history and named as the learner's own check; never a grade."
     },
     {
       "id": "TZ-EXAM-17",
@@ -15620,6 +15740,31 @@
       "decided_on": "2026-11-12",
       "decided_by": "product owner (in chat, 12.11.2026)",
       "history": "Запис від 03.11.2026 («декоративний маскот заборонено») був сформульований AI-сесією без явного рішення власника; власник уточнив 12.11.2026."
+    },
+    {
+      "id": "DEC-07",
+      "question": "Чи чекає розробка на фінських оцінювачів і на нові записи носіїв мови",
+      "options": [
+        "чекати: калібрування письма й мовлення та записи носіїв лишаються вимогами",
+        "не чекати: ці вимоги зняти, доробити все можливе кодом на відкритих записах і синтетичному голосі"
+      ],
+      "recommendation": "не чекати, але не називати рівень письма й мовлення, не обіцяти виміряну ефективність і чесно позначати синтетичний голос",
+      "status": "DECIDED",
+      "affects": [
+        "R4-04",
+        "R4-05",
+        "R5-04",
+        "R5-12",
+        "E06-G02",
+        "E06-G06",
+        "AUD-01",
+        "EXAM-07",
+        "TZ-EXAM-14",
+        "TZ-EXAM-16"
+      ],
+      "decided": "Від фінських оцінювачів і від записів носіїв на замовлення застосунок відмовляється повністю: вони не є вимогою, умовою випуску чи пунктом черги. Завдання з ними доробляються кодом на відкритих ліцензованих записах і синтетичному голосі, який так і названо. Письмо й мовлення лишаються без рівня; порівняльні чи вимірювані обіцянки не даються.",
+      "decided_on": "2026-12-25",
+      "decided_by": "product owner (in chat, 25.12.2026)"
     }
   ],
   "method_registry": "research/pedagogy/learning-methods-v1.json",
@@ -16174,9 +16319,8 @@
     },
     {
       "id": "human-anchor-calibration",
-      "status": "NOT_YET",
-      "plan": "Blind double-marked anchor set for writing and speaking (R04). One person's opinion can already be asked for in a form and kept beside the answer, but a single rater is no calibration; every production stays without an app level.",
-      "blocked_by": "HUMAN_RATERS_OR_STUDY"
+      "status": "EXCLUDED",
+      "reason": "Owner decision 25.12.2026 (DEC-07): no Finnish raters. Writing and speaking stay without a level; the learner gets the points of the task, a possible answer to compare with and exact on-device cues."
     },
     {
       "id": "task-based",
@@ -17004,8 +17148,7 @@
           "contains": "a line written as said, or in standard Finnish, is a full line at every stop; one missing word is seen"
         }
       ],
-      "gap": "Since 22.12.2026 «Відкрий правило сам(а)» has a third group «Як говорять — і як пишуть»: 7 sets of attested colloquial sentences (UD Finnish-FTB, CC BY 4.0): what was said is answered first, without translation → rule → pairs with standard counterparts written for the app → the learner writes the standard form of a held-out sentence → key → own message in standard Finnish (ungraded) → day-7 check on another sentence. Colloquial forms left in that message, and in a formal message of the writing clinic, are named from a closed list as a cue, never a score. Proofread by the AI language editor (round 2026-12-22-spoken). Four sets lead to existing Kielibuusti recordings where the publisher's script has the form. Still open: the same sentence spoken and read by human speakers side by side (paired audio), regional varieties beyond a mention, more than one voice per form; the transport recordings' exact wording is not verified by ear; no delayed transfer to real conversations measured. One of the stories read aloud (23.12.2026, «Hyrisen kuin moottori») is written in colloquial Finnish, with eight glossed words; it has no paired standard version. Since 23.12.2026 45 lines of filmed scenes are heard as spoken and written by the learner in standard Finnish (round 2026-12-23-kohtaukset); the standard form is written, not spoken by a second voice, so paired audio is still missing. «Жива розмова» (23.12.2026): 15 passages of a real unscripted conversation of three lecturers (TAMK, CC BY 4.0); in the review the learner recalls the written counterpart of forms just heard before seeing it (nothing stored). One region and one subject; the words come from recognisers, nobody compared them by ear. 23.12.2026: 16 passages from two more recordings (a man interviewed about digital skills; a podcast from a community house in Tampere, both CC BY-SA 4.0) widen the voices and subjects; still adult speakers, nearly all men, captions not compared by ear. 24.12.2026: in «Швидка розмовна фінська» a word written as it was said or in standard Finnish counts alike; after each stop both forms stand together, and the missed ones are listed at the end to be read aloud.",
-      "blocked_by": "LICENSED_HUMAN_AUDIO"
+      "gap": "Since 22.12.2026 «Відкрий правило сам(а)» has a third group «Як говорять — і як пишуть»: 7 sets of attested colloquial sentences (UD Finnish-FTB, CC BY 4.0): what was said is answered first, without translation → rule → pairs with standard counterparts written for the app → the learner writes the standard form of a held-out sentence → key → own message in standard Finnish (ungraded) → day-7 check on another sentence. Colloquial forms left in that message, and in a formal message of the writing clinic, are named from a closed list as a cue, never a score. Proofread by the AI language editor (round 2026-12-22-spoken). Four sets lead to existing Kielibuusti recordings where the publisher's script has the form. Not planned (DEC-07): the same sentence spoken and read by people side by side. Still open: regional varieties beyond a mention, more than one voice per form; the transport recordings' exact wording is not verified by ear; no delayed transfer to real conversations measured. One of the stories read aloud (23.12.2026, «Hyrisen kuin moottori») is written in colloquial Finnish, with eight glossed words; it has no paired standard version. Since 23.12.2026 45 lines of filmed scenes are heard as spoken and written by the learner in standard Finnish (round 2026-12-23-kohtaukset); the standard form is written, not spoken by a second voice, so there is no paired audio. «Жива розмова» (23.12.2026): 15 passages of a real unscripted conversation of three lecturers (TAMK, CC BY 4.0); in the review the learner recalls the written counterpart of forms just heard before seeing it (nothing stored). One region and one subject; the words come from recognisers, nobody compared them by ear. 23.12.2026: 16 passages from two more recordings (a man interviewed about digital skills; a podcast from a community house in Tampere, both CC BY-SA 4.0) widen the voices and subjects; still adult speakers, nearly all men, captions not compared by ear. 24.12.2026: in «Швидка розмовна фінська» a word written as it was said or in standard Finnish counts alike; after each stop both forms stand together, and the missed ones are listed at the end to be read aloud."
     },
     {
       "id": "multimedia-dual-code",
@@ -17404,8 +17547,7 @@
           "contains": "long and short sounds: after seven days new phrases in new voices come without a key in between; Home names the check, and the list tells both runs"
         }
       ],
-      "gap": "Perception and own production are separate steps for 6 sets of natural phrases. Missing: isolated triplets (tuli/tuuli/tulli) from native speakers — brief sources/audio/QUANTITY-PAIRS-RECORDING-BRIEF-2026-12.md — and any check of the learner's pronunciation. Read speech cut from longer sentences, not conversation; one to three voices per phrase; voices separated by an automatic comparison; matched to the text by two recognisers, not by a listener; the sentence sometimes helps.",
-      "blocked_by": "LICENSED_HUMAN_AUDIO"
+      "gap": "Perception and own production are separate steps for 6 sets of natural phrases. Isolated triplets (tuli/tuuli/tulli) read by people are not planned (DEC-07); the learner's pronunciation is not checked. Read speech cut from longer sentences, not conversation; one to three voices per phrase; voices separated by an automatic comparison; matched to the text by two recognisers, not by a listener; the sentence sometimes helps."
     },
     {
       "id": "focus-on-form-trigger",
@@ -17529,8 +17671,7 @@
           "contains": "the recording kit: nothing is recorded before the name and the consent; takes stay in the page and leave it only as one saved file, with the texts they were read from"
         }
       ],
-      "gap": "24 voices over 84 phrases with a key at once and new voices in the seven-day check. «Речення двома голосами»: 36 whole sentences, each in two voices – meaning by ear in one voice, the missing words in the other – with new sentences and voices after seven days. Missing: many voices per contrast in one block and transfer to production. Read speech cut from longer sentences, not conversation; one to three voices per phrase; voices separated by an automatic comparison; matched to the text by two recognisers, not by a listener; the sentence sometimes helps. 23.12.2026: «Жива розмова» adds spontaneous talk of three people, but the publisher does not say who speaks when, so it is not used as a voice contrast. The same holds for the 16 passages added from two more recordings the same day. 24.12.2026: 310 dictionary words in 163 phrases read by 24 native voices, asked by ear in the new voice once a word has come back; and a page with which native speakers can read the app's own texts – nobody has used it yet.",
-      "blocked_by": "LICENSED_HUMAN_AUDIO"
+      "gap": "24 voices over 84 phrases with a key at once and new voices in the seven-day check. «Речення двома голосами»: 36 whole sentences, each in two voices – meaning by ear in one voice, the missing words in the other – with new sentences and voices after seven days. Missing: many voices per contrast in one block and transfer to production. Read speech cut from longer sentences, not conversation; one to three voices per phrase; voices separated by an automatic comparison; matched to the text by two recognisers, not by a listener; the sentence sometimes helps. 23.12.2026: «Жива розмова» adds spontaneous talk of three people, but the publisher does not say who speaks when, so it is not used as a voice contrast. The same holds for the 16 passages added from two more recordings the same day. 24.12.2026: 310 dictionary words in 163 phrases read by 24 native voices, asked by ear in the new voice once a word has come back; and a page with which people could read the app's own texts – unused, and no recordings are asked for (DEC-07)."
     },
     {
       "id": "mobile-contextual-micropractice",
@@ -18028,8 +18169,7 @@
           "contains": "long and short sounds: the phrase stays unwritten until the ear has decided; the key brings both words, the meaning and other voices; an unfinished run resumes; hearing and spelling are reported apart"
         }
       ],
-      "gap": "44 pairs that differ only in the length of a sound, each heard inside a phrase. Missing: isolated minimal pairs spoken for this purpose — brief sources/audio/QUANTITY-PAIRS-RECORDING-BRIEF-2026-12.md. Read speech cut from longer sentences, not conversation; one to three voices per phrase; voices separated by an automatic comparison; matched to the text by two recognisers, not by a listener; the sentence sometimes helps.",
-      "blocked_by": "LICENSED_HUMAN_AUDIO"
+      "gap": "44 pairs that differ only in the length of a sound, each heard inside a phrase. Isolated pairs spoken for this purpose are not planned (DEC-07). Read speech cut from longer sentences, not conversation; one to three voices per phrase; voices separated by an automatic comparison; matched to the text by two recognisers, not by a listener; the sentence sometimes helps."
     },
     {
       "id": "ai-voice-roleplay",
@@ -18214,9 +18354,8 @@
     },
     {
       "id": "visual-acoustic-speech-feedback",
-      "status": "NOT_YET",
-      "plan": "Waveform only with human-checked markers; depends on phonetics audio.",
-      "blocked_by": "LICENSED_HUMAN_AUDIO"
+      "status": "EXCLUDED",
+      "reason": "Owner decision 25.12.2026 (DEC-07): the method needs markers checked by a person and recordings made for it; neither is planned, and an unchecked curve would pretend to judge the learner's voice."
     },
     {
       "id": "privacy-and-safe-personalization",
@@ -18391,7 +18530,6 @@
     {
       "id": "shadowing",
       "status": "PARTIAL",
-      "blocked_by": "LICENSED_HUMAN_AUDIO",
       "evidence": [
         {
           "file": "apps/web/e2e/echo.spec.ts",
@@ -18426,7 +18564,7 @@
           "contains": "media rules · one sentence in two voices: quiet until started, the answers stay closed until the voice sounds; a slower speed goes back to 1× before the answer; after it both voices sound only from the learner's button, slower when the learner asks"
         }
       ],
-      "gap": "Since 19.12.2026 an echo player in the media library («Повторювати за голосом — фраза за фразою») on two licensed human open recordings (numbers 1–24, 24 phrases; a metro-station dialogue, 10 phrases): one phrase at a time from the learner's own button, as often as wanted, no time pressure; a long phrase is marked to be spoken along with the voice; an optional own take only after consent, only in the tab, gone with the phrase — nothing stored or scored. The speaking area points to it: «Діалоги» (text only) has a «Вимова» row that opens the library at the first echo player, phrases unfolded and focused, with a way back to the dialogues; in a release build, where speaking has no published task yet, «Ще не перевірено» offers it under «Поки що можна» (listening likewise points to the library's live voices). Phrase boundaries are found automatically at pauses ≥ 0.35 s (scripts/build_echo_cues.py, tied to the file's sha256) and the player says they are unchecked; the two read-aloud monologues are left out (10 s without a pause; a shorter gap may be a double consonant). Since 23.12.2026 two sentences of every «Речення двома голосами» set are said aloud together with either of two live readers and then alone, optionally recorded in the tab only, never scored. Gaps: no S2-checked boundaries or transcripts, one voice per recording, no multi-talker licensed set (R05), no own-take comparison beyond the learner's ear, and no expert intelligibility measure on new phrases (the method's measurement; needs raters)."
+      "gap": "Since 19.12.2026 an echo player in the media library («Повторювати за голосом — фраза за фразою») on two licensed human open recordings (numbers 1–24, 24 phrases; a metro-station dialogue, 10 phrases): one phrase at a time from the learner's own button, as often as wanted, no time pressure; a long phrase is marked to be spoken along with the voice; an optional own take only after consent, only in the tab, gone with the phrase — nothing stored or scored. The speaking area points to it: «Діалоги» (text only) has a «Вимова» row that opens the library at the first echo player, phrases unfolded and focused, with a way back to the dialogues; in a release build, where speaking has no published task yet, «Ще не перевірено» offers it under «Поки що можна» (listening likewise points to the library's live voices). Phrase boundaries are found automatically at pauses ≥ 0.35 s (scripts/build_echo_cues.py, tied to the file's sha256) and the player says they are unchecked; the two read-aloud monologues are left out (10 s without a pause; a shorter gap may be a double consonant). Since 23.12.2026 two sentences of every «Речення двома голосами» set are said aloud together with either of two live readers and then alone, optionally recorded in the tab only, never scored. Gaps: no S2-checked boundaries or transcripts, one voice per recording, no multi-talker licensed set (R05), no own-take comparison beyond the learner's ear, and no intelligibility measure on new phrases (the method's measurement needs raters, who are not planned, DEC-07)."
     },
     {
       "id": "gamification",

@@ -8,7 +8,7 @@ For pedagogical, audio, animation, color, focus, adaptive feedback or gameplay c
 
 ## One reproducible work loop
 
-0. **Research first (LEARN/EXAM work):** run `python3 scripts/validate_design_traceability.py --next` and pick the most valuable open method or exam requirement that fits the task; see the gate at the top of [AGENTS.md](../AGENTS.md). The matrix holds one status for each of the 70 registry methods (`ENFORCED` / `PARTIAL` / `NOT_YET` / `EXCLUDED`, optional `blocked_by` human dependency) next to the requirement statuses, and CI rejects a method without status or with evidence text that no test contains.
+0. **Research first (LEARN/EXAM work):** run `python3 scripts/validate_design_traceability.py --next` and pick the most valuable open method or exam requirement that fits the task; see the gate at the top of [AGENTS.md](../AGENTS.md). The matrix holds one status for each of the 70 registry methods (`ENFORCED` / `PARTIAL` / `NOT_YET` / `EXCLUDED`, optional `blocked_by`: another learner) next to the requirement statuses, and CI rejects a method without status or with evidence text that no test contains.
 1. **Orient:** read AGENTS and [INDEX](INDEX.md); inspect exact current main/head commit, nearby code/tests and relevant ADR/requirement. Identify whether a claim is IMPLEMENTED, PARTIAL, SOURCE_PROTOTYPE or TARGET.
 2. **Define acceptance:** state concrete user outcome, smallest affected modules, stable IDs, happy path, failure paths, compatibility/rollback and relevant YKI/rights/privacy constraints.
 3. **Plan proportional to risk:** quick local fix → inline short checklist; multi-file/data migration/platform/security work → [execution plan](exec-plans/README.md) committed with scope, evidence matrix and progress. No fictional progress, invented APIs or fabricated tests.
@@ -23,10 +23,10 @@ For pedagogical, audio, animation, color, focus, adaptive feedback or gameplay c
 **"Better" is defined once:** a learner can, on their own, understand and produce Finnish in a new situation 14 and 30 days later, scored blind by an S2 teacher against an equal-time comparison ([strategy #28](28-product-quality-niche-leadership-strategy.md), R01/R12). Features, screens, streaks and the number of ENFORCED rows are not that outcome.
 
 1. **Code queue — `python3 scripts/validate_design_traceability.py --next`.** One PR = one top open method or requirement that needs no human: build it inside the invariants, add tests, update its traced status, merge only on green CI. When the buildable list holds only low-value items, stop building and report the human queue instead of inventing features.
-2. **Human queue — `python3 scripts/validate_design_traceability.py --human`.** Work that decides real quality and that no agent may fake: (a) S2 review of the content learners already see, largest and most-used files first — an item becomes `published` only through its review card; (b) licensed recordings of several human Finnish speakers (R05); (c) calibrated raters for writing/speaking (R04); (d) manual walkthrough of the OPH demos and legal checks for EXAM; (e) the consented study.
-3. **Order of work:** S2-approve one complete 20-minute mission across four skills → run the R01 pilot on it → only then widen content. A finding from the pilot outranks any desk research.
+2. **Human queue — `python3 scripts/validate_design_traceability.py --human`.** What code cannot close and the owner has not dropped: (a) a manual walkthrough of the OPH demos, (b) checks on real devices, (c) legal reading before a release. Raters, commissioned recordings, teacher review and rater-scored studies are **not** in the queue (owner decisions 20.12 and 25.12.2026, DEC-07).
+3. **Order of work:** the highest buildable item for the learner's four skills and the exam → AI language-editor round → tests and a look at the rendered screen → only then more content.
 4. **After every merge:** rerun both reports; the difference is the progress report. Before any public comparison with competitors, refresh the R12 snapshot and cite source and date.
-5. **Never:** claim a learning effect, an "S2-approved" label, multi-talker audio or OPH 2027 fidelity that the human queue has not delivered.
+5. **Never:** claim a measured learning effect, a level for writing or speaking, a teacher's approval, a synthetic voice as a person, or OPH 2027 fidelity without a dated source.
 
 ## What counts as agent evidence
 
