@@ -2,7 +2,9 @@ import { describe, expect, it } from "vitest";
 import plan from "../../../learning/plans/course-v1.json";
 import { courseMoves, courseNext, courseNextReturn, courseStart, courseStepSkill, courseTaskDone, courseUnitProgress, COURSE_RETURN_DAYS, COURSE_STAGES, COURSE_STEP_KINDS,
   blankState, followedCourse, focusSkill, goalRecord, parseGoalRecord, PLACE_IDS, planSession, todayPlan, YKI_SKILLS,
-  type CourseCandidate, type CourseStageId, type CourseTask, type CourseUnit, type Diagnostic, type LearnerState, type PlaceId } from "../src/index.ts";
+  type CourseCandidate, type CourseStageId, type CourseTask, type CourseUnit, type Diagnostic, type LearnerState, type PlaceId, type SkillTurn } from "../src/index.ts";
+const turns = (days: Record<"reading" | "listening" | "writing" | "speaking", number>): SkillTurn[] => (Object.entries(days) as [SkillTurn["skill"], number][]).sort((a, b) => a[1] - b[1])
+  .map(([skill, n]) => ({ skill, reason: n ? "least_practised" : "never_practised", days: n, right: 0, of: 0 }));
 
 const at = (day: string) => new Date(`${day}T10:00:00`).toISOString();
 const task = (id: string, evidence = `${id}-transfer`): CourseTask => ({ id, store: "diagnostics", evidence });
@@ -92,7 +94,7 @@ describe("MODE-05 the course as a learner's choice of focus", () => {
   });
 
   it("puts the course after everything due and before the least practised skill", () => {
-    const base = { delayedDue: 0, phrasesDue: 0, grammarDue: 0, recallsDue: 0, hasAnyEvidence: true, practice: { reading: 1, listening: 1, writing: 0, speaking: 1 } };
+    const base = { delayedDue: 0, phrasesDue: 0, grammarDue: 0, recallsDue: 0, hasAnyEvidence: true, turns: turns({ reading: 1, listening: 1, writing: 0, speaking: 1 }) };
     const kinds = (x: Partial<Parameters<typeof todayPlan>[0]>) => todayPlan({ ...base, ...x }).map(a => a.kind);
     expect(kinds({ course: { returnsDue: 0, hasStep: true } })).toEqual(["course_step"]);
     expect(kinds({ course: { returnsDue: 2, hasStep: true }, phrasesDue: 1 })).toEqual(["phrase_review", "course_return", "course_step"]);

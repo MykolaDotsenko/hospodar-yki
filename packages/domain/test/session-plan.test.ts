@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addDiagnostic, blankState, blockProgress, completeMission, planSession, skillExposure, SESSION_MINUTES,
+import { addDiagnostic, blankState, blockProgress, completeMission, planSession, SESSION_MINUTES,
   type LearnerState, type SessionCandidates, type SessionTask } from "../src/index.ts";
 
 const NOW = new Date("2026-11-16T09:00:00+02:00");
@@ -36,7 +36,7 @@ describe("session plan on 10, 20 or 30 minutes (DEC-01; docs/29 stage 3)", () =>
     const ten = plan(blankState(), cands(), { minutes: 10, skill: "writing" });                   // writing ≈15 min
     expect(ten.blocks).toEqual([]);
     expect(ten.missing).toBe("CHOSEN_TASKS_TOO_LONG");
-    expect(plan(blankState(), cands(), { minutes: 20, skill: "writing" }).blocks[0]).toMatchObject({ kind: "new_task", skill: "writing", reasons: ["NEW_TASK", "NEVER_PRACTISED_SKILL", "CHOSEN_SKILL"] });
+    expect(plan(blankState(), cands(), { minutes: 20, skill: "writing" }).blocks[0]).toMatchObject({ kind: "new_task", skill: "writing", reasons: ["NEW_TASK", "CHOSEN_SKILL"] });
   });
   it("order: review first (delayed → phrases → grammar, ≤10 min, the rest waits — no catch-up), then the weak spot, then something new", () => {
     const c = cands({ review: { delayed: [{ id: "d7-x", prefix: "d7-x" }], phrases: ["p1", "p2", "p3", "p4"], grammar: ["g1"] },
@@ -80,11 +80,19 @@ describe("session plan on 10, 20 or 30 minutes (DEC-01; docs/29 stage 3)", () =>
     let s = blankState();
     s = said(s, "reading", "x-1"); s = said(s, "listening", "x-2"); s = said(s, "speaking", "x-3");
     const first = plan(s, cands(), { minutes: 20 }).blocks[0]!;
-    expect(first).toMatchObject({ skill: "writing", reasons: ["NEW_TASK", "NEVER_PRACTISED_SKILL"], exposure: 0 });
+    expect(first).toMatchObject({ skill: "writing", reasons: ["NEW_TASK", "NEVER_PRACTISED_SKILL"], turn: { days: 0 } });
     const fresh = plan(blankState(), cands(), { minutes: 30 }).blocks;
     expect(new Set(fresh.map(b => b.skill)).size).toBe(fresh.length);
     expect(fresh.map(b => [b.skill, b.minutes])).toEqual([["reading", 8], ["listening", 8], ["speaking", 10]]);   // ties: the «Сьогодні» skill order; writing (15) no longer fits
-    expect(skillExposure(s)).toEqual({ reading: 1, listening: 1, writing: 0, speaking: 1 });
+  });
+  it("a weaker part leads the new work, with its numbers, and the next task goes to another part (LEARN-01, AC-02)", () => {
+    let s = blankState(); const day = (n: number) => new Date(NOW.getTime() - n * 86_400_000);
+    for (let i = 0; i < 10; i++) s = addDiagnostic(s, { skill: "listening", taskId: `l${i}`, status: "scored", correct: i < 4 }, day(3 - (i % 3)));
+    for (const [i, skill] of (["reading", "writing", "speaking"] as const).entries()) s = said(s, skill, `x-${i}`, day(1));
+    const blocks = plan(s, cands(), { minutes: 30 }).blocks;
+    expect(blocks[0]).toMatchObject({ skill: "listening", reasons: ["NEW_TASK", "WEAKER_SKILL"], turn: { right: 4, of: 10 } });
+    expect(blocks[1]!.skill).not.toBe("listening");
+    expect(plan(s, cands(), { minutes: 10, skill: "reading" }).blocks[0]).toMatchObject({ skill: "reading", reasons: ["NEW_TASK", "CHOSEN_SKILL"], turn: null });
   });
   it("manual choice wins: a chosen skill or place restricts every new task; nothing left is said honestly", () => {
     const byPlace = plan(blankState(), cands(), { minutes: 30, place: "services" }).blocks;

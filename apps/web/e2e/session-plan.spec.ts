@@ -103,3 +103,28 @@ test("manual choice: a chosen skill that does not fit the time is said honestly;
   await page.getByRole("button", { name: "Закрити план" }).click();
   await expect(page.getByRole("heading", { name: "Твій наступний крок" })).toBeVisible();
 });
+
+test("mix by real gaps: «Сьогодні» and the plan start with the weaker part and say its numbers; the next task is from another part (LEARN-01, AC-02)", async ({ page }) => {
+  await page.clock.install({ time: new Date("2026-12-25T09:00:00+02:00") });
+  const said = (skill: string, taskId: string, day: number, correct?: boolean) => ({ skill, taskId, status: correct === undefined ? "ungraded" : "scored", ...(correct === undefined ? {} : { correct }),
+    response: correct === undefined ? "Hei" : "", completedAt: `2026-12-${day}T10:00:00.000Z` });
+  const diagnostics = [...Array.from({ length: 10 }, (_, i) => said("listening", `old-l-${i}`, 20 + (i % 3), i < 4)), said("reading", "old-r", 23, true), said("speaking", "old-s", 23), said("writing", "old-w", 24)];
+  await page.addInitScript(v => { if (!localStorage.getItem("hospodar-yki:mvp:v1")) localStorage.setItem("hospodar-yki:mvp:v1", v); },
+    JSON.stringify({ version: 1, attempts: [], cards: {}, diagnostics, errors: [], retention: [] }));
+  await page.goto("./");
+  await page.getByRole("button", { name: "Перенести прогрес з попередньої версії" }).click();
+  await page.getByRole("button", { name: /Знайдено на цьому пристрої/ }).click();
+  await page.getByLabel("У мене вже є копія оригіналу").check();
+  await page.getByRole("button", { name: "Перенести прогрес" }).click();
+  await expect(page.getByText(/Перенесено й перевірено/)).toBeVisible();
+  await page.getByRole("button", { name: "На головну" }).click();
+  const why = "тут більше помилок: з останніх 10 перших відповідей правильних 4";
+  await expect(page.locator(".today")).toContainText("аудіювання");
+  await expect(page.locator(".today")).toContainText(`Чому це: ${why}.`);
+  await startPlan(page, 30);
+  await expect(blocks(page).first()).toContainText(why);
+  await expect(blocks(page).first().locator(".plan-kind")).toContainText("Аудіювання");
+  await expect(blocks(page).nth(1).locator(".plan-kind")).not.toContainText("Аудіювання");
+  await expect(blocks(page).nth(1)).toContainText("днів практики тут за останні чотири тижні: 1");
+  expect(await serious(page)).toEqual([]);
+});

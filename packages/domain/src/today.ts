@@ -22,10 +22,12 @@
  * Deterministic, explainable, never a level or readiness estimate. The learner can always choose something else.
  */
 import { skillTotals, type LearnerState, type Skill } from "./learner.ts";
+import type { SkillTurn, TurnReason } from "./skillTurn.ts";
 
 export type TodayKind = "delayed_check" | "word_review" | "phrase_review" | "grammar_review" | "form_check" | "own_recall" | "photo_repeat" | "course_return" | "resume" | "prep_step" | "course_step" | "diagnostic" | "skill_practice";
-export type TodayReason = "due_today" | "missed_last_time" | "scheduled_today" | "named_day" | "week_later" | "left_open" | "exam_day" | "chosen_course" | "start_here" | "never_practised" | "least_practised" | "chosen_focus";
-export interface TodayAction { kind: TodayKind; reason: TodayReason; count: number; skill: Skill | null }
+export type TodayReason = "due_today" | "missed_last_time" | "scheduled_today" | "named_day" | "week_later" | "left_open" | "exam_day" | "chosen_course" | "start_here" | TurnReason | "chosen_focus";
+/** `turn`: the numbers behind the choice of a skill, for the reason on the screen. */
+export interface TodayAction { kind: TodayKind; reason: TodayReason; count: number; skill: Skill | null; turn?: SkillTurn }
 export interface TodayInput {
   delayedDue: number; phrasesDue: number; grammarDue: number;
   /** Words of «Мій словник» due today: own entries and words marked in texts (ownWords.ts wordsDue). `phrasesDue` leaves them out. */
@@ -36,8 +38,9 @@ export interface TodayInput {
   photoRepeatsDue?: number;
   /** Any saved LEARN evidence at all (missions, practice, diagnostic). */
   hasAnyEvidence: boolean;
-  practice: Record<Skill, number>;
-  /** The learner's own skill focus (goals.ts focusSkill): new practice comes from it instead of the least practised skill. */
+  /** Whose turn it is, first to last (skillTurn.ts skillTurns). */
+  turns: readonly SkillTurn[];
+  /** The learner's own skill focus (goals.ts focusSkill): new practice comes from it instead of the skill whose turn it is. */
   focus?: Skill | null;
   /** The YKI parts the learner prepares for (examPlan.ts): new practice comes from these only. Left out or empty: all four. */
   parts?: readonly Skill[];
@@ -111,13 +114,10 @@ export function todayPlan(input: TodayInput): TodayAction[] {
   if (!input.hasAnyEvidence) { if (!input.unfinished?.diagnostic) plan.push({ kind: "diagnostic", reason: "start_here", count: 0, skill: null }); }
   else if (courseLeads) { /* the course decides which skill comes next */ }
   else if (input.focus && SKILL_ORDER.includes(input.focus))
-    plan.push({ kind: "skill_practice", reason: "chosen_focus", count: count(input.practice[input.focus]), skill: input.focus });
+    plan.push({ kind: "skill_practice", reason: "chosen_focus", count: 0, skill: input.focus });
   else if (!prep) {
-    const taken = SKILL_ORDER.filter(s => input.parts?.includes(s)), among = taken.length ? taken : SKILL_ORDER;
-    const never = among.find(s => count(input.practice[s]) === 0);
-    const least = [...among].sort((a, b) => count(input.practice[a]) - count(input.practice[b]) || SKILL_ORDER.indexOf(a) - SKILL_ORDER.indexOf(b))[0]!;
-    plan.push(never ? { kind: "skill_practice", reason: "never_practised", count: 0, skill: never }
-      : { kind: "skill_practice", reason: "least_practised", count: count(input.practice[least]), skill: least });
+    const turn = input.turns.find(t => input.parts?.includes(t.skill)) ?? input.turns[0];
+    if (turn) plan.push({ kind: "skill_practice", reason: turn.reason, count: turn.days, skill: turn.skill, turn });
   }
   if (prep && !prepFirst) plan.push(prep);
   // However much has come back today, the way into the lesson left in the middle stays on the page.

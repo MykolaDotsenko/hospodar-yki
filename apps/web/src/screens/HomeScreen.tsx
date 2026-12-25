@@ -1,4 +1,4 @@
-import { examCountdown, planParts, wordsDue as dueWords, type StudyWord, courseMoves, courseUnitProgress, followedCourse, delayedTransferQueue, dueCards, dueCheckDays, externalRecallsDue, focusSkill, homeExamStatus, missionsFinished, type DueCheckDay, goalPlaces, pictureRecallsDue, pictureRepeatsDue, localDate, shouldWelcome, practiceDue, skillPracticeCounts, skillRetentionQueue, todayPlan,
+import { examCountdown, planParts, wordsDue as dueWords, type StudyWord, courseMoves, courseUnitProgress, followedCourse, delayedTransferQueue, dueCards, dueCheckDays, externalRecallsDue, focusSkill, homeExamStatus, missionsFinished, type DueCheckDay, goalPlaces, pictureRecallsDue, pictureRepeatsDue, localDate, shouldWelcome, practiceDue, skillPracticeCounts, skillTurns, skillRetentionQueue, todayPlan,
   type CourseMove, type GoalRecord, type LearnerState, type PlaceId, type Skill, type TodayAction, knownTaskIds } from "@hospodar/domain";
 import { courseTask, courseUnit, courseUnits, moveTasks } from "../content/course.ts";
 import { COURSE_STEP_UK, unitName } from "./CourseScreen.tsx";
@@ -18,7 +18,7 @@ import { makeSession, PlanStart, SessionPlanPanel, type ActiveSession, type Plan
 import { MyGoals, Welcome } from "./Welcome.tsx";
 import { StudyPlanBox } from "./StudyPlanBox.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
-import { checkDaysUk, countUk, dateUk, listUk } from "../ui/formatUk.ts";
+import { checkDaysUk, countUk, dateUk, listUk, turnUk } from "../ui/formatUk.ts";
 import { examCycleLine } from "../ui/examCycle.ts";
 import { examBlueprints } from "../content/examSets.ts";
 import { DIAGNOSTIC_SKILLS_UK } from "../content/diagnostic.ts";
@@ -112,8 +112,7 @@ function describe(a: TodayAction, recalls: RecallsDue = { external: a.count, pic
       why: "Чому з цього: так застосунок побачить твої перші відповіді. Рівень чи оцінку він не визначає." };
     case "skill_practice": return { title: `Потренуй ${ACCUSATIVE[a.skill!]}.`, go: SKILL_VIEW[a.skill!], cta: `Тренувати ${ACCUSATIVE[a.skill!]}`,
       why: a.reason === "chosen_focus" ? "Чому це: це твій фокус навчання. Змінити його можна в «Моя мета»."
-        : a.reason === "never_practised" ? "Чому це: з цієї навички ще немає жодної твоєї відповіді."
-        : `Чому це: тут найменше практики серед чотирьох навичок — збережено відповідей: ${a.count}.` };
+        : `Чому це: ${a.turn ? turnUk(a.turn) : ""}.` };
   }
 }
 
@@ -172,7 +171,7 @@ export function HomeScreen({ state, go, session = null, onSession = () => {}, st
   const small = (t: string) => t.replace(/^./, c => c.toLowerCase());
   const prepWhy = `Чому це: ${[exam && exam.daysLeft >= 0 ? small(daysLeftUk(exam.daysLeft)) : goals?.exam?.pace ? null : "твоя мета — скласти YKI", week && small(week)].filter(Boolean).join(", ")}. ${
     prep?.because === "back" ? "Сьогодні повернулася вправа цієї частини." : prep?.because === "last" ? "В останні дні — лише знайоме." : "Обрано частину, з якої зроблено найменше."}`;
-  const plan = state ? todayPlan({ unfinished: unfinished && { diagnostic: unfinished.view === "diagnostic" }, prep: prep && { leads: prep.leads }, delayedDue, wordsDue: wordsToday, phrasesDue, grammarDue, formChecksDue: formChecks.length, recallsDue, photoRepeatsDue: photosBack.length, practice, focus, course: led ? { returnsDue: moves.filter(m => m.kind === "return").length, hasStep: !!step } : null, ...(parts ? { parts } : {}),
+  const plan = state ? todayPlan({ unfinished: unfinished && { diagnostic: unfinished.view === "diagnostic" }, prep: prep && { leads: prep.leads }, delayedDue, wordsDue: wordsToday, phrasesDue, grammarDue, formChecksDue: formChecks.length, recallsDue, photoRepeatsDue: photosBack.length, turns: skillTurns(state, localDate()), focus, course: led ? { returnsDue: moves.filter(m => m.kind === "return").length, hasStep: !!step } : null, ...(parts ? { parts } : {}),
     hasAnyEvidence: state.attempts.length > 0 || knownTaskIds(state).size > 0 }) : [];
   // The unfinished lesson may be the very task the course or the preparation offers next: then it is said once.
   const steps = plan.map(a => describe(a, recalls, checkDays, { back, step, form: formChecks[0], photo, open: unfinished, prep, prepWhy }, state)).filter((d, _, all) => d.open || !d.task || !all.some(x => x.open && x.task === d.task));

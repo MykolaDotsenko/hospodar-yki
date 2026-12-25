@@ -1159,7 +1159,7 @@
           "contains": "Diagnostic v9: independent answers, text, self-check and skill-evidence are replayed across real reloads"
         }
       ],
-      "gap": "Diagnostic: mic optional (consent, text fallback) and each step persisted before moving on. No adaptive 4-skill daily mix yet; an interrupted diagnostic continues at the same step with the text typed so far."
+      "gap": "Diagnostic: mic optional (consent, text fallback) and each step persisted before moving on. The four-skill mix exists (LEARN-01) and every answer is saved as it is given; no test yet walks a plan through a change of skill or place half-way."
     },
     {
       "id": "UX-07",
@@ -7386,8 +7386,7 @@
       "id": "LEARN-01",
       "source": "docs/15-two-modes-skill-scopes.md",
       "summary": "Adaptive Mix (recommended) alternating all four skills by real gaps and SRS",
-      "status": "PARTIAL",
-      "plan": "4-skill scheduler on top of the R06 ranker (currently cloze only).",
+      "status": "ENFORCED",
       "evidence": [
         {
           "file": "apps/web/e2e/session-plan.spec.ts",
@@ -7400,9 +7399,24 @@
         {
           "file": "apps/web/e2e/session-plan.spec.ts",
           "contains": "manual choice: a chosen skill that does not fit the time is said honestly; a longer session offers it; a chosen place filters"
+        },
+        {
+          "file": "packages/domain/test/skill-turn.test.ts",
+          "contains": "days of practice count, not answers: a recording with ten answers is one day, as a letter is"
+        },
+        {
+          "file": "packages/domain/test/skill-turn.test.ts",
+          "contains": "writing and speaking are never called weaker, and a weaker part takes every second turn at most"
+        },
+        {
+          "file": "packages/domain/test/session-plan.test.ts",
+          "contains": "a weaker part leads the new work, with its numbers, and the next task goes to another part (LEARN-01, AC-02)"
+        },
+        {
+          "file": "apps/web/e2e/session-plan.spec.ts",
+          "contains": "mix by real gaps: «Сьогодні» and the plan start with the weaker part and say its numbers; the next task is from another part (LEARN-01, AC-02)"
         }
-      ],
-      "gap": "Home's 10/20/30-minute plan mixes skills: due reviews first, then a weak spot, then new tasks in different skills, each with its reason and a manual choice of skill or place. Not yet: it is planned per session and stored nowhere (no persistent «mix» mode), and alternation follows the plan's order, not measured per-skill gaps."
+      ]
     },
     {
       "id": "LEARN-02",
@@ -10540,8 +10554,7 @@
       "id": "AC-02",
       "source": "docs/15-two-modes-skill-scopes.md",
       "summary": "Learning → mix: all four skills, adaptive alternation, no blind random",
-      "status": "PARTIAL",
-      "plan": "With LEARN-01.",
+      "status": "ENFORCED",
       "evidence": [
         {
           "file": "apps/web/e2e/session-plan.spec.ts",
@@ -10554,9 +10567,24 @@
         {
           "file": "apps/web/e2e/session-plan.spec.ts",
           "contains": "manual choice: a chosen skill that does not fit the time is said honestly; a longer session offers it; a chosen place filters"
+        },
+        {
+          "file": "packages/domain/test/skill-turn.test.ts",
+          "contains": "days of practice count, not answers: a recording with ten answers is one day, as a letter is"
+        },
+        {
+          "file": "packages/domain/test/skill-turn.test.ts",
+          "contains": "writing and speaking are never called weaker, and a weaker part takes every second turn at most"
+        },
+        {
+          "file": "packages/domain/test/session-plan.test.ts",
+          "contains": "a weaker part leads the new work, with its numbers, and the next task goes to another part (LEARN-01, AC-02)"
+        },
+        {
+          "file": "apps/web/e2e/session-plan.spec.ts",
+          "contains": "mix by real gaps: «Сьогодні» and the plan start with the weaker part and say its numbers; the next task is from another part (LEARN-01, AC-02)"
         }
-      ],
-      "gap": "Home's 10/20/30-minute plan mixes skills: due reviews first, then a weak spot, then new tasks in different skills, each with its reason and a manual choice of skill or place. Not yet: it is planned per session and stored nowhere (no persistent «mix» mode), and alternation follows the plan's order, not measured per-skill gaps."
+      ]
     },
     {
       "id": "AC-03",

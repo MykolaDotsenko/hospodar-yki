@@ -25,6 +25,7 @@ export * from "./echo.ts";
 export * from "./skillRetention.ts";
 export * from "./examProfile.ts";
 export * from "./today.ts";
+export * from "./skillTurn.ts";
 export * from "./places.ts";
 export * from "./hospodar.ts";
 export * from "./bottleneck.ts";

@@ -2,7 +2,9 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { addDiagnostic, blankState, externalEarlierTransfer, externalEvidence, externalRecall, externalRecallEvidence, externalRecallsDue,
   externalReducer, laterRecallDays, nextExternalRecallDay, laterRecallSkill, startExternal, toExternalMission, todayPlan,
-  type ExternalMission, type ExternalSourceItem, type LearnerState } from "../src/index.ts";
+  type ExternalMission, type ExternalSourceItem, type LearnerState, type SkillTurn } from "../src/index.ts";
+const turns = (days: Record<"reading" | "listening" | "writing" | "speaking", number>): SkillTurn[] => (Object.entries(days) as [SkillTurn["skill"], number][]).sort((a, b) => a[1] - b[1])
+  .map(([skill, n]) => ({ skill, reason: n ? "least_practised" : "never_practised", days: n, right: 0, of: 0 }));
 
 const root = new URL("../../../", import.meta.url);
 const items = (p: string) => JSON.parse(readFileSync(new URL(p, root), "utf8")).items as ExternalSourceItem[];
@@ -72,7 +74,7 @@ describe("external-source missions come back for the later own recall on the day
     s = finish(s, a, "2026-12-06");
     expect(externalRecallsDue(all, s, "2026-12-07").map(x => x.mission.id)).toEqual([a.id]);
     expect(externalRecallsDue(all, s, "2026-12-08").map(x => [x.mission.id, x.opens])).toEqual([[a.id, "2026-12-07"], [b.id, "2026-12-08"]]);
-    const base = { delayedDue: 0, phrasesDue: 0, grammarDue: 1, hasAnyEvidence: true, practice: { reading: 1, listening: 1, writing: 1, speaking: 1 } };
+    const base = { delayedDue: 0, phrasesDue: 0, grammarDue: 1, hasAnyEvidence: true, turns: turns({ reading: 1, listening: 1, writing: 1, speaking: 1 }) };
     expect(todayPlan({ ...base, recallsDue: 2 }).map(x => [x.kind, x.reason, x.count]))
       .toEqual([["grammar_review", "scheduled_today", 1], ["own_recall", "named_day", 2], ["skill_practice", "least_practised", 1]]);
     expect(todayPlan(base).some(x => x.kind === "own_recall")).toBe(false);

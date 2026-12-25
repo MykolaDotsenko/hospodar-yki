@@ -1,11 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { addDiagnostic, blankState, dueCheckDays, HISTORY_LIMIT, leftOpen, skillPracticeCounts, skillTotals, todayPlan, type TodayInput } from "../src/index.ts";
+import { addDiagnostic, blankState, dueCheckDays, HISTORY_LIMIT, leftOpen, skillPracticeCounts, skillTotals, skillTurns, todayPlan, type TodayInput, type SkillTurn } from "../src/index.ts";
+const turns = (days: Record<"reading" | "listening" | "writing" | "speaking", number>): SkillTurn[] => (Object.entries(days) as [SkillTurn["skill"], number][]).sort((a, b) => a[1] - b[1])
+  .map(([skill, n]) => ({ skill, reason: n ? "least_practised" : "never_practised", days: n, right: 0, of: 0 }));
 
-const base: TodayInput = { delayedDue: 0, phrasesDue: 0, grammarDue: 0, hasAnyEvidence: true, practice: { reading: 4, listening: 4, writing: 4, speaking: 4 } };
+const base: TodayInput = { delayedDue: 0, phrasesDue: 0, grammarDue: 0, hasAnyEvidence: true, turns: turns({ reading: 4, listening: 4, writing: 4, speaking: 4 }) };
 
 describe("today: one recommended next step with a visible reason (UIO-01, UIO-08, R06)", () => {
   it("a brand-new learner is sent to the short starting diagnostic, with exactly one action", () => {
-    expect(todayPlan({ ...base, hasAnyEvidence: false, practice: { reading: 0, listening: 0, writing: 0, speaking: 0 } }))
+    expect(todayPlan({ ...base, hasAnyEvidence: false, turns: turns({ reading: 0, listening: 0, writing: 0, speaking: 0 }) }))
       .toEqual([{ kind: "diagnostic", reason: "start_here", count: 0, skill: null }]);
   });
   it("order follows the evidence: delayed check, then missed phrases, then scheduled grammar; at most three actions", () => {
@@ -27,16 +29,16 @@ describe("today: one recommended next step with a visible reason (UIO-01, UIO-08
     expect(todayPlan({ ...base, photoRepeatsDue: 0 }).map(a => a.kind)).toEqual(["skill_practice"]);
   });
   it("with nothing due: a never-practised skill first (fixed order), otherwise the least practised one — four skills get equal opportunity", () => {
-    expect(todayPlan({ ...base, practice: { reading: 5, listening: 0, writing: 0, speaking: 2 } })[0]).toEqual({ kind: "skill_practice", reason: "never_practised", count: 0, skill: "listening" });
-    expect(todayPlan({ ...base, practice: { reading: 5, listening: 3, writing: 7, speaking: 3 } })[0]).toEqual({ kind: "skill_practice", reason: "least_practised", count: 3, skill: "listening" });
+    expect(todayPlan({ ...base, turns: turns({ reading: 5, listening: 0, writing: 0, speaking: 2 }) })[0]).toMatchObject({ kind: "skill_practice", reason: "never_practised", count: 0, skill: "listening" });
+    expect(todayPlan({ ...base, turns: turns({ reading: 5, listening: 3, writing: 7, speaking: 3 }) })[0]).toMatchObject({ kind: "skill_practice", reason: "least_practised", count: 3, skill: "listening" });
   });
   it("a chosen skill focus replaces the never/least-practised pick for new practice; due reviews still come first and a brand-new learner still starts with the diagnostic (MODE-05, LEARN-03, AC-09)", () => {
-    const practice = { reading: 5, listening: 0, writing: 7, speaking: 3 };
-    expect(todayPlan({ ...base, practice, focus: "writing" })[0]).toEqual({ kind: "skill_practice", reason: "chosen_focus", count: 7, skill: "writing" });
-    expect(todayPlan({ ...base, practice, focus: null })[0]).toEqual({ kind: "skill_practice", reason: "never_practised", count: 0, skill: "listening" });   // back to all four: the next step follows at once
-    expect(todayPlan({ ...base, practice, focus: "grammar" as never })[0]).toMatchObject({ reason: "never_practised" });                                     // not a skill: ignored
-    expect(todayPlan({ ...base, practice, delayedDue: 1, focus: "writing" }).map(a => a.kind)).toEqual(["delayed_check", "skill_practice"]);
-    expect(todayPlan({ ...base, hasAnyEvidence: false, practice: { reading: 0, listening: 0, writing: 0, speaking: 0 }, focus: "speaking" }))
+    const now = turns({ reading: 5, listening: 0, writing: 7, speaking: 3 });
+    expect(todayPlan({ ...base, turns: now, focus: "writing" })[0]).toMatchObject({ kind: "skill_practice", reason: "chosen_focus", count: 0, skill: "writing" });
+    expect(todayPlan({ ...base, turns: now, focus: null })[0]).toMatchObject({ kind: "skill_practice", reason: "never_practised", count: 0, skill: "listening" });   // back to all four: the next step follows at once
+    expect(todayPlan({ ...base, turns: now, focus: "grammar" as never })[0]).toMatchObject({ reason: "never_practised" });                                     // not a skill: ignored
+    expect(todayPlan({ ...base, turns: now, delayedDue: 1, focus: "writing" }).map(a => a.kind)).toEqual(["delayed_check", "skill_practice"]);
+    expect(todayPlan({ ...base, hasAnyEvidence: false, turns: turns({ reading: 0, listening: 0, writing: 0, speaking: 0 }), focus: "speaking" }))
       .toEqual([{ kind: "diagnostic", reason: "start_here", count: 0, skill: null }]);
   });
   it("a lesson left in the middle comes back before anything new and after everything whose day has come, and stays reachable on a full day (COG-11, AC-19)", () => {
@@ -90,7 +92,7 @@ describe("today: one recommended next step with a visible reason (UIO-01, UIO-08
     expect(t.reading).toMatchObject({ scored: HISTORY_LIMIT, correct: HISTORY_LIMIT / 2, older: 0 });
     expect(t.writing.practised).toBe(false);
     expect(skillPracticeCounts(s)).toEqual({ reading: HISTORY_LIMIT, listening: 2, writing: 0, speaking: 1 });
-    const plan = todayPlan({ ...base, hasAnyEvidence: true, practice: skillPracticeCounts(s) });
+    const plan = todayPlan({ ...base, hasAnyEvidence: true, turns: skillTurns(s, "2026-12-25") });
     expect(plan[0]).toMatchObject({ kind: "skill_practice", reason: "never_practised", skill: "writing" });   // not speaking or listening
     // A legacy archive kept only the day: still practised, counted as one, never «never practised».
     const legacy = { ...blankState(), archivedDiagnosticIds: ["old-1"], archivedSkillStartDates: { speaking: "2026-10-01" } };
