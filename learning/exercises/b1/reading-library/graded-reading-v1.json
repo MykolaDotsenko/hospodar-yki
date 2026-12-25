@@ -5,12 +5,867 @@
     "extensive-reading",
     "comprehensible-input"
   ],
-  "purpose": "Graded reading library for LEARN (A2.2 → B1.1 → B1.2 → B2.1): read for meaning, choose one of three texts, own one-sentence gist, one main-idea and one 'why' question, keys with the exact place in the text, then a new speaking or writing situation. Reading practice, not exam items and not a level test.",
-  "level_note": "Levels are the authors' grading by length, syntax and vocabulary (A2.2 about 80-110 words, B1.1 about 100-125, B1.2 about 125-145, B2.1 about 160-180 Finnish words with argument, inference and nominal/participial structures); not calibrated on learners.",
+  "purpose": "Graded reading library for LEARN (A2.1 → A2.2 → B1.1 → B1.2 → B2.1): read for meaning, choose one of three texts, own one-sentence gist, one main-idea and one 'why' question, keys with the exact place in the text, then a new speaking or writing situation. Reading practice, not exam items and not a level test.",
+  "level_note": "Levels are the authors' grading by length, syntax and vocabulary (A2.1 about 50-60 words in short main clauses, A2.2 about 80-110 words, B1.1 about 100-125, B1.2 about 125-145, B2.1 about 160-180 Finnish words with argument, inference and nominal/participial structures); not calibrated on learners.",
   "provenance": "project_original",
   "license": "Original text written for Hospodar YKI. Places, people and companies are fictional; national public bodies and services (Posti, DVV, Kela, Ruokavirasto, Euroopan parlamentti, hyvinvointialueet, kuluttajaneuvonta, kuluttajariitalautakunta, poliisi) are real.",
   "is_official_exam": false,
   "items": [
+    {
+      "id": "lib-a21-uusi-ryhma",
+      "level": "A2.1",
+      "text_type": "viesti",
+      "text_type_uk": "лист",
+      "theme_uk": "Друзі й родина",
+      "title_fi": "Uusi ryhmä",
+      "word_count": 49,
+      "text_fi": "Hei kaikki! Minun nimeni on Dmytro. Olen Ukrainasta, mutta nyt asun Lahdessa. Olen kolmekymmentäviisi vuotta vanha. Minulla on vaimo ja kaksi lasta. Kotona puhumme ukrainaa, ja kurssilla puhun suomea. Olen ammatiltani kokki, mutta nyt opiskelen. Vapaa-ajalla pelaan jalkapalloa. Haluan oppia suomea, koska haluan töihin ravintolaan. Nähdään maanantaina! Terveisin Dmytro",
+      "questions": [
+        {
+          "id": "lib-a21-uusi-ryhma-gist",
+          "type": "open",
+          "prompt_fi": "Mistä tekstissä on kyse? Kirjoita yksi lause omin sanoin.",
+          "model_answer_fi": "Dmytro esittelee itsensä uudelle ryhmälle.",
+          "evidence_fi": "Minun nimeni on Dmytro."
+        },
+        {
+          "id": "lib-a21-uusi-ryhma-main",
+          "type": "single_choice",
+          "prompt_fi": "Mitä Dmytro tekee nyt?",
+          "options_fi": [
+            "Hän opiskelee kurssilla.",
+            "Hän työskentelee kokkina.",
+            "Hän hoitaa lapsia kotona."
+          ],
+          "correct_index": 0,
+          "evidence_fi": "nyt opiskelen"
+        },
+        {
+          "id": "lib-a21-uusi-ryhma-why",
+          "type": "single_choice",
+          "prompt_fi": "Missä Dmytro puhuu suomea?",
+          "options_fi": [
+            "Kotona vaimon ja lasten kanssa",
+            "Kurssilla toisten kanssa",
+            "Jalkapallokentällä"
+          ],
+          "correct_index": 1,
+          "evidence_fi": "kurssilla puhun suomea"
+        }
+      ],
+      "glosses": [
+        {
+          "term_fi": "ammatiltani",
+          "gloss_uk": "за професією",
+          "base_uk": "ammatti — професія"
+        },
+        {
+          "term_fi": "kokki",
+          "gloss_uk": "кухар"
+        },
+        {
+          "term_fi": "Vapaa-ajalla",
+          "gloss_uk": "у вільний час",
+          "base_uk": "vapaa-aika — вільний час"
+        },
+        {
+          "term_fi": "Terveisin",
+          "gloss_uk": "з повагою, вітання"
+        }
+      ],
+      "speaking_transfer_fi": "Kerro ryhmälle, kuka olet, missä asut ja mitä teet vapaa-ajalla.",
+      "writing_transfer_fi": "Kirjoita ryhmälle samanlainen viesti itsestäsi.",
+      "provenance": "project_original",
+      "license_note": "Original educational text written for Hospodar YKI; places, people and organisations named in it are fictional unless they are national public bodies.",
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:ace7f79d3de053cf883828fea4eebd3e54d74338225edbd5d759f80e635b4f0d"
+      }
+    },
+    {
+      "id": "lib-a21-uusi-koti",
+      "level": "A2.1",
+      "text_type": "kertomus",
+      "text_type_uk": "розповідь",
+      "theme_uk": "Житло",
+      "title_fi": "Uusi koti",
+      "word_count": 55,
+      "text_fi": "Oksana muutti viime viikolla uuteen kotiin. Asunto on kerrostalossa, neljännessä kerroksessa. Siinä on kaksi huonetta, keittiö ja pieni parveke. Keittiössä on pöytä ja neljä tuolia, mutta olohuoneessa ei ole vielä sohvaa. Oksana nukkuu nyt patjalla, koska sänky tulee vasta perjantaina. Talossa on hissi, ja kauppa on aivan lähellä. Oksana pitää kodistaan, sillä se on valoisa.",
+      "questions": [
+        {
+          "id": "lib-a21-uusi-koti-gist",
+          "type": "open",
+          "prompt_fi": "Mistä tekstissä on kyse? Kirjoita yksi lause omin sanoin.",
+          "model_answer_fi": "Oksana on muuttanut uuteen kotiin.",
+          "evidence_fi": "Oksana muutti viime viikolla uuteen kotiin."
+        },
+        {
+          "id": "lib-a21-uusi-koti-main",
+          "type": "single_choice",
+          "prompt_fi": "Mitä Oksanalla ei vielä ole?",
+          "options_fi": [
+            "Pöytää",
+            "Sohvaa",
+            "Tuoleja"
+          ],
+          "correct_index": 1,
+          "evidence_fi": "olohuoneessa ei ole vielä sohvaa"
+        },
+        {
+          "id": "lib-a21-uusi-koti-why",
+          "type": "single_choice",
+          "prompt_fi": "Miksi Oksana pitää kodistaan?",
+          "options_fi": [
+            "Se on edullinen.",
+            "Se on iso.",
+            "Se on valoisa."
+          ],
+          "correct_index": 2,
+          "evidence_fi": "sillä se on valoisa"
+        }
+      ],
+      "glosses": [
+        {
+          "term_fi": "neljännessä kerroksessa",
+          "gloss_uk": "на четвертому поверсі",
+          "base_uk": "kerros — поверх"
+        },
+        {
+          "term_fi": "parveke",
+          "gloss_uk": "балкон"
+        },
+        {
+          "term_fi": "patjalla",
+          "gloss_uk": "на матраці",
+          "base_uk": "patja — матрац"
+        },
+        {
+          "term_fi": "vasta",
+          "gloss_uk": "лише, аж"
+        },
+        {
+          "term_fi": "valoisa",
+          "gloss_uk": "світлий"
+        }
+      ],
+      "speaking_transfer_fi": "Kerro ystävälle omasta kodistasi: missä se on ja mitä siellä on.",
+      "writing_transfer_fi": "Kirjoita neljä lausetta kodistasi. Mistä siinä pidät?",
+      "provenance": "project_original",
+      "license_note": "Original educational text written for Hospodar YKI; places, people and organisations named in it are fictional unless they are national public bodies.",
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:8b8937442ab1e9fa855abb98981dc6351b206cc1a5b3eb8531401de541021d6d"
+      }
+    },
+    {
+      "id": "lib-a21-kahvila-kaneli",
+      "level": "A2.1",
+      "text_type": "ilmoitus",
+      "text_type_uk": "оголошення",
+      "theme_uk": "Послуги",
+      "title_fi": "Kahvila Kaneli palvelee",
+      "word_count": 53,
+      "text_fi": "Kahvila Kaneli on auki maanantaista perjantaihin kello 8–16. Lauantaina avaamme kello 10 ja suljemme kello 14. Sunnuntaina kahvila on kiinni. Kahvi ja pulla maksavat yhdessä neljä euroa. Lounas maksaa yksitoista euroa, ja siihen kuuluu keitto, leipä ja kahvi. Meillä voit maksaa kortilla tai käteisellä. Ota oma muki mukaan, niin saat kahvin halvemmalla!",
+      "questions": [
+        {
+          "id": "lib-a21-kahvila-kaneli-gist",
+          "type": "open",
+          "prompt_fi": "Mistä tekstissä on kyse? Kirjoita yksi lause omin sanoin.",
+          "model_answer_fi": "Kahvila kertoo aukioloajat ja hinnat.",
+          "evidence_fi": "Kahvila Kaneli on auki maanantaista perjantaihin kello 8–16."
+        },
+        {
+          "id": "lib-a21-kahvila-kaneli-main",
+          "type": "single_choice",
+          "prompt_fi": "Mihin aikaan kahvila menee lauantaina kiinni?",
+          "options_fi": [
+            "Kello 10",
+            "Kello 16",
+            "Kello 14"
+          ],
+          "correct_index": 2,
+          "evidence_fi": "suljemme kello 14"
+        },
+        {
+          "id": "lib-a21-kahvila-kaneli-why",
+          "type": "single_choice",
+          "prompt_fi": "Miten kahvin saa halvemmalla?",
+          "options_fi": [
+            "Kun tuo oman mukin",
+            "Kun maksaa käteisellä",
+            "Kun tulee aikaisin"
+          ],
+          "correct_index": 0,
+          "evidence_fi": "Ota oma muki mukaan"
+        }
+      ],
+      "glosses": [
+        {
+          "term_fi": "suljemme",
+          "gloss_uk": "зачиняємо",
+          "base_uk": "sulkea — зачиняти"
+        },
+        {
+          "term_fi": "kuuluu",
+          "gloss_uk": "входить",
+          "base_uk": "kuulua — входити, належати"
+        },
+        {
+          "term_fi": "käteisellä",
+          "gloss_uk": "готівкою",
+          "base_uk": "käteinen — готівка"
+        },
+        {
+          "term_fi": "muki",
+          "gloss_uk": "кухоль, чашка"
+        },
+        {
+          "term_fi": "halvemmalla",
+          "gloss_uk": "дешевше",
+          "base_uk": "halpa — дешевий"
+        }
+      ],
+      "speaking_transfer_fi": "Kerro ystävälle, milloin kahvila on auki ja mitä siellä voi ostaa.",
+      "writing_transfer_fi": "Kirjoita ystävälle viesti: ehdota lounasta kahvilassa ja kerro hinta.",
+      "provenance": "project_original",
+      "license_note": "Original educational text written for Hospodar YKI; places, people and organisations named in it are fictional unless they are national public bodies.",
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:62c3279f72a649be812dc0d0e76996d615c2a611dad83242983301c2c75a571a"
+      }
+    },
+    {
+      "id": "lib-a21-laulamme-yhdessa",
+      "level": "A2.1",
+      "text_type": "ilmoitus",
+      "text_type_uk": "оголошення",
+      "theme_uk": "Культура",
+      "title_fi": "Laulamme yhdessä kirjastossa",
+      "word_count": 50,
+      "text_fi": "Tervetuloa laulamaan kirjastoon! Laulamme yhdessä joka torstai kello 17. Laulut ovat helppoja, ja saat sanat paperilla. Sinun ei tarvitse osata laulaa hyvin. Voit myös istua ja kuunnella. Liisa soittaa pianoa. Laulujen jälkeen juomme teetä ja juttelemme suomeksi. Lauluilta on ilmainen, eikä sinun tarvitse ilmoittautua. Lapset voivat tulla mukaan aikuisen kanssa.",
+      "questions": [
+        {
+          "id": "lib-a21-laulamme-yhdessa-gist",
+          "type": "open",
+          "prompt_fi": "Mistä tekstissä on kyse? Kirjoita yksi lause omin sanoin.",
+          "model_answer_fi": "Kirjastossa lauletaan yhdessä torstaisin.",
+          "evidence_fi": "Tervetuloa laulamaan kirjastoon!"
+        },
+        {
+          "id": "lib-a21-laulamme-yhdessa-main",
+          "type": "single_choice",
+          "prompt_fi": "Mitä tehdään laulujen jälkeen?",
+          "options_fi": [
+            "Lähdetään heti kotiin.",
+            "Juodaan teetä ja jutellaan.",
+            "Kuunnellaan pianomusiikkia."
+          ],
+          "correct_index": 1,
+          "evidence_fi": "juomme teetä ja juttelemme"
+        },
+        {
+          "id": "lib-a21-laulamme-yhdessa-why",
+          "type": "single_choice",
+          "prompt_fi": "Mitä pitää tehdä ennen lauluiltaa?",
+          "options_fi": [
+            "Ilmoittautua kirjastoon",
+            "Harjoitella laulut kotona",
+            "Ei mitään"
+          ],
+          "correct_index": 2,
+          "evidence_fi": "eikä sinun tarvitse ilmoittautua"
+        }
+      ],
+      "glosses": [
+        {
+          "term_fi": "Tervetuloa",
+          "gloss_uk": "ласкаво просимо"
+        },
+        {
+          "term_fi": "sanat",
+          "gloss_uk": "слова (пісень)",
+          "base_uk": "sana — слово"
+        },
+        {
+          "term_fi": "juttelemme",
+          "gloss_uk": "розмовляємо",
+          "base_uk": "jutella — балакати"
+        },
+        {
+          "term_fi": "ilmainen",
+          "gloss_uk": "безкоштовний"
+        },
+        {
+          "term_fi": "ilmoittautua",
+          "gloss_uk": "записатися"
+        }
+      ],
+      "speaking_transfer_fi": "Pyydä kaveri mukaan: kerro, mitä kirjastossa tehdään ja milloin.",
+      "writing_transfer_fi": "Kirjoita kaverille kutsu lauluiltaan. Kerro päivä, kello ja mitä siellä tehdään.",
+      "provenance": "project_original",
+      "license_note": "Original educational text written for Hospodar YKI; places, people and organisations named in it are fictional unless they are national public bodies.",
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:78cbb353769b74c7b8aed66c8ee80688c00270ad1b089fbd8fb00504aff19ccc"
+      }
+    },
+    {
+      "id": "lib-a21-tulen-lauantaina",
+      "level": "A2.1",
+      "text_type": "viesti",
+      "text_type_uk": "лист",
+      "theme_uk": "Транспорт",
+      "title_fi": "Tulen lauantaina",
+      "word_count": 51,
+      "text_fi": "Hei Iryna! Tulen luoksesi lauantaina. Lähden Tampereelta aamulla yhdeksältä ja olen Turussa ennen yhtätoista. Tulen junalla, koska bussi on hitaampi. Voitko tulla asemalle vastaan? Minulla on iso laukku ja lahja sinulle. En tunne Turkua enkä löydä kotiisi yksin. Jos et ehdi asemalle, soita minulle. Lähden takaisin sunnuntaina illalla. Nähdään pian! Maksym",
+      "questions": [
+        {
+          "id": "lib-a21-tulen-lauantaina-gist",
+          "type": "open",
+          "prompt_fi": "Mistä tekstissä on kyse? Kirjoita yksi lause omin sanoin.",
+          "model_answer_fi": "Maksym tulee junalla Irynan luo.",
+          "evidence_fi": "Tulen luoksesi lauantaina."
+        },
+        {
+          "id": "lib-a21-tulen-lauantaina-main",
+          "type": "single_choice",
+          "prompt_fi": "Mitä Maksym pyytää Irynaa tekemään?",
+          "options_fi": [
+            "Tulemaan asemalle",
+            "Ostamaan liput",
+            "Lainaamaan laukun"
+          ],
+          "correct_index": 0,
+          "evidence_fi": "Voitko tulla asemalle vastaan?"
+        },
+        {
+          "id": "lib-a21-tulen-lauantaina-why",
+          "type": "single_choice",
+          "prompt_fi": "Milloin Maksym tulee Turkuun?",
+          "options_fi": [
+            "Lauantaina kello yhdeksän",
+            "Lauantaina ennen yhtätoista",
+            "Sunnuntaina illalla"
+          ],
+          "correct_index": 1,
+          "evidence_fi": "olen Turussa ennen yhtätoista"
+        }
+      ],
+      "glosses": [
+        {
+          "term_fi": "luoksesi",
+          "gloss_uk": "до тебе",
+          "base_uk": "luokse — до когось"
+        },
+        {
+          "term_fi": "hitaampi",
+          "gloss_uk": "повільніший",
+          "base_uk": "hidas — повільний"
+        },
+        {
+          "term_fi": "vastaan",
+          "gloss_uk": "назустріч",
+          "base_uk": "tulla vastaan — зустріти"
+        },
+        {
+          "term_fi": "lahja",
+          "gloss_uk": "подарунок"
+        },
+        {
+          "term_fi": "ehdi",
+          "gloss_uk": "встигаєш",
+          "base_uk": "ehtiä — встигати"
+        }
+      ],
+      "speaking_transfer_fi": "Soita ystävälle: kerro, milloin tulet, millä tulet ja mitä apua tarvitset.",
+      "writing_transfer_fi": "Kirjoita ystävälle: milloin tulet hänen luokseen ja miten matkustat.",
+      "provenance": "project_original",
+      "license_note": "Original educational text written for Hospodar YKI; places, people and organisations named in it are fictional unless they are national public bodies.",
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:10cbabc3d6e8a69862b4a2879fa3b2f40482d90193c0ad0311b4595720f5dea0"
+      }
+    },
+    {
+      "id": "lib-a21-flunssa",
+      "level": "A2.1",
+      "text_type": "ohje",
+      "text_type_uk": "інструкція",
+      "theme_uk": "Здоров'я",
+      "title_fi": "Kun sinulla on flunssa",
+      "word_count": 53,
+      "text_fi": "Onko sinulla flunssa? Lepää ja juo paljon vettä tai lämmintä teetä. Syö vähän, jos jaksat. Pese kädet usein. Älä mene töihin, jos sinulla on kuumetta. Apteekista saat lääkettä kuumeeseen ja kurkkukipuun. Flunssa kestää usein noin viikon. Soita terveysasemalle, jos kuume kestää yli kolme päivää. Jos sinun on vaikea hengittää, soita heti numeroon 112.",
+      "questions": [
+        {
+          "id": "lib-a21-flunssa-gist",
+          "type": "open",
+          "prompt_fi": "Mistä tekstissä on kyse? Kirjoita yksi lause omin sanoin.",
+          "model_answer_fi": "Teksti neuvoo, mitä tehdä flunssassa.",
+          "evidence_fi": "Onko sinulla flunssa?"
+        },
+        {
+          "id": "lib-a21-flunssa-main",
+          "type": "single_choice",
+          "prompt_fi": "Milloin pitää soittaa terveysasemalle?",
+          "options_fi": [
+            "Kun kurkku on aamulla kipeä.",
+            "Kun kuume kestää pitkään.",
+            "Kun flunssa alkaa."
+          ],
+          "correct_index": 1,
+          "evidence_fi": "jos kuume kestää yli kolme päivää"
+        },
+        {
+          "id": "lib-a21-flunssa-why",
+          "type": "single_choice",
+          "prompt_fi": "Kuinka kauan flunssa usein kestää?",
+          "options_fi": [
+            "Noin viikon",
+            "Kolme päivää",
+            "Kaksi viikkoa"
+          ],
+          "correct_index": 0,
+          "evidence_fi": "Flunssa kestää usein noin viikon"
+        }
+      ],
+      "glosses": [
+        {
+          "term_fi": "Lepää",
+          "gloss_uk": "відпочивай",
+          "base_uk": "levätä — відпочивати"
+        },
+        {
+          "term_fi": "kuumetta",
+          "gloss_uk": "температура",
+          "base_uk": "kuume — жар, температура"
+        },
+        {
+          "term_fi": "kurkkukipuun",
+          "gloss_uk": "від болю в горлі",
+          "base_uk": "kurkkukipu — біль у горлі"
+        },
+        {
+          "term_fi": "hengittää",
+          "gloss_uk": "дихати"
+        },
+        {
+          "term_fi": "kestää",
+          "gloss_uk": "триває"
+        }
+      ],
+      "speaking_transfer_fi": "Ystävälläsi on flunssa. Anna hänelle kolme neuvoa.",
+      "writing_transfer_fi": "Kirjoita kipeälle ystävälle viesti ja anna kaksi neuvoa.",
+      "provenance": "project_original",
+      "license_note": "Original educational text written for Hospodar YKI; places, people and organisations named in it are fictional unless they are national public bodies.",
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:8a7c4f557e0f5bea0fb0e6e88c01277adbd43d1214ec8bb295f7a22f13fc95ce"
+      }
+    },
+    {
+      "id": "lib-a21-ensimmainen-tyopaiva",
+      "level": "A2.1",
+      "text_type": "viesti",
+      "text_type_uk": "лист",
+      "theme_uk": "Робота",
+      "title_fi": "Ensimmäinen työpäiväsi",
+      "word_count": 51,
+      "text_fi": "Hei Anton! Tervetuloa meille töihin. Ensimmäinen työpäiväsi on maanantaina. Työ alkaa kello seitsemän, mutta tule jo vähän aikaisemmin. Minä odotan sinua pääovella. Saat meiltä työvaatteet ja avaimen. Ota mukaan omat kengät ja henkilökortti. Ruokatauko on yhdeltätoista. Voit ostaa lounaan tai tuoda oman ruoan. Jos sinulla on kysyttävää, soita minulle. Terveisin Päivi",
+      "questions": [
+        {
+          "id": "lib-a21-ensimmainen-tyopaiva-gist",
+          "type": "open",
+          "prompt_fi": "Mistä tekstissä on kyse? Kirjoita yksi lause omin sanoin.",
+          "model_answer_fi": "Päivi kertoo Antonille ensimmäisestä työpäivästä.",
+          "evidence_fi": "Tervetuloa meille töihin."
+        },
+        {
+          "id": "lib-a21-ensimmainen-tyopaiva-main",
+          "type": "single_choice",
+          "prompt_fi": "Mitä Antonin pitää ottaa mukaan?",
+          "options_fi": [
+            "Avain ja työvaatteet",
+            "Lounas ja työvaatteet",
+            "Kengät ja henkilökortti"
+          ],
+          "correct_index": 2,
+          "evidence_fi": "Ota mukaan omat kengät ja henkilökortti"
+        },
+        {
+          "id": "lib-a21-ensimmainen-tyopaiva-why",
+          "type": "single_choice",
+          "prompt_fi": "Missä Päivi odottaa Antonia?",
+          "options_fi": [
+            "Pääovella",
+            "Ruokalassa",
+            "Pukuhuoneessa"
+          ],
+          "correct_index": 0,
+          "evidence_fi": "Minä odotan sinua pääovella"
+        }
+      ],
+      "glosses": [
+        {
+          "term_fi": "aikaisemmin",
+          "gloss_uk": "раніше",
+          "base_uk": "aikainen — ранній"
+        },
+        {
+          "term_fi": "pääovella",
+          "gloss_uk": "біля головного входу",
+          "base_uk": "pääovi — головні двері"
+        },
+        {
+          "term_fi": "työvaatteet",
+          "gloss_uk": "робочий одяг"
+        },
+        {
+          "term_fi": "Ruokatauko",
+          "gloss_uk": "обідня перерва"
+        },
+        {
+          "term_fi": "kysyttävää",
+          "gloss_uk": "питання"
+        }
+      ],
+      "speaking_transfer_fi": "Olet Päivi. Kerro uudelle työntekijälle ensimmäisestä päivästä.",
+      "writing_transfer_fi": "Kirjoita Päiville vastaus: kiitä ja kysy kaksi asiaa.",
+      "provenance": "project_original",
+      "license_note": "Original educational text written for Hospodar YKI; places, people and organisations named in it are fictional unless they are national public bodies.",
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:a375ad864dd78dab5856f2c1282306cdbfdf4e1c435ebab141c82fac904c2529"
+      }
+    },
+    {
+      "id": "lib-a21-paiva-jarvella",
+      "level": "A2.1",
+      "text_type": "kertomus",
+      "text_type_uk": "розповідь",
+      "theme_uk": "Довкілля",
+      "title_fi": "Päivä järvellä",
+      "word_count": 52,
+      "text_fi": "Viime lauantaina menimme järvelle. Sää oli lämmin, ja aurinko paistoi. Lapset uivat, mutta minä istuin rannalla, koska vesi oli minusta liian kylmää. Söimme voileipiä ja joimme mehua. Iltapäivällä alkoi tuulla, ja sitten tuli sade. Juoksimme autoon ja odotimme siellä. Sade loppui pian, mutta kaikki oli märkää. Otimme roskat mukaan ja lähdimme kotiin.",
+      "questions": [
+        {
+          "id": "lib-a21-paiva-jarvella-gist",
+          "type": "open",
+          "prompt_fi": "Mistä tekstissä on kyse? Kirjoita yksi lause omin sanoin.",
+          "model_answer_fi": "Perhe vietti päivän järvellä, mutta tuli sade.",
+          "evidence_fi": "Viime lauantaina menimme järvelle."
+        },
+        {
+          "id": "lib-a21-paiva-jarvella-main",
+          "type": "single_choice",
+          "prompt_fi": "Mitä kertoja teki, kun lapset uivat?",
+          "options_fi": [
+            "Hän istui rannalla.",
+            "Hän odotti autossa.",
+            "Hän keräsi roskia."
+          ],
+          "correct_index": 0,
+          "evidence_fi": "minä istuin rannalla"
+        },
+        {
+          "id": "lib-a21-paiva-jarvella-why",
+          "type": "single_choice",
+          "prompt_fi": "Miksi perhe juoksi autoon?",
+          "options_fi": [
+            "Kello oli jo paljon.",
+            "Vesi oli kylmää.",
+            "Alkoi sataa."
+          ],
+          "correct_index": 2,
+          "evidence_fi": "sitten tuli sade"
+        }
+      ],
+      "glosses": [
+        {
+          "term_fi": "järvelle",
+          "gloss_uk": "на озеро",
+          "base_uk": "järvi — озеро"
+        },
+        {
+          "term_fi": "paistoi",
+          "gloss_uk": "світило",
+          "base_uk": "paistaa — світити"
+        },
+        {
+          "term_fi": "alkoi tuulla",
+          "gloss_uk": "здійнявся вітер",
+          "base_uk": "tuulla — віяти"
+        },
+        {
+          "term_fi": "märkää",
+          "gloss_uk": "мокре",
+          "base_uk": "märkä — мокрий"
+        },
+        {
+          "term_fi": "roskat",
+          "gloss_uk": "сміття",
+          "base_uk": "roska — сміття"
+        }
+      ],
+      "speaking_transfer_fi": "Kerro yhdestä päivästä luonnossa: missä olit ja millainen sää oli.",
+      "writing_transfer_fi": "Kirjoita viisi lausetta päivästä, jolloin olit ulkona.",
+      "provenance": "project_original",
+      "license_note": "Original educational text written for Hospodar YKI; places, people and organisations named in it are fictional unless they are national public bodies.",
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:a18eb645a5535e365e0ca3bf6b996fa177607d540e8f7c74c79d2845127220f0"
+      }
+    },
+    {
+      "id": "lib-a21-neuvonta-auttaa",
+      "level": "A2.1",
+      "text_type": "ohje",
+      "text_type_uk": "інструкція",
+      "theme_uk": "Суспільство",
+      "title_fi": "Kaupungin neuvonta auttaa",
+      "word_count": 56,
+      "text_fi": "Tarvitsetko apua lomakkeen kanssa? Kaupungin neuvonta auttaa sinua. Olemme kaupungintalossa, ensimmäisessä kerroksessa. Neuvonta on auki tiistaina ja torstaina kello 12–17. Sinun ei tarvitse varata aikaa. Ota numero ovelta ja odota vuoroasi. Ota mukaan henkilökortti ja kirje, jota et ymmärrä. Puhumme suomea, englantia ja ukrainaa. Neuvonta ei maksa mitään. Emme täytä lomaketta puolestasi, mutta neuvomme sinua.",
+      "questions": [
+        {
+          "id": "lib-a21-neuvonta-auttaa-gist",
+          "type": "open",
+          "prompt_fi": "Mistä tekstissä on kyse? Kirjoita yksi lause omin sanoin.",
+          "model_answer_fi": "Kaupungin neuvonta auttaa lomakkeiden kanssa.",
+          "evidence_fi": "Tarvitsetko apua lomakkeen kanssa?"
+        },
+        {
+          "id": "lib-a21-neuvonta-auttaa-main",
+          "type": "single_choice",
+          "prompt_fi": "Mitä ovella pitää tehdä?",
+          "options_fi": [
+            "Varata aika",
+            "Ottaa numero",
+            "Näyttää kirje"
+          ],
+          "correct_index": 1,
+          "evidence_fi": "Ota numero ovelta"
+        },
+        {
+          "id": "lib-a21-neuvonta-auttaa-why",
+          "type": "single_choice",
+          "prompt_fi": "Kuka täyttää lomakkeen?",
+          "options_fi": [
+            "Asiakas itse",
+            "Neuvonnan työntekijä",
+            "Tulkki"
+          ],
+          "correct_index": 0,
+          "evidence_fi": "Emme täytä lomaketta puolestasi"
+        }
+      ],
+      "glosses": [
+        {
+          "term_fi": "lomakkeen",
+          "gloss_uk": "бланка",
+          "base_uk": "lomake — бланк"
+        },
+        {
+          "term_fi": "neuvonta",
+          "gloss_uk": "консультація, довідкова служба"
+        },
+        {
+          "term_fi": "vuoroasi",
+          "gloss_uk": "своєї черги",
+          "base_uk": "vuoro — черга"
+        },
+        {
+          "term_fi": "täytä",
+          "gloss_uk": "заповнюємо",
+          "base_uk": "täyttää — заповнювати"
+        },
+        {
+          "term_fi": "puolestasi",
+          "gloss_uk": "замість тебе",
+          "base_uk": "puolesta — замість, за"
+        }
+      ],
+      "speaking_transfer_fi": "Kerro ystävälle, milloin neuvonta on auki ja missä asioissa siellä autetaan.",
+      "writing_transfer_fi": "Kirjoita ystävälle: neuvo häntä menemään neuvontaan. Kerro paikka ja aika.",
+      "provenance": "project_original",
+      "license_note": "Original educational text written for Hospodar YKI; places, people and organisations named in it are fictional unless they are national public bodies.",
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:7f82419b1c14bc6254fc3bf0a9fb635c6cfb6ba74fa79fbcf8dbf82a032f42c6"
+      }
+    },
+    {
+      "id": "lib-a21-uimahalli-avataan",
+      "level": "A2.1",
+      "text_type": "uutinen",
+      "text_type_uk": "новина",
+      "theme_uk": "Вільний час",
+      "title_fi": "Uimahalli avataan taas",
+      "word_count": 56,
+      "text_fi": "Kaupungin uimahalli avataan taas ensi maanantaina. Halli on ollut kiinni koko kesän, koska siellä on ollut remontti. Nyt altaat ja suihkut ovat uusia, ja pukuhuoneissa on enemmän tilaa. Lippu maksaa kuusi euroa, siis saman verran kuin ennen. Ensimmäisenä päivänä kaikki pääsevät uimaan ilmaiseksi. Halli on auki joka päivä kello 6–21. Lasten uimakoulu alkaa vasta syyskuussa.",
+      "questions": [
+        {
+          "id": "lib-a21-uimahalli-avataan-gist",
+          "type": "open",
+          "prompt_fi": "Mistä tekstissä on kyse? Kirjoita yksi lause omin sanoin.",
+          "model_answer_fi": "Kaupungin uimahalli avataan remontin jälkeen.",
+          "evidence_fi": "Kaupungin uimahalli avataan taas ensi maanantaina."
+        },
+        {
+          "id": "lib-a21-uimahalli-avataan-main",
+          "type": "single_choice",
+          "prompt_fi": "Mitä uimahallissa on tehty kesällä?",
+          "options_fi": [
+            "Siellä on korjattu tiloja.",
+            "Siellä on pidetty uimakoulua.",
+            "Lippujen hintaa on nostettu."
+          ],
+          "correct_index": 0,
+          "evidence_fi": "siellä on ollut remontti"
+        },
+        {
+          "id": "lib-a21-uimahalli-avataan-why",
+          "type": "single_choice",
+          "prompt_fi": "Milloin uimaan pääsee ilman maksua?",
+          "options_fi": [
+            "Joka aamu ennen yhdeksää",
+            "Ensi maanantaina",
+            "Syyskuun alussa"
+          ],
+          "correct_index": 1,
+          "evidence_fi": "Ensimmäisenä päivänä kaikki pääsevät uimaan ilmaiseksi"
+        }
+      ],
+      "glosses": [
+        {
+          "term_fi": "altaat",
+          "gloss_uk": "басейни",
+          "base_uk": "allas — басейн"
+        },
+        {
+          "term_fi": "pukuhuoneissa",
+          "gloss_uk": "у роздягальнях",
+          "base_uk": "pukuhuone — роздягальня"
+        },
+        {
+          "term_fi": "saman verran",
+          "gloss_uk": "стільки ж"
+        },
+        {
+          "term_fi": "ilmaiseksi",
+          "gloss_uk": "безкоштовно"
+        }
+      ],
+      "speaking_transfer_fi": "Kerro ystävälle, mitä uutta uimahallissa on ja milloin sinne pääsee.",
+      "writing_transfer_fi": "Kirjoita ystävälle: pyydä häntä mukaan uimaan ja kerro hinta ja aika.",
+      "provenance": "project_original",
+      "license_note": "Original educational text written for Hospodar YKI; places, people and organisations named in it are fictional unless they are national public bodies.",
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:47d7cc6f3a4f916f4178ac9b448c18fd1a602c6c17c5560590005f4227ead27f"
+      }
+    },
+    {
+      "id": "lib-a21-metsassa-vai-salilla",
+      "level": "A2.1",
+      "text_type": "mielipide",
+      "text_type_uk": "думка",
+      "theme_uk": "Вільний час",
+      "title_fi": "Metsässä vai salilla?",
+      "word_count": 47,
+      "text_fi": "Moni ystäväni käy kuntosalilla. Minä en käy, koska sali on kallis ja meluisa. Minusta metsä on parempi paikka liikkua. Kävelen siellä kolme kertaa viikossa, eikä se maksa mitään. Joskus sataa, mutta silloin laitan sadetakin päälle. Metsässä minulla ei ole kiire, ja nukun sen jälkeen hyvin. Kokeile sinäkin!",
+      "questions": [
+        {
+          "id": "lib-a21-metsassa-vai-salilla-gist",
+          "type": "open",
+          "prompt_fi": "Mistä tekstissä on kyse? Kirjoita yksi lause omin sanoin.",
+          "model_answer_fi": "Kirjoittajan mielestä metsä on parempi paikka liikkua kuin sali.",
+          "evidence_fi": "Minusta metsä on parempi paikka liikkua"
+        },
+        {
+          "id": "lib-a21-metsassa-vai-salilla-main",
+          "type": "single_choice",
+          "prompt_fi": "Mitä kirjoittaja haluaa sanoa?",
+          "options_fi": [
+            "Liikkua voi ilman salia.",
+            "Salilla voi liikkua paremmin.",
+            "Sateella on paras jäädä kotiin."
+          ],
+          "correct_index": 0,
+          "evidence_fi": "Kävelen siellä kolme kertaa viikossa, eikä se maksa mitään"
+        },
+        {
+          "id": "lib-a21-metsassa-vai-salilla-why",
+          "type": "single_choice",
+          "prompt_fi": "Miksi kirjoittaja ei käy salilla?",
+          "options_fi": [
+            "Sinne on pitkä matka.",
+            "Siellä on liikaa melua.",
+            "Siellä on liian kuuma."
+          ],
+          "correct_index": 1,
+          "evidence_fi": "sali on kallis ja meluisa"
+        }
+      ],
+      "glosses": [
+        {
+          "term_fi": "meluisa",
+          "gloss_uk": "шумний"
+        },
+        {
+          "term_fi": "liikkua",
+          "gloss_uk": "рухатися, займатися спортом"
+        },
+        {
+          "term_fi": "sadetakin",
+          "gloss_uk": "дощовик",
+          "base_uk": "sadetakki — дощовик, плащ"
+        },
+        {
+          "term_fi": "kiire",
+          "gloss_uk": "поспіх"
+        }
+      ],
+      "speaking_transfer_fi": "Kerro, missä sinä liikut ja miksi juuri siellä.",
+      "writing_transfer_fi": "Kirjoita mielipide: onko parempi liikkua yksin vai ystävän kanssa?",
+      "provenance": "project_original",
+      "license_note": "Original educational text written for Hospodar YKI; places, people and organisations named in it are fictional unless they are national public bodies.",
+      "quality_status": "pending_S2_teacher_review",
+      "is_official_exam": false,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:0d281e80fd729d640d1a8a211da33427b26603194f91ea34bb74dd75e4133a26"
+      }
+    },
     {
       "id": "lib-a22-pesutupa",
       "level": "A2.2",

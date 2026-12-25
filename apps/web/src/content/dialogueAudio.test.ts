@@ -13,8 +13,8 @@ type Row = { key: string; duration_seconds: number; text_sha256: string };
 const rows = (manifest as unknown as { items: Row[] }).items;
 
 describe("the dialogue partner's lines by ear", () => {
-  it("dialogue partner audio: every partner line of all eighteen dialogues, on both ways of a decision, has a recording made from exactly its printed text; the learner's own lines have none", async () => {
-    expect(dialogues).toHaveLength(18);
+  it("dialogue partner audio: every partner line of all twenty dialogues, on both ways of a decision, has a recording made from exactly its printed text; the learner's own lines have none", async () => {
+    expect(dialogues).toHaveLength(20);
     let lines = 0;
     for (const d of dialogues) {
       expect(dialogueByEar(d), d.id).toBe(true);

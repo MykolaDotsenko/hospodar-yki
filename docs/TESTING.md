@@ -130,3 +130,7 @@ Reference: [LEARN Reading durable plan](exec-plans/active/2026-11-09-durable-rea
 ## 2026-11-10 Web Listening checkpoint tests — CI pending
 
 Run `pnpm --filter @hospodar/domain test`, `pnpm -r typecheck`, `pnpm --filter @hospodar/web test`, `pnpm --filter @hospodar/web build` and all three Playwright engines with axe. New tests `apps/web/src/storage/listeningDraft.test.ts` and `listeningDraft.repository.test.ts` cover deterministic reducer replay, old-content refusal, v5→v6 migration, exact independent/support attribution, CAS, atomic deletion, import/restore, deletion. `apps/web/e2e/listening-restore.spec.ts` covers real page reload across first answer/feedback, persisted transcript/slow support, multi-tab conflicts, privacy and WCAG serious/critical axe rules. Do not claim Android process recovery or Finnish proficiency effect from Web tests. [Plan](exec-plans/active/2026-11-10-durable-listening-draft.md).
+
+## YouTube links (YTP-14)
+
+`python3 scripts/check_youtube_links.py --offline` checks that every linked video is in [link-status.json](../sources/youtube/link-status.json) without asking YouTube; run it without the flag after adding a link (about 10 seconds, public oEmbed endpoint only). `.github/workflows/check-youtube-links.yml` asks YouTube every Monday and turns red when a video disappears or comes back; commit the new status file then.

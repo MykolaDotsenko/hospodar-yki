@@ -1,0 +1,30 @@
+name: Check YouTube links
+# YTP-14: once a week every linked video is asked about through YouTube's public oEmbed endpoint (no page, no download).
+# A video that disappeared, or came back, turns the run red; the status file is updated by a person's commit, never by the run.
+on:
+  schedule:
+    - cron: "23 5 * * 1"
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - scripts/check_youtube_links.py
+      - scripts/tests/test_check_youtube_links.py
+      - sources/youtube/**
+      - sources/official/yki-mock-simulation-sources.json
+      - learning/exercises/b1/listening/video-scenes-v1.json
+      - .github/workflows/check-youtube-links.yml
+permissions:
+  contents: read
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Every linked video is known to the status file (YouTube is not asked)
+        run: |
+          python3 scripts/check_youtube_links.py --offline
+          python3 -m unittest scripts/tests/test_check_youtube_links.py
+      - name: Ask YouTube
+        if: github.event_name != 'pull_request'
+        run: python3 scripts/check_youtube_links.py --check

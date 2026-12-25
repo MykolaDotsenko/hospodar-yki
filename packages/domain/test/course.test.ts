@@ -14,6 +14,7 @@ const unit = (stage: CourseStageId, place: PlaceId): CourseUnit => {
     { kind: "reading", tasks: [task(`r-${k}`)] }, { kind: "phrases", tasks: [task(`p1-${k}`), task(`p2-${k}`)] },
     { kind: "form", tasks: [{ id: `f-${k}`, store: "cards", evidence: `f-${k}` }] }] };
 };
+const beginners = unit("a13", "work"), hardest = unit("b21", "identity");
 const units = [unit("a22", "identity"), unit("a22", "work"), unit("b1", "identity"), unit("b1", "work"), unit("b1plus", "identity")];
 const saved = (taskId: string, day: string): Diagnostic => ({ schemaVersion: 1, taskId, skill: "writing", status: "ungraded", completedAt: at(day) }) as unknown as Diagnostic;
 /** A learner who finished the given tasks: diagnostics ids with their day, and form sets by day. */
@@ -25,8 +26,8 @@ function learner(diagnostics: [string, string][], forms: [string, string][] = []
 }
 const finish = (k: string, day: string) => ({ d: [[`r-${k}-transfer`, day], [`p1-${k}-transfer`, day], [`p2-${k}-transfer`, day]] as [string, string][], f: [[`f-${k}`, day]] as [string, string][] });
 
-describe("LEARN-02 course by topics A2.2 → B1 → B1+", () => {
-  it("walks the nine places three times in one order and trains all four skills in every unit", () => {
+describe("LEARN-02 RANGE-01 course by topics A1.3 → A2.2 → B1 → B1+ → B2.1", () => {
+  it("walks the nine places five times in one order and trains all four skills in every unit", () => {
     expect(plan.stages.map(s => s.id)).toEqual([...COURSE_STAGES]);
     expect(plan.items.map(u => `${u.stage}/${u.place}`)).toEqual(COURSE_STAGES.flatMap(s => PLACE_IDS.map(p => `${s}/${p}`)));
     for (const u of plan.items) {
@@ -78,6 +79,15 @@ describe("LEARN-02 course by topics A2.2 → B1 → B1+", () => {
     const all = units.map(u => finish(u.id.replace("course-", ""), "2027-01-19"));
     expect(courseNext(units, learner(all.flatMap(x => x.d), all.flatMap(x => x.f)), { at: null }, today)).toBeNull();
     expect(label(courseNext(units, learner([]), { at: "course-b1-moon" }, today))).toBe("course-a22-identity reading");   // a unit this build does not know
+  });
+
+  it("RANGE-01 the beginners' stage and the hardest one are only ever the learner's own choice: nobody is moved to a13 by itself, and b21 comes after B1+", () => {
+    const today = "2027-01-20", five = [beginners, ...units, hardest], stages = (at: string | null) => [...new Set(courseMoves(five, learner([]), { at }, today).map(m => m.unit.stage))];
+    expect(stages(null)).toEqual(["a22", "b1", "b1plus", "b21"]);
+    expect(stages("course-a13-work")).toEqual(["a13", "a22", "b1", "b1plus", "b21"]);
+    expect(stages("course-b21-identity")).toEqual(["b21"]);
+    const a13 = finish("a13-work", "2027-01-10");                                         // a beginner's finished unit still comes back a week later
+    expect(courseMoves(five, learner(a13.d, a13.f), { at: null }, today)[0]).toMatchObject({ kind: "return", unit: { id: "course-a13-work" } });
   });
 });
 

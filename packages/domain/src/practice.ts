@@ -17,6 +17,7 @@
  */
 import type { SpeechAct } from "./reactionSeries.ts";
 import { actPhrases, PHRASE_MARKS_MAX, togglePhrase, type ActPhrase } from "./actPhrases.ts";
+import { asksMeaning } from "./bothWays.ts";
 import { scheduleMarkedWords } from "./words.ts";
 import { shownChoices } from "./media.ts";
 import { addDiagnostic, dueCards, hasDiagnosticEvidence, INTERVAL_DAYS, localDate, updateCard, withOwnCue, OWN_CUE_MAX_CHARS, type LearnerState, type LocalDate, type Skill } from "./learner.ts";
@@ -44,6 +45,8 @@ export interface PracticeCard {
   reviewStatus: string;                 // the stored item's own status value
   /** Reaction cards: the set phrases of the act, each with the review card it becomes when the learner marks it. */
   phrases?: ActPhrase[];
+  /** Asked the other way round on this return (bothWays.ts); never written in a bank. */
+  turned?: true;
   /** An illustration (assets/images/illustrations library id) shown only with the reveal: it shows the answer. */
   illustrationId?: string;
 }
@@ -59,6 +62,8 @@ export interface PracticeSession {
    */
   cue?: string;
   cueShown?: true;
+  /** This run asks the card the other way round (bothWays.ts): a draft goes on in the direction it was started in. */
+  turned?: true;
   /** Set phrases marked beside the model for the 1/3/7/14/30 schedule (reaction cards only). */
   marked?: string[];
 }
@@ -139,21 +144,24 @@ export function validatePracticeCard(x: unknown): x is PracticeCard {
     if (!ch || !Array.isArray(ch.options_fi) || ch.options_fi.length < 2 || !ch.options_fi.every(o => typeof o === "string" && o.trim()) ||
         !Number.isInteger(ch.correct_index) || ch.correct_index < 0 || ch.correct_index >= ch.options_fi.length || c.attemptSkill !== "reading") return false;
     if (c.kind === "paraphrase" && (typeof c.recall_uk !== "string" || !c.recall_uk.trim())) return false;
+  } else if (c.turned) {
+    // The card asked the other way round (bothWays.ts): a phrase is understood, a word is written into its sentence.
+    if (c.choice || c.attemptSkill !== (c.kind === "word" ? "writing" : "reading") || !["word", "chunk", "phrase"].includes(c.kind)) return false;
   } else if (c.kind === "word") {
     // A word card asks what a Finnish word means in its sentence: the own answer is read and written in Ukrainian,
     // then a new Finnish sentence. It is never a choice and never claims to train listening.
     if (c.choice || c.attemptSkill !== "reading" || c.transferSkill !== "writing" || !c.prompt.some(l => l.lang === "fi" && l.mark)) return false;
   } else if (c.choice || c.attemptSkill === "reading" || c.attemptSkill === "listening") return false;
   // Exam-style leak guard: the expected answer must not already be printed in what the learner sees first. A word card's
-  // expected answer is its Ukrainian meaning (its Finnish dictionary form may share the stem with the word asked about).
+  // (and a turned phrase's) expected answer is its Ukrainian meaning (its Finnish dictionary form may share the stem with the word asked about).
   const before = norm(c.prompt.map(l => l.text).join(" "));
-  const keys = c.kind === "paraphrase" || c.kind === "time" ? [] : c.reveal.filter(l => l.lang === (c.kind === "word" ? "uk" : "fi")).map(l => norm(l.text)).filter(k => k.length >= 4);
+  const keys = c.kind === "paraphrase" || c.kind === "time" ? [] : c.reveal.filter(l => l.lang === (asksMeaning(c) ? "uk" : "fi")).map(l => norm(l.text)).filter(k => k.length >= 4);
   return !keys.some(k => before.includes(k));
 }
 
 export function startPractice(card: PracticeCard): PracticeSession {
   if (!validatePracticeCard(card)) throw new TypeError("Invalid practice card");
-  return { cardId: card.id, phase: "attempt", first: "", judged: null, recall: "", transfer: "" };
+  return { cardId: card.id, phase: "attempt", first: "", judged: null, recall: "", transfer: "", ...(card.turned ? { turned: true as const } : {}) };
 }
 
 const text = (t: string) => {
@@ -163,7 +171,7 @@ const text = (t: string) => {
 };
 
 export function practiceReducer(s: PracticeSession, card: PracticeCard, e: PracticeEvent): PracticeSession {
-  if (card.id !== s.cardId) throw new TypeError("Card mismatch");
+  if (card.id !== s.cardId || card.turned !== s.turned) throw new TypeError("Card mismatch");
   const no = (): never => { throw new PracticeError("NOT_ALLOWED", `${e.type} not allowed in ${s.phase}`); };
   switch (e.type) {
     case "START_PLAN": {
@@ -257,7 +265,7 @@ export function practiceEvidence(s: PracticeSession, card: PracticeCard, opts: {
     ? { skill: "reading" as const, taskId: card.id, status: "scored" as const, correct: Number(s.first) === card.choice.correct_index,
         response: chosen }
     : { skill: card.attemptSkill, taskId: card.id, status: "ungraded" as const,
-        response: `[${card.kind === "word" ? "own meaning of a word marked in a text, recalled in its sentence" : card.kind === "phrase" ? "marked set phrase, recalled from its meaning" : opts.review ? "answer to a card answered before" : "own first answer"}${s.plan ? ", after an own plan (hidden while answering)" : ""}${s.cueShown ? ", after opening own memory cue" : ""}; self-compared ${s.judged ?? "none"}] ${s.first}` };
+        response: `[${card.turned ? (card.kind === "word" ? "marked word, written from its meaning into its sentence" : "set phrase, own meaning recalled from the Finnish") : card.kind === "word" ? "own meaning of a word marked in a text, recalled in its sentence" : card.kind === "phrase" ? "marked set phrase, recalled from its meaning" : opts.review ? "answer to a card answered before" : "own first answer"}${s.plan ? ", after an own plan (hidden while answering)" : ""}${s.cueShown ? ", after opening own memory cue" : ""}; self-compared ${s.judged ?? "none"}] ${s.first}` };
   return [
     first,
     ...(card.kind === "paraphrase" ? [{ skill: "writing" as const, taskId: `${card.id}-recall`, status: "ungraded" as const, response: `[guided retell after feedback] ${s.recall}` }] : []),
@@ -575,6 +583,7 @@ export function restorePracticeDraft(raw: unknown, card: PracticeCard): Practice
   if (!short(s.first) || !short(s.recall) || !short(s.transfer) || !(s.judged === null || JUDGED.includes(s.judged))) return null;
   if (s.cue !== undefined && !short(s.cue, OWN_CUE_MAX_CHARS)) return null;
   if (s.cueShown !== undefined && s.cueShown !== true) return null;
+  if (s.turned !== card.turned) return null;                                               // the other direction is another question
   if (s.marked !== undefined && (!Array.isArray(s.marked) || s.marked.length > PHRASE_MARKS_MAX || new Set(s.marked).size !== s.marked.length || !s.marked.every(id => card.phrases?.some(p => p.cardId === id)))) return null;
   const answered = s.phase !== "attempt";
   if (answered !== (s.first.trim() !== "")) return null;                                  // a later step always has a frozen first answer

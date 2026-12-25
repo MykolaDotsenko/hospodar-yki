@@ -14,6 +14,7 @@ import { ECHO_BOUNDARIES_REVIEWED, echoCues } from "../content/echo.ts";
 import { levelRange, levelUk } from "../ui/formatUk.ts";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 import { CreditLine } from "../ui/CreditLine.tsx";
+import { VideoGone } from "../ui/VideoGone.tsx";
 
 type Snap = { state: LearnerState; revision: number };
 type Tab = "voices" | "video" | "pictures" | "illustrations" | "links";
@@ -227,6 +228,7 @@ export function MediaScreen({ repository, snapshot, onSaved, onHome, onLesson, f
                       ))}</ul>
                     </details>
                   )}
+                  <VideoGone url={l.url} />
                   <p><a className="btn secondary" href={l.url} target="_blank" rel="noopener noreferrer">Відкрити на {l.host} ↗</a></p>
                 </li>
               ))}

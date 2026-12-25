@@ -11,8 +11,8 @@ const toModel: ClinicEvent[] = [{ type: "SUBMIT_DRAFT", text: DRAFT }, { type: "
   { type: "CONTINUE" }, { type: "MARK", sentences: [1, 3] }, { type: "CONTINUE" }];
 
 describe("writing clinic: draft → feedback → rewrite → new task (IV-REQ-07)", () => {
-  it("all 37 real items are valid; every issue lies in exactly one weak-draft sentence; model only after attempt", () => {
-    expect(items).toHaveLength(37);
+  it("all 47 real items are valid; every issue lies in exactly one weak-draft sentence; model only after attempt", () => {
+    expect(items).toHaveLength(47);
     for (const i of items) expect(validateClinicItem(i)).toBe(true);
     expect(validateClinicItem({ ...I, model_visibility: "always" })).toBe(false);
     expect(validateClinicItem({ ...I, issues: [{ fragment_fi: "ei ole tekstissä", why_uk: "", focus: "x" }] })).toBe(false);

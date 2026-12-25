@@ -294,7 +294,7 @@ export function ToldRun({ set, mode, preview, onExit, exitLabel = "До спис
 
       {phase === "order" && (<>
         <p><Uk text={story.situation_uk} /></p>
-        <TaskAudio context="learn-task" src={storyAudio(story).src} label="Історія" hint="Без звуку це завдання не зробити — повернися до нього пізніше." onStarted={() => setSounded(true)} onSlower={() => setSlowed(true)} />
+        <TaskAudio keep context="learn-task" src={storyAudio(story).src} label="Історія" hint="Без звуку це завдання не зробити — повернися до нього пізніше." onStarted={() => setSounded(true)} onSlower={() => setSlowed(true)} />
         {slowed && <p className="muted" role="status">До відповіді історія звучить у звичайному темпі. Повільніше можна послухати після неї.</p>}
         <p>Історію розказано не за порядком. Натискай події так, як вони сталися: спершу найранішу. Ще одне натискання прибирає номер.</p>
         <Order story={story} order={input.order} before={null} onChange={o => setInput(x => ({ ...x, order: o }))} />

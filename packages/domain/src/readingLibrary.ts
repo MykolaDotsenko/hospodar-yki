@@ -11,7 +11,7 @@
  * then keys with the exact place in the text, then a new speaking or writing situation without the text.
  *
  * What this module adds on top of reading.ts:
- *   - four levels (A2.2 → B1.1 → B1.2 → B2.1), each a step up in length and syntax; B2.1 (YKI keskitaso level 4)
+ *   - five levels (A2.1 → A2.2 → B1.1 → B1.2 → B2.1), each a step up in length and syntax; B2.1 (YKI keskitaso level 4)
  *     adds argument, inference and nominal/participial structures;
  *   - a suggested level with a reason the learner can read, and a free choice of any other level (agency);
  *   - «на вибір сьогодні»: one of THREE unread texts of the level, of different kinds where possible (limited choice,
@@ -27,8 +27,10 @@
 import { firstOutcomes, knownTaskIds, localDate, plusLocalDays, type LearnerState, type LocalDate } from "./learner.ts";
 import { validateReadingItem, type ReadingItem } from "./reading.ts";
 
-export const LIBRARY_LEVELS = ["A2.2", "B1.1", "B1.2", "B2.1"] as const;
+export const LIBRARY_LEVELS = ["A2.1", "A2.2", "B1.1", "B1.2", "B2.1"] as const;
 export type LibraryLevel = typeof LIBRARY_LEVELS[number];
+/** The first suggestion; the short A2.1 texts below it are one choice away, and suggested when A2.2 proves hard. */
+export const LIBRARY_START: LibraryLevel = "A2.2";
 export const LIBRARY_TEXT_TYPES = ["ilmoitus", "viesti", "uutinen", "kertomus", "mielipide", "ohje"] as const;
 export type LibraryTextType = typeof LIBRARY_TEXT_TYPES[number];
 /** A week after a text of a kind, a new text of the same kind comes first (№24 §3.1). */
@@ -103,14 +105,14 @@ export type LevelReason =
   | { code: "stay"; level: LibraryLevel; clean: number };
 
 /**
- * The suggested level and why (shown to the learner, who may pick any other level). Climb from A2.2: a level is
+ * The suggested level and why (shown to the learner, who may pick any other level). Climb from LIBRARY_START: a level is
  * passed when its last LEVEL_UP_AFTER read texts were all «both», or when every text of it is read. At the level
  * reached, if its last LEVEL_DOWN_AFTER texts were «none», the level below is suggested instead.
  */
 export function suggestLevel(texts: readonly LibraryText[], state: State): LevelReason {
   const read = readInOrder(texts, state);
   const known = knownTaskIds(state);
-  if (read.length === 0) return { code: "start", level: LIBRARY_LEVELS[0] };
+  if (read.length === 0) return { code: "start", level: LIBRARY_START };
   // The climb starts where the learner started reading (a learner who chose B1.1 first is not sent back to A2.2).
   const from = Math.min(...read.map(t => LIBRARY_LEVELS.indexOf(t.level)));
   let reason: LevelReason = { code: "stay", level: LIBRARY_LEVELS[from]!, clean: 0 };

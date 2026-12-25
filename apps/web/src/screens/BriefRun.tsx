@@ -264,7 +264,7 @@ export function BriefRun({ set, mode, preview, onExit, exitLabel = "До спи�
         <form onSubmit={submit} noValidate>
           {check && at === 0 && <p>Два нові записи. Тексти й відповіді — після останнього.</p>}
           <p><Uk text={brief.situation_uk} /></p>
-          <TaskAudio key={brief.id} context="learn-task" src={briefAudio(brief).src} label={`Запис ${at + 1}`} hint="Без звуку це завдання не зробити — повернися до нього пізніше."
+          <TaskAudio keep key={brief.id} context="learn-task" src={briefAudio(brief).src} label={`Запис ${at + 1}`} hint="Без звуку це завдання не зробити — повернися до нього пізніше."
             onStarted={() => setSounded(at)} onSlower={() => setSlowed(at)} />
           {slowed === at && <p className="muted" role="status">До відповіді запис звучить у звичайному темпі. Повільніше можна послухати після неї.</p>}
           <p className="muted">Спершу прочитай питання, тоді слухай. Можна кілька разів і з паузами. Якщо чогось не вдалося почути, лиши поле порожнім.</p>

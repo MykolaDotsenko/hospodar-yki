@@ -7,6 +7,7 @@ import { Eyebrow } from "../ui/MissionChrome.tsx";
 import { TrustNote } from "../ui/TrustNote.tsx";
 import { Icon } from "../ui/icons.tsx";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
+import { KeepOffline } from "../ui/KeepOffline.tsx";
 import { recordingNextTimeUk, recordingProblemUk, useRecordingProblem } from "../ui/recording.ts";
 import { backToRow, startStep } from "../ui/stepStart.ts";
 
@@ -126,6 +127,7 @@ export function DictoglossRun({ lesson, cue, cueIndex, cueCount, audioUrl, repos
               {blocked && <p>Без запису цей уривок не відтворити: його текст — це і є відповідь. Повернись до нього, коли запис буде доступний.</p>}
             </div>
           )}
+          <KeepOffline key={audioUrl} src={audioUrl} problem={rec.problem} />
         </>
       )}
 

@@ -2,19 +2,19 @@
   "schema_version": "1.0.0",
   "date": "2026-10-21",
   "name": "Hospodar YKI — curated contextual chunks",
-  "target_level": "A2.2-B1+",
+  "target_level": "A1.3-B2.1",
   "counts": {
-    "total": 132,
+    "total": 204,
     "themes": {
-      "identity": 12,
-      "housing": 12,
-      "services": 12,
-      "culture": 12,
-      "travel": 12,
-      "health": 12,
-      "work": 12,
-      "environment": 12,
-      "society": 12,
+      "identity": 20,
+      "housing": 20,
+      "services": 20,
+      "culture": 20,
+      "travel": 20,
+      "health": 20,
+      "work": 20,
+      "environment": 20,
+      "society": 20,
       "functions": 24
     }
   },
@@ -395,6 +395,254 @@
       }
     },
     {
+      "id": "ctx-identity-013",
+      "theme": "identity",
+      "level_hint": "A1.3-A2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "minun nimeni on",
+      "meaning_uk": "мене звати",
+      "context_fi": "Minun nimeni on Iryna.",
+      "context_uk": "Мене звати Ірина.",
+      "tags": [
+        "life",
+        "social"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «мене звати». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:b8b1179deecf1e83a25fa169866ff233a7fce3cf2b0f6471b13ade3284541004"
+      }
+    },
+    {
+      "id": "ctx-identity-014",
+      "theme": "identity",
+      "level_hint": "A1.3-A2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "puhua vähän suomea",
+      "meaning_uk": "трохи говорити фінською",
+      "context_fi": "Puhun vähän suomea.",
+      "context_uk": "Я трохи говорю фінською.",
+      "tags": [
+        "life",
+        "social"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «трохи говорити фінською». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:6d5b99fdde46c8e8da0bd59dc676fbea9e99f7be38ef69d21016af24fe38b7b0"
+      }
+    },
+    {
+      "id": "ctx-identity-015",
+      "theme": "identity",
+      "level_hint": "A1.3-A2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "hauska tutustua",
+      "meaning_uk": "приємно познайомитися",
+      "context_fi": "Hauska tutustua! Minä olen uusi naapuri.",
+      "context_uk": "Приємно познайомитися! Я новий сусід (нова сусідка).",
+      "tags": [
+        "life",
+        "social"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «приємно познайомитися». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:0d54088d19514e80f68167208026f93feca6e52994a142864295329610139e64"
+      }
+    },
+    {
+      "id": "ctx-identity-016",
+      "theme": "identity",
+      "level_hint": "A1.3-A2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "olla naimisissa",
+      "meaning_uk": "бути в шлюбі",
+      "context_fi": "Olen naimisissa, ja minulla on kaksi lasta.",
+      "context_uk": "Я в шлюбі, і в мене двоє дітей.",
+      "tags": [
+        "life",
+        "social"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «бути в шлюбі». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:b4edfd250c0d133646e8368cae63d7a8cfd6054c7d091380fda4fe7429d837e9"
+      }
+    },
+    {
+      "id": "ctx-identity-017",
+      "theme": "identity",
+      "level_hint": "B2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "sopeutua uuteen ympäristöön",
+      "meaning_uk": "пристосуватися до нового середовища",
+      "context_fi": "Sopeuduin uuteen ympäristöön nopeammin kuin odotin.",
+      "context_uk": "Я звик (звикла) до нового середовища швидше, ніж очікував(ла).",
+      "tags": [
+        "life",
+        "social"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «пристосуватися до нового середовища». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:3b18965b6b898d6545836fe97ebaffd0a2091a456a64543814c39f24a4e5b2c7"
+      }
+    },
+    {
+      "id": "ctx-identity-018",
+      "theme": "identity",
+      "level_hint": "B2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "tuntea olonsa kotoisaksi",
+      "meaning_uk": "почуватися як удома",
+      "context_fi": "Tunnen oloni kotoisaksi vasta nyt, kolmen vuoden jälkeen.",
+      "context_uk": "Я почуваюся як удома лише тепер, через три роки.",
+      "tags": [
+        "life",
+        "social"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «почуватися як удома». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:1abf724b3d59ce22e3b9bdf94a4f883aa49b9676dcbc37b4f6b1f608fedd675f"
+      }
+    },
+    {
+      "id": "ctx-identity-019",
+      "theme": "identity",
+      "level_hint": "B2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "olla ylpeä jostakin",
+      "meaning_uk": "пишатися чимось",
+      "context_fi": "Olen ylpeä siitä, että uskalsin aloittaa alusta.",
+      "context_uk": "Я пишаюся тим, що наважився (наважилася) почати спочатку.",
+      "tags": [
+        "life",
+        "social"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «пишатися чимось». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:711a040b3f913f4a43b48943f2d861b2cbf523212ed1b9a1b2997e23ba199318"
+      }
+    },
+    {
+      "id": "ctx-identity-020",
+      "theme": "identity",
+      "level_hint": "B2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "jättää jälkensä johonkin",
+      "meaning_uk": "залишити слід у чомусь",
+      "context_fi": "Muutto toiseen maahan jätti jälkensä koko perheeseen.",
+      "context_uk": "Переїзд до іншої країни залишив слід в усій родині.",
+      "tags": [
+        "life",
+        "social"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «залишити слід у чомусь». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:4a7d188b8b080e47c3173eb0ddf99458ccc38e03545c65f8d028b5ede7800446"
+      }
+    },
+    {
       "id": "ctx-housing-001",
       "theme": "housing",
       "level_hint": "A2.2-B1",
@@ -764,6 +1012,254 @@
         "schema": "hospodar-editor-check-v1",
         "round": "2026-12-19",
         "content_hash": "sha256:f1e4635777e55c1bc12db985d8c0bdd3de86236ee1c8af7feaa8de644e99dd9a"
+      }
+    },
+    {
+      "id": "ctx-housing-013",
+      "theme": "housing",
+      "level_hint": "A1.3-A2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "asua kerrostalossa",
+      "meaning_uk": "жити в багатоповерхівці",
+      "context_fi": "Asun kerrostalossa kolmannessa kerroksessa.",
+      "context_uk": "Я живу в багатоповерхівці на третьому поверсі.",
+      "tags": [
+        "housing",
+        "service"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «жити в багатоповерхівці». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:6469391d66a6d6321aa1279419b8e3186ae097f77481d563d3f1d88bba87eb25"
+      }
+    },
+    {
+      "id": "ctx-housing-014",
+      "theme": "housing",
+      "level_hint": "A1.3-A2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "minulla on avain",
+      "meaning_uk": "у мене є ключ",
+      "context_fi": "Minulla on avain, mutta ovi ei aukea.",
+      "context_uk": "У мене є ключ, але двері не відчиняються.",
+      "tags": [
+        "housing",
+        "service"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «у мене є ключ». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:1eb4657d91109ec0ad0a6d5e068b89e47a1d27094772a7d1c352ace0d8caf500"
+      }
+    },
+    {
+      "id": "ctx-housing-015",
+      "theme": "housing",
+      "level_hint": "A1.3-A2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "olla rikki",
+      "meaning_uk": "бути зламаним",
+      "context_fi": "Hissi on taas rikki.",
+      "context_uk": "Ліфт знову зламаний.",
+      "tags": [
+        "housing",
+        "service"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «бути зламаним». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:d80df1874cd3664fb0ca92f6664da5c551953f2a390e8f3ec0b5bda92531c0a3"
+      }
+    },
+    {
+      "id": "ctx-housing-016",
+      "theme": "housing",
+      "level_hint": "A1.3-A2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "vuokra on",
+      "meaning_uk": "оренда становить",
+      "context_fi": "Vuokra on seitsemänsataa euroa kuussa.",
+      "context_uk": "Оренда – сімсот євро на місяць.",
+      "tags": [
+        "housing",
+        "service"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «оренда становить». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:6fa5d6fc450555e426a4ca0a9a0490d27c88231122d9005a31eb35db8a6c3ceb"
+      }
+    },
+    {
+      "id": "ctx-housing-017",
+      "theme": "housing",
+      "level_hint": "B2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "aiheuttaa häiriötä",
+      "meaning_uk": "заважати, завдавати незручностей",
+      "context_fi": "Remontti aiheuttaa häiriötä koko rapussa.",
+      "context_uk": "Ремонт завдає незручностей усьому під'їзду.",
+      "tags": [
+        "housing",
+        "service"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «заважати, завдавати незручностей». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:3aca270a1f52333b845081646fc59ad0bf095bf7da918a67092384eb1d73322d"
+      }
+    },
+    {
+      "id": "ctx-housing-018",
+      "theme": "housing",
+      "level_hint": "B2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "tulla toimeen jonkun kanssa",
+      "meaning_uk": "ладнати з кимось",
+      "context_fi": "Tulemme hyvin toimeen naapurien kanssa, vaikka olemme erilaisia.",
+      "context_uk": "Ми добре ладнаємо із сусідами, хоча ми різні.",
+      "tags": [
+        "housing",
+        "service"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «ладнати з кимось». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:e29f5d0c615c1e44a6b0720947f084ce4a83363c43b95bdc52a1108fbff2f721"
+      }
+    },
+    {
+      "id": "ctx-housing-019",
+      "theme": "housing",
+      "level_hint": "B2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "ottaa puheeksi",
+      "meaning_uk": "заговорити про щось",
+      "context_fi": "Otin melun puheeksi naapurin kanssa.",
+      "context_uk": "Я заговорив(ла) із сусідом про шум.",
+      "tags": [
+        "housing",
+        "service"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «заговорити про щось». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:bf707c0881dcb202ee213826f7607534243cfe766d046b00e19e88c286554143"
+      }
+    },
+    {
+      "id": "ctx-housing-020",
+      "theme": "housing",
+      "level_hint": "B2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "tuntua kohtuuttomalta",
+      "meaning_uk": "здаватися несправедливим, надмірним",
+      "context_fi": "Vuokrankorotus tuntuu kohtuuttomalta näin vanhassa talossa.",
+      "context_uk": "Підвищення оренди здається надмірним у такому старому будинку.",
+      "tags": [
+        "housing",
+        "service"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «здаватися несправедливим, надмірним». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:5a8c03d163ba11f1e3ad7df05a1dbe302d8edb15e8f977672396f5549e75080c"
       }
     },
     {
@@ -1139,6 +1635,254 @@
       }
     },
     {
+      "id": "ctx-services-013",
+      "theme": "services",
+      "level_hint": "A1.3-A2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "paljonko maksaa",
+      "meaning_uk": "скільки коштує",
+      "context_fi": "Paljonko tämä takki maksaa?",
+      "context_uk": "Скільки коштує ця куртка?",
+      "tags": [
+        "service",
+        "consumer"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «скільки коштує». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:1f5e623f5c8f3edd5c23e0227bb696b3946f57a54e9902b8b85edef5dabd1e86"
+      }
+    },
+    {
+      "id": "ctx-services-014",
+      "theme": "services",
+      "level_hint": "A1.3-A2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "maksaa kortilla",
+      "meaning_uk": "платити карткою",
+      "context_fi": "Voinko maksaa kortilla?",
+      "context_uk": "Можна заплатити карткою?",
+      "tags": [
+        "service",
+        "consumer"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «платити карткою». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:3c6c8278f427f5497d7ed4e3b98713583ce4df9b667c8117e9371e2dc22f2948"
+      }
+    },
+    {
+      "id": "ctx-services-015",
+      "theme": "services",
+      "level_hint": "A1.3-A2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "saisinko",
+      "meaning_uk": "можна мені",
+      "context_fi": "Saisinko yhden kahvin ja pullan?",
+      "context_uk": "Можна мені одну каву й булочку?",
+      "tags": [
+        "service",
+        "consumer"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «можна мені». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:8fa2a89ed6ca81486647962326b41a90120afa7d32cd85718af091cc7f7016fb"
+      }
+    },
+    {
+      "id": "ctx-services-016",
+      "theme": "services",
+      "level_hint": "A1.3-A2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "onko teillä",
+      "meaning_uk": "чи є у вас",
+      "context_fi": "Onko teillä tuoretta leipää?",
+      "context_uk": "У вас є свіжий хліб?",
+      "tags": [
+        "service",
+        "consumer"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «чи є у вас». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:baf4f8ea78d39c9e26598280f082c7f52a05c2d71c8e073325419d1c17a470fd"
+      }
+    },
+    {
+      "id": "ctx-services-017",
+      "theme": "services",
+      "level_hint": "B2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "vedota johonkin",
+      "meaning_uk": "посилатися на щось",
+      "context_fi": "Vetosin takuuseen, kun myyjä ei halunnut korjata puhelinta.",
+      "context_uk": "Я послався (послалася) на гарантію, коли в магазині не хотіли ремонтувати телефон.",
+      "tags": [
+        "service",
+        "consumer"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «посилатися на щось». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:efa256876accf484553289c354070c6ab45da1031c6139f6a2f3c387631512c4"
+      }
+    },
+    {
+      "id": "ctx-services-018",
+      "theme": "services",
+      "level_hint": "B2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "jättää toivomisen varaa",
+      "meaning_uk": "бути не на висоті, могти бути кращим",
+      "context_fi": "Palvelu jätti toivomisen varaa.",
+      "context_uk": "Обслуговування могло б бути й кращим.",
+      "tags": [
+        "service",
+        "consumer"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «бути не на висоті, могти бути кращим». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:34693b7e38a626fbc790474a1a277e28b0d2d73764d7b91137031bef8cb6d3f6"
+      }
+    },
+    {
+      "id": "ctx-services-019",
+      "theme": "services",
+      "level_hint": "B2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "pitää lupauksensa",
+      "meaning_uk": "дотримати обіцянки",
+      "context_fi": "Yritys ei pitänyt lupaustaan toimitusajasta.",
+      "context_uk": "Фірма не дотримала обіцянки щодо терміну доставки.",
+      "tags": [
+        "service",
+        "consumer"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «дотримати обіцянки». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:d0e97ff50d854c2462dadb0a3ac5a8313850b0509f0063e2691661b501d7eb28"
+      }
+    },
+    {
+      "id": "ctx-services-020",
+      "theme": "services",
+      "level_hint": "B2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "vastata odotuksia",
+      "meaning_uk": "відповідати очікуванням",
+      "context_fi": "Tuote ei vastannut odotuksiani.",
+      "context_uk": "Товар не відповідав моїм очікуванням.",
+      "tags": [
+        "service",
+        "consumer"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «відповідати очікуванням». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:3f61ec849a16c76284c41c67969c3e9835816a227cf081c30af6fe83a4c038eb"
+      }
+    },
+    {
       "id": "ctx-culture-001",
       "theme": "culture",
       "level_hint": "A2.2-B1",
@@ -1508,6 +2252,254 @@
         "schema": "hospodar-editor-check-v1",
         "round": "2026-12-19",
         "content_hash": "sha256:f1d578b7065f84167fb5da374eed4a2448f7379cd6ab0363fa47f08013081c87"
+      }
+    },
+    {
+      "id": "ctx-culture-013",
+      "theme": "culture",
+      "level_hint": "A1.3-A2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "mennä elokuviin",
+      "meaning_uk": "піти в кіно",
+      "context_fi": "Mennäänkö lauantaina elokuviin?",
+      "context_uk": "Підемо в суботу в кіно?",
+      "tags": [
+        "free_time",
+        "learning"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «піти в кіно». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:007da6a1e5aef6bc9e015f0fcfe285dc1c594e37d24130252a0d36f0f0cae852"
+      }
+    },
+    {
+      "id": "ctx-culture-014",
+      "theme": "culture",
+      "level_hint": "A1.3-A2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "pelata jalkapalloa",
+      "meaning_uk": "грати у футбол",
+      "context_fi": "Pelaan jalkapalloa kerran viikossa.",
+      "context_uk": "Я граю у футбол раз на тиждень.",
+      "tags": [
+        "free_time",
+        "learning"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «грати у футбол». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:d098edae019db6d8351334d6e390ed411849a68fd5277b6f17c606bed11a4864"
+      }
+    },
+    {
+      "id": "ctx-culture-015",
+      "theme": "culture",
+      "level_hint": "A1.3-A2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "olla auki",
+      "meaning_uk": "бути відчиненим",
+      "context_fi": "Milloin kirjasto on auki?",
+      "context_uk": "Коли бібліотека відчинена?",
+      "tags": [
+        "free_time",
+        "learning"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «бути відчиненим». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:77ba4d59dfbb010f08e33e97779f8ae04e241ee542c30034079bade8bb81ce11"
+      }
+    },
+    {
+      "id": "ctx-culture-016",
+      "theme": "culture",
+      "level_hint": "A1.3-A2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "kuunnella musiikkia",
+      "meaning_uk": "слухати музику",
+      "context_fi": "Kuuntelen musiikkia bussissa.",
+      "context_uk": "Я слухаю музику в автобусі.",
+      "tags": [
+        "free_time",
+        "learning"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «слухати музику». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:11e3b7515b19705dad2b534926ec1e52658b586b1a010859fbf44cbb9a4e60b8"
+      }
+    },
+    {
+      "id": "ctx-culture-017",
+      "theme": "culture",
+      "level_hint": "B2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "herättää keskustelua",
+      "meaning_uk": "викликати обговорення",
+      "context_fi": "Näyttely herätti vilkasta keskustelua.",
+      "context_uk": "Виставка викликала жваве обговорення.",
+      "tags": [
+        "free_time",
+        "learning"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «викликати обговорення». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:b7eb66ab31864f1185bb4c5e5d8705b8194c488c66066cfb1103f4f6ba2c29ce"
+      }
+    },
+    {
+      "id": "ctx-culture-018",
+      "theme": "culture",
+      "level_hint": "B2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "avata uusia näkökulmia",
+      "meaning_uk": "давати змогу подивитися по-новому",
+      "context_fi": "Kirja avasi minulle uusia näkökulmia.",
+      "context_uk": "Книжка допомогла мені подивитися на речі по-новому.",
+      "tags": [
+        "free_time",
+        "learning"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «давати змогу подивитися по-новому». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:3195a6566f0267577440cea125d66818ffbc3cd819a7d0fff780c043131bcbb9"
+      }
+    },
+    {
+      "id": "ctx-culture-019",
+      "theme": "culture",
+      "level_hint": "B2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "olla makuasia",
+      "meaning_uk": "бути справою смаку",
+      "context_fi": "Se, onko elokuva hyvä, on makuasia.",
+      "context_uk": "Чи хороший це фільм – справа смаку.",
+      "tags": [
+        "free_time",
+        "learning"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «бути справою смаку». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:b7c75709228715f8487987d9da54b157df1181f7bd865ce8de2ec2f93db29f84"
+      }
+    },
+    {
+      "id": "ctx-culture-020",
+      "theme": "culture",
+      "level_hint": "B2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "vaalia perinteitä",
+      "meaning_uk": "берегти традиції",
+      "context_fi": "Kylässä vaalitaan vanhoja perinteitä.",
+      "context_uk": "У селі бережуть давні традиції.",
+      "tags": [
+        "free_time",
+        "learning"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «берегти традиції». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:5943b5b78e9c48a0e6dca025b5131e4044a52af6f67c2cddf956c31aab64f218"
       }
     },
     {
@@ -1883,6 +2875,254 @@
       }
     },
     {
+      "id": "ctx-travel-013",
+      "theme": "travel",
+      "level_hint": "A1.3-A2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "mennä bussilla",
+      "meaning_uk": "їхати автобусом",
+      "context_fi": "Menen töihin bussilla.",
+      "context_uk": "Я їжджу на роботу автобусом.",
+      "tags": [
+        "travel",
+        "transport"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «їхати автобусом». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:2f3994492b5d4d9be10c29c67a4bea8e3511a46366b079763c04e77d7d2c7e15"
+      }
+    },
+    {
+      "id": "ctx-travel-014",
+      "theme": "travel",
+      "level_hint": "A1.3-A2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "mistä lähtee",
+      "meaning_uk": "звідки вирушає",
+      "context_fi": "Mistä juna Turkuun lähtee?",
+      "context_uk": "Звідки вирушає потяг до Турку?",
+      "tags": [
+        "travel",
+        "transport"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «звідки вирушає». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:6c5d9979bc834ef6821225023b0b2855257225a84cc4206163cb1b39f06188d5"
+      }
+    },
+    {
+      "id": "ctx-travel-015",
+      "theme": "travel",
+      "level_hint": "A1.3-A2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "jäädä pois",
+      "meaning_uk": "виходити (з транспорту)",
+      "context_fi": "Jään pois seuraavalla pysäkillä.",
+      "context_uk": "Я виходжу на наступній зупинці.",
+      "tags": [
+        "travel",
+        "transport"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «виходити (з транспорту)». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:0b15f1c10ca4399a377cb3193918c86bbdeb7b718361313b887e4123584bc401"
+      }
+    },
+    {
+      "id": "ctx-travel-016",
+      "theme": "travel",
+      "level_hint": "A1.3-A2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "olla myöhässä",
+      "meaning_uk": "запізнюватися",
+      "context_fi": "Juna on kymmenen minuuttia myöhässä.",
+      "context_uk": "Потяг запізнюється на десять хвилин.",
+      "tags": [
+        "travel",
+        "transport"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «запізнюватися». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:841cffa6a19abadfa6adf1d1ec22bbeaba624a262a9fbdd8d12a90ea26a75a92"
+      }
+    },
+    {
+      "id": "ctx-travel-017",
+      "theme": "travel",
+      "level_hint": "B2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "ottaa huomioon",
+      "meaning_uk": "узяти до уваги",
+      "context_fi": "Kannattaa ottaa huomioon, että bussit kulkevat harvoin.",
+      "context_uk": "Варто врахувати, що автобуси ходять рідко.",
+      "tags": [
+        "travel",
+        "transport"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «узяти до уваги». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:e27b0484bc1c69c8c2d0008b23ecc343bacc0101cf2117fb25ad56af49263eac"
+      }
+    },
+    {
+      "id": "ctx-travel-018",
+      "theme": "travel",
+      "level_hint": "B2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "tulla edullisemmaksi",
+      "meaning_uk": "виходити дешевше",
+      "context_fi": "Junamatka tulee edullisemmaksi, jos lipun ostaa ajoissa.",
+      "context_uk": "Поїздка потягом виходить дешевше, якщо купити квиток завчасу.",
+      "tags": [
+        "travel",
+        "transport"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «виходити дешевше». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:63ab3405eade4beda4740e35dbf4c913d984cbddf0b0e89ff06afcd7bc3d9135"
+      }
+    },
+    {
+      "id": "ctx-travel-019",
+      "theme": "travel",
+      "level_hint": "B2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "joutua perumaan",
+      "meaning_uk": "мусити скасувати (через обставини)",
+      "context_fi": "Jouduimme perumaan matkan lakon takia.",
+      "context_uk": "Нам довелося скасувати поїздку через страйк.",
+      "tags": [
+        "travel",
+        "transport"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «мусити скасувати (через обставини)». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:73d08c69330eee329ec85e12cc7d89b612fef9fdd9cde492c446222b49ae4cf1"
+      }
+    },
+    {
+      "id": "ctx-travel-020",
+      "theme": "travel",
+      "level_hint": "B2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "olla vaivan arvoinen",
+      "meaning_uk": "бути вартим зусиль",
+      "context_fi": "Pitkä matka oli vaivan arvoinen.",
+      "context_uk": "Довга дорога була варта зусиль.",
+      "tags": [
+        "travel",
+        "transport"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «бути вартим зусиль». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:f88beb055b95d475c7f4c731d6bea6aeced72dc9676d6f6b36509412728cda7e"
+      }
+    },
+    {
       "id": "ctx-health-001",
       "theme": "health",
       "level_hint": "A2.2-B1",
@@ -2252,6 +3492,254 @@
         "schema": "hospodar-editor-check-v1",
         "round": "2026-12-19",
         "content_hash": "sha256:877ccc1dd4928d450312f4f50d759ca45e97f0f1d5e2815d99751bb60892ace3"
+      }
+    },
+    {
+      "id": "ctx-health-013",
+      "theme": "health",
+      "level_hint": "A1.3-A2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "olla kipeä",
+      "meaning_uk": "хворіти",
+      "context_fi": "Olen tänään kipeä.",
+      "context_uk": "Я сьогодні хворію.",
+      "tags": [
+        "health",
+        "service"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «хворіти». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:55a2fe5e3f759fb4cda3586f81fe5ff7758e534685fe80aa66d9e94543e46ed5"
+      }
+    },
+    {
+      "id": "ctx-health-014",
+      "theme": "health",
+      "level_hint": "A1.3-A2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "sattua johonkin",
+      "meaning_uk": "боліти (про частину тіла)",
+      "context_fi": "Minua sattuu jalkaan, kun kävelen.",
+      "context_uk": "У мене болить нога, коли я ходжу.",
+      "tags": [
+        "health",
+        "service"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «боліти (про частину тіла)». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:500fed37b5c1d4f6fa67776ce6af56307e46ec3cdd6bb7556421c7e10cd6d7f7"
+      }
+    },
+    {
+      "id": "ctx-health-015",
+      "theme": "health",
+      "level_hint": "A1.3-A2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "ottaa lääke",
+      "meaning_uk": "прийняти ліки",
+      "context_fi": "Otan lääkkeen aamulla ja illalla.",
+      "context_uk": "Я приймаю ліки вранці та ввечері.",
+      "tags": [
+        "health",
+        "service"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «прийняти ліки». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:f323c4dfebe68d1c9ea9a7fda71e0479719e7a57fc943e4c7ae57ea7972cd30b"
+      }
+    },
+    {
+      "id": "ctx-health-016",
+      "theme": "health",
+      "level_hint": "A1.3-A2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "voida paremmin",
+      "meaning_uk": "почуватися краще",
+      "context_fi": "Voin tänään paremmin.",
+      "context_uk": "Сьогодні я почуваюся краще.",
+      "tags": [
+        "health",
+        "service"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «почуватися краще». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:abff2325db077aad29cbd46d85588364184ada72ecd1fee553ef8e94c14fa20e"
+      }
+    },
+    {
+      "id": "ctx-health-017",
+      "theme": "health",
+      "level_hint": "B2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "uupua työssä",
+      "meaning_uk": "виснажитися на роботі",
+      "context_fi": "Moni uupuu työssä, jos ei ehdi levätä.",
+      "context_uk": "Багато хто виснажується на роботі, якщо не встигає відпочити.",
+      "tags": [
+        "health",
+        "service"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «виснажитися на роботі». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:7c0f5f27902f0aa1c1fad6a59d2b4e4ffea8b44bfcb984a424db87198a498c00"
+      }
+    },
+    {
+      "id": "ctx-health-018",
+      "theme": "health",
+      "level_hint": "B2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "ottaa vakavasti",
+      "meaning_uk": "поставитися серйозно",
+      "context_fi": "Lääkäri otti oireeni vakavasti.",
+      "context_uk": "Лікар (лікарка) серйозно поставився (поставилася) до моїх симптомів.",
+      "tags": [
+        "health",
+        "service"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «поставитися серйозно». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:010397e540969f4fffe34c1c97e1eeb6f50763737ba78bdef56aa6095f48ac4b"
+      }
+    },
+    {
+      "id": "ctx-health-019",
+      "theme": "health",
+      "level_hint": "B2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "pitkällä aikavälillä",
+      "meaning_uk": "у довгій перспективі",
+      "context_fi": "Pitkällä aikavälillä uni on tärkeämpää kuin kahvi.",
+      "context_uk": "У довгій перспективі сон важливіший за каву.",
+      "tags": [
+        "health",
+        "service"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «у довгій перспективі». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:76b01c460dae6412fa147d8a95f45fbab7ce28f1211898ddd4bacced01672f30"
+      }
+    },
+    {
+      "id": "ctx-health-020",
+      "theme": "health",
+      "level_hint": "B2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "jaksaa paremmin",
+      "meaning_uk": "мати більше сил",
+      "context_fi": "Jaksan paremmin, kun liikun säännöllisesti.",
+      "context_uk": "Я маю більше сил, коли регулярно рухаюся.",
+      "tags": [
+        "health",
+        "service"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «мати більше сил». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:94275e4f6acbce9951e7922c716a2a58b6e4bfcb3b68105d2c067a39205142a1"
       }
     },
     {
@@ -2627,6 +4115,254 @@
       }
     },
     {
+      "id": "ctx-work-013",
+      "theme": "work",
+      "level_hint": "A1.3-A2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "olla töissä",
+      "meaning_uk": "працювати, бути на роботі",
+      "context_fi": "Olen töissä ravintolassa.",
+      "context_uk": "Я працюю в ресторані.",
+      "tags": [
+        "work",
+        "training"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «працювати, бути на роботі». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:b798d5ee51fbf30569f924fee7f9801773be7598a96e135a89aa24b9468b31b9"
+      }
+    },
+    {
+      "id": "ctx-work-014",
+      "theme": "work",
+      "level_hint": "A1.3-A2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "etsiä työtä",
+      "meaning_uk": "шукати роботу",
+      "context_fi": "Etsin nyt työtä.",
+      "context_uk": "Я зараз шукаю роботу.",
+      "tags": [
+        "work",
+        "training"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «шукати роботу». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:17f1262fd1b215759c49118b81f418d31c85723eee44c119dff5841defdb5ba6"
+      }
+    },
+    {
+      "id": "ctx-work-015",
+      "theme": "work",
+      "level_hint": "A1.3-A2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "työ alkaa",
+      "meaning_uk": "робота починається",
+      "context_fi": "Työ alkaa kello seitsemän.",
+      "context_uk": "Робота починається о сьомій.",
+      "tags": [
+        "work",
+        "training"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «робота починається». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:877e3a27c4ab202f4843f35876e85c932ec760ef8c48075ca73131cdace43231"
+      }
+    },
+    {
+      "id": "ctx-work-016",
+      "theme": "work",
+      "level_hint": "A1.3-A2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "pitää tauko",
+      "meaning_uk": "зробити перерву",
+      "context_fi": "Pidetään tauko kello kymmenen.",
+      "context_uk": "Зробімо перерву о десятій.",
+      "tags": [
+        "work",
+        "training"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «зробити перерву». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:4b0a7adb90e184579831488d4ee2434535406547ada983762caa1d6cba2dd49a"
+      }
+    },
+    {
+      "id": "ctx-work-017",
+      "theme": "work",
+      "level_hint": "B2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "hoitaa oma osuutensa",
+      "meaning_uk": "виконати свою частину роботи",
+      "context_fi": "Jokainen hoitaa oman osuutensa ajallaan.",
+      "context_uk": "Кожен вчасно виконує свою частину роботи.",
+      "tags": [
+        "work",
+        "training"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «виконати свою частину роботи». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:02fb857e7ce18f763569b60d4939ffc8204cbae49387061f33f4112a84809ca1"
+      }
+    },
+    {
+      "id": "ctx-work-018",
+      "theme": "work",
+      "level_hint": "B2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "antaa rakentavaa palautetta",
+      "meaning_uk": "дати конструктивний відгук",
+      "context_fi": "Esihenkilö antoi minulle rakentavaa palautetta.",
+      "context_uk": "Керівник дав мені конструктивний відгук.",
+      "tags": [
+        "work",
+        "training"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «дати конструктивний відгук». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:278e415b7c982e14750081a9df8d7d3679e58a8b5e3896ef953ad5b0774e64ad"
+      }
+    },
+    {
+      "id": "ctx-work-019",
+      "theme": "work",
+      "level_hint": "B2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "jakaa työt tasaisesti",
+      "meaning_uk": "розподілити роботу рівномірно",
+      "context_fi": "Meidän pitäisi jakaa työt tasaisemmin.",
+      "context_uk": "Нам варто розподіляти роботу рівномірніше.",
+      "tags": [
+        "work",
+        "training"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «розподілити роботу рівномірно». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:70cad7c19f0d7277326d01ed0f585c0f6caa8fb002e31c9d0c0a1875063061f5"
+      }
+    },
+    {
+      "id": "ctx-work-020",
+      "theme": "work",
+      "level_hint": "B2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "ottaa vastuuta",
+      "meaning_uk": "брати відповідальність",
+      "context_fi": "Olen valmis ottamaan enemmän vastuuta.",
+      "context_uk": "Я готовий (готова) брати більше відповідальності.",
+      "tags": [
+        "work",
+        "training"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «брати відповідальність». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:35f4c586e704c9c4266c8e7765d6af9fe9384f182fdd337de9177ea09709b56d"
+      }
+    },
+    {
       "id": "ctx-environment-001",
       "theme": "environment",
       "level_hint": "A2.2-B1",
@@ -2999,6 +4735,254 @@
       }
     },
     {
+      "id": "ctx-environment-013",
+      "theme": "environment",
+      "level_hint": "A1.3-A2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "sataa vettä",
+      "meaning_uk": "іде дощ",
+      "context_fi": "Ulkona sataa vettä.",
+      "context_uk": "Надворі йде дощ.",
+      "tags": [
+        "environment",
+        "daily"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «іде дощ». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:8a2c4cbcb47fce538229f975fbc2baaf8ead34734786aeded91dd251c0592ae9"
+      }
+    },
+    {
+      "id": "ctx-environment-014",
+      "theme": "environment",
+      "level_hint": "A1.3-A2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "aurinko paistaa",
+      "meaning_uk": "сонце світить",
+      "context_fi": "Tänään aurinko paistaa koko päivän.",
+      "context_uk": "Сьогодні сонце світить цілий день.",
+      "tags": [
+        "environment",
+        "daily"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «сонце світить». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:86f18e490165b635e7c554b5379b1de4f8f90f79decbbe8d4db2b420b795cced"
+      }
+    },
+    {
+      "id": "ctx-environment-015",
+      "theme": "environment",
+      "level_hint": "A1.3-A2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "mennä metsään",
+      "meaning_uk": "піти в ліс",
+      "context_fi": "Menemme sunnuntaina metsään.",
+      "context_uk": "У неділю ми підемо в ліс.",
+      "tags": [
+        "environment",
+        "daily"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «піти в ліс». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:5b3682828a1aad5c407072166ab78cf29721243ab871717b8239661ba158e75f"
+      }
+    },
+    {
+      "id": "ctx-environment-016",
+      "theme": "environment",
+      "level_hint": "A1.3-A2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "heittää roskiin",
+      "meaning_uk": "викинути в смітник",
+      "context_fi": "Älä heitä lasia roskiin.",
+      "context_uk": "Не викидай скло в смітник.",
+      "tags": [
+        "environment",
+        "daily"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «викинути в смітник». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:8fc24745f95e950b94825549d02e50489109678cc191ffed983317334698cda2"
+      }
+    },
+    {
+      "id": "ctx-environment-017",
+      "theme": "environment",
+      "level_hint": "B2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "kuormittaa ympäristöä",
+      "meaning_uk": "навантажувати довкілля",
+      "context_fi": "Lentomatka kuormittaa ympäristöä enemmän kuin junamatka.",
+      "context_uk": "Авіапереліт навантажує довкілля більше, ніж поїздка потягом.",
+      "tags": [
+        "environment",
+        "daily"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «навантажувати довкілля». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:a9e02404c13f65fa81ba721d9ef5dbdd1ee9f0d2b6a41aa8d1010b287bba2d2f"
+      }
+    },
+    {
+      "id": "ctx-environment-018",
+      "theme": "environment",
+      "level_hint": "B2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "tehdä osansa",
+      "meaning_uk": "зробити свій внесок",
+      "context_fi": "Jokainen voi tehdä osansa luonnon hyväksi.",
+      "context_uk": "Кожен може зробити свій внесок у захист природи.",
+      "tags": [
+        "environment",
+        "daily"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «зробити свій внесок». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:bb91b580acfd691352e2ebf6055b73e15279ccdeb61d0f8c635ab7feaa99ce3f"
+      }
+    },
+    {
+      "id": "ctx-environment-019",
+      "theme": "environment",
+      "level_hint": "B2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "olla haitaksi",
+      "meaning_uk": "шкодити",
+      "context_fi": "Muoviroska on haitaksi linnuille.",
+      "context_uk": "Пластикове сміття шкодить птахам.",
+      "tags": [
+        "environment",
+        "daily"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «шкодити». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:368280e57c1b8cd46c891da8583e5dd7423d652a0d95ec0a0f7c5e828a2968a4"
+      }
+    },
+    {
+      "id": "ctx-environment-020",
+      "theme": "environment",
+      "level_hint": "B2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "säilyttää tuleville sukupolville",
+      "meaning_uk": "зберегти для майбутніх поколінь",
+      "context_fi": "Metsät pitäisi säilyttää tuleville sukupolville.",
+      "context_uk": "Ліси варто зберегти для майбутніх поколінь.",
+      "tags": [
+        "environment",
+        "daily"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «зберегти для майбутніх поколінь». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:c350df9dd0ceb0229c467c9c434ba39979fe54ad5a6e50dad8bafa3d128e88cf"
+      }
+    },
+    {
       "id": "ctx-society-001",
       "theme": "society",
       "level_hint": "A2.2-B1",
@@ -3368,6 +5352,254 @@
         "schema": "hospodar-editor-check-v1",
         "round": "2026-12-19",
         "content_hash": "sha256:3e793a06fd9811595893436e2cb5c9b2b69d6ecd3f417b69d28ea2c020d23473"
+      }
+    },
+    {
+      "id": "ctx-society-013",
+      "theme": "society",
+      "level_hint": "A1.3-A2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "tarvita apua",
+      "meaning_uk": "потребувати допомоги",
+      "context_fi": "Tarvitsen apua tämän lomakkeen kanssa.",
+      "context_uk": "Мені потрібна допомога з цим бланком.",
+      "tags": [
+        "public_service",
+        "documents"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «потребувати допомоги». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:2cbd616edaa44066ebfbec6bfc3b23938fea4b3cc1877dd39ced50ccc746ceca"
+      }
+    },
+    {
+      "id": "ctx-society-014",
+      "theme": "society",
+      "level_hint": "A1.3-A2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "en ymmärrä",
+      "meaning_uk": "я не розумію",
+      "context_fi": "Anteeksi, en ymmärrä tätä kirjettä.",
+      "context_uk": "Перепрошую, я не розумію цього листа.",
+      "tags": [
+        "public_service",
+        "documents"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «я не розумію». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:a851280487698787e8e8fb0c148c0196293ed99c04222c3de2f9e5f7d539ce79"
+      }
+    },
+    {
+      "id": "ctx-society-015",
+      "theme": "society",
+      "level_hint": "A1.3-A2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "puhua hitaammin",
+      "meaning_uk": "говорити повільніше",
+      "context_fi": "Voisitteko puhua hitaammin?",
+      "context_uk": "Чи не могли б ви говорити повільніше?",
+      "tags": [
+        "public_service",
+        "documents"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «говорити повільніше». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:f3b1aebf0928fc7a469549f34d6e45b4791fa4f7d036318f9ec762537a09cbb6"
+      }
+    },
+    {
+      "id": "ctx-society-016",
+      "theme": "society",
+      "level_hint": "A1.3-A2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "minulla on aika",
+      "meaning_uk": "у мене запис (призначено час)",
+      "context_fi": "Minulla on aika kello kaksi.",
+      "context_uk": "У мене запис на другу годину.",
+      "tags": [
+        "public_service",
+        "documents"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «у мене запис (призначено час)». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:6fcc5f3169d6c1306a60ab3560a161a610c0c5f8ac701095cb2d082ccaddec58"
+      }
+    },
+    {
+      "id": "ctx-society-017",
+      "theme": "society",
+      "level_hint": "B2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "vaikuttaa päätöksiin",
+      "meaning_uk": "впливати на рішення",
+      "context_fi": "Asukkaat haluavat vaikuttaa päätöksiin.",
+      "context_uk": "Мешканці хочуть впливати на рішення.",
+      "tags": [
+        "public_service",
+        "documents"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «впливати на рішення». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:e062d7b6ab7b3686bcbbea8d34caa1187957fd6b9c1df6a17932ec49377d2461"
+      }
+    },
+    {
+      "id": "ctx-society-018",
+      "theme": "society",
+      "level_hint": "B2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "olla eriarvoisessa asemassa",
+      "meaning_uk": "бути в нерівному становищі",
+      "context_fi": "Ne, joilla ei ole nettiä, ovat eriarvoisessa asemassa.",
+      "context_uk": "Ті, хто не має інтернету, перебувають у нерівному становищі.",
+      "tags": [
+        "public_service",
+        "documents"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «бути в нерівному становищі». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:76c8e12bcb98fd82221006cd83395782bd66d5ba0126f72ed0404ea738d2ed37"
+      }
+    },
+    {
+      "id": "ctx-society-019",
+      "theme": "society",
+      "level_hint": "B2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "herättää luottamusta",
+      "meaning_uk": "викликати довіру",
+      "context_fi": "Avoin tiedottaminen herättää luottamusta.",
+      "context_uk": "Відкрите інформування викликає довіру.",
+      "tags": [
+        "public_service",
+        "documents"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «викликати довіру». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:5afe4ed955bed9463dd2efe0d28bc5cd58498e4a50425c421db2c21f9065d70d"
+      }
+    },
+    {
+      "id": "ctx-society-020",
+      "theme": "society",
+      "level_hint": "B2.1",
+      "unit_type": "functional_chunk",
+      "expression_fi": "ottaa kantaa johonkin",
+      "meaning_uk": "висловити позицію щодо чогось",
+      "context_fi": "Kunta ei ole vielä ottanut kantaa ehdotukseen.",
+      "context_uk": "Муніципалітет ще не висловив позиції щодо пропозиції.",
+      "tags": [
+        "public_service",
+        "documents"
+      ],
+      "retrieval_prompt_uk": "Не підглядаючи, вислови фінською: «висловити позицію щодо чогось». Потім придумай власне речення в новій ситуації.",
+      "production_mode": [
+        "speak",
+        "write"
+      ],
+      "model_visibility": "after_attempt",
+      "mastery_metric": "accurate_unseen_use_after_delay",
+      "grammar_note": null,
+      "source_type": "project_original",
+      "is_official_yki": false,
+      "linguistic_review": "pending_S2_teacher",
+      "default_known_status": "unassessed_not_unknown",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:66362410ad1c02cdf7e0eef61c522f5bc55aebfb09252162755315b6d2f31f3c"
       }
     },
     {

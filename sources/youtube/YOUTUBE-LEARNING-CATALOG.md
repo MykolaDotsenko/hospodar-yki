@@ -65,7 +65,7 @@ These are **follow-up discovery links only** (except directly specified creator 
 11. **YTP-11:** accessible skip-to-exercise, links, keyboard controls around embeds; responsive 16:9; captions controls stay YouTube's; nonvideo text task fallback where needed.
 12. **YTP-12:** protect users from answer leakage via optional `watch segment` guidance **outside the player**; don't programmatically obscure player buttons, block seeking, force completion or require quizzes to keep watching.
 13. **YTP-13:** technical compliance gate: verify current [YouTube IFrame Player API](https://developers.google.com/youtube/iframe_api_reference), [API Developer Policies](https://developers.google.com/youtube/terms/developer-policies), [Required Minimum Functionality](https://developers.google.com/youtube/terms/required-minimum-functionality), plus GDPR/consent, `Referer` client identification and privacy requirements. Re-evaluate when implementing.
-14. **YTP-14:** periodically verify links/availability (only via approved interfaces); on broken links mark `unavailable` without losing archived pedagogical notes. Do not use private scraping mechanisms.
+14. **YTP-14:** periodically verify links/availability (only via approved interfaces); on broken links mark `unavailable` without losing archived pedagogical notes. Do not use private scraping mechanisms. Built 25.12.2026: `scripts/check_youtube_links.py`, public oEmbed only.
 
 **Content-readiness is not playback-readiness.** Implement only after testing player behavior on desktop/mobile and verifying embedding allowed on each video. No server-side proxy/cache of YouTube AV or unpermitted downloads.
 

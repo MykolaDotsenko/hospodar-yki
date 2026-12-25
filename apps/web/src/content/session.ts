@@ -2,11 +2,12 @@
  * Candidates for «План заняття» (packages/domain/src/sessionPlan.ts), built only from LEARN pools that already exclude
  * EXAM items and, in a release build, unpublished items (learnerPool). Nothing here is stored.
  */
-import { delayedTransferQueue, dueCards, externalRecallsDue, localDate, pictureRecallsDue, pictureRepeatsDue, placeOfTask, practiceDue, skillRetentionQueue, skillRetentionTaskId, workshopStatus,
+import { grammarCheckTaskId, delayedTransferQueue, dueCards, externalRecallsDue, localDate, pictureRecallsDue, pictureRepeatsDue, placeOfTask, practiceDue, skillRetentionQueue, skillRetentionTaskId, workshopStatus,
   type LearnerState, type SessionCandidates, type SessionTask, type YkiSkill } from "@hospodar/domain";
 import { exercises } from "./cloze.ts";
 import { spacedCards } from "./words.ts";
 import { transferBank } from "./transfer.ts";
+import { grammarChecks } from "./grammarCheck.ts";
 import { skillRetentionBank } from "./skillRetention.ts";
 import { FAMILIES, workshopItems } from "./workshop.ts";
 import { formChecksDue } from "./formChecks.ts";
@@ -61,6 +62,7 @@ export function sessionCandidates(state: LearnerState, now: Date = new Date()): 
   const delayed = [
     ...delayedTransferQueue(state, transferBank, now).filter(q => q.due).map(q => ({ id: q.taskId, prefix: q.taskId })),
     ...skillRetentionQueue(state, skillRetentionBank, now).filter(q => q.due).map(q => ({ id: skillRetentionTaskId(q.skill), prefix: skillRetentionTaskId(q.skill) })),
+    ...grammarChecks(state, now).filter(q => q.due).map(q => ({ id: grammarCheckTaskId(q.family), prefix: grammarCheckTaskId(q.family) })),
   ];
   const phrases = practiceDue(state, spacedCards, today).map(c => c.id);         // practice cards and marked words
   const grammar = dueCards(state, today).filter(c => exercises.some(e => e.id === c.id)).map(c => c.id);

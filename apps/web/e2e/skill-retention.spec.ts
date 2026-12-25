@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page, openTile } from "./fixtures";
 import { DIAGNOSTIC_LISTENING_KEYS, throughDiagnosticListening, throughSecondListen } from "./helpers";
@@ -196,37 +197,25 @@ test("GL-03 listening: audio first, a lesson never met before; text support save
 });
 
 test("LE-01 after a delayed listening check showed its keys, the same recording opened in «Аудіювання» is a repeat: no new first answers, no new key", async ({ page }) => {
-  await page.clock.install({ time: T0 });
+  // Since 25.12.2026 a listening check has recordings of its own. Progress saved before that holds checks that used a LEARN
+  // lesson, and that lesson must stay a repeat: here such a check of day 7, its first answer right and the others wrong.
+  const lesson = (JSON.parse(readFileSync(new URL("../../../learning/exercises/b1/audio-long/lessons.json", import.meta.url), "utf8")) as
+    { lessons: { id: string; title_fi: string; questions: { id: string; options_fi: string[]; correct_index: number }[] }[] }).lessons.find(l => l.title_fi === "Kun verkkokaupan tilaus meni pieleen")!;
+  const title = lesson.title_fi, n = lesson.questions.length, at = DAY7.toISOString();
+  const answer = (q: (typeof lesson.questions)[number], right: boolean) => right ? q.correct_index : (q.correct_index + 1) % q.options_fi.length;
+  const old = { version: 1, attempts: [], cards: {}, errors: [],
+    diagnostics: [{ skill: "listening", taskId: "older-q1", status: "scored", correct: true, response: "0", completedAt: T0.toISOString() },
+      ...lesson.questions.map((q, i) => ({ skill: "listening", taskId: `d7-${q.id}`, status: "scored", correct: i === 0, response: String(answer(q, i === 0)), completedAt: at }))],
+    retention: [{ taskId: "skill-listening", day: 7, status: "ungraded", independent: true, actualAgeDays: 7, lateByDays: 0, promptVersion: "skill-retention-v1",
+      response: `[${lesson.id}] 1/${n} first answers correct`, submittedAt: at }] };
+  await page.addInitScript(v => { if (!localStorage.getItem("hospodar-yki:mvp:v1")) localStorage.setItem("hospodar-yki:mvp:v1", v); }, JSON.stringify(old));
+  await page.clock.install({ time: DAY7 });
   await page.goto("./");
-  await openTile(page, "nav-listening");
-  await page.getByRole("list", { name: "Аудіозаписи" }).getByRole("button", { name: /Kun verkkokaupan tilaus meni pieleen/ }).click();
-  await page.getByRole("button", { name: "Пропустити й слухати" }).click();
-  await page.locator("audio").evaluate(a => a.dispatchEvent(new Event("playing")));
-  await page.getByRole("button", { name: "До питань" }).click();
-  for (let i = 0; i < 4; i++) {
-    await expect(page.getByText(`Питання ${i + 1} з 4`)).toBeVisible();
-    await page.locator('input[name="lq"]').first().check();
-    await page.getByRole("button", { name: "Відповісти" }).click();
-  }
-  await throughSecondListen(page);
-  await page.getByRole("button", { name: "Зберегти результат" }).click();
-  await expect(page.getByText(/Самостійні відповіді записано окремо/)).toBeVisible();
-
-  // Day 7: the check takes a recording never met before, answered without help — scored, then its keys are shown.
-  await page.clock.setFixedTime(DAY7);
-  await openChecks(page);
-  await page.locator(".skill-lines li", { hasText: "Аудіювання" }).getByRole("button", { name: "Пройти перевірку дня 7" }).click();
-  const title = (await page.locator('section[aria-labelledby="skc-title"] p[lang="fi"] strong').innerText()).trim();
-  await page.locator("audio").evaluate(a => a.dispatchEvent(new Event("playing")));
-  const n = Number((await page.getByText(/Питання 1 з \d+/).innerText()).match(/Питання 1 з (\d+)/)![1]);
-  for (let i = 0; i < n; i++) {
-    await expect(page.getByText(`Питання ${i + 1} з ${n}`)).toBeVisible();
-    await page.locator('input[name="skq"]').first().check();
-    await page.getByRole("button", { name: "Відповісти" }).click();
-  }
-  await expect(page.getByText("Перевірку збережено на цьому пристрої.")).toBeVisible();
-  await expect(page.getByText(/Правильно з першої спроби|Ще не так/).first()).toBeVisible();   // the keys are now known
-  await page.getByRole("button", { name: "Готово" }).click();
+  await page.getByRole("button", { name: "Перенести прогрес з попередньої версії" }).click();
+  await page.getByRole("button", { name: /Знайдено на цьому пристрої/ }).click();
+  await page.getByLabel("У мене вже є копія оригіналу").check();
+  await page.getByRole("button", { name: "Перенести прогрес" }).click();
+  await expect(page.getByText(/Перенесено й перевірено/)).toBeVisible();
   const line = async () => {
     await page.goto("./");
     await page.getByRole("button", { name: "Мій прогрес" }).click();

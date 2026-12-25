@@ -1,0 +1,1074 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-25",
+  "type": "original_b1_grammar_held_out",
+  "purpose": "Withheld sentences for the grammar checks 14 and 30 days after a family of forms was first practised: six per family and day, the same forms on both days. No LEARN screen may load them.",
+  "is_official_exam_content": false,
+  "items": [
+    {
+      "id": "hold-g-location-14-1",
+      "family": "location",
+      "day": 14,
+      "grammar_tag": "inessiivi",
+      "prompt_fi": "Avaimet ovat takin ___ (tasku).",
+      "answer_fi": "taskussa",
+      "accepted_alternatives_fi": [
+        "taskuissa"
+      ],
+      "explanation_uk": "Де? У чому? – inessiivi: taskussa.",
+      "spoken_forms_fi": [
+        "taskus"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-varasto",
+        "content_hash": "sha256:382489a1e3b47ec07aac76f606c80abeaf5a0d29c0a0be97d8fe06c987690623"
+      }
+    },
+    {
+      "id": "hold-g-location-14-2",
+      "family": "location",
+      "day": 14,
+      "grammar_tag": "elatiivi",
+      "prompt_fi": "Otin kakun ___ (uuni) liian aikaisin.",
+      "answer_fi": "uunista",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Звідки, з середини? – elatiivi: uunista.",
+      "spoken_forms_fi": [
+        "uunist"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-varasto",
+        "content_hash": "sha256:e48b7a0ebff27dd90d0afc51ec351ef29d52b066065230e5219c173019091cc4"
+      }
+    },
+    {
+      "id": "hold-g-location-14-3",
+      "family": "location",
+      "day": 14,
+      "grammar_tag": "illatiivi",
+      "prompt_fi": "Heitä roskat tuohon ___ (kori).",
+      "answer_fi": "koriin",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Куди, всередину? – illatiivi: koriin.",
+      "spoken_forms_fi": [
+        "korii"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-varasto",
+        "content_hash": "sha256:093466509f936a28c26f3e1df36d7f69532c9cc403337479ce2a482a7763e73a"
+      }
+    },
+    {
+      "id": "hold-g-location-14-4",
+      "family": "location",
+      "day": 14,
+      "grammar_tag": "adessiivi",
+      "prompt_fi": "Kissa istuu naapurin ___ (katto) ja katselee lintuja.",
+      "answer_fi": "katolla",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Де, на поверхні? – adessiivi: katolla (tt → t).",
+      "spoken_forms_fi": [
+        "katol"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-varasto",
+        "content_hash": "sha256:5a210faa1fde70a1fbe5b57cb5fb8962dc76e7ea2b5ae61aab813b66a341e155"
+      }
+    },
+    {
+      "id": "hold-g-location-14-5",
+      "family": "location",
+      "day": 14,
+      "grammar_tag": "ablatiivi",
+      "prompt_fi": "Nosta kissa pois ___ (tyyny)!",
+      "answer_fi": "tyynyltä",
+      "accepted_alternatives_fi": [
+        "tyynyltäni",
+        "tyynyltäsi"
+      ],
+      "explanation_uk": "Звідки, з поверхні? – ablatiivi: tyynyltä.",
+      "spoken_forms_fi": [
+        "tyynylt"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-varasto",
+        "content_hash": "sha256:f23e7c7253bafdf20ecf3f4c53612f7a503df63728d1f479e83a1ed73dc98ba0"
+      }
+    },
+    {
+      "id": "hold-g-location-14-6",
+      "family": "location",
+      "day": 14,
+      "grammar_tag": "allatiivi",
+      "prompt_fi": "Vien pyykit ___ (parveke) kuivumaan.",
+      "answer_fi": "parvekkeelle",
+      "accepted_alternatives_fi": [
+        "parvekkeellemme",
+        "parvekkeelleni"
+      ],
+      "explanation_uk": "Куди, на балкон? – allatiivi: parvekkeelle (k → kk).",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-varasto",
+        "content_hash": "sha256:74b8eb9bb73db979a1df2821d6e0b2c04429c3f92a6eebe7fe0398ca1dc33f6f"
+      }
+    },
+    {
+      "id": "hold-g-location-30-1",
+      "family": "location",
+      "day": 30,
+      "grammar_tag": "inessiivi",
+      "prompt_fi": "Lapset leikkivät piilosta vanhassa ___ (talo).",
+      "answer_fi": "talossa",
+      "accepted_alternatives_fi": [
+        "talossamme",
+        "talossani",
+        "talossaan"
+      ],
+      "explanation_uk": "Де? У чому? – inessiivi: talossa.",
+      "spoken_forms_fi": [
+        "talos"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-varasto",
+        "content_hash": "sha256:1ac49f90ca2e9fdb10a15c5c095883247d78bdef887103c40eb30f574ca8efea"
+      }
+    },
+    {
+      "id": "hold-g-location-30-2",
+      "family": "location",
+      "day": 30,
+      "grammar_tag": "elatiivi",
+      "prompt_fi": "Kaivoin avaimen ___ (laukku) vasta oven edessä.",
+      "answer_fi": "laukusta",
+      "accepted_alternatives_fi": [
+        "laukustani"
+      ],
+      "explanation_uk": "Звідки, з середини? – elatiivi: laukusta (kk → k).",
+      "spoken_forms_fi": [
+        "laukust"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-varasto",
+        "content_hash": "sha256:04d08107027ea0a2d6b0fa0bbc6c3e6171792baa88763606bade1f25e989f30e"
+      }
+    },
+    {
+      "id": "hold-g-location-30-3",
+      "family": "location",
+      "day": 30,
+      "grammar_tag": "illatiivi",
+      "prompt_fi": "Laita nämä kukat isoon ___ (maljakko).",
+      "answer_fi": "maljakkoon",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Куди, всередину? – illatiivi: maljakkoon (kk лишається).",
+      "spoken_forms_fi": [
+        "maljakkoo"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-varasto",
+        "content_hash": "sha256:ac2f3e220372388a5bbbf99844364d7ea077d39db62d5eeeb102a2f37f76e6a6"
+      }
+    },
+    {
+      "id": "hold-g-location-30-4",
+      "family": "location",
+      "day": 30,
+      "grammar_tag": "adessiivi",
+      "prompt_fi": "Lamppu on vielä ___ (lattia), koska sähkömies ei tullut.",
+      "answer_fi": "lattialla",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Де, на поверхні? – adessiivi: lattialla.",
+      "spoken_forms_fi": [
+        "lattial"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-varasto",
+        "content_hash": "sha256:cdf98917a6981be52238aa05d364da0cf1dbcfc2ce080b2861555640169a5c34"
+      }
+    },
+    {
+      "id": "hold-g-location-30-5",
+      "family": "location",
+      "day": 30,
+      "grammar_tag": "ablatiivi",
+      "prompt_fi": "Kirja putosi ___ (hylly) keskellä yötä.",
+      "answer_fi": "hyllyltä",
+      "accepted_alternatives_fi": [
+        "hyllystä",
+        "hyllyltäni",
+        "hyllystäni"
+      ],
+      "explanation_uk": "Звідки, з поверхні? – ablatiivi: hyllyltä. Hyllystä теж правильно.",
+      "spoken_forms_fi": [
+        "hyllylt",
+        "hyllyst"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-varasto",
+        "content_hash": "sha256:5a7d59ca2c6c1e467f079cd3cec389849f99bd5eac2320cb576fb6dfdccd4c13"
+      }
+    },
+    {
+      "id": "hold-g-location-30-6",
+      "family": "location",
+      "day": 30,
+      "grammar_tag": "allatiivi",
+      "prompt_fi": "Levitä peitto ___ (sohva), niin se ei likaannu.",
+      "answer_fi": "sohvalle",
+      "accepted_alternatives_fi": [
+        "sohvallesi",
+        "sohvalleni"
+      ],
+      "explanation_uk": "Куди, на поверхню? – allatiivi: sohvalle.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-varasto",
+        "content_hash": "sha256:c1c6c2b85f5616930791c84c7b268be27e1d53edc812991d3a7827f9e8be10c6"
+      }
+    },
+    {
+      "id": "hold-g-rektio-14-1",
+      "family": "rektio",
+      "day": 14,
+      "grammar_tag": "rektio_elatiivi",
+      "prompt_fi": "Siskoni on kiinnostunut ___ (kemia).",
+      "answer_fi": "kemiasta",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Kiinnostunut mistä? – elatiivi: kemiasta.",
+      "spoken_forms_fi": [
+        "kemiast"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-varasto",
+        "content_hash": "sha256:b17d079e83b55d975c77aab06b1c394d5380b42e14ee77016722821217237a9d"
+      }
+    },
+    {
+      "id": "hold-g-rektio-14-2",
+      "family": "rektio",
+      "day": 14,
+      "grammar_tag": "rektio_elatiivi",
+      "prompt_fi": "Veljeni ei pidä ___ (sipuli), joten jätin sen pois.",
+      "answer_fi": "sipulista",
+      "accepted_alternatives_fi": [
+        "sipuleista"
+      ],
+      "explanation_uk": "Pitää mistä? – elatiivi: sipulista.",
+      "spoken_forms_fi": [
+        "sipulist"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-varasto",
+        "content_hash": "sha256:b14c7fa92df388837ac75d82ab9d78a7b881845d45333023570d792a75ed8888"
+      }
+    },
+    {
+      "id": "hold-g-rektio-14-3",
+      "family": "rektio",
+      "day": 14,
+      "grammar_tag": "rektio_elatiivi",
+      "prompt_fi": "Kertoisitko vähän isoäitisi ___ (lapsuus)?",
+      "answer_fi": "lapsuudesta",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Kertoa mistä? – elatiivi: lapsuudesta (основа lapsuude-).",
+      "spoken_forms_fi": [
+        "lapsuudest"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-varasto",
+        "content_hash": "sha256:3ba9d1ffda9a168eb352827a5699816ba291ab9b611c2939c69cbb2a379d0ec8"
+      }
+    },
+    {
+      "id": "hold-g-rektio-14-4",
+      "family": "rektio",
+      "day": 14,
+      "grammar_tag": "rektio_partitiivi",
+      "prompt_fi": "Odotamme ___ (kesä) jo kovasti.",
+      "answer_fi": "kesää",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Odottaa mitä? – partitiivi: kesää.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-varasto",
+        "content_hash": "sha256:f935553558f2037b9db20f694ae8cfb9fbce7b033386096448c4230aeb5c97bd"
+      }
+    },
+    {
+      "id": "hold-g-rektio-14-5",
+      "family": "rektio",
+      "day": 14,
+      "grammar_tag": "rektio_partitiivi",
+      "prompt_fi": "Pelkäätkö ___ (ukkonen)?",
+      "answer_fi": "ukkosta",
+      "accepted_alternatives_fi": [
+        "ukkosia"
+      ],
+      "explanation_uk": "Pelätä mitä? – partitiivi: ukkosta (-nen → -s-).",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-varasto",
+        "content_hash": "sha256:9b376e8beea795856d1979cebb736e9c7cf3a553c1bcbb0124ea649bf8677de5"
+      }
+    },
+    {
+      "id": "hold-g-rektio-14-6",
+      "family": "rektio",
+      "day": 14,
+      "grammar_tag": "rektio_partitiivi",
+      "prompt_fi": "Kiitin hotellin ___ (siivooja), koska huone oli niin siisti.",
+      "answer_fi": "siivoojaa",
+      "accepted_alternatives_fi": [
+        "siivoojia"
+      ],
+      "explanation_uk": "Kiittää ketä? – partitiivi: siivoojaa.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-varasto",
+        "content_hash": "sha256:15cd130306512db92c1b50e0b6272498ef0577429714fa9f42a77c93cd3aed14"
+      }
+    },
+    {
+      "id": "hold-g-rektio-30-1",
+      "family": "rektio",
+      "day": 30,
+      "grammar_tag": "rektio_elatiivi",
+      "prompt_fi": "Lapset haaveilevat ___ (koira), mutta meillä ei ole tilaa.",
+      "answer_fi": "koirasta",
+      "accepted_alternatives_fi": [
+        "koirista"
+      ],
+      "explanation_uk": "Haaveilla mistä? – elatiivi: koirasta.",
+      "spoken_forms_fi": [
+        "koirast"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-varasto",
+        "content_hash": "sha256:5a50ddd4f8650d67f51ff06a2811aa9d63613f19515f00aeb87d3a4cfcb3a578"
+      }
+    },
+    {
+      "id": "hold-g-rektio-30-2",
+      "family": "rektio",
+      "day": 30,
+      "grammar_tag": "rektio_elatiivi",
+      "prompt_fi": "Lomalla nautin eniten ___ (vapaus).",
+      "answer_fi": "vapaudesta",
+      "accepted_alternatives_fi": [
+        "vapaudestani"
+      ],
+      "explanation_uk": "Nauttia mistä? – elatiivi: vapaudesta (основа vapaude-).",
+      "spoken_forms_fi": [
+        "vapaudest"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-varasto",
+        "content_hash": "sha256:bfe2a7d8e16e8c59783f930123f4ded5214f452d7ab3b67d72f2c10d18d4ea52"
+      }
+    },
+    {
+      "id": "hold-g-rektio-30-3",
+      "family": "rektio",
+      "day": 30,
+      "grammar_tag": "rektio_elatiivi",
+      "prompt_fi": "Olemme huolissamme mummon ___ (yksinäisyys).",
+      "answer_fi": "yksinäisyydestä",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Huolissaan mistä? – elatiivi: yksinäisyydestä (основа yksinäisyyde-).",
+      "spoken_forms_fi": [
+        "yksinäisyydest"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-varasto",
+        "content_hash": "sha256:fe40f36ce6a7fbc9fe3e8c4c5e64c39f580ed2c6728b5048c9a252d4780eefc0"
+      }
+    },
+    {
+      "id": "hold-g-rektio-30-4",
+      "family": "rektio",
+      "day": 30,
+      "grammar_tag": "rektio_partitiivi",
+      "prompt_fi": "Olemme etsineet naapurin ___ (kissa) koko aamun.",
+      "answer_fi": "kissaa",
+      "accepted_alternatives_fi": [
+        "kissoja"
+      ],
+      "explanation_uk": "Etsiä mitä? – partitiivi: kissaa.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-varasto",
+        "content_hash": "sha256:dd93366d443e068b13bf923d00290065b2df22a00bf82453c2d8f716cc129c5a"
+      }
+    },
+    {
+      "id": "hold-g-rektio-30-5",
+      "family": "rektio",
+      "day": 30,
+      "grammar_tag": "rektio_partitiivi",
+      "prompt_fi": "Vaimoni on harrastanut ___ (valokuvaus) nuoresta asti.",
+      "answer_fi": "valokuvausta",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Harrastaa mitä? – partitiivi: valokuvausta.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-varasto",
+        "content_hash": "sha256:fa9f700751aa20c09332c5b89aee8eb9ac422a849d8c8b8b4e82956325679c73"
+      }
+    },
+    {
+      "id": "hold-g-rektio-30-6",
+      "family": "rektio",
+      "day": 30,
+      "grammar_tag": "rektio_partitiivi",
+      "prompt_fi": "Mummo rakastaa ___ (puutarha) yli kaiken.",
+      "answer_fi": "puutarhaa",
+      "accepted_alternatives_fi": [
+        "puutarhaansa",
+        "puutarhoja",
+        "puutarhaamme",
+        "puutarhaani"
+      ],
+      "explanation_uk": "Rakastaa mitä? – partitiivi: puutarhaa.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-varasto",
+        "content_hash": "sha256:e66f11b2a3dd93f0476af994c457545307b09813984f69eff941ad9aaf5963dd"
+      }
+    },
+    {
+      "id": "hold-g-past-14-1",
+      "family": "past",
+      "day": 14,
+      "grammar_tag": "imperfekti",
+      "prompt_fi": "Viime talvena me ___ (hiihtää) melkein joka viikonloppu.",
+      "answer_fi": "hiihdimme",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Завершений час («минулої зими») – imperfekti: hiihdimme (t → d).",
+      "spoken_forms_fi": [
+        "hiihdettiin",
+        "hiihdettii",
+        "hiihettiin"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-varasto",
+        "content_hash": "sha256:6c5ef932ec9a0daa7c04faa6e5a848cffe8a3b9b110df26340ff562d83c2c71a"
+      }
+    },
+    {
+      "id": "hold-g-past-14-2",
+      "family": "past",
+      "day": 14,
+      "grammar_tag": "perfekti",
+      "prompt_fi": "Oletko koskaan ___ (maistaa) poronlihaa?",
+      "answer_fi": "maistanut",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Досвід «коли-небудь» – perfekti: oletko maistanut.",
+      "spoken_forms_fi": [
+        "maistanu"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-varasto",
+        "content_hash": "sha256:a5cefe775883b3e77344d3f0924cfd4aa86147fe3f161c426826a097f57a6b5b"
+      }
+    },
+    {
+      "id": "hold-g-past-14-3",
+      "family": "past",
+      "day": 14,
+      "grammar_tag": "past_negation",
+      "prompt_fi": "En ___ (löytää) eilen sateenvarjoa mistään.",
+      "answer_fi": "löytänyt",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Заперечення в минулому, один – en löytänyt.",
+      "spoken_forms_fi": [
+        "löytäny"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-varasto",
+        "content_hash": "sha256:2bb3e96e03dabefa472830fb3bf455f410cf043c118597994c0e27bd0442ec38"
+      }
+    },
+    {
+      "id": "hold-g-past-14-4",
+      "family": "past",
+      "day": 14,
+      "grammar_tag": "past_negation",
+      "prompt_fi": "Naapurit eivät ___ (kuulla) ovikelloa eilen illalla.",
+      "answer_fi": "kuulleet",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Заперечення в минулому, багато – eivät kuulleet.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-varasto",
+        "content_hash": "sha256:68a109515d2c15902c70a7de804f508c5a30ad0637bd52c4a6cc544ddb37ca62"
+      }
+    },
+    {
+      "id": "hold-g-past-14-5",
+      "family": "past",
+      "day": 14,
+      "grammar_tag": "passive_past",
+      "prompt_fi": "Vanha silta ___ (purkaa, passiivi, imperfekti) viime vuonna.",
+      "answer_fi": "purettiin",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Хто робив, не сказано – passiivin imperfekti: purettiin.",
+      "spoken_forms_fi": [
+        "purettii"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-varasto",
+        "content_hash": "sha256:7d0b41f220b74f38c769bb8ed65848eae991dda51509bf5f9b62fb302022b76f"
+      }
+    },
+    {
+      "id": "hold-g-past-14-6",
+      "family": "past",
+      "day": 14,
+      "grammar_tag": "perfect_plural",
+      "prompt_fi": "Vieraat ovat jo ___ (lähteä), ja talo on hiljainen.",
+      "answer_fi": "lähteneet",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Perfekti у множині – ovat lähteneet.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-varasto",
+        "content_hash": "sha256:556709f5e529f739bd65e5721b4f9ce75bb7d2a93be9b4601a5120a4e0a3990d"
+      }
+    },
+    {
+      "id": "hold-g-past-30-1",
+      "family": "past",
+      "day": 30,
+      "grammar_tag": "imperfekti",
+      "prompt_fi": "Lauantaina minä ___ (leipoa) kakun ja vein sen naapurille.",
+      "answer_fi": "leivoin",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Завершений час («у суботу») – imperfekti: leivoin (p → v).",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-varasto",
+        "content_hash": "sha256:48ec94f192734aeb6db6fbf3f54ebdf93c26e721018c43f2c0bd4bb4812443f6"
+      }
+    },
+    {
+      "id": "hold-g-past-30-2",
+      "family": "past",
+      "day": 30,
+      "grammar_tag": "perfekti",
+      "prompt_fi": "Hän on ___ (opettaa) matematiikkaa jo kymmenen vuotta.",
+      "answer_fi": "opettanut",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Почалося в минулому й триває – perfekti: on opettanut.",
+      "spoken_forms_fi": [
+        "opettanu"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-varasto",
+        "content_hash": "sha256:802b6f2066cc22813c2065919a1fea62bb3d0fbb8569b3efe37ad2aa635ccc57"
+      }
+    },
+    {
+      "id": "hold-g-past-30-3",
+      "family": "past",
+      "day": 30,
+      "grammar_tag": "past_negation",
+      "prompt_fi": "Juna ei ___ (pysähtyä) eilen tällä asemalla.",
+      "answer_fi": "pysähtynyt",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Заперечення в минулому, один – ei pysähtynyt.",
+      "spoken_forms_fi": [
+        "pysähtyny"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-varasto",
+        "content_hash": "sha256:44a49ed9fbeae39da827f97aa1c8be65a4ad3e2f1fe6ae20e84bba2c6ab3b5aa"
+      }
+    },
+    {
+      "id": "hold-g-past-30-4",
+      "family": "past",
+      "day": 30,
+      "grammar_tag": "past_negation",
+      "prompt_fi": "Me emme ___ (ehtiä) eilen aamulla syödä mitään.",
+      "answer_fi": "ehtineet",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Заперечення в минулому, багато – emme ehtineet.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-varasto",
+        "content_hash": "sha256:012ae384e9430978ad8f204547c0b9fb5ee5ca4e0fdc8be89124becf903ab952"
+      }
+    },
+    {
+      "id": "hold-g-past-30-5",
+      "family": "past",
+      "day": 30,
+      "grammar_tag": "passive_past",
+      "prompt_fi": "Kokous ___ (perua, passiivi, imperfekti) viime hetkellä.",
+      "answer_fi": "peruttiin",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Хто робив, не сказано – passiivin imperfekti: peruttiin.",
+      "spoken_forms_fi": [
+        "peruttii"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-varasto",
+        "content_hash": "sha256:9e1661eda2696dc39f322c1efbe5635fc761836c19fb2252e470ca5e3fd6dae0"
+      }
+    },
+    {
+      "id": "hold-g-past-30-6",
+      "family": "past",
+      "day": 30,
+      "grammar_tag": "perfect_plural",
+      "prompt_fi": "Olemme ___ (tavata) vain kerran aikaisemmin.",
+      "answer_fi": "tavanneet",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Perfekti у множині – olemme tavanneet (у теперішньому – tapaamme, тут – v).",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-varasto",
+        "content_hash": "sha256:6e59a2e9bf98b02cb7cdebe9e454f1c731a5e6c0f7af957c5f68f0a89142e13d"
+      }
+    },
+    {
+      "id": "hold-g-verbs-14-1",
+      "family": "verbs",
+      "day": 14,
+      "grammar_tag": "verb_type_1",
+      "prompt_fi": "Te ___ (puhua, preesens) todella hyvin suomea.",
+      "answer_fi": "puhutte",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Te – закінчення -tte: puhutte.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-varasto",
+        "content_hash": "sha256:2e0f1023e87fdfa69038b8b2e30541c8303651bf64c5da2a522a7f05103fb3bc"
+      }
+    },
+    {
+      "id": "hold-g-verbs-14-2",
+      "family": "verbs",
+      "day": 14,
+      "grammar_tag": "verb_type_4",
+      "prompt_fi": "Minä ___ (siivota, preesens) aina perjantaisin.",
+      "answer_fi": "siivoan",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Дієслова на голосний + -ta/-tä, як siivota: замість t з'являється a – siivoan.",
+      "spoken_forms_fi": [
+        "siivoon"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-varasto",
+        "content_hash": "sha256:fffc9d18215668b15f07d118566e1758c76347b0b5742f073dbc61506ee929c3"
+      }
+    },
+    {
+      "id": "hold-g-verbs-14-3",
+      "family": "verbs",
+      "day": 14,
+      "grammar_tag": "kpt",
+      "prompt_fi": "Sinä ___ (lukea, preesens) liian nopeasti. Hidasta vähän!",
+      "answer_fi": "luet",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Чергування приголосних: lukea → luet (k зникає).",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-varasto",
+        "content_hash": "sha256:d2fe2506c855257879ac22aeec86d3b8db21b7fab82ebfb48e8099f913a623a8"
+      }
+    },
+    {
+      "id": "hold-g-verbs-14-4",
+      "family": "verbs",
+      "day": 14,
+      "grammar_tag": "negation",
+      "prompt_fi": "Emme ___ (tarvita, preesens) uutta sohvaa.",
+      "answer_fi": "tarvitse",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Після emme – форма без закінчення: tarvitse.",
+      "spoken_forms_fi": [
+        "tarvi",
+        "tarvii"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-varasto",
+        "content_hash": "sha256:0609fb79a967a8741f779485b4aa3e8a8cac66dace05a08cc99d537022b0ca46"
+      }
+    },
+    {
+      "id": "hold-g-verbs-14-5",
+      "family": "verbs",
+      "day": 14,
+      "grammar_tag": "konditionaali",
+      "prompt_fi": "Jos asuisin lähempänä, ___ (kävellä, minä) töihin.",
+      "answer_fi": "kävelisin",
+      "accepted_alternatives_fi": [
+        "minä kävelisin"
+      ],
+      "explanation_uk": "Нереальна умова – konditionaali: kävelisin.",
+      "spoken_forms_fi": [
+        "mä kävelisin"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-varasto",
+        "content_hash": "sha256:d62f2d44a182c1ca0e0c82442a080a683c0d2b152b3b71582a5d4d3462676974"
+      }
+    },
+    {
+      "id": "hold-g-verbs-14-6",
+      "family": "verbs",
+      "day": 14,
+      "grammar_tag": "necessity",
+      "prompt_fi": "___ (me) pitää siivota ennen juhlia.",
+      "answer_fi": "Meidän",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Хто мусить – genetiivi: meidän pitää.",
+      "spoken_forms_fi": [
+        "Meiän",
+        "Meijän"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-varasto",
+        "content_hash": "sha256:72c1826d5f8dbb92b6cd35fa2f22c7fa829a2900c70458710fb2e36a1ab5c2b5"
+      }
+    },
+    {
+      "id": "hold-g-verbs-30-1",
+      "family": "verbs",
+      "day": 30,
+      "grammar_tag": "verb_type_1",
+      "prompt_fi": "He ___ (istua, preesens) aina samassa pöydässä.",
+      "answer_fi": "istuvat",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "He – закінчення -vat/-vät: istuvat.",
+      "spoken_forms_fi": [
+        "istuu"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-varasto",
+        "content_hash": "sha256:0d9e25d24f153af3f231c151e5f5ad6bf77fdecfaf284003ad63aa63b77665ea"
+      }
+    },
+    {
+      "id": "hold-g-verbs-30-2",
+      "family": "verbs",
+      "day": 30,
+      "grammar_tag": "verb_type_4",
+      "prompt_fi": "Me ___ (pelata, preesens) korttia joka sunnuntai.",
+      "answer_fi": "pelaamme",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Дієслова на голосний + -ta/-tä, як pelata: замість t з'являється a – pelaamme.",
+      "spoken_forms_fi": [
+        "pelataan",
+        "pelataa"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-varasto",
+        "content_hash": "sha256:faefee829c295ed15cac04584faa23fdcfa2704789cff4dfb86cdbac03d483b0"
+      }
+    },
+    {
+      "id": "hold-g-verbs-30-3",
+      "family": "verbs",
+      "day": 30,
+      "grammar_tag": "kpt",
+      "prompt_fi": "Minä ___ (auttaa, preesens) sinua mielelläni.",
+      "answer_fi": "autan",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Чергування приголосних: auttaa → autan (tt → t).",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-varasto",
+        "content_hash": "sha256:9f93dad8251fca040a208f9c02f6b7a3f4507302b26dde890e5ac7bb3f1f874f"
+      }
+    },
+    {
+      "id": "hold-g-verbs-30-4",
+      "family": "verbs",
+      "day": 30,
+      "grammar_tag": "negation",
+      "prompt_fi": "Hän ei ___ (syödä, preesens) lihaa.",
+      "answer_fi": "syö",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Після ei – форма без закінчення: syö.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-varasto",
+        "content_hash": "sha256:7765e33bfcce17969455b7b6bcef08d598a9608f0e7bb397e853194de9ea7035"
+      }
+    },
+    {
+      "id": "hold-g-verbs-30-5",
+      "family": "verbs",
+      "day": 30,
+      "grammar_tag": "konditionaali",
+      "prompt_fi": "Me ___ (muuttaa) isompaan asuntoon, jos meillä olisi varaa.",
+      "answer_fi": "muuttaisimme",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Нереальна умова – konditionaali: muuttaisimme.",
+      "spoken_forms_fi": [
+        "muutettais",
+        "muutettaisiin"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-varasto",
+        "content_hash": "sha256:b0eaa9809be1e7fbc9dca19e078ae8235fed9039a2c103e199ead05442dd60d4"
+      }
+    },
+    {
+      "id": "hold-g-verbs-30-6",
+      "family": "verbs",
+      "day": 30,
+      "grammar_tag": "necessity",
+      "prompt_fi": "___ (te) täytyy näyttää henkilökortti ovella.",
+      "answer_fi": "Teidän",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Хто мусить – genetiivi: teidän täytyy.",
+      "spoken_forms_fi": [
+        "Teiän",
+        "Teijän"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-varasto",
+        "content_hash": "sha256:5de67b33bae86c546520f9122df305969a98f1df2c4a5c1d6fef176c885e5dfa"
+      }
+    },
+    {
+      "id": "hold-g-nominals-14-1",
+      "family": "nominals",
+      "day": 14,
+      "grammar_tag": "partitiivi",
+      "prompt_fi": "Jääkaapissa ei ole ___ (voi).",
+      "answer_fi": "voita",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Чогось немає – partitiivi: voita.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-varasto",
+        "content_hash": "sha256:7f83cfee90de6d29735a860c0baabc0bfa8cd94497485a163150030cf5244ab0"
+      }
+    },
+    {
+      "id": "hold-g-nominals-14-2",
+      "family": "nominals",
+      "day": 14,
+      "grammar_tag": "partitiivi",
+      "prompt_fi": "Haluaisin lisää ___ (riisi), kiitos.",
+      "answer_fi": "riisiä",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Невизначена кількість – partitiivi: riisiä.",
+      "spoken_forms_fi": [
+        "riisii"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-varasto",
+        "content_hash": "sha256:fde3ba580f6c6cb9d394ca242a0195d0f95d07e313173af21053dd10af63c744"
+      }
+    },
+    {
+      "id": "hold-g-nominals-14-3",
+      "family": "nominals",
+      "day": 14,
+      "grammar_tag": "genetiivi",
+      "prompt_fi": "Pysäköin auton ___ (kirkko) taakse.",
+      "answer_fi": "kirkon",
+      "accepted_alternatives_fi": [
+        "kirkkomme"
+      ],
+      "explanation_uk": "За чим? Перед taakse – genetiivi: kirkon (kk → k).",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-varasto",
+        "content_hash": "sha256:895d4ff8c68c94a66b5fb0fa9fafde8a3384c24f88e4613257ccabb9de192c7b"
+      }
+    },
+    {
+      "id": "hold-g-nominals-14-4",
+      "family": "nominals",
+      "day": 14,
+      "grammar_tag": "object",
+      "prompt_fi": "Unohdin sulkea ___ (ikkuna) ennen matkaa.",
+      "answer_fi": "ikkunan",
+      "accepted_alternatives_fi": [
+        "ikkunat"
+      ],
+      "explanation_uk": "Дія з результатом, увесь предмет – ikkunan.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-varasto",
+        "content_hash": "sha256:55f40c5cd17c8289ef2cf67befa1076adf3c175d786a8035aa1450a26ca3d52f"
+      }
+    },
+    {
+      "id": "hold-g-nominals-14-5",
+      "family": "nominals",
+      "day": 14,
+      "grammar_tag": "plural",
+      "prompt_fi": "Kaikki ___ (kauppa) ovat kiinni huomenna.",
+      "answer_fi": "kaupat",
+      "accepted_alternatives_fi": [
+        "kauppamme"
+      ],
+      "explanation_uk": "Підмет у множині – kaupat (pp → p).",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-varasto",
+        "content_hash": "sha256:a7841d186269273fa487ec92c58ba9792c315b2267cb2284fc2526b3ab9bca8a"
+      }
+    },
+    {
+      "id": "hold-g-nominals-14-6",
+      "family": "nominals",
+      "day": 14,
+      "grammar_tag": "numerals",
+      "prompt_fi": "Meillä on vain neljä ___ (tuoli), mutta vieraita tulee kuusi.",
+      "answer_fi": "tuolia",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Після числа (крім yksi) – partitiivi в однині: tuolia.",
+      "spoken_forms_fi": [
+        "tuolii"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-varasto",
+        "content_hash": "sha256:356d3aee2902251f64af1bf836e486b751f8aa66335ae8b1c7c0b0d2937daf18"
+      }
+    },
+    {
+      "id": "hold-g-nominals-30-1",
+      "family": "nominals",
+      "day": 30,
+      "grammar_tag": "partitiivi",
+      "prompt_fi": "Juotko ___ (tee) vai kahvia?",
+      "answer_fi": "teetä",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Невизначена кількість – partitiivi: teetä.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-varasto",
+        "content_hash": "sha256:e930de22b4f0cac09741a07b957676e50709b92e02be9831ecd8bbbb201e0661"
+      }
+    },
+    {
+      "id": "hold-g-nominals-30-2",
+      "family": "nominals",
+      "day": 30,
+      "grammar_tag": "partitiivi",
+      "prompt_fi": "Tässä hotellissa ei ole ___ (hissi).",
+      "answer_fi": "hissiä",
+      "accepted_alternatives_fi": [
+        "hissejä"
+      ],
+      "explanation_uk": "Чогось немає – partitiivi: hissiä.",
+      "spoken_forms_fi": [
+        "hissii"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-varasto",
+        "content_hash": "sha256:bc9b3035e87780691f3219e36b5491c2f8a537bbaabe9d6da39a3e52a0f65492"
+      }
+    },
+    {
+      "id": "hold-g-nominals-30-3",
+      "family": "nominals",
+      "day": 30,
+      "grammar_tag": "genetiivi",
+      "prompt_fi": "Löysin puhelimen lapsen ___ (sänky) alta.",
+      "answer_fi": "sängyn",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "З-під чого? Перед alta – genetiivi: sängyn (nk → ng).",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-varasto",
+        "content_hash": "sha256:6673547f1626dbde4b9b761ed0fab019262e8cb49e462948af4bfb17f09bc261"
+      }
+    },
+    {
+      "id": "hold-g-nominals-30-4",
+      "family": "nominals",
+      "day": 30,
+      "grammar_tag": "object",
+      "prompt_fi": "Siskoni maalasi ___ (keittiö) valmiiksi yhdessä päivässä.",
+      "answer_fi": "keittiön",
+      "accepted_alternatives_fi": [
+        "keittiönsä",
+        "keittiömme",
+        "keittiöni"
+      ],
+      "explanation_uk": "Дія завершена – увесь предмет: keittiön.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-varasto",
+        "content_hash": "sha256:0a4c5919eba55a7567ab667aa066e829fd9163e5abe9b11b379e5a728a2b28f5"
+      }
+    },
+    {
+      "id": "hold-g-nominals-30-5",
+      "family": "nominals",
+      "day": 30,
+      "grammar_tag": "plural",
+      "prompt_fi": "Nuo vihreät ___ (omena) ovat happamia.",
+      "answer_fi": "omenat",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Підмет у множині – omenat.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-varasto",
+        "content_hash": "sha256:4700a212d690b821c5614b72a4944b043196dbb704e134f5e74d7a63b59d310a"
+      }
+    },
+    {
+      "id": "hold-g-nominals-30-6",
+      "family": "nominals",
+      "day": 30,
+      "grammar_tag": "numerals",
+      "prompt_fi": "Odotin bussia kaksikymmentä ___ (minuutti).",
+      "answer_fi": "minuuttia",
+      "accepted_alternatives_fi": [],
+      "explanation_uk": "Після числа (крім yksi) – partitiivi в однині: minuuttia.",
+      "spoken_forms_fi": [
+        "minuuttii"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-varasto",
+        "content_hash": "sha256:8fd59329fb75ccf44f6d358b1d993e4cd135b8d09608f46934db9e72624dd086"
+      }
+    }
+  ]
+}

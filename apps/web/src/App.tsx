@@ -59,6 +59,8 @@ import { DataScreen } from "./screens/DataScreen.tsx";
 import { OfflineScreen } from "./screens/OfflineScreen.tsx";
 import { applyUpdate, onUpdateReady } from "./pwa/offline.ts";
 import { PlaceScreen } from "./screens/PlaceScreen.tsx";
+import { StartCheckScreen } from "./screens/StartCheckScreen.tsx";
+import { startPacks } from "./content/startPacks.ts";
 import { CourseScreen, COURSE_STEP_UK, unitName } from "./screens/CourseScreen.tsx";
 import { SKILL_UK } from "./ui/MissionChrome.tsx";
 import { YkiPrepScreen } from "./screens/YkiPrepScreen.tsx";
@@ -86,9 +88,9 @@ import { useStudyMeter } from "./ui/useStudyMeter.ts";
 import { screenKey, useAppHistory, type Nav } from "./ui/useAppHistory.ts";
 import { flushOnLeave } from "./ui/leaveFlush.ts";
 import { onWaitingLine, watchSteps } from "./ui/stepStart.ts";
-import { applyAppearance, applyFont, applyGuide, applyLetters, applyTheme, readAppearance, readFont, readGuide, readLetters, readTheme, type Appearance, type FontChoice, type Theme } from "./appearance.ts";
+import { applyAppearance, applyContrast, applyFont, applyGuide, applyLetters, applyTheme, readAppearance, readContrast, readFont, readGuide, readLetters, readTheme, type Appearance, type Contrast, type FontChoice, type Theme } from "./appearance.ts";
 
-type View = "learn" | "words" | "course" | "yki" | "library" | "meaning" | "discovery" | "sounds" | "voices" | "briefs" | "told" | "calls" | "tasktext" | "letter" | "general" | "taskspeak" | "twice" | "packs" | "views" | "thought" | "fast" | "stance" | "listeners" | "scenes" | "longread" | "workshop" | "place" | "home" | "mission" | "review" | "import" | "retention" | "progress" | "listening" | "diagnostic" | "writing" | "dialogue" | "media" | "pictures" | "reading" | "practice" | "masterclass" | "external" | "exam" | "data" | "offline";
+type View = "learn" | "words" | "course" | "yki" | "library" | "meaning" | "discovery" | "sounds" | "voices" | "briefs" | "told" | "calls" | "tasktext" | "letter" | "general" | "taskspeak" | "twice" | "packs" | "views" | "thought" | "fast" | "stance" | "listeners" | "scenes" | "longread" | "workshop" | "place" | "home" | "mission" | "review" | "import" | "retention" | "progress" | "listening" | "diagnostic" | "startcheck" | "writing" | "dialogue" | "media" | "pictures" | "reading" | "practice" | "masterclass" | "external" | "exam" | "data" | "offline";
 /**
  * Screens most learners do not open on every visit load on demand, so the first screen starts faster: the exam engine
  * (XState, exam screens), the media library (with its link catalog) and the reviewer workspace (beta only). The
@@ -130,7 +132,7 @@ const leaveReview = () => { try { history.pushState(null, "", location.pathname 
 const EMPTY_IN_RELEASE: Partial<Record<View, boolean>> = IN_RELEASE ? {
   course: courseUnits.length === 0, yki: YKI_SKILLS.every(s => partSteps(s).length === 0), library: libraryTexts.length === 0, mission: exercises.length === 0, meaning: learnerR08Tasks.length + inputSets.length + wordSets.length + linkSets.length + partsSets.length === 0, discovery: discoverySets.length === 0, sounds: soundSets.length === 0, voices: voiceSets.length === 0, briefs: briefSets.length === 0, told: toldSets.length === 0, calls: callSets.length === 0, tasktext: writingTasks.length === 0, letter: letterSets.length === 0, general: generalSets.length === 0, taskspeak: speakingTasks.length === 0, twice: twiceSets.length === 0, packs: packSets.length === 0, views: viewSets.length === 0, thought: thoughtSets.length === 0, fast: fastSets.length === 0, stance: stanceSets.length === 0, listeners: listenerSets.length === 0, scenes: videoScenes.length === 0, longread: longTexts.length === 0, workshop: exercises.length === 0, practice: practiceCards.length === 0, masterclass: masterclasses.length === 0, external: externalMissions.length === 0, dialogue: dialogues.length === 0,
   reading: readingItems.length === 0, writing: clinicItems.length === 0, listening: listeningLessons.length === 0,
-  pictures: pictureMissions.length === 0, diagnostic: !diagnosticAvailable, exam: examBlueprints.length === 0,
+  pictures: pictureMissions.length === 0, diagnostic: !diagnosticAvailable, startcheck: startPacks.length === 0 || courseUnits.length === 0, exam: examBlueprints.length === 0,
 } : {};
 /** Release build: what a skill with no task left already offers — licensed human recordings, nothing to grade. */
 const MEANWHILE: Partial<Record<View, { label: string; note: string }>> = {
@@ -140,7 +142,7 @@ const MEANWHILE: Partial<Record<View, { label: string; note: string }>> = {
 /** Research mode: the study-time area of each LEARN/EXAM screen. Home, places, progress, data and the reviewer are not study time. */
 const STUDY_AREA: Partial<Record<View, StudyArea>> = {
   words: "practice", library: "reading", mission: "grammar", meaning: "grammar", discovery: "grammar", sounds: "listening", voices: "listening", briefs: "listening", told: "dialogue", calls: "dialogue", tasktext: "writing", letter: "writing", general: "writing", taskspeak: "dialogue", twice: "listening", packs: "reading", views: "reading", thought: "reading", fast: "listening", stance: "listening", listeners: "dialogue", scenes: "listening", longread: "reading", workshop: "grammar", practice: "practice", reading: "reading", listening: "listening", writing: "writing", dialogue: "dialogue",
-  pictures: "pictures", masterclass: "masterclass", external: "external", media: "media", diagnostic: "diagnostic", retention: "checks", exam: "exam",
+  pictures: "pictures", masterclass: "masterclass", external: "external", media: "media", diagnostic: "diagnostic", startcheck: "diagnostic", retention: "checks", exam: "exam",
 };
 /**
  * WCAG 2.4.2 Page Titled (A10-12): each screen names itself in the tab title, which a screen reader announces and the
@@ -149,7 +151,7 @@ const STUDY_AREA: Partial<Record<View, StudyArea>> = {
 const VIEW_TITLE: Record<View, string> = {
   home: "Головна", learn: "Вивчення фінської", words: "Мій словник", course: "Курс за темами", yki: "Підготовка до YKI", mission: "Граматика в контексті", meaning: "Форма і значення", discovery: "Відкрий правило сам(а)", sounds: "Довгі й короткі звуки", voices: "Речення двома голосами", briefs: "Коротко на слух", told: "Розкажи, як було", calls: "Розмова телефоном", tasktext: "Від завдання до тексту", letter: "Фрази для листа", general: "Від свого до загального", taskspeak: "Від завдання до відповіді", twice: "Послухати двічі", packs: "Кілька текстів разом", views: "Дві думки про одне", thought: "Хід думки", fast: "Швидка розмовна фінська", stance: "Ставлення й натяк", listeners: "Двом слухачам", scenes: "Живі сцени", longread: "Довгі тексти", library: "Бібліотека для читання", workshop: "Майстерня слабких місць", place: "Моє господарство",
   review: "Робоче місце рецензента", import: "Перенесення прогресу", retention: "Відкладені перевірки", progress: "Мій прогрес",
-  listening: "Аудіювання", diagnostic: "Стартова діагностика", writing: "Письмо", dialogue: "Говоріння", media: "Медіатека",
+  listening: "Аудіювання", diagnostic: "Стартова діагностика", startcheck: "Звідки почати курс", writing: "Письмо", dialogue: "Говоріння", media: "Медіатека",
   pictures: "Фото-місії", reading: "Читання", practice: "Практика без підказки", masterclass: "Майстер-класи",
   external: "Місії із зовнішніми джерелами", exam: "Симуляція YKI", data: "Мої дані", offline: "Офлайн-доступ",
 };
@@ -263,6 +265,8 @@ export function App({ repository, examRepository, voiceStore, wordStore, markUrl
   useEffect(() => { applyAppearance(appearance); }, [appearance]);
   const [theme, setTheme] = useState<Theme>(readTheme);
   useEffect(() => { applyTheme(theme); }, [theme]);
+  const [contrast, setContrast] = useState<Contrast>(readContrast);
+  useEffect(() => applyContrast(contrast), [contrast]);
   const [font, setFont] = useState<FontChoice>(readFont);
   useEffect(() => { applyFont(font); }, [font]);
   const [guide, setGuide] = useState<boolean>(readGuide);
@@ -373,6 +377,7 @@ export function App({ repository, examRepository, voiceStore, wordStore, markUrl
           open={(v, id, note) => goTo(v, id, false,
             note ? { place: places.find(p => p.id === place)?.title_uk ?? "", text: note } : null)} />}
         {view === "course" && !EMPTY_IN_RELEASE.course && snapshot && <CourseScreen unitId={startId} state={snapshot.state} goals={goals} onGoals={setGoals} onHome={() => goTo("home")}
+          onStartCheck={() => goTo("startcheck")} onDiagnostic={() => goTo("diagnostic")}
           onUnit={id => goTo("course", id)} onTask={(t, id) => goTo(t.view, t.id, false, null, id)} />}
         {view === "yki" && !EMPTY_IN_RELEASE.yki && snapshot && <YkiPrepScreen part={isPart(startId) ? startId : null} day={startId === DAY_PAGE} state={snapshot.state} goals={goals} onGoals={setGoals} history={examCycle?.history ?? null} onHome={() => goTo("home")}
           onPart={part => goTo("yki", part)} onTask={(t, part) => goTo(t.view, t.id, false, null, partMark(part))}
@@ -455,7 +460,8 @@ export function App({ repository, examRepository, voiceStore, wordStore, markUrl
         {view === "listening" && !EMPTY_IN_RELEASE.listening && snapshot && <ListeningScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} initialId={startId} back={taskBack}
           onBriefs={EMPTY_IN_RELEASE.briefs ? undefined : id => goTo("briefs", id)} onTwice={EMPTY_IN_RELEASE.twice ? undefined : id => goTo("twice", id)}
           onFast={EMPTY_IN_RELEASE.fast ? undefined : id => goTo("fast", id)} onStance={EMPTY_IN_RELEASE.stance ? undefined : id => goTo("stance", id)} />}
-        {view === "retention" && snapshot && <RetentionScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} />}
+        {view === "startcheck" && !EMPTY_IN_RELEASE.startcheck && snapshot && <StartCheckScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onCourse={() => goTo("course")} onDiagnostic={() => goTo("diagnostic")} />}
+        {view === "retention" && snapshot && <RetentionScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} onWorkshop={EMPTY_IN_RELEASE.workshop ? undefined : () => goTo("workshop")} />}
         {view === "progress" && snapshot && <ProgressScreen state={snapshot.state} examRepository={examRepository} onHome={() => goTo("home")} onLearn={() => goTo("mission")} onPractice={() => goTo("practice")} onRetention={() => goTo("retention")} onExternal={() => goTo("external")} onPictures={() => goTo("pictures")} onExam={() => goTo("exam")} onPlace={id => { setPlace(id); goTo("place"); }} />}
         {view === "import" && snapshot && <ImportScreen repository={repository} current={snapshot} onImported={s => { setSnapshot(s); setSession(null); }} onHome={() => goTo("home")} />}
         {view === "review" && !IN_RELEASE && <Suspense fallback={loadingScreen}><ReviewerScreen onHome={() => { leaveReview(); goTo("home"); }} /></Suspense>}
@@ -473,6 +479,10 @@ export function App({ repository, examRepository, voiceStore, wordStore, markUrl
         <p className="theme-choice"><label htmlFor="theme">Тема</label>{" "}
           <select id="theme" value={theme} onChange={e => setTheme(e.target.value as Theme)}>
             <option value="system">Як у системі</option><option value="light">Світла</option><option value="dark">Темна</option>
+          </select></p>
+        <p className="theme-choice"><label htmlFor="contrast">Контраст</label>{" "}
+          <select id="contrast" value={contrast} onChange={e => setContrast(e.target.value as Contrast)}>
+            <option value="system">Як у системі</option><option value="normal">Звичайний</option><option value="high">Високий</option>
           </select></p>
         <p className="font-choice"><label htmlFor="font">Шрифт</label>{" "}
           <select id="font" value={font} onChange={e => setFont(e.target.value as FontChoice)}>

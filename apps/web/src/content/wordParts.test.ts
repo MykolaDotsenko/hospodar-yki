@@ -17,7 +17,7 @@ describe("«З чого складене слово» in the app (chunk-learning
       for (const w of [...s.words, ...s.delayed_check.words]) expect(exam, w.text_fi).not.toContain(w.text_fi);
     }
   });
-  it("beside the long texts stands one set: a check due today first, else the next new one, else nothing; the course holds some of them on its first and its last step", () => {
+  it("beside the long texts stands one set: a check due today first, else the next new one, else nothing; the course holds some of them on its second and its two last stages", () => {
     const day = new Date("2026-12-07T09:00:00");
     let state = blankState();
     expect(partsNext(state, "2026-12-07")).toEqual({ set: partsSets[0], due: false });
@@ -27,6 +27,6 @@ describe("«З чого складене слово» in the app (chunk-learning
     for (const s of partsSets.slice(1)) state = completeParts(state, run(s), s, day);
     expect(partsNext(state, "2026-12-08")).toBeNull();
     const ids = new Set(partsSets.map(s => s.id)), stages = new Set(courseUnits.filter(u => u.steps.some(s => s.tasks.some(t => ids.has(t.id)))).map(u => u.stage));
-    expect([...stages].sort()).toEqual(["a22", "b1plus"]);
+    expect([...stages].sort()).toEqual(["a22", "b1plus", "b21"]);
   });
 });

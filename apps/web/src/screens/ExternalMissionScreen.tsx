@@ -10,6 +10,7 @@ import { LaterRecallRun } from "../ui/LaterRecallRun.tsx";
 import { Eyebrow, ThresholdRoute } from "../ui/MissionChrome.tsx";
 import { Icon } from "../ui/icons.tsx";
 import { TrustNote } from "../ui/TrustNote.tsx";
+import { VideoGone } from "../ui/VideoGone.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
 import { dateUk, whenUk } from "../ui/formatUk.ts";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
@@ -150,6 +151,7 @@ function ExternalRun({ m, repository, snapshot, onSaved, onNext, onList }: { m: 
         <form onSubmit={e => { e.preventDefault(); step({ type: "ANSWER", text: value }); }} noValidate>
           {m.note_uk && <p>{m.note_uk}</p>}
           <SegmentLine m={m} />
+          <VideoGone url={v.firstUrl} />
           <p><a className="btn secondary" href={v.firstUrl!} target="_blank" rel="noopener noreferrer" data-testid="ext-source">
             {m.video ? "Відкрити відео на YouTube" : `${m.skill === "listening" ? "Відкрити запис" : "Відкрити матеріал"} на ${m.firstHost}`} ↗</a></p>
           <p className="prompt" lang="fi">{v.prompt_fi}</p>

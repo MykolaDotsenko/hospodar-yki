@@ -51,7 +51,22 @@ test("Phrase card: model hidden until own answer, self-comparison required befor
   await expect(page.getByText(/Картку збережено/)).toBeVisible();
 });
 
-test("Spaced retrieval: a phrase judged 'partly' returns the next day; a recalled one is never scheduled", async ({ page }) => {
+/** A phrase that comes back to be understood (COG-09): it is shown in Finnish, its meaning only after the own answer. */
+async function understood(page: Page, fi: string, uk: string) {
+  await expect(page.getByText("Цього разу спершу зрозумій фразу.")).toBeVisible();
+  await expect(page.locator("main")).toContainText(fi);
+  await expect(page.locator("main")).not.toContainText(uk);
+  await page.locator("#pr-first").fill("моє пояснення");
+  await page.getByRole("button", { name: "Відповісти" }).click();
+  await expect(page.locator("main")).toContainText(uk);
+  await page.getByRole("button", { name: "Те саме за змістом" }).click();
+  await page.getByRole("button", { name: "Далі" }).click();
+  await page.locator("#pr-transfer").fill("Oma lause.");
+  await page.getByRole("button", { name: "Зберегти й завершити" }).click();
+  await expect(page.getByText(/Наступне повторення — через \d+ (день|дні|днів)\./)).toBeVisible();
+}
+
+test("Spaced retrieval: a phrase judged 'partly' returns the next day to be understood and then to be said without the model; a recalled one is never scheduled", async ({ page }) => {
   await page.clock.install({ time: new Date("2026-11-11T09:00:00+02:00") });
   await open(page, /Фрази для життя/);
   await page.getByRole("textbox").fill("mennä Suomeen");
@@ -69,7 +84,12 @@ test("Spaced retrieval: a phrase judged 'partly' returns the next day; a recalle
   await tileSays(page, "nav-practice", "повторити 1");
   await openTile(page, "nav-practice");
   await page.getByRole("button", { name: "Повторити" }).click();
-  await expect(page.getByText("Повторення: згадай без зразка.")).toBeVisible();
+  await understood(page, "muuttaa Suomeen", "переїхати до Фінляндії");              // COG-09: first understood …
+  await page.clock.setFixedTime(new Date("2026-11-15T09:00:00+02:00"));
+  await page.reload();
+  await openTile(page, "nav-practice");
+  await page.getByRole("button", { name: "Повторити" }).click();
+  await expect(page.getByText("Повторення: згадай без зразка.")).toBeVisible();      // … and on the next return said, without the model
   await expect(page.getByText("muuttaa Suomeen")).toHaveCount(0);
   await page.getByRole("textbox").fill("muuttaa Suomeen");
   await page.getByRole("button", { name: "Відповісти" }).click();
@@ -163,6 +183,12 @@ test("own memory cue (keyword-mnemonic-retrieval): offered only for a phrase jud
   await expect(page.getByText(/Твою зачіпку збережено разом із фразою/)).toBeVisible();
 
   await page.clock.setFixedTime(new Date("2026-11-12T09:00:00+02:00"));
+  await page.reload();
+  await openTile(page, "nav-practice");
+  await page.getByRole("button", { name: "Повторити" }).click();
+  await expect(page.getByText(/мітла мете/)).toHaveCount(0);                          // hidden also while the phrase is only to be understood
+  await understood(page, "muuttaa Suomeen", "переїхати до Фінляндії");
+  await page.clock.setFixedTime(new Date("2026-11-15T09:00:00+02:00"));
   await page.reload();
   await openTile(page, "nav-practice");
   await page.getByRole("button", { name: "Повторити" }).click();
@@ -491,11 +517,11 @@ test("card list (UIO-08): each row says what the card is about — its prompt, n
   await expect(first).toContainText("переїхати до Фінляндії");
   await expect(first.locator(".card-preview")).toHaveAttribute("lang", "uk");
   await expect(page.getByText("muuttaa Suomeen")).toHaveCount(0);                          // the expected phrase is not in the list
-  await expect(page.getByRole("list", { name: "Фрази для життя" }).getByRole("listitem")).toHaveCount(132);
-  await page.getByLabel("Тема карток").selectOption({ label: "Робота (12)" });
-  await expect(page.getByTestId("card-count")).toHaveText("Показано 12 з 132.");
-  await expect(page.getByRole("list", { name: "Фрази для життя" }).getByRole("listitem")).toHaveCount(12);
-  await expect(page.getByRole("button", { name: /^Картка 73 · подаватися на роботу/ })).toBeVisible();   // its place in the whole list
+  await expect(page.getByRole("list", { name: "Фрази для життя" }).getByRole("listitem")).toHaveCount(204);
+  await page.getByLabel("Тема карток").selectOption({ label: "Робота (20)" });
+  await expect(page.getByTestId("card-count")).toHaveText("Показано 20 з 204.");
+  await expect(page.getByRole("list", { name: "Фрази для життя" }).getByRole("listitem")).toHaveCount(20);
+  await expect(page.getByRole("button", { name: /^Картка 121 · подаватися на роботу/ })).toBeVisible();   // its place in the whole list
   await axe(page);
   await page.getByRole("button", { name: "Інші види практики" }).click();
 

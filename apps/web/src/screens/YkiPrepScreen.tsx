@@ -1,6 +1,6 @@
 import { Fragment, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { daysUntil, examCountdown, examDaysAhead, examParts, familiarStep, goalRecord, homeExamStatus, lastDays, localDate, newThisWeek, newUntilExam, nextPart, nextPartStep, partProgress,
-  registrationOf, setStatuses, WEEK_PACES, weekOf, YKI_SKILLS, type ExamPlan, type GoalRecord, type LearnerState, type PartStepProgress, type StudyWord, type WeekPace, type YkiSkill } from "@hospodar/domain";
+  focusChoice, registrationOf, setStatuses, WEEK_PACES, weekOf, YKI_SKILLS, type ExamPlan, type GoalRecord, type LearnerState, type PartStepProgress, type StudyWord, type WeekPace, type YkiSkill } from "@hospodar/domain";
 import { examBlueprints } from "../content/examSets.ts";
 import { formChecksDue } from "../content/formChecks.ts";
 import { checkedOn, dayBriefs, officialDays, oldFacts, partSteps, partTarget, stepText, ykiDay, ykiGeneral, ykiPart, type PartSource, type PartTarget } from "../content/ykiParts.ts";
@@ -214,7 +214,7 @@ function ExamDay({ goals, onGoals, today }: { goals: GoalRecord | null; onGoals:
   const heading = useRef<HTMLHeadingElement>(null), moved = useRef(false);
   useEffect(() => { if (moved.current) heading.current?.focus(); }, [editing, plan]);   // the pressed button is gone: focus goes to what replaced it
   function save(exam: ExamPlan | null) {
-    const next = goalRecord(goals?.goals ?? [], goals?.seen ?? today, goals?.focus ?? null, goals?.course ?? null, exam);
+    const next = goalRecord(goals?.goals ?? [], goals?.seen ?? today, focusChoice(goals), goals?.course ?? null, exam);
     try { writeGoals(next); moved.current = true; onGoals(next); setEditing(false); setError(null); }
     catch { setError("Не вдалося зберегти на цьому пристрої. Попередній вибір не змінено."); }
   }

@@ -82,7 +82,10 @@ import pictures from "../../../../learning/exercises/a1/image-led/lessons.json";
 import photoWords from "../../../../learning/exercises/a1/image-led/photo-words-v1.json";
 import photoSituations from "../../../../learning/exercises/a1/image-led/photo-situations-v1.json";
 import baseline from "../../../../learning/exercises/b1/diagnostics/baseline-v1.json";
+import startStep from "../../../../learning/exercises/b1/diagnostics/start-step-v1.json";
 import transfer from "../../../../learning/exercises/b1/grammar/delayed-transfer-v1.json";
+import heldListening from "../../../../learning/exercises/b1/held-out/listening-checks-v1.json";
+import heldGrammar from "../../../../learning/exercises/b1/held-out/grammar-checks-v1.json";
 import inference from "../../../../learning/exercises/b1/high-yield/reading-inference-bank.json";
 import librivox from "../../../../learning/exercises/b1/audio-training/librivox-human.json";
 import audioVisual from "../../../../learning/exercises/a1/audio-visual/lessons.json";
@@ -284,7 +287,7 @@ export const reviewBanks: ReviewBank[] = [
   { id: "reading", title_uk: "Тексти для читання", skills: ["reading"], audio: false, source: ORIGINAL,
     where_uk: "Читання", walk: { screen: "reading", perItem: true },
     ...rows(reading, "items", `${B1}/contextual/reading-pack-v1.json`) },
-  { id: "reading-library", title_uk: "Бібліотека для читання (A2.2–B2.1)", skills: ["reading"], audio: false, source: ORIGINAL,
+  { id: "reading-library", title_uk: "Бібліотека для читання (A2.1–B2.1)", skills: ["reading"], audio: false, source: ORIGINAL,
     where_uk: "Бібліотека для читання: текст разом з його перекладами слів", walk: { screen: "reading", perItem: true },
     ...rows(readingLibrary, "items", `${B1}/reading-library/graded-reading-v1.json`) },
   { id: "long-texts", title_uk: "Довгі тексти різних жанрів (B1–B1+): шість питань, пастки й докази", skills: ["reading", "writing"], audio: false, source: ORIGINAL,
@@ -406,9 +409,18 @@ export const reviewBanks: ReviewBank[] = [
   { id: "diagnostic", title_uk: "Стартова діагностика: читання й аудіювання", skills: ["reading"], audio: false, source: ORIGINAL,
     where_uk: "Діагностика: читання (письмо й говоріння діагностики — завдання з банку «Теми YKI»; власні d-w/d-s цього файлу належать симуляції іспиту)", walk: { screen: "diagnostic", perItem: false },
     ...parts(baseline, ["reading", "listening", "writing", "speaking"], `${B1}/diagnostics/baseline-v1.json`) },
+  { id: "start-step", title_uk: "Звідки почати курс: простіший і складніший крок", skills: ["reading", "listening"], audio: true, source: ORIGINAL,
+    where_uk: "Після стартової діагностики й у «Курсі за темами»: короткий текст і запис, по три питання; лише якщо відповіді діагностики майже всі хибні або майже всі правильні", walk: null,
+    ...parts(startStep, ["texts", "lessons"], `${B1}/diagnostics/start-step-v1.json`) },
   { id: "transfer", title_uk: "Відкладене перенесення граматики", skills: ["writing"], audio: false, source: ORIGINAL,
     where_uk: "Відкладена перевірка через 7/14/30 днів (тут показано повністю)", walk: null,
     ...rows(transfer, "items", `${B1}/grammar/delayed-transfer-v1.json`) },
+  { id: "held-listening", title_uk: "Аудіювання для відкладених перевірок", skills: ["listening"], audio: true, source: ORIGINAL,
+    where_uk: "«Через 7 / 14 / 30 днів» → Аудіювання (тут показано повністю); в уроках цих записів немає", walk: null,
+    ...rows(heldListening, "lessons", `${B1}/held-out/listening-checks-v1.json`) },
+  { id: "held-grammar", title_uk: "Граматика для перевірок через 14 і 30 днів", skills: ["grammar"], audio: false, source: ORIGINAL,
+    where_uk: "«Через 7 / 14 / 30 днів» → «Форми в нових реченнях» (тут показано повністю); у вправах цих речень немає", walk: null,
+    ...rows(heldGrammar, "items", `${B1}/held-out/grammar-checks-v1.json`) },
   { id: "inference", title_uk: "Читання між рядків (відкладені перевірки)", skills: ["reading"], audio: false, source: ORIGINAL,
     where_uk: "Відкладена перевірка читання (тут показано повністю)", walk: null,
     ...rows(inference, "items", `${B1}/high-yield/reading-inference-bank.json`) },

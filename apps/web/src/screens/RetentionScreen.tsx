@@ -1,9 +1,11 @@
 import { useCallback, useRef, useState, type FormEvent } from "react";
-import { completedTransferReflection, delayedTransferQueue, recordDelayedTransfer,
+import { completedTransferReflection, delayedTransferQueue, recordDelayedTransfer, skillRetentionQueue,
   type DelayedTransferReflection, type LearnerState } from "@hospodar/domain";
 import { transferBank } from "../content/transfer.ts";
 import type { LearnerRepository } from "../storage/learnerRepository.ts";
 import { SkillChecks } from "./SkillChecks.tsx";
+import { GrammarChecks } from "./GrammarChecks.tsx";
+import { skillRetentionBank } from "../content/skillRetention.ts";
 import { Eyebrow } from "../ui/MissionChrome.tsx";
 import { Icon } from "../ui/icons.tsx";
 import { countUk } from "../ui/formatUk.ts";
@@ -15,9 +17,9 @@ import { IN_RELEASE, draftCount } from "../content/release.ts";
  * comparison of the learner's OWN productions — only after verified local save.
  * A comparison is not an answer key, language correction or YKI grade.
  */
-export function RetentionScreen({ repository, snapshot, onSaved, onHome }: {
+export function RetentionScreen({ repository, snapshot, onSaved, onHome, onWorkshop }: {
   repository: LearnerRepository; snapshot: { state: LearnerState; revision: number };
-  onSaved: (s: { state: LearnerState; revision: number }) => void; onHome: () => void;
+  onSaved: (s: { state: LearnerState; revision: number }) => void; onHome: () => void; onWorkshop?: (() => void) | undefined;
 }) {
   const queue = delayedTransferQueue(snapshot.state, transferBank);
   const due = queue.map(q => q.due).find(Boolean) ?? null;
@@ -34,6 +36,8 @@ export function RetentionScreen({ repository, snapshot, onSaved, onHome }: {
   // While a skill check runs, the grammar part (not this task) is hidden; with nothing due it goes below the skill checks.
   const [skillRun, setSkillRun] = useState(false);
   const onRunning = useCallback((on: boolean) => setSkillRun(on), []);
+  const [formsRun, setFormsRun] = useState(false);
+  const onForms = useCallback((on: boolean) => setFormsRun(on), []);
 
   async function submit(e: FormEvent) {
     e.preventDefault();
@@ -73,6 +77,7 @@ export function RetentionScreen({ repository, snapshot, onSaved, onHome }: {
     setStatus("idle");
   }
   const grammarFirst = Boolean(due) || status !== "idle";
+  const grammarAsks = grammarFirst && (due && status !== "saved" ? true : status === "saved" && dueCount > 0);
   const grammar = (
     <>
       <h2>Граматика в новій ситуації</h2>
@@ -129,10 +134,12 @@ export function RetentionScreen({ repository, snapshot, onSaved, onHome }: {
     <section className="panel" data-accent="grammar" aria-labelledby="ret-title">
       <Eyebrow accent="grammar">Навчання · відкладена перевірка</Eyebrow>
       <h1 id="ret-title">Через 7 / 14 / 30 днів</h1>
-      {!skillRun && grammarFirst && grammar}
-      <SkillChecks repository={repository} snapshot={snapshot} onSaved={onSaved} onRunning={onRunning}
-        mainElsewhere={!skillRun && grammarFirst && (due && status !== "saved" ? true : status === "saved" && dueCount > 0)} />
-      {!skillRun && !grammarFirst && grammar}
+      {!skillRun && !formsRun && grammarFirst && grammar}
+      {!formsRun && <SkillChecks repository={repository} snapshot={snapshot} onSaved={onSaved} onRunning={onRunning}
+        mainElsewhere={!skillRun && grammarAsks} />}
+      {!skillRun && <GrammarChecks repository={repository} snapshot={snapshot} onSaved={onSaved} onRunning={onForms} onWorkshop={onWorkshop}
+        main={!grammarAsks && !skillRetentionQueue(snapshot.state, skillRetentionBank).some(q => q.due)} />}
+      {!skillRun && !formsRun && !grammarFirst && grammar}
 
       <div className="actions">
         <button type="button" className="btn secondary" disabled={status === "saving"} onClick={onHome}>На головну</button>

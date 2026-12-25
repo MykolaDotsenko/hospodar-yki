@@ -15,6 +15,9 @@ Checks (STATIC only — no rendered-screen, screen-reader or device verification
   6. SD-G08 dark palette: colors_dark defines exactly the same roles, and every declared
      contrast pair is re-checked on it. It is emitted only for pages that opt in with
      html[data-theme-support="dark"] (apps/web), so the legacy app keeps its light look.
+  7. COLOR-07/18 high contrast: colors_contrast and colors_dark_contrast define the same roles
+     and meet the enhanced minimum on every declared pair (text 7:1, everything else 4.5:1).
+     They apply only under html[data-contrast="high"].
 """
 from __future__ import annotations
 
@@ -65,6 +68,14 @@ def render_css(tokens: dict) -> str:
         lines.append("/* SD-G08 dark palette: only on pages that opt in (html[data-theme-support=\"dark\"]). */")
         lines.append(f"@media (prefers-color-scheme: dark){{\n:root[data-theme-support=\"dark\"]:not([data-theme=\"light\"]){{\n  color-scheme:dark;{props}\n}}\n}}")
         lines.append(f":root[data-theme-support=\"dark\"][data-theme=\"dark\"]{{\n  color-scheme:dark;{props}\n}}")
+    high, high_dark = tokens.get("colors_contrast"), tokens.get("colors_dark_contrast")
+    if high and high_dark:
+        block = lambda palette: "".join(f"\n  {prop}:{palette[role]};" for role, prop in mapping.items() if role in palette)
+        on = ':root[data-contrast="high"]'
+        lines.append("/* COLOR-07/18 high contrast: the learner's choice or prefers-contrast: more (apps/web/src/appearance.ts). */")
+        lines.append(f"{on}{{{block(high)}\n}}")
+        lines.append(f"@media (prefers-color-scheme: dark){{\n{on}[data-theme-support=\"dark\"]:not([data-theme=\"light\"]){{{block(high_dark)}\n}}\n}}")
+        lines.append(f"{on}[data-theme-support=\"dark\"][data-theme=\"dark\"]{{{block(high_dark)}\n}}")
     return "\n".join(lines) + "\n"
 
 
@@ -120,6 +131,14 @@ def check(tokens: dict, generated: str, css_files: dict[str, str]) -> list[str]:
             errors.append(f"colors_dark must define exactly the roles of colors (differs: {sorted(set(dark) ^ set(colors))})")
             return errors
         palettes["dark"] = dark
+    for key, name in (("colors_contrast", "high contrast"), ("colors_dark_contrast", "dark high contrast")):
+        if key not in tokens:
+            errors.append(f"{key} is missing: the high-contrast view needs a light and a dark palette")
+            return errors
+        if set(tokens[key]) != set(colors):
+            errors.append(f"{key} must define exactly the roles of colors (differs: {sorted(set(tokens[key]) ^ set(colors))})")
+            return errors
+        palettes[name] = tokens[key]
     for theme, palette in palettes.items():
         for pair in tokens["contrast_pairs"]:
             try:
@@ -127,9 +146,10 @@ def check(tokens: dict, generated: str, css_files: dict[str, str]) -> list[str]:
             except KeyError as missing:
                 errors.append(f"contrast pair uses unknown colour {missing}")
                 continue
-            if value < pair["min"]:
-                prefix = "" if theme == "light" else "dark: "
-                errors.append(f"{prefix}contrast {pair['fg']} on {pair['bg']} = {value:.2f} < {pair['min']} ({pair['use']})")
+            need = (7 if pair["min"] >= 4.5 else 4.5) if "contrast" in theme else pair["min"]
+            if value < need:
+                prefix = "" if theme == "light" else f"{theme}: "
+                errors.append(f"{prefix}contrast {pair['fg']} on {pair['bg']} = {value:.2f} < {need} ({pair['use']})")
 
     roles = tokens["color_roles"]
     surface_props = {mapping[r] for r in roles["reading_surface"]["tokens"]}
@@ -170,9 +190,9 @@ def main(argv: list[str]) -> int:
     if errors:
         print("FAIL design tokens:\n  " + "\n  ".join(errors))
         return 1
-    themes = 2 if "colors_dark" in tokens else 1
+    themes = 4 if "colors_dark" in tokens else 3
     print(f"PASS: app CSS colours come only from brand/tokens.json; {len(tokens['contrast_pairs'])} "
-          f"contrast pairs meet WCAG 2.2 minimums in {themes} palette(s); reading surfaces stay calm (static check only)")
+          f"contrast pairs meet WCAG 2.2 minimums in {themes} palettes (enhanced 7:1 in the two high-contrast ones); reading surfaces stay calm (static check only)")
     return 0
 
 

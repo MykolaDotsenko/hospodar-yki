@@ -1,3 +1,4 @@
+import { packOf, save } from "./saving.ts";
 import swSource from "../sw/sw.js?raw";
 import { describe, expect, it } from "vitest";
 import { planOffline, packState } from "./manifest.ts";
@@ -219,5 +220,27 @@ describe("service worker (src/sw/sw.js, executed in a sandbox)", () => {
     for (const k of ["hospodar-shell-old", "hospodar-shell-b1", "hospodar-media-v1"]) await sw.c.open(k);
     await sw.run("activate", {});
     expect([...sw.c.all.keys()].sort()).toEqual(["hospodar-media-v1", "hospodar-shell-b1"]);
+  });
+});
+
+describe("UC-02 saving from a task", () => {
+  const files = [{ url: "assets/a.ogg", bytes: 3 }, { url: "assets/b.ogg", bytes: 4 }], pack = { id: "audio" as const, title_uk: "Аудіо", files, bytes: 7 };
+  it("UC-02 a recording is found in its pack by its address, and one saving at a time runs, whichever screen began it", async () => {
+    const manifest = { buildId: "abcdef12", shell: [], shellBytes: 0, packs: [pack], notOffline: { videos: 0 } };
+    expect(packOf(manifest, "/app/assets/b.ogg", "https://x.test/app/")).toEqual({ pack, file: files[1] });
+    expect(packOf(manifest, "/app/assets/c.ogg", "https://x.test/app/")).toBeNull();
+    let end = () => {};
+    const seen: number[] = [], store = {} as never;
+    const run = async (p: typeof pack) => { seen.push(p.files.length); await new Promise<void>(r => { end = r; }); return { ok: true as const, files: p.files.length }; };
+    const first = save(pack, [files[1]!], store, run as never);
+    expect(await save(pack, files, store, run as never)).toBeNull();
+    end();
+    expect(await first).toEqual({ ok: true, files: 1 });
+    const broken = save(pack, files, store, (async () => { throw new Error("no store"); }) as never);
+    await expect(broken).rejects.toThrow("no store");
+    const again = save(pack, files, store, run as never);                      // a failure never leaves the door shut
+    end();
+    expect(await again).toEqual({ ok: true, files: 2 });
+    expect(seen).toEqual([1, 2]);
   });
 });

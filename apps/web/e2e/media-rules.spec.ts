@@ -1,6 +1,7 @@
 import { openPictures, openVideoLesson, throughSecondListen } from "./helpers.ts";
 import { expect, test, startRehearsal, type Page, openTile, openExam } from "./fixtures";
-import { DIAGNOSTIC_LISTENING_KEYS } from "./helpers";
+import { DIAGNOSTIC_LISTENING_KEYS, throughDiagnosticListening } from "./helpers";
+import startStep from "../../../learning/exercises/b1/diagnostics/start-step-v1.json" with { type: "json" };
 
 /**
  * One set of media rules on every screen with audio or video (docs/29 stage 3; packages/domain/src/mediaRules.ts):
@@ -152,6 +153,41 @@ test("media rules · dictogloss: nothing plays until the learner's button, no te
   expect(await quiet(page)).toBe(true);
   expect(await page.locator("audio").evaluate(a => (a as HTMLAudioElement).controls)).toBe(false);   // no player controls: only the learner's button
   await expect(page.locator("[data-testid=dg-original], .transcript")).toHaveCount(0);
+});
+
+/** The starting diagnostic with every key right, so that «Звідки почати курс» offers its harder step. */
+async function diagnosticWithEveryKey(page: Page) {
+  await page.goto("./");
+  await openTile(page, "nav-diagnostic");
+  for (const key of ["Keskiviikkona", "Kello 18.30"]) { await page.getByLabel(key, { exact: true }).check(); await page.getByRole("button", { name: "Відповісти" }).click(); }
+  await page.getByRole("button", { name: "Зберегти й далі: аудіювання" }).click();
+  await throughDiagnosticListening(page);
+  await page.goto("./");
+  await openTile(page, "nav-course");
+}
+
+test("media rules · starting step by ear: quiet until started, no text and no slower speed before the last answer; afterwards the text and any speed", async ({ page }) => {
+  await diagnosticWithEveryKey(page);
+  await page.getByRole("button", { name: /^Уточнити: складніший/ }).click();
+  const answerAll = async (qs: { options_fi: string[]; correct_index: number }[]) => { for (const q of qs) {
+    await page.getByLabel(q.options_fi[q.correct_index]!, { exact: true }).check();
+    await page.getByRole("button", { name: "Відповісти" }).click();
+  } };
+  await answerAll(startStep.texts.find(t => t.pack === "upper")!.questions);
+  await page.getByRole("button", { name: "Далі: короткий запис" }).click();
+  await expect(page.locator("audio")).toHaveAttribute("data-media-context", "learn-task");
+  expect(await quiet(page)).toBe(true);
+  expect(await noBrowserSpeedMenu(page)).toBe(true);
+  await expect(page.locator(".transcript, track")).toHaveCount(0);
+  await expect(page.locator("input[name=start-q]").first()).toBeDisabled();
+  await slowDownOutsideApp(page);
+  await expect.poll(() => rate(page)).toBe(1);
+  await expect(page.getByText("До відповідей запис звучить у звичайному темпі")).toBeVisible();
+  await started(page);
+  await answerAll(startStep.lessons.find(l => l.pack === "upper")!.questions);
+  await expect(page.locator("audio")).toHaveAttribute("data-media-context", "learn-after");
+  await slowDownOutsideApp(page);
+  await expect.poll(() => rate(page)).toBe(0.5);
 });
 
 test("media rules · diagnostic listening: quiet until started, the questions stay closed until it sounds, no text before the last answer; a slower speed goes back to 1× (a probe has no help); afterwards the text and a free replay", async ({ page }) => {

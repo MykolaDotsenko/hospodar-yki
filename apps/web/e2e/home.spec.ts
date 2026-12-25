@@ -105,6 +105,41 @@ test("MODE-05/LEARN-03/AC-09 learning focus: chosen in «Моя мета» and k
   await tileSilentOn(page, "nav-speaking", "Твій фокус");
 });
 
+test("MODE-02 a mix of the learner's own: two or three skills take turns, one or four are asked again, the plan takes new tasks from the chosen ones only, and it is kept on the device", async ({ page }) => {
+  await page.goto("./");
+  await openTile(page, "nav-practice");
+  await page.getByRole("button", { name: /Фрази для життя/ }).click();
+  await page.getByRole("button", { name: /^Картка 1 / }).click();
+  await page.getByRole("textbox").fill("muuttaa Suomeen");
+  await page.getByRole("button", { name: "Відповісти" }).click();
+  await page.getByRole("button", { name: "Те саме за змістом" }).click();
+  await page.getByRole("button", { name: "Далі" }).click();
+  await page.getByRole("textbox").fill("Muutin Suomeen viime vuonna.");
+  await page.getByRole("button", { name: "Зберегти й завершити" }).click();
+  await expect(page.getByText(/Картку збережено/)).toBeVisible();
+  await page.goto("./");
+  await page.getByRole("button", { name: "Змінити мету" }).click();
+  await page.getByRole("radio", { name: /^Дві або три навички/ }).check();
+  const pick = page.getByRole("group", { name: "Обери дві або три" });
+  await pick.getByRole("checkbox", { name: "Говоріння" }).check();
+  await page.getByRole("button", { name: "Зберегти" }).click();
+  await expect(page.locator(".my-goals").getByRole("alert")).toHaveText("Познач дві або три навички.");
+  await pick.getByRole("checkbox", { name: "Аудіювання" }).check();
+  expect(await serious(page)).toEqual([]);
+  await page.getByRole("button", { name: "Зберегти" }).click();
+  await expect(page.getByTestId("learn-focus")).toHaveText("Фокус навчання: аудіювання й говоріння по черзі.");
+  const today = page.locator(".today");
+  await expect(today).toContainText("Потренуй аудіювання.");                                    // reading was next with all four
+  await tileSays(page, "nav-speaking", "Твій фокус");
+  await tileSilentOn(page, "nav-reading", "Твій фокус");
+  await page.reload();
+  await page.getByRole("group", { name: "Або склади план заняття:" }).getByRole("button", { name: "30 хв" }).click();
+  await expect(page.locator("#plan-skill option").first()).toHaveText("З обраних: аудіювання, говоріння");
+  const kinds = await page.locator("[data-testid=plan-block][data-kind=new_task] .plan-kind").allInnerTexts();
+  expect(kinds.length).toBeGreaterThan(0);
+  for (const k of kinds) expect(k).toMatch(/Нова справа · (Аудіювання|Говоріння)/);
+});
+
 test("Home appears whole once the progress is read: on a slow device it says «Відкриваю…», and then no tile moves under the learner's finger", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   // A slow device: every IndexedDB open answers 1.2 s late (the open request's success handler is deferred).

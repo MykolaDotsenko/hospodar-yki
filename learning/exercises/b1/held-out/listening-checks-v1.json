@@ -1,0 +1,343 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-25",
+  "type": "original_b1_listening_synthetic",
+  "purpose": "Withheld recordings of the listening checks after 7, 14 and 30 days: one per day, alike in length, voice, level and number of questions. No LEARN screen and no EXAM form may load them.",
+  "render": "scripts/render_course_listening.py",
+  "limits": "One synthetic voice; nobody has listened to these files. The three are alike by design, not equated on learners.",
+  "lessons": [
+    {
+      "id": "hold-pyorapaja",
+      "check_day": 7,
+      "title_fi": "Tervetuloa pyöräpajalle",
+      "topic": "services",
+      "level_target": "B1",
+      "material_type": "original_situational_listening",
+      "narrators_type": "single_finnish_tts",
+      "segments_fi": [
+        "Tervetuloa pyöräpajalle. Tämä ei ole tavallinen pyöräkorjaamo: täällä kukaan ei korjaa pyörää puolestasi. Sinä teet työn itse, ja me vapaaehtoiset neuvomme, jos et tiedä, miten jatkaa.",
+        "Paja on auki tiistaisin ja torstaisin kello neljästä kahdeksaan. Keväällä jono on pitkä, koska kaikki muistavat pyöränsä samaan aikaan. Siksi kannattaa tulla jo helmikuussa, vaikka ulkona olisi vielä lunta.",
+        "Työkaluja saa käyttää ilmaiseksi, mutta varaosat pitää ostaa. Myymme käytettyjä osia halvalla. Uusia osia meillä ei ole, joten jos tarvitset esimerkiksi uuden ketjun, osta se ennen kuin tulet.",
+        "Minä tulin tänne ensimmäisen kerran neljä vuotta sitten, kun pyöräni jarrut eivät toimineet. En osannut edes irrottaa rengasta. Ensimmäinen korjaus kesti koko illan, ja kotimatkalla olin likainen mutta todella ylpeä. Nykyisin neuvon muita, ja samalla suomeni on parantunut, sillä työkalujen nimet oppii nopeasti, kun niitä tarvitsee.",
+        "Vielä yksi tärkeä asia. Jos työ jää kesken, pyörän voi jättää pajalle korkeintaan viikoksi. Kirjoita silloin nimesi ja puhelinnumerosi lapulle ja kiinnitä se pyörään. Viikon kuluttua soitamme sinulle, sillä tilaa on vähän."
+      ],
+      "word_count": 161,
+      "questions": [
+        {
+          "id": "hold-pyorapaja-q1",
+          "format": "single_choice",
+          "prompt_fi": "Kuka korjaa pyörän pajalla?",
+          "options_fi": [
+            "Pajan palkattu työntekijä",
+            "Pyörän omistaja",
+            "Kuka tahansa vapaaehtoinen"
+          ],
+          "correct_index": 1,
+          "why_uk": "Роботу робить сам клієнт. Волонтери лише радять, коли він не знає, що робити далі.",
+          "evidence_fi": "Sinä teet työn itse"
+        },
+        {
+          "id": "hold-pyorapaja-q2",
+          "format": "single_choice",
+          "prompt_fi": "Miksi pajalle kannattaa tulla talvella?",
+          "options_fi": [
+            "Silloin ei tarvitse odottaa kauan",
+            "Silloin osat ovat halvempia",
+            "Silloin paja on useammin auki"
+          ],
+          "correct_index": 0,
+          "why_uk": "Навесні велика черга, бо всі згадують про велосипед водночас. Узимку чекати доводиться менше.",
+          "evidence_fi": "Keväällä jono on pitkä"
+        },
+        {
+          "id": "hold-pyorapaja-q3",
+          "format": "single_choice",
+          "prompt_fi": "Mitä pitää hankkia muualta?",
+          "options_fi": [
+            "Työkalut korjausta varten",
+            "Käytetyt varaosat",
+            "Uudet varaosat"
+          ],
+          "correct_index": 2,
+          "why_uk": "Інструменти дають безкоштовно, уживані деталі продають на місці. Нових деталей немає, їх купують заздалегідь.",
+          "evidence_fi": "Uusia osia meillä ei ole"
+        },
+        {
+          "id": "hold-pyorapaja-q4",
+          "format": "single_choice",
+          "prompt_fi": "Miltä puhujasta tuntui ensimmäisen illan jälkeen?",
+          "options_fi": [
+            "Hän oli tyytyväinen itseensä",
+            "Hän oli väsynyt odottamiseen",
+            "Hän oli pettynyt tulokseen"
+          ],
+          "correct_index": 0,
+          "why_uk": "«Ylpeä» означає «гордий»: ремонт тривав увесь вечір, але вдався.",
+          "evidence_fi": "olin likainen mutta todella ylpeä"
+        },
+        {
+          "id": "hold-pyorapaja-q5",
+          "format": "single_choice",
+          "prompt_fi": "Mitä hyötyä pajasta on ollut puhujalle?",
+          "options_fi": [
+            "Hän on saanut sieltä ammatin",
+            "Hän on oppinut lisää suomea",
+            "Hän on löytänyt halvan pyörän"
+          ],
+          "correct_index": 1,
+          "why_uk": "Його фінська покращилася, бо назви інструментів швидко запам'ятовуються, коли вони потрібні.",
+          "evidence_fi": "samalla suomeni on parantunut"
+        },
+        {
+          "id": "hold-pyorapaja-q6",
+          "format": "single_choice",
+          "prompt_fi": "Mitä tapahtuu, jos pyörä on pajalla yli viikon?",
+          "options_fi": [
+            "Se myydään osina",
+            "Omistajaan otetaan yhteyttä",
+            "Se siirretään ulos"
+          ],
+          "correct_index": 1,
+          "why_uk": "Через тиждень власникові телефонують, бо місця мало. Про продаж чи винесення надвір не йдеться.",
+          "evidence_fi": "Viikon kuluttua soitamme sinulle"
+        }
+      ],
+      "training_only": true,
+      "official_yki": false,
+      "path": "assets/audio/held-out/hold-pyorapaja.ogg",
+      "subtitles_path": "assets/audio/held-out/hold-pyorapaja.vtt",
+      "transcript_path": "assets/audio/held-out/hold-pyorapaja.txt",
+      "duration_seconds": 89.77,
+      "bytes": 427802,
+      "sha256": "e971f743e213a45a7c17f5c9b70a5415a886aa2cc31b2113f18d1f27edf2fff2",
+      "text_sha256": "c9df80c1517bc51946e959ae78ee99e84ca31bd12435268af7b5552bda37ba46",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-varasto",
+        "content_hash": "sha256:12a17b6f36fea5b0a6730c24ed5ff9552879613706beabc9910fe54025cc7786"
+      }
+    },
+    {
+      "id": "hold-talviuinti",
+      "check_day": 14,
+      "title_fi": "Ensimmäinen kerta talviuinnissa",
+      "topic": "health",
+      "level_target": "B1",
+      "material_type": "original_situational_listening",
+      "narrators_type": "single_finnish_tts",
+      "segments_fi": [
+        "Hei, ja tervetuloa talviuinnin alkeisiin. Olen vetänyt tätä ryhmää kuusi talvea, ja joka vuosi joku kysyy, onko pakko mennä kokonaan veteen. Ei ole. Ensimmäisellä kerralla riittää, että kastat jalat.",
+        "Kokoonnumme rantasaunalla keskiviikkoisin. Sauna on lämmin jo viideltä, mutta ryhmä aloittaa vasta puoli seitsemältä. Siihen asti saunassa ovat uimaseuran jäsenet, joten tule paikalle vasta, kun ryhmän aika alkaa.",
+        "Ota mukaan uimapuku, pyyhe ja villasukat. Moni unohtaa sukat, vaikka juuri jalat palelevat laiturilla eniten. Pipo kannattaa pitää päässä myös vedessä.",
+        "Itse pelkäsin kylmää vettä koko lapsuuteni. Tulin mukaan vain siksi, että olin luvannut sen siskolleni. Hän lopetti kahden viikon jälkeen, minä jäin. En osaa sanoa, olenko terveempi kuin ennen, mutta nukun paremmin, ja pimeä talvi tuntuu lyhyemmältä.",
+        "Muista myös turvallisuus. Veteen ei mennä koskaan yksin eikä juosten. Jos sinulla on sydänsairaus, kysy ensin lääkäriltä. Ja vielä: ensi viikolla emme tapaa rannalla, koska laituria korjataan. Istumme silloin kahvilassa, ja saat kysyä mitä tahansa."
+      ],
+      "word_count": 150,
+      "questions": [
+        {
+          "id": "hold-talviuinti-q1",
+          "format": "single_choice",
+          "prompt_fi": "Mitä uudelta osallistujalta odotetaan ensimmäisellä kerralla?",
+          "options_fi": [
+            "Että hän ui lyhyen matkan rannassa",
+            "Että hän menee veteen vain osittain",
+            "Että hän katsoo saunalta muiden uintia"
+          ],
+          "correct_index": 1,
+          "why_uk": "Уперше досить намочити ноги. Занурюватися повністю не обов'язково.",
+          "evidence_fi": "Ensimmäisellä kerralla riittää, että kastat jalat"
+        },
+        {
+          "id": "hold-talviuinti-q2",
+          "format": "single_choice",
+          "prompt_fi": "Miksi saunalle ei pidä tulla heti viideltä?",
+          "options_fi": [
+            "Sauna on silloin vielä kylmä",
+            "Sauna on silloin muiden käytössä",
+            "Ovi avataan vasta myöhemmin"
+          ],
+          "correct_index": 1,
+          "why_uk": "До пів на сьому сауною користуються члени клубу. Тепло там уже о п'ятій.",
+          "evidence_fi": "Siihen asti saunassa ovat uimaseuran jäsenet"
+        },
+        {
+          "id": "hold-talviuinti-q3",
+          "format": "single_choice",
+          "prompt_fi": "Mikä jää monelta kotiin?",
+          "options_fi": [
+            "Jotain lämmintä jalkoihin",
+            "Jotain lämmintä päähän",
+            "Pyyhe uinnin jälkeen"
+          ],
+          "correct_index": 0,
+          "why_uk": "Забувають вовняні шкарпетки. Про шапку й рушник сказано лише, що їх треба мати.",
+          "evidence_fi": "Moni unohtaa sukat"
+        },
+        {
+          "id": "hold-talviuinti-q4",
+          "format": "single_choice",
+          "prompt_fi": "Miksi puhuja aloitti harrastuksen?",
+          "options_fi": [
+            "Hän halusi parantaa terveyttään",
+            "Hän oli pitänyt vedestä jo lapsena",
+            "Hän piti kiinni lupauksestaan"
+          ],
+          "correct_index": 2,
+          "why_uk": "Причина – обіцянка сестрі. У дитинстві холодна вода якраз лякала.",
+          "evidence_fi": "olin luvannut sen siskolleni"
+        },
+        {
+          "id": "hold-talviuinti-q5",
+          "format": "single_choice",
+          "prompt_fi": "Mitä puhuja on huomannut itsessään?",
+          "options_fi": [
+            "Hänen yöunensa on parantunut",
+            "Hän sairastaa vähemmän",
+            "Hän kestää pakkasta pidempään"
+          ],
+          "correct_index": 0,
+          "why_uk": "Сон став кращим. Чи поліпшилося здоров'я, сказати важко.",
+          "evidence_fi": "nukun paremmin"
+        },
+        {
+          "id": "hold-talviuinti-q6",
+          "format": "single_choice",
+          "prompt_fi": "Mitä ryhmä tekee ensi viikolla?",
+          "options_fi": [
+            "Korjaa yhdessä laiturin",
+            "Keskustelee sisätiloissa",
+            "Kokoontuu tavalliseen tapaan"
+          ],
+          "correct_index": 1,
+          "why_uk": "Поки ремонтують поміст, група зустрінеться в кафе й говоритиме про все, що цікавить.",
+          "evidence_fi": "Istumme silloin kahvilassa, ja saat kysyä mitä tahansa"
+        }
+      ],
+      "training_only": true,
+      "official_yki": false,
+      "path": "assets/audio/held-out/hold-talviuinti.ogg",
+      "subtitles_path": "assets/audio/held-out/hold-talviuinti.vtt",
+      "transcript_path": "assets/audio/held-out/hold-talviuinti.txt",
+      "duration_seconds": 85.04,
+      "bytes": 401150,
+      "sha256": "54c6f6e636a48f71862627a265e6d9d97d5a50ffdcef54b0f82e98fd77bb064a",
+      "text_sha256": "ab874ad8c8da14ed3c00b5b2a4dcb5c249adc730aed00073a25e07a7dd2ff1be",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-varasto",
+        "content_hash": "sha256:72ccd93bd75c6db01f9b87ce11ee48820e25e1254e2ea80d880a28c6e8e473d9"
+      }
+    },
+    {
+      "id": "hold-lainaamo",
+      "check_day": 30,
+      "title_fi": "Lainaamo, josta saa melkein kaikkea",
+      "topic": "services",
+      "level_target": "B1",
+      "material_type": "original_situational_listening",
+      "narrators_type": "single_finnish_tts",
+      "segments_fi": [
+        "Moi kaikille. Kerron lyhyesti, miten tavaralainaamomme toimii. Ajatus on yksinkertainen: porakonetta tarvitaan kotona ehkä kerran vuodessa, joten miksi jokaisen pitäisi ostaa oma?",
+        "Meiltä voi lainata työkaluja, retkeilyvarusteita ja juhla-astioita. Suosituin tavara ei kuitenkaan ole teltta eikä pora, kuten moni luulee, vaan ompelukone. Se on lainassa melkein aina, joten se kannattaa varata hyvissä ajoin.",
+        "Laina-aika on yksi viikko. Jos kukaan muu ei odota samaa tavaraa, aikaa voi jatkaa soittamalla. Vuosimaksu on pieni, ja opiskelijat pääsevät mukaan ilman maksua, kun he auttavat meitä yhtenä iltana vuodessa.",
+        "Kun aloitimme, pelkäsimme, että tavarat katoavat tai tulevat takaisin rikkinäisinä. Niin ei ole käynyt. Kolmessa vuodessa on kadonnut vain yksi taskulamppu. Sen sijaan yllätyimme siitä, kuinka moni tuo omia tavaroitaan meille lahjaksi. Nyt ongelmamme on, etteivät ne mahdu hyllyille.",
+        "Siksi muutamme syksyllä suurempaan tilaan aseman viereen. Muuton takia lainaamo on kiinni syyskuun kaksi ensimmäistä viikkoa. Jos sinulla on silloin jotain lainassa, älä huoli: voit palauttaa sen, kun olemme taas auki."
+      ],
+      "word_count": 154,
+      "questions": [
+        {
+          "id": "hold-lainaamo-q1",
+          "format": "single_choice",
+          "prompt_fi": "Miksi lainaamo on puhujan mielestä hyödyllinen?",
+          "options_fi": [
+            "Kaikkea ei tarvitse ostaa itse",
+            "Uudet tavarat ovat liian kalliita",
+            "Vanhat tavarat kestävät pidempään"
+          ],
+          "correct_index": 0,
+          "why_uk": "Дриль потрібен удома раз на рік, тож немає сенсу кожному купувати свій. Про ціни й міцність не сказано.",
+          "evidence_fi": "porakonetta tarvitaan kotona ehkä kerran vuodessa, joten miksi jokaisen pitäisi ostaa oma"
+        },
+        {
+          "id": "hold-lainaamo-q2",
+          "format": "single_choice",
+          "prompt_fi": "Mitä lainataan eniten?",
+          "options_fi": [
+            "Telttaa retkelle",
+            "Konetta seinän poraamiseen",
+            "Konetta vaatteiden tekemiseen"
+          ],
+          "correct_index": 2,
+          "why_uk": "Найчастіше беруть швейну машинку («ompelukone»), хоча багато хто гадає, що це намет чи дриль.",
+          "evidence_fi": "Suosituin tavara ei kuitenkaan ole teltta eikä pora, kuten moni luulee, vaan ompelukone"
+        },
+        {
+          "id": "hold-lainaamo-q3",
+          "format": "single_choice",
+          "prompt_fi": "Milloin laina-aikaa ei voi jatkaa?",
+          "options_fi": [
+            "Kun vuosimaksu on maksamatta",
+            "Kun joku toinen haluaa tavaran",
+            "Kun viikko on jo kulunut"
+          ],
+          "correct_index": 1,
+          "why_uk": "Продовжити можна, лише якщо на цю річ ніхто не чекає.",
+          "evidence_fi": "Jos kukaan muu ei odota samaa tavaraa, aikaa voi jatkaa"
+        },
+        {
+          "id": "hold-lainaamo-q4",
+          "format": "single_choice",
+          "prompt_fi": "Miten opiskelija pääsee jäseneksi ilmaiseksi?",
+          "options_fi": [
+            "Hän tekee vähän vapaaehtoistyötä",
+            "Hän tuo lainaamoon tavaroita",
+            "Hän näyttää opiskelijakortin"
+          ],
+          "correct_index": 0,
+          "why_uk": "Студент не платить, якщо допомагає один вечір на рік. Про студентський квиток не згадано.",
+          "evidence_fi": "kun he auttavat meitä yhtenä iltana vuodessa"
+        },
+        {
+          "id": "hold-lainaamo-q5",
+          "format": "single_choice",
+          "prompt_fi": "Mikä on lainaamon ongelma nyt?",
+          "options_fi": [
+            "Tavaroita häviää usein",
+            "Tavaroita menee rikki",
+            "Tavaroille ei ole tilaa"
+          ],
+          "correct_index": 2,
+          "why_uk": "Речей дарують стільки, що вони не вміщаються на полицях. Зник за три роки лише один ліхтарик.",
+          "evidence_fi": "etteivät ne mahdu hyllyille"
+        },
+        {
+          "id": "hold-lainaamo-q6",
+          "format": "single_choice",
+          "prompt_fi": "Mitä pitää tehdä, jos palautuspäivä on muuton aikana?",
+          "options_fi": [
+            "Palauttaa tavara ennen muuttoa",
+            "Palauttaa tavara muuton jälkeen",
+            "Soittaa ja sopia uusi päivä"
+          ],
+          "correct_index": 1,
+          "why_uk": "Річ можна повернути, коли прокат знову відкриється. Телефонувати не треба.",
+          "evidence_fi": "voit palauttaa sen, kun olemme taas auki"
+        }
+      ],
+      "training_only": true,
+      "official_yki": false,
+      "path": "assets/audio/held-out/hold-lainaamo.ogg",
+      "subtitles_path": "assets/audio/held-out/hold-lainaamo.vtt",
+      "transcript_path": "assets/audio/held-out/hold-lainaamo.txt",
+      "duration_seconds": 86.9,
+      "bytes": 406106,
+      "sha256": "570fccdd9228d29e92b340a124b45624a47ffa7ebe84f61f955d4dac68a8cdba",
+      "text_sha256": "d52a252d2961ac0a338b8ca569240498b857d14343bea3db34379ed9cf11e69e",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-varasto",
+        "content_hash": "sha256:a85a5e4281b2af7547b71b38ef4be90d231c56a9b39b506beaec2a54d7b4dd18"
+      }
+    }
+  ]
+}

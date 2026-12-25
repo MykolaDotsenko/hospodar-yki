@@ -115,7 +115,7 @@ test("a part's page: what is asked, what nobody knows, the exercises in turn wit
   await expect(facts).toContainText(text.unknown_uk);
   for (const s of text.sources) await expect(facts.locator(`a[href="${s.url}"]`)).toBeVisible();
   const steps = page.getByRole("list", { name: "Вправи цієї частини" }).getByRole("button");
-  await expect(steps).toHaveText([/Від завдання до тексту.*зроблено 0 з 12 · далі/s, /Фрази для листа.*зроблено 0 з 12/s, /Зв'язати думки.*зроблено 0 з 10/s, /Майстерня письма.*зроблено 0 з 37/s]);
+  await expect(steps).toHaveText([/Від завдання до тексту.*зроблено 0 з 12 · далі/s, /Фрази для листа.*зроблено 0 з 12/s, /Зв'язати думки.*зроблено 0 з 10/s, /Майстерня письма.*зроблено 0 з 47/s]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   expect(await serious(page)).toEqual([]);
 

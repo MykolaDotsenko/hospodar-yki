@@ -17,8 +17,8 @@ export function durationUk(seconds: number): string {
 export function sizeUk(bytes: number): string {
   const mb = Math.max(0, Number.isFinite(bytes) ? bytes : 0) / 1024 / 1024;
   const [value, unit] = mb >= 1024 ? [mb / 1024, "ГБ"] : [mb, "МБ"];
-  if (value > 0 && value < 0.05) return "менш як 0,1 МБ";
-  return `${new Intl.NumberFormat("uk", { maximumFractionDigits: value < 10 ? 1 : 0 }).format(value)} ${unit}`;
+  if (value > 0 && value < 0.05) return "менш як 0,1\u00a0МБ";
+  return `${new Intl.NumberFormat("uk", { maximumFractionDigits: value < 10 ? 1 : 0 }).format(value)}\u00a0${unit}`;
 }
 
 /** Ukrainian noun form for a count: forms = [one, few, many], e.g. ["питання", "питання", "питань"]. */
@@ -71,8 +71,8 @@ export function listUk(words: readonly string[]): string {
 export function checkDaysUk(days: readonly DueCheckDay[]): string {
   const what = (d: DueCheckDay) => listUk(d.areas.map(a => AREA_UK[a]));
   if (days.length === 0) return "";
-  if (days.length === 1) return `настав ${days[0]!.day}-й день після першої відповіді — ${what(days[0]!)}`;
-  return `настали дні перевірки після першої відповіді: ${days.map(d => `${d.day}-й — ${what(d)}`).join("; ")}`;
+  if (days.length === 1) return `настав ${days[0]!.day}-й день після початку практики — ${what(days[0]!)}`;
+  return `настали дні перевірки після початку практики: ${days.map(d => `${d.day}-й — ${what(d)}`).join("; ")}`;
 }
 
 /** Why this part of the exam now (domain skillTurn.ts). `first`: it stands first in the turn, so «найменше» is true of it. */

@@ -547,7 +547,7 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
       <p className="audio-label"><Icon name="listening" /> <span lang="fi">{lesson.title_fi}</span> · {v.synthetic ? "синтетичний голос, один диктор" : live ? live.voice_uk : "живий голос, один читець (літературний текст, не розмовна B1)"} · <span data-testid="audio-length">{durationUk(lesson.duration_seconds)}</span></p>
       {credit && <p className="muted">{credit.line_uk ? <UkWithFi text={credit.line_uk} /> : <>{video ? "Відео:" : "Читає"} {credit.credit}</>} · {credit.licence}{credit.source && <> · <a href={credit.source} target="_blank" rel="noopener noreferrer">джерело</a></>}</p>}
       {/* Media rules: before the answers a slower speed by any route is help, recorded durably first (setSpeed). */}
-      <TaskAudio context={mediaContext(s)} src={src!} audioRef={audioRef} onProblem={setRecProblem}
+      <TaskAudio keep context={mediaContext(s)} src={src!} audioRef={audioRef} onProblem={setRecProblem}
         {...(video ? { video: { poster: media.poster, captions: v.showTranscript ? media.subtitles : null }, label: `Відео: ${lesson.title_fi}` } : {})}
         hint={(s.phase === "listen" || s.phase === "questions") && !s.support.includes("transcript")
           ? `Зараз можна відкрити текст запису — кнопка «${video ? "Субтитри й текст" : "Показати текст"}» нижче; тоді відповіді збережуться з підтримкою, без оцінки.` : undefined}

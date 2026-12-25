@@ -195,7 +195,7 @@ test("the own 30 seconds: they start with the learner's own tap, end with a calm
   await expect(page.getByText(/^Запису немає/)).toBeVisible();                                        // no empty player
 });
 
-test("set phrases marked while looking back return the next day: asked from the meaning, compared by the learner, used in an own situation; ungraded", async ({ page }) => {
+test("set phrases marked while looking back return the next day to be understood and the day after to be said from the meaning; compared by the learner, ungraded", async ({ page }) => {
   test.setTimeout(75_000);                                                                            // a whole series and the next day: 11 s alone, 28 s measured on a machine shared by ten runs
   await page.clock.install({ time: new Date("2026-12-22T09:00:00") });
   await openSeries(page);
@@ -245,15 +245,31 @@ test("set phrases marked while looking back return the next day: asked from the 
   await expect(mine).toHaveCount(5);
   await expect(page.getByRole("list", { name: "Мої фрази" })).not.toContainText(fi);                    // the list shows meanings, never the answer
   await mine.filter({ hasText: uk }).click();
+  const answer = async (first: string, after: string) => {
+    await page.locator("#pr-first").fill(first);
+    await page.getByRole("button", { name: "Відповісти" }).click();
+    await expect(page.locator("main")).toContainText(after);
+    await page.getByRole("button", { name: "Те саме за змістом" }).click();
+    await page.getByRole("button", { name: "Далі", exact: true }).click();
+    await page.locator("#pr-transfer").fill("Uusi lause omasta elämästä.");
+    await page.getByRole("button", { name: "Зберегти й завершити" }).click();
+    await expect(page.getByText(/Наступне повторення — через/)).toBeVisible();
+  };
+  await expect(page.locator("main")).toContainText(fi);                                                // first understood: the phrase is shown, its meaning is not
+  await expect(page.locator("main")).not.toContainText(uk);
+  await expect(page.locator("#pr-first")).toHaveAttribute("lang", "uk");
+  await expect(page.getByText("Наступного повторення скажеш її фінською сам(а).")).toBeVisible();
+  expect(await serious(page)).toEqual([]);
+  await answer("моє пояснення", uk);
+
+  await page.clock.setFixedTime(new Date("2026-12-24T09:00:00"));
+  await page.reload();
+  await openTile(page, "nav-practice");
+  await page.getByTestId("my-phrases").click();
+  await mine.filter({ hasText: uk }).click();
+  await expect(page.locator("main")).toContainText(uk);                                                // then said: the meaning is shown, the phrase is not
   await expect(page.locator("main")).not.toContainText(fi);
-  await page.locator("#pr-first").fill("Oma lause");
-  await page.getByRole("button", { name: "Відповісти" }).click();
-  await expect(page.locator("main")).toContainText(fi);
-  await page.getByRole("button", { name: "Те саме за змістом" }).click();
-  await page.getByRole("button", { name: "Далі", exact: true }).click();
-  await page.locator("#pr-transfer").fill("Uusi lause omasta elämästä.");
-  await page.getByRole("button", { name: "Зберегти й завершити" }).click();
-  await expect(page.getByText(/Наступне повторення — через/)).toBeVisible();
+  await answer("Oma lause", fi);
   const kept = await stored(page);
   expect(kept).toContain('"taskId":"ph-act-');
   expect(kept).not.toContain('"status":"scored"');

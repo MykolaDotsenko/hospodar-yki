@@ -28,8 +28,8 @@ def main():
         prev=count
     check(raw[0]["Hakusana"]=="olla","Unexpected first lemma, check version")
     chunks=load("knowledge/dictionaries/b1/contextual-chunks-v1.json")
-    check(len(chunks["items"])==chunks["counts"]["total"]==132,"Wrong chunk count")
-    check(sum(chunks["counts"]["themes"].values())==132,"Wrong theme sum")
+    check(len(chunks["items"])==chunks["counts"]["total"]==204,"Wrong chunk count")
+    check(sum(chunks["counts"]["themes"].values())==204,"Wrong theme sum")
     ids=set()
     for x in chunks["items"]:
         check(x["id"] not in ids,"Duplicate chunk "+x["id"]); ids.add(x["id"])
@@ -63,10 +63,10 @@ def main():
                 check(bool(q["model_answer_fi"]),"Missing open answer "+q["id"])
             else: raise AssertionError("Unknown Q type "+q["id"])
     dialogs=load("learning/exercises/b1/contextual/dialogues-v1.json")
-    check(len(dialogs["items"])==dialogs["count_dialogues"]==18,"Wrong dialogues count")
+    check(len(dialogs["items"])==dialogs["count_dialogues"]==20,"Wrong dialogues count")
     routes=[r for d in dialogs["items"] for r in [d]+([d["fork"]["other"]] if "fork" in d else [])]
-    check(dialogs["count_turns"]==sum(len(r["turns"]) for r in routes)==180,"Wrong dialogue stats (turns)")
-    check(dialogs["count_questions"]==len({q["id"] for r in routes for q in r["questions"]})==45,"Wrong dialogue stats (questions)")
+    check(dialogs["count_turns"]==sum(len(r["turns"]) for r in routes)==196,"Wrong dialogue stats (turns)")
+    check(dialogs["count_questions"]==len({q["id"] for r in routes for q in r["questions"]})==49,"Wrong dialogue stats (questions)")
     check(sum("fork" in d for d in dialogs["items"])==9,"Nine dialogues with the learner's decision expected")
     for row in dialogs["items"]:
         check(row["id"] not in ids,"Duplicate dialogue "+row["id"]);ids.add(row["id"])

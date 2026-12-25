@@ -151,3 +151,43 @@ test("UIO-06 outer cases: a place task in -lla/-lta/-lle gets a platform, not a 
   await page.getByRole("button", { name: "Далі: нова ситуація" }).click();
   await expect(page.locator(".location-scheme")).toHaveCount(0);                          // the new situation hides it (R7-06)
 });
+
+test("SENS-08 one short motion on the learner's press: a mark goes into the place once, or out of it, and is gone; nothing moves by itself, and the still picture, words and table are the same without it — no button with reduced motion, in the calm view or where nothing moves", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("./");
+  await openLearn(page);
+  await page.getByLabel("Впиши пропущену форму фінською").fill("kirjastoon");
+  await page.getByRole("button", { name: "Перевірити" }).click();
+  const scheme = page.locator("details.location-scheme"), mark = scheme.locator("[data-traveller]"), show = scheme.getByRole("button", { name: "Показати рух" });
+  await scheme.locator("summary").click();
+  await expect(show).toBeVisible();
+  const running = () => page.evaluate(() => document.getAnimations().filter(a => a.playState === "running" && (a.effect as KeyframeEffect).target instanceof SVGElement).length);
+  expect(await running()).toBe(0);                                                        // nothing moves by itself
+  const words = await scheme.innerText(), still = await scheme.locator("svg").innerHTML();
+  const box = () => mark.evaluate(e => e.getBoundingClientRect().x);
+  await show.click();
+  await show.click();                                                                     // a double press: one mark, from the start
+  await expect(mark).toHaveCount(1);
+  const start = await box();
+  await expect.poll(box).toBeGreaterThan(start + 20);                                     // into the place, from the left
+  await expect(mark).toHaveCount(0);                                                      // once, then only the still picture
+  expect(await scheme.locator("svg").innerHTML()).toBe(still);
+  expect(await scheme.innerText()).toBe(words);
+  await page.getByRole("button", { name: /звідки\?/ }).click();
+  await show.focus();
+  await page.keyboard.press("Enter");
+  await expect(mark).toHaveCount(1);
+  await expect(mark).toHaveCount(0);
+  await expect(show).toBeFocused();
+  await page.getByRole("button", { name: /^де\?/ }).click();
+  await expect(show).toHaveCount(0);                                                      // «де» — nothing goes anywhere
+  await page.getByRole("button", { name: /куди\?/ }).click();
+  await page.getByRole("button", { name: "Спокійний режим" }).click();
+  await expect(show).toHaveCount(0);
+  await page.getByRole("button", { name: "Спокійний режим" }).click();
+  await expect(show).toBeVisible();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.getByRole("button", { name: /звідки\?/ }).click();
+  await expect(show).toHaveCount(0);
+  await expect(page.getByRole("img", { name: /mistä\? звідки\?/ })).toBeVisible();
+});

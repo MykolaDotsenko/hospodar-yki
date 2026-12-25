@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "created_at": "2026-12-22",
-  "type": "original_b1_listening_synthetic",
-  "purpose": "Long listening lessons of the course places that had none at B1+ (identity, housing, work). LEARN only, never an EXAM item; the same shape as lessons.json.",
+  "type": "original_learn_listening_synthetic",
+  "purpose": "Listening lessons of the course places that had none at a stage: B1+ (identity, housing, work), the nine places at A2.1 and four at B2.1. LEARN only, never an EXAM item; the same shape as lessons.json.",
   "render": "scripts/render_course_listening.py",
   "limits": "One synthetic voice; nobody has listened to these files. Levels are the authors' grading, not calibrated on learners.",
   "lessons": [
@@ -280,6 +280,1036 @@
         "schema": "hospodar-editor-check-v1",
         "round": "2026-12-25-kysymykset",
         "content_hash": "sha256:42ad8a0a4cb02138a72836701a0deb6ad091747fc48e32ac302021069b79ab81"
+      }
+    },
+    {
+      "id": "a21-tarja",
+      "title_fi": "Naapurin terveiset",
+      "topic": "identity",
+      "level_target": "A2.1",
+      "material_type": "original_situational_listening",
+      "narrators_type": "single_finnish_tts",
+      "segments_fi": [
+        "Hei, minä olen Tarja ja asun samassa talossa kuin sinä.",
+        "Olen kotoisin Oulusta, mutta olen asunut täällä jo kymmenen vuotta.",
+        "Työskentelen päiväkodissa. Pidän työstäni, koska lapset ovat iloisia.",
+        "Minulla on koira. Sen nimi on Musti, ja se on vielä nuori.",
+        "Aamulla kävelen Mustin kanssa puistossa ennen töitä.",
+        "Illalla luen tai katson televisiota. Viikonloppuna leivon usein pullaa.",
+        "Tule joskus kahville! Asun toisessa kerroksessa, ja ovessa lukee Virtanen."
+      ],
+      "word_count": 66,
+      "questions": [
+        {
+          "id": "a21-tarja-q1",
+          "format": "single_choice",
+          "prompt_fi": "Missä Tarja on töissä?",
+          "options_fi": [
+            "Päiväkodissa",
+            "Koulussa",
+            "Kahvilassa"
+          ],
+          "correct_index": 0,
+          "why_uk": "Тар'я працює в дитячому садку: «päiväkoti». Каву згадано лише в запрошенні.",
+          "evidence_fi": "Työskentelen päiväkodissa"
+        },
+        {
+          "id": "a21-tarja-q2",
+          "format": "single_choice",
+          "prompt_fi": "Milloin Tarja käy puistossa?",
+          "options_fi": [
+            "Töiden jälkeen",
+            "Ennen töitä",
+            "Viikonloppuna"
+          ],
+          "correct_index": 1,
+          "why_uk": "«Ennen töitä» – перед роботою, зранку.",
+          "evidence_fi": "puistossa ennen töitä"
+        },
+        {
+          "id": "a21-tarja-q3",
+          "format": "single_choice",
+          "prompt_fi": "Mitä Tarja tekee usein viikonloppuna?",
+          "options_fi": [
+            "Hän katsoo televisiota.",
+            "Hän lukee kirjoja.",
+            "Hän leipoo pullaa."
+          ],
+          "correct_index": 2,
+          "why_uk": "Читає й дивиться телевізор Тар'я ввечері, а на вихідних пече булочки.",
+          "evidence_fi": "Viikonloppuna leivon usein pullaa"
+        }
+      ],
+      "training_only": true,
+      "official_yki": false,
+      "teacher_review": "pending",
+      "path": "assets/audio/long/b1/a21-tarja.ogg",
+      "subtitles_path": "assets/audio/long/b1/a21-tarja.vtt",
+      "transcript_path": "assets/audio/long/b1/a21-tarja.txt",
+      "duration_seconds": 37.67,
+      "bytes": 168103,
+      "sha256": "667cddda2afe2134dba4d661b63ab0f154c21c9964040cf330546f6f5fb46b70",
+      "text_sha256": "5f48700b40d81262ed68cd033c642bea44916974cd1a40fcc10b5fca11efdd73",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:74af03756be1a652d07926574d736fd135a5222d15727d9e177269ebbb68027a"
+      }
+    },
+    {
+      "id": "a21-huoltomies",
+      "title_fi": "Viesti huoltomieheltä",
+      "topic": "housing",
+      "level_target": "A2.1",
+      "material_type": "original_situational_listening",
+      "narrators_type": "single_finnish_tts",
+      "segments_fi": [
+        "Hei, täällä on Jari huollosta.",
+        "Soitan, koska teidän suihkunne on rikki.",
+        "Voin tulla huomenna, siis keskiviikkona.",
+        "Tulen aamulla yhdeksän ja kymmenen välillä.",
+        "Jos kukaan ei ole kotona, voin käyttää yleisavainta.",
+        "Ottakaa pyyhkeet ja matto pois kylpyhuoneesta.",
+        "Työ kestää noin puoli tuntia, eikä se maksa teille mitään.",
+        "Jos aika ei sovi, soittakaa minulle tänään ennen neljää. Kiitos, hei!"
+      ],
+      "word_count": 57,
+      "questions": [
+        {
+          "id": "a21-huoltomies-q1",
+          "format": "single_choice",
+          "prompt_fi": "Mikä asunnossa on rikki?",
+          "options_fi": [
+            "Ovi",
+            "Suihku",
+            "Pesukone"
+          ],
+          "correct_index": 1,
+          "why_uk": "Зламався душ: «suihku».",
+          "evidence_fi": "teidän suihkunne on rikki"
+        },
+        {
+          "id": "a21-huoltomies-q2",
+          "format": "single_choice",
+          "prompt_fi": "Milloin Jari tulee?",
+          "options_fi": [
+            "Tänään ennen neljää",
+            "Huomenna iltapäivällä",
+            "Huomenna aamulla"
+          ],
+          "correct_index": 2,
+          "why_uk": "Ярі прийде завтра зранку, між дев'ятою й десятою. Сьогодні до четвертої треба зателефонувати, якщо час не підходить.",
+          "evidence_fi": "Voin tulla huomenna"
+        },
+        {
+          "id": "a21-huoltomies-q3",
+          "format": "single_choice",
+          "prompt_fi": "Mitä kylpyhuoneesta pitää ottaa pois?",
+          "options_fi": [
+            "Pyyhkeet ja matto",
+            "Shampoot ja saippua",
+            "Vaatteet ja kengät"
+          ],
+          "correct_index": 0,
+          "why_uk": "Майстер просить забрати рушники й килимок.",
+          "evidence_fi": "Ottakaa pyyhkeet ja matto pois"
+        }
+      ],
+      "training_only": true,
+      "official_yki": false,
+      "teacher_review": "pending",
+      "path": "assets/audio/long/b1/a21-huoltomies.ogg",
+      "subtitles_path": "assets/audio/long/b1/a21-huoltomies.vtt",
+      "transcript_path": "assets/audio/long/b1/a21-huoltomies.txt",
+      "duration_seconds": 33.54,
+      "bytes": 149849,
+      "sha256": "623e8b0469d510da9027fb933f2b1a2c02e499e827d1304c594719e0fd62bad4",
+      "text_sha256": "9ed3cbc6f0365a600c17d7e8be81f0c9eb5ef5b715a1c43863aaf49620d8a219",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:1850c78f1c998249a61b1a23afc4409b652fcbc9ca9b62cb7de99124de9bb1b2"
+      }
+    },
+    {
+      "id": "a21-tarjoukset",
+      "title_fi": "Tarjoukset ruokakaupassa",
+      "topic": "services",
+      "level_target": "A2.1",
+      "material_type": "original_situational_listening",
+      "narrators_type": "single_finnish_tts",
+      "segments_fi": [
+        "Hyvät asiakkaat! Tervetuloa ostoksille.",
+        "Tänään banaanit ovat halpoja: kilo maksaa vain yhden euron.",
+        "Leipä tulee suoraan uunista ja on vielä lämmintä. Löydät sen kaupan takaosasta.",
+        "Kahvipaketti maksaa kolme euroa, mutta voit ostaa enintään kaksi pakettia.",
+        "Maito ja juusto ovat nyt uudessa paikassa, kassojen lähellä.",
+        "Kauppa menee tänään kiinni jo kello kuusi, koska huomenna on juhlapäivä.",
+        "Huomenna kauppa ei ole auki. Hyvää päivänjatkoa!"
+      ],
+      "word_count": 62,
+      "questions": [
+        {
+          "id": "a21-tarjoukset-q1",
+          "format": "single_choice",
+          "prompt_fi": "Kuinka monta kahvipakettia saa ostaa?",
+          "options_fi": [
+            "Yhden",
+            "Kaksi",
+            "Kolme"
+          ],
+          "correct_index": 1,
+          "why_uk": "«Enintään kaksi» – щонайбільше дві. Три – це ціна в євро.",
+          "evidence_fi": "enintään kaksi pakettia"
+        },
+        {
+          "id": "a21-tarjoukset-q2",
+          "format": "single_choice",
+          "prompt_fi": "Missä maito on nyt?",
+          "options_fi": [
+            "Kaupan takaosassa",
+            "Leivän vieressä",
+            "Lähellä kassoja"
+          ],
+          "correct_index": 2,
+          "why_uk": "Молоко й сир тепер біля кас, а в кінці магазину – хліб.",
+          "evidence_fi": "kassojen lähellä"
+        },
+        {
+          "id": "a21-tarjoukset-q3",
+          "format": "single_choice",
+          "prompt_fi": "Miksi kauppa on huomenna kiinni?",
+          "options_fi": [
+            "Huomenna on juhlapäivä.",
+            "Kauppa muuttaa.",
+            "Huomenna on sunnuntai."
+          ],
+          "correct_index": 0,
+          "why_uk": "Завтра святковий день: «juhlapäivä». Про неділю чи переїзд не сказано.",
+          "evidence_fi": "koska huomenna on juhlapäivä"
+        }
+      ],
+      "training_only": true,
+      "official_yki": false,
+      "teacher_review": "pending",
+      "path": "assets/audio/long/b1/a21-tarjoukset.ogg",
+      "subtitles_path": "assets/audio/long/b1/a21-tarjoukset.vtt",
+      "transcript_path": "assets/audio/long/b1/a21-tarjoukset.txt",
+      "duration_seconds": 37.27,
+      "bytes": 165783,
+      "sha256": "fff572789a1f5ec5ca389696257198063e351d8e79f1e1a295b956734bf49fb7",
+      "text_sha256": "3074c25418a3ebb4444cba385ca103a5121e9d1f5c8854971584d0a9a5487de7",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:3870acaade53d0873404b1aa4edb85bc82d0d08ea4dad075fcc6291c1fa1228b"
+      }
+    },
+    {
+      "id": "a21-perhepaiva",
+      "title_fi": "Perhepäivä museossa",
+      "topic": "culture",
+      "level_target": "A2.1",
+      "material_type": "original_situational_listening",
+      "narrators_type": "single_finnish_tts",
+      "segments_fi": [
+        "Hei, tämä on viesti kaupungin museosta.",
+        "Sunnuntaina meillä on perhepäivä.",
+        "Museo on auki kymmenestä neljään.",
+        "Lapset voivat maalata ja pelata vanhoja pelejä.",
+        "Kello yksi opas kertoo kaupungin historiasta helpolla suomella.",
+        "Lapset pääsevät sisään ilmaiseksi, ja aikuisen lippu maksaa viisi euroa.",
+        "Museossa on myös kahvila, ja siellä voi syödä omia eväitä.",
+        "Paikkoja ei voi varata, joten tule ajoissa!"
+      ],
+      "word_count": 57,
+      "questions": [
+        {
+          "id": "a21-perhepaiva-q1",
+          "format": "single_choice",
+          "prompt_fi": "Mitä tapahtuu kello yksi?",
+          "options_fi": [
+            "Lapset alkavat maalata.",
+            "Kahvila avataan.",
+            "Opas kertoo historiasta."
+          ],
+          "correct_index": 2,
+          "why_uk": "О першій екскурсовод розповідає про історію міста.",
+          "evidence_fi": "Kello yksi opas kertoo"
+        },
+        {
+          "id": "a21-perhepaiva-q2",
+          "format": "single_choice",
+          "prompt_fi": "Paljonko aikuisen lippu maksaa?",
+          "options_fi": [
+            "Viisi euroa",
+            "Neljä euroa",
+            "Ei mitään"
+          ],
+          "correct_index": 0,
+          "why_uk": "Безкоштовно заходять діти, а квиток для дорослих коштує п'ять євро.",
+          "evidence_fi": "aikuisen lippu maksaa viisi euroa"
+        },
+        {
+          "id": "a21-perhepaiva-q3",
+          "format": "single_choice",
+          "prompt_fi": "Mitä kahvilassa saa tehdä?",
+          "options_fi": [
+            "Pelata uusia pelejä",
+            "Syödä omaa ruokaa",
+            "Varata paikan juhlille"
+          ],
+          "correct_index": 1,
+          "why_uk": "«Omia eväitä» – власну їжу, взяту з дому.",
+          "evidence_fi": "siellä voi syödä omia eväitä"
+        }
+      ],
+      "training_only": true,
+      "official_yki": false,
+      "teacher_review": "pending",
+      "path": "assets/audio/long/b1/a21-perhepaiva.ogg",
+      "subtitles_path": "assets/audio/long/b1/a21-perhepaiva.vtt",
+      "transcript_path": "assets/audio/long/b1/a21-perhepaiva.txt",
+      "duration_seconds": 35.31,
+      "bytes": 159471,
+      "sha256": "4b1790ddf73e3c261ff20b6e81f4e378d932042e9fefa8461612a9856b9a57b1",
+      "text_sha256": "f368f9d2dc04e77e20791f6e645a32abccf6c20b8d18df2fea08b117e1b5460d",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:dedb29c54d9d531cbfdf350c74aacdee00d46abff041578661d4ed27d0abf75f"
+      }
+    },
+    {
+      "id": "a21-juna-ouluun",
+      "title_fi": "Juna Ouluun",
+      "topic": "travel",
+      "level_target": "A2.1",
+      "material_type": "original_situational_listening",
+      "narrators_type": "single_finnish_tts",
+      "segments_fi": [
+        "Hyvät matkustajat! Juna Ouluun lähtee tänään raiteelta kolme, ei raiteelta yksi.",
+        "Juna on kymmenen minuuttia myöhässä. Uusi lähtöaika on puoli kaksi.",
+        "Ravintola on junan keskellä. Sieltä voi ostaa kahvia ja lämmintä ruokaa.",
+        "Lastenvaunujen paikat ovat vaunussa kaksi.",
+        "Polkupyöriä ei voi ottaa tähän junaan.",
+        "Muistakaa ottaa kaikki laukut mukaan, kun lähdette junasta.",
+        "Hyvää matkaa!"
+      ],
+      "word_count": 53,
+      "questions": [
+        {
+          "id": "a21-juna-ouluun-q1",
+          "format": "single_choice",
+          "prompt_fi": "Miltä raiteelta juna lähtee?",
+          "options_fi": [
+            "Raiteelta kolme",
+            "Raiteelta kaksi",
+            "Raiteelta yksi"
+          ],
+          "correct_index": 0,
+          "why_uk": "Сьогодні потяг вирушає з третьої колії, а не з першої. Два – це номер вагона.",
+          "evidence_fi": "raiteelta kolme, ei raiteelta yksi"
+        },
+        {
+          "id": "a21-juna-ouluun-q2",
+          "format": "single_choice",
+          "prompt_fi": "Mitä junaan ei voi ottaa?",
+          "options_fi": [
+            "Lastenvaunuja",
+            "Isoa laukkua",
+            "Polkupyörää"
+          ],
+          "correct_index": 2,
+          "why_uk": "З велосипедом сісти не можна. Для дитячих візків місця є.",
+          "evidence_fi": "Polkupyöriä ei voi ottaa"
+        },
+        {
+          "id": "a21-juna-ouluun-q3",
+          "format": "single_choice",
+          "prompt_fi": "Milloin juna lähtee?",
+          "options_fi": [
+            "Kello yksi",
+            "Puoli kaksi",
+            "Puoli kolme"
+          ],
+          "correct_index": 1,
+          "why_uk": "«Puoli kaksi» – пів на другу, тобто 13.30.",
+          "evidence_fi": "Uusi lähtöaika on puoli kaksi"
+        }
+      ],
+      "training_only": true,
+      "official_yki": false,
+      "teacher_review": "pending",
+      "path": "assets/audio/long/b1/a21-juna-ouluun.ogg",
+      "subtitles_path": "assets/audio/long/b1/a21-juna-ouluun.vtt",
+      "transcript_path": "assets/audio/long/b1/a21-juna-ouluun.txt",
+      "duration_seconds": 33.38,
+      "bytes": 147184,
+      "sha256": "e9bce45ff2d4df9e66e4e09f8e5fbc6e0f4a653c6e7bbe1f08a3b8d97c0a2afe",
+      "text_sha256": "2b5df4dab9604b9bbde551979ca1e1b8b3b1b5abb084018f9c9678387a61348e",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:dc471325641a3aba6f3b9dc89c7edfdfac83d429976659503b34f991589dfedb"
+      }
+    },
+    {
+      "id": "a21-uusi-laakariaika",
+      "title_fi": "Uusi lääkäriaika",
+      "topic": "health",
+      "level_target": "A2.1",
+      "material_type": "original_situational_listening",
+      "narrators_type": "single_finnish_tts",
+      "segments_fi": [
+        "Hei, soitan terveysasemalta.",
+        "Teillä on torstaina lääkäriaika, mutta lääkäri on sairas.",
+        "Siksi aika pitää siirtää.",
+        "Uusi aika on ensi maanantaina kello puoli yhdeksän.",
+        "Menkää ensin laboratorioon. Se on pohjakerroksessa.",
+        "Älkää syökö mitään ennen verikoetta. Vettä saa juoda.",
+        "Lääkärin huone on numero kaksitoista.",
+        "Jos maanantai ei sovi, soittakaa meille huomenna. Kuulemiin!"
+      ],
+      "word_count": 50,
+      "questions": [
+        {
+          "id": "a21-uusi-laakariaika-q1",
+          "format": "single_choice",
+          "prompt_fi": "Miksi aika muuttuu?",
+          "options_fi": [
+            "Laboratorio on kiinni.",
+            "Lääkäri on sairas.",
+            "Potilas on töissä."
+          ],
+          "correct_index": 1,
+          "why_uk": "Лікар (лікарка) хворіє, тому прийом переносять.",
+          "evidence_fi": "lääkäri on sairas"
+        },
+        {
+          "id": "a21-uusi-laakariaika-q2",
+          "format": "single_choice",
+          "prompt_fi": "Mitä ennen verikoetta saa tehdä?",
+          "options_fi": [
+            "Juoda vettä",
+            "Juoda kahvia",
+            "Syödä aamiaista"
+          ],
+          "correct_index": 0,
+          "why_uk": "Їсти не можна, але воду пити дозволено.",
+          "evidence_fi": "Vettä saa juoda"
+        },
+        {
+          "id": "a21-uusi-laakariaika-q3",
+          "format": "single_choice",
+          "prompt_fi": "Mihin pitää mennä ensin?",
+          "options_fi": [
+            "Lääkärin huoneeseen",
+            "Apteekkiin",
+            "Laboratorioon"
+          ],
+          "correct_index": 2,
+          "why_uk": "Спершу лабораторія, вона на найнижчому поверсі. Кімната дванадцять – потім.",
+          "evidence_fi": "Menkää ensin laboratorioon"
+        }
+      ],
+      "training_only": true,
+      "official_yki": false,
+      "teacher_review": "pending",
+      "path": "assets/audio/long/b1/a21-uusi-laakariaika.ogg",
+      "subtitles_path": "assets/audio/long/b1/a21-uusi-laakariaika.vtt",
+      "transcript_path": "assets/audio/long/b1/a21-uusi-laakariaika.txt",
+      "duration_seconds": 35.4,
+      "bytes": 154293,
+      "sha256": "83af70c6eedbba2318b42b7944b8c843885f9c539d73cefec9d87e6ffc47a7a4",
+      "text_sha256": "215708f2125b0bb6e34a86d02a262ef5f474aeb8cd45b29b0b55b62069f91de3",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:9cc82c92c852785cccd93ee1eeb01c34f5de70a72ff5c8b10f432a18566b71e7"
+      }
+    },
+    {
+      "id": "a21-sarin-vuoro",
+      "title_fi": "Sarin työvuoro",
+      "topic": "work",
+      "level_target": "A2.1",
+      "material_type": "original_situational_listening",
+      "narrators_type": "single_finnish_tts",
+      "segments_fi": [
+        "Moi, Sari täällä!",
+        "Olen tänään kipeä enkä voi tulla töihin.",
+        "Voitko sinä tehdä minun vuoroni? Se alkaa kello neljä ja loppuu kello kahdeksan.",
+        "Siivoa ensin luokat ja sitten käytävä.",
+        "Avaimet ovat kahvihuoneessa, sinisessä kaapissa.",
+        "Vie roskat ulos ja sammuta lopuksi valot.",
+        "Minä voin tehdä sinun vuorosi lauantaina.",
+        "Soita minulle pian, jos tämä sopii. Kiitos!"
+      ],
+      "word_count": 54,
+      "questions": [
+        {
+          "id": "a21-sarin-vuoro-q1",
+          "format": "single_choice",
+          "prompt_fi": "Mitä Sari pyytää?",
+          "options_fi": [
+            "Soittamaan heti pomolle",
+            "Tuomaan avaimet töihin",
+            "Tekemään hänen vuoronsa"
+          ],
+          "correct_index": 2,
+          "why_uk": "Сарі хворіє й просить тебе взяти цю зміну. Ключі вже на місці, а подзвонити треба Сарі, а не керівникові.",
+          "evidence_fi": "Voitko sinä tehdä minun vuoroni?"
+        },
+        {
+          "id": "a21-sarin-vuoro-q2",
+          "format": "single_choice",
+          "prompt_fi": "Missä avaimet ovat?",
+          "options_fi": [
+            "Luokassa",
+            "Kaapissa",
+            "Käytävällä"
+          ],
+          "correct_index": 1,
+          "why_uk": "Ключі в синій шафі, у кімнаті для перерв («kahvihuone»).",
+          "evidence_fi": "sinisessä kaapissa"
+        },
+        {
+          "id": "a21-sarin-vuoro-q3",
+          "format": "single_choice",
+          "prompt_fi": "Mitä tehdään viimeiseksi?",
+          "options_fi": [
+            "Sammutetaan valot.",
+            "Siivotaan luokat.",
+            "Viedään roskat."
+          ],
+          "correct_index": 0,
+          "why_uk": "«Lopuksi» – наприкінці: світло вимикають після всього.",
+          "evidence_fi": "sammuta lopuksi valot"
+        }
+      ],
+      "training_only": true,
+      "official_yki": false,
+      "teacher_review": "pending",
+      "path": "assets/audio/long/b1/a21-sarin-vuoro.ogg",
+      "subtitles_path": "assets/audio/long/b1/a21-sarin-vuoro.vtt",
+      "transcript_path": "assets/audio/long/b1/a21-sarin-vuoro.txt",
+      "duration_seconds": 31.62,
+      "bytes": 137156,
+      "sha256": "26a113df6730372f516c9645ea1835481f353e646d26b053cc507df5943c1e61",
+      "text_sha256": "0aae2f50113d7fcb53d65618e14e898d9b9a2caf1fb5181a50f05202859cc428",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:61f912535b11ba483ef054d9a70d6d384008f97e334aea257a05c9319f1190b2"
+      }
+    },
+    {
+      "id": "a21-viikonlopun-saa",
+      "title_fi": "Viikonlopun sää",
+      "topic": "environment",
+      "level_target": "A2.1",
+      "material_type": "original_situational_listening",
+      "narrators_type": "single_finnish_tts",
+      "segments_fi": [
+        "Hyvää iltaa! Tässä on viikonlopun sää.",
+        "Lauantaina aurinko paistaa koko maassa.",
+        "Etelässä on lämmintä, kaksikymmentä astetta, mutta pohjoisessa vain kymmenen.",
+        "Illalla merellä tuulee kovaa, joten älä lähde silloin veneellä.",
+        "Sunnuntaiaamuna lännessä alkaa sataa.",
+        "Itään sade tulee vasta illalla.",
+        "Maanantaina ei enää sada, mutta ilma on vähän viileämpi."
+      ],
+      "word_count": 47,
+      "questions": [
+        {
+          "id": "a21-viikonlopun-saa-q1",
+          "format": "single_choice",
+          "prompt_fi": "Millainen sää on lauantaina?",
+          "options_fi": [
+            "Aurinkoinen",
+            "Sateinen",
+            "Pilvinen"
+          ],
+          "correct_index": 0,
+          "why_uk": "У суботу сонце світить по всій країні.",
+          "evidence_fi": "Lauantaina aurinko paistaa"
+        },
+        {
+          "id": "a21-viikonlopun-saa-q2",
+          "format": "single_choice",
+          "prompt_fi": "Missä sunnuntaina sataa ensin?",
+          "options_fi": [
+            "Etelässä",
+            "Idässä",
+            "Lännessä"
+          ],
+          "correct_index": 2,
+          "why_uk": "Зранку дощ починається на заході, а на схід доходить лише ввечері.",
+          "evidence_fi": "Sunnuntaiaamuna lännessä alkaa sataa"
+        },
+        {
+          "id": "a21-viikonlopun-saa-q3",
+          "format": "single_choice",
+          "prompt_fi": "Mikä muuttuu maanantaina?",
+          "options_fi": [
+            "Merellä tuulee.",
+            "Ilma viilenee.",
+            "Sade alkaa."
+          ],
+          "correct_index": 1,
+          "why_uk": "У понеділок дощу вже немає, але стає прохолодніше.",
+          "evidence_fi": "ilma on vähän viileämpi"
+        }
+      ],
+      "training_only": true,
+      "official_yki": false,
+      "teacher_review": "pending",
+      "path": "assets/audio/long/b1/a21-viikonlopun-saa.ogg",
+      "subtitles_path": "assets/audio/long/b1/a21-viikonlopun-saa.vtt",
+      "transcript_path": "assets/audio/long/b1/a21-viikonlopun-saa.txt",
+      "duration_seconds": 29.67,
+      "bytes": 133394,
+      "sha256": "bae15b154ef866327db094138cdf9b1ba6f70f0965e1f546fd76d64ea501372e",
+      "text_sha256": "13f1bf19ade193500719d517d22e4c90e2cc4364ac2de02e6e44a5c962ffa542",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:91cba59dca9c688bab9c11ea55523abdc1c4ed20495a062cddf91e45c2a6b838"
+      }
+    },
+    {
+      "id": "a21-henkilokortti",
+      "title_fi": "Huomenna poliisiasemalle",
+      "topic": "society",
+      "level_target": "A2.1",
+      "material_type": "original_situational_listening",
+      "narrators_type": "single_finnish_tts",
+      "segments_fi": [
+        "Hei, Marko täällä! Muista, että huomenna haet henkilökorttia.",
+        "Sinulla on aika poliisiasemalla kello kaksi.",
+        "Tarvitset passin ja uuden valokuvan.",
+        "Kuvan voit ottaa kauppakeskuksessa. Se maksaa noin viisitoista euroa.",
+        "Minä tulen mukaan ja autan, jos et ymmärrä jotain.",
+        "Tavataan puoli kaksi poliisiaseman edessä.",
+        "Korttia et saa heti, vaan vasta parin viikon päästä. Nähdään!"
+      ],
+      "word_count": 52,
+      "questions": [
+        {
+          "id": "a21-henkilokortti-q1",
+          "format": "single_choice",
+          "prompt_fi": "Mitä pitää ottaa mukaan?",
+          "options_fi": [
+            "Lomake ja kuva",
+            "Passi ja kuva",
+            "Passi ja kirje"
+          ],
+          "correct_index": 1,
+          "why_uk": "Потрібні паспорт і нове фото. Про бланк чи лист Марко не згадує.",
+          "evidence_fi": "Tarvitset passin ja uuden valokuvan"
+        },
+        {
+          "id": "a21-henkilokortti-q2",
+          "format": "single_choice",
+          "prompt_fi": "Milloin ystävät tapaavat?",
+          "options_fi": [
+            "Kello kaksi",
+            "Puoli kolme",
+            "Puoli kaksi"
+          ],
+          "correct_index": 2,
+          "why_uk": "Зустріч о пів на другу, а на другу призначено час у поліції.",
+          "evidence_fi": "Tavataan puoli kaksi"
+        },
+        {
+          "id": "a21-henkilokortti-q3",
+          "format": "single_choice",
+          "prompt_fi": "Milloin kortin saa?",
+          "options_fi": [
+            "Parin viikon päästä",
+            "Samana päivänä",
+            "Seuraavana päivänä"
+          ],
+          "correct_index": 0,
+          "why_uk": "Картку дають не одразу, а через тижні два.",
+          "evidence_fi": "vasta parin viikon päästä"
+        }
+      ],
+      "training_only": true,
+      "official_yki": false,
+      "teacher_review": "pending",
+      "path": "assets/audio/long/b1/a21-henkilokortti.ogg",
+      "subtitles_path": "assets/audio/long/b1/a21-henkilokortti.vtt",
+      "transcript_path": "assets/audio/long/b1/a21-henkilokortti.txt",
+      "duration_seconds": 32.52,
+      "bytes": 141692,
+      "sha256": "0dfe5f9b7c52c17cc0dd7e7589466eeba735265df78f6c11c6a7a4e894685080",
+      "text_sha256": "a2524d8b9ae3ba102d0f7aac09b818b3b8ae5486ec1d7398b4421bd066e75bdd",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:313dc45223af10edbed80213340f5be46df70e03a9e34aa802198f9ae7fa55f5"
+      }
+    },
+    {
+      "id": "b21-saunavuoro",
+      "title_fi": "Kenen saunavuoro?",
+      "topic": "housing",
+      "level_target": "B2.1",
+      "material_type": "original_situational_listening",
+      "narrators_type": "single_finnish_tts",
+      "segments_fi": [
+        "Meidän taloyhtiössämme saunavuorot ovat perintö menneiltä vuosikymmeniltä. Parhaat vuorot, perjantain ja lauantain illat, ovat samoilla perheillä vuodesta toiseen, ja uudet asukkaat saavat tyytyä tiistain iltapäivään.",
+        "Kun muutin taloon, en osannut paheksua järjestelyä. Ajattelin, että näin täällä vain tehdään.",
+        "Asia nousi esiin vasta viime syksynä, kun eräs nuori pariskunta ehdotti, että vuorot arvottaisiin joka vuosi uudelleen. Kokouksessa syntyi hiljaisuus, jollaista en ollut ennen kuullut.",
+        "Lopulta talon vanhin asukas pyysi puheenvuoron. Odotin hänen vastustavan ehdotusta, sillä hänen lauantaivuoronsa on vanhempi kuin minä.",
+        "Hän kertoi kuitenkin istuneensa saunassa yksin jo kuusi vuotta, vaimonsa kuolemasta lähtien. Vuorosta hän ei ollut luopunut, koska kukaan ei ollut kysynyt.",
+        "Sen jälkeen keskustelu muuttui. Kukaan ei enää puhunut oikeuksista, vaan siitä, kuka saunassa oikeastaan käy ja milloin.",
+        "Arvontaa ei tullut. Sen sijaan lauantai-ilta muutettiin yhteiseksi vuoroksi, ensin naisille, sitten miehille.",
+        "Myönnän, että suhtauduin ratkaisuun epäillen. En ole niitä ihmisiä, jotka mielellään istuvat tuntemattomien kanssa hiljaa hämärässä.",
+        "Nyt olen käynyt siellä koko talven. Lauteilla on selvinnyt, miksi hissi haisee maalille ja kenen koira ulvoo päivisin, eikä yhtäkään lappua ole tarvinnut kiinnittää rappukäytävään.",
+        "Pariskunta, joka otti asian puheeksi, ehti muuttaa pois ennen joulua. Heille en ole muistanut kertoa, mitä heidän ehdotuksestaan seurasi."
+      ],
+      "word_count": 192,
+      "questions": [
+        {
+          "id": "b21-saunavuoro-q1",
+          "format": "single_choice",
+          "prompt_fi": "Miksi vanhin asukas ei ollut luopunut vuorostaan?",
+          "options_fi": [
+            "Hän piti sitä oikeutenaan.",
+            "Asia ei ollut tullut puheeksi.",
+            "Hän odotti arvonnan tulosta."
+          ],
+          "correct_index": 1,
+          "why_uk": "Людина ходила до сауни сама шість років і зберігала свій час лише тому, що ніхто не запитав.",
+          "evidence_fi": "koska kukaan ei ollut kysynyt"
+        },
+        {
+          "id": "b21-saunavuoro-q2",
+          "format": "single_choice",
+          "prompt_fi": "Mitä kokouksessa päätettiin?",
+          "options_fi": [
+            "Vuorot arvotaan joka vuosi.",
+            "Nuoret saavat perjantain.",
+            "Yksi ilta on kaikille yhteinen."
+          ],
+          "correct_index": 2,
+          "why_uk": "Жеребкування не буде («arvontaa ei tullut»). Суботній вечір став спільним: спершу для жінок, потім для чоловіків.",
+          "evidence_fi": "lauantai-ilta muutettiin yhteiseksi vuoroksi"
+        },
+        {
+          "id": "b21-saunavuoro-q3",
+          "format": "single_choice",
+          "prompt_fi": "Miten puhujan suhtautuminen yhteiseen vuoroon muuttui?",
+          "options_fi": [
+            "Epäily vaihtui tyytyväisyyteen.",
+            "Innostus vaihtui pettymykseen.",
+            "Uteliaisuus vaihtui kyllästymiseen."
+          ],
+          "correct_index": 0,
+          "why_uk": "Спершу людина сумнівалася, та ходила цілу зиму й побачила користь: дрібні справи будинку з'ясовуються просто в сауні.",
+          "evidence_fi": "suhtauduin ratkaisuun epäillen"
+        },
+        {
+          "id": "b21-saunavuoro-q4",
+          "format": "single_choice",
+          "prompt_fi": "Mitä puhuja vihjaa kertoessaan lapuista?",
+          "options_fi": [
+            "Saunassa ei saa puhua säännöistä.",
+            "Naapurit selvittävät asiat nyt puhumalla.",
+            "Rappukäytävään ei saa enää kiinnittää lappuja."
+          ],
+          "correct_index": 1,
+          "why_uk": "Записок у під'їзді більше не потрібно, бо про ліфт і собаку люди дізнаються одне від одного.",
+          "evidence_fi": "eikä yhtäkään lappua ole tarvinnut kiinnittää"
+        }
+      ],
+      "training_only": true,
+      "official_yki": false,
+      "teacher_review": "pending",
+      "path": "assets/audio/long/b1/b21-saunavuoro.ogg",
+      "subtitles_path": "assets/audio/long/b1/b21-saunavuoro.vtt",
+      "transcript_path": "assets/audio/long/b1/b21-saunavuoro.txt",
+      "duration_seconds": 113.17,
+      "bytes": 534886,
+      "sha256": "6f900cd1c6410dd68e4f144144ff5a3aa1a49aea43d355dada549d71d82be8d3",
+      "text_sha256": "22f7ef9ba91a5fdec5bcc0721da7d3fce3ad0d8f0599771702868265c62de140",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:52fbb15fa3488919ccc6fc669f3c6d2e8e0181168182c71f21d2dafd363d30d4"
+      }
+    },
+    {
+      "id": "b21-museo-ilman-teksteja",
+      "title_fi": "Museo ilman tekstejä",
+      "topic": "culture",
+      "level_target": "B2.1",
+      "material_type": "original_situational_listening",
+      "narrators_type": "single_finnish_tts",
+      "segments_fi": [
+        "Olen työskennellyt oppaana samassa taidemuseossa viisitoista vuotta, ja jos jostakin olen ollut varma, niin siitä, että kävijät haluavat tietää. Kuka maalasi, milloin ja miksi.",
+        "Siksi en ilahtunut, kun uusi johtaja päätti poistaa yhdestä salista kaikki tekstit. Ei nimiä, ei vuosilukuja, ei edes tekijöitä.",
+        "Ensimmäisellä viikolla sain vastata samaan kysymykseen kymmeniä kertoja. Moni oletti, että laput olivat pudonneet, ja pari kävijää pyysi rahojaan takaisin.",
+        "Huomasin kuitenkin jotakin, mitä en ollut osannut odottaa. Siinä salissa ihmiset viipyivät.",
+        "Aiemmin he olivat lukeneet lapun, vilkaisseet taulua ja siirtyneet seuraavalle lapulle. Nyt he jäivät seisomaan ja alkoivat puhua toisilleen.",
+        "Erään kerran kuuntelin, kun poika selitti isoäidilleen, että maalauksen nainen odottaa jotakuta, joka ei tule. Taulun oikea nimi on Aamukahvi.",
+        "Olin jo avaamassa suuni, mutta en sanonut mitään. Pojan taulu oli parempi.",
+        "En silti väitä, että tiedosta olisi haittaa. Osa kävijöistä tunsi itsensä tyhmäksi, eikä museon pitäisi koskaan saada sellaista aikaan.",
+        "Olemmekin nyt tehneet kompromissin: tekstit löytyvät salin perältä, vihkosta, jonka voi avata sitten, kun on ensin katsonut.",
+        "Johtaja kutsuu sitä kokeiluksi. Minä kutsun sitä oppaan työksi, jonka olisin voinut keksiä itsekin viisitoista vuotta sitten."
+      ],
+      "word_count": 179,
+      "questions": [
+        {
+          "id": "b21-museo-ilman-teksteja-q1",
+          "format": "single_choice",
+          "prompt_fi": "Mitä opas huomasi salissa, josta tekstit oli poistettu?",
+          "options_fi": [
+            "Kävijät pysähtyivät pitemmäksi aikaa.",
+            "Kävijät kulkivat sen ohi.",
+            "Kävijät etsivät tietoa puhelimesta."
+          ],
+          "correct_index": 0,
+          "why_uk": "«Viipyivät» – затримувалися: люди стояли біля картин і розмовляли.",
+          "evidence_fi": "Siinä salissa ihmiset viipyivät"
+        },
+        {
+          "id": "b21-museo-ilman-teksteja-q2",
+          "format": "single_choice",
+          "prompt_fi": "Miksi opas ei korjannut poikaa?",
+          "options_fi": [
+            "Hän ei muistanut taulun nimeä.",
+            "Hän ei halunnut häiritä isoäitiä.",
+            "Hän piti pojan tulkinnasta."
+          ],
+          "correct_index": 2,
+          "why_uk": "Справжню назву людина знала («Aamukahvi»), але історія хлопчика їй сподобалася більше.",
+          "evidence_fi": "Pojan taulu oli parempi"
+        },
+        {
+          "id": "b21-museo-ilman-teksteja-q3",
+          "format": "single_choice",
+          "prompt_fi": "Mikä kokeilussa oli oppaan mielestä huonoa?",
+          "options_fi": [
+            "Osa kävijöistä koki olonsa noloksi.",
+            "Salissa puhuttiin liian kovaa.",
+            "Taiteilijat jäivät ilman kunniaa."
+          ],
+          "correct_index": 0,
+          "why_uk": "Частина відвідувачів почувалася дурними без пояснень, а музей не має цього спричиняти.",
+          "evidence_fi": "Osa kävijöistä tunsi itsensä tyhmäksi"
+        },
+        {
+          "id": "b21-museo-ilman-teksteja-q4",
+          "format": "single_choice",
+          "prompt_fi": "Mitä opas ajattelee lopuksi omasta työstään?",
+          "options_fi": [
+            "Johtaja ei arvosta sitä tarpeeksi.",
+            "Hän olisi voinut uudistaa sitä itse.",
+            "Se käy pian tarpeettomaksi."
+          ],
+          "correct_index": 1,
+          "why_uk": "Людина визнає, що до цього рішення могла дійти сама ще п'ятнадцять років тому.",
+          "evidence_fi": "olisin voinut keksiä itsekin"
+        }
+      ],
+      "training_only": true,
+      "official_yki": false,
+      "teacher_review": "pending",
+      "path": "assets/audio/long/b1/b21-museo-ilman-teksteja.ogg",
+      "subtitles_path": "assets/audio/long/b1/b21-museo-ilman-teksteja.vtt",
+      "transcript_path": "assets/audio/long/b1/b21-museo-ilman-teksteja.txt",
+      "duration_seconds": 100.5,
+      "bytes": 476227,
+      "sha256": "577962afa0a3276efbcefcce938e16d6878bf80a40abb30ed56f53c10a968ffa",
+      "text_sha256": "4e66c29224dca5bb098efe1ab9ccd9c943e824626fcbcd401ae6e8d003a5f677",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:49fb956405a895c4cb90f2be2ff516fa5b82a86070af86ce2907539c743202bb"
+      }
+    },
+    {
+      "id": "b21-yojunalla",
+      "title_fi": "Yöjunalla pohjoiseen",
+      "topic": "travel",
+      "level_target": "B2.1",
+      "material_type": "original_situational_listening",
+      "narrators_type": "single_finnish_tts",
+      "segments_fi": [
+        "Joka talvi joudun puolustamaan samaa päätöstä: matkustan Rovaniemelle yöjunalla, vaikka lentokone veisi perille reilussa tunnissa.",
+        "Työkaverit olettavat, että kyse on ympäristöstä. On siitäkin, mutta jos olen rehellinen, se ei yksin saisi minua nukkumaan kapeassa vuoteessa, joka heiluu.",
+        "Tärkeintä minulle on se, ettei junassa voi tehdä mitään hyödyllistä. Verkko katkeilee, valo on huono, ja jossakin Oulun jälkeen lakkaan edes yrittämästä.",
+        "Viime tammikuussa juna pysähtyi keskelle metsää. Kuulutus lupasi, että matka jatkuisi pian, ja sana ”pian” venyi neljäksi tunniksi.",
+        "Ensin vaunussa huokailtiin. Sitten joku avasi eväänsä, toinen kaivoi esiin korttipakan, ja aamuyöllä tunsin puolet matkustajista etunimeltä.",
+        "Perillä minua odotti ystävä, joka oli seissyt asemalla pakkasessa. Hän ei ollut lainkaan huvittunut, kun kerroin, että se oli matkan paras osuus.",
+        "Ymmärrän häntä. Myöhästyminen on seikkailu vain sille, jolla ei ole kiire mihinkään.",
+        "Vaunussa oli myös mies, jonka työhaastattelu alkoi aamulla kahdeksalta. Hän ei pelannut korttia.",
+        "Siksi en enää suosittele yöjunaa kaikille, kuten vielä pari vuotta sitten tein. Sanon, että se sopii, jos riittää, että joskus pääsee perille.",
+        "Itse olen jo varannut paikan ensi talveksi. Eväitä otan tällä kertaa kahdelle."
+      ],
+      "word_count": 175,
+      "questions": [
+        {
+          "id": "b21-yojunalla-q1",
+          "format": "single_choice",
+          "prompt_fi": "Mikä on puhujalle tärkein syy valita juna?",
+          "options_fi": [
+            "Matkalla on pakko levätä työstä.",
+            "Se säästää eniten ympäristöä.",
+            "Se on selvästi lentoa halvempi."
+          ],
+          "correct_index": 0,
+          "why_uk": "Довкілля теж важить, але головне інше: у потязі не вийде робити нічого корисного.",
+          "evidence_fi": "ettei junassa voi tehdä mitään hyödyllistä"
+        },
+        {
+          "id": "b21-yojunalla-q2",
+          "format": "single_choice",
+          "prompt_fi": "Mitä vaunussa tapahtui pysähdyksen aikana?",
+          "options_fi": [
+            "Matkustajat valittivat henkilökunnalle.",
+            "Matkustajat tutustuivat toisiinsa.",
+            "Matkustajat siirtyivät bussiin."
+          ],
+          "correct_index": 1,
+          "why_uk": "Спершу зітхали, а потім ділилися їжею, грали в карти й познайомилися.",
+          "evidence_fi": "tunsin puolet matkustajista etunimeltä"
+        },
+        {
+          "id": "b21-yojunalla-q3",
+          "format": "single_choice",
+          "prompt_fi": "Miksi puhuja mainitsee miehen, joka ei pelannut korttia?",
+          "options_fi": [
+            "Hän näyttää, ettei viivytys ollut kaikille hauska.",
+            "Hän arvostelee miehen epäkohteliaisuutta.",
+            "Hän selittää, miksi pelaajia oli vähän."
+          ],
+          "correct_index": 0,
+          "why_uk": "Чоловік запізнювався на співбесіду, тож йому було не до гри. Те, що для одних пригода, для інших — біда.",
+          "evidence_fi": "jonka työhaastattelu alkoi aamulla kahdeksalta"
+        },
+        {
+          "id": "b21-yojunalla-q4",
+          "format": "single_choice",
+          "prompt_fi": "Miten puhujan suositus on muuttunut?",
+          "options_fi": [
+            "Hän neuvoo nyt kaikkia lentämään.",
+            "Hän suosittelee junaa yhä kaikille.",
+            "Hän suosittelee junaa kiireettömille."
+          ],
+          "correct_index": 2,
+          "why_uk": "Раніше людина радила потяг усім, а тепер лише тим, кому неважливо, о котрій приїхати.",
+          "evidence_fi": "se sopii, jos riittää, että joskus pääsee perille"
+        }
+      ],
+      "training_only": true,
+      "official_yki": false,
+      "teacher_review": "pending",
+      "path": "assets/audio/long/b1/b21-yojunalla.ogg",
+      "subtitles_path": "assets/audio/long/b1/b21-yojunalla.vtt",
+      "transcript_path": "assets/audio/long/b1/b21-yojunalla.txt",
+      "duration_seconds": 99.55,
+      "bytes": 468147,
+      "sha256": "300dfc151eed61faebc22f657b332a743ac2ed5ac67eb95e64319d2ad286548b",
+      "text_sha256": "2fb52908c7d205abaf3cec7d111cf5283e10107e404aacf8613ab32a2d886ae6",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:4b8d28956290ab4c459d7ec3c7da9a48f009af870e54cd61cfeccfe04ed501d6"
+      }
+    },
+    {
+      "id": "b21-lupiinit",
+      "title_fi": "Isoäidin lupiinit",
+      "topic": "environment",
+      "level_target": "B2.1",
+      "material_type": "original_situational_listening",
+      "narrators_type": "single_finnish_tts",
+      "segments_fi": [
+        "Mökkitien varressa kasvaa lupiineja, sinisiä ja vaaleanpunaisia sekaisin, ja kesäkuussa ihmiset pysähtyvät ottamaan niistä kuvia.",
+        "Ne kylvi isoäitini. Hän toi siemenet naapuripitäjästä taskussaan, ja koko lapsuuteni pidin niitä kesän alkuna.",
+        "Pari vuotta sitten sain kuulla, että lupiini on Suomessa haitallinen vieraslaji. Se valtaa pientareet ja syrjäyttää matalat niittykukat, joista perhoset ja mehiläiset saavat ravintonsa.",
+        "Ensimmäinen ajatukseni oli puolustautua. Eihän yksi vanha nainen siementaskuineen voi olla syypää mihinkään.",
+        "Sitten kävelin tien päästä päähän ja yritin löytää kissankelloja, joita olin lapsena poiminut. Löysin kolme.",
+        "Kerroin asiasta kylän kokouksessa, ja vastaanotto oli viileä. Joku kysyi, aionko seuraavaksi kaataa koivut.",
+        "En yrittänyt voittaa väittelyä. Pyysin vain lupaa niittää oman tienpätkäni, ennen kuin siemenet kypsyvät, ja siihen kukaan ei voinut sanoa mitään.",
+        "Tänä kesänä paikka näytti suoraan sanottuna surkealta. Ohikulkijat luulivat, että siihen rakennetaan jotakin.",
+        "Elokuussa laskin kuitenkin neljätoista kissankelloa. Naapuri, se koivujen puolustaja, pysähtyi katsomaan ja kysyi, saisiko hän lainata viikatetta.",
+        "Yhden lupiinin olen kuivannut kirjan väliin. Isoäiti olisi varmasti ymmärtänyt, tai ainakin olisi ollut utelias näkemään, mitä tilalle tulee."
+      ],
+      "word_count": 166,
+      "questions": [
+        {
+          "id": "b21-lupiinit-q1",
+          "format": "single_choice",
+          "prompt_fi": "Miten puhuja reagoi ensin tietoon lupiineista?",
+          "options_fi": [
+            "Hän halusi puolustaa isoäitiään.",
+            "Hän alkoi heti niittää niitä.",
+            "Hän ryhtyi keräämään siemeniä."
+          ],
+          "correct_index": 0,
+          "why_uk": "Перша думка була захищатися: хіба може бути винною бабуся з насінням у кишені?",
+          "evidence_fi": "Ensimmäinen ajatukseni oli puolustautua"
+        },
+        {
+          "id": "b21-lupiinit-q2",
+          "format": "single_choice",
+          "prompt_fi": "Mikä sai puhujan muuttamaan mieltään?",
+          "options_fi": [
+            "Kylän kokouksen päätös",
+            "Naapurin pyyntö",
+            "Kävely tienvartta pitkin"
+          ],
+          "correct_index": 2,
+          "why_uk": "Спершу хотілося захищати бабусю, та вздовж дороги знайшлося лише три дзвоники – квіти, знайомі з дитинства.",
+          "evidence_fi": "Löysin kolme"
+        },
+        {
+          "id": "b21-lupiinit-q3",
+          "format": "single_choice",
+          "prompt_fi": "Miten puhuja toimi, kun kyläläiset vastustivat?",
+          "options_fi": [
+            "Hän niitti salaa koko tien.",
+            "Hän rajasi työn omaan osuuteensa.",
+            "Hän luopui koko hankkeesta."
+          ],
+          "correct_index": 1,
+          "why_uk": "Людина не сперечалася, а попросила дозволу косити лише свій відрізок дороги.",
+          "evidence_fi": "Pyysin vain lupaa niittää oman tienpätkäni"
+        },
+        {
+          "id": "b21-lupiinit-q4",
+          "format": "single_choice",
+          "prompt_fi": "Mitä naapurin kysymys viikatteesta kertoo?",
+          "options_fi": [
+            "Naapuri on alkanut kiinnostua niittämisestä.",
+            "Naapuri haluaa vain pilkata puhujaa.",
+            "Naapuri aikoo yhä suojella lupiineja."
+          ],
+          "correct_index": 0,
+          "why_uk": "Людина, яка раніше в'їдливо питала про берези, тепер сама просить косу: схоже, приклад подіяв.",
+          "evidence_fi": "kysyi, saisiko hän lainata viikatetta"
+        }
+      ],
+      "training_only": true,
+      "official_yki": false,
+      "teacher_review": "pending",
+      "path": "assets/audio/long/b1/b21-lupiinit.ogg",
+      "subtitles_path": "assets/audio/long/b1/b21-lupiinit.vtt",
+      "transcript_path": "assets/audio/long/b1/b21-lupiinit.txt",
+      "duration_seconds": 102.23,
+      "bytes": 486434,
+      "sha256": "d6e21a4a41889797ca56e33b7ab298845773f0f6cd2487bcc4279e7deb79a24a",
+      "text_sha256": "880ce3cd376866142d39a6356bea8d7ca16b28da13f228bc28399881acca3f9c",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:af3163d5613b7f9a7e0a6aa43a227f480bc73d5909e9b0d744ca23b59ba5ec81"
       }
     }
   ]

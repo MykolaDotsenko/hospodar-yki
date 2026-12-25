@@ -1,15 +1,16 @@
-import { Fragment, useState } from "react";
+import { Fragment, useRef, useState } from "react";
 import { LOCATION_SERIES, locationCasesOf, type LocationRelation, type LocationScheme as Scheme, type LocationSeries } from "@hospodar/domain";
 import { ScrollRegion } from "./ScrollRegion.tsx";
+import { useMotionAllowed } from "../appearance.ts";
 
 /**
  * The place itself: a house (an inside) or a platform (a surface, an open place) and what happens there – a mark in it,
  * an arrow out of it or into it. Drawn from whatever is known: the place alone, or the place with its direction.
  */
-export function PlacePicture({ relation, series, labelledBy }: { relation?: LocationRelation | undefined; series: LocationSeries; labelledBy: string }) {
+export function PlacePicture({ relation, series, labelledBy, picture }: { relation?: LocationRelation | undefined; series: LocationSeries; labelledBy: string; picture?: React.Ref<SVGSVGElement> }) {
   const outer = series === "outer";
   return (
-    <svg viewBox={outer ? "0 56 240 92" : "0 0 240 150"} role="img" aria-labelledby={labelledBy} data-relation={relation} data-series={series} focusable="false">
+    <svg ref={picture} viewBox={outer ? "0 56 240 92" : "0 0 240 150"} role="img" aria-labelledby={labelledBy} data-relation={relation} data-series={series} focusable="false">
       {outer ? <>
         {/* the place: a platform on two legs — something is on it, leaves it, or comes onto it */}
         <rect x="58" y="96" width="124" height="12" fill="none" stroke="currentColor" strokeWidth="3" />
@@ -29,6 +30,31 @@ export function PlacePicture({ relation, series, labelledBy }: { relation?: Loca
   );
 }
 
+/** How long the mark is on its way (brand identity §9, rule 8): long enough to follow, over well before five seconds. */
+const TRAVEL_MS = 1200;
+/**
+ * SENS-08: the same picture with one short controlled motion — on the learner's press a mark goes out of the place
+ * (-sta/-lta) or into it (-Vn/-lle), once, along the arrow that stands there anyway. The still picture, its words and the
+ * table say everything the motion does. No button where nothing moves (-ssa/-lla), with reduced motion or in the calm view.
+ */
+export function MovingPlace({ relation, series, labelledBy }: { relation: LocationRelation; series: LocationSeries; labelledBy: string }) {
+  const picture = useRef<SVGSVGElement>(null), moves = useMotionAllowed() && relation !== "in";
+  function show() {
+    const svg = picture.current;
+    if (!svg || !moves) return;
+    svg.querySelector("[data-traveller]")?.remove();                      // pressed again: from the start, never two marks
+    const mark = document.createElementNS("http://www.w3.org/2000/svg", "rect"), from = relation === "from" ? 112 : 10, to = relation === "from" ? 206 : 112;
+    for (const [k, v] of Object.entries({ x: from, y: series === "outer" ? 74 : 88, width: 16, height: 16, fill: "currentColor", "data-traveller": "" })) mark.setAttribute(k, String(v));
+    svg.append(mark);
+    const run = mark.animate([{ transform: "translateX(0)" }, { transform: `translateX(${to - from}px)` }], { duration: TRAVEL_MS, easing: "ease-in-out", fill: "forwards" });
+    run.onfinish = run.oncancel = () => mark.remove();                    // the still picture is what stays
+  }
+  return (<>
+    <PlacePicture relation={relation} series={series} labelledBy={labelledBy} picture={picture} />
+    {moves && <button type="button" className="link-btn" data-testid="show-motion" onClick={show}>Показати рух</button>}
+  </>);
+}
+
 /**
  * UIO-06 semantic visual (packages/domain/src/locationCases.ts): in, out of, into a place (a house, -ssa/-sta/-Vn) or
  * on, off, onto it (a platform, -lla/-lta/-lle). Shown on request in the mission feedback, after the first attempt,
@@ -38,7 +64,7 @@ export function PlacePicture({ relation, series, labelledBy }: { relation?: Loca
  * - equivalent static table: both series side by side in one table (three relations, questions, endings), because the
  *   choice a learner gets wrong is «усередині» against «на поверхні»; the task's own form sits in its row;
  * - a note that the series of a place name is often lexical (asemalla but kaupassa): the picture is not a rule;
- * - no animation at all (nothing to reduce), keyboard buttons, the picture has a text description.
+ * - one short motion only when the learner asks for it (MovingPlace), keyboard buttons, the picture has a text description.
  */
 export function LocationScheme({ scheme }: { scheme: Scheme }) {
   const [shown, setShown] = useState<LocationRelation>(scheme.current);
@@ -55,7 +81,7 @@ export function LocationScheme({ scheme }: { scheme: Scheme }) {
         ))}
       </div>
       <figure>
-        <PlacePicture relation={shown} series={scheme.series} labelledBy="ls-caption" />
+        <MovingPlace key={shown} relation={shown} series={scheme.series} labelledBy="ls-caption" />
         <figcaption id="ls-caption">
           <span lang="fi">{selected.question_fi}</span> {selected.question_uk}. {selected.picture_uk}
           {shown === scheme.current && <> У цьому реченні: <strong lang="fi">{scheme.form_fi}</strong>.</>}

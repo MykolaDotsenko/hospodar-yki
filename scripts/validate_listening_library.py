@@ -40,6 +40,12 @@ def main():
     course=ROOT/"learning/exercises/b1/audio-long/course-lessons-v1.json"
     if course.is_file():
         longfiles|={e["path"] for e in load("learning/exercises/b1/audio-long/course-lessons-v1.json")["lessons"]}
+    start=ROOT/"learning/exercises/b1/diagnostics/start-step-v1.json"                                         # «Звідки почати курс»: the two recordings of its second step
+    if start.is_file():
+        longfiles|={e["path"] for e in load("learning/exercises/b1/diagnostics/start-step-v1.json")["lessons"]}
+    checks=ROOT/"learning/exercises/b1/held-out/listening-checks-v1.json"                                    # only the delayed checks load these
+    if checks.is_file():
+        longfiles|={e["path"] for e in load("learning/exercises/b1/held-out/listening-checks-v1.json")["lessons"]}
     stories=set()
     story_manifest=ROOT/"learning/exercises/b1/audio-long/human-stories.json"
     if story_manifest.exists():

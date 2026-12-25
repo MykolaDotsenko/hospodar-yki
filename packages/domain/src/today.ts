@@ -17,6 +17,7 @@
  *  10. the next step of the course, while the learner follows it (LEARN-02: an explicit choice, like the focus below)
  *  11. brand-new learner → the short starting diagnostic
  *  12. without the course and without an exam step: the skill the learner chose as «фокус навчання» (MODE-05, LEARN-03, changeable any time);
+ *      with two or three skills chosen, the one of them whose turn it is;
  *      without a focus, a skill with no practice yet, otherwise the least practised skill (four skills get equal opportunity;
  *      only the parts of the learner's own exam plan, when they take fewer than four)
  * Deterministic, explainable, never a level or readiness estimate. The learner can always choose something else.
@@ -42,6 +43,8 @@ export interface TodayInput {
   turns: readonly SkillTurn[];
   /** The learner's own skill focus (goals.ts focusSkill): new practice comes from it instead of the skill whose turn it is. */
   focus?: Skill | null;
+  /** Two or three skills of the learner's own choice (goals.ts focusMix): new practice comes from the one of them whose turn it is. */
+  mix?: readonly Skill[] | null;
   /** The YKI parts the learner prepares for (examPlan.ts): new practice comes from these only. Left out or empty: all four. */
   parts?: readonly Skill[];
   /** Form sets whose seven-day check on new sentences is open today (structuredInput.ts, corpusDiscovery.ts). */
@@ -115,8 +118,8 @@ export function todayPlan(input: TodayInput): TodayAction[] {
   else if (courseLeads) { /* the course decides which skill comes next */ }
   else if (input.focus && SKILL_ORDER.includes(input.focus))
     plan.push({ kind: "skill_practice", reason: "chosen_focus", count: 0, skill: input.focus });
-  else if (!prep) {
-    const turn = input.turns.find(t => input.parts?.includes(t.skill)) ?? input.turns[0];
+  else if (!prep || input.mix?.length) {                              // an own choice of skills is explicit, like one skill: it stands before the exam step
+    const from = input.mix?.length ? input.mix : input.parts, turn = input.turns.find(t => from?.includes(t.skill)) ?? input.turns[0];
     if (turn) plan.push({ kind: "skill_practice", reason: turn.reason, count: turn.days, skill: turn.skill, turn });
   }
   if (prep && !prepFirst) plan.push(prep);

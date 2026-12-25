@@ -29,6 +29,8 @@ export interface GoalRecord {
    * delayed checks of every skill come as before; no answer is ever hidden or lost by a change (LEARN-14, AC-09).
    */
   focus?: YkiSkill;
+  /** The same choice for two or three skills (MODE-02): new tasks come from these, in turn. Never together with `focus`. */
+  mix?: YkiSkill[];
   /**
    * «Курс за темами» (LEARN-02, course.ts): `on` — new tasks on Home and in a session plan come from the course (then there
    * is no skill focus); `at` — the unit the learner chose to go from, or null before they chose one. The place in the course
@@ -50,12 +52,14 @@ export function parseGoalRecord(raw: unknown): GoalRecord | null {
   if (!raw || typeof raw !== "object") return null;
   const r = raw as { version?: unknown; goals?: unknown; seen?: unknown };
   if (r.version !== 1 || !Array.isArray(r.goals) || typeof r.seen !== "string" || !DATE.test(r.seen)) return null;
-  return { version: 1, goals: ordered(r.goals), seen: r.seen, ...routeOf((r as { focus?: unknown }).focus, (r as { course?: unknown }).course), ...examOf((r as { exam?: unknown }).exam) };
+  return { version: 1, goals: ordered(r.goals), seen: r.seen, ...routeOf((r as { focus?: unknown }).focus ?? (r as { mix?: unknown }).mix, (r as { course?: unknown }).course), ...examOf((r as { exam?: unknown }).exam) };
 }
 
-/** A focus is kept only when it is one of the four YKI skills; anything else reads as «all four» (tolerant, never throws). */
-const focusOf = (focus: unknown): { focus?: YkiSkill } =>
-  (YKI_SKILLS as readonly unknown[]).includes(focus) ? { focus: focus as YkiSkill } : {};
+/** A focus is one of the four YKI skills or a list of two or three of them; anything else — all four and none included — reads as «all four» (tolerant, never throws). */
+const focusOf = (focus: unknown): { focus?: YkiSkill; mix?: YkiSkill[] } => {
+  const chosen = YKI_SKILLS.filter(s => Array.isArray(focus) ? focus.includes(s) : s === focus);
+  return chosen.length === 1 ? { focus: chosen[0]! } : chosen.length === 2 || chosen.length === 3 ? { mix: chosen } : {};
+};
 
 const UNIT = /^course-[a-z0-9]{1,12}-[a-z]{1,20}$/;
 /** The course part of a stored record; anything unreadable reads as «no course». A unit this build does not know is handled by the course itself. */
@@ -66,7 +70,7 @@ const courseOf = (raw: unknown): { course?: CourseChoice } => {
   return c.on === true || at ? { course: { on: c.on === true, at } } : {};
 };
 /** One thing leads the new tasks: while the course does, there is no skill focus. */
-const routeOf = (focus: unknown, course: unknown): { focus?: YkiSkill; course?: CourseChoice } => {
+const routeOf = (focus: unknown, course: unknown): { focus?: YkiSkill; mix?: YkiSkill[]; course?: CourseChoice } => {
   const c = courseOf(course);
   return c.course?.on ? c : { ...focusOf(focus), ...c };
 };
@@ -83,6 +87,11 @@ export const followedCourse = (record: GoalRecord | null): { at: string | null }
 
 /** The learner's chosen skill focus, or null for all four skills in turn. */
 export const focusSkill = (record: GoalRecord | null): YkiSkill | null => record?.focus ?? null;
+
+/** The two or three skills the learner chose to mix, or null: one skill, the course or all four lead then. */
+export const focusMix = (record: GoalRecord | null): readonly YkiSkill[] | null => record?.mix ?? null;
+/** The stored choice of skills as goalRecord takes it, so a change of something else in the record keeps it. */
+export const focusChoice = (record: GoalRecord | null): YkiSkill | readonly YkiSkill[] | null => record?.focus ?? record?.mix ?? null;
 
 /** The life places among the goals (YKI is a goal, not a place). */
 export const goalPlaces = (record: GoalRecord | null): PlaceId[] =>

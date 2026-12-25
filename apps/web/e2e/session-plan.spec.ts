@@ -70,8 +70,8 @@ test("review first: a phrase due today opens directly; back on Home the block is
   await expect(blocks(page).nth(1)).toHaveAttribute("data-kind", "new_task");            // 10 − 2 = 8 min: a reading or listening task fits
   await review.getByRole("button", { name: "Почати" }).click();
 
-  await expect(page.getByText("Повторення: згадай без зразка.")).toBeVisible();          // the due card itself, not a list
-  await page.getByRole("textbox").fill("muuttaa Suomeen");
+  await expect(page.getByText("Цього разу спершу зрозумій фразу.")).toBeVisible();        // the due card itself, not a list; missed yesterday, so understood first (COG-09)
+  await page.getByRole("textbox").fill("переїхати до Фінляндії");
   await page.getByRole("button", { name: "Відповісти" }).click();
   await page.getByRole("button", { name: "Те саме за змістом" }).click();
   await page.getByRole("button", { name: "Далі" }).click();

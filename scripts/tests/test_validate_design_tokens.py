@@ -62,6 +62,21 @@ class DesignTokenTests(unittest.TestCase):
         self.assertIn(':root[data-theme-support="dark"][data-theme="dark"]', css)
         self.assertNotIn("data-theme-support", (ROOT / "app/index.html").read_text(encoding="utf-8"))
 
+    def test_high_contrast_needs_the_enhanced_minimum_in_light_and_dark(self):
+        for key, name in (("colors_contrast", "high contrast"), ("colors_dark_contrast", "dark high contrast")):
+            tokens = copy.deepcopy(TOKENS)
+            tokens[key]["muted"] = TOKENS["colors" if key == "colors_contrast" else "colors_dark"]["border"]
+            self.assertTrue(any(e.startswith(f"{name}: contrast muted on surface") for e in self.errors(tokens)), key)
+        self.tokens["colors_contrast"]["muted"] = "#5F6B65"  # 5.6:1, enough for the ordinary view, not for this one
+        self.assertTrue(any("< 7 (text)" in e for e in self.errors()))
+        del self.tokens["colors_dark_contrast"]["reading"]
+        self.assertTrue(any("colors_dark_contrast must define exactly the roles" in e for e in self.errors()))
+
+    def test_high_contrast_applies_only_when_chosen(self):
+        css = render_css(TOKENS)
+        self.assertIn(':root[data-contrast="high"]{', css)
+        self.assertIn(':root[data-contrast="high"][data-theme-support="dark"][data-theme="dark"]{', css)
+
     def test_input_border_meets_non_text_minimum(self):
         self.tokens["colors"]["input_border"] = "#9BAAA2"
         self.assertTrue(any("input_border" in e and "1.4.11" in e for e in self.errors()))

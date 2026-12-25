@@ -1,3 +1,5 @@
+import { useSyncExternalStore } from "react";
+
 /** Calm / low-stimulation appearance (DESIGN-16, COLOR-07/18, MULTI-03, UIO-07).
  *  Changes presentation only — never content, keys, scoring or SRS. Stored per viewer
  *  in localStorage as a convenience; the app works identically if storage is blocked. */
@@ -11,6 +13,18 @@ export function applyAppearance(a: Appearance) {
   try { localStorage.setItem(KEY, a); } catch { /* preference only */ }
 }
 
+/** A figure may move when the learner asks for it — not with reduced motion set on the device and not in the calm view.
+ *  Heard at once when either changes while the figure is on the screen. */
+const still = "(prefers-reduced-motion: reduce)";
+const motionAllowed = (): boolean => document.documentElement.dataset.appearance !== "calm" && !(typeof matchMedia === "function" && matchMedia(still).matches);
+function onMotionChange(changed: () => void): () => void {
+  const view = new MutationObserver(changed), device = typeof matchMedia === "function" ? matchMedia(still) : null;
+  view.observe(document.documentElement, { attributes: true, attributeFilter: ["data-appearance"] });
+  device?.addEventListener("change", changed);
+  return () => { view.disconnect(); device?.removeEventListener("change", changed); };
+}
+export const useMotionAllowed = (): boolean => useSyncExternalStore(onMotionChange, motionAllowed);
+
 /** SD-G08 colour theme. "system" follows prefers-color-scheme; the palette comes from
  *  brand/tokens.json colors_dark (every contrast pair re-checked by validate_design_tokens.py).
  *  Presentation only, stored per viewer as a convenience. */
@@ -22,6 +36,25 @@ export function readTheme(): Theme {
 export function applyTheme(t: Theme) {
   if (t === "system") delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = t;
   try { if (t === "system") localStorage.removeItem(THEME_KEY); else localStorage.setItem(THEME_KEY, t); } catch { /* preference only */ }
+}
+
+/** High contrast (COLOR-07, COLOR-18, DESIGN-05): the palettes colors_contrast / colors_dark_contrast of brand/tokens.json,
+ *  text at 7:1 or more. "system" follows prefers-contrast: more, also when it changes while the app is open.
+ *  Presentation only — never content, keys, scoring or SRS. Stored per viewer as a convenience. */
+export type Contrast = "system" | "normal" | "high";
+const CONTRAST_KEY = "hospodar-yki:web:contrast";
+export function readContrast(): Contrast {
+  try { const c = localStorage.getItem(CONTRAST_KEY); return c === "normal" || c === "high" ? c : "system"; } catch { return "system"; }
+}
+/** Shows the choice and keeps it; returns the way to stop following the device. */
+export function applyContrast(c: Contrast): () => void {
+  const device = typeof matchMedia === "function" ? matchMedia("(prefers-contrast: more)") : null;
+  const show = () => { if (c === "high" || (c === "system" && device?.matches)) document.documentElement.dataset.contrast = "high"; else delete document.documentElement.dataset.contrast; };
+  show();
+  try { if (c === "system") localStorage.removeItem(CONTRAST_KEY); else localStorage.setItem(CONTRAST_KEY, c); } catch { /* preference only */ }
+  if (c !== "system" || !device) return () => undefined;
+  device.addEventListener("change", show);
+  return () => device.removeEventListener("change", show);
 }
 
 /** «Господар» persona visibility (DEC-06 revised 12.11.2026; IV-14). Shown by default outside tasks, one click to hide;
