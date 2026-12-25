@@ -7474,11 +7474,11 @@
       "evidence": [
         {
           "file": "apps/web/src/content/course.test.ts",
-          "contains": "every step of the 27 units opens a real LEARN task of this build: none missing, none used twice, none from the exam"
+          "contains": "every step of the 45 units opens a real LEARN task of this build: none missing, none used twice, none from the exam"
         },
         {
           "file": "packages/domain/test/course.test.ts",
-          "contains": "walks the nine places three times in one order and trains all four skills in every unit"
+          "contains": "walks the nine places five times in one order and trains all four skills in every unit"
         },
         {
           "file": "packages/domain/test/course.test.ts",
@@ -7506,7 +7506,7 @@
         },
         {
           "file": "apps/web/src/content/talks.test.ts",
-          "contains": "the course by themes gives a passage at its own level: seven units listen to one, each passage once"
+          "contains": "the course by themes gives a passage at its own level: ten units listen to one, each passage once"
         },
         {
           "file": "packages/domain/test/exam-plan.test.ts",
@@ -7517,7 +7517,7 @@
           "contains": "level 4 is the learner's own word: kept with the plan, and only then the harder kinds take their turn; without it they come last (yki-constructive-alignment)"
         }
       ],
-      "gap": "«Курс за темами» since 22.12.2026: 27 units (nine places at A2.2, B1 and B1+), six steps each, a new situation seven days after the last step. Since 23.12.2026 a B1 unit has two grammar sets and a B1+ unit also a set of sentences in two natural voices. The stage is the author's estimate of the materials, not a measured level of the learner; the starting diagnostic does not advise a stage; each unit returns once; no learning effect is measured."
+      "gap": "«Курс за темами» since 22.12.2026: 27 units (nine places at A2.2, B1 and B1+), since 25.12.2026 45 units (also A1.3–A2.1 and B2.1), six steps each, a new situation seven days after the last step. Since 23.12.2026 a B1 unit has two grammar sets and a B1+ unit also a set of sentences in two natural voices. The stage is the author's estimate of the materials, not a measured level of the learner; since 25.12.2026 the starting diagnostic suggests a stage and says why (RANGE-01); each unit returns once; no learning effect is measured."
     },
     {
       "id": "LEARN-03",
@@ -8862,6 +8862,10 @@
         {
           "file": "apps/web/e2e/diagnostic-restore.spec.ts",
           "contains": "Diagnostic: injected IDB quota abort rolls back evidence AND phase; reload safely retries once"
+        },
+        {
+          "file": "apps/web/e2e/start-check.spec.ts",
+          "contains": "RANGE-01 RANGE-02 after an unlucky diagnostic an easier text and recording decide between two first stages: each first answer is saved at once, a reload goes on from the next question, keys come after three"
         }
       ],
       "note": "All four skills are probed separately (19.12.2026): reading and listening scored on first answers, writing and speaking saved ungraded with an own self-check; the summary keeps one line per skill, no %, level or total. Listening plays a recorded LEARN lesson the learner has not met (exposure accounting as in the day-7/14/30 checks; never an EXAM recording); its first answers become the listening start in «Мій прогрес». Limits: the items are a labelled draft (synthetic voice, proofread by the AI language editor only), 2 reading and 4 listening questions are too few for a conclusion (the summary says so), and a closed held-out bank with equated forms is human work."
@@ -10646,7 +10650,7 @@
         },
         {
           "file": "apps/web/e2e/course.spec.ts",
-          "contains": "AC-03 every step of a unit opens its own task, names the step and comes back to the unit — at each of the three stages"
+          "contains": "AC-03 every step of a unit opens its own task, names the step and comes back to the unit — at each of the five stages"
         },
         {
           "file": "apps/web/e2e/course.spec.ts",
@@ -12969,7 +12973,7 @@
       "id": "RANGE-01",
       "source": "docs/11-mvp-product-requirements.md",
       "summary": "Learning route from A1.3 with progression after diagnosis, top target B2.1",
-      "status": "PARTIAL",
+      "status": "ENFORCED",
       "evidence": [
         {
           "file": "apps/web/e2e/picture-mission.spec.ts",
@@ -12985,10 +12989,42 @@
         },
         {
           "file": "apps/web/src/content/course.test.ts",
-          "contains": "every step of the 27 units opens a real LEARN task of this build: none missing, none used twice, none from the exam"
+          "contains": "every step of the 45 units opens a real LEARN task of this build: none missing, none used twice, none from the exam"
+        },
+        {
+          "file": "apps/web/e2e/start-check.spec.ts",
+          "contains": "RANGE-01 RANGE-02 after an unlucky diagnostic an easier text and recording decide between two first stages: each first answer is saved at once, a reload goes on from the next question, keys come after three"
+        },
+        {
+          "file": "apps/web/e2e/start-check.spec.ts",
+          "contains": "RANGE-01 after a perfect diagnostic a harder text and recording may lead to the hardest stage"
+        },
+        {
+          "file": "apps/web/e2e/start-check.spec.ts",
+          "contains": "RANGE-01 a recording that does not play never blocks the advice: the learner finishes on reading alone"
+        },
+        {
+          "file": "packages/domain/test/start-advice.test.ts",
+          "contains": "suggests nothing before the diagnostic, B1 from a middling result, and offers a second step only where it would tell more"
+        },
+        {
+          "file": "packages/domain/test/start-advice.test.ts",
+          "contains": "the second step moves the advice to the shortest or the hardest materials only on its own first answers"
+        },
+        {
+          "file": "packages/domain/test/start-advice.test.ts",
+          "contains": "counts first answers only: a later try does not change the advice, and an outcome that is no longer known gives none"
+        },
+        {
+          "file": "packages/domain/test/course.test.ts",
+          "contains": "RANGE-01 the beginners' stage and the hardest one are only ever the learner's own choice: nobody is moved to a13 by itself, and b21 comes after B1+"
+        },
+        {
+          "file": "apps/web/e2e/media-rules.spec.ts",
+          "contains": "media rules · starting step by ear: quiet until started, no text and no slower speed before the last answer; afterwards the text and any speed"
         }
       ],
-      "gap": "A1.3 picture missions + B1 content exist; no level route or placement. Since 19.12.2026 the five A1.3–A2.2 live-voice + photo lessons also run labelled with their level; still no level route or placement. Since 19.12.2026 the A1.3–B1.1 photo and live-voice missions are also met in their life places, labelled with their level. Since 22.12.2026 the course by topic (LEARN-02) is a level route A2.2 → B1 → B1+; it does not start at A1.3 or reach B2.1, and the learner picks the stage: no placement from the diagnostic."
+      "gap": "Since 25.12.2026 the course by topic goes from A1.3–A2.1 to B2.1 (45 units: nine places at five stages) and the starting diagnostic suggests where to begin; an easier or a harder text and recording (six questions) make the suggestion more certain. The learner may always choose another stage. The suggestion rests on a few reading and listening answers, its thresholds are editorial, it is neither a level nor a YKI forecast, and no learners have been measured."
     },
     {
       "id": "RANGE-02",
@@ -12999,9 +13035,17 @@
         {
           "file": "apps/web/src/content/course.test.ts",
           "contains": "AC-03 each unit trains all four skills and names its own goal; its new situation a week later is a task the unit did not use"
+        },
+        {
+          "file": "apps/web/src/content/course.test.ts",
+          "contains": "every step of the 45 units opens a real LEARN task of this build: none missing, none used twice, none from the exam"
+        },
+        {
+          "file": "packages/domain/test/reading-library.test.ts",
+          "contains": "reading library: at least ten original texts on each of five levels (A2.1 to B2.1), each a valid reading item with own gist, main idea and one why question whose single key the exact text span supports; every level has every kind of text"
         }
       ],
-      "gap": "A2.2, B1 and B1+ each cover all four skills in every one of the nine places (course by topic, 22.12.2026) with a return a week later. Missing: A1.3–A2.1 and B2.1 as whole levels (only photo and live-voice missions below, only library texts above); the listening of the course is mostly one synthetic voice; levels are the authors' estimate, not calibrated on learners."
+      "gap": "Since 25.12.2026 each of the five stages, A1.3–A2.1 to B2.1, covers all four skills in every one of the nine places (45 units) with a new situation a week later. Missing: an adaptive choice of tasks inside a unit; the first stage and most of the listening are one synthetic voice; A1.3 itself has only photo and live-voice missions, the texts of the first stage are written for A2.1; levels are the authors' estimate, not calibrated on learners."
     },
     {
       "id": "MEDIA-IMG-01",
@@ -17097,7 +17141,7 @@
         },
         {
           "file": "apps/web/src/content/dialogueAudio.test.ts",
-          "contains": "dialogue partner audio: every partner line of all eighteen dialogues, on both ways of a decision, has a recording made from exactly its printed text; the learner's own lines have none"
+          "contains": "dialogue partner audio: every partner line of all twenty dialogues, on both ways of a decision, has a recording made from exactly its printed text; the learner's own lines have none"
         },
         {
           "file": "packages/domain/test/dialogue.test.ts",
@@ -18004,7 +18048,7 @@
       "evidence": [
         {
           "file": "packages/domain/test/reading-library.test.ts",
-          "contains": "reading library: at least ten original texts on each of four levels (A2.2 to B2.1), each a valid reading item with own gist, main idea and one why question whose single key the exact text span supports; every level has every kind of text"
+          "contains": "reading library: at least ten original texts on each of five levels (A2.1 to B2.1), each a valid reading item with own gist, main idea and one why question whose single key the exact text span supports; every level has every kind of text"
         },
         {
           "file": "packages/domain/test/reading-library.test.ts",

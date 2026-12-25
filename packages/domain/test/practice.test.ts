@@ -14,7 +14,7 @@ const all = [...paraphrase, ...reactions, ...opinions, ...chunks, ...rektio];
 
 describe("practice without a hint: existing content now playable (research #26 GL-02)", () => {
   it("every real item of the five banks becomes a valid, unpublished card with a unique id", () => {
-    expect([paraphrase.length, reactions.length, opinions.length, chunks.length, rektio.length]).toEqual([24, 54, 18, 132, 40]);
+    expect([paraphrase.length, reactions.length, opinions.length, chunks.length, rektio.length]).toEqual([24, 54, 18, 204, 40]);
     for (const c of all) expect(validatePracticeCard(c), c.id).toBe(true);
     expect(new Set(all.map(c => c.id)).size).toBe(all.length);
     expect(all.some(c => c.reviewStatus === "published")).toBe(false);

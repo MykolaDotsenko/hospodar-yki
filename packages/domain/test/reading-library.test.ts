@@ -21,8 +21,8 @@ function read(state: d.LearnerState, t: d.LibraryText, how: "both" | "one" | "no
 }
 
 describe("graded reading library (extensive-reading, comprehensible-input)", () => {
-  it("reading library: at least ten original texts on each of four levels (A2.2 to B2.1), each a valid reading item with own gist, main idea and one why question whose single key the exact text span supports; every level has every kind of text", () => {
-    expect(texts.length).toBeGreaterThanOrEqual(40);
+  it("reading library: at least ten original texts on each of five levels (A2.1 to B2.1), each a valid reading item with own gist, main idea and one why question whose single key the exact text span supports; every level has every kind of text", () => {
+    expect(texts.length).toBeGreaterThanOrEqual(50);
     expect(new Set(texts.map(t => t.id)).size).toBe(texts.length);
     for (const t of texts) {
       expect(d.validateLibraryText(t), t.id).toBe(true);
@@ -48,6 +48,7 @@ describe("graded reading library (extensive-reading, comprehensible-input)", () 
     expect(keyLongest.length).toBeLessThanOrEqual(choices.length / 2);
     // A step up in length from level to level (the authors' grading; not calibrated on learners).
     const mean = (l: d.LibraryLevel) => at(l).reduce((n, t) => n + t.word_count, 0) / at(l).length;
+    expect(mean("A2.1")).toBeLessThan(mean("A2.2"));
     expect(mean("A2.2")).toBeLessThan(mean("B1.1"));
     expect(mean("B1.1")).toBeLessThan(mean("B1.2"));
     expect(mean("B1.2")).toBeLessThan(mean("B2.1"));
@@ -80,6 +81,11 @@ describe("graded reading library (extensive-reading, comprehensible-input)", () 
     expect(d.suggestLevel(texts, s)).toEqual({ code: "stay", level: "B1.1", clean: 0 });
     s = read(s, b2!, "none");
     expect(d.suggestLevel(texts, s)).toEqual({ code: "down", level: "A2.2", from: "B1.1" });
+    // Two A2.2 texts that were too hard: the shortest texts are the level below, and nothing goes below those.
+    let easy = read(read(d.blankState(), at("A2.2")[0]!, "none"), at("A2.2")[1]!, "none");
+    expect(d.suggestLevel(texts, easy)).toEqual({ code: "down", level: "A2.1", from: "A2.2" });
+    easy = read(read(easy, at("A2.1")[0]!, "none"), at("A2.1")[1]!, "none");
+    expect(d.suggestLevel(texts, easy)).toMatchObject({ code: "stay", level: "A2.1" });
     // A learner who chose B1.1 first is not sent back to A2.2 by an empty A2.2.
     let own = read(d.blankState(), at("B1.1")[0]!, "one");
     expect(d.suggestLevel(texts, own)).toEqual({ code: "stay", level: "B1.1", clean: 0 });

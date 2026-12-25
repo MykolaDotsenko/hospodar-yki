@@ -1855,6 +1855,506 @@
         "round": "2026-12-21-writing",
         "content_hash": "sha256:a53c2632f67cf4e0d832f62039b903eaf6b2fcd864bc9fad1ee95269b5bc6ef1"
       }
+    },
+    {
+      "id": "b1-clinic-038",
+      "level": "A2.1",
+      "topic": "identity",
+      "genre": "informal_message",
+      "title_fi": "Hei, uusi ryhmä!",
+      "prompt_fi": "Aloitat uudella suomen kurssilla. Kirjoita ryhmälle lyhyt viesti: kuka olet, mistä olet kotoisin, missä asut nyt ja mistä pidät.",
+      "required": [
+        "nimi",
+        "kotimaa",
+        "asuinpaikka nyt",
+        "mistä pidät"
+      ],
+      "first_draft_fi": "Hei! Minun nimi Andrii. Olen Ukrainasta. Minä asun Tampere. Minä tykkään musiikki.",
+      "issues": [
+        {
+          "fragment_fi": "Minun nimi Andrii",
+          "why_uk": "Бракує дієслова on і закінчення -ni: «Minun nimeni on Andrii». У розмові кажуть і «mun nimi on».",
+          "focus": "grammar"
+        },
+        {
+          "fragment_fi": "Minä asun Tampere",
+          "why_uk": "«Де?» — із закінченням: «Asun Tampereella».",
+          "focus": "grammar"
+        },
+        {
+          "fragment_fi": "Minä tykkään musiikki",
+          "why_uk": "Після tykätä слово має закінчення -sta: «Tykkään musiikista».",
+          "focus": "grammar"
+        }
+      ],
+      "model_fi": "Hei kaikki!\n\nMinun nimeni on Andrii. Olen kotoisin Ukrainasta, mutta nyt asun Tampereella. Pidän musiikista ja soitan kitaraa. Kiva tutustua!\n\nTerveisin\nAndrii",
+      "transfer_fi": "Kirjoita uudelle naapurille lappu oveen: kuka olet, missä kerroksessa asut ja milloin olet kotona.",
+      "feedback_uk": "Спершу зміст: ім'я, звідки ти, де живеш і що любиш. Потім закінчення слів.",
+      "model_visibility": "after_attempt",
+      "draft_status": "deliberately_incomplete_with_errors",
+      "model_note_uk": "Зразок лише показує один вдалий варіант; ніхто офіційно його не оцінював.",
+      "self_check_uk": [
+        "Чи виконані всі вимоги завдання?",
+        "Чи зрозуміло, яка дія очікується від адресата?",
+        "Чи відповідає стиль ситуації?",
+        "Чи є зрозумілі логічні зв'язки?",
+        "Чи можеш написати новий текст без підказок?"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:8e76c77e4c785fce09818af4ba775d930bafba1d3640a4bb07ef2dc91f066287"
+      }
+    },
+    {
+      "id": "b1-clinic-039",
+      "level": "A2.1",
+      "topic": "housing",
+      "genre": "informal_message",
+      "title_fi": "Muutin uuteen kotiin",
+      "prompt_fi": "Muutit uuteen kotiin. Kirjoita ystävälle: missä asut nyt, millainen asunto on ja mitä vielä puuttuu. Kutsu ystävä käymään.",
+      "required": [
+        "missä asut",
+        "millainen asunto on",
+        "mitä puuttuu",
+        "kutsu"
+      ],
+      "first_draft_fi": "Moi! Minä on uusi koti. Se on kaksi huone ja keittiö. Tule!",
+      "issues": [
+        {
+          "fragment_fi": "Minä on uusi koti",
+          "why_uk": "«У мене є» — minulla on: «Minulla on uusi koti».",
+          "focus": "grammar"
+        },
+        {
+          "fragment_fi": "Se on kaksi huone",
+          "why_uk": "У квартирі є: «Siinä on». Після числа слово змінюється; слова на -e мають -tta: «kaksi huonetta».",
+          "focus": "grammar"
+        },
+        {
+          "fragment_fi": "Tule!",
+          "why_uk": "Не сказано, чого ще бракує, де це і коли приходити. Друг не зможе прийти за таким запрошенням.",
+          "focus": "task_fulfilment"
+        }
+      ],
+      "model_fi": "Moi Liisa!\n\nMinulla on uusi koti. Asun nyt Kalliossa, kolmannessa kerroksessa. Asunnossa on kaksi huonetta ja keittiö. Sohva puuttuu vielä, mutta kahvinkeitin on jo täällä. Tule käymään sunnuntaina kello kaksi!\n\nTerveisin\nOlena",
+      "transfer_fi": "Kirjoita ystävälle, millainen on oma huoneesi: mitä siellä on ja mitä haluat ostaa.",
+      "feedback_uk": "Спершу зміст: де, який дім, чого бракує, коли приходити. Потім minulla on і форми після чисел.",
+      "model_visibility": "after_attempt",
+      "draft_status": "deliberately_incomplete_with_errors",
+      "model_note_uk": "Зразок лише показує один вдалий варіант; ніхто офіційно його не оцінював.",
+      "self_check_uk": [
+        "Чи виконані всі вимоги завдання?",
+        "Чи зрозуміло, яка дія очікується від адресата?",
+        "Чи відповідає стиль ситуації?",
+        "Чи є зрозумілі логічні зв'язки?",
+        "Чи можеш написати новий текст без підказок?"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:a66df5fd4478cc0f3f967a728a820790c6471d43287acadc28bff7e0bd58d4f4"
+      }
+    },
+    {
+      "id": "b1-clinic-040",
+      "level": "A2.1",
+      "topic": "services",
+      "genre": "informal_message",
+      "title_fi": "Voisitko käydä kaupassa?",
+      "prompt_fi": "Olet kipeä. Pyydä ystävää käymään kaupassa. Kerro, mitkä kolme asiaa tarvitset ja miten maksat hänelle. Muista myös kiittää.",
+      "required": [
+        "miksi pyydät",
+        "kolme ostosta",
+        "maksaminen",
+        "kiitos"
+      ],
+      "first_draft_fi": "Hei! Osta minulle leipä ja maito. Haluan myös kolme banaani. Kiitos.",
+      "issues": [
+        {
+          "fragment_fi": "Osta minulle",
+          "why_uk": "Звучить як наказ. Прохання: «Voisitko ostaa minulle…?»",
+          "focus": "register"
+        },
+        {
+          "fragment_fi": "kolme banaani",
+          "why_uk": "Після числа слово змінюється; banaani отримує -a: «kolme banaania».",
+          "focus": "grammar"
+        },
+        {
+          "fragment_fi": "Kiitos.",
+          "why_uk": "Не сказано, чому ти просиш і як повернеш гроші.",
+          "focus": "task_fulfilment"
+        }
+      ],
+      "model_fi": "Hei Marko!\n\nOlen tänään kipeä enkä voi mennä kauppaan. Voisitko ostaa minulle leivän, litran maitoa ja kolme banaania? Maksan sinulle käteisellä, kun tulet.\n\nKiitos paljon!\nIhor",
+      "transfer_fi": "Olet menossa kauppaan. Kirjoita kämppäkaverille: kysy, mitä hän tarvitsee, ja kerro, milloin tulet takaisin.",
+      "feedback_uk": "Спершу зміст: чому, що саме і як заплатиш. Потім чемне прохання й форми після чисел.",
+      "model_visibility": "after_attempt",
+      "draft_status": "deliberately_incomplete_with_errors",
+      "model_note_uk": "Зразок лише показує один вдалий варіант; ніхто офіційно його не оцінював.",
+      "self_check_uk": [
+        "Чи виконані всі вимоги завдання?",
+        "Чи зрозуміло, яка дія очікується від адресата?",
+        "Чи відповідає стиль ситуації?",
+        "Чи є зрозумілі логічні зв'язки?",
+        "Чи можеш написати новий текст без підказок?"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:27a618264901ddc5572fa5c47eae4c6fb06eadb09f5fb2957b6df88c797a0b9c"
+      }
+    },
+    {
+      "id": "b1-clinic-041",
+      "level": "A2.1",
+      "topic": "culture",
+      "genre": "informal_message",
+      "title_fi": "Lähdetkö elokuviin?",
+      "prompt_fi": "Pyydä kaveri mukaan elokuviin. Kerro, minkä elokuvan haluat nähdä, milloin elokuva alkaa ja missä tapaatte.",
+      "required": [
+        "elokuva",
+        "päivä ja kello",
+        "tapaamispaikka",
+        "kysymys kaverille"
+      ],
+      "first_draft_fi": "Moi! Minä haluan elokuva sinun kanssa. Elokuva on lauantai. Tuletko?",
+      "issues": [
+        {
+          "fragment_fi": "Minä haluan elokuva",
+          "why_uk": "Бракує дієслова: «Haluan mennä elokuviin».",
+          "focus": "grammar"
+        },
+        {
+          "fragment_fi": "Elokuva on lauantai",
+          "why_uk": "Коли? День має закінчення -na: «lauantaina».",
+          "focus": "grammar"
+        },
+        {
+          "fragment_fi": "Tuletko?",
+          "why_uk": "Не сказано, який фільм, о котрій і де зустрінетеся.",
+          "focus": "task_fulfilment"
+        }
+      ],
+      "model_fi": "Moi Anna!\n\nHaluatko mennä elokuviin lauantaina? Haluan nähdä uuden suomalaisen komedian. Elokuva alkaa kello kuusi. Tavataan puoli kuusi elokuvateatterin edessä. Sopiiko sinulle?\n\nTerveisin\nTaras",
+      "transfer_fi": "Kaverisi pyysi sinua konserttiin, mutta et pääse. Kirjoita: kiitä, kerro syy ja ehdota toista päivää.",
+      "feedback_uk": "Спершу зміст: що, коли, де і запитання. Потім форми дня й місця.",
+      "model_visibility": "after_attempt",
+      "draft_status": "deliberately_incomplete_with_errors",
+      "model_note_uk": "Зразок лише показує один вдалий варіант; ніхто офіційно його не оцінював.",
+      "self_check_uk": [
+        "Чи виконані всі вимоги завдання?",
+        "Чи зрозуміло, яка дія очікується від адресата?",
+        "Чи відповідає стиль ситуації?",
+        "Чи є зрозумілі логічні зв'язки?",
+        "Чи можеш написати новий текст без підказок?"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:710364053287dd5b343e3d45b8c93191799d1a63e61052220dfec38a69870bd9"
+      }
+    },
+    {
+      "id": "b1-clinic-042",
+      "level": "A2.1",
+      "topic": "travel",
+      "genre": "informal_message",
+      "title_fi": "Tulen bussilla",
+      "prompt_fi": "Matkustat ystävän luo bussilla. Kirjoita hänelle: milloin bussi tulee perille ja mitä sinulla on mukana. Pyydä häntä tulemaan vastaan.",
+      "required": [
+        "päivä ja kello",
+        "millä tulet",
+        "mitä on mukana",
+        "pyyntö"
+      ],
+      "first_draft_fi": "Hei! Minä tulen bussi. Bussi on kello kolme. Sinä tulet asema.",
+      "issues": [
+        {
+          "fragment_fi": "Minä tulen bussi",
+          "why_uk": "Чим їдеш — закінчення -lla: «Tulen bussilla».",
+          "focus": "grammar"
+        },
+        {
+          "fragment_fi": "Bussi on kello kolme",
+          "why_uk": "Не зрозуміло, це відправлення чи прибуття: «Bussi tulee perille kello kolme». Бракує й дня, і того, що ти везеш із собою.",
+          "focus": "task_fulfilment"
+        },
+        {
+          "fragment_fi": "Sinä tulet asema",
+          "why_uk": "Прохання краще сказати як запитання, а «куди?» має закінчення: «Voitko tulla asemalle?»",
+          "focus": "grammar"
+        }
+      ],
+      "model_fi": "Hei Sofia!\n\nTulen luoksesi perjantaina bussilla. Bussi tulee perille kello kolme. Minulla on kaksi isoa laukkua. Voitko tulla linja-autoasemalle vastaan?\n\nNähdään pian!\nOleh",
+      "transfer_fi": "Ystävä tulee sinun kaupunkiisi junalla. Kirjoita hänelle, miten hän pääsee asemalta kotiisi.",
+      "feedback_uk": "Спершу зміст: день, час прибуття, багаж і прохання. Потім закінчення «чим» і «куди».",
+      "model_visibility": "after_attempt",
+      "draft_status": "deliberately_incomplete_with_errors",
+      "model_note_uk": "Зразок лише показує один вдалий варіант; ніхто офіційно його не оцінював.",
+      "self_check_uk": [
+        "Чи виконані всі вимоги завдання?",
+        "Чи зрозуміло, яка дія очікується від адресата?",
+        "Чи відповідає стиль ситуації?",
+        "Чи є зрозумілі логічні зв'язки?",
+        "Чи можеш написати новий текст без підказок?"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:742a7a3b79b6c59c1b3d3845822073e2f7469764e2d0a8142da69a7ed959ef48"
+      }
+    },
+    {
+      "id": "b1-clinic-043",
+      "level": "A2.1",
+      "topic": "health",
+      "genre": "informal_message",
+      "title_fi": "En tule tänään kurssille",
+      "prompt_fi": "Olet kipeä etkä voi tulla kurssille. Kirjoita opettajalle: mikä sinulla on, milloin tulet takaisin, ja kysy läksyistä. Muista tervehdys ja nimesi.",
+      "required": [
+        "mikä vaivaa",
+        "milloin palaat",
+        "kysymys läksyistä",
+        "tervehdys ja nimi"
+      ],
+      "first_draft_fi": "Hei opettaja! Minä en tulla tänään. Minulla kuume. Mikä läksy?",
+      "issues": [
+        {
+          "fragment_fi": "Minä en tulla tänään",
+          "why_uk": "Після en — коротка форма: «En tule tänään» або «En voi tulla tänään».",
+          "focus": "grammar"
+        },
+        {
+          "fragment_fi": "Minulla kuume",
+          "why_uk": "Бракує on, а про температуру кажуть із закінченням -tta: «Minulla on kuumetta».",
+          "focus": "grammar"
+        },
+        {
+          "fragment_fi": "Mikä läksy?",
+          "why_uk": "Замало для листа вчителеві: «Voitko kertoa, mitä läksyksi tulee?» І не сказано, коли ти повернешся, та бракує підпису з іменем.",
+          "focus": "task_fulfilment"
+        }
+      ],
+      "model_fi": "Hei Päivi!\n\nEn voi tulla tänään kurssille, koska olen kipeä. Minulla on kuumetta ja kurkku on kipeä. Tulen takaisin varmaan maanantaina. Voitko kertoa, mitä läksyksi tulee?\n\nTerveisin\nIryna",
+      "transfer_fi": "Lapsesi on kipeä. Kirjoita opettajalle: kuka on kipeä, mitä hänellä on ja kuinka kauan hän on kotona.",
+      "feedback_uk": "Спершу зміст: що з тобою, коли повернешся, запитання. Потім заперечення й minulla on.",
+      "model_visibility": "after_attempt",
+      "draft_status": "deliberately_incomplete_with_errors",
+      "model_note_uk": "Зразок лише показує один вдалий варіант; ніхто офіційно його не оцінював.",
+      "self_check_uk": [
+        "Чи виконані всі вимоги завдання?",
+        "Чи зрозуміло, яка дія очікується від адресата?",
+        "Чи відповідає стиль ситуації?",
+        "Чи є зрозумілі логічні зв'язки?",
+        "Чи можеш написати новий текст без підказок?"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:fe039953af1ac8b832c5cd8c77e5a04e48afab0c6c054c519bf753ca0d7227cc"
+      }
+    },
+    {
+      "id": "b1-clinic-044",
+      "level": "A2.1",
+      "topic": "work",
+      "genre": "informal_message",
+      "title_fi": "Olen myöhässä",
+      "prompt_fi": "Myöhästyt töistä. Kirjoita esihenkilölle: miksi olet myöhässä ja milloin tulet. Pyydä anteeksi. Muista tervehdys ja nimesi.",
+      "required": [
+        "syy",
+        "milloin tulet",
+        "anteeksipyyntö",
+        "tervehdys ja nimi"
+      ],
+      "first_draft_fi": "Moi! Minä myöhässä. Bussi ei tule. Minä tulen kello kahdeksan puoli.",
+      "issues": [
+        {
+          "fragment_fi": "Minä myöhässä",
+          "why_uk": "Бракує вибачення й дієслова: «Anteeksi, olen myöhässä».",
+          "focus": "grammar"
+        },
+        {
+          "fragment_fi": "kello kahdeksan puoli",
+          "why_uk": "Пів на дев'яту — «puoli yhdeksän»: фінською, як і українською, називають наступну годину.",
+          "focus": "grammar"
+        },
+        {
+          "fragment_fi": "Moi!",
+          "why_uk": "Керівникові краще написати «Hei Sari!», а наприкінці додати своє ім'я: інакше незрозуміло, хто запізнюється.",
+          "focus": "task_fulfilment"
+        }
+      ],
+      "model_fi": "Hei Sari!\n\nAnteeksi, olen myöhässä. Bussi ei tullut, ja odotan nyt seuraavaa. Olen töissä puoli yhdeksän.\n\nTerveisin\nMykhailo",
+      "transfer_fi": "Et voi tehdä iltavuoroa huomenna. Kirjoita työkaverille: pyydä häntä vaihtamaan vuoroa ja kerro, milloin sinä voit olla töissä.",
+      "feedback_uk": "Спершу зміст: причина, час, вибачення. Потім дієслово olla й година.",
+      "model_visibility": "after_attempt",
+      "draft_status": "deliberately_incomplete_with_errors",
+      "model_note_uk": "Зразок лише показує один вдалий варіант; ніхто офіційно його не оцінював.",
+      "self_check_uk": [
+        "Чи виконані всі вимоги завдання?",
+        "Чи зрозуміло, яка дія очікується від адресата?",
+        "Чи відповідає стиль ситуації?",
+        "Чи є зрозумілі логічні зв'язки?",
+        "Чи можеш написати новий текст без підказок?"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:6a3e1993b259aea6b262e9dae0cc82bc3f85f214b7c240c455800c1ec9ba7d80"
+      }
+    },
+    {
+      "id": "b1-clinic-045",
+      "level": "A2.1",
+      "topic": "environment",
+      "genre": "informal_message",
+      "title_fi": "Mennäänkö metsään?",
+      "prompt_fi": "Haluat mennä viikonloppuna metsään. Kirjoita ystävälle: milloin ja mihin menet ja mitä pitää ottaa mukaan. Kysy, tuleeko hän.",
+      "required": [
+        "päivä ja kello",
+        "paikka",
+        "mitä otetaan mukaan",
+        "kysymys"
+      ],
+      "first_draft_fi": "Hei! Me menemme lauantai. Menemme metsä. Sää on hyvä. Ota ruoka.",
+      "issues": [
+        {
+          "fragment_fi": "menemme lauantai",
+          "why_uk": "Коли? «Menemme lauantaina».",
+          "focus": "grammar"
+        },
+        {
+          "fragment_fi": "Menemme metsä",
+          "why_uk": "Куди? «Menemme metsään».",
+          "focus": "grammar"
+        },
+        {
+          "fragment_fi": "Ota ruoka.",
+          "why_uk": "Для прогулянки кажуть «Ota eväät mukaan». І бракує години, місця зустрічі та запитання, чи друг піде.",
+          "focus": "task_fulfilment"
+        }
+      ],
+      "model_fi": "Hei Jenni!\n\nMenen lauantaina metsään kävelemään. Lähden kello kymmenen kirjaston edestä. Tuletko mukaan? Ota lämmin takki ja vähän eväitä. Minä tuon kahvia.\n\nTerveisin\nKateryna",
+      "transfer_fi": "Olit ystävien kanssa rannalla. Kirjoita kaverille, mitä teitte ja millainen sää oli.",
+      "feedback_uk": "Спершу зміст: коли, куди, що взяти, запитання. Потім закінчення дня й місця.",
+      "model_visibility": "after_attempt",
+      "draft_status": "deliberately_incomplete_with_errors",
+      "model_note_uk": "Зразок лише показує один вдалий варіант; ніхто офіційно його не оцінював.",
+      "self_check_uk": [
+        "Чи виконані всі вимоги завдання?",
+        "Чи зрозуміло, яка дія очікується від адресата?",
+        "Чи відповідає стиль ситуації?",
+        "Чи є зрозумілі логічні зв'язки?",
+        "Чи можеш написати новий текст без підказок?"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:c1d2a71fc5809d5f6bcc5db46e7feedaec88b98c733f0f4ce45104e1178dfd13"
+      }
+    },
+    {
+      "id": "b1-clinic-046",
+      "level": "A2.1",
+      "topic": "society",
+      "genre": "informal_message",
+      "title_fi": "En pääse vanhempainiltaan",
+      "prompt_fi": "Lapsesi koulussa on vanhempainilta, mutta et pääse sinne. Kirjoita opettajalle: kuka olet, miksi et pääse ja mitä haluat tietää. Muista tervehdys.",
+      "required": [
+        "kuka olet",
+        "miksi et pääse",
+        "kysymys",
+        "tervehdys"
+      ],
+      "first_draft_fi": "Hei! Minä en pääse torstai. Minä olen työ. Mistä te puhutte?",
+      "issues": [
+        {
+          "fragment_fi": "Minä en pääse torstai",
+          "why_uk": "Коли? «En pääse torstaina». І не сказано, куди саме.",
+          "focus": "grammar"
+        },
+        {
+          "fragment_fi": "Minä olen työ",
+          "why_uk": "«Olen työ» означає «я — робота». На роботі — «olen töissä».",
+          "focus": "grammar"
+        },
+        {
+          "fragment_fi": "Hei!",
+          "why_uk": "Учитель не знає, хто пише: назви себе й дитину.",
+          "focus": "task_fulfilment"
+        }
+      ],
+      "model_fi": "Hei!\n\nOlen Marian äiti. En pääse torstaina vanhempainiltaan, koska olen illalla töissä. Voitteko lähettää minulle tärkeät asiat sähköpostilla? Haluaisin tietää, milloin luokkaretki on.\n\nTerveisin\nOksana Bondar",
+      "transfer_fi": "Lapsesi tulee huomenna kouluun myöhemmin. Kirjoita opettajalle: kuka tulee myöhemmin, miksi ja mihin aikaan.",
+      "feedback_uk": "Спершу зміст: хто ти, чому не прийдеш, про що питаєш. Потім форми дня й роботи.",
+      "model_visibility": "after_attempt",
+      "draft_status": "deliberately_incomplete_with_errors",
+      "model_note_uk": "Зразок лише показує один вдалий варіант; ніхто офіційно його не оцінював.",
+      "self_check_uk": [
+        "Чи виконані всі вимоги завдання?",
+        "Чи зрозуміло, яка дія очікується від адресата?",
+        "Чи відповідає стиль ситуації?",
+        "Чи є зрозумілі логічні зв'язки?",
+        "Чи можеш написати новий текст без підказок?"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:ff63261e4f2291d8258273efe2763b4868e2ba0324607e101262f66add0695bc"
+      }
+    },
+    {
+      "id": "b1-clinic-047",
+      "level": "A2.1",
+      "topic": "society",
+      "genre": "informal_message",
+      "title_fi": "Uusi osoite päiväkotiin",
+      "prompt_fi": "Muutit uuteen osoitteeseen. Kirjoita päiväkotiin: kenen vanhempi olet, mikä uusi osoite on ja milloin muutitte. Kysy, pitääkö sinun täyttää lomake.",
+      "required": [
+        "kuka olet",
+        "uusi osoite",
+        "muuttopäivä",
+        "kysymys"
+      ],
+      "first_draft_fi": "Hei! Meillä uusi osoite. Me muutimme maanantai. Tarvitseeko paperi?",
+      "issues": [
+        {
+          "fragment_fi": "Meillä uusi osoite",
+          "why_uk": "Бракує on: «Meillä on uusi osoite». І не написано ні самої адреси, ні хто ти й чия це дитина: «Olen Danylon isä».",
+          "focus": "task_fulfilment"
+        },
+        {
+          "fragment_fi": "Me muutimme maanantai",
+          "why_uk": "Коли? «Muutimme maanantaina».",
+          "focus": "grammar"
+        },
+        {
+          "fragment_fi": "Tarvitseeko paperi?",
+          "why_uk": "Хто й що має зробити? «Pitääkö minun täyttää lomake?»",
+          "focus": "grammar"
+        }
+      ],
+      "model_fi": "Hei!\n\nOlen Danylon isä. Muutimme maanantaina, ja meillä on nyt uusi osoite: Koivukuja 5 B 12. Puhelinnumero on sama. Pitääkö minun täyttää lomake?\n\nTerveisin\nSerhii Koval",
+      "transfer_fi": "Haluat, että ystäväsi hakee lapsesi päiväkodista. Kirjoita päiväkotiin: kuka hakee, milloin ja mikä hänen puhelinnumeronsa on.",
+      "feedback_uk": "Спершу зміст: хто ти, адреса, день, запитання. Потім meillä on і форма дня.",
+      "model_visibility": "after_attempt",
+      "draft_status": "deliberately_incomplete_with_errors",
+      "model_note_uk": "Зразок лише показує один вдалий варіант; ніхто офіційно його не оцінював.",
+      "self_check_uk": [
+        "Чи виконані всі вимоги завдання?",
+        "Чи зрозуміло, яка дія очікується від адресата?",
+        "Чи відповідає стиль ситуації?",
+        "Чи є зрозумілі логічні зв'язки?",
+        "Чи можеш написати новий текст без підказок?"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:ea14b896646378a3b702780900cc2255595da1ec2466b6938a8e98500bdb4da4"
+      }
     }
   ]
 }

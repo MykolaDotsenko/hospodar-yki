@@ -86,11 +86,11 @@ describe("real conversations: real people, an ordinary speaking rate, an open li
     expect(listeningView(run([...heard, { type: "REQUEST_SUPPORT", kind: "transcript" }]), l)).toMatchObject({ showTranscript: true, independent: false });
   });
 
-  it("the course by themes gives a passage at its own level: seven units listen to one, each passage once", () => {
-    const stage: Record<string, string> = { B1: "b1", "B1+": "b1plus" };
+  it("the course by themes gives a passage at its own level: ten units listen to one, each passage once", () => {
+    const stage: Record<string, string> = { B1: "b1", "B1+": "b1plus", "B2.1": "b21" };
     const used = courseUnits.flatMap(u => u.steps.flatMap(s => s.tasks.map(t => ({ u, l: talkLessons.find(l => l.id === t.id) }))).filter(x => x.l));
-    expect(used).toHaveLength(7);
-    expect(new Set(used.map(x => x.l!.id)).size).toBe(7);
+    expect(used).toHaveLength(10);
+    expect(new Set(used.map(x => x.l!.id)).size).toBe(10);
     for (const { u, l } of used) expect(u.stage, `${u.id}: ${l!.id}`).toBe(stage[l!.level_target]);
   });
 });

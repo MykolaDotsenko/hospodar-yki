@@ -4160,6 +4160,553 @@
         "round": "2026-12-23-aanet",
         "content_hash": "sha256:020b5cc7ddce76289c0a10a929ae2e7eb07051ebf020cb96078eb3141a726eee"
       }
+    },
+    {
+      "id": "gloss-a21-tarja",
+      "lesson_id": "a21-tarja",
+      "glosses": [
+        {
+          "term_fi": "samassa talossa",
+          "gloss_uk": "у тому самому будинку",
+          "base_uk": "sama — той самий"
+        },
+        {
+          "term_fi": "kotoisin",
+          "gloss_uk": "родом"
+        },
+        {
+          "term_fi": "päiväkodissa",
+          "gloss_uk": "у дитячому садку",
+          "base_uk": "päiväkoti — дитячий садок"
+        },
+        {
+          "term_fi": "iloisia",
+          "gloss_uk": "веселі",
+          "base_uk": "iloinen — веселий"
+        },
+        {
+          "term_fi": "leivon",
+          "gloss_uk": "печу",
+          "base_uk": "leipoa — пекти"
+        },
+        {
+          "term_fi": "joskus",
+          "gloss_uk": "якось, колись"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:d55c1f6e6940aa3bf07e2600d3a3b23ed43dfaf011da504f8345995f0b7826bb"
+      }
+    },
+    {
+      "id": "gloss-a21-huoltomies",
+      "lesson_id": "a21-huoltomies",
+      "glosses": [
+        {
+          "term_fi": "huollosta",
+          "gloss_uk": "із технічної служби",
+          "base_uk": "huolto — обслуговування будинку"
+        },
+        {
+          "term_fi": "suihkunne",
+          "gloss_uk": "ваш душ",
+          "base_uk": "suihku — душ"
+        },
+        {
+          "term_fi": "välillä",
+          "gloss_uk": "між"
+        },
+        {
+          "term_fi": "yleisavainta",
+          "gloss_uk": "універсальний ключ",
+          "base_uk": "yleisavain — ключ до всіх квартир"
+        },
+        {
+          "term_fi": "pyyhkeet",
+          "gloss_uk": "рушники",
+          "base_uk": "pyyhe — рушник"
+        },
+        {
+          "term_fi": "sovi",
+          "gloss_uk": "підходить",
+          "base_uk": "sopia — підходити"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:c93792e6c43018a9478bc1909425b3ef74ed8e52bb366fb6c4312224222c7715"
+      }
+    },
+    {
+      "id": "gloss-a21-tarjoukset",
+      "lesson_id": "a21-tarjoukset",
+      "glosses": [
+        {
+          "term_fi": "ostoksille",
+          "gloss_uk": "по покупки",
+          "base_uk": "ostos — покупка"
+        },
+        {
+          "term_fi": "suoraan uunista",
+          "gloss_uk": "просто з печі",
+          "base_uk": "uuni — піч"
+        },
+        {
+          "term_fi": "takaosasta",
+          "gloss_uk": "у кінці (магазину)",
+          "base_uk": "takaosa — задня частина"
+        },
+        {
+          "term_fi": "enintään",
+          "gloss_uk": "щонайбільше"
+        },
+        {
+          "term_fi": "kassojen lähellä",
+          "gloss_uk": "біля кас",
+          "base_uk": "kassa — каса"
+        },
+        {
+          "term_fi": "juhlapäivä",
+          "gloss_uk": "святковий день"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:a550577dc4b5736b51c0f8a7ab3021c8ece5d0b5e5062bceb3ca194527704312"
+      }
+    },
+    {
+      "id": "gloss-a21-perhepaiva",
+      "lesson_id": "a21-perhepaiva",
+      "glosses": [
+        {
+          "term_fi": "perhepäivä",
+          "gloss_uk": "сімейний день"
+        },
+        {
+          "term_fi": "maalata",
+          "gloss_uk": "малювати фарбами"
+        },
+        {
+          "term_fi": "opas",
+          "gloss_uk": "екскурсовод"
+        },
+        {
+          "term_fi": "ilmaiseksi",
+          "gloss_uk": "безкоштовно"
+        },
+        {
+          "term_fi": "eväitä",
+          "gloss_uk": "їжу з собою",
+          "base_uk": "eväät — їжа, взята з дому"
+        },
+        {
+          "term_fi": "ajoissa",
+          "gloss_uk": "вчасно, завчасу"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:25ad921d8078c77235d615c93462f44e30574f5bdd133890360a06d88ba38150"
+      }
+    },
+    {
+      "id": "gloss-a21-juna-ouluun",
+      "lesson_id": "a21-juna-ouluun",
+      "glosses": [
+        {
+          "term_fi": "matkustajat",
+          "gloss_uk": "пасажири",
+          "base_uk": "matkustaja — пасажир"
+        },
+        {
+          "term_fi": "raiteelta",
+          "gloss_uk": "з колії",
+          "base_uk": "raide — колія"
+        },
+        {
+          "term_fi": "myöhässä",
+          "gloss_uk": "із запізненням"
+        },
+        {
+          "term_fi": "keskellä",
+          "gloss_uk": "посередині"
+        },
+        {
+          "term_fi": "Lastenvaunujen",
+          "gloss_uk": "дитячих візків",
+          "base_uk": "lastenvaunut — дитячий візок"
+        },
+        {
+          "term_fi": "vaunussa",
+          "gloss_uk": "у вагоні",
+          "base_uk": "vaunu — вагон"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:d9607cbc530813e90f8df801d5fbcd7db7891e15fc9a47815b2627b29994d2f8"
+      }
+    },
+    {
+      "id": "gloss-a21-uusi-laakariaika",
+      "lesson_id": "a21-uusi-laakariaika",
+      "glosses": [
+        {
+          "term_fi": "terveysasemalta",
+          "gloss_uk": "з поліклініки",
+          "base_uk": "terveysasema — поліклініка"
+        },
+        {
+          "term_fi": "siirtää",
+          "gloss_uk": "перенести"
+        },
+        {
+          "term_fi": "pohjakerroksessa",
+          "gloss_uk": "на найнижчому поверсі",
+          "base_uk": "pohjakerros — нижній (цокольний) поверх"
+        },
+        {
+          "term_fi": "verikoetta",
+          "gloss_uk": "аналізу крові",
+          "base_uk": "verikoe — аналіз крові"
+        },
+        {
+          "term_fi": "Kuulemiin",
+          "gloss_uk": "до побачення (телефоном)"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:48f5f02263db4d69eebebfceb61879813f5f2507d161def95e6d8c326b324732"
+      }
+    },
+    {
+      "id": "gloss-a21-sarin-vuoro",
+      "lesson_id": "a21-sarin-vuoro",
+      "glosses": [
+        {
+          "term_fi": "vuoroni",
+          "gloss_uk": "мою зміну",
+          "base_uk": "vuoro — зміна, черга"
+        },
+        {
+          "term_fi": "Siivoa",
+          "gloss_uk": "прибери",
+          "base_uk": "siivota — прибирати"
+        },
+        {
+          "term_fi": "käytävä",
+          "gloss_uk": "коридор"
+        },
+        {
+          "term_fi": "kaapissa",
+          "gloss_uk": "у шафі",
+          "base_uk": "kaappi — шафа"
+        },
+        {
+          "term_fi": "sammuta",
+          "gloss_uk": "вимкни",
+          "base_uk": "sammuttaa — вимикати"
+        },
+        {
+          "term_fi": "lopuksi",
+          "gloss_uk": "наприкінці"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:11ddd64943b418bf635315d44e6aa8f90ce9932bab574af8fcab4ada7a3637ef"
+      }
+    },
+    {
+      "id": "gloss-a21-viikonlopun-saa",
+      "lesson_id": "a21-viikonlopun-saa",
+      "glosses": [
+        {
+          "term_fi": "sää",
+          "gloss_uk": "погода"
+        },
+        {
+          "term_fi": "Etelässä",
+          "gloss_uk": "на півдні",
+          "base_uk": "etelä — південь"
+        },
+        {
+          "term_fi": "astetta",
+          "gloss_uk": "градусів",
+          "base_uk": "aste — градус"
+        },
+        {
+          "term_fi": "pohjoisessa",
+          "gloss_uk": "на півночі",
+          "base_uk": "pohjoinen — північ"
+        },
+        {
+          "term_fi": "veneellä",
+          "gloss_uk": "човном",
+          "base_uk": "vene — човен"
+        },
+        {
+          "term_fi": "viileämpi",
+          "gloss_uk": "прохолодніший",
+          "base_uk": "viileä — прохолодний"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:5d53909a2e6eb3ff6f5e156d501940eb7d94363ae5546b0455fbc10f9e0978f3"
+      }
+    },
+    {
+      "id": "gloss-a21-henkilokortti",
+      "lesson_id": "a21-henkilokortti",
+      "glosses": [
+        {
+          "term_fi": "haet",
+          "gloss_uk": "подаєш заяву на",
+          "base_uk": "hakea — подавати заяву, забирати"
+        },
+        {
+          "term_fi": "henkilökorttia",
+          "gloss_uk": "посвідчення особи",
+          "base_uk": "henkilökortti — ID-картка"
+        },
+        {
+          "term_fi": "valokuvan",
+          "gloss_uk": "фотографію",
+          "base_uk": "valokuva — фотографія"
+        },
+        {
+          "term_fi": "jos",
+          "gloss_uk": "якщо"
+        },
+        {
+          "term_fi": "edessä",
+          "gloss_uk": "перед"
+        },
+        {
+          "term_fi": "parin viikon päästä",
+          "gloss_uk": "через кілька тижнів",
+          "base_uk": "pari — пара, кілька"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:7a5ec6437b0a216a4bc86df1b7b9cce16cc01db98ac792ed0e970114b4f46cd9"
+      }
+    },
+    {
+      "id": "gloss-b21-saunavuoro",
+      "lesson_id": "b21-saunavuoro",
+      "glosses": [
+        {
+          "term_fi": "tyytyä",
+          "gloss_uk": "задовольнитися"
+        },
+        {
+          "term_fi": "paheksua",
+          "gloss_uk": "осуджувати"
+        },
+        {
+          "term_fi": "arvottaisiin",
+          "gloss_uk": "розігрували б жеребом",
+          "base_uk": "arpoa — тягнути жереб"
+        },
+        {
+          "term_fi": "luopunut",
+          "gloss_uk": "відмовився",
+          "base_uk": "luopua — відмовлятися від чогось"
+        },
+        {
+          "term_fi": "suhtauduin",
+          "gloss_uk": "я поставився (поставилася)",
+          "base_uk": "suhtautua — ставитися"
+        },
+        {
+          "term_fi": "Lauteilla",
+          "gloss_uk": "на полицях сауни",
+          "base_uk": "lauteet — полиці в сауні"
+        },
+        {
+          "term_fi": "ulvoo",
+          "gloss_uk": "виє",
+          "base_uk": "ulvoa — вити"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:aa2b2495178f818eed3e9dfbe39db65a20754b197d50520675079fa3f429f150"
+      }
+    },
+    {
+      "id": "gloss-b21-museo-ilman-teksteja",
+      "lesson_id": "b21-museo-ilman-teksteja",
+      "glosses": [
+        {
+          "term_fi": "ilahtunut",
+          "gloss_uk": "зрадів (зраділа)",
+          "base_uk": "ilahtua — зрадіти"
+        },
+        {
+          "term_fi": "oletti",
+          "gloss_uk": "припускав",
+          "base_uk": "olettaa — припускати"
+        },
+        {
+          "term_fi": "viipyivät",
+          "gloss_uk": "затримувалися",
+          "base_uk": "viipyä — затримуватися"
+        },
+        {
+          "term_fi": "vilkaisseet",
+          "gloss_uk": "глянули мигцем",
+          "base_uk": "vilkaista — глянути мигцем"
+        },
+        {
+          "term_fi": "haittaa",
+          "gloss_uk": "шкода",
+          "base_uk": "haitta — шкода, вада"
+        },
+        {
+          "term_fi": "saada sellaista aikaan",
+          "gloss_uk": "спричиняти таке",
+          "base_uk": "saada aikaan — спричинити"
+        },
+        {
+          "term_fi": "perältä",
+          "gloss_uk": "у глибині (зали)",
+          "base_uk": "perä — задня частина"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:35fb431c0079823a18017edcb38be9ff5c448dda099545b9b2739ea37722657d"
+      }
+    },
+    {
+      "id": "gloss-b21-yojunalla",
+      "lesson_id": "b21-yojunalla",
+      "glosses": [
+        {
+          "term_fi": "puolustamaan",
+          "gloss_uk": "захищати",
+          "base_uk": "puolustaa — захищати"
+        },
+        {
+          "term_fi": "lakkaan",
+          "gloss_uk": "я перестаю",
+          "base_uk": "lakata — переставати"
+        },
+        {
+          "term_fi": "venyi",
+          "gloss_uk": "розтягнулося",
+          "base_uk": "venyä — розтягуватися"
+        },
+        {
+          "term_fi": "huokailtiin",
+          "gloss_uk": "зітхали",
+          "base_uk": "huokailla — зітхати"
+        },
+        {
+          "term_fi": "huvittunut",
+          "gloss_uk": "той, кому весело; тут із запереченням: було зовсім не до сміху"
+        },
+        {
+          "term_fi": "seikkailu",
+          "gloss_uk": "пригода"
+        },
+        {
+          "term_fi": "riittää",
+          "gloss_uk": "вистачає, достатньо"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:e2037e8746f8c48a0df02b7d8b223297c8f10ee32bf69a37c769c310c6f7d3b4"
+      }
+    },
+    {
+      "id": "gloss-b21-lupiinit",
+      "lesson_id": "b21-lupiinit",
+      "glosses": [
+        {
+          "term_fi": "haitallinen vieraslaji",
+          "gloss_uk": "шкідливий чужорідний вид",
+          "base_uk": "vieraslaji — чужорідний вид"
+        },
+        {
+          "term_fi": "pientareet",
+          "gloss_uk": "узбіччя",
+          "base_uk": "piennar — узбіччя, межа"
+        },
+        {
+          "term_fi": "syrjäyttää",
+          "gloss_uk": "витісняє"
+        },
+        {
+          "term_fi": "syypää",
+          "gloss_uk": "винуватець"
+        },
+        {
+          "term_fi": "kissankelloja",
+          "gloss_uk": "дзвоників",
+          "base_uk": "kissankello — дзвоник (квітка)"
+        },
+        {
+          "term_fi": "niittää",
+          "gloss_uk": "косити"
+        },
+        {
+          "term_fi": "viikatetta",
+          "gloss_uk": "косу",
+          "base_uk": "viikate — коса"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:0de8e1d21578472ae32c87fff4b0358306a4902cd8c0e2a7e9338b74ef8f3fd8"
+      }
     }
   ]
 }

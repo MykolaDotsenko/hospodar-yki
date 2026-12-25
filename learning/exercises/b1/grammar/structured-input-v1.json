@@ -10,6 +10,1229 @@
   "instructions_uk": "Спершу зрозумій речення: усе вирішує закінчення одного слова. Потім правило, нові речення, власна форма і власний текст без оцінки. Через 7 днів — нові речення без правила.",
   "sets": [
     {
+      "id": "si-kuka-puhuu",
+      "level": "A2.1",
+      "title_uk": "Asun, asut, asumme",
+      "focus_uk": "Про кого йдеться: слова «я» чи «ти» можна не казати, бо їх видно з дієслова",
+      "items": [
+        {
+          "text_fi": "Asun Lahdessa.",
+          "cue_fi": "Asun",
+          "question_uk": "Хто живе в Лахті?",
+          "options_uk": [
+            "Той, хто говорить",
+            "Той, до кого говорять"
+          ],
+          "correct_index": 0,
+          "why_uk": "Asun: -n — я."
+        },
+        {
+          "text_fi": "Puhut hyvin suomea.",
+          "cue_fi": "Puhut",
+          "question_uk": "Хто добре говорить фінською?",
+          "options_uk": [
+            "Я",
+            "Ти"
+          ],
+          "correct_index": 1,
+          "why_uk": "Puhut: -t — ти."
+        },
+        {
+          "text_fi": "Opiskelemme samassa ryhmässä.",
+          "cue_fi": "Opiskelemme",
+          "question_uk": "Хто вчиться в одній групі?",
+          "options_uk": [
+            "Ми",
+            "Вони",
+            "Ви"
+          ],
+          "correct_index": 0,
+          "why_uk": "Opiskelemme: -mme — ми."
+        },
+        {
+          "text_fi": "Tulette aina ajoissa.",
+          "cue_fi": "Tulette",
+          "question_uk": "Хто приходить вчасно?",
+          "options_uk": [
+            "Ми",
+            "Ви"
+          ],
+          "correct_index": 1,
+          "why_uk": "Tulette: -tte — ви."
+        },
+        {
+          "text_fi": "Olet oikeassa.",
+          "cue_fi": "Olet",
+          "question_uk": "Хто має рацію?",
+          "options_uk": [
+            "Ти",
+            "Я"
+          ],
+          "correct_index": 0,
+          "why_uk": "Olet: -t — ти. Я — olen."
+        }
+      ],
+      "contrast": [
+        {
+          "fi": "asun",
+          "uk": "я живу"
+        },
+        {
+          "fi": "asut",
+          "uk": "ти живеш"
+        },
+        {
+          "fi": "asumme",
+          "uk": "ми живемо"
+        },
+        {
+          "fi": "asutte",
+          "uk": "ви живете"
+        }
+      ],
+      "rule_uk": "Закінчення дієслова показує особу: -n — я, -t — ти, -mme — ми, -tte — ви.\n\nТому minä й sinä часто пропускають: Asun Lahdessa — я живу в Лахті.\n\nДля «він», «вона» й «вони» слово лишають: Hän asuu Lahdessa. He asuvat Lahdessa.",
+      "form": {
+        "situation_uk": "Ти кажеш, що трохи говориш фінською.",
+        "prompt_fi": "___ vähän suomea.",
+        "lemma_fi": "puhua",
+        "answer_fi": "Puhun",
+        "accepted_alternatives_fi": [
+          "Minä puhun",
+          "Mä puhun"
+        ],
+        "translation_uk": "Я трохи говорю фінською."
+      },
+      "transfer_prompt_uk": "Познайомся письмово: напиши фінською, де ти живеш і що вивчаєш. Потім постав ті самі запитання іншій людині.",
+      "delayed_check": {
+        "items": [
+          {
+            "text_fi": "Opiskelet ahkerasti.",
+            "cue_fi": "Opiskelet",
+            "question_uk": "Хто старанно вчиться?",
+            "options_uk": [
+              "Я",
+              "Ти"
+            ],
+            "correct_index": 1,
+            "why_uk": "Opiskelet: -t — ти."
+          },
+          {
+            "text_fi": "Syömme kello kuusi.",
+            "cue_fi": "Syömme",
+            "question_uk": "Хто їсть о шостій?",
+            "options_uk": [
+              "Ми",
+              "Ви"
+            ],
+            "correct_index": 0,
+            "why_uk": "Syömme: -mme — ми."
+          }
+        ],
+        "form": {
+          "situation_uk": "Ти кажеш, що ви з родиною вдома говорите українською.",
+          "prompt_fi": "Kotona ___ ukrainaa.",
+          "lemma_fi": "puhua",
+          "answer_fi": "puhumme",
+          "accepted_alternatives_fi": [
+            "me puhumme",
+            "puhutaan",
+            "me puhutaan"
+          ],
+          "translation_uk": "Удома ми говоримо українською."
+        },
+        "transfer_prompt_uk": "Напиши фінською три речення про свою родину чи друзів: де ви живете і якими мовами говорите."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:f4be75afc01e5efcb6f5e04d7fdf7d57263f540572d5fc5745abd5eb2838b7ec"
+      }
+    },
+    {
+      "id": "si-minulla-on",
+      "level": "A2.1",
+      "title_uk": "Minulla on: у кого що є",
+      "focus_uk": "Те саме закінчення -lla: у людини щось є, а на речі щось лежить",
+      "items": [
+        {
+          "text_fi": "Naapurilla on kaksi koiraa.",
+          "cue_fi": "Naapurilla",
+          "question_uk": "Що ми дізналися?",
+          "options_uk": [
+            "Хтось із сусідів має двох собак",
+            "Сусідів двоє, і в них є собака"
+          ],
+          "correct_index": 0,
+          "why_uk": "Naapurilla on: у сусіда чи сусідки є."
+        },
+        {
+          "text_fi": "Onko sinulla avain?",
+          "cue_fi": "sinulla",
+          "question_uk": "Що хочуть знати?",
+          "options_uk": [
+            "Чи ключ у мене",
+            "Чи ключ у тебе"
+          ],
+          "correct_index": 1,
+          "why_uk": "Sinulla: у тебе. У мене — minulla."
+        },
+        {
+          "text_fi": "Pöydällä on avain.",
+          "cue_fi": "Pöydällä",
+          "question_uk": "Де ключ?",
+          "options_uk": [
+            "На столі",
+            "У когось із гостей"
+          ],
+          "correct_index": 0,
+          "why_uk": "Pöydällä: стіл — це річ, тому -llä означає «на»."
+        },
+        {
+          "text_fi": "Meillä ei ole hissiä.",
+          "cue_fi": "Meillä",
+          "question_uk": "Що не так із ліфтом?",
+          "options_uk": [
+            "Він зараз не працює",
+            "Його в нас немає"
+          ],
+          "correct_index": 1,
+          "why_uk": "Meillä ei ole: у нас немає. «Не працює» — hissi on rikki."
+        },
+        {
+          "text_fi": "Lapsella on oma huone.",
+          "cue_fi": "Lapsella",
+          "question_uk": "Хто має свою кімнату?",
+          "options_uk": [
+            "Дитина",
+            "Батьки"
+          ],
+          "correct_index": 0,
+          "why_uk": "Lapsella on: у дитини є."
+        }
+      ],
+      "contrast": [
+        {
+          "fi": "Minulla on koti.",
+          "uk": "У мене є дім."
+        },
+        {
+          "fi": "Sinulla on koti.",
+          "uk": "У тебе є дім."
+        },
+        {
+          "fi": "Meillä ei ole autoa.",
+          "uk": "У нас немає машини."
+        },
+        {
+          "fi": "Tuolilla on takki.",
+          "uk": "На стільці лежить куртка."
+        }
+      ],
+      "rule_uk": "Фінська не має окремого слова «мати». Кажуть: у когось є — jollakin on.\n\nminulla — у мене, sinulla — у тебе, hänellä — у нього або в неї, meillä — у нас, teillä — у вас, heillä — у них. Немає — ei ole: Minulla ei ole autoa.\n\nЯкщо перед on стоїть річ, а не людина, те саме закінчення означає «на»: pöydällä — на столі.\n\nЯкщо в слові немає a, o, u, закінчення — -llä: pöydällä, meillä.",
+      "form": {
+        "situation_uk": "Ти розповідаєш про сестру: у неї є балкон.",
+        "prompt_fi": "___ on parveke.",
+        "lemma_fi": "sisko",
+        "answer_fi": "Siskolla",
+        "accepted_alternatives_fi": [
+          "Siskollani",
+          "Minun siskollani",
+          "Mun siskolla",
+          "Minun siskolla",
+          "Mun siskollani"
+        ],
+        "translation_uk": "У сестри є балкон."
+      },
+      "transfer_prompt_uk": "Напиши фінською чотири речення: що є у твоєму домі й чого там немає.",
+      "delayed_check": {
+        "items": [
+          {
+            "text_fi": "Ystävälläni on auto.",
+            "cue_fi": "Ystävälläni",
+            "question_uk": "Хто має машину?",
+            "options_uk": [
+              "Я",
+              "Мій друг або подруга"
+            ],
+            "correct_index": 1,
+            "why_uk": "Ystävälläni on: у мого друга чи подруги є."
+          },
+          {
+            "text_fi": "Tuolilla on takki.",
+            "cue_fi": "Tuolilla",
+            "question_uk": "Де куртка?",
+            "options_uk": [
+              "На стільці",
+              "У шафі"
+            ],
+            "correct_index": 0,
+            "why_uk": "Tuolilla: на стільці."
+          }
+        ],
+        "form": {
+          "situation_uk": "Ти питаєш у групі, чи має вчитель час.",
+          "prompt_fi": "Onko ___ aikaa?",
+          "lemma_fi": "opettaja",
+          "answer_fi": "opettajalla",
+          "accepted_alternatives_fi": [
+            "opettajallamme",
+            "meidän opettajalla",
+            "meidän opettajallamme"
+          ],
+          "translation_uk": "Чи має вчитель час?"
+        },
+        "transfer_prompt_uk": "Напиши фінською, що є у твого друга або подруги, а чого в тебе немає."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:298d4d9b4a6efbb389fcc5db130927552f7db30f5854e3cbd2bf741bbe9700b8"
+      }
+    },
+    {
+      "id": "si-yksi-vai-monta",
+      "level": "A2.1",
+      "title_uk": "Lippu, liput, kaksi lippua",
+      "focus_uk": "Один чи кілька: дивись на кінець слова, а після числа чекай на інше закінчення",
+      "items": [
+        {
+          "text_fi": "Liput ovat pöydällä.",
+          "cue_fi": "Liput",
+          "question_uk": "Скільки квитків на столі?",
+          "options_uk": [
+            "Один",
+            "Кілька"
+          ],
+          "correct_index": 1,
+          "why_uk": "Liput: -t — кілька."
+        },
+        {
+          "text_fi": "Missä lippu on?",
+          "cue_fi": "lippu",
+          "question_uk": "Скільки квитків шукають?",
+          "options_uk": [
+            "Один",
+            "Кілька"
+          ],
+          "correct_index": 0,
+          "why_uk": "Lippu: без -t — один."
+        },
+        {
+          "text_fi": "Kassat ovat kiinni.",
+          "cue_fi": "Kassat",
+          "question_uk": "Що зачинено?",
+          "options_uk": [
+            "Одну касу",
+            "Каси"
+          ],
+          "correct_index": 1,
+          "why_uk": "Kassat: -t — каси, їх кілька."
+        },
+        {
+          "text_fi": "Saanko kuitit?",
+          "cue_fi": "kuitit",
+          "question_uk": "Скільки чеків просять?",
+          "options_uk": [
+            "Один",
+            "Кілька"
+          ],
+          "correct_index": 1,
+          "why_uk": "Kuitit: -t — кілька чеків. Один чек — kuitin."
+        },
+        {
+          "text_fi": "Otan omenan.",
+          "cue_fi": "omenan",
+          "question_uk": "Скільки яблук бере людина?",
+          "options_uk": [
+            "Одне",
+            "Кілька"
+          ],
+          "correct_index": 0,
+          "why_uk": "Omenan: одне яблуко. Кілька — omenat."
+        }
+      ],
+      "contrast": [
+        {
+          "fi": "lippu",
+          "uk": "квиток"
+        },
+        {
+          "fi": "liput",
+          "uk": "квитки"
+        },
+        {
+          "fi": "kaksi lippua",
+          "uk": "два квитки"
+        },
+        {
+          "fi": "kolme omenaa",
+          "uk": "три яблука"
+        }
+      ],
+      "rule_uk": "Кілька речей, про які вже відомо, — закінчення -t: lippu — liput, omena — omenat.\n\nПеред -t подвійна приголосна часто скорочується: lippu — liput, kuitti — kuitit.\n\nПісля числа 2, 3, 4 … слово стоїть в однині. Найчастіше закінчення -a або -ä: kaksi lippua, kolme omenaa, neljä leipää. Буває також -ta, -tä: kaksi huonetta, viisi vuotta.\n\nПісля yksi закінчення немає: yksi lippu.",
+      "form": {
+        "situation_uk": "Ти купуєш у кафе дві булочки.",
+        "prompt_fi": "Kaksi ___, kiitos.",
+        "lemma_fi": "pulla",
+        "answer_fi": "pullaa",
+        "accepted_alternatives_fi": [],
+        "translation_uk": "Дві булочки, будь ласка."
+      },
+      "transfer_prompt_uk": "Напиши фінською, що ти купуєш у магазині: чотири речі й скільки кожної.",
+      "delayed_check": {
+        "items": [
+          {
+            "text_fi": "Ovet avataan kello yhdeksän.",
+            "cue_fi": "Ovet",
+            "question_uk": "Скільки дверей відчиняють о дев'ятій?",
+            "options_uk": [
+              "Кілька",
+              "Одні"
+            ],
+            "correct_index": 0,
+            "why_uk": "Ovet: -t — кілька дверей. Одні — ovi."
+          },
+          {
+            "text_fi": "Pullat ovat lämpimiä.",
+            "cue_fi": "Pullat",
+            "question_uk": "Скільки теплих булочок?",
+            "options_uk": [
+              "Одна",
+              "Кілька"
+            ],
+            "correct_index": 1,
+            "why_uk": "Pullat: -t — кілька."
+          }
+        ],
+        "form": {
+          "situation_uk": "Ти замовляєш у кафе три кави.",
+          "prompt_fi": "Kolme ___, kiitos.",
+          "lemma_fi": "kahvi",
+          "answer_fi": "kahvia",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Три кави, будь ласка."
+        },
+        "transfer_prompt_uk": "Напиши фінською замовлення в кафе для трьох людей."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:9be1560bf14c143c9b74a40938d45782762e012a6bc40f1e45ecd3331df0eb04"
+      }
+    },
+    {
+      "id": "si-lauantaisin",
+      "level": "A2.1",
+      "title_uk": "Lauantaina чи lauantaisin?",
+      "focus_uk": "Одного разу, щотижня, від якого дня й до якого: день той самий, закінчення різні",
+      "items": [
+        {
+          "text_fi": "Kirjasto on auki lauantaisin.",
+          "cue_fi": "lauantaisin",
+          "question_uk": "Коли бібліотека відчинена?",
+          "options_uk": [
+            "Щосуботи",
+            "Лише цієї суботи"
+          ],
+          "correct_index": 0,
+          "why_uk": "Lauantaisin: -isin — щотижня."
+        },
+        {
+          "text_fi": "Konsertti on lauantaina.",
+          "cue_fi": "lauantaina",
+          "question_uk": "Коли концерт?",
+          "options_uk": [
+            "Щосуботи",
+            "В одну суботу"
+          ],
+          "correct_index": 1,
+          "why_uk": "Lauantaina: -na — в один певний день."
+        },
+        {
+          "text_fi": "Näyttely on auki perjantaihin.",
+          "cue_fi": "perjantaihin",
+          "question_uk": "Коли можна побачити виставку?",
+          "options_uk": [
+            "До п'ятниці включно",
+            "Починаючи з п'ятниці"
+          ],
+          "correct_index": 0,
+          "why_uk": "Perjantaihin: до п'ятниці."
+        },
+        {
+          "text_fi": "Uimme keskiviikkoisin.",
+          "cue_fi": "keskiviikkoisin",
+          "question_uk": "Як часто ми плаваємо?",
+          "options_uk": [
+            "Один раз, у середу",
+            "Щосереди"
+          ],
+          "correct_index": 1,
+          "why_uk": "Keskiviikkoisin: -isin — щотижня."
+        },
+        {
+          "text_fi": "Museo on kiinni maanantaista torstaihin.",
+          "cue_fi": "maanantaista",
+          "question_uk": "Що означає тут понеділок?",
+          "options_uk": [
+            "Перший день, коли зачинено",
+            "Останній день, коли зачинено"
+          ],
+          "correct_index": 0,
+          "why_uk": "Maanantaista: від понеділка. Torstaihin: до четверга."
+        }
+      ],
+      "contrast": [
+        {
+          "fi": "maanantaina",
+          "uk": "у понеділок"
+        },
+        {
+          "fi": "maanantaisin",
+          "uk": "щопонеділка"
+        },
+        {
+          "fi": "maanantaista",
+          "uk": "від понеділка"
+        },
+        {
+          "fi": "maanantaihin",
+          "uk": "до понеділка"
+        }
+      ],
+      "rule_uk": "Один певний день — -na: maanantaina.\nЩотижня — -isin: maanantaisin.\nВід дня — -sta: maanantaista. До дня — -hin: maanantaihin.\n\nТак само з іншими днями: tiistaina, tiistaisin, tiistaista, tiistaihin. Лише keskiviikko має «до» інакше: keskiviikkoon.",
+      "form": {
+        "situation_uk": "Гурток збирається щоп'ятниці.",
+        "prompt_fi": "Kerho kokoontuu ___.",
+        "lemma_fi": "perjantai",
+        "answer_fi": "perjantaisin",
+        "accepted_alternatives_fi": [
+          "joka perjantai"
+        ],
+        "translation_uk": "Гурток збирається щоп'ятниці."
+      },
+      "transfer_prompt_uk": "Напиши фінською, що ти робиш щотижня і що зробиш цієї суботи.",
+      "delayed_check": {
+        "items": [
+          {
+            "text_fi": "Pelaamme sunnuntaisin.",
+            "cue_fi": "sunnuntaisin",
+            "question_uk": "Як часто ми граємо?",
+            "options_uk": [
+              "Щонеділі",
+              "Одного разу, у неділю"
+            ],
+            "correct_index": 0,
+            "why_uk": "Sunnuntaisin: -isin — щотижня."
+          },
+          {
+            "text_fi": "Elokuva on torstaina.",
+            "cue_fi": "torstaina",
+            "question_uk": "Коли фільм?",
+            "options_uk": [
+              "Щочетверга",
+              "В один четвер"
+            ],
+            "correct_index": 1,
+            "why_uk": "Torstaina: -na — в один певний день."
+          }
+        ],
+        "form": {
+          "situation_uk": "Ви домовилися зустрітися цієї неділі.",
+          "prompt_fi": "Nähdään ___!",
+          "lemma_fi": "sunnuntai",
+          "answer_fi": "sunnuntaina",
+          "accepted_alternatives_fi": [
+            "ensi sunnuntaina",
+            "tänä sunnuntaina",
+            "nyt sunnuntaina"
+          ],
+          "translation_uk": "Побачимося в неділю!"
+        },
+        "transfer_prompt_uk": "Запроси друга фінською на гурток або концерт: напиши день і чи це буває щотижня."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:7801937f1cbcbdb1c130fb0d9f3087fdee94768b32c52cf77c43ebf2b9536730"
+      }
+    },
+    {
+      "id": "si-kotona-kotiin",
+      "level": "A2.1",
+      "title_uk": "Kauppaan, kaupassa, kaupasta",
+      "focus_uk": "Відповідь з одного слова: людина йде туди, вже там чи повертається",
+      "items": [
+        {
+          "text_fi": "– Mihin matka? – Kauppaan.",
+          "cue_fi": "Kauppaan",
+          "question_uk": "Що робить людина?",
+          "options_uk": [
+            "Іде до магазину",
+            "Повертається з магазину"
+          ],
+          "correct_index": 0,
+          "why_uk": "Kauppaan: -an — куди."
+        },
+        {
+          "text_fi": "– Missä olet? – Bussissa.",
+          "cue_fi": "Bussissa",
+          "question_uk": "Де людина?",
+          "options_uk": [
+            "Чекає на автобус",
+            "Уже в автобусі"
+          ],
+          "correct_index": 1,
+          "why_uk": "Bussissa: -ssa — де, усередині."
+        },
+        {
+          "text_fi": "– Mistä tulet? – Koulusta.",
+          "cue_fi": "Koulusta",
+          "question_uk": "Що робить людина?",
+          "options_uk": [
+            "Повертається зі школи",
+            "Іде до школи"
+          ],
+          "correct_index": 0,
+          "why_uk": "Koulusta: -sta — звідки."
+        },
+        {
+          "text_fi": "Lähden nyt kotiin.",
+          "cue_fi": "kotiin",
+          "question_uk": "Де людина зараз?",
+          "options_uk": [
+            "Уже вдома",
+            "Ще не вдома"
+          ],
+          "correct_index": 1,
+          "why_uk": "Kotiin: додому. Удома — kotona, з дому — kotoa."
+        },
+        {
+          "text_fi": "Juna on asemalla.",
+          "cue_fi": "asemalla",
+          "question_uk": "Де потяг?",
+          "options_uk": [
+            "Стоїть на станції",
+            "Щойно вирушив зі станції"
+          ],
+          "correct_index": 0,
+          "why_uk": "Asemalla: -lla — на станції. Зі станції — asemalta."
+        }
+      ],
+      "contrast": [
+        {
+          "fi": "Menen kauppaan.",
+          "uk": "Я йду до магазину."
+        },
+        {
+          "fi": "Olen kaupassa.",
+          "uk": "Я в магазині."
+        },
+        {
+          "fi": "Tulen kaupasta.",
+          "uk": "Я йду з магазину."
+        },
+        {
+          "fi": "Menen asemalle.",
+          "uk": "Я йду на станцію."
+        }
+      ],
+      "rule_uk": "Куди — найчастіше подовжена голосна + n: kauppa — kauppaan, museo — museoon. Буває й інакше: työ — työhön, huone — huoneeseen.\nДе — -ssa або -ssä: kaupassa. Звідки — -sta або -stä: kaupasta. У kaupassa й kaupasta одна p, а в kauppaan — дві.\n\nДеякі місця відповідають на «на»: asemalle — на станцію, asemalla — на станції, asemalta — зі станції.\n\nДім — окремий випадок: kotiin — додому, kotona — удома, kotoa — з дому.",
+      "form": {
+        "situation_uk": "Друг телефонує. Ти саме їдеш у потязі.",
+        "prompt_fi": "Olen ___.",
+        "lemma_fi": "juna",
+        "answer_fi": "junassa",
+        "accepted_alternatives_fi": [],
+        "translation_uk": "Я в потязі."
+      },
+      "transfer_prompt_uk": "Напиши фінською, куди ти їдеш зранку, де ти вдень і звідки повертаєшся ввечері.",
+      "delayed_check": {
+        "items": [
+          {
+            "text_fi": "– Mistä tulet? – Kirjastosta.",
+            "cue_fi": "Kirjastosta",
+            "question_uk": "Що робить людина?",
+            "options_uk": [
+              "Іде до бібліотеки",
+              "Повертається з бібліотеки"
+            ],
+            "correct_index": 1,
+            "why_uk": "Kirjastosta: -sta — звідки."
+          },
+          {
+            "text_fi": "Lapset menevät puistoon.",
+            "cue_fi": "puistoon",
+            "question_uk": "Де діти?",
+            "options_uk": [
+              "Ще йдуть до парку",
+              "Уже граються в парку"
+            ],
+            "correct_index": 0,
+            "why_uk": "Puistoon: -on — куди."
+          }
+        ],
+        "form": {
+          "situation_uk": "Ти пояснюєш, куди йдеш: до школи.",
+          "prompt_fi": "Menen ___.",
+          "lemma_fi": "koulu",
+          "answer_fi": "kouluun",
+          "accepted_alternatives_fi": [
+            "koululle"
+          ],
+          "translation_uk": "Я йду до школи."
+        },
+        "transfer_prompt_uk": "Напиши фінською другові: де ти зараз і куди підеш потім."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:bd1bb7efd07616e20ee105e8955540b977d417592565d6e1abfea16a02e743da"
+      }
+    },
+    {
+      "id": "si-ota-otan",
+      "level": "A2.1",
+      "title_uk": "Ota, otan, älä ota",
+      "focus_uk": "Порада тобі, розповідь про себе чи заборона",
+      "items": [
+        {
+          "text_fi": "Ota lääke illalla.",
+          "cue_fi": "Ota",
+          "question_uk": "Що це?",
+          "options_uk": [
+            "Порада тобі",
+            "Розповідь про себе"
+          ],
+          "correct_index": 0,
+          "why_uk": "Ota: без -n — порада чи прохання до тебе."
+        },
+        {
+          "text_fi": "Otan lääkkeen illalla.",
+          "cue_fi": "Otan",
+          "question_uk": "Що це?",
+          "options_uk": [
+            "Порада тобі",
+            "Розповідь про себе"
+          ],
+          "correct_index": 1,
+          "why_uk": "Otan: -n — я."
+        },
+        {
+          "text_fi": "Älä nosta mitään.",
+          "cue_fi": "Älä",
+          "question_uk": "Що радять?",
+          "options_uk": [
+            "Нічого не піднімати",
+            "Щось підняти"
+          ],
+          "correct_index": 0,
+          "why_uk": "Älä: не роби цього."
+        },
+        {
+          "text_fi": "Juokaa paljon vettä.",
+          "cue_fi": "Juokaa",
+          "question_uk": "До кого звертаються?",
+          "options_uk": [
+            "До однієї людини на «ти»",
+            "До кількох або на «ви»"
+          ],
+          "correct_index": 1,
+          "why_uk": "Juokaa: -kaa — до кількох людей або на «ви»."
+        },
+        {
+          "text_fi": "Älkää menkö vielä töihin.",
+          "cue_fi": "Älkää",
+          "question_uk": "До кого звертаються?",
+          "options_uk": [
+            "До кількох або на «ви»",
+            "До однієї людини на «ти»"
+          ],
+          "correct_index": 0,
+          "why_uk": "Älkää: до кількох або на «ви». На «ти» — älä."
+        }
+      ],
+      "contrast": [
+        {
+          "fi": "Lepää!",
+          "uk": "Відпочивай!"
+        },
+        {
+          "fi": "Lepään.",
+          "uk": "Я відпочиваю."
+        },
+        {
+          "fi": "Älä nouse!",
+          "uk": "Не вставай!"
+        },
+        {
+          "fi": "Levätkää!",
+          "uk": "Відпочивайте!"
+        }
+      ],
+      "rule_uk": "Порада на «ти» — форма «я» без -n: otan — ota, juon — juo, lepään — lepää.\n\nНе роби — älä: älä ota, älä juo.\n\nНа «ви» або до кількох людей — -kaa або -kää: ottakaa, juokaa. Форму на «ви» роби від словникової форми: levätä — levätkää.\n\nНе робіть — älkää, а дієслово має -ko або -kö: älkää ottako, älkää menkö.",
+      "form": {
+        "situation_uk": "Подруга втомлена. Ти радиш їй більше спати.",
+        "prompt_fi": "___ enemmän!",
+        "lemma_fi": "nukkua",
+        "answer_fi": "Nuku",
+        "accepted_alternatives_fi": [],
+        "translation_uk": "Спи більше!"
+      },
+      "transfer_prompt_uk": "Твій друг застудився. Напиши фінською три поради: дві, що робити, й одну, чого не робити.",
+      "delayed_check": {
+        "items": [
+          {
+            "text_fi": "Istu tähän.",
+            "cue_fi": "Istu",
+            "question_uk": "Що це?",
+            "options_uk": [
+              "Прохання до тебе",
+              "Розповідь про себе"
+            ],
+            "correct_index": 0,
+            "why_uk": "Istu: без -n — прохання. Я сиджу — istun."
+          },
+          {
+            "text_fi": "Soitan lääkärille.",
+            "cue_fi": "Soitan",
+            "question_uk": "Що це?",
+            "options_uk": [
+              "Прохання до тебе",
+              "Розповідь про себе"
+            ],
+            "correct_index": 1,
+            "why_uk": "Soitan: -n — я."
+          }
+        ],
+        "form": {
+          "situation_uk": "Ти просиш друга подзвонити тобі завтра.",
+          "prompt_fi": "___ minulle huomenna!",
+          "lemma_fi": "soittaa",
+          "answer_fi": "Soita",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Подзвони мені завтра!"
+        },
+        "transfer_prompt_uk": "Напиши фінською поради людині, яка погано спить."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:92b5a7c9dafeed329b470da6fc4e3c8f9bd1f41ca1c10857b23fc10eab646664"
+      }
+    },
+    {
+      "id": "si-vuoroni",
+      "level": "A2.1",
+      "title_uk": "Vuoroni чи vuorosi?",
+      "focus_uk": "Чиє це: власника видно з кінця слова",
+      "items": [
+        {
+          "text_fi": "Vuorosi alkaa kello kuusi.",
+          "cue_fi": "Vuorosi",
+          "question_uk": "Чия зміна починається о шостій?",
+          "options_uk": [
+            "Моя",
+            "Твоя"
+          ],
+          "correct_index": 1,
+          "why_uk": "Vuorosi: -si — твоя."
+        },
+        {
+          "text_fi": "Avaimeni on kaapissa.",
+          "cue_fi": "Avaimeni",
+          "question_uk": "Чий ключ у шафі?",
+          "options_uk": [
+            "Мій",
+            "Твій"
+          ],
+          "correct_index": 0,
+          "why_uk": "Avaimeni: -ni — мій."
+        },
+        {
+          "text_fi": "Työkaverimme on kipeä.",
+          "cue_fi": "Työkaverimme",
+          "question_uk": "Хто захворів?",
+          "options_uk": [
+            "Хтось із ваших колег",
+            "Хтось із наших колег"
+          ],
+          "correct_index": 1,
+          "why_uk": "Työkaverimme: -mme — наш або наша."
+        },
+        {
+          "text_fi": "Missä takkisi on?",
+          "cue_fi": "takkisi",
+          "question_uk": "Чию куртку шукають?",
+          "options_uk": [
+            "Твою",
+            "Мою"
+          ],
+          "correct_index": 0,
+          "why_uk": "Takkisi: -si — твоя."
+        },
+        {
+          "text_fi": "Puhelimeni on rikki.",
+          "cue_fi": "Puhelimeni",
+          "question_uk": "Чий телефон зламався?",
+          "options_uk": [
+            "Твій",
+            "Мій"
+          ],
+          "correct_index": 1,
+          "why_uk": "Puhelimeni: -ni — мій."
+        }
+      ],
+      "contrast": [
+        {
+          "fi": "laukkuni",
+          "uk": "моя сумка"
+        },
+        {
+          "fi": "laukkusi",
+          "uk": "твоя сумка"
+        },
+        {
+          "fi": "laukkumme",
+          "uk": "наша сумка"
+        },
+        {
+          "fi": "laukkunne",
+          "uk": "ваша сумка"
+        }
+      ],
+      "rule_uk": "Кінець слова показує, чиє це: -ni — мій, -si — твій, -mme — наш, -nne — ваш.\n\nСлова minun, sinun можна додати: minun laukkuni. У розмові часто кажуть без закінчення: mun laukku, sun laukku. Це не помилка, але в листі краще писати laukkuni.",
+      "form": {
+        "situation_uk": "Ти знаходиш шапку й питаєш колегу.",
+        "prompt_fi": "Onko tämä sinun ___?",
+        "lemma_fi": "pipo",
+        "answer_fi": "piposi",
+        "accepted_alternatives_fi": [
+          "pipo"
+        ],
+        "translation_uk": "Це твоя шапка?"
+      },
+      "transfer_prompt_uk": "Напиши колезі фінською: де твоя куртка чи сумка (-ni) і де лежать ключі або телефон колеги (-si).",
+      "delayed_check": {
+        "items": [
+          {
+            "text_fi": "Kahvisi on pöydällä.",
+            "cue_fi": "Kahvisi",
+            "question_uk": "Чия кава на столі?",
+            "options_uk": [
+              "Моя",
+              "Твоя"
+            ],
+            "correct_index": 1,
+            "why_uk": "Kahvisi: -si — твоя."
+          },
+          {
+            "text_fi": "Autoni on pihalla.",
+            "cue_fi": "Autoni",
+            "question_uk": "Чия машина на подвір'ї?",
+            "options_uk": [
+              "Моя",
+              "Наша"
+            ],
+            "correct_index": 0,
+            "why_uk": "Autoni: -ni — моя. Наша — automme."
+          }
+        ],
+        "form": {
+          "situation_uk": "Ти розповідаєш, що твоя робота починається о восьмій.",
+          "prompt_fi": "___ alkaa kello kahdeksan.",
+          "lemma_fi": "työ",
+          "answer_fi": "Työni",
+          "accepted_alternatives_fi": [
+            "Työ",
+            "Minun työni",
+            "Mun työ",
+            "Mun työni",
+            "Minun työ"
+          ],
+          "translation_uk": "Моя робота починається о восьмій."
+        },
+        "transfer_prompt_uk": "Напиши фінською три речення про свій робочий або навчальний день: коли починається твоя зміна чи заняття і де твої речі."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:6ee7fbce9a81f5a309a5b56afa3de3e564ae52cd42be88bc7a91fb0fa6510d0a"
+      }
+    },
+    {
+      "id": "si-kylmempi",
+      "level": "A2.1",
+      "title_uk": "Kylmä, kylmempi, kylmin",
+      "focus_uk": "Просто такий, такий порівняно з іншим чи найбільш такий",
+      "items": [
+        {
+          "text_fi": "Tänään on kylmempi päivä kuin eilen.",
+          "cue_fi": "kylmempi",
+          "question_uk": "Який день холодніший?",
+          "options_uk": [
+            "Сьогоднішній",
+            "Учорашній"
+          ],
+          "correct_index": 0,
+          "why_uk": "Kylmempi: -mpi — більше, ніж інший."
+        },
+        {
+          "text_fi": "Tämä polku on lyhin.",
+          "cue_fi": "lyhin",
+          "question_uk": "Яка це стежка?",
+          "options_uk": [
+            "Коротша лише за одну іншу",
+            "Найкоротша з усіх"
+          ],
+          "correct_index": 1,
+          "why_uk": "Lyhin: -in — найбільше з усіх."
+        },
+        {
+          "text_fi": "Järvi on puhtaampi kuin joki.",
+          "cue_fi": "puhtaampi",
+          "question_uk": "Де чистіша вода?",
+          "options_uk": [
+            "В озері",
+            "У річці"
+          ],
+          "correct_index": 0,
+          "why_uk": "Puhtaampi: озеро чистіше, ніж річка."
+        },
+        {
+          "text_fi": "Tammikuu on täällä kylmin kuukausi.",
+          "cue_fi": "kylmin",
+          "question_uk": "Що сказано про січень?",
+          "options_uk": [
+            "Він холодніший лише за грудень",
+            "Він найхолодніший місяць"
+          ],
+          "correct_index": 1,
+          "why_uk": "Kylmin: найхолодніший з усіх."
+        },
+        {
+          "text_fi": "Metsä on lähempänä kuin ranta.",
+          "cue_fi": "lähempänä",
+          "question_uk": "Куди ближче йти?",
+          "options_uk": [
+            "До лісу",
+            "До берега"
+          ],
+          "correct_index": 0,
+          "why_uk": "Lähempänä: ближче, ніж берег."
+        }
+      ],
+      "contrast": [
+        {
+          "fi": "kylmä talvi",
+          "uk": "холодна зима"
+        },
+        {
+          "fi": "kylmempi talvi",
+          "uk": "холодніша зима"
+        },
+        {
+          "fi": "kylmin talvi",
+          "uk": "найхолодніша зима"
+        },
+        {
+          "fi": "lämpimämpi kuin eilen",
+          "uk": "тепліший, ніж учора"
+        }
+      ],
+      "rule_uk": "Порівняння — -mpi: kylmä — kylmempi, nopea — nopeampi. «Ніж» — kuin: kylmempi kuin eilen.\n\nНайбільше з усіх — -in: kylmin, nopein.\n\nУ словах із двох складів на -a або -ä ця голосна перед -mpi змінюється на e: kylmä — kylmempi, vanha — vanhempi. Окремо запам'ятай: hyvä — parempi — paras.",
+      "form": {
+        "situation_uk": "Ти порівнюєш озеро й море.",
+        "prompt_fi": "Meri on ___ kuin järvi.",
+        "lemma_fi": "iso",
+        "answer_fi": "isompi",
+        "accepted_alternatives_fi": [
+          "suurempi"
+        ],
+        "translation_uk": "Море більше, ніж озеро."
+      },
+      "transfer_prompt_uk": "Порівняй фінською погоду тут і там, де ти жив (жила) раніше. Напиши три речення.",
+      "delayed_check": {
+        "items": [
+          {
+            "text_fi": "Tämä metsä on vanhempi kuin tuo.",
+            "cue_fi": "vanhempi",
+            "question_uk": "Який ліс старший?",
+            "options_uk": [
+              "Той",
+              "Цей"
+            ],
+            "correct_index": 1,
+            "why_uk": "Vanhempi kuin tuo: старший, ніж той."
+          },
+          {
+            "text_fi": "Heinäkuu on lämpimin kuukausi.",
+            "cue_fi": "lämpimin",
+            "question_uk": "Що сказано про липень?",
+            "options_uk": [
+              "Він найтепліший",
+              "Він тепліший лише за червень"
+            ],
+            "correct_index": 0,
+            "why_uk": "Lämpimin: найтепліший з усіх."
+          }
+        ],
+        "form": {
+          "situation_uk": "Учора була спека, а сьогодні ще спекотніше.",
+          "prompt_fi": "Tänään on ___ päivä kuin eilen.",
+          "lemma_fi": "kuuma",
+          "answer_fi": "kuumempi",
+          "accepted_alternatives_fi": [
+            "vielä kuumempi"
+          ],
+          "translation_uk": "Сьогодні спекотніший день, ніж учора."
+        },
+        "transfer_prompt_uk": "Напиши фінською, яка пора року найкраща для тебе і чим вона краща за інші."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:c2e1601fdc549e73e41c3c91f540e8f6f089989927c4308086c5083309f2974b"
+      }
+    },
+    {
+      "id": "si-saa-pitaa",
+      "level": "A2.1",
+      "title_uk": "Saa, pitää, ei tarvitse",
+      "focus_uk": "Дозволено, треба, не обов'язково чи заборонено",
+      "items": [
+        {
+          "text_fi": "Hakemusta ei tarvitse tulostaa.",
+          "cue_fi": "ei tarvitse",
+          "question_uk": "Що із заявою?",
+          "options_uk": [
+            "Друкувати не обов'язково",
+            "Друкувати заборонено"
+          ],
+          "correct_index": 0,
+          "why_uk": "Ei tarvitse: не треба, але можна."
+        },
+        {
+          "text_fi": "Täällä ei saa pysäköidä.",
+          "cue_fi": "ei saa",
+          "question_uk": "Що з паркуванням?",
+          "options_uk": [
+            "Тут не обов'язково паркуватися",
+            "Тут заборонено паркуватися"
+          ],
+          "correct_index": 1,
+          "why_uk": "Ei saa: не дозволено."
+        },
+        {
+          "text_fi": "Sinun pitää tulla itse.",
+          "cue_fi": "pitää",
+          "question_uk": "Хто має прийти?",
+          "options_uk": [
+            "Саме ти, інакше ніяк",
+            "Будь-хто замість тебе"
+          ],
+          "correct_index": 0,
+          "why_uk": "Pitää: треба. Хто саме — sinun."
+        },
+        {
+          "text_fi": "Saat ottaa ystävän mukaan.",
+          "cue_fi": "Saat",
+          "question_uk": "Що з другом?",
+          "options_uk": [
+            "Його треба взяти",
+            "Його можна взяти"
+          ],
+          "correct_index": 1,
+          "why_uk": "Saat: тобі дозволено."
+        },
+        {
+          "text_fi": "Voitte maksaa myös kortilla.",
+          "cue_fi": "Voitte",
+          "question_uk": "Що з карткою?",
+          "options_uk": [
+            "Нею можна заплатити",
+            "Нею треба заплатити"
+          ],
+          "correct_index": 0,
+          "why_uk": "Voitte: ви можете."
+        }
+      ],
+      "contrast": [
+        {
+          "fi": "Saat tulla.",
+          "uk": "Тобі можна прийти."
+        },
+        {
+          "fi": "Sinun pitää tulla.",
+          "uk": "Тобі треба прийти."
+        },
+        {
+          "fi": "Sinun ei tarvitse tulla.",
+          "uk": "Тобі не обов'язково приходити."
+        },
+        {
+          "fi": "Et saa tulla.",
+          "uk": "Тобі не можна приходити."
+        }
+      ],
+      "rule_uk": "Можна — saat або voit. Не можна — et saa.\nТреба — sinun pitää або sinun täytyy. Не обов'язково — sinun ei tarvitse.\n\nЗ pitää, täytyy й ei tarvitse людина стоїть у формі minun, sinun, hänen, а саме дієслово не змінюється: Minun pitää tulla. Sinun pitää tulla. З іменником так само: Opettajan pitää tulla.\n\nНе плутай: ei tarvitse — не обов'язково, ei saa — заборонено.",
+      "form": {
+        "situation_uk": "Студент отримує послугу безкоштовно.",
+        "prompt_fi": "___ ei tarvitse maksaa.",
+        "lemma_fi": "opiskelija",
+        "answer_fi": "Opiskelijan",
+        "accepted_alternatives_fi": [
+          "Opiskelijoiden",
+          "Opiskelijoitten"
+        ],
+        "translation_uk": "Студентові не треба платити."
+      },
+      "transfer_prompt_uk": "Напиши фінською правила для бібліотеки або пральні: що можна, що треба й чого не можна.",
+      "delayed_check": {
+        "items": [
+          {
+            "text_fi": "Sinun ei tarvitse odottaa.",
+            "cue_fi": "ei tarvitse",
+            "question_uk": "Що сказано про чекання?",
+            "options_uk": [
+              "Чекати не обов'язково",
+              "Чекати заборонено"
+            ],
+            "correct_index": 0,
+            "why_uk": "Ei tarvitse: не обов'язково."
+          },
+          {
+            "text_fi": "Tänne ei saa tuoda koiraa.",
+            "cue_fi": "ei saa",
+            "question_uk": "Що із собакою?",
+            "options_uk": [
+              "Його не обов'язково брати",
+              "Його сюди не можна"
+            ],
+            "correct_index": 1,
+            "why_uk": "Ei saa: не дозволено."
+          }
+        ],
+        "form": {
+          "situation_uk": "Бланк має заповнити той, хто подає заяву (hakija).",
+          "prompt_fi": "___ pitää täyttää lomake.",
+          "lemma_fi": "hakija",
+          "answer_fi": "Hakijan",
+          "accepted_alternatives_fi": [
+            "Hakijoiden",
+            "Hakijoitten"
+          ],
+          "translation_uk": "Заявникові треба заповнити бланк."
+        },
+        "transfer_prompt_uk": "Твій друг завтра йде в установу. Напиши фінською, що йому треба взяти, а чого не треба."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:aa5046f88db91ff34512f24e6d56a6040c306df76d7a02ad737cfa7203cd9a5b"
+      }
+    },
+    {
       "id": "si-paikka",
       "level": "A2.2",
       "title_uk": "Turkuun чи Turusta?",

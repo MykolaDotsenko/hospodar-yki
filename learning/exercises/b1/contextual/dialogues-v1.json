@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
   "created_at": "2026-10-21",
-  "name": "18 functional dialogues: nine A2.2–B1 with one course, nine B1 with the learner's own decision",
-  "count_dialogues": 18,
-  "count_turns": 180,
-  "count_questions": 45,
+  "name": "20 functional dialogues: two A2.1 and nine A2.2–B1 with one course, nine B1 with the learner's own decision",
+  "count_dialogues": 20,
+  "count_turns": 196,
+  "count_questions": 49,
   "not_official_yki": true,
   "warning": "Scripts only; NOT actual listening tests until licensed voice recordings with matching checked transcripts exist.",
   "items": [
@@ -2518,6 +2518,207 @@
         "schema": "hospodar-editor-check-v1",
         "round": "2026-12-23-dialogisanat",
         "content_hash": "sha256:e3656a35fe83f54a0695cd895e78bfd988a41c729b1e1ac4a400cac4c1a3e62a"
+      }
+    },
+    {
+      "id": "ctx-dialog-19",
+      "theme": "identity",
+      "title_fi": "Kuka istuu vieressä?",
+      "situation_uk": "Перший день на курсі. Біля Аміри є вільне місце. Мета: познайомитися й піти разом на каву.",
+      "turns": [
+        {
+          "speaker": "A",
+          "text_fi": "Hei! Onko tämä paikka vapaa?",
+          "intent_uk": "Привітайся й запитай, чи вільне це місце."
+        },
+        {
+          "speaker": "B",
+          "text_fi": "On, istu vain! Minä olen Amira. Mikä sinun nimesi on?"
+        },
+        {
+          "speaker": "A",
+          "text_fi": "Minä olen Taras. Olen Ukrainasta. Mistä sinä olet kotoisin?",
+          "intent_uk": "Назви своє ім'я, скажи, звідки ти, і запитай те саме."
+        },
+        {
+          "speaker": "B",
+          "text_fi": "Olen Syyriasta, mutta asun nyt Vantaalla. Missä sinä asut?"
+        },
+        {
+          "speaker": "A",
+          "text_fi": "Asun Helsingissä. Kauanko olet ollut Suomessa?",
+          "intent_uk": "Скажи, де живеш, і запитай, скільки часу Аміра у Фінляндії."
+        },
+        {
+          "speaker": "B",
+          "text_fi": "Vähän yli vuoden. Suomen kieli on vaikeaa, mutta kivaa!"
+        },
+        {
+          "speaker": "A",
+          "text_fi": "Niin on! Mennäänkö tauolla kahville?",
+          "intent_uk": "Погодься й запропонуй піти на перерві на каву."
+        },
+        {
+          "speaker": "B",
+          "text_fi": "Mennään vain! Tauko alkaa puoli yksitoista."
+        }
+      ],
+      "questions": [
+        {
+          "id": "ctx-dialog-19-q1",
+          "type": "open",
+          "prompt_fi": "Missä Amira asuu nyt?",
+          "model_answer_fi": "Vantaalla.",
+          "evidence_fi": "asun nyt Vantaalla",
+          "scoring": "semantic"
+        },
+        {
+          "id": "ctx-dialog-19-q2",
+          "type": "open",
+          "prompt_fi": "Milloin tauko alkaa?",
+          "model_answer_fi": "Puoli yksitoista.",
+          "evidence_fi": "Tauko alkaa puoli yksitoista",
+          "scoring": "semantic"
+        }
+      ],
+      "roleplay_transfer_fi": "Istut kahvihuoneessa uuden ihmisen vieressä. Kerro, kuka olet ja missä asut, ja kysy häneltä kaksi asiaa.",
+      "register": "neutral_spoken_yleispuhekieli",
+      "level_hint": "A2.1",
+      "audio_status": "script_only_no_recording_yet",
+      "scoring_status": "NOT_VALID_FOR_LISTENING_ASSESSMENT_UNTIL_AUDIO_RECORDED",
+      "source": "project_original",
+      "quality_status": "pending_S2_teacher_review",
+      "glosses": [
+        {
+          "term_fi": "vapaa",
+          "gloss_uk": "вільний"
+        },
+        {
+          "term_fi": "kotoisin",
+          "gloss_uk": "родом"
+        },
+        {
+          "term_fi": "Kauanko",
+          "gloss_uk": "як довго"
+        },
+        {
+          "term_fi": "kivaa",
+          "gloss_uk": "приємно, цікаво",
+          "base_uk": "kiva — гарний, приємний"
+        },
+        {
+          "term_fi": "tauolla",
+          "gloss_uk": "на перерві",
+          "base_uk": "tauko — перерва"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:3c468b020bd453268c0e58b53f31b4ea823fba634ad65e6a83f72f04e38d19bb"
+      }
+    },
+    {
+      "id": "ctx-dialog-20",
+      "theme": "society",
+      "title_fi": "Mikä kirje tämä on?",
+      "situation_uk": "Ти в міській консультації з листом, якого не розумієш. Підійшла твоя черга. Мета: дізнатися, що це за лист і що треба зробити.",
+      "turns": [
+        {
+          "speaker": "A",
+          "text_fi": "Hyvää päivää! Minulla on numero neljätoista.",
+          "intent_uk": "Привітайся й скажи, що в тебе номер чотирнадцять."
+        },
+        {
+          "speaker": "B",
+          "text_fi": "Hyvää päivää! Olkaa hyvä ja istukaa. Miten voin auttaa?"
+        },
+        {
+          "speaker": "A",
+          "text_fi": "Sain tämän kirjeen, mutta en ymmärrä sitä.",
+          "intent_uk": "Поясни, що ти отримав(ла) листа, але не розумієш його."
+        },
+        {
+          "speaker": "B",
+          "text_fi": "Katsotaan. Tämä on lasku päiväkodista. Teidän pitää maksaa se viimeistään perjantaina."
+        },
+        {
+          "speaker": "A",
+          "text_fi": "Kuinka paljon minun pitää maksaa?",
+          "intent_uk": "Запитай, скільки треба заплатити."
+        },
+        {
+          "speaker": "B",
+          "text_fi": "Sataviisikymmentä euroa. Se lukee tässä alhaalla."
+        },
+        {
+          "speaker": "A",
+          "text_fi": "Selvä. Voinko maksaa laskun täällä?",
+          "intent_uk": "Скажи, що зрозуміло, і запитай, чи можна заплатити тут."
+        },
+        {
+          "speaker": "B",
+          "text_fi": "Ette valitettavasti. Voitte maksaa sen verkkopankissa tai pankissa."
+        }
+      ],
+      "questions": [
+        {
+          "id": "ctx-dialog-20-q1",
+          "type": "open",
+          "prompt_fi": "Mistä lasku on tullut?",
+          "model_answer_fi": "Päiväkodista.",
+          "evidence_fi": "lasku päiväkodista",
+          "scoring": "semantic"
+        },
+        {
+          "id": "ctx-dialog-20-q2",
+          "type": "open",
+          "prompt_fi": "Milloin lasku pitää viimeistään maksaa?",
+          "model_answer_fi": "Viimeistään perjantaina.",
+          "evidence_fi": "maksaa se viimeistään perjantaina",
+          "scoring": "semantic"
+        }
+      ],
+      "roleplay_transfer_fi": "Olet terveysaseman neuvonnassa. Näytä kirje, kerro, ettet ymmärrä sitä, ja kysy kaksi asiaa.",
+      "register": "neutral_spoken_yleispuhekieli",
+      "level_hint": "A2.1",
+      "audio_status": "script_only_no_recording_yet",
+      "scoring_status": "NOT_VALID_FOR_LISTENING_ASSESSMENT_UNTIL_AUDIO_RECORDED",
+      "source": "project_original",
+      "quality_status": "pending_S2_teacher_review",
+      "glosses": [
+        {
+          "term_fi": "Sain",
+          "gloss_uk": "я отримав(ла)",
+          "base_uk": "saada — отримувати"
+        },
+        {
+          "term_fi": "lasku",
+          "gloss_uk": "рахунок"
+        },
+        {
+          "term_fi": "lukee tässä",
+          "gloss_uk": "тут написано",
+          "base_uk": "lukea — читати, бути написаним"
+        },
+        {
+          "term_fi": "alhaalla",
+          "gloss_uk": "унизу"
+        },
+        {
+          "term_fi": "valitettavasti",
+          "gloss_uk": "на жаль"
+        },
+        {
+          "term_fi": "verkkopankissa",
+          "gloss_uk": "в інтернет-банку",
+          "base_uk": "verkkopankki — інтернет-банк"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:886db919ebc9262e4fa231c44bdf5b559f7e1f2a8a7b3e1af774421513d9a976"
       }
     }
   ]

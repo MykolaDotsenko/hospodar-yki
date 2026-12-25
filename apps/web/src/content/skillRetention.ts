@@ -26,7 +26,8 @@ const built = buildSkillRetentionBank({
   // The bank drops exam ids itself. A video lesson is no check: its picture helps, and the check has a sound player only.
   // Nor is a story read aloud: slow reading of up to eight minutes would make the later check easier and longer than the earlier one.
   // Nor a passage of an unscripted conversation: fast colloquial speech would make the later check harder than the earlier one.
-  listening: allListeningLessons.filter(l => !isVideoLesson(l) && !isNovella(l) && !isTalk(l)) as never[],
+  // Nor a beginners' recording or one of the hardest: three checks of one skill must not differ in level by design.
+  listening: allListeningLessons.filter(l => !isVideoLesson(l) && !isNovella(l) && !isTalk(l) && !["A2.1", "B2.1"].includes((l as { level_target?: string }).level_target ?? "")) as never[],
   listeningWithheld: withheld as never[],
   examItemIds,
 });

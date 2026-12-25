@@ -48,7 +48,7 @@ function FocusChoice({ value, onChange }: { value: Focus; onChange: (v: Focus) =
       <label className="radio"><input type="radio" name="learn-focus" checked={value === null} onChange={() => onChange(null)} />{" "}
         <span>Усі чотири навички по черзі <span className="muted">— рекомендовано: YKI перевіряє всі чотири</span></span></label>
       {courseUnits.length > 0 && <label className="radio"><input type="radio" name="learn-focus" checked={value === "course"} onChange={() => onChange("course")} />{" "}
-        <span>Курс за темами: A2.2 → B1 → B1+ <span className="muted">— наступний крок теми, теж усі чотири навички</span></span></label>}
+        <span>Курс за темами: від A1.3 до B2.1 <span className="muted">— наступний крок теми, теж усі чотири навички</span></span></label>}
       {YKI_SKILLS.map(k => (
         <label key={k} className="radio"><input type="radio" name="learn-focus" checked={value === k} onChange={() => onChange(k)} />{" "}
           <span>{SKILL_UK[k]} <span lang="fi" className="muted">·{"\u00a0"}{SKILL_FI[k]}</span></span></label>

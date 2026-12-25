@@ -137,7 +137,7 @@ export function LearnScreen({ state, go, openPlace, onHome, guide = false, goals
         <ul className="more-grid">
           {courseUnits.length > 0 && (
             <li><button type="button" className="more-tile" data-testid="nav-course" onClick={() => go("course")}>
-              <Icon name="steps" size={22} /><span><strong>Курс за темами: A2.2 → B1 → B1+</strong>
+              <Icon name="steps" size={22} /><span><strong>Курс за темами: від A1.3 до B2.1</strong>
                 <small>{(() => {
                   if (!unit) return "Дев'ять тем іспиту, у кожній — усі чотири навички; через тиждень тема повертається";
                   const p = courseUnitProgress(unit, state);

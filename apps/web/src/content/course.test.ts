@@ -12,10 +12,11 @@ import plan from "../../../../learning/plans/course-v1.json";
 const ids = courseUnits.flatMap(u => [...u.steps.flatMap(s => s.tasks), ...(u.back ? [u.back] : [])].map(t => t.id));
 
 describe("LEARN-02 the course plan joined to the LEARN banks (learning/plans/course-v1.json)", () => {
-  it("every step of the 27 units opens a real LEARN task of this build: none missing, none used twice, none from the exam", () => {
+  it("every step of the 45 units opens a real LEARN task of this build: none missing, none used twice, none from the exam", () => {
     expect(courseMissing).toEqual([]);
-    expect(courseUnits).toHaveLength(27);
-    expect(courseStages.map(s => courseUnits.filter(u => u.stage === s.id).map(u => u.place))).toEqual([[...PLACE_IDS], [...PLACE_IDS], [...PLACE_IDS]]);
+    expect(courseUnits).toHaveLength(45);
+    expect(courseStages.map(s => courseUnits.filter(u => u.stage === s.id).map(u => u.place))).toEqual(courseStages.map(() => [...PLACE_IDS]));
+    expect(courseStages.map(s => s.id)).toEqual(["a13", "a22", "b1", "b1plus", "b21"]);            // RANGE-01: A1.3 to B2.1
     expect(new Set(ids).size).toBe(ids.length);
     const exam = JSON.stringify([examBlueprints, examBank]);
     for (const id of ids) expect(exam, id).not.toContain(`"${id}"`);
@@ -39,10 +40,10 @@ describe("LEARN-02 the course plan joined to the LEARN banks (learning/plans/cou
   });
 
   it("a step opens on the screen of its kind, and what a plan block waits for is the evidence the step itself counts", () => {
-    const view = { reading: ["reading"], listening: ["listening", "voices", "briefs"], phrases: ["practice"], form: ["meaning", "discovery"], speaking: ["dialogue", "practice", "told", "calls"], writing: ["writing"] } as const;
+    const view = { reading: ["reading", "thought", "views"], listening: ["listening", "voices", "briefs", "fast", "stance"], phrases: ["practice"], form: ["meaning", "discovery", "general", "letter"], speaking: ["dialogue", "practice", "told", "calls", "pictures", "taskspeak"], writing: ["writing", "tasktext"] } as const;
     for (const u of courseUnits) {
       for (const s of u.steps) for (const t of s.tasks) expect(view[s.kind] as readonly string[], `${u.id} ${s.kind} ${t.id}`).toContain(courseTask(t.id).view);
-      expect(["pictures", "practice", "reading", "listening", "writing", "dialogue"], u.back!.id).toContain(courseTask(u.back!.id).view);
+      expect(["pictures", "practice", "reading", "listening", "writing", "dialogue", "views", "listeners", "tasktext", "taskspeak"], u.back!.id).toContain(courseTask(u.back!.id).view);
     }
     const state = blankState(), position = { at: "course-b1-work" };
     const first = courseMoves(courseUnits, state, position)[0]!, block = courseCandidates(state, position)[0]!;

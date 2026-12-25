@@ -22,8 +22,8 @@
     "dataset_licence": "CC0-1.0"
   },
   "limits": "One synthetic male voice: this is not multi-talker audio and does not replace recordings of several Finnish speakers. Nobody has listened to these files; a mispronounced word is possible.",
-  "total_seconds": 3608.76,
-  "total_bytes": 23847778,
+  "total_seconds": 3797.3,
+  "total_bytes": 25075951,
   "items": [
     {
       "key": "tw-syntya",
@@ -4958,6 +4958,78 @@
       "spoken_sha256": "c707d7633e1d0cebc9530a21abb8b4ad20000e9411927dd7cd0d9c4f524cb45b"
     },
     {
+      "key": "ctx-identity-013",
+      "path": "assets/audio/words/ctx-identity-013.ogg",
+      "duration_seconds": 1.71,
+      "bytes": 12421,
+      "sha256": "6b75977c1ef5774c52b731c6292b7323db06baf180052f297438b123a30f8ff8",
+      "text_sha256": "181d7ea1436e462d23684cf5898795dbc097a766d046f3ff9639aba0bbbc5ba5",
+      "spoken_sha256": "181d7ea1436e462d23684cf5898795dbc097a766d046f3ff9639aba0bbbc5ba5"
+    },
+    {
+      "key": "ctx-identity-014",
+      "path": "assets/audio/words/ctx-identity-014.ogg",
+      "duration_seconds": 1.54,
+      "bytes": 10947,
+      "sha256": "569e5e326940a61032c2089ab6de28e734631888e8618d8d9e5f3380fc453912",
+      "text_sha256": "f8dd3af048dc15e494e56419ae9c48bfddf844498a1b05b1f8a2ff7920acc726",
+      "spoken_sha256": "f8dd3af048dc15e494e56419ae9c48bfddf844498a1b05b1f8a2ff7920acc726"
+    },
+    {
+      "key": "ctx-identity-015",
+      "path": "assets/audio/words/ctx-identity-015.ogg",
+      "duration_seconds": 3.09,
+      "bytes": 19959,
+      "sha256": "3760ffe92b8a5381123c43df16bb4707609e640120fd0782d91a4835b73ba1ee",
+      "text_sha256": "01213618e373829a9e0e93fa508e5030524713d4aa582f8ed04f7d328fe51ad5",
+      "spoken_sha256": "01213618e373829a9e0e93fa508e5030524713d4aa582f8ed04f7d328fe51ad5"
+    },
+    {
+      "key": "ctx-identity-016",
+      "path": "assets/audio/words/ctx-identity-016.ogg",
+      "duration_seconds": 3.34,
+      "bytes": 21147,
+      "sha256": "ac4d016afe8fec46802a3d1272a7eeddb146f8a956ee8d89638069a65eaf77e8",
+      "text_sha256": "fbb94126a850ad2c1a9eb2f67342a364d288eb343b922f72cdba1f66dd1c0b04",
+      "spoken_sha256": "fbb94126a850ad2c1a9eb2f67342a364d288eb343b922f72cdba1f66dd1c0b04"
+    },
+    {
+      "key": "ctx-identity-017",
+      "path": "assets/audio/words/ctx-identity-017.ogg",
+      "duration_seconds": 3.95,
+      "bytes": 24152,
+      "sha256": "34fa54c3e8d6f6e19ee532e44752d1d4f4190ba73e219ed2f6f29b6b1558ddf2",
+      "text_sha256": "0ecebb185b797a025fd07fe19f4b477ffd9c0883ea16e3996e842af04a7ee697",
+      "spoken_sha256": "0ecebb185b797a025fd07fe19f4b477ffd9c0883ea16e3996e842af04a7ee697"
+    },
+    {
+      "key": "ctx-identity-018",
+      "path": "assets/audio/words/ctx-identity-018.ogg",
+      "duration_seconds": 4.18,
+      "bytes": 24991,
+      "sha256": "d0415a79aeedc0065ff66ebcb3a61ec0fac2edb989e6d7715f987cb4462a0299",
+      "text_sha256": "465b880a3ae0d1aa634835e8c5cc6be881f3e4420b2af0bb323866e665eb1951",
+      "spoken_sha256": "465b880a3ae0d1aa634835e8c5cc6be881f3e4420b2af0bb323866e665eb1951"
+    },
+    {
+      "key": "ctx-identity-019",
+      "path": "assets/audio/words/ctx-identity-019.ogg",
+      "duration_seconds": 3.94,
+      "bytes": 24322,
+      "sha256": "8455420dac3408bcbc7366f4e0cacb2d2af7ebff20aba15ed13545e987f64174",
+      "text_sha256": "1f30af228f2536970a2d9f42c8702432a368cc2054ada2318333ff5b90fbe40a",
+      "spoken_sha256": "1f30af228f2536970a2d9f42c8702432a368cc2054ada2318333ff5b90fbe40a"
+    },
+    {
+      "key": "ctx-identity-020",
+      "path": "assets/audio/words/ctx-identity-020.ogg",
+      "duration_seconds": 3.38,
+      "bytes": 21521,
+      "sha256": "3abc0c1df6ce642e21a5617d25797638af33e4d0d37980eae04f59cdb140e816",
+      "text_sha256": "d49d3883ce2a0eb535cf089fc3750d462f46748ceb2bc22f3e9dbc92dbca28e3",
+      "spoken_sha256": "d49d3883ce2a0eb535cf089fc3750d462f46748ceb2bc22f3e9dbc92dbca28e3"
+    },
+    {
       "key": "ctx-housing-001",
       "path": "assets/audio/words/ctx-housing-001.ogg",
       "duration_seconds": 2.45,
@@ -5064,6 +5136,69 @@
       "sha256": "e3d00b629bc63c77a0c908d1b419817d952b25426ed00f3e2eb3050b114acb7e",
       "text_sha256": "f212dac82c496038c3734a50dec50c7ca08c0e3960d1b95d84cc4abdcaa0a30d",
       "spoken_sha256": "f212dac82c496038c3734a50dec50c7ca08c0e3960d1b95d84cc4abdcaa0a30d"
+    },
+    {
+      "key": "ctx-housing-013",
+      "path": "assets/audio/words/ctx-housing-013.ogg",
+      "duration_seconds": 3.17,
+      "bytes": 20069,
+      "sha256": "9cd54329e58727ab655d78815104302ff4cd3427d508080015b678a37e589536",
+      "text_sha256": "e0b9fcb3cecb912db63d0b394f1006070438c873e97f360ebae0bf3957961768",
+      "spoken_sha256": "e0b9fcb3cecb912db63d0b394f1006070438c873e97f360ebae0bf3957961768"
+    },
+    {
+      "key": "ctx-housing-014",
+      "path": "assets/audio/words/ctx-housing-014.ogg",
+      "duration_seconds": 3.25,
+      "bytes": 19511,
+      "sha256": "452a1895fc6a8bd4c149580fdcd3519bc49b08af8f924b45fba9d36444d7f31e",
+      "text_sha256": "511322892446a20e3d529d1c5808f324c386f21aa00d62c7b8bc61367fdee6b1",
+      "spoken_sha256": "511322892446a20e3d529d1c5808f324c386f21aa00d62c7b8bc61367fdee6b1"
+    },
+    {
+      "key": "ctx-housing-016",
+      "path": "assets/audio/words/ctx-housing-016.ogg",
+      "duration_seconds": 2.77,
+      "bytes": 17659,
+      "sha256": "60ad8a58b93c5d1d72afeba8d6baebedf1c02cfdb6c56513db326f51f2412500",
+      "text_sha256": "d496f8780856d3faffd53eba1e07bc9c1e63fb65003bf2bbeb9a50533b22ea47",
+      "spoken_sha256": "d496f8780856d3faffd53eba1e07bc9c1e63fb65003bf2bbeb9a50533b22ea47"
+    },
+    {
+      "key": "ctx-housing-017",
+      "path": "assets/audio/words/ctx-housing-017.ogg",
+      "duration_seconds": 3.15,
+      "bytes": 19643,
+      "sha256": "de8459da2b79c98834878c2507458c37b78b2104c77c35c73b2aae48fd9deb3e",
+      "text_sha256": "8267dfa62486379539c478599c6c7afc26790385091f1c154febcd027742e56c",
+      "spoken_sha256": "8267dfa62486379539c478599c6c7afc26790385091f1c154febcd027742e56c"
+    },
+    {
+      "key": "ctx-housing-018",
+      "path": "assets/audio/words/ctx-housing-018.ogg",
+      "duration_seconds": 4.26,
+      "bytes": 25100,
+      "sha256": "151c2f1f9a02d2c0b08b700a58e4d177b2b2ed16f2893cf1fb31d5e030df6117",
+      "text_sha256": "df9d76290ac81b68cb3db503556a6fae4777430b29351f5299bea529f795ed99",
+      "spoken_sha256": "df9d76290ac81b68cb3db503556a6fae4777430b29351f5299bea529f795ed99"
+    },
+    {
+      "key": "ctx-housing-019",
+      "path": "assets/audio/words/ctx-housing-019.ogg",
+      "duration_seconds": 2.51,
+      "bytes": 17317,
+      "sha256": "e0f3172e39ca60364cca75f3102b4a3459679f9fe733a7f9b1ac468d2191c6c4",
+      "text_sha256": "b53f364e09b371a7ee1497111b1146004d4e52b01fa254908462a4eb8bb1225a",
+      "spoken_sha256": "b53f364e09b371a7ee1497111b1146004d4e52b01fa254908462a4eb8bb1225a"
+    },
+    {
+      "key": "ctx-housing-020",
+      "path": "assets/audio/words/ctx-housing-020.ogg",
+      "duration_seconds": 4.13,
+      "bytes": 25107,
+      "sha256": "2d82c6832e089420b11c9f73518a8f4dc094cdc55b02e5b974308982c1a57974",
+      "text_sha256": "734c414a273b6b7ed94c7f7a0afa4042ecf7af9b586b0c9ffc18961c35621df0",
+      "spoken_sha256": "734c414a273b6b7ed94c7f7a0afa4042ecf7af9b586b0c9ffc18961c35621df0"
     },
     {
       "key": "ctx-services-001",
@@ -5174,6 +5309,78 @@
       "spoken_sha256": "825cb5089519efc58e2c60766c65472e7d84471c7af384afa11259ed0e987477"
     },
     {
+      "key": "ctx-services-013",
+      "path": "assets/audio/words/ctx-services-013.ogg",
+      "duration_seconds": 1.95,
+      "bytes": 13500,
+      "sha256": "11170e763d115dd01b878a8f639ede77432d5aff13b896025bfd7147ff140225",
+      "text_sha256": "4b40a1daced27affee58beb7343a897e6fee8ba39a28f0dbdb0d1305095aba62",
+      "spoken_sha256": "4b40a1daced27affee58beb7343a897e6fee8ba39a28f0dbdb0d1305095aba62"
+    },
+    {
+      "key": "ctx-services-014",
+      "path": "assets/audio/words/ctx-services-014.ogg",
+      "duration_seconds": 1.55,
+      "bytes": 11513,
+      "sha256": "5fd9ef2a090a714fe2e27a4d292b20c9c45d9cd53b551766250a7c983dcbacf8",
+      "text_sha256": "ca754e26503eff51eec7050769568da6b014cc54d709fa1195289368db889f3f",
+      "spoken_sha256": "ca754e26503eff51eec7050769568da6b014cc54d709fa1195289368db889f3f"
+    },
+    {
+      "key": "ctx-services-015",
+      "path": "assets/audio/words/ctx-services-015.ogg",
+      "duration_seconds": 2.11,
+      "bytes": 14826,
+      "sha256": "bcc66fb6bfc12e0ee910a074049f6914d0da568d4d452ed90decbddebbf82d64",
+      "text_sha256": "2d77644ada1172e3985a34d0c67cdd6a1f6145e9179f9337e2cb4f1e3685beed",
+      "spoken_sha256": "2d77644ada1172e3985a34d0c67cdd6a1f6145e9179f9337e2cb4f1e3685beed"
+    },
+    {
+      "key": "ctx-services-016",
+      "path": "assets/audio/words/ctx-services-016.ogg",
+      "duration_seconds": 1.78,
+      "bytes": 12701,
+      "sha256": "fa61530ce705cd588c11311931d31c8c8c8723e9d96eedf13b29ccbea26eff37",
+      "text_sha256": "52c9b8037ff289290ee3a322c74c954ec74ff44475e2356c60fb53c899c7bf28",
+      "spoken_sha256": "52c9b8037ff289290ee3a322c74c954ec74ff44475e2356c60fb53c899c7bf28"
+    },
+    {
+      "key": "ctx-services-017",
+      "path": "assets/audio/words/ctx-services-017.ogg",
+      "duration_seconds": 4.69,
+      "bytes": 27568,
+      "sha256": "d437bf51c6491ebd7e394838d02a88b669839c68225b3cf674280dba3a7ed213",
+      "text_sha256": "2c431380e6df1e5a15a730a5e703cda2c0c94358ae360ccafbee9347c99c08c7",
+      "spoken_sha256": "2c431380e6df1e5a15a730a5e703cda2c0c94358ae360ccafbee9347c99c08c7"
+    },
+    {
+      "key": "ctx-services-018",
+      "path": "assets/audio/words/ctx-services-018.ogg",
+      "duration_seconds": 2.24,
+      "bytes": 15069,
+      "sha256": "3254ba6cb3d69ec43dddce20148479e1126aad6c3613647790593c0e32d878d8",
+      "text_sha256": "9d2f4f97c1b36b723c7b3e72b76d3e8461d2bba89f573f9ab592064d03ed4d8f",
+      "spoken_sha256": "9d2f4f97c1b36b723c7b3e72b76d3e8461d2bba89f573f9ab592064d03ed4d8f"
+    },
+    {
+      "key": "ctx-services-019",
+      "path": "assets/audio/words/ctx-services-019.ogg",
+      "duration_seconds": 3.15,
+      "bytes": 20846,
+      "sha256": "ce17f992340dc91d698dba2d6df5d9382389993dd9918d24ee920102c8fe4db9",
+      "text_sha256": "15d6df9c82b7546a5d729cadcc197d951f36285b4639106692f9081e1fa189e0",
+      "spoken_sha256": "15d6df9c82b7546a5d729cadcc197d951f36285b4639106692f9081e1fa189e0"
+    },
+    {
+      "key": "ctx-services-020",
+      "path": "assets/audio/words/ctx-services-020.ogg",
+      "duration_seconds": 2.45,
+      "bytes": 16688,
+      "sha256": "3acd381a092922e0ace7df9078fedf761530ea9af4ed413c6653ac26e3df1222",
+      "text_sha256": "483b7fb5622d043f2add00286790a404d1a4e36228be91765f6524d7adb6cf61",
+      "spoken_sha256": "483b7fb5622d043f2add00286790a404d1a4e36228be91765f6524d7adb6cf61"
+    },
+    {
       "key": "ctx-culture-001",
       "path": "assets/audio/words/ctx-culture-001.ogg",
       "duration_seconds": 3.33,
@@ -5280,6 +5487,78 @@
       "sha256": "ac0b8486190782bb1e9544da1de068fd273140f530fefa6bf1dbd67591acdc59",
       "text_sha256": "77cd25e1f6c64d64cd596f735c437bf989bf83a84ea05678752629aae797b48e",
       "spoken_sha256": "77cd25e1f6c64d64cd596f735c437bf989bf83a84ea05678752629aae797b48e"
+    },
+    {
+      "key": "ctx-culture-013",
+      "path": "assets/audio/words/ctx-culture-013.ogg",
+      "duration_seconds": 2.06,
+      "bytes": 13864,
+      "sha256": "6b6bc5da64de7f081c93d0a78308ad5c1daa20e4924fbc9caf6652e3c6803436",
+      "text_sha256": "b758e03d13c542df89b7d6b399163efcafe8eb138e532c1cc6ea8891cfc44a3f",
+      "spoken_sha256": "b758e03d13c542df89b7d6b399163efcafe8eb138e532c1cc6ea8891cfc44a3f"
+    },
+    {
+      "key": "ctx-culture-014",
+      "path": "assets/audio/words/ctx-culture-014.ogg",
+      "duration_seconds": 2.45,
+      "bytes": 16312,
+      "sha256": "8e474894795bd279eba26ac232d2ecc672cc9bd9cbbee6ed99594362173b195e",
+      "text_sha256": "d25954bb5deb988bf9804c5d0dadeb5874d01b6ef3867d7f7b5dfb7a97cb88bc",
+      "spoken_sha256": "d25954bb5deb988bf9804c5d0dadeb5874d01b6ef3867d7f7b5dfb7a97cb88bc"
+    },
+    {
+      "key": "ctx-culture-015",
+      "path": "assets/audio/words/ctx-culture-015.ogg",
+      "duration_seconds": 1.65,
+      "bytes": 12318,
+      "sha256": "e56c897eb5f4654d0cb1af4f2c7d8b6df76a3fc8b8b3c96a908ce87306c3bcb4",
+      "text_sha256": "5e1fd03014d0eb87ad88a342951ba97a8d9c1c5ee93e7e9baf8dd42718dcccf8",
+      "spoken_sha256": "5e1fd03014d0eb87ad88a342951ba97a8d9c1c5ee93e7e9baf8dd42718dcccf8"
+    },
+    {
+      "key": "ctx-culture-016",
+      "path": "assets/audio/words/ctx-culture-016.ogg",
+      "duration_seconds": 2.03,
+      "bytes": 14905,
+      "sha256": "1e52424e11b838a2793a770e95cad30ccfbd40e9bc8738c1a477079d056a7558",
+      "text_sha256": "e1b6e33b1ddf9f3defe8bb1399a18871998aa96dfd09be067e128e62ed60186e",
+      "spoken_sha256": "e1b6e33b1ddf9f3defe8bb1399a18871998aa96dfd09be067e128e62ed60186e"
+    },
+    {
+      "key": "ctx-culture-017",
+      "path": "assets/audio/words/ctx-culture-017.ogg",
+      "duration_seconds": 2.64,
+      "bytes": 17723,
+      "sha256": "25919cd59562dcfd5b5d98dec4cee337e6720a28d0f0113b2bf460ab0a4bc676",
+      "text_sha256": "fa6f3ea298b8b5955ffccfcd417bb43489692172f8862e1f2e5e0f8c1e3ea2e8",
+      "spoken_sha256": "fa6f3ea298b8b5955ffccfcd417bb43489692172f8862e1f2e5e0f8c1e3ea2e8"
+    },
+    {
+      "key": "ctx-culture-018",
+      "path": "assets/audio/words/ctx-culture-018.ogg",
+      "duration_seconds": 2.93,
+      "bytes": 18108,
+      "sha256": "f77fbda43337cdfda674d9e42fff6ff41bd325c8d61a0ac537ef42dc35ef2f7a",
+      "text_sha256": "cd094f33105833ab7c7c7293bc781e39759af6d9e8d2e3c7d396793a818f3f0a",
+      "spoken_sha256": "cd094f33105833ab7c7c7293bc781e39759af6d9e8d2e3c7d396793a818f3f0a"
+    },
+    {
+      "key": "ctx-culture-019",
+      "path": "assets/audio/words/ctx-culture-019.ogg",
+      "duration_seconds": 3.74,
+      "bytes": 22801,
+      "sha256": "b3a82c7f800772e87bb030a69913a4ef6c132d7c192fe97ccd4cb32e9092632e",
+      "text_sha256": "ff94749bd3d414f3c5f212c8d741dec30c4e32683eb3f4728c792327bd94ff62",
+      "spoken_sha256": "ff94749bd3d414f3c5f212c8d741dec30c4e32683eb3f4728c792327bd94ff62"
+    },
+    {
+      "key": "ctx-culture-020",
+      "path": "assets/audio/words/ctx-culture-020.ogg",
+      "duration_seconds": 2.43,
+      "bytes": 16232,
+      "sha256": "a3e0d18fce65211a608a6c7ac35d955db9810c060a1abbe2256fa14daebf6730",
+      "text_sha256": "1b5f2d05f3334de41cf89b6c6740c48c69271fc3022527bdf7f8996fc55d7a34",
+      "spoken_sha256": "1b5f2d05f3334de41cf89b6c6740c48c69271fc3022527bdf7f8996fc55d7a34"
     },
     {
       "key": "ctx-travel-001",
@@ -5390,6 +5669,78 @@
       "spoken_sha256": "d4c67af0217dc5f5da4e29fd9949746a53d939ad8533de7c3bb01dd3706a62b2"
     },
     {
+      "key": "ctx-travel-013",
+      "path": "assets/audio/words/ctx-travel-013.ogg",
+      "duration_seconds": 1.65,
+      "bytes": 12324,
+      "sha256": "c4bb20ad5ee8fdd4ca8313c808fdab829a80fe65f8b82dab4f7845884ec18a75",
+      "text_sha256": "567d18730dace8c001f58578dfc161123e1bf20cefc1f386ec9a966c13db26bd",
+      "spoken_sha256": "567d18730dace8c001f58578dfc161123e1bf20cefc1f386ec9a966c13db26bd"
+    },
+    {
+      "key": "ctx-travel-014",
+      "path": "assets/audio/words/ctx-travel-014.ogg",
+      "duration_seconds": 1.82,
+      "bytes": 13117,
+      "sha256": "e220a724c5d38bae9a06c12ebc63f8e8cdb6f99a0fef51a4b8b02b16f56f51f5",
+      "text_sha256": "d02ba75eeddf5f5906434bf056cbb34fc6c2b2d73ecdd05bed4f0a30eda1f4f9",
+      "spoken_sha256": "d02ba75eeddf5f5906434bf056cbb34fc6c2b2d73ecdd05bed4f0a30eda1f4f9"
+    },
+    {
+      "key": "ctx-travel-015",
+      "path": "assets/audio/words/ctx-travel-015.ogg",
+      "duration_seconds": 2.29,
+      "bytes": 16097,
+      "sha256": "899b6a4e8ff0accc766c89c4003d2db7cd9335a9b50c0b3c36d4f762ba0c564d",
+      "text_sha256": "c47ba6be6e7619530e5887870e293fb5a44c1cad82b5d3ba6157f4d5e1e66cd3",
+      "spoken_sha256": "c47ba6be6e7619530e5887870e293fb5a44c1cad82b5d3ba6157f4d5e1e66cd3"
+    },
+    {
+      "key": "ctx-travel-016",
+      "path": "assets/audio/words/ctx-travel-016.ogg",
+      "duration_seconds": 2.45,
+      "bytes": 16364,
+      "sha256": "23242c46b56096b15b6996528488362b2fa00e013bdfa8ccf26d8c501e41618e",
+      "text_sha256": "6699d091079133ac95323507e04f5b10bf896d14630d62680af875cebf5ed9dd",
+      "spoken_sha256": "6699d091079133ac95323507e04f5b10bf896d14630d62680af875cebf5ed9dd"
+    },
+    {
+      "key": "ctx-travel-017",
+      "path": "assets/audio/words/ctx-travel-017.ogg",
+      "duration_seconds": 3.76,
+      "bytes": 22250,
+      "sha256": "e425ecad44636868801831ce11c5c2edea3ee6a3b20ea66427bb8e3980a0471b",
+      "text_sha256": "83a96b0574958043dee52f081cd1a826158742ce94538b8ac6cb761f756eb5b5",
+      "spoken_sha256": "83a96b0574958043dee52f081cd1a826158742ce94538b8ac6cb761f756eb5b5"
+    },
+    {
+      "key": "ctx-travel-018",
+      "path": "assets/audio/words/ctx-travel-018.ogg",
+      "duration_seconds": 3.9,
+      "bytes": 24571,
+      "sha256": "f61beee4c17cf8d6797bae26647840cd3ca13524790df5309fd69a9a371634f9",
+      "text_sha256": "9af5a5760031771e37e881cc06902102e9949782ca475b824ed1dd72d30ce225",
+      "spoken_sha256": "9af5a5760031771e37e881cc06902102e9949782ca475b824ed1dd72d30ce225"
+    },
+    {
+      "key": "ctx-travel-019",
+      "path": "assets/audio/words/ctx-travel-019.ogg",
+      "duration_seconds": 2.72,
+      "bytes": 18025,
+      "sha256": "d67f0d3393f93e6155b49e2a72c60936675b4aa4c36df25ba5852afc4c5b9cd3",
+      "text_sha256": "ab4f2f8a740d29334df8ecca463b56075ed50fe26da3af22e0cfbed5ba74ba61",
+      "spoken_sha256": "ab4f2f8a740d29334df8ecca463b56075ed50fe26da3af22e0cfbed5ba74ba61"
+    },
+    {
+      "key": "ctx-travel-020",
+      "path": "assets/audio/words/ctx-travel-020.ogg",
+      "duration_seconds": 2.21,
+      "bytes": 14195,
+      "sha256": "8f5826fb48e8021718c132f691fdcfc7f07e63dadfd04c432553af93da96e312",
+      "text_sha256": "6d9732ae559860873ba38117e6c06dfdfe725aee6f8dd645bd48105e34423e38",
+      "spoken_sha256": "6d9732ae559860873ba38117e6c06dfdfe725aee6f8dd645bd48105e34423e38"
+    },
+    {
       "key": "ctx-health-001",
       "path": "assets/audio/words/ctx-health-001.ogg",
       "duration_seconds": 3.07,
@@ -5496,6 +5847,78 @@
       "sha256": "65077dca823c5b717135f94cf10f1543407e48461cc8a43aab75f8f72e9ce9e6",
       "text_sha256": "0db9a7d66f0e22042404e91a370c81a9ca7afcbe4057ff4e929c86c878e4e747",
       "spoken_sha256": "0db9a7d66f0e22042404e91a370c81a9ca7afcbe4057ff4e929c86c878e4e747"
+    },
+    {
+      "key": "ctx-health-013",
+      "path": "assets/audio/words/ctx-health-013.ogg",
+      "duration_seconds": 1.46,
+      "bytes": 11180,
+      "sha256": "ab018a280fb6836f9480c6b76609223c7303e094be6d41302dc4d892ce010760",
+      "text_sha256": "18118609a020fa9fba2bf4656d0714c0bd449ca02c115bd10e94b175009b47de",
+      "spoken_sha256": "18118609a020fa9fba2bf4656d0714c0bd449ca02c115bd10e94b175009b47de"
+    },
+    {
+      "key": "ctx-health-014",
+      "path": "assets/audio/words/ctx-health-014.ogg",
+      "duration_seconds": 2.54,
+      "bytes": 16156,
+      "sha256": "dd51ac5f501ae2f5128a3c222feb661c2bf6de34f491342313eaa7837bb5f252",
+      "text_sha256": "7360065e11f096f6cc637fe7cba1c23f725e1f128f6519c9e3e7b8445b181f7e",
+      "spoken_sha256": "7360065e11f096f6cc637fe7cba1c23f725e1f128f6519c9e3e7b8445b181f7e"
+    },
+    {
+      "key": "ctx-health-015",
+      "path": "assets/audio/words/ctx-health-015.ogg",
+      "duration_seconds": 2.4,
+      "bytes": 15165,
+      "sha256": "089df6d5e117ad5652506137ab9313e06df2546e489d6aa1f3bb6b7c7204c79f",
+      "text_sha256": "19e2a43bb496076eef40d25fa1a6840647de1de69d6851c635e2b1038b3f387d",
+      "spoken_sha256": "19e2a43bb496076eef40d25fa1a6840647de1de69d6851c635e2b1038b3f387d"
+    },
+    {
+      "key": "ctx-health-016",
+      "path": "assets/audio/words/ctx-health-016.ogg",
+      "duration_seconds": 1.44,
+      "bytes": 10655,
+      "sha256": "45e3f6c43c60b097c41c60e63e506267bbd736353a36dab1d351ec8189672551",
+      "text_sha256": "da796d595b197a3ea88e40265ecdd355375ec6e3b2a6bcc4cf4ba7cfaa40ad3a",
+      "spoken_sha256": "da796d595b197a3ea88e40265ecdd355375ec6e3b2a6bcc4cf4ba7cfaa40ad3a"
+    },
+    {
+      "key": "ctx-health-017",
+      "path": "assets/audio/words/ctx-health-017.ogg",
+      "duration_seconds": 3.14,
+      "bytes": 20076,
+      "sha256": "ff6537e5244b19705b0814c0b27e03a663eb26314eb83301cfeb535d66da1e9d",
+      "text_sha256": "0b09bf649bf268460c0272ac2febb0323783e75d00f5896c1ca31c0c49d992eb",
+      "spoken_sha256": "0b09bf649bf268460c0272ac2febb0323783e75d00f5896c1ca31c0c49d992eb"
+    },
+    {
+      "key": "ctx-health-018",
+      "path": "assets/audio/words/ctx-health-018.ogg",
+      "duration_seconds": 2.78,
+      "bytes": 17963,
+      "sha256": "2956f7fc8b2859122dd5cee60033f86db7efb1426a2f2c7e974f3ca41d529eb1",
+      "text_sha256": "7dc48b2360d1e5463906ea812e44b86729ffe9493b4f2e0042e49d2ac1cd2f7f",
+      "spoken_sha256": "7dc48b2360d1e5463906ea812e44b86729ffe9493b4f2e0042e49d2ac1cd2f7f"
+    },
+    {
+      "key": "ctx-health-019",
+      "path": "assets/audio/words/ctx-health-019.ogg",
+      "duration_seconds": 3.63,
+      "bytes": 23518,
+      "sha256": "91dc24eda12b7199eaff980d48c6bdc70067dba6cba61ba66e8d8b45ab089b8b",
+      "text_sha256": "10ab469c2bfb9415709e9a240f6fc8643b8dbd83f82dc74b4262db6b717e9135",
+      "spoken_sha256": "10ab469c2bfb9415709e9a240f6fc8643b8dbd83f82dc74b4262db6b717e9135"
+    },
+    {
+      "key": "ctx-health-020",
+      "path": "assets/audio/words/ctx-health-020.ogg",
+      "duration_seconds": 3.02,
+      "bytes": 19557,
+      "sha256": "e6d158450dfd0c83691f84a58e2566707bcc276a5cb3497c7ad8b504e05010c6",
+      "text_sha256": "d61252e1d2c11f7085c5c3af6e592c0099b73db9222bafb063080f0b06ae7ab4",
+      "spoken_sha256": "d61252e1d2c11f7085c5c3af6e592c0099b73db9222bafb063080f0b06ae7ab4"
     },
     {
       "key": "ctx-work-001",
@@ -5606,6 +6029,78 @@
       "spoken_sha256": "b487cb659130f61a59dd7dc6de8a466df9aa06dac69f84fec1babd44c78c7270"
     },
     {
+      "key": "ctx-work-013",
+      "path": "assets/audio/words/ctx-work-013.ogg",
+      "duration_seconds": 1.71,
+      "bytes": 13261,
+      "sha256": "ab6dfd39a08411607a1a1d5a05bc499ddd873fd5f7d5a6bbf186637d15821a43",
+      "text_sha256": "571eebac1a14e1a6a3d9bff713c8c31abe4e0236024aaf709b4a218d022c4e50",
+      "spoken_sha256": "571eebac1a14e1a6a3d9bff713c8c31abe4e0236024aaf709b4a218d022c4e50"
+    },
+    {
+      "key": "ctx-work-014",
+      "path": "assets/audio/words/ctx-work-014.ogg",
+      "duration_seconds": 1.33,
+      "bytes": 10880,
+      "sha256": "71d8ab6e168e62395d5b404e799fd891a4da7bc8de5895a8ad86fda1b8ea8fab",
+      "text_sha256": "a5ac0a476d49b4ca6cb4d15f775d4994894edea592113a373bae460536678281",
+      "spoken_sha256": "a5ac0a476d49b4ca6cb4d15f775d4994894edea592113a373bae460536678281"
+    },
+    {
+      "key": "ctx-work-015",
+      "path": "assets/audio/words/ctx-work-015.ogg",
+      "duration_seconds": 2.46,
+      "bytes": 16054,
+      "sha256": "4b54e8d88558fc037447400d33f759f69a9484c5164a9fde03291550c8f1e4c6",
+      "text_sha256": "48e31e3a55b0fa3deceebcf0c44a2ed6dfd94bff294326a3d78f0df7b2ac758d",
+      "spoken_sha256": "48e31e3a55b0fa3deceebcf0c44a2ed6dfd94bff294326a3d78f0df7b2ac758d"
+    },
+    {
+      "key": "ctx-work-016",
+      "path": "assets/audio/words/ctx-work-016.ogg",
+      "duration_seconds": 2.02,
+      "bytes": 14247,
+      "sha256": "db7210216861a360e377036b82aac7903fe9167a290013479b0d459dcb362911",
+      "text_sha256": "50ca3f511d6d8e461a63dba93ab84544745db46e695418e954af026a6ecb8c93",
+      "spoken_sha256": "50ca3f511d6d8e461a63dba93ab84544745db46e695418e954af026a6ecb8c93"
+    },
+    {
+      "key": "ctx-work-017",
+      "path": "assets/audio/words/ctx-work-017.ogg",
+      "duration_seconds": 3.06,
+      "bytes": 19113,
+      "sha256": "184459a940025fa7c8b7ad8cc0a7c5ee320cb610c8b6fc991f756de1a47d9acd",
+      "text_sha256": "c7850c4f115aa3ab7dfd914fb4fe7da5ef032a6c51b7522d69f65ed36ef04537",
+      "spoken_sha256": "c7850c4f115aa3ab7dfd914fb4fe7da5ef032a6c51b7522d69f65ed36ef04537"
+    },
+    {
+      "key": "ctx-work-018",
+      "path": "assets/audio/words/ctx-work-018.ogg",
+      "duration_seconds": 3.66,
+      "bytes": 22640,
+      "sha256": "dc38c86ac78d693d5228c723ac2c58277bc4c7dfc6e117dac1f58678fb174d30",
+      "text_sha256": "9742c78850c31b3035a91b6e8c6ce3ecda0ffdd4ebf08c7c6b497e8005eb55a5",
+      "spoken_sha256": "9742c78850c31b3035a91b6e8c6ce3ecda0ffdd4ebf08c7c6b497e8005eb55a5"
+    },
+    {
+      "key": "ctx-work-019",
+      "path": "assets/audio/words/ctx-work-019.ogg",
+      "duration_seconds": 2.62,
+      "bytes": 17302,
+      "sha256": "601f47b12cc16764ca942281062fe7e59787373fe4b7c0d06b17db53241f0c11",
+      "text_sha256": "8300d7a597502db654ab3e974e22dcea156dfb6076b595279c307e255c0c69af",
+      "spoken_sha256": "8300d7a597502db654ab3e974e22dcea156dfb6076b595279c307e255c0c69af"
+    },
+    {
+      "key": "ctx-work-020",
+      "path": "assets/audio/words/ctx-work-020.ogg",
+      "duration_seconds": 2.74,
+      "bytes": 17313,
+      "sha256": "111816c93f6e0b2201071939a874c8358b63b7fff733f8828002e7c91b3ab24b",
+      "text_sha256": "e42ad333f718e58b46c7ed011fc880996bc9e0c89371e4f436180abb9d3b8b66",
+      "spoken_sha256": "e42ad333f718e58b46c7ed011fc880996bc9e0c89371e4f436180abb9d3b8b66"
+    },
+    {
       "key": "ctx-environment-001",
       "path": "assets/audio/words/ctx-environment-001.ogg",
       "duration_seconds": 2.0,
@@ -5714,6 +6209,78 @@
       "spoken_sha256": "68de8c8def51ffc639a1003c886aef539f39ea5295cd75717752a75785a8d883"
     },
     {
+      "key": "ctx-environment-013",
+      "path": "assets/audio/words/ctx-environment-013.ogg",
+      "duration_seconds": 1.62,
+      "bytes": 12060,
+      "sha256": "8a00d246104eb434a5eecd0741bb4db885b472fae069cd9f1854f484879c9e5e",
+      "text_sha256": "87c76954d01e7a71b050ac8c5dc28c692635d643c8b2901aecb0b1f57e56cfb1",
+      "spoken_sha256": "87c76954d01e7a71b050ac8c5dc28c692635d643c8b2901aecb0b1f57e56cfb1"
+    },
+    {
+      "key": "ctx-environment-014",
+      "path": "assets/audio/words/ctx-environment-014.ogg",
+      "duration_seconds": 2.4,
+      "bytes": 16176,
+      "sha256": "e3d1e691192502001b8876506093b41f34484f9492cf37103e6cc209405f7baa",
+      "text_sha256": "59632fff58122982037e467cc0f27a2dc89a5f4b4c4d9092763df079efe5a8df",
+      "spoken_sha256": "59632fff58122982037e467cc0f27a2dc89a5f4b4c4d9092763df079efe5a8df"
+    },
+    {
+      "key": "ctx-environment-015",
+      "path": "assets/audio/words/ctx-environment-015.ogg",
+      "duration_seconds": 1.97,
+      "bytes": 14432,
+      "sha256": "44e26a14db78b602652ce598a9d7474f76d67883823ec7f9cbce96c25a490011",
+      "text_sha256": "e0a298de63e53cc574135f3ab1b2275e952a637c1800239f0cc777713435bc3c",
+      "spoken_sha256": "e0a298de63e53cc574135f3ab1b2275e952a637c1800239f0cc777713435bc3c"
+    },
+    {
+      "key": "ctx-environment-016",
+      "path": "assets/audio/words/ctx-environment-016.ogg",
+      "duration_seconds": 1.94,
+      "bytes": 13471,
+      "sha256": "b57e3b13e15a274778875a97a9b97fbc19d3d8e1697f11b37131718d63acada8",
+      "text_sha256": "92bf99291ae872f17dbcae60ff463886367ab4585571e89b6011ebf6eee5b8c0",
+      "spoken_sha256": "92bf99291ae872f17dbcae60ff463886367ab4585571e89b6011ebf6eee5b8c0"
+    },
+    {
+      "key": "ctx-environment-017",
+      "path": "assets/audio/words/ctx-environment-017.ogg",
+      "duration_seconds": 3.58,
+      "bytes": 21506,
+      "sha256": "f38ae05a84db5b3a247062fcdeb238b523403dfdb6b6a1140b85770bbb82e84b",
+      "text_sha256": "af5767708d83e2b99b86e4aabc1189c5d6050093bb5ef29c9cf3f43156b1c3f6",
+      "spoken_sha256": "af5767708d83e2b99b86e4aabc1189c5d6050093bb5ef29c9cf3f43156b1c3f6"
+    },
+    {
+      "key": "ctx-environment-018",
+      "path": "assets/audio/words/ctx-environment-018.ogg",
+      "duration_seconds": 2.96,
+      "bytes": 18577,
+      "sha256": "e4a663a24c94bccb6d35fa68441ab2466e4bd231ca6ab80cc9b19fd1cefc9e1a",
+      "text_sha256": "cb5d87fa121ac74bf77ecf4fc13023a3b8fb029a310b4e60ada06bab7d250d45",
+      "spoken_sha256": "cb5d87fa121ac74bf77ecf4fc13023a3b8fb029a310b4e60ada06bab7d250d45"
+    },
+    {
+      "key": "ctx-environment-019",
+      "path": "assets/audio/words/ctx-environment-019.ogg",
+      "duration_seconds": 2.29,
+      "bytes": 16350,
+      "sha256": "31d7503fb973c73b4e87f5dabacfd620c7cc704737dff2cc46a10b9ecb74f9f9",
+      "text_sha256": "151a6b459e53b613b466133f517fbba2653e7602879787737314896d45a462d8",
+      "spoken_sha256": "151a6b459e53b613b466133f517fbba2653e7602879787737314896d45a462d8"
+    },
+    {
+      "key": "ctx-environment-020",
+      "path": "assets/audio/words/ctx-environment-020.ogg",
+      "duration_seconds": 3.34,
+      "bytes": 22598,
+      "sha256": "0df3d9444ec070122be1fa85ed02aaecb590a3784463e662ac42ce8ab0e8e771",
+      "text_sha256": "f93209777849ef4a2a0277a62edcd6c3b4093ad5db91d9d8a2e1e3feef8a60b4",
+      "spoken_sha256": "f93209777849ef4a2a0277a62edcd6c3b4093ad5db91d9d8a2e1e3feef8a60b4"
+    },
+    {
       "key": "ctx-society-001",
       "path": "assets/audio/words/ctx-society-001.ogg",
       "duration_seconds": 2.66,
@@ -5820,6 +6387,78 @@
       "sha256": "a33ca7514b5b4d06b5e7872e4f59c33a224efbcbf8b18eb56641514c15661534",
       "text_sha256": "94c705b8743dce76f8f80921ef8f1345e331c2c74bed1fcb33f3708345da9887",
       "spoken_sha256": "94c705b8743dce76f8f80921ef8f1345e331c2c74bed1fcb33f3708345da9887"
+    },
+    {
+      "key": "ctx-society-013",
+      "path": "assets/audio/words/ctx-society-013.ogg",
+      "duration_seconds": 2.67,
+      "bytes": 17713,
+      "sha256": "f7b8c2325df458b08452b7a362fa70eec98b6252486bd7268e4e87dd90673f81",
+      "text_sha256": "b28c0854f78d5203043575468aefd93e5982eb86fafaa6a5b335b4aef67d98c0",
+      "spoken_sha256": "b28c0854f78d5203043575468aefd93e5982eb86fafaa6a5b335b4aef67d98c0"
+    },
+    {
+      "key": "ctx-society-014",
+      "path": "assets/audio/words/ctx-society-014.ogg",
+      "duration_seconds": 2.88,
+      "bytes": 18611,
+      "sha256": "e44be5fe9711a42b92ea68aadf391398b8b693f4bbe2ffb526dfaf44cbe0276c",
+      "text_sha256": "d7a51648a79fa36722cae3799cee0bfb4a62ddae8febfa2bc868472735a948d0",
+      "spoken_sha256": "d7a51648a79fa36722cae3799cee0bfb4a62ddae8febfa2bc868472735a948d0"
+    },
+    {
+      "key": "ctx-society-015",
+      "path": "assets/audio/words/ctx-society-015.ogg",
+      "duration_seconds": 1.89,
+      "bytes": 12940,
+      "sha256": "df850c55f07fa2f398a85801b18ae15ad0e9e6ccf52c910374d519ce5c76a3e3",
+      "text_sha256": "62742cee86075b5e4f92103c61e4f31f7d3dbf274b7b96404b52945bb6dbd9e5",
+      "spoken_sha256": "62742cee86075b5e4f92103c61e4f31f7d3dbf274b7b96404b52945bb6dbd9e5"
+    },
+    {
+      "key": "ctx-society-016",
+      "path": "assets/audio/words/ctx-society-016.ogg",
+      "duration_seconds": 1.73,
+      "bytes": 13025,
+      "sha256": "1c0a9fcc931e4b60dc3ac3b10a101a8d18135b5f481da8a64468102a114f2f82",
+      "text_sha256": "1db9bdeab9a7e83bb689d560cdba1a367713592132f53ecc19aaf997af0bf58a",
+      "spoken_sha256": "1db9bdeab9a7e83bb689d560cdba1a367713592132f53ecc19aaf997af0bf58a"
+    },
+    {
+      "key": "ctx-society-017",
+      "path": "assets/audio/words/ctx-society-017.ogg",
+      "duration_seconds": 2.78,
+      "bytes": 17864,
+      "sha256": "edf239f4a49a20eadbac2d9af540a377b5acc1657031d8e2242163623676152a",
+      "text_sha256": "104a46b48829bba17610f91287a196627bfe62ece386008411cd7429dfc2c4d3",
+      "spoken_sha256": "104a46b48829bba17610f91287a196627bfe62ece386008411cd7429dfc2c4d3"
+    },
+    {
+      "key": "ctx-society-018",
+      "path": "assets/audio/words/ctx-society-018.ogg",
+      "duration_seconds": 4.64,
+      "bytes": 27050,
+      "sha256": "9e781c380f4d884b9c9ec2523a968611fbaa052af4589d2f7e4d8449ec5446b0",
+      "text_sha256": "b1e940b898ededae53ec63121f3e0579b8eba805b26e82db68c4593b1968a902",
+      "spoken_sha256": "b1e940b898ededae53ec63121f3e0579b8eba805b26e82db68c4593b1968a902"
+    },
+    {
+      "key": "ctx-society-019",
+      "path": "assets/audio/words/ctx-society-019.ogg",
+      "duration_seconds": 3.02,
+      "bytes": 19297,
+      "sha256": "c8af2c2704882f2f4660072d568ccc1956b4f14f07c8d7f474d01c487342196b",
+      "text_sha256": "06bc2b06d3b2854f9d4ca1774c4da6a70c61ea0ed7987e1aba62fa01afa211de",
+      "spoken_sha256": "06bc2b06d3b2854f9d4ca1774c4da6a70c61ea0ed7987e1aba62fa01afa211de"
+    },
+    {
+      "key": "ctx-society-020",
+      "path": "assets/audio/words/ctx-society-020.ogg",
+      "duration_seconds": 3.14,
+      "bytes": 20437,
+      "sha256": "58e600f353683d8dfd60ff11dc724311165b9494dd328c0824e1911797a813ed",
+      "text_sha256": "96902b24ac7f66e5da7732075bcaccec6c2805947382dfd051885025c0b82419",
+      "spoken_sha256": "96902b24ac7f66e5da7732075bcaccec6c2805947382dfd051885025c0b82419"
     },
     {
       "key": "ctx-functions-001",
@@ -6792,15 +7431,6 @@
       "sha256": "f1795008038848d111e2adfc52c803c1c223d759d926ff1da1507639de5e98b1",
       "text_sha256": "887530a99ffe1ec8c7d5cf26e4cc8dd490b87575b350d7cdcf0cd399f1f6513a",
       "spoken_sha256": "887530a99ffe1ec8c7d5cf26e4cc8dd490b87575b350d7cdcf0cd399f1f6513a"
-    },
-    {
-      "key": "cw-maksaa",
-      "path": "assets/audio/words/cw-maksaa.ogg",
-      "duration_seconds": 1.74,
-      "bytes": 12588,
-      "sha256": "7493e1a68e6a494cfa12db98b8ee26f97b36eeb742822acc9ac2782b7b2c292e",
-      "text_sha256": "4b40a1daced27affee58beb7343a897e6fee8ba39a28f0dbdb0d1305095aba62",
-      "spoken_sha256": "4b40a1daced27affee58beb7343a897e6fee8ba39a28f0dbdb0d1305095aba62"
     },
     {
       "key": "cw-osa",
@@ -9501,15 +10131,6 @@
       "sha256": "3282090307403437cfccfbb133cccae2f4757c825107ebfe0dacb6dca87112cd",
       "text_sha256": "bbda3e504e083694c7103b0c7e9ba47a3c77b3d2e24b40fd9d0b6f8d3c6d1c67",
       "spoken_sha256": "bbda3e504e083694c7103b0c7e9ba47a3c77b3d2e24b40fd9d0b6f8d3c6d1c67"
-    },
-    {
-      "key": "cw-kortti",
-      "path": "assets/audio/words/cw-kortti.ogg",
-      "duration_seconds": 1.6,
-      "bytes": 12209,
-      "sha256": "c3f221b3947d45fd39bf78fcab66858a16a073bfe9c28824b7d5317edacd5163",
-      "text_sha256": "ca754e26503eff51eec7050769568da6b014cc54d709fa1195289368db889f3f",
-      "spoken_sha256": "ca754e26503eff51eec7050769568da6b014cc54d709fa1195289368db889f3f"
     },
     {
       "key": "cw-nopea",

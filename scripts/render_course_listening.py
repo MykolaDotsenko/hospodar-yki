@@ -35,8 +35,10 @@ from render_library_audio import LIBRARY, MODEL_SHA, NOT_SPEAKABLE, PIPER, ROOT,
 BANKS = (
     ("learning/exercises/b1/audio-long/course-lessons-v1.json", "assets/audio/long/b1", "tts_course_listening", "course_listening_manifest"),
     ("learning/exercises/b1/held-out/listening-checks-v1.json", "assets/audio/held-out", "tts_delayed_check", "delayed_check_manifest"),
+    ("learning/exercises/b1/diagnostics/start-step-v1.json", "assets/audio/start", "tts_start_step", "start_step_manifest"),
 )
 SEGMENT_GAP, SENTENCE_GAP = 0.8, 0.45
+SHORT_LEVELS = {"A2.1"}      # beginners' lessons and the start step are short on purpose; every other lesson lasts a minute or more
 MEASURED = ("path", "subtitles_path", "transcript_path", "duration_seconds", "bytes", "sha256", "text_sha256")
 
 
@@ -103,7 +105,8 @@ def render(lesson: dict, out_dir: str, tmp: pathlib.Path) -> dict:
     data = target.read_bytes()
     seconds = duration_of(target)
     words = len(transcript(lesson).split())
-    if not data.startswith(b"OggS") or not 60 <= seconds <= 300 or not 1.0 <= words / seconds <= 3.2:
+    shortest = 15 if lesson["level_target"] in SHORT_LEVELS or lesson["id"].startswith("start-") else 60
+    if not data.startswith(b"OggS") or not shortest <= seconds <= 300 or not 1.0 <= words / seconds <= 3.2:
         raise ValueError(f"{lesson['id']}: {words} words in {seconds:.1f} s — check the synthesis")
     (ROOT / f"{base}.vtt").write_text(subtitles(lesson, times), encoding="utf-8")
     (ROOT / f"{base}.txt").write_text(transcript(lesson), encoding="utf-8")
@@ -181,7 +184,7 @@ def main(argv: list[str]) -> int:
                 "id": l["id"], "kind": kind, "path": l["path"], "synthetic": True, "actual_human": False,
                 "license": "original_project_speech", "author": "Hospodar YKI / Piper Harri (low)",
                 "source_page": "https://github.com/MykolaDotsenko/hospodar-yki", "duration_seconds": l["duration_seconds"],
-                "level": l["level_target"], "topic": l["topic"], "transcript_ref": l["transcript_path"], "subtitles_ref": l["subtitles_path"],
+                "level": l["level_target"], "topic": l.get("topic", "starting_step"), "transcript_ref": l["transcript_path"], "subtitles_ref": l["subtitles_path"],
                 "lesson_ref": bank, "qa": "machine_checked_not_checked_by_ear"})
         lib["counts"][kind] = len(doc["lessons"])
         lib[key] = bank

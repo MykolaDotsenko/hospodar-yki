@@ -1,0 +1,238 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-25",
+  "purpose": "The optional second step of «Звідки почати курс»: one short text and one short recording easier (A2.1) or harder (B2.1) than the starting diagnostic. LEARN only, met once as first answers; it suggests a stage of the course, never a CEFR or YKI level.",
+  "level_note": "Levels are the authors' grading, not calibrated on learners.",
+  "provenance": "project_original",
+  "texts": [
+    {
+      "id": "start-lower-text",
+      "pack": "lower",
+      "level": "A2.1",
+      "title_fi": "Pyörä on rikki",
+      "text_fi": "Hei Sami! Pyöräni on rikki, enkä pääse sillä töihin. Voinko lainata sinun pyörääsi huomenna? Tarvitsen sitä vain aamupäivällä. Tuon pyörän takaisin kello kaksi. Jos et ole silloin kotona, jätän sen pihalle ja laitan avaimen postiluukusta sisään. Vien oman pyöräni korjaamoon perjantaina. Kiitos etukäteen! Olha",
+      "questions": [
+        {
+          "id": "start-lower-r1",
+          "prompt_fi": "Mitä Olha pyytää Samilta?",
+          "options_fi": [
+            "Apua pyörän korjaamiseen",
+            "Pyörää lainaksi",
+            "Kyytiä töihin"
+          ],
+          "correct_index": 1,
+          "why_uk": "«Voinko lainata sinun pyörääsi?» – Ольга просить позичити велосипед."
+        },
+        {
+          "id": "start-lower-r2",
+          "prompt_fi": "Milloin Olha tuo pyörän takaisin?",
+          "options_fi": [
+            "Huomenna iltapäivällä",
+            "Huomenna aamulla",
+            "Perjantaina"
+          ],
+          "correct_index": 0,
+          "why_uk": "Завтра о другій («kello kaksi») – це пополудні. У п'ятницю Ольга везе в ремонт власний велосипед."
+        },
+        {
+          "id": "start-lower-r3",
+          "prompt_fi": "Mihin avain laitetaan, jos Sami on poissa?",
+          "options_fi": [
+            "Pihalle pyörän viereen",
+            "Pyörän lukkoon",
+            "Samin kotiin"
+          ],
+          "correct_index": 2,
+          "why_uk": "Велосипед лишається надворі, а ключ – крізь щілину для пошти: «postiluukusta sisään»."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:0fd382009b6d7e46fccccbd3be4b9b30cc60061d81f2a993c10c5aeac241aeea"
+      }
+    },
+    {
+      "id": "start-upper-text",
+      "pack": "upper",
+      "level": "B2.1",
+      "title_fi": "Kahvitauolla",
+      "text_fi": "Kun aloitin nykyisessä työssäni, luulin kollegojeni paheksuvan minua. Kahvitauolla kukaan ei sanonut mitään, ja täytin hiljaisuuden puheella niin kauan kuin jaksoin. Vasta puolen vuoden kuluttua eräs työkaveri totesi ohimennen, että seurassani oli mukava olla juuri silloin, kun en yrittänyt viihdyttää ketään.\n\nSittemmin olen lukenut monta kirjoitusta siitä, kuinka suomalaisten pitäisi oppia jutustelemaan. En ole niistä aivan vakuuttunut. Toki jutustelu helpottaa ensikohtaamisia, eikä uuden työntekijän pitäisi joutua arvailemaan, onko hän tervetullut. Sen voisi kuitenkin sanoa ääneen kerran sen sijaan, että puhuttaisiin säästä joka aamu. Hiljaisuus, jonka merkityksen tuntee, on eri asia kuin hiljaisuus, jota joutuu tulkitsemaan.",
+      "questions": [
+        {
+          "id": "start-upper-r1",
+          "prompt_fi": "Mitä kirjoittaja ymmärsi puolen vuoden kuluttua?",
+          "options_fi": [
+            "Hiljaisuus ei tarkoittanut torjuntaa.",
+            "Kollegat odottivat häneltä juttuja.",
+            "Työpaikalla oli tapana jutella säästä."
+          ],
+          "correct_index": 0,
+          "why_uk": "З людиною було добре саме тоді, коли вона мовчала. Отже, тиша на перерві не означала, що її не приймають."
+        },
+        {
+          "id": "start-upper-r2",
+          "prompt_fi": "Mitä kirjoittaja toivoo työpaikoilta?",
+          "options_fi": [
+            "Että kollegat opettelisivat jutustelemaan.",
+            "Että uudelle kerrottaisiin hänen olevan tervetullut.",
+            "Että kahvitauot pidettäisiin hiljaisina."
+          ],
+          "correct_index": 1,
+          "why_uk": "«Sen voisi kuitenkin sanoa ääneen kerran»: один раз сказати вголос, що новій людині тут раді."
+        },
+        {
+          "id": "start-upper-r3",
+          "prompt_fi": "Miten kirjoittaja suhtautuu jutustelua suositteleviin kirjoituksiin?",
+          "options_fi": [
+            "Ne ovat hänestä oikeassa, mutta ne tulivat myöhään.",
+            "Ne ovat hänestä hauskoja, mutta niistä ei ole hyötyä.",
+            "Niissä on hänestä perää, mutta ne eivät täysin vakuuta."
+          ],
+          "correct_index": 2,
+          "why_uk": "«En ole niistä aivan vakuuttunut», але далі «toki»: частину доводів людина визнає."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:b0f6c198b2354e8111826e04759190e4c1302de7780fc32b9e5f127de6d30c9c"
+      }
+    }
+  ],
+  "lessons": [
+    {
+      "id": "start-lower-recording",
+      "pack": "lower",
+      "title_fi": "Viesti Leenalta",
+      "level_target": "A2.1",
+      "narrators_type": "single_finnish_tts",
+      "segments_fi": [
+        "Hei, täällä Leena!",
+        "Huomenna on Eeron syntymäpäivä. Hän täyttää kuusi vuotta.",
+        "Juhlat alkavat kello kolme meillä kotona.",
+        "Tulkaa bussilla, koska pihalla ei ole paikkaa autoille.",
+        "Meillä on kakkua ja mehua, mutta ottakaa sisäkengät mukaan.",
+        "Lapset leikkivät ulkona, jos ei sada.",
+        "Soita minulle, jos ette pääse. Nähdään!"
+      ],
+      "word_count": 46,
+      "questions": [
+        {
+          "id": "start-lower-l1",
+          "prompt_fi": "Milloin Leenalle pitää soittaa?",
+          "options_fi": [
+            "Kun bussi on myöhässä",
+            "Jos ei voi tulla",
+            "Ennen kuin lähtee kotoa"
+          ],
+          "correct_index": 1,
+          "why_uk": "«Jos ette pääse» – якщо не зможете прийти."
+        },
+        {
+          "id": "start-lower-l2",
+          "prompt_fi": "Miksi Leena neuvoo tulemaan bussilla?",
+          "options_fi": [
+            "Autoille ei ole tilaa.",
+            "Matka on pitkä.",
+            "Tie on suljettu."
+          ],
+          "correct_index": 0,
+          "why_uk": "Біля будинку немає місця для машин."
+        },
+        {
+          "id": "start-lower-l3",
+          "prompt_fi": "Mitä vieraiden pitää ottaa mukaan?",
+          "options_fi": [
+            "Kakku",
+            "Mehupullo",
+            "Kengät"
+          ],
+          "correct_index": 2,
+          "why_uk": "Торт і сік будуть, а з собою треба взяти змінне взуття: «sisäkengät»."
+        }
+      ],
+      "training_only": true,
+      "official_yki": false,
+      "path": "assets/audio/start/start-lower-recording.ogg",
+      "subtitles_path": "assets/audio/start/start-lower-recording.vtt",
+      "transcript_path": "assets/audio/start/start-lower-recording.txt",
+      "duration_seconds": 29.33,
+      "bytes": 126603,
+      "sha256": "25b1f61cc62b3af207fc544e62c8165197f422f68675de127467454bb165ec1f",
+      "text_sha256": "594e3e4a70ff63d31b4c008b392aeb4117e43ab75d4520a8a32ce112fbc6748a",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:8e9e439e65bd245ad700f3962ac99f6cae47abf275798fda1d8fde0894210513"
+      }
+    },
+    {
+      "id": "start-upper-recording",
+      "pack": "upper",
+      "title_fi": "Lyhyet kokoukset",
+      "level_target": "B2.1",
+      "narrators_type": "single_finnish_tts",
+      "segments_fi": [
+        "Meillä päätettiin viime keväänä, että kokoukset saavat kestää enintään puoli tuntia.",
+        "Ajatus oli hyvä, ja ensimmäisinä viikkoina kaikki olivat tyytyväisiä.",
+        "Pian kuitenkin huomasin, että vaikeat asiat jäivät pöydälle kerta toisensa jälkeen.",
+        "Niistä puhuttiin sitten käytävillä, mutta vain niiden kanssa, jotka sattuivat olemaan paikalla.",
+        "Kun otin asian esiin, esihenkilö totesi, että lyhyet kokoukset olivat henkilöstön oma toive.",
+        "Se oli totta, mutta mielestäni hän kuuli vain puolet siitä, mitä sanoin.",
+        "En kaipaa pitkiä kokouksia takaisin.",
+        "Toivoisin vain, että joku kysyisi lopuksi, mikä jäi sanomatta."
+      ],
+      "word_count": 82,
+      "questions": [
+        {
+          "id": "start-upper-l1",
+          "prompt_fi": "Mitä uudesta säännöstä seurasi?",
+          "options_fi": [
+            "Hankalia asioita ei ratkaistu yhdessä.",
+            "Kokouksia pidettiin entistä useammin.",
+            "Työntekijät lakkasivat puhumasta toisilleen."
+          ],
+          "correct_index": 0,
+          "why_uk": "Складні питання щоразу відкладали («jäivät pöydälle»), а потім обговорювали в коридорах не з усіма."
+        },
+        {
+          "id": "start-upper-l2",
+          "prompt_fi": "Mitä puhuja ajattelee esihenkilön vastauksesta?",
+          "options_fi": [
+            "Se oli virheellinen.",
+            "Se ei vastannut koko huoleen.",
+            "Se tuli liian myöhään."
+          ],
+          "correct_index": 1,
+          "why_uk": "Відповідь правдива («se oli totta»), але керівник почув лише половину сказаного."
+        },
+        {
+          "id": "start-upper-l3",
+          "prompt_fi": "Mitä puhuja haluaisi?",
+          "options_fi": [
+            "Pitempiä kokouksia",
+            "Harvempia kokouksia",
+            "Tilaa asioille, joista ei ehditty puhua"
+          ],
+          "correct_index": 2,
+          "why_uk": "Довгих зборів людині не бракує. Вона хоче, щоб наприкінці питали, що лишилося несказаним."
+        }
+      ],
+      "training_only": true,
+      "official_yki": false,
+      "path": "assets/audio/start/start-upper-recording.ogg",
+      "subtitles_path": "assets/audio/start/start-upper-recording.vtt",
+      "transcript_path": "assets/audio/start/start-upper-recording.txt",
+      "duration_seconds": 47.34,
+      "bytes": 225098,
+      "sha256": "a855f6430d87d8f7b727851359793e1e5b69330f61bcc1652f8af2151df58a2f",
+      "text_sha256": "34865b3814a5faff93a4b9515b58f88bd0783bf61dc059a5d6978152f47dcac7",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:04560e1d3487d3a64b97e15f5a0e2bf14ae19481c16a6d33d5e59490e1d3ccb5"
+      }
+    }
+  ]
+}

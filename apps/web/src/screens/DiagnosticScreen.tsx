@@ -12,13 +12,16 @@ import { UkWithFi } from "../ui/UkWithFi.tsx";
 import { debouncedSave } from "../ui/leaveFlush.ts";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 import { DiscardDraft } from "../ui/DiscardDraft.tsx";
+import { StartReason, startStepLeft, startStepUk } from "../ui/StartReason.tsx";
+import { adviceFor } from "../content/startPacks.ts";
+import { courseStage, courseUnits } from "../content/course.ts";
 import { TaskAudio } from "../ui/TaskAudio.tsx";
 import { AudioNotesBack, AudioNotesBox, EMPTY_AUDIO_NOTES, type AudioNotesValue } from "../ui/AudioNotes.tsx";
 import type { RecordingProblem } from "../ui/recording.ts";
 
 type Snap = { state: LearnerState; revision: number };
 /** Where each next step leads: the summary's rows open the matching LEARN screen (UIO-01, actionable next step). */
-export type DiagnosticNextView = "reading" | "listening" | "writing" | "dialogue" | "mission";
+export type DiagnosticNextView = "reading" | "listening" | "writing" | "dialogue" | "mission" | "course" | "startcheck";
 const NEXT_UK: Record<string, { to: DiagnosticNextView; title: string; advice: string }> = {
   reading_detail: { to: "reading", title: "Читання", advice: "перечитай речення з ключовими словами часу й заперечення (ei, eikä, mutta)." },
   writing_points: { to: "writing", title: "Письмо", advice: "у наступному тексті признач кожному пункту завдання окреме речення." },
@@ -392,7 +395,7 @@ export function DiagnosticScreen({ repository, snapshot, onSaved, onHome, onOpen
           : (saveStatus !== "idle" || revision.current > 0) &&
             <p className="muted">Відкидання чернетки не видаляє вже записані результати попередніх кроків. Для повного видалення відкрий «Мої дані».</p>}
       </>}
-      {s.step === "summary" && <Summary s={s} repeat={repeat} listeningRepeat={listeningRepeat} probesUsed={diagnosticProbesUsed(snapshot.state, B)} onHome={onHome} onOpen={onOpen} />}
+      {s.step === "summary" && <Summary s={s} state={snapshot.state} repeat={repeat} listeningRepeat={listeningRepeat} probesUsed={diagnosticProbesUsed(snapshot.state, B)} onHome={onHome} onOpen={onOpen} />}
     </section>
   );
 }
@@ -462,8 +465,9 @@ function Speaking({ task, text, setText, error, onSubmit }: {
   );
 }
 
-function Summary({ s, repeat, listeningRepeat, probesUsed, onHome, onOpen }: { s: DiagnosticSession; repeat: boolean; listeningRepeat: boolean; probesUsed: boolean; onHome: () => void; onOpen: (to: DiagnosticNextView) => void }) {
+function Summary({ s, state, repeat, listeningRepeat, probesUsed, onHome, onOpen }: { s: DiagnosticSession; state: LearnerState; repeat: boolean; listeningRepeat: boolean; probesUsed: boolean; onHome: () => void; onOpen: (to: DiagnosticNextView) => void }) {
   const sum = diagnosticSummary(s, B);
+  const advice = courseUnits.length > 0 ? adviceFor(state) : null, left = advice ? startStepLeft(advice) : "none";
   return (<>
     <div role="status">
       <ul className="skill-lines">
@@ -478,6 +482,14 @@ function Summary({ s, repeat, listeningRepeat, probesUsed, onHome, onOpen }: { s
         <li><strong>Говоріння:</strong> {sum.speakingMode === "voice" ? "голосом (запис не збережено)" : "текстовий план"}, без оцінки.{sum.speakingMissing_fi.length ? <> Не позначено: <span lang="fi">{sum.speakingMissing_fi.join(", ")}</span>.</> : ""}</li>
       </ul>
     </div>
+    {advice && <section aria-labelledby="dg-start-title" data-testid="dg-start">
+      <h2 id="dg-start-title">Звідки почати курс: сходинка {courseStage(advice.stage).title}</h2>
+      <StartReason advice={advice} />
+      <div className="actions">
+        {left !== "none" && <button type="button" className="btn" onClick={() => onOpen("startcheck")}>{startStepUk(advice)}</button>}
+        <button type="button" className={left === "none" ? "btn" : "btn secondary"} onClick={() => onOpen("course")}>До курсу</button>
+      </div>
+    </section>}
     {/* Each next step is a row that opens its LEARN screen: the advice and the way to act on it in one place. */}
     <h2>Наступні кроки</h2>
     <ul className="choices" aria-label="Наступні кроки" data-testid="dg-next">
@@ -487,9 +499,9 @@ function Summary({ s, repeat, listeningRepeat, probesUsed, onHome, onOpen }: { s
         </button></li>
       ); })}
     </ul>
-    <p className="qualification">Це не рівень CEFR, не бал і не прогноз YKI. Письмо та говоріння не оцінюються автоматично — їх може переглянути викладач.</p>
+    <p className="qualification">Це не рівень CEFR, не бал і не прогноз YKI. Письмо та говоріння не оцінюються автоматично.</p>
     <div className="actions">
-      <button type="button" className="btn" onClick={onHome}>На головну</button>
+      <button type="button" className={advice ? "btn secondary" : "btn"} onClick={onHome}>На головну</button>
     </div>
   </>);
 }

@@ -1,7 +1,10 @@
 import { useState } from "react";
-import { COURSE_STAGES, courseNext, courseNextReturn, courseStart, courseUnitProgress, followedCourse, goalPlaces, goalRecord, localDate,
+import { COURSE_DEFAULT_STAGE, COURSE_STAGES, courseNext, courseNextReturn, courseStart, courseUnitProgress, followedCourse, goalPlaces, goalRecord, localDate,
   type CourseStageId, type CourseStepKind, type CourseUnit, type CourseUnitProgress, type GoalRecord, type LearnerState } from "@hospodar/domain";
 import { courseGoal, courseStage, courseStages, courseStepMinutes, courseTask, courseUnit, courseUnits, moveTasks, type CourseTaskInfo } from "../content/course.ts";
+import { adviceFor } from "../content/startPacks.ts";
+import { diagnosticAvailable } from "../content/diagnostic.ts";
+import { StartReason, startStepLeft, startStepUk } from "../ui/StartReason.tsx";
 import { formChecksDue } from "../content/formChecks.ts";
 import { places } from "../content/places.ts";
 import { writeGoals } from "../storage/goals.ts";
@@ -31,9 +34,10 @@ function unitStatus(p: CourseUnitProgress, today: string): string {
  * Every step of every unit opens at any time. Whether the course leads Home and the session plan is the learner's own
  * switch, stored with their goals; opening a step never moves their place in the course by itself.
  */
-export function CourseScreen({ unitId, state, goals, onGoals, onUnit, onTask, onHome }: {
+export function CourseScreen({ unitId, state, goals, onGoals, onUnit, onTask, onHome, onStartCheck, onDiagnostic }: {
   unitId: string | null; state: LearnerState; goals: GoalRecord | null; onGoals: (r: GoalRecord) => void;
   onUnit: (id: string | null) => void; onTask: (t: CourseTaskInfo, unit: string) => void; onHome: () => void;
+  onStartCheck: () => void; onDiagnostic: () => void;
 }) {
   const [error, setError] = useState<string | null>(null);
   const today = localDate();
@@ -47,7 +51,7 @@ export function CourseScreen({ unitId, state, goals, onGoals, onUnit, onTask, on
   }
   const unit = courseUnit(unitId);
   const shared = { state, today, led, position, follow, onUnit, onTask, onHome, error };
-  return unit ? <Unit key={unit.id} unit={unit} {...shared} /> : <Overview {...shared} />;
+  return unit ? <Unit key={unit.id} unit={unit} {...shared} /> : <Overview {...shared} onStartCheck={onStartCheck} onDiagnostic={onDiagnostic} />;
 }
 
 interface Shared {
@@ -55,9 +59,10 @@ interface Shared {
   follow: (on: boolean, at: string | null) => boolean; onUnit: (id: string | null) => void; onTask: (t: CourseTaskInfo, unit: string) => void; onHome: () => void; error: string | null;
 }
 
-function Overview({ state, today, led, position, follow, onUnit, onHome, error }: Shared) {
+function Overview({ state, today, led, position, follow, onUnit, onHome, error, onStartCheck, onDiagnostic }: Shared & { onStartCheck: () => void; onDiagnostic: () => void }) {
   const kept = courseUnit(position.at);
-  const [stage, setStage] = useState<CourseStageId>(kept?.stage ?? COURSE_STAGES[0]);
+  const advice = adviceFor(state);
+  const [stage, setStage] = useState<CourseStageId>(kept?.stage ?? advice?.stage ?? COURSE_DEFAULT_STAGE);
   const progress = courseUnits.map(u => courseUnitProgress(u, state, today));
   const next = courseNext(courseUnits, state, position, today);
   const later = courseNextReturn(courseUnits, state, today);
@@ -72,7 +77,7 @@ function Overview({ state, today, led, position, follow, onUnit, onHome, error }
     <section className="panel course" aria-labelledby="course-title">
       <p className="eyebrow">Навчання</p>
       <h1 id="course-title">Курс за темами</h1>
-      <p>Дев'ять тем іспиту на трьох сходинках. У кожному блоці ти читаєш, слухаєш, береш фрази й граматику, а потім кажеш і пишеш своє. Через тиждень після блоку тема повертається новою ситуацією.</p>
+      <p>Дев'ять тем іспиту на п'яти сходинках, від A1.3 до B2.1. У кожному блоці ти читаєш, слухаєш, береш фрази й граматику, а потім кажеш і пишеш своє. Через тиждень після блоку тема повертається новою ситуацією.</p>
 
       {led ? (
         <section className="course-next" aria-labelledby="course-next-title" data-testid="course-next">
@@ -90,11 +95,15 @@ function Overview({ state, today, led, position, follow, onUnit, onHome, error }
             <p>Твоє місце збережено: {unitName(kept)}.</p>
             <div className="actions"><button type="button" className="btn" onClick={() => follow(true, kept.id)}>Продовжити курс</button></div>
           </>) : (<>
+            <h2 id="course-start-title">З якої сходинки почати?</h2>
+            {advice ? <div data-testid="course-advice"><p><strong>Радимо: {courseStage(advice.stage).title}.</strong></p><StartReason advice={advice} />
+                {startStepLeft(advice) !== "none" && <p><button type="button" className="link-btn" onClick={onStartCheck}>{startStepUk(advice)}</button></p>}</div>
+              : diagnosticAvailable && <p data-testid="course-advice">Не знаєш, що обрати? <button type="button" className="link-btn" onClick={onDiagnostic}>Стартова діагностика</button> підкаже.</p>}
             <fieldset className="choices-set">
-              <legend id="course-start-title">З якої сходинки почати?</legend>
+              <legend className="visually-hidden">Сходинка</legend>
               {courseStages.map(s => (
                 <label key={s.id} className="radio"><input type="radio" name="course-stage" checked={stage === s.id} onChange={() => setStage(s.id)} />{" "}
-                  <span><strong>{s.title}</strong> <span className="muted">— {s.about_uk}</span></span></label>
+                  <span><strong>{s.title}</strong> <span className="muted">— {s.about_uk}{advice?.stage === s.id && " · радимо тобі"}</span></span></label>
               ))}
             </fieldset>
             <p className="muted">Це складність матеріалів, а не твій рівень. Почати можна будь-де й будь-коли перейти на іншу сходинку.</p>

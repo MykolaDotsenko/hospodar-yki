@@ -1,13 +1,13 @@
 /**
- * «Курс за темами» (LEARN-02 «послідовні компетенції A2.2→B1→B1+ за темами; регулярне повернення до повторів»; AC-03 a
+ * «Курс за темами» (LEARN-02 «послідовні компетенції за темами; регулярне повернення до повторів»; RANGE-01 A1.3 → B2.1; AC-03 a
  * plan by topic and by the four skills; yki-constructive-alignment). Pure, deterministic, framework-free.
  *
- * The nine places of «Моє господарство» (the YKI keskitaso themes) are walked three times, A2.2 → B1 → B1+. One unit is
+ * The nine places of «Моє господарство» (the YKI keskitaso themes) are walked at five stages, A1.3–A2.1 → A2.2 → B1 → B1+ → B2.1. One unit is
  * one place at one stage, always in the same order: understand (read, listen) → phrases → one form → say → write. The
  * order follows research #26 (rich input before own production) and #27 (new material in context, then own recall).
  *
  * Coming back is part of the course, not an extra: COURSE_RETURN_DAYS after the last step of a unit it returns once with
- * a NEW situation of the same place, without the unit's texts — own delayed production (MEM-01, LE-01). The next two
+ * a NEW situation of the same place, without the unit's texts — own delayed production (MEM-01, LE-01). The later
  * stages bring the place back again. The phrases, forms and delayed 7/14/30 checks keep their own schedules.
  *
  * What it never does: lock anything (every step of every unit is open, any unit may be the start), mark a step done by
@@ -17,8 +17,10 @@
 import { localDate, plusLocalDays, type LearnerState, type LocalDate } from "./learner.ts";
 import { type PlaceId, type YkiSkill } from "./places.ts";
 
-export const COURSE_STAGES = Object.freeze(["a22", "b1", "b1plus"] as const);
+export const COURSE_STAGES = Object.freeze(["a13", "a22", "b1", "b1plus", "b21"] as const);
 export type CourseStageId = typeof COURSE_STAGES[number];
+/** Where the course goes from when the learner has named no unit: the beginners' stage is only ever their own choice. */
+export const COURSE_DEFAULT_STAGE: CourseStageId = "a22";
 export const COURSE_STEP_KINDS = Object.freeze(["reading", "listening", "phrases", "form", "speaking", "writing"] as const);
 export type CourseStepKind = typeof COURSE_STEP_KINDS[number];
 /** Days between the last step of a unit and its new situation: the app's first delayed check comes after a week too. */
@@ -109,14 +111,14 @@ export type CourseMove =
  * What the course offers now, in order: every return that is open (oldest first), then the unfinished steps — first of
  * the unit the learner chose, then of the other unfinished units of that stage (the learner's goal places first, then the
  * course order), then of the later stages. Earlier stages are never pushed: whoever starts at B1 is not sent back to
- * A2.2 (they stay open on the course screen). Without a chosen unit the course starts at its first stage.
+ * A2.2 (they stay open on the course screen). Without a chosen unit the course starts at COURSE_DEFAULT_STAGE.
  */
 export function courseMoves(units: readonly CourseUnit[], state: Evidence, position: CoursePosition, today: LocalDate = localDate()): CourseMove[] {
   const progress = units.map(u => courseUnitProgress(u, state, today));
   const returns = progress.flatMap(p => p.back.state === "due" ? [{ kind: "return" as const, unit: p.unit, opens: p.back.opens }] : [])
     .sort((a, b) => (a.opens ?? "").localeCompare(b.opens ?? ""));
   const current = progress.find(p => p.unit.id === position.at) ?? null;
-  const from = current ? COURSE_STAGES.indexOf(current.unit.stage) : 0;
+  const from = COURSE_STAGES.indexOf(current ? current.unit.stage : COURSE_DEFAULT_STAGE);
   const goal = (p: CourseUnitProgress) => (position.goals ?? []).includes(p.unit.place) ? 0 : 1;
   const ahead = COURSE_STAGES.slice(from).flatMap(stage => {
     const open = progress.filter(p => p.unit.stage === stage && p.next !== null && p !== current);

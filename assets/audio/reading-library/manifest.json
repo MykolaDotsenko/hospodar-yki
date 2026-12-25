@@ -14,9 +14,130 @@
     "dataset_licence": "CC0-1.0"
   },
   "limits": "One synthetic voice at one pace: this is not multi-talker audio and does not replace recordings of several Finnish speakers. Nobody has listened to these files; a mispronounced word is possible.",
-  "total_seconds": 3491.72,
-  "total_bytes": 16990487,
+  "total_seconds": 3859.17,
+  "total_bytes": 18706197,
   "items": [
+    {
+      "id": "lib-a21-uusi-ryhma",
+      "level": "A2.1",
+      "path": "assets/audio/reading-library/lib-a21-uusi-ryhma.ogg",
+      "duration_seconds": 33.92,
+      "bytes": 152105,
+      "sha256": "7b2e6d2ae21f66768dc3286161072a512cd974bcaa05580c147695f6078506c7",
+      "text_sha256": "21327e77112075cae66a6bb4e5ba4101921313595d55350ea5ea1975dbf3501f",
+      "spoken_sha256": "61663cf6e20975718ec163d5cf5a70050877934ee812bfe1bf8a5554f7f825fd",
+      "sentences": 11
+    },
+    {
+      "id": "lib-a21-uusi-koti",
+      "level": "A2.1",
+      "path": "assets/audio/reading-library/lib-a21-uusi-koti.ogg",
+      "duration_seconds": 32.48,
+      "bytes": 156575,
+      "sha256": "5ad6a5c8f28efa6653b092027a9c0b443dcbf2a17429ab4db8105a30247175c4",
+      "text_sha256": "e140c13bebc2954a6bd0ec14c7a1c459ab4e5dc815a01559302adcc1fee3d596",
+      "spoken_sha256": "aed6508091380858029715d8cafce3487f5fe2e6ecb8401e40e897f051091c6f",
+      "sentences": 7
+    },
+    {
+      "id": "lib-a21-kahvila-kaneli",
+      "level": "A2.1",
+      "path": "assets/audio/reading-library/lib-a21-kahvila-kaneli.ogg",
+      "duration_seconds": 32.37,
+      "bytes": 153122,
+      "sha256": "5021120dd1fa65e2a489ec2d6e85f7c4a2f1667d6dffeb0b8a3b5f998099b54e",
+      "text_sha256": "f646c790b1223245ca561f3628e91c737098f1e5c8c073f4b7c289065ff8f192",
+      "spoken_sha256": "f715a7980a6782e565a24ab519b7a57edf63023b7c0a3a94afd5c7126413ab81",
+      "sentences": 7
+    },
+    {
+      "id": "lib-a21-laulamme-yhdessa",
+      "level": "A2.1",
+      "path": "assets/audio/reading-library/lib-a21-laulamme-yhdessa.ogg",
+      "duration_seconds": 32.6,
+      "bytes": 150883,
+      "sha256": "fabdbbab4865d41b984a6992297261eda1a47be9be25de028c9f16e2cff15129",
+      "text_sha256": "50186e710dd7f1dc793c103ba6dff1101ee5b4553e164dc9ae09b8944c085a60",
+      "spoken_sha256": "91c21bffbfe11f23b6e8ab978f65c80fcb09a44961c6e64dc2121df69ec8f893",
+      "sentences": 9
+    },
+    {
+      "id": "lib-a21-tulen-lauantaina",
+      "level": "A2.1",
+      "path": "assets/audio/reading-library/lib-a21-tulen-lauantaina.ogg",
+      "duration_seconds": 34.08,
+      "bytes": 155088,
+      "sha256": "e57bfc45b1bbaf5d4a7e9eaacb6be21218a9bddc4e7b870f1e3d5f6743d4ef74",
+      "text_sha256": "50999d3998de9d345615c6c8c48eb6fbddb8935688dab7d52a48831262c9b6e8",
+      "spoken_sha256": "be4b201654b984e8768857365bea0f69279c2224750a6f1a13e99a256478ac4b",
+      "sentences": 11
+    },
+    {
+      "id": "lib-a21-flunssa",
+      "level": "A2.1",
+      "path": "assets/audio/reading-library/lib-a21-flunssa.ogg",
+      "duration_seconds": 32.58,
+      "bytes": 154730,
+      "sha256": "094005d2ca6c8cc3453aab9e6c7e91a18e22fccfa7be2358ddc9476bdd6a3c0c",
+      "text_sha256": "d134384b38710feaa40304853b6f7dde9dba4e3fcb01155163512ff19c216a1a",
+      "spoken_sha256": "0ef3293f89ed00ba961ba0ee68f2dd5b8bb2374a39ff727b4d5056e9d652bb08",
+      "sentences": 9
+    },
+    {
+      "id": "lib-a21-ensimmainen-tyopaiva",
+      "level": "A2.1",
+      "path": "assets/audio/reading-library/lib-a21-ensimmainen-tyopaiva.ogg",
+      "duration_seconds": 35.31,
+      "bytes": 159811,
+      "sha256": "47d399b003c79a9a73b410d76d414c7c9e2ae644432184dae7acaa2e0e266691",
+      "text_sha256": "65ba36da1759d1b5c7c1afc2baa128767f45d601e7e0799ba92288e53c98e5d1",
+      "spoken_sha256": "186463f81f4ab8907c390215900a11b52f4f131c9197776a05cc5f1cbbafc403",
+      "sentences": 11
+    },
+    {
+      "id": "lib-a21-paiva-jarvella",
+      "level": "A2.1",
+      "path": "assets/audio/reading-library/lib-a21-paiva-jarvella.ogg",
+      "duration_seconds": 31.99,
+      "bytes": 151567,
+      "sha256": "8959b6806a9b3573133f38b827dc7f1497bd87f888caa7720c87d8552788dfde",
+      "text_sha256": "35ab66eb7c7815c361fbdeabe5458fad6a436d24d6b9f1d89230966a840eb43e",
+      "spoken_sha256": "579cc043893d5942afb83e9aa2bebb39a0a48a767ccc1d1d5b4a9dc0a07ec311",
+      "sentences": 8
+    },
+    {
+      "id": "lib-a21-neuvonta-auttaa",
+      "level": "A2.1",
+      "path": "assets/audio/reading-library/lib-a21-neuvonta-auttaa.ogg",
+      "duration_seconds": 40.03,
+      "bytes": 185963,
+      "sha256": "46a4370491f28f40aefb60d39b4eceed271ea190a45cb9af2c508a771e2df444",
+      "text_sha256": "f97bf3279ce872f8142c6c9ba6b97bd7a27f04d35961eeebe69086e390a2ee1b",
+      "spoken_sha256": "371ae61a554297c980e61546f3d5183ae49932d6d22b362b158de80598c1bf87",
+      "sentences": 10
+    },
+    {
+      "id": "lib-a21-uimahalli-avataan",
+      "level": "A2.1",
+      "path": "assets/audio/reading-library/lib-a21-uimahalli-avataan.ogg",
+      "duration_seconds": 34.61,
+      "bytes": 165527,
+      "sha256": "8969032fb9cff957a4a300647f211c1931fadb42c140fd71065b64dbba79a25f",
+      "text_sha256": "bea2db05f4312e343a7edd31ca7d3114d02ecde3ceb25707ef875f9237e00da6",
+      "spoken_sha256": "21c42c35eac747e06eb0cc9c04119191a8441bcc723a60daa491404971ccbb0f",
+      "sentences": 7
+    },
+    {
+      "id": "lib-a21-metsassa-vai-salilla",
+      "level": "A2.1",
+      "path": "assets/audio/reading-library/lib-a21-metsassa-vai-salilla.ogg",
+      "duration_seconds": 27.48,
+      "bytes": 130339,
+      "sha256": "375a604d3047560d804f152ae22c3985ef0d52c1487b8aa05d8c055a538dfd42",
+      "text_sha256": "2f73b506b1193d03d7626de19fbadc5dbf2cd91cfa93ba8297ce68f132530d84",
+      "spoken_sha256": "4036e7e453916de35ff81448f7f66d8e89995ab3829e58f97bbe2ecafe5aa82e",
+      "sentences": 7
+    },
     {
       "id": "lib-a22-pesutupa",
       "level": "A2.2",

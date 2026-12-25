@@ -1,9 +1,14 @@
 {
   "schema_version": 1,
   "created_at": "2026-12-22",
-  "purpose": "The LEARN course: the nine everyday places (YKI keskitaso themes) walked three times, A2.2 -> B1 -> B1+. One unit = one place at one stage: understand (read, listen), phrases, one form, say, write; a week later a new situation of the same place. It only orders existing LEARN items: nothing is locked, no EXAM item, no level claim.",
+  "purpose": "The LEARN course: the nine everyday places (YKI keskitaso themes) walked five times, A1.3-A2.1 -> A2.2 -> B1 -> B1+ -> B2.1. One unit = one place at one stage: understand (read, listen), phrases, one form, say, write; a week later a new situation of the same place. It only orders existing LEARN items: nothing is locked, no EXAM item, no level claim.",
   "level_note": "Stages are the authors' grading of the materials, not calibrated on learners and not a CEFR or YKI estimate of the learner.",
   "stages": [
+    {
+      "id": "a13",
+      "title": "A1.3–A2.1",
+      "about_uk": "Найкоротші тексти й записи, базові фрази, перші власні повідомлення."
+    },
     {
       "id": "a22",
       "title": "A2.2",
@@ -18,9 +23,491 @@
       "id": "b1plus",
       "title": "B1+",
       "about_uk": "Думки й аргументи, довші записи, розмовні форми, які чуєш навколо."
+    },
+    {
+      "id": "b21",
+      "title": "B2.1",
+      "about_uk": "Довші міркування й натяки; аргументи, тон і листи, де важить кожне слово."
     }
   ],
   "items": [
+    {
+      "id": "course-a13-identity",
+      "stage": "a13",
+      "place": "identity",
+      "goal_uk": "Назвати себе, сказати, звідки ти й де живеш, і познайомитися з людиною поруч.",
+      "steps": [
+        {
+          "kind": "reading",
+          "ids": [
+            "lib-a21-uusi-ryhma"
+          ]
+        },
+        {
+          "kind": "listening",
+          "ids": [
+            "a21-tarja"
+          ]
+        },
+        {
+          "kind": "phrases",
+          "ids": [
+            "ctx-identity-013",
+            "ctx-identity-014",
+            "ctx-identity-015",
+            "ctx-identity-016"
+          ]
+        },
+        {
+          "kind": "form",
+          "ids": [
+            "si-kuka-puhuu"
+          ]
+        },
+        {
+          "kind": "speaking",
+          "ids": [
+            "ctx-dialog-19"
+          ]
+        },
+        {
+          "kind": "writing",
+          "ids": [
+            "b1-clinic-038"
+          ]
+        }
+      ],
+      "return_id": "a1-picture-classroom",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:a13f4e05f137ea5d7d905d579a7da92311aa3472d98ecc1d69325b902b0ed3b1"
+      }
+    },
+    {
+      "id": "course-a13-housing",
+      "stage": "a13",
+      "place": "housing",
+      "goal_uk": "Розповісти про своє житло й зрозуміти голосове повідомлення від майстра.",
+      "steps": [
+        {
+          "kind": "reading",
+          "ids": [
+            "lib-a21-uusi-koti"
+          ]
+        },
+        {
+          "kind": "listening",
+          "ids": [
+            "a21-huoltomies"
+          ]
+        },
+        {
+          "kind": "phrases",
+          "ids": [
+            "ctx-housing-013",
+            "ctx-housing-014",
+            "ctx-housing-015",
+            "ctx-housing-016"
+          ]
+        },
+        {
+          "kind": "form",
+          "ids": [
+            "si-minulla-on"
+          ]
+        },
+        {
+          "kind": "speaking",
+          "ids": [
+            "a1-picture-housing"
+          ]
+        },
+        {
+          "kind": "writing",
+          "ids": [
+            "b1-clinic-039"
+          ]
+        }
+      ],
+      "return_id": "av-a13-neighbour-smalltalk",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:f8f03d4b467b4c436ae792475b46d1f0bd32cd466510d76f6a1aa921ed0979be"
+      }
+    },
+    {
+      "id": "course-a13-services",
+      "stage": "a13",
+      "place": "services",
+      "goal_uk": "Зрозуміти години роботи й ціни, попросити в магазині те, що треба, і попросити друга щось купити.",
+      "steps": [
+        {
+          "kind": "reading",
+          "ids": [
+            "lib-a21-kahvila-kaneli"
+          ]
+        },
+        {
+          "kind": "listening",
+          "ids": [
+            "a21-tarjoukset"
+          ]
+        },
+        {
+          "kind": "phrases",
+          "ids": [
+            "ctx-services-013",
+            "ctx-services-014",
+            "ctx-services-015",
+            "ctx-services-016"
+          ]
+        },
+        {
+          "kind": "form",
+          "ids": [
+            "si-yksi-vai-monta"
+          ]
+        },
+        {
+          "kind": "speaking",
+          "ids": [
+            "a1-picture-shop"
+          ]
+        },
+        {
+          "kind": "writing",
+          "ids": [
+            "b1-clinic-040"
+          ]
+        }
+      ],
+      "return_id": "av-a13-checkout-price",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:28c3148147fa2b6462279ad2dffce7c47ed2338744915c8b60a8927418b24268"
+      }
+    },
+    {
+      "id": "course-a13-culture",
+      "stage": "a13",
+      "place": "culture",
+      "goal_uk": "Зрозуміти запрошення на подію й покликати друга в кіно: що, коли і де.",
+      "steps": [
+        {
+          "kind": "reading",
+          "ids": [
+            "lib-a21-laulamme-yhdessa"
+          ]
+        },
+        {
+          "kind": "listening",
+          "ids": [
+            "a21-perhepaiva"
+          ]
+        },
+        {
+          "kind": "phrases",
+          "ids": [
+            "ctx-culture-013",
+            "ctx-culture-014",
+            "ctx-culture-015",
+            "ctx-culture-016"
+          ]
+        },
+        {
+          "kind": "form",
+          "ids": [
+            "si-lauantaisin"
+          ]
+        },
+        {
+          "kind": "speaking",
+          "ids": [
+            "a2-picture-library"
+          ]
+        },
+        {
+          "kind": "writing",
+          "ids": [
+            "b1-clinic-041"
+          ]
+        }
+      ],
+      "return_id": "av-a13-library-directions",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:1ad504a9cc64211e3e9096c9f933627d97765b48c4ce1a9286abb2a85edcdb0d"
+      }
+    },
+    {
+      "id": "course-a13-travel",
+      "stage": "a13",
+      "place": "travel",
+      "goal_uk": "Зрозуміти оголошення на вокзалі й домовитися, щоб тебе зустріли.",
+      "steps": [
+        {
+          "kind": "reading",
+          "ids": [
+            "lib-a21-tulen-lauantaina"
+          ]
+        },
+        {
+          "kind": "listening",
+          "ids": [
+            "a21-juna-ouluun"
+          ]
+        },
+        {
+          "kind": "phrases",
+          "ids": [
+            "ctx-travel-013",
+            "ctx-travel-014",
+            "ctx-travel-015",
+            "ctx-travel-016"
+          ]
+        },
+        {
+          "kind": "form",
+          "ids": [
+            "si-kotona-kotiin"
+          ]
+        },
+        {
+          "kind": "speaking",
+          "ids": [
+            "a1-picture-bus"
+          ]
+        },
+        {
+          "kind": "writing",
+          "ids": [
+            "b1-clinic-042"
+          ]
+        }
+      ],
+      "return_id": "av-a21-bus-metro-transfer",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:0f0e46471eaec6311c144f5f6a8eb33008750bbdcb188c34c8af0f4b3e2c4e93"
+      }
+    },
+    {
+      "id": "course-a13-health",
+      "stage": "a13",
+      "place": "health",
+      "goal_uk": "Сказати, що болить, зрозуміти прості поради й повідомити, що ти не прийдеш.",
+      "steps": [
+        {
+          "kind": "reading",
+          "ids": [
+            "lib-a21-flunssa"
+          ]
+        },
+        {
+          "kind": "listening",
+          "ids": [
+            "a21-uusi-laakariaika"
+          ]
+        },
+        {
+          "kind": "phrases",
+          "ids": [
+            "ctx-health-013",
+            "ctx-health-014",
+            "ctx-health-015",
+            "ctx-health-016"
+          ]
+        },
+        {
+          "kind": "form",
+          "ids": [
+            "si-ota-otan"
+          ]
+        },
+        {
+          "kind": "speaking",
+          "ids": [
+            "a1-picture-pharmacy"
+          ]
+        },
+        {
+          "kind": "writing",
+          "ids": [
+            "b1-clinic-043"
+          ]
+        }
+      ],
+      "return_id": "a2-picture-pharmacy",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:8435085004aac033e01f35bdac9eb6474f80b34d78dd60a1b0a9c6e038625ecf"
+      }
+    },
+    {
+      "id": "course-a13-work",
+      "stage": "a13",
+      "place": "work",
+      "goal_uk": "Зрозуміти, коли й де починається робота, і попередити, що запізнюєшся.",
+      "steps": [
+        {
+          "kind": "reading",
+          "ids": [
+            "lib-a21-ensimmainen-tyopaiva"
+          ]
+        },
+        {
+          "kind": "listening",
+          "ids": [
+            "a21-sarin-vuoro"
+          ]
+        },
+        {
+          "kind": "phrases",
+          "ids": [
+            "ctx-work-013",
+            "ctx-work-014",
+            "ctx-work-015",
+            "ctx-work-016"
+          ]
+        },
+        {
+          "kind": "form",
+          "ids": [
+            "si-vuoroni"
+          ]
+        },
+        {
+          "kind": "speaking",
+          "ids": [
+            "a2-picture-mail-carrier"
+          ]
+        },
+        {
+          "kind": "writing",
+          "ids": [
+            "b1-clinic-044"
+          ]
+        }
+      ],
+      "return_id": "a2-picture-school",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:4f3f5fd47c352de3397862c923639a2d2a18390a7377dabc2cf7ca50b21e351d"
+      }
+    },
+    {
+      "id": "course-a13-environment",
+      "stage": "a13",
+      "place": "environment",
+      "goal_uk": "Сказати, яка погода, і покликати друга в ліс.",
+      "steps": [
+        {
+          "kind": "reading",
+          "ids": [
+            "lib-a21-paiva-jarvella"
+          ]
+        },
+        {
+          "kind": "listening",
+          "ids": [
+            "a21-viikonlopun-saa"
+          ]
+        },
+        {
+          "kind": "phrases",
+          "ids": [
+            "ctx-environment-013",
+            "ctx-environment-014",
+            "ctx-environment-015",
+            "ctx-environment-016"
+          ]
+        },
+        {
+          "kind": "form",
+          "ids": [
+            "si-kylmempi"
+          ]
+        },
+        {
+          "kind": "speaking",
+          "ids": [
+            "a2-picture-recycling-bins"
+          ]
+        },
+        {
+          "kind": "writing",
+          "ids": [
+            "b1-clinic-045"
+          ]
+        }
+      ],
+      "return_id": "av-a21-koirasuomea-1",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:dfa05751dff3505acc699627d3fb2189ebda48e419f7d9f19d2e20fc91e34f2e"
+      }
+    },
+    {
+      "id": "course-a13-society",
+      "stage": "a13",
+      "place": "society",
+      "goal_uk": "Попросити про допомогу з листом або бланком і зрозуміти, що треба зробити.",
+      "steps": [
+        {
+          "kind": "reading",
+          "ids": [
+            "lib-a21-neuvonta-auttaa"
+          ]
+        },
+        {
+          "kind": "listening",
+          "ids": [
+            "a21-henkilokortti"
+          ]
+        },
+        {
+          "kind": "phrases",
+          "ids": [
+            "ctx-society-013",
+            "ctx-society-014",
+            "ctx-society-015",
+            "ctx-society-016"
+          ]
+        },
+        {
+          "kind": "form",
+          "ids": [
+            "si-saa-pitaa"
+          ]
+        },
+        {
+          "kind": "speaking",
+          "ids": [
+            "ctx-dialog-20"
+          ]
+        },
+        {
+          "kind": "writing",
+          "ids": [
+            "b1-clinic-046"
+          ]
+        }
+      ],
+      "return_id": "b1-clinic-047",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:86997436b0687dcf66756e3eada52746c16043ae1c913ef0cdccedcda2d2b974"
+      }
+    },
     {
       "id": "course-a22-identity",
       "stage": "a22",
@@ -1560,6 +2047,497 @@
         "schema": "hospodar-editor-check-v1",
         "round": "2026-12-23-puhelut",
         "content_hash": "sha256:c5b8735fcb2a858cd1e4b05ffa472d0f6858d0dc3ddd1989b4ae57f8eb288527"
+      }
+    },
+    {
+      "id": "course-b21-identity",
+      "stage": "b21",
+      "place": "identity",
+      "goal_uk": "Розповісти, як мова й новий дім змінюють людину, і делікатно сказати друзям незручне.",
+      "steps": [
+        {
+          "kind": "reading",
+          "ids": [
+            "lib-b21-kieli-tyossa",
+            "kk-lahjat"
+          ]
+        },
+        {
+          "kind": "listening",
+          "ids": [
+            "talk-viesti-menee-perille",
+            "fs-monta-kielta"
+          ]
+        },
+        {
+          "kind": "phrases",
+          "ids": [
+            "ctx-identity-017",
+            "ctx-identity-018",
+            "ctx-identity-019",
+            "ctx-identity-020"
+          ]
+        },
+        {
+          "kind": "form",
+          "ids": [
+            "ge-tapana"
+          ]
+        },
+        {
+          "kind": "speaking",
+          "ids": [
+            "yt-s-kultahaat"
+          ]
+        },
+        {
+          "kind": "writing",
+          "ids": [
+            "yt-w-ryhmatyo"
+          ]
+        }
+      ],
+      "return_id": "yt-s-kotikieli",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:0c7283c2962a85e279d8877f6ccaeb43e8fe046bae0086cfdebf40cd4afc0b7c"
+      }
+    },
+    {
+      "id": "course-b21-housing",
+      "stage": "b21",
+      "place": "housing",
+      "goal_uk": "Не погодитися з підвищенням оренди й залишитися в добрих стосунках із сусідами.",
+      "steps": [
+        {
+          "kind": "reading",
+          "ids": [
+            "lib-b21-putkiremontti",
+            "ak-talkoot"
+          ]
+        },
+        {
+          "kind": "listening",
+          "ids": [
+            "b21-saunavuoro"
+          ]
+        },
+        {
+          "kind": "phrases",
+          "ids": [
+            "ctx-housing-017",
+            "ctx-housing-018",
+            "ctx-housing-019",
+            "ctx-housing-020"
+          ]
+        },
+        {
+          "kind": "form",
+          "ids": [
+            "wp-ominaisuus",
+            "lp-toinen-puoli"
+          ]
+        },
+        {
+          "kind": "speaking",
+          "ids": [
+            "yt-s-syntymapaiva"
+          ]
+        },
+        {
+          "kind": "writing",
+          "ids": [
+            "yt-w-vuokrankorotus"
+          ]
+        }
+      ],
+      "return_id": "yt-w-viulun-soitto",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:aa15de632acd06fa2fabc0f3cc796546644af7fdf3d304c6d75b2dc46be57c12"
+      }
+    },
+    {
+      "id": "course-b21-services",
+      "stage": "b21",
+      "place": "services",
+      "goal_uk": "Вимагати свого як споживач: послатися на правила, нагадати про борг, похвалити за роботу.",
+      "steps": [
+        {
+          "kind": "reading",
+          "ids": [
+            "lib-b21-reklamaatio",
+            "ak-kone-vastaa"
+          ]
+        },
+        {
+          "kind": "listening",
+          "ids": [
+            "sn-kauppaan"
+          ]
+        },
+        {
+          "kind": "phrases",
+          "ids": [
+            "ctx-services-017",
+            "ctx-services-018",
+            "ctx-services-019",
+            "ctx-services-020"
+          ]
+        },
+        {
+          "kind": "form",
+          "ids": [
+            "ge-voi"
+          ]
+        },
+        {
+          "kind": "speaking",
+          "ids": [
+            "yt-s-myyja"
+          ]
+        },
+        {
+          "kind": "writing",
+          "ids": [
+            "yt-w-lainatut-rahat"
+          ]
+        }
+      ],
+      "return_id": "yt-w-juomaraha",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:037f9effbcb2b133b4abea08a7af4b8b4c84f741513aa97166fe54c04ffca62e"
+      }
+    },
+    {
+      "id": "course-b21-culture",
+      "stage": "b21",
+      "place": "culture",
+      "goal_uk": "Оцінити фільм чи виставку з аргументами й умовити інших узяти участь.",
+      "steps": [
+        {
+          "kind": "reading",
+          "ids": [
+            "ak-arvio",
+            "ak-kultareunat"
+          ]
+        },
+        {
+          "kind": "listening",
+          "ids": [
+            "b21-museo-ilman-teksteja"
+          ]
+        },
+        {
+          "kind": "phrases",
+          "ids": [
+            "ctx-culture-017",
+            "ctx-culture-018",
+            "ctx-culture-019",
+            "ctx-culture-020"
+          ]
+        },
+        {
+          "kind": "form",
+          "ids": [
+            "ge-ehdotus"
+          ]
+        },
+        {
+          "kind": "speaking",
+          "ids": [
+            "yt-s-virkistys"
+          ]
+        },
+        {
+          "kind": "writing",
+          "ids": [
+            "yt-w-kulttuuri-illat"
+          ]
+        }
+      ],
+      "return_id": "b2-picture-heritage-reuse",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:6a9ad102ace5181ebb4d73992017839c8505f51bcd2368bcac11ff3f0d0c8ec3"
+      }
+    },
+    {
+      "id": "course-b21-travel",
+      "stage": "b21",
+      "place": "travel",
+      "goal_uk": "Зважити, як людям краще пересуватися, і переконати друга змінити план.",
+      "steps": [
+        {
+          "kind": "reading",
+          "ids": [
+            "lib-b21-talvipyoraily",
+            "lib-b21-sahkokatko"
+          ]
+        },
+        {
+          "kind": "listening",
+          "ids": [
+            "b21-yojunalla"
+          ]
+        },
+        {
+          "kind": "phrases",
+          "ids": [
+            "ctx-travel-017",
+            "ctx-travel-018",
+            "ctx-travel-019",
+            "ctx-travel-020"
+          ]
+        },
+        {
+          "kind": "form",
+          "ids": [
+            "ge-kun"
+          ]
+        },
+        {
+          "kind": "speaking",
+          "ids": [
+            "yt-s-lomaohjelma"
+          ]
+        },
+        {
+          "kind": "writing",
+          "ids": [
+            "yt-w-maksuton-bussi"
+          ]
+        }
+      ],
+      "return_id": "kk-auto",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:0df4c72099394bc9b0790b66f95ba2b76a724383197e364b276bcd4b49249878"
+      }
+    },
+    {
+      "id": "course-b21-health",
+      "stage": "b21",
+      "place": "health",
+      "goal_uk": "Зіставити суперечливі поради, підтримати людину й відмовити її від небезпечного кроку.",
+      "steps": [
+        {
+          "kind": "reading",
+          "ids": [
+            "lib-b21-omaishoito",
+            "ak-unikello"
+          ]
+        },
+        {
+          "kind": "listening",
+          "ids": [
+            "fs-hoitajan-kieli",
+            "sn-voimat"
+          ]
+        },
+        {
+          "kind": "phrases",
+          "ids": [
+            "ctx-health-017",
+            "ctx-health-018",
+            "ctx-health-019",
+            "ctx-health-020"
+          ]
+        },
+        {
+          "kind": "form",
+          "ids": [
+            "ge-pitaa"
+          ]
+        },
+        {
+          "kind": "speaking",
+          "ids": [
+            "yt-s-yoajo"
+          ]
+        },
+        {
+          "kind": "writing",
+          "ids": [
+            "yt-w-kaksi-ohjetta"
+          ]
+        }
+      ],
+      "return_id": "yt-s-maraton",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:a0701b2da4d9b04ad329785092b3d5b00cc2bcf8ecd73395356e6e9bbdf8c55c"
+      }
+    },
+    {
+      "id": "course-b21-work",
+      "stage": "b21",
+      "place": "work",
+      "goal_uk": "Просити гнучких умов, відстоювати свою ідею й домовлятися з керівником.",
+      "steps": [
+        {
+          "kind": "reading",
+          "ids": [
+            "lib-b21-opinnot-tyon-ohessa",
+            "lib-b21-tekoaly"
+          ]
+        },
+        {
+          "kind": "listening",
+          "ids": [
+            "talk-kielisopimus",
+            "sn-oma-tyo"
+          ]
+        },
+        {
+          "kind": "phrases",
+          "ids": [
+            "ctx-work-017",
+            "ctx-work-018",
+            "ctx-work-019",
+            "ctx-work-020"
+          ]
+        },
+        {
+          "kind": "form",
+          "ids": [
+            "ge-moni"
+          ]
+        },
+        {
+          "kind": "speaking",
+          "ids": [
+            "yt-s-oma-idea"
+          ]
+        },
+        {
+          "kind": "writing",
+          "ids": [
+            "yt-w-vuorovastaava"
+          ]
+        }
+      ],
+      "return_id": "kk-konttori",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:d03e140afd3d35adddec12beae94dae0888fa5f3e66c55f60476158f628b9b44"
+      }
+    },
+    {
+      "id": "course-b21-environment",
+      "stage": "b21",
+      "place": "environment",
+      "goal_uk": "Довести, що змінити в місті заради природи, і врахувати тих, хто проти.",
+      "steps": [
+        {
+          "kind": "reading",
+          "ids": [
+            "lib-b21-kouluruoka",
+            "ak-niitty"
+          ]
+        },
+        {
+          "kind": "listening",
+          "ids": [
+            "b21-lupiinit"
+          ]
+        },
+        {
+          "kind": "phrases",
+          "ids": [
+            "ctx-environment-017",
+            "ctx-environment-018",
+            "ctx-environment-019",
+            "ctx-environment-020"
+          ]
+        },
+        {
+          "kind": "form",
+          "ids": [
+            "ge-ennen"
+          ]
+        },
+        {
+          "kind": "speaking",
+          "ids": [
+            "yt-s-tyomaa"
+          ]
+        },
+        {
+          "kind": "writing",
+          "ids": [
+            "yt-w-niityt"
+          ]
+        }
+      ],
+      "return_id": "tl-roskat",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:313a6b401631bd63ee236616752474a7a6840e6cb28021c8927f1189499ccfce"
+      }
+    },
+    {
+      "id": "course-b21-society",
+      "stage": "b21",
+      "place": "society",
+      "goal_uk": "Звернутися до міста з обґрунтованою пропозицією й розпізнати обман та нерівність.",
+      "steps": [
+        {
+          "kind": "reading",
+          "ids": [
+            "lib-b21-huijausviestit",
+            "ak-kirje"
+          ]
+        },
+        {
+          "kind": "listening",
+          "ids": [
+            "fs-luokan-ovi",
+            "talk-keskustelun-jalkeen"
+          ]
+        },
+        {
+          "kind": "phrases",
+          "ids": [
+            "ctx-society-017",
+            "ctx-society-018",
+            "ctx-society-019",
+            "ctx-society-020"
+          ]
+        },
+        {
+          "kind": "form",
+          "ids": [
+            "ge-kaksi-puolta"
+          ]
+        },
+        {
+          "kind": "speaking",
+          "ids": [
+            "yt-s-suojatie"
+          ]
+        },
+        {
+          "kind": "writing",
+          "ids": [
+            "yt-w-liikuntasali"
+          ]
+        }
+      ],
+      "return_id": "yt-s-paatos",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-kurssi",
+        "content_hash": "sha256:cc68e0a3c0aa248a92987d7e582d39c5a8fac12105fe6795aa1cef6ecdd9b3e6"
       }
     }
   ]

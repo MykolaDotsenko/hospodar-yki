@@ -15633,6 +15633,648 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-25-kurssi",
+      "checked_at": "2026-12-25",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-25",
+      "scope": [
+        "finnish",
+        "answer_keys",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-25-kurssi.md",
+      "not_checked_uk": "Записи озвучив синтетичний голос, люди їх не слухали. Чи справді матеріали такі легкі або складні, як задумано, на учнях не міряли.",
+      "files": [
+        "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+        "learning/exercises/b1/audio-long/course-lessons-v1.json",
+        "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+        "learning/exercises/b1/contextual/dialogues-v1.json",
+        "learning/exercises/b1/contextual/negotiation-moves-v1.json",
+        "learning/exercises/b1/diagnostics/start-step-v1.json",
+        "learning/exercises/b1/grammar/structured-input-v1.json",
+        "learning/exercises/b1/high-yield/writing-repair-clinic.json",
+        "learning/exercises/b1/reading-library/graded-reading-v1.json",
+        "learning/plans/course-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-a21-uusi-ryhma"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-a21-uusi-koti"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-a21-kahvila-kaneli"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-a21-laulamme-yhdessa"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-a21-tulen-lauantaina"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-a21-flunssa"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-a21-ensimmainen-tyopaiva"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-a21-paiva-jarvella"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-a21-neuvonta-auttaa"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-a21-uimahalli-avataan"
+        },
+        {
+          "file": "learning/exercises/b1/reading-library/graded-reading-v1.json",
+          "id": "lib-a21-metsassa-vai-salilla"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/course-lessons-v1.json",
+          "id": "a21-tarja"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/course-lessons-v1.json",
+          "id": "a21-huoltomies"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/course-lessons-v1.json",
+          "id": "a21-tarjoukset"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/course-lessons-v1.json",
+          "id": "a21-perhepaiva"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/course-lessons-v1.json",
+          "id": "a21-juna-ouluun"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/course-lessons-v1.json",
+          "id": "a21-uusi-laakariaika"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/course-lessons-v1.json",
+          "id": "a21-sarin-vuoro"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/course-lessons-v1.json",
+          "id": "a21-viikonlopun-saa"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/course-lessons-v1.json",
+          "id": "a21-henkilokortti"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/course-lessons-v1.json",
+          "id": "b21-saunavuoro"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/course-lessons-v1.json",
+          "id": "b21-museo-ilman-teksteja"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/course-lessons-v1.json",
+          "id": "b21-yojunalla"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/course-lessons-v1.json",
+          "id": "b21-lupiinit"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-a21-tarja"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-a21-huoltomies"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-a21-tarjoukset"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-a21-perhepaiva"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-a21-juna-ouluun"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-a21-uusi-laakariaika"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-a21-sarin-vuoro"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-a21-viikonlopun-saa"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-a21-henkilokortti"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-b21-saunavuoro"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-b21-museo-ilman-teksteja"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-b21-yojunalla"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-b21-lupiinit"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-identity-013"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-identity-014"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-identity-015"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-identity-016"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-housing-013"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-housing-014"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-housing-015"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-housing-016"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-services-013"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-services-014"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-services-015"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-services-016"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-culture-013"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-culture-014"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-culture-015"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-culture-016"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-travel-013"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-travel-014"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-travel-015"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-travel-016"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-health-013"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-health-014"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-health-015"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-health-016"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-work-013"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-work-014"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-work-015"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-work-016"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-environment-013"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-environment-014"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-environment-015"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-environment-016"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-society-013"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-society-014"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-society-015"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-society-016"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-identity-017"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-identity-018"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-identity-019"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-identity-020"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-housing-017"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-housing-018"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-housing-019"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-housing-020"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-services-017"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-services-018"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-services-019"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-services-020"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-culture-017"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-culture-018"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-culture-019"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-culture-020"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-travel-017"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-travel-018"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-travel-019"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-travel-020"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-health-017"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-health-018"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-health-019"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-health-020"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-work-017"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-work-018"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-work-019"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-work-020"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-environment-017"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-environment-018"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-environment-019"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-environment-020"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-society-017"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-society-018"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-society-019"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/contextual-chunks-v1.json",
+          "id": "ctx-society-020"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/structured-input-v1.json",
+          "id": "si-kuka-puhuu"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/structured-input-v1.json",
+          "id": "si-minulla-on"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/structured-input-v1.json",
+          "id": "si-yksi-vai-monta"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/structured-input-v1.json",
+          "id": "si-lauantaisin"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/structured-input-v1.json",
+          "id": "si-kotona-kotiin"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/structured-input-v1.json",
+          "id": "si-ota-otan"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/structured-input-v1.json",
+          "id": "si-vuoroni"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/structured-input-v1.json",
+          "id": "si-kylmempi"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/structured-input-v1.json",
+          "id": "si-saa-pitaa"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/writing-repair-clinic.json",
+          "id": "b1-clinic-038"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/writing-repair-clinic.json",
+          "id": "b1-clinic-039"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/writing-repair-clinic.json",
+          "id": "b1-clinic-040"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/writing-repair-clinic.json",
+          "id": "b1-clinic-041"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/writing-repair-clinic.json",
+          "id": "b1-clinic-042"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/writing-repair-clinic.json",
+          "id": "b1-clinic-043"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/writing-repair-clinic.json",
+          "id": "b1-clinic-044"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/writing-repair-clinic.json",
+          "id": "b1-clinic-045"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/writing-repair-clinic.json",
+          "id": "b1-clinic-046"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/writing-repair-clinic.json",
+          "id": "b1-clinic-047"
+        },
+        {
+          "file": "learning/exercises/b1/contextual/dialogues-v1.json",
+          "id": "ctx-dialog-19"
+        },
+        {
+          "file": "learning/exercises/b1/contextual/dialogues-v1.json",
+          "id": "ctx-dialog-20"
+        },
+        {
+          "file": "learning/exercises/b1/contextual/negotiation-moves-v1.json",
+          "id": "negotiation-moves-v1"
+        },
+        {
+          "file": "learning/exercises/b1/diagnostics/start-step-v1.json",
+          "id": "start-lower-text"
+        },
+        {
+          "file": "learning/exercises/b1/diagnostics/start-step-v1.json",
+          "id": "start-upper-text"
+        },
+        {
+          "file": "learning/exercises/b1/diagnostics/start-step-v1.json",
+          "id": "start-lower-recording"
+        },
+        {
+          "file": "learning/exercises/b1/diagnostics/start-step-v1.json",
+          "id": "start-upper-recording"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-a13-identity"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-a13-housing"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-a13-services"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-a13-culture"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-a13-travel"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-a13-health"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-a13-work"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-a13-environment"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-a13-society"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b21-identity"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b21-housing"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b21-services"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b21-culture"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b21-travel"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b21-health"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b21-work"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b21-environment"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b21-society"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

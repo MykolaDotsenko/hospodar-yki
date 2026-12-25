@@ -14,9 +14,576 @@
     "dataset_licence": "CC0-1.0"
   },
   "limits": "One synthetic male voice: this is not multi-talker audio and does not replace recordings of several Finnish speakers. Nobody has listened to these files; an ending may sound less clear than in natural speech.",
-  "total_seconds": 134.24,
-  "total_bytes": 950400,
+  "total_seconds": 248.52,
+  "total_bytes": 1763213,
   "items": [
+    {
+      "key": "si-kuka-puhuu:0",
+      "path": "assets/audio/structured-input/si-kuka-puhuu-1.ogg",
+      "duration_seconds": 1.31,
+      "bytes": 10212,
+      "sha256": "02261baab47c3e9add3277b3d121130d5b00163e4906a8f742d66ae73f27c7fd",
+      "text_sha256": "38c5639d589a02f1300201780966a544782d85237a7676d2c4e2d7f16012c915",
+      "spoken_sha256": "38c5639d589a02f1300201780966a544782d85237a7676d2c4e2d7f16012c915"
+    },
+    {
+      "key": "si-kuka-puhuu:1",
+      "path": "assets/audio/structured-input/si-kuka-puhuu-2.ogg",
+      "duration_seconds": 1.31,
+      "bytes": 10415,
+      "sha256": "f2f49306f2d3d16e6fdfb5b63d24486ee457c916abf5030182e1896b34bfbf01",
+      "text_sha256": "49c6730bca58aabc78c30c789fe1f53edf4e6eac8654b853bf6cd3b9ee57e621",
+      "spoken_sha256": "49c6730bca58aabc78c30c789fe1f53edf4e6eac8654b853bf6cd3b9ee57e621"
+    },
+    {
+      "key": "si-kuka-puhuu:2",
+      "path": "assets/audio/structured-input/si-kuka-puhuu-3.ogg",
+      "duration_seconds": 2.16,
+      "bytes": 14724,
+      "sha256": "0e22c3fe3e04e2198647526133d18bef0fb22445ab9de8b2539fea6238353b86",
+      "text_sha256": "dff459d1702d692aaa2a57d0c6794230f1661291bd7e6b63def3bbcb1818e5ee",
+      "spoken_sha256": "dff459d1702d692aaa2a57d0c6794230f1661291bd7e6b63def3bbcb1818e5ee"
+    },
+    {
+      "key": "si-kuka-puhuu:3",
+      "path": "assets/audio/structured-input/si-kuka-puhuu-4.ogg",
+      "duration_seconds": 1.6,
+      "bytes": 11271,
+      "sha256": "bef850ec0386b2126a3cf96b89cc3f9367488b28d06cd4e2f3b9a3364b27a0b1",
+      "text_sha256": "772e732edec7fa18aa38591114926c1050bfbbea05dbbd9e7f5ef1880195f0dd",
+      "spoken_sha256": "772e732edec7fa18aa38591114926c1050bfbbea05dbbd9e7f5ef1880195f0dd"
+    },
+    {
+      "key": "si-kuka-puhuu:4",
+      "path": "assets/audio/structured-input/si-kuka-puhuu-5.ogg",
+      "duration_seconds": 1.41,
+      "bytes": 11487,
+      "sha256": "51044b1cf22f7d49434c9a258c214caf676584987b842d5d9fa9165a37a4a968",
+      "text_sha256": "add8e64272eb9ecfdfae32ee162ab92163170de5f29d285454c97b012ca6f088",
+      "spoken_sha256": "add8e64272eb9ecfdfae32ee162ab92163170de5f29d285454c97b012ca6f088"
+    },
+    {
+      "key": "si-kuka-puhuu:d7:0",
+      "path": "assets/audio/structured-input/si-kuka-puhuu-d7-1.ogg",
+      "duration_seconds": 1.78,
+      "bytes": 12591,
+      "sha256": "c682b38778ac5faa30f1c4063cbc93607e5cbc483f9286ef1b65a719837913b9",
+      "text_sha256": "e8f57afd6a8815857b2e9081ccf4fdfb0ed7a67d38d80dd7de45cb423e8f4c64",
+      "spoken_sha256": "e8f57afd6a8815857b2e9081ccf4fdfb0ed7a67d38d80dd7de45cb423e8f4c64"
+    },
+    {
+      "key": "si-kuka-puhuu:d7:1",
+      "path": "assets/audio/structured-input/si-kuka-puhuu-d7-2.ogg",
+      "duration_seconds": 1.73,
+      "bytes": 12226,
+      "sha256": "a204032506a04c75aa1f1c22504f9e8c70e625520d6265a06b963585b6a4ac1e",
+      "text_sha256": "06a433901f160071ec0300b17dbaa1d1d3074979254dfbe9e78e608bff5de598",
+      "spoken_sha256": "06a433901f160071ec0300b17dbaa1d1d3074979254dfbe9e78e608bff5de598"
+    },
+    {
+      "key": "si-minulla-on:0",
+      "path": "assets/audio/structured-input/si-minulla-on-1.ogg",
+      "duration_seconds": 1.95,
+      "bytes": 13499,
+      "sha256": "50b56ba19d227d8a49d405062ab3e43657e94ab0ad89ad0f10c6e1a5a38321f6",
+      "text_sha256": "59e8dc82f76d306a133bdeb03b0d091a243e5fe330cf75b3466ec76ddbeb6338",
+      "spoken_sha256": "59e8dc82f76d306a133bdeb03b0d091a243e5fe330cf75b3466ec76ddbeb6338"
+    },
+    {
+      "key": "si-minulla-on:1",
+      "path": "assets/audio/structured-input/si-minulla-on-2.ogg",
+      "duration_seconds": 1.34,
+      "bytes": 10607,
+      "sha256": "d258be2b5a54e71d9041a69bbca2e12a6259c7f9a5a2193524a819a4d23f604e",
+      "text_sha256": "8aa0615ce4436034b32fee5755952033fa0c2fc6a227e900e5e108162e450d38",
+      "spoken_sha256": "8aa0615ce4436034b32fee5755952033fa0c2fc6a227e900e5e108162e450d38"
+    },
+    {
+      "key": "si-minulla-on:2",
+      "path": "assets/audio/structured-input/si-minulla-on-3.ogg",
+      "duration_seconds": 1.47,
+      "bytes": 11186,
+      "sha256": "74bf222825a8ba53b40fedfa378185d510d11d43d103d7c91e5f536396b8635e",
+      "text_sha256": "94b9183be96279ea9fb13d952caef3e639a0c0a8d08c7a9f28241a1a4a54add8",
+      "spoken_sha256": "94b9183be96279ea9fb13d952caef3e639a0c0a8d08c7a9f28241a1a4a54add8"
+    },
+    {
+      "key": "si-minulla-on:3",
+      "path": "assets/audio/structured-input/si-minulla-on-4.ogg",
+      "duration_seconds": 1.73,
+      "bytes": 12330,
+      "sha256": "b5d5cb8651e190103b5212f3e450692c48652c233e2a31dbfab107642786cebd",
+      "text_sha256": "04d4fe021cc8d86eef8e4774c64e59935d54d4b75947ef80f0b9c0ead39ad421",
+      "spoken_sha256": "04d4fe021cc8d86eef8e4774c64e59935d54d4b75947ef80f0b9c0ead39ad421"
+    },
+    {
+      "key": "si-minulla-on:4",
+      "path": "assets/audio/structured-input/si-minulla-on-5.ogg",
+      "duration_seconds": 1.89,
+      "bytes": 12986,
+      "sha256": "63b6ba11305942143727daf51eb39121bfbb6160c4d77b8ed97ce57f4b211cf2",
+      "text_sha256": "3c1715950193ee54c2e6ea86560f9dfe85bdcad40bd0c803aa9b193f0b9214e3",
+      "spoken_sha256": "3c1715950193ee54c2e6ea86560f9dfe85bdcad40bd0c803aa9b193f0b9214e3"
+    },
+    {
+      "key": "si-minulla-on:d7:0",
+      "path": "assets/audio/structured-input/si-minulla-on-d7-1.ogg",
+      "duration_seconds": 1.65,
+      "bytes": 11739,
+      "sha256": "3c3b9d73988ba432ca497550d0e1958a26ee49d074ec8ffa2ae94a1143e80f2f",
+      "text_sha256": "3f31f69f6996a036f93ed40875f8ee59c1a9b78f80c16a5cf7b036e8927813f2",
+      "spoken_sha256": "3f31f69f6996a036f93ed40875f8ee59c1a9b78f80c16a5cf7b036e8927813f2"
+    },
+    {
+      "key": "si-minulla-on:d7:1",
+      "path": "assets/audio/structured-input/si-minulla-on-d7-2.ogg",
+      "duration_seconds": 1.39,
+      "bytes": 10474,
+      "sha256": "aa2eb3ea6166ce1a8d9d5ed878623e7259ece421e0a0cc06c3e9c5211e999d49",
+      "text_sha256": "75d186112d777d2e24f28cec15240475d80247bd7ca9d88d8c4e80eaeba69cc2",
+      "spoken_sha256": "75d186112d777d2e24f28cec15240475d80247bd7ca9d88d8c4e80eaeba69cc2"
+    },
+    {
+      "key": "si-yksi-vai-monta:0",
+      "path": "assets/audio/structured-input/si-yksi-vai-monta-1.ogg",
+      "duration_seconds": 1.73,
+      "bytes": 12605,
+      "sha256": "b3d1f0ed8625b3be198f9dd96d45de48c296a5a285a72bae8ca6994b261d6369",
+      "text_sha256": "c32fa07847751334afd709954f44830274b487222987388671542c801109c529",
+      "spoken_sha256": "c32fa07847751334afd709954f44830274b487222987388671542c801109c529"
+    },
+    {
+      "key": "si-yksi-vai-monta:1",
+      "path": "assets/audio/structured-input/si-yksi-vai-monta-2.ogg",
+      "duration_seconds": 1.1,
+      "bytes": 9205,
+      "sha256": "facb2f9958c82bdc6d479ddd2d6b214f29c7d0e0803b4c4a47dbe52a7addddb9",
+      "text_sha256": "ccaee841d8c71eb9b53a667b137a3d33ba559f5cc0de34bd2572a4a770d4d765",
+      "spoken_sha256": "ccaee841d8c71eb9b53a667b137a3d33ba559f5cc0de34bd2572a4a770d4d765"
+    },
+    {
+      "key": "si-yksi-vai-monta:2",
+      "path": "assets/audio/structured-input/si-yksi-vai-monta-3.ogg",
+      "duration_seconds": 1.52,
+      "bytes": 11481,
+      "sha256": "4592b9de12abd48f7e1f5e5d810f072631917299a024cf8ea2b3b6dd12b09734",
+      "text_sha256": "242b1c418fcffff9c7b4e04d22eba9217914b5f9c877a3726af750c6fea77140",
+      "spoken_sha256": "242b1c418fcffff9c7b4e04d22eba9217914b5f9c877a3726af750c6fea77140"
+    },
+    {
+      "key": "si-yksi-vai-monta:3",
+      "path": "assets/audio/structured-input/si-yksi-vai-monta-4.ogg",
+      "duration_seconds": 1.17,
+      "bytes": 9719,
+      "sha256": "7ef66bfa549962d9a94e372e0bc6ac6b80d27a448f878044dac81b35acd676d6",
+      "text_sha256": "e5a4ef9e14968fe24bf49372aac807de3873950d40fddc828f65714f12bc931b",
+      "spoken_sha256": "e5a4ef9e14968fe24bf49372aac807de3873950d40fddc828f65714f12bc931b"
+    },
+    {
+      "key": "si-yksi-vai-monta:4",
+      "path": "assets/audio/structured-input/si-yksi-vai-monta-5.ogg",
+      "duration_seconds": 0.88,
+      "bytes": 7768,
+      "sha256": "4f246a557f6ca499f77eaf5623a24fe3960254c54d9b0d52e1776fe9a0b37b52",
+      "text_sha256": "ff2a5236a9caece8065ad4388b19b6c818cd923a9540509067a4a11493a337b5",
+      "spoken_sha256": "ff2a5236a9caece8065ad4388b19b6c818cd923a9540509067a4a11493a337b5"
+    },
+    {
+      "key": "si-yksi-vai-monta:d7:0",
+      "path": "assets/audio/structured-input/si-yksi-vai-monta-d7-1.ogg",
+      "duration_seconds": 2.34,
+      "bytes": 15835,
+      "sha256": "84899b2642476523725d25c31db52d4639dbadb6e22fbba6dec25e39555262cc",
+      "text_sha256": "d29ff5e181c3c432cd2a8adea74895f4c01c8d1a5e23edd1ee6898af084495fd",
+      "spoken_sha256": "d29ff5e181c3c432cd2a8adea74895f4c01c8d1a5e23edd1ee6898af084495fd"
+    },
+    {
+      "key": "si-yksi-vai-monta:d7:1",
+      "path": "assets/audio/structured-input/si-yksi-vai-monta-d7-2.ogg",
+      "duration_seconds": 1.6,
+      "bytes": 12294,
+      "sha256": "522f98386d91a71f1e97258aa00506bcef183fbed37b6bad7b851a0710cec72b",
+      "text_sha256": "c8881bb1621773cb711407103b79ae33d518d052e2d6a51f1ed8c9074573ed2a",
+      "spoken_sha256": "c8881bb1621773cb711407103b79ae33d518d052e2d6a51f1ed8c9074573ed2a"
+    },
+    {
+      "key": "si-lauantaisin:0",
+      "path": "assets/audio/structured-input/si-lauantaisin-1.ogg",
+      "duration_seconds": 2.51,
+      "bytes": 16595,
+      "sha256": "3aef9e35417b1f14854d22be43c58f1cbf53ad626f7a3bed23c94115d8d5296a",
+      "text_sha256": "8bdbf1b8a11dae13dee82ee2e8bb6e317d9c0129462b766a90b045d6785d98db",
+      "spoken_sha256": "8bdbf1b8a11dae13dee82ee2e8bb6e317d9c0129462b766a90b045d6785d98db"
+    },
+    {
+      "key": "si-lauantaisin:1",
+      "path": "assets/audio/structured-input/si-lauantaisin-2.ogg",
+      "duration_seconds": 2.48,
+      "bytes": 16359,
+      "sha256": "33c24edc1566d74512d4ebb4673c74c5f46fa92d345eef03777648f81dac97f1",
+      "text_sha256": "c437ccbb2bd7296fbe2dd3dcb0f9e2e545371a68ac16029fe5b08004183d97df",
+      "spoken_sha256": "c437ccbb2bd7296fbe2dd3dcb0f9e2e545371a68ac16029fe5b08004183d97df"
+    },
+    {
+      "key": "si-lauantaisin:2",
+      "path": "assets/audio/structured-input/si-lauantaisin-3.ogg",
+      "duration_seconds": 2.58,
+      "bytes": 16512,
+      "sha256": "7236b5623ab3f59f91d13a10cfd0e0a6d93afe02d91f8ab327a606b7ede1cd53",
+      "text_sha256": "292bf638c9bb91c863e7e6b0d336365077223459a3664177acac3fdd325dea7e",
+      "spoken_sha256": "292bf638c9bb91c863e7e6b0d336365077223459a3664177acac3fdd325dea7e"
+    },
+    {
+      "key": "si-lauantaisin:3",
+      "path": "assets/audio/structured-input/si-lauantaisin-4.ogg",
+      "duration_seconds": 1.92,
+      "bytes": 13506,
+      "sha256": "4489c3483d0145b8031f01cef6a3c355ce1b6c08bfe99f5a2e50e6996e47056b",
+      "text_sha256": "0d9e409da912895f368ede22bfad2fd7f58b32b617a697acc86a75c159bd15f5",
+      "spoken_sha256": "0d9e409da912895f368ede22bfad2fd7f58b32b617a697acc86a75c159bd15f5"
+    },
+    {
+      "key": "si-lauantaisin:4",
+      "path": "assets/audio/structured-input/si-lauantaisin-5.ogg",
+      "duration_seconds": 2.9,
+      "bytes": 18220,
+      "sha256": "eb885fa8412741aaaac2aa589ccb67c5e15e6672a1f3980d3ce3a5a7e6d20e02",
+      "text_sha256": "6029733ace8179fc4bec1975889d1120c09218a01c5fce892c33e1ef828949d6",
+      "spoken_sha256": "6029733ace8179fc4bec1975889d1120c09218a01c5fce892c33e1ef828949d6"
+    },
+    {
+      "key": "si-lauantaisin:d7:0",
+      "path": "assets/audio/structured-input/si-lauantaisin-d7-1.ogg",
+      "duration_seconds": 1.76,
+      "bytes": 12530,
+      "sha256": "49b3c2056a8610699ec795bdc3aea1a1cc8b569d6a59a2059402115000823b63",
+      "text_sha256": "a220bc03db4ee8ceba7fce303b78f3c7a7bb0a791cbe09a6d2902b02fe805768",
+      "spoken_sha256": "a220bc03db4ee8ceba7fce303b78f3c7a7bb0a791cbe09a6d2902b02fe805768"
+    },
+    {
+      "key": "si-lauantaisin:d7:1",
+      "path": "assets/audio/structured-input/si-lauantaisin-d7-2.ogg",
+      "duration_seconds": 1.78,
+      "bytes": 12988,
+      "sha256": "b5e3e9e1a68e1d8fc27c481d6ffad2dcb5d29b1950fa3caeb8abf7600cb531f1",
+      "text_sha256": "34adfe707e803dcc7647922ec36ecaa466b8bdf4f8aa5f2375884a1603c4c487",
+      "spoken_sha256": "34adfe707e803dcc7647922ec36ecaa466b8bdf4f8aa5f2375884a1603c4c487"
+    },
+    {
+      "key": "si-kotona-kotiin:0",
+      "path": "assets/audio/structured-input/si-kotona-kotiin-1.ogg",
+      "duration_seconds": 2.06,
+      "bytes": 13808,
+      "sha256": "2e1db5db7137475de80aad8e210c61529d0d8bd3f0ad72afeba0f47bd828a2f9",
+      "text_sha256": "841c4c4a614645105512a18cd93f3c14e7a47f2b3c7de6e77993dd9269a4693c",
+      "spoken_sha256": "841c4c4a614645105512a18cd93f3c14e7a47f2b3c7de6e77993dd9269a4693c"
+    },
+    {
+      "key": "si-kotona-kotiin:1",
+      "path": "assets/audio/structured-input/si-kotona-kotiin-2.ogg",
+      "duration_seconds": 1.7,
+      "bytes": 12746,
+      "sha256": "da116a0bfa9e8b7d88ec2a435c81683d8db28e3bef8b7df78a71c5c676e8cc9f",
+      "text_sha256": "2595e03b8e182a6ebfdee95060f7127b4eaa19af8be5d788690b8c0e616f7524",
+      "spoken_sha256": "2595e03b8e182a6ebfdee95060f7127b4eaa19af8be5d788690b8c0e616f7524"
+    },
+    {
+      "key": "si-kotona-kotiin:2",
+      "path": "assets/audio/structured-input/si-kotona-kotiin-3.ogg",
+      "duration_seconds": 1.81,
+      "bytes": 13478,
+      "sha256": "99b4b1aefa4eddc20b1563bd79b781151f1c0c6dfe7de77bb4e5330be69cac7a",
+      "text_sha256": "37e3273b6b699739a566821b25163941d54811566e911f9a7dc5ed8f904a35c5",
+      "spoken_sha256": "37e3273b6b699739a566821b25163941d54811566e911f9a7dc5ed8f904a35c5"
+    },
+    {
+      "key": "si-kotona-kotiin:3",
+      "path": "assets/audio/structured-input/si-kotona-kotiin-4.ogg",
+      "duration_seconds": 1.58,
+      "bytes": 11599,
+      "sha256": "d51ba82f0a210d19f214baa48d0bc5c1bf05b158bf34f754327abebf024b4bb2",
+      "text_sha256": "9d2a67de24a39a040861dc003e654514ae687666585e99b490495d448442cde2",
+      "spoken_sha256": "9d2a67de24a39a040861dc003e654514ae687666585e99b490495d448442cde2"
+    },
+    {
+      "key": "si-kotona-kotiin:4",
+      "path": "assets/audio/structured-input/si-kotona-kotiin-5.ogg",
+      "duration_seconds": 1.46,
+      "bytes": 10676,
+      "sha256": "6fd8ecf7684a5b89c02c07f33dd1a3ae1baa94109821b3bc70f39d9041a0baa0",
+      "text_sha256": "4267f36cef639e931f6774df951c1ff71b1ddb594463ede29d8433f7a5695752",
+      "spoken_sha256": "4267f36cef639e931f6774df951c1ff71b1ddb594463ede29d8433f7a5695752"
+    },
+    {
+      "key": "si-kotona-kotiin:d7:0",
+      "path": "assets/audio/structured-input/si-kotona-kotiin-d7-1.ogg",
+      "duration_seconds": 1.94,
+      "bytes": 14085,
+      "sha256": "c42e886e0f04c0f3409c4fb7fb9ba644ae17d69b4dc3a1f4eee975a943f35789",
+      "text_sha256": "358af63035565cd7ac8ce4de4cd6161229d02b7b04ca37173f71973bb46ab256",
+      "spoken_sha256": "358af63035565cd7ac8ce4de4cd6161229d02b7b04ca37173f71973bb46ab256"
+    },
+    {
+      "key": "si-kotona-kotiin:d7:1",
+      "path": "assets/audio/structured-input/si-kotona-kotiin-d7-2.ogg",
+      "duration_seconds": 1.87,
+      "bytes": 13262,
+      "sha256": "0eb9fec7eb272b0bba6326dff2e106faea9372e95c6545334e192fc8ace373ec",
+      "text_sha256": "a5a013652d59f2edc278187f11c42845e3618688eb823714f11a84090904caac",
+      "spoken_sha256": "a5a013652d59f2edc278187f11c42845e3618688eb823714f11a84090904caac"
+    },
+    {
+      "key": "si-ota-otan:0",
+      "path": "assets/audio/structured-input/si-ota-otan-1.ogg",
+      "duration_seconds": 1.7,
+      "bytes": 12347,
+      "sha256": "5abba14336674d5cd2b20631ad4334df4c07cfec8d08f1d5e223a5f10ad87ced",
+      "text_sha256": "7ceca75cb185f1a9135a89f242e54352a561e3d8cea39cdc15afe5ccf9f994d9",
+      "spoken_sha256": "7ceca75cb185f1a9135a89f242e54352a561e3d8cea39cdc15afe5ccf9f994d9"
+    },
+    {
+      "key": "si-ota-otan:1",
+      "path": "assets/audio/structured-input/si-ota-otan-2.ogg",
+      "duration_seconds": 1.76,
+      "bytes": 12708,
+      "sha256": "085b317f3123209a5d7e3a465d4a567b019dce225770804c13de7a6c8a53d0c4",
+      "text_sha256": "c8227aeabfbb64641b215b720d2ead8f3b3976edd15e52556bc7d8c91a6fa5dc",
+      "spoken_sha256": "c8227aeabfbb64641b215b720d2ead8f3b3976edd15e52556bc7d8c91a6fa5dc"
+    },
+    {
+      "key": "si-ota-otan:2",
+      "path": "assets/audio/structured-input/si-ota-otan-3.ogg",
+      "duration_seconds": 1.36,
+      "bytes": 10631,
+      "sha256": "e9db5002a56a5c2b9904a6d1ebd6d60cfef6c9d70b7f56ac454189e9044fe1b0",
+      "text_sha256": "1a92e22b3142be4beef27dc6a4ddd3c344accd6568fd64769a8fbe38380c6b5e",
+      "spoken_sha256": "1a92e22b3142be4beef27dc6a4ddd3c344accd6568fd64769a8fbe38380c6b5e"
+    },
+    {
+      "key": "si-ota-otan:3",
+      "path": "assets/audio/structured-input/si-ota-otan-4.ogg",
+      "duration_seconds": 1.57,
+      "bytes": 11669,
+      "sha256": "c5e09e412c778fd1b3a28ef97f373e65f19f6b5bd86fee8f970bc4604c873c23",
+      "text_sha256": "d6910aba8527bc9512dfd6be453b011efc7cb794b35b31fd6c758134c9130f48",
+      "spoken_sha256": "d6910aba8527bc9512dfd6be453b011efc7cb794b35b31fd6c758134c9130f48"
+    },
+    {
+      "key": "si-ota-otan:4",
+      "path": "assets/audio/structured-input/si-ota-otan-5.ogg",
+      "duration_seconds": 1.95,
+      "bytes": 13127,
+      "sha256": "2eadb12b10dbe8342045cc822a22e8841313ce9374407bc21eb83540c0657e45",
+      "text_sha256": "00b9b0fb10ac3d64c2e3078a2fe200732bf65f9e735168e22a11e07163f48932",
+      "spoken_sha256": "00b9b0fb10ac3d64c2e3078a2fe200732bf65f9e735168e22a11e07163f48932"
+    },
+    {
+      "key": "si-ota-otan:d7:0",
+      "path": "assets/audio/structured-input/si-ota-otan-d7-1.ogg",
+      "duration_seconds": 1.1,
+      "bytes": 9229,
+      "sha256": "15b66b2906671ecb7859edae523e5da8771bad7e8d6214e9de374aa8d565e121",
+      "text_sha256": "752469606cd433e947f9564e4d791818a4c1333c888810e4249eed2d89ceb9b3",
+      "spoken_sha256": "752469606cd433e947f9564e4d791818a4c1333c888810e4249eed2d89ceb9b3"
+    },
+    {
+      "key": "si-ota-otan:d7:1",
+      "path": "assets/audio/structured-input/si-ota-otan-d7-2.ogg",
+      "duration_seconds": 1.58,
+      "bytes": 12372,
+      "sha256": "6146a4fd1a30f8666f48e9df0355af1466154abe1087b6628073d51ab4e10bb4",
+      "text_sha256": "cbce80fa0c32bea9ba94c258475820e1d286b2bc4e0d322bb223db59183f067e",
+      "spoken_sha256": "cbce80fa0c32bea9ba94c258475820e1d286b2bc4e0d322bb223db59183f067e"
+    },
+    {
+      "key": "si-vuoroni:0",
+      "path": "assets/audio/structured-input/si-vuoroni-1.ogg",
+      "duration_seconds": 2.18,
+      "bytes": 15214,
+      "sha256": "00b75deec7dc6090a43c809e49d3ba255fe1b35cd7df8cf68afbc77c3cd8d248",
+      "text_sha256": "b1290e33163f47a40b2bb5488cd1dbc8a6bd004d59d949995af228376636ed42",
+      "spoken_sha256": "b1290e33163f47a40b2bb5488cd1dbc8a6bd004d59d949995af228376636ed42"
+    },
+    {
+      "key": "si-vuoroni:1",
+      "path": "assets/audio/structured-input/si-vuoroni-2.ogg",
+      "duration_seconds": 1.98,
+      "bytes": 13332,
+      "sha256": "bb9921e8fa5b74b1944ef71d89e3dcd869ccadd8285cbc57748719fcd2b7cf6b",
+      "text_sha256": "b61cba99e55c6892e1ea3f87295d8de187650a8c2e942bd968a69409ed9d2be9",
+      "spoken_sha256": "b61cba99e55c6892e1ea3f87295d8de187650a8c2e942bd968a69409ed9d2be9"
+    },
+    {
+      "key": "si-vuoroni:2",
+      "path": "assets/audio/structured-input/si-vuoroni-3.ogg",
+      "duration_seconds": 1.82,
+      "bytes": 13183,
+      "sha256": "3515c489e51b603a3cba93c268de75abca97079745ce5f08583197e54b11c853",
+      "text_sha256": "bfff87e1acbf43f0e03dc6eba8858b67424e2c6e448cc2813284301f79f619f5",
+      "spoken_sha256": "bfff87e1acbf43f0e03dc6eba8858b67424e2c6e448cc2813284301f79f619f5"
+    },
+    {
+      "key": "si-vuoroni:3",
+      "path": "assets/audio/structured-input/si-vuoroni-4.ogg",
+      "duration_seconds": 1.22,
+      "bytes": 10132,
+      "sha256": "52d89b0b86f00c94075ebb8520ff576d9a7abfd752ce4cc4eeb03dfada2c33e6",
+      "text_sha256": "adee62f8cb0f19ad4cc389ae9bebcc9f8a75837a5c6ee491329e28a597e61bec",
+      "spoken_sha256": "adee62f8cb0f19ad4cc389ae9bebcc9f8a75837a5c6ee491329e28a597e61bec"
+    },
+    {
+      "key": "si-vuoroni:4",
+      "path": "assets/audio/structured-input/si-vuoroni-5.ogg",
+      "duration_seconds": 2.34,
+      "bytes": 14648,
+      "sha256": "8c1161989d9511ed8ca2c90b838b17db6b5367466e59c105270198f4e894b5df",
+      "text_sha256": "71c5f70ba555b9089632b39708ebe562b7cbed12eec8f57aff3c4bfbe16d534f",
+      "spoken_sha256": "71c5f70ba555b9089632b39708ebe562b7cbed12eec8f57aff3c4bfbe16d534f"
+    },
+    {
+      "key": "si-vuoroni:d7:0",
+      "path": "assets/audio/structured-input/si-vuoroni-d7-1.ogg",
+      "duration_seconds": 1.46,
+      "bytes": 10405,
+      "sha256": "37ea965773e565c23b74afbf84d6e3641cadf8b6911684ad15d62bcd327b0108",
+      "text_sha256": "37baf6e280ddc3d82a9cdf2c672039eb1926cf800b60fda34c5a804b9cbc7422",
+      "spoken_sha256": "37baf6e280ddc3d82a9cdf2c672039eb1926cf800b60fda34c5a804b9cbc7422"
+    },
+    {
+      "key": "si-vuoroni:d7:1",
+      "path": "assets/audio/structured-input/si-vuoroni-d7-2.ogg",
+      "duration_seconds": 1.47,
+      "bytes": 10791,
+      "sha256": "1185b1a6d601c243e4f64f80e4cd128e217820894a943f80e1af22ac750d3c2e",
+      "text_sha256": "cb39ba4915d249e56779f1685cd4316f0e06bdad761bc46063b9f4be048176e6",
+      "spoken_sha256": "cb39ba4915d249e56779f1685cd4316f0e06bdad761bc46063b9f4be048176e6"
+    },
+    {
+      "key": "si-kylmempi:0",
+      "path": "assets/audio/structured-input/si-kylmempi-1.ogg",
+      "duration_seconds": 2.19,
+      "bytes": 15098,
+      "sha256": "6d955d22238b7f84c3dce5086761ed35cfc8cbcb2084fe6114b8c09478e0feec",
+      "text_sha256": "05d56fe9e35ed3ed7412a1cec47608435d8b2907c38821b4934c1ab380d7e726",
+      "spoken_sha256": "05d56fe9e35ed3ed7412a1cec47608435d8b2907c38821b4934c1ab380d7e726"
+    },
+    {
+      "key": "si-kylmempi:1",
+      "path": "assets/audio/structured-input/si-kylmempi-2.ogg",
+      "duration_seconds": 1.41,
+      "bytes": 10205,
+      "sha256": "273082c7882a026205e7315557fcb7b1d0d72e826c8d7b59b7d595b7aee3dc24",
+      "text_sha256": "6ca5744b64433db446f8c751603c080fa78348c2265adaf49256091a1f954343",
+      "spoken_sha256": "6ca5744b64433db446f8c751603c080fa78348c2265adaf49256091a1f954343"
+    },
+    {
+      "key": "si-kylmempi:2",
+      "path": "assets/audio/structured-input/si-kylmempi-3.ogg",
+      "duration_seconds": 2.32,
+      "bytes": 15623,
+      "sha256": "31f03aab4c465eb46cdb441072ca4ac1d7eec369a57cbbfb14568250d537f658",
+      "text_sha256": "45fdc7756970abb9ace19358dd2f77026e1697c001e0aaa6b6df1191a99125d6",
+      "spoken_sha256": "45fdc7756970abb9ace19358dd2f77026e1697c001e0aaa6b6df1191a99125d6"
+    },
+    {
+      "key": "si-kylmempi:3",
+      "path": "assets/audio/structured-input/si-kylmempi-4.ogg",
+      "duration_seconds": 2.77,
+      "bytes": 17443,
+      "sha256": "39900786eef338836554278d892b1d58e54e2783eaa3a30580ee29fd01e4a73b",
+      "text_sha256": "140ea02e8150cacba9d8b1b0d49a559b503591bffe371c2706e755f6488ced6d",
+      "spoken_sha256": "140ea02e8150cacba9d8b1b0d49a559b503591bffe371c2706e755f6488ced6d"
+    },
+    {
+      "key": "si-kylmempi:4",
+      "path": "assets/audio/structured-input/si-kylmempi-5.ogg",
+      "duration_seconds": 2.22,
+      "bytes": 15044,
+      "sha256": "43af7807fceacaf9ea4a5bcd03f135e4c4c209bf39b1befd8b3294a847043737",
+      "text_sha256": "056ea8e83070fc5543441dcbb9c186e7daf1b9fae98df24de52e9c57779f800a",
+      "spoken_sha256": "056ea8e83070fc5543441dcbb9c186e7daf1b9fae98df24de52e9c57779f800a"
+    },
+    {
+      "key": "si-kylmempi:d7:0",
+      "path": "assets/audio/structured-input/si-kylmempi-d7-1.ogg",
+      "duration_seconds": 2.11,
+      "bytes": 14442,
+      "sha256": "bf55a52bea5c1db588e3e33203c5d677698149f7fec5d16e21063170541e4260",
+      "text_sha256": "4b0e39b0f051dd9c6d9c67717c5c8008d875706142f15291818edbd4712b1499",
+      "spoken_sha256": "4b0e39b0f051dd9c6d9c67717c5c8008d875706142f15291818edbd4712b1499"
+    },
+    {
+      "key": "si-kylmempi:d7:1",
+      "path": "assets/audio/structured-input/si-kylmempi-d7-2.ogg",
+      "duration_seconds": 2.48,
+      "bytes": 16748,
+      "sha256": "bffcf84674e10217fca7271435995a9cbdf94e0b4c45a56d25038a1b46b0c504",
+      "text_sha256": "05e94020dc3946032f6837d9769177fba85ab4367658d018a98e9fb1a0dc29da",
+      "spoken_sha256": "05e94020dc3946032f6837d9769177fba85ab4367658d018a98e9fb1a0dc29da"
+    },
+    {
+      "key": "si-saa-pitaa:0",
+      "path": "assets/audio/structured-input/si-saa-pitaa-1.ogg",
+      "duration_seconds": 2.62,
+      "bytes": 16972,
+      "sha256": "83727fee51fb460984bdde749ca848acf8c6f3077b9192b3c38a5439365bd997",
+      "text_sha256": "9736547bdbca9ad23a8edf4e6c2c32dd515fc5fe616ca6de7950d55f269de2a4",
+      "spoken_sha256": "9736547bdbca9ad23a8edf4e6c2c32dd515fc5fe616ca6de7950d55f269de2a4"
+    },
+    {
+      "key": "si-saa-pitaa:1",
+      "path": "assets/audio/structured-input/si-saa-pitaa-2.ogg",
+      "duration_seconds": 1.74,
+      "bytes": 12997,
+      "sha256": "bd20bbd56c7d9fcdd566c9d51feb2c01e5e57a8b67df09bf043cf5c7dda2978b",
+      "text_sha256": "1a79769c4f64dc6e83b71d9d0867188526cb475f4a056c75bab1e7582669a3ed",
+      "spoken_sha256": "1a79769c4f64dc6e83b71d9d0867188526cb475f4a056c75bab1e7582669a3ed"
+    },
+    {
+      "key": "si-saa-pitaa:2",
+      "path": "assets/audio/structured-input/si-saa-pitaa-3.ogg",
+      "duration_seconds": 1.58,
+      "bytes": 11931,
+      "sha256": "b20dead4f368fe6d64b8fd454e5db3c341efcc6f24eb42a3d0fb1a320a412756",
+      "text_sha256": "8e9b57124de1c529972f1fdb9b9d7abb612456f01e2514e811962e204beaf244",
+      "spoken_sha256": "8e9b57124de1c529972f1fdb9b9d7abb612456f01e2514e811962e204beaf244"
+    },
+    {
+      "key": "si-saa-pitaa:3",
+      "path": "assets/audio/structured-input/si-saa-pitaa-4.ogg",
+      "duration_seconds": 2.0,
+      "bytes": 13574,
+      "sha256": "5931640f3d0a81bfa632d19e2a27ea0a544189c3336b132428de0cf0866552a3",
+      "text_sha256": "55bc8760e1e58712a8d8a475d1ac345f673358295cdd7bd0d30ec03f1f882f03",
+      "spoken_sha256": "55bc8760e1e58712a8d8a475d1ac345f673358295cdd7bd0d30ec03f1f882f03"
+    },
+    {
+      "key": "si-saa-pitaa:4",
+      "path": "assets/audio/structured-input/si-saa-pitaa-5.ogg",
+      "duration_seconds": 1.94,
+      "bytes": 14316,
+      "sha256": "4720c2f97b82b37659fa6f2be36e0ae1efe7321f7cc08e448f0f9240ae5c8810",
+      "text_sha256": "fd8c80ac88fd940c77cc20c8f9bc839401f5c2aed3397f745146934593bfc8e9",
+      "spoken_sha256": "fd8c80ac88fd940c77cc20c8f9bc839401f5c2aed3397f745146934593bfc8e9"
+    },
+    {
+      "key": "si-saa-pitaa:d7:0",
+      "path": "assets/audio/structured-input/si-saa-pitaa-d7-1.ogg",
+      "duration_seconds": 2.1,
+      "bytes": 14271,
+      "sha256": "d00f4e6aa9ad15c58d9e607413be73bad5fab86d0c8b2345dc5edf917c6e9de3",
+      "text_sha256": "e2b5c0d7686757c300adb49d99c2e442876691b68e40fdb87616c441794ea811",
+      "spoken_sha256": "e2b5c0d7686757c300adb49d99c2e442876691b68e40fdb87616c441794ea811"
+    },
+    {
+      "key": "si-saa-pitaa:d7:1",
+      "path": "assets/audio/structured-input/si-saa-pitaa-d7-2.ogg",
+      "duration_seconds": 1.9,
+      "bytes": 13343,
+      "sha256": "7ba9d66327dcca3f2738bef6c5c1842a3b0063be553e93189543125dd9ef4831",
+      "text_sha256": "daa4a93be76deae10af8b0aafe11d58a753b02ac476452b676542e85bb67e703",
+      "spoken_sha256": "daa4a93be76deae10af8b0aafe11d58a753b02ac476452b676542e85bb67e703"
+    },
     {
       "key": "si-paikka:0",
       "path": "assets/audio/structured-input/si-paikka-1.ogg",

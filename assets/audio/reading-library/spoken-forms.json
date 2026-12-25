@@ -192,6 +192,59 @@
           "torstaina kahdestoista helmikuuta kello kahdeksantoista."
         ]
       ]
+    },
+    "lib-a21-kahvila-kaneli": {
+      "title": [],
+      "text": [
+        [
+          "kello 8–16.",
+          "kello kahdeksasta kuuteentoista."
+        ],
+        [
+          "avaamme kello 10 ja",
+          "avaamme kello kymmenen ja"
+        ],
+        [
+          "suljemme kello 14.",
+          "suljemme kello neljätoista."
+        ]
+      ]
+    },
+    "lib-a21-laulamme-yhdessa": {
+      "title": [],
+      "text": [
+        [
+          "kello 17.",
+          "kello seitsemäntoista."
+        ]
+      ]
+    },
+    "lib-a21-flunssa": {
+      "title": [],
+      "text": [
+        [
+          "numeroon 112.",
+          "numeroon yksi yksi kaksi."
+        ]
+      ]
+    },
+    "lib-a21-neuvonta-auttaa": {
+      "title": [],
+      "text": [
+        [
+          "kello 12–17.",
+          "kello kahdestatoista seitsemääntoista."
+        ]
+      ]
+    },
+    "lib-a21-uimahalli-avataan": {
+      "title": [],
+      "text": [
+        [
+          "kello 6–21.",
+          "kello kuudesta kahteenkymmeneenyhteen."
+        ]
+      ]
     }
   }
 }

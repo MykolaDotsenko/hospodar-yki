@@ -4,7 +4,7 @@ import plan from "../../../learning/plans/course-v1.json" with { type: "json" };
 import training from "../../../learning/exercises/b1/audio-training/index.json" with { type: "json" };
 import lessons from "../../../learning/exercises/b1/audio-long/course-lessons-v1.json" with { type: "json" };
 
-/** LEARN-02, AC-03, MODE-05: «Курс за темами» — nine places at three stages, four skills in each unit, a new situation a week later. */
+/** LEARN-02, AC-03, MODE-05: «Курс за темами» — nine places at five stages, four skills in each unit, a new situation a week later. */
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
   .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => v.id);
 const unitOf = (id: string) => plan.items.find(u => u.id === id)!;
@@ -119,10 +119,10 @@ test("LEARN-02 the learner starts the course at a stage: Home, the plan and the 
   await expect(today).toContainText("Курс · Я і моє життя · B1.");
 });
 
-test("AC-03 every step of a unit opens its own task, names the step and comes back to the unit — at each of the three stages", async ({ page }) => {
+test("AC-03 every step of a unit opens its own task, names the step and comes back to the unit — at each of the five stages", async ({ page }) => {
   await openCourse(page);
   const kinds = { reading: "прочитай", listening: "послухай", phrases: "фрази теми", form: "граматика", speaking: "скажи", writing: "напиши" } as const;
-  for (const id of ["course-a22-services", "course-b1-housing", "course-b1plus-work"]) {
+  for (const id of ["course-a13-housing", "course-a22-services", "course-b1-housing", "course-b1plus-work", "course-b21-health"]) {
     await openUnit(page, id);
     for (const [i, s] of unitOf(id).steps.entries()) {
       await page.getByTestId(`course-step-${s.kind}`).click();

@@ -15,8 +15,8 @@
     "dataset_licence": "CC0-1.0"
   },
   "limits": "One synthetic male voice plays every partner: this is not multi-talker audio and does not replace recordings of several Finnish speakers. Nobody has listened to these files; a mispronounced word is possible.",
-  "total_seconds": 447.07,
-  "total_bytes": 2656141,
+  "total_seconds": 481.92,
+  "total_bytes": 2865886,
   "items": [
     {
       "key": "ctx-dialog-01:1",
@@ -827,6 +827,78 @@
       "sha256": "bc4f167cbfa2f968f08689676317bddb667f78efb498f18aa8553954071f8924",
       "text_sha256": "fb1fe487534a90120dce1b7b278d7b1ae64e7d8b8bad9cf8bd1e01820d1b189b",
       "spoken_sha256": "fb1fe487534a90120dce1b7b278d7b1ae64e7d8b8bad9cf8bd1e01820d1b189b"
+    },
+    {
+      "key": "ctx-dialog-19:1",
+      "path": "assets/audio/dialogues/ctx-dialog-19-t01.ogg",
+      "duration_seconds": 4.1,
+      "bytes": 25050,
+      "sha256": "38d61227cdf58a0367b7796473bd5b67046b09c2a7dc6531bb3a882564506a7e",
+      "text_sha256": "8e4f0a0c4a5b18256fbe2ad62f8a77a7002433e00576d04b7c7580a07fb53ee5",
+      "spoken_sha256": "8e4f0a0c4a5b18256fbe2ad62f8a77a7002433e00576d04b7c7580a07fb53ee5"
+    },
+    {
+      "key": "ctx-dialog-19:3",
+      "path": "assets/audio/dialogues/ctx-dialog-19-t03.ogg",
+      "duration_seconds": 4.21,
+      "bytes": 25592,
+      "sha256": "269448eaf042f70c314925577e0438f4fc747e0aaf22d144a947706f1c67b233",
+      "text_sha256": "f9c3cd4a0b980e7088eb76706196a4a55ea4b1f6d10222100f5b90676ddd515e",
+      "spoken_sha256": "f9c3cd4a0b980e7088eb76706196a4a55ea4b1f6d10222100f5b90676ddd515e"
+    },
+    {
+      "key": "ctx-dialog-19:5",
+      "path": "assets/audio/dialogues/ctx-dialog-19-t05.ogg",
+      "duration_seconds": 4.43,
+      "bytes": 25194,
+      "sha256": "0d76808a1d4f139ac50dcd43cfc9665d47f30622e6c56b9e9305d516534b5c94",
+      "text_sha256": "846ed4a88033246580c3614275677cc607deb71bd39aa7d19390cbec261b65ef",
+      "spoken_sha256": "846ed4a88033246580c3614275677cc607deb71bd39aa7d19390cbec261b65ef"
+    },
+    {
+      "key": "ctx-dialog-19:7",
+      "path": "assets/audio/dialogues/ctx-dialog-19-t07.ogg",
+      "duration_seconds": 3.57,
+      "bytes": 22054,
+      "sha256": "87a837b48dc184315d4a0c300aeffbe006554f6eca845d1a0faa5986db4145e3",
+      "text_sha256": "6a4d7884b7c94c6f878dd74e68e02d278b4cdda9bc1f622e079b517c8f2ff296",
+      "spoken_sha256": "6a4d7884b7c94c6f878dd74e68e02d278b4cdda9bc1f622e079b517c8f2ff296"
+    },
+    {
+      "key": "ctx-dialog-20:1",
+      "path": "assets/audio/dialogues/ctx-dialog-20-t01.ogg",
+      "duration_seconds": 4.22,
+      "bytes": 25041,
+      "sha256": "aa8bcfa1aa57e25cfca16d9ca0d77b112b903285fe1f3849c4f377955e02fe21",
+      "text_sha256": "7b866362e9380c8188d60efa8b68adb1e9ce02ad2499bf7cbc50b93c5fd8138f",
+      "spoken_sha256": "7b866362e9380c8188d60efa8b68adb1e9ce02ad2499bf7cbc50b93c5fd8138f"
+    },
+    {
+      "key": "ctx-dialog-20:3",
+      "path": "assets/audio/dialogues/ctx-dialog-20-t03.ogg",
+      "duration_seconds": 5.89,
+      "bytes": 34439,
+      "sha256": "1ae0694b8517913299fc5528881103a864072a55d13ed3f8a69c1b0b816eaa55",
+      "text_sha256": "c7bb6727b06d901c93d6114e2e102cc35c322913970402996f5a9f7f907c5adc",
+      "spoken_sha256": "c7bb6727b06d901c93d6114e2e102cc35c322913970402996f5a9f7f907c5adc"
+    },
+    {
+      "key": "ctx-dialog-20:5",
+      "path": "assets/audio/dialogues/ctx-dialog-20-t05.ogg",
+      "duration_seconds": 3.66,
+      "bytes": 23329,
+      "sha256": "e9544cfba23044fa278c251c725af1eb234e4fa647ff8b037d868d6b7d00e70b",
+      "text_sha256": "d890856cee6f368665bcd703ab677a30ad17038bc669da71d1bc86e0e51a65f3",
+      "spoken_sha256": "d890856cee6f368665bcd703ab677a30ad17038bc669da71d1bc86e0e51a65f3"
+    },
+    {
+      "key": "ctx-dialog-20:7",
+      "path": "assets/audio/dialogues/ctx-dialog-20-t07.ogg",
+      "duration_seconds": 4.77,
+      "bytes": 29046,
+      "sha256": "b958ea92d4f62dcf64862684767ba1612ed43ec345eb2b390553023011651a78",
+      "text_sha256": "c3e5f5d6fa4a41e02278a3fd2ee1141a07987530966b827a67d88ad98b5a5789",
+      "spoken_sha256": "c3e5f5d6fa4a41e02278a3fd2ee1141a07987530966b827a67d88ad98b5a5789"
     },
     {
       "key": "clarify:0",

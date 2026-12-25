@@ -14,8 +14,8 @@ const walk = (): DialogueEvent[] => D.turns.flatMap((t, i): DialogueEvent[] => t
   ? [i === 2 ? { type: "SKIP_REPLY" } : { type: "REPLY", text: `Oma repliikki ${i}` }, { type: "NEXT_TURN" }] : [{ type: "NEXT_TURN" }]);
 
 describe("dialogue mission: learner as speaker A (IV-REQ-07, COLOR-14, DEC-06)", () => {
-  it("all 18 real dialogues are valid; each evidence quote is in exactly one turn", () => {
-    expect(items).toHaveLength(18);
+  it("all 20 real dialogues are valid; each evidence quote is in exactly one turn", () => {
+    expect(items).toHaveLength(20);
     for (const d of items) expect(validateDialogue(d)).toBe(true);
     expect(validateDialogue({ ...D, questions: [{ ...D.questions[0]!, evidence_fi: "ei ole dialogissa" }] })).toBe(false);
   });
@@ -67,7 +67,7 @@ describe("negotiation of meaning: clarification request and changed condition (n
   const questions = (): DialogueEvent[] => N.questions.flatMap((q): DialogueEvent[] => [{ type: "ANSWER", questionId: q.id, text: "vastaus" }, { type: "JUDGE", questionId: q.id, judgement: "same" }]);
 
   it("every real dialogue gets a paired clarification and condition change at a learner turn; a broken pairing is refused", () => {
-    expect(negotiated).toHaveLength(18);
+    expect(negotiated).toHaveLength(20);
     for (const d of negotiated) {
       expect(validateDialogue(d)).toBe(true);
       expect(d.turns[d.negotiation!.repairTurn]!.speaker).toBe("A");
