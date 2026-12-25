@@ -18,7 +18,7 @@
  *    A new rehearsal deletes the previous session's clips before clearing the checkpoint.
  */
 import { assign, fromPromise, setup } from "xstate";
-import { attachVoiceReceipt, createSession, pinTasks, settleTasks, recordPlay, type PracticeChoices, finishSession, isPartClosed, isPracticeExpired, navigateTo, resolveExamRules,
+import { attachVoiceReceipt, createSession, pinTasks, settleTasks, tasksOfAttempt, recordPlay, type PracticeChoices, finishSession, isPartClosed, isPracticeExpired, navigateTo, resolveExamRules,
   expirePart, inRunOrder, isPartTimeUp, partStarted, runsByItself, startPartClock, withPartHighWater, recordVoiceEvidence, removeVoiceReceipt, scoreAttempt, recordAudioState, type RecordingObservation,
   setVoiceConsent, withElapsedHighWater, writeAnswer, type ExamItem, type ExamSession, type ExamSkill, type SpeakingReceipt } from "@hospodar/domain";
 import type { ExamCheckpoint, ExamHistoryRecord, ExamRepository } from "../storage/examRepository.ts";
@@ -119,7 +119,8 @@ const tryAttach = (c: ExamContext, e: { itemId: string; receipt: SpeakingReceipt
   // An unconsented recording lived only in that page: after a reload it is gone, so it must not count as an answer.
   // UC-09: the app may have been updated in between; a choice given to a question that was reworded is taken out (examPin.ts).
   const restore = (cp: ExamCheckpoint) => {
-    const items = likeExam(cp.session) ? inRunOrder(itemsFor(cp.session.blueprintId, cp.skills)) : itemsFor(cp.session.blueprintId, cp.skills);
+    // EXAM-10: an attempt goes on with the tasks it was begun with; what an update added to its set is not part of it.
+    const listed = tasksOfAttempt(cp.session, itemsFor(cp.session.blueprintId, cp.skills)), items = likeExam(cp.session) ? inRunOrder(listed) : [...listed];
     const { session, dropped } = settleTasks({ ...cp.session, voiceRecorded: Object.fromEntries(Object.keys(cp.session.voiceReceipts ?? {}).map(k => [k, true])) }, items);
     return { session, items, dropped, revision: cp.revision, skills: cp.skills, dirty: !cp.session.finishedAt && session.tasks !== cp.session.tasks, composingItemId: null, pendingNavigation: null };
   };

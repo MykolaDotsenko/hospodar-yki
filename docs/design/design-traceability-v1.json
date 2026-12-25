@@ -7430,6 +7430,14 @@
         {
           "file": "apps/web/src/exam/examMachine.test.ts",
           "contains": "UC-09: an app update between two visits never puts an answer beside another option"
+        },
+        {
+          "file": "packages/domain/test/exam-pin.test.ts",
+          "contains": "a set that grew during a pause: the attempt keeps the tasks it began with, stands on the same task and saves nothing (EXAM-10)"
+        },
+        {
+          "file": "apps/web/src/exam/examMachine.test.ts",
+          "contains": "EXAM-10: an attempt begun before its set grew goes on with its own tasks and stands on the same task after the update"
         }
       ]
     },
