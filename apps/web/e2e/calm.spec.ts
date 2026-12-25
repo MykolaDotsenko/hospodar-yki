@@ -66,8 +66,10 @@ test("COLOR-07/COLOR-18 high contrast changes the presentation only: every text 
   await expect(page.locator("html")).not.toHaveAttribute("data-contrast", "high");
   await page.getByLabel("Контраст").selectOption("high");
   await expect(page.locator("html")).toHaveAttribute("data-contrast", "high");
+  await expect(page.locator(".today")).toBeVisible();
   expect(await strong()).toEqual([]);
   await openLearn(page);
+  await expect(page.getByLabel("Впиши пропущену форму фінською")).toBeVisible();   // the task itself, not «Перевіряю незавершену місію…»
   const text = await page.locator("main").innerText();
   for (const colorScheme of ["light", "dark"] as const) {
     await page.emulateMedia({ colorScheme });
