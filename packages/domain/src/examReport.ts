@@ -95,6 +95,8 @@ export interface PartScore {
   /** Right answers and questions with a key; 0 of 0 in writing and speaking. */
   points: number; of: number;
   empty: number; unheard: number;
+  /** Choices given to questions that were reworded after the attempt (examPin.ts): not counted. */
+  changed: number;
   /** The learner's own check: points found, points in all, points not looked at yet. */
   own: { yes: number; of: number; left: number };
   /** Own practice time of the part and how much of it was used; null when the part had none. */
@@ -129,11 +131,12 @@ export function examReport(items: readonly ExamItem[], session: ExamSession, det
   };
   const parts = skills.map((skill): PartScore => {
     const mine = items.filter(i => i.skill === skill), productive = skill === "writing" || skill === "speaking";
-    const p: PartScore = { skill, tasks: mine.length, points: 0, of: 0, empty: 0, unheard: 0, own: { yes: 0, of: 0, left: 0 },
+    const p: PartScore = { skill, tasks: mine.length, points: 0, of: 0, empty: 0, unheard: 0, changed: 0, own: { yes: 0, of: 0, left: 0 },
       minutes: partMinutes[skill] ?? null, usedMinutes: usedOf(session, skill, partMinutes[skill] ?? null) };
     for (const item of mine) {
       const status = statusOf.get(item.id) ?? "unanswered", empty = status === "unanswered";
       if (status === "unheard") { p.unheard++; continue; }
+      if (status === "changed") { p.changed++; continue; }
       if (empty) p.empty++;
       if (item.options) {
         p.of++; if (status === "correct") p.points++;

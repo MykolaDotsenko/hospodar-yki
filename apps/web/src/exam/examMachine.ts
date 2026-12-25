@@ -18,7 +18,7 @@
  *    A new rehearsal deletes the previous session's clips before clearing the checkpoint.
  */
 import { assign, fromPromise, setup } from "xstate";
-import { attachVoiceReceipt, createSession, recordPlay, type PracticeChoices, finishSession, isPartClosed, isPracticeExpired, navigateTo, resolveExamRules,
+import { attachVoiceReceipt, createSession, pinTasks, settleTasks, recordPlay, type PracticeChoices, finishSession, isPartClosed, isPracticeExpired, navigateTo, resolveExamRules,
   expirePart, inRunOrder, isPartTimeUp, partStarted, runsByItself, startPartClock, withPartHighWater, recordVoiceEvidence, removeVoiceReceipt, scoreAttempt, recordAudioState, type RecordingObservation,
   setVoiceConsent, withElapsedHighWater, writeAnswer, type ExamItem, type ExamSession, type ExamSkill, type SpeakingReceipt } from "@hospodar/domain";
 import type { ExamCheckpoint, ExamHistoryRecord, ExamRepository } from "../storage/examRepository.ts";
@@ -55,6 +55,8 @@ export interface ExamContext {
   error: string | null; autosaveError: string | null; dirty: boolean; composingItemId: string | null; blueprintIds: string[];
   /** Navigation candidate is never learner-visible until IndexedDB commit AND fresh readback complete. */
   pendingNavigation: ExamSession | null;
+  /** Tasks whose old choice was taken out when this attempt was opened again (UC-09). */
+  dropped: string[];
 }
 export type ExamEvent =
   | { type: "START"; blueprintId: string; minutes: number; now: number; sessionId: string; skills?: ExamSkill[] | null; profile?: { id: string; hash: string } | null;
@@ -115,9 +117,12 @@ const tryAttach = (c: ExamContext, e: { itemId: string; receipt: SpeakingReceipt
       ...(s.profileId && s.profileHash ? { profileId: s.profileId, profileHash: s.profileHash } : {}) };
   };
   // An unconsented recording lived only in that page: after a reload it is gone, so it must not count as an answer.
-  const restore = (cp: ExamCheckpoint) => ({ session: { ...cp.session, voiceRecorded: Object.fromEntries(Object.keys(cp.session.voiceReceipts ?? {}).map(k => [k, true])) },
-    revision: cp.revision, skills: cp.skills,
-    items: likeExam(cp.session) ? inRunOrder(itemsFor(cp.session.blueprintId, cp.skills)) : itemsFor(cp.session.blueprintId, cp.skills), dirty: false, composingItemId: null, pendingNavigation: null });
+  // UC-09: the app may have been updated in between; a choice given to a question that was reworded is taken out (examPin.ts).
+  const restore = (cp: ExamCheckpoint) => {
+    const items = likeExam(cp.session) ? inRunOrder(itemsFor(cp.session.blueprintId, cp.skills)) : itemsFor(cp.session.blueprintId, cp.skills);
+    const { session, dropped } = settleTasks({ ...cp.session, voiceRecorded: Object.fromEntries(Object.keys(cp.session.voiceReceipts ?? {}).map(k => [k, true])) }, items);
+    return { session, items, dropped, revision: cp.revision, skills: cp.skills, dirty: !cp.session.finishedAt && session.tasks !== cp.session.tasks, composingItemId: null, pendingNavigation: null };
+  };
   return setup({
     types: { context: {} as ExamContext, events: {} as ExamEvent },
     actors: {
@@ -137,7 +142,7 @@ const tryAttach = (c: ExamContext, e: { itemId: string; receipt: SpeakingReceipt
   }).createMachine({
     id: "exam",
     initial: "loading",
-    context: { items: [], session: null, skills: null, revision: 0, after: "active", error: null, autosaveError: null, dirty: false, composingItemId: null, blueprintIds, pendingNavigation: null },
+    context: { items: [], session: null, skills: null, revision: 0, after: "active", error: null, autosaveError: null, dirty: false, composingItemId: null, blueprintIds, pendingNavigation: null, dropped: [] },
     states: {
       loading: {
         invoke: {
@@ -158,8 +163,8 @@ const tryAttach = (c: ExamContext, e: { itemId: string; receipt: SpeakingReceipt
             const skills = normaliseSkills(event.skills);
             const listed = itemsFor(event.blueprintId, skills), items = event.practiceChoices?.likeExam ? inRunOrder(listed) : listed;
             return { items, skills, after: "active" as const, error: null, autosaveError: null, dirty: false,
-              session: withPartClock(createSession(event.blueprintId, event.minutes, new Date(event.now), event.sessionId, event.profile ?? null, event.practiceChoices ?? null), items, new Date(event.now)),
-              composingItemId: null, pendingNavigation: null };
+              session: withPartClock(pinTasks(createSession(event.blueprintId, event.minutes, new Date(event.now), event.sessionId, event.profile ?? null, event.practiceChoices ?? null), items), items, new Date(event.now)),
+              composingItemId: null, pendingNavigation: null, dropped: [] };
           }) },
         },
       },

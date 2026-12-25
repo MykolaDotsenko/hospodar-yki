@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { createActor, type SnapshotFrom } from "xstate";
 import { reviewNote, sourceReview } from "@hospodar/domain";
-import { answerGroups, remainingSeconds, scoreAttempt, audioStateOf, type RecordingObservation, type RecordingProblemState, PRACTICE_LIMITS_MINUTES, type ExamItem, type ExamSession, type ExamSkill, type SpeakingReceipt, voiceEvidenceOf, localDate, preferredBlueprint, repeatedSkills, retestPlan, setStatuses, usesUpRetest, speakingWindows, devicesPending, type DeviceResults } from "@hospodar/domain";
+import { answerGroups, taskPinOf, tasksUnknown, remainingSeconds, scoreAttempt, audioStateOf, type RecordingObservation, type RecordingProblemState, PRACTICE_LIMITS_MINUTES, type ExamItem, type ExamSession, type ExamSkill, type SpeakingReceipt, voiceEvidenceOf, localDate, preferredBlueprint, repeatedSkills, retestPlan, setStatuses, usesUpRetest, speakingWindows, devicesPending, type DeviceResults } from "@hospodar/domain";
 import { createExamMachine } from "../exam/examMachine.ts";
 import { audioSecondsFor, audioUrlFor, examBlueprints, examContentVersion, exampleAnswerFor, itemsFor, modelAnswerFor, setSizeOf } from "../content/exam.ts";
 import type { SetSize } from "../content/examSets.ts";
@@ -172,7 +172,8 @@ export function ExamScreen({ repository, voiceStore, onHome, onImprove, onWords,
   if (rules.likeExam && !snap.matches("expired") && !snap.matches("confirming")) return (
     <ExamRun items={items} session={session!} revision={snap.context.revision} saving={busy || snap.matches("saveError")} ready={snap.matches("active") && snap.context.composingItemId === null} dirty={snap.context.dirty}
       rules={rules} rulesList={<ExamRulesList rules={rules} />} profile={pinned} instructions={guide} voiceStore={voiceStore} send={e => actor.send(e)} observe={observe} onTalking={on => { talking.current = on; setRecording(on); }} onHome={onHome}
-      resumed={!!resumed.current && resumed.current.sessionId === session!.sessionId && resumed.current.index === session!.index}>{trouble}</ExamRun>
+      resumed={!!resumed.current && resumed.current.sessionId === session!.sessionId && resumed.current.index === session!.index}
+      changed={<Resumed dropped={snap.context.dropped.length} unknown={tasksUnknown(session!, items)} />}>{trouble}</ExamRun>
   );
   return (
     <section className="panel exam" aria-labelledby="ex-item" translate="no" data-exam-attempt lang="fi">
@@ -186,7 +187,7 @@ export function ExamScreen({ repository, voiceStore, onHome, onImprove, onWords,
       <ThresholdRoute steps={subtests.map(k => SKILL_FI[k])} current={subtests.indexOf(item.skill)} accent="exam" label="Osakokeet" />
       <h1 id="ex-item" ref={heading} tabIndex={-1} lang="fi">{SKILL_FI[item.skill]}</h1>
       {resumed.current && resumed.current.sessionId === session!.sessionId && resumed.current.index === session!.index &&
-        <p className="exam-resumed" role="status" lang="fi">Jatkat keskeytynyttä harjoitusta. Vastauksesi on tallennettu.</p>}
+        <Resumed dropped={snap.context.dropped.length} unknown={tasksUnknown(session!, items)} />}
       {partEnded && parts.indexOf(item.skill) === session!.index && <p className="exam-resumed" role="status" lang="fi" data-testid="part-ended">Osan {SKILL_FI[partEnded]} aika päättyi. Osaan ei voi enää palata.</p>}
       <InstructionsAgain data={guide} skill={item.skill} />
       <ExamRulesList rules={rules} />
@@ -296,6 +297,13 @@ function ExamItemView({ item, answer, onAnswer, onComposeStart, onComposeEnd, di
   );
 }
 
+/** An interrupted attempt goes on (EXAM-10); what an update in between did to its answers is said at once (UC-09, examPin.ts). */
+const Resumed = ({ dropped, unknown }: { dropped: number; unknown: boolean }) => (
+  <p className="exam-resumed" role="status" lang="fi">Jatkat keskeytynyttä harjoitusta. Vastauksesi on tallennettu.
+    {dropped > 0 && <> {dropped === 1 ? "Yksi tehtävä on muuttunut tauon aikana, joten sen vanha vastaus on poistettu." : `Tauon aikana ${dropped} tehtävää on muuttunut, joten niiden vanhat vastaukset on poistettu.`}</>}
+    {unknown && <> Harjoitus on aloitettu sovelluksen vanhemmassa versiossa. Tarkista vastauksesi, jos voit palata niihin.</>}</p>
+);
+
 const RESULTS_OPEN = 15;
 /**
  * The results (EXAM-09, EXAM-PILLAR-06, TZ-EXAM-16/19, AC-20): points per part, weak spots, what to improve; then the
@@ -305,6 +313,7 @@ const RESULTS_OPEN = 15;
 function ExamResults({ items, session, repository, voiceStore, heading, error, busy, onImprove, onWords, onHome, onNew, onUnverified }: { items: ExamItem[]; session: ExamSession; repository: ExamRepository; voiceStore: VoiceStore;
   heading: RefObject<HTMLHeadingElement | null>; error: string | null; busy: boolean; onImprove?: (skill: ExamSkill, kinds: readonly string[]) => void; onWords?: () => void; onHome: () => void; onNew: () => void; onUnverified: (itemId: string) => void }) {
   const r = useMemo(() => scoreAttempt(items, session), [items, session]);
+  const dropped = new Set((taskPinOf(session)?.dropped ?? []).filter(id => !(session.answers[id] ?? "").trim() && items.some(i => i.id === id)));
   const used = profileById(session.profileId);
   const newRehearsal = useRef<HTMLButtonElement>(null);
   const [history, setHistory] = useState<ExamHistoryRecord[] | null>(null);
@@ -344,6 +353,9 @@ function ExamResults({ items, session, repository, voiceStore, heading, error, b
       </ExamReport>
       <h2>Відповіді по завданнях</h2>
       {r.details.some(d => d.status === "unheard") && <p className="muted" data-testid="exam-unheard-note">Не враховано — відповіді на аудіювання, коли запис на цьому пристрої так і не прозвучав. Без прослуховування вони не показують розуміння, тому не входять у бали; ключ нижче — для розбору.</p>}
+      {r.details.some(d => d.status === "changed") && <p className="muted" data-testid="exam-changed-note">Після цієї симуляції деякі питання оновлено. Твій вибір стосувався давнішого тексту, тому тут його не показано й не враховано. Бали того дня збережено: «Мій прогрес» → «Симуляції».</p>}
+      {dropped.size > 0 && <p className="muted" data-testid="exam-dropped-note">Поки симуляція стояла на паузі, деякі питання оновлено. Твій давніший вибір у них прибрано, щоб не показати відповідь, якої не було.</p>}
+      {tasksUnknown(session, items) && <p className="muted" data-testid="exam-unknown-note">Цю симуляцію розпочато в давнішій версії застосунку. Якщо відтоді якесь питання змінили, показана тут відповідь на нього може відрізнятися від твоєї.</p>}
       {marksError && <p className="feedback error" role="alert">Твою перевірку не збережено ({marksError}). Вона лишилася на екрані; познач ще раз, щоб спробувати знову.</p>}
       {/* Grouped like the attempt itself: by part, and inside reading/listening by its text or recording, so a learner
           reviewing a mistake knows which part and which text it came from (the points above name the same parts). */}
@@ -363,7 +375,8 @@ function ExamResults({ items, session, repository, voiceStore, heading, error, b
                   const key = shown(d.correct), mine = d.status === "incorrect" || d.status === "unheard" ? shown(session.answers[d.id]) : null;
                   const points = d.status === "ungraded" ? checkPoints(it) : [];
                   return <li key={d.id}>{it.line && <HeardLine line={it.line} />}<span className="as-written" lang="fi">{it.prompt}</span><br />
-                    <strong>{{ correct: "Правильно", incorrect: "Неправильно", ungraded: "Без ключа", unanswered: "Без відповіді", unheard: "Не враховано" }[d.status]}</strong>
+                    <strong>{{ correct: "Правильно", incorrect: "Неправильно", ungraded: "Без ключа", unanswered: "Без відповіді", unheard: "Не враховано", changed: "Не враховано" }[d.status]}</strong>
+                    {(d.status === "changed" || dropped.has(d.id)) && <> · питання змінилося</>}
                     {d.problem && <> · {UNHEARD_UK[d.problem]}</>}
                     {/* After the submission a wrong answer names the learner's own choice next to the key (a bare key read as «which one did I pick?»). */}
                     {mine && <> · твоя відповідь: <span lang="fi">{mine}</span></>}
@@ -372,7 +385,7 @@ function ExamResults({ items, session, repository, voiceStore, heading, error, b
                     {d.status === "ungraded" && (it.skill === "reading" || it.skill === "listening") && exampleAnswerFor(d.id) &&
                       <> · приклад відповіді: <span lang="fi" data-testid="exam-example">{exampleAnswerFor(d.id)}</span></>}
                     {/* Why the key is the key: beside every answer that was not right; a right one has its place in the review below. */}
-                    {d.status !== "correct" && reviewNote(session, examReviewNotes, d.id) &&
+                    {d.status !== "correct" && d.status !== "changed" && reviewNote(session, examReviewNotes, d.id) &&
                       <><br /><span className="muted" data-testid="exam-why">{reviewNote(session, examReviewNotes, d.id)!.why_uk}</span></>}
                     {/* An open answer (writing, a typed speaking plan, a short reading answer) can be read again after the finish —
                         the learner's own words, never a model or a mark. */}

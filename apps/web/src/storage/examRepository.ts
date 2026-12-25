@@ -15,7 +15,7 @@ export interface ExamHistoryRecord {
   sessionId: string; blueprintId: string; contentVersion: string; skills: ExamSkill[] | null;
   startedAt: string; finishedAt: string; timeLimitMinutes: number;
   /** `unheard` (R11-13, only when some): listening answers not counted — the recording never sounded on the device. */
-  bySkill: Record<ExamSkill, { correct: number; objective: number; ungraded: number; unanswered: number; unheard?: number }>;
+  bySkill: Record<ExamSkill, { correct: number; objective: number; ungraded: number; unanswered: number; unheard?: number; changed?: number }>;
   /** TZ-EXAM-02: profile id + content hash the attempt ran on (absent for attempts before profiles existed). */
   profileId?: string; profileHash?: string;
   /** The learner's own check of the answers without a key, made after the finish (examReport.ts); never a mark. */

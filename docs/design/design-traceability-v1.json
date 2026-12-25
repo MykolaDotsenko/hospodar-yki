@@ -1283,7 +1283,7 @@
           "contains": "audio controls fit panels and media has no automatic sound on page render"
         }
       ],
-      "gap": "Quiet by default enforced; separate controls arrive with audio",
+      "gap": "Quiet by default enforced; there is no sound or music channel in the app, so there is nothing to control separately (SENS-10 and SENS-11 are not built).",
       "plan": "G2-c part 2 (audio, diagnostics, 4 skills, progress)"
     },
     {
@@ -1421,9 +1421,17 @@
         {
           "file": "apps/web/e2e/listening.spec.ts",
           "contains": "IV-REQ-04: learner-started audio first; no text or key before answering; keys then transcript+subtitles; scored"
+        },
+        {
+          "file": "apps/web/e2e/listening.spec.ts",
+          "contains": "listening in parts (UIO-02): chosen before the first answer"
+        },
+        {
+          "file": "packages/domain/test/listening.test.ts",
+          "contains": "parts: cut only at subtitle cue ends, in the order of the recording"
         }
       ],
-      "gap": "Captions after submit done; questions at semantic media boundaries need segment-aligned items"
+      "gap": "Captions come after the answers. Questions at the end of a meaningful part exist in «Частинами» (UIO-02), chosen by the learner; the boundaries come from the subtitles and the pauses, not from a person."
     },
     {
       "id": "MULTI-05",
@@ -1972,9 +1980,17 @@
         {
           "file": "apps/web/e2e/listening.spec.ts",
           "contains": "IV-REQ-04: learner-started audio first; no text or key before answering; keys then transcript+subtitles; scored"
+        },
+        {
+          "file": "apps/web/e2e/listening.spec.ts",
+          "contains": "listening in parts (UIO-02): chosen before the first answer"
+        },
+        {
+          "file": "packages/domain/test/listening.test.ts",
+          "contains": "parts: cut only at subtitle cue ends, in the order of the recording"
         }
       ],
-      "gap": "Questions come after the whole recording; no verified meaningful segments with a question between them (see UIO-02)."
+      "gap": "«Частинами» (since 22.12.2026) stops a LEARN recording at the end of a part and asks about what was just heard; it is the learner's choice, not the default, and stands only where the subtitles allow an honest cut. The parts are shorter than 2–5 minutes, because the recordings are."
     },
     {
       "id": "COG-04",
@@ -1993,9 +2009,17 @@
         {
           "file": "apps/web/e2e/media.spec.ts",
           "contains": "open recordings (COG-04): easiest first, dialect samples as their own group after them"
+        },
+        {
+          "file": "apps/web/e2e/listening.spec.ts",
+          "contains": "listening in parts (UIO-02): chosen before the first answer"
+        },
+        {
+          "file": "packages/domain/test/listening.test.ts",
+          "contains": "parts: cut only at subtitle cue ends, in the order of the recording"
         }
       ],
-      "gap": "Listening asks gist→detail after the full clip. In the media library every open recording now has a task (a gist note for talk, «repeat aloud» for a short phrase) and is listed easiest first with dialect samples as their own group; notes stay ungraded; no between-fragment questions."
+      "gap": "Gist first, then detail; between-part questions stand in «Частинами» (UIO-02) for LEARN recordings and the three open-licence videos, when the learner chooses it. In the media library every open recording has one task and is listed easiest first; notes stay ungraded, and there are no questions between its fragments."
     },
     {
       "id": "COG-05",
@@ -6252,8 +6276,18 @@
       "id": "MOT-18",
       "source": "research/gameplay/02-r08-motivation-autonomy-habits-2026-10.md",
       "summary": "Separate production PR with Web+Android QA, migration, S2 copy, rollback",
-      "status": "NOT_YET",
-      "plan": "No motivation/plan feature exists in apps/web (only the isolated reference app/r08-motivation-core.mjs)."
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "file": "apps/web/e2e/session-plan.spec.ts",
+          "contains": "manual choice: a chosen skill that does not fit the time is said honestly"
+        },
+        {
+          "file": "packages/domain/test/goals.test.ts",
+          "contains": "goals prefer their places among equals in the session plan, with a visible reason"
+        }
+      ],
+      "gap": "The web app has a 10/20/30-minute plan with reasons and manual choice, real-life goals and a plan up to the exam day, each tested in browsers and proofread by the AI language editor. Not built: the if-then plan with a personal cue; Android."
     },
     {
       "id": "CURATED-01",
@@ -7191,6 +7225,10 @@
         {
           "file": "apps/web/e2e/step-focus.spec.ts",
           "contains": "EXAM rehearsal keeps the focus with the learner's work: a thinking pause does not stop the typing and a choice low on a long task does not throw it back to its top"
+        },
+        {
+          "file": "apps/web/src/exam/examMachine.test.ts",
+          "contains": "UC-09: an app update between two visits never puts an answer beside another option"
         }
       ]
     },
@@ -10707,9 +10745,13 @@
         {
           "file": "apps/web/e2e/exam-prep.spec.ts",
           "contains": "after a rehearsal: LEARN review per skill, the next rehearsal defaults to an UNSEEN set, a repeat is named as one, day 14 offers the re-check"
+        },
+        {
+          "file": "packages/domain/test/exam-pin.test.ts",
+          "contains": "nothing changed: the very same session comes back, so nothing is saved"
         }
       ],
-      "gap": "Content version and per-skill metrics recorded; repeats of familiar sets are labelled; tasks repeat once the two mini sets are used; never a YKI prediction."
+      "gap": "Content version and per-skill metrics recorded; repeats of familiar sets are labelled; tasks repeat only when all eighteen sets are used; never a YKI prediction."
     },
     {
       "id": "AC-22",
@@ -12567,9 +12609,21 @@
         {
           "file": "apps/web/src/storage/learnerRepository.test.ts",
           "contains": "a v1 database opened by the v2 schema keeps its learner row"
+        },
+        {
+          "file": "packages/domain/test/exam-pin.test.ts",
+          "contains": "a choice whose question changed is taken out of a running attempt, never shown as another option; own texts and other choices stay"
+        },
+        {
+          "file": "packages/domain/test/exam-pin.test.ts",
+          "contains": "a finished attempt is not rewritten: the changed choice is not counted as right or wrong and has no key beside it"
+        },
+        {
+          "file": "apps/web/e2e/exam-prep.spec.ts",
+          "contains": "UC-09: an update between two visits never shows an answer the learner did not give"
         }
       ],
-      "gap": "No content-version pinning per attempt in apps/web."
+      "gap": "Since 25.12.2026 a simulation keeps a stamp of every question and its options: a choice whose question was reworded is taken out of a running attempt or left out of finished results, and said so; LEARN drafts were already tied to a content hash. The old wording itself is not kept, so it cannot be shown again; an attempt from before the stamps only says that it cannot know. No update of a packaged app is tested."
     },
     {
       "id": "UC-10",
@@ -14974,8 +15028,17 @@
       "id": "E07-G01",
       "source": "research/yki/e07-writing-editor-evidence-2026-10.json",
       "summary": "Three historical writing families covered by original, licensed, S2-reviewed Finnish tasks (not copied official items)",
-      "status": "NOT_YET",
-      "plan": "List the exam-only writing tasks by family (informal, formal, opinion) with a test; proofread by the AI language editor, no teacher review."
+      "status": "ENFORCED",
+      "evidence": [
+        {
+          "file": "apps/web/src/content/examForms.test.ts",
+          "contains": "exam coverage offered to the learner: all sets together reach 13 of 13 task families and 9 of 9 topics"
+        },
+        {
+          "file": "packages/domain/test/exam-coverage.test.ts",
+          "contains": "exam coverage: a form that claims to be a full exam is refused with every missing family, topic or function"
+        }
+      ]
     },
     {
       "id": "E07-G02",
