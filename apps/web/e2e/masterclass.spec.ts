@@ -72,8 +72,8 @@ test("masterclass (CURATED-09): own answers first; key, better version and model
 
   await page.goto("./");
   await page.getByRole("button", { name: "Мій прогрес" }).click();
-  await expect(page.locator(".skill-lines li", { hasText: "Читання" })).toContainText("1 з 2 перевірених відповідей правильні");
-  await expect(page.locator(".skill-lines li").filter({ has: page.locator("strong", { hasText: /^Письмо$/ }) })).toContainText("3 без оцінки");
+  await expect(page.getByTestId("skill-totals").locator("> li", { hasText: "Читання" })).toContainText("1 з 2 перевірених відповідей правильні");
+  await expect(page.getByTestId("skill-totals").locator("> li").filter({ has: page.locator("strong", { hasText: /^Письмо$/ }) })).toContainText("3 без оцінки");
 });
 
 test("a masterclass done again is practice: its two questions are no new first answers and the reading count stays the first run (LE-01)", async ({ page }) => {
@@ -101,7 +101,7 @@ test("a masterclass done again is practice: its two questions are no new first a
   const readingLine = async () => {
     await page.goto("./");
     await page.getByRole("button", { name: "Мій прогрес" }).click();
-    return page.locator(".skill-lines li").filter({ has: page.locator("strong", { hasText: /^Читання$/ }) });
+    return page.getByTestId("skill-totals").locator("> li").filter({ has: page.locator("strong", { hasText: /^Читання$/ }) });
   };
   expect(await runLesson()).toContain("Правильно з першої спроби");
   await expect(page.getByText(/Два питання до тексту зараховано як читання/)).toBeVisible();

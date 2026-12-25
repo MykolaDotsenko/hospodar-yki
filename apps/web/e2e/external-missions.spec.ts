@@ -31,7 +31,7 @@ test("external mission (CURATED-09): the publisher's audio index first; own word
   await expect(page.getByTestId("ext-later")).toBeVisible();
   await page.goto("./");
   await page.getByRole("button", { name: "Мій прогрес" }).click();
-  await expect(page.locator(".skill-lines li", { hasText: "Аудіювання" })).toContainText("1 без оцінки");
+  await expect(page.getByTestId("skill-totals").locator("> li", { hasText: "Аудіювання" })).toContainText("1 без оцінки");
 });
 
 test("video mission (CURATED-10): a YouTube video in its life place — opened only as a link, own answer about what was heard first, self-check after, a new situation without the video, a recall in a week; nothing scored", async ({ page }) => {
@@ -105,7 +105,7 @@ test("external mission (CURATED-09): a track that cannot be found ends the missi
   await expect(page.getByTestId("ext-not-found")).toContainText("нічого не збережено");
   await page.goto("./");
   await page.getByRole("button", { name: "Мій прогрес" }).click();
-  await expect(page.locator(".skill-lines li", { hasText: "Аудіювання" })).not.toContainText("без оцінки");
+  await expect(page.getByTestId("skill-totals").locator("> li", { hasText: "Аудіювання" })).not.toContainText("без оцінки");
 });
 
 test("external missions in their places (docs/29 queue 10): a place lists its source missions; one opens straight into that mission; a done mission says so in its place", async ({ page }) => {
@@ -248,7 +248,7 @@ test("external recall (spaced retrieval, MEM-01): on the day the task names, the
   await page.reload();
   await expect(page.getByRole("button", { name: /Відпові(сти|дай) з пам'яті/ })).toHaveCount(0);
   await page.getByRole("button", { name: "Мій прогрес" }).click();
-  await expect(page.locator(".skill-lines li", { hasText: "Говоріння" })).toContainText("2 без оцінки");
+  await expect(page.getByTestId("skill-totals").locator("> li", { hasText: "Говоріння" })).toContainText("2 без оцінки");
 });
 
 test("external recall in «План заняття»: the review block names it after grammar; «Почати» opens the recall itself; saving it marks the block done", async ({ page }) => {

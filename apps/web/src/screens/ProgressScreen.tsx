@@ -147,7 +147,7 @@ export function ProgressScreen({ state, examRepository, onHome, onLearn, onPract
             {formResults.map(r => <li key={`${r.family}-${r.day}`} data-testid="form-check-result">{familyInfo(r.family).title_uk}, день {r.day}: {r.correct} з {r.of} нових речень правильно з першої спроби</li>)}
           </ul>
           <h2>Чотири навички</h2>
-          <ul className="skill-lines">
+          <ul className="skill-lines" data-testid="skill-totals">
             {SKILLS.map(s => {
               // Every answer this device knows, not only the last HISTORY_LIMIT (MOT-04): the archive keeps first outcomes.
               const t = totals[s.id];

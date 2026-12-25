@@ -182,7 +182,7 @@ test("MOT-04 progress counts every known answer: after the answers left the rece
   const lines = async () => {
     await page.goto("./");
     await page.getByRole("button", { name: "Мій прогрес" }).click();
-    const line = (name: string) => page.locator(".skill-lines > li").filter({ has: page.locator("strong", { hasText: new RegExp(`^${name}$`) }) });
+    const line = (name: string) => page.getByTestId("skill-totals").locator("> li").filter({ has: page.locator("strong", { hasText: new RegExp(`^${name}$`) }) });
     return { reading: await line("Читання").innerText(), writing: await line("Письмо").innerText(),
       map: await page.getByTestId("yki-map-summary").innerText() };
   };

@@ -85,9 +85,9 @@ test("Diagnostic v9: independent answers, text, self-check and skill-evidence ar
   await expect(page.getByRole("heading", { name: "Читання" })).toBeVisible();
   await page.getByRole("button", { name: "Зберегти та вийти" }).click();
   await page.getByRole("button", { name: "Мій прогрес" }).click();
-  await expect(page.locator(".skill-lines li").filter({ has: page.locator("strong", { hasText: /^Аудіювання$/ }) })).toContainText("4 з 4 перевірених відповідей правильні");
-  await expect(page.locator(".skill-lines li").filter({ has: page.locator("strong", { hasText: /^Письмо$/ }) })).toContainText("1 без оцінки");
-  await expect(page.locator(".skill-lines li").filter({ has: page.locator("strong", { hasText: /^Говоріння$/ }) })).toContainText("1 без оцінки");
+  await expect(page.getByTestId("skill-totals").locator("> li").filter({ has: page.locator("strong", { hasText: /^Аудіювання$/ }) })).toContainText("4 з 4 перевірених відповідей правильні");
+  await expect(page.getByTestId("skill-totals").locator("> li").filter({ has: page.locator("strong", { hasText: /^Письмо$/ }) })).toContainText("1 без оцінки");
+  await expect(page.getByTestId("skill-totals").locator("> li").filter({ has: page.locator("strong", { hasText: /^Говоріння$/ }) })).toContainText("1 без оцінки");
 });
 
 test("Diagnostic self-check: ticks given in one quick burst all stay ticked, are saved, survive a reload and the summary names none as missing", async ({ page }) => {
@@ -145,7 +145,7 @@ test("Diagnostic: no discard once the reading keys are shown; «ще раз» re
   const readingLine = async () => {
     await page.goto("./");
     await page.getByRole("button", { name: "Мій прогрес" }).click();
-    return page.locator(".skill-lines li").filter({ has: page.locator("strong", { hasText: /^Читання$/ }) });
+    return page.getByTestId("skill-totals").locator("> li").filter({ has: page.locator("strong", { hasText: /^Читання$/ }) });
   };
   await start(page);
   await expect(page.getByTestId("dg-repeat")).toHaveCount(0);
@@ -268,6 +268,6 @@ test("Diagnostic: injected IDB quota abort rolls back evidence AND phase; reload
   await expect(page.getByRole("heading", { name: "Письмо" })).toBeVisible();
   await page.getByRole("button", { name: "Зберегти та вийти" }).click();
   await page.getByRole("button", { name: "Мій прогрес" }).click();
-  const listening = page.locator(".skill-lines li").filter({ has: page.locator("strong", { hasText: /^Аудіювання$/ }) });
+  const listening = page.getByTestId("skill-totals").locator("> li").filter({ has: page.locator("strong", { hasText: /^Аудіювання$/ }) });
   await expect(listening).toContainText("4 з 4 перевірених відповідей правильні; 0 без оцінки");   // once: the aborted write left nothing
 });

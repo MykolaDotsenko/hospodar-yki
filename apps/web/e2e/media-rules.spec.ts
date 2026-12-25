@@ -41,7 +41,7 @@ async function answerLesson(page: Page) {
 const listeningLine = async (page: Page) => {
   await page.goto("./");
   await page.getByRole("button", { name: "Мій прогрес" }).click();
-  return page.locator(".skill-lines li", { hasText: "Аудіювання" });
+  return page.getByTestId("skill-totals").locator("> li", { hasText: "Аудіювання" });
 };
 
 test("media rules · LEARN listening: quiet until started; a slower speed from outside the app waits at 1× until the help is saved; then ungraded", async ({ page }) => {
