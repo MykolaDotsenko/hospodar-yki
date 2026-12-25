@@ -196,6 +196,7 @@ test("the own 30 seconds: they start with the learner's own tap, end with a calm
 });
 
 test("set phrases marked while looking back return the next day: asked from the meaning, compared by the learner, used in an own situation; ungraded", async ({ page }) => {
+  test.setTimeout(75_000);                                                                            // a whole series and the next day: 11 s alone, 28 s measured on a machine shared by ten runs
   await page.clock.install({ time: new Date("2026-12-22T09:00:00") });
   await openSeries(page);
   await page.getByLabel(/Письмово/).check();
