@@ -71,7 +71,7 @@ class OddTake(ValueError):
 
 
 def render(bank: LineBank, line: dict, said: str, tmp: pathlib.Path, takes: int = 5) -> dict:
-    """One recording. An odd take is thrown away and made again; a line that stays odd stops the run."""
+    """One recording. An odd take is thrown away and made again; a line that stays odd gets no recording and fails the run."""
     for left in range(takes - 1, -1, -1):
         try:
             return one_take(bank, line, said, tmp)
@@ -161,7 +161,9 @@ def main(bank: LineBank, argv: list[str]) -> int:
     all_lines, forms = load_inputs(bank)
     old = {r["key"]: r for r in json.loads(bank.manifest.read_text(encoding="utf-8"))["items"]} if bank.manifest.is_file() else {}
 
-    def row(line: dict, said: str) -> tuple[dict, bool]:
+    odd: list[str] = []
+
+    def row(line: dict, said: str) -> tuple[dict | None, bool]:
         r = old.get(line["key"])
         target = bank.out / line["file"]
         fresh = r and target.is_file() and r.get("text_sha256") == sha(line["text_fi"]) and r.get("spoken_sha256") == sha(said) \
@@ -169,12 +171,16 @@ def main(bank: LineBank, argv: list[str]) -> int:
         if fresh:
             return r, False
         with tempfile.TemporaryDirectory() as t:
-            return render(bank, line, said, pathlib.Path(t)), True
+            try:
+                return render(bank, line, said, pathlib.Path(t)), True
+            except OddTake as e:                                           # the other lines are still written down: hours of takes are not lost
+                odd.append(str(e))
+                return None, False
 
     todo = [(x, spoken(x, forms)) for x in all_lines]                       # every line can be said before the first one is rendered
     with ThreadPoolExecutor(max_workers=3) as pool:                        # each line is its own piper process; the order of the rows stays
         done = list(pool.map(lambda x: row(*x), todo))
-    rows, rendered = [r for r, _ in done], sum(new for _, new in done)
+    rows, rendered = [r for r, _ in done if r], sum(new for _, new in done)
     for stale in {p.name for p in bank.out.glob("*.ogg")} - {pathlib.Path(r["path"]).name for r in rows}:
         (bank.out / stale).unlink()
     manifest = {
@@ -204,4 +210,6 @@ def main(bank: LineBank, argv: list[str]) -> int:
     LIBRARY.write_text(json.dumps(lib, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"done: {rendered} rendered, {len(rows)} {bank.noun}, {manifest['total_seconds']:.0f} s, {manifest['total_bytes'] / 1e6:.2f} MB, "
           f"{len(lib['entries'])} audio files in the library")
-    return 0
+    for e in odd:
+        print("FAIL:", e)
+    return 1 if odd else 0

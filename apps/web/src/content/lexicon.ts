@@ -112,7 +112,7 @@ export const themeVocabulary = (place: PlaceId, parts: readonly ThemePart[]): Le
 export const linkWords = (group: LinkGroup): LexiconEntry[] => themeItems.filter(i => i.group === group).map(themeEntry);
 
 /**
- * «Базові слова»: the most frequent words of Finnish that no set above holds, in six groups by frequency. Met in a quick
+ * «Базові слова»: the most frequent words of Finnish that no set above holds, in twelve groups by frequency. Met in a quick
  * check of their own (domain coreWords.ts, screens/CoreWords.tsx); looked up like every other word.
  */
 export const coreItems: readonly CoreWordItem[] = learnerPool((coreBank as unknown as { items: CoreWordItem[] }).items);
@@ -174,12 +174,17 @@ const byForm = new Map<string, LexiconEntry>();
 for (const e of [...objects, ...themed, ...photos, ...phrases, ...verbs, ...instructions, ...core, ...texts]) for (const k of [wordKey(e.form), wordKey(e.fi)]) if (!byForm.has(k)) byForm.set(k, e);
 // The learned forms of a theme or core word lead to it too («varasin» → varata) — except forms that are more often another word.
 const OTHER_WORD = new Set(["tilaan", "korvaan", "mittaan", "vastaan", "tuuli", "tanssin", "tuen", "ilman", "kohtaan", "suhteen", "osaan", "osaa", "tapaan", "kannan", "seuraa",
-  "eli", "määrään", "alan", "tuon", "varaan", "kuvaan", "suuntaa", "haittaa", "kulua", "juhlia", "kutsun", "kutsua", "selviä", "sopivan", "neuvon", "tarpeen", "vuokraa"]);
+  "eli", "määrään", "alan", "tuon", "varaan", "kuvaan", "suuntaa", "haittaa", "kulua", "juhlia", "kutsun", "kutsua", "selviä", "sopivan", "neuvon", "tarpeen", "vuokraa", "satoja", "valokuvaan"]);
 for (const [i, entry] of [...themeItems.map(i => [i, themeEntry(i)] as const), ...coreItems.map(i => [i, coreEntry(i)] as const)])
   for (const f of (i.forms_fi ?? "").split(", ")) if (f && !OTHER_WORD.has(f) && !byForm.has(wordKey(f))) byForm.set(wordKey(f), entry);
 
 /** The entry of exactly this word or form, or null. */
 export const lookUp = (fi: string): LexiconEntry | null => byForm.get(wordKey(fi)) ?? null;
+/** Forms that in a running text are more often a form of another word: «voi» is hardly ever butter, «jää» seldom ice. */
+const IN_TEXT: Readonly<Record<string, string>> = { voi: "voida", "jää": "jäädä", palaa: "palata", muisti: "muistaa", usko: "uskoa", "lähde": "lähteä", soitin: "soittaa", laskin: "laskea",
+  vaivaa: "vaivata", seuraa: "seurata", haittaa: "haitata", palkkaa: "palkka", roskaa: "roska", "jään": "jäädä", muistin: "muistaa", halua: "haluta", rakasta: "rakastaa", lihasta: "liha" };
+/** The entry of a word met in a text: what is typed on purpose stays the word itself (lookUp), what is tapped is the likelier one. */
+export const lookUpMet = (word: string): LexiconEntry | null => lookUp(IN_TEXT[wordKey(word)] ?? word);
 /** The words of the exam day: a document, the time and the registration are taught in other sets already; the rest is the group «day». */
 const DAY_KNOWN = ["henkilöllisyystodistus", "voimassa", "ajoissa", "myöhästyä", "ilmoittautua", "perua"];
 export const examDayWords = (): { before: LexiconEntry[]; there: LexiconEntry[] } => ({ before: DAY_KNOWN.map(lookUp).filter(e => e !== null), there: instructionWords("day") });

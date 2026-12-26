@@ -3,7 +3,11 @@ import { CORE_GROUPS, CORE_ROUND, markAt, newOwnWord, PLACE_IDS, validOwnWord, w
 import { examBlueprints, itemsFor } from "./exam.ts";
 import exam from "../../../../learning/exercises/b1/exam-patterns/mini-rehearsals-v1.json";
 import newsWords from "../../../../knowledge/dictionaries/b1/frequency/yle-news-top10000-v1.1.1.tsv?raw";
-import { coreEntry, coreItems, entryInput, examDayWords, instructionWords, lexicon, linkWords, lookUp, MARKS, suggest, THEME_WORDS, themeVocabulary, themeWords, THINGS, wordGrammar } from "./lexicon.ts";
+// @ts-expect-error Node only: the word lists are files of their own, not part of the bundle
+import { readFileSync } from "node:fs";
+import { FinnishLexicon } from "@hospodar/domain/finnish";
+import theme from "../../../../knowledge/dictionaries/b1/theme-words-v1.json";
+import { coreEntry, coreItems, entryInput, examDayWords, instructionWords, lexicon, linkWords, lookUp, lookUpMet, MARKS, suggest, THEME_WORDS, themeVocabulary, themeWords, THINGS, wordGrammar } from "./lexicon.ts";
 import { isThingPhoto, photoOf, pictures, wordPhotos } from "./media.ts";
 
 const NOW = new Date("2026-12-23T10:00:00");
@@ -70,11 +74,24 @@ describe("the app's own words for «Мій словник»", () => {
     const common = new Set(newsWords.split("\n").slice(1).map(l => l.split("\t")[0]!.toLowerCase()));
     // Useful in these themes though the news list lacks them: compounds of everyday services, and fixed forms of common words.
     const rare = new Set(["takuuvuokra", "huoltoyhtiö", "tilava", "kalustettu", "lähistöllä", "veloittaa", "asiakaspalvelija", "eräpäivä", "maksutapa", "noutopiste", "loppuunmyyty",
-      "asiantunteva", "voimassa", "saatavilla", "osallistumismaksu", "matkatavarat", "myöhässä", "raskaana", "esihenkilö", "työpaikkailmoitus", "töissä", "uusiutuva", "vaalit", "vapaaehtoistyö", "eikä"]);
+      "asiantunteva", "voimassa", "saatavilla", "osallistumismaksu", "matkatavarat", "myöhässä", "raskaana", "esihenkilö", "työpaikkailmoitus", "töissä", "uusiutuva", "vaalit", "vapaaehtoistyö", "eikä",
+      // everyday words of home, shops, travel, health and work, and words that are seldom news
+      "juuret", "vanhemmat", "avulias", "kaksoset", "kateellinen", "huumorintaju", "avoliitto", "puhelias", "siviilisääty", "itsepäinen", "eronnut", "roskat", "tiskata",
+      "ovikello", "imuroida", "omistusasunto", "saunavuoro", "muuttolaatikko", "putkimies", "tukossa", "meluisa", "pyykkitupa", "kuivausrumpu", "jätehuone",
+      "järjestyssäännöt", "pohjakerros", "ovikoodi", "näköala", "kotivakuutus", "sähkömies", "vuokralla", "henkilötiedot", "gluteeniton", "jälkiruoka", "suolainen", "jauhot",
+      "hapan", "toimitusaika", "ostoslista", "jauheliha", "tilinumero", "maksukortti", "tallettaa", "tilisiirto", "pankkitunnukset", "sovituskoppi", "reklamaatio",
+      "postinumero", "vuoronumero", "kotiinkuljetus", "pakaste", "kasvissyöjä", "laktoositon", "käsityöt", "kansallispuku", "viihdyttävä", "retkeillä", "marjastaa",
+      "suoratoisto", "ulkomaat", "vasemmalle", "oikealle", "kertalippu", "edestakaisin", "käytäväpaikka", "kyydissä", "lähtöportti", "käsimatkatavarat", "menolippu",
+      "meno-paluulippu", "kausilippu", "lipuntarkastaja", "ikkunapaikka", "kävelymatka", "matkavakuutus", "kaukojuna", "ulkomailla", "pyörtyä", "särkylääke", "nuha",
+      "huimata", "lihoa", "oksentaa", "ihottuma", "kutista", "kuntoilla", "vatsakipu", "hammassärky", "kurkkukipu", "röntgenkuva", "laastari", "stressaantunut", "tarttuva",
+      "yövuoro", "irtisanominen", "kirjanpitäjä", "ruokatauko", "ansioluettelo", "vuosiloma", "sijaisuus", "palkallinen", "työtodistus", "vuorotyö", "palkkalaskelma",
+      "tuntipalkka", "verokortti", "työttömyysraha", "oppisopimus", "perehdytys", "työvaatteet", "toiminimi", "vastuuhenkilö", "kehityskeskustelu", "suosittelija",
+      "kokoaikainen", "kasvimaa", "paleltua", "pantti", "loska", "kertakäyttöinen", "ihmisoikeudet", "jäsenmaksu", "kotoutua", "suvaitsevainen", "uskonnonvapaus",
+      "kotoutuminen", "vanhempainilta", "mielipidekirjoitus"]);
     const links = (["because", "contrast", "add", "time", "attitude"] as const).map(linkWords), all: typeof lexicon[number][] = links.flat();
     for (const p of PLACE_IDS) {
       const verbs = themeVocabulary(p, ["verb"]), nouns = themeVocabulary(p, ["noun"]), rest = themeVocabulary(p, ["adjective", "adverb"]);
-      expect([verbs.length >= 10, nouns.length >= 10, rest.length >= 5, verbs.length + nouns.length + rest.length >= 30], p).toEqual([true, true, true, true]);
+      expect([verbs.length >= 10, nouns.length >= 10, rest.length >= 5, verbs.length + nouns.length + rest.length >= 90], p).toEqual([true, true, true, true]);
       for (const v of verbs) expect(wordGrammar(v.fi)?.forms, v.fi).toMatch(/^(minä \S+ · hän \S+|\S+ · \S+) · on \S+$/u);   // the stem in three forms; «sataa» names no person
       for (const w of [...nouns, ...rest.filter(e => wordGrammar(e.fi)?.forms)]) expect(wordGrammar(w.fi)?.forms, w.fi).toMatch(/\S+ · \S+/u);
       all.push(...verbs, ...nouns, ...rest);
@@ -110,11 +127,11 @@ describe("the app's own words for «Мій словник»", () => {
     expect(day.there.map(e => e.fi)).toEqual(expect.arrayContaining(["valvoja", "testipaikka", "kielletty", "todistus"]));
   });
 
-  it("the core words (R8-16) are common words no other set has: a sentence with a translation, the forms a verb needs, six groups by frequency, no simulator text", () => {
+  it("the core words (R8-16) are common words no other set has: a sentence with a translation, the forms a verb needs, twelve groups by frequency, no simulator text", () => {
     const rank = new Map(newsWords.split("\n").slice(1).map((l, i) => [l.split("\t")[0]!.toLowerCase(), i] as const));
     const others = new Set(lexicon.filter(e => !e.ref.startsWith("cw-") && [THINGS, THEME_WORDS, "Слова завдань"].includes(e.from)).map(e => wordKey(e.fi)));
     const tasks = examBlueprints.flatMap(b => itemsFor(b.id)).flatMap(i => [i.prompt, i.passage ?? ""]).join(" ");
-    expect(coreItems.length).toBeGreaterThanOrEqual(700);
+    expect(coreItems.length).toBeGreaterThanOrEqual(1300);
     expect(new Set(coreItems.map(i => wordKey(i.word_fi))).size).toBe(coreItems.length);
     expect(new Set(coreItems.map(i => i.sentence_fi)).size).toBe(coreItems.length);
     for (const i of coreItems) {
@@ -125,12 +142,39 @@ describe("the app's own words for «Мій словник»", () => {
       expect([i.meaning_uk, i.sentence_uk].every(t => /\p{Script=Cyrillic}/u.test(t) && !/[ыэъё]/iu.test(t)), i.word_fi).toBe(true);
       if (i.sentence_fi.split(/\s+/).length > 2) expect(tasks, i.word_fi).not.toContain(i.sentence_fi);   // «Kiitos avusta!» belongs to everyone
       if (i.pos === "verb") expect(wordGrammar(i.word_fi)?.forms, i.word_fi).toMatch(/^(minä \S+ · hän \S+|\S+ · \S+) · on \S+$/u);
-      else if (["noun", "adjective"].includes(i.pos) && !["viime", "eri", "kyse"].includes(i.word_fi)) expect(wordGrammar(i.word_fi)?.forms, i.word_fi).toMatch(/\S/u);
+      else if (["noun", "adjective"].includes(i.pos) && !["viime", "eri", "kyse", "ensi", "kunnon"].includes(i.word_fi)) expect(wordGrammar(i.word_fi)?.forms, i.word_fi).toMatch(/\S/u);
     }
     // the groups are ordered: the first is made of clearly more frequent words than the last, and each lasts several rounds
     const middle = (g: number) => { const r = coreItems.filter(i => i.group === g).map(i => rank.get(i.word_fi) ?? 10_000).sort((a, b) => a - b); return r[Math.floor(r.length / 2)]!; };
     for (const g of CORE_GROUPS) expect(coreItems.filter(i => i.group === g).length, String(g)).toBeGreaterThanOrEqual(CORE_ROUND * 5);
     expect(middle(1)).toBeLessThan(middle(6));
+    expect(middle(6)).toBeLessThan(middle(12));
     expect(lookUp("kertoi")).toMatchObject({ fi: "kertoa", from: "Базові слова" });      // caught in a text in one of its forms
+  });
+
+  it("every form shown with a word is the one Kotus inflection gives (R8-16): a wrong stem or plural never reaches the learner", { timeout: 30_000 }, () => {
+    const read = (f: string) => JSON.parse(readFileSync(new URL(`../../../../knowledge/dictionaries/fi/${f}`, import.meta.url), "utf8"));
+    const lex = new FinnishLexicon({ ...read("word-classes-v1.json"), words: read("inflection-types-v1.json").words });
+    // not in the word list, or listed there without a type: read by hand
+    const byHand = new Set(["hapan", "suoratoisto", "toiminimi", "kotoutua", "poliittinen", "isovanhemmat"]);
+    const items = [...coreItems, ...(theme as unknown as { items: { word_fi: string; pos: string; forms_fi?: string }[] }).items], wrong: string[] = [], unknown = new Set<string>();
+    for (const i of items) {
+      const forms = (i.forms_fi ?? "").split(", ").filter(Boolean);
+      forms.forEach((f, k) => {
+        // a word that is itself a participle or a plural is read under its verb or its singular
+        const own = lex.read(i.word_fi).map(r => r.lemma), hits = lex.read(f).filter(r => r.lemma === i.word_fi || own.includes(r.lemma));
+        const ok = i.pos === "verb" ? hits.some(r => k === 0 ? /^pres\.sg[13]$/.test(r.tag) : k === 1 ? r.tag === "past.sg3" : r.part === "nut")
+          : hits.some(r => (forms.length === 2 && k === 1 ? /^(sg|pl)\.par$/ : [/^(sg|pl)\.gen$/, /^sg\.par$/, /^pl\.par$/][k]!).test(r.tag));
+        if (!ok) (byHand.has(i.word_fi) ? unknown.add(i.word_fi) : wrong.push(`${i.word_fi}: ${f}`));
+      });
+    }
+    expect(wrong).toEqual([]);
+    expect([...unknown].sort()).toEqual([...byHand].sort());
+  });
+
+  it("a word tapped in a text is read as what it most often is there, a word typed on purpose stays itself", () => {
+    expect([lookUpMet("voi"), lookUpMet("Jää"), lookUpMet("halua"), lookUpMet("lihasta")].map(e => e?.fi)).toEqual(["voida", "jäädä", "haluta", "liha"]);
+    expect([lookUp("jää"), lookUp("muisti")].map(e => e?.fi)).toEqual(["jää", "muisti"]);
+    expect([lookUp("satoja"), lookUp("valokuvaan")]).toEqual([null, null]);      // hundreds, not harvests; into the photo, not «I photograph»
   });
 });

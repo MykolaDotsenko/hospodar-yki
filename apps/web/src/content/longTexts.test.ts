@@ -3,7 +3,7 @@ import { glossSentence, isEditorCheckedItem, longText, PLACE_IDS, placeOfTheme }
 import { longTextsAll } from "./longTexts.ts";
 import { places } from "./places.ts";
 import { sessionTasks } from "./session.ts";
-import { lexicon } from "./lexicon.ts";
+import { lexicon, lookUp } from "./lexicon.ts";
 
 describe("«Довгі тексти» in the app (IV-05, UC-03)", () => {
   it("every life place has a long text among its reading tasks; none is a step of «Ціла справа»; every text is proofread", () => {
@@ -20,7 +20,9 @@ describe("«Довгі тексти» in the app (IV-05, UC-03)", () => {
       for (const g of t.glosses) expect(glossSentence(longText(t), g.term_fi)?.length ?? 999, `${t.id} ${g.term_fi}`).toBeLessThan(260);
     }
     const words = lexicon.filter(w => w.from === "Довгі тексти");
-    expect(words.length).toBeGreaterThan(50);
+    // a word another set already teaches keeps that set's entry: found all the same
+    for (const t of longTextsAll) for (const g of t.glosses) expect(lookUp(g.term_fi), `${t.id} ${g.term_fi}`).not.toBeNull();
+    expect(words.length).toBeGreaterThan(20);
     for (const w of words) expect(w.sentence_fi, w.ref).toContain(w.form);
   });
 });

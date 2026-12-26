@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { selectableWord, sentenceAround, wordKey, type StudyWord } from "@hospodar/domain";
-import { entryInput, lookUp } from "../content/lexicon.ts";
+import { entryInput, lookUpMet } from "../content/lexicon.ts";
 import { writeFailureAdvice } from "../storage/browserStorageHealth.ts";
 import type { WordStore } from "../storage/wordStore.ts";
 
@@ -64,7 +64,7 @@ export function WordCatcher({ store, words, from, onAdded }: { store: WordStore;
 
   async function add(c: Caught) {
     clearTimeout(timer.current);
-    const known = lookUp(c.word);
+    const known = lookUpMet(c.word);
     // the first word of a sentence is not a name because of its capital letter
     const plain = c.sentence.startsWith(c.word) && /^\p{Lu}[^\p{Lu}]*$/u.test(c.word) ? c.word[0]!.toLocaleLowerCase("fi") + c.word.slice(1) : c.word;
     const fi = known?.fi ?? plain;

@@ -8,7 +8,7 @@
  * itself — in a sentence, by ear, in writing, with returns — happens in the dictionary (registry
  * «isolated-word-lists-only»: a list is not the lesson).
  *
- * Words come in six groups, the most frequent first. A group in which almost everything is known is not walked to the
+ * Words come in twelve groups, the most frequent first (7–12 were added later and hold less frequent words, down to about B1). A group in which almost everything is known is not walked to the
  * end: the next one is offered, and the rest of it stays open.
  *
  * Pure and framework independent.
@@ -16,7 +16,7 @@
 import type { LocalDate } from "./learner.ts";
 import { isStoredDate, wordKey } from "./ownWords.ts";
 
-export const CORE_GROUPS = [1, 2, 3, 4, 5, 6] as const;
+export const CORE_GROUPS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as const;
 export type CoreGroup = (typeof CORE_GROUPS)[number];
 export interface CoreWordItem {
   id: string; group: CoreGroup; pos: "verb" | "noun" | "adjective" | "other";
