@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page, openTile, tileSays } from "./fixtures";
+import { throughSecondListen } from "./helpers";
 import plan from "../../../learning/plans/course-v1.json" with { type: "json" };
 import training from "../../../learning/exercises/b1/audio-training/index.json" with { type: "json" };
 import library from "../../../learning/exercises/b1/reading-library/graded-reading-v1.json" with { type: "json" };
@@ -315,4 +316,27 @@ test("RANGE-02 after a grammar set that went badly the unit offers a sentence of
   await expect(page.locator("main")).toContainText("asua");
   await page.getByTestId("course-banner").getByRole("button", { name: "Назад до блоку" }).click();
   await expect(page.getByTestId("course-on")).toBeVisible();
+});
+
+test("RANGE-02 after a recording that went badly the unit offers one more recording: its answers are saved one by one and are still one first go", async ({ page }) => {
+  const lesson = lessons.lessons.find(l => l.id === "a21-tarja")!;
+  await openCourse(page);
+  await page.getByTestId("course-start").getByRole("radio", { name: /^A1\.3/ }).check();
+  await page.getByTestId("course-start").getByRole("button", { name: "Почати курс" }).click();
+  await page.getByTestId("course-step-listening").click();
+  await page.getByRole("button", { name: "Пропустити й слухати" }).click();
+  await page.locator("audio").evaluate(a => a.dispatchEvent(new Event("playing")));
+  await page.getByRole("button", { name: "До питань" }).click();
+  for (const [i, q] of lesson.questions.entries()) {
+    await expect(page.getByText(`Питання ${i + 1} з ${lesson.questions.length}`)).toBeVisible();
+    await page.getByLabel(q.options_fi[(q.correct_index + 1) % q.options_fi.length]!, { exact: true }).check();
+    await page.getByRole("button", { name: "Відповісти" }).click();
+  }
+  await throughSecondListen(page);
+  await page.getByRole("button", { name: "Зберегти результат" }).click();
+  await expect(page.getByText(/Самостійні відповіді записано окремо/)).toBeVisible();
+  await page.getByTestId("course-banner").getByRole("button", { name: "Назад до блоку" }).click();
+  await expect(page.getByTestId("course-more")).toContainText(`Аудіювання: з першого разу правильно 0 з ${lesson.questions.length}.`);
+  await page.getByTestId("course-go").click();
+  await expect(page.getByTestId("course-banner")).toContainText("Ще одне на те саме.");
 });

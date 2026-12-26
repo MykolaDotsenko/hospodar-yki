@@ -47,6 +47,15 @@ describe("RANGE-02 graduated-task-sequencing: a unit of the course that adapts",
       .toEqual([["course-b1-health", 0, "near"], ["course-b1-health", 1, null], ["course-b1-health", 2, null], ["course-b1-work", 0, null]]);
   });
 
+  it("a recording saves one answer after another: the questions of one run are not a second go, the same question answered again is", () => {
+    const hear: CourseTask = { id: "rec", store: "diagnostics", evidence: "rec" }, u: CourseUnit = { ...unit, steps: [{ kind: "listening", tasks: [hear] }, ...unit.steps] };
+    const poor = kit({ right: 0, of: 3 }, ["near", 0]);
+    const heard = (...rows: [string, number][]): LearnerState => ({ ...learner(), diagnostics: rows.map(([taskId, ms]) =>
+      ({ schemaVersion: 1, taskId, skill: "listening", status: "scored", correct: false, completedAt: new Date(Date.UTC(2026, 11, 26, 6) + ms).toISOString() })) as unknown as LearnerState["diagnostics"] });
+    expect(courseMore(u, heard(["rec-q1", 0], ["rec-q2", 3], ["rec-q3", 7]), poor)).toMatchObject({ after: { id: "rec" }, task: { id: "near" } });
+    expect(courseMore(u, heard(["rec-q1", 0], ["rec-q2", 3], ["rec-q3", 7], ["rec-q1", 9e6], ["rec-q2", 9e6 + 3], ["rec-q3", 9e6 + 7]), poor)).toBeNull();
+  });
+
   it("only the unit that leads adapts, and without the content's kit the course is as before", () => {
     const poor = kit({ right: 1, of: 5 }, ["near", 0]);
     expect(courseNext([unit, other], learner("text"), { at: other.id }, "2026-12-26", poor)).toEqual({ kind: "step", unit: other, step: 0 });

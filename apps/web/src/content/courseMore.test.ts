@@ -1,4 +1,4 @@
-import { blankState, courseMoves, type LearnerState } from "@hospodar/domain";
+import { addDiagnostic, blankState, courseMoves, type LearnerState } from "@hospodar/domain";
 import { describe, expect, it } from "vitest";
 import { courseTask, courseUnits, moveTasks, taskById } from "./course.ts";
 import { courseKit, firstScore, isExtra, levelStep, moreFor, nearForms } from "./courseMore.ts";
@@ -57,6 +57,21 @@ describe("RANGE-02 one more task of the same kind: what the course can offer", (
     const set = { ...structuredClone(blankState()), attempts: [{ taskId: form.id, grammarTag: "si run c:3/6 ear:1", firstCorrect: false, completedAt: at(1) }] } as unknown as LearnerState;
     if (form.id.startsWith("si-")) expect(firstScore(form.id, set)).toEqual({ right: 3, of: 7 });
     for (const id of tasksOf("phrases", "speaking", "writing")) expect(firstScore(id, poor), id).toBeNull();
+  });
+
+  it("after every recording of the course answered badly the unit offers one more, with the answers saved one by one as the screen saves them; the second go is offered nothing", () => {
+    let seen = 0;
+    for (const { u, s } of steps.filter(x => x.s.kind === "listening")) for (const t of s.tasks) {
+      const lesson = listeningLessons.find(l => l.id === t.id);
+      if (!lesson) continue;                                                                        // two voices, fast speech: one record a run
+      const wrong = (state: LearnerState, minute: number) => lesson.questions.reduce((st, q, i) =>
+        addDiagnostic(st, { skill: "listening", taskId: q.id, status: "scored", correct: false }, new Date(Date.parse(at(minute)) + 4 * i)), state);
+      const once = wrong(blankState(), 1);
+      expect(moreFor(u, once), t.id).toMatchObject({ after: { id: t.id }, score: { right: 0, of: lesson.questions.length } });
+      expect(moreFor(u, wrong(once, 40)), t.id).toBeNull();
+      seen++;
+    }
+    expect(seen).toBeGreaterThanOrEqual(30);
   });
 
   it("the easiest stage has recordings to spare too", () => {

@@ -26,10 +26,16 @@ export interface CourseMore { after: CourseTask; step: number; score: CourseScor
 export interface CourseKit { score: (id: string, state: LearnerState) => CourseScore | null; spare: (id: string) => readonly CourseSpare[] }
 
 const matches = (taskId: string, prefix: string) => taskId === prefix || taskId.startsWith(`${prefix}-`);
-const runs = (t: CourseTask, state: Pick<LearnerState, "attempts" | "diagnostics">): string[] =>
-  (t.store === "cards" ? (state.attempts ?? []).filter(a => a.taskId === t.evidence) : (state.diagnostics ?? []).filter(d => matches(d.taskId, t.evidence))).map(r => r.completedAt);
+/** What a task left in the recent history: one row, or one for each question of a recording, each with its own moment. */
+const rows = (t: CourseTask, state: Pick<LearnerState, "attempts" | "diagnostics">): { taskId: string; completedAt: string }[] =>
+  t.store === "cards" ? (state.attempts ?? []).filter(a => a.taskId === t.evidence) : (state.diagnostics ?? []).filter(d => matches(d.taskId, t.evidence));
+/** The same row twice, or once more after it has left the recent history: the task was done before. */
+const repeated = (t: CourseTask, state: Pick<LearnerState, "attempts" | "diagnostics" | "archivedDiagnosticIds">): boolean => {
+  const ids = rows(t, state).map(r => r.taskId);
+  return new Set(ids).size < ids.length || (t.store === "diagnostics" && (state.archivedDiagnosticIds ?? []).some(id => matches(id, t.evidence)));
+};
 /** The moment a task was last finished, or "" when no run of it is in the recent history. */
-export const courseTaskAt = (t: CourseTask, state: Pick<LearnerState, "attempts" | "diagnostics">): string => runs(t, state).reduce((last, at) => at > last ? at : last, "");
+export const courseTaskAt = (t: CourseTask, state: Pick<LearnerState, "attempts" | "diagnostics">): string => rows(t, state).reduce((last, r) => r.completedAt > last ? r.completedAt : last, "");
 
 /**
  * The extra task of a unit now, or null. It follows the task of the unit finished LAST: once another task of the unit, or
@@ -41,7 +47,7 @@ export function courseMore(unit: CourseUnit, state: LearnerState, kit: CourseKit
   if (!last) return null;
   const { task: after, step, at } = last as { task: CourseTask; step: number; at: string };
   if (unit.steps.every(s => s.tasks.every(t => courseTaskDone(t, state).done))) return null;       // the unit is finished: its new situation comes in a week
-  if (runs(after, state).some(r => r !== at)) return null;                                          // it was done before
+  if (repeated(after, state)) return null;
   const score = kit.score(after.id, state);
   if (!score || score.of === 0 || score.right / score.of >= COURSE_ENOUGH) return null;
   const spare = kit.spare(after.id);

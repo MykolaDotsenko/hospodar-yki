@@ -13271,6 +13271,10 @@
         {
           "file": "apps/web/e2e/course.spec.ts",
           "contains": "RANGE-02 after a grammar set that went badly the unit offers a sentence of the same form"
+        },
+        {
+          "file": "apps/web/e2e/course.spec.ts",
+          "contains": "RANGE-02 after a recording that went badly the unit offers one more recording: its answers are saved one by one and are still one first go"
         }
       ],
       "gap": "Since 25.12.2026 each of the five stages, A1.3–A2.1 to B2.1, covers all four skills in every one of the nine places (45 units) with a new situation a week later. Since 26.12.2026 a unit adapts: after a reading, listening or grammar task with fewer than 80% of first answers right it offers one more of the same kind, an easier one below 50%, and the way on stands beside it. Missing: speaking, writing and phrases have no key and so no such offer; the 80% and 50% are ours, not measured with learners; 35 grammar sets have no near task; the first stage and most of the listening are one synthetic voice; A1.3 itself has only photo and live-voice missions, the texts of the first stage are written for A2.1; levels are the authors' estimate, not calibrated on learners."
