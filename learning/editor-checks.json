@@ -22905,6 +22905,100 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-26-lauseet",
+      "checked_at": "2026-12-26",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-26",
+      "scope": [
+        "finnish",
+        "answer_keys",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-26-lauseet.md",
+      "not_checked_uk": "Перевірено 348 речень: фінські й українські, прийнятні відповіді, порядок слів і пояснення. Форми звірено програмою за типами відмінювання Kotus. Словників у мережі редактори не відкривали; записи речень людина не слухала.",
+      "files": [
+        "learning/exercises/grammar/sentences/whole-sentences-v1.json",
+        "learning/exercises/grammar/sentences/base-check-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/grammar/sentences/whole-sentences-v1.json",
+          "id": "gw-who-does-what"
+        },
+        {
+          "file": "learning/exercises/grammar/sentences/whole-sentences-v1.json",
+          "id": "gw-ask-and-have"
+        },
+        {
+          "file": "learning/exercises/grammar/sentences/whole-sentences-v1.json",
+          "id": "gw-where-and-how-much"
+        },
+        {
+          "file": "learning/exercises/grammar/sentences/whole-sentences-v1.json",
+          "id": "gw-yesterday"
+        },
+        {
+          "file": "learning/exercises/grammar/sentences/whole-sentences-v1.json",
+          "id": "gw-take-and-bring"
+        },
+        {
+          "file": "learning/exercises/grammar/sentences/whole-sentences-v1.json",
+          "id": "gw-must-can-when"
+        },
+        {
+          "file": "learning/exercises/grammar/sentences/whole-sentences-v1.json",
+          "id": "gw-been-and-done"
+        },
+        {
+          "file": "learning/exercises/grammar/sentences/whole-sentences-v1.json",
+          "id": "gw-like-and-go"
+        },
+        {
+          "file": "learning/exercises/grammar/sentences/whole-sentences-v1.json",
+          "id": "gw-politely-compare"
+        },
+        {
+          "file": "learning/exercises/grammar/sentences/whole-sentences-v1.json",
+          "id": "gw-many-things"
+        },
+        {
+          "file": "learning/exercises/grammar/sentences/whole-sentences-v1.json",
+          "id": "gw-people-do"
+        },
+        {
+          "file": "learning/exercises/grammar/sentences/whole-sentences-v1.json",
+          "id": "gw-explain-more"
+        },
+        {
+          "file": "learning/exercises/grammar/sentences/whole-sentences-v1.json",
+          "id": "gw-if-only"
+        },
+        {
+          "file": "learning/exercises/grammar/sentences/whole-sentences-v1.json",
+          "id": "gw-in-one-sentence"
+        },
+        {
+          "file": "learning/exercises/grammar/sentences/whole-sentences-v1.json",
+          "id": "gw-short-and-formal"
+        },
+        {
+          "file": "learning/exercises/grammar/sentences/base-check-v1.json",
+          "id": "gb-a"
+        },
+        {
+          "file": "learning/exercises/grammar/sentences/base-check-v1.json",
+          "id": "gb-b"
+        },
+        {
+          "file": "learning/exercises/grammar/sentences/base-check-v1.json",
+          "id": "gb-c"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

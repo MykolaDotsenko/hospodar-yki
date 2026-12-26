@@ -36,10 +36,10 @@ describe("offline manifest (WEB-05)", () => {
     expect(() => planOffline(files.filter(f => f.url !== "index.html"), "abcdef0123456789")).toThrow(/index.html/);
     expect(() => planOffline(files, "not-hex")).toThrow();
   });
-  it("the pack of the words holds exactly the recordings of assets/audio/words, by their names", () => {
+  it("the pack of the words holds exactly the recordings of assets/audio/words and assets/audio/sentences, by their names", () => {
     const all = Object.keys(import.meta.glob("../../../../assets/audio/**/*.{ogg,mp3}"));
-    const words = all.filter(f => f.includes("/audio/words/")), rest = all.filter(f => !words.includes(f));
-    expect(words.length).toBeGreaterThan(2500);
+    const words = all.filter(f => /\/audio\/(words|sentences)\//.test(f)), rest = all.filter(f => !words.includes(f));
+    expect(words.length).toBeGreaterThan(2800);
     expect(words.filter(f => !wordRecording(f))).toEqual([]);
     expect(rest.length).toBeGreaterThan(1000);
     expect(rest.filter(wordRecording)).toEqual([]);

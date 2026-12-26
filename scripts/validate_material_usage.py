@@ -9,7 +9,8 @@ Inventory:
 
 "Used" means the new web app (apps/web) loads it: a media file's path appears in apps/web source or in a JSON file
 that apps/web imports (manifests list their files), or the app globs its folder and its file name is the "id" of an entry
-in a JSON the app imports (a dictionary word names its recording); a catalog or content file is imported by apps/web.
+in a JSON the app imports (a dictionary word names its recording) or a sentence's place in such an entry
+(gw-yesterday-t03: the third sentence to learn of that set); a catalog or content file is imported by apps/web.
 
 docs/material-usage-register.json lists every unused item with a reason. This check FAILS when
   - a saved item is unused and not registered (nothing new may lie unused silently),
@@ -83,10 +84,29 @@ def media_used(rel: str, text: str) -> bool:
     return any(k and k in text for k in keys)
 
 
+def _places(node) -> set[str]:
+    """Names of the sentences inside a set of whole sentences or a step of the base check: id-tNN, id-fNN, id-<form>-NN
+    (scripts/render_sentence_audio.py). Only as many as the entry really has."""
+    if isinstance(node, list):
+        return set().union(*map(_places, node))
+    if not isinstance(node, dict):
+        return set()
+    out = set().union(*map(_places, node.values()))
+    if isinstance(node.get("id"), str):
+        for key, letter in (("train", "t"), ("fresh", "f")):
+            if isinstance(node.get(key), list):
+                out |= {f"{node['id']}-{letter}{n:02d}" for n in range(1, len(node[key]) + 1)}
+        forms = node.get("forms")
+        if isinstance(forms, list) and all(isinstance(f, list) for f in forms):
+            out |= {f"{node['id']}-{k}-{n:02d}" for k, f in enumerate(forms, 1) for n in range(1, len(f) + 1)}
+    return out
+
+
 def named_by_id(root: Path) -> set[str]:
     """Media in a folder apps/web globs whose file name is the "id" of an entry the app imports. The glob alone proves
     nothing: it would also take a file no entry asks for."""
     ids = {i for p in imported_json(root) for i in re.findall(r'"id":\s*"([^"]+)"', p.read_text(encoding="utf-8"))}
+    ids |= set().union(*(_places(json.loads(p.read_text(encoding="utf-8"))) for p in imported_json(root)))
     out: set[str] = set()
     for f in _web_files(root):
         for pattern in GLOB.findall(f.read_text(encoding="utf-8")):

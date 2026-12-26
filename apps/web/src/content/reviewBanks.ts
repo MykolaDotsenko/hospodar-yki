@@ -16,6 +16,8 @@ import wordParts from "../../../../learning/exercises/b1/grammar/word-parts-v1.j
 import placeCases from "../../../../learning/exercises/b1/grammar/place-cases-v1.json";
 import government from "../../../../learning/exercises/b1/grammar/verb-government-v1.json";
 import grammarPath from "../../../../learning/exercises/grammar/path/grammar-path-v1.json";
+import wholeSentences from "../../../../learning/exercises/grammar/sentences/whole-sentences-v1.json";
+import baseCheck from "../../../../learning/exercises/grammar/sentences/base-check-v1.json";
 import stemForms from "../../../../learning/exercises/b1/grammar/stem-forms-v1.json";
 import soundLength from "../../../../learning/exercises/b1/listening/sound-length-v1.json";
 import voiceSentences from "../../../../learning/exercises/b1/listening/voice-sentences-v1.json";
@@ -95,7 +97,7 @@ import audioVisual from "../../../../learning/exercises/a1/audio-visual/lessons.
 import peerPrompts from "../../../../learning/exercises/b1/high-yield/peer-review-prompts-v1.json";
 
 type Json = Record<string, unknown>;
-export type WalkScreen = "mission" | "rules" | "r08" | "input" | "stem" | "link" | "parts" | "discovery" | "sounds" | "voices" | "briefs" | "told" | "calls" | "deals" | "matters" | "tasktext" | "letter" | "general" | "taskspeak" | "twice" | "packs" | "views" | "thought" | "fast" | "stance" | "listeners" | "scenes" | "longread" | "practice" | "dialogue" | "reading" | "writing" | "listening" | "pictures" | "diagnostic" | "media" | "masterclass" | "external";
+export type WalkScreen = "mission" | "rules" | "sentences" | "base" | "r08" | "input" | "stem" | "link" | "parts" | "discovery" | "sounds" | "voices" | "briefs" | "told" | "calls" | "deals" | "matters" | "tasktext" | "letter" | "general" | "taskspeak" | "twice" | "packs" | "views" | "thought" | "fast" | "stance" | "listeners" | "scenes" | "longread" | "practice" | "dialogue" | "reading" | "writing" | "listening" | "pictures" | "diagnostic" | "media" | "masterclass" | "external";
 export interface ReviewUnit { file: string; id: string; item: Json; label: string;
   /** Language of the label as written (a `_fi` field holding Ukrainian is «uk»); none for an id or a name. */
   labelLang?: "fi" | "uk" }
@@ -182,6 +184,12 @@ export const reviewBanks: ReviewBank[] = [
   { id: "grammar-path", title_uk: "Граматика крок за кроком: правила A1.3–B2.1", skills: ["grammar", "writing"], audio: false, source: ORIGINAL,
     where_uk: "Вивчення фінської → «Граматика крок за кроком»: перший прохід правила (тут); через 7 і 30 днів — інші речення", walk: { screen: "rules", perItem: true },
     ...rows(grammarPath, "rules", "learning/exercises/grammar/path/grammar-path-v1.json") },
+  { id: "whole-sentences", title_uk: "Цілі речення: 15 наборів A1.3–B2.1", skills: ["grammar", "writing"], audio: true, source: ORIGINAL,
+    where_uk: "Вивчення фінської → «Цілі речення»: перше заняття набору (тут); через два тижні — вісім нових речень", walk: { screen: "sentences", perItem: true },
+    ...rows(wholeSentences, "sets", "learning/exercises/grammar/sentences/whole-sentences-v1.json") },
+  { id: "base-check", title_uk: "Чи тримається основа: нові речення трьох щаблів", skills: ["grammar", "writing"], audio: true, source: ORIGINAL,
+    where_uk: "Вивчення фінської → «Чи тримається основа»: перша форма (тут); через місяць — друга", walk: { screen: "base", perItem: true },
+    ...rows(baseCheck, "stages", "learning/exercises/grammar/sentences/base-check-v1.json") },
   { id: "stem-forms", title_uk: "Основа слова: що змінюється перед закінченням", skills: ["grammar", "writing"], audio: false, source: ORIGINAL,
     where_uk: "Граматика → «Форма і значення» → «Основа слова»: перший прохід (тут); перевірка через 7 днів іде на нових словах набору", walk: { screen: "stem", perItem: true },
     ...rows(stemForms, "sets", `${B1}/grammar/stem-forms-v1.json`) },

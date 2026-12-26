@@ -13,6 +13,7 @@ import { masterclasses } from "../content/masterclasses.ts";
 import { photoSituations } from "../content/photoSituations.ts";
 import { missionTitle, pictureMissions } from "../content/pictureMissions.ts";
 import { ruleNames } from "../content/grammarRules.ts";
+import { sentenceSetNames } from "../content/sentenceSets.ts";
 import { learnerR08Tasks } from "../content/r08.ts";
 import { SERIES_ID } from "../content/reactionSeries.ts";
 import { libraryTexts, readingItems } from "../content/reading.ts";
@@ -20,7 +21,7 @@ import { soundSets } from "../content/soundLength.ts";
 import { videoScenes } from "../content/videoScenes.ts";
 import { clinicItems } from "../content/writingClinic.ts";
 import type { LearnerRepository } from "../storage/learnerRepository.ts";
-import { callDrafts, dealDrafts, matterDrafts, briefDrafts, discoveryDrafts, externalDrafts, fastDrafts, generalDrafts, inputDrafts, letterDrafts, linkDrafts, listenerDrafts, longDrafts, masterclassDrafts, packDrafts, partsDrafts, pathDrafts,
+import { baseDrafts, sentenceDrafts, callDrafts, dealDrafts, matterDrafts, briefDrafts, discoveryDrafts, externalDrafts, fastDrafts, generalDrafts, inputDrafts, letterDrafts, linkDrafts, listenerDrafts, longDrafts, masterclassDrafts, packDrafts, partsDrafts, pathDrafts,
   pictureRecallDrafts, r08Drafts, readPracticeDrafts, recallDrafts, sceneDrafts, SERIES_DRAFT_ID, seriesDrafts, situationDrafts, soundDrafts, stanceDrafts, stemDrafts, taskDrafts, thoughtDrafts, toldDrafts, twiceDrafts, viewDrafts, voiceDrafts } from "../storage/practiceDrafts.ts";
 import type { HomeTarget } from "./HomeScreen.tsx";
 import type { PlanTarget } from "./SessionPlanPanel.tsx";
@@ -41,6 +42,8 @@ export const KEPT: readonly { read: () => Record<string, { savedAt: string }>; o
   ...[{ read: readPracticeDrafts }, inputDrafts, stemDrafts, linkDrafts, partsDrafts, discoveryDrafts, briefDrafts, toldDrafts, callDrafts, dealDrafts, matterDrafts, taskDrafts, letterDrafts, generalDrafts, twiceDrafts, packDrafts, viewDrafts,
     thoughtDrafts, fastDrafts, stanceDrafts, listenerDrafts, voiceDrafts, longDrafts].map(s => ({ read: s.read, open: task })),
   { read: pathDrafts.read, open: id => uk("rules", id, id === WARM_UP_ID ? "Граматика впереміш" : id.startsWith("gs-probe-") ? "Що вже знаєш із граматики" : ruleNames.find(r => r.id === id)?.title_uk) },
+  { read: sentenceDrafts.read, open: id => uk("sentences", id, sentenceSetNames.find(s => s.id === id)?.title_uk) },
+  { read: baseDrafts.read, open: id => uk("sentences", id, "Чи тримається основа") },
   { read: seriesDrafts.read, open: id => id === SERIES_DRAFT_ID ? uk("practice", SERIES_ID, "П'ять ситуацій поспіль") : null },
   { read: masterclassDrafts.read, open: id => uk("masterclass", null, masterclasses.find(m => m.id === id) && "Майстер-клас") },   // its list marks which one
   { read: r08Drafts.read, open: id => uk("meaning", id, learnerR08Tasks.find(t => t.id === id) && "Значення → форма") },

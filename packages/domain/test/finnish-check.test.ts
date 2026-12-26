@@ -119,6 +119,10 @@ describe("«Розбір тексту»: the explanation beside each place (bala
     expect(of(bad, good)).toEqual([]);
     expect(of(bad, good, other)).toEqual([["where-to", 2, "tori", "torille"]]);
   });
+  it("«kaikki» with a plural noun and a passive perfect is right; with an active singular verb it is not", () => {
+    expect(marked("Kaikki lahjat on ostettu.")).toEqual([]);
+    expect(marked("Kaikki lapset on kotona.")).toEqual(["person: on → ovat"]);
+  });
   it("names the form of the right word in the learner's language", () => {
     expect(formUk({ lemma: "kauppa", tag: "sg.ill" })).toBe("«куди? у що?», -an/-en/-seen");
     expect(formUk({ lemma: "asua", tag: "pres.sg1" })).toBe("теперішній час, «я»");

@@ -16,6 +16,8 @@ import { R08MissionScreen } from "./R08MissionScreen.tsx";
 import { DiscoveryRun } from "./DiscoveryScreen.tsx";
 import { StemRun } from "./StemRun.tsx";
 import { PathRun } from "./GrammarPathScreen.tsx";
+import { BaseRun, SentenceSetRun } from "./SentencesScreen.tsx";
+import { baseStagesAll, sentenceSetsAll } from "../content/wholeSentences.ts";
 import { pathBank } from "../content/grammarPath.ts";
 import { LinkRun } from "./LinkRun.tsx";
 import { WordPartsRun } from "./WordPartsRun.tsx";
@@ -483,7 +485,7 @@ function Walk({ bank, unit, onExit }: { bank: ReviewBank; unit: ReviewUnit | nul
   const [sandbox, setSandbox] = useState<ReviewSandbox | null>(null);
   const [snapshot, setSnapshot] = useState<LearnerSnapshot | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const needsSandbox = !["r08", "rules", "discovery", "input", "stem", "sounds", "voices", "briefs", "told", "calls", "deals", "matters", "tasktext", "letter", "general", "taskspeak", "twice", "packs", "views", "thought", "fast", "stance", "listeners", "scenes"].includes(bank.walk?.screen ?? "");
+  const needsSandbox = !["r08", "rules", "sentences", "base", "discovery", "input", "stem", "sounds", "voices", "briefs", "told", "calls", "deals", "matters", "tasktext", "letter", "general", "taskspeak", "twice", "packs", "views", "thought", "fast", "stance", "listeners", "scenes"].includes(bank.walk?.screen ?? "");
   useEffect(() => {
     if (!needsSandbox) return;
     let opened: ReviewSandbox | null = null, live = true;
@@ -507,6 +509,16 @@ function Walk({ bank, unit, onExit }: { bank: ReviewBank; unit: ReviewUnit | nul
     const rule = pathBank.get(unit?.id ?? "");
     if (!rule) return <p className="feedback error" role="alert">Правило не знайдено.</p>;
     return <><p className="muted">{rule.id}</p><PathRun key={rule.id} run={{ id: rule.id, kind: "learn", refs: lessonRefs(rule, [rule], blankState()), title: rule.title_uk }} mode="preview" onExit={exit} /></>;
+  }
+  if (bank.walk?.screen === "sentences") {
+    const set = sentenceSetsAll.find(x => x.id === unit?.id);
+    if (!set) return <p className="feedback error" role="alert">Набір не знайдено.</p>;
+    return <><p className="muted">{set.id}</p><SentenceSetRun key={set.id} set={set} run="train" mode="preview" onExit={exit} /></>;
+  }
+  if (bank.walk?.screen === "base") {
+    const stage = baseStagesAll.find(x => x.id === unit?.id);
+    if (!stage) return <p className="feedback error" role="alert">Щабель не знайдено.</p>;
+    return <><p className="muted">{stage.id}</p><BaseRun key={stage.id} stage={stage} preview onExit={exit} /></>;
   }
   if (bank.walk?.screen === "stem") {
     const set = wordSetsAll.find(x => x.id === unit?.id);

@@ -440,6 +440,39 @@ test("media rules · dictionary word by ear: quiet until started, no text and no
   expect(await rate(page)).toBe(0.5);
 });
 
+test("media rules · whole sentences and the base check: no recording before the own answer, then the sentence beside its key; a word by ear is quiet until started, has no way on before it sounds and goes back to 1× until every answer is given", async ({ page }) => {
+  await page.goto("./");
+  await openTile(page, "nav-sentences");
+  await page.getByRole("button", { name: "Почати: 12 речень" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Речення 1 з 12" })).toBeVisible();
+  await expect(page.locator("audio")).toHaveCount(0);
+  await page.getByRole("button", { name: "Не знаю" }).click();
+  await expect(page.locator("audio")).toHaveAttribute("data-media-context", "learn-after");
+  expect(await quiet(page)).toBe(true);
+  await page.goto("./");
+  await openTile(page, "nav-base");
+  await page.locator('[data-opens="sentences:gb-a"]').click();
+  for (let n = 1; n <= 13; n++) {
+    await expect(page.getByRole("heading", { level: 1, name: `Завдання ${n} з 18` })).toBeVisible();
+    await expect(page.locator("audio")).toHaveCount(0);
+    await page.getByRole("button", { name: "Пропустити", exact: true }).click();
+  }
+  await expect(page.locator("audio")).toHaveAttribute("data-media-context", "learn-task");
+  expect(await quiet(page)).toBe(true);
+  expect(await noBrowserSpeedMenu(page)).toBe(true);
+  const next = page.getByRole("button", { name: "Далі", exact: true });
+  await page.locator("#base-word").fill("xx");
+  await expect(next).toBeDisabled();
+  await slowDownOutsideApp(page);
+  await expect.poll(() => rate(page)).toBe(1);
+  await expect(page.locator("main")).toContainText("До відповіді запис звучить у звичайному темпі");
+  await expect(next).toBeDisabled();                                                              // a speed change is not listening
+  await started(page);
+  await next.click();
+  await expect(page.getByRole("heading", { level: 1, name: "Завдання 15 з 18" })).toBeVisible();
+  await expect(next).toBeDisabled();
+});
+
 test("media rules · long and short sounds: quiet until started, the answers stay closed until the voice sounds; a slower speed goes back to 1× before the answer, because it would stretch the very sound asked about; after it other voices sound only from the learner's button", async ({ page }) => {
   await page.goto("./");
   await openTile(page, "nav-sounds");

@@ -20,8 +20,8 @@ const VIDEO = new Set(["webm", "mp4", "m4v", "mov"]);
  *  aloud has captions named the same way; no other recording has. */
 const mediaName = (url: string) => url.split("/").pop()!.replace(/(-[\w-]{8})?\.[a-z0-9]+$/i, "");
 
-/** The recordings of `assets/audio/words/` are named after the word banks; no other recording begins so (offline.test.ts). */
-export const wordRecording = (url: string): boolean => /^(?:cw|tw|ow|iw|ctx(?!-dialog)|rektio)-/.test(url.split("/").pop()!);
+/** The recordings of `assets/audio/words/` and `assets/audio/sentences/` are named after their banks; no other recording begins so (offline.test.ts). */
+export const wordRecording = (url: string): boolean => /^(?:cw|tw|ow|iw|ctx(?!-dialog)|rektio|gw|gb)-/.test(url.split("/").pop()!);
 
 export function planOffline(files: OfflineFile[], buildId: string): OfflineManifest {
   if (!/^[a-f0-9]{8,64}$/.test(buildId)) throw new TypeError("buildId must be a hex digest");
@@ -37,7 +37,7 @@ export function planOffline(files: OfflineFile[], buildId: string): OfflineManif
   return {
     buildId, shell: shellFiles.map(f => f.url), shellBytes: shellFiles.reduce((n, f) => n + f.bytes, 0),
     packs: [pack("audio", "Аудіо: аудіювання, записи текстів бібліотеки, медіатека й записи для іспиту", AUDIO, f => !captioned(f) && !wordRecording(f.url)),
-      pack("words", "Слова: речення зі словника на слух", AUDIO, f => wordRecording(f.url)),
+      pack("words", "Слова й речення: словник і «Цілі речення» на слух", AUDIO, f => wordRecording(f.url)),
       pack("stories", "Новели живим голосом", AUDIO, captioned), pack("pictures", "Фото: фото-місії, медіатека й слова словника", PICTURES),
       pack("video", "Відео: аудіювання з живими людьми, разом із субтитрами", VIDEO, captioned)].filter(p => p.id === "audio" || p.id === "pictures" || p.files.length > 0),
     notOffline: { videos: list.filter(f => VIDEO.has(ext(f.url)) && !captioned(f)).length },

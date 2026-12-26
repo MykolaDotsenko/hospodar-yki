@@ -100,6 +100,8 @@ const TASK_PLAYERS: { file: string; contexts: MediaContext[]; e2e: string; count
   { file: "screens/VoiceRun.tsx", contexts: ["learn-task"], e2e: `${E2E} one sentence in two voices` },
   // a voicemail, notice, news item or advertisement: at the usual speed until its answers; whole and at any speed beside its text
   { file: "screens/MatterRun.tsx", contexts: ["learn-task"], e2e: `${E2E} agreeing`, count: 1 },
+  // a whole sentence only beside its key; the word by ear of the base check at the usual speed until every answer is given
+  { file: "screens/SentencesScreen.tsx", contexts: ["learn-task", "learn-after"], e2e: `${E2E} whole sentences`, count: 3 },
   { file: "screens/BriefRun.tsx", contexts: ["learn-task", "learn-after"], e2e: `${E2E} short recordings`, count: 2 },
   // a told story: at the usual speed until its order is answered; whole and at any speed beside its text
   { file: "screens/ToldRun.tsx", contexts: ["learn-task", "learn-after"], e2e: `${E2E} told stories`, count: 2 },

@@ -109,5 +109,7 @@ export * from "./actPhrases.ts";
 export * from "./ownWords.ts";
 export * from "./coreWords.ts";
 export * from "./dailyWords.ts";
+export * from "./wholeSentences.ts";
+export * from "./baseCheck.ts";
 export * from "./twoListeners.ts";
 export * from "./textCheckNotes.ts";

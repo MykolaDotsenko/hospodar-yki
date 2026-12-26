@@ -96,7 +96,7 @@ export function clauses(kit: Kit, i: number): void {
     const r = n!.r.find(finite)!;
     if (/^perhee(ni|si|mme|nne)$/.test(k.low) && r.tag.endsWith("pl3")) put("person", "form", n!, n!, conj(r.lemma, r.tag.replace("pl3", "sg3")), r.lemma);
     if (p?.low === "osa" && every(k, x => x.tag === "pl.ela") && !some(t[i + 2], x => x.cls === "noun" && x.tag === "pl.nom") && r.tag.endsWith("pl3")) put("person", "form", n!, n!, conj(r.lemma, r.tag.replace("pl3", "sg3")), r.lemma);
-    if (/^(molemmat|kaikki)$/.test(p?.low ?? "") && some(k, x => x.cls === "noun" && x.tag === "pl.nom") && r.tag.endsWith("sg3")) put("person", "form", n!, n!, conj(r.lemma, r.tag.replace("sg3", "pl3")), r.lemma);
+    if (/^(molemmat|kaikki)$/.test(p?.low ?? "") && some(k, x => x.cls === "noun" && x.tag === "pl.nom") && r.tag.endsWith("sg3") && !some(t[i + 2], x => x.part === "ttu")) put("person", "form", n!, n!, conj(r.lemma, r.tag.replace("sg3", "pl3")), r.lemma);
     if (i === from && every(k, x => ALSO_PEOPLE.has(x.lemma) && x.tag === "pl.nom") && r.tag.endsWith("sg3") && !/^(pitää|täytyä|kannattaa|saada|voida)$/.test(r.lemma)) put("person", "form", n!, n!, conj(r.lemma, r.tag.replace("sg3", "pl3")), r.lemma);
   }
   if (/^(paljon|vähän|lisää|enemmän)$/.test(k.low) && near(k, n) && near(n, t[i + 2]) && every(n, r => (r.cls === "adj" || r.part === "nut") && r.tag === "pl.nom") && every(t[i + 2], r => r.cls === "noun" && /^pl\.(nom|par)$/.test(r.tag))) { const x = t[i + 2]!; put("quantity", "form", n!, x, `${recast(n!, "pl.par")} ${some(x, r => r.tag === "pl.par") ? x.text : recast(x, "pl.par")}`, k.low); }
