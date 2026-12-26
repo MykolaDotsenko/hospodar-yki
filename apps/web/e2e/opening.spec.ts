@@ -74,6 +74,8 @@ test("the app's script is only slow: one quiet line, then the explanation, and n
   await page.goto("./", { waitUntil: "commit" });
   const line = page.getByText("Перше відкриття на повільному зв'язку триває довше");
   await expect(page.getByRole("status")).toHaveText("Відкриваю…");
+  // The small file runs first and is not async: WebKit may hold an async script back until the app's own script has come.
+  expect(await page.locator("script[src]").evaluateAll(all => all.map(x => `${(x as HTMLScriptElement).src.match(/assets\/([a-z-]+)-/)?.[1]}${(x as HTMLScriptElement).async && (x as HTMLScriptElement).type !== "module" ? " async" : ""}`))).toEqual(["late-line", "index"]);
   await expect(line).toBeHidden();                                            // an ordinary wait stays one quiet line
   await expect(line).toBeVisible({ timeout: 10_000 });
   go();
