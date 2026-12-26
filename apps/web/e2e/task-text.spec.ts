@@ -209,7 +209,13 @@ test("B2.1: the weaker text does everything asked and still loses on tone and re
   await expect(main(page)).toContainText("Це не зразки рівнів YKI.");
   await expect(main(page)).not.toContainText(compare.checks_uk![0]!);
   await page.locator("[name=tt-take]").nth(2).check();
+  await page.evaluate(() => {                                                                             // the places are there with the step, not a moment later: nothing moves under the finger
+    const w = window as unknown as { waited: number }; w.waited = 0;
+    new MutationObserver(() => { if (document.querySelector('[data-testid="own-text-cues"][data-ready="no"]')) w.waited++; }).observe(document.body, { childList: true, subtree: true });
+  });
   await press(page, "Далі: мій текст ще раз");
+  await expect(page.getByTestId("own-text-cues")).toHaveAttribute("data-ready", "yes");
+  expect(await page.evaluate(() => (window as unknown as { waited: number }).waited)).toBe(0);
 
   await expect(heading(page, "Твій текст ще раз")).toBeFocused();
   await expect(page.getByTestId("own-checks").getByRole("listitem")).toHaveText(compare.checks_uk!);

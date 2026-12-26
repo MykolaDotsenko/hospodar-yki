@@ -75,6 +75,7 @@ test.describe("release build", () => {
   });
 
   test("release build: every learning section and the YKI rehearsal open with tasks — no section is empty, no teacher review mentioned", async ({ page }) => {
+    test.setTimeout(90_000);                                                 // twelve openings in a row: 27–31 s in Firefox in CI, each step keeps its own limit
     const tiles = ["nav-mission", "nav-workshop", "nav-practice", "nav-pictures", "nav-masterclass", "nav-reading", "nav-listening", "nav-writing", "nav-speaking"];
     const entries: [string, () => Promise<void>][] = [...tiles.map((id): [string, () => Promise<void>] => [id, () => openTile(page, id)]),
       ["learn", () => page.getByTestId("door-learn").click()], ["yki", () => page.getByTestId("nav-yki").click()], ["exam", () => openExam(page)]];

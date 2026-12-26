@@ -23,6 +23,7 @@ import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 import { DiscardDraft } from "../ui/DiscardDraft.tsx";
 import { SpokenForms } from "../ui/SpokenForms.tsx";
 import { OwnTextAfter, OwnTextCues } from "../ui/OwnTextCues.tsx";
+import { useEarlyCheck } from "../ui/TextCheck.tsx";
 import { useSubScreen } from "../ui/useSubScreen.ts";
 import { countUk } from "../ui/formatUk.ts";
 import { startStep } from "../ui/stepStart.ts";
@@ -195,6 +196,7 @@ function Clinic({ item, repository, snapshot, initialDraft, onSaved, onExit, onH
   const [error, setError] = useState<string | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const v = clinicView(s, item);
+  useEarlyCheck(v.ownDraft);
   // Optional own plan (pre-task-planning): session only, never stored or scored; in view while writing, back next to the model.
   const [planStep, setPlanStep] = useState<"none" | "editing" | "done">("none");
   const [plan, setPlan] = useState("");
