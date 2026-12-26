@@ -35,7 +35,7 @@ const appState = (page: Page) => page.evaluate(async () => {
   const files = [...document.querySelectorAll<HTMLScriptElement | HTMLLinkElement>("script[src], link[rel=modulepreload], link[rel=stylesheet]")].map(e => "src" in e ? e.src : e.href);
   const seen = new Map((performance.getEntriesByType("resource") as PerformanceResourceTiming[]).map(e => [e.name, e]));
   const name = (u: string) => u.split("/").pop();
-  const again = await Promise.all(files.map(u => fetch(u).then(async r => `${r.status}/${(await r.arrayBuffer()).byteLength}`, e => String(e))));
+  const again = await Promise.all(files.map(u => fetch(u, { signal: AbortSignal.timeout(3000) }).then(async r => `${r.status}/${(await r.arrayBuffer()).byteLength}`, e => String(e))));
   const caches_ = await Promise.all((await caches.keys()).map(async k => `${k}: ${(await (await caches.open(k)).keys()).length}`));
   return [`document ${document.readyState}, controller ${navigator.serviceWorker?.controller?.state ?? "none"}, ${caches_.join(", ") || "no caches"}`,
     ...files.map((u, i) => { const e = seen.get(u); return `${name(u)}: ${e ? `status ${e.responseStatus}, ${e.decodedBodySize} bytes, ${Math.round(e.startTime)}–${Math.round(e.responseEnd)} ms` : "not requested"}; fetched again ${again[i]}`; })];

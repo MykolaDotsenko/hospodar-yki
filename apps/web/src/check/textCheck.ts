@@ -20,9 +20,16 @@ function start(): Worker | null {
 }
 const here = async (texts: string[], spoken: boolean) => { const { runCheck } = await import("./textCheckEngine.ts"); return runCheck(texts, spoken); };
 
+const keyOf = (text: string, spoken: boolean) => `${spoken ? "s" : "w"}|${text}`;
+/** The findings when every one of the texts has been checked already, at once; otherwise null. */
+export function knownChecks(texts: readonly string[], spoken: boolean): CheckFinding[][] | null {
+  const found = texts.map(t => cache.get(keyOf(t, spoken)));
+  return found.every(f => f !== undefined) ? found : null;
+}
+
 /** Every finding in each of the texts, in the order of the text. Rejects only when the rules could not be loaded at all. */
 export async function checkTexts(texts: readonly string[], spoken: boolean): Promise<CheckFinding[][]> {
-  const key = (t: string) => `${spoken ? "s" : "w"}|${t}`, need = [...new Set(texts)].filter(t => !cache.has(key(t)));
+  const key = (t: string) => keyOf(t, spoken), need = [...new Set(texts)].filter(t => !cache.has(key(t)));
   if (need.length) {
     const w = start();
     const found = w ? await new Promise<CheckFinding[][]>((done, fail) => {

@@ -1,6 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { cutText, formUk, groupFindings, noteExample, noteFamily, otherUk, placeStates, whyUk, type CheckFinding, type CheckRule, type PlaceState } from "@hospodar/domain";
-import { checkTexts } from "../check/textCheck.ts";
+import { checkTexts, knownChecks } from "../check/textCheck.ts";
 import { CHECK_SOURCES_UK, noteFor } from "../content/textCheckNotes.ts";
 import { FinnishLetters } from "./FinnishLetters.tsx";
 import { OwnTextFlow } from "./OwnTextFlow.tsx";
@@ -19,7 +19,15 @@ export function useTextChecks(texts: readonly string[], spoken = false): CheckFi
     void checkTexts(texts, spoken).then(found => { if (live) setGot({ key, found }); }, () => { if (live) setGot({ key, found: "failed" }); });
     return () => { live = false; };
   }, [key, spoken]);
-  return got?.key === key ? got.found : null;
+  return got?.key === key ? got.found : knownChecks(texts, spoken);
+}
+/**
+ * Has the finished draft read before the step that shows its places, while the learner still works with the other text.
+ * Otherwise the list came a moment after the step and pushed the field down under the finger (seen in WebKit in CI on
+ * 26.12.2026: the press landed on the button, the release beside it, and nothing was saved). Shows nothing by itself.
+ */
+export function useEarlyCheck(text: string | null | undefined): void {
+  useEffect(() => { if (text?.trim()) void checkTexts([text], false).catch(() => {}); }, [text]);
 }
 
 /** The learner's own text with every place marked and numbered as in the list below it. */

@@ -105,7 +105,7 @@ const internalIds = (text: string) => [...text.matchAll(/\b(?:[A-Z][A-Z0-9]*-)+[
   .filter(id => !/^[ABC][12](\.\d)?-[ABC][12](\.\d)?$/.test(id) && id !== "SHA-256");
 
 test("R10/DESIGN-14 every screen: landmarks, lang, axe, target sizes, 320–390 px reflow and 200 % text, focus never hidden; no engagement theatre, notification prompts or tracking", async ({ page, browserName }) => {
-  test.setTimeout(240_000);
+  test.setTimeout(420_000);                                                  // up to 204 s in Firefox in CI
   await page.addInitScript(() => {                                   // MOT-03: the app must never ask to notify
     const w = window as unknown as { __notify: number; Notification?: { requestPermission?: () => Promise<string> } };
     w.__notify = 0;
@@ -297,7 +297,7 @@ test("AC-43 / COG-05: after feedback the single form cue never borrows a skill c
 });
 
 test("A10-12 page titled (WCAG 2.4.2): every screen names itself in the tab title, never the bare app name; a place adds its own name; one h1 and no skipped heading level", async ({ page }) => {
-  test.setTimeout(120_000);
+  test.setTimeout(240_000);                                                  // up to 108 s in Firefox in CI
   const expected: Record<string, string> = {
     "home": "Головна", "cloze mission": "Граматика в контексті", "reading item": "Читання", "listening item": "Аудіювання", "short recordings": "Коротко на слух", "a recording heard twice": "Послухати двічі", "several texts at a time": "Кілька текстів разом", "phone call": "Розмова телефоном", "task to text": "Від завдання до тексту", "letter phrases": "Фрази для листа", "own to general": "Від свого до загального", "line of thought": "Хід думки", "two views": "Дві думки про одне", "fast speech": "Швидка розмовна фінська", "attitude": "Ставлення й натяк", "two listeners": "Двом слухачам", "told story": "Розкажи, як було",
     "writing item": "Письмо", "dialogue item": "Говоріння", "practice card": "Практика без підказки", "picture mission": "Фото-місії",

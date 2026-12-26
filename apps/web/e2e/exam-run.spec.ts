@@ -36,7 +36,9 @@ async function hear(page: Page) {
     await until(page, async () => ["play", "done"].includes((await state())!));
     if (await state() === "done") break;
     said.push((await page.getByTestId("run-now").innerText()).trim());
+    const step = (await listening(page).getAttribute("data-step"))!;
     await sounds(page); await ends(page);
+    await expect(listening(page)).not.toHaveAttribute("data-step", step);                        // a slow device draws the next step a moment later: the old «play» is not the next one
   }
   await expect(listening(page)).toHaveAttribute("data-now", "done");
   return said;
@@ -246,12 +248,12 @@ test("listening in a run: the loudness is set by the learner and stays for the n
   const loud = page.getByTestId("run-volume");
   await expect(page.getByLabel("Äänenvoimakkuus")).toHaveValue("100");
   await loud.fill("40");
-  expect(await recording(page).evaluate(a => (a as HTMLAudioElement).volume)).toBeCloseTo(0.4, 5);
+  await expect.poll(() => recording(page).evaluate(a => (a as HTMLAudioElement).volume)).toBeCloseTo(0.4, 5);
   await hear(page);
   await press(page, "Seuraava");
   await expect(page.locator(".run-pages [aria-current=page]")).toContainText("Äänite 2");
   await expect(page.getByTestId("run-volume")).toHaveValue("40");
-  expect(await recording(page).evaluate(a => (a as HTMLAudioElement).volume)).toBeCloseTo(0.4, 5);
+  await expect.poll(() => recording(page).evaluate(a => (a as HTMLAudioElement).volume)).toBeCloseTo(0.4, 5);
   await expect(page.getByRole("button", { name: /Kelaa|Alusta/ })).toHaveCount(0);                 // loudness and a pause, never a way to move inside the recording
 });
 
@@ -283,12 +285,12 @@ test("speaking in a run found again after its last answer: the saved answer is n
   await page.locator(".exam-talk input[type=checkbox]").check();                                   // the answers stay on the device
   await start(page);
   let answers = 0, before = "";
-  for (let i = 0; i < 400; i++) {
+  for (let i = 0; i < 800; i++) {                                                                  // more steps on a slow device: it also stands on «saving»
     const p = (await talk(page).getAttribute("data-phase"))!;
     if (p === "answer" && before !== "answer") answers++;
     if (p === "name" && answers > 0) break;
     before = p;
-    if (p === "line") await ends(page); else await page.clock.runFor(2500);
+    if (p === "line") { await ends(page); await expect(talk(page)).not.toHaveAttribute("data-phase", "line"); } else await page.clock.runFor(2500);   // drawn a moment later on a slow device
     await page.waitForTimeout(15);
   }
   expect(answers).toBe(19);
