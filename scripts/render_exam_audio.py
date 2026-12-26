@@ -68,8 +68,13 @@ def sha_of(unit: dict) -> str:
     return script_sha(unit["segments_fi"], unit.get("speakers"))
 
 
+def heard_text(turn: dict) -> str:
+    """What the recording of a turn says: the partner's line, or the situation itself where a situation is read aloud."""
+    return turn.get("line_fi") or turn["prompt_fi"]
+
+
 def line_sha(turn: dict, voice: str) -> str:
-    return script_sha([turn["line_fi"]], [voice])
+    return script_sha([heard_text(turn)], [voice])
 
 
 def banks() -> list[pathlib.Path]:
@@ -77,8 +82,8 @@ def banks() -> list[pathlib.Path]:
 
 
 def partner_lines(doc: dict) -> list[tuple[dict, str]]:
-    """Every heard line of a conversation partner, with the variant of the voice that says it."""
-    return [(t, s.get("partner_voice", VOICE_A)) for s in doc["speaking"] for t in s.get("turns", []) if "line_fi" in t]
+    """Every heard turn with the variant of the voice that says it: a partner's line, or a situation that is read aloud."""
+    return [(t, s.get("partner_voice", VOICE_A)) for s in doc["speaking"] for t in s.get("turns", []) if "line_fi" in t or "path" in t]
 
 
 def speak(text: str, voice: str, target: pathlib.Path) -> None:
@@ -111,11 +116,11 @@ def encode(source: pathlib.Path, target: pathlib.Path) -> bytes:
 
 def render_line(turn: dict, voice: str, tmp: pathlib.Path) -> dict:
     wav = tmp / "line.wav"
-    speak(turn["line_fi"], voice, wav)
+    speak(heard_text(turn), voice, wav)
     target = ROOT / turn["path"]
     data = encode(wav, target)
-    seconds, words = duration_of(target), len(turn["line_fi"].split())
-    if not 0.8 <= seconds <= 25 or not 1.0 <= words / seconds <= 4.5:
+    seconds, words = duration_of(target), len(heard_text(turn).split())
+    if not 0.8 <= seconds <= 30 or not 1.0 <= words / seconds <= 4.5:
         raise ValueError(f"{turn['id']}: {words} words in {seconds:.1f}s is not a spoken line — check the synthesis")
     return {"duration_seconds": round(seconds, 2), "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(), "script_sha256": line_sha(turn, voice)}
 

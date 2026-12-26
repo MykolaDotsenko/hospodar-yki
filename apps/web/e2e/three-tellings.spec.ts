@@ -146,6 +146,34 @@ test("fluency-432: withdrawing the consent removes the rounds at once; a refused
   expect((await saved(page)).told[0]!.response).toContain("not recorded; 2 round(s)");
 });
 
+test("fluency-432 on a slow device: the controls under a round come once its pauses are counted, so nothing moves under the finger; a browser that never answers keeps nobody waiting", async ({ page }) => {
+  await page.addInitScript(() => {                                                             // the recording is read only when the test says so
+    const w = window as unknown as { read?: () => void }, decode = OfflineAudioContext.prototype.decodeAudioData;
+    OfflineAudioContext.prototype.decodeAudioData = async function (this: OfflineAudioContext, bytes: ArrayBuffer) { await new Promise<void>(go => { w.read = go; }); return decode.call(this, bytes); };
+  });
+  await openTellings(page);
+  await consent(page).check();
+  const read = async () => { await page.waitForFunction(() => !!(window as unknown as { read?: () => void }).read); await page.evaluate(() => { const w = window as unknown as { read?: () => void }; w.read!(); delete w.read; }); };
+  const next = page.getByRole("button", { name: /Наступний раунд/ }), save = page.getByRole("button", { name: "Зберегти", exact: true });
+  await page.getByRole("button", { name: "Почати перший раунд" }).click();
+  await stop(page);
+  await expect(page.getByText("Рахую паузи…")).toBeVisible();
+  await expect(next).toHaveCount(0);
+  await expect(consent(page)).toHaveCount(0);
+  await read();
+  await expect(page.locator(".stops li")).toHaveCount(2);
+  await expect(consent(page)).toBeChecked();
+  await next.click();
+  await stop(page);
+  await read();
+  await next.click();
+  await stop(page);
+  await expect(page.getByRole("heading", { name: "Раунди поруч" })).toBeFocused();
+  await expect(save).toHaveCount(0);                                                           // the third round is never read here
+  await expect(save).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByText(/Паузи не пораховано/)).toBeVisible();
+});
+
 test("fluency-432 at 320 px: every step of the three tellings fits without sideways scroll", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await openTellings(page);

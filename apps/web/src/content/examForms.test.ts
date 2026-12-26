@@ -38,9 +38,9 @@ const EXAM_LOADERS = ["apps/web/src/screens/ExamRun.tsx", "apps/web/src/screens/
 
 describe("EXAM-only practice bank in apps/web (EXAM items never in LEARN)", () => {
   it("a rehearsal stays new: no speaking or writing task of LEARN asks for the topic of an exam-only task (EXAM-02, holdout-item-bank-and-calibration)", () => {
-    const exam = [...examBank.writing.map(u => ({ id: u.id, text: u.prompt_fi })), ...examBank.speaking.flatMap(u =>
-      u.kind === "situations" ? u.turns!.map(t => ({ id: t.id, text: t.prompt_fi })) : [{ id: u.id, text: u.prompt_fi }])];
-    expect(exam).toHaveLength(35 + 10 * 11);                                                                  // a full set: 3 texts to write, a story, a conversation, five situations, an opinion
+    const both = (u: { id: string; prompt_fi: string; alternative?: { prompt_fi: string } }) => [{ id: u.id, text: u.prompt_fi }, ...(u.alternative ? [{ id: `${u.id} (B)`, text: u.alternative.prompt_fi }] : [])];
+    const exam = [...examBank.writing.flatMap(both), ...examBank.speaking.flatMap(u => u.kind === "situations" ? u.turns!.map(t => ({ id: t.id, text: t.prompt_fi })) : both(u))];
+    expect(exam).toHaveLength(35 + 10 * 14);                                                                  // a full set: 3 texts to write, a story, two conversations, five situations, an opinion, and the second topic of both opinions
     const learn: { id: string; text: string }[] = [];
     const collect = (node: unknown, id: string): void => {
       if (Array.isArray(node)) { for (const x of node) collect(x, id); return; }
@@ -56,7 +56,9 @@ describe("EXAM-only practice bank in apps/web (EXAM items never in LEARN)", () =
     expect(learn.length).toBeGreaterThan(850);
     // Looked at by hand and kept: the same number is called, but about water on the floor, not about a key left at home.
     const kept = new Set(["lib-b12-vesivahinko"]);
-    const repeated = learn.filter(l => !kept.has(l.id)).flatMap(l => exam.filter(e => sameTopic(l.text, e.text)).map(e => `${l.id} = ${e.id}: ${l.text}`));
+    // Looked at by hand and kept, this pair only: a beginner describes the classroom in a photo; the exam card plans a revision before a test. Both name a Finnish course.
+    const keptPairs = new Set(["a1-picture-classroom = full08-s-kertaus-ennen-koetta"]);
+    const repeated = learn.filter(l => !kept.has(l.id)).flatMap(l => exam.filter(e => sameTopic(l.text, e.text) && !keptPairs.has(`${l.id} = ${e.id}`)).map(e => `${l.id} = ${e.id}: ${l.text}`));
     expect(repeated).toEqual([]);
     expect(sameTopic("Työkaverisi jää eläkkeelle, ja tänään on hänen viimeinen työpäivänsä.", exam.find(e => e.id === "ex3-s-apteekki-ja-tyo-t3")!.text)).toBe(true);    // what this rule caught on 23.12.2026
   });
@@ -73,7 +75,7 @@ describe("EXAM-only practice bank in apps/web (EXAM items never in LEARN)", () =
       .filter(f => /answer-review-v1\.json"|content\/examReview\.ts"/.test(readFileSync(new URL(f, ROOT), "utf8")) && !f.endsWith("content/reviewBanks.ts"));
     expect(reviewers).toEqual(["apps/web/src/content/examReview.ts", "apps/web/src/screens/ExamScreen.tsx"]);     // only the rehearsal's own results
     const bankIds = (["reading", "listening", "writing", "speaking"] as const).flatMap(k => (examBank[k] as readonly { id: string }[]).map(u => u.id));
-    expect(bankIds).toHaveLength(51 + 10 * 18);                                                               // a full set: 5 texts, 6 recordings, 3 + 4 tasks
+    expect(bankIds).toHaveLength(51 + 10 * 22);                                                               // a full set: 5 texts, 6 recordings, 3 + 4 tasks
     expect(bankIds.every(id => /^(ex\d|full\d\d)-/.test(id))).toBe(true);
     const elsewhere = [...walk("learning"), ...walk("knowledge"), ...walk("sources")].filter(f => f.endsWith(".json") && !f.startsWith(PATTERNS) && f !== "learning/editor-checks.json")
       .filter(f => /"(ex\d|full\d\d)-[rlws]-/.test(readFileSync(new URL(f, ROOT), "utf8")));
@@ -88,8 +90,8 @@ describe("EXAM-only practice bank in apps/web (EXAM items never in LEARN)", () =
     const tasks = [...large, ...FULL].flatMap(id => itemsFor(id).map(i => i.id));
     expect(new Set(tasks).size).toBe(tasks.length);
     for (const id of large) expect(Math.abs(itemsFor(id).length - 37), id).toBeLessThanOrEqual(1);            // the same amount of work, not a claim of equal difficulty
-    for (const id of FULL) for (const [skill, n] of [["reading", 28], ["listening", 28], ["writing", 3], ["speaking", 12]] as const)
-      expect(itemsFor(id, [skill]).length, `${id} ${skill}`).toBe(n);                                          // 56 questions on texts and recordings
+    for (const id of FULL) for (const [skill, n] of [["reading", 33], ["listening", 28], ["writing", 3], ["speaking", 19]] as const)
+      expect(itemsFor(id, [skill]).length, `${id} ${skill}`).toBe(n);                                          // 61 questions on texts and recordings
     for (const f of bankForms) for (const skill of ["reading", "listening", "writing", "speaking"] as const)
       expect(itemsFor(f.id, [skill]).length, `${f.id} ${skill}`).toBeGreaterThan(0);
     expect(itemsFor("yki-large-all-families")).toHaveLength(37);
@@ -112,19 +114,23 @@ describe("EXAM-only practice bank in apps/web (EXAM items never in LEARN)", () =
     for (const i of [...LARGE, ...FULL].flatMap(id => itemsFor(id)).filter(x => x.skill === "listening")) expect(i.audioOrigin).toBe("synthetic");
   });
 
-  it("the partner's lines: every conversation of a full set is heard, each line from exactly the stored words, short enough to be remembered, and its task is one the learner can start speaking on at once", () => {
+  it("the partner's lines: both conversations of a full set are heard and its five situations are read aloud, each recording from exactly the stored words, a line short enough to be remembered, and its task is one the learner can start speaking on at once", () => {
     const talks = FULL.map(id => itemsFor(id, ["speaking"]).filter(i => i.line));
-    expect(talks.map(t => t.length)).toEqual(FULL.map(() => 5));
+    expect(talks.map(t => t.length)).toEqual(FULL.map(() => 12));                                              // two conversations of six turns, as in the practice test
     type Turn = { id: string; line_fi: string; path: string; bytes: number; sha256: string; script_sha256: string; duration_seconds: number };
-    const turns = (examBank.speaking as unknown as { partner_voice?: string; turns?: Turn[] }[]).flatMap(u => u.partner_voice ? u.turns!.map(t => ({ ...t, voice: u.partner_voice! })) : []);
-    expect(turns).toHaveLength(50);
-    for (const t of turns) {
-      expect(scriptSha([t.line_fi], [t.voice]), `${t.id}: line changed after recording`).toBe(t.script_sha256);
+    type Heard = { kind: string; partner_voice?: string; turns?: (Omit<Turn, "line_fi"> & { line_fi?: string; prompt_fi: string })[] };
+    const heard = (examBank.speaking as unknown as Heard[]).flatMap(u => (u.turns ?? []).filter(t => t.path).map(t => ({ ...t, kind: u.kind, voice: u.partner_voice ?? "A", words: t.line_fi ?? t.prompt_fi })));
+    const turns = heard.filter(t => t.kind === "dialogue"), situations = heard.filter(t => t.kind === "situations");
+    expect([turns.length, situations.length]).toEqual([120, 50]);                                              // and every situation of a full set is read aloud as well as shown
+    expect(FULL.map(id => new Set(itemsFor(id, ["speaking"]).filter(i => i.line).map(i => i.sourceId)).size)).toEqual(FULL.map(() => 2));
+    for (const t of situations) expect(t.line_fi, t.id).toBeUndefined();                                       // a situation is heard in its own words, there is no hidden line
+    for (const t of heard) {
+      expect(scriptSha([t.words], [t.voice]), `${t.id}: words changed after recording`).toBe(t.script_sha256);
       const bytes = readFileSync(new URL(t.path, ROOT));
       expect(bytes.subarray(0, 4).toString("latin1"), t.id).toBe("OggS");
       expect([bytes.length, createHash("sha256").update(bytes).digest("hex")], t.id).toEqual([t.bytes, t.sha256]);
       expect(t.duration_seconds, t.id).toBeGreaterThan(1.5);
-      expect(t.duration_seconds, t.id).toBeLessThan(20);
+      expect(t.duration_seconds, t.id).toBeLessThan(t.kind === "dialogue" ? 20 : 30);                         // a line is short enough to be remembered; a situation also stands on the screen
       expect(audioUrlFor(t.path), t.id).toBeTruthy();
     }
   });

@@ -29,6 +29,12 @@ export interface ExamItem {
   textKind?: "message" | "formal" | "opinion";
   /** A conversation turn whose partner is heard: the recording, and its words for the time after the attempt or a recording that cannot play. */
   line?: { text_fi: string; path: string; seconds: number; origin: "synthetic" | "human" };
+  /** A situation that the recording also reads aloud before the answer: its words are the task itself, so nothing is hidden. */
+  said?: { path: string; seconds: number; origin: "synthetic" | "human" };
+  /** How long the answer to this turn may be, where the task itself sets it: a greeting is shorter than a choice with reasons. */
+  answerSeconds?: number;
+  /** An opinion task that offers two topics; the learner takes one. */
+  twoTopics?: boolean;
 }
 export interface ExamBlueprint { skill_blocks: { skill: string; item_id: string; question_ids?: string[] }[] }
 interface ReadingQ { id: string; type: string; prompt_fi?: string; statement_fi?: string; options_fi?: string[]; correct_index?: number; answer?: boolean }

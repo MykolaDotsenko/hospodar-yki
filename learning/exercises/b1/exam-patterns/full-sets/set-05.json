@@ -7,7 +7,7 @@
   "not_official_yki": true,
   "exact_digital_format_verified": false,
   "human_cefr_calibrated": false,
-  "scope_warning": "Original practice set. Task families follow research/yki/yki-official-patterns-v2.json; the number of items (56 on texts and recordings), timing and screen behaviour are this app's own choice, not verified facts about the 2027 digital exam. \"aimed_at\" is the level the author wrote for, not a measured difficulty. Listening uses one synthetic voice in two variants. Open answers, writing and speaking are never scored; model answers are examples for after the attempt.",
+  "scope_warning": "Original practice set. Task families follow research/yki/yki-official-patterns-v2.json; the number of items (61 on texts and recordings: the reading part has eight texts and 33 items, the speaking part two conversations of six turns, as seen in the practice test of the Finnish National Agency for Education; the listening part is this app's own six recordings), timing and screen behaviour are this app's own choice, not verified facts about the 2027 digital exam. \"aimed_at\" is the level the author wrote for, not a measured difficulty. Listening uses one synthetic voice in two variants. Open answers, writing and speaking are never scored; model answers are examples for after the attempt.",
   "exam_only": "No LEARN module may load this file: an item here is first seen in an exam attempt.",
   "audio": {
     "human": false,
@@ -15,6 +15,88 @@
     "voice": "Piper fi-harri-low; variant B is the same voice made higher"
   },
   "reading": [
+    {
+      "id": "full05-r-suutari-lomalla",
+      "title_fi": "Suutari lomalla",
+      "aimed_at": "B1",
+      "genre": "notice",
+      "text_fi": "Suutarinliike on suljettu 7.–27. heinäkuuta\n\nOlen lomalla kolme viikkoa. Kengät, jotka tuot viimeistään 27. kesäkuuta, ehdin korjata ennen lomaa. Myöhemmin tuodut työt valmistuvat vasta elokuussa.\n\nValmiit kengät ja laukut voi hakea loman aikana viereisestä kukkakaupasta, joka on avoinna arkisin kello 9–17. Ota kuitti mukaan, sillä ilman sitä kukkakaupan myyjä ei voi luovuttaa töitä. Maksaa voit hänelle vain käteisellä.\n\nAvaimia ei loman aikana tehdä. Lähin avainpalvelu on rautatieaseman kioskissa.\n\nHyvää kesää!\n\nSuutari Väinö Kallio",
+      "questions": [
+        {
+          "id": "full05-r-suutari-lomalla-q1",
+          "type": "true_false",
+          "statement_fi": "Valmiit kengät saa kukkakaupasta, vaikka kuitti olisi kadonnut.",
+          "answer": false,
+          "evidence_fi": "Ota kuitti mukaan, sillä ilman sitä kukkakaupan myyjä ei voi luovuttaa töitä.",
+          "why_uk": "Без квитанції продавець квіткової крамниці не може видати готове взуття, тому її треба взяти із собою."
+        },
+        {
+          "id": "full05-r-suutari-lomalla-q2",
+          "type": "true_false",
+          "statement_fi": "Heinäkuun ensimmäisinä päivinä korjattavaksi tuodut kengät valmistuvat aikaisintaan elokuussa.",
+          "answer": true,
+          "evidence_fi": "Kengät, jotka tuot viimeistään 27. kesäkuuta, ehdin korjata ennen lomaa. Myöhemmin tuodut työt valmistuvat vasta elokuussa.",
+          "why_uk": "До відпустки майстер полагодить лише те, що принесли не пізніше двадцять сьомого червня; пізніші замовлення будуть готові аж у серпні."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-koe",
+        "content_hash": "sha256:1b84cd158c424310a3efc254c36b9c4795987b6ee841c10971e3c241dc8fb75b"
+      }
+    },
+    {
+      "id": "full05-r-kimppakyyti-toihin",
+      "title_fi": "Kyyti töihin?",
+      "aimed_at": "B1",
+      "genre": "message",
+      "text_fi": "Moi Sami!\n\nAutoni on korjaamolla perjantaihin asti. Pääsisinkö huomenna ja torstaina sinun kyydilläsi töihin?\n\nVoin kävellä Sorsapuiston pysäkille, niin sinun ei tarvitse ajaa meidän pihaamme. Minun pitää tosin olla töissä jo kello 7.30 eli puoli tuntia aikaisemmin kuin sinun. Jos se on sinulle liian aikaista, sano suoraan, niin menen bussilla.\n\nKotimatkaksi en tarvitse kyytiä, koska käyn töiden jälkeen äitini luona. Maksan tietysti osan bensasta.\n\nLotta",
+      "questions": [
+        {
+          "id": "full05-r-kimppakyyti-toihin-q1",
+          "type": "true_false",
+          "statement_fi": "Paluumatkalla Lotta ei aio istua Samin autossa.",
+          "answer": true,
+          "evidence_fi": "Kotimatkaksi en tarvitse kyytiä, koska käyn töiden jälkeen äitini luona.",
+          "why_uk": "Лотта пише, що дорогою додому підвозити її не треба, бо після роботи вона йде до мами."
+        },
+        {
+          "id": "full05-r-kimppakyyti-toihin-q2",
+          "type": "open",
+          "prompt_fi": "Miten Lotta menee töihin, jos lähtöaika on Samille liian aikainen?",
+          "model_answer_fi": "Hän menee bussilla.",
+          "evidence_fi": "Jos se on sinulle liian aikaista, sano suoraan, niin menen bussilla.",
+          "why_uk": "Якщо для Самі це зарано, Лотта просить сказати прямо, і тоді вона поїде автобусом."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-koe",
+        "content_hash": "sha256:158038b14b65843a60a6da465c54fca2a50a1b35d7766957d97dfa78c1a9b2c9"
+      }
+    },
+    {
+      "id": "full05-r-kielikahvila-kirjastossa",
+      "title_fi": "Kielikahvila kirjastossa",
+      "aimed_at": "B1",
+      "genre": "ad",
+      "text_fi": "Puhu suomea rohkeasti, virheitä ei lasketa!\n\nKielikahvila kokoontuu Lehtolan kirjaston lukusalissa keskiviikkoisin kello 17.30–19. Juttelemme pienissä ryhmissä arkisista aiheista, ja jokaisessa pöydässä istuu vapaaehtoinen, jonka äidinkieli on suomi. Ensi viikon aihe on ruoka ja ruokaostokset.\n\nIlmoittautua ei tarvitse, eikä osallistuminen maksa mitään. Kahvista ja teestä toivomme euron maksua. Lapset voi ottaa mukaan, sillä heille on oma piirustuspöytä.\n\nKoulujen syyslomalla viikolla 42 kahvilaa ei järjestetä.\n\nTervetuloa!",
+      "questions": [
+        {
+          "id": "full05-r-kielikahvila-kirjastossa-q1",
+          "type": "open",
+          "prompt_fi": "Milloin kielikahvilaa ei pidetä?",
+          "model_answer_fi": "Koulujen syyslomalla viikolla 42.",
+          "evidence_fi": "Koulujen syyslomalla viikolla 42 kahvilaa ei järjestetä.",
+          "why_uk": "Наприкінці оголошення сказано, що під час шкільних осінніх канікул, на сорок другому тижні, зустрічей не буде."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-koe",
+        "content_hash": "sha256:c912e51d90e4896ee4afdb47a1e8c957d3cf7afc3e40fb446a6f572e330315dc"
+      }
+    },
     {
       "id": "full05-r-lentoaseman-tiedotteet",
       "title_fi": "Lentoaseman tiedotteet",
@@ -995,10 +1077,14 @@
         "oma ehdotus"
       ],
       "model_answer_fi": "Talkoot ilman pakkoa\n\nTaloyhtiömme hallitus haluaa periä maksun niiltä, jotka eivät tule kevättalkoisiin. Ymmärrän ajatuksen, mutta pidän sitä virheenä.\n\nTalkoiden idea on vapaaehtoisuus. Kun naapurit haravoivat yhdessä ja juovat lopuksi kahvit, he oppivat tuntemaan toisensa. Jos osallistumisesta tulee velvollisuus, ilo katoaa ja jäljelle jää ilmainen työ. Lisäksi asukkaiden tilanteet ovat erilaisia. Osa meistä on viikonloppuisin töissä, ja osa on sairaita tai iäkkäitä. Olisi väärin rangaista heitä.\n\nOn tietysti epäreilua, että samat kymmenen ihmistä tekevät joka vuosi kaiken. Ratkaisu ei kuitenkaan ole maksu vaan parempi järjestely. Talkoot voisi pitää kahtena päivänä, ja tehtäviä voisi jakaa niin, että yksi leipoo kotona ja toinen maalaa penkit silloin, kun hänelle sopii.\n\nMinusta meillä jokaisella on siis vastuu yhteisestä pihasta, mutta jokaisen pitää saada itse valita, miten sen kantaa.",
+      "alternative": {
+        "prompt_fi": "Kaupunkisi jätehuoltoyhtiö ehdottaa, että mainoksia ja ilmaislehtiä jaettaisiin vain niihin koteihin, joihin niitä on erikseen pyydetty. Kirjoita paikallislehteen mielipidekirjoitus aiheesta ”Mainokset vain niille, jotka niitä haluavat?”. Kerro oma kantasi ja perustele se, vastaa myös niille, jotka ajattelevat toisin, ja tee lopuksi ehdotus.",
+        "model_answer_fi": "Postilaatikko ei ole roskakori\n\nKaupunkimme jätehuoltoyhtiö ehdottaa, että mainoksia ja ilmaislehtiä jaettaisiin vain niille, jotka ovat pyytäneet niitä. Kannatan ehdotusta.\n\nKotitaloni paperinkeräysastia täyttyy joka viikko mainoksista, joita kukaan ei ole avannut. Niiden painamiseen ja kuljettamiseen kuluu puuta, sähköä ja polttoainetta aivan turhaan. Lisäksi samat tarjoukset löytyvät nykyään kauppojen verkkosivuilta.\n\nTiedän, että kaikki eivät ole samaa mieltä. Moni iäkäs ihminen ei käytä internetiä ja lukee tarjoukset mieluiten paperilta. Ilmaislehdessä kerrotaan myös oman kaupunginosan tapahtumista, ja lehtien jakaminen on monelle nuorelle ensimmäinen työpaikka. Uusi sääntö ei kuitenkaan vie lehteä keneltäkään. Jokainen, joka haluaa lehden ja mainokset kuten ennenkin, saa ne edelleen, kunhan pyytää. Jakajillekin riittää silloin yhä työtä.\n\nEhdotan, että jokaiseen kotiin jaetaan ensin tarra, jossa lukee ”Kyllä kiitos”. Sen voi kiinnittää postiluukkuun tai postilaatikkoon, jos haluaa mainokset ja lehdet. Näin kenenkään ei tarvitse täyttää lomakkeita, ja paperia säästyy."
+      },
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-taysi",
-        "content_hash": "sha256:0963109687c656db3be6dc20e676d83388b4151e23bc09cf730eded1f22486cf"
+        "round": "2026-12-25-koe",
+        "content_hash": "sha256:276fdcf8a4ee3a34126d2a26e9a73ef452bedf164ffd33421f9ea9bac4bab474"
       }
     }
   ],
@@ -1038,7 +1124,8 @@
           "duration_seconds": 6.63,
           "bytes": 35463,
           "sha256": "5ddb554aebe4b97623687839cc1124a0f19c48ab5016ee7cfce08dc530c5633a",
-          "script_sha256": "88cccc6be57f14272f65237305009818740ed924622285befc77a6aeaed12049"
+          "script_sha256": "88cccc6be57f14272f65237305009818740ed924622285befc77a6aeaed12049",
+          "answer_seconds": 15
         },
         {
           "id": "full05-s-opastus-museossa-t2",
@@ -1050,7 +1137,8 @@
           "duration_seconds": 7.09,
           "bytes": 39035,
           "sha256": "b627463051c98f9767059ade80fb3fbded5c14a723995a52e271acd5bd1fa022",
-          "script_sha256": "37b8dae870eea5c7aeb0f5324b44ccad08c8c7cbfe006de82b6e36f0a3220937"
+          "script_sha256": "37b8dae870eea5c7aeb0f5324b44ccad08c8c7cbfe006de82b6e36f0a3220937",
+          "answer_seconds": 20
         },
         {
           "id": "full05-s-opastus-museossa-t3",
@@ -1062,7 +1150,8 @@
           "duration_seconds": 10.02,
           "bytes": 51436,
           "sha256": "ac8b58656d8cb878597d1db8a3974f3307bda1239317104c28db2e0d2025f292",
-          "script_sha256": "47eb473a4154b98e9969ee7af12e01156e3d45bddf447ba27402217f1645f368"
+          "script_sha256": "47eb473a4154b98e9969ee7af12e01156e3d45bddf447ba27402217f1645f368",
+          "answer_seconds": 25
         },
         {
           "id": "full05-s-opastus-museossa-t4",
@@ -1074,25 +1163,132 @@
           "duration_seconds": 11.14,
           "bytes": 58373,
           "sha256": "43ddacf91414a633edb7dd10f35ea475b6470580ee02cb0ba48c228aa3e13a5d",
-          "script_sha256": "764f9152c8edef9b380f246083646228cceeb9a7807961b0c476f37de7a9a364"
+          "script_sha256": "764f9152c8edef9b380f246083646228cceeb9a7807961b0c476f37de7a9a364",
+          "answer_seconds": 20
         },
         {
           "id": "full05-s-opastus-museossa-t5",
-          "prompt_fi": "Vahvista varaus, kiitä ja lopeta puhelu.",
+          "prompt_fi": "Vahvista varaus ja kysy museon kahvilasta.",
           "line_fi": "Opastus kestää tunnin, ja maksaa voi kummalla tavalla vain. Jos ryhmän koko muuttuu, ilmoitattehan siitä kaksi päivää ennen. Teenkö nyt varauksen?",
           "path": "assets/audio/exam/lines/full05-s-opastus-museossa-t5.ogg",
           "synthetic_audio": true,
-          "model_answer_fi": "Kyllä kiitos, tehkää vain. Ilmoitan, jos joku jää pois. Kiitos avusta ja kuulemiin!",
+          "model_answer_fi": "Kyllä kiitos, tehkää vain. Onko museossa muuten kahvila, jossa voisimme juoda kahvit kierroksen jälkeen?",
           "duration_seconds": 10.11,
           "bytes": 52704,
           "sha256": "627750751b935954e7864fcfe18ac88d06f72db3534be828ae413809ce57c13b",
-          "script_sha256": "f535cc6ce4eff640cb759eb2b45c2b1b029d5755334aa036e80a13632c741518"
+          "script_sha256": "f535cc6ce4eff640cb759eb2b45c2b1b029d5755334aa036e80a13632c741518",
+          "answer_seconds": 20
+        },
+        {
+          "id": "full05-s-opastus-museossa-t6",
+          "prompt_fi": "Kiitä ja lopeta puhelu.",
+          "line_fi": "Varaus on nyt tehty. Kahvila on aulassa, ja se on auki kuuteen asti, joten ehditte sinne hyvin. Tervetuloa museoon!",
+          "path": "assets/audio/exam/lines/full05-s-opastus-museossa-t6.ogg",
+          "synthetic_audio": true,
+          "model_answer_fi": "Hienoa, kiitos paljon avusta. Nähdään marraskuussa, kuulemiin!",
+          "answer_seconds": 10,
+          "duration_seconds": 8.71,
+          "bytes": 44784,
+          "sha256": "45ce789c4a2f1a66273cd4c31211dea770ebbfdb7d3cc965f905e95342f76c12",
+          "script_sha256": "fd80fcd0aa8c0fe32925efffafd7504bee9a9264ea162760ca808ae066560794"
         }
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-taysi",
-        "content_hash": "sha256:77ac9a512cd4e919c8c9463a9e61bfc0faff0dfd0a598576b7cb33d9faab83c8"
+        "round": "2026-12-25-koe",
+        "content_hash": "sha256:d00eb4ef5075ee7c8a0594ecd11b9b9e38abb71f3c9f5321ba5dbf4e0b254a03"
+      }
+    },
+    {
+      "id": "full05-s-yhteinen-viljelypalsta",
+      "kind": "dialogue",
+      "title_fi": "Yhteinen viljelypalsta",
+      "prompt_fi": "Naapurisi Pirkko on vuokrannut kaupungilta viljelypalstan, mutta se on hänelle yksin liian suuri. Haluaisit viljellä puolta palstasta, vaikka olet tähän asti kasvattanut vain yrttejä parvekkeella. Sinua kiinnostavat peruna ja porkkana, koska ne eivät vaadi paljon hoitoa. Heinäkuun kaksi ensimmäistä viikkoa olet matkoilla. Tapaat Pirkon pihalla.",
+      "partner_voice": "A",
+      "turns": [
+        {
+          "id": "full05-s-yhteinen-viljelypalsta-t1",
+          "prompt_fi": "Tervehdi, kiitä tarjouksesta ja suostu.",
+          "line_fi": "Hei, kuulin, että sinua kiinnostaisi viljely. Ottaisitko puolet minun palstastani, kun se on minulle yksin liian iso?",
+          "path": "assets/audio/exam/lines/full05-s-yhteinen-viljelypalsta-t1.ogg",
+          "synthetic_audio": true,
+          "model_answer_fi": "Hei Pirkko! Kiitos, että ajattelit minua. Otan puolikkaan oikein mielelläni.",
+          "answer_seconds": 15,
+          "duration_seconds": 8.62,
+          "bytes": 46942,
+          "sha256": "6633cb343cbd90f55bab54d531d513de6baaf9261749b811e72ceb9647dd64ec",
+          "script_sha256": "c0b09deb7feb1169c1d2d2b62eb513d7fd6b04b06b9fd980900a91d403a6b96b"
+        },
+        {
+          "id": "full05-s-yhteinen-viljelypalsta-t2",
+          "prompt_fi": "Kerro, paljonko sinulla on kokemusta.",
+          "line_fi": "Mukava kuulla! Oletko kasvattanut aiemmin jotain itse, vai onko tämä sinulle aivan uutta?",
+          "path": "assets/audio/exam/lines/full05-s-yhteinen-viljelypalsta-t2.ogg",
+          "synthetic_audio": true,
+          "model_answer_fi": "Kokemusta minulla on vähän. Olen kasvattanut vain yrttejä parvekkeella, joten oikea kasvimaa on minulle uusi asia.",
+          "answer_seconds": 20,
+          "duration_seconds": 5.68,
+          "bytes": 32125,
+          "sha256": "62ba4b886626705cadd52bce656c893f5b4368b1f8477c4611a95cc27a97d139",
+          "script_sha256": "4d333c5515ae00aaf3036360135fc8c91f91948a14479a931248b8988018ae56"
+        },
+        {
+          "id": "full05-s-yhteinen-viljelypalsta-t3",
+          "prompt_fi": "Valitse toinen ja perustele valintasi.",
+          "line_fi": "Ei se haittaa, kyllä minä neuvon. Haluatko kasvattaa perunaa ja porkkanaa vai tomaatteja, jotka vaativat enemmän hoitoa?",
+          "path": "assets/audio/exam/lines/full05-s-yhteinen-viljelypalsta-t3.ogg",
+          "synthetic_audio": true,
+          "model_answer_fi": "Valitsen perunan ja porkkanan, koska ne eivät vaadi niin paljon hoitoa. Tomaatit jätän ensi kesään, kun osaan enemmän.",
+          "answer_seconds": 25,
+          "duration_seconds": 8.29,
+          "bytes": 45627,
+          "sha256": "d82079b88e7d0072d58005e3ae14ba1dab2db47c33c405693d3c94326b13b102",
+          "script_sha256": "29d28ecdfa7585f07103056e3429c4aa9daeadc4e34fc86a3296f8757ac6fdf9"
+        },
+        {
+          "id": "full05-s-yhteinen-viljelypalsta-t4",
+          "prompt_fi": "Kysy vuokrasta ja palstan sijainnista.",
+          "line_fi": "Hyvä valinta, minä autan sinut alkuun. Haluatko kysyä palstasta vielä jotain, ennen kuin lyödään asia lukkoon?",
+          "path": "assets/audio/exam/lines/full05-s-yhteinen-viljelypalsta-t4.ogg",
+          "synthetic_audio": true,
+          "model_answer_fi": "Paljonko palstan vuokra on, ja miten me jaamme sen? Ja missä palsta oikeastaan on?",
+          "answer_seconds": 20,
+          "duration_seconds": 8.08,
+          "bytes": 44448,
+          "sha256": "8e28dd724a35b355041a1563d37cecf238e9ae8e5263b78107ec6afe4d587a6e",
+          "script_sha256": "91e85d6e8b321d08cdaeaab3c2d957a092eaa6b67b76b2106a40572f7ddfd329"
+        },
+        {
+          "id": "full05-s-yhteinen-viljelypalsta-t5",
+          "prompt_fi": "Kerro esteestäsi ja ehdota vaihtoa.",
+          "line_fi": "Vuokra on kolmekymmentä euroa kesältä eli viisitoista kummaltakin, ja palsta on uimarannan vieressä. Kastelemme vuoroviikoin, joten hoidatko sinä heinäkuun alun?",
+          "path": "assets/audio/exam/lines/full05-s-yhteinen-viljelypalsta-t5.ogg",
+          "synthetic_audio": true,
+          "model_answer_fi": "Heinäkuun kaksi ensimmäistä viikkoa olen valitettavasti matkoilla. Voisinko hoitaa kastelun sen sijaan heinäkuun kahtena viimeisenä viikkona?",
+          "answer_seconds": 20,
+          "duration_seconds": 10.61,
+          "bytes": 58482,
+          "sha256": "556a064bad432fbdfcd17902d7b54de96ed3a70539926031a4fa530689b09e98",
+          "script_sha256": "cc4aa5cf5b8b4f9df9fc671ee3e6bcae1a5089993547e429cf705473d8f29386"
+        },
+        {
+          "id": "full05-s-yhteinen-viljelypalsta-t6",
+          "prompt_fi": "Vahvista aika ja kiitä.",
+          "line_fi": "Totta kai, vaihdetaan vuoroja. Aloitetaan sitten lauantaina kello kymmenen, niin näytän sinulle paikat ja tuon lapion ja hanskat.",
+          "path": "assets/audio/exam/lines/full05-s-yhteinen-viljelypalsta-t6.ogg",
+          "synthetic_audio": true,
+          "model_answer_fi": "Lauantaina kymmeneltä sopii hyvin. Kiitos, Pirkko, odotan tätä jo innolla!",
+          "answer_seconds": 15,
+          "duration_seconds": 9.06,
+          "bytes": 50547,
+          "sha256": "08654fcd71f2184e831316125ab1ea06152168d70c5a5c86f0c5d73c5b20b29e",
+          "script_sha256": "4b05f0d0e358b672af91cc3c04bbb74bbdbf3d3e95164736b3e846c08a9c4dc3"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-koe",
+        "content_hash": "sha256:413a4d88690ce3cfa2f5b04e8ae0f8b469729a0d3b01538938174c166a29067c"
       }
     },
     {
@@ -1104,33 +1300,68 @@
         {
           "id": "full05-s-arjen-tilanteita-viisi-t1",
           "prompt_fi": "Lainasit työkaveriltasi sateenvarjon ja unohdit sen bussiin. Nyt hän pyytää sitä takaisin, koska ulkona sataa. Mitä sanot?",
-          "model_answer_fi": "Voi ei, olen tosi pahoillani. Unohdin sateenvarjosi eilen bussiin. Kysyn sitä löytötavaroista, ja jos sitä ei löydy, ostan sinulle uuden."
+          "model_answer_fi": "Voi ei, olen tosi pahoillani. Unohdin sateenvarjosi eilen bussiin. Kysyn sitä löytötavaroista, ja jos sitä ei löydy, ostan sinulle uuden.",
+          "answer_seconds": 25,
+          "path": "assets/audio/exam/lines/full05-s-arjen-tilanteita-viisi-t1.ogg",
+          "synthetic_audio": true,
+          "duration_seconds": 9.47,
+          "bytes": 52765,
+          "sha256": "a14bbb35b18cf88bca7778c7b1436d8a5d1d81dbc8f5c01f348c24d9d20c94df",
+          "script_sha256": "f7ec6df236c52479da95c33ef9760a8c77caafa47df83047291dd611f824c476"
         },
         {
           "id": "full05-s-arjen-tilanteita-viisi-t2",
           "prompt_fi": "Naapurisi kutsuu sinut illalla katsomaan jääkiekko-ottelua. Et aio mennä, koska laji ei kiinnosta sinua, mutta pidät naapuristasi. Mitä sanot?",
-          "model_answer_fi": "Kiitos kutsusta, olipa mukavaa, että ajattelit minua! En vain ole mikään jääkiekkoihminen. Voisinko sen sijaan tulla joskus kahville?"
+          "model_answer_fi": "Kiitos kutsusta, olipa mukavaa, että ajattelit minua! En vain ole mikään jääkiekkoihminen. Voisinko sen sijaan tulla joskus kahville?",
+          "answer_seconds": 25,
+          "path": "assets/audio/exam/lines/full05-s-arjen-tilanteita-viisi-t2.ogg",
+          "synthetic_audio": true,
+          "duration_seconds": 11.02,
+          "bytes": 60542,
+          "sha256": "b1424b2001ae672e19ddf1c69137157cf2c1c3b238305a2cc909d4ce93f8d0ff",
+          "script_sha256": "a61a7929a7e3ce863c6eb075b9c36abc53e10fb2cc19cba600191907b8344d44"
         },
         {
           "id": "full05-s-arjen-tilanteita-viisi-t3",
           "prompt_fi": "Olet elokuvissa. Kaksi vierasta aikuista juttelee takanasi kovaan ääneen, etkä saa selvää, mitä elokuvassa puhutaan. Mitä sanot?",
-          "model_answer_fi": "Anteeksi, voisitteko jutella vähän hiljempaa? En oikein kuule elokuvaa."
+          "model_answer_fi": "Anteeksi, voisitteko jutella vähän hiljempaa? En oikein kuule elokuvaa.",
+          "answer_seconds": 20,
+          "path": "assets/audio/exam/lines/full05-s-arjen-tilanteita-viisi-t3.ogg",
+          "synthetic_audio": true,
+          "duration_seconds": 9.3,
+          "bytes": 51304,
+          "sha256": "e9984fc76dd1fc055f894ffa067ba1b34973a92f13516e1901daf151968f7035",
+          "script_sha256": "5e9476c02171f9908b6eaf375e1770f8f5cb1c30f5c60e5bae3a480da27dfb8f"
         },
         {
           "id": "full05-s-arjen-tilanteita-viisi-t4",
           "prompt_fi": "Hammaslääkäri selittää nopeasti, mitä saat syödä hoidon jälkeen. Ymmärrät vain osan, ja hän on jo lähdössä huoneesta. Mitä sanot?",
-          "model_answer_fi": "Anteeksi, minulta meni osa ohi. Voisitteko sanoa vielä kerran vähän hitaammin, mitä saan syödä tänään?"
+          "model_answer_fi": "Anteeksi, minulta meni osa ohi. Voisitteko sanoa vielä kerran vähän hitaammin, mitä saan syödä tänään?",
+          "answer_seconds": 20,
+          "path": "assets/audio/exam/lines/full05-s-arjen-tilanteita-viisi-t4.ogg",
+          "synthetic_audio": true,
+          "duration_seconds": 9.09,
+          "bytes": 49620,
+          "sha256": "b17534e10c687c10ab7f1c437ad6a44bfd9da0bb30f8c5c0a30a3028a818ca28",
+          "script_sha256": "26adc80676320f92a03514b89c2bd41df73267e27d5ff0ebe3b2f1ab35472650"
         },
         {
           "id": "full05-s-arjen-tilanteita-viisi-t5",
           "prompt_fi": "Ystäväsi ei päässyt opiskelemaan alaa, josta hän on haaveillut vuosia. Hän sanoo, ettei yritä enää koskaan. Mitä sanot?",
-          "model_answer_fi": "Voi, olen niin pahoillani puolestasi. Olet nyt tietysti pettynyt, mutta moni pääsee sisään vasta toisella kerralla. Mietitään yhdessä, miten voisit valmistautua ensi vuoteen."
+          "model_answer_fi": "Voi, olen niin pahoillani puolestasi. Olet nyt tietysti pettynyt, mutta moni pääsee sisään vasta toisella kerralla. Mietitään yhdessä, miten voisit valmistautua ensi vuoteen.",
+          "answer_seconds": 25,
+          "path": "assets/audio/exam/lines/full05-s-arjen-tilanteita-viisi-t5.ogg",
+          "synthetic_audio": true,
+          "duration_seconds": 8.18,
+          "bytes": 47577,
+          "sha256": "aef58de0c81cb07b9bc2d0e7556e9ad6de25f1cc9f5031792abc641330498672",
+          "script_sha256": "1aaafb8bbbf4cc0cb846d68e2c31069923013812a7b5f845c98139b8625b0266"
         }
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-taysi",
-        "content_hash": "sha256:8c2adaeba528f6264b9fddc135f10ad1cfd8fd9c4cf03eefc0027b7737521a47"
+        "round": "2026-12-25-koe",
+        "content_hash": "sha256:135cbd7c73c6eaedc30940fd84ee42d42e40b25eaefc481325e70636f2590a3e"
       }
     },
     {
@@ -1144,10 +1375,15 @@
         "toisen vaihtoehdon hyvä puoli"
       ],
       "model_answer_fi": "Minä ostan mieluummin tavallisesta kaupasta. Ensimmäinen syy on se, että haluan nähdä ja kokeilla tuotetta. Tilasin kerran verkosta talvikengät, jotka olivat ihan liian kapeat, ja niiden palauttamiseen meni kaksi viikkoa. Kaupassa olisin huomannut asian minuutissa. Toinen syy on palvelu. Kun pesukoneemme hajosi, myyjä kysyi, kuinka monta meitä on, ja suositteli meille yllättävän halpaa mallia. Verkkosivu tuskin tekisi niin. On totta, että verkossa valikoima on suurempi ja hintoja on helppo vertailla. Jos asuu kaukana kaupungista, verkkokauppa voi olla ainoa järkevä vaihtoehto. Minäkin tilaan sieltä joskus kirjoja, joita ei löydy muualta. Silti toivon, että pienet kaupat säilyvät, ja siksi yritän käydä niissä mahdollisimman usein.",
+      "alternative": {
+        "title_fi": "Äänikirja vai paperikirja?",
+        "prompt_fi": "Yhä useampi kuuntelee kirjansa äänikirjoina, ja painettuja kirjoja ostetaan entistä vähemmän. Luetko sinä mieluummin painettua kirjaa vai kuunteletko äänikirjaa? Kerro kantasi ja kaksi syytä siihen. Mainitse myös, mitä hyvää toisessa vaihtoehdossa on.",
+        "model_answer_fi": "Minä luen mieluummin painettua kirjaa. Ensimmäinen syy on keskittyminen. Kun kuuntelen äänikirjaa, alan helposti tehdä samalla jotain muuta, vaikka siivota, ja hetken päästä huomaan, etten tiedä, mitä tarinassa tapahtui. Kun minulla on paperikirja kädessä, istun paikallani, ja ajatukset pysyvät tekstissä. Toinen syy liittyy kieleen. Opiskelen suomea, ja kun näen sanan paperilla, muistan paremmin, miten se kirjoitetaan. Voin myös pysähtyä, palata takaisin ja alleviivata uuden sanan lyijykynällä. Äänikirjassa lukija jatkaa eteenpäin, vaikka minulta jäisi lause ymmärtämättä. Toisaalta äänikirjassa on paljon hyvää. Sitä voi kuunnella bussissa, lenkillä tai ruokaa laittaessa, eli silloin, kun kädet ja silmät ovat varattuja. Lisäksi siitä kuulee, miten sanat äännetään. Pitkällä automatkalla minäkin kuuntelen mielelläni dekkaria. Mutta illalla sohvalla haluan kirjan, jonka sivuja voi kääntää."
+      },
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-taysi",
-        "content_hash": "sha256:fdd7e0b8ac885c895038305b94c7724fbe486f8152b07aa8a6e4106bfd1d6020"
+        "round": "2026-12-25-koe",
+        "content_hash": "sha256:7365654f711cf2a8af7d2954fdd8c55bf61dd9cc28b32581645efbe6449c86cd"
       }
     }
   ]

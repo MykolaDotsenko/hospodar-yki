@@ -16450,6 +16450,355 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-25-koe",
+      "checked_at": "2026-12-25",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-25",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-25-koe.md",
+      "not_checked_uk": "Нові репліки й ситуації озвучено після вичитки, на слух їх ніхто не перевіряв. У змінених одиницях перечитано нове: три короткі тексти з питаннями, шосту репліку й нове п'яте завдання першої розмови, другу розмову, час на відповідь, тему B обох думок. Перші п'ять реплік першої розмови, тексти ситуацій і тему A перевірено в раунді 2026-12-24-taysi; тут їх прочитано лише як тло. Повтори тем між наборами редактори не шукали: це звірено окремо за списком тем.",
+      "files": [
+        "learning/exercises/b1/exam-patterns/full-sets/set-01.json",
+        "learning/exercises/b1/exam-patterns/full-sets/set-02.json",
+        "learning/exercises/b1/exam-patterns/full-sets/set-03.json",
+        "learning/exercises/b1/exam-patterns/full-sets/set-04.json",
+        "learning/exercises/b1/exam-patterns/full-sets/set-05.json",
+        "learning/exercises/b1/exam-patterns/full-sets/set-06.json",
+        "learning/exercises/b1/exam-patterns/full-sets/set-07.json",
+        "learning/exercises/b1/exam-patterns/full-sets/set-08.json",
+        "learning/exercises/b1/exam-patterns/full-sets/set-09.json",
+        "learning/exercises/b1/exam-patterns/full-sets/set-10.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-01.json",
+          "id": "full01-r-jatekatoksen-uudet-ohjeet"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-01.json",
+          "id": "full01-r-paketti-automaatissa"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-01.json",
+          "id": "full01-r-lasten-sukset-myydaan"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-01.json",
+          "id": "full01-w-ilotulitus"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-01.json",
+          "id": "full01-s-soitto-leirintaalueelle"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-01.json",
+          "id": "full01-s-yhteinen-esitelma"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-01.json",
+          "id": "full01-s-viisi-tilannetta-a"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-01.json",
+          "id": "full01-s-uimataito-koulussa"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-02.json",
+          "id": "full02-r-poistumisharjoitus-keskiviikkona"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-02.json",
+          "id": "full02-r-arviointikeskustelun-ajanvaraus"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-02.json",
+          "id": "full02-r-siivooja-toimistotaloon"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-02.json",
+          "id": "full02-w-viikkoraha-kotitoista"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-02.json",
+          "id": "full02-s-soitto-elainlaakariin"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-02.json",
+          "id": "full02-s-kesalomien-sopiminen"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-02.json",
+          "id": "full02-s-viisi-tilannetta-b"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-02.json",
+          "id": "full02-s-oma-vai-vuokra"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-03.json",
+          "id": "full03-r-katujen-kevatpesu"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-03.json",
+          "id": "full03-r-lautapeli-ilta-perjantaina"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-03.json",
+          "id": "full03-r-ompelukurssi-aloittelijoille"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-03.json",
+          "id": "full03-w-palkka-ilmoitukseen"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-03.json",
+          "id": "full03-s-soitto-autokouluun"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-03.json",
+          "id": "full03-s-yhteinen-kirpputoripoyta"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-03.json",
+          "id": "full03-s-viisi-tilannetta-kampaajalta-portaisiin"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-03.json",
+          "id": "full03-s-valmismatka-vai-omatoimimatka"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-04.json",
+          "id": "full04-r-kesan-puistoruokailu"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-04.json",
+          "id": "full04-r-elakelahja-tyokaverille"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-04.json",
+          "id": "full04-r-ikkunanpesu-kotiin"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-04.json",
+          "id": "full04-w-lemmikki-toimistolla"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-04.json",
+          "id": "full04-s-juhlatilan-vuokraus"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-04.json",
+          "id": "full04-s-viikonloppumatka-tallinnaan"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-04.json",
+          "id": "full04-s-viisi-tilannetta-hississa-ja-asemalla"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-04.json",
+          "id": "full04-s-koulu-alkaa-yhdeksalta"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-05.json",
+          "id": "full05-r-suutari-lomalla"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-05.json",
+          "id": "full05-r-kimppakyyti-toihin"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-05.json",
+          "id": "full05-r-kielikahvila-kirjastossa"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-05.json",
+          "id": "full05-w-onko-talkoot-pakko"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-05.json",
+          "id": "full05-s-opastus-museossa"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-05.json",
+          "id": "full05-s-yhteinen-viljelypalsta"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-05.json",
+          "id": "full05-s-arjen-tilanteita-viisi"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-05.json",
+          "id": "full05-s-verkosta-vai-kaupasta"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-06.json",
+          "id": "full06-r-matonpesupaikka-avataan"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-06.json",
+          "id": "full06-r-hammashoitolan-uusi-aika"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-06.json",
+          "id": "full06-r-mansikoiden-itsepoiminta"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-06.json",
+          "id": "full06-w-puutalot-vai-kerrostalot"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-06.json",
+          "id": "full06-s-auto-viikonlopuksi"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-06.json",
+          "id": "full06-s-uuden-tyokaverin-opastus"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-06.json",
+          "id": "full06-s-viisi-arjen-hetkea"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-06.json",
+          "id": "full06-s-yhteinen-vai-oma-sauna"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-07.json",
+          "id": "full07-r-taukohuoneen-jaakaappi"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-07.json",
+          "id": "full07-r-turnauksen-uusi-paikka"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-07.json",
+          "id": "full07-r-kuntosalin-syystarjous"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-07.json",
+          "id": "full07-w-nimimerkit-verkossa"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-07.json",
+          "id": "full07-s-kaytetty-kirjoituspoyta"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-07.json",
+          "id": "full07-s-kissa-hoitoon-naapurille"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-07.json",
+          "id": "full07-s-viisi-tilannetta-viesti"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-07.json",
+          "id": "full07-s-elokuvailta-kotona-vai-teatterissa"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-08.json",
+          "id": "full08-r-influenssarokotukset-terveysasemalla"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-08.json",
+          "id": "full08-r-koulukuvaus-tiistaina"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-08.json",
+          "id": "full08-r-kesateatterin-naytokset"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-08.json",
+          "id": "full08-w-matkailijoiden-maara"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-08.json",
+          "id": "full08-s-soitto-kylpylahotelliin"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-08.json",
+          "id": "full08-s-kertaus-ennen-koetta"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-08.json",
+          "id": "full08-s-viisi-tilannetta-taksi"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-08.json",
+          "id": "full08-s-nuoren-ensimmainen-oma-koti"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-09.json",
+          "id": "full09-r-paivakodin-kesapaivystys"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-09.json",
+          "id": "full09-r-silmalasit-valmiina"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-09.json",
+          "id": "full09-r-ensiapukurssi-asukastalolla"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-09.json",
+          "id": "full09-w-lentamisen-vahentaminen"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-09.json",
+          "id": "full09-s-juhlapuku-pesulaan"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-09.json",
+          "id": "full09-s-yhteinen-liikuntaharrastus"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-09.json",
+          "id": "full09-s-viisi-tilannetta-junasta-bussijonoon"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-09.json",
+          "id": "full09-s-kotitoiden-jakaminen"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-10.json",
+          "id": "full10-r-ilmanvaihdon-puhdistus"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-10.json",
+          "id": "full10-r-koiran-rokotusmuistutus"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-10.json",
+          "id": "full10-r-polttopuita-myydaan"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-10.json",
+          "id": "full10-w-kaikki-lomalle-heinakuussa"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-10.json",
+          "id": "full10-s-kukat-aidin-juhliin"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-10.json",
+          "id": "full10-s-kokkausilta-ystavan-kanssa"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-10.json",
+          "id": "full10-s-viisi-tilannetta-kurpitsasta-kokoukseen"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-10.json",
+          "id": "full10-s-lasten-sana-perheessa"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

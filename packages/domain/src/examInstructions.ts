@@ -31,7 +31,7 @@ const secondsUk = (n: number) => pluralUk(n, "секунду", "секунди",
 const timesFi = (n: number) => n === 1 ? "vain yhden kerran" : `${NUMBER_FI[n] ?? n} kertaa`;
 const timesUk = (n: number) => n === 1 ? "лише один раз" : pluralUk(n, "раз", "рази", "разів");
 
-type Item = Pick<ExamItem, "skill" | "kind" | "sourceId" | "taskKind" | "textKind" | "line">;
+type Item = Pick<ExamItem, "skill" | "kind" | "sourceId" | "taskKind" | "textKind" | "line" | "said" | "twoTopics">;
 
 export function examInstructions({ items, rules, minutes, windows }: {
   items: readonly Item[]; rules: ExamRules; minutes: number; windows: SpeakingWindows;
@@ -91,6 +91,7 @@ export function examInstructions({ items, rules, minutes, windows }: {
   say("save", "Vastauksesi tallentuvat automaattisesti. Voit keskeyttää kokeen ja jatkaa myöhemmin.",
     "Твої відповіді зберігаються самі. Можна перервати симуляцію й продовжити пізніше.");
   if (minutes > 0 || ownTime.length) say("pause", "Aika kuluu myös silloin, kun koe on keskeytetty.", "Поки симуляцію перервано, час теж іде.");
+  if (run) say("options", "Tekstin kokoa ja värejä voit muuttaa kohdasta Asetukset.", "Розмір тексту й кольори можна змінити в меню налаштувань угорі.");
   if (rules.reviewScreen && (!run || paged.length)) say("review", "Ennen lopettamista näet, mihin tehtäviin et ole vastannut.", "Перед завершенням побачиш, на які завдання ще немає відповіді.");
 
   const open = skills.filter(k => k === "writing" || k === "speaking"), keyed = skills.length > open.length;
@@ -106,6 +107,7 @@ export function examInstructions({ items, rules, minutes, windows }: {
     const howToAnswer = () => {
       if (kinds.has("choice")) add("choice", "Valitse monivalintatehtävässä oikea vaihtoehto.", "У завданні з вибором обери правильний варіант.");
       if (kinds.has("boolean")) add("boolean", "Valitse väittämätehtävässä, onko väittämä oikein vai väärin.", "У завданні з твердженням обери, правильне воно чи ні.");
+      if (kinds.has("choice") || kinds.has("boolean")) add("clear", "Valinnan voi poistaa painikkeesta Tyhjennä valinta.", "Вибір можна прибрати кнопкою під варіантами.");
       if (kinds.has("text")) add("open", "Kirjoita avoimeen kysymykseen lyhyt vastaus.", "На відкрите запитання напиши коротку відповідь.");
     };
     if (skill === "reading") {
@@ -139,15 +141,20 @@ export function examInstructions({ items, rules, minutes, windows }: {
         rules.counter === "words" ? "Під час письма видно, скільки в тексті слів." : "Під час письма видно, скільки в тексті знаків.");
       if (!rules.pasteAllowed) add("paste", "Kopioitua tekstiä ei voi liittää vastaukseen.", "Вставити скопійований текст не можна.");
       if (run && own.some(i => i.textKind)) add("least", "Jokaisessa tehtävässä kerrotaan, montako sanaa tekstissä pitää vähintään olla.", "У кожному завданні сказано, скільки щонайменше слів має бути в тексті.");
+      if (own.some(i => i.twoTopics)) add("topics", "Mielipidetehtävässä on kaksi aihetta. Valitse niistä toinen.", "У завданні на власну думку є дві теми. Обери одну з них.");
     } else if (run) {
       add("what", "Puhu suomeksi ja vastaa jokaiseen tehtävään.", "Говори фінською й дай відповідь у кожному завданні.");
       add("timed", "Jokaisessa tehtävässä näet, kuinka paljon aikaa on jäljellä. Nauhoitus alkaa merkkiäänestä ja päättyy itsestään, kun vastausaika loppuu.",
         "У кожному завданні видно, скільки часу лишилося. Запис починається із сигналу й завершується сам, коли час на відповідь вийшов.");
-      if (own.some(i => i.line)) add("heard", "Keskustelussa kuulet toisen ihmisen puheenvuorot. Vastaa heti merkkiäänen jälkeen.", "У розмові ти чуєш репліки співрозмовника. Відповідай одразу після сигналу.");
+      if (own.some(i => i.line)) add("heard", "Ennen keskustelua saat hetken aikaa lukea tilanteen. Keskustelussa kuulet toisen ihmisen puheenvuorot. Vastaa heti merkkiäänen jälkeen.",
+        "Перед розмовою є трохи часу прочитати ситуацію. У розмові ти чуєш репліки співрозмовника. Відповідай одразу після сигналу.");
+      if (own.some(i => i.said)) add("said", "Tilanteet näet ruudulla. Saat ensin lukea tilanteen, sitten kuulet sen. Vastaa merkkiäänen jälkeen.",
+        "Ситуації показано на екрані. Спершу ти читаєш ситуацію, потім чуєш її. Відповідай після сигналу.");
+      if (own.some(i => i.twoTopics)) add("topics", "Mielipidetehtävässä on kaksi aihetta. Valitse niistä toinen.", "У завданні на власну думку є дві теми. Обери одну з них.");
       add("once", "Vastausta ei voi nauhoittaa uudelleen.", "Записати відповідь ще раз не можна.");
       add("typed", "Jos et voi nauhoittaa, kirjoita, mitä sanoisit.", "Якщо записати не вдається, напиши свою відповідь текстом.");
-      add("name", "Opetushallituksen harjoitustestissä kokelas sanoo nimensä osan alussa ja lopussa. Tässä harjoituksessa nimeä ei kysytä eikä nauhoiteta.",
-        "У тренувальному тесті Управління освіти Фінляндії на початку й наприкінці частини називають своє ім'я. Тут імені не питають і не записують.");
+      add("name", "Osan alussa ja lopussa sanot nimesi, kuten Opetushallituksen harjoitustestissä. Nimeä ei nauhoiteta.",
+        "На початку й наприкінці частини ти називаєш своє ім'я, як у тренувальному тесті Управління освіти Фінляндії. Ім'я не записується.");
     } else {
       add("what", "Puhu suomeksi ja nauhoita vastauksesi. Käynnistä nauhoitus itse. Voit nauhoittaa vastauksen uudelleen.",
         "Говори фінською й запиши свою відповідь. Запис вмикаєш ти. Відповідь можна записати ще раз.");

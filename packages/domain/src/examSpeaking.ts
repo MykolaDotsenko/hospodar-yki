@@ -23,13 +23,25 @@ export const PRACTICE_TASK_WINDOWS = Object.freeze({
   dialogue: { prepSeconds: 10, responseSeconds: 20 }, situations: { prepSeconds: 20, responseSeconds: 30 },
   line: { prepSeconds: 0, responseSeconds: 20 },
 });
-type SpokenTask = Pick<ExamItem, "taskKind" | "line">;
-const practiceWindows = (item?: SpokenTask) => !item?.taskKind ? PRACTICE_SPEAKING_WINDOWS : PRACTICE_TASK_WINDOWS[item.line ? "line" : item.taskKind];
-/** How long one timed task takes: the partner's line, the preparation and the answer. */
+type SpokenTask = Pick<ExamItem, "taskKind" | "line" | "said" | "answerSeconds">;
+/** A turn may set its own answer time (ten seconds for a greeting, twenty-five for a choice with reasons), as the practice test does. */
+const practiceWindows = (item?: SpokenTask) => {
+  if (!item?.taskKind) return PRACTICE_SPEAKING_WINDOWS;
+  const w = PRACTICE_TASK_WINDOWS[item.line ? "line" : item.taskKind];
+  return item.answerSeconds ? { ...w, responseSeconds: item.answerSeconds } : w;
+};
+/** How long one timed task takes: the time to read or prepare, what is heard (a partner's line or the situation), and the answer. */
 export const spokenSeconds = (item: SpokenTask): number => {
   const w = practiceWindows(item);
-  return (item.line?.seconds ?? 0) + w.prepSeconds + w.responseSeconds;
+  return (item.line?.seconds ?? item.said?.seconds ?? 0) + w.prepSeconds + w.responseSeconds;
 };
+/**
+ * In the practice test the candidate says the own name at the start and at the end of the speaking part, ten seconds each.
+ * The run keeps the two moments and their length; nothing is recorded then.
+ */
+export const NAME_SECONDS = 10;
+/** Before the first line of a conversation the learner reads its situation. The practice test gives such a moment; its length here is this app's own. */
+export const TALK_READ_SECONDS = 20;
 
 export interface SpeakingWindows { prepSeconds: number; responseSeconds: number; source: "practice" | "profile" }
 export type SpeakingPhase = "prep" | "respond" | "over";

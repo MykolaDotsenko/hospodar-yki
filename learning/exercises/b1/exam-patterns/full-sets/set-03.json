@@ -7,7 +7,7 @@
   "not_official_yki": true,
   "exact_digital_format_verified": false,
   "human_cefr_calibrated": false,
-  "scope_warning": "Original practice set. Task families follow research/yki/yki-official-patterns-v2.json; the number of items (56 on texts and recordings), timing and screen behaviour are this app's own choice, not verified facts about the 2027 digital exam. \"aimed_at\" is the level the author wrote for, not a measured difficulty. Listening uses one synthetic voice in two variants. Open answers, writing and speaking are never scored; model answers are examples for after the attempt.",
+  "scope_warning": "Original practice set. Task families follow research/yki/yki-official-patterns-v2.json; the number of items (61 on texts and recordings: the reading part has eight texts and 33 items, the speaking part two conversations of six turns, as seen in the practice test of the Finnish National Agency for Education; the listening part is this app's own six recordings), timing and screen behaviour are this app's own choice, not verified facts about the 2027 digital exam. \"aimed_at\" is the level the author wrote for, not a measured difficulty. Listening uses one synthetic voice in two variants. Open answers, writing and speaking are never scored; model answers are examples for after the attempt.",
   "exam_only": "No LEARN module may load this file: an item here is first seen in an exam attempt.",
   "audio": {
     "human": false,
@@ -15,6 +15,88 @@
     "voice": "Piper fi-harri-low; variant B is the same voice made higher"
   },
   "reading": [
+    {
+      "id": "full03-r-katujen-kevatpesu",
+      "title_fi": "Katujen kevätpesu",
+      "aimed_at": "B1",
+      "genre": "notice",
+      "text_fi": "Katujen kevätpesu Myllykadulla\n\nMyllykatu puhdistetaan talven hiekoitushiekasta ensi viikolla. Parittomien talonumeroiden puoli pestään tiistaina ja parillisten puoli keskiviikkona. Työ tehdään kello 7–16.\n\nSiirrä autosi pois pestävältä puolelta jo edellisenä iltana. Kadulle jääneet autot siirretään lähikadulle, ja siirrosta peritään omistajalta 90 euroa. Taloyhtiöiden pihoja pesu ei koske.\n\nPesupäivinä autoa voi pitää maksutta uimarannan pysäköintialueella.\n\nJos on pakkasta tai sataa lunta, pesu siirtyy viikolla eteenpäin.\n\nKaupungin katuhuolto",
+      "questions": [
+        {
+          "id": "full03-r-katujen-kevatpesu-q1",
+          "type": "true_false",
+          "statement_fi": "Keskiviikkona auton saa pitää Myllykadulla talon numero 7 edessä.",
+          "answer": true,
+          "evidence_fi": "Parittomien talonumeroiden puoli pestään tiistaina ja parillisten puoli keskiviikkona.",
+          "why_uk": "Непарний бік вулиці миють у вівторок, а будинок номер сім стоїть саме на ньому, тож у середу там уже не прибирають."
+        },
+        {
+          "id": "full03-r-katujen-kevatpesu-q2",
+          "type": "true_false",
+          "statement_fi": "Lumisateella katu pestään silti ilmoitettuina päivinä.",
+          "answer": false,
+          "evidence_fi": "Jos on pakkasta tai sataa lunta, pesu siirtyy viikolla eteenpäin.",
+          "why_uk": "Якщо мороз або йде сніг, миття вулиці переносять на тиждень пізніше."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-koe",
+        "content_hash": "sha256:7f9fcff11436868327a1d17a56a133421dd2fcc3231699c0802a35f318c85996"
+      }
+    },
+    {
+      "id": "full03-r-lautapeli-ilta-perjantaina",
+      "title_fi": "Tuletko pelaamaan?",
+      "aimed_at": "B1",
+      "genre": "message",
+      "text_fi": "Hei Tuomas!\n\nJärjestän perjantaina lautapeli-illan, ja toivoisin, että pääsisit mukaan. Aloitamme kello 18, mutta voit tulla myöhemminkin, jos työvuorosi venyy.\n\nPelejä minulla on tarpeeksi, joten omia ei tarvitse tuoda. Teen meille keittoa, ja jokainen voi tuoda jotain pientä naposteltavaa. Lopetamme viimeistään kymmeneltä, koska naapurin vauva herää helposti.\n\nOvikoodi on vaihtunut, joten soita minulle alaovelta, niin tulen avaamaan. Kerro keskiviikkoon mennessä, tuletko, sillä pöydän ääreen mahtuu vain kuusi pelaajaa.\n\nHenna",
+      "questions": [
+        {
+          "id": "full03-r-lautapeli-ilta-perjantaina-q1",
+          "type": "true_false",
+          "statement_fi": "Tuomas voi osallistua, vaikka hän ei ehtisi paikalle heti illan alkuun.",
+          "answer": true,
+          "evidence_fi": "Aloitamme kello 18, mutta voit tulla myöhemminkin, jos työvuorosi venyy.",
+          "why_uk": "Вечір починається о вісімнадцятій, але Генна пише, що можна прийти й пізніше, якщо зміна на роботі затягнеться."
+        },
+        {
+          "id": "full03-r-lautapeli-ilta-perjantaina-q2",
+          "type": "open",
+          "prompt_fi": "Miksi peli-ilta päättyy viimeistään kello kymmenen?",
+          "model_answer_fi": "Naapurin vauva herää helposti.",
+          "evidence_fi": "Lopetamme viimeistään kymmeneltä, koska naapurin vauva herää helposti.",
+          "why_uk": "Закінчити треба не пізніше десятої, бо сусідське немовля легко прокидається."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-koe",
+        "content_hash": "sha256:b0b335d944a9b6a04e90b53ec7f68951be447aaa69e3bb7832008c30f7e0b16d"
+      }
+    },
+    {
+      "id": "full03-r-ompelukurssi-aloittelijoille",
+      "title_fi": "Ompelukurssi aloittelijoille",
+      "aimed_at": "B1",
+      "genre": "ad",
+      "text_fi": "Opi ompelemaan omat verhot tai korjaamaan lempifarkkusi!\n\nAloittelijoiden ompelukurssi kokoontuu kansalaisopiston tekstiililuokassa kuutena tiistaina kello 18–20.15. Ensimmäinen kerta on 16. syyskuuta. Ryhmään otetaan kahdeksan opiskelijaa, ja jokaiselle on oma ompelukone.\n\nKurssi maksaa 54 euroa. Hintaan kuuluvat langat ja neulat, mutta kankaat jokainen tuo itse. Ensimmäisellä kerralla kangasta ei vielä tarvita, koska harjoittelemme koneen käyttöä.\n\nIlmoittaudu verkossa viimeistään 9. syyskuuta.\n\nHarjulan kansalaisopisto",
+      "questions": [
+        {
+          "id": "full03-r-ompelukurssi-aloittelijoille-q1",
+          "type": "open",
+          "prompt_fi": "Mitä opiskelijan täytyy itse tuoda kurssille?",
+          "model_answer_fi": "Omat kankaat.",
+          "evidence_fi": "Hintaan kuuluvat langat ja neulat, mutta kankaat jokainen tuo itse.",
+          "why_uk": "Нитки й голки входять у ціну курсу, а тканину кожен учасник приносить сам."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-koe",
+        "content_hash": "sha256:247895434740088ee733a0f103099d431972883f55dc3f0053d5ca4b6efcd395"
+      }
+    },
     {
       "id": "full03-r-jaahalli-ilmoitukset",
       "title_fi": "Jäähallin ja urheilupuiston ilmoitukset",
@@ -993,14 +1075,18 @@
       "required_points_fi": [
         "oma kanta",
         "kaksi perustelua",
-        "työnantajien vastaväite ja vastaus siihen",
+        "vastaväite ja vastaus siihen",
         "johtopäätös"
       ],
       "model_answer_fi": "Palkka kuuluu työpaikkailmoitukseen\n\nKun ostan takin, näen hinnan, ennen kuin sovitan sitä. Työpaikkaa hakiessani joudun sen sijaan usein arvaamaan, paljonko työstä maksetaan. Minusta palkan pitäisi näkyä jokaisessa ilmoituksessa.\n\nEnsinnäkin se säästäisi aikaa. Kukaan ei hakisi paikkaa, jonka palkalla ei tule toimeen, ja työnantaja saisi vähemmän turhia hakemuksia. Toiseksi avoimuus olisi reilua. Nyt parhaan palkan saa usein se, joka uskaltaa pyytää, eikä se, joka osaa työn. Varsinkin nuoret ja alanvaihtajat pyytävät helposti liian vähän.\n\nTyönantajat sanovat, että palkka riippuu hakijan kokemuksesta. Se pitää paikkansa, mutta ilmoituksessa voisi hyvin kertoa palkan ala- ja ylärajan. Ymmärrän myös, etteivät yritykset halua paljastaa palkkojaan kilpailijoille. Hakijan oikeus tietää on minusta kuitenkin tärkeämpi.\n\nSiksi toivon, että ainakin suuret yritykset näyttäisivät tässä hyvää esimerkkiä. Muut seuraisivat pian perässä, kun parhaat hakijat alkaisivat valita avoimia työnantajia.",
+      "alternative": {
+        "prompt_fi": "Verkkolehti kysyy lukijoiltaan, pitäisikö vuokrattavat sähköpotkulaudat kieltää kaupunkien keskustoissa. Kirjoita lehteen mielipiteesi. Kerro kantasi, anna sille kaksi perustelua ja vastaa myös siihen, mitä potkulautojen käyttäjät voivat sanoa vastaan.",
+        "model_answer_fi": "Kävelykatu kuuluu kävelijöille\n\nMinusta vuokrattavat sähköpotkulaudat pitäisi kieltää ainakin keskustan kävelykaduilla ja toreilla.\n\nEnsimmäinen perusteluni on turvallisuus. Lauta kulkee nopeasti ja lähes äänettömästi, eikä jalankulkija ehdi väistää. Äitini käyttää rollaattoria, eikä hän enää uskalla lähteä lauantaisin yksin torille. Toinen perusteluni on järjestys. Laudat jätetään usein keskelle jalkakäytävää, ja lastenvaunujen kanssa kulkevat joutuvat kiertämään ne ajoradan kautta. Näkövammaiselle maassa makaava lauta on todellinen vaara.\n\nLaudoilla ajavat sanovat, että ne ovat nopea ja ympäristöystävällinen tapa liikkua. Se on totta silloin, kun lauta korvaa automatkan. Useimmiten sillä kuitenkin ajetaan matka, jonka olisi voinut kävellä. Sitä paitsi kielto koskisi vain pientä aluetta: pyöräteillä laudoilla saisi ajaa kuten ennenkin.\n\nKeskustassa on siis tilaa kaikille, kunhan jokainen pysyy omalla väylällään. Kielto ei veisi keneltäkään kulkuvälinettä, mutta kävelijät saisivat takaisin rauhansa. Kävelykadun nimi kertoo jo, kenelle se on tarkoitettu."
+      },
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-taysi",
-        "content_hash": "sha256:ce5b40ffe303c828f56ef8fb75c645e182a23373a23fa7dea1e822805112021a"
+        "round": "2026-12-25-koe",
+        "content_hash": "sha256:82f1676967fbf30ed0bc66ea54505c44b954f7675403abbdc56f6d4882cd0c93"
       }
     }
   ],
@@ -1040,7 +1126,8 @@
           "duration_seconds": 5.38,
           "bytes": 28891,
           "sha256": "1c5db216d4fd7dc8ad96d1436477f408d09d8be8a0a74de8d52494af4a778a72",
-          "script_sha256": "6136e1a9a374e3543e06e953dd7590f8be94f77122f41829fbacf17e9feba2d0"
+          "script_sha256": "6136e1a9a374e3543e06e953dd7590f8be94f77122f41829fbacf17e9feba2d0",
+          "answer_seconds": 20
         },
         {
           "id": "full03-s-soitto-autokouluun-t2",
@@ -1052,7 +1139,8 @@
           "duration_seconds": 9.43,
           "bytes": 48946,
           "sha256": "6d3cbe86b480b02e8407f53e932edc118bbdfa07ca6b39ed848018a57e4e471e",
-          "script_sha256": "6d6ca93bf503aa46abae9018ff1757584f260b19a19cc03bc33f93f544e496e7"
+          "script_sha256": "6d6ca93bf503aa46abae9018ff1757584f260b19a19cc03bc33f93f544e496e7",
+          "answer_seconds": 25
         },
         {
           "id": "full03-s-soitto-autokouluun-t3",
@@ -1064,7 +1152,8 @@
           "duration_seconds": 9.73,
           "bytes": 50316,
           "sha256": "85ec593523da282a4224b1848494208473128c5b3c581d745fb92693c0b1d568",
-          "script_sha256": "75c3815fe4f3a31af2acd8fe16215c46af3d5c7df4e339ee4a837da86e8ee89f"
+          "script_sha256": "75c3815fe4f3a31af2acd8fe16215c46af3d5c7df4e339ee4a837da86e8ee89f",
+          "answer_seconds": 20
         },
         {
           "id": "full03-s-soitto-autokouluun-t4",
@@ -1076,25 +1165,132 @@
           "duration_seconds": 10.06,
           "bytes": 52827,
           "sha256": "53e8e248bdaebda7d7d457384a37a0ec96aab0f040ad700fc332b226117b3d5a",
-          "script_sha256": "1d3f3ca03d71b78c867ace5a52c62c28f8fc85b3ba36a76bbbf4c4fb18948708"
+          "script_sha256": "1d3f3ca03d71b78c867ace5a52c62c28f8fc85b3ba36a76bbbf4c4fb18948708",
+          "answer_seconds": 20
         },
         {
           "id": "full03-s-soitto-autokouluun-t5",
-          "prompt_fi": "Ehdota päivää ja kellonaikaa, kiitä ja lopeta puhelu.",
+          "prompt_fi": "Ehdota päivää ja kysy, tarvitsetko mukaan muuta.",
           "line_fi": "Hyviä kysymyksiä. Lähetän sinulle tarkan hinnaston vielä tänään. Ilmoittautumista varten sinun pitää käydä toimistollamme ja näyttää henkilökortti. Mikä päivä sopisi?",
           "path": "assets/audio/exam/lines/full03-s-soitto-autokouluun-t5.ogg",
           "synthetic_audio": true,
-          "model_answer_fi": "Pääsisin käymään perjantaina, koska se on vapaapäiväni. Sopisiko kello kymmenen? Kiitos avusta ja nähdään perjantaina!",
+          "model_answer_fi": "Pääsisin käymään perjantaina, koska se on vapaapäiväni. Tarvitsenko mukaan jotain muuta kuin henkilökortin?",
           "duration_seconds": 10.98,
           "bytes": 57597,
           "sha256": "57d619f542ecb8bcca46572c2196468c5785a51f73519366914341fab6d6891f",
-          "script_sha256": "aecd5383c50fbb4acd3d7b44510a9ea76068e9d5ede53787783901004d7bd7bb"
+          "script_sha256": "aecd5383c50fbb4acd3d7b44510a9ea76068e9d5ede53787783901004d7bd7bb",
+          "answer_seconds": 20
+        },
+        {
+          "id": "full03-s-soitto-autokouluun-t6",
+          "prompt_fi": "Kiitä ja lopeta puhelu.",
+          "line_fi": "Se sopii hyvin, toimisto on auki arkisin yhdeksästä kuuteen. Muuta et tarvitse kuin henkilökortin. Tervetuloa käymään!",
+          "path": "assets/audio/exam/lines/full03-s-soitto-autokouluun-t6.ogg",
+          "synthetic_audio": true,
+          "model_answer_fi": "Selvä, kiitos paljon avusta. Nähdään perjantaina, hei hei!",
+          "answer_seconds": 10,
+          "duration_seconds": 8.9,
+          "bytes": 46469,
+          "sha256": "00d355832c9d89e9698cb81ba7f5351f3879d40737f02a6e842c19fcc8de5b95",
+          "script_sha256": "3bfcd7b1ac2bd14e1c6a2dd07640751e03fead0ce70d6b9aec7c104a718f9ab6"
         }
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-taysi",
-        "content_hash": "sha256:17568daa592ffde28a67cee00fb0a4c963b15045ecb27d89d6f63837e4142492"
+        "round": "2026-12-25-koe",
+        "content_hash": "sha256:0dd943f1eff547573a4c112a0ebb5e99c97b5f221d38f1d81c396ceee42b66db"
+      }
+    },
+    {
+      "id": "full03-s-yhteinen-kirpputoripoyta",
+      "kind": "dialogue",
+      "title_fi": "Yhteinen kirpputoripöytä",
+      "prompt_fi": "Olet kahvilla ystäväsi Tiinan kanssa. Kotiisi on kertynyt paljon lastenvaatteita, kirjoja ja astioita, ja haluaisit myydä ne kirpputorilla. Itsepalvelukirpputorin pöytä maksaa 40 euroa viikolta, ja haluaisit jakaa pöydän ja vuokran Tiinan kanssa. Sinulle sopisi parhaiten viikko, joka alkaa ensi kuun ensimmäisenä maanantaina. Autoa sinulla ei ole.",
+      "partner_voice": "A",
+      "turns": [
+        {
+          "id": "full03-s-yhteinen-kirpputoripoyta-t1",
+          "prompt_fi": "Tervehdi ja kerro ideasi.",
+          "line_fi": "Kiva nähdä pitkästä aikaa! Mikä se ehdotus oli, josta kirjoitit viestissä?",
+          "path": "assets/audio/exam/lines/full03-s-yhteinen-kirpputoripoyta-t1.ogg",
+          "synthetic_audio": true,
+          "model_answer_fi": "Hei, kiva nähdä sinuakin! Ajattelin, että voisimme vuokrata yhdessä pöydän kirpputorilta ja myydä siellä ylimääräiset tavaramme.",
+          "answer_seconds": 20,
+          "duration_seconds": 5.55,
+          "bytes": 33071,
+          "sha256": "4f7f09f3d2339a497a21c22aec5ea3dc28adc902bc24018f6745c22ad81ea852",
+          "script_sha256": "54a33d453e2bfd0423c6e9cc68f72c2222bcdb4e507ccd7f962a8540542dffee"
+        },
+        {
+          "id": "full03-s-yhteinen-kirpputoripoyta-t2",
+          "prompt_fi": "Kerro tavaroistasi ja vuokrasta.",
+          "line_fi": "Hyvä idea, minunkin kaappini ovat aivan täynnä. Mitä kaikkea sinä aiot myydä, ja paljonko pöytä maksaa?",
+          "path": "assets/audio/exam/lines/full03-s-yhteinen-kirpputoripoyta-t2.ogg",
+          "synthetic_audio": true,
+          "model_answer_fi": "Minulla on lastenvaatteita, kirjoja ja astioita. Pöytä maksaa neljäkymmentä euroa viikolta, eli kumpikin maksaisi kaksikymmentä.",
+          "answer_seconds": 20,
+          "duration_seconds": 7.62,
+          "bytes": 42693,
+          "sha256": "a16fe2e7031de88c38a45030e5bb3526e20f1182722b27298d11b23b9cf9d958",
+          "script_sha256": "4987c143b27ce8372685bbea89f053e6215ed8b5f2a7fed92c01b8de08c9feb7"
+        },
+        {
+          "id": "full03-s-yhteinen-kirpputoripoyta-t3",
+          "prompt_fi": "Ehdota viikkoa ja kysy, sopiiko se hänelle.",
+          "line_fi": "Se ei ole paha hinta, ja minullakin on myytävää, lähinnä talvitakkeja ja pari lamppua. Mille viikolle ajattelit varata pöydän?",
+          "path": "assets/audio/exam/lines/full03-s-yhteinen-kirpputoripoyta-t3.ogg",
+          "synthetic_audio": true,
+          "model_answer_fi": "Minulle sopisi parhaiten viikko, joka alkaa ensi kuun ensimmäisenä maanantaina. Käykö se sinulle, vai oletko silloin matkoilla?",
+          "answer_seconds": 20,
+          "duration_seconds": 8.3,
+          "bytes": 45278,
+          "sha256": "808d0450ac3de3715466086f0cb6af8895a5e665583b30c57e0f23327c8fe264",
+          "script_sha256": "813d68bfda86caf57b611f123cd16962f414515fe3ed9611d3184dd15de111d6"
+        },
+        {
+          "id": "full03-s-yhteinen-kirpputoripoyta-t4",
+          "prompt_fi": "Valitse toinen ja perustele valintasi.",
+          "line_fi": "Se viikko käy minulle. Viedäänkö tavarat paikalle jo sunnuntai-iltana vai vasta maanantaiaamuna ennen töitä?",
+          "path": "assets/audio/exam/lines/full03-s-yhteinen-kirpputoripoyta-t4.ogg",
+          "synthetic_audio": true,
+          "model_answer_fi": "Sunnuntai-ilta on parempi, koska silloin ei ole kiire. Maanantaiaamuna emme ehtisi laittaa tavaroita kunnolla esille ennen töitä.",
+          "answer_seconds": 25,
+          "duration_seconds": 6.85,
+          "bytes": 39419,
+          "sha256": "77b702a927947e20a4e8a25e0ae8574e965e0195610263dc58393461681dfff2",
+          "script_sha256": "1bc54a081574b9ba9c7b1d511b4abd239879f1c68cd7edf211ff0619e97c9093"
+        },
+        {
+          "id": "full03-s-yhteinen-kirpputoripoyta-t5",
+          "prompt_fi": "Kiitä kyydistä ja kieltäydy ehdotuksesta kohteliaasti.",
+          "line_fi": "Sovitaan niin, ja minä voin hakea sinut ja tavarasi autolla. Otetaanko samalla myyntiin myös veljeni vanha sohva?",
+          "path": "assets/audio/exam/lines/full03-s-yhteinen-kirpputoripoyta-t5.ogg",
+          "synthetic_audio": true,
+          "model_answer_fi": "Kiitos, kyyti on iso apu! Sohvaa en kuitenkaan ottaisi, koska pöydälle mahtuu vain pieniä tavaroita. Sen voisi myydä netissä.",
+          "answer_seconds": 20,
+          "duration_seconds": 8.05,
+          "bytes": 44469,
+          "sha256": "48ab4156f2f67cb2e044e0e25e3dbfc6dbb82868db75ddd080b97f951570edb0",
+          "script_sha256": "07f79c5b20cf7dc3d454876c43d1150bff5157db58c01c2b4c0c678c6a6e4c86"
+        },
+        {
+          "id": "full03-s-yhteinen-kirpputoripoyta-t6",
+          "prompt_fi": "Lupaa maksaa osuutesi ja kiitä.",
+          "line_fi": "Olet oikeassa, unohdetaan sohva. Minä varaan pöydän tänään ja maksan koko vuokran ensin itse.",
+          "path": "assets/audio/exam/lines/full03-s-yhteinen-kirpputoripoyta-t6.ogg",
+          "synthetic_audio": true,
+          "model_answer_fi": "Hienoa! Maksan osuuteni sinulle heti, kun olet varannut pöydän. Kiitos, Tiina, nähdään sunnuntaina!",
+          "answer_seconds": 15,
+          "duration_seconds": 7.02,
+          "bytes": 41214,
+          "sha256": "994eaeafcc3397a8dc2ef8b57ff9f3d4b35f641521f36b0d77b855f683d3f3e0",
+          "script_sha256": "94b1e8dd1046742c1ac64625741a37b2104b24919b9c6626a26e64116ce5f9b5"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-koe",
+        "content_hash": "sha256:ec0460ea168ce7e515a7c9d9d6c2533cb297d8d8e9589d600bd334ff5d5f7e6f"
       }
     },
     {
@@ -1106,33 +1302,68 @@
         {
           "id": "full03-s-viisi-tilannetta-kampaajalta-portaisiin-t1",
           "prompt_fi": "Sinulla on aika kampaajalle. Bussi seisoi ruuhkassa, ja saavut paikalle puoli tuntia myöhässä. Kampaaja vilkaisee kelloa, kun astut sisään. Mitä sanot?",
-          "model_answer_fi": "Anteeksi, että olen näin paljon myöhässä, bussi seisoi ruuhkassa. Ehdittekö vielä leikata hiukseni, vai varaanko uuden ajan?"
+          "model_answer_fi": "Anteeksi, että olen näin paljon myöhässä, bussi seisoi ruuhkassa. Ehdittekö vielä leikata hiukseni, vai varaanko uuden ajan?",
+          "answer_seconds": 20,
+          "path": "assets/audio/exam/lines/full03-s-viisi-tilannetta-kampaajalta-portaisiin-t1.ogg",
+          "synthetic_audio": true,
+          "duration_seconds": 11.06,
+          "bytes": 61310,
+          "sha256": "0892fd77cb6ec031ff6abe724d330246320c937999c98e242a4a858896b4452d",
+          "script_sha256": "8eaf75a341fda4ff05708c66111524141ac5b3ca7b6c17e3330d593dcdc2a688"
         },
         {
           "id": "full03-s-viisi-tilannetta-kampaajalta-portaisiin-t2",
           "prompt_fi": "Työkaverisi on juuri saanut asiakkaalta ikävän viestin. Hän on kirjoittanut vihaisen vastauksen ja näyttää sitä sinulle ennen lähettämistä. Mitä sanot?",
-          "model_answer_fi": "Ymmärrän, että olet vihainen, mutta älä lähetä tuota vielä. Nuku yön yli ja lue se aamulla uudestaan, niin löydät varmasti rauhallisemmat sanat."
+          "model_answer_fi": "Ymmärrän, että olet vihainen, mutta älä lähetä tuota vielä. Nuku yön yli ja lue se aamulla uudestaan, niin löydät varmasti rauhallisemmat sanat.",
+          "answer_seconds": 25,
+          "path": "assets/audio/exam/lines/full03-s-viisi-tilannetta-kampaajalta-portaisiin-t2.ogg",
+          "synthetic_audio": true,
+          "duration_seconds": 9.47,
+          "bytes": 54907,
+          "sha256": "0de3f10cc75300a6a9cc0b5847abf3f5bce4bf30659d5c54fa068f31ffa4ccc4",
+          "script_sha256": "2fa7d9774c0ce8ccf00b82791535bc1c0310784607d67202ec2e3a26b46e9412"
         },
         {
           "id": "full03-s-viisi-tilannetta-kampaajalta-portaisiin-t3",
           "prompt_fi": "Ostit torilta laatikon mansikoita. Kotona huomaat, että pohjalla olevat marjat ovat homeessa. Palaat laatikon kanssa myyjän luo. Mitä sanot?",
-          "model_answer_fi": "Hei, ostin nämä teiltä tunti sitten, mutta alimmat marjat ovat valitettavasti homeessa. Voisinko saada tilalle uuden laatikon tai rahat takaisin?"
+          "model_answer_fi": "Hei, ostin nämä teiltä tunti sitten, mutta alimmat marjat ovat valitettavasti homeessa. Voisinko saada tilalle uuden laatikon tai rahat takaisin?",
+          "answer_seconds": 25,
+          "path": "assets/audio/exam/lines/full03-s-viisi-tilannetta-kampaajalta-portaisiin-t3.ogg",
+          "synthetic_audio": true,
+          "duration_seconds": 10.53,
+          "bytes": 57947,
+          "sha256": "562ec71b8d15c451374fdaf622a83d27a64abadc340e6f7f5293431e6d328b5f",
+          "script_sha256": "9f911641c700b6b6d407fcfff3c4fbd02e1040c20c82b3ee0af6af62ff5822b9"
         },
         {
           "id": "full03-s-viisi-tilannetta-kampaajalta-portaisiin-t4",
           "prompt_fi": "Veljesi on joukkueensa maalivahti. Joukkue hävisi loppuottelun viime minuutilla, ja nyt hän syyttää tappiosta itseään. Mitä sanot?",
-          "model_answer_fi": "Harmi, että siinä kävi noin, mutta ei se ollut sinun syysi. Ilman sinua joukkue ei olisi edes päässyt loppuotteluun."
+          "model_answer_fi": "Harmi, että siinä kävi noin, mutta ei se ollut sinun syysi. Ilman sinua joukkue ei olisi edes päässyt loppuotteluun.",
+          "answer_seconds": 20,
+          "path": "assets/audio/exam/lines/full03-s-viisi-tilannetta-kampaajalta-portaisiin-t4.ogg",
+          "synthetic_audio": true,
+          "duration_seconds": 9.95,
+          "bytes": 55679,
+          "sha256": "d28d634287542441d7583b8a6ebdfeed143255199fa39a620df409c043cca6c0",
+          "script_sha256": "1e20883cc91e394f3b00e4b8b957a4f93ce2e9e9ed7f4dbbecaf807608d9de2c"
         },
         {
           "id": "full03-s-viisi-tilannetta-kampaajalta-portaisiin-t5",
           "prompt_fi": "Kerrostalosi portaat on juuri maalattu, mutta varoituslappu on pudonnut lattialle. Tuntematon nainen on astumassa ensimmäiselle portaalle. Mitä sanot?",
-          "model_answer_fi": "Hetkinen, älkää astuko siihen! Portaat on juuri maalattu, ja maali on vielä märkää. Hissillä pääsee ylös."
+          "model_answer_fi": "Hetkinen, älkää astuko siihen! Portaat on juuri maalattu, ja maali on vielä märkää. Hissillä pääsee ylös.",
+          "answer_seconds": 20,
+          "path": "assets/audio/exam/lines/full03-s-viisi-tilannetta-kampaajalta-portaisiin-t5.ogg",
+          "synthetic_audio": true,
+          "duration_seconds": 10.98,
+          "bytes": 60983,
+          "sha256": "785f13dfc9a082e3ef8df23cec4b62685cc94910e568052f2f7c652477b9c45f",
+          "script_sha256": "134db068846c1f50217094258fdaedc636195d55ee8008a641a8d66a209718ce"
         }
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-taysi",
-        "content_hash": "sha256:af88e3ab8b147e9a360f9ccd5feb1f2fff61bcfc81f0265e19a32ea93163da2e"
+        "round": "2026-12-25-koe",
+        "content_hash": "sha256:ed9b53d22bca5b2a4a04119764db87ff94900a74b92b44bafb80068f7d925ecf"
       }
     },
     {
@@ -1146,10 +1377,15 @@
         "kenelle toinen vaihtoehto sopii"
       ],
       "model_answer_fi": "Minusta omatoimimatka on yleensä parempi kuin valmismatka. Tärkein syy on vapaus: jos kaupunki tuntuu tylsältä, voin jatkaa matkaa seuraavana päivänä, eikä kukaan odota minua bussissa. Viime keväänä suunnittelin itse matkan Viroon. Löysin pienen saaren, jota ei ollut missään esitteessä, ja asuimme siellä kalastajan talossa. Se oli koko matkan paras osa. Tietysti itse järjestämisessä on oma vaivansa. Jos lento myöhästyy, ongelma pitää ratkaista yksin, kun taas valmismatkalla opas auttaa. Siksi ymmärrän hyvin, että pienten lasten vanhemmat tai ensimmäistä kertaa kauas lähtevät valitsevat valmiin paketin. Omille vanhemmilleni suosittelisin sitä itsekin. Mutta niin kauan kuin minulla riittää aikaa ja uteliaisuutta, teen suunnitelmat mieluummin itse, vaikka jotakin menisi joskus vikaan.",
+      "alternative": {
+        "title_fi": "Kotiruoka vai valmisruoka?",
+        "prompt_fi": "Arkena voi laittaa ruoan itse alusta asti tai ostaa kaupasta valmiita aterioita. Kumpaa sinä suosit? Kerro mielipiteesi ja esimerkki omasta kokemuksestasi. Sano myös, kenelle suosittelisit toista tapaa.",
+        "model_answer_fi": "Minä laitan arkiruoan mieluiten itse. Tärkein syy on raha: kun keitän sunnuntaina ison kattilan keittoa, siitä riittää kolmeksi päiväksi, ja yksi annos maksaa alle kaksi euroa. Lisäksi tiedän tarkalleen, mitä ruoassa on, esimerkiksi kuinka paljon suolaa. Viime talvena minulla oli töissä kiireinen kuukausi, ja söin pelkkiä valmisaterioita. Aluksi se tuntui helpolta, mutta parin viikon jälkeen kaikki maistui samalta, ja illalla minulla oli taas nälkä. Silloin palasin omien kattiloideni ääreen. En silti sano, että valmisruoka olisi huono asia. Suosittelisin sitä esimerkiksi ihmiselle, joka tekee pitkiä työvuoroja, tai iäkkäälle, jonka on vaikea seistä hellan ääressä. Valmisateriakin on parempi kuin se, että ateria jää kokonaan väliin. Itse aion kuitenkin jatkaa kokkaamista. Se on minulle myös tapa rauhoittua työpäivän jälkeen, kun saan pilkkoa sipulia ja kuunnella radiota."
+      },
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-taysi",
-        "content_hash": "sha256:fd2bb3fb23cd6706a88970623a3c44bef2c38b117a9862f222758c0da34c1006"
+        "round": "2026-12-25-koe",
+        "content_hash": "sha256:30797a4b8d79087afc0ce1cf9e2d2bd3f70f2a90213216b8b323245a20eb52f6"
       }
     }
   ]

@@ -10,6 +10,9 @@
  *  - An attempt from before the stamps: nothing can be known, so nothing is taken out and the screen says so.
  *
  * The stamp holds no key. The text and the recording are left out on purpose: a corrected letter there does not move an answer.
+ *
+ * The place in an attempt is stored as a NUMBER too. So an attempt also keeps the tasks it began with: a task that an update
+ * adds to its set is not part of it (tasksOfAttempt), and when a task is gone the place moves with the task it stood on.
  */
 import type { ExamItem, ExamSession } from "./exam.ts";
 
@@ -45,12 +48,34 @@ export const tasksUnknown = (session: ExamSession, items: readonly ExamItem[]): 
 };
 
 /**
+ * The tasks of this attempt among the tasks as they are now: the ones it was begun with, in today's order. A set that has
+ * grown since (new texts, a second conversation) does not push the place, the closed parts or the result of an attempt
+ * begun before. An attempt without stamps cannot know, and takes them all.
+ */
+export function tasksOfAttempt<T extends { id: string }>(session: ExamSession, items: readonly T[]): readonly T[] {
+  const pin = taskPinOf(session);
+  if (!pin) return items;
+  const own = items.filter(i => Object.hasOwn(pin.stamps, i.id));
+  return own.length > 0 ? own : items;
+}
+/** The place by the task itself: where the task the attempt stood on is now; if it is gone, the next one that is left. */
+function placeOf(session: ExamSession, pin: TaskPin, items: readonly ExamItem[]): number {
+  const last = Math.min(session.index, items.length - 1), order = Object.keys(pin.stamps);
+  if (order[session.index] === undefined || items[session.index]?.id === order[session.index]) return last;
+  for (const id of [...order.slice(session.index), ...order.slice(0, session.index).reverse()]) {
+    const at = items.findIndex(i => i.id === id);
+    if (at >= 0) return at;
+  }
+  return last;
+}
+
+/**
  * An attempt found again on opening, set against the tasks as they are now. The same object when nothing has to change
  * (so nothing is saved). The place in the attempt never points past its last task.
  */
 export function settleTasks(session: ExamSession, items: readonly ExamItem[]): { session: ExamSession; dropped: string[] } {
   if (session.finishedAt || items.length === 0) return { session, dropped: [] };
-  const pin = taskPinOf(session), now = stampsFor(items), index = Math.min(session.index, items.length - 1);
+  const pin = taskPinOf(session), now = stampsFor(items), index = pin ? placeOf(session, pin, items) : Math.min(session.index, items.length - 1);
   if (!pin) return { session: { ...session, index, tasks: { stamps: now, ...(items.some(i => chosen(session, i)) ? { late: true as const } : {}) } }, dropped: [] };
   const dropped = items.filter(i => isTaskChanged(session, i)).map(i => i.id);
   if (index === session.index && dropped.length === 0 && items.every(i => pin.stamps[i.id] === now[i.id])) return { session, dropped };

@@ -2,7 +2,7 @@
  * The tasks of the simulation (EXAM-only): the two older short sets, built from the same owners the legacy EXAM reads,
  * the bank of short and middle sets, and the ten full sets. Loaded with the simulation; the list of sets is examSets.ts.
  */
-import { bankExampleAnswer, bankModelAnswer, buildFormItems, buildItems, type ExamBank, type ExamBlueprint, type ExamContent, type ExamItem, type ExamSkill } from "@hospodar/domain";
+import { bankExampleAnswer, bankModelAnswers, buildFormItems, buildItems, type ExamBank, type ExamBlueprint, type ExamContent, type ExamItem, type ExamSkill } from "@hospodar/domain";
 import forms2 from "../../../../learning/exercises/b1/exam-patterns/practice-forms-v2.json";
 import reading from "../../../../learning/exercises/b1/contextual/reading-pack-v1.json";
 import listening from "../../../../learning/exercises/b1/audio-long/lessons.json";
@@ -46,8 +46,8 @@ export const examReading = (sourceId: string): StoredText | null =>
 export const examListening = (sourceId: string): StoredRecording | null =>
   ((content.listening.lessons as unknown as StoredRecording[]).find(l => l.id === sourceId)
     ?? (examBank.listening as unknown as StoredRecording[]).find(l => l.id === sourceId)) ?? null;
-/** One possible answer to a writing or speaking task of a full set: for after the attempt, never a key or a mark. */
-export const modelAnswerFor = (itemId: string): string | null => bankModelAnswer(examBank, itemId);
+/** The possible answers to a writing or speaking task of a full set (one for each topic it offers): for after the attempt, never a key or a mark. */
+export const modelAnswersFor = (itemId: string): string[] => bankModelAnswers(examBank, itemId);
 
 /** How long a listening item's recording is (the lesson's own measured length), or null for any other item. The player
  * loads nothing ahead and reads «0:00 / 0:00» until played, so the attempt says the length beside it, as LEARN does. */

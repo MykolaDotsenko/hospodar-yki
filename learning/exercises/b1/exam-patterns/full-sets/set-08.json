@@ -7,7 +7,7 @@
   "not_official_yki": true,
   "exact_digital_format_verified": false,
   "human_cefr_calibrated": false,
-  "scope_warning": "Original practice set. Task families follow research/yki/yki-official-patterns-v2.json; the number of items (56 on texts and recordings), timing and screen behaviour are this app's own choice, not verified facts about the 2027 digital exam. \"aimed_at\" is the level the author wrote for, not a measured difficulty. Listening uses one synthetic voice in two variants. Open answers, writing and speaking are never scored; model answers are examples for after the attempt.",
+  "scope_warning": "Original practice set. Task families follow research/yki/yki-official-patterns-v2.json; the number of items (61 on texts and recordings: the reading part has eight texts and 33 items, the speaking part two conversations of six turns, as seen in the practice test of the Finnish National Agency for Education; the listening part is this app's own six recordings), timing and screen behaviour are this app's own choice, not verified facts about the 2027 digital exam. \"aimed_at\" is the level the author wrote for, not a measured difficulty. Listening uses one synthetic voice in two variants. Open answers, writing and speaking are never scored; model answers are examples for after the attempt.",
   "exam_only": "No LEARN module may load this file: an item here is first seen in an exam attempt.",
   "audio": {
     "human": false,
@@ -15,6 +15,88 @@
     "voice": "Piper fi-harri-low; variant B is the same voice made higher"
   },
   "reading": [
+    {
+      "id": "full08-r-influenssarokotukset-terveysasemalla",
+      "title_fi": "Terveysaseman tiedote",
+      "aimed_at": "B1",
+      "genre": "notice",
+      "text_fi": "Influenssarokotukset alkavat 4.11.\n\nKanervan terveysasemalla rokotetaan ilman ajanvarausta marraskuussa tiistaisin ja torstaisin kello 9–15. Muina päivinä rokotukseen pääsee ainoastaan varaamalla ajan puhelimitse.\n\nRokote on maksuton 65 vuotta täyttäneille, raskaana oleville ja alle 7-vuotiaille lapsille. Muut voivat ostaa rokotteen apteekista reseptillä ja tuoda sen mukanaan.\n\nPue päällesi lyhythihainen paita ja ota mukaan henkilötodistus. Rokotuksen jälkeen pitää odottaa aulassa 15 minuuttia. Älä tule rokotukseen kuumeisena.\n\nKanervan terveysasema",
+      "questions": [
+        {
+          "id": "full08-r-influenssarokotukset-terveysasemalla-q1",
+          "type": "true_false",
+          "statement_fi": "Keskiviikkona rokotuksen saa, jos on sopinut ajasta etukäteen puhelimessa.",
+          "answer": true,
+          "evidence_fi": "Muina päivinä rokotukseen pääsee ainoastaan varaamalla ajan puhelimitse.",
+          "why_uk": "Без запису щеплять у вівторок і четвер, а в інші дні, зокрема в середу, потрібно заздалегідь записатися телефоном."
+        },
+        {
+          "id": "full08-r-influenssarokotukset-terveysasemalla-q2",
+          "type": "true_false",
+          "statement_fi": "Neljäkymmentävuotias työssä käyvä mies saa rokotteen terveysasemalta maksutta.",
+          "answer": false,
+          "evidence_fi": "Rokote on maksuton 65 vuotta täyttäneille, raskaana oleville ja alle 7-vuotiaille lapsille.",
+          "why_uk": "Безплатно щеплять людей від шістдесяти п'яти років, вагітних і дітей до семи років, а решта купує вакцину в аптеці."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-koe",
+        "content_hash": "sha256:193387fd2806515278f245341023f73464c4316cba335cfa20291a5d267f906f"
+      }
+    },
+    {
+      "id": "full08-r-koulukuvaus-tiistaina",
+      "title_fi": "Opettajan viesti huoltajille",
+      "aimed_at": "B1",
+      "genre": "message",
+      "text_fi": "Hei 3B-luokan huoltajat!\n\nKoulukuvaus on tiistaina 17.9. Luokkakuva otetaan heti aamulla kello 8.30, joten lapsen ei kannata myöhästyä. Sen jälkeen jokainen oppilas kuvataan yksin.\n\nSisaruskuviin pitää ilmoittautua minulle perjantaihin mennessä. Ne otetaan vasta koulupäivän jälkeen kello 14.30.\n\nKuvat tulevat kahden viikon kuluttua verkkoon, ja jokainen perhe saa oman salasanan. Kuvia ei ole pakko ostaa. Jos ette halua, että lastanne kuvataan, kertokaa siitä minulle etukäteen.\n\nTerveisin opettaja Elina Saarinen",
+      "questions": [
+        {
+          "id": "full08-r-koulukuvaus-tiistaina-q1",
+          "type": "true_false",
+          "statement_fi": "Jos perhe haluaa sisarusten yhteisen kuvan, sen pitää kertoa siitä opettajalle ennen viikonloppua.",
+          "answer": true,
+          "evidence_fi": "Sisaruskuviin pitää ilmoittautua minulle perjantaihin mennessä.",
+          "why_uk": "На спільне фото братів і сестер треба записатися у вчительки до п'ятниці, тобто ще до вихідних."
+        },
+        {
+          "id": "full08-r-koulukuvaus-tiistaina-q2",
+          "type": "open",
+          "prompt_fi": "Mihin aikaan koko luokan yhteinen kuva otetaan?",
+          "model_answer_fi": "Aamulla kello 8.30.",
+          "evidence_fi": "Luokkakuva otetaan heti aamulla kello 8.30, joten lapsen ei kannata myöhästyä.",
+          "why_uk": "Фото всього класу роблять одразу зранку, о 8.30, тому дитині не варто запізнюватися."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-koe",
+        "content_hash": "sha256:0cf8025ef16cbb5fa10450e1872d9abbedfda83a3cc3ad4601c686ea2fce6e37"
+      }
+    },
+    {
+      "id": "full08-r-kesateatterin-naytokset",
+      "title_fi": "Kesäteatterin ilmoitus",
+      "aimed_at": "B1",
+      "genre": "ad",
+      "text_fi": "Kesän hauskin ilta Harjulan kesäteatterissa!\n\nKomedia Naapurin omenapuu esitetään 3.–28.7. keskiviikosta lauantaihin kello 19 ja sunnuntaisin kello 15. Esitys kestää väliaikoineen kaksi tuntia.\n\nLiput maksavat 24 euroa, ja alle 12-vuotiaat pääsevät sisään puoleen hintaan. Katsomossa on katto, joten näytelmä esitetään sateellakin. Ota silti lämmin takki mukaan, sillä illat ovat viileitä.\n\nLippuja saa verkosta ja tuntia ennen esitystä myös portilta. Portilla voi maksaa ainoastaan käteisellä.",
+      "questions": [
+        {
+          "id": "full08-r-kesateatterin-naytokset-q1",
+          "type": "open",
+          "prompt_fi": "Miksi esitystä ei peruta, vaikka sataa?",
+          "model_answer_fi": "Katsomossa on katto.",
+          "evidence_fi": "Katsomossa on katto, joten näytelmä esitetään sateellakin.",
+          "why_uk": "Над глядацькими місцями є дах, тому виставу показують і в дощ."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-koe",
+        "content_hash": "sha256:c15c763ed174a4031b475e53a958774751a0657b8bbe6f0ab44b2fac8415432d"
+      }
+    },
     {
       "id": "full08-r-hotellin-huonekansio",
       "title_fi": "Hotellin huonekansio",
@@ -998,10 +1080,14 @@
         "ehdotus ratkaisuksi"
       ],
       "model_answer_fi": "Kaupunki ei ole huvipuisto\n\nMielestäni kaupungin pitää voida joskus sanoa matkailijoille, että tänään on täyttä.\n\nTärkein syy ovat asukkaat. Kun kadut täyttyvät joka aamu risteilyvieraista, bussiin ei mahdu ja ruokakaupan tilalle tulee kolmas matkamuistomyymälä. Lopulta paikalliset muuttavat pois, ja jäljelle jää pelkkä kulissi. Myös matkailija itse kärsii: tuskin kukaan nauttii vanhasta kirkosta, jos sitä katsellaan jonossa toisten selkien takaa.\n\nMatkailu tuo tietysti työtä. Moni perhe elää kesän tuloilla koko talven, eikä ovia voi sulkea heidän kustannuksellaan. Rajoittaminen ei kuitenkaan tarkoita kieltämistä.\n\nVähentäisin ensin suurten risteilylaivojen määrää, sillä niiden matkustajat viipyvät vain muutaman tunnin ja käyttävät vähän rahaa. Samalla houkuttelisin vieraita syksyllä ja keväällä halvemmalla majoituksella. Näin työpaikat säilyisivät, ja kaupungissa voisi yhä myös asua.",
+      "alternative": {
+        "prompt_fi": "Monessa perheessä lapset viettävät puhelimen ja pelien ääressä niin paljon aikaa, että vanhemmat harkitsevat tiukkoja aikarajoja. Kirjoita aiheesta lehteen. Kerro, pitäisikö lasten ruutuaikaa rajoittaa, perustele kantasi, käsittele jokin vastakkainen näkökulma ja ehdota ratkaisua.",
+        "model_answer_fi": "Raja on välittämistä\n\nMinusta alakouluikäisen ruutuaikaa pitää rajoittaa, vaikka siitä tulisi kotona riitaa.\n\nTärkein syy on uni. Jos lapsi pelaa vielä kymmeneltä illalla, hän nukahtaa myöhään ja istuu aamulla koulussa väsyneenä. Lisäksi ruutu vie ajan kaikelta muulta. Kymmenvuotiaan pitäisi ehtiä myös ulos ja kavereiden luo. Joskus hänen pitää saada jopa ikävystyä, sillä tylsyydestä syntyvät parhaat leikit.\n\nRajojen vastustajat muistuttavat, että pelit ovat lapsille tapa olla yhdessä. Se pitää paikkansa: jos koko luokka pelaa illalla samaa peliä, yksi jää helposti ulkopuolelle. Kaikki ruutuaika ei myöskään ole samanlaista, sillä piirtäminen tabletilla on aivan eri asia kuin videoiden selaaminen.\n\nEhdotan, että perhe sopii säännöistä yhdessä. Arkena riittää tunti, viikonloppuna saa pelata pidempään, ja ruokapöydässä puhelinta ei käytä kukaan, eivät aikuisetkaan."
+      },
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-taysi",
-        "content_hash": "sha256:2266f01c62836fc724f754b72d05b108e519742cc18f6a6c3e509c003b537078"
+        "round": "2026-12-25-koe",
+        "content_hash": "sha256:5e11c027974f7806f40ce7d0f5c8f566a85cc00baa5900e1ff46f16635aaa523"
       }
     }
   ],
@@ -1041,7 +1127,8 @@
           "duration_seconds": 7.04,
           "bytes": 36537,
           "sha256": "9bd1e4289b86bf4d0e77c66d7b7852d103b92639bd6725060a49737344b22c8d",
-          "script_sha256": "8b1bbf61a0606668409b048b7efc728467061bc281e7bdae8813b56dbede6736"
+          "script_sha256": "8b1bbf61a0606668409b048b7efc728467061bc281e7bdae8813b56dbede6736",
+          "answer_seconds": 20
         },
         {
           "id": "full08-s-soitto-kylpylahotelliin-t2",
@@ -1053,7 +1140,8 @@
           "duration_seconds": 9.36,
           "bytes": 49109,
           "sha256": "e2711a1d15c107317445c2b39d083d42cf657a1b1e90925fb168b16ee82a4d4b",
-          "script_sha256": "4401b732cd2a825f7486dc7f089198db50a417dfa802dbf5238128f5731c0cbd"
+          "script_sha256": "4401b732cd2a825f7486dc7f089198db50a417dfa802dbf5238128f5731c0cbd",
+          "answer_seconds": 20
         },
         {
           "id": "full08-s-soitto-kylpylahotelliin-t3",
@@ -1065,7 +1153,8 @@
           "duration_seconds": 12.88,
           "bytes": 66504,
           "sha256": "26be9c52c10852d106c45f8104c5af4479bfe80b788ce69c44221ecda2e103e4",
-          "script_sha256": "e1cdf77c0ec83fd048dada965f07bc23e30152d3cf85c6e0f77b4c55ab5cc94a"
+          "script_sha256": "e1cdf77c0ec83fd048dada965f07bc23e30152d3cf85c6e0f77b4c55ab5cc94a",
+          "answer_seconds": 20
         },
         {
           "id": "full08-s-soitto-kylpylahotelliin-t4",
@@ -1077,25 +1166,132 @@
           "duration_seconds": 9.75,
           "bytes": 51224,
           "sha256": "443b3f421d19e6a4f33c255960903527e3d68c3d62bdbd8fcb79abf1776140e0",
-          "script_sha256": "c34dc8a930747b3a00f891b8911c7b938985a68ed98fc6cf6e178a5d0663f8d5"
+          "script_sha256": "c34dc8a930747b3a00f891b8911c7b938985a68ed98fc6cf6e178a5d0663f8d5",
+          "answer_seconds": 25
         },
         {
           "id": "full08-s-soitto-kylpylahotelliin-t5",
-          "prompt_fi": "Kerro nimi ja saapumisaika, kiitä ja lopeta puhelu.",
+          "prompt_fi": "Kerro nimi ja saapumisaika ja kysy pysäköinnistä.",
           "line_fi": "Selvä. Varauksen voi perua maksutta vielä viikkoa ennen. Millä nimellä teen sen, ja mihin aikaan suunnilleen saavutte?",
           "path": "assets/audio/exam/lines/full08-s-soitto-kylpylahotelliin-t5.ogg",
           "synthetic_audio": true,
-          "model_answer_fi": "Varaus tulee nimelle Taras Bondar. Saavumme perjantaina noin kello viisi. Kiitos avusta, kuulemiin!",
+          "model_answer_fi": "Varaus tulee nimelle Taras Bondar, ja saavumme perjantaina noin kello viisi. Tulemme autolla. Onko hotellilla pysäköintipaikkoja?",
           "duration_seconds": 8.99,
           "bytes": 47383,
           "sha256": "65257a34c9a2c69d962bbaac7c837e97df42919cd41b25b787d0a2c056e9c628",
-          "script_sha256": "591c18229473018862b89dc99609628e60338053cf0c9ea137aa1b609f7149f1"
+          "script_sha256": "591c18229473018862b89dc99609628e60338053cf0c9ea137aa1b609f7149f1",
+          "answer_seconds": 25
+        },
+        {
+          "id": "full08-s-soitto-kylpylahotelliin-t6",
+          "prompt_fi": "Kiitä ja lopeta puhelu.",
+          "line_fi": "Kiitos, varaus on nyt tehty. Hotellin edessä on oma pysäköintialue, joka on asiakkaillemme maksuton. Tervetuloa Lähteenrantaan!",
+          "path": "assets/audio/exam/lines/full08-s-soitto-kylpylahotelliin-t6.ogg",
+          "synthetic_audio": true,
+          "model_answer_fi": "Hienoa, kiitos paljon avusta! Nähdään maaliskuussa. Kuulemiin!",
+          "answer_seconds": 10,
+          "duration_seconds": 9.7,
+          "bytes": 50439,
+          "sha256": "661c32bba5c09938a267a16024d03d7c4faacfea40a7a4f98043d03296844838",
+          "script_sha256": "1680962f6fde2dbbf8389b442152798797bbe8216f4abdee65c31cfd48fb8a12"
         }
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-taysi",
-        "content_hash": "sha256:999814d60aaabe711bc3c2190307a0767147b1bc6cc6853f4fdc7d6946520812"
+        "round": "2026-12-25-koe",
+        "content_hash": "sha256:054b2e8e847f51675dc9009a2ea1e05e99dfdfc05eb90307e68deab9150a310a"
+      }
+    },
+    {
+      "id": "full08-s-kertaus-ennen-koetta",
+      "kind": "dialogue",
+      "title_fi": "Kertaus ennen koetta",
+      "prompt_fi": "Käyt suomen kielen kurssilla, ja koe on viikon päästä torstaina. Tauolla tapaat opiskelukaverisi Aminan. Sinulle vaikeinta on kuullun ymmärtäminen. Arki-iltaisin olet töissä, mutta lauantai ja sunnuntai ovat vapaita. Kotonasi on remontti, joten sinne ei voi tulla opiskelemaan.",
+      "partner_voice": "A",
+      "turns": [
+        {
+          "id": "full08-s-kertaus-ennen-koetta-t1",
+          "prompt_fi": "Tervehdi, vastaa ja ehdota yhteistä kertaamista.",
+          "line_fi": "Moi, se koe on muuten jo ensi viikon torstaina. Oletko sinä ehtinyt lukea siihen yhtään?",
+          "path": "assets/audio/exam/lines/full08-s-kertaus-ennen-koetta-t1.ogg",
+          "synthetic_audio": true,
+          "model_answer_fi": "Moi, Amina! En ole ehtinyt lukea juuri yhtään, koska töissä on ollut kiire. Mitä jos kerrattaisiin yhdessä?",
+          "answer_seconds": 20,
+          "duration_seconds": 6.21,
+          "bytes": 36330,
+          "sha256": "23f3e91c13bd1dbb3515b4a0f3f2411b6bfb1e247beb01ef4e2afe96f01f23e3",
+          "script_sha256": "09be5263db48f553cba413f269b7d1bf7d6114f5fbaa8534e37d84a6709de9e4"
+        },
+        {
+          "id": "full08-s-kertaus-ennen-koetta-t2",
+          "prompt_fi": "Kerro vaikein osa ja kysy samaa häneltä.",
+          "line_fi": "Hyvä idea, minäkin opin paremmin, kun saan puhua ääneen. Mikä osa kokeesta on sinulle vaikein?",
+          "path": "assets/audio/exam/lines/full08-s-kertaus-ennen-koetta-t2.ogg",
+          "synthetic_audio": true,
+          "model_answer_fi": "Minulle vaikeinta on kuullun ymmärtäminen, koska nauhalla puhutaan niin nopeasti. Entä sinulle?",
+          "answer_seconds": 20,
+          "duration_seconds": 6.37,
+          "bytes": 37800,
+          "sha256": "c4a690d9999de30d0fd56d29b5ef80fef8a5bb52a8fb641b72e6df963a118701",
+          "script_sha256": "432b98b864c9adc1e15b2c64ca392a139b70b6fa99c1aaf5dbadfc589b1d9fb9"
+        },
+        {
+          "id": "full08-s-kertaus-ennen-koetta-t3",
+          "prompt_fi": "Kieltäydy kohteliaasti ja ehdota viikonloppua.",
+          "line_fi": "Minulle taas kirjoittaminen on vaikeinta, joten voimme auttaa toisiamme. Sopisiko sinulle jokin ilta alkuviikosta, vaikka maanantai tai tiistai?",
+          "path": "assets/audio/exam/lines/full08-s-kertaus-ennen-koetta-t3.ogg",
+          "synthetic_audio": true,
+          "model_answer_fi": "Arki-iltaisin olen valitettavasti töissä. Kävisikö viikonloppu? Olen vapaana sekä lauantaina että sunnuntaina.",
+          "answer_seconds": 20,
+          "duration_seconds": 9.26,
+          "bytes": 52531,
+          "sha256": "20f654878231e4188b4fa991bc03dab6ca0c28ae39e6a32de8bb81afe93e0836",
+          "script_sha256": "744147146d3fbf96967df695c35b8eb3c48109ed0b2e508aad7e817aa518e5c4"
+        },
+        {
+          "id": "full08-s-kertaus-ennen-koetta-t4",
+          "prompt_fi": "Valitse päivä ja perustele valintasi.",
+          "line_fi": "Viikonloppu käy. Lauantaina pääsen vasta iltapäivällä mutta sunnuntaina mihin aikaan vain, joten kumman päivän sinä valitsisit?",
+          "path": "assets/audio/exam/lines/full08-s-kertaus-ennen-koetta-t4.ogg",
+          "synthetic_audio": true,
+          "model_answer_fi": "Valitsisin lauantai-iltapäivän. Silloin sunnuntaina jää vielä aikaa kerrata yksin niitä asioita, jotka eivät sujuneet.",
+          "answer_seconds": 25,
+          "duration_seconds": 9.25,
+          "bytes": 50860,
+          "sha256": "97960b25162bd0d0f20ae0fcb3a023e9b7d778e31f1d24ca09552e20285f54b9",
+          "script_sha256": "85b9e2eec96eb10c54b789b593f83ad9279be3cb61fd732abb14fc0a07f5666c"
+        },
+        {
+          "id": "full08-s-kertaus-ennen-koetta-t5",
+          "prompt_fi": "Selitä kotisi tilanne ja ehdota toista paikkaa.",
+          "line_fi": "Sovitaan niin. Tulenko minä sinun luoksesi, vai onko sinulla jokin muu paikka mielessä?",
+          "path": "assets/audio/exam/lines/full08-s-kertaus-ennen-koetta-t5.ogg",
+          "synthetic_audio": true,
+          "model_answer_fi": "Meillä on valitettavasti remontti kesken, joten sinne ei voi tulla. Mennäänkö kirjastoon? Sieltä voi varata ryhmätyöhuoneen.",
+          "answer_seconds": 20,
+          "duration_seconds": 5.1,
+          "bytes": 29664,
+          "sha256": "8edd162cd0f78175587576ac39661a7d80a86404a888123faec8c4e8d131be5c",
+          "script_sha256": "5d82af8afcf2d5ade9eaf35773707f30b12841bdcf18ec3bb1267e306b022b3f"
+        },
+        {
+          "id": "full08-s-kertaus-ennen-koetta-t6",
+          "prompt_fi": "Vahvista aika, kiitä ja hyvästele.",
+          "line_fi": "Se sopii minulle hyvin. Minä otan kuunteluharjoitukset mukaan. Nähdäänkö kello yhdeltä?",
+          "path": "assets/audio/exam/lines/full08-s-kertaus-ennen-koetta-t6.ogg",
+          "synthetic_audio": true,
+          "model_answer_fi": "Kello yksi sopii hyvin. Kiitos, tästä on varmasti apua meille molemmille! Nähdään viikonloppuna.",
+          "answer_seconds": 15,
+          "duration_seconds": 6.46,
+          "bytes": 37065,
+          "sha256": "aa3d40e46da7d007b0b02e5d03274e34a54b3de1411de2708db26bee6bae915a",
+          "script_sha256": "046333b5cc4b62eb599c2d07bcf0b393c7f00db64096dd3138de7484768343a6"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-koe",
+        "content_hash": "sha256:79709371c4291800c82de9bf5a7fceca676c1223a9e4ee98a9cb2295172db9bf"
       }
     },
     {
@@ -1107,33 +1303,68 @@
         {
           "id": "full08-s-viisi-tilannetta-taksi-t1",
           "prompt_fi": "Serkkusi soittaa sinulle iloisena. Hän on miehensä kanssa ostanut vanhan maatalon, josta he ovat haaveilleet vuosia. Mitä sanot?",
-          "model_answer_fi": "Voi miten hienoa, onneksi olkoon! Olette odottaneet tätä niin kauan. Milloin pääsen katsomaan taloa? Autan mielelläni muutossa."
+          "model_answer_fi": "Voi miten hienoa, onneksi olkoon! Olette odottaneet tätä niin kauan. Milloin pääsen katsomaan taloa? Autan mielelläni muutossa.",
+          "answer_seconds": 20,
+          "path": "assets/audio/exam/lines/full08-s-viisi-tilannetta-taksi-t1.ogg",
+          "synthetic_audio": true,
+          "duration_seconds": 8.54,
+          "bytes": 48275,
+          "sha256": "b069eb1ad2b689801620a9d79ba0c6c65ca0a43738319e16f4bd54be0f98f952",
+          "script_sha256": "e13533d8f0d600e783526aac805708f99840ad542a8f903727b6c449c6bd9b61"
         },
         {
           "id": "full08-s-viisi-tilannetta-taksi-t2",
           "prompt_fi": "Olet metsässä. Tuntematon mies esittelee sinulle tyytyväisenä koriaan, ja huomaat, että siinä on myrkyllisiä sieniä syötävien joukossa. Mitä sanot?",
-          "model_answer_fi": "Hei, varokaa, nuo valkoiset sienet ovat myrkyllisiä! Älkää syökö korista mitään, ennen kuin joku asiantuntija on katsonut sen läpi."
+          "model_answer_fi": "Hei, varokaa, nuo valkoiset sienet ovat myrkyllisiä! Älkää syökö korista mitään, ennen kuin joku asiantuntija on katsonut sen läpi.",
+          "answer_seconds": 20,
+          "path": "assets/audio/exam/lines/full08-s-viisi-tilannetta-taksi-t2.ogg",
+          "synthetic_audio": true,
+          "duration_seconds": 10.98,
+          "bytes": 60487,
+          "sha256": "2200247b6cdfbb64617c091bf9aa13195825de46accb27f24d558088af58a34d",
+          "script_sha256": "22e69ff4f374c18abf957c24f19440abc4f03b1c6e5c6b0afd0f6f51c87579e4"
         },
         {
           "id": "full08-s-viisi-tilannetta-taksi-t3",
           "prompt_fi": "Istut taksissa matkalla kotiin. Huomaat, että kuljettaja on valinnut paljon tavallista pidemmän reitin, ja hinta nousee koko ajan. Mitä sanot?",
-          "model_answer_fi": "Anteeksi, onko tälle reitille jokin syy? Moottoritietä matka on paljon lyhyempi. Toivoisin, että ottaisitte sen huomioon hinnassa."
+          "model_answer_fi": "Anteeksi, onko tälle reitille jokin syy? Moottoritietä matka on paljon lyhyempi. Toivoisin, että ottaisitte sen huomioon hinnassa.",
+          "answer_seconds": 25,
+          "path": "assets/audio/exam/lines/full08-s-viisi-tilannetta-taksi-t3.ogg",
+          "synthetic_audio": true,
+          "duration_seconds": 9.76,
+          "bytes": 53697,
+          "sha256": "6ad95b029f901d13b3ca56707999bdd04ae7ce0933a403d7201fc445d134a77d",
+          "script_sha256": "b491912f5ff9f5a67d72ff3dcdbffffbdc6bb9a69b0ccef322103ae8ae3399fa"
         },
         {
           "id": "full08-s-viisi-tilannetta-taksi-t4",
           "prompt_fi": "Kurssisi opettaja pyytää sinua laulamaan yksin päättäjäisissä. Et halua esiintyä, mutta voisit auttaa juhlassa muulla tavalla. Mitä sanot?",
-          "model_answer_fi": "Kiitos, että ajattelit minua, mutta en uskalla laulaa yksin yleisölle. Voin sen sijaan hoitaa kahvit tai ottaa valokuvia."
+          "model_answer_fi": "Kiitos, että ajattelit minua, mutta en uskalla laulaa yksin yleisölle. Voin sen sijaan hoitaa kahvit tai ottaa valokuvia.",
+          "answer_seconds": 25,
+          "path": "assets/audio/exam/lines/full08-s-viisi-tilannetta-taksi-t4.ogg",
+          "synthetic_audio": true,
+          "duration_seconds": 10.34,
+          "bytes": 57349,
+          "sha256": "a220779be643423fa9ed9d530d3b4495364b099af755f6f2a1ddd15e8db6103a",
+          "script_sha256": "da9f631c98bf0893dc6c0ff7f77c6eff304bc5691d42a734c2c40dee8fb50764"
         },
         {
           "id": "full08-s-viisi-tilannetta-taksi-t5",
           "prompt_fi": "Ystäväsi on ostamassa ensimmäistä autoaan. Myyjä vaatii koko summan heti, vaikka ystäväsi ei ole vielä edes ajanut autolla. Mitä sanot?",
-          "model_answer_fi": "Älä maksa vielä mitään! Pyydä ensin päästä koeajolle ja vie auto kuntotarkastukseen. Jos myyjä ei suostu siihen, etsi toinen auto."
+          "model_answer_fi": "Älä maksa vielä mitään! Pyydä ensin päästä koeajolle ja vie auto kuntotarkastukseen. Jos myyjä ei suostu siihen, etsi toinen auto.",
+          "answer_seconds": 30,
+          "path": "assets/audio/exam/lines/full08-s-viisi-tilannetta-taksi-t5.ogg",
+          "synthetic_audio": true,
+          "duration_seconds": 10.1,
+          "bytes": 57676,
+          "sha256": "457e20eba0be492ac6188906e34efc52ec356c52bb9180667a234d624cc80e47",
+          "script_sha256": "db3aa828cf5b1b21649a34c6c09488f5015d31b0969c687d0d5fc50866f4d614"
         }
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-taysi",
-        "content_hash": "sha256:b7df3cd83c2dbde25e1510ee47a7d5386afe17da65aebd58a563e35308008cb0"
+        "round": "2026-12-25-koe",
+        "content_hash": "sha256:7c00f825a33bdf3aa6224989bcfa5eb0968bd8ef6e9ec5955df1daf3318dbe56"
       }
     },
     {
@@ -1147,10 +1378,15 @@
         "neuvo perheelle"
       ],
       "model_answer_fi": "Olen enemmän äidin puolella. Kun koulu päättyy, nuorella on jo monta avointa kysymystä: mistä löytyy töitä, mihin hakea opiskelemaan, kannattaako pitää välivuosi. Jos vuokra syö silloin kaikki rahat, hän ottaa helposti minkä tahansa työn ja unohtaa suunnitelmansa. Itse muutin yhdeksäntoistavuotiaana kalliiseen yksiöön ja söin puoli vuotta makaronia. Isä on silti oikeassa siinä, ettei kotona opi vastuuta, jos joku muu pesee pyykit ja maksaa laskut. Siksi neuvoisin perhettä tekemään selvän sopimuksen. Poika voi asua kotona esimerkiksi vuoden, mutta hän osallistuu ruokakuluihin, laittaa ruokaa kaksi kertaa viikossa ja säästää samalla takuuvuokraa varten. Kun vuosi on kulunut, muutto ei ole enää hyppy tuntemattomaan vaan seuraava askel.",
+      "alternative": {
+        "title_fi": "Koira perheeseen?",
+        "prompt_fi": "Tuttavaperheesi kymmenvuotias tytär toivoo koiraa. Äidin mielestä koira opettaisi lapselle vastuuta, isän mielestä perheellä ei ole koiralle aikaa. Kumpi heistä ajattelee sinusta viisaammin? Perustele. Mainitse myös, mitä järkevää toisen ajatuksessa on, ja anna perheelle neuvo.",
+        "model_answer_fi": "Minusta isä ajattelee tässä viisaammin. Koira elää helposti viisitoista vuotta, ja se pitää viedä ulos kolme kertaa päivässä, satoi tai paistoi. Kymmenvuotias lupaa varmasti hoitaa kaiken, ja hän on tosissaan. Muutaman kuukauden päästä aamulenkit jäävät kuitenkin usein vanhemmille. Työkaverini lapset saivat koiran kaksi vuotta sitten, ja nykyään sitä ulkoiluttaa joka aamu isä ennen töihin lähtöä. Jos molemmat vanhemmat tekevät pitkää päivää, koira joutuu lisäksi olemaan paljon yksin. Äiti on silti oikeassa siinä, että eläimen hoitaminen opettaa lapselle vastuuta ja toisen huomioon ottamista. Sitä ei opi kirjoista. Neuvoisin perhettä kokeilemaan ensin. Tytär voisi ulkoiluttaa naapurin koiraa kolme kertaa viikossa vaikka kahden kuukauden ajan. Silloin hän näkee, millaista se on myös sateella ja pimeällä. Jos into ei lopu ja vanhemmillakin on aikaa, päätöksen voi tehdä rauhassa keväällä."
+      },
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-taysi",
-        "content_hash": "sha256:c3ce6109d2f02870b1b1e8e430ad14599800eadae3400f8afaa6ab16411d9671"
+        "round": "2026-12-25-koe",
+        "content_hash": "sha256:031704e6484dc29867a4818f81296237a8d6c262f40ee2265375441bed5f9748"
       }
     }
   ]

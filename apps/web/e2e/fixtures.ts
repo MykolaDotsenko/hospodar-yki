@@ -13,7 +13,48 @@
 import { test as base, expect, type Page } from "@playwright/test";
 export * from "@playwright/test";
 
-export const test = base.extend<{ languageOfParts: void }>({
+/**
+ * What the browser itself said, printed only when a test fails (e2e/reporters/print-failure-context.ts). CI keeps no trace,
+ * and an app that never started looks the same on the page whether its script was refused, broken or slow.
+ */
+const BROWSER_LINES = 60;
+/** The last presses as the page received them: a click that «did nothing» was cancelled, went to another place, or never came. */
+const recordPresses = () => {
+  const w = window as unknown as { __presses: { at: number; y: number; box: string; name: string; e: MouseEvent }[] };
+  w.__presses = [];
+  const name = (t: EventTarget | null) => t instanceof Element ? `${t.tagName.toLowerCase()} «${(t.closest("button, a, label")?.textContent ?? t.textContent ?? "").trim().slice(0, 30)}»` : String(t);
+  const box = (t: EventTarget | null) => { if (!(t instanceof Element)) return ""; const b = t.getBoundingClientRect(); return `${Math.round(b.left)},${Math.round(b.top)} ${Math.round(b.width)}×${Math.round(b.height)}`; };
+  for (const kind of ["pointerdown", "pointerup", "click", "focusin"]) window.addEventListener(kind, e => {
+    w.__presses.push({ at: performance.now(), y: scrollY, box: box(e.target), name: name(e.target), e: e as MouseEvent });
+    if (w.__presses.length > 24) w.__presses.shift();
+  }, true);
+};
+const presses = (page: Page) => page.evaluate(() => (window as unknown as { __presses: { at: number; y: number; box: string; name: string; e: PointerEvent }[] }).__presses
+  .map(p => `${Math.round(p.at)} ms ${p.e.type} ${p.name} box ${p.box}, page at ${Math.round(p.y)}${p.e.type === "focusin" ? "" : `, at ${Math.round(p.e.clientX)},${Math.round(p.e.clientY)} ${p.e.pointerType ?? ""} count ${p.e.detail}${p.e.defaultPrevented ? " CANCELLED" : ""}`}`));
+const appState = (page: Page) => page.evaluate(async () => {
+  const files = [...document.querySelectorAll<HTMLScriptElement | HTMLLinkElement>("script[src], link[rel=modulepreload], link[rel=stylesheet]")].map(e => "src" in e ? e.src : e.href);
+  const seen = new Map((performance.getEntriesByType("resource") as PerformanceResourceTiming[]).map(e => [e.name, e]));
+  const name = (u: string) => u.split("/").pop();
+  const again = await Promise.all(files.map(u => fetch(u).then(async r => `${r.status}/${(await r.arrayBuffer()).byteLength}`, e => String(e))));
+  const caches_ = await Promise.all((await caches.keys()).map(async k => `${k}: ${(await (await caches.open(k)).keys()).length}`));
+  return [`document ${document.readyState}, controller ${navigator.serviceWorker?.controller?.state ?? "none"}, ${caches_.join(", ") || "no caches"}`,
+    ...files.map((u, i) => { const e = seen.get(u); return `${name(u)}: ${e ? `status ${e.responseStatus}, ${e.decodedBodySize} bytes, ${Math.round(e.startTime)}–${Math.round(e.responseEnd)} ms` : "not requested"}; fetched again ${again[i]}`; })];
+});
+
+export const test = base.extend<{ languageOfParts: void; browserLog: void }>({
+  browserLog: [async ({ context }, use, info) => {
+    const log: string[] = [], at = Date.now(), say = (s: string) => { log.push(`${((Date.now() - at) / 1000).toFixed(1)} s · ${s.slice(0, 300)}`); };
+    await context.addInitScript(recordPresses);
+    context.on("requestfailed", q => say(`request failed: ${q.url()} ${q.failure()?.errorText ?? ""}`));
+    context.on("console", m => { if (m.type() === "error" || m.type() === "warning") say(`console ${m.type()}: ${m.text()}`); });
+    context.on("weberror", e => say(`page error: ${e.error().message}`));
+    await use();
+    if (info.status === info.expectedStatus) return;
+    const open = context.pages()[0];
+    const late = new Promise<string[]>(done => { setTimeout(() => done(["the page did not answer"]), 5000); });
+    const state = open ? await Promise.race([Promise.all([appState(open), presses(open)]).then(x => x.flat()).catch(e => [String(e)]), late]) : ["no page open"];
+    await info.attach("browser-log", { contentType: "text/plain", body: [...state, ...log.slice(-BROWSER_LINES)].join("\n") });
+  }, { auto: true }],
   languageOfParts: [async ({ context }, use) => {
     const found = new Set<string>(), drafts = new Set<string>();
     await context.exposeBinding("__draftNote", (_src, s: string) => { drafts.add(s); });

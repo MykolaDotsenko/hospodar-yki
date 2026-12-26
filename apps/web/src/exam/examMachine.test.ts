@@ -41,6 +41,23 @@ describe("EXAM machine (XState) over the parity-tested domain policies", () => {
     expect(b.getSnapshot().context.session!.index).toBe(1);
     expect(b.getSnapshot().context.session!.answers[first.id]).toBe("1");
   });
+  it("EXAM-10: an attempt begun before its set grew goes on with its own tasks and stands on the same task after the update", async () => {
+    const name = db(), repo = createExamRepository(name);
+    const full = examBlueprints.find(b => itemsFor(b.id).length > 60)!.id;
+    const a = await boot(repo);
+    a.send({ type: "START", blueprintId: full, minutes: 0, now: T0, sessionId: "sess-grown" });
+    await settled(a);
+    const all = a.getSnapshot().context.items, added = all.slice(0, 5).map(i => i.id), target = all[30]!;
+    // As the attempt was stored before the update: five tasks at the front did not exist yet, so the same task had a smaller number.
+    const cp = (await repo.read())!, stamps = Object.fromEntries(Object.entries((cp.session.tasks as { stamps: Record<string, string> }).stamps).filter(([id]) => !added.includes(id)));
+    await repo.commit({ ...cp.session, index: 25, tasks: { stamps } }, cp.revision, cp.skills);
+    const b = await boot(createExamRepository(name)), c = b.getSnapshot().context;
+    expect(c.items).toHaveLength(all.length - 5);
+    expect(c.items.some(i => added.includes(i.id))).toBe(false);
+    expect(c.items[c.session!.index]!.id).toBe(target.id);
+    expect(all[c.session!.index]!.id).not.toBe(target.id);                          // by the number alone it would be another task
+    expect(c.dirty).toBe(false);                                                    // nothing to save: the attempt is as it was
+  });
   it("speaking goes only forward when the attempt says so (EXAM-PILLAR-04): no way back from a speaking task, the other parts stay open", async () => {
     const a = await boot(createExamRepository(db()));
     a.send({ type: "START", blueprintId: ids[0]!, minutes: 0, now: T0, sessionId: "sess-forward", skills: ["writing", "speaking"],

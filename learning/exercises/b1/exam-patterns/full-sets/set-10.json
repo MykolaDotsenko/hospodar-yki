@@ -7,7 +7,7 @@
   "not_official_yki": true,
   "exact_digital_format_verified": false,
   "human_cefr_calibrated": false,
-  "scope_warning": "Original practice set. Task families follow research/yki/yki-official-patterns-v2.json; the number of items (56 on texts and recordings), timing and screen behaviour are this app's own choice, not verified facts about the 2027 digital exam. \"aimed_at\" is the level the author wrote for, not a measured difficulty. Listening uses one synthetic voice in two variants. Open answers, writing and speaking are never scored; model answers are examples for after the attempt.",
+  "scope_warning": "Original practice set. Task families follow research/yki/yki-official-patterns-v2.json; the number of items (61 on texts and recordings: the reading part has eight texts and 33 items, the speaking part two conversations of six turns, as seen in the practice test of the Finnish National Agency for Education; the listening part is this app's own six recordings), timing and screen behaviour are this app's own choice, not verified facts about the 2027 digital exam. \"aimed_at\" is the level the author wrote for, not a measured difficulty. Listening uses one synthetic voice in two variants. Open answers, writing and speaking are never scored; model answers are examples for after the attempt.",
   "exam_only": "No LEARN module may load this file: an item here is first seen in an exam attempt.",
   "audio": {
     "human": false,
@@ -15,6 +15,88 @@
     "voice": "Piper fi-harri-low; variant B is the same voice made higher"
   },
   "reading": [
+    {
+      "id": "full10-r-ilmanvaihdon-puhdistus",
+      "title_fi": "Tiedote ilmanvaihdon puhdistuksesta",
+      "aimed_at": "B1",
+      "genre": "notice",
+      "text_fi": "Ilmanvaihtokanavat puhdistetaan viikolla 46\n\nPuhdistaja käy jokaisessa asunnossa. A-rapun vuoro on maanantaina ja tiistaina, B-rapun keskiviikkona ja torstaina. Työtä tehdään kello 8–16, ja yhdessä asunnossa se kestää noin tunnin.\n\nAsukkaan ei tarvitse olla kotona, sillä huoltomies avaa oven yleisavaimella. Jos ovessasi on turvalukko, jätä se lukitsematta. Lemmikit pitää sulkea työn ajaksi yhteen huoneeseen.\n\nSiirrä tavarat pois venttiilien alta kylpyhuoneessa ja keittiössä. Liesituulettimen rasvasuodattimen pesee asukas itse, sillä se ei kuulu puhdistajan työhön.\n\nIsännöitsijä Eero Hyvönen",
+      "questions": [
+        {
+          "id": "full10-r-ilmanvaihdon-puhdistus-q1",
+          "type": "true_false",
+          "statement_fi": "Puhdistaja tulee B-rapun asuntoihin jo alkuviikosta, maanantaina tai tiistaina.",
+          "answer": false,
+          "evidence_fi": "A-rapun vuoro on maanantaina ja tiistaina, B-rapun keskiviikkona ja torstaina.",
+          "why_uk": "У другому під'їзді чистять у середу й четвер, а понеділок і вівторок відведено для першого під'їзду."
+        },
+        {
+          "id": "full10-r-ilmanvaihdon-puhdistus-q2",
+          "type": "true_false",
+          "statement_fi": "Liesituulettimen suodattimen puhdistaminen jää asukkaan omaksi tehtäväksi.",
+          "answer": true,
+          "evidence_fi": "Liesituulettimen rasvasuodattimen pesee asukas itse, sillä se ei kuulu puhdistajan työhön.",
+          "why_uk": "Жировий фільтр витяжки мешканець миє сам, бо це не входить в обов'язки працівника, який чистить вентиляцію."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-koe",
+        "content_hash": "sha256:148026a5d15c007feabcea3ea2df64cbd931be2fd19f5966a897668c650be711"
+      }
+    },
+    {
+      "id": "full10-r-koiran-rokotusmuistutus",
+      "title_fi": "Viesti eläinlääkäriasemalta",
+      "aimed_at": "B1",
+      "genre": "message",
+      "text_fi": "Hei Tiina!\n\nRekun rokotus vanhenee 12. toukokuuta. Varaa uusi aika verkossa tai soita meille arkisin kello 8–16. Rokotus maksaa 62 euroa, ja hintaan kuuluu lyhyt terveystarkastus.\n\nTuo Reku vastaanotolle hihnassa ja ota sen rokotuskortti mukaan. Jos koira on ollut rokotusta edeltävällä viikolla kipeä, siirrä aikaa, sillä rokotamme ainoastaan terveitä eläimiä.\n\nToukokuussa leikkaamme rokotuskäynnillä kynnet ilman lisämaksua. Tavallisesti se maksaa 15 euroa.\n\nTerveisin Eläinlääkäriasema Karvakuono",
+      "questions": [
+        {
+          "id": "full10-r-koiran-rokotusmuistutus-q1",
+          "type": "true_false",
+          "statement_fi": "Toukokuussa koiran kynsien leikkaamisesta ei tarvitse maksaa, jos se tehdään rokotuksen yhteydessä.",
+          "answer": true,
+          "evidence_fi": "Toukokuussa leikkaamme rokotuskäynnillä kynnet ilman lisämaksua.",
+          "why_uk": "У травні під час візиту на щеплення кігті підстригають без доплати, хоча зазвичай це коштує 15 євро."
+        },
+        {
+          "id": "full10-r-koiran-rokotusmuistutus-q2",
+          "type": "open",
+          "prompt_fi": "Mitä omistajan pitää tehdä, jos koira on sairastanut juuri ennen rokotusta?",
+          "model_answer_fi": "Siirtää rokotusaika myöhemmäksi.",
+          "evidence_fi": "Jos koira on ollut rokotusta edeltävällä viikolla kipeä, siirrä aikaa, sillä rokotamme ainoastaan terveitä eläimiä.",
+          "why_uk": "Якщо собака хворів протягом тижня перед щепленням, візит треба перенести, бо щеплюють лише здорових тварин."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-koe",
+        "content_hash": "sha256:96d51b3d40f07bec0c1a6e3ad6455091c2ccea766f0f59f6b665fc72c1df450b"
+      }
+    },
+    {
+      "id": "full10-r-polttopuita-myydaan",
+      "title_fi": "Myydään polttopuita",
+      "aimed_at": "B1",
+      "genre": "ad",
+      "text_fi": "Kuivaa koivuklapia suoraan tilalta!\n\nMyymme viime kesänä tehtyjä, katon alla kuivattuja koivuklapeja. Klapit ovat 33 senttiä pitkiä, joten ne sopivat useimpiin takkoihin ja kiukaisiin. Hinta on 65 euroa kuutiolta, ja pienin toimitettava määrä on kaksi kuutiota.\n\nTuomme puut pihaan asti maksutta enintään 20 kilometrin päähän. Pidemmästä matkasta veloitamme euron kilometriltä. Pienen 40 litran säkin voi noutaa tilalta ilman tilausta kuudella eurolla.\n\nTilaa viestillä tai soita iltaisin! Mäntyniemen tila, Jouni",
+      "questions": [
+        {
+          "id": "full10-r-polttopuita-myydaan-q1",
+          "type": "open",
+          "prompt_fi": "Kuinka kauas puut tuodaan ilman kuljetusmaksua?",
+          "model_answer_fi": "Enintään 20 kilometrin päähän.",
+          "evidence_fi": "Tuomme puut pihaan asti maksutta enintään 20 kilometrin päähän.",
+          "why_uk": "Дрова безплатно привозять на відстань до 20 кілометрів, а за довший шлях беруть євро за кілометр."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-koe",
+        "content_hash": "sha256:21f0d9c495afa5e24871e1353a1df13dcc0125fe7c524325ed1baaa7f0acdd86"
+      }
+    },
     {
       "id": "full10-r-puutarhamyymalan-ohjelaput",
       "title_fi": "Puutarhamyymälän ohjelaput",
@@ -996,10 +1078,14 @@
         "ratkaisuehdotus"
       ],
       "model_answer_fi": "Suomi hiljenee heinäkuussa. Monesta se on mukava perinne, mutta minusta meidän ei pitäisi kaikkien lomailla samaan aikaan.\n\nEnsinnäkin yhteinen loma-aika tekee matkustamisesta kallista. Mökit ja junaliput maksavat heinäkuussa paljon enemmän kuin syyskuussa. Toiseksi palvelut katoavat juuri silloin, kun niitä tarvittaisiin. Viime kesänä yritin varata aikaa hammaslääkäriltä, ja vastaus oli sama kolmessa paikassa: soittakaa elokuussa.\n\nToisaalta ymmärrän tavan edut. Kun koko työpaikka on kiinni, kukaan ei lähetä viestejä eikä lomalta tarvitse palata valtavan työkasan ääreen. Perheille heinäkuu voi myös olla ainoa vaihtoehto, jos päiväkoti on silloin suljettu.\n\nSiksi ehdotan joustavampaa mallia. Pienten lasten vanhemmat saisivat valita lomansa ensin, ja muita houkuteltaisiin lomailemaan muulloin vaikkapa parilla ylimääräisellä vapaapäivällä. Silloin Suomi pysyisi auki, ja rannoillakin olisi enemmän tilaa.",
+      "alternative": {
+        "prompt_fi": "Suomessa kelloja siirretään kaksi kertaa vuodessa, keväällä kesäaikaan ja syksyllä takaisin talviaikaan. Onko kellojen siirtäminen järkevää? Kirjoita keskustelupalstalle. Kerro, mitä mieltä olet, perustele näkemyksesi, ota huomioon myös asian toinen puoli ja ehdota ratkaisua.",
+        "model_answer_fi": "Jätetään kellot rauhaan\n\nSiirrämme kelloja kaksi kertaa vuodessa, vaikka harva osaa sanoa miksi. Minusta tavasta pitäisi luopua.\n\nEnsinnäkin siirto sekoittaa unirytmin. Keväällä menetämme tunnin, ja olen sen jälkeen monta päivää väsynyt. Pienet lapset ja lemmikit eivät katso kelloa ollenkaan vaan heräävät entiseen aikaan. Toiseksi alkuperäinen syy on vanhentunut. Kesäajalla haluttiin säästää energiaa, mutta nykyään säästö on hyvin pieni.\n\nToisaalta ymmärrän niitä, jotka pitävät kesäajasta. Valoisa ilta on mukava, kun töiden jälkeen ehtii vielä pihalle tai lenkille. Suomi ei myöskään voi päättää asiasta yksin, sillä junien ja lentojen aikataulut on sovitettava yhteen naapurimaiden kanssa.\n\nEhdotan, että Euroopan maat sopivat yhdessä päivän, jonka jälkeen kelloja ei enää siirretä. Minulle kelpaa kumpi aika tahansa, kunhan se pysyy samana ympäri vuoden. Siihen asti siirrän omaa nukkumaanmenoani vähitellen jo viikkoa etukäteen."
+      },
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-taysi",
-        "content_hash": "sha256:c5947aefb8c927647be8465c1fa01c64209afffeb0a4f062420f9112b9663d76"
+        "round": "2026-12-25-koe",
+        "content_hash": "sha256:6f96d111662c130a8d6aa76e4f906952420e08e9a36bb5a642a9d59f86570522"
       }
     }
   ],
@@ -1039,7 +1125,8 @@
           "duration_seconds": 5.63,
           "bytes": 30463,
           "sha256": "46a37483164b15f8fa2ee7150e6ee3389be993a2471e07d4a062163406574fb7",
-          "script_sha256": "1a1f06109ff76929890f11954bbe186c13d9d3f09e9f218b50e892dc67364eb9"
+          "script_sha256": "1a1f06109ff76929890f11954bbe186c13d9d3f09e9f218b50e892dc67364eb9",
+          "answer_seconds": 20
         },
         {
           "id": "full10-s-kukat-aidin-juhliin-t2",
@@ -1051,7 +1138,8 @@
           "duration_seconds": 7.6,
           "bytes": 39025,
           "sha256": "af46b9368fe2468ca9a1a75cc02f5b25c63e3becbbd58e3011b1271ec91fbc6b",
-          "script_sha256": "925037d55aa32de82e37fe9a1c053e97aa17aa3e193f5d0793527295cbb00cc7"
+          "script_sha256": "925037d55aa32de82e37fe9a1c053e97aa17aa3e193f5d0793527295cbb00cc7",
+          "answer_seconds": 20
         },
         {
           "id": "full10-s-kukat-aidin-juhliin-t3",
@@ -1063,7 +1151,8 @@
           "duration_seconds": 10.07,
           "bytes": 52746,
           "sha256": "e4c2e4a4709a92d97c8e29478f0e31bda1614dff9b0dccb30f37ce0789c480d4",
-          "script_sha256": "ec1d33faf120556913ac76dad9e8e3be287e60be64385ee9fbd6e2270ef18b65"
+          "script_sha256": "ec1d33faf120556913ac76dad9e8e3be287e60be64385ee9fbd6e2270ef18b65",
+          "answer_seconds": 25
         },
         {
           "id": "full10-s-kukat-aidin-juhliin-t4",
@@ -1075,25 +1164,132 @@
           "duration_seconds": 8.22,
           "bytes": 45122,
           "sha256": "96e37db8b2efa3059bb3026378eae158b2e85a9aa8ee2f7e04a2948bb503eed0",
-          "script_sha256": "fe8c828087abf8638d3af98d20b99163a6fad31cefa251762efe8f7772ebf9bd"
+          "script_sha256": "fe8c828087abf8638d3af98d20b99163a6fad31cefa251762efe8f7772ebf9bd",
+          "answer_seconds": 20
         },
         {
           "id": "full10-s-kukat-aidin-juhliin-t5",
-          "prompt_fi": "Anna osoite, nimi ja kellonaika ja kiitä.",
+          "prompt_fi": "Anna osoite, nimi ja kellonaika ja kysy maksamisesta.",
           "line_fi": "Kuljetus onnistuu kymmenellä eurolla. Tarvitsen vielä osoitteen ja sen henkilön nimen, joka ottaa kukat vastaan. Mihin aikaan ne tuodaan?",
           "path": "assets/audio/exam/lines/full10-s-kukat-aidin-juhliin-t5.ogg",
           "synthetic_audio": true,
-          "model_answer_fi": "Osoite on Koivukatu kahdeksan, ja siskoni Iiris on siellä vastassa. Sopisiko kello kaksitoista? Kiitos paljon avusta!",
+          "model_answer_fi": "Osoite on Koivukatu kahdeksan, ja siskoni Iiris on siellä vastassa. Kello kaksitoista olisi hyvä aika. Miten kukat maksetaan?",
           "duration_seconds": 9.34,
           "bytes": 48733,
           "sha256": "cba6558ee1cc88d1e4f3c305e441d8258b7394cb610af1f947f073b4dd5bc7c6",
-          "script_sha256": "757006dede3898606833f4791d94f8cc77df14387ee9fd7d437ba57180cb9d3d"
+          "script_sha256": "757006dede3898606833f4791d94f8cc77df14387ee9fd7d437ba57180cb9d3d",
+          "answer_seconds": 25
+        },
+        {
+          "id": "full10-s-kukat-aidin-juhliin-t6",
+          "prompt_fi": "Kiitä ja lopeta puhelu.",
+          "line_fi": "Lasku tulee kukkien mukana, ja sen voi maksaa rauhassa juhlien jälkeen. Kaikki on nyt kirjattu, ja kukat tuodaan perille sovittuun aikaan.",
+          "path": "assets/audio/exam/lines/full10-s-kukat-aidin-juhliin-t6.ogg",
+          "synthetic_audio": true,
+          "model_answer_fi": "Hyvä, se sopii mainiosti. Kiitos paljon avusta ja hyvää päivänjatkoa!",
+          "answer_seconds": 10,
+          "duration_seconds": 9.41,
+          "bytes": 49455,
+          "sha256": "fc84854c1dbb279f4a1910963c366b027a890eb1bdf889fc07b4da71cdf77b5b",
+          "script_sha256": "7e7800f597a997bdc7e368701607296c6f24eda632c95105e63998fe24ed274b"
         }
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-taysi",
-        "content_hash": "sha256:af798f6db2e0ae0d5fc73c82f778560d1678bba1af27a435485672ea966ff5a5"
+        "round": "2026-12-25-koe",
+        "content_hash": "sha256:61a0f9af49d6b31e6b33e2d15db9c9f425a291d1a66da25fae4b8f8372cf79e9"
+      }
+    },
+    {
+      "id": "full10-s-kokkausilta-ystavan-kanssa",
+      "kind": "dialogue",
+      "title_fi": "Kokkausilta ystävän kanssa",
+      "prompt_fi": "Tapaat torilla ystäväsi Riikan, jonka olet luvannut opettaa tekemään jotakin kotimaasi ruokaa. Sinulle sopii ensi lauantai. Oma keittiösi on hyvin pieni, joten haluat, että teette ruoan Riikan luona. Mausteet tuot itse, koska niitä saa ainoastaan yhdestä kaupasta. Tulet Riikan luo autolla.",
+      "partner_voice": "A",
+      "turns": [
+        {
+          "id": "full10-s-kokkausilta-ystavan-kanssa-t1",
+          "prompt_fi": "Tervehdi ja ehdota päivää.",
+          "line_fi": "Moi, kiva nähdä! Muistatko, kun lupasit opettaa minut tekemään jotain kotimaasi ruokaa? Milloin sinulle sopisi?",
+          "path": "assets/audio/exam/lines/full10-s-kokkausilta-ystavan-kanssa-t1.ogg",
+          "synthetic_audio": true,
+          "model_answer_fi": "Moi, Riikka! Muistan tietysti, ja opetan mielelläni. Sopisiko sinulle ensi lauantai?",
+          "answer_seconds": 15,
+          "duration_seconds": 7.65,
+          "bytes": 42057,
+          "sha256": "028db9465e55325ca65134bc80581c9fcbc0348274677a7d0e9da525d7a9c505",
+          "script_sha256": "95fd0a0b1ba7fca32dab1ebcc329767135467979d4c31f86a617228352efc7c9"
+        },
+        {
+          "id": "full10-s-kokkausilta-ystavan-kanssa-t2",
+          "prompt_fi": "Valitse paikka ja perustele valintasi.",
+          "line_fi": "Se käy minulle hyvin. Tehdäänkö ruoka sinun luonasi, vai tulisitko mieluummin meille?",
+          "path": "assets/audio/exam/lines/full10-s-kokkausilta-ystavan-kanssa-t2.ogg",
+          "synthetic_audio": true,
+          "model_answer_fi": "Tehdään se mieluummin teillä. Minun keittiöni on niin pieni, ettei sinne mahdu kahta kokkia.",
+          "answer_seconds": 25,
+          "duration_seconds": 5.12,
+          "bytes": 30134,
+          "sha256": "1582b1e55ca5df237616911346a724608db313eaafe28f3202c608e33341961f",
+          "script_sha256": "deaa2a95f5eed3eb96ecf360d48783fad0f42203f1246eea1785235fd2eee465"
+        },
+        {
+          "id": "full10-s-kokkausilta-ystavan-kanssa-t3",
+          "prompt_fi": "Kerro, minkä ruoan teette ja millaista se on.",
+          "line_fi": "Sopii, meillä on iso keittiö. Mitä ruokaa me sitten teemme? Kerro vähän, millaista se on.",
+          "path": "assets/audio/exam/lines/full10-s-kokkausilta-ystavan-kanssa-t3.ogg",
+          "synthetic_audio": true,
+          "model_answer_fi": "Tehdään borssikeittoa. Siinä on punajuurta, kaalia, perunaa ja lihaa, ja se syödään smetanan ja tumman leivän kanssa.",
+          "answer_seconds": 25,
+          "duration_seconds": 6.4,
+          "bytes": 36418,
+          "sha256": "79b5a1235cf0fdb06b9e7ed517c2e9d9c0ecc1c51241a2722536c5806b3ee050",
+          "script_sha256": "8721e283674b0e8a8928ce956407ccb3c3229dde959224571bd0902cf2db9921"
+        },
+        {
+          "id": "full10-s-kokkausilta-ystavan-kanssa-t4",
+          "prompt_fi": "Kerro mausteista ja kysy syöjien määrää.",
+          "line_fi": "Kuulostaa herkulliselta! Minä voin käydä kaupassa etukäteen, jos kerrot, mitä tarvitaan.",
+          "path": "assets/audio/exam/lines/full10-s-kokkausilta-ystavan-kanssa-t4.ogg",
+          "synthetic_audio": true,
+          "model_answer_fi": "Kiitos! Lähetän sinulle ostoslistan viestillä. Mausteet tuon itse, koska niitä saa vain yhdestä kaupasta. Kuinka monelle me muuten teemme ruokaa?",
+          "answer_seconds": 25,
+          "duration_seconds": 6.16,
+          "bytes": 36517,
+          "sha256": "0c609ad19c4591b7124d9adcc1aee7257566f153c76572f2608cdbf4e96869d5",
+          "script_sha256": "a9594384777509f3d31c2d7fbe4f06438a650b983716ea0d1d2db3c65868fd0e"
+        },
+        {
+          "id": "full10-s-kokkausilta-ystavan-kanssa-t5",
+          "prompt_fi": "Kieltäydy kohteliaasti ja ehdota muuta juomaa.",
+          "line_fi": "Meitä on neljä, koska mieheni ja tyttäreni syövät myös. Ostanko samalla pullon viiniä, niin juodaan lasilliset ruoan kanssa?",
+          "path": "assets/audio/exam/lines/full10-s-kokkausilta-ystavan-kanssa-t5.ogg",
+          "synthetic_audio": true,
+          "model_answer_fi": "Kiitos, mutta en voi juoda viiniä, koska tulen autolla. Ostaisitko mieluummin vaikka mehua tai kivennäisvettä?",
+          "answer_seconds": 20,
+          "duration_seconds": 9.38,
+          "bytes": 51112,
+          "sha256": "147eae752bf1ead30160889adbe054b722f4957d2f85adfc23652d23f80d662b",
+          "script_sha256": "6cc4aacb129acd27f982abc5e594cc6b26bcf803d6140d8dea212404f8f3f887"
+        },
+        {
+          "id": "full10-s-kokkausilta-ystavan-kanssa-t6",
+          "prompt_fi": "Hyväksy aika, kiitä ja lopeta keskustelu.",
+          "line_fi": "Totta kai, ostan jotain muuta. Tule vaikka neljältä, niin ehditään kokata rauhassa, ennen kuin muut tulevat nälkäisinä pöytään.",
+          "path": "assets/audio/exam/lines/full10-s-kokkausilta-ystavan-kanssa-t6.ogg",
+          "synthetic_audio": true,
+          "model_answer_fi": "Neljältä sopii hyvin. Kiitos, tästä tulee hauska ilta! Nähdään lauantaina.",
+          "answer_seconds": 15,
+          "duration_seconds": 8.67,
+          "bytes": 48353,
+          "sha256": "94a61bd00d862bf7c7ee857e07ae6c55fa6f6558864c4e9c7c5d65e8b9a8f7e7",
+          "script_sha256": "aded02f53c6c8e0f4b8c6b6f35af5f9cf21e21b9059143707bc655cf484bc722"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-25-koe",
+        "content_hash": "sha256:b5e6871f271efbf24fee3d0cf8c1779d3fb59c13d95ac515c88e0d239c069d51"
       }
     },
     {
@@ -1105,33 +1301,68 @@
         {
           "id": "full10-s-viisi-tilannetta-kurpitsasta-kokoukseen-t1",
           "prompt_fi": "Naapurisi Reijo on kasvattanut jättikurpitsan, joka voitti koko maakunnan kilpailun. Hän näyttää sinulle ylpeänä kuvaa siitä. Mitä sanot?",
-          "model_answer_fi": "Oho, paljon onnea voitosta! Onpa se valtava. Miten ihmeessä sait sen kasvamaan noin isoksi?"
+          "model_answer_fi": "Oho, paljon onnea voitosta! Onpa se valtava. Miten ihmeessä sait sen kasvamaan noin isoksi?",
+          "answer_seconds": 20,
+          "path": "assets/audio/exam/lines/full10-s-viisi-tilannetta-kurpitsasta-kokoukseen-t1.ogg",
+          "synthetic_audio": true,
+          "duration_seconds": 9.33,
+          "bytes": 53443,
+          "sha256": "592ebeaecd54f37a7fc7b6bc70e8eab9264bb0ff64ad6912725e3e559c5f543e",
+          "script_sha256": "96934120c2ba2cdc32d1d81afd46e7351f11cdd17a96c41f2c2804ebbe8d0960"
         },
         {
           "id": "full10-s-viisi-tilannetta-kurpitsasta-kokoukseen-t2",
           "prompt_fi": "Vuokrasit jäähallilta luistimet. Niiden terät ovat niin tylsät, ettet pysy jäällä pystyssä. Palaat vuokraustiskille, jossa on hiljaista. Mitä sanot?",
-          "model_answer_fi": "Hei, näillä luistimilla ei valitettavasti pysy pystyssä, terät ovat aivan tylsät. Voisitteko teroittaa ne tai antaa toisen parin?"
+          "model_answer_fi": "Hei, näillä luistimilla ei valitettavasti pysy pystyssä, terät ovat aivan tylsät. Voisitteko teroittaa ne tai antaa toisen parin?",
+          "answer_seconds": 20,
+          "path": "assets/audio/exam/lines/full10-s-viisi-tilannetta-kurpitsasta-kokoukseen-t2.ogg",
+          "synthetic_audio": true,
+          "duration_seconds": 10.1,
+          "bytes": 56481,
+          "sha256": "5203733f032637f10679a4cdb56dd43812f909c468bf5c8b5fd278923ae6e94d",
+          "script_sha256": "9e884c10c84f255e3ea34af1fb65fd22e4145fca31fbdf182580269987dcca93"
         },
         {
           "id": "full10-s-viisi-tilannetta-kurpitsasta-kokoukseen-t3",
           "prompt_fi": "Uusi työkaverisi pitää huomenna ensimmäisen esityksensä. Hän jännittää niin, ettei ole nukkunut kunnolla, ja kysyy, mikä voisi auttaa. Mitä sanot?",
-          "model_answer_fi": "Pidä esitys tänään ensin minulle, niin se tuntuu huomenna tutummalta. Ja kirjoita ensimmäinen lause paperille, silloin alku sujuu helpommin."
+          "model_answer_fi": "Pidä esitys tänään ensin minulle, niin se tuntuu huomenna tutummalta. Ja kirjoita ensimmäinen lause paperille, silloin alku sujuu helpommin.",
+          "answer_seconds": 30,
+          "path": "assets/audio/exam/lines/full10-s-viisi-tilannetta-kurpitsasta-kokoukseen-t3.ogg",
+          "synthetic_audio": true,
+          "duration_seconds": 9.98,
+          "bytes": 55345,
+          "sha256": "90fcf1f6ef1f9eb2b4b6c9c17e90bd10a301f0082ffeefcf4deecbc7600df7c5",
+          "script_sha256": "5164a913c9c06a7ed83fff4ab8bdc4572e8e8efa80b35a9f33b942bebea62de0"
         },
         {
           "id": "full10-s-viisi-tilannetta-kurpitsasta-kokoukseen-t4",
           "prompt_fi": "Taloyhtiön kokouksessa etsitään hallitukselle uutta puheenjohtajaa. Joku ehdottaa sinua, ja kaikki kääntyvät katsomaan. Sinulla ei ole nyt aikaa sellaiseen. Mitä sanot?",
-          "model_answer_fi": "Kiitos luottamuksesta, mutta minun täytyy kieltäytyä. Teen nyt kahta työtä enkä ehtisi hoitaa tehtävää kunnolla. Autan mielelläni jossakin pienemmässä."
+          "model_answer_fi": "Kiitos luottamuksesta, mutta minun täytyy kieltäytyä. Teen nyt kahta työtä enkä ehtisi hoitaa tehtävää kunnolla. Autan mielelläni jossakin pienemmässä.",
+          "answer_seconds": 25,
+          "path": "assets/audio/exam/lines/full10-s-viisi-tilannetta-kurpitsasta-kokoukseen-t4.ogg",
+          "synthetic_audio": true,
+          "duration_seconds": 12.18,
+          "bytes": 67246,
+          "sha256": "7f6d8cab2496bb641bcca53d573fb26fc2b8007f830eb1d401d868dbc8def10a",
+          "script_sha256": "c9ff8c255dd3e5f45d9eca0678b5abbe3ea0f59cbda69ab0bc636eb5bca45616"
         },
         {
           "id": "full10-s-viisi-tilannetta-kurpitsasta-kokoukseen-t5",
           "prompt_fi": "Olet sanonut uutta esimiestäsi kaksi viikkoa Petriksi. Nyt luet hänen ovensa nimikyltistä, että hän onkin Pekka, ja juuri silloin hän tulee vastaan. Mitä sanot?",
-          "model_answer_fi": "Pekka, minun täytyy pyytää anteeksi. Olen sanonut sinua koko ajan Petriksi ja huomasin virheeni vasta nyt. Toivottavasti et pahastunut!"
+          "model_answer_fi": "Pekka, minun täytyy pyytää anteeksi. Olen sanonut sinua koko ajan Petriksi ja huomasin virheeni vasta nyt. Toivottavasti et pahastunut!",
+          "answer_seconds": 20,
+          "path": "assets/audio/exam/lines/full10-s-viisi-tilannetta-kurpitsasta-kokoukseen-t5.ogg",
+          "synthetic_audio": true,
+          "duration_seconds": 10.4,
+          "bytes": 60274,
+          "sha256": "339efb0165c9e29fd84d5fb8cda0e464287ad926e9b6a11eab29551f9fb87121",
+          "script_sha256": "c429cb4ce7fffb7ed83368795c65194170663e8007d724ec247d215d20956cba"
         }
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-taysi",
-        "content_hash": "sha256:ec373f751086c4b76eb39c5677c11ad2d20827baf95ad7fa6a474adee8d6f8a9"
+        "round": "2026-12-25-koe",
+        "content_hash": "sha256:da4cfa9d5b75022fb109092aeb888b3acae860c737c97b5fed9f63f0e9220f44"
       }
     },
     {
@@ -1141,14 +1372,19 @@
       "prompt_fi": "Joissakin perheissä lapset ovat mukana päättämässä lähes kaikesta, toisissa päätökset tekevät aikuiset. Mikä on sinusta hyvä tapa? Puhu aiheesta ja mainitse asioita, joista lapsi voi päättää, ja asioita, joista hän ei voi.",
       "required_points_fi": [
         "oma näkemys",
-        "asia, josta lapsi voi päättää",
-        "asia, joka kuuluu aikuisille"
+        "asia, josta voi päättää itse",
+        "asia, josta päättää joku muu"
       ],
       "model_answer_fi": "Minusta lasten pitää saada vaikuttaa perheen asioihin, mutta vastuu päätöksistä kuuluu aikuisille. Meillä seitsemänvuotias ja kymmenvuotias valitsevat vuorotellen perjantain ruoan ja ehdottavat, mitä teemme lomalla. Kun he ovat olleet mukana suunnittelemassa, he myös valittavat vähemmän. Samalla he oppivat, että rahaa on rajallinen määrä ja että muidenkin toiveet pitää ottaa huomioon. Isot asiat ovat eri juttu. Jos perhe miettii muuttoa toiseen kaupunkiin, lapselta pitää kysyä, miltä se tuntuu, mutta häntä ei saa panna valitsemaan. Se olisi liian raskasta. Joku voi pelätä, että lapsesta tulee itsekäs, jos häneltä kysytään paljon. Siksi aikuisen on osattava sanoa myös ei ja kertoa, miksi.",
+      "alternative": {
+        "title_fi": "Kuka kurssilla päättää?",
+        "prompt_fi": "Joillakin aikuisten kursseilla opiskelijat ovat mukana päättämässä lähes kaikesta, toisilla päätökset tekee opettaja. Mikä on sinusta hyvä tapa? Puhu aiheesta ja mainitse asioita, joista opiskelijat voivat päättää, ja asioita, joista he eivät voi.",
+        "model_answer_fi": "Minusta aikuisten kurssilla opiskelijoiden pitää saada vaikuttaa, mutta opettajan tehtävä on pitää huoli kokonaisuudesta. Olen käynyt kaksi suomen kurssia. Ensimmäisellä opettaja päätti kaiken, ja teimme kirjan tehtäviä sivu kerrallaan. Toisella meiltä kysyttiin heti alussa, mitä tarvitsemme. Minä toivoin puhelinkeskusteluja, koska juuri ne jännittivät minua töissä, ja niitä myös harjoiteltiin. Opin sillä kurssilla paljon enemmän. Opiskelijat voivat siis hyvin päättää, mistä aiheista puhutaan, tehdäänkö töitä pareittain vai yksin ja mihin aikaan pidetään tauko. Kaikesta ei kuitenkaan voi äänestää. Opettaja tietää, mitä kokeessa vaaditaan, joten hän päättää tavoitteista ja arvioinnista. Kielioppia pitää harjoitella, vaikka kukaan ei toivoisi sitä. Jos ryhmä päättäisi kaikesta, äänekkäimmät saisivat tahtonsa läpi ja hiljaisimpien toiveet jäisivät kuulematta. Hyvä opettaja kuuntelee kaikkia mutta tekee lopullisen päätöksen itse."
+      },
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-taysi",
-        "content_hash": "sha256:d01ef29ee365e4d6781bd8d376971c3511b89ac3f22d2cb8c45020834f44a2ef"
+        "round": "2026-12-25-koe",
+        "content_hash": "sha256:135dd807937ee673f4222d7c9002f413fddc311ce1a411e8422bd79f18ecdb39"
       }
     }
   ]

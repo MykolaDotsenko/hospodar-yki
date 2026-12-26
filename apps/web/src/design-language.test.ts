@@ -97,7 +97,7 @@ describe("text fields share one look (DESIGN-11, WCAG 1.4.10)", () => {
     for (const f of files) {
       for (const m of read(`./${f}`).matchAll(/<(textarea|input)\b((?:=>|[^>])*)>/g)) {   // «=>» inside onChange is not the tag's end
         const type = /type="([^"]+)"/.exec(m[2]!)?.[1] ?? "text";
-        if (["checkbox", "radio", "file", "hidden"].includes(type)) continue;
+        if (["checkbox", "radio", "file", "hidden", "range"].includes(type)) continue;   // a slider is not a place to type
         fields++;
         if (!/className=(?:"[^"]*\b(answer|plan-notes)\b[^"]*"|\{[^}]*"(answer|plan-notes)"[^}]*\})/.test(m[2]!)) bare.push(`${f}: <${m[1]}${m[2]!.slice(0, 60)}`);
       }

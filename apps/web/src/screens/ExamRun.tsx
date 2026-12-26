@@ -12,6 +12,7 @@ import { TaskAudio } from "../ui/TaskAudio.tsx";
 import { AnswerField, ChoiceField } from "./ExamAnswer.tsx";
 import { ExamTalk } from "./ExamTalk.tsx";
 import { mmss } from "./ExamVoice.tsx";
+import { ATTEMPT_COLOURS, ATTEMPT_TEXTS, leaveAttemptView, readAttemptView, showAttemptView, type AttemptColours, type AttemptText } from "../exam/attemptView.ts";
 
 /**
  * «Як на іспиті» (EXAM-PILLAR-01/03/04, YKI-FID-02, TZ-EXAM-07/08/11): a simulation that runs like the test day. What it
@@ -41,7 +42,9 @@ export function ExamRun({ items, session, revision, saving, ready, dirty, rules,
   const at = parts.indexOf(skill as typeof parts[number]), lastPart = at === parts.length - 1;
   const started = partStarted(session, skill);
   const left = partRemainingSeconds(session, skill, rules.partMinutes[skill], new Date());
-  const [closing, setClosing] = useState(false), [byItself, setByItself] = useState(false), [clockOff, setClockOff] = useState(false);
+  const [closing, setClosing] = useState(false), [byItself, setByItself] = useState(false), [clockOff, setClockOff] = useState(false), [options, setOptions] = useState(false);
+  // The look chosen inside an attempt holds while the attempt is on the screen, and the app's own comes back after it.
+  useEffect(() => { showAttemptView(readAttemptView(), false); return leaveAttemptView; }, []);
   const [slot, setSlot] = useState<HTMLDivElement | null>(null), hearings = useRef<Record<string, HearingPlace>>({});
   const top = useRef<HTMLHeadingElement>(null);
   const go = (index: number) => send({ type: "GOTO", index, now: Date.now() });
@@ -85,10 +88,12 @@ export function ExamRun({ items, session, revision, saving, ready, dirty, rules,
             {!clockOff && <strong className="run-clock" aria-live="off" data-testid="part-time">Aikaa jäljellä {mmss(left)}</strong>}
             <button type="button" className="run-clock-switch" aria-pressed={clockOff} data-testid="part-time-switch" onClick={() => setClockOff(x => !x)}>{clockOff ? "Näytä aika" : "Piilota aika"}</button>
           </span>}
+          <button type="button" className="run-clock-switch" aria-expanded={options} aria-controls="run-options" data-testid="attempt-options-switch" onClick={() => setOptions(x => !x)}>Asetukset</button>
         </div>
         <div ref={setSlot} />
       </div>
       <h1 id="ex-item" ref={top} tabIndex={-1} lang="fi">{SKILL_FI[skill]}</h1>
+      {options && <AttemptOptions />}
       {resumed && changed}
       {skill === "speaking" ? (
         <ExamTalk key="speaking" turns={items.filter(i => i.skill === "speaking")} item={page.items[0]!} session={session} revision={revision} voiceStore={voiceStore}
@@ -131,6 +136,25 @@ export function ExamRun({ items, session, revision, saving, ready, dirty, rules,
 
 const answered = (session: ExamSession, i: ExamItem) => !!(session.answers[i.id] ?? "").trim() || !!voiceEvidenceOf(session, i.id);
 const pageName = (skill: ExamSkill) => skill === "reading" ? "Teksti" : skill === "listening" ? "Äänite" : "Tehtävä";
+
+/**
+ * The size of the text and the colours, set from inside the attempt as in the practice tests of the Finnish National Agency
+ * for Education (exam/attemptView.ts). Nothing here touches the tasks, the time or the answers.
+ */
+function AttemptOptions() {
+  const [view, setView] = useState(readAttemptView);
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => { box.current?.focus({ preventScroll: false }); }, []);
+  const put = (next: typeof view) => { setView(next); showAttemptView(next); };
+  return (
+    <div className="run-options" id="run-options" ref={box} tabIndex={-1} role="group" aria-label="Asetukset" data-testid="attempt-options">
+      <div><label htmlFor="run-text">Tekstin koko</label>
+      <select id="run-text" value={view.text} onChange={e => put({ ...view, text: e.target.value as AttemptText })}>{ATTEMPT_TEXTS.map(t => <option key={t.id} value={t.id}>{t.fi}</option>)}</select></div>
+      <div><label htmlFor="run-colours">Värit</label>
+      <select id="run-colours" value={view.colours} onChange={e => put({ ...view, colours: e.target.value as AttemptColours })}>{ATTEMPT_COLOURS.map(c => <option key={c.id} value={c.id}>{c.fi}</option>)}</select></div>
+    </div>
+  );
+}
 
 /** Which page is open and how much of each is answered: a plain row, the same for every part with a way back. */
 function PageRow({ pages, page, session, disabled, onGo }: { pages: RunPage[]; page: RunPage; session: ExamSession; disabled: boolean; onGo: (index: number) => void }) {
@@ -190,6 +214,15 @@ function EndPart({ pages, session, last, disabled, onGo, onEnd, onStay }: { page
       </div>
     </div>
   );
+}
+
+/** How loud the recordings of this attempt play: set once, kept from recording to recording while the page lives. */
+let loudness = 1;
+/** On iPhone and iPad a page cannot set the loudness (it reads back as 1): there the device's own buttons do it, and no slider is shown. */
+function pageSetsLoudness(): boolean {
+  const probe = document.createElement("audio");
+  probe.volume = 0.5;
+  return probe.volume === 0.5;
 }
 
 /**
@@ -259,7 +292,9 @@ function Hearing({ page, from, session, rules, ready, send, observe, places, slo
     a?.pause(); status.current?.focus({ preventScroll: true }); setNow("stopped");
   }
   // One step at a time: the attempt takes a counted hearing only when the last event is saved.
+  useEffect(() => { if (audio.current) audio.current.volume = loudness; }, [src]);
   useEffect(() => { if (ready && queue.length > 0) { const [first, ...later] = queue; setQueue(later); send(first!); } });
+  const [slider] = useState(pageSetsLoudness);
   const [, tick] = useState(0), running = now === "run" && !!step;
   useEffect(() => {
     if (!running) return;
@@ -310,6 +345,9 @@ function Hearing({ page, from, session, rules, ready, send, observe, places, slo
         <button type="button" className="btn secondary" onClick={() => enter(steps.length)}>Jatka ilman äänitettä</button>
       </>}
     </div>
+    {src && slider && <label className="run-volume">Äänenvoimakkuus
+      <input type="range" min={0} max={100} step={10} defaultValue={Math.round(loudness * 100)} data-testid="run-volume"
+        onChange={e => { loudness = Number(e.target.value) / 100; if (audio.current) audio.current.volume = loudness; }} /></label>}
     <ul className="hearing-plan muted" data-testid="hearing-plan">
       <li>Kesto vastausaikoineen noin {Math.ceil(hearingSeconds(steps, audioSecondsFor(id) ?? 0) / 60)} min.</li>
       {parts ? parts.map((p, i) => <li key={i} aria-current={now === "run" && step?.part === i + 1 ? "step" : undefined}>Osa {i + 1}: {numbers(p.items)}, vastausaika {steps.find(x => x.kind === "answer" && x.part === i + 1)!.seconds} s</li>)

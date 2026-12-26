@@ -27,6 +27,13 @@ const oneDecimal = new Intl.NumberFormat("uk", { minimumFractionDigits: 1, maxim
 interface Take { url: string; reading: PauseReading | "failed" | null }
 const profileOf = (t: Take | undefined): PauseProfile | null => t?.reading && typeof t.reading === "object" ? t.reading : null;
 
+/** The controls under a round wait for its pauses to be counted; a browser that never answers must not keep the learner there. */
+const COUNT_WITHIN_MS = 10_000;
+const inTime = <T,>(work: Promise<T>) => new Promise<T>((done, fail) => {
+  const t = setTimeout(() => fail(new Error("TOO_LONG")), COUNT_WITHIN_MS);
+  work.then(done, fail).finally(() => clearTimeout(t));
+});
+
 /** The own recordings of the rounds: only in memory, gone with the card or with the consent. */
 function useRounds() {
   const [takes, setTakes] = useState<Readonly<Record<number, Take>>>({});
@@ -38,7 +45,7 @@ function useRounds() {
     setTakes(t => ({ ...t, [round]: { url, reading: null } }));
     let read: Take;
     try {
-      const speech = await decodeSpeech(sound), reading = pauseProfile(speech.samples, speech.rate);
+      const speech = await inTime(decodeSpeech(sound)), reading = pauseProfile(speech.samples, speech.rate);
       if (!alive.current || !urls.current.has(url)) return;                                    // the card or the consent went meanwhile
       const wav = soundUrl(wavOf(speech));
       urls.current.add(wav); drop(url);
@@ -155,6 +162,8 @@ export function ThreeTellings({ card, repository, snapshot, onSaved }: { card: P
 
   const question = card.prompt.find(l => l.lang === "fi"), voice = Object.keys(takes).length > 0;
   const waiting = asking || recorder.state === "recording";
+  /** The strip and the list of stops arrive above the controls once a recording is counted: the controls come with them, or they would move under the finger. */
+  const counting = recorder.state === "recording" || Object.values(takes).some(t => t.reading === null);
   const problem = error && <p className="feedback error" role="alert">{error}</p>;
   const head = (text: string) => <h2 id="fluency-title" ref={heading} tabIndex={-1}>{text}</h2>;
   const consentBox = recorder.supported && <>
@@ -202,7 +211,7 @@ export function ThreeTellings({ card, repository, snapshot, onSaved }: { card: P
           <Heard take={takes[NEW_TOPIC]} name="нова тема" compared={!!takes[0]} />
           {takes[0] && <><h3>Поруч із першим раундом</h3><p>На новій темі зупинок зазвичай більше, ніж у третьому раунді: порівнюй із першим.</p>{side([0, NEW_TOPIC])}{how}</>}
         </>}
-        <MissingWord label="Якого слова бракувало? Напиши українською" />
+        {!counting && <MissingWord label="Якого слова бракувало? Напиши українською" />}
       </>}
     </section>
   );
@@ -228,14 +237,14 @@ export function ThreeTellings({ card, repository, snapshot, onSaved }: { card: P
         {told > 1 && <p>Менше тиші й довші відрізки без зупинки зазвичай означають, що слова приходять швидше. Порівнюй лише свої раунди.</p>}
         {how}
       </>}
-      {told > 1 && <fieldset className="choices-set">
+      {!counting && told > 1 && <fieldset className="choices-set">
         <legend>Як тобі говорилося в останньому раунді порівняно з першим? <span className="muted">(самооцінка — не оцінка)</span></legend>
         {(Object.keys(FEEL_UK) as FluencyFeel[]).map(k => (
           <label key={k} className="radio"><input type="radio" name="fluency-feel" checked={feel === k} onChange={() => setFeel(k)} /> {FEEL_UK[k]}</label>
         ))}
       </fieldset>}
       {problem}
-      <div className="actions"><button type="button" className="btn" onClick={() => void save()}>Зберегти</button></div>
+      {!counting && <div className="actions"><button type="button" className="btn" onClick={() => void save()}>Зберегти</button></div>}
     </section>
   );
 
@@ -246,12 +255,14 @@ export function ThreeTellings({ card, repository, snapshot, onSaved }: { card: P
       {speaking}
       {!running && <>
         {takes[round] && <Heard take={takes[round]} name={`раунд ${round + 1}`} />}
-        <MissingWord label="Якого слова бракувало? Напиши українською, знайди його й скажи в наступному раунді" />
-        {consentBox}
-        <div className="actions">
-          <button type="button" className="btn" disabled={waiting} onClick={() => void begin(round + 1)}>Наступний раунд ({FLUENCY_ROUNDS_SECONDS[round + 1]} с)</button>
-          <button type="button" className="btn secondary" disabled={waiting} onClick={() => setCompare(true)}>Завершити на цьому</button>
-        </div>
+        {!counting && <>
+          <MissingWord label="Якого слова бракувало? Напиши українською, знайди його й скажи в наступному раунді" />
+          {consentBox}
+          <div className="actions">
+            <button type="button" className="btn" disabled={waiting} onClick={() => void begin(round + 1)}>Наступний раунд ({FLUENCY_ROUNDS_SECONDS[round + 1]} с)</button>
+            <button type="button" className="btn secondary" disabled={waiting} onClick={() => setCompare(true)}>Завершити на цьому</button>
+          </div>
+        </>}
       </>}
     </section>
   );

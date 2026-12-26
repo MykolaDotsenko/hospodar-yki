@@ -11,10 +11,10 @@ const done = (blueprintId: string, day: string, skills: ExamSkill[] | null = nul
   bySkill: Object.fromEntries(ALL.map(k => [k, { correct: 0, objective: 0, ungraded: 0, unanswered: 0 }])) } as unknown as PrepAttempt);
 
 describe("the ready formats of «Симуляція YKI» (EXAM-PILLAR-01, TZ-EXAM-07/13/14)", () => {
-  it("a full one of 56 questions and a middle one run like the test day: an hour to read, an hour to write and 45 minutes to listen, as the official practice tests say of the real test, then speaking by itself; a short one without a clock; all sound twice, close a finished part and go only forward in speaking", () => {
+  it("a full one of 61 questions and a middle one run like the test day: an hour to read, an hour to write and 45 minutes to listen, as the official practice tests say of the real test, then speaking by itself; a short one without a clock; all sound twice, close a finished part and go only forward in speaking", () => {
     const [full, middle, short] = readyFormats([], ALL, "2026-12-23");
     expect([full, middle, short].map(f => [f!.size, f!.timed])).toEqual([["full", true], ["large", true], ["mini", false]]);
-    expect(full!.parts.map(p => [p.skill, p.tasks])).toEqual([["reading", 28], ["writing", 3], ["listening", 28], ["speaking", 12]]);
+    expect(full!.parts.map(p => [p.skill, p.tasks])).toEqual([["reading", 33], ["writing", 3], ["listening", 28], ["speaking", 19]]);
     for (const f of [full!, middle!]) {
       expect(f.tasks).toBe(f.parts.reduce((n, p) => n + p.tasks, 0));
       expect(f.total).toBe(f.parts.reduce((n, p) => n + p.minutes, 0));

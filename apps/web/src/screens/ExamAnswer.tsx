@@ -3,8 +3,9 @@ import { shownChoices, type ExamItem, type ExamRules } from "@hospodar/domain";
 
 /** The two ways to answer on an exam sheet: one choice, or the learner's own text. No key, no hint, no writing aid. */
 export function ChoiceField({ item, answer, onAnswer, disabled, n }: { item: ExamItem; answer: string; onAnswer: (v: string) => void; disabled: boolean; /** Its number on a page with several questions. */ n?: number }) {
+  const box = useRef<HTMLFieldSetElement>(null);
   return (
-    <fieldset className="choices-set" disabled={disabled}>
+    <fieldset className="choices-set" ref={box} tabIndex={-1} disabled={disabled}>
       <legend lang="fi">{n !== undefined && `${n}. `}{item.prompt}</legend>
       {/* A fixed per-item order (the authored items put the key first in 6 of 10 choice items; never third); the answer
           keeps the option's place in the file, so checkpoints and scoring do not move. Oikein / Väärin keep their order. */}
@@ -12,6 +13,9 @@ export function ChoiceField({ item, answer, onAnswer, disabled, n }: { item: Exa
         const val = item.kind === "boolean" ? (index === 0 ? "true" : "false") : String(index);
         return <label key={`${item.id}-${index}`} className="radio"><input type="radio" name={`ex-${item.id}`} checked={answer === val} onChange={() => onAnswer(val)} /> <span lang="fi">{text_fi}</span></label>;
       })}
+      {/* As in the practice tests of the Finnish National Agency for Education: a choice can be taken back, and the question is then unanswered again.
+          The button goes with the choice, so the focus is put on the question it belonged to. */}
+      {answer !== "" && <button type="button" className="link-btn clear-choice" lang="fi" onClick={() => { box.current?.focus({ preventScroll: true }); onAnswer(""); }}>Tyhjennä valinta</button>}
     </fieldset>
   );
 }

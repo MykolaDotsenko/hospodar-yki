@@ -17,7 +17,7 @@ import { type ExamItem, type ExamSession, type ExamSkill, PART_MINUTES_OPTIONS, 
 import type { AttemptDetail } from "./examAudio.ts";
 import { EXAM_SKILLS } from "./examPrep.ts";
 import { RUN_MINUTES } from "./examRun.ts";
-import { spokenSeconds } from "./examSpeaking.ts";
+import { spokenSeconds, TALK_READ_SECONDS } from "./examSpeaking.ts";
 
 /* ---------- the two ready formats of the simulation ---------- */
 
@@ -40,7 +40,7 @@ export function partVolume(items: readonly ExamItem[], skill: ExamSkill, audioSe
   const own = items.filter(i => i.skill === skill), first = own.filter((x, i) => own.findIndex(y => y.sourceId === x.sourceId) === i);
   return { tasks: own.length, words: first.reduce((n, i) => n + (i.passage ? i.passage.trim().split(/\s+/).length : 0), 0),
     audioSeconds: skill === "listening" ? first.reduce((n, i) => n + (audioSecondsOf(i.sourceId) ?? 0), 0) : 0,
-    speakSeconds: skill === "speaking" ? own.reduce((n, i) => n + spokenSeconds(i), 0) : 0 };
+    speakSeconds: skill === "speaking" ? own.reduce((n, i, k) => n + spokenSeconds(i) + (i.line && own.findIndex(x => x.sourceId === i.sourceId) === k ? TALK_READ_SECONDS : 0), 0) : 0 };
 }
 /**
  * The conditions of the short format, taken at one's own pace. Two of them are what the YKI site of the University of Jyväskylä says about the test: each recording is heard twice,
