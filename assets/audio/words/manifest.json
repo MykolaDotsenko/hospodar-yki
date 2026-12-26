@@ -22,8 +22,8 @@
     "dataset_licence": "CC0-1.0"
   },
   "limits": "One synthetic male voice: this is not multi-talker audio and does not replace recordings of several Finnish speakers. Nobody has listened to these files; a mispronounced word is possible.",
-  "total_seconds": 3797.3,
-  "total_bytes": 25075951,
+  "total_seconds": 4168.95,
+  "total_bytes": 27494255,
   "items": [
     {
       "key": "tw-syntya",
@@ -4407,6 +4407,1194 @@
       "sha256": "bdfb2a8d77b8eb3ea0fee3f4bb6198a437c0fd83dcd9916f8edf6869dbc58350",
       "text_sha256": "5f5258c32af401569f8390b798a99b47e292a851a2d23d51e022d2279554ab43",
       "spoken_sha256": "5f5258c32af401569f8390b798a99b47e292a851a2d23d51e022d2279554ab43"
+    },
+    {
+      "key": "ow-ovi",
+      "path": "assets/audio/words/ow-ovi.ogg",
+      "duration_seconds": 2.45,
+      "bytes": 16453,
+      "sha256": "ab3dc0b83cc4852e592d626a5f9216224b7f3d18e39b37c09b20784f72792b39",
+      "text_sha256": "c097e578828244d2d7647c72640fb666fb5d98ce9f78045cca71a319bf71c6d6",
+      "spoken_sha256": "c097e578828244d2d7647c72640fb666fb5d98ce9f78045cca71a319bf71c6d6"
+    },
+    {
+      "key": "ow-ikkuna",
+      "path": "assets/audio/words/ow-ikkuna.ogg",
+      "duration_seconds": 2.66,
+      "bytes": 17451,
+      "sha256": "a763b28eacd30f1f3a081e4433cd9683d1493fb9859b694bfca97d11c2997126",
+      "text_sha256": "f9c52abf20908966139a6108549827cd99f8c53c8001db53bc2d60e5cdf9f819",
+      "spoken_sha256": "f9c52abf20908966139a6108549827cd99f8c53c8001db53bc2d60e5cdf9f819"
+    },
+    {
+      "key": "ow-poyta",
+      "path": "assets/audio/words/ow-poyta.ogg",
+      "duration_seconds": 1.89,
+      "bytes": 13200,
+      "sha256": "ea6c2241c81482eb7d406396909b283b7377698572e32b0108f9be3566e433b9",
+      "text_sha256": "66a42578e0dfae3ef3e33c33ebafc434563213c39b3b4db1c535943ba7263ae3",
+      "spoken_sha256": "66a42578e0dfae3ef3e33c33ebafc434563213c39b3b4db1c535943ba7263ae3"
+    },
+    {
+      "key": "ow-tuoli",
+      "path": "assets/audio/words/ow-tuoli.ogg",
+      "duration_seconds": 2.08,
+      "bytes": 14307,
+      "sha256": "19035a5db2586bbb8f445c51b432ff46749af9869b20c620814df46e6b3611bd",
+      "text_sha256": "e32da8fac59e48bfabfb121166e1ea7648235562f44dde93cb73e45308fff4ff",
+      "spoken_sha256": "e32da8fac59e48bfabfb121166e1ea7648235562f44dde93cb73e45308fff4ff"
+    },
+    {
+      "key": "ow-sanky",
+      "path": "assets/audio/words/ow-sanky.ogg",
+      "duration_seconds": 3.66,
+      "bytes": 21980,
+      "sha256": "48198a160b0e81457e3343b48b3a4659caa51e9ed393db48df29c707cecb1e24",
+      "text_sha256": "d7f8042b6e6e263cfccf41a2e87664a9a66547b95afb1f534b5c81b35bf32e1d",
+      "spoken_sha256": "d7f8042b6e6e263cfccf41a2e87664a9a66547b95afb1f534b5c81b35bf32e1d"
+    },
+    {
+      "key": "ow-lamppu",
+      "path": "assets/audio/words/ow-lamppu.ogg",
+      "duration_seconds": 2.56,
+      "bytes": 16492,
+      "sha256": "5f1c9abec87eeefc36739020c64f5d46c77decd5d6e678aab7efea85f8b90e87",
+      "text_sha256": "5e945746ba962012fb971d2a46d042c3d152eeac88064ba3b8e265c9efdfe4cc",
+      "spoken_sha256": "5e945746ba962012fb971d2a46d042c3d152eeac88064ba3b8e265c9efdfe4cc"
+    },
+    {
+      "key": "ow-vaatekaappi",
+      "path": "assets/audio/words/ow-vaatekaappi.ogg",
+      "duration_seconds": 2.29,
+      "bytes": 16492,
+      "sha256": "cbc17f5d4c1dbb86c70e68e47e26aaeb2d5ad8722e3e98769222e27a29697f1a",
+      "text_sha256": "a06c66a0dbbe7d0b134d1cc5a168f0640cc944c0ec5227c7328a5c19a342b9b0",
+      "spoken_sha256": "a06c66a0dbbe7d0b134d1cc5a168f0640cc944c0ec5227c7328a5c19a342b9b0"
+    },
+    {
+      "key": "ow-ruukku",
+      "path": "assets/audio/words/ow-ruukku.ogg",
+      "duration_seconds": 2.75,
+      "bytes": 18680,
+      "sha256": "2c32fc168e1c29f85acffb427695a78c6093d94d425848b8db94acef4d74b706",
+      "text_sha256": "4b55330af4bed6507724a294799e25a4f5a60e4791c2cf235a213f3c22f3a220",
+      "spoken_sha256": "4b55330af4bed6507724a294799e25a4f5a60e4791c2cf235a213f3c22f3a220"
+    },
+    {
+      "key": "ow-kastelukannu",
+      "path": "assets/audio/words/ow-kastelukannu.ogg",
+      "duration_seconds": 3.26,
+      "bytes": 20923,
+      "sha256": "c8bdad70d1e1b0b9a6b0fe655c5396a8b815ff25dd224bc412176fcf36f38e22",
+      "text_sha256": "c0e070d1d89551aaf2aa7205f9b3af3d8f1f88a71bd6276170cc55fb00257f34",
+      "spoken_sha256": "c0e070d1d89551aaf2aa7205f9b3af3d8f1f88a71bd6276170cc55fb00257f34"
+    },
+    {
+      "key": "ow-uuni",
+      "path": "assets/audio/words/ow-uuni.ogg",
+      "duration_seconds": 2.61,
+      "bytes": 16943,
+      "sha256": "0fc7aa0bfc192ca3f17eb5fe5e094cbe48eac618238f978bcec6389b4890f304",
+      "text_sha256": "bc846285e5e8b1f5d4251733f13e3aa30818dec6b057860efa9b6fbc003e513c",
+      "spoken_sha256": "bc846285e5e8b1f5d4251733f13e3aa30818dec6b057860efa9b6fbc003e513c"
+    },
+    {
+      "key": "ow-leivanpaahdin",
+      "path": "assets/audio/words/ow-leivanpaahdin.ogg",
+      "duration_seconds": 3.04,
+      "bytes": 19826,
+      "sha256": "6edc928750fc41d6e31927bfd242d00b33209ae16078592dcd6c53d19686b274",
+      "text_sha256": "e8d8c179f9df1eeca9d09d0ce84e93920c84bedfaca9fed779cb138026b58730",
+      "spoken_sha256": "e8d8c179f9df1eeca9d09d0ce84e93920c84bedfaca9fed779cb138026b58730"
+    },
+    {
+      "key": "ow-veitsi",
+      "path": "assets/audio/words/ow-veitsi.ogg",
+      "duration_seconds": 2.18,
+      "bytes": 15645,
+      "sha256": "fab77dbcbf9dcf2b681b0c3e8437091133688f41c131626ab10fceb7ab3421e7",
+      "text_sha256": "3edc1e03511e4cb9e7571f89808ac210451acf6ab88bed9926b39c0a2b8715dc",
+      "spoken_sha256": "3edc1e03511e4cb9e7571f89808ac210451acf6ab88bed9926b39c0a2b8715dc"
+    },
+    {
+      "key": "ow-haarukka",
+      "path": "assets/audio/words/ow-haarukka.ogg",
+      "duration_seconds": 2.22,
+      "bytes": 15577,
+      "sha256": "3ba54ec75bfe4b1d396b4f09887f14d578c8185233be1d9793f54c188a69790c",
+      "text_sha256": "c65f4febe94b1ee861f10bb637f90cd862f3c48806e3e26938ab5b6ba0f28f48",
+      "spoken_sha256": "c65f4febe94b1ee861f10bb637f90cd862f3c48806e3e26938ab5b6ba0f28f48"
+    },
+    {
+      "key": "ow-lusikka",
+      "path": "assets/audio/words/ow-lusikka.ogg",
+      "duration_seconds": 2.27,
+      "bytes": 15155,
+      "sha256": "b02a2e8dd5a2ecbd16354b5eb27111da5842f6ef23a7bc013423e5ecad6addf0",
+      "text_sha256": "151c335df7703620d472e36eb8bbc68f0385d389afcf9418acf9d9881aeceb6c",
+      "spoken_sha256": "151c335df7703620d472e36eb8bbc68f0385d389afcf9418acf9d9881aeceb6c"
+    },
+    {
+      "key": "ow-lautanen",
+      "path": "assets/audio/words/ow-lautanen.ogg",
+      "duration_seconds": 2.46,
+      "bytes": 16827,
+      "sha256": "52a845812923235bddb8b7cef60b9517e889481362326718f5933a7908eff4ea",
+      "text_sha256": "bc73bfaee672aa4ab777fe1279407bf564fa580c2fcb0fcab8d363c736b18528",
+      "spoken_sha256": "bc73bfaee672aa4ab777fe1279407bf564fa580c2fcb0fcab8d363c736b18528"
+    },
+    {
+      "key": "ow-kulho",
+      "path": "assets/audio/words/ow-kulho.ogg",
+      "duration_seconds": 3.02,
+      "bytes": 20139,
+      "sha256": "ae4d69fce82faa1ff96a7063870d7755613ed84d2487f75de5c9d0dc388e563d",
+      "text_sha256": "21a0c34ab659b689c0cec9af8baa15e54526cc1b1fcfadc954181c539ce22694",
+      "spoken_sha256": "21a0c34ab659b689c0cec9af8baa15e54526cc1b1fcfadc954181c539ce22694"
+    },
+    {
+      "key": "ow-muki",
+      "path": "assets/audio/words/ow-muki.ogg",
+      "duration_seconds": 2.75,
+      "bytes": 18554,
+      "sha256": "24d92f70c6827e9f9c8b4125d05d8d37366369fb274a2b8f62b1e4eec47329a7",
+      "text_sha256": "a24c2674e463dc09444ecb3422d342274b65d40ed28a3033537b88e8bf1259df",
+      "spoken_sha256": "a24c2674e463dc09444ecb3422d342274b65d40ed28a3033537b88e8bf1259df"
+    },
+    {
+      "key": "ow-teekannu",
+      "path": "assets/audio/words/ow-teekannu.ogg",
+      "duration_seconds": 2.14,
+      "bytes": 14852,
+      "sha256": "e4600c55e3fc70cf6b8e92d9b8e89706487b0ef6d4774ec2cc09c63a6968d4cb",
+      "text_sha256": "6cc036445a5344b793053ce8d485fd68fcc7ec91f74569c4f35571a107b1c5bf",
+      "spoken_sha256": "6cc036445a5344b793053ce8d485fd68fcc7ec91f74569c4f35571a107b1c5bf"
+    },
+    {
+      "key": "ow-kylpyamme",
+      "path": "assets/audio/words/ow-kylpyamme.ogg",
+      "duration_seconds": 3.95,
+      "bytes": 23407,
+      "sha256": "9d79cba40e4afa35571a1168b27c21ef9f72e2f43b780bc7a56d576869580968",
+      "text_sha256": "f43ab77406e2ea765ce6e18620af065e3df0ef04bd81f2d8d8a961395df26697",
+      "spoken_sha256": "f43ab77406e2ea765ce6e18620af065e3df0ef04bd81f2d8d8a961395df26697"
+    },
+    {
+      "key": "ow-vessanpaperi",
+      "path": "assets/audio/words/ow-vessanpaperi.ogg",
+      "duration_seconds": 3.44,
+      "bytes": 21622,
+      "sha256": "c926967a839d6426ed64d6d03bbfd8f765483dfae10ccdcedd314addaee6c34f",
+      "text_sha256": "de0cb8282be2fc1a675849dfa5924ebebc312fa234bf5f583b0fc53e68ed24eb",
+      "spoken_sha256": "de0cb8282be2fc1a675849dfa5924ebebc312fa234bf5f583b0fc53e68ed24eb"
+    },
+    {
+      "key": "ow-televisio",
+      "path": "assets/audio/words/ow-televisio.ogg",
+      "duration_seconds": 3.2,
+      "bytes": 20717,
+      "sha256": "d931938da49b2d768d51e1cde7b330c0c6a7af6b7e884c40ba84d78e623350ef",
+      "text_sha256": "b735d6ec1efa96f317cd1f7da65caa50ae62498618498cfc0af56b193921e1bc",
+      "spoken_sha256": "b735d6ec1efa96f317cd1f7da65caa50ae62498618498cfc0af56b193921e1bc"
+    },
+    {
+      "key": "ow-kaukosaadin",
+      "path": "assets/audio/words/ow-kaukosaadin.ogg",
+      "duration_seconds": 3.01,
+      "bytes": 18467,
+      "sha256": "bc6733c77454460aa806cc617f18276559560dc5db16887481feb8ad51a85def",
+      "text_sha256": "558679f8645375c97d32fc41c368f85e02345ec7b02863b6a20d4c61e0f9deef",
+      "spoken_sha256": "558679f8645375c97d32fc41c368f85e02345ec7b02863b6a20d4c61e0f9deef"
+    },
+    {
+      "key": "ow-heratyskello",
+      "path": "assets/audio/words/ow-heratyskello.ogg",
+      "duration_seconds": 2.85,
+      "bytes": 18251,
+      "sha256": "a6865f2c80ac6299ddd5c3cb3ec8e315d683c828b808378758406f106b2d5f17",
+      "text_sha256": "727f6123549ba4453baf32a68eb2c6e2d13a1ae74763340deebdb3eadbe3aa16",
+      "spoken_sha256": "727f6123549ba4453baf32a68eb2c6e2d13a1ae74763340deebdb3eadbe3aa16"
+    },
+    {
+      "key": "ow-kerrostalo",
+      "path": "assets/audio/words/ow-kerrostalo.ogg",
+      "duration_seconds": 3.06,
+      "bytes": 19973,
+      "sha256": "d65e9977088cdc999841b9f1e0c4dfd6e8efba22b0548b4f2eb2c9c325f1b6b6",
+      "text_sha256": "9992b702f151b37c9cda7c69fdc208d8178002a5aeff9c8faee0dd3235df06fc",
+      "spoken_sha256": "9992b702f151b37c9cda7c69fdc208d8178002a5aeff9c8faee0dd3235df06fc"
+    },
+    {
+      "key": "ow-mokki",
+      "path": "assets/audio/words/ow-mokki.ogg",
+      "duration_seconds": 1.94,
+      "bytes": 14141,
+      "sha256": "1cf6f0a2b51506f946392a40869776821a09fd5288384bc15897731932bedada",
+      "text_sha256": "7e6dfd16f5cf19215b8095fce4e33998296577b03aba882319b0ce0fc062d373",
+      "spoken_sha256": "7e6dfd16f5cf19215b8095fce4e33998296577b03aba882319b0ce0fc062d373"
+    },
+    {
+      "key": "ow-voi",
+      "path": "assets/audio/words/ow-voi.ogg",
+      "duration_seconds": 1.54,
+      "bytes": 11296,
+      "sha256": "a8acd23f138ded648fdaba26dfa148822496889588f507fbd52dbbf51f9ef2eb",
+      "text_sha256": "a50da615ebfe6f3e8d4f9485eb2b6b2d47b087001c9a597330414d7873565126",
+      "spoken_sha256": "a50da615ebfe6f3e8d4f9485eb2b6b2d47b087001c9a597330414d7873565126"
+    },
+    {
+      "key": "ow-maito",
+      "path": "assets/audio/words/ow-maito.ogg",
+      "duration_seconds": 1.97,
+      "bytes": 13256,
+      "sha256": "06b12c90378edd1958f81af2c45d76abc3d3d739c12dbd52d4a545a0a65bf807",
+      "text_sha256": "9ae6b2fa9b0a75ff2c24ff9d0db5abfa047a2cc16e0ec6f852b1cdd24569c882",
+      "spoken_sha256": "9ae6b2fa9b0a75ff2c24ff9d0db5abfa047a2cc16e0ec6f852b1cdd24569c882"
+    },
+    {
+      "key": "ow-tomaatti",
+      "path": "assets/audio/words/ow-tomaatti.ogg",
+      "duration_seconds": 2.66,
+      "bytes": 17603,
+      "sha256": "ba91d87d48b5af103db9c7e08351ad5918fe31efec0d4d7d34ad241e9929cf15",
+      "text_sha256": "617fae79c7800ebf7111dcbbe1a053dc0957997f9c776f7b55c4fa33b4207846",
+      "spoken_sha256": "617fae79c7800ebf7111dcbbe1a053dc0957997f9c776f7b55c4fa33b4207846"
+    },
+    {
+      "key": "ow-omena",
+      "path": "assets/audio/words/ow-omena.ogg",
+      "duration_seconds": 2.46,
+      "bytes": 16000,
+      "sha256": "7bcc6b5c6cda1dc9dd181b904011d23c5462f03678734f6f0a5605163b3020e2",
+      "text_sha256": "5bd3af94d21ef8eacd31054d236cd31a9ad6b62e34dc10a46bf4fbb97c969876",
+      "spoken_sha256": "5bd3af94d21ef8eacd31054d236cd31a9ad6b62e34dc10a46bf4fbb97c969876"
+    },
+    {
+      "key": "ow-banaani",
+      "path": "assets/audio/words/ow-banaani.ogg",
+      "duration_seconds": 2.24,
+      "bytes": 14842,
+      "sha256": "32a2499d7314647c5973e49cc15f7d40493818bd063e57ca873ba16f17365e26",
+      "text_sha256": "d183551bbed672cf594b7bc29276eb4ad9ce5e209b47050a7f787ed7534b7d2f",
+      "spoken_sha256": "d183551bbed672cf594b7bc29276eb4ad9ce5e209b47050a7f787ed7534b7d2f"
+    },
+    {
+      "key": "ow-vadelma",
+      "path": "assets/audio/words/ow-vadelma.ogg",
+      "duration_seconds": 2.45,
+      "bytes": 15855,
+      "sha256": "13da0226f440de2b2a92c5089576c72ed0e7592cfbe2fb4189e043826d9cb17e",
+      "text_sha256": "467a0b3c5eb4e9b462761cf3a808d64d9c5c943aef9dc0ced23d8994cfc59386",
+      "spoken_sha256": "467a0b3c5eb4e9b462761cf3a808d64d9c5c943aef9dc0ced23d8994cfc59386"
+    },
+    {
+      "key": "ow-viinirypaleet",
+      "path": "assets/audio/words/ow-viinirypaleet.ogg",
+      "duration_seconds": 3.17,
+      "bytes": 20059,
+      "sha256": "c54603d5361d42795631dcf9f189f8fa2ca05bd8a4584fe37ca1b7d5b7a539c4",
+      "text_sha256": "bed50e91f942ce13e31e6e75ac6260570a319758cfca64d95c1dae756334de3f",
+      "spoken_sha256": "bed50e91f942ce13e31e6e75ac6260570a319758cfca64d95c1dae756334de3f"
+    },
+    {
+      "key": "ow-kaali",
+      "path": "assets/audio/words/ow-kaali.ogg",
+      "duration_seconds": 2.18,
+      "bytes": 14441,
+      "sha256": "075036c9b60ea374d40af7ecf28ee1cf4f6bc7c08d3e2332a3abef8dc8c29a34",
+      "text_sha256": "99231f2bd83944d33fa3b9818925754430bea4bec29b17bf6f077714a219c268",
+      "spoken_sha256": "99231f2bd83944d33fa3b9818925754430bea4bec29b17bf6f077714a219c268"
+    },
+    {
+      "key": "ow-riisi",
+      "path": "assets/audio/words/ow-riisi.ogg",
+      "duration_seconds": 2.61,
+      "bytes": 17091,
+      "sha256": "e370c3f218872d297206c6455955c241a5ab5b881a6d51ffcd9d67438c81d44d",
+      "text_sha256": "8c8b70cc1a5c5260ac620e0c11bee4d2454edc7f415ece3fd93dff1fdc3dd601",
+      "spoken_sha256": "8c8b70cc1a5c5260ac620e0c11bee4d2454edc7f415ece3fd93dff1fdc3dd601"
+    },
+    {
+      "key": "ow-salaatti",
+      "path": "assets/audio/words/ow-salaatti.ogg",
+      "duration_seconds": 2.58,
+      "bytes": 17063,
+      "sha256": "76cbc5ddd4041206dd406cdb4b033fc62b9ca58c6e79142db6dc864f33dba126",
+      "text_sha256": "5be9ac81acff81a880cef4a0f4b7ae489a571eaf9eb3f48ddff91cbc628ba524",
+      "spoken_sha256": "5be9ac81acff81a880cef4a0f4b7ae489a571eaf9eb3f48ddff91cbc628ba524"
+    },
+    {
+      "key": "ow-makkara",
+      "path": "assets/audio/words/ow-makkara.ogg",
+      "duration_seconds": 3.01,
+      "bytes": 18907,
+      "sha256": "626c5e7b7138d10724d813dfd19468b1a2ff2e9d9057240e5733d4581275e8e5",
+      "text_sha256": "9648402e55a50525906174cd506ccd12c9abc0c2cf106e0d89a2419ebf33b6cc",
+      "spoken_sha256": "9648402e55a50525906174cd506ccd12c9abc0c2cf106e0d89a2419ebf33b6cc"
+    },
+    {
+      "key": "ow-keksi",
+      "path": "assets/audio/words/ow-keksi.ogg",
+      "duration_seconds": 2.24,
+      "bytes": 15232,
+      "sha256": "7c8a71d39d97c5983532cd8234ffa269b0f08e7f138c640687f671011e69ade8",
+      "text_sha256": "41376fd21b6088617ace0298e574800f99de12c9919aaa2017c4fc8f2d6eb15e",
+      "spoken_sha256": "41376fd21b6088617ace0298e574800f99de12c9919aaa2017c4fc8f2d6eb15e"
+    },
+    {
+      "key": "ow-kahvikuppi",
+      "path": "assets/audio/words/ow-kahvikuppi.ogg",
+      "duration_seconds": 3.81,
+      "bytes": 23591,
+      "sha256": "d6ea7cf57b32b0bd6007502fc50aa7e91458595947e3f055299f40e8150c4ceb",
+      "text_sha256": "45d4d0c59876133af17ce93e1e2759a14043d21406125cedd7b88883e38867dd",
+      "spoken_sha256": "45d4d0c59876133af17ce93e1e2759a14043d21406125cedd7b88883e38867dd"
+    },
+    {
+      "key": "ow-pullo",
+      "path": "assets/audio/words/ow-pullo.ogg",
+      "duration_seconds": 2.29,
+      "bytes": 15633,
+      "sha256": "3d26b30cb55a2a44490ed9852f05458d30acead986500502e37d393f47d5800a",
+      "text_sha256": "664a5f51c838b1714452ad5d827b9ea8bfb561276e42e1bdead63dbd9d55ad2b",
+      "spoken_sha256": "664a5f51c838b1714452ad5d827b9ea8bfb561276e42e1bdead63dbd9d55ad2b"
+    },
+    {
+      "key": "ow-pankkiautomaatti",
+      "path": "assets/audio/words/ow-pankkiautomaatti.ogg",
+      "duration_seconds": 3.14,
+      "bytes": 20170,
+      "sha256": "3304f1bec3400df1fd2119cc30298b7cb987dfec38addcd1a77a4a2278a0af77",
+      "text_sha256": "85f0aba71100bfc112c0902b212eb34ee8cc38520357510865153f4ade77cb85",
+      "spoken_sha256": "85f0aba71100bfc112c0902b212eb34ee8cc38520357510865153f4ade77cb85"
+    },
+    {
+      "key": "ow-vihannekset",
+      "path": "assets/audio/words/ow-vihannekset.ogg",
+      "duration_seconds": 2.43,
+      "bytes": 16300,
+      "sha256": "1ec45da27f95fddd74e8a809c8e17ca1bdd2fa035a99963d80d2cf695cf3f19c",
+      "text_sha256": "ae3ef8bebb128a77f87bdb1ec05421638aeda24e352878bf28276d01175917ad",
+      "spoken_sha256": "ae3ef8bebb128a77f87bdb1ec05421638aeda24e352878bf28276d01175917ad"
+    },
+    {
+      "key": "ow-hedelmat",
+      "path": "assets/audio/words/ow-hedelmat.ogg",
+      "duration_seconds": 2.85,
+      "bytes": 19148,
+      "sha256": "4a35a19dbd48e6808363973d8b2f514beb2a89dd8aaf61c894e85c259a89cc69",
+      "text_sha256": "b9ce2ebb6361c3863e0dff35b940e1be2defca4d622e7069530f9dd9e6f2a683",
+      "spoken_sha256": "b9ce2ebb6361c3863e0dff35b940e1be2defca4d622e7069530f9dd9e6f2a683"
+    },
+    {
+      "key": "ow-pulla",
+      "path": "assets/audio/words/ow-pulla.ogg",
+      "duration_seconds": 1.73,
+      "bytes": 13060,
+      "sha256": "5c1a500c309186e00bada16bf2c4bac47fb2d0b201890a415d87951f0925a0a5",
+      "text_sha256": "c794034c2a46e25dc93e59542f6ff175983abe9c41e56383dfbf1b3d2eb0508e",
+      "spoken_sha256": "c794034c2a46e25dc93e59542f6ff175983abe9c41e56383dfbf1b3d2eb0508e"
+    },
+    {
+      "key": "ow-kengat",
+      "path": "assets/audio/words/ow-kengat.ogg",
+      "duration_seconds": 2.72,
+      "bytes": 18500,
+      "sha256": "cad45ae85b2485adb9334487fca74d7590a3e641525b1a5d28ed84a9d3ab9c1a",
+      "text_sha256": "9ca0d7aac1943b3ec7bc56dd2c354858c19b65acefc7850f4b7fbe2d9ea7ef15",
+      "spoken_sha256": "9ca0d7aac1943b3ec7bc56dd2c354858c19b65acefc7850f4b7fbe2d9ea7ef15"
+    },
+    {
+      "key": "ow-mekko",
+      "path": "assets/audio/words/ow-mekko.ogg",
+      "duration_seconds": 3.06,
+      "bytes": 19465,
+      "sha256": "728be796b6d5b82a23950a00faa35b01d06331b0ba19b58442be0f01c4e63bda",
+      "text_sha256": "a2da5222d989da38a35dae577f8d910e9ad7c6e092375ac3c0eda4cc9ef1a0c5",
+      "spoken_sha256": "a2da5222d989da38a35dae577f8d910e9ad7c6e092375ac3c0eda4cc9ef1a0c5"
+    },
+    {
+      "key": "ow-kasilaukku",
+      "path": "assets/audio/words/ow-kasilaukku.ogg",
+      "duration_seconds": 1.94,
+      "bytes": 13719,
+      "sha256": "b9f9422fabf44e6501170efcd3954cd5c292b72b5f292638ae6348d356d89b93",
+      "text_sha256": "61e1ddfe027aeea6ba63fffd6c20350d027d810f1adc4640d9a1edc5186b0f47",
+      "spoken_sha256": "61e1ddfe027aeea6ba63fffd6c20350d027d810f1adc4640d9a1edc5186b0f47"
+    },
+    {
+      "key": "ow-kasineet",
+      "path": "assets/audio/words/ow-kasineet.ogg",
+      "duration_seconds": 3.63,
+      "bytes": 21916,
+      "sha256": "779659e91ce8903685829900dc7ee5b678a266fdcc602956e3210edec5c0f710",
+      "text_sha256": "5c66704cf7b52643ec25d5e4351f0f5216c1d7161ab6076c24a79baf5f7ca6eb",
+      "spoken_sha256": "5c66704cf7b52643ec25d5e4351f0f5216c1d7161ab6076c24a79baf5f7ca6eb"
+    },
+    {
+      "key": "ow-lippalakki",
+      "path": "assets/audio/words/ow-lippalakki.ogg",
+      "duration_seconds": 3.22,
+      "bytes": 20116,
+      "sha256": "780ac2d2d110ef9d2ece1bd1553e2320a9b53938647b869faa24f8ede3021194",
+      "text_sha256": "f2c5d07501aa5665a1637d78496aaf137f2c5d6719628445be48ca2591f304e0",
+      "spoken_sha256": "f2c5d07501aa5665a1637d78496aaf137f2c5d6719628445be48ca2591f304e0"
+    },
+    {
+      "key": "ow-solmio",
+      "path": "assets/audio/words/ow-solmio.ogg",
+      "duration_seconds": 2.51,
+      "bytes": 16842,
+      "sha256": "699cccc92cc6ab94997b915fa804714849eab6af9875ff03e327394d29c7cb53",
+      "text_sha256": "4110641dd6776c2d4aa7dca4fe5f07f674b669056d79b5442d82e50a9c98de4e",
+      "spoken_sha256": "4110641dd6776c2d4aa7dca4fe5f07f674b669056d79b5442d82e50a9c98de4e"
+    },
+    {
+      "key": "ow-lastenrattaat",
+      "path": "assets/audio/words/ow-lastenrattaat.ogg",
+      "duration_seconds": 3.63,
+      "bytes": 23011,
+      "sha256": "f713744b9bae6ba43f39eeae9c917bf92201919754232115ccc78155beb19d9a",
+      "text_sha256": "1899d4c1cf626c132a0c46914b3c8815ea37fa8446713aa4828aff74ba5401f8",
+      "spoken_sha256": "1899d4c1cf626c132a0c46914b3c8815ea37fa8446713aa4828aff74ba5401f8"
+    },
+    {
+      "key": "ow-nalle",
+      "path": "assets/audio/words/ow-nalle.ogg",
+      "duration_seconds": 2.51,
+      "bytes": 16571,
+      "sha256": "b9e8cb9bea9d5bf63dcaa06269f2947a20e28e51d6e75b5643d04673b43e3408",
+      "text_sha256": "f2580bd930ddf78eebb5215aaf815775bbc8a66d6f0e71eeab7a87888f14a0bc",
+      "spoken_sha256": "f2580bd930ddf78eebb5215aaf815775bbc8a66d6f0e71eeab7a87888f14a0bc"
+    },
+    {
+      "key": "ow-keinu",
+      "path": "assets/audio/words/ow-keinu.ogg",
+      "duration_seconds": 2.51,
+      "bytes": 16775,
+      "sha256": "70bf470ea9aa3a147e818bfc78526bed14a6e627d2f05d1907c93ee327cee5a3",
+      "text_sha256": "9f2de20d2fd300bba65e0cbaf03308261de28009636858ca90685eb3973f10be",
+      "spoken_sha256": "9f2de20d2fd300bba65e0cbaf03308261de28009636858ca90685eb3973f10be"
+    },
+    {
+      "key": "ow-liukumaki",
+      "path": "assets/audio/words/ow-liukumaki.ogg",
+      "duration_seconds": 3.46,
+      "bytes": 21390,
+      "sha256": "8b33a0660c4dc2de0004cf5d8bfbeadee794b30d9fb1017819ee94a2cec78870",
+      "text_sha256": "7c55bdb1a9a2418f0eba9fc9e080a4209a9cd00cd17c9c58b45663c009e8f40c",
+      "spoken_sha256": "7c55bdb1a9a2418f0eba9fc9e080a4209a9cd00cd17c9c58b45663c009e8f40c"
+    },
+    {
+      "key": "ow-leikkikentta",
+      "path": "assets/audio/words/ow-leikkikentta.ogg",
+      "duration_seconds": 2.54,
+      "bytes": 17416,
+      "sha256": "8f308abd2defdd57e0d4bbebb3429944e70524a4c68575e38079c836b3ce053f",
+      "text_sha256": "0069913fc0c0c3d6a3a2ccecff51a548cf55ac1cc9968cd31f6c24315ccb8f05",
+      "spoken_sha256": "0069913fc0c0c3d6a3a2ccecff51a548cf55ac1cc9968cd31f6c24315ccb8f05"
+    },
+    {
+      "key": "ow-pyoratuoli",
+      "path": "assets/audio/words/ow-pyoratuoli.ogg",
+      "duration_seconds": 2.86,
+      "bytes": 19052,
+      "sha256": "db5fe37a91b23a7556775523ead8da286138a266012b56151b13c3a472a3d124",
+      "text_sha256": "05c2a5c47c456a6a1de49a73740f15d92fbef277e79c99d7cde6341ecb5d7c0a",
+      "spoken_sha256": "05c2a5c47c456a6a1de49a73740f15d92fbef277e79c99d7cde6341ecb5d7c0a"
+    },
+    {
+      "key": "ow-kasipainot",
+      "path": "assets/audio/words/ow-kasipainot.ogg",
+      "duration_seconds": 4.48,
+      "bytes": 27255,
+      "sha256": "97c737cad61d23aa2795a55a175c6aaa488885f77398b030c663a4aeffaa071e",
+      "text_sha256": "3595f441b9346f5f734e554681cc271f4b1d03062486cc2d3ce7b6c1727074bf",
+      "spoken_sha256": "3595f441b9346f5f734e554681cc271f4b1d03062486cc2d3ce7b6c1727074bf"
+    },
+    {
+      "key": "ow-juoksumatto",
+      "path": "assets/audio/words/ow-juoksumatto.ogg",
+      "duration_seconds": 2.54,
+      "bytes": 17302,
+      "sha256": "1c5c2acaff106dff6398735c171b396975d24b80af3c586a7c980e57bd1de3c0",
+      "text_sha256": "c00ac6815b9cfc7024528ecc9ed36616cae93ceebb717a0a714a15501f619270",
+      "spoken_sha256": "c00ac6815b9cfc7024528ecc9ed36616cae93ceebb717a0a714a15501f619270"
+    },
+    {
+      "key": "ow-uima-allas",
+      "path": "assets/audio/words/ow-uima-allas.ogg",
+      "duration_seconds": 3.28,
+      "bytes": 21092,
+      "sha256": "2f913181c8f4eef184f01408f9d33a1e1d951d827538403eaa54748cab98d2a1",
+      "text_sha256": "447c98682c851e02f87279e4cdfd718037da930feb2434a68b35acaa1d86e4ac",
+      "spoken_sha256": "447c98682c851e02f87279e4cdfd718037da930feb2434a68b35acaa1d86e4ac"
+    },
+    {
+      "key": "ow-tabletti",
+      "path": "assets/audio/words/ow-tabletti.ogg",
+      "duration_seconds": 3.79,
+      "bytes": 22516,
+      "sha256": "669357adac90c76d3027efc6d912124bfc518754b91fa9cf7a192c6ffd8206a8",
+      "text_sha256": "67c4b794a813c14e46ede1dfe33da0987d39478c7ba4d257af05d5da441d41be",
+      "spoken_sha256": "67c4b794a813c14e46ede1dfe33da0987d39478c7ba4d257af05d5da441d41be"
+    },
+    {
+      "key": "ow-kuntosali",
+      "path": "assets/audio/words/ow-kuntosali.ogg",
+      "duration_seconds": 3.09,
+      "bytes": 19834,
+      "sha256": "1dba1c854ca2ea741ec8b7be139b35e62c87cd7ba93a56b171dd87fc826dae75",
+      "text_sha256": "0687fb68f447518f089b184cbfd377804366e334a0aa1d3024c907da6aa7b662",
+      "spoken_sha256": "0687fb68f447518f089b184cbfd377804366e334a0aa1d3024c907da6aa7b662"
+    },
+    {
+      "key": "ow-kannettava-tietokone",
+      "path": "assets/audio/words/ow-kannettava-tietokone.ogg",
+      "duration_seconds": 2.86,
+      "bytes": 19005,
+      "sha256": "486d6fd7f1da9a87daf1a42343d3a15131a92bd583e61482b7b3d3233e463ca4",
+      "text_sha256": "0264b333f5685edf8e2ae9e1d8fe930e2abbeba4c02fb0ec5f765441dcf1da76",
+      "spoken_sha256": "0264b333f5685edf8e2ae9e1d8fe930e2abbeba4c02fb0ec5f765441dcf1da76"
+    },
+    {
+      "key": "ow-hiiri",
+      "path": "assets/audio/words/ow-hiiri.ogg",
+      "duration_seconds": 3.18,
+      "bytes": 20110,
+      "sha256": "0d2f4a12d04ad8d018c94c02e7bbd36cb501b55aa1fc8d8b713441666326b798",
+      "text_sha256": "8766132a4043965e48395d2ad7b71d9767b82536c68b55b10afc62c36f57c6c3",
+      "spoken_sha256": "8766132a4043965e48395d2ad7b71d9767b82536c68b55b10afc62c36f57c6c3"
+    },
+    {
+      "key": "ow-puhelin",
+      "path": "assets/audio/words/ow-puhelin.ogg",
+      "duration_seconds": 3.34,
+      "bytes": 21091,
+      "sha256": "904dd4d86a9b31faa37b59ed262ce68298765a818b26722b8aeb21f1162e6468",
+      "text_sha256": "5c2399f788d9fb790ff441a20fcfe27e6be1dfb17d03ec206fb3d420a8ac183c",
+      "spoken_sha256": "5c2399f788d9fb790ff441a20fcfe27e6be1dfb17d03ec206fb3d420a8ac183c"
+    },
+    {
+      "key": "ow-kyna",
+      "path": "assets/audio/words/ow-kyna.ogg",
+      "duration_seconds": 3.23,
+      "bytes": 20006,
+      "sha256": "6a2d602f3d7d071e8a89f29a63fa1d688eddd62064f4a4630cf990b755248a46",
+      "text_sha256": "14e854a89504e2d95db480a24da10f112715985eec561abe3a42ab2cd6a5c02b",
+      "spoken_sha256": "14e854a89504e2d95db480a24da10f112715985eec561abe3a42ab2cd6a5c02b"
+    },
+    {
+      "key": "ow-lyijykyna",
+      "path": "assets/audio/words/ow-lyijykyna.ogg",
+      "duration_seconds": 2.82,
+      "bytes": 18801,
+      "sha256": "cee1d4b21025c691220d139e4ed8bb9c19c7aef3c864e9ad548940e5610dfde6",
+      "text_sha256": "4acb03f0f895738be4777273f1cdb9d73de0b4cc6a2dd6df09d9700c6aaf8c74",
+      "spoken_sha256": "4acb03f0f895738be4777273f1cdb9d73de0b4cc6a2dd6df09d9700c6aaf8c74"
+    },
+    {
+      "key": "ow-nitoja",
+      "path": "assets/audio/words/ow-nitoja.ogg",
+      "duration_seconds": 2.59,
+      "bytes": 16946,
+      "sha256": "ee572fc4d4c96a96aab2b4524f1637df45e99c8c043b74b2fa656f2d86cf3f0c",
+      "text_sha256": "3def9a1892ecafcb765319a5acf45d5affef8290a5e2b120069f60bb9867edf7",
+      "spoken_sha256": "3def9a1892ecafcb765319a5acf45d5affef8290a5e2b120069f60bb9867edf7"
+    },
+    {
+      "key": "ow-mikroskooppi",
+      "path": "assets/audio/words/ow-mikroskooppi.ogg",
+      "duration_seconds": 3.74,
+      "bytes": 23594,
+      "sha256": "b3c2e1beca96e15d5b7a17a4820262ad33af5b8b30e035e22beca3e444ec6951",
+      "text_sha256": "039b054cc245591004a73a88119a1c9d4ca160cd16b1ee09c5b994256674dc57",
+      "spoken_sha256": "039b054cc245591004a73a88119a1c9d4ca160cd16b1ee09c5b994256674dc57"
+    },
+    {
+      "key": "ow-traktori",
+      "path": "assets/audio/words/ow-traktori.ogg",
+      "duration_seconds": 2.61,
+      "bytes": 16697,
+      "sha256": "0fb0c2c7aa7174abc8e75f364935bf003510da4d3cefbfb049f575176ce5043c",
+      "text_sha256": "7a438f305988db2aa7b9549d40da08c917dd2e3ff25691ff065c12af7b1fa768",
+      "spoken_sha256": "7a438f305988db2aa7b9549d40da08c917dd2e3ff25691ff065c12af7b1fa768"
+    },
+    {
+      "key": "ow-kuorma-auto",
+      "path": "assets/audio/words/ow-kuorma-auto.ogg",
+      "duration_seconds": 3.46,
+      "bytes": 21333,
+      "sha256": "7ec9b1a17b01700fed5d94946874915cd5f4495735969e118f63c708e7f66f80",
+      "text_sha256": "01aea3a54c54976e50f275e31ebcd5a3438b925bd62c54fb536bf7aaa18c0929",
+      "spoken_sha256": "6ef83dfe9e2685076d18d85b48d28d1d3c9f3768e4ee4f0349cd618575c863be"
+    },
+    {
+      "key": "ow-moottorisaha",
+      "path": "assets/audio/words/ow-moottorisaha.ogg",
+      "duration_seconds": 3.41,
+      "bytes": 22073,
+      "sha256": "22d3c4d52cef92dbf8c015ed1d05b6feed5c7b013edf1859fb3472cfcf5ce9ce",
+      "text_sha256": "9dc961f46ab89a2c5aa8bd1a18cd81fadfed9509eaf6d631a91bf391629c9258",
+      "spoken_sha256": "9dc961f46ab89a2c5aa8bd1a18cd81fadfed9509eaf6d631a91bf391629c9258"
+    },
+    {
+      "key": "ow-tyopoyta",
+      "path": "assets/audio/words/ow-tyopoyta.ogg",
+      "duration_seconds": 4.05,
+      "bytes": 25508,
+      "sha256": "1e37e0bdf9ff93a6d752df75049ae9f7bd8a7ca3f28ce6e3f442413529b907c6",
+      "text_sha256": "55de7b9e9c8763305677130de48785cd1e4ff1d45331960377b2b600ffe4a593",
+      "spoken_sha256": "55de7b9e9c8763305677130de48785cd1e4ff1d45331960377b2b600ffe4a593"
+    },
+    {
+      "key": "ow-kirjoituskone",
+      "path": "assets/audio/words/ow-kirjoituskone.ogg",
+      "duration_seconds": 3.2,
+      "bytes": 20826,
+      "sha256": "ddc936f628b4d84e389725563501fdd72b6cffe34f163facf4486734750b3bb8",
+      "text_sha256": "103a797eb2b26ede84399e2aed2e53cecc206c69ae05414ae20da08358bc574a",
+      "spoken_sha256": "103a797eb2b26ede84399e2aed2e53cecc206c69ae05414ae20da08358bc574a"
+    },
+    {
+      "key": "ow-tehdas",
+      "path": "assets/audio/words/ow-tehdas.ogg",
+      "duration_seconds": 2.85,
+      "bytes": 18731,
+      "sha256": "431ac33fac72c6a4246a7fa4d370680859006ff6109a1d7282262dac8863b769",
+      "text_sha256": "75d9116467e43d03b458785446625b857a6cb0eff6c0cb3dfcd28b1a1e498272",
+      "spoken_sha256": "75d9116467e43d03b458785446625b857a6cb0eff6c0cb3dfcd28b1a1e498272"
+    },
+    {
+      "key": "ow-juna",
+      "path": "assets/audio/words/ow-juna.ogg",
+      "duration_seconds": 2.0,
+      "bytes": 13707,
+      "sha256": "7e97db726cfbc9000b11de40aad619433aac30fb20d341ed1d0f6472a7aca17d",
+      "text_sha256": "c8ba2b2f3b8427a94aa1b9d2da64dd09d02c20e15a3d9647452e490109da10af",
+      "spoken_sha256": "c8ba2b2f3b8427a94aa1b9d2da64dd09d02c20e15a3d9647452e490109da10af"
+    },
+    {
+      "key": "ow-bussi",
+      "path": "assets/audio/words/ow-bussi.ogg",
+      "duration_seconds": 2.78,
+      "bytes": 18262,
+      "sha256": "d5e417f863df4c0790672ae73072ba912bf30ff5dcd45beee2d745b68108dc0a",
+      "text_sha256": "76b7363aa5986164e76d4822df6db43ad3c575bc4e3d5ec5ad72587c262be557",
+      "spoken_sha256": "76b7363aa5986164e76d4822df6db43ad3c575bc4e3d5ec5ad72587c262be557"
+    },
+    {
+      "key": "ow-lentokone",
+      "path": "assets/audio/words/ow-lentokone.ogg",
+      "duration_seconds": 3.52,
+      "bytes": 21948,
+      "sha256": "2de7ad8db379dfb7e11482d038a462933c41572c3f99a1765ef838aee17b3598",
+      "text_sha256": "469259e696aa0ac5f0ee8a906f986f9dab0234b0b7fda6af44e11e0649b16d33",
+      "spoken_sha256": "469259e696aa0ac5f0ee8a906f986f9dab0234b0b7fda6af44e11e0649b16d33"
+    },
+    {
+      "key": "ow-metro",
+      "path": "assets/audio/words/ow-metro.ogg",
+      "duration_seconds": 3.6,
+      "bytes": 22924,
+      "sha256": "1e6eb54b0f29c2bb55350d8d56ab1c4ee2f25a08ea481302fc2273f50ccb11e4",
+      "text_sha256": "939adf6e6354cc3613df1035d44f4da9da1aedd98a8043a1fad5717a9924c901",
+      "spoken_sha256": "939adf6e6354cc3613df1035d44f4da9da1aedd98a8043a1fad5717a9924c901"
+    },
+    {
+      "key": "ow-taksi",
+      "path": "assets/audio/words/ow-taksi.ogg",
+      "duration_seconds": 2.13,
+      "bytes": 15382,
+      "sha256": "a8c75e0478c743f89305b2fc7eb9ba99ccecdeda54bf8d32c10aa8f31e6b89df",
+      "text_sha256": "28bd10767bd0b12898f45df0fcd68601d0c0e9656ded5141c53f1607cfa37d39",
+      "spoken_sha256": "28bd10767bd0b12898f45df0fcd68601d0c0e9656ded5141c53f1607cfa37d39"
+    },
+    {
+      "key": "ow-auto",
+      "path": "assets/audio/words/ow-auto.ogg",
+      "duration_seconds": 3.52,
+      "bytes": 21934,
+      "sha256": "e0504641dbf509adbe9afb7920edec7b17ee1e01050638fb762ff35da60715c8",
+      "text_sha256": "3d91e5aca10775cd4d035616ec001e0129cc7ac57225c272fc27f346c7696326",
+      "spoken_sha256": "3d91e5aca10775cd4d035616ec001e0129cc7ac57225c272fc27f346c7696326"
+    },
+    {
+      "key": "ow-moottoripyora",
+      "path": "assets/audio/words/ow-moottoripyora.ogg",
+      "duration_seconds": 3.41,
+      "bytes": 21951,
+      "sha256": "023048210ab9859eb46e2c3fdcb4aa3cef64778d785891b1725371011367397d",
+      "text_sha256": "523a44885a4edcc7c9794bc4ce43300dbf87ef4d7a344457b7e7080ab87b1b33",
+      "spoken_sha256": "523a44885a4edcc7c9794bc4ce43300dbf87ef4d7a344457b7e7080ab87b1b33"
+    },
+    {
+      "key": "ow-huoltoasema",
+      "path": "assets/audio/words/ow-huoltoasema.ogg",
+      "duration_seconds": 3.02,
+      "bytes": 19024,
+      "sha256": "c491fc91a83f3b25a346fcf8f22fb29a9daac0037421b56c72fbcee3ba0e8643",
+      "text_sha256": "04dee5ef4742962a4e3cc91a58197105093861f8170139d3c93f51c3e258f8b6",
+      "spoken_sha256": "04dee5ef4742962a4e3cc91a58197105093861f8170139d3c93f51c3e258f8b6"
+    },
+    {
+      "key": "ow-pysakointialue",
+      "path": "assets/audio/words/ow-pysakointialue.ogg",
+      "duration_seconds": 3.17,
+      "bytes": 20673,
+      "sha256": "508de5ae792edde3883ad79b1d1603580b991a2d51c5ef69f1b1287dc93cb4ca",
+      "text_sha256": "f3efa57afe5f28f53ffcf13f42d2b6913f0ec0bb7d64a96490c2f3e7c4567c7a",
+      "spoken_sha256": "f3efa57afe5f28f53ffcf13f42d2b6913f0ec0bb7d64a96490c2f3e7c4567c7a"
+    },
+    {
+      "key": "ow-tunneli",
+      "path": "assets/audio/words/ow-tunneli.ogg",
+      "duration_seconds": 2.22,
+      "bytes": 14977,
+      "sha256": "0096f939b11fdefd9fde16f1eec83dcea1b996ba09d239cad0ab682bf84d988d",
+      "text_sha256": "25c08de167b8956c228b7da0c74923310ac3752e88fd91bbc8aa335803325701",
+      "spoken_sha256": "25c08de167b8956c228b7da0c74923310ac3752e88fd91bbc8aa335803325701"
+    },
+    {
+      "key": "ow-majakka",
+      "path": "assets/audio/words/ow-majakka.ogg",
+      "duration_seconds": 2.64,
+      "bytes": 18118,
+      "sha256": "ca19f1c790b4907de9d8c2ca85db267c9a6db81f4f6e27e5b0d463078440b098",
+      "text_sha256": "ca3b309d36dc1e67b84aecab9fbaa7302c21d88bbd8588b076798208aa8e7bf9",
+      "spoken_sha256": "ca3b309d36dc1e67b84aecab9fbaa7302c21d88bbd8588b076798208aa8e7bf9"
+    },
+    {
+      "key": "ow-purjevene",
+      "path": "assets/audio/words/ow-purjevene.ogg",
+      "duration_seconds": 2.96,
+      "bytes": 19078,
+      "sha256": "7dc0ce9cb8eb63d9ea7230c8e25f6d085243565bc633ec1265384f1164258550",
+      "text_sha256": "8fa91cd3ab25a0e712242744da4da5a99f08b33baaf7abba36ae098f651b2353",
+      "spoken_sha256": "8fa91cd3ab25a0e712242744da4da5a99f08b33baaf7abba36ae098f651b2353"
+    },
+    {
+      "key": "ow-satama",
+      "path": "assets/audio/words/ow-satama.ogg",
+      "duration_seconds": 2.26,
+      "bytes": 15129,
+      "sha256": "268ee8159cd38ba84445cd59b1b235e5f1ac758771697f7fee47b4873f5635fa",
+      "text_sha256": "0eb1043cbf5abfb90a184c17f95af7d5e252de9304dcb065be5b2a26f9375be8",
+      "spoken_sha256": "0eb1043cbf5abfb90a184c17f95af7d5e252de9304dcb065be5b2a26f9375be8"
+    },
+    {
+      "key": "ow-lentokentta",
+      "path": "assets/audio/words/ow-lentokentta.ogg",
+      "duration_seconds": 2.94,
+      "bytes": 19099,
+      "sha256": "d41b2de052b5357b70149d447e7bb0f0ec065e2fe0736dc69fb16495a8160969",
+      "text_sha256": "8ac726b987c02f57b6fcade3983058248eee693b735c01fea9f3403ae0962116",
+      "spoken_sha256": "8ac726b987c02f57b6fcade3983058248eee693b735c01fea9f3403ae0962116"
+    },
+    {
+      "key": "ow-rengas",
+      "path": "assets/audio/words/ow-rengas.ogg",
+      "duration_seconds": 3.1,
+      "bytes": 19913,
+      "sha256": "d78508cd33ab8a08641d251df5db613fa1ca40c2dce8016837349a8b3b7ae7e2",
+      "text_sha256": "ca4a30788ce15c6423fd6bed39b1c6589f1a334861da98177435559dc2c62e87",
+      "spoken_sha256": "ca4a30788ce15c6423fd6bed39b1c6589f1a334861da98177435559dc2c62e87"
+    },
+    {
+      "key": "ow-riippumatto",
+      "path": "assets/audio/words/ow-riippumatto.ogg",
+      "duration_seconds": 3.23,
+      "bytes": 19447,
+      "sha256": "4ba52fb725c12a3556db540df4a60299687b72e4964d41653db8115330aeebf3",
+      "text_sha256": "98b8b1bf38376b7c00233abc7fe7567c2efd3921cfcac21aed33df21e522a711",
+      "spoken_sha256": "98b8b1bf38376b7c00233abc7fe7567c2efd3921cfcac21aed33df21e522a711"
+    },
+    {
+      "key": "ow-flyygeli",
+      "path": "assets/audio/words/ow-flyygeli.ogg",
+      "duration_seconds": 3.33,
+      "bytes": 21460,
+      "sha256": "593b6b848c2e1686f334f67c06842472f2f4a36ca2d94a4c6a282bd0cfbedc29",
+      "text_sha256": "76f8eb2450074a2d564c51e16cdaf33a6256075d1c1448d0f7f304e9c55095c5",
+      "spoken_sha256": "76f8eb2450074a2d564c51e16cdaf33a6256075d1c1448d0f7f304e9c55095c5"
+    },
+    {
+      "key": "ow-viulu",
+      "path": "assets/audio/words/ow-viulu.ogg",
+      "duration_seconds": 3.52,
+      "bytes": 21836,
+      "sha256": "382d02eb0fcec5c766cebf8ed52a871782560829ac88cf24dfe475c807621180",
+      "text_sha256": "bfa811d34102eda6c96c1d7a3f0caa472b688b4c67ddf4bc3b4bb0cfa2f6ff14",
+      "spoken_sha256": "bfa811d34102eda6c96c1d7a3f0caa472b688b4c67ddf4bc3b4bb0cfa2f6ff14"
+    },
+    {
+      "key": "ow-rummut",
+      "path": "assets/audio/words/ow-rummut.ogg",
+      "duration_seconds": 3.33,
+      "bytes": 20248,
+      "sha256": "25931bfd18ceeeae227f6e5b4db0b3d2a79f868e7408879d6c11d6c185577433",
+      "text_sha256": "84d9691bcc5cc2ee9e74f7909c0bda0e14df7e656e336e2184e58229f5305b9b",
+      "spoken_sha256": "84d9691bcc5cc2ee9e74f7909c0bda0e14df7e656e336e2184e58229f5305b9b"
+    },
+    {
+      "key": "ow-ilotulitus",
+      "path": "assets/audio/words/ow-ilotulitus.ogg",
+      "duration_seconds": 2.67,
+      "bytes": 17895,
+      "sha256": "3e9f0a5b79073a59d5d9900d5e91d8580c86a7309a766a99c44e6619b2a06d7c",
+      "text_sha256": "30ef728b4ce09048ecae7a70ba5c7788865a7c819dd86818cb65026ef7da5bf4",
+      "spoken_sha256": "30ef728b4ce09048ecae7a70ba5c7788865a7c819dd86818cb65026ef7da5bf4"
+    },
+    {
+      "key": "ow-harmonikka",
+      "path": "assets/audio/words/ow-harmonikka.ogg",
+      "duration_seconds": 2.54,
+      "bytes": 16639,
+      "sha256": "c489c54b57b52f22206cdb45bb06ad266daa90cfda698f35fd98e869fe3eb94c",
+      "text_sha256": "47343c029ddcb292b155dce711c67cded7d43ed52970dc3a5c9e1c5ce842b064",
+      "spoken_sha256": "47343c029ddcb292b155dce711c67cded7d43ed52970dc3a5c9e1c5ce842b064"
+    },
+    {
+      "key": "ow-teatteri",
+      "path": "assets/audio/words/ow-teatteri.ogg",
+      "duration_seconds": 3.15,
+      "bytes": 20167,
+      "sha256": "7ec8e459f421250be035a12618820933088de80ef42833a37cd8edf1ae69b197",
+      "text_sha256": "fd1da212900e7060f08ea300a4dbf1de618af79abe69d5474154c3fe2e876109",
+      "spoken_sha256": "fd1da212900e7060f08ea300a4dbf1de618af79abe69d5474154c3fe2e876109"
+    },
+    {
+      "key": "ow-elokuvateatteri",
+      "path": "assets/audio/words/ow-elokuvateatteri.ogg",
+      "duration_seconds": 3.54,
+      "bytes": 21971,
+      "sha256": "7e08310f64e350efc8a26c56c493ae2341e5aef73c28e2aa42a42bb8508b089e",
+      "text_sha256": "bac71c37046baf8472a978037805d1313e66534608a352df64acd88c0559849c",
+      "spoken_sha256": "bac71c37046baf8472a978037805d1313e66534608a352df64acd88c0559849c"
+    },
+    {
+      "key": "ow-trumpetti",
+      "path": "assets/audio/words/ow-trumpetti.ogg",
+      "duration_seconds": 2.7,
+      "bytes": 17531,
+      "sha256": "f7d0403462909949be6f999dda54d93d92c00d92b06284524776cbc83b64bbb2",
+      "text_sha256": "af564d43525480d7f1a2e7fc135793465f4e4344a917ee292938dc9a44183938",
+      "spoken_sha256": "af564d43525480d7f1a2e7fc135793465f4e4344a917ee292938dc9a44183938"
+    },
+    {
+      "key": "ow-nuotit",
+      "path": "assets/audio/words/ow-nuotit.ogg",
+      "duration_seconds": 4.03,
+      "bytes": 24873,
+      "sha256": "eff0972d406a33e70ee8b3463a8e9b07cc95a1787616bb6f6f6dde015f6454ea",
+      "text_sha256": "47f09645ab814a2c36b96469c03c54c48805c2f4ccffdf98a843f700bea54c66",
+      "spoken_sha256": "47f09645ab814a2c36b96469c03c54c48805c2f4ccffdf98a843f700bea54c66"
+    },
+    {
+      "key": "ow-keilaus",
+      "path": "assets/audio/words/ow-keilaus.ogg",
+      "duration_seconds": 3.31,
+      "bytes": 20901,
+      "sha256": "0ed66d02326b0d4afe8811ce69d06d7aa022a8048b089a9c947cc61ab4ff151a",
+      "text_sha256": "44d2df6671b58d7ecc7ff4585e02df7962c419eaff25545b5e99243af23a942d",
+      "spoken_sha256": "44d2df6671b58d7ecc7ff4585e02df7962c419eaff25545b5e99243af23a942d"
+    },
+    {
+      "key": "ow-tennismaila",
+      "path": "assets/audio/words/ow-tennismaila.ogg",
+      "duration_seconds": 2.51,
+      "bytes": 17293,
+      "sha256": "2c431f08a7d07439a8320e538979cba0c5894995edb09fa01a57a424dbe7e798",
+      "text_sha256": "dfdcfa2202dd6fc7d9b46a6bcd5698b837ec0a566f99b08c37e42f2554889dcb",
+      "spoken_sha256": "dfdcfa2202dd6fc7d9b46a6bcd5698b837ec0a566f99b08c37e42f2554889dcb"
+    },
+    {
+      "key": "ow-radio",
+      "path": "assets/audio/words/ow-radio.ogg",
+      "duration_seconds": 2.62,
+      "bytes": 17369,
+      "sha256": "7a2516b8e2520d517fd71223b25acf6b316cc15565f910dc34b3d8e801d98600",
+      "text_sha256": "c1cc5cf75c30c957e5fbf16bfbf5d3d9e0f52bd8459ee64229c9e18d9bf08165",
+      "spoken_sha256": "c1cc5cf75c30c957e5fbf16bfbf5d3d9e0f52bd8459ee64229c9e18d9bf08165"
+    },
+    {
+      "key": "ow-luokkahuone",
+      "path": "assets/audio/words/ow-luokkahuone.ogg",
+      "duration_seconds": 2.8,
+      "bytes": 17362,
+      "sha256": "557a8b76dfb7db99f03057e3f3e7ba831590aac712a2e1040ea2b782584a35a3",
+      "text_sha256": "ec0637b20b69307d22a4f833224a342ebfe27c54764121a8db410c47af4a15a9",
+      "spoken_sha256": "ec0637b20b69307d22a4f833224a342ebfe27c54764121a8db410c47af4a15a9"
+    },
+    {
+      "key": "ow-hautausmaa",
+      "path": "assets/audio/words/ow-hautausmaa.ogg",
+      "duration_seconds": 3.23,
+      "bytes": 20273,
+      "sha256": "4190bc8d62297ea2ffde58a6864a64e606ac1453d0d3de7ac9634ad3a54c908a",
+      "text_sha256": "a38b7050cc726a49374aae455b4aea55e941607c08e777ec5a7315d6f9d482d8",
+      "spoken_sha256": "a38b7050cc726a49374aae455b4aea55e941607c08e777ec5a7315d6f9d482d8"
+    },
+    {
+      "key": "ow-aurinkopaneeli",
+      "path": "assets/audio/words/ow-aurinkopaneeli.ogg",
+      "duration_seconds": 3.17,
+      "bytes": 20094,
+      "sha256": "848edeb0bad65d2acb1d7a0a97a6a21fe137bba139753c441ed56b37327dd534",
+      "text_sha256": "ea8ff87961a7e19ed2ffeaf7c569ed4cf0abb104587bc50325cea320d47d47c2",
+      "spoken_sha256": "ea8ff87961a7e19ed2ffeaf7c569ed4cf0abb104587bc50325cea320d47d47c2"
+    },
+    {
+      "key": "ow-orava",
+      "path": "assets/audio/words/ow-orava.ogg",
+      "duration_seconds": 2.43,
+      "bytes": 16692,
+      "sha256": "7209dcaa78b274246fbfc3671e4b85a84855fc095049dcb10e24282b80128686",
+      "text_sha256": "86bdd4914314aa42d85cd37fc61dddae27490a602aef96d0863bbe9756659f09",
+      "spoken_sha256": "86bdd4914314aa42d85cd37fc61dddae27490a602aef96d0863bbe9756659f09"
+    },
+    {
+      "key": "ow-kettu",
+      "path": "assets/audio/words/ow-kettu.ogg",
+      "duration_seconds": 2.14,
+      "bytes": 14450,
+      "sha256": "dcb2d5edeab5380dc6e5605fa86d7ef49643668ab1b2388cb3884358771dfd42",
+      "text_sha256": "c2fd5e78790c78b6feeef15b2e1c8d642aac4d3088f7238c8081f5bf04b722c8",
+      "spoken_sha256": "c2fd5e78790c78b6feeef15b2e1c8d642aac4d3088f7238c8081f5bf04b722c8"
+    },
+    {
+      "key": "ow-kani",
+      "path": "assets/audio/words/ow-kani.ogg",
+      "duration_seconds": 2.85,
+      "bytes": 18016,
+      "sha256": "2d4ce985fce1fa39c3caf7e88a73d6c7180f6296f2a420d7a77c17024c26150e",
+      "text_sha256": "36e5c40112c356128dc21f06556f5b074d469274d2e967f3964e918a1312c627",
+      "spoken_sha256": "36e5c40112c356128dc21f06556f5b074d469274d2e967f3964e918a1312c627"
+    },
+    {
+      "key": "ow-lehma",
+      "path": "assets/audio/words/ow-lehma.ogg",
+      "duration_seconds": 2.69,
+      "bytes": 17913,
+      "sha256": "6b41c2da7d2c33866cf8d3659be1e225ad913cd469ae887f2df65cd4cc75aa29",
+      "text_sha256": "e49cda57119f85ffb580588646e9337bb3c8bbbb332edefed5225e140ba7581d",
+      "spoken_sha256": "e49cda57119f85ffb580588646e9337bb3c8bbbb332edefed5225e140ba7581d"
+    },
+    {
+      "key": "ow-lammas",
+      "path": "assets/audio/words/ow-lammas.ogg",
+      "duration_seconds": 2.59,
+      "bytes": 17499,
+      "sha256": "8cdc2f9a5272c8e71e462f9f8f5c6779b46cb0726093fc95e6ae5777f82ebb1f",
+      "text_sha256": "0d02bb8f99889e2c37aef332ce2d3df84231c3143f7db9e6a015ba6e7beb8145",
+      "spoken_sha256": "0d02bb8f99889e2c37aef332ce2d3df84231c3143f7db9e6a015ba6e7beb8145"
+    },
+    {
+      "key": "ow-hevonen",
+      "path": "assets/audio/words/ow-hevonen.ogg",
+      "duration_seconds": 2.13,
+      "bytes": 14690,
+      "sha256": "4d663fab111ffffb30038f0b1cc9aedb08353ef8a10e5aa4609ae7e4b33fe7b1",
+      "text_sha256": "1f4db463f97a727f732afa8efc3a720ee28747827037ebdea442ccb06f0ba338",
+      "spoken_sha256": "1f4db463f97a727f732afa8efc3a720ee28747827037ebdea442ccb06f0ba338"
+    },
+    {
+      "key": "ow-kana",
+      "path": "assets/audio/words/ow-kana.ogg",
+      "duration_seconds": 2.69,
+      "bytes": 17594,
+      "sha256": "d6f1fd86885f34e20ef23e225f95ff300dd97582c36f227311866c216b3ab836",
+      "text_sha256": "b720af4b70a4a7942023e6bd3c84441174cae5160125faa460b0e974934616db",
+      "spoken_sha256": "b720af4b70a4a7942023e6bd3c84441174cae5160125faa460b0e974934616db"
+    },
+    {
+      "key": "ow-pollo",
+      "path": "assets/audio/words/ow-pollo.ogg",
+      "duration_seconds": 1.6,
+      "bytes": 12454,
+      "sha256": "3e11b2bc705ab86909c7d5e5e677c18bee73269084706013b831377d2ea804ba",
+      "text_sha256": "1ccb354452dfadde744c2dfd684e2aacfb44d06c6e26c890097e519d2f0f7061",
+      "spoken_sha256": "1ccb354452dfadde744c2dfd684e2aacfb44d06c6e26c890097e519d2f0f7061"
+    },
+    {
+      "key": "ow-sorsa",
+      "path": "assets/audio/words/ow-sorsa.ogg",
+      "duration_seconds": 2.27,
+      "bytes": 15299,
+      "sha256": "6c02cafb661d643c019e43923fc7f9a6198b7427a9fa3b3b3f332ab9acd95752",
+      "text_sha256": "5bc77e88832d0620fc1915542dd744e7dcb6d05a74ff74b24b4765030a2676df",
+      "spoken_sha256": "5bc77e88832d0620fc1915542dd744e7dcb6d05a74ff74b24b4765030a2676df"
+    },
+    {
+      "key": "ow-mehilainen",
+      "path": "assets/audio/words/ow-mehilainen.ogg",
+      "duration_seconds": 2.64,
+      "bytes": 17691,
+      "sha256": "e1cf654f54105454d1c398817fea75e9411d2e897d541cf29b9b027fc0145269",
+      "text_sha256": "9db4e8b03eb27d7038d39a8cc6e52a8f21fbe6cd16e5434654cd729ad1d72ca9",
+      "spoken_sha256": "9db4e8b03eb27d7038d39a8cc6e52a8f21fbe6cd16e5434654cd729ad1d72ca9"
+    },
+    {
+      "key": "ow-perhonen",
+      "path": "assets/audio/words/ow-perhonen.ogg",
+      "duration_seconds": 2.64,
+      "bytes": 17431,
+      "sha256": "42bfeff06c9e5c18fa8b8e662bd8557e1117ce1cbe24b62ad944ddcc8ecac0fb",
+      "text_sha256": "52f9c6aa7727cb79fd389522adfacaf9e2f1c822240eb53ffa8ad5a2a74ca9bb",
+      "spoken_sha256": "52f9c6aa7727cb79fd389522adfacaf9e2f1c822240eb53ffa8ad5a2a74ca9bb"
+    },
+    {
+      "key": "ow-muurahainen",
+      "path": "assets/audio/words/ow-muurahainen.ogg",
+      "duration_seconds": 2.64,
+      "bytes": 17305,
+      "sha256": "4ce7977a707a3290ee2681471fd185a70bf3c8c1c166d44569868dfc15f6587f",
+      "text_sha256": "e1531aace2afaeffd2f84ac92c90999200d305489a6e292a626ccfda5d72186a",
+      "spoken_sha256": "e1531aace2afaeffd2f84ac92c90999200d305489a6e292a626ccfda5d72186a"
+    },
+    {
+      "key": "ow-kaarme",
+      "path": "assets/audio/words/ow-kaarme.ogg",
+      "duration_seconds": 3.31,
+      "bytes": 20358,
+      "sha256": "b14fcc455031dc31526be1759a82372f334a380b9ebf313bb76c73fbafb78df1",
+      "text_sha256": "7c007c8f4b53e5161c6cc92ba65f4c5e6a7e364f3e05d7ad5625cb1bf499910c",
+      "spoken_sha256": "7c007c8f4b53e5161c6cc92ba65f4c5e6a7e364f3e05d7ad5625cb1bf499910c"
+    },
+    {
+      "key": "ow-sammakko",
+      "path": "assets/audio/words/ow-sammakko.ogg",
+      "duration_seconds": 2.21,
+      "bytes": 15174,
+      "sha256": "8744f5f8a92fdd44cf9dcd393894b37b2e0d5ab8cd6b3c68f0e9b4ee7cfc0db9",
+      "text_sha256": "e0c4dd3271cb2b7509cc4d6ad9358deb2223659dfba7a85ea609ada48037a9cd",
+      "spoken_sha256": "e0c4dd3271cb2b7509cc4d6ad9358deb2223659dfba7a85ea609ada48037a9cd"
+    },
+    {
+      "key": "ow-hamahakki",
+      "path": "assets/audio/words/ow-hamahakki.ogg",
+      "duration_seconds": 2.35,
+      "bytes": 15601,
+      "sha256": "a0a2dfc98e4974eef24f331c56b521529c6857c295359256a2353ea041c35c67",
+      "text_sha256": "8569fbcf6f03d9c98c76f9bf305d0888b12443cbc9cf9635204de1f2cb62ae47",
+      "spoken_sha256": "8569fbcf6f03d9c98c76f9bf305d0888b12443cbc9cf9635204de1f2cb62ae47"
+    },
+    {
+      "key": "ow-voikukka",
+      "path": "assets/audio/words/ow-voikukka.ogg",
+      "duration_seconds": 3.23,
+      "bytes": 19735,
+      "sha256": "690a45741c8faac8728f3bcf89e0c35cc03e85293dff93fe123885d64fad92be",
+      "text_sha256": "e96a06309e4a10ddbee808e0b506fbf85b1aa7793bf9034a1b6e527be75e3ea8",
+      "spoken_sha256": "e96a06309e4a10ddbee808e0b506fbf85b1aa7793bf9034a1b6e527be75e3ea8"
+    },
+    {
+      "key": "ow-auringonkukka",
+      "path": "assets/audio/words/ow-auringonkukka.ogg",
+      "duration_seconds": 2.54,
+      "bytes": 16736,
+      "sha256": "0c7ae1b2fd985b2572d02a106b96af72a8b200abacd8765cdd1504fda8a8e399",
+      "text_sha256": "f89bf8d319b24d5e818627bce508b56fb24acb65d5a8df23818482a233ebf17f",
+      "spoken_sha256": "f89bf8d319b24d5e818627bce508b56fb24acb65d5a8df23818482a233ebf17f"
+    },
+    {
+      "key": "ow-jaapuikko",
+      "path": "assets/audio/words/ow-jaapuikko.ogg",
+      "duration_seconds": 2.05,
+      "bytes": 14104,
+      "sha256": "54572d0bb8b71bb8dd58ffb1ff8047a42db573e470e6ff5e76f06f80476e20e1",
+      "text_sha256": "1beab01a806dcc868462a19bb71b820533c1ee3ec64b6c47f75f374f71cc3143",
+      "spoken_sha256": "1beab01a806dcc868462a19bb71b820533c1ee3ec64b6c47f75f374f71cc3143"
+    },
+    {
+      "key": "ow-lumiukko",
+      "path": "assets/audio/words/ow-lumiukko.ogg",
+      "duration_seconds": 1.6,
+      "bytes": 12020,
+      "sha256": "e8e271a03efb3bfd691e8b1f62325e0fbe9fed0d3125edcb8ab2c4103a805f10",
+      "text_sha256": "915e46d37b6288e1bbe503574be34141c64f1d1fc64e62ff993cfb609da7fbdf",
+      "spoken_sha256": "915e46d37b6288e1bbe503574be34141c64f1d1fc64e62ff993cfb609da7fbdf"
+    },
+    {
+      "key": "ow-sateenkaari",
+      "path": "assets/audio/words/ow-sateenkaari.ogg",
+      "duration_seconds": 2.93,
+      "bytes": 19165,
+      "sha256": "081186e5fe2c0e33c629672bcb52bd5afc119f971af5bfd602c5f7e76be9a844",
+      "text_sha256": "55ead31cc391ede68a7b2ce4c4f2fb6397a2f18516c18de69537d74009ea5d24",
+      "spoken_sha256": "55ead31cc391ede68a7b2ce4c4f2fb6397a2f18516c18de69537d74009ea5d24"
+    },
+    {
+      "key": "ow-salama",
+      "path": "assets/audio/words/ow-salama.ogg",
+      "duration_seconds": 3.71,
+      "bytes": 22947,
+      "sha256": "3043a6726979eb70800bdb06e279f3fc84bf9e58f672328a888d8b1bc36a9bfb",
+      "text_sha256": "26b8a831390a3b0e5fb35c449b7a5f25776491ffd56a7add6401ee72a41b7353",
+      "spoken_sha256": "26b8a831390a3b0e5fb35c449b7a5f25776491ffd56a7add6401ee72a41b7353"
+    },
+    {
+      "key": "ow-vesiputous",
+      "path": "assets/audio/words/ow-vesiputous.ogg",
+      "duration_seconds": 2.59,
+      "bytes": 17461,
+      "sha256": "28dc781f60a1b04daf76a61af70b3733d5dc96ffb89b02afdb303f52a486edf8",
+      "text_sha256": "6adf2fbd2ab360c014e42648fe968455a00655fc7091d4634e16802c9b5b886b",
+      "spoken_sha256": "6adf2fbd2ab360c014e42648fe968455a00655fc7091d4634e16802c9b5b886b"
+    },
+    {
+      "key": "ow-kapy",
+      "path": "assets/audio/words/ow-kapy.ogg",
+      "duration_seconds": 2.37,
+      "bytes": 16900,
+      "sha256": "7d9a3204781112f0319cdaef835fc9c44e9a39a87dcdad41fdf9ab1924f04c9f",
+      "text_sha256": "d0413989269f0ee6987d3fe9635dde11c1b83ec293825303d9ca8900a6fa50d3",
+      "spoken_sha256": "d0413989269f0ee6987d3fe9635dde11c1b83ec293825303d9ca8900a6fa50d3"
+    },
+    {
+      "key": "ow-heinapaali",
+      "path": "assets/audio/words/ow-heinapaali.ogg",
+      "duration_seconds": 2.69,
+      "bytes": 17299,
+      "sha256": "82e8621142f26af170cfb23ccbc51a662ae0d059a22ac0b31c48bbd78ae18da7",
+      "text_sha256": "06be9be94d4fe050864b7129fbb41dbcc123fe23fe9f300ca44c9c8ee4b9625e",
+      "spoken_sha256": "06be9be94d4fe050864b7129fbb41dbcc123fe23fe9f300ca44c9c8ee4b9625e"
+    },
+    {
+      "key": "ow-kompostori",
+      "path": "assets/audio/words/ow-kompostori.ogg",
+      "duration_seconds": 2.83,
+      "bytes": 18295,
+      "sha256": "e82baf61e3d97c741d74f6904e06944143dc67c57e51d572653b2588431c746d",
+      "text_sha256": "b1ea1524b4202777fd8b039382f55a2aed00662a13efdf35f7d0363ccf43c818",
+      "spoken_sha256": "b1ea1524b4202777fd8b039382f55a2aed00662a13efdf35f7d0363ccf43c818"
+    },
+    {
+      "key": "ow-polku",
+      "path": "assets/audio/words/ow-polku.ogg",
+      "duration_seconds": 3.33,
+      "bytes": 20392,
+      "sha256": "0aff08b72e441647e4e5ad328a46732eaaf7f6cff546f11afbca61b26e14cce2",
+      "text_sha256": "31e84fc05f77a502ea1ed88f67bef458b0926452f28b80dbfd3788aa7ff37c41",
+      "spoken_sha256": "31e84fc05f77a502ea1ed88f67bef458b0926452f28b80dbfd3788aa7ff37c41"
+    },
+    {
+      "key": "ow-susi",
+      "path": "assets/audio/words/ow-susi.ogg",
+      "duration_seconds": 2.13,
+      "bytes": 14321,
+      "sha256": "98eb1f2046889a3e1baa7adc82d0d48efa366b5af71fdcf9cb3d818b555c445e",
+      "text_sha256": "f919398837cea32bf1645adffe786c7ec4cde9df5039e3f8718af364addd77a0",
+      "spoken_sha256": "f919398837cea32bf1645adffe786c7ec4cde9df5039e3f8718af364addd77a0"
+    },
+    {
+      "key": "ow-lippuautomaatti",
+      "path": "assets/audio/words/ow-lippuautomaatti.ogg",
+      "duration_seconds": 3.31,
+      "bytes": 20170,
+      "sha256": "1aae51e8511bc053c7b8c5618e8bdc9e03841fcd46a6a6e06d51a171a36788cb",
+      "text_sha256": "804d42bb1abfef16f64061b88e897950874fe1508a6bb42d2d26373834302286",
+      "spoken_sha256": "804d42bb1abfef16f64061b88e897950874fe1508a6bb42d2d26373834302286"
     },
     {
       "key": "iw-perustella",

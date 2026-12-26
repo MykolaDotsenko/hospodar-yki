@@ -15,7 +15,7 @@ test("photo as a YKI situation: the fact from the photo first (frozen over a rel
   await page.goto("./");
   await openPictures(page);
   const list = page.getByTestId("photo-situations");
-  await expect(list.getByRole("listitem")).toHaveCount(21);
+  await expect(list.getByRole("listitem")).toHaveCount(33);
   await list.getByRole("button", { name: /Екопункт у паркінгу/ }).click();
 
   await expect(page.getByRole("heading", { name: "Що видно на фото?" })).toBeFocused();

@@ -80,7 +80,7 @@ describe("release mode (owner decision 20.12.2026): no review gate — learners 
     vi.resetModules();
     vi.stubEnv("VITE_HOSPODAR_CHANNEL", "beta");
     const beta = await import("./pictureMissions.ts");
-    expect(beta.pictureMissions.filter(m => !m.audio)).toHaveLength(51);
+    expect(beta.pictureMissions.filter(m => !m.audio)).toHaveLength(71);
     expect(beta.pictureMissions.filter(m => m.lesson.lesson_id.includes("-julkiset-"))).toHaveLength(6);
     expect(beta.pictureMissions.filter(m => m.lesson.lesson_id.includes("-koirasuomea-"))).toHaveLength(3);
   });

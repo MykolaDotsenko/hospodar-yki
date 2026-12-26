@@ -1630,3 +1630,11 @@ Source: [research/yki №29](../research/yki/29-what-the-digital-yki-test-looks-
 - **On the screen:** the unit page and Home say why («з першого разу правильно 0 з 2»). The way on stands beside the offer, and the extra task is no step of the unit. The session plan gives the same task with the reason `COURSE_MORE`. Nothing new is stored: the scores come from the records that already exist.
 - **Audio:** six short recordings of A2.1 and A2.2 were added, because the easiest stages had no free one (`course-lessons-v1.json`, one synthetic voice).
 - **Limits:** 80% and 50% are our choice, not measured with learners. A text of two or three questions gives a rough signal, so the offer is a choice and not a gate.
+
+## 26.12.2026: more real voices and photos (CURATED-09, CURATED-10; methods `evidence-guided-listening`, `multimedia-dual-code`, `information-gap-decisions`)
+
+- **«Жива розмова»:** 22 more passages (12.6 min, 9.1 MB, 69 questions) from four open-licensed recordings on aoe.fi: `assets/audio/human/{puheterapeutin-tyo,matikkakummit,yrittajan-matematiikka,oppimisen-pelot}/`. The bank now has 53 passages of seven recordings. Three of them stand in the course. No screen changed: credit, licence and the note on the captions come from each manifest.
+- **Photos of Finnish situations:** 20 from Wikimedia Commons, 71 in all. Each has a mission, five words and a place; 12 are also a YKI situation, 33 in all. Every life place now has photos.
+- **Photos for words:** 132 from Open Images V7, 261 in all, each with a sentence and its recording by the labelled synthetic voice.
+- **Checks:** `validate_human_talk.py`, `validate_visual_assets.py`, editor rounds `2026-12-26-puhe`, `2026-12-26-kuvat`, `2026-12-26-sanakuvat`. Search round: `sources/audio/SEARCH-ROUND-2026-12-26-VOICES-PHOTOS.md`.
+- **Limits:** nobody compared the captions by ear. The new speakers talk about work and learning, so the topics are narrow. Most photos of things were not taken in Finland. No learning effect was measured.

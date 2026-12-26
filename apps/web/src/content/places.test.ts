@@ -42,10 +42,10 @@ describe("«Моє господарство» content (GAM-01, UIO-09, EXAM-11)"
   });
   it("every long listening lesson with a life topic belongs to a place (no orphan LEARN material)", () => {
     const listening = places.flatMap(p => p.quests.filter(q => q.view === "listening"));
-    expect(listening.length).toBe(98);                  // 13 of the first and the last stage of the course + 6 short spare ones for its easiest stages + 4 + 3 long lessons (2 of 6 are EXAM items, held out) + 18 theme recordings + 3 videos + 20 stories read aloud + 31 passages of real conversations
+    expect(listening.length).toBe(120);                  // 13 of the first and the last stage of the course + 6 short spare ones for its easiest stages + 4 + 3 long lessons (2 of 6 are EXAM items, held out) + 18 theme recordings + 3 videos + 20 stories read aloud + 53 passages of real conversations
     expect(listening.filter(q => q.kindUk === "Відео").map(q => q.itemId).sort()).toEqual(["video-claes", "video-jenni", "video-kinola"]);
     expect(listening.filter(q => q.kindUk === "Новела")).toHaveLength(20);
-    expect(listening.filter(q => q.kindUk === "Жива розмова")).toHaveLength(31);
+    expect(listening.filter(q => q.kindUk === "Жива розмова")).toHaveLength(53);
     for (const q of listening) expect(placeIndex.items.some(i => i.itemId === q.taskPrefix && i.skill === "listening"), q.itemId).toBe(true);
   });
   it("«Ціла справа» (task-based): understand → say → write from the place's own LEARN items, never exam items", () => {

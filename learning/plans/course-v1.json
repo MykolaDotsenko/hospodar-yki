@@ -1841,7 +1841,8 @@
           "kind": "listening",
           "ids": [
             "b1long-06-uimahallin-uusi-ryhma",
-            "vx-turvallisuus"
+            "vx-turvallisuus",
+            "talk-vauvasta-vaariin"
           ]
         },
         {
@@ -1878,8 +1879,8 @@
       "return_id": "opinion-012",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-puhelut",
-        "content_hash": "sha256:ac13edfa178f1d4f1c8d8e05749d84e954b078a434eee3feb7533863b7e45e4e"
+        "round": "2026-12-26-puhe",
+        "content_hash": "sha256:8a8970e8826819f4ce4fc56b7788cd0dc418bce4f1e2c1e1d4dd334af9af5b7c"
       }
     },
     {
@@ -2345,7 +2346,8 @@
           "kind": "listening",
           "ids": [
             "fs-hoitajan-kieli",
-            "sn-voimat"
+            "sn-voimat",
+            "talk-yhdessa-mietitaan"
           ]
         },
         {
@@ -2379,8 +2381,8 @@
       "return_id": "yt-s-maraton",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kurssi",
-        "content_hash": "sha256:a0701b2da4d9b04ad329785092b3d5b00cc2bcf8ecd73395356e6e9bbdf8c55c"
+        "round": "2026-12-26-puhe",
+        "content_hash": "sha256:866686d1a524315ca4352c3be709e1c70def4373f95256f18361e20545fa5fab"
       }
     },
     {
@@ -2400,7 +2402,8 @@
           "kind": "listening",
           "ids": [
             "talk-kielisopimus",
-            "sn-oma-tyo"
+            "sn-oma-tyo",
+            "talk-ensimmainen-tyontekija"
           ]
         },
         {
@@ -2435,8 +2438,8 @@
       "return_id": "kk-konttori",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-sopiminen",
-        "content_hash": "sha256:1c1347d5970e3bcd77deaecbd2d47e16fdb48cffe1bec654659f4fd4e11f095c"
+        "round": "2026-12-26-puhe",
+        "content_hash": "sha256:c492e2fc59ae26e4d7353c3381a6da814d58c39dda212ac9c2fb6aef238d2304"
       }
     },
     {

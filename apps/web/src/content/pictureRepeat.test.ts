@@ -17,7 +17,7 @@ function done(state: LearnerState, id: string, n: number): LearnerState {
 describe("another photo after a week, on the photos the app really has (IV-REQ-06)", () => {
   it("in each place with photo missions a learner who does only the offered photo meets every photo of the place once", () => {
     const placesWithPhotos = [...new Set(photos.map(m => PICTURE_MISSION_PLACE[m.lesson.lesson_id]).filter(Boolean))];
-    expect(placesWithPhotos.length).toBe(8);                                                 // all but «Я і моя історія»
+    expect(placesWithPhotos.length).toBe(9);                                                 // every place, «Я і моя історія» since the round of 26.12.2026
     for (const place of placesWithPhotos) {
       const all = photos.filter(m => PICTURE_MISSION_PLACE[m.lesson.lesson_id] === place).map(m => m.lesson);
       const met = [all[0]!.lesson_id];

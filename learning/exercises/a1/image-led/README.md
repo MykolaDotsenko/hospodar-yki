@@ -23,3 +23,7 @@ Three further missions (Kärkölä pharmacy/kiosk, Seinäjoki Kela, Voisalmi loc
 ## Wave 5 — outdoor interaction (20.12.2026)
 
 One B2.1 mission adds argumentation about shared outdoor areas, with a real Tampere dog-park photo (DaysBrief205, CC BY-SA 4.0), a source-free new residents’ meeting situation and named seven-day recall. Total: 26 verified photos and 26 independent picture missions. This new task is not yet proofread and reaches release with that explicit note under the owner decision 20.12.2026. [Media search report](../../../../sources/audio/SEARCH-ROUND-2026-12-20-OUTDOORS.md).
+
+## Search round 26.12.2026 (A1.3–B2.1)
+
+Twenty new missions on open-licensed Commons photos, five words for each, and twelve YKI situations whose fact stands on the sign in the photo. Total: 71 photos and 71 missions, 33 situations. Written by an AI and proofread by an AI language editor in round `2026-12-26-kuvat` ([log](../../../editor-check-2026-12-26-kuvat.md)); no person reviewed them.
