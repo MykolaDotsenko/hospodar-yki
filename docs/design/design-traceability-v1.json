@@ -7073,6 +7073,10 @@
         {
           "file": "apps/web/e2e/exam-run.spec.ts",
           "contains": "speaking in a run found again after its last answer: the saved answer is not recorded again, only the name is left"
+        },
+        {
+          "file": "apps/web/e2e/exam-run.spec.ts",
+          "contains": "speaking in a run on a slow device: a time that has run out ends once, so one answer is one recording"
         }
       ],
       "gap": "Finnish instructions before the start and again, closed, inside a part (23.12.2026); their Ukrainian meaning only in the results. No aids before finish; no browser translation, spellcheck, autocorrect or writing assistants in answer fields. Still open: moving back, time and number of plays come from a versioned profile, but no value in it has OPH evidence yet, so all of them are practice rules. 23.12.2026: the two ready formats follow what the YKI site of the University of Jyväskylä says about the test (each recording twice, no way back in speaking), still shown as practice rules because no profile value is confirmed from the demo. 25.12.2026: the ready formats now follow the OPH practice tests (research/yki 29): a way back inside every part but speaking, a recording started by the learner. Second step: inside an attempt a menu changes text size (three steps) and colours and can hide the time, a chosen option can be cleared, the loudness of a recording can be set; the look ends with the attempt. The palettes are the app's own, not the test's."

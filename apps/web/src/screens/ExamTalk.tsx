@@ -196,7 +196,8 @@ export function ExamTalk({ turns, item, session, revision, voiceStore, send, rea
   const counting = phase === "answer" || phase === "read" || phase === "prep" || phase === "name", left = Math.max(0, Math.ceil((until - Date.now()) / 1000));
   useEffect(() => {
     if (!counting) return;
-    const t = setInterval(() => { if (Date.now() >= until) { if (phase === "answer") endAnswer(); else if (phase === "name") nameOver(); else waited(); } else tick(x => x + 1); }, 250);
+    // The time ends once: on a slow device the next tick may come before the screen has moved on.
+    const t = setInterval(() => { if (Date.now() >= until) { clearInterval(t); if (phase === "answer") endAnswer(); else if (phase === "name") nameOver(); else waited(); } else tick(x => x + 1); }, 250);
     return () => clearInterval(t);
   }, [counting, phase, until]);                                            // eslint-disable-line react-hooks/exhaustive-deps
 

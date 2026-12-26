@@ -43,6 +43,12 @@ async function hear(page: Page) {
 }
 /** The recording has really begun: only then a play is counted. */
 const sounds = (page: Page) => expect.poll(() => recording(page).evaluate(a => (a as HTMLAudioElement).currentTime > 0 || (a as HTMLAudioElement).played.length > 0)).toBe(true);
+/** A slow device: every tick of a counter comes twice before the screen is drawn again. A counter that was stopped does not tick. */
+const tickTwice = (page: Page) => page.addInitScript(() => {
+  const set = window.setInterval.bind(window), clear = window.clearInterval.bind(window), off = new Set<unknown>();
+  window.clearInterval = ((id?: number) => { off.add(id); clear(id); }) as typeof window.clearInterval;
+  window.setInterval = ((f: () => void, ms?: number) => { const id = set(() => { f(); if (!off.has(id)) f(); }, ms); return id; }) as unknown as typeof window.setInterval;
+});
 async function open(page: Page, only?: string) {
   await page.goto("./");
   if (only) {
@@ -257,6 +263,20 @@ test("listening in a run where the device keeps the loudness to itself (iPhone):
   await expect(page.getByTestId("run-volume")).toHaveCount(0);
 });
 
+test("speaking in a run on a slow device: a time that has run out ends once, so one answer is one recording", async ({ page }) => {
+  await tickTwice(page);
+  await page.addInitScript(() => {
+    const w = window as unknown as { begun: number; MediaRecorder: { prototype: { start: () => void } } }, real = w.MediaRecorder.prototype.start;
+    w.begun = 0; w.MediaRecorder.prototype.start = function (this: unknown) { w.begun++; real.call(this); };
+  });
+  await open(page, "speaking");
+  await start(page);
+  await until(page, phase(page, "prep"), 1000);
+  await until(page, phase(page, "answer"));
+  await until(page, async () => (await page.getByTestId("run-task").innerText()).startsWith("Tehtävä 2"));
+  expect(await page.evaluate(() => { const w = window as unknown as { begun: number; takes: number }; return [w.begun, w.takes]; })).toEqual([1, 1]);
+});
+
 test("speaking in a run found again after its last answer: the saved answer is not recorded again, only the name is left", async ({ page }) => {
   test.setTimeout(150_000);
   await open(page, "speaking");
@@ -273,13 +293,14 @@ test("speaking in a run found again after its last answer: the saved answer is n
   }
   expect(answers).toBe(19);
   await expect(page.getByTestId("talk-status")).toContainText("Sano vielä etunimesi ja sukunimesi.");
+  await tickTwice(page);
   await page.reload();
   await page.getByTestId("section-exam").click();
   await expect(talk(page)).toHaveAttribute("data-phase", "idle");
   await press(page, "Jatka osaa");
   await expect(talk(page)).toHaveAttribute("data-phase", "name");
   await expect(page.getByTestId("talk-status")).toContainText("Sano vielä etunimesi ja sukunimesi.");
-  await until(page, phase(page, "over"), 1000);
+  await until(page, phase(page, "over"), 1000);                                                    // the time for the name ends once, also on a slow device
   expect(await page.evaluate(() => { const w = window as unknown as { mics: number; takes: number }; return [w.mics, w.takes]; })).toEqual([0, 0]);   // no microphone and no second take
   await expect(page.getByRole("button", { name: "Näytä tulokset" })).toBeVisible();
 });
