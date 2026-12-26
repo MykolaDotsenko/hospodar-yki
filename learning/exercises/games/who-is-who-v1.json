@@ -1,0 +1,1338 @@
+{
+  "schema_version": "1.0.0",
+  "language": "fi",
+  "explanation_language": "uk",
+  "rights": "original",
+  "about_uk": "«Хто є хто»: логічні загадки. rules — та сама підказка у вигляді, який читає програма: кожна загадка має рівно один розв'язок, і кожна підказка потрібна.",
+  "puzzles": [
+    {
+      "id": "gp-1",
+      "level": "A2.1",
+      "title_uk": "Хто що п'є",
+      "intro_fi": "Kolme ystävää juo jotain. Jokaisella on eri juoma, ja jokainen on eri paikassa.",
+      "intro_uk": "Троє друзів щось п'ють. У кожного інший напій, і кожен в іншому місці.",
+      "groups": [
+        {
+          "name_fi": "henkilö",
+          "name_uk": "людина",
+          "values_fi": [
+            "Anna",
+            "Mikko",
+            "Liisa"
+          ],
+          "values_uk": [
+            "Анна",
+            "Мікко",
+            "Лійса"
+          ]
+        },
+        {
+          "name_fi": "juoma",
+          "name_uk": "напій",
+          "values_fi": [
+            "kahvi",
+            "tee",
+            "mehu"
+          ],
+          "values_uk": [
+            "кава",
+            "чай",
+            "сік"
+          ]
+        },
+        {
+          "name_fi": "paikka",
+          "name_uk": "місце",
+          "values_fi": [
+            "parveke",
+            "puisto",
+            "keittiö"
+          ],
+          "values_uk": [
+            "балкон",
+            "парк",
+            "кухня"
+          ]
+        }
+      ],
+      "clues": [
+        {
+          "fi": "Anna ei juo kahvia eikä teetä.",
+          "uk": "Анна не п'є ні кави, ні чаю.",
+          "rules": [
+            [
+              "not",
+              "0:0",
+              "1:0"
+            ],
+            [
+              "not",
+              "0:0",
+              "1:1"
+            ]
+          ]
+        },
+        {
+          "fi": "Mikko ei juo kahvia.",
+          "uk": "Мікко не п'є кави.",
+          "rules": [
+            [
+              "not",
+              "0:1",
+              "1:0"
+            ]
+          ]
+        },
+        {
+          "fi": "Se, joka juo teetä, istuu parvekkeella.",
+          "uk": "Той, хто п'є чай, сидить на балконі.",
+          "rules": [
+            [
+              "same",
+              "1:1",
+              "2:0"
+            ]
+          ]
+        },
+        {
+          "fi": "Liisa ei ole keittiössä.",
+          "uk": "Лійса не на кухні.",
+          "rules": [
+            [
+              "not",
+              "0:2",
+              "2:2"
+            ]
+          ]
+        }
+      ],
+      "words": [
+        [
+          "juoma",
+          "напій"
+        ],
+        [
+          "parveke",
+          "балкон"
+        ],
+        [
+          "jokainen",
+          "кожен"
+        ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:a83ec9164facf28e1324a7f39218eb837edb976d0a730e5f06718026c6f03973"
+      }
+    },
+    {
+      "id": "gp-2",
+      "level": "A2.1",
+      "title_uk": "Один будинок",
+      "intro_fi": "Talossa on kolme kerrosta. Jokaisessa kerroksessa asuu yksi ihminen, ja jokaisella on eri lemmikki.",
+      "intro_uk": "У будинку три поверхи. На кожному живе одна людина, і в кожної інша домашня тварина.",
+      "groups": [
+        {
+          "name_fi": "henkilö",
+          "name_uk": "людина",
+          "values_fi": [
+            "Olli",
+            "Sari",
+            "Tuomas"
+          ],
+          "values_uk": [
+            "Оллі",
+            "Сарі",
+            "Туомас"
+          ]
+        },
+        {
+          "name_fi": "kerros",
+          "name_uk": "поверх",
+          "values_fi": [
+            "1. kerros",
+            "2. kerros",
+            "3. kerros"
+          ],
+          "values_uk": [
+            "1-й поверх",
+            "2-й поверх",
+            "3-й поверх"
+          ]
+        },
+        {
+          "name_fi": "lemmikki",
+          "name_uk": "домашня тварина",
+          "values_fi": [
+            "koira",
+            "kissa",
+            "kala"
+          ],
+          "values_uk": [
+            "собака",
+            "кіт",
+            "рибка"
+          ]
+        }
+      ],
+      "clues": [
+        {
+          "fi": "Sari asuu alempana kuin Olli.",
+          "uk": "Сарі живе нижче, ніж Оллі.",
+          "rules": [
+            [
+              "before",
+              "0:1",
+              "0:0",
+              1
+            ]
+          ]
+        },
+        {
+          "fi": "Kolmannessa kerroksessa asuu kissa.",
+          "uk": "На третьому поверсі живе кіт.",
+          "rules": [
+            [
+              "same",
+              "1:2",
+              "2:1"
+            ]
+          ]
+        },
+        {
+          "fi": "Ollilla on koira.",
+          "uk": "В Оллі є собака.",
+          "rules": [
+            [
+              "same",
+              "0:0",
+              "2:0"
+            ]
+          ]
+        }
+      ],
+      "words": [
+        [
+          "kerros",
+          "поверх"
+        ],
+        [
+          "alempana kuin",
+          "нижче, ніж"
+        ],
+        [
+          "lemmikki",
+          "домашня тварина"
+        ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:3310c8950a2a670aca2a0d748c26722bfca9b546657d0f5cc9462948fae2b35c"
+      }
+    },
+    {
+      "id": "gp-3",
+      "level": "A2.2",
+      "title_uk": "Захоплення впродовж тижня",
+      "intro_fi": "Kolmella ystävällä on eri harrastus eri päivänä.",
+      "intro_uk": "У трьох друзів різні захоплення в різні дні.",
+      "groups": [
+        {
+          "name_fi": "henkilö",
+          "name_uk": "людина",
+          "values_fi": [
+            "Eeva",
+            "Jari",
+            "Noora"
+          ],
+          "values_uk": [
+            "Еева",
+            "Ярі",
+            "Ноора"
+          ]
+        },
+        {
+          "name_fi": "harrastus",
+          "name_uk": "захоплення",
+          "values_fi": [
+            "uinti",
+            "kuoro",
+            "jalkapallo"
+          ],
+          "values_uk": [
+            "плавання",
+            "хор",
+            "футбол"
+          ]
+        },
+        {
+          "name_fi": "päivä",
+          "name_uk": "день",
+          "values_fi": [
+            "maanantai",
+            "keskiviikko",
+            "perjantai"
+          ],
+          "values_uk": [
+            "понеділок",
+            "середа",
+            "п'ятниця"
+          ]
+        }
+      ],
+      "clues": [
+        {
+          "fi": "Eeva tykkää laulaa muiden kanssa.",
+          "uk": "Еева любить співати разом з іншими.",
+          "rules": [
+            [
+              "same",
+              "0:0",
+              "1:1"
+            ]
+          ]
+        },
+        {
+          "fi": "Uimaan mennään juuri ennen viikonloppua.",
+          "uk": "Плавати ходять якраз перед вихідними.",
+          "rules": [
+            [
+              "same",
+              "1:0",
+              "2:2"
+            ]
+          ]
+        },
+        {
+          "fi": "Nooran harrastus on aikaisemmin viikolla kuin Eevan.",
+          "uk": "Захоплення Ноори припадає на раніший день тижня, ніж в Ееви.",
+          "rules": [
+            [
+              "before",
+              "0:2",
+              "0:0",
+              2
+            ]
+          ]
+        }
+      ],
+      "words": [
+        [
+          "harrastus",
+          "захоплення"
+        ],
+        [
+          "muiden kanssa",
+          "разом з іншими"
+        ],
+        [
+          "aikaisemmin",
+          "раніше"
+        ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:f6701352479a8f03c6073c5c864eed428a365e3cb4cabcd4af3a346308787d97"
+      }
+    },
+    {
+      "id": "gp-4",
+      "level": "A2.2",
+      "title_uk": "Дорога на роботу",
+      "intro_fi": "Kolme työkaveria lähtee kotoa eri aikaan ja tulee töihin eri tavalla.",
+      "intro_uk": "Троє колег виходять з дому в різний час і добираються на роботу по-різному.",
+      "groups": [
+        {
+          "name_fi": "henkilö",
+          "name_uk": "людина",
+          "values_fi": [
+            "Ville",
+            "Kaisa",
+            "Pekka"
+          ],
+          "values_uk": [
+            "Вілле",
+            "Кайса",
+            "Пекка"
+          ]
+        },
+        {
+          "name_fi": "kulkuväline",
+          "name_uk": "транспорт",
+          "values_fi": [
+            "pyörä",
+            "auto",
+            "bussi"
+          ],
+          "values_uk": [
+            "велосипед",
+            "авто",
+            "автобус"
+          ]
+        },
+        {
+          "name_fi": "lähtöaika",
+          "name_uk": "час виходу",
+          "values_fi": [
+            "klo 7.30",
+            "klo 8.00",
+            "klo 8.30"
+          ],
+          "values_uk": [
+            "7:30",
+            "8:00",
+            "8:30"
+          ]
+        }
+      ],
+      "clues": [
+        {
+          "fi": "Pyörällä tuleva lähtee ensimmäisenä.",
+          "uk": "Той, хто їде велосипедом, виходить першим.",
+          "rules": [
+            [
+              "same",
+              "1:0",
+              "2:0"
+            ]
+          ]
+        },
+        {
+          "fi": "Pekka lähtee puoli tuntia Kaisan jälkeen.",
+          "uk": "Пекка виходить на пів години пізніше, ніж Кайса.",
+          "rules": [
+            [
+              "before",
+              "0:1",
+              "0:2",
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "fi": "Ville ei tule autolla eikä pyörällä.",
+          "uk": "Вілле не їде ні автом, ні велосипедом.",
+          "rules": [
+            [
+              "not",
+              "0:0",
+              "1:1"
+            ],
+            [
+              "not",
+              "0:0",
+              "1:0"
+            ]
+          ]
+        }
+      ],
+      "words": [
+        [
+          "pyörällä tuleva",
+          "той, хто їде велосипедом"
+        ],
+        [
+          "puoli tuntia",
+          "пів години"
+        ],
+        [
+          "jälkeen",
+          "після"
+        ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:7b6a7e7a201632d119bea74aa90553c4ec6915268f0c5252b8b5bd0936d0f414"
+      }
+    },
+    {
+      "id": "gp-5",
+      "level": "B1",
+      "title_uk": "Замовлення в ресторані",
+      "intro_fi": "Neljä ystävää syö ravintolassa. Jokainen on tilannut eri ruoan ja eri juoman.",
+      "intro_uk": "Четверо друзів їдять у ресторані. У кожного інша страва й інший напій.",
+      "groups": [
+        {
+          "name_fi": "henkilö",
+          "name_uk": "людина",
+          "values_fi": [
+            "Aino",
+            "Kari",
+            "Merja",
+            "Timo"
+          ],
+          "values_uk": [
+            "Айно",
+            "Карі",
+            "Мер'я",
+            "Тімо"
+          ]
+        },
+        {
+          "name_fi": "ruoka",
+          "name_uk": "страва",
+          "values_fi": [
+            "kala",
+            "pizza",
+            "keitto",
+            "salaatti"
+          ],
+          "values_uk": [
+            "риба",
+            "піца",
+            "суп",
+            "салат"
+          ]
+        },
+        {
+          "name_fi": "juoma",
+          "name_uk": "напій",
+          "values_fi": [
+            "maito",
+            "kahvi",
+            "mehu",
+            "vesi"
+          ],
+          "values_uk": [
+            "молоко",
+            "кава",
+            "сік",
+            "вода"
+          ]
+        }
+      ],
+      "clues": [
+        {
+          "fi": "Kari tilasi joko keiton tai salaatin.",
+          "uk": "Карі замовляє або суп, або салат.",
+          "rules": [
+            [
+              "either",
+              "0:1",
+              "1:2",
+              "1:3"
+            ]
+          ]
+        },
+        {
+          "fi": "Merja ei halunnut salaattia eikä pizzaa, eikä hän juo kahvia.",
+          "uk": "Мер'я не хоче ні салату, ні піци й не п'є кави.",
+          "rules": [
+            [
+              "not",
+              "0:2",
+              "1:3"
+            ],
+            [
+              "not",
+              "0:2",
+              "1:1"
+            ],
+            [
+              "not",
+              "0:2",
+              "2:1"
+            ]
+          ]
+        },
+        {
+          "fi": "Keiton tilannut juo aterian kanssa kahvia.",
+          "uk": "Хто замовляє суп, той за їжею п'є каву.",
+          "rules": [
+            [
+              "same",
+              "1:2",
+              "2:1"
+            ]
+          ]
+        },
+        {
+          "fi": "Kalan kanssa tuotiin vettä.",
+          "uk": "До риби принесли воду.",
+          "rules": [
+            [
+              "same",
+              "1:0",
+              "2:3"
+            ]
+          ]
+        },
+        {
+          "fi": "Timo ei tilannut salaattia eikä mehua.",
+          "uk": "Тімо не замовляє ні салату, ні соку.",
+          "rules": [
+            [
+              "not",
+              "0:3",
+              "1:3"
+            ],
+            [
+              "not",
+              "0:3",
+              "2:2"
+            ]
+          ]
+        },
+        {
+          "fi": "Salaatin syöjälle maistui maito.",
+          "uk": "Хто їсть салат, тому смакує молоко.",
+          "rules": [
+            [
+              "same",
+              "1:3",
+              "2:0"
+            ]
+          ]
+        }
+      ],
+      "words": [
+        [
+          "salaatin syöjä",
+          "той, хто їсть салат"
+        ],
+        [
+          "joko … tai",
+          "або … або"
+        ],
+        [
+          "aterian kanssa",
+          "за їжею"
+        ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:e93ac1a6162578325e708c033a9ef388f7a060165d07a05239acd5a6bd018dde"
+      }
+    },
+    {
+      "id": "gp-6",
+      "level": "B1",
+      "title_uk": "Робочі зміни",
+      "intro_fi": "Neljä ihmistä on eri ammatissa, ja jokaisen työvuoro alkaa eri aikaan.",
+      "intro_uk": "Четверо людей мають різні професії, і зміна в кожного починається в інший час.",
+      "groups": [
+        {
+          "name_fi": "henkilö",
+          "name_uk": "людина",
+          "values_fi": [
+            "Hanna",
+            "Juha",
+            "Laura",
+            "Sami"
+          ],
+          "values_uk": [
+            "Ганна",
+            "Юга",
+            "Лаура",
+            "Самі"
+          ]
+        },
+        {
+          "name_fi": "ammatti",
+          "name_uk": "професія",
+          "values_fi": [
+            "kokki",
+            "opettaja",
+            "kuljettaja",
+            "sairaanhoitaja"
+          ],
+          "values_uk": [
+            "кухар",
+            "учитель",
+            "водій",
+            "медсестра, медбрат"
+          ]
+        },
+        {
+          "name_fi": "työvuoro alkaa",
+          "name_uk": "початок зміни",
+          "values_fi": [
+            "klo 6",
+            "klo 8",
+            "klo 12",
+            "klo 22"
+          ],
+          "values_uk": [
+            "6:00",
+            "8:00",
+            "12:00",
+            "22:00"
+          ]
+        }
+      ],
+      "clues": [
+        {
+          "fi": "Lauran työ alkaa, kun muut ovat jo menossa nukkumaan.",
+          "uk": "Робота Лаури починається, коли інші вже йдуть спати.",
+          "rules": [
+            [
+              "same",
+              "0:2",
+              "2:3"
+            ]
+          ]
+        },
+        {
+          "fi": "Kuljettaja on töissä ennen kaikkia muita.",
+          "uk": "Водій на роботі раніше за всіх.",
+          "rules": [
+            [
+              "same",
+              "1:2",
+              "2:0"
+            ]
+          ]
+        },
+        {
+          "fi": "Sami aloittaa seuraavana Hannan jälkeen.",
+          "uk": "Самі починає наступним після Ганни.",
+          "rules": [
+            [
+              "before",
+              "0:0",
+              "0:3",
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "fi": "Juha ei osaa laittaa ruokaa.",
+          "uk": "Юга не вміє готувати їжу.",
+          "rules": [
+            [
+              "not",
+              "0:1",
+              "1:0"
+            ]
+          ]
+        },
+        {
+          "fi": "Opettajan työpäivä alkaa ennen kokin työpäivää.",
+          "uk": "Робочий день учителя починається раніше, ніж у кухаря.",
+          "rules": [
+            [
+              "before",
+              "1:1",
+              "1:0",
+              2
+            ]
+          ]
+        },
+        {
+          "fi": "Yövuorossa tarvitaan sairaanhoitajaa.",
+          "uk": "У нічну зміну потрібна людина, що доглядає хворих.",
+          "rules": [
+            [
+              "same",
+              "1:3",
+              "2:3"
+            ]
+          ]
+        }
+      ],
+      "words": [
+        [
+          "työvuoro",
+          "робоча зміна"
+        ],
+        [
+          "ennen kaikkia muita",
+          "раніше за всіх інших"
+        ],
+        [
+          "yövuoro",
+          "нічна зміна"
+        ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:8dbea1dbbcf2f3102d10337d4567f291599b9d9e3ea3a600c77a871e4e7b2cba"
+      }
+    },
+    {
+      "id": "gp-7",
+      "level": "B1",
+      "title_uk": "Торішні подорожі",
+      "intro_fi": "Neljä kollegaa kävi viime vuonna eri paikassa eri kuukautena.",
+      "intro_uk": "Четверо колег торік побували в різних місцях у різні місяці.",
+      "groups": [
+        {
+          "name_fi": "henkilö",
+          "name_uk": "людина",
+          "values_fi": [
+            "Elina",
+            "Mikael",
+            "Oona",
+            "Petri"
+          ],
+          "values_uk": [
+            "Еліна",
+            "Мікаель",
+            "Оона",
+            "Петрі"
+          ]
+        },
+        {
+          "name_fi": "kohde",
+          "name_uk": "куди",
+          "values_fi": [
+            "Turku",
+            "Tampere",
+            "Lappi",
+            "Ahvenanmaa"
+          ],
+          "values_uk": [
+            "Турку",
+            "Тампере",
+            "Лапландія",
+            "Аландські острови"
+          ]
+        },
+        {
+          "name_fi": "kuukausi",
+          "name_uk": "місяць",
+          "values_fi": [
+            "tammikuu",
+            "toukokuu",
+            "heinäkuu",
+            "lokakuu"
+          ],
+          "values_uk": [
+            "січень",
+            "травень",
+            "липень",
+            "жовтень"
+          ]
+        }
+      ],
+      "clues": [
+        {
+          "fi": "Lapissa käytiin keskellä talvea.",
+          "uk": "До Лапландії їздили посеред зими.",
+          "rules": [
+            [
+              "same",
+              "1:2",
+              "2:0"
+            ]
+          ]
+        },
+        {
+          "fi": "Petri lähti matkalle vasta, kun kaikki muut olivat jo palanneet.",
+          "uk": "Петрі вирушає лише тоді, коли всі інші вже повернулися.",
+          "rules": [
+            [
+              "same",
+              "0:3",
+              "2:3"
+            ]
+          ]
+        },
+        {
+          "fi": "Elina ei pidä kaupungeista, joten hän valitsi joko Lapin tai Ahvenanmaan.",
+          "uk": "Еліна не любить міст, тож вибирає або Лапландію, або Аландські острови.",
+          "rules": [
+            [
+              "either",
+              "0:0",
+              "1:2",
+              "1:3"
+            ]
+          ]
+        },
+        {
+          "fi": "Oona matkusti ennen Elinaa, mutta ei talvella.",
+          "uk": "Оона подорожує раніше, ніж Еліна, але не взимку.",
+          "rules": [
+            [
+              "before",
+              "0:2",
+              "0:0",
+              2
+            ],
+            [
+              "not",
+              "0:2",
+              "2:0"
+            ]
+          ]
+        },
+        {
+          "fi": "Tampereelle lähdettiin myöhemmin kuin Turkuun.",
+          "uk": "До Тампере поїхали пізніше, ніж до Турку.",
+          "rules": [
+            [
+              "before",
+              "1:0",
+              "1:1",
+              2
+            ]
+          ]
+        }
+      ],
+      "words": [
+        [
+          "keskellä talvea",
+          "посеред зими"
+        ],
+        [
+          "vasta, kun",
+          "лише тоді, коли"
+        ],
+        [
+          "palata",
+          "повертатися"
+        ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:145306bbb6d9867c519fde2a62348ba6f16ff29d8dddce439d7bfad081746023"
+      }
+    },
+    {
+      "id": "gp-8",
+      "level": "B1+",
+      "title_uk": "Скарги мешканців",
+      "intro_fi": "Nelikerroksisen talon jokaisessa kerroksessa asuu yksi ihminen. Samana aamuna isännöitsijä sai jokaiselta viestin, ja jokaisella oli eri ongelma.",
+      "intro_uk": "У чотириповерховому будинку на кожному поверсі живе одна людина. Одного ранку управитель будинку отримує від кожної повідомлення, і в кожної інша проблема.",
+      "groups": [
+        {
+          "name_fi": "henkilö",
+          "name_uk": "людина",
+          "values_fi": [
+            "Eila",
+            "Rauno",
+            "Sofia",
+            "Teemu"
+          ],
+          "values_uk": [
+            "Ейла",
+            "Рауно",
+            "Софія",
+            "Теему"
+          ]
+        },
+        {
+          "name_fi": "ongelma",
+          "name_uk": "проблема",
+          "values_fi": [
+            "patteri on kylmä",
+            "valo ei syty",
+            "hana vuotaa",
+            "naapuri meluaa"
+          ],
+          "values_uk": [
+            "батарея холодна",
+            "світло не вмикається",
+            "кран тече",
+            "сусіди шумлять"
+          ]
+        },
+        {
+          "name_fi": "kerros",
+          "name_uk": "поверх",
+          "values_fi": [
+            "1. kerros",
+            "2. kerros",
+            "3. kerros",
+            "4. kerros"
+          ],
+          "values_uk": [
+            "1-й поверх",
+            "2-й поверх",
+            "3-й поверх",
+            "4-й поверх"
+          ]
+        }
+      ],
+      "clues": [
+        {
+          "fi": "Ylimmässä kerroksessa palellaan.",
+          "uk": "На найвищому поверсі мерзнуть.",
+          "rules": [
+            [
+              "same",
+              "1:0",
+              "2:3"
+            ]
+          ]
+        },
+        {
+          "fi": "Vuotavasta hanasta kirjoittanut asuu kaksi kerrosta Raunon alapuolella.",
+          "uk": "Той, хто пише про кран, що тече, живе на два поверхи нижче, ніж Рауно.",
+          "rules": [
+            [
+              "before",
+              "1:2",
+              "0:1",
+              2,
+              2
+            ]
+          ]
+        },
+        {
+          "fi": "Melusta valittava asuu alempana kuin Eila.",
+          "uk": "Той, хто скаржиться на шум, живе нижче, ніж Ейла.",
+          "rules": [
+            [
+              "before",
+              "1:3",
+              "0:0",
+              2
+            ]
+          ]
+        },
+        {
+          "fi": "Teemun yläpuolella asuu enää yksi naapuri.",
+          "uk": "Над Теему живе лише один сусід.",
+          "rules": [
+            [
+              "same",
+              "0:3",
+              "2:2"
+            ]
+          ]
+        }
+      ],
+      "words": [
+        [
+          "isännöitsijä",
+          "управитель будинку"
+        ],
+        [
+          "vuotaa",
+          "протікати"
+        ],
+        [
+          "valittaa melusta",
+          "скаржитися на шум"
+        ],
+        [
+          "yläpuolella",
+          "над кимось, вище"
+        ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:7d171924df261567f5abfb9463501139058b66a40ccacd3bc7fe161716b010aa"
+      }
+    },
+    {
+      "id": "gp-9",
+      "level": "B2.1",
+      "title_uk": "Збори товариства",
+      "intro_fi": "Yhdistyksen kokouksessa neljä jäsentä käytti puheenvuoron, ja jokainen suhtautui ehdotukseen eri tavalla.",
+      "intro_uk": "На зборах товариства виступають четверо, і кожен ставиться до пропозиції по-своєму.",
+      "groups": [
+        {
+          "name_fi": "henkilö",
+          "name_uk": "людина",
+          "values_fi": [
+            "Antti",
+            "Helena",
+            "Kirsi",
+            "Matti"
+          ],
+          "values_uk": [
+            "Антті",
+            "Гелена",
+            "Кірсі",
+            "Матті"
+          ]
+        },
+        {
+          "name_fi": "kanta",
+          "name_uk": "позиція",
+          "values_fi": [
+            "kannattaa",
+            "vastustaa",
+            "epäröi",
+            "haluaa lisäaikaa"
+          ],
+          "values_uk": [
+            "підтримує",
+            "проти",
+            "вагається",
+            "хоче більше часу"
+          ]
+        },
+        {
+          "name_fi": "puheenvuoro",
+          "name_uk": "черга виступу",
+          "values_fi": [
+            "1. puhuja",
+            "2. puhuja",
+            "3. puhuja",
+            "4. puhuja"
+          ],
+          "values_uk": [
+            "1-й виступ",
+            "2-й виступ",
+            "3-й виступ",
+            "4-й виступ"
+          ]
+        }
+      ],
+      "clues": [
+        {
+          "fi": "Kukaan ei ehtinyt puhua ennen ehdotuksen kannattajaa.",
+          "uk": "Ніхто не встигає виступити раніше за того, хто підтримує пропозицію.",
+          "rules": [
+            [
+              "same",
+              "1:0",
+              "2:0"
+            ]
+          ]
+        },
+        {
+          "fi": "Keskustelun avasi joko Kirsi tai Helena.",
+          "uk": "Обговорення починає або Кірсі, або Гелена.",
+          "rules": [
+            [
+              "either",
+              "2:0",
+              "0:2",
+              "0:1"
+            ]
+          ]
+        },
+        {
+          "fi": "Matti ei ollut selvästi puolesta eikä vastaan, mutta lisäaikaakaan hän ei pyytänyt.",
+          "uk": "Матті не висловлюється чітко ні за, ні проти, але й більше часу не просить.",
+          "rules": [
+            [
+              "not",
+              "0:3",
+              "1:0"
+            ],
+            [
+              "not",
+              "0:3",
+              "1:1"
+            ],
+            [
+              "not",
+              "0:3",
+              "1:3"
+            ]
+          ]
+        },
+        {
+          "fi": "Helena puhui vasta Matin jälkeen.",
+          "uk": "Гелена виступає лише після Матті.",
+          "rules": [
+            [
+              "before",
+              "0:3",
+              "0:1",
+              2
+            ]
+          ]
+        },
+        {
+          "fi": "Vastustaja sai puheenvuoron ennen epäröijää.",
+          "uk": "Той, хто проти, виступає раніше за того, хто вагається.",
+          "rules": [
+            [
+              "before",
+              "1:1",
+              "1:2",
+              2
+            ]
+          ]
+        }
+      ],
+      "words": [
+        [
+          "puheenvuoro",
+          "слово на зборах, виступ"
+        ],
+        [
+          "suhtautua ehdotukseen",
+          "ставитися до пропозиції"
+        ],
+        [
+          "kannattaa",
+          "підтримувати"
+        ],
+        [
+          "epäröidä",
+          "вагатися"
+        ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:b55cbf56a9fe7516dd35a402de67b3e222c3b68c1669a6f1334db52fa423cb88"
+      }
+    },
+    {
+      "id": "gp-10",
+      "level": "B2.1",
+      "title_uk": "Четверо кандидатів",
+      "intro_fi": "Yritys haastatteli neljä hakijaa neljänä peräkkäisenä päivänä. Jokaisella oli oma valttinsa.",
+      "intro_uk": "Фірма провела співбесіди з чотирма кандидатами чотири дні поспіль. У кожного був свій козир.",
+      "groups": [
+        {
+          "name_fi": "henkilö",
+          "name_uk": "людина",
+          "values_fi": [
+            "Iida",
+            "Lasse",
+            "Nina",
+            "Risto"
+          ],
+          "values_uk": [
+            "Ійда",
+            "Лассе",
+            "Ніна",
+            "Рісто"
+          ]
+        },
+        {
+          "name_fi": "vahvuus",
+          "name_uk": "сильна сторона",
+          "values_fi": [
+            "suosittelijat",
+            "koulutus",
+            "kielitaito",
+            "kokemus"
+          ],
+          "values_uk": [
+            "рекомендації",
+            "освіта",
+            "знання мов",
+            "досвід"
+          ]
+        },
+        {
+          "name_fi": "päivä",
+          "name_uk": "день",
+          "values_fi": [
+            "maanantai",
+            "tiistai",
+            "keskiviikko",
+            "torstai"
+          ],
+          "values_uk": [
+            "понеділок",
+            "вівторок",
+            "середа",
+            "четвер"
+          ]
+        }
+      ],
+      "clues": [
+        {
+          "fi": "Alalla pisimpään työskennellyt haastateltiin ensimmäisenä.",
+          "uk": "З тим, хто найдовше працює в галузі, співбесіду проводять найперше.",
+          "rules": [
+            [
+              "same",
+              "1:3",
+              "2:0"
+            ]
+          ]
+        },
+        {
+          "fi": "Riston haastattelu oli Iidan haastattelua edeltävänä päivänä.",
+          "uk": "Співбесіда Рісто — за день до співбесіди Ійди.",
+          "rules": [
+            [
+              "before",
+              "0:3",
+              "0:0",
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "fi": "Nina ei vedonnut kielitaitoonsa eikä työkokemukseensa.",
+          "uk": "Ніна не посилається ні на знання мов, ні на досвід роботи.",
+          "rules": [
+            [
+              "not",
+              "0:2",
+              "1:2"
+            ],
+            [
+              "not",
+              "0:2",
+              "1:3"
+            ]
+          ]
+        },
+        {
+          "fi": "Suosittelijoidensa ansiosta mukaan päässyt tuli paikalle vasta torstaina.",
+          "uk": "Той, кого запросили завдяки рекомендаціям, приходить лише в четвер.",
+          "rules": [
+            [
+              "same",
+              "1:0",
+              "2:3"
+            ]
+          ]
+        },
+        {
+          "fi": "Iidan valttina ei ollut kielitaito.",
+          "uk": "Козир Ійди — не мови.",
+          "rules": [
+            [
+              "not",
+              "0:0",
+              "1:2"
+            ]
+          ]
+        },
+        {
+          "fi": "Iida tuli haastatteluun kaksi päivää Lassen jälkeen.",
+          "uk": "Співбесіда Ійди — на два дні пізніше, ніж у Лассе.",
+          "rules": [
+            [
+              "before",
+              "0:1",
+              "0:0",
+              2,
+              2
+            ]
+          ]
+        }
+      ],
+      "words": [
+        [
+          "hakija",
+          "кандидат"
+        ],
+        [
+          "valtti",
+          "козир, перевага"
+        ],
+        [
+          "edeltävä päivä",
+          "попередній день"
+        ],
+        [
+          "vedota johonkin",
+          "посилатися на щось"
+        ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:f88e3808dd9627ca4c1bbb20984eae60419d3e81dd1141fb975c10a88731e28c"
+      }
+    }
+  ]
+}

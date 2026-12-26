@@ -4,7 +4,7 @@ import { advanceBase, advanceSentences, BASE_PARTS, BASE_SIZE, baseDraft, baseIt
   type BaseEvent, type BaseItem, type BasePart, type BaseSession, type BaseStage, type LearnerState, type RuleLevel, type SentenceEvent, type SentenceLook, type SentenceRun, type SentenceSession, type SentenceSet, type WholeSentence, type WordMark } from "@hospodar/domain";
 import { pathBank, ruleLevels, rules } from "../content/grammarPath.ts";
 import { baseHeardSrc, basePool, baseStages, baseVoice, baseWord, canBeHeard, ruleTitle, sentenceSets, setVoice } from "../content/wholeSentences.ts";
-import type { LearnerRepository } from "../storage/learnerRepository.ts";
+import { keepState, type Saving } from "../storage/keepState.ts";
 import { writeFailureAdvice } from "../storage/browserStorageHealth.ts";
 import { baseDrafts, sentenceDrafts } from "../storage/practiceDrafts.ts";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
@@ -19,17 +19,8 @@ import { Uk } from "./DiscoveryScreen.tsx";
 import { RuleText } from "./GrammarPathScreen.tsx";
 import { BASE_PAGE } from "./wordPages.ts";
 
-type Snap = { state: LearnerState; revision: number };
-interface Saving { repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void }
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 const SENTENCES = ["речення", "речення", "речень"] as const;
-/** Writes the progress and reads it back; only then may the screen say that it is saved. */
-async function keepState({ repository, snapshot }: Saving, state: LearnerState): Promise<Snap> {
-  const committed = await repository.commit(state, snapshot.revision), verified = await repository.read();
-  if (verified.revision !== committed.revision || JSON.stringify(verified.state) !== JSON.stringify(state)) throw Object.assign(new Error("Stored progress differs"), { code: "READBACK_MISMATCH" });
-  return verified;
-}
-
 /* ---- pieces of a sentence ---- */
 
 const MARK_UK: Record<Exclude<WordMark, "ok">, string> = {

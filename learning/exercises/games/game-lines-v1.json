@@ -1,0 +1,565 @@
+{
+  "schema_version": "1.0.0",
+  "language": "fi",
+  "explanation_language": "uk",
+  "rights": "original",
+  "about_uk": "Речення, з яких «Кур'єр» і «Кімната» щоразу складають нове завдання. Їх рівно стільки, скільки може сказати гра (tripLines, roomLines у packages/domain), і в кожного є запис.",
+  "sets": [
+    {
+      "id": "gl-courier",
+      "level": "A2.2",
+      "title_uk": "Речення для нових доріг",
+      "lines": [
+        {
+          "fi": "Kävele suoraan yhden korttelin verran.",
+          "uk": "Іди прямо один квартал."
+        },
+        {
+          "fi": "Kävele suoraan kaksi korttelia.",
+          "uk": "Іди прямо два квартали."
+        },
+        {
+          "fi": "Kävele suoraan kolme korttelia.",
+          "uk": "Іди прямо три квартали."
+        },
+        {
+          "fi": "Mene suoraan seuraavaan risteykseen.",
+          "uk": "Іди прямо до наступного перехрестя."
+        },
+        {
+          "fi": "Mene suoraan toiseen risteykseen.",
+          "uk": "Іди прямо до другого перехрестя."
+        },
+        {
+          "fi": "Mene suoraan kolmanteen risteykseen.",
+          "uk": "Іди прямо до третього перехрестя."
+        },
+        {
+          "fi": "Käänny seuraavasta risteyksestä oikealle.",
+          "uk": "Поверни на наступному перехресті праворуч."
+        },
+        {
+          "fi": "Käänny seuraavasta risteyksestä vasemmalle.",
+          "uk": "Поверни на наступному перехресті ліворуч."
+        },
+        {
+          "fi": "Käänny toisesta risteyksestä oikealle.",
+          "uk": "Поверни на другому перехресті праворуч."
+        },
+        {
+          "fi": "Käänny toisesta risteyksestä vasemmalle.",
+          "uk": "Поверни на другому перехресті ліворуч."
+        },
+        {
+          "fi": "Käänny kolmannesta risteyksestä oikealle.",
+          "uk": "Поверни на третьому перехресті праворуч."
+        },
+        {
+          "fi": "Käänny kolmannesta risteyksestä vasemmalle.",
+          "uk": "Поверни на третьому перехресті ліворуч."
+        },
+        {
+          "fi": "Käänny oikealle.",
+          "uk": "Поверни праворуч."
+        },
+        {
+          "fi": "Käänny vasemmalle.",
+          "uk": "Поверни ліворуч."
+        },
+        {
+          "fi": "Kulje kirjaston ohi.",
+          "uk": "Пройди повз бібліотеку."
+        },
+        {
+          "fi": "Kulje apteekin ohi.",
+          "uk": "Пройди повз аптеку."
+        },
+        {
+          "fi": "Kulje pankin ohi.",
+          "uk": "Пройди повз банк."
+        },
+        {
+          "fi": "Kulje kaupan ohi.",
+          "uk": "Пройди повз магазин."
+        },
+        {
+          "fi": "Kulje koulun ohi.",
+          "uk": "Пройди повз школу."
+        },
+        {
+          "fi": "Kulje kahvilan ohi.",
+          "uk": "Пройди повз кав'ярню."
+        },
+        {
+          "fi": "Kulje aseman ohi.",
+          "uk": "Пройди повз станцію."
+        },
+        {
+          "fi": "Kulje postin ohi.",
+          "uk": "Пройди повз пошту."
+        },
+        {
+          "fi": "Kulje museon ohi.",
+          "uk": "Пройди повз музей."
+        },
+        {
+          "fi": "Kulje puiston ohi.",
+          "uk": "Пройди повз парк."
+        },
+        {
+          "fi": "Kulje uimahallin ohi.",
+          "uk": "Пройди повз басейн."
+        },
+        {
+          "fi": "Kulje sairaalan ohi.",
+          "uk": "Пройди повз лікарню."
+        },
+        {
+          "fi": "Talo on heti risteyksen jälkeen oikealla.",
+          "uk": "Будинок одразу за перехрестям праворуч."
+        },
+        {
+          "fi": "Talo on heti risteyksen jälkeen vasemmalla.",
+          "uk": "Будинок одразу за перехрестям ліворуч."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:f963b83b0f35c3a6550ba2e5b57a2ff4b75c901b6e4031d227a36711835e6b6d"
+      }
+    },
+    {
+      "id": "gl-room",
+      "level": "A2.1",
+      "title_uk": "Речення для нових кімнат",
+      "lines": [
+        {
+          "fi": "Laita lamppu pöydälle.",
+          "uk": "Постав лампу на стіл."
+        },
+        {
+          "fi": "Pane lamppu pöydän alle.",
+          "uk": "Постав лампу під стіл."
+        },
+        {
+          "fi": "Siirrä lamppu pöydän viereen.",
+          "uk": "Перемісти лампу до столу."
+        },
+        {
+          "fi": "Laita lamppu sohvalle.",
+          "uk": "Постав лампу на диван."
+        },
+        {
+          "fi": "Pane lamppu sohvan eteen.",
+          "uk": "Постав лампу перед диваном."
+        },
+        {
+          "fi": "Siirrä lamppu sohvan viereen.",
+          "uk": "Перемісти лампу до дивана."
+        },
+        {
+          "fi": "Laita lamppu hyllylle.",
+          "uk": "Постав лампу на полицю."
+        },
+        {
+          "fi": "Pane lamppu kaappiin.",
+          "uk": "Постав лампу у шафу."
+        },
+        {
+          "fi": "Siirrä lamppu kaapin päälle.",
+          "uk": "Перемісти лампу на шафу."
+        },
+        {
+          "fi": "Laita lamppu oven eteen.",
+          "uk": "Постав лампу перед дверима."
+        },
+        {
+          "fi": "Pane lamppu sängylle.",
+          "uk": "Постав лампу на ліжко."
+        },
+        {
+          "fi": "Siirrä lamppu sängyn alle.",
+          "uk": "Перемісти лампу під ліжко."
+        },
+        {
+          "fi": "Laita lamppu sängyn ja pöydän väliin.",
+          "uk": "Постав лампу між ліжком і столом."
+        },
+        {
+          "fi": "Pane lamppu matolle.",
+          "uk": "Постав лампу на килим."
+        },
+        {
+          "fi": "Siirrä lamppu ikkunalaudalle.",
+          "uk": "Перемісти лампу на підвіконня."
+        },
+        {
+          "fi": "Pane kirja pöydälle.",
+          "uk": "Поклади книжку на стіл."
+        },
+        {
+          "fi": "Siirrä kirja pöydän alle.",
+          "uk": "Перемісти книжку під стіл."
+        },
+        {
+          "fi": "Laita kirja pöydän viereen.",
+          "uk": "Поклади книжку біля столу."
+        },
+        {
+          "fi": "Pane kirja sohvalle.",
+          "uk": "Поклади книжку на диван."
+        },
+        {
+          "fi": "Siirrä kirja sohvan eteen.",
+          "uk": "Перенеси книжку і поклади перед диваном."
+        },
+        {
+          "fi": "Laita kirja sohvan viereen.",
+          "uk": "Поклади книжку біля дивана."
+        },
+        {
+          "fi": "Pane kirja hyllylle.",
+          "uk": "Поклади книжку на полицю."
+        },
+        {
+          "fi": "Siirrä kirja kaappiin.",
+          "uk": "Перемісти книжку у шафу."
+        },
+        {
+          "fi": "Laita kirja kaapin päälle.",
+          "uk": "Поклади книжку на шафу."
+        },
+        {
+          "fi": "Pane kirja oven eteen.",
+          "uk": "Поклади книжку перед дверима."
+        },
+        {
+          "fi": "Siirrä kirja sängylle.",
+          "uk": "Перемісти книжку на ліжко."
+        },
+        {
+          "fi": "Laita kirja sängyn alle.",
+          "uk": "Поклади книжку під ліжко."
+        },
+        {
+          "fi": "Pane kirja sängyn ja pöydän väliin.",
+          "uk": "Поклади книжку між ліжком і столом."
+        },
+        {
+          "fi": "Siirrä kirja matolle.",
+          "uk": "Перемісти книжку на килим."
+        },
+        {
+          "fi": "Laita kirja ikkunalaudalle.",
+          "uk": "Поклади книжку на підвіконня."
+        },
+        {
+          "fi": "Siirrä kissa pöydälle.",
+          "uk": "Перемісти кота на стіл."
+        },
+        {
+          "fi": "Laita kissa pöydän alle.",
+          "uk": "Посади кота під стіл."
+        },
+        {
+          "fi": "Pane kissa pöydän viereen.",
+          "uk": "Посади кота біля столу."
+        },
+        {
+          "fi": "Siirrä kissa sohvalle.",
+          "uk": "Перемісти кота на диван."
+        },
+        {
+          "fi": "Laita kissa sohvan eteen.",
+          "uk": "Посади кота перед диваном."
+        },
+        {
+          "fi": "Pane kissa sohvan viereen.",
+          "uk": "Посади кота біля дивана."
+        },
+        {
+          "fi": "Siirrä kissa hyllylle.",
+          "uk": "Перемісти кота на полицю."
+        },
+        {
+          "fi": "Laita kissa kaappiin.",
+          "uk": "Посади кота у шафу."
+        },
+        {
+          "fi": "Pane kissa kaapin päälle.",
+          "uk": "Посади кота на шафу."
+        },
+        {
+          "fi": "Siirrä kissa oven eteen.",
+          "uk": "Перенеси кота і посади перед дверима."
+        },
+        {
+          "fi": "Laita kissa sängylle.",
+          "uk": "Посади кота на ліжко."
+        },
+        {
+          "fi": "Pane kissa sängyn alle.",
+          "uk": "Посади кота під ліжко."
+        },
+        {
+          "fi": "Siirrä kissa sängyn ja pöydän väliin.",
+          "uk": "Перенеси кота і посади між ліжком і столом."
+        },
+        {
+          "fi": "Laita kissa matolle.",
+          "uk": "Посади кота на килим."
+        },
+        {
+          "fi": "Pane kissa ikkunalaudalle.",
+          "uk": "Посади кота на підвіконня."
+        },
+        {
+          "fi": "Laita laukku pöydälle.",
+          "uk": "Поклади сумку на стіл."
+        },
+        {
+          "fi": "Pane laukku pöydän alle.",
+          "uk": "Поклади сумку під стіл."
+        },
+        {
+          "fi": "Siirrä laukku pöydän viereen.",
+          "uk": "Перемісти сумку до столу."
+        },
+        {
+          "fi": "Laita laukku sohvalle.",
+          "uk": "Поклади сумку на диван."
+        },
+        {
+          "fi": "Pane laukku sohvan eteen.",
+          "uk": "Поклади сумку перед диваном."
+        },
+        {
+          "fi": "Siirrä laukku sohvan viereen.",
+          "uk": "Перемісти сумку до дивана."
+        },
+        {
+          "fi": "Laita laukku hyllylle.",
+          "uk": "Поклади сумку на полицю."
+        },
+        {
+          "fi": "Pane laukku kaappiin.",
+          "uk": "Поклади сумку у шафу."
+        },
+        {
+          "fi": "Siirrä laukku kaapin päälle.",
+          "uk": "Перемісти сумку на шафу."
+        },
+        {
+          "fi": "Laita laukku oven eteen.",
+          "uk": "Поклади сумку перед дверима."
+        },
+        {
+          "fi": "Pane laukku sängylle.",
+          "uk": "Поклади сумку на ліжко."
+        },
+        {
+          "fi": "Siirrä laukku sängyn alle.",
+          "uk": "Перемісти сумку під ліжко."
+        },
+        {
+          "fi": "Laita laukku sängyn ja pöydän väliin.",
+          "uk": "Поклади сумку між ліжком і столом."
+        },
+        {
+          "fi": "Pane laukku matolle.",
+          "uk": "Поклади сумку на килим."
+        },
+        {
+          "fi": "Siirrä laukku ikkunalaudalle.",
+          "uk": "Перемісти сумку на підвіконня."
+        },
+        {
+          "fi": "Pane kukka pöydälle.",
+          "uk": "Постав квітку на стіл."
+        },
+        {
+          "fi": "Siirrä kukka pöydän alle.",
+          "uk": "Перемісти квітку під стіл."
+        },
+        {
+          "fi": "Laita kukka pöydän viereen.",
+          "uk": "Постав квітку біля столу."
+        },
+        {
+          "fi": "Pane kukka sohvalle.",
+          "uk": "Постав квітку на диван."
+        },
+        {
+          "fi": "Siirrä kukka sohvan eteen.",
+          "uk": "Перенеси квітку і постав перед диваном."
+        },
+        {
+          "fi": "Laita kukka sohvan viereen.",
+          "uk": "Постав квітку біля дивана."
+        },
+        {
+          "fi": "Pane kukka hyllylle.",
+          "uk": "Постав квітку на полицю."
+        },
+        {
+          "fi": "Siirrä kukka kaappiin.",
+          "uk": "Перемісти квітку у шафу."
+        },
+        {
+          "fi": "Laita kukka kaapin päälle.",
+          "uk": "Постав квітку на шафу."
+        },
+        {
+          "fi": "Pane kukka oven eteen.",
+          "uk": "Постав квітку перед дверима."
+        },
+        {
+          "fi": "Siirrä kukka sängylle.",
+          "uk": "Перемісти квітку на ліжко."
+        },
+        {
+          "fi": "Laita kukka sängyn alle.",
+          "uk": "Постав квітку під ліжко."
+        },
+        {
+          "fi": "Pane kukka sängyn ja pöydän väliin.",
+          "uk": "Постав квітку між ліжком і столом."
+        },
+        {
+          "fi": "Siirrä kukka matolle.",
+          "uk": "Перемісти квітку на килим."
+        },
+        {
+          "fi": "Laita kukka ikkunalaudalle.",
+          "uk": "Постав квітку на підвіконня."
+        },
+        {
+          "fi": "Siirrä pallo pöydälle.",
+          "uk": "Перемісти м'яч на стіл."
+        },
+        {
+          "fi": "Laita pallo pöydän alle.",
+          "uk": "Поклади м'яч під стіл."
+        },
+        {
+          "fi": "Pane pallo pöydän viereen.",
+          "uk": "Поклади м'яч біля столу."
+        },
+        {
+          "fi": "Siirrä pallo sohvalle.",
+          "uk": "Перемісти м'яч на диван."
+        },
+        {
+          "fi": "Laita pallo sohvan eteen.",
+          "uk": "Поклади м'яч перед диваном."
+        },
+        {
+          "fi": "Pane pallo sohvan viereen.",
+          "uk": "Поклади м'яч біля дивана."
+        },
+        {
+          "fi": "Siirrä pallo hyllylle.",
+          "uk": "Перемісти м'яч на полицю."
+        },
+        {
+          "fi": "Laita pallo kaappiin.",
+          "uk": "Поклади м'яч у шафу."
+        },
+        {
+          "fi": "Pane pallo kaapin päälle.",
+          "uk": "Поклади м'яч на шафу."
+        },
+        {
+          "fi": "Siirrä pallo oven eteen.",
+          "uk": "Перенеси м'яч і поклади перед дверима."
+        },
+        {
+          "fi": "Laita pallo sängylle.",
+          "uk": "Поклади м'яч на ліжко."
+        },
+        {
+          "fi": "Pane pallo sängyn alle.",
+          "uk": "Поклади м'яч під ліжко."
+        },
+        {
+          "fi": "Siirrä pallo sängyn ja pöydän väliin.",
+          "uk": "Перенеси м'яч і поклади між ліжком і столом."
+        },
+        {
+          "fi": "Laita pallo matolle.",
+          "uk": "Поклади м'яч на килим."
+        },
+        {
+          "fi": "Pane pallo ikkunalaudalle.",
+          "uk": "Поклади м'яч на підвіконня."
+        },
+        {
+          "fi": "Laita kello pöydälle.",
+          "uk": "Постав годинник на стіл."
+        },
+        {
+          "fi": "Pane kello pöydän alle.",
+          "uk": "Постав годинник під стіл."
+        },
+        {
+          "fi": "Siirrä kello pöydän viereen.",
+          "uk": "Перемісти годинник до столу."
+        },
+        {
+          "fi": "Laita kello sohvalle.",
+          "uk": "Постав годинник на диван."
+        },
+        {
+          "fi": "Pane kello sohvan eteen.",
+          "uk": "Постав годинник перед диваном."
+        },
+        {
+          "fi": "Siirrä kello sohvan viereen.",
+          "uk": "Перемісти годинник до дивана."
+        },
+        {
+          "fi": "Laita kello hyllylle.",
+          "uk": "Постав годинник на полицю."
+        },
+        {
+          "fi": "Pane kello kaappiin.",
+          "uk": "Постав годинник у шафу."
+        },
+        {
+          "fi": "Siirrä kello kaapin päälle.",
+          "uk": "Перемісти годинник на шафу."
+        },
+        {
+          "fi": "Laita kello oven eteen.",
+          "uk": "Постав годинник перед дверима."
+        },
+        {
+          "fi": "Pane kello sängylle.",
+          "uk": "Постав годинник на ліжко."
+        },
+        {
+          "fi": "Siirrä kello sängyn alle.",
+          "uk": "Перемісти годинник під ліжко."
+        },
+        {
+          "fi": "Laita kello sängyn ja pöydän väliin.",
+          "uk": "Постав годинник між ліжком і столом."
+        },
+        {
+          "fi": "Pane kello matolle.",
+          "uk": "Постав годинник на килим."
+        },
+        {
+          "fi": "Siirrä kello ikkunalaudalle.",
+          "uk": "Перемісти годинник на підвіконня."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:c8b52c94ff32885ba1ae740b1d8c48def6e951d507a0534d0239153fda260ada"
+      }
+    }
+  ]
+}

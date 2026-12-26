@@ -1,0 +1,1185 @@
+{
+  "schema_version": "1.0.0",
+  "language": "fi",
+  "explanation_language": "uk",
+  "rights": "original",
+  "about_uk": "«Поясни слово»: riddles — загадки з трьома підказками від важчої до легшої; words — слова, які треба пояснити без самого слова і без слів зі списку avoid.",
+  "riddles": [
+    {
+      "id": "gx-r-key",
+      "level": "A2.1",
+      "word_fi": "avain",
+      "word_uk": "ключ",
+      "accept_fi": [
+        "kotiavain"
+      ],
+      "clues": [
+        {
+          "fi": "Se on pieni, ja sen voi helposti hukata.",
+          "uk": "Воно маленьке, і його легко загубити."
+        },
+        {
+          "fi": "Se on usein taskussa tai laukussa, kun lähdet kotoa.",
+          "uk": "Воно часто в кишені чи в сумці, коли виходиш з дому."
+        },
+        {
+          "fi": "Ilman sitä et pääse kotiin, kun ovi on lukossa.",
+          "uk": "Без нього не потрапиш додому, коли двері замкнені."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:25fdd40fc5f4aacc9eee61ce67b7bb0985c263c9ff99d63600e9b55200014c86"
+      }
+    },
+    {
+      "id": "gx-r-snow",
+      "level": "A2.1",
+      "word_fi": "lumi",
+      "word_uk": "сніг",
+      "accept_fi": [],
+      "clues": [
+        {
+          "fi": "Se on kaunista mutta kylmää.",
+          "uk": "Це гарне, але холодне."
+        },
+        {
+          "fi": "Lapset tekevät siitä palloja.",
+          "uk": "Діти ліплять із нього кулі."
+        },
+        {
+          "fi": "Sitä sataa talvella, ja se on valkoista.",
+          "uk": "Воно падає взимку, і воно біле."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:678df428643fc2a0a02262dcd054edf30774a9d8ff5c9122747eb5e116212de9"
+      }
+    },
+    {
+      "id": "gx-r-train",
+      "level": "A2.1",
+      "word_fi": "juna",
+      "word_uk": "потяг",
+      "accept_fi": [
+        "pikajuna",
+        "kaukojuna"
+      ],
+      "clues": [
+        {
+          "fi": "Sillä pääsee Helsingistä Ouluun.",
+          "uk": "Ним можна дістатися з Гельсінкі до Оулу."
+        },
+        {
+          "fi": "Se lähtee asemalta ja pysähtyy monessa kaupungissa.",
+          "uk": "Він вирушає з вокзалу й зупиняється в багатьох містах."
+        },
+        {
+          "fi": "Se kulkee raiteilla.",
+          "uk": "Він їздить рейками."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:5c3e55b4b9a7b907c10ee87d160cc34f74ad4e28064281eddef0eac0aad0070a"
+      }
+    },
+    {
+      "id": "gx-r-fridge",
+      "level": "A2.1",
+      "word_fi": "jääkaappi",
+      "word_uk": "холодильник",
+      "accept_fi": [
+        "jääkaappipakastin"
+      ],
+      "clues": [
+        {
+          "fi": "Se on keittiössä, ja se on aina päällä.",
+          "uk": "Він на кухні й завжди увімкнений."
+        },
+        {
+          "fi": "Sen sisällä syttyy valo, kun avaat oven.",
+          "uk": "Усередині вмикається світло, коли відчиняєш двері."
+        },
+        {
+          "fi": "Siellä maito ja juusto pysyvät kylminä.",
+          "uk": "Там молоко й сир лишаються холодними."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:bb7a353c342d41785ee954e161b08588a5be4f9c5febf9620789ec1742f1ea32"
+      }
+    },
+    {
+      "id": "gx-r-bread",
+      "level": "A2.1",
+      "word_fi": "leipä",
+      "word_uk": "хліб",
+      "accept_fi": [
+        "ruisleipä",
+        "näkkileipä",
+        "sämpylä"
+      ],
+      "clues": [
+        {
+          "fi": "Suomalaiset syövät sitä joka päivä.",
+          "uk": "Фіни їдять це щодня."
+        },
+        {
+          "fi": "Sen päälle laitetaan voita ja juustoa.",
+          "uk": "Зверху кладуть масло й сир."
+        },
+        {
+          "fi": "Se tehdään jauhoista, ja se paistetaan uunissa.",
+          "uk": "Його роблять з борошна й печуть у духовці."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:b4597844b7d5317834bd1e0d95a03e256535d6885ba65a8dc0ffe601758dd852"
+      }
+    },
+    {
+      "id": "gx-r-doctor",
+      "level": "A2.1",
+      "word_fi": "lääkäri",
+      "word_uk": "лікар, лікарка",
+      "accept_fi": [
+        "tohtori",
+        "hammaslääkäri"
+      ],
+      "clues": [
+        {
+          "fi": "Hän on opiskellut monta vuotta.",
+          "uk": "Ця людина багато років училася."
+        },
+        {
+          "fi": "Hän kysyy, mihin sattuu.",
+          "uk": "Ця людина питає, де болить."
+        },
+        {
+          "fi": "Hän tutkii potilaan ja kirjoittaa reseptin.",
+          "uk": "Ця людина оглядає пацієнта й виписує рецепт."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:88e2899e495bf4c2ee815d5892a02980e6c0ae43c54485e3cc670ab94df21391"
+      }
+    },
+    {
+      "id": "gx-r-library",
+      "level": "A2.2",
+      "word_fi": "kirjasto",
+      "word_uk": "бібліотека",
+      "accept_fi": [],
+      "clues": [
+        {
+          "fi": "Siellä ollaan yleensä hiljaa.",
+          "uk": "Там зазвичай поводяться тихо."
+        },
+        {
+          "fi": "Sinne saa oman kortin, eikä se maksa mitään.",
+          "uk": "Туди можна отримати власну картку, і вона нічого не коштує."
+        },
+        {
+          "fi": "Sieltä voi lainata kirjoja.",
+          "uk": "Там можна позичити книжки."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:848fd6d7f108148720e29ba5b080de8f37f2311eceb240e361040c3785f4cd95"
+      }
+    },
+    {
+      "id": "gx-r-glasses",
+      "level": "A2.2",
+      "word_fi": "silmälasit",
+      "word_uk": "окуляри",
+      "accept_fi": [
+        "lasit",
+        "rillit"
+      ],
+      "clues": [
+        {
+          "fi": "Osa ihmisistä tarvitsee niitä koko ajan, osa vain lukiessaan.",
+          "uk": "Комусь вони потрібні весь час, а комусь лише для читання."
+        },
+        {
+          "fi": "Ne menevät huuruun, kun tulet talvella ulkoa sisälle.",
+          "uk": "Вони запітнівають, коли взимку заходиш знадвору в приміщення."
+        },
+        {
+          "fi": "Niiden avulla näkee paremmin.",
+          "uk": "З ними краще видно."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:6039aec748016770c078fbbabac29632a327095c1f34265d313c81cf5a84466d"
+      }
+    },
+    {
+      "id": "gx-r-toothbrush",
+      "level": "A2.2",
+      "word_fi": "hammasharja",
+      "word_uk": "зубна щітка",
+      "accept_fi": [
+        "sähköhammasharja"
+      ],
+      "clues": [
+        {
+          "fi": "Jokaisella perheenjäsenellä on oma.",
+          "uk": "У кожного в родині вона своя."
+        },
+        {
+          "fi": "Se otetaan mukaan myös matkalle.",
+          "uk": "Її беруть і в подорож."
+        },
+        {
+          "fi": "Sitä käytetään kylpyhuoneessa aamulla ja illalla, yleensä kaksi minuuttia.",
+          "uk": "Нею користуються у ванній уранці й увечері, зазвичай дві хвилини."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:8daa9389ac52b1eab56ca556484eafdd2fc72ea0491f1989608a607765b5f0d3"
+      }
+    },
+    {
+      "id": "gx-r-neighbour",
+      "level": "A2.2",
+      "word_fi": "naapuri",
+      "word_uk": "сусід, сусідка",
+      "accept_fi": [],
+      "clues": [
+        {
+          "fi": "Häntä ei voi itse valita.",
+          "uk": "Цю людину не вибирають."
+        },
+        {
+          "fi": "Hän voi kastella kukkasi, kun olet matkalla.",
+          "uk": "Ця людина може полити твої квіти, коли ти в подорожі."
+        },
+        {
+          "fi": "Hän asuu seinän takana tai viereisessä talossa.",
+          "uk": "Ця людина живе за стіною або в будинку поруч."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:19b3701058c9623ec707df3c050013ba52d4d0007e9817967c4d9ac68b369313"
+      }
+    },
+    {
+      "id": "gx-r-holiday",
+      "level": "A2.2",
+      "word_fi": "loma",
+      "word_uk": "відпустка, канікули",
+      "accept_fi": [
+        "kesäloma",
+        "vuosiloma"
+      ],
+      "clues": [
+        {
+          "fi": "Se tuntuu aina liian lyhyeltä.",
+          "uk": "Вона завжди здається надто короткою."
+        },
+        {
+          "fi": "Suomessa monella se on heinäkuussa.",
+          "uk": "У Фінляндії в багатьох вона в липні."
+        },
+        {
+          "fi": "Silloin ei tarvitse mennä töihin eikä kouluun.",
+          "uk": "Тоді не треба йти ні на роботу, ні до школи."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:8fa397b2242b7d83b3ec2fd9ae9b27512866360fb535a3c5f87edbcc12339c8c"
+      }
+    },
+    {
+      "id": "gx-r-receipt",
+      "level": "A2.2",
+      "word_fi": "kuitti",
+      "word_uk": "чек",
+      "accept_fi": [
+        "ostokuitti",
+        "kassakuitti"
+      ],
+      "clues": [
+        {
+          "fi": "Moni heittää sen heti roskiin.",
+          "uk": "Багато хто відразу викидає це в смітник."
+        },
+        {
+          "fi": "Se kannattaa säästää, jos haluat myöhemmin vaihtaa tuotteen.",
+          "uk": "Його варто зберегти, якщо захочеш потім обміняти товар."
+        },
+        {
+          "fi": "Siitä näkee, mitä ostit ja paljonko maksoit.",
+          "uk": "З нього видно, що куплено і скільки заплачено."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:f0e7796ce60a46d47eb93dcdaac53fc089c4c6a4164f82e88d107d5f720943db"
+      }
+    },
+    {
+      "id": "gx-r-rent",
+      "level": "B1",
+      "word_fi": "vuokra",
+      "word_uk": "орендна плата",
+      "accept_fi": [],
+      "clues": [
+        {
+          "fi": "Se maksetaan yleensä kuukauden alussa.",
+          "uk": "Її платять зазвичай на початку місяця."
+        },
+        {
+          "fi": "Kaupungin keskustassa se on usein korkeampi kuin muualla.",
+          "uk": "У центрі міста вона часто вища, ніж деінде."
+        },
+        {
+          "fi": "Sen maksaa asukas, joka ei omista asuntoaan.",
+          "uk": "Її платить мешканець, який не є власником житла."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:171f15c1facb6b135b9602006869a49dbde153121136faaf489475379b754937"
+      }
+    },
+    {
+      "id": "gx-r-licence",
+      "level": "B1",
+      "word_fi": "ajokortti",
+      "word_uk": "водійські права",
+      "accept_fi": [
+        "kortti"
+      ],
+      "clues": [
+        {
+          "fi": "Sen saa aikaisintaan kahdeksantoistavuotiaana, muutamaa poikkeusta lukuun ottamatta.",
+          "uk": "Їх можна отримати не раніше, ніж у вісімнадцять років, за кількома винятками."
+        },
+        {
+          "fi": "Sitä varten käydään tunneilla ja suoritetaan kaksi koetta.",
+          "uk": "Для цього ходять на заняття і складають два іспити."
+        },
+        {
+          "fi": "Poliisi voi pyytää sen nähtäväksi, kun olet ratissa.",
+          "uk": "Поліція може попросити їх показати, коли ти за кермом."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:fcd808a74bd570c087b4725ab2926f459c0510e3b943361161596618a03fc0dd"
+      }
+    },
+    {
+      "id": "gx-r-queue-number",
+      "level": "B1",
+      "word_fi": "jonotusnumero",
+      "word_uk": "номер у черзі",
+      "accept_fi": [
+        "vuoronumero",
+        "jononumero",
+        "vuorolappu",
+        "jonotuslappu",
+        "numerolappu",
+        "numero"
+      ],
+      "clues": [
+        {
+          "fi": "Se on arvokas vain vähän aikaa.",
+          "uk": "Він цінний лише недовго."
+        },
+        {
+          "fi": "Sen saa laitteesta, kun tulet pankkiin tai apteekkiin.",
+          "uk": "Його дає автомат, коли заходиш до банку чи аптеки."
+        },
+        {
+          "fi": "Kun se näkyy taululla, on sinun vuorosi.",
+          "uk": "Коли він з'являється на табло, настає твоя черга."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:dcc084665841b5a0315cf2b553964f6fbf2b512844ec3d4f3f09679f96ff3add"
+      }
+    },
+    {
+      "id": "gx-r-discount",
+      "level": "B1",
+      "word_fi": "alennus",
+      "word_uk": "знижка",
+      "accept_fi": [
+        "ale",
+        "hinnanalennus",
+        "opiskelija-alennus"
+      ],
+      "clues": [
+        {
+          "fi": "Se saa ihmiset ostamaan sellaistakin, mitä he eivät tarvitse.",
+          "uk": "Через неї люди купують навіть те, що їм не потрібне."
+        },
+        {
+          "fi": "Opiskelija saa sen usein korttia näyttämällä.",
+          "uk": "Студент часто отримує її, показавши картку."
+        },
+        {
+          "fi": "Se ilmoitetaan yleensä prosentteina, ja sen ansiosta hinta on tavallista matalampi.",
+          "uk": "Її зазвичай подають у відсотках, і завдяки їй ціна нижча, ніж звичайно."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:1774ef10cea33ce8a33c9aef424dc290e3b046f25d58eb71f93e6f2120ea7b86"
+      }
+    },
+    {
+      "id": "gx-r-salary",
+      "level": "B1",
+      "word_fi": "palkka",
+      "word_uk": "зарплата",
+      "accept_fi": [
+        "kuukausipalkka"
+      ],
+      "clues": [
+        {
+          "fi": "Siitä puhuminen on monelle vaikeaa.",
+          "uk": "Багатьом важко про це говорити."
+        },
+        {
+          "fi": "Osa siitä menee veroihin, ennen kuin saat sen.",
+          "uk": "Частина йде на податки ще до того, як ти її отримуєш."
+        },
+        {
+          "fi": "Työnantaja maksaa sen tilille kerran tai kaksi kuukaudessa.",
+          "uk": "Роботодавець переказує її на рахунок раз або двічі на місяць."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:7c6ac92d5330bb0c4759a2b87eb18f3320cdeafade6cbbad42915e23cf08c87f"
+      }
+    },
+    {
+      "id": "gx-r-interview",
+      "level": "B1",
+      "word_fi": "työhaastattelu",
+      "word_uk": "співбесіда",
+      "accept_fi": [
+        "haastattelu",
+        "työpaikkahaastattelu"
+      ],
+      "clues": [
+        {
+          "fi": "Siihen kannattaa valmistautua, ja silti se jännittää.",
+          "uk": "До неї варто підготуватися, і все одно хвилюєшся."
+        },
+        {
+          "fi": "Siinä sinulta kysytään, missä olet hyvä.",
+          "uk": "Там тебе питають, що тобі добре вдається."
+        },
+        {
+          "fi": "Siihen kutsutaan hakijat, joiden hakemus oli kiinnostava.",
+          "uk": "На неї запрошують кандидатів, чия заява зацікавила."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:65ca37b11847891a3f08450df14643b5b9af8c3a8c0437d4c55f1b09a6e5f783"
+      }
+    },
+    {
+      "id": "gx-r-recycling",
+      "level": "B1+",
+      "word_fi": "kierrätys",
+      "word_uk": "сортування й переробка відходів",
+      "accept_fi": [
+        "kierrättäminen",
+        "lajittelu",
+        "jätteiden lajittelu"
+      ],
+      "clues": [
+        {
+          "fi": "Se vie jonkin verran tilaa keittiöstä mutta säästää luontoa.",
+          "uk": "Воно займає трохи місця на кухні, але береже природу."
+        },
+        {
+          "fi": "Suomessa siinä saa pulloista rahaakin takaisin.",
+          "uk": "У Фінляндії за пляшки при цьому навіть повертають гроші."
+        },
+        {
+          "fi": "Siinä lasi, metalli ja paperi laitetaan eri astioihin, jotta ne voidaan käyttää uudelleen.",
+          "uk": "При цьому скло, метал і папір кладуть у різні контейнери, щоб використати їх знову."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:d8a9344b95dc2b616ec6cae54a28ae9c0c394c5f8da296a778073eadf532bc44"
+      }
+    },
+    {
+      "id": "gx-r-hurry",
+      "level": "B1+",
+      "word_fi": "kiire",
+      "word_uk": "поспіх, брак часу",
+      "accept_fi": [
+        "aikapula"
+      ],
+      "clues": [
+        {
+          "fi": "Moni valittaa siitä, vaikka on itse aiheuttanut sen.",
+          "uk": "Багато хто на це скаржиться, хоч і спричиняє це сам."
+        },
+        {
+          "fi": "Sen takia unohdetaan avaimia ja tehdään virheitä.",
+          "uk": "Через це забувають ключі й роблять помилки."
+        },
+        {
+          "fi": "Kun sinulla on se, aikaa on liian vähän ja katsot koko ajan kelloa.",
+          "uk": "Коли це є, часу замало, і ти весь час дивишся на годинник."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:db0552e1f47f9e5b4c41eb413bc4cface0ab32fc44bdc0e218577dc837021c09"
+      }
+    },
+    {
+      "id": "gx-r-promise",
+      "level": "B1+",
+      "word_fi": "lupaus",
+      "word_uk": "обіцянка",
+      "accept_fi": [],
+      "clues": [
+        {
+          "fi": "Sen antaminen on helpompaa kuin sen pitäminen.",
+          "uk": "Дати її легше, ніж дотримати."
+        },
+        {
+          "fi": "Monet antavat sellaisen itselleen uutenavuotena.",
+          "uk": "Багато хто дає її собі на Новий рік."
+        },
+        {
+          "fi": "Jos se rikotaan, toisen on vaikea enää uskoa sinua.",
+          "uk": "Якщо її порушити, іншому важко далі тобі вірити."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:b1e866324f8125195dffcdb182ef5044870219a8ad6e94c306a37bb21ffda103"
+      }
+    },
+    {
+      "id": "gx-r-envy",
+      "level": "B2.1",
+      "word_fi": "kateus",
+      "word_uk": "заздрість",
+      "accept_fi": [
+        "kateellisuus"
+      ],
+      "clues": [
+        {
+          "fi": "Harva myöntää tuntevansa sitä.",
+          "uk": "Мало хто визнає, що відчуває це."
+        },
+        {
+          "fi": "Sosiaalinen media voi lisätä sitä, koska siellä näkyvät vain muiden onnistumiset.",
+          "uk": "Соціальні мережі можуть це посилювати, бо там видно лише успіхи інших."
+        },
+        {
+          "fi": "Se on tunne, joka herää, kun toisella on jotain, minkä haluaisit itsellesi.",
+          "uk": "Це почуття виникає, коли в іншого є те, чого ти хочеш для себе."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:4f363039ca3d5205ce3044f224a176b376a04e9f787923897ea13ca6fe23f624"
+      }
+    },
+    {
+      "id": "gx-r-trust",
+      "level": "B2.1",
+      "word_fi": "luottamus",
+      "word_uk": "довіра",
+      "accept_fi": [],
+      "clues": [
+        {
+          "fi": "Sitä ei voi ostaa eikä vaatia.",
+          "uk": "Це не можна ні купити, ні вимагати."
+        },
+        {
+          "fi": "Sen rakentaminen kestää vuosia, mutta sen voi menettää hetkessä.",
+          "uk": "Будувати це треба роками, а втратити можна за мить."
+        },
+        {
+          "fi": "Kun sitä on, uskot, että toinen pitää sanansa.",
+          "uk": "Коли це є, ти віриш, що інший дотримає слова."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:9ccad945938e08f1ff63d88e4459469d46543e4af2121bbc994cab3e9468332f"
+      }
+    },
+    {
+      "id": "gx-r-prejudice",
+      "level": "B2.1",
+      "word_fi": "ennakkoluulo",
+      "word_uk": "упередження",
+      "accept_fi": [
+        "ennakkokäsitys",
+        "ennakkoasenne"
+      ],
+      "clues": [
+        {
+          "fi": "Se perustuu harvoin omaan kokemukseen.",
+          "uk": "Це рідко ґрунтується на власному досвіді."
+        },
+        {
+          "fi": "Se voi hävitä, kun ihmiset oikeasti tutustuvat toisiinsa.",
+          "uk": "Це може зникнути, коли люди справді знайомляться."
+        },
+        {
+          "fi": "Se on mielipide, joka syntyy, ennen kuin ihmisestä tiedetään mitään.",
+          "uk": "Це думка, яка виникає ще до того, як про людину щось відомо."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:c18e31109bdc1de0392e06b8be3bfc0cb169de2c048a3cf02c92a8e18062d265"
+      }
+    }
+  ],
+  "words": [
+    {
+      "id": "gx-t-coffee",
+      "level": "A2.1",
+      "word_fi": "kahvi",
+      "word_uk": "кава",
+      "accept_fi": [],
+      "avoid": [
+        "kuppi",
+        "juoda",
+        "juoma",
+        "tee"
+      ],
+      "model_fi": "Se on kuuma, musta ja vähän kitkerä. Suomalaiset ottavat sitä aamulla ja töissä tauolla. Jotkut lisäävät siihen maitoa tai sokeria.",
+      "model_uk": "Вона гаряча, чорна й трохи гірка. Фіни беруть її вранці й на перерві на роботі. Дехто додає молоко або цукор.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:1fd5b01a32091881701f00f25463ace17ff11be598c6fb16d293d266702c8eb6"
+      }
+    },
+    {
+      "id": "gx-t-summer",
+      "level": "A2.1",
+      "word_fi": "kesä",
+      "word_uk": "літо",
+      "accept_fi": [],
+      "avoid": [
+        "talvi",
+        "lämmin",
+        "heinäkuu"
+      ],
+      "model_fi": "Se on vuodenaika kevään jälkeen. Silloin illat ovat valoisia, ja moni on lomalla mökillä.",
+      "model_uk": "Це пора року після весни. Тоді вечори світлі, і багато хто відпочиває в літньому будиночку.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:bf7d7258392d6b99b8481699b5a01f106a7478ac33e66019733255278b8e34b0"
+      }
+    },
+    {
+      "id": "gx-t-umbrella",
+      "level": "A2.1",
+      "word_fi": "sateenvarjo",
+      "word_uk": "парасолька",
+      "accept_fi": [
+        "sontikka"
+      ],
+      "avoid": [
+        "sade",
+        "sataa",
+        "varjo",
+        "märkä"
+      ],
+      "model_fi": "Otan sen mukaan, kun taivas on harmaa. Sen alla pysyn kuivana.",
+      "model_uk": "Я беру її з собою, коли небо сіре. Під нею я не промокаю.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:7632bd70913e18615eb44f478b53cf7696a45faebbfd7c275ab5debca08043c9"
+      }
+    },
+    {
+      "id": "gx-t-sauna",
+      "level": "A2.1",
+      "word_fi": "sauna",
+      "word_uk": "сауна",
+      "accept_fi": [],
+      "avoid": [
+        "löyly",
+        "kuuma",
+        "kiuas"
+      ],
+      "model_fi": "Se on pieni huone, jossa istutaan ilman vaatteita. Siellä tulee hiki, ja sen jälkeen voi mennä järveen uimaan.",
+      "model_uk": "Це маленька кімната, де сидять без одягу. Там пітнієш, а потім можна піти поплавати в озері.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:eb3ac83d20c4d883f09e82e437af9c8b5ad1f55d25684b6becd1ce84665efe2a"
+      }
+    },
+    {
+      "id": "gx-t-bicycle",
+      "level": "A2.1",
+      "word_fi": "polkupyörä",
+      "word_uk": "велосипед",
+      "accept_fi": [
+        "pyörä",
+        "fillari"
+      ],
+      "avoid": [
+        "ajaa",
+        "pyöräillä",
+        "rengas"
+      ],
+      "model_fi": "Siinä on satula ja soittokello mutta ei moottoria. Sillä kuljetaan omin voimin, ja päähän laitetaan kypärä.",
+      "model_uk": "У нього є сідло й дзвінок, але немає мотора. На ньому їздять власними силами, а на голову вдягають шолом.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:777b0c3d18a1a13a0019d5dd840cddcf09c72312b1833ed48902640b7ef25a9b"
+      }
+    },
+    {
+      "id": "gx-t-school",
+      "level": "A2.1",
+      "word_fi": "koulu",
+      "word_uk": "школа",
+      "accept_fi": [
+        "peruskoulu",
+        "alakoulu"
+      ],
+      "avoid": [
+        "opettaja",
+        "oppia",
+        "oppilas"
+      ],
+      "model_fi": "Lapset menevät sinne arkiaamuisin reppu selässä. Siellä on luokkia ja välitunteja.",
+      "model_uk": "Діти йдуть туди в будні вранці з рюкзаком. Там є класи й перерви.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:b54f2bfd2c1a62ad7d723eddd5ea51acbe8fd26fcf64fa7e7f32b750adad16c0"
+      }
+    },
+    {
+      "id": "gx-t-restaurant",
+      "level": "A2.2",
+      "word_fi": "ravintola",
+      "word_uk": "ресторан",
+      "accept_fi": [],
+      "avoid": [
+        "ruoka",
+        "syödä",
+        "tarjoilija"
+      ],
+      "model_fi": "Sinne mennään illalla, kun ei haluta itse kokata. Pöytä kannattaa varata, ja lopuksi pyydetään lasku.",
+      "model_uk": "Туди йдуть увечері, коли не хочеться готувати. Столик варто забронювати, а наприкінці просять рахунок.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:2e62e29dfb1813b063e817dba7a404dafc6df843fc1f0ffd4a03085e2fa17971"
+      }
+    },
+    {
+      "id": "gx-t-lift",
+      "level": "A2.2",
+      "word_fi": "hissi",
+      "word_uk": "ліфт",
+      "accept_fi": [],
+      "avoid": [
+        "kerros",
+        "nappi",
+        "portaat"
+      ],
+      "model_fi": "Sillä pääsee ylös kävelemättä. Se on kuin pieni kaappi, joka liikkuu talon sisällä.",
+      "model_uk": "Ним можна піднятися, не йдучи пішки. Він наче маленька шафа, що рухається всередині будинку.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:5428c42571d12bd7f09ecf80397910c9c77262a9918c49bc1ffabc31e29acc2a"
+      }
+    },
+    {
+      "id": "gx-t-plane",
+      "level": "A2.2",
+      "word_fi": "lentokone",
+      "word_uk": "літак",
+      "accept_fi": [
+        "kone",
+        "matkustajakone"
+      ],
+      "avoid": [
+        "lentää",
+        "lento",
+        "taivas"
+      ],
+      "model_fi": "Sillä matkustetaan kauas ulkomaille. Ennen matkaa laukut tarkastetaan, ja sisällä täytyy käyttää turvavyötä.",
+      "model_uk": "Ним подорожують далеко за кордон. Перед подорожжю перевіряють валізи, а всередині треба пристебнути пасок.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:8735b431cb4e423d6f39174988675eb3b0fce03778372bea0c50d6c5e8f7912f"
+      }
+    },
+    {
+      "id": "gx-t-wallet",
+      "level": "A2.2",
+      "word_fi": "lompakko",
+      "word_uk": "гаманець",
+      "accept_fi": [
+        "kukkaro",
+        "rahapussi"
+      ],
+      "avoid": [
+        "raha",
+        "kortti",
+        "laukku"
+      ],
+      "model_fi": "Pidän sitä taskussa. Siinä ovat setelit ja kolikot. Jos se varastetaan, soitan heti pankkiin.",
+      "model_uk": "Я тримаю його в кишені. Там купюри й монети. Якщо його вкрадуть, я відразу дзвоню в банк.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:61184143a932b05dea3cc9f64224090711cec287d6e3726198d057d8ee48796c"
+      }
+    },
+    {
+      "id": "gx-t-fever",
+      "level": "A2.2",
+      "word_fi": "kuume",
+      "word_uk": "температура, гарячка",
+      "accept_fi": [],
+      "avoid": [
+        "lämpötila",
+        "sairas",
+        "aste"
+      ],
+      "model_fi": "Se nousee usein flunssan aikana. Silloin palelee ja hikoilee yhtä aikaa, ja kannattaa jäädä kotiin lepäämään.",
+      "model_uk": "Вона часто підвищується під час застуди. Тоді водночас морозить і кидає в піт, і краще лишитися вдома й відпочити.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:ada7918332097849a84431e40e3e6ec2f1127f9ff5ca877334ae54e890de6771"
+      }
+    },
+    {
+      "id": "gx-t-recipe",
+      "level": "A2.2",
+      "word_fi": "resepti",
+      "word_uk": "рецепт (ліків)",
+      "accept_fi": [
+        "lääkemääräys",
+        "lääkeresepti",
+        "sähköinen resepti"
+      ],
+      "avoid": [
+        "lääkäri",
+        "lääke",
+        "apteekki"
+      ],
+      "model_fi": "Se on nykyään sähköinen. Ilman sitä et saa tiettyjä tabletteja, koska jonkun täytyy ensin arvioida, tarvitsetko niitä.",
+      "model_uk": "Тепер він електронний. Без нього не дадуть деяких таблеток, бо спершу хтось має оцінити, чи вони тобі потрібні.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:c1c3860197bb608c0e4df7b99758d626b1aa6f450e3d5c339a51452fbdbf879c"
+      }
+    },
+    {
+      "id": "gx-t-meeting",
+      "level": "B1",
+      "word_fi": "kokous",
+      "word_uk": "нарада, збори",
+      "accept_fi": [
+        "palaveri",
+        "neuvottelu"
+      ],
+      "avoid": [
+        "tavata",
+        "keskustella",
+        "puhua"
+      ],
+      "model_fi": "Siihen osallistuu monta työkaveria yhtä aikaa. Siinä käydään läpi asialista, ja joku kirjoittaa muistiinpanot.",
+      "model_uk": "У цьому беруть участь багато колег одночасно. Там розглядають порядок денний, і хтось веде нотатки.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:3148bbe7cf3cf8a44cfa003c3ca3873e08d4e169492b705b3efe0bfd57881727"
+      }
+    },
+    {
+      "id": "gx-t-insurance",
+      "level": "B1",
+      "word_fi": "vakuutus",
+      "word_uk": "страховка",
+      "accept_fi": [
+        "kotivakuutus",
+        "matkavakuutus"
+      ],
+      "avoid": [
+        "vahinko",
+        "korvata",
+        "maksaa"
+      ],
+      "model_fi": "Se otetaan varmuuden vuoksi esimerkiksi kotia tai matkaa varten. Toivotaan, ettei sitä koskaan tarvita, mutta tulipalon jälkeen se on todella tärkeä.",
+      "model_uk": "Її беруть про всяк випадок, наприклад на житло чи на подорож. Сподіваються, що вона ніколи не знадобиться, але після пожежі вона дуже важлива.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:f98ab08de7d6ca08dfb68fc1a814a334092999ee6ad615047a2ceabdda4ce135"
+      }
+    },
+    {
+      "id": "gx-t-flea-market",
+      "level": "B1",
+      "word_fi": "kirpputori",
+      "word_uk": "барахолка, блошиний ринок",
+      "accept_fi": [
+        "kirppis"
+      ],
+      "avoid": [
+        "käytetty",
+        "vanha",
+        "halpa"
+      ],
+      "model_fi": "Siellä tavalliset ihmiset myyvät tavaroita, joita he eivät enää tarvitse. Voit löytää sieltä vaikka lasten takin muutamalla eurolla.",
+      "model_uk": "Там звичайні люди продають речі, які їм більше не потрібні. Можна знайти, скажімо, дитячу куртку за кілька євро.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:e68fa7a508c645c8234dcea08fa9c18634e3d82dd81d1674a25a1752bb29e84e"
+      }
+    },
+    {
+      "id": "gx-t-rush-hour",
+      "level": "B1",
+      "word_fi": "ruuhka",
+      "word_uk": "затор, година пік",
+      "accept_fi": [
+        "ruuhka-aika",
+        "liikenneruuhka"
+      ],
+      "avoid": [
+        "auto",
+        "jono",
+        "liikenne"
+      ],
+      "model_fi": "Sellainen syntyy, kun kaikki lähtevät töistä samaan aikaan. Matka, joka yleensä kestää kymmenen minuuttia, voi viedä puoli tuntia.",
+      "model_uk": "Таке буває, коли всі їдуть з роботи одночасно. Дорога, яка зазвичай триває десять хвилин, може забрати пів години.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:07341641e669d0462d000ef1d5fa5488418bc55c7b2e6ceef4d3e7fc0322c843"
+      }
+    },
+    {
+      "id": "gx-t-warranty",
+      "level": "B1",
+      "word_fi": "takuu",
+      "word_uk": "гарантія",
+      "accept_fi": [],
+      "avoid": [
+        "korjata",
+        "rikki",
+        "kauppa"
+      ],
+      "model_fi": "Se on voimassa esimerkiksi kaksi vuotta. Jos uusi puhelin lakkaa toimimasta sinä aikana, saat ilmaisen huollon tai toisen laitteen.",
+      "model_uk": "Вона діє, наприклад, два роки. Якщо новий телефон за цей час перестане працювати, тобі безкоштовно полагодять його або дадуть інший.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:cff6bf6cdcfbb48e172f57a6642a4a74730172326bb76d9aa45c8fcd5d3db3a7"
+      }
+    },
+    {
+      "id": "gx-t-bill",
+      "level": "B1",
+      "word_fi": "lasku",
+      "word_uk": "рахунок",
+      "accept_fi": [
+        "sähkölasku"
+      ],
+      "avoid": [
+        "maksaa",
+        "raha",
+        "eräpäivä"
+      ],
+      "model_fi": "Se tulee postissa tai verkkopankkiin esimerkiksi sähköstä. Siinä on summa ja päivämäärä, johon mennessä asia pitää hoitaa.",
+      "model_uk": "Він приходить поштою або в інтернет-банк, наприклад за електрику. У ньому є сума й дата, до якої треба все владнати.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:c70c99b0690fb8f6e89b05f63234eaf39e6ae8c42e6be6856322b79a37e7f70f"
+      }
+    },
+    {
+      "id": "gx-t-contract",
+      "level": "B2.1",
+      "word_fi": "sopimus",
+      "word_uk": "договір",
+      "accept_fi": [],
+      "avoid": [
+        "allekirjoittaa",
+        "sopia",
+        "paperi"
+      ],
+      "model_fi": "Siihen kirjataan, mihin molemmat osapuolet sitoutuvat. Se kannattaa lukea huolellisesti, koska sen ehtoja on vaikea muuttaa jälkikäteen.",
+      "model_uk": "У ньому записують, до чого зобов'язуються обидві сторони. Його варто уважно прочитати, бо змінити умови згодом важко.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:58962f53719e7bbf347452fcabb790dc09b381939d3973a7ab8c9582ec612778"
+      }
+    },
+    {
+      "id": "gx-t-environment",
+      "level": "B2.1",
+      "word_fi": "ympäristö",
+      "word_uk": "довкілля",
+      "accept_fi": [],
+      "avoid": [
+        "luonto",
+        "saaste",
+        "ilmasto"
+      ],
+      "model_fi": "Sillä tarkoitetaan kaikkea, minkä keskellä elämme: vettä, ilmaa, metsiä ja myös rakennettuja alueita. Jokainen vaikuttaa siihen omilla valinnoillaan.",
+      "model_uk": "Так називають усе, серед чого ми живемо: воду, повітря, ліси, а також забудовані місця. Кожен впливає на це своїм вибором.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:4d6db3eddd5bc4affb4fe44cb09e1bd08d6dde30e2f3309f54c51de0b72325ea"
+      }
+    },
+    {
+      "id": "gx-t-equality",
+      "level": "B2.1",
+      "word_fi": "tasa-arvo",
+      "word_uk": "рівність, рівноправ'я",
+      "accept_fi": [
+        "yhdenvertaisuus",
+        "tasavertaisuus"
+      ],
+      "avoid": [
+        "sama",
+        "oikeus",
+        "nainen",
+        "mies"
+      ],
+      "model_fi": "Se toteutuu, kun sukupuoli tai tausta ei ratkaise, millaista palkkaa ihminen saa tai miten häntä kohdellaan. Suomessa siitä on myös oma laki.",
+      "model_uk": "Вона є там, де стать чи походження не вирішують, яку платню отримує людина і як до неї ставляться. У Фінляндії про це є й окремий закон.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:5d9e2224456ca9e6c8f862a3fa65dced9936721be3357f22a76956b3b53b6288"
+      }
+    },
+    {
+      "id": "gx-t-stress",
+      "level": "B2.1",
+      "word_fi": "stressi",
+      "word_uk": "стрес",
+      "accept_fi": [],
+      "avoid": [
+        "kiire",
+        "väsynyt",
+        "paine"
+      ],
+      "model_fi": "Sitä syntyy, kun vaatimuksia on enemmän kuin voimia. Lyhytaikaisena se voi jopa auttaa, mutta pitkään jatkuessaan se vie unen ja terveyden.",
+      "model_uk": "Він виникає, коли вимог більше, ніж сил. Короткочасний може навіть допомогти, але якщо триває довго, забирає сон і здоров'я.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:fdd05cdd366138adc755d6c3fa721c41e8f0c581328684ba393e8fdb97afba77"
+      }
+    },
+    {
+      "id": "gx-t-privacy",
+      "level": "B2.1",
+      "word_fi": "yksityisyys",
+      "word_uk": "приватність",
+      "accept_fi": [
+        "yksityisyydensuoja",
+        "tietosuoja"
+      ],
+      "avoid": [
+        "salainen",
+        "tieto",
+        "oma"
+      ],
+      "model_fi": "Se tarkoittaa, että päätät itse, mitä kerrot itsestäsi muille ja mitä et. Netissä sen suojaaminen on vaikeaa, koska jokaisesta klikkauksesta jää jälki.",
+      "model_uk": "Це означає, що ти вирішуєш, що розповідати про себе іншим, а що ні. В інтернеті її важко захистити, бо кожен клік лишає слід.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:562ea31507a4067e8f10b872cbd61d6825435760abb153b6475de8db4c689404"
+      }
+    },
+    {
+      "id": "gx-t-responsibility",
+      "level": "B2.1",
+      "word_fi": "vastuu",
+      "word_uk": "відповідальність",
+      "accept_fi": [],
+      "avoid": [
+        "vastata",
+        "velvollisuus",
+        "syy"
+      ],
+      "model_fi": "Kun se on sinulla, huolehdit siitä, että asiat hoituvat, ja jos jokin menee pieleen, et piiloudu muiden selän taakse. Vanhemmilla se koskee lapsia ja esihenkilöllä koko työryhmää.",
+      "model_uk": "Коли вона на тобі, ти дбаєш, щоб усе було зроблено, а якщо щось іде не так, не ховаєшся за чужими спинами. У батьків вона стосується дітей, а в керівника — всієї групи.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:9905fe7fdc7eb0c0e0083cceae02f68306a99f96a87b8783cac548fd163678e7"
+      }
+    }
+  ]
+}

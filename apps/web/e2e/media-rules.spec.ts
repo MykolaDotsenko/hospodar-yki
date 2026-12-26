@@ -440,6 +440,27 @@ test("media rules · dictionary word by ear: quiet until started, no text and no
   expect(await rate(page)).toBe(0.5);
 });
 
+test("media rules · games: what a game says is quiet until started and goes back to 1× before the answer; every clue is there to hear again beside its text after it", async ({ page }) => {
+  await page.goto("./");
+  await openTile(page, "nav-games");
+  await page.getByTestId("games-riddle").locator("summary").click();
+  await page.getByTestId("games-riddle").locator("[data-opens]").first().click();
+  await expect(page.getByRole("heading", { level: 1, name: "Підказка 1 з 3" })).toBeFocused();
+  await expect(page.locator("audio")).toHaveCount(1);
+  await expect(page.locator("audio")).toHaveAttribute("data-media-context", "learn-task");
+  expect(await quiet(page)).toBe(true);
+  expect(await noBrowserSpeedMenu(page)).toBe(true);
+  await slowDownOutsideApp(page);
+  await expect.poll(() => rate(page)).toBe(1);
+  for (const n of [2, 3]) { await page.getByRole("button", { name: "Ще підказка" }).click(); await expect(page.getByRole("heading", { level: 1, name: `Підказка ${n} з 3` })).toBeFocused(); }
+  expect(await quiet(page)).toBe(true);
+  await page.getByRole("button", { name: "Показати слово" }).click();
+  await expect(page.locator("audio")).toHaveAttribute("data-media-context", "learn-after");
+  await expect(page.getByRole("button", { name: /^Речення \d$/ })).toHaveCount(3);
+  await expect(page.locator("main")).toContainText("Голос синтезовано");
+  expect(await quiet(page)).toBe(true);
+});
+
 test("media rules · whole sentences and the base check: no recording before the own answer, then the sentence beside its key; a word by ear is quiet until started, has no way on before it sounds and goes back to 1× until every answer is given", async ({ page }) => {
   await page.goto("./");
   await openTile(page, "nav-sentences");

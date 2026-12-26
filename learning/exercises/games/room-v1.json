@@ -1,0 +1,536 @@
+{
+  "schema_version": "1.0.0",
+  "language": "fi",
+  "explanation_language": "uk",
+  "rights": "original",
+  "about_uk": "«Кімната»: put — покласти речі за почутими проханнями, tell — сказати фінською, що куди покласти, щоб кімната стала такою, як на малюнку.",
+  "rooms": [
+    {
+      "id": "gr-p1",
+      "level": "A1.3",
+      "kind": "put",
+      "title_uk": "Прибирання",
+      "intro_uk": "Три речі — три місця.",
+      "start": {
+        "lamppu": "rug-on",
+        "kirja": "sofa-on",
+        "kissa": "bed-on"
+      },
+      "steps": [
+        {
+          "fi": "Laita kirja pöydälle.",
+          "uk": "Поклади книжку на стіл.",
+          "thing": "kirja",
+          "to": "table-on"
+        },
+        {
+          "fi": "Laita lamppu hyllylle.",
+          "uk": "Постав лампу на полицю.",
+          "thing": "lamppu",
+          "to": "shelf-on"
+        },
+        {
+          "fi": "Laita kissa sohvalle.",
+          "uk": "Посади кота на диван.",
+          "thing": "kissa",
+          "to": "sofa-on"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:b1673e28fb9a5fceca18ab3499108c382d374ef1c82ebcb7ff627c0eb7c458ef"
+      }
+    },
+    {
+      "id": "gr-p2",
+      "level": "A2.1",
+      "kind": "put",
+      "title_uk": "Під, перед, біля",
+      "intro_uk": "Тут важливі маленькі слова після предмета.",
+      "start": {
+        "pallo": "table-on",
+        "laukku": "bed-on",
+        "kukka": "rug-on"
+      },
+      "steps": [
+        {
+          "fi": "Pane pallo sängyn alle.",
+          "uk": "Поклади м'яч під ліжко.",
+          "thing": "pallo",
+          "to": "bed-under"
+        },
+        {
+          "fi": "Laita laukku oven eteen.",
+          "uk": "Постав сумку перед дверима.",
+          "thing": "laukku",
+          "to": "door-front"
+        },
+        {
+          "fi": "Siirrä kukka sohvan viereen.",
+          "uk": "Перестав квітку до дивана.",
+          "thing": "kukka",
+          "to": "sofa-beside"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:c9bd906807452b58cab07d144bf714d9c4be8bc32a0c0cdc2d919834f14fc197"
+      }
+    },
+    {
+      "id": "gr-p3",
+      "level": "A2.2",
+      "kind": "put",
+      "title_uk": "Звідки й куди",
+      "intro_uk": "У реченні може бути два місця: звідки взяти й куди покласти.",
+      "start": {
+        "laukku": "door-front",
+        "kissa": "table-on",
+        "kukka": "shelf-on"
+      },
+      "steps": [
+        {
+          "fi": "Vie laukku kaappiin.",
+          "uk": "Віднеси сумку в шафу.",
+          "thing": "laukku",
+          "to": "closet-in"
+        },
+        {
+          "fi": "Nosta kissa pois pöydältä ja laita se matolle.",
+          "uk": "Зніми кота зі столу й посади на килим.",
+          "thing": "kissa",
+          "to": "rug-on"
+        },
+        {
+          "fi": "Ota kukka hyllyltä ja vie se ikkunalaudalle.",
+          "uk": "Візьми квітку з полиці й віднеси на підвіконня.",
+          "thing": "kukka",
+          "to": "window-on"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:7e5af8cde3ce5fda87a01c272c377614364a640c660ae092c2e250d9d2eadc6b"
+      }
+    },
+    {
+      "id": "gr-p4",
+      "level": "A2.2",
+      "kind": "put",
+      "title_uk": "Де річ зараз",
+      "intro_uk": "Спершу скажуть, де річ є, а потім — де їй бути.",
+      "start": {
+        "kello": "table-under",
+        "kirja": "bed-on",
+        "pallo": "sofa-on"
+      },
+      "steps": [
+        {
+          "fi": "Kello on pöydän alla. Nosta se hyllylle.",
+          "uk": "Годинник під столом. Постав його на полицю.",
+          "thing": "kello",
+          "to": "shelf-on"
+        },
+        {
+          "fi": "Kirja on nyt sängyllä, mutta sen paikka on pöydällä.",
+          "uk": "Книжка зараз на ліжку, але її місце на столі.",
+          "thing": "kirja",
+          "to": "table-on"
+        },
+        {
+          "fi": "Pallo ei saa olla sohvalla. Laita se kaappiin.",
+          "uk": "М'ячу не місце на дивані. Поклади його в шафу.",
+          "thing": "pallo",
+          "to": "closet-in"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:9eaa673857ca7dfcc33d66d962a9d5db2b432d27cd57b55626912b66da4e96a4"
+      }
+    },
+    {
+      "id": "gr-p5",
+      "level": "B1",
+      "kind": "put",
+      "title_uk": "Котра з двох",
+      "intro_uk": "Однакових речей по дві: слухай, про котру мова.",
+      "start": {
+        "kirja": "sofa-on",
+        "kirja2": "bed-under",
+        "lamppu": "table-on",
+        "lamppu2": "rug-on"
+      },
+      "steps": [
+        {
+          "fi": "Siirrä sohvalla oleva kirja hyllylle.",
+          "uk": "Переклади на полицю книжку, що лежить на дивані.",
+          "thing": "kirja",
+          "to": "shelf-on"
+        },
+        {
+          "fi": "Se kirja, joka on sängyn alla, kuuluu kaappiin.",
+          "uk": "Книжці, що під ліжком, місце в шафі.",
+          "thing": "kirja2",
+          "to": "closet-in"
+        },
+        {
+          "fi": "Matolla oleva lamppu näyttäisi paremmalta pöydän vieressä.",
+          "uk": "Лампа, що на килимі, краще виглядала б біля столу.",
+          "thing": "lamppu2",
+          "to": "table-beside"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:8af72c4d35932ef5c33f866203388a3386e5fef274879023d744f1964a9121fc"
+      }
+    },
+    {
+      "id": "gr-p6",
+      "level": "B1",
+      "kind": "put",
+      "title_uk": "Не чіпай зайвого",
+      "intro_uk": "Одну річ чіпати не треба.",
+      "start": {
+        "kissa": "bed-on",
+        "laukku": "door-front",
+        "kello": "shelf-on",
+        "kukka": "table-under"
+      },
+      "steps": [
+        {
+          "fi": "Kissa ei saa nukkua sängyllä. Vie se sohvan viereen.",
+          "uk": "Котові не можна спати на ліжку. Перенеси його до дивана.",
+          "thing": "kissa",
+          "to": "sofa-beside"
+        },
+        {
+          "fi": "Nyt sängyllä on tilaa, joten laita laukku siihen.",
+          "uk": "Тепер на ліжку є місце, тож поклади туди сумку.",
+          "thing": "laukku",
+          "to": "bed-on"
+        },
+        {
+          "fi": "Kelloon ei tarvitse koskea, mutta kukka pitäisi saada ikkunalaudalle.",
+          "uk": "Годинника чіпати не треба, а от квітку варто поставити на підвіконня.",
+          "thing": "kukka",
+          "to": "window-on"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:eece578cb8a38f10624c6f4980a5ea42b8e3175caf6f08f7bf47444c480369cf"
+      }
+    },
+    {
+      "id": "gr-p7",
+      "level": "B1+",
+      "kind": "put",
+      "title_uk": "Здогадайся",
+      "intro_uk": "Місце не завжди названо прямо.",
+      "start": {
+        "kirja": "closet-on",
+        "kirja2": "sofa-front",
+        "pallo": "rug-on",
+        "pallo2": "door-front"
+      },
+      "steps": [
+        {
+          "fi": "Ovesta ei pääse kulkemaan, koska pallo on tiellä. Vie se sohvalle.",
+          "uk": "Крізь двері не пройти, бо заважає м'яч. Віднеси його на диван.",
+          "thing": "pallo2",
+          "to": "sofa-on"
+        },
+        {
+          "fi": "Matolle jäänyt pallo kuuluu sinne, missä vaatteetkin ovat.",
+          "uk": "М'ячу, що лишився на килимі, місце там, де й одяг.",
+          "thing": "pallo",
+          "to": "closet-in"
+        },
+        {
+          "fi": "Sohvan edessä oleva kirja jää helposti jalkoihin. Nosta se paikkaan, jossa kirjoja yleensä säilytetään.",
+          "uk": "На книжку перед диваном легко наступити. Поклади її туди, де зазвичай стоять книжки.",
+          "thing": "kirja2",
+          "to": "shelf-on"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:60a3ef735ade1a077160df2e7de42c4c41442bf9615703038adf943477d7c33d"
+      }
+    },
+    {
+      "id": "gr-p8",
+      "level": "B2.1",
+      "kind": "put",
+      "title_uk": "Між рядками",
+      "intro_uk": "Прохання сховане в поясненні.",
+      "start": {
+        "lamppu": "shelf-on",
+        "laukku": "door-front",
+        "kukka": "closet-in",
+        "kissa": "sofa-on"
+      },
+      "steps": [
+        {
+          "fi": "Vaikka lamppu näyttää hyllyllä hyvältä, siitä olisi enemmän hyötyä pöydällä.",
+          "uk": "Хоч лампа й гарна на полиці, на столі з неї було б більше користі.",
+          "thing": "lamppu",
+          "to": "table-on"
+        },
+        {
+          "fi": "Laukkuun kompastuu jokainen, joka tulee sisään, joten nosta se kaapin päälle.",
+          "uk": "Через сумку перечепиться кожен, хто заходить, тож поклади її на шафу.",
+          "thing": "laukku",
+          "to": "closet-on"
+        },
+        {
+          "fi": "Kukka ei viihdy pimeässä. Vie se sinne, missä on eniten valoa.",
+          "uk": "Квітці погано в темряві. Віднеси її туди, де найбільше світла.",
+          "thing": "kukka",
+          "to": "window-on"
+        },
+        {
+          "fi": "Kissa haluaisi sängylle, mutta sen täytyy tyytyä mattoon.",
+          "uk": "Кіт хотів би на ліжко, але мусить задовольнитися килимом.",
+          "thing": "kissa",
+          "to": "rug-on"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:6cc27b0eed2b81ee0fa67b17cbc518690bdc97ee4608ba260a466e2942279a89"
+      }
+    },
+    {
+      "id": "gr-t1",
+      "level": "A1.3",
+      "kind": "tell",
+      "title_uk": "На стіл і на полицю",
+      "intro_uk": "Дві речі не на своїх місцях.",
+      "start": {
+        "kirja": "rug-on",
+        "lamppu": "sofa-on"
+      },
+      "target": {
+        "kirja": "table-on",
+        "lamppu": "shelf-on"
+      },
+      "model_fi": [
+        "Laita kirja pöydälle.",
+        "Laita lamppu hyllylle."
+      ],
+      "hint_uk": "Куди: pöydälle, hyllylle. Де: pöydällä, hyllyllä.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:244aa9bb37a9f4f82b577cf72b58a349a31a86177cf50804a91fefb69969bbb7"
+      }
+    },
+    {
+      "id": "gr-t2",
+      "level": "A2.1",
+      "kind": "tell",
+      "title_uk": "Під і перед",
+      "intro_uk": "Тут потрібні слова alle й eteen.",
+      "start": {
+        "pallo": "sofa-on",
+        "laukku": "table-on"
+      },
+      "target": {
+        "pallo": "bed-under",
+        "laukku": "door-front"
+      },
+      "model_fi": [
+        "Laita pallo sängyn alle.",
+        "Vie laukku oven eteen."
+      ],
+      "hint_uk": "Перед alle, eteen, viereen стоїть genetiivi: sängyn alle.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:41f23424306ea7ab2ac116cb4069ed8d27265d117a0b22ad31def8078bc6b7ab"
+      }
+    },
+    {
+      "id": "gr-t3",
+      "level": "A2.1",
+      "kind": "tell",
+      "title_uk": "Кожному своє місце",
+      "intro_uk": "Кіт, квітка й книжка чекають на твої слова.",
+      "start": {
+        "kissa": "table-on",
+        "kukka": "bed-on",
+        "kirja": "sofa-front"
+      },
+      "target": {
+        "kissa": "rug-on",
+        "kukka": "window-on",
+        "kirja": "closet-in"
+      },
+      "model_fi": [
+        "Laita kissa matolle.",
+        "Vie kukka ikkunalaudalle.",
+        "Laita kirja kaappiin."
+      ],
+      "hint_uk": "Усередину — kaappiin, на поверхню — matolle.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:aa6c521dbe2ab963da114c36a24c8d0721a47cb9d3a8cac8d30b407444079a1f"
+      }
+    },
+    {
+      "id": "gr-t4",
+      "level": "A2.2",
+      "kind": "tell",
+      "title_uk": "У шафу й на шафу",
+      "intro_uk": "Два місця схожі, а слова різні.",
+      "start": {
+        "kello": "rug-on",
+        "laukku": "bed-on",
+        "pallo": "shelf-on"
+      },
+      "target": {
+        "kello": "closet-on",
+        "laukku": "closet-in",
+        "pallo": "table-under"
+      },
+      "model_fi": [
+        "Nosta kello kaapin päälle.",
+        "Laita laukku kaappiin.",
+        "Pane pallo pöydän alle."
+      ],
+      "hint_uk": "Можна сказати все одним реченням: Laita laukku kaappiin ja pallo pöydän alle.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:8198e7f3559c10c66e002e0ca68d3aaeb4d3bb12ac06e92700bd469622bf8c4d"
+      }
+    },
+    {
+      "id": "gr-t5",
+      "level": "B1",
+      "kind": "tell",
+      "title_uk": "Помінятися місцями",
+      "intro_uk": "На одному місці стоїть одна річ. Що робити спершу?",
+      "start": {
+        "kirja": "table-on",
+        "lamppu": "shelf-on"
+      },
+      "target": {
+        "kirja": "shelf-on",
+        "lamppu": "table-on"
+      },
+      "model_fi": [
+        "Laita kirja ensin matolle.",
+        "Siirrä lamppu pöydälle.",
+        "Laita sitten kirja hyllylle."
+      ],
+      "hint_uk": "Порядок дій: ensin, sitten, lopuksi.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:4bd32553b949b40d0b1eec0846d994970858e7cf8b66574023a0ddf55d8e6299"
+      }
+    },
+    {
+      "id": "gr-t6",
+      "level": "B1",
+      "kind": "tell",
+      "title_uk": "Між ліжком і столом",
+      "intro_uk": "Одне місце спершу треба звільнити.",
+      "start": {
+        "kissa": "sofa-beside",
+        "kukka": "between",
+        "laukku": "bed-under"
+      },
+      "target": {
+        "kissa": "between",
+        "kukka": "table-beside",
+        "laukku": "sofa-front"
+      },
+      "model_fi": [
+        "Siirrä kukka pöydän viereen.",
+        "Vie kissa sängyn ja pöydän väliin.",
+        "Laita laukku sohvan eteen."
+      ],
+      "hint_uk": "Між двома предметами: sängyn ja pöydän väliin.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:5a3145d7d569d570e524fcbc49bb1c9e54f989afe5b494b25c45c29d97813b6f"
+      }
+    },
+    {
+      "id": "gr-t7",
+      "level": "B1+",
+      "kind": "tell",
+      "title_uk": "Ввічливе прохання",
+      "intro_uk": "Чотири речі, і порядок важливий. Спробуй просити ввічливо.",
+      "start": {
+        "kirja": "bed-on",
+        "pallo": "sofa-on",
+        "kello": "rug-on",
+        "lamppu": "door-front"
+      },
+      "target": {
+        "kirja": "sofa-on",
+        "pallo": "rug-on",
+        "kello": "window-on",
+        "lamppu": "bed-on"
+      },
+      "model_fi": [
+        "Voisitko siirtää kellon ikkunalaudalle?",
+        "Voisitko sitten laittaa pallon matolle?",
+        "Laita kirja sohvalle ja lamppu sängylle, kiitos."
+      ],
+      "hint_uk": "Після voisitko річ стоїть у genetiivi: siirtää kellon.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:6672483f655104202e888c90b6f88152843c8d48d3ab62411e8f199503d30647"
+      }
+    },
+    {
+      "id": "gr-t8",
+      "level": "B1+",
+      "kind": "tell",
+      "title_uk": "Коло з трьох",
+      "intro_uk": "Три речі стоять кожна на місці іншої. Спробуй обійтися п'ятьма ходами.",
+      "start": {
+        "kissa": "bed-on",
+        "laukku": "sofa-on",
+        "kukka": "door-front",
+        "kirja": "closet-in"
+      },
+      "target": {
+        "kissa": "sofa-on",
+        "laukku": "door-front",
+        "kukka": "bed-on",
+        "kirja": "closet-on"
+      },
+      "model_fi": [
+        "Vie kukka ensin matolle.",
+        "Siirrä laukku oven eteen ja kissa sohvalle.",
+        "Laita sitten kukka sängylle.",
+        "Nosta lopuksi kirja kaapin päälle."
+      ],
+      "hint_uk": "Звільни одне місце, і коло розімкнеться.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-pelit",
+        "content_hash": "sha256:843f909b92764da35b26760d2a3420239585c747f3b27aaf08c736959ea1303e"
+      }
+    }
+  ]
+}

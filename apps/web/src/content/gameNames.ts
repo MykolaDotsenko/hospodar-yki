@@ -1,0 +1,11 @@
+/** The names of «Ігри» (rule-index-plugin.ts): enough for the learning page and an unfinished game. The tasks load with their own screen. */
+import trips from "virtual:game-trip-index";
+import rooms from "virtual:game-room-index";
+import puzzles from "virtual:game-puzzle-index";
+import riddles from "virtual:game-riddle-index";
+import words from "virtual:game-word-index";
+import { learnerPool } from "./release.ts";
+
+export interface GameName { id: string; level: string; title_uk?: string; word_uk?: string }
+export const gameNames: readonly GameName[] = learnerPool([...trips, ...rooms, ...puzzles, ...riddles, ...words]);
+export const gameTitle = (id: string): string | null => { const n = gameNames.find(g => g.id === id); return id.startsWith("gc-") ? n?.title_uk ?? "Нова дорога" : id.startsWith("gr-") ? n?.title_uk ?? "Нова кімната" : n?.title_uk ?? (id.startsWith("gx-r-") ? "Відгадай слово" : id.startsWith("gx-t-") ? "Поясни слово" : null); };

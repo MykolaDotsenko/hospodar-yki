@@ -22999,6 +22999,399 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-26-pelit",
+      "checked_at": "2026-12-26",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-26",
+      "scope": [
+        "finnish",
+        "answer_keys",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-26-pelit.md",
+      "not_checked_uk": "Після останніх правок тексти ще раз прочитав лише автор змін. Українські переклади речень для нових завдань виправлено після роботи редакторів. Словників у мережі редактори не відкривали; записи слухав розпізнавач мовлення, а не людина.",
+      "files": [
+        "learning/exercises/games/courier-v1.json",
+        "learning/exercises/games/room-v1.json",
+        "learning/exercises/games/who-is-who-v1.json",
+        "learning/exercises/games/words-told-v1.json",
+        "learning/exercises/games/game-lines-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/games/courier-v1.json",
+          "id": "gc-f1"
+        },
+        {
+          "file": "learning/exercises/games/courier-v1.json",
+          "id": "gc-f2"
+        },
+        {
+          "file": "learning/exercises/games/courier-v1.json",
+          "id": "gc-f3"
+        },
+        {
+          "file": "learning/exercises/games/courier-v1.json",
+          "id": "gc-f4"
+        },
+        {
+          "file": "learning/exercises/games/courier-v1.json",
+          "id": "gc-f5"
+        },
+        {
+          "file": "learning/exercises/games/courier-v1.json",
+          "id": "gc-f6"
+        },
+        {
+          "file": "learning/exercises/games/courier-v1.json",
+          "id": "gc-f7"
+        },
+        {
+          "file": "learning/exercises/games/courier-v1.json",
+          "id": "gc-f8"
+        },
+        {
+          "file": "learning/exercises/games/courier-v1.json",
+          "id": "gc-g1"
+        },
+        {
+          "file": "learning/exercises/games/courier-v1.json",
+          "id": "gc-g2"
+        },
+        {
+          "file": "learning/exercises/games/courier-v1.json",
+          "id": "gc-g3"
+        },
+        {
+          "file": "learning/exercises/games/courier-v1.json",
+          "id": "gc-g4"
+        },
+        {
+          "file": "learning/exercises/games/courier-v1.json",
+          "id": "gc-g5"
+        },
+        {
+          "file": "learning/exercises/games/courier-v1.json",
+          "id": "gc-g6"
+        },
+        {
+          "file": "learning/exercises/games/courier-v1.json",
+          "id": "gc-g7"
+        },
+        {
+          "file": "learning/exercises/games/courier-v1.json",
+          "id": "gc-g8"
+        },
+        {
+          "file": "learning/exercises/games/room-v1.json",
+          "id": "gr-p1"
+        },
+        {
+          "file": "learning/exercises/games/room-v1.json",
+          "id": "gr-p2"
+        },
+        {
+          "file": "learning/exercises/games/room-v1.json",
+          "id": "gr-p3"
+        },
+        {
+          "file": "learning/exercises/games/room-v1.json",
+          "id": "gr-p4"
+        },
+        {
+          "file": "learning/exercises/games/room-v1.json",
+          "id": "gr-p5"
+        },
+        {
+          "file": "learning/exercises/games/room-v1.json",
+          "id": "gr-p6"
+        },
+        {
+          "file": "learning/exercises/games/room-v1.json",
+          "id": "gr-p7"
+        },
+        {
+          "file": "learning/exercises/games/room-v1.json",
+          "id": "gr-p8"
+        },
+        {
+          "file": "learning/exercises/games/room-v1.json",
+          "id": "gr-t1"
+        },
+        {
+          "file": "learning/exercises/games/room-v1.json",
+          "id": "gr-t2"
+        },
+        {
+          "file": "learning/exercises/games/room-v1.json",
+          "id": "gr-t3"
+        },
+        {
+          "file": "learning/exercises/games/room-v1.json",
+          "id": "gr-t4"
+        },
+        {
+          "file": "learning/exercises/games/room-v1.json",
+          "id": "gr-t5"
+        },
+        {
+          "file": "learning/exercises/games/room-v1.json",
+          "id": "gr-t6"
+        },
+        {
+          "file": "learning/exercises/games/room-v1.json",
+          "id": "gr-t7"
+        },
+        {
+          "file": "learning/exercises/games/room-v1.json",
+          "id": "gr-t8"
+        },
+        {
+          "file": "learning/exercises/games/who-is-who-v1.json",
+          "id": "gp-1"
+        },
+        {
+          "file": "learning/exercises/games/who-is-who-v1.json",
+          "id": "gp-2"
+        },
+        {
+          "file": "learning/exercises/games/who-is-who-v1.json",
+          "id": "gp-3"
+        },
+        {
+          "file": "learning/exercises/games/who-is-who-v1.json",
+          "id": "gp-4"
+        },
+        {
+          "file": "learning/exercises/games/who-is-who-v1.json",
+          "id": "gp-5"
+        },
+        {
+          "file": "learning/exercises/games/who-is-who-v1.json",
+          "id": "gp-6"
+        },
+        {
+          "file": "learning/exercises/games/who-is-who-v1.json",
+          "id": "gp-7"
+        },
+        {
+          "file": "learning/exercises/games/who-is-who-v1.json",
+          "id": "gp-8"
+        },
+        {
+          "file": "learning/exercises/games/who-is-who-v1.json",
+          "id": "gp-9"
+        },
+        {
+          "file": "learning/exercises/games/who-is-who-v1.json",
+          "id": "gp-10"
+        },
+        {
+          "file": "learning/exercises/games/words-told-v1.json",
+          "id": "gx-r-key"
+        },
+        {
+          "file": "learning/exercises/games/words-told-v1.json",
+          "id": "gx-r-snow"
+        },
+        {
+          "file": "learning/exercises/games/words-told-v1.json",
+          "id": "gx-r-train"
+        },
+        {
+          "file": "learning/exercises/games/words-told-v1.json",
+          "id": "gx-r-fridge"
+        },
+        {
+          "file": "learning/exercises/games/words-told-v1.json",
+          "id": "gx-r-bread"
+        },
+        {
+          "file": "learning/exercises/games/words-told-v1.json",
+          "id": "gx-r-doctor"
+        },
+        {
+          "file": "learning/exercises/games/words-told-v1.json",
+          "id": "gx-r-library"
+        },
+        {
+          "file": "learning/exercises/games/words-told-v1.json",
+          "id": "gx-r-glasses"
+        },
+        {
+          "file": "learning/exercises/games/words-told-v1.json",
+          "id": "gx-r-toothbrush"
+        },
+        {
+          "file": "learning/exercises/games/words-told-v1.json",
+          "id": "gx-r-neighbour"
+        },
+        {
+          "file": "learning/exercises/games/words-told-v1.json",
+          "id": "gx-r-holiday"
+        },
+        {
+          "file": "learning/exercises/games/words-told-v1.json",
+          "id": "gx-r-receipt"
+        },
+        {
+          "file": "learning/exercises/games/words-told-v1.json",
+          "id": "gx-r-rent"
+        },
+        {
+          "file": "learning/exercises/games/words-told-v1.json",
+          "id": "gx-r-licence"
+        },
+        {
+          "file": "learning/exercises/games/words-told-v1.json",
+          "id": "gx-r-queue-number"
+        },
+        {
+          "file": "learning/exercises/games/words-told-v1.json",
+          "id": "gx-r-discount"
+        },
+        {
+          "file": "learning/exercises/games/words-told-v1.json",
+          "id": "gx-r-salary"
+        },
+        {
+          "file": "learning/exercises/games/words-told-v1.json",
+          "id": "gx-r-interview"
+        },
+        {
+          "file": "learning/exercises/games/words-told-v1.json",
+          "id": "gx-r-recycling"
+        },
+        {
+          "file": "learning/exercises/games/words-told-v1.json",
+          "id": "gx-r-hurry"
+        },
+        {
+          "file": "learning/exercises/games/words-told-v1.json",
+          "id": "gx-r-promise"
+        },
+        {
+          "file": "learning/exercises/games/words-told-v1.json",
+          "id": "gx-r-envy"
+        },
+        {
+          "file": "learning/exercises/games/words-told-v1.json",
+          "id": "gx-r-trust"
+        },
+        {
+          "file": "learning/exercises/games/words-told-v1.json",
+          "id": "gx-r-prejudice"
+        },
+        {
+          "file": "learning/exercises/games/words-told-v1.json",
+          "id": "gx-t-coffee"
+        },
+        {
+          "file": "learning/exercises/games/words-told-v1.json",
+          "id": "gx-t-summer"
+        },
+        {
+          "file": "learning/exercises/games/words-told-v1.json",
+          "id": "gx-t-umbrella"
+        },
+        {
+          "file": "learning/exercises/games/words-told-v1.json",
+          "id": "gx-t-sauna"
+        },
+        {
+          "file": "learning/exercises/games/words-told-v1.json",
+          "id": "gx-t-bicycle"
+        },
+        {
+          "file": "learning/exercises/games/words-told-v1.json",
+          "id": "gx-t-school"
+        },
+        {
+          "file": "learning/exercises/games/words-told-v1.json",
+          "id": "gx-t-restaurant"
+        },
+        {
+          "file": "learning/exercises/games/words-told-v1.json",
+          "id": "gx-t-lift"
+        },
+        {
+          "file": "learning/exercises/games/words-told-v1.json",
+          "id": "gx-t-plane"
+        },
+        {
+          "file": "learning/exercises/games/words-told-v1.json",
+          "id": "gx-t-wallet"
+        },
+        {
+          "file": "learning/exercises/games/words-told-v1.json",
+          "id": "gx-t-fever"
+        },
+        {
+          "file": "learning/exercises/games/words-told-v1.json",
+          "id": "gx-t-recipe"
+        },
+        {
+          "file": "learning/exercises/games/words-told-v1.json",
+          "id": "gx-t-meeting"
+        },
+        {
+          "file": "learning/exercises/games/words-told-v1.json",
+          "id": "gx-t-insurance"
+        },
+        {
+          "file": "learning/exercises/games/words-told-v1.json",
+          "id": "gx-t-flea-market"
+        },
+        {
+          "file": "learning/exercises/games/words-told-v1.json",
+          "id": "gx-t-rush-hour"
+        },
+        {
+          "file": "learning/exercises/games/words-told-v1.json",
+          "id": "gx-t-warranty"
+        },
+        {
+          "file": "learning/exercises/games/words-told-v1.json",
+          "id": "gx-t-bill"
+        },
+        {
+          "file": "learning/exercises/games/words-told-v1.json",
+          "id": "gx-t-contract"
+        },
+        {
+          "file": "learning/exercises/games/words-told-v1.json",
+          "id": "gx-t-environment"
+        },
+        {
+          "file": "learning/exercises/games/words-told-v1.json",
+          "id": "gx-t-equality"
+        },
+        {
+          "file": "learning/exercises/games/words-told-v1.json",
+          "id": "gx-t-stress"
+        },
+        {
+          "file": "learning/exercises/games/words-told-v1.json",
+          "id": "gx-t-privacy"
+        },
+        {
+          "file": "learning/exercises/games/words-told-v1.json",
+          "id": "gx-t-responsibility"
+        },
+        {
+          "file": "learning/exercises/games/game-lines-v1.json",
+          "id": "gl-courier"
+        },
+        {
+          "file": "learning/exercises/games/game-lines-v1.json",
+          "id": "gl-room"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

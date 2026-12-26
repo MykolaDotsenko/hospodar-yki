@@ -1078,3 +1078,57 @@ h1:has(+ .task-kind) { margin-bottom: var(--space-xs); }
 .path-lead p { margin: 0 0 var(--space-xs); }
 .rule-table { font-size: 1rem; }
 .rule-table td, .rule-table th { overflow-wrap: break-word; }
+
+/* ---- «Ігри»: a town and a room drawn with lines; the state of a place is also a sign and words, never colour alone ---- */
+.game-board { display: block; width: 100%; max-width: 30rem; height: auto; margin: var(--space-base) 0; border: 1px solid var(--stroke); background: var(--white); color: var(--ink); }
+.game-board.room { max-width: 25rem; }
+.game-board [role="button"] { cursor: pointer; }
+.game-board [role="button"]:focus { outline: none; }
+.game-board [role="button"]:focus-visible > rect { stroke: var(--navy); stroke-width: 4; }
+.game-board path { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.game-board .street { fill: var(--surface-subtle); }
+.house > rect { fill: var(--white); stroke: var(--input-border); stroke-width: 1; }
+.house text { font-family: inherit; font-size: 12.5px; font-weight: 700; fill: var(--ink); }
+.house .sign { color: var(--muted); }
+.house[role="button"]:hover > rect { fill: var(--learn-tint); }
+.house[data-chosen="yes"] > rect { fill: var(--learn-tint); stroke: var(--navy); stroke-width: 3; }
+.house[data-state="goal"] > rect { stroke: var(--forest); stroke-width: 3; }
+.house[data-state="wrong"] > rect { stroke: var(--red); stroke-width: 2; stroke-dasharray: 5 4; }
+.house .mark { fill: none; stroke: currentColor; stroke-width: 2.5; }
+.house[data-state="goal"] .mark { stroke: var(--forest); }
+.house[data-state="wrong"] .mark { stroke: var(--red); }
+.game-board .closed { color: var(--red); }
+.game-board .closed rect { fill: var(--error-tint); stroke: currentColor; stroke-width: 1; }
+.game-board .way { fill: none; stroke: var(--forest); stroke-width: 4; stroke-linejoin: round; stroke-dasharray: 2 7; stroke-linecap: round; }
+.courier circle { fill: var(--navy); }
+.game-board .courier path { fill: var(--white); stroke: none; }
+.room .wall { fill: var(--surface-subtle); }
+.room .line, .room .furniture { color: var(--input-border); }
+.spot > rect { fill: none; stroke: none; }
+.spot[data-on="yes"] > rect { fill: var(--learn-tint); stroke: var(--forest); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.spot[data-on="yes"]:hover > rect { stroke-width: 3; }
+.spot[data-chosen="yes"] > rect { stroke: var(--navy); stroke-width: 3; stroke-dasharray: none; }
+.thing > rect { fill: var(--white); stroke: var(--input-border); stroke-width: 1; }
+.thing[data-held="yes"] > rect { fill: var(--learn-tint); stroke: var(--navy); stroke-width: 3; }
+.thing[data-moved="yes"] > rect { stroke: var(--forest); stroke-width: 3; }
+.game-board .goal-way { stroke: var(--navy); stroke-width: 2.5; pointer-events: none; }
+.game-lines { margin: var(--space-md) 0; padding-left: 1.6em; }
+.game-lines > li + li { margin-top: var(--space-sm); }
+.game-lines [lang="fi"] { font-size: 1.1rem; }
+.game-lines > li[data-broken="yes"] { background: var(--warn-tint); outline: 4px solid var(--warn-tint); }
+.game-choice { min-height: 1.6em; margin: 0 0 var(--space-sm); }
+.game-ask > p { margin: var(--space-sm) 0 0; }
+.game-people { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 0 var(--space-lg); margin: var(--space-base) 0; }
+.game-people fieldset { border: 0; border-top: 1px solid var(--stroke); margin: 0; padding: var(--space-sm) 0; min-width: 0; }
+.game-people legend { font-weight: 700; padding: 0 var(--space-sm) 0 0; }
+.game-people label { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); align-items: center; gap: var(--space-sm); margin-top: var(--space-xs); }
+.game-people select, .game-new select { min-height: 44px; padding: 0 var(--space-sm); border: 1.5px solid var(--input-border); background: var(--white); color: var(--ink); font: inherit; }
+.game-people select { width: 100%; min-width: 0; }
+.game details.why { margin-top: var(--space-base); }
+.game-town { margin: var(--space-lg) 0; }
+.game-town figcaption { color: var(--muted); }
+.game-windows { display: block; width: 100%; max-width: 24rem; height: auto; }
+.game-windows .roof { fill: none; stroke: var(--input-border); stroke-width: 1.5; stroke-linejoin: round; }
+.game-windows rect { fill: none; stroke: var(--input-border); stroke-width: 1; }
+.game-windows rect[data-lit="yes"] { fill: var(--forest); stroke: var(--forest); }
+.game-new { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-md); margin: var(--space-sm) 0; }

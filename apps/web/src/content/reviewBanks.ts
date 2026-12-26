@@ -17,6 +17,11 @@ import placeCases from "../../../../learning/exercises/b1/grammar/place-cases-v1
 import government from "../../../../learning/exercises/b1/grammar/verb-government-v1.json";
 import grammarPath from "../../../../learning/exercises/grammar/path/grammar-path-v1.json";
 import wholeSentences from "../../../../learning/exercises/grammar/sentences/whole-sentences-v1.json";
+import courierGames from "../../../../learning/exercises/games/courier-v1.json";
+import roomGames from "../../../../learning/exercises/games/room-v1.json";
+import puzzleGames from "../../../../learning/exercises/games/who-is-who-v1.json";
+import gameLines from "../../../../learning/exercises/games/game-lines-v1.json";
+import toldGames from "../../../../learning/exercises/games/words-told-v1.json";
 import baseCheck from "../../../../learning/exercises/grammar/sentences/base-check-v1.json";
 import stemForms from "../../../../learning/exercises/b1/grammar/stem-forms-v1.json";
 import soundLength from "../../../../learning/exercises/b1/listening/sound-length-v1.json";
@@ -97,7 +102,7 @@ import audioVisual from "../../../../learning/exercises/a1/audio-visual/lessons.
 import peerPrompts from "../../../../learning/exercises/b1/high-yield/peer-review-prompts-v1.json";
 
 type Json = Record<string, unknown>;
-export type WalkScreen = "mission" | "rules" | "sentences" | "base" | "r08" | "input" | "stem" | "link" | "parts" | "discovery" | "sounds" | "voices" | "briefs" | "told" | "calls" | "deals" | "matters" | "tasktext" | "letter" | "general" | "taskspeak" | "twice" | "packs" | "views" | "thought" | "fast" | "stance" | "listeners" | "scenes" | "longread" | "practice" | "dialogue" | "reading" | "writing" | "listening" | "pictures" | "diagnostic" | "media" | "masterclass" | "external";
+export type WalkScreen = "mission" | "rules" | "sentences" | "base" | "games" | "r08" | "input" | "stem" | "link" | "parts" | "discovery" | "sounds" | "voices" | "briefs" | "told" | "calls" | "deals" | "matters" | "tasktext" | "letter" | "general" | "taskspeak" | "twice" | "packs" | "views" | "thought" | "fast" | "stance" | "listeners" | "scenes" | "longread" | "practice" | "dialogue" | "reading" | "writing" | "listening" | "pictures" | "diagnostic" | "media" | "masterclass" | "external";
 export interface ReviewUnit { file: string; id: string; item: Json; label: string;
   /** Language of the label as written (a `_fi` field holding Ukrainian is «uk»); none for an id or a name. */
   labelLang?: "fi" | "uk" }
@@ -190,6 +195,24 @@ export const reviewBanks: ReviewBank[] = [
   { id: "base-check", title_uk: "Чи тримається основа: нові речення трьох щаблів", skills: ["grammar", "writing"], audio: true, source: ORIGINAL,
     where_uk: "Вивчення фінської → «Чи тримається основа»: перша форма (тут); через місяць — друга", walk: { screen: "base", perItem: true },
     ...rows(baseCheck, "stages", "learning/exercises/grammar/sentences/base-check-v1.json") },
+  { id: "games-courier", title_uk: "Ігри: «Кур'єр», дорога містом", skills: ["listening", "writing"], audio: true, source: ORIGINAL,
+    where_uk: "Вивчення фінської → «Ігри» → «Кур'єр»: знайти будинок на слух або пояснити дорогу", walk: { screen: "games", perItem: true },
+    ...rows(courierGames, "trips", "learning/exercises/games/courier-v1.json") },
+  { id: "games-room", title_uk: "Ігри: «Кімната», прохання", skills: ["listening", "writing"], audio: true, source: ORIGINAL,
+    where_uk: "Вивчення фінської → «Ігри» → «Кімната»: зробити, що просять, або попросити", walk: { screen: "games", perItem: true },
+    ...rows(roomGames, "rooms", "learning/exercises/games/room-v1.json") },
+  { id: "games-puzzles", title_uk: "Ігри: «Хто є хто»", skills: ["reading"], audio: false, source: ORIGINAL,
+    where_uk: "Вивчення фінської → «Ігри» → «Хто є хто»: логічні загадки за підказками", walk: { screen: "games", perItem: true },
+    ...rows(puzzleGames, "puzzles", "learning/exercises/games/who-is-who-v1.json") },
+  { id: "games-riddles", title_uk: "Ігри: «Відгадай слово»", skills: ["listening"], audio: true, source: ORIGINAL,
+    where_uk: "Вивчення фінської → «Ігри» → «Відгадай слово»: три підказки на слух", walk: { screen: "games", perItem: true },
+    ...rows(toldGames, "riddles", "learning/exercises/games/words-told-v1.json") },
+  { id: "games-words", title_uk: "Ігри: «Поясни слово»", skills: ["writing"], audio: true, source: ORIGINAL,
+    where_uk: "Вивчення фінської → «Ігри» → «Поясни слово»: пояснення без заборонених слів; за три дні — відгадати власне", walk: { screen: "games", perItem: true },
+    ...rows(toldGames, "words", "learning/exercises/games/words-told-v1.json") },
+  { id: "games-lines", title_uk: "Ігри: речення для нових доріг і кімнат", skills: ["listening"], audio: true, source: ORIGINAL,
+    where_uk: "Вивчення фінської → «Ігри» → «Нова дорога», «Нова кімната»: з цих речень гра щоразу складає інше завдання", walk: null,
+    ...rows(gameLines, "sets", "learning/exercises/games/game-lines-v1.json") },
   { id: "stem-forms", title_uk: "Основа слова: що змінюється перед закінченням", skills: ["grammar", "writing"], audio: false, source: ORIGINAL,
     where_uk: "Граматика → «Форма і значення» → «Основа слова»: перший прохід (тут); перевірка через 7 днів іде на нових словах набору", walk: { screen: "stem", perItem: true },
     ...rows(stemForms, "sets", `${B1}/grammar/stem-forms-v1.json`) },

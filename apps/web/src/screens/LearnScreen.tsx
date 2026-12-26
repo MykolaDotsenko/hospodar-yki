@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { courseMoves, courseUnitProgress, delayedTransferQueue, dueCards, externalRecallsDue, focusMix, focusSkill, followedCourse, goalPlaces, hospodarHome, hospodarMoment, LIBRARY_LEVELS, localDate, missionsFinished, nextRule, pictureRecallsDue, pictureRepeatsDue,
-  placeProgress, practiceDue, ruleStatus, sameKindDue, sentenceStatus, skillPracticeCounts, skillRetentionQueue, wordsDue as dueWords, workshopStatus, type GoalRecord, type LearnerState, type PlaceId, type Skill, type StudyWord } from "@hospodar/domain";
+  placeProgress, practiceDue, ruleStatus, sameKindDue, sentenceStatus, skillPracticeCounts, skillRetentionQueue, toldReturnsDue, wordsDue as dueWords, workshopStatus, type GoalRecord, type LearnerState, type PlaceId, type Skill, type StudyWord } from "@hospodar/domain";
 import { courseUnit, courseUnits } from "../content/course.ts";
 import { courseKit } from "../content/courseMore.ts";
 import { exercises } from "../content/cloze.ts";
@@ -9,6 +9,7 @@ import { diagnosticFinished } from "../content/diagnostic.ts";
 import { externalMissions } from "../content/externalMissions.ts";
 import { formChecksDue } from "../content/formChecks.ts";
 import { ruleNames } from "../content/grammarRules.ts";
+import { gameNames } from "../content/gameNames.ts";
 import { sentenceSetNames } from "../content/sentenceSets.ts";
 import { linkSets } from "../content/linkIdeas.ts";
 import { longTexts } from "../content/longTexts.ts";
@@ -72,6 +73,7 @@ export function LearnScreen({ state, go, openPlace, onHome, guide = false, goals
   const rulesToday = formChecks.filter(f => f.view === "rules").length, rulesDone = ruleNames.filter(r => ruleStatus(r, state).state !== "new").length;
   const rule = rulesDone < ruleNames.length || rulesToday > 0 ? nextRule(ruleNames, state) : null;
   const sentencesToday = formChecks.filter(f => f.view === "sentences").length, sentencesDone = sentenceSetNames.filter(s => sentenceStatus(s, state).state === "done").length;
+  const toldToday = toldReturnsDue(gameNames.filter(g => g.id.startsWith("gx-t-")), state).length;
   const checksIn = (view: string) => formChecks.filter(f => f.view === view).length;
   const inputDue = checksIn("meaning"), discoveryDue = checksIn("discovery"), soundDue = checksIn("sounds"), voiceDue = checksIn("voices"), sceneDue = checksIn("scenes");
   const tileState = (skill: Skill) => {
@@ -158,7 +160,7 @@ export function LearnScreen({ state, go, openPlace, onHome, guide = false, goals
           )}
           <li><button type="button" className="more-tile" data-testid="nav-today" onClick={() => go("words", TODAY_PAGE)}>
             <Icon name="words" size={22} /><span><strong>Слова на сьогодні</strong>
-              <small>Повтори ті, що повернулися, і візьми кілька нових: найуживаніші слова фінської та слова твоїх тем</small></span>
+              <small>Повтори ті, що повернулися, і візьми кілька нових</small></span>
           </button></li>
           <li><button type="button" className="more-tile" data-testid="nav-words" onClick={() => go("words")}>
             <Icon name="words" size={22} /><span><strong>Мій словник{wordsToday > 0 ? ` · на сьогодні: ${wordsToday}` : ""}</strong>
@@ -228,6 +230,7 @@ export function LearnScreen({ state, go, openPlace, onHome, guide = false, goals
       <nav aria-labelledby="more-title">
         <h2 id="more-title">Усі навички разом</h2>
         <ul className="more-grid">
+          {gameNames.length > 0 && row({ id: "games", icon: "start", label: `Ігри${toldToday > 0 ? ` · на сьогодні: ${toldToday}` : ""}`, note: "Кур'єр, кімната, загадки: твоя фінська рухає справу", to: "games" })}
           {row({ id: "masterclass", icon: "steps", label: "Майстер-класи", note: "Урок на 25 хвилин: текст, виправлення, своя відповідь", to: "masterclass" })}
           {sentenceSetNames.length > 0 && row({ id: "base", icon: "start", label: "Чи тримається основа", note: "Перед підготовкою до YKI: нові речення, слова й слова на слух без підказки", to: "sentences", at: BASE_PAGE })}
           {row({ id: "diagnostic", icon: "start", label: diagnosticFinished(state) ? "Стартова діагностика (ще раз)" : "Стартова діагностика", note: "Короткі завдання без оцінки рівня", to: "diagnostic" })}

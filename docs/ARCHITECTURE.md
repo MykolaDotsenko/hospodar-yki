@@ -1665,3 +1665,14 @@ Source: [research/yki №29](../research/yki/29-what-the-digital-yki-test-looks-
 - **Recordings:** 348 files in `assets/audio/sentences/` by `scripts/render_sentence_audio.py`, one synthetic voice, heard only after the own answer. They belong to the offline pack of words.
 - **Checks:** every word against the inflection rules, no sentence shares four words in a row with exam texts, editor round `2026-12-26-lauseet`; `e2e/whole-sentences.spec.ts`. Evidence and its limits: `research/pedagogy/37-whole-sentences-from-memory-before-yki-2026-12.md`.
 - **Limits:** the evidence comes from one paper read in full, with an artificial language. A right sentence may be refused, and then the learner decides. Nobody has listened to the recordings. The effect was not measured.
+
+## 26.12.2026: «Ігри» (methods `gamification`, `task-based`, `evidence-guided-listening`, `contrast-uk-fi`, `productive-paraphrasing`, `spaced-retrieval`)
+
+- **What it is.** The Finnish itself is the move. Banks in `learning/exercises/games/`: 16 ways through a town, 16 rooms, 10 logic puzzles, 24 riddles, 24 words to explain. Screen `apps/web/src/screens/GamesScreen.tsx`, drawn boards `ui/GameBoards.tsx` (SVG groups that are buttons for the keyboard and a screen reader).
+- **Understanding what the learner writes** is done by rules, without a network or a model: `gameCourier.ts` (roads, turns, sides) and `gameRoom.ts` (thing + place + ending). A message is carried out up to the first thing that cannot be done; then the game asks back in Finnish, and the undone part stays in the field (`leftToSay`). A clear form that is not quite right is carried out and the better form is named. These notes cover only the words of the game.
+- **Replay.** A game is a list of events; `gameRuns.ts` replays it, so an unfinished game survives a reload (`hospodar-yki:web:game-drafts:v1`). New ways and rooms come from a saved seed (`makeTrip`, `makeRoom`) and are put together only from `game-lines-v1.json`.
+- **What is saved.** A first choice after listening or reading is scored once. Own sentences and explanations are ungraded writing. An explanation returns after three days without its word (`toldReturns`).
+- **Game layer.** One window lights up for each finished task. No points, streak, timer, level or lock; nothing goes out.
+- **Recordings.** 271 files in `assets/audio/games/` by `scripts/render_game_audio.py`, one labelled synthetic voice, in the offline pack of words.
+- **Checks.** `apps/web/src/content/games.test.ts` (one solution per puzzle, no forbidden words, a recording for every sentence), `packages/domain/test/game*.test.ts`, `e2e/games.spec.ts`; editor round `2026-12-26-pelit`. Evidence: `research/gameplay/03-games-where-finnish-is-the-move-2026-12.md`.
+- **Limits.** The game knows only its own words and may ask back about right Finnish. Nobody has listened to the recordings. No comparison with plain exercises was made.

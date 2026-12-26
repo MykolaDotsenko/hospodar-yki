@@ -85,15 +85,15 @@ def media_used(rel: str, text: str) -> bool:
 
 
 def _places(node) -> set[str]:
-    """Names of the sentences inside a set of whole sentences or a step of the base check: id-tNN, id-fNN, id-<form>-NN
-    (scripts/render_sentence_audio.py). Only as many as the entry really has."""
+    """Names of the sentences inside a set of whole sentences, a step of the base check or a game: id-tNN, id-fNN,
+    id-<form>-NN (scripts/render_sentence_audio.py, scripts/render_game_audio.py). Only as many as the entry really has."""
     if isinstance(node, list):
         return set().union(*map(_places, node))
     if not isinstance(node, dict):
         return set()
     out = set().union(*map(_places, node.values()))
     if isinstance(node.get("id"), str):
-        for key, letter in (("train", "t"), ("fresh", "f")):
+        for key, letter in (("train", "t"), ("fresh", "f"), ("lines_fi", "t"), ("lines", "t"), ("steps", "t"), ("clues", "t")):
             if isinstance(node.get(key), list):
                 out |= {f"{node['id']}-{letter}{n:02d}" for n in range(1, len(node[key]) + 1)}
         forms = node.get("forms")
