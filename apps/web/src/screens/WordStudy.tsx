@@ -80,8 +80,8 @@ export function SentenceRecording({ sentence, live, context, onStarted, onSlower
  * comes back in the same session; the first answer of each word is saved at once — the rest never moves the schedule.
  * `only`: the words of the session just finished, taken once more by ear.
  */
-export function WordStudy({ mode, words, own, store, onWords, repository, snapshot, onSaved, onList, onAgain, only, onHear }: StudyProps & {
-  mode: WordMode; onList: () => void; onAgain: () => void; only?: readonly string[] | null; onHear?: (keys: string[]) => void;
+export function WordStudy({ mode, words, own, store, onWords, repository, snapshot, onSaved, onList, onAgain, only, onHear, listLabel }: StudyProps & {
+  mode: WordMode; onList: () => void; onAgain: () => void; only?: readonly string[] | null; onHear?: (keys: string[]) => void; listLabel?: string;
 }) {
   const chosen = useMemo(() => {                                                                    // the set stays the same while its words are being saved
     const fit = mode === "photo" ? words.filter(w => nameable(w, own)) : mode === "hear" ? words.filter(canHear) : words, again = only && fit.filter(w => only.includes(w.key));
@@ -127,7 +127,7 @@ export function WordStudy({ mode, words, own, store, onWords, repository, snapsh
     if (next.queue !== s.queue || next.phase === "done") setStep(n => n + 1);
   }
 
-  if (s.phase === "done" || !word || !now) return <Done {...{ s, chosen, live, own, store, onWords, onList, onAgain, title, words }} onHear={mode === "hear" ? undefined : onHear} />;
+  if (s.phase === "done" || !word || !now) return <Done {...{ s, chosen, live, own, store, onWords, onList, onAgain, title, words, listLabel }} onHear={mode === "hear" ? undefined : onHear} />;
   const left = s.queue.length, target = taskTarget(word, now.task), gap = gapSentence(word), known = own.get(word.key);
   const asked = selfJudged(now.task), naming = now.task === "name", byEar = now.task === "hear" || now.task === "dictate", quiet = byEar && s.phase === "ask" && heard !== step;
   const askTitle = { meaning: "Згадай значення", hear: "Що ти чуєш?", dictate: "Яке слово ти чуєш?", name: "Що на фото?", write: "Напиши фінською" }[now.task];
@@ -260,7 +260,8 @@ function CueNote({ word, own, store, onWords, repository, snapshot, onSaved }: {
 }
 
 /** The end of a session: what was recalled at the first try and when each word returns. No score, no streak. */
-function Done({ s, chosen, live, own, store, onWords, onList, onAgain, onHear, title, words }: {
+function Done({ s, chosen, live, own, store, onWords, onList, onAgain, onHear, title, words, listLabel = "До словника" }: {
+  listLabel?: string;
   s: WordSession; chosen: readonly StudyWord[]; live: ReadonlyMap<string, StudyWord>; title: React.RefObject<HTMLHeadingElement | null>; onList: () => void; onAgain: () => void; onHear?: (keys: string[]) => void;
 } & Pick<StudyProps, "own" | "store" | "onWords" | "words">) {
   const today = localDate(), answered = chosen.filter(w => Object.hasOwn(s.first, w.key)), firstTry = answered.filter(w => s.first[w.key]).length;
@@ -283,7 +284,7 @@ function Done({ s, chosen, live, own, store, onWords, onList, onAgain, onHear, t
       <div className="actions">
         {more > 0 && <button type="button" className="btn" onClick={onAgain}>Далі: ще {countUk(Math.min(more, WORD_SESSION_SIZE), FORMS)}</button>}
         {onHear && toHear.length >= 3 && <button type="button" className={more > 0 ? "btn secondary" : "btn"} onClick={() => onHear(toHear)}>Ті самі слова на слух</button>}
-        <button type="button" className={more > 0 || (onHear && toHear.length >= 3) ? "btn secondary" : "btn"} onClick={onList}>До словника</button>
+        <button type="button" className={more > 0 || (onHear && toHear.length >= 3) ? "btn secondary" : "btn"} onClick={onList}>{listLabel}</button>
       </div>
     </section>
   );

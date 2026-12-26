@@ -5,6 +5,7 @@
 - [plans/](plans/README.md) — навчальні плани, зокрема 4-тижневий курс слухання;
 - [curriculum/](curriculum/README.md) — цільовий A1.3 → B2.1 рівневий маршрут, з точним розрізненням плану та реалізації;
 - [exercises/](exercises/README.md) — наявні оригінальні вправи переважно A2.2–B1/B1+, теми, навчальні місії, читання, письмо, говоріння, слухання, міні-іспити та завдання до відео;
+- [exercises/grammar/path/](exercises/grammar/path/grammar-path-v1.json) — «Граматика крок за кроком»: 46 правил від A1.3 до B2.1 по порядку, у кожному 23 речення з ключем.
 - [exercises/grammar/tenses/](exercises/grammar/tenses/README.md) — 4 фінські граматичні часи та контрольні вправи для різних рівнів;
 - [exercises/grammar/time-and-clock/](exercises/grammar/time-and-clock/README.md) — години й розклади для A1.3–A2.1;
 - [CONTRIBUTING.md](CONTRIBUTING.md) — як додавати нове навчальне завдання, перевіряти фінську, авторські права, відповіді, метадані й контроль якості.

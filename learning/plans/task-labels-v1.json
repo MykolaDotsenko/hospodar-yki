@@ -1170,7 +1170,7 @@
     "r08",
     "r08-later",
     "structured-input",
-    "stem-forms",
+    "grammar-path", "stem-forms",
     "place-cases",
     "verb-government",
     "object-case",

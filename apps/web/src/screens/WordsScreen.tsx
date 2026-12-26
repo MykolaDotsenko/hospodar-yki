@@ -10,6 +10,8 @@ import { Icon } from "../ui/icons.tsx";
 import { Eyebrow } from "../ui/MissionChrome.tsx";
 import { WordPicture } from "../ui/WordPicture.tsx";
 import { CORE_PAGE, CoreWords } from "./CoreWords.tsx";
+import { DailyWords, FindNew } from "./DailyWords.tsx";
+import { TODAY_LEARN, TODAY_NEW, TODAY_PAGE } from "./wordPages.ts";
 import { WordForm, WordListPaste } from "./WordForm.tsx";
 import { inDictionary, WordSet } from "./WordSet.tsx";
 import { wordErrorUk } from "../ui/wordErrorUk.ts";
@@ -27,6 +29,7 @@ const at = (part: string, id: string) => `${part}:${id}`;
 export function WordsScreen({ page, go, onHome, unreadable, ...p }: StudyProps & { page: string | null; go: (page: string | null) => void; onHome: () => void; unreadable: number }) {
   const [run, setRun] = useState(0);
   const [only, setOnly] = useState<readonly string[] | null>(null);          // the words of the session just finished, once more by ear
+  const [fresh, setFresh] = useState<readonly string[]>([]);                 // the words just found in «Слова на сьогодні»
   const study = (mode: string | null) => { setOnly(null); go(mode); };
   const list = () => go(null);
   const [part, id] = page ? [page.split(":")[0]!, page.slice(page.indexOf(":") + 1)] : ["", ""];
@@ -43,6 +46,10 @@ export function WordsScreen({ page, go, onHome, unreadable, ...p }: StudyProps &
   if (page === LINK_SET) return <WordSet key={id} title="Слова, що зв'язують думки" lead="Без цих слів речення стоять окремо. Познач кілька, а потім використай їх у своєму тексті чи розповіді."
     groups={LINK_GROUPS.map(g => ({ title: g.title, entries: linkWords(g.id) }))} {...p} back={{ label: "Інші теми", go: () => go("sets") }} onLearn={() => go("learn")} />;
   if (part === "set" && PLACE_IDS.some(x => x === id)) return <ThemeSet key={id} place={id as PlaceId} {...p} onSets={() => go("sets")} onLearn={() => go("learn")} />;
+  if (page === TODAY_PAGE) return <DailyWords {...p} go={x => { setFresh([]); go(x); }} />;
+  if (page === TODAY_NEW) return <FindNew key={run} {...p} go={go} onLearn={fi => { setFresh(fi); go(TODAY_LEARN); window.scrollTo(0, 0); }} />;
+  if (page === TODAY_LEARN) return <WordStudy key={`${page}${run}`} mode="learn" {...p} onList={() => go(TODAY_PAGE)} listLabel="До слів на сьогодні" only={fresh.length ? p.words.filter(w => fresh.includes(w.fi)).map(w => w.key) : null}
+    onAgain={() => { setFresh([]); setRun(n => n + 1); window.scrollTo(0, 0); }} onHear={keys => { setOnly(keys); go("hear"); window.scrollTo(0, 0); }} />;
   if (part === CORE_PAGE) return <CoreWords page={page!} {...p} go={go} />;
   if (page === "learn" || page === "cards" || page === "write" || page === "photo" || page === "hear") return <WordStudy key={`${page}${run}`} mode={page} {...p} onList={list} only={only}
     onAgain={() => { setOnly(null); setRun(n => n + 1); window.scrollTo(0, 0); }} onHear={keys => { setOnly(keys); go("hear"); window.scrollTo(0, 0); }} />;
@@ -72,7 +79,7 @@ function WordList({ words, own, store, go, onHome, unreadable, missing }: StudyP
       {unreadable > 0 && <p className="feedback warn" role="alert">{countUk(unreadable, FORMS)} не вдалося прочитати. {unreadable === 1 ? "Воно лишається" : "Вони лишаються"} на пристрої, але тут не показано.</p>}
       {words.length === 0 ? <>
         <p>Зберігай сюди слова, які зустрічаєш, і вчи їх картками та на письмі: разом із реченням і фото.</p>
-        <div className="actions"><button type="button" className="btn" onClick={() => go("add")}>Додати перше слово</button></div>
+        <div className="actions"><button type="button" className="btn" onClick={() => go(TODAY_PAGE)}>Слова на сьогодні</button><button type="button" className="btn secondary" onClick={() => go("add")}>Додати перше слово</button></div>
         <ul className="choices">
           <li><button type="button" className="choice" onClick={() => go("sets")}><span>Готові набори за темами</span><small>Слова й фрази з реченнями та фото: обери, які потрібні</small></button></li>
           <li><button type="button" className="choice" onClick={() => go(CORE_PAGE)}><span>Базові слова</span><small>Найуживаніші слова фінської: перевір, які ти вже знаєш, і візьми решту</small></button></li>
@@ -83,7 +90,8 @@ function WordList({ words, own, store, go, onHome, unreadable, missing }: StudyP
         <p data-testid="word-count">У словнику {countUk(words.length, FORMS)}. {due.length ? <>На сьогодні: <strong>{due.length}</strong>.</> : ready.length === 0 ? "Допиши значення, щоб почати вчити." : <>На сьогодні все. Наступне повторення — {whenUk(next!, today)}.</>}{empty > 0 && ready.length > 0 && ` Ще без значення: ${empty}.`}</p>
         <div className="actions">
           {due.length > 0 && <button type="button" className="btn" onClick={() => go("learn")}>Вчити: {countUk(session, FORMS)}</button>}
-          <button type="button" className={due.length ? "btn secondary" : "btn"} onClick={() => go("add")}>Додати слово</button>
+          <button type="button" className={due.length ? "btn secondary" : "btn"} data-testid="to-today" onClick={() => go(TODAY_PAGE)}>Слова на сьогодні</button>
+          <button type="button" className="btn secondary" onClick={() => go("add")}>Додати слово</button>
         </div>
         {ready.length > 0 && <>
           <h2>Як вчити</h2>

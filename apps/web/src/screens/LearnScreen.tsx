@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { courseMoves, courseUnitProgress, delayedTransferQueue, dueCards, externalRecallsDue, focusMix, focusSkill, followedCourse, goalPlaces, hospodarHome, hospodarMoment, LIBRARY_LEVELS, localDate, missionsFinished, pictureRecallsDue, pictureRepeatsDue,
-  placeProgress, practiceDue, sameKindDue, skillPracticeCounts, skillRetentionQueue, wordsDue as dueWords, workshopStatus, type GoalRecord, type LearnerState, type PlaceId, type Skill, type StudyWord } from "@hospodar/domain";
+import { courseMoves, courseUnitProgress, delayedTransferQueue, dueCards, externalRecallsDue, focusMix, focusSkill, followedCourse, goalPlaces, hospodarHome, hospodarMoment, LIBRARY_LEVELS, localDate, missionsFinished, nextRule, pictureRecallsDue, pictureRepeatsDue,
+  placeProgress, practiceDue, ruleStatus, sameKindDue, skillPracticeCounts, skillRetentionQueue, wordsDue as dueWords, workshopStatus, type GoalRecord, type LearnerState, type PlaceId, type Skill, type StudyWord } from "@hospodar/domain";
 import { courseUnit, courseUnits } from "../content/course.ts";
 import { courseKit } from "../content/courseMore.ts";
 import { exercises } from "../content/cloze.ts";
@@ -8,6 +8,7 @@ import { discoverySets } from "../content/corpusDiscovery.ts";
 import { diagnosticFinished } from "../content/diagnostic.ts";
 import { externalMissions } from "../content/externalMissions.ts";
 import { formChecksDue } from "../content/formChecks.ts";
+import { ruleNames } from "../content/grammarRules.ts";
 import { linkSets } from "../content/linkIdeas.ts";
 import { longTexts } from "../content/longTexts.ts";
 import { pictureBank, pictureMissions } from "../content/pictureMissions.ts";
@@ -26,6 +27,8 @@ import { partsSets } from "../content/wordParts.ts";
 import { spacedCards } from "../content/words.ts";
 import { FAMILIES, workshopItems } from "../content/workshop.ts";
 import { countUk, daysUk } from "../ui/formatUk.ts";
+import { Uk } from "./DiscoveryScreen.tsx";
+import { TODAY_PAGE } from "./wordPages.ts";
 import { Hospodar } from "../ui/Hospodar.tsx";
 import { Icon, type IconName } from "../ui/icons.tsx";
 import { SKILL_FI, SKILL_UK } from "../ui/MissionChrome.tsx";
@@ -47,13 +50,13 @@ let unfolded: ReadonlySet<Strand> = new Set();
 
 /**
  * «01 · Вивчення фінської» (owner requests 23.12 and 25.12.2026; MODE-01/02, UX-05): everything that teaches the language,
- * each exercise in exactly one place. First what is for every day (course, own dictionary); then what to train — the four
+ * each exercise in exactly one place. First what is for every day (one rule, words, a step of the course); then what to train — the four
  * skills and grammar, each with its main exercises one tap away and the rest folded under it, named and with what came
  * back today; then life by places; then lessons that take all skills at once. Preparation by exam part and the simulation
  * have their own doors on Home and in the header.
  */
 export function LearnScreen({ state, go, openPlace, onHome, guide = false, goals = null, words = [] }: {
-  state: LearnerState; go: (v: HomeTarget) => void; openPlace: (id: PlaceId) => void; onHome: () => void; guide?: boolean; goals?: GoalRecord | null; words?: readonly StudyWord[];
+  state: LearnerState; go: (v: HomeTarget, id?: string) => void; openPlace: (id: PlaceId) => void; onHome: () => void; guide?: boolean; goals?: GoalRecord | null; words?: readonly StudyWord[];
 }) {
   const goalPlaceIds = goalPlaces(goals), focus = focusSkill(goals), mix = focusMix(goals), practice = skillPracticeCounts(state);
   const grammarDue = dueCards(state).filter(c => exercises.some(e => e.id === c.id)).length;
@@ -65,6 +68,8 @@ export function LearnScreen({ state, go, openPlace, onHome, guide = false, goals
   const moves = led ? courseMoves(courseUnits, state, { at: led.at, goals: goalPlaceIds }, undefined, courseKit) : [];
   const unit = (moves.find(m => m.kind === "step") ?? moves.find(m => m.kind === "return"))?.unit ?? kept;
   const formChecks = formChecksDue(state);
+  const rulesToday = formChecks.filter(f => f.view === "rules").length, rulesDone = ruleNames.filter(r => ruleStatus(r, state).state !== "new").length;
+  const rule = rulesDone < ruleNames.length || rulesToday > 0 ? nextRule(ruleNames, state) : null;
   const checksIn = (view: string) => formChecks.filter(f => f.view === view).length;
   const inputDue = checksIn("meaning"), discoveryDue = checksIn("discovery"), soundDue = checksIn("sounds"), voiceDue = checksIn("voices"), sceneDue = checksIn("scenes");
   const tileState = (skill: Skill) => {
@@ -136,6 +141,21 @@ export function LearnScreen({ state, go, openPlace, onHome, guide = false, goals
       <nav aria-labelledby="route-title">
         <h2 id="route-title">Щодня</h2>
         <ul className="more-grid">
+          {ruleNames.length > 0 && (
+            <li><button type="button" className="more-tile" data-testid="nav-rules" onClick={() => go("rules")}>
+              <Icon name="grammar" size={22} /><span><strong>Граматика крок за кроком{rulesToday > 0 ? ` · перевірка сьогодні: ${rulesToday}` : ""}</strong>
+                <small>{rule ? <>{rulesDone > 0 ? `Пройдено ${rulesDone} з ${ruleNames.length} правил. Далі` : `${countUk(ruleNames.length, ["правило", "правила", "правил"])} від A1.3 до B2.1. Перше`}: <Uk text={rule.title_uk} /></>
+                  : `Пройдено всі правила: ${ruleNames.length}. Повторюй їх упереміш`}</small></span>
+            </button></li>
+          )}
+          <li><button type="button" className="more-tile" data-testid="nav-today" onClick={() => go("words", TODAY_PAGE)}>
+            <Icon name="words" size={22} /><span><strong>Слова на сьогодні</strong>
+              <small>Повтори ті, що повернулися, і візьми кілька нових: найуживаніші слова фінської та слова твоїх тем</small></span>
+          </button></li>
+          <li><button type="button" className="more-tile" data-testid="nav-words" onClick={() => go("words")}>
+            <Icon name="words" size={22} /><span><strong>Мій словник{wordsToday > 0 ? ` · на сьогодні: ${wordsToday}` : ""}</strong>
+              <small>{words.length ? `${countUk(words.length, ["слово", "слова", "слів"])}: картки, написання, пари` : "Зберігай слова з текстів або свої та вчи їх картками, з реченням і фото"}</small></span>
+          </button></li>
           {courseUnits.length > 0 && (
             <li><button type="button" className="more-tile" data-testid="nav-course" onClick={() => go("course")}>
               <Icon name="steps" size={22} /><span><strong>Курс за темами: від A1.3 до B2.1</strong>
@@ -146,10 +166,6 @@ export function LearnScreen({ state, go, openPlace, onHome, guide = false, goals
                 })()}</small></span>
             </button></li>
           )}
-          <li><button type="button" className="more-tile" data-testid="nav-words" onClick={() => go("words")}>
-            <Icon name="words" size={22} /><span><strong>Мій словник{wordsToday > 0 ? ` · на сьогодні: ${wordsToday}` : ""}</strong>
-              <small>{words.length ? `${countUk(words.length, ["слово", "слова", "слів"])}: картки, написання, пари` : "Зберігай слова з текстів або свої та вчи їх картками, з реченням і фото"}</small></span>
-          </button></li>
           {delayedDue > 0 && row({ id: "retention", icon: "start", label: `Відкладені перевірки · на сьогодні: ${delayedDue}`, note: "Нове завдання без підказки через 7, 14 або 30 днів", to: "retention" })}
         </ul>
       </nav>

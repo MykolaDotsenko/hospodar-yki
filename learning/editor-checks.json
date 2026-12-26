@@ -17965,6 +17965,24 @@
           "id": "ow-lippuautomaatti"
         }
       ]
+    },
+    {
+      "id": "2026-12-26-kielioppi",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "checked_at": "2026-12-26",
+      "accepted_at": "2026-12-26",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-26-kielioppi.md",
+      "not_checked_uk": "Словників і граматик у мережі редактори не відкривали. Рідкісні правильні варіанти відповіді можуть не прийматися.",
+      "files": [
+        "learning/exercises/grammar/path/grammar-path-v1.json"
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

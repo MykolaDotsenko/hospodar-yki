@@ -39,6 +39,7 @@ ROWS: dict[str, object] = {
     f"{B1}/grammar/r08-new-sentences-v1.json": "items",
     f"{B1}/grammar/structured-input-v1.json": "sets",
     f"{B1}/grammar/stem-forms-v1.json": "sets",
+    "learning/exercises/grammar/path/grammar-path-v1.json": "rules",
     f"{B1}/grammar/verb-government-v1.json": "sets",
     f"{B1}/grammar/object-case-v1.json": "sets",
     f"{B1}/grammar/place-cases-v1.json": "sets",

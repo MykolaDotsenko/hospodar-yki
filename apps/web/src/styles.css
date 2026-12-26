@@ -163,7 +163,7 @@ nav > h2 { margin-top: var(--space-xl); padding-top: var(--space-sm); border-top
 .skill-grid > li:last-child { grid-column: 1 / -1; }
 /* The rest of a strand, folded under its row: the line names what is inside, so nothing has to be guessed. */
 .strand-more { border-top: 1px solid var(--stroke); padding-left: var(--space-sm); }
-.strand-more > summary small { display: block; color: var(--muted); font-size: .9rem; font-weight: 450; }
+.part-rest > summary small { display: block; color: var(--muted); font-size: .9rem; font-weight: 450; }
 .strand-more > .more-grid { margin-bottom: var(--space-md); }
 .skill-tile-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px var(--space-sm); color: var(--forest); }
 .skill-tile-head .icon { align-self: center; }
@@ -940,6 +940,7 @@ mark.discovery-target, mark.photo-word { background: var(--cue-bg); color: var(-
 .word-set .word-thumb { width: 72px; height: 72px; }
 .word-set small { color: var(--muted); font-size: 1rem; }
 .word-set-bar { position: sticky; bottom: 0; z-index: 2; padding: var(--space-sm) 0; background: var(--white); border-top: 1px solid var(--stroke); }
+.word-set .word-new { display: flex; gap: var(--space-sm); justify-content: space-between; padding: var(--space-sm) 0; }
 .word-set input { scroll-margin-block: 24px 140px; }   /* a focused row is never under the bar (WCAG 2.4.11) */
 .word-set-bar p { margin: 0; }
 .word-set-bar .actions { margin-top: var(--space-xs); }
@@ -1071,3 +1072,9 @@ input.plan-notes.own-day, input.plan-notes[type="time"] { width: auto; max-width
 h1:has(+ .task-kind) { margin-bottom: var(--space-xs); }
 .task-kind { margin: 0 0 var(--space-base); }
 .skill-lines .task-kind { margin: 0; }
+
+/* «Граматика крок за кроком»: the next step stands between two rules; the table keeps its Finnish forms whole */
+.path-lead { margin: var(--space-base) 0; padding: var(--space-sm) 0 var(--space-base); border-block: 1px solid var(--stroke); }
+.path-lead p { margin: 0 0 var(--space-xs); }
+.rule-table { font-size: 1rem; }
+.rule-table td, .rule-table th { overflow-wrap: break-word; }
