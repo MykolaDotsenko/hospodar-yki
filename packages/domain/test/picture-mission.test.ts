@@ -11,7 +11,7 @@ const L = lessons[0]!;
 
 describe("picture mission: photo + gloss only while learning, then production without them (IV-REQ-06)", () => {
   it("every real lesson are valid and each points at a verified local photo", () => {
-    expect(lessons).toHaveLength(51);
+    expect(lessons).toHaveLength(71);
     for (const l of lessons) {
       expect(validatePictureLesson(l)).toBe(true);
       expect(pictures.some(p => p.id === l.image_id), l.image_id).toBe(true);
@@ -144,6 +144,17 @@ describe("later own recall of a live-voice mission (spaced retrieval, MEM-01): b
       "b1-picture-old-drying-rack": "2026-12-08", "a1-picture-market-food": "2026-12-02",
       "a2-picture-no-winter-care": "2026-12-02", "b1-picture-closed-underpass": "2026-12-08",
       "b1-picture-move-your-car": "2026-12-08",
+      // search round 26.12.2026
+      "b1-picture-thin-ice": "2026-12-08", "b1-picture-internet-bus": "2026-12-08",
+      "b1-picture-private-parking": "2026-12-08", "b1-picture-snow-work": "2026-12-08",
+      "b1-picture-dog-notice": "2026-12-08", "b1-picture-closed-ski-tracks": "2026-12-08",
+      "a2-picture-vocational-school": "2026-12-02", "a2-picture-playground-sign": "2026-12-02",
+      "a2-picture-train-pictograms": "2026-12-02", "a2-picture-cinema": "2026-12-02",
+      "a2-picture-health-door-button": "2026-12-02", "b1-picture-delivery-robot": "2026-12-08",
+      "a2-picture-station-platform": "2026-12-02", "a2-picture-tramline-works": "2026-12-02",
+      "a2-picture-book-cart": "2026-12-02", "b1-picture-recycling-truck": "2026-12-08",
+      "b2-picture-rule-to-the-letter": "2026-12-08", "a1-picture-flea-market-shop": "2026-12-02",
+      "a2-picture-bus-signs": "2026-12-02", "a1-picture-magazine-room": "2026-12-02",
     };
     for (const l of lessons) expect(pictureRecall(l, finishPicture(blankState(), l, "2026-12-01"), "2026-12-31")).toEqual(
       expectedPhotoDays[l.lesson_id] ? { state: "due", opens: expectedPhotoDays[l.lesson_id], finished: "2026-12-01" } : { state: "none" });

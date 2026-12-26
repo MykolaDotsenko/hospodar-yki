@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "verified_count": 51,
-  "source_count": 51,
+  "verified_count": 71,
+  "source_count": 71,
   "assets": [
     {
       "id": "kauppatori-turku",
@@ -1393,10 +1393,510 @@
       "download_method": "Wikimedia Commons JPEG 960px thumbnail",
       "derivative_note": "Commons thumbnail; no other edits; original licence applies",
       "download_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Move_request_sign.JPG/960px-Move_request_sign.JPG"
+    },
+    {
+      "id": "oulu-heikkoa-jaata",
+      "path": "assets/images/pictures/oulu-heikkoa-jaata.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Thin_ice_sign_Pyyk%C3%B6sj%C3%A4rvi_Oulu_20140405.JPG",
+      "author": "Estormiz",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "alt_fi": "Jäätynyt ja luminen järvi Oulussa. Jäällä on puutolpassa kyltti «Varo. Heikkoa jäätä»; kuva huhtikuulta 2014.",
+      "alt_uk": "Замерзле озеро в Оулу. На кризі стоїть стовпчик із білою табличкою; фото квітня 2014 року.",
+      "levels": [
+        "B1.1"
+      ],
+      "topics": [
+        "environment"
+      ],
+      "teacher_review": "pending",
+      "state": "verified_binary",
+      "bytes": 143888,
+      "sha256": "3d73d9c655d3f019da4e735d7d5befbc28a42f4144e17de9974cf78c49e84ee9",
+      "width": 960,
+      "height": 640,
+      "download_method": "Wikimedia Commons JPEG 960px thumbnail",
+      "derivative_note": "Commons thumbnail; no other edits; original licence applies",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Thin_ice_sign_Pyyk%C3%B6sj%C3%A4rvi_Oulu_20140405.JPG/960px-Thin_ice_sign_Pyyk%C3%B6sj%C3%A4rvi_Oulu_20140405.JPG"
+    },
+    {
+      "id": "tampere-netti-nysse",
+      "path": "assets/images/pictures/tampere-netti-nysse.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Inside_Netti-Nysse_bus.JPG",
+      "author": "Juha Kämäräinen",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "alt_fi": "Linja-auton sisällä on pöytiä, tuoleja ja tietokoneita ikkunoiden vieressä; Tampereen Netti-Nysse vuonna 2007.",
+      "alt_uk": "Салон автобуса, у якому замість рядів сидінь — столи з комп'ютерами та стільці; Тампере, 2007 рік.",
+      "levels": [
+        "B1.1"
+      ],
+      "topics": [
+        "society"
+      ],
+      "teacher_review": "pending",
+      "state": "verified_binary",
+      "bytes": 180200,
+      "sha256": "3caa7722fc8456aa13266bcba1f5b57bad1db0db755cf5406bad4c5c4ea3aafa",
+      "width": 960,
+      "height": 720,
+      "download_method": "Wikimedia Commons JPEG 960px thumbnail",
+      "derivative_note": "Commons thumbnail; no other edits; original licence applies",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Inside_Netti-Nysse_bus.JPG/960px-Inside_Netti-Nysse_bus.JPG"
+    },
+    {
+      "id": "jyvaskyla-yksityisalue-pysakointi",
+      "path": "assets/images/pictures/jyvaskyla-yksityisalue-pysakointi.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Private_parking_sign_in_Finland.jpg",
+      "author": "Antti Leppänen",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "alt_fi": "Keltainen kyltti kerrostalojen vieressä: pysäköintikieltomerkki, otsikko «Yksityisalue» ja pysäköinnin ehdot; Jyväskylä, 2011.",
+      "alt_uk": "Велика жовта табличка біля багатоповерхівок: знак і під ним кілька рядків умов; Ювяскюля, 2011 рік.",
+      "levels": [
+        "B1.2"
+      ],
+      "topics": [
+        "travel"
+      ],
+      "teacher_review": "pending",
+      "state": "verified_binary",
+      "bytes": 216213,
+      "sha256": "15bf70d6876f14b916254e46f62a8f4e222abea8ddda957bb6137770c0abf2e9",
+      "width": 960,
+      "height": 1280,
+      "download_method": "Wikimedia Commons JPEG 960px thumbnail",
+      "derivative_note": "Commons thumbnail; no other edits; original licence applies",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Private_parking_sign_in_Finland.jpg/960px-Private_parking_sign_in_Finland.jpg"
+    },
+    {
+      "id": "helsinki-hietalahti-lumityot",
+      "path": "assets/images/pictures/helsinki-hietalahti-lumityot.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Snow_removal_in_Helsinki_207.jpg",
+      "author": "Petri Krohn",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "alt_fi": "Pyöräkuormaaja siirtää lunta kadulla lumipyryssä, ja sen edessä on lumen peittämä auto; Helsinki, joulukuu 2010.",
+      "alt_uk": "Хуртовина в Гельсінкі: трактор з увімкненою жовтою лампою біля засипаного авта; грудень 2010 року.",
+      "levels": [
+        "B1.1"
+      ],
+      "topics": [
+        "work"
+      ],
+      "teacher_review": "pending",
+      "state": "verified_binary",
+      "bytes": 154198,
+      "sha256": "03e564d5a56a7df8d79f3dfc4aa73ccae9fa475da78991ec8418e6ba0a1a57ca",
+      "width": 960,
+      "height": 720,
+      "download_method": "Wikimedia Commons JPEG 960px thumbnail",
+      "derivative_note": "Commons thumbnail; no other edits; original licence applies",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Snow_removal_in_Helsinki_207.jpg/960px-Snow_removal_in_Helsinki_207.jpg"
+    },
+    {
+      "id": "helsinki-munkkiniemi-koirakyltti",
+      "path": "assets/images/pictures/helsinki-munkkiniemi-koirakyltti.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Eth%C3%A4n_kakkaa.jpg",
+      "author": "BiiJii",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "alt_fi": "Nurmikolla on kyltti, jossa on koiran kuva, punainen rasti ja teksti «Ethän kakkaa tähän!»; Munkkiniemi, Helsinki, 2019.",
+      "alt_uk": "Біла табличка на газоні з малюнком собаки й червоним хрестом; Гельсінкі, 2019 рік.",
+      "levels": [
+        "B1.2"
+      ],
+      "topics": [
+        "environment"
+      ],
+      "teacher_review": "pending",
+      "state": "verified_binary",
+      "bytes": 578629,
+      "sha256": "faeeb8f30327e4bad1868f9c60a5e17055777872a35f88ba81207acdd31a64bc",
+      "width": 960,
+      "height": 1280,
+      "download_method": "Wikimedia Commons JPEG 960px thumbnail",
+      "derivative_note": "Commons thumbnail; no other edits; original licence applies",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Eth%C3%A4n_kakkaa.jpg/960px-Eth%C3%A4n_kakkaa.jpg"
+    },
+    {
+      "id": "jyvaskyla-ladut-suljettu",
+      "path": "assets/images/pictures/jyvaskyla-ladut-suljettu.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Skiing_tracks_closed.jpg",
+      "author": "Tiia Monto",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "alt_fi": "Punaisessa taulussa on ilmoitus «Ladut on suljettu koronaviruksen leviämisen ehkäisemiseksi!»; taustalla hiihtolatu, Jyväskylä, maaliskuu 2020.",
+      "alt_uk": "Червоний щит з оголошенням біля лижні в лісі; Ювяскюля, березень 2020 року.",
+      "levels": [
+        "B1.1"
+      ],
+      "topics": [
+        "health"
+      ],
+      "teacher_review": "pending",
+      "state": "verified_binary",
+      "bytes": 101630,
+      "sha256": "c334b2f6150fd6e7a54da53d7a0f313614db255d05c11aaef117e0bd726a68be",
+      "width": 960,
+      "height": 760,
+      "download_method": "Wikimedia Commons JPEG 960px thumbnail",
+      "derivative_note": "Commons thumbnail; no other edits; original licence applies",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Skiing_tracks_closed.jpg/960px-Skiing_tracks_closed.jpg"
+    },
+    {
+      "id": "helsinki-sturenkatu-ammattiopisto",
+      "path": "assets/images/pictures/helsinki-sturenkatu-ammattiopisto.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Stadin_ammatti_ja_aikuisopisto_Sturenkatu.jpg",
+      "author": "Ypsilon from Finland",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "alt_fi": "Iso vaalea ja punatiilinen koulurakennus kadun kulmassa, edessä autoja ja suojatie; Stadin ammatti- ja aikuisopisto, Helsinki, 2023.",
+      "alt_uk": "Великі навчальні корпуси на розі вулиці, перед ними авта й пішохідний перехід; Гельсінкі, 2023 рік.",
+      "levels": [
+        "A2.1"
+      ],
+      "topics": [
+        "work"
+      ],
+      "teacher_review": "pending",
+      "state": "verified_binary",
+      "bytes": 169962,
+      "sha256": "09a9ab639f7cbe71c0a75aca4799529394d46428ebd46951cae1c0cb1dfd555b",
+      "width": 960,
+      "height": 720,
+      "download_method": "Wikimedia Commons JPEG 960px thumbnail",
+      "derivative_note": "Commons thumbnail; no other edits; original licence applies",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Stadin_ammatti_ja_aikuisopisto_Sturenkatu.jpg/960px-Stadin_ammatti_ja_aikuisopisto_Sturenkatu.jpg"
+    },
+    {
+      "id": "espoo-niittykummun-leikkipaikka",
+      "path": "assets/images/pictures/espoo-niittykummun-leikkipaikka.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Niittykummunpuisto_Bronto-puisto_Espoo_280923.jpg",
+      "author": "Drefer",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "alt_fi": "Leikkipaikka syksyllä: edessä kaupungin kyltti, jossa on osoite, hätänumero ja kaksi kieltomerkkiä, taustalla kerrostaloja; Espoo, 2023.",
+      "alt_uk": "Дитячий майданчик восени, на стовпі табличка міста з адресою; Еспоо, 2023 рік.",
+      "levels": [
+        "A2.2"
+      ],
+      "topics": [
+        "housing"
+      ],
+      "teacher_review": "pending",
+      "state": "verified_binary",
+      "bytes": 288681,
+      "sha256": "89ee1ef6923edace7ae0d3c93a91289133980332fc36968badbce7db51d1e0f0",
+      "width": 960,
+      "height": 640,
+      "download_method": "Wikimedia Commons JPEG 960px thumbnail",
+      "derivative_note": "Commons thumbnail; no other edits; original licence applies",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Niittykummunpuisto_Bronto-puisto_Espoo_280923.jpg/960px-Niittykummunpuisto_Bronto-puisto_Espoo_280923.jpg"
+    },
+    {
+      "id": "helsinki-lahijuna-merkit",
+      "path": "assets/images/pictures/helsinki-lahijuna-merkit.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Bicycles_and_baby_carriages_Hki14_Py%C3%B6r%C3%A4t_ja_vaunut_mukaan.jpg",
+      "author": "Anneli Salo",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "alt_fi": "Junavaunun kyljessä oven vieressä on viisi sinistä merkkiä: pyörätuoli, polkupyörä, lastenvaunut, yliviivattu pullo ja yliviivattu koira; Helsinki, 2008.",
+      "alt_uk": "П'ять синіх малюнків на вагоні біля дверей; Гельсінкі, 2008 рік.",
+      "levels": [
+        "A2.1"
+      ],
+      "topics": [
+        "travel"
+      ],
+      "teacher_review": "pending",
+      "state": "verified_binary",
+      "bytes": 124278,
+      "sha256": "ce21ab0b0fde9824d5ff44cfc9b77ee117cd0c8676895665c79f1511aaab3e09",
+      "width": 960,
+      "height": 723,
+      "download_method": "Wikimedia Commons JPEG 960px thumbnail",
+      "derivative_note": "Commons thumbnail; no other edits; original licence applies",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Bicycles_and_baby_carriages_Hki14_Py%C3%B6r%C3%A4t_ja_vaunut_mukaan.jpg/960px-Bicycles_and_baby_carriages_Hki14_Py%C3%B6r%C3%A4t_ja_vaunut_mukaan.jpg"
+    },
+    {
+      "id": "iisalmi-elokuvateatteri-kuvalipas",
+      "path": "assets/images/pictures/iisalmi-elokuvateatteri-kuvalipas.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Kuvalipas_Pohjolankatu_6_Iisalmi_20230621.jpg",
+      "author": "Estormiz",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "alt_fi": "Elokuvateatterin sisäänkäynti: lasiovet, elokuvajulisteita ja kylttejä; ovessa lukee «Lipunmyynti suljettu»; Iisalmi, 2023.",
+      "alt_uk": "Вхід до кінотеатру: скляні двері, афіші на стіні й велосипед; Іісалмі, 2023 рік.",
+      "levels": [
+        "A2.1"
+      ],
+      "topics": [
+        "culture"
+      ],
+      "teacher_review": "pending",
+      "state": "verified_binary",
+      "bytes": 223865,
+      "sha256": "f50a367d5fa209e1387db572502f72168e4f6dd8ed1b405d8f0605acbc8222a9",
+      "width": 960,
+      "height": 720,
+      "download_method": "Wikimedia Commons JPEG 960px thumbnail",
+      "derivative_note": "Commons thumbnail; no other edits; original licence applies",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Kuvalipas_Pohjolankatu_6_Iisalmi_20230621.jpg/960px-Kuvalipas_Pohjolankatu_6_Iisalmi_20230621.jpg"
+    },
+    {
+      "id": "vantaa-kiviston-terveysasema-ovi",
+      "path": "assets/images/pictures/vantaa-kiviston-terveysasema-ovi.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Kivis_-_Vantaankoskentie_69_-_Kivist%C3%B6,_Vantaa_-_5_-_Kivist%C3%B6n_terveysasema.jpg",
+      "author": "Paju~commonswiki",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "alt_fi": "Terveysaseman lasiovi. Ovessa on lappu «Oven avauspainike» ja nuoli vasemmalle, ikkunassa lukee «Lääkehappi»; Vantaa, 2023.",
+      "alt_uk": "Скляні двері медичного центру, на них аркуш зі стрілкою; Вантаа, 2023 рік.",
+      "levels": [
+        "A2.2"
+      ],
+      "topics": [
+        "health"
+      ],
+      "teacher_review": "pending",
+      "state": "verified_binary",
+      "bytes": 111852,
+      "sha256": "588d66be7089405e7e7dc44728eb4f980a1ddcda4fdd36300bfe7273156276f6",
+      "width": 960,
+      "height": 715,
+      "download_method": "Wikimedia Commons JPEG 960px thumbnail",
+      "derivative_note": "Commons thumbnail; no other edits; original licence applies",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Kivis_-_Vantaankoskentie_69_-_Kivist%C3%B6%2C_Vantaa_-_5_-_Kivist%C3%B6n_terveysasema.jpg/960px-Kivis_-_Vantaankoskentie_69_-_Kivist%C3%B6%2C_Vantaa_-_5_-_Kivist%C3%B6n_terveysasema.jpg"
+    },
+    {
+      "id": "tampere-annala-kuljetusrobotti",
+      "path": "assets/images/pictures/tampere-annala-kuljetusrobotti.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Delivery_robots,_city_bikes,_Posti_and_Matkahuolto_parcel_lockers_near_Sale_Annala.jpg",
+      "author": "DaysBrief205",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "alt_fi": "Kaupan edessä on valkoinen kuljetusrobotti, kaupunkipyöriä ja pakettiautomaatteja; robotin kyljessä lukee «Kuljetan ruokaostoksia!»; Tampere, 2026.",
+      "alt_uk": "Маленький білий візок на колесах біля крамниці, за ним міські велосипеди й поштомати; Тампере, 2026 рік.",
+      "levels": [
+        "B1.2"
+      ],
+      "topics": [
+        "services"
+      ],
+      "teacher_review": "pending",
+      "state": "verified_binary",
+      "bytes": 387986,
+      "sha256": "37ec375f597267f3b92507303c27ebc351b0ebf8d3ae65b54a3f78c91958bc9b",
+      "width": 960,
+      "height": 1280,
+      "download_method": "Wikimedia Commons JPEG 960px thumbnail",
+      "derivative_note": "Commons thumbnail; no other edits; original licence applies",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Delivery_robots%2C_city_bikes%2C_Posti_and_Matkahuolto_parcel_lockers_near_Sale_Annala.jpg/960px-Delivery_robots%2C_city_bikes%2C_Posti_and_Matkahuolto_parcel_lockers_near_Sale_Annala.jpg"
+    },
+    {
+      "id": "tikkurila-juna-asema-laituri",
+      "path": "assets/images/pictures/tikkurila-juna-asema-laituri.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Platform_of_Tikkurila_railway_station_in_Tikkurila,_Vantaa,_Finland,_2021_May.jpg",
+      "author": "Ximonic (Simo Räsänen)",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "alt_fi": "Aseman laituri illalla: näyttötaulu raiteella 6 ja pyöräilykieltomerkki, jonka alla lukee «Taluttaminen sallittu»; Tikkurila, Vantaa, 2021.",
+      "alt_uk": "Перон увечері: табло, годинник і знак на стовпі; Тіккуріла, Вантаа, 2021 рік.",
+      "levels": [
+        "A2.2"
+      ],
+      "topics": [
+        "travel"
+      ],
+      "teacher_review": "pending",
+      "state": "verified_binary",
+      "bytes": 228276,
+      "sha256": "aa3a38ab3d669a1c934c4f2ead059369e5f365ce29ec1aa20b18d915b5d6b424",
+      "width": 960,
+      "height": 658,
+      "download_method": "Wikimedia Commons JPEG 960px thumbnail",
+      "derivative_note": "Commons thumbnail; no other edits; original licence applies",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Platform_of_Tikkurila_railway_station_in_Tikkurila%2C_Vantaa%2C_Finland%2C_2021_May.jpg/960px-Platform_of_Tikkurila_railway_station_in_Tikkurila%2C_Vantaa%2C_Finland%2C_2021_May.jpg"
+    },
+    {
+      "id": "vantaa-hakunila-raitiotietyomaa",
+      "path": "assets/images/pictures/vantaa-hakunila-raitiotietyomaa.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Tramline_construction_by_Hakunilantie_in_Hakunila,_Vantaa,_Finland,_2026_June_-_3.jpg",
+      "author": "Ximonic (Simo Räsänen)",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "alt_fi": "Kävelytien alussa on pyöreä keltapunainen merkki, jossa on yliviivattu jalankulkija, pyörä ja mopo; takana työmaa; Hakunila, Vantaa, 2026.",
+      "alt_uk": "Круглий знак на початку доріжки, за ним будівництво трамвайної лінії; Вантаа, 2026 рік.",
+      "levels": [
+        "A2.2"
+      ],
+      "topics": [
+        "travel"
+      ],
+      "teacher_review": "pending",
+      "state": "verified_binary",
+      "bytes": 289414,
+      "sha256": "9d6ec221ba52895d8a2f617d9436fdb094b258e4710f256ed21f96bc07d1d9ff",
+      "width": 960,
+      "height": 656,
+      "download_method": "Wikimedia Commons JPEG 960px thumbnail",
+      "derivative_note": "Commons thumbnail; no other edits; original licence applies",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Tramline_construction_by_Hakunilantie_in_Hakunila%2C_Vantaa%2C_Finland%2C_2026_June_-_3.jpg/960px-Tramline_construction_by_Hakunilantie_in_Hakunila%2C_Vantaa%2C_Finland%2C_2026_June_-_3.jpg"
+    },
+    {
+      "id": "kerava-kirjojen-kierratyskarry",
+      "path": "assets/images/pictures/kerava-kirjojen-kierratyskarry.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Book_recycling_in_Kerava_IMG_0263_C.JPG",
+      "author": "Anneli Salo",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "alt_fi": "Kirjaston punainen kärry, jossa on kolme hyllyä kirjoja; seinällä lappu «Tuo tullessasi, vie mennessäsi»; Kerava, 2011.",
+      "alt_uk": "Червоний візок із книжками, над ним аркуш із двома зеленими стрілками; бібліотека Керави, 2011 рік.",
+      "levels": [
+        "A2.2"
+      ],
+      "topics": [
+        "environment"
+      ],
+      "teacher_review": "pending",
+      "state": "verified_binary",
+      "bytes": 234163,
+      "sha256": "f031da2242bf89021c596383c7fc59da7dd4fb15d967638c4c70153b91e95ad7",
+      "width": 960,
+      "height": 1280,
+      "download_method": "Wikimedia Commons JPEG 960px thumbnail",
+      "derivative_note": "Commons thumbnail; no other edits; original licence applies",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Book_recycling_in_Kerava_IMG_0263_C.JPG/960px-Book_recycling_in_Kerava_IMG_0263_C.JPG"
+    },
+    {
+      "id": "helsinki-hakaniemi-kierratysauto",
+      "path": "assets/images/pictures/helsinki-hakaniemi-kierratysauto.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Loading_a_recycling_truck_in_Hakaniemi.jpg",
+      "author": "JIP",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "alt_fi": "Kuorma-auton lavalla työntekijä ottaa vastaan tavaroita, ja ihmiset odottavat vuoroaan kassien kanssa; Hakaniemi, Helsinki, 2022.",
+      "alt_uk": "Вантажівка з відкритим кузовом, біля неї люди з торбами; площа Гаканіємі, Гельсінкі, 2022 рік.",
+      "levels": [
+        "B1.1"
+      ],
+      "topics": [
+        "environment"
+      ],
+      "teacher_review": "pending",
+      "state": "verified_binary",
+      "bytes": 215208,
+      "sha256": "4b5eac30941ba3980ea01ae2d9c8899d15029317ff88150a7788804fe377c419",
+      "width": 960,
+      "height": 720,
+      "download_method": "Wikimedia Commons JPEG 960px thumbnail",
+      "derivative_note": "Commons thumbnail; no other edits; original licence applies",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Loading_a_recycling_truck_in_Hakaniemi.jpg/960px-Loading_a_recycling_truck_in_Hakaniemi.jpg"
+    },
+    {
+      "id": "parikkala-ei-mopoille",
+      "path": "assets/images/pictures/parikkala-ei-mopoille.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Literalism_in_Parikkala.jpg",
+      "author": "Pitke",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "alt_fi": "Moottoripyörä on pysäköity seinän viereen, ja seinässä on kyltti «Ei mopoille!»; Parikkala, 2015.",
+      "alt_uk": "Чорно-червоний легкий мотоцикл біля стіни з маленькою синьою табличкою; Паріккала, 2015 рік.",
+      "levels": [
+        "B2.1"
+      ],
+      "topics": [
+        "society"
+      ],
+      "teacher_review": "pending",
+      "state": "verified_binary",
+      "bytes": 135571,
+      "sha256": "2b5adcc7a2db98016a5de7431475994aaae7fa818d962cd770ca0a8392da9f89",
+      "width": 960,
+      "height": 594,
+      "download_method": "Wikimedia Commons JPEG 960px thumbnail",
+      "derivative_note": "Commons thumbnail; no other edits; original licence applies",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Literalism_in_Parikkala.jpg/960px-Literalism_in_Parikkala.jpg"
+    },
+    {
+      "id": "kajaani-tavarakirppis",
+      "path": "assets/images/pictures/kajaani-tavarakirppis.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Tavarakirppis_Kalevankatu_1_Kajaani_20210623.jpg",
+      "author": "Estormiz",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "alt_fi": "Kirpputorin ikkunat ja ovi kadulla, edessä kolme polkupyörää; ovessa aukioloajat ja ikkunassa «Kahvila 2,50»; Kajaani, 2021.",
+      "alt_uk": "Вітрина крамниці, перед нею три велосипеди; Каяані, 2021 рік.",
+      "levels": [
+        "A1.3"
+      ],
+      "topics": [
+        "services"
+      ],
+      "teacher_review": "pending",
+      "state": "verified_binary",
+      "bytes": 234327,
+      "sha256": "93dd784c892789b6b44a0771a580981397653d2c303c8b600f86953d5dd7f7f0",
+      "width": 960,
+      "height": 721,
+      "download_method": "Wikimedia Commons JPEG 960px thumbnail",
+      "derivative_note": "Commons thumbnail; no other edits; original licence applies",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Tavarakirppis_Kalevankatu_1_Kajaani_20210623.jpg/960px-Tavarakirppis_Kalevankatu_1_Kajaani_20210623.jpg"
+    },
+    {
+      "id": "linja-autopysakin-merkit",
+      "path": "assets/images/pictures/linja-autopysakin-merkit.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Bus_signs_fin.jpg",
+      "author": "Jarno Heikkinen, Kannus",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "alt_fi": "Tolpassa on kolme merkkiä päällekkäin: keltainen bussimerkki, sininen bussimerkki ja lisäkyltti «Pikavuoro»; kuva vuodelta 2019.",
+      "alt_uk": "Стовп із трьома табличками одна над одною на тлі неба; фото 2019 року.",
+      "levels": [
+        "A2.1"
+      ],
+      "topics": [
+        "travel"
+      ],
+      "teacher_review": "pending",
+      "state": "verified_binary",
+      "bytes": 105936,
+      "sha256": "671ae5759cffe95f8f6f2630bf592797f9a1f4711bc3d1f942cec19225ae3af5",
+      "width": 960,
+      "height": 640,
+      "download_method": "Wikimedia Commons JPEG 960px thumbnail",
+      "derivative_note": "Commons thumbnail; no other edits; original licence applies",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Bus_signs_fin.jpg/960px-Bus_signs_fin.jpg"
+    },
+    {
+      "id": "lahti-launeen-kirjaston-lehtisali",
+      "path": "assets/images/pictures/lahti-launeen-kirjaston-lehtisali.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Launeen_kirjasto_2025_(OMA202540-12%2B(numero)).jpg",
+      "author": "Tiina Rekola",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "alt_fi": "Kirjaston lukusali: seinällä paljon aikakauslehtiä, edessä punaisia nojatuoleja ja punainen sohva; Lahti, 2025.",
+      "alt_uk": "Зал бібліотеки з червоними кріслами й полицею на всю стіну; Лахті, 2025 рік.",
+      "levels": [
+        "A1.3"
+      ],
+      "topics": [
+        "culture"
+      ],
+      "teacher_review": "pending",
+      "state": "verified_binary",
+      "bytes": 159919,
+      "sha256": "0a84eb7e89e114638114b7b8d64f49913aee20bd03daf847bb93567b7deb3b7b",
+      "width": 960,
+      "height": 640,
+      "download_method": "Wikimedia Commons JPEG 960px thumbnail",
+      "derivative_note": "Commons thumbnail; no other edits; original licence applies",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Launeen_kirjasto_2025_%28OMA202540-12%2B%28numero%29%29.jpg/960px-Launeen_kirjasto_2025_%28OMA202540-12%2B%28numero%29%29.jpg"
     }
   ],
   "failures": [],
   "status": "binary_sha256_validated",
-  "imported_on": "2026-12-22",
+  "imported_on": "2026-12-26",
   "teacher_review": "pending"
 }

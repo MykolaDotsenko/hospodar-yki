@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "created_at": "2026-12-23",
-  "purpose": "Listening lessons on short passages of real conversations: three lecturers of Finnish (assets/audio/human/tamk-keskustelu, CC BY 4.0), a man who learned digital skills as an adult (assets/audio/human/sotepeda-digitaidot, CC BY-SA 4.0) and a community house for men in Tampere (assets/audio/human/miestamo-mattila, CC BY-SA 4.0). LEARN only, never an EXAM item; the shape of a listening lesson, so the same mission, keys and evidence apply. The text stays hidden until the own answers or until the learner asks for help. scene_uk says before listening who speaks and about what, never an answer. The questions, keys, explanations, glosses, pairs of spoken and written forms and speaking turns are project originals; the conversations are not.",
+  "purpose": "Listening lessons on short passages of real conversations: three lecturers of Finnish (assets/audio/human/tamk-keskustelu, CC BY 4.0), a man who learned digital skills as an adult (assets/audio/human/sotepeda-digitaidot, CC BY-SA 4.0) and a community house for men in Tampere (assets/audio/human/miestamo-mattila, CC BY-SA 4.0); since 26.12.2026 also volunteers who help young people with mathematics (matikkakummit), an entrepreneur (yrittajan-matematiikka), a talk about fears of learning (oppimisen-pelot; all CC BY-SA 4.0) and two speech therapists (puheterapeutin-tyo, CC BY 4.0). LEARN only, never an EXAM item; the shape of a listening lesson, so the same mission, keys and evidence apply. The text stays hidden until the own answers or until the learner asks for help. scene_uk says before listening who speaks and about what, never an answer. The questions, keys, explanations, glosses, pairs of spoken and written forms and speaking turns are project originals; the conversations are not.",
   "captions": "WebVTT beside each recording; cue ids are paragraph.line, and a paragraph is where the recording may stop.",
   "lessons": [
     {
@@ -2567,6 +2567,1762 @@
         "schema": "hospodar-editor-check-v1",
         "round": "2026-12-25-kysymykset",
         "content_hash": "sha256:f625f12d5533bdc301fe8883800b9d1237ccae8465831207063e70f79255ce51"
+      }
+    },
+    {
+      "id": "talk-matikkakummien-alku",
+      "recording_id": "matikkakummien-alku",
+      "title_fi": "Matikkakummien alku",
+      "topic": "society",
+      "level_target": "B1+",
+      "material_type": "spontaneous_conversation_excerpt",
+      "narrators_type": "human_spontaneous_conversation",
+      "path": "assets/audio/human/matikkakummit/matikkakummien-alku.mp3",
+      "subtitles_path": "assets/audio/human/matikkakummit/matikkakummien-alku.fi.vtt",
+      "duration_seconds": 50.42,
+      "scene_uk": "У Турку дорослі добровольці допомагають молоді з математикою. На зустрічі для вчителів розповідають, як усе починалося.",
+      "questions": [
+        {
+          "id": "talk-matikkakummien-alku-q1",
+          "prompt_fi": "Miten ensimmäinen tapaaminen onnistui?",
+          "options_fi": [
+            "Paikalle tuli yksi kummi.",
+            "Paikalle tuli viisi kummia.",
+            "Kukaan ei tullut paikalle."
+          ],
+          "correct_index": 0,
+          "why_uk": "Рекламували багато, а прийшла одна людина. П'ятеро їх стало згодом.",
+          "evidence_fi": "me saatiin yksi kummi"
+        },
+        {
+          "id": "talk-matikkakummien-alku-q2",
+          "prompt_fi": "Miten kummeja saatiin ensin lisää?",
+          "options_fi": [
+            "Koulut etsivät heitä.",
+            "Kummi houkutteli tuttujaan.",
+            "Nuoret pyysivät sukulaisia."
+          ],
+          "correct_index": 1,
+          "why_uk": "Перша людина поступово привела друзів.",
+          "evidence_fi": "toi vähitellen ystäviään mukaan"
+        },
+        {
+          "id": "talk-matikkakummien-alku-q3",
+          "prompt_fi": "Mistä noin viisitoista uutta kummia kuuli toiminnasta?",
+          "options_fi": [
+            "Toritapahtumasta",
+            "Oppilaitoksesta",
+            "Sanomalehdestä"
+          ],
+          "correct_index": 2,
+          "why_uk": "Про них написала газета Turun Sanomat, і так прийшли нові люди.",
+          "evidence_fi": "päästiin Turun Sanomiin"
+        },
+        {
+          "id": "talk-matikkakummien-alku-q4",
+          "prompt_fi": "Mitä tapahtuu seuraavaksi?",
+          "options_fi": [
+            "Uusia kummeja koulutetaan.",
+            "Toiminta siirtyy kirjastoon.",
+            "Kummit saavat palkkaa."
+          ],
+          "correct_index": 0,
+          "why_uk": "На наступне навчання вже записалися нові охочі.",
+          "evidence_fi": "seuraavaanki koulutukseen"
+        }
+      ],
+      "spoken_forms": [
+        {
+          "said_fi": "oikeestaan",
+          "written_fi": "oikeastaan"
+        },
+        {
+          "said_fi": "tää",
+          "written_fi": "tämä"
+        },
+        {
+          "said_fi": "me alotettiin",
+          "written_fi": "me aloitimme"
+        },
+        {
+          "said_fi": "me saatiin",
+          "written_fi": "me saimme"
+        },
+        {
+          "said_fi": "viistoista",
+          "written_fi": "viisitoista"
+        },
+        {
+          "said_fi": "kaksviis",
+          "written_fi": "kaksikymmentäviisi"
+        }
+      ],
+      "speak_fi": "Miten itse etsisit ihmisiä mukaan uuteen toimintaan? Kerro kaksi tapaa ja sano, kumpi toimisi mielestäsi paremmin.",
+      "speak_uk": "Як би ти шукав(ла) людей для нової справи? Назви два способи й скажи, який, на твою думку, спрацював би краще.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-puhe",
+        "content_hash": "sha256:648b2f67966f58eea1c78e7af3a978ada47aa6aacd083aac568ea7a57b42f948"
+      }
+    },
+    {
+      "id": "talk-nuoret-ja-kummit",
+      "recording_id": "nuoret-ja-kummit",
+      "title_fi": "Kuulijan kysymys",
+      "topic": "society",
+      "level_target": "B1+",
+      "material_type": "spontaneous_conversation_excerpt",
+      "narrators_type": "human_spontaneous_conversation",
+      "path": "assets/audio/human/matikkakummit/nuoret-ja-kummit.mp3",
+      "subtitles_path": "assets/audio/human/matikkakummit/nuoret-ja-kummit.fi.vtt",
+      "duration_seconds": 51.85,
+      "scene_uk": "У Турку дорослі добровольці допомагають молоді з математикою. Слухачі питають, як молодь ставиться до цих помічників.",
+      "questions": [
+        {
+          "id": "talk-nuoret-ja-kummit-q1",
+          "prompt_fi": "Mikä oli alkuperäinen suunnitelma?",
+          "options_fi": [
+            "Kummi tulisi suvusta.",
+            "Kummi valittaisiin arvalla.",
+            "Kummi vaihtuisi välillä."
+          ],
+          "correct_index": 2,
+          "why_uk": "Спершу думали міняти наставників.",
+          "evidence_fi": "me vaihdettais kummia"
+        },
+        {
+          "id": "talk-nuoret-ja-kummit-q2",
+          "prompt_fi": "Miksi suunnitelmasta luovuttiin?",
+          "options_fi": [
+            "Kummeja oli liian vähän.",
+            "Aikataulut eivät sopineet.",
+            "Nuoret ja kummit ystävystyivät."
+          ],
+          "correct_index": 2,
+          "why_uk": "Дружба почалася одразу, і молодь хотіла лишитися зі своїм наставником.",
+          "evidence_fi": "he halus pitää samaa kummia"
+        },
+        {
+          "id": "talk-nuoret-ja-kummit-q3",
+          "prompt_fi": "Minkä puhuja uskoo vaikuttavan nuoriin?",
+          "options_fi": [
+            "Kummien pitkän kokemuksen",
+            "Kummien hyvän tahdon",
+            "Kummien nuoren iän"
+          ],
+          "correct_index": 1,
+          "why_uk": "Молодь знає: наставники прийшли добровільно, лише щоб допомогти.",
+          "evidence_fi": "nimenomaan haluavat auttaa heitä"
+        }
+      ],
+      "spoken_forms": [
+        {
+          "said_fi": "sillon",
+          "written_fi": "silloin"
+        },
+        {
+          "said_fi": "mut",
+          "written_fi": "mutta"
+        },
+        {
+          "said_fi": "he halus",
+          "written_fi": "he halusivat"
+        },
+        {
+          "said_fi": "yks",
+          "written_fi": "yksi"
+        },
+        {
+          "said_fi": "vapaaehtosia",
+          "written_fi": "vapaaehtoisia"
+        },
+        {
+          "said_fi": "eikä oo",
+          "written_fi": "eikä ole"
+        }
+      ],
+      "speak_fi": "Kuka on auttanut sinua niin, että olet kiintynyt häneen? Kerro, miten tutustuitte.",
+      "speak_uk": "Хто допоміг тобі так, що ви зблизилися й тобі дорога ця людина? Розкажи, як ви познайомилися.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-puhe",
+        "content_hash": "sha256:bc8d66c883b5b21fad3a609c21af1f9c0d21417619d017daa8feaeff45f7e52b"
+      }
+    },
+    {
+      "id": "talk-tunti-matikkaa",
+      "recording_id": "tunti-matikkaa",
+      "title_fi": "Tunti matikkaa",
+      "topic": "identity",
+      "level_target": "B1+",
+      "material_type": "spontaneous_conversation_excerpt",
+      "narrators_type": "human_spontaneous_conversation",
+      "path": "assets/audio/human/matikkakummit/tunti-matikkaa.mp3",
+      "subtitles_path": "assets/audio/human/matikkakummit/tunti-matikkaa.fi.vtt",
+      "duration_seconds": 38.32,
+      "scene_uk": "У Турку дорослі добровольці допомагають молоді з математикою. Тут розповідають, як минає зустріч.",
+      "questions": [
+        {
+          "id": "talk-tunti-matikkaa-q1",
+          "prompt_fi": "Kuinka kauan tapaamiset usein kestivät?",
+          "options_fi": [
+            "Alle tunnin",
+            "Tasan tunnin",
+            "Yli tunnin"
+          ],
+          "correct_index": 2,
+          "why_uk": "Мала бути година, та часто виходило довше.",
+          "evidence_fi": "venähti vähän pitemmäks"
+        },
+        {
+          "id": "talk-tunti-matikkaa-q2",
+          "prompt_fi": "Mistä tapaamisessa lähdetään liikkeelle?",
+          "options_fi": [
+            "Kummin valmiista tehtävistä",
+            "Nuoren omista pulmista",
+            "Oppikirjan seuraavasta luvusta"
+          ],
+          "correct_index": 1,
+          "why_uk": "Спершу учень розповідає, що в нього не виходить.",
+          "evidence_fi": "mitä ongelmia hänellä on"
+        },
+        {
+          "id": "talk-tunti-matikkaa-q3",
+          "prompt_fi": "Mikä on tapaamisten tavoite?",
+          "options_fi": [
+            "Tehtävät valmistuvat ajoissa.",
+            "Nuori oppii itse.",
+            "Kummi oppii opettamaan."
+          ],
+          "correct_index": 1,
+          "why_uk": "Наставник не розв'язує завдань замість учня: головне, щоб той навчився.",
+          "evidence_fi": "saada sitä oppimista aikaan"
+        }
+      ],
+      "spoken_forms": [
+        {
+          "said_fi": "sillon",
+          "written_fi": "silloin"
+        },
+        {
+          "said_fi": "pitemmäks",
+          "written_fi": "pitemmäksi"
+        },
+        {
+          "said_fi": "ratkastaan",
+          "written_fi": "ratkaistaan"
+        },
+        {
+          "said_fi": "rohkasta",
+          "written_fi": "rohkaista"
+        },
+        {
+          "said_fi": "ittään",
+          "written_fi": "itseään"
+        },
+        {
+          "said_fi": "kummi laskis",
+          "written_fi": "kummi laskisi"
+        }
+      ],
+      "speak_fi": "Miten sinä opit parhaiten: kokeilemalla itse vai kuuntelemalla toisen neuvoja? Kerro esimerkki.",
+      "speak_uk": "Як ти вчишся найкраще: коли пробуєш сам(а) чи коли хтось радить? Наведи приклад.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-puhe",
+        "content_hash": "sha256:64c85dd0c1d9ab32eda09012eabd1ab500d6467215ca3da505c470b5a2b3dcb2"
+      }
+    },
+    {
+      "id": "talk-hyvat-parit",
+      "recording_id": "hyvat-parit",
+      "title_fi": "Hyvät parit",
+      "topic": "society",
+      "level_target": "B1+",
+      "material_type": "spontaneous_conversation_excerpt",
+      "narrators_type": "human_spontaneous_conversation",
+      "path": "assets/audio/human/matikkakummit/hyvat-parit.mp3",
+      "subtitles_path": "assets/audio/human/matikkakummit/hyvat-parit.fi.vtt",
+      "duration_seconds": 28.55,
+      "scene_uk": "У Турку дорослі добровольці допомагають молоді з математикою. Розповідають, як вирішують, хто з ким працюватиме.",
+      "questions": [
+        {
+          "id": "talk-hyvat-parit-q1",
+          "prompt_fi": "Mitä yhteistä kaikilla kummeilla on?",
+          "options_fi": [
+            "Opettajan ura",
+            "Valmennus tehtävään",
+            "Oma perhe"
+          ],
+          "correct_index": 1,
+          "why_uk": "Усі наставники пройшли спеціальне навчання. Про вчительську роботу тут не йдеться.",
+          "evidence_fi": "meidän kummit on kaikki koulutettu"
+        },
+        {
+          "id": "talk-hyvat-parit-q2",
+          "prompt_fi": "Mitä kummeilta kysytään?",
+          "options_fi": [
+            "Mitä he opettaisivat mieluiten",
+            "Milloin heille sopii tavata",
+            "Miksi he tulivat mukaan"
+          ],
+          "correct_index": 0,
+          "why_uk": "Питають, яку математику і якого рівня вони хотіли б викладати.",
+          "evidence_fi": "mitä matematiikkaa he haluis opettaa"
+        },
+        {
+          "id": "talk-hyvat-parit-q3",
+          "prompt_fi": "Miten parit syntyvät?",
+          "options_fi": [
+            "Nuori valitsee kummin kuvasta.",
+            "Koordinaattori vertaa toiveita.",
+            "Kummi valitsee nuoren listalta."
+          ],
+          "correct_index": 1,
+          "why_uk": "Координатор поєднує їх так, щоб збігалися бажання обох.",
+          "evidence_fi": "molempien toiveiden mukaisesti"
+        }
+      ],
+      "spoken_forms": [
+        {
+          "said_fi": "keskustelee niistä",
+          "written_fi": "keskustelevat niistä"
+        },
+        {
+          "said_fi": "tavotteista",
+          "written_fi": "tavoitteista"
+        },
+        {
+          "said_fi": "kummit on",
+          "written_fi": "kummit ovat"
+        },
+        {
+          "said_fi": "siin yhteydessä",
+          "written_fi": "siinä yhteydessä"
+        },
+        {
+          "said_fi": "he haluis",
+          "written_fi": "he haluaisivat"
+        },
+        {
+          "said_fi": "minkä tasosta",
+          "written_fi": "minkätasoista"
+        }
+      ],
+      "speak_fi": "Millainen on sinun mielestäsi hyvä opettaja tai ohjaaja? Kerro kolme asiaa, joita toivot häneltä.",
+      "speak_uk": "Яким, на твою думку, має бути хороший учитель чи наставник? Назви три речі, яких ти від нього чекаєш.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-puhe",
+        "content_hash": "sha256:e69d7950ae6c26e32da522071bfbf92d09f6e201e2a98276cbae3724ee92f736"
+      }
+    },
+    {
+      "id": "talk-mista-kummit-tulevat",
+      "recording_id": "mista-kummit-tulevat",
+      "title_fi": "Mistä kummit tulevat?",
+      "topic": "work",
+      "level_target": "B1+",
+      "material_type": "spontaneous_conversation_excerpt",
+      "narrators_type": "human_spontaneous_conversation",
+      "path": "assets/audio/human/matikkakummit/mista-kummit-tulevat.mp3",
+      "subtitles_path": "assets/audio/human/matikkakummit/mista-kummit-tulevat.fi.vtt",
+      "duration_seconds": 33.99,
+      "scene_uk": "У Турку дорослі добровольці допомагають молоді з математикою. Розповідають, що це за люди.",
+      "questions": [
+        {
+          "id": "talk-mista-kummit-tulevat-q1",
+          "prompt_fi": "Mitä monet kummit ovat tehneet ennen?",
+          "options_fi": [
+            "Opettaneet korkeakoulussa",
+            "Soittaneet orkesterissa",
+            "Myyneet asuntoja"
+          ],
+          "correct_index": 0,
+          "why_uk": "Велика група — колишні викладачі університетів прикладних наук.",
+          "evidence_fi": "entisiä ammattikorkeakoulun opettajia"
+        },
+        {
+          "id": "talk-mista-kummit-tulevat-q2",
+          "prompt_fi": "Missä ammattiviulisti on oppinut matematiikkaa?",
+          "options_fi": [
+            "Musiikkikoulussa",
+            "Omin päin kirjoista",
+            "Yliopistossa"
+          ],
+          "correct_index": 2,
+          "why_uk": "Математика колись була основним або додатковим фахом в університеті, а потім людина обрала іншу дорогу.",
+          "evidence_fi": "opiskelleet matematiikkaa sivuaineena"
+        },
+        {
+          "id": "talk-mista-kummit-tulevat-q3",
+          "prompt_fi": "Miksi tällainen ihminen ryhtyy kummiksi?",
+          "options_fi": [
+            "Hän etsii uutta työtä.",
+            "Hänellä on ikävä vanhaa alaansa.",
+            "Hän haluaa tutustua naapureihin."
+          ],
+          "correct_index": 1,
+          "why_uk": "Такій людині бракує математики, і вона потроху мріяла викладати.",
+          "evidence_fi": "jääneet kaipaamaan sitä matematiikkaa"
+        }
+      ],
+      "spoken_forms": [
+        {
+          "said_fi": "jotka on",
+          "written_fi": "jotka ovat"
+        },
+        {
+          "said_fi": "semmosia",
+          "written_fi": "sellaisia"
+        },
+        {
+          "said_fi": "sit",
+          "written_fi": "sitten"
+        },
+        {
+          "said_fi": "meilt",
+          "written_fi": "meiltä"
+        },
+        {
+          "said_fi": "kumminki",
+          "written_fi": "kuitenkin"
+        },
+        {
+          "said_fi": "löytyny",
+          "written_fi": "löytynyt"
+        }
+      ],
+      "speak_fi": "Mitä alaa tai harrastusta sinä kaipaat? Kerro, mitä teit ennen ja voisitko palata siihen.",
+      "speak_uk": "За якою справою чи захопленням ти сумуєш? Розкажи, що ти робив(ла) раніше і чи можеш ти до цього повернутися.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-puhe",
+        "content_hash": "sha256:8a751378d4465a0ded71e91e53cba8eb7882ead8ac19612e13e4a85db9fc38c6"
+      }
+    },
+    {
+      "id": "talk-uusia-kummeja",
+      "recording_id": "uusia-kummeja",
+      "title_fi": "Uusia suunnitelmia",
+      "topic": "society",
+      "level_target": "B1+",
+      "material_type": "spontaneous_conversation_excerpt",
+      "narrators_type": "human_spontaneous_conversation",
+      "path": "assets/audio/human/matikkakummit/uusia-kummeja.mp3",
+      "subtitles_path": "assets/audio/human/matikkakummit/uusia-kummeja.fi.vtt",
+      "duration_seconds": 39.44,
+      "scene_uk": "У Турку дорослі добровольці допомагають молоді з математикою. Розповідають, що планують далі.",
+      "questions": [
+        {
+          "id": "talk-uusia-kummeja-q1",
+          "prompt_fi": "Minkä uuden aineen kummit Turussa ovat jo aloittaneet?",
+          "options_fi": [
+            "Ruotsin",
+            "Liikunnan",
+            "Äidinkielen"
+          ],
+          "correct_index": 0,
+          "why_uk": "Нове — наставники зі шведської. Решта поки що лише ідеї.",
+          "evidence_fi": "ihan uutena juttuna ruotsikummit"
+        },
+        {
+          "id": "talk-uusia-kummeja-q2",
+          "prompt_fi": "Mitä puhuja etsii?",
+          "options_fi": [
+            "Tiloja tapaamisille",
+            "Muita toimijoita hankkeeseen",
+            "Rahaa matkakuluihin"
+          ],
+          "correct_index": 1,
+          "why_uk": "Потрібні партнери, щоб разом подати заявку.",
+          "evidence_fi": "kaivataan yhteistyökumppaneita"
+        },
+        {
+          "id": "talk-uusia-kummeja-q3",
+          "prompt_fi": "Keitä puhuja pyytää ottamaan yhteyttä?",
+          "options_fi": [
+            "Nykyisiä kummeja",
+            "Turkulaisia nuoria",
+            "Muidenkin kaupunkien väkeä"
+          ],
+          "correct_index": 2,
+          "why_uk": "Писати можуть і ті, хто живе в інших місцевостях.",
+          "evidence_fi": "jos on muulta paikkakunnalta"
+        }
+      ],
+      "spoken_forms": [
+        {
+          "said_fi": "vois",
+          "written_fi": "voisi"
+        },
+        {
+          "said_fi": "tämmösii",
+          "written_fi": "tällaisia"
+        },
+        {
+          "said_fi": "sattuu olee",
+          "written_fi": "sattuu olemaan"
+        },
+        {
+          "said_fi": "haluis",
+          "written_fi": "haluaisi"
+        },
+        {
+          "said_fi": "lähtee mukaan",
+          "written_fi": "lähteä mukaan"
+        },
+        {
+          "said_fi": "rohkeesti",
+          "written_fi": "rohkeasti"
+        }
+      ],
+      "speak_fi": "Missä aineessa tai taidossa sinä voisit auttaa muita? Kerro, kenelle ja miten.",
+      "speak_uk": "З якого предмета чи вміння тобі було б легко допомагати іншим? Розкажи, кому і як.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-puhe",
+        "content_hash": "sha256:3237b066fb5f47a2dfdfc53954ce83e6c092da4e31d36673b6f6fc40d93722f2"
+      }
+    },
+    {
+      "id": "talk-hyva-laskupaa",
+      "recording_id": "hyva-laskupaa",
+      "title_fi": "Yrittäjän taito",
+      "topic": "work",
+      "level_target": "B1+",
+      "material_type": "spontaneous_conversation_excerpt",
+      "narrators_type": "human_spontaneous_conversation",
+      "path": "assets/audio/human/yrittajan-matematiikka/hyva-laskupaa.mp3",
+      "subtitles_path": "assets/audio/human/yrittajan-matematiikka/hyva-laskupaa.fi.vtt",
+      "duration_seconds": 43.73,
+      "scene_uk": "Розмова про підприємництво й математику. Згадують батька, який був підприємцем.",
+      "questions": [
+        {
+          "id": "talk-hyva-laskupaa-q1",
+          "prompt_fi": "Mitä puhujan isästä kerrotaan?",
+          "options_fi": [
+            "Hän opetti kansakoulussa.",
+            "Hän peri perheen yrityksen.",
+            "Hän perusti yrityksen nuorena."
+          ],
+          "correct_index": 2,
+          "why_uk": "Перші фірми він заснував приблизно у двадцять років.",
+          "evidence_fi": "ensimmäiset yrityksensä perustanu"
+        },
+        {
+          "id": "talk-hyva-laskupaa-q2",
+          "prompt_fi": "Millainen koulutus isällä oli?",
+          "options_fi": [
+            "Hyvin lyhyt",
+            "Kaupallinen",
+            "Tekninen"
+          ],
+          "correct_index": 0,
+          "why_uk": "Він закінчив лише народну школу, без якоїсь особливої освіти.",
+          "evidence_fi": "ilman sen kummempaa koulutusta"
+        },
+        {
+          "id": "talk-hyva-laskupaa-q3",
+          "prompt_fi": "Mitä puhuja ihaili isässään?",
+          "options_fi": [
+            "Nopeaa päässälaskua",
+            "Rohkeutta ottaa riskejä",
+            "Hyvää käytöstä asiakkaita kohtaan"
+          ],
+          "correct_index": 0,
+          "why_uk": "Батько швидко рахував у голові, за якою ціною продавати.",
+          "evidence_fi": "nopeesti pysty päässä hahmottamaan"
+        }
+      ],
+      "spoken_forms": [
+        {
+          "said_fi": "mä oon",
+          "written_fi": "minä olen"
+        },
+        {
+          "said_fi": "ite",
+          "written_fi": "itse"
+        },
+        {
+          "said_fi": "mun isä",
+          "written_fi": "isäni"
+        },
+        {
+          "said_fi": "vois sanoo",
+          "written_fi": "voisi sanoa"
+        },
+        {
+          "said_fi": "nykysin",
+          "written_fi": "nykyisin"
+        },
+        {
+          "said_fi": "nopeesti",
+          "written_fi": "nopeasti"
+        }
+      ],
+      "speak_fi": "Mitä taitoa ihailet jossakin perheenjäsenessäsi? Kerro, missä se on näkynyt.",
+      "speak_uk": "Яким умінням когось зі своєї родини ти захоплюєшся? Розкажи, де воно проявилося.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-puhe",
+        "content_hash": "sha256:71519c8bc4d6d212b4904fcadcc53528ff09bbdcf839020144990101386ca661"
+      }
+    },
+    {
+      "id": "talk-ensimmainen-tyontekija",
+      "recording_id": "ensimmainen-tyontekija",
+      "title_fi": "Ensimmäinen työntekijä",
+      "topic": "work",
+      "level_target": "B2.1",
+      "material_type": "spontaneous_conversation_excerpt",
+      "narrators_type": "human_spontaneous_conversation",
+      "path": "assets/audio/human/yrittajan-matematiikka/ensimmainen-tyontekija.mp3",
+      "subtitles_path": "assets/audio/human/yrittajan-matematiikka/ensimmainen-tyontekija.fi.vtt",
+      "duration_seconds": 26.02,
+      "scene_uk": "Розмова про підприємництво й математику. Ідеться про день, коли підприємець думає когось найняти.",
+      "questions": [
+        {
+          "id": "talk-ensimmainen-tyontekija-q1",
+          "prompt_fi": "Miltä esitys tuntui puhujasta?",
+          "options_fi": [
+            "Hyödylliseltä",
+            "Hieman pitkältä",
+            "Turhan vaikealta"
+          ],
+          "correct_index": 0,
+          "why_uk": "Допомога «проливає світло» на справу, тобто прояснює її.",
+          "evidence_fi": "aika valaseva"
+        },
+        {
+          "id": "talk-ensimmainen-tyontekija-q2",
+          "prompt_fi": "Kuka puhui työntekijän palkkaamisesta?",
+          "options_fi": [
+            "Järjestön juristi",
+            "Kokenut yrittäjä",
+            "Verottajan edustaja"
+          ],
+          "correct_index": 0,
+          "why_uk": "Розповідав юрист їхньої організації.",
+          "evidence_fi": "meidän lakimies kerto"
+        },
+        {
+          "id": "talk-ensimmainen-tyontekija-q3",
+          "prompt_fi": "Minkä summan puhuja sanoo olevan suurin?",
+          "options_fi": [
+            "Uuden työntekijän palkka",
+            "Palkan sivukulut",
+            "Tarvittava lisämyynti"
+          ],
+          "correct_index": 2,
+          "why_uk": "Найбільша сума — та, на яку мають зрости продажі.",
+          "evidence_fi": "joka on vielä huomattavasti isompi"
+        }
+      ],
+      "spoken_forms": [
+        {
+          "said_fi": "mulleki",
+          "written_fi": "minullekin"
+        },
+        {
+          "said_fi": "valaseva",
+          "written_fi": "valaiseva"
+        },
+        {
+          "said_fi": "yhessä",
+          "written_fi": "yhdessä"
+        },
+        {
+          "said_fi": "kerto",
+          "written_fi": "kertoi"
+        },
+        {
+          "said_fi": "sä vaan lasket",
+          "written_fi": "sinä vain lasket"
+        },
+        {
+          "said_fi": "oikeesti",
+          "written_fi": "oikeasti"
+        }
+      ],
+      "speak_fi": "Millaista olisi perustaa oma yritys Suomessa? Kerro yksi asia, joka innostaa, ja yksi, joka mietityttää.",
+      "speak_uk": "Як це було б — заснувати власну справу у Фінляндії? Назви одне, що захоплює, і одне, що змушує замислитися.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-puhe",
+        "content_hash": "sha256:d2bfd671f906b48065559448ba34a08e542d0dead0cf1fb8434acc141df197ca"
+      }
+    },
+    {
+      "id": "talk-koulu-kuin-yritys",
+      "recording_id": "koulu-kuin-yritys",
+      "title_fi": "Yrittäjyyden opetus",
+      "topic": "work",
+      "level_target": "B2.1",
+      "material_type": "spontaneous_conversation_excerpt",
+      "narrators_type": "human_spontaneous_conversation",
+      "path": "assets/audio/human/yrittajan-matematiikka/koulu-kuin-yritys.mp3",
+      "subtitles_path": "assets/audio/human/yrittajan-matematiikka/koulu-kuin-yritys.fi.vtt",
+      "duration_seconds": 39.08,
+      "scene_uk": "Розмова про підприємництво й математику. Ідеться про те, як учать майбутніх підприємців.",
+      "questions": [
+        {
+          "id": "talk-koulu-kuin-yritys-q1",
+          "prompt_fi": "Miten yrittäjyyden opiskeluun usein suhtaudutaan?",
+          "options_fi": [
+            "Sitä ei oteta ihan tosissaan.",
+            "Sitä pidetään liian vaikeana.",
+            "Sitä pidetään kalliina."
+          ],
+          "correct_index": 0,
+          "why_uk": "Багато хто думає, що це лише гра в крамницю.",
+          "evidence_fi": "vähän sitä leikkimistä"
+        },
+        {
+          "id": "talk-koulu-kuin-yritys-q2",
+          "prompt_fi": "Mikä on puhujan haave?",
+          "options_fi": [
+            "Yritykset antaisivat rahaa kouluille.",
+            "Opettajat olisivat entisiä yrittäjiä.",
+            "Koulut toimisivat yritysten tapaan."
+          ],
+          "correct_index": 2,
+          "why_uk": "Мрія така: щоб професійні школи й самі були наче підприємства.",
+          "evidence_fi": "olla ikään kuin yrityksiä"
+        },
+        {
+          "id": "talk-koulu-kuin-yritys-q3",
+          "prompt_fi": "Miksi yrittäjän taidot kuuluvat puhujan mielestä kaikille?",
+          "options_fi": [
+            "Kaikki perustavat oman yrityksen.",
+            "Kaupanpito on hauskaa.",
+            "Useimmat päätyvät yritykseen töihin."
+          ],
+          "correct_index": 2,
+          "why_uk": "Підприємцями стануть не всі, але майже всі працюватимуть на якомусь підприємстві.",
+          "evidence_fi": "lähestulkoon kaikki menee"
+        }
+      ],
+      "spoken_forms": [
+        {
+          "said_fi": "harjotella",
+          "written_fi": "harjoitella"
+        },
+        {
+          "said_fi": "tämmönen",
+          "written_fi": "tällainen"
+        },
+        {
+          "said_fi": "ne vois",
+          "written_fi": "ne voisivat"
+        },
+        {
+          "said_fi": "tarkota",
+          "written_fi": "tarkoita"
+        },
+        {
+          "said_fi": "jonkunlaiseen",
+          "written_fi": "jonkinlaiseen"
+        },
+        {
+          "said_fi": "sillon",
+          "written_fi": "silloin"
+        }
+      ],
+      "speak_fi": "Mitä koulussa pitäisi mielestäsi opettaa enemmän työelämää varten? Perustele kahdella syyllä.",
+      "speak_uk": "Чого, на твою думку, у школі варто більше вчити для роботи? Наведи дві причини.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-puhe",
+        "content_hash": "sha256:9b3b42e890ca87eadbf9a572034d421bac940998f2c8dab2696e77513c41f131"
+      }
+    },
+    {
+      "id": "talk-huono-jossakin",
+      "recording_id": "huono-jossakin",
+      "title_fi": "Huono jossakin",
+      "topic": "identity",
+      "level_target": "B1+",
+      "material_type": "spontaneous_conversation_excerpt",
+      "narrators_type": "human_spontaneous_conversation",
+      "path": "assets/audio/human/yrittajan-matematiikka/huono-jossakin.mp3",
+      "subtitles_path": "assets/audio/human/yrittajan-matematiikka/huono-jossakin.fi.vtt",
+      "duration_seconds": 18.55,
+      "scene_uk": "Розмова про підприємництво й математику. Ідеться про те, що люди кажуть про власні здібності.",
+      "questions": [
+        {
+          "id": "talk-huono-jossakin-q1",
+          "prompt_fi": "Milloin käsitys omasta huonoudesta syntyy?",
+          "options_fi": [
+            "Jo nuorena",
+            "Ensimmäisessä työssä",
+            "Vasta aikuisena"
+          ],
+          "correct_index": 0,
+          "why_uk": "Така думка про себе засідає змолоду.",
+          "evidence_fi": "tosi nuoresta"
+        },
+        {
+          "id": "talk-huono-jossakin-q2",
+          "prompt_fi": "Mistä oppiaineista puhuja puhuu?",
+          "options_fi": [
+            "Musiikista ja kuvataiteesta",
+            "Kielistä ja liikunnasta",
+            "Historiasta ja biologiasta"
+          ],
+          "correct_index": 1,
+          "why_uk": "Приклади — мови й фізкультура.",
+          "evidence_fi": "mä oon huono kielissä"
+        },
+        {
+          "id": "talk-huono-jossakin-q3",
+          "prompt_fi": "Mihin lausetta ”olen huono” on puhujan mukaan helppo käyttää?",
+          "options_fi": [
+            "Avun pyytämiseen",
+            "Muiden naurattamiseen",
+            "Itsensä puolustamiseen"
+          ],
+          "correct_index": 2,
+          "why_uk": "Цими словами легко виправдатися.",
+          "evidence_fi": "heittää sit aina puolustukseks"
+        }
+      ],
+      "spoken_forms": [
+        {
+          "said_fi": "iskostunu",
+          "written_fi": "iskostunut"
+        },
+        {
+          "said_fi": "mä oon",
+          "written_fi": "minä olen"
+        },
+        {
+          "said_fi": "jotenki",
+          "written_fi": "jotenkin"
+        },
+        {
+          "said_fi": "puolustukseks",
+          "written_fi": "puolustukseksi"
+        },
+        {
+          "said_fi": "hirveen",
+          "written_fi": "hirveän"
+        },
+        {
+          "said_fi": "tällasessa",
+          "written_fi": "tällaisessa"
+        }
+      ],
+      "speak_fi": "Missä pidit itseäsi ennen huonona? Kerro, onko mielesi muuttunut ja miksi.",
+      "speak_uk": "Що, на твою думку, тобі раніше не давалося? Розкажи, чи змінилася твоя думка і чому.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-puhe",
+        "content_hash": "sha256:3a586ba0d323c570cb5247e1b80a72efbf319327ea2077855731b1927e9b14fd"
+      }
+    },
+    {
+      "id": "talk-myyntihinta",
+      "recording_id": "myyntihinta",
+      "title_fi": "Mitä matikkaa työssä tarvitaan?",
+      "topic": "work",
+      "level_target": "B2.1",
+      "material_type": "spontaneous_conversation_excerpt",
+      "narrators_type": "human_spontaneous_conversation",
+      "path": "assets/audio/human/yrittajan-matematiikka/myyntihinta.mp3",
+      "subtitles_path": "assets/audio/human/yrittajan-matematiikka/myyntihinta.fi.vtt",
+      "duration_seconds": 27.69,
+      "scene_uk": "Розмова про підприємництво й математику. Згадують випадок з уроку в професійній школі.",
+      "questions": [
+        {
+          "id": "talk-myyntihinta-q1",
+          "prompt_fi": "Mitä laskutaitoa työssä yleensä tarvitaan?",
+          "options_fi": [
+            "Tavallisia peruslaskuja",
+            "Vaikeita yhtälöitä",
+            "Tilastojen tekemistä"
+          ],
+          "correct_index": 0,
+          "why_uk": "Досить додавати, віднімати, множити й рахувати відсотки — і розуміти, що рахуєш.",
+          "evidence_fi": "Ne on niitä perusjuttuja"
+        },
+        {
+          "id": "talk-myyntihinta-q2",
+          "prompt_fi": "Mitä opiskelijan piti laskea?",
+          "options_fi": [
+            "Kuukauden palkka",
+            "Tuotteen hinta",
+            "Työmatkan kesto"
+          ],
+          "correct_index": 1,
+          "why_uk": "Завдання було — вирахувати ціну товару.",
+          "evidence_fi": "laskee hinta jolleki tuotteelle"
+        },
+        {
+          "id": "talk-myyntihinta-q3",
+          "prompt_fi": "Mikä vastauksessa oli outoa?",
+          "options_fi": [
+            "Prosentti puuttui kokonaan.",
+            "Hinta oli monta kertaa liian korkea.",
+            "Tuote myytäisiin tappiolla."
+          ],
+          "correct_index": 2,
+          "why_uk": "Ціна продажу вийшла меншою за ціну купівлі: крамниця втрачала б гроші.",
+          "evidence_fi": "pienemmän hinnan kun se alkuperänen"
+        }
+      ],
+      "spoken_forms": [
+        {
+          "said_fi": "sillon ku",
+          "written_fi": "silloin kun"
+        },
+        {
+          "said_fi": "amisopettajana",
+          "written_fi": "ammattikoulun opettajana"
+        },
+        {
+          "said_fi": "pitää laskee",
+          "written_fi": "pitää laskea"
+        },
+        {
+          "said_fi": "jolleki",
+          "written_fi": "jollekin"
+        },
+        {
+          "said_fi": "myyntihinnaks",
+          "written_fi": "myyntihinnaksi"
+        },
+        {
+          "said_fi": "alkuperänen",
+          "written_fi": "alkuperäinen"
+        }
+      ],
+      "speak_fi": "Missä tilanteessa olet viimeksi laskenut päässä tai puhelimella? Kerro, mitä laskit ja miksi.",
+      "speak_uk": "Коли ти востаннє рахував(ла) в голові чи на телефоні? Розкажи, що саме й навіщо.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-puhe",
+        "content_hash": "sha256:9b76f5c6eec4b2458f4f8e0e03163d5110fd27b49054642f49abb9b42fd235e8"
+      }
+    },
+    {
+      "id": "talk-mita-jos-vastaan-vaarin",
+      "recording_id": "mita-jos-vastaan-vaarin",
+      "title_fi": "Pelkoja luokassa",
+      "topic": "identity",
+      "level_target": "B1",
+      "material_type": "spontaneous_conversation_excerpt",
+      "narrators_type": "human_spontaneous_conversation",
+      "path": "assets/audio/human/oppimisen-pelot/mita-jos-vastaan-vaarin.mp3",
+      "subtitles_path": "assets/audio/human/oppimisen-pelot/mita-jos-vastaan-vaarin.fi.vtt",
+      "duration_seconds": 36.23,
+      "scene_uk": "Про страхи в навчанні розповідають у службі для молоді Vamos у Турку. Тут зачитують, чого молодь боїться на уроках.",
+      "questions": [
+        {
+          "id": "talk-mita-jos-vastaan-vaarin-q1",
+          "prompt_fi": "Mitä nuori pelkää, jos hän vastaa väärin?",
+          "options_fi": [
+            "Häntä pidetään tyhmänä.",
+            "Hän joutuu jälki-istuntoon.",
+            "Hänen arvosanansa laskee."
+          ],
+          "correct_index": 0,
+          "why_uk": "Молода людина боїться, що її вважатимуть дурною. Про оцінки мови немає.",
+          "evidence_fi": "mä tyhmä"
+        },
+        {
+          "id": "talk-mita-jos-vastaan-vaarin-q2",
+          "prompt_fi": "Mikä paikallaan istumisessa mietityttää?",
+          "options_fi": [
+            "Miten sen kestää",
+            "Kenen vieressä istuu",
+            "Milloin tunti alkaa"
+          ],
+          "correct_index": 0,
+          "why_uk": "Головне питання — як це витримати.",
+          "evidence_fi": "Miten selviän siitä"
+        },
+        {
+          "id": "talk-mita-jos-vastaan-vaarin-q3",
+          "prompt_fi": "Mitä nuori ei halua tehdä?",
+          "options_fi": [
+            "Tehdä kotitehtäviä",
+            "Puhua puhelimessa",
+            "Työskennellä ryhmässä"
+          ],
+          "correct_index": 2,
+          "why_uk": "«Тільки б не знову робота в групі!» — її хочеться уникнути.",
+          "evidence_fi": "Ei kai vaan taas ryhmätöitä"
+        }
+      ],
+      "spoken_forms": [
+        {
+          "said_fi": "mitä jos mä vastaan",
+          "written_fi": "mitä jos minä vastaan"
+        },
+        {
+          "said_fi": "onkohan mä",
+          "written_fi": "olenkohan minä"
+        },
+        {
+          "said_fi": "ne pitää mua",
+          "written_fi": "he pitävät minua"
+        },
+        {
+          "said_fi": "ei kai vaan",
+          "written_fi": "ei kai vain"
+        }
+      ],
+      "speak_fi": "Mikä jännitti sinua koulussa tai kurssilla? Kerro, mitä teit silloin.",
+      "speak_uk": "Що тебе хвилювало в школі чи на курсах? Розкажи, що ти тоді робив(ла).",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-puhe",
+        "content_hash": "sha256:05a45a2832dcee3962c6c3610244b76d65b80a237981953e4fe364cec598ef0e"
+      }
+    },
+    {
+      "id": "talk-unelmamatikka",
+      "recording_id": "unelmamatikka",
+      "title_fi": "Unelmien oppitunti",
+      "topic": "identity",
+      "level_target": "B1+",
+      "material_type": "spontaneous_conversation_excerpt",
+      "narrators_type": "human_spontaneous_conversation",
+      "path": "assets/audio/human/oppimisen-pelot/unelmamatikka.mp3",
+      "subtitles_path": "assets/audio/human/oppimisen-pelot/unelmamatikka.fi.vtt",
+      "duration_seconds": 48.98,
+      "scene_uk": "Про страхи в навчанні розповідають у службі для молоді Vamos у Турку. Тут зачитують, яким молодь уявляє урок мрії.",
+      "questions": [
+        {
+          "id": "talk-unelmamatikka-q1",
+          "prompt_fi": "Millaisessa tahdissa nuoret haluaisivat opiskella?",
+          "options_fi": [
+            "Koko luokalle yhteisessä",
+            "Mahdollisimman nopeassa",
+            "Itselle sopivassa"
+          ],
+          "correct_index": 2,
+          "why_uk": "Кожен хоче вчитися у власному темпі.",
+          "evidence_fi": "opiskella omaan tahtiin"
+        },
+        {
+          "id": "talk-unelmamatikka-q2",
+          "prompt_fi": "Mitä nuoret toivovat, jos joku kiusaa?",
+          "options_fi": [
+            "Että asiaan tartutaan heti",
+            "Että siitä puhutaan kotona",
+            "Että luokkaa voi vaihtaa"
+          ],
+          "correct_index": 0,
+          "why_uk": "Вони хочуть, щоб дорослі втручалися негайно.",
+          "evidence_fi": "Välitöntä puuttumista"
+        },
+        {
+          "id": "talk-unelmamatikka-q3",
+          "prompt_fi": "Mitä kokeista sanotaan?",
+          "options_fi": [
+            "Niitä pitäisi olla enemmän.",
+            "Ne voisi tehdä muullakin tavalla.",
+            "Ne pitäisi pitää aamulla."
+          ],
+          "correct_index": 1,
+          "why_uk": "Молодь просить можливості скласти контрольну інакше.",
+          "evidence_fi": "Vaihtoehtoinen tapa suorittaa koe"
+        },
+        {
+          "id": "talk-unelmamatikka-q4",
+          "prompt_fi": "Mitä nuoret toivovat listan lopussa?",
+          "options_fi": [
+            "Pidempää viikonloppua",
+            "Parempaa kouluruokaa",
+            "Uusia tietokoneita"
+          ],
+          "correct_index": 0,
+          "why_uk": "Наприкінці — вільні п'ятниці й довгі канікули.",
+          "evidence_fi": "perjantait vapaita"
+        }
+      ],
+      "spoken_forms": [
+        {
+          "said_fi": "unelmamatikka",
+          "written_fi": "unelmamatematiikka"
+        },
+        {
+          "said_fi": "ope",
+          "written_fi": "opettaja"
+        },
+        {
+          "said_fi": "joka osannut",
+          "written_fi": "joka on osannut"
+        }
+      ],
+      "speak_fi": "Millainen olisi sinun unelmien suomen kurssi? Kerro kolme asiaa ja perustele yksi niistä.",
+      "speak_uk": "Яким був би курс фінської твоєї мрії? Назви три речі й поясни одну з них.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-puhe",
+        "content_hash": "sha256:c69f12e238bf001bd09394638915191153b1e21c353d37106d3456265167d120"
+      }
+    },
+    {
+      "id": "talk-sama-juttu",
+      "recording_id": "sama-juttu",
+      "title_fi": "Apua pelkoihin",
+      "topic": "health",
+      "level_target": "B2.1",
+      "material_type": "spontaneous_conversation_excerpt",
+      "narrators_type": "human_spontaneous_conversation",
+      "path": "assets/audio/human/oppimisen-pelot/sama-juttu.mp3",
+      "subtitles_path": "assets/audio/human/oppimisen-pelot/sama-juttu.fi.vtt",
+      "duration_seconds": 24.19,
+      "scene_uk": "Про страхи в навчанні розповідають у службі для молоді Vamos у Турку. Ідеться про те, що допомагало найбільше.",
+      "questions": [
+        {
+          "id": "talk-sama-juttu-q1",
+          "prompt_fi": "Mikä on auttanut peloissa eniten?",
+          "options_fi": [
+            "Opettajan antamat ohjeet",
+            "Samaa kokeneiden tuki",
+            "Lepo ja vapaa-aika"
+          ],
+          "correct_index": 1,
+          "why_uk": "Найбільше допомагала підтримка тих, хто пережив те саме.",
+          "evidence_fi": "kaikista korjaavimmalta"
+        },
+        {
+          "id": "talk-sama-juttu-q2",
+          "prompt_fi": "Mitä ihminen odottaa mutta ei kohtaakaan?",
+          "options_fi": [
+            "Torjuntaa",
+            "Kiitosta",
+            "Kilpailua"
+          ],
+          "correct_index": 0,
+          "why_uk": "Людина боїться, що її відштовхнуть, а цього не стається.",
+          "evidence_fi": "ei tulekaan torjutuksi"
+        },
+        {
+          "id": "talk-sama-juttu-q3",
+          "prompt_fi": "Mitä toinen viestii katseellaan ja sanoillaan?",
+          "options_fi": [
+            "Hänellä on ollut samanlaista.",
+            "Kannattaa yrittää kovemmin.",
+            "Asia ei kuulu hänelle."
+          ],
+          "correct_index": 0,
+          "why_uk": "«У мене те саме» — і людина почувається прийнятою.",
+          "evidence_fi": "sama juttu"
+        }
+      ],
+      "spoken_forms": [
+        {
+          "said_fi": "mullon",
+          "written_fi": "minulla on"
+        },
+        {
+          "said_fi": "sama juttu",
+          "written_fi": "sama asia"
+        }
+      ],
+      "speak_fi": "Milloin sinua on auttanut se, että joku toinen on kokenut saman kuin sinä? Kerro, mitä hän sanoi tai teki.",
+      "speak_uk": "Коли тобі допомогло те, що хтось пережив те саме? Розкажи, що ця людина сказала чи зробила.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-puhe",
+        "content_hash": "sha256:151a336e236f4da7150063d357769c33aa9945d355eb9e549f7a8b0c3d55dc42"
+      }
+    },
+    {
+      "id": "talk-vauvasta-vaariin",
+      "recording_id": "vauvasta-vaariin",
+      "title_fi": "Mitä puheterapeutti tekee?",
+      "topic": "health",
+      "level_target": "B1+",
+      "material_type": "spontaneous_conversation_excerpt",
+      "narrators_type": "human_spontaneous_conversation",
+      "path": "assets/audio/human/puheterapeutin-tyo/vauvasta-vaariin.mp3",
+      "subtitles_path": "assets/audio/human/puheterapeutin-tyo/vauvasta-vaariin.fi.vtt",
+      "duration_seconds": 39.92,
+      "scene_uk": "Двоє логопедів у Тампере розмовляють про свій фах. Тут — про те, хто це такі й чим займаються.",
+      "questions": [
+        {
+          "id": "talk-vauvasta-vaariin-q1",
+          "prompt_fi": "Mitä puheterapeutti tarvitsee tutkinnon lisäksi?",
+          "options_fi": [
+            "Vuoden harjoittelun",
+            "Oman vastaanoton",
+            "Viranomaisen luvan"
+          ],
+          "correct_index": 2,
+          "why_uk": "Після диплома треба ще дозвіл від Valvira.",
+          "evidence_fi": "Valvirasta laillistus"
+        },
+        {
+          "id": "talk-vauvasta-vaariin-q2",
+          "prompt_fi": "Minkä ikäisiä asiakkaat ovat?",
+          "options_fi": [
+            "Enimmäkseen koululaisia",
+            "Enimmäkseen vanhuksia",
+            "Kaikenikäisiä"
+          ],
+          "correct_index": 2,
+          "why_uk": "Сказано образно: від немовляти до дідуся.",
+          "evidence_fi": "vauvasta vaariin"
+        },
+        {
+          "id": "talk-vauvasta-vaariin-q3",
+          "prompt_fi": "Mitä moni luulee puheterapeutin tekevän?",
+          "options_fi": [
+            "Opettavan vieraita kieliä",
+            "Korjaavan äännevirheitä",
+            "Hoitavan kurkkukipua"
+          ],
+          "correct_index": 1,
+          "why_uk": "Багато хто думає лише про звуки r і s, а робота значно ширша.",
+          "evidence_fi": "ärrän ja ässän kuntoutusta"
+        }
+      ],
+      "spoken_forms": [
+        {
+          "said_fi": "toimenkuvat on",
+          "written_fi": "toimenkuvat ovat"
+        },
+        {
+          "said_fi": "laajempia, kun",
+          "written_fi": "laajempia kuin"
+        },
+        {
+          "said_fi": "ärrän ja ässän",
+          "written_fi": "r:n ja s:n"
+        }
+      ],
+      "speak_fi": "Mitä ihmiset luulevat sinun työstäsi tai alastasi? Kerro, mitä se on oikeasti.",
+      "speak_uk": "Що люди думають про твою роботу чи фах? Розкажи, як воно насправді.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-puhe",
+        "content_hash": "sha256:5a62cc8a36fc4913efb6ef5e799616531849a2733d88fcfbd856e6346373856c"
+      }
+    },
+    {
+      "id": "talk-lahipiiri-mukaan",
+      "recording_id": "lahipiiri-mukaan",
+      "title_fi": "Tapaamisten välissä",
+      "topic": "health",
+      "level_target": "B2.1",
+      "material_type": "spontaneous_conversation_excerpt",
+      "narrators_type": "human_spontaneous_conversation",
+      "path": "assets/audio/human/puheterapeutin-tyo/lahipiiri-mukaan.mp3",
+      "subtitles_path": "assets/audio/human/puheterapeutin-tyo/lahipiiri-mukaan.fi.vtt",
+      "duration_seconds": 38.95,
+      "scene_uk": "Двоє логопедів у Тампере розмовляють про свій фах. Тут — про те, що відбувається між заняттями.",
+      "questions": [
+        {
+          "id": "talk-lahipiiri-mukaan-q1",
+          "prompt_fi": "Keiden pitää puhujan mukaan osallistua asiakkaan lisäksi?",
+          "options_fi": [
+            "Hänen läheistensä",
+            "Muiden asiakkaiden",
+            "Opiskelijoiden"
+          ],
+          "correct_index": 0,
+          "why_uk": "До терапії залучають рідних і близьких.",
+          "evidence_fi": "hänen lähipiirinsä on aina olennainen"
+        },
+        {
+          "id": "talk-lahipiiri-mukaan-q2",
+          "prompt_fi": "Miksi osallistuminen on tärkeää?",
+          "options_fi": [
+            "Asiakas uskaltaa lähteä kotoa.",
+            "Käyntejä voidaan vähentää.",
+            "Kotona toimitaan samalla tavalla."
+          ],
+          "correct_index": 2,
+          "why_uk": "Удома мають робити так само, як робить фахівець.",
+          "evidence_fi": "samat keinot käytössä"
+        },
+        {
+          "id": "talk-lahipiiri-mukaan-q3",
+          "prompt_fi": "Mitä läheisiä pyydetään tekemään?",
+          "options_fi": [
+            "Kirjoittamaan päiväkirjaa",
+            "Harjoittelemaan asiakkaan kanssa",
+            "Varaamaan aikoja"
+          ],
+          "correct_index": 1,
+          "why_uk": "Вони продовжують із того місця, де закінчилося заняття.",
+          "evidence_fi": "läheiset jatkaa siitä"
+        },
+        {
+          "id": "talk-lahipiiri-mukaan-q4",
+          "prompt_fi": "Mikä parantaa tulosta?",
+          "options_fi": [
+            "Runsas kertaaminen",
+            "Pidempi käynti",
+            "Uudet laitteet"
+          ],
+          "correct_index": 0,
+          "why_uk": "Що більше повторень у буднях, то кращий результат.",
+          "evidence_fi": "niitä toistoja saadaan sitten lisää"
+        }
+      ],
+      "spoken_forms": [
+        {
+          "said_fi": "tää",
+          "written_fi": "tämä"
+        },
+        {
+          "said_fi": "läheiset jatkaa",
+          "written_fi": "läheiset jatkavat"
+        }
+      ],
+      "speak_fi": "Kuka auttaa sinua harjoittelemaan suomea arjessa? Kerro, miten hän auttaa tai miten joku voisi auttaa.",
+      "speak_uk": "Хто допомагає тобі вправлятися у фінській у повсякденному житті? Розкажи, як саме, або як хтось міг би допомогти.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-puhe",
+        "content_hash": "sha256:ee990f56d16d31c6c4bd82c84baebb42e77fea57b4a3af20f31b5b39f1a633af"
+      }
+    },
+    {
+      "id": "talk-yhdessa-mietitaan",
+      "recording_id": "yhdessa-mietitaan",
+      "title_fi": "Työtä muiden kanssa",
+      "topic": "work",
+      "level_target": "B2.1",
+      "material_type": "spontaneous_conversation_excerpt",
+      "narrators_type": "human_spontaneous_conversation",
+      "path": "assets/audio/human/puheterapeutin-tyo/yhdessa-mietitaan.mp3",
+      "subtitles_path": "assets/audio/human/puheterapeutin-tyo/yhdessa-mietitaan.fi.vtt",
+      "duration_seconds": 39.47,
+      "scene_uk": "Двоє логопедів у Тампере розмовляють про свій фах. Тут — про будні їхньої роботи.",
+      "questions": [
+        {
+          "id": "talk-yhdessa-mietitaan-q1",
+          "prompt_fi": "Millainen tilanne on yhä harvinaisempi?",
+          "options_fi": [
+            "Asiakas tarvitsee vain puheterapiaa.",
+            "Asiakas on hyvin nuori.",
+            "Asiakas peruu tapaamisen."
+          ],
+          "correct_index": 0,
+          "why_uk": "Самої лише логопедичної допомоги дедалі рідше вистачає.",
+          "evidence_fi": "tarvitsisi vain puheterapiaa"
+        },
+        {
+          "id": "talk-yhdessa-mietitaan-q2",
+          "prompt_fi": "Mitä ammattilaiset miettivät yhdessä?",
+          "options_fi": [
+            "Kuka maksaa hoidon",
+            "Mikä auttaa juuri tätä ihmistä",
+            "Milloin hoito on ohi"
+          ],
+          "correct_index": 1,
+          "why_uk": "Разом вирішують, який набір допомоги найкраще підійде цій людині.",
+          "evidence_fi": "olis kaikkein soveltuvin"
+        },
+        {
+          "id": "talk-yhdessa-mietitaan-q3",
+          "prompt_fi": "Miksi puhuja pitää yhteistyöstä?",
+          "options_fi": [
+            "Työtä jää vähemmän.",
+            "Palkka on parempi.",
+            "Kaikki tuovat oman näkökulmansa."
+          ],
+          "correct_index": 2,
+          "why_uk": "Погляди різних фахівців доповнюють один одного.",
+          "evidence_fi": "näkemykset täydentää toisiaan"
+        }
+      ],
+      "spoken_forms": [
+        {
+          "said_fi": "semmonen",
+          "written_fi": "sellainen"
+        },
+        {
+          "said_fi": "muitten",
+          "written_fi": "muiden"
+        },
+        {
+          "said_fi": "olis",
+          "written_fi": "olisi"
+        },
+        {
+          "said_fi": "oon kokenu",
+          "written_fi": "olen kokenut"
+        },
+        {
+          "said_fi": "näkemykset täydentää",
+          "written_fi": "näkemykset täydentävät"
+        }
+      ],
+      "speak_fi": "Teetkö mieluummin töitä yksin vai muiden kanssa? Perustele ja kerro esimerkki.",
+      "speak_uk": "Ти охочіше працюєш сам(а) чи з іншими? Поясни й наведи приклад.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-puhe",
+        "content_hash": "sha256:f97a88860193b9647466c59eeea595b89608788ddfe5167c7aa48b624f7650ce"
+      }
+    },
+    {
+      "id": "talk-laite-puhuu-puolesta",
+      "recording_id": "laite-puhuu-puolesta",
+      "title_fi": "Kuvia ja painikkeita",
+      "topic": "health",
+      "level_target": "B2.1",
+      "material_type": "spontaneous_conversation_excerpt",
+      "narrators_type": "human_spontaneous_conversation",
+      "path": "assets/audio/human/puheterapeutin-tyo/laite-puhuu-puolesta.mp3",
+      "subtitles_path": "assets/audio/human/puheterapeutin-tyo/laite-puhuu-puolesta.fi.vtt",
+      "duration_seconds": 31.19,
+      "scene_uk": "Двоє логопедів у Тампере розмовляють про свій фах. Тут — про речі, якими вони користуються в роботі.",
+      "questions": [
+        {
+          "id": "talk-laite-puhuu-puolesta-q1",
+          "prompt_fi": "Mistä puhujat keskustelevat?",
+          "options_fi": [
+            "Puhelinten hinnoista",
+            "Viestinnästä ilman puhetta",
+            "Lasten peleistä"
+          ],
+          "correct_index": 1,
+          "why_uk": "Перелічують засоби для тих, кому важко говорити.",
+          "evidence_fi": "Erilaiset tekniset apuvälineet"
+        },
+        {
+          "id": "talk-laite-puhuu-puolesta-q2",
+          "prompt_fi": "Miten kuvia voi käyttää?",
+          "options_fi": [
+            "Paperilla tai laitteella",
+            "Seinällä tai ikkunassa",
+            "Kirjeissä tai lehdissä"
+          ],
+          "correct_index": 0,
+          "why_uk": "Це можуть бути окремі картинки, фото, теки або планшет.",
+          "evidence_fi": "teknisiä kuvakansioita"
+        },
+        {
+          "id": "talk-laite-puhuu-puolesta-q3",
+          "prompt_fi": "Mitä tapahtuu, kun kuntoutuja painaa painiketta?",
+          "options_fi": [
+            "Hoitaja tulee huoneeseen.",
+            "Kuva suurenee näytöllä.",
+            "Laite kertoo hänen asiansa."
+          ],
+          "correct_index": 2,
+          "why_uk": "Пристрій промовляє думку замість людини.",
+          "evidence_fi": "laite puhuu puolesta"
+        }
+      ],
+      "spoken_forms": [
+        {
+          "said_fi": "onko ne",
+          "written_fi": "ovatko ne"
+        },
+        {
+          "said_fi": "semmosia",
+          "written_fi": "sellaisia"
+        },
+        {
+          "said_fi": "elikkä",
+          "written_fi": "eli"
+        }
+      ],
+      "speak_fi": "Milloin olet joutunut selittämään asian ilman sanoja? Kerro, miten toinen ymmärsi, mitä tarkoitit.",
+      "speak_uk": "Коли тобі доводилося пояснити щось без слів? Розкажи, як тебе зрозуміли.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-puhe",
+        "content_hash": "sha256:2df75eebb1c59494c072b8de8375ccaf7159748e8a812d7591a56d71ebb3e8f6"
+      }
+    },
+    {
+      "id": "talk-yllattava-tyopaikka",
+      "recording_id": "yllattava-tyopaikka",
+      "title_fi": "Esimerkki työstä",
+      "topic": "work",
+      "level_target": "B2.1",
+      "material_type": "spontaneous_conversation_excerpt",
+      "narrators_type": "human_spontaneous_conversation",
+      "path": "assets/audio/human/puheterapeutin-tyo/yllattava-tyopaikka.mp3",
+      "subtitles_path": "assets/audio/human/puheterapeutin-tyo/yllattava-tyopaikka.fi.vtt",
+      "duration_seconds": 29.57,
+      "scene_uk": "Двоє логопедів у Тампере розмовляють про свій фах. Тут — один приклад із їхньої роботи.",
+      "questions": [
+        {
+          "id": "talk-yllattava-tyopaikka-q1",
+          "prompt_fi": "Kenestä puhuja puhuu sanoilla ”tavallinen tallaaja”?",
+          "options_fi": [
+            "Kävelevästä potilaasta",
+            "Uudesta työntekijästä",
+            "Kenestä tahansa ohikulkijasta"
+          ],
+          "correct_index": 2,
+          "why_uk": "Так жартома називають звичайну людину з вулиці.",
+          "evidence_fi": "tavalliselle tallaajalle"
+        },
+        {
+          "id": "talk-yllattava-tyopaikka-q2",
+          "prompt_fi": "Mitä puhuja pitää lähes varmana?",
+          "options_fi": [
+            "Kaikki tuntevat hänen työnsä.",
+            "Harva arvaisi tämän tehtävän.",
+            "Potilaat pelkäävät sairaalaa."
+          ],
+          "correct_index": 1,
+          "why_uk": "Тут майже ручаються головою: перші п'ятеро перехожих цього б не назвали.",
+          "evidence_fi": "pistää pääni melkein pantiksi"
+        },
+        {
+          "id": "talk-yllattava-tyopaikka-q3",
+          "prompt_fi": "Mitä puheterapeutti selvittää teho-osastolla?",
+          "options_fi": [
+            "Kuuleeko potilas hyvin",
+            "Milloin potilas pääsee kotiin",
+            "Onko potilaan turvallista syödä"
+          ],
+          "correct_index": 2,
+          "why_uk": "Логопед перевіряє, чи можна давати пацієнтові їжу й питво через рот.",
+          "evidence_fi": "mitään syötävää tai juotavaa"
+        }
+      ],
+      "spoken_forms": [
+        {
+          "said_fi": "sellasen",
+          "written_fi": "sellaisen"
+        }
+      ],
+      "speak_fi": "Mikä sinun työssäsi tai opinnoissasi yllättäisi muut? Kerro yksi esimerkki.",
+      "speak_uk": "Що у твоїй роботі чи навчанні здивувало б інших? Наведи один приклад.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-puhe",
+        "content_hash": "sha256:095a0cb7c42550f809b9c527b9635aaa8ea8c56a2ef042d23338b9f8b7a3923f"
+      }
+    },
+    {
+      "id": "talk-pikkutassut",
+      "recording_id": "pikkutassut",
+      "title_fi": "Pienet ja vanhemmat",
+      "topic": "health",
+      "level_target": "B1+",
+      "material_type": "spontaneous_conversation_excerpt",
+      "narrators_type": "human_spontaneous_conversation",
+      "path": "assets/audio/human/puheterapeutin-tyo/pikkutassut.mp3",
+      "subtitles_path": "assets/audio/human/puheterapeutin-tyo/pikkutassut.fi.vtt",
+      "duration_seconds": 33.75,
+      "scene_uk": "Двоє логопедів у Тампере розмовляють про свій фах. Тут — про заняття для дітей.",
+      "questions": [
+        {
+          "id": "talk-pikkutassut-q1",
+          "prompt_fi": "Kenelle pikkutassut-ryhmä on tarkoitettu?",
+          "options_fi": [
+            "Lapsille, joilla on kuulovika",
+            "Lapsille, jotka alkavat puhua myöhään",
+            "Lapsille, jotka aloittavat koulun"
+          ],
+          "correct_index": 1,
+          "why_uk": "Це група для дітей, у яких мовлення розвивається пізніше.",
+          "evidence_fi": "viivästynyt puheen kehitys"
+        },
+        {
+          "id": "talk-pikkutassut-q2",
+          "prompt_fi": "Kuka tulee lapsen mukana?",
+          "options_fi": [
+            "Päiväkodin hoitaja",
+            "Äiti tai isä",
+            "Isompi sisarus"
+          ],
+          "correct_index": 1,
+          "why_uk": "Діти приблизно трьох років приходять із батьками.",
+          "evidence_fi": "vanhempiensa kanssa"
+        },
+        {
+          "id": "talk-pikkutassut-q3",
+          "prompt_fi": "Mitä artikulaatioryhmässä opetellaan?",
+          "options_fi": [
+            "Kirjoittamaan omaa nimeä",
+            "Laulamaan yhdessä",
+            "Harjoittelemaan kotona"
+          ],
+          "correct_index": 2,
+          "why_uk": "Родину вчать, як вправлятися вдома, а згодом зустрічаються знову.",
+          "evidence_fi": "siihen kotiharjotteluun"
+        }
+      ],
+      "spoken_forms": [
+        {
+          "said_fi": "on ollu",
+          "written_fi": "on ollut"
+        },
+        {
+          "said_fi": "ryhmämuotosta",
+          "written_fi": "ryhmämuotoista"
+        },
+        {
+          "said_fi": "lapset tulee",
+          "written_fi": "lapset tulevat"
+        },
+        {
+          "said_fi": "harjotellaan",
+          "written_fi": "harjoitellaan"
+        },
+        {
+          "said_fi": "kotiharjotteluun",
+          "written_fi": "kotiharjoitteluun"
+        }
+      ],
+      "speak_fi": "Oppiiko lapsi paremmin ryhmässä vai kahdestaan aikuisen kanssa? Perustele mielipiteesi.",
+      "speak_uk": "Дитина краще вчиться в групі чи наодинці з дорослим? Обґрунтуй свою думку.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-puhe",
+        "content_hash": "sha256:405e9764bce6c53965dede2c17faf28a09fdafd225bf895bd1dceb8d4dffc8ca"
+      }
+    },
+    {
+      "id": "talk-vaihtelua-tyossa",
+      "recording_id": "vaihtelua-tyossa",
+      "title_fi": "Miksi tämä työ sopii minulle?",
+      "topic": "work",
+      "level_target": "B1+",
+      "material_type": "spontaneous_conversation_excerpt",
+      "narrators_type": "human_spontaneous_conversation",
+      "path": "assets/audio/human/puheterapeutin-tyo/vaihtelua-tyossa.mp3",
+      "subtitles_path": "assets/audio/human/puheterapeutin-tyo/vaihtelua-tyossa.fi.vtt",
+      "duration_seconds": 18.76,
+      "scene_uk": "Двоє логопедів у Тампере розмовляють про свій фах. Тут — про те, чим ця робота приваблює.",
+      "questions": [
+        {
+          "id": "talk-vaihtelua-tyossa-q1",
+          "prompt_fi": "Mistä puhuja pitää työssään?",
+          "options_fi": [
+            "Lyhyistä työpäivistä",
+            "Monenlaisista asiakkaista",
+            "Hiljaisesta työpaikasta"
+          ],
+          "correct_index": 1,
+          "why_uk": "До душі різноманіття: різні люди, різні труднощі.",
+          "evidence_fi": "työssä on vaihtelua"
+        },
+        {
+          "id": "talk-vaihtelua-tyossa-q2",
+          "prompt_fi": "Mitä työ aikuisten kanssa antaa?",
+          "options_fi": [
+            "Paljon ajateltavaa",
+            "Enemmän vapaa-aikaa",
+            "Uusia ystäviä"
+          ],
+          "correct_index": 0,
+          "why_uk": "Робота з дорослими — це виклик для розуму.",
+          "evidence_fi": "älyllisen haasteen"
+        },
+        {
+          "id": "talk-vaihtelua-tyossa-q3",
+          "prompt_fi": "Mitä työ lasten kanssa antaa?",
+          "options_fi": [
+            "Iloa",
+            "Rauhaa",
+            "Uusia ideoita"
+          ],
+          "correct_index": 0,
+          "why_uk": "З дітьми приходить радість, коли щось вдається.",
+          "evidence_fi": "sen onnistumisen ilon"
+        }
+      ],
+      "spoken_forms": [
+        {
+          "said_fi": "tämmönen",
+          "written_fi": "tällainen"
+        },
+        {
+          "said_fi": "mulle",
+          "written_fi": "minulle"
+        },
+        {
+          "said_fi": "semmosen",
+          "written_fi": "sellaisen"
+        },
+        {
+          "said_fi": "ne tukee",
+          "written_fi": "ne tukevat"
+        }
+      ],
+      "speak_fi": "Haluatko työltäsi vaihtelua vai tuttuja rutiineja? Kerro, miksi.",
+      "speak_uk": "Ти хочеш від роботи різноманіття чи звичного порядку? Поясни чому.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-puhe",
+        "content_hash": "sha256:2a673f8a75c02866fc5097e43c2942c49aec6677c6cd45af6bc1049b9acc143a"
+      }
+    },
+    {
+      "id": "talk-mika-innostaa",
+      "recording_id": "mika-innostaa",
+      "title_fi": "Neuvo työelämään",
+      "topic": "work",
+      "level_target": "B2.1",
+      "material_type": "spontaneous_conversation_excerpt",
+      "narrators_type": "human_spontaneous_conversation",
+      "path": "assets/audio/human/puheterapeutin-tyo/mika-innostaa.mp3",
+      "subtitles_path": "assets/audio/human/puheterapeutin-tyo/mika-innostaa.fi.vtt",
+      "duration_seconds": 19.36,
+      "scene_uk": "Двоє логопедів у Тампере розмовляють про свій фах. Тут — порада про роботу.",
+      "questions": [
+        {
+          "id": "talk-mika-innostaa-q1",
+          "prompt_fi": "Mitä alalla on puhujan mukaan paljon?",
+          "options_fi": [
+            "Mahdollisuuksia valita",
+            "Kilpailua työpaikoista",
+            "Yövuoroja"
+          ],
+          "correct_index": 0,
+          "why_uk": "Є з чого вибирати: напрямів дуже багато.",
+          "evidence_fi": "todella paljon vaihtoehtoja"
+        },
+        {
+          "id": "talk-mika-innostaa-q2",
+          "prompt_fi": "Mitä kannattaa miettiä?",
+          "options_fi": [
+            "Missä palkka on paras",
+            "Kuka voi neuvoa",
+            "Mikä kiinnostaa itseä"
+          ],
+          "correct_index": 2,
+          "why_uk": "Варто запитати себе, що пробуджує цікавість.",
+          "evidence_fi": "mielenkiinnon heräämään"
+        },
+        {
+          "id": "talk-mika-innostaa-q3",
+          "prompt_fi": "Miksi oikea tehtävä on tärkeä?",
+          "options_fi": [
+            "Siitä maksetaan enemmän.",
+            "Sen avulla jaksaa paremmin.",
+            "Sen oppii nopeammin."
+          ],
+          "correct_index": 1,
+          "why_uk": "Коли справа захоплює, легше витримати навантаження.",
+          "evidence_fi": "tukee myös sitten sitä työssä jaksamista"
+        }
+      ],
+      "spoken_forms": [
+        {
+          "said_fi": "semmonen",
+          "written_fi": "sellainen"
+        },
+        {
+          "said_fi": "lähtee sit miettimään",
+          "written_fi": "lähteä sitten miettimään"
+        }
+      ],
+      "speak_fi": "Mistä saat voimaa, kun työ tai opiskelu väsyttää? Kerro kaksi asiaa.",
+      "speak_uk": "Звідки ти береш сили, коли робота чи навчання втомлює? Назви дві речі.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-puhe",
+        "content_hash": "sha256:21504179ebc6228de5bdd5f0531ff9fc18da4bcaa859b32cd053ec417935843a"
       }
     }
   ]

@@ -1254,6 +1254,506 @@
         "round": "2026-12-22-photos",
         "content_hash": "sha256:ad846e38576adb6a4ab80f8b9059ca0946a20e592681f60e8211bbf54ac9f6ca"
       }
+    },
+    {
+      "lesson_id": "b1-picture-thin-ice",
+      "image_id": "oulu-heikkoa-jaata",
+      "level": "B1.1",
+      "title_uk": "Стовпчик посеред засніженого озера",
+      "topic": "turvallisuus luonnossa",
+      "skills": [
+        "speaking",
+        "writing"
+      ],
+      "initial_prompt_fi": "Mistä kyltti varoittaa? Mitä voi tapahtua, jos joku ei välitä siitä?",
+      "scaffold_after_attempt_fi": [
+        "Kyltti varoittaa heikosta jäästä.",
+        "Jää voi pettää, ja ihminen voi pudota kylmään veteen."
+      ],
+      "transfer_prompt_fi": "Ystäväsi haluaa kävellä järven yli, koska matka on lyhyempi. On huhtikuu. Sano hänelle, miksi et lähde mukaan, ja ehdota jotain muuta.",
+      "response_status": "ungraded",
+      "availability_source": "assets/images/pictures/available.json",
+      "later_fi": "Viikon kuluttua: kerro muistista yksi vaara luonnossa ja selitä, miten sen voi välttää.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-kuvat",
+        "content_hash": "sha256:d58f305b0916e0eeed745fc8f46c3639372ac1832420ec2a8ceb6fa95bb31f6f"
+      }
+    },
+    {
+      "lesson_id": "b1-picture-internet-bus",
+      "image_id": "tampere-netti-nysse",
+      "level": "B1.1",
+      "title_uk": "Салон незвичайного автобуса",
+      "topic": "digitaidot ja palvelut",
+      "skills": [
+        "speaking",
+        "writing"
+      ],
+      "initial_prompt_fi": "Miten tämä bussi eroaa tavallisesta? Kenelle ja mihin siitä voisi olla hyötyä?",
+      "scaffold_after_attempt_fi": [
+        "Bussissa on tietokoneita eikä tavallisia istuinrivejä.",
+        "Siellä voisi opetella käyttämään tietokonetta, jos kotona ei ole omaa konetta tai apua."
+      ],
+      "transfer_prompt_fi": "Naapurisi ei osaa maksaa laskuja netissä, eikä kukaan ehdi neuvoa häntä. Kirjoita kirjastoon ja kysy, millaista apua siellä saa ja miten ajan voi varata.",
+      "response_status": "ungraded",
+      "availability_source": "assets/images/pictures/available.json",
+      "later_fi": "Viikon kuluttua: kerro muistista yksi asia, jonka hoidat netissä, ja selitä, miten neuvoisit sen toiselle.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-kuvat",
+        "content_hash": "sha256:0043a375ed0c05398b9c2f188c1c05aed7b7d0f62501b25c749b5133fab2bb00"
+      }
+    },
+    {
+      "lesson_id": "b1-picture-private-parking",
+      "image_id": "jyvaskyla-yksityisalue-pysakointi",
+      "level": "B1.2",
+      "title_uk": "Жовта табличка з умовами",
+      "topic": "pysäköinti",
+      "skills": [
+        "speaking",
+        "writing"
+      ],
+      "initial_prompt_fi": "Kuka saa pysäköidä tälle alueelle ja millä ehdoilla? Mikä ehdoista on mielestäsi tiukin?",
+      "scaffold_after_attempt_fi": [
+        "Alueelle saavat pysäköidä vain ne, joilla on lupa, ja vain merkityille paikoille.",
+        "Tiukin ehto on mielestäni se, että lupaa ei voi näyttää jälkikäteen."
+      ],
+      "transfer_prompt_fi": "Vieraasi sai valvontamaksun taloyhtiön pihalla, vaikka hän kävi luonasi vain puoli tuntia. Soita isännöitsijälle: kerro, mitä tapahtui, ja ehdota, miten vieraiden pysäköinti voitaisiin järjestää.",
+      "response_status": "ungraded",
+      "availability_source": "assets/images/pictures/available.json",
+      "later_fi": "Viikon kuluttua: kerro muistista tilanteesta, jossa sääntö tuntui liian tiukalta, ja perustele, miten muuttaisit sitä.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-kuvat",
+        "content_hash": "sha256:8d6107d5cfab964a8625947c088e603368922a39dad78286ab2a98d3cc6f107f"
+      }
+    },
+    {
+      "lesson_id": "b1-picture-snow-work",
+      "image_id": "helsinki-hietalahti-lumityot",
+      "level": "B1.1",
+      "title_uk": "Трактор і авто під снігом",
+      "topic": "työ ja sää",
+      "skills": [
+        "speaking",
+        "writing"
+      ],
+      "initial_prompt_fi": "Kuvaile, mitä kadulla tapahtuu. Millaista kuljettajan työ on tällaisella säällä?",
+      "scaffold_after_attempt_fi": [
+        "Kadulla pyryttää, ja kone siirtää lunta pois auton ympäriltä.",
+        "Työ on raskasta ja vaatii tarkkuutta, koska näkyvyys on huono ja autot ovat lumen alla."
+      ],
+      "transfer_prompt_fi": "Olet töissä huoltoyhtiössä. Yöllä sataa paljon lunta, ja työkaverisi on sairas. Soita esimiehelle: kerro tilanne, sano, mitä ehdit tehdä yksin, ja pyydä apua.",
+      "response_status": "ungraded",
+      "availability_source": "assets/images/pictures/available.json",
+      "later_fi": "Viikon kuluttua: kerro muistista työstä, jota tehdään ulkona, ja kuvaile, miten sää vaikuttaa siihen.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-kuvat",
+        "content_hash": "sha256:9f1233a3c143475df535e535e58be6ff66d301d40e15e0f47aabfc943673339b"
+      }
+    },
+    {
+      "lesson_id": "b1-picture-dog-notice",
+      "image_id": "helsinki-munkkiniemi-koirakyltti",
+      "level": "B1.2",
+      "title_uk": "Табличка на газоні з малюнком",
+      "topic": "yhteiset alueet",
+      "skills": [
+        "speaking",
+        "writing"
+      ],
+      "initial_prompt_fi": "Kenelle kyltti on oikeasti tarkoitettu? Miksi se on kirjoitettu juuri näin?",
+      "scaffold_after_attempt_fi": [
+        "Kyltti näyttää puhuvan koiralle, mutta viesti on tarkoitettu koiran omistajalle.",
+        "Huumori tekee kiellosta ystävällisemmän, ja ihmiset noudattavat sitä ehkä mieluummin."
+      ],
+      "transfer_prompt_fi": "Taloyhtiön pihalla joku jättää roskat väärään paikkaan. Kirjoita lyhyt lappu, joka on kohtelias ja vähän hauska, ja perustele yhdellä lauseella, miksi asia on tärkeä.",
+      "response_status": "ungraded",
+      "availability_source": "assets/images/pictures/available.json",
+      "later_fi": "Viikon kuluttua: kerro muistista, milloin huumori auttaa pyynnössä ja milloin se voi loukata.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-kuvat",
+        "content_hash": "sha256:5d10b507a1e79f6e1ea0a358bae96f8890d2671e9984d59f24fca3f853863aa3"
+      }
+    },
+    {
+      "lesson_id": "b1-picture-closed-ski-tracks",
+      "image_id": "jyvaskyla-ladut-suljettu",
+      "level": "B1.1",
+      "title_uk": "Червоний щит на лісовій дорозі",
+      "topic": "liikunta ja terveys",
+      "skills": [
+        "speaking",
+        "writing"
+      ],
+      "initial_prompt_fi": "Mitä ilmoituksessa kielletään ja miksi? Mitä mieltä olisit ollut siitä silloin?",
+      "scaffold_after_attempt_fi": [
+        "Laduilla ei saanut hiihtää, koska haluttiin estää viruksen leviäminen.",
+        "Olisin ymmärtänyt kiellon, mutta olisin kaivannut liikuntaa ulkona."
+      ],
+      "transfer_prompt_fi": "Uimahalli, jossa käyt joka viikko, suljetaan kuukaudeksi remontin takia. Kirjoita ystävällesi, jonka kanssa uit: kerro uutinen ja ehdota, miten liikutte sillä välin.",
+      "response_status": "ungraded",
+      "availability_source": "assets/images/pictures/available.json",
+      "later_fi": "Viikon kuluttua: kerro muistista, miten olet pitänyt huolta kunnostasi, kun tavallinen harrastus ei ollut mahdollinen.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-kuvat",
+        "content_hash": "sha256:cdb8abababf4846e79ef56cd0537f876c5c44486f6df97c4c50c765bb7a174a1"
+      }
+    },
+    {
+      "lesson_id": "a2-picture-vocational-school",
+      "image_id": "helsinki-sturenkatu-ammattiopisto",
+      "level": "A2.1",
+      "title_uk": "Великий будинок на розі вулиці",
+      "topic": "opinnot ja tausta",
+      "skills": [
+        "speaking",
+        "writing"
+      ],
+      "initial_prompt_fi": "Tässä talossa opiskellaan ammattia. Missä sinä olet opiskellut ja mitä?",
+      "scaffold_after_attempt_fi": [
+        "Olen opiskellut kokiksi kotimaassani.",
+        "Nyt opiskelen suomea aikuisopistossa."
+      ],
+      "transfer_prompt_fi": "Uusi tuttu kysyy, mitä teit ennen Suomeen muuttoa. Kerro opinnoistasi tai työstäsi ja kysy, mitä hän on opiskellut.",
+      "response_status": "ungraded",
+      "availability_source": "assets/images/pictures/available.json",
+      "later_fi": "Huomenna: kerro muistista, mitä olet opiskellut ja mitä haluaisit vielä oppia.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-kuvat",
+        "content_hash": "sha256:eac98b84fa75081a525679f98a3a9e6f419d0cab5c4bf4fd5d4e593c0b90f6b4"
+      }
+    },
+    {
+      "lesson_id": "a2-picture-playground-sign",
+      "image_id": "espoo-niittykummun-leikkipaikka",
+      "level": "A2.2",
+      "title_uk": "Майданчик біля нових будинків",
+      "topic": "asuinalue",
+      "skills": [
+        "speaking",
+        "writing"
+      ],
+      "initial_prompt_fi": "Kuvaile paikkaa. Kenelle se on tarkoitettu ja mitä siellä ei saa tehdä?",
+      "scaffold_after_attempt_fi": [
+        "Paikka on lasten leikkipaikka kerrostalojen lähellä.",
+        "Siellä ei saa tupakoida, eikä sinne saa tuoda koiraa."
+      ],
+      "transfer_prompt_fi": "Leikkipaikan keinu on rikki, ja lapsi melkein satutti itsensä. Soita kaupungin asiakaspalveluun: kerro, missä olet, mikä on rikki ja miksi asia on kiireellinen.",
+      "response_status": "ungraded",
+      "availability_source": "assets/images/pictures/available.json",
+      "later_fi": "Huomenna: kerro muistista, mitä asuinalueellasi on lapsille ja mitä sieltä puuttuu.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-kuvat",
+        "content_hash": "sha256:ec7ab8be3fee2355b5607e1773afb6af2527d28b58a0f0433d6a5cbb3fde5937"
+      }
+    },
+    {
+      "lesson_id": "a2-picture-train-pictograms",
+      "image_id": "helsinki-lahijuna-merkit",
+      "level": "A2.1",
+      "title_uk": "Малюнки біля дверей поїзда",
+      "topic": "junamatka",
+      "skills": [
+        "speaking",
+        "writing"
+      ],
+      "initial_prompt_fi": "Mitä merkit tarkoittavat? Kenelle tämä vaunu sopii hyvin?",
+      "scaffold_after_attempt_fi": [
+        "Vaunuun saa tulla pyörätuolilla, lastenvaunujen kanssa ja pyörän kanssa.",
+        "Koiran kanssa pitää mennä toiseen vaunuun."
+      ],
+      "transfer_prompt_fi": "Ystäväsi tulee luoksesi junalla ison koiran kanssa. Neuvo häntä: mitä merkkiä pitää katsoa ovella ja mitä hän voi kysyä konduktööriltä?",
+      "response_status": "ungraded",
+      "availability_source": "assets/images/pictures/available.json",
+      "later_fi": "Huomenna: kerro muistista, mitä junassa saa tehdä ja mitä ei.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-kuvat",
+        "content_hash": "sha256:906d17262a3b9024787465f6c6b75c2a56464999b59e08730cbc4bc9339a6568"
+      }
+    },
+    {
+      "lesson_id": "a2-picture-cinema",
+      "image_id": "iisalmi-elokuvateatteri-kuvalipas",
+      "level": "A2.1",
+      "title_uk": "Вхід до кінотеатру",
+      "topic": "vapaa-aika",
+      "skills": [
+        "speaking",
+        "writing"
+      ],
+      "initial_prompt_fi": "Mitä paikassa voi tehdä? Miksi sisälle ei juuri nyt pääse?",
+      "scaffold_after_attempt_fi": [
+        "Siellä voi katsoa elokuvia.",
+        "Lipunmyynti on suljettu, joten täytyy tulla myöhemmin."
+      ],
+      "transfer_prompt_fi": "Olette sopineet ystävän kanssa elokuvaillasta, mutta liput ovat loppu. Lähetä hänelle viesti ja ehdota toista päivää tai muuta tekemistä.",
+      "response_status": "ungraded",
+      "availability_source": "assets/images/pictures/available.json",
+      "later_fi": "Huomenna: kerro muistista, millaisia elokuvia katsot ja kenen kanssa.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-kuvat",
+        "content_hash": "sha256:6647b905af560606af71eb1c69509351bd7ea07506a5e281fd436e02f1a25b1e"
+      }
+    },
+    {
+      "lesson_id": "a2-picture-health-door-button",
+      "image_id": "vantaa-kiviston-terveysasema-ovi",
+      "level": "A2.2",
+      "title_uk": "Скляні двері з аркушем",
+      "topic": "terveyspalvelut",
+      "skills": [
+        "speaking",
+        "writing"
+      ],
+      "initial_prompt_fi": "Miten ovesta pääsee sisään? Mitä muuta näet oven läpi?",
+      "scaffold_after_attempt_fi": [
+        "Ovi aukeaa, kun painaa nappia vasemmalla.",
+        "Oven läpi näkyy tuoleja, kello ja huone numero 4."
+      ],
+      "transfer_prompt_fi": "Olet terveysasemalla, ja vanhempi ihminen ei saa ovea auki. Neuvo häntä ja kysy, tarvitseeko hän muuta apua.",
+      "response_status": "ungraded",
+      "availability_source": "assets/images/pictures/available.json",
+      "later_fi": "Huomenna: kerro muistista, miten neuvot toista ihmistä, joka ei löydä oikeaa ovea tai nappia.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-kuvat",
+        "content_hash": "sha256:18373b831eebff24489cfe51ebd3b2c5f79e6bee5cb98e173c6773b231f16b33"
+      }
+    },
+    {
+      "lesson_id": "b1-picture-delivery-robot",
+      "image_id": "tampere-annala-kuljetusrobotti",
+      "level": "B1.2",
+      "title_uk": "Білий візок біля крамниці",
+      "topic": "kaupan palvelut",
+      "skills": [
+        "speaking",
+        "writing"
+      ],
+      "initial_prompt_fi": "Mitä palveluja kuvassa on? Kenelle niistä on eniten hyötyä ja miksi?",
+      "scaffold_after_attempt_fi": [
+        "Kuvassa on kuljetusrobotti, kaupunkipyöriä ja pakettiautomaatteja.",
+        "Robotista on eniten hyötyä niille, joiden on vaikea kantaa ostoksia itse, esimerkiksi sairaille tai vanhuksille."
+      ],
+      "transfer_prompt_fi": "Taloyhtiön kokouksessa keskustellaan siitä, saako robotti tuoda ostoksia pihan kautta. Yksi naapuri pelkää, että se on lapsille vaarallinen. Sano mielipiteesi ja ehdota sääntöä, joka sopii kaikille.",
+      "response_status": "ungraded",
+      "availability_source": "assets/images/pictures/available.json",
+      "later_fi": "Viikon kuluttua: kerro muistista yksi uusi palvelu, jota käytät, ja vertaa sen hyviä ja huonoja puolia.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-kuvat",
+        "content_hash": "sha256:10a5a37e17dbaeff5943e349690afd509d6fd5c7a78cf0f59f52d864407998da"
+      }
+    },
+    {
+      "lesson_id": "a2-picture-station-platform",
+      "image_id": "tikkurila-juna-asema-laituri",
+      "level": "A2.2",
+      "title_uk": "Вечірній перон",
+      "topic": "junamatka",
+      "skills": [
+        "speaking",
+        "writing"
+      ],
+      "initial_prompt_fi": "Mitä matkustaja saa tietää taulusta ja merkistä?",
+      "scaffold_after_attempt_fi": [
+        "Taulussa on junien lähtöajat ja raiteen numero.",
+        "Laiturilla ei saa ajaa pyörällä, mutta pyörää saa taluttaa."
+      ],
+      "transfer_prompt_fi": "Juna on kymmenen minuuttia myöhässä, ja sinulla on vaihto seuraavalla asemalla. Kysy konduktööriltä, mitä voit tehdä, jos myöhästyt seuraavasta junasta.",
+      "response_status": "ungraded",
+      "availability_source": "assets/images/pictures/available.json",
+      "later_fi": "Huomenna: kerro muistista, miten löydät oikean junan isolla asemalla.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-kuvat",
+        "content_hash": "sha256:d81ced2350a7e224f7e6af4752eb0b3918bb490fd8bd2ab67430cba35dc2231c"
+      }
+    },
+    {
+      "lesson_id": "a2-picture-tramline-works",
+      "image_id": "vantaa-hakunila-raitiotietyomaa",
+      "level": "A2.2",
+      "title_uk": "Доріжка біля будівництва",
+      "topic": "liikenne ja työmaat",
+      "skills": [
+        "speaking",
+        "writing"
+      ],
+      "initial_prompt_fi": "Kuka ei saa käyttää tätä tietä? Miksi tie on suljettu?",
+      "scaffold_after_attempt_fi": [
+        "Tiellä ei saa kävellä eikä ajaa pyörällä tai mopolla.",
+        "Tien vieressä on työmaa: sinne rakennetaan raitiotietä."
+      ],
+      "transfer_prompt_fi": "Tavallinen reittisi bussipysäkille on suljettu, ja olet myöhässä töistä. Soita työpaikalle: kerro syy ja sano, milloin tulet.",
+      "response_status": "ungraded",
+      "availability_source": "assets/images/pictures/available.json",
+      "later_fi": "Huomenna: kerro muistista, mitä teet, kun tuttu tie on suljettu.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-kuvat",
+        "content_hash": "sha256:6ec9f8e5459bf3c8f6d8341d691e38d4593d85179809a282119363a176687ec4"
+      }
+    },
+    {
+      "lesson_id": "a2-picture-book-cart",
+      "image_id": "kerava-kirjojen-kierratyskarry",
+      "level": "A2.2",
+      "title_uk": "Червоний візок із книжками",
+      "topic": "kirjasto ja kierrätys",
+      "skills": [
+        "speaking",
+        "writing"
+      ],
+      "initial_prompt_fi": "Mitä kärryn kirjoille saa tehdä? Mikä ajatuksessa on hyvää?",
+      "scaffold_after_attempt_fi": [
+        "Kirjan saa ottaa mukaan, ja oman kirjan voi tuoda tilalle.",
+        "Kirjat saavat uuden lukijan, eikä niitä tarvitse heittää pois."
+      ],
+      "transfer_prompt_fi": "Haluat järjestää talosi pesutupaan hyllyn, johon voi jättää kirjoja ja pelejä. Kirjoita naapureille viesti: kerro idea ja kaksi sääntöä.",
+      "response_status": "ungraded",
+      "availability_source": "assets/images/pictures/available.json",
+      "later_fi": "Huomenna: kerro muistista, mitä teet tavaroille, joita et enää tarvitse.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-kuvat",
+        "content_hash": "sha256:0450bc02cefaa98bb69b1e346eae7c7250c437e98d372b0888b2e5411eb9c408"
+      }
+    },
+    {
+      "lesson_id": "b1-picture-recycling-truck",
+      "image_id": "helsinki-hakaniemi-kierratysauto",
+      "level": "B1.1",
+      "title_uk": "Черга біля вантажівки",
+      "topic": "kierrätys",
+      "skills": [
+        "speaking",
+        "writing"
+      ],
+      "initial_prompt_fi": "Mitä kuvassa tapahtuu? Miksi ihmiset tuovat tavaroita auton luo?",
+      "scaffold_after_attempt_fi": [
+        "Ihmiset tuovat autoon tavaroita, joita he eivät enää tarvitse.",
+        "Joku toinen voi vielä käyttää niitä, ja jätettä syntyy vähemmän."
+      ],
+      "transfer_prompt_fi": "Muutat pienempään asuntoon, ja sinulla on ylimääräinen sohva, jota et saa itse kuljetettua. Soita kierrätyskeskukseen: kuvaile sohvaa ja kysy, voivatko he noutaa sen.",
+      "response_status": "ungraded",
+      "availability_source": "assets/images/pictures/available.json",
+      "later_fi": "Viikon kuluttua: kerro muistista, miten olet antanut tavaran eteenpäin, ja selitä, miksi teit niin.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-kuvat",
+        "content_hash": "sha256:5a6763b09754f3e2048e86979c8555eca9a2acb8a02079e3438ef134fbb35fc6"
+      }
+    },
+    {
+      "lesson_id": "b2-picture-rule-to-the-letter",
+      "image_id": "parikkala-ei-mopoille",
+      "level": "B2.1",
+      "title_uk": "Мотоцикл біля синьої таблички",
+      "topic": "säännöt ja niiden tarkoitus",
+      "skills": [
+        "speaking",
+        "writing"
+      ],
+      "initial_prompt_fi": "Rikkooko pyörän omistaja sääntöä? Pohdi, mitä kyltissä sanotaan ja mitä sillä luultavasti tarkoitetaan.",
+      "scaffold_after_attempt_fi": [
+        "Kirjaimellisesti hän ei riko sääntöä, jos pyörä on kevytmoottoripyörä eikä mopo.",
+        "Kyltin tarkoitus on kuitenkin luultavasti pitää seinän vierus vapaana, joten sen henkeä hän tuskin noudattaa."
+      ],
+      "transfer_prompt_fi": "Työpaikallasi kielletään omien puhelujen soittaminen työaikana, mutta viestejä jotkut kirjoittavat jatkuvasti. Ota kokouksessa kantaa: mitä säännöllä tavoitellaan ja miten se pitäisi muotoilla?",
+      "response_status": "ungraded",
+      "availability_source": "assets/images/pictures/available.json",
+      "later_fi": "Viikon kuluttua: perustele muistista, milloin sääntöä kannattaa tulkita sen tarkoituksen eikä sanamuodon mukaan.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-kuvat",
+        "content_hash": "sha256:9cc67503584d1b03871722fa60ff67d6bee70ae092cd7d7f3fcef09ba4b3eb2f"
+      }
+    },
+    {
+      "lesson_id": "a1-picture-flea-market-shop",
+      "image_id": "kajaani-tavarakirppis",
+      "level": "A1.3",
+      "title_uk": "Крамниця з велосипедами перед входом",
+      "topic": "kaupassa",
+      "skills": [
+        "speaking",
+        "writing"
+      ],
+      "initial_prompt_fi": "Mikä paikka tämä on? Mitä siellä voi ostaa?",
+      "scaffold_after_attempt_fi": [
+        "Tämä on kirpputori.",
+        "Siellä voi ostaa vanhoja tavaroita ja kahvia."
+      ],
+      "transfer_prompt_fi": "Olet kirpputorilla. Löydät lampun, mutta siinä ei ole hintaa. Kysy hinta ja sano, ostatko sen.",
+      "response_status": "ungraded",
+      "availability_source": "assets/images/pictures/available.json",
+      "later_fi": "Huomenna: kerro muistista, mitä kirpputorilta voi ostaa.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-kuvat",
+        "content_hash": "sha256:6e36bc6d32d017d80dc370cfbae68c628d85da9847c4d7be4bcdf563dc0604da"
+      }
+    },
+    {
+      "lesson_id": "a2-picture-bus-signs",
+      "image_id": "linja-autopysakin-merkit",
+      "level": "A2.1",
+      "title_uk": "Стовп із трьома табличками",
+      "topic": "bussimatka",
+      "skills": [
+        "speaking",
+        "writing"
+      ],
+      "initial_prompt_fi": "Mitä kylteissä on? Minkä bussin voi ottaa tältä pysäkiltä?",
+      "scaffold_after_attempt_fi": [
+        "Kahdessa kyltissä on bussin kuva: toinen kyltti on keltainen ja toinen sininen.",
+        "Tältä pysäkiltä voi ottaa paikallisbussin tai pikavuoron."
+      ],
+      "transfer_prompt_fi": "Odotat pikavuoroa, mutta et tiedä, pysähtyykö se tässä. Kysy asiaa toiselta matkustajalta ja kerro, minne olet menossa.",
+      "response_status": "ungraded",
+      "availability_source": "assets/images/pictures/available.json",
+      "later_fi": "Huomenna: kerro muistista, miten matkustat toiseen kaupunkiin.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-kuvat",
+        "content_hash": "sha256:8fa0ede5a031e5d3458974a78271708bf37a7f6629899a3323a8f97a4dc168fd"
+      }
+    },
+    {
+      "lesson_id": "a1-picture-magazine-room",
+      "image_id": "lahti-launeen-kirjaston-lehtisali",
+      "level": "A1.3",
+      "title_uk": "Зал із червоними кріслами",
+      "topic": "minä ja harrastukset",
+      "skills": [
+        "speaking",
+        "writing"
+      ],
+      "initial_prompt_fi": "Mitä kuvassa on? Mitä sinä luet mielelläsi?",
+      "scaffold_after_attempt_fi": [
+        "Kuvassa on lehtiä, tuoleja ja sohva.",
+        "Luen mielelläni ruokalehtiä."
+      ],
+      "transfer_prompt_fi": "Tapaat uuden ihmisen suomen kurssilla. Kerro, mitä teet vapaa-ajalla, ja kysy häneltä samaa.",
+      "response_status": "ungraded",
+      "availability_source": "assets/images/pictures/available.json",
+      "later_fi": "Huomenna: kerro muistista, mitä teet mielelläsi illalla.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-kuvat",
+        "content_hash": "sha256:e2038ac2f060c81ed0c26dd1a9a17a32b420a32ba35df61a9ed5a62ad6088530"
+      }
     }
   ],
   "method": {

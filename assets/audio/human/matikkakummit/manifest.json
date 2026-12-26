@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-26",
+  "purpose": "Short passages of a webinar talk with questions about volunteers who help young people with mathematics, for LEARN listening (learning/exercises/b1/audio-long/human-talk-v1.json). Not an exam recording.",
+  "work": "Matikkakummit (webinar recording, 14.4.2021)",
+  "speakers": "Emma Nylund, a volunteer of the project and a host of the webinar",
+  "publisher": "Nordiskt Nätverk för Vuxnas Lärande (NVL)",
+  "source_page": "https://aoe.fi/#/materiaali/1927",
+  "source_files": [
+    {
+      "file": "https://aoe.fi/api/v1/download/file/emmanylund-1643878267383.mp4",
+      "sha256": "9b2a6a9de7daddf3c268a10d19d306090b2f77b4f66664d40ba9df657940e75a",
+      "bytes": 85050556
+    }
+  ],
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "speaker_note": "The publisher names the project coordinator and the volunteer guest; the app names the coordinator only and does not say who says which sentence.",
+  "changes": "The passages are cut out of the publisher's recording, mixed to one channel, brought to one loudness with a 40 ms fade at each end and saved as MP3 (96 kb/s). The captions are new: the words come from three independent speech recognisers, and each word was scored against the sound. Fillers (niinku, tota), repetitions and false starts are left out; colloquial forms are kept as they are said. The passages and the captions are shared under the same licence, CC BY-SA 4.0.",
+  "about_uk": "допомога молоді з математикою",
+  "voice_uk": "жива розповідь і відповіді на запитання, звичайний темп",
+  "credit_uk": "Розповідають Emma Nylund (Vamos Turku), учасник проєкту й ведуча зустрічі. Уривок із запису вебінару «Matikkakummit», Nordiskt Nätverk för Vuxnas Lärande",
+  "captions_note_uk": "Видавець не дав тексту розмови. Його склали з трьох програм розпізнавання, а кожне слово автоматично звірили зі звуком; на слух текст ніхто не звіряв. Розмовні форми залишено, а повтори й слова-заповнювачі (niinku, tota) пропущено.",
+  "checked_by_ear": false,
+  "total_seconds": 242.57,
+  "total_bytes": 2913026,
+  "items": [
+    {
+      "id": "matikkakummien-alku",
+      "title_fi": "Matikkakummien alku",
+      "path": "assets/audio/human/matikkakummit/matikkakummien-alku.mp3",
+      "captions_path": "assets/audio/human/matikkakummit/matikkakummien-alku.fi.vtt",
+      "start_seconds": 523.5,
+      "end_seconds": 573.88,
+      "duration_seconds": 50.42,
+      "gain_db": 9.7,
+      "bytes": 605354,
+      "sha256": "42337b09041857641d6a570be34a50d24e4ead2e1a21126a2e952d203d1f15b5"
+    },
+    {
+      "id": "nuoret-ja-kummit",
+      "title_fi": "Kuulijan kysymys",
+      "path": "assets/audio/human/matikkakummit/nuoret-ja-kummit.mp3",
+      "captions_path": "assets/audio/human/matikkakummit/nuoret-ja-kummit.fi.vtt",
+      "start_seconds": 912.7,
+      "end_seconds": 964.52,
+      "duration_seconds": 51.85,
+      "gain_db": 8.6,
+      "bytes": 622595,
+      "sha256": "f1e421ad48548f11f9ec6e6f3dfcb2daa9c17200cd851fa09d1836165f0fddd3"
+    },
+    {
+      "id": "tunti-matikkaa",
+      "title_fi": "Tunti matikkaa",
+      "path": "assets/audio/human/matikkakummit/tunti-matikkaa.mp3",
+      "captions_path": "assets/audio/human/matikkakummit/tunti-matikkaa.fi.vtt",
+      "start_seconds": 982.7,
+      "end_seconds": 1020.98,
+      "duration_seconds": 38.32,
+      "gain_db": 10.0,
+      "bytes": 460218,
+      "sha256": "5d55a8a2373768f91ad96a148c3a7f7c2f5188de2e867393244de59d8b45bc2e"
+    },
+    {
+      "id": "hyvat-parit",
+      "title_fi": "Hyvät parit",
+      "path": "assets/audio/human/matikkakummit/hyvat-parit.mp3",
+      "captions_path": "assets/audio/human/matikkakummit/hyvat-parit.fi.vtt",
+      "start_seconds": 1037.7,
+      "end_seconds": 1066.22,
+      "duration_seconds": 28.55,
+      "gain_db": 10.1,
+      "bytes": 342980,
+      "sha256": "511d2ad8914fbdc21d8d2bf3d3e397b7fc7298094a256235f71a5c19c9177f7c"
+    },
+    {
+      "id": "mista-kummit-tulevat",
+      "title_fi": "Mistä kummit tulevat?",
+      "path": "assets/audio/human/matikkakummit/mista-kummit-tulevat.mp3",
+      "captions_path": "assets/audio/human/matikkakummit/mista-kummit-tulevat.fi.vtt",
+      "start_seconds": 1246.48,
+      "end_seconds": 1280.42,
+      "duration_seconds": 33.99,
+      "gain_db": 8.0,
+      "bytes": 408182,
+      "sha256": "7cb87f5f26cacece279959f811d625c275f330b27030cf83b3e55058f3981edd"
+    },
+    {
+      "id": "uusia-kummeja",
+      "title_fi": "Uusia suunnitelmia",
+      "path": "assets/audio/human/matikkakummit/uusia-kummeja.mp3",
+      "captions_path": "assets/audio/human/matikkakummit/uusia-kummeja.fi.vtt",
+      "start_seconds": 1427.92,
+      "end_seconds": 1467.32,
+      "duration_seconds": 39.44,
+      "gain_db": 8.8,
+      "bytes": 473697,
+      "sha256": "949c462e6de362aaee9ec8c813ea9f4ac839cb36f6fe51a48eb509ea250546d4"
+    }
+  ]
+}

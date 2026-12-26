@@ -55,6 +55,10 @@ on:
       - assets/audio/human/tamk-keskustelu/**
       - assets/audio/human/sotepeda-digitaidot/**
       - assets/audio/human/miestamo-mattila/**
+      - assets/audio/human/matikkakummit/**
+      - assets/audio/human/yrittajan-matematiikka/**
+      - assets/audio/human/oppimisen-pelot/**
+      - assets/audio/human/puheterapeutin-tyo/**
       - learning/exercises/b1/audio-long/human-talk-v1.json
       - assets/audio/human/nopea-puhe/**
       - assets/audio/human/asenne/**
@@ -127,6 +131,10 @@ on:
       - assets/audio/human/tamk-keskustelu/**
       - assets/audio/human/sotepeda-digitaidot/**
       - assets/audio/human/miestamo-mattila/**
+      - assets/audio/human/matikkakummit/**
+      - assets/audio/human/yrittajan-matematiikka/**
+      - assets/audio/human/oppimisen-pelot/**
+      - assets/audio/human/puheterapeutin-tyo/**
       - learning/exercises/b1/audio-long/human-talk-v1.json
       - assets/audio/human/nopea-puhe/**
       - assets/audio/human/asenne/**

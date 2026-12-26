@@ -30,7 +30,13 @@ EXPECTED_IDS={"kauppatori-turku","s-market-kauppa","kerava-kerrostalo","espoo-bu
     "helsinki-pasila-pakettiautomaatti","piha-lapikulku-kielletty","helsinki-hameentie-katutyo","vantaa-vantaankoski-luokkahuone",
     "helsinki-postinjakaja","jarvenpaa-just-opasteet","helsinki-oodi-lukijat","helsinki-siivouspaiva-vaatteet",
     "helsinki-dallapenpuisto-kirpputori","helsinki-hakamaentie-tyomaa","vantaa-myyrmaki-kirjasto-varaukset","sorvaus-puutyo",
-    "helsinki-herttoniemi-kuivausteline"}
+    "helsinki-herttoniemi-kuivausteline",
+    # search round 26.12.2026
+    "oulu-heikkoa-jaata","tampere-netti-nysse","jyvaskyla-yksityisalue-pysakointi","helsinki-hietalahti-lumityot",
+    "helsinki-munkkiniemi-koirakyltti","jyvaskyla-ladut-suljettu","helsinki-sturenkatu-ammattiopisto","espoo-niittykummun-leikkipaikka",
+    "helsinki-lahijuna-merkit","iisalmi-elokuvateatteri-kuvalipas","vantaa-kiviston-terveysasema-ovi","tampere-annala-kuljetusrobotti",
+    "tikkurila-juna-asema-laituri","vantaa-hakunila-raitiotietyomaa","kerava-kirjojen-kierratyskarry","helsinki-hakaniemi-kierratysauto",
+    "parikkala-ei-mopoille","kajaani-tavarakirppis","linja-autopysakin-merkit","lahti-launeen-kirjaston-lehtisali"}
 WORDS_DIR="assets/images/words"
 WORDS_BANK="knowledge/dictionaries/b1/object-words-v1.json"
 def check_word_photos(root:Path=ROOT)->list[str]:

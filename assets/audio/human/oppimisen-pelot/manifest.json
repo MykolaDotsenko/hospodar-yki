@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-26",
+  "purpose": "Short passages of a webinar talk about fears of learning, for LEARN listening (learning/exercises/b1/audio-long/human-talk-v1.json). Not an exam recording.",
+  "work": "Webinar talk about fears of learning mathematics (12.5.2021)",
+  "speakers": "Päivi Tuki",
+  "publisher": "Nordiskt Nätverk för Vuxnas Lärande (NVL)",
+  "source_page": "https://aoe.fi/#/materiaali/1977",
+  "source_files": [
+    {
+      "file": "https://aoe.fi/api/v1/download/file/paivitukinepsy-1645621763559.mp4",
+      "sha256": "d6cec14211068d4d2f8ce2f2b446b3ff11d33e7ab964694a696870013ef5d9f6",
+      "bytes": 162119127
+    }
+  ],
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "speaker_note": "One speaker. The answers of the young people are quoted by the speaker; no young person speaks in the recording.",
+  "changes": "The passages are cut out of the publisher's recording, mixed to one channel, brought to one loudness with a 40 ms fade at each end and saved as MP3 (96 kb/s). The captions are new: the words come from three independent speech recognisers, and each word was scored against the sound. Fillers (niinku, tota), repetitions and false starts are left out; colloquial forms are kept as they are said. The passages and the captions are shared under the same licence, CC BY-SA 4.0.",
+  "about_uk": "страхи в навчанні",
+  "voice_uk": "жива розповідь, спокійний темп",
+  "credit_uk": "Розповідає Päivi Tuki (Vamos Turku). Уривок із запису вебінару про страхи в навчанні, Nordiskt Nätverk för Vuxnas Lärande",
+  "captions_note_uk": "Видавець не дав тексту розмови. Його склали з трьох програм розпізнавання, а кожне слово автоматично звірили зі звуком; на слух текст ніхто не звіряв. Розмовні форми залишено, а повтори й слова-заповнювачі (niinku, tota) пропущено.",
+  "checked_by_ear": false,
+  "total_seconds": 109.4,
+  "total_bytes": 1313884,
+  "items": [
+    {
+      "id": "mita-jos-vastaan-vaarin",
+      "title_fi": "Pelkoja luokassa",
+      "path": "assets/audio/human/oppimisen-pelot/mita-jos-vastaan-vaarin.mp3",
+      "captions_path": "assets/audio/human/oppimisen-pelot/mita-jos-vastaan-vaarin.fi.vtt",
+      "start_seconds": 389.08,
+      "end_seconds": 425.28,
+      "duration_seconds": 36.23,
+      "gain_db": 12.1,
+      "bytes": 435140,
+      "sha256": "22107580201da1faeebf8c3c2828111d14fd8da01a90f7c92ed9ae3aa1218a4d"
+    },
+    {
+      "id": "unelmamatikka",
+      "title_fi": "Unelmien oppitunti",
+      "path": "assets/audio/human/oppimisen-pelot/unelmamatikka.mp3",
+      "captions_path": "assets/audio/human/oppimisen-pelot/unelmamatikka.fi.vtt",
+      "start_seconds": 469.94,
+      "end_seconds": 518.88,
+      "duration_seconds": 48.98,
+      "gain_db": 12.0,
+      "bytes": 588113,
+      "sha256": "0beb26df73984be1d5b37a63b69ab1f3b0881de76f4af4f0ad84f5f865fff552"
+    },
+    {
+      "id": "sama-juttu",
+      "title_fi": "Apua pelkoihin",
+      "path": "assets/audio/human/oppimisen-pelot/sama-juttu.mp3",
+      "captions_path": "assets/audio/human/oppimisen-pelot/sama-juttu.fi.vtt",
+      "start_seconds": 840.58,
+      "end_seconds": 864.72,
+      "duration_seconds": 24.19,
+      "gain_db": 9.9,
+      "bytes": 290631,
+      "sha256": "94046bba30f9e7271c1c0765c0e25d3e300833d1aaeea47527266c05c98addf2"
+    }
+  ]
+}

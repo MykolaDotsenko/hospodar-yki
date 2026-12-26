@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-26",
+  "purpose": "Short passages of a conversation of two speech therapists about their work, for LEARN listening (learning/exercises/b1/audio-long/human-talk-v1.json). Not an exam recording.",
+  "work": "Puheterapeutin työ (video conversation, 2026)",
+  "speakers": "Soile Pfister, Mari Suomalainen",
+  "publisher": "Tampereen yliopisto",
+  "source_page": "https://aoe.fi/#/materiaali/6103",
+  "source_files": [
+    {
+      "file": "https://aoe.fi/api/v1/download/file/2882026suomalainenpfister-1788897737374.mp4",
+      "sha256": "cc9b080582f9b1f0b2c3f0d0fcb35ab34756fd240fa6214ef6d4298f6dfb1f6f",
+      "bytes": 1552908475
+    }
+  ],
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "speaker_note": "The publisher names the two speakers for the whole conversation, not who says which sentence; the app does not guess.",
+  "changes": "The passages are cut out of the publisher's recording, mixed to one channel, brought to one loudness with a 40 ms fade at each end and saved as MP3 (96 kb/s). The captions are new: the words come from three independent speech recognisers, and each word was scored against the sound. Fillers (niinku, tota), repetitions and false starts are left out; colloquial forms are kept as they are said. The passages and the captions are shared under the same licence, CC BY 4.0.",
+  "about_uk": "робота логопеда",
+  "voice_uk": "жива розмова, звичайний темп",
+  "credit_uk": "Розмовляють Soile Pfister і Mari Suomalainen, логопеди. Уривок із відео «Puheterapeutin työ», Tampereen yliopisto",
+  "captions_note_uk": "Видавець не дав тексту розмови. Його склали з трьох програм розпізнавання, а кожне слово автоматично звірили зі звуком; на слух текст ніхто не звіряв. Розмовні форми залишено, а повтори й слова-заповнювачі (niinku, tota) пропущено.",
+  "checked_by_ear": false,
+  "total_seconds": 250.97,
+  "total_bytes": 3014363,
+  "items": [
+    {
+      "id": "vauvasta-vaariin",
+      "title_fi": "Mitä puheterapeutti tekee?",
+      "path": "assets/audio/human/puheterapeutin-tyo/vauvasta-vaariin.mp3",
+      "captions_path": "assets/audio/human/puheterapeutin-tyo/vauvasta-vaariin.fi.vtt",
+      "start_seconds": 60.86,
+      "end_seconds": 100.74,
+      "duration_seconds": 39.92,
+      "gain_db": 16.5,
+      "bytes": 479339,
+      "sha256": "20fb992eca989f87fd72050ed316743871281fa933f1c19a2110f140591836ca"
+    },
+    {
+      "id": "lahipiiri-mukaan",
+      "title_fi": "Tapaamisten välissä",
+      "path": "assets/audio/human/puheterapeutin-tyo/lahipiiri-mukaan.mp3",
+      "captions_path": "assets/audio/human/puheterapeutin-tyo/lahipiiri-mukaan.fi.vtt",
+      "start_seconds": 952.28,
+      "end_seconds": 991.18,
+      "duration_seconds": 38.95,
+      "gain_db": 16.6,
+      "bytes": 467741,
+      "sha256": "5a6cf4909e744b124a6656661bc619cc3722ef7a37f5b694b287cd0037352e2e"
+    },
+    {
+      "id": "yhdessa-mietitaan",
+      "title_fi": "Työtä muiden kanssa",
+      "path": "assets/audio/human/puheterapeutin-tyo/yhdessa-mietitaan.mp3",
+      "captions_path": "assets/audio/human/puheterapeutin-tyo/yhdessa-mietitaan.fi.vtt",
+      "start_seconds": 1072.58,
+      "end_seconds": 1112.02,
+      "duration_seconds": 39.47,
+      "gain_db": 17.3,
+      "bytes": 474010,
+      "sha256": "6da7b1bd694b4a6bbeecc2e5cd5e48b4fba72265fd4eeefa21841f111446c8b3"
+    },
+    {
+      "id": "laite-puhuu-puolesta",
+      "title_fi": "Kuvia ja painikkeita",
+      "path": "assets/audio/human/puheterapeutin-tyo/laite-puhuu-puolesta.mp3",
+      "captions_path": "assets/audio/human/puheterapeutin-tyo/laite-puhuu-puolesta.fi.vtt",
+      "start_seconds": 1137.42,
+      "end_seconds": 1168.58,
+      "duration_seconds": 31.19,
+      "gain_db": 16.2,
+      "bytes": 374640,
+      "sha256": "de8291041ad5d41208c9301494f3f89fcfd045e40c0ecfc601579407bcddbc0e"
+    },
+    {
+      "id": "yllattava-tyopaikka",
+      "title_fi": "Esimerkki työstä",
+      "path": "assets/audio/human/puheterapeutin-tyo/yllattava-tyopaikka.mp3",
+      "captions_path": "assets/audio/human/puheterapeutin-tyo/yllattava-tyopaikka.fi.vtt",
+      "start_seconds": 1937.56,
+      "end_seconds": 1967.1,
+      "duration_seconds": 29.57,
+      "gain_db": 15.1,
+      "bytes": 355205,
+      "sha256": "7e8b15772204b1a967d78c268f201017b238e67673c60490ae5b33eb6af73474"
+    },
+    {
+      "id": "pikkutassut",
+      "title_fi": "Pienet ja vanhemmat",
+      "path": "assets/audio/human/puheterapeutin-tyo/pikkutassut.mp3",
+      "captions_path": "assets/audio/human/puheterapeutin-tyo/pikkutassut.fi.vtt",
+      "start_seconds": 2138.8,
+      "end_seconds": 2172.52,
+      "duration_seconds": 33.75,
+      "gain_db": 19.1,
+      "bytes": 405360,
+      "sha256": "e2ec551db3a1b5ebff2c46a9772b86e121e6eb006d9a639e6af3958a80733b58"
+    },
+    {
+      "id": "vaihtelua-tyossa",
+      "title_fi": "Miksi tämä työ sopii minulle?",
+      "path": "assets/audio/human/puheterapeutin-tyo/vaihtelua-tyossa.mp3",
+      "captions_path": "assets/audio/human/puheterapeutin-tyo/vaihtelua-tyossa.fi.vtt",
+      "start_seconds": 2224.24,
+      "end_seconds": 2242.95,
+      "duration_seconds": 18.76,
+      "gain_db": 15.3,
+      "bytes": 225429,
+      "sha256": "bccf5a5c0f0484bb3bd5d058e3304915a879dbce33e2b5fa51815ff20e55d2d0"
+    },
+    {
+      "id": "mika-innostaa",
+      "title_fi": "Neuvo työelämään",
+      "path": "assets/audio/human/puheterapeutin-tyo/mika-innostaa.mp3",
+      "captions_path": "assets/audio/human/puheterapeutin-tyo/mika-innostaa.fi.vtt",
+      "start_seconds": 2273.18,
+      "end_seconds": 2292.5,
+      "duration_seconds": 19.36,
+      "gain_db": 19.4,
+      "bytes": 232639,
+      "sha256": "f33b42d6e76337e5c8026dbab51a8ef0d50d1c91cd9c7eb6e456102edf3518bf"
+    }
+  ]
+}

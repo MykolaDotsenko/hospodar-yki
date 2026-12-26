@@ -27,6 +27,10 @@ SOURCES = {
     "assets/audio/human/tamk-keskustelu": ("https://aoe.fi/#/materiaali/4870", "CC BY 4.0"),
     "assets/audio/human/sotepeda-digitaidot": ("https://aoe.fi/#/materiaali/657", "CC BY-SA 4.0"),
     "assets/audio/human/miestamo-mattila": ("https://aoe.fi/#/materiaali/2606", "CC BY-SA 4.0"),
+    "assets/audio/human/matikkakummit": ("https://aoe.fi/#/materiaali/1927", "CC BY-SA 4.0"),
+    "assets/audio/human/yrittajan-matematiikka": ("https://aoe.fi/#/materiaali/1903", "CC BY-SA 4.0"),
+    "assets/audio/human/oppimisen-pelot": ("https://aoe.fi/#/materiaali/1977", "CC BY-SA 4.0"),
+    "assets/audio/human/puheterapeutin-tyo": ("https://aoe.fi/#/materiaali/6103", "CC BY 4.0"),
 }
 BANK = "learning/exercises/b1/audio-long/human-talk-v1.json"
 KIND = "human_spontaneous_conversation"

@@ -83,3 +83,14 @@ test("another recording: who speaks and about what stays above the player until 
   await page.getByRole("button", { name: "До питань" }).click();
   await expect(page.getByTestId("scene")).toHaveCount(0);
 });
+
+test("seven recordings: a passage from a new recording opens from its level, names its people and licence, and asks before it shows any text", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  await openTalk(page, "B2.1", /^Ensimmäinen työntekijä/);
+  await expect(page.getByTestId("scene")).toBeVisible();
+  await expect(page.getByText(/Marja Vartiainen/)).toBeVisible();
+  await expect(page.getByText(/CC BY-SA 4\.0/)).toBeVisible();
+  await expect(page.locator(".transcript, .line-now, audio track")).toHaveCount(0);
+  expect(await serious(page)).toEqual([]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});

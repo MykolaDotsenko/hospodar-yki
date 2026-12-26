@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-26",
+  "purpose": "Short passages of an interview about what an entrepreneur has to be able to do and calculate, for LEARN listening (learning/exercises/b1/audio-long/human-talk-v1.json). Not an exam recording.",
+  "work": "Yrittäjän matematiikka (webinar interview, 12.5.2021)",
+  "speakers": "Marja Vartiainen, Kaisa Välivehmas",
+  "publisher": "Nordiskt Nätverk för Vuxnas Lärande (NVL)",
+  "source_page": "https://aoe.fi/#/materiaali/1903",
+  "source_files": [
+    {
+      "file": "https://aoe.fi/api/v1/download/file/matte2021vartiainen1-1643629647174.mp4",
+      "sha256": "94d685231fedd7fef403a11b9a8e8aa90ec5f4c3223c2090706534e837af0e05",
+      "bytes": 173748756
+    }
+  ],
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "speaker_note": "The publisher names the interviewee and the interviewer; the app does not say who says which sentence.",
+  "changes": "The passages are cut out of the publisher's recording, mixed to one channel, brought to one loudness with a 40 ms fade at each end and saved as MP3 (96 kb/s). The captions are new: the words come from three independent speech recognisers, and each word was scored against the sound. Fillers (niinku, tota), repetitions and false starts are left out; colloquial forms are kept as they are said. The passages and the captions are shared under the same licence, CC BY-SA 4.0.",
+  "about_uk": "власна справа",
+  "voice_uk": "жива розмова, швидкий темп",
+  "credit_uk": "Розмовляють Marja Vartiainen (Suomen Yrittäjät) і Kaisa Välivehmas. Уривок із запису вебінару про математику підприємця, Nordiskt Nätverk för Vuxnas Lärande",
+  "captions_note_uk": "Видавець не дав тексту розмови. Його склали з трьох програм розпізнавання, а кожне слово автоматично звірили зі звуком; на слух текст ніхто не звіряв. Розмовні форми залишено, а повтори й слова-заповнювачі (niinku, tota) пропущено.",
+  "checked_by_ear": false,
+  "total_seconds": 155.07,
+  "total_bytes": 1862545,
+  "items": [
+    {
+      "id": "hyva-laskupaa",
+      "title_fi": "Yrittäjän taito",
+      "path": "assets/audio/human/yrittajan-matematiikka/hyva-laskupaa.mp3",
+      "captions_path": "assets/audio/human/yrittajan-matematiikka/hyva-laskupaa.fi.vtt",
+      "start_seconds": 170.76,
+      "end_seconds": 214.44,
+      "duration_seconds": 43.73,
+      "gain_db": 11.2,
+      "bytes": 525106,
+      "sha256": "1de800287752ac65218cf15e4f335667efec72898887c5f09c0b2c837f7a0ea3"
+    },
+    {
+      "id": "ensimmainen-tyontekija",
+      "title_fi": "Ensimmäinen työntekijä",
+      "path": "assets/audio/human/yrittajan-matematiikka/ensimmainen-tyontekija.mp3",
+      "captions_path": "assets/audio/human/yrittajan-matematiikka/ensimmainen-tyontekija.fi.vtt",
+      "start_seconds": 322.68,
+      "end_seconds": 348.66,
+      "duration_seconds": 26.02,
+      "gain_db": 11.7,
+      "bytes": 312574,
+      "sha256": "f90b0f6febe1fd468d182f538c593f68e34e18d9038d863dbfca65e57215910c"
+    },
+    {
+      "id": "koulu-kuin-yritys",
+      "title_fi": "Yrittäjyyden opetus",
+      "path": "assets/audio/human/yrittajan-matematiikka/koulu-kuin-yritys.mp3",
+      "captions_path": "assets/audio/human/yrittajan-matematiikka/koulu-kuin-yritys.fi.vtt",
+      "start_seconds": 610.44,
+      "end_seconds": 649.48,
+      "duration_seconds": 39.08,
+      "gain_db": 11.4,
+      "bytes": 469308,
+      "sha256": "99ac6cde6f95761eec9e29d84bcfdc3481cfe75899ceb829800e89ad89f0ebb0"
+    },
+    {
+      "id": "huono-jossakin",
+      "title_fi": "Huono jossakin",
+      "path": "assets/audio/human/yrittajan-matematiikka/huono-jossakin.mp3",
+      "captions_path": "assets/audio/human/yrittajan-matematiikka/huono-jossakin.fi.vtt",
+      "start_seconds": 785.6,
+      "end_seconds": 804.1,
+      "duration_seconds": 18.55,
+      "gain_db": 13.1,
+      "bytes": 222921,
+      "sha256": "1ca4196a2a355c2391a371b20d7e214b5e49f84513dddf5755656623dc1a7c1f"
+    },
+    {
+      "id": "myyntihinta",
+      "title_fi": "Mitä matikkaa työssä tarvitaan?",
+      "path": "assets/audio/human/yrittajan-matematiikka/myyntihinta.mp3",
+      "captions_path": "assets/audio/human/yrittajan-matematiikka/myyntihinta.fi.vtt",
+      "start_seconds": 967.34,
+      "end_seconds": 994.98,
+      "duration_seconds": 27.69,
+      "gain_db": 12.7,
+      "bytes": 332636,
+      "sha256": "58bea186e7db3247ca6e1ea6d0fe56b8e33c5b8c0a1beb5b230c44efcca9a3ce"
+    }
+  ]
+}

@@ -210,7 +210,7 @@ export function ListeningScreen({ repository, snapshot, onSaved, onHome, initial
       {talkLessons.length > 0 && (
         <>
           <h2>Жива розмова</h2>
-          <p className="muted">Справжні розмови з подкастів: викладачі про мову на роботі, чоловік, який дорослим навчився робити справи в інтернеті, і дім зустрічей у Тампере. Уривки до хвилини. Говорять швидко й розмовною мовою, тож слухай кілька разів.</p>
+          <p className="muted">Справжні розмови з подкастів: робота з людьми, навчання, підприємництво, волонтери, дім зустрічей у Тампере. Уривки близько хвилини. Говорять швидко й розмовною мовою, тож слухай кілька разів.</p>
           <LevelLists label="Жива розмова" noun={["уривок", "уривки", "уривків"]} testId="talks" items={talkLessons.map(l => ({
             level: l.level_target, done: heardUk(l), row: (
               <li key={l.id}><button type="button" className="choice" data-opens={`lesson:${l.id}`} onClick={() => setSelected(l)}>
