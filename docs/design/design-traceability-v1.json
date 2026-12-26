@@ -19103,6 +19103,10 @@
           "contains": "fluency-432: withdrawing the consent removes the rounds at once; a refused microphone says so and the telling goes on without it"
         },
         {
+          "file": "apps/web/e2e/three-tellings.spec.ts",
+          "contains": "fluency-432 on a slow device: the controls under a round come once its pauses are counted, so nothing moves under the finger; a browser that never answers keeps nobody waiting"
+        },
+        {
           "file": "packages/domain/test/speech-pauses.test.ts",
           "contains": "a long Finnish consonant is never shown as a stop: silence under half a second is part of speaking"
         },
