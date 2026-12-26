@@ -12,6 +12,7 @@ export default class PrintFailureContext implements Reporter {
   onTestEnd(test: TestCase, result: TestResult) {
     if (result.status === result.expectedStatus) return;
     for (const a of result.attachments) {
+      if (a.name === "browser-log" && a.body) console.log(`\n--- browser at failure: ${test.title} ---\n${a.body.toString("utf8")}\n--- end ---`);
       if (a.name !== "error-context" || !a.path) continue;
       let text: string;
       try { text = readFileSync(a.path, "utf8"); } catch { continue; }

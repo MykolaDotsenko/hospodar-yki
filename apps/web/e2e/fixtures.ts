@@ -13,7 +13,34 @@
 import { test as base, expect, type Page } from "@playwright/test";
 export * from "@playwright/test";
 
-export const test = base.extend<{ languageOfParts: void }>({
+/**
+ * What the browser itself said, printed only when a test fails (e2e/reporters/print-failure-context.ts). CI keeps no trace,
+ * and an app that never started looks the same on the page whether its script was refused, broken or slow.
+ */
+const BROWSER_LINES = 60;
+const appState = (page: Page) => page.evaluate(async () => {
+  const files = [...document.querySelectorAll<HTMLScriptElement | HTMLLinkElement>("script[src], link[rel=modulepreload], link[rel=stylesheet]")].map(e => "src" in e ? e.src : e.href);
+  const seen = new Map((performance.getEntriesByType("resource") as PerformanceResourceTiming[]).map(e => [e.name, e]));
+  const name = (u: string) => u.split("/").pop();
+  const again = await Promise.all(files.map(u => fetch(u).then(async r => `${r.status}/${(await r.arrayBuffer()).byteLength}`, e => String(e))));
+  const caches_ = await Promise.all((await caches.keys()).map(async k => `${k}: ${(await (await caches.open(k)).keys()).length}`));
+  return [`document ${document.readyState}, controller ${navigator.serviceWorker?.controller?.state ?? "none"}, ${caches_.join(", ") || "no caches"}`,
+    ...files.map((u, i) => { const e = seen.get(u); return `${name(u)}: ${e ? `status ${e.responseStatus}, ${e.decodedBodySize} bytes, ${Math.round(e.startTime)}–${Math.round(e.responseEnd)} ms` : "not requested"}; fetched again ${again[i]}`; })];
+});
+
+export const test = base.extend<{ languageOfParts: void; browserLog: void }>({
+  browserLog: [async ({ context }, use, info) => {
+    const log: string[] = [], at = Date.now(), say = (s: string) => { log.push(`${((Date.now() - at) / 1000).toFixed(1)} s · ${s.slice(0, 300)}`); };
+    context.on("requestfailed", q => say(`request failed: ${q.url()} ${q.failure()?.errorText ?? ""}`));
+    context.on("console", m => { if (m.type() === "error" || m.type() === "warning") say(`console ${m.type()}: ${m.text()}`); });
+    context.on("weberror", e => say(`page error: ${e.error().message}`));
+    await use();
+    if (info.status === info.expectedStatus) return;
+    const open = context.pages()[0];
+    const late = new Promise<string[]>(done => { setTimeout(() => done(["the page did not answer"]), 5000); });
+    const state = open ? await Promise.race([appState(open).catch(e => [String(e)]), late]) : ["no page open"];
+    await info.attach("browser-log", { contentType: "text/plain", body: [...state, ...log.slice(-BROWSER_LINES)].join("\n") });
+  }, { auto: true }],
   languageOfParts: [async ({ context }, use) => {
     const found = new Set<string>(), drafts = new Set<string>();
     await context.exposeBinding("__draftNote", (_src, s: string) => { drafts.add(s); });
