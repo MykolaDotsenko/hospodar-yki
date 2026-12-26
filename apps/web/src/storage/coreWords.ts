@@ -3,7 +3,7 @@
  * round left half way loses nothing; the newest stored record is read before each write, so two tabs do not overwrite each
  * other's words. Erased with LEARN data. The words to learn live in «Мій словник», which is part of the data copy.
  */
-import { NO_CORE_ANSWERS, parseCoreRecord, withCoreAnswer, type CoreRecord, type LocalDate } from "@hospodar/domain";
+import { NO_CORE_ANSWERS, parseCoreRecord, parseDailyNew, withCoreAnswer, type CoreRecord, type DailyNew, type LocalDate } from "@hospodar/domain";
 
 export const CORE_WORDS_KEY = "hospodar-yki:web:core-words:v1";
 
@@ -25,5 +25,11 @@ export const hasCoreWords = () => Object.keys(readCoreWords().words).length > 0;
 /** Throws when the record is still there afterwards. */
 export function clearCoreWords(): void {
   localStorage.removeItem(CORE_WORDS_KEY);
+  localStorage.removeItem(DAILY_NEW_KEY);
   if (localStorage.getItem(CORE_WORDS_KEY) !== null) throw new Error("DELETE_NOT_VERIFIED");
 }
+
+/** How many new words a day the learner chose (domain dailyWords.ts). A setting: nothing breaks when the browser keeps none. */
+export const DAILY_NEW_KEY = "hospodar-yki:web:daily-new-words:v1";
+export const readDailyNew = (): DailyNew => { try { return parseDailyNew(Number(localStorage.getItem(DAILY_NEW_KEY))); } catch { return parseDailyNew(null); } };
+export const saveDailyNew = (n: DailyNew): void => { try { localStorage.setItem(DAILY_NEW_KEY, String(n)); } catch { /* the choice holds until the page closes */ } };

@@ -25,7 +25,7 @@ export interface CoreWordItem {
 /** One round: about a minute or two. */
 export const CORE_ROUND = 15;
 
-/** What the learner said about a word, and when. */
+/** What the learner said about a word, and when. Theme words (`tw-`) and things (`ow-`) are asked in the daily portion (dailyWords.ts). */
 export interface CoreAnswer { known: boolean; at: LocalDate }
 export interface CoreRecord { version: 1; words: Readonly<Record<string, CoreAnswer>> }
 export const NO_CORE_ANSWERS: CoreRecord = { version: 1, words: {} };
@@ -37,7 +37,7 @@ export function parseCoreRecord(value: unknown): CoreRecord | null {
   if (version !== 1 || typeof words !== "object" || words === null || Array.isArray(words)) return null;
   const good = Object.entries(words as Record<string, unknown>).flatMap(([id, a]) => {
     const { known, at } = (a ?? {}) as { known?: unknown; at?: unknown };
-    return /^cw-[a-z\d-]+$/.test(id) && typeof known === "boolean" && isStoredDate(at) ? [[id, { known, at }] as const] : [];
+    return /^(cw|tw|ow)-[a-z\d-]+$/.test(id) && typeof known === "boolean" && isStoredDate(at) ? [[id, { known, at }] as const] : [];
   });
   return { version: 1, words: Object.fromEntries(good) };
 }

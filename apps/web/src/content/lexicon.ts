@@ -120,6 +120,15 @@ export const coreEntry = (i: CoreWordItem): LexiconEntry => ({
   ref: i.id, fi: i.word_fi, uk: i.meaning_uk, sentence_fi: i.sentence_fi, sentence_uk: i.sentence_uk, mark: i.mark_fi, photoId: null,
   from: "Базові слова", place: null, form: i.mark_fi });
 const core = coreItems.map(coreEntry);
+/** What the daily portion chooses from: the core words, and beside them the words and the things of the themes, the learner's own themes first. */
+export const dailyPool = (first: readonly PlaceId[]): { core: LexiconEntry[]; themed: LexiconEntry[] } => {
+  const order = [...first, ...PLACE_IDS.filter(p => !first.includes(p))], of = (p: PlaceId) => {
+    const words = themed.filter(e => e.place === p), things = objects.filter(e => e.place === p);
+    return words.flatMap((w, i) => things[i] ? [w, things[i]!] : [w]).concat(things.slice(words.length));
+  };
+  const seen = new Set<string>(), once = (e: LexiconEntry) => { const k = wordKey(e.fi); return !seen.has(k) && !!seen.add(k); };
+  return { core: core.filter(once), themed: order.flatMap(of).filter(once) };
+};
 
 /** What to learn with a word beside its meaning: its forms (a verb's with the person they belong to) and the question it asks. */
 export interface WordGrammar { forms: string; asks: string }

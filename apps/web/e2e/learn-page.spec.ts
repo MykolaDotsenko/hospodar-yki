@@ -14,7 +14,7 @@ test("the learning page: every exercise stands once, under the skill it trains; 
   await expect(page.locator("main h2")).toHaveText(["Щодня", "Що тренувати", "Моє господарство у Фінляндії", "Усі навички разом"]);
   const ids = await page.locator("main [data-testid^=nav-]").evaluateAll(els => els.map(e => e.getAttribute("data-testid")!));
   expect(new Set(ids).size).toBe(ids.length);
-  expect(ids.length).toBe(21);                                                         // nothing was lost when the lists were merged
+  expect(ids.length).toBe(23);                                                         // nothing was lost when the lists were merged; + the path of rules and the words for today
   for (const [strand, items] of Object.entries(FOLDED)) {
     const fold = page.getByTestId(`more-${strand}`), line = fold.locator("summary");
     await expect(line).toBeVisible();

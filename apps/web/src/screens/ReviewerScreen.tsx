@@ -1,5 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import {
+  blankState,
+  lessonRefs,
   itemReviewStatus, R08_CHOICE_UK, RETURN_CATEGORIES, RETURN_CATEGORY_UK, REDISTRIBUTABLE_LICENSES, REVIEW_LEVELS, REVIEW_SKILLS, REVIEW_SKILL_UK,
   REVIEW_SOURCE_KINDS, reviewDecisionErrors, reviewDecisionsFile, parseReviewDecisionsFile, upsertDecision, validReviewerId,
   type ItemReviewStatus, type ReturnCategory, type ReviewDecision, type ReviewLevel, type ReviewSkill, type ReviewSourceKind,
@@ -13,6 +15,8 @@ import type { LearnerSnapshot } from "../storage/learnerRepository.ts";
 import { R08MissionScreen } from "./R08MissionScreen.tsx";
 import { DiscoveryRun } from "./DiscoveryScreen.tsx";
 import { StemRun } from "./StemRun.tsx";
+import { PathRun } from "./GrammarPathScreen.tsx";
+import { pathBank } from "../content/grammarPath.ts";
 import { LinkRun } from "./LinkRun.tsx";
 import { WordPartsRun } from "./WordPartsRun.tsx";
 import { StructuredInputRun } from "./StructuredInputRun.tsx";
@@ -479,7 +483,7 @@ function Walk({ bank, unit, onExit }: { bank: ReviewBank; unit: ReviewUnit | nul
   const [sandbox, setSandbox] = useState<ReviewSandbox | null>(null);
   const [snapshot, setSnapshot] = useState<LearnerSnapshot | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const needsSandbox = !["r08", "discovery", "input", "stem", "sounds", "voices", "briefs", "told", "calls", "deals", "matters", "tasktext", "letter", "general", "taskspeak", "twice", "packs", "views", "thought", "fast", "stance", "listeners", "scenes"].includes(bank.walk?.screen ?? "");
+  const needsSandbox = !["r08", "rules", "discovery", "input", "stem", "sounds", "voices", "briefs", "told", "calls", "deals", "matters", "tasktext", "letter", "general", "taskspeak", "twice", "packs", "views", "thought", "fast", "stance", "listeners", "scenes"].includes(bank.walk?.screen ?? "");
   useEffect(() => {
     if (!needsSandbox) return;
     let opened: ReviewSandbox | null = null, live = true;
@@ -498,6 +502,11 @@ function Walk({ bank, unit, onExit }: { bank: ReviewBank; unit: ReviewUnit | nul
     const set = inputAll.find(x => x.id === unit?.id);
     if (!set) return <p className="feedback error" role="alert">Набір не знайдено.</p>;
     return <><p className="muted">{set.id}</p><StructuredInputRun key={set.id} set={set} mode="discover" byEar={false} preview onExit={exit} /></>;
+  }
+  if (bank.walk?.screen === "rules") {
+    const rule = pathBank.get(unit?.id ?? "");
+    if (!rule) return <p className="feedback error" role="alert">Правило не знайдено.</p>;
+    return <><p className="muted">{rule.id}</p><PathRun key={rule.id} run={{ id: rule.id, kind: "learn", refs: lessonRefs(rule, [rule], blankState()), title: rule.title_uk }} mode="preview" onExit={exit} /></>;
   }
   if (bank.walk?.screen === "stem") {
     const set = wordSetsAll.find(x => x.id === unit?.id);

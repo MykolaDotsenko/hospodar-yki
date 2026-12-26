@@ -1,5 +1,7 @@
 # Pedagogy and learning-method evidence
 
+**Solid grammar and words before YKI (26.12.2026) — [№36: a rule and much practice, comparison with Ukrainian, mixing, daily words](36-solid-grammar-and-words-before-yki-2026-12.md).** Three papers read in full, counter-evidence included; no learner study.
+
 **Own text (25.12.2026) — [№35: how the thoughts hold together, which wrong forms stop a reader, own check by levels 3 and 4](35-own-text-coherence-form-impact-2026-12.md).** What was measured on model-written texts and what the program cannot see; no learners took part.
 
 **Canonical R08 (28.10.2026) — [№34: Finnish case meaning vs stem alternation vs valency and unseen 14/30-day transfer, 11 source entries including newly examined 2026 processing research](34-r08-finnish-case-stems-meaning-transfer-2026-10.md).** [14 original *DRAFT* grammar tasks](../../learning/exercises/b1/grammar/r08-meaning-stems-original-drafts.json) + [isolated S2-gated 2-step logic reference](../../app/r08-grammar-core.mjs) + [16 Node tests](../../app/tests/r08-grammar-core.test.mjs). **14/14 require human S2 review**; no new deployed lessons, no direct learner trial or YKI efficacy claim. This is the canonical research R08, not separate [R08-MOT habits](../gameplay/02-r08-motivation-autonomy-habits-2026-10.md). R03 existing nine error hypotheses, 70 method registry, full offline 3–4GB planning cap remain unchanged.

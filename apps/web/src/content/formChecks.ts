@@ -3,7 +3,8 @@
  * first: new sentences on a form the learner worked out a week ago, asked before the examples and the rule. One list for
  * Home, «План заняття» and the course, so a check named in one place is never missing in another (MEM-01, LEARN-02).
  */
-import { discoveryStatus, localDate, type LearnerState } from "@hospodar/domain";
+import { discoveryStatus, localDate, ruleStatus, type LearnerState } from "@hospodar/domain";
+import { ruleNames } from "./grammarRules.ts";
 import { inputSets } from "./structuredInput.ts";
 import { linkSets } from "./linkIdeas.ts";
 import { partsSets } from "./wordParts.ts";
@@ -29,14 +30,15 @@ import { soundSets } from "./soundLength.ts";
 import { voiceSets } from "./voiceSentences.ts";
 import { videoScenes } from "./videoScenes.ts";
 
-export interface FormCheck { id: string; title_uk: string; view: "meaning" | "discovery" | "sounds" | "voices" | "briefs" | "told" | "calls" | "deals" | "matters" | "tasktext" | "letter" | "general" | "taskspeak" | "twice" | "packs" | "views" | "thought" | "fast" | "stance" | "listeners" | "scenes"; opens: string }
+export interface FormCheck { id: string; title_uk: string; view: "rules" | "meaning" | "discovery" | "sounds" | "voices" | "briefs" | "told" | "calls" | "deals" | "matters" | "tasktext" | "letter" | "general" | "taskspeak" | "twice" | "packs" | "views" | "thought" | "fast" | "stance" | "listeners" | "scenes"; opens: string }
 /** The screen a form set opens on. */
 export const formView = (id: string): FormCheck["view"] =>
-  [...inputSets, ...wordSets, ...linkSets, ...partsSets].some(s => s.id === id) ? "meaning" : soundSets.some(s => s.id === id) ? "sounds" : voiceSets.some(s => s.id === id) ? "voices" : briefSets.some(s => s.id === id) ? "briefs" : toldSets.some(s => s.id === id) ? "told" : callSets.some(s => s.id === id) ? "calls" : dealSets.some(s => s.id === id) ? "deals" : matters.some(s => s.id === id) ? "matters" : writingTasks.some(s => s.id === id) ? "tasktext" : letterSets.some(s => s.id === id) ? "letter" : generalSets.some(s => s.id === id) ? "general" : speakingTasks.some(s => s.id === id) ? "taskspeak" : twiceSets.some(s => s.id === id) ? "twice" : packSets.some(s => s.id === id) ? "packs" : viewSets.some(s => s.id === id) ? "views" : thoughtSets.some(s => s.id === id) ? "thought" : fastSets.some(s => s.id === id) ? "fast" : stanceSets.some(s => s.id === id) ? "stance" : listenerSets.some(s => s.id === id) ? "listeners" : videoScenes.some(s => s.id === id) ? "scenes" : "discovery";
+  ruleNames.some(r => r.id === id) ? "rules" : [...inputSets, ...wordSets, ...linkSets, ...partsSets].some(s => s.id === id) ? "meaning" : soundSets.some(s => s.id === id) ? "sounds" : voiceSets.some(s => s.id === id) ? "voices" : briefSets.some(s => s.id === id) ? "briefs" : toldSets.some(s => s.id === id) ? "told" : callSets.some(s => s.id === id) ? "calls" : dealSets.some(s => s.id === id) ? "deals" : matters.some(s => s.id === id) ? "matters" : writingTasks.some(s => s.id === id) ? "tasktext" : letterSets.some(s => s.id === id) ? "letter" : generalSets.some(s => s.id === id) ? "general" : speakingTasks.some(s => s.id === id) ? "taskspeak" : twiceSets.some(s => s.id === id) ? "twice" : packSets.some(s => s.id === id) ? "packs" : viewSets.some(s => s.id === id) ? "views" : thoughtSets.some(s => s.id === id) ? "thought" : fastSets.some(s => s.id === id) ? "fast" : stanceSets.some(s => s.id === id) ? "stance" : listenerSets.some(s => s.id === id) ? "listeners" : videoScenes.some(s => s.id === id) ? "scenes" : "discovery";
 export function formChecksDue(state: Pick<LearnerState, "cards">, today: string = localDate()): FormCheck[] {
   const due = (sets: readonly { id: string; title_uk: string }[], view: FormCheck["view"]) => sets.flatMap(s => {
     const st = discoveryStatus(s, state, today);
     return st.state === "due" ? [{ id: s.id, title_uk: s.title_uk, view, opens: st.opens }] : [];
   });
-  return [...due(inputSets, "meaning"), ...due(wordSets, "meaning"), ...due(linkSets, "meaning"), ...due(partsSets, "meaning"), ...due(discoverySets, "discovery"), ...due(soundSets, "sounds"), ...due(voiceSets, "voices"), ...due(briefSets, "briefs"), ...due(toldSets, "told"), ...due(callSets, "calls"), ...due(dealSets, "deals"), ...due(matters, "matters"), ...due(writingTasks, "tasktext"), ...due(letterSets, "letter"), ...due(generalSets, "general"), ...due(speakingTasks, "taskspeak"), ...due(twiceSets, "twice"), ...due(packSets, "packs"), ...due(viewSets, "views"), ...due(thoughtSets, "thought"), ...due(fastSets, "fast"), ...due(stanceSets, "stance"), ...due(listenerSets, "listeners"), ...due(videoScenes, "scenes")].sort((a, b) => a.opens.localeCompare(b.opens));
+  const rules = ruleNames.flatMap(r => { const st = ruleStatus(r, state, today); return st.state === "due" ? [{ id: r.id, title_uk: r.title_uk, view: "rules" as const, opens: st.opens }] : []; });
+  return [...rules, ...due(inputSets, "meaning"), ...due(wordSets, "meaning"), ...due(linkSets, "meaning"), ...due(partsSets, "meaning"), ...due(discoverySets, "discovery"), ...due(soundSets, "sounds"), ...due(voiceSets, "voices"), ...due(briefSets, "briefs"), ...due(toldSets, "told"), ...due(callSets, "calls"), ...due(dealSets, "deals"), ...due(matters, "matters"), ...due(writingTasks, "tasktext"), ...due(letterSets, "letter"), ...due(generalSets, "general"), ...due(speakingTasks, "taskspeak"), ...due(twiceSets, "twice"), ...due(packSets, "packs"), ...due(viewSets, "views"), ...due(thoughtSets, "thought"), ...due(fastSets, "fast"), ...due(stanceSets, "stance"), ...due(listenerSets, "listeners"), ...due(videoScenes, "scenes")].sort((a, b) => a.opens.localeCompare(b.opens));
 }

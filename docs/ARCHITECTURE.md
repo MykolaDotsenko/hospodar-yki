@@ -1640,3 +1640,12 @@ Source: [research/yki №29](../research/yki/29-what-the-digital-yki-test-looks-
 - **Photos for words:** 132 from Open Images V7, 261 in all, each with a sentence and its recording by the labelled synthetic voice.
 - **Checks:** `validate_human_talk.py`, `validate_visual_assets.py`, editor rounds `2026-12-26-puhe`, `2026-12-26-kuvat`, `2026-12-26-sanakuvat`. Search round: `sources/audio/SEARCH-ROUND-2026-12-26-VOICES-PHOTOS.md`.
 - **Limits:** nobody compared the captions by ear. The new speakers talk about work and learning, so the topics are narrow. Most photos of things were not taken in Finland. No learning effect was measured.
+
+## 26.12.2026: a path of grammar rules and a daily portion of words (R8-16, RANGE-01; methods `explicit-context-grammar`, `contrast-uk-fi`, `interleaving-grammar`, `spaced-retrieval`)
+
+- **«Граматика крок за кроком».** Bank `learning/exercises/grammar/path/grammar-path-v1.json`: 46 rules, each with three examples, a guess, the rule with a table, a comparison with Ukrainian, 10 + 3 + 5 + 5 sentences and two own-text tasks. Engine `packages/domain/src/grammarPath.ts` (pure; an unfinished run is replayed from its events), screen `apps/web/src/screens/GrammarPathScreen.tsx`.
+- **State:** a card for each rule (`gs-…`) and one for its sentences in the mix, in the same learner state and with the same `completeMission` commit and readback as every LEARN task. Drafts are in `localStorage` (`hospodar-yki:web:grammar-path-drafts:v1`).
+- **A light index:** `apps/web/rule-index-plugin.ts` gives Home and the learning page only id, level and title of each rule, so the bank (about 670 kB unpacked) loads with its own screen.
+- **«Слова на сьогодні».** `packages/domain/src/dailyWords.ts` and `apps/web/src/screens/DailyWords.tsx`: words that came back first, then a chosen portion of new ones. Two of the most frequent words are followed by one of the learner's themes. A word recalled before its meaning is shown is passed over; the others go to «Мій словник» and are learned at once.
+- **Checks:** every word of every sentence, model and example is read against the app's own inflection rules (`apps/web/src/content/grammarPath.test.ts`); no sentence stands twice in the bank; `e2e/grammar-path.spec.ts` and `e2e/daily-words.spec.ts`. Evidence and its limits: `research/pedagogy/36-solid-grammar-and-words-before-yki-2026-12.md`.
+- **Limits:** the intervals of 7 and 30 days and the portions are ours, not measured on learners. A rare correct answer may be refused. All 46 rules passed is not a level.
