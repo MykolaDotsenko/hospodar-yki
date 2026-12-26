@@ -275,3 +275,26 @@ test("a field touched the moment a new step appears keeps the focus and the type
   await page.getByRole("button", { name: "Перевірити ще раз" }).click();
   await expect(page.getByTestId("mission-key")).toContainText("kirjastoon");
 });
+
+test("R10-03 offline page: the list of packs stands in place while the saved files are checked, so a control the learner is on never leaves the screen", async ({ page }) => {
+  // A slow device: the check of the saved files ends only when the test lets it.
+  await page.addInitScript(() => {
+    const w = window as unknown as { finishCheck: () => void };
+    const held = new Promise<void>(done => { w.finishCheck = done; });
+    const open = CacheStorage.prototype.open;
+    CacheStorage.prototype.open = async function (name: string) { await held; return open.call(this, name); };
+  });
+  await page.goto("./");
+  await page.getByRole("button", { name: "Офлайн-доступ" }).click();
+  const packs = page.getByRole("list", { name: "Офлайн-пакети" }), home = page.locator("main").getByRole("button", { name: "На головну" });
+  await expect(page.getByText("Перевіряю збережені файли…")).toBeVisible();
+  await home.focus();
+  await expect(home).toBeInViewport();
+  const before = await home.boundingBox();
+  await page.evaluate(() => (window as unknown as { finishCheck: () => void }).finishCheck());
+  await expect(packs.getByRole("listitem").first()).toContainText("лише з інтернетом");
+  await expect(home).toBeFocused();
+  await expect(home).toBeInViewport();
+  expect(Math.abs((await home.boundingBox())!.y - before!.y)).toBeLessThanOrEqual(2);
+  await expect(page.getByText("Збережені файли перевірено.")).toBeVisible();
+});
