@@ -14899,6 +14899,10 @@
         {
           "file": "apps/web/e2e/home.spec.ts",
           "contains": "Home appears whole once the progress is read: on a slow device it says «Відкриваю…», and then no tile moves under the learner's finger"
+        },
+        {
+          "file": "apps/web/e2e/text-check.spec.ts",
+          "contains": "the breakdown comes late above the question the learner is answering: the page stays where it is, also in a browser that does not hold it by itself"
         }
       ]
     },
