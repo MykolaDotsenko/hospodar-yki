@@ -2,10 +2,10 @@
  * «Розбір тексту» for the screens: the text goes to a worker on this device and comes back as places with a right form
  * (LEARN-11). Without a worker (an old browser, a test) the same rules run on the page itself.
  */
-import type { CheckFinding } from "@hospodar/domain";
+import { forbiddenWords, type CheckFinding, type ToldWord } from "@hospodar/domain";
 import type { CheckReply, CheckRequest } from "./textCheckEngine.ts";
 
-const cache = new Map<string, CheckFinding[]>(), waiting = new Map<number, { done: (r: CheckFinding[][]) => void; fail: () => void }>();
+const cache = new Map<string, CheckFinding[]>(), waiting = new Map<number, { done: (r: CheckFinding[][], forbidden: string[]) => void; fail: () => void }>();
 let worker: Worker | null | undefined, last = 0;
 
 function start(): Worker | null {
@@ -13,7 +13,7 @@ function start(): Worker | null {
   if (typeof Worker === "undefined") return worker = null;
   try {
     const w = new Worker(new URL("./textCheck.worker.ts", import.meta.url), { type: "module" });
-    w.onmessage = (e: MessageEvent<CheckReply>) => { const x = waiting.get(e.data.id); waiting.delete(e.data.id); if (e.data.findings) x?.done(e.data.findings); else x?.fail(); };
+    w.onmessage = (e: MessageEvent<CheckReply>) => { const x = waiting.get(e.data.id); waiting.delete(e.data.id); if (e.data.findings) x?.done(e.data.findings, e.data.forbidden ?? []); else x?.fail(); };
     w.onerror = () => { w.terminate(); worker = null; for (const x of waiting.values()) x.fail(); waiting.clear(); };
     return worker = w;
   } catch { return worker = null; }
@@ -39,4 +39,13 @@ export async function checkTexts(texts: readonly string[], spoken: boolean): Pro
     need.forEach((t, i) => cache.set(key(t), found[i]!));
   }
   return texts.map(t => cache.get(key(t)) ?? []);
+}
+
+/** «Поясни слово»: the words of a text that may not be used, in any of their forms. Without the word list: only as they are written. */
+export async function forbiddenIn(text: string, word: Pick<ToldWord, "word_fi" | "avoid" | "accept_fi">): Promise<string[]> {
+  const told = { word_fi: word.word_fi, avoid: word.avoid, accept_fi: word.accept_fi }, w = start();
+  const alone = async () => { const { runForbidden } = await import("./textCheckEngine.ts"); return runForbidden(text, told); };
+  try {
+    return w ? await new Promise<string[]>((done, fail) => { const id = ++last; waiting.set(id, { done: (_, f) => done(f), fail: () => fail(new Error("worker")) }); w.postMessage({ id, texts: [text], spoken: true, told } satisfies CheckRequest); }).catch(alone) : await alone();
+  } catch { return forbiddenWords(text, told, null); }
 }

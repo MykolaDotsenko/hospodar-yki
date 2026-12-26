@@ -32,7 +32,7 @@ function useParts(url: string, on: boolean): Cut | "whole" | null {
   return cut;
 }
 
-function Dictation({ onWords }: { onWords: (words: string) => void }) {
+export function Dictation({ onWords }: { onWords: (words: string) => void }) {
   const [consent, setConsent] = useState(false);
   const d = useDictation(onWords);
   return (

@@ -1,5 +1,7 @@
 # Pedagogy and learning-method evidence
 
+**Whole sentences from memory (26.12.2026) — [№37: from a rule to the own text, until two sessions running are nearly clean, then new sentences](37-whole-sentences-from-memory-before-yki-2026-12.md).** One paper read in full (an artificial language, 14 days), the rest from abstracts; no learner study.
+
 **Solid grammar and words before YKI (26.12.2026) — [№36: a rule and much practice, comparison with Ukrainian, mixing, daily words](36-solid-grammar-and-words-before-yki-2026-12.md).** Three papers read in full, counter-evidence included; no learner study.
 
 **Own text (25.12.2026) — [№35: how the thoughts hold together, which wrong forms stop a reader, own check by levels 3 and 4](35-own-text-coherence-form-impact-2026-12.md).** What was measured on model-written texts and what the program cannot see; no learners took part.

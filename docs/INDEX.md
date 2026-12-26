@@ -24,6 +24,10 @@
 
 **Own text (25.12.2026):** [№35 coherence, forms that say another thing, criteria self-check](../research/pedagogy/35-own-text-coherence-form-impact-2026-12.md).
 
+**Games where the Finnish is the move (26.12.2026):** [gameplay №03 courier, room, who is who, explain a word; evidence for and against](../research/gameplay/03-games-where-finnish-is-the-move-2026-12.md).
+
+**Whole sentences from memory (26.12.2026):** [№37 from a rule to the own text; when to stop repeating; the check before YKI preparation](../research/pedagogy/37-whole-sentences-from-memory-before-yki-2026-12.md).
+
 **Solid grammar and words before YKI (26.12.2026):** [№36 rule and practice, comparison with Ukrainian, mixing, daily words; evidence for and against](../research/pedagogy/36-solid-grammar-and-words-before-yki-2026-12.md).
 
 **Canonical R08 grammar (28.10.2026):** [№34 critical evidence on Finnish meaning/case/stem/rektio and day14/30 transfer](../research/pedagogy/34-r08-finnish-case-stems-meaning-transfer-2026-10.md), [14 S2-PENDING original form+meaning exercise drafts](../learning/exercises/b1/grammar/r08-meaning-stems-original-drafts.json), [isolated deterministic S2-approved-only reference](../app/r08-grammar-core.mjs) + [16 focused unit tests](../app/tests/r08-grammar-core.test.mjs). **Update 03.11.2026:** TS port drives an S2 reviewer preview in `apps/web` (`#review`; since 14.11.2026 the workspace for all LEARN banks, see [ARCHITECTURE](ARCHITECTURE.md#2026-11-14--s2-reviewer-workspace-for-every-learn-bank-docs29-stage-1-code-queue-1)); learners see R08 items only after `published` review_card (0 now); no YKI improvement proven. Different from [R08-MOT motivation](../research/gameplay/02-r08-motivation-autonomy-habits-2026-10.md).

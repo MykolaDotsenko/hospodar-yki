@@ -107,7 +107,8 @@ function landing(added: HTMLElement, within: HTMLElement): HTMLElement | null {
  * has the focus (or the screen has put the focus somewhere itself, or the learner has already acted).
  */
 export function watchSteps(main: HTMLElement, awaitingHeading: { current: boolean }): () => void {
-  const focusInside = () => { const a = document.activeElement; return a instanceof HTMLElement && a !== document.body && a !== main && main.contains(a); };
+  // any element, not only an HTML one: a house on a drawn map is a button too
+  const focusInside = () => { const a = document.activeElement; return a !== null && a !== document.body && a !== main && main.contains(a); };
   let frame = 0, timer = 0;
   let watch: { origin: HTMLElement; hadFocus: boolean; chain: HTMLElement[]; added: HTMLElement[]; at: number; running: boolean } | null = null;
 
@@ -127,7 +128,7 @@ export function watchSteps(main: HTMLElement, awaitingHeading: { current: boolea
     const waited = performance.now() - w.at;
     if (waited > ACTION_WINDOW_MS && !w.running) { watch = null; return; }
     const active = document.activeElement;
-    if (active instanceof HTMLElement && active !== document.body) {
+    if (active !== null && active !== document.body && active !== document.documentElement) {
       if (active !== w.origin) watch = null;                            // the screen, or the learner, put the focus somewhere
       return;                                                           // still on the control: its action may not be over
     }

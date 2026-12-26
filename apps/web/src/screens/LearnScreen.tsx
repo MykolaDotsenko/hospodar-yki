@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { courseMoves, courseUnitProgress, delayedTransferQueue, dueCards, externalRecallsDue, focusMix, focusSkill, followedCourse, goalPlaces, hospodarHome, hospodarMoment, LIBRARY_LEVELS, localDate, missionsFinished, nextRule, pictureRecallsDue, pictureRepeatsDue,
-  placeProgress, practiceDue, ruleStatus, sameKindDue, skillPracticeCounts, skillRetentionQueue, wordsDue as dueWords, workshopStatus, type GoalRecord, type LearnerState, type PlaceId, type Skill, type StudyWord } from "@hospodar/domain";
+  placeProgress, practiceDue, ruleStatus, sameKindDue, sentenceStatus, skillPracticeCounts, skillRetentionQueue, toldReturnsDue, wordsDue as dueWords, workshopStatus, type GoalRecord, type LearnerState, type PlaceId, type Skill, type StudyWord } from "@hospodar/domain";
 import { courseUnit, courseUnits } from "../content/course.ts";
 import { courseKit } from "../content/courseMore.ts";
 import { exercises } from "../content/cloze.ts";
@@ -9,6 +9,8 @@ import { diagnosticFinished } from "../content/diagnostic.ts";
 import { externalMissions } from "../content/externalMissions.ts";
 import { formChecksDue } from "../content/formChecks.ts";
 import { ruleNames } from "../content/grammarRules.ts";
+import { gameNames } from "../content/gameNames.ts";
+import { sentenceSetNames } from "../content/sentenceSets.ts";
 import { linkSets } from "../content/linkIdeas.ts";
 import { longTexts } from "../content/longTexts.ts";
 import { pictureBank, pictureMissions } from "../content/pictureMissions.ts";
@@ -28,7 +30,7 @@ import { spacedCards } from "../content/words.ts";
 import { FAMILIES, workshopItems } from "../content/workshop.ts";
 import { countUk, daysUk } from "../ui/formatUk.ts";
 import { Uk } from "./DiscoveryScreen.tsx";
-import { TODAY_PAGE } from "./wordPages.ts";
+import { BASE_PAGE, TODAY_PAGE } from "./wordPages.ts";
 import { Hospodar } from "../ui/Hospodar.tsx";
 import { Icon, type IconName } from "../ui/icons.tsx";
 import { SKILL_FI, SKILL_UK } from "../ui/MissionChrome.tsx";
@@ -70,6 +72,8 @@ export function LearnScreen({ state, go, openPlace, onHome, guide = false, goals
   const formChecks = formChecksDue(state);
   const rulesToday = formChecks.filter(f => f.view === "rules").length, rulesDone = ruleNames.filter(r => ruleStatus(r, state).state !== "new").length;
   const rule = rulesDone < ruleNames.length || rulesToday > 0 ? nextRule(ruleNames, state) : null;
+  const sentencesToday = formChecks.filter(f => f.view === "sentences").length, sentencesDone = sentenceSetNames.filter(s => sentenceStatus(s, state).state === "done").length;
+  const toldToday = toldReturnsDue(gameNames.filter(g => g.id.startsWith("gx-t-")), state).length;
   const checksIn = (view: string) => formChecks.filter(f => f.view === view).length;
   const inputDue = checksIn("meaning"), discoveryDue = checksIn("discovery"), soundDue = checksIn("sounds"), voiceDue = checksIn("voices"), sceneDue = checksIn("scenes");
   const tileState = (skill: Skill) => {
@@ -118,8 +122,8 @@ export function LearnScreen({ state, go, openPlace, onHome, guide = false, goals
   };
   const [open, setOpen] = useState(unfolded);
   const toggle = (id: Strand, on: boolean) => { if (on === unfolded.has(id)) return; const next = new Set(unfolded); if (on) next.add(id); else next.delete(id); unfolded = next; setOpen(next); };
-  const row = (m: Pick<Tile, "id" | "icon" | "label" | "note" | "to">) => (
-    <li key={m.id}><button type="button" className="more-tile" data-testid={`nav-${m.id}`} onClick={() => go(m.to)}>
+  const row = (m: Pick<Tile, "id" | "icon" | "label" | "note" | "to"> & { at?: string }) => (
+    <li key={m.id}><button type="button" className="more-tile" data-testid={`nav-${m.id}`} onClick={() => go(m.to, m.at)}>
       <Icon name={m.icon} size={22} /><span><strong>{m.label}</strong><small>{m.note}</small></span>
     </button></li>
   );
@@ -148,9 +152,15 @@ export function LearnScreen({ state, go, openPlace, onHome, guide = false, goals
                   : `Пройдено всі правила: ${ruleNames.length}. Повторюй їх упереміш`}</small></span>
             </button></li>
           )}
+          {sentenceSetNames.length > 0 && (
+            <li><button type="button" className="more-tile" data-testid="nav-sentences" onClick={() => go("sentences")}>
+              <Icon name="writing" size={22} /><span><strong>Цілі речення{sentencesToday > 0 ? ` · на сьогодні: ${sentencesToday}` : ""}</strong>
+                <small>{sentencesDone > 0 ? `Пройдено наборів: ${sentencesDone} з ${sentenceSetNames.length}. ` : ""}Правила в дії: кажеш і пишеш усе речення з пам'яті, поки не виходитиме легко</small></span>
+            </button></li>
+          )}
           <li><button type="button" className="more-tile" data-testid="nav-today" onClick={() => go("words", TODAY_PAGE)}>
             <Icon name="words" size={22} /><span><strong>Слова на сьогодні</strong>
-              <small>Повтори ті, що повернулися, і візьми кілька нових: найуживаніші слова фінської та слова твоїх тем</small></span>
+              <small>Повтори ті, що повернулися, і візьми кілька нових</small></span>
           </button></li>
           <li><button type="button" className="more-tile" data-testid="nav-words" onClick={() => go("words")}>
             <Icon name="words" size={22} /><span><strong>Мій словник{wordsToday > 0 ? ` · на сьогодні: ${wordsToday}` : ""}</strong>
@@ -220,7 +230,9 @@ export function LearnScreen({ state, go, openPlace, onHome, guide = false, goals
       <nav aria-labelledby="more-title">
         <h2 id="more-title">Усі навички разом</h2>
         <ul className="more-grid">
+          {gameNames.length > 0 && row({ id: "games", icon: "start", label: `Ігри${toldToday > 0 ? ` · на сьогодні: ${toldToday}` : ""}`, note: "Кур'єр, кімната, загадки: твоя фінська рухає справу", to: "games" })}
           {row({ id: "masterclass", icon: "steps", label: "Майстер-класи", note: "Урок на 25 хвилин: текст, виправлення, своя відповідь", to: "masterclass" })}
+          {sentenceSetNames.length > 0 && row({ id: "base", icon: "start", label: "Чи тримається основа", note: "Перед підготовкою до YKI: нові речення, слова й слова на слух без підказки", to: "sentences", at: BASE_PAGE })}
           {row({ id: "diagnostic", icon: "start", label: diagnosticFinished(state) ? "Стартова діагностика (ще раз)" : "Стартова діагностика", note: "Короткі завдання без оцінки рівня", to: "diagnostic" })}
         </ul>
       </nav>

@@ -1,0 +1,1849 @@
+{
+  "schema_version": "1.0.0",
+  "language": "fi",
+  "explanation_language": "uk",
+  "rights": "original",
+  "about_uk": "«Чи тримається основа»: три щаблі, у кожному дві форми по вісім нових речень. Слова беруться з банку «Базові слова».",
+  "stages": [
+    {
+      "id": "gb-a",
+      "title_uk": "Основа A1.3–A2.2",
+      "forms": [
+        [
+          {
+            "uk": "Лаура мусить відвести дитину в дитсадок.",
+            "fi": "Lauran täytyy viedä lapsi päiväkotiin.",
+            "accept_fi": [
+              "Lauran täytyy viedä lapsensa päiväkotiin."
+            ],
+            "rules": [
+              "gs-must",
+              "gs-object",
+              "gs-inside"
+            ],
+            "words": [
+              [
+                "täytyä",
+                "бути потрібним, мусити"
+              ],
+              [
+                "viedä",
+                "відводити"
+              ],
+              [
+                "lapsi",
+                "дитина"
+              ],
+              [
+                "päiväkoti",
+                "дитсадок"
+              ],
+              [
+                "Laura",
+                "Лаура"
+              ]
+            ],
+            "fixed": false,
+            "tied": [
+              "Lauran täytyy"
+            ],
+            "why_uk": "Хто мусить — форма на -n, а дитина після täytyy стоїть як у словнику."
+          },
+          {
+            "uk": "Чи могли б ви розповісти нам про цей проєкт?",
+            "fi": "Voisitteko kertoa meille tästä projektista?",
+            "accept_fi": [
+              "Voisitteko kertoa tästä projektista meille?"
+            ],
+            "rules": [
+              "gs-conditional",
+              "gs-questions",
+              "gs-verb-case"
+            ],
+            "words": [
+              [
+                "voida",
+                "могти"
+              ],
+              [
+                "kertoa",
+                "розповідати"
+              ],
+              [
+                "tämä",
+                "цей"
+              ],
+              [
+                "projekti",
+                "проєкт"
+              ]
+            ],
+            "fixed": true,
+            "why_uk": "Ввічливе прохання має -isi-, а kertoa просить те, про що мова, у формі на -sta."
+          },
+          {
+            "uk": "На вулиці стоять три таксі.",
+            "fi": "Kadulla seisoo kolme taksia.",
+            "accept_fi": [],
+            "rules": [
+              "gs-there-is",
+              "gs-partitive",
+              "gs-noun-gradation"
+            ],
+            "words": [
+              [
+                "katu",
+                "вулиця"
+              ],
+              [
+                "seisoa",
+                "стояти"
+              ],
+              [
+                "kolme",
+                "три"
+              ],
+              [
+                "taksi",
+                "таксі"
+              ]
+            ],
+            "fixed": false,
+            "tied": [
+              "kolme taksia"
+            ],
+            "why_uk": "Після kolme стоїть partitiivi однини taksia, і дієслово теж в однині: seisoo. У katu перед -lla t стає d."
+          },
+          {
+            "uk": "Ми живемо в цьому будинку шість років.",
+            "fi": "Olemme asuneet tässä talossa kuusi vuotta.",
+            "accept_fi": [],
+            "rules": [
+              "gs-perfect",
+              "gs-agreement",
+              "gs-partitive"
+            ],
+            "words": [
+              [
+                "asua",
+                "жити, мешкати"
+              ],
+              [
+                "tämä",
+                "цей"
+              ],
+              [
+                "talo",
+                "будинок"
+              ],
+              [
+                "kuusi",
+                "шість"
+              ],
+              [
+                "vuosi",
+                "рік"
+              ]
+            ],
+            "fixed": false,
+            "tied": [
+              "tässä talossa",
+              "kuusi vuotta"
+            ],
+            "why_uk": "Ми живемо там і досі, тому olemme asuneet, а не теперішній час."
+          },
+          {
+            "uk": "Хлопці, не кидайте тут м'яч!",
+            "fi": "Pojat, älkää heittäkö palloa täällä!",
+            "accept_fi": [],
+            "rules": [
+              "gs-imperative",
+              "gs-object",
+              "gs-plural"
+            ],
+            "words": [
+              [
+                "poika",
+                "хлопець"
+              ],
+              [
+                "heittää",
+                "кидати"
+              ],
+              [
+                "pallo",
+                "м'яч"
+              ],
+              [
+                "täällä",
+                "тут"
+              ]
+            ],
+            "fixed": false,
+            "why_uk": "До кількох людей: älkää і дієслово на -kö, а м'яч після заперечення в partitiivi."
+          },
+          {
+            "uk": "Моя сестра ввечері йде плавати.",
+            "fi": "Siskoni menee illalla uimaan.",
+            "accept_fi": [
+              "Minun siskoni menee illalla uimaan."
+            ],
+            "rules": [
+              "gs-go-doing",
+              "gs-possessive",
+              "gs-verb-types"
+            ],
+            "words": [
+              [
+                "sisko",
+                "сестра"
+              ],
+              [
+                "mennä",
+                "іти"
+              ],
+              [
+                "ilta",
+                "вечір"
+              ],
+              [
+                "uida",
+                "плавати"
+              ]
+            ],
+            "fixed": false,
+            "why_uk": "Іти щось робити — форма на -maan, а власницю показує -ni на слові sisko."
+          },
+          {
+            "uk": "Кімната Лійси тепліша, ніж кімната Тімо.",
+            "fi": "Liisan huone on lämpimämpi kuin Timon huone.",
+            "accept_fi": [
+              "Liisan huone on lämpimämpi kuin Timon."
+            ],
+            "rules": [
+              "gs-comparison",
+              "gs-genitive"
+            ],
+            "words": [
+              [
+                "huone",
+                "кімната"
+              ],
+              [
+                "olla",
+                "бути"
+              ],
+              [
+                "lämmin",
+                "теплий"
+              ],
+              [
+                "kuin",
+                "ніж"
+              ],
+              [
+                "Liisa",
+                "Лійса"
+              ],
+              [
+                "Timo",
+                "Тімо"
+              ]
+            ],
+            "fixed": true,
+            "why_uk": "Обидва власники мають -n, а lämmin у порівнянні бере основу lämpimä-."
+          },
+          {
+            "uk": "Минулого літа ми не їздили на дачу.",
+            "fi": "Emme käyneet viime kesänä mökillä.",
+            "accept_fi": [],
+            "rules": [
+              "gs-past-negative",
+              "gs-when",
+              "gs-noun-gradation"
+            ],
+            "words": [
+              [
+                "käydä",
+                "їздити, бувати десь"
+              ],
+              [
+                "viime",
+                "минулий"
+              ],
+              [
+                "kesä",
+                "літо"
+              ],
+              [
+                "mökki",
+                "дача"
+              ]
+            ],
+            "fixed": false,
+            "why_uk": "З viime літо має форму на -nä, а після käydä кажемо, де були: mökki з одним k."
+          }
+        ],
+        [
+          {
+            "uk": "Я не вмію лагодити пральну машину.",
+            "fi": "En osaa korjata pesukonetta.",
+            "accept_fi": [],
+            "rules": [
+              "gs-want-can",
+              "gs-negation",
+              "gs-object"
+            ],
+            "words": [
+              [
+                "osata",
+                "уміти"
+              ],
+              [
+                "korjata",
+                "лагодити"
+              ],
+              [
+                "pesukone",
+                "пральна машина"
+              ]
+            ],
+            "fixed": false,
+            "why_uk": "Заперечення en діє на все речення, тому й машина стоїть у partitiivi."
+          },
+          {
+            "uk": "Ти хотів(ла) би познайомитися з новим сусідом?",
+            "fi": "Haluaisitko tutustua uuteen naapuriin?",
+            "accept_fi": [],
+            "rules": [
+              "gs-conditional",
+              "gs-verb-case",
+              "gs-agreement"
+            ],
+            "words": [
+              [
+                "haluta",
+                "хотіти"
+              ],
+              [
+                "tutustua",
+                "знайомитися"
+              ],
+              [
+                "uusi",
+                "новий"
+              ],
+              [
+                "naapuri",
+                "сусід"
+              ]
+            ],
+            "fixed": true,
+            "why_uk": "Після tutustua і прикметник, і сусід мають закінчення руху всередину."
+          },
+          {
+            "uk": "Студенти на занятті багато запитують.",
+            "fi": "Opiskelijat kysyvät tunnilla paljon.",
+            "accept_fi": [],
+            "rules": [
+              "gs-persons",
+              "gs-plural",
+              "gs-noun-gradation"
+            ],
+            "words": [
+              [
+                "opiskelija",
+                "студент"
+              ],
+              [
+                "kysyä",
+                "запитувати"
+              ],
+              [
+                "tunti",
+                "заняття, урок"
+              ],
+              [
+                "paljon",
+                "багато"
+              ]
+            ],
+            "fixed": false,
+            "why_uk": "Студенти відомі й діють самі, тож -t і -vät, а nt перед -lla стає nn."
+          },
+          {
+            "uk": "Пааво вже вісім тижнів чекає на відповідь.",
+            "fi": "Paavo on odottanut vastausta jo kahdeksan viikkoa.",
+            "accept_fi": [],
+            "rules": [
+              "gs-past-or-perfect",
+              "gs-verb-case",
+              "gs-partitive"
+            ],
+            "words": [
+              [
+                "odottaa",
+                "чекати"
+              ],
+              [
+                "vastaus",
+                "відповідь"
+              ],
+              [
+                "jo",
+                "вже"
+              ],
+              [
+                "kahdeksan",
+                "вісім"
+              ],
+              [
+                "viikko",
+                "тиждень"
+              ],
+              [
+                "Paavo",
+                "Пааво"
+              ]
+            ],
+            "fixed": false,
+            "tied": [
+              "kahdeksan viikkoa"
+            ],
+            "why_uk": "Він чекає й досі, тому on odottanut, а odottaa просить partitiivi."
+          },
+          {
+            "uk": "Дівчата, не вимикайте світло!",
+            "fi": "Tytöt, älkää sammuttako valoa!",
+            "accept_fi": [
+              "Tytöt, älkää sammuttako valoja!"
+            ],
+            "rules": [
+              "gs-imperative",
+              "gs-object",
+              "gs-plural"
+            ],
+            "words": [
+              [
+                "tyttö",
+                "дівчина"
+              ],
+              [
+                "sammuttaa",
+                "вимикати"
+              ],
+              [
+                "valo",
+                "світло"
+              ]
+            ],
+            "fixed": false,
+            "why_uk": "До кількох людей: älkää і дієслово на -ko, а світло після заперечення в partitiivi."
+          },
+          {
+            "uk": "Я дам своєму братові старий велосипед.",
+            "fi": "Annan veljelleni vanhan pyörän.",
+            "accept_fi": [
+              "Annan veljelleni vanhan pyöräni."
+            ],
+            "rules": [
+              "gs-verb-gradation",
+              "gs-possessive",
+              "gs-object"
+            ],
+            "words": [
+              [
+                "antaa",
+                "давати"
+              ],
+              [
+                "veli",
+                "брат"
+              ],
+              [
+                "vanha",
+                "старий"
+              ],
+              [
+                "pyörä",
+                "велосипед"
+              ]
+            ],
+            "fixed": false,
+            "tied": [
+              "vanhan pyörän"
+            ],
+            "why_uk": "Кому — -lle, за ним -ni; велосипед віддають цілим, тому -n."
+          },
+          {
+            "uk": "У Калле більша зарплата, ніж у Сарі.",
+            "fi": "Kallella on isompi palkka kuin Sarilla.",
+            "accept_fi": [],
+            "rules": [
+              "gs-have",
+              "gs-comparison"
+            ],
+            "words": [
+              [
+                "olla",
+                "бути"
+              ],
+              [
+                "iso",
+                "великий"
+              ],
+              [
+                "palkka",
+                "зарплата"
+              ],
+              [
+                "kuin",
+                "ніж"
+              ],
+              [
+                "Sari",
+                "Сарі"
+              ],
+              [
+                "Kalle",
+                "Калле"
+              ]
+            ],
+            "fixed": true,
+            "why_uk": "Порівнюємо, що є в кого, тому обидва імені мають -lla."
+          },
+          {
+            "uk": "У січні я написав(ла) тобі два повідомлення.",
+            "fi": "Kirjoitin sinulle tammikuussa kaksi viestiä.",
+            "accept_fi": [],
+            "rules": [
+              "gs-past",
+              "gs-surface",
+              "gs-when"
+            ],
+            "words": [
+              [
+                "kirjoittaa",
+                "писати"
+              ],
+              [
+                "tammikuu",
+                "січень"
+              ],
+              [
+                "kaksi",
+                "два"
+              ],
+              [
+                "viesti",
+                "повідомлення"
+              ]
+            ],
+            "fixed": false,
+            "tied": [
+              "kaksi viestiä"
+            ],
+            "why_uk": "Для minä tt слабшає перед i минулого часу, а місяць має -ssa."
+          }
+        ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-lauseet",
+        "content_hash": "sha256:488bb646b69f26377a5d5538cf1dcd3af0e80ab35a1bf9dacd84af2448924b37"
+      }
+    },
+    {
+      "id": "gb-b",
+      "title_uk": "Основа B1",
+      "forms": [
+        [
+          {
+            "uk": "У малих містах часто їздять велосипедом.",
+            "fi": "Pienissä kaupungeissa kuljetaan usein pyörällä.",
+            "accept_fi": [],
+            "rules": [
+              "gs-passive",
+              "gs-plural-cases"
+            ],
+            "words": [
+              [
+                "pieni",
+                "малий"
+              ],
+              [
+                "kaupunki",
+                "місто"
+              ],
+              [
+                "kulkea",
+                "їздити, пересуватися"
+              ],
+              [
+                "usein",
+                "часто"
+              ],
+              [
+                "pyörä",
+                "велосипед"
+              ]
+            ],
+            "fixed": false,
+            "tied": [
+              "Pienissä kaupungeissa"
+            ],
+            "why_uk": "Їздять люди загалом: kuljetaan; міст багато, тож -i- перед -ssa: pienissä kaupungeissa."
+          },
+          {
+            "uk": "Ніна знає чоловіка, який ремонтує старі годинники.",
+            "fi": "Nina tuntee miehen, joka korjaa vanhoja kelloja.",
+            "accept_fi": [],
+            "rules": [
+              "gs-which",
+              "gs-plural-partitive"
+            ],
+            "words": [
+              [
+                "tuntea",
+                "знати (людину)"
+              ],
+              [
+                "mies",
+                "чоловік"
+              ],
+              [
+                "joka",
+                "який"
+              ],
+              [
+                "korjata",
+                "ремонтувати"
+              ],
+              [
+                "vanha",
+                "старий"
+              ],
+              [
+                "kello",
+                "годинник"
+              ],
+              [
+                "Nina",
+                "Ніна"
+              ]
+            ],
+            "fixed": true,
+            "why_uk": "Чоловік сам ремонтує, тому joka; годинників без числа — partitiivi множини: vanhoja kelloja."
+          },
+          {
+            "uk": "Учора тут пекли солодкі булочки.",
+            "fi": "Eilen täällä leivottiin makeita pullia.",
+            "accept_fi": [
+              "Eilen täällä leivottiin makeaa pullaa."
+            ],
+            "rules": [
+              "gs-passive-past",
+              "gs-plural-partitive"
+            ],
+            "words": [
+              [
+                "eilen",
+                "учора"
+              ],
+              [
+                "täällä",
+                "тут"
+              ],
+              [
+                "leipoa",
+                "пекти"
+              ],
+              [
+                "makea",
+                "солодкий"
+              ],
+              [
+                "pulla",
+                "булочка"
+              ]
+            ],
+            "fixed": false,
+            "tied": [
+              "makeita pullia"
+            ],
+            "why_uk": "Хто пік, не сказано: leivottiin; скільки булочок, теж ні: makeita pullia."
+          },
+          {
+            "uk": "Гості вже поїхали, коли ми повернулися з магазинів.",
+            "fi": "Vieraat olivat jo lähteneet, kun palasimme kaupoista.",
+            "accept_fi": [
+              "Vieraat olivat jo lähteneet, kun palasimme kaupoilta."
+            ],
+            "rules": [
+              "gs-pluperfect",
+              "gs-plural-cases"
+            ],
+            "words": [
+              [
+                "vieras",
+                "гість"
+              ],
+              [
+                "jo",
+                "вже"
+              ],
+              [
+                "lähteä",
+                "поїхати, вирушити"
+              ],
+              [
+                "kun",
+                "коли"
+              ],
+              [
+                "palata",
+                "повертатися"
+              ],
+              [
+                "kauppa",
+                "магазин"
+              ]
+            ],
+            "fixed": true,
+            "why_uk": "Від'їзд був раніше: olivat lähteneet; магазинів кілька, і pp слабшає: kaupoista."
+          },
+          {
+            "uk": "Не розумію, навіщо заповнюють цей бланк.",
+            "fi": "En ymmärrä, miksi tämä lomake täytetään.",
+            "accept_fi": [],
+            "rules": [
+              "gs-asking-politely",
+              "gs-passive"
+            ],
+            "words": [
+              [
+                "ymmärtää",
+                "розуміти"
+              ],
+              [
+                "miksi",
+                "навіщо, чому"
+              ],
+              [
+                "tämä",
+                "цей"
+              ],
+              [
+                "lomake",
+                "бланк"
+              ],
+              [
+                "täyttää",
+                "заповнювати"
+              ]
+            ],
+            "fixed": true,
+            "why_uk": "Питання тримає miksi, тож без -ko; хто заповнює, не сказано: täytetään."
+          },
+          {
+            "uk": "Соломія працює гідом у великих музеях.",
+            "fi": "Solomija työskentelee oppaana suurissa museoissa.",
+            "accept_fi": [],
+            "rules": [
+              "gs-as-become",
+              "gs-plural-cases"
+            ],
+            "words": [
+              [
+                "työskennellä",
+                "працювати"
+              ],
+              [
+                "opas",
+                "гід"
+              ],
+              [
+                "suuri",
+                "великий"
+              ],
+              [
+                "museo",
+                "музей"
+              ],
+              [
+                "Solomija",
+                "Соломія"
+              ]
+            ],
+            "fixed": false,
+            "tied": [
+              "suurissa museoissa"
+            ],
+            "why_uk": "Гід — це роль, тому -na на основі oppaa-; музеїв кілька: suurissa museoissa."
+          },
+          {
+            "uk": "Остап перестав дивитися фільми ночами.",
+            "fi": "Ostap lopetti elokuvien katsomisen öisin.",
+            "accept_fi": [
+              "Ostap on lopettanut elokuvien katsomisen öisin."
+            ],
+            "rules": [
+              "gs-doing-noun",
+              "gs-plural-cases"
+            ],
+            "words": [
+              [
+                "lopettaa",
+                "перестати, припинити"
+              ],
+              [
+                "elokuva",
+                "фільм"
+              ],
+              [
+                "katsoa",
+                "дивитися"
+              ],
+              [
+                "öisin",
+                "ночами"
+              ],
+              [
+                "Ostap",
+                "Остап"
+              ]
+            ],
+            "fixed": true,
+            "why_uk": "Lopettaa просить katsomisen, а фільмів багато, тож перед дією genetiivi множини: elokuvien."
+          },
+          {
+            "uk": "Озеро, у якому ми плавали, стало зеленим.",
+            "fi": "Järvi, jossa uimme, muuttui vihreäksi.",
+            "accept_fi": [
+              "Järvi, jossa uimme, on muuttunut vihreäksi."
+            ],
+            "rules": [
+              "gs-which",
+              "gs-as-become"
+            ],
+            "words": [
+              [
+                "järvi",
+                "озеро"
+              ],
+              [
+                "joka",
+                "який"
+              ],
+              [
+                "uida",
+                "плавати"
+              ],
+              [
+                "muuttua",
+                "ставати іншим, змінюватися"
+              ],
+              [
+                "vihreä",
+                "зелений"
+              ]
+            ],
+            "fixed": true,
+            "why_uk": "Плавати де — jossa; озеро змінило колір, тому -ksi: vihreäksi."
+          }
+        ],
+        [
+          {
+            "uk": "Улітку на великих пляжах грають у волейбол.",
+            "fi": "Kesällä isoilla rannoilla pelataan lentopalloa.",
+            "accept_fi": [
+              "Kesäisin isoilla rannoilla pelataan lentopalloa."
+            ],
+            "rules": [
+              "gs-passive",
+              "gs-plural-cases"
+            ],
+            "words": [
+              [
+                "kesä",
+                "літо"
+              ],
+              [
+                "iso",
+                "великий"
+              ],
+              [
+                "ranta",
+                "пляж, берег"
+              ],
+              [
+                "pelata",
+                "грати (у гру)"
+              ],
+              [
+                "lentopallo",
+                "волейбол"
+              ]
+            ],
+            "fixed": false,
+            "tied": [
+              "isoilla rannoilla"
+            ],
+            "why_uk": "Грають люди загалом: pelataan; пляжів багато, і nt слабшає: isoilla rannoilla."
+          },
+          {
+            "uk": "Юлія зустріла хлопця, який пише веселі пісні.",
+            "fi": "Julija tapasi pojan, joka kirjoittaa hauskoja lauluja.",
+            "accept_fi": [],
+            "rules": [
+              "gs-which",
+              "gs-plural-partitive"
+            ],
+            "words": [
+              [
+                "tavata",
+                "зустрічати"
+              ],
+              [
+                "poika",
+                "хлопець"
+              ],
+              [
+                "joka",
+                "який"
+              ],
+              [
+                "kirjoittaa",
+                "писати"
+              ],
+              [
+                "hauska",
+                "веселий"
+              ],
+              [
+                "laulu",
+                "пісня"
+              ],
+              [
+                "Julija",
+                "Юлія"
+              ]
+            ],
+            "fixed": true,
+            "why_uk": "Хлопець сам пише, тому joka; пісень без числа — partitiivi множини: hauskoja lauluja."
+          },
+          {
+            "uk": "Минулого тижня випрали багато брудних килимів.",
+            "fi": "Viime viikolla pestiin paljon likaisia mattoja.",
+            "accept_fi": [],
+            "rules": [
+              "gs-passive-past",
+              "gs-plural-partitive"
+            ],
+            "words": [
+              [
+                "viime",
+                "минулий"
+              ],
+              [
+                "viikko",
+                "тиждень"
+              ],
+              [
+                "pestä",
+                "прати, мити"
+              ],
+              [
+                "paljon",
+                "багато"
+              ],
+              [
+                "likainen",
+                "брудний"
+              ],
+              [
+                "matto",
+                "килим"
+              ]
+            ],
+            "fixed": false,
+            "tied": [
+              "likaisia mattoja",
+              "Viime viikolla"
+            ],
+            "why_uk": "Хто прав, не сказано: pestiin; після paljon килими в partitiivi множини: likaisia mattoja."
+          },
+          {
+            "uk": "Суп уже вистиг, коли ми подзвонили друзям.",
+            "fi": "Keitto oli jo jäähtynyt, kun soitimme kavereille.",
+            "accept_fi": [
+              "Keitto oli jo jäähtynyt, kun soitimme kavereillemme."
+            ],
+            "rules": [
+              "gs-pluperfect",
+              "gs-plural-cases"
+            ],
+            "words": [
+              [
+                "keitto",
+                "суп"
+              ],
+              [
+                "jo",
+                "вже"
+              ],
+              [
+                "jäähtyä",
+                "вистигати"
+              ],
+              [
+                "kun",
+                "коли"
+              ],
+              [
+                "soittaa",
+                "дзвонити"
+              ],
+              [
+                "kaveri",
+                "друг, приятель"
+              ]
+            ],
+            "fixed": true,
+            "why_uk": "Суп вистиг раніше: oli jäähtynyt; дзвонили багатьом, тож кінцеве -i слова kaveri стає -e-: kavereille."
+          },
+          {
+            "uk": "Можеш показати, як вимикають цю лампу?",
+            "fi": "Voitko näyttää, miten tämä lamppu sammutetaan?",
+            "accept_fi": [],
+            "rules": [
+              "gs-asking-politely",
+              "gs-passive"
+            ],
+            "words": [
+              [
+                "voida",
+                "могти"
+              ],
+              [
+                "näyttää",
+                "показувати"
+              ],
+              [
+                "miten",
+                "як"
+              ],
+              [
+                "tämä",
+                "цей"
+              ],
+              [
+                "lamppu",
+                "лампа"
+              ],
+              [
+                "sammuttaa",
+                "вимикати, гасити"
+              ]
+            ],
+            "fixed": true,
+            "why_uk": "Питання тримає miten, тож без -ko; хто вимикає, не сказано: sammutetaan."
+          },
+          {
+            "uk": "Студенткою Надія жила в холодних кімнатах.",
+            "fi": "Opiskelijana Nadija asui kylmissä huoneissa.",
+            "accept_fi": [],
+            "rules": [
+              "gs-as-become",
+              "gs-plural-cases"
+            ],
+            "words": [
+              [
+                "opiskelija",
+                "студент, студентка"
+              ],
+              [
+                "asua",
+                "жити"
+              ],
+              [
+                "kylmä",
+                "холодний"
+              ],
+              [
+                "huone",
+                "кімната"
+              ],
+              [
+                "Nadija",
+                "Надія"
+              ]
+            ],
+            "fixed": false,
+            "tied": [
+              "kylmissä huoneissa"
+            ],
+            "why_uk": "Студентка — це її роль тоді, тому -na; кімнат кілька: kylmissä huoneissa."
+          },
+          {
+            "uk": "Зоя любить розповідати дітям казки.",
+            "fi": "Zoja pitää satujen kertomisesta lapsille.",
+            "accept_fi": [],
+            "rules": [
+              "gs-doing-noun",
+              "gs-plural-cases"
+            ],
+            "words": [
+              [
+                "pitää",
+                "любити, подобатися"
+              ],
+              [
+                "satu",
+                "казка"
+              ],
+              [
+                "kertoa",
+                "розповідати"
+              ],
+              [
+                "lapsi",
+                "дитина"
+              ],
+              [
+                "Zoja",
+                "Зоя"
+              ]
+            ],
+            "fixed": true,
+            "why_uk": "Pitää просить kertomisesta; казок багато — genetiivi множини satujen, а кому — lapsille."
+          },
+          {
+            "uk": "Подруга, якій ми допомагали, вивчилася на юристку.",
+            "fi": "Ystävä, jota autoimme, valmistui juristiksi.",
+            "accept_fi": [
+              "Ystävä, jota autoimme, on valmistunut juristiksi."
+            ],
+            "rules": [
+              "gs-which",
+              "gs-as-become"
+            ],
+            "words": [
+              [
+                "ystävä",
+                "друг, подруга"
+              ],
+              [
+                "joka",
+                "який"
+              ],
+              [
+                "auttaa",
+                "допомагати"
+              ],
+              [
+                "valmistua",
+                "вивчитися, закінчити навчання"
+              ],
+              [
+                "juristi",
+                "юрист, юристка"
+              ]
+            ],
+            "fixed": true,
+            "why_uk": "Auttaa просить partitiivi, тому jota, а не jolle; стала юристкою — -ksi: juristiksi."
+          }
+        ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-lauseet",
+        "content_hash": "sha256:2cb8938103efac7fba5514aa8569b9d8027463f3be262d911477cdc2b30b5543"
+      }
+    },
+    {
+      "id": "gb-c",
+      "title_uk": "Основа B1+ і B2.1",
+      "forms": [
+        [
+          {
+            "uk": "Якби Гейккі не розбив позиченої камери, він не купив би нової.",
+            "fi": "Jos Heikki ei olisi rikkonut lainattua kameraa, hän ei olisi ostanut uutta.",
+            "accept_fi": [],
+            "rules": [
+              "gs-would-have",
+              "gs-done-thing"
+            ],
+            "words": [
+              [
+                "jos",
+                "якщо, якби"
+              ],
+              [
+                "rikkoa",
+                "розбити"
+              ],
+              [
+                "lainata",
+                "позичити"
+              ],
+              [
+                "kamera",
+                "камера"
+              ],
+              [
+                "ostaa",
+                "купити"
+              ],
+              [
+                "uusi",
+                "новий"
+              ],
+              [
+                "Heikki",
+                "Гейккі"
+              ]
+            ],
+            "fixed": true,
+            "why_uk": "Камеру вже розбито, тож двічі ei olisi; lainattua в partitiivi через заперечення."
+          },
+          {
+            "uk": "Гуляючи ринком, я побачив(ла) дівчинку, яка шукала маму.",
+            "fi": "Kävellessäni torilla näin äitiään etsivän tytön.",
+            "accept_fi": [
+              "Kävellessäni torilla näin äitiä etsivän tytön."
+            ],
+            "rules": [
+              "gs-while",
+              "gs-doing-person"
+            ],
+            "words": [
+              [
+                "kävellä",
+                "ходити, гуляти"
+              ],
+              [
+                "tori",
+                "ринок, площа"
+              ],
+              [
+                "nähdä",
+                "побачити"
+              ],
+              [
+                "äiti",
+                "мама"
+              ],
+              [
+                "etsiä",
+                "шукати"
+              ],
+              [
+                "tyttö",
+                "дівчинка"
+              ]
+            ],
+            "fixed": false,
+            "tied": [
+              "äitiään etsivän tytön"
+            ],
+            "why_uk": "Гуляю і бачу я: -ni; дівчинка шукає сама, тож etsivän стоїть перед tytön."
+          },
+          {
+            "uk": "Лео заробляє трохи грошей, продаючи вживані меблі.",
+            "fi": "Leo ansaitsee vähän rahaa myymällä käytettyjä huonekaluja.",
+            "accept_fi": [],
+            "rules": [
+              "gs-by-doing",
+              "gs-done-thing"
+            ],
+            "words": [
+              [
+                "ansaita",
+                "заробляти"
+              ],
+              [
+                "vähän",
+                "трохи"
+              ],
+              [
+                "raha",
+                "гроші"
+              ],
+              [
+                "myydä",
+                "продавати"
+              ],
+              [
+                "käyttää",
+                "уживати, користуватися"
+              ],
+              [
+                "huonekalu",
+                "предмет меблів"
+              ],
+              [
+                "Leo",
+                "Лео"
+              ]
+            ],
+            "fixed": false,
+            "tied": [
+              "vähän rahaa",
+              "käytettyjä huonekaluja"
+            ],
+            "why_uk": "Продаж — спосіб заробити: myymällä; меблями вже користувалися: käytettyjä."
+          },
+          {
+            "uk": "Скуштувавши салат, зроблений Сампо, гості попросили рецепт.",
+            "fi": "Maistettuaan Sampon tekemää salaattia vieraat pyysivät reseptiä.",
+            "accept_fi": [
+              "Vieraat pyysivät reseptiä maistettuaan Sampon tekemää salaattia.",
+              "Maistettuaan Sampon tekemää salaattia vieraat pyysivät reseptin."
+            ],
+            "rules": [
+              "gs-after",
+              "gs-made-by"
+            ],
+            "words": [
+              [
+                "maistaa",
+                "скуштувати"
+              ],
+              [
+                "tehdä",
+                "зробити"
+              ],
+              [
+                "salaatti",
+                "салат"
+              ],
+              [
+                "vieras",
+                "гість"
+              ],
+              [
+                "pyytää",
+                "попросити"
+              ],
+              [
+                "resepti",
+                "рецепт"
+              ],
+              [
+                "Sampo",
+                "Сампо"
+              ]
+            ],
+            "fixed": true,
+            "why_uk": "Спершу скуштували, потім попросили: -ttuaan; хто зробив, показує Sampon tekemää."
+          },
+          {
+            "uk": "Еллі покинула постійну роботу, щоб відкрити маленьке кафе.",
+            "fi": "Elli jätti vakituisen työn avatakseen pienen kahvilan.",
+            "accept_fi": [
+              "Elli jätti vakituisen työnsä avatakseen pienen kahvilan."
+            ],
+            "rules": [
+              "gs-in-order"
+            ],
+            "words": [
+              [
+                "jättää",
+                "покинути"
+              ],
+              [
+                "vakituinen",
+                "постійний"
+              ],
+              [
+                "työ",
+                "робота"
+              ],
+              [
+                "avata",
+                "відкрити"
+              ],
+              [
+                "pieni",
+                "маленький"
+              ],
+              [
+                "kahvila",
+                "кафе"
+              ],
+              [
+                "Elli",
+                "Еллі"
+              ]
+            ],
+            "fixed": false,
+            "tied": [
+              "vakituisen työn",
+              "pienen kahvilan"
+            ],
+            "why_uk": "Відкрити кафе хоче сама Еллі, тож досить одного слова avatakseen."
+          },
+          {
+            "uk": "Поліція вважає, що водій заснув, їдучи додому.",
+            "fi": "Poliisi uskoo kuljettajan nukahtaneen ajaessaan kotiin.",
+            "accept_fi": [],
+            "rules": [
+              "gs-think-that",
+              "gs-while"
+            ],
+            "words": [
+              [
+                "poliisi",
+                "поліція"
+              ],
+              [
+                "uskoa",
+                "вірити, вважати"
+              ],
+              [
+                "kuljettaja",
+                "водій"
+              ],
+              [
+                "nukahtaa",
+                "заснути"
+              ],
+              [
+                "ajaa",
+                "їхати, вести машину"
+              ],
+              [
+                "koti",
+                "дім"
+              ]
+            ],
+            "fixed": true,
+            "why_uk": "Заснув раніше: kuljettajan nukahtaneen; заснув і їхав той самий водій: ajaessaan."
+          },
+          {
+            "uk": "Вам не слід було починати ремонт, не домовившись про ціну.",
+            "fi": "Teidän ei olisi pitänyt aloittaa remonttia sopimatta hinnasta.",
+            "accept_fi": [],
+            "rules": [
+              "gs-would-have",
+              "gs-by-doing"
+            ],
+            "words": [
+              [
+                "pitää",
+                "мусити, бути слід"
+              ],
+              [
+                "aloittaa",
+                "почати"
+              ],
+              [
+                "remontti",
+                "ремонт"
+              ],
+              [
+                "sopia",
+                "домовитися"
+              ],
+              [
+                "hinta",
+                "ціна"
+              ]
+            ],
+            "fixed": false,
+            "tied": [
+              "Teidän ei"
+            ],
+            "why_uk": "Шкода про зроблене — ei olisi pitänyt; чого не зробили перед тим — sopimatta."
+          },
+          {
+            "uk": "Коли зміна закінчилася, у Йоганни було ще два звіти, які треба написати.",
+            "fi": "Työvuoron päätyttyä Johannalla oli vielä kaksi kirjoitettavaa raporttia.",
+            "accept_fi": [
+              "Johannalla oli työvuoron päätyttyä vielä kaksi kirjoitettavaa raporttia.",
+              "Työvuoron päätyttyä Johannalla oli vielä kaksi raporttia kirjoitettavana."
+            ],
+            "rules": [
+              "gs-after",
+              "gs-doing-person"
+            ],
+            "words": [
+              [
+                "työvuoro",
+                "робоча зміна"
+              ],
+              [
+                "päättyä",
+                "закінчитися"
+              ],
+              [
+                "olla",
+                "бути"
+              ],
+              [
+                "vielä",
+                "ще"
+              ],
+              [
+                "kaksi",
+                "два"
+              ],
+              [
+                "kirjoittaa",
+                "написати"
+              ],
+              [
+                "raportti",
+                "звіт"
+              ],
+              [
+                "Johanna",
+                "Йоганна"
+              ]
+            ],
+            "fixed": true,
+            "why_uk": "Зміна в genetiivi, päätyttyä без особи; звіти ще треба написати: kirjoitettavaa."
+          }
+        ],
+        [
+          {
+            "uk": "Якби Сату не з'їла зіпсованої риби, вона не захворіла б.",
+            "fi": "Jos Satu ei olisi syönyt pilaantunutta kalaa, hän ei olisi sairastunut.",
+            "accept_fi": [],
+            "rules": [
+              "gs-would-have",
+              "gs-done-thing"
+            ],
+            "words": [
+              [
+                "jos",
+                "якщо, якби"
+              ],
+              [
+                "syödä",
+                "з'їсти"
+              ],
+              [
+                "pilaantua",
+                "зіпсуватися"
+              ],
+              [
+                "kala",
+                "риба"
+              ],
+              [
+                "sairastua",
+                "захворіти"
+              ],
+              [
+                "Satu",
+                "Сату"
+              ]
+            ],
+            "fixed": true,
+            "why_uk": "Рибу вже з'їдено, тож двічі ei olisi; риба зіпсувалася сама: pilaantunutta."
+          },
+          {
+            "uk": "Зважуючи фрукти, ми зустріли жінку, яка працює в банку.",
+            "fi": "Punnitessamme hedelmiä tapasimme pankissa työskentelevän naisen.",
+            "accept_fi": [
+              "Tapasimme pankissa työskentelevän naisen punnitessamme hedelmiä."
+            ],
+            "rules": [
+              "gs-while",
+              "gs-doing-person"
+            ],
+            "words": [
+              [
+                "punnita",
+                "зважувати"
+              ],
+              [
+                "hedelmä",
+                "фрукт"
+              ],
+              [
+                "tavata",
+                "зустріти"
+              ],
+              [
+                "pankki",
+                "банк"
+              ],
+              [
+                "työskennellä",
+                "працювати"
+              ],
+              [
+                "nainen",
+                "жінка"
+              ]
+            ],
+            "fixed": true,
+            "why_uk": "Зважуємо і зустрічаємо ми: -mme; жінка працює сама, тож форма на -vän перед naisen."
+          },
+          {
+            "uk": "Тар'я тішить пацієнтів, граючи їм забуті мелодії.",
+            "fi": "Tarja ilahduttaa potilaita soittamalla heille unohdettuja kappaleita.",
+            "accept_fi": [],
+            "rules": [
+              "gs-by-doing",
+              "gs-done-thing"
+            ],
+            "words": [
+              [
+                "ilahduttaa",
+                "тішити"
+              ],
+              [
+                "potilas",
+                "пацієнт"
+              ],
+              [
+                "soittaa",
+                "грати"
+              ],
+              [
+                "he",
+                "вони"
+              ],
+              [
+                "unohtaa",
+                "забути"
+              ],
+              [
+                "kappale",
+                "мелодія, музичний твір"
+              ],
+              [
+                "Tarja",
+                "Тар'я"
+              ]
+            ],
+            "fixed": false,
+            "why_uk": "Гра — спосіб потішити: soittamalla; мелодії хтось забув: unohdettuja."
+          },
+          {
+            "uk": "Прочитавши лист, надісланий адвокатом, Катя відразу заспокоїлася.",
+            "fi": "Luettuaan asianajajan lähettämän kirjeen Katja rauhoittui heti.",
+            "accept_fi": [
+              "Katja rauhoittui heti luettuaan asianajajan lähettämän kirjeen."
+            ],
+            "rules": [
+              "gs-after",
+              "gs-made-by"
+            ],
+            "words": [
+              [
+                "lukea",
+                "прочитати"
+              ],
+              [
+                "asianajaja",
+                "адвокат"
+              ],
+              [
+                "lähettää",
+                "надіслати"
+              ],
+              [
+                "kirje",
+                "лист"
+              ],
+              [
+                "rauhoittua",
+                "заспокоїтися"
+              ],
+              [
+                "heti",
+                "відразу"
+              ],
+              [
+                "Katja",
+                "Катя"
+              ]
+            ],
+            "fixed": true,
+            "why_uk": "Спершу прочитала, потім заспокоїлася: -ttuaan; хто надіслав — asianajajan lähettämän."
+          },
+          {
+            "uk": "Тапані переїхав на стару ферму, щоб вирощувати власні овочі.",
+            "fi": "Tapani muutti vanhalle maatilalle kasvattaakseen omia vihanneksia.",
+            "accept_fi": [
+              "Tapani muutti vanhalle maatilalle kasvattaakseen omat vihanneksensa."
+            ],
+            "rules": [
+              "gs-in-order"
+            ],
+            "words": [
+              [
+                "muuttaa",
+                "переїхати"
+              ],
+              [
+                "vanha",
+                "старий"
+              ],
+              [
+                "maatila",
+                "ферма"
+              ],
+              [
+                "kasvattaa",
+                "вирощувати"
+              ],
+              [
+                "oma",
+                "власний"
+              ],
+              [
+                "vihannes",
+                "овоч"
+              ],
+              [
+                "Tapani",
+                "Тапані"
+              ]
+            ],
+            "fixed": false,
+            "tied": [
+              "vanhalle maatilalle",
+              "omia vihanneksia"
+            ],
+            "why_uk": "Вирощувати овочі хоче сам Тапані, тож досить одного слова kasvattaakseen."
+          },
+          {
+            "uk": "Дружина гадає, що Рейно застудився, купаючись у морі.",
+            "fi": "Vaimo arvelee Reinon vilustuneen uidessaan meressä.",
+            "accept_fi": [],
+            "rules": [
+              "gs-think-that",
+              "gs-while"
+            ],
+            "words": [
+              [
+                "vaimo",
+                "дружина"
+              ],
+              [
+                "arvella",
+                "гадати, припускати"
+              ],
+              [
+                "vilustua",
+                "застудитися"
+              ],
+              [
+                "uida",
+                "плавати, купатися"
+              ],
+              [
+                "meri",
+                "море"
+              ],
+              [
+                "Reino",
+                "Рейно"
+              ]
+            ],
+            "fixed": true,
+            "why_uk": "Застудився раніше: Reinon vilustuneen; купався і застудився він сам: uidessaan."
+          },
+          {
+            "uk": "Їм не слід було вирушати в похід, не подивившись прогнозу погоди.",
+            "fi": "Heidän ei olisi pitänyt lähteä vaellukselle katsomatta sääennustetta.",
+            "accept_fi": [],
+            "rules": [
+              "gs-would-have",
+              "gs-by-doing"
+            ],
+            "words": [
+              [
+                "pitää",
+                "мусити, бути слід"
+              ],
+              [
+                "lähteä",
+                "вирушити"
+              ],
+              [
+                "vaellus",
+                "похід"
+              ],
+              [
+                "katsoa",
+                "подивитися"
+              ],
+              [
+                "sääennuste",
+                "прогноз погоди"
+              ]
+            ],
+            "fixed": false,
+            "tied": [
+              "Heidän ei"
+            ],
+            "why_uk": "Шкода про зроблене — ei olisi pitänyt; чого не зробили перед тим — katsomatta."
+          },
+          {
+            "uk": "Коли крамниця зачинилася, у Рійкки досі було чотири полиці, які треба заповнити.",
+            "fi": "Kaupan sulkeuduttua Riikalla oli yhä neljä täytettävää hyllyä.",
+            "accept_fi": [
+              "Kaupan sulkeuduttua Riikalla oli yhä neljä hyllyä täytettävänä."
+            ],
+            "rules": [
+              "gs-after",
+              "gs-doing-person"
+            ],
+            "words": [
+              [
+                "kauppa",
+                "крамниця"
+              ],
+              [
+                "sulkeutua",
+                "зачинитися"
+              ],
+              [
+                "olla",
+                "бути"
+              ],
+              [
+                "yhä",
+                "досі"
+              ],
+              [
+                "neljä",
+                "чотири"
+              ],
+              [
+                "täyttää",
+                "заповнити"
+              ],
+              [
+                "hylly",
+                "полиця"
+              ],
+              [
+                "Riikka",
+                "Рійкка"
+              ]
+            ],
+            "fixed": false,
+            "tied": [
+              "Kaupan sulkeuduttua",
+              "neljä täytettävää hyllyä"
+            ],
+            "why_uk": "Крамниця в genetiivi, sulkeuduttua без особи; полиці ще треба заповнити: täytettävää."
+          }
+        ]
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-lauseet",
+        "content_hash": "sha256:fa51a47b06485a977165856bf5b1d974befca52af91da8cb81fe809831164178"
+      }
+    }
+  ]
+}

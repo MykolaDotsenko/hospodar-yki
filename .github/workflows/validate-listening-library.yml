@@ -28,6 +28,12 @@ on:
       - assets/audio/words/**
       - knowledge/dictionaries/b1/*.json
       - scripts/render_word_audio.py
+      - assets/audio/sentences/**
+      - assets/audio/games/**
+      - learning/exercises/grammar/sentences/*.json
+      - scripts/render_sentence_audio.py
+      - learning/exercises/games/*.json
+      - scripts/render_game_audio.py
       - assets/audio/human/fleurs-fi/**
       - learning/exercises/b1/listening/sound-length-v1.json
       - learning/exercises/b1/listening/voice-sentences-v1.json
@@ -104,6 +110,12 @@ on:
       - assets/audio/words/**
       - knowledge/dictionaries/b1/*.json
       - scripts/render_word_audio.py
+      - assets/audio/sentences/**
+      - assets/audio/games/**
+      - learning/exercises/grammar/sentences/*.json
+      - scripts/render_sentence_audio.py
+      - learning/exercises/games/*.json
+      - scripts/render_game_audio.py
       - assets/audio/human/fleurs-fi/**
       - learning/exercises/b1/listening/sound-length-v1.json
       - learning/exercises/b1/listening/voice-sentences-v1.json
@@ -177,6 +189,10 @@ jobs:
       - run: python3 scripts/render_brief_audio.py --check
       # The example sentences of the ready word sets: each file matches its manifest row and the printed sentence.
       - run: python3 scripts/render_word_audio.py --check
+      # «Цілі речення» and «Чи тримається основа»: each file matches its manifest row and the printed sentence.
+      - run: python3 scripts/render_sentence_audio.py --check
+      # «Ігри»: the ways, requests, clues and explanations.
+      - run: python3 scripts/render_game_audio.py --check
       # Phrases and sentences read by native speakers (Google FLEURS, CC BY 4.0): files, hashes, phrases, credits, new voices in the check.
       - run: python3 scripts/import_fleurs_human_audio.py --check
       # Texts read by people with the recording kit (CC BY 4.0): files, hashes, unchanged texts, consent, credits; the way of a take through the import.

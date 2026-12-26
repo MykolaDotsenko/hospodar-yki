@@ -6,6 +6,7 @@ import { afterPress } from "./afterPress.ts";
 import { FinnishLetters } from "./FinnishLetters.tsx";
 import { OwnTextFlow } from "./OwnTextFlow.tsx";
 import { countUk } from "./formatUk.ts";
+import { useKeepPlace } from "./keepPlace.ts";
 import { UkWithFi } from "./UkWithFi.tsx";
 
 const PLACES = ["місце", "місця", "місць"] as const;
@@ -13,11 +14,11 @@ const PLACES = ["місце", "місця", "місць"] as const;
 const AT_ONCE = 5;
 
 /** The findings in each text; null while the rules are still reading, «failed» when they could not be loaded on this device. */
-export function useTextChecks(texts: readonly string[], spoken = false): CheckFinding[][] | null | "failed" {
+export function useTextChecks(texts: readonly string[], spoken = false, before?: () => void): CheckFinding[][] | null | "failed" {
   const key = texts.join("\u0000"), [got, setGot] = useState<{ key: string; found: CheckFinding[][] | "failed" } | null>(null);
   useEffect(() => {
     let live = true;
-    const show = (found: CheckFinding[][] | "failed") => afterPress(() => { if (live) setGot({ key, found }); });
+    const show = (found: CheckFinding[][] | "failed") => afterPress(() => { if (live) { before?.(); setGot({ key, found }); } });
     void checkTexts(texts, spoken).then(show, () => show("failed"));
     return () => { live = false; };
   }, [key, spoken]);
@@ -86,8 +87,10 @@ export function TextCheck({ id, text, spoken = false, now, extra, practice, befo
   const [pause, setPause] = useState(now ?? text);
   useEffect(() => { if (now === undefined) return; const h = setTimeout(() => setPause(now), 500); return () => clearTimeout(h); }, [now]);
   const edited = now === undefined ? checked : pause;
-  const first = useTextChecks([text], spoken), again = useTextChecks([edited], spoken);
+  const box = useRef<HTMLElement>(null), grown = useRef(() => {});
+  const first = useTextChecks([text], spoken, () => grown.current()), again = useTextChecks([edited], spoken);
   const g = useMemo(() => Array.isArray(first) ? groupFindings(first[0]!) : null, [first]);
+  grown.current = useKeepPlace(box, first);
   const states = useMemo(() => g && placeStates(g.places, text, edited, Array.isArray(again) ? again[0]! : g.places), [g, again, edited, text]);
   const linkStates = useMemo(() => g ? placeStates(g.links, text, edited, Array.isArray(again) ? again[0]! : g.links) : [], [g, again, edited, text]);
   const rest = extra?.(g ? [...g.places, ...g.tone] : []);
@@ -98,7 +101,7 @@ export function TextCheck({ id, text, spoken = false, now, extra, practice, befo
   const row = (f: CheckFinding) => { const i = places.indexOf(f); return <Place key={`${f.start}-${f.rule}`} f={f} n={i + 1} state={states![i]!} shown={shown.has(i)} repeated={before?.has(f.rule) ?? false} onShow={() => setShown(new Set([...shown, i]))} />; };
   const fixable = places.some(f => f.fix !== null);
   return (
-    <section className="own-text text-check" aria-labelledby={`${uid}-t`} data-testid={testId} data-ready={g ? "yes" : "no"}>
+    <section ref={box} className="own-text text-check" aria-labelledby={`${uid}-t`} data-testid={testId} data-ready={g ? "yes" : "no"}>
       <H id={`${uid}-t`}>{title}</H>
       <p role="status">{!g ? "Розбираю текст…" : places.length > 0
         ? <>Знайдено {countUk(places.length, PLACES)}, {places.length % 10 === 1 && places.length % 100 !== 11 ? "яке" : "які"} варто змінити.{edited !== text && <> Змінено: {done} з {places.length}.</>}</>

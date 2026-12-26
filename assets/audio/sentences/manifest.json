@@ -1,0 +1,3157 @@
+{
+  "schema_version": "1.0.0",
+  "purpose": "The sentences of «Цілі речення» and «Чи тримається основа», read aloud after the learner's own answer or for understanding by ear. Not an exam recording.",
+  "banks": [
+    "learning/exercises/grammar/sentences/whole-sentences-v1.json",
+    "learning/exercises/grammar/sentences/base-check-v1.json"
+  ],
+  "takes": "Checked with a speech recogniser on 2026-12-26: more takes where it misheard a word, the clearest kept.",
+  "spoken_forms": "assets/audio/sentences/spoken-forms.json",
+  "synthetic": true,
+  "speakers": 1,
+  "checked_by_ear": false,
+  "voice": {
+    "name": "Piper fi-harri-low",
+    "model_sha256": "208847719a1906e2af69dfabc3be4f192536beb1394e253e294690a8ea239853",
+    "sample_rate_hz": 16000,
+    "source": "https://github.com/rhasspy/piper/releases/tag/v0.0.2",
+    "dataset_licence": "CC0-1.0"
+  },
+  "limits": "One synthetic male voice: this is not multi-talker audio and does not replace recordings of several Finnish speakers. Nobody has listened to these files; a mispronounced word is possible.",
+  "total_seconds": 968.93,
+  "total_bytes": 6299156,
+  "items": [
+    {
+      "key": "gw-who-does-what-t01",
+      "path": "assets/audio/sentences/gw-who-does-what-t01.ogg",
+      "duration_seconds": 1.46,
+      "bytes": 11099,
+      "sha256": "316fb4d3e3f30dd9bdf73eaa01c94782750f292a9e2c3702d7deed2a9a9ee162",
+      "text_sha256": "439a745ab04264a581607136842d3380ce92d4e868f7e73fa8ebd12913f3a1e8",
+      "spoken_sha256": "439a745ab04264a581607136842d3380ce92d4e868f7e73fa8ebd12913f3a1e8"
+    },
+    {
+      "key": "gw-who-does-what-t02",
+      "path": "assets/audio/sentences/gw-who-does-what-t02.ogg",
+      "duration_seconds": 2.86,
+      "bytes": 18990,
+      "sha256": "26c6a997852886efafb9b1627157c520d4b69c5182b552ec911c3f6400044ac4",
+      "text_sha256": "ae2f5a576918676b406b4ebfdcf746d037f88014199be5d5465b6aab964fe624",
+      "spoken_sha256": "ae2f5a576918676b406b4ebfdcf746d037f88014199be5d5465b6aab964fe624"
+    },
+    {
+      "key": "gw-who-does-what-t03",
+      "path": "assets/audio/sentences/gw-who-does-what-t03.ogg",
+      "duration_seconds": 1.81,
+      "bytes": 13229,
+      "sha256": "eb4c7ea190c0210aebd8fdd319f87e3cab544c9df6a1bfee34cd39aeef2b0cfa",
+      "text_sha256": "382ec3e837a1072c284442f691ae20b50f9494ec4b5a9231f2cede04809ef88e",
+      "spoken_sha256": "382ec3e837a1072c284442f691ae20b50f9494ec4b5a9231f2cede04809ef88e"
+    },
+    {
+      "key": "gw-who-does-what-t04",
+      "path": "assets/audio/sentences/gw-who-does-what-t04.ogg",
+      "duration_seconds": 1.55,
+      "bytes": 10701,
+      "sha256": "cb41368193d0e35434a4bc21fd08d3dbd7faf64dd800930dbf1120b0ece35ae5",
+      "text_sha256": "cb3b6b90b2ef1649d0ab10f798235afa18e5372725c337b3c845da0f24a9ff62",
+      "spoken_sha256": "cb3b6b90b2ef1649d0ab10f798235afa18e5372725c337b3c845da0f24a9ff62"
+    },
+    {
+      "key": "gw-who-does-what-t05",
+      "path": "assets/audio/sentences/gw-who-does-what-t05.ogg",
+      "duration_seconds": 1.79,
+      "bytes": 13916,
+      "sha256": "35f739a250622ffd77c8616c4e67ad72abd5ac14ceb873d22f68670a68a9c889",
+      "text_sha256": "d5c02211195468a244c647c7d61973136b432da43c61e2b984abafee72a178aa",
+      "spoken_sha256": "d5c02211195468a244c647c7d61973136b432da43c61e2b984abafee72a178aa"
+    },
+    {
+      "key": "gw-who-does-what-t06",
+      "path": "assets/audio/sentences/gw-who-does-what-t06.ogg",
+      "duration_seconds": 1.34,
+      "bytes": 10756,
+      "sha256": "c9f79bcba9ba3f012a50c114f26afe64b55baa5a98b09f8b22e85cf86862f8b1",
+      "text_sha256": "34d87dacff20632ee2f5458e00f446758b55d3d3d8405d4ac3479dad34dd8afa",
+      "spoken_sha256": "34d87dacff20632ee2f5458e00f446758b55d3d3d8405d4ac3479dad34dd8afa"
+    },
+    {
+      "key": "gw-who-does-what-t07",
+      "path": "assets/audio/sentences/gw-who-does-what-t07.ogg",
+      "duration_seconds": 1.46,
+      "bytes": 10575,
+      "sha256": "e362172ce620b259a4590066947d7e42d6a046aa5ee13b8a12521787d4c69eb8",
+      "text_sha256": "5107c5fa9a1ced92fe209d35f3b0312acb9b23f6174b84b1f107ebf0e1c43cc7",
+      "spoken_sha256": "5107c5fa9a1ced92fe209d35f3b0312acb9b23f6174b84b1f107ebf0e1c43cc7"
+    },
+    {
+      "key": "gw-who-does-what-t08",
+      "path": "assets/audio/sentences/gw-who-does-what-t08.ogg",
+      "duration_seconds": 2.1,
+      "bytes": 13905,
+      "sha256": "4985df9d2b7390af5de16dae95c77fea8906dd95c86b31719f6f784b65e5f686",
+      "text_sha256": "4224dc2f52b8e658d6fb51b8d46d8bc0aafd907b687336a5723d3626d6330484",
+      "spoken_sha256": "4224dc2f52b8e658d6fb51b8d46d8bc0aafd907b687336a5723d3626d6330484"
+    },
+    {
+      "key": "gw-who-does-what-t09",
+      "path": "assets/audio/sentences/gw-who-does-what-t09.ogg",
+      "duration_seconds": 2.0,
+      "bytes": 13433,
+      "sha256": "baee522062b989f0c534a6bb5e3206bee63fbb0b67c7336ee9d5a5303fcb5b4f",
+      "text_sha256": "8137e63bcbb534bb7e3ba81797c7d8634b31bc24ab55e3191a10bd56ce4c6fd7",
+      "spoken_sha256": "8137e63bcbb534bb7e3ba81797c7d8634b31bc24ab55e3191a10bd56ce4c6fd7"
+    },
+    {
+      "key": "gw-who-does-what-t10",
+      "path": "assets/audio/sentences/gw-who-does-what-t10.ogg",
+      "duration_seconds": 1.78,
+      "bytes": 12580,
+      "sha256": "6929ebde05ab8093550460fcc25f22157b8e46c855d2d039c81107082f79804d",
+      "text_sha256": "0b8d5400602fd5f86c03085b02bf066f8a5ac6aaf5caa9191eb96782000f614b",
+      "spoken_sha256": "0b8d5400602fd5f86c03085b02bf066f8a5ac6aaf5caa9191eb96782000f614b"
+    },
+    {
+      "key": "gw-who-does-what-t11",
+      "path": "assets/audio/sentences/gw-who-does-what-t11.ogg",
+      "duration_seconds": 3.12,
+      "bytes": 19237,
+      "sha256": "593f6a6e4d5a2372c52dbb94aecf06961202a928ff42ff20249b84ed5fb2212c",
+      "text_sha256": "4ad93c399343351e6156b1b9950287fc0d77aeaa264862cb118f22e1957bf70b",
+      "spoken_sha256": "4ad93c399343351e6156b1b9950287fc0d77aeaa264862cb118f22e1957bf70b"
+    },
+    {
+      "key": "gw-who-does-what-t12",
+      "path": "assets/audio/sentences/gw-who-does-what-t12.ogg",
+      "duration_seconds": 1.66,
+      "bytes": 11861,
+      "sha256": "bdd5acc66c4b63ed18415714377d9d50ec8e8e9dae933c9854a173d14651c6a1",
+      "text_sha256": "5aa6a1bf280e174147b8f8155d6a50c081e8a609f18b0a14093cf8ef9b41682c",
+      "spoken_sha256": "5aa6a1bf280e174147b8f8155d6a50c081e8a609f18b0a14093cf8ef9b41682c"
+    },
+    {
+      "key": "gw-who-does-what-f01",
+      "path": "assets/audio/sentences/gw-who-does-what-f01.ogg",
+      "duration_seconds": 1.33,
+      "bytes": 10627,
+      "sha256": "3a2af161c9b7770b67eab6dc93ab7041ce9233e564b90e6d28fe37f87aec5fa7",
+      "text_sha256": "d3eb2cf7ddd21d48742c7ffd138e4c41a6692704735063969a8e35a864095fa5",
+      "spoken_sha256": "d3eb2cf7ddd21d48742c7ffd138e4c41a6692704735063969a8e35a864095fa5"
+    },
+    {
+      "key": "gw-who-does-what-f02",
+      "path": "assets/audio/sentences/gw-who-does-what-f02.ogg",
+      "duration_seconds": 1.81,
+      "bytes": 13216,
+      "sha256": "3b0e585b27fbe4064706720256a547c57a30bc9e429fdc9029f60c84191d569c",
+      "text_sha256": "9fd74a8957f0f11d022b1db6bd23adac59fea6c06a58572e896c5cfce2c1993f",
+      "spoken_sha256": "9fd74a8957f0f11d022b1db6bd23adac59fea6c06a58572e896c5cfce2c1993f"
+    },
+    {
+      "key": "gw-who-does-what-f03",
+      "path": "assets/audio/sentences/gw-who-does-what-f03.ogg",
+      "duration_seconds": 1.7,
+      "bytes": 12008,
+      "sha256": "0ad4e671526e85ffb924cb68ed506204698416f771852150c8d064f004837b68",
+      "text_sha256": "30ea8ef99a6286af5793b530f5d22c7037a7ebc867d674961b9f8f24b244e61e",
+      "spoken_sha256": "30ea8ef99a6286af5793b530f5d22c7037a7ebc867d674961b9f8f24b244e61e"
+    },
+    {
+      "key": "gw-who-does-what-f04",
+      "path": "assets/audio/sentences/gw-who-does-what-f04.ogg",
+      "duration_seconds": 2.66,
+      "bytes": 16850,
+      "sha256": "1cbdb11c5620fb62622e1016ecc525b249f70296c0fc1f5a683069f35e4ebde2",
+      "text_sha256": "40246efe26579610464c64786f41c76e679ea0271030189badde6fbd6cb2dc8d",
+      "spoken_sha256": "40246efe26579610464c64786f41c76e679ea0271030189badde6fbd6cb2dc8d"
+    },
+    {
+      "key": "gw-who-does-what-f05",
+      "path": "assets/audio/sentences/gw-who-does-what-f05.ogg",
+      "duration_seconds": 1.5,
+      "bytes": 11783,
+      "sha256": "9fc31ea6fbbfe6f6222e2dbe4ef8f181b1447247e39846a08b1213a101520249",
+      "text_sha256": "7a807330bdca9b006af8cc8c72bd02e6c7d5e65d946ff33258a2b0f15c054dff",
+      "spoken_sha256": "7a807330bdca9b006af8cc8c72bd02e6c7d5e65d946ff33258a2b0f15c054dff"
+    },
+    {
+      "key": "gw-who-does-what-f06",
+      "path": "assets/audio/sentences/gw-who-does-what-f06.ogg",
+      "duration_seconds": 2.06,
+      "bytes": 14804,
+      "sha256": "232d207cdb5462cf3744ad02c46164e28374fd7bb4922423ff1e61b4e3cab818",
+      "text_sha256": "82fc29f81517c5860b9f3169c43e34eedb8d8da4f0f77a70d79897c0fb3a85b4",
+      "spoken_sha256": "82fc29f81517c5860b9f3169c43e34eedb8d8da4f0f77a70d79897c0fb3a85b4"
+    },
+    {
+      "key": "gw-who-does-what-f07",
+      "path": "assets/audio/sentences/gw-who-does-what-f07.ogg",
+      "duration_seconds": 1.36,
+      "bytes": 10674,
+      "sha256": "67a6c75f7463ec08bf94b6613d667d925107c55c6331e8ee7a1bdf2529251cac",
+      "text_sha256": "be954b4b59c1c8367e3b7d5909019ecd4a31e517a4303ba035245a3c614d07ed",
+      "spoken_sha256": "be954b4b59c1c8367e3b7d5909019ecd4a31e517a4303ba035245a3c614d07ed"
+    },
+    {
+      "key": "gw-who-does-what-f08",
+      "path": "assets/audio/sentences/gw-who-does-what-f08.ogg",
+      "duration_seconds": 1.47,
+      "bytes": 10955,
+      "sha256": "eacdbb233654e10dca1ecd171a9ce585bf1e32a574e3d8fb6d35d8cb9453c944",
+      "text_sha256": "61c99d911d1f016788498eb3520412c04480cc03c9bd25c27d810be5d19e9c2c",
+      "spoken_sha256": "61c99d911d1f016788498eb3520412c04480cc03c9bd25c27d810be5d19e9c2c"
+    },
+    {
+      "key": "gw-ask-and-have-t01",
+      "path": "assets/audio/sentences/gw-ask-and-have-t01.ogg",
+      "duration_seconds": 1.36,
+      "bytes": 10881,
+      "sha256": "bff57483a46b8c209288923a35cb3d0edd149f9c612c021a2c3b571eff63ee49",
+      "text_sha256": "fb4decfe892721c546bbca01581662342a307881fbb4893c9e486dcc1154c164",
+      "spoken_sha256": "fb4decfe892721c546bbca01581662342a307881fbb4893c9e486dcc1154c164"
+    },
+    {
+      "key": "gw-ask-and-have-t02",
+      "path": "assets/audio/sentences/gw-ask-and-have-t02.ogg",
+      "duration_seconds": 1.92,
+      "bytes": 12873,
+      "sha256": "6499ce5f0c687a074659b51e69b990a98329223f17f8b1fdb51f0c240d00130e",
+      "text_sha256": "ca6026f327fd166503282998b31b0b7f9d08a16ea996890c2187200456e655ab",
+      "spoken_sha256": "ca6026f327fd166503282998b31b0b7f9d08a16ea996890c2187200456e655ab"
+    },
+    {
+      "key": "gw-ask-and-have-t03",
+      "path": "assets/audio/sentences/gw-ask-and-have-t03.ogg",
+      "duration_seconds": 1.58,
+      "bytes": 11984,
+      "sha256": "1053c975967e7b4f80a353bfb5226ab2fd6498ab5c7412587328beda7c7405cc",
+      "text_sha256": "9df516451942f8a0368e591ea35c925c88620cf3efe734c148b95f21beb8aa63",
+      "spoken_sha256": "9df516451942f8a0368e591ea35c925c88620cf3efe734c148b95f21beb8aa63"
+    },
+    {
+      "key": "gw-ask-and-have-t04",
+      "path": "assets/audio/sentences/gw-ask-and-have-t04.ogg",
+      "duration_seconds": 1.18,
+      "bytes": 9597,
+      "sha256": "f27bd0697ab7185265e0355ea889893647c59c86b52253d4ae818066a52a883b",
+      "text_sha256": "70e2430f37b6c4938acaab9c496b084af0c61b50e55ca4373395677999a0165b",
+      "spoken_sha256": "70e2430f37b6c4938acaab9c496b084af0c61b50e55ca4373395677999a0165b"
+    },
+    {
+      "key": "gw-ask-and-have-t05",
+      "path": "assets/audio/sentences/gw-ask-and-have-t05.ogg",
+      "duration_seconds": 1.94,
+      "bytes": 13672,
+      "sha256": "24e4196757e54742abfa19468e8faa8018bb15557530529b23472925a4c0438a",
+      "text_sha256": "0310ff122e33a068eeb1669ae8cc107e54930c1e1c90046d7feccdaa7c97bb65",
+      "spoken_sha256": "0310ff122e33a068eeb1669ae8cc107e54930c1e1c90046d7feccdaa7c97bb65"
+    },
+    {
+      "key": "gw-ask-and-have-t06",
+      "path": "assets/audio/sentences/gw-ask-and-have-t06.ogg",
+      "duration_seconds": 1.52,
+      "bytes": 11469,
+      "sha256": "bd69860a4ea1705f45b44e58dd781c260549b293ca63b15cafd97aaddbecae7a",
+      "text_sha256": "a64994b60eacd3395ac35846f9f7bfc44f8a28da1bd795bf940658f0d27131cf",
+      "spoken_sha256": "a64994b60eacd3395ac35846f9f7bfc44f8a28da1bd795bf940658f0d27131cf"
+    },
+    {
+      "key": "gw-ask-and-have-t07",
+      "path": "assets/audio/sentences/gw-ask-and-have-t07.ogg",
+      "duration_seconds": 2.13,
+      "bytes": 14616,
+      "sha256": "5427195712352010b5ac33a55fbfa66ad6f3ca517fa082fc4c4af69c8de693ba",
+      "text_sha256": "9b9edd2107c59b3860962efa0ad5b0140de24455925cd4259cbee5bed8c42804",
+      "spoken_sha256": "9b9edd2107c59b3860962efa0ad5b0140de24455925cd4259cbee5bed8c42804"
+    },
+    {
+      "key": "gw-ask-and-have-t08",
+      "path": "assets/audio/sentences/gw-ask-and-have-t08.ogg",
+      "duration_seconds": 1.2,
+      "bytes": 9919,
+      "sha256": "9c86844e1944620bec193c3c7a695b0bbc1f016ade83f81f865bd539fcac1291",
+      "text_sha256": "5ecf3ceae54208a8c6cfc5c9f7151a161cca218c770dfa8fedc60d42e84d0714",
+      "spoken_sha256": "5ecf3ceae54208a8c6cfc5c9f7151a161cca218c770dfa8fedc60d42e84d0714"
+    },
+    {
+      "key": "gw-ask-and-have-t09",
+      "path": "assets/audio/sentences/gw-ask-and-have-t09.ogg",
+      "duration_seconds": 1.52,
+      "bytes": 11186,
+      "sha256": "4a101c117e4d59873265289f004290ed32dee78268f0402e36ccb3b9360e4c21",
+      "text_sha256": "fd60370b71dca64f592dcaa4627ae1ed2ced93e3cc1874a09ff2031084b0f62b",
+      "spoken_sha256": "fd60370b71dca64f592dcaa4627ae1ed2ced93e3cc1874a09ff2031084b0f62b"
+    },
+    {
+      "key": "gw-ask-and-have-t10",
+      "path": "assets/audio/sentences/gw-ask-and-have-t10.ogg",
+      "duration_seconds": 1.89,
+      "bytes": 13798,
+      "sha256": "6a6aaa7471506c3fbcdee4e2f2d46980362d48b14368ad3d906adc08d0f2f227",
+      "text_sha256": "c34f928acecd7e4c88ca4e4ad8d071b5d03f8b5f0cbea20108dc9ce9a6acba1e",
+      "spoken_sha256": "c34f928acecd7e4c88ca4e4ad8d071b5d03f8b5f0cbea20108dc9ce9a6acba1e"
+    },
+    {
+      "key": "gw-ask-and-have-t11",
+      "path": "assets/audio/sentences/gw-ask-and-have-t11.ogg",
+      "duration_seconds": 1.82,
+      "bytes": 13100,
+      "sha256": "19fffaf3395daa6ba780b0e714edaf32a7b6b4f144496ad11db3eac99b7b2980",
+      "text_sha256": "69870395327e740da5a7d6a71f7224c093e85e3abcbd26fb9c4dbf310c85ec66",
+      "spoken_sha256": "69870395327e740da5a7d6a71f7224c093e85e3abcbd26fb9c4dbf310c85ec66"
+    },
+    {
+      "key": "gw-ask-and-have-t12",
+      "path": "assets/audio/sentences/gw-ask-and-have-t12.ogg",
+      "duration_seconds": 1.74,
+      "bytes": 12702,
+      "sha256": "9d812f89a9c24617169fc5e0283edd3efe1252639f283f94022c2681b19a27e2",
+      "text_sha256": "d3d44b2d0d5f2f74556a2b2095ffe1648d3b4c70d25562943d7b9e4ddab702b9",
+      "spoken_sha256": "d3d44b2d0d5f2f74556a2b2095ffe1648d3b4c70d25562943d7b9e4ddab702b9"
+    },
+    {
+      "key": "gw-ask-and-have-f01",
+      "path": "assets/audio/sentences/gw-ask-and-have-f01.ogg",
+      "duration_seconds": 2.11,
+      "bytes": 14749,
+      "sha256": "7d57885b07eb562533546ef692c0dde79cdfbb528f4d36dd9cb7e09873d0e8ba",
+      "text_sha256": "4652613998e79d7d9962dc169951893ce2063450b4a5325b03b466fa67401da9",
+      "spoken_sha256": "4652613998e79d7d9962dc169951893ce2063450b4a5325b03b466fa67401da9"
+    },
+    {
+      "key": "gw-ask-and-have-f02",
+      "path": "assets/audio/sentences/gw-ask-and-have-f02.ogg",
+      "duration_seconds": 1.5,
+      "bytes": 11386,
+      "sha256": "c7ca8090a7d1fb365063e706b21081a94585143260cde97eb49370e5354590b0",
+      "text_sha256": "b92eef44df8f4921d0da41274794f23f050e13695bf0487763f4774288adb36f",
+      "spoken_sha256": "b92eef44df8f4921d0da41274794f23f050e13695bf0487763f4774288adb36f"
+    },
+    {
+      "key": "gw-ask-and-have-f03",
+      "path": "assets/audio/sentences/gw-ask-and-have-f03.ogg",
+      "duration_seconds": 1.7,
+      "bytes": 12429,
+      "sha256": "d7912c8a62b4312cc866db791d225cc8ea612b71ca7cbdf69113eac3c5d422df",
+      "text_sha256": "221f0ed08ab388a5d4681f77d165c00288b2063306a202f11cc427c1ec42af4d",
+      "spoken_sha256": "221f0ed08ab388a5d4681f77d165c00288b2063306a202f11cc427c1ec42af4d"
+    },
+    {
+      "key": "gw-ask-and-have-f04",
+      "path": "assets/audio/sentences/gw-ask-and-have-f04.ogg",
+      "duration_seconds": 2.16,
+      "bytes": 14833,
+      "sha256": "9b29129fe6604b6ce2716d2a4a46079d3b8e63c145f560cbf53341752ac54c01",
+      "text_sha256": "51c6e3d47df954fc141a459a6791cf2133c033623748d22ab9993e4371293c7c",
+      "spoken_sha256": "51c6e3d47df954fc141a459a6791cf2133c033623748d22ab9993e4371293c7c"
+    },
+    {
+      "key": "gw-ask-and-have-f05",
+      "path": "assets/audio/sentences/gw-ask-and-have-f05.ogg",
+      "duration_seconds": 1.98,
+      "bytes": 14600,
+      "sha256": "f5f3604085748f2665e025f35e0cd40729916d08f74db77cd675fa634cbaa1f1",
+      "text_sha256": "ea113f6845b5e7128ec28b8eeb854882982e8539af10a516b2a10ba558928614",
+      "spoken_sha256": "ea113f6845b5e7128ec28b8eeb854882982e8539af10a516b2a10ba558928614"
+    },
+    {
+      "key": "gw-ask-and-have-f06",
+      "path": "assets/audio/sentences/gw-ask-and-have-f06.ogg",
+      "duration_seconds": 1.58,
+      "bytes": 11540,
+      "sha256": "c1d898ca70578ff50c93b0e0c67b9bdfec0e04eecd573fea7b109f6bdaeb0191",
+      "text_sha256": "c97a9d9779a193f2f4ec48bb3ad645c9294993d96f9cb481c480fa1681a820a7",
+      "spoken_sha256": "c97a9d9779a193f2f4ec48bb3ad645c9294993d96f9cb481c480fa1681a820a7"
+    },
+    {
+      "key": "gw-ask-and-have-f07",
+      "path": "assets/audio/sentences/gw-ask-and-have-f07.ogg",
+      "duration_seconds": 1.65,
+      "bytes": 11613,
+      "sha256": "2af24f5c546a26ce2e38af4734cfa2ea091f8621250fb98e5749af9378302763",
+      "text_sha256": "3826a9aa81bcc5288f47ff34a48cd974b335c699601aedbe6f641cac9243869b",
+      "spoken_sha256": "3826a9aa81bcc5288f47ff34a48cd974b335c699601aedbe6f641cac9243869b"
+    },
+    {
+      "key": "gw-ask-and-have-f08",
+      "path": "assets/audio/sentences/gw-ask-and-have-f08.ogg",
+      "duration_seconds": 1.38,
+      "bytes": 10281,
+      "sha256": "640f770584f6f45aef21aac3fe3e2cfefc4c037d5dd8c03380a201e77c0be0f5",
+      "text_sha256": "c85544578eab1225cf947d6bcebe15ef5be99ce696d2406c638c8477e4d4e06b",
+      "spoken_sha256": "c85544578eab1225cf947d6bcebe15ef5be99ce696d2406c638c8477e4d4e06b"
+    },
+    {
+      "key": "gw-where-and-how-much-t01",
+      "path": "assets/audio/sentences/gw-where-and-how-much-t01.ogg",
+      "duration_seconds": 1.87,
+      "bytes": 13744,
+      "sha256": "4c7afaaa785fd7f50e1cab7d5f51a1abb2a8548621b9ae2a101e98721e119a66",
+      "text_sha256": "5cfb05f833422fb49efa9fac590e7119efe21f1d5c2ac7bdc1c383c0cfd7f92e",
+      "spoken_sha256": "5cfb05f833422fb49efa9fac590e7119efe21f1d5c2ac7bdc1c383c0cfd7f92e"
+    },
+    {
+      "key": "gw-where-and-how-much-t02",
+      "path": "assets/audio/sentences/gw-where-and-how-much-t02.ogg",
+      "duration_seconds": 2.69,
+      "bytes": 17438,
+      "sha256": "60678c62bce9a050c95fddf7e296de89908a4ad4eb47b54358a1e55599f103c4",
+      "text_sha256": "7bc952c3aeaf07cec22593d4514ee9e9aebd7b3ea9fc9ca1069f7208b372aaf9",
+      "spoken_sha256": "7bc952c3aeaf07cec22593d4514ee9e9aebd7b3ea9fc9ca1069f7208b372aaf9"
+    },
+    {
+      "key": "gw-where-and-how-much-t03",
+      "path": "assets/audio/sentences/gw-where-and-how-much-t03.ogg",
+      "duration_seconds": 1.58,
+      "bytes": 11424,
+      "sha256": "2021059e74d278da9a6a585b6c8156bd970f5113ba4c968a6feeb3e5b866faf8",
+      "text_sha256": "f1dbe521da908ca8b88f96f76c4391b7271bd955536734192067bd579be943c3",
+      "spoken_sha256": "f1dbe521da908ca8b88f96f76c4391b7271bd955536734192067bd579be943c3"
+    },
+    {
+      "key": "gw-where-and-how-much-t04",
+      "path": "assets/audio/sentences/gw-where-and-how-much-t04.ogg",
+      "duration_seconds": 1.9,
+      "bytes": 13501,
+      "sha256": "eaef5029dba2e3435ca59637a3e7e7e727ec53c1106b9ef9da80c74d6a245cdd",
+      "text_sha256": "787d372a409ba673a644d8df11ad64ec1dfa691fd1c6159c1490bdebeca4d1c7",
+      "spoken_sha256": "787d372a409ba673a644d8df11ad64ec1dfa691fd1c6159c1490bdebeca4d1c7"
+    },
+    {
+      "key": "gw-where-and-how-much-t05",
+      "path": "assets/audio/sentences/gw-where-and-how-much-t05.ogg",
+      "duration_seconds": 1.9,
+      "bytes": 13119,
+      "sha256": "f2419af6b36ec89558b23702beb996cbb23ad752880113f4cd7d527ee23a29ac",
+      "text_sha256": "3cbdd1ab26c564ca1b3929fdd3fa0f1444f0a7dbd0af4d9f4fcc2ce3cc761167",
+      "spoken_sha256": "3cbdd1ab26c564ca1b3929fdd3fa0f1444f0a7dbd0af4d9f4fcc2ce3cc761167"
+    },
+    {
+      "key": "gw-where-and-how-much-t06",
+      "path": "assets/audio/sentences/gw-where-and-how-much-t06.ogg",
+      "duration_seconds": 1.89,
+      "bytes": 12697,
+      "sha256": "9e2989c2d20137a58e1d03d25c3f1a5d3a1ec60c4cb19f8a25af9c2b59f0f405",
+      "text_sha256": "7ea194f0bd50bccb4db1aae694f765c27d5e6d2172e6109a66737fd36bb8a4c1",
+      "spoken_sha256": "7ea194f0bd50bccb4db1aae694f765c27d5e6d2172e6109a66737fd36bb8a4c1"
+    },
+    {
+      "key": "gw-where-and-how-much-t07",
+      "path": "assets/audio/sentences/gw-where-and-how-much-t07.ogg",
+      "duration_seconds": 2.03,
+      "bytes": 13242,
+      "sha256": "1106ceff3d96ec2fb334d06ae3af417b4195592dca6f8d8ac2fa97bea81d2297",
+      "text_sha256": "d89bc8b25b12d148a0c968f94ac749be26e9cca4a6346ba24215d60736a36724",
+      "spoken_sha256": "d89bc8b25b12d148a0c968f94ac749be26e9cca4a6346ba24215d60736a36724"
+    },
+    {
+      "key": "gw-where-and-how-much-t08",
+      "path": "assets/audio/sentences/gw-where-and-how-much-t08.ogg",
+      "duration_seconds": 2.16,
+      "bytes": 14815,
+      "sha256": "2c9210efa99622cef2bda48ab932700c4483df22b155018fe70b4a38502fa299",
+      "text_sha256": "d538ba35b4a85921e30033154d9094d06a0dbc21fb60b912c2100b1d25b528c5",
+      "spoken_sha256": "d538ba35b4a85921e30033154d9094d06a0dbc21fb60b912c2100b1d25b528c5"
+    },
+    {
+      "key": "gw-where-and-how-much-t09",
+      "path": "assets/audio/sentences/gw-where-and-how-much-t09.ogg",
+      "duration_seconds": 2.03,
+      "bytes": 13899,
+      "sha256": "680de9a0e538ffb1618291320f68fbb927a8d058e669c0c071750d80539e8f7b",
+      "text_sha256": "38f956d8b8392e7640f6be5d34d2165bdf72b42d79a0cf4d0a15dc62edb14853",
+      "spoken_sha256": "38f956d8b8392e7640f6be5d34d2165bdf72b42d79a0cf4d0a15dc62edb14853"
+    },
+    {
+      "key": "gw-where-and-how-much-t10",
+      "path": "assets/audio/sentences/gw-where-and-how-much-t10.ogg",
+      "duration_seconds": 1.41,
+      "bytes": 10740,
+      "sha256": "6f910cba241764727b4ad71848af46487faa806b74d1fe1bc7522d33c4f0e01b",
+      "text_sha256": "d6871c19f07d4a6974181039842ff54f46497f94669954e03d22577d5555d4bd",
+      "spoken_sha256": "d6871c19f07d4a6974181039842ff54f46497f94669954e03d22577d5555d4bd"
+    },
+    {
+      "key": "gw-where-and-how-much-t11",
+      "path": "assets/audio/sentences/gw-where-and-how-much-t11.ogg",
+      "duration_seconds": 1.94,
+      "bytes": 13479,
+      "sha256": "7d9431598b4240bbe0d77ecdbdb4c9d9de9ec922f44d193ba525f53fc8c5bdc0",
+      "text_sha256": "e1b34dd3cdebbc1bda42196090dc3ad10e23d0e18a8d75a63f51409b88ab618e",
+      "spoken_sha256": "e1b34dd3cdebbc1bda42196090dc3ad10e23d0e18a8d75a63f51409b88ab618e"
+    },
+    {
+      "key": "gw-where-and-how-much-t12",
+      "path": "assets/audio/sentences/gw-where-and-how-much-t12.ogg",
+      "duration_seconds": 2.02,
+      "bytes": 13898,
+      "sha256": "9cdbeb977e0b0847f7d4feb5f1e0f4f0df609e2ac780c78867b1d6e204318075",
+      "text_sha256": "8042dcafcd7a816e2157fdc09715ce23c5edfa381e7dbbcb5fb1239ddb689baf",
+      "spoken_sha256": "8042dcafcd7a816e2157fdc09715ce23c5edfa381e7dbbcb5fb1239ddb689baf"
+    },
+    {
+      "key": "gw-where-and-how-much-f01",
+      "path": "assets/audio/sentences/gw-where-and-how-much-f01.ogg",
+      "duration_seconds": 1.57,
+      "bytes": 11033,
+      "sha256": "479007857829196f964cebdea3f0f609ad45c6d5ed0fc1b400a8a3a0d238713d",
+      "text_sha256": "6108d2f9d3b358b6cce66c3cb4d2842827bc773b1152ed89f098c0c5283d2f72",
+      "spoken_sha256": "6108d2f9d3b358b6cce66c3cb4d2842827bc773b1152ed89f098c0c5283d2f72"
+    },
+    {
+      "key": "gw-where-and-how-much-f02",
+      "path": "assets/audio/sentences/gw-where-and-how-much-f02.ogg",
+      "duration_seconds": 1.97,
+      "bytes": 13812,
+      "sha256": "0bc8c6b806dad2b3a8c954937885e918d8f98623d9bfe489006b2610d1706a7d",
+      "text_sha256": "a88be5e450b0ec24370c8881ceb313a2aa1a947f355514ad1ba69b49fba9cc21",
+      "spoken_sha256": "a88be5e450b0ec24370c8881ceb313a2aa1a947f355514ad1ba69b49fba9cc21"
+    },
+    {
+      "key": "gw-where-and-how-much-f03",
+      "path": "assets/audio/sentences/gw-where-and-how-much-f03.ogg",
+      "duration_seconds": 2.58,
+      "bytes": 16336,
+      "sha256": "501cb4d984877d80f96883d5059543048409a2cb27d121809a6d22d0fb1d7c71",
+      "text_sha256": "7c709c17547a5902658fb76c3c3ef5d7d9667afed66e774bbd8e23ddbeab1624",
+      "spoken_sha256": "7c709c17547a5902658fb76c3c3ef5d7d9667afed66e774bbd8e23ddbeab1624"
+    },
+    {
+      "key": "gw-where-and-how-much-f04",
+      "path": "assets/audio/sentences/gw-where-and-how-much-f04.ogg",
+      "duration_seconds": 1.92,
+      "bytes": 13573,
+      "sha256": "fe3a57a73d88499b079acb676214534ade1669a7d08efe6e4e9d37efcb84fa2b",
+      "text_sha256": "5ff7af0bc3fe051ad703a05e14f3461c988f89c5e4c8e987d43d60405fc50f17",
+      "spoken_sha256": "5ff7af0bc3fe051ad703a05e14f3461c988f89c5e4c8e987d43d60405fc50f17"
+    },
+    {
+      "key": "gw-where-and-how-much-f05",
+      "path": "assets/audio/sentences/gw-where-and-how-much-f05.ogg",
+      "duration_seconds": 1.36,
+      "bytes": 10274,
+      "sha256": "b378f42127fa9d7d62ec909cdb269686260686747c0348f02df67d97e1b3ce88",
+      "text_sha256": "91b7a280822a0cb85a54e7950ec0a05eb11307ff2915e166526763886d5b0787",
+      "spoken_sha256": "91b7a280822a0cb85a54e7950ec0a05eb11307ff2915e166526763886d5b0787"
+    },
+    {
+      "key": "gw-where-and-how-much-f06",
+      "path": "assets/audio/sentences/gw-where-and-how-much-f06.ogg",
+      "duration_seconds": 1.92,
+      "bytes": 13168,
+      "sha256": "c4e94b135eae2ac16b627b49d55f22a9a46574b6430ea367cc72757f4b46e47d",
+      "text_sha256": "67bd676a5c348666bc3aace4ec68a73502ad5196682c4b5bd8f1aa853dbf28ed",
+      "spoken_sha256": "67bd676a5c348666bc3aace4ec68a73502ad5196682c4b5bd8f1aa853dbf28ed"
+    },
+    {
+      "key": "gw-where-and-how-much-f07",
+      "path": "assets/audio/sentences/gw-where-and-how-much-f07.ogg",
+      "duration_seconds": 2.5,
+      "bytes": 16129,
+      "sha256": "90c6ca4f41ef809df71d09a06c08109fcb84dde5452b15daa00746c9c6ef0c7a",
+      "text_sha256": "a9689d299c84a5900fb077bf7d25cc5c896d7d6a10145006462a8d2256330c8f",
+      "spoken_sha256": "a9689d299c84a5900fb077bf7d25cc5c896d7d6a10145006462a8d2256330c8f"
+    },
+    {
+      "key": "gw-where-and-how-much-f08",
+      "path": "assets/audio/sentences/gw-where-and-how-much-f08.ogg",
+      "duration_seconds": 1.81,
+      "bytes": 12245,
+      "sha256": "17a24fda26ef516c161dc12d61970dd0d167382f229a2e0734df451a914fafc2",
+      "text_sha256": "b582ddcd78493df27704f05e1861efcd48ed1651c4972a3928f1d112b4bb4082",
+      "spoken_sha256": "b582ddcd78493df27704f05e1861efcd48ed1651c4972a3928f1d112b4bb4082"
+    },
+    {
+      "key": "gw-yesterday-t01",
+      "path": "assets/audio/sentences/gw-yesterday-t01.ogg",
+      "duration_seconds": 1.9,
+      "bytes": 13317,
+      "sha256": "57b64b3f6621367f0889e8559cc7b85f224583ce308a4d375eade72c31f6f984",
+      "text_sha256": "796a09eabda7550893a54524fd65b6a7a748fbcb932ad3459bfb7a8c2e1e8e0c",
+      "spoken_sha256": "796a09eabda7550893a54524fd65b6a7a748fbcb932ad3459bfb7a8c2e1e8e0c"
+    },
+    {
+      "key": "gw-yesterday-t02",
+      "path": "assets/audio/sentences/gw-yesterday-t02.ogg",
+      "duration_seconds": 1.86,
+      "bytes": 13351,
+      "sha256": "c64b53dac37bb8630f157563588be5936568010429559ed4fc84326658dfd4a4",
+      "text_sha256": "dbefccb85bdf3392d1cd233d0011626705a1049388d992162e9a1b4d93fd9063",
+      "spoken_sha256": "dbefccb85bdf3392d1cd233d0011626705a1049388d992162e9a1b4d93fd9063"
+    },
+    {
+      "key": "gw-yesterday-t03",
+      "path": "assets/audio/sentences/gw-yesterday-t03.ogg",
+      "duration_seconds": 2.8,
+      "bytes": 18327,
+      "sha256": "771297ab78e092803480dce78f8e2a4874139f3d479f7bfff02a67c1740842d8",
+      "text_sha256": "4cdffdba67e302d9d2b4a8ea74776a4adaa275e952a474c6c5a58dc413d857e0",
+      "spoken_sha256": "4cdffdba67e302d9d2b4a8ea74776a4adaa275e952a474c6c5a58dc413d857e0"
+    },
+    {
+      "key": "gw-yesterday-t04",
+      "path": "assets/audio/sentences/gw-yesterday-t04.ogg",
+      "duration_seconds": 1.58,
+      "bytes": 11630,
+      "sha256": "038e5eba8a3a8cc0219ff27ed171f61b80c2bba5772de16a1aa696846768fde4",
+      "text_sha256": "cf3c411d079262abd47e942977239847e83562282c479598c2e9af3b140c0c94",
+      "spoken_sha256": "cf3c411d079262abd47e942977239847e83562282c479598c2e9af3b140c0c94"
+    },
+    {
+      "key": "gw-yesterday-t05",
+      "path": "assets/audio/sentences/gw-yesterday-t05.ogg",
+      "duration_seconds": 2.08,
+      "bytes": 14571,
+      "sha256": "0cf95efa92d7abdd65c6ba2b0029fc717ce21c2ddc7b6fcbe80a15189d8eb4f5",
+      "text_sha256": "2713b7a0864a138454762ca74f24a03db37be69b4c996eb2f050cb067c6296ac",
+      "spoken_sha256": "2713b7a0864a138454762ca74f24a03db37be69b4c996eb2f050cb067c6296ac"
+    },
+    {
+      "key": "gw-yesterday-t06",
+      "path": "assets/audio/sentences/gw-yesterday-t06.ogg",
+      "duration_seconds": 1.73,
+      "bytes": 12157,
+      "sha256": "25f01b40010e2386181285a9b7dfd0fdc639f26eda63927a104e1da8404a2193",
+      "text_sha256": "aa8a3b67bffe5258d92b31edcb8d6fc10b01d27cb3aa6c6161174e244005004e",
+      "spoken_sha256": "aa8a3b67bffe5258d92b31edcb8d6fc10b01d27cb3aa6c6161174e244005004e"
+    },
+    {
+      "key": "gw-yesterday-t07",
+      "path": "assets/audio/sentences/gw-yesterday-t07.ogg",
+      "duration_seconds": 1.95,
+      "bytes": 14296,
+      "sha256": "aa42ee9ae6562aaf91e564232049a648bf3efd012788c12e0e47db5ba87b90e9",
+      "text_sha256": "1bf9ec7f7fb9919eba3a35a2465fa832010cf0745ea4c3a5ff392891df49d911",
+      "spoken_sha256": "1bf9ec7f7fb9919eba3a35a2465fa832010cf0745ea4c3a5ff392891df49d911"
+    },
+    {
+      "key": "gw-yesterday-t08",
+      "path": "assets/audio/sentences/gw-yesterday-t08.ogg",
+      "duration_seconds": 1.92,
+      "bytes": 13994,
+      "sha256": "0c768408f0237bd6220f8e1bec6235da1e4514b3bccb33b12d85bf7854866c3c",
+      "text_sha256": "43da2bc7756b2ffbb5bd3e42e5b6a86d9ec3ecbba0cc33510e99c547e6e5a10a",
+      "spoken_sha256": "43da2bc7756b2ffbb5bd3e42e5b6a86d9ec3ecbba0cc33510e99c547e6e5a10a"
+    },
+    {
+      "key": "gw-yesterday-t09",
+      "path": "assets/audio/sentences/gw-yesterday-t09.ogg",
+      "duration_seconds": 1.78,
+      "bytes": 12537,
+      "sha256": "49af058f4cca2830a26e573066e4a67cfda439cde7415d8af9e6a804002956c7",
+      "text_sha256": "cd8153e260d1b0081a708d09b0cbb7d302ce9d055ba837fb451df133f5b09e14",
+      "spoken_sha256": "cd8153e260d1b0081a708d09b0cbb7d302ce9d055ba837fb451df133f5b09e14"
+    },
+    {
+      "key": "gw-yesterday-t10",
+      "path": "assets/audio/sentences/gw-yesterday-t10.ogg",
+      "duration_seconds": 1.79,
+      "bytes": 13017,
+      "sha256": "ec8ef678958a54119b4a0aad85da233c1a0411e55ae25ef0fc9d224492e9119f",
+      "text_sha256": "a96d0713be7bb9432306060feec76191fbd46f0467a7e188dd0cc0b12686eaf8",
+      "spoken_sha256": "a96d0713be7bb9432306060feec76191fbd46f0467a7e188dd0cc0b12686eaf8"
+    },
+    {
+      "key": "gw-yesterday-t11",
+      "path": "assets/audio/sentences/gw-yesterday-t11.ogg",
+      "duration_seconds": 2.8,
+      "bytes": 18495,
+      "sha256": "b249906bdc39e6da51063cf0bb6092e13a24226015b5efa320984a016be6a6f2",
+      "text_sha256": "c9ed046814ce6abd43f7802a37f4746ff7f5c1a0fc7469bba059545ff5853958",
+      "spoken_sha256": "c9ed046814ce6abd43f7802a37f4746ff7f5c1a0fc7469bba059545ff5853958"
+    },
+    {
+      "key": "gw-yesterday-t12",
+      "path": "assets/audio/sentences/gw-yesterday-t12.ogg",
+      "duration_seconds": 2.61,
+      "bytes": 17215,
+      "sha256": "db2c3356bf64bf0bb9dcb7c5af092fee0d0597b3e3395076ab49ff8dc791b91a",
+      "text_sha256": "080c3a33a98002b64334b49d7638d561b5550a7330666a6a9d5b15d94ac611d4",
+      "spoken_sha256": "080c3a33a98002b64334b49d7638d561b5550a7330666a6a9d5b15d94ac611d4"
+    },
+    {
+      "key": "gw-yesterday-f01",
+      "path": "assets/audio/sentences/gw-yesterday-f01.ogg",
+      "duration_seconds": 2.53,
+      "bytes": 16650,
+      "sha256": "64dfeeb630072e5365bc6259376eb4d26c5f0fc8a30c6410ef0abc60c58ae8c9",
+      "text_sha256": "1406da41c69f481abaae651079d84589e36271cd8340087ade00a0adcefdadc4",
+      "spoken_sha256": "1406da41c69f481abaae651079d84589e36271cd8340087ade00a0adcefdadc4"
+    },
+    {
+      "key": "gw-yesterday-f02",
+      "path": "assets/audio/sentences/gw-yesterday-f02.ogg",
+      "duration_seconds": 2.59,
+      "bytes": 18197,
+      "sha256": "dd055cebfb30cfe5244e7de28e325294b265931662b14d0ebff2ad2362cebaf9",
+      "text_sha256": "2fa18f79e92bee8e184be545ec805bb81bed5ffdd1cbddda8ffc23fbfa9d4845",
+      "spoken_sha256": "2fa18f79e92bee8e184be545ec805bb81bed5ffdd1cbddda8ffc23fbfa9d4845"
+    },
+    {
+      "key": "gw-yesterday-f03",
+      "path": "assets/audio/sentences/gw-yesterday-f03.ogg",
+      "duration_seconds": 1.73,
+      "bytes": 12295,
+      "sha256": "ec6566f658b7b3aa3c7fa329f16c5eeac1da6491ece643a0e18032722c0dfcfc",
+      "text_sha256": "6e73a4742f6b7ec7be6ca5f0ca9d14f8594ca0f155b23a48e950105a53ad89f8",
+      "spoken_sha256": "6e73a4742f6b7ec7be6ca5f0ca9d14f8594ca0f155b23a48e950105a53ad89f8"
+    },
+    {
+      "key": "gw-yesterday-f04",
+      "path": "assets/audio/sentences/gw-yesterday-f04.ogg",
+      "duration_seconds": 2.29,
+      "bytes": 15398,
+      "sha256": "44bfdc1ed09193d967b4bd9797cfb0820dbd6855cf52d5830afcb2b7377dd3c9",
+      "text_sha256": "5123a432ab952f38aff70c9ad1783a407adbbc09a6735c315e99480e2f8936f1",
+      "spoken_sha256": "5123a432ab952f38aff70c9ad1783a407adbbc09a6735c315e99480e2f8936f1"
+    },
+    {
+      "key": "gw-yesterday-f05",
+      "path": "assets/audio/sentences/gw-yesterday-f05.ogg",
+      "duration_seconds": 1.84,
+      "bytes": 13350,
+      "sha256": "2842a1d1b39b2c365368dfc40ed4426837307a0260842220a256f3bd62af5ffa",
+      "text_sha256": "939464517d88091d185767a8e1cf6e0fda126cabf71cb30a5462025a11997cbb",
+      "spoken_sha256": "939464517d88091d185767a8e1cf6e0fda126cabf71cb30a5462025a11997cbb"
+    },
+    {
+      "key": "gw-yesterday-f06",
+      "path": "assets/audio/sentences/gw-yesterday-f06.ogg",
+      "duration_seconds": 2.0,
+      "bytes": 13464,
+      "sha256": "3913e9f9fc3161d650ef47d016c8bdc46fc64c83985f46df129c3780a8455683",
+      "text_sha256": "c670ea21edea614435fdf4dc7698780b7529e8d49786e31f6ec91392a9320165",
+      "spoken_sha256": "c670ea21edea614435fdf4dc7698780b7529e8d49786e31f6ec91392a9320165"
+    },
+    {
+      "key": "gw-yesterday-f07",
+      "path": "assets/audio/sentences/gw-yesterday-f07.ogg",
+      "duration_seconds": 3.04,
+      "bytes": 18509,
+      "sha256": "c1eed6b44ba07be3f8a8df2b9661b2fd310198bb18ea40b8717472baaa40572d",
+      "text_sha256": "221e24d9be84b3a7d651cced2fa170fba9a70ec2eeccf93c0d79bc8528369333",
+      "spoken_sha256": "221e24d9be84b3a7d651cced2fa170fba9a70ec2eeccf93c0d79bc8528369333"
+    },
+    {
+      "key": "gw-yesterday-f08",
+      "path": "assets/audio/sentences/gw-yesterday-f08.ogg",
+      "duration_seconds": 2.13,
+      "bytes": 14212,
+      "sha256": "7d2c0858222df4e5da4c45bfc35892c5ca5936b5ea9023670ef4a2c01c03ee06",
+      "text_sha256": "db3523289e453585f4f39de23fb41d0653620cea1c23772f07e6cb1e4c4fde3b",
+      "spoken_sha256": "db3523289e453585f4f39de23fb41d0653620cea1c23772f07e6cb1e4c4fde3b"
+    },
+    {
+      "key": "gw-take-and-bring-t01",
+      "path": "assets/audio/sentences/gw-take-and-bring-t01.ogg",
+      "duration_seconds": 2.18,
+      "bytes": 14723,
+      "sha256": "ff3038eaeb6101431275fba68a79db50c5c0d11c616e8c1b0eb3c3682719eef6",
+      "text_sha256": "353e8d9bdf8a27a5504702c09c0edc0b65fb3cc31b3dd3afbba5b763c181f84c",
+      "spoken_sha256": "353e8d9bdf8a27a5504702c09c0edc0b65fb3cc31b3dd3afbba5b763c181f84c"
+    },
+    {
+      "key": "gw-take-and-bring-t02",
+      "path": "assets/audio/sentences/gw-take-and-bring-t02.ogg",
+      "duration_seconds": 2.46,
+      "bytes": 16482,
+      "sha256": "a925e041ab039747a0a72ced771b270fd27c14173c0de4c87789a249e4a5ba8d",
+      "text_sha256": "ce240d7cd8e0e0eed2200f8c6b002163578f0e7a3e05c3a0dc7abf4e45fea4a9",
+      "spoken_sha256": "ce240d7cd8e0e0eed2200f8c6b002163578f0e7a3e05c3a0dc7abf4e45fea4a9"
+    },
+    {
+      "key": "gw-take-and-bring-t03",
+      "path": "assets/audio/sentences/gw-take-and-bring-t03.ogg",
+      "duration_seconds": 2.42,
+      "bytes": 16186,
+      "sha256": "ba91628fbba7bf2a4fa1b7825aad7b17a39c1f427b7a70ac71fc669506b7b1a0",
+      "text_sha256": "083e0792a28f63707a270f3b59f976458e7d1cd7abf178706487401d8f5c960b",
+      "spoken_sha256": "083e0792a28f63707a270f3b59f976458e7d1cd7abf178706487401d8f5c960b"
+    },
+    {
+      "key": "gw-take-and-bring-t04",
+      "path": "assets/audio/sentences/gw-take-and-bring-t04.ogg",
+      "duration_seconds": 1.78,
+      "bytes": 12442,
+      "sha256": "4f6803c8e9381788b9631cd89d094fe52af97576fbaf3bfd0c3fde83c13da840",
+      "text_sha256": "42c2230f246f09d9c00c05314e42975dedc789d37dbb515783c00fe178595686",
+      "spoken_sha256": "42c2230f246f09d9c00c05314e42975dedc789d37dbb515783c00fe178595686"
+    },
+    {
+      "key": "gw-take-and-bring-t05",
+      "path": "assets/audio/sentences/gw-take-and-bring-t05.ogg",
+      "duration_seconds": 2.4,
+      "bytes": 16213,
+      "sha256": "47aab6ef8e4527d7f0a1832695b642c0052b2a825bef72bebb044428cae88d01",
+      "text_sha256": "512ee8a03290ba202d582ea3e12812e44fad90c02e63ed48aae3b4b3f1d918c3",
+      "spoken_sha256": "512ee8a03290ba202d582ea3e12812e44fad90c02e63ed48aae3b4b3f1d918c3"
+    },
+    {
+      "key": "gw-take-and-bring-t06",
+      "path": "assets/audio/sentences/gw-take-and-bring-t06.ogg",
+      "duration_seconds": 2.53,
+      "bytes": 16353,
+      "sha256": "8b3ea69a8cd489d627daa537b5129cb4c14b0a09b11d9a28c10e453f3cc90a74",
+      "text_sha256": "e65f1e182ac339f5e2b767585a1c37212bbf6774ddc312147fdfa4205f0c00c6",
+      "spoken_sha256": "e65f1e182ac339f5e2b767585a1c37212bbf6774ddc312147fdfa4205f0c00c6"
+    },
+    {
+      "key": "gw-take-and-bring-t07",
+      "path": "assets/audio/sentences/gw-take-and-bring-t07.ogg",
+      "duration_seconds": 2.24,
+      "bytes": 15275,
+      "sha256": "da9efc87d994e9ddb0f7e0ff796ff561baa011f6008136790d6d43adb7c631f2",
+      "text_sha256": "93667654f99cee67fd5d50bdbf375dfcd86aa057689ed55182d4a140410b368e",
+      "spoken_sha256": "93667654f99cee67fd5d50bdbf375dfcd86aa057689ed55182d4a140410b368e"
+    },
+    {
+      "key": "gw-take-and-bring-t08",
+      "path": "assets/audio/sentences/gw-take-and-bring-t08.ogg",
+      "duration_seconds": 2.69,
+      "bytes": 18250,
+      "sha256": "a567bc07ba6ae2300e56c44e374802adbfd8e295efbd5f6336cd6159e601d9bd",
+      "text_sha256": "468863733a29d947e8aaeef97a3a093d2cbe65a5e404f2bc4595e16cb852330b",
+      "spoken_sha256": "468863733a29d947e8aaeef97a3a093d2cbe65a5e404f2bc4595e16cb852330b"
+    },
+    {
+      "key": "gw-take-and-bring-t09",
+      "path": "assets/audio/sentences/gw-take-and-bring-t09.ogg",
+      "duration_seconds": 2.29,
+      "bytes": 15027,
+      "sha256": "6085cba02dcfed1b280098eb7371d6a4cf766452e2f5e916b2238c2498118624",
+      "text_sha256": "8e61a8bbcdd86a1a1e1ef55219e49c74046423335497c3191e6bf69eb61ddb19",
+      "spoken_sha256": "8e61a8bbcdd86a1a1e1ef55219e49c74046423335497c3191e6bf69eb61ddb19"
+    },
+    {
+      "key": "gw-take-and-bring-t10",
+      "path": "assets/audio/sentences/gw-take-and-bring-t10.ogg",
+      "duration_seconds": 1.9,
+      "bytes": 14315,
+      "sha256": "da1e0b991fe792a4fa2d8fd4941806b370896fa8df875f5293a5a7897c7c04e9",
+      "text_sha256": "0a0ba573e9b8bec7b8e31528c8b6d25355128c29e1ebee18d1cc7cd0663589d1",
+      "spoken_sha256": "0a0ba573e9b8bec7b8e31528c8b6d25355128c29e1ebee18d1cc7cd0663589d1"
+    },
+    {
+      "key": "gw-take-and-bring-t11",
+      "path": "assets/audio/sentences/gw-take-and-bring-t11.ogg",
+      "duration_seconds": 1.89,
+      "bytes": 12863,
+      "sha256": "47fa443ec6c428f5c43e9713bc2a44cae6a7064a85c3fd43f7371dda2ba5afd7",
+      "text_sha256": "122565a1711864cdb2d3bb19b54ca9269d858520a38a1deaffcd7c69b2d9ef6d",
+      "spoken_sha256": "122565a1711864cdb2d3bb19b54ca9269d858520a38a1deaffcd7c69b2d9ef6d"
+    },
+    {
+      "key": "gw-take-and-bring-t12",
+      "path": "assets/audio/sentences/gw-take-and-bring-t12.ogg",
+      "duration_seconds": 3.31,
+      "bytes": 20959,
+      "sha256": "fbf7f9b21e6b6f0f2416b59f9e07b0798c44d2fb2814d6e79ddcc7c18d80d28e",
+      "text_sha256": "cabf1c836f1ce9529d1223844ba65467df9d5af91a00dc4977c7eabd31c5b717",
+      "spoken_sha256": "cabf1c836f1ce9529d1223844ba65467df9d5af91a00dc4977c7eabd31c5b717"
+    },
+    {
+      "key": "gw-take-and-bring-f01",
+      "path": "assets/audio/sentences/gw-take-and-bring-f01.ogg",
+      "duration_seconds": 2.93,
+      "bytes": 18775,
+      "sha256": "685c1e5211f68c6c328db0c83affaca8a6e6052bfe9a8faa295f1c468235ff8a",
+      "text_sha256": "961b375e270ec418e4a99906ad3077249635e399021ee6d3492eb61c691ae61f",
+      "spoken_sha256": "961b375e270ec418e4a99906ad3077249635e399021ee6d3492eb61c691ae61f"
+    },
+    {
+      "key": "gw-take-and-bring-f02",
+      "path": "assets/audio/sentences/gw-take-and-bring-f02.ogg",
+      "duration_seconds": 1.94,
+      "bytes": 13749,
+      "sha256": "293f7211bfbdd7b3a10ffa392da8f7670dadac51d26519cac7b333b1b79b8339",
+      "text_sha256": "1f0e12c8c8e73ae3252c54b3da7e1d6e3b072c3b1498b45553eea53a55b1cc7a",
+      "spoken_sha256": "1f0e12c8c8e73ae3252c54b3da7e1d6e3b072c3b1498b45553eea53a55b1cc7a"
+    },
+    {
+      "key": "gw-take-and-bring-f03",
+      "path": "assets/audio/sentences/gw-take-and-bring-f03.ogg",
+      "duration_seconds": 1.92,
+      "bytes": 13523,
+      "sha256": "e3ae79fe0bbba99790e4d15e013c215215902c447dbac8ff38c62aa587507cae",
+      "text_sha256": "638800208fcca3167a33bce20c660f4680c711f9734ca0861a62a659edb66ea2",
+      "spoken_sha256": "638800208fcca3167a33bce20c660f4680c711f9734ca0861a62a659edb66ea2"
+    },
+    {
+      "key": "gw-take-and-bring-f04",
+      "path": "assets/audio/sentences/gw-take-and-bring-f04.ogg",
+      "duration_seconds": 2.62,
+      "bytes": 16550,
+      "sha256": "f02e52bcc4629431b90638ebd1603e352d073c99e88ceac3524f2e2975d8f573",
+      "text_sha256": "71b0267071a647c5001607b303f00ba58ddc2cf890674e8a5759a68a182a84f0",
+      "spoken_sha256": "71b0267071a647c5001607b303f00ba58ddc2cf890674e8a5759a68a182a84f0"
+    },
+    {
+      "key": "gw-take-and-bring-f05",
+      "path": "assets/audio/sentences/gw-take-and-bring-f05.ogg",
+      "duration_seconds": 2.08,
+      "bytes": 14323,
+      "sha256": "21e63a5cfc072d9c61d74d03082a4e3cc618bf3c8e9bddfaaccd430de727fcba",
+      "text_sha256": "efecf0bf3f39ef695ae1d94c61a4201bf79fc5b239b4081fef70de274d5c8b1f",
+      "spoken_sha256": "efecf0bf3f39ef695ae1d94c61a4201bf79fc5b239b4081fef70de274d5c8b1f"
+    },
+    {
+      "key": "gw-take-and-bring-f06",
+      "path": "assets/audio/sentences/gw-take-and-bring-f06.ogg",
+      "duration_seconds": 2.93,
+      "bytes": 19358,
+      "sha256": "a9ac4071b1e9a99cc84b2668e34d1ed7e1a6bc2afb85b82c7aa664b1f88d7721",
+      "text_sha256": "4e870aa0cd1355f493c749c70b024f5d9c7ea93b24da79da17fa47ed07b3ba8a",
+      "spoken_sha256": "4e870aa0cd1355f493c749c70b024f5d9c7ea93b24da79da17fa47ed07b3ba8a"
+    },
+    {
+      "key": "gw-take-and-bring-f07",
+      "path": "assets/audio/sentences/gw-take-and-bring-f07.ogg",
+      "duration_seconds": 2.78,
+      "bytes": 17535,
+      "sha256": "1971b639d767863a9f0919629757a4f54fee372f0c90883290639e36e65da52c",
+      "text_sha256": "0d5020aa561e41aa604a1c36182838b39b452ee88c333ec5765b95153c797186",
+      "spoken_sha256": "0d5020aa561e41aa604a1c36182838b39b452ee88c333ec5765b95153c797186"
+    },
+    {
+      "key": "gw-take-and-bring-f08",
+      "path": "assets/audio/sentences/gw-take-and-bring-f08.ogg",
+      "duration_seconds": 2.19,
+      "bytes": 14696,
+      "sha256": "e34693328b7d7632b1870198f69a40d8829b3237d18f9c1a6c74763cdcdafb85",
+      "text_sha256": "73748b905196aa1ddd0a9f7c9999b24d333aafeb37b48b49b6a998d0786e649f",
+      "spoken_sha256": "73748b905196aa1ddd0a9f7c9999b24d333aafeb37b48b49b6a998d0786e649f"
+    },
+    {
+      "key": "gw-must-can-when-t01",
+      "path": "assets/audio/sentences/gw-must-can-when-t01.ogg",
+      "duration_seconds": 2.19,
+      "bytes": 15238,
+      "sha256": "d3f9aef60bd1f19f88091b5e470b127768545d48e1f428c6365c7b4c7978a6a3",
+      "text_sha256": "7550de24654f0c536e07bfaab1e83806bc060de396eb0891135a84ace3a1a26a",
+      "spoken_sha256": "7550de24654f0c536e07bfaab1e83806bc060de396eb0891135a84ace3a1a26a"
+    },
+    {
+      "key": "gw-must-can-when-t02",
+      "path": "assets/audio/sentences/gw-must-can-when-t02.ogg",
+      "duration_seconds": 2.24,
+      "bytes": 15439,
+      "sha256": "f78766624ba35dff0346696479e91b998ba13877706d843059b2e536c2114fb9",
+      "text_sha256": "04a756c0f68fcf5f149699e77a755dc13c761f95878f75955560729d9f1753e4",
+      "spoken_sha256": "04a756c0f68fcf5f149699e77a755dc13c761f95878f75955560729d9f1753e4"
+    },
+    {
+      "key": "gw-must-can-when-t03",
+      "path": "assets/audio/sentences/gw-must-can-when-t03.ogg",
+      "duration_seconds": 2.38,
+      "bytes": 15842,
+      "sha256": "fc472b862cf8eda708b9152cc1bd6d25ce727c014c48587f50bb2c3aec76d48f",
+      "text_sha256": "c98bf92438c8980390e637b68a78b45560f90008a191eba8b2a3ca8b79c8230a",
+      "spoken_sha256": "c98bf92438c8980390e637b68a78b45560f90008a191eba8b2a3ca8b79c8230a"
+    },
+    {
+      "key": "gw-must-can-when-t04",
+      "path": "assets/audio/sentences/gw-must-can-when-t04.ogg",
+      "duration_seconds": 2.83,
+      "bytes": 17809,
+      "sha256": "3831abaab769f4bccbba82ec161efa2e01ff8d34c84720851721e13d45c8666c",
+      "text_sha256": "cc6a432b41a5e9b9da1df8131320203a5638c09797b610e39f8077506405cca5",
+      "spoken_sha256": "cc6a432b41a5e9b9da1df8131320203a5638c09797b610e39f8077506405cca5"
+    },
+    {
+      "key": "gw-must-can-when-t05",
+      "path": "assets/audio/sentences/gw-must-can-when-t05.ogg",
+      "duration_seconds": 1.97,
+      "bytes": 14425,
+      "sha256": "949362e3ffb46c3e15107be175b34c6284af431f236a38cc2bc87a5910487c84",
+      "text_sha256": "e5775f456d9d739aec3a0a61c7b06330eafbaaa156cf98e0ae83f906ecf1756e",
+      "spoken_sha256": "e5775f456d9d739aec3a0a61c7b06330eafbaaa156cf98e0ae83f906ecf1756e"
+    },
+    {
+      "key": "gw-must-can-when-t06",
+      "path": "assets/audio/sentences/gw-must-can-when-t06.ogg",
+      "duration_seconds": 2.03,
+      "bytes": 14564,
+      "sha256": "43b7678075d2b5c7a8bd98956087e9bca24cef74af99c997463688423588a6c3",
+      "text_sha256": "f2c6296304c1d88038ef2a38ae61036e4d402a4db0378e414b8c3e87701ad0bb",
+      "spoken_sha256": "f2c6296304c1d88038ef2a38ae61036e4d402a4db0378e414b8c3e87701ad0bb"
+    },
+    {
+      "key": "gw-must-can-when-t07",
+      "path": "assets/audio/sentences/gw-must-can-when-t07.ogg",
+      "duration_seconds": 2.16,
+      "bytes": 15007,
+      "sha256": "7a9936f8343dd5c2079ad61926a0dd5b32ba51b87f6a20801b3ddb2cf22d1e25",
+      "text_sha256": "7dffeda7681133e23ce82f7fb9846177458b8bbe3288047b0d88aa303b3d745a",
+      "spoken_sha256": "7dffeda7681133e23ce82f7fb9846177458b8bbe3288047b0d88aa303b3d745a"
+    },
+    {
+      "key": "gw-must-can-when-t08",
+      "path": "assets/audio/sentences/gw-must-can-when-t08.ogg",
+      "duration_seconds": 2.26,
+      "bytes": 16054,
+      "sha256": "5fdabc3a9c9a9a79cb6b7c924de53e969b9999b9579f2e6d98fc01342f04e0dc",
+      "text_sha256": "62e11bc5012d06d586fa9a4d49b2df4f1f1e48a2ffdfe82ff67310ce0f133349",
+      "spoken_sha256": "62e11bc5012d06d586fa9a4d49b2df4f1f1e48a2ffdfe82ff67310ce0f133349"
+    },
+    {
+      "key": "gw-must-can-when-t09",
+      "path": "assets/audio/sentences/gw-must-can-when-t09.ogg",
+      "duration_seconds": 2.42,
+      "bytes": 17024,
+      "sha256": "beb46224d56c3f1822305f65b27dd90fe4b1c60cba35268365be163f2930f3f3",
+      "text_sha256": "640b08337772519b38b5fc96faeb0c0946838a9826d5f08ac27360051634a99f",
+      "spoken_sha256": "640b08337772519b38b5fc96faeb0c0946838a9826d5f08ac27360051634a99f"
+    },
+    {
+      "key": "gw-must-can-when-t10",
+      "path": "assets/audio/sentences/gw-must-can-when-t10.ogg",
+      "duration_seconds": 2.4,
+      "bytes": 16206,
+      "sha256": "31bf33410a832478e22289ed6b91cd83f51a93fb75dca2f45c71b34502b65ff0",
+      "text_sha256": "f9934d61d86865bc61880a56f5ec9d911af6d8e5dc4a8c6352d9fd32dcd5232d",
+      "spoken_sha256": "f9934d61d86865bc61880a56f5ec9d911af6d8e5dc4a8c6352d9fd32dcd5232d"
+    },
+    {
+      "key": "gw-must-can-when-t11",
+      "path": "assets/audio/sentences/gw-must-can-when-t11.ogg",
+      "duration_seconds": 1.76,
+      "bytes": 12390,
+      "sha256": "daecf39ea0c634bf096cbd363980f3bfd2c30dbce43f674d8346503b072e22e6",
+      "text_sha256": "8303a116284128b641a5fc199ba318a7439082971e583c906da1c93fdd191929",
+      "spoken_sha256": "8303a116284128b641a5fc199ba318a7439082971e583c906da1c93fdd191929"
+    },
+    {
+      "key": "gw-must-can-when-t12",
+      "path": "assets/audio/sentences/gw-must-can-when-t12.ogg",
+      "duration_seconds": 2.24,
+      "bytes": 15373,
+      "sha256": "3bbd88cec3dc4ed493c2c85bfc359a1c25b8b6d47fb0e8ddefe7908277feef9f",
+      "text_sha256": "3103a4f1aa177b8eceb079c75ac2d6a97f2acb885106fd2d96be585b021edab1",
+      "spoken_sha256": "3103a4f1aa177b8eceb079c75ac2d6a97f2acb885106fd2d96be585b021edab1"
+    },
+    {
+      "key": "gw-must-can-when-f01",
+      "path": "assets/audio/sentences/gw-must-can-when-f01.ogg",
+      "duration_seconds": 2.9,
+      "bytes": 18032,
+      "sha256": "c994eb10ce497836577595db087865230593f90d8e7281e44445040ec1bed334",
+      "text_sha256": "52724356e10ef6c0bf06c4ed288406ac0587c0fa69603ce19ace877c5242662f",
+      "spoken_sha256": "52724356e10ef6c0bf06c4ed288406ac0587c0fa69603ce19ace877c5242662f"
+    },
+    {
+      "key": "gw-must-can-when-f02",
+      "path": "assets/audio/sentences/gw-must-can-when-f02.ogg",
+      "duration_seconds": 2.03,
+      "bytes": 14511,
+      "sha256": "98d9b6defb14bedbdaf077b83f24930f5eb4618f4f2e56b3d71276b40aae3621",
+      "text_sha256": "26a287d816206c6acccc9c3259cec26001f40ef4bcbdb3d1b0af9fea701bb031",
+      "spoken_sha256": "26a287d816206c6acccc9c3259cec26001f40ef4bcbdb3d1b0af9fea701bb031"
+    },
+    {
+      "key": "gw-must-can-when-f03",
+      "path": "assets/audio/sentences/gw-must-can-when-f03.ogg",
+      "duration_seconds": 2.34,
+      "bytes": 15527,
+      "sha256": "869ef0d1244267b4bc5739538d90578e40a7a76a1a7a5aeb09dc1f7109f8e25e",
+      "text_sha256": "eeb9885b1b2ab442b892e2d13997adeced2b875ac89d00ed4aaf46014a98b921",
+      "spoken_sha256": "eeb9885b1b2ab442b892e2d13997adeced2b875ac89d00ed4aaf46014a98b921"
+    },
+    {
+      "key": "gw-must-can-when-f04",
+      "path": "assets/audio/sentences/gw-must-can-when-f04.ogg",
+      "duration_seconds": 2.51,
+      "bytes": 16785,
+      "sha256": "fdd279d4ee49697916832d3e78b5f0e63dedbc8cb26a79bdb6490204964510c7",
+      "text_sha256": "f434eae4251df83c4d8e9075423384d85bf4e59a900547fdffe8f78808898b26",
+      "spoken_sha256": "f434eae4251df83c4d8e9075423384d85bf4e59a900547fdffe8f78808898b26"
+    },
+    {
+      "key": "gw-must-can-when-f05",
+      "path": "assets/audio/sentences/gw-must-can-when-f05.ogg",
+      "duration_seconds": 2.64,
+      "bytes": 17434,
+      "sha256": "a14fd187658a3f8ca37846a3b1a7ae068a84196ae111de36d6ea68c58266f796",
+      "text_sha256": "4b6fdfe57135454d018ed5bfc88fd202a9de415bdf03238eba8c2034aee56548",
+      "spoken_sha256": "4b6fdfe57135454d018ed5bfc88fd202a9de415bdf03238eba8c2034aee56548"
+    },
+    {
+      "key": "gw-must-can-when-f06",
+      "path": "assets/audio/sentences/gw-must-can-when-f06.ogg",
+      "duration_seconds": 2.78,
+      "bytes": 18793,
+      "sha256": "1dcfd1e5439bb4bef71573bebbb2e90e2565794b53297d989b63be9991ab72b5",
+      "text_sha256": "32a62846bbd7d5009e9303c8f10aa5ad11afcffce68bb89bf9e1fb05b91e0137",
+      "spoken_sha256": "32a62846bbd7d5009e9303c8f10aa5ad11afcffce68bb89bf9e1fb05b91e0137"
+    },
+    {
+      "key": "gw-must-can-when-f07",
+      "path": "assets/audio/sentences/gw-must-can-when-f07.ogg",
+      "duration_seconds": 2.11,
+      "bytes": 13714,
+      "sha256": "7b0b9b299c0729d2f500c88f5233536b8c2d476ff077e118f6c91f12d147461c",
+      "text_sha256": "0705467b34ce5f23b0153ec97b711f04def5ec7a8cc8521974b5a3e48251b932",
+      "spoken_sha256": "0705467b34ce5f23b0153ec97b711f04def5ec7a8cc8521974b5a3e48251b932"
+    },
+    {
+      "key": "gw-must-can-when-f08",
+      "path": "assets/audio/sentences/gw-must-can-when-f08.ogg",
+      "duration_seconds": 2.29,
+      "bytes": 15262,
+      "sha256": "1b5679f6a2d9d8daa7a75f4b5e6ed392dd110437912a64261c6c729766b2d91d",
+      "text_sha256": "51404638cfd5634fac9ac27d4fed33f894f902c280c6e22e4ddbe09637c53321",
+      "spoken_sha256": "51404638cfd5634fac9ac27d4fed33f894f902c280c6e22e4ddbe09637c53321"
+    },
+    {
+      "key": "gw-been-and-done-t01",
+      "path": "assets/audio/sentences/gw-been-and-done-t01.ogg",
+      "duration_seconds": 2.88,
+      "bytes": 19087,
+      "sha256": "a45bcabec5a89ab18b7c565b1ef3dac418d3e09eaedc4b01cf508591aab98d3e",
+      "text_sha256": "edd54cc39922dd60d6d4b90a98815fe4e5517bcbf4b8d3b3e6cadf49b5ca4002",
+      "spoken_sha256": "edd54cc39922dd60d6d4b90a98815fe4e5517bcbf4b8d3b3e6cadf49b5ca4002"
+    },
+    {
+      "key": "gw-been-and-done-t02",
+      "path": "assets/audio/sentences/gw-been-and-done-t02.ogg",
+      "duration_seconds": 2.05,
+      "bytes": 14048,
+      "sha256": "55ecdd00378b168f63f6dcd898bb73b6be6de9d4701d89e35de94835474d74af",
+      "text_sha256": "a1424efb994b021d972d2c4baa5ea51201f121334e47eee7ee9225e1bef9dc3e",
+      "spoken_sha256": "a1424efb994b021d972d2c4baa5ea51201f121334e47eee7ee9225e1bef9dc3e"
+    },
+    {
+      "key": "gw-been-and-done-t03",
+      "path": "assets/audio/sentences/gw-been-and-done-t03.ogg",
+      "duration_seconds": 2.78,
+      "bytes": 19025,
+      "sha256": "7e7f9961baaae7daa3516486d23e8175bd909d764498041d57dcd4235eef537e",
+      "text_sha256": "cd10d79576067d2812c0f540ea5dd14b1a4703c897a7314d8891b12ae2b58231",
+      "spoken_sha256": "cd10d79576067d2812c0f540ea5dd14b1a4703c897a7314d8891b12ae2b58231"
+    },
+    {
+      "key": "gw-been-and-done-t04",
+      "path": "assets/audio/sentences/gw-been-and-done-t04.ogg",
+      "duration_seconds": 3.26,
+      "bytes": 19834,
+      "sha256": "b8c8dd9ff41d72993d8542c535b789b73f5e40e9608a9e2fdbc6fbc5f57123df",
+      "text_sha256": "5deed00489788b63d8aec6ed6c1331f47e3f25261fd0ceba681577259da6b7ba",
+      "spoken_sha256": "5deed00489788b63d8aec6ed6c1331f47e3f25261fd0ceba681577259da6b7ba"
+    },
+    {
+      "key": "gw-been-and-done-t05",
+      "path": "assets/audio/sentences/gw-been-and-done-t05.ogg",
+      "duration_seconds": 2.48,
+      "bytes": 16438,
+      "sha256": "9563551cf7ae8f6bfe53985c9778b48fac31d18257f9adfdb82177d00a47a7ec",
+      "text_sha256": "66fdb75319958dc264e82d229a4d62936159a6051125162868ce8ef6489ff924",
+      "spoken_sha256": "66fdb75319958dc264e82d229a4d62936159a6051125162868ce8ef6489ff924"
+    },
+    {
+      "key": "gw-been-and-done-t06",
+      "path": "assets/audio/sentences/gw-been-and-done-t06.ogg",
+      "duration_seconds": 2.61,
+      "bytes": 18022,
+      "sha256": "55cb50ed7b6d38055c149beca2bc797dd53dfccf76a976538ece98f9a963cd86",
+      "text_sha256": "789d0ac9624017184fe3084341f3ab93c2b3e889add280c2b1aaeb84eb6a1948",
+      "spoken_sha256": "789d0ac9624017184fe3084341f3ab93c2b3e889add280c2b1aaeb84eb6a1948"
+    },
+    {
+      "key": "gw-been-and-done-t07",
+      "path": "assets/audio/sentences/gw-been-and-done-t07.ogg",
+      "duration_seconds": 2.26,
+      "bytes": 14946,
+      "sha256": "b0332f09b8ec5a67d644ab9ce9de7aec8c042ff5d77a78cd8c1bfa46c535e5b9",
+      "text_sha256": "334d5f4855f4153d0d78106676b5cb68dbf97bc099d0fc9ebab62f3f4cccc079",
+      "spoken_sha256": "334d5f4855f4153d0d78106676b5cb68dbf97bc099d0fc9ebab62f3f4cccc079"
+    },
+    {
+      "key": "gw-been-and-done-t08",
+      "path": "assets/audio/sentences/gw-been-and-done-t08.ogg",
+      "duration_seconds": 2.74,
+      "bytes": 17994,
+      "sha256": "bae180d653959774dac997175394afb4bf4be25a14ff8ccbfe19691727da8bd5",
+      "text_sha256": "8e12694c38950e31965213620ea05e798c68d0672b5969e6039bf84e44b7b6f0",
+      "spoken_sha256": "8e12694c38950e31965213620ea05e798c68d0672b5969e6039bf84e44b7b6f0"
+    },
+    {
+      "key": "gw-been-and-done-t09",
+      "path": "assets/audio/sentences/gw-been-and-done-t09.ogg",
+      "duration_seconds": 2.3,
+      "bytes": 15455,
+      "sha256": "1ec3373af0d7dfc9232619b2219a484a9a6085a7da6afb340dc291593c5b4910",
+      "text_sha256": "10fa324b3312febc118df6ebe2bcdf3adefd7a2e377a1e9fc1de566643b25208",
+      "spoken_sha256": "10fa324b3312febc118df6ebe2bcdf3adefd7a2e377a1e9fc1de566643b25208"
+    },
+    {
+      "key": "gw-been-and-done-t10",
+      "path": "assets/audio/sentences/gw-been-and-done-t10.ogg",
+      "duration_seconds": 2.22,
+      "bytes": 15215,
+      "sha256": "a2e91db52976fdbfe540f871e6d5b31418ae48d58d99de6c3e7cdb25201dc061",
+      "text_sha256": "7b24511da79e739558f1ac5c463577c3e77eff6f3d1359dd0261012a3d310b8b",
+      "spoken_sha256": "7b24511da79e739558f1ac5c463577c3e77eff6f3d1359dd0261012a3d310b8b"
+    },
+    {
+      "key": "gw-been-and-done-t11",
+      "path": "assets/audio/sentences/gw-been-and-done-t11.ogg",
+      "duration_seconds": 2.4,
+      "bytes": 16739,
+      "sha256": "b51dd550ba64648197a267e76d422b84cd909801d21a79877c6cfac6f88b4047",
+      "text_sha256": "ef7ad1d422ae6501df4e4e7ae38bbdfa8074ae0ef13171fcaf0ae33c165e05d4",
+      "spoken_sha256": "ef7ad1d422ae6501df4e4e7ae38bbdfa8074ae0ef13171fcaf0ae33c165e05d4"
+    },
+    {
+      "key": "gw-been-and-done-t12",
+      "path": "assets/audio/sentences/gw-been-and-done-t12.ogg",
+      "duration_seconds": 2.11,
+      "bytes": 14774,
+      "sha256": "7456dc6e9e84211099e1363beb42d061cfc54fa7f738880c033357e2152372f4",
+      "text_sha256": "41c4035d0870b3e0706fd84b6c86fada1280042c76ffe19b1d72a694375e155c",
+      "spoken_sha256": "41c4035d0870b3e0706fd84b6c86fada1280042c76ffe19b1d72a694375e155c"
+    },
+    {
+      "key": "gw-been-and-done-f01",
+      "path": "assets/audio/sentences/gw-been-and-done-f01.ogg",
+      "duration_seconds": 2.48,
+      "bytes": 16925,
+      "sha256": "01b1f13db797f1fc671d56b3b5433579e91deac4ccf0cbbdb5e5937448b5a02b",
+      "text_sha256": "0d6d32398eeb23340850826eb195d663f31f9e3486f85d91cc5280c25a397ff8",
+      "spoken_sha256": "0d6d32398eeb23340850826eb195d663f31f9e3486f85d91cc5280c25a397ff8"
+    },
+    {
+      "key": "gw-been-and-done-f02",
+      "path": "assets/audio/sentences/gw-been-and-done-f02.ogg",
+      "duration_seconds": 1.76,
+      "bytes": 12855,
+      "sha256": "b8cdcdc6714e3da01d517981a9b63789e41e5072d716636e2d213e269bfe48c3",
+      "text_sha256": "84644994b948eba9597a2aa6654f6347f73001519ea32bc1ed10ed0d91bc4c48",
+      "spoken_sha256": "84644994b948eba9597a2aa6654f6347f73001519ea32bc1ed10ed0d91bc4c48"
+    },
+    {
+      "key": "gw-been-and-done-f03",
+      "path": "assets/audio/sentences/gw-been-and-done-f03.ogg",
+      "duration_seconds": 2.99,
+      "bytes": 19109,
+      "sha256": "9ffa6c3ff371cd974f4ac0409663deeadebd8921a3c379ba8e7f68dab6747158",
+      "text_sha256": "ab26ee66f7254b4996b57f4d3895fa808a463e45f9b22b79e48a3e2c46f8726f",
+      "spoken_sha256": "ab26ee66f7254b4996b57f4d3895fa808a463e45f9b22b79e48a3e2c46f8726f"
+    },
+    {
+      "key": "gw-been-and-done-f04",
+      "path": "assets/audio/sentences/gw-been-and-done-f04.ogg",
+      "duration_seconds": 1.89,
+      "bytes": 13244,
+      "sha256": "398d77f756d413b84ea3667f867d81a957bc22e458904f06a7b8b5e01cf0dc07",
+      "text_sha256": "999724fcee44d89f391f38499533b3f9d60fed09e8b86f63ef96b47bf432d67b",
+      "spoken_sha256": "999724fcee44d89f391f38499533b3f9d60fed09e8b86f63ef96b47bf432d67b"
+    },
+    {
+      "key": "gw-been-and-done-f05",
+      "path": "assets/audio/sentences/gw-been-and-done-f05.ogg",
+      "duration_seconds": 2.62,
+      "bytes": 17575,
+      "sha256": "fa28e8b4424b70f6b8bf2c661649d86b62fdb5c626f3cc260ba22d3d6ed8c5c2",
+      "text_sha256": "368f945b2fe413f2d463ce486b8ba05c609caa367e9f8487713b13e55116125f",
+      "spoken_sha256": "368f945b2fe413f2d463ce486b8ba05c609caa367e9f8487713b13e55116125f"
+    },
+    {
+      "key": "gw-been-and-done-f06",
+      "path": "assets/audio/sentences/gw-been-and-done-f06.ogg",
+      "duration_seconds": 3.09,
+      "bytes": 19675,
+      "sha256": "db7b0186cd9df653f38ffcb415729885f7af8e362a90c03a99f48cf42228a06d",
+      "text_sha256": "11b5ed701d7237fc68d5d0da8e056a569db5df498210d543885184b01697ba0c",
+      "spoken_sha256": "11b5ed701d7237fc68d5d0da8e056a569db5df498210d543885184b01697ba0c"
+    },
+    {
+      "key": "gw-been-and-done-f07",
+      "path": "assets/audio/sentences/gw-been-and-done-f07.ogg",
+      "duration_seconds": 2.4,
+      "bytes": 15860,
+      "sha256": "b2f6db03a68e11c3d64b831a8f68c747dda50d1e05c3ece1eebffab291e27991",
+      "text_sha256": "39e3bc8dc56c16e9a25276fd57ca889ae7fd5d95b769ebe274caab9bfc06bfc2",
+      "spoken_sha256": "39e3bc8dc56c16e9a25276fd57ca889ae7fd5d95b769ebe274caab9bfc06bfc2"
+    },
+    {
+      "key": "gw-been-and-done-f08",
+      "path": "assets/audio/sentences/gw-been-and-done-f08.ogg",
+      "duration_seconds": 3.18,
+      "bytes": 20250,
+      "sha256": "926fae1173329479e9135e542069da03bffdb7449250e890e445d438e969d6fd",
+      "text_sha256": "834728b86a977ff8fc34378f0552220b1949bbf91db557ede591e70cef5ef755",
+      "spoken_sha256": "834728b86a977ff8fc34378f0552220b1949bbf91db557ede591e70cef5ef755"
+    },
+    {
+      "key": "gw-like-and-go-t01",
+      "path": "assets/audio/sentences/gw-like-and-go-t01.ogg",
+      "duration_seconds": 2.75,
+      "bytes": 17717,
+      "sha256": "79a67f664a40b111d1ad315bd2b3aecc28fe8fe14f4d54dda035e31bd733339a",
+      "text_sha256": "504580e35bee170e8dccd5bfff44a7d44655178c38677acc342238c59b24a721",
+      "spoken_sha256": "504580e35bee170e8dccd5bfff44a7d44655178c38677acc342238c59b24a721"
+    },
+    {
+      "key": "gw-like-and-go-t02",
+      "path": "assets/audio/sentences/gw-like-and-go-t02.ogg",
+      "duration_seconds": 2.35,
+      "bytes": 15904,
+      "sha256": "a61330d0fcab874c9be25fa3bbefb8da14d3c0a876c7aaa07540056d5a4e4171",
+      "text_sha256": "38b0610281c002809919558080280e4ce7c59ee2ba3c8d69e45489be6e3628b6",
+      "spoken_sha256": "38b0610281c002809919558080280e4ce7c59ee2ba3c8d69e45489be6e3628b6"
+    },
+    {
+      "key": "gw-like-and-go-t03",
+      "path": "assets/audio/sentences/gw-like-and-go-t03.ogg",
+      "duration_seconds": 2.4,
+      "bytes": 16216,
+      "sha256": "a82fddddc0041ebad91a15f890eca8e127773159bac2f07ccaf1840158a7f2b6",
+      "text_sha256": "741ed59d570e88c44ed4b28ed36c7857925920c472cf596aefc515d98191bb01",
+      "spoken_sha256": "741ed59d570e88c44ed4b28ed36c7857925920c472cf596aefc515d98191bb01"
+    },
+    {
+      "key": "gw-like-and-go-t04",
+      "path": "assets/audio/sentences/gw-like-and-go-t04.ogg",
+      "duration_seconds": 2.37,
+      "bytes": 15095,
+      "sha256": "7232fc5381c3e68070ce51c1811fd7bbb428814b7ffe4ef02cc3fb18d54ae97e",
+      "text_sha256": "1c8b98241221694a6a46c16ef8432e3736f3f3a6233f892bcf6c4d62ea5cfaea",
+      "spoken_sha256": "1c8b98241221694a6a46c16ef8432e3736f3f3a6233f892bcf6c4d62ea5cfaea"
+    },
+    {
+      "key": "gw-like-and-go-t05",
+      "path": "assets/audio/sentences/gw-like-and-go-t05.ogg",
+      "duration_seconds": 2.05,
+      "bytes": 13353,
+      "sha256": "66f30ccec6cb026e190238f8c07d423a1c49e9702256c8b04e2c652d91c1f11c",
+      "text_sha256": "61c10ef39ba126d9a05d7ff43ded5d4aa83de559cacd45b86b7751f75cab1333",
+      "spoken_sha256": "61c10ef39ba126d9a05d7ff43ded5d4aa83de559cacd45b86b7751f75cab1333"
+    },
+    {
+      "key": "gw-like-and-go-t06",
+      "path": "assets/audio/sentences/gw-like-and-go-t06.ogg",
+      "duration_seconds": 1.94,
+      "bytes": 13801,
+      "sha256": "0196887feb179cad148f4ab81e74d37b40f89382b504fdf445fda8b399f25be7",
+      "text_sha256": "9835095f82e849d53cb0cc4d592de5b82bfc468086e5ff072d08bcf679438c83",
+      "spoken_sha256": "9835095f82e849d53cb0cc4d592de5b82bfc468086e5ff072d08bcf679438c83"
+    },
+    {
+      "key": "gw-like-and-go-t07",
+      "path": "assets/audio/sentences/gw-like-and-go-t07.ogg",
+      "duration_seconds": 2.21,
+      "bytes": 14681,
+      "sha256": "38a37661ad2364dca069e79d21452e887897b65499f9019baf4a4ebfc93c14a0",
+      "text_sha256": "aa411cdc0c53a4a52ffa7be581896644fb997febeec7600921816dfe1d2502c9",
+      "spoken_sha256": "aa411cdc0c53a4a52ffa7be581896644fb997febeec7600921816dfe1d2502c9"
+    },
+    {
+      "key": "gw-like-and-go-t08",
+      "path": "assets/audio/sentences/gw-like-and-go-t08.ogg",
+      "duration_seconds": 2.37,
+      "bytes": 15705,
+      "sha256": "2dd996366d7ef872d2dd5f3c6b8cd9215a0c028a06eb7d0b591d66a048d68efe",
+      "text_sha256": "5a6732daa53ee8f2c4e3957c7f81ea9c468a31821b16707503c3c1582b57b744",
+      "spoken_sha256": "5a6732daa53ee8f2c4e3957c7f81ea9c468a31821b16707503c3c1582b57b744"
+    },
+    {
+      "key": "gw-like-and-go-t09",
+      "path": "assets/audio/sentences/gw-like-and-go-t09.ogg",
+      "duration_seconds": 2.14,
+      "bytes": 14739,
+      "sha256": "d681f76b7773fe6863bf38d115d52a5cdf954d933e80f5fa43b2e1c1dce48717",
+      "text_sha256": "09473576d3015c76d5092180e29b019df3e19084a92595da54bee2d5198d9f5c",
+      "spoken_sha256": "09473576d3015c76d5092180e29b019df3e19084a92595da54bee2d5198d9f5c"
+    },
+    {
+      "key": "gw-like-and-go-t10",
+      "path": "assets/audio/sentences/gw-like-and-go-t10.ogg",
+      "duration_seconds": 2.86,
+      "bytes": 18377,
+      "sha256": "23dcf236b57fe82f75d2ae209a93a2aba9a63038c09ee33ea6248fc9f9130bf6",
+      "text_sha256": "a8070bb33d50cf0d0092d499619f09d99e5a468e3fb5897a6ccc00f5604a9cb0",
+      "spoken_sha256": "a8070bb33d50cf0d0092d499619f09d99e5a468e3fb5897a6ccc00f5604a9cb0"
+    },
+    {
+      "key": "gw-like-and-go-t11",
+      "path": "assets/audio/sentences/gw-like-and-go-t11.ogg",
+      "duration_seconds": 2.8,
+      "bytes": 19279,
+      "sha256": "aad4616f3b73ac6e36ee033e6e629d2562f9e8188e055d197fcf752ae221416b",
+      "text_sha256": "ffc4b72bc279f5156d600c14722f0dc8a7569333ceca4e443fd455c6152cb8df",
+      "spoken_sha256": "ffc4b72bc279f5156d600c14722f0dc8a7569333ceca4e443fd455c6152cb8df"
+    },
+    {
+      "key": "gw-like-and-go-t12",
+      "path": "assets/audio/sentences/gw-like-and-go-t12.ogg",
+      "duration_seconds": 2.34,
+      "bytes": 15422,
+      "sha256": "9c78883e6120a2c80de509697a06e965933807008fa1d1850f9c8ef719b64550",
+      "text_sha256": "2c6403b6b5e8b56fe768ba2f84c6fcb8dd8f5fd6fd41a826bc78d88cfb454635",
+      "spoken_sha256": "2c6403b6b5e8b56fe768ba2f84c6fcb8dd8f5fd6fd41a826bc78d88cfb454635"
+    },
+    {
+      "key": "gw-like-and-go-f01",
+      "path": "assets/audio/sentences/gw-like-and-go-f01.ogg",
+      "duration_seconds": 2.11,
+      "bytes": 14162,
+      "sha256": "b510122c2773e66296f8d851780054542676420ef5484feb80a2ce32536f5599",
+      "text_sha256": "46efb828ad20c97506c920f459b41b7b8866827ffd5a43671fb8c3650d6e4678",
+      "spoken_sha256": "46efb828ad20c97506c920f459b41b7b8866827ffd5a43671fb8c3650d6e4678"
+    },
+    {
+      "key": "gw-like-and-go-f02",
+      "path": "assets/audio/sentences/gw-like-and-go-f02.ogg",
+      "duration_seconds": 2.26,
+      "bytes": 16508,
+      "sha256": "191a71e76b9171949011a660aae2477efe9d7f982b575c145e80722039807b41",
+      "text_sha256": "9379258612ce021e5d403e6ca5381e5b314daf64d80184846dfb22b16d7251fb",
+      "spoken_sha256": "9379258612ce021e5d403e6ca5381e5b314daf64d80184846dfb22b16d7251fb"
+    },
+    {
+      "key": "gw-like-and-go-f03",
+      "path": "assets/audio/sentences/gw-like-and-go-f03.ogg",
+      "duration_seconds": 2.22,
+      "bytes": 14537,
+      "sha256": "dd809303a876d243b90d8a8541bf0fb419d7ad102c662940122fa01299359182",
+      "text_sha256": "5a71136b0af3d8e375fc7dd22a3a9c36ff5bc5a067d4645c26bd85258669324a",
+      "spoken_sha256": "5a71136b0af3d8e375fc7dd22a3a9c36ff5bc5a067d4645c26bd85258669324a"
+    },
+    {
+      "key": "gw-like-and-go-f04",
+      "path": "assets/audio/sentences/gw-like-and-go-f04.ogg",
+      "duration_seconds": 2.4,
+      "bytes": 16186,
+      "sha256": "33394c5cae63bf6b94847c0156acd67640e85cdbcbe3ec4c380643456eaa7b7a",
+      "text_sha256": "b476ba9f47535690ce43ae3449eb3832ef1c655250919caa0175f983fd801c76",
+      "spoken_sha256": "b476ba9f47535690ce43ae3449eb3832ef1c655250919caa0175f983fd801c76"
+    },
+    {
+      "key": "gw-like-and-go-f05",
+      "path": "assets/audio/sentences/gw-like-and-go-f05.ogg",
+      "duration_seconds": 1.76,
+      "bytes": 12542,
+      "sha256": "3698b0d3a6edc35e672fa3fbdbcde9f0dc5f2f76250c353c356f3968eb17554d",
+      "text_sha256": "866d3288a34a9126713592daf8742c654ba32fafd26746a2953983fd7968891e",
+      "spoken_sha256": "866d3288a34a9126713592daf8742c654ba32fafd26746a2953983fd7968891e"
+    },
+    {
+      "key": "gw-like-and-go-f06",
+      "path": "assets/audio/sentences/gw-like-and-go-f06.ogg",
+      "duration_seconds": 2.45,
+      "bytes": 15945,
+      "sha256": "b15fc9eb111b6e39dd07f1fc0aadc3158b65e6a2097ba3684ddaa304e6d588b8",
+      "text_sha256": "7e8f9c2339d7e57e1716e131338421a0346349af862ba565e4a8f74f1da46187",
+      "spoken_sha256": "7e8f9c2339d7e57e1716e131338421a0346349af862ba565e4a8f74f1da46187"
+    },
+    {
+      "key": "gw-like-and-go-f07",
+      "path": "assets/audio/sentences/gw-like-and-go-f07.ogg",
+      "duration_seconds": 2.35,
+      "bytes": 16383,
+      "sha256": "cbd0a0ad4d0c9bfff2175773b983207cf42c3d216cbaea80ee2c6c7186145c2a",
+      "text_sha256": "6a9dfbdb28aa9047915f45f256afd09de666d2406e2a0f0cd6d6aea8faa8d3cd",
+      "spoken_sha256": "6a9dfbdb28aa9047915f45f256afd09de666d2406e2a0f0cd6d6aea8faa8d3cd"
+    },
+    {
+      "key": "gw-like-and-go-f08",
+      "path": "assets/audio/sentences/gw-like-and-go-f08.ogg",
+      "duration_seconds": 2.1,
+      "bytes": 15146,
+      "sha256": "4d50308f1090fa5af0f710054d9f8df34291d03a2f58699c56150e9acfb68bdf",
+      "text_sha256": "09921d2fe1decb5db3b205ffc9745833c91772f0803c5292022bdf0f8b7f9e34",
+      "spoken_sha256": "09921d2fe1decb5db3b205ffc9745833c91772f0803c5292022bdf0f8b7f9e34"
+    },
+    {
+      "key": "gw-politely-compare-t01",
+      "path": "assets/audio/sentences/gw-politely-compare-t01.ogg",
+      "duration_seconds": 2.29,
+      "bytes": 14814,
+      "sha256": "0008aba691f2d40d4266d4c588fd54aac9d3f12d2fea812f2881ead4b1670c67",
+      "text_sha256": "0867c97979f81b953f5cc44c3709af7b59acb3f41c525d1afbd6d5f613e7d30a",
+      "spoken_sha256": "0867c97979f81b953f5cc44c3709af7b59acb3f41c525d1afbd6d5f613e7d30a"
+    },
+    {
+      "key": "gw-politely-compare-t02",
+      "path": "assets/audio/sentences/gw-politely-compare-t02.ogg",
+      "duration_seconds": 2.59,
+      "bytes": 17079,
+      "sha256": "4283e308a0a61ba2a721dc6be373bc3e04a14d1773d7f69a074e91df721aad7b",
+      "text_sha256": "807245e23c5994162251208bde257cdd1840baebbd1be46d28004a6c699077e4",
+      "spoken_sha256": "807245e23c5994162251208bde257cdd1840baebbd1be46d28004a6c699077e4"
+    },
+    {
+      "key": "gw-politely-compare-t03",
+      "path": "assets/audio/sentences/gw-politely-compare-t03.ogg",
+      "duration_seconds": 2.96,
+      "bytes": 18942,
+      "sha256": "cacb82d1269fad2f6e873d166bd786b6633e57dbb7738e1643977dfbc7d1a6d2",
+      "text_sha256": "12c81d8886287442599086329544a67ba6e66242cfa9af38d058d480dfa4a3ba",
+      "spoken_sha256": "12c81d8886287442599086329544a67ba6e66242cfa9af38d058d480dfa4a3ba"
+    },
+    {
+      "key": "gw-politely-compare-t04",
+      "path": "assets/audio/sentences/gw-politely-compare-t04.ogg",
+      "duration_seconds": 2.82,
+      "bytes": 17880,
+      "sha256": "205f151b4434fe47f1cc2352f9a31d324ca61a0f4a5468b4d4bf88e18f98dfc6",
+      "text_sha256": "e3adc8075325e2731a3ff706b0b69228872bce970db359f47fe5e3ffe7761d85",
+      "spoken_sha256": "e3adc8075325e2731a3ff706b0b69228872bce970db359f47fe5e3ffe7761d85"
+    },
+    {
+      "key": "gw-politely-compare-t05",
+      "path": "assets/audio/sentences/gw-politely-compare-t05.ogg",
+      "duration_seconds": 2.13,
+      "bytes": 14393,
+      "sha256": "97516d86dd7b6e6779b11b427f1ddf4e2730a3d56d104412ccb8c7a63348d357",
+      "text_sha256": "2fa6867a43af2b3d8e5bd2ce46e4ad2c22290a6791acee261e0fd3dc71f1fd22",
+      "spoken_sha256": "2fa6867a43af2b3d8e5bd2ce46e4ad2c22290a6791acee261e0fd3dc71f1fd22"
+    },
+    {
+      "key": "gw-politely-compare-t06",
+      "path": "assets/audio/sentences/gw-politely-compare-t06.ogg",
+      "duration_seconds": 2.16,
+      "bytes": 13993,
+      "sha256": "fa589bea7d2318dbf74d2748cd16a592e19aa5c889d760aad6913c55245e22d2",
+      "text_sha256": "833081d9b60993c2df587e775a888eef3ef74fa97ee1725f6239350e022bbcb4",
+      "spoken_sha256": "833081d9b60993c2df587e775a888eef3ef74fa97ee1725f6239350e022bbcb4"
+    },
+    {
+      "key": "gw-politely-compare-t07",
+      "path": "assets/audio/sentences/gw-politely-compare-t07.ogg",
+      "duration_seconds": 3.2,
+      "bytes": 19877,
+      "sha256": "efcb42a5a1cc153677c0ec66bc266b21782e89326f4723a25e4ca551612cf594",
+      "text_sha256": "48c3c2513ee41cc6e92d9874808bc9edd0efd67ba8d4049580c84d58a34196d2",
+      "spoken_sha256": "48c3c2513ee41cc6e92d9874808bc9edd0efd67ba8d4049580c84d58a34196d2"
+    },
+    {
+      "key": "gw-politely-compare-t08",
+      "path": "assets/audio/sentences/gw-politely-compare-t08.ogg",
+      "duration_seconds": 2.72,
+      "bytes": 17425,
+      "sha256": "997246e0374239095d3f0859576c66b7934bfedc0dd7611f9cfd14933af1a4b6",
+      "text_sha256": "6e1ff379ad4b4b4f27e806867fabb45434fcdf663c113051ee3878be7f464f5b",
+      "spoken_sha256": "6e1ff379ad4b4b4f27e806867fabb45434fcdf663c113051ee3878be7f464f5b"
+    },
+    {
+      "key": "gw-politely-compare-t09",
+      "path": "assets/audio/sentences/gw-politely-compare-t09.ogg",
+      "duration_seconds": 2.06,
+      "bytes": 14577,
+      "sha256": "f5aed651a865e6c4a67b5b79f00e5cce60411ba0b569b743fa1f76171492b3ab",
+      "text_sha256": "86ae5c6132c8a1532e8ce6b9a93ad47a1b872e50dc20dbcb2578e4ef36566e7e",
+      "spoken_sha256": "86ae5c6132c8a1532e8ce6b9a93ad47a1b872e50dc20dbcb2578e4ef36566e7e"
+    },
+    {
+      "key": "gw-politely-compare-t10",
+      "path": "assets/audio/sentences/gw-politely-compare-t10.ogg",
+      "duration_seconds": 2.22,
+      "bytes": 14825,
+      "sha256": "46dba1bb246c787a6641a7714c514706087365af51bbe702c2131d9cd96c26e7",
+      "text_sha256": "b0451306084b7cb28c81c6b8c90ffa6615c5cdb1803d95ed2d7cb0aeac456d5f",
+      "spoken_sha256": "b0451306084b7cb28c81c6b8c90ffa6615c5cdb1803d95ed2d7cb0aeac456d5f"
+    },
+    {
+      "key": "gw-politely-compare-t11",
+      "path": "assets/audio/sentences/gw-politely-compare-t11.ogg",
+      "duration_seconds": 2.06,
+      "bytes": 14615,
+      "sha256": "5a49760f32090869b82780052371a92313ac3d23822a1d873f26099003fc58cc",
+      "text_sha256": "4250588ee26400dce0a7144f6f5701d02873ae811434ad0aa52f30aa924ddc1e",
+      "spoken_sha256": "4250588ee26400dce0a7144f6f5701d02873ae811434ad0aa52f30aa924ddc1e"
+    },
+    {
+      "key": "gw-politely-compare-t12",
+      "path": "assets/audio/sentences/gw-politely-compare-t12.ogg",
+      "duration_seconds": 1.9,
+      "bytes": 12930,
+      "sha256": "4bf75ad1bb45fc6574018ccabfc0a6d0501b1f51a89550ea77e3af88cc5a8883",
+      "text_sha256": "6bab41f0fe5da8ea84017ccd926d2a4e8ef2fdb4ad86bf7a2717d3b0c56aa46d",
+      "spoken_sha256": "6bab41f0fe5da8ea84017ccd926d2a4e8ef2fdb4ad86bf7a2717d3b0c56aa46d"
+    },
+    {
+      "key": "gw-politely-compare-f01",
+      "path": "assets/audio/sentences/gw-politely-compare-f01.ogg",
+      "duration_seconds": 2.69,
+      "bytes": 18543,
+      "sha256": "8761ee2a3aace9aad0c55da8c2d35dd365e7e5d938f4839444f50b3dfd7c942e",
+      "text_sha256": "3cfc63385d6ae8012cdc0acdde7b4b30ed681b7fe945c1a9fcc0533af4e9ab70",
+      "spoken_sha256": "3cfc63385d6ae8012cdc0acdde7b4b30ed681b7fe945c1a9fcc0533af4e9ab70"
+    },
+    {
+      "key": "gw-politely-compare-f02",
+      "path": "assets/audio/sentences/gw-politely-compare-f02.ogg",
+      "duration_seconds": 1.92,
+      "bytes": 14134,
+      "sha256": "b5b9bcb66eb217b6f568952be5f3a7a38478188cac2cf812d78aebe5aa00bd37",
+      "text_sha256": "aead37c5e906e11b9f860bec132111160b3cbbc99631acfc9a718ff5c9373d46",
+      "spoken_sha256": "aead37c5e906e11b9f860bec132111160b3cbbc99631acfc9a718ff5c9373d46"
+    },
+    {
+      "key": "gw-politely-compare-f03",
+      "path": "assets/audio/sentences/gw-politely-compare-f03.ogg",
+      "duration_seconds": 2.72,
+      "bytes": 17168,
+      "sha256": "2b41584a635a067e0d4a0a8cc804aace8a1af8c5e92cb3b2c97a5a1dbe120f9d",
+      "text_sha256": "0007bb2b830a01249084788bf8dcbf85de194d779f958d8aab137c1f3963a0b6",
+      "spoken_sha256": "0007bb2b830a01249084788bf8dcbf85de194d779f958d8aab137c1f3963a0b6"
+    },
+    {
+      "key": "gw-politely-compare-f04",
+      "path": "assets/audio/sentences/gw-politely-compare-f04.ogg",
+      "duration_seconds": 2.4,
+      "bytes": 16129,
+      "sha256": "3d20b737b82cdd92a1cf402d4026c1a4ba2f43f63d35d228fdd91f0c74b65bc8",
+      "text_sha256": "cedbf1c735c95bd9bad0e1120b4464775ab5b7c331207dc688137a638fdba47a",
+      "spoken_sha256": "cedbf1c735c95bd9bad0e1120b4464775ab5b7c331207dc688137a638fdba47a"
+    },
+    {
+      "key": "gw-politely-compare-f05",
+      "path": "assets/audio/sentences/gw-politely-compare-f05.ogg",
+      "duration_seconds": 3.22,
+      "bytes": 21410,
+      "sha256": "414bf153dd25b4a77c1df1d7d180c904f0632c73280e59b02fb76a92fc1b1230",
+      "text_sha256": "bd466690d1bb4e42fcf230f2b784a4e40f5e2b9fd7d6bfff7cb374346ea56181",
+      "spoken_sha256": "bd466690d1bb4e42fcf230f2b784a4e40f5e2b9fd7d6bfff7cb374346ea56181"
+    },
+    {
+      "key": "gw-politely-compare-f06",
+      "path": "assets/audio/sentences/gw-politely-compare-f06.ogg",
+      "duration_seconds": 2.58,
+      "bytes": 17446,
+      "sha256": "13b0f91b8ad9129832bc950f8f432475a7af920df7c745e052f0c5b55928203c",
+      "text_sha256": "bbea20155418215f562159734f1c5d645ab2fa75e67423af8568ee09c86c0a6a",
+      "spoken_sha256": "bbea20155418215f562159734f1c5d645ab2fa75e67423af8568ee09c86c0a6a"
+    },
+    {
+      "key": "gw-politely-compare-f07",
+      "path": "assets/audio/sentences/gw-politely-compare-f07.ogg",
+      "duration_seconds": 2.02,
+      "bytes": 14289,
+      "sha256": "31624eb783f74988039e2d1eb00fbdb0c58f8ff20c294f690382c7cdccad2137",
+      "text_sha256": "9ae323f29c91653ed058f9e9ecfaafe3efc523919aa2d82e53f5d5ceece73419",
+      "spoken_sha256": "9ae323f29c91653ed058f9e9ecfaafe3efc523919aa2d82e53f5d5ceece73419"
+    },
+    {
+      "key": "gw-politely-compare-f08",
+      "path": "assets/audio/sentences/gw-politely-compare-f08.ogg",
+      "duration_seconds": 1.9,
+      "bytes": 13042,
+      "sha256": "f52da8651273a8aea4a0f93f1affdccf49249d356fe98152a2d2151a7c92fd3f",
+      "text_sha256": "291b477db7ce98535dbbe1fb06b4dc5382a733bd20bbcef65523e207293f5036",
+      "spoken_sha256": "291b477db7ce98535dbbe1fb06b4dc5382a733bd20bbcef65523e207293f5036"
+    },
+    {
+      "key": "gw-many-things-t01",
+      "path": "assets/audio/sentences/gw-many-things-t01.ogg",
+      "duration_seconds": 2.43,
+      "bytes": 17190,
+      "sha256": "7df0b006249aaf56f47df52225c39479a4042964f516d459d7cc0bff99c8069f",
+      "text_sha256": "50d14d6ff9532a73194603283b996a45f5d987055cfae057f00d3874597d361c",
+      "spoken_sha256": "50d14d6ff9532a73194603283b996a45f5d987055cfae057f00d3874597d361c"
+    },
+    {
+      "key": "gw-many-things-t02",
+      "path": "assets/audio/sentences/gw-many-things-t02.ogg",
+      "duration_seconds": 3.95,
+      "bytes": 23548,
+      "sha256": "91241beaf92097ffada536ca032b2089df9d5e20ee2e6927a4540b08dc887861",
+      "text_sha256": "bfd8c85281bc823ffb4dd8f346687d6118771ebaec3becce87053b5339973389",
+      "spoken_sha256": "bfd8c85281bc823ffb4dd8f346687d6118771ebaec3becce87053b5339973389"
+    },
+    {
+      "key": "gw-many-things-t03",
+      "path": "assets/audio/sentences/gw-many-things-t03.ogg",
+      "duration_seconds": 2.94,
+      "bytes": 18417,
+      "sha256": "84e718db3c362eb531bed5f6a32f83fb6f597c12651d3695bf4606191184af90",
+      "text_sha256": "cfd58175cb77c287a72bf86f523a54bad1a75776b921a3f639905474f8ba68ab",
+      "spoken_sha256": "cfd58175cb77c287a72bf86f523a54bad1a75776b921a3f639905474f8ba68ab"
+    },
+    {
+      "key": "gw-many-things-t04",
+      "path": "assets/audio/sentences/gw-many-things-t04.ogg",
+      "duration_seconds": 3.15,
+      "bytes": 20307,
+      "sha256": "b98cd1a2068282aee92c8b2cd3a6c0e4ebee4417c3994ba20b05b7ff0385d5bb",
+      "text_sha256": "06dd671f406e251ee92bc120f864edb2c9e9b9f555e1f1af9c84923f797e3c77",
+      "spoken_sha256": "06dd671f406e251ee92bc120f864edb2c9e9b9f555e1f1af9c84923f797e3c77"
+    },
+    {
+      "key": "gw-many-things-t05",
+      "path": "assets/audio/sentences/gw-many-things-t05.ogg",
+      "duration_seconds": 3.1,
+      "bytes": 19571,
+      "sha256": "1ff95d94ea8b1ec1bdc78379f9f48bb17cbc521cda7a867ac9713b4f3b07cda8",
+      "text_sha256": "7e9800794e760ec3dac60000d8c8d37f7b264207d46b9abdc730d3dc2fa00302",
+      "spoken_sha256": "7e9800794e760ec3dac60000d8c8d37f7b264207d46b9abdc730d3dc2fa00302"
+    },
+    {
+      "key": "gw-many-things-t06",
+      "path": "assets/audio/sentences/gw-many-things-t06.ogg",
+      "duration_seconds": 2.82,
+      "bytes": 18087,
+      "sha256": "8ecb09b8545130daf27cb13a78acc3274353d575e9deb73f00b94040ff1254aa",
+      "text_sha256": "0e593ea71e2525a8c94ccc1a74e201e6010fb125b578e953a486a537857076b3",
+      "spoken_sha256": "0e593ea71e2525a8c94ccc1a74e201e6010fb125b578e953a486a537857076b3"
+    },
+    {
+      "key": "gw-many-things-t07",
+      "path": "assets/audio/sentences/gw-many-things-t07.ogg",
+      "duration_seconds": 2.56,
+      "bytes": 16685,
+      "sha256": "7cdcdb8f4f50872111898266c8c3a7ec3d25467e53b34a719f58ae3d94b87799",
+      "text_sha256": "ce807d41aafd718b54f5eda78cd729d2d3c0df834c6592f322573853eedd7ca9",
+      "spoken_sha256": "ce807d41aafd718b54f5eda78cd729d2d3c0df834c6592f322573853eedd7ca9"
+    },
+    {
+      "key": "gw-many-things-t08",
+      "path": "assets/audio/sentences/gw-many-things-t08.ogg",
+      "duration_seconds": 3.06,
+      "bytes": 20052,
+      "sha256": "8560737bdae61b5cedae4738a4ddc33f7f09412b9d3fe0b866e76a85e1446c6c",
+      "text_sha256": "c6cebd802a73a75b814ac6eff238a2d8cba21e4a77e9e6803e0a065f68247e45",
+      "spoken_sha256": "c6cebd802a73a75b814ac6eff238a2d8cba21e4a77e9e6803e0a065f68247e45"
+    },
+    {
+      "key": "gw-many-things-t09",
+      "path": "assets/audio/sentences/gw-many-things-t09.ogg",
+      "duration_seconds": 2.9,
+      "bytes": 18034,
+      "sha256": "8862fa40a3feeaef8ba8dbe5db523e84836d81ab1b60797ef0cae0255f09f50b",
+      "text_sha256": "3e204cb703f6e192f6feeb4c78ede5c45b752f8e5077b2845fbf958f3d432e43",
+      "spoken_sha256": "3e204cb703f6e192f6feeb4c78ede5c45b752f8e5077b2845fbf958f3d432e43"
+    },
+    {
+      "key": "gw-many-things-t10",
+      "path": "assets/audio/sentences/gw-many-things-t10.ogg",
+      "duration_seconds": 2.86,
+      "bytes": 18507,
+      "sha256": "c5a49222bd2286f9d8d02950cf512f3adb4c944956ffa1bfbf9c2131b728aa67",
+      "text_sha256": "832b8178ba1af4937ff1175b0e68c638d60271ee7c889e591e60c62b1fd365e2",
+      "spoken_sha256": "832b8178ba1af4937ff1175b0e68c638d60271ee7c889e591e60c62b1fd365e2"
+    },
+    {
+      "key": "gw-many-things-t11",
+      "path": "assets/audio/sentences/gw-many-things-t11.ogg",
+      "duration_seconds": 2.74,
+      "bytes": 17038,
+      "sha256": "22accb57ab6282f39944051ac0e13b87228c516a6d0fae2a0acd663493a7349a",
+      "text_sha256": "aa30eaf2a73cceb932f7429571789c87088187edc028a7cc2e033725c3a90a45",
+      "spoken_sha256": "aa30eaf2a73cceb932f7429571789c87088187edc028a7cc2e033725c3a90a45"
+    },
+    {
+      "key": "gw-many-things-t12",
+      "path": "assets/audio/sentences/gw-many-things-t12.ogg",
+      "duration_seconds": 3.49,
+      "bytes": 21448,
+      "sha256": "4efdb918b3554fed7668eecff9c7005ac99a45fad4f786524df52b70b0f8eb12",
+      "text_sha256": "2d53bc944826353c44396e58916289a14917f801762fd88664541d53ba3b2e4b",
+      "spoken_sha256": "2d53bc944826353c44396e58916289a14917f801762fd88664541d53ba3b2e4b"
+    },
+    {
+      "key": "gw-many-things-f01",
+      "path": "assets/audio/sentences/gw-many-things-f01.ogg",
+      "duration_seconds": 3.73,
+      "bytes": 23549,
+      "sha256": "9619875dae38f00f37bab1901f74eda505963d34ff7e2d1ee37daf93218eac25",
+      "text_sha256": "81a1c3b31c9e3c4f5ff20c9099606f3d3b258a3992147b1e0c90c5235b513d26",
+      "spoken_sha256": "81a1c3b31c9e3c4f5ff20c9099606f3d3b258a3992147b1e0c90c5235b513d26"
+    },
+    {
+      "key": "gw-many-things-f02",
+      "path": "assets/audio/sentences/gw-many-things-f02.ogg",
+      "duration_seconds": 2.72,
+      "bytes": 18522,
+      "sha256": "0f19b006fd1c95ca1b62224d1f637d4ceeebc1e5766a85314c46e423d505fcd4",
+      "text_sha256": "fc2cd99bca2c3510acabd4bdecaf00efe61e1b318e71051481e37aa56317a555",
+      "spoken_sha256": "fc2cd99bca2c3510acabd4bdecaf00efe61e1b318e71051481e37aa56317a555"
+    },
+    {
+      "key": "gw-many-things-f03",
+      "path": "assets/audio/sentences/gw-many-things-f03.ogg",
+      "duration_seconds": 3.36,
+      "bytes": 21710,
+      "sha256": "6a4786287b7781772076bb0b68289551e79b8e536a4fc00727c25d8128751278",
+      "text_sha256": "1aae3aeea80eafedcbdee9ad63439b8632f5b3742d064924f53f30578b7847af",
+      "spoken_sha256": "1aae3aeea80eafedcbdee9ad63439b8632f5b3742d064924f53f30578b7847af"
+    },
+    {
+      "key": "gw-many-things-f04",
+      "path": "assets/audio/sentences/gw-many-things-f04.ogg",
+      "duration_seconds": 3.76,
+      "bytes": 22841,
+      "sha256": "808ba0192a2f0f70c63413873a89346de83cbbf726a446699b2e183c3d31643c",
+      "text_sha256": "544083f08477fe2f74ba0b9b1c0ec7e7aa486f32b11867d7bfce7ff5df6387ef",
+      "spoken_sha256": "544083f08477fe2f74ba0b9b1c0ec7e7aa486f32b11867d7bfce7ff5df6387ef"
+    },
+    {
+      "key": "gw-many-things-f05",
+      "path": "assets/audio/sentences/gw-many-things-f05.ogg",
+      "duration_seconds": 3.78,
+      "bytes": 23344,
+      "sha256": "e9d1138a8b6798835d22b4921e694c36ff5dab8f97a8e853ca9ca3e194e4d1fc",
+      "text_sha256": "67ebb2eb781f7a5dcd865d486e44991641ed75a08abbb4ae20b2f94937ed5b27",
+      "spoken_sha256": "67ebb2eb781f7a5dcd865d486e44991641ed75a08abbb4ae20b2f94937ed5b27"
+    },
+    {
+      "key": "gw-many-things-f06",
+      "path": "assets/audio/sentences/gw-many-things-f06.ogg",
+      "duration_seconds": 2.75,
+      "bytes": 18144,
+      "sha256": "ff402cac9db75ebebcd865f4a62fb94b72ec03cd8d9b3a7c42437c8930880e34",
+      "text_sha256": "69a69fdf4dd2201041787768b7052f7cc3152e3b1d9044c989b517a1b6c1d952",
+      "spoken_sha256": "69a69fdf4dd2201041787768b7052f7cc3152e3b1d9044c989b517a1b6c1d952"
+    },
+    {
+      "key": "gw-many-things-f07",
+      "path": "assets/audio/sentences/gw-many-things-f07.ogg",
+      "duration_seconds": 2.42,
+      "bytes": 15971,
+      "sha256": "d1f32c7f3d4cb18df3fa77b4e12bba842877eeb03c0eb79a1fb518caaf670b05",
+      "text_sha256": "b18b5f47ee96531d11010f571eb25abb23133fa317e810240f97b6e2e20b5860",
+      "spoken_sha256": "b18b5f47ee96531d11010f571eb25abb23133fa317e810240f97b6e2e20b5860"
+    },
+    {
+      "key": "gw-many-things-f08",
+      "path": "assets/audio/sentences/gw-many-things-f08.ogg",
+      "duration_seconds": 3.63,
+      "bytes": 23283,
+      "sha256": "c93ca0fcb63ddd3a658edadc736451ff10f7ab339e31748cdcc21907817c1c27",
+      "text_sha256": "adf667f1539e6b88cd19b446a7ecaa5f23c92fa7242097160b9fd20c271c8e86",
+      "spoken_sha256": "adf667f1539e6b88cd19b446a7ecaa5f23c92fa7242097160b9fd20c271c8e86"
+    },
+    {
+      "key": "gw-people-do-t01",
+      "path": "assets/audio/sentences/gw-people-do-t01.ogg",
+      "duration_seconds": 3.04,
+      "bytes": 19750,
+      "sha256": "d050825bb81489c9f23347363b53a2094f78d958c7d36eebff725ced44ed7eb2",
+      "text_sha256": "3a402d89383bfec72b23c8e54afa960abfad6d41d2d393474f799c5f1aea29e0",
+      "spoken_sha256": "3a402d89383bfec72b23c8e54afa960abfad6d41d2d393474f799c5f1aea29e0"
+    },
+    {
+      "key": "gw-people-do-t02",
+      "path": "assets/audio/sentences/gw-people-do-t02.ogg",
+      "duration_seconds": 2.38,
+      "bytes": 15469,
+      "sha256": "c62826ab95325ee59c7ebb82b7225975fbff9f43947d2dec0e8598c1820c2a03",
+      "text_sha256": "d8fc3b564979622ee6cb2d5ae8cd7ec28680e164f4d626b03e0f0f15b06c17a3",
+      "spoken_sha256": "d8fc3b564979622ee6cb2d5ae8cd7ec28680e164f4d626b03e0f0f15b06c17a3"
+    },
+    {
+      "key": "gw-people-do-t03",
+      "path": "assets/audio/sentences/gw-people-do-t03.ogg",
+      "duration_seconds": 2.69,
+      "bytes": 18056,
+      "sha256": "a9e7107fdf4b8a40388dfec0b56c5f01eef0b00f88961e26bc9ac4d49444e47d",
+      "text_sha256": "f472d4b6703758b965cde4aeb736f054e499a3d86c76a9b46dc3bbeb1a2f5b08",
+      "spoken_sha256": "f472d4b6703758b965cde4aeb736f054e499a3d86c76a9b46dc3bbeb1a2f5b08"
+    },
+    {
+      "key": "gw-people-do-t04",
+      "path": "assets/audio/sentences/gw-people-do-t04.ogg",
+      "duration_seconds": 2.56,
+      "bytes": 17594,
+      "sha256": "38eced22443c47ffc74ab66ace64b55a1f025bf631247f5d7e7abaaf3fef1c0a",
+      "text_sha256": "67c093b23176a275d89ba5c10f4fc14e076e1e1464d513d08ce28e3009204c9a",
+      "spoken_sha256": "67c093b23176a275d89ba5c10f4fc14e076e1e1464d513d08ce28e3009204c9a"
+    },
+    {
+      "key": "gw-people-do-t05",
+      "path": "assets/audio/sentences/gw-people-do-t05.ogg",
+      "duration_seconds": 2.8,
+      "bytes": 18760,
+      "sha256": "718142a25b7f2a183416e7386db32bc2295157413dbc4ee6478027660074ed6c",
+      "text_sha256": "3728079a8a1e19da6a728992bd0edf1d2d8900d215afb486ddee87f42382ffe2",
+      "spoken_sha256": "3728079a8a1e19da6a728992bd0edf1d2d8900d215afb486ddee87f42382ffe2"
+    },
+    {
+      "key": "gw-people-do-t06",
+      "path": "assets/audio/sentences/gw-people-do-t06.ogg",
+      "duration_seconds": 3.82,
+      "bytes": 22773,
+      "sha256": "3c9745c6b767cf6423279fad80c6a896b52b22347173df8a9c6a1fdc2353098f",
+      "text_sha256": "a47070eac3ec47cebc251b2211dcf7cd0f65a0750d9856566b9d15f1e968c35e",
+      "spoken_sha256": "a47070eac3ec47cebc251b2211dcf7cd0f65a0750d9856566b9d15f1e968c35e"
+    },
+    {
+      "key": "gw-people-do-t07",
+      "path": "assets/audio/sentences/gw-people-do-t07.ogg",
+      "duration_seconds": 2.62,
+      "bytes": 17354,
+      "sha256": "89fe2cb99b2927432b70afd9ac3e80d9b776cb03dfe8f2cacc601ec795519b02",
+      "text_sha256": "fc011b24aaf6bdcb33f9d9d5b3d075d66d34378c4289b9686391bcdf81dfbc92",
+      "spoken_sha256": "fc011b24aaf6bdcb33f9d9d5b3d075d66d34378c4289b9686391bcdf81dfbc92"
+    },
+    {
+      "key": "gw-people-do-t08",
+      "path": "assets/audio/sentences/gw-people-do-t08.ogg",
+      "duration_seconds": 2.11,
+      "bytes": 14203,
+      "sha256": "cb52c705185956526db2c226e982a7cefc52091748f4f4e44d46c02979cbe25e",
+      "text_sha256": "a31c88ae5b6f97bc4bc8e21b3409151e4c87a5bd62f02fcc846d5905d57eb4ce",
+      "spoken_sha256": "a31c88ae5b6f97bc4bc8e21b3409151e4c87a5bd62f02fcc846d5905d57eb4ce"
+    },
+    {
+      "key": "gw-people-do-t09",
+      "path": "assets/audio/sentences/gw-people-do-t09.ogg",
+      "duration_seconds": 3.92,
+      "bytes": 24384,
+      "sha256": "4428afd4d458ad5623ed7bde3c64777d31f4f1370e41643a970a52057f4e6c5c",
+      "text_sha256": "a893ac6ae823f702783637450cd4328f64f3db8ee3b2ad16ef74f97cce9e944e",
+      "spoken_sha256": "a893ac6ae823f702783637450cd4328f64f3db8ee3b2ad16ef74f97cce9e944e"
+    },
+    {
+      "key": "gw-people-do-t10",
+      "path": "assets/audio/sentences/gw-people-do-t10.ogg",
+      "duration_seconds": 2.82,
+      "bytes": 19213,
+      "sha256": "43eaddfd75e184d3f6252744e78b8529313e10f5ebe61db54d488bbf68bb493c",
+      "text_sha256": "ad5d1b2437cf870a0c9bb29a3e432e9c8861724699af382cfb2ae4a507a79621",
+      "spoken_sha256": "ad5d1b2437cf870a0c9bb29a3e432e9c8861724699af382cfb2ae4a507a79621"
+    },
+    {
+      "key": "gw-people-do-t11",
+      "path": "assets/audio/sentences/gw-people-do-t11.ogg",
+      "duration_seconds": 3.2,
+      "bytes": 20639,
+      "sha256": "0b9458a57c86f04e22941517dbb2f070aef88e3d0317e23757df2fd273ba0892",
+      "text_sha256": "f9819fa7b4c3d44dbb938ffbe90aacc4efaab437cd030f8a8cbf96602c224894",
+      "spoken_sha256": "f9819fa7b4c3d44dbb938ffbe90aacc4efaab437cd030f8a8cbf96602c224894"
+    },
+    {
+      "key": "gw-people-do-t12",
+      "path": "assets/audio/sentences/gw-people-do-t12.ogg",
+      "duration_seconds": 3.63,
+      "bytes": 23234,
+      "sha256": "e755fbcf0723e4f2562b5b006ae1669e0d390683fc3f5569559181f39636c28b",
+      "text_sha256": "2fa5ed3c96b34d78bd1a2d9c16cbab7fc726b13cfa099c34fa4e356234e27f0f",
+      "spoken_sha256": "2fa5ed3c96b34d78bd1a2d9c16cbab7fc726b13cfa099c34fa4e356234e27f0f"
+    },
+    {
+      "key": "gw-people-do-f01",
+      "path": "assets/audio/sentences/gw-people-do-f01.ogg",
+      "duration_seconds": 2.96,
+      "bytes": 19174,
+      "sha256": "345f52400e21a13cf320c1c659cca0dcb1657ba374f44efb53221b07b6447de7",
+      "text_sha256": "48c47177a73da8362e44a8f6a39dcb70d9836423ba0b652fe1fa81665c1315f8",
+      "spoken_sha256": "48c47177a73da8362e44a8f6a39dcb70d9836423ba0b652fe1fa81665c1315f8"
+    },
+    {
+      "key": "gw-people-do-f02",
+      "path": "assets/audio/sentences/gw-people-do-f02.ogg",
+      "duration_seconds": 2.96,
+      "bytes": 18691,
+      "sha256": "f6ab9a25683fde424b93e6b059bc0b7e0fe7221f0158eafde0499412e7601cb4",
+      "text_sha256": "2bb3f1d143bd5d386082d78963e034e1976cd1916ff4fc7810abb00e368cd871",
+      "spoken_sha256": "2bb3f1d143bd5d386082d78963e034e1976cd1916ff4fc7810abb00e368cd871"
+    },
+    {
+      "key": "gw-people-do-f03",
+      "path": "assets/audio/sentences/gw-people-do-f03.ogg",
+      "duration_seconds": 2.51,
+      "bytes": 16019,
+      "sha256": "af60801d2b1d21110e3b72b15000c7da35688445ce5a69aa8407057dcb4faa10",
+      "text_sha256": "143d76f33959441fb2c13ddfc294e739986c5b0025720483d88e5ffd60c34fab",
+      "spoken_sha256": "143d76f33959441fb2c13ddfc294e739986c5b0025720483d88e5ffd60c34fab"
+    },
+    {
+      "key": "gw-people-do-f04",
+      "path": "assets/audio/sentences/gw-people-do-f04.ogg",
+      "duration_seconds": 2.88,
+      "bytes": 18275,
+      "sha256": "983645a23257bc2aa2f0ed39c3ed73941f092b3e5fb87b0fbcc46d4dcc8aac4f",
+      "text_sha256": "d35fc4d47b8f4689c47a0a63a2e5b05c2c7c4e004905727e37acbd504deac065",
+      "spoken_sha256": "d35fc4d47b8f4689c47a0a63a2e5b05c2c7c4e004905727e37acbd504deac065"
+    },
+    {
+      "key": "gw-people-do-f05",
+      "path": "assets/audio/sentences/gw-people-do-f05.ogg",
+      "duration_seconds": 2.48,
+      "bytes": 16745,
+      "sha256": "4a83e71b1801a9f65d70a21c999daa0ea146df99d9b820ec6a0f026005d7235e",
+      "text_sha256": "9aa4e804756d513258a307a10410774d90ea67f6531501c57a147d89c0ccd7dd",
+      "spoken_sha256": "9aa4e804756d513258a307a10410774d90ea67f6531501c57a147d89c0ccd7dd"
+    },
+    {
+      "key": "gw-people-do-f06",
+      "path": "assets/audio/sentences/gw-people-do-f06.ogg",
+      "duration_seconds": 3.47,
+      "bytes": 20879,
+      "sha256": "223b1ad5886e9b5a78bec17e4d789cdc04dfcda0dfa019ff2e4d494c602e6202",
+      "text_sha256": "87ed9f5d4ba25b8de1e6b9b5e128e0d4f90f19cee66de8c37d84fb7f09e634a9",
+      "spoken_sha256": "87ed9f5d4ba25b8de1e6b9b5e128e0d4f90f19cee66de8c37d84fb7f09e634a9"
+    },
+    {
+      "key": "gw-people-do-f07",
+      "path": "assets/audio/sentences/gw-people-do-f07.ogg",
+      "duration_seconds": 2.99,
+      "bytes": 18509,
+      "sha256": "781a65c76435f6df592bb1b4e5b4af2b43c54aef648b4dd3db5db10ccc572fa1",
+      "text_sha256": "2c582dc5e53479cb9ae3753e393601b341f0ecb2476fd4b3efbc3785fc7e561b",
+      "spoken_sha256": "2c582dc5e53479cb9ae3753e393601b341f0ecb2476fd4b3efbc3785fc7e561b"
+    },
+    {
+      "key": "gw-people-do-f08",
+      "path": "assets/audio/sentences/gw-people-do-f08.ogg",
+      "duration_seconds": 3.34,
+      "bytes": 20948,
+      "sha256": "727e2240f57e34ed03d64eccbdece2d036f496f84619951b167fdd42f7575489",
+      "text_sha256": "c59c96ab8196fa0255c489b2cd7a6a41444802cc025c0523350eecfb2016f080",
+      "spoken_sha256": "c59c96ab8196fa0255c489b2cd7a6a41444802cc025c0523350eecfb2016f080"
+    },
+    {
+      "key": "gw-explain-more-t01",
+      "path": "assets/audio/sentences/gw-explain-more-t01.ogg",
+      "duration_seconds": 4.64,
+      "bytes": 26897,
+      "sha256": "fc4c39fcdd8be974b46ef0ef7971581768009047d4cedecaf83308e0e728fa65",
+      "text_sha256": "9e1702ffef98c1b5582cad7c7dbafdbfc6b4ff7a30890802323eb7bdeb66b5f3",
+      "spoken_sha256": "9e1702ffef98c1b5582cad7c7dbafdbfc6b4ff7a30890802323eb7bdeb66b5f3"
+    },
+    {
+      "key": "gw-explain-more-t02",
+      "path": "assets/audio/sentences/gw-explain-more-t02.ogg",
+      "duration_seconds": 3.02,
+      "bytes": 19483,
+      "sha256": "8ee84888720170b4701eb050b414b8161a7767dbed5f6ac806cc3881f74a35d0",
+      "text_sha256": "42da7b3d4b03a9f5aa21b1564f378072b4c55aab305d5ffd59a4eff112a68a8c",
+      "spoken_sha256": "42da7b3d4b03a9f5aa21b1564f378072b4c55aab305d5ffd59a4eff112a68a8c"
+    },
+    {
+      "key": "gw-explain-more-t03",
+      "path": "assets/audio/sentences/gw-explain-more-t03.ogg",
+      "duration_seconds": 2.85,
+      "bytes": 18180,
+      "sha256": "e804836212b8771b6282fb141464961427c88de178c8ba912ad3d4b07dcd6137",
+      "text_sha256": "6a8ef37e6564785a27cc3c4ec9c6abc27d2e245926de51e790c31021b81bb079",
+      "spoken_sha256": "6a8ef37e6564785a27cc3c4ec9c6abc27d2e245926de51e790c31021b81bb079"
+    },
+    {
+      "key": "gw-explain-more-t04",
+      "path": "assets/audio/sentences/gw-explain-more-t04.ogg",
+      "duration_seconds": 3.33,
+      "bytes": 20505,
+      "sha256": "e3bbf5ae09aa29ae1d0bdf9ade5185d1f943663668ee297536c376118544f77b",
+      "text_sha256": "2267c83534e5ee021064429dee97c88303481857f72d451ccca2e3f56c16f306",
+      "spoken_sha256": "2267c83534e5ee021064429dee97c88303481857f72d451ccca2e3f56c16f306"
+    },
+    {
+      "key": "gw-explain-more-t05",
+      "path": "assets/audio/sentences/gw-explain-more-t05.ogg",
+      "duration_seconds": 2.9,
+      "bytes": 19797,
+      "sha256": "07541b2b71982f9c3e8f72f02968718be6e0c5b37bc4c23e7e254fc7bb2a0494",
+      "text_sha256": "f33a1215385223bcebeeb4a97a444267672204b9b0bd3ce4e770be8040eb4d5b",
+      "spoken_sha256": "f33a1215385223bcebeeb4a97a444267672204b9b0bd3ce4e770be8040eb4d5b"
+    },
+    {
+      "key": "gw-explain-more-t06",
+      "path": "assets/audio/sentences/gw-explain-more-t06.ogg",
+      "duration_seconds": 2.58,
+      "bytes": 16830,
+      "sha256": "4cfff877b5d9d2ba08c62a0864c2e351feca906c1898f251f01a1d10b9bd92d5",
+      "text_sha256": "5aabb9f25d5868c1557e6b25f39b65eaa41e2e9c89bbf6d581506473ae992ec6",
+      "spoken_sha256": "5aabb9f25d5868c1557e6b25f39b65eaa41e2e9c89bbf6d581506473ae992ec6"
+    },
+    {
+      "key": "gw-explain-more-t07",
+      "path": "assets/audio/sentences/gw-explain-more-t07.ogg",
+      "duration_seconds": 3.54,
+      "bytes": 21238,
+      "sha256": "d45b7b98412c4e69c80eb57ad92298f19e24f841f64737cc23f6c1313cdc9904",
+      "text_sha256": "f1274484801777b7c1107fcb2eaba5abdf6f926bb6d16ca048a7375ac0120f5c",
+      "spoken_sha256": "f1274484801777b7c1107fcb2eaba5abdf6f926bb6d16ca048a7375ac0120f5c"
+    },
+    {
+      "key": "gw-explain-more-t08",
+      "path": "assets/audio/sentences/gw-explain-more-t08.ogg",
+      "duration_seconds": 2.69,
+      "bytes": 16807,
+      "sha256": "b7b6df0b355b7308edcca8a215c21780e4d66392cedf7fe36db4bc71ad01e49d",
+      "text_sha256": "f98be17d0694feffd32c3f5e2ec87851f3525cf5159b9eb3879a42120b5a3c6b",
+      "spoken_sha256": "f98be17d0694feffd32c3f5e2ec87851f3525cf5159b9eb3879a42120b5a3c6b"
+    },
+    {
+      "key": "gw-explain-more-t09",
+      "path": "assets/audio/sentences/gw-explain-more-t09.ogg",
+      "duration_seconds": 3.02,
+      "bytes": 18849,
+      "sha256": "04e5d498845facabd5690ad01296d938e59ee4b55dcb7de0adef18f882c83f56",
+      "text_sha256": "69e5b3e8a40d30a72a3c808caf8851924c5f29ef4ff61b0bbb78d084a371b9c4",
+      "spoken_sha256": "69e5b3e8a40d30a72a3c808caf8851924c5f29ef4ff61b0bbb78d084a371b9c4"
+    },
+    {
+      "key": "gw-explain-more-t10",
+      "path": "assets/audio/sentences/gw-explain-more-t10.ogg",
+      "duration_seconds": 2.53,
+      "bytes": 16605,
+      "sha256": "4110fb6d1228d6685d13f5d13a98b8c4feeeca53df8f6b276ff01728248edd08",
+      "text_sha256": "f6c0f18765f38a4d9a0a01fe314af7409d93d7d6e27c571557b914b1f664c29e",
+      "spoken_sha256": "f6c0f18765f38a4d9a0a01fe314af7409d93d7d6e27c571557b914b1f664c29e"
+    },
+    {
+      "key": "gw-explain-more-t11",
+      "path": "assets/audio/sentences/gw-explain-more-t11.ogg",
+      "duration_seconds": 2.82,
+      "bytes": 18291,
+      "sha256": "a2a9603d6f38a3a627396b590c58942af6fddd06489974d884f1f3bae76a495d",
+      "text_sha256": "eac24bd3fe1551f73b2569d2f1362465ee72fcae277561d2c5b5ac162b75393a",
+      "spoken_sha256": "eac24bd3fe1551f73b2569d2f1362465ee72fcae277561d2c5b5ac162b75393a"
+    },
+    {
+      "key": "gw-explain-more-t12",
+      "path": "assets/audio/sentences/gw-explain-more-t12.ogg",
+      "duration_seconds": 3.06,
+      "bytes": 18868,
+      "sha256": "f712ed366524002c64e9df2c05047bf47f33067eca4f8ba135324407cceb1477",
+      "text_sha256": "c0c82b53f02670dff0fd26d03c31bd67a6ecba9a00f4a185a74f2a0bb15e3c2d",
+      "spoken_sha256": "c0c82b53f02670dff0fd26d03c31bd67a6ecba9a00f4a185a74f2a0bb15e3c2d"
+    },
+    {
+      "key": "gw-explain-more-f01",
+      "path": "assets/audio/sentences/gw-explain-more-f01.ogg",
+      "duration_seconds": 2.58,
+      "bytes": 16943,
+      "sha256": "7b61203ce96e8051f7cfae464eba8a608a42fe3e980c20f44390b7ba8444be94",
+      "text_sha256": "65c9803f92efa289a198bdc2df2aa4d49c7a8a816639a34180425a2ac3790d4f",
+      "spoken_sha256": "65c9803f92efa289a198bdc2df2aa4d49c7a8a816639a34180425a2ac3790d4f"
+    },
+    {
+      "key": "gw-explain-more-f02",
+      "path": "assets/audio/sentences/gw-explain-more-f02.ogg",
+      "duration_seconds": 3.6,
+      "bytes": 21782,
+      "sha256": "1aeb21ee55c89cd02a7b591d40882551589f19373e9772378d5893a82e8702a9",
+      "text_sha256": "0810fada822fa816f83a68b7594fbf51bfa2147113113a0bb2a3346ecce60023",
+      "spoken_sha256": "0810fada822fa816f83a68b7594fbf51bfa2147113113a0bb2a3346ecce60023"
+    },
+    {
+      "key": "gw-explain-more-f03",
+      "path": "assets/audio/sentences/gw-explain-more-f03.ogg",
+      "duration_seconds": 3.17,
+      "bytes": 20374,
+      "sha256": "48590ed5864295fa40a13a75f435121614f25a61d5b0126fa6157a631c40428a",
+      "text_sha256": "598725f6a71f06af54e63db387cdf63fe806f4d7bb36b0785c218c5abd099300",
+      "spoken_sha256": "598725f6a71f06af54e63db387cdf63fe806f4d7bb36b0785c218c5abd099300"
+    },
+    {
+      "key": "gw-explain-more-f04",
+      "path": "assets/audio/sentences/gw-explain-more-f04.ogg",
+      "duration_seconds": 3.07,
+      "bytes": 18910,
+      "sha256": "44d2bbffb0a9a9afcb26c781aa9d30ad40685725f9d1ced2e08ff3e75b6909b2",
+      "text_sha256": "240689417e63389f4ba018c602702da89798841b105e768808407f514436a490",
+      "spoken_sha256": "240689417e63389f4ba018c602702da89798841b105e768808407f514436a490"
+    },
+    {
+      "key": "gw-explain-more-f05",
+      "path": "assets/audio/sentences/gw-explain-more-f05.ogg",
+      "duration_seconds": 4.14,
+      "bytes": 25500,
+      "sha256": "74ac89849aac3d51d898dd3954e68c045db2abc8a007bba0a0d94e1abc9f6f69",
+      "text_sha256": "100e5084a3fc2f478827850019aab9151f588d7df6c0502d57d511ae10c3c63a",
+      "spoken_sha256": "100e5084a3fc2f478827850019aab9151f588d7df6c0502d57d511ae10c3c63a"
+    },
+    {
+      "key": "gw-explain-more-f06",
+      "path": "assets/audio/sentences/gw-explain-more-f06.ogg",
+      "duration_seconds": 3.01,
+      "bytes": 19394,
+      "sha256": "8c4451dc949401f8bd374e5d2a1d3f88252824637a2d45fea451ec27b5572cb1",
+      "text_sha256": "6546bebbd266e9ca9de7706510b3aba57d9a0351426454ba3fb6dada795b84de",
+      "spoken_sha256": "6546bebbd266e9ca9de7706510b3aba57d9a0351426454ba3fb6dada795b84de"
+    },
+    {
+      "key": "gw-explain-more-f07",
+      "path": "assets/audio/sentences/gw-explain-more-f07.ogg",
+      "duration_seconds": 3.65,
+      "bytes": 23486,
+      "sha256": "b2103c9e0ad76fd5046e8df81449fc28421cb19505c3abc983a26ece89079070",
+      "text_sha256": "4aadc13c0058248da29f7ee498bd5979d0348119f437335dac1bfe6c7047a364",
+      "spoken_sha256": "4aadc13c0058248da29f7ee498bd5979d0348119f437335dac1bfe6c7047a364"
+    },
+    {
+      "key": "gw-explain-more-f08",
+      "path": "assets/audio/sentences/gw-explain-more-f08.ogg",
+      "duration_seconds": 3.07,
+      "bytes": 18766,
+      "sha256": "84430ea654cbe7b997411d1599abeda9228876cf4753726a4040740e83f55e98",
+      "text_sha256": "b00b7624bb44fc95bf4263afc9b2f605d80c29e5daa805b32acc020c96ae2a52",
+      "spoken_sha256": "b00b7624bb44fc95bf4263afc9b2f605d80c29e5daa805b32acc020c96ae2a52"
+    },
+    {
+      "key": "gw-if-only-t01",
+      "path": "assets/audio/sentences/gw-if-only-t01.ogg",
+      "duration_seconds": 5.31,
+      "bytes": 31903,
+      "sha256": "9910308f9d3cc84e782ca354aa87560effb21de66b79ae7d54839e49d658f52c",
+      "text_sha256": "ffc8ed39c2a1df1e016f25c6a52a47b5fab03e01525727e352fe47f9651f48f9",
+      "spoken_sha256": "ffc8ed39c2a1df1e016f25c6a52a47b5fab03e01525727e352fe47f9651f48f9"
+    },
+    {
+      "key": "gw-if-only-t02",
+      "path": "assets/audio/sentences/gw-if-only-t02.ogg",
+      "duration_seconds": 4.02,
+      "bytes": 25555,
+      "sha256": "a3e5f2c6bcaadd9e7df7d988683f6e587bcde3dc06eecf9992f50e1f30a75cbc",
+      "text_sha256": "7678c93e2d6b026772740ebc151a4cdad88d4d148757140bb1bc26665d6c4d42",
+      "spoken_sha256": "7678c93e2d6b026772740ebc151a4cdad88d4d148757140bb1bc26665d6c4d42"
+    },
+    {
+      "key": "gw-if-only-t03",
+      "path": "assets/audio/sentences/gw-if-only-t03.ogg",
+      "duration_seconds": 3.86,
+      "bytes": 24942,
+      "sha256": "da2131a35d1471e9518f355f84ab1c59a9e56577cac8f4898aafd6f0aedb6ffd",
+      "text_sha256": "bbc4e60ddedd67e2d92866f35e3959ddf57fe45f9c3fb60e1603630a12024f28",
+      "spoken_sha256": "bbc4e60ddedd67e2d92866f35e3959ddf57fe45f9c3fb60e1603630a12024f28"
+    },
+    {
+      "key": "gw-if-only-t04",
+      "path": "assets/audio/sentences/gw-if-only-t04.ogg",
+      "duration_seconds": 4.43,
+      "bytes": 27472,
+      "sha256": "b3e8837a4f62038050d3e8fa73680ea814426729d9a42c3242b9525c23e410a9",
+      "text_sha256": "3f305d8ebcb47f99777a34bc2a1e33f0c55b438a6f635d3bc372611a73828f24",
+      "spoken_sha256": "3f305d8ebcb47f99777a34bc2a1e33f0c55b438a6f635d3bc372611a73828f24"
+    },
+    {
+      "key": "gw-if-only-t05",
+      "path": "assets/audio/sentences/gw-if-only-t05.ogg",
+      "duration_seconds": 3.65,
+      "bytes": 22677,
+      "sha256": "a1a4e9dea0a51f105633cb301cf3f558c607071e4ecc91fde2abf9b09e70e2b1",
+      "text_sha256": "074e4ebb51a1ee95b3077ee94a463544677d8560985bc7884d6e44be2d1f4922",
+      "spoken_sha256": "074e4ebb51a1ee95b3077ee94a463544677d8560985bc7884d6e44be2d1f4922"
+    },
+    {
+      "key": "gw-if-only-t06",
+      "path": "assets/audio/sentences/gw-if-only-t06.ogg",
+      "duration_seconds": 4.78,
+      "bytes": 28687,
+      "sha256": "eb634446000b894e058fe2698af62dee72c12ff9d799deecb6a1022b848c12a0",
+      "text_sha256": "44cd6e686c9508e033edca5350e104ac92defc4255b82c6511f120fbbf203d51",
+      "spoken_sha256": "44cd6e686c9508e033edca5350e104ac92defc4255b82c6511f120fbbf203d51"
+    },
+    {
+      "key": "gw-if-only-t07",
+      "path": "assets/audio/sentences/gw-if-only-t07.ogg",
+      "duration_seconds": 5.1,
+      "bytes": 30713,
+      "sha256": "e75f70b2acb9741e10f95545f4fc655ea4b3873d64bcc44270418e75e47f8016",
+      "text_sha256": "e496b32125592fd0fd6899af2f4b31b25895334f2225f9a6c03c1db2f2e99d1a",
+      "spoken_sha256": "e496b32125592fd0fd6899af2f4b31b25895334f2225f9a6c03c1db2f2e99d1a"
+    },
+    {
+      "key": "gw-if-only-t08",
+      "path": "assets/audio/sentences/gw-if-only-t08.ogg",
+      "duration_seconds": 4.62,
+      "bytes": 27299,
+      "sha256": "ea350f1e48f2aa04edf6c12c3c25270edfd2ba341975a0ee2c148f70f21d0115",
+      "text_sha256": "7d5c9403a5ea85c93464cec99c592c3a896ac442eff4fee68ab2776a62f05370",
+      "spoken_sha256": "7d5c9403a5ea85c93464cec99c592c3a896ac442eff4fee68ab2776a62f05370"
+    },
+    {
+      "key": "gw-if-only-t09",
+      "path": "assets/audio/sentences/gw-if-only-t09.ogg",
+      "duration_seconds": 3.14,
+      "bytes": 20494,
+      "sha256": "327d36639232017044297ecca5d4afedba35545fee142cc053cbf1362e1d1231",
+      "text_sha256": "8079c577b5609d2efccb8fb9d2159dc2b1d1eff5725afa70e324084869793595",
+      "spoken_sha256": "8079c577b5609d2efccb8fb9d2159dc2b1d1eff5725afa70e324084869793595"
+    },
+    {
+      "key": "gw-if-only-t10",
+      "path": "assets/audio/sentences/gw-if-only-t10.ogg",
+      "duration_seconds": 4.43,
+      "bytes": 27775,
+      "sha256": "652651d76024ac8f54141dc9ff7b266d12bbd3fd6155441933a2e90c23d33329",
+      "text_sha256": "6100aa01a1d8e127823851bfb0e1d71f3808bfc7f3d7373ae3684cae7680b34e",
+      "spoken_sha256": "6100aa01a1d8e127823851bfb0e1d71f3808bfc7f3d7373ae3684cae7680b34e"
+    },
+    {
+      "key": "gw-if-only-t11",
+      "path": "assets/audio/sentences/gw-if-only-t11.ogg",
+      "duration_seconds": 3.6,
+      "bytes": 22665,
+      "sha256": "b7f24fce8bd88eb78c4bba9a0b00d1f101fa93c4ba1e753c57b06a8af42c96db",
+      "text_sha256": "ffa99fc734dd3b1a0577b1afce068226af21b440837f936b271839f6c2b7adcd",
+      "spoken_sha256": "ffa99fc734dd3b1a0577b1afce068226af21b440837f936b271839f6c2b7adcd"
+    },
+    {
+      "key": "gw-if-only-t12",
+      "path": "assets/audio/sentences/gw-if-only-t12.ogg",
+      "duration_seconds": 3.34,
+      "bytes": 20807,
+      "sha256": "f1824806e53fac40e5fbd83d7aee589723f366d3a8a87b0b54ad57ccdc03eac3",
+      "text_sha256": "4f01f3159ccf1b0799c2e8594a68ac956ab481cdb13ec622090b755b012bb8f2",
+      "spoken_sha256": "4f01f3159ccf1b0799c2e8594a68ac956ab481cdb13ec622090b755b012bb8f2"
+    },
+    {
+      "key": "gw-if-only-f01",
+      "path": "assets/audio/sentences/gw-if-only-f01.ogg",
+      "duration_seconds": 3.26,
+      "bytes": 20600,
+      "sha256": "28dd37ceb1c34fedf11db189435c3eb967df2bfc2913ad7c9b68935b704dd93b",
+      "text_sha256": "4673193666af6a22c37405fd85ebbd1bf8564a4f4ca7a87cd3c6a9452cf2c60b",
+      "spoken_sha256": "4673193666af6a22c37405fd85ebbd1bf8564a4f4ca7a87cd3c6a9452cf2c60b"
+    },
+    {
+      "key": "gw-if-only-f02",
+      "path": "assets/audio/sentences/gw-if-only-f02.ogg",
+      "duration_seconds": 5.2,
+      "bytes": 31104,
+      "sha256": "f4ab4eca3f66da2d3ce9a68626a505c5dee7c5e0ec87cdebd4162ac57ad60c24",
+      "text_sha256": "b5ba7af1a2634a89218378350ab141efe5df81d88acb7dc4dc787d6170cd07fa",
+      "spoken_sha256": "b5ba7af1a2634a89218378350ab141efe5df81d88acb7dc4dc787d6170cd07fa"
+    },
+    {
+      "key": "gw-if-only-f03",
+      "path": "assets/audio/sentences/gw-if-only-f03.ogg",
+      "duration_seconds": 3.66,
+      "bytes": 23615,
+      "sha256": "99ecd97e92ab3eba4c52ec94a69cd173f0eb8a400a483b3ff81596a59d28ffae",
+      "text_sha256": "f523183c8fc140a9a83a33ab9276af2586f9a58c420a201d9047d3f315c1b73e",
+      "spoken_sha256": "f523183c8fc140a9a83a33ab9276af2586f9a58c420a201d9047d3f315c1b73e"
+    },
+    {
+      "key": "gw-if-only-f04",
+      "path": "assets/audio/sentences/gw-if-only-f04.ogg",
+      "duration_seconds": 3.06,
+      "bytes": 20974,
+      "sha256": "ad1f8a246caf4f5a470fa874ff16a7c167376fe5c441a7b7f9fef26151c42941",
+      "text_sha256": "873a0ac638f5c7cf8d664809ca45d8ecb486c20f585da60d3d857a3dfe55f6c7",
+      "spoken_sha256": "873a0ac638f5c7cf8d664809ca45d8ecb486c20f585da60d3d857a3dfe55f6c7"
+    },
+    {
+      "key": "gw-if-only-f05",
+      "path": "assets/audio/sentences/gw-if-only-f05.ogg",
+      "duration_seconds": 3.47,
+      "bytes": 22487,
+      "sha256": "743b4e39b81619a33e520348598e7dd835b54a877750ed8a02e9353b59e215e5",
+      "text_sha256": "d776e5493bd273fc26f436bf431a9e64049d8b29299b3e9f6404ccc8df3c1a47",
+      "spoken_sha256": "d776e5493bd273fc26f436bf431a9e64049d8b29299b3e9f6404ccc8df3c1a47"
+    },
+    {
+      "key": "gw-if-only-f06",
+      "path": "assets/audio/sentences/gw-if-only-f06.ogg",
+      "duration_seconds": 2.82,
+      "bytes": 18115,
+      "sha256": "3a2a62400f8b12acbab309f6883f5f3ca859c7090c10354298642dab990de469",
+      "text_sha256": "90e1823526d8ca3b74716a2e681827a3973cba3e017e67f53c9a962c26d64daa",
+      "spoken_sha256": "90e1823526d8ca3b74716a2e681827a3973cba3e017e67f53c9a962c26d64daa"
+    },
+    {
+      "key": "gw-if-only-f07",
+      "path": "assets/audio/sentences/gw-if-only-f07.ogg",
+      "duration_seconds": 3.68,
+      "bytes": 23130,
+      "sha256": "3d987b10c3f06c1342006284aad27dde1e30854aead66426862c40a82e9bab96",
+      "text_sha256": "6151d1d6e076100de636813bd2308e62cf00c8da7e06bb3f76f95fd1e45b93ee",
+      "spoken_sha256": "6151d1d6e076100de636813bd2308e62cf00c8da7e06bb3f76f95fd1e45b93ee"
+    },
+    {
+      "key": "gw-if-only-f08",
+      "path": "assets/audio/sentences/gw-if-only-f08.ogg",
+      "duration_seconds": 4.59,
+      "bytes": 27256,
+      "sha256": "f2d13a172e76f06abb49c4c749e834a261662c3496a5ddd0007395b54fcfc3d2",
+      "text_sha256": "2a685e66a95e401369a6b1604dec02867b17ed1adb01e73bce18a5b8a4dc79d9",
+      "spoken_sha256": "2a685e66a95e401369a6b1604dec02867b17ed1adb01e73bce18a5b8a4dc79d9"
+    },
+    {
+      "key": "gw-in-one-sentence-t01",
+      "path": "assets/audio/sentences/gw-in-one-sentence-t01.ogg",
+      "duration_seconds": 3.7,
+      "bytes": 23085,
+      "sha256": "f800398b64b90642116f9bda3da8e191a89618760faa9a924c12896c695350e2",
+      "text_sha256": "9c32d1199a36f92d1b30cb262429e552752ea985b9897f3c25820004f7ffd2fd",
+      "spoken_sha256": "9c32d1199a36f92d1b30cb262429e552752ea985b9897f3c25820004f7ffd2fd"
+    },
+    {
+      "key": "gw-in-one-sentence-t02",
+      "path": "assets/audio/sentences/gw-in-one-sentence-t02.ogg",
+      "duration_seconds": 4.32,
+      "bytes": 26231,
+      "sha256": "3eb05f64392fbada34c109a55dc27aac2921060e86dfb2c9bfca67d395631f34",
+      "text_sha256": "30ba924f9d5ae2785423bbb6cfdffd856b333b9ad094c86980877ce96e500a7f",
+      "spoken_sha256": "30ba924f9d5ae2785423bbb6cfdffd856b333b9ad094c86980877ce96e500a7f"
+    },
+    {
+      "key": "gw-in-one-sentence-t03",
+      "path": "assets/audio/sentences/gw-in-one-sentence-t03.ogg",
+      "duration_seconds": 4.5,
+      "bytes": 27029,
+      "sha256": "55f77a5cd043cadd2cc0272db5a81b7f79bc1a5737e28dbd0508cfc41d9837e5",
+      "text_sha256": "cf7d33a6899eaa1af86f9320f0af25ee6058061208f37e7f9cc1f1d44e72305e",
+      "spoken_sha256": "cf7d33a6899eaa1af86f9320f0af25ee6058061208f37e7f9cc1f1d44e72305e"
+    },
+    {
+      "key": "gw-in-one-sentence-t04",
+      "path": "assets/audio/sentences/gw-in-one-sentence-t04.ogg",
+      "duration_seconds": 3.66,
+      "bytes": 22274,
+      "sha256": "cce5ab876f7454d68a5efe4abe9423d0ccc948b8eb3f510eb135cbe3544d0774",
+      "text_sha256": "34fc1c8bd4edfeb1472f88954060b9269ee93bb6883e897106b428198cf0c9e4",
+      "spoken_sha256": "34fc1c8bd4edfeb1472f88954060b9269ee93bb6883e897106b428198cf0c9e4"
+    },
+    {
+      "key": "gw-in-one-sentence-t05",
+      "path": "assets/audio/sentences/gw-in-one-sentence-t05.ogg",
+      "duration_seconds": 3.71,
+      "bytes": 23057,
+      "sha256": "13fc1ec089768734c768386258e59da86c6b367c705e905a3adcd524d2d49248",
+      "text_sha256": "33c48eb3bfe692ae290c62aeed974d4f6798c5bccadc30ce57a39552a9ccf25e",
+      "spoken_sha256": "33c48eb3bfe692ae290c62aeed974d4f6798c5bccadc30ce57a39552a9ccf25e"
+    },
+    {
+      "key": "gw-in-one-sentence-t06",
+      "path": "assets/audio/sentences/gw-in-one-sentence-t06.ogg",
+      "duration_seconds": 3.49,
+      "bytes": 21534,
+      "sha256": "dbcd71c0a1bd24243ed035b8ff3112844e80c7d89925254833aa509d00d78d57",
+      "text_sha256": "44d7ad5834c35011d3215ae232e700056bb689962b856c4579993ae2f8046136",
+      "spoken_sha256": "44d7ad5834c35011d3215ae232e700056bb689962b856c4579993ae2f8046136"
+    },
+    {
+      "key": "gw-in-one-sentence-t07",
+      "path": "assets/audio/sentences/gw-in-one-sentence-t07.ogg",
+      "duration_seconds": 3.84,
+      "bytes": 23142,
+      "sha256": "13c14894b271b786e05ea4e96c59bffb672d9336456345f01933153c9ea590d6",
+      "text_sha256": "d7d74d69d3c88a99c701c6d9a94890ee73c3cc2369952a5b77a1c9eaea11202c",
+      "spoken_sha256": "d7d74d69d3c88a99c701c6d9a94890ee73c3cc2369952a5b77a1c9eaea11202c"
+    },
+    {
+      "key": "gw-in-one-sentence-t08",
+      "path": "assets/audio/sentences/gw-in-one-sentence-t08.ogg",
+      "duration_seconds": 4.21,
+      "bytes": 25083,
+      "sha256": "5891da15d432e8e92e09a0a23b121ade874efb1a28557b7184c32b91b46e1e5c",
+      "text_sha256": "742ae2a00862512f85c70a1bfa24c3368b0edf4d83dd8656c367528056387133",
+      "spoken_sha256": "742ae2a00862512f85c70a1bfa24c3368b0edf4d83dd8656c367528056387133"
+    },
+    {
+      "key": "gw-in-one-sentence-t09",
+      "path": "assets/audio/sentences/gw-in-one-sentence-t09.ogg",
+      "duration_seconds": 3.09,
+      "bytes": 19680,
+      "sha256": "0b436d9ec99ed583ccd739e512b01085de7b426b359102fcdb18e5412908b1e8",
+      "text_sha256": "9bb2609051d02fe899be01033db3dfe0929eb21b7c26b7a5432962410b070c30",
+      "spoken_sha256": "9bb2609051d02fe899be01033db3dfe0929eb21b7c26b7a5432962410b070c30"
+    },
+    {
+      "key": "gw-in-one-sentence-t10",
+      "path": "assets/audio/sentences/gw-in-one-sentence-t10.ogg",
+      "duration_seconds": 2.91,
+      "bytes": 20032,
+      "sha256": "e770086519cb9bc90452f8b000c4190eb05593aa5e72c40f891a9c312e7cd862",
+      "text_sha256": "6801c7806e57f1dbdf81fb275a6d29b3570c76c0bcb233223abf8c152f73b494",
+      "spoken_sha256": "6801c7806e57f1dbdf81fb275a6d29b3570c76c0bcb233223abf8c152f73b494"
+    },
+    {
+      "key": "gw-in-one-sentence-t11",
+      "path": "assets/audio/sentences/gw-in-one-sentence-t11.ogg",
+      "duration_seconds": 3.89,
+      "bytes": 23405,
+      "sha256": "8992bcbde1eaeadb9c385c4102d1ebe6d87ea5a773871f6c0561d74892089149",
+      "text_sha256": "764d6d569b20ecbbfd5140ac46014b5d2a54522dfe5bd9dc82a5d172cd77c68b",
+      "spoken_sha256": "764d6d569b20ecbbfd5140ac46014b5d2a54522dfe5bd9dc82a5d172cd77c68b"
+    },
+    {
+      "key": "gw-in-one-sentence-t12",
+      "path": "assets/audio/sentences/gw-in-one-sentence-t12.ogg",
+      "duration_seconds": 3.1,
+      "bytes": 20297,
+      "sha256": "02e276304bc34653c843a3444aa65899139e91e0bd702e8b04b195267b8d425f",
+      "text_sha256": "88dfbaa7be7a53a2b195d56425ab7fe779afe3aa8e02e0d555459114d0e99498",
+      "spoken_sha256": "88dfbaa7be7a53a2b195d56425ab7fe779afe3aa8e02e0d555459114d0e99498"
+    },
+    {
+      "key": "gw-in-one-sentence-f01",
+      "path": "assets/audio/sentences/gw-in-one-sentence-f01.ogg",
+      "duration_seconds": 3.71,
+      "bytes": 22211,
+      "sha256": "03bec37a5529b8eb2e747c7bcb97cdfc790d1c2cf68b475432d401c28af5eeae",
+      "text_sha256": "102f5e8897895a0953797fe7d5d03c58e2d8b2907da101b26809ac2685978576",
+      "spoken_sha256": "102f5e8897895a0953797fe7d5d03c58e2d8b2907da101b26809ac2685978576"
+    },
+    {
+      "key": "gw-in-one-sentence-f02",
+      "path": "assets/audio/sentences/gw-in-one-sentence-f02.ogg",
+      "duration_seconds": 3.66,
+      "bytes": 23690,
+      "sha256": "5e70b652e965bc6bc6df034d9dfc0d83e582276f777e3235e6024670e27c3053",
+      "text_sha256": "6d05ec7a427dce1f9470ea628151a7bc50728ef9eb741d1754e6a92e3fb7e320",
+      "spoken_sha256": "6d05ec7a427dce1f9470ea628151a7bc50728ef9eb741d1754e6a92e3fb7e320"
+    },
+    {
+      "key": "gw-in-one-sentence-f03",
+      "path": "assets/audio/sentences/gw-in-one-sentence-f03.ogg",
+      "duration_seconds": 4.3,
+      "bytes": 27042,
+      "sha256": "520008ae28b5fdeea685f9000bbb194f669a27e4c64c0ea50d0df6f8d2ac4a41",
+      "text_sha256": "6321a0ec5da0291d1814d99cc0f749c10d4158640563eafd31ba074a9db4296e",
+      "spoken_sha256": "6321a0ec5da0291d1814d99cc0f749c10d4158640563eafd31ba074a9db4296e"
+    },
+    {
+      "key": "gw-in-one-sentence-f04",
+      "path": "assets/audio/sentences/gw-in-one-sentence-f04.ogg",
+      "duration_seconds": 4.06,
+      "bytes": 24403,
+      "sha256": "d9eee95a77f2c3be2cc6329a5f671c826875ea5b1113893f8bcf1e3f2c84a249",
+      "text_sha256": "d7fa8f1d99fa7c70a96b61769e42f3594e630cc21e178c7ce075624340e43e8d",
+      "spoken_sha256": "d7fa8f1d99fa7c70a96b61769e42f3594e630cc21e178c7ce075624340e43e8d"
+    },
+    {
+      "key": "gw-in-one-sentence-f05",
+      "path": "assets/audio/sentences/gw-in-one-sentence-f05.ogg",
+      "duration_seconds": 3.78,
+      "bytes": 22452,
+      "sha256": "3c4ea8db7fd6294bb5de863b86ce22a524ac62244ec88adb2076d28d25c6dcf2",
+      "text_sha256": "1a4764abf1b230fd54f837329d67ae068dfe828d295d67b657284eff726dd7dc",
+      "spoken_sha256": "1a4764abf1b230fd54f837329d67ae068dfe828d295d67b657284eff726dd7dc"
+    },
+    {
+      "key": "gw-in-one-sentence-f06",
+      "path": "assets/audio/sentences/gw-in-one-sentence-f06.ogg",
+      "duration_seconds": 3.58,
+      "bytes": 22402,
+      "sha256": "e171e037d4f44154b8d89c02249dcb9d033d8a35f295b5e414770cb997148b15",
+      "text_sha256": "7d19edaf7a6d13c80f1287c05da9fe93e531074a40257ea5593cb5932cb32f62",
+      "spoken_sha256": "7d19edaf7a6d13c80f1287c05da9fe93e531074a40257ea5593cb5932cb32f62"
+    },
+    {
+      "key": "gw-in-one-sentence-f07",
+      "path": "assets/audio/sentences/gw-in-one-sentence-f07.ogg",
+      "duration_seconds": 3.58,
+      "bytes": 22941,
+      "sha256": "5082a99952cad4d25559b699e7cc305e6f0e2bcb6c2148915dec108697e825d0",
+      "text_sha256": "54e81501f49dae65e9098a40671c95f18c34a52e3de0ed2ddcd25a9ebf8f6297",
+      "spoken_sha256": "54e81501f49dae65e9098a40671c95f18c34a52e3de0ed2ddcd25a9ebf8f6297"
+    },
+    {
+      "key": "gw-in-one-sentence-f08",
+      "path": "assets/audio/sentences/gw-in-one-sentence-f08.ogg",
+      "duration_seconds": 3.82,
+      "bytes": 23732,
+      "sha256": "a5cd0e99b02a588f4ba107e9696de3f1477536e6cb713a78265a6371f078ae55",
+      "text_sha256": "4edd72a85ac4d644ef720e505942875e55af10100120d26136f679a98f06a1f7",
+      "spoken_sha256": "4edd72a85ac4d644ef720e505942875e55af10100120d26136f679a98f06a1f7"
+    },
+    {
+      "key": "gw-short-and-formal-t01",
+      "path": "assets/audio/sentences/gw-short-and-formal-t01.ogg",
+      "duration_seconds": 4.0,
+      "bytes": 23707,
+      "sha256": "b3d5680e8af3e4b4033e71a85c75804ac7b572ac4af585154c5237faf5529d3e",
+      "text_sha256": "3f7e4bb045e80d08d8b6de5de908cb99bfed0f506893fd95bd52a0ab5f986a5a",
+      "spoken_sha256": "3f7e4bb045e80d08d8b6de5de908cb99bfed0f506893fd95bd52a0ab5f986a5a"
+    },
+    {
+      "key": "gw-short-and-formal-t02",
+      "path": "assets/audio/sentences/gw-short-and-formal-t02.ogg",
+      "duration_seconds": 3.73,
+      "bytes": 23689,
+      "sha256": "87f8865d42dab901501ff08dd41df3b519cfc67aa1f83bb053f5de4a79eaff8d",
+      "text_sha256": "69f04c3bf5b3f7d33d1b12745925d83f2fa30ce6cafa6355e7fe91a8abea6f8e",
+      "spoken_sha256": "69f04c3bf5b3f7d33d1b12745925d83f2fa30ce6cafa6355e7fe91a8abea6f8e"
+    },
+    {
+      "key": "gw-short-and-formal-t03",
+      "path": "assets/audio/sentences/gw-short-and-formal-t03.ogg",
+      "duration_seconds": 3.62,
+      "bytes": 22860,
+      "sha256": "ed4c773d981d393abf6d75135cce1caf5a7f91c44d8b75638e241769b734aaa4",
+      "text_sha256": "0a6adee9a780d6f847f6f16a6d9402ad61a69129c6b0df6f75c6f66148a6a424",
+      "spoken_sha256": "0a6adee9a780d6f847f6f16a6d9402ad61a69129c6b0df6f75c6f66148a6a424"
+    },
+    {
+      "key": "gw-short-and-formal-t04",
+      "path": "assets/audio/sentences/gw-short-and-formal-t04.ogg",
+      "duration_seconds": 2.99,
+      "bytes": 19455,
+      "sha256": "f666603d2ba82649cac6265e2b4bf7bda41ffeac47bb9edcb8778099251c8f67",
+      "text_sha256": "a9e343a175a287a9f823a7dc63dbbae4b4bd01814183e8df043087e2ed0c5ad8",
+      "spoken_sha256": "a9e343a175a287a9f823a7dc63dbbae4b4bd01814183e8df043087e2ed0c5ad8"
+    },
+    {
+      "key": "gw-short-and-formal-t05",
+      "path": "assets/audio/sentences/gw-short-and-formal-t05.ogg",
+      "duration_seconds": 3.36,
+      "bytes": 20829,
+      "sha256": "f48b1bf74c2b1a784d464ae5304cd738ec6c1d8fc4240060cf9583e942359796",
+      "text_sha256": "a336179b742385e0f7bee30339d4fda7098540e68aaf54f698c6cd4333854214",
+      "spoken_sha256": "a336179b742385e0f7bee30339d4fda7098540e68aaf54f698c6cd4333854214"
+    },
+    {
+      "key": "gw-short-and-formal-t06",
+      "path": "assets/audio/sentences/gw-short-and-formal-t06.ogg",
+      "duration_seconds": 3.46,
+      "bytes": 21193,
+      "sha256": "f5cc683c7e3950cda1abc71198a6cee96289ce9425a664b7dfe34577db70b7b6",
+      "text_sha256": "be849f4544aef6d9f05e922b3731a643a600bfad850ad148ec8f627961ce3905",
+      "spoken_sha256": "be849f4544aef6d9f05e922b3731a643a600bfad850ad148ec8f627961ce3905"
+    },
+    {
+      "key": "gw-short-and-formal-t07",
+      "path": "assets/audio/sentences/gw-short-and-formal-t07.ogg",
+      "duration_seconds": 3.65,
+      "bytes": 21523,
+      "sha256": "e79df5e1e4bc1e42884e8794d1805e35a9c36b57238f5d477880f6ce9ff79b3d",
+      "text_sha256": "97563b10de96afcacf4386289476bac095ed6bcf8ad97c0a4c62f0f2fe82d478",
+      "spoken_sha256": "97563b10de96afcacf4386289476bac095ed6bcf8ad97c0a4c62f0f2fe82d478"
+    },
+    {
+      "key": "gw-short-and-formal-t08",
+      "path": "assets/audio/sentences/gw-short-and-formal-t08.ogg",
+      "duration_seconds": 4.16,
+      "bytes": 26225,
+      "sha256": "b0edc39722b068b60a3b28d5bd0486db93169fc0fff65a31b2fa1f603baefc08",
+      "text_sha256": "1d3bd58a003c995e035d568bc11fa4d8847ea30191312574db606f2d4e19823b",
+      "spoken_sha256": "1d3bd58a003c995e035d568bc11fa4d8847ea30191312574db606f2d4e19823b"
+    },
+    {
+      "key": "gw-short-and-formal-t09",
+      "path": "assets/audio/sentences/gw-short-and-formal-t09.ogg",
+      "duration_seconds": 3.28,
+      "bytes": 21138,
+      "sha256": "bc942bbc130868626c05ef99729543b06f3c4ee5463743d42c02fa36d0ba5ba1",
+      "text_sha256": "6e4b3937c4bfa2994dd1b9e7e1e00d8e08e95111aad1fd9f41447470cae43faf",
+      "spoken_sha256": "6e4b3937c4bfa2994dd1b9e7e1e00d8e08e95111aad1fd9f41447470cae43faf"
+    },
+    {
+      "key": "gw-short-and-formal-t10",
+      "path": "assets/audio/sentences/gw-short-and-formal-t10.ogg",
+      "duration_seconds": 3.6,
+      "bytes": 22455,
+      "sha256": "77fdd9196b21d1e53a4f99f01d5350084d3d15b74f28bedc7f4b2725cd49a2af",
+      "text_sha256": "1025bd4e3655dd78d4ed5805d0ee0ecb48f7406d7681ad7cbd5b74e5c588017a",
+      "spoken_sha256": "1025bd4e3655dd78d4ed5805d0ee0ecb48f7406d7681ad7cbd5b74e5c588017a"
+    },
+    {
+      "key": "gw-short-and-formal-t11",
+      "path": "assets/audio/sentences/gw-short-and-formal-t11.ogg",
+      "duration_seconds": 3.17,
+      "bytes": 20037,
+      "sha256": "3a3c1fe6a43faed025efcad9135ee24f991fdfdb57a773438b1b0e4d1814c7ad",
+      "text_sha256": "e48626da9c3750f436ea334c74323a82c01e2b2ce6e2b6037dfb8622563debfe",
+      "spoken_sha256": "e48626da9c3750f436ea334c74323a82c01e2b2ce6e2b6037dfb8622563debfe"
+    },
+    {
+      "key": "gw-short-and-formal-t12",
+      "path": "assets/audio/sentences/gw-short-and-formal-t12.ogg",
+      "duration_seconds": 3.71,
+      "bytes": 22326,
+      "sha256": "2bde99bb430714a73a230b47f0b7ed166772d719ce6281171dee55535b4739a0",
+      "text_sha256": "ecf8cfd0182d11a65b115106d005253b0373bc0fca6fea64fc9f27f1c40de6fe",
+      "spoken_sha256": "ecf8cfd0182d11a65b115106d005253b0373bc0fca6fea64fc9f27f1c40de6fe"
+    },
+    {
+      "key": "gw-short-and-formal-f01",
+      "path": "assets/audio/sentences/gw-short-and-formal-f01.ogg",
+      "duration_seconds": 3.22,
+      "bytes": 20454,
+      "sha256": "9910928c8252afac7280ea810b54e197722c29cc2934803abacf64f0632bbf34",
+      "text_sha256": "f0204f9874d27a4dbb90cb9dec48d2638c929dfcc1f3ec3afd68702bd474244a",
+      "spoken_sha256": "f0204f9874d27a4dbb90cb9dec48d2638c929dfcc1f3ec3afd68702bd474244a"
+    },
+    {
+      "key": "gw-short-and-formal-f02",
+      "path": "assets/audio/sentences/gw-short-and-formal-f02.ogg",
+      "duration_seconds": 3.76,
+      "bytes": 23637,
+      "sha256": "6ec3dda326515be929973ff7b88dae6a46e07ba220e5ac5f49b3ff69fc17a1c0",
+      "text_sha256": "e3ecee6f3aaff4425992b5bfd2efb361d07b5d365378440a6aefb8117786debf",
+      "spoken_sha256": "e3ecee6f3aaff4425992b5bfd2efb361d07b5d365378440a6aefb8117786debf"
+    },
+    {
+      "key": "gw-short-and-formal-f03",
+      "path": "assets/audio/sentences/gw-short-and-formal-f03.ogg",
+      "duration_seconds": 4.1,
+      "bytes": 24682,
+      "sha256": "76cfd4056913f4274a3694a48a12b9336121a1d20bc8ce988678c770a725605b",
+      "text_sha256": "3e2c661b692357c43e2fc518f87ed5d0a0e4548abcd35dabaa2fd27dd2faa978",
+      "spoken_sha256": "3e2c661b692357c43e2fc518f87ed5d0a0e4548abcd35dabaa2fd27dd2faa978"
+    },
+    {
+      "key": "gw-short-and-formal-f04",
+      "path": "assets/audio/sentences/gw-short-and-formal-f04.ogg",
+      "duration_seconds": 3.42,
+      "bytes": 22298,
+      "sha256": "b3a5cb3cc7af5b2b829423315360724b7380ba6075a5689a767bbc7f44198c49",
+      "text_sha256": "3b10931f4e4d6c3a7ba27536d66dfb1f9010f749560e8fa8fd949b2d5e527ef6",
+      "spoken_sha256": "3b10931f4e4d6c3a7ba27536d66dfb1f9010f749560e8fa8fd949b2d5e527ef6"
+    },
+    {
+      "key": "gw-short-and-formal-f05",
+      "path": "assets/audio/sentences/gw-short-and-formal-f05.ogg",
+      "duration_seconds": 4.13,
+      "bytes": 25557,
+      "sha256": "14cc9d0f3b9b6c6eca6d77c040a1bf185676fa9a35e85cefee5986fae10bb2c9",
+      "text_sha256": "eef78078f6966929b8384007465aa7d32fbb2307beef871019041293e40ef496",
+      "spoken_sha256": "eef78078f6966929b8384007465aa7d32fbb2307beef871019041293e40ef496"
+    },
+    {
+      "key": "gw-short-and-formal-f06",
+      "path": "assets/audio/sentences/gw-short-and-formal-f06.ogg",
+      "duration_seconds": 3.26,
+      "bytes": 20250,
+      "sha256": "14195267339c5ef1ccfe9c0b534a2f903766cd2afcd5c8e8f5237cd426cf5879",
+      "text_sha256": "91c9bf09317c8b18d540fa67f726e6d279fcba1e6b0b1e9a8142c9ee0d244d99",
+      "spoken_sha256": "91c9bf09317c8b18d540fa67f726e6d279fcba1e6b0b1e9a8142c9ee0d244d99"
+    },
+    {
+      "key": "gw-short-and-formal-f07",
+      "path": "assets/audio/sentences/gw-short-and-formal-f07.ogg",
+      "duration_seconds": 4.32,
+      "bytes": 26347,
+      "sha256": "832ec3db852a8ea31d0afbd20ec91d28b777de8d880a623e1b374c33d09b6034",
+      "text_sha256": "23654e5c7d81aa27aa97968d3fe42f94d0b3ee56c5fbf22bdb64b10d7bec473d",
+      "spoken_sha256": "23654e5c7d81aa27aa97968d3fe42f94d0b3ee56c5fbf22bdb64b10d7bec473d"
+    },
+    {
+      "key": "gw-short-and-formal-f08",
+      "path": "assets/audio/sentences/gw-short-and-formal-f08.ogg",
+      "duration_seconds": 3.44,
+      "bytes": 22497,
+      "sha256": "a899177b6f3426e00b65f4ac3c8962352163867e72581648cec27fae25c9b636",
+      "text_sha256": "5c3b2e86444f04a337b551859ef630cc8229afaa2fc8dbfacd704e1b3476393d",
+      "spoken_sha256": "5c3b2e86444f04a337b551859ef630cc8229afaa2fc8dbfacd704e1b3476393d"
+    },
+    {
+      "key": "gb-a-1-01",
+      "path": "assets/audio/sentences/gb-a-1-01.ogg",
+      "duration_seconds": 2.53,
+      "bytes": 16639,
+      "sha256": "47aced2ad89cfb3de1539a4dc09e1accae6bcf4933a4e6745903ea0b281c808b",
+      "text_sha256": "46df699dccf278762bb8d17f2da5c5b1c173101df58a06e6efa81a8551bdb4fa",
+      "spoken_sha256": "46df699dccf278762bb8d17f2da5c5b1c173101df58a06e6efa81a8551bdb4fa"
+    },
+    {
+      "key": "gb-a-1-02",
+      "path": "assets/audio/sentences/gb-a-1-02.ogg",
+      "duration_seconds": 2.83,
+      "bytes": 18617,
+      "sha256": "3377088ba0b9f39814c3703a8358d1326dcb3596bc622908b6505fac10da05a5",
+      "text_sha256": "de8319da0994bbe304c9b0265b042731347f6c542d6711722f030d83a4c5a916",
+      "spoken_sha256": "de8319da0994bbe304c9b0265b042731347f6c542d6711722f030d83a4c5a916"
+    },
+    {
+      "key": "gb-a-1-03",
+      "path": "assets/audio/sentences/gb-a-1-03.ogg",
+      "duration_seconds": 2.08,
+      "bytes": 14856,
+      "sha256": "f94c287e062848520e75d397329b77f54b0e87a1c466cf367926589981107cfd",
+      "text_sha256": "c2fa7c0b918541c4f52bbc092683ccf0b90cce3f3c48d50c66d95fd43c70d121",
+      "spoken_sha256": "c2fa7c0b918541c4f52bbc092683ccf0b90cce3f3c48d50c66d95fd43c70d121"
+    },
+    {
+      "key": "gb-a-1-04",
+      "path": "assets/audio/sentences/gb-a-1-04.ogg",
+      "duration_seconds": 2.96,
+      "bytes": 19343,
+      "sha256": "328ab46d403749b104118c91a178495dd613580fea3bb237474235727a46065b",
+      "text_sha256": "5bee81faccc9b3994ba9e2a30afe504b55c76aa24f5df70c764d779c10050ffd",
+      "spoken_sha256": "5bee81faccc9b3994ba9e2a30afe504b55c76aa24f5df70c764d779c10050ffd"
+    },
+    {
+      "key": "gb-a-1-05",
+      "path": "assets/audio/sentences/gb-a-1-05.ogg",
+      "duration_seconds": 2.82,
+      "bytes": 17918,
+      "sha256": "39a30bcd964376a15bf92ed0fc3121fc3f66396f86384460b40e60c98a966a55",
+      "text_sha256": "53be8f5f984d700eb8f24aa41d19528c51065e09a45a42018190a4bca4306b3a",
+      "spoken_sha256": "53be8f5f984d700eb8f24aa41d19528c51065e09a45a42018190a4bca4306b3a"
+    },
+    {
+      "key": "gb-a-1-06",
+      "path": "assets/audio/sentences/gb-a-1-06.ogg",
+      "duration_seconds": 2.34,
+      "bytes": 15621,
+      "sha256": "470653e5b9ac7b1714f8e25b3662b2c03c2e6174efb14edf9155011de1b16934",
+      "text_sha256": "8d03499a06653298532e68f8365337e947e1493633a674f272b0c6cc32e3791a",
+      "spoken_sha256": "8d03499a06653298532e68f8365337e947e1493633a674f272b0c6cc32e3791a"
+    },
+    {
+      "key": "gb-a-1-07",
+      "path": "assets/audio/sentences/gb-a-1-07.ogg",
+      "duration_seconds": 3.22,
+      "bytes": 20351,
+      "sha256": "8bde7d812dbd8ce844e1464012b12d4bc8e05c6a066044b9697356d47441d6c2",
+      "text_sha256": "c3569d4d7efd33d8ca24fe87c8a3493321c2d9aa67ed3d61aad2f96ebc821598",
+      "spoken_sha256": "c3569d4d7efd33d8ca24fe87c8a3493321c2d9aa67ed3d61aad2f96ebc821598"
+    },
+    {
+      "key": "gb-a-1-08",
+      "path": "assets/audio/sentences/gb-a-1-08.ogg",
+      "duration_seconds": 2.38,
+      "bytes": 16728,
+      "sha256": "142b200b2c74fbd6d773c18e5d129b93b59eb960c4f753f8d4d5c9507c6e8cbc",
+      "text_sha256": "f8fde3358413598f687866767a7b6ef7b28d1247236f5e0459f4d29b4d4176f3",
+      "spoken_sha256": "f8fde3358413598f687866767a7b6ef7b28d1247236f5e0459f4d29b4d4176f3"
+    },
+    {
+      "key": "gb-a-2-01",
+      "path": "assets/audio/sentences/gb-a-2-01.ogg",
+      "duration_seconds": 2.38,
+      "bytes": 15927,
+      "sha256": "44e0cbbc185eaf47b407f5af3950577cef58f9da405976adb72544b80511b381",
+      "text_sha256": "3e3d94cfaa60bce7a8011687678e7d2cf0079fd8a0e8f70208d362909a4b755f",
+      "spoken_sha256": "3e3d94cfaa60bce7a8011687678e7d2cf0079fd8a0e8f70208d362909a4b755f"
+    },
+    {
+      "key": "gb-a-2-02",
+      "path": "assets/audio/sentences/gb-a-2-02.ogg",
+      "duration_seconds": 2.66,
+      "bytes": 17324,
+      "sha256": "61832f875108c1c3872e89cb9de2c8b475f7d0323e1861eea39c0fb84ae3167a",
+      "text_sha256": "529d60d08b7e56e58ffc69e5dd9dea0725eb46c5653fe3075a577dfce37a9568",
+      "spoken_sha256": "529d60d08b7e56e58ffc69e5dd9dea0725eb46c5653fe3075a577dfce37a9568"
+    },
+    {
+      "key": "gb-a-2-03",
+      "path": "assets/audio/sentences/gb-a-2-03.ogg",
+      "duration_seconds": 2.27,
+      "bytes": 15266,
+      "sha256": "b8d1c1d1dc762cbf7676d1e933fb4c7a8660943e062d61085f25e47cc7c15f18",
+      "text_sha256": "7da798c01200a4af1a89c0a76104753b5ca265f27a208e4c39edf0cdfea11585",
+      "spoken_sha256": "7da798c01200a4af1a89c0a76104753b5ca265f27a208e4c39edf0cdfea11585"
+    },
+    {
+      "key": "gb-a-2-04",
+      "path": "assets/audio/sentences/gb-a-2-04.ogg",
+      "duration_seconds": 3.52,
+      "bytes": 22103,
+      "sha256": "b3c9305a6c5346467c3b2e58e730c1c8b379c8204168d8bed221658465724dca",
+      "text_sha256": "a82020f54b95c753d83bb4f14c0fb11cfbcee3f6e084d96324538f25c0025b07",
+      "spoken_sha256": "a82020f54b95c753d83bb4f14c0fb11cfbcee3f6e084d96324538f25c0025b07"
+    },
+    {
+      "key": "gb-a-2-05",
+      "path": "assets/audio/sentences/gb-a-2-05.ogg",
+      "duration_seconds": 2.43,
+      "bytes": 15812,
+      "sha256": "61cbf1b95666f9d43b4ebc8c8dbb614f83a5839871f1b56d503dc4cb8585607b",
+      "text_sha256": "205c3896d23bf93164c0e610d9eb60a0b7d49a576bf5f59c44db2d32e1a52862",
+      "spoken_sha256": "205c3896d23bf93164c0e610d9eb60a0b7d49a576bf5f59c44db2d32e1a52862"
+    },
+    {
+      "key": "gb-a-2-06",
+      "path": "assets/audio/sentences/gb-a-2-06.ogg",
+      "duration_seconds": 2.22,
+      "bytes": 15064,
+      "sha256": "634af57ddbd4ca0dd195c6a605f363a115554ec24cf2ad052c9d36267e1f519d",
+      "text_sha256": "0d289dfdc95151cb5e6b4a880e8c0eab6028a3deab1040236575a35bcd41338c",
+      "spoken_sha256": "0d289dfdc95151cb5e6b4a880e8c0eab6028a3deab1040236575a35bcd41338c"
+    },
+    {
+      "key": "gb-a-2-07",
+      "path": "assets/audio/sentences/gb-a-2-07.ogg",
+      "duration_seconds": 2.51,
+      "bytes": 17049,
+      "sha256": "3d00c2c8b84977844012cf352653d26c6e25301401d42472ca2b3ee4fd4aeea8",
+      "text_sha256": "a8b3e9ce7e7479c42e875330d8912b5154a6fa92ff4d52923f68d1ce4e31f753",
+      "spoken_sha256": "a8b3e9ce7e7479c42e875330d8912b5154a6fa92ff4d52923f68d1ce4e31f753"
+    },
+    {
+      "key": "gb-a-2-08",
+      "path": "assets/audio/sentences/gb-a-2-08.ogg",
+      "duration_seconds": 3.22,
+      "bytes": 21490,
+      "sha256": "44de1b06873512dd3ee9c2182a4ae52ecbd1e65391b198eeab21c3ca84558666",
+      "text_sha256": "5d018b0616e7e5671b5c68154ab2be6d56e9a575023efdfb5b666418776bb327",
+      "spoken_sha256": "5d018b0616e7e5671b5c68154ab2be6d56e9a575023efdfb5b666418776bb327"
+    },
+    {
+      "key": "gb-b-1-01",
+      "path": "assets/audio/sentences/gb-b-1-01.ogg",
+      "duration_seconds": 3.73,
+      "bytes": 22766,
+      "sha256": "95284012bc350601df0da2d5b0333a66ea66c9bf2ab31d038d49f81a5e1a1f83",
+      "text_sha256": "503a62cc692a3f21d36beb5e68671785716a40c8a1739bbaa66cd36294566aa8",
+      "spoken_sha256": "503a62cc692a3f21d36beb5e68671785716a40c8a1739bbaa66cd36294566aa8"
+    },
+    {
+      "key": "gb-b-1-02",
+      "path": "assets/audio/sentences/gb-b-1-02.ogg",
+      "duration_seconds": 3.54,
+      "bytes": 21464,
+      "sha256": "186b48b7d0a68842487e3053dc0f8d20c6cc893f6ce665699a55c77b3a357835",
+      "text_sha256": "edae9e1c2322c99c544c53f23e8c6887ff5a67521c3c1525bdece6ee5505224d",
+      "spoken_sha256": "edae9e1c2322c99c544c53f23e8c6887ff5a67521c3c1525bdece6ee5505224d"
+    },
+    {
+      "key": "gb-b-1-03",
+      "path": "assets/audio/sentences/gb-b-1-03.ogg",
+      "duration_seconds": 2.48,
+      "bytes": 16459,
+      "sha256": "1444d3486cd93dd59d09f53a27f5882b03fc64cbdd4f2ae22111ea58cbfd585a",
+      "text_sha256": "67d0f8add7dc2094fd69057eeb8965815edf6b57f6c74f1422a62d37914a3db4",
+      "spoken_sha256": "67d0f8add7dc2094fd69057eeb8965815edf6b57f6c74f1422a62d37914a3db4"
+    },
+    {
+      "key": "gb-b-1-04",
+      "path": "assets/audio/sentences/gb-b-1-04.ogg",
+      "duration_seconds": 3.74,
+      "bytes": 23487,
+      "sha256": "42a10a136912f8b08172ea4d19bc68003da6d3d9a84a5f0dbff095842cbe075c",
+      "text_sha256": "3bd482cacf853911ed6e9b26f44f93d44032789fa8e810af860b45cef8054377",
+      "spoken_sha256": "3bd482cacf853911ed6e9b26f44f93d44032789fa8e810af860b45cef8054377"
+    },
+    {
+      "key": "gb-b-1-05",
+      "path": "assets/audio/sentences/gb-b-1-05.ogg",
+      "duration_seconds": 2.75,
+      "bytes": 18111,
+      "sha256": "76c4c2ebf495e6f8bd552d46782271c0bbd61239e1c07d9c980a10a9c9072e44",
+      "text_sha256": "5f42b91f692aed4bf2ec36e980f5c944344fafe78a388f3f145b9c91182ad6dd",
+      "spoken_sha256": "5f42b91f692aed4bf2ec36e980f5c944344fafe78a388f3f145b9c91182ad6dd"
+    },
+    {
+      "key": "gb-b-1-06",
+      "path": "assets/audio/sentences/gb-b-1-06.ogg",
+      "duration_seconds": 3.71,
+      "bytes": 22598,
+      "sha256": "8e939b8871217206a7322012a2e5591ce9d1b78ac09a03ba8beeaaa1de9df8a5",
+      "text_sha256": "f7cdb42ed63f46241383dbe89d14946223b3d4daf447992afcc25ffd67ee2e5e",
+      "spoken_sha256": "f7cdb42ed63f46241383dbe89d14946223b3d4daf447992afcc25ffd67ee2e5e"
+    },
+    {
+      "key": "gb-b-1-07",
+      "path": "assets/audio/sentences/gb-b-1-07.ogg",
+      "duration_seconds": 3.54,
+      "bytes": 22129,
+      "sha256": "5b8de04f8c4cdf684fd057ced735fbee340f2cdfe9938c64ff9bba51489ef1c8",
+      "text_sha256": "8e027bda3c97f42520d75dfebc74acbba25280b078acbbd9a61961f6fb95d8dc",
+      "spoken_sha256": "8e027bda3c97f42520d75dfebc74acbba25280b078acbbd9a61961f6fb95d8dc"
+    },
+    {
+      "key": "gb-b-1-08",
+      "path": "assets/audio/sentences/gb-b-1-08.ogg",
+      "duration_seconds": 3.07,
+      "bytes": 19199,
+      "sha256": "49ddd6b8f2a04f9b7d58aa7cc8ecb4cd5a5f5a42c406317bb9672293bdfcdb47",
+      "text_sha256": "2551ff683600b2907ba25a41a09ca8103fb6a2adf91bed1983fc30408ae96875",
+      "spoken_sha256": "2551ff683600b2907ba25a41a09ca8103fb6a2adf91bed1983fc30408ae96875"
+    },
+    {
+      "key": "gb-b-2-01",
+      "path": "assets/audio/sentences/gb-b-2-01.ogg",
+      "duration_seconds": 3.07,
+      "bytes": 19787,
+      "sha256": "f90307d99fcc5c3e7bd5bb049bc08dda89ab03202dd7f17a46126424d88a53cc",
+      "text_sha256": "2421d1f6ebad59a9e24ad8e2c498e31494df318157da269202fa3e23524e399d",
+      "spoken_sha256": "2421d1f6ebad59a9e24ad8e2c498e31494df318157da269202fa3e23524e399d"
+    },
+    {
+      "key": "gb-b-2-02",
+      "path": "assets/audio/sentences/gb-b-2-02.ogg",
+      "duration_seconds": 3.63,
+      "bytes": 22398,
+      "sha256": "b26929ee3f332a1b6fa7de0c1f7ff2796115442b4482c73cb40d81a0e4e4f1f5",
+      "text_sha256": "b417467280f0be21dae9dfd6552c3d03aefd33d992aaf454c601d5cb74294f1c",
+      "spoken_sha256": "b417467280f0be21dae9dfd6552c3d03aefd33d992aaf454c601d5cb74294f1c"
+    },
+    {
+      "key": "gb-b-2-03",
+      "path": "assets/audio/sentences/gb-b-2-03.ogg",
+      "duration_seconds": 3.25,
+      "bytes": 20884,
+      "sha256": "73af6eab230062b3ac8b81c530d182321125828831e4df0aa590cff1444afaf9",
+      "text_sha256": "aa1d5ad2c4c00fbc27ae066b3680bd38bd7391503f08ec242e1def8524f4129e",
+      "spoken_sha256": "aa1d5ad2c4c00fbc27ae066b3680bd38bd7391503f08ec242e1def8524f4129e"
+    },
+    {
+      "key": "gb-b-2-04",
+      "path": "assets/audio/sentences/gb-b-2-04.ogg",
+      "duration_seconds": 3.15,
+      "bytes": 19978,
+      "sha256": "f769776c368de13bde6ff5e6f0ef58e479f2ac8465431c4f0ecc55d583e72755",
+      "text_sha256": "f506c5df87d8293354b035ec7d368c9b6729904cd680952cadc948e9e8bf51a1",
+      "spoken_sha256": "f506c5df87d8293354b035ec7d368c9b6729904cd680952cadc948e9e8bf51a1"
+    },
+    {
+      "key": "gb-b-2-05",
+      "path": "assets/audio/sentences/gb-b-2-05.ogg",
+      "duration_seconds": 3.14,
+      "bytes": 19316,
+      "sha256": "45cff5cbc219ba35d6dde3a4f7621504ca52ec774804d8ffea75c860d1dbecc8",
+      "text_sha256": "269f1a4c66a211a3c9a2395739aa0baf7b7202c3099c546c6cea29cf2d9b6961",
+      "spoken_sha256": "269f1a4c66a211a3c9a2395739aa0baf7b7202c3099c546c6cea29cf2d9b6961"
+    },
+    {
+      "key": "gb-b-2-06",
+      "path": "assets/audio/sentences/gb-b-2-06.ogg",
+      "duration_seconds": 3.54,
+      "bytes": 21895,
+      "sha256": "b9fb923b35e2bc24ed12b8ba29b8c2b6716432ccae73be489ede848df293a618",
+      "text_sha256": "6c86fcabb29ca6cab5c9081fd5464963a96f6b593eaa3821439b5931185c379d",
+      "spoken_sha256": "6c86fcabb29ca6cab5c9081fd5464963a96f6b593eaa3821439b5931185c379d"
+    },
+    {
+      "key": "gb-b-2-07",
+      "path": "assets/audio/sentences/gb-b-2-07.ogg",
+      "duration_seconds": 2.91,
+      "bytes": 20330,
+      "sha256": "bf75e1c6eb3e76f85e06564ab34be1875c7332a57bb4fc1e37ba5355a684f89b",
+      "text_sha256": "658f34c8793fa92c57aed7e3accb4be07fdffe1013ee54df0eb187e9a2af35c8",
+      "spoken_sha256": "658f34c8793fa92c57aed7e3accb4be07fdffe1013ee54df0eb187e9a2af35c8"
+    },
+    {
+      "key": "gb-b-2-08",
+      "path": "assets/audio/sentences/gb-b-2-08.ogg",
+      "duration_seconds": 3.58,
+      "bytes": 22818,
+      "sha256": "0b0bb55500f7082b7c769e25c9196da94d999d857545dc26ac08a8a1636c2de5",
+      "text_sha256": "d54a09b863ada1a3305038137be09ae6db49020c3a72319b540f81275a97dfff",
+      "spoken_sha256": "d54a09b863ada1a3305038137be09ae6db49020c3a72319b540f81275a97dfff"
+    },
+    {
+      "key": "gb-c-1-01",
+      "path": "assets/audio/sentences/gb-c-1-01.ogg",
+      "duration_seconds": 5.15,
+      "bytes": 29495,
+      "sha256": "cf30f763e09dccba271bf3eca4cac389c3a61ea911b9e7d0d9255365af771328",
+      "text_sha256": "c647e2fec04641d1b2e7d696e6729489b55e89c5ec61518754dac2bab669a6da",
+      "spoken_sha256": "c647e2fec04641d1b2e7d696e6729489b55e89c5ec61518754dac2bab669a6da"
+    },
+    {
+      "key": "gb-c-1-02",
+      "path": "assets/audio/sentences/gb-c-1-02.ogg",
+      "duration_seconds": 3.63,
+      "bytes": 22941,
+      "sha256": "0dab32aef498e02b1959aa9ee6562919701e2588a16bdec70761ffb764daf520",
+      "text_sha256": "8c133ead8a8032cb7476201f7063bf5190f1a9c0bc7ec2ed3b511fb3cb3d659f",
+      "spoken_sha256": "8c133ead8a8032cb7476201f7063bf5190f1a9c0bc7ec2ed3b511fb3cb3d659f"
+    },
+    {
+      "key": "gb-c-1-03",
+      "path": "assets/audio/sentences/gb-c-1-03.ogg",
+      "duration_seconds": 4.11,
+      "bytes": 25015,
+      "sha256": "ac9183ceee91b7ff7288f4c41b9d4ff2f0ebe78f7a901220b3c76272766e3604",
+      "text_sha256": "9f75eea5d6762d46818bf99f3e29f7446f7155b328785d110d1e087987b119a1",
+      "spoken_sha256": "9f75eea5d6762d46818bf99f3e29f7446f7155b328785d110d1e087987b119a1"
+    },
+    {
+      "key": "gb-c-1-04",
+      "path": "assets/audio/sentences/gb-c-1-04.ogg",
+      "duration_seconds": 4.56,
+      "bytes": 28338,
+      "sha256": "b4e8ac48dd801dd56d70ee6ebb5e47354cba7a595c67059f49a3823fce8d119e",
+      "text_sha256": "9cb92c9d29743cfb72d2c99450c77a1c2a9067c084b079c3c3b64fcbd4585f71",
+      "spoken_sha256": "9cb92c9d29743cfb72d2c99450c77a1c2a9067c084b079c3c3b64fcbd4585f71"
+    },
+    {
+      "key": "gb-c-1-05",
+      "path": "assets/audio/sentences/gb-c-1-05.ogg",
+      "duration_seconds": 3.49,
+      "bytes": 22594,
+      "sha256": "a611a879b612f226fc2ce09dbe1be9445b3388d2af8b896d277a0d5113cd7e3d",
+      "text_sha256": "235aaddff7fa1d3fec176f0e1621491da1f63aa558a3f747dfc4358f0f66fb7f",
+      "spoken_sha256": "235aaddff7fa1d3fec176f0e1621491da1f63aa558a3f747dfc4358f0f66fb7f"
+    },
+    {
+      "key": "gb-c-1-06",
+      "path": "assets/audio/sentences/gb-c-1-06.ogg",
+      "duration_seconds": 3.62,
+      "bytes": 22261,
+      "sha256": "58a578c35448060006bbb22b60bec05290edfcc3d4769da9306d212246a4695a",
+      "text_sha256": "fb426ef5be7e2c852d20319986f11a00ad91448dda1fdfe28961c80efe568106",
+      "spoken_sha256": "fb426ef5be7e2c852d20319986f11a00ad91448dda1fdfe28961c80efe568106"
+    },
+    {
+      "key": "gb-c-1-07",
+      "path": "assets/audio/sentences/gb-c-1-07.ogg",
+      "duration_seconds": 4.08,
+      "bytes": 24363,
+      "sha256": "5fb2f4b6a36f13106f72937012ec2d215716493c957cce026b5b14864ac69263",
+      "text_sha256": "040b875d0fe1adfbe096f2d8983b7d8f99fba027efd01788b63eb720116fc9a9",
+      "spoken_sha256": "040b875d0fe1adfbe096f2d8983b7d8f99fba027efd01788b63eb720116fc9a9"
+    },
+    {
+      "key": "gb-c-1-08",
+      "path": "assets/audio/sentences/gb-c-1-08.ogg",
+      "duration_seconds": 5.02,
+      "bytes": 29375,
+      "sha256": "821f4eba140a18a5e7ac63405855df60e823555232a5f2557c3fb5f871acd364",
+      "text_sha256": "b9d2761660155460a5dac68b13f9b1b90b679c26373f4db4fd135be3c302bc7d",
+      "spoken_sha256": "b9d2761660155460a5dac68b13f9b1b90b679c26373f4db4fd135be3c302bc7d"
+    },
+    {
+      "key": "gb-c-2-01",
+      "path": "assets/audio/sentences/gb-c-2-01.ogg",
+      "duration_seconds": 4.82,
+      "bytes": 27835,
+      "sha256": "76a1293d58bec0de71fe0b014c74fab474dddbd07ef97b138c87642e781fc6a7",
+      "text_sha256": "dfe94791ee6948c2ed8b399a01dbd6a44ff0a6b9e38267d565dce2f8110929f4",
+      "spoken_sha256": "dfe94791ee6948c2ed8b399a01dbd6a44ff0a6b9e38267d565dce2f8110929f4"
+    },
+    {
+      "key": "gb-c-2-02",
+      "path": "assets/audio/sentences/gb-c-2-02.ogg",
+      "duration_seconds": 4.32,
+      "bytes": 27378,
+      "sha256": "7672261302ddec4a3e749423110f3d818755690c7e41dc15aba086ad3ddb02be",
+      "text_sha256": "3a3d082703e3df86d67ad3177e4f711fbcee35a48a8394aed137e58b51ec0162",
+      "spoken_sha256": "3a3d082703e3df86d67ad3177e4f711fbcee35a48a8394aed137e58b51ec0162"
+    },
+    {
+      "key": "gb-c-2-03",
+      "path": "assets/audio/sentences/gb-c-2-03.ogg",
+      "duration_seconds": 4.7,
+      "bytes": 27764,
+      "sha256": "acc78a924c3c94789b75f690bc61047486e1373b948960a72e267f7d0cbda1dd",
+      "text_sha256": "b3b6c7c7796f6f2d885c0fadc28835826e6eb8f9621fa67752883b9e59091fb0",
+      "spoken_sha256": "b3b6c7c7796f6f2d885c0fadc28835826e6eb8f9621fa67752883b9e59091fb0"
+    },
+    {
+      "key": "gb-c-2-04",
+      "path": "assets/audio/sentences/gb-c-2-04.ogg",
+      "duration_seconds": 4.88,
+      "bytes": 27517,
+      "sha256": "0674dbce64bbff0e2cc9f4342004d94cd8d1c29642f0d9351a6b13e61d22604d",
+      "text_sha256": "f3c980d7e5b30fa4028a3c89d7e5d36376f4049872bedeced1c826be563d23b6",
+      "spoken_sha256": "f3c980d7e5b30fa4028a3c89d7e5d36376f4049872bedeced1c826be563d23b6"
+    },
+    {
+      "key": "gb-c-2-05",
+      "path": "assets/audio/sentences/gb-c-2-05.ogg",
+      "duration_seconds": 4.93,
+      "bytes": 29356,
+      "sha256": "ae0b285bfbc2c397c578689d4a8fe86d1aef873c28abbeb8f289d7612b17dea3",
+      "text_sha256": "51aed55de4fef69314ff9c2ec8251685d6cdb8e8f56009c6580089d01d3781c3",
+      "spoken_sha256": "51aed55de4fef69314ff9c2ec8251685d6cdb8e8f56009c6580089d01d3781c3"
+    },
+    {
+      "key": "gb-c-2-06",
+      "path": "assets/audio/sentences/gb-c-2-06.ogg",
+      "duration_seconds": 3.49,
+      "bytes": 21652,
+      "sha256": "f7f2fa1dc1fe96fb30dbc43c4a81341fe80319d3d3a470d73c24b311fb573f22",
+      "text_sha256": "3aa5b3abc45b1241d9646dab542e59151ebbe9a5b7d4231c870ffa2902e745ef",
+      "spoken_sha256": "3aa5b3abc45b1241d9646dab542e59151ebbe9a5b7d4231c870ffa2902e745ef"
+    },
+    {
+      "key": "gb-c-2-07",
+      "path": "assets/audio/sentences/gb-c-2-07.ogg",
+      "duration_seconds": 4.13,
+      "bytes": 25625,
+      "sha256": "b539d0e3b32807ba96b6f9d2667676c8260be84468045c4c574dcdff728cac35",
+      "text_sha256": "c66eca8977f2a4830f7523a8b23fd5ec477c02c7f890484c2269e28c1c2a0583",
+      "spoken_sha256": "c66eca8977f2a4830f7523a8b23fd5ec477c02c7f890484c2269e28c1c2a0583"
+    },
+    {
+      "key": "gb-c-2-08",
+      "path": "assets/audio/sentences/gb-c-2-08.ogg",
+      "duration_seconds": 4.96,
+      "bytes": 29067,
+      "sha256": "075590a7603c939e827b91c2e57059817c93582b20b269a08ad9bd26ddfe3ab4",
+      "text_sha256": "2de27cbed19d3c0c7a9b7ebad6737997d53bc05b9f499ccb07ca729cde4d2b20",
+      "spoken_sha256": "2de27cbed19d3c0c7a9b7ebad6737997d53bc05b9f499ccb07ca729cde4d2b20"
+    }
+  ]
+}

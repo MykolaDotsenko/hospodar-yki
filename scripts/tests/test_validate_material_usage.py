@@ -64,6 +64,21 @@ class MaterialUsage(unittest.TestCase):
             self.assertTrue(any("tw-nobody.ogg" in e and "not used by the app" in e for e in errors), errors)
             self.assertFalse(any("tw-talo.ogg" in e for e in errors), errors)
 
+    def test_material_usage_a_recording_named_after_a_place_in_a_set_counts_only_while_the_set_has_that_sentence(self):
+        with tempfile.TemporaryDirectory() as t:
+            root = repo(Path(t), [IDLE])
+            (root / "assets/audio/sets").mkdir()
+            for n in ("gw-a-t01.ogg", "gw-a-t02.ogg", "gb-a-2-01.ogg", "gb-a-3-01.ogg"):
+                (root / "assets/audio/sets" / n).write_bytes(b"OggS")
+            (root / "assets/audio/sets.json").write_text(json.dumps({"sets": [{"id": "gw-a", "train": [{}], "fresh": []}, {"id": "gb-a", "forms": [[{}], [{}]]}]}), encoding="utf-8")
+            (root / "apps/web/src/content/sets.ts").write_text(
+                'import w from "../../../../assets/audio/sets.json";\nimport.meta.glob("../../../../assets/audio/sets/*.ogg");\n', encoding="utf-8")
+            errors = " ".join(v.check(root))
+            for unused in ("gw-a-t02", "gb-a-3-01"):
+                self.assertIn(unused, errors)
+            for used in ("gw-a-t01", "gb-a-2-01"):
+                self.assertNotIn(used, errors)
+
     def test_material_search_is_logged_with_a_record_and_reported_when_due_never_failing_ci_for_time(self):
         log = [{"date": "2026-10-28", "scope_uk": "аудіо", "found": None, "added": None, "record": "sources/round.md"}]
         with tempfile.TemporaryDirectory() as t:
