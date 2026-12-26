@@ -2,6 +2,7 @@ import { useState } from "react";
 import { courseMoves, courseUnitProgress, delayedTransferQueue, dueCards, externalRecallsDue, focusMix, focusSkill, followedCourse, goalPlaces, hospodarHome, hospodarMoment, LIBRARY_LEVELS, localDate, missionsFinished, pictureRecallsDue, pictureRepeatsDue,
   placeProgress, practiceDue, sameKindDue, skillPracticeCounts, skillRetentionQueue, wordsDue as dueWords, workshopStatus, type GoalRecord, type LearnerState, type PlaceId, type Skill, type StudyWord } from "@hospodar/domain";
 import { courseUnit, courseUnits } from "../content/course.ts";
+import { courseKit } from "../content/courseMore.ts";
 import { exercises } from "../content/cloze.ts";
 import { discoverySets } from "../content/corpusDiscovery.ts";
 import { diagnosticFinished } from "../content/diagnostic.ts";
@@ -61,7 +62,7 @@ export function LearnScreen({ state, go, openPlace, onHome, guide = false, goals
   const externalDue = externalRecallsDue(externalMissions, state), pictureDue = pictureRecallsDue(pictureMissions.map(m => m.lesson), state);
   const photosBack = pictureRepeatsDue(pictureBank(state), state);
   const led = followedCourse(goals), kept = courseUnit(goals?.course?.at);
-  const moves = led ? courseMoves(courseUnits, state, { at: led.at, goals: goalPlaceIds }) : [];
+  const moves = led ? courseMoves(courseUnits, state, { at: led.at, goals: goalPlaceIds }, undefined, courseKit) : [];
   const unit = (moves.find(m => m.kind === "step") ?? moves.find(m => m.kind === "return"))?.unit ?? kept;
   const formChecks = formChecksDue(state);
   const checksIn = (view: string) => formChecks.filter(f => f.view === view).length;

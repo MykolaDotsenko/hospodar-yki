@@ -354,7 +354,7 @@ export function App({ repository, examRepository, voiceStore, wordStore, markUrl
         )}
         {unit && startId && view !== "home" && view !== "course" && view !== "exam" && (
           <p className="plan-back scenario-banner" role="note" data-testid="course-banner"><strong>Курс · {unitName(unit)}.</strong>{" "}
-            {unitStep >= 0 ? `Крок ${unitStep + 1} з ${unit.steps.length}: ${COURSE_STEP_UK[unit.steps[unitStep]!.kind].toLowerCase()}.` : "Нова ситуація після блоку."}{" "}
+            {unitStep >= 0 ? `Крок ${unitStep + 1} з ${unit.steps.length}: ${COURSE_STEP_UK[unit.steps[unitStep]!.kind].toLowerCase()}.` : startId === unit.back?.id ? "Нова ситуація після блоку." : "Ще одне на те саме."}{" "}
             <button type="button" className="link-btn" onClick={courseBack!.go}>Назад до блоку</button></p>
         )}
         {prep && startId && view !== "home" && view !== "yki" && view !== "exam" && (
@@ -477,7 +477,7 @@ export function App({ repository, examRepository, voiceStore, wordStore, markUrl
           onMeaning={EMPTY_IN_RELEASE.meaning ? undefined : id => goTo("meaning", id, true)} />}
         {view === "mission" && !EMPTY_IN_RELEASE.mission && snapshot && (
           <MissionScreen key={startId ?? "ranked"} repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")}
-            initialTaskId={startId} workshop={fromWorkshop ? { label: "До майстерні слабких місць", onBack: () => goTo("workshop") } : undefined} />
+            initialTaskId={startId} workshop={fromWorkshop ? { label: "До майстерні слабких місць", onBack: () => goTo("workshop") } : unit ? { label: courseBack!.label, onBack: courseBack!.go, course: true } : undefined} />
         )}
       </main>
       </WordSaverContext>

@@ -15,6 +15,7 @@
  * the stages grade the materials, not the learner. Whether the course teaches better than free choice is not measured.
  */
 import { localDate, plusLocalDays, type LearnerState, type LocalDate } from "./learner.ts";
+import { courseMore, type CourseKit, type CourseMore } from "./courseMore.ts";
 import { type PlaceId, type YkiSkill } from "./places.ts";
 
 export const COURSE_STAGES = Object.freeze(["a13", "a22", "b1", "b1plus", "b21"] as const);
@@ -105,15 +106,18 @@ export function courseUnitProgress(unit: CourseUnit, state: Evidence, today: Loc
 export interface CoursePosition { at: string | null; goals?: readonly PlaceId[] }
 export type CourseMove =
   | { kind: "return"; unit: CourseUnit; opens: LocalDate | null }
-  | { kind: "step"; unit: CourseUnit; step: number };
+  /** `more`: one more task of the same kind before this step goes on (courseMore.ts). */
+  | { kind: "step"; unit: CourseUnit; step: number; more?: CourseMore };
 
 /**
  * What the course offers now, in order: every return that is open (oldest first), then the unfinished steps — first of
  * the unit the learner chose, then of the other unfinished units of that stage (the learner's goal places first, then the
  * course order), then of the later stages. Earlier stages are never pushed: whoever starts at B1 is not sent back to
  * A2.2 (they stay open on the course screen). Without a chosen unit the course starts at COURSE_DEFAULT_STAGE.
+ * With the content's `kit` the unit that leads adapts: after first answers that went badly one more task of the same kind
+ * stands before the next step (courseMore.ts).
  */
-export function courseMoves(units: readonly CourseUnit[], state: Evidence, position: CoursePosition, today: LocalDate = localDate()): CourseMove[] {
+export function courseMoves(units: readonly CourseUnit[], state: LearnerState, position: CoursePosition, today: LocalDate = localDate(), kit?: CourseKit): CourseMove[] {
   const progress = units.map(u => courseUnitProgress(u, state, today));
   const returns = progress.flatMap(p => p.back.state === "due" ? [{ kind: "return" as const, unit: p.unit, opens: p.back.opens }] : [])
     .sort((a, b) => (a.opens ?? "").localeCompare(b.opens ?? ""));
@@ -125,12 +129,13 @@ export function courseMoves(units: readonly CourseUnit[], state: Evidence, posit
     return [...open.filter(p => goal(p) === 0), ...open.filter(p => goal(p) === 1)];
   });
   const order = current && current.next !== null ? [current, ...ahead] : ahead;
-  return [...returns, ...order.flatMap(p => p.steps.flatMap((s, i) => s.complete ? [] : [{ kind: "step" as const, unit: p.unit, step: i }]))];
+  const more = kit && order[0] ? courseMore(order[0].unit, state, kit) : null;
+  return [...returns, ...(more ? [{ kind: "step" as const, unit: order[0]!.unit, step: more.step, more }] : []), ...order.flatMap(p => p.steps.flatMap((s, i) => s.complete ? [] : [{ kind: "step" as const, unit: p.unit, step: i }]))];
 }
 
 /** The one next move of the course, or null when nothing is open now (every unit from the chosen stage on is finished). */
-export const courseNext = (units: readonly CourseUnit[], state: Evidence, position: CoursePosition, today: LocalDate = localDate()): CourseMove | null =>
-  courseMoves(units, state, position, today)[0] ?? null;
+export const courseNext = (units: readonly CourseUnit[], state: LearnerState, position: CoursePosition, today: LocalDate = localDate(), kit?: CourseKit): CourseMove | null =>
+  courseMoves(units, state, position, today, kit)[0] ?? null;
 
 /** The nearest day a waiting return opens (for a finished course), or null. */
 export function courseNextReturn(units: readonly CourseUnit[], state: Evidence, today: LocalDate = localDate()): LocalDate | null {

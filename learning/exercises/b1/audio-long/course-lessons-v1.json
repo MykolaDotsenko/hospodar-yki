@@ -2,7 +2,7 @@
   "schema_version": 1,
   "created_at": "2026-12-22",
   "type": "original_learn_listening_synthetic",
-  "purpose": "Listening lessons of the course places that had none at a stage: B1+ (identity, housing, work), the nine places at A2.1 and four at B2.1. LEARN only, never an EXAM item; the same shape as lessons.json.",
+  "purpose": "Listening lessons of the course places that had none at a stage: B1+ (identity, housing, work), the nine places at A2.1 and four at B2.1; and six short ones (A2.1, A2.2) that no unit uses, so that the easiest stages have one more recording to offer after a hard one (learning/plans/course-more-v1.json). LEARN only, never an EXAM item; the same shape as lessons.json.",
   "render": "scripts/render_course_listening.py",
   "limits": "One synthetic voice; nobody has listened to these files. Levels are the authors' grading, not calibrated on learners.",
   "lessons": [
@@ -1310,6 +1310,449 @@
         "schema": "hospodar-editor-check-v1",
         "round": "2026-12-25-kurssi",
         "content_hash": "sha256:af3163d5613b7f9a7e0a6aa43a227f480bc73d5909e9b0d744ca23b59ba5ec81"
+      }
+    },
+    {
+      "id": "a21-pyora-kunnossa",
+      "title_fi": "Pyörä on kunnossa",
+      "topic": "services",
+      "level_target": "A2.1",
+      "material_type": "original_situational_listening",
+      "narrators_type": "single_finnish_tts",
+      "segments_fi": [
+        "Hei, täällä Pyörähuolto Ketju.",
+        "Pyöräsi on nyt kunnossa, ja voit hakea sen tänään tai huomenna.",
+        "Vaihdoimme renkaan ja korjasimme jarrut.",
+        "Vain valo on vielä rikki, sillä meillä ei ole nyt sopivaa valoa. Se tulee kauppaan ensi viikolla.",
+        "Korjaus maksaa neljäkymmentäviisi euroa.",
+        "Olemme auki arkisin kello kuuteen asti. Lauantaina suljemme jo kello kaksi.",
+        "Tervetuloa hakemaan pyöräsi!"
+      ],
+      "word_count": 55,
+      "questions": [
+        {
+          "id": "a21-pyora-kunnossa-q1",
+          "format": "single_choice",
+          "prompt_fi": "Mikä pyörässä on vielä rikki?",
+          "options_fi": [
+            "Jarrut",
+            "Valo",
+            "Rengas"
+          ],
+          "correct_index": 1,
+          "why_uk": "Гальма вже полагодили, шину поміняли, а потрібного ліхтаря в майстерні зараз немає.",
+          "evidence_fi": "valo on vielä rikki"
+        },
+        {
+          "id": "a21-pyora-kunnossa-q2",
+          "format": "single_choice",
+          "prompt_fi": "Paljonko korjaus maksaa?",
+          "options_fi": [
+            "54 euroa",
+            "40 euroa",
+            "45 euroa"
+          ],
+          "correct_index": 2,
+          "why_uk": "«Neljäkymmentäviisi» – сорок п'ять.",
+          "evidence_fi": "maksaa neljäkymmentäviisi euroa"
+        },
+        {
+          "id": "a21-pyora-kunnossa-q3",
+          "format": "single_choice",
+          "prompt_fi": "Milloin liike menee kiinni lauantaina?",
+          "options_fi": [
+            "Kello kaksi",
+            "Kello kuusi",
+            "Se ei ole auki lauantaina."
+          ],
+          "correct_index": 0,
+          "why_uk": "О шостій зачиняють у будні, а в суботу – вже о другій.",
+          "evidence_fi": "Lauantaina suljemme jo kello kaksi"
+        }
+      ],
+      "training_only": true,
+      "official_yki": false,
+      "teacher_review": "pending",
+      "path": "assets/audio/long/b1/a21-pyora-kunnossa.ogg",
+      "subtitles_path": "assets/audio/long/b1/a21-pyora-kunnossa.vtt",
+      "transcript_path": "assets/audio/long/b1/a21-pyora-kunnossa.txt",
+      "duration_seconds": 32.72,
+      "bytes": 142238,
+      "sha256": "4d24f29f94d893ebb693e442161a8511941892b71c9b6ac80d331d956195b87d",
+      "text_sha256": "7afbbd4fe812e0115119107c805ed1a2f152067c881797db012d695a90c5e7ba",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-lisa",
+        "content_hash": "sha256:d0921807d2d934c041d30c09c50e144f086efd81fb598c99ed4ab2dcdda7a27b"
+      }
+    },
+    {
+      "id": "a21-kissa-kadonnut",
+      "title_fi": "Kissa on kadonnut",
+      "topic": "housing",
+      "level_target": "A2.1",
+      "material_type": "original_situational_listening",
+      "narrators_type": "single_finnish_tts",
+      "segments_fi": [
+        "Hei, täällä Leena, naapuri toisesta kerroksesta.",
+        "Meidän kissamme Nöpö on ollut poissa eilisillasta asti.",
+        "Se on pieni ja harmaa, ja sillä on valkoiset tassut.",
+        "Nöpö pelkää vieraita ihmisiä. Älä siis yritä ottaa sitä kiinni.",
+        "Soita minulle heti, jos näet sen.",
+        "Voisitko myös katsoa, onko se sinun varastossasi? Nöpö nukkuu mielellään lämpimässä paikassa.",
+        "Kiitos avusta!"
+      ],
+      "word_count": 54,
+      "questions": [
+        {
+          "id": "a21-kissa-kadonnut-q1",
+          "format": "single_choice",
+          "prompt_fi": "Milloin kissa katosi?",
+          "options_fi": [
+            "Tänä aamuna",
+            "Viikko sitten",
+            "Eilen illalla"
+          ],
+          "correct_index": 2,
+          "why_uk": "«Eilisillasta asti» – від учорашнього вечора.",
+          "evidence_fi": "poissa eilisillasta asti"
+        },
+        {
+          "id": "a21-kissa-kadonnut-q2",
+          "format": "single_choice",
+          "prompt_fi": "Mikä kissassa on valkoista?",
+          "options_fi": [
+            "Korvat",
+            "Tassut",
+            "Häntä"
+          ],
+          "correct_index": 1,
+          "why_uk": "Сам кіт сірий, білі лише лапки. Про вуха й хвіст Леена нічого не каже.",
+          "evidence_fi": "sillä on valkoiset tassut"
+        },
+        {
+          "id": "a21-kissa-kadonnut-q3",
+          "format": "single_choice",
+          "prompt_fi": "Mitä sinun pitää tehdä, jos näet kissan?",
+          "options_fi": [
+            "Soittaa Leenalle",
+            "Ottaa se kiinni",
+            "Antaa sille ruokaa"
+          ],
+          "correct_index": 0,
+          "why_uk": "Леена якраз просить не намагатися зловити кота, бо він боїться чужих.",
+          "evidence_fi": "Soita minulle heti, jos näet sen"
+        }
+      ],
+      "training_only": true,
+      "official_yki": false,
+      "teacher_review": "pending",
+      "path": "assets/audio/long/b1/a21-kissa-kadonnut.ogg",
+      "subtitles_path": "assets/audio/long/b1/a21-kissa-kadonnut.vtt",
+      "transcript_path": "assets/audio/long/b1/a21-kissa-kadonnut.txt",
+      "duration_seconds": 33.0,
+      "bytes": 150969,
+      "sha256": "0c987e7d5025a4084bb2d61f983c3143e37f88c6dc0dca4eb319530345a54e01",
+      "text_sha256": "0cc38af71a5ecbfc872996f2d8d810bb0db10b439773f93723310b4a8a784cb5",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-lisa",
+        "content_hash": "sha256:f6dbc2eef98ff52625335487a87f4065fae6bfc1765001ba5da4286e655bc71c"
+      }
+    },
+    {
+      "id": "a21-paivaretki",
+      "title_fi": "Päiväretki alkaa",
+      "topic": "culture",
+      "level_target": "A2.1",
+      "material_type": "original_situational_listening",
+      "narrators_type": "single_finnish_tts",
+      "segments_fi": [
+        "Hyvää huomenta kaikille! Minä olen Pekka, teidän oppaanne.",
+        "Ajamme nyt Porvooseen. Matka kestää noin tunnin.",
+        "Ensin kävelemme yhdessä vanhassa kaupungissa.",
+        "Sitten syömme lounaan ravintolassa joen rannalla.",
+        "Lounaan jälkeen teillä on kaksi tuntia omaa aikaa. Kaupat ovat auki, mutta museo on tänään kiinni.",
+        "Bussi lähtee takaisin kello neljä.",
+        "Kadut ovat vähän liukkaita, joten kävelkää varovasti."
+      ],
+      "word_count": 54,
+      "questions": [
+        {
+          "id": "a21-paivaretki-q1",
+          "format": "single_choice",
+          "prompt_fi": "Mitä ryhmä tekee ennen lounasta?",
+          "options_fi": [
+            "Käy museossa",
+            "Kävelee kaupungilla",
+            "Käy kaupoissa"
+          ],
+          "correct_index": 1,
+          "why_uk": "Спершу прогулянка старим містом, потім обід біля річки, а крамниці – вже після нього.",
+          "evidence_fi": "Ensin kävelemme yhdessä vanhassa kaupungissa"
+        },
+        {
+          "id": "a21-paivaretki-q2",
+          "format": "single_choice",
+          "prompt_fi": "Mikä paikka on tänään kiinni?",
+          "options_fi": [
+            "Museo",
+            "Ravintola",
+            "Kaupat"
+          ],
+          "correct_index": 0,
+          "why_uk": "Крамниці відчинено, а музей сьогодні не працює.",
+          "evidence_fi": "museo on tänään kiinni"
+        },
+        {
+          "id": "a21-paivaretki-q3",
+          "format": "single_choice",
+          "prompt_fi": "Milloin bussi lähtee takaisin?",
+          "options_fi": [
+            "Kello kaksi",
+            "Heti lounaan jälkeen",
+            "Kello neljä"
+          ],
+          "correct_index": 2,
+          "why_uk": "Дві години – це вільний час, а автобус їде назад о четвертій.",
+          "evidence_fi": "Bussi lähtee takaisin kello neljä"
+        }
+      ],
+      "training_only": true,
+      "official_yki": false,
+      "teacher_review": "pending",
+      "path": "assets/audio/long/b1/a21-paivaretki.ogg",
+      "subtitles_path": "assets/audio/long/b1/a21-paivaretki.vtt",
+      "transcript_path": "assets/audio/long/b1/a21-paivaretki.txt",
+      "duration_seconds": 33.33,
+      "bytes": 146407,
+      "sha256": "6e229c5ba8d0f38434e8f4f0e4c6bc27f5ab4f4ad9800d7626dd4cc97bd1f55a",
+      "text_sha256": "26db90cc30f18ead18a9f62a0d041711d58cb7f314f94998d7f2c46f1ce01d50",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-lisa",
+        "content_hash": "sha256:e07731ce870217949e32198e736c8744558f03e0b392d696152741981cb87b93"
+      }
+    },
+    {
+      "id": "a21-kakkukahvit",
+      "title_fi": "Kakkukahvit Ritvalle",
+      "topic": "work",
+      "level_target": "A2.1",
+      "material_type": "original_situational_listening",
+      "narrators_type": "single_finnish_tts",
+      "segments_fi": [
+        "Hei, täällä Jonna toimistosta.",
+        "Ritva jää huomenna eläkkeelle, ja juomme yhdessä kahvit kello kaksi.",
+        "Kahvihuone on liian pieni, joten tule isoon kokoushuoneeseen.",
+        "Minä leivon mansikkakakun, ja Timo ostaa kukat.",
+        "Voisitko sinä tuoda keittiöstä kupit ja lautaset?",
+        "Kortti on minun pöydälläni. Kirjoita siihen nimesi tänään.",
+        "Älä kerro Ritvalle mitään, sillä tämä on yllätys!"
+      ],
+      "word_count": 52,
+      "questions": [
+        {
+          "id": "a21-kakkukahvit-q1",
+          "format": "single_choice",
+          "prompt_fi": "Miksi työpaikalla juodaan kakkukahvit?",
+          "options_fi": [
+            "Ritva lopettaa työt.",
+            "Ritvalla on syntymäpäivä.",
+            "Ritva tulee uutena töihin."
+          ],
+          "correct_index": 0,
+          "why_uk": "«Jää eläkkeelle» – виходить на пенсію.",
+          "evidence_fi": "Ritva jää huomenna eläkkeelle"
+        },
+        {
+          "id": "a21-kakkukahvit-q2",
+          "format": "single_choice",
+          "prompt_fi": "Missä kahvit juodaan?",
+          "options_fi": [
+            "Kahvihuoneessa",
+            "Keittiössä",
+            "Kokoushuoneessa"
+          ],
+          "correct_index": 2,
+          "why_uk": "Кімната для кави замала, тому всі йдуть до великої кімнати для нарад.",
+          "evidence_fi": "tule isoon kokoushuoneeseen"
+        },
+        {
+          "id": "a21-kakkukahvit-q3",
+          "format": "single_choice",
+          "prompt_fi": "Mitä Jonna pyytää sinua tuomaan?",
+          "options_fi": [
+            "Kukat",
+            "Kupit ja lautaset",
+            "Kakun"
+          ],
+          "correct_index": 1,
+          "why_uk": "Торт пече Йонна, а квіти купує Тімо.",
+          "evidence_fi": "tuoda keittiöstä kupit ja lautaset"
+        }
+      ],
+      "training_only": true,
+      "official_yki": false,
+      "teacher_review": "pending",
+      "path": "assets/audio/long/b1/a21-kakkukahvit.ogg",
+      "subtitles_path": "assets/audio/long/b1/a21-kakkukahvit.vtt",
+      "transcript_path": "assets/audio/long/b1/a21-kakkukahvit.txt",
+      "duration_seconds": 31.94,
+      "bytes": 143030,
+      "sha256": "8900f0fad0a65ace1f6020daad30f052a5a05d93bf1d6bdf8aaef69999b9200b",
+      "text_sha256": "7acc676a8893e74205574cb4a42c5ccab6a5939070593bedbe8c26520ebe65ae",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-lisa",
+        "content_hash": "sha256:35252d5d8c77bbb0f3e2890e30afe6396baf94eac3b5b009f5658b2ca8233a5d"
+      }
+    },
+    {
+      "id": "a22-kimppakyyti",
+      "title_fi": "Kimppakyyti töihin",
+      "topic": "travel",
+      "level_target": "A2.2",
+      "material_type": "original_situational_listening",
+      "narrators_type": "single_finnish_tts",
+      "segments_fi": [
+        "Moi, täällä Antti. Kuulin, että aloitat meillä työt ensi viikolla ja asut samalla suunnalla kuin minä.",
+        "Ajan töihin autolla, ja autossani on tilaa kahdelle.",
+        "Lähden kotoa jo varttia vaille seitsemän, koska seitsemän jälkeen tiellä on ruuhkaa.",
+        "Voin ottaa sinut kyytiin huoltoaseman edestä. Kotiovelle en valitettavasti ehdi ajaa.",
+        "Voisit maksaa bensasta kympin viikossa. Se on halvempaa kuin bussikortti.",
+        "Perjantaisin teen töitä kotona, joten silloin sinun pitää mennä bussilla.",
+        "Kerro minulle sunnuntaihin mennessä, sopiiko tämä sinulle."
+      ],
+      "word_count": 74,
+      "questions": [
+        {
+          "id": "a22-kimppakyyti-q1",
+          "format": "single_choice",
+          "prompt_fi": "Miksi Antti lähtee kotoa niin aikaisin?",
+          "options_fi": [
+            "Hänen työnsä alkavat seitsemältä.",
+            "Myöhemmin tiellä on paljon autoja.",
+            "Hän käy matkalla huoltoasemalla."
+          ],
+          "correct_index": 1,
+          "why_uk": "«Ruuhkaa» – затори: після сьомої на дорозі багато машин.",
+          "evidence_fi": "seitsemän jälkeen tiellä on ruuhkaa"
+        },
+        {
+          "id": "a22-kimppakyyti-q2",
+          "format": "single_choice",
+          "prompt_fi": "Mistä Antti voi ottaa sinut kyytiin?",
+          "options_fi": [
+            "Huoltoaseman edestä",
+            "Kotioveltasi",
+            "Bussipysäkiltä"
+          ],
+          "correct_index": 0,
+          "why_uk": "До самих дверей Антті під'їхати не встигає.",
+          "evidence_fi": "huoltoaseman edestä"
+        },
+        {
+          "id": "a22-kimppakyyti-q3",
+          "format": "single_choice",
+          "prompt_fi": "Milloin et pääse Antin kyydissä töihin?",
+          "options_fi": [
+            "Maanantaina",
+            "Keskiviikkona",
+            "Perjantaina"
+          ],
+          "correct_index": 2,
+          "why_uk": "Щоп'ятниці Антті працює вдома, тож того дня треба їхати автобусом.",
+          "evidence_fi": "Perjantaisin teen töitä kotona"
+        }
+      ],
+      "training_only": true,
+      "official_yki": false,
+      "teacher_review": "pending",
+      "path": "assets/audio/long/b1/a22-kimppakyyti.ogg",
+      "subtitles_path": "assets/audio/long/b1/a22-kimppakyyti.vtt",
+      "transcript_path": "assets/audio/long/b1/a22-kimppakyyti.txt",
+      "duration_seconds": 43.67,
+      "bytes": 202762,
+      "sha256": "c03142a3b24f66d21a46d339fde01776b5326045ee62772f703c74589757befc",
+      "text_sha256": "a971bb96d823b9301ddbf0a9412e9bf5ba557adbf5a8aee7688cc328923f2fc1",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-lisa",
+        "content_hash": "sha256:f0537b8dc4b70cd6010b7a5bc7b724af332abd9990d63dcfc877dbe3a5f0a9e3"
+      }
+    },
+    {
+      "id": "a22-vaatekerays",
+      "title_fi": "Vaatekeräys muuttuu",
+      "topic": "environment",
+      "level_target": "A2.2",
+      "material_type": "original_situational_listening",
+      "narrators_type": "single_finnish_tts",
+      "segments_fi": [
+        "Hei, täällä Kierrätyskeskus Kiertola. Vaatekeräyksemme muuttuu ensi kuussa.",
+        "Tähän asti olette voineet jättää vaatteet laatikkoon oven ulkopuolelle. Otamme laatikon pois, koska vaatteet ovat kastuneet sateessa.",
+        "Ensi kuusta alkaen voitte tuoda vaatteet sisälle tiskille.",
+        "Otamme vastaan puhtaita ja ehjiä vaatteita. Rikkinäiset vaatteet voitte viedä jäteasemalle.",
+        "Kenkiä emme voi juuri nyt ottaa, sillä varastossamme ei ole niille tilaa.",
+        "Jos teillä on enemmän kuin kolme kassia vaatteita, soittakaa meille etukäteen."
+      ],
+      "word_count": 67,
+      "questions": [
+        {
+          "id": "a22-vaatekerays-q1",
+          "format": "single_choice",
+          "prompt_fi": "Miksi laatikko otetaan pois?",
+          "options_fi": [
+            "Laatikko on liian pieni.",
+            "Laatikosta on varastettu vaatteita.",
+            "Vaatteet eivät ole pysyneet kuivina."
+          ],
+          "correct_index": 2,
+          "why_uk": "«Kastuneet sateessa» – намокли під дощем. Про крадіжки й розмір скриньки не сказано.",
+          "evidence_fi": "vaatteet ovat kastuneet sateessa"
+        },
+        {
+          "id": "a22-vaatekerays-q2",
+          "format": "single_choice",
+          "prompt_fi": "Mitä keskus ei ota nyt vastaan?",
+          "options_fi": [
+            "Kenkiä",
+            "Lasten vaatteita",
+            "Käytettyjä takkeja"
+          ],
+          "correct_index": 0,
+          "why_uk": "Для взуття зараз немає місця на складі.",
+          "evidence_fi": "Kenkiä emme voi juuri nyt ottaa"
+        },
+        {
+          "id": "a22-vaatekerays-q3",
+          "format": "single_choice",
+          "prompt_fi": "Milloin keskukseen pitää soittaa ensin?",
+          "options_fi": [
+            "Kun vaatteet ovat rikki",
+            "Kun vaatteita on paljon",
+            "Kun ovi on kiinni"
+          ],
+          "correct_index": 1,
+          "why_uk": "Телефонують, якщо речей понад три сумки. Порване везуть на станцію приймання відходів.",
+          "evidence_fi": "enemmän kuin kolme kassia vaatteita"
+        }
+      ],
+      "training_only": true,
+      "official_yki": false,
+      "teacher_review": "pending",
+      "path": "assets/audio/long/b1/a22-vaatekerays.ogg",
+      "subtitles_path": "assets/audio/long/b1/a22-vaatekerays.vtt",
+      "transcript_path": "assets/audio/long/b1/a22-vaatekerays.txt",
+      "duration_seconds": 40.84,
+      "bytes": 190659,
+      "sha256": "3301e0b6c7019f7e8613f637c674bb3da2d3a2a639e1275bf17a0a634eea35aa",
+      "text_sha256": "2844fcb358b812185ff5dd0f54f070a20ee72e4d7cdec0fabb0144d14037a7da",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-lisa",
+        "content_hash": "sha256:3dfa6ce4ceae5800352505e6a7d249075444afc7d8d79c2f6cfbe622db056102"
       }
     }
   ]

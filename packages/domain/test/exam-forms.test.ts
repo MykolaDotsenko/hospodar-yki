@@ -124,10 +124,10 @@ describe("EXAM practice forms from the EXAM-only bank (TZ-EXAM-06/15, EXAM-PILLA
     }
   });
 
-  it("a full set as the practice test is built: 33 reading questions on eight texts, 28 on six recordings, three writing tasks, a telling, two conversations of six turns, five situations and an opinion; the partner is heard and never read, a situation is read and heard; an opinion offers two topics with a possible answer for each (EXAM-PILLAR-02, TZ-EXAM-06)", () => {
+  it("a full set as the practice test is built: 33 reading questions on eight texts, 35 on eight recordings, three writing tasks, a telling, two conversations of six turns, five situations and an opinion; the partner is heard and never read, a situation is read and heard; an opinion offers two topics with a possible answer for each (EXAM-PILLAR-02, TZ-EXAM-06)", () => {
     for (const f of fulls) {
       const items = buildFormItems(f, bank), of = (k: string) => items.filter(i => i.skill === k), sources = (k: string) => new Set(of(k).map(i => i.sourceId)).size;
-      expect([of("reading").length, of("listening").length, sources("reading"), sources("listening"), of("writing").length], f.id).toEqual([33, 28, 8, 6, 3]);
+      expect([of("reading").length, of("listening").length, sources("reading"), sources("listening"), of("writing").length], f.id).toEqual([33, 35, 8, 8, 3]);
       expect(of("speaking").map(i => i.taskKind), f.id).toEqual(["narrative", ...Array(12).fill("dialogue"), ...Array(5).fill("situations"), "opinion"]);
       expect(new Set(of("speaking").filter(i => i.taskKind === "dialogue").map(i => i.sourceId)).size, f.id).toBe(2);
       for (const i of of("speaking")) {

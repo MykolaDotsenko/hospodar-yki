@@ -7,7 +7,7 @@
   "not_official_yki": true,
   "exact_digital_format_verified": false,
   "human_cefr_calibrated": false,
-  "scope_warning": "Original practice set. Task families follow research/yki/yki-official-patterns-v2.json; the number of items (61 on texts and recordings: the reading part has eight texts and 33 items, the speaking part two conversations of six turns, as seen in the practice test of the Finnish National Agency for Education; the listening part is this app's own six recordings), timing and screen behaviour are this app's own choice, not verified facts about the 2027 digital exam. \"aimed_at\" is the level the author wrote for, not a measured difficulty. Listening uses one synthetic voice in two variants. Open answers, writing and speaking are never scored; model answers are examples for after the attempt.",
+  "scope_warning": "Original practice set. Task families follow research/yki/yki-official-patterns-v2.json; the number of items (68 on texts and recordings: the reading part has eight texts and 33 items, the speaking part two conversations of six turns, as seen in the practice test of the Finnish National Agency for Education; the listening part has eight recordings, as seen there, with 35 items of this app's own), timing and screen behaviour are this app's own choice, not verified facts about the 2027 digital exam. \"aimed_at\" is the level the author wrote for, not a measured difficulty. Listening uses one synthetic voice in two variants. Open answers, writing and speaking are never scored; model answers are examples for after the attempt.",
   "exam_only": "No LEARN module may load this file: an item here is first seen in an exam attempt.",
   "audio": {
     "human": false,
@@ -546,6 +546,67 @@
       }
     },
     {
+      "id": "full01-l-luistelureitin-tiedote",
+      "title_fi": "Luistelureitin puhelintiedote",
+      "aimed_at": "B1",
+      "genre": "announcement",
+      "path": "assets/audio/exam/b1/full01-l-luistelureitin-tiedote.ogg",
+      "synthetic_audio": true,
+      "speaker": "Piper Harri (low), one synthetic voice; a second speaker is the same voice made higher",
+      "speakers": [
+        "B",
+        "B",
+        "B",
+        "B"
+      ],
+      "segments_fi": [
+        "Hei, olet soittanut Vaskijärven luistelureitin tiedotteeseen. Tämä viesti on nauhoitettu perjantaiaamuna.",
+        "Reitti on auki rannasta sillalle asti. Siltaa pidemmälle ei saa mennä, sillä jää on siellä ohutta, vaikka se näyttää vahvalta. Valot palavat koko reitin varrella joka ilta kymmeneen asti, joten myös pimeällä voi luistella.",
+        "Viime yönä satoi lunta, ja reitti aurataan tänään puoleenpäivään mennessä. Lauantaina reitillä järjestetään koululaisten kilpailut, joten muut pääsevät jäälle vasta kello kolmen jälkeen.",
+        "Luistimia voi vuokrata rannan kioskista viikonloppuisin. Kioskissa voi maksaa vain kortilla. Jos haluat potkukelkan, kysy sitäkin kioskista. Kelkan saa lainaksi ilmaiseksi, kunhan jättää puhelinnumeronsa."
+      ],
+      "questions": [
+        {
+          "id": "full01-l-luistelureitin-tiedote-q1",
+          "type": "single_choice",
+          "prompt_fi": "Milloin lumi on viimeistään poistettu reitiltä?",
+          "options_fi": [
+            "Perjantaina keskipäivällä",
+            "Perjantaina kello kymmenen illalla",
+            "Lauantaina kello kolme"
+          ],
+          "correct_index": 0,
+          "evidence_fi": "reitti aurataan tänään puoleenpäivään mennessä",
+          "why_uk": "Повідомлення записано в п'ятницю вранці, і сніг приберуть того ж дня до полудня. До десятої вечора горить світло, а в суботу після третьої на лід пускають усіх."
+        },
+        {
+          "id": "full01-l-luistelureitin-tiedote-q2",
+          "type": "true_false",
+          "statement_fi": "Luistinten vuokran voi maksaa käteisellä.",
+          "answer": false,
+          "evidence_fi": "Kioskissa voi maksaa vain kortilla.",
+          "why_uk": "Ковзани видають у кіоску, а там приймають тільки картку."
+        },
+        {
+          "id": "full01-l-luistelureitin-tiedote-q3",
+          "type": "open",
+          "prompt_fi": "Mitä pitää antaa, kun lainaa potkukelkan?",
+          "model_answer_fi": "Puhelinnumero.",
+          "evidence_fi": "Kelkan saa lainaksi ilmaiseksi, kunhan jättää puhelinnumeronsa.",
+          "why_uk": "Фінські сани дають безкоштовно, треба лише залишити свій номер телефону. Карткою платять за ковзани."
+        }
+      ],
+      "duration_seconds": 53.32,
+      "bytes": 256648,
+      "sha256": "528d9940be27731901b0371ede5f570e23f083441a9b1ae2b6324e2b6cbd558a",
+      "script_sha256": "0bbf37b31dbf7595e65c65e6da16557c95745c4189dcfe47c2fd2740938d245a",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-kuuntelu",
+        "content_hash": "sha256:277f7f4d9c3fa5ce5cc81651fa34f32250c9fa35153cb0cbeb13a234b1254251"
+      }
+    },
+    {
       "id": "full01-l-mokki-vuokralle",
       "title_fi": "Mökin vuokraus puhelimessa",
       "aimed_at": "B1",
@@ -737,6 +798,92 @@
         "schema": "hospodar-editor-check-v1",
         "round": "2026-12-24-taysi",
         "content_hash": "sha256:1faab49708802d47a58bd557b22fbce8547cd7a47fd07a40e7fda0560b7c5cc2"
+      }
+    },
+    {
+      "id": "full01-l-sama-paikkanumero",
+      "title_fi": "Sama paikkanumero",
+      "aimed_at": "B1",
+      "genre": "chat",
+      "path": "assets/audio/exam/b1/full01-l-sama-paikkanumero.ogg",
+      "synthetic_audio": true,
+      "speaker": "Piper Harri (low), one synthetic voice; a second speaker is the same voice made higher",
+      "speakers": [
+        "B",
+        "A",
+        "B",
+        "A",
+        "B",
+        "A",
+        "B",
+        "A",
+        "B",
+        "A"
+      ],
+      "segments_fi": [
+        "Anteeksi, taidat istua minun paikallani. Minulla on tässä ikkunapaikka, numero neljäkymmentäkaksi.",
+        "Ai, onpa kummallista. Minunkin lipussani lukee neljäkymmentäkaksi. Katsotaanpa. Mikä vaunu sinulla on?",
+        "Vaunu viisi. Eikö tämä ole viisi?",
+        "On tämä. Näytäpä lippuasi. Lähtöaika on sama, kymmentä yli kahdeksan. Hetkinen, mikä päivä siinä on?",
+        "Kahdestoista päivä, torstai. Voi ei. Tänäänhän on vasta keskiviikko!",
+        "Sellaista sattuu. Minä nousin kerran junaan, joka meni ihan väärään suuntaan, ja huomasin sen vasta Lahdessa.",
+        "Pitäisiköhän minun mennä heti konduktöörin puheille? Junasta en pääse pois ennen Tamperetta.",
+        "Mene vain. Hän vaihtoi äsken erään toisenkin matkustajan lipun, kun tämä selitti tilanteen. Tuossa käytävän toisella puolella on muuten tyhjä paikka.",
+        "Kiitos. Kokoukseni on tietysti vasta huomenna. Taidan soittaa siskolleni ja kysyä, saanko nukkua yön hänen luonaan.",
+        "No, ainakin saatte yhteisen illan."
+      ],
+      "questions": [
+        {
+          "id": "full01-l-sama-paikkanumero-q1",
+          "type": "single_choice",
+          "prompt_fi": "Mikä matkustajien lipuissa on erilaista?",
+          "options_fi": [
+            "Vaunu",
+            "Päivä",
+            "Lähtöaika"
+          ],
+          "correct_index": 1,
+          "evidence_fi": "Kahdestoista päivä, torstai. Voi ei. Tänäänhän on vasta keskiviikko!",
+          "why_uk": "Вагон, місце й час відправлення збігаються, а дата — ні: один із квитків на четвер, хоча сьогодні лише середа."
+        },
+        {
+          "id": "full01-l-sama-paikkanumero-q2",
+          "type": "true_false",
+          "statement_fi": "Paikalla istuva matkustaja on joskus erehtynyt junasta.",
+          "answer": true,
+          "evidence_fi": "Minä nousin kerran junaan, joka meni ihan väärään suuntaan",
+          "why_uk": "Пасажир, який уже сидить на місці, розповідає, що одного разу сів у потяг зовсім в інший бік."
+        },
+        {
+          "id": "full01-l-sama-paikkanumero-q3",
+          "type": "single_choice",
+          "prompt_fi": "Mitä konduktööri on tehnyt vähän aikaisemmin?",
+          "options_fi": [
+            "Etsinyt jollekin vapaan paikan",
+            "Ohjannut jonkun toiseen junaan",
+            "Muuttanut jonkun lippua"
+          ],
+          "correct_index": 2,
+          "evidence_fi": "Hän vaihtoi äsken erään toisenkin matkustajan lipun",
+          "why_uk": "Кондуктор щойно поміняв квиток іншій людині, коли та все пояснила. Вільне місце помітив пасажир, а не кондуктор. Про пересадку на інший потяг не йдеться."
+        },
+        {
+          "id": "full01-l-sama-paikkanumero-q4",
+          "type": "open",
+          "prompt_fi": "Missä toinen matkustajista haluaisi yöpyä?",
+          "model_answer_fi": "Siskonsa luona.",
+          "evidence_fi": "kysyä, saanko nukkua yön hänen luonaan",
+          "why_uk": "Зустріч лише завтра, тому один із пасажирів хоче подзвонити сестрі й попроситися до неї на ніч."
+        }
+      ],
+      "duration_seconds": 70.62,
+      "bytes": 334172,
+      "sha256": "b6a85b85e6f016d1131d077842c69f2dc1341748e762348accc5f7fd54ea5abf",
+      "script_sha256": "2a21aa08025f86e278cf738c743c79040fcf9e756a07fe36ee55a3fce2cca6e5",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-kuuntelu",
+        "content_hash": "sha256:b7e41f0d05626406e615f4def8321f01bc021104be61192a7cb82c4a7281e04d"
       }
     },
     {

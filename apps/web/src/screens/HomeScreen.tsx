@@ -1,7 +1,8 @@
 import { examCountdown, planParts, wordsDue as dueWords, type StudyWord, courseMoves, courseUnitProgress, followedCourse, delayedTransferQueue, dueCards, dueCheckDays, externalRecallsDue, focusMix, focusSkill, homeExamStatus, missionsFinished, type DueCheckDay, goalPlaces, pictureRecallsDue, pictureRepeatsDue, localDate, shouldWelcome, practiceDue, skillPracticeCounts, skillTurns, skillRetentionQueue, todayPlan,
   type CourseMove, type GoalRecord, type LearnerState, type PlaceId, type Skill, type TodayAction, knownTaskIds } from "@hospodar/domain";
 import { courseTask, courseUnit, courseUnits, moveTasks } from "../content/course.ts";
-import { COURSE_STEP_UK, unitName } from "./CourseScreen.tsx";
+import { courseKit } from "../content/courseMore.ts";
+import { COURSE_STEP_UK, firstTryUk, unitName } from "./CourseScreen.tsx";
 import { daysLeftUk, partsUk, weekLine } from "./YkiPrepScreen.tsx";
 import { partMark, partSteps, stepText } from "../content/ykiParts.ts";
 import { prepMove, type PrepMove } from "../content/ykiToday.ts";
@@ -108,11 +109,12 @@ function describe(a: TodayAction, recalls: RecallsDue = { external: a.count, pic
       return { title: `Підготовка до YKI · ${SKILL_UK[p.skill]}: ${p.target ? stepText(p.skill, p.step).title_uk : "що просить ця частина й перша вправа"}.`, go: "yki", cta: p.target ? "Почати вправу" : "Відкрити частину",
         prep: p, task: p.target?.id ?? null, why: moves.prepWhy! }; }
     case "course_step": {
-      const m = moves.step as Extract<CourseMove, { kind: "step" }>, step = m.unit.steps[m.step]!, many = step.kind === "phrases";
+      const m = moves.step as Extract<CourseMove, { kind: "step" }>, step = m.unit.steps[m.step]!, many = step.kind === "phrases", more = m.more;
       const t = courseTask(((state && moveTasks(m, state)[0]) ?? step.tasks[0]!).id);       // the task the button opens
-      return { title: `Курс · ${unitName(m.unit)}. ${COURSE_STEP_UK[step.kind]}${many ? `: ${countUk(step.tasks.length, ["картка", "картки", "карток"])}` : t.lang === "uk" ? `: ${t.title}` : ":"}`,
+      return { title: `Курс · ${unitName(m.unit)}. ${more ? "Ще одне на те саме" : COURSE_STEP_UK[step.kind]}${many ? `: ${countUk(step.tasks.length, ["картка", "картки", "карток"])}` : t.lang === "uk" ? `: ${t.title}` : ":"}`,
         ...(!many && t.lang === "fi" ? { titleFi: t.title } : {}), go: "course", cta: "Продовжити курс", move: m, task: t.id,
-        why: `Чому це: наступний крок твого курсу, ${m.step + 1} з ${m.unit.steps.length} у цьому блоці. Змінити фокус можна в «Моя мета».` };
+        why: more ? `Чому це: у попередньому завданні курсу ${firstTryUk(more.score)}. Можна взяти ще одне такого ж виду${more.easier ? ", трохи легше," : ""} або одразу піти далі зі сторінки блоку.`
+          : `Чому це: наступний крок твого курсу, ${m.step + 1} з ${m.unit.steps.length} у цьому блоці. Змінити фокус можна в «Моя мета».` };
     }
     case "diagnostic": return { title: `Почни з короткого знайомства: по одному завданню на ${listUk(DIAGNOSTIC_SKILLS_UK)}.`, go: "diagnostic", cta: "Почати діагностику",
       why: "Чому з цього: так застосунок побачить твої перші відповіді. Рівень чи оцінку він не визначає." };
@@ -169,7 +171,7 @@ export function HomeScreen({ state, go, session = null, onSession = () => {}, st
   const exam = examCountdown(goals?.exam, localDate()), parts = mix ?? planParts(goals?.exam, localDate());   // the learner's own exam day and parts
   const week = state ? weekLine(goals?.exam, state, localDate()) : null;
   const led = followedCourse(goals), kept = courseUnit(goals?.course?.at);
-  const moves = state && led ? courseMoves(courseUnits, state, { at: led.at, goals: goalPlaceIds }) : [];
+  const moves = state && led ? courseMoves(courseUnits, state, { at: led.at, goals: goalPlaceIds }, undefined, courseKit) : [];
   const back = moves.find(m => m.kind === "return"), step = moves.find(m => m.kind === "step");
   const openMove = (m: CourseMove) => { const t = courseTask(moveTasks(m, state!)[0]!.id); start(t.view, t.id, m.unit.id); };
   const formChecks = state ? formChecksDue(state) : [];

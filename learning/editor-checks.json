@@ -16799,6 +16799,184 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "unchecked": [],
+      "id": "2026-12-26-kuuntelu",
+      "checked_at": "2026-12-26",
+      "accepted_at": "2026-12-26",
+      "log": "learning/editor-check-2026-12-26-kuuntelu.md",
+      "not_checked_uk": "Записи озвучено позначеним синтетичним голосом, на слух їх ніхто не перевіряв. Два пояснення набору 9 змінено після останнього погляду редактора. Частину відповідей усе ще можна вгадати без запису: читач наосліп вгадав 31 із 50 закритих питань.",
+      "files": [
+        "learning/exercises/b1/exam-patterns/full-sets/set-01.json",
+        "learning/exercises/b1/exam-patterns/full-sets/set-02.json",
+        "learning/exercises/b1/exam-patterns/full-sets/set-03.json",
+        "learning/exercises/b1/exam-patterns/full-sets/set-04.json",
+        "learning/exercises/b1/exam-patterns/full-sets/set-05.json",
+        "learning/exercises/b1/exam-patterns/full-sets/set-06.json",
+        "learning/exercises/b1/exam-patterns/full-sets/set-07.json",
+        "learning/exercises/b1/exam-patterns/full-sets/set-08.json",
+        "learning/exercises/b1/exam-patterns/full-sets/set-09.json",
+        "learning/exercises/b1/exam-patterns/full-sets/set-10.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-01.json",
+          "id": "full01-l-luistelureitin-tiedote"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-01.json",
+          "id": "full01-l-sama-paikkanumero"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-02.json",
+          "id": "full02-l-hoyryjunan-kuulutus"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-02.json",
+          "id": "full02-l-omenat-aidan-yli"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-03.json",
+          "id": "full03-l-tyomaan-aamuohje"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-03.json",
+          "id": "full03-l-vuotava-sadetakki"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-04.json",
+          "id": "full04-l-varoitus-huijaussoitoista"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-04.json",
+          "id": "full04-l-kalatiskilla"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-05.json",
+          "id": "full05-l-avoimet-ovet"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-05.json",
+          "id": "full05-l-tunnin-liian-aikaisin"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-06.json",
+          "id": "full06-l-koiranayttelyn-kuulutus"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-06.json",
+          "id": "full06-l-minka-variset-seinat"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-07.json",
+          "id": "full07-l-ukkonen-festivaalilla"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-07.json",
+          "id": "full07-l-taksilla-lentoasemalle"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-08.json",
+          "id": "full08-l-verenluovutusbussi"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-08.json",
+          "id": "full08-l-tulostin-ei-toimi"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-09.json",
+          "id": "full09-l-hiihtokeskuksen-kuulutus"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-09.json",
+          "id": "full09-l-vasynyt-koululainen"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-10.json",
+          "id": "full10-l-kirjamessujen-kuulutus"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/full-sets/set-10.json",
+          "id": "full10-l-lintulauta-pihalla"
+        }
+      ]
+    },
+    {
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "unchecked": [],
+      "id": "2026-12-26-lisa",
+      "checked_at": "2026-12-26",
+      "accepted_at": "2026-12-26",
+      "log": "learning/editor-check-2026-12-26-lisa.md",
+      "not_checked_uk": "Записи озвучено позначеним синтетичним голосом, на слух їх ніхто не перевіряв. Одне пояснення слова (samalla suunnalla) уточнено після вичитки за зауваженням редактора.",
+      "files": [
+        "learning/exercises/b1/audio-long/course-lessons-v1.json",
+        "learning/exercises/b1/audio-long/listening-glosses-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/audio-long/course-lessons-v1.json",
+          "id": "a21-pyora-kunnossa"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/course-lessons-v1.json",
+          "id": "a21-kissa-kadonnut"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/course-lessons-v1.json",
+          "id": "a21-paivaretki"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/course-lessons-v1.json",
+          "id": "a21-kakkukahvit"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/course-lessons-v1.json",
+          "id": "a22-kimppakyyti"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/course-lessons-v1.json",
+          "id": "a22-vaatekerays"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-a21-pyora-kunnossa"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-a21-kissa-kadonnut"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-a21-paivaretki"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-a21-kakkukahvit"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-a22-kimppakyyti"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-a22-vaatekerays"
+        }
+      ]
     }
   ],
   "withheld": [

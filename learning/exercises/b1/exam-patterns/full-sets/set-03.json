@@ -7,7 +7,7 @@
   "not_official_yki": true,
   "exact_digital_format_verified": false,
   "human_cefr_calibrated": false,
-  "scope_warning": "Original practice set. Task families follow research/yki/yki-official-patterns-v2.json; the number of items (61 on texts and recordings: the reading part has eight texts and 33 items, the speaking part two conversations of six turns, as seen in the practice test of the Finnish National Agency for Education; the listening part is this app's own six recordings), timing and screen behaviour are this app's own choice, not verified facts about the 2027 digital exam. \"aimed_at\" is the level the author wrote for, not a measured difficulty. Listening uses one synthetic voice in two variants. Open answers, writing and speaking are never scored; model answers are examples for after the attempt.",
+  "scope_warning": "Original practice set. Task families follow research/yki/yki-official-patterns-v2.json; the number of items (68 on texts and recordings: the reading part has eight texts and 33 items, the speaking part two conversations of six turns, as seen in the practice test of the Finnish National Agency for Education; the listening part has eight recordings, as seen there, with 35 items of this app's own), timing and screen behaviour are this app's own choice, not verified facts about the 2027 digital exam. \"aimed_at\" is the level the author wrote for, not a measured difficulty. Listening uses one synthetic voice in two variants. Open answers, writing and speaking are never scored; model answers are examples for after the attempt.",
   "exam_only": "No LEARN module may load this file: an item here is first seen in an exam attempt.",
   "audio": {
     "human": false,
@@ -556,6 +556,69 @@
       }
     },
     {
+      "id": "full03-l-tyomaan-aamuohje",
+      "title_fi": "Työnjohtajan aamuohje",
+      "aimed_at": "B1",
+      "genre": "announcement",
+      "path": "assets/audio/exam/b1/full03-l-tyomaan-aamuohje.ogg",
+      "synthetic_audio": true,
+      "speaker": "Piper Harri (low), one synthetic voice; a second speaker is the same voice made higher",
+      "speakers": [
+        "A",
+        "A",
+        "A",
+        "A",
+        "A"
+      ],
+      "segments_fi": [
+        "Huomenta kaikille, työnjohtaja Kalevi tässä. Ennen kuin aloitamme, muutama asia tästä päivästä. Muistakaa, että kypärää pidetään aina, myös sisällä.",
+        "Nosturi tulee vasta kello yhdeksän, koska sitä tarvitaan vielä toisella työmaalla. Siihen asti teemme sisätöitä. Kun nosturi on paikalla, pohjoinen portti suljetaan ja kuljemme kadun puolelta.",
+        "Eilen joku oli jättänyt sähkökaapelin portaisiin. Onneksi kukaan ei kaatunut, mutta viekää tavarat paikoilleen, kun lopetatte työn.",
+        "Kolmannen kerroksen ikkunat ovat vihdoin tulleet. Ne nostetaan ylös iltapäivällä, jos tuuli ei ylly. Muuten nosto siirtyy huomiseen.",
+        "Ja lopuksi hyvä uutinen: perjantaina firma tarjoaa lounaan."
+      ],
+      "questions": [
+        {
+          "id": "full03-l-tyomaan-aamuohje-q1",
+          "type": "single_choice",
+          "prompt_fi": "Mitä työntekijät tekevät ennen nosturin tuloa?",
+          "options_fi": [
+            "Siivoavat portaita",
+            "Sulkevat portin",
+            "Työskentelevät sisällä"
+          ],
+          "correct_index": 2,
+          "evidence_fi": "Siihen asti teemme sisätöitä.",
+          "why_uk": "До дев'ятої, поки немає крана, усі працюють усередині. Ворота зачинять, коли кран приїде, а сходи згадано через учорашній кабель."
+        },
+        {
+          "id": "full03-l-tyomaan-aamuohje-q2",
+          "type": "true_false",
+          "statement_fi": "Kolmannen kerroksen ikkunat on jo nostettu ylös.",
+          "answer": false,
+          "evidence_fi": "Ne nostetaan ylös iltapäivällä, jos tuuli ei ylly.",
+          "why_uk": "Вікна нарешті привезли. Піднімати їх будуть після обіду, а якщо здійметься вітер — аж завтра."
+        },
+        {
+          "id": "full03-l-tyomaan-aamuohje-q3",
+          "type": "open",
+          "prompt_fi": "Mitä työntekijät saavat perjantaina?",
+          "model_answer_fi": "Ilmaisen lounaan.",
+          "evidence_fi": "perjantaina firma tarjoaa lounaan",
+          "why_uk": "Наприкінці оголошено добру новину: у п'ятницю фірма пригощає всіх обідом."
+        }
+      ],
+      "duration_seconds": 50.13,
+      "bytes": 253515,
+      "sha256": "44b92655ef6fd79ff87862a5c88ba7c7349ce0d7f66a2cf094d2efb84118a731",
+      "script_sha256": "2700dd1b7d20311c9218b7b594fc576fa496cea854af9ad148b9e8edb37af216",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-kuuntelu",
+        "content_hash": "sha256:472cc5d81b39a0bf2c10869a32edb8385adb39898bbac34472344d8e0988070d"
+      }
+    },
+    {
       "id": "full03-l-laivamatkan-siirto",
       "title_fi": "Laivamatkan siirtäminen",
       "aimed_at": "B1",
@@ -742,6 +805,92 @@
         "schema": "hospodar-editor-check-v1",
         "round": "2026-12-24-taysi",
         "content_hash": "sha256:12d37f9d3173dc931a63ed311b8af1e424c8e16f4d908df74be09ff10af58f0b"
+      }
+    },
+    {
+      "id": "full03-l-vuotava-sadetakki",
+      "title_fi": "Sadetakki, joka vuotaa",
+      "aimed_at": "B1",
+      "genre": "chat",
+      "path": "assets/audio/exam/b1/full03-l-vuotava-sadetakki.ogg",
+      "synthetic_audio": true,
+      "speaker": "Piper Harri (low), one synthetic voice; a second speaker is the same voice made higher",
+      "speakers": [
+        "B",
+        "A",
+        "B",
+        "A",
+        "B",
+        "A",
+        "B",
+        "A",
+        "B",
+        "A"
+      ],
+      "segments_fi": [
+        "Hei, ostin teiltä tämän sadetakin kaksi viikkoa sitten, ja se päästää vettä läpi.",
+        "Sepä harmillista. Onko teillä kuitti mukana?",
+        "Valitettavasti se meni jo roskiin. Mutta maksoin kortilla ja voin näyttää maksun puhelimestani.",
+        "Se riittää hyvin. Mistä kohdasta takki vuotaa?",
+        "Luulin ensin, että saumoista, mutta vesi tulee vetoketjun läpi. Pyöräilin eilen sateessa kotiin, ja paitani oli edestä aivan märkä.",
+        "Samasta mallista on tullut muitakin valituksia. Voitte saada rahat takaisin tai vaihtaa takin.",
+        "En ota enää samanlaista. Onko tätä väriä jossakin toisessa mallissa?",
+        "On, tässä. Se maksaa kaksikymmentä euroa enemmän, mutta annan sen teille samalla hinnalla.",
+        "Hienoa. Voinko sovittaa? Alle pitäisi mahtua paksu villapaita.",
+        "Totta kai, sovituskoppi on tuolla. Tuon teille varmuuden vuoksi myös yhtä kokoa suuremman."
+      ],
+      "questions": [
+        {
+          "id": "full03-l-vuotava-sadetakki-q1",
+          "type": "open",
+          "prompt_fi": "Miten asiakas todistaa ostaneensa takin tästä kaupasta?",
+          "model_answer_fi": "Hän näyttää korttimaksun puhelimestaan.",
+          "evidence_fi": "voin näyttää maksun puhelimestani",
+          "why_uk": "Чек уже викинуто, але за дощовик заплачено карткою, і цей платіж можна показати в телефоні."
+        },
+        {
+          "id": "full03-l-vuotava-sadetakki-q2",
+          "type": "single_choice",
+          "prompt_fi": "Mistä kohdasta vesi tulee takin sisään?",
+          "options_fi": [
+            "Saumoista",
+            "Vetoketjusta",
+            "Hihoista"
+          ],
+          "correct_index": 1,
+          "evidence_fi": "vesi tulee vetoketjun läpi",
+          "why_uk": "Спершу здавалося, що протікають шви, але вода проходить крізь блискавку."
+        },
+        {
+          "id": "full03-l-vuotava-sadetakki-q3",
+          "type": "true_false",
+          "statement_fi": "Muutkin asiakkaat ovat olleet tyytymättömiä samaan takkiin.",
+          "answer": true,
+          "evidence_fi": "Samasta mallista on tullut muitakin valituksia.",
+          "why_uk": "Продавець каже, що на цю модель уже скаржилися інші."
+        },
+        {
+          "id": "full03-l-vuotava-sadetakki-q4",
+          "type": "single_choice",
+          "prompt_fi": "Mitä myyjä lupaa tuoda sovituskoppiin?",
+          "options_fi": [
+            "Suuremman takin",
+            "Paksun villapaidan",
+            "Toisenvärisen takin"
+          ],
+          "correct_index": 0,
+          "evidence_fi": "Tuon teille varmuuden vuoksi myös yhtä kokoa suuremman.",
+          "why_uk": "Продавець про всяк випадок принесе ще й дощовик на розмір більший. Светр покупець згадує сам, бо хоче вдягати його під дощовик, а колір залишається той самий."
+        }
+      ],
+      "duration_seconds": 64.63,
+      "bytes": 303891,
+      "sha256": "9ec86c6061a9c8bd4979dc3ee19d034cd042663fd655d0f333223f3d072768e3",
+      "script_sha256": "3ccc700a071fb25067c5a889d65c8fbb592b7d5f1d3b7c6f6f71a35d7a9d0913",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-kuuntelu",
+        "content_hash": "sha256:cde4ec568c180daeef44d094bed52d771c5acfd2bba4b10fdc80ac9d82a0cb47"
       }
     },
     {

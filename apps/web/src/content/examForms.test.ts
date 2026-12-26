@@ -75,7 +75,7 @@ describe("EXAM-only practice bank in apps/web (EXAM items never in LEARN)", () =
       .filter(f => /answer-review-v1\.json"|content\/examReview\.ts"/.test(readFileSync(new URL(f, ROOT), "utf8")) && !f.endsWith("content/reviewBanks.ts"));
     expect(reviewers).toEqual(["apps/web/src/content/examReview.ts", "apps/web/src/screens/ExamScreen.tsx"]);     // only the rehearsal's own results
     const bankIds = (["reading", "listening", "writing", "speaking"] as const).flatMap(k => (examBank[k] as readonly { id: string }[]).map(u => u.id));
-    expect(bankIds).toHaveLength(51 + 10 * 22);                                                               // a full set: 5 texts, 6 recordings, 3 + 4 tasks
+    expect(bankIds).toHaveLength(51 + 10 * 24);                                                               // a full set: 8 texts, 8 recordings, 3 + 5 tasks
     expect(bankIds.every(id => /^(ex\d|full\d\d)-/.test(id))).toBe(true);
     const elsewhere = [...walk("learning"), ...walk("knowledge"), ...walk("sources")].filter(f => f.endsWith(".json") && !f.startsWith(PATTERNS) && f !== "learning/editor-checks.json")
       .filter(f => /"(ex\d|full\d\d)-[rlws]-/.test(readFileSync(new URL(f, ROOT), "utf8")));
@@ -90,8 +90,8 @@ describe("EXAM-only practice bank in apps/web (EXAM items never in LEARN)", () =
     const tasks = [...large, ...FULL].flatMap(id => itemsFor(id).map(i => i.id));
     expect(new Set(tasks).size).toBe(tasks.length);
     for (const id of large) expect(Math.abs(itemsFor(id).length - 37), id).toBeLessThanOrEqual(1);            // the same amount of work, not a claim of equal difficulty
-    for (const id of FULL) for (const [skill, n] of [["reading", 33], ["listening", 28], ["writing", 3], ["speaking", 19]] as const)
-      expect(itemsFor(id, [skill]).length, `${id} ${skill}`).toBe(n);                                          // 61 questions on texts and recordings
+    for (const id of FULL) for (const [skill, n] of [["reading", 33], ["listening", 35], ["writing", 3], ["speaking", 19]] as const)
+      expect(itemsFor(id, [skill]).length, `${id} ${skill}`).toBe(n);                                          // 68 questions on texts and recordings
     for (const f of bankForms) for (const skill of ["reading", "listening", "writing", "speaking"] as const)
       expect(itemsFor(f.id, [skill]).length, `${f.id} ${skill}`).toBeGreaterThan(0);
     expect(itemsFor("yki-large-all-families")).toHaveLength(37);
@@ -99,7 +99,7 @@ describe("EXAM-only practice bank in apps/web (EXAM items never in LEARN)", () =
   });
 
   it("exam recordings: every listening unit of the bank has its OGG in the build with the stored bytes, hash and length, made from the stored script; the voice is named synthetic", () => {
-    expect(examBank.listening).toHaveLength(12 + 10 * 6);
+    expect(examBank.listening).toHaveLength(12 + 10 * 8);
     for (const l of examBank.listening as (typeof examBank.listening[number] & { bytes: number; sha256: string; script_sha256: string })[]) {
       // the recording was made from exactly this script and these voices: an edited script needs a new recording (scripts/render_exam_audio.py)
       expect(scriptSha(l.segments_fi, l.speakers), `${l.id}: script changed after recording`).toBe(l.script_sha256);

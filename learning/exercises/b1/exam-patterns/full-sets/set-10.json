@@ -7,7 +7,7 @@
   "not_official_yki": true,
   "exact_digital_format_verified": false,
   "human_cefr_calibrated": false,
-  "scope_warning": "Original practice set. Task families follow research/yki/yki-official-patterns-v2.json; the number of items (61 on texts and recordings: the reading part has eight texts and 33 items, the speaking part two conversations of six turns, as seen in the practice test of the Finnish National Agency for Education; the listening part is this app's own six recordings), timing and screen behaviour are this app's own choice, not verified facts about the 2027 digital exam. \"aimed_at\" is the level the author wrote for, not a measured difficulty. Listening uses one synthetic voice in two variants. Open answers, writing and speaking are never scored; model answers are examples for after the attempt.",
+  "scope_warning": "Original practice set. Task families follow research/yki/yki-official-patterns-v2.json; the number of items (68 on texts and recordings: the reading part has eight texts and 33 items, the speaking part two conversations of six turns, as seen in the practice test of the Finnish National Agency for Education; the listening part has eight recordings, as seen there, with 35 items of this app's own), timing and screen behaviour are this app's own choice, not verified facts about the 2027 digital exam. \"aimed_at\" is the level the author wrote for, not a measured difficulty. Listening uses one synthetic voice in two variants. Open answers, writing and speaking are never scored; model answers are examples for after the attempt.",
   "exam_only": "No LEARN module may load this file: an item here is first seen in an exam attempt.",
   "audio": {
     "human": false,
@@ -551,6 +551,69 @@
       }
     },
     {
+      "id": "full10-l-kirjamessujen-kuulutus",
+      "title_fi": "Kuulutus kirjamessuilla",
+      "aimed_at": "B1",
+      "genre": "announcement",
+      "path": "assets/audio/exam/b1/full10-l-kirjamessujen-kuulutus.ogg",
+      "synthetic_audio": true,
+      "speaker": "Piper Harri (low), one synthetic voice; a second speaker is the same voice made higher",
+      "speakers": [
+        "B",
+        "B",
+        "B",
+        "B",
+        "B"
+      ],
+      "segments_fi": [
+        "Hyvät kirjamessujen vieraat. Kirjailija Aaro Lind on myöhässä, sillä hänen junansa on pysähtynyt matkalle. Siksi hänen haastattelunsa alkaa vasta kello kolme. Paikka on edelleen sininen lava. Haastattelun jälkeen voitte pyytää häneltä nimikirjoituksen kirjaanne.",
+        "Sitä ennen samalla lavalla puhuu kääntäjä Mirja Sallinen. Hän kertoo, miten vitsi käännetään kielestä toiseen.",
+        "Vanhojen kirjojen osasto ostaa tänään myös teidän kirjojanne. Tuokaa korkeintaan kymmenen kirjaa. Tietosanakirjoja emme valitettavasti ota.",
+        "Lapsille on lukunurkka toisessa kerroksessa. Sinne voi viedä myös takkinsa, jos alakerran naulakot ovat täynnä.",
+        "Viimeisen tunnin aikana messuille pääsee ilmaiseksi. Kertokaa siitä ystävillenne!"
+      ],
+      "questions": [
+        {
+          "id": "full10-l-kirjamessujen-kuulutus-q1",
+          "type": "single_choice",
+          "prompt_fi": "Mitä Aaro Lindin haastattelusta kerrotaan?",
+          "options_fi": [
+            "Se on siirretty toiselle lavalle.",
+            "Se alkaa suunniteltua myöhemmin.",
+            "Siinä on mukana myös kääntäjä."
+          ],
+          "correct_index": 1,
+          "evidence_fi": "Siksi hänen haastattelunsa alkaa vasta kello kolme",
+          "why_uk": "Потяг затримався, тож інтерв'ю почнеться аж о третій. Сцена та сама, синя, а розповідь про переклад — окремий виступ перед інтерв'ю."
+        },
+        {
+          "id": "full10-l-kirjamessujen-kuulutus-q2",
+          "type": "true_false",
+          "statement_fi": "Kävijät voivat myydä messuilla omia kirjojaan.",
+          "answer": true,
+          "evidence_fi": "Vanhojen kirjojen osasto ostaa tänään myös teidän kirjojanne.",
+          "why_uk": "Відділ старих книжок купує книжки й у відвідувачів, щонайбільше десять. Не беруть лише енциклопедій."
+        },
+        {
+          "id": "full10-l-kirjamessujen-kuulutus-q3",
+          "type": "open",
+          "prompt_fi": "Milloin messuille pääsee maksamatta?",
+          "model_answer_fi": "Viimeisen tunnin aikana.",
+          "evidence_fi": "Viimeisen tunnin aikana messuille pääsee ilmaiseksi.",
+          "why_uk": "Вхід безкоштовний протягом останньої години роботи ярмарку."
+        }
+      ],
+      "duration_seconds": 50.38,
+      "bytes": 240280,
+      "sha256": "fa9a898818a4fd281873d992dfc6f229ec5509c5b210bc195daeafe6e35bd152",
+      "script_sha256": "d0ad0331d89a96f74c4f2dcd9bf5d450fb3d0148e59d2612fddf109fec783fc6",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-kuuntelu",
+        "content_hash": "sha256:e9bc9788716ed7318f15aa5efe430ceff2892df03d651960b4d54f989868dc4b"
+      }
+    },
+    {
       "id": "full10-l-olkapaan-fysioterapia",
       "title_fi": "Aika fysioterapiaan",
       "aimed_at": "B1",
@@ -744,6 +807,94 @@
         "schema": "hospodar-editor-check-v1",
         "round": "2026-12-24-taysi",
         "content_hash": "sha256:2627f8da7f62cc64806893d4503fd140516d7c6e19e6b8827f931a43dacc9288"
+      }
+    },
+    {
+      "id": "full10-l-lintulauta-pihalla",
+      "title_fi": "Lintulauta pihalla",
+      "aimed_at": "B1",
+      "genre": "chat",
+      "path": "assets/audio/exam/b1/full10-l-lintulauta-pihalla.ogg",
+      "synthetic_audio": true,
+      "speaker": "Piper Harri (low), one synthetic voice; a second speaker is the same voice made higher",
+      "speakers": [
+        "A",
+        "B",
+        "A",
+        "B",
+        "A",
+        "B",
+        "A",
+        "B",
+        "A",
+        "B",
+        "A"
+      ],
+      "segments_fi": [
+        "Hei, Helmi. Satuitko näkemään lapun ilmoitustaululla? Lintujen ruokkiminen aiotaan kieltää pihalla.",
+        "Näin kyllä, ja tulin siitä surulliseksi. Olen ruokkinut niitä kaksikymmentä talvea.",
+        "Minä sen lapun kirjoitin. Anteeksi, en tiennyt, että lauta on sinun. Kellarissa on nähty rottia, ja ne tulevat siementen perässä.",
+        "Rottia? Siitä kukaan ei ole kertonut minulle, Samuli. En minä niitä halua tänne.",
+        "Linnuista ei ole kenellekään haittaa. Ongelma on se, mitä putoaa maahan.",
+        "Entä jos vaihdan siemenet talipalloihin? Niistä ei putoa juuri mitään.",
+        "Se voisi toimia. Ja lauta voitaisiin siirtää kauemmas ovesta, tuonne vajan taakse.",
+        "Vajan taakse en näe keittiöstäni. Katselen lintuja joka aamu, kun juon kahvia.",
+        "Ymmärrän. Jätetään se sitten paikalleen, mutta laitetaan alle iso tarjotin. Minä teen sellaisen.",
+        "Ja minä tyhjennän sen joka ilta. Otatko sitten lapun pois?",
+        "Otan. Mutta jos rotat palaavat, puhutaan asiasta uudestaan."
+      ],
+      "questions": [
+        {
+          "id": "full10-l-lintulauta-pihalla-q1",
+          "type": "single_choice",
+          "prompt_fi": "Kuka kirjoitti lapun ilmoitustaululle?",
+          "options_fi": [
+            "Talonmies",
+            "Joku naapuritalosta",
+            "Samuli"
+          ],
+          "correct_index": 2,
+          "evidence_fi": "Minä sen lapun kirjoitin.",
+          "why_uk": "Автор оголошення — Самулі, і Гельмі чує про це одразу разом із вибаченням. Двірника в розмові не згадано."
+        },
+        {
+          "id": "full10-l-lintulauta-pihalla-q2",
+          "type": "true_false",
+          "statement_fi": "Helmi oli jo kuullut kellarin rotista.",
+          "answer": false,
+          "evidence_fi": "Siitä kukaan ei ole kertonut minulle",
+          "why_uk": "Про щурів Гельмі дізнається лише зараз: досі їй ніхто про них не казав."
+        },
+        {
+          "id": "full10-l-lintulauta-pihalla-q3",
+          "type": "open",
+          "prompt_fi": "Miksi Helmi ei halua lautaa vajan taakse?",
+          "model_answer_fi": "Koska hän ei näkisi lintuja keittiöstään.",
+          "evidence_fi": "Vajan taakse en näe keittiöstäni.",
+          "why_uk": "Щоранку за кавою Гельмі дивиться на птахів з вікна кухні, а за сараєм їх не видно."
+        },
+        {
+          "id": "full10-l-lintulauta-pihalla-q4",
+          "type": "single_choice",
+          "prompt_fi": "Mitä Samuli lupaa tehdä itse?",
+          "options_fi": [
+            "Valmistaa tarjottimen",
+            "Hankkia talipalloja",
+            "Siirtää lintulaudan"
+          ],
+          "correct_index": 0,
+          "evidence_fi": "Minä teen sellaisen.",
+          "why_uk": "Самулі змайструє велику тацю під годівницю. Сама годівниця лишається на місці, а про кульки з жиром говорить Гельмі."
+        }
+      ],
+      "duration_seconds": 74.25,
+      "bytes": 350375,
+      "sha256": "05204e4a1a729332ddb896deb4bfb731e1db03151923bc236ef6723acf3e69f4",
+      "script_sha256": "11a2331b848a668f421ed4096b47717681075d3d829586e69bebcb45cbf9c303",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-kuuntelu",
+        "content_hash": "sha256:33851fd77fb96b09d1194b25f283f86cb0b9b872e2b19dbaeeb29657bce4f084"
       }
     },
     {

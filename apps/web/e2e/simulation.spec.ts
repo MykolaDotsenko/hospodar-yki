@@ -31,9 +31,9 @@ test("the simulation starts from one choice: full, middle or short, each with it
   await page.goto("./");
   await page.getByTestId("door-exam").click();
   const full = page.getByTestId("format-full"), middle = page.getByTestId("format-large"), short = page.getByTestId("format-mini"), facts = page.getByTestId("run-facts");
-  await expect(full).toContainText("83 завдання · до");
+  await expect(full).toContainText("90 завдань · до");
   await expect(full).toContainText("час на кожну частину");
-  await expect(full.locator(".exam-parts li")).toHaveText([/Читання 33 завдання · 60 хв/, /Письмо 3 завдання · 60 хв/, /Аудіювання 28 завдань · 45 хв/, /Говоріння 19 завдань · \d+ хв/]);
+  await expect(full.locator(".exam-parts li")).toHaveText([/Читання 33 завдання · 60 хв/, /Письмо 3 завдання · 60 хв/, /Аудіювання 35 завдань · 45 хв/, /Говоріння 19 завдань · \d+ хв/]);
   await expect(full).toContainText("ці завдання ти ще не бачив(ла)");
   await expect(middle).toContainText(/37 завдань · до \d год \d+ хв, час на кожну частину/);
   await expect(short).toContainText("без таймера");
