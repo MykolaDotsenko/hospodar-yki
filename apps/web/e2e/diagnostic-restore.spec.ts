@@ -21,6 +21,7 @@ async function resume(page: Page) {
 }
 
 test("Diagnostic v9: independent answers, text, self-check and skill-evidence are replayed across real reloads", async ({ page }) => {
+  test.setTimeout(75_000);                                                   // up to 27 s in Firefox in CI
   await start(page);
   await expect(page.locator(".learning-cue")).toHaveCount(0);
   await page.getByLabel("Keskiviikkona").check();

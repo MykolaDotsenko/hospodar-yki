@@ -175,6 +175,7 @@ test("a 0-based key reads as the option it points at; each unit opens at its tit
 });
 
 test("every unit's browser hash equals the repository hash (one file format, one hash, in every engine)", async ({ page }) => {
+  test.setTimeout(75_000);                                                   // up to 24 s in WebKit in CI
   await openReviewer(page);
   const requests: { file: string; id: string; hash: string }[] = [];
   const banks = await page.locator("tr[data-bank]").count();
