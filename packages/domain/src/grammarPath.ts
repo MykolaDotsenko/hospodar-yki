@@ -268,8 +268,8 @@ export const pathMissed = (s: PathSession): string[] => [...new Set(s.answers.fl
 
 /**
  * Saves a finished run. Only first answers count. A rule's own card counts its runs and says when the next check opens; the
- * `gx-…` cards of the rules that stood among others move on their usual schedule. After the first run the rule joins the
- * mixed practice the next day.
+ * `gx-…` cards of the rules that stood among others move on their usual schedule. After its lesson the rule joins the
+ * mixed practice: the next day after any mistake or when it is new there, otherwise on the usual schedule.
  */
 export function completePath(state: LearnerState, s: PathSession, now: Date = new Date()): LearnerState {
   if (s.phase !== "done") throw new TypeError("The run is not finished");
@@ -283,7 +283,7 @@ export function completePath(state: LearnerState, s: PathSession, now: Date = ne
   const missed = pathMissed(s);
   for (const id of new Set(s.refs.map(x => x.rule))) if (id !== s.id || s.kind === "learn") {
     const gx = mixId(id);
-    next.cards[gx] = id === s.id ? { ...updateCard(next.cards[gx], true, now), lastCorrect: r.right === r.of } : updateCard(next.cards[gx], !missed.includes(id), now);
+    next.cards[gx] = updateCard(next.cards[gx], id === s.id ? r.right === r.of : !missed.includes(id), now);
   }
   return next;
 }

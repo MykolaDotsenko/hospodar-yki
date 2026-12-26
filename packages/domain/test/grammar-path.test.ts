@@ -140,6 +140,14 @@ describe("«Граматика крок за кроком» (explicit-context-gr
     expect(ruleStatus(aa, state, "2026-12-01")).toEqual({ state: "new" });
   });
 
+  it("a rule guessed right in the short check but missed in its lesson comes back in the mixed practice the next day, as a mistake", () => {
+    const probed = completePath(blankState(), walk(createPath(probeId("A1.3"), "probe", probeRefs("A1.3", rules), bank)).s, DAY("2026-12-01"));
+    expect(probed.cards[mixId(aa.id)]).toMatchObject({ stage: 1, failures: 0 });
+    expect(study(probed, aa, "2026-12-02", [0, 1, 2]).cards[mixId(aa.id)]).toMatchObject({ stage: 0, failures: 1, lastCorrect: false, due: "2026-12-03" });
+    expect(study(probed, aa, "2026-12-02").cards[mixId(aa.id)]).toMatchObject({ stage: 2, failures: 0, lastCorrect: true, due: "2026-12-05" });
+    expect(study(blankState(), aa, "2026-12-02", [0]).cards[mixId(aa.id)]).toMatchObject({ lastCorrect: false, due: "2026-12-03" });
+  });
+
   it("an unfinished run is replayed from its events; another kind, a saved run or a changed event is refused", () => {
     const s0 = learn(aa, blankState()), events: PathEvent[] = [{ type: "GUESS", option: 0 }, { type: "CONTINUE" }, { type: "ANSWER", answer: "taloon" }];
     const s = replayPath(aa.id, "learn", s0.refs, events, bank)!, d = pathDraft(s, 0, events, "tal")!;
