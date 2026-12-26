@@ -6,7 +6,7 @@ import type { RecordingProblem } from "./recording.ts";
 import { sizeUk } from "./formatUk.ts";
 
 type Found = { pack: OfflinePack; file: OfflineFile; here: boolean };
-const PACK_UK: Record<OfflinePack["id"], string> = { audio: "Усі короткі записи", stories: "Усі новели", video: "Усі відео", pictures: "Усі фото" };
+const PACK_UK: Record<OfflinePack["id"], string> = { audio: "Усі короткі записи", words: "Усі слова", stories: "Усі новели", video: "Усі відео", pictures: "Усі фото" };
 
 /**
  * UC-02: the recording of this task on the device, offered in the task itself — this one recording, or the whole pack, each

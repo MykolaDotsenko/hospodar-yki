@@ -1,7 +1,7 @@
 import { packOf, save } from "./saving.ts";
 import swSource from "../sw/sw.js?raw";
 import { describe, expect, it } from "vitest";
-import { planOffline, packState } from "./manifest.ts";
+import { planOffline, packState, wordRecording } from "./manifest.ts";
 import { downloadPack, eachFile, isWaitingUpdate, packStatus, removePack, type CachesLike } from "./offline.ts";
 
 const files = [
@@ -30,8 +30,19 @@ describe("offline manifest (WEB-05)", () => {
     const withStory = planOffline([...files, { url: "assets/uusi-koti-DR7TKUfw.mp3", bytes: 5000 }, { url: "assets/uusi-koti.fi-CAFXJ0Zd.vtt", bytes: 90 }, { url: "assets/talk-CAFXJ0Zd.vtt", bytes: 80 }], "abcdef0123456789");
     expect(withStory.packs.map(p => [p.id, p.files.map(f => f.url), p.bytes])).toEqual([["audio", ["assets/story-y.mp3", "assets/talk-x.ogg"], 10000],
       ["stories", ["assets/uusi-koti-DR7TKUfw.mp3"], 5000], ["pictures", ["assets/park-z.jpg"], 2000]]);
+    // The sentences of the dictionary words are thousands of small files: saved apart, so the recordings of the tasks do not wait for them.
+    const withWords = planOffline([...files, { url: "assets/cw-aika-DR7TKUfw.ogg", bytes: 30 }, { url: "assets/tw-tuki-DR7TKUfw.ogg", bytes: 20 }], "abcdef0123456789");
+    expect(withWords.packs.map(p => [p.id, p.files.length, p.bytes])).toEqual([["audio", 2, 10000], ["words", 2, 50], ["pictures", 1, 2000]]);
     expect(() => planOffline(files.filter(f => f.url !== "index.html"), "abcdef0123456789")).toThrow(/index.html/);
     expect(() => planOffline(files, "not-hex")).toThrow();
+  });
+  it("the pack of the words holds exactly the recordings of assets/audio/words, by their names", () => {
+    const all = Object.keys(import.meta.glob("../../../../assets/audio/**/*.{ogg,mp3}"));
+    const words = all.filter(f => f.includes("/audio/words/")), rest = all.filter(f => !words.includes(f));
+    expect(words.length).toBeGreaterThan(2500);
+    expect(words.filter(f => !wordRecording(f))).toEqual([]);
+    expect(rest.length).toBeGreaterThan(1000);
+    expect(rest.filter(wordRecording)).toEqual([]);
   });
   it("a pack is 'downloaded' only when every file is cached", () => {
     expect([packState(3, 3), packState(3, 1), packState(3, 0), packState(0, 0)]).toEqual(["downloaded", "partial", "online_only", "online_only"]);

@@ -112,7 +112,7 @@ export const themeVocabulary = (place: PlaceId, parts: readonly ThemePart[]): Le
 export const linkWords = (group: LinkGroup): LexiconEntry[] => themeItems.filter(i => i.group === group).map(themeEntry);
 
 /**
- * «Базові слова»: the most frequent words of Finnish that no set above holds, in six groups by frequency. Met in a quick
+ * «Базові слова»: the most frequent words of Finnish that no set above holds, in twelve groups by frequency. Met in a quick
  * check of their own (domain coreWords.ts, screens/CoreWords.tsx); looked up like every other word.
  */
 export const coreItems: readonly CoreWordItem[] = learnerPool((coreBank as unknown as { items: CoreWordItem[] }).items);
@@ -166,20 +166,55 @@ export const lexicon: readonly LexiconEntry[] = (() => {
   const seen = new Set<string>();
   return [...objects, ...themed, ...photos, ...phrases, ...verbs, ...instructions, ...core, ...texts].filter(e => { const k = wordKey(e.fi); return !seen.has(k) && !!seen.add(k); });
 })();
-/** Every form the banks show, with its entry: the exact form first, then the dictionary form. */
 /** Entries whose own sentence is recorded (content/wordAudio.ts); the first entry with a sentence owns its recording. */
 export const voicedEntries: readonly LexiconEntry[] = [...themed, ...objects, ...instructions, ...phrases, ...verbs, ...core];
 
-const byForm = new Map<string, LexiconEntry>();
-for (const e of [...objects, ...themed, ...photos, ...phrases, ...verbs, ...instructions, ...core, ...texts]) for (const k of [wordKey(e.form), wordKey(e.fi)]) if (!byForm.has(k)) byForm.set(k, e);
+/** Every form the banks show, with its entry. A word in its dictionary form is always itself («tukea» → tukea, not the noun tuki); then the forms of the sentences. */
+const byForm = new Map<string, LexiconEntry>(lexicon.map(e => [wordKey(e.fi), e]));
+for (const e of [...objects, ...themed, ...photos, ...phrases, ...verbs, ...instructions, ...core, ...texts]) if (!byForm.has(wordKey(e.form))) byForm.set(wordKey(e.form), e);
 // The learned forms of a theme or core word lead to it too («varasin» → varata) — except forms that are more often another word.
 const OTHER_WORD = new Set(["tilaan", "korvaan", "mittaan", "vastaan", "tuuli", "tanssin", "tuen", "ilman", "kohtaan", "suhteen", "osaan", "osaa", "tapaan", "kannan", "seuraa",
-  "eli", "määrään", "alan", "tuon", "varaan", "kuvaan", "suuntaa", "haittaa", "kulua", "juhlia", "kutsun", "kutsua", "selviä", "sopivan", "neuvon", "tarpeen", "vuokraa"]);
+  "eli", "määrään", "alan", "tuon", "varaan", "kuvaan", "suuntaa", "haittaa", "kulua", "juhlia", "kutsun", "kutsua", "selviä", "sopivan", "neuvon", "tarpeen", "vuokraa", "satoja", "valokuvaan"]);
 for (const [i, entry] of [...themeItems.map(i => [i, themeEntry(i)] as const), ...coreItems.map(i => [i, coreEntry(i)] as const)])
   for (const f of (i.forms_fi ?? "").split(", ")) if (f && !OTHER_WORD.has(f) && !byForm.has(wordKey(f))) byForm.set(wordKey(f), entry);
 
 /** The entry of exactly this word or form, or null. */
 export const lookUp = (fi: string): LexiconEntry | null => byForm.get(wordKey(fi)) ?? null;
+/**
+ * Forms that in a running text are often another word than the one typed: «voi» is seldom butter, «jää» seldom ice. `to` is that
+ * word, `or` the second one when it is not the word itself; `when` and `unless` read the sentence with «¦» in the place of the word. A short list for these forms, not a parser.
+ */
+const NOT = /(?:^| )(?:en|et|ei|emme|ette|eivät|enkä|etkä|eikä|emmekä|ettekä|eivätkä|ettei|etten|ettet|etteivät|älä|älkää)(?: \p{L}+){0,4} ¦/u;
+const IN_TEXT: Readonly<Record<string, { to: string; or?: string; when?: RegExp; unless?: RegExp }>> = {
+  voi: { to: "voida", unless: /\p{L} ja ¦ ?$/u },
+  "jää": { to: "jäädä", unless: /(?:^| )(?:paksu|ohut|liukas|musta|järven|meren) ¦|^¦ ?$|¦ (?:on|oli|voi|kestää|kantaa|pettää|sulaa|muuttuu|vei|saattavat)(?: |$)/u },
+  "jään": { to: "jäädä", unless: /¦ (?:päällä|päälle|alla|alle|läpi|olevan|pinta|paksuus)(?: |$)/u },
+  palaa: { to: "palata", unless: /¦ (?:\p{L}+ )?(?:\p{L}*valo|lamppu|kynttilä|tuli|risti)(?: |$)|(?:valo|lamppu|kynttilä|tuli) ¦/u },
+  muisti: { to: "muistaa", unless: /(?:^| )(?:on|oli|hyvä|huono|erinomainen|oma) ¦/u },
+  muistin: { to: "muistaa" },
+  usko: { to: "uskoa", when: NOT },
+  halua: { to: "haluta", when: NOT },
+  rakasta: { to: "rakastaa", when: NOT },
+  "lähde": { to: "lähteä" },
+  soitin: { to: "soittaa", unless: /(?:^| )(?:uusi|vanha|hyvä|oma|kallis) ¦/u },
+  laskin: { to: "laskea" },
+  vaivaa: { to: "vaivata", or: "vaiva", when: /(?:^| )mikä (?:\p{L}+ )*¦|¦ (?:minua|sinua|häntä|meitä|teitä|heitä|monia|kaikkia)(?: |$)/u },
+  seuraa: { to: "seurata", unless: /(?:^| )(?:kaip\p{L}+|saan|saat|saa|saada|ilman|pitää|pitämään|etsi\p{L}*) ¦/u },
+  haittaa: { to: "haitata", or: "haitta", unless: /(?:^| )(?:on|ole|oli|ollut|olisi|olla|aiheut\p{L}+)(?: \p{L}+)? ¦|(?:^| )(?:mitä|kuin|vai|tai|ja|enemmän|olennaista) ¦/u },
+  palkkaa: { to: "palkka", unless: /(?:^| )(?:kaupunki|yritys|firma|koulu|ravintola) ¦/u },
+  roskaa: { to: "roska", unless: NOT },
+  lihasta: { to: "liha" },
+};
+const cry = /^(?:(?:no|oi) )?voi *[,!]/iu;
+/** The entry of a word met in a text: what is typed on purpose stays the word itself (lookUp), what is tapped is read with its sentence. */
+export function lookUpMet(word: string, sentence = ""): LexiconEntry | null {
+  const key = wordKey(word), other = IN_TEXT[key];
+  if (!other) return lookUp(word);
+  if (key === "voi" && cry.test(sentence)) return null;                     // «Voi, ikävä kuulla»: a sigh, no word of the banks
+  const words: string[] = sentence.toLocaleLowerCase("fi").match(/\p{L}+/gu) ?? [], at = words.indexOf(key);
+  const around = at < 0 ? "" : [...words.slice(0, at), "¦", ...words.slice(at + 1)].join(" ");
+  return lookUp(around && (other.when ? !other.when.test(around) : other.unless?.test(around)) ? other.or ?? word : other.to);
+}
 /** The words of the exam day: a document, the time and the registration are taught in other sets already; the rest is the group «day». */
 const DAY_KNOWN = ["henkilöllisyystodistus", "voimassa", "ajoissa", "myöhästyä", "ilmoittautua", "perua"];
 export const examDayWords = (): { before: LexiconEntry[]; there: LexiconEntry[] } => ({ before: DAY_KNOWN.map(lookUp).filter(e => e !== null), there: instructionWords("day") });
