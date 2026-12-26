@@ -119,17 +119,18 @@ export const puzzleEnd = (p: Puzzle, events: readonly GameEvent[]): GameEnd | nu
 };
 
 /* ---- «Поясни слово» ---- */
-export interface RiddleRun { clues: number; guesses: { word: string; at: number }[]; done: boolean; /** With how many clues it was guessed. */ solved: number | null; read: boolean }
+export interface RiddleRun { clues: number; guesses: { word: string; at: number }[]; done: boolean; /** With how many clues it was guessed. */ solved: number | null; /** The text was open before the first guess. */ read: boolean; text: boolean; /** The first guess was the word: only this is evidence, a later one had a «no» and one more clue. */ first: boolean }
 export function replayRiddle(x: Riddle, events: readonly GameEvent[]): RiddleRun {
-  const r: RiddleRun = { clues: 1, guesses: [], done: false, solved: null, read: false };
+  const r: RiddleRun = { clues: 1, guesses: [], done: false, solved: null, read: false, text: false, first: false };
   for (const e of events) {
     if (r.done) break;
     const word = after(e, "guess");
-    if (e === "text") r.read = true;
+    if (e === "text") { r.text = true; if (r.guesses.length === 0) r.read = true; }
     else if (e === "clue" && r.clues < x.clues.length) r.clues++;
     else if (e === "show" && r.clues === x.clues.length) r.done = true;
     else if (word !== null) {
       r.guesses.push({ word, at: r.clues });
+      if (r.guesses.length === 1) r.first = isTheWord(x, word);
       if (isTheWord(x, word)) { r.done = true; r.solved = r.clues; } else if (r.clues < x.clues.length) r.clues++;
     }
   }
@@ -137,7 +138,7 @@ export function replayRiddle(x: Riddle, events: readonly GameEvent[]): RiddleRun
 }
 export const riddleEnd = (x: Riddle, events: readonly GameEvent[]): GameEnd | null => {
   const r = replayRiddle(x, events);
-  return r.done ? { taskId: x.id, answer: { skill: r.read ? "reading" : "listening", correct: r.solved !== null, text: `clues: ${r.clues}; ${r.guesses.map(g => g.word).join(", ")}` } } : null;
+  return r.done ? { taskId: x.id, answer: { skill: r.read ? "reading" : "listening", correct: r.first, text: `clues: ${r.clues}; ${r.guesses.map(g => g.word).join(", ")}` } } : null;
 };
 /** What keeps an explanation from being sent: a word that may not be used, or hardly any words at all. */
 export type ToldLook = { ok: true } | { ok: false; forbidden: string[]; short: boolean };

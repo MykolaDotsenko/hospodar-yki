@@ -54,6 +54,11 @@ describe("games: played again from what the learner did (gamification, SENS-09, 
     expect(replayRiddle(riddle, ["show"]).done).toBe(false);
     expect(replayRiddle(riddle, ["clue", "guess:Kesäloma!"])).toMatchObject({ done: true, solved: 2 });
     expect(riddleEnd(riddle, ["clue", "clue", "show"])!.answer!.correct).toBe(false);
+    // the first guess is the answer that counts; a word found after a «no» and one more clue is still found, but is no evidence
+    expect(riddleEnd(riddle, ["clue", "guess:loma"])!.answer).toMatchObject({ correct: true, skill: "listening" });
+    expect(replayRiddle(riddle, ["guess:työ", "guess:loma"])).toMatchObject({ done: true, solved: 2, first: false });
+    expect(riddleEnd(riddle, ["guess:työ", "text", "guess:loma"])!.answer).toMatchObject({ correct: false, skill: "listening" });
+    expect(riddleEnd(riddle, ["text", "guess:loma"])!.answer).toMatchObject({ correct: true, skill: "reading" });
     expect([isTheWord(riddle, " LOMA "), isTheWord(riddle, "lomalla")]).toEqual([true, false]);
   });
   it("the own explanation comes back after three days without its word, once, and stays ungraded", () => {

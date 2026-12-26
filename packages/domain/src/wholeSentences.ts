@@ -57,11 +57,31 @@ export function validSentenceSet(s: SentenceSet, known: ReadonlySet<string>): bo
 
 /* ---- comparing a whole sentence ---- */
 
-/** Finnish leaves these out freely: the ending of the verb already says who. */
-const SUBJECTS = new Set(["minä", "sinä", "me", "te"]);
+/**
+ * Finnish leaves these out freely: the ending of the verb already says who. So one may stand or be missing, but only the one
+ * the verb agrees with: «Sinä asun» is the very mistake the first set is about. Who acts is said by the Ukrainian sentence;
+ * where it is not («Не знаю»), by a Finnish form that can be nothing else.
+ */
+const SUBJECTS: Readonly<Record<string, { uk: string; ends: RegExp; sure: RegExp }>> = {
+  minä: { uk: "я", ends: /n(ko|kö)?$/, sure: /^(ol)?en(ko|kö)?$/ }, sinä: { uk: "ти", ends: /t(ko|kö)?$/, sure: /^(ol)?et(ko|kö)?$/ },
+  me: { uk: "ми", ends: /mme(ko|kö)?$/, sure: /mme(ko|kö)?$/ }, te: { uk: "ви", ends: /tte(ko|kö)?$/, sure: /tte(ko|kö)?$/ },
+};
+const isSubject = (w: string) => Object.hasOwn(SUBJECTS, w);
+/** Ends like a verb of the first or second person and is none. */
+const NO_PERSON = /^(on|onko|kun|kuin|niin|hän|ennen|eilen|sitten|hyvin|nyt|minun|sinun|hänen)$|v[aä]t(ko|kö)?$/;
+/** «paremmin kuin minä»: there the pronoun is not left out. */
+const compared = (ws: readonly string[], i: number) => isSubject(ws[i]!) && ws[i - 1] === "kuin";
+/** How many times each pronoun may stand beside the words of this key. */
+function freeSubjects(uk: string, want: readonly string[]): Map<string, number> {
+  const said = wordsOf(uk);
+  return new Map(Object.entries(SUBJECTS).map(([p, x]) => {
+    const own = want.filter((w, i) => w === p && !compared(want, i)).length, verbs = want.filter(w => !NO_PERSON.test(w) && x.ends.test(w)).length;
+    const named = said.includes(x.uk) && !want.some((w, i) => w === p && compared(want, i));
+    return [p, Math.max(own, named ? verbs : want.filter(w => x.sure.test(w)).length)];
+  }));
+}
 export const wordsOf = (text: unknown): string[] =>
   String(text ?? "").normalize("NFC").toLocaleLowerCase("fi-FI").replace(/[’´`]/g, "'").match(/[\p{L}\p{N}]+(?:[-'][\p{L}\p{N}]+)*/gu) ?? [];
-const bare = (ws: readonly string[]) => ws.filter(w => !SUBJECTS.has(w));
 
 /**
  * What can be said about one written word without the key: it stands in the sentence; only the dots; only a long or short
@@ -85,10 +105,12 @@ function together(answer: readonly string[], phrase: string): boolean {
   const p = wordsOf(phrase);
   return p.some(w => !answer.includes(w)) || answer.some((_, i) => p.every((w, k) => answer[i + k] === w));
 }
-function lookAgainst(answer: readonly string[], key: string, fixed: boolean, tied: readonly string[] = []): SentenceLook {
-  const want = wordsOf(key), wantBare = bare(want), said = bare(answer);
-  const marks: (WordMark | null)[] = answer.map(w => SUBJECTS.has(w) ? "ok" : null), left = [...wantBare];
+function lookAgainst(uk: string, answer: readonly string[], key: string, fixed: boolean, tied: readonly string[] = []): SentenceLook {
+  const want = wordsOf(key), wantBare = want.filter((w, i) => !isSubject(w) || compared(want, i)), free = freeSubjects(uk, want), extra = new Set<number>();
+  const marks: (WordMark | null)[] = answer.map(() => null), left = [...wantBare];
   const take = (w: string) => { const i = left.indexOf(w); if (i < 0) return false; left.splice(i, 1); return true; };
+  answer.forEach((w, i) => { if (compared(answer, i) && take(w)) marks[i] = "ok"; });
+  answer.forEach((w, i) => { const n = marks[i] || answer[i - 1] === w ? 0 : free.get(w) ?? 0; if (n > 0) { free.set(w, n - 1); extra.add(i); marks[i] = "ok"; } });
   answer.forEach((w, i) => { if (!marks[i] && take(w)) marks[i] = "ok"; });
   for (let i = 0; i + 1 < answer.length; i++) if (!marks[i] && !marks[i + 1] && take(answer[i]! + answer[i + 1]!)) marks[i] = marks[i + 1] = "split";
   answer.forEach((w, i) => {
@@ -103,7 +125,7 @@ function lookAgainst(answer: readonly string[], key: string, fixed: boolean, tie
   pair("length", (a, b) => noLength(noDots(a)) === noLength(noDots(b)));
   pair("form", near);
   const words = answer.map((w, i) => ({ w, mark: marks[i] ?? "other" as const }));
-  const all = left.length === 0 && words.every(x => x.mark === "ok"), straight = said.length === wantBare.length && said.every((w, i) => w === wantBare[i]);
+  const all = left.length === 0 && words.every(x => x.mark === "ok"), said = answer.filter((_, i) => !extra.has(i)), straight = said.length === wantBare.length && said.every((w, i) => w === wantBare[i]);
   return { right: straight || (all && !fixed && tied.every(t => together(answer, t))), order: all && !straight, key, words, missing: left.length };
 }
 /** «Kun A, B» and «B, kun A» say the same: both are accepted, unless the clause that would come first says only «hän» or «he». For comparing, never for showing. */
@@ -114,9 +136,9 @@ export function clausesTurned(fi: string): string | null {
   return link.test(a) !== link.test(b) && !wordsOf(b).some(w => ["hän", "he", "hänen", "heidän"].includes(w)) ? `${b}, ${a}.` : null;
 }
 /** Compares with every accepted sentence and keeps the nearest one. */
-export function lookAtSentence(s: Pick<WholeSentence, "fi" | "accept_fi" | "fixed" | "tied">, answer: unknown): SentenceLook {
+export function lookAtSentence(s: Pick<WholeSentence, "uk" | "fi" | "accept_fi" | "fixed" | "tied">, answer: unknown): SentenceLook {
   const said = wordsOf(answer), whole = [s.fi, ...s.accept_fi];
-  const looks = whole.flatMap(k => { const turned = clausesTurned(k); return [lookAgainst(said, k, s.fixed, s.tied), ...(turned ? [{ ...lookAgainst(said, turned, s.fixed, s.tied), key: k }] : [])]; });
+  const looks = whole.flatMap(k => { const turned = clausesTurned(k); return [lookAgainst(s.uk, said, k, s.fixed, s.tied), ...(turned ? [{ ...lookAgainst(s.uk, said, turned, s.fixed, s.tied), key: k }] : [])]; });
   const cost = (l: SentenceLook) => l.right ? l.order ? 0.5 : 0 : 1 + l.missing + l.words.filter(w => w.mark !== "ok").length;
   return looks.reduce((a, b) => cost(b) < cost(a) ? b : a);
 }

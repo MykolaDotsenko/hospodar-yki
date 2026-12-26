@@ -52,6 +52,17 @@ describe("«Цілі речення» and «Чи тримається основ
       expect(s.why_uk.length, at).toBeLessThanOrEqual(170);
     }
   });
+  it("in every sentence only the person who acts may be named by a pronoun; another one is never called right", () => {
+    const UK: Record<string, string> = { minä: "я", sinä: "ти", me: "ми", te: "ви" };
+    let named = 0;
+    for (const { at, s } of all) {
+      const people = Object.keys(UK).filter(p => wordsOf(s.uk).includes(UK[p]!)), fine = Object.keys(UK).filter(p => lookAtSentence(s, `${p} ${s.fi}`).right);
+      if (people.length === 0 || wordsOf(s.fi).includes("kuin")) continue;
+      named++;
+      expect(fine, `${at}: ${s.uk} ${s.fi}`).toEqual(people);
+    }
+    expect(named).toBeGreaterThan(80);
+  });
   it("every sentence is recorded, and every stage has words to write and to hear for many turns", () => {
     expect(sentenceSetsAll.flatMap(s => [...s.train.map((_, i) => setVoice(s, "train", i)), ...s.fresh.map((_, i) => setVoice(s, "check", i))]).filter(v => !v)).toHaveLength(0);
     expect(sentenceSetsAll[0]!.train).toHaveLength(SENTENCE_TRAIN);

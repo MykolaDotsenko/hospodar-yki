@@ -332,7 +332,7 @@ const Line = ({ id, label, value, onChange }: { id: string; label: string; value
 export function RiddleGame({ riddle: x, ...play }: Play & { riddle: Riddle }) {
   const voices = heard(x.id, x.clues.map(c => c.fi)), g = useGame(x.id, play, voices ? [] : ["text"], e => ended(riddleEnd(x, e))), r = replayRiddle(x, g.events), missed = r.guesses.at(-1);
   const guess = (e: FormEvent) => { e.preventDefault(); if (!/\p{L}/u.test(g.value)) { g.setError("Напиши слово або візьми ще підказку."); return; } void g.act(`guess:${g.value.trim()}`); };
-  const text = r.read || r.done;
+  const text = r.text || r.done;
   return (
     <Frame accent={r.read ? "reading" : "listening"} name="Відгадай слово" title={r.done ? <span lang="fi">{x.word_fi}</span> : `Підказка ${r.clues} з ${x.clues.length}`} step={r.done ? "done" : `clue:${r.clues}`} game={g} mode={play.mode}>
       {r.done && <div className="feedback" role="status"><p>{x.word_uk}. {r.solved ? `Відгадано з ${["", "першої", "другої", "третьої"][r.solved]} підказки.` : "Цього разу не вийшло."}</p></div>}

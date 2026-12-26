@@ -26,10 +26,23 @@ describe("«Цілі речення»: comparing a whole sentence (explicit-cont
   const look = (key: string, answer: string, p: Partial<WholeSentence> = {}) => lookAtSentence(one(key, p), answer);
   const marks = (key: string, answer: string) => look(key, answer).words.filter(w => w.mark !== "ok").map(w => `${w.w}:${w.mark}`);
   it("a personal pronoun, capitals and punctuation change nothing; a listed other sentence is right too", () => {
-    expect(look("Menen huomenna kauppaan.", "minä menen huomenna kauppaan").right).toBe(true);
+    expect(look("Menen huomenna kauppaan.", "minä menen huomenna kauppaan", { uk: "Завтра я йду в магазин." }).right).toBe(true);
     expect(look("Minä menen kauppaan.", "Menen kauppaan!").right).toBe(true);
     expect(look("Istun talossa.", "Istun talossani.").right).toBe(false);
     expect(look("Istun talossa.", "Istun talossani.", { accept_fi: ["Istun talossani."] })).toMatchObject({ right: true, order: false });
+  });
+  it("only the pronoun the verb agrees with may be added; «kuin minä» may not lose its own", () => {
+    const uk = { uk: "Я живу тут сам(а)." };
+    for (const right of ["Asun täällä yksin.", "Minä asun täällä yksin.", "Täällä minä asun yksin."]) expect(look("Asun täällä yksin.", right, uk).right, right).toBe(true);
+    for (const wrong of ["Sinä asun täällä yksin.", "Me asun täällä yksin.", "Minä minä asun täällä yksin.", "Minä sinä asun täällä yksin."]) expect(look("Asun täällä yksin.", wrong, uk).right, wrong).toBe(false);
+    expect(look("Asun täällä yksin.", "Sinä asun täällä yksin.", uk).words[0]).toEqual({ w: "sinä", mark: "other" });
+    expect(look("Olit jo tilannut pizzan, kun tulimme.", "Sinä olit jo tilannut pizzan, kun me tulimme.", { uk: "Ти вже замовив піцу, коли ми прийшли." }).right).toBe(true);
+    expect(look("Minulla on auto.", "Minä minulla on auto.", { uk: "Я маю машину." }).right).toBe(false);
+    expect(look("En tiedä.", "Minä en tiedä.", { uk: "Не знаю." }).right).toBe(true);           // the Ukrainian names nobody: the form does
+    const than = { uk: "Матті готує краще, ніж я." }, key = "Matti laittaa ruokaa paremmin kuin minä.";
+    expect(look(key, key, than)).toMatchObject({ right: true, order: false });
+    expect(look(key, "Matti laittaa ruokaa paremmin kuin.", than)).toMatchObject({ right: false, missing: 1 });
+    expect(look(key, "Minä Matti laittaa ruokaa paremmin kuin minä.", than).right).toBe(false);
   });
   it("another order of the right words is accepted and said, except where it would be wrong", () => {
     expect(look("Menen huomenna kauppaan.", "Huomenna menen kauppaan.")).toMatchObject({ right: true, order: true });
