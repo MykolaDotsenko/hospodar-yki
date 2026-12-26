@@ -19147,6 +19147,10 @@
           "contains": "fluency-432 on a slow device: the controls under a round come once its pauses are counted, so nothing moves under the finger; a browser that never answers keeps nobody waiting"
         },
         {
+          "file": "apps/web/e2e/three-tellings.spec.ts",
+          "contains": "«Розбір твого тексту» comes late, just as a button below it is pressed: nothing moves until the finger is up, and the press counts"
+        },
+        {
           "file": "packages/domain/test/speech-pauses.test.ts",
           "contains": "a long Finnish consonant is never shown as a stop: silence under half a second is part of speaking"
         },

@@ -146,6 +146,30 @@ test("fluency-432: withdrawing the consent removes the rounds at once; a refused
   expect((await saved(page)).told[0]!.response).toContain("not recorded; 2 round(s)");
 });
 
+test("«Розбір твого тексту» comes late, just as a button below it is pressed: nothing moves until the finger is up, and the press counts", async ({ page }) => {
+  await page.addInitScript(() => {                                                             // the check of the text answers only when the test says so
+    const w = window as unknown as { answer: () => void; held: number }, held: (() => void)[] = [], Real = window.Worker;
+    w.held = 0; w.answer = () => { for (const f of held.splice(0)) f(); };
+    window.Worker = class extends Real {
+      set onmessage(f: ((e: MessageEvent) => void) | null) { this.addEventListener("message", e => { w.held++; held.push(() => f?.(e)); }); }
+    };
+  });
+  await openTellings(page);
+  const look = page.getByRole("heading", { name: "Розбір твого тексту" }), begin = page.getByRole("button", { name: "Почати перший раунд" });
+  await page.waitForFunction(() => (window as unknown as { held: number }).held > 0);
+  await begin.scrollIntoViewIfNeeded();
+  await expect(look).toHaveCount(0);
+  const before = (await begin.boundingBox())!;
+  await page.mouse.move(before.x + before.width / 2, before.y + 4);                            // near its upper edge: a small shift is enough to miss it
+  await page.mouse.down();
+  await page.evaluate(() => (window as unknown as { answer: () => void }).answer());
+  await page.waitForTimeout(300);
+  expect(await begin.boundingBox()).toEqual(before);
+  await page.mouse.up();
+  await expect(page.getByTestId("fluency-timer")).toBeVisible();                               // the round has begun
+  await expect(look).toBeVisible();                                                            // and the result is there at once after it
+});
+
 test("fluency-432 on a slow device: the controls under a round come once its pauses are counted, so nothing moves under the finger; a browser that never answers keeps nobody waiting", async ({ page }) => {
   await page.addInitScript(() => {                                                             // the recording is read only when the test says so
     const w = window as unknown as { read?: () => void }, decode = OfflineAudioContext.prototype.decodeAudioData;

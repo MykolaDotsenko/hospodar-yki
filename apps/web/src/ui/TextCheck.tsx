@@ -2,6 +2,7 @@ import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type Reac
 import { cutText, formUk, groupFindings, noteExample, noteFamily, otherUk, placeStates, whyUk, type CheckFinding, type CheckRule, type PlaceState } from "@hospodar/domain";
 import { checkTexts, knownChecks } from "../check/textCheck.ts";
 import { CHECK_SOURCES_UK, noteFor } from "../content/textCheckNotes.ts";
+import { afterPress } from "./afterPress.ts";
 import { FinnishLetters } from "./FinnishLetters.tsx";
 import { OwnTextFlow } from "./OwnTextFlow.tsx";
 import { countUk } from "./formatUk.ts";
@@ -16,10 +17,13 @@ export function useTextChecks(texts: readonly string[], spoken = false): CheckFi
   const key = texts.join("\u0000"), [got, setGot] = useState<{ key: string; found: CheckFinding[][] | "failed" } | null>(null);
   useEffect(() => {
     let live = true;
-    void checkTexts(texts, spoken).then(found => { if (live) setGot({ key, found }); }, () => { if (live) setGot({ key, found: "failed" }); });
+    const show = (found: CheckFinding[][] | "failed") => afterPress(() => { if (live) setGot({ key, found }); });
+    void checkTexts(texts, spoken).then(show, () => show("failed"));
     return () => { live = false; };
   }, [key, spoken]);
-  return got?.key === key ? got.found : knownChecks(texts, spoken);
+  // looked up once per text: a later drawing for another reason must not bring the result in under a finger
+  const known = useMemo(() => knownChecks(texts, spoken), [key, spoken]);
+  return got?.key === key ? got.found : known;
 }
 /**
  * Has the finished draft read before the step that shows its places, while the learner still works with the other text.
