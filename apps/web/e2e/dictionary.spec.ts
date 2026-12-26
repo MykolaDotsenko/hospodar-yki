@@ -260,7 +260,7 @@ test("«Що на фото?»: only the photo of the thing asks for its name; th
   await page.getByRole("checkbox", { name: /^avain — / }).check();
   await page.getByRole("checkbox", { name: /^hissi — / }).check();
   await page.locator("summary", { hasText: "Фрази й слова" }).click();
-  await page.getByRole("checkbox", { name: /^taloyhtiö — / }).check();                            // a word of a scene: its photo shows many things
+  await page.getByRole("checkbox", { name: /^jätepiste — / }).check();                            // a word of a scene: its photo shows many things
   await page.getByRole("button", { name: "Додати: 3" }).click();
   await page.getByRole("button", { name: "Інші теми" }).click();
   await page.getByRole("button", { name: "До словника" }).click();
