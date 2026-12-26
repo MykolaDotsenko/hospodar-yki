@@ -7,7 +7,7 @@
   "not_official_yki": true,
   "exact_digital_format_verified": false,
   "human_cefr_calibrated": false,
-  "scope_warning": "Original practice set. Task families follow research/yki/yki-official-patterns-v2.json; the number of items (61 on texts and recordings: the reading part has eight texts and 33 items, the speaking part two conversations of six turns, as seen in the practice test of the Finnish National Agency for Education; the listening part is this app's own six recordings), timing and screen behaviour are this app's own choice, not verified facts about the 2027 digital exam. \"aimed_at\" is the level the author wrote for, not a measured difficulty. Listening uses one synthetic voice in two variants. Open answers, writing and speaking are never scored; model answers are examples for after the attempt.",
+  "scope_warning": "Original practice set. Task families follow research/yki/yki-official-patterns-v2.json; the number of items (68 on texts and recordings: the reading part has eight texts and 33 items, the speaking part two conversations of six turns, as seen in the practice test of the Finnish National Agency for Education; the listening part has eight recordings, as seen there, with 35 items of this app's own), timing and screen behaviour are this app's own choice, not verified facts about the 2027 digital exam. \"aimed_at\" is the level the author wrote for, not a measured difficulty. Listening uses one synthetic voice in two variants. Open answers, writing and speaking are never scored; model answers are examples for after the attempt.",
   "exam_only": "No LEARN module may load this file: an item here is first seen in an exam attempt.",
   "audio": {
     "human": false,
@@ -556,6 +556,69 @@
       }
     },
     {
+      "id": "full07-l-ukkonen-festivaalilla",
+      "title_fi": "Kuulutus festivaalialueella",
+      "aimed_at": "B1",
+      "genre": "announcement",
+      "path": "assets/audio/exam/b1/full07-l-ukkonen-festivaalilla.ogg",
+      "synthetic_audio": true,
+      "speaker": "Piper Harri (low), one synthetic voice; a second speaker is the same voice made higher",
+      "speakers": [
+        "A",
+        "A",
+        "A",
+        "A",
+        "A"
+      ],
+      "segments_fi": [
+        "Hei, festivaalivieraat! Ukkonen lähestyy, ja siksi ohjelma keskeytetään nyt puoleksi tunniksi. Ennusteen mukaan ukkonen menee nopeasti ohi, joten kenenkään ei tarvitse vielä lähteä kotiin.",
+        "Siirtykää rauhallisesti isoon ruokahalliin tai omaan autoon. Älkää jääkö puiden alle. Hallissa on tarjolla ilmaista teetä.",
+        "Päälava avataan uudelleen kello kahdeksan. Laulaja Elsi Aalto esiintyy silloin ensimmäisenä. Tanssiryhmä, jonka piti olla lavalla juuri nyt, siirtyy huomiseen.",
+        "Pienen lavan konsertit on valitettavasti peruttu. Jos teillä on lippu vain sinne, saatte rahat takaisin lipunmyynnistä sunnuntaihin mennessä.",
+        "Viimeinen bussi keskustaan odottaa teitä. Se lähtee vasta, kun illan konsertti on loppunut."
+      ],
+      "questions": [
+        {
+          "id": "full07-l-ukkonen-festivaalilla-q1",
+          "type": "true_false",
+          "statement_fi": "Yleisöä pyydetään lähtemään kotiin.",
+          "answer": false,
+          "evidence_fi": "kenenkään ei tarvitse vielä lähteä kotiin",
+          "why_uk": "Їхати додому поки не треба: гроза має швидко минути, і за пів години програма продовжиться."
+        },
+        {
+          "id": "full07-l-ukkonen-festivaalilla-q2",
+          "type": "single_choice",
+          "prompt_fi": "Mitä tanssiryhmästä kerrotaan?",
+          "options_fi": [
+            "Se esiintyy ensimmäisenä tauon jälkeen.",
+            "Sen esitys on peruttu.",
+            "Se esiintyy seuraavana päivänä."
+          ],
+          "correct_index": 2,
+          "evidence_fi": "jonka piti olla lavalla juuri nyt, siirtyy huomiseen",
+          "why_uk": "Танцювальний гурт виступить завтра. Після перерви концерт почне Елсі Аалто, а скасовано лише виступи на малій сцені."
+        },
+        {
+          "id": "full07-l-ukkonen-festivaalilla-q3",
+          "type": "open",
+          "prompt_fi": "Mihin päivään mennessä rahat pienen lavan lipusta pitää hakea takaisin?",
+          "model_answer_fi": "Sunnuntaihin mennessä.",
+          "evidence_fi": "saatte rahat takaisin lipunmyynnistä sunnuntaihin mennessä",
+          "why_uk": "Концерти на малій сцені скасовано. Гроші за квитки повертає каса, але прийти треба не пізніше ніж у неділю."
+        }
+      ],
+      "duration_seconds": 54.02,
+      "bytes": 273886,
+      "sha256": "8280c1fbce8304fd50b905b01e6cd6a9392e0cb2df8c894b5d5756d97700b3a6",
+      "script_sha256": "86fcb542d7f079bf78e204883a51b92866bae8e3f0d59c22b7fdf349eb3e7199",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-kuuntelu",
+        "content_hash": "sha256:069355fee5c68b7ecc461b2987e8df6e235e7625f2d85aab8c50f0be070f5237"
+      }
+    },
+    {
       "id": "full07-l-vanha-piano-lahjaksi",
       "title_fi": "Vanha piano lahjaksi",
       "aimed_at": "B1",
@@ -747,6 +810,94 @@
         "schema": "hospodar-editor-check-v1",
         "round": "2026-12-24-taysi",
         "content_hash": "sha256:e66ce8fa53ea03e38c8302e7926a4527c59735bec86826cc890dd9f498ba23de"
+      }
+    },
+    {
+      "id": "full07-l-taksilla-lentoasemalle",
+      "title_fi": "Taksilla lentoasemalle",
+      "aimed_at": "B1",
+      "genre": "chat",
+      "path": "assets/audio/exam/b1/full07-l-taksilla-lentoasemalle.ogg",
+      "synthetic_audio": true,
+      "speaker": "Piper Harri (low), one synthetic voice; a second speaker is the same voice made higher",
+      "speakers": [
+        "A",
+        "B",
+        "A",
+        "B",
+        "A",
+        "B",
+        "A",
+        "B",
+        "A",
+        "B",
+        "A"
+      ],
+      "segments_fi": [
+        "Huomenta. Lentoasemalleko?",
+        "Kyllä kiitos. Ja minulla on vähän kiire, koneeni lähtee puoli yhdeksältä.",
+        "Moottoritiellä on onnettomuus, joten ajan vanhaa tietä. Se on pidempi, mutta olemme perillä puolessa tunnissa.",
+        "Hyvä, te tiedätte paremmin. Aloitatteko aina näin aikaisin?",
+        "En, ajan yleensä öisin. Vaihdoin vuoroa, koska tyttärelläni on tänä iltana konsertti.",
+        "Mitä hän soittaa?",
+        "Rumpuja. Naapurit olisivat toivoneet kitaraa. Entä te, oletteko lähdössä lomalle?",
+        "En, menen Ouluun puhumaan seminaarissa. Jännittää niin paljon, etten nukkunut yhtään.",
+        "Katsokaa tuota järveä ja hengittäkää rauhassa. Se auttaa minuakin ruuhkassa.",
+        "Kiitos. Voisinko muuten saada käyntikorttinne? Palaan perjantaina myöhään illalla, eikä silloin enää kulje busseja.",
+        "Olkaa hyvä. Perjantaina olen taas yövuorossa, joten se sopii hyvin."
+      ],
+      "questions": [
+        {
+          "id": "full07-l-taksilla-lentoasemalle-q1",
+          "type": "open",
+          "prompt_fi": "Miksi kuljettaja valitsee pidemmän reitin?",
+          "model_answer_fi": "Koska moottoritiellä on onnettomuus.",
+          "evidence_fi": "Moottoritiellä on onnettomuus, joten ajan vanhaa tietä.",
+          "why_uk": "На автомагістралі аварія, тому водій їде старою дорогою, хоч вона й довша."
+        },
+        {
+          "id": "full07-l-taksilla-lentoasemalle-q2",
+          "type": "single_choice",
+          "prompt_fi": "Miksi kuljettaja on töissä tänä aamuna?",
+          "options_fi": [
+            "Hänellä on illalla muuta menoa.",
+            "Hän ei enää jaksa ajaa öisin.",
+            "Naapuri pyysi häntä vaihtamaan vuoroa."
+          ],
+          "correct_index": 0,
+          "evidence_fi": "Vaihdoin vuoroa, koska tyttärelläni on tänä iltana konsertti.",
+          "why_uk": "Увечері в доньки концерт, тому зміну довелося поміняти. Від нічної роботи водій не відмовляється: у п'ятницю знову нічна зміна. Сусідів згадано лише через барабани."
+        },
+        {
+          "id": "full07-l-taksilla-lentoasemalle-q3",
+          "type": "true_false",
+          "statement_fi": "Asiakas valvoi koko viime yön.",
+          "answer": true,
+          "evidence_fi": "Jännittää niin paljon, etten nukkunut yhtään.",
+          "why_uk": "Через хвилювання перед виступом на семінарі пасажирові так і не вдалося заснути."
+        },
+        {
+          "id": "full07-l-taksilla-lentoasemalle-q4",
+          "type": "single_choice",
+          "prompt_fi": "Miksi asiakas haluaa taksin myös perjantaina?",
+          "options_fi": [
+            "Hän on matkan jälkeen liian väsynyt.",
+            "Bussiliikenne on silloin jo loppunut.",
+            "Hänellä on silloin kova kiire kotiin."
+          ],
+          "correct_index": 1,
+          "evidence_fi": "eikä silloin enää kulje busseja",
+          "why_uk": "У п'ятницю пізно ввечері автобуси вже не ходять. Поспіх і безсонна ніч стосуються сьогоднішнього ранку, а не повернення."
+        }
+      ],
+      "duration_seconds": 64.56,
+      "bytes": 298768,
+      "sha256": "4aed7509c296d30309cf334eccecd1486bcd6cc2eaa8ab980b8e69d7a047c441",
+      "script_sha256": "05079cb1a96677af14562d983d174844b7be82dc410080f7f7ded3d6c8f22923",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-kuuntelu",
+        "content_hash": "sha256:82244640df45f27ba817b03f88e7278b46267bc7e8a3130a4561eec15cc19844"
       }
     },
     {

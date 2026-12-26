@@ -117,7 +117,7 @@ export const EXAM_ONLY_FILES = ["learning/exercises/b1/exam-patterns/mini-rehear
  *  titles are the publishers' own; Ukrainian scenario roles, conditions and criteria; the generated list of word forms that
  *  the own-text rules look up and no screen shows; the genre, purpose and level of each task): nothing for a reviewer. */
 export const NO_FINNISH_FILES = ["learning/exercises/b1/feedback-rubrics.json", "knowledge/dictionaries/fi/sources-v1.json", "learning/exercises/b1/high-yield/independent-sources.json",
-  "learning/exercises/b1/scenarios/whole-task-v1.json", "knowledge/dictionaries/b1/word-forms-v1.json", "learning/plans/task-labels-v1.json"];
+  "learning/exercises/b1/scenarios/whole-task-v1.json", "knowledge/dictionaries/b1/word-forms-v1.json", "learning/plans/task-labels-v1.json", "learning/plans/course-more-v1.json"];
 
 /** Mission catalogs in sources/ whose original Finnish task texts learners see; mirrors REVIEWABLE_SOURCE_CATALOGS in
  *  scripts/validate_content_publication.py (reviewBanks.test.ts checks they agree). */

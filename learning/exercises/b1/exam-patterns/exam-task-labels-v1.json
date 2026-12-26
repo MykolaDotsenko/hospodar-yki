@@ -285,6 +285,26 @@
   "full10-r-ilmanvaihdon-puhdistus": "reading notice inform B1",
   "full10-r-koiran-rokotusmuistutus": "reading message inform B1",
   "full10-r-polttopuita-myydaan": "reading ad persuade B1",
-  "full10-s-kokkausilta-ystavan-kanssa": "speaking conversation ask B1–B2"
+  "full10-s-kokkausilta-ystavan-kanssa": "speaking conversation ask B1–B2",
+  "full01-l-luistelureitin-tiedote": "listening notice inform B1",
+  "full01-l-sama-paikkanumero": "listening conversation social B1",
+  "full02-l-hoyryjunan-kuulutus": "listening notice inform B1",
+  "full02-l-omenat-aidan-yli": "listening conversation social B1",
+  "full03-l-tyomaan-aamuohje": "listening notice inform B1",
+  "full03-l-vuotava-sadetakki": "listening conversation ask B1",
+  "full04-l-varoitus-huijaussoitoista": "listening notice inform B1",
+  "full04-l-kalatiskilla": "listening conversation ask B1",
+  "full05-l-avoimet-ovet": "listening notice inform B1",
+  "full05-l-tunnin-liian-aikaisin": "listening conversation social B1",
+  "full06-l-koiranayttelyn-kuulutus": "listening notice inform B1",
+  "full06-l-minka-variset-seinat": "listening conversation argue B1",
+  "full07-l-ukkonen-festivaalilla": "listening notice inform B1",
+  "full07-l-taksilla-lentoasemalle": "listening conversation social B1",
+  "full08-l-verenluovutusbussi": "listening notice inform B1",
+  "full08-l-tulostin-ei-toimi": "listening conversation ask B1",
+  "full09-l-hiihtokeskuksen-kuulutus": "listening notice inform B1",
+  "full09-l-vasynyt-koululainen": "listening conversation ask B1",
+  "full10-l-kirjamessujen-kuulutus": "listening notice inform B1",
+  "full10-l-lintulauta-pihalla": "listening conversation argue B1"
  }
 }

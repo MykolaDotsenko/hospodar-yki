@@ -7,7 +7,7 @@
   "not_official_yki": true,
   "exact_digital_format_verified": false,
   "human_cefr_calibrated": false,
-  "scope_warning": "Original practice set. Task families follow research/yki/yki-official-patterns-v2.json; the number of items (61 on texts and recordings: the reading part has eight texts and 33 items, the speaking part two conversations of six turns, as seen in the practice test of the Finnish National Agency for Education; the listening part is this app's own six recordings), timing and screen behaviour are this app's own choice, not verified facts about the 2027 digital exam. \"aimed_at\" is the level the author wrote for, not a measured difficulty. Listening uses one synthetic voice in two variants. Open answers, writing and speaking are never scored; model answers are examples for after the attempt.",
+  "scope_warning": "Original practice set. Task families follow research/yki/yki-official-patterns-v2.json; the number of items (68 on texts and recordings: the reading part has eight texts and 33 items, the speaking part two conversations of six turns, as seen in the practice test of the Finnish National Agency for Education; the listening part has eight recordings, as seen there, with 35 items of this app's own), timing and screen behaviour are this app's own choice, not verified facts about the 2027 digital exam. \"aimed_at\" is the level the author wrote for, not a measured difficulty. Listening uses one synthetic voice in two variants. Open answers, writing and speaking are never scored; model answers are examples for after the attempt.",
   "exam_only": "No LEARN module may load this file: an item here is first seen in an exam attempt.",
   "audio": {
     "human": false,
@@ -551,6 +551,67 @@
       }
     },
     {
+      "id": "full09-l-hiihtokeskuksen-kuulutus",
+      "title_fi": "Huomenta hiihtokeskuksesta",
+      "aimed_at": "B1",
+      "genre": "announcement",
+      "path": "assets/audio/exam/b1/full09-l-hiihtokeskuksen-kuulutus.ogg",
+      "synthetic_audio": true,
+      "speaker": "Piper Harri (low), one synthetic voice; a second speaker is the same voice made higher",
+      "speakers": [
+        "A",
+        "A",
+        "A",
+        "A"
+      ],
+      "segments_fi": [
+        "Huomenta hiihtokeskuksesta! Huipulla on kaksitoista astetta pakkasta, ja siellä tuulee kovaa. Siksi ylin tuolihissi on kiinni ainakin puoleenpäivään. Muut hissit toimivat normaalisti. Yöllä satoi kymmenen senttiä uutta lunta, joten rinteet ovat loistavassa kunnossa.",
+        "Lasten hiihtokoulu on tänään poikkeuksellisesti pohjoisrinteellä, koska sen tavallisella paikalla pidetään kilpailut.",
+        "Jos vuokrasit sukset eilen ja haluat vaihtaa ne pidempiin tai lyhyempiin, vaihto ei maksa mitään. Kypärästä maksetaan erikseen, paitsi jos laskija on alle kaksitoistavuotias.",
+        "Rinteet ovat auki iltayhdeksään. Kello seitsemän laskemme mäen alas soihtujen kanssa. Mukaan pääsevät ne, jotka ilmoittautuvat neuvontaan ennen viittä."
+      ],
+      "questions": [
+        {
+          "id": "full09-l-hiihtokeskuksen-kuulutus-q1",
+          "type": "open",
+          "prompt_fi": "Mihin kellonaikaan asti ylin hissi on ainakin kiinni?",
+          "model_answer_fi": "Puoleenpäivään.",
+          "evidence_fi": "Siksi ylin tuolihissi on kiinni ainakin puoleenpäivään.",
+          "why_uk": "Через сильний вітер на вершині верхній підйомник не працюватиме щонайменше до полудня."
+        },
+        {
+          "id": "full09-l-hiihtokeskuksen-kuulutus-q2",
+          "type": "true_false",
+          "statement_fi": "Viisitoistavuotias joutuu maksamaan kypärästä.",
+          "answer": true,
+          "evidence_fi": "Kypärästä maksetaan erikseen, paitsi jos laskija on alle kaksitoistavuotias.",
+          "why_uk": "Безкоштовний шолом отримують лише діти до дванадцяти років, тож у п'ятнадцять за нього платять."
+        },
+        {
+          "id": "full09-l-hiihtokeskuksen-kuulutus-q3",
+          "type": "single_choice",
+          "prompt_fi": "Ketkä voivat osallistua soihtulaskuun?",
+          "options_fi": [
+            "Yli kaksitoistavuotiaat",
+            "Ajoissa ilmoittautuneet",
+            "Kilpailuihin osallistuneet"
+          ],
+          "correct_index": 1,
+          "evidence_fi": "Mukaan pääsevät ne, jotka ilmoittautuvat neuvontaan ennen viittä.",
+          "why_uk": "Спускатися зі смолоскипами може той, хто запишеться в довідковій до п'ятої. Вік згадано лише щодо шоломів, а змагання — щодо місця дитячої лижної школи."
+        }
+      ],
+      "duration_seconds": 50.39,
+      "bytes": 262139,
+      "sha256": "c97db2cd0d0d0165dff9c0f028d2c3336f38b99fa810a62a06e525557ffc428e",
+      "script_sha256": "8ce65928a44c22489f62b84a4e57b06db284a6c81b1160dd3a9849a3a640ca4f",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-kuuntelu",
+        "content_hash": "sha256:c3599f3a1e8319523695f4a8a8966c023f24778f6fc8afa47c6d447e8592261e"
+      }
+    },
+    {
       "id": "full09-l-netti-poikki",
       "title_fi": "Netti ei toimi",
       "aimed_at": "B1",
@@ -742,6 +803,94 @@
         "schema": "hospodar-editor-check-v1",
         "round": "2026-12-24-taysi",
         "content_hash": "sha256:0ca7ab0d9bb2010f6d5b504bc65c358cd9a4ae330be11936cdfd7cb0c89566ed"
+      }
+    },
+    {
+      "id": "full09-l-vasynyt-koululainen",
+      "title_fi": "Leo nukahti tunnilla",
+      "aimed_at": "B1",
+      "genre": "chat",
+      "path": "assets/audio/exam/b1/full09-l-vasynyt-koululainen.ogg",
+      "synthetic_audio": true,
+      "speaker": "Piper Harri (low), one synthetic voice; a second speaker is the same voice made higher",
+      "speakers": [
+        "B",
+        "A",
+        "B",
+        "A",
+        "B",
+        "A",
+        "B",
+        "A",
+        "B",
+        "A",
+        "B"
+      ],
+      "segments_fi": [
+        "Hei! Hyvä, että ehdit tulla hetkeksi. Halusin jutella Leosta.",
+        "Hei. Onko poika tehnyt jotakin?",
+        "Ei mitään pahaa. Hän auttaa aina toisia. Mutta aamuisin hän on ollut todella väsynyt. Eilen hän nukahti matematiikan tunnilla.",
+        "Nukahti? Kotona hän menee sänkyyn jo yhdeksältä, eikä hän saa illalla enää pelata.",
+        "En epäillytkään pelejä. Hän kertoi minulle, että hän lukee yöllä peiton alla taskulampun valossa.",
+        "Lukee! Ja minä kun olen valittanut, ettei häntä kiinnosta yksikään kirja.",
+        "Puolet luokasta lukee samaa jännityssarjaa. He kilpailevat siitä, kuka ehtii ensimmäisenä loppuun.",
+        "No, enhän minä voi lukemista kieltää. Mitä sinä ehdotat?",
+        "Ehkä hän voisi lukea heti päivällisen jälkeen. Ja minä voin antaa luokalle kerran viikossa kokonaisen tunnin lukemiseen.",
+        "Hyvä. Ja lampun otan yöksi omaan huoneeseeni.",
+        "Mutta älä kerro, että kuulit tästä minulta. Leo luottaa minuun."
+      ],
+      "questions": [
+        {
+          "id": "full09-l-vasynyt-koululainen-q1",
+          "type": "single_choice",
+          "prompt_fi": "Mitä opettaja sanoo Leosta?",
+          "options_fi": [
+            "Hän auttaa mielellään muita.",
+            "Hän on hyvä matematiikassa.",
+            "Hän ei pidä kirjoista."
+          ],
+          "correct_index": 0,
+          "evidence_fi": "Hän auttaa aina toisia.",
+          "why_uk": "Лео завжди допомагає іншим. На математиці він заснув, а про байдужість до книжок згадує хтось із батьків, а не школа."
+        },
+        {
+          "id": "full09-l-vasynyt-koululainen-q2",
+          "type": "true_false",
+          "statement_fi": "Leo pelaa kotona iltaisin.",
+          "answer": false,
+          "evidence_fi": "eikä hän saa illalla enää pelata",
+          "why_uk": "Увечері грати Лео вже не дозволяють. Не висипається він через книжку, яку читає вночі під ковдрою."
+        },
+        {
+          "id": "full09-l-vasynyt-koululainen-q3",
+          "type": "open",
+          "prompt_fi": "Missä asiassa oppilaat kilpailevat?",
+          "model_answer_fi": "Siinä, kuka lukee kirjasarjan ensimmäisenä loppuun.",
+          "evidence_fi": "He kilpailevat siitä, kuka ehtii ensimmäisenä loppuun.",
+          "why_uk": "Пів класу читає ту саму серію й змагається, хто першим дочитає до кінця."
+        },
+        {
+          "id": "full09-l-vasynyt-koululainen-q4",
+          "type": "single_choice",
+          "prompt_fi": "Mitä opettaja pyytää lopuksi tekemään?",
+          "options_fi": [
+            "Ottamaan lampun pois yöksi",
+            "Lähettämään pojan ajoissa nukkumaan",
+            "Olemaan mainitsematta opettajaa"
+          ],
+          "correct_index": 2,
+          "evidence_fi": "Mutta älä kerro, että kuulit tästä minulta.",
+          "why_uk": "Зі школи просять не казати Лео, від кого це відомо, бо хлопець там довіряє. Забирати ліхтарик на ніч пропонує хтось із батьків."
+        }
+      ],
+      "duration_seconds": 67.03,
+      "bytes": 309518,
+      "sha256": "f50f4cec734ebbc1795907dacef1da6fbb4375b94ad231f2868554b0188bfe38",
+      "script_sha256": "eea939d5265473374fcf2f85ffa4c4cd4a0d03e7c8761daba929e9e3890a78e0",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-kuuntelu",
+        "content_hash": "sha256:cdf4e12916fe47ddf205bf3037a2f158aa3c39eef1d9e174ba1d0db1200e4d19"
       }
     },
     {

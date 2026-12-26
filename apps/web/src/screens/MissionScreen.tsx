@@ -66,7 +66,7 @@ export function MissionScreen({ repository, snapshot, onSaved, onHome, initialTa
   onHome: () => void;
   /** Opened from «Майстерня слабких місць»: this exact new task; an unfinished draft still wins below. */
   initialTaskId?: string | null;
-  workshop?: { label: string; onBack: () => void };
+  workshop?: { label: string; onBack: () => void; course?: boolean };
 }) {
   const [initial] = useState(() => {
     const ranked = selectExercise(snapshot.state);
@@ -287,7 +287,7 @@ export function MissionScreen({ repository, snapshot, onSaved, onHome, initialTa
 
   return (
     <section className="panel" data-accent="grammar" aria-labelledby="mission-title">
-      <Eyebrow accent="grammar">{workshop ? "Майстерня слабких місць · граматика" : "Навчання · граматика в контексті"}</Eyebrow>
+      <Eyebrow accent="grammar">{workshop?.course ? "Курс за темами · граматика" : workshop ? "Майстерня слабких місць · граматика" : "Навчання · граматика в контексті"}</Eyebrow>
       <h1 id="mission-title" ref={heading} tabIndex={-1}>
         {{ answer: "Твоя відповідь", repair: "Спробуй виправити сам(а)", feedback: "Що вийшло", transfer: "Скажи це про себе", done: "Місію завершено" }[mission.phase]}
       </h1>

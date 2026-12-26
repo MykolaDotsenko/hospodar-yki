@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { COURSE_DEFAULT_STAGE, COURSE_STAGES, courseNext, courseNextReturn, courseStart, courseUnitProgress, followedCourse, goalPlaces, goalRecord, localDate,
-  focusChoice, type CourseStageId, type CourseStepKind, type CourseUnit, type CourseUnitProgress, type GoalRecord, type LearnerState } from "@hospodar/domain";
+  focusChoice, type CourseScore, type CourseStageId, type CourseStepKind, type CourseUnit, type CourseUnitProgress, type GoalRecord, type LearnerState } from "@hospodar/domain";
 import { courseGoal, courseStage, courseStages, courseStepMinutes, courseTask, courseUnit, courseUnits, moveTasks, type CourseTaskInfo } from "../content/course.ts";
+import { courseKit, firstScore, moreFor } from "../content/courseMore.ts";
 import { adviceFor } from "../content/startPacks.ts";
 import { diagnosticAvailable } from "../content/diagnostic.ts";
 import { StartReason, startStepLeft, startStepUk } from "../ui/StartReason.tsx";
@@ -14,6 +15,9 @@ import { countUk, whenUk } from "../ui/formatUk.ts";
 
 /** What each step asks for, in the learner's words; phrases and the form serve all four skills. */
 export const COURSE_STEP_UK: Record<CourseStepKind, string> = { reading: "Прочитай", listening: "Послухай", phrases: "Фрази теми", form: "Граматика", speaking: "Скажи", writing: "Напиши" };
+/** The first answers of a finished task in words: a count, never a grade. */
+export const firstTryUk = (s: CourseScore) => s.of === 1 ? (s.right ? "перша відповідь була правильна" : "перша відповідь була неправильна") : `з першого разу правильно ${s.right} з ${s.of}`;
+const COURSE_KIND_UK: Record<CourseStepKind, string> = { reading: "Читання", listening: "Аудіювання", phrases: "Фрази", form: "Граматика", speaking: "Говоріння", writing: "Письмо" };
 export const unitName = (u: CourseUnit) => `${places.find(p => p.id === u.place)!.title_uk} · ${courseStage(u.stage).title}`;
 const cards = (n: number) => countUk(n, ["картка", "картки", "карток"]);
 const Title = ({ t }: { t: CourseTaskInfo }) => t.lang === "fi" ? <span lang="fi">{t.title}</span> : <UkWithFi text={t.title} />;
@@ -64,7 +68,7 @@ function Overview({ state, today, led, position, follow, onUnit, onHome, error, 
   const advice = adviceFor(state);
   const [stage, setStage] = useState<CourseStageId>(kept?.stage ?? advice?.stage ?? COURSE_DEFAULT_STAGE);
   const progress = courseUnits.map(u => courseUnitProgress(u, state, today));
-  const next = courseNext(courseUnits, state, position, today);
+  const next = courseNext(courseUnits, state, position, today, courseKit);
   const later = courseNextReturn(courseUnits, state, today);
   // Before a start the list is folded: the one question on the screen is where to begin.
   const [open, setOpen] = useState<ReadonlySet<CourseStageId>>(() => unfolded ?? new Set(kept ? [(led ? next?.unit.stage : null) ?? kept.stage] : []));
@@ -152,7 +156,14 @@ function Unit({ unit, state, today, led, position, follow, onUnit, onTask, onHom
   const taskOf = (i: number) => courseTask((moveTasks({ kind: "step", unit, step: i }, state)[0] ?? unit.steps[i]!.tasks[0]!).id);
   const what = (i: number) => { const s = unit.steps[i]!; return s.kind === "phrases" ? <>{cards(s.tasks.length)}</> : <Title t={taskOf(i)} />; };
   const back = unit.back ? courseTask(unit.back.id) : null;
-  const course = led ? courseNext(courseUnits, state, position, today) : null;
+  const more = moreFor(unit, state), extra = more && courseTask(more.task.id);              // one more task of the same kind, never a lock
+  const onLabel = p.next !== null && <>{COURSE_STEP_UK[unit.steps[p.next]!.kind].toLowerCase()} · {what(p.next)}</>;
+  /** How the first answers of a finished step went, all its keyed tasks together. */
+  const tried = (i: number): string => {
+    const all = unit.steps[i]!.tasks.flatMap(t => firstScore(t.id, state) ?? []);
+    return all.length ? ` · ${firstTryUk(all.reduce((n, s) => ({ right: n.right + s.right, of: n.of + s.of })))}` : "";
+  };
+  const course = led ? courseNext(courseUnits, state, position, today, courseKit) : null;
   const onward = p.next === null && p.back.state !== "due" && course && course.unit !== unit ? course.unit : null;
   const higher = courseUnits.find(u => u.place === unit.place && COURSE_STAGES.indexOf(u.stage) === COURSE_STAGES.indexOf(unit.stage) + 1);
   return (
@@ -161,9 +172,15 @@ function Unit({ unit, state, today, led, position, follow, onUnit, onTask, onHom
       <h1 id="course-unit-title">{place.title_uk} <span lang="fi" className="muted">· {place.title_fi}</span></h1>
       <p className="place-goal"><strong>Ціль:</strong> {courseGoal(unit.id)}</p>
 
-      {p.next !== null ? (
+      {p.next !== null && more && extra ? (<>
+        <p data-testid="course-more">{COURSE_KIND_UK[unit.steps[more.step]!.kind]}: {firstTryUk(more.score)}. Візьми ще одне на те саме{more.easier && ", трохи легше,"} або одразу йди далі.</p>
+        <div className="actions">
+          <button type="button" className="btn" data-testid="course-go" onClick={() => go(extra)}>Ще одне на те саме: <Title t={extra} /></button>
+          <button type="button" className="btn secondary" data-testid="course-on" onClick={() => go(taskOf(p.next!))}>Далі: {onLabel}</button>
+        </div>
+      </>) : p.next !== null ? (
         <div className="actions"><button type="button" className="btn" data-testid="course-go" onClick={() => go(taskOf(p.next!))}>
-          {p.started ? "Далі" : "Почати"}: {COURSE_STEP_UK[unit.steps[p.next]!.kind].toLowerCase()} · {what(p.next)}</button></div>
+          {p.started ? "Далі" : "Почати"}: {onLabel}</button></div>
       ) : p.back.state === "due" ? (
         <div className="actions"><button type="button" className="btn" data-testid="course-go" onClick={() => go(back!)}>Нова ситуація: <Title t={back!} /></button></div>
       ) : (<>
@@ -176,7 +193,7 @@ function Unit({ unit, state, today, led, position, follow, onUnit, onTask, onHom
         {p.steps.map((s, i) => (
           <li key={s.kind}><button type="button" className="choice" data-testid={`course-step-${s.kind}`} data-done={s.complete ? "yes" : "no"} onClick={() => go(taskOf(i))}>
             <span>{i + 1}. {COURSE_STEP_UK[s.kind]} · {what(i)}</span>
-            <small>{unit.steps[i]!.tasks.some(t => checks.has(t.id)) ? "зроблено · сьогодні перевірка на нових реченнях" : s.complete ? <><Icon name="ok" size={15} /> зроблено · можна ще раз</> : s.done > 0 ? `зроблено ${s.done} з ${s.of}` : `${s.of > 1 && s.kind !== "phrases" ? `${countUk(s.of, ["завдання", "завдання", "завдань"])} · ` : ""}≈ ${courseStepMinutes(unit.steps[i]!)} хв`}</small>
+            <small>{unit.steps[i]!.tasks.some(t => checks.has(t.id)) ? "зроблено · сьогодні перевірка на нових реченнях" : s.complete ? <><Icon name="ok" size={15} /> зроблено{tried(i)} · можна ще раз</> : s.done > 0 ? `зроблено ${s.done} з ${s.of}` : `${s.of > 1 && s.kind !== "phrases" ? `${countUk(s.of, ["завдання", "завдання", "завдань"])} · ` : ""}≈ ${courseStepMinutes(unit.steps[i]!)} хв`}</small>
           </button></li>
         ))}
       </ol>
@@ -185,7 +202,7 @@ function Unit({ unit, state, today, led, position, follow, onUnit, onTask, onHom
             <span>Через тиждень · нова ситуація</span><small>{p.back.state === "done" ? <><Icon name="ok" size={15} /> зроблено · можна ще раз</> : "відкрито — без текстів цього блоку"}</small></button></li></ul>
         : <p className="course-back" data-testid="course-return"><strong>Через тиждень · нова ситуація.</strong>{" "}
             <span className="muted">{p.back.state === "waiting" ? `Відкриється ${whenUk(p.back.opens, today)}: та сама тема, але без текстів блоку.` : "Відкриється через 7 днів після останнього кроку: та сама тема, але без текстів блоку."}</span></p>)}
-      <p className="muted">«Зроблено» означає завершене завдання, де б ти його не виконував(ла), а не оцінку. Кроки можна брати в іншому порядку.</p>
+      <p className="muted">«Зроблено» означає завершене завдання, де б ти його не виконував(ла), а не оцінку. Кроки можна брати в іншому порядку. Якщо в читанні, аудіюванні чи граматиці з першого разу вийшло не все, блок запропонує ще одне завдання на те саме.</p>
 
       {error && <p className="feedback error" role="alert">{error}</p>}
       {(!led || (p.next !== null && course?.unit !== unit && led.at !== unit.id)) && (

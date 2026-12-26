@@ -7,7 +7,7 @@
   "not_official_yki": true,
   "exact_digital_format_verified": false,
   "human_cefr_calibrated": false,
-  "scope_warning": "Original practice set. Task families follow research/yki/yki-official-patterns-v2.json; the number of items (61 on texts and recordings: the reading part has eight texts and 33 items, the speaking part two conversations of six turns, as seen in the practice test of the Finnish National Agency for Education; the listening part is this app's own six recordings), timing and screen behaviour are this app's own choice, not verified facts about the 2027 digital exam. \"aimed_at\" is the level the author wrote for, not a measured difficulty. Listening uses one synthetic voice in two variants. Open answers, writing and speaking are never scored; model answers are examples for after the attempt.",
+  "scope_warning": "Original practice set. Task families follow research/yki/yki-official-patterns-v2.json; the number of items (68 on texts and recordings: the reading part has eight texts and 33 items, the speaking part two conversations of six turns, as seen in the practice test of the Finnish National Agency for Education; the listening part has eight recordings, as seen there, with 35 items of this app's own), timing and screen behaviour are this app's own choice, not verified facts about the 2027 digital exam. \"aimed_at\" is the level the author wrote for, not a measured difficulty. Listening uses one synthetic voice in two variants. Open answers, writing and speaking are never scored; model answers are examples for after the attempt.",
   "exam_only": "No LEARN module may load this file: an item here is first seen in an exam attempt.",
   "audio": {
     "human": false,
@@ -556,6 +556,69 @@
       }
     },
     {
+      "id": "full05-l-avoimet-ovet",
+      "title_fi": "Ammattiopiston avoimet ovet",
+      "aimed_at": "B1",
+      "genre": "announcement",
+      "path": "assets/audio/exam/b1/full05-l-avoimet-ovet.ogg",
+      "synthetic_audio": true,
+      "speaker": "Piper Harri (low), one synthetic voice; a second speaker is the same voice made higher",
+      "speakers": [
+        "B",
+        "B",
+        "B",
+        "B",
+        "B"
+      ],
+      "segments_fi": [
+        "Tervetuloa ammattiopiston avoimiin oviin. Olen rehtori Sari Kivelä.",
+        "Opastetut kierrokset lähtevät pääovelta puolen tunnin välein. Viimeinen kierros alkaa kello kolme. Tulkaa ajoissa, sillä yhteen ryhmään mahtuu vain viisitoista vierasta. Puualan työsaliin pääsee vain kierroksen mukana, koska koneet ovat siellä käynnissä.",
+        "Ravintola-alan opiskelijat tarjoavat toisessa kerroksessa keittoa. Se on ilmaista, mutta voitte jättää heille vapaaehtoisen maksun opintomatkaa varten.",
+        "Juhlasalissa voi kysyä hakemisesta. Moni luulee, että meille tullaan vain suoraan peruskoulusta. Todellisuudessa joka kolmas opiskelijamme on yli kolmekymmentävuotias.",
+        "Ohjelmassa on yksi muutos: autoalan esittely pidetään pihalla eikä hallissa."
+      ],
+      "questions": [
+        {
+          "id": "full05-l-avoimet-ovet-q1",
+          "type": "single_choice",
+          "prompt_fi": "Mitä rehtori kertoo kierroksista?",
+          "options_fi": [
+            "Kierros lähtee kerran tunnissa.",
+            "Viimeinen päättyy kolmelta.",
+            "Ryhmien koko on rajoitettu."
+          ],
+          "correct_index": 2,
+          "evidence_fi": "yhteen ryhmään mahtuu vain viisitoista vierasta",
+          "why_uk": "В одну групу беруть лише п'ятнадцятьох. Екскурсії вирушають кожні пів години, а о третій остання починається, а не закінчується."
+        },
+        {
+          "id": "full05-l-avoimet-ovet-q2",
+          "type": "open",
+          "prompt_fi": "Mihin keitosta saadut rahat käytetään?",
+          "model_answer_fi": "Opintomatkaan.",
+          "evidence_fi": "voitte jättää heille vapaaehtoisen maksun opintomatkaa varten",
+          "why_uk": "Суп безкоштовний, а хто хоче, може дати гроші на навчальну поїздку студентів."
+        },
+        {
+          "id": "full05-l-avoimet-ovet-q3",
+          "type": "true_false",
+          "statement_fi": "Noin kolmasosa opiskelijoista on yli kolmekymppisiä.",
+          "answer": true,
+          "evidence_fi": "joka kolmas opiskelijamme on yli kolmekymmentävuotias",
+          "why_uk": "Понад тридцять років має кожен третій, тобто приблизно третина всіх, хто тут навчається."
+        }
+      ],
+      "duration_seconds": 52.56,
+      "bytes": 250215,
+      "sha256": "32acb982696d96c555f3bdde1aae85b02f7022debc2698310fba1e5eb49c4fc2",
+      "script_sha256": "8c1636ef0e3c2afa31dd7de18b14a48e7415c43d600ecce3f25cf7542126c943",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-kuuntelu",
+        "content_hash": "sha256:291069f402988f8374f7aaced96408946f81de54be3432f3a3b4fb672f952a56"
+      }
+    },
+    {
       "id": "full05-l-matkavakuutuksen-kesto",
       "title_fi": "Puhelu vakuutusyhtiöön",
       "aimed_at": "B1",
@@ -747,6 +810,94 @@
         "schema": "hospodar-editor-check-v1",
         "round": "2026-12-24-taysi",
         "content_hash": "sha256:45285658d8d8e2a7c43e608aff92c17279afad70712660930b584df5b2d3905c"
+      }
+    },
+    {
+      "id": "full05-l-tunnin-liian-aikaisin",
+      "title_fi": "Tunnin liian aikaisin",
+      "aimed_at": "B1",
+      "genre": "chat",
+      "path": "assets/audio/exam/b1/full05-l-tunnin-liian-aikaisin.ogg",
+      "synthetic_audio": true,
+      "speaker": "Piper Harri (low), one synthetic voice; a second speaker is the same voice made higher",
+      "speakers": [
+        "A",
+        "B",
+        "A",
+        "B",
+        "A",
+        "B",
+        "A",
+        "B",
+        "A",
+        "B",
+        "A"
+      ],
+      "segments_fi": [
+        "Huomenta, Outi! Missä kaikki ovat? Päivävuorohan alkaa kuudelta.",
+        "Huomenta, Faris. Niin alkaakin. Kello on nyt viisi.",
+        "Ei voi olla! Herätyskelloni soi ihan niin kuin pitää.",
+        "Talviaika alkoi viime yönä. Sait tunnin lisää unta, mutta taisit jättää sen käyttämättä.",
+        "Voi ei. Ja minä pelkäsin myöhästyväni ja pyöräilin niin kovaa kuin pystyin. Eikö puhelin siirry talviaikaan itsestään?",
+        "Siirtyy kyllä. Mutta sinähän heräät siihen isoisäsi vanhaan kelloon, josta olet niin ylpeä.",
+        "Aivan, siihen minä luotin. Mutta miksi sinä sitten olet jo täällä?",
+        "Olen ollut täällä koko yön. Kun kelloja siirrettiin, yövuorosta tuli tunnin pidempi, joten minä en nauti talviajasta yhtään.",
+        "Hei, tehdään näin. Minä aloitan nyt, ja sinä pääset kotiin nukkumaan.",
+        "Tekisitkö sen? Sitten minä tulen illalla tuntia aikaisemmin, jotta sinäkin pääset aikaisemmin kotiin.",
+        "Sovittu. Mutta keitä minulle ensin kahvit."
+      ],
+      "questions": [
+        {
+          "id": "full05-l-tunnin-liian-aikaisin-q1",
+          "type": "true_false",
+          "statement_fi": "Faris tuli töihin autolla.",
+          "answer": false,
+          "evidence_fi": "pyöräilin niin kovaa kuin pystyin",
+          "why_uk": "Фаріс приїздить на велосипеді, ще й мчить щодуху, бо боїться запізнитися."
+        },
+        {
+          "id": "full05-l-tunnin-liian-aikaisin-q2",
+          "type": "single_choice",
+          "prompt_fi": "Mistä Faris on Outin mukaan ylpeä?",
+          "options_fi": [
+            "Nopeasta pyörästään",
+            "Vanhasta kellostaan",
+            "Uudesta puhelimestaan"
+          ],
+          "correct_index": 1,
+          "evidence_fi": "sinähän heräät siihen isoisäsi vanhaan kelloon",
+          "why_uk": "Фаріс пишається старим дідусевим годинником, за яким і прокидається. Велосипед і телефон у розмові є, але пишається він не ними."
+        },
+        {
+          "id": "full05-l-tunnin-liian-aikaisin-q3",
+          "type": "open",
+          "prompt_fi": "Miksi Outin työvuoro oli tavallista pidempi?",
+          "model_answer_fi": "Koska kelloja siirrettiin yöllä.",
+          "evidence_fi": "Kun kelloja siirrettiin, yövuorosta tuli tunnin pidempi",
+          "why_uk": "Уночі годинники перевели на годину назад, тож нічна зміна подовшала на годину."
+        },
+        {
+          "id": "full05-l-tunnin-liian-aikaisin-q4",
+          "type": "single_choice",
+          "prompt_fi": "Mitä Outi lupaa Farisille?",
+          "options_fi": [
+            "Tulla illalla aikaisemmin",
+            "Jäädä vielä tunniksi avuksi",
+            "Herättää hänet ensi kerralla"
+          ],
+          "correct_index": 0,
+          "evidence_fi": "Sitten minä tulen illalla tuntia aikaisemmin",
+          "why_uk": "Увечері Оуті прийде на годину раніше, щоб і Фаріс міг раніше піти додому. Лишатися зараз не треба: Фаріс уже береться до роботи."
+        }
+      ],
+      "duration_seconds": 69.42,
+      "bytes": 321233,
+      "sha256": "8d8a5dd1bf6ff757ecfee715e912debc3bf9be10a66db1824d976819a3835dd9",
+      "script_sha256": "d8bb4840ec37adca118107db3a1b8d5de28b8199a70f49abd94d32d78501f980",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-kuuntelu",
+        "content_hash": "sha256:3863e1f09c7b3b47e108f6a31dc4fdc7dacfdc63f50539e729ce4858cbe0d28a"
       }
     },
     {

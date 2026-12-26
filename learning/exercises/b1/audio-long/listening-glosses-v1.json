@@ -4707,6 +4707,282 @@
         "round": "2026-12-25-kurssi",
         "content_hash": "sha256:0de8e1d21578472ae32c87fff4b0358306a4902cd8c0e2a7e9338b74ef8f3fd8"
       }
+    },
+    {
+      "id": "gloss-a21-pyora-kunnossa",
+      "lesson_id": "a21-pyora-kunnossa",
+      "glosses": [
+        {
+          "term_fi": "kunnossa",
+          "gloss_uk": "справний, у доброму стані"
+        },
+        {
+          "term_fi": "Vaihdoimme",
+          "gloss_uk": "ми поміняли",
+          "base_uk": "vaihtaa — міняти"
+        },
+        {
+          "term_fi": "renkaan",
+          "gloss_uk": "шину",
+          "base_uk": "rengas — шина"
+        },
+        {
+          "term_fi": "jarrut",
+          "gloss_uk": "гальма",
+          "base_uk": "jarru — гальмо"
+        },
+        {
+          "term_fi": "rikki",
+          "gloss_uk": "зламаний"
+        },
+        {
+          "term_fi": "arkisin",
+          "gloss_uk": "у будні"
+        },
+        {
+          "term_fi": "suljemme",
+          "gloss_uk": "ми зачиняємо",
+          "base_uk": "sulkea — зачиняти"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-lisa",
+        "content_hash": "sha256:54f6d3236be530b46dda27f073142948985f3ce9f22bb33fa498b59508f8685f"
+      }
+    },
+    {
+      "id": "gloss-a21-kissa-kadonnut",
+      "lesson_id": "a21-kissa-kadonnut",
+      "glosses": [
+        {
+          "term_fi": "kerroksesta",
+          "gloss_uk": "з поверху",
+          "base_uk": "kerros — поверх"
+        },
+        {
+          "term_fi": "eilisillasta asti",
+          "gloss_uk": "від учорашнього вечора"
+        },
+        {
+          "term_fi": "tassut",
+          "gloss_uk": "лапки",
+          "base_uk": "tassu — лапка"
+        },
+        {
+          "term_fi": "pelkää",
+          "gloss_uk": "боїться",
+          "base_uk": "pelätä — боятися"
+        },
+        {
+          "term_fi": "ottaa sitä kiinni",
+          "gloss_uk": "ловити його",
+          "base_uk": "ottaa kiinni — ловити"
+        },
+        {
+          "term_fi": "varastossasi",
+          "gloss_uk": "у твоїй коморі",
+          "base_uk": "varasto — комора"
+        },
+        {
+          "term_fi": "mielellään",
+          "gloss_uk": "охоче"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-lisa",
+        "content_hash": "sha256:cfcd155c9dfa6efc1fc3466b7507183692ab23a37006a750cf82772a96c270d7"
+      }
+    },
+    {
+      "id": "gloss-a21-paivaretki",
+      "lesson_id": "a21-paivaretki",
+      "glosses": [
+        {
+          "term_fi": "oppaanne",
+          "gloss_uk": "ваш екскурсовод",
+          "base_uk": "opas — екскурсовод"
+        },
+        {
+          "term_fi": "kestää",
+          "gloss_uk": "триває",
+          "base_uk": "kestää — тривати"
+        },
+        {
+          "term_fi": "joen rannalla",
+          "gloss_uk": "на березі річки",
+          "base_uk": "joki — річка, ranta — берег"
+        },
+        {
+          "term_fi": "omaa aikaa",
+          "gloss_uk": "вільного часу"
+        },
+        {
+          "term_fi": "liukkaita",
+          "gloss_uk": "слизькі",
+          "base_uk": "liukas — слизький"
+        },
+        {
+          "term_fi": "varovasti",
+          "gloss_uk": "обережно"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-lisa",
+        "content_hash": "sha256:1dbeeb07469ce8b2f964d413db72f6bc794dcb26289a2f63b3b15847d827f01d"
+      }
+    },
+    {
+      "id": "gloss-a21-kakkukahvit",
+      "lesson_id": "a21-kakkukahvit",
+      "glosses": [
+        {
+          "term_fi": "eläkkeelle",
+          "gloss_uk": "на пенсію",
+          "base_uk": "jäädä eläkkeelle — вийти на пенсію"
+        },
+        {
+          "term_fi": "kokoushuoneeseen",
+          "gloss_uk": "до кімнати для нарад",
+          "base_uk": "kokoushuone — кімната для нарад"
+        },
+        {
+          "term_fi": "mansikkakakun",
+          "gloss_uk": "полуничний торт",
+          "base_uk": "mansikkakakku — полуничний торт"
+        },
+        {
+          "term_fi": "lautaset",
+          "gloss_uk": "тарілки",
+          "base_uk": "lautanen — тарілка"
+        },
+        {
+          "term_fi": "pöydälläni",
+          "gloss_uk": "на моєму столі",
+          "base_uk": "pöytä — стіл"
+        },
+        {
+          "term_fi": "yllätys",
+          "gloss_uk": "сюрприз"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-lisa",
+        "content_hash": "sha256:25e62e76dd298bc0bad5a002ecdc20c02da842a188eb9592559968c9e3d63e36"
+      }
+    },
+    {
+      "id": "gloss-a22-kimppakyyti",
+      "lesson_id": "a22-kimppakyyti",
+      "glosses": [
+        {
+          "term_fi": "samalla suunnalla",
+          "gloss_uk": "у тому ж боці, в одному напрямку",
+          "base_uk": "suunta — напрямок"
+        },
+        {
+          "term_fi": "tilaa",
+          "gloss_uk": "місце",
+          "base_uk": "tila — місце, простір"
+        },
+        {
+          "term_fi": "varttia vaille seitsemän",
+          "gloss_uk": "за чверть сьома"
+        },
+        {
+          "term_fi": "ruuhkaa",
+          "gloss_uk": "затори",
+          "base_uk": "ruuhka — затор"
+        },
+        {
+          "term_fi": "ottaa sinut kyytiin",
+          "gloss_uk": "підвезти тебе",
+          "base_uk": "ottaa kyytiin — узяти в машину"
+        },
+        {
+          "term_fi": "huoltoaseman",
+          "gloss_uk": "автозаправки",
+          "base_uk": "huoltoasema — автозаправка"
+        },
+        {
+          "term_fi": "kympin",
+          "gloss_uk": "десятку",
+          "base_uk": "kymppi — десятка (розмовне)"
+        },
+        {
+          "term_fi": "sunnuntaihin mennessä",
+          "gloss_uk": "до неділі"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-lisa",
+        "content_hash": "sha256:80157fe342c59d618f65ddfe28ffd806745bb684031203ce684db022b80d5f14"
+      }
+    },
+    {
+      "id": "gloss-a22-vaatekerays",
+      "lesson_id": "a22-vaatekerays",
+      "glosses": [
+        {
+          "term_fi": "Vaatekeräyksemme",
+          "gloss_uk": "наше збирання одягу",
+          "base_uk": "vaatekeräys — збирання одягу"
+        },
+        {
+          "term_fi": "kastuneet",
+          "gloss_uk": "намокли",
+          "base_uk": "kastua — намокнути"
+        },
+        {
+          "term_fi": "alkaen",
+          "gloss_uk": "починаючи від"
+        },
+        {
+          "term_fi": "tiskille",
+          "gloss_uk": "до стійки",
+          "base_uk": "tiski — стійка"
+        },
+        {
+          "term_fi": "ehjiä",
+          "gloss_uk": "цілі",
+          "base_uk": "ehjä — цілий"
+        },
+        {
+          "term_fi": "jäteasemalle",
+          "gloss_uk": "на станцію приймання відходів",
+          "base_uk": "jäteasema — станція приймання відходів"
+        },
+        {
+          "term_fi": "varastossamme",
+          "gloss_uk": "на нашому складі",
+          "base_uk": "varasto — склад"
+        },
+        {
+          "term_fi": "etukäteen",
+          "gloss_uk": "заздалегідь"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-lisa",
+        "content_hash": "sha256:cd657874e79bde99111ffb5b7edfe948d9159ed7ce5ea19860eae19e8b13bd9c"
+      }
     }
   ]
 }

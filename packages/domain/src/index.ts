@@ -98,6 +98,7 @@ export * from "./stance.ts";
 export * from "./readingLibrary.ts";
 export * from "./photoSituation.ts";
 export * from "./course.ts";
+export * from "./courseMore.ts";
 export * from "./startAdvice.ts";
 export * from "./examPlan.ts";
 export * from "./examReport.ts";

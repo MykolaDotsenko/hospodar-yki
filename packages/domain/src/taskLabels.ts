@@ -124,6 +124,9 @@ const rest = (all: readonly KindCount[], k: KindCount): Pick<KindCount, "right" 
   all.filter(x => x !== k).reduce((n, x) => ({ right: n.right + x.right, of: n.of + x.of, texts: n.texts + x.texts }), { right: 0, of: 0, texts: 0 });
 const share = (k: Pick<KindCount, "right" | "of">) => k.right / k.of;
 
+/** The first known run of each text, for the texts that have one. */
+export const firstScores = (texts: readonly LabelledText[], state: Pick<History, "attempts">, answers: ReadonlyMap<string, boolean>): { right: number; of: number }[] =>
+  texts.flatMap(t => runsOf(t.record, state, answers).slice(0, 1));
 /** Texts with a first answer already behind them: nothing new to answer there. */
 export function answeredTexts(texts: readonly LabelledText[], state: History): Set<string> {
   const answers = keyedFirstAnswers(state);

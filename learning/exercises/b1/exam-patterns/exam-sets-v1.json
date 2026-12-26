@@ -404,11 +404,19 @@
         },
         {
           "skill": "listening",
+          "item_id": "full01-l-luistelureitin-tiedote"
+        },
+        {
+          "skill": "listening",
           "item_id": "full01-l-mokki-vuokralle"
         },
         {
           "skill": "listening",
           "item_id": "full01-l-illan-uutiset"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full01-l-sama-paikkanumero"
         },
         {
           "skill": "listening",
@@ -514,11 +522,19 @@
         },
         {
           "skill": "listening",
+          "item_id": "full02-l-hoyryjunan-kuulutus"
+        },
+        {
+          "skill": "listening",
           "item_id": "full02-l-sahkosopimus"
         },
         {
           "skill": "listening",
           "item_id": "full02-l-mainokset-ja-vinkki"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full02-l-omenat-aidan-yli"
         },
         {
           "skill": "listening",
@@ -626,11 +642,19 @@
         },
         {
           "skill": "listening",
+          "item_id": "full03-l-tyomaan-aamuohje"
+        },
+        {
+          "skill": "listening",
           "item_id": "full03-l-laivamatkan-siirto"
         },
         {
           "skill": "listening",
           "item_id": "full03-l-liikenne-ja-saa"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full03-l-vuotava-sadetakki"
         },
         {
           "skill": "listening",
@@ -738,11 +762,19 @@
         },
         {
           "skill": "listening",
+          "item_id": "full04-l-varoitus-huijaussoitoista"
+        },
+        {
+          "skill": "listening",
           "item_id": "full04-l-sohvan-toimitus"
         },
         {
           "skill": "listening",
           "item_id": "full04-l-kulttuuriuutiset"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full04-l-kalatiskilla"
         },
         {
           "skill": "listening",
@@ -850,11 +882,19 @@
         },
         {
           "skill": "listening",
+          "item_id": "full05-l-avoimet-ovet"
+        },
+        {
+          "skill": "listening",
           "item_id": "full05-l-matkavakuutuksen-kesto"
         },
         {
           "skill": "listening",
           "item_id": "full05-l-kuluttajauutiset"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full05-l-tunnin-liian-aikaisin"
         },
         {
           "skill": "listening",
@@ -963,11 +1003,19 @@
         },
         {
           "skill": "listening",
+          "item_id": "full06-l-koiranayttelyn-kuulutus"
+        },
+        {
+          "skill": "listening",
           "item_id": "full06-l-konserttimatkan-tiedustelu"
         },
         {
           "skill": "listening",
           "item_id": "full06-l-saa-ja-metsapalot"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full06-l-minka-variset-seinat"
         },
         {
           "skill": "listening",
@@ -1076,11 +1124,19 @@
         },
         {
           "skill": "listening",
+          "item_id": "full07-l-ukkonen-festivaalilla"
+        },
+        {
+          "skill": "listening",
           "item_id": "full07-l-vanha-piano-lahjaksi"
         },
         {
           "skill": "listening",
           "item_id": "full07-l-radion-illan-ohjelmat"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full07-l-taksilla-lentoasemalle"
         },
         {
           "skill": "listening",
@@ -1188,11 +1244,19 @@
         },
         {
           "skill": "listening",
+          "item_id": "full08-l-verenluovutusbussi"
+        },
+        {
+          "skill": "listening",
           "item_id": "full08-l-rekrytoija-soittaa"
         },
         {
           "skill": "listening",
           "item_id": "full08-l-talousuutiset-selkokielella"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full08-l-tulostin-ei-toimi"
         },
         {
           "skill": "listening",
@@ -1301,11 +1365,19 @@
         },
         {
           "skill": "listening",
+          "item_id": "full09-l-hiihtokeskuksen-kuulutus"
+        },
+        {
+          "skill": "listening",
           "item_id": "full09-l-netti-poikki"
         },
         {
           "skill": "listening",
           "item_id": "full09-l-viikon-tiedeuutiset"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full09-l-vasynyt-koululainen"
         },
         {
           "skill": "listening",
@@ -1414,11 +1486,19 @@
         },
         {
           "skill": "listening",
+          "item_id": "full10-l-kirjamessujen-kuulutus"
+        },
+        {
+          "skill": "listening",
           "item_id": "full10-l-olkapaan-fysioterapia"
         },
         {
           "skill": "listening",
           "item_id": "full10-l-lehtorannan-uutiset"
+        },
+        {
+          "skill": "listening",
+          "item_id": "full10-l-lintulauta-pihalla"
         },
         {
           "skill": "listening",

@@ -24,7 +24,7 @@ test("exam practice forms: five mini, three middle and ten full sets with their 
   await expect(sets.locator('[data-size="mini"] input')).toHaveCount(5);
   await expect(sets.locator('[data-size="large"] input')).toHaveCount(3);
   await expect(sets.locator('[data-size="full"] input')).toHaveCount(10);
-  await expect(sets.locator("label", { hasText: "Повний набір 10" }).locator("small")).toContainText("83 завдання · ще не бачив(ла)");
+  await expect(sets.locator("label", { hasText: "Повний набір 10" }).locator("small")).toContainText("90 завдань · ще не бачив(ла)");
   await expect(sets.getByText("Короткий набір C: здоров'я й довкілля")).toBeVisible();
   await expect(sets.locator("label", { hasText: "Середній набір 1" }).locator("small")).toContainText("37 завдань · ще не бачив(ла)");
   await expect(sets.locator("label", { hasText: "Короткий набір D" }).locator("small")).toContainText("15 завдань");

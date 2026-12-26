@@ -3,6 +3,7 @@ import { blockProgress, localDate, delayedTransferQueue, grammarCheckTaskId, due
   type DueCheckDay, type LearnerState, type PlaceId, type SessionBlock, type SessionChoice, type SessionMinutes, type SessionPlan, type YkiSkill } from "@hospodar/domain";
 import { PLAN_DRAFTS, sessionCandidates, taskInfo } from "../content/session.ts";
 import { courseCandidates, courseTask, courseUnit } from "../content/course.ts";
+import { courseKit } from "../content/courseMore.ts";
 import { COURSE_STEP_UK, unitName } from "./CourseScreen.tsx";
 import { formView } from "../content/formChecks.ts";
 import { familyInfo } from "../content/workshop.ts";
@@ -26,7 +27,7 @@ const KIND_UK: Record<SessionBlock["kind"], string> = { review: "Повторе�
 const placeTitle = (id: PlaceId | null) => (id ? places.find(p => p.id === id)?.title_uk ?? null : null);
 
 export function makeSession(state: LearnerState, choice: SessionChoice, course: ActiveSession["course"] = null, now: Date = new Date()): ActiveSession {
-  const candidates = { ...sessionCandidates(state, now), ...(course ? { course: courseCandidates(state, { at: course.at, goals: choice.goals }, localDate(now)) } : {}) };
+  const candidates = { ...sessionCandidates(state, now), ...(course ? { course: courseCandidates(state, { at: course.at, goals: choice.goals }, localDate(now), courseKit) } : {}) };
   return { plan: planSession(state, candidates, choice, { now, allowDrafts: PLAN_DRAFTS }), choice, course };
 }
 
@@ -66,7 +67,7 @@ function describe(b: SessionBlock, checkDays: readonly DueCheckDay[] = [], first
     const unit = courseUnit(b.course.unit)!, first = courseTask(b.items[0]!.id), back = b.course.step === "return";
     const cards = b.items.length > 1;
     return { title: cards ? `${COURSE_STEP_UK[b.course.step as "phrases"]}: ${countUk(b.items.length, ["картка", "картки", "карток"])}` : first.title, ...(first.lang === "fi" && !cards ? { titleLang: "fi" as const } : {}), place: unitName(unit),
-      why: back ? "Чому зараз: минув тиждень після блоку курсу — та сама тема в новій ситуації." : "Чому: наступний крок твого курсу за темами." };
+      why: back ? "Чому зараз: минув тиждень після блоку курсу — та сама тема в новій ситуації." : b.reasons.includes("COURSE_MORE") ? "Чому: ще одне на те саме, бо в попередньому завданні курсу з першого разу вийшло не все." : "Чому: наступний крок твого курсу за темами." };
   }
   const t = taskInfo(b.items[0]!.id);
   const why = [b.reasons.includes("CHOSEN_SKILL") ? "ти обрав(ла) цю навичку" : null,

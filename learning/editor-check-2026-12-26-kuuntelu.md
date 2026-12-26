@@ -1,0 +1,324 @@
+# Мовна редакторська перевірка: два нові записи в кожному повному наборі (раунд 2026-12-26-kuuntelu)
+
+- **Дата:** 26.12.2026.
+- **Файли:** `learning/exercises/b1/exam-patterns/full-sets/set-01.json` … `set-10.json`, по дві нові одиниці аудіювання в кожному (разом 20 записів і 70 питань): оголошення й розмова двох людей.
+- **Що це за завдання:** оригінальні, написані для цього застосунку; у тренувальних тестах Управління освіти Фінляндії теж по вісім записів ([дослідження №29](../research/yki/29-what-the-digital-yki-test-looks-like-2026-12.md)). Жодного тексту чи запису з тих тестів або зі справжнього іспиту. Це тренування, а не YKI: складність не зрівняно ні між наборами, ні з іспитом.
+- **Хто перевіряв:** мовні редактори-ШІ (`ai_language_editor`), які цих текстів не писали: один набори 01–05, другий 06–10, третій — усі питання після останніх правок. Людину не залучено (рішення власника 20.12.2026).
+- **Програм перевірки правопису не використано.** Записів ніхто не слухав: їх озвучено позначеним синтетичним голосом, а слова звірив розпізнавач мовлення.
+
+## Чи можна вгадати відповідь без запису
+
+Після першої вичитки ШІ, який записів не бачив, вгадав 22 з 30 питань із варіантами й 17 з 20 тверджень «правда / неправда» (навмання вийшло б близько 10 і 10). Тому питання двічі переписано. Після другого разу інший читач наосліп вгадав 16 з 30 і 15 з 20; решту слабких місць залишено, бо варіанти там однаково правдоподібні. Той, хто спершу вгадував, а потім прочитав тексти, відповів за текстами на всі 50 питань так само, як у ключі. Після цього частину питань ще раз змінено (другий перелік нижче), і їх звірив із текстами третій редактор: жоден ключ не змінився.
+
+## Що змінено після вичитки двох редакторів
+
+- Набір 1, luistelureitin-tiedote:
+  - питання 1: `Missä jää ei vielä kestä luistelijoita?` → `Milloin lumi on viimeistään poistettu reitiltä?`
+  - питання 2: `Lauantaina kaikki pääsevät reitille jo aamupäivällä.` → `Luistinten vuokran voi maksaa käteisellä.`
+- Набір 1, sama-paikkanumero:
+  - питання 1, варіанти або пояснення: `Mikä matkustajien lipuissa on erilaista?`
+  - питання 3, варіанти або пояснення: `Mitä konduktööri on tehnyt vähän aikaisemmin?`
+- Набір 2, omenat-aidan-yli:
+  - назва: `Omenoita yli aidan` → `Omenoita aidan yli`
+  - питання 1: `Mitä Raili ajattelee puun oksista?` → `Mikä Railia miellyttää Tuomaksen puussa?`
+  - питання 2: `Omenat viedään mehuasemalle Tuomaksen autolla.` → `Tuomaksen pakastimeen mahtuu vielä omenoita.`
+- Набір 3, tyomaan-aamuohje:
+  - питання 2: `Portaisiin jätetty kaapeli aiheutti eilen tapaturman.` → `Kolmannen kerroksen ikkunat on jo nostettu ylös.`
+- Набір 3, vuotava-sadetakki:
+  - питання 4: `Mitä myyjä sanoo toisesta takista?` → `Mitä myyjä lupaa tuoda sovituskoppiin?`
+- Набір 4, varoitus-huijaussoitoista:
+  - питання 1, варіанти або пояснення: `Keille huijaussoittoja on tullut eniten?`
+  - питання 2: `Soittajan suomen kielessä on paljon virheitä.` → `Huijari puhuu huonoa suomea.`
+- Набір 4, kalatiskilla:
+  - питання 2, варіанти або пояснення: `Kuinka paljon kalaa myyjä neuvoo ostamaan?`
+- Набір 5, avoimet-ovet:
+  - питання 1, варіанти або пояснення: `Mitä rehtori kertoo kierroksista?`
+- Набір 5, tunnin-liian-aikaisin:
+  - питання 2: `Mistä Farisin erehdys johtui?` → `Mistä Faris on Outin mukaan ylpeä?`
+  - питання 4: `Mitä Faris ehdottaa Outille?` → `Mitä Outi lupaa Farisille?`
+- Набір 6, koiranayttelyn-kuulutus:
+  - питання 1: `Miksi yhden kehän paikka on vaihtunut?` → `Päivän aikataulu löytyy pääportin vierestä.`
+  - питання 2: `Missä kohdassa parkkipaikkaa punainen pakettiauto on?` → `Miksi kehä neljä ei ole kentällä?`
+  - питання 3: `Pentuihin saa koskea koko iltapäivän, jos omistaja antaa luvan.` → `Missä kohdassa parkkipaikkaa punainen pakettiauto on?`
+- Набір 6, minka-variset-seinat:
+  - питання 1: `Miksi Joel vastustaa vihreää väriä?` → `Mitä väriä Joel oli itse ajatellut?`
+- Набір 7, ukkonen-festivaalilla:
+  - запис (переозвучено): `Hei, festivaalivieraat! Ukkonen lähestyy, ja siksi ohjelma keskeytetään nyt puoleksi tunniksi. Ennusteen mukaan se menee nopeasti ohi, joten kenenkään ei tarvitse vielä lähteä kotiin.` → `Hei, festivaalivieraat! Ukkonen lähestyy, ja siksi ohjelma keskeytetään nyt puoleksi tunniksi. Ennusteen mukaan ukkonen menee nopeasti ohi, joten kenenkään ei tarvitse vielä lähteä kotiin.`
+  - питання 1: `Ukkosen uskotaan kestävän vain vähän aikaa.` → `Yleisöä pyydetään lähtemään kotiin.`
+  - питання 3: `Mihin päivään mennessä pienen lavan lipusta saa rahat takaisin?` → `Mihin päivään mennessä rahat pienen lavan lipusta pitää hakea takaisin?`
+- Набір 7, taksilla-lentoasemalle:
+  - питання 2: `Miksi kuljettaja on tänään töissä aamulla?` → `Miksi kuljettaja on töissä tänä aamuna?`
+  - питання 3: `Asiakas on lähdössä lomalle.` → `Asiakas valvoi koko viime yön.`
+- Набір 8, verenluovutusbussi:
+  - питання 1: `Milloin bussissa on vähiten väkeä?` → `Miten bussiin pääsee luovuttamaan?`
+  - питання 2: `Luovuttajan pitää varata aika etukäteen.` → `Kuinka kauan koko käynti kestää?`
+  - питання 3: `Kuinka kauan koko käynti kestää?` → `Moni vakituinen luovuttaja joutuu pian lopettamaan.`
+- Набір 8, tulostin-ei-toimi:
+  - питання 1: `Kokoukseen on aikaa alle puoli tuntia.` → `Veera löysi tulostimen sisältä juuttuneen paperin.`
+  - питання 2, варіанти або пояснення: `Mikä tulostimessa oli vikana maanantaina?`
+  - питання 4: `Miksi Mikael uskoo, että Pirkko suostuu?` → `Miksi Pirkko antaa Mikaelin käyttää tulostinta?`
+- Набір 9, hiihtokeskuksen-kuulutus:
+  - питання 1: `Mihin kellonaikaan asti ylin hissi on ainakin suljettu?` → `Mihin kellonaikaan asti ylin hissi on ainakin kiinni?`
+- Набір 9, vasynyt-koululainen:
+  - запис (переозвучено): `En epäillytkään pelejä. Hän kertoi minulle, että hän lukee yöllä peiton alla, taskulampun kanssa.` → `En epäillytkään pelejä. Hän kertoi minulle, että hän lukee yöllä peiton alla taskulampun valossa.`
+  - питання 1, варіанти або пояснення: `Mitä opettaja sanoo Leosta?`
+  - питання 2: `Leo valvoo öisin pelaamisen takia.` → `Leo pelaa kotona iltaisin.`
+  - питання 3, варіанти або пояснення: `Missä asiassa oppilaat kilpailevat?`
+  - питання 4, варіанти або пояснення: `Mitä opettaja pyytää lopuksi tekemään?`
+- Набір 10, lintulauta-pihalla:
+  - питання 1: `Mikä tieto on Helmille uusi?` → `Kuka kirjoitti lapun ilmoitustaululle?`
+  - питання 2: `Samulin mielestä linnut häiritsevät talon asukkaita.` → `Helmi oli jo kuullut kellarin rotista.`
+  - питання 4: `Mitä Samuli lupaa?` → `Mitä Samuli lupaa tehdä itse?`
+
+## Останній погляд: третій редактор
+
+- Набір 1, luistelureitin-tiedote, питання 1, prompt_fi: `Mihin mennessä lumi on poistettu reitiltä?` → `Milloin lumi on viimeistään poistettu reitiltä?` — 'Mihin mennessä' does not fit options in the 'Perjantaina keskipäivällä' form
+- Набір 1, luistelureitin-tiedote, питання 1, why_uk: `Повідомлення записано в п'ятницю вранці, і сніг приберуть того ж дня до полудня. До десятої вечора горить світло, а о третій у суботу на лід пускають усіх.` → `Повідомлення записано в п'ятницю вранці, і сніг приберуть того ж дня до полудня. До десятої вечора горить світло, а в суботу після третьої на лід пускають усіх.` — text says after three, clumsy word order
+- Набір 1, sama-paikkanumero, питання 1, why_uk: `Вагон, місце й час відправлення збігаються, а дата ні: один із квитків на четвер, хоча сьогодні лише середа.` → `Вагон, місце й час відправлення збігаються, а дата — ні: один із квитків на четвер, хоча сьогодні лише середа.` — missing dash
+- Набір 1, sama-paikkanumero, питання 3, wrong_fi.1: `Auttanut väärään junaan noussutta` → `Ohjannut jonkun toiseen junaan` — old option was defensible: the other passenger whose ticket was changed may also have boarded the wrong train
+- Набір 1, sama-paikkanumero, питання 3, why_uk: `Кондуктор щойно поміняв квиток іншій людині, коли та все пояснила. Вільне місце помітив пасажир, а не кондуктор, і не в той потяг колись сів теж він.` → `Кондуктор щойно поміняв квиток іншій людині, коли та все пояснила. Вільне місце помітив пасажир, а не кондуктор. Про пересадку на інший потяг не йдеться.` — matches the new wrong option
+- Набір 3, tyomaan-aamuohje, питання 2, why_uk: `Вікна щойно привезли. Піднімати їх будуть після обіду, а якщо здійметься вітер — аж завтра.` → `Вікна нарешті привезли. Піднімати їх будуть після обіду, а якщо здійметься вітер — аж завтра.` — text says 'vihdoin', not 'just now'
+- Набір 3, vuotava-sadetakki, питання 4, wrong_fi.1: `Toisen värisen takin` → `Toisenvärisen takin` — compound: toisenvärinen
+- Набір 4, kalatiskilla, питання 2, why_uk: `На шістьох вистачить трохи більше ніж кілограма філе.` → `На шістьох треба трохи більше ніж кілограм філе.` — wrong case after 'більше ніж'
+- Набір 5, avoimet-ovet, питання 1, why_uk: `В одну групу беруть лише п'ятнадцятьох. Екскурсії вирушають що пів години, а о третій остання починається, а не закінчується.` → `В одну групу беруть лише п'ятнадцятьох. Екскурсії вирушають кожні пів години, а о третій остання починається, а не закінчується.` — 'що пів години' is non-standard
+- Набір 6, koiranayttelyn-kuulutus, питання 2, prompt_fi: `Miksi yhden kehän paikka on vaihtunut?` → `Miksi kehä neljä ei ole kentällä?` — 'siellä' in the options had no clear referent (old or new place)
+- Набір 7, ukkonen-festivaalilla, питання 3, why_uk: `Концерти на малій сцені скасовано. Гроші за квитки повертає каса, але прийти треба не пізніше неділі.` → `Концерти на малій сцені скасовано. Гроші за квитки повертає каса, але прийти треба не пізніше ніж у неділю.` — standard comparative construction
+- Набір 7, taksilla-lentoasemalle, питання 3, why_uk: `Через хвилювання перед виступом на семінарі пасажир не спав зовсім.` → `Через хвилювання перед виступом на семінарі пасажирові так і не вдалося заснути.` — gendered past tense, gender not known
+- Набір 8, verenluovutusbussi, питання 2, why_uk: `Сама здача крові триває близько десяти хвилин, але разом з анкетою, розмовою й кавою потрібна година.` → `Саме здавання крові триває близько десяти хвилин, але разом з анкетою, розмовою й кавою потрібна година.` — 'здача крові' is a calque
+- Набір 8, tulostin-ei-toimi, питання 1, why_uk: `Про застряглий папір пише лише екран. Веера відкрила всі дверцята, і всередині нічого не було.` → `Про застряглий папір пише лише екран. Веера відчинила всі дверцята, і всередині нічого не було.` — doors: відчинити, not відкрити
+- Набір 8, tulostin-ei-toimi, питання 4, key_fi: `Mikael on auttanut häntä ennen.` → `Mikael on auttanut häntä aiemmin.` — 'ennen' is unidiomatic here
+- Набір 9, hiihtokeskuksen-kuulutus, питання 1, why_uk: `Через сильний вітер на вершині найвищий підйомник не працюватиме щонайменше до полудня.` → `Через сильний вітер на вершині верхній підйомник не працюватиме щонайменше до полудня.` — 'ylin' = topmost, not tallest
+- Набір 9, vasynyt-koululainen, питання 1, why_uk: `Лео завжди допомагає іншим. На математиці він заснув, а про байдужість до книжок говорять удома, не в школі.` → `Лео завжди допомагає іншим. На математиці він заснув, а про байдужість до книжок говорить не вчителька, а хтось із батьків.` — the remark is made at the school by a parent, not at home
+- Набір 9, vasynyt-koululainen, питання 3, why_uk: `Пів класу читає ту саму серію й змагається, хто скоріше дочитає.` → `Пів класу читає ту саму серію й змагається, хто першим дочитає до кінця.` — more exact: ensimmäisenä loppuun
+- Набір 9, vasynyt-koululainen, питання 4, why_uk: `Учителька просить не казати Лео, від кого це відомо, бо хлопець їй довіряє. Забрати лампу на ніч вирішують удома.` → `Учителька просить не казати Лео, від кого це відомо, бо хлопець їй довіряє. Забирати ліхтарик на ніч пропонує не вона.` — taskulamppu = ліхтарик; it is the parent's idea in this talk
+
+Після нього укладач змінив два пояснення набору 9 (vasynyt-koululainen, питання 1 і 4): текст не каже, хто саме зі школи говорить, тож слово «вчителька» прибрано. Редактор цих двох речень не бачив.
+
+## Набори 01–05
+
+Blind score before editing: mc 10/15, tf 9/10.
+mc right: 1a q1, 1c q1, 2a q1, 2c q1, 3c q4, 4a q1, 4c q1, 4c q4, 5a q1, 5c q2. mc wrong: 1c q3, 2c q3, 3a q1, 3c q2, 5c q4. tf wrong: 2a q2.
+
+Changes: 108
+- set 1 | luistelureitin-tiedote | segment 2 | koko radan varrella → koko reitin varrella | one word for the route throughout (reitti, not rata)
+- set 1 | luistelureitin-tiedote | segment 3 | rata aurataan → reitti aurataan | same
+- set 1 | luistelureitin-tiedote | segment 4 | Kioskissa maksetaan kortilla. Jos kaipaat potkukelkkaa → Kioskissa voi maksaa vain kortilla. Jos haluat potkukelkan | clear instruction; "kaivata" sounds literary here
+- set 1 | luistelureitin-tiedote | segment 4 | Kelkat lainataan ilmaiseksi, kunhan jätät puhelinnumerosi. → Kelkan saa lainaksi ilmaiseksi, kunhan jättää puhelinnumeronsa. | passive + "sinä" mismatch; natural generic form
+- set 1 | luistelureitin-tiedote | q1 prompt_fi | Kuinka pitkälle reittiä saa nyt luistella? → Missä jää ei vielä kestä luistelijoita? | guessed blind; key repeated the text (sillalle asti) and one option was not in the text
+- set 1 | luistelureitin-tiedote | q1 key_fi | Sillan kohdalle → Sillan toisella puolella | guessed blind; key repeated the text (sillalle asti) and one option was not in the text
+- set 1 | luistelureitin-tiedote | q1 wrong_fi | Kioskin kohdalle / Järven toiseen päähän → Rannalla kioskin lähellä / Valaistun reitin reunoilla | guessed blind; key repeated the text (sillalle asti) and one option was not in the text
+- set 1 | luistelureitin-tiedote | q1 evidence_fi | Reitti on auki rannasta sillalle asti. → Siltaa pidemmälle ei saa mennä, sillä jää on siellä ohutta | guessed blind; key repeated the text (sillalle asti) and one option was not in the text
+- set 1 | luistelureitin-tiedote | q1 why_uk | Траса відкрита від берега до мосту. Далі лід тонкий, хоч і здається міцним. → За мостом лід тонкий, хоч і здається міцним, тому далі йти не можна. Від берега до мосту траса відкрита, і ввечері її освітлюють. | guessed blind; key repeated the text (sillalle asti) and one option was not in the text
+- set 1 | luistelureitin-tiedote | q2 statement_fi | Lauantaina reitille pääsee luistelemaan heti aamusta. → Lauantaina kaikki pääsevät reitille jo aamupäivällä. | the pupils do get on the ice in the morning, so the old statement was partly true
+- set 1 | luistelureitin-tiedote | q3 evidence_fi | Kelkat lainataan ilmaiseksi, kunhan jätät puhelinnumerosi. → Kelkan saa lainaksi ilmaiseksi, kunhan jättää puhelinnumeronsa. | evidence follows the edited text; potkukelkka is not just any sledge
+- set 1 | luistelureitin-tiedote | q3 why_uk | Сани дають безкоштовно, треба лише залишити свій номер телефону. Карткою платять за ковзани. → Фінські сани дають безкоштовно, треба лише залишити свій номер телефону. Карткою платять за ковзани. | evidence follows the edited text; potkukelkka is not just any sledge
+- set 1 | sama-paikkanumero | segment 2 | Ai, kummallista. → Ai, onpa kummallista. | natural spoken reaction
+- set 1 | sama-paikkanumero | segment 4 | On tämä. Ja juna lähti kymmentä yli kahdeksan, sekin täsmää. Hetkinen, mikä päivä siinä lipussa on? → On tämä. Näytäpä lippuasi. Lähtöaika on sama, kymmentä yli kahdeksan. Hetkinen, mikä päivä siinä on? | the speaker could not know the time on the other ticket without seeing it
+- set 1 | sama-paikkanumero | segment 5 | Tänään on vasta → Tänäänhän on vasta | natural particle for a sudden realisation
+- set 1 | sama-paikkanumero | segment 7 | Pois en pääse ennen Tamperetta. → Junasta en pääse pois ennen Tamperetta. | "Pois en pääse" was abrupt and unclear
+- set 1 | sama-paikkanumero | q1 evidence_fi | Kahdestoista päivä, torstai. → Kahdestoista päivä, torstai. Voi ei. Tänäänhän on vasta keskiviikko! | the evidence must show both dates; the explanation did not say plainly that the date differs
+- set 1 | sama-paikkanumero | q1 why_uk | Вагон, місце й час відправлення однакові, а от квиток куплено на четвер, хоча сьогодні середа. → Вагон, місце й час відправлення збігаються, а дата ні: один із квитків на четвер, хоча сьогодні лише середа. | the evidence must show both dates; the explanation did not say plainly that the date differs
+- set 1 | sama-paikkanumero | q2 statement_fi | Toinen matkustaja on itsekin erehtynyt junamatkalla. → Paikalla istuva matkustaja on joskus erehtynyt junasta. | "Toinen" was ambiguous and "itsekin" gave away the answer
+- set 1 | sama-paikkanumero | q2 why_uk | Другий пасажир колись сів у потяг, що їхав зовсім в інший бік, тож теж помилявся. → Пасажир, який уже сидить на місці, розповідає, що одного разу сів у потяг зовсім в інший бік. | "Toinen" was ambiguous and "itsekin" gave away the answer
+- set 1 | sama-paikkanumero | q3 why_uk | Кондуктор щойно поміняв квиток іншому пасажирові за кілька євро. Вільне місце помітив сусід, а не кондуктор. → Кондуктор щойно поміняв квиток іншій людині за кілька євро. Вільне місце помітив пасажир, а не кондуктор, і не в той потяг колись сів теж він. | clearer who noticed the free seat
+- set 1 | sama-paikkanumero | q4 prompt_fi | Missä matkustaja toivoo saavansa nukkua seuraavan yön? → Missä toinen matkustajista haluaisi yöpyä? | heavy prompt, "seuraavan yön" for "ensi yön"; it must be clear that only one of the two is meant; explanation gave a gender the text does not
+- set 1 | sama-paikkanumero | q4 why_uk | Зустріч лише завтра, тому пасажирка хоче переночувати в сестри. → Зустріч лише завтра, тому один із пасажирів хоче подзвонити сестрі й попроситися до неї на ніч. | heavy prompt, "seuraavan yön" for "ensi yön"; it must be clear that only one of the two is meant; explanation gave a gender the text does not
+- set 2 | hoyryjunan-kuulutus | segment 1 | siis hieman → eli hieman | "eli" is what one says when rephrasing
+- set 2 | hoyryjunan-kuulutus | segment 1 | vastaan tulevaa → vastaantulevaa | written as one word when it is an attribute
+- set 2 | hoyryjunan-kuulutus | q1 key_fi | Matkalla odotetaan toista junaa. → Toinen juna pitää päästää ohi. | guessed blind; a coffee break and a locomotive show were weak reasons for a delay
+- set 2 | hoyryjunan-kuulutus | q1 wrong_fi | Matkalla pidetään kahvitauko. / Matkalla esitellään veturia. → Liput tarkastetaan ennen lähtöä. / Veturia pysähdytään katsomaan. | guessed blind; a coffee break and a locomotive show were weak reasons for a delay
+- set 2 | hoyryjunan-kuulutus | q1 evidence_fi | odotamme matkalla vastaan tulevaa tavarajunaa → odotamme matkalla vastaantulevaa tavarajunaa | guessed blind; a coffee break and a locomotive show were weak reasons for a delay
+- set 2 | hoyryjunan-kuulutus | q1 why_uk | Потяг чекатиме на зустрічний товарний. Каву продають у вагоні, а паровоз показують уже після прибуття. → Дорогою потяг чекатиме на зустрічний товарний. Квитки перевіряють уже після відправлення, а паровоз показують дітям після прибуття. | guessed blind; a coffee break and a locomotive show were weak reasons for a delay
+- set 2 | hoyryjunan-kuulutus | q3 prompt_fi | Millä muulla kulkuneuvolla höyryjunan lipulla pääsee takaisin? → Mistä linja-auto takaisin lähtee? | "bus" could be guessed without listening
+- set 2 | hoyryjunan-kuulutus | q3 model_answer_fi | Linja-autolla. → Aseman takaa. | "bus" could be guessed without listening
+- set 2 | hoyryjunan-kuulutus | q3 evidence_fi | höyryjunan lippu kelpaa myös linja-autossa → linja-autossa, jonka pysäkki on aseman takana | "bus" could be guessed without listening
+- set 2 | hoyryjunan-kuulutus | q3 why_uk | Хто хоче повернутися раніше, ніж о четвертій, може з тим самим квитком сісти в автобус. → Автобусна зупинка розташована за станцією. Від тієї самої платформи о четвертій рушає потяг, а не автобус. | "bus" could be guessed without listening
+- set 2 | omenat-aidan-yli | segment 3 | Oksista on pelkkää iloa, istun kesällä niiden varjossa. → Oksista on pelkkää iloa, kesällä istun niiden varjossa. | word order: time first
+- set 2 | omenat-aidan-yli | segment 5 | Siellä omenat puristetaan mehuksi odottaessa. → Siellä omenat puristetaan mehuksi samalla, kun odottaa. | "odottaessa" had no subject
+- set 2 | omenat-aidan-yli | segment 10 | Asema on silloin kiinni. → Mehuasema on silloin kiinni. | "asema" alone means a railway station
+- set 2 | omenat-aidan-yli | q1 evidence_fi | Oksista on pelkkää iloa → Ei, älä sahaa! Oksista on pelkkää iloa | fuller evidence; no gender from a name
+- set 2 | omenat-aidan-yli | q1 why_uk | Райлі подобаються гілки, бо влітку під ними є затінок. Спиляти їх пропонував Туомас. → Райлі тішиться гілками, бо влітку під ними є затінок. Спиляти їх обіцяє Туомас. | fuller evidence; no gender from a name
+- set 2 | omenat-aidan-yli | q3 why_uk | У суботу Райлі їде до доньки, у неділю пункт зачинено, тому домовилися на вечір понеділка. → У суботу Райлі їде до доньки, у неділю там, де чавлять сік, зачинено, тому домовляються на вечір понеділка. | "пункт" alone was unclear
+- set 2 | omenat-aidan-yli | q4 why_uk | Яблука згрібала Райлі, тому Туомас пропонує їй більшу частину соку. → Яблука з газону згрібає Райлі, тому Туомас не хоче ділити сік порівну й віддає більшу частину. | no gender from a name
+- set 3 | tyomaan-aamuohje | segment 1 | täällä työnjohtaja Kalevi → työnjohtaja Kalevi tässä | how one introduces oneself
+- set 3 | tyomaan-aamuohje | segment 1 | Kypärää pidetään tänään koko ajan, myös sisällä. → Muistakaa, että kypärää pidetään aina, myös sisällä. | on a Finnish building site a helmet is always compulsory, not only today
+- set 3 | tyomaan-aamuohje | segment 5 | perjantaina talo tarjoaa lounaan → perjantaina firma tarjoaa lounaan | "talo tarjoaa" is said in restaurants; here the building is also a "talo"
+- set 3 | tyomaan-aamuohje | q1 why_uk | До дев'ятої всі працюють усередині. Ворота зачинять лише тоді, коли кран буде на місці. → До дев'ятої, поки немає крана, усі працюють усередині. Ворота зачинять, коли кран приїде, а сходи згадано через учорашній кабель. | explains both traps
+- set 3 | tyomaan-aamuohje | q3 prompt_fi | Mikä voi siirtää ikkunoiden nostamisen seuraavaan päivään? → Mitä työntekijät saavat perjantaina? | wind as the reason could be guessed without listening
+- set 3 | tyomaan-aamuohje | q3 model_answer_fi | Kova tuuli. → Ilmaisen lounaan. | wind as the reason could be guessed without listening
+- set 3 | tyomaan-aamuohje | q3 evidence_fi | Ne nostetaan ylös iltapäivällä, jos tuuli ei ylly. → perjantaina firma tarjoaa lounaan | wind as the reason could be guessed without listening
+- set 3 | tyomaan-aamuohje | q3 why_uk | Вікна піднімуть сьогодні, якщо вітер не посилиться. Інакше роботу перенесуть на завтра. → Наприкінці оголошено добру новину: у п'ятницю фірма пригощає всіх обідом. | wind as the reason could be guessed without listening
+- set 3 | vuotava-sadetakki | segment 2 | Harmillista. → Sepä harmillista. | natural reaction
+- set 3 | vuotava-sadetakki | segment 4 | Missä kohdassa takki vuotaa? → Mistä kohdasta takki vuotaa? | government: vuotaa jostakin
+- set 3 | vuotava-sadetakki | segment 5 | että saumoissa → että saumoista | agrees with the question
+- set 3 | vuotava-sadetakki | segment 5 | Pyöräilin eilen töistä kotiin → Pyöräilin eilen sateessa kotiin | rain was never mentioned
+- set 3 | vuotava-sadetakki | segment 7 | Samanlaista en enää ota. → En ota enää samanlaista. | neutral word order
+- set 3 | vuotava-sadetakki | segment 8 | mutta saatte sen tietysti samalla hinnalla → mutta annan sen teille samalla hinnalla | a dearer coat for the same price is a favour, not a matter of course
+- set 3 | vuotava-sadetakki | segment 9 | Alle pitää mahtua → Alle pitäisi mahtua | polite conditional
+- set 3 | vuotava-sadetakki | q1 why_uk | Чек уже викинуто, але покупець платив карткою й може показати цей платіж у телефоні. → Чек уже викинуто, але за дощовик заплачено карткою, і цей платіж можна показати в телефоні. | neutral about the customer
+- set 3 | vuotava-sadetakki | q4 key_fi | Siitä ei tarvitse maksaa lisää. → Sen saa ilman lisämaksua. | guessed blind; two options were plain opposites and the third was clumsy
+- set 3 | vuotava-sadetakki | q4 wrong_fi | Siitä pitää maksaa hinnan erotus. / Siitä puuttuu suurempi koko. → Se on edellistä halvempi. / Sitä ei ole enää isompana. | guessed blind; two options were plain opposites and the third was clumsy
+- set 3 | vuotava-sadetakki | q4 evidence_fi | saatte sen tietysti samalla hinnalla → annan sen teille samalla hinnalla | guessed blind; two options were plain opposites and the third was clumsy
+- set 3 | vuotava-sadetakki | q4 why_uk | Друга куртка дорожча на двадцять євро, але її віддають без доплати. Більший розмір теж є. → Інший дощовик дорожчий на двадцять євро, але його віддають без доплати. Більший розмір теж є: його принесуть приміряти. | guessed blind; two options were plain opposites and the third was clumsy
+- set 4 | varoitus-huijaussoitoista | segment 4 | sulkemaan puhelimen → lopettamaan puhelun | "sulkea puhelin" also means switching it off
+- set 4 | varoitus-huijaussoitoista | segment 4 | numeroon, joka on vanhassa laskussa → siihen numeroon, joka on vanhassa laskussa | the correlate is needed after "sähköyhtiöön"
+- set 4 | varoitus-huijaussoitoista | q1 wrong_fi | Iäkkäille yksinasuville / Sähköyhtiön työntekijöille → Iäkkäille yksinasuville / Sähkölaskunsa unohtaneille | guessed blind; nobody expects the power company staff to be the victims
+- set 4 | varoitus-huijaussoitoista | q1 why_uk | Цього тижня дзвонять насамперед малим підприємцям. Про літніх людей у записі не йдеться, а енергокомпанією шахрай лише прикривається. → Цього тижня дзвонять насамперед малим підприємцям. Про літніх людей не йдеться, а несплачений рахунок шахраї вигадують. | guessed blind; nobody expects the power company staff to be the victims
+- set 4 | varoitus-huijaussoitoista | q2 statement_fi | Huijarin tunnistaa huonosta suomen kielestä. → Soittajan suomen kielessä on paljon virheitä. | the old statement could be judged from general advice about scams
+- set 4 | varoitus-huijaussoitoista | q2 why_uk | Шахрай говорить фінською добре, тому за мовою його не впізнати. → У записі сказано, що той, хто дзвонить, добре говорить фінською. | the old statement could be judged from general advice about scams
+- set 4 | varoitus-huijaussoitoista | q3 prompt_fi | Mihin pitää ottaa yhteyttä ensimmäisenä, jos on jo maksanut? → Mistä sähköyhtiön oikean numeron voi tarkistaa? | "the bank first" is general knowledge
+- set 4 | varoitus-huijaussoitoista | q3 model_answer_fi | Pankkiin. → Vanhasta laskusta. | "the bank first" is general knowledge
+- set 4 | varoitus-huijaussoitoista | q3 evidence_fi | ota ensin yhteyttä pankkiin ja vasta sitten poliisiin → soittamaan itse sähköyhtiöön siihen numeroon, joka on vanhassa laskussa | "the bank first" is general knowledge
+- set 4 | varoitus-huijaussoitoista | q3 why_uk | Якщо гроші вже надіслано, спершу треба звернутися до банку, а потім до поліції. → Поліція радить покласти слухавку й самостійно подзвонити до енергокомпанії за номером зі старого рахунку. | "the bank first" is general knowledge
+- set 4 | kalatiskilla | segment 2 | kyllä siitä selvitään → kyllä te siitä selviätte | the customer will do the cooking
+- set 4 | kalatiskilla | segment 6 | kolme minuuttia molemmin puolin → kolme minuuttia kummaltakin puolelta | idiom for frying
+- set 4 | kalatiskilla | segment 7 | Kuulostaa mahdolliselta. → Siihen taidan pystyä. | calque-like; natural reply
+- set 4 | kalatiskilla | segment 8 | Reilu kilo riittää. → Reilu kilo fileetä riittää. | a kilo of whole fish would not feed six
+- set 4 | kalatiskilla | segment 10 | Ja jos lapsia on mukana, kermakastike on hyvä lisä. → Ja jos lapsia on mukana, tehkää lisäksi kermakastike. | brochure style; spoken advice
+- set 4 | kalatiskilla | q1 why_uk | Покупець думав про копченого лосося. Смажити судака порадила продавчиня. → Спершу в планах був копчений лосось. Смажити судака порадили вже біля прилавка, а про вершки йшлося лише як про соус. | gender of customer and assistant is not in the text; explains both traps
+- set 4 | kalatiskilla | q2 prompt_fi | Minkä virheen moni tekee, kun valmistaa kuhaa? → Kuinka paljon kalaa myyjä neuvoo ostamaan? | "cooks it too long" is general knowledge about fish
+- set 4 | kalatiskilla | q2 model_answer_fi | Paistaa sitä liian kauan. → Reilun kilon. | "cooks it too long" is general knowledge about fish
+- set 4 | kalatiskilla | q2 evidence_fi | Useimmat paistavat sitä liian kauan → Reilu kilo fileetä riittää. | "cooks it too long" is general knowledge about fish
+- set 4 | kalatiskilla | q2 why_uk | Судака часто смажать надто довго, і через це він стає сухим. → На шістьох вистачить трохи більше ніж кілограма філе. | "cooks it too long" is general knowledge about fish
+- set 4 | kalatiskilla | q3 statement_fi | Asiakas hakee kalan vasta seuraavana päivänä. → Asiakas lähtee kalatiskiltä ilman kalaa. | guessed blind ("vasta" pointed to true)
+- set 4 | kalatiskilla | q3 evidence_fi | Tulkaa huomenna ennen kahtatoista → älkää ostako sitä vielä tänään. Tulkaa huomenna ennen kahtatoista | guessed blind ("vasta" pointed to true)
+- set 4 | kalatiskilla | q3 why_uk | Продавчиня радить прийти завтра до полудня, щоб риба була свіжа. → Купувати сьогодні не радять: по свіжу рибу домовляються прийти завтра до полудня, тоді ж і заплатити. | guessed blind ("vasta" pointed to true)
+- set 4 | kalatiskilla | q4 wrong_fi | Heidän lapsensa eivät pidä kalasta. / He ovat pyytäneet kalaruokaa. → Heillä on pieniä lapsia mukanaan. / He eivät ole ennen syöneet kuhaa. | guessed blind; "have asked for fish" was not built from the text
+- set 4 | kalatiskilla | q4 why_uk | Дітей не буде, але тесть вибагливіший за будь-яку дитину. → Дітей не буде, але тесть вибагливіший за будь-яку дитину. Судаком гостей лише радять здивувати; чи їли вони його раніше, не сказано. | guessed blind; "have asked for fish" was not built from the text
+- set 5 | avoimet-ovet | segment 2 | koska siellä koneet ovat käynnissä → koska koneet ovat siellä käynnissä | word order
+- set 5 | avoimet-ovet | segment 4 | että meille tullaan suoraan peruskoulusta → että meille tullaan vain suoraan peruskoulusta | without "vain" the correction that follows does not contradict it
+- set 5 | avoimet-ovet | q1 prompt_fi | Mihin vieraat tarvitsevat oppaan? → Mitä rehtori kertoo kierroksista? | guessed blind (a workshop is the only place that needs a guide)
+- set 5 | avoimet-ovet | q1 key_fi | Puutöiden työsaliin → Ryhmien koko on rajoitettu. | guessed blind (a workshop is the only place that needs a guide)
+- set 5 | avoimet-ovet | q1 wrong_fi | Autoalan esittelyyn / Juhlasalin neuvontaan → Lähtöjä on kerran tunnissa. / Viimeinen päättyy kolmelta. | guessed blind (a workshop is the only place that needs a guide)
+- set 5 | avoimet-ovet | q1 evidence_fi | Puualan työsaliin pääsee vain kierroksen mukana → yhteen ryhmään mahtuu vain viisitoista vierasta | guessed blind (a workshop is the only place that needs a guide)
+- set 5 | avoimet-ovet | q1 why_uk | У майстерню з обробки дерева пускають лише з екскурсією, бо там працюють верстати. → В одну групу беруть лише п'ятнадцятьох. Екскурсії вирушають що пів години, а о третій остання починається, а не закінчується. | guessed blind (a workshop is the only place that needs a guide)
+- set 5 | avoimet-ovet | q2 prompt_fi | Mihin keiton syöjien antamat rahat käytetään? → Mihin keitosta saadut rahat käytetään? | heavy participle chain
+- set 5 | avoimet-ovet | q3 statement_fi | Koulussa opiskelee paljon aikuisia. → Noin kolmasosa opiskelijoista on yli kolmekymppisiä. | general knowledge and vague "paljon"
+- set 5 | avoimet-ovet | q3 why_uk | Кожному третьому студентові понад тридцять, тож це школа не лише для підлітків. → Понад тридцять років має кожен третій, тобто приблизно третина всіх, хто тут навчається. | general knowledge and vague "paljon"
+- set 5 | tunnin-liian-aikaisin | segment 1 | Aamuvuoron piti alkaa kuudelta. → Päivävuorohan alkaa kuudelta. | "Niin alkaakin" answers this form; coming in the evening to relieve Faris fits a twelve-hour day shift, not a morning shift
+- set 5 | tunnin-liian-aikaisin | segment 5 | Ja minä vielä pyöräilin niin kovaa kuin pystyin. Eikö puhelin vaihda aikaa itse? → Ja minä pelkäsin myöhästyväni ja pyöräilin niin kovaa kuin pystyin. Eikö puhelin siirry talviaikaan itsestään? | reason for the hurry was missing; "vaihtaa aikaa" is not idiomatic
+- set 5 | tunnin-liian-aikaisin | segment 6 | Vaihtaa kyllä. → Siirtyy kyllä. | agrees with the question
+- set 5 | tunnin-liian-aikaisin | segment 10 | että sinäkin pääset ajoissa pois → jotta sinäkin pääset aikaisemmin kotiin | he would get off before time, not "on time"
+- set 5 | tunnin-liian-aikaisin | q1 statement_fi | Faris ajoi töihin kaikessa rauhassa. → Faris tuli töihin autolla. | guessed blind; "ajoi" was unclear about the vehicle
+- set 5 | tunnin-liian-aikaisin | q1 evidence_fi | minä vielä pyöräilin niin kovaa kuin pystyin → pyöräilin niin kovaa kuin pystyin | guessed blind; "ajoi" was unclear about the vehicle
+- set 5 | tunnin-liian-aikaisin | q1 why_uk | Фаріс гадав, що запізнюється, і мчав на велосипеді щодуху. → Фаріс приїздить на велосипеді, ще й мчить щодуху, бо боїться запізнитися. | guessed blind; "ajoi" was unclear about the vehicle
+- set 5 | tunnin-liian-aikaisin | q2 prompt_fi | Mistä sekaannus johtui? → Mistä Farisin erehdys johtui? | guessed blind; "vanhaa kelloa" stood out; evidence "siihen minä luotin" showed nothing by itself
+- set 5 | tunnin-liian-aikaisin | q2 key_fi | Faris uskoi vanhaa kelloa. → Herätyskello oli väärässä. | guessed blind; "vanhaa kelloa" stood out; evidence "siihen minä luotin" showed nothing by itself
+- set 5 | tunnin-liian-aikaisin | q2 wrong_fi | Faris katsoi väärää työvuorolistaa. / Farisin puhelin oli rikki. → Puhelin näytti väärää aikaa. / Työvuoroa oli siirretty. | guessed blind; "vanhaa kelloa" stood out; evidence "siihen minä luotin" showed nothing by itself
+- set 5 | tunnin-liian-aikaisin | q2 evidence_fi | Aivan, siihen minä luotin. → sinähän heräät siihen isoisäsi vanhaan kelloon | guessed blind; "vanhaa kelloa" stood out; evidence "siihen minä luotin" showed nothing by itself
+- set 5 | tunnin-liian-aikaisin | q2 why_uk | Фаріс прокидається за дідусевим будильником, а той сам на зимовий час не переходить. З телефоном усе гаразд. → Фаріс прокидається за старим дідусевим годинником, а його на зимовий час не перевели. Телефон переходить сам, і початок зміни не міняли. | guessed blind; "vanhaa kelloa" stood out; evidence "siihen minä luotin" showed nothing by itself
+- set 5 | tunnin-liian-aikaisin | q4 why_uk | Фаріс починає зміну вже тепер, щоб Оуті пішла спати додому. Увечері вона прийде раніше, а не пізніше. → Фаріс береться до роботи вже тепер, щоб Оуті можна було піти спати додому. Увечері Оуті прийде раніше, а не пізніше. | no gender from a name
+
+## Набори 06–10
+
+Blind score (questions only, before the text): mc 12/15, tf 10/10. Missed mc: 7 announcement q2, 8 chat q4, 9 announcement q3.
+
+Format: set | unit | field | old → new | reason
+
+- 6 | announcement | q1 prompt_fi | Miksi yksi kehistä on muualla kuin piti? → Miksi yhden kehän paikka on vaihtunut? | guessed blind; "liukas" repeated the text; "lähellä autoja" implausible; "muualla kuin piti" clumsy
+- 6 | announcement | q1 key_fi | Kenttä on liukas. → Maa on siellä liian märkä. | guessed blind; "liukas" repeated the text; "lähellä autoja" implausible; "muualla kuin piti" clumsy
+- 6 | announcement | q1 wrong_fi | Kenttä on varattu pennuille. / Kenttä on liian lähellä autoja. → Siellä on liian kuuma. / Pennut tarvitsevat kentän itselleen. | guessed blind; "liukas" repeated the text; "lähellä autoja" implausible; "muualla kuin piti" clumsy
+- 6 | announcement | q1 why_uk | Уночі йшов дощ, на полі слизько, тому четвертий ринг перенесли в намет. → Уночі йшов дощ, земля на полі мокра й слизька, тому четвертий ринг перенесли в намет. Сонце пече в машині, а не на полі. Цуценята цього місця не займають. | matches the new item, names the traps, no inferred gender
+- 6 | announcement | q2 prompt_fi | Missä punainen pakettiauto on? → Missä kohdassa parkkipaikkaa punainen pakettiauto on? | "on the car park" was guessable; now only the heard detail answers
+- 6 | announcement | q2 model_answer_fi | Parkkipaikalla pääportin vieressä. → Pääportin vieressä. | "on the car park" was guessable; now only the heard detail answers
+- 6 | announcement | q2 why_uk | Власника червоного фургона просять підійти на стоянку біля головних воріт. → Червоний фургон стоїть на стоянці біля головних воріт, і власника просять негайно підійти. | matches the new item, names the traps, no inferred gender
+- 6 | announcement | q3 statement_fi | Pentuihin saa koskea ennen esitystä. → Pentuihin saa koskea koko iltapäivän, jos omistaja antaa luvan. | guessed blind; now plausible until the text is heard
+- 6 | announcement | q3 evidence_fi | Pentuja saa silittää vasta esityksen jälkeen → Pentuja saa silittää vasta esityksen jälkeen ja vain omistajan luvalla. | guessed blind; now plausible until the text is heard
+- 6 | announcement | q3 why_uk | Гладити цуценят дозволять лише після показу, і то якщо власник не проти. → Самого дозволу власника замало: гладити цуценят можна лише після показу. | matches the new item, names the traps, no inferred gender
+- 6 | chat | segment 11 | pyydetäänkö veljesi siirtämään → pyydetäänkö veljeäsi siirtämään | government: pyytää jotakuta tekemään
+- 6 | chat | q1 key_fi | Siitä tulee mieleen vastaanottohuone. → Siitä tulee mieleen ikävä paikka. | guessed blind: "vastaanottohuone" stood out as odd; wrong options implausible
+- 6 | chat | q1 wrong_fi | Siitä tulee huoneeseen liian pimeä. / Siitä on huonoja kokemuksia keittiöstä. → Hän on jo kyllästynyt siihen. / Se näytti huonolta keittiön seinissä. | guessed blind: "vastaanottohuone" stood out as odd; wrong options implausible
+- 6 | chat | q1 why_uk | Зелені стіни нагадують Йоелеві кабінет стоматолога. На кухні невдалий колір був інший. → Зелені стіни нагадують Йоелеві кабінет стоматолога. Набридли білі стіни, а на кухні невдалим вийшов рожевий колір. | matches the new item, names the traps, no inferred gender
+- 6 | chat | q2 statement_fi | Uutta väriä tulee vain osaan olohuoneesta. → Useimpia olohuoneen seiniä ei maalata. | guessed blind; and option "Seinän maalaaminen" in q4 hinted at it
+- 6 | chat | q2 why_uk | Йоель пропонує пофарбувати одну стіну, і Ноора погоджується. → Йоель пропонує пофарбувати лише одну стіну, навпроти вікна, і Ноора погоджується. Решта стін лишається як є. | matches the new item, names the traps, no inferred gender
+- 6 | chat | q4 wrong_fi | Seinän maalaaminen / Hyllyn siirtäminen → Maalin levittäminen / Veljelle soittaminen | guessed blind; "Seinän" gave away the true/false; options now of one kind
+- 6 | chat | q4 why_uk | Фарбує Йоель, полицю попросять пересунути його брата, а Ноора накриває підлогу. → Фарбує Йоель, братові теж телефонує Йоель, а Ноора накриває підлогу, бо ще болить спина. | matches the new item, names the traps, no inferred gender
+- 7 | announcement | segment 2 | isoon ruokatelttaan → isoon ruokahalliin | fact: a tent is no shelter in a thunderstorm, no organiser would send people there
+- 7 | announcement | segment 2 | Teltassa on tarjolla → Hallissa on tarjolla | follows from the previous change
+- 7 | announcement | q1 statement_fi | Yleisö voi odottaa ukkosen menevän ohi autossaan. → Ukkosen uskotaan kestävän vain vähän aikaa. | guessed blind and answerable by general knowledge (a car is safe in a thunderstorm)
+- 7 | announcement | q1 evidence_fi | Siirtykää rauhallisesti isoon ruokatelttaan tai omaan autoon. → Ennusteen mukaan se menee nopeasti ohi | guessed blind and answerable by general knowledge (a car is safe in a thunderstorm)
+- 7 | announcement | q1 why_uk | Перечекати грозу радять у великому наметі або у власній машині, але не під деревами. → За прогнозом гроза швидко мине, тому їхати додому ще не треба. | matches the new item, names the traps, no inferred gender
+- 7 | announcement | q2 why_uk | Танцювальний гурт виступить завтра. Після перерви першою вийде співачка, а скасовано лише концерти на малій сцені. → Танцювальний гурт виступить завтра. Після перерви концерт почне Елсі Аалто, а скасовано лише виступи на малій сцені. | matches the new item, names the traps, no inferred gender
+- 7 | announcement | q3 prompt_fi | Mistä saa rahat takaisin pienen lavan lipusta? → Mihin päivään mennessä pienen lavan lipusta saa rahat takaisin? | "from the ticket office" is general knowledge; the deadline is not
+- 7 | announcement | q3 model_answer_fi | Lipunmyynnistä. → Sunnuntaihin mennessä. | "from the ticket office" is general knowledge; the deadline is not
+- 7 | announcement | q3 why_uk | Концерти на малій сцені скасовано, гроші повертають у касі до неділі. → Концерти на малій сцені скасовано. Гроші за квитки повертає каса, але прийти треба не пізніше неділі. | matches the new item, names the traps, no inferred gender
+- 7 | chat | segment 8 | Jännittää niin, että en nukkunut yhtään. → Jännittää niin paljon, etten nukkunut yhtään. | more idiomatic
+- 7 | chat | segment 10 | saada korttinne → saada käyntikorttinne | "kortti" alone is a payment card in a taxi
+- 7 | chat | segment 10 | eikä silloin kulje enää busseja → eikä silloin enää kulje busseja | word order
+- 7 | chat | q2 key_fi | Hän aikoo illalla kuunnella tytärtään. → Hänellä on illalla muuta menoa. | guessed blind: the daughter was too specific, the wrong options generic
+- 7 | chat | q2 wrong_fi | Hän on väsynyt tekemään yötöitä. / Hän auttaa sairastunutta työkaveria. → Hän ei enää jaksa ajaa öisin. / Naapuri pyysi häntä vaihtamaan vuoroa. | guessed blind: the daughter was too specific, the wrong options generic
+- 7 | chat | q2 why_uk | Увечері в доньки концерт, тому водій помінявся змінами. Зазвичай робота в нього нічна, і він на неї не скаржиться. → Увечері в доньки концерт, тому зміну довелося поміняти. Від нічної роботи водій не відмовляється: у п'ятницю знову нічна зміна. Сусідів згадано лише через барабани. | matches the new item, names the traps, no inferred gender
+- 7 | chat | q3 statement_fi | Asiakas on nukkunut hyvin ennen matkaa. → Asiakas on lähdössä lomalle. | guessed blind; a trip to the airport suggests a holiday, so the text is now needed
+- 7 | chat | q3 evidence_fi | Jännittää niin, että en nukkunut yhtään. → En, menen Ouluun puhumaan seminaarissa. | guessed blind; a trip to the airport suggests a holiday, so the text is now needed
+- 7 | chat | q3 why_uk | Пасажирка так хвилюється перед виступом, що зовсім не спала. → Це не відпустка: мета поїздки — виступ на семінарі в Оулу. | matches the new item, names the traps, no inferred gender
+- 7 | chat | q4 prompt_fi | Mitä varten asiakas pyytää kuljettajan kortin? → Miksi asiakas haluaa taksin myös perjantaina? | guessed blind: a taxi card is obviously for a ride; new angle on the same turn
+- 7 | chat | q4 key_fi | Kotimatkaa varten → Bussiliikenne on silloin jo loppunut. | guessed blind: a taxi card is obviously for a ride; new angle on the same turn
+- 7 | chat | q4 wrong_fi | Kuittia varten / Seminaarin muita vieraita varten → Hän on matkan jälkeen liian väsynyt. / Hänellä on silloin kova kiire kotiin. | guessed blind: a taxi card is obviously for a ride; new angle on the same turn
+- 7 | chat | q4 evidence_fi | Palaan perjantaina myöhään illalla → eikä silloin enää kulje busseja | guessed blind: a taxi card is obviously for a ride; new angle on the same turn
+- 7 | chat | q4 why_uk | У п'ятницю пізно ввечері автобусів уже не буде, тож пасажирці знадобиться таксі додому. → У п'ятницю пізно ввечері автобуси вже не ходять. Поспіх і безсонна ніч стосуються сьогоднішнього ранку, а не повернення. | matches the new item, names the traps, no inferred gender
+- 8 | announcement | segment 2 | Aikaa ei tarvitse varata, mutta heti työpäivän jälkeen meillä on pitkä jono. Rauhallisinta on kahden ja kolmen välillä. → Rauhallisinta on kahden ja kolmen välillä, mutta heti työpäivän jälkeen meillä on pitkä jono. Aikaa ei tarvitse varata. | order of the text follows the new q2
+- 8 | announcement | q1 key_fi | Kahden jälkeen → Pian kahden jälkeen | guessed blind; clock times without context made the key stand out
+- 8 | announcement | q1 wrong_fi | Kahdeltatoista / Viiden jälkeen → Heti avaamisen jälkeen / Ennen sulkemista | guessed blind; clock times without context made the key stand out
+- 8 | announcement | q1 evidence_fi | Rauhallisinta on kahden ja kolmen välillä. → Rauhallisinta on kahden ja kolmen välillä | guessed blind; clock times without context made the key stand out
+- 8 | announcement | q1 why_uk | Найспокійніше між другою й третьою. Після робочого дня черга довга. → Найспокійніше між другою й третьою. Після робочого дня черга довга, а про час одразу після відкриття нічого не сказано. | matches the new item, names the traps, no inferred gender
+- 8 | announcement | q2 statement_fi | Ennen verenluovutusta pitää olla syömättä. → Luovuttajan pitää varata aika etukäteen. | guessed blind and general knowledge (eat before donating)
+- 8 | announcement | q2 evidence_fi | Muista myös syödä ja juoda hyvin ennen kuin tulet. → Aikaa ei tarvitse varata. | guessed blind and general knowledge (eat before donating)
+- 8 | announcement | q2 why_uk | Навпаки: перед тим, як здавати кров, треба добре поїсти й попити. → Записуватися наперед не треба, можна просто прийти. | matches the new item, names the traps, no inferred gender
+- 8 | announcement | q3 prompt_fi | Kuinka paljon aikaa käyntiin kannattaa varata? → Kuinka kauan koko käynti kestää? | "varata aikaa" would clash with the new q2
+- 8 | announcement | q3 model_answer_fi | Tunti. → Noin tunnin. | "varata aikaa" would clash with the new q2
+- 8 | announcement | q3 why_uk | Саме здавання крові триває десять хвилин, але разом з анкетою, розмовою й кавою потрібна година. → Сама здача крові триває близько десяти хвилин, але разом з анкетою, розмовою й кавою потрібна година. | matches the new item, names the traps, no inferred gender
+- 8 | chat | segment 6 |  No, ei vieläkään. Sitten en tiedä. →  | read aloud without a pause, the result came before the listener could do it
+- 8 | chat | segment 7 | Pitäisikö soittaa huoltoon? → Napsahti, mutta ei tämä toimi vieläkään. Pitäisikö soittaa huoltoon? | the person at the printer reports the result
+- 8 | chat | segment 8 | Sieltä tulee joku → En tiedä. Sieltä tulee joku | keeps the reaction moved from segment 6
+- 8 | chat | segment 11 | Pelastit minun päiväni! → Pelastit päiväni! | the pronoun is superfluous
+- 8 | chat | segment 12 | uusi tulostin → uutta tulostinta | government: pyytää jotakin
+- 8 | chat | q1 statement_fi | Tulostimen näytössä on väärää tietoa. → Kokoukseen on aikaa alle puoli tuntia. | guessed blind; "wrong information" was arguable, a hidden jam is not ruled out
+- 8 | chat | q1 evidence_fi | Mutta avasin jokaisen luukun, eikä siellä ole mitään. → kokoukseen, joka alkaa vartin päästä | guessed blind; "wrong information" was arguable, a hidden jam is not ruled out
+- 8 | chat | q1 why_uk | На екрані написано, що застряг папір, але Веера відкрила всі дверцята й нічого не знайшла. → Нарада починається за чверть години, тобто менш ніж за пів години. | matches the new item, names the traps, no inferred gender
+- 8 | chat | q2 key_fi | Yksi osa oli huonosti kiinni. → Värikasetti ei ollut kunnolla kiinni. | guessed blind: the vague "yksi osa" stood out; paper thickness is not in the text
+- 8 | chat | q2 wrong_fi | Väri oli päässyt loppumaan. / Paperi oli liian paksua. → Värikasetti oli tyhjentynyt. / Yksi luukuista ei mennyt kunnolla kiinni. | guessed blind: the vague "yksi osa" stood out; paper thickness is not in the text
+- 8 | chat | q2 why_uk | У понеділок погано стояв картридж. Фарба не закінчувалася. → У понеділок картридж стояв нещільно, порожнім його ніхто не називає. Дверцята згадано лише тому, що за ними шукали застряглий папір. | matches the new item, names the traps, no inferred gender
+- 8 | chat | q3 model_answer_fi | Alakerrassa henkilöstöosaston koneella. → Alakerrassa, henkilöstöosaston koneella. | comma: the second part specifies the first
+- 8 | chat | q4 prompt_fi | Minkä vuoksi Mikael voi käyttää toisen osaston tulostinta? → Miksi Mikael uskoo, että Pirkko suostuu? | the prompt ("toisen osaston tulostin") gave away q3; previous work there is not in the text
+- 8 | chat | q4 wrong_fi | Hän on kysynyt luvan pomolta. / Hän on ennen työskennellyt siellä. → Pomo on antanut siihen luvan. / Hän tarvitsee vain muutaman paperin. | the prompt ("toisen osaston tulostin") gave away q3; previous work there is not in the text
+- 8 | chat | q4 why_uk | Піркко завдячує Мікаелеві за колишню допомогу. Дозволу в керівника ніхто не питав. → Піркко має віддячити Мікаелеві за давню послугу. Керівника згадано лише через новий принтер, а кількість примірників ні на що не впливає. | matches the new item, names the traps, no inferred gender
+- 9 | announcement | segment 2 | Lasten mäki on → Lasten hiihtokoulu on | a slope cannot be moved to another slope, a ski school can
+- 9 | announcement | q1 prompt_fi | Miksi yksi hisseistä on suljettu? → Mihin kellonaikaan asti ylin hissi on ainakin suljettu? | wind is a general-knowledge answer, and the text gave two causes (frost and wind)
+- 9 | announcement | q1 model_answer_fi | Kovan tuulen takia. → Puoleenpäivään. | wind is a general-knowledge answer, and the text gave two causes (frost and wind)
+- 9 | announcement | q1 evidence_fi | Huipulla on kaksitoista astetta pakkasta, ja siellä tuulee kovaa. → Siksi ylin tuolihissi on kiinni ainakin puoleenpäivään. | wind is a general-knowledge answer, and the text gave two causes (frost and wind)
+- 9 | announcement | q1 why_uk | Найвищий підйомник стоїть через сильний вітер на вершині. → Через сильний вітер на вершині найвищий підйомник не працюватиме щонайменше до полудня. | matches the new item, names the traps, no inferred gender
+- 9 | announcement | q2 statement_fi | Eilen vuokratut sukset voi vaihtaa toisiin ilmaiseksi. → Viisitoistavuotias joutuu maksamaan kypärästä. | guessed blind; now needs an inference from the age limit
+- 9 | announcement | q2 evidence_fi | vaihto ei maksa mitään → Kypärästä maksetaan erikseen, paitsi jos laskija on alle kaksitoistavuotias. | guessed blind; now needs an inference from the age limit
+- 9 | announcement | q2 why_uk | Лижі, взяті напрокат учора, міняють на довші чи коротші без доплати. Окремо платять лише за шолом. → Безкоштовний шолом отримують лише діти до дванадцяти років, тож у п'ятнадцять за нього платять. | matches the new item, names the traps, no inferred gender
+- 9 | announcement | q3 why_uk | Спускатися зі смолоскипами може той, хто записався до п'ятої. Вік згадано лише про шоломи. → Спускатися зі смолоскипами може той, хто запишеться в довідковій до п'ятої. Вік згадано лише щодо шоломів, а змагання — щодо місця дитячої лижної школи. | matches the new item, names the traps, no inferred gender
+- 9 | chat | segment 7 | kuka ehtii ensin loppuun → kuka ehtii ensimmäisenä loppuun | clearer and more idiomatic for a competition
+- 9 | chat | segment 9 | voin antaa heille kerran → voin antaa luokalle kerran | "heille" had no clear reference
+- 9 | chat | q1 prompt_fi | Mitä opettaja kertoo Leon käytöksestä? → Mitä opettaja sanoo Leosta? | guessed blind: one good trait among bad ones; wrong options now come from the text
+- 9 | chat | q1 wrong_fi | Hän häiritsee opetusta. / Hän viihtyy yksin. → Hän on hyvä matematiikassa. / Hän ei pidä kirjoista. | guessed blind: one good trait among bad ones; wrong options now come from the text
+- 9 | chat | q1 why_uk | Лео завжди допомагає іншим. Клопіт лише в тому, що зранку він дуже втомлений. → Лео завжди допомагає іншим. На математиці він заснув, а про байдужість до книжок говорять удома, не в школі. | matches the new item, names the traps, no inferred gender
+- 9 | chat | q2 evidence_fi | En epäillytkään pelejä. → hän lukee yöllä peiton alla, taskulampun kanssa | the reading decides the item, not the remark about games
+- 9 | chat | q2 why_uk | Лео вночі читає під ковдрою з ліхтариком, а гратися ввечері йому не дозволяють. → Лео вночі читає під ковдрою з ліхтариком, а гратися ввечері йому вже не дозволяють. | matches the new item, names the traps, no inferred gender
+- 9 | chat | q3 model_answer_fi | Siinä, kuka lukee kirjasarjan ensin loppuun. → Siinä, kuka lukee kirjasarjan ensimmäisenä loppuun. | follows segment 7
+- 9 | chat | q3 evidence_fi | He kilpailevat siitä, kuka ehtii ensin loppuun. → He kilpailevat siitä, kuka ehtii ensimmäisenä loppuun. | follows segment 7
+- 9 | chat | q4 prompt_fi | Mitä opettaja pyytää isältä lopuksi? → Mitä opettaja pyytää lopuksi tekemään? | guessed blind: the key was an odd negative; the text never says the parent is the father; the torch and reading together hinted at q2
+- 9 | chat | q4 key_fi | Olemaan mainitsematta opettajaa → Pitämään keskustelun salassa | guessed blind: the key was an odd negative; the text never says the parent is the father; the torch and reading together hinted at q2
+- 9 | chat | q4 wrong_fi | Ottamaan taskulampun pois / Lukemaan yhdessä pojan kanssa → Ottamaan lampun pois yöksi / Lähettämään pojan ajoissa nukkumaan | guessed blind: the key was an odd negative; the text never says the parent is the father; the torch and reading together hinted at q2
+- 9 | chat | q4 why_uk | Учителька не хоче втратити довіру Лео, тому просить не казати, звідки батько про це знає. Ліхтарик забрати вирішив він сам. → Лео не має дізнатися, звідки вдома знають про його читання, щоб не втратив довіри. Забрати ліхтарик вирішили вдома самі, а спати він і так лягає о дев'ятій. | matches the new item, names the traps, no inferred gender
+- 10 | announcement | segment 1 | alkaa vasta kello kolme, mutta edelleen sinisellä lavalla. → alkaa vasta kello kolme. Paikka on edelleen sininen lava. | "alkaa edelleen sinisellä lavalla" was a clumsy combination
+- 10 | announcement | q1 prompt_fi | Mikä Aaro Lindin haastattelussa on muuttunut? → Mitä Aaro Lindin haastattelusta kerrotaan? | guessed blind: a delay is the usual change; full statements built from the text
+- 10 | announcement | q1 key_fi | Kellonaika → Se alkaa suunniteltua myöhemmin. | guessed blind: a delay is the usual change; full statements built from the text
+- 10 | announcement | q1 wrong_fi | Paikka / Haastattelija → Se on siirretty toiselle lavalle. / Siinä on mukana myös kääntäjä. | guessed blind: a delay is the usual change; full statements built from the text
+- 10 | announcement | q1 why_uk | Письменник запізнюється, тож інтерв'ю почнеться о третій, але на тій самій синій сцені. → Потяг затримався, тож інтерв'ю почнеться аж о третій. Сцена та сама, синя, а розповідь про переклад — окремий виступ перед інтерв'ю. | matches the new item, names the traps, no inferred gender
+- 10 | announcement | q2 statement_fi | Omia kirjoja voi myydä messuilla enintään kymmenen. → Kävijät voivat myydä messuilla omia kirjojaan. | guessed blind; visitors selling at a fair is not self-evident
+- 10 | announcement | q2 evidence_fi | Tuokaa korkeintaan kymmenen kirjaa. → Vanhojen kirjojen osasto ostaa tänään myös teidän kirjojanne. | guessed blind; visitors selling at a fair is not self-evident
+- 10 | announcement | q2 why_uk | Відділ старих книжок купує в однієї людини щонайбільше десять книжок. → Відділ старих книжок купує книжки й у відвідувачів, щонайбільше десять. Не беруть лише енциклопедій. | matches the new item, names the traps, no inferred gender
+- 10 | announcement | q3 why_uk | Останню годину вхід безкоштовний. → Вхід безкоштовний протягом останньої години роботи ярмарку. | matches the new item, names the traps, no inferred gender
+- 10 | chat | q1 prompt_fi | Mistä Helmi kuulee nyt ensimmäisen kerran? → Mikä tieto on Helmille uusi? | guessed blind; "Samulin lapusta" was defensible, because Helmi also first hears who wrote the note
+- 10 | chat | q1 key_fi | Kellarin rotista → Kellarissa on liikkunut rottia. | guessed blind; "Samulin lapusta" was defensible, because Helmi also first hears who wrote the note
+- 10 | chat | q1 wrong_fi | Samulin lapusta / Ruokinnan kiellosta → Lintujen ruokkiminen aiotaan kieltää. / Taululla on lappu linnuista. | guessed blind; "Samulin lapusta" was defensible, because Helmi also first hears who wrote the note
+- 10 | chat | q1 why_uk | Оголошення про заборону Гельмі вже бачила, а про щурів у підвалі їй ніхто не казав. → Про щурів у підвалі Гельмі чує вперше. Оголошення на дошці й намір заборонити годівлю вже відомі. | matches the new item, names the traps, no inferred gender
+- 10 | chat | q4 key_fi | Rakentaa laudan alle tarjottimen → Valmistaa alustan laudan alle | guessed blind; q3 ruled out "Siirtää laudan"; "rakentaa tarjotin" unidiomatic
+- 10 | chat | q4 wrong_fi | Siirtää laudan kauemmas ovesta / Hankkia linnuille talipalloja → Kerätä siemenet maasta joka ilta / Hankkia linnuille talipalloja | guessed blind; q3 ruled out "Siirtää laudan"; "rakentaa tarjotin" unidiomatic
+- 10 | chat | q4 why_uk | Годівниця лишається на місці, а Самулі змайструє під неї велику тацю. Кульки з жиром пропонувала Гельмі. → Самулі змайструє під годівницю велику тацю. Щовечора спорожняти її обіцяє Гельмі, і кульки з жиром — теж думка Гельмі. | matches the new item, names the traps, no inferred gender
+
+Total: 105 changes.

@@ -536,7 +536,7 @@ function ExamSetup({ error, repository, onStart, onHome, instructions, onInstruc
         <summary><strong>Налаштувати самостійно</strong> <span className="muted">· набір, частини, час, правила</span></summary>
       <fieldset className="choices-set set-list">
         <legend>Набір завдань</legend>
-        {([["mini", "Короткі набори", "по одному тексту, запису й завданню на навичку"], ["large", "Середні набори", "усі 13 типів завдань"], ["full", "Повні набори", "61 запитання до текстів і записів, усі 13 типів завдань"]] as const).map(([size, name, note]) => {
+        {([["mini", "Короткі набори", "по одному тексту, запису й завданню на навичку"], ["large", "Середні набори", "усі 13 типів завдань"], ["full", "Повні набори", "68 запитань до текстів і записів, усі 13 типів завдань"]] as const).map(([size, name, note]) => {
           const sets = examBlueprints.filter(b => setSizeOf(b.id) === size);
           const mine = setSizeOf(blueprint) === size;
           return sets.length > 0 && <details key={size} className="set-group" data-size={size} open={isOpen(size)}

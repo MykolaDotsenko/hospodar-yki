@@ -1,5 +1,5 @@
 /**
- * The three ready formats of «Симуляція YKI» (EXAM-PILLAR-01/04, TZ-EXAM-07/13/14): a full one (61 questions on texts and
+ * The three ready formats of «Симуляція YKI» (EXAM-PILLAR-01/04, TZ-EXAM-07/13/14): a full one (68 questions on texts and
  * recordings; an hour to read, an hour to write and 45 minutes to listen, as the official practice tests say of the real test), a middle one with the same kinds of task and its own times, and a short
  * one (a mini set, no clock). Which tasks: a set of that size the learner has not seen
  * for these parts; when none is left, the one seen longest ago, and the screen says that it is a repeat.

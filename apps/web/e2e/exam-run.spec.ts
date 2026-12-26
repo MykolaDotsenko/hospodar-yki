@@ -81,10 +81,10 @@ test.beforeEach(async ({ page }) => {
   await page.clock.install();
 });
 
-test("a full simulation like the test day, from the first text to the results: 33 questions on eight texts in an hour, three texts to write in an hour with their least words and a word counter, 28 questions on six recordings in 45 minutes — each started by the learner, heard whole and then in parts — the speaking part with the name at its start and end, two conversations, situations that are also heard and an opinion on one of two topics; the time can be hidden, a closed part stays closed, no key before the end, two points of 61 for two right answers", async ({ page }) => {
+test("a full simulation like the test day, from the first text to the results: 33 questions on eight texts in an hour, three texts to write in an hour with their least words and a word counter, 35 questions on eight recordings in 45 minutes — each started by the learner, heard whole and then in parts — the speaking part with the name at its start and end, two conversations, situations that are also heard and an opinion on one of two topics; the time can be hidden, a closed part stays closed, no key before the end, two points of 61 for two right answers", async ({ page }) => {
   test.setTimeout(240_000);
   const reading = set.reading.flatMap(u => u.questions), heard = set.listening.flatMap(u => u.questions);
-  expect([set.reading.length, reading.length, heard.length]).toEqual([8, 33, 28]);
+  expect([set.reading.length, reading.length, heard.length]).toEqual([8, 33, 35]);
   await open(page);
   await part(page, "Tekstin ymmärtäminen");
   await expect(page.getByTestId("run-intro")).toContainText("33 tehtävää · 60 minuuttia");
@@ -130,7 +130,7 @@ test("a full simulation like the test day, from the first text to the results: 3
   await end.getByRole("button", { name: "Lopeta osa" }).click();
 
   await part(page, "Puheen ymmärtäminen");
-  await expect(page.getByTestId("run-intro")).toContainText("28 tehtävää · 45 minuuttia");
+  await expect(page.getByTestId("run-intro")).toContainText("35 tehtävää · 45 minuuttia");
   await start(page);
   await expect(page.getByTestId("part-time")).toHaveText(/45:00|44:5\d/);
   let first = 1, inParts = 0;
@@ -149,9 +149,9 @@ test("a full simulation like the test day, from the first text to the results: 3
     else expect(said).toHaveLength(2);                                                             // a recording that cannot be cut honestly: twice whole
     await expect(page.getByRole("button", { name: /Käynnistä äänite|Jatka äänitettä|Pysäytä äänite/ })).toHaveCount(0);   // heard: it cannot be started again
     first += unit.questions.length;
-    if (i < 5) await press(page, "Seuraava");
+    if (i < set.listening.length - 1) await press(page, "Seuraava");
   }
-  expect(inParts).toBeGreaterThanOrEqual(4);
+  expect(inParts).toBeGreaterThanOrEqual(6);
   await page.locator(".run-pages button").first().click();                                         // back to the first recording: its answer stays, the recording stays used
   await expect(page.locator(".choices-set input:checked")).toHaveCount(1);
   await expect(page.getByTestId("run-now")).toContainText("Äänite on kuunneltu.");

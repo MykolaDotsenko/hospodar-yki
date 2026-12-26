@@ -7,7 +7,7 @@
   "not_official_yki": true,
   "exact_digital_format_verified": false,
   "human_cefr_calibrated": false,
-  "scope_warning": "Original practice set. Task families follow research/yki/yki-official-patterns-v2.json; the number of items (61 on texts and recordings: the reading part has eight texts and 33 items, the speaking part two conversations of six turns, as seen in the practice test of the Finnish National Agency for Education; the listening part is this app's own six recordings), timing and screen behaviour are this app's own choice, not verified facts about the 2027 digital exam. \"aimed_at\" is the level the author wrote for, not a measured difficulty. Listening uses one synthetic voice in two variants. Open answers, writing and speaking are never scored; model answers are examples for after the attempt.",
+  "scope_warning": "Original practice set. Task families follow research/yki/yki-official-patterns-v2.json; the number of items (68 on texts and recordings: the reading part has eight texts and 33 items, the speaking part two conversations of six turns, as seen in the practice test of the Finnish National Agency for Education; the listening part has eight recordings, as seen there, with 35 items of this app's own), timing and screen behaviour are this app's own choice, not verified facts about the 2027 digital exam. \"aimed_at\" is the level the author wrote for, not a measured difficulty. Listening uses one synthetic voice in two variants. Open answers, writing and speaking are never scored; model answers are examples for after the attempt.",
   "exam_only": "No LEARN module may load this file: an item here is first seen in an exam attempt.",
   "audio": {
     "human": false,
@@ -556,6 +556,67 @@
       }
     },
     {
+      "id": "full04-l-varoitus-huijaussoitoista",
+      "title_fi": "Varoitus huijaussoitoista",
+      "aimed_at": "B1",
+      "genre": "announcement",
+      "path": "assets/audio/exam/b1/full04-l-varoitus-huijaussoitoista.ogg",
+      "synthetic_audio": true,
+      "speaker": "Piper Harri (low), one synthetic voice; a second speaker is the same voice made higher",
+      "speakers": [
+        "B",
+        "B",
+        "B",
+        "B"
+      ],
+      "segments_fi": [
+        "Kuuntelet paikallisradiota. Poliisi varoittaa uusista huijaussoitoista, joita on tullut tällä viikolla erityisesti pienyrittäjille.",
+        "Soittaja kertoo olevansa sähköyhtiöstä ja puhuu hyvää suomea. Hän sanoo, että lasku on maksamatta ja että sähköt katkaistaan tunnin kuluttua, jos rahaa ei siirretä heti. Soittoja on tullut eri numeroista, myös kotimaisista.",
+        "Satamakadulla toimivan kahvilan omistaja menetti näin yli tuhat euroa. Puhelu tuli kiireisimpään lounasaikaan, eikä hän ehtinyt miettiä asiaa.",
+        "Poliisi neuvoo lopettamaan puhelun ja soittamaan itse sähköyhtiöön siihen numeroon, joka on vanhassa laskussa. Jos olet jo maksanut, ota ensin yhteyttä pankkiin ja vasta sitten poliisiin."
+      ],
+      "questions": [
+        {
+          "id": "full04-l-varoitus-huijaussoitoista-q1",
+          "type": "single_choice",
+          "prompt_fi": "Keille huijaussoittoja on tullut eniten?",
+          "options_fi": [
+            "Iäkkäille yksinasuville",
+            "Sähkölaskunsa maksamatta jättäneille",
+            "Pienyritysten omistajille"
+          ],
+          "correct_index": 2,
+          "evidence_fi": "joita on tullut tällä viikolla erityisesti pienyrittäjille",
+          "why_uk": "Цього тижня дзвонять насамперед малим підприємцям. Про літніх людей не йдеться, а несплачений рахунок шахраї вигадують."
+        },
+        {
+          "id": "full04-l-varoitus-huijaussoitoista-q2",
+          "type": "true_false",
+          "statement_fi": "Huijari puhuu huonoa suomea.",
+          "answer": false,
+          "evidence_fi": "Soittaja kertoo olevansa sähköyhtiöstä ja puhuu hyvää suomea.",
+          "why_uk": "Шахрай добре говорить фінською, тож за мовою його не впізнати."
+        },
+        {
+          "id": "full04-l-varoitus-huijaussoitoista-q3",
+          "type": "open",
+          "prompt_fi": "Mistä sähköyhtiön oikean numeron voi tarkistaa?",
+          "model_answer_fi": "Vanhasta laskusta.",
+          "evidence_fi": "soittamaan itse sähköyhtiöön siihen numeroon, joka on vanhassa laskussa",
+          "why_uk": "Поліція радить покласти слухавку й самостійно подзвонити до енергокомпанії за номером зі старого рахунку."
+        }
+      ],
+      "duration_seconds": 49.12,
+      "bytes": 233858,
+      "sha256": "4e7862312d8065a9c56c7f65f4b1e9807b17ecac9609b9c57aa914aa310cacab",
+      "script_sha256": "170dc2cd7ea259fa5cdc5548b59e67854c05b26dd46545cfb9c324c4b10c8f4d",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-kuuntelu",
+        "content_hash": "sha256:1d4933d8c6a8b8d3eb00b2b4c0f50b4659711a927d0cd60fdbdf930f9a92afd5"
+      }
+    },
+    {
       "id": "full04-l-sohvan-toimitus",
       "title_fi": "Sohva jäi tulematta",
       "aimed_at": "B1",
@@ -744,6 +805,94 @@
         "schema": "hospodar-editor-check-v1",
         "round": "2026-12-24-taysi",
         "content_hash": "sha256:cc2b5e03cacf68d8a11e7988963c21eb3c16323014a3d8eded75cd65122f65f8"
+      }
+    },
+    {
+      "id": "full04-l-kalatiskilla",
+      "title_fi": "Kalatiskillä",
+      "aimed_at": "B1",
+      "genre": "chat",
+      "path": "assets/audio/exam/b1/full04-l-kalatiskilla.ogg",
+      "synthetic_audio": true,
+      "speaker": "Piper Harri (low), one synthetic voice; a second speaker is the same voice made higher",
+      "speakers": [
+        "A",
+        "B",
+        "A",
+        "B",
+        "A",
+        "B",
+        "A",
+        "B",
+        "A",
+        "B",
+        "A"
+      ],
+      "segments_fi": [
+        "Päivää. Tarvitsisin huomiseksi kalaa kuudelle hengelle. En vain ole koskaan valmistanut kalaa itse.",
+        "Ei hätää, kyllä te siitä selviätte. Onko teillä juhlat?",
+        "Vaimoni vanhemmat tulevat käymään. Ajattelin savulohta, siinä ei voi epäonnistua.",
+        "Ei voikaan. Mutta jos haluatte yllättää heidät, tehkää kuhaa. Otan ruodot valmiiksi pois.",
+        "Eikö kuhan paistaminen ole vaikeaa?",
+        "Päinvastoin. Voita pannulle ja kolme minuuttia kummaltakin puolelta. Useimmat paistavat sitä liian kauan, ja siksi se kuivuu.",
+        "Siihen taidan pystyä. Paljonko sitä tarvitaan?",
+        "Reilu kilo fileetä riittää. Mutta älkää ostako sitä vielä tänään. Tulkaa huomenna ennen kahtatoista, niin saatte aamulla pyydettyä.",
+        "Hyvä on. Maksanko nyt vai huomenna?",
+        "Huomenna. Jättäkää vain nimenne. Ja jos lapsia on mukana, tehkää lisäksi kermakastike.",
+        "Lapsia ei tule, mutta appeni on vaativampi kuin yksikään lapsi."
+      ],
+      "questions": [
+        {
+          "id": "full04-l-kalatiskilla-q1",
+          "type": "single_choice",
+          "prompt_fi": "Mitä asiakas oli suunnitellut tarjoavansa?",
+          "options_fi": [
+            "Savustettua kalaa",
+            "Paistettua kalaa",
+            "Kermaista kalakeittoa"
+          ],
+          "correct_index": 0,
+          "evidence_fi": "Ajattelin savulohta, siinä ei voi epäonnistua.",
+          "why_uk": "Спершу в планах був копчений лосось. Смажити судака порадили вже біля прилавка, а про вершки йшлося лише як про соус."
+        },
+        {
+          "id": "full04-l-kalatiskilla-q2",
+          "type": "open",
+          "prompt_fi": "Kuinka paljon kalaa myyjä neuvoo ostamaan?",
+          "model_answer_fi": "Reilun kilon.",
+          "evidence_fi": "Reilu kilo fileetä riittää.",
+          "why_uk": "На шістьох треба трохи більше ніж кілограм філе."
+        },
+        {
+          "id": "full04-l-kalatiskilla-q3",
+          "type": "true_false",
+          "statement_fi": "Asiakas lähtee kalatiskiltä ilman kalaa.",
+          "answer": true,
+          "evidence_fi": "älkää ostako sitä vielä tänään. Tulkaa huomenna ennen kahtatoista",
+          "why_uk": "Купувати сьогодні не радять: по свіжу рибу домовляються прийти завтра до полудня, тоді ж і заплатити."
+        },
+        {
+          "id": "full04-l-kalatiskilla-q4",
+          "type": "single_choice",
+          "prompt_fi": "Mitä asiakas sanoo vieraistaan?",
+          "options_fi": [
+            "Heillä on pieniä lapsia mukanaan.",
+            "Yhtä heistä on vaikea miellyttää.",
+            "He eivät ole ennen syöneet kuhaa."
+          ],
+          "correct_index": 1,
+          "evidence_fi": "appeni on vaativampi kuin yksikään lapsi",
+          "why_uk": "Дітей не буде, але тесть вибагливіший за будь-яку дитину. Судаком гостей лише радять здивувати; чи їли вони його раніше, не сказано."
+        }
+      ],
+      "duration_seconds": 67.75,
+      "bytes": 314640,
+      "sha256": "4baca9ec929dc99123ef3aa75fc890a6e4b0867120293545743425bb928936c4",
+      "script_sha256": "ea3cf06cb97bbe208f333ef00d46112d279970ce18ffac90dba74f752732ba20",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-kuuntelu",
+        "content_hash": "sha256:0e7ccbbf1e79f458f0d2cf9a8f89f27535fd16129c08d46b6bfc06d82454ec90"
       }
     },
     {

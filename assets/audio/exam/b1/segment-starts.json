@@ -172,6 +172,16 @@
         46.37
       ]
     },
+    "full01-l-luistelureitin-tiedote": {
+      "audio_sha256": "528d9940be27731901b0371ede5f570e23f083441a9b1ae2b6324e2b6cbd558a",
+      "script_sha256": "0bbf37b31dbf7595e65c65e6da16557c95745c4189dcfe47c2fd2740938d245a",
+      "starts": [
+        0.0,
+        8.8,
+        24.97,
+        37.82
+      ]
+    },
     "full01-l-mokki-vuokralle": {
       "audio_sha256": "b10672341a82706653ce0e11490af93ba39d9a3deafc676073a0d508f668e442",
       "script_sha256": "46f39791415220c56c52927e37cd787394d7183570b504c847576da88d3167ae",
@@ -200,6 +210,22 @@
         20.66,
         34.96,
         55.13
+      ]
+    },
+    "full01-l-sama-paikkanumero": {
+      "audio_sha256": "b6a85b85e6f016d1131d077842c69f2dc1341748e762348accc5f7fd54ea5abf",
+      "script_sha256": "2a21aa08025f86e278cf738c743c79040fcf9e756a07fe36ee55a3fce2cca6e5",
+      "starts": [
+        0.0,
+        8.2,
+        16.47,
+        19.39,
+        27.93,
+        33.14,
+        41.77,
+        48.72,
+        58.93,
+        67.95
       ]
     },
     "full01-l-mehilaishoitaja": {
@@ -257,6 +283,16 @@
         41.28
       ]
     },
+    "full02-l-hoyryjunan-kuulutus": {
+      "audio_sha256": "76162d5ec1e4e8cc1ce6c4f5bc5aef3786a76b62639089092305bf27ef37c00a",
+      "script_sha256": "eff31397b5595c11cd187719533eee156633ea28d80d83a143dfd3a6bea53339",
+      "starts": [
+        0.0,
+        15.05,
+        29.11,
+        38.52
+      ]
+    },
     "full02-l-sahkosopimus": {
       "audio_sha256": "e67188ebe5ac0c37e82d6cfb3f3043565f1a231e29254adaa9254d9bcbbc90e8",
       "script_sha256": "fc0d7bcd2d96bada6883a3ee0f8df5fb45fb0d415f0de8422633a9312074a676",
@@ -285,6 +321,24 @@
         14.14,
         30.26,
         47.46
+      ]
+    },
+    "full02-l-omenat-aidan-yli": {
+      "audio_sha256": "26bd20fb56dc010864330b29befe1dcd5bfb62b82025b59c64f8e5d67fe9be6f",
+      "script_sha256": "36cfca6f379ae38b82f8e205a74a68f11d17f4965a83a6209429a22d166e6e8f",
+      "starts": [
+        0.0,
+        6.28,
+        14.29,
+        25.91,
+        30.91,
+        40.44,
+        45.15,
+        50.81,
+        54.39,
+        58.4,
+        64.61,
+        68.06
       ]
     },
     "full02-l-sairaalan-kokki": {
@@ -344,6 +398,17 @@
         44.12
       ]
     },
+    "full03-l-tyomaan-aamuohje": {
+      "audio_sha256": "44b92655ef6fd79ff87862a5c88ba7c7349ce0d7f66a2cf094d2efb84118a731",
+      "script_sha256": "2700dd1b7d20311c9218b7b594fc576fa496cea854af9ad148b9e8edb37af216",
+      "starts": [
+        0.0,
+        11.91,
+        25.89,
+        35.32,
+        45.23
+      ]
+    },
     "full03-l-laivamatkan-siirto": {
       "audio_sha256": "9a2a3a33e846b378079d7aade4b5b33e15af3267a4bcce78976b20cb3843afc9",
       "script_sha256": "715535007a444a0f95e6ad7731edbe56b0f8eb40e5797fb5d7cbb4334f7bdb08",
@@ -372,6 +437,22 @@
         40.78,
         51.33,
         64.21
+      ]
+    },
+    "full03-l-vuotava-sadetakki": {
+      "audio_sha256": "9ec86c6061a9c8bd4979dc3ee19d034cd042663fd655d0f333223f3d072768e3",
+      "script_sha256": "3ccc700a071fb25067c5a889d65c8fbb592b7d5f1d3b7c6f6f71a35d7a9d0913",
+      "starts": [
+        0.0,
+        6.76,
+        10.54,
+        18.13,
+        22.22,
+        33.77,
+        40.64,
+        45.98,
+        52.94,
+        58.29
       ]
     },
     "full03-l-opettajasta-kuljettajaksi": {
@@ -433,6 +514,16 @@
         41.95
       ]
     },
+    "full04-l-varoitus-huijaussoitoista": {
+      "audio_sha256": "4e7862312d8065a9c56c7f65f4b1e9807b17ecac9609b9c57aa914aa310cacab",
+      "script_sha256": "170dc2cd7ea259fa5cdc5548b59e67854c05b26dd46545cfb9c324c4b10c8f4d",
+      "starts": [
+        0.0,
+        9.35,
+        25.83,
+        36.71
+      ]
+    },
     "full04-l-sohvan-toimitus": {
       "audio_sha256": "21fbef6c9e981f20d030fb88d33346b909c972c254cc9274fa9e2e0d8370bebf",
       "script_sha256": "2b45fa28465106155f471d508a0804db603545ae426aacd6a5e00c61f0e4c74f",
@@ -462,6 +553,23 @@
         25.28,
         40.2,
         53.38
+      ]
+    },
+    "full04-l-kalatiskilla": {
+      "audio_sha256": "4baca9ec929dc99123ef3aa75fc890a6e4b0867120293545743425bb928936c4",
+      "script_sha256": "ea3cf06cb97bbe208f333ef00d46112d279970ce18ffac90dba74f752732ba20",
+      "starts": [
+        0.0,
+        7.97,
+        12.96,
+        19.41,
+        26.69,
+        29.62,
+        38.89,
+        42.79,
+        52.31,
+        55.4,
+        62.57
       ]
     },
     "full04-l-tulkin-tyo": {
@@ -523,6 +631,17 @@
         43.91
       ]
     },
+    "full05-l-avoimet-ovet": {
+      "audio_sha256": "32acb982696d96c555f3bdde1aae85b02f7022debc2698310fba1e5eb49c4fc2",
+      "script_sha256": "8c1636ef0e3c2afa31dd7de18b14a48e7415c43d600ecce3f25cf7542126c943",
+      "starts": [
+        0.0,
+        5.67,
+        24.42,
+        34.77,
+        46.53
+      ]
+    },
     "full05-l-matkavakuutuksen-kesto": {
       "audio_sha256": "acc01978584c309cff7cae492eedf24f4d3866bd8ed141b538ddb255cca3b943",
       "script_sha256": "939bc9ddb6c8e29bc00476177ea35accbf4857c5bdf68f544e2ea33e1d48f344",
@@ -551,6 +670,23 @@
         30.29,
         45.03,
         56.74
+      ]
+    },
+    "full05-l-tunnin-liian-aikaisin": {
+      "audio_sha256": "8d8a5dd1bf6ff757ecfee715e912debc3bf9be10a66db1824d976819a3835dd9",
+      "script_sha256": "d8bb4840ec37adca118107db3a1b8d5de28b8199a70f49abd94d32d78501f980",
+      "starts": [
+        0.0,
+        5.29,
+        10.07,
+        14.71,
+        22.16,
+        31.48,
+        37.79,
+        42.66,
+        53.35,
+        58.52,
+        66.37
       ]
     },
     "full05-l-ensihoitaja-kertoo": {
@@ -611,6 +747,17 @@
         44.88
       ]
     },
+    "full06-l-koiranayttelyn-kuulutus": {
+      "audio_sha256": "d906bf5b50fc9779632b874f0f8a5d78b57cc388056c36c2ef0bba3787b724f3",
+      "script_sha256": "2a03a895c60453ee1d5ca7cbf31a507299d8357262f2f91f4370324494fa8a84",
+      "starts": [
+        0.0,
+        11.03,
+        20.58,
+        32.94,
+        42.85
+      ]
+    },
     "full06-l-konserttimatkan-tiedustelu": {
       "audio_sha256": "4afb6f56bd1c89c796867cd82e088f48f19ab809650f1ca24924f07ff00fcdfd",
       "script_sha256": "0a775e70b41b078cbda3bb8b24541be14518e26aa66f36ed7af41de5b74e597c",
@@ -640,6 +787,24 @@
         33.64,
         46.12,
         57.26
+      ]
+    },
+    "full06-l-minka-variset-seinat": {
+      "audio_sha256": "bff08c32daa160d73515bb0d4a0e665943c8fd868aa2f1b4a1aa1d9c8dabff10",
+      "script_sha256": "00c9cb83aed1138ee1c953bd4f3db71c633a391abfd5c40d381beb52da1a71e2",
+      "starts": [
+        0.0,
+        6.39,
+        11.92,
+        18.77,
+        27.2,
+        32.13,
+        42.72,
+        48.51,
+        51.54,
+        58.3,
+        62.04,
+        66.71
       ]
     },
     "full06-l-huutokaupan-pitaja": {
@@ -701,6 +866,17 @@
         43.4
       ]
     },
+    "full07-l-ukkonen-festivaalilla": {
+      "audio_sha256": "8280c1fbce8304fd50b905b01e6cd6a9392e0cb2df8c894b5d5756d97700b3a6",
+      "script_sha256": "86fcb542d7f079bf78e204883a51b92866bae8e3f0d59c22b7fdf349eb3e7199",
+      "starts": [
+        0.0,
+        14.78,
+        24.43,
+        37.29,
+        47.42
+      ]
+    },
     "full07-l-vanha-piano-lahjaksi": {
       "audio_sha256": "ed1a51b811de1ed99a32a9109b67eef9513b1410c1a2a03fb1930a029773120b",
       "script_sha256": "2812a54d0fe0d58979272cf3c30320359757a00635c98c0d2e979c8d7e5979f5",
@@ -729,6 +905,23 @@
         34.75,
         48.13,
         60.24
+      ]
+    },
+    "full07-l-taksilla-lentoasemalle": {
+      "audio_sha256": "4aed7509c296d30309cf334eccecd1486bcd6cc2eaa8ab980b8e69d7a047c441",
+      "script_sha256": "05079cb1a96677af14562d983d174844b7be82dc410080f7f7ded3d6c8f22923",
+      "starts": [
+        0.0,
+        2.8,
+        8.94,
+        17.1,
+        22.06,
+        29.68,
+        31.34,
+        37.93,
+        44.34,
+        50.72,
+        59.77
       ]
     },
     "full07-l-kaupungin-puutarhuri": {
@@ -787,6 +980,17 @@
         45.8
       ]
     },
+    "full08-l-verenluovutusbussi": {
+      "audio_sha256": "27e869db3b82ce324e73ec64f9aee79cf20f0292a901a571f2ad18769086aa78",
+      "script_sha256": "f7cc13d6ed31f4576a5595257c48333aed9b1625c3faf57440a8a6bee175518d",
+      "starts": [
+        0.0,
+        6.39,
+        15.17,
+        21.69,
+        38.18
+      ]
+    },
     "full08-l-rekrytoija-soittaa": {
       "audio_sha256": "a5e10e84169f74cff7d7be01e3d52e7d8e0cbdc1a0477449b46b71198e1f4800",
       "script_sha256": "d07abfadc9e4c08afcdbb48bf1a055dece482681dc4a1464f34a90ee1314b1b1",
@@ -815,6 +1019,24 @@
         29.08,
         46.13,
         59.85
+      ]
+    },
+    "full08-l-tulostin-ei-toimi": {
+      "audio_sha256": "68a82b0972b6b8960d6230ae614f16b5581eba765fd9b6bb5d065f5df568cfcb",
+      "script_sha256": "8eeabd02ec8060b70144677e10f79a675e5bed0ba01635c6956277a60d2f0ce4",
+      "starts": [
+        0.0,
+        8.42,
+        10.57,
+        17.2,
+        22.8,
+        24.66,
+        28.43,
+        33.99,
+        44.84,
+        47.05,
+        53.54,
+        56.63
       ]
     },
     "full08-l-maratoonari-seitsemankymmenta": {
@@ -874,6 +1096,16 @@
         38.89
       ]
     },
+    "full09-l-hiihtokeskuksen-kuulutus": {
+      "audio_sha256": "c97db2cd0d0d0165dff9c0f028d2c3336f38b99fa810a62a06e525557ffc428e",
+      "script_sha256": "8ce65928a44c22489f62b84a4e57b06db284a6c81b1160dd3a9849a3a640ca4f",
+      "starts": [
+        0.0,
+        19.64,
+        27.52,
+        39.94
+      ]
+    },
     "full09-l-netti-poikki": {
       "audio_sha256": "f8a3d028e82bedbf51393a40c4e6d40dfdb449031579e5412f512541ab37c06a",
       "script_sha256": "b34b427dd65c5352761c1c380814909e1c3185fd1ed792afe79b1f4f1e7fae8b",
@@ -902,6 +1134,23 @@
         23.94,
         40.86,
         54.93
+      ]
+    },
+    "full09-l-vasynyt-koululainen": {
+      "audio_sha256": "f50f4cec734ebbc1795907dacef1da6fbb4375b94ad231f2868554b0188bfe38",
+      "script_sha256": "eea939d5265473374fcf2f85ffa4c4cd4a0d03e7c8761daba929e9e3890a78e0",
+      "starts": [
+        0.0,
+        5.27,
+        8.18,
+        17.31,
+        24.29,
+        31.94,
+        37.95,
+        45.51,
+        50.11,
+        58.09,
+        62.46
       ]
     },
     "full09-l-kirjastoauton-kuljettaja": {
@@ -960,6 +1209,17 @@
         43.83
       ]
     },
+    "full10-l-kirjamessujen-kuulutus": {
+      "audio_sha256": "fa9a898818a4fd281873d992dfc6f229ec5509c5b210bc195daeafe6e35bd152",
+      "script_sha256": "d0ad0331d89a96f74c4f2dcd9bf5d450fb3d0148e59d2612fddf109fec783fc6",
+      "starts": [
+        0.0,
+        19.08,
+        26.46,
+        36.72,
+        44.6
+      ]
+    },
     "full10-l-olkapaan-fysioterapia": {
       "audio_sha256": "f08736333e2b3d63bdb1edfae0948a59cab6c499e1668482e10b3eaea829126b",
       "script_sha256": "247cd2aed36555afd096609017a4c5df8027dbc8ead977540d23925c93876c86",
@@ -989,6 +1249,23 @@
         21.85,
         35.67,
         52.73
+      ]
+    },
+    "full10-l-lintulauta-pihalla": {
+      "audio_sha256": "05204e4a1a729332ddb896deb4bfb731e1db03151923bc236ef6723acf3e69f4",
+      "script_sha256": "11a2331b848a668f421ed4096b47717681075d3d829586e69bebcb45cbf9c303",
+      "starts": [
+        0.0,
+        7.7,
+        14.07,
+        23.94,
+        29.85,
+        35.79,
+        41.36,
+        48.55,
+        55.39,
+        64.15,
+        68.96
       ]
     },
     "full10-l-pelinkehittaja-iida": {

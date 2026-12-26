@@ -65,7 +65,7 @@ export interface SessionCandidates {
   course?: CourseCandidate[];
 }
 /** One course step (its tasks still to do) or one open return, as a part of a plan. */
-export interface CourseCandidate { unit: string; step: CourseStepKind | "return"; skill: YkiSkill | null; place: PlaceId; minutes: number; items: PlanItem[] }
+export interface CourseCandidate { unit: string; step: CourseStepKind | "return"; more?: true; skill: YkiSkill | null; place: PlaceId; minutes: number; items: PlanItem[] }
 export interface SessionChoice {
   minutes: SessionMinutes; skill?: YkiSkill | null; place?: PlaceId | null;
   /** The learner's own goal places (first run / «Моя мета»): preferred among equals, never a filter. */
@@ -76,7 +76,7 @@ export interface SessionChoice {
 }
 export type SessionReason =
   | "DELAYED_CHECK_DUE" | "PHRASES_DUE" | "GRAMMAR_DUE" | "FORM_CHECK_DUE" | "RECALL_DUE" | "PHOTO_REPEAT_DUE" | "WEAK_SPOT_RETEST_DUE" | "WEAK_SPOT"
-  | "COURSE_STEP" | "COURSE_RETURN" | "NEW_TASK" | "NEVER_PRACTISED_SKILL" | "WEAKER_SKILL" | "LEAST_PRACTISED_SKILL" | "CHOSEN_SKILL" | "CHOSEN_PLACE" | "GOAL_PLACE";
+  | "COURSE_STEP" | "COURSE_MORE" | "COURSE_RETURN" | "NEW_TASK" | "NEVER_PRACTISED_SKILL" | "WEAKER_SKILL" | "LEAST_PRACTISED_SKILL" | "CHOSEN_SKILL" | "CHOSEN_PLACE" | "GOAL_PLACE";
 export interface SessionBlock {
   kind: "review" | "weak_spot" | "new_task";
   minutes: number;
@@ -162,7 +162,7 @@ export function planSession(state: LearnerState, candidates: SessionCandidates, 
     if (!c.items.length || !Number.isInteger(c.minutes) || c.minutes < 1 || c.minutes > remaining) continue;
     if (c.step === "return" && blocks.some(b => b.course?.step === "return")) continue;          // one return per plan: the rest wait
     blocks.push({ kind: "new_task", minutes: c.minutes, items: c.items, skill: c.skill, place: c.place, family: null, later: 0, turn: null,
-      reasons: [c.step === "return" ? "COURSE_RETURN" : "COURSE_STEP"], course: { unit: c.unit, step: c.step } });
+      reasons: [c.step === "return" ? "COURSE_RETURN" : c.more ? "COURSE_MORE" : "COURSE_STEP"], course: { unit: c.unit, step: c.step } });
     remaining -= c.minutes; newCount += 1;
   }
 

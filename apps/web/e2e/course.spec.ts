@@ -1,7 +1,9 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page, openTile, tileSays } from "./fixtures";
+import { throughSecondListen } from "./helpers";
 import plan from "../../../learning/plans/course-v1.json" with { type: "json" };
 import training from "../../../learning/exercises/b1/audio-training/index.json" with { type: "json" };
+import library from "../../../learning/exercises/b1/reading-library/graded-reading-v1.json" with { type: "json" };
 import lessons from "../../../learning/exercises/b1/audio-long/course-lessons-v1.json" with { type: "json" };
 
 /** LEARN-02, AC-03, MODE-05: «Курс за темами» — nine places at five stages, four skills in each unit, a new situation a week later. */
@@ -212,4 +214,129 @@ test("a B1+ course recording plays, asks its four questions before the text and 
   await expect(page.locator("main").getByText("Hyrisen kuin moottori").first()).toBeVisible();
   await page.getByRole("button", { name: "Пропустити й слухати" }).click();
   await expect(page.getByText(/живий голос, повільне читання/)).toBeVisible();
+});
+
+test("RANGE-02 a unit adapts to the first answers: after a text that went badly it offers one more of the same kind, an easier one, beside the way on; Home and the plan say why; the extra done or passed by, the unit goes on, and after a good text it goes straight on", async ({ page }) => {
+  const text = (id: string) => (library as unknown as { items: { id: string; title_fi: string; questions: { options_fi?: string[]; correct_index?: number }[] }[] }).items.find(t => t.id === id)!;
+  /** Reads the open text to its saved end; every choice right, or every choice wrong. */
+  const read = async (id: string, right: boolean) => {
+    await page.getByRole("textbox").fill("Teksti kertoo arjesta.");
+    await page.getByRole("button", { name: "Відповісти" }).click();
+    for (const q of text(id).questions.filter(x => x.options_fi)) {
+      await page.getByLabel(q.options_fi![(q.correct_index! + (right ? 0 : 1)) % 3]!, { exact: true }).check();
+      await page.getByRole("button", { name: "Відповісти" }).click();
+    }
+    await page.getByRole("button", { name: "Те саме за змістом" }).click();
+    await page.getByRole("button", { name: "Далі: написати" }).click();
+    await page.getByRole("textbox").fill("Hei! Kerron sinulle, miten meillä menee tällä viikolla.");
+    await page.getByRole("button", { name: "Зберегти й завершити" }).click();
+    await expect(page.getByText(/Збережено на цьому пристрої/)).toBeVisible();
+    await page.getByRole("button", { name: "Назад до блоку" }).last().click();
+    await expect(page.locator("h1")).toBeFocused();
+  };
+  await openCourse(page);
+  await page.getByTestId("course-start").getByRole("radio", { name: /^B1 —/ }).check();
+  await page.getByTestId("course-start").getByRole("button", { name: "Почати курс" }).click();
+  await expect(page.getByTestId("course-more")).toHaveCount(0);
+  await page.getByTestId("course-go").click();
+  await read("lib-b11-kaksi-kielta", false);
+
+  const offer = page.getByTestId("course-more");
+  await expect(offer).toHaveText("Читання: з першого разу правильно 0 з 2. Візьми ще одне на те саме, трохи легше, або одразу йди далі.");
+  await expect(page.getByTestId("course-step-reading")).toContainText("зроблено · з першого разу правильно 0 з 2 · можна ще раз");
+  await expect(page.getByTestId("course-go")).toContainText("Ще одне на те саме:");
+  await expect(page.getByTestId("course-on")).toContainText("Далі: послухай");
+  const extra = (await page.getByTestId("course-go").innerText()).split(": ")[1]!.trim();
+  expect(await page.locator("main").innerText()).not.toMatch(/\d\s*%|бал/);
+  expect(await serious(page)).toEqual([]);
+
+  // Home and the plan lead to the same extra task and say why.
+  await page.getByRole("button", { name: "На головну" }).click();
+  await expect(page.locator(".today")).toContainText(`Ще одне на те саме: ${extra}`);
+  await expect(page.locator(".today")).toContainText("Чому це: у попередньому завданні курсу з першого разу правильно 0 з 2.");
+  await page.getByRole("group", { name: "Або склади план заняття:" }).getByRole("button", { name: "20 хв" }).click();
+  await expect(page.locator("[data-testid=plan-block]").first()).toContainText(extra);
+  await expect(page.locator("[data-testid=plan-block]").first()).toContainText("Чому: ще одне на те саме");
+
+  // The way on is never closed: it opens the next step. Then the extra itself, which names what it is.
+  await openCourse(page);
+  await page.getByRole("button", { name: "Продовжити курс" }).click();
+  await page.getByTestId("course-on").click();
+  await expect(page.getByTestId("course-banner")).toContainText("Крок 2 з 6: послухай.");
+  await page.getByTestId("course-banner").getByRole("button", { name: "Назад до блоку" }).click();
+  await page.getByTestId("course-go").click();
+  await expect(page.getByTestId("course-banner")).toContainText("Ще одне на те саме.");
+  const id = (library as unknown as { items: { id: string; title_fi: string }[] }).items.find(t => t.title_fi === extra)!.id;
+  await read(id, false);                                                                          // one extra, not a second
+  await expect(page.getByTestId("course-more")).toHaveCount(0);
+  await expect(page.getByTestId("course-go")).toContainText("Далі: послухай");
+
+  // A text that went well: straight on.
+  await page.getByRole("button", { name: "До курсу" }).click();
+  await expect(page.getByTestId("course-next")).toContainText("зроблено кроків: 1 з 6");          // the extra is no step of the unit
+  await openUnit(page, "course-b1-housing");
+  await page.getByTestId("course-step-reading").click();
+  await read("lib-b11-muuttaessa", true);
+  await expect(page.getByTestId("course-more")).toHaveCount(0);
+  await expect(page.getByTestId("course-step-reading")).toContainText("з першого разу правильно 2 з 2");
+});
+
+test("RANGE-02 after a grammar set that went badly the unit offers a sentence of the same form; it opens as the course's own task and leads back to the unit", async ({ page }) => {
+  await openCourse(page);
+  await page.getByTestId("course-start").getByRole("radio", { name: /^A1\.3/ }).check();
+  await page.getByTestId("course-start").getByRole("button", { name: "Почати курс" }).click();
+  await page.getByTestId("course-step-phrases").click();                                           // a first saved task: the learner's record exists
+  await answerCard(page, "asun kerrostalossa");
+  await page.getByTestId("course-banner").getByRole("button", { name: "Назад до блоку" }).click();
+  await expect(page.getByTestId("course-more")).toHaveCount(0);                                    // phrases have no key: nothing to add
+  await page.evaluate(() => new Promise<void>((done, fail) => {                                    // the record that set saves: two meanings of six, the own form wrong
+    const req = indexedDB.open("hospodar-yki:web:v1");
+    req.onerror = () => fail(req.error);
+    req.onsuccess = () => {
+      const tx = req.result.transaction("learner", "readwrite"), store = tx.objectStore("learner"), get = store.get("current");
+      get.onsuccess = () => { try {
+        const row = get.result, at = new Date().toISOString(), id = "si-kuka-puhuu";
+        row.state.cards[id] = { stage: 1, due: "2099-01-01", reviews: 1, failures: 1, lastCorrect: false, lastReviewed: at };
+        row.state.attempts.unshift({ taskId: id, grammarTag: "si run c:2/6 ear:1", firstAnswer: "x", firstCorrect: false, finalCorrect: false, transfer: "x", completedAt: at });
+        if (store.keyPath === null) store.put(row, "current"); else store.put(row);
+        } catch (e) { fail(e); }
+      };
+      tx.oncomplete = () => { req.result.close(); done(); };
+      tx.onerror = () => fail(tx.error);
+    };
+  }));
+  await page.goto("./");
+  await expect(page.locator(".today")).toContainText("Ще одне на те саме: дієслова 1-го типу");
+  await openCourse(page);
+  await page.getByRole("button", { name: "Продовжити курс" }).click();
+  await expect(page.getByTestId("course-more")).toHaveText("Граматика: з першого разу правильно 2 з 7. Візьми ще одне на те саме або одразу йди далі.");
+  await page.getByTestId("course-go").click();
+  await expect(page.getByTestId("course-banner")).toContainText("Ще одне на те саме.");
+  await expect(page.locator(".eyebrow")).toContainText("Курс за темами · граматика");
+  await expect(page.locator("main")).toContainText("asua");
+  await page.getByTestId("course-banner").getByRole("button", { name: "Назад до блоку" }).click();
+  await expect(page.getByTestId("course-on")).toBeVisible();
+});
+
+test("RANGE-02 after a recording that went badly the unit offers one more recording: its answers are saved one by one and are still one first go", async ({ page }) => {
+  const lesson = lessons.lessons.find(l => l.id === "a21-tarja")!;
+  await openCourse(page);
+  await page.getByTestId("course-start").getByRole("radio", { name: /^A1\.3/ }).check();
+  await page.getByTestId("course-start").getByRole("button", { name: "Почати курс" }).click();
+  await page.getByTestId("course-step-listening").click();
+  await page.getByRole("button", { name: "Пропустити й слухати" }).click();
+  await page.locator("audio").evaluate(a => a.dispatchEvent(new Event("playing")));
+  await page.getByRole("button", { name: "До питань" }).click();
+  for (const [i, q] of lesson.questions.entries()) {
+    await expect(page.getByText(`Питання ${i + 1} з ${lesson.questions.length}`)).toBeVisible();
+    await page.getByLabel(q.options_fi[(q.correct_index + 1) % q.options_fi.length]!, { exact: true }).check();
+    await page.getByRole("button", { name: "Відповісти" }).click();
+  }
+  await throughSecondListen(page);
+  await page.getByRole("button", { name: "Зберегти результат" }).click();
+  await expect(page.getByText(/Самостійні відповіді записано окремо/)).toBeVisible();
+  await page.getByTestId("course-banner").getByRole("button", { name: "Назад до блоку" }).click();
+  await expect(page.getByTestId("course-more")).toContainText(`Аудіювання: з першого разу правильно 0 з ${lesson.questions.length}.`);
+  await page.getByTestId("course-go").click();
+  await expect(page.getByTestId("course-banner")).toContainText("Ще одне на те саме.");
 });

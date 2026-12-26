@@ -22,7 +22,7 @@ describe("a run like the test day (EXAM-PILLAR-01/04, YKI-FID-02)", () => {
         expect(own.map(p => [p.n, p.of])).toEqual(own.map((_, i) => [i + 1, own.length]));
         if (k !== "speaking") expect(new Set(own.map(p => p.sourceId)).size).toBe(own.length);
       }
-      expect(RUN_ORDER.map(k => pages.filter(p => p.skill === k).length)).toEqual([8, 3, 6, 19]);
+      expect(RUN_ORDER.map(k => pages.filter(p => p.skill === k).length)).toEqual([8, 3, 8, 19]);
     }
     const pages = runPages(run);
     expect(pageAt(pages, 0)).toBe(pages[0]);
@@ -58,7 +58,7 @@ describe("a run like the test day (EXAM-PILLAR-01/04, YKI-FID-02)", () => {
       expect(hearingStepAt(all, 2)).toBe(all.length);                                                // both are used: nothing sounds again
     }
     const listening = run.filter(i => i.skill === "listening");
-    expect(listeningSeconds(listening, () => 100) - listeningSeconds(listening, () => null)).toBe(6 * 2 * 100);   // every recording twice
+    expect(listeningSeconds(listening, () => 100) - listeningSeconds(listening, () => null)).toBe(8 * 2 * 100);   // every recording twice
   });
 
   it("exam run: the times and the rules named as the practice test's are the ones written down from it — an hour to read, 45 minutes to listen, an hour to write, 40, 40 and 70 words, two minutes and two for an opinion; the rest stays our own", () => {

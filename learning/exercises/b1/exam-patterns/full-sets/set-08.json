@@ -7,7 +7,7 @@
   "not_official_yki": true,
   "exact_digital_format_verified": false,
   "human_cefr_calibrated": false,
-  "scope_warning": "Original practice set. Task families follow research/yki/yki-official-patterns-v2.json; the number of items (61 on texts and recordings: the reading part has eight texts and 33 items, the speaking part two conversations of six turns, as seen in the practice test of the Finnish National Agency for Education; the listening part is this app's own six recordings), timing and screen behaviour are this app's own choice, not verified facts about the 2027 digital exam. \"aimed_at\" is the level the author wrote for, not a measured difficulty. Listening uses one synthetic voice in two variants. Open answers, writing and speaking are never scored; model answers are examples for after the attempt.",
+  "scope_warning": "Original practice set. Task families follow research/yki/yki-official-patterns-v2.json; the number of items (68 on texts and recordings: the reading part has eight texts and 33 items, the speaking part two conversations of six turns, as seen in the practice test of the Finnish National Agency for Education; the listening part has eight recordings, as seen there, with 35 items of this app's own), timing and screen behaviour are this app's own choice, not verified facts about the 2027 digital exam. \"aimed_at\" is the level the author wrote for, not a measured difficulty. Listening uses one synthetic voice in two variants. Open answers, writing and speaking are never scored; model answers are examples for after the attempt.",
   "exam_only": "No LEARN module may load this file: an item here is first seen in an exam attempt.",
   "audio": {
     "human": false,
@@ -556,6 +556,69 @@
       }
     },
     {
+      "id": "full08-l-verenluovutusbussi",
+      "title_fi": "Verenluovutusbussi kauppakeskuksessa",
+      "aimed_at": "B1",
+      "genre": "announcement",
+      "path": "assets/audio/exam/b1/full08-l-verenluovutusbussi.ogg",
+      "synthetic_audio": true,
+      "speaker": "Piper Harri (low), one synthetic voice; a second speaker is the same voice made higher",
+      "speakers": [
+        "B",
+        "B",
+        "B",
+        "B",
+        "B"
+      ],
+      "segments_fi": [
+        "Verenluovutusbussi on tänään kauppakeskuksen edessä kello kahdestatoista kuuteen.",
+        "Rauhallisinta on kahden ja kolmen välillä, mutta heti työpäivän jälkeen meillä on pitkä jono. Aikaa ei tarvitse varata.",
+        "Ota mukaan henkilökortti tai passi. Muista myös syödä ja juoda hyvin, ennen kuin tulet.",
+        "Itse luovutus kestää noin kymmenen minuuttia, mutta varaa käyntiin tunti. Ensin täytät lomakkeen ja juttelet hoitajan kanssa. Lopuksi istut hetken kahvilla, ettei sinua ala huimata. Tarjolla on myös voileipiä ja mehua.",
+        "Tällä kertaa toivomme mukaan varsinkin nuoria, sillä monet vakituiset luovuttajamme ovat pian liian vanhoja luovuttamaan."
+      ],
+      "questions": [
+        {
+          "id": "full08-l-verenluovutusbussi-q1",
+          "type": "single_choice",
+          "prompt_fi": "Miten bussiin pääsee luovuttamaan?",
+          "options_fi": [
+            "Varaamalla ajan etukäteen",
+            "Ilman ajanvarausta",
+            "Vain postissa tulleella kutsulla"
+          ],
+          "correct_index": 1,
+          "evidence_fi": "Aikaa ei tarvitse varata.",
+          "why_uk": "Записуватися наперед не треба: достатньо прийти з посвідченням особи або паспортом."
+        },
+        {
+          "id": "full08-l-verenluovutusbussi-q2",
+          "type": "open",
+          "prompt_fi": "Kuinka kauan koko käynti kestää?",
+          "model_answer_fi": "Noin tunnin.",
+          "evidence_fi": "kestää noin kymmenen minuuttia, mutta varaa käyntiin tunti",
+          "why_uk": "Саме здавання крові триває близько десяти хвилин, але разом з анкетою, розмовою й кавою потрібна година."
+        },
+        {
+          "id": "full08-l-verenluovutusbussi-q3",
+          "type": "true_false",
+          "statement_fi": "Moni vakituinen luovuttaja joutuu pian lopettamaan.",
+          "answer": true,
+          "evidence_fi": "monet vakituiset luovuttajamme ovat pian liian vanhoja luovuttamaan",
+          "why_uk": "Багато постійних донорів невдовзі не зможуть здавати кров через вік, тому цього разу особливо чекають молодих."
+        }
+      ],
+      "duration_seconds": 46.81,
+      "bytes": 219447,
+      "sha256": "27e869db3b82ce324e73ec64f9aee79cf20f0292a901a571f2ad18769086aa78",
+      "script_sha256": "f7cc13d6ed31f4576a5595257c48333aed9b1625c3faf57440a8a6bee175518d",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-kuuntelu",
+        "content_hash": "sha256:d7d7252293b97e383d3c3ad098cd5074d867cf93cb777c6643b26c05f1621aed"
+      }
+    },
+    {
       "id": "full08-l-rekrytoija-soittaa",
       "title_fi": "Rekrytoija soittaa",
       "aimed_at": "B1",
@@ -747,6 +810,96 @@
         "schema": "hospodar-editor-check-v1",
         "round": "2026-12-24-taysi",
         "content_hash": "sha256:15f07e5ae039b4186fdb28a31df09a7f43686ee033e2062bffbf8ea94ec83b86"
+      }
+    },
+    {
+      "id": "full08-l-tulostin-ei-toimi",
+      "title_fi": "Tulostin ei toimi",
+      "aimed_at": "B1",
+      "genre": "chat",
+      "path": "assets/audio/exam/b1/full08-l-tulostin-ei-toimi.ogg",
+      "synthetic_audio": true,
+      "speaker": "Piper Harri (low), one synthetic voice; a second speaker is the same voice made higher",
+      "speakers": [
+        "B",
+        "A",
+        "B",
+        "A",
+        "B",
+        "A",
+        "B",
+        "A",
+        "B",
+        "A",
+        "B",
+        "A"
+      ],
+      "segments_fi": [
+        "Mikael, ymmärrätkö sinä tästä tulostimesta mitään? Tarvitsen nämä paperit kokoukseen, joka alkaa vartin päästä.",
+        "Mitä näytössä lukee?",
+        "Että paperi on jumissa. Mutta avasin jokaisen luukun, eikä siellä ole mitään.",
+        "Sama juttu oli maanantaina. Silloin värikasetti oli huonosti paikallaan.",
+        "Otanko sen pois?",
+        "Ota, ja paina se takaisin niin, että se napsahtaa.",
+        "Napsahti, mutta ei tämä toimi vieläkään. Pitäisikö soittaa huoltoon?",
+        "En tiedä. Sieltä tulee joku aikaisintaan torstaina. Lähetä tiedosto minulle, Veera, niin tulostan sen alakerrassa henkilöstöosaston koneella.",
+        "Saammeko me käyttää sitä?",
+        "Emme oikeastaan, mutta Pirkko on minulle palveluksen velkaa. Montako kappaletta?",
+        "Kahdeksan. Pelastit päiväni!",
+        "Kiitä Pirkkoa. Ja kun olet siellä kokouksessa, pyydä pomolta samalla uutta tulostinta."
+      ],
+      "questions": [
+        {
+          "id": "full08-l-tulostin-ei-toimi-q1",
+          "type": "true_false",
+          "statement_fi": "Veera löysi tulostimen sisältä juuttuneen paperin.",
+          "answer": false,
+          "evidence_fi": "Mutta avasin jokaisen luukun, eikä siellä ole mitään.",
+          "why_uk": "Про застряглий папір пише лише екран. Веера відчинила всі дверцята, і всередині нічого не було."
+        },
+        {
+          "id": "full08-l-tulostin-ei-toimi-q2",
+          "type": "single_choice",
+          "prompt_fi": "Mikä tulostimessa oli vikana maanantaina?",
+          "options_fi": [
+            "Värikasetti ei ollut kunnolla kiinni.",
+            "Värikasetti oli tyhjentynyt.",
+            "Yksi luukuista oli jäänyt auki."
+          ],
+          "correct_index": 0,
+          "evidence_fi": "Silloin värikasetti oli huonosti paikallaan.",
+          "why_uk": "У понеділок картридж стояв нещільно, порожнім його ніхто не називає. Дверцята згадано лише тому, що за ними шукали застряглий папір."
+        },
+        {
+          "id": "full08-l-tulostin-ei-toimi-q3",
+          "type": "open",
+          "prompt_fi": "Missä Mikael tulostaa paperit?",
+          "model_answer_fi": "Alakerrassa, henkilöstöosaston koneella.",
+          "evidence_fi": "tulostan sen alakerrassa henkilöstöosaston koneella",
+          "why_uk": "Мікаель роздрукує папери поверхом нижче, на принтері відділу кадрів."
+        },
+        {
+          "id": "full08-l-tulostin-ei-toimi-q4",
+          "type": "single_choice",
+          "prompt_fi": "Miksi Pirkko antaa Mikaelin käyttää tulostinta?",
+          "options_fi": [
+            "Pomo on antanut siihen luvan.",
+            "Mikael on samalla osastolla töissä.",
+            "Mikael on auttanut häntä aiemmin."
+          ],
+          "correct_index": 2,
+          "evidence_fi": "Pirkko on minulle palveluksen velkaa",
+          "why_uk": "Колись Мікаель зробив Піркко послугу, і тепер вона має віддячити. Керівника згадано лише через новий принтер."
+        }
+      ],
+      "duration_seconds": 63.34,
+      "bytes": 293887,
+      "sha256": "68a82b0972b6b8960d6230ae614f16b5581eba765fd9b6bb5d065f5df568cfcb",
+      "script_sha256": "8eeabd02ec8060b70144677e10f79a675e5bed0ba01635c6956277a60d2f0ce4",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-kuuntelu",
+        "content_hash": "sha256:6deb402c160531aabcb63f1568c438a674ed9e13c38c8fd174d5ab6e50ee12c6"
       }
     },
     {

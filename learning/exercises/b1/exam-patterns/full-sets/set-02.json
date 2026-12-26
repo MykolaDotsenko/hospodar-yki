@@ -7,7 +7,7 @@
   "not_official_yki": true,
   "exact_digital_format_verified": false,
   "human_cefr_calibrated": false,
-  "scope_warning": "Original practice set. Task families follow research/yki/yki-official-patterns-v2.json; the number of items (61 on texts and recordings: the reading part has eight texts and 33 items, the speaking part two conversations of six turns, as seen in the practice test of the Finnish National Agency for Education; the listening part is this app's own six recordings), timing and screen behaviour are this app's own choice, not verified facts about the 2027 digital exam. \"aimed_at\" is the level the author wrote for, not a measured difficulty. Listening uses one synthetic voice in two variants. Open answers, writing and speaking are never scored; model answers are examples for after the attempt.",
+  "scope_warning": "Original practice set. Task families follow research/yki/yki-official-patterns-v2.json; the number of items (68 on texts and recordings: the reading part has eight texts and 33 items, the speaking part two conversations of six turns, as seen in the practice test of the Finnish National Agency for Education; the listening part has eight recordings, as seen there, with 35 items of this app's own), timing and screen behaviour are this app's own choice, not verified facts about the 2027 digital exam. \"aimed_at\" is the level the author wrote for, not a measured difficulty. Listening uses one synthetic voice in two variants. Open answers, writing and speaking are never scored; model answers are examples for after the attempt.",
   "exam_only": "No LEARN module may load this file: an item here is first seen in an exam attempt.",
   "audio": {
     "human": false,
@@ -551,6 +551,67 @@
       }
     },
     {
+      "id": "full02-l-hoyryjunan-kuulutus",
+      "title_fi": "Kuulutus höyryjunassa",
+      "aimed_at": "B1",
+      "genre": "announcement",
+      "path": "assets/audio/exam/b1/full02-l-hoyryjunan-kuulutus.ogg",
+      "synthetic_audio": true,
+      "speaker": "Piper Harri (low), one synthetic voice; a second speaker is the same voice made higher",
+      "speakers": [
+        "A",
+        "A",
+        "A",
+        "A"
+      ],
+      "segments_fi": [
+        "Hyvät matkustajat, tervetuloa höyryjunaan. Matkamme Koivulinnan asemalta Rantakylään kestää tunnin ja kymmenen minuuttia, eli hieman kauemmin kuin aikataulussa lukee, sillä odotamme matkalla vastaantulevaa tavarajunaa.",
+        "Ikkunat saa avata, mutta älkää kurottautuko ulos. Veturista lentää nokea, ja vaalea takki voi likaantua. Lippunne tarkastetaan heti, kun olemme lähteneet asemalta. Pitäkää ne siis esillä.",
+        "Kahvia ja tuoreita pullia myydään kolmannessa vaunussa. Lapset pääsevät katsomaan veturia Rantakylässä, kun juna on pysähtynyt.",
+        "Paluujuna lähtee kello neljä samalta laiturilta. Jos haluatte palata aikaisemmin, höyryjunan lippu kelpaa myös linja-autossa, jonka pysäkki on aseman takana."
+      ],
+      "questions": [
+        {
+          "id": "full02-l-hoyryjunan-kuulutus-q1",
+          "type": "single_choice",
+          "prompt_fi": "Miksi matka kestää tavallista kauemmin?",
+          "options_fi": [
+            "Liput tarkastetaan ennen lähtöä.",
+            "Toinen juna pitää päästää ohi.",
+            "Veturia pysähdytään katsomaan."
+          ],
+          "correct_index": 1,
+          "evidence_fi": "odotamme matkalla vastaantulevaa tavarajunaa",
+          "why_uk": "Дорогою потяг чекатиме на зустрічний товарний. Квитки перевіряють уже після відправлення, а паровоз показують дітям після прибуття."
+        },
+        {
+          "id": "full02-l-hoyryjunan-kuulutus-q2",
+          "type": "true_false",
+          "statement_fi": "Ikkunan voi pitää matkan aikana auki.",
+          "answer": true,
+          "evidence_fi": "Ikkunat saa avata, mutta älkää kurottautuko ulos.",
+          "why_uk": "Вікна можна відчиняти, не можна лише висуватися назовні."
+        },
+        {
+          "id": "full02-l-hoyryjunan-kuulutus-q3",
+          "type": "open",
+          "prompt_fi": "Mistä linja-auto takaisin lähtee?",
+          "model_answer_fi": "Aseman takaa.",
+          "evidence_fi": "linja-autossa, jonka pysäkki on aseman takana",
+          "why_uk": "Автобусна зупинка розташована за станцією. Від тієї самої платформи о четвертій рушає потяг, а не автобус."
+        }
+      ],
+      "duration_seconds": 50.26,
+      "bytes": 257361,
+      "sha256": "76162d5ec1e4e8cc1ce6c4f5bc5aef3786a76b62639089092305bf27ef37c00a",
+      "script_sha256": "eff31397b5595c11cd187719533eee156633ea28d80d83a143dfd3a6bea53339",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-kuuntelu",
+        "content_hash": "sha256:772dc54d2806014d01a499c99a9b6047bf9d82e848fee4492651b0015d185f57"
+      }
+    },
+    {
       "id": "full02-l-sahkosopimus",
       "title_fi": "Puhelu sähköyhtiöön",
       "aimed_at": "B1",
@@ -742,6 +803,96 @@
         "schema": "hospodar-editor-check-v1",
         "round": "2026-12-24-taysi",
         "content_hash": "sha256:52078f9cdecbdb9ef5e235f3f7e099f4165ba0a9ebced1d3f9fae5a2c1b260da"
+      }
+    },
+    {
+      "id": "full02-l-omenat-aidan-yli",
+      "title_fi": "Omenoita aidan yli",
+      "aimed_at": "B1",
+      "genre": "chat",
+      "path": "assets/audio/exam/b1/full02-l-omenat-aidan-yli.ogg",
+      "synthetic_audio": true,
+      "speaker": "Piper Harri (low), one synthetic voice; a second speaker is the same voice made higher",
+      "speakers": [
+        "B",
+        "A",
+        "B",
+        "A",
+        "B",
+        "A",
+        "B",
+        "A",
+        "B",
+        "A",
+        "B",
+        "A"
+      ],
+      "segments_fi": [
+        "Huomenta, Tuomas! Onko sinulla hetki aikaa? Kyse on tuosta omenapuustasi.",
+        "Huomenta, Raili. Anteeksi, oksat roikkuvat taas sinun puolellasi. Lupasin sahata ne jo keväällä.",
+        "Ei, älä sahaa! Oksista on pelkkää iloa, kesällä istun niiden varjossa. Mutta omenoita putoaa nurmikolleni niin paljon, että en tiedä, mitä niillä tekisin.",
+        "Ota ihmeessä niin paljon kuin haluat. Meidän pakastimemme on jo täynnä.",
+        "Kiitos, mutta en minäkään yksin jaksa niitä syödä. Viedäänkö ne mehuasemalle? Siellä omenat puristetaan mehuksi odottaessa.",
+        "Hyvä ajatus. Autoni on vain juuri nyt korjaamolla.",
+        "Mennään minun autollani. Mutta painavia laatikoita en jaksa nostella.",
+        "Minä hoidan nostamisen. Sopiiko lauantai?",
+        "Lauantaina menen tyttäreni luo. Entä sunnuntai?",
+        "Mehuasema on silloin kiinni. Miten olisi maanantai-ilta? Pääsen töistä neljältä.",
+        "Se käy. Ja mehu jaetaan puoliksi.",
+        "Ota sinä isompi osa. Sinähän ne omenat olet haravoinut."
+      ],
+      "questions": [
+        {
+          "id": "full02-l-omenat-aidan-yli-q1",
+          "type": "single_choice",
+          "prompt_fi": "Mikä Railia miellyttää Tuomaksen puussa?",
+          "options_fi": [
+            "Oksien varjo",
+            "Omenoiden maku",
+            "Kukkien tuoksu"
+          ],
+          "correct_index": 0,
+          "evidence_fi": "Oksista on pelkkää iloa, kesällä istun niiden varjossa.",
+          "why_uk": "Райлі тішиться гілками, бо влітку сидить у їхньому затінку. Яблук на газоні аж забагато, а про смак і цвіт у розмові не йдеться."
+        },
+        {
+          "id": "full02-l-omenat-aidan-yli-q2",
+          "type": "true_false",
+          "statement_fi": "Tuomaksen pakastimeen mahtuu vielä omenoita.",
+          "answer": false,
+          "evidence_fi": "Meidän pakastimemme on jo täynnä.",
+          "why_uk": "Морозильник у Туомаса вже повний, тому він охоче віддає яблука сусідці."
+        },
+        {
+          "id": "full02-l-omenat-aidan-yli-q3",
+          "type": "single_choice",
+          "prompt_fi": "Milloin he lähtevät mehuasemalle?",
+          "options_fi": [
+            "Lauantaina",
+            "Sunnuntaina",
+            "Maanantaina"
+          ],
+          "correct_index": 2,
+          "evidence_fi": "Miten olisi maanantai-ilta?",
+          "why_uk": "У суботу Райлі їде до доньки, у неділю там, де чавлять сік, зачинено, тому домовляються на вечір понеділка."
+        },
+        {
+          "id": "full02-l-omenat-aidan-yli-q4",
+          "type": "open",
+          "prompt_fi": "Miksi Tuomaksen mielestä Railin pitäisi saada enemmän mehua?",
+          "model_answer_fi": "Koska Raili on haravoinut omenat.",
+          "evidence_fi": "Sinähän ne omenat olet haravoinut.",
+          "why_uk": "Яблука з газону згрібає Райлі, тому Туомас не хоче ділити сік порівну й віддає більшу частину."
+        }
+      ],
+      "duration_seconds": 71.79,
+      "bytes": 333439,
+      "sha256": "26bd20fb56dc010864330b29befe1dcd5bfb62b82025b59c64f8e5d67fe9be6f",
+      "script_sha256": "36cfca6f379ae38b82f8e205a74a68f11d17f4965a83a6209429a22d166e6e8f",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-kuuntelu",
+        "content_hash": "sha256:e05e3560410f76be109fb276d89661e4e761df51bd21b6a45c1e7eb69456ce88"
       }
     },
     {

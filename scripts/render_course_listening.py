@@ -38,7 +38,7 @@ BANKS = (
     ("learning/exercises/b1/diagnostics/start-step-v1.json", "assets/audio/start", "tts_start_step", "start_step_manifest"),
 )
 SEGMENT_GAP, SENTENCE_GAP = 0.8, 0.45
-SHORT_LEVELS = {"A2.1"}      # beginners' lessons and the start step are short on purpose; every other lesson lasts a minute or more
+SHORT_LEVELS = {"A2.1", "A2.2"}      # beginners' lessons and the start step are short on purpose; every other lesson lasts a minute or more
 MEASURED = ("path", "subtitles_path", "transcript_path", "duration_seconds", "bytes", "sha256", "text_sha256")
 
 

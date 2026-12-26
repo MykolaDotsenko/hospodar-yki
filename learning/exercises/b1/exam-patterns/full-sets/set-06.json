@@ -7,7 +7,7 @@
   "not_official_yki": true,
   "exact_digital_format_verified": false,
   "human_cefr_calibrated": false,
-  "scope_warning": "Original practice set. Task families follow research/yki/yki-official-patterns-v2.json; the number of items (61 on texts and recordings: the reading part has eight texts and 33 items, the speaking part two conversations of six turns, as seen in the practice test of the Finnish National Agency for Education; the listening part is this app's own six recordings), timing and screen behaviour are this app's own choice, not verified facts about the 2027 digital exam. \"aimed_at\" is the level the author wrote for, not a measured difficulty. Listening uses one synthetic voice in two variants. Open answers, writing and speaking are never scored; model answers are examples for after the attempt.",
+  "scope_warning": "Original practice set. Task families follow research/yki/yki-official-patterns-v2.json; the number of items (68 on texts and recordings: the reading part has eight texts and 33 items, the speaking part two conversations of six turns, as seen in the practice test of the Finnish National Agency for Education; the listening part has eight recordings, as seen there, with 35 items of this app's own), timing and screen behaviour are this app's own choice, not verified facts about the 2027 digital exam. \"aimed_at\" is the level the author wrote for, not a measured difficulty. Listening uses one synthetic voice in two variants. Open answers, writing and speaking are never scored; model answers are examples for after the attempt.",
   "exam_only": "No LEARN module may load this file: an item here is first seen in an exam attempt.",
   "audio": {
     "human": false,
@@ -556,6 +556,69 @@
       }
     },
     {
+      "id": "full06-l-koiranayttelyn-kuulutus",
+      "title_fi": "Kuulutus koiranäyttelyssä",
+      "aimed_at": "B1",
+      "genre": "announcement",
+      "path": "assets/audio/exam/b1/full06-l-koiranayttelyn-kuulutus.ogg",
+      "synthetic_audio": true,
+      "speaker": "Piper Harri (low), one synthetic voice; a second speaker is the same voice made higher",
+      "speakers": [
+        "B",
+        "B",
+        "B",
+        "B",
+        "B"
+      ],
+      "segments_fi": [
+        "Hyvää iltapäivää koiranäyttelyn vieraille. Meillä on muutama tiedotus. Jos etsitte jotakin tiettyä rotua, päivän aikataulu on luettavissa kahvilan seinällä.",
+        "Kehä neljä on siirretty telttaan, koska kenttä on yöllisen sateen jäljiltä liukas. Arvostelu alkaa siellä kaksikymmentä minuuttia myöhässä.",
+        "Punaisen pakettiauton omistaja, koiranne haukkuu autossa, ja aurinko paistaa suoraan sisään. Tulkaa heti paikalle. Auto on parkkipaikalla pääportin vieressä.",
+        "Pentujen esitys, jota moni on odottanut, alkaa kello kaksi. Pentuja saa silittää vasta esityksen jälkeen ja vain omistajan luvalla.",
+        "Yleisön suosikki valitaan kello neljä. Äänestää voi kahvilan vieressä, ja äänestäneiden kesken arvotaan lahjakortti."
+      ],
+      "questions": [
+        {
+          "id": "full06-l-koiranayttelyn-kuulutus-q1",
+          "type": "true_false",
+          "statement_fi": "Päivän aikataulu löytyy pääportin vierestä.",
+          "answer": false,
+          "evidence_fi": "päivän aikataulu on luettavissa kahvilan seinällä",
+          "why_uk": "Розклад дня висить на стіні кав'ярні, а біля головної брами стоїть лише червоний фургон."
+        },
+        {
+          "id": "full06-l-koiranayttelyn-kuulutus-q2",
+          "type": "single_choice",
+          "prompt_fi": "Miksi kehä neljä ei ole kentällä?",
+          "options_fi": [
+            "Siellä on liian kuuma.",
+            "Maa on siellä liian märkä.",
+            "Pennut tarvitsevat kentän itselleen."
+          ],
+          "correct_index": 1,
+          "evidence_fi": "kenttä on yöllisen sateen jäljiltä liukas",
+          "why_uk": "Уночі йшов дощ, земля на полі мокра й слизька, тому четвертий ринг перенесли в намет. Сонце пече в машині, а не на полі. Цуценята цього місця не займають."
+        },
+        {
+          "id": "full06-l-koiranayttelyn-kuulutus-q3",
+          "type": "open",
+          "prompt_fi": "Missä kohdassa parkkipaikkaa punainen pakettiauto on?",
+          "model_answer_fi": "Pääportin vieressä.",
+          "evidence_fi": "Auto on parkkipaikalla pääportin vieressä.",
+          "why_uk": "Червоний фургон стоїть на стоянці біля головних воріт, і власника просять негайно підійти."
+        }
+      ],
+      "duration_seconds": 51.01,
+      "bytes": 241057,
+      "sha256": "d906bf5b50fc9779632b874f0f8a5d78b57cc388056c36c2ef0bba3787b724f3",
+      "script_sha256": "2a03a895c60453ee1d5ca7cbf31a507299d8357262f2f91f4370324494fa8a84",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-kuuntelu",
+        "content_hash": "sha256:29a8a97b59158ddc818569c10774ba19f443cdbe67b3f33dba4a7873b9bc6d68"
+      }
+    },
+    {
       "id": "full06-l-konserttimatkan-tiedustelu",
       "title_fi": "Puhelu matkatoimistoon",
       "aimed_at": "B1",
@@ -749,6 +812,96 @@
         "schema": "hospodar-editor-check-v1",
         "round": "2026-12-24-taysi",
         "content_hash": "sha256:122f20a2faa10601e980985bb4c162655b1d8e08b6105301c5e7a50f8b9dc920"
+      }
+    },
+    {
+      "id": "full06-l-minka-variset-seinat",
+      "title_fi": "Minkä väriset seinät?",
+      "aimed_at": "B1",
+      "genre": "chat",
+      "path": "assets/audio/exam/b1/full06-l-minka-variset-seinat.ogg",
+      "synthetic_audio": true,
+      "speaker": "Piper Harri (low), one synthetic voice; a second speaker is the same voice made higher",
+      "speakers": [
+        "B",
+        "A",
+        "B",
+        "A",
+        "B",
+        "A",
+        "B",
+        "A",
+        "B",
+        "A",
+        "B",
+        "A"
+      ],
+      "segments_fi": [
+        "No niin, Joel. Kumpi olohuoneeseen, tämä vihreä vai tuo vaaleanharmaa?",
+        "Harmaa. Vihreässä huoneessa tuntisin olevani hammaslääkärissä.",
+        "Mutta Joel, juuri sinähän halusit väriä! Sanoit, että olet kyllästynyt valkoisiin seiniin.",
+        "Niin sanoin, mutta ajattelin ehkä keltaista. Tai entä jos maalataan vain yksi seinä, se ikkunaa vastapäätä?",
+        "Tuossa on järkeä, Joel. Silloin vihreäkään ei olisi liikaa.",
+        "Hyvä on. Mutta ostetaan ensin pieni purkki ja kokeillaan. Viime kerralla keittiön seinistä tuli ihan erilaiset kuin kuvassa.",
+        "Muistan. Niistä piti tulla kermanväriset, ja niistä tuli vaaleanpunaiset.",
+        "Sinun äitisi kehui niitä, Noora.",
+        "Hän yritti olla kohtelias. No, kuka maalaa? Minun selkäni on vielä kipeä.",
+        "Minä maalaan, jos sinä suojaat lattian.",
+        "Sopii. Ja pyydetäänkö veljeäsi siirtämään kirjahylly?",
+        "Joo, soitan hänelle tänään. Minäkin autoin häntä, kun hän muutti."
+      ],
+      "questions": [
+        {
+          "id": "full06-l-minka-variset-seinat-q1",
+          "type": "single_choice",
+          "prompt_fi": "Mitä väriä Joel oli itse ajatellut?",
+          "options_fi": [
+            "Keltaista",
+            "Valkoista",
+            "Kermanväristä"
+          ],
+          "correct_index": 0,
+          "evidence_fi": "Niin sanoin, mutta ajattelin ehkä keltaista.",
+          "why_uk": "Йоель хотів кольору й думав про жовтий. Білі стіни йому набридли, а кремовою колись мала стати кухня."
+        },
+        {
+          "id": "full06-l-minka-variset-seinat-q2",
+          "type": "true_false",
+          "statement_fi": "Useimpia olohuoneen seiniä ei maalata.",
+          "answer": true,
+          "evidence_fi": "Tai entä jos maalataan vain yksi seinä, se ikkunaa vastapäätä?",
+          "why_uk": "Йоель пропонує пофарбувати лише одну стіну, навпроти вікна, і Ноора погоджується. Решта стін лишається як є."
+        },
+        {
+          "id": "full06-l-minka-variset-seinat-q3",
+          "type": "open",
+          "prompt_fi": "Minkä väriset keittiön seinistä tuli?",
+          "model_answer_fi": "Vaaleanpunaiset.",
+          "evidence_fi": "niistä tuli vaaleanpunaiset",
+          "why_uk": "Стіни на кухні мали бути кремовими, а вийшли рожевими."
+        },
+        {
+          "id": "full06-l-minka-variset-seinat-q4",
+          "type": "single_choice",
+          "prompt_fi": "Mikä jää Nooran tehtäväksi?",
+          "options_fi": [
+            "Maalin levittäminen",
+            "Veljelle soittaminen",
+            "Lattian peittäminen"
+          ],
+          "correct_index": 2,
+          "evidence_fi": "Minä maalaan, jos sinä suojaat lattian.",
+          "why_uk": "Фарбує Йоель, братові теж телефонує Йоель, а Ноора накриває підлогу, бо ще болить спина."
+        }
+      ],
+      "duration_seconds": 71.29,
+      "bytes": 326001,
+      "sha256": "bff08c32daa160d73515bb0d4a0e665943c8fd868aa2f1b4a1aa1d9c8dabff10",
+      "script_sha256": "00c9cb83aed1138ee1c953bd4f3db71c633a391abfd5c40d381beb52da1a71e2",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-26-kuuntelu",
+        "content_hash": "sha256:2d6419d3ee95d0827b7bb6c0734c290473a68575a6f9dda9ee30e60be1966464"
       }
     },
     {
