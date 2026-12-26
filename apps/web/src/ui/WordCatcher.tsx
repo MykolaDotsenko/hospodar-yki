@@ -64,7 +64,7 @@ export function WordCatcher({ store, words, from, onAdded }: { store: WordStore;
 
   async function add(c: Caught) {
     clearTimeout(timer.current);
-    const known = lookUpMet(c.word);
+    const known = lookUpMet(c.word, c.sentence);
     // the first word of a sentence is not a name because of its capital letter
     const plain = c.sentence.startsWith(c.word) && /^\p{Lu}[^\p{Lu}]*$/u.test(c.word) ? c.word[0]!.toLocaleLowerCase("fi") + c.word.slice(1) : c.word;
     const fi = known?.fi ?? plain;

@@ -131,13 +131,14 @@ describe("the app's own words for «Мій словник»", () => {
     const rank = new Map(newsWords.split("\n").slice(1).map((l, i) => [l.split("\t")[0]!.toLowerCase(), i] as const));
     const others = new Set(lexicon.filter(e => !e.ref.startsWith("cw-") && [THINGS, THEME_WORDS, "Слова завдань"].includes(e.from)).map(e => wordKey(e.fi)));
     const tasks = examBlueprints.flatMap(b => itemsFor(b.id)).flatMap(i => [i.prompt, i.passage ?? ""]).join(" ");
+    const all = new Set(lexicon.map(e => wordKey(e.fi)));
     expect(coreItems.length).toBeGreaterThanOrEqual(1300);
     expect(new Set(coreItems.map(i => wordKey(i.word_fi))).size).toBe(coreItems.length);
     expect(new Set(coreItems.map(i => i.sentence_fi)).size).toBe(coreItems.length);
     for (const i of coreItems) {
       const e = coreEntry(i);
       expect(others.has(wordKey(i.word_fi)), i.word_fi).toBe(false);
-      expect(lexicon.some(x => wordKey(x.fi) === wordKey(i.word_fi)), i.word_fi).toBe(true);          // found by typing it, whichever list has it
+      expect(all.has(wordKey(i.word_fi)), i.word_fi).toBe(true);          // found by typing it, whichever list has it
       expect([markAt(e.sentence_fi, e.mark ?? e.fi) !== null, e.place], i.word_fi).toEqual([true, null]);
       expect([i.meaning_uk, i.sentence_uk].every(t => /\p{Script=Cyrillic}/u.test(t) && !/[ыэъё]/iu.test(t)), i.word_fi).toBe(true);
       if (i.sentence_fi.split(/\s+/).length > 2) expect(tasks, i.word_fi).not.toContain(i.sentence_fi);   // «Kiitos avusta!» belongs to everyone
@@ -172,9 +173,32 @@ describe("the app's own words for «Мій словник»", () => {
     expect([...unknown].sort()).toEqual([...byHand].sort());
   });
 
+  it("a word in its dictionary form is always itself, whatever order the banks stand in («tukea» is not the noun tuki)", () => {
+    for (const e of lexicon) expect(lookUp(e.fi)?.fi, e.ref).toBe(e.fi);
+    expect([lookUp("tukea"), lookUp("tuki")].map(e => e?.fi)).toEqual(["tukea", "tuki"]);
+  });
+
   it("a word tapped in a text is read as what it most often is there, a word typed on purpose stays itself", () => {
     expect([lookUpMet("voi"), lookUpMet("Jää"), lookUpMet("halua"), lookUpMet("lihasta")].map(e => e?.fi)).toEqual(["voida", "jäädä", "haluta", "liha"]);
     expect([lookUp("jää"), lookUp("muisti")].map(e => e?.fi)).toEqual(["jää", "muisti"]);
     expect([lookUp("satoja"), lookUp("valokuvaan")]).toEqual([null, null]);      // hundreds, not harvests; into the photo, not «I photograph»
+  });
+
+  it("the sentence decides between two words that look the same: sentences of the app's own tasks", () => {
+    const met: readonly (readonly [string, string, string | undefined])[] = [
+      ["jää", "Pihallanne on paksu jää.", "jää"], ["jää", "Jää voi pettää, ja ihminen voi pudota kylmään veteen.", "jää"], ["jää", "Lautta ei kulje, koska jää on liian heikkoa.", "jää"],
+      ["jää", "Sosiaaliturva auttaa, jos ihminen sairastuu tai jää työttömäksi.", "jäädä"], ["jää", "Jos sinulla on kuumetta, jää kotiin.", "jäädä"], ["jään", "Jään päällä on puutolppa.", "jää"], ["jään", "Jään pois seuraavalla pysäkillä.", "jäädä"],
+      ["voi", "Lisää listalle vielä kahvi ja voi.", "voi"], ["voi", "Torstaina asentaja on töissä pitempään ja voi tulla kello viisi.", "voida"], ["voi", "Voi, ikävä kuulla.", undefined],
+      ["palaa", "Eteisessä palaa valo, vaikka ketään ei ole kotona.", "palaa"], ["palaa", "Kerromme lipunmyynnissä heti, kun hän palaa.", "palata"],
+      ["muisti", "Mummolla on vieläkin erinomainen muisti.", "muisti"], ["muisti", "Hän muisti asiakkaan entuudestaan.", "muistaa"],
+      ["usko", "Usko omiin kykyihin auttaa vaikeissa tilanteissa.", "usko"], ["usko", "En silti usko, että hän häpeää teidän kieltänne.", "uskoa"],
+      ["soitin", "Hänelle tulee silloin uusi soitin.", "soitin"], ["soitin", "Soitin huoltoon, ja huoltomies lupasi tulla tunnin kuluttua.", "soittaa"],
+      ["vaivaa", "Toivottavasti tästä ei ole teille vaivaa.", "vaiva"], ["vaivaa", "Kerro, mikä sinua vaivaa ja milloin se alkoi.", "vaivata"],
+      ["seuraa", "Lähde mukaan, niin saan seuraa.", "seura"], ["seuraa", "Mitä siitä seuraa?", "seurata"],
+      ["haittaa", "Linnuista ei ole kenellekään haittaa.", "haitta"], ["haittaa", "Ei se haittaa, pärjään ilman sitä.", "haitata"], ["haittaa", "Jatkuva melu haittaa työntekoa.", "haitata"],
+      ["palkkaa", "Tarjoilija saa palkkaa, joten hän ei tarvitse juomarahaa.", "palkka"], ["palkkaa", "Yritys palkkaa kesäksi kymmenen nuorta.", "palkata"],
+      ["roskaa", "Toiseksi tupakoinnista jää roskaa.", "roska"], ["roskaa", "Älä roskaa luontoa, vie jätteet mukanasi.", "roskata"],
+    ];
+    for (const [word, sentence, fi] of met) expect(lookUpMet(word, sentence)?.fi, sentence).toBe(fi);
   });
 });

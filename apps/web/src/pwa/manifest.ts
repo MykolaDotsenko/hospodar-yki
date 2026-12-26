@@ -4,9 +4,10 @@
  * A video is offered offline only with its captions in the same build (A11Y-03): without them it is not playable here.
  * The captions themselves are small text files and belong to the shell. The stories read aloud take more space
  * than all other recordings together, so they are a pack of their own: the short recordings can be saved without them.
+ * The sentences of the dictionary words are thousands of tiny files, more than all recordings of the tasks: a pack of their own too.
  */
 export interface OfflineFile { url: string; bytes: number; sha256?: string }
-export interface OfflinePack { id: "audio" | "stories" | "pictures" | "video"; title_uk: string; files: OfflineFile[]; bytes: number }
+export interface OfflinePack { id: "audio" | "words" | "stories" | "pictures" | "video"; title_uk: string; files: OfflineFile[]; bytes: number }
 export interface OfflineManifest { buildId: string; shell: string[]; shellBytes: number; packs: OfflinePack[]; notOffline: { videos: number } }
 
 const ext = (f: string) => (f.split("?")[0]!.match(/\.([a-z0-9]+)$/i)?.[1] ?? "").toLowerCase();
@@ -18,6 +19,9 @@ const VIDEO = new Set(["webm", "mp4", "m4v", "mov"]);
 /** `assets/jenni-puhekieli-DR7TKUfw.webm` → `jenni-puhekieli`; its captions are `jenni-puhekieli.fi-….vtt`. A story read
  *  aloud has captions named the same way; no other recording has. */
 const mediaName = (url: string) => url.split("/").pop()!.replace(/(-[\w-]{8})?\.[a-z0-9]+$/i, "");
+
+/** The recordings of `assets/audio/words/` are named after the word banks; no other recording begins so (offline.test.ts). */
+export const wordRecording = (url: string): boolean => /^(?:cw|tw|ow|iw|ctx(?!-dialog)|rektio)-/.test(url.split("/").pop()!);
 
 export function planOffline(files: OfflineFile[], buildId: string): OfflineManifest {
   if (!/^[a-f0-9]{8,64}$/.test(buildId)) throw new TypeError("buildId must be a hex digest");
@@ -32,9 +36,10 @@ export function planOffline(files: OfflineFile[], buildId: string): OfflineManif
   };
   return {
     buildId, shell: shellFiles.map(f => f.url), shellBytes: shellFiles.reduce((n, f) => n + f.bytes, 0),
-    packs: [pack("audio", "Аудіо: аудіювання, речення слів, записи текстів бібліотеки, медіатека й записи для іспиту", AUDIO, f => !captioned(f)),
+    packs: [pack("audio", "Аудіо: аудіювання, записи текстів бібліотеки, медіатека й записи для іспиту", AUDIO, f => !captioned(f) && !wordRecording(f.url)),
+      pack("words", "Слова: речення зі словника на слух", AUDIO, f => wordRecording(f.url)),
       pack("stories", "Новели живим голосом", AUDIO, captioned), pack("pictures", "Фото: фото-місії, медіатека й слова словника", PICTURES),
-      pack("video", "Відео: аудіювання з живими людьми, разом із субтитрами", VIDEO, captioned)].filter(p => (p.id !== "video" && p.id !== "stories") || p.files.length > 0),
+      pack("video", "Відео: аудіювання з живими людьми, разом із субтитрами", VIDEO, captioned)].filter(p => p.id === "audio" || p.id === "pictures" || p.files.length > 0),
     notOffline: { videos: list.filter(f => VIDEO.has(ext(f.url)) && !captioned(f)).length },
   };
 }
