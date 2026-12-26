@@ -8957,6 +8957,14 @@
         {
           "file": "apps/web/e2e/opening.spec.ts",
           "contains": "the app's own script does not arrive: after some seconds the page explains the wait, and its link opens the app once the network is back"
+        },
+        {
+          "file": "apps/web/e2e/opening.spec.ts",
+          "contains": "one of the app's files is interrupted on the way: the page opens itself once more and Home comes; if that fails too, it stops and explains"
+        },
+        {
+          "file": "apps/web/e2e/opening.spec.ts",
+          "contains": "the app's script is only slow: one quiet line, then the explanation, and no opening of its own accord"
         }
       ]
     },

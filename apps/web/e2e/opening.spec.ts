@@ -40,7 +40,6 @@ test("the app's own script does not arrive: after some seconds the page explains
   await page.goto("./");
   await expect(page.getByRole("status")).toHaveText("Відкриваю…");
   const line = page.getByText("Перше відкриття на повільному зв'язку триває довше");
-  await expect(line).toBeHidden();                                            // an ordinary wait stays one quiet line
   await expect(line).toBeVisible({ timeout: 10_000 });
   expect(await serious(page)).toEqual([]);
   expect(await fits(page)).toBe(true);
@@ -48,6 +47,38 @@ test("the app's own script does not arrive: after some seconds the page explains
   await page.getByRole("link", { name: "відкрий сторінку ще раз" }).click();
   await expect(page.getByRole("heading", { name: "Що сьогодні робимо?" })).toBeVisible();
   await expect(line).toHaveCount(0);
+});
+
+test("one of the app's files is interrupted on the way: the page opens itself once more and Home comes; if that fails too, it stops and explains", async ({ page }) => {
+  const file = /\/assets\/dialogues-[^/]*\.js$/;                              // a file the app cannot start without
+  const line = page.getByText("Перше відкриття на повільному зв'язку триває довше");
+  let asked = 0, broken = 1;
+  await page.route(file, route => { asked++; return broken-- > 0 ? route.abort() : route.continue(); });
+  await page.goto("./");
+  await expect(page.getByRole("heading", { name: "Що сьогодні робимо?" })).toBeVisible();
+  expect(asked).toBe(2);
+  expect(await page.evaluate(() => sessionStorage.length)).toBe(0);            // the next start has its own second try
+  asked = 0; broken = Infinity;
+  await page.goto("./");
+  await expect(line).toBeVisible();
+  await page.waitForTimeout(1000);
+  expect(asked).toBe(2);                                                       // once, never in a loop
+  await expect(page.getByRole("status")).toHaveText("Відкриваю…");
+});
+
+test("the app's script is only slow: one quiet line, then the explanation, and no opening of its own accord", async ({ page }) => {
+  let go = () => {}, opened = 0;
+  const wait = new Promise<void>(done => { go = done; });
+  await page.route(/\/assets\/index-[^/]*\.js$/, async route => { await wait; await route.continue(); });
+  page.on("request", r => { if (r.isNavigationRequest()) opened++; });
+  await page.goto("./", { waitUntil: "commit" });
+  const line = page.getByText("Перше відкриття на повільному зв'язку триває довше");
+  await expect(page.getByRole("status")).toHaveText("Відкриваю…");
+  await expect(line).toBeHidden();                                            // an ordinary wait stays one quiet line
+  await expect(line).toBeVisible({ timeout: 10_000 });
+  go();
+  await expect(page.getByRole("heading", { name: "Що сьогодні робимо?" })).toBeVisible();
+  expect(opened).toBe(1);
 });
 
 test("a screen whose file does not arrive: the app stays, names it and offers to try again; the other sections still open", async ({ page }) => {

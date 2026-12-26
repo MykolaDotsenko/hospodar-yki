@@ -11,6 +11,7 @@ import "./styles.css";
 import { registerServiceWorker } from "./pwa/offline.ts";
 import { installDoubleTapGuard } from "./ui/doubleTapGuard.ts";
 
+document.documentElement.dataset.started = "yes";              // every file is here: late-line-plugin.ts need not open the page again
 const icon = document.createElement("link");
 icon.rel = "icon"; icon.type = "image/svg+xml"; icon.href = markUrl;
 document.head.append(icon);

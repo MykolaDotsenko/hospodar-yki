@@ -5,6 +5,7 @@ import { CriteriaLook } from "../ui/CriteriaLook.tsx";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 import { whenUk } from "../ui/formatUk.ts";
 import { OwnTextCues } from "../ui/OwnTextCues.tsx";
+import { useEarlyCheck } from "../ui/TextCheck.tsx";
 import { OwnTextLook } from "../ui/OwnTextLook.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
 import type { R08Saving } from "./R08MissionScreen.tsx";
@@ -37,6 +38,7 @@ export function TaskTextRun({ set, mode, preview, onExit, exitLabel = "До сп
   // the points still to be shown: all of them at first, after an addition only what was missing
   const asked = points.map((_, i) => i).filter(i => !session.added || session.cover![i] === -1), step = asked.findIndex(i => (input.at[i] ?? null) === null);
   useLayoutEffect(() => { startStep(heading.current); }, [phase, step]);
+  useEarlyCheck(session.own && latestAnswer(session).text);
   const act: typeof go = ev => { setPick(null); go(ev); };
 
   const submitRead = submit(() => {
