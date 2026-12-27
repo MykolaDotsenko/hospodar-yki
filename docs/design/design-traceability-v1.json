@@ -12863,6 +12863,14 @@
         {
           "file": "apps/web/src/pwa/offline.test.ts",
           "contains": "UC-02 a recording is found in its pack by its address, and one saving at a time runs, whichever screen began it"
+        },
+        {
+          "file": "apps/web/src/pwa/offline.test.ts",
+          "contains": "UC-02 a first request that fails as the internet comes back is asked again; a network that stays silent is never called a build without offline files"
+        },
+        {
+          "file": "apps/web/e2e/recording-problem.spec.ts",
+          "contains": "UC-02 the internet is back but does not answer yet: the task and «Офлайн-доступ» say that, not that saving is impossible, and asking again brings the offer"
         }
       ],
       "note": "25.12.2026: under the main recording of a task a closed line «Слухати без інтернету» offers this one recording or its pack, each with its size; a recording that was missing without internet offers the same as soon as the network is back. Not in the exam. A saving goes on while the learner works, but not after the page is closed."
