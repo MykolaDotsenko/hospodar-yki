@@ -318,15 +318,15 @@
           },
           {
             "kind": "stance",
-            "fi": "Mitä puhuja ajattelee, kun hän sanoo: ”Me ei päästä kehumaan”?",
+            "fi": "Miten Kaisa suhtautuu leivän kuljettamiseen?",
             "options_fi": [
-              "Kehuminen on heistä huonoa tapaa.",
-              "Koneiden puute on heille ongelma.",
-              "Käsityö on heille ylpeyden aihe."
+              "Hän kaipaa sitä välillä.",
+              "Hän tekee sitä yhä vuorollaan.",
+              "Hän jättää sen nuoremmille."
             ],
             "correct_index": 2,
-            "evidence_fi": "Täällä joka leipä rakkaudella pyöritetään",
-            "why_uk": "Це лише схоже на вибачення. Відразу після цього сказано, що кожен хліб тут формують із любов'ю: ручною працею в пекарні пишаються."
+            "evidence_fi": "nuoremmat ajelkoot ja kannelkoot niitä laatikoita",
+            "why_uk": "«Ajelkoot ja kannelkoot» — хай собі їздять і носять: розвезення Kaisa залишає молодшим, а собі — випікання."
           },
           {
             "kind": "reason",
@@ -448,27 +448,27 @@
             },
             {
               "kind": "stance",
-              "fi": "Miksi opettajat sanovat ”varo vaan”?",
+              "fi": "Millä mielellä opettajat varoittavat yhteisopetuksesta?",
               "options_fi": [
-                "Yksin ei enää halua opettaa.",
-                "Työparin kanssa voi riitautua.",
-                "Työ vie paljon vapaa-aikaa."
+                "Leikillään, sillä he pitävät siitä.",
+                "Tosissaan, sillä se vie voimia.",
+                "Harmissaan, sillä se jäi kesken."
               ],
               "correct_index": 0,
-              "evidence_fi": "ei välttämättä oo enää paluuta semmoseen yksin tehtävään työhön",
-              "why_uk": "Це жартівливе застереження: спільна робота так затягує, що працювати наодинці вже не хочеться. Нічого поганого після «varo vaan» не названо."
+              "evidence_fi": "Tää vie mukanaan.",
+              "why_uk": "Застереження жартівливе: спільна робота захоплює («vie mukanaan»), і повертатися до попереднього вже не хочеться. Нічого поганого далі не названо."
             },
             {
               "kind": "reason",
-              "fi": "Mitä yhteisopetus puhujan mukaan vaatii?",
+              "fi": "Mitä opettajaparin kannattaa puhujien mielestä miettiä yhdessä?",
               "options_fi": [
-                "Sitoutumista ajatukseen",
-                "Lupaa koulun johdolta",
-                "Kokemusta monesta aineesta"
+                "Haluavatko he tehdä työtä näin",
+                "Kumpi vastaa mistäkin aineesta",
+                "Kuinka paljon aikaa siihen kuluu"
               ],
               "correct_index": 0,
-              "evidence_fi": "pitäähän siihen sitoutua tietenki, siihen ajatukseen",
-              "why_uk": "Після жарту йде серйозне: треба справді прийняти саму ідею й триматися її («sitoutua»). Про дозвіл чи досвід не йдеться."
+              "evidence_fi": "miettiä, että onko tää se, mitä me halutaan tehä",
+              "why_uk": "Радять поговорити й подумати, чи це справді те, чого хочуть обоє. Про поділ предметів чи час не йдеться."
             }
           ],
           "place": {
@@ -528,8 +528,8 @@
       },
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kysymykset",
-        "content_hash": "sha256:5b0b8551c83d41de61e628ac717a7d06d31c0f75814dfdf23ce2b7124f0e7d65"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:ab8a4fa637b109fe738308f0911ee3c4fecdc4970a1754d28c01a4944f416ba6"
       }
     },
     {
@@ -1104,15 +1104,15 @@
           },
           {
             "kind": "stance",
-            "fi": "Mitä puhuja arvostaa Samulin tavassa toimia?",
+            "fi": "Miltä puhujasta tuntui syksyn alussa Samulin kanssa?",
             "options_fi": [
-              "Sitä, että hän auttoi paperitöissä",
-              "Sitä, että hän antoi valmiit säännöt",
-              "Sitä, että hän ei vahtinut vierestä"
+              "Että oma työ jää sivuun",
+              "Että neuvoja tulee liikaa",
+              "Että saa tehdä työtä omalla tavallaan"
             ],
             "correct_index": 2,
-            "evidence_fi": "Samuli ei oo koko ajan niskan takana varmistelemassa",
-            "why_uk": "«Niskan takana» — стояти над душею: Samuli цього не робив. Готових правил він теж не давав: казав свою думку, але не як єдину правильну."
+            "evidence_fi": "mä saan tehä sitä mun työtä myös oman näkösesti",
+            "why_uk": "«Oman näkösesti» — на власний лад. Розмов і порад було багато, але мовець не каже, що їх забагато."
           },
           {
             "kind": "reason",
@@ -1305,8 +1305,8 @@
       },
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kysymykset",
-        "content_hash": "sha256:1b6dfc648880e427e14e902724abddf1d99bb8d57b0087ca00f08621ff1580f2"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:72f873cfb727747264ff676244f95245d519705db4df576ed6a181b3f4e607fa"
       }
     },
     {
@@ -2001,15 +2001,15 @@
             },
             {
               "kind": "reason",
-              "fi": "Mitä tapahtuisi, jos viljelijä luopuisi omasta osuudestaan?",
+              "fi": "Kuinka suuri osa leivän hinnasta menee puhujan mukaan viljelijälle?",
               "options_fi": [
-                "Leipä halpenisi selvästi.",
-                "Kauppa ottaisi rahat itselleen.",
-                "Hinta tuskin muuttuisi."
+                "Noin viidesosa",
+                "Noin kymmenesosa",
+                "Noin kahdeskymmenesosa"
               ],
               "correct_index": 2,
-              "evidence_fi": "ei se hirviin paljon se leipä halpene",
-              "why_uk": "Навіть якби фермер віддав свою частку задарма, хліб майже не подешевшав би: решту ціни складає інше. Цим мовець захищає фермерів."
+              "evidence_fi": "viis prosenttia sitä viljelijän osuutta",
+              "why_uk": "«Viis prosenttia» — п'ять відсотків, тобто одна двадцята. Решту ціни складає інше, тому без частки фермера хліб майже не подешевшав би."
             }
           ],
           "place": {
@@ -2070,8 +2070,8 @@
       },
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kysymykset",
-        "content_hash": "sha256:555850808aa2920efb1dcb8635009753f8e4e47b82f0b0a9c75f6ea7c1c88eeb"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:907cf72d8d3f6bf381d38ec1ec701b30fdf054f72fa2ef66e8463cb73ce273db"
       }
     }
   ]

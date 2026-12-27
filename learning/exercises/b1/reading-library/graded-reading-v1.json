@@ -31,14 +31,14 @@
         {
           "id": "lib-a21-uusi-ryhma-main",
           "type": "single_choice",
-          "prompt_fi": "Mitä Dmytro tekee nyt?",
+          "prompt_fi": "Mihin Dmytro tarvitsee suomea?",
           "options_fi": [
-            "Hän opiskelee kurssilla.",
-            "Hän työskentelee kokkina.",
-            "Hän hoitaa lapsia kotona."
+            "Työhön ravintolassa",
+            "Puhumiseen lasten kanssa",
+            "Pelaamiseen joukkueessa"
           ],
           "correct_index": 0,
-          "evidence_fi": "nyt opiskelen"
+          "evidence_fi": "haluan töihin ravintolaan"
         },
         {
           "id": "lib-a21-uusi-ryhma-why",
@@ -81,8 +81,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kurssi",
-        "content_hash": "sha256:ace7f79d3de053cf883828fea4eebd3e54d74338225edbd5d759f80e635b4f0d"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:cb9120a5e141320af36b544d065b62b3a0c5be00d77684f5b2543587dfb0bed9"
       }
     },
     {
@@ -105,23 +105,23 @@
         {
           "id": "lib-a21-uusi-koti-main",
           "type": "single_choice",
-          "prompt_fi": "Mitä Oksanalla ei vielä ole?",
+          "prompt_fi": "Mikä huonekalu Oksanalle tulee perjantaina?",
           "options_fi": [
-            "Pöytää",
-            "Sohvaa",
-            "Tuoleja"
+            "Sohva",
+            "Sänky",
+            "Pöytä"
           ],
           "correct_index": 1,
-          "evidence_fi": "olohuoneessa ei ole vielä sohvaa"
+          "evidence_fi": "sänky tulee vasta perjantaina"
         },
         {
           "id": "lib-a21-uusi-koti-why",
           "type": "single_choice",
           "prompt_fi": "Miksi Oksana pitää kodistaan?",
           "options_fi": [
-            "Se on edullinen.",
-            "Se on iso.",
-            "Se on valoisa."
+            "Siinä on parveke.",
+            "Kauppa on lähellä.",
+            "Siellä on valoisaa."
           ],
           "correct_index": 2,
           "evidence_fi": "sillä se on valoisa"
@@ -159,8 +159,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kurssi",
-        "content_hash": "sha256:8b8937442ab1e9fa855abb98981dc6351b206cc1a5b3eb8531401de541021d6d"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:5953b81974763c5df5946a635aa9134265969203ec6d1e1bf53c4d9f59cfbab6"
       }
     },
     {
@@ -183,26 +183,26 @@
         {
           "id": "lib-a21-kahvila-kaneli-main",
           "type": "single_choice",
-          "prompt_fi": "Mihin aikaan kahvila menee lauantaina kiinni?",
+          "prompt_fi": "Kuinka monta tuntia kahvila on auki lauantaina?",
           "options_fi": [
-            "Kello 10",
-            "Kello 16",
-            "Kello 14"
+            "Kahdeksan tuntia",
+            "Kuusi tuntia",
+            "Neljä tuntia"
           ],
           "correct_index": 2,
-          "evidence_fi": "suljemme kello 14"
+          "evidence_fi": "Lauantaina avaamme kello 10 ja suljemme kello 14"
         },
         {
           "id": "lib-a21-kahvila-kaneli-why",
           "type": "single_choice",
-          "prompt_fi": "Miten kahvin saa halvemmalla?",
+          "prompt_fi": "Mitä kuuluu lounaan hintaan?",
           "options_fi": [
-            "Kun tuo oman mukin",
-            "Kun maksaa käteisellä",
-            "Kun tulee aikaisin"
+            "Kahvi",
+            "Salaatti",
+            "Pulla"
           ],
           "correct_index": 0,
-          "evidence_fi": "Ota oma muki mukaan"
+          "evidence_fi": "siihen kuuluu keitto, leipä ja kahvi"
         }
       ],
       "glosses": [
@@ -239,8 +239,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kurssi",
-        "content_hash": "sha256:62c3279f72a649be812dc0d0e76996d615c2a611dad83242983301c2c75a571a"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:ed0022dd9f3388d2bd3bffb4dce122e411d6ba76c03731823373bc3ae21124c2"
       }
     },
     {
@@ -263,26 +263,26 @@
         {
           "id": "lib-a21-laulamme-yhdessa-main",
           "type": "single_choice",
-          "prompt_fi": "Mitä tehdään laulujen jälkeen?",
+          "prompt_fi": "Mistä osallistujat lukevat laulujen sanat?",
           "options_fi": [
-            "Lähdetään heti kotiin.",
-            "Juodaan teetä ja jutellaan.",
-            "Kuunnellaan pianomusiikkia."
+            "Seinältä",
+            "Paperilta",
+            "Puhelimesta"
           ],
           "correct_index": 1,
-          "evidence_fi": "juomme teetä ja juttelemme"
+          "evidence_fi": "saat sanat paperilla"
         },
         {
           "id": "lib-a21-laulamme-yhdessa-why",
           "type": "single_choice",
-          "prompt_fi": "Mitä pitää tehdä ennen lauluiltaa?",
+          "prompt_fi": "Mitä osallistujat juovat, kun on laulettu?",
           "options_fi": [
-            "Ilmoittautua kirjastoon",
-            "Harjoitella laulut kotona",
-            "Ei mitään"
+            "Kahvia",
+            "Mehua",
+            "Teetä"
           ],
           "correct_index": 2,
-          "evidence_fi": "eikä sinun tarvitse ilmoittautua"
+          "evidence_fi": "Laulujen jälkeen juomme teetä"
         }
       ],
       "glosses": [
@@ -317,8 +317,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kurssi",
-        "content_hash": "sha256:78cbb353769b74c7b8aed66c8ee80688c00270ad1b089fbd8fb00504aff19ccc"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:4e3848605250fa155ea23be43320a94400429e9420c8f260bfbb4a6fea5b6b03"
       }
     },
     {
@@ -341,26 +341,26 @@
         {
           "id": "lib-a21-tulen-lauantaina-main",
           "type": "single_choice",
-          "prompt_fi": "Mitä Maksym pyytää Irynaa tekemään?",
+          "prompt_fi": "Mitä Maksym kertoo bussista?",
           "options_fi": [
-            "Tulemaan asemalle",
-            "Ostamaan liput",
-            "Lainaamaan laukun"
+            "Matka kestää sillä kauemmin.",
+            "Iso laukku ei mahdu siihen.",
+            "Se lähtee liian aikaisin."
           ],
           "correct_index": 0,
-          "evidence_fi": "Voitko tulla asemalle vastaan?"
+          "evidence_fi": "Tulen junalla, koska bussi on hitaampi."
         },
         {
           "id": "lib-a21-tulen-lauantaina-why",
           "type": "single_choice",
-          "prompt_fi": "Milloin Maksym tulee Turkuun?",
+          "prompt_fi": "Mitä Irynan pitää tehdä, jos hän ei pääse asemalle?",
           "options_fi": [
-            "Lauantaina kello yhdeksän",
-            "Lauantaina ennen yhtätoista",
-            "Sunnuntaina illalla"
+            "Tilata Maksymille taksi",
+            "Soittaa Maksymille",
+            "Lähettää Maksymille osoite"
           ],
           "correct_index": 1,
-          "evidence_fi": "olen Turussa ennen yhtätoista"
+          "evidence_fi": "Jos et ehdi asemalle, soita minulle"
         }
       ],
       "glosses": [
@@ -397,8 +397,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kurssi",
-        "content_hash": "sha256:10cbabc3d6e8a69862b4a2879fa3b2f40482d90193c0ad0311b4595720f5dea0"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:41b1a907cd5fa9373befe9de5c1d034044bfa0eb89fe004a69fdc756125f9597"
       }
     },
     {
@@ -421,26 +421,26 @@
         {
           "id": "lib-a21-flunssa-main",
           "type": "single_choice",
-          "prompt_fi": "Milloin pitää soittaa terveysasemalle?",
+          "prompt_fi": "Mihin vaivaan saa ohjeen mukaan lääkettä apteekista?",
           "options_fi": [
-            "Kun kurkku on aamulla kipeä.",
-            "Kun kuume kestää pitkään.",
-            "Kun flunssa alkaa."
+            "Kovaan nuhaan",
+            "Kurkkukipuun",
+            "Pitkään yskään"
           ],
           "correct_index": 1,
-          "evidence_fi": "jos kuume kestää yli kolme päivää"
+          "evidence_fi": "Apteekista saat lääkettä kuumeeseen ja kurkkukipuun"
         },
         {
           "id": "lib-a21-flunssa-why",
           "type": "single_choice",
-          "prompt_fi": "Kuinka kauan flunssa usein kestää?",
+          "prompt_fi": "Sinulla on ollut kuumetta kaksi päivää. Mitä teet ohjeen mukaan?",
           "options_fi": [
-            "Noin viikon",
-            "Kolme päivää",
-            "Kaksi viikkoa"
+            "Lepäät kotona",
+            "Soitat terveysasemalle",
+            "Soitat numeroon 112"
           ],
           "correct_index": 0,
-          "evidence_fi": "Flunssa kestää usein noin viikon"
+          "evidence_fi": "Soita terveysasemalle, jos kuume kestää yli kolme päivää"
         }
       ],
       "glosses": [
@@ -476,8 +476,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kurssi",
-        "content_hash": "sha256:8a7c4f557e0f5bea0fb0e6e88c01277adbd43d1214ec8bb295f7a22f13fc95ce"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:4c284eb58779e8f2868798c3d1f6c43267bb2bff0663be21e5e2b3923b5913d6"
       }
     },
     {
@@ -512,14 +512,14 @@
         {
           "id": "lib-a21-ensimmainen-tyopaiva-why",
           "type": "single_choice",
-          "prompt_fi": "Missä Päivi odottaa Antonia?",
+          "prompt_fi": "Milloin töissä pidetään ruokatauko?",
           "options_fi": [
-            "Pääovella",
-            "Ruokalassa",
-            "Pukuhuoneessa"
+            "Kello 11",
+            "Kello 12",
+            "Kello 13"
           ],
           "correct_index": 0,
-          "evidence_fi": "Minä odotan sinua pääovella"
+          "evidence_fi": "Ruokatauko on yhdeltätoista"
         }
       ],
       "glosses": [
@@ -554,8 +554,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kurssi",
-        "content_hash": "sha256:a375ad864dd78dab5856f2c1282306cdbfdf4e1c435ebab141c82fac904c2529"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:fdd8e5b050648a24fda8c5cda9c1164b1175a29ef8f0da1aea93dcfe638d155e"
       }
     },
     {
@@ -582,22 +582,22 @@
           "options_fi": [
             "Hän istui rannalla.",
             "Hän odotti autossa.",
-            "Hän keräsi roskia."
+            "Hän laittoi ruokaa."
           ],
           "correct_index": 0,
-          "evidence_fi": "minä istuin rannalla"
+          "evidence_fi": "Lapset uivat, mutta minä istuin rannalla"
         },
         {
           "id": "lib-a21-paiva-jarvella-why",
           "type": "single_choice",
-          "prompt_fi": "Miksi perhe juoksi autoon?",
+          "prompt_fi": "Miksi perhe lähti järveltä kotiin?",
           "options_fi": [
-            "Kello oli jo paljon.",
-            "Vesi oli kylmää.",
-            "Alkoi sataa."
+            "Sade ei loppunut.",
+            "Eväät loppuivat.",
+            "Kaikki oli märkää."
           ],
           "correct_index": 2,
-          "evidence_fi": "sitten tuli sade"
+          "evidence_fi": "Sade loppui pian, mutta kaikki oli märkää"
         }
       ],
       "glosses": [
@@ -635,8 +635,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kurssi",
-        "content_hash": "sha256:a18eb645a5535e365e0ca3bf6b996fa177607d540e8f7c74c79d2845127220f0"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:0d7b208ee4bc2a6013dfaf63853f6df7df223bd858691be25545bf16b4d4d6bd"
       }
     },
     {
@@ -659,26 +659,26 @@
         {
           "id": "lib-a21-neuvonta-auttaa-main",
           "type": "single_choice",
-          "prompt_fi": "Mitä ovella pitää tehdä?",
+          "prompt_fi": "Milloin neuvonnasta voi kysyä apua?",
           "options_fi": [
-            "Varata aika",
-            "Ottaa numero",
-            "Näyttää kirje"
+            "Tiistaina kello 10",
+            "Torstaina kello 16",
+            "Perjantaina kello 14"
           ],
           "correct_index": 1,
-          "evidence_fi": "Ota numero ovelta"
+          "evidence_fi": "Neuvonta on auki tiistaina ja torstaina kello 12–17"
         },
         {
           "id": "lib-a21-neuvonta-auttaa-why",
           "type": "single_choice",
-          "prompt_fi": "Kuka täyttää lomakkeen?",
+          "prompt_fi": "Mitä pitää tehdä ensin, kun tulee neuvontaan?",
           "options_fi": [
-            "Asiakas itse",
-            "Neuvonnan työntekijä",
-            "Tulkki"
+            "Ottaa numero",
+            "Varata aika",
+            "Täyttää lomake"
           ],
           "correct_index": 0,
-          "evidence_fi": "Emme täytä lomaketta puolestasi"
+          "evidence_fi": "Ota numero ovelta ja odota vuoroasi"
         }
       ],
       "glosses": [
@@ -715,8 +715,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kurssi",
-        "content_hash": "sha256:7f82419b1c14bc6254fc3bf0a9fb635c6cfb6ba74fa79fbcf8dbf82a032f42c6"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:9db3c704e8374031c59f65f888fc53414dcf9d63b8872633739fdea282ce5307"
       }
     },
     {
@@ -739,23 +739,23 @@
         {
           "id": "lib-a21-uimahalli-avataan-main",
           "type": "single_choice",
-          "prompt_fi": "Mitä uimahallissa on tehty kesällä?",
+          "prompt_fi": "Milloin lasten uimakoulu alkaa?",
           "options_fi": [
-            "Siellä on korjattu tiloja.",
-            "Siellä on pidetty uimakoulua.",
-            "Lippujen hintaa on nostettu."
+            "Syyskuussa",
+            "Ensi maanantaina",
+            "Elokuussa"
           ],
           "correct_index": 0,
-          "evidence_fi": "siellä on ollut remontti"
+          "evidence_fi": "Lasten uimakoulu alkaa vasta syyskuussa"
         },
         {
           "id": "lib-a21-uimahalli-avataan-why",
           "type": "single_choice",
-          "prompt_fi": "Milloin uimaan pääsee ilman maksua?",
+          "prompt_fi": "Ketkä pääsevät ensimmäisenä päivänä uimaan maksutta?",
           "options_fi": [
-            "Joka aamu ennen yhdeksää",
-            "Ensi maanantaina",
-            "Syyskuun alussa"
+            "Lapset ja nuoret",
+            "Lapset ja aikuiset",
+            "Lapset ja eläkeläiset"
           ],
           "correct_index": 1,
           "evidence_fi": "Ensimmäisenä päivänä kaikki pääsevät uimaan ilmaiseksi"
@@ -789,8 +789,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kurssi",
-        "content_hash": "sha256:47d7cc6f3a4f916f4178ac9b448c18fd1a602c6c17c5560590005f4227ead27f"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:8e7c3c672ccc690bcf1bb8efc89e3d1a8a3e666d57916ac61c3dd9624202ff63"
       }
     },
     {
@@ -813,26 +813,26 @@
         {
           "id": "lib-a21-metsassa-vai-salilla-main",
           "type": "single_choice",
-          "prompt_fi": "Mitä kirjoittaja haluaa sanoa?",
+          "prompt_fi": "Mitä kirjoittaja ajattelee liikuntapaikoista?",
           "options_fi": [
-            "Liikkua voi ilman salia.",
-            "Salilla voi liikkua paremmin.",
-            "Sateella on paras jäädä kotiin."
+            "Hänelle sopii metsä mutta ei sali.",
+            "Hänelle sopii kesällä metsä ja talvella sali.",
+            "Hänelle sopii sekä metsä että sali."
           ],
           "correct_index": 0,
-          "evidence_fi": "Kävelen siellä kolme kertaa viikossa, eikä se maksa mitään"
+          "evidence_fi": "Minä en käy, koska sali on kallis ja meluisa."
         },
         {
           "id": "lib-a21-metsassa-vai-salilla-why",
           "type": "single_choice",
-          "prompt_fi": "Miksi kirjoittaja ei käy salilla?",
+          "prompt_fi": "Mitä kirjoittaja tekee, kun kävelypäivänä sataa?",
           "options_fi": [
-            "Sinne on pitkä matka.",
-            "Siellä on liikaa melua.",
-            "Siellä on liian kuuma."
+            "Hän tekee lyhyemmän kävelyn.",
+            "Hän kävelee sadetakki päällä.",
+            "Hän siirtää kävelyn toiseen päivään."
           ],
           "correct_index": 1,
-          "evidence_fi": "sali on kallis ja meluisa"
+          "evidence_fi": "silloin laitan sadetakin päälle"
         }
       ],
       "glosses": [
@@ -862,8 +862,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kurssi",
-        "content_hash": "sha256:0d281e80fd729d640d1a8a211da33427b26603194f91ea34bb74dd75e4133a26"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:4b2e980b308c0567415ed2721440a09a9a916c17e9b2515d63ce141895344d49"
       }
     },
     {
@@ -900,9 +900,9 @@
           "type": "single_choice",
           "prompt_fi": "Milloin vuoron voi varata aikaisintaan?",
           "options_fi": [
-            "Kolme päivää ennen pesupäivää",
+            "Kuukautta ennen pesupäivää",
             "Viikkoa ennen pesupäivää",
-            "Kuukautta ennen pesupäivää"
+            "Kaksi viikkoa ennen pesupäivää"
           ],
           "correct_index": 1,
           "evidence_fi": "Pesuvuoron voi varata enintään viikoksi eteenpäin."
@@ -948,8 +948,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kysymykset",
-        "content_hash": "sha256:f9176316691b1a5a3ed7b8364ba20e5a52e376372d62451c150df925fd85a44e"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:495315b607c33e86b2c1a3116857b36920fff9de4db1ab390bbf1abc63202a52"
       }
     },
     {
@@ -984,14 +984,14 @@
         {
           "id": "lib-a22-muuttoapu-why",
           "type": "single_choice",
-          "prompt_fi": "Miksi Olena on tyytyväinen uuteen kotiin?",
+          "prompt_fi": "Mitä Olena kertoo uudesta kodistaan?",
           "options_fi": [
-            "Koska asuminen on siellä halvempaa kuin ennen.",
-            "Koska se on kaukana keskustan melusta.",
-            "Koska siellä on erillinen huone nukkumiseen."
+            "Se on pienempi kuin nykyinen asunto.",
+            "Se on rauhallisella paikalla kaukana asemasta.",
+            "Se on kalliimpi kuin nykyinen asunto."
           ],
           "correct_index": 2,
-          "evidence_fi": "nyt minulla on oma makuuhuone ja parveke"
+          "evidence_fi": "Se on vähän kalliimpi kuin nykyinen yksiöni"
         }
       ],
       "glosses": [
@@ -1039,8 +1039,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kysymykset",
-        "content_hash": "sha256:c779d7b1c0e4ec36a6e492d5ff06808e2c826e191ef40f8fd227b766ab3b7403"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:d110a861e38c839eebd7dc7b8ba667e0a99be6b0690790bcdfd50690979b01bf"
       }
     },
     {
@@ -1075,14 +1075,14 @@
         {
           "id": "lib-a22-uimahalli-why",
           "type": "single_choice",
-          "prompt_fi": "Mitä uimahallin sarjakorteista kerrotaan?",
+          "prompt_fi": "Mitä hallissa korjataan putkien lisäksi?",
           "options_fi": [
-            "Ne kelpaavat naapurikunnan hallissa.",
-            "Niitä voi käyttää vielä huhtikuussa.",
-            "Ne pitää käyttää ennen maaliskuuta."
+            "Suihkuja",
+            "Saunoja",
+            "Pukuhuoneita"
           ],
           "correct_index": 1,
-          "evidence_fi": "liikuntasetelit ja sarjakortit ovat voimassa myös remontin jälkeen"
+          "evidence_fi": "Hallissa korjataan saunoja"
         }
       ],
       "glosses": [
@@ -1130,8 +1130,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kysymykset",
-        "content_hash": "sha256:ed1540a5173533ba17909fd4b41ae4307e0d83dcd8879e7d8e12434df79cd319"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:a6fd189c9573cfc8c9647b788cd060eed146112702a036f36ecf25d193c4a92c"
       }
     },
     {
@@ -1154,26 +1154,26 @@
         {
           "id": "lib-a22-ensimmainen-talvi-main",
           "type": "single_choice",
-          "prompt_fi": "Miten kirjoittajan mieliala muuttui talven aikana?",
+          "prompt_fi": "Milloin talvi alkoi tuntua kirjoittajasta paremmalta?",
           "options_fi": [
-            "Pimeys väsytti häntä, mutta lumen tultua talvi tuntui paremmalta.",
-            "Pimeys ei haitannut häntä, mutta lumi ja pakkanen väsyttivät.",
-            "Lumi ilahdutti häntä aluksi, mutta pitkä pimeys alkoi väsyttää."
+            "Kun tammikuussa satoi lunta",
+            "Kun maaliskuussa päivät pitenivät",
+            "Kun hän sai syksyllä lämpimän takin"
           ],
           "correct_index": 0,
-          "evidence_fi": "Lumi toi valoa pimeään."
+          "evidence_fi": "Tammikuussa tuli paljon lunta, ja maailma muuttui valkoiseksi."
         },
         {
           "id": "lib-a22-ensimmainen-talvi-why",
           "type": "single_choice",
-          "prompt_fi": "Mitä Pekka neuvoi kirjoittajaa tekemään?",
+          "prompt_fi": "Miksi kirjoittaja osti lämpimän takin ja talvikengät?",
           "options_fi": [
-            "Ulkoilemaan päivällä",
-            "Ostamaan kirkasvalolampun",
-            "Aloittamaan hiihtämisen"
+            "Jotta hän voisi ulkoilla päivisin",
+            "Jotta hän voisi aloittaa hiihtämisen",
+            "Jotta hän voisi auttaa lumitöissä"
           ],
           "correct_index": 0,
-          "evidence_fi": "Hän neuvoi minua ulkoilemaan joka päivä valoisaan aikaan"
+          "evidence_fi": "koska ilman niitä oli liian kylmä kävellä ulkona"
         }
       ],
       "glosses": [
@@ -1221,8 +1221,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kysymykset",
-        "content_hash": "sha256:cf1ee90fad8346e1bf8098c2e157ef5fe0892d6af47ef92a185552036953852b"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:3d1f6bd3072202a7d9e37e0a1e64248115ed3049d63800466fcbdee42a7bc282"
       }
     },
     {
@@ -1245,14 +1245,14 @@
         {
           "id": "lib-a22-ajanvaraus-main",
           "type": "single_choice",
-          "prompt_fi": "Miten ohjeen mukaan pääsee hoitoon?",
+          "prompt_fi": "Miten soittaminen ja verkossa asiointi eroavat toisistaan?",
           "options_fi": [
-            "Vaivasta kerrotaan aluksi joko puhelimitse tai verkkopalvelussa.",
-            "Aika valitaan verkossa, ja vaivasta kerrotaan vasta lääkärille.",
-            "Jätetään soittopyyntö, ja hoitaja soittaa seuraavana päivänä."
+            "Soittamalla asia etenee yleensä nopeammin.",
+            "Verkossa vastaa lääkäri, puhelimessa hoitaja.",
+            "Verkossa saa ajan, puhelimessa pelkkiä neuvoja."
           ],
           "correct_index": 0,
-          "evidence_fi": "Kirjaudu terveyspalveluun pankkitunnuksilla ja kirjoita lyhyesti, mikä vaivaa."
+          "evidence_fi": "Silloin hoitaja soittaa sinulle saman päivän aikana. Voit myös asioida verkossa. Kirjaudu terveyspalveluun pankkitunnuksilla ja kirjoita lyhyesti, mikä vaivaa. Vastaus tulee yleensä seuraavana arkipäivänä."
         },
         {
           "id": "lib-a22-ajanvaraus-why",
@@ -1312,8 +1312,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kysymykset",
-        "content_hash": "sha256:6a1ce5a716554c6d419e31659426dc09f7558769971a0af830fd479d6bf041d1"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:9c4582e0c58775bb5c31e9f536b7c5b9480f02f1a486896072b5f7d08ac89340"
       }
     },
     {
@@ -1336,23 +1336,23 @@
         {
           "id": "lib-a22-pyorailen-main",
           "type": "single_choice",
-          "prompt_fi": "Mikä on kirjoittajan tärkein ajatus?",
+          "prompt_fi": "Millä kirjoittaja perustelee talvipyöräilyä?",
           "options_fi": [
-            "Talvipyöräily on halpaa ja kätevää, mutta pahimmalla säällä bussi on parempi.",
-            "Talvipyöräily on halpaa ja kätevää, ja se onnistuu säällä kuin säällä.",
-            "Talvipyöräily on halpaa ja terveellistä, mutta se vie paljon enemmän aikaa kuin bussi."
+            "Siinä säästää rahaa ja saa liikuntaa.",
+            "Siinä säästää aikaa ja välttää ruuhkat.",
+            "Siinä säästää luontoa ja nauttii hiljaisuudesta."
           ],
           "correct_index": 0,
-          "evidence_fi": "Kovalla pakkasella tai lumimyrskyssä menen silti bussilla."
+          "evidence_fi": "Pyörällä liikun samalla, enkä tarvitse kuntosalia."
         },
         {
           "id": "lib-a22-pyorailen-why",
           "type": "single_choice",
           "prompt_fi": "Mikä teki pyöräilystä viime talvena turvallisempaa?",
           "options_fi": [
-            "uudet nastarenkaat ja hyvät valot",
-            "lumen poistaminen pyöräteiltä",
-            "kypärän käyttäminen joka matkalla"
+            "Uudet nastarenkaat ja hyvät valot",
+            "Lumen poistaminen pyöräteiltä",
+            "Kypärän käyttäminen joka matkalla"
           ],
           "correct_index": 1,
           "evidence_fi": "Kaupunki aurasi viime talvena pyörätiet hyvin, ja se teki pyöräilystä turvallisempaa."
@@ -1403,8 +1403,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kysymykset",
-        "content_hash": "sha256:cf4dd26618f10439cb94adf1eea02fde656ec242bd5b7feb63e50c3a8526e917"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:1dc38f6e3f168c79dc6e17d3658e364e88f0cee7d355e76acf9e6d3732d65bec"
       }
     },
     {
@@ -1427,11 +1427,11 @@
         {
           "id": "lib-a22-kirpputori-main",
           "type": "single_choice",
-          "prompt_fi": "Mikä on ilmoituksen pääasia?",
+          "prompt_fi": "Mikä on ilmoituksen pääasia myyjille?",
           "options_fi": [
-            "Koulu myy pihallaan vanhoja kirjojaan, lelujaan ja astioitaan.",
-            "Omia vanhoja tavaroita voi tulla myymään, kun varaa paikan.",
-            "Omia vanhoja tavaroita voi lahjoittaa oppilaiden myytäväksi."
+            "Paikka maksaa vähän, ja sen saa aamulla pihalta.",
+            "Paikka on ilmainen, mutta se varataan etukäteen.",
+            "Paikka on ilmainen, ja sen saa aamulla pihalta."
           ],
           "correct_index": 1,
           "evidence_fi": "Myyntipaikka varataan etukäteen koulun kansliasta"
@@ -1439,14 +1439,14 @@
         {
           "id": "lib-a22-kirpputori-why",
           "type": "single_choice",
-          "prompt_fi": "Mihin kahvin ja pullan myynnistä saadut rahat menevät?",
+          "prompt_fi": "Mistä myyjä saa pöydän kirpputorille?",
           "options_fi": [
-            "yhden luokka-asteen leirille",
-            "koko koulun kevätretkelle",
-            "kirpputorin omiin kuluihin"
+            "Hän tuo oman pöydän kotoa.",
+            "Hän lainaa sen koululta.",
+            "Hän vuokraa sen kansliasta."
           ],
           "correct_index": 0,
-          "evidence_fi": "Tulot käytetään kuudesluokkalaisten leirikouluun."
+          "evidence_fi": "oma pöytä tai viltti pitää tuoda itse"
         }
       ],
       "glosses": [
@@ -1494,8 +1494,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kysymykset",
-        "content_hash": "sha256:48bff4ba34d75eb9e82b3c566f53eef77c1a251ab4da1f2e90ad1cb4d64fb8d3"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:343af04cd796928ac143a9f7faf243c26ab1c6975ab35bdd42e2a79637b3c393"
       }
     },
     {
@@ -1609,14 +1609,14 @@
         {
           "id": "lib-a22-mokkiviikonloppu-main",
           "type": "single_choice",
-          "prompt_fi": "Miten perhe viihtyi mökillä?",
+          "prompt_fi": "Mistä mökille saatiin vettä?",
           "options_fi": [
-            "Alku oli lapsille vaikea, mutta lopulta he viihtyivät hyvin.",
-            "Alku oli lapsille hauska, mutta lopulta he kaipasivat kotiin.",
-            "Aikuiset nauttivat rauhasta, mutta lapset pitkästyivät loppuun asti."
+            "Kaivosta",
+            "Järvestä",
+            "Naapurista"
           ],
           "correct_index": 0,
-          "evidence_fi": "Toisena päivänä he eivät enää edes muistaneet puhelimiaan."
+          "evidence_fi": "Vesi haettiin kaivosta"
         },
         {
           "id": "lib-a22-mokkiviikonloppu-why",
@@ -1681,8 +1681,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kysymykset",
-        "content_hash": "sha256:dc5bdf48697ada844005288f26971ac7e1691d8dfb9ae738d8bbe7078a35c496"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:1830a4c5d578a08ab3a5ff931b90c3ba786fec6ace6007c1db938725687909c7"
       }
     },
     {
@@ -1796,23 +1796,23 @@
         {
           "id": "lib-b11-tyokalukirjasto-main",
           "type": "single_choice",
-          "prompt_fi": "Mikä on uutisen tärkein ajatus?",
+          "prompt_fi": "Mitä uutinen kertoo kirjaston uudesta palvelusta?",
           "options_fi": [
-            "Kirjasto kokeilee tavaroiden lainaamista, ja niiden kysyntä on ollut suurta.",
-            "Kirjasto kokeilee tavaroiden lainaamista, mutta harva tuntee vielä palvelun.",
-            "Kirjasto lainaa nyt tavaroita, ja sivukirjastot alkavat tehdä samoin tänä vuonna."
+            "Se on kokeilu, jonka jatkosta päätetään myöhemmin.",
+            "Se on kokeilu, josta on kiinnostuttu melko vähän.",
+            "Se on pysyvä palvelu, joka laajenee sivukirjastoihin."
           ],
           "correct_index": 0,
-          "evidence_fi": "Niihin on usein jonoa, joten varaus kannattaa tehdä hyvissä ajoin."
+          "evidence_fi": "Sen jälkeen kirjasto päättää, laajennetaanko palvelu myös sivukirjastoihin."
         },
         {
           "id": "lib-b11-tyokalukirjasto-why",
           "type": "single_choice",
           "prompt_fi": "Mistä ajatus tavaroiden lainaamisesta sai alkunsa?",
           "options_fi": [
-            "johtajan omasta kokemuksesta",
-            "kaupunkilaisten pyynnöistä",
-            "toisen kirjaston kokeilusta"
+            "Johtajan omasta kokemuksesta",
+            "Kaupunkilaisten pyynnöistä",
+            "Toisen kirjaston kokeilusta"
           ],
           "correct_index": 1,
           "evidence_fi": "ajatus syntyi asukkaiden toiveista"
@@ -1868,8 +1868,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kysymykset",
-        "content_hash": "sha256:a2ae6a1fcfd4b16dbb0ec31e5efa548842fed4127b36621eb51560998e484410"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:48195a98d63ba758531d9b98e66dda8439ef07167b226e8c2bbefa5070b0b5b4"
       }
     },
     {
@@ -1887,31 +1887,31 @@
           "type": "open",
           "prompt_fi": "Mistä tekstissä on kyse? Kirjoita yksi lause omin sanoin.",
           "model_answer_fi": "Kirjoittajan mielestä paras on yhdistää etätyö ja toimistotyö.",
-          "evidence_fi": "olen toimistolla kahtena päivänä viikossa ja kotona kolmena"
+          "evidence_fi": "täysin etänä tehty työ ei sekään sovi kaikille"
         },
         {
           "id": "lib-b11-etatyo-main",
           "type": "single_choice",
-          "prompt_fi": "Miten kirjoittajan suhde etätyöhön muuttui?",
+          "prompt_fi": "Mihin ratkaisuun kirjoittaja on päätynyt?",
           "options_fi": [
-            "Aluksi hän epäili sitä, mutta sitten hän innostui siitä.",
-            "Aluksi hän nautti siitä, mutta sitten hän kaipasi seuraa.",
-            "Aluksi hän kaipasi seuraa, mutta sitten hän tottui rauhaan."
+            "Hän työskentelee useammin toimistolla kuin kotona.",
+            "Hän työskentelee useammin kotona kuin toimistolla.",
+            "Hän päättää joka aamu erikseen, missä hän työskentelee."
           ],
           "correct_index": 1,
-          "evidence_fi": "Vähitellen huomasin kuitenkin, että olin yksinäinen."
+          "evidence_fi": "olen toimistolla kahtena päivänä viikossa ja kotona kolmena"
         },
         {
           "id": "lib-b11-etatyo-why",
           "type": "single_choice",
-          "prompt_fi": "Miten työ ja vapaa-aika menivät kirjoittajalla kotona sekaisin?",
+          "prompt_fi": "Mihin kirjoittaja käytti aluksi työmatkoilta säästyneen ajan?",
           "options_fi": [
-            "Hän luki työviestejä illalla, vaikka sitä ei vaadittu.",
-            "Hän vastasi viesteihin illalla, koska esihenkilö odotti sitä.",
-            "Hän hoiti päivällä kotitöitä ja jatkoi työtä illalla."
+            "Uneen ja liikuntaan",
+            "Perheeseen ja kotitöihin",
+            "Työhön ja sähköposteihin"
           ],
           "correct_index": 0,
-          "evidence_fi": "Luin työsähköposteja illalla sohvalla, vaikka kukaan ei sitä pyytänyt."
+          "evidence_fi": "ehdin liikkua ja nukkua enemmän"
         }
       ],
       "glosses": [
@@ -1964,8 +1964,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kysymykset",
-        "content_hash": "sha256:6f98361c5ed5a4fa5d5b42c1d5ebc7d967db136f66b9fb81e345d1e1572fa567"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:24b4ddba0e1257656ebd77472a8235b8d8efc2575549214497259de42ebcd50d"
       }
     },
     {
@@ -1988,11 +1988,11 @@
         {
           "id": "lib-b11-muuttaessa-main",
           "type": "single_choice",
-          "prompt_fi": "Mikä on muistilistan tärkein neuvo?",
+          "prompt_fi": "Mikä muuttajan pitää muistilistan mukaan hoitaa ensimmäiseksi?",
           "options_fi": [
-            "Sähkö, vakuutus ja osoite kannattaa hoitaa ennen muuttopäivää.",
-            "Sähkö, vakuutus ja osoite hoidetaan vasta uudessa kodissa.",
-            "Sähkö ja vakuutus siirtyvät itsestään, kun osoite on ilmoitettu."
+            "Sähkösopimus",
+            "Muuttoilmoitus",
+            "Pankin osoitetieto"
           ],
           "correct_index": 0,
           "evidence_fi": "Kaksi tai kolme viikkoa ennen muuttoa: tee sähkösopimus uuteen osoitteeseen."
@@ -2000,14 +2000,14 @@
         {
           "id": "lib-b11-muuttaessa-why",
           "type": "single_choice",
-          "prompt_fi": "Kuinka aikaisin muuttoilmoituksen voi tehdä?",
+          "prompt_fi": "Mitä muistilista sanoo kotivakuutuksesta?",
           "options_fi": [
-            "Kaksi viikkoa ennen muuttoa",
-            "Kuukautta ennen muuttoa",
-            "Kolme kuukautta ennen muuttoa"
+            "Se päättyy, kun vanha vuokrasopimus loppuu.",
+            "Se siirtyy, kun yhtiö saa uuden kodin tiedot.",
+            "Se siirtyy, kun muuttoilmoitus on tehty."
           ],
           "correct_index": 1,
-          "evidence_fi": "sen voi tehdä jo kuukautta aikaisemmin"
+          "evidence_fi": "ilmoita vakuutusyhtiölle uusi osoite ja asunnon koko"
         }
       ],
       "glosses": [
@@ -2060,8 +2060,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kysymykset",
-        "content_hash": "sha256:ca7ef6a73d9ea7a62cf8bc2fcd543efdf88ed7c31a8797ca4d195dcfd943f8b9"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:d72c3a2ca36dd14b31ebe6ca587333d1c95458baa2d45a7a42a26d686dca5006"
       }
     },
     {
@@ -2086,9 +2086,9 @@
           "type": "single_choice",
           "prompt_fi": "Mitä kirjoittaja haluaa kokemuksellaan sanoa muille?",
           "options_fi": [
-            "Töihin kannattaa hakeutua, vaikka kieli ei olisi vielä valmis.",
-            "Työkokeiluun kannattaa mennä, vaikka työ olisi vierasta alaa.",
-            "Kielikurssi kannattaa käydä loppuun ennen työkokeilua."
+            "Kieltä oppii työssä, vaikka sitä ei osaisi vielä hyvin.",
+            "Oman alan paikkaa kannattaa hakea, kunnes joku vastaa.",
+            "Ensin kannattaa ottaa muun alan työ ja vaihtaa sitten."
           ],
           "correct_index": 0,
           "evidence_fi": "älä odota, että kielesi on täydellinen"
@@ -2156,8 +2156,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kysymykset",
-        "content_hash": "sha256:17df409a6b050898e0cddf7378155ee12560757e2c6f0da2cc7adb4775f19670"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:95bf9c6fe4512802cb2cfece756e6853db631ebfed06d05464e77319c673c2eb"
       }
     },
     {
@@ -2180,11 +2180,11 @@
         {
           "id": "lib-b11-reklamaatio-main",
           "type": "single_choice",
-          "prompt_fi": "Mitä Iryna ensisijaisesti haluaa?",
+          "prompt_fi": "Mitä Iryna toivoo ennen kaikkea?",
           "options_fi": [
-            "Hän haluaa tilalle samanlaisen mutta toimivan laitteen.",
-            "Hän haluaa rahansa takaisin verkkokaupasta.",
-            "Hän haluaa, että kauppa korjaa hänen laitteensa."
+            "Uutta samanlaista keitintä",
+            "Rahojen palauttamista",
+            "Rikkinäisen korjaamista"
           ],
           "correct_index": 0,
           "evidence_fi": "Toivon, että lähetätte minulle uuden, ehjän vedenkeittimen."
@@ -2252,8 +2252,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kysymykset",
-        "content_hash": "sha256:35b1f2f89ee1d2d87eeeb379bfc6d31eb870079c5a4f196e80d9d79130dcf511"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:665981f24de65130f7fea3f0bcac0efed938e972b307a90a4733dffb79b87a4e"
       }
     },
     {
@@ -2288,14 +2288,14 @@
         {
           "id": "lib-b11-pihatalkoot-why",
           "type": "single_choice",
-          "prompt_fi": "Miksi talkoisiin toivotaan ilmoituksen mukaan paljon ihmisiä?",
+          "prompt_fi": "Minkä työvälineen asukas voi tuoda talkoisiin itse?",
           "options_fi": [
-            "Koska asukkaat oppivat silloin tuntemaan toisensa.",
-            "Koska taloyhtiö säästää silloin siivouskuluissa.",
-            "Koska työt valmistuvat silloin lyhyemmässä ajassa."
+            "Haravan",
+            "Työhanskat",
+            "Lapion"
           ],
           "correct_index": 2,
-          "evidence_fi": "mitä useampi osallistuu, sitä nopeammin työ on tehty"
+          "evidence_fi": "Jos sinulla on oma lapio tai kottikärryt, ota ne mukaan."
         }
       ],
       "glosses": [
@@ -2348,8 +2348,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kysymykset",
-        "content_hash": "sha256:405d96f8c3996db61b289ebae4644d0b14217cd649f35f21ebb1a35d36455352"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:f825beca3c5f0ca1f3e029c7064048a7437975d9f03c08e308f59a70b785b986"
       }
     },
     {
@@ -2468,14 +2468,14 @@
         {
           "id": "lib-b11-kaksi-kielta-main",
           "type": "single_choice",
-          "prompt_fi": "Miten perhe ratkaisi kielikysymyksen?",
+          "prompt_fi": "Milloin Sofia opettaa kertojalle suomea?",
           "options_fi": [
-            "Kotona puhutaan ukrainaa, mutta illalla luetaan suomeksi.",
-            "Kotona puhutaan suomea, mutta illalla luetaan ukrainaksi.",
-            "Kotona puhutaan suomea, ja ukrainaa käytetään koulussa."
+            "Illalla, kun he lukevat yhdessä",
+            "Iltapäivällä, kun Sofia tekee läksyjä",
+            "Viikonloppuna, kun heillä on aikaa"
           ],
           "correct_index": 0,
-          "evidence_fi": "kotona puhumme ukrainaa, mutta illalla luemme yhden kirjan suomeksi"
+          "evidence_fi": "illalla luemme yhden kirjan suomeksi"
         },
         {
           "id": "lib-b11-kaksi-kielta-why",
@@ -2540,8 +2540,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kysymykset",
-        "content_hash": "sha256:92181ff7289e9797ddc99c7b53bbd41b3a1def6353d226f78b0dcb350365f54b"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:c641a535285df9369c5af30b4ed6a010c95b5e9a246c7ea52504619137c951d1"
       }
     },
     {
@@ -2576,14 +2576,14 @@
         {
           "id": "lib-b11-kasvisruoka-why",
           "type": "single_choice",
-          "prompt_fi": "Mikä vanhempia kirjoittajan mukaan huolettaa?",
+          "prompt_fi": "Miksi uusiin makuihin on kirjoittajan mielestä hyvä tutustua koulussa?",
           "options_fi": [
-            "Lapsi voi saada liian vähän proteiinia.",
-            "Lapsi voi jäädä nälkäiseksi iltapäivällä.",
-            "Lapsi voi alkaa syödä makeisia lounaan sijasta."
+            "Lapset maistavat rohkeammin kavereiden seurassa.",
+            "Moni lapsi syö koulussa päivän tärkeimmän ateriansa.",
+            "Koulun keittäjät osaavat tehdä hyvää kasvisruokaa."
           ],
           "correct_index": 1,
-          "evidence_fi": "lapsi jättää sen syömättä ja on iltapäivällä nälkäinen"
+          "evidence_fi": "Koululounas on monelle päivän tärkein ateria"
         }
       ],
       "glosses": [
@@ -2636,8 +2636,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kysymykset",
-        "content_hash": "sha256:e07e678c0988bb6ae59e9a94f8cd0d19eb4821c8d31901fd958816abb20d40b5"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:eb6c5b16310b4303dad20f3d7ea51a7d53069b2851ef7c0e823afcd9a4bed6ba"
       }
     },
     {
@@ -2660,14 +2660,14 @@
         {
           "id": "lib-b11-jokamiehenoikeus-main",
           "type": "single_choice",
-          "prompt_fi": "Mitä jokaisenoikeudet ohjeen mukaan tarkoittavat?",
+          "prompt_fi": "Mitä ohje neuvoo ottamaan mukaan sienimetsään?",
           "options_fi": [
-            "Luonnossa saa liikkua ja poimia ilman lupaa, mutta ei ihmisten pihoilla.",
-            "Luonnossa saa liikkua ilman lupaa, mutta poimimisesta pitää maksaa.",
-            "Luonnossa saa liikkua, poimia ja tehdä nuotion ilman maanomistajan lupaa."
+            "Sienikirjan",
+            "Sienikorin",
+            "Sieniveitsen"
           ],
           "correct_index": 0,
-          "evidence_fi": "Lupaa ei tarvitse kysyä maanomistajalta, eikä poimimisesta tarvitse maksaa. Muista kuitenkin, että pihoille ja puutarhoihin ei saa mennä."
+          "evidence_fi": "ota mukaan sienikirja"
         },
         {
           "id": "lib-b11-jokamiehenoikeus-why",
@@ -2732,8 +2732,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kysymykset",
-        "content_hash": "sha256:8557eec99c9de7ff80af383f8bad58146d01cf72ac6104a689324f13387176e9"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:a0faea59e55d203790697fafddd8f08a7e0a8452e4581032dfe686919087e8b4"
       }
     },
     {
@@ -2756,26 +2756,26 @@
         {
           "id": "lib-b11-kuntalaisaloite-main",
           "type": "single_choice",
-          "prompt_fi": "Mikä on ohjeen tärkein ajatus?",
+          "prompt_fi": "Mitä kuntalaisaloitteeseen pitää kirjoittaa?",
           "options_fi": [
-            "Asukas voi vaikuttaa myös vaalien välillä, jos hän on Suomen kansalainen.",
-            "Asukas voi vaikuttaa myös vaalien välillä, sillä kunta toteuttaa aloitteet.",
-            "Asukas voi vaikuttaa myös vaalien välillä, ja siihen on monta eri tapaa."
+            "Ehdotus ja toivottu aikataulu",
+            "Ehdotus ja arvio hinnasta",
+            "Ehdotus ja sen perustelu"
           ],
           "correct_index": 2,
-          "evidence_fi": "Jos asia on isompi, voit palautteen sijaan tehdä kuntalaisaloitteen"
+          "evidence_fi": "Kirjoita siihen, mitä kunnan pitäisi tehdä ja miksi."
         },
         {
           "id": "lib-b11-kuntalaisaloite-why",
           "type": "single_choice",
-          "prompt_fi": "Mikä on ohjeen mukaan helpoin tapa vaikuttaa?",
+          "prompt_fi": "Mitä ohje kertoo kunnan vastauksesta aloitteeseen?",
           "options_fi": [
-            "Palaute kunnan verkkosivuilla",
-            "Aloite yhdessä naapureiden kanssa",
-            "Keskustelu asukasillassa"
+            "Sitä voi joutua odottamaan kauan.",
+            "Se tulee viimeistään kuukauden päästä.",
+            "Se annetaan asukasillassa."
           ],
           "correct_index": 0,
-          "evidence_fi": "Helpointa on antaa palautetta kunnan verkkosivuilla."
+          "evidence_fi": "Vastauksen saaminen voi kestää kuukausia"
         }
       ],
       "glosses": [
@@ -2828,8 +2828,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kysymykset",
-        "content_hash": "sha256:cd3b7dd8e9decb5e71fd647fa07565a37441308ce006525925ab358f1f5211b8"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:e417bd741b84cfd96d048d9756590455e6c41e524720548d1416c71de46f6e83"
       }
     },
     {
@@ -2852,26 +2852,26 @@
         {
           "id": "lib-b12-vuokrat-main",
           "type": "single_choice",
-          "prompt_fi": "Mikä on uutisen tärkein ajatus?",
+          "prompt_fi": "Millainen tilanne on uutisen mukaan kauempana keskustasta?",
           "options_fi": [
-            "Yksiöistä on pulaa keskustassa, mutta kauempana asuntoja on vapaana.",
-            "Yksiöistä on pulaa keskustassa, ja tilanne on sama myös kauempana.",
-            "Yksiöistä on pulaa keskustassa, mutta uusia valmistuu jo ensi vuonna."
+            "Asuntoja on tyhjillään, eivätkä vuokrat ole nousseet.",
+            "Asuntoja on tyhjillään, mutta vuokrat ovat silti nousseet.",
+            "Asunnoista on pulaa, ja vuokrat ovat nousseet."
           ],
           "correct_index": 0,
-          "evidence_fi": "Mäntylän ja Rantalan kaupunginosissa on tyhjiä asuntoja"
+          "evidence_fi": "Mäntylän ja Rantalan kaupunginosissa on tyhjiä asuntoja, ja vuokrat ovat pysyneet ennallaan"
         },
         {
           "id": "lib-b12-vuokrat-why",
           "type": "single_choice",
-          "prompt_fi": "Miksi yksiöitä on rakennettu vähän?",
+          "prompt_fi": "Milloin keskustaan saadaan uusia pienasuntoja?",
           "options_fi": [
-            "Koska kaupungista ei ole löytynyt vapaita tontteja.",
-            "Koska rakentajat ovat ansainneet paremmin isoilla asunnoilla.",
-            "Koska opiskelijoiden määrän kasvu tuli rakentajille yllätyksenä."
+            "Jo ensi vuoden lopulla",
+            "Kolmen vuoden päästä tai myöhemmin",
+            "Viimeistään kahden vuoden päästä"
           ],
           "correct_index": 1,
-          "evidence_fi": "koska niiden rakentaminen on ollut kannattavampaa"
+          "evidence_fi": "ensimmäiset niistä valmistuvat aikaisintaan kolmen vuoden kuluttua"
         }
       ],
       "glosses": [
@@ -2924,8 +2924,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kysymykset",
-        "content_hash": "sha256:bcee5c4309fc3fd438de5b799dcff139cc5367c13459513899056fe66c59544b"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:4ee1382b3d2d40bbcb7c59c88690ba736772ebe32e2ca8b39e24863c40e936c3"
       }
     },
     {
@@ -2948,26 +2948,26 @@
         {
           "id": "lib-b12-joukkoliikenne-main",
           "type": "single_choice",
-          "prompt_fi": "Mikä on kirjoittajan tärkein ajatus?",
+          "prompt_fi": "Mitä tutkimukset kertovat keskustan asiakkaista?",
           "options_fi": [
-            "Rahat pitää käyttää busseihin, vaikka keskustan kaupat menettävät asiakkaita.",
-            "Rahat pitää käyttää busseihin, sillä tiheät vuorot palvelevat monia ryhmiä.",
-            "Rahat pitää käyttää busseihin, sillä halvat liput tuovat lisää matkustajia."
+            "Autolla tulevat viipyvät muita pidempään.",
+            "Kävelijät käyvät siellä autoilijoita useammin.",
+            "Bussilla tulevat ostavat muita enemmän."
           ],
           "correct_index": 1,
-          "evidence_fi": "tiheämmät bussivuorot hyödyttäisivät koulumatkalaisia, eläkeläisiä ja kaikkia, joilla ei ole autoa"
+          "evidence_fi": "kävelijät ja pyöräilijät käyvät keskustan liikkeissä useammin kuin autoilijat"
         },
         {
           "id": "lib-b12-joukkoliikenne-why",
           "type": "single_choice",
-          "prompt_fi": "Mitä kirjoittaja sanoo autoilusta?",
+          "prompt_fi": "Kuinka usein bussi kulkee Rantalasta keskustaan?",
           "options_fi": [
-            "Maalla ihminen usein tarvitsee autoa.",
-            "Autoilijan pitäisi maksaa ruuhkista.",
-            "Autoilu on monelle pelkkä tottumus."
+            "Kerran tunnissa",
+            "Kerran kahdessa tunnissa",
+            "Kerran puolessa tunnissa"
           ],
           "correct_index": 0,
-          "evidence_fi": "maaseudulla auto on usein välttämätön"
+          "evidence_fi": "Rantalasta keskustaan kulkee bussi vain kerran tunnissa"
         }
       ],
       "glosses": [
@@ -3020,8 +3020,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kysymykset",
-        "content_hash": "sha256:a1cb2b905fd7e08a1f1f666e2aa7111aaf76bd23343a9ffaa221afdc2d13bcd1"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:783b15cdad9012a44bd702a55859a0969ea812ab4ba465bd221b6e602e755b77"
       }
     },
     {
@@ -3056,14 +3056,14 @@
         {
           "id": "lib-b12-ruoka-apu-why",
           "type": "single_choice",
-          "prompt_fi": "Kuka lupasi auttaa kirjoittajaa työnhaussa?",
+          "prompt_fi": "Keneltä kirjoittaja kuuli, että ruoka-apu tarvitsee tekijöitä?",
           "options_fi": [
-            "Entinen työkaveri",
-            "Naapuri",
-            "Varaston esimies"
+            "Entiseltä työkaverilta",
+            "Varaston esimieheltä",
+            "Omalta naapurilta"
           ],
           "correct_index": 2,
-          "evidence_fi": "varaston esimies lupasi toimia suosittelijanani"
+          "evidence_fi": "Naapurini kertoi, että seurakunnan ruoka-apu tarvitsee vapaaehtoisia."
         }
       ],
       "glosses": [
@@ -3116,8 +3116,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kysymykset",
-        "content_hash": "sha256:579846238c4dc72100ca8c5736981b661a30fc8049659ea831907042ae1e577f"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:cebef357add900080d6d084cb7d96705d900230a75fd99d4c29dbab2bcd399a7"
       }
     },
     {
@@ -3140,14 +3140,14 @@
         {
           "id": "lib-b12-vesivahinko-main",
           "type": "single_choice",
-          "prompt_fi": "Mikä on ohjeen tärkein neuvo?",
+          "prompt_fi": "Mikä mainitaan ohjeessa vesivahingon syynä?",
           "options_fi": [
-            "Sulje vesi itse, mutta jätä rakenteiden kuivaus ammattilaisille.",
-            "Sulje vesi itse ja ala kuivata märkiä rakenteita mahdollisimman pian.",
-            "Odota huoltoyhtiötä, joka sulkee veden ja kuivaa rakenteet."
+            "Astianpesukoneen letku irtoaa.",
+            "Vesiputki jäätyy pakkasella.",
+            "Lattiakaivo menee tukkoon."
           ],
           "correct_index": 0,
-          "evidence_fi": "Kosteuden mittaaminen ja rakenteiden kuivattaminen kuuluvat ammattilaisille"
+          "evidence_fi": "Vesivahinko voi syntyä esimerkiksi astianpesukoneen letkun irrotessa"
         },
         {
           "id": "lib-b12-vesivahinko-why",
@@ -3212,8 +3212,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kysymykset",
-        "content_hash": "sha256:70b61139a699cb4e84131a4c99eebdb8e280d6437e72da4a7a7f46b5cb1cb7f1"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:57cb345af738241da4f3cf1967c557d92495a9c779af48be82b87fd5f6610386"
       }
     },
     {
@@ -3236,11 +3236,11 @@
         {
           "id": "lib-b12-melu-main",
           "type": "single_choice",
-          "prompt_fi": "Mitä Dmytro haluaa isännöitsijän tekevän?",
+          "prompt_fi": "Miten isännöitsijän pitäisi Dmytron mielestä ottaa yhteyttä naapuriin?",
           "options_fi": [
-            "Isännöitsijän pitäisi käydä puhumassa naapurin kanssa.",
-            "Isännöitsijän pitäisi muistuttaa naapuria kirjeellä.",
-            "Isännöitsijän pitäisi tulla yöllä kuuntelemaan melua."
+            "Soittamalla hänelle",
+            "Kirjoittamalla hänelle",
+            "Käymällä hänen luonaan"
           ],
           "correct_index": 1,
           "evidence_fi": "Pyydän, että lähetätte asukkaalle kirjallisen muistutuksen järjestyssäännöistä."
@@ -3248,14 +3248,14 @@
         {
           "id": "lib-b12-melu-why",
           "type": "single_choice",
-          "prompt_fi": "Miksi Dmytro ei yritä enää ratkaista asiaa itse?",
+          "prompt_fi": "Miksi yömelu on Dmytrolle erityisen hankalaa?",
           "options_fi": [
-            "Koska naapuri ei avannut hänelle ovea.",
-            "Koska naapurin lupaus ei auttanut.",
-            "Koska naapuri suuttui hänen pyynnöstään."
+            "Hänen lapsensa herää siihen usein.",
+            "Hänen pitää usein herätä varhain.",
+            "Hän tekee töitä kotona iltaisin."
           ],
           "correct_index": 1,
-          "evidence_fi": "Naapuri lupasi, että asia korjaantuu, mutta melu jatkui jo seuraavana viikonloppuna."
+          "evidence_fi": "Teen vuorotyötä ja herään usein kello viisi"
         }
       ],
       "glosses": [
@@ -3308,8 +3308,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kysymykset",
-        "content_hash": "sha256:04d53020042f73bd7c8fb2ba8f2d095f41786cceeab4e7188b99c4582756f7a6"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:cb2705afb7a5d93e496a8a8f1eee8639cc5deb363dc95393f4c290fea6bc45b1"
       }
     },
     {
@@ -3332,14 +3332,14 @@
         {
           "id": "lib-b12-lukupiiri-main",
           "type": "single_choice",
-          "prompt_fi": "Mikä on uusien lukupiirien päätavoite?",
+          "prompt_fi": "Miten lukupiiri Heikkilän mukaan auttaa lukemaan?",
           "options_fi": [
-            "Niillä halutaan saada aikuiset lukemaan nykyistä enemmän.",
-            "Niillä halutaan auttaa ennen kaikkea suomen kielen oppijoita.",
-            "Niillä halutaan tuoda kirjastoon uusia asiakkaita."
+            "Muut haluavat kuulla, mitä lukija ajattelee.",
+            "Lukijat saavat valita kirjat itse.",
+            "Kirjasta luetaan osa ääneen ryhmän kanssa."
           ],
           "correct_index": 0,
-          "evidence_fi": "jonka tavoitteena on saada aikuiset lukemaan enemmän"
+          "evidence_fi": "kun tietää, että muut odottavat mielipidettä, kirja tulee luettua loppuun"
         },
         {
           "id": "lib-b12-lukupiiri-why",
@@ -3404,8 +3404,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kysymykset",
-        "content_hash": "sha256:1db47a0342879d2d550c77674f3efae07cd36048313aa2fb26087eb53ca98a1d"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:f0df7c93ac95bc38d4b829089ed680a0ff0565f3c8345e426a33045cafdd7dc5"
       }
     },
     {
@@ -3440,11 +3440,11 @@
         {
           "id": "lib-b12-kellot-why",
           "type": "single_choice",
-          "prompt_fi": "Kuinka kauan moni nukkuu huonosti, kun kelloja on siirretty?",
+          "prompt_fi": "Kuinka kauan moni nukkuu huonosti kellojen siirron jälkeen?",
           "options_fi": [
             "Viikon tai kaksi",
-            "Kaksi tai kolme yötä",
-            "Kuukauden tai pidempään"
+            "Yhden tai kaksi yötä",
+            "Kuukauden tai kaksi"
           ],
           "correct_index": 0,
           "evidence_fi": "Moni nukkuu huonosti viikon tai kaksi siirron jälkeen"
@@ -3500,8 +3500,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kysymykset",
-        "content_hash": "sha256:f3dbb548988d1c537f18ec58a770f80ad6b5f94b64427420459884afaf430d54"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:40fa3dc0712b60e77ab6f35b94121f417127eafe50d7fb42936a5d71441e556d"
       }
     },
     {
@@ -3524,14 +3524,14 @@
         {
           "id": "lib-b12-vuoropaallikko-main",
           "type": "single_choice",
-          "prompt_fi": "Millaista työntekijää kahvila hakee?",
+          "prompt_fi": "Millaisia työaikoja kahvila tarjoaa?",
           "options_fi": [
-            "esihenkilöä, joka hoitaa lähinnä toimiston töitä",
-            "esihenkilöä, joka osallistuu myös asiakastyöhön",
-            "esihenkilöä, joka vastaa kahvilan iltavuoroista"
+            "Töitä on iltaisin mutta ei viikonloppuisin.",
+            "Töitä on viikonloppuisin mutta ei iltaisin.",
+            "Töitä on sekä iltaisin että viikonloppuisin."
           ],
           "correct_index": 1,
-          "evidence_fi": "Osallistut myös asiakaspalveluun ja kahvilan arkeen"
+          "evidence_fi": "Työvuorot ovat arkisin ja joka toinen viikonloppu."
         },
         {
           "id": "lib-b12-vuoropaallikko-why",
@@ -3596,8 +3596,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kysymykset",
-        "content_hash": "sha256:3efedfd1915a0ff9577d70c8a184bc971c0d31596c13872376ba314154ce315e"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:8de4e32303ac407e71b5b9efc11a02ca1f11726bf63aed4e9e2445b41aef0190"
       }
     },
     {
@@ -3620,26 +3620,26 @@
         {
           "id": "lib-b12-hoitajana-main",
           "type": "single_choice",
-          "prompt_fi": "Mikä oli kirjoittajalle yön tärkein opetus?",
+          "prompt_fi": "Mitä kirjoittajan ensimmäisessä yövuorossa tapahtui?",
           "options_fi": [
-            "Hoitajan pitää antaa aikaa myös keskustelulle.",
-            "Hoitajan pitää kirjata yön tapahtumat tarkasti.",
-            "Hoitajan pitää osata toimia ilman kollegan apua."
+            "Kollega sai levottoman asukkaan rauhoittumaan.",
+            "Kirjoittaja sai itse levottoman asukkaan nukahtamaan.",
+            "Kirjoittaja joutui hetkeksi hoitamaan asukkaita yksin."
           ],
           "correct_index": 0,
-          "evidence_fi": "Joskus tärkeintä on ehtiä pysähtyä ja kuunnella."
+          "evidence_fi": "Raija istui Aunen viereen, otti häntä kädestä ja pyysi kertomaan, millainen mies oli ollut. Aune kertoi tanssiaisista, joissa he olivat tavanneet, ja rauhoittui vähitellen."
         },
         {
           "id": "lib-b12-hoitajana-why",
           "type": "single_choice",
-          "prompt_fi": "Mikä auttoi Aunea nukahtamaan?",
+          "prompt_fi": "Miksi Raija neuvoi kirjoittamaan asiat muistiin?",
           "options_fi": [
-            "Raija lupasi, että mies tulee aamulla.",
-            "Raija sai hänet muistelemaan miestään.",
-            "Raija alkoi puhua hänelle muista asioista."
+            "Aamuvuoro kysyy niitä heti.",
+            "Väsynyt muistaa huonommin.",
+            "Asukkaiden omaiset lukevat niitä."
           ],
           "correct_index": 1,
-          "evidence_fi": "pyysi kertomaan, millainen mies oli ollut"
+          "evidence_fi": "koska väsyneenä unohtaa helposti yksityiskohtia"
         }
       ],
       "glosses": [
@@ -3692,8 +3692,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kysymykset",
-        "content_hash": "sha256:6dd3b29e832b9df2adec8342d405b098a4ca319ea82259941afa580f8d426283"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:1766f5e4b7393291b621b56269b3b492eccc3e19925751e80a30b196616d6397"
       }
     },
     {
@@ -3716,26 +3716,26 @@
         {
           "id": "lib-b12-sahkonkulutus-main",
           "type": "single_choice",
-          "prompt_fi": "Mikä on uutisen tärkein ajatus?",
+          "prompt_fi": "Mitä Rantanen neuvoo tekemään ennen talvea?",
           "options_fi": [
-            "Pörssisähkö kallistui, mutta kulutusta voi siirtää halvempiin tunteihin.",
-            "Pörssisähkö kallistui, ja samalla nousi myös kiinteiden sopimusten hinta.",
-            "Pörssisähkö kallistui, joten kotien kannattaa vaihtaa kiinteään sopimukseen."
+            "Katsomaan, millainen oma sopimus on",
+            "Vaihtamaan kiinteähintaiseen sopimukseen",
+            "Huoltamaan kodin lämmityslaitteet"
           ],
           "correct_index": 0,
-          "evidence_fi": "voi käynnistää halvempina tunteina"
+          "evidence_fi": "olennaista on myös tarkistaa oma sopimus ennen talvea"
         },
         {
           "id": "lib-b12-sahkonkulutus-why",
           "type": "single_choice",
-          "prompt_fi": "Mikä vaikuttaa Rantasen mukaan siihen, millainen sopimus kodille sopii?",
+          "prompt_fi": "Minkä Rantanen neuvoo siirtämään myöhäiseen iltaan?",
           "options_fi": [
-            "Asunnon ikä",
-            "Perheen tulot",
-            "Perheen arki"
+            "Sähköauton lataamisen",
+            "Ruoan laittamisen",
+            "Saunan lämmittämisen"
           ],
           "correct_index": 2,
-          "evidence_fi": "valintaan vaikuttavat esimerkiksi asunnon lämmitystapa ja perheen arki"
+          "evidence_fi": "Myös saunan voi lämmittää myöhään illalla."
         }
       ],
       "glosses": [
@@ -3788,8 +3788,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kysymykset",
-        "content_hash": "sha256:285c5314b78cfa4bc0641dbe403aa95cb2868b8a306ddc34fb80581b7a14a182"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:a4c05c717be1798aba6f25c0d84add1fab7027d4bed84f8c091816d6671bfe59"
       }
     },
     {
@@ -3824,14 +3824,14 @@
         {
           "id": "lib-b12-mista-kotoisin-why",
           "type": "single_choice",
-          "prompt_fi": "Mikä kirjoittajaa häiritsee, kun keskustelu alkaa kotimaasta?",
+          "prompt_fi": "Mistä kirjoittajan mielestä kannattaa puhua ensin uuden tuttavan kanssa?",
           "options_fi": [
-            "Hän joutuu selittämään, miksi hän muutti Suomeen.",
-            "Hän joutuu kuuntelemaan väärää tietoa maastaan.",
-            "Hän joutuu puhumaan koko maansa puolesta."
+            "Työstä ja opiskelusta",
+            "Perheestä ja lapsista",
+            "Vapaa-ajan vietosta"
           ],
           "correct_index": 2,
-          "evidence_fi": "minusta tulee heti sen edustaja"
+          "evidence_fi": "kysy uudelta tuttavalta ensin, mitä hän tekee mielellään viikonloppuisin"
         }
       ],
       "glosses": [
@@ -3884,8 +3884,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kysymykset",
-        "content_hash": "sha256:599efcde99f1e76874925ae8b94ec55558230730f7f0997a61f49e05ba573c8f"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:e9add44d24bd05fe20e72d9858842a0330a5fe446a9d1dac647d2ed03e916102"
       }
     },
     {
@@ -3908,26 +3908,26 @@
         {
           "id": "lib-b12-nettivaraus-main",
           "type": "single_choice",
-          "prompt_fi": "Mitä uutinen kertoo verkkovarauksesta?",
+          "prompt_fi": "Mitä kampaaja Juha Salmi aikoo tehdä syyskuussa?",
           "options_fi": [
-            "Se helpottaa kampaajien työtä mutta sulkee osan asiakkaista pois.",
-            "Se helpottaa kampaajien työtä mutta lisää unohtuneita aikoja.",
-            "Se on ollut kampaajille pettymys, joten moni palaa puhelimeen."
+            "Vastata puhelimeen osan päivästä",
+            "Luopua viimeisistäkin puhelinvarauksista",
+            "Neuvoa iäkkäitä varaamaan verkossa"
           ],
           "correct_index": 0,
-          "evidence_fi": "Kaikki eivät kuitenkaan ole muutokseen tyytyväisiä, etenkään iäkkäät asiakkaat."
+          "evidence_fi": "Salmi pitää ajatusta hyvänä ja aikoo kokeilla sitä syyskuussa."
         },
         {
           "id": "lib-b12-nettivaraus-why",
           "type": "single_choice",
-          "prompt_fi": "Mitä muut liikkeet aikovat tehdä puhelinvarauksille?",
+          "prompt_fi": "Mitä Salmi on huomannut verkkovarauksen tultua käyttöön?",
           "options_fi": [
-            "Ne palaavat niihin yhtä aikaa Salmen kanssa.",
-            "Ne seuraavat ensin, miten Salmen kokeilu sujuu.",
-            "Ne ottavat niitä vastaan häitä ja juhlia varten."
+            "Asiakkaat varaavat aikansa aikaisemmin.",
+            "Asiakkaat muistavat aikansa paremmin.",
+            "Asiakkaat vaihtavat aikaansa useammin."
           ],
           "correct_index": 1,
-          "evidence_fi": "Muutkin liikkeet ovat luvanneet harkita puhelintuntia, jos kokeilu onnistuu."
+          "evidence_fi": "Salmen mukaan unohtuneita aikoja on selvästi vähemmän kuin ennen."
         }
       ],
       "glosses": [
@@ -3980,8 +3980,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kysymykset",
-        "content_hash": "sha256:41506efe3c96e3a36d511512a2b17ccfdb5a8bb55ea297d6ec03206d3d01efdf"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:caed502ca7ad2fd4d0fb23a5842fb1401b06948d3e007821ffe8dffa0a96167c"
       }
     },
     {
@@ -4004,14 +4004,14 @@
         {
           "id": "lib-b21-tekoaly-main",
           "type": "single_choice",
-          "prompt_fi": "Mikä on uutisen tärkein ajatus?",
+          "prompt_fi": "Mitä kyselyssä selvisi tekoälyn käytöstä töissä?",
           "options_fi": [
-            "Työntekijät ovat ottaneet tekoälyn käyttöön itse ilman riittävää opastusta.",
-            "Työnantajat vaativat tekoälyn käyttöä mutta eivät opasta työntekijöitä.",
-            "Työnantajat tarjoavat opastusta, mutta työntekijät eivät ehdi osallistua siihen."
+            "Osa ei tiedä, onko käyttö sallittua.",
+            "Osa käyttää sitä kiellosta huolimatta.",
+            "Osa on lopettanut käytön virheiden takia."
           ],
           "correct_index": 0,
-          "evidence_fi": "Työntekijät ottavat uusia välineitä käyttöön omatoimisesti"
+          "evidence_fi": "vaikka ei ollut varma, onko se työpaikalla ylipäätään sallittua"
         },
         {
           "id": "lib-b21-tekoaly-why",
@@ -4076,8 +4076,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kysymykset",
-        "content_hash": "sha256:03f05e93fc66b3d64014b5ebe7af299fc5b3251e7a33a08e27b2aa62a8bb8e52"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:2cf00cac36385d8cfaef137cdd26fa6da78d6c1ea622088a2a51ca20630176f1"
       }
     },
     {
@@ -4100,26 +4100,26 @@
         {
           "id": "lib-b21-omaishoito-main",
           "type": "single_choice",
-          "prompt_fi": "Mitä selvitys kertoo omaishoitajista?",
+          "prompt_fi": "Mikä on selvityksen mukaan yleinen syy siihen, että vapaat jäävät pitämättä?",
           "options_fi": [
-            "Moni on väsynyt, mutta vapaan pitämiselle on monta estettä.",
-            "Moni on väsynyt, sillä laki ei anna oikeutta vapaapäiviin.",
-            "Moni on väsynyt mutta ei koe tarvitsevansa vapaapäiviä."
+            "Hoitajat epäilevät, hoitaako sijainen hyvin.",
+            "Hoitajat pitävät sijaista liian kalliina.",
+            "Hoitajat pelkäävät menettävänsä tukirahan."
           ],
           "correct_index": 0,
-          "evidence_fi": "Selvityksen mukaan oikeutta jätetään kuitenkin usein käyttämättä."
+          "evidence_fi": "hoitajat eivät luota sijaishoidon laatuun"
         },
         {
           "id": "lib-b21-omaishoito-why",
           "type": "single_choice",
-          "prompt_fi": "Mitä Salosen mukaan usein tapahtuu, jos hoitaja uupuu?",
+          "prompt_fi": "Mitä yhdistys ehdottaa hyvinvointialueille?",
           "options_fi": [
-            "Hoitaja joutuu pitkälle sairauslomalle.",
-            "Hoidon laatu heikkenee vähitellen kotona.",
-            "Hoidettava joutuu muuttamaan hoivakotiin."
+            "Vapaapäiviä annettaisiin kuukaudessa enemmän.",
+            "Hoidettava pääsisi useammin hoivakotiin.",
+            "Sijainen tulisi useammin hoidettavan luo."
           ],
           "correct_index": 2,
-          "evidence_fi": "hoidettava joutuu usein pysyvästi hoivakotiin"
+          "evidence_fi": "hyvinvointialueet tarjoaisivat nykyistä enemmän kotiin tulevaa sijaishoitoa"
         }
       ],
       "glosses": [
@@ -4172,8 +4172,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kysymykset",
-        "content_hash": "sha256:abbb6c581e3ea20f4e7c880ac777fddb8e65a800e19e1255053df104c406e254"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:398fad439d9cd0c9526f8abb96ef94988cb3b585b6071fa8e14e214bbe74a68b"
       }
     },
     {
@@ -4208,14 +4208,14 @@
         {
           "id": "lib-b21-kouluruoka-why",
           "type": "single_choice",
-          "prompt_fi": "Mitä kirjoittaja sanoo kaukaa tuodusta ruoasta?",
+          "prompt_fi": "Mitä kirjoittaja pelkää, jos raaka-aineet kallistuvat?",
           "options_fi": [
-            "Se on usein lähiruokaa halvempaa mutta laadultaan heikompaa.",
-            "Se kuormittaa ympäristöä pitkän kuljetuksen takia.",
-            "Se voi olla ympäristölle parempi kuin lähiruoka."
+            "Osa kouluruoasta muuttuu maksulliseksi.",
+            "Paikalliset tuottajat menettävät tulojaan.",
+            "Lapset saavat koulussa vähemmän hedelmiä."
           ],
           "correct_index": 2,
-          "evidence_fi": "Kauempaa tuotu ruoka voi kuormittaa ympäristöä vähemmän"
+          "evidence_fi": "vähentämällä kasviksia ja hedelmiä"
         }
       ],
       "glosses": [
@@ -4268,8 +4268,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kysymykset",
-        "content_hash": "sha256:fad16ab5b13b134f173124c580b51c97c0890d67ad7c38beeda6124e664ab3d8"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:bfa759b18b066c63b55ea5e31de5fbb1c1055d16718145481b110f43334929c8"
       }
     },
     {
@@ -4388,23 +4388,23 @@
         {
           "id": "lib-b21-kieli-tyossa-main",
           "type": "single_choice",
-          "prompt_fi": "Mikä auttoi Olenaa oppimaan puhumaan?",
+          "prompt_fi": "Mitä Olena teki aluksi, kun hän ei pysynyt keskustelussa mukana?",
           "options_fi": [
-            "Työkaverit vaihtoivat hänen kanssaan helpompaan kieleen.",
-            "Hän uskalsi puhua, vaikka hän ei osannut kieltä täydellisesti.",
-            "Hän kävi työn ohessa vielä yhden kielikurssin illalla."
+            "Hän pyysi toista puhumaan hitaammin.",
+            "Hän alkoi puhua jostakin muusta.",
+            "Hän etsi oudon sanan puhelimesta."
           ],
           "correct_index": 1,
-          "evidence_fi": "hän lakkasi odottamasta täydellistä kielitaitoa ennen kuin avasi suunsa"
+          "evidence_fi": "hän vastasi lyhyesti ja vaihtoi aihetta"
         },
         {
           "id": "lib-b21-kieli-tyossa-why",
           "type": "single_choice",
           "prompt_fi": "Mistä muutos Olenan elämässä alkoi?",
           "options_fi": [
-            "siitä, että hän sai selkeästi puhuvan työparin",
-            "siitä, että hän alkoi neuvoa uutta työntekijää",
-            "siitä, että hän alkoi seurata uutisia suomeksi"
+            "Siitä, että hän sai selkeästi puhuvan työparin",
+            "Siitä, että hän alkoi neuvoa uutta työntekijää",
+            "Siitä, että hän alkoi seurata uutisia suomeksi"
           ],
           "correct_index": 1,
           "evidence_fi": "esihenkilö pyysi häntä perehdyttämään uuden työntekijän"
@@ -4460,8 +4460,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kysymykset",
-        "content_hash": "sha256:f486c3761d5fe184f82063a6e699fc2de836140d744126f6490b4393fd839004"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:f7ce6f1320d56e1cdb5484b41543a16ecd44a72186b258e1dacaa118d6686390"
       }
     },
     {
@@ -4496,14 +4496,14 @@
         {
           "id": "lib-b21-sahkokatko-why",
           "type": "single_choice",
-          "prompt_fi": "Miksi tunnelma mökillä muuttui perjantai-iltana?",
+          "prompt_fi": "Kuka osasi sytyttää tulen vanhaan puuhellaan?",
           "options_fi": [
-            "Koska katko saattoi jatkua vielä päiviä.",
-            "Koska katko oli levinnyt laajalle alueelle.",
-            "Koska katko oli vienyt yhteyden puhelimista."
+            "Kirjoittajan ystävä",
+            "Kirjoittaja itse",
+            "Ystävän vanha isä"
           ],
           "correct_index": 0,
-          "evidence_fi": "korjaus voi kestää jopa kaksi vuorokautta"
+          "evidence_fi": "Ystäväni isä oli opettanut hänelle lapsena"
         }
       ],
       "glosses": [
@@ -4556,8 +4556,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kysymykset",
-        "content_hash": "sha256:a02218cfd1467695ef62e3b1b18e618defae292f0257ffb59629b48a89d0853e"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:a0c6b1c427fbc7ae9a5be41e2b2dc1aa9e9cb7a7b6223a620e8662736f49a367"
       }
     },
     {
@@ -4580,14 +4580,14 @@
         {
           "id": "lib-b21-reklamaatio-main",
           "type": "single_choice",
-          "prompt_fi": "Mikä on ohjeen tärkein ajatus?",
+          "prompt_fi": "Mikä on ohjeessa esimerkki viasta, josta myyjä ei vastaa?",
           "options_fi": [
-            "Myyjä vastaa viasta niin kauan kuin takuu on voimassa.",
-            "Ostaja saa itse valita, haluaako hän uuden tuotteen vai rahat.",
-            "Myyjä voi joutua korjaamaan vian myös silloin, kun takuuta ei ole."
+            "Paidan sauma on auennut pesussa.",
+            "Puhelimen laturi on lakannut toimimasta.",
+            "Paidan väri on vähitellen vaalentunut."
           ],
           "correct_index": 2,
-          "evidence_fi": "Oikeus ei riipu siitä, onko tuotteella takuuta."
+          "evidence_fi": "Tavallista kulumista on esimerkiksi vaatteen haalistuminen"
         },
         {
           "id": "lib-b21-reklamaatio-why",
@@ -4652,8 +4652,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kysymykset",
-        "content_hash": "sha256:dc1915c186523613e5198884c20cd25028f8b8ac17df2eca6a18a6ac53c776b5"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:aad8dce93efdcac37667d0a46a059fecc6eac9b9d4741b1f959fe7224221f77e"
       }
     },
     {
@@ -4676,26 +4676,26 @@
         {
           "id": "lib-b21-huijausviestit-main",
           "type": "single_choice",
-          "prompt_fi": "Mikä on ohjeen pääajatus?",
+          "prompt_fi": "Mitä huijausviestille pitää ohjeen mukaan tehdä?",
           "options_fi": [
-            "Huijausviestin paljastaa yleensä huono kieli tai väärä logo.",
-            "Huijausviestin paljastaa se, mitä vastaanottajaa pyydetään tekemään.",
-            "Huijausviestin paljastaa lähettäjän tuntematon nimi tai osoite."
+            "Se pitää poistaa saman tien.",
+            "Se pitää jättää talteen.",
+            "Se pitää lähettää pankkiin."
           ],
           "correct_index": 1,
-          "evidence_fi": "kannattaa kiinnittää huomiota viestin sisältöön"
+          "evidence_fi": "Säilytä huijausviesti, sillä siitä voi olla hyötyä rikoksen selvittämisessä."
         },
         {
           "id": "lib-b21-huijausviestit-why",
           "type": "single_choice",
-          "prompt_fi": "Miksi huijauksesta kannattaa ohjeen mukaan kertoa läheisille?",
+          "prompt_fi": "Mitä ohje kertoo huijausviestien kielestä?",
           "options_fi": [
-            "Koska he voivat auttaa poliisin kanssa asioimisessa.",
-            "Koska he osaavat silloin varoa vastaavia viestejä.",
-            "Koska huijari voi ottaa yhteyttä heihin seuraavaksi."
+            "Se on usein sekavaa.",
+            "Se voi olla hyvää suomea.",
+            "Se on yleensä kohteliasta."
           ],
           "correct_index": 1,
-          "evidence_fi": "avoin puhe auttaa muita tunnistamaan samanlaiset viestit ajoissa"
+          "evidence_fi": "virheetöntä suomea"
         }
       ],
       "glosses": [
@@ -4748,8 +4748,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kysymykset",
-        "content_hash": "sha256:2977c0d6a828e7883885a46952053f408767533cbb7ff2218a7f5b46b7841eea"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:87c4ee129d8fbe92ad1615f863bf5e13ec0f4d7d8cb8bb35b902b66ad277e87d"
       }
     },
     {

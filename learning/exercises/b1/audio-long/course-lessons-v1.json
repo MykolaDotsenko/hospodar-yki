@@ -689,28 +689,28 @@
         {
           "id": "a21-uusi-laakariaika-q2",
           "format": "single_choice",
-          "prompt_fi": "Mitä ennen verikoetta saa tehdä?",
+          "prompt_fi": "Mihin aikaan uusi lääkäriaika on?",
           "options_fi": [
-            "Juoda vettä",
-            "Juoda kahvia",
-            "Syödä aamiaista"
+            "Kello 8.30",
+            "Kello 9.30",
+            "Kello 9.00"
           ],
           "correct_index": 0,
-          "why_uk": "Їсти не можна, але воду пити дозволено.",
-          "evidence_fi": "Vettä saa juoda"
+          "why_uk": "«Puoli yhdeksän» — пів на дев'яту, тобто 8.30.",
+          "evidence_fi": "kello puoli yhdeksän"
         },
         {
           "id": "a21-uusi-laakariaika-q3",
           "format": "single_choice",
-          "prompt_fi": "Mihin pitää mennä ensin?",
+          "prompt_fi": "Missä on laboratorio?",
           "options_fi": [
-            "Lääkärin huoneeseen",
-            "Apteekkiin",
-            "Laboratorioon"
+            "Toisessa kerroksessa",
+            "Lääkärin huoneen vieressä",
+            "Pohjakerroksessa"
           ],
           "correct_index": 2,
-          "why_uk": "Спершу лабораторія, вона на найнижчому поверсі. Кімната дванадцять – потім.",
-          "evidence_fi": "Menkää ensin laboratorioon"
+          "why_uk": "Лабораторія на цокольному поверсі: «pohjakerroksessa». Кабінет лікаря має номер дванадцять, але поверх не названо.",
+          "evidence_fi": "Se on pohjakerroksessa"
         }
       ],
       "training_only": true,
@@ -725,8 +725,8 @@
       "text_sha256": "215708f2125b0bb6e34a86d02a262ef5f474aeb8cd45b29b0b55b62069f91de3",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kurssi",
-        "content_hash": "sha256:9cc82c92c852785cccd93ee1eeb01c34f5de70a72ff5c8b10f432a18566b71e7"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:aed9c14430ab6268394debffc32d1ea9291d188aba85e25c2522f22188d7ca69"
       }
     },
     {
@@ -976,54 +976,54 @@
         {
           "id": "b21-saunavuoro-q1",
           "format": "single_choice",
-          "prompt_fi": "Miksi vanhin asukas ei ollut luopunut vuorostaan?",
+          "prompt_fi": "Kenen kanssa vanhin asukas oli viime vuosina saunonut?",
           "options_fi": [
-            "Hän piti sitä oikeutenaan.",
-            "Asia ei ollut tullut puheeksi.",
-            "Hän odotti arvonnan tulosta."
+            "Perheensä kanssa",
+            "Ei kenenkään kanssa",
+            "Naapurinsa kanssa"
           ],
           "correct_index": 1,
-          "why_uk": "Людина ходила до сауни сама шість років і зберігала свій час лише тому, що ніхто не запитав.",
-          "evidence_fi": "koska kukaan ei ollut kysynyt"
+          "why_uk": "Шість років, від смерті дружини, найстарший мешканець ходив до сауни сам. Свій час він зберігав лише тому, що ніхто не запитав.",
+          "evidence_fi": "istuneensa saunassa yksin jo kuusi vuotta"
         },
         {
           "id": "b21-saunavuoro-q2",
           "format": "single_choice",
-          "prompt_fi": "Mitä kokouksessa päätettiin?",
+          "prompt_fi": "Miten lauantai-iltana nykyään saunotaan?",
           "options_fi": [
-            "Vuorot arvotaan joka vuosi.",
-            "Nuoret saavat perjantain.",
-            "Yksi ilta on kaikille yhteinen."
+            "Perheet saunovat vuoroviikoin.",
+            "Nuoret saunovat ennen vanhoja.",
+            "Naiset saunovat ennen miehiä."
           ],
           "correct_index": 2,
           "why_uk": "Жеребкування не буде («arvontaa ei tullut»). Суботній вечір став спільним: спершу для жінок, потім для чоловіків.",
-          "evidence_fi": "lauantai-ilta muutettiin yhteiseksi vuoroksi"
+          "evidence_fi": "lauantai-ilta muutettiin yhteiseksi vuoroksi, ensin naisille, sitten miehille"
         },
         {
           "id": "b21-saunavuoro-q3",
           "format": "single_choice",
-          "prompt_fi": "Miten puhujan suhtautuminen yhteiseen vuoroon muuttui?",
+          "prompt_fi": "Miksi puhuja epäili yhteistä vuoroa?",
           "options_fi": [
-            "Epäily vaihtui tyytyväisyyteen.",
-            "Innostus vaihtui pettymykseen.",
-            "Uteliaisuus vaihtui kyllästymiseen."
+            "Hän ei viihdy vieraiden seurassa.",
+            "Hän olisi menettänyt oman vuoronsa.",
+            "Hän uskoi riidan yhä jatkuvan."
           ],
           "correct_index": 0,
-          "why_uk": "Спершу людина сумнівалася, та ходила цілу зиму й побачила користь: дрібні справи будинку з'ясовуються просто в сауні.",
-          "evidence_fi": "suhtauduin ratkaisuun epäillen"
+          "why_uk": "Сидіти мовчки в напівтемряві з незнайомими — не для цієї людини, тому спершу були сумніви. Проте за зиму вона звикла й ходить туди.",
+          "evidence_fi": "En ole niitä ihmisiä, jotka mielellään istuvat tuntemattomien kanssa hiljaa hämärässä."
         },
         {
           "id": "b21-saunavuoro-q4",
           "format": "single_choice",
-          "prompt_fi": "Mitä puhuja vihjaa kertoessaan lapuista?",
+          "prompt_fi": "Mitä puhuja kertoo lopuksi nuoresta pariskunnasta?",
           "options_fi": [
-            "Saunassa ei saa puhua säännöistä.",
-            "Naapurit selvittävät asiat nyt puhumalla.",
-            "Rappukäytävään ei saa enää kiinnittää lappuja."
+            "He käyvät saunassa lauantaisin.",
+            "He eivät tiedä, miten asia päättyi.",
+            "He saivat lopulta oman vuoron."
           ],
           "correct_index": 1,
-          "why_uk": "Записок у під'їзді більше не потрібно, бо про ліфт і собаку люди дізнаються одне від одного.",
-          "evidence_fi": "eikä yhtäkään lappua ole tarvinnut kiinnittää"
+          "why_uk": "Пара переїхала ще до Різдва. «En ole muistanut kertoa» — звістки про те, що вийшло з її пропозиції, вона від оповідача не отримала.",
+          "evidence_fi": "Heille en ole muistanut kertoa, mitä heidän ehdotuksestaan seurasi."
         }
       ],
       "training_only": true,
@@ -1038,8 +1038,8 @@
       "text_sha256": "22f7ef9ba91a5fdec5bcc0721da7d3fce3ad0d8f0599771702868265c62de140",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kurssi",
-        "content_hash": "sha256:52fbb15fa3488919ccc6fc669f3c6d2e8e0181168182c71f21d2dafd363d30d4"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:884934c2dbee4904d027f571dcc69af80afba3e4cf09132325a5a66200546138"
       }
     },
     {
@@ -1169,41 +1169,41 @@
         {
           "id": "b21-yojunalla-q2",
           "format": "single_choice",
-          "prompt_fi": "Mitä vaunussa tapahtui pysähdyksen aikana?",
+          "prompt_fi": "Kuinka kauan juna seisoi metsässä?",
           "options_fi": [
-            "Matkustajat valittivat henkilökunnalle.",
-            "Matkustajat tutustuivat toisiinsa.",
-            "Matkustajat siirtyivät bussiin."
+            "Kaksi tuntia",
+            "Neljä tuntia",
+            "Tunnin"
           ],
           "correct_index": 1,
-          "why_uk": "Спершу зітхали, а потім ділилися їжею, грали в карти й познайомилися.",
-          "evidence_fi": "tunsin puolet matkustajista etunimeltä"
+          "why_uk": "В оголошенні обіцяли, що потяг рушить скоро («pian»), але це «скоро» розтяглося на чотири години.",
+          "evidence_fi": "venyi neljäksi tunniksi"
         },
         {
           "id": "b21-yojunalla-q3",
           "format": "single_choice",
-          "prompt_fi": "Miksi puhuja mainitsee miehen, joka ei pelannut korttia?",
+          "prompt_fi": "Miksi puhuja sanoo ymmärtävänsä ystäväänsä?",
           "options_fi": [
-            "Hän näyttää, ettei viivytys ollut kaikille hauska.",
-            "Hän arvostelee miehen epäkohteliaisuutta.",
-            "Hän selittää, miksi pelaajia oli vähän."
+            "Ystävä oli odottanut pakkasessa.",
+            "Ystävä oli istunut samassa junassa.",
+            "Ystävä matkustaa mieluummin lentäen."
           ],
           "correct_index": 0,
-          "why_uk": "Чоловік запізнювався на співбесіду, тож йому було не до гри. Те, що для одних пригода, для інших — біда.",
-          "evidence_fi": "jonka työhaastattelu alkoi aamulla kahdeksalta"
+          "why_uk": "Поки в потязі грали в карти, друг стояв на морозі на вокзалі, тож розповідь про «найкращу частину» його не потішила.",
+          "evidence_fi": "joka oli seissyt asemalla pakkasessa"
         },
         {
           "id": "b21-yojunalla-q4",
           "format": "single_choice",
-          "prompt_fi": "Miten puhujan suositus on muuttunut?",
+          "prompt_fi": "Mitä puhuja aikoo tehdä ensi talvena toisin?",
           "options_fi": [
-            "Hän neuvoo nyt kaikkia lentämään.",
-            "Hän suosittelee junaa yhä kaikille.",
-            "Hän suosittelee junaa kiireettömille."
+            "Ottaa mukaan korttipakan",
+            "Lähteä päiväjunalla",
+            "Pakata enemmän syötävää"
           ],
           "correct_index": 2,
-          "why_uk": "Раніше людина радила потяг усім, а тепер лише тим, кому неважливо, о котрій приїхати.",
-          "evidence_fi": "se sopii, jos riittää, että joskus pääsee perille"
+          "why_uk": "Місце в нічному потязі вже заброньовано, а цього разу («tällä kertaa») їжі буде на двох. Карти в потязі були в іншого пасажира.",
+          "evidence_fi": "Eväitä otan tällä kertaa kahdelle."
         }
       ],
       "training_only": true,
@@ -1218,8 +1218,8 @@
       "text_sha256": "2fb52908c7d205abaf3cec7d111cf5283e10107e404aacf8613ab32a2d886ae6",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kurssi",
-        "content_hash": "sha256:4b8d28956290ab4c459d7ec3c7da9a48f009af870e54cd61cfeccfe04ed501d6"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:f4163f323739c7527dc4865af303a1512832a8ce6611963089fa4dcdcfc19bf2"
       }
     },
     {
@@ -1246,37 +1246,37 @@
         {
           "id": "b21-lupiinit-q1",
           "format": "single_choice",
-          "prompt_fi": "Miten puhuja reagoi ensin tietoon lupiineista?",
+          "prompt_fi": "Mistä isoäidin lupiinit ovat peräisin?",
           "options_fi": [
-            "Hän halusi puolustaa isoäitiään.",
-            "Hän alkoi heti niittää niitä.",
-            "Hän ryhtyi keräämään siemeniä."
+            "Naapurikunnasta",
+            "Omasta pihasta",
+            "Kukkakaupasta"
           ],
           "correct_index": 0,
-          "why_uk": "Перша думка була захищатися: хіба може бути винною бабуся з насінням у кишені?",
-          "evidence_fi": "Ensimmäinen ajatukseni oli puolustautua"
+          "why_uk": "Бабуся принесла насіння в кишені із сусідньої громади («naapuripitäjä») і сама його посіяла.",
+          "evidence_fi": "Hän toi siemenet naapuripitäjästä taskussaan"
         },
         {
           "id": "b21-lupiinit-q2",
           "format": "single_choice",
-          "prompt_fi": "Mikä sai puhujan muuttamaan mieltään?",
+          "prompt_fi": "Mitä puhuja etsi tien varrelta?",
           "options_fi": [
-            "Kylän kokouksen päätös",
-            "Naapurin pyyntö",
-            "Kävely tienvartta pitkin"
+            "Perhosia ja mehiläisiä",
+            "Lupiinin siemeniä",
+            "Lapsuutensa kukkia"
           ],
           "correct_index": 2,
-          "why_uk": "Спершу хотілося захищати бабусю, та вздовж дороги знайшлося лише три дзвоники – квіти, знайомі з дитинства.",
-          "evidence_fi": "Löysin kolme"
+          "why_uk": "Людина шукала дзвоники, які збирала в дитинстві, і знайшла лише три. Відтоді ставлення до люпину змінилося.",
+          "evidence_fi": "yritin löytää kissankelloja, joita olin lapsena poiminut"
         },
         {
           "id": "b21-lupiinit-q3",
           "format": "single_choice",
-          "prompt_fi": "Miten puhuja toimi, kun kyläläiset vastustivat?",
+          "prompt_fi": "Miten puhuja toimi, kun vastaanotto kokouksessa oli viileä?",
           "options_fi": [
-            "Hän niitti salaa koko tien.",
+            "Hän perusteli asiaa tutkimuksilla.",
             "Hän rajasi työn omaan osuuteensa.",
-            "Hän luopui koko hankkeesta."
+            "Hän jätti asian uuteen kokoukseen."
           ],
           "correct_index": 1,
           "why_uk": "Людина не сперечалася, а попросила дозволу косити лише свій відрізок дороги.",
@@ -1285,15 +1285,15 @@
         {
           "id": "b21-lupiinit-q4",
           "format": "single_choice",
-          "prompt_fi": "Mitä naapurin kysymys viikatteesta kertoo?",
+          "prompt_fi": "Mitä puhuja lopuksi arvelee isoäidistään?",
           "options_fi": [
-            "Naapuri on alkanut kiinnostua niittämisestä.",
-            "Naapuri haluaa vain pilkata puhujaa.",
-            "Naapuri aikoo yhä suojella lupiineja."
+            "Muutos olisi kiinnostanut häntä.",
+            "Muutos olisi surettanut häntä.",
+            "Hän olisi kylvänyt kukat uudelleen."
           ],
           "correct_index": 0,
-          "why_uk": "Людина, яка раніше в'їдливо питала про берези, тепер сама просить косу: схоже, приклад подіяв.",
-          "evidence_fi": "kysyi, saisiko hän lainata viikatetta"
+          "why_uk": "Бабуся, мабуть, зрозуміла б або принаймні з цікавістю («utelias») чекала б, що виросте замість люпину.",
+          "evidence_fi": "tai ainakin olisi ollut utelias näkemään, mitä tilalle tulee"
         }
       ],
       "training_only": true,
@@ -1308,8 +1308,8 @@
       "text_sha256": "880ce3cd376866142d39a6356bea8d7ca16b28da13f228bc28399881acca3f9c",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kurssi",
-        "content_hash": "sha256:af3163d5613b7f9a7e0a6aa43a227f480bc73d5909e9b0d744ca23b59ba5ec81"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:d9694185938b94793dcb27cac15d2ffb4025f157be41a2ec90064091e34bbb49"
       }
     },
     {
@@ -1702,15 +1702,15 @@
         {
           "id": "a22-vaatekerays-q1",
           "format": "single_choice",
-          "prompt_fi": "Miksi laatikko otetaan pois?",
+          "prompt_fi": "Mistä alkaen vaatteet otetaan vastaan sisällä?",
           "options_fi": [
-            "Laatikko on liian pieni.",
-            "Laatikosta on varastettu vaatteita.",
-            "Vaatteet eivät ole pysyneet kuivina."
+            "Tästä viikosta",
+            "Ensi viikosta",
+            "Ensi kuusta"
           ],
           "correct_index": 2,
-          "why_uk": "«Kastuneet sateessa» – намокли під дощем. Про крадіжки й розмір скриньки не сказано.",
-          "evidence_fi": "vaatteet ovat kastuneet sateessa"
+          "why_uk": "З наступного місяця одяг приймають усередині, біля стійки. Досі його залишали в ящику надворі.",
+          "evidence_fi": "Ensi kuusta alkaen voitte tuoda vaatteet sisälle tiskille"
         },
         {
           "id": "a22-vaatekerays-q2",
@@ -1728,14 +1728,14 @@
         {
           "id": "a22-vaatekerays-q3",
           "format": "single_choice",
-          "prompt_fi": "Milloin keskukseen pitää soittaa ensin?",
+          "prompt_fi": "Kuinka monta kassia voi tuoda soittamatta etukäteen?",
           "options_fi": [
-            "Kun vaatteet ovat rikki",
-            "Kun vaatteita on paljon",
-            "Kun ovi on kiinni"
+            "Enintään yhden",
+            "Enintään kolme",
+            "Enintään kaksi"
           ],
           "correct_index": 1,
-          "why_uk": "Телефонують, якщо речей понад три сумки. Порване везуть на станцію приймання відходів.",
+          "why_uk": "Телефонують, коли речей понад три сумки. Отже, до трьох сумок можна принести без дзвінка.",
           "evidence_fi": "enemmän kuin kolme kassia vaatteita"
         }
       ],
@@ -1751,8 +1751,8 @@
       "text_sha256": "2844fcb358b812185ff5dd0f54f070a20ee72e4d7cdec0fabb0144d14037a7da",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-26-lisa",
-        "content_hash": "sha256:3dfa6ce4ceae5800352505e6a7d249075444afc7d8d79c2f6cfbe622db056102"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:a07b5a7c38a99db8fd821341ffe7f9cb0a3037d3d45eb3e88f511821177a516a"
       }
     }
   ]

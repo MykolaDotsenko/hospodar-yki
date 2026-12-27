@@ -517,11 +517,11 @@
                   "id": "kt-yksi-2a-2",
                   "type": "true_false",
                   "kind": "detail",
-                  "statement_fi": "Vanha kortti pitää palauttaa pankkiin.",
+                  "statement_fi": "Tunnusluvusta tulee kotiin erillinen kirje.",
                   "answer": false,
-                  "trap": "word",
-                  "why_uk": "Стару картку розрізають і викидають, повертати її не треба.",
-                  "evidence_fi": "Leikkaa vanha kortti palasiksi ja heitä se roskiin."
+                  "trap": "opposite",
+                  "why_uk": "PIN-код лишається той самий, тому листа про нього не надсилають. Поштою приходить лише сама картка.",
+                  "evidence_fi": "Tunnusluku on sama kuin ennen, joten emme lähetä siitä kirjettä."
                 },
                 {
                   "id": "kt-yksi-2a-3",
@@ -870,8 +870,8 @@
       },
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kysymykset",
-        "content_hash": "sha256:8875d94ae34c2f6c93d18155fc8fc5697715fea95fc85c2e707ad2f15a765f2f"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:ceb6e31b330007053e571c060e33564a74ef3e2ba690ba9beb1c690f089b79da"
       }
     },
     {
@@ -1415,11 +1415,11 @@
                   "id": "kt-kaksi-2a-3",
                   "type": "true_false",
                   "kind": "detail",
-                  "statement_fi": "Järviveden nielemisestä voi nousta kuume.",
+                  "statement_fi": "Rannan suihkuja voi käyttää.",
                   "answer": true,
                   "trap": "word",
-                  "why_uk": "Від проковтнутої води може піднятися температура й заболіти живіт. Шкіру й очі подразнює сам дотик.",
-                  "evidence_fi": "Jos vettä nielee, siitä voi tulla kuumetta ja vatsakipua."
+                  "why_uk": "У душах міська водопровідна вода, а не озерна, тож митися там можна.",
+                  "evidence_fi": "Suihkuissa on kaupungin vesijohtovettä, joten niitä voi käyttää."
                 },
                 {
                   "id": "kt-kaksi-2a-4",
@@ -1739,8 +1739,8 @@
       },
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kysymykset",
-        "content_hash": "sha256:d4de9266c33416254fbb20adc04dfa7ab69a88676db3f571d4205003ef30a5fe"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:1e47749ce2dd3d8a987e71bbf52354e53e1482455014a67500582fc7c29a1c54"
       }
     },
     {
@@ -4198,11 +4198,11 @@
                   "id": "kt-viisi-2b-2",
                   "type": "true_false",
                   "kind": "detail",
-                  "statement_fi": "Ohjeessa mainitaan kirjasto esimerkkinä äänestyspaikasta.",
+                  "statement_fi": "Ennakkoon voi äänestää muuallakin kuin kodin lähellä.",
                   "answer": true,
                   "trap": "word",
-                  "why_uk": "Як приклад місця, де можна проголосувати достроково, названо бібліотеку дорогою на роботу.",
-                  "evidence_fi": "esimerkiksi kirjastossa työmatkasi varrella"
+                  "why_uk": "«Missä tahansa» — у будь-якому пункті дострокового голосування, хоч би й дорогою на роботу.",
+                  "evidence_fi": "Voit äänestää missä tahansa ennakkoäänestyspaikassa, esimerkiksi kirjastossa työmatkasi varrella."
                 },
                 {
                   "id": "kt-viisi-2b-3",
@@ -4218,11 +4218,11 @@
                   "id": "kt-viisi-2b-4",
                   "type": "true_false",
                   "kind": "detail",
-                  "statement_fi": "Ohjeen mukaan avustajan valitsee vaalitoimisto.",
+                  "statement_fi": "Virheen voi korjata samaan lippuun.",
                   "answer": false,
                   "trap": "opposite",
-                  "why_uk": "«Jonka valitset itse»: помічника виборець обирає сам. Не може ним бути лише кандидат.",
-                  "evidence_fi": "Voit ottaa mukaan avustajan, jonka valitset itse."
+                  "why_uk": "Виправляти не можна: якщо сталася помилка, просять новий бюлетень.",
+                  "evidence_fi": "Jos teet virheen, pyydä uusi lippu."
                 }
               ]
             },
@@ -4378,8 +4378,8 @@
       },
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kysymykset",
-        "content_hash": "sha256:2828b27a39799f1b4f0c29d1ed5a081f52bd5744deb87402a707fab68935b211"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:97a0a3c15d440b0b2d2a93866ef1006e3dcc950340b32cd1369a375fb1933403"
       }
     },
     {

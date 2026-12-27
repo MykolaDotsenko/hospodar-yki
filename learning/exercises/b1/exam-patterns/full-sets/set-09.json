@@ -25,10 +25,10 @@
         {
           "id": "full09-r-paivakodin-kesapaivystys-q1",
           "type": "true_false",
-          "statement_fi": "Heinäkuun hoitomaksun voi välttää, jos lapsi on lomalla koko kuukauden ja siitä kerrotaan määräaikaan mennessä.",
+          "statement_fi": "Kesän hoitopäivät ilmoitetaan paperilla.",
           "answer": true,
-          "evidence_fi": "Jos lapsi on poissa koko heinäkuun ja ilmoitat siitä samaan päivään mennessä, heinäkuun maksua ei peritä.",
-          "why_uk": "За липень не платять, якщо дитини не буде весь місяць і батьки повідомили про це до визначеного дня."
+          "evidence_fi": "Ilmoita lapsesi kesän hoitopäivät 15.5. mennessä lokerossa olevalla lomakkeella.",
+          "why_uk": "Бланк лежить у шафці дитини, його заповнюють до п'ятнадцятого травня. Про повідомлення через мережу не сказано."
         },
         {
           "id": "full09-r-paivakodin-kesapaivystys-q2",
@@ -41,8 +41,8 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-koe",
-        "content_hash": "sha256:574bfb5a3c7da828eeb2e29b8b3da04ae25006fd18b4e2ae4447bb32478a7fcc"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:cd85c9eea7845474eeee04b5ce3390029a817baac1ab9b21b325f85ed533e029"
       }
     },
     {

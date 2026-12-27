@@ -452,11 +452,11 @@
         {
           "id": "ex4-r-ensiapukurssi-q2",
           "type": "single_choice",
-          "prompt_fi": "Kuinka kauan kurssin todistus on voimassa?",
+          "prompt_fi": "Kuinka monta osallistujaa kurssille otetaan enintään?",
           "options_fi": [
-            "Kaksi vuotta",
-            "Kolme vuotta",
-            "Viisi vuotta"
+            "Kymmenen",
+            "Neljätoista",
+            "Kaksitoista"
           ],
           "correct_index": 1
         },
@@ -480,8 +480,8 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kysymykset",
-        "content_hash": "sha256:031064028a58e0ce7d81b2913ebbce364e4afe1f1efbdf7dbef9b2375b9adf74"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:733ac78838aed726a7cc643236e4e60d0ec14966e4e374b9e91ca0fd43e482fc"
       }
     },
     {

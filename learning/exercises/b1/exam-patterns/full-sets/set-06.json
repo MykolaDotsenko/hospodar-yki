@@ -33,16 +33,16 @@
         {
           "id": "full06-r-matonpesupaikka-avataan-q2",
           "type": "true_false",
-          "statement_fi": "Siivousyritys saa pestä asiakkaidensa mattoja paikalla, kunhan se tuo omat pesuvälineet.",
+          "statement_fi": "Syyskuussa pesupaikka on jo suljettu.",
           "answer": false,
-          "evidence_fi": "Paikan käyttö on kaupungin asukkaille maksutonta, mutta yritykset eivät saa pestä siellä mattoja.",
-          "why_uk": "Безплатно користуватися мийкою можуть мешканці міста, а фірмам прати там килими заборонено, навіть зі своїм приладдям."
+          "evidence_fi": "Pesupaikka on auki syyskuun loppuun asti joka päivä kello 7–21.",
+          "why_uk": "Мийка працює щодня до кінця вересня, тож у вересні килими там ще можна прати."
         }
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-koe",
-        "content_hash": "sha256:f7cb4323f4b4cea6992cc8deedff93d45724251facef2f264d11cfda0ef7a6dd"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:303fe8f1ce8d516faf215ed8970dba8103567b3d83ac880b107dbfbe9377df56"
       }
     },
     {
@@ -965,15 +965,15 @@
         {
           "id": "full06-l-huutokaupan-pitaja-q3",
           "type": "single_choice",
-          "prompt_fi": "Mitä Reijo kirjoittaisi paperille, jos hän olisi ostaja?",
+          "prompt_fi": "Kuinka ajoissa Reijo menisi huutokauppaan, jos hän olisi ostaja?",
           "options_fi": [
-            "Summan, jota hän ei ylittäisi",
-            "Numerot tavaroista, joita hän haluaa",
-            "Viat, joita tavaroissa näkyy"
+            "Tuntia ennen alkua",
+            "Päivää ennen alkua",
+            "Varttia ennen alkua"
           ],
           "correct_index": 0,
-          "evidence_fi": "kirjoittaisin paperille, paljonko olen valmis maksamaan",
-          "why_uk": "Рейо записав би найбільшу суму, яку готовий заплатити, і тримався б її. Речі він тільки спокійно оглянув би."
+          "evidence_fi": "Tulisin tuntia aikaisemmin",
+          "why_uk": "Рейо прийшов би за годину до початку, щоб спокійно оглянути речі й записати свою найбільшу суму."
         },
         {
           "id": "full06-l-huutokaupan-pitaja-q4",
@@ -986,15 +986,15 @@
         {
           "id": "full06-l-huutokaupan-pitaja-q5",
           "type": "single_choice",
-          "prompt_fi": "Mitä nuori nainen osti Reijon huutokaupasta?",
+          "prompt_fi": "Nuori nainen osti rasian vanhoja nappeja. Mitä se maksoi?",
           "options_fi": [
-            "Mummonsa vanhan takin",
-            "Rasian täynnä nappeja",
-            "Kauniin vanhan sohvan"
+            "Kymmenen euroa",
+            "Kaksi euroa",
+            "Viisi euroa"
           ],
           "correct_index": 1,
-          "evidence_fi": "Rasiallinen vanhoja nappeja. Nuori nainen osti sen kahdella eurolla",
-          "why_uk": "Жінка купила коробку ґудзиків за два євро. Пальто згадано лише тому, що ґудзики були з нього."
+          "evidence_fi": "Nuori nainen osti sen kahdella eurolla",
+          "why_uk": "Коробку ґудзиків жінка купила за два євро й заплакала: вона впізнала ґудзики з бабусиного пальта."
         }
       ],
       "duration_seconds": 95.41,
@@ -1003,8 +1003,8 @@
       "script_sha256": "96fe456032138f87c6ea3d45f137c3630e426e51482f1f64ed43d72fb3b2ffcb",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-taysi",
-        "content_hash": "sha256:b37b6cc8c23c9585cc61d27c6246a0ff143c611c2f659ce4c74f7272ed508098"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:b04fb831dc83716564788cd81f72a27b62310315fa313ea4320254146524f4c9"
       }
     },
     {
@@ -1035,15 +1035,15 @@
         {
           "id": "full06-l-tyopisteen-saadot-q1",
           "type": "single_choice",
-          "prompt_fi": "Mitä pitää tehdä, jos jalat eivät yllä lattiaan?",
+          "prompt_fi": "Mistä jalkatuen saa, jos sitä tarvitsee?",
           "options_fi": [
-            "Ottaa jalkojen alle tuki",
-            "Laskea tuolia reilusti alemmas",
-            "Pyytää matalampi pöytä"
+            "Talon varastosta",
+            "Omalta esimieheltä",
+            "Outi Rinteeltä"
           ],
           "correct_index": 0,
-          "evidence_fi": "älkää laskeko tuolia liikaa, vaan hakekaa varastosta jalkatuki",
-          "why_uk": "Зі складу беруть підставку для ніг. Сильно опускати стілець Оуті не радить."
+          "evidence_fi": "hakekaa varastosta jalkatuki",
+          "why_uk": "Підставку для ніг кожен бере зі складу. До керівника звертаються по інше: по окрему клавіатуру."
         },
         {
           "id": "full06-l-tyopisteen-saadot-q2",
@@ -1081,8 +1081,8 @@
       "script_sha256": "ff14cba6a2685c65c68f2d4746b21e5491fdee4bd4714be58941a8bb02fe490d",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-taysi",
-        "content_hash": "sha256:917542a3a5e846224fcd6fbea335f2401ada869fcd9d17533afcc169d83f36ec"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:1c39a1fd9ef9890db29c63f2605f636efb6bf3fd8b9110114668611dc83fc129"
       }
     },
     {
