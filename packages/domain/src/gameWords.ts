@@ -20,6 +20,7 @@ export interface CommandNote { said: string; better: string; why_uk: string }
 /** The listener could not act: what it says in Finnish, and what to look at, in Ukrainian. */
 export interface CommandAsk { reply_fi: string; reply_uk: string; look_uk: string }
 
+const single = (s: string) => s.replace(/(.)\1+/gu, "$1");
 const flat = (s: string) => s.replaceAll("ä", "a").replaceAll("ö", "o");
 /** One letter wrong, missing or too many. */
 export function nearly(a: string, b: string): boolean {
@@ -30,23 +31,35 @@ export function nearly(a: string, b: string): boolean {
   return x.slice(1) === y.slice(1) || x === y.slice(1) || x.slice(1) === y;
 }
 /** Common words that are close to a form of the game but mean something else: named as unknown, never «corrected». */
-const OTHER_WORDS = new Set("kanssa kotona kotiin koska paljonko kovasti kaikki kaikkien tuolla tuolta tuolle siksi usein pieni pienen keittiö keittiöön tuoli tuolin tuolille lamput kirjat laukut pallot kukat kissat kellot kirje kirjeen kadulta matka matkalla satu satula koira koiran kauppias".split(" "));
+const OTHER_WORDS = new Set("hieno kuuma kuuro mukava parka vaino keitä pullo pullon pulloa kanssa kotona kotiin koska paljonko kovasti kaikki kaikkien tuolla tuolta tuolle siksi usein pieni pienen keittiö keittiöön tuoli tuolin tuolille lamput kirjat laukut pallot kukat kissat kellot kirje kirjeen kadulta matka matkalla satu satula koira koiran kauppias".split(" "));
 /** A dictionary form where only one of its forms can be meant. */
 const ONLY_FORM: Readonly<Record<string, [string, string]>> = { suora: ["suoraan", "іти прямо — suoraan"] };
 /** The learner's words, each as a known form when it is one or is nearly one. */
 export interface CommandToken { said: string; word: string | null }
-export function readTokens(text: string, known: ReadonlySet<string>): { tokens: CommandToken[]; notes: CommandNote[] } {
+export interface TokenRules {
+  /** Another way to say the same, spoken forms first of all («onks», «kahvii»): understood without a word about it. */ alias?: (said: string) => string | undefined;
+  /** Words that only count when written exactly: names, and words that are near something else. */ exact?: ReadonlySet<string>;
+  /** Several forms are equally near: the one that is meant, when all of them belong to one word. */ pick?: (near: readonly string[], before: readonly CommandToken[], said: string) => string | null;
+}
+export function readTokens(text: string, known: ReadonlySet<string>, rules: TokenRules = {}): { tokens: CommandToken[]; notes: CommandNote[] } {
   const notes: CommandNote[] = [];
-  const tokens = (text.toLocaleLowerCase("fi-FI").match(/[\p{L}\d]+(?:-[\p{L}]+)*/gu) ?? []).map(said => {
+  const tokens: CommandToken[] = [];
+  const read = (said: string): CommandToken => {
     if (known.has(said)) return { said, word: said };
+    const same = rules.alias?.(said);
+    if (same !== undefined) return { said, word: same };
     const only = Object.hasOwn(ONLY_FORM, said) ? ONLY_FORM[said]! : null;
     if (only && known.has(only[0])) { notes.push({ said, better: only[0], why_uk: only[1] }); return { said, word: only[0] }; }
-    const dots = [...known].filter(k => flat(k) === flat(said)), near = dots.length > 0 ? dots : said.length >= 5 && !OTHER_WORDS.has(said) ? [...known].filter(k => k.length >= 5 && nearly(k, said)) : [];
+    const dots = [...known].filter(k => flat(k) === flat(said)), all = dots.length > 0 ? dots : said.length >= 5 && !OTHER_WORDS.has(said) ? [...known].filter(k => k.length >= 5 && nearly(k, said) && !rules.exact?.has(k)) : [];
+    // «munkia»: one letter instead of two is the likeliest slip of all
+    const twice = all.length > 1 ? all.filter(k => single(k) === single(said)) : [];
+    const one = twice.length === 1 ? twice[0]! : all.length > 1 ? rules.pick?.(all, tokens, said) ?? null : null, near = one ? [one] : all;
     // two forms equally near («oikeallx») mean different things: then nothing is guessed
     if (near.length !== 1) return { said, word: null };
     notes.push({ said, better: near[0]!, why_uk: dots.length > 0 ? "крапки над літерами" : "написання" });
     return { said, word: near[0]! };
-  });
+  };
+  for (const said of text.toLocaleLowerCase("fi-FI").match(/[\p{L}\d]+(?:-[\p{L}]+)*/gu) ?? []) tokens.push(read(said));
   return { tokens, notes };
 }
 /** The sentence of a longer message, each with its own words; «ja», «sitten» and a comma may start the next command. */

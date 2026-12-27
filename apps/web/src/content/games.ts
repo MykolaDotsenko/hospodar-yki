@@ -3,27 +3,33 @@
  * proves that every way leads to its house, every room can be put right with its model and every puzzle has one solution.
  * Loaded only by their own screen; the counts for the learning page: gameNames.ts.
  */
-import { makeRoom, makeTrip, puzzleProblems, roomLines, roomProblems, tripLines, tripProblems, type CourierTrip, type Puzzle, type Riddle, type RoomTask, type ToldWord } from "@hospodar/domain";
+import { cafeLines, cafeProblems, faceLines, makeCafe, makeFaceTask, makeRoom, makeTrip, puzzleProblems, roomLines, roomProblems, tripLines, tripProblems, type CafeTask, type CourierTrip, type FaceTask, type Puzzle, type Riddle, type RoomTask, type ToldWord } from "@hospodar/domain";
 import courier from "../../../../learning/exercises/games/courier-v1.json";
 import room from "../../../../learning/exercises/games/room-v1.json";
+import faces from "../../../../learning/exercises/games/faces-v1.json";
+import cafe from "../../../../learning/exercises/games/cafe-v1.json";
 import who from "../../../../learning/exercises/games/who-is-who-v1.json";
 import told from "../../../../learning/exercises/games/words-told-v1.json";
 import lines from "../../../../learning/exercises/games/game-lines-v1.json";
 import { learnerPool } from "./release.ts";
 
 export const tripsAll = (courier as unknown as { trips: CourierTrip[] }).trips, roomsAll = (room as unknown as { rooms: RoomTask[] }).rooms;
+/** A task of «Знайди людину» as it is written down: the seed makes the people, the rest is there to be read and compared (games.test.ts). */
+export type FaceRow = FaceTask & { target: string; lines_fi?: string[]; model_fi?: string[] };
+export const facesAll = (faces as unknown as { tasks: FaceRow[] }).tasks, cafesAll = (cafe as unknown as { tasks: CafeTask[] }).tasks;
 export const puzzlesAll = (who as unknown as { puzzles: Puzzle[] }).puzzles;
 export const riddlesAll = (told as unknown as { riddles: Riddle[] }).riddles, toldWordsAll = (told as unknown as { words: ToldWord[] }).words;
 export interface GameLines { id: string; level: string; title_uk: string; lines: { fi: string; uk: string }[] }
 export const gameLinesAll = (lines as unknown as { sets: GameLines[] }).sets;
-const broken = tripsAll.find(t => tripProblems(t).length > 0) ?? roomsAll.find(t => roomProblems(t).length > 0);
+const broken = tripsAll.find(t => tripProblems(t).length > 0) ?? roomsAll.find(t => roomProblems(t).length > 0) ?? cafesAll.find(t => cafeProblems(t).length > 0);
 if (broken) throw new Error(`An invalid game task: ${broken.id}`);
 export const trips: readonly CourierTrip[] = learnerPool(tripsAll), rooms: readonly RoomTask[] = learnerPool(roomsAll), puzzles: readonly Puzzle[] = learnerPool(puzzlesAll);
 export const riddles: readonly Riddle[] = learnerPool(riddlesAll), toldWords: readonly ToldWord[] = learnerPool(toldWordsAll);
+export const faceTasks: readonly FaceRow[] = learnerPool(facesAll), cafeTasks: readonly CafeTask[] = learnerPool(cafesAll);
 /** New tasks are made of proofread sentences only: without them there are none. */
 const open = new Set(learnerPool(gameLinesAll).map(s => s.id));
-export const newTrips = open.has("gl-courier"), newRooms = open.has("gl-room");
-export { makeRoom, makeTrip, puzzleProblems, roomLines, tripLines };
+export const newTrips = open.has("gl-courier"), newRooms = open.has("gl-room"), newFaces = open.has("gl-faces"), newOrders = open.has("gl-cafe");
+export { cafeLines, faceLines, makeCafe, makeFaceTask, makeRoom, makeTrip, puzzleProblems, roomLines, tripLines };
 
 const files = import.meta.glob("../../../../assets/audio/games/*.ogg", { query: "?url", import: "default", eager: true }) as Record<string, string>;
 const file = (name: string): string | null => files[`../../../../assets/audio/games/${name}.ogg`] ?? null;

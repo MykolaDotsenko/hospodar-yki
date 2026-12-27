@@ -24467,6 +24467,117 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-27-ihmiset",
+      "checked_at": "2026-12-27",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-27",
+      "scope": [
+        "finnish",
+        "answer_keys",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-27-ihmiset.md",
+      "not_checked_uk": "Записів ніхто не слухав на слух: їх звірено програмою розпізнавання мовлення. Редактор не бачив малюнків і не користувався словником чи програмою розбору форм. Правила розуміння змінено після вичитки; їх звіряють тести.",
+      "files": [
+        "learning/exercises/games/faces-v1.json",
+        "learning/exercises/games/cafe-v1.json",
+        "learning/exercises/games/game-lines-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/games/faces-v1.json",
+          "id": "gf-f1"
+        },
+        {
+          "file": "learning/exercises/games/faces-v1.json",
+          "id": "gf-f2"
+        },
+        {
+          "file": "learning/exercises/games/faces-v1.json",
+          "id": "gf-f3"
+        },
+        {
+          "file": "learning/exercises/games/faces-v1.json",
+          "id": "gf-f4"
+        },
+        {
+          "file": "learning/exercises/games/faces-v1.json",
+          "id": "gf-f5"
+        },
+        {
+          "file": "learning/exercises/games/faces-v1.json",
+          "id": "gf-f6"
+        },
+        {
+          "file": "learning/exercises/games/faces-v1.json",
+          "id": "gf-a1"
+        },
+        {
+          "file": "learning/exercises/games/faces-v1.json",
+          "id": "gf-a2"
+        },
+        {
+          "file": "learning/exercises/games/faces-v1.json",
+          "id": "gf-a3"
+        },
+        {
+          "file": "learning/exercises/games/faces-v1.json",
+          "id": "gf-a4"
+        },
+        {
+          "file": "learning/exercises/games/faces-v1.json",
+          "id": "gf-a5"
+        },
+        {
+          "file": "learning/exercises/games/faces-v1.json",
+          "id": "gf-a6"
+        },
+        {
+          "file": "learning/exercises/games/cafe-v1.json",
+          "id": "gk-1"
+        },
+        {
+          "file": "learning/exercises/games/cafe-v1.json",
+          "id": "gk-2"
+        },
+        {
+          "file": "learning/exercises/games/cafe-v1.json",
+          "id": "gk-3"
+        },
+        {
+          "file": "learning/exercises/games/cafe-v1.json",
+          "id": "gk-4"
+        },
+        {
+          "file": "learning/exercises/games/cafe-v1.json",
+          "id": "gk-5"
+        },
+        {
+          "file": "learning/exercises/games/cafe-v1.json",
+          "id": "gk-6"
+        },
+        {
+          "file": "learning/exercises/games/cafe-v1.json",
+          "id": "gk-7"
+        },
+        {
+          "file": "learning/exercises/games/cafe-v1.json",
+          "id": "gk-8"
+        },
+        {
+          "file": "learning/exercises/games/game-lines-v1.json",
+          "id": "gl-faces"
+        },
+        {
+          "file": "learning/exercises/games/game-lines-v1.json",
+          "id": "gl-cafe"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

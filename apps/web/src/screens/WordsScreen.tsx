@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { FieldStrip, WordFieldPage } from "../ui/WordField.tsx";
 import { localDate, PLACE_IDS, wordKey, wordReady, wordsDue, WORD_SESSION_SIZE, type PlaceId, type StudyWord } from "@hospodar/domain";
 import { entryInput, examDayWords, instructionWords, linkWords, lookUp, THEME_WORDS, themeVocabulary, themeWords, THINGS, type InstructionGroup, type LexiconEntry, type LinkGroup } from "../content/lexicon.ts";
 import { withoutMarked } from "../content/myWords.ts";
@@ -12,7 +13,7 @@ import { WordPicture } from "../ui/WordPicture.tsx";
 import { CORE_PAGE, CoreWords } from "./CoreWords.tsx";
 import { CROSSWORD_PAGE, CrosswordPage } from "./CrosswordScreen.tsx";
 import { DailyWords, FindNew } from "./DailyWords.tsx";
-import { TODAY_LEARN, TODAY_NEW, TODAY_PAGE } from "./wordPages.ts";
+import { FIELD_PAGE, TODAY_LEARN, TODAY_NEW, TODAY_PAGE } from "./wordPages.ts";
 import { WordForm, WordListPaste } from "./WordForm.tsx";
 import { inDictionary, WordSet } from "./WordSet.tsx";
 import { wordErrorUk } from "../ui/wordErrorUk.ts";
@@ -51,6 +52,7 @@ export function WordsScreen({ page, go, onHome, unreadable, ...p }: StudyProps &
   if (page === TODAY_NEW) return <FindNew key={run} {...p} go={go} onLearn={fi => { setFresh(fi); go(TODAY_LEARN); window.scrollTo(0, 0); }} />;
   if (page === TODAY_LEARN) return <WordStudy key={`${page}${run}`} mode="learn" {...p} onList={() => go(TODAY_PAGE)} listLabel="До слів на сьогодні" only={fresh.length ? p.words.filter(w => fresh.includes(w.fi)).map(w => w.key) : null}
     onAgain={() => { setFresh([]); setRun(n => n + 1); window.scrollTo(0, 0); }} onHear={keys => { setOnly(keys); go("hear"); window.scrollTo(0, 0); }} />;
+  if (page === FIELD_PAGE) return <WordFieldPage words={p.words} onWord={go} onLearn={() => go("learn")} onList={list} />;
   if (part === CORE_PAGE) return <CoreWords page={page!} {...p} go={go} />;
   if (part === CROSSWORD_PAGE) return <CrosswordPage page={page!} {...p} go={go} onHear={keys => { setOnly(keys); go("hear"); window.scrollTo(0, 0); }} />;
   if (page === "learn" || page === "cards" || page === "write" || page === "photo" || page === "hear") return <WordStudy key={`${page}${run}`} mode={page} {...p} onList={list} only={only}
@@ -106,6 +108,7 @@ function WordList({ words, own, store, go, onHome, unreadable, missing }: StudyP
             {ready.length >= 3 && <li><button type="button" className="choice" onClick={() => go("pairs")}><span>Знайти пари</span><small>Коротка розминка</small></button></li>}
           </ul>
         </>}
+        {ready.length > 0 && <FieldStrip words={words} onOpen={() => go(FIELD_PAGE)} />}
         <h2>Поповнити</h2>
         <ul className="choices">
           <li><button type="button" className="choice" onClick={() => go("sets")}><span>Готові набори за темами</span><small>Слова й фрази з реченнями та фото</small></button></li>

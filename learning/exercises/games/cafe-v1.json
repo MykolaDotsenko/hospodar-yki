@@ -1,0 +1,251 @@
+{
+  "schema_version": "1.0.0",
+  "language": "fi",
+  "explanation_language": "uk",
+  "rights": "original",
+  "about_uk": "«Кав'ярня»: гості замовляють на слух, а учень переказує замовлення кухні. Речення складає gameCafe.ts з пари «що і скільки»; games.test.ts звіряє, що вони збігаються.",
+  "tasks": [
+    {
+      "id": "gk-1",
+      "level": "A1.3",
+      "title_uk": "Двоє за столиком",
+      "orders": [
+        {
+          "item": "kahvi",
+          "count": 2
+        },
+        {
+          "item": "pulla",
+          "count": 1
+        }
+      ],
+      "lines_fi": [
+        "Meille kaksi kahvia, kiitos.",
+        "Minulle yksi pulla, kiitos."
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-ihmiset",
+        "content_hash": "sha256:189e1e7a48963d7d091d15ecf70e0c64c1abc6dbb42358c2d73bc42dbe2898b0"
+      }
+    },
+    {
+      "id": "gk-2",
+      "level": "A1.3",
+      "title_uk": "Кава з собою",
+      "orders": [
+        {
+          "item": "kahvi",
+          "count": 1
+        },
+        {
+          "item": "munkki",
+          "count": 3
+        }
+      ],
+      "lines_fi": [
+        "Saisinko yhden kahvin?",
+        "Meille kolme munkkia, kiitos."
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-ihmiset",
+        "content_hash": "sha256:95368c45f6b4ee85473c153f01d27e13081e5b26ebd3ec93f154df68b564c065"
+      }
+    },
+    {
+      "id": "gk-3",
+      "level": "A2.1",
+      "title_uk": "Перерва на роботі",
+      "orders": [
+        {
+          "item": "tee",
+          "count": 1
+        },
+        {
+          "item": "sämpylä",
+          "count": 2
+        },
+        {
+          "item": "kahvi",
+          "count": 3
+        }
+      ],
+      "lines_fi": [
+        "Minulle yksi tee, kiitos.",
+        "Meille kaksi sämpylää, kiitos.",
+        "Me otamme kolme kahvia."
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-ihmiset",
+        "content_hash": "sha256:92a5061ffcee825cb233dc96522988969cc72803cb25562f00907c2dd7eab492"
+      }
+    },
+    {
+      "id": "gk-4",
+      "level": "A2.1",
+      "title_uk": "Після прогулянки з дітьми",
+      "orders": [
+        {
+          "item": "kaakao",
+          "count": 3
+        },
+        {
+          "item": "munkki",
+          "count": 2
+        },
+        {
+          "item": "kahvi",
+          "count": 1
+        }
+      ],
+      "lines_fi": [
+        "Meille kolme kaakaota, kiitos.",
+        "Saisimmeko kaksi munkkia?",
+        "Saisinko yhden kahvin?"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-ihmiset",
+        "content_hash": "sha256:015b11676c8baebb499b75ea64ad95052ffbd01a1b618d65a4a4b93ed5d8b886"
+      }
+    },
+    {
+      "id": "gk-5",
+      "level": "A2.1",
+      "title_uk": "Спека",
+      "orders": [
+        {
+          "item": "jäätelö",
+          "count": 3
+        },
+        {
+          "item": "mehu",
+          "count": 2
+        },
+        {
+          "item": "salaatti",
+          "count": 1
+        }
+      ],
+      "lines_fi": [
+        "Meille kolme jäätelöä, kiitos.",
+        "Meille kaksi mehua, kiitos.",
+        "Minulle yksi salaatti, kiitos."
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-ihmiset",
+        "content_hash": "sha256:ccaee7ed4fa3cce45cbbe6e686e08a6cad38fd51333f5c40d5710cfdb84d232c"
+      }
+    },
+    {
+      "id": "gk-6",
+      "level": "A2.1",
+      "title_uk": "Обідня черга",
+      "orders": [
+        {
+          "item": "keitto",
+          "count": 2
+        },
+        {
+          "item": "salaatti",
+          "count": 1
+        },
+        {
+          "item": "voileipä",
+          "count": 3
+        },
+        {
+          "item": "keitto",
+          "count": 1
+        }
+      ],
+      "lines_fi": [
+        "Meille kaksi keittoa, kiitos.",
+        "Minulle yksi salaatti, kiitos.",
+        "Saisimmeko kolme voileipää?",
+        "Saisinko yhden keiton?"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-ihmiset",
+        "content_hash": "sha256:60bc7af87cd241a3a1bf5b5c6739ec0f3e844f4ab4ede8427652ab7ef6f46218"
+      }
+    },
+    {
+      "id": "gk-7",
+      "level": "A2.2",
+      "title_uk": "Гості з вокзалу",
+      "orders": [
+        {
+          "item": "tee",
+          "count": 2
+        },
+        {
+          "item": "piirakka",
+          "count": 3
+        },
+        {
+          "item": "kahvi",
+          "count": 1
+        },
+        {
+          "item": "tee",
+          "count": 1
+        }
+      ],
+      "lines_fi": [
+        "Me otamme kaksi teetä.",
+        "Meille kolme piirakkaa, kiitos.",
+        "Saisinko yhden kahvin?",
+        "Minulle yksi tee, kiitos."
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-ihmiset",
+        "content_hash": "sha256:df690b0b6f8354e4f34a96c992ab251c6dd4d06d8b9bfda9467d075cd969e0f7"
+      }
+    },
+    {
+      "id": "gk-8",
+      "level": "A2.2",
+      "title_uk": "Великий стіл",
+      "orders": [
+        {
+          "item": "kahvi",
+          "count": 3
+        },
+        {
+          "item": "pulla",
+          "count": 2
+        },
+        {
+          "item": "mehu",
+          "count": 1
+        },
+        {
+          "item": "voileipä",
+          "count": 2
+        },
+        {
+          "item": "kahvi",
+          "count": 1
+        }
+      ],
+      "lines_fi": [
+        "Me otamme kolme kahvia.",
+        "Me otamme kaksi pullaa.",
+        "Saisinko yhden mehun?",
+        "Me otamme kaksi voileipää.",
+        "Saisinko yhden kahvin?"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-ihmiset",
+        "content_hash": "sha256:19d6efd37d2635dcc64a3b41cb0d3f30bf221f78655c19b90bf19a87954a2523"
+      }
+    }
+  ]
+}

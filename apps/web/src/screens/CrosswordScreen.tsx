@@ -1,4 +1,6 @@
 import { useMemo, useRef, useState, type FormEvent } from "react";
+import { OWN_CROSSWORD } from "./wordPages.ts";
+import { Plant } from "../ui/WordField.tsx";
 import {
   buildCrossword, CROSS_MIN_WORDS, crossable, crosswordOver, firstMeaning, hintsFor, isFull, lettersOf, localDate, mixed, newOwnWord, nextWord, OWN_WORD_MAX, playCrossword, seeded, sessionWords, startCrossword, studyWordOf,
   toWriteAgain, wordReady, wordsDue, type CrossEvent, type Crossword, type CrossPlay, type CrossWord, type PlaceId, type StudyWord,
@@ -21,7 +23,7 @@ import { InSentence, otherSentence, type StudyProps } from "./WordStudy.tsx";
 
 const FORMS = ["слово", "слова", "слів"] as const, OF = ["слова", "слів", "слів"] as const, LETTERS = ["літера", "літери", "літер"] as const;
 /** «Мій словник» → «Кросворд»: the page of the choice, and a crossword from the learner's own words or from the words of a theme. */
-export const CROSSWORD_PAGE = "crossword", OWN_CROSSWORD = "crossword:own";
+export const CROSSWORD_PAGE = "crossword";
 
 /** The learner's words that can stand in a grid: those due first, then those whose day comes soonest. */
 const ownPool = (words: readonly StudyWord[]) => sessionWords(words.filter(w => crossable(w.fi)), false, localDate(), 32);
@@ -173,8 +175,8 @@ function Over({ cross, play, set, place, title, label, onNew, onHear, go, back, 
       <p>Без жодної літери згадано {alone} з {countUk(all.length, OF)}{helped > 0 && <>, ще {helped} з літерами чи підказкою</>}.</p>
       <ul className="skill-lines" aria-label="Слова кросворда">
         {all.map(w => { const at = live.get(w.key); return (
-          <li key={w.key}><strong lang="fi">{w.fi}</strong> — {w.uk}{w.sentence_fi && <><br /><span lang="fi"><InSentence w={w} /></span></>}<br />
-            <span className="muted">{{ own: "згадано", hint: "згадано з допомогою", no: "не з першої спроби" }[play.first[w.key]!]}{at && !place && <> · повернеться {at.card.due > today ? whenUk(at.card.due, today) : "сьогодні"}</>}</span></li>); })}
+          <li key={w.key} className={at && !place ? "with-plant" : undefined}>{at && !place && <Plant step={at.card.stage} />}<span><strong lang="fi">{w.fi}</strong> — {w.uk}{w.sentence_fi && <><br /><span lang="fi"><InSentence w={w} /></span></>}<br />
+            <span className="muted">{{ own: "згадано", hint: "згадано з допомогою", no: "не з першої спроби" }[play.first[w.key]!]}{at && !place && <> · повернеться {at.card.due > today ? whenUk(at.card.due, today) : "сьогодні"}</>}</span></span></li>); })}
       </ul>
       <p role="status">{typeof state === "number" && `Додано в словник: ${countUk(state, FORMS)}. ${state === 1 ? "Воно чекає" : "Вони чекають"} на сьогодні.`}</p>
       {typeof state === "object" && <p className="feedback error" role="alert">{state.error}</p>}

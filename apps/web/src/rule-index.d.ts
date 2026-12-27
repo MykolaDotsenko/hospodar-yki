@@ -16,6 +16,14 @@ declare module "virtual:game-room-index" {
   const rows: import("./content/gameNames.ts").GameName[];
   export default rows;
 }
+declare module "virtual:game-face-index" {
+  const rows: import("./content/gameNames.ts").GameName[];
+  export default rows;
+}
+declare module "virtual:game-cafe-index" {
+  const rows: import("./content/gameNames.ts").GameName[];
+  export default rows;
+}
 declare module "virtual:game-puzzle-index" {
   const rows: import("./content/gameNames.ts").GameName[];
   export default rows;

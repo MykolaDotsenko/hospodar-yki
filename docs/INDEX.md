@@ -26,6 +26,8 @@
 
 **Games where the Finnish is the move (26.12.2026):** [gameplay №03 courier, room, who is who, explain a word; evidence for and against](../research/gameplay/03-games-where-finnish-is-the-move-2026-12.md).
 
+**Games with the learner's own words (27.12.2026):** [gameplay №04 crossword, find the person, the café, the field of words; evidence for and against](../research/gameplay/04-games-with-own-words-2026-12.md).
+
 **Speech recognition on the device (27.12.2026):** [№40 measured size, errors and memory; decision per platform](../research/pedagogy/40-on-device-speech-recognition-finnish-2026-12.md).
 
 **Hints for a phrase (27.12.2026):** [№39 «Практика з пам'яті»: hints for phrases, verbs and marked words](../research/pedagogy/39-hints-while-recalling-a-phrase-2026-12.md).

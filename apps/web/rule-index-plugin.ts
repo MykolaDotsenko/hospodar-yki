@@ -10,6 +10,8 @@ const INDEXES: Record<string, { file: string; list: string; fields: string[] }> 
   "virtual:sentence-set-index": { file: at("sentences/whole-sentences-v1.json"), list: "sets", fields: ["id", "level", "title_uk", "rules", "editor_check"] },
   "virtual:game-trip-index": { file: game("courier-v1.json"), list: "trips", fields: ["id", "level", "title_uk", "editor_check"] },
   "virtual:game-room-index": { file: game("room-v1.json"), list: "rooms", fields: ["id", "level", "title_uk", "editor_check"] },
+  "virtual:game-face-index": { file: game("faces-v1.json"), list: "tasks", fields: ["id", "level", "title_uk", "editor_check"] },
+  "virtual:game-cafe-index": { file: game("cafe-v1.json"), list: "tasks", fields: ["id", "level", "title_uk", "editor_check"] },
   "virtual:game-puzzle-index": { file: game("who-is-who-v1.json"), list: "puzzles", fields: ["id", "level", "title_uk", "editor_check"] },
   "virtual:game-riddle-index": { file: game("words-told-v1.json"), list: "riddles", fields: ["id", "level", "editor_check"] },
   "virtual:game-word-index": { file: game("words-told-v1.json"), list: "words", fields: ["id", "level", "word_uk", "editor_check"] },

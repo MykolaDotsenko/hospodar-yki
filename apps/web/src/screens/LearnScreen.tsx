@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { courseMoves, courseUnitProgress, delayedTransferQueue, dueCards, externalRecallsDue, focusMix, focusSkill, followedCourse, goalPlaces, hospodarHome, hospodarMoment, LIBRARY_LEVELS, localDate, missionsFinished, nextRule, pictureRecallsDue, pictureRepeatsDue,
+import { courseMoves, courseUnitProgress, delayedTransferQueue, dueCards, externalRecallsDue, focusMix, focusSkill, followedCourse, gameKind, gameToday, goalPlaces, hospodarHome, hospodarMoment, LIBRARY_LEVELS, knownTaskIds, localDate, missionsFinished, nextRule, pictureRecallsDue, pictureRepeatsDue,
   placeProgress, practiceDue, ruleStatus, sameKindDue, sentenceStatus, skillPracticeCounts, skillRetentionQueue, toldReturnsDue, wordsDue as dueWords, workshopStatus, type GoalRecord, type LearnerState, type PlaceId, type Skill, type StudyWord } from "@hospodar/domain";
 import { courseUnit, courseUnits } from "../content/course.ts";
 import { courseKit } from "../content/courseMore.ts";
@@ -9,7 +9,7 @@ import { diagnosticFinished } from "../content/diagnostic.ts";
 import { externalMissions } from "../content/externalMissions.ts";
 import { formChecksDue } from "../content/formChecks.ts";
 import { ruleNames } from "../content/grammarRules.ts";
-import { gameNames } from "../content/gameNames.ts";
+import { GAME_KIND_UK, gameNames } from "../content/gameNames.ts";
 import { sentenceSetNames } from "../content/sentenceSets.ts";
 import { linkSets } from "../content/linkIdeas.ts";
 import { longTexts } from "../content/longTexts.ts";
@@ -30,7 +30,7 @@ import { spacedCards } from "../content/words.ts";
 import { FAMILIES, workshopItems } from "../content/workshop.ts";
 import { countUk, daysUk } from "../ui/formatUk.ts";
 import { Uk } from "./DiscoveryScreen.tsx";
-import { BASE_PAGE, TODAY_PAGE } from "./wordPages.ts";
+import { BASE_PAGE, OWN_CROSSWORD, TODAY_PAGE } from "./wordPages.ts";
 import { Hospodar } from "../ui/Hospodar.tsx";
 import { Icon, type IconName } from "../ui/icons.tsx";
 import { SKILL_FI, SKILL_UK } from "../ui/MissionChrome.tsx";
@@ -38,6 +38,10 @@ import { PlaceGlyph } from "../ui/PlaceGlyph.tsx";
 import { unitName } from "./CourseScreen.tsx";
 import { SKILL_VIEW, type HomeTarget } from "./HomeScreen.tsx";
 
+const GAME_KIND_NOTE: Readonly<Record<string, string>> = {
+  gc: "Кур'єр іде туди, куди ведуть слова", gr: "Речі стають туди, куди скажеш", gf: "Питай фінською або слухай опис", gk: "Почуй замовлення й перекажи кухні",
+  gp: "Прочитай підказки й з'ясуй, хто, де й коли", "gx-r": "Три підказки на слух", "gx-t": "Поясни слово, не називаючи його",
+};
 const SKILL_WHAT: Record<Skill, string> = {
   reading: "Тексти з питаннями",
   listening: "Записи з питаннями",
@@ -73,7 +77,11 @@ export function LearnScreen({ state, go, openPlace, onHome, guide = false, goals
   const rulesToday = formChecks.filter(f => f.view === "rules").length, rulesDone = ruleNames.filter(r => ruleStatus(r, state).state !== "new").length;
   const rule = rulesDone < ruleNames.length || rulesToday > 0 ? nextRule(ruleNames, state) : null;
   const sentencesToday = formChecks.filter(f => f.view === "sentences").length, sentencesDone = sentenceSetNames.filter(s => sentenceStatus(s, state).state === "done").length;
-  const toldToday = toldReturnsDue(gameNames.filter(g => g.id.startsWith("gx-t-")), state).length;
+  const toldBack = toldReturnsDue(gameNames.filter(g => g.id.startsWith("gx-t-")), state), toldToday = toldBack.length;
+  const play = gameNames.length > 0 ? gameToday({ words, games: gameNames, done: knownTaskIds(state), backs: toldBack.map(r => `${r.word.id}-back`) }) : null;
+  const playRow = !play ? null : play.kind === "crossword" ? { label: "кросворд із твоїх слів", note: `${countUk(play.words, ["слово чекає", "слова чекають", "слів чекають"])} повторення: згадай і впиши`, to: "words" as HomeTarget, at: OWN_CROSSWORD }
+    : play.kind === "back" ? { label: "відгадай власне пояснення", note: "Твій текст без слова: чи зрозуміло, про що він?", to: "games" as HomeTarget, at: play.id }
+    : play.kind === "game" ? { label: `${GAME_KIND_UK[gameKind(play.id)]}`, note: GAME_KIND_NOTE[gameKind(play.id)]!, to: "games" as HomeTarget, at: play.id } : { label: "нові завдання", note: "Усі готові ігри зіграно: склади нову дорогу, кімнату чи замовлення", to: "games" as HomeTarget };
   const checksIn = (view: string) => formChecks.filter(f => f.view === view).length;
   const inputDue = checksIn("meaning"), discoveryDue = checksIn("discovery"), soundDue = checksIn("sounds"), voiceDue = checksIn("voices"), sceneDue = checksIn("scenes");
   const tileState = (skill: Skill) => {
@@ -166,6 +174,7 @@ export function LearnScreen({ state, go, openPlace, onHome, guide = false, goals
             <Icon name="words" size={22} /><span><strong>Мій словник{wordsToday > 0 ? ` · на сьогодні: ${wordsToday}` : ""}</strong>
               <small>{words.length ? `${countUk(words.length, ["слово", "слова", "слів"])}: картки, написання, пари` : "Зберігай слова з текстів або свої та вчи їх картками, з реченням і фото"}</small></span>
           </button></li>
+          {playRow && row({ id: "game-today", icon: "start", ...playRow, label: `Гра на сьогодні: ${playRow.label}` })}
           {courseUnits.length > 0 && (
             <li><button type="button" className="more-tile" data-testid="nav-course" onClick={() => go("course")}>
               <Icon name="steps" size={22} /><span><strong>Курс за темами: від A1.3 до B2.1</strong>
@@ -230,7 +239,7 @@ export function LearnScreen({ state, go, openPlace, onHome, guide = false, goals
       <nav aria-labelledby="more-title">
         <h2 id="more-title">Усі навички разом</h2>
         <ul className="more-grid">
-          {gameNames.length > 0 && row({ id: "games", icon: "start", label: `Ігри${toldToday > 0 ? ` · на сьогодні: ${toldToday}` : ""}`, note: "Кур'єр, кімната, загадки: твоя фінська рухає справу", to: "games" })}
+          {gameNames.length > 0 && row({ id: "games", icon: "start", label: `Ігри${toldToday > 0 ? ` · на сьогодні: ${toldToday}` : ""}`, note: "Знайди людину, кав'ярня, кур'єр, кросворд: твоя фінська рухає справу", to: "games" })}
           {row({ id: "masterclass", icon: "steps", label: "Майстер-класи", note: "Урок на 25 хвилин: текст, виправлення, своя відповідь", to: "masterclass" })}
           {sentenceSetNames.length > 0 && row({ id: "base", icon: "start", label: "Чи тримається основа", note: "Перед підготовкою до YKI: нові речення, слова й слова на слух без підказки", to: "sentences", at: BASE_PAGE })}
           {row({ id: "diagnostic", icon: "start", label: diagnosticFinished(state) ? "Стартова діагностика (ще раз)" : "Стартова діагностика", note: "Короткі завдання без оцінки рівня", to: "diagnostic" })}

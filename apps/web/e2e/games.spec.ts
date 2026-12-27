@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { readFileSync } from "node:fs";
-import { puzzleSolutions, type CourierTrip, type Puzzle, type Riddle, type RoomTask, type ToldWord } from "../../../packages/domain/src/index.ts";
+import { cafeLine, kitchenModel, puzzleSolutions, type CafeTask, type CourierTrip, type Puzzle, type Riddle, type RoomTask, type ToldWord } from "../../../packages/domain/src/index.ts";
 import { expect, openTile, test, tileSays, type Page } from "./fixtures";
 
 /**
@@ -10,6 +10,8 @@ import { expect, openTile, test, tileSays, type Page } from "./fixtures";
  */
 const read = <T,>(f: string): T => JSON.parse(readFileSync(new URL(`../../../learning/exercises/games/${f}`, import.meta.url), "utf8")) as T;
 const { trips } = read<{ trips: CourierTrip[] }>("courier-v1.json"), { rooms } = read<{ rooms: RoomTask[] }>("room-v1.json"), { puzzles } = read<{ puzzles: Puzzle[] }>("who-is-who-v1.json");
+interface FaceRow { id: string; kind: "find" | "ask"; title_uk: string; target: string; lines_fi?: string[]; model_fi?: string[] }
+const { tasks: faces } = read<{ tasks: FaceRow[] }>("faces-v1.json"), { tasks: cafes } = read<{ tasks: CafeTask[] }>("cafe-v1.json");
 const { riddles, words } = read<{ riddles: Riddle[]; words: ToldWord[] }>("words-told-v1.json");
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
   .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => v.id);
@@ -17,7 +19,7 @@ const heading = (page: Page, name: string | RegExp) => page.getByRole("heading",
 const press = (page: Page, name: string | RegExp) => page.getByRole("button", { name, exact: true }).click();
 const fits = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth);
 const main = (page: Page) => page.locator("main");
-type Kind = "follow" | "guide" | "put" | "tell" | "puzzle" | "riddle" | "told";
+type Kind = "find" | "ask" | "order" | "follow" | "guide" | "put" | "tell" | "puzzle" | "riddle" | "told";
 async function openGames(page: Page) { await openTile(page, "nav-games"); await expect(heading(page, "Ігри")).toBeVisible(); }
 async function openGame(page: Page, kind: Kind, id: string) {
   const group = page.getByTestId(`games-${kind}`);
@@ -38,11 +40,11 @@ test.beforeEach(async ({ page }) => { await page.goto("./"); });
 test("games: the list has everything open, no points and no timer; a window lights up for a task really done, and it is said in words (IV2-06, GAM-01)", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 720 });
   await openGames(page);
-  const all = trips.length + rooms.length + puzzles.length + riddles.length + words.length;
+  const all = trips.length + rooms.length + faces.length + cafes.length + puzzles.length + riddles.length + words.length;
   await expect(main(page)).toContainText(`Світяться вікна зроблених завдань: 0 з ${all}`);
   await expect(page.locator(".game-windows [data-lit]")).toHaveCount(0);
   for (const s of await page.locator("main details > summary").all()) await s.click();
-  await expect(page.locator("main button.choice")).toHaveCount(all);
+  await expect(page.locator("main button.choice")).toHaveCount(all + 1);                                   // and the crossword
   await expect(page.locator("main button.choice:disabled")).toHaveCount(0);
   await expect(main(page)).not.toContainText(/очк|серія|рекорд|заблоковано/i);
   expect(await fits(page)).toBe(true);
@@ -170,12 +172,12 @@ test("games: the helper puts a thing exactly where the words say; what is left i
   await group.getByLabel("Нова кімната").selectOption({ label: "три речі" });
   const rooms_: string[] = [];
   for (let i = 0; i < 3; i++) {
-    await (i === 0 ? group.getByRole("button", { name: "Почати нову" }) : page.getByRole("button", { name: "Почати нову" }).nth(3)).click();
+    await group.getByRole("button", { name: "Почати нову" }).click();
     await expect(page.getByTestId("room")).toBeVisible();
     rooms_.push(await page.locator(".thing").evaluateAll(els => els.map(e => `${e.getAttribute("data-thing")}@${e.getAttribute("data-at")}`).join()));
     await page.reload();
     await openGames(page);
-    for (const s of await page.locator("main details > summary").all()) await s.click();
+    await group.locator("summary").first().click();
   }
   expect(new Set(rooms_).size).toBeGreaterThan(1);
 });
@@ -254,4 +256,91 @@ test("games: a word is explained without itself in any form, and three days late
   await expect(main(page)).toContainText("Відгадано: пояснення працює");
   await press(page, "До ігор");
   await expect(row(page, `${w.id}-back`)).toHaveCount(0);
+});
+
+test("games: find the person — the first choice is kept, a wrong one brings the words, the second try ends with everybody visible again (evidence-guided-listening, prompted-self-repair)", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  const t = faces.find(x => x.kind === "find")!, face = (name: string) => page.locator(`[data-face="${name}"]`);
+  await openGames(page);
+  await openGame(page, "find", t.id);
+  await expect(heading(page, t.title_uk)).toBeFocused();
+  await expect(main(page)).not.toContainText(t.lines_fi![0]!);
+  await expect(page.getByRole("button", { name: "Це ця людина" })).toBeDisabled();
+  const wrong = (await page.locator("[data-face]").evaluateAll(a => a.map(x => x.getAttribute("data-face")!))).find(n => n !== t.target)!;
+  await face(wrong).getByRole("button").focus();
+  await page.keyboard.press("Enter");
+  await press(page, "Це ця людина");
+  await expect(heading(page, t.title_uk)).toBeVisible();
+  for (const fi of t.lines_fi!) await expect(main(page)).toContainText(fi);
+  await expect(main(page)).not.toContainText(t.target + ".");
+  expect(await fits(page)).toBe(true);
+  expect(await serious(page)).toEqual([]);
+  await face(t.target).getByRole("button").focus();
+  await page.keyboard.press(" ");
+  await press(page, "Це ця людина");
+  await expect(heading(page, "Ось про кого мова")).toBeFocused();
+  await expect(main(page)).toContainText("З другого разу");
+  await expect(main(page)).toContainText("Збережено на цьому пристрої");
+  expect(await serious(page)).toEqual([]);
+});
+
+test("games: whom do I mean — the learner's own questions take people away, an unclear one takes nobody and is asked back in Finnish, and a reload keeps it (information-gap-decisions, task-based)", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  const t = faces.find(x => x.kind === "ask")!, field = page.getByLabel(/Постав питання|Назви людину/), out = page.locator('[data-face][data-state="out"]');
+  await openGames(page);
+  await openGame(page, "ask", t.id);
+  await field.fill("Onko hänellä sininen hattu?");
+  await press(page, "Запитати");
+  await expect(page.getByTestId("game-reply")).toContainText("Sitä en näe kuvasta.");
+  await expect(out).toHaveCount(0);
+  await expect(field).toHaveValue("Onko hänellä sininen hattu?");
+  await field.fill(t.model_fi![0]!);
+  await press(page, "Запитати");
+  await expect(page.getByTestId("game-reply")).toContainText(/Kyllä\.|Ei\./);
+  await expect(field).toHaveValue("");
+  const gone = await out.count();
+  expect(gone).toBeGreaterThan(0);
+  expect(await fits(page)).toBe(true);
+  expect(await serious(page)).toEqual([]);
+  await page.reload();
+  await openGames(page);
+  await openGame(page, "ask", t.id);
+  await expect(out).toHaveCount(gone);
+  for (const q of t.model_fi!.slice(1)) { await field.fill(q); await press(page, "Запитати"); await expect(field).toHaveValue(""); }
+  await field.fill(`Onko se ${t.target}?`);
+  await press(page, "Запитати");
+  await expect(heading(page, `Це ${t.target}`)).toBeFocused();
+  await expect(main(page)).toContainText("Збережено на цьому пристрої");
+  expect(await fits(page)).toBe(true);
+  expect(await serious(page)).toEqual([]);
+});
+
+test("games: the café — the order is not on the kitchen screen, the tray holds exactly what was said, and guests whose order is missing say it again (task-based, evidence-guided-listening, contrast-uk-fi)", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  const t = cafes[0]!, said = t.orders.map(o => cafeLine(o).fi), field = page.getByLabel("Скажи кухні, що і скільки");
+  await openGames(page);
+  await openGame(page, "order", t.id);
+  await expect(heading(page, t.title_uk)).toBeFocused();
+  await press(page, "На кухню");
+  await expect(heading(page, "На кухні")).toBeFocused();
+  for (const fi of said) await expect(main(page)).not.toContainText(fi);
+  await expect(page.getByRole("button", { name: "Віднести гостям" })).toBeDisabled();
+  await field.fill("kolme kahvi ja yksi höpönlöpö");
+  await press(page, "Сказати");
+  await expect(page.locator('[data-item="kahvi"]')).toHaveAttribute("data-count", "3");
+  await expect(page.getByTestId("game-reply")).toContainText("Anteeksi, mitä ”höpönlöpö” tarkoittaa?");
+  await expect(page.getByTestId("game-reply")).toContainText("kahvia");
+  expect(await fits(page)).toBe(true);
+  expect(await serious(page)).toEqual([]);
+  await press(page, "Віднести гостям");
+  await expect(heading(page, "Не все на місці")).toBeFocused();
+  await expect(page.getByTestId("cafe-missed")).toContainText(said[0]!);
+  await press(page, "Порожня таця");
+  await field.fill(kitchenModel(t));
+  await press(page, "Сказати");
+  await press(page, "Віднести гостям");
+  await expect(heading(page, "Тепер усе є")).toBeFocused();
+  await expect(main(page)).toContainText("Збережено на цьому пристрої");
+  expect(await fits(page)).toBe(true);
+  expect(await serious(page)).toEqual([]);
 });

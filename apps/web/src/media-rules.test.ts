@@ -101,7 +101,8 @@ const TASK_PLAYERS: { file: string; contexts: MediaContext[]; e2e: string; count
   // a voicemail, notice, news item or advertisement: at the usual speed until its answers; whole and at any speed beside its text
   { file: "screens/MatterRun.tsx", contexts: ["learn-task"], e2e: `${E2E} agreeing`, count: 1 },
   // what a game says: quiet until started, at the usual speed until the answer, then beside its text
-  { file: "screens/GamesScreen.tsx", contexts: ["learn-task", "learn-after"], e2e: `${E2E} games`, count: 2 },
+  { file: "screens/gameParts.tsx", contexts: ["learn-task", "learn-after"], e2e: `${E2E} games` },
+  { file: "screens/GamesScreen.tsx", contexts: ["learn-after"], e2e: `${E2E} games` },
   // a whole sentence only beside its key; the word by ear of the base check at the usual speed until every answer is given
   { file: "screens/SentencesScreen.tsx", contexts: ["learn-task", "learn-after"], e2e: `${E2E} whole sentences`, count: 3 },
   { file: "screens/BriefRun.tsx", contexts: ["learn-task", "learn-after"], e2e: `${E2E} short recordings`, count: 2 },
@@ -125,7 +126,7 @@ const PLAY_CALLS: Record<string, RegExp> = {
   // a recording of a run: «Käynnistä äänite» or «Jatka äänitettä» starts it, then it follows the steps the learner was told about
   "screens/ExamRun.tsx": /function sound\(place: number\)[\s\S]*?a\.play\(\)/,
   // the sentences of one message, one after another from the learner's own press
-  "screens/GamesScreen.tsx": /if \(turn > 0\) void player\.current\?\.play\(\)[\s\S]*?const play = \(i: number/,
+  "screens/gameParts.tsx": /if \(turn > 0\) void player\.current\?\.play\(\)[\s\S]*?const play = \(i: number/,
   "ui/ListenOnce.tsx": /function play\(\)[\s\S]*?a\.play\(\)/,
   "ui/PassageButton.tsx": /function play\(\)[\s\S]*?a\.play\(\)/,
   "screens/ExamScreen.tsx": /const start = \(\) => \{[\s\S]*?onPlayed\(\);[\s\S]*?a\.play\(\)/,

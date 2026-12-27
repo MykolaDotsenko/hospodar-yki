@@ -20,6 +20,8 @@ import wholeSentences from "../../../../learning/exercises/grammar/sentences/who
 import courierGames from "../../../../learning/exercises/games/courier-v1.json";
 import roomGames from "../../../../learning/exercises/games/room-v1.json";
 import puzzleGames from "../../../../learning/exercises/games/who-is-who-v1.json";
+import faceGames from "../../../../learning/exercises/games/faces-v1.json";
+import cafeGames from "../../../../learning/exercises/games/cafe-v1.json";
 import gameLines from "../../../../learning/exercises/games/game-lines-v1.json";
 import toldGames from "../../../../learning/exercises/games/words-told-v1.json";
 import baseCheck from "../../../../learning/exercises/grammar/sentences/base-check-v1.json";
@@ -201,6 +203,12 @@ export const reviewBanks: ReviewBank[] = [
   { id: "games-room", title_uk: "Ігри: «Кімната», прохання", skills: ["listening", "writing"], audio: true, source: ORIGINAL,
     where_uk: "Вивчення фінської → «Ігри» → «Кімната»: зробити, що просять, або попросити", walk: { screen: "games", perItem: true },
     ...rows(roomGames, "rooms", "learning/exercises/games/room-v1.json") },
+  { id: "games-faces", title_uk: "Ігри: «Знайди людину»", skills: ["listening", "writing"], audio: true, source: ORIGINAL,
+    where_uk: "Вивчення фінської → «Ігри» → «Знайди людину»: знайти за описом на слух або питати самому", walk: { screen: "games", perItem: true },
+    ...rows(faceGames, "tasks", "learning/exercises/games/faces-v1.json") },
+  { id: "games-cafe", title_uk: "Ігри: «Кав'ярня», замовлення", skills: ["listening", "writing"], audio: true, source: ORIGINAL,
+    where_uk: "Вивчення фінської → «Ігри» → «Кав'ярня»: почути замовлення й переказати кухні", walk: { screen: "games", perItem: true },
+    ...rows(cafeGames, "tasks", "learning/exercises/games/cafe-v1.json") },
   { id: "games-puzzles", title_uk: "Ігри: «Хто є хто»", skills: ["reading"], audio: false, source: ORIGINAL,
     where_uk: "Вивчення фінської → «Ігри» → «Хто є хто»: логічні загадки за підказками", walk: { screen: "games", perItem: true },
     ...rows(puzzleGames, "puzzles", "learning/exercises/games/who-is-who-v1.json") },
@@ -210,8 +218,8 @@ export const reviewBanks: ReviewBank[] = [
   { id: "games-words", title_uk: "Ігри: «Поясни слово»", skills: ["writing"], audio: true, source: ORIGINAL,
     where_uk: "Вивчення фінської → «Ігри» → «Поясни слово»: пояснення без заборонених слів; за три дні — відгадати власне", walk: { screen: "games", perItem: true },
     ...rows(toldGames, "words", "learning/exercises/games/words-told-v1.json") },
-  { id: "games-lines", title_uk: "Ігри: речення для нових доріг і кімнат", skills: ["listening"], audio: true, source: ORIGINAL,
-    where_uk: "Вивчення фінської → «Ігри» → «Нова дорога», «Нова кімната»: з цих речень гра щоразу складає інше завдання", walk: null,
+  { id: "games-lines", title_uk: "Ігри: речення для нових завдань", skills: ["listening"], audio: true, source: ORIGINAL,
+    where_uk: "Вивчення фінської → «Ігри» → нові дороги, кімнати, люди й гості: з цих речень гра щоразу складає інше завдання", walk: null,
     ...rows(gameLines, "sets", "learning/exercises/games/game-lines-v1.json") },
   { id: "stem-forms", title_uk: "Основа слова: що змінюється перед закінченням", skills: ["grammar", "writing"], audio: false, source: ORIGINAL,
     where_uk: "Граматика → «Форма і значення» → «Основа слова»: перший прохід (тут); перевірка через 7 днів іде на нових словах набору", walk: { screen: "stem", perItem: true },

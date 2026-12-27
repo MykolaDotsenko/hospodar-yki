@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Plant } from "../ui/WordField.tsx";
 import { firstAnswer, gapSentence, hintsFor, inNewVoice, localDate, markAt, OWN_CUE_MAX_CHARS, OWN_WORD_MAX, pairWords, selfJudged, sessionWords, shuffled, spellingDiff, startWordSession, taskTarget, withOwnCue, wordsDue, wordKey, wordSessionReducer, WORD_RETRIES_MAX, WORD_SESSION_SIZE, writeTarget,
   type LearnerState, type Recall, type StudyWord, type WordEvent, type WordMode, type WordSession } from "@hospodar/domain";
 import { lookUp, wordGrammar } from "../content/lexicon.ts";
@@ -283,7 +284,7 @@ function Done({ s, chosen, live, own, store, onWords, onList, onAgain, onHear, t
         <p>З першої спроби згадано {firstTry} з {countUk(answered.length, ["слова", "слів", "слів"])}{helped > 0 && <>, з них {helped} з підказкою</>}.</p>
         <ul className="skill-lines" aria-label="Слова цього заняття">
           {answered.map(w => { const at = live.get(w.key) ?? w; return (
-            <li key={w.key}><strong lang="fi">{at.fi}</strong> — {at.uk}<br /><span className="muted">{{ own: "згадано", hint: "згадано з підказкою", no: "не з першої спроби" }[s.first[w.key]!]} · повернеться {at.card.due > today ? whenUk(at.card.due, today) : "сьогодні"}</span></li>); })}
+            <li key={w.key} className="with-plant"><Plant step={at.card.stage} /><span><strong lang="fi">{at.fi}</strong> — {at.uk}<br /><span className="muted">{{ own: "згадано", hint: "згадано з підказкою", no: "не з першої спроби" }[s.first[w.key]!]} · повернеться {at.card.due > today ? whenUk(at.card.due, today) : "сьогодні"}</span></span></li>); })}
         </ul>
       </>}
       {forText && <OwnSentence key={forText.key} word={live.get(forText.key) ?? forText} own={own.get(forText.key)!} store={store} onWords={onWords} />}

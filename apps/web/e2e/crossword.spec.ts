@@ -114,3 +114,50 @@ test("words of a theme: hints open one at a time, the grid can be tapped, and th
   await page.goBack();
   await expect(page.getByRole("heading", { level: 1, name: "Кросворд" })).toBeVisible();
 });
+
+test("the field shows the real break of each word and moves only by a review; the game of the day follows what is due (spaced-retrieval, gamification; SENS-09, GAM-01)", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  await page.clock.install({ time: DAY1 });
+  await page.goto("./");
+  const bed = (n: number) => page.locator(`.field-beds [data-bed="${n}"]`), today = page.getByTestId("nav-game-today"), learn = () => openTile(page, "nav-words");
+  await page.getByTestId("door-learn").click();
+  await expect(today).toContainText(/^Гра на сьогодні: (?!кросворд)/);                              // no words yet: one of the games
+  await page.goto("./");
+  await learn();
+  await paste(page, UK);
+  await expect(bed(0)).toHaveAttribute("data-count", "8");
+  await expect(bed(1)).toHaveAttribute("data-count", "0");
+  await calm(page);
+
+  // one card recalled, one missed: only the first moves
+  await page.getByRole("button", { name: /^Картки/ }).click();
+  for (const answer of ["Пам'ятаю", "Ще ні"]) {
+    await page.getByRole("button", { name: "Показати значення" }).click();
+    await page.getByRole("button", { name: answer, exact: true }).click();
+    await expect(page.getByRole("button", { name: answer, exact: true })).toHaveCount(0);
+  }
+  await page.goto("./");
+  await learn();
+  await expect(bed(1)).toHaveAttribute("data-count", "1");
+  await expect(bed(0)).toHaveAttribute("data-count", "7");
+
+  // a month away changes nothing in it
+  await page.clock.setFixedTime(new Date("2027-02-10T09:00:00+02:00"));
+  await page.goto("./");
+  await learn();
+  await expect(bed(1)).toHaveAttribute("data-count", "1");
+  await page.getByRole("button", { name: "Роздивитися поле" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Поле слів" })).toBeFocused();
+  await expect(page.locator('.field-bed[data-bed="0"] li')).toHaveCount(7);
+  await expect(page.locator("main")).not.toContainText(/очк|серія|рекорд|зів'я/i);
+  await calm(page);
+  await page.locator('.field-bed[data-bed="1"] li button').click();
+  await expect(page.getByRole("heading", { level: 1 })).not.toHaveText("Поле слів");
+
+  await page.goto("./");
+  await page.getByTestId("door-learn").click();
+  await expect(today).toContainText("кросворд із твоїх слів");
+  await expect(today).toContainText("8 слів чекають");
+  await today.click();
+  await expect(page.getByTestId("cross-grid")).toBeVisible();
+});

@@ -2,3 +2,5 @@
 export const TODAY_PAGE = "today", TODAY_LEARN = "today:learn", TODAY_NEW = "today:new";
 /** «Чи тримається основа»: a page of «Цілі речення» (screens/SentencesScreen.tsx). */
 export const BASE_PAGE = "base";
+/** The crossword of the learner's own words, and the field that shows how long a break each word stands. */
+export const OWN_CROSSWORD = "crossword:own", FIELD_PAGE = "field";

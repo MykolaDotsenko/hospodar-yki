@@ -3,7 +3,7 @@
   "language": "fi",
   "explanation_language": "uk",
   "rights": "original",
-  "about_uk": "Речення, з яких «Кур'єр» і «Кімната» щоразу складають нове завдання. Їх рівно стільки, скільки може сказати гра (tripLines, roomLines у packages/domain), і в кожного є запис.",
+  "about_uk": "Речення, з яких ігри щоразу складають нове завдання. Їх рівно стільки, скільки може сказати гра (tripLines, roomLines, faceLines, cafeLines у packages/domain), і в кожного є запис.",
   "sets": [
     {
       "id": "gl-courier",
@@ -559,6 +559,366 @@
         "schema": "hospodar-editor-check-v1",
         "round": "2026-12-26-pelit",
         "content_hash": "sha256:c8b52c94ff32885ba1ae740b1d8c48def6e951d507a0534d0239153fda260ada"
+      }
+    },
+    {
+      "id": "gl-faces",
+      "level": "A2.1",
+      "title_uk": "Речення про людей",
+      "lines": [
+        {
+          "fi": "Hänellä on vaaleat hiukset.",
+          "uk": "У цієї людини світле волосся."
+        },
+        {
+          "fi": "Hänellä ei ole vaaleita hiuksia.",
+          "uk": "У цієї людини немає світлого волосся."
+        },
+        {
+          "fi": "Hänellä on tummat hiukset.",
+          "uk": "У цієї людини темне волосся."
+        },
+        {
+          "fi": "Hänellä ei ole tummia hiuksia.",
+          "uk": "У цієї людини немає темного волосся."
+        },
+        {
+          "fi": "Hänellä on punaiset hiukset.",
+          "uk": "У цієї людини руде волосся."
+        },
+        {
+          "fi": "Hänellä ei ole punaisia hiuksia.",
+          "uk": "У цієї людини немає рудого волосся."
+        },
+        {
+          "fi": "Hänellä on harmaat hiukset.",
+          "uk": "У цієї людини сиве волосся."
+        },
+        {
+          "fi": "Hänellä ei ole harmaita hiuksia.",
+          "uk": "У цієї людини немає сивого волосся."
+        },
+        {
+          "fi": "Hänellä on pitkät hiukset.",
+          "uk": "У цієї людини довге волосся."
+        },
+        {
+          "fi": "Hänellä ei ole pitkiä hiuksia.",
+          "uk": "У цієї людини немає довгого волосся."
+        },
+        {
+          "fi": "Hänellä on lyhyet hiukset.",
+          "uk": "У цієї людини коротке волосся."
+        },
+        {
+          "fi": "Hänellä ei ole lyhyitä hiuksia.",
+          "uk": "У цієї людини немає короткого волосся."
+        },
+        {
+          "fi": "Hän on kalju.",
+          "uk": "Ця людина лиса."
+        },
+        {
+          "fi": "Hän ei ole kalju.",
+          "uk": "Ця людина не лиса."
+        },
+        {
+          "fi": "Hänellä on silmälasit.",
+          "uk": "У цієї людини окуляри."
+        },
+        {
+          "fi": "Hänellä ei ole silmälaseja.",
+          "uk": "У цієї людини немає окулярів."
+        },
+        {
+          "fi": "Hänellä on parta.",
+          "uk": "У цієї людини борода."
+        },
+        {
+          "fi": "Hänellä ei ole partaa.",
+          "uk": "У цієї людини немає бороди."
+        },
+        {
+          "fi": "Hänellä on viikset.",
+          "uk": "У цієї людини вуса."
+        },
+        {
+          "fi": "Hänellä ei ole viiksiä.",
+          "uk": "У цієї людини немає вусів."
+        },
+        {
+          "fi": "Hänellä on hattu.",
+          "uk": "На цій людині капелюх."
+        },
+        {
+          "fi": "Hänellä ei ole hattua.",
+          "uk": "На цій людині немає капелюха."
+        },
+        {
+          "fi": "Hänellä on pipo.",
+          "uk": "На цій людині шапка."
+        },
+        {
+          "fi": "Hänellä ei ole pipoa.",
+          "uk": "На цій людині немає шапки."
+        },
+        {
+          "fi": "Hänellä on korvakorut.",
+          "uk": "У цієї людини сережки."
+        },
+        {
+          "fi": "Hänellä ei ole korvakoruja.",
+          "uk": "У цієї людини немає сережок."
+        },
+        {
+          "fi": "Hänellä on kaulaliina.",
+          "uk": "На цій людині шарф."
+        },
+        {
+          "fi": "Hänellä ei ole kaulaliinaa.",
+          "uk": "На цій людині немає шарфа."
+        },
+        {
+          "fi": "Hänellä on koira.",
+          "uk": "У цієї людини собака."
+        },
+        {
+          "fi": "Hänellä ei ole koiraa.",
+          "uk": "У цієї людини немає собаки."
+        },
+        {
+          "fi": "Hänellä on kissa.",
+          "uk": "У цієї людини кіт."
+        },
+        {
+          "fi": "Hänellä ei ole kissaa.",
+          "uk": "У цієї людини немає кота."
+        },
+        {
+          "fi": "Hänellä on sininen paita.",
+          "uk": "На цій людині синя сорочка."
+        },
+        {
+          "fi": "Hänellä ei ole sinistä paitaa.",
+          "uk": "На цій людині немає синьої сорочки."
+        },
+        {
+          "fi": "Hänellä on punainen paita.",
+          "uk": "На цій людині червона сорочка."
+        },
+        {
+          "fi": "Hänellä ei ole punaista paitaa.",
+          "uk": "На цій людині немає червоної сорочки."
+        },
+        {
+          "fi": "Hänellä on vihreä paita.",
+          "uk": "На цій людині зелена сорочка."
+        },
+        {
+          "fi": "Hänellä ei ole vihreää paitaa.",
+          "uk": "На цій людині немає зеленої сорочки."
+        },
+        {
+          "fi": "Hänellä on keltainen paita.",
+          "uk": "На цій людині жовта сорочка."
+        },
+        {
+          "fi": "Hänellä ei ole keltaista paitaa.",
+          "uk": "На цій людині немає жовтої сорочки."
+        },
+        {
+          "fi": "Hän lukee kirjaa.",
+          "uk": "Ця людина читає книжку."
+        },
+        {
+          "fi": "Hän ei lue kirjaa.",
+          "uk": "Ця людина не читає книжки."
+        },
+        {
+          "fi": "Hän juo kahvia.",
+          "uk": "Ця людина п'є каву."
+        },
+        {
+          "fi": "Hän ei juo kahvia.",
+          "uk": "Ця людина не п'є кави."
+        },
+        {
+          "fi": "Hän puhuu puhelimessa.",
+          "uk": "Ця людина говорить по телефону."
+        },
+        {
+          "fi": "Hän ei puhu puhelimessa.",
+          "uk": "Ця людина не говорить по телефону."
+        },
+        {
+          "fi": "Hän hymyilee.",
+          "uk": "Ця людина усміхається."
+        },
+        {
+          "fi": "Hän ei hymyile.",
+          "uk": "Ця людина не усміхається."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-ihmiset",
+        "content_hash": "sha256:9282acfbf69b4c7489a4a50e638f6231ba6d6008e403b732a1865fb10d03d957"
+      }
+    },
+    {
+      "id": "gl-cafe",
+      "level": "A1.3",
+      "title_uk": "Замовлення в кав'ярні",
+      "lines": [
+        {
+          "fi": "Saisinko yhden kahvin?",
+          "uk": "Можна мені одну каву?"
+        },
+        {
+          "fi": "Meille kaksi kahvia, kiitos.",
+          "uk": "Нам дві кави, будь ласка."
+        },
+        {
+          "fi": "Me otamme kolme kahvia.",
+          "uk": "Ми візьмемо три кави."
+        },
+        {
+          "fi": "Minulle yksi tee, kiitos.",
+          "uk": "Мені один чай, будь ласка."
+        },
+        {
+          "fi": "Me otamme kaksi teetä.",
+          "uk": "Ми візьмемо два чаї."
+        },
+        {
+          "fi": "Saisimmeko kolme teetä?",
+          "uk": "Можна нам три чаї?"
+        },
+        {
+          "fi": "Minä otan yhden kaakaon.",
+          "uk": "Я візьму одне какао."
+        },
+        {
+          "fi": "Saisimmeko kaksi kaakaota?",
+          "uk": "Можна нам два какао?"
+        },
+        {
+          "fi": "Meille kolme kaakaota, kiitos.",
+          "uk": "Нам три какао, будь ласка."
+        },
+        {
+          "fi": "Saisinko yhden mehun?",
+          "uk": "Можна мені один сік?"
+        },
+        {
+          "fi": "Meille kaksi mehua, kiitos.",
+          "uk": "Нам два соки, будь ласка."
+        },
+        {
+          "fi": "Me otamme kolme mehua.",
+          "uk": "Ми візьмемо три соки."
+        },
+        {
+          "fi": "Minulle yksi pulla, kiitos.",
+          "uk": "Мені одну солодку булочку, будь ласка."
+        },
+        {
+          "fi": "Me otamme kaksi pullaa.",
+          "uk": "Ми візьмемо дві солодкі булочки."
+        },
+        {
+          "fi": "Saisimmeko kolme pullaa?",
+          "uk": "Можна нам три солодкі булочки?"
+        },
+        {
+          "fi": "Minä otan yhden munkin.",
+          "uk": "Я візьму один пончик."
+        },
+        {
+          "fi": "Saisimmeko kaksi munkkia?",
+          "uk": "Можна нам два пончики?"
+        },
+        {
+          "fi": "Meille kolme munkkia, kiitos.",
+          "uk": "Нам три пончики, будь ласка."
+        },
+        {
+          "fi": "Saisinko yhden sämpylän?",
+          "uk": "Можна мені одну хлібну булочку?"
+        },
+        {
+          "fi": "Meille kaksi sämpylää, kiitos.",
+          "uk": "Нам дві хлібні булочки, будь ласка."
+        },
+        {
+          "fi": "Me otamme kolme sämpylää.",
+          "uk": "Ми візьмемо три хлібні булочки."
+        },
+        {
+          "fi": "Minulle yksi voileipä, kiitos.",
+          "uk": "Мені один бутерброд, будь ласка."
+        },
+        {
+          "fi": "Me otamme kaksi voileipää.",
+          "uk": "Ми візьмемо два бутерброди."
+        },
+        {
+          "fi": "Saisimmeko kolme voileipää?",
+          "uk": "Можна нам три бутерброди?"
+        },
+        {
+          "fi": "Minä otan yhden piirakan.",
+          "uk": "Я візьму один шматок пирога."
+        },
+        {
+          "fi": "Saisimmeko kaksi piirakkaa?",
+          "uk": "Можна нам два шматки пирога?"
+        },
+        {
+          "fi": "Meille kolme piirakkaa, kiitos.",
+          "uk": "Нам три шматки пирога, будь ласка."
+        },
+        {
+          "fi": "Saisinko yhden keiton?",
+          "uk": "Можна мені один суп?"
+        },
+        {
+          "fi": "Meille kaksi keittoa, kiitos.",
+          "uk": "Нам два супи, будь ласка."
+        },
+        {
+          "fi": "Me otamme kolme keittoa.",
+          "uk": "Ми візьмемо три супи."
+        },
+        {
+          "fi": "Minulle yksi salaatti, kiitos.",
+          "uk": "Мені один салат, будь ласка."
+        },
+        {
+          "fi": "Me otamme kaksi salaattia.",
+          "uk": "Ми візьмемо два салати."
+        },
+        {
+          "fi": "Saisimmeko kolme salaattia?",
+          "uk": "Можна нам три салати?"
+        },
+        {
+          "fi": "Minä otan yhden jäätelön.",
+          "uk": "Я візьму одне морозиво."
+        },
+        {
+          "fi": "Saisimmeko kaksi jäätelöä?",
+          "uk": "Можна нам два морозива?"
+        },
+        {
+          "fi": "Meille kolme jäätelöä, kiitos.",
+          "uk": "Нам три морозива, будь ласка."
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-ihmiset",
+        "content_hash": "sha256:2d2cf886bb561e2e1545d8ce80978cf103a3c2681d569a47e5b733f2e7430a95"
       }
     }
   ]

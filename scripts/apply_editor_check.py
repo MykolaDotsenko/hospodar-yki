@@ -44,6 +44,8 @@ ROWS: dict[str, object] = {
     "learning/exercises/grammar/sentences/base-check-v1.json": "stages",
     "learning/exercises/games/courier-v1.json": "trips",
     "learning/exercises/games/room-v1.json": "rooms",
+    "learning/exercises/games/faces-v1.json": "tasks",
+    "learning/exercises/games/cafe-v1.json": "tasks",
     "learning/exercises/games/who-is-who-v1.json": "puzzles",
     "learning/exercises/games/words-told-v1.json": ["riddles", "words"],
     "learning/exercises/games/game-lines-v1.json": "sets",

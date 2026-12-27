@@ -1,13 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "purpose": "What the games of «Ігри» say: ways through a town, requests in a room, clues to a word and explanations of one. Not an exam recording.",
+  "purpose": "What the games of «Ігри» say: ways through a town, requests in a room, how people look, orders in a café, clues to a word and explanations of one. Not an exam recording.",
   "banks": [
     "learning/exercises/games/courier-v1.json",
     "learning/exercises/games/room-v1.json",
+    "learning/exercises/games/faces-v1.json",
+    "learning/exercises/games/cafe-v1.json",
     "learning/exercises/games/words-told-v1.json",
     "learning/exercises/games/game-lines-v1.json"
   ],
-  "takes": "Checked with a speech recogniser on 2026-12-26: more takes where it misheard a word, the clearest kept.",
+  "takes": "Checked with a speech recogniser on 2026-12-26 and 27: more takes where it misheard a word, the clearest kept.",
   "spoken_forms": "assets/audio/games/spoken-forms.json",
   "synthetic": true,
   "speakers": 1,
@@ -20,8 +22,8 @@
     "dataset_licence": "CC0-1.0"
   },
   "limits": "One synthetic male voice: this is not multi-talker audio and does not replace recordings of several Finnish speakers. Nobody has listened to these files; a mispronounced word is possible.",
-  "total_seconds": 852.71,
-  "total_bytes": 5395474,
+  "total_seconds": 1006.34,
+  "total_bytes": 6483743,
   "items": [
     {
       "key": "gl-courier-t01",
@@ -1219,6 +1221,762 @@
       "sha256": "7b1a73f73867c21bf6c3f62055121ba7aaa9f5db9d82e710ed0e49bda70db526",
       "text_sha256": "173fc85d6fae9217a50d62a2ec5aab581038c1eb01d663ef3415b29049f8c2c2",
       "spoken_sha256": "173fc85d6fae9217a50d62a2ec5aab581038c1eb01d663ef3415b29049f8c2c2"
+    },
+    {
+      "key": "gl-faces-t01",
+      "path": "assets/audio/games/gl-faces-t01.ogg",
+      "duration_seconds": 1.78,
+      "bytes": 12815,
+      "sha256": "aa98bdd673aaa75287a528b1229b6e7e86dfed5f2be06d75f98ad95cd88a9747",
+      "text_sha256": "91c01e5e244de999e449d3980a9d1a974f302c69aec07fef2eaa19e9b55f630c",
+      "spoken_sha256": "91c01e5e244de999e449d3980a9d1a974f302c69aec07fef2eaa19e9b55f630c"
+    },
+    {
+      "key": "gl-faces-t02",
+      "path": "assets/audio/games/gl-faces-t02.ogg",
+      "duration_seconds": 2.18,
+      "bytes": 15059,
+      "sha256": "0a0dd7f581127d54067dd407207e3f5751df7dcf897440d3d2f2c7ccf74b8944",
+      "text_sha256": "b25fcbde41058077143f642100e536ee774fd010c4bf0284a09e77601ab87fbd",
+      "spoken_sha256": "b25fcbde41058077143f642100e536ee774fd010c4bf0284a09e77601ab87fbd"
+    },
+    {
+      "key": "gl-faces-t03",
+      "path": "assets/audio/games/gl-faces-t03.ogg",
+      "duration_seconds": 1.62,
+      "bytes": 11722,
+      "sha256": "7a0758a16a87ed312902568232844d1735e095a8f42322568d64347e13498aab",
+      "text_sha256": "727a87feaab891bb366c250f8a70b30c5cbdb8dab877c858b9912030742c7c2c",
+      "spoken_sha256": "727a87feaab891bb366c250f8a70b30c5cbdb8dab877c858b9912030742c7c2c"
+    },
+    {
+      "key": "gl-faces-t04",
+      "path": "assets/audio/games/gl-faces-t04.ogg",
+      "duration_seconds": 2.02,
+      "bytes": 13732,
+      "sha256": "0de16be5829433efd1c1f52d887a8db220075d2c9c03ac780e940d9564125246",
+      "text_sha256": "6dc147eb20abfb48ee8bec7747303d3c889416823467e2fb671e64f504faee6b",
+      "spoken_sha256": "6dc147eb20abfb48ee8bec7747303d3c889416823467e2fb671e64f504faee6b"
+    },
+    {
+      "key": "gl-faces-t05",
+      "path": "assets/audio/games/gl-faces-t05.ogg",
+      "duration_seconds": 1.68,
+      "bytes": 12429,
+      "sha256": "b39dba22a3338c052e99baee5ea956f5b885c3994159dfb04f70c4b34bcda4a9",
+      "text_sha256": "74d8cb11fe324c987a9d02e98d1d1238d4158f057a50c63ca807bba08d948760",
+      "spoken_sha256": "74d8cb11fe324c987a9d02e98d1d1238d4158f057a50c63ca807bba08d948760"
+    },
+    {
+      "key": "gl-faces-t06",
+      "path": "assets/audio/games/gl-faces-t06.ogg",
+      "duration_seconds": 2.32,
+      "bytes": 15613,
+      "sha256": "8af2e1689926a0fedfa504f06bdd6f4decc7de09be5a5c92bc9dad47b5dd3791",
+      "text_sha256": "870142271dbe9b5eca1cc9bd9c64cfe5b46692bab611f5762caff6b661a4777d",
+      "spoken_sha256": "870142271dbe9b5eca1cc9bd9c64cfe5b46692bab611f5762caff6b661a4777d"
+    },
+    {
+      "key": "gl-faces-t07",
+      "path": "assets/audio/games/gl-faces-t07.ogg",
+      "duration_seconds": 1.71,
+      "bytes": 12706,
+      "sha256": "228b65d3c84b78b71c8c605560b9e347309a21a5f48459f6400c0f47df8f5159",
+      "text_sha256": "33d4e133afeb48a47d57e0deb7b4637e9815591b179f9b5b053d4715cd942871",
+      "spoken_sha256": "33d4e133afeb48a47d57e0deb7b4637e9815591b179f9b5b053d4715cd942871"
+    },
+    {
+      "key": "gl-faces-t08",
+      "path": "assets/audio/games/gl-faces-t08.ogg",
+      "duration_seconds": 2.21,
+      "bytes": 14920,
+      "sha256": "2312eb6cb4097b61babd3f34d4a0a7a06a1cc5ea03ff7f9a1a1e18aa071ea887",
+      "text_sha256": "b1aad8030776832f942b99d0082410827d4670df624c0e3b8880123c73c005bd",
+      "spoken_sha256": "b1aad8030776832f942b99d0082410827d4670df624c0e3b8880123c73c005bd"
+    },
+    {
+      "key": "gl-faces-t09",
+      "path": "assets/audio/games/gl-faces-t09.ogg",
+      "duration_seconds": 1.74,
+      "bytes": 12416,
+      "sha256": "5a3d98958cbdc44cc6b42911c728408891b59db24b1d389ed317ee840187cfed",
+      "text_sha256": "d9b7a5fb28896eb23745b8018dba1c0d39f57e99958594b0e0564ff40ee7ed44",
+      "spoken_sha256": "d9b7a5fb28896eb23745b8018dba1c0d39f57e99958594b0e0564ff40ee7ed44"
+    },
+    {
+      "key": "gl-faces-t10",
+      "path": "assets/audio/games/gl-faces-t10.ogg",
+      "duration_seconds": 2.27,
+      "bytes": 14953,
+      "sha256": "d173386b9469a973720fc3471dd2bbabda8a020f707e6f400354f24dc113b9aa",
+      "text_sha256": "64f79fb9c7fcfad2c15fc2e31be3278ea20dd290ea6ca2d67912a175cc1ee316",
+      "spoken_sha256": "64f79fb9c7fcfad2c15fc2e31be3278ea20dd290ea6ca2d67912a175cc1ee316"
+    },
+    {
+      "key": "gl-faces-t11",
+      "path": "assets/audio/games/gl-faces-t11.ogg",
+      "duration_seconds": 1.55,
+      "bytes": 11700,
+      "sha256": "9c9a64271a3bfc827e7b36ee9f9bb4840623142508a6f141d86ac072fb4233a3",
+      "text_sha256": "1d3b31d2bd0dd2716d70769fabe829deece40cdaace3539dfd5eee1f8a244562",
+      "spoken_sha256": "1d3b31d2bd0dd2716d70769fabe829deece40cdaace3539dfd5eee1f8a244562"
+    },
+    {
+      "key": "gl-faces-t12",
+      "path": "assets/audio/games/gl-faces-t12.ogg",
+      "duration_seconds": 2.18,
+      "bytes": 14934,
+      "sha256": "617ce97cdf6318e557168ba7829a71a6375e2b6be10ab6ea636dd7e945320c0d",
+      "text_sha256": "2fbde75cfe07c93d74c7d5bbcfe28e887d95cfa47dd7ed3c8312d29961d7717b",
+      "spoken_sha256": "2fbde75cfe07c93d74c7d5bbcfe28e887d95cfa47dd7ed3c8312d29961d7717b"
+    },
+    {
+      "key": "gl-faces-t13",
+      "path": "assets/audio/games/gl-faces-t13.ogg",
+      "duration_seconds": 1.09,
+      "bytes": 8838,
+      "sha256": "c6c2cb8a52e4dbbb44b47965080a38a0cab577791ff115870e30c637563f2631",
+      "text_sha256": "aab75d7fac2eba64b366cec1e78cc37bcae84e94fbd81d8873d6fc6c14462eaf",
+      "spoken_sha256": "aab75d7fac2eba64b366cec1e78cc37bcae84e94fbd81d8873d6fc6c14462eaf"
+    },
+    {
+      "key": "gl-faces-t14",
+      "path": "assets/audio/games/gl-faces-t14.ogg",
+      "duration_seconds": 1.14,
+      "bytes": 9255,
+      "sha256": "a606bc781f7e7a1c5a05b8de91a0fcf97fb6995cdbd83afd7159b2e6b45c365a",
+      "text_sha256": "8d182be32e2b3f130dfeb53d16eac06e120464dc44ca49a00ddb7ab82efbb258",
+      "spoken_sha256": "8d182be32e2b3f130dfeb53d16eac06e120464dc44ca49a00ddb7ab82efbb258"
+    },
+    {
+      "key": "gl-faces-t15",
+      "path": "assets/audio/games/gl-faces-t15.ogg",
+      "duration_seconds": 1.47,
+      "bytes": 10965,
+      "sha256": "db62b9b36d7af99350f5b9f49b56848b0f493054f89ca67eaa15363d9970bc93",
+      "text_sha256": "f9703cc53024219cc5ec188db50b1d9273109837fb99bc89fa355407aa3598c0",
+      "spoken_sha256": "f9703cc53024219cc5ec188db50b1d9273109837fb99bc89fa355407aa3598c0"
+    },
+    {
+      "key": "gl-faces-t16",
+      "path": "assets/audio/games/gl-faces-t16.ogg",
+      "duration_seconds": 1.92,
+      "bytes": 13694,
+      "sha256": "6ee80bf67580bc5a60f319ac2331a1d78740fc46a735720ae2232d94aaee26ec",
+      "text_sha256": "d306bfc75f41e66e8160081bb9e00c948023943f47c41792c140bd2a3a01da76",
+      "spoken_sha256": "d306bfc75f41e66e8160081bb9e00c948023943f47c41792c140bd2a3a01da76"
+    },
+    {
+      "key": "gl-faces-t17",
+      "path": "assets/audio/games/gl-faces-t17.ogg",
+      "duration_seconds": 1.17,
+      "bytes": 9539,
+      "sha256": "27ccb901e766fdcba2e58ad0d76489936dd885f7a2504c662f51ecc1eb6f6d2a",
+      "text_sha256": "ade3c09476ba744d19ba15e2f658941cb421505bc4117c98df2d57e56a3930dc",
+      "spoken_sha256": "ade3c09476ba744d19ba15e2f658941cb421505bc4117c98df2d57e56a3930dc"
+    },
+    {
+      "key": "gl-faces-t18",
+      "path": "assets/audio/games/gl-faces-t18.ogg",
+      "duration_seconds": 1.63,
+      "bytes": 11302,
+      "sha256": "500aaa1b673fe77351d4883a2e3614684755eddf1dcf1822aa6ed59c9b61bd60",
+      "text_sha256": "2a86af430ddb74928cbd25ae06f932fcff4b824f0856e7b707919ed87304f5d7",
+      "spoken_sha256": "2a86af430ddb74928cbd25ae06f932fcff4b824f0856e7b707919ed87304f5d7"
+    },
+    {
+      "key": "gl-faces-t19",
+      "path": "assets/audio/games/gl-faces-t19.ogg",
+      "duration_seconds": 1.36,
+      "bytes": 10529,
+      "sha256": "7b46c28cad80bc219903843f18097bd4d4e2fe0c971335a11bb275a9e2359590",
+      "text_sha256": "07cd570c1a7ecb6d446c95ee7f4c81a420d1c6bfcf649b7cae5b7f5d314f6304",
+      "spoken_sha256": "07cd570c1a7ecb6d446c95ee7f4c81a420d1c6bfcf649b7cae5b7f5d314f6304"
+    },
+    {
+      "key": "gl-faces-t20",
+      "path": "assets/audio/games/gl-faces-t20.ogg",
+      "duration_seconds": 1.95,
+      "bytes": 13621,
+      "sha256": "4c589add12818c1a1a97996822d3e58090a1310acf35b0280a01ba38049f40cf",
+      "text_sha256": "5303f31d5cf101e4621975c041971c6bea3dc81c3e98e76e51dbdb179b39887a",
+      "spoken_sha256": "5303f31d5cf101e4621975c041971c6bea3dc81c3e98e76e51dbdb179b39887a"
+    },
+    {
+      "key": "gl-faces-t21",
+      "path": "assets/audio/games/gl-faces-t21.ogg",
+      "duration_seconds": 1.18,
+      "bytes": 9387,
+      "sha256": "4440bb4299a186551823bf9d63c990a8a5a338a2538d93149a0eb1641cc8d89f",
+      "text_sha256": "a9ea0d63f8c8f5c99196bcd67fbdafd06f69d43c0ab34f8dce790bd22981b2c3",
+      "spoken_sha256": "a9ea0d63f8c8f5c99196bcd67fbdafd06f69d43c0ab34f8dce790bd22981b2c3"
+    },
+    {
+      "key": "gl-faces-t22",
+      "path": "assets/audio/games/gl-faces-t22.ogg",
+      "duration_seconds": 1.54,
+      "bytes": 10724,
+      "sha256": "5219fb4a2df0df5f33d5ccb81c399a48a8d02445f7d9a31b8e1ba2714cebcf25",
+      "text_sha256": "a607735834c3635468b2195d968ea7827a77ff667029487a3d09d6149488dad4",
+      "spoken_sha256": "a607735834c3635468b2195d968ea7827a77ff667029487a3d09d6149488dad4"
+    },
+    {
+      "key": "gl-faces-t23",
+      "path": "assets/audio/games/gl-faces-t23.ogg",
+      "duration_seconds": 0.93,
+      "bytes": 8291,
+      "sha256": "3c2a56b3549d5190a78478f53caae4af1b02262a4385f5bba093e5c87a82eedd",
+      "text_sha256": "e3fa57c03e5e832db651a33a69c4dc50164be9196b80943a82dfed9e63271c79",
+      "spoken_sha256": "e3fa57c03e5e832db651a33a69c4dc50164be9196b80943a82dfed9e63271c79"
+    },
+    {
+      "key": "gl-faces-t24",
+      "path": "assets/audio/games/gl-faces-t24.ogg",
+      "duration_seconds": 1.39,
+      "bytes": 10463,
+      "sha256": "9d085211c3f364dd6cd8b963cfbe797624cb7eb9b0b7048e998be8ede0202b24",
+      "text_sha256": "f0fd58dc6650b5a02e85993c88f77998b602dbfd63a4226af3e21810adfab50c",
+      "spoken_sha256": "f0fd58dc6650b5a02e85993c88f77998b602dbfd63a4226af3e21810adfab50c"
+    },
+    {
+      "key": "gl-faces-t25",
+      "path": "assets/audio/games/gl-faces-t25.ogg",
+      "duration_seconds": 1.97,
+      "bytes": 13545,
+      "sha256": "52f0ef3b303af823e12762189e8b03e4481ca246ba851dd3dfc59fa7d5240894",
+      "text_sha256": "554189816540c9669cf4246c0ecbf66e1b821579ead99835b718a393f8ec50b7",
+      "spoken_sha256": "554189816540c9669cf4246c0ecbf66e1b821579ead99835b718a393f8ec50b7"
+    },
+    {
+      "key": "gl-faces-t26",
+      "path": "assets/audio/games/gl-faces-t26.ogg",
+      "duration_seconds": 2.11,
+      "bytes": 14340,
+      "sha256": "95f4dd5166b45823583a8416b77b52d7ab81a848e82d75f0c335d97515d22199",
+      "text_sha256": "b35f5a0890851e3d0b99297065826741ac09f7b96e997b70079a47abc1bd0238",
+      "spoken_sha256": "b35f5a0890851e3d0b99297065826741ac09f7b96e997b70079a47abc1bd0238"
+    },
+    {
+      "key": "gl-faces-t27",
+      "path": "assets/audio/games/gl-faces-t27.ogg",
+      "duration_seconds": 1.6,
+      "bytes": 11829,
+      "sha256": "c6aa7e62bacf299aa354f3c8ce743f116c54f00f2c77e38a7c7e452c2e3ce5fa",
+      "text_sha256": "8d0fe9cdd1e4a793a02c31914be88467bd1c6d3f6e9af23c82f1c5d03f36773f",
+      "spoken_sha256": "8d0fe9cdd1e4a793a02c31914be88467bd1c6d3f6e9af23c82f1c5d03f36773f"
+    },
+    {
+      "key": "gl-faces-t28",
+      "path": "assets/audio/games/gl-faces-t28.ogg",
+      "duration_seconds": 1.92,
+      "bytes": 13407,
+      "sha256": "e93104528df6e99193a33d9b153341fa655fa4bbeaf721a9c0339b94fdd6e84b",
+      "text_sha256": "086c59acbebe56b2c999d80b7a28a679c7b9d02d5b9556f8f90581948b00cf4d",
+      "spoken_sha256": "086c59acbebe56b2c999d80b7a28a679c7b9d02d5b9556f8f90581948b00cf4d"
+    },
+    {
+      "key": "gl-faces-t29",
+      "path": "assets/audio/games/gl-faces-t29.ogg",
+      "duration_seconds": 1.23,
+      "bytes": 9458,
+      "sha256": "b3938172523b865be1bef135842f24bf9a9c8fe41e85106be29f99af47477f31",
+      "text_sha256": "a7168f23493b63f965854440517a35771e4d367b265610750b57af03a5575605",
+      "spoken_sha256": "a7168f23493b63f965854440517a35771e4d367b265610750b57af03a5575605"
+    },
+    {
+      "key": "gl-faces-t30",
+      "path": "assets/audio/games/gl-faces-t30.ogg",
+      "duration_seconds": 1.46,
+      "bytes": 10724,
+      "sha256": "60e4bfad7c779f3991c378936702de21ec6a51ab0f50e04c98659939566a7906",
+      "text_sha256": "bd34045436d9f71d7ba19eca5cf25e8041a52a8899ed232412136957f94184bf",
+      "spoken_sha256": "bd34045436d9f71d7ba19eca5cf25e8041a52a8899ed232412136957f94184bf"
+    },
+    {
+      "key": "gl-faces-t31",
+      "path": "assets/audio/games/gl-faces-t31.ogg",
+      "duration_seconds": 1.41,
+      "bytes": 10793,
+      "sha256": "cc14ffc1f086a79e4d1f47a6d83f94f139f859694e1c080c2bbb231269bf1243",
+      "text_sha256": "b85ced1dec7c271205716b0ffd7938d55eda7039f6557035504ce4ccfff1bd2a",
+      "spoken_sha256": "b85ced1dec7c271205716b0ffd7938d55eda7039f6557035504ce4ccfff1bd2a"
+    },
+    {
+      "key": "gl-faces-t32",
+      "path": "assets/audio/games/gl-faces-t32.ogg",
+      "duration_seconds": 1.63,
+      "bytes": 12397,
+      "sha256": "3a26b2a578baa089e997b91c8922bf54ee676c9610ce4f64c1747d6c517c9992",
+      "text_sha256": "f437acbf5f80e2f10128b3777dfe15abedcbc2eba2105d1fed876f03c786a995",
+      "spoken_sha256": "f437acbf5f80e2f10128b3777dfe15abedcbc2eba2105d1fed876f03c786a995"
+    },
+    {
+      "key": "gl-faces-t33",
+      "path": "assets/audio/games/gl-faces-t33.ogg",
+      "duration_seconds": 1.78,
+      "bytes": 12807,
+      "sha256": "668372f1814c85ca720fcecca136ff65532c176dc8749fd153b3afdc07338ac9",
+      "text_sha256": "2544a59cae7990ce0a9c92a3bf3d31778363d8bd05296166e2f873bd135ef891",
+      "spoken_sha256": "2544a59cae7990ce0a9c92a3bf3d31778363d8bd05296166e2f873bd135ef891"
+    },
+    {
+      "key": "gl-faces-t34",
+      "path": "assets/audio/games/gl-faces-t34.ogg",
+      "duration_seconds": 2.03,
+      "bytes": 14175,
+      "sha256": "75f4e5dd10f3e96ec1965b656f35ef0dea0f8914c429e863859a1ddf236546e9",
+      "text_sha256": "ef155a47fa2bcb1baf1b38ece9b0cd649ef03a66fb3dd4c3d25e57bbb2c5a620",
+      "spoken_sha256": "ef155a47fa2bcb1baf1b38ece9b0cd649ef03a66fb3dd4c3d25e57bbb2c5a620"
+    },
+    {
+      "key": "gl-faces-t35",
+      "path": "assets/audio/games/gl-faces-t35.ogg",
+      "duration_seconds": 1.58,
+      "bytes": 11654,
+      "sha256": "6971647ed3fc376cdc0bebf90c70f0bd51c8c887b170b6ca49825faf83bd2cc0",
+      "text_sha256": "7a117935d71d9847685359603a9b57ef96f6ee5613a1b8407f9fb164a4e9a017",
+      "spoken_sha256": "7a117935d71d9847685359603a9b57ef96f6ee5613a1b8407f9fb164a4e9a017"
+    },
+    {
+      "key": "gl-faces-t36",
+      "path": "assets/audio/games/gl-faces-t36.ogg",
+      "duration_seconds": 2.06,
+      "bytes": 14352,
+      "sha256": "ec1ce89d16c495e31015b87c45039e109f44dc8ea020033643b4f2a977c869dc",
+      "text_sha256": "e3419c61d0bf600b17fa7c9ea63eea32ffcceaf87b61c44c1abe3c7b0899e7c1",
+      "spoken_sha256": "e3419c61d0bf600b17fa7c9ea63eea32ffcceaf87b61c44c1abe3c7b0899e7c1"
+    },
+    {
+      "key": "gl-faces-t37",
+      "path": "assets/audio/games/gl-faces-t37.ogg",
+      "duration_seconds": 1.63,
+      "bytes": 11923,
+      "sha256": "c5c927e66e8686866d01cea180019b5adf0bb4f2ba8c2cd77ef41adc7ebd2585",
+      "text_sha256": "f1324e8a7393b465c64bb8924486601b1094617abb0ee62dc90021b461981410",
+      "spoken_sha256": "f1324e8a7393b465c64bb8924486601b1094617abb0ee62dc90021b461981410"
+    },
+    {
+      "key": "gl-faces-t38",
+      "path": "assets/audio/games/gl-faces-t38.ogg",
+      "duration_seconds": 2.43,
+      "bytes": 15886,
+      "sha256": "792cf77cfc8bba25c545e6c97ff4f8ddc0342e2a411651b1dd726322f9788cd9",
+      "text_sha256": "79371c2d8f44291b7115c861e8eaea4076a27f69356ccfa5f8059219ee9ea806",
+      "spoken_sha256": "79371c2d8f44291b7115c861e8eaea4076a27f69356ccfa5f8059219ee9ea806"
+    },
+    {
+      "key": "gl-faces-t39",
+      "path": "assets/audio/games/gl-faces-t39.ogg",
+      "duration_seconds": 1.79,
+      "bytes": 12679,
+      "sha256": "03fd7f75c2d0ed14eb9031665c21abd2d2332e13d82ee1e250b98e07ebb57ee0",
+      "text_sha256": "b54b710872b9e1b21c1ac3cee63fd7d843c1674bad9cdad892f7ed6ffba148de",
+      "spoken_sha256": "b54b710872b9e1b21c1ac3cee63fd7d843c1674bad9cdad892f7ed6ffba148de"
+    },
+    {
+      "key": "gl-faces-t40",
+      "path": "assets/audio/games/gl-faces-t40.ogg",
+      "duration_seconds": 2.19,
+      "bytes": 15081,
+      "sha256": "2fdb47590e1f11ee183b4c37600f2d33691d4f8ad865035bcdad25505ddd05c5",
+      "text_sha256": "a3a0a7a55fa85ad86ef9ed858265afb71f6c3d5b14bf364acb439dd7a0daf279",
+      "spoken_sha256": "a3a0a7a55fa85ad86ef9ed858265afb71f6c3d5b14bf364acb439dd7a0daf279"
+    },
+    {
+      "key": "gl-faces-t41",
+      "path": "assets/audio/games/gl-faces-t41.ogg",
+      "duration_seconds": 1.31,
+      "bytes": 10062,
+      "sha256": "544f2666792a1a35562c26fbcf20cface28c2b419e370605720659431b04abea",
+      "text_sha256": "da859a0338c008d4cbdb3811e536a24b4ee01a92644dc0ec65ee241e25c9b490",
+      "spoken_sha256": "da859a0338c008d4cbdb3811e536a24b4ee01a92644dc0ec65ee241e25c9b490"
+    },
+    {
+      "key": "gl-faces-t42",
+      "path": "assets/audio/games/gl-faces-t42.ogg",
+      "duration_seconds": 1.42,
+      "bytes": 10584,
+      "sha256": "943715c66ca35276673eea8f159657e747309d636be1c34b0a2010fd8f6e60a6",
+      "text_sha256": "deca5b4b4a15db575c7863e1b2d055af3de38a12163d9cbd4fd961a1e6db3a84",
+      "spoken_sha256": "deca5b4b4a15db575c7863e1b2d055af3de38a12163d9cbd4fd961a1e6db3a84"
+    },
+    {
+      "key": "gl-faces-t43",
+      "path": "assets/audio/games/gl-faces-t43.ogg",
+      "duration_seconds": 1.31,
+      "bytes": 10189,
+      "sha256": "11576109a1e59332945cd659a154649b5c97465cda03acf8ad74c20558622b02",
+      "text_sha256": "f62d79ce71c79acb0a9ea38e59babe4dff85558b6b632a7a63b93543e2f8e799",
+      "spoken_sha256": "f62d79ce71c79acb0a9ea38e59babe4dff85558b6b632a7a63b93543e2f8e799"
+    },
+    {
+      "key": "gl-faces-t44",
+      "path": "assets/audio/games/gl-faces-t44.ogg",
+      "duration_seconds": 1.33,
+      "bytes": 10023,
+      "sha256": "3e726a6d5b7f11465919461d20dc1fdbf97189f16f3f292a9d62bf2811553100",
+      "text_sha256": "c99d738c1574a93f947355418783450572b82bcbe04d91dafac043c25e18a54c",
+      "spoken_sha256": "c99d738c1574a93f947355418783450572b82bcbe04d91dafac043c25e18a54c"
+    },
+    {
+      "key": "gl-faces-t45",
+      "path": "assets/audio/games/gl-faces-t45.ogg",
+      "duration_seconds": 1.82,
+      "bytes": 12732,
+      "sha256": "8307aa556960fdbe27588347be68eb4752256cf86230f8011ee01ebda8eae48b",
+      "text_sha256": "b10bf32ff5e8fd2708caf312f91fec8e44d92aa21c840669a31c02b5205bbee0",
+      "spoken_sha256": "b10bf32ff5e8fd2708caf312f91fec8e44d92aa21c840669a31c02b5205bbee0"
+    },
+    {
+      "key": "gl-faces-t46",
+      "path": "assets/audio/games/gl-faces-t46.ogg",
+      "duration_seconds": 1.87,
+      "bytes": 12953,
+      "sha256": "52271c27784d2f3ef804c72ec1d4646ca5103baac93302eb46d5610040f7731f",
+      "text_sha256": "1af8369ee791adc8fc59b01f92a648ea8157dcc964ebe0d3983ebcbfbef7cd8d",
+      "spoken_sha256": "1af8369ee791adc8fc59b01f92a648ea8157dcc964ebe0d3983ebcbfbef7cd8d"
+    },
+    {
+      "key": "gl-faces-t47",
+      "path": "assets/audio/games/gl-faces-t47.ogg",
+      "duration_seconds": 1.01,
+      "bytes": 8309,
+      "sha256": "e72577505e14102422044eba4c3db6cd0e858c00767feecf43639dad66291263",
+      "text_sha256": "0fb93c08d3b70a32bdbb8299f35c3231bdc9ff0ac47f3481f9e869d808004765",
+      "spoken_sha256": "0fb93c08d3b70a32bdbb8299f35c3231bdc9ff0ac47f3481f9e869d808004765"
+    },
+    {
+      "key": "gl-faces-t48",
+      "path": "assets/audio/games/gl-faces-t48.ogg",
+      "duration_seconds": 1.17,
+      "bytes": 9645,
+      "sha256": "3ed3f5dd9e5391ee4e1c9016cbd025a30a9e20f715f8568f5492fe153cba86f5",
+      "text_sha256": "8988813489813bf270666f7d786afe3bd0c978807984e5eb1fd23f16ef7f1a9f",
+      "spoken_sha256": "8988813489813bf270666f7d786afe3bd0c978807984e5eb1fd23f16ef7f1a9f"
+    },
+    {
+      "key": "gl-cafe-t01",
+      "path": "assets/audio/games/gl-cafe-t01.ogg",
+      "duration_seconds": 1.73,
+      "bytes": 12734,
+      "sha256": "7d9a34d1a6e40d672d4a78a92cfd1e4bed13096bb502ea39386c419368e086e7",
+      "text_sha256": "7591b3757ecbedc50eb8b70890c5732d2ad29d89992452944fd297488b810c30",
+      "spoken_sha256": "7591b3757ecbedc50eb8b70890c5732d2ad29d89992452944fd297488b810c30"
+    },
+    {
+      "key": "gl-cafe-t02",
+      "path": "assets/audio/games/gl-cafe-t02.ogg",
+      "duration_seconds": 2.53,
+      "bytes": 16415,
+      "sha256": "cdf842ecb51afd1e1dd460101228e92a42f36b424c4c0f9d811c210a07a89ca6",
+      "text_sha256": "5b50cb4722eebb00ebb03cd1d0f7f9f98baccad93acc9f82ca0ef51a2bd372e9",
+      "spoken_sha256": "5b50cb4722eebb00ebb03cd1d0f7f9f98baccad93acc9f82ca0ef51a2bd372e9"
+    },
+    {
+      "key": "gl-cafe-t03",
+      "path": "assets/audio/games/gl-cafe-t03.ogg",
+      "duration_seconds": 1.82,
+      "bytes": 12982,
+      "sha256": "e15a031605fe6301e962e8e99ec188ee7558d564bd55298be64a2d9f94e2b575",
+      "text_sha256": "094043a84bb365f2f72c6d444bc660641010ef02eebcbcd65c3f0449d05d7ba9",
+      "spoken_sha256": "094043a84bb365f2f72c6d444bc660641010ef02eebcbcd65c3f0449d05d7ba9"
+    },
+    {
+      "key": "gl-cafe-t04",
+      "path": "assets/audio/games/gl-cafe-t04.ogg",
+      "duration_seconds": 2.18,
+      "bytes": 14870,
+      "sha256": "068e0d54064888cb81d6898ca1f5cae55d0f0437e67cb7ba8df20776a9e5efb3",
+      "text_sha256": "94cee676b75d5e442f71d72700a1024dd0dd3153ef05ffe042a2a1cbc4c7acc3",
+      "spoken_sha256": "94cee676b75d5e442f71d72700a1024dd0dd3153ef05ffe042a2a1cbc4c7acc3"
+    },
+    {
+      "key": "gl-cafe-t05",
+      "path": "assets/audio/games/gl-cafe-t05.ogg",
+      "duration_seconds": 1.47,
+      "bytes": 11694,
+      "sha256": "f881f0995084f43c53e15afcbc5c835fd36f1934bf523ce8adbdfc555eb88e49",
+      "text_sha256": "b23d0aa972b59a21c6523111baaeee99cbd4e3693f2a43c1dfd9f500b642a2ca",
+      "spoken_sha256": "b23d0aa972b59a21c6523111baaeee99cbd4e3693f2a43c1dfd9f500b642a2ca"
+    },
+    {
+      "key": "gl-cafe-t06",
+      "path": "assets/audio/games/gl-cafe-t06.ogg",
+      "duration_seconds": 1.5,
+      "bytes": 11732,
+      "sha256": "f8ec69089d20d73712f24cf9bc8a62cd4a55c00dcf173bdc978e01fcd796c6c1",
+      "text_sha256": "891677775bf3ad11f3ff5b6510fecb001cb885996774bcaa622429607a5a0fd4",
+      "spoken_sha256": "891677775bf3ad11f3ff5b6510fecb001cb885996774bcaa622429607a5a0fd4"
+    },
+    {
+      "key": "gl-cafe-t07",
+      "path": "assets/audio/games/gl-cafe-t07.ogg",
+      "duration_seconds": 1.66,
+      "bytes": 12324,
+      "sha256": "73cddfc0f8487888d3ab8d0070a0537245ec298e15107620d6eab24a6fdb5c9f",
+      "text_sha256": "3a88d9c4544a94258892a059d2db90b07538c1194e762e6cbe8b2e4a5615713d",
+      "spoken_sha256": "3a88d9c4544a94258892a059d2db90b07538c1194e762e6cbe8b2e4a5615713d"
+    },
+    {
+      "key": "gl-cafe-t08",
+      "path": "assets/audio/games/gl-cafe-t08.ogg",
+      "duration_seconds": 1.82,
+      "bytes": 13348,
+      "sha256": "2e29ec900c5e193e496f40f8a0e56659bdf9e4263b836be785ab77fce5b90045",
+      "text_sha256": "5dd583a9c0b3859f583bc036447ebf1458bda699c8b35d6b4ab107d7a39a7789",
+      "spoken_sha256": "5dd583a9c0b3859f583bc036447ebf1458bda699c8b35d6b4ab107d7a39a7789"
+    },
+    {
+      "key": "gl-cafe-t09",
+      "path": "assets/audio/games/gl-cafe-t09.ogg",
+      "duration_seconds": 2.69,
+      "bytes": 17392,
+      "sha256": "2d32988a2c5b6147812d7e1f49e4e20ad031f9cf041626ad080c881e59e29871",
+      "text_sha256": "0d45ed61a64fa4c8f152a91cc51d52b3d1fc9588ae38cebb6b9b5c81646b40f7",
+      "spoken_sha256": "0d45ed61a64fa4c8f152a91cc51d52b3d1fc9588ae38cebb6b9b5c81646b40f7"
+    },
+    {
+      "key": "gl-cafe-t10",
+      "path": "assets/audio/games/gl-cafe-t10.ogg",
+      "duration_seconds": 1.62,
+      "bytes": 12212,
+      "sha256": "27441bb156643ae96b48a25f48bd0bafdf3a7c62d529d36fb0173cd4ad60c0f5",
+      "text_sha256": "9810264e221e126179df18f54faa340fc1e7276ab082890420ddb3e072d1c997",
+      "spoken_sha256": "9810264e221e126179df18f54faa340fc1e7276ab082890420ddb3e072d1c997"
+    },
+    {
+      "key": "gl-cafe-t11",
+      "path": "assets/audio/games/gl-cafe-t11.ogg",
+      "duration_seconds": 2.88,
+      "bytes": 17817,
+      "sha256": "c5bb218e990952864b6d318538b5467f69a1f83fe82c32f8ac9b1d6332225429",
+      "text_sha256": "38d223c5f1dd26e20f363424a24f55addf1d997e4f46ece56030a5a8bf66d3e5",
+      "spoken_sha256": "38d223c5f1dd26e20f363424a24f55addf1d997e4f46ece56030a5a8bf66d3e5"
+    },
+    {
+      "key": "gl-cafe-t12",
+      "path": "assets/audio/games/gl-cafe-t12.ogg",
+      "duration_seconds": 1.73,
+      "bytes": 12225,
+      "sha256": "8ba118d4f00fe57740d732f79620f94b06f13246c9b328f2764d9320c7575481",
+      "text_sha256": "af08552339060ada75ab387cdd4a9eba64c30c853b3e4adf13c3bd4003fc138a",
+      "spoken_sha256": "af08552339060ada75ab387cdd4a9eba64c30c853b3e4adf13c3bd4003fc138a"
+    },
+    {
+      "key": "gl-cafe-t13",
+      "path": "assets/audio/games/gl-cafe-t13.ogg",
+      "duration_seconds": 2.37,
+      "bytes": 16151,
+      "sha256": "6b1e0b30ed3b6d8fb3bff9a7b81b924a1857c241ca5f043c98f79780cf65c6ce",
+      "text_sha256": "8000ec222e85a60b8e91f6dfbe1c69cd92d1da429954fdbb2b9206a47bbb9474",
+      "spoken_sha256": "8000ec222e85a60b8e91f6dfbe1c69cd92d1da429954fdbb2b9206a47bbb9474"
+    },
+    {
+      "key": "gl-cafe-t14",
+      "path": "assets/audio/games/gl-cafe-t14.ogg",
+      "duration_seconds": 1.71,
+      "bytes": 12119,
+      "sha256": "23501f72e95e8121d137a07a4a6d2eef1f4909f621032151f237c80226876839",
+      "text_sha256": "f002103d85c46461c4c01f4342a93a7ea0c73a8064eb8ca577bef24a8644a9cf",
+      "spoken_sha256": "f002103d85c46461c4c01f4342a93a7ea0c73a8064eb8ca577bef24a8644a9cf"
+    },
+    {
+      "key": "gl-cafe-t15",
+      "path": "assets/audio/games/gl-cafe-t15.ogg",
+      "duration_seconds": 1.71,
+      "bytes": 12232,
+      "sha256": "2a8a8e039cf8cd747da1d461811271be34a9f311214a2dc97c3bc8c6087cf3fb",
+      "text_sha256": "d51138d41af25b5ce7a332bf1f8f2a6ea459c1e7ac25a4e7250ccd08d6d1044b",
+      "spoken_sha256": "d51138d41af25b5ce7a332bf1f8f2a6ea459c1e7ac25a4e7250ccd08d6d1044b"
+    },
+    {
+      "key": "gl-cafe-t16",
+      "path": "assets/audio/games/gl-cafe-t16.ogg",
+      "duration_seconds": 1.82,
+      "bytes": 13007,
+      "sha256": "f06e35ae16e3c8aee32f08b3ba316e9e1714b032f2f68e8fe92344f7f5d3c474",
+      "text_sha256": "eda43167e75da456242a04cf018d5c4d5d730a452df3747dbdacde5e7816cf65",
+      "spoken_sha256": "eda43167e75da456242a04cf018d5c4d5d730a452df3747dbdacde5e7816cf65"
+    },
+    {
+      "key": "gl-cafe-t17",
+      "path": "assets/audio/games/gl-cafe-t17.ogg",
+      "duration_seconds": 1.87,
+      "bytes": 13536,
+      "sha256": "c23ddcd39795516c0c5f08dabd1c40a5f79f8499d9caa71c58016d3fc94e9bba",
+      "text_sha256": "96dccbb589776683f5efeff811451f5ede072a4656c11825628817436aef8b24",
+      "spoken_sha256": "96dccbb589776683f5efeff811451f5ede072a4656c11825628817436aef8b24"
+    },
+    {
+      "key": "gl-cafe-t18",
+      "path": "assets/audio/games/gl-cafe-t18.ogg",
+      "duration_seconds": 2.53,
+      "bytes": 16543,
+      "sha256": "3cb5226a4778b9fa56bd46e40749d1d7c12ec9366dbffa292f3340d61cdfa78b",
+      "text_sha256": "cf5398c0049ed4f45298fb6f1342718bc1704ed64802992abb8e70c76d4e9af5",
+      "spoken_sha256": "cf5398c0049ed4f45298fb6f1342718bc1704ed64802992abb8e70c76d4e9af5"
+    },
+    {
+      "key": "gl-cafe-t19",
+      "path": "assets/audio/games/gl-cafe-t19.ogg",
+      "duration_seconds": 1.65,
+      "bytes": 12252,
+      "sha256": "f9d73f6ac836647765d840e87a175982a1a5930953f511902280dde17a1ace46",
+      "text_sha256": "de9c2a7df2bfcc4329eec4852ec56d6e3f2415cd16a33fd0daad8715bb5ba1e9",
+      "spoken_sha256": "de9c2a7df2bfcc4329eec4852ec56d6e3f2415cd16a33fd0daad8715bb5ba1e9"
+    },
+    {
+      "key": "gl-cafe-t20",
+      "path": "assets/audio/games/gl-cafe-t20.ogg",
+      "duration_seconds": 2.53,
+      "bytes": 16518,
+      "sha256": "271fddf4bde56222d7fe59d747eab014a171f325792087fbc74296583978c540",
+      "text_sha256": "c3bf7c98a0cb6e45e2ffe78a3a00251a02532f340a71bd5032e5f6c6c5ef718d",
+      "spoken_sha256": "c3bf7c98a0cb6e45e2ffe78a3a00251a02532f340a71bd5032e5f6c6c5ef718d"
+    },
+    {
+      "key": "gl-cafe-t21",
+      "path": "assets/audio/games/gl-cafe-t21.ogg",
+      "duration_seconds": 1.73,
+      "bytes": 12881,
+      "sha256": "a449161be56ad05356bd871ebaa8d37d67127452fe324a356ff4c18dc73e4af7",
+      "text_sha256": "60515a0d4154377087d03c8c7f087f0f2a5a559cfde59ec85a44b801b20b10db",
+      "spoken_sha256": "60515a0d4154377087d03c8c7f087f0f2a5a559cfde59ec85a44b801b20b10db"
+    },
+    {
+      "key": "gl-cafe-t22",
+      "path": "assets/audio/games/gl-cafe-t22.ogg",
+      "duration_seconds": 2.59,
+      "bytes": 16785,
+      "sha256": "f0bbd1e244aa9c27b3cb6da6e6250e8c96073197bc96ffab5a819d44e43f1555",
+      "text_sha256": "db3a157d9b09529e86db6d4937453c208b35ef29ef4aaef454ba3fdd8252daea",
+      "spoken_sha256": "db3a157d9b09529e86db6d4937453c208b35ef29ef4aaef454ba3fdd8252daea"
+    },
+    {
+      "key": "gl-cafe-t23",
+      "path": "assets/audio/games/gl-cafe-t23.ogg",
+      "duration_seconds": 1.86,
+      "bytes": 13433,
+      "sha256": "7471aab0b5042c9a5b351e6b7e0ef6638a26097dd14c41fb6d09ce9b92c657da",
+      "text_sha256": "a1fa654a692e776d250cf52b047eb3ee4fdc1cecd432f18ed9cbbb23741006b5",
+      "spoken_sha256": "a1fa654a692e776d250cf52b047eb3ee4fdc1cecd432f18ed9cbbb23741006b5"
+    },
+    {
+      "key": "gl-cafe-t24",
+      "path": "assets/audio/games/gl-cafe-t24.ogg",
+      "duration_seconds": 1.62,
+      "bytes": 12399,
+      "sha256": "79eaee0d234b2030b807cdb5755e14ddf2f840da7be253f45003f8cfe40adc2a",
+      "text_sha256": "a23b465e7b8dc9674de44aa9c556fcb6071161b29b3c3a42acd201e6e33f8d04",
+      "spoken_sha256": "a23b465e7b8dc9674de44aa9c556fcb6071161b29b3c3a42acd201e6e33f8d04"
+    },
+    {
+      "key": "gl-cafe-t25",
+      "path": "assets/audio/games/gl-cafe-t25.ogg",
+      "duration_seconds": 1.86,
+      "bytes": 13481,
+      "sha256": "be2e8874f5ca2461048548792ad3782cb540b418e25cd579f18b1c8d6292ff40",
+      "text_sha256": "5e442e8532d95493b5f45159d99230b727ff9040512c903ceae27580f3a8fb87",
+      "spoken_sha256": "5e442e8532d95493b5f45159d99230b727ff9040512c903ceae27580f3a8fb87"
+    },
+    {
+      "key": "gl-cafe-t26",
+      "path": "assets/audio/games/gl-cafe-t26.ogg",
+      "duration_seconds": 1.89,
+      "bytes": 13150,
+      "sha256": "696c55a6fe106f87e0022125e1f4ef7f2ac82d57076c62d726c2f26f87ebadf5",
+      "text_sha256": "b11563c1cc37d956a83844d7141494957d1c9780ed73b14367852d911fc2e19f",
+      "spoken_sha256": "b11563c1cc37d956a83844d7141494957d1c9780ed73b14367852d911fc2e19f"
+    },
+    {
+      "key": "gl-cafe-t27",
+      "path": "assets/audio/games/gl-cafe-t27.ogg",
+      "duration_seconds": 2.94,
+      "bytes": 17811,
+      "sha256": "d86d0e8ec5ea08f0e6026e728e05055f879d4382a5b0d045879b32d0cd59c91a",
+      "text_sha256": "5374d662e93e965ecec3a54fb0df4fc663ff422799268002c4063c5ee7a9e6b8",
+      "spoken_sha256": "5374d662e93e965ecec3a54fb0df4fc663ff422799268002c4063c5ee7a9e6b8"
+    },
+    {
+      "key": "gl-cafe-t28",
+      "path": "assets/audio/games/gl-cafe-t28.ogg",
+      "duration_seconds": 1.7,
+      "bytes": 12742,
+      "sha256": "47af4094942863b128f4b3b50709ae1bb427158285f0f1d8505d6e6e87e39f88",
+      "text_sha256": "f5bcdbbfd5529fedacc8e727827beee6d98d4d03aa949c1fbfb6ad1913771df4",
+      "spoken_sha256": "f5bcdbbfd5529fedacc8e727827beee6d98d4d03aa949c1fbfb6ad1913771df4"
+    },
+    {
+      "key": "gl-cafe-t29",
+      "path": "assets/audio/games/gl-cafe-t29.ogg",
+      "duration_seconds": 2.56,
+      "bytes": 16556,
+      "sha256": "3a677f4885f5a5482f1babc6802691440b2cfd42e22dd79d68c3cf4e3a15bf49",
+      "text_sha256": "4de201d8dc710211a5da1d5da07027793075d184bbad442681356725e2db524b",
+      "spoken_sha256": "4de201d8dc710211a5da1d5da07027793075d184bbad442681356725e2db524b"
+    },
+    {
+      "key": "gl-cafe-t30",
+      "path": "assets/audio/games/gl-cafe-t30.ogg",
+      "duration_seconds": 1.81,
+      "bytes": 12824,
+      "sha256": "b82cbd4a6c3eb9e5701552490b404e2fc5fb2bf73a938bd301a511f1ede9bbcd",
+      "text_sha256": "e2665e91ef49ef60ace0a8a2d8791240096c02d289dc4f2220cfbdd4305582e1",
+      "spoken_sha256": "e2665e91ef49ef60ace0a8a2d8791240096c02d289dc4f2220cfbdd4305582e1"
+    },
+    {
+      "key": "gl-cafe-t31",
+      "path": "assets/audio/games/gl-cafe-t31.ogg",
+      "duration_seconds": 2.78,
+      "bytes": 17767,
+      "sha256": "c373448e8408fbf47d66e2ab180c6206b1e7f3b0539ca2094eba65518ade2ee1",
+      "text_sha256": "fbf454a4c0fdc600bd1171a13c42e18137ade42fdaa34dd1436c949a082d2c90",
+      "spoken_sha256": "fbf454a4c0fdc600bd1171a13c42e18137ade42fdaa34dd1436c949a082d2c90"
+    },
+    {
+      "key": "gl-cafe-t32",
+      "path": "assets/audio/games/gl-cafe-t32.ogg",
+      "duration_seconds": 1.98,
+      "bytes": 14071,
+      "sha256": "da7de9dc99e247a8be5762d4fd020a26dab323094f3e2b93fc4706e8bba4dcf6",
+      "text_sha256": "a11cc34ce6530bdae4a9b2c0f5f1634ec28c7fcd30522d7fd53bc4133e51098c",
+      "spoken_sha256": "a11cc34ce6530bdae4a9b2c0f5f1634ec28c7fcd30522d7fd53bc4133e51098c"
+    },
+    {
+      "key": "gl-cafe-t33",
+      "path": "assets/audio/games/gl-cafe-t33.ogg",
+      "duration_seconds": 1.92,
+      "bytes": 13544,
+      "sha256": "42ce4f26c755652727ef1c5210dede1c8696f1813cecafaec9b912b970d2b911",
+      "text_sha256": "64490bdf264d6bf25c717058e0dca199bf41a79b61bd33b5ccacbcae98a22b86",
+      "spoken_sha256": "64490bdf264d6bf25c717058e0dca199bf41a79b61bd33b5ccacbcae98a22b86"
+    },
+    {
+      "key": "gl-cafe-t34",
+      "path": "assets/audio/games/gl-cafe-t34.ogg",
+      "duration_seconds": 2.06,
+      "bytes": 13927,
+      "sha256": "8b89f3e524488c40f809c5895ae661392d72d04d8d81b2aced8b1c03a413dfd2",
+      "text_sha256": "c9b9a4249edea6b1925a1620d7ca6e995bf155c308021a55d5d302b2188ba4d5",
+      "spoken_sha256": "c9b9a4249edea6b1925a1620d7ca6e995bf155c308021a55d5d302b2188ba4d5"
+    },
+    {
+      "key": "gl-cafe-t35",
+      "path": "assets/audio/games/gl-cafe-t35.ogg",
+      "duration_seconds": 1.78,
+      "bytes": 13062,
+      "sha256": "ea12c6b1a8ba5fb67af51167ba18406dee23fb987582796f2c7db064de3b4ca4",
+      "text_sha256": "df399042e09f6f58cb6a146030dd0aa7d6816ae95fe8729c24b6ff02f93dcaef",
+      "spoken_sha256": "df399042e09f6f58cb6a146030dd0aa7d6816ae95fe8729c24b6ff02f93dcaef"
+    },
+    {
+      "key": "gl-cafe-t36",
+      "path": "assets/audio/games/gl-cafe-t36.ogg",
+      "duration_seconds": 2.64,
+      "bytes": 16579,
+      "sha256": "5e2a03de59910bd3956027372723274c4f894828e60e970964b938891a321328",
+      "text_sha256": "11b7f265a537c2c3edb6b0ee02ad758c52aa6e51a6b2fc8c211b318b169f4270",
+      "spoken_sha256": "11b7f265a537c2c3edb6b0ee02ad758c52aa6e51a6b2fc8c211b318b169f4270"
     },
     {
       "key": "gc-f1-t01",
