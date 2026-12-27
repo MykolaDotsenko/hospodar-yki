@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-27",
+  "purpose": "Short passages of a video about an organic strawberry farm, for LEARN listening (learning/exercises/b1/audio-long/human-talk-v1.json). Not an exam recording.",
+  "work": "Hartikainen P. (2010) - Kokemuksia luomumansikkatilalta (video)",
+  "speakers": "Pentti Hartikainen",
+  "publisher": "Helsingin yliopisto, Ruralia-instituutti",
+  "source_page": "https://aoe.fi/#/materiaali/1315",
+  "source_files": [
+    {
+      "file": "https://aoe.fi/api/v1/download/file/hartikainenmansikkatilalla2kokemuksia-1613558803100.mp4",
+      "sha256": "1c1de11d2d5d0317340c4c8d622a8eef55d41497ef4c55754d68cc4cb51e60d9",
+      "bytes": 386229885
+    }
+  ],
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "speaker_note": "One speaker, named in the title of the material.",
+  "changes": "The passages are cut out of the publisher's recording, mixed to one channel, brought to one loudness with a 40 ms fade at each end and saved as MP3 (96 kb/s). The captions are new: the words come from three independent speech recognisers, and each word was scored against the sound. Fillers (niinku, tota), repetitions and false starts are left out; colloquial forms are kept as they are said. The passages and the captions are shared under the same licence, CC BY-SA 4.0.",
+  "about_uk": "ферма, де вирощують полуниці",
+  "voice_uk": "жива розповідь, розмовна мова східної Фінляндії",
+  "credit_uk": "Розповідає Pentti Hartikainen. Уривок із відео «Kokemuksia luomumansikkatilalta» (2010), Helsingin yliopisto, Ruralia-instituutti",
+  "captions_note_uk": "Видавець не дав тексту розмови. Його склали з трьох програм розпізнавання, а кожне слово автоматично звірили зі звуком; на слух текст ніхто не звіряв. Розмовні форми залишено, а повтори й слова-заповнювачі (niinku, tota) пропущено.",
+  "checked_by_ear": false,
+  "total_seconds": 293.78,
+  "total_bytes": 3527425,
+  "items": [
+    {
+      "id": "perunasta-apua",
+      "title_fi": "Outo keino",
+      "path": "assets/audio/human/hartikainen-mansikkatila/perunasta-apua.mp3",
+      "captions_path": "assets/audio/human/hartikainen-mansikkatila/perunasta-apua.fi.vtt",
+      "start_seconds": 403.92,
+      "end_seconds": 469.66,
+      "duration_seconds": 65.78,
+      "gain_db": 4.5,
+      "bytes": 789674,
+      "sha256": "5e99a0dfdbfb80863c81c8e60e4084247fe3fb09e933c15ec2a390e736669293"
+    },
+    {
+      "id": "vuokramehilaiset",
+      "title_fi": "Mehiläiset pellon reunassa",
+      "path": "assets/audio/human/hartikainen-mansikkatila/vuokramehilaiset.mp3",
+      "captions_path": "assets/audio/human/hartikainen-mansikkatila/vuokramehilaiset.fi.vtt",
+      "start_seconds": 860.72,
+      "end_seconds": 904.16,
+      "duration_seconds": 43.47,
+      "gain_db": 4.4,
+      "bytes": 521971,
+      "sha256": "88a62eeaff33ce2977a30af09c77fd266a643e6549beebaad84004ab284c5dea"
+    },
+    {
+      "id": "vanhat-laatikot",
+      "title_fi": "Vanhat marjalaatikot",
+      "path": "assets/audio/human/hartikainen-mansikkatila/vanhat-laatikot.mp3",
+      "captions_path": "assets/audio/human/hartikainen-mansikkatila/vanhat-laatikot.fi.vtt",
+      "start_seconds": 1513.12,
+      "end_seconds": 1549.86,
+      "duration_seconds": 36.78,
+      "gain_db": 1.7,
+      "bytes": 441723,
+      "sha256": "cc3220a28724113ea3b00bb44d157afce461f36ec324f4286a3a5a5d5020fbd2"
+    },
+    {
+      "id": "kori-kiertaa",
+      "title_fi": "Vanhat asiakkaat",
+      "path": "assets/audio/human/hartikainen-mansikkatila/kori-kiertaa.mp3",
+      "captions_path": "assets/audio/human/hartikainen-mansikkatila/kori-kiertaa.fi.vtt",
+      "start_seconds": 1550.66,
+      "end_seconds": 1590.58,
+      "duration_seconds": 39.97,
+      "gain_db": 5.1,
+      "bytes": 479966,
+      "sha256": "01224e6f0ac5893136c2481d802cec2dba40c568f29e00f0955b7f1be1b447f0"
+    },
+    {
+      "id": "mansikat-katolla",
+      "title_fi": "Kuivatut marjat",
+      "path": "assets/audio/human/hartikainen-mansikkatila/mansikat-katolla.mp3",
+      "captions_path": "assets/audio/human/hartikainen-mansikkatila/mansikat-katolla.fi.vtt",
+      "start_seconds": 1614.26,
+      "end_seconds": 1664.08,
+      "duration_seconds": 49.87,
+      "gain_db": 0.6,
+      "bytes": 598771,
+      "sha256": "e3c4fce044342fba7a6aa3271e61730219eccd256ca8072e9045beac047f6468"
+    },
+    {
+      "id": "mansikkakaramelli",
+      "title_fi": "Mitä marjoista tulee",
+      "path": "assets/audio/human/hartikainen-mansikkatila/mansikkakaramelli.mp3",
+      "captions_path": "assets/audio/human/hartikainen-mansikkatila/mansikkakaramelli.fi.vtt",
+      "start_seconds": 1685.7,
+      "end_seconds": 1743.58,
+      "duration_seconds": 57.91,
+      "gain_db": 2.6,
+      "bytes": 695320,
+      "sha256": "0b40d33e471e1ac904cf4d76effd84cb2e53d51dcfb6d63c61829d6a190d1ff3"
+    }
+  ]
+}

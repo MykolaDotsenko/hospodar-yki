@@ -17,19 +17,25 @@ import selling from "../../../../assets/audio/human/peuhkuri-myynti/manifest.jso
 import nature from "../../../../assets/audio/human/pajari-ymparisto/manifest.json";
 import plain from "../../../../assets/audio/human/airaksinen-selkokieli/manifest.json";
 import helping from "../../../../assets/audio/human/jatkotoimenpiteet/manifest.json";
+import mosque from "../../../../assets/audio/human/moskeija-vierailu/manifest.json";
+import church from "../../../../assets/audio/human/kirkko-vierailu/manifest.json";
+import bakery from "../../../../assets/audio/human/leipomo-maatilalla/manifest.json";
+import farmer from "../../../../assets/audio/human/muhonen-viljelija/manifest.json";
+import berries from "../../../../assets/audio/human/hartikainen-mansikkatila/manifest.json";
+import access from "../../../../assets/audio/human/saavutettava-opetus/manifest.json";
 import { courseUnits } from "./course.ts";
 import { creditFor, cuesFor, glossesFor, lineCaptions, listeningLessons, liveVoiceOf, mediaFor, sceneOf, talkLessons } from "./listening.ts";
 import { skillRetentionBank } from "./skillRetention.ts";
 
-const sources = [lecturers, digital, mattila, maths, business, fears, speech, skills, hobby, children, travel, selling, nature, plain, helping];
+const sources = [lecturers, digital, mattila, maths, business, fears, speech, skills, hobby, children, travel, selling, nature, plain, helping, mosque, church, bakery, farmer, berries, access];
 const sourceOf = (path: string) => sources.find(m => m.items.some(i => i.path === path))!;
-/** «tota asiaa» is the pronoun (tuota asiaa); «tota» alone is a filler. */
-const FILLER = /(?<!\p{L})(niinkun?|tota(?! (asiaa|tekstin|puolta)))(?!\p{L})/iu;
+/** «tota asiaa» is the pronoun (tuota asiaa) and «niinku pappi» means "like a priest"; alone both are fillers. */
+const FILLER = /(?<!\p{L})(niinkun?(?! pappi)|tota(?! (asiaa|tekstin|puolta|seinää)))(?!\p{L})/iu;
 const said = (term: string, text: string) => new RegExp(`(?<!\\p{L})${term}(?!\\p{L})`, "iu").test(text);
 
 describe("real conversations: real people, an ordinary speaking rate, an open licence", () => {
-  it("every saved passage of the fifteen recordings is a listening lesson with captions, the credit, licence and page of its own recording; the screen says that nobody checked the text by ear; none is exam or delayed-check material", () => {
-    expect(sources.map(m => m.items.length)).toEqual([15, 6, 10, 6, 5, 3, 8, 6, 4, 2, 3, 9, 3, 4, 5]);
+  it("every saved passage of the twenty-one recordings is a listening lesson with captions, the credit, licence and page of its own recording; the screen says that nobody checked the text by ear; none is exam or delayed-check material", () => {
+    expect(sources.map(m => m.items.length)).toEqual([15, 6, 10, 6, 5, 3, 8, 6, 4, 2, 3, 9, 3, 4, 5, 5, 2, 5, 3, 6, 8]);
     expect(talkLessons.map(l => l.path).sort()).toEqual(sources.flatMap(m => m.items.map(i => i.path)).sort());
     const held = JSON.stringify([exam, skillRetentionBank.listening]);                   // fast talk would make a later check harder than the earlier one
     for (const l of talkLessons) {
@@ -101,11 +107,11 @@ describe("real conversations: real people, an ordinary speaking rate, an open li
     expect(listeningView(run([...heard, { type: "REQUEST_SUPPORT", kind: "transcript" }]), l)).toMatchObject({ showTranscript: true, independent: false });
   });
 
-  it("the course by themes gives a passage at its own level: nineteen units listen to one, each passage once", () => {
+  it("the course by themes gives a passage at its own level: twenty units listen to one, each passage once", () => {
     const stage: Record<string, string> = { B1: "b1", "B1+": "b1plus", "B2.1": "b21" };
     const used = courseUnits.flatMap(u => u.steps.flatMap(s => s.tasks.map(t => ({ u, l: talkLessons.find(l => l.id === t.id) }))).filter(x => x.l));
-    expect(used).toHaveLength(19);
-    expect(new Set(used.map(x => x.l!.id)).size).toBe(19);
+    expect(used).toHaveLength(20);
+    expect(new Set(used.map(x => x.l!.id)).size).toBe(20);
     for (const { u, l } of used) expect(u.stage, `${u.id}: ${l!.id}`).toBe(stage[l!.level_target]);
   });
 });

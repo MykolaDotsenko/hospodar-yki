@@ -73,6 +73,12 @@ on:
       - assets/audio/human/pajari-ymparisto/**
       - assets/audio/human/airaksinen-selkokieli/**
       - assets/audio/human/jatkotoimenpiteet/**
+      - assets/audio/human/moskeija-vierailu/**
+      - assets/audio/human/kirkko-vierailu/**
+      - assets/audio/human/leipomo-maatilalla/**
+      - assets/audio/human/muhonen-viljelija/**
+      - assets/audio/human/hartikainen-mansikkatila/**
+      - assets/audio/human/saavutettava-opetus/**
       - learning/exercises/b1/audio-long/human-talk-v1.json
       - assets/audio/human/nopea-puhe/**
       - assets/audio/human/asenne/**
@@ -163,6 +169,12 @@ on:
       - assets/audio/human/pajari-ymparisto/**
       - assets/audio/human/airaksinen-selkokieli/**
       - assets/audio/human/jatkotoimenpiteet/**
+      - assets/audio/human/moskeija-vierailu/**
+      - assets/audio/human/kirkko-vierailu/**
+      - assets/audio/human/leipomo-maatilalla/**
+      - assets/audio/human/muhonen-viljelija/**
+      - assets/audio/human/hartikainen-mansikkatila/**
+      - assets/audio/human/saavutettava-opetus/**
       - learning/exercises/b1/audio-long/human-talk-v1.json
       - assets/audio/human/nopea-puhe/**
       - assets/audio/human/asenne/**

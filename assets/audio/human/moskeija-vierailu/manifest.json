@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-27",
+  "purpose": "Short passages of a video visit to a mosque made for children, for LEARN listening (learning/exercises/b1/audio-long/human-talk-v1.json). Not an exam recording.",
+  "work": "Mosque Adventure (video in Finnish)",
+  "speakers": "Mina, imam Abbas, children who ask questions",
+  "publisher": "Helsingin yliopisto",
+  "source_page": "https://aoe.fi/#/materiaali/4189",
+  "source_files": [
+    {
+      "file": "https://aoe.fi/api/v1/download/file/2021moskeijaseikkailumedium41715160036860en2-1727440703691.mp4",
+      "sha256": "f04465fe80b026c0a8cb364f59abe93cbb518f66a1a116612041572f2813dfd1",
+      "bytes": 807019502
+    }
+  ],
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "speaker_note": "The speakers say their first names in the recording; the children are not named.",
+  "changes": "The passages are cut out of the publisher's recording, mixed to one channel, brought to one loudness with a 40 ms fade at each end and saved as MP3 (96 kb/s). The captions are new: the words come from three independent speech recognisers, and each word was scored against the sound. Fillers (niinku, tota), repetitions and false starts are left out; colloquial forms are kept as they are said. The passages and the captions are shared under the same licence, CC BY-SA 4.0.",
+  "about_uk": "перша зустріч із мечеттю",
+  "voice_uk": "жива розмова з дітьми, розмовна мова, спокійний темп",
+  "credit_uk": "Розповідають Mina й Abbas, питають діти. Уривок із відео «Mosque Adventure», Helsingin yliopisto",
+  "captions_note_uk": "Видавець не дав тексту розмови. Його склали з трьох програм розпізнавання, а кожне слово автоматично звірили зі звуком; на слух текст ніхто не звіряв. Розмовні форми залишено, а повтори й слова-заповнювачі (niinku, tota) пропущено.",
+  "checked_by_ear": false,
+  "total_seconds": 204.95,
+  "total_bytes": 2461271,
+  "items": [
+    {
+      "id": "tervetuloa-moskeijaan",
+      "title_fi": "Tervetuloa!",
+      "path": "assets/audio/human/moskeija-vierailu/tervetuloa-moskeijaan.mp3",
+      "captions_path": "assets/audio/human/moskeija-vierailu/tervetuloa-moskeijaan.fi.vtt",
+      "start_seconds": 125.3,
+      "end_seconds": 171.1,
+      "duration_seconds": 45.84,
+      "gain_db": 9.8,
+      "bytes": 550497,
+      "sha256": "9b411a2951a4340b199fd1372458bf20ff60077637e9dd68daf1dfe73cead209"
+    },
+    {
+      "id": "oma-matto",
+      "title_fi": "Matto pussissa",
+      "path": "assets/audio/human/moskeija-vierailu/oma-matto.mp3",
+      "captions_path": "assets/audio/human/moskeija-vierailu/oma-matto.fi.vtt",
+      "start_seconds": 385.32,
+      "end_seconds": 426.04,
+      "duration_seconds": 40.75,
+      "gain_db": 3.7,
+      "bytes": 489370,
+      "sha256": "675e40395d3dbd792a68d5287b40d85dc660e0e801aebb3646466fb55d7f281f"
+    },
+    {
+      "id": "mihin-suuntaan",
+      "title_fi": "Mihin suuntaan?",
+      "path": "assets/audio/human/moskeija-vierailu/mihin-suuntaan.mp3",
+      "captions_path": "assets/audio/human/moskeija-vierailu/mihin-suuntaan.fi.vtt",
+      "start_seconds": 587.42,
+      "end_seconds": 645.76,
+      "duration_seconds": 58.38,
+      "gain_db": 3.2,
+      "bytes": 700962,
+      "sha256": "2c6bbc13a9f159380f2a43c3d67d02f413df82ef9c7b844cf94ab7b9adb6ef15"
+    },
+    {
+      "id": "korkea-tuoli",
+      "title_fi": "Erikoinen tuoli",
+      "path": "assets/audio/human/moskeija-vierailu/korkea-tuoli.mp3",
+      "captions_path": "assets/audio/human/moskeija-vierailu/korkea-tuoli.fi.vtt",
+      "start_seconds": 941.36,
+      "end_seconds": 960.52,
+      "duration_seconds": 19.2,
+      "gain_db": 4.8,
+      "bytes": 230758,
+      "sha256": "8af73a5c74a44737e41c733c6b452fca980aff4f6a17523fefed2c24fab3693e"
+    },
+    {
+      "id": "kaksi-ovea",
+      "title_fi": "Kysymys tiloista",
+      "path": "assets/audio/human/moskeija-vierailu/kaksi-ovea.mp3",
+      "captions_path": "assets/audio/human/moskeija-vierailu/kaksi-ovea.fi.vtt",
+      "start_seconds": 1307.68,
+      "end_seconds": 1348.42,
+      "duration_seconds": 40.78,
+      "gain_db": 3.1,
+      "bytes": 489684,
+      "sha256": "f1a3b0be57266a9c007345efe314f9fb66d5ff29cccca4889de6cf44ec8323e2"
+    }
+  ]
+}

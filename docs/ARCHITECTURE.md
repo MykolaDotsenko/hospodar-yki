@@ -1714,3 +1714,11 @@ Source: [research/yki №29](../research/yki/29-what-the-digital-yki-test-looks-
 - **«Поле слів».** `fieldBeds` groups words by the real step of their card. Only a review moves a word; days away change nothing. Six plant shapes with counts in words (`ui/WordField.tsx`).
 - **Recordings.** 84 more sentences in `assets/audio/games/`, one labelled synthetic voice. A recogniser heard them; nobody listened by ear.
 - **Checks.** `packages/domain/test/{crossword,gameFaces,gameCafe,wordField}.test.ts`, `apps/web/src/content/games.test.ts`, `e2e/games.spec.ts`, `e2e/crossword.spec.ts`; editor round `2026-12-27-ihmiset`. Evidence and limits: `research/gameplay/04-games-with-own-words-2026-12.md`. The effect on Finnish is not measured.
+
+## 27.12.2026: live talk from new places (CURATED-09, CURATED-10; methods `evidence-guided-listening`, `high-variability-phonetics`, `kirja-puhe`)
+
+- **«Жива розмова»:** 29 more passages (18.4 min, 13.3 MB, 86 questions) from six open-licensed materials on aoe.fi: `assets/audio/human/{moskeija-vierailu,kirkko-vierailu,leipomo-maatilalla,muhonen-viljelija,hartikainen-mansikkatila,saavutettava-opetus}/`. The bank now has 118 passages of twenty-one recordings (75.6 min); 67 are B1+. New: guides who talk with children in a mosque and a church, bakers and farmers at work, regional speech, teachers talking with each other.
+- **Fillers:** «niinku pappi» ("like a priest") and «tota seinää» (that wall) are words, so the filler check in `validate_human_talk.py` and `talks.test.ts` lets them through.
+- **Course:** one passage joins `course-b1plus-culture`.
+- **Checks:** both ends of every file were recognised again and compared with the captions; `validate_human_talk.py`; `e2e/talk.spec.ts`; editor round `2026-12-27-tila`. Search round: `sources/audio/SEARCH-ROUND-2026-12-27-NEW-PLACES.md`.
+- **Limits:** nobody compared the captions by ear. Without the recordings a language model still guessed 83 of the 86 keys, 28 of them with confidence (83 of 87 and 46 in the first version). No learning effect was measured.

@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-27",
+  "purpose": "Short passages of a podcast about teaching that leaves nobody out, for LEARN listening (learning/exercises/b1/audio-long/human-talk-v1.json). Not an exam recording.",
+  "work": "Keskusteluja saavutettavuudesta, osa 2: Opettajien kokemuksia saavutettavasta opetuksesta (podcast)",
+  "speakers": "Susanna Mettälä, Pipsa Ekman, Anna Kuitunen, Pauliina Baltzar",
+  "publisher": "Tampereen yliopisto",
+  "source_page": "https://aoe.fi/#/materiaali/5533",
+  "source_files": [
+    {
+      "file": "https://aoe.fi/api/v1/download/file/osa2opettajienkokemuksiasaavutettavastaopetuksesta-1770132044709.mp3",
+      "sha256": "bdac9ac274e7e197c8467ea66b0981d05558175a14cdf6642a7ce4cd6fab38f0",
+      "bytes": 83430820
+    }
+  ],
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "speaker_note": "Two hosts and two guests, named in the recording. The publisher's text version (slightly standardised) was used to check the words.",
+  "changes": "The passages are cut out of the publisher's recording, mixed to one channel, brought to one loudness with a 40 ms fade at each end and saved as MP3 (96 kb/s). The captions are new: the words come from three independent speech recognisers, and each word was scored against the sound. Fillers (niinku, tota), repetitions and false starts are left out; colloquial forms are kept as they are said. The passages and the captions are shared under the same licence, CC BY-SA 4.0.",
+  "about_uk": "навчання, у якому нікого не забуто",
+  "voice_uk": "жива розмова колег, розмовна мова, швидкий темп",
+  "credit_uk": "Говорять Susanna Mettälä, Pipsa Ekman, Anna Kuitunen і Pauliina Baltzar. Уривок із подкасту «Keskusteluja saavutettavuudesta», Tampereen yliopisto",
+  "captions_note_uk": "Текст звірено з текстом, який дав видавець, і з програмами розпізнавання; на слух текст ніхто не звіряв. Розмовні форми залишено, а повтори й слова-заповнювачі (niinku, tota) пропущено.",
+  "checked_by_ear": false,
+  "total_seconds": 287.97,
+  "total_bytes": 3458551,
+  "items": [
+    {
+      "id": "kysy-opiskelijalta",
+      "title_fi": "Kun joku pyytää tukea",
+      "path": "assets/audio/human/saavutettava-opetus/kysy-opiskelijalta.mp3",
+      "captions_path": "assets/audio/human/saavutettava-opetus/kysy-opiskelijalta.fi.vtt",
+      "start_seconds": 485.6,
+      "end_seconds": 523.04,
+      "duration_seconds": 37.49,
+      "gain_db": 13.2,
+      "bytes": 450187,
+      "sha256": "20f44c58be89b1f0fb2a684627b5278157fc73454357165a7670b0a7c9eebc82"
+    },
+    {
+      "id": "opettajakin-jannittaa",
+      "title_fi": "Edessä joka päivä",
+      "path": "assets/audio/human/saavutettava-opetus/opettajakin-jannittaa.mp3",
+      "captions_path": "assets/audio/human/saavutettava-opetus/opettajakin-jannittaa.fi.vtt",
+      "start_seconds": 717.84,
+      "end_seconds": 744.9,
+      "duration_seconds": 27.09,
+      "gain_db": 13.1,
+      "bytes": 325426,
+      "sha256": "8199492f0a1f10ff98d07f4751087991f0c93ee64ebc21faf47555a5a794fbbc"
+    },
+    {
+      "id": "sama-asia-eri-muodossa",
+      "title_fi": "Sama asia eri muodossa",
+      "path": "assets/audio/human/saavutettava-opetus/sama-asia-eri-muodossa.mp3",
+      "captions_path": "assets/audio/human/saavutettava-opetus/sama-asia-eri-muodossa.fi.vtt",
+      "start_seconds": 974.58,
+      "end_seconds": 1002.58,
+      "duration_seconds": 28.03,
+      "gain_db": 10.7,
+      "bytes": 336711,
+      "sha256": "baa712fecddac39f31e9facd589f5dd4b7da5c0e4d6b4489d035a3b4596d91d1"
+    },
+    {
+      "id": "muutakin-kuin-essee",
+      "title_fi": "Muutakin kuin essee",
+      "path": "assets/audio/human/saavutettava-opetus/muutakin-kuin-essee.mp3",
+      "captions_path": "assets/audio/human/saavutettava-opetus/muutakin-kuin-essee.fi.vtt",
+      "start_seconds": 1022.34,
+      "end_seconds": 1051.5,
+      "duration_seconds": 29.2,
+      "gain_db": 12.5,
+      "bytes": 350817,
+      "sha256": "6c08705a65f038312131ea89c8b9d2b9acb8b3e9c62e70ad91a5ba797f614737"
+    },
+    {
+      "id": "tule-juttelemaan",
+      "title_fi": "Ennen luentoa ja sen jälkeen",
+      "path": "assets/audio/human/saavutettava-opetus/tule-juttelemaan.mp3",
+      "captions_path": "assets/audio/human/saavutettava-opetus/tule-juttelemaan.fi.vtt",
+      "start_seconds": 1773.8,
+      "end_seconds": 1819.5,
+      "duration_seconds": 45.74,
+      "gain_db": 9.4,
+      "bytes": 549243,
+      "sha256": "36dbb69e9f170296922cbc6aa14d38f87c91801d05f21c2d5fe8292f5e8e14ec"
+    },
+    {
+      "id": "kukaan-ei-ole-yksin",
+      "title_fi": "Työkavereista",
+      "path": "assets/audio/human/saavutettava-opetus/kukaan-ei-ole-yksin.mp3",
+      "captions_path": "assets/audio/human/saavutettava-opetus/kukaan-ei-ole-yksin.fi.vtt",
+      "start_seconds": 1615.6,
+      "end_seconds": 1648.24,
+      "duration_seconds": 32.68,
+      "gain_db": 12.4,
+      "bytes": 392508,
+      "sha256": "519234c4d142adfea0a1fc036cab2d172bc64ea852f479337108d1f4db37bb74"
+    },
+    {
+      "id": "pienesta-liikkeelle",
+      "title_fi": "Neuvo kollegalle",
+      "path": "assets/audio/human/saavutettava-opetus/pienesta-liikkeelle.mp3",
+      "captions_path": "assets/audio/human/saavutettava-opetus/pienesta-liikkeelle.fi.vtt",
+      "start_seconds": 2206.08,
+      "end_seconds": 2247.18,
+      "duration_seconds": 41.14,
+      "gain_db": 12.8,
+      "bytes": 494072,
+      "sha256": "6b07b075968a8658b3b50ddbb932603e3dfc307d016f0bbb6fc3e83400eed520"
+    },
+    {
+      "id": "kuulutte-tanne",
+      "title_fi": "Viesti opiskelijalle",
+      "path": "assets/audio/human/saavutettava-opetus/kuulutte-tanne.mp3",
+      "captions_path": "assets/audio/human/saavutettava-opetus/kuulutte-tanne.fi.vtt",
+      "start_seconds": 2366.1,
+      "end_seconds": 2412.66,
+      "duration_seconds": 46.6,
+      "gain_db": 12.5,
+      "bytes": 559587,
+      "sha256": "1c6623d6864fef4c56b95938d5a6ad8245fb763e1fc876baca3165cd53e3ee52"
+    }
+  ]
+}

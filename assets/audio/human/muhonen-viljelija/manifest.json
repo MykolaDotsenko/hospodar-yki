@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-27",
+  "purpose": "Short passages of a video interview with a farmer, for LEARN listening (learning/exercises/b1/audio-long/human-talk-v1.json). Not an exam recording.",
+  "work": "Muhonen P. (2009) - Jalostaminen kannattaa (video)",
+  "speakers": "Perttu Muhonen, an interviewer (not named)",
+  "publisher": "Helsingin yliopisto, Ruralia-instituutti",
+  "source_page": "https://aoe.fi/#/materiaali/1420",
+  "source_files": [
+    {
+      "file": "https://aoe.fi/api/v1/download/file/1mjalostaminenkannattaa-1615532734563.mp4",
+      "sha256": "539e1275eaa1344fea0ce8e8a3cb30b9c9861121278833ec78f80a99a6f64a64",
+      "bytes": 47691988
+    }
+  ],
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "speaker_note": "A farmer and an interviewer whom the publisher does not name.",
+  "changes": "The passages are cut out of the publisher's recording, mixed to one channel, brought to one loudness with a 40 ms fade at each end and saved as MP3 (96 kb/s). The captions are new: the words come from three independent speech recognisers, and each word was scored against the sound. Fillers (niinku, tota), repetitions and false starts are left out; colloquial forms are kept as they are said. The passages and the captions are shared under the same licence, CC BY-SA 4.0.",
+  "about_uk": "робота фермера",
+  "voice_uk": "запитання чіткою мовою, відповіді — жива розмовна мова східної Фінляндії",
+  "credit_uk": "Відповідає Perttu Muhonen. Уривок із відео «Jalostaminen kannattaa» (2009), Helsingin yliopisto, Ruralia-instituutti",
+  "captions_note_uk": "Видавець не дав тексту розмови. Його склали з трьох програм розпізнавання, а кожне слово автоматично звірили зі звуком; на слух текст ніхто не звіряв. Розмовні форми залишено, а повтори й слова-заповнювачі (niinku, tota) пропущено.",
+  "checked_by_ear": false,
+  "total_seconds": 106.26,
+  "total_bytes": 1276267,
+  "items": [
+    {
+      "id": "mita-muuttaisit",
+      "title_fi": "Mitä haluaisit muuttaa?",
+      "path": "assets/audio/human/muhonen-viljelija/mita-muuttaisit.mp3",
+      "captions_path": "assets/audio/human/muhonen-viljelija/mita-muuttaisit.fi.vtt",
+      "start_seconds": 392.2,
+      "end_seconds": 440.9,
+      "duration_seconds": 48.74,
+      "gain_db": 2.4,
+      "bytes": 585292,
+      "sha256": "f95b0fb0eec89f145c020b9235bdd6be088a2e6a0dbf0b31bab31a329ee77d43"
+    },
+    {
+      "id": "leipaa-postissa",
+      "title_fi": "Uusi idea",
+      "path": "assets/audio/human/muhonen-viljelija/leipaa-postissa.mp3",
+      "captions_path": "assets/audio/human/muhonen-viljelija/leipaa-postissa.fi.vtt",
+      "start_seconds": 561.16,
+      "end_seconds": 588.74,
+      "duration_seconds": 27.61,
+      "gain_db": 1.0,
+      "bytes": 331695,
+      "sha256": "0fff108dc2d20b4bf10be46d3e943ea29ba86e839fe5de4520ffa3ce4f35d420"
+    },
+    {
+      "id": "terveisia-ostajille",
+      "title_fi": "Terveisiä ostajille",
+      "path": "assets/audio/human/muhonen-viljelija/terveisia-ostajille.mp3",
+      "captions_path": "assets/audio/human/muhonen-viljelija/terveisia-ostajille.fi.vtt",
+      "start_seconds": 691.18,
+      "end_seconds": 721.06,
+      "duration_seconds": 29.91,
+      "gain_db": -1.6,
+      "bytes": 359280,
+      "sha256": "d4112c11b9badb1c5ff7e1c495f95caac321fe0efc4cf580eaa3393644a5a56f"
+    }
+  ]
+}

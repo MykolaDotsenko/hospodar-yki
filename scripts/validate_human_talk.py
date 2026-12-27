@@ -39,13 +39,19 @@ SOURCES = {
     "assets/audio/human/pajari-ymparisto": ("https://aoe.fi/#/materiaali/4066", "CC BY 4.0"),
     "assets/audio/human/airaksinen-selkokieli": ("https://aoe.fi/#/materiaali/2946", "CC BY-SA 4.0"),
     "assets/audio/human/jatkotoimenpiteet": ("https://aoe.fi/#/materiaali/1061", "CC BY 4.0"),
+    "assets/audio/human/moskeija-vierailu": ("https://aoe.fi/#/materiaali/4189", "CC BY-SA 4.0"),
+    "assets/audio/human/kirkko-vierailu": ("https://aoe.fi/#/materiaali/4190", "CC BY-SA 4.0"),
+    "assets/audio/human/leipomo-maatilalla": ("https://aoe.fi/#/materiaali/1406", "CC BY-SA 4.0"),
+    "assets/audio/human/muhonen-viljelija": ("https://aoe.fi/#/materiaali/1420", "CC BY-SA 4.0"),
+    "assets/audio/human/hartikainen-mansikkatila": ("https://aoe.fi/#/materiaali/1315", "CC BY-SA 4.0"),
+    "assets/audio/human/saavutettava-opetus": ("https://aoe.fi/#/materiaali/5533", "CC BY-SA 4.0"),
 }
 BANK = "learning/exercises/b1/audio-long/human-talk-v1.json"
 KIND = "human_spontaneous_conversation"
 OLD_NEAR_WRITTEN = {"sama-juttu", "lahipiiri-mukaan", "yllattava-tyopaikka", "mika-innostaa"}   # before the lessons carried near_written
 MAX_SECONDS = 75                 # an unscripted passage is heard several times, so it stays short
 MAX_CHARS_PER_SECOND = 30        # ordinary speech is faster than a story read slowly
-FILLER = r"(?<!\w)(niinkun?|tota(?! (asiaa|tekstin|puolta)))(?!\w)"   # «tota asiaa» is the pronoun (tuota asiaa), not the filler
+FILLER = r"(?<!\w)(niinkun?(?! pappi)|tota(?! (asiaa|tekstin|puolta|seinää)))(?!\w)"   # «tota asiaa» is the pronoun (tuota asiaa), «niinku pappi» is "like a priest"; neither is a filler
 load = captions.load
 
 
