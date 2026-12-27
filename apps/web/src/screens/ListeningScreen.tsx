@@ -21,6 +21,7 @@ import { AudioNotesBack, AudioNotesBox, EMPTY_AUDIO_NOTES, type AudioNotesValue 
 import { countUk, durationUk } from "../ui/formatUk.ts";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
 import { LevelLists } from "../ui/LevelLists.tsx";
+import { places } from "../content/places.ts";
 import { LineNow } from "../ui/LineNow.tsx";
 import { NextByEar } from "../ui/NextByEar.tsx";
 import { GlossBox, useWordGlosses, WordsScheduled } from "../ui/WordGlosses.tsx";
@@ -210,9 +211,9 @@ export function ListeningScreen({ repository, snapshot, onSaved, onHome, initial
       {talkLessons.length > 0 && (
         <>
           <h2>Жива розмова</h2>
-          <p className="muted">Справжні розмови з подкастів: робота з людьми, навчання, підприємництво, волонтери, дім зустрічей у Тампере. Уривки близько хвилини. Говорять швидко й розмовною мовою, тож слухай кілька разів.</p>
+          <p className="muted">Справжні розмови й розповіді: робота, навчання, діти, крамниці, подорожі, довкілля. Уривки до хвилини з невеликим. Говорять швидко й розмовною мовою, тож слухай кілька разів.</p>
           <LevelLists label="Жива розмова" noun={["уривок", "уривки", "уривків"]} testId="talks" items={talkLessons.map(l => ({
-            level: l.level_target, done: heardUk(l), row: (
+            level: l.level_target, done: heardUk(l), group: places.find(p => p.id === l.topic)!.title_uk, row: (
               <li key={l.id}><button type="button" className="choice" data-opens={`lesson:${l.id}`} onClick={() => setSelected(l)}>
                 <span lang="fi">{l.title_fi}</span>
                 <small>{talkAbout(l)} · {durationUk(l.duration_seconds)} · {countUk(l.questions.length, QUESTIONS)}{heardUk(l) ? " · уже прослухано" : ""}</small>
@@ -676,7 +677,7 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
         <GlossBox g={glossUi} draft={gloss.draft} mark={{ marked: s.review ?? [], toggle: markWord, disabled: working }} />
       )}
       {live && v.showTranscript && <p className="muted" data-testid="captions-note">{live.captions_note_uk}</p>}
-      {s.phase === "review" && v.showTranscript && live?.spoken_forms && <SpokenForms forms={live.spoken_forms} />}
+      {s.phase === "review" && v.showTranscript && !!live?.spoken_forms?.length && <SpokenForms forms={live.spoken_forms} />}
       {(s.phase === "listen" || s.phase === "questions") && notesBox}
       {s.phase === "listen" && !part && (
         <>

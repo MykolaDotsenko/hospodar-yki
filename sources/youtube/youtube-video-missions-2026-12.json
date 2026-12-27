@@ -2013,6 +2013,426 @@
         "round": "2026-12-23-kohtaukset",
         "content_hash": "sha256:4b0dbe3631ca5e6d4e050de25a8a9b0b700165ac9d67a63a8eee38fcd3644234"
       }
+    },
+    {
+      "id": "ytm-yrittaja-seikkailu",
+      "youtube_catalog_id": "yt-r15-tAJNVrORBOw",
+      "title_fi": "Yrittäjätarina | Seikkailuviikari Oy",
+      "title_uk": "історія підприємця: власна фірма",
+      "cefr_suggested": "B1+",
+      "material_kind": "youtube_video",
+      "publisher": "Xamk - Kaakkois-Suomen ammattikorkeakoulu",
+      "source_page": "https://www.youtube.com/watch?v=tAJNVrORBOw",
+      "source_note_uk": "Відео відкривається на YouTube; застосунок його не копіює й не вбудовує.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "the oEmbed title and channel and the publisher's description of the material (aoe.fi 6134); the task author did not watch the video",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Kuuntele yrittäjän tarina kerran. Kirjoita kolme asiaa: mitä yritys tekee, miten se sai alkunsa ja mikä työssä on hauskaa tai vaikeaa. Mainitse vain kuulemasi asiat. Jos jotakin ei kerrota, kirjoita ”ei kerrota”.",
+        "reflection_uk": "Подивися відео ще раз і перевір свої три відповіді. Випиши два речення, у яких людина розповідає про себе. Зміни одне з них так, щоб воно було правдою про твою роботу або навчання.",
+        "transfer_prompt_fi": "Ystäväsi haluaa perustaa oman yrityksen, mutta häntä pelottaa. Kerro noin minuutin ajan, mitä hyvää yrittäjän työssä on ja mitä riskejä siinä on. Anna lopuksi yksi neuvo.",
+        "delayed_recall_prompt_fi": "Viikon kuluttua: kerro ilman videota, mitä yrittäjä kertoi työstään, ja sano, sopisiko sellainen työ sinulle."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-elava",
+        "content_hash": "sha256:053fba6703bbc497ce9927a4265fd66a438108594cc1bf215669db15cc5702f0"
+      }
+    },
+    {
+      "id": "ytm-yrittaja-langat",
+      "youtube_catalog_id": "yt-r15-aAF2cZXieS0",
+      "title_fi": "Yrittäjätarina | Lankojen Lumo Design Raija Lahti",
+      "title_uk": "історія підприємця: нитки й дизайн",
+      "cefr_suggested": "B1+",
+      "material_kind": "youtube_video",
+      "publisher": "Xamk - Kaakkois-Suomen ammattikorkeakoulu",
+      "source_page": "https://www.youtube.com/watch?v=aAF2cZXieS0",
+      "source_note_uk": "Відео відкривається на YouTube; застосунок його не копіює й не вбудовує.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "the oEmbed title and channel and the publisher's description of the material (aoe.fi 6134); the task author did not watch the video",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Kuuntele yrittäjän tarina kerran. Miten käsityöt ja yritys liittyvät videossa toisiinsa? Kirjoita kaksi tai kolme lausetta. Mainitse vain kuulemasi asiat.",
+        "reflection_uk": "Подивися відео ще раз. Випиши три слова про рукоділля або роботу, яких ти раніше не знав(ла), і додай до кожного коротке власне речення.",
+        "transfer_prompt_fi": "Kerro noin minuutin ajan harrastuksesta, jossa tehdään jotakin itse: ruokaa, vaatteita, huonekaluja tai kuvia. Voisiko siitä tulla sinulle työ? Perustele.",
+        "delayed_recall_prompt_fi": "Kolmen päivän päästä: kerro ilman videota, mitä yrittäjä tekee, ja vertaa hänen työtään omaan harrastukseesi."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-elava",
+        "content_hash": "sha256:2ed80b4cbc52c0f3307af73efe88e7606e6fb4d4b28b8598e32b2270026fcd9c"
+      }
+    },
+    {
+      "id": "ytm-yrittaja-majatalo",
+      "youtube_catalog_id": "yt-r15-EknM7BKQ69Q",
+      "title_fi": "Yrittäjyys 50+ | Leena’s B&B – Inspiroiva esimerkki elinikäisestä oppimisesta",
+      "title_uk": "гостьовий будинок і навчання в будь-якому віці",
+      "cefr_suggested": "B1+",
+      "material_kind": "youtube_video",
+      "publisher": "HaagaHelia",
+      "source_page": "https://www.youtube.com/watch?v=EknM7BKQ69Q",
+      "source_note_uk": "Відео відкривається на YouTube; застосунок його не копіює й не вбудовує.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "the oEmbed title and channel and the publisher's description of the material (aoe.fi 6134); the task author did not watch the video",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Kuuntele, mitä majatalosta ja sen pitäjästä kerrotaan. Kirjoita, millainen paikka on ja mitä uutta hän on opetellut. Mainitse vain kuulemasi asiat. Jos jotakin ei kerrota, kirjoita ”ei kerrota”.",
+        "reflection_uk": "Подивися відео ще раз і перевір, чи правильно ти зрозумів(ла) розповідь. Випиши одне речення в минулому часі та розкажи за його зразком про себе.",
+        "transfer_prompt_fi": "Olet yöpynyt pienessä majatalossa. Kirjoita verkkoon lyhyt arvostelu: kerro, mikä oli hyvää, mikä yllätti ja mitä voisi parantaa.",
+        "delayed_recall_prompt_fi": "Viikon kuluttua: kerro ilman videota, mitä majatalon pitäjä on oppinut, ja sano, mitä sinä haluaisit vielä oppia."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-elava",
+        "content_hash": "sha256:2fcf3695da34384e05a74c9f86d1d458bb7aa83bf9ad3a3c5f8529361e5425c4"
+      }
+    },
+    {
+      "id": "ytm-uusi-elama-tavaroille",
+      "youtube_catalog_id": "yt-r15-korPCCNoy3M",
+      "title_fi": "Yrittäjyys 50+ | Dome Upcycling – käsityötä, kierrätystä ja yhteisöllisyyttä",
+      "title_uk": "нове життя старих речей",
+      "cefr_suggested": "B1+",
+      "material_kind": "youtube_video",
+      "publisher": "HaagaHelia",
+      "source_page": "https://www.youtube.com/watch?v=korPCCNoy3M",
+      "source_note_uk": "Відео відкривається на YouTube; застосунок його не копіює й не вбудовує.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "the oEmbed title and channel and the publisher's description of the material (aoe.fi 6134); the task author did not watch the video",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Kuuntele video kerran. Mistä materiaalista tuotteet tehdään, ja mitä yhteisöllisyys tässä tarkoittaa? Kirjoita kaksi tai kolme lausetta. Mainitse vain kuulemasi asiat. Jos jotakin ei kerrota, kirjoita ”ei kerrota”.",
+        "reflection_uk": "Подивися відео ще раз і послухай, чи йдеться про матеріали. Випиши почуті слова на -sta або -stä, що означають «з чого», і склади два власні речення про те, що з чого зроблено.",
+        "transfer_prompt_fi": "Sinulla on kotona vanhoja vaatteita ja huonekaluja, joita et enää tarvitse. Kerro noin minuutin ajan, mitä teet niille ja miksi.",
+        "delayed_recall_prompt_fi": "Kolmen päivän päästä: selitä ilman videota, mitä vanhasta tavarasta voi tehdä. Käytä videon esimerkkiä ja yhtä omaa."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-elava",
+        "content_hash": "sha256:63f9ff6aef6986411979a29f3d4a63e4caa983e0d8628798fb4245d109fb1c88"
+      }
+    },
+    {
+      "id": "ytm-alanvaihtaja",
+      "youtube_catalog_id": "yt-r15-4yEJg4GpBOk",
+      "title_fi": "Alanvaihtajan haastattelu - SOTE (Aladin-hanke)",
+      "title_uk": "нова професія в дорослому віці",
+      "cefr_suggested": "B1",
+      "material_kind": "youtube_video",
+      "publisher": "TAKKin hankkeet",
+      "source_page": "https://www.youtube.com/watch?v=4yEJg4GpBOk",
+      "source_note_uk": "Відео відкривається на YouTube; застосунок його не копіює й не вбудовує.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "the oEmbed title and channel and the publisher's description of the material (aoe.fi 405); the task author did not watch the video",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Kuuntele haastattelu kerran. Miksi aikuisopiskelija vaihtoi alaa, ja millaista opiskelu hänen mielestään on? Kirjoita kaksi tai kolme lausetta. Mainitse vain kuulemasi asiat. Jos jotakin ei kerrota, kirjoita ”ei kerrota”.",
+        "reflection_uk": "Подивися відео ще раз. Запиши два запитання, на які відповідає людина: почуті або сформульовані тобою. Дай на них відповідь уголос, розповідаючи про себе.",
+        "transfer_prompt_fi": "Olet koulutuksen valintahaastattelussa. Kerro noin minuutin ajan, mitä olet tehnyt aiemmin, miksi haluat uudelle alalle ja mikä opiskelussa mietityttää sinua.",
+        "delayed_recall_prompt_fi": "Viikon kuluttua: kerro ilman videota, miksi ihminen voi vaihtaa alaa aikuisena. Käytä haastattelun esimerkkiä ja yhtä omaa."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-elava",
+        "content_hash": "sha256:26b6399d6e369e1ff41266fb1efed091771745c5be8073a6df32247efdcf3952"
+      }
+    },
+    {
+      "id": "ytm-puhelin-tyopaikalla",
+      "youtube_catalog_id": "yt-r15-oHj2Q8CNjf4",
+      "title_fi": "3. Videoita vammaisalan työyhteisöille – Puhelutilanteet",
+      "title_uk": "телефонні розмови на роботі, коли мова ще нова",
+      "cefr_suggested": "B1+",
+      "material_kind": "youtube_video",
+      "publisher": "Diakonia-ammattikorkeakoulu",
+      "source_page": "https://www.youtube.com/watch?v=oHj2Q8CNjf4",
+      "source_note_uk": "Відео відкривається на YouTube; застосунок його не копіює й не вбудовує.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "the oEmbed title and channel and the publisher's description of the material (aoe.fi 5514); the task author did not watch the video",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso video kerran. Mikä puhelutilanteissa on vaikeaa, ja mikä voi auttaa? Kirjoita yksi ongelma ja yksi ratkaisu. Mainitse vain kuulemasi tai näkemäsi asiat. Jos jotakin ei kerrota, kirjoita ”ei kerrota”.",
+        "reflection_uk": "Подивися відео ще раз і випиши одну фразу, яка допомагає в телефонній розмові, наприклад прохання повторити. Якщо такої фрази немає, придумай її. Скажи її вголос тричі: повільно, у звичайному темпі й дуже ввічливо.",
+        "transfer_prompt_fi": "Puhelin soi työpaikalla. Soittaja puhuu nopeasti, etkä saa selvää hänen nimestään. Sano, mitä vastaat: pyydä toistamaan, varmista nimi ja kerro, mitä teet seuraavaksi.",
+        "delayed_recall_prompt_fi": "Huomenna: sano ilman videota kolme fraasia, joilla voit pyytää apua puhelimessa, jos et ymmärrä."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-elava",
+        "content_hash": "sha256:013493fcf6be72bee39938e3078da110bc04c8084c7c9fb4dcbf4da715bf1df1"
+      }
+    },
+    {
+      "id": "ytm-yhteiso-ja-kieli",
+      "youtube_catalog_id": "yt-r15-WOcU13nSPsk",
+      "title_fi": "5. Videoita vammaisalan työyhteisöille – Yhteisöllisyys tukee kielen oppimista",
+      "title_uk": "як колеги допомагають вчити мову",
+      "cefr_suggested": "B1+",
+      "material_kind": "youtube_video",
+      "publisher": "Diakonia-ammattikorkeakoulu",
+      "source_page": "https://www.youtube.com/watch?v=WOcU13nSPsk",
+      "source_note_uk": "Відео відкривається на YouTube; застосунок його не копіює й не вбудовує.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "the oEmbed title and channel and the publisher's description of the material (aoe.fi 5514); the task author did not watch the video",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso video kerran. Miten työkaverit voivat auttaa kielen oppimisessa? Kirjoita yksi tai kaksi keinoa. Mainitse vain kuulemasi tai näkemäsi asiat.",
+        "reflection_uk": "Подивися відео ще раз і перевір, чи справді там ідеться про те, що ти записав(ла). Обери спосіб, який допоміг би тобі, і поясни свій вибір одним реченням із koska.",
+        "transfer_prompt_fi": "Haluat, että työkaverisi korjaavat suomeasi. Kirjoita heille lyhyt viesti: kerro, missä tilanteissa haluat apua ja miten he voivat auttaa.",
+        "delayed_recall_prompt_fi": "Viikon kuluttua: kerro ilman videota kaksi tapaa, joilla työkaverit voivat tukea kielen oppijaa, ja yksi tapa, jota olet itse kokeillut."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-elava",
+        "content_hash": "sha256:d5df0d130fd856d899a1dc0ec5ecf5ddc7f8bbf066d127405a483ccded0181bc"
+      }
+    },
+    {
+      "id": "ytm-helsinki-tyopaikkana",
+      "youtube_catalog_id": "yt-r15-qFxjbhsoFCE",
+      "title_fi": "Helsingin kaupunki työpaikkana",
+      "title_uk": "місто Гельсінкі як роботодавець",
+      "cefr_suggested": "B1+",
+      "material_kind": "youtube_video",
+      "publisher": "Helsingin kasvatus ja koulutus",
+      "source_page": "https://www.youtube.com/watch?v=qFxjbhsoFCE",
+      "source_note_uk": "Відео відкривається на YouTube; застосунок його не копіює й не вбудовує.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "the oEmbed title and channel and the publisher's description of the material (aoe.fi 2284); the task author did not watch the video",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Kuuntele video kerran. Millaisia töitä kaupungilla on, ja miksi sinne kannattaa hakea? Kirjoita kaksi työtä tai syytä. Mainitse vain kuulemasi asiat.",
+        "reflection_uk": "Подивися відео ще раз і випиши назви професій, які почуєш. Познач ті, що звучать у множині, і скажи кожну в однині.",
+        "transfer_prompt_fi": "Näet kaupungin sivulla avoimen työpaikan, joka kiinnostaa sinua. Soita ja kysy lisää: esittäydy, kerro, mistä työstä on kyse, ja esitä kaksi kysymystä.",
+        "delayed_recall_prompt_fi": "Viikon kuluttua: kerro ilman videota, millainen työnantaja kaupunki on, ja sano, haluaisitko itse sinne töihin."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-elava",
+        "content_hash": "sha256:19e14f002a35e5b8a978f1c385701c830c554b922668f9ca6dda3495c80b504a"
+      }
+    },
+    {
+      "id": "ytm-kotona-hoivakodissa",
+      "youtube_catalog_id": "yt-r15-gngFaD0mUSc",
+      "title_fi": "Kotona hoivakodissa",
+      "title_uk": "життя в будинку для людей, яким потрібен догляд",
+      "cefr_suggested": "B1",
+      "material_kind": "youtube_video",
+      "publisher": "Aladin Takk",
+      "source_page": "https://www.youtube.com/watch?v=gngFaD0mUSc",
+      "source_note_uk": "Відео відкривається на YouTube; застосунок його не копіює й не вбудовує.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "the oEmbed title and channel and the publisher's description of the material (aoe.fi 355); the task author did not watch the video",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso video kerran. Mitä hoivakodin asukkaat tekevät päivän aikana, ja miten heitä autetaan? Kirjoita kaksi asiaa. Mainitse vain kuulemasi tai näkemäsi asiat.",
+        "reflection_uk": "Подивися відео ще раз і доповни відповідь ще однією деталлю. Випиши два дієслова, які описують допомогу, і склади з ними власні речення.",
+        "transfer_prompt_fi": "Iäkäs sukulaisesi muuttaa hoivakotiin. Soitat sinne ennen muuttoa. Kysy kolme asiaa arjesta: esimerkiksi ruoasta, vierailuista ja harrastuksista.",
+        "delayed_recall_prompt_fi": "Kolmen päivän päästä: kerro ilman videota, millaista arki hoivakodissa voi olla."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-elava",
+        "content_hash": "sha256:ef3f8d8ec24aeec258ecd7edfd5522e0356a939d5938f8d89843d354423246f9"
+      }
+    },
+    {
+      "id": "ytm-tyo-paivakodissa",
+      "youtube_catalog_id": "yt-r15-t2OmUMHhd6w",
+      "title_fi": "Lähihoitajan työnkuva 0-3 -vuotiaiden päiväkotiryhmässä",
+      "title_uk": "робота з малюками в дитсадку",
+      "cefr_suggested": "B1",
+      "material_kind": "youtube_video",
+      "publisher": "Aladin Takk",
+      "source_page": "https://www.youtube.com/watch?v=t2OmUMHhd6w",
+      "source_note_uk": "Відео відкривається на YouTube; застосунок його не копіює й не вбудовує.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "the oEmbed title and channel and the publisher's description of the material (aoe.fi 355); the task author did not watch the video",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso video kerran. Mitä työntekijä tekee pienten lasten kanssa päivän aikana? Kirjoita kolme asiaa. Mainitse vain kuulemasi tai näkemäsi asiat.",
+        "reflection_uk": "Подивися відео ще раз і постав свої три пункти в тому порядку, у якому вони йдуть у відео. Додай слова ensin, sitten, lopuksi й розкажи день уголос.",
+        "transfer_prompt_fi": "Lapsesi aloittaa päiväkodissa ensi viikolla. Kirjoita hoitajalle lyhyt viesti: kerro lapsen nukkumisesta ja syömisestä ja kysy yhtä asiaa.",
+        "delayed_recall_prompt_fi": "Huomenna: kerro ilman videota, millainen päivä pienten lasten ryhmässä on. Käytä sanoja ensin, sitten ja lopuksi."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-elava",
+        "content_hash": "sha256:575603548e684ec41ce0fd537bdf53c26436bb67134f8e9217c0a6d255d6d971"
+      }
+    },
+    {
+      "id": "ytm-metsan-antimet",
+      "youtube_catalog_id": "yt-r15-Yh5dUBho1l8",
+      "title_fi": "Metsästä muutakin kuin tukkia ja kuitua",
+      "title_uk": "що дає ліс, крім деревини",
+      "cefr_suggested": "B2.1",
+      "material_kind": "youtube_video",
+      "publisher": "Suomen metsäkeskus - Finlands skogscentral",
+      "source_page": "https://www.youtube.com/watch?v=Yh5dUBho1l8",
+      "source_note_uk": "Відео відкривається на YouTube; застосунок його не копіює й не вбудовує.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "the oEmbed title and channel and the publisher's description of the material (aoe.fi 4387); the task author did not watch the video",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Kuuntele video kerran. Mitä muuta metsästä saa kuin puuta, ja mihin sitä käytetään? Kirjoita kaksi tuotetta ja niiden käyttö. Mainitse vain kuulemasi asiat. Jos jotakin ei kerrota, kirjoita ”ei kerrota”.",
+        "reflection_uk": "Подивися відео ще раз і допиши, у яку пору року збирають кожен продукт, якщо про це кажуть. Назви фінською два продукти й поясни їх простими словами так, щоб зрозуміла дитина.",
+        "transfer_prompt_fi": "Kävelet ystäväsi kanssa metsässä. Kerro hänelle, mitä siellä saa kerätä, mitä itse keräisit ja mitä siitä voisi tehdä.",
+        "delayed_recall_prompt_fi": "Viikon kuluttua: kerro ilman videota kaksi asiaa, joita metsästä saa puun lisäksi, ja sano, mihin niitä käytetään."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-elava",
+        "content_hash": "sha256:9ed44dabb09ccd955fde44bdd2719273afd5c97a701cb19bdc91b2f3eb07a2b0"
+      }
+    },
+    {
+      "id": "ytm-lehmat-laitumella",
+      "youtube_catalog_id": "yt-r15-mjK_zh85JEw",
+      "title_fi": "Laiduntaminen",
+      "title_uk": "корови на пасовищі",
+      "cefr_suggested": "B2.1",
+      "material_kind": "youtube_video",
+      "publisher": "HAMK Mustiala",
+      "source_page": "https://www.youtube.com/watch?v=mjK_zh85JEw",
+      "source_note_uk": "Відео відкривається на YouTube; застосунок його не копіює й не вбудовує.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "the oEmbed title and channel and the publisher's description of the material (aoe.fi 2410); the task author did not watch the video",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Kuuntele video tai ainakin sen alku. Miksi lehmät viedään laitumelle? Kirjoita yksi tai kaksi syytä. Mainitse vain kuulemasi syyt.",
+        "reflection_uk": "Послухай те саме місце ще раз і перевір, чи правильно ти записав(ла) причини. Випиши одне речення про минуле або теперішнє і склади за його зразком власне.",
+        "transfer_prompt_fi": "Kaupassa on tavallista maitoa ja luomumaitoa, joka on kalliimpaa. Kerro noin minuutin ajan, kumman valitset ja miksi. Ota huomioon hinta, eläimet ja ympäristö.",
+        "delayed_recall_prompt_fi": "Viikon kuluttua: selitä ilman videota, mitä hyötyä laiduntamisesta on eläimille, ja kerro oma mielipiteesi."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-elava",
+        "content_hash": "sha256:4c06c5b6159fa09ee1ebe5f8c4ebc82fdd553c5797d19f5416742b4b34299b2b"
+      }
+    },
+    {
+      "id": "ytm-ateriarytmi",
+      "youtube_catalog_id": "yt-r15-ikBl-heljlI",
+      "title_fi": "Syö hyvää - Ateriarytmi",
+      "title_uk": "коли й як часто їсти",
+      "cefr_suggested": "B1",
+      "material_kind": "youtube_video",
+      "publisher": "Syö hyvää",
+      "source_page": "https://www.youtube.com/watch?v=ikBl-heljlI",
+      "source_note_uk": "Відео відкривається на YouTube; застосунок його не копіює й не вбудовує.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "the oEmbed title and channel; the task author did not watch the video",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Kuuntele video kerran. Mitä ateriarytmistä sanotaan? Kirjoita kaksi asiaa. Mainitse vain kuulemasi asiat.",
+        "reflection_uk": "Подивися відео ще раз і перевір, чи правильно ти все записав(ла). Випиши почуті слова про сніданок, обід, вечерю чи перекус і скажи, о котрій ти зазвичай їси.",
+        "transfer_prompt_fi": "Työkaverisi jättää usein lounaan väliin ja on iltapäivällä väsynyt. Mitä sanot hänelle? Anna kaksi ystävällistä neuvoa ja perustele ne.",
+        "delayed_recall_prompt_fi": "Huomenna: kerro ilman videota, milloin ja mitä syöt tavallisena päivänä ja mitä haluaisit muuttaa."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-elava",
+        "content_hash": "sha256:083cceb5cb1076e75f9e738fd49cd06dd480a556f64856ea01e21367fd279326"
+      }
+    },
+    {
+      "id": "ytm-nosta-viisaasti",
+      "youtube_catalog_id": "yt-r15-6C7FmBC0Xj8",
+      "title_fi": "Nosta viisaasti",
+      "title_uk": "як піднімати важке на роботі",
+      "cefr_suggested": "B1",
+      "material_kind": "youtube_video",
+      "publisher": "Työturvallisuuskeskus",
+      "source_page": "https://www.youtube.com/watch?v=6C7FmBC0Xj8",
+      "source_note_uk": "Відео відкривається на YouTube; застосунок його не копіює й не вбудовує.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "the oEmbed title and channel; the task author did not watch the video",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso video kerran. Mitä nostamisesta neuvotaan? Kirjoita kaksi ohjetta käskymuodossa. Mainitse vain kuulemasi tai näkemäsi ohjeet.",
+        "reflection_uk": "Подивися відео ще раз і звір свої дві поради. Скажи кожну двічі: одній людині (sinä) і групі (te).",
+        "transfer_prompt_fi": "Muutat uuteen asuntoon, ja ystäväsi auttaa sinua. Sohva on painava. Kerro ystävällesi vaihe vaiheelta, miten kannatte sen yhdessä.",
+        "delayed_recall_prompt_fi": "Huomenna: anna ilman videota kolme ohjetta ihmiselle, joka nostaa työssään painavia laatikoita."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-elava",
+        "content_hash": "sha256:12ef64b1b621f5af6098268ad7735cdc0ef23849f69d97660334e7b0939c9a0a"
+      }
     }
   ]
 }

@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-27",
+  "purpose": "Short passages of a video talk about children who learn everyday skills, for LEARN listening (learning/exercises/b1/audio-long/human-talk-v1.json). Not an exam recording.",
+  "work": "Ratkaisukeskeiset keinot lasten ja nuorten pedagogisessa ohjaamisessa (video)",
+  "speakers": "Ben Furman",
+  "publisher": "Taideyliopiston Avoin kampus, Suomen taide- ja kulttuurikasvatuksen observatorio",
+  "source_page": "https://aoe.fi/#/materiaali/2462",
+  "source_files": [
+    {
+      "file": "https://aoe.fi/api/v1/download/file/ptpljnhbenfurman1920x1080master6mbps-1713163806195.mp4",
+      "sha256": "b869e547caedeaf359b874ed3734743af47d3a5005ee276245c9a15046a66810",
+      "bytes": 768548712
+    }
+  ],
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "speaker_note": "The publisher's page names many people for the whole material; the speaker is named in the title of this video.",
+  "changes": "The passages are cut out of the publisher's recording, mixed to one channel, brought to one loudness with a 40 ms fade at each end and saved as MP3 (96 kb/s). The captions are new: the words come from three independent speech recognisers, and each word was scored against the sound. Fillers (niinku, tota), repetitions and false starts are left out; colloquial forms are kept as they are said. The passages and the captions are shared under the same licence, CC BY 4.0.",
+  "about_uk": "діти й нові вміння",
+  "voice_uk": "жива розповідь, розмовна мова, жвавий темп",
+  "credit_uk": "Розповідає Ben Furman. Уривок із відео для керівників дитячих гуртків, Taideyliopiston Avoin kampus",
+  "captions_note_uk": "Видавець не дав тексту розмови. Його склали з трьох програм розпізнавання, а кожне слово автоматично звірили зі звуком; на слух текст ніхто не звіряв. Розмовні форми залишено, а повтори й слова-заповнювачі (niinku, tota) пропущено.",
+  "checked_by_ear": false,
+  "total_seconds": 282.67,
+  "total_bytes": 3394201,
+  "items": [
+    {
+      "id": "julisteet-seinalla",
+      "title_fi": "Julisteet seinällä",
+      "path": "assets/audio/human/furman-taidot/julisteet-seinalla.mp3",
+      "captions_path": "assets/audio/human/furman-taidot/julisteet-seinalla.fi.vtt",
+      "start_seconds": 257.06,
+      "end_seconds": 296.24,
+      "duration_seconds": 39.21,
+      "gain_db": -2.0,
+      "bytes": 470876,
+      "sha256": "fa83c5488eb6f8d2dbce54eaef1532ce588eae157cad6258a384a0131ea6ebe6"
+    },
+    {
+      "id": "vakavalla-naamalla",
+      "title_fi": "Nimi uudelle taidolle",
+      "path": "assets/audio/human/furman-taidot/vakavalla-naamalla.mp3",
+      "captions_path": "assets/audio/human/furman-taidot/vakavalla-naamalla.fi.vtt",
+      "start_seconds": 336.76,
+      "end_seconds": 398.28,
+      "duration_seconds": 61.57,
+      "gain_db": -0.1,
+      "bytes": 739205,
+      "sha256": "dbe0e0364499414cb91adf4eb369d97de29464a89932ffe4d7c6594be134edf3"
+    },
+    {
+      "id": "nelivuotias-lyo",
+      "title_fi": "Nelivuotias lyö muita",
+      "path": "assets/audio/human/furman-taidot/nelivuotias-lyo.mp3",
+      "captions_path": "assets/audio/human/furman-taidot/nelivuotias-lyo.fi.vtt",
+      "start_seconds": 184.9,
+      "end_seconds": 241.84,
+      "duration_seconds": 56.97,
+      "gain_db": -1.6,
+      "bytes": 684035,
+      "sha256": "af3fcbb5c4414ba628cd585f583680199269f537da78e3f755cc8603b18b44a4"
+    },
+    {
+      "id": "miksi-minun-pitaa",
+      "title_fi": "Miksi minun pitää?",
+      "path": "assets/audio/human/furman-taidot/miksi-minun-pitaa.mp3",
+      "captions_path": "assets/audio/human/furman-taidot/miksi-minun-pitaa.fi.vtt",
+      "start_seconds": 609.1,
+      "end_seconds": 647.68,
+      "duration_seconds": 38.61,
+      "gain_db": -1.4,
+      "bytes": 463666,
+      "sha256": "33d9e1f79aacdad7340a4961995a57592cdacbbdf2729a4384c8ad09ce771c32"
+    },
+    {
+      "id": "mehua-lasista",
+      "title_fi": "Kun taito on opittu",
+      "path": "assets/audio/human/furman-taidot/mehua-lasista.mp3",
+      "captions_path": "assets/audio/human/furman-taidot/mehua-lasista.fi.vtt",
+      "start_seconds": 686.88,
+      "end_seconds": 732.06,
+      "duration_seconds": 45.22,
+      "gain_db": -1.7,
+      "bytes": 542974,
+      "sha256": "3dd43fed5292aa9b209494307a9b3ca02c11c657df4649cfb481a20220efc35c"
+    },
+    {
+      "id": "apua-unohtamiseen",
+      "title_fi": "Kun taito unohtuu",
+      "path": "assets/audio/human/furman-taidot/apua-unohtamiseen.mp3",
+      "captions_path": "assets/audio/human/furman-taidot/apua-unohtamiseen.fi.vtt",
+      "start_seconds": 882.1,
+      "end_seconds": 923.14,
+      "duration_seconds": 41.09,
+      "gain_db": -1.4,
+      "bytes": 493445,
+      "sha256": "d23d6562520fff6686ee26067c438eb7f29f661892c6ed1f8f6bc42155c68318"
+    }
+  ]
+}

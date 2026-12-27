@@ -16,6 +16,14 @@ import talkMaths from "../../../../assets/audio/human/matikkakummit/manifest.jso
 import talkBusiness from "../../../../assets/audio/human/yrittajan-matematiikka/manifest.json";
 import talkFears from "../../../../assets/audio/human/oppimisen-pelot/manifest.json";
 import talkSpeech from "../../../../assets/audio/human/puheterapeutin-tyo/manifest.json";
+import talkSkills from "../../../../assets/audio/human/furman-taidot/manifest.json";
+import talkHobby from "../../../../assets/audio/human/lammassaari-harrastus/manifest.json";
+import talkChildren from "../../../../assets/audio/human/sinkkonen-lapset/manifest.json";
+import talkTravel from "../../../../assets/audio/human/pesonen-matkailu/manifest.json";
+import talkSelling from "../../../../assets/audio/human/peuhkuri-myynti/manifest.json";
+import talkNature from "../../../../assets/audio/human/pajari-ymparisto/manifest.json";
+import talkPlain from "../../../../assets/audio/human/airaksinen-selkokieli/manifest.json";
+import talkHelping from "../../../../assets/audio/human/jatkotoimenpiteet/manifest.json";
 import exam from "../../../../learning/exercises/b1/exam-patterns/mini-rehearsals-v1.json";
 import training from "../../../../learning/exercises/b1/audio-training/index.json";
 import inferenceBank from "../../../../learning/exercises/b1/high-yield/reading-inference-bank.json";
@@ -139,12 +147,13 @@ export const isNovella = (l: { id: string }): boolean => novellaIds.has(l.id);
  * evidence-guided-listening). Each source keeps its own manifest: who speaks, the licence, where every passage was cut, and
  * the two sentences the screen says about the voices and about the text. Where the publisher does not say who says what, the
  * app does not guess. `spoken_forms` are words of the passage as they are said, beside the form one writes; the learner
- * recalls the written form before it is shown.
+ * recalls the written form before it is shown. A speaker who talks almost as one writes (near_written) has few such words or none.
  */
 export interface SpokenForm { said_fi: string; written_fi: string }
-export type TalkListening = ListeningLesson & { recording_id: string; level_target: string; scene_uk?: string; speak_fi: string; speak_uk: string; spoken_forms: SpokenForm[] };
+export type TalkListening = ListeningLesson & { recording_id: string; topic: string; level_target: string; scene_uk?: string; speak_fi: string; speak_uk: string; spoken_forms: SpokenForm[]; near_written?: true };
 type TalkSource = { speakers: string; license: string; source_page: string; about_uk: string; voice_uk: string; credit_uk: string; captions_note_uk: string; items: { id: string; path: string; captions_path: string }[] };
-const talkSources: TalkSource[] = [talkLecturers, talkDigital, talkMattila, talkMaths, talkBusiness, talkFears, talkSpeech];
+const talkSources: TalkSource[] = [talkLecturers, talkDigital, talkMattila, talkMaths, talkBusiness, talkFears, talkSpeech,
+  talkSkills, talkHobby, talkChildren, talkTravel, talkSelling, talkNature, talkPlain, talkHelping];
 const talkSourceOf = (l: { path: string }): TalkSource | undefined => talkSources.find(m => m.items.some(x => x.path === l.path));
 const talkCredit = new Map<string, LessonCredit>();
 export const talkLessons: TalkListening[] = learnerPool((talkData as unknown as { lessons: TalkListening[] }).lessons).filter(l => {
@@ -178,9 +187,9 @@ export const allListeningLessons: (ListeningLesson & { credit?: LessonCredit })[
   [...learnerPool((data as unknown as { lessons: ListeningLesson[] }).lessons), ...courseLessons, ...human, ...trainingLessons, ...videoLessons, ...novellaLessons, ...talkLessons];
 /** The LEARN listening pool: never a lesson an EXAM blueprint uses (EXAM-11 held-out isolation). */
 export const listeningLessons = allListeningLessons.filter(l => !examIds.has(l.id));
-const audio = import.meta.glob(["../../../../assets/audio/long/b1/*.ogg", "../../../../assets/audio/human/short-stories/*.mp3", "../../../../assets/audio/human/selkonovellit/*.mp3", "../../../../assets/audio/human/tamk-keskustelu/*.mp3", "../../../../assets/audio/human/sotepeda-digitaidot/*.mp3", "../../../../assets/audio/human/miestamo-mattila/*.mp3", "../../../../assets/audio/human/{matikkakummit,yrittajan-matematiikka,oppimisen-pelot,puheterapeutin-tyo}/*.mp3", "../../../../assets/audio/tts/harri/*.ogg", "../../../../assets/video/open/*.webm"],
+const audio = import.meta.glob(["../../../../assets/audio/long/b1/*.ogg", "../../../../assets/audio/human/short-stories/*.mp3", "../../../../assets/audio/human/selkonovellit/*.mp3", "../../../../assets/audio/human/tamk-keskustelu/*.mp3", "../../../../assets/audio/human/sotepeda-digitaidot/*.mp3", "../../../../assets/audio/human/miestamo-mattila/*.mp3", "../../../../assets/audio/human/{matikkakummit,yrittajan-matematiikka,oppimisen-pelot,puheterapeutin-tyo,furman-taidot,lammassaari-harrastus,sinkkonen-lapset,pesonen-matkailu,peuhkuri-myynti,pajari-ymparisto,airaksinen-selkokieli,jatkotoimenpiteet}/*.mp3", "../../../../assets/audio/tts/harri/*.ogg", "../../../../assets/video/open/*.webm"],
   { query: "?url", import: "default", eager: true }) as Record<string, string>;
-const vtt = import.meta.glob(["../../../../assets/audio/long/b1/*.vtt", "../../../../assets/audio/human/selkonovellit/*.vtt", "../../../../assets/audio/human/tamk-keskustelu/*.vtt", "../../../../assets/audio/human/sotepeda-digitaidot/*.vtt", "../../../../assets/audio/human/miestamo-mattila/*.vtt", "../../../../assets/audio/human/{matikkakummit,yrittajan-matematiikka,oppimisen-pelot,puheterapeutin-tyo}/*.vtt", "../../../../assets/video/open/*.vtt"], { query: "?url", import: "default", eager: true }) as Record<string, string>;
+const vtt = import.meta.glob(["../../../../assets/audio/long/b1/*.vtt", "../../../../assets/audio/human/selkonovellit/*.vtt", "../../../../assets/audio/human/tamk-keskustelu/*.vtt", "../../../../assets/audio/human/sotepeda-digitaidot/*.vtt", "../../../../assets/audio/human/miestamo-mattila/*.vtt", "../../../../assets/audio/human/{matikkakummit,yrittajan-matematiikka,oppimisen-pelot,puheterapeutin-tyo,furman-taidot,lammassaari-harrastus,sinkkonen-lapset,pesonen-matkailu,peuhkuri-myynti,pajari-ymparisto,airaksinen-selkokieli,jatkotoimenpiteet}/*.vtt", "../../../../assets/video/open/*.vtt"], { query: "?url", import: "default", eager: true }) as Record<string, string>;
 const txt = import.meta.glob(["../../../../assets/audio/long/b1/*.txt", "../../../../assets/audio/human/short-stories/*.txt"], { query: "?raw", import: "default", eager: true }) as Record<string, string>;
 const find = (m: Record<string, string>, repoPath?: string) => repoPath ? Object.entries(m).find(([k]) => k.endsWith("/" + repoPath))?.[1] ?? null : null;
 const posters = import.meta.glob("../../../../assets/video/open/*.jpg", { query: "?url", import: "default", eager: true }) as Record<string, string>;
@@ -195,7 +204,7 @@ export const alternatesFor = (l: ListeningLesson) => ((l as Partial<TrainingList
   .map(a => ({ ...a, url: find(audio, a.path) })).filter((a): a is AltRecording & { url: string } => a.url !== null);
 
 /** Subtitle cues of a lesson (its own transcript chunks with timing) — the segments for dictogloss. */
-const vttRaw = import.meta.glob(["../../../../assets/audio/long/b1/*.vtt", "../../../../assets/audio/human/selkonovellit/*.vtt", "../../../../assets/audio/human/tamk-keskustelu/*.vtt", "../../../../assets/audio/human/sotepeda-digitaidot/*.vtt", "../../../../assets/audio/human/miestamo-mattila/*.vtt", "../../../../assets/audio/human/{matikkakummit,yrittajan-matematiikka,oppimisen-pelot,puheterapeutin-tyo}/*.vtt", "../../../../assets/video/open/*.vtt"], { query: "?raw", import: "default", eager: true }) as Record<string, string>;
+const vttRaw = import.meta.glob(["../../../../assets/audio/long/b1/*.vtt", "../../../../assets/audio/human/selkonovellit/*.vtt", "../../../../assets/audio/human/tamk-keskustelu/*.vtt", "../../../../assets/audio/human/sotepeda-digitaidot/*.vtt", "../../../../assets/audio/human/miestamo-mattila/*.vtt", "../../../../assets/audio/human/{matikkakummit,yrittajan-matematiikka,oppimisen-pelot,puheterapeutin-tyo,furman-taidot,lammassaari-harrastus,sinkkonen-lapset,pesonen-matkailu,peuhkuri-myynti,pajari-ymparisto,airaksinen-selkokieli,jatkotoimenpiteet}/*.vtt", "../../../../assets/video/open/*.vtt"], { query: "?raw", import: "default", eager: true }) as Record<string, string>;
 export const cuesFor = (l: ListeningLesson): VttCue[] => {
   const raw = find(vttRaw, l.subtitles_path);
   return raw ? parseVttCues(raw) : [];

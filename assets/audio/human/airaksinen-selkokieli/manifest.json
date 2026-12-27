@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-27",
+  "purpose": "Short passages of a webinar talk about plain Finnish, for LEARN listening (learning/exercises/b1/audio-long/human-talk-v1.json). Not an exam recording.",
+  "work": "Vaikeasta helppoon – selkokieli tutuksi (webinar talk)",
+  "speakers": "Ella Airaksinen",
+  "publisher": "Nordiskt Nätverk för Vuxnas Lärande (NVL)",
+  "source_page": "https://aoe.fi/#/materiaali/2946",
+  "source_files": [
+    {
+      "file": "https://aoe.fi/api/v1/download/file/kielitietoellahd1080p-1680788361111.mp4",
+      "sha256": "631a0b815b5b14a0fb8ca2c78eea19d65fde0b33fec4de2c21c2a3e9f78e9787",
+      "bytes": 47330885
+    }
+  ],
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "speaker_note": "One speaker, who says the name in the recording.",
+  "changes": "The passages are cut out of the publisher's recording, mixed to one channel, brought to one loudness with a 40 ms fade at each end and saved as MP3 (96 kb/s). The captions are new: the words come from three independent speech recognisers, and each word was scored against the sound. Fillers (niinku, tota), repetitions and false starts are left out; colloquial forms are kept as they are said. The passages and the captions are shared under the same licence, CC BY-SA 4.0.",
+  "about_uk": "проста фінська мова",
+  "voice_uk": "жива розповідь, швидкий темп",
+  "credit_uk": "Розповідає Ella Airaksinen (Selkokeskus). Уривок із запису вебінару «Vaikeasta helppoon – selkokieli tutuksi», Nordiskt Nätverk för Vuxnas Lärande",
+  "captions_note_uk": "Видавець не дав тексту розмови. Його склали з трьох програм розпізнавання, а кожне слово автоматично звірили зі звуком; на слух текст ніхто не звіряв. Розмовні форми залишено, а повтори й слова-заповнювачі (niinku, tota) пропущено.",
+  "checked_by_ear": false,
+  "total_seconds": 179.59,
+  "total_bytes": 2156534,
+  "items": [
+    {
+      "id": "hankala-teksti",
+      "title_fi": "Hankala teksti",
+      "path": "assets/audio/human/airaksinen-selkokieli/hankala-teksti.mp3",
+      "captions_path": "assets/audio/human/airaksinen-selkokieli/hankala-teksti.fi.vtt",
+      "start_seconds": 432.02,
+      "end_seconds": 479.8,
+      "duration_seconds": 47.83,
+      "gain_db": 8.4,
+      "bytes": 574320,
+      "sha256": "30ce3127cb78a15e3808ac9db6ba951041577cb26bf64083b92110fec1f62463"
+    },
+    {
+      "id": "yksi-asia-kerrallaan",
+      "title_fi": "Ohjeita kirjoittajalle",
+      "path": "assets/audio/human/airaksinen-selkokieli/yksi-asia-kerrallaan.mp3",
+      "captions_path": "assets/audio/human/airaksinen-selkokieli/yksi-asia-kerrallaan.fi.vtt",
+      "start_seconds": 644.24,
+      "end_seconds": 680.24,
+      "duration_seconds": 36.05,
+      "gain_db": 7.7,
+      "bytes": 432946,
+      "sha256": "1178ae7692fe203ecf4b3a17ea1437568b3af44ff3bd2fc1e43dac1fe6f4732b"
+    },
+    {
+      "id": "vaikeat-sanat",
+      "title_fi": "Vaikeat sanat",
+      "path": "assets/audio/human/airaksinen-selkokieli/vaikeat-sanat.mp3",
+      "captions_path": "assets/audio/human/airaksinen-selkokieli/vaikeat-sanat.fi.vtt",
+      "start_seconds": 688.34,
+      "end_seconds": 735.76,
+      "duration_seconds": 47.46,
+      "gain_db": 8.3,
+      "bytes": 569932,
+      "sha256": "7134c9ebd4d4770cda3599169ae29c3ee586ab424a4ec875748d81e52867e64e"
+    },
+    {
+      "id": "kuka-tarvitsee-selkokielta",
+      "title_fi": "Kuka tarvitsee selkokieltä?",
+      "path": "assets/audio/human/airaksinen-selkokieli/kuka-tarvitsee-selkokielta.mp3",
+      "captions_path": "assets/audio/human/airaksinen-selkokieli/kuka-tarvitsee-selkokielta.fi.vtt",
+      "start_seconds": 240.6,
+      "end_seconds": 288.82,
+      "duration_seconds": 48.25,
+      "gain_db": 7.5,
+      "bytes": 579336,
+      "sha256": "5354eceac5a91da743f37af2dfc25f482d18bd0a1a541d1d5a4a97c72eb9f7d4"
+    }
+  ]
+}

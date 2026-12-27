@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-27",
+  "purpose": "Short passages of a video talk about feelings and motivation in a hobby, for LEARN listening (learning/exercises/b1/audio-long/human-talk-v1.json). Not an exam recording.",
+  "work": "Tunteet ja motivaatio nuoren harrastajan elämässä (video)",
+  "speakers": "Heidi Lammassaari",
+  "publisher": "Taideyliopiston Avoin kampus, Suomen taide- ja kulttuurikasvatuksen observatorio",
+  "source_page": "https://aoe.fi/#/materiaali/2462",
+  "source_files": [
+    {
+      "file": "https://aoe.fi/api/v1/download/file/ptpljnhheidilammassaari1920x1080master6mbps-1713163806199.mp4",
+      "sha256": "4567428fe18a745cd93bd29694f12ff1bd64c650a05d63415cb143b84e2f1cf0",
+      "bytes": 744510191
+    }
+  ],
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "speaker_note": "The publisher's page names many people for the whole material; the speaker is named in the title of this video.",
+  "changes": "The passages are cut out of the publisher's recording, mixed to one channel, brought to one loudness with a 40 ms fade at each end and saved as MP3 (96 kb/s). The captions are new: the words come from three independent speech recognisers, and each word was scored against the sound. Fillers (niinku, tota), repetitions and false starts are left out; colloquial forms are kept as they are said. The passages and the captions are shared under the same licence, CC BY 4.0.",
+  "about_uk": "хобі, почуття й бажання вчитися",
+  "voice_uk": "жива розповідь, швидкий темп",
+  "credit_uk": "Розповідає Heidi Lammassaari. Уривок із відео для керівників дитячих гуртків, Taideyliopiston Avoin kampus",
+  "captions_note_uk": "Видавець не дав тексту розмови. Його склали з трьох програм розпізнавання, а кожне слово автоматично звірили зі звуком; на слух текст ніхто не звіряв. Розмовні форми залишено, а повтори й слова-заповнювачі (niinku, tota) пропущено.",
+  "checked_by_ear": false,
+  "total_seconds": 150.6,
+  "total_bytes": 1808583,
+  "items": [
+    {
+      "id": "harrastus-ja-muu-elama",
+      "title_fi": "Harrastus ja muu elämä",
+      "path": "assets/audio/human/lammassaari-harrastus/harrastus-ja-muu-elama.mp3",
+      "captions_path": "assets/audio/human/lammassaari-harrastus/harrastus-ja-muu-elama.fi.vtt",
+      "start_seconds": 190.76,
+      "end_seconds": 225.28,
+      "duration_seconds": 34.56,
+      "gain_db": -2.7,
+      "bytes": 415078,
+      "sha256": "0e8436ed330222c4a02ca1b346a6d5811665b3b36899ba84ec35d647bbcd9de0"
+    },
+    {
+      "id": "vaikea-vai-helppo",
+      "title_fi": "Vaikea vai helppo?",
+      "path": "assets/audio/human/lammassaari-harrastus/vaikea-vai-helppo.mp3",
+      "captions_path": "assets/audio/human/lammassaari-harrastus/vaikea-vai-helppo.fi.vtt",
+      "start_seconds": 633.48,
+      "end_seconds": 679.14,
+      "duration_seconds": 45.69,
+      "gain_db": -1.5,
+      "bytes": 548616,
+      "sha256": "805b530488d669a8dd9325dca0c109bd4ae7ec47fd48349ddc721190d3cbd72b"
+    },
+    {
+      "id": "ihan-hyva",
+      "title_fi": "”Ihan hyvä”",
+      "path": "assets/audio/human/lammassaari-harrastus/ihan-hyva.mp3",
+      "captions_path": "assets/audio/human/lammassaari-harrastus/ihan-hyva.fi.vtt",
+      "start_seconds": 688.08,
+      "end_seconds": 724.38,
+      "duration_seconds": 36.34,
+      "gain_db": -2.3,
+      "bytes": 436394,
+      "sha256": "83b857c73e722ca68219f5c9cb6d33b9fdbbbe481994509ef6a3982cc07fbe31"
+    },
+    {
+      "id": "miksi-teit-nain",
+      "title_fi": "Suorituksen jälkeen",
+      "path": "assets/audio/human/lammassaari-harrastus/miksi-teit-nain.mp3",
+      "captions_path": "assets/audio/human/lammassaari-harrastus/miksi-teit-nain.fi.vtt",
+      "start_seconds": 752.58,
+      "end_seconds": 786.56,
+      "duration_seconds": 34.01,
+      "gain_db": -0.4,
+      "bytes": 408495,
+      "sha256": "68e8089561b13ba44702dd8a1043861fba271bddda5c4354cc9c47f877599f8e"
+    }
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-27",
+  "purpose": "Short passages of video lessons about how people buy and how shops sell, for LEARN listening (learning/exercises/b1/audio-long/human-talk-v1.json). Not an exam recording.",
+  "work": "Teema 1: Myynnin psykologia (five videos of the project Muutoksen kesyttäjä, 2023)",
+  "speakers": "Katriina Peuhkuri",
+  "publisher": "Hämeen ammattikorkeakoulu (HAMK), Muutoksen kesyttäjä -hanke",
+  "source_page": "https://aoe.fi/#/materiaali/3124",
+  "source_files": [
+    {
+      "part": 1,
+      "file": "https://aoe.fi/api/v1/download/file/muutoksenkesyttajahankemyynninpsykologia120230525093228meetingrecording-1686731128448.mp4",
+      "sha256": "cdae12771e28dba457d3ef06afceb0affc79d397daa8e79576f38830c3ac7fed",
+      "bytes": 22507356
+    },
+    {
+      "part": 2,
+      "file": "https://aoe.fi/api/v1/download/file/muutoksenkesyttajahankemyynninpsykologia220230526111119meetingrecording2-1686732309620.mp4",
+      "sha256": "81a26017dd117ab3ed7749dfbea9d81c27763e5adc14b86673ab258dc94f85aa",
+      "bytes": 11970108
+    },
+    {
+      "part": 3,
+      "file": "https://aoe.fi/api/v1/download/file/muutoksenkesyttajahankemyynninpsykologia320230526124930meetingrecording-1686732505601.mp4",
+      "sha256": "aab6b2205601541ca6d532fae6a8082787138a77b2c946532c4dd7fe8ea050de",
+      "bytes": 9667381
+    },
+    {
+      "part": 4,
+      "file": "https://aoe.fi/api/v1/download/file/muutoksenkesyttajahankemyynninpsykologia420230526144216meetingrecording-1686732772876.mp4",
+      "sha256": "07244134e2434d8dc1328135cfcc442ed6f6b0f7966e557c5c917d5530b631ef",
+      "bytes": 18752999
+    },
+    {
+      "part": 5,
+      "file": "https://aoe.fi/api/v1/download/file/muutoksenkesyttajahankevuorovaikutusjaaktiivinenvaikutussomessa20230531151145meetingrecording-1686740231870.mp4",
+      "sha256": "36654bfc6d5f6192edc0d11490cd1615f86e629c6312909df32b28102395e7cb",
+      "bytes": 26894926
+    }
+  ],
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "speaker_note": "One speaker, named in the title of the material.",
+  "changes": "The passages are cut out of the publisher's recording, mixed to one channel, brought to one loudness with a 40 ms fade at each end and saved as MP3 (96 kb/s). The captions are new: the words come from three independent speech recognisers, and each word was scored against the sound. Fillers (niinku, tota), repetitions and false starts are left out; colloquial forms are kept as they are said. The passages and the captions are shared under the same licence, CC BY 4.0.",
+  "about_uk": "покупки, реклама, магазини",
+  "voice_uk": "відеоурок, чітка мова, спокійний темп",
+  "credit_uk": "Розповідає Katriina Peuhkuri. Уривок із відеоуроків «Myynnin psykologia», Hämeen ammattikorkeakoulu",
+  "captions_note_uk": "Видавець не дав тексту розмови. Його склали з трьох програм розпізнавання, а кожне слово автоматично звірили зі звуком; на слух текст ніхто не звіряв. Розмовні форми залишено, а повтори й слова-заповнювачі (niinku, tota) пропущено.",
+  "checked_by_ear": false,
+  "total_seconds": 361.75,
+  "total_bytes": 4344146,
+  "items": [
+    {
+      "id": "kaksi-yhden-hinnalla",
+      "title_fi": "Kaksi yhden hinnalla",
+      "path": "assets/audio/human/peuhkuri-myynti/kaksi-yhden-hinnalla.mp3",
+      "captions_path": "assets/audio/human/peuhkuri-myynti/kaksi-yhden-hinnalla.fi.vtt",
+      "part": 3,
+      "start_seconds": 56.18,
+      "end_seconds": 97.14,
+      "duration_seconds": 40.99,
+      "gain_db": 2.0,
+      "bytes": 492191,
+      "sha256": "d697d75e5742955c56df0e23d5e43ebcab6572676c9831a52449b1dd7b641be0"
+    },
+    {
+      "id": "mina-vain-katselen",
+      "title_fi": "Myyjä ja ostaja",
+      "path": "assets/audio/human/peuhkuri-myynti/mina-vain-katselen.mp3",
+      "captions_path": "assets/audio/human/peuhkuri-myynti/mina-vain-katselen.fi.vtt",
+      "part": 3,
+      "start_seconds": 112.18,
+      "end_seconds": 144.1,
+      "duration_seconds": 31.95,
+      "gain_db": 1.3,
+      "bytes": 383731,
+      "sha256": "189e5704ddb5f576a227cebf8081603a895a0d54bdd54282d41fe9823a998575"
+    },
+    {
+      "id": "tunne-ja-jarki",
+      "title_fi": "Tunne ja järki",
+      "path": "assets/audio/human/peuhkuri-myynti/tunne-ja-jarki.mp3",
+      "captions_path": "assets/audio/human/peuhkuri-myynti/tunne-ja-jarki.fi.vtt",
+      "part": 1,
+      "start_seconds": 247.36,
+      "end_seconds": 281.7,
+      "duration_seconds": 34.38,
+      "gain_db": 1.7,
+      "bytes": 412884,
+      "sha256": "930d685c86d2e1edd0462b2e7a5c9b675924afbe046d4f4fa917b710cb3cd35f"
+    },
+    {
+      "id": "mainonnan-alku",
+      "title_fi": "Mainoksia 1960-luvulta",
+      "path": "assets/audio/human/peuhkuri-myynti/mainonnan-alku.mp3",
+      "captions_path": "assets/audio/human/peuhkuri-myynti/mainonnan-alku.fi.vtt",
+      "part": 1,
+      "start_seconds": 108.72,
+      "end_seconds": 149.96,
+      "duration_seconds": 41.27,
+      "gain_db": 1.4,
+      "bytes": 495640,
+      "sha256": "a568589d7d37a744a49ee35134f23753c492f1fe84b5cf8ecf0d352c3ac39f48"
+    },
+    {
+      "id": "kolme-ohjetta",
+      "title_fi": "Kolme ohjetta",
+      "path": "assets/audio/human/peuhkuri-myynti/kolme-ohjetta.mp3",
+      "captions_path": "assets/audio/human/peuhkuri-myynti/kolme-ohjetta.fi.vtt",
+      "part": 5,
+      "start_seconds": 760.54,
+      "end_seconds": 806.0,
+      "duration_seconds": 45.51,
+      "gain_db": 1.5,
+      "bytes": 546422,
+      "sha256": "b9bc6777fc71eda8b987651072c61e96ed9edb08c3830ee1d1ad36d9a240df3f"
+    },
+    {
+      "id": "musiikki-ja-valot",
+      "title_fi": "Musiikki ja valot",
+      "path": "assets/audio/human/peuhkuri-myynti/musiikki-ja-valot.mp3",
+      "captions_path": "assets/audio/human/peuhkuri-myynti/musiikki-ja-valot.fi.vtt",
+      "part": 4,
+      "start_seconds": 53.06,
+      "end_seconds": 85.48,
+      "duration_seconds": 32.47,
+      "gain_db": 1.3,
+      "bytes": 390000,
+      "sha256": "8a92ac00dd265d97bf9f3b91d442d4a6efdab0d52dbe8b1e14bb47fbc0e7198c"
+    },
+    {
+      "id": "hyllyn-paadyt",
+      "title_fi": "Hyllyjen päädyt",
+      "path": "assets/audio/human/peuhkuri-myynti/hyllyn-paadyt.mp3",
+      "captions_path": "assets/audio/human/peuhkuri-myynti/hyllyn-paadyt.fi.vtt",
+      "part": 4,
+      "start_seconds": 384.98,
+      "end_seconds": 425.36,
+      "duration_seconds": 40.41,
+      "gain_db": 1.1,
+      "bytes": 485295,
+      "sha256": "98a76a6f59ee0fc5a6c7d09a2b5a0564dfa77d6bc7e455df7432481af021889e"
+    },
+    {
+      "id": "huonot-arvostelut",
+      "title_fi": "Viisi tähteä?",
+      "path": "assets/audio/human/peuhkuri-myynti/huonot-arvostelut.mp3",
+      "captions_path": "assets/audio/human/peuhkuri-myynti/huonot-arvostelut.fi.vtt",
+      "part": 2,
+      "start_seconds": 25.56,
+      "end_seconds": 86.62,
+      "duration_seconds": 61.1,
+      "gain_db": 1.4,
+      "bytes": 733563,
+      "sha256": "df6a8968fdbd6430af15538c2626f74d7fa8dd623be9692585e50a456b9729a9"
+    },
+    {
+      "id": "en-muista-ulkoa",
+      "title_fi": "Kun et tiedä vastausta",
+      "path": "assets/audio/human/peuhkuri-myynti/en-muista-ulkoa.mp3",
+      "captions_path": "assets/audio/human/peuhkuri-myynti/en-muista-ulkoa.fi.vtt",
+      "part": 2,
+      "start_seconds": 150.66,
+      "end_seconds": 184.28,
+      "duration_seconds": 33.67,
+      "gain_db": 1.2,
+      "bytes": 404420,
+      "sha256": "bdf2e9aa2e965512894b6c5578049c8cd04cce5ee755ade9aeeeaafd817ea27c"
+    }
+  ]
+}

@@ -9,19 +9,27 @@ import maths from "../../../../assets/audio/human/matikkakummit/manifest.json";
 import business from "../../../../assets/audio/human/yrittajan-matematiikka/manifest.json";
 import fears from "../../../../assets/audio/human/oppimisen-pelot/manifest.json";
 import speech from "../../../../assets/audio/human/puheterapeutin-tyo/manifest.json";
+import skills from "../../../../assets/audio/human/furman-taidot/manifest.json";
+import hobby from "../../../../assets/audio/human/lammassaari-harrastus/manifest.json";
+import children from "../../../../assets/audio/human/sinkkonen-lapset/manifest.json";
+import travel from "../../../../assets/audio/human/pesonen-matkailu/manifest.json";
+import selling from "../../../../assets/audio/human/peuhkuri-myynti/manifest.json";
+import nature from "../../../../assets/audio/human/pajari-ymparisto/manifest.json";
+import plain from "../../../../assets/audio/human/airaksinen-selkokieli/manifest.json";
+import helping from "../../../../assets/audio/human/jatkotoimenpiteet/manifest.json";
 import { courseUnits } from "./course.ts";
 import { creditFor, cuesFor, glossesFor, lineCaptions, listeningLessons, liveVoiceOf, mediaFor, sceneOf, talkLessons } from "./listening.ts";
 import { skillRetentionBank } from "./skillRetention.ts";
 
-const sources = [lecturers, digital, mattila, maths, business, fears, speech];
+const sources = [lecturers, digital, mattila, maths, business, fears, speech, skills, hobby, children, travel, selling, nature, plain, helping];
 const sourceOf = (path: string) => sources.find(m => m.items.some(i => i.path === path))!;
 /** «tota asiaa» is the pronoun (tuota asiaa); «tota» alone is a filler. */
-const FILLER = /(?<!\p{L})(niinkun?|tota(?! (asiaa|puolta)))(?!\p{L})/iu;
+const FILLER = /(?<!\p{L})(niinkun?|tota(?! (asiaa|tekstin|puolta)))(?!\p{L})/iu;
 const said = (term: string, text: string) => new RegExp(`(?<!\\p{L})${term}(?!\\p{L})`, "iu").test(text);
 
 describe("real conversations: real people, an ordinary speaking rate, an open licence", () => {
-  it("every saved passage of the seven recordings is a listening lesson with captions, the credit, licence and page of its own recording; the screen says that nobody checked the text by ear; none is exam or delayed-check material", () => {
-    expect(sources.map(m => m.items.length)).toEqual([15, 6, 10, 6, 5, 3, 8]);
+  it("every saved passage of the fifteen recordings is a listening lesson with captions, the credit, licence and page of its own recording; the screen says that nobody checked the text by ear; none is exam or delayed-check material", () => {
+    expect(sources.map(m => m.items.length)).toEqual([15, 6, 10, 6, 5, 3, 8, 6, 4, 2, 3, 9, 3, 4, 5]);
     expect(talkLessons.map(l => l.path).sort()).toEqual(sources.flatMap(m => m.items.map(i => i.path)).sort());
     const held = JSON.stringify([exam, skillRetentionBank.listening]);                   // fast talk would make a later check harder than the earlier one
     for (const l of talkLessons) {
@@ -35,7 +43,7 @@ describe("real conversations: real people, an ordinary speaking rate, an open li
       expect(held).not.toContain(l.id);
       expect(glossesFor(l)!.glosses.length, l.id).toBeGreaterThanOrEqual(6);
     }
-    expect(new Set(sources.map(m => `${m.license} ${m.source_page}`)).size).toBe(sources.length);
+    expect(new Set(sources.map(m => `${m.license} ${m.source_page} ${m.credit_uk}`)).size).toBe(sources.length);
     expect(sources.every(m => m.checked_by_ear === false)).toBe(true);
   });
 
@@ -50,12 +58,13 @@ describe("real conversations: real people, an ordinary speaking rate, an open li
     }
   });
 
-  /** Speakers who talk almost as one writes: their passage has only one or two spoken words. */
+  /** Speakers who talk almost as one writes: their passage has one or two spoken words; a prepared talk may have none (near_written). */
   const nearWritten = new Set(["talk-sama-juttu", "talk-lahipiiri-mukaan", "talk-yllattava-tyopaikka", "talk-mika-innostaa"]);
   it("kirja-puhe: each spoken form stands in the passage and has another written form; the questions and the own turn are standard Finnish", () => {
     for (const l of talkLessons) {
       const forms = liveVoiceOf(l)!.spoken_forms!, text = mediaFor(l).transcript!;
-      expect(forms.length, l.id).toBeGreaterThanOrEqual(nearWritten.has(l.id) ? 1 : 3);
+      expect(forms.length, l.id).toBeGreaterThanOrEqual(l.near_written ? 0 : nearWritten.has(l.id) ? 1 : 3);
+      if (l.near_written) expect(forms.length, l.id).toBeLessThan(3);
       for (const f of forms) {
         expect(said(f.said_fi, text), `${l.id}: ${f.said_fi}`).toBe(true);
         expect(f.written_fi).not.toBe(f.said_fi);
@@ -92,11 +101,11 @@ describe("real conversations: real people, an ordinary speaking rate, an open li
     expect(listeningView(run([...heard, { type: "REQUEST_SUPPORT", kind: "transcript" }]), l)).toMatchObject({ showTranscript: true, independent: false });
   });
 
-  it("the course by themes gives a passage at its own level: thirteen units listen to one, each passage once", () => {
+  it("the course by themes gives a passage at its own level: nineteen units listen to one, each passage once", () => {
     const stage: Record<string, string> = { B1: "b1", "B1+": "b1plus", "B2.1": "b21" };
     const used = courseUnits.flatMap(u => u.steps.flatMap(s => s.tasks.map(t => ({ u, l: talkLessons.find(l => l.id === t.id) }))).filter(x => x.l));
-    expect(used).toHaveLength(13);
-    expect(new Set(used.map(x => x.l!.id)).size).toBe(13);
+    expect(used).toHaveLength(19);
+    expect(new Set(used.map(x => x.l!.id)).size).toBe(19);
     for (const { u, l } of used) expect(u.stage, `${u.id}: ${l!.id}`).toBe(stage[l!.level_target]);
   });
 });
