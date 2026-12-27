@@ -19,7 +19,7 @@ const readEstimate = async (): Promise<Estimate | null> => {
 const STATE_UK: Record<PackState, string> = { downloaded: "збережено для офлайну", partial: "частково збережено", online_only: "лише з інтернетом" };
 
 export function OfflineScreen({ onHome }: { onHome: () => void }) {
-  const [manifest, setManifest] = useState<OfflineManifest | null | "loading">("loading");
+  const [manifest, setManifest] = useState<OfflineManifest | null | "loading" | "unreachable">("loading");
   /** Null: the saved files are still being checked (over two thousand of them can take a phone some seconds). */
   const [rows, setRows] = useState<Row[] | null>(null);
   /** Also a saving begun from a task. */
@@ -38,12 +38,13 @@ export function OfflineScreen({ onHome }: { onHome: () => void }) {
       setMessage({ text: "Не вдалося перевірити офлайн-файли в браузері. Не розраховуй на них без інтернету.", error: true });
     }
   }
-  useEffect(() => { void Promise.all([loadManifest(), Promise.race([readEstimate(), new Promise<null>(done => setTimeout(() => done(null), 1000))])]).then(([m, e]) => { setEstimate(e); setManifest(m); }); }, []);
+  const [turn, setTurn] = useState(0);
+  useEffect(() => { void Promise.all([loadManifest(), Promise.race([readEstimate(), new Promise<null>(done => setTimeout(() => done(null), 1000))])]).then(([m, e]) => { setEstimate(e); setManifest(m); }); }, [turn]);
   // Read again whenever a saving ends, also one that was started elsewhere.
-  useEffect(() => { if (manifest && manifest !== "loading" && supported && !saving) void refresh(manifest); }, [manifest, saving]);
+  useEffect(() => { if (manifest && typeof manifest === "object" && supported && !saving) void refresh(manifest); }, [manifest, saving]);
 
   async function download(pack: OfflinePack) {
-    if (manifest === null || manifest === "loading") return;
+    if (manifest === null || typeof manifest === "string") return;
     setMessage(null);
     const r = await save(pack);
     if (!r) return;
@@ -51,7 +52,7 @@ export function OfflineScreen({ onHome }: { onHome: () => void }) {
       : { text: `НЕ збережено повністю: ${SAVE_PROBLEM_UK[r.reason]} (${r.failedUrl.split("/").pop()}). Уже збережені файли лишилися; спробуй ще раз.`, error: true });
   }
   async function remove(pack: OfflinePack) {
-    if (manifest === null || manifest === "loading") return;
+    if (manifest === null || typeof manifest === "string") return;
     await removePack(pack, caches);
     setMessage({ text: `«${pack.title_uk}» видалено з офлайн-сховища. Твій прогрес не змінено.`, error: false });
     await refresh(manifest);
@@ -60,9 +61,13 @@ export function OfflineScreen({ onHome }: { onHome: () => void }) {
   return (
     <section className="panel" aria-labelledby="off-title">
       <p className="eyebrow">Офлайн</p>
-      <h1 id="off-title">Офлайн-доступ</h1>
+      <h1 id="off-title" tabIndex={-1}>Офлайн-доступ</h1>
       {!supported ? <p>Цей браузер не підтримує офлайн-режим. Застосунок працює лише з інтернетом; прогрес однаково зберігається на пристрої.</p>
         : manifest === "loading" ? <p className="muted">Перевіряю…</p>
+        : manifest === "unreachable" ? <>
+            <p role="status">Інтернет зараз не відповідає, тому не видно, що можна зберегти. Уже збережене працює й так.</p>
+            <div className="actions"><button type="button" className="btn secondary" onClick={() => { document.getElementById("off-title")?.focus(); setTurn(turn + 1); }}>Перевірити ще раз</button></div>
+          </>
         : manifest === null ? <p>Офлайн-режим доступний лише у зібраній версії застосунку (не в режимі розробки).</p>
         : (
           <>

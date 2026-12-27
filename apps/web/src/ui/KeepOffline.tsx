@@ -18,7 +18,7 @@ const PACK_UK: Record<OfflinePack["id"], string> = { audio: "Усі коротк
 export function KeepOffline({ src, problem, always = false, video = false }: { src: string; problem: RecordingProblem | null; always?: boolean; video?: boolean }) {
   const what = video ? "відео" : "запис";
   const [missed, setMissed] = useState(false), [open, setOpen] = useState(false);
-  const [found, setFound] = useState<Found | null | "loading">("loading");
+  const [found, setFound] = useState<Found | null | "loading" | "unreachable">("loading"), [turn, setTurn] = useState(0);
   const [said, setSaid] = useState<{ text: string; error: boolean } | null>(null);
   const saving = useSaving(), busy = saving !== null;
   useEffect(() => { if (problem === "offline_missing") { setMissed(true); setOpen(true); } }, [problem]);
@@ -27,12 +27,13 @@ export function KeepOffline({ src, problem, always = false, video = false }: { s
     let on = true;
     void (async () => {
       const manifest = typeof caches === "undefined" || !("serviceWorker" in navigator) ? null : await loadManifest();
+      if (manifest === "unreachable") { if (on) setFound(manifest); return; }
       const at = manifest && packOf(manifest, src, document.baseURI);
       const here = !!at && await caches.match(new URL(src, document.baseURI).href).then(r => !!r, () => false);
       if (on) setFound(at ? { ...at, here } : null);
     })();
     return () => { on = false; };
-  }, [open, problem, busy, src]);
+  }, [open, problem, busy, src, turn]);
 
   if (problem === "offline_missing") return <p className="muted">Коли інтернет повернеться, {what} можна буде зберегти прямо тут.</p>;
   if (problem || !(always || missed)) return null;
@@ -42,12 +43,15 @@ export function KeepOffline({ src, problem, always = false, video = false }: { s
     if (r) setSaid(r.ok ? { text: all ? `${PACK_UK[f.pack.id]} збережено.` : `Збережено: ${what} працюватиме й без інтернету.`, error: false }
       : { text: `Не вдалося зберегти: ${SAVE_PROBLEM_UK[r.reason]}. Завдання можна робити далі.`, error: true });
   }
-  const many = found && found !== "loading" && found.pack.files.length > 1 ? found : null;
+  const many = found && typeof found === "object" && found.pack.files.length > 1 ? found : null;
   return (
     <details className="keep-offline" open={open} onToggle={e => setOpen(e.currentTarget.open)} data-testid="keep-offline">
       <summary>{video ? "Дивитися" : "Слухати"} без інтернету</summary>
       {found === "loading" ? <p className="muted">Перевіряю…</p>
-        : found === null ? <p className="muted">Тут зберегти {what} не вийде: потрібна зібрана версія застосунку в браузері, який вміє працювати без інтернету.</p>
+        : found === "unreachable" ? <>
+          <p role="status">Інтернет ще не відповідає, тому не видно, чи можна зберегти {what}. Завдання можна робити далі.</p>
+          <div className="actions"><button type="button" className="btn secondary" onClick={e => { e.currentTarget.closest("details")?.querySelector("summary")?.focus(); setTurn(turn + 1); }}>Перевірити ще раз</button></div>
+        </> : found === null ? <p className="muted">Тут зберегти {what} не вийде: потрібна зібрана версія застосунку в браузері, який вміє працювати без інтернету.</p>
         : <>
           {found.here && !said && <p>{video ? "Це відео" : "Цей запис"} вже збережено на пристрої.</p>}
           {!found.here && !busy && <p>За бажанням можна зберегти {what} на пристрої. Само нічого не завантажується, а завдання можна робити й без цього.</p>}

@@ -10,11 +10,18 @@ export interface CacheLike { match(url: string): Promise<Response | undefined>; 
 export interface CachesLike { open(name: string): Promise<CacheLike> }
 const absolute = (url: string) => new URL(url, document.baseURI).href;
 
-export async function loadManifest(fetchFn: typeof fetch = fetch): Promise<OfflineManifest | null> {
-  try {
-    const r = await fetchFn("./offline-manifest.json", { cache: "no-store" });
-    return r.ok ? (await r.json()) as OfflineManifest : null;
-  } catch { return null; }
+/** The list of files that can be kept. null: this build has none. "unreachable": the network did not give it — the very first
+ * request after the internet comes back often fails, so it is asked again twice before that is said. */
+export async function loadManifest(fetchFn: typeof fetch = fetch, wait = (ms: number) => new Promise<void>(r => setTimeout(r, ms))): Promise<OfflineManifest | null | "unreachable"> {
+  for (const pause of [400, 1200, 0]) {
+    try {
+      const r = await fetchFn("./offline-manifest.json", { cache: "no-store" });
+      if (r.ok) { const text = await r.text(); try { return JSON.parse(text) as OfflineManifest; } catch { return null; } }
+      if (r.status < 500) return null;
+    } catch { /* no answer: the same as a server that is not there yet */ }
+    if (pause) await wait(pause);
+  }
+  return "unreachable";
 }
 
 /** A pack holds over a thousand short recordings: one after another, each waits for a whole round trip to the server. Up to

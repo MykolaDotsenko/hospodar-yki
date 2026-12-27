@@ -138,6 +138,32 @@ test.describe("UC-02 saving from the task", () => {
     await page.getByRole("button", { name: "Офлайн-доступ" }).click();
     await expect(page.getByRole("list", { name: "Офлайн-пакети" }).getByRole("listitem").first()).toContainText(/частково збережено \(1 з \d+\)/);
   });
+
+  test("UC-02 the internet is back but does not answer yet: the task and «Офлайн-доступ» say that, not that saving is impossible, and asking again brings the offer", async ({ page, context }) => {
+    await page.setViewportSize({ width: 320, height: 720 });
+    let silent = true;
+    await context.route(/offline-manifest\.json/, r => silent ? r.abort("connectionfailed") : r.continue());
+    await page.goto("./");
+    await openListening(page);
+    const offer = page.getByTestId("keep-offline"), again = page.getByRole("button", { name: "Перевірити ще раз" });
+    await offer.getByText("Слухати без інтернету").click();
+    await expect(offer.getByRole("status")).toContainText("Інтернет ще не відповідає");
+    await expect(offer).not.toContainText("не вийде");
+    expect(await serious(page)).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
+    silent = false;
+    await again.click();
+    await expect(offer.getByRole("button", { name: /^Лише цей запис · .+МБ$/ })).toBeVisible();
+    await expect(offer.locator("summary")).toBeFocused();
+    silent = true;
+    await page.getByRole("button", { name: "Зберегти та вийти" }).click();
+    await page.getByRole("button", { name: "Офлайн-доступ" }).click();
+    await expect(page.getByText("Інтернет зараз не відповідає")).toBeVisible();
+    silent = false;
+    await again.click();
+    await expect(page.getByRole("list", { name: "Офлайн-пакети" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Офлайн-доступ" })).toBeFocused();
+  });
 });
 
 test("a format this browser cannot play: the LEARN player names it; in the EXAM the counted listen stays unspent with its button off", async ({ page }) => {

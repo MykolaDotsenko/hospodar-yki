@@ -2,7 +2,7 @@ import { packOf, save } from "./saving.ts";
 import swSource from "../sw/sw.js?raw";
 import { describe, expect, it } from "vitest";
 import { planOffline, packState, wordRecording } from "./manifest.ts";
-import { downloadPack, eachFile, isWaitingUpdate, packStatus, removePack, type CachesLike } from "./offline.ts";
+import { downloadPack, eachFile, isWaitingUpdate, loadManifest, packStatus, removePack, type CachesLike } from "./offline.ts";
 
 const files = [
   { url: "index.html", bytes: 500 }, { url: "assets/index-a1.js", bytes: 9000 }, { url: "assets/index-a1.js.map", bytes: 99999 },
@@ -253,5 +253,20 @@ describe("UC-02 saving from a task", () => {
     end();
     expect(await again).toEqual({ ok: true, files: 2 });
     expect(seen).toEqual([1, 2]);
+  });
+});
+
+describe("the list of offline files (UC-02)", () => {
+  const list = { buildId: "b1", shell: [], shellBytes: 0, packs: [], notOffline: { videos: 0 } };
+  const asked = (answers: (Response | Error)[]) => { let n = 0; const waits: number[] = [];
+    return { waits, count: () => n, run: () => loadManifest((async () => { const a = answers[Math.min(n++, answers.length - 1)]!; if (a instanceof Error) throw a; return a.clone(); }) as typeof fetch, async ms => { waits.push(ms); }) }; };
+  it("UC-02 a first request that fails as the internet comes back is asked again; a network that stays silent is never called a build without offline files", async () => {
+    const back = asked([new TypeError("Failed to fetch"), new Response("", { status: 503 }), Response.json(list)]);
+    expect(await back.run()).toEqual(list);
+    expect(back.waits).toEqual([400, 1200]);
+    const silent = asked([new TypeError("Failed to fetch")]);
+    expect(await silent.run()).toBe("unreachable");
+    expect(silent.count()).toBe(3);
+    for (const none of [new Response("", { status: 404 }), new Response("<!doctype html>")]) { const dev = asked([none]); expect(await dev.run()).toBeNull(); expect(dev.count()).toBe(1); }
   });
 });
