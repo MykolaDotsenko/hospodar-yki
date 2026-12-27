@@ -27,7 +27,7 @@ test("IV-REQ-05 reading: answer first; keys + exact evidence span with label onl
   await expect(page.getByRole("heading", { name: "Що вийшло і де це в тексті" })).toBeVisible();
   await expect(page.locator("mark.evidence-span")).toHaveCount(3);
   await expect(page.locator("mark.evidence-span").first()).toContainText("← питання");
-  await expect(page.locator("mark.evidence-span", { hasText: "Ohjaaja auttaa, jos sopiva sana ei tule mieleen" })).toContainText("← питання 1");
+  await expect(page.locator("mark.evidence-span", { hasText: "Ensimmäisellä kerralla keskustellaan harrastuksista ja uusista ystävistä" })).toContainText("← питання 1");
   await expect(page.getByText("Правильно з першої спроби")).toHaveCount(1);
   await expect(page.getByText("Ще не так")).toHaveCount(1);
   // the own wrong choice is named beside the key, never a bare key after «Ще не так»
