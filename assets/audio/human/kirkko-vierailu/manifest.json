@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-27",
+  "purpose": "Short passages of a video visit to an Orthodox church made for children, for LEARN listening (learning/exercises/b1/audio-long/human-talk-v1.json). Not an exam recording.",
+  "work": "Adventure in an Orthodox Church (video in Finnish)",
+  "speakers": "isä Sergei",
+  "publisher": "Helsingin yliopisto",
+  "source_page": "https://aoe.fi/#/materiaali/4190",
+  "source_files": [
+    {
+      "file": "https://aoe.fi/api/v1/download/file/2021ortodoksikirkkoseikkailumedium1715160036862en2-1727441033560.mp4",
+      "sha256": "8c46ce46d298eb11e162dc15f0b16d40bd5980a22008295d2d651a3333403ae5",
+      "bytes": 849988084
+    }
+  ],
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "speaker_note": "The speaker is called isä Sergei in the recording.",
+  "changes": "The passages are cut out of the publisher's recording, mixed to one channel, brought to one loudness with a 40 ms fade at each end and saved as MP3 (96 kb/s). The captions are new: the words come from three independent speech recognisers, and each word was scored against the sound. Fillers (niinku, tota), repetitions and false starts are left out; colloquial forms are kept as they are said. The passages and the captions are shared under the same licence, CC BY-SA 4.0.",
+  "about_uk": "перша зустріч із православною церквою",
+  "voice_uk": "жива розповідь дітям, спокійний темп",
+  "credit_uk": "Розповідає isä Sergei. Уривок із відео «Adventure in an Orthodox Church», Helsingin yliopisto",
+  "captions_note_uk": "Видавець не дав тексту розмови. Його склали з трьох програм розпізнавання, а кожне слово автоматично звірили зі звуком; на слух текст ніхто не звіряв. Розмовні форми залишено, а повтори й слова-заповнювачі (niinku, tota) пропущено.",
+  "checked_by_ear": false,
+  "total_seconds": 52.33,
+  "total_bytes": 628595,
+  "items": [
+    {
+      "id": "mika-on-ikoni",
+      "title_fi": "Tuttu sana",
+      "path": "assets/audio/human/kirkko-vierailu/mika-on-ikoni.mp3",
+      "captions_path": "assets/audio/human/kirkko-vierailu/mika-on-ikoni.fi.vtt",
+      "start_seconds": 816.22,
+      "end_seconds": 843.7,
+      "duration_seconds": 27.51,
+      "gain_db": 8.4,
+      "bytes": 330441,
+      "sha256": "7333deea73afcb1a931f1282dd21817f27a8a7a13474d1a3952a198cf3b0843c"
+    },
+    {
+      "id": "isa-sergei",
+      "title_fi": "Kirkon työntekijä",
+      "path": "assets/audio/human/kirkko-vierailu/isa-sergei.mp3",
+      "captions_path": "assets/audio/human/kirkko-vierailu/isa-sergei.fi.vtt",
+      "start_seconds": 525.2,
+      "end_seconds": 549.98,
+      "duration_seconds": 24.82,
+      "gain_db": 4.6,
+      "bytes": 298154,
+      "sha256": "0b3f9923ffde167cb9037b558d9ba85623bcc88ef5c69ade6ff8042587aa93f1"
+    }
+  ]
+}

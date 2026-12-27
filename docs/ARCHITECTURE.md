@@ -1614,13 +1614,13 @@ Source: [research/yki №29](../research/yki/29-what-the-digital-yki-test-looks-
 
 ## 25.12.2026: «Справа на 20 хвилин», one matter through four skills (IV-07; methods `task-based`, `information-gap-decisions`, `negotiation-repair-dialogues`, `writing-revision`, `spaced-retrieval`)
 
-- **Bank:** `learning/exercises/b1/scenarios/matters-v1.json`, 4 matters. Editor round `2026-12-25-asia`. Domain `packages/domain/src/matters.ts`, screen `apps/web/src/screens/MatterRun.tsx`; the talk is the one of «Домовитися» (`useDealTalk`).
+- **Bank:** `learning/exercises/b1/scenarios/matters-v1.json`, 9 matters, one for each theme (work, health, environment, housing since 25.12.2026; identity, services, culture, travel, society since 27.12.2026). Editor rounds `2026-12-25-asia` and `2026-12-27-asiat`. Domain `packages/domain/src/matters.ts`, screen `apps/web/src/screens/MatterRun.tsx`; the talk is the one of «Домовитися» (`useDealTalk`).
 - **Order:** one role, one goal and one card of five conditions. Three offers, one of which suits; a voice message with news; the talk; a change of plans that has to be answered in writing; an answer from the other side, which has its own card. The next step is never told before.
 - **Before the key:** each step is answered first. A missed detail of the message is heard again at its place; the first answer is what counts. A message that was read is not counted as heard.
 - **What is kept:** reading and listening are scored by first answers, the talk, the letter and the reply are ungraded (`mt run r:3/3 v:2/2 n:2/3 f:4/5 d:5/6`). The five results stand apart and are never added up. After seven days the matter is told from memory to somebody who knows nothing of it.
 - **A stop in the middle:** every step is replayed from `hospodar-yki:web:matter-drafts:v1`; takes of the own voice are gone after a reload, and the screen says so.
-- **Audio:** 43 recordings (7.6 min, 2.3 MB) in `assets/audio/matters`, one synthetic voice.
-- **Limits:** the 20 minutes are an estimate from the length of the steps, not measured with learners. There are four matters, not one for each theme.
+- **Audio:** 101 recordings (18.4 min, 5.6 MB) in `assets/audio/matters`, one synthetic voice.
+- **Limits:** the 20 minutes are an estimate from the length of the steps, not measured with learners. One matter for each theme: after it is done, the same theme has no second one.
 
 ## 25.12.2026: genre, purpose and level of every task; «Які тексти даються важче» (E03-G02, UX-05; method `yki-constructive-alignment`)
 
@@ -1714,3 +1714,11 @@ Source: [research/yki №29](../research/yki/29-what-the-digital-yki-test-looks-
 - **«Поле слів».** `fieldBeds` groups words by the real step of their card. Only a review moves a word; days away change nothing. Six plant shapes with counts in words (`ui/WordField.tsx`).
 - **Recordings.** 84 more sentences in `assets/audio/games/`, one labelled synthetic voice. A recogniser heard them; nobody listened by ear.
 - **Checks.** `packages/domain/test/{crossword,gameFaces,gameCafe,wordField}.test.ts`, `apps/web/src/content/games.test.ts`, `e2e/games.spec.ts`, `e2e/crossword.spec.ts`; editor round `2026-12-27-ihmiset`. Evidence and limits: `research/gameplay/04-games-with-own-words-2026-12.md`. The effect on Finnish is not measured.
+
+## 27.12.2026: live talk from new places (CURATED-09, CURATED-10; methods `evidence-guided-listening`, `high-variability-phonetics`, `kirja-puhe`)
+
+- **«Жива розмова»:** 29 more passages (18.4 min, 13.3 MB, 86 questions) from six open-licensed materials on aoe.fi: `assets/audio/human/{moskeija-vierailu,kirkko-vierailu,leipomo-maatilalla,muhonen-viljelija,hartikainen-mansikkatila,saavutettava-opetus}/`. The bank now has 118 passages of twenty-one recordings (75.6 min); 67 are B1+. New: guides who talk with children in a mosque and a church, bakers and farmers at work, regional speech, teachers talking with each other.
+- **Fillers:** «niinku pappi» ("like a priest") and «tota seinää» (that wall) are words, so the filler check in `validate_human_talk.py` and `talks.test.ts` lets them through.
+- **Course:** one passage joins `course-b1plus-culture`.
+- **Checks:** both ends of every file were recognised again and compared with the captions; `validate_human_talk.py`; `e2e/talk.spec.ts`; editor round `2026-12-27-tila`. Search round: `sources/audio/SEARCH-ROUND-2026-12-27-NEW-PLACES.md`.
+- **Limits:** nobody compared the captions by ear. Without the recordings a language model still guessed 83 of the 86 keys, 28 of them with confidence (83 of 87 and 46 in the first version). No learning effect was measured.

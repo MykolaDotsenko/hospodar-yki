@@ -24578,6 +24578,306 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-27-asiat",
+      "checked_at": "2026-12-27",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-27",
+      "scope": [
+        "finnish",
+        "answer_keys",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-27-asiat.md",
+      "not_checked_uk": "Записи озвучив один синтетичний голос, люди їх не слухали. Чи триває справа саме 20 хвилин і чи допомагає вона, не міряли.",
+      "files": [
+        "learning/exercises/b1/scenarios/matters-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/scenarios/matters-v1.json",
+          "id": "mt-family"
+        },
+        {
+          "file": "learning/exercises/b1/scenarios/matters-v1.json",
+          "id": "mt-fridge"
+        },
+        {
+          "file": "learning/exercises/b1/scenarios/matters-v1.json",
+          "id": "mt-guitar"
+        },
+        {
+          "file": "learning/exercises/b1/scenarios/matters-v1.json",
+          "id": "mt-nighttrain"
+        },
+        {
+          "file": "learning/exercises/b1/scenarios/matters-v1.json",
+          "id": "mt-grant"
+        }
+      ],
+      "unchecked": []
+    },
+    {
+      "id": "2026-12-27-tila",
+      "checked_at": "2026-12-27",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-27",
+      "scope": [
+        "finnish",
+        "answer_keys",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-27-tila.md",
+      "not_checked_uk": "Записів ніхто не слухав на слух: текст і межі звірено програмами розпізнавання мовлення. Редактор не користувався словником і програмою розбору форм. Одне питання змінено після останньої вичитки.",
+      "files": [
+        "learning/exercises/b1/audio-long/human-talk-v1.json",
+        "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+        "learning/plans/course-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-tervetuloa-moskeijaan"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-oma-matto"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-mihin-suuntaan"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-korkea-tuoli"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-kaksi-ovea"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-mika-on-ikoni"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-isa-sergei"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-jauhokuorma"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-taikina-kay"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-uunin-lampo"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-lammin-leipa"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-ei-heti-viipaleiksi"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-mita-muuttaisit"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-leipaa-postissa"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-terveisia-ostajille"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-perunasta-apua"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-vuokramehilaiset"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-vanhat-laatikot"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-kori-kiertaa"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-mansikat-katolla"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-mansikkakaramelli"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-kysy-opiskelijalta"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-opettajakin-jannittaa"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-sama-asia-eri-muodossa"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-muutakin-kuin-essee"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-tule-juttelemaan"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-kukaan-ei-ole-yksin"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-pienesta-liikkeelle"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-kuulutte-tanne"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-tervetuloa-moskeijaan"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-oma-matto"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-mihin-suuntaan"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-korkea-tuoli"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-kaksi-ovea"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-mika-on-ikoni"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-isa-sergei"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-jauhokuorma"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-taikina-kay"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-uunin-lampo"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-lammin-leipa"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-ei-heti-viipaleiksi"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-mita-muuttaisit"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-leipaa-postissa"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-terveisia-ostajille"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-perunasta-apua"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-vuokramehilaiset"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-vanhat-laatikot"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-kori-kiertaa"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-mansikat-katolla"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-mansikkakaramelli"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-kysy-opiskelijalta"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-opettajakin-jannittaa"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-sama-asia-eri-muodossa"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-muutakin-kuin-essee"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-tule-juttelemaan"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-kukaan-ei-ole-yksin"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-pienesta-liikkeelle"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-kuulutte-tanne"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1plus-culture"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

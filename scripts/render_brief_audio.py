@@ -194,11 +194,14 @@ def render_all(c: Collection) -> None:
     }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     place = {i["id"]: i["place"] for i in items}
     lib = json.loads(LIBRARY.read_text(encoding="utf-8"))
-    lib["entries"] = [e for e in lib["entries"] if e.get("kind") != c.kind] + [{
+    old = [e.get("kind") for e in lib["entries"]]
+    at = old.index(c.kind) if c.kind in old else len(old)                                       # the collection keeps its place in the file
+    rest = [e for e in lib["entries"] if e.get("kind") != c.kind]
+    lib["entries"][:] = rest[:at] + [{
         "id": f"{r['id']}-{c.suffix}", "kind": c.kind, "path": r["path"], "synthetic": True, "actual_human": False,
         "license": "original_project_speech", "author": "Hospodar YKI / Piper Harri (low)", "source_page": "https://github.com/MykolaDotsenko/hospodar-yki",
         "duration_seconds": r["duration_seconds"], "level": r["level"], "topic": place[r["id"]], "transcript_ref": c.bank, "lesson_ref": c.bank,
-        "qa": "machine_checked_not_checked_by_ear"} for r in rows]
+        "qa": "machine_checked_not_checked_by_ear"} for r in rows] + rest[at:]
     lib["counts"][c.kind] = len(rows)
     lib["counts"]["total_files"] = len(lib["entries"])
     lib[c.kind.removeprefix("tts_") + "_manifest"] = f"{c.out_dir}/manifest.json"

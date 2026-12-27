@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { readFileSync } from "node:fs";
-import { dealEnd, dealNotes, type Matter } from "@hospodar/domain";
+import { dealEnd, dealNode, dealNotes, type Matter } from "@hospodar/domain";
 import { expect, test, type Page, openTile } from "./fixtures";
 import { fakeRecorder, fillCard, heading, look, main, mics, press, talk } from "./deal-helpers";
 
@@ -9,7 +9,7 @@ import { fakeRecorder, fillCard, heading, look, main, mics, press, talk } from "
  * one matter through four skills; what was agreed in one step has to be changed in the next, and at the end the learner answers from the other side.
  */
 const { items } = JSON.parse(readFileSync(new URL("../../../learning/exercises/b1/scenarios/matters-v1.json", import.meta.url), "utf8")) as { items: Matter[] };
-const m = items.find(x => x.id === "mt-outing")!;
+let m = items.find(x => x.id === "mt-outing")!;   // the matter a test walks through
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
   .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => v.id);
 const stored = (page: Page) => page.evaluate(() => new Promise<{ all: string; rows: [string, string, string][]; tags: string[] }>(done => {
@@ -19,7 +19,7 @@ const stored = (page: Page) => page.evaluate(() => new Promise<{ all: string; ro
     get.onsuccess = () => { req.result.close(); const s = get.result?.state; done({ all: JSON.stringify(get.result ?? null), rows: (s?.diagnostics ?? []).filter((d: { taskId: string }) => d.taskId.startsWith("mt-")).map((d: { taskId: string; skill: string; status: string }) => [d.taskId, d.skill, d.status]), tags: (s?.attempts ?? []).filter((a: { taskId: string }) => a.taskId.startsWith("mt-")).map((a: { grammarTag?: string }) => a.grammarTag ?? "") }); };
   };
 }));
-test.beforeEach(async ({ page }) => { await fakeRecorder(page); });
+test.beforeEach(async ({ page }) => { m = items.find(x => x.id === "mt-outing")!; await fakeRecorder(page); });
 
 async function openMatter(page: Page) {
   await page.goto("./");
@@ -28,10 +28,10 @@ async function openMatter(page: Page) {
   await expect(heading(page, "Справа на 20 хвилин")).toBeVisible();
   await page.locator(`[data-opens="matters:${m.id}"]`).click();
 }
-const others = m.read.offers.filter(o => o.id !== m.read.fits), breaks = (offer: string) => m.read.others.find(x => x.offer === offer)!.breaks;
+const others = () => m.read.offers.filter(o => o.id !== m.read.fits), breaks = (offer: string) => m.read.others.find(x => x.offer === offer)!.breaks;
 async function read(page: Page, first?: string) {
   await page.locator(`input[name=matter-fits]`).nth(m.read.offers.findIndex(o => o.id === m.read.fits)).check();
-  for (const o of others) await page.locator(`input[name="matter-breaks-${o.id}"]`).nth(m.card.findIndex(f => f.id === (o === others[0] && first ? first : breaks(o.id)))).check();
+  for (const o of others()) await page.locator(`input[name="matter-breaks-${o.id}"]`).nth(m.card.findIndex(f => f.id === (o === others()[0] && first ? first : breaks(o.id)))).check();
   await press(page, "Перевірити");
 }
 /** The message has sounded and both details are written. */
@@ -202,4 +202,37 @@ test("a matter said aloud: one microphone for the talk and one for the other sid
   await compare(page, m.later.model_fi, "Завершити");
   await expect(page.getByTestId("matter-done")).toContainText("Цю справу пройдено до кінця.");
   expect((await stored(page)).rows.at(-1)).toEqual([`${m.id}-told`, "writing", "ungraded"]);
+});
+
+for (const id of ["mt-family", "mt-fridge", "mt-guitar", "mt-nighttrain", "mt-grant"]) test(`the matter ${id} can be done from the first offer to the end in writing, with its own card, message, talk and letter (task-based, information-gap-decisions)`, async ({ page }) => {
+  test.setTimeout(90_000);
+  m = items.find(x => x.id === id)!;
+  await openMatter(page);
+  await expect(page.getByTestId("deal-card").locator("li")).toHaveText(m.card.map(f => f.uk));
+  await page.getByLabel("Письмово").check();
+  await press(page, "Почати");
+  await read(page);
+  await expect(main(page)).toContainText("Усе правильно.");
+  await press(page, "Далі: повідомлення");
+  await hear(page);
+  await expect(main(page)).toContainText(m.voice.text_fi);
+  await press(page, /Почати розмову/);
+  const ways: number[] = [];                                                                        // the last of the ways at every answer
+  for (let n = dealNode(m.talk, m.talk.nodes[0]!.id); n; n = dealNode(m.talk, n.ways.at(-1)!.to)) ways.push(n.ways.length - 1);
+  const held = await talk(page, m.talk, ways, () => "Sopiiko se teille?");
+  expect(held.steps.length).toBeGreaterThan(1);
+  await facts(page, held);
+  await expect(main(page)).toContainText(dealEnd(m.talk, held.end)!.agreed_uk);
+  await press(page, "Далі: що було потім");
+  await expect(page.locator(".matter-letter")).toHaveText(m.change.text_fi);
+  await page.locator("#matter-write").fill("Hei! Kiitos viestistä. Asia muuttui vähän.");
+  await press(page, "Готово");
+  await press(page, m.change.ways[0]!.label_uk);
+  await compare(page, m.change.ways[0]!.model_fi, "Далі: з іншого боку");
+  await expect(main(page)).toContainText(m.switch.role_uk);
+  await page.locator("#matter-reply").fill("Hei! Se onnistuu hyvin.");
+  await press(page, "Готово");
+  await compare(page, m.switch.model_fi, "Завершити");
+  await expect(page.getByTestId("matter-done")).toContainText("Збережено на цьому пристрої.");
+  expect((await stored(page)).rows.map(r => r[0])).toEqual([`${id}-offers`, `${id}-voice`, `${id}-1`, `${id}-change`, `${id}-reply`]);
 });
