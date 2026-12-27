@@ -21,6 +21,12 @@ describe("hints in «Мій словник» (keyword-mnemonic-retrieval, spaced
     expect(hintsFor(word({ fi: "yö", uk: "ніч" }), "write", { photo: false })).toEqual([{ kind: "letter", lang: "fi", words: [{ shown: "y", hidden: 1 }] }]);
     expect(hintsFor(word({ fi: "varata aika", uk: "записатися" }), "write", { photo: false })[1]).toMatchObject({ words: [{ shown: "var", hidden: 3 }, { shown: "ai", hidden: 2 }] });
   });
+  it("the dictionary form is no hint where the answer stands in it as a whole word", () => {
+    const rent = word({ fi: "maksaa vuokra ajoissa", uk: "вчасно платити за житло", sentence_fi: "Yritän maksaa vuokran ajoissa.", mark: "ajoissa" });
+    for (const task of ["write", "dictate"] as const) expect(hintsFor(rent, task, { photo: false }).map(h => h.kind)).not.toContain("base");
+    const friends = word({ fi: "saada ystäviä", uk: "знайти друзів", sentence_fi: "Sain ystäviä.", mark: "Sain ystäviä" });
+    expect(hintsFor(friends, "write", { photo: false }).at(-1)).toEqual({ kind: "base", fi: "saada ystäviä" });      // a part of the answer is no answer
+  });
   it("a thing on a photo gets its sentence with a gap, a word written by ear its meaning; what is heard is never printed", () => {
     expect(hintsFor(lasku(), "name", { photo: true })).toEqual([{ kind: "gap", before: "Maksoin ", after: " eilen." },
       { kind: "letter", lang: "fi", words: [{ shown: "l", hidden: 4 }] }, { kind: "half", lang: "fi", words: [{ shown: "las", hidden: 2 }] }]);

@@ -25,7 +25,7 @@ export type WordHint =
   | { kind: "gap"; before: string; after: string }
   /** The beginning of the answer: the first letter, then about half of every word. */
   | { kind: "letter" | "half"; words: MaskedWord[]; lang: "fi" | "uk" }
-  /** The dictionary form, where the sentence needs another one. */
+  /** The dictionary form, where the sentence needs another one and the answer does not stand in it. */
   | { kind: "base"; fi: string };
 /** One word of the answer: the letters that are shown and how many are not. */
 export interface MaskedWord { shown: string; hidden: number }
@@ -64,6 +64,7 @@ export function hintsFor(w: Pick<StudyWord, "fi" | "uk" | "mark" | "sentence_fi"
   const letter = masked(target, () => 1), half = masked(target, n => Math.ceil(n / 2));
   if (letter.length) out.push({ kind: "letter", words: letter, lang: "fi" });
   if (half.some((x, i) => x.shown !== letter[i]!.shown)) out.push({ kind: "half", words: half, lang: "fi" });
-  if (task !== "name" && wordKey(w.fi) !== wordKey(target)) out.push({ kind: "base", fi: w.fi });
+  // of «maksaa vuokra ajoissa» only «ajoissa» may be asked: then the dictionary form would say the answer
+  if (task !== "name" && wordKey(w.fi) !== wordKey(target) && !markAt(w.fi, target)) out.push({ kind: "base", fi: w.fi });
   return out;
 }

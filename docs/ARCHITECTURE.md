@@ -1680,7 +1680,7 @@ Source: [research/yki №29](../research/yki/29-what-the-digital-yki-test-looks-
 
 ## 27.12.2026: hints while a word is recalled (LE-01, DEC-08; methods `keyword-mnemonic-retrieval`, `spaced-retrieval`, `multimedia-dual-code`)
 
-- **What opens.** `packages/domain/src/wordHints.ts` lists the hints of one step from the smallest help to the largest: own association, another sentence, photo or meaning, first letter, about half of the word, dictionary form. The list depends only on the word and the step, never on earlier results. One letter of every word stays hidden. A test reads the hints of every word the app offers.
+- **What opens.** `packages/domain/src/wordHints.ts` lists the hints of one step from the smallest help to the largest: own association, another sentence, photo or meaning, first letter, about half of the word, dictionary form. The list depends only on the word and the step, never on earlier results. One letter of every word stays hidden, and the dictionary form is left out where the answer stands in it («maksaa vuokra ajoissa» → ajoissa). A test reads the hints of every word the app offers.
 - **The session.** `WordSession.hints` counts the open ones. The first answer is `own`, `hint` or `no`. A word recalled with a hint comes once more in the session.
 - **The schedule.** `reviewCard` keeps the step of a helped word, counts no failure and returns it after 1, 1, 3, 7, 14 or 14 days (steps 0–5) where an own recall gives 1, 3, 7, 14, 30 or 30. The card has no new field, so old backups and the older app read it as before.
 - **The screen.** `apps/web/src/ui/WordHints.tsx`: the button names what it opens, the new hint takes the focus, what was typed stays. By ear it waits until the recording has sounded.

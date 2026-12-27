@@ -6,13 +6,14 @@ const words: StudyWord[] = lexicon.map((e, i) => studyWordOf(newOwnWord(entryInp
 const has = (text: string, word: string) => ` ${text.toLocaleLowerCase("fi").replace(/[^\p{L}\d]+/gu, " ")} `.includes(` ${wordKey(word).replace(/[^\p{L}\d]+/gu, " ")} `);
 
 describe("hints for every word the app offers (keyword-mnemonic-retrieval, LE-01)", () => {
-  it("a written word always has a hint, and no letter hint or gap shows the whole word", () => {
+  it("a written word always has a hint, and no hint shows the whole word", () => {
     const bad: string[] = [];
     for (const w of words) for (const task of ["write", "name", "dictate"] as WordTask[]) {
       const hints = hintsFor(w, task, { photo: false }), target = taskTarget(w, task);
       if (!hints.some(h => h.kind === "letter")) bad.push(`${w.fi} ${task}: no letter`);
       for (const h of hints) {
         if ((h.kind === "letter" || h.kind === "half") && h.words.some(x => x.hidden < 1)) bad.push(`${w.fi} ${task}: ${h.kind} shows all`);
+        if (h.kind === "base" && has(h.fi, target)) bad.push(`${w.fi} ${task}: the dictionary form says ${target}`);
         if (h.kind === "gap" && (has(h.before + "¦" + h.after, target))) bad.push(`${w.fi}: the gap sentence says it`);
       }
     }
