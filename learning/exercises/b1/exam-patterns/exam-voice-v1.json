@@ -1,0 +1,2143 @@
+{
+  "schema_version": "1.0.0",
+  "purpose": "The sentences the simulation's voice reads: the instructions before a part and the short commands inside listening and speaking. They are this simulator's own words, not the official ones.",
+  "made_by": "node scripts/list_exam_voice.mjs writes every sentence the attempts of the app can show; scripts/render_brief_audio.py reads them aloud",
+  "items": [
+    {
+      "id": "voice-0b68908a",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Aika alkaa, kun aloitat osan.",
+      "text_fi": "Aika alkaa, kun aloitat osan.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:630bc2b1ac5afcfb7f15370f788098a8ea2f20777af4e31eeb34f1f43240052d"
+      }
+    },
+    {
+      "id": "voice-322e7ff2",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Aika alkaa, kun aloitat osan. Kun aika päättyy, vastauksia ei voi enää muuttaa.",
+      "text_fi": "Aika alkaa, kun aloitat osan. Kun aika päättyy, vastauksia ei voi enää muuttaa.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:0c372b9390ecbad27c2ac1b14babb4894b0d365375cffef8753ecf7cbdab3479"
+      }
+    },
+    {
+      "id": "voice-9b27c12e",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Aika kuluu myös silloin, kun koe on keskeytetty.",
+      "text_fi": "Aika kuluu myös silloin, kun koe on keskeytetty.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:425a451158e64fd1f38d16ba39c7008451d3daa0ec8f7aa3c64466454f0ceb65"
+      }
+    },
+    {
+      "id": "voice-07ab31fe",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Aikaa on 10 minuuttia.",
+      "text_fi": "Aikaa on kymmenen minuuttia.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:534961c26e5489bffa82b82d1d1c17165e359b8254bca51239a6af8aa969bd40"
+      }
+    },
+    {
+      "id": "voice-cefc6458",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Aikaa on 15 minuuttia.",
+      "text_fi": "Aikaa on viisitoista minuuttia.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:4635fbf2614180cbd7070f073f71270d8b8e06129130c89c06b87eabd0b5f224"
+      }
+    },
+    {
+      "id": "voice-80082e8d",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Aikaa on 15 minuuttia. Aika alkaa, kun valitset Aloita.",
+      "text_fi": "Aikaa on viisitoista minuuttia. Aika alkaa, kun valitset Aloita.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:34ec9d68f3f04077ecd1cc79a16f44a2109808ec783a96b69dce23b4c15339fb"
+      }
+    },
+    {
+      "id": "voice-24c8cc78",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Aikaa on 20 minuuttia.",
+      "text_fi": "Aikaa on kaksikymmentä minuuttia.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:08e5ebd88474a71ee3db5ce8151ffdc16c246e25036ced863f9228bfad93a7d0"
+      }
+    },
+    {
+      "id": "voice-74ca3e1a",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Aikaa on 30 minuuttia.",
+      "text_fi": "Aikaa on kolmekymmentä minuuttia.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:44a685868a3cd71e72197a199aac2025c23594a96e4fabbdb8a8f39f9e14fc5c"
+      }
+    },
+    {
+      "id": "voice-0dbf8d9a",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Aikaa on 30 minuuttia. Aika alkaa, kun valitset Aloita.",
+      "text_fi": "Aikaa on kolmekymmentä minuuttia. Aika alkaa, kun valitset Aloita.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:bc9620986735a82a3d8773cae9864feecce6c1cf6b15c0cb97b6d6ce82888b54"
+      }
+    },
+    {
+      "id": "voice-4105336a",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Aikaa on 45 minuuttia.",
+      "text_fi": "Aikaa on neljäkymmentäviisi minuuttia.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:c695e43a913c85a36305dafda11db5dc2b1ef2899020e8c1dfca2eb81896cef5"
+      }
+    },
+    {
+      "id": "voice-b3dbee70",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Aikaa on 55 minuuttia.",
+      "text_fi": "Aikaa on viisikymmentäviisi minuuttia.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:d29e1aa0e5a3cf9895e9e226b43b7e4468d0ac8c7b46dc78c1a1494a13e516a5"
+      }
+    },
+    {
+      "id": "voice-6bdbdafd",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Aikaa on 60 minuuttia.",
+      "text_fi": "Aikaa on kuusikymmentä minuuttia.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:d7c73a6fab519403a4b8b46649791213c5fc7a9d7407d6012b606f79a769aa3d"
+      }
+    },
+    {
+      "id": "voice-0a29f1be",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Aikaa on 60 minuuttia. Aika alkaa, kun valitset Aloita.",
+      "text_fi": "Aikaa on kuusikymmentä minuuttia. Aika alkaa, kun valitset Aloita.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:88109785274af90934a74435a5f6fff3bcf8dcb4b941b7d898fcbb34c2f8505a"
+      }
+    },
+    {
+      "id": "voice-270ebe52",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Aloitat jokaisen osan itse. Osien välissä voit pitää tauon.",
+      "text_fi": "Aloitat jokaisen osan itse. Osien välissä voit pitää tauon.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:493b2b691bc8527324e16ed18eefcfd7a40fc3ef11f332a4a77902baaf693ff6"
+      }
+    },
+    {
+      "id": "voice-e09ab964",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Ennen keskustelua saat hetken aikaa lukea tilanteen. Keskustelussa kuulet toisen ihmisen puheenvuorot. Vastaa heti merkkiäänen jälkeen.",
+      "text_fi": "Ennen keskustelua saat hetken aikaa lukea tilanteen. Keskustelussa kuulet toisen ihmisen puheenvuorot. Vastaa heti merkkiäänen jälkeen.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:c7a891aa1c423e1c34a5af971490772e45aa81d09a685c4da641d0704e072d0e"
+      }
+    },
+    {
+      "id": "voice-903ea089",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Ennen lopettamista näet, mihin tehtäviin et ole vastannut.",
+      "text_fi": "Ennen lopettamista näet, mihin tehtäviin et ole vastannut.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:753c6c7f979eb1a6225e05905e86e1d7d8bdf8ad474109dfeebd0a8b95778944"
+      }
+    },
+    {
+      "id": "voice-5d00fbdb",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Et voi palata edellisiin tehtäviin.",
+      "text_fi": "Et voi palata edellisiin tehtäviin.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:abf83601e6ba230f3bc8fe27cdee2eae5fb241fd8544953b5689cfeec5e34eeb"
+      }
+    },
+    {
+      "id": "voice-8d30197e",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Jokaisen osan aika alkaa, kun aloitat osan. Kun aika päättyy, osa sulkeutuu.",
+      "text_fi": "Jokaisen osan aika alkaa, kun aloitat osan. Kun aika päättyy, osa sulkeutuu.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:1bd02ac98231bbf88960d5f48d5408a1bfb320dfc25c76af79b55ad6ca6ba519"
+      }
+    },
+    {
+      "id": "voice-f71f8d61",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Jokaisessa tehtävässä kerrotaan, montako sanaa tekstissä pitää vähintään olla.",
+      "text_fi": "Jokaisessa tehtävässä kerrotaan, montako sanaa tekstissä pitää vähintään olla.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:6b61dc848a404710ba50de9d3440b3c111fcdebc44d74288d86efea64b4a413c"
+      }
+    },
+    {
+      "id": "voice-d8b46398",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Jokaisessa tehtävässä näet, kuinka paljon aikaa on jäljellä. Nauhoitus alkaa merkkiäänestä ja päättyy itsestään, kun vastausaika loppuu.",
+      "text_fi": "Jokaisessa tehtävässä näet, kuinka paljon aikaa on jäljellä. Nauhoitus alkaa merkkiäänestä ja päättyy itsestään, kun vastausaika loppuu.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:272fee541a37c57d53c967ed4b557b963ca0430c8bf7982045ffba4269f6f19d"
+      }
+    },
+    {
+      "id": "voice-fe9c330f",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Jos et voi nauhoittaa, kirjoita, mitä sanoisit.",
+      "text_fi": "Jos et voi nauhoittaa, kirjoita, mitä sanoisit.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:7e5b517764c9ede25fae1cfb58c7595555caf9417c0d750b479540e8c358ae7f"
+      }
+    },
+    {
+      "id": "voice-01a2707d",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Keskustelu alkaa.",
+      "text_fi": "Keskustelu alkaa.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:06cef31dd0a10587a53bfb603819bc7fb43fbfd23d8531346be314b1392a8ec6"
+      }
+    },
+    {
+      "id": "voice-8041b8ea",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Keskustelussa kuulet toisen ihmisen puheenvuorot. Kun aloitat keskustelun, nauhoitus alkaa jokaisen puheenvuoron jälkeen itsestään.",
+      "text_fi": "Keskustelussa kuulet toisen ihmisen puheenvuorot. Kun aloitat keskustelun, nauhoitus alkaa jokaisen puheenvuoron jälkeen itsestään.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:8dc32e3e25cdeaa59fbbaf1e6570c5142f7f58a9c85f3f92df808ba85c847c5f"
+      }
+    },
+    {
+      "id": "voice-0465cfc8",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kiitos. Puhumisen osa päättyi.",
+      "text_fi": "Kiitos. Puhumisen osa päättyi.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:82ee842a870c04fc8c68b1d5e6c949788f40410b31641cb24c356d5ddb57cf2a"
+      }
+    },
+    {
+      "id": "voice-6ddb87e9",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kirjoita avoimeen kysymykseen lyhyt vastaus.",
+      "text_fi": "Kirjoita avoimeen kysymykseen lyhyt vastaus.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:6af5b6488b7ca9e090fd6bddaf64ea2d06bb9373d35b4328a39190afa972dc7d"
+      }
+    },
+    {
+      "id": "voice-21cf1bfa",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kirjoita teksti suomeksi. Lue tehtävänanto tarkasti ja vastaa sen kaikkiin kohtiin.",
+      "text_fi": "Kirjoita teksti suomeksi. Lue tehtävänanto tarkasti ja vastaa sen kaikkiin kohtiin.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:c133e39a827f886e4090a6a5754ffeaee9ba4679bf4ec9267af412e0d621da41"
+      }
+    },
+    {
+      "id": "voice-69d5bfaa",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kirjoita tekstit suomeksi. Lue jokainen tehtävänanto tarkasti ja vastaa sen kaikkiin kohtiin.",
+      "text_fi": "Kirjoita tekstit suomeksi. Lue jokainen tehtävänanto tarkasti ja vastaa sen kaikkiin kohtiin.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:485ed56f987a560b0ca66e954e6ea935a133e8d53c2f9317887dfd47d491c78d"
+      }
+    },
+    {
+      "id": "voice-95ace22c",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kirjoittaminen",
+      "text_fi": "Kirjoittaminen",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:a8ddfc162635459d3b14595c3980b2c76d74064531781707862036acdcbcbb20"
+      }
+    },
+    {
+      "id": "voice-7e2c9688",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kirjoittamisessa aika alkaa, kun aloitat osan. Kun aika päättyy, osa sulkeutuu.",
+      "text_fi": "Kirjoittamisessa aika alkaa, kun aloitat osan. Kun aika päättyy, osa sulkeutuu.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:10fe0987503ff90bcdf6fb188084d7b7723eb8659bf47c11491c107e336828c9"
+      }
+    },
+    {
+      "id": "voice-c7a05475",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kirjoittamisessa ja puheen ymmärtämisessä aika alkaa, kun aloitat osan. Kun aika päättyy, osa sulkeutuu.",
+      "text_fi": "Kirjoittamisessa ja puheen ymmärtämisessä aika alkaa, kun aloitat osan. Kun aika päättyy, osa sulkeutuu.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:6ff0bb34132b1aa322b06a9c1cbe2bada9773b9df4c06f3d262f5bcd7829430a"
+      }
+    },
+    {
+      "id": "voice-ee02ac58",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kokeessa ei ole aikarajaa.",
+      "text_fi": "Kokeessa ei ole aikarajaa.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:54d04602337bb3de859f6bdf22f86f2751bebdb0fa701119b8c2a39eb996fc70"
+      }
+    },
+    {
+      "id": "voice-3a3411ca",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kokeessa on kaksi osaa ja yhteensä 10 tehtävää.",
+      "text_fi": "Kokeessa on kaksi osaa ja yhteensä kymmenen tehtävää.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:218490501cf960d2a66fc3a1d0ecd586e976c5b2388883809c858a496e254966"
+      }
+    },
+    {
+      "id": "voice-047a438f",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kokeessa on kaksi osaa ja yhteensä 12 tehtävää.",
+      "text_fi": "Kokeessa on kaksi osaa ja yhteensä kaksitoista tehtävää.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:3ce714b3d6919f985baaf8da65d6101e84288379f300ef4c0415d978ec8b5df4"
+      }
+    },
+    {
+      "id": "voice-f5607384",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kokeessa on kaksi osaa ja yhteensä 15 tehtävää.",
+      "text_fi": "Kokeessa on kaksi osaa ja yhteensä viisitoista tehtävää.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:f4506e61b63c6226e481a21deb51d0076b0eef4d96ea8175b95d9bf64ceab136"
+      }
+    },
+    {
+      "id": "voice-96c0a414",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kokeessa on kaksi osaa ja yhteensä 16 tehtävää.",
+      "text_fi": "Kokeessa on kaksi osaa ja yhteensä kuusitoista tehtävää.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:9aa8dc3d811986c14f67c1dca8253b0a3d09f4c6c2ce93aa43bf0f4607b36701"
+      }
+    },
+    {
+      "id": "voice-5fb7b3dc",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kokeessa on kaksi osaa ja yhteensä 2 tehtävää.",
+      "text_fi": "Kokeessa on kaksi osaa ja yhteensä kaksi tehtävää.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:dfcf10f521011ad0848157dd55353e91d447a6e28efbc1bfaa29d987be56ff7a"
+      }
+    },
+    {
+      "id": "voice-fd658663",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kokeessa on kaksi osaa ja yhteensä 21 tehtävää.",
+      "text_fi": "Kokeessa on kaksi osaa ja yhteensä kaksikymmentäyksi tehtävää.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:c749725989653d306f096b8147d774dae45f825ca21c94b44e06c1d39ababcec"
+      }
+    },
+    {
+      "id": "voice-6ff9a840",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kokeessa on kaksi osaa ja yhteensä 22 tehtävää.",
+      "text_fi": "Kokeessa on kaksi osaa ja yhteensä kaksikymmentäkaksi tehtävää.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:cfda868ccc935e783f41610907afec83635b76210415da94ff2cc48ccea69a53"
+      }
+    },
+    {
+      "id": "voice-3f30db2b",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kokeessa on kaksi osaa ja yhteensä 25 tehtävää.",
+      "text_fi": "Kokeessa on kaksi osaa ja yhteensä kaksikymmentäviisi tehtävää.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:d04b28365dba6d319e769edcdd07ce35a8a40dd12196b35d4dfc05dc8e58b679"
+      }
+    },
+    {
+      "id": "voice-4fafdb4d",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kokeessa on kaksi osaa ja yhteensä 36 tehtävää.",
+      "text_fi": "Kokeessa on kaksi osaa ja yhteensä kolmekymmentäkuusi tehtävää.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:1c93a167700583e98c3d70ce50b66e05e3e14614093b40658ba917a1b0ac94c9"
+      }
+    },
+    {
+      "id": "voice-03e58b43",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kokeessa on kaksi osaa ja yhteensä 38 tehtävää.",
+      "text_fi": "Kokeessa on kaksi osaa ja yhteensä kolmekymmentäkahdeksan tehtävää.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:46e8a1eff1500936fc8a6da0ce920544eb5c10f384bceb2ae08f8f6d42143413"
+      }
+    },
+    {
+      "id": "voice-90e6f48f",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kokeessa on kaksi osaa ja yhteensä 4 tehtävää.",
+      "text_fi": "Kokeessa on kaksi osaa ja yhteensä neljä tehtävää.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:58f67021601b44592df4fa9347baea21cb5974ecc214ba03683b64fef61cb00a"
+      }
+    },
+    {
+      "id": "voice-9ac060ea",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kokeessa on kaksi osaa ja yhteensä 5 tehtävää.",
+      "text_fi": "Kokeessa on kaksi osaa ja yhteensä viisi tehtävää.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:4bf005e22bc24e22c59a073119a638faf14d7aec8fa147689063391e8397c6d5"
+      }
+    },
+    {
+      "id": "voice-2f0d10f2",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kokeessa on kaksi osaa ja yhteensä 52 tehtävää.",
+      "text_fi": "Kokeessa on kaksi osaa ja yhteensä viisikymmentäkaksi tehtävää.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:fa764c7d968362495427bf398e89eebd49406a6e0449939ab56949ad8900e772"
+      }
+    },
+    {
+      "id": "voice-624e99de",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kokeessa on kaksi osaa ja yhteensä 54 tehtävää.",
+      "text_fi": "Kokeessa on kaksi osaa ja yhteensä viisikymmentäneljä tehtävää.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:5cf75bbc677cba07cca525b752a8107c1d32c023255e782942afbbb53b21b021"
+      }
+    },
+    {
+      "id": "voice-43a4dadb",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kokeessa on kaksi osaa ja yhteensä 6 tehtävää.",
+      "text_fi": "Kokeessa on kaksi osaa ja yhteensä kuusi tehtävää.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:3001bf415aa86dc9e6222a52125767071d126ba510740c77844ba88a385a95b0"
+      }
+    },
+    {
+      "id": "voice-2b5d03c8",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kokeessa on kaksi osaa ja yhteensä 68 tehtävää.",
+      "text_fi": "Kokeessa on kaksi osaa ja yhteensä kuusikymmentäkahdeksan tehtävää.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:efdd382fc95a4f9a9173d1ec12f7be016f48ba1662e853835a4702a16484f1ab"
+      }
+    },
+    {
+      "id": "voice-cf7e5a1c",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kokeessa on kaksi osaa ja yhteensä 7 tehtävää.",
+      "text_fi": "Kokeessa on kaksi osaa ja yhteensä seitsemän tehtävää.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:a05c6a1bc774aed88baf61e6d4f429c5a4204ecac92e5ecdb0a89bd9c80f3be9"
+      }
+    },
+    {
+      "id": "voice-c08248ca",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kokeessa on kaksi osaa ja yhteensä 8 tehtävää.",
+      "text_fi": "Kokeessa on kaksi osaa ja yhteensä kahdeksan tehtävää.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:524736761c86a386da56656f4893cbb7b434d2448eb12636065c569257749f98"
+      }
+    },
+    {
+      "id": "voice-23eeb114",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kokeessa on kaksi osaa ja yhteensä 9 tehtävää.",
+      "text_fi": "Kokeessa on kaksi osaa ja yhteensä yhdeksän tehtävää.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:72335fc984451293cbbc21adb9fcd0a249b42bf2b1549fe88398bc08fded8e1d"
+      }
+    },
+    {
+      "id": "voice-8f9ccebb",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kokeessa on kolme osaa ja yhteensä 10 tehtävää.",
+      "text_fi": "Kokeessa on kolme osaa ja yhteensä kymmenen tehtävää.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:738ff6e0c3fae6d395d637ece6ea44abb2c7ca015e928b91f262cbec7fd89619"
+      }
+    },
+    {
+      "id": "voice-a8b93f22",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kokeessa on kolme osaa ja yhteensä 11 tehtävää.",
+      "text_fi": "Kokeessa on kolme osaa ja yhteensä yksitoista tehtävää.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:adb3e069ec3147a4188c95e0c96561749b4e3bc7e5ba837acc01be97f6589681"
+      }
+    },
+    {
+      "id": "voice-f364cb2b",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kokeessa on kolme osaa ja yhteensä 13 tehtävää.",
+      "text_fi": "Kokeessa on kolme osaa ja yhteensä kolmetoista tehtävää.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:bac22287eb5c5aaf20f9fe7940e6fad08cd94d2103903d8663db992e7f72b2b3"
+      }
+    },
+    {
+      "id": "voice-ca9b2117",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kokeessa on kolme osaa ja yhteensä 14 tehtävää.",
+      "text_fi": "Kokeessa on kolme osaa ja yhteensä neljätoista tehtävää.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:13e4d2bfd287f6fa43ffea560f56c052df51bc762d80d2e9a721fa2b216f7fac"
+      }
+    },
+    {
+      "id": "voice-3806c9cd",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kokeessa on kolme osaa ja yhteensä 24 tehtävää.",
+      "text_fi": "Kokeessa on kolme osaa ja yhteensä kaksikymmentäneljä tehtävää.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:7d6fbbe8d22640f940e2e75a089ba6305aaf65df39a0c6c7337f9ae85b8d4c46"
+      }
+    },
+    {
+      "id": "voice-1cae017c",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kokeessa on kolme osaa ja yhteensä 25 tehtävää.",
+      "text_fi": "Kokeessa on kolme osaa ja yhteensä kaksikymmentäviisi tehtävää.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:f3febb4664b05288de171425b86828bdad9203fd2b6220bd7544e5558f51b895"
+      }
+    },
+    {
+      "id": "voice-5fa313c1",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kokeessa on kolme osaa ja yhteensä 28 tehtävää.",
+      "text_fi": "Kokeessa on kolme osaa ja yhteensä kaksikymmentäkahdeksan tehtävää.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:11c17d528718a11a4742496ed08b44b356d16e5a3d9e26be693720db02664ef0"
+      }
+    },
+    {
+      "id": "voice-4560083c",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kokeessa on kolme osaa ja yhteensä 34 tehtävää.",
+      "text_fi": "Kokeessa on kolme osaa ja yhteensä kolmekymmentäneljä tehtävää.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:6f892eed44087131752964775b7ed14b7063932370c719b3a8937235e37e06dc"
+      }
+    },
+    {
+      "id": "voice-8adb3cc7",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kokeessa on kolme osaa ja yhteensä 5 tehtävää.",
+      "text_fi": "Kokeessa on kolme osaa ja yhteensä viisi tehtävää.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:b18143d7192317606e47807e1bf1c95f76f7299a8e260a67559eeec83e2b2949"
+      }
+    },
+    {
+      "id": "voice-96c619b6",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kokeessa on kolme osaa ja yhteensä 55 tehtävää.",
+      "text_fi": "Kokeessa on kolme osaa ja yhteensä viisikymmentäviisi tehtävää.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:8b357a1448bc1d099632983286a57ff21a800418372516261d46e0dcede448c0"
+      }
+    },
+    {
+      "id": "voice-9095e493",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kokeessa on kolme osaa ja yhteensä 57 tehtävää.",
+      "text_fi": "Kokeessa on kolme osaa ja yhteensä viisikymmentäseitsemän tehtävää.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:350fcf2b1377848a75cdd708adf2597bb6bd8443dddcc683d254b9666046633e"
+      }
+    },
+    {
+      "id": "voice-767f4353",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kokeessa on kolme osaa ja yhteensä 6 tehtävää.",
+      "text_fi": "Kokeessa on kolme osaa ja yhteensä kuusi tehtävää.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:7052f6d1ff7990d0fd2571c8ba547022b4f86e4266066a2a5f832188dbd6052c"
+      }
+    },
+    {
+      "id": "voice-67d8f788",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kokeessa on kolme osaa ja yhteensä 7 tehtävää.",
+      "text_fi": "Kokeessa on kolme osaa ja yhteensä seitsemän tehtävää.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:0d12b5bb37d5d84d5d5a10e56e1d635651ce9cd4604e4fb36ee8566cedb88d28"
+      }
+    },
+    {
+      "id": "voice-f9913f8a",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kokeessa on kolme osaa ja yhteensä 71 tehtävää.",
+      "text_fi": "Kokeessa on kolme osaa ja yhteensä seitsemänkymmentäyksi tehtävää.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:911d2364f48760788ae61d7e1fad91aaf2099fa3f7601ff4b7c5cd8e4834aac3"
+      }
+    },
+    {
+      "id": "voice-93636160",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kokeessa on kolme osaa ja yhteensä 8 tehtävää.",
+      "text_fi": "Kokeessa on kolme osaa ja yhteensä kahdeksan tehtävää.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:6e5e97b526cfdd346f55541248edf6980bc5d75f7c62ea6d9e922eec90249fb8"
+      }
+    },
+    {
+      "id": "voice-7740512c",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kokeessa on kolme osaa ja yhteensä 87 tehtävää.",
+      "text_fi": "Kokeessa on kolme osaa ja yhteensä kahdeksankymmentäseitsemän tehtävää.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:f1d19676e07754a7799af6f433c79991b55d0b5a57adb357ce30de3aa9d255a7"
+      }
+    },
+    {
+      "id": "voice-fb1701d9",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kokeessa on kolme osaa ja yhteensä 9 tehtävää.",
+      "text_fi": "Kokeessa on kolme osaa ja yhteensä yhdeksän tehtävää.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:106ae0df298db047f7da185ab49613d6c3ce1b3627370a3860b7680e0b0db261"
+      }
+    },
+    {
+      "id": "voice-84ec2f15",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kokeessa on neljä osaa ja yhteensä 12 tehtävää.",
+      "text_fi": "Kokeessa on neljä osaa ja yhteensä kaksitoista tehtävää.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:5d149d3f567220aa2f6433b097d1cc22ac99e93027a10646ba5c62e2188a3422"
+      }
+    },
+    {
+      "id": "voice-c3149dc4",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kokeessa on neljä osaa ja yhteensä 14 tehtävää.",
+      "text_fi": "Kokeessa on neljä osaa ja yhteensä neljätoista tehtävää.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:eaf9836a50787ea2fc1287049adc5a648d50906f118639fa2ab2e0166b677e0c"
+      }
+    },
+    {
+      "id": "voice-cb0f88b4",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kokeessa on neljä osaa ja yhteensä 15 tehtävää.",
+      "text_fi": "Kokeessa on neljä osaa ja yhteensä viisitoista tehtävää.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:bdafbe032d93ab47b29c0a6486383ad4ce0544f2133d7dde602465352a8928b9"
+      }
+    },
+    {
+      "id": "voice-5f305f8b",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kokeessa on neljä osaa ja yhteensä 37 tehtävää.",
+      "text_fi": "Kokeessa on neljä osaa ja yhteensä kolmekymmentäseitsemän tehtävää.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:317bec0b483b16ce4011aa43622c7e358fe08c8a8b2cf98e818feaa420d80475"
+      }
+    },
+    {
+      "id": "voice-d320483d",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kokeessa on neljä osaa ja yhteensä 9 tehtävää.",
+      "text_fi": "Kokeessa on neljä osaa ja yhteensä yhdeksän tehtävää.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:3bf0ba16461a86b5e1ec3290ad59e76bb0f45d4fc4f7494a07b92a7310c0c8ea"
+      }
+    },
+    {
+      "id": "voice-5bbfc1b0",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kokeessa on neljä osaa ja yhteensä 90 tehtävää.",
+      "text_fi": "Kokeessa on neljä osaa ja yhteensä yhdeksänkymmentä tehtävää.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:fbde53df5cae66f3a7a9ede61ed0e41c47d00da0d337b3e024a9950f4f84cc74"
+      }
+    },
+    {
+      "id": "voice-3f5fff95",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kokeessa on yksi osa ja 12 tehtävää.",
+      "text_fi": "Kokeessa on yksi osa ja kaksitoista tehtävää.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:16b95005395dd40d761f7cdcda6cfc1df73da34caa13cb35b9126b2e1ca38518"
+      }
+    },
+    {
+      "id": "voice-db30e8ac",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kokeessa on yksi osa ja 13 tehtävää.",
+      "text_fi": "Kokeessa on yksi osa ja kolmetoista tehtävää.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:7dbe786380fe99a5186b979a286d073cf7b2853a27a289a4e6a91b1c1b8242a8"
+      }
+    },
+    {
+      "id": "voice-27829c9e",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kokeessa on yksi osa ja 19 tehtävää.",
+      "text_fi": "Kokeessa on yksi osa ja yhdeksäntoista tehtävää.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:5ee645069906b52c8db0dd0e5e14d680d754b8993655e69e16dbd39cf87874a1"
+      }
+    },
+    {
+      "id": "voice-d483750c",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kokeessa on yksi osa ja 3 tehtävää.",
+      "text_fi": "Kokeessa on yksi osa ja kolme tehtävää.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:029a0b61746e3832bbeeb0f93806a8bbf9ea7257945cb87fd9833fada92eca24"
+      }
+    },
+    {
+      "id": "voice-f96545d8",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kokeessa on yksi osa ja 33 tehtävää.",
+      "text_fi": "Kokeessa on yksi osa ja kolmekymmentäkolme tehtävää.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:0bc2859e8691b6f13b76f323a7281049e4c4ff9344ac2aba2db92bd41d49d25b"
+      }
+    },
+    {
+      "id": "voice-f0f9049e",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kokeessa on yksi osa ja 35 tehtävää.",
+      "text_fi": "Kokeessa on yksi osa ja kolmekymmentäviisi tehtävää.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:0f7b3b8930a6764e771df9593d145386cf71a58d61e81d3902ea3cf678c3d233"
+      }
+    },
+    {
+      "id": "voice-e547b3f5",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kokeessa on yksi osa ja 4 tehtävää.",
+      "text_fi": "Kokeessa on yksi osa ja neljä tehtävää.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:88afc62401301803945d971d54194ecc06cb65152fad0f184d288d9c8d953817"
+      }
+    },
+    {
+      "id": "voice-37cb5915",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kokeessa on yksi osa ja 5 tehtävää.",
+      "text_fi": "Kokeessa on yksi osa ja viisi tehtävää.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:e456c16f9a8bbd47806270ed65f30dd1a8fd52734910b40057a5078f5dec4262"
+      }
+    },
+    {
+      "id": "voice-cd920814",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kokeessa on yksi osa ja 9 tehtävää.",
+      "text_fi": "Kokeessa on yksi osa ja yhdeksän tehtävää.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:c983c5026fb27613da179d88d8c92c1da6be997c5a68dc37931d409e5e4d4bd5"
+      }
+    },
+    {
+      "id": "voice-fe083c71",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kokeessa on yksi osa ja yksi tehtävä.",
+      "text_fi": "Kokeessa on yksi osa ja yksi tehtävä.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:092b947be24ea051c64543dd69354e951179499192b9e8742cba41cab8660df5"
+      }
+    },
+    {
+      "id": "voice-ab81408e",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kun aika päättyy, vastauksia ei voi enää muuttaa.",
+      "text_fi": "Kun aika päättyy, vastauksia ei voi enää muuttaa.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:7d7c1707d81e3e0e118aa653be94d6e5048bc8ab5d25c5dede49bde318db0add"
+      }
+    },
+    {
+      "id": "voice-1c032060",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kun aloitat osan, se etenee itsestään loppuun asti.",
+      "text_fi": "Kun aloitat osan, se etenee itsestään loppuun asti.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:3da54821b1e2121776b488301fe4d0e696b9a398c0c7f0a14e716f5f1b699f49"
+      }
+    },
+    {
+      "id": "voice-659adfee",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kun kirjoitat, näet, montako sanaa tekstissä on.",
+      "text_fi": "Kun kirjoitat, näet, montako sanaa tekstissä on.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:c13a7ed89ed8d190524e7982011df97453469f040246b1003d6f69c230c4539b"
+      }
+    },
+    {
+      "id": "voice-0ba61fd3",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kuulet äänitteen ensin kokonaan ja sitten osissa.",
+      "text_fi": "Kuulet äänitteen ensin kokonaan ja sitten osissa.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:2439ce52e5c41d5c54b92d1069a58c6c39707e00ba00fd2183219c5543680f50"
+      }
+    },
+    {
+      "id": "voice-fb232f36",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kuulet äänitteen kaksi kertaa: ensin kokonaan ja sitten useimmiten osissa. Jokaisen osan jälkeen on vastausaikaa.",
+      "text_fi": "Kuulet äänitteen kaksi kertaa: ensin kokonaan ja sitten useimmiten osissa. Jokaisen osan jälkeen on vastausaikaa.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:3e8399798505ea4391a062d691f226a6d0d1ffd88c0a3b51a6936b4018d33925"
+      }
+    },
+    {
+      "id": "voice-e630be3f",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kuulet äänitteen kaksi kertaa.",
+      "text_fi": "Kuulet äänitteen kaksi kertaa.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:05a4fd41c6f779cfbd4db8db88ccf1711e108fa4ac0b045e7bd4d44407b8358e"
+      }
+    },
+    {
+      "id": "voice-af522fe6",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kuulet äänitteen uudelleen.",
+      "text_fi": "Kuulet äänitteen uudelleen.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:88203c5840a366f072147a28c4e029512569b2c901306773d7b000fa77e56830"
+      }
+    },
+    {
+      "id": "voice-9b038270",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kuuntele nyt.",
+      "text_fi": "Kuuntele nyt.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:022357c0ce0e0df7ba658933d8deeceb9b9ebfd4b14cea933b186806dba4a32a"
+      }
+    },
+    {
+      "id": "voice-b5484ac1",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kuuntele tilanne.",
+      "text_fi": "Kuuntele tilanne.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:be46dc83de1b45ed7085e34007b3d74425cfad50fd4af7172041b5195e730aad"
+      }
+    },
+    {
+      "id": "voice-4bb1922c",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kuuntele äänite ja vastaa kysymyksiin. Käynnistä äänite itse.",
+      "text_fi": "Kuuntele äänite ja vastaa kysymyksiin. Käynnistä äänite itse.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:cd6aeae113a12e04e19c4304e704a00ed22e1b8619889cea24007e9d6286f00a"
+      }
+    },
+    {
+      "id": "voice-04cbf1ac",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kuuntele äänitteet ja vastaa kysymyksiin.",
+      "text_fi": "Kuuntele äänitteet ja vastaa kysymyksiin.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:4be93d390ce9d71c2439fb73f950dd00c7830f5c48f2533959e7d07c23a733b8"
+      }
+    },
+    {
+      "id": "voice-4cb3b22c",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kuuntele äänitteet ja vastaa kysymyksiin. Käynnistä äänitteet itse.",
+      "text_fi": "Kuuntele äänitteet ja vastaa kysymyksiin. Käynnistä äänitteet itse.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:0980229f2a78b5dd6c85cd85fb7aaa615be5b0c8cc4a1f3aa044a194e87bd934"
+      }
+    },
+    {
+      "id": "voice-992e922a",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Käynnistä jokainen äänite itse. Äänitteen voi käynnistää vain kerran.",
+      "text_fi": "Käynnistä jokainen äänite itse. Äänitteen voi käynnistää vain kerran.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:e230f526dba20e2491e3c1a9e7a3a254a0be621682341ea6007afa4cdee2836f"
+      }
+    },
+    {
+      "id": "voice-e633c186",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Lue ensin kysymykset.",
+      "text_fi": "Lue ensin kysymykset.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:6d98e8f63f1ec35b8b6fcb2d13b2143ef3ff6f468668e2f634f7db82a579dcc9"
+      }
+    },
+    {
+      "id": "voice-cb3810f3",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Lue ensin kysymys.",
+      "text_fi": "Lue ensin kysymys.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:0789d3c64b69b3d4eee46e07bad3a7db5eb2c91b5573bb1b659734e93f0cc403"
+      }
+    },
+    {
+      "id": "voice-342f1d63",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Lue teksti ja vastaa kysymyksiin.",
+      "text_fi": "Lue teksti ja vastaa kysymyksiin.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:e98f909d8f3e520b575fa4619cd16f18d0e31ab4ce01330def8a1bbcdb46f22f"
+      }
+    },
+    {
+      "id": "voice-7be9c4c4",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Lue tekstit ja vastaa kysymyksiin.",
+      "text_fi": "Lue tekstit ja vastaa kysymyksiin.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:1d90acf4e84cd7d3c96f768a05782950946e062704058fd200a7731079c1b168"
+      }
+    },
+    {
+      "id": "voice-f2051ea4",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Lue tilanne.",
+      "text_fi": "Lue tilanne.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:8b8f3d7d25b4bc032ad94e7373138356766b288ce40946ebded8485286f3a3b6"
+      }
+    },
+    {
+      "id": "voice-97e329a5",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Lue tilanne. Keskustelu alkaa kohta.",
+      "text_fi": "Lue tilanne. Keskustelu alkaa kohta.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:7abf8cde6323c3fdd8d8cbc059f556686c6c83a23f3ce17b9d988c8c972efe1a"
+      }
+    },
+    {
+      "id": "voice-4f484c3c",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Mielipidetehtävässä on kaksi aihetta. Valitse niistä yksi.",
+      "text_fi": "Mielipidetehtävässä on kaksi aihetta. Valitse niistä yksi.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:b9c07e2f7fb2696c1a1072863158a49bb9661bb4cade420f5a0f18fd6c048c2a"
+      }
+    },
+    {
+      "id": "voice-a99f73df",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Nyt kuulet äänitteen osissa.",
+      "text_fi": "Nyt kuulet äänitteen osissa.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:801f9136d4d2a33e4bff7bf8ded36725646f1c196040355ab056c1030c267fb7"
+      }
+    },
+    {
+      "id": "voice-73818e31",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Ohjeiden äänen voit kytkeä pois päältä kohdasta Asetukset.",
+      "text_fi": "Ohjeiden äänen voit kytkeä pois päältä kohdasta Asetukset.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:f261c6e35bb63bd29a9c4dfd03f78ead18ef307c3efa88ca14a5c70f60ddab59"
+      }
+    },
+    {
+      "id": "voice-1208db7b",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Ohjelma ei arvioi kirjoittamista eikä puhumista.",
+      "text_fi": "Ohjelma ei arvioi kirjoittamista eikä puhumista.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:156dfcee0dd2ff37ee9699f07e4866f104438e1accb076ad4c83dcc5dd54e88e"
+      }
+    },
+    {
+      "id": "voice-e4388456",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Ohjelma ei arvioi kirjoittamista.",
+      "text_fi": "Ohjelma ei arvioi kirjoittamista.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:3de45b5bd2c2ddbc297837122d15aac50962b969f5ca61fb824277ac352249d3"
+      }
+    },
+    {
+      "id": "voice-5570e1f9",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Ohjelma ei arvioi puhumista.",
+      "text_fi": "Ohjelma ei arvioi puhumista.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:004a7d4f13a83e7d771294e32947c6b0eeb338a5488c439667bd4ba1df01c857"
+      }
+    },
+    {
+      "id": "voice-48db4bf0",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Ohjelma ei tarkista oikeinkirjoitusta.",
+      "text_fi": "Ohjelma ei tarkista oikeinkirjoitusta.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:97c2bc3422f06eb69cd034ae4df7608813d3acffe9fc0ecc7090c230bba2a2bb"
+      }
+    },
+    {
+      "id": "voice-49baf790",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Oikeat vastaukset näet vasta kokeen jälkeen.",
+      "text_fi": "Oikeat vastaukset näet vasta kokeen jälkeen.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:8894fb12d8cf1f028369873562ccd695bf49512477523e53ec5b3f98ce96f6b7"
+      }
+    },
+    {
+      "id": "voice-33f59bef",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Oikeat vastaukset näet vasta kokeen jälkeen. Ohjelma ei arvioi kirjoittamista eikä puhumista.",
+      "text_fi": "Oikeat vastaukset näet vasta kokeen jälkeen. Ohjelma ei arvioi kirjoittamista eikä puhumista.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:4d05ad5bbe045c6e6bf892ae7a3be52dde6c6adeb096ef3948bbe11159d61d70"
+      }
+    },
+    {
+      "id": "voice-f11a4bdd",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Oikeat vastaukset näet vasta kokeen jälkeen. Ohjelma ei arvioi kirjoittamista.",
+      "text_fi": "Oikeat vastaukset näet vasta kokeen jälkeen. Ohjelma ei arvioi kirjoittamista.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:53cf3db5e8bc6810757a0eae757260c4058c42df2f2932736737c38099b2076f"
+      }
+    },
+    {
+      "id": "voice-f61cad62",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Oikeat vastaukset näet vasta kokeen jälkeen. Ohjelma ei arvioi puhumista.",
+      "text_fi": "Oikeat vastaukset näet vasta kokeen jälkeen. Ohjelma ei arvioi puhumista.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:55ebd7873144903a7de10635f7e622a395e60de8fdab45b5c083f24ab25de954"
+      }
+    },
+    {
+      "id": "voice-cb3f1b21",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Osa etenee itsestään: tehtävä vaihtuu, kun sen aika päättyy.",
+      "text_fi": "Osa etenee itsestään: tehtävä vaihtuu, kun sen aika päättyy.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:c73e64a4392fe9d4d8d36eccc2d7c7a5955cabd95c03f8bd8e500ad625c9f3a3"
+      }
+    },
+    {
+      "id": "voice-b990f993",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Osa kaksi.",
+      "text_fi": "Osa kaksi.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:5dfc245f012ce9c0a6228eab5886c0de5d4c02eff0a412cd76923fe85d487f8f"
+      }
+    },
+    {
+      "id": "voice-a3d5c5a3",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Osa kolme.",
+      "text_fi": "Osa kolme.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:061c8c095ede538c8253cb02126ebc751696dba609636e7cbf1e0c5c2b38e13c"
+      }
+    },
+    {
+      "id": "voice-8295c0d5",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Osa yksi.",
+      "text_fi": "Osa yksi.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:308fb4b38f87620c55dd373e446bc1911386fb1a0ffeea92874f0d546bc184f2"
+      }
+    },
+    {
+      "id": "voice-04dd1a6e",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Osan aika alkaa, kun osa alkaa. Kun osan aika päättyy, osa sulkeutuu ja seuraava osa alkaa.",
+      "text_fi": "Osan aika alkaa, kun osa alkaa. Kun osan aika päättyy, osa sulkeutuu ja seuraava osa alkaa.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:a97267f3d1564ea8b6b5a9cc6d87617e06fe1e867f2fdd4ee6a41989500d99e0"
+      }
+    },
+    {
+      "id": "voice-bb06adbc",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Osan aika alkaa, kun osa alkaa. Kun osan aika päättyy, vastauksia ei voi enää muuttaa.",
+      "text_fi": "Osan aika alkaa, kun osa alkaa. Kun osan aika päättyy, vastauksia ei voi enää muuttaa.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:92ed2f701d680560f1ba49ba767efe5d08efb816e56ecebcb2382bdd84383d96"
+      }
+    },
+    {
+      "id": "voice-36b38b11",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Osan alussa ja lopussa sanot nimesi, kuten Opetushallituksen harjoitustestissä. Nimeä ei nauhoiteta.",
+      "text_fi": "Osan alussa ja lopussa sanot nimesi, kuten Opetushallituksen harjoitustestissä. Nimeä ei nauhoiteta.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:fe358c218905f9b5adf1c732b17ca8952c581d9af6bcea36bad2a06565149bb7"
+      }
+    },
+    {
+      "id": "voice-74c6849f",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Osassa on 12 tehtävää.",
+      "text_fi": "Osassa on kaksitoista tehtävää.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:d69a74088ed6ed73a2e59e43999cefef04eb529475665c662d3a420c8e276205"
+      }
+    },
+    {
+      "id": "voice-03582de0",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Osassa on 13 tehtävää.",
+      "text_fi": "Osassa on kolmetoista tehtävää.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:a79b02f4f468dd0534ee8b25b4967652fe2bc57da475f297a567d186ddb1e97f"
+      }
+    },
+    {
+      "id": "voice-441e284e",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Osassa on 19 tehtävää.",
+      "text_fi": "Osassa on yhdeksäntoista tehtävää.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:57a8eef9e4fee8fd70bb99973221eed20b1495ef5cce7859df2df40de3bf7ae4"
+      }
+    },
+    {
+      "id": "voice-3eda5624",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Osassa on 3 tehtävää.",
+      "text_fi": "Osassa on kolme tehtävää.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:21bbe4778e1584fbbeabd4b5e9594e0a964f0ba21d71ec8848825d4b6d67121b"
+      }
+    },
+    {
+      "id": "voice-f9763554",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Osassa on 33 tehtävää.",
+      "text_fi": "Osassa on kolmekymmentäkolme tehtävää.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:384813c61bde80fcf53b49bfdb2b3fa10c33415c635bfa07e3fb525a5bb620fc"
+      }
+    },
+    {
+      "id": "voice-4feff7c6",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Osassa on 35 tehtävää.",
+      "text_fi": "Osassa on kolmekymmentäviisi tehtävää.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:855e682b3e30249d77b3828753723ded5e3f53974a46f5272c2e002244be11e9"
+      }
+    },
+    {
+      "id": "voice-4d4ae672",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Osassa on 4 tehtävää.",
+      "text_fi": "Osassa on neljä tehtävää.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:a653a3340d3ee85fd7c989c2d4eac38d02fdc934122c326a14cfa100b8993964"
+      }
+    },
+    {
+      "id": "voice-cf53b661",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Osassa on 5 tehtävää.",
+      "text_fi": "Osassa on viisi tehtävää.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:813f3f015cf0a1d4d5cf1dc612b41b589071e9b1849ef954c31f49847355bfa2"
+      }
+    },
+    {
+      "id": "voice-cfed4088",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Osassa on 9 tehtävää.",
+      "text_fi": "Osassa on yhdeksän tehtävää.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:179065e8ba2fdd69be65ab9f241c6f60a2850ebb9f103f9ea3c12238496b1141"
+      }
+    },
+    {
+      "id": "voice-7d38da01",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Osassa on yksi tehtävä.",
+      "text_fi": "Osassa on yksi tehtävä.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:176b9b8a48295c0e772e6f555d2eb20bb229f6a9d11aa4b92443d81aaa90d9c9"
+      }
+    },
+    {
+      "id": "voice-33b21b1d",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Puheen ymmärtäminen",
+      "text_fi": "Puheen ymmärtäminen",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:c81ae2a00a2adbbb9bada847986d3507cae4fa7ba0fd87355b98537c10c3fc00"
+      }
+    },
+    {
+      "id": "voice-7aeb0e71",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Puheen ymmärtämisessä aika alkaa, kun aloitat osan. Kun aika päättyy, osa sulkeutuu.",
+      "text_fi": "Puheen ymmärtämisessä aika alkaa, kun aloitat osan. Kun aika päättyy, osa sulkeutuu.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:523089bd5063f7132d593e9469d720814eb414d01f839b5862c2cd5aa0307622"
+      }
+    },
+    {
+      "id": "voice-a046ac99",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Puhu merkkiäänen jälkeen.",
+      "text_fi": "Puhu merkkiäänen jälkeen.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:a9ccec42998e9503bdbb11cd1650d9f473dec14987db64b7651d088ff9479dc4"
+      }
+    },
+    {
+      "id": "voice-40a4c09c",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Puhu suomeksi ja nauhoita vastauksesi. Käynnistä nauhoitus itse. Voit nauhoittaa vastauksen uudelleen.",
+      "text_fi": "Puhu suomeksi ja nauhoita vastauksesi. Käynnistä nauhoitus itse. Voit nauhoittaa vastauksen uudelleen.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:cb93e56ddc812c8f547d7a07cc496515143570ae1ea9f52710465d2c9d1ff691"
+      }
+    },
+    {
+      "id": "voice-38d67dce",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Puhu suomeksi ja vastaa jokaiseen tehtävään.",
+      "text_fi": "Puhu suomeksi ja vastaa jokaiseen tehtävään.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:194db972fd96d091461814bb1008342b540d450b6047510aaf06971e8f749d74"
+      }
+    },
+    {
+      "id": "voice-01dd6e36",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Puhuminen",
+      "text_fi": "Puhuminen",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:e06e9de1a9f804a041e8daa6f8e282ed07d81b9a5aa7d8f85f3ead1c207ee870"
+      }
+    },
+    {
+      "id": "voice-f38e5759",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Puhuminen etenee itsestään: tehtävä vaihtuu, kun sen aika päättyy.",
+      "text_fi": "Puhuminen etenee itsestään: tehtävä vaihtuu, kun sen aika päättyy.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:40103c71d00ade0a2ad7a243b54bee7860805654d050682c227dafc7cc7d7de6"
+      }
+    },
+    {
+      "id": "voice-5cbac74c",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Puhumisen osassa et voi palata edelliseen tehtävään.",
+      "text_fi": "Puhumisen osassa et voi palata edelliseen tehtävään.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:f9918a15076fa381bf8ed3b7982bdc163654ac12222b55660b32852f878ecdec"
+      }
+    },
+    {
+      "id": "voice-b36d30d6",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Puhumisessa et voi palata edelliseen tehtävään. Muissa osissa voit palata saman osan edellisille sivuille. Suljettuun osaan ei voi palata.",
+      "text_fi": "Puhumisessa et voi palata edelliseen tehtävään. Muissa osissa voit palata saman osan edellisille sivuille. Suljettuun osaan ei voi palata.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:2133a23fa43e77904520947d218b673d0427cea64580a173a42af3e17951877c"
+      }
+    },
+    {
+      "id": "voice-8b1128c9",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Sano sukunimesi ja etunimesi.",
+      "text_fi": "Sano sukunimesi ja etunimesi.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:b5881e7592edcd4e21d8ba2e3f51d8aedf4de4f4404e9be73aafecd43fcc8b65"
+      }
+    },
+    {
+      "id": "voice-1ca04fa9",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Sano vielä etunimesi ja sukunimesi.",
+      "text_fi": "Sano vielä etunimesi ja sukunimesi.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:e214f11a8014a5c42acb228dd3bd9f6e1669040e2bfdbb5df05ae2c6206c1396"
+      }
+    },
+    {
+      "id": "voice-a9983556",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Tehtävä kaksi.",
+      "text_fi": "Tehtävä kaksi.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:fa42b8e50314d6fb54aab75ad5eaa1c25744a86bf916d951236fea2197965872"
+      }
+    },
+    {
+      "id": "voice-2e214a37",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Tehtävä kolme.",
+      "text_fi": "Tehtävä kolme.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:f97e100eadbbe5d2a566d12f19a339ae8b3974c958de7b6da9b11f1dfd09fa0f"
+      }
+    },
+    {
+      "id": "voice-53a5628f",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Tehtävä neljä.",
+      "text_fi": "Tehtävä neljä.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:31f11c713d706c330e59500dbc05a700912ecee3ffd289e4c29923179b44beea"
+      }
+    },
+    {
+      "id": "voice-24986f1a",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Tehtävä yksi.",
+      "text_fi": "Tehtävä yksi.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:37823025948895c1da3746a78381421cf3506b54085a175ac4b88f6abb796065"
+      }
+    },
+    {
+      "id": "voice-5a52d776",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Tekstin kaikki kysymykset ovat samalla sivulla.",
+      "text_fi": "Tekstin kaikki kysymykset ovat samalla sivulla.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:f59388ef1cc10cc3edeb2fc9c809c2e895c943db3fd1847a684596fcf5579d72"
+      }
+    },
+    {
+      "id": "voice-06594449",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Tekstin kokoa ja värejä voit muuttaa kohdasta Asetukset.",
+      "text_fi": "Tekstin kokoa ja värejä voit muuttaa kohdasta Asetukset.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:8bf877152e669731f275d37a5f6d3bc521725991022972b547261e35b7a7c528"
+      }
+    },
+    {
+      "id": "voice-2ac4cba2",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Tekstin ymmärtäminen",
+      "text_fi": "Tekstin ymmärtäminen",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:2c8ad4ebd92a5afadd1c6f5bd0cfa86eafdfce2f1cafc0597f8f64726ed33581"
+      }
+    },
+    {
+      "id": "voice-2aecb1b6",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Tekstin ymmärtämisessä aika alkaa, kun aloitat osan. Kun aika päättyy, osa sulkeutuu.",
+      "text_fi": "Tekstin ymmärtämisessä aika alkaa, kun aloitat osan. Kun aika päättyy, osa sulkeutuu.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:e9e9818cd1170c5b7dea0836f227f8d7b81e722523ba2d589ff5da43b2011bd3"
+      }
+    },
+    {
+      "id": "voice-4dd8f57d",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Tekstin ymmärtämisessä ja kirjoittamisessa aika alkaa, kun aloitat osan. Kun aika päättyy, osa sulkeutuu.",
+      "text_fi": "Tekstin ymmärtämisessä ja kirjoittamisessa aika alkaa, kun aloitat osan. Kun aika päättyy, osa sulkeutuu.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:e43a8d48e80b1a3a98ebae22039ebf7c3dda7ce3a97fcc8bf04e12c6ff823539"
+      }
+    },
+    {
+      "id": "voice-849bb853",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Tekstin ymmärtämisessä ja puheen ymmärtämisessä aika alkaa, kun aloitat osan. Kun aika päättyy, osa sulkeutuu.",
+      "text_fi": "Tekstin ymmärtämisessä ja puheen ymmärtämisessä aika alkaa, kun aloitat osan. Kun aika päättyy, osa sulkeutuu.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:a0dd8c2b2e8cde2e9033ffa6686bdaeab1092e5d723572caa1063e2a7f8ca607"
+      }
+    },
+    {
+      "id": "voice-143e985c",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Tekstin ymmärtämisessä, kirjoittamisessa ja puheen ymmärtämisessä aika alkaa, kun aloitat osan. Kun aika päättyy, osa sulkeutuu.",
+      "text_fi": "Tekstin ymmärtämisessä, kirjoittamisessa ja puheen ymmärtämisessä aika alkaa, kun aloitat osan. Kun aika päättyy, osa sulkeutuu.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:117e398011f073647b0be4020da31071bc78c82209d7693f951e82be1deef3f4"
+      }
+    },
+    {
+      "id": "voice-590352ff",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Tilanteet näet ruudulla. Saat ensin lukea tilanteen, sitten kuulet sen. Vastaa merkkiäänen jälkeen.",
+      "text_fi": "Tilanteet näet ruudulla. Saat ensin lukea tilanteen, sitten kuulet sen. Vastaa merkkiäänen jälkeen.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:9c62fa8e3bc515bfb116722af94b9eaaa421e749b5ffb8f32a015fda93a2d138"
+      }
+    },
+    {
+      "id": "voice-a9935831",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Tämä on epävirallinen harjoituskoe. Virallisessa kokeessa ohjeet ja säännöt voivat olla erilaisia.",
+      "text_fi": "Tämä on epävirallinen harjoituskoe. Virallisessa kokeessa ohjeet ja säännöt voivat olla erilaisia.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:bc916df9aa8ee94cb982be44d1a2b618e72d3fd68d86b3ecee3492abf157caeb"
+      }
+    },
+    {
+      "id": "voice-13500ae1",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Valinnan voi poistaa painikkeella Tyhjennä valinta.",
+      "text_fi": "Valinnan voi poistaa painikkeella Tyhjennä valinta.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:6b9cd7eb5c6536338f7c81af4a4ac96696394b6165dfb40c438b6665810ff257"
+      }
+    },
+    {
+      "id": "voice-4585107d",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Valitse monivalintatehtävässä oikea vaihtoehto.",
+      "text_fi": "Valitse monivalintatehtävässä oikea vaihtoehto.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:40ba52f50c34f2bfd282ada9b100edde64cd413d5ee4e4b8cb8e4a05a2fcf28c"
+      }
+    },
+    {
+      "id": "voice-7dd3a82a",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Valitse väittämätehtävässä, onko väittämä oikein vai väärin.",
+      "text_fi": "Valitse väittämätehtävässä, onko väittämä oikein vai väärin.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:b37b8af532dafe574c2128bfd4de6deb8bc11a097ae00400d6f7347d464760ce"
+      }
+    },
+    {
+      "id": "voice-2e72c7c6",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Valmisteluaika alkaa.",
+      "text_fi": "Valmisteluaika alkaa.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:ff0cc130a5f4ac308219d889b64c2337cdf8ea289745e970cec00171aa63d99c"
+      }
+    },
+    {
+      "id": "voice-dfbb868f",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Valmisteluaika päättyi. Puhu merkkiäänen jälkeen.",
+      "text_fi": "Valmisteluaika päättyi. Puhu merkkiäänen jälkeen.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:df2e45eaf5d56d548e60cf602a22de294a4eb866551a5d35a693b5f6aadeab20"
+      }
+    },
+    {
+      "id": "voice-4437b4c3",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Vastaa kysymykseen.",
+      "text_fi": "Vastaa kysymykseen.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:c0fe0de21c5500cf13a6f7226eaa48633db3dd7497f27ce139ae691d9492b61f"
+      }
+    },
+    {
+      "id": "voice-7e01b180",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Vastaa kysymyksiin.",
+      "text_fi": "Vastaa kysymyksiin.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:8184ad692714b8cdc91f479c8cf0b6f84334759906df19b848e587a43ef67530"
+      }
+    },
+    {
+      "id": "voice-498307cc",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Vastauksesi tallentuvat automaattisesti. Voit keskeyttää kokeen ja jatkaa myöhemmin.",
+      "text_fi": "Vastauksesi tallentuvat automaattisesti. Voit keskeyttää kokeen ja jatkaa myöhemmin.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:89454b4a69dd0fe82f1eb6c54519bd5264755334a6294bf36ec891fd7b9851f7"
+      }
+    },
+    {
+      "id": "voice-5a558d62",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Vastausta ei voi nauhoittaa uudelleen.",
+      "text_fi": "Vastausta ei voi nauhoittaa uudelleen.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:7890138350d9c8db4945aca8745afa34fa4b83fd0874ee2ed703a8c20bcd2afe"
+      }
+    },
+    {
+      "id": "voice-3f2ad09f",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Voit kuunnella jokaisen äänitteen kaksi kertaa.",
+      "text_fi": "Voit kuunnella jokaisen äänitteen kaksi kertaa.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:d25990549fbdbc4dfa013c89feb9e18a11df2439f91d9455c9daeef47f6591da"
+      }
+    },
+    {
+      "id": "voice-5c277437",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Voit kuunnella jokaisen äänitteen vain yhden kerran.",
+      "text_fi": "Voit kuunnella jokaisen äänitteen vain yhden kerran.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:48ed8a30c366a3136fa445eecc59ea6dad7a994e84285e8fd9691eb44e08e45b"
+      }
+    },
+    {
+      "id": "voice-505ba0ad",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Voit kuunnella äänitteen kaksi kertaa.",
+      "text_fi": "Voit kuunnella äänitteen kaksi kertaa.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:b61fa081f1ce8579ac4e557d8ab168f89d0539e4bd3864dd2dd977b5d91877d3"
+      }
+    },
+    {
+      "id": "voice-a48635c9",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Voit kuunnella äänitteen niin monta kertaa kuin haluat.",
+      "text_fi": "Voit kuunnella äänitteen niin monta kertaa kuin haluat.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:79e62127b4100a04176879cb1e67d4f5998e5ec56f475040ed255706d6553ebb"
+      }
+    },
+    {
+      "id": "voice-e2d11f8e",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Voit kuunnella äänitteen vain yhden kerran.",
+      "text_fi": "Voit kuunnella äänitteen vain yhden kerran.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:5ad50f0fe148104bb20f7330a90212084b5c6a44076548faa68bd37fbb4619a8"
+      }
+    },
+    {
+      "id": "voice-1c26bfcf",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Voit palata edellisiin tehtäviin ja muuttaa vastauksiasi.",
+      "text_fi": "Voit palata edellisiin tehtäviin ja muuttaa vastauksiasi.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:fc529ad06b8ea3b58fc88c9ee3e1c7b409659f763f96016cc4d651e646494ebd"
+      }
+    },
+    {
+      "id": "voice-f81085e1",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Voit palata osan edellisille sivuille ja muuttaa vastauksiasi.",
+      "text_fi": "Voit palata osan edellisille sivuille ja muuttaa vastauksiasi.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:44e0b027398c4b8151661f8fbb7dea309d33898043e06cc3ce7f7d05c46b2540"
+      }
+    },
+    {
+      "id": "voice-3615d6f2",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Voit palata saman osan edellisiin tehtäviin. Kun siirryt seuraavaan osaan, et voi enää palata edelliseen osaan.",
+      "text_fi": "Voit palata saman osan edellisiin tehtäviin. Kun siirryt seuraavaan osaan, et voi enää palata edelliseen osaan.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:d3f26638f3be9740a83d4b567af506a6aa905b0d7027d1c5802f223a44a94b4a"
+      }
+    },
+    {
+      "id": "voice-28226ba4",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Voit pysäyttää äänitteen, mutta et voi kelata sitä.",
+      "text_fi": "Voit pysäyttää äänitteen, mutta et voi kelata sitä.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:aec564962f6517e6c4f70a5d4e818d1a882494fbde7cf32c363a8aa426291d2a"
+      }
+    },
+    {
+      "id": "voice-a186db8e",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Voit siirtyä seuraavaan tehtävään, vaikka et olisi vastannut.",
+      "text_fi": "Voit siirtyä seuraavaan tehtävään, vaikka et olisi vastannut.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:5910adff0af53fe72c40e65c8b810472e9422f216744feef03cd58eae1007f5a"
+      }
+    },
+    {
+      "id": "voice-c1b8f112",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Voit siirtyä tehtävästä toiseen ja muuttaa vastauksiasi, kunnes osan aika loppuu.",
+      "text_fi": "Voit siirtyä tehtävästä toiseen ja muuttaa vastauksiasi, kunnes osan aika loppuu.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:35940ade3d221edf6f7e309bce2ff1428ec76e9bb9f7263951590521a41d8b4e"
+      }
+    },
+    {
+      "id": "voice-3c0f2189",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Voit valita myös ajastetun tehtävän: sinulla on 30 sekuntia aikaa valmistautua, ja merkkiäänen jälkeen voit puhua enintään 60 sekuntia.",
+      "text_fi": "Voit valita myös ajastetun tehtävän: sinulla on kolmekymmentä sekuntia aikaa valmistautua, ja merkkiäänen jälkeen voit puhua enintään kuusikymmentä sekuntia.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:b829e9a95f965e9ad1e91bead60d494cc818247f016d20ff655225bc568680d0"
+      }
+    },
+    {
+      "id": "voice-6b39784f",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Voit valita myös ajastetun tehtävän. Näet tehtävässä, kuinka kauan voit valmistautua ja puhua.",
+      "text_fi": "Voit valita myös ajastetun tehtävän. Näet tehtävässä, kuinka kauan voit valmistautua ja puhua.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:5486857dee4827b55bb471f558cac3a272ee0229fa8e03f9c9eebf71bfa2f9a6"
+      }
+    },
+    {
+      "id": "voice-469ad44b",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Ääni kertoo, milloin on aika lukea kysymykset, kuunnella ja vastata.",
+      "text_fi": "Ääni kertoo, milloin on aika lukea kysymykset, kuunnella ja vastata.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:e093bf4b50e589e8b11898e5022f37b34535d5c545342259f870405c36936fc8"
+      }
+    },
+    {
+      "id": "voice-6145e861",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Ääni kertoo, milloin on aika valmistautua, kuunnella ja puhua.",
+      "text_fi": "Ääni kertoo, milloin on aika valmistautua, kuunnella ja puhua.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-aani",
+        "content_hash": "sha256:f7e2fde637b46c67d511b4d51ee9470de4095ef1311a2122b897bd9417b329cd"
+      }
+    }
+  ]
+}

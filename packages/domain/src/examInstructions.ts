@@ -92,6 +92,7 @@ export function examInstructions({ items, rules, minutes, windows }: {
     "Твої відповіді зберігаються самі. Можна перервати симуляцію й продовжити пізніше.");
   if (minutes > 0 || ownTime.length) say("pause", "Aika kuluu myös silloin, kun koe on keskeytetty.", "Поки симуляцію перервано, час теж іде.");
   if (run) say("options", "Tekstin kokoa ja värejä voit muuttaa kohdasta Asetukset.", "Розмір тексту й кольори можна змінити в меню налаштувань угорі.");
+  if (run && skills.some(spoken)) say("voice-off", "Ohjeiden äänen voit kytkeä pois päältä kohdasta Asetukset.", "Голос, який читає інструкції, можна вимкнути в меню налаштувань угорі.");
   if (rules.reviewScreen && (!run || paged.length)) say("review", "Ennen lopettamista näet, mihin tehtäviin et ole vastannut.", "Перед завершенням побачиш, на які завдання ще немає відповіді.");
 
   const open = skills.filter(k => k === "writing" || k === "speaking"), keyed = skills.length > open.length;
@@ -107,7 +108,7 @@ export function examInstructions({ items, rules, minutes, windows }: {
     const howToAnswer = () => {
       if (kinds.has("choice")) add("choice", "Valitse monivalintatehtävässä oikea vaihtoehto.", "У завданні з вибором обери правильний варіант.");
       if (kinds.has("boolean")) add("boolean", "Valitse väittämätehtävässä, onko väittämä oikein vai väärin.", "У завданні з твердженням обери, правильне воно чи ні.");
-      if (kinds.has("choice") || kinds.has("boolean")) add("clear", "Valinnan voi poistaa painikkeesta Tyhjennä valinta.", "Вибір можна прибрати кнопкою під варіантами.");
+      if (kinds.has("choice") || kinds.has("boolean")) add("clear", "Valinnan voi poistaa painikkeella Tyhjennä valinta.", "Вибір можна прибрати кнопкою під варіантами.");
       if (kinds.has("text")) add("open", "Kirjoita avoimeen kysymykseen lyhyt vastaus.", "На відкрите запитання напиши коротку відповідь.");
     };
     if (skill === "reading") {
@@ -120,6 +121,7 @@ export function examInstructions({ items, rules, minutes, windows }: {
         sources === 1 ? "Запис вмикаєш ти. Увімкнути його можна лише один раз." : "Кожен запис вмикаєш ти. Увімкнути запис можна лише один раз.");
       add("plays", "Kuulet äänitteen kaksi kertaa: ensin kokonaan ja sitten useimmiten osissa. Jokaisen osan jälkeen on vastausaikaa.",
         "Запис звучить двічі: спершу повністю, а потім найчастіше частинами. Після кожної частини є час на відповідь.");
+      add("voice", "Ääni kertoo, milloin on aika lukea kysymykset, kuunnella ja vastata.", "Голос каже, коли читати запитання, слухати й відповідати.");
       add("pause", "Voit pysäyttää äänitteen, mutta et voi kelata sitä.", "Запис можна зупинити, але не можна перемотати.");
       if (sources > 1) add("move", "Voit siirtyä tehtävästä toiseen ja muuttaa vastauksiasi, kunnes osan aika loppuu.", "Можна переходити між завданнями й змінювати відповіді, поки не вийшов час частини.");
       howToAnswer();
@@ -141,16 +143,17 @@ export function examInstructions({ items, rules, minutes, windows }: {
         rules.counter === "words" ? "Під час письма видно, скільки в тексті слів." : "Під час письма видно, скільки в тексті знаків.");
       if (!rules.pasteAllowed) add("paste", "Kopioitua tekstiä ei voi liittää vastaukseen.", "Вставити скопійований текст не можна.");
       if (run && own.some(i => i.textKind)) add("least", "Jokaisessa tehtävässä kerrotaan, montako sanaa tekstissä pitää vähintään olla.", "У кожному завданні сказано, скільки щонайменше слів має бути в тексті.");
-      if (own.some(i => i.twoTopics)) add("topics", "Mielipidetehtävässä on kaksi aihetta. Valitse niistä toinen.", "У завданні на власну думку є дві теми. Обери одну з них.");
+      if (own.some(i => i.twoTopics)) add("topics", "Mielipidetehtävässä on kaksi aihetta. Valitse niistä yksi.", "У завданні на власну думку є дві теми. Обери одну з них.");
     } else if (run) {
       add("what", "Puhu suomeksi ja vastaa jokaiseen tehtävään.", "Говори фінською й дай відповідь у кожному завданні.");
       add("timed", "Jokaisessa tehtävässä näet, kuinka paljon aikaa on jäljellä. Nauhoitus alkaa merkkiäänestä ja päättyy itsestään, kun vastausaika loppuu.",
         "У кожному завданні видно, скільки часу лишилося. Запис починається із сигналу й завершується сам, коли час на відповідь вийшов.");
+      add("voice", "Ääni kertoo, milloin on aika valmistautua, kuunnella ja puhua.", "Голос каже, коли готуватися, слухати й говорити.");
       if (own.some(i => i.line)) add("heard", "Ennen keskustelua saat hetken aikaa lukea tilanteen. Keskustelussa kuulet toisen ihmisen puheenvuorot. Vastaa heti merkkiäänen jälkeen.",
         "Перед розмовою є трохи часу прочитати ситуацію. У розмові ти чуєш репліки співрозмовника. Відповідай одразу після сигналу.");
       if (own.some(i => i.said)) add("said", "Tilanteet näet ruudulla. Saat ensin lukea tilanteen, sitten kuulet sen. Vastaa merkkiäänen jälkeen.",
         "Ситуації показано на екрані. Спершу ти читаєш ситуацію, потім чуєш її. Відповідай після сигналу.");
-      if (own.some(i => i.twoTopics)) add("topics", "Mielipidetehtävässä on kaksi aihetta. Valitse niistä toinen.", "У завданні на власну думку є дві теми. Обери одну з них.");
+      if (own.some(i => i.twoTopics)) add("topics", "Mielipidetehtävässä on kaksi aihetta. Valitse niistä yksi.", "У завданні на власну думку є дві теми. Обери одну з них.");
       add("once", "Vastausta ei voi nauhoittaa uudelleen.", "Записати відповідь ще раз не можна.");
       add("typed", "Jos et voi nauhoittaa, kirjoita, mitä sanoisit.", "Якщо записати не вдається, напиши свою відповідь текстом.");
       add("name", "Osan alussa ja lopussa sanot nimesi, kuten Opetushallituksen harjoitustestissä. Nimeä ei nauhoiteta.",
@@ -181,6 +184,11 @@ const BEFORE_START = new Set(["unofficial", "size", "time", "no-time", "parts"])
 export const instructionsDuring = (i: ExamInstructions, skill: ExamSkill): InstructionLine[] =>
   [...(i.parts.find(p => p.skill === skill)?.lines ?? []), ...i.general.filter(l => !BEFORE_START.has(l.id))];
 
+/** Listening and speaking are led by a voice in a run like the test day (examVoice.ts). */
+const spoken = (skill: ExamSkill) => skill === "listening" || skill === "speaking";
+
+/** The size of a part as its instructions say it aloud. */
+export const partSizeSaid = (p: InstructionPart): string[] => [p.tasks === 1 ? "Osassa on yksi tehtävä." : `Osassa on ${tasksFi(p.tasks)}.`, ...(p.minutes ? [`Aikaa on ${minutesFi(p.minutes)}.`] : [])];
 /** «12 tehtävää · 20 minuuttia»: the size of a part beside its name, in the language of the screen. */
 export const partSizeFi = (p: InstructionPart) => [tasksFi(p.tasks), ...(p.minutes ? [minutesFi(p.minutes)] : [])].join(" · ");
 export const partSizeUk = (p: InstructionPart) => [tasksUk(p.tasks), ...(p.minutes ? [minutesUk(p.minutes)] : [])].join(" · ");

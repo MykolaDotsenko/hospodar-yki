@@ -53,6 +53,7 @@ export * from "./locationCases.ts";
 export * from "./examRules.ts";
 export * from "./examRun.ts";
 export * from "./examInstructions.ts";
+export * from "./examVoice.ts";
 export * from "./masterclass.ts";
 export * from "./externalMission.ts";
 export * from "./laterRecall.ts";

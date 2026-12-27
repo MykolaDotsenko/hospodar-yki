@@ -24,7 +24,8 @@ async function until(page: Page, reached: () => Promise<boolean>, step = 3000) {
   for (let i = 0; i < 80 && !(await reached()); i++) { await page.clock.runFor(step); await page.waitForTimeout(30); }
   expect(await reached()).toBe(true);
 }
-const now = (page: Page, v: string) => async () => (await listening(page).getAttribute("data-now")) === v;
+const saying = async (page: Page) => (await listening(page).getAttribute("data-saying")) !== null;   // the voice is announcing the step; the step itself has not begun
+const now = (page: Page, v: string) => async () => (await listening(page).getAttribute("data-now")) === v && !(await saying(page));
 const phase = (page: Page, v: string) => async () => (await talk(page).getAttribute("data-phase")) === v;
 const answer = async (page: Page, q: Q, n: number) =>                                          // by its text: the options stand in another order on the sheet
   page.getByRole("group", { name: `${n}. ${q.prompt_fi ?? q.statement_fi}`, exact: true }).getByLabel(q.type === "true_false" ? (q.answer ? "Oikein" : "Väärin") : q.options_fi![q.correct_index!]!, { exact: true }).check();
@@ -33,7 +34,7 @@ async function hear(page: Page) {
   const state = () => listening(page).getAttribute("data-now"), said: string[] = [];
   await press(page, "Käynnistä äänite");
   for (let i = 0; i < 8; i++) {
-    await until(page, async () => ["play", "done"].includes((await state())!));
+    await until(page, async () => ["play", "done"].includes((await state())!) && !(await saying(page)));
     if (await state() === "done") break;
     said.push((await page.getByTestId("run-now").innerText()).trim());
     const step = (await listening(page).getAttribute("data-step"))!;
@@ -84,7 +85,15 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("a full simulation like the test day, from the first text to the results: 33 questions on eight texts in an hour, three texts to write in an hour with their least words and a word counter, 35 questions on eight recordings in 45 minutes — each started by the learner, heard whole and then in parts — the speaking part with the name at its start and end, two conversations, situations that are also heard and an opinion on one of two topics; the time can be hidden, a closed part stays closed, no key before the end, two points of 61 for two right answers", async ({ page }) => {
-  test.setTimeout(240_000);
+  await page.addInitScript(() => {                                                                 // the voice says its sentences in no time here; what it says and what waits for it: exam-run-voice.spec.ts
+    const play = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function (this: HTMLMediaElement) {
+      if (this.dataset.examVoice === undefined) return play.call(this);
+      if (!this.muted) queueMicrotask(() => this.dispatchEvent(new Event("ended")));
+      return Promise.resolve();
+    };
+  });
+  test.setTimeout(360_000);                                                                        // two hours and a half of steps, twice as many since the voice announces them
   const reading = set.reading.flatMap(u => u.questions), heard = set.listening.flatMap(u => u.questions);
   expect([set.reading.length, reading.length, heard.length]).toEqual([8, 33, 35]);
   await open(page);
@@ -182,14 +191,14 @@ test("a full simulation like the test day, from the first text to the results: 3
     await expect(said).toContainText(t.prompt_fi.split("\n")[0]!);
     if (t.of === "opinion") await expect(said).toContainText(`B. ${set.speaking.at(-1)!.alternative!.prompt_fi.split("\n")[0]!}`);   // two topics, one to choose
     if (t.line_fi) {
-      if (t.first) { await expect(talk(page)).toHaveAttribute("data-phase", "prep"); await expect(page.getByTestId("talk-status")).toHaveText("Lue tilanne. Keskustelu alkaa kohta."); }
+      if (t.first) { await until(page, phase(page, "prep"), 1000); await expect(page.getByTestId("talk-status")).toHaveText("Lue tilanne. Keskustelu alkaa kohta."); }
       await until(page, phase(page, "line")); await expect(page.locator("main")).not.toContainText(t.line_fi); await ends(page);
     } else if (t.path) {                                                                          // a situation: read on the screen, then heard, then answered
-      await expect(talk(page)).toHaveAttribute("data-phase", "prep");
+      await until(page, phase(page, "prep"), 1000);                                               // the voice first says what comes
       await expect(page.getByTestId("talk-status")).toHaveText("Lue tilanne. Kuulet sen kohta.");
       await until(page, phase(page, "line")); await expect(said).toBeVisible(); await ends(page);
-    } else { await expect(talk(page)).toHaveAttribute("data-phase", "prep"); await until(page, phase(page, "answer")); }
-    await expect(talk(page)).toHaveAttribute("data-phase", "answer");
+    } else { await until(page, phase(page, "prep"), 1000); await until(page, phase(page, "answer")); }
+    await until(page, phase(page, "answer"), 1000);
     await expect(page.getByRole("button", { name: /Valmis|Seuraava/ })).toHaveCount(0);            // an answer ends at its signal, not earlier
     if (i < turns.length - 1) await until(page, async () => (await said.innerText()).startsWith(turns[i + 1]!.prompt_fi.split("\n")[0]!) && !(await phase(page, "answer")()));
   }
@@ -326,7 +335,7 @@ test("listening in a run: the learner starts a recording and can stop it; leavin
   await recording(page).evaluate(a => a.dispatchEvent(new Event("error")));                          // the sound breaks off in the middle
   await expect(listening(page)).toHaveAttribute("data-now", "problem");
   await press(page, "Yritä uudelleen");
-  await expect(listening(page)).toHaveAttribute("data-now", "play"); await sounds(page);
+  await until(page, now(page, "play")); await sounds(page);
   await expect(page.getByTestId("run-now")).toContainText("1. kuuntelu");                             // the same hearing again, not the second one
   await press(page, "Pysäytä äänite");
   await expect(page.getByTestId("run-now")).toContainText("Äänite on pysäytetty.");

@@ -1,27 +1,29 @@
 import { useEffect, useRef } from "react";
-import { instructionsDuring, partSizeFi, type ExamInstructions, type ExamSkill, type InstructionLine } from "@hospodar/domain";
+import { instructionsDuring, partSizeFi, type ExamInstructions, type ExamSkill } from "@hospodar/domain";
+import { instructionsSaid } from "../content/examVoice.ts";
 import { SKILL_FI } from "../ui/MissionChrome.tsx";
+import { InstructionLines as Lines, useSpokenInstructions } from "./ExamSpoken.tsx";
 
 /**
  * «Ohjeet» (EXAM-05, EXAM-PILLAR-04): between the Ukrainian set-up and the first task the learner reads, in Finnish only,
  * how this rehearsal works. The sentences come from the attempt's own rules (domain examInstructions.ts). The clock has
- * not started: only «Aloita» starts it. The translation waits in the results.
+ * not started: only «Aloita» starts it. A voice reads them on the learner's press (ExamSpoken.tsx). The translation waits in the results.
  */
-const Lines = ({ lines }: { lines: InstructionLine[] }) => <ul className="exam-ohje">{lines.map(l => <li key={l.id}>{l.fi}</li>)}</ul>;
-
 export function InstructionsScreen({ data, onStart, onBack }: { data: ExamInstructions; onStart: () => void; onBack: () => void }) {
   const heading = useRef<HTMLHeadingElement>(null);
+  const { now, control } = useSpokenInstructions(instructionsSaid(data, p => SKILL_FI[p.skill]));
   useEffect(() => { window.scrollTo(0, 0); heading.current?.focus({ preventScroll: true }); }, []);
   return (
     <section className="panel exam" aria-labelledby="ex-ohjeet" lang="fi" translate="no" data-testid="exam-instructions">
       <p className="eyebrow">Harjoituskoe · epävirallinen</p>
       <h1 id="ex-ohjeet" ref={heading} tabIndex={-1}>Ohjeet</h1>
-      <Lines lines={data.general} />
+      {control}
+      <Lines lines={data.general} now={now} />
       {data.parts.map(p => (
         <section key={p.skill} aria-labelledby={`ex-ohje-${p.skill}`} data-part={p.skill}>
           <h2 id={`ex-ohje-${p.skill}`}>{SKILL_FI[p.skill]}</h2>
           <p className="muted">{partSizeFi(p)}</p>
-          <Lines lines={p.lines} />
+          <Lines lines={p.lines} now={now} />
         </section>
       ))}
       <div className="actions">

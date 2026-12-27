@@ -24878,6 +24878,738 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-27-aani",
+      "checked_at": "2026-12-27",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-27",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-27-aani.md",
+      "not_checked_uk": "Записів ніхто не слухав на слух: їх слухав лише розпізнавач мовлення. Редактор не користувався словником і програмою розбору форм. Три короткі команди змінено після вичитки, щоб вони звучали чіткіше.",
+      "files": [
+        "learning/exercises/b1/exam-patterns/exam-voice-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-0b68908a"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-322e7ff2"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-9b27c12e"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-07ab31fe"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-cefc6458"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-80082e8d"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-24c8cc78"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-74ca3e1a"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-0dbf8d9a"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-4105336a"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-b3dbee70"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-6bdbdafd"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-0a29f1be"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-270ebe52"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-e09ab964"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-903ea089"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-5d00fbdb"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-8d30197e"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-f71f8d61"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-d8b46398"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-fe9c330f"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-01a2707d"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-8041b8ea"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-0465cfc8"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-6ddb87e9"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-21cf1bfa"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-69d5bfaa"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-95ace22c"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-7e2c9688"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-c7a05475"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-ee02ac58"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-3a3411ca"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-047a438f"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-f5607384"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-96c0a414"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-5fb7b3dc"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-fd658663"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-6ff9a840"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-3f30db2b"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-4fafdb4d"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-03e58b43"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-90e6f48f"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-9ac060ea"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-2f0d10f2"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-624e99de"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-43a4dadb"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-2b5d03c8"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-cf7e5a1c"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-c08248ca"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-23eeb114"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-8f9ccebb"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-a8b93f22"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-f364cb2b"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-ca9b2117"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-3806c9cd"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-1cae017c"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-5fa313c1"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-4560083c"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-8adb3cc7"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-96c619b6"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-9095e493"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-767f4353"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-67d8f788"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-f9913f8a"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-93636160"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-7740512c"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-fb1701d9"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-84ec2f15"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-c3149dc4"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-cb0f88b4"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-5f305f8b"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-d320483d"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-5bbfc1b0"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-3f5fff95"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-db30e8ac"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-27829c9e"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-d483750c"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-f96545d8"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-f0f9049e"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-e547b3f5"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-37cb5915"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-cd920814"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-fe083c71"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-ab81408e"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-1c032060"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-659adfee"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-0ba61fd3"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-fb232f36"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-e630be3f"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-af522fe6"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-9b038270"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-b5484ac1"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-4bb1922c"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-04cbf1ac"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-4cb3b22c"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-992e922a"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-e633c186"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-cb3810f3"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-342f1d63"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-7be9c4c4"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-f2051ea4"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-97e329a5"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-4f484c3c"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-a99f73df"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-73818e31"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-1208db7b"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-e4388456"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-5570e1f9"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-48db4bf0"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-49baf790"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-33f59bef"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-f11a4bdd"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-f61cad62"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-cb3f1b21"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-b990f993"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-a3d5c5a3"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-8295c0d5"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-04dd1a6e"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-bb06adbc"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-36b38b11"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-74c6849f"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-03582de0"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-441e284e"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-3eda5624"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-f9763554"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-4feff7c6"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-4d4ae672"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-cf53b661"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-cfed4088"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-7d38da01"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-33b21b1d"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-7aeb0e71"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-a046ac99"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-40a4c09c"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-38d67dce"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-01dd6e36"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-f38e5759"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-5cbac74c"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-b36d30d6"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-8b1128c9"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-1ca04fa9"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-a9983556"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-2e214a37"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-53a5628f"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-24986f1a"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-5a52d776"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-06594449"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-2ac4cba2"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-2aecb1b6"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-4dd8f57d"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-849bb853"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-143e985c"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-590352ff"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-a9935831"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-13500ae1"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-4585107d"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-7dd3a82a"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-2e72c7c6"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-dfbb868f"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-4437b4c3"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-7e01b180"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-498307cc"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-5a558d62"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-3f2ad09f"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-5c277437"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-505ba0ad"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-a48635c9"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-e2d11f8e"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-1c26bfcf"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-f81085e1"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-3615d6f2"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-28226ba4"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-a186db8e"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-c1b8f112"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-3c0f2189"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-6b39784f"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-469ad44b"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-6145e861"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

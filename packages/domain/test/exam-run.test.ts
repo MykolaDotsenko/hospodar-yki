@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { PRACTICE_TASK_WINDOWS, PRACTICE_TEST_SEEN_ON, RUN_LEAST_WORDS, RUN_MINUTES, RUN_ORDER, answerSeconds, backFrom, buildFormItems, examInstructions, hearingParts, hearingSeconds, hearingStepAt, hearingSteps, inRunOrder, listeningMinutes, listeningSeconds, pageAt, partStarted, resolveExamRules, runChoices, runPages, simulationChoices, speakingWindows, validPracticeChoices,
+import { CUE_SECONDS, PRACTICE_TASK_WINDOWS, PRACTICE_TEST_SEEN_ON, RUN_LEAST_WORDS, RUN_MINUTES, RUN_ORDER, answerSeconds, backFrom, buildFormItems, examInstructions, hearingParts, hearingSeconds, hearingStepAt, hearingSteps, inRunOrder, listeningMinutes, listeningSeconds, pageAt, partStarted, resolveExamRules, runChoices, runPages, simulationChoices, speakingWindows, validPracticeChoices,
   type ExamBank, type ExamForm, type ExamItem, type ExamSkill } from "../src/index.ts";
 
 const read = (f: string) => JSON.parse(readFileSync(new URL(`../../../learning/exercises/b1/exam-patterns/${f}`, import.meta.url), "utf8"));
@@ -42,7 +42,11 @@ describe("a run like the test day (EXAM-PILLAR-01/04, YKI-FID-02)", () => {
     expect(steps.filter(s => s.kind === "play").map(s => [s.hearing, s.part ?? 0])).toEqual([[1, 0], [2, 1], [2, 2], [2, 3]]);
     expect(steps.filter(s => s.kind === "answer").map(s => s.seconds)).toEqual([10, 20, 30]);        // as printed beside the parts of the official practice test
     expect(answerSeconds(five)).toBe(60);
-    expect(hearingSeconds(steps, 60) - steps.filter(s => s.kind !== "play").reduce((n, s) => n + s.seconds!, 0)).toBe(120);   // the whole recording, then its parts: twice in all
+    const saying = (all: typeof steps) => all.reduce((n, s) => n + s.cue!.length * CUE_SECONDS, 0);
+    expect(hearingSeconds(steps, 60) - saying(steps) - steps.filter(s => s.kind !== "play").reduce((n, s) => n + s.seconds!, 0)).toBe(120);   // the whole recording, then its parts: twice in all
+    // The voice says each step before it begins, one question or several in the right number.
+    expect(steps.map(s => s.cue!.join("+"))).toEqual(["whole-then-parts+read-many", "listen", "in-parts+part-1+read-one", "listen", "answer-one", "part-2+read-many", "listen", "answer-many", "part-3+read-many", "listen", "answer-many"]);
+    expect(hearingSteps(five.slice(0, 1), null).map(s => s.cue!.join("+"))).toEqual(["twice-whole+read-one", "listen", "again", "listen", "answer-one"]);
     // No honest cut: evidence missing, said in two sentences, questions out of the recording's order, or one sentence for all.
     expect(hearingParts([{ id: "a", evidence: "kello kaksi" }, { id: "b", evidence: null }], script)).toBeNull();
     expect(hearingParts([{ id: "a", evidence: "a" }, { id: "b", evidence: "huomenna" }], script)).toBeNull();

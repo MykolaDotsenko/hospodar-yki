@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useRef, useState, type MutableRefObject, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { hearingSeconds, hearingStepAt, hearingSteps, instructionsDuring, pageAt, partRemainingSeconds, partSizeFi, partStarted, playsUsed, RUN_LEAST_WORDS, RUN_ORDER, runPages, runsByItself, speakingWindows,
-  voiceEvidenceOf, type ExamInstructions, type ExamItem, type ExamProfile, type ExamRules, type ExamSession, type ExamSkill, type HearingStep, type RecordingObservation, type RunPage } from "@hospodar/domain";
+import { hearingSeconds, hearingStepAt, hearingSteps, instructionsDuring, pageAt, PART_BEGINS, partRemainingSeconds, partSizeFi, partStarted, playsUsed, RUN_LEAST_WORDS, RUN_ORDER, runPages, runsByItself, speakingWindows,
+  voiceEvidenceOf, type ExamInstructions, type ExamItem, type ExamProfile, type ExamRules, type ExamSession, type ExamSkill, type HearingStep, type InstructionPart, type RecordingObservation, type RunPage } from "@hospodar/domain";
 import { audioSecondsFor, audioUrlFor } from "../content/exam.ts";
 import { hearingPartsFor } from "../content/examHearing.ts";
+import { cueClip, partSaid } from "../content/examVoice.ts";
 import type { ExamEvent } from "../exam/examMachine.ts";
 import type { VoiceStore } from "../storage/voiceStore.ts";
 import { SKILL_FI } from "../ui/MissionChrome.tsx";
@@ -11,7 +12,9 @@ import { recordingProblemUk, useRecordingProblem } from "../ui/recording.ts";
 import { TaskAudio } from "../ui/TaskAudio.tsx";
 import { AnswerField, ChoiceField } from "./ExamAnswer.tsx";
 import { ExamTalk } from "./ExamTalk.tsx";
+import { InstructionLines, useSpokenInstructions } from "./ExamSpoken.tsx";
 import { mmss } from "./ExamVoice.tsx";
+import { hush, sayClips, voiceLoudness } from "../exam/voiceGuide.ts";
 import { ATTEMPT_COLOURS, ATTEMPT_TEXTS, leaveAttemptView, readAttemptView, showAttemptView, type AttemptColours, type AttemptText } from "../exam/attemptView.ts";
 
 /**
@@ -23,6 +26,8 @@ import { ATTEMPT_COLOURS, ATTEMPT_TEXTS, leaveAttemptView, readAttemptView, show
  *    the part is closed. The time left can be hidden.
  *  - A recording is started by the learner, once. It then runs through both hearings and the pauses for answering; it can
  *    be stopped, never wound back.
+ *  - A voice reads the instructions before a part when asked, and in listening and speaking says what to do now, as in the
+ *    practice tests; «Asetukset» puts it off. Every sentence stands on the screen, and a pause starts after its sentence.
  *  - Speaking runs by itself from the first task to the last: no way back, no way to say it again.
  *  - Nothing here gives a hint, a key or a comment; the attempt itself, its storage and its results are the same as before.
  */
@@ -67,9 +72,7 @@ export function ExamRun({ items, session, revision, saving, ready, dirty, rules,
   const intro = (
     <div data-testid="run-intro">
       {ended && <p lang="fi">Osa {SKILL_FI[ended]} on päättynyt{ranOut ? ", koska aika loppui" : ""}. Siihen ei voi enää palata. Voit pitää nyt tauon.</p>}
-      <p className="muted" lang="fi">{partSizeFi(part)}</p>
-      <ul className="exam-ohje" lang="fi">{part.lines.map(l => <li key={l.id}>{l.fi}</li>)}</ul>
-      {(runsByItself(skill) || rules.partMinutes[skill]) && <p lang="fi">{runsByItself(skill) ? "Kun aloitat osan, se etenee itsestään loppuun asti." : "Aika alkaa, kun aloitat osan."}</p>}
+      <PartInstructions key={skill} part={part} begins={runsByItself(skill) ? PART_BEGINS.itself : rules.partMinutes[skill] ? PART_BEGINS.clock : null} />
     </div>
   );
   const over = (
@@ -127,11 +130,22 @@ export function ExamRun({ items, session, revision, saving, ready, dirty, rules,
       </>}
       {children}
       {started && <details className="exam-rules" data-testid="exam-instructions-again"><summary>Ohjeet</summary>
-        <ul className="exam-ohje">{instructionsDuring(instructions, skill).map(l => <li key={l.id}>{l.fi}</li>)}</ul></details>}
+        <InstructionLines lines={instructionsDuring(instructions, skill)} /></details>}
       {!byItself && rulesList}
       {!byItself && <div className="actions"><button type="button" className="btn secondary" disabled={saving || dirty} onClick={onHome}>Keskeytä ja jatka myöhemmin</button></div>}
     </section>
   );
+}
+
+/** What the learner reads, and may hear, before a part: its size, how it works and what starts it. */
+function PartInstructions({ part, begins }: { part: InstructionPart; begins: string | null }) {
+  const { now, control } = useSpokenInstructions(partSaid(part, begins));
+  return (<>
+    <p className="muted" lang="fi">{partSizeFi(part)}</p>
+    {control}
+    <InstructionLines lines={part.lines} now={now} />
+    {begins && <p lang="fi">{begins}</p>}
+  </>);
 }
 
 const answered = (session: ExamSession, i: ExamItem) => !!(session.answers[i.id] ?? "").trim() || !!voiceEvidenceOf(session, i.id);
@@ -152,6 +166,8 @@ function AttemptOptions() {
       <select id="run-text" value={view.text} onChange={e => put({ ...view, text: e.target.value as AttemptText })}>{ATTEMPT_TEXTS.map(t => <option key={t.id} value={t.id}>{t.fi}</option>)}</select></div>
       <div><label htmlFor="run-colours">Värit</label>
       <select id="run-colours" value={view.colours} onChange={e => put({ ...view, colours: e.target.value as AttemptColours })}>{ATTEMPT_COLOURS.map(c => <option key={c.id} value={c.id}>{c.fi}</option>)}</select></div>
+      <div><label htmlFor="run-voice">Ohjeiden ääni</label>
+      <select id="run-voice" value={view.voice ? "on" : "off"} onChange={e => put({ ...view, voice: e.target.value === "on" })}><option value="on">Päällä</option><option value="off">Pois</option></select></div>
     </div>
   );
 }
@@ -252,17 +268,20 @@ function Hearing({ page, from, session, rules, ready, send, observe, places, slo
   const [queue, setQueue] = useState<ExamEvent[]>([]);
   const { problem, recheck } = useRecordingProblem(src || null);
   const rest = useRef<number | null>(kept?.rest ?? null), counted = useRef(0);   // the hearing already counted: a retry after a break in the sound costs nothing
+  const lead = useRef<number | null>(null), [saying, setSaying] = useState(false);   // the voice is saying what comes next; the step itself has not begun
   const live = useRef({ now, at, until }); live.current = { now, at, until };
   const step: HearingStep | undefined = steps[at];
   // Leaving the page stops the sound and keeps the place.
   useEffect(() => () => {
     const { now, at, until } = live.current, a = audio.current, s = steps[at];
-    a?.pause();
+    const saying = lead.current !== null;
+    a?.pause(); quiet();
     if (now === "new") return;
     places.current[id] = now === "done" ? { step: steps.length, rest: null, done: true }
-      : { step: at, rest: now !== "run" ? rest.current : s?.kind === "play" ? a?.currentTime ?? null : Math.max(0, (until - Date.now()) / 1000), done: false };
+      : { step: at, rest: now !== "run" ? rest.current : saying ? null : s?.kind === "play" ? a?.currentTime ?? null : Math.max(0, (until - Date.now()) / 1000), done: false };
   }, []);                                                                  // eslint-disable-line react-hooks/exhaustive-deps
 
+  function quiet() { if (lead.current !== null) { hush(lead.current); lead.current = null; setSaying(false); } }
   function failed() { observe(id, problem ?? "failed"); setNow("problem"); }
   function sound(place: number) {
     const a = audio.current;
@@ -276,20 +295,25 @@ function Hearing({ page, from, session, rules, ready, send, observe, places, slo
     const s = steps[i];
     rest.current = null;
     if (!s) { setAt(steps.length); setNow("done"); return; }
-    setAt(i); setNow("run");
-    if (s.kind === "play") sound(resume ?? s.from ?? 0); else setUntil(Date.now() + (resume ?? s.seconds ?? 0) * 1000);
+    const begin = () => { lead.current = null; setSaying(false); if (s.kind === "play") sound(resume ?? s.from ?? 0); else setUntil(Date.now() + (resume ?? s.seconds ?? 0) * 1000); };
+    setAt(i); setNow("run"); quiet();
+    if (resume !== null || !s.cue || !readAttemptView().voice) { begin(); return; }
+    setUntil(0); setSaying(true); voiceLoudness(loudness);
+    lead.current = -1;                                                     // before the first sentence sounds
+    const talk = sayClips(s.cue.map(cueClip), begin);
+    if (lead.current !== null) lead.current = talk;                        // null: nothing could be said, the step has begun
   }
   /** The learner's own press starts or continues the recording, and iOS lets the player sound after the pauses. */
   function press() {
     const a = audio.current;
-    if (a && src && steps[at]?.kind !== "play") { a.muted = true; void a.play().then(() => { a.pause(); }, () => undefined).finally(() => { a.muted = false; }); }
+    if (a && src && (steps[at]?.kind !== "play" || (rest.current === null && readAttemptView().voice))) { a.muted = true; void a.play().then(() => { if (lead.current !== null || steps[live.current.at]?.kind !== "play") a.pause(); }, () => undefined).finally(() => { a.muted = false; }); }
     status.current?.focus({ preventScroll: true });                         // the pressed button is about to go
     enter(at, rest.current);
   }
   function stop() {
     const a = audio.current;
-    rest.current = step?.kind === "play" ? a?.currentTime ?? null : Math.max(0, (until - Date.now()) / 1000);
-    a?.pause(); status.current?.focus({ preventScroll: true }); setNow("stopped");
+    rest.current = lead.current !== null ? null : step?.kind === "play" ? a?.currentTime ?? null : Math.max(0, (until - Date.now()) / 1000);
+    a?.pause(); quiet(); status.current?.focus({ preventScroll: true }); setNow("stopped");
   }
   // One step at a time: the attempt takes a counted hearing only when the last event is saved.
   useEffect(() => { if (audio.current) audio.current.volume = loudness; }, [src]);
@@ -300,7 +324,7 @@ function Hearing({ page, from, session, rules, ready, send, observe, places, slo
     if (!running) return;
     const t = setInterval(() => {
       const { at, until } = live.current, s = steps[at], a = audio.current;
-      if (!s) return;
+      if (!s || lead.current !== null || (s.kind !== "play" && until === 0)) return;
       if (s.kind !== "play") { if (Date.now() < until) tick(x => x + 1); else enter(at + 1); }
       else if (a && s.to != null && !a.paused && a.currentTime >= s.to - 0.25) { a.pause(); enter(at + 1); }   // the part ends in the silence before the next sentence
     }, 200);
@@ -317,24 +341,24 @@ function Hearing({ page, from, session, rules, ready, send, observe, places, slo
     : step.part ? `Osa${of}. Lue ${numbers(parts![step.part - 1]!.items)}.` : at === 0 ? "Lue kysymykset. Äänite alkaa pian." : "Kuulet äänitteen pian uudelleen.";
   const left = Math.max(0, Math.ceil((until - Date.now()) / 1000));
   const line = (
-    <div className="run-status" data-testid="listening-run" data-now={now === "run" ? step!.kind : now} data-step={at}>
+    <div className="run-status" data-testid="listening-run" data-now={now === "run" ? step!.kind : now} data-saying={saying ? "" : undefined} data-step={at}>
       <div className="talk-status" ref={status} tabIndex={-1} role="status" data-testid="run-now">
         {says && <p className="voice-status">{says}</p>}
         {now === "problem" && <p className="voice-status warn" data-system-notice lang="uk">{recordingProblemUk(problem ?? "failed", src)} Прослуховування не витрачено.</p>}
       </div>
-      {running && step!.kind !== "play" && <p className="talk-left" data-testid="talk-left">Aikaa {mmss(left)}</p>}
+      {running && step!.kind !== "play" && until > 0 && <p className="talk-left" data-testid="talk-left">Aikaa {mmss(left)}</p>}
     </div>
   );
   return (<>
     {src && <TaskAudio context="exam" bare src={src} label={`Äänite ${page.n}`} audioRef={audio}
       onStarted={() => {
         const { now, at } = live.current, hearing = steps[at]?.hearing;
-        if (now !== "run" || !hearing || counted.current >= hearing) return;
+        if (now !== "run" || lead.current !== null || !hearing || counted.current >= hearing) return;
         counted.current = hearing; observe(id, "heard");
         if (playsUsed(session, id) < hearing) setQueue(q => [...q, { type: "AUDIO_PLAYED", sourceId: id, allowed: rules.playsAllowed, now: Date.now() }]);
       }}
-      onEnded={() => { const { now, at } = live.current; if (now === "run" && steps[at]?.kind === "play") enter(at + 1); }}
-      onError={() => { const { now, at } = live.current; if (now === "run" && steps[at]?.kind === "play") failed(); }} />}
+      onEnded={() => { const { now, at } = live.current; if (now === "run" && lead.current === null && steps[at]?.kind === "play") enter(at + 1); }}
+      onError={() => { const { now, at } = live.current; if (now === "run" && lead.current === null && steps[at]?.kind === "play") failed(); }} />}
     {slot ? createPortal(line, slot) : line}
     <div className="actions">
       {now === "new" && <button type="button" className="btn" onClick={press}>Käynnistä äänite</button>}
@@ -347,7 +371,7 @@ function Hearing({ page, from, session, rules, ready, send, observe, places, slo
     </div>
     {src && slider && <label className="run-volume">Äänenvoimakkuus
       <input type="range" min={0} max={100} step={10} defaultValue={Math.round(loudness * 100)} data-testid="run-volume"
-        onChange={e => { loudness = Number(e.target.value) / 100; if (audio.current) audio.current.volume = loudness; }} /></label>}
+        onChange={e => { loudness = Number(e.target.value) / 100; if (audio.current) audio.current.volume = loudness; voiceLoudness(loudness); }} /></label>}
     <ul className="hearing-plan muted" data-testid="hearing-plan">
       <li>Kesto vastausaikoineen noin {Math.ceil(hearingSeconds(steps, audioSecondsFor(id) ?? 0) / 60)} min.</li>
       {parts ? parts.map((p, i) => <li key={i} aria-current={now === "run" && step?.part === i + 1 ? "step" : undefined}>Osa {i + 1}: {numbers(p.items)}, vastausaika {steps.find(x => x.kind === "answer" && x.part === i + 1)!.seconds} s</li>)

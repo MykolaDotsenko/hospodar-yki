@@ -1,7 +1,10 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { NAME_SECONDS, TALK_READ_SECONDS, voiceEvidenceOf, type ExamItem, type ExamSession, type SpeakingWindows } from "@hospodar/domain";
+import { NAME_SECONDS, TALK_READ_SECONDS, talkCues, voiceEvidenceOf, type ExamItem, type ExamSession, type RunCue, type SpeakingWindows } from "@hospodar/domain";
 import { audioUrlFor } from "../content/exam.ts";
+import { cueClip } from "../content/examVoice.ts";
+import { readAttemptView } from "../exam/attemptView.ts";
 import type { ExamEvent } from "../exam/examMachine.ts";
+import { hush, readyVoice, sayClips, voiceLoudness } from "../exam/voiceGuide.ts";
 import type { VoiceStore } from "../storage/voiceStore.ts";
 import { Icon } from "../ui/icons.tsx";
 import { useRecordingProblem } from "../ui/recording.ts";
@@ -23,12 +26,12 @@ import { mmss, pickMime, signal, VoiceConsent } from "./ExamVoice.tsx";
  * of the Finnish National Agency for Education: the learner says the own name (ten seconds, never recorded), a task without
  * a partner begins with its preparation time, a conversation with a moment to read its situation, a situation is read and
  * then heard; every answer ends at its own signal, the next task comes by itself, and the name is said once more at the
- * end. There is no way to end an answer early and no way to say it again.
+ * end. A voice says each of these moments (domain examVoice.ts), and the time of a moment starts after its sentence. There is no way to end an answer early and no way to say it again.
  *
  * One component for the whole conversation: it stays mounted while the attempt moves from turn to turn, so the audio
  * element and the microphone the learner started stay the same.
  */
-type Phase = "idle" | "name" | "prep" | "line" | "read" | "answer" | "saving" | "over";
+type Phase = "idle" | "cue" | "name" | "prep" | "line" | "read" | "answer" | "saving" | "over";
 const READ_SECONDS = 10;
 
 export function ExamTalk({ turns, item, session, revision, voiceStore, send, ready, onTalking, onNext, windows, run }: {
@@ -55,6 +58,7 @@ export function ExamTalk({ turns, item, session, revision, voiceStore, send, rea
   const [clips, setClips] = useState<Record<string, string>>({});          // page-only recordings of this conversation
   const talk = useRef<{ stream: MediaStream; recorder: MediaRecorder | null; startedAt: number } | null>(null);
   const goOn = useRef(false);
+  const [ahead, setAhead] = useState<Phase>("idle");                       // what the voice is announcing while the phase is «cue»
   const named = useRef<"start" | "end" | null>(null);                      // which of the two name moments is on
   const current = useRef({ item, session, revision });
   current.current = { item, session, revision };
@@ -65,6 +69,7 @@ export function ExamTalk({ turns, item, session, revision, voiceStore, send, rea
   function silence() {
     goOn.current = false;
     audio.current?.pause();
+    if (run) hush();
     const t = talk.current; talk.current = null;
     if (!t) return;
     if (t.recorder) { t.recorder.onstop = null; if (t.recorder.state !== "inactive") t.recorder.stop(); }
@@ -78,6 +83,12 @@ export function ExamTalk({ turns, item, session, revision, voiceStore, send, rea
     requestAnimationFrame(() => status.current?.focus({ preventScroll: true }));
   }
 
+  /** The voice says what comes, then it comes: at once where the voice is off, has nothing to say or cannot sound. */
+  function announce(cues: readonly RunCue[], next: Phase, then: () => void) {
+    if (!run || cues.length === 0 || !readAttemptView().voice) { then(); return; }
+    setAhead(next); setPhase("cue");
+    sayClips(cues.map(cueClip), then);
+  }
   /**
    * The turn in hand. Alone, a conversation starts with its first line. In a run a task without a partner starts with its
    * preparation time, and the first turn of a conversation with a moment to read the situation.
@@ -85,22 +96,22 @@ export function ExamTalk({ turns, item, session, revision, voiceStore, send, rea
   function begin() {
     const now = current.current.item, first = turns.find(t => t.sourceId === now.sourceId)?.id === now.id;
     if (now.line && !(run && first)) { playLine(); return; }
-    setUntil(Date.now() + (now.line ? TALK_READ_SECONDS : windows.prepSeconds) * 1000); setPhase("prep");
+    announce(talkCues(turns, now, "wait"), "prep", () => { setUntil(Date.now() + (now.line ? TALK_READ_SECONDS : windows.prepSeconds) * 1000); setPhase("prep"); });
   }
   /** The name, as at the start and the end of the speaking part of the practice test: ten seconds, and nothing is recorded. */
   function sayName(at: "start" | "end") {
     named.current = at;
-    setUntil(Date.now() + NAME_SECONDS * 1000); setPhase("name");
+    announce([at === "end" ? "name-end" : "name-start"], "name", () => { setUntil(Date.now() + NAME_SECONDS * 1000); setPhase("name"); });
     requestAnimationFrame(() => status.current?.focus({ preventScroll: true }));
   }
   function nameOver() {
     const at = named.current; named.current = null;
-    if (at === "end") { setPhase("over"); requestAnimationFrame(() => status.current?.focus({ preventScroll: true })); } else begin();
+    if (at === "end") { setPhase("over"); if (readAttemptView().voice) sayClips([cueClip("over")], () => undefined); requestAnimationFrame(() => status.current?.focus({ preventScroll: true })); } else begin();
   }
   /** The waiting is over: the partner speaks, the situation is heard, or the answer starts. */
   function waited() {
     const now = current.current.item;
-    if (phase === "prep" && heardOf(now)) playLine(); else answer();
+    if (phase === "prep" && heardOf(now)) announce(talkCues(turns, now, "sound"), "line", playLine); else announceAnswer();
   }
   /** The partner's line, from the learner's own press or as the next turn of the conversation that press started. */
   function playLine() {
@@ -118,11 +129,13 @@ export function ExamTalk({ turns, item, session, revision, voiceStore, send, rea
     setAsText(true);
     if (talk.current) { setUntil(Date.now() + READ_SECONDS * 1000); setPhase("read"); } else setPhase("idle");
   }
-  function lineOver() { if (talk.current) answer(); else setPhase("idle"); }
+  function lineOver() { if (talk.current) announceAnswer(); else setPhase("idle"); }
+  const announceAnswer = () => announce(phase === "read" ? [] : talkCues(turns, current.current.item, "answer"), "answer", answer);
 
   const noMic = run ? "Немає дозволу на мікрофон. Частину можна пройти письмово: напиши відповідь і перейди далі." : "Немає дозволу на мікрофон. Послухай репліку й напиши відповідь нижче.";
   async function start() {
     setNotice(null); setAsking(false);
+    if (run) { voiceLoudness(1); readyVoice(cueClip("name-start")); }       // within the learner's own press
     // Found again after a reload with this answer already on the device: it is not said again, the part goes on after it.
     const said = !!run?.started && !!voiceEvidenceOf(session, item.id);
     if (said && last) { sayName("end"); return; }
@@ -211,9 +224,11 @@ export function ExamTalk({ turns, item, session, revision, voiceStore, send, rea
     } catch (e) { setNotice({ text: `Записи НЕ видалено (${String((e as { code?: string })?.code ?? "SAVE_FAILED")}).`, error: true }); }
   }
   const evidence = voiceEvidenceOf(session, item.id), off = !ready || queue.length > 0;
-  const now = phase === "name" ? `${named.current === "end" ? "Sano vielä etunimesi ja sukunimesi." : "Sano sukunimesi ja etunimesi."} Nimeä ei nauhoiteta.`
-    : phase === "prep" ? (item.line ? "Lue tilanne. Keskustelu alkaa kohta." : item.said ? "Lue tilanne. Kuulet sen kohta." : "Valmistaudu. Nauhoitus alkaa merkkiäänestä.")
-    : phase === "line" ? (item.line ? "Kuuntele puheenvuoro." : "Kuuntele tilanne. Nauhoitus alkaa merkkiäänestä.") : phase === "read" ? "Lue puheenvuoro. Nauhoitus alkaa merkkiäänestä."
+  const shown = phase === "cue" ? ahead : phase;                            // what the voice announces already stands on the screen
+  const now = shown === "name" ? `${named.current === "end" ? "Sano vielä etunimesi ja sukunimesi." : "Sano sukunimesi ja etunimesi."} Nimeä ei nauhoiteta.`
+    : phase === "cue" && ahead === "answer" ? "Nauhoitus alkaa merkkiäänestä."
+    : shown === "prep" ? (item.line ? "Lue tilanne. Keskustelu alkaa kohta." : item.said ? "Lue tilanne. Kuulet sen kohta." : "Valmistaudu. Nauhoitus alkaa merkkiäänestä.")
+    : shown === "line" ? (item.line ? "Kuuntele puheenvuoro." : "Kuuntele tilanne. Nauhoitus alkaa merkkiäänestä.") : phase === "read" ? "Lue puheenvuoro. Nauhoitus alkaa merkkiäänestä."
     : phase === "answer" ? "Vastaa nyt." : phase === "saving" ? "Vastaus tallentuu." : phase === "over" ? (run ? "Puhumisen osa päättyi." : "Keskustelu päättyi.") : "";
   const ownClips = Object.keys(clips).length > 0 && (
     <details className="why"><summary lang="fi">Kuuntele vastauksesi (vain tällä sivulla)</summary>
@@ -241,9 +256,9 @@ export function ExamTalk({ turns, item, session, revision, voiceStore, send, rea
         <p className="muted" data-system-notice lang="uk">Мікрофон увімкнеться після кнопки <span lang="fi">«Aloita osa»</span> і вимкнеться після останньої відповіді. Запис нікуди не надсилається.</p>
         <div className="actions"><button type="button" className="btn" disabled={off} onClick={() => void start()}>Aloita osa</button></div>
       </> : <>
-        {phase !== "name" && <p className="muted" lang="fi" data-testid="run-task">Tehtävä {tasks.indexOf(kindOf(item)) + 1} / {tasks.length}{talks.length > 1 && ` · keskustelu ${talks.indexOf(item.sourceId) + 1} / ${talks.length}`}{own.length > 1 && ` · ${item.line ? "puheenvuoro" : "tilanne"} ${own.indexOf(item) + 1} / ${own.length}`}</p>}
+        {shown !== "name" && <p className="muted" lang="fi" data-testid="run-task">Tehtävä {tasks.indexOf(kindOf(item)) + 1} / {tasks.length}{talks.length > 1 && ` · keskustelu ${talks.indexOf(item.sourceId) + 1} / ${talks.length}`}{own.length > 1 && ` · ${item.line ? "puheenvuoro" : "tilanne"} ${own.indexOf(item) + 1} / ${own.length}`}</p>}
         <div className="run-status">{statusBox}</div>
-        {phase !== "over" && phase !== "name" && <>
+        {phase !== "over" && shown !== "name" && <>
           {item.heading && <h2 lang="fi">{item.heading}</h2>}
           {item.passage && <div className="exam-passage" lang="fi"><p>{item.passage}</p></div>}
           <p className="exam-prompt" lang="fi">{item.prompt}</p>

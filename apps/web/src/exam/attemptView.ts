@@ -11,17 +11,18 @@ import { readContrast, readTheme } from "../appearance.ts";
  */
 export type AttemptText = "normal" | "large" | "xlarge";
 export type AttemptColours = "own" | "dark" | "contrast" | "dark-contrast";
-export interface AttemptView { text: AttemptText; colours: AttemptColours }
+/** `voice`: whether a voice says the instructions of listening and speaking (domain examVoice.ts); they stand on the screen either way. */
+export interface AttemptView { text: AttemptText; colours: AttemptColours; voice: boolean }
 export const ATTEMPT_TEXTS: readonly { id: AttemptText; fi: string }[] = [{ id: "normal", fi: "Normaali" }, { id: "large", fi: "Suuri" }, { id: "xlarge", fi: "Erittäin suuri" }];
 export const ATTEMPT_COLOURS: readonly { id: AttemptColours; fi: string }[] =
   [{ id: "own", fi: "Oletus" }, { id: "dark", fi: "Tumma" }, { id: "contrast", fi: "Suuri kontrasti" }, { id: "dark-contrast", fi: "Tumma, suuri kontrasti" }];
 const KEY = "hospodar-yki:web:attempt-view";
-const PLAIN: AttemptView = { text: "normal", colours: "own" };
+const PLAIN: AttemptView = { text: "normal", colours: "own", voice: true };
 
 export function readAttemptView(): AttemptView {
   try {
     const v = JSON.parse(localStorage.getItem(KEY) ?? "null") as Partial<AttemptView> | null;
-    return { text: ATTEMPT_TEXTS.find(t => t.id === v?.text)?.id ?? "normal", colours: ATTEMPT_COLOURS.find(c => c.id === v?.colours)?.id ?? "own" };
+    return { text: ATTEMPT_TEXTS.find(t => t.id === v?.text)?.id ?? "normal", colours: ATTEMPT_COLOURS.find(c => c.id === v?.colours)?.id ?? "own", voice: v?.voice !== false };
   } catch { return PLAIN; }
 }
 
@@ -40,7 +41,7 @@ export function showAttemptView(v: AttemptView, keep = true) {
   if (v.colours !== "own") root.dataset.theme = v.colours === "contrast" ? "light" : "dark";   // four choices, four looks, also when the app itself is dark
   if (v.colours === "contrast" || v.colours === "dark-contrast") root.dataset.contrast = "high";
   if (!keep) return;
-  try { if (v.text === "normal" && v.colours === "own") localStorage.removeItem(KEY); else localStorage.setItem(KEY, JSON.stringify(v)); } catch { /* preference only */ }
+  try { if (v.text === "normal" && v.colours === "own" && v.voice) localStorage.removeItem(KEY); else localStorage.setItem(KEY, JSON.stringify(v)); } catch { /* preference only */ }
 }
 
 /** The attempt is no longer on the screen: the app looks as it did before. */
