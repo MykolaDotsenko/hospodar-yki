@@ -163,23 +163,23 @@ export function LearnScreen({ state, go, openPlace, onHome, guide = false, goals
           {sentenceSetNames.length > 0 && (
             <li><button type="button" className="more-tile" data-testid="nav-sentences" onClick={() => go("sentences")}>
               <Icon name="writing" size={22} /><span><strong>Цілі речення{sentencesToday > 0 ? ` · на сьогодні: ${sentencesToday}` : ""}</strong>
-                <small>{sentencesDone > 0 ? `Пройдено наборів: ${sentencesDone} з ${sentenceSetNames.length}. ` : ""}Правила в дії: кажеш і пишеш усе речення з пам'яті, поки не виходитиме легко</small></span>
+                <small>{sentencesDone > 0 ? `Пройдено наборів: ${sentencesDone} з ${sentenceSetNames.length}. ` : ""}Правила в дії: усе речення з пам'яті</small></span>
             </button></li>
           )}
           <li><button type="button" className="more-tile" data-testid="nav-today" onClick={() => go("words", TODAY_PAGE)}>
             <Icon name="words" size={22} /><span><strong>Слова на сьогодні</strong>
-              <small>Повтори ті, що повернулися, і візьми кілька нових</small></span>
+              <small>Повтори давні й візьми кілька нових</small></span>
           </button></li>
           <li><button type="button" className="more-tile" data-testid="nav-words" onClick={() => go("words")}>
             <Icon name="words" size={22} /><span><strong>Мій словник{wordsToday > 0 ? ` · на сьогодні: ${wordsToday}` : ""}</strong>
-              <small>{words.length ? `${countUk(words.length, ["слово", "слова", "слів"])}: картки, написання, пари` : "Зберігай слова з текстів або свої та вчи їх картками, з реченням і фото"}</small></span>
+              <small>{words.length ? `${countUk(words.length, ["слово", "слова", "слів"])}: картки, написання, пари` : "Зберігай слова й вчи їх картками"}</small></span>
           </button></li>
           {playRow && row({ id: "game-today", icon: "start", ...playRow, label: `Гра на сьогодні: ${playRow.label}` })}
           {courseUnits.length > 0 && (
             <li><button type="button" className="more-tile" data-testid="nav-course" onClick={() => go("course")}>
               <Icon name="steps" size={22} /><span><strong>Курс за темами: від A1.3 до B2.1</strong>
                 <small>{(() => {
-                  if (!unit) return "Дев'ять тем іспиту, у кожній — усі чотири навички; через тиждень тема повертається";
+                  if (!unit) return "Дев'ять тем іспиту, усі чотири навички";
                   const p = courseUnitProgress(unit, state);
                   return `${led ? "Ти тут" : "Курс зупинено"}: ${unitName(unit)} · кроків зроблено: ${p.complete} з ${p.steps.length}`;
                 })()}</small></span>
