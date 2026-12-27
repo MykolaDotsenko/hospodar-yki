@@ -17,11 +17,11 @@ describe("the voice of the simulation (EXAM-05, EXAM-PILLAR-04)", () => {
   }, 60_000);
 
   it("each command of the voice is used by a set, and the plan of a part counts about as much time for them as they take", () => {
-    const used = new Set<RunCue>(["name-start", "name-end", "over"]), seconds: number[] = [];
+    const used = new Set<RunCue>(["name-start", "next-page", "name-end", "over"]), seconds: number[] = [];
     for (const b of examBlueprints) {
       const items = inRunOrder(itemsFor(b.id)), turns = items.filter(i => i.skill === "speaking");
       for (const p of runPages(items.filter(i => i.skill === "listening"))) for (const s of hearingSteps(p.items, hearingPartsFor(p.sourceId, p.items.map(i => i.id)))) for (const c of s.cue ?? []) { used.add(c); seconds.push(cueClip(c)!.seconds); }
-      for (const t of turns) for (const m of ["wait", "sound", "answer"] as const) talkCues(turns, t, m).forEach(c => used.add(c));
+      for (const t of turns) for (const m of ["read", "prepare", "sound", "answer"] as const) talkCues(turns, t, m).forEach(c => used.add(c));
     }
     expect([...used].sort()).toEqual(Object.keys(RUN_CUES).sort());
     const mean = seconds.reduce((a, b) => a + b, 0) / seconds.length;

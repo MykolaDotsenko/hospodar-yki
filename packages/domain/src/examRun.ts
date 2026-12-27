@@ -18,7 +18,8 @@
  * The seconds for reading the questions before a recording or a part are this simulator's own.
  */
 import type { ExamItem, ExamSession, ExamSkill } from "./exam.ts";
-import { CUE_SECONDS, type RunCue } from "./examVoice.ts";
+import { NAME_SECONDS, PAGE_SECONDS, spokenSeconds, TALK_READ_SECONDS, TASK_READ_SECONDS } from "./examSpeaking.ts";
+import { CUE_SECONDS, talkCues, type RunCue } from "./examVoice.ts";
 
 export const RUN_ORDER = Object.freeze(["reading", "writing", "listening", "speaking"] as const);
 /** The part that runs by itself once started: no way back, no early exit from a task. */
@@ -127,4 +128,20 @@ export function listeningSeconds(items: readonly ExamItem[], audioSecondsOf: (so
   partsOf: (sourceId: string, itemIds: readonly string[]) => HearingPart[] | null = () => null): number {
   return runPages(items.filter(i => i.skill === "listening"))
     .reduce((n, p) => n + hearingSeconds(hearingSteps(p.items, partsOf(p.sourceId, p.items.map(i => i.id))), audioSecondsOf(p.sourceId) ?? 0), 0);
+}
+
+/* ---------- speaking: runs by itself, but the learner opens each page at the signal ---------- */
+/** A page of the speaking part is a task: a telling, one whole conversation, the five situations, the opinion. */
+export const opensPage = (items: readonly Pick<ExamItem, "id" | "sourceId">[], item: Pick<ExamItem, "id" | "sourceId">): boolean =>
+  items.find(i => i.sourceId === item.sourceId)?.id === item.id;
+/** Seconds of the whole speaking part from the first name to the last, when no page is opened early. */
+export function speakingSeconds(items: readonly ExamItem[]): number {
+  const own = items.filter(i => i.skill === "speaking"), turned = CUE_SECONDS + PAGE_SECONDS, name = CUE_SECONDS + NAME_SECONDS;
+  if (own.length === 0) return 0;
+  const cues = (item: ExamItem) => {
+    const waits = !item.line || opensPage(own, item), alone = !item.line && !item.said;
+    return [...(waits ? talkCues(own, item, "read") : []), ...(alone ? talkCues(own, item, "prepare") : []), ...talkCues(own, item, "sound"), ...talkCues(own, item, "answer")].length * CUE_SECONDS;
+  };
+  return 2 * name + turned + own.reduce((n, i) => n + spokenSeconds(i) + cues(i)
+    + (opensPage(own, i) ? turned + (i.line ? TALK_READ_SECONDS : 0) : 0) + (!i.line && !i.said ? TASK_READ_SECONDS : 0), 0);
 }

@@ -196,6 +196,18 @@
       }
     },
     {
+      "id": "voice-aaece790",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Ennen valmisteluaikaa saat hetken aikaa lukea tehtävän.",
+      "text_fi": "Ennen valmisteluaikaa saat hetken aikaa lukea tehtävän.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-sivu",
+        "content_hash": "sha256:2f9464d63bdbab899ff4d318da6d0f701d19a5b6fb3f6b2b487007e24e63300e"
+      }
+    },
+    {
       "id": "voice-5d00fbdb",
       "level": "B1",
       "place": "exam",
@@ -1036,6 +1048,18 @@
       }
     },
     {
+      "id": "voice-72fe6ccd",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Kun siirryt seuraavalle sivulle, et voi enää palata. Aika kuluu, vaikka et vaihtaisi sivua. Kun lukuaika päättyy, seuraava sivu avautuu itsestään.",
+      "text_fi": "Kun siirryt seuraavalle sivulle, et voi enää palata. Aika kuluu, vaikka et vaihtaisi sivua. Kun lukuaika päättyy, seuraava sivu avautuu itsestään.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-sivu",
+        "content_hash": "sha256:03c814dc90c3d4eede071efd5662093a2d030c1ccf165abec1d4317c88f4bee0"
+      }
+    },
+    {
       "id": "voice-0ba61fd3",
       "level": "B1",
       "place": "exam",
@@ -1177,6 +1201,18 @@
         "schema": "hospodar-editor-check-v1",
         "round": "2026-12-27-aani",
         "content_hash": "sha256:0789d3c64b69b3d4eee46e07bad3a7db5eb2c91b5573bb1b659734e93f0cc403"
+      }
+    },
+    {
+      "id": "voice-42a0f611",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Lue ensin tehtävä.",
+      "text_fi": "Lue ensin tehtävä.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-sivu",
+        "content_hash": "sha256:777ecc68c9842b3c01cdef3400396054fc5aa2c644958a099e3320dc0e6d21b1"
       }
     },
     {
@@ -1360,15 +1396,15 @@
       }
     },
     {
-      "id": "voice-cb3f1b21",
+      "id": "voice-4a2e2f29",
       "level": "B1",
       "place": "exam",
-      "shown_fi": "Osa etenee itsestään: tehtävä vaihtuu, kun sen aika päättyy.",
-      "text_fi": "Osa etenee itsestään: tehtävä vaihtuu, kun sen aika päättyy.",
+      "shown_fi": "Osa etenee itsestään, mutta sivua vaihdat itse. Siirry seuraavalle sivulle, kun kuulet kaksi merkkiääntä.",
+      "text_fi": "Osa etenee itsestään, mutta sivua vaihdat itse. Siirry seuraavalle sivulle, kun kuulet kaksi merkkiääntä.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-27-aani",
-        "content_hash": "sha256:c73e64a4392fe9d4d8d36eccc2d7c7a5955cabd95c03f8bd8e500ad625c9f3a3"
+        "round": "2026-12-27-sivu",
+        "content_hash": "sha256:be60810530e7f4a633e61834dd948fd7153197182031a0d4f0ef97a26d29ae16"
       }
     },
     {
@@ -1636,15 +1672,15 @@
       }
     },
     {
-      "id": "voice-f38e5759",
+      "id": "voice-3a4b5a6b",
       "level": "B1",
       "place": "exam",
-      "shown_fi": "Puhuminen etenee itsestään: tehtävä vaihtuu, kun sen aika päättyy.",
-      "text_fi": "Puhuminen etenee itsestään: tehtävä vaihtuu, kun sen aika päättyy.",
+      "shown_fi": "Puhumisen osa etenee itsestään, mutta sivua vaihdat itse. Siirry seuraavalle sivulle, kun kuulet kaksi merkkiääntä.",
+      "text_fi": "Puhumisen osa etenee itsestään, mutta sivua vaihdat itse. Siirry seuraavalle sivulle, kun kuulet kaksi merkkiääntä.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-27-aani",
-        "content_hash": "sha256:40103c71d00ade0a2ad7a243b54bee7860805654d050682c227dafc7cc7d7de6"
+        "round": "2026-12-27-sivu",
+        "content_hash": "sha256:b1a88e9ca3272aa5af5cca16e316dc45f00c2cbfd9faefeaf6b6272f2dce8294"
       }
     },
     {
@@ -1693,6 +1729,18 @@
         "schema": "hospodar-editor-check-v1",
         "round": "2026-12-27-aani",
         "content_hash": "sha256:e214f11a8014a5c42acb228dd3bd9f6e1669040e2bfdbb5df05ae2c6206c1396"
+      }
+    },
+    {
+      "id": "voice-6310bcd8",
+      "level": "B1",
+      "place": "exam",
+      "shown_fi": "Siirry seuraavalle sivulle merkkiäänen jälkeen.",
+      "text_fi": "Siirry seuraavalle sivulle merkkiäänen jälkeen.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-sivu",
+        "content_hash": "sha256:825589b2a190e3d1c38e721781f24f9ecef5d6eecc40653b291c6ce872850805"
       }
     },
     {

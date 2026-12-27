@@ -37,15 +37,28 @@ export function useVerifiedClip(receipt: SpeakingReceipt | undefined, voiceStore
   return url;
 }
 
-/** A short signal before the response window (exam-like cue). Silent if the browser has no Web Audio. */
-export function signal() {
+/* The tones of the simulation. An iPhone lets a page sound later only through a context its reader's own press has started:
+ * a run opens one with «Aloita osa» and closes it at its end; a tone outside a run has a context of its own. */
+const contextType = () => (window as unknown as { AudioContext?: typeof AudioContext; webkitAudioContext?: typeof AudioContext }).AudioContext
+  ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+let kept: AudioContext | null = null;
+export function readySignal() {
+  try { const Ctx = contextType(); if (Ctx) { kept ??= new Ctx(); void kept.resume().catch(() => undefined); } } catch { /* the screen says the same */ }
+}
+export function endSignal() { const c = kept; kept = null; try { void c?.close().catch(() => undefined); } catch { /* closed already */ } }
+/** One high tone: speak now. Two falling ones, clearly apart: the next page. Silent if the browser has no Web Audio; the screen says it too. */
+export function signal(kind: "speak" | "page" = "speak") {
   try {
-    const Ctx = (window as unknown as { AudioContext?: typeof AudioContext; webkitAudioContext?: typeof AudioContext }).AudioContext
-      ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-    if (!Ctx) return;
-    const ctx = new Ctx(), osc = ctx.createOscillator(), gain = ctx.createGain();
-    osc.frequency.value = 880; gain.gain.value = 0.08; osc.connect(gain).connect(ctx.destination);
-    osc.start(); osc.stop(ctx.currentTime + 0.25); osc.onended = () => void ctx.close();
+    const Ctx = contextType(), own = kept, ctx = own ?? (Ctx ? new Ctx() : null);
+    if (!ctx) return;
+    if (own && own.state !== "running") void own.resume().catch(() => undefined);
+    const gain = ctx.createGain(), tones = kind === "page" ? [660, 440] : [880];
+    gain.gain.value = 0.08; gain.connect(ctx.destination);
+    tones.forEach((hz, i) => {
+      const osc = ctx.createOscillator(), at = ctx.currentTime + i * 0.45;
+      osc.frequency.value = hz; osc.connect(gain); osc.start(at); osc.stop(at + 0.25);
+      if (i === tones.length - 1) osc.onended = () => { gain.disconnect(); if (!own) void ctx.close(); };
+    });
   } catch { /* the countdown text is the primary cue */ }
 }
 export const mmss = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;

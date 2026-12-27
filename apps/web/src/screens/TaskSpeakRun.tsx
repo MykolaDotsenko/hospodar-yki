@@ -62,7 +62,7 @@ export function TaskSpeakRun({ set, mode, preview, onExit, exitLabel = "До с�
   const heading = useRef<HTMLHeadingElement>(null);
   const check = session.mode === "check", phase = session.phase, written = session.own ? !session.own.aloud : chosen === "written";
   useLayoutEffect(() => { startStep(heading.current); }, [phase, repeated]);
-  useEarlyCheck(written ? session.own && latestAnswer(session).text : null);
+  useEarlyCheck(written ? session.own && latestAnswer(session).text : null, written && input.text !== "");
   const last = session.own && latestAnswer(session), lastTake = own.takes[session.added ? ADDED : FIRST];
 
   const submitRead = submit(() => {

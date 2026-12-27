@@ -9,7 +9,7 @@ import { expect, test, type Page } from "./fixtures";
  */
 const bank = JSON.parse(readFileSync(new URL("../../../learning/exercises/b1/exam-patterns/exam-voice-v1.json", import.meta.url), "utf8")) as { items: { id: string; shown_fi: string }[] };
 const words = new Map(bank.items.map(l => [l.id, l.shown_fi]));
-type W = { voice?: HTMLAudioElement; said: string[]; begun: number };
+type W = { voice?: HTMLAudioElement; said: string[]; begun: number; tones: number[]; contexts: number };
 const said = async (page: Page) => (await page.evaluate(() => (window as unknown as W).said)).map(src => words.get(/voice-[0-9a-f]{8}/.exec(src)![0]));
 const sentenceOver = (page: Page) => page.evaluate(() => { (window as unknown as W).voice!.dispatchEvent(new Event("ended")); });
 /** Ends one sentence after another until these have been said since `from`. */
@@ -43,7 +43,11 @@ async function voiceOff(page: Page) {
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
     const w = window as unknown as W, play = HTMLMediaElement.prototype.play;
-    w.said = []; w.begun = 0;
+    w.said = []; w.begun = 0; w.tones = []; w.contexts = 0;
+    if (window.AudioContext) window.AudioContext = class extends AudioContext {
+      constructor(o?: AudioContextOptions) { super(o); w.contexts++; }
+      override createOscillator() { const x = super.createOscillator(), start = x.start.bind(x); x.start = (at?: number) => { w.tones.push(x.frequency.value); start(at); }; return x; }
+    };
     HTMLMediaElement.prototype.play = function (this: HTMLMediaElement) {
       if (this.dataset.examVoice === undefined) return play.call(this);
       if (!this.muted) { w.voice = this as HTMLAudioElement; w.said.push(this.src); }                // muted: the iPhone's unlocking, nobody hears it
@@ -130,7 +134,8 @@ test("listening led by the voice: it says each step before it begins, a pause co
   expect(await said(page)).toHaveLength(n);
 });
 
-test("speaking led by the voice: name, task, preparation and «puhu nyt» are said, the microphone opens only after the sentence, and inside a conversation only the partner is heard", async ({ page }) => {
+test("speaking led by the voice: name, next page, task, time to read, preparation and «puhu nyt» are said, the microphone opens only after the sentence, and inside a conversation only the partner is heard", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 780 });
   await openPart(page, "speaking");
   await startPart(page);
   await hears(page, 0, ["Sano sukunimesi ja etunimesi."]);
@@ -138,10 +143,29 @@ test("speaking led by the voice: name, task, preparation and «puhu nyt» are sa
   await expect(page.getByTestId("talk-status")).toHaveText("Sano sukunimesi ja etunimesi. Nimeä ei nauhoiteta.");
   const phase = () => talk(page).getAttribute("data-phase");
   const wait = async (v: string) => { for (let i = 0; i < 90 && (await phase()) !== v; i++) { await page.clock.runFor(2000); await page.waitForTimeout(20); } await expect(talk(page)).toHaveAttribute("data-phase", v); };
+  const next = page.getByRole("button", { name: "Seuraava sivu" }), tones = () => page.evaluate(() => (window as unknown as W).tones);
   await wait("cue");
+  await expect.poll(async () => (await said(page)).at(-1)).toBe("Siirry seuraavalle sivulle merkkiäänen jälkeen.");
+  const place = async () => Math.round((await next.boundingBox())!.y), first = await place();
+  await expect(next).toHaveAttribute("aria-disabled", "true");                                     // the signal has not sounded: pressing does nothing yet
+  await next.click({ force: true });
+  await expect(talk(page).locator(".exam-prompt")).toHaveCount(0);
+  expect(await tones()).toEqual([]);
+  await sentenceOver(page);
+  await expect(talk(page)).toHaveAttribute("data-phase", "turn");
+  expect(await place()).toBe(first);                                                               // the button does not move under the finger
+  expect(await tones()).toEqual([660, 440]);                                                       // two tones: the next page; one: speak
+  await expect(page.getByTestId("talk-status")).toHaveText("Siirry seuraavalle sivulle.");
+  expect(await serious(page)).toEqual([]);
+  await next.click();
+  await expect(page.getByTestId("talk-status")).toBeFocused();
   await expect.poll(async () => (await said(page)).at(-1)).toBe("Tehtävä yksi.");
   await expect(talk(page).locator(".exam-prompt")).toBeVisible();                                  // the task can be read while it is announced
-  await sentenceOver(page); await expect.poll(async () => (await said(page)).at(-1)).toBe("Valmisteluaika alkaa."); await sentenceOver(page);
+  await sentenceOver(page); await expect.poll(async () => (await said(page)).at(-1)).toBe("Lue ensin tehtävä."); await sentenceOver(page);
+  await expect(talk(page)).toHaveAttribute("data-phase", "look");
+  await expect(page.getByTestId("talk-status")).toHaveText("Lue ensin tehtävä. Valmisteluaika alkaa kohta.");
+  await wait("cue");
+  await expect.poll(async () => (await said(page)).at(-1)).toBe("Valmisteluaika alkaa."); await sentenceOver(page);
   await expect(talk(page)).toHaveAttribute("data-phase", "prep");
   await wait("cue");
   await expect.poll(async () => (await said(page)).at(-1)).toBe("Valmisteluaika päättyi. Puhu merkkiäänen jälkeen.");
@@ -151,10 +175,24 @@ test("speaking led by the voice: name, task, preparation and «puhu nyt» are sa
   await sentenceOver(page);
   await expect(talk(page)).toHaveAttribute("data-phase", "answer");
   await expect.poll(() => page.evaluate(() => (window as unknown as W).begun)).toBe(1);
+  expect(await tones()).toEqual([660, 440, 880]);
+  expect(await page.evaluate(() => (window as unknown as W).contexts)).toBe(1);                    // the one the learner's own press has started: an iPhone lets no other sound
   await wait("cue");
+  await expect.poll(async () => (await said(page)).at(-1)).toBe("Siirry seuraavalle sivulle merkkiäänen jälkeen.");
+  await sentenceOver(page);
+  await wait("cue");                                                                               // nobody opens the page: the part goes on without waiting
   await expect.poll(async () => (await said(page)).at(-1)).toBe("Tehtävä kaksi.");
+  await expect(talk(page).locator(".exam-prompt")).toHaveCount(0);
+  await next.focus();
   await sentenceOver(page); await expect.poll(async () => (await said(page)).at(-1)).toMatch(/^Lue /); await sentenceOver(page);
-  await wait("cue"); await sentenceOver(page);
+  await expect(talk(page)).toHaveAttribute("data-phase", "prep");
+  await expect(next).toBeFocused();
+  await expect(page.getByTestId("talk-left")).toBeVisible();
+  expect(await place()).toBe(first);
+  await wait("cue");
+  await expect(talk(page).locator(".exam-prompt")).toBeVisible();                                  // its reading time is over: the page has opened by itself, before the partner speaks
+  await expect(page.getByTestId("talk-status")).toBeFocused();
+  await sentenceOver(page);
   const before = (await said(page)).length;
   for (let turn = 0; turn < 3; turn++) { await wait("line"); await recordingOver(page); await expect(talk(page)).toHaveAttribute("data-phase", "answer"); await wait("line"); if (turn === 2) break; }
   expect(await said(page)).toHaveLength(before);                                                   // three turns of the partner, not one announcement

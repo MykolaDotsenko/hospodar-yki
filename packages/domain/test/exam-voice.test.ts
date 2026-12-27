@@ -10,11 +10,12 @@ const turns: Turn[] = [
   { id: "s1", sourceId: "s", taskKind: "situations" as never, said: sound }, { id: "s2", sourceId: "s", taskKind: "situations" as never, said: sound },
   { id: "o1", sourceId: "o", taskKind: "opinion" as never },
 ];
-const all = (m: "wait" | "sound" | "answer") => turns.map(t => talkCues(turns, t, m).join("+"));
+const all = (m: "read" | "sound" | "answer") => turns.map(t => talkCues(turns, t, m).join("+"));
 
 describe("the voice of the speaking part (EXAM-PILLAR-04, TZ-EXAM-11)", () => {
-  it("exam voice: every task is announced once by its number, a preparation has its beginning and its end, a situation is read before it is heard, and inside a conversation nothing is announced", () => {
-    expect(all("wait")).toEqual(["task-1+prepare", "task-2+read-talk", "read-talk", "read-talk", "task-3+read-situation", "read-situation", "task-4+prepare"]);
+  it("exam voice: every task is announced once by its number and read first, a preparation has its beginning and its end, a situation is read before it is heard, and inside a conversation nothing is announced", () => {
+    expect(all("read")).toEqual(["task-1+read-task", "task-2+read-talk", "read-talk", "read-talk", "task-3+read-situation", "read-situation", "task-4+read-task"]);
+    expect(talkCues(turns, turns[0]!, "prepare")).toEqual(["prepare"]);
     expect(all("sound")).toEqual(["", "talk", "", "talk", "situation", "situation", ""]);
     expect(all("answer")).toEqual(["prepare-over", "", "", "", "speak", "speak", "prepare-over"]);
   });

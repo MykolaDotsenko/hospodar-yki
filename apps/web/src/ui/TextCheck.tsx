@@ -1,6 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { cutText, formUk, groupFindings, noteExample, noteFamily, otherUk, placeStates, whyUk, type CheckFinding, type CheckRule, type PlaceState } from "@hospodar/domain";
-import { checkTexts, knownChecks } from "../check/textCheck.ts";
+import { checkTexts, knownChecks, readyCheck } from "../check/textCheck.ts";
 import { CHECK_SOURCES_UK, noteFor } from "../content/textCheckNotes.ts";
 import { afterPress } from "./afterPress.ts";
 import { FinnishLetters } from "./FinnishLetters.tsx";
@@ -31,7 +31,9 @@ export function useTextChecks(texts: readonly string[], spoken = false, before?:
  * Otherwise the list came a moment after the step and pushed the field down under the finger (seen in WebKit in CI on
  * 26.12.2026: the press landed on the button, the release beside it, and nothing was saved). Shows nothing by itself.
  */
-export function useEarlyCheck(text: string | null | undefined): void {
+export function useEarlyCheck(text: string | null | undefined, writing = false): void {
+  // the word lists take the longest on a slow phone (93 000 words), so they are read while the learner is still writing
+  useEffect(() => { if (writing) readyCheck(); }, [writing]);
   useEffect(() => { if (text?.trim()) void checkTexts([text], false).catch(() => {}); }, [text]);
 }
 

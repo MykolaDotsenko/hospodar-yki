@@ -184,6 +184,14 @@ test("from a task to a text, interrupted: the run and the open text come back; a
 
 test("B2.1: the weaker text does everything asked and still loses on tone and reasons; three questions then lead back to the own text (LEARN-11, writing-revision, prompted-self-repair)", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
+  await page.addInitScript(() => {                                                                        // what the check has been asked and has answered
+    const w = window as unknown as { asked: string[][]; answered: number }, Real = window.Worker; w.asked = []; w.answered = 0;
+    window.Worker = class extends Real {
+      constructor(url: string | URL, options?: WorkerOptions) { super(url, options); this.addEventListener("message", () => { w.answered++; }); }
+      override postMessage(m: unknown) { const texts = (m as { texts?: string[] }).texts; if (texts) w.asked.push(texts); super.postMessage(m); }
+    };
+  });
+  const asked = () => page.evaluate(() => (window as unknown as { asked: string[][] }).asked), answered = () => page.evaluate(() => (window as unknown as { answered: number }).answered);
   const harder = sets.find(s => s.id === "yt-w-vuokrankorotus")!, { task, compare } = harder;
   await page.goto("./");
   await page.getByTestId("nav-yki").click();
@@ -195,6 +203,10 @@ test("B2.1: the weaker text does everything asked and still loses on tone and re
   await press(page, "Перевірити");
   await expect(page.locator(".task-key > li")).toHaveCount(4);
   await press(page, "Далі: писати");
+  expect(await asked()).toEqual([]);
+  await page.locator("#tt-text").pressSequentially("Hy");
+  await expect.poll(asked).toEqual([[]]);                                                                 // the word lists are read while the learner is still writing; the text itself is not sent yet
+  await expect.poll(answered).toBe(1);
   await page.locator("#tt-text").fill("Hyvä Hannu Laakso,\n\nsain ilmoituksenne vuokran noususta. Korotus on minusta liian suuri. Ehdotan, että korotus on kolme prosenttia. Voimmeko keskustella asiasta?\n\nTerveisin\nSasha");
   await press(page, "Далі: показати в тексті");
   for (const start of ["Hyvä Hannu Laakso,", "Korotus on minusta", "Ehdotan, että", "Voimmeko keskustella"]) await show(page, start);
@@ -209,6 +221,7 @@ test("B2.1: the weaker text does everything asked and still loses on tone and re
   await expect(main(page)).toContainText("Це не зразки рівнів YKI.");
   await expect(main(page)).not.toContainText(compare.checks_uk![0]!);
   await page.locator("[name=tt-take]").nth(2).check();
+  await expect.poll(answered).toBe(2);                                                                    // the draft was checked several steps ago
   await page.evaluate(() => {                                                                             // the places are there with the step, not a moment later: nothing moves under the finger
     const w = window as unknown as { waited: number }; w.waited = 0;
     new MutationObserver(() => { if (document.querySelector('[data-testid="own-text-cues"][data-ready="no"]')) w.waited++; }).observe(document.body, { childList: true, subtree: true });

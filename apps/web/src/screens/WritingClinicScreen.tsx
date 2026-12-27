@@ -196,7 +196,7 @@ function Clinic({ item, repository, snapshot, initialDraft, onSaved, onExit, onH
   const [error, setError] = useState<string | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const v = clinicView(s, item);
-  useEarlyCheck(v.ownDraft);
+  useEarlyCheck(v.ownDraft, text !== "");
   // Optional own plan (pre-task-planning): session only, never stored or scored; in view while writing, back next to the model.
   const [planStep, setPlanStep] = useState<"none" | "editing" | "done">("none");
   const [plan, setPlan] = useState("");

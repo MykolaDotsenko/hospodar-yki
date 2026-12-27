@@ -63,8 +63,8 @@ export function examInstructions({ items, rules, minutes, windows }: {
       !several ? "Час іде від початку частини. Коли він вийде, змінити відповіді вже не можна буде."
         : clocked.length === skills.length ? "Час кожної частини йде від її початку. Коли він вийде, частина закриється."
         : `${capital(listed(clocked.map(k => PAGED_UK[k]!), "й"))} час іде від початку частини. Коли він вийде, частина закриється.`);
-    if (flowing.length) say("flow", several ? "Puhuminen etenee itsestään: tehtävä vaihtuu, kun sen aika päättyy." : "Osa etenee itsestään: tehtävä vaihtuu, kun sen aika päättyy.",
-      several ? "Говоріння йде саме: завдання змінюється, коли його час вийшов." : "Частина йде сама: завдання змінюється, коли її час вийшов.");
+    if (flowing.length) say("flow", `${several ? "Puhumisen osa" : "Osa"} etenee itsestään, mutta sivua vaihdat itse. Siirry seuraavalle sivulle, kun kuulet kaksi merkkiääntä.`,
+      `${several ? "Частина «Говоріння»" : "Частина"} йде сама, але сторінки гортаєш ти. Переходь на наступну, коли почуєш два сигнали.`);
     say("back", !flowing.length ? "Voit palata osan edellisille sivuille ja muuttaa vastauksiasi." : !paged.length ? "Et voi palata edellisiin tehtäviin."
         : "Puhumisessa et voi palata edelliseen tehtävään. Muissa osissa voit palata saman osan edellisille sivuille. Suljettuun osaan ei voi palata.",
       !flowing.length ? "Можна повертатися до попередніх сторінок частини й змінювати відповіді." : !paged.length ? "Повернутися до попередніх завдань не можна."
@@ -148,6 +148,9 @@ export function examInstructions({ items, rules, minutes, windows }: {
       add("what", "Puhu suomeksi ja vastaa jokaiseen tehtävään.", "Говори фінською й дай відповідь у кожному завданні.");
       add("timed", "Jokaisessa tehtävässä näet, kuinka paljon aikaa on jäljellä. Nauhoitus alkaa merkkiäänestä ja päättyy itsestään, kun vastausaika loppuu.",
         "У кожному завданні видно, скільки часу лишилося. Запис починається із сигналу й завершується сам, коли час на відповідь вийшов.");
+      add("page", "Kun siirryt seuraavalle sivulle, et voi enää palata. Aika kuluu, vaikka et vaihtaisi sivua. Kun lukuaika päättyy, seuraava sivu avautuu itsestään.",
+        "Коли перейдеш на наступну сторінку, повернутися вже не можна. Час іде, навіть якщо ти не перегорнеш сторінку. Коли час на читання вийде, наступна сторінка відкриється сама.");
+      if (own.some(i => !i.line && !i.said)) add("read", "Ennen valmisteluaikaa saat hetken aikaa lukea tehtävän.", "Перед підготовкою матимеш трохи часу, щоб прочитати завдання.");
       add("voice", "Ääni kertoo, milloin on aika valmistautua, kuunnella ja puhua.", "Голос каже, коли готуватися, слухати й говорити.");
       if (own.some(i => i.line)) add("heard", "Ennen keskustelua saat hetken aikaa lukea tilanteen. Keskustelussa kuulet toisen ihmisen puheenvuorot. Vastaa heti merkkiäänen jälkeen.",
         "Перед розмовою є трохи часу прочитати ситуацію. У розмові ти чуєш репліки співрозмовника. Відповідай одразу після сигналу.");

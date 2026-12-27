@@ -14,8 +14,8 @@
   },
   "limits": "One synthetic voice reads every sentence: this is not multi-talker audio and has no background noise. Nobody has listened to these files; a mispronounced word is possible.",
   "sentences": "[start, end] of each sentence in seconds, in the order of the text",
-  "total_seconds": 744.2,
-  "total_bytes": 4448235,
+  "total_seconds": 774.89,
+  "total_bytes": 4609406,
   "items": [
     {
       "id": "voice-0b68908a",
@@ -282,6 +282,21 @@
         [
           0.0,
           3.6
+        ]
+      ]
+    },
+    {
+      "id": "voice-aaece790",
+      "level": "B1",
+      "path": "assets/audio/exam-voice/voice-aaece790.ogg",
+      "duration_seconds": 4.02,
+      "bytes": 25373,
+      "sha256": "ff67d3f6bca7898d7280ed91708d5370086e13b2b71b8ed51341eb1787e8cf86",
+      "text_sha256": "aaece79003500a7a4dd68fd6a43e47f61e63e739b8a81256f5b362cf597ca901",
+      "sentences": [
+        [
+          0.0,
+          4.02
         ]
       ]
     },
@@ -1368,6 +1383,29 @@
       ]
     },
     {
+      "id": "voice-72fe6ccd",
+      "level": "B1",
+      "path": "assets/audio/exam-voice/voice-72fe6ccd.ogg",
+      "duration_seconds": 12.32,
+      "bytes": 61439,
+      "sha256": "c61a5cfb1a091031912e7c1d6984b6593850e5752aa0306226b956075950c2ef",
+      "text_sha256": "72fe6ccde677e0fadd3033c0a28a7ffc06c5258df6aa2e86bd42524a5eaa92dc",
+      "sentences": [
+        [
+          0.0,
+          3.87
+        ],
+        [
+          4.32,
+          7.49
+        ],
+        [
+          7.94,
+          12.32
+        ]
+      ]
+    },
+    {
       "id": "voice-0ba61fd3",
       "level": "B1",
       "path": "assets/audio/exam-voice/voice-0ba61fd3.ogg",
@@ -1560,6 +1598,21 @@
         [
           0.0,
           1.98
+        ]
+      ]
+    },
+    {
+      "id": "voice-42a0f611",
+      "level": "B1",
+      "path": "assets/audio/exam-voice/voice-42a0f611.ogg",
+      "duration_seconds": 1.68,
+      "bytes": 12253,
+      "sha256": "5b55282a53a88ba2a52af002cdaa4cf976f9563e921ed83488e0cf96d3766cc9",
+      "text_sha256": "42a0f611698bc259fb421ba1b237e9a09c175a619a3b59475299485a84cc00ae",
+      "sentences": [
+        [
+          0.0,
+          1.68
         ]
       ]
     },
@@ -1809,17 +1862,21 @@
       ]
     },
     {
-      "id": "voice-cb3f1b21",
+      "id": "voice-4a2e2f29",
       "level": "B1",
-      "path": "assets/audio/exam-voice/voice-cb3f1b21.ogg",
-      "duration_seconds": 5.04,
-      "bytes": 29911,
-      "sha256": "b4a549ec7c23fe8be48aefa5d9446e54cc0e53f056cd1745186a36b2e75c48bf",
-      "text_sha256": "cb3f1b214aa83115a7de1a10dae9746d5e32350bd2647e1a693155b90b627043",
+      "path": "assets/audio/exam-voice/voice-4a2e2f29.ogg",
+      "duration_seconds": 9.51,
+      "bytes": 49644,
+      "sha256": "d9ab92a1e635c6fbed5b0b97b03a7a4e340d0956a58e302d5457ebfc113eae1e",
+      "text_sha256": "4a2e2f29955bbaa43b78b6f9574f7dabf10b47305995f6cc9443eeb0e8031807",
       "sentences": [
         [
           0.0,
-          5.04
+          4.03
+        ],
+        [
+          4.48,
+          9.51
         ]
       ]
     },
@@ -2178,17 +2235,21 @@
       ]
     },
     {
-      "id": "voice-f38e5759",
+      "id": "voice-3a4b5a6b",
       "level": "B1",
-      "path": "assets/audio/exam-voice/voice-f38e5759.ogg",
-      "duration_seconds": 5.15,
-      "bytes": 30104,
-      "sha256": "981142ba287e04ff28f7cab2a4f8dc72d413b0a1c973d71c00643698cbb51ea4",
-      "text_sha256": "f38e5759de606df5ce864f4ecbd07eb0b9cf5c9609e0e758aa959f62c17d4af4",
+      "path": "assets/audio/exam-voice/voice-3a4b5a6b.ogg",
+      "duration_seconds": 10.02,
+      "bytes": 52423,
+      "sha256": "4ecdd05ba951bb77b037842419e0b7c955d6389e6ef2b482fda75d686b55caee",
+      "text_sha256": "3a4b5a6b024e909804262b2b27dff7d6a8467cb1cba6da01712b12b728af5627",
       "sentences": [
         [
           0.0,
-          5.15
+          4.54
+        ],
+        [
+          4.99,
+          10.02
         ]
       ]
     },
@@ -2257,6 +2318,21 @@
         [
           0.0,
           3.02
+        ]
+      ]
+    },
+    {
+      "id": "voice-6310bcd8",
+      "level": "B1",
+      "path": "assets/audio/exam-voice/voice-6310bcd8.ogg",
+      "duration_seconds": 3.33,
+      "bytes": 20054,
+      "sha256": "036de877dd2ef833b54275e7c59d5e42efe3874b8982ba4fa0969ef2ee2a66d8",
+      "text_sha256": "6310bcd81cecd65c4fe81662c2e5a746a2ab36959694a4b2ff879eb788865f5d",
+      "sentences": [
+        [
+          0.0,
+          3.33
         ]
       ]
     },
