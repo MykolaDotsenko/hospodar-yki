@@ -1,5 +1,9 @@
 # Pedagogy and learning-method evidence
 
+**Speech recognition on the device (27.12.2026) — [№40: what a packaged recogniser hears in Finnish, and why it is not packaged](40-on-device-speech-recognition-finnish-2026-12.md).** A measurement on recordings, not on learners: every sixth word of a native reader wrong, doubt marks useful.
+
+**Hints for a phrase and a verb with its case (27.12.2026) — [№39: what carries over from single words and what does not](39-hints-while-recalling-a-phrase-2026-12.md).** No new papers; every card checked; no learner study.
+
 **Hints while recalling a word (27.12.2026) — [№38: a hint on request, never the whole word, an earlier return](38-hints-while-recalling-a-word-2026-12.md).** One paper read in full (English word pairs, tested after about two minutes), counter-evidence from abstracts; no learner study.
 
 **Whole sentences from memory (26.12.2026) — [№37: from a rule to the own text, until two sessions running are nearly clean, then new sentences](37-whole-sentences-from-memory-before-yki-2026-12.md).** One paper read in full (an artificial language, 14 days), the rest from abstracts; no learner study.

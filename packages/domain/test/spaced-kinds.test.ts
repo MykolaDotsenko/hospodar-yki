@@ -38,7 +38,7 @@ describe("spaced retrieval of grammar practice: tense/clock choices and corpus w
     expect([hasOwnCue(time), hasOwnCue(form), hasOwnCue(chunk)]).toEqual([false, false, true]);
     const s = practiceReducer(startPractice(form), form, { type: "ANSWER", value: "mielensä" });
     expect(() => practiceReducer(s, form, { type: "SET_CUE", text: "x" })).toThrow(PracticeError);
-    expect(() => practiceReducer(startPractice(time), time, { type: "SHOW_CUE" })).toThrow(PracticeError);
+    expect(() => practiceReducer(startPractice(time), time, { type: "HINT" })).toThrow(PracticeError);
   });
 
   it("tense choice: a right first choice is never scheduled; a wrong one returns the next day, climbs 1→3 on recall and drops back on a miss", () => {

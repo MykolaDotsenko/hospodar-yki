@@ -20,7 +20,8 @@ import { actPhrases, PHRASE_MARKS_MAX, togglePhrase, type ActPhrase } from "./ac
 import { asksMeaning } from "./bothWays.ts";
 import { scheduleMarkedWords } from "./words.ts";
 import { shownChoices } from "./media.ts";
-import { addDiagnostic, dueCards, hasDiagnosticEvidence, INTERVAL_DAYS, localDate, updateCard, withOwnCue, OWN_CUE_MAX_CHARS, type LearnerState, type LocalDate, type Skill } from "./learner.ts";
+import { hasHints, PRACTICE_HINTS_MAX } from "./phraseHints.ts";
+import { addDiagnostic, dueCards, hasDiagnosticEvidence, helpedDays, helpedReview, INTERVAL_DAYS, localDate, updateCard, withOwnCue, OWN_CUE_MAX_CHARS, type LearnerState, type LocalDate, type Skill } from "./learner.ts";
 
 /** `word`: a word the learner marked after its gloss in a text (words.ts); `phrase`: a set phrase marked beside an own reaction
  * (actPhrases.ts). Neither is a bank of its own: listed only once marked. */
@@ -57,11 +58,12 @@ export interface PracticeSession {
   plan?: string;
   /**
    * Own memory cue (keyword-mnemonic-retrieval; chunk/rektio phrases and marked words only). `cue`: the text the learner typed after seeing the
-   * phrase (undefined = not touched, "" = remove). `cueShown`: on a review the learner opened their stored cue before
-   * answering — the first answer is then labelled as made with their own cue.
+   * phrase (undefined = not touched, "" = remove).
    */
   cue?: string;
-  cueShown?: true;
+  /** How many hints were opened before the first answer (phraseHints.ts; the own cue is the first of them). Then the answer
+   * was recalled with help: no miss, but the card returns sooner. */
+  hints?: number;
   /** This run asks the card the other way round (bothWays.ts): a draft goes on in the direction it was started in. */
   turned?: true;
   /** Set phrases marked beside the model for the 1/3/7/14/30 schedule (reaction cards only). */
@@ -118,7 +120,7 @@ export type PracticeEvent =
   | { type: "ANSWER"; value: string } | { type: "JUDGE"; judgement: PracticeJudgement }
   | { type: "CONTINUE" } | { type: "SUBMIT_RECALL"; text: string } | { type: "SUBMIT_TRANSFER"; text: string }
   | { type: "START_PLAN" } | { type: "SUBMIT_PLAN"; text: string }
-  | { type: "SHOW_CUE" } | { type: "SET_CUE"; text: string }
+  | { type: "HINT" } | { type: "SET_CUE"; text: string }
   | { type: "MARK_PHRASE"; id: string };
 
 export const PRACTICE_MAX_CHARS = 1200;
@@ -183,9 +185,9 @@ export function practiceReducer(s: PracticeSession, card: PracticeCard, e: Pract
       const plan = String(e.text ?? "").trim().slice(0, PRACTICE_MAX_CHARS);   // an empty plan = "without a plan"
       return { ...s, plan, phase: "attempt" };
     }
-    case "SHOW_CUE": {
-      if (s.phase !== "attempt" || !hasOwnCue(card)) return no();         // before the first answer only, on problem phrases
-      return s.cueShown ? s : { ...s, cueShown: true };
+    case "HINT": {
+      if (s.phase !== "attempt" || !hasHints(card)) return no();           // before the first answer only, where something is recalled
+      return { ...s, hints: Math.min((s.hints ?? 0) + 1, PRACTICE_HINTS_MAX) };
     }
     case "SET_CUE": {
       if (s.phase !== "reveal" || !hasOwnCue(card)) return no();          // after seeing the phrase, never before the answer
@@ -265,7 +267,7 @@ export function practiceEvidence(s: PracticeSession, card: PracticeCard, opts: {
     ? { skill: "reading" as const, taskId: card.id, status: "scored" as const, correct: Number(s.first) === card.choice.correct_index,
         response: chosen }
     : { skill: card.attemptSkill, taskId: card.id, status: "ungraded" as const,
-        response: `[${card.turned ? (card.kind === "word" ? "marked word, written from its meaning into its sentence" : "set phrase, own meaning recalled from the Finnish") : card.kind === "word" ? "own meaning of a word marked in a text, recalled in its sentence" : card.kind === "phrase" ? "marked set phrase, recalled from its meaning" : opts.review ? "answer to a card answered before" : "own first answer"}${s.plan ? ", after an own plan (hidden while answering)" : ""}${s.cueShown ? ", after opening own memory cue" : ""}; self-compared ${s.judged ?? "none"}] ${s.first}` };
+        response: `[${card.turned ? (card.kind === "word" ? "marked word, written from its meaning into its sentence" : "set phrase, own meaning recalled from the Finnish") : card.kind === "word" ? "own meaning of a word marked in a text, recalled in its sentence" : card.kind === "phrase" ? "marked set phrase, recalled from its meaning" : opts.review ? "answer to a card answered before" : "own first answer"}${s.plan ? ", after an own plan (hidden while answering)" : ""}${s.hints ? `, after ${s.hints} hint${s.hints > 1 ? "s" : ""}` : ""}; self-compared ${s.judged ?? "none"}] ${s.first}` };
   return [
     first,
     ...(card.kind === "paraphrase" ? [{ skill: "writing" as const, taskId: `${card.id}-recall`, status: "ungraded" as const, response: `[guided retell after feedback] ${s.recall}` }] : []),
@@ -282,6 +284,8 @@ export function practiceEvidence(s: PracticeSession, card: PracticeCard, opts: {
  *  - a card enters the 1/3/7/14/30 schedule only after a failed retrieval: a free answer the learner judged "partly" or
  *    "different", or a keyed choice (time) whose first choice was not the key; a card that was right at first sight is
  *    never scheduled (no bank flooding);
+ *  - a phrase or word recalled with a hint was recalled, but not alone (LE-01): no miss is counted, its step stays and it
+ *    returns sooner than without the hint; a new one enters the schedule, so that it is once said without help;
  *  - on a later review a recall ("same" / the key chosen) moves it one stage up, anything else returns it to day 1;
  *    opening a scheduled card BEFORE it is due and recalling it leaves the schedule as it is (the key may still be fresh),
  *    while a miss still returns it to day 1;
@@ -297,7 +301,7 @@ export const isSpacedKind = (card: PracticeCard) => SPACED_KINDS.includes(card.k
  * Own memory cues belong to phrases and to words the learner marked as hard in a text (keyword-mnemonic-retrieval:
  * «для складних слів», «не для кожного слова»), not to every scheduled card.
  */
-export const hasOwnCue = (card: PracticeCard) => card.kind === "chunk" || card.kind === "rektio" || card.kind === "word" || card.kind === "phrase";
+export const hasOwnCue = (card: PracticeCard) => hasHints(card);
 /** Did the learner retrieve it on this run? Keyed choice: the first choice was the key; free answer: judged "same". */
 export function practiceRecalled(s: PracticeSession, card: PracticeCard): boolean {
   return card.choice ? s.first !== "" && Number(s.first) === card.choice.correct_index : s.judged === "same";
@@ -308,13 +312,16 @@ export function practiceSeenBefore(state: Pick<LearnerState, "cards" | "diagnost
 }
 /** What a finished run does to the schedule — for an honest message after saving. `state` is the state BEFORE the save. */
 export type SpacedOutcome =
-  | { kind: "not_spaced" } | { kind: "not_scheduled" } | { kind: "not_due" } | { kind: "back_tomorrow" } | { kind: "next_in"; days: number };
+  | { kind: "not_spaced" } | { kind: "not_scheduled" } | { kind: "not_due" } | { kind: "back_tomorrow" } | { kind: "next_in"; days: number }
+  /** Recalled with a hint: it returns sooner than without one, also when it was never scheduled before. */
+  | { kind: "helped"; days: number };
 export function spacedOutcome(state: Pick<LearnerState, "cards">, s: PracticeSession, card: PracticeCard, now: Date = new Date()): SpacedOutcome {
   if (!isSpacedKind(card)) return { kind: "not_spaced" };
   const known = state.cards[card.id];
   if (!practiceRecalled(s, card)) return { kind: "back_tomorrow" };
-  if (!known) return { kind: "not_scheduled" };
+  if (!known) return s.hints ? { kind: "helped", days: helpedDays(0) } : { kind: "not_scheduled" };
   if (known.due > localDate(now)) return { kind: "not_due" };
+  if (s.hints) return { kind: "helped", days: helpedDays(known.stage) };
   return { kind: "next_in", days: INTERVAL_DAYS[updateCard(known, true, now).stage - 1]! };
 }
 export function completePractice(state: LearnerState, s: PracticeSession, card: PracticeCard, now: Date = new Date()): LearnerState {
@@ -324,11 +331,11 @@ export function completePractice(state: LearnerState, s: PracticeSession, card: 
   if (s.marked?.length) next = scheduleMarkedWords(next, s.marked, now);           // marked phrases, in the same atomic write
   if (!isSpacedKind(card)) return next;
   const recalled = practiceRecalled(s, card);
-  if (!known && recalled) return next;
+  if (!known && recalled && !s.hints) return next;
   if (known && recalled && known.due > localDate(now)) {                     // early recall: the schedule stays as it is
     return s.cue === undefined || !hasOwnCue(card) ? next : { ...next, cards: { ...next.cards, [card.id]: withOwnCue(known, s.cue) } };
   }
-  const updated = updateCard(known, recalled, now);
+  const updated = recalled && s.hints ? helpedReview(known, now) : updateCard(known, recalled, now);
   return { ...next, cards: { ...next.cards, [card.id]: s.cue === undefined || !hasOwnCue(card) ? updated : withOwnCue(updated, s.cue) } };
 }
 /**
@@ -569,7 +576,7 @@ const short = (v: unknown, max = PRACTICE_MAX_CHARS) => typeof v === "string" &&
 /** The draft to keep for this session, or null when it must stay session-only (finished, or an own plan is in it). */
 export function practiceDraft(s: PracticeSession, value: string, now: Date = new Date()): PracticeDraft | null {
   if (s.phase === "done" || s.phase === "plan" || (typeof s.plan === "string" && s.plan.trim() !== "")) return null;
-  if (s.phase === "attempt" && !s.first && !String(value ?? "").trim() && !s.cueShown) return null;   // nothing to keep yet
+  if (s.phase === "attempt" && !s.first && !String(value ?? "").trim() && !s.hints) return null;   // nothing to keep yet
   const { plan: _plan, ...session } = s;
   return { cardId: s.cardId, session: { ...session }, value: String(value ?? "").slice(0, PRACTICE_MAX_CHARS), savedAt: now.toISOString() };
 }
@@ -578,11 +585,13 @@ export function practiceDraft(s: PracticeSession, value: string, now: Date = new
 export function restorePracticeDraft(raw: unknown, card: PracticeCard): PracticeDraft | null {
   const d = raw as PracticeDraft | null;
   if (!d || typeof d !== "object" || d.cardId !== card.id || !short(d.value) || typeof d.savedAt !== "string" || !Number.isFinite(Date.parse(d.savedAt))) return null;
-  const s = d.session as PracticeSession | null;
+  const { cueShown, ...kept } = (d.session ?? {}) as PracticeSession & { cueShown?: unknown };
+  if (cueShown !== undefined && cueShown !== true) return null;
+  const s: PracticeSession | null = d.session && (cueShown ? { ...kept, hints: kept.hints ?? 1 } : kept);   // a draft from before 27.12.2026: the own cue was the only hint
   if (!s || s.cardId !== card.id || !PHASES.includes(s.phase) || s.phase === "done" || s.phase === "plan" || "plan" in s) return null;
   if (!short(s.first) || !short(s.recall) || !short(s.transfer) || !(s.judged === null || JUDGED.includes(s.judged))) return null;
   if (s.cue !== undefined && !short(s.cue, OWN_CUE_MAX_CHARS)) return null;
-  if (s.cueShown !== undefined && s.cueShown !== true) return null;
+  if (s.hints !== undefined && (!hasHints(card) || !Number.isInteger(s.hints) || s.hints < 1 || s.hints > PRACTICE_HINTS_MAX)) return null;
   if (s.turned !== card.turned) return null;                                               // the other direction is another question
   if (s.marked !== undefined && (!Array.isArray(s.marked) || s.marked.length > PHRASE_MARKS_MAX || new Set(s.marked).size !== s.marked.length || !s.marked.every(id => card.phrases?.some(p => p.cardId === id)))) return null;
   const answered = s.phase !== "attempt";

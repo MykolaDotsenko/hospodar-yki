@@ -44,6 +44,11 @@ export function Dictation({ onWords }: { onWords: (words: string) => void }) {
         ? <button type="button" className="btn secondary" onClick={d.stop}><Icon name="stop" /> Готово</button>
         : <button type="button" className="btn secondary" disabled={!consent} onClick={d.start}><Icon name="mic" /> Диктувати</button>}</div>
       <p role="status">{d.state === "listening" && <>Слухаю… {d.now && <span lang="fi">{d.now}</span>}</>}</p>
+      {d.unsure.length > 0 && <div data-testid="unsure">
+        <p>Тут браузер вагався. Це не помилка: залиш у тексті те, що було сказано насправді.</p>
+        <ul>{d.unsure.map((u, i) => <li key={i}><span lang="fi">{u.word}</span>{u.others.length > 0 && <> або <span lang="fi">{u.others.join(", ")}</span></>}</li>)}</ul>
+        <p className="muted">Решту слів теж перевір: машина часто плутає закінчення й довгі звуки, навіть коли не вагається.</p>
+      </div>}
       {d.problem && <p className="feedback warn" role="alert">{d.problem} Можна записати слова самостійно.</p>}
     </details>
   );

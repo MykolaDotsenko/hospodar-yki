@@ -1,5 +1,5 @@
 import { Suspense, useEffect, useRef, useState, type FormEvent } from "react";
-import { addDiagnostic, asksMeaning, glossMarks, localDate, markedWord, myPhrases, myWords, argumentMapPlan, readArgumentMap, ARGUMENT_MAP_SLOTS, ARGUMENT_NODE_MAX_CHARS, type ArgumentMap, completePractice, hasOwnCue, practiceSeenBefore, spacedOutcome, type SpacedOutcome, practiceDraft, restorePracticeDraft, isSpacedKind, nextPracticeCard, practiceDue, practiceReducer, practicePreview, practiceView, startPractice, stepUpFor, hasInterlocutorLadder, PRACTICE_MAX_CHARS, OWN_CUE_MAX_CHARS,
+import { addDiagnostic, asksMeaning, glossMarks, localDate, markedWord, myPhrases, myWords, argumentMapPlan, readArgumentMap, ARGUMENT_MAP_SLOTS, ARGUMENT_NODE_MAX_CHARS, type ArgumentMap, completePractice, hasOwnCue, practiceHints, practiceSeenBefore, spacedOutcome, type SpacedOutcome, practiceDraft, restorePracticeDraft, isSpacedKind, nextPracticeCard, practiceDue, practiceReducer, practicePreview, practiceView, startPractice, stepUpFor, hasInterlocutorLadder, PRACTICE_MAX_CHARS, OWN_CUE_MAX_CHARS,
   type LearnerState, type PracticeCard, type PracticeEvent, type PracticeJudgement, type PracticeKind, type PracticeLine, type PracticeSession, knownTaskIds } from "@hospodar/domain";
 import { PRACTICE_KINDS, groupLabel, groupName, groupNote, practiceCards } from "../content/practice.ts";
 import { cardToday, isMarkedKind, PHRASE_KIND, spacedCards, WORD_KIND } from "../content/words.ts";
@@ -19,6 +19,7 @@ import { InterlocutorShift } from "./InterlocutorShift.tsx";
 import { StepUp } from "./StepUp.tsx";
 import { lazyPart } from "../ui/lazyPart.ts";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
+import { PracticeHints } from "../ui/PracticeHints.tsx";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 import { OwnTakeRecorder, useTakeUrl } from "../ui/OwnTake.tsx";
 import { useSubScreen } from "../ui/useSubScreen.ts";
@@ -85,8 +86,8 @@ export function PracticeScreen({ repository, snapshot, onSaved, onHome, initialC
     : "фрази, завдання й позначені слова, які час згадати";
   return (
     <section className="panel" data-accent="grammar" aria-labelledby="pr-title">
-      <Eyebrow accent="grammar">Навчання · практика без підказки</Eyebrow>
-      <h1 id="pr-title">{meta ? <UkWithFi text={meta.title} /> : "Практика без підказки"}</h1>
+      <Eyebrow accent="grammar">Навчання · практика з пам'яті</Eyebrow>
+      <h1 id="pr-title">{meta ? <UkWithFi text={meta.title} /> : "Практика з пам'яті"}</h1>
       <p>Спершу твоя власна відповідь. Лише потім — зразок і пояснення. Наостанок — нова ситуація без зразка.</p>
       <TrustNote many of={meta ? pool : due}>Тексти не оцінюються автоматично.</TrustNote>
       {!meta && due.length > 0 && (
@@ -235,14 +236,15 @@ function PracticeRun({ card, review, repository, snapshot, onSaved, onNext, onLi
   // keyword-mnemonic-retrieval: the learner's own cue stored with this problem phrase (if any).
   const storedCue = snapshot.state.cards[card.id]?.ownCue ?? null;
   const [cueNote, setCueNote] = useState<"saved" | "removed" | null>(null);
-  const offerCue = hasOwnCue(card) && (review || s.judged === "partly" || s.judged === "different");
+  const hints = practiceHints(card, storedCue);                           // DEC-08: the same whole help on every return
+  const offerCue = hasOwnCue(card) && (review || !!s.hints || s.judged === "partly" || s.judged === "different");
   const [outcome, setOutcome] = useState<SpacedOutcome | null>(null);     // what this save did to the 1/3/7/14/30 schedule
   const [map, setMap] = useState<ArgumentMap>({});                       // learner-concept-map: the own plan as an argument map
 
   function step(e: PracticeEvent) {
     setError(null);
     // Judging, opening or typing the own cue must not wipe the text the learner is writing.
-    try { setS(practiceReducer(s, card, e)); if (e.type !== "JUDGE" && e.type !== "SHOW_CUE" && e.type !== "SET_CUE" && e.type !== "MARK_PHRASE") setValue(""); }
+    try { setS(practiceReducer(s, card, e)); if (e.type !== "JUDGE" && e.type !== "HINT" && e.type !== "SET_CUE" && e.type !== "MARK_PHRASE") setValue(""); }
     catch (err) {
       const c = code(err);
       setError(c === "EMPTY" ? "Спершу напиши відповідь." : c === "INVALID" ? "Обери варіант." : c === "NOT_JUDGED" ? "Спершу порівняй свою відповідь зі зразком." : "Цей крок зараз недоступний.");
@@ -288,7 +290,7 @@ function PracticeRun({ card, review, repository, snapshot, onSaved, onNext, onLi
 
   return (
     <section className="panel" data-accent={card.attemptSkill} aria-labelledby="pr-run">
-      <Eyebrow accent={card.attemptSkill}>Практика без підказки · <UkWithFi text={meta.title} />{place && ` · ${place.at} з ${place.of}`}</Eyebrow>
+      <Eyebrow accent={card.attemptSkill}>Практика з пам'яті · <UkWithFi text={meta.title} />{place && ` · ${place.at} з ${place.of}`}</Eyebrow>
       <h1 id="pr-run">{word ? <span lang="fi">{card.group}</span> : !namesTheCase(card) ? groupLabel(card.group)
         : s.phase === "plan" || s.phase === "attempt"                         // the case IS the answer: named only after the own one
           ? (card.kind === "rektio" ? "Відмінок вирішуєш сам(а)" : "Форму вирішуєш сам(а)")
@@ -328,12 +330,6 @@ function PracticeRun({ card, review, repository, snapshot, onSaved, onNext, onLi
           <button type="button" className="btn secondary" onClick={() => step({ type: "START_PLAN" })}>Скласти план (за бажанням)</button>
         </div>
       )}
-      {s.phase === "attempt" && review && storedCue && (s.cueShown
-        ? <p className="plan-back" role="status" data-testid="own-cue"><strong>Твоя зачіпка:</strong> {storedCue}</p>
-        : <div className="actions">
-            <button type="button" className="btn secondary" onClick={() => step({ type: "SHOW_CUE" })}>Показати мою зачіпку (за бажанням)</button>
-            <span className="muted">Спершу спробуй згадати сам(а).</span>
-          </div>)}
       {s.phase === "attempt" && v.planHidden && (
         <p className="muted" role="status">План сховано — говори з пам'яті. Після відповіді він повернеться поруч зі зразком.</p>
       )}
@@ -361,6 +357,7 @@ function PracticeRun({ card, review, repository, snapshot, onSaved, onNext, onLi
               )}
             </>
           )}
+          <PracticeHints hints={hints} open={s.hints ?? 0} onOpen={() => step({ type: "HINT" })} />
           {error && <p className="feedback error" role="alert">{error}</p>}
           <div className="actions"><button type="submit" className="btn">Відповісти</button></div>
           <p className="muted">Перша відповідь фіксується. {inUk ? "Переклад" : word ? "Слово" : "Зразок"} з'явиться після неї. Можна зробити перерву: незавершена картка збережеться на цьому пристрої й продовжиться з того самого місця{v.canPlan || s.plan !== undefined ? " (власний план не зберігається — картку з планом краще завершити за раз)" : ""}.</p>
@@ -406,10 +403,10 @@ function PracticeRun({ card, review, repository, snapshot, onSaved, onNext, onLi
           )}
           {v.needsJudgement && <p className="muted">{inUk ? "Це самооцінка, не автоматична перевірка: те саме значення можна сказати різними словами."
             : word ? "Це самооцінка, не автоматична перевірка: порівняй кожну літеру, крапки над ä та ö теж."
-            : "Це самооцінка, не автоматична перевірка: правильних варіантів фінською буває кілька."}{isSpacedKind(card) && ` Якщо ${word && !inUk ? "«майже» чи «ні»" : "«частково» чи «інакше»"} — ${word ? "слово повернеться завтра" : hasOwnCue(card) ? "фраза повернеться" : "завдання повернеться"} на повторення (1, 3, 7, 14, 30 днів).`}</p>}
+            : "Це самооцінка, не автоматична перевірка: правильних варіантів фінською буває кілька."}{isSpacedKind(card) && ` Якщо ${word && !inUk ? "«майже» чи «ні»" : "«частково» чи «інакше»"} — ${word ? "слово повернеться завтра" : hasOwnCue(card) ? "фраза повернеться" : "завдання повернеться"} на повторення (1, 3, 7, 14, 30 днів).`}{!!s.hints && ` Ти відкривав(ла) підказку, тож ${word ? "слово" : "фраза"} повернеться раніше й тоді, коли відповідь та сама.`}</p>}
           {offerCue && (
             <div className="own-cue-step">
-              <label className="field" htmlFor="pr-cue">Своя зачіпка для пам'яті (за бажанням)</label>
+              <label className="field" htmlFor="pr-cue">Своя асоціація для пам'яті (за бажанням)</label>
               <p className="muted" id="pr-cue-help">Придумай власну асоціацію до {word ? "цього слова" : "цієї фрази"}: схоже за звучанням слово, образ чи ситуацію — будь-якою мовою.
                 Вона збережеться разом {word ? "зі словом" : "із фразою"} і під час повторення з'явиться лише тоді, коли ти сам(а) попросиш. Не обов'язково й не для {word ? "кожного слова" : "кожної фрази"}.</p>
               <input id="pr-cue" className="plan-notes" autoComplete="off" maxLength={OWN_CUE_MAX_CHARS} aria-describedby="pr-cue-help"
@@ -458,10 +455,11 @@ function PracticeRun({ card, review, repository, snapshot, onSaved, onNext, onLi
           : word ? (inUk ? " Це слово повторимо завтра: ти позначив(ла), що значення ще не згадуєш точно." : " Це слово повторимо завтра: ти позначив(ла), що ще не пишеш його точно.")
           : hasOwnCue(card) ? " Цю фразу повторимо завтра: ти позначив(ла), що ще не згадуєш її точно."
           : " Це завдання повторимо завтра: ти позначив(ла), що твоя відповідь відрізняється.")}
+        {outcome?.kind === "helped" && ` Згадано з підказкою, тому ${word ? "слово" : "фраза"} повернеться раніше: ${outcome.days === 1 ? "завтра" : `через ${daysUk(outcome.days)}`}.`}
         {outcome?.kind === "next_in" && ` Наступне повторення — через ${daysUk(outcome.days)}.`}
         {outcome?.kind === "not_due" && (word ? " Це слово ще не було на черзі, тож розклад повторень не змінився." : " Це завдання ще не було на черзі, тож розклад повторень не змінився.")}
-        {cueNote === "saved" && (word ? " Твою зачіпку збережено разом зі словом." : " Твою зачіпку збережено разом із фразою.")}
-        {cueNote === "removed" && " Зачіпку прибрано."}
+        {cueNote === "saved" && (word ? " Твою асоціацію збережено разом зі словом." : " Твою асоціацію збережено разом із фразою.")}
+        {cueNote === "removed" && " Асоціацію прибрано."}
         {!onNext && word && " Інших слів на повторення сьогодні немає."}{!onNext && card.kind === "phrase" && " Іншого на повторення сьогодні немає."}</p>}
       {saved && <PhrasesScheduled count={s.marked?.length ?? 0} />}
       <div className="actions">

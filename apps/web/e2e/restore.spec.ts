@@ -66,11 +66,11 @@ test("keyword-mnemonic-retrieval: a problem phrase's own memory cue is exported,
   await page.getByRole("textbox").fill("mennä Suomeen");
   await page.getByRole("button", { name: "Відповісти" }).click();
   await page.getByRole("button", { name: "Інакше" }).click();
-  await page.getByLabel(/Своя зачіпка для пам'яті/).fill("мітла мете до Суомі");
+  await page.getByLabel(/Своя асоціація для пам'яті/).fill("мітла мете до Суомі");
   await page.getByRole("button", { name: "Далі" }).click();
   await page.getByRole("textbox").fill("Ystäväni muutti Suomeen.");
   await page.getByRole("button", { name: "Зберегти й завершити" }).click();
-  await expect(page.getByText(/Твою зачіпку збережено/)).toBeVisible();
+  await expect(page.getByText(/Твою асоціацію збережено/)).toBeVisible();
   await page.getByRole("button", { name: "До списку карток" }).click();
   await page.getByRole("button", { name: "На головну" }).click();
 

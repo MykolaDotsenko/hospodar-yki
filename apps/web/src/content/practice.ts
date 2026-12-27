@@ -1,5 +1,5 @@
 /**
- * "Практика без підказки": existing banks read from their single physical owners
+ * "Практика з пам'яті": existing banks read from their single physical owners
  * (learning/exercises/b1/high-yield, knowledge/dictionaries/b1). All cards are editorial drafts.
  * EXAM-11 isolation: any id an EXAM blueprint uses is never offered here.
  */
