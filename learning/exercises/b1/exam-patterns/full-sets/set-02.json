@@ -25,24 +25,24 @@
         {
           "id": "full02-r-poistumisharjoitus-keskiviikkona-q1",
           "type": "true_false",
-          "statement_fi": "Henkilökunnalle on ilmoitettu hälytyksen tarkka alkamisaika.",
+          "statement_fi": "Hälytys voi tulla mihin aikaan työpäivää tahansa.",
           "answer": false,
           "evidence_fi": "Palohälytys soi aamupäivällä, mutta tarkkaa kellonaikaa emme kerro etukäteen.",
-          "why_uk": "У тексті сказано, що тривога пролунає в першій половині дня, але точного часу заздалегідь не повідомляють."
+          "why_uk": "Точного часу не повідомляють, але тривога буде саме в першій половині дня, а не будь-коли."
         },
         {
           "id": "full02-r-poistumisharjoitus-keskiviikkona-q2",
           "type": "true_false",
-          "statement_fi": "Kotona työskentelevän ei tarvitse tulla toimistolle harjoituksen vuoksi.",
+          "statement_fi": "Pihalla kunkin kerroksen väki lasketaan erikseen.",
           "answer": true,
-          "evidence_fi": "Etätyöpäivää ei tarvitse harjoituksen takia siirtää.",
-          "why_uk": "День дистанційної роботи через навчальну евакуацію переносити не треба, тому той, хто працює вдома, до офісу не приходить."
+          "evidence_fi": "Siellä kerrosten turvallisuusvastaavat laskevat oman väkensä.",
+          "why_uk": "Біля флагштока збираються всі, але відповідальні від поверхів рахують кожен своїх людей, тож підрахунок іде окремо по поверхах."
         }
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-koe",
-        "content_hash": "sha256:82bb4609acaad6568f3bfeb1126bf8049fe40fbdb324d7074e3668d8c2350b9b"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:0f10f4bb4c537499626298532aa1004fb5a795b6307a5b9cc528b74109e89a56"
       }
     },
     {

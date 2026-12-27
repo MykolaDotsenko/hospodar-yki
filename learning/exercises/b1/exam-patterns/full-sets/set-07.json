@@ -25,10 +25,10 @@
         {
           "id": "full07-r-taukohuoneen-jaakaappi-q1",
           "type": "true_false",
-          "statement_fi": "Nimellä merkitty eväs saa olla jääkaapissa niin kauan kuin omistaja haluaa.",
+          "statement_fi": "Kahvimaitoonkin pitää merkitä päivämäärä.",
           "answer": false,
-          "evidence_fi": "Myös nimikoitu ruoka heitetään pois, jos päiväys on yli viikon vanha.",
-          "why_uk": "Підписану їжу теж викидають, якщо від дати на ній минуло понад тиждень, тож тримати її в холодильнику скільки завгодно не можна."
+          "evidence_fi": "Kahvimaito ostetaan edelleen yhteisestä kassasta, eikä sitä tarvitse merkitä.",
+          "why_uk": "Молоко до кави купують зі спільної каси, і підписувати його не треба. Ім'я та дату ставлять на власній їжі."
         },
         {
           "id": "full07-r-taukohuoneen-jaakaappi-q2",
@@ -41,8 +41,8 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-koe",
-        "content_hash": "sha256:cdbd2cd843cfe07e13f457175736ff007a2f1fe803a3332e47b8fbb67657d684"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:1801f5255742615ece010ac91e49b30d33485cd227e0a2d07fccbf29f6b975ee"
       }
     },
     {
@@ -762,23 +762,23 @@
         {
           "id": "full07-l-radion-illan-ohjelmat-q2",
           "type": "true_false",
-          "statement_fi": "Iltasadun alkamisaika riippuu siitä, kuinka pitkä ottelu on.",
+          "statement_fi": "Iltasatu kuullaan tänään vasta urheilulähetyksen jälkeen.",
           "answer": true,
           "evidence_fi": "Iltasatu kuullaan heti pelin päätyttyä",
-          "why_uk": "Правда: казка починається одразу після матчу, тож після п'яти сетів вона буде пізніше."
+          "why_uk": "Казка починається одразу після волейбольного матчу, тож якщо гра затягнеться, діти чекатимуть довше."
         },
         {
           "id": "full07-l-radion-illan-ohjelmat-q3",
           "type": "single_choice",
-          "prompt_fi": "Mitä kuunnelman Talvipuutarha näyttelijät tiesivät etukäteen?",
+          "prompt_fi": "Miten kuunnelma Talvipuutarha tehtiin?",
           "options_fi": [
-            "Tarinan viimeisen kohtauksen",
-            "Yhden asian omasta hahmostaan",
-            "Toisten näyttelijöiden repliikit"
+            "Vanhan näytelmän pohjalta",
+            "Ilman valmista tekstiä",
+            "Yleisön edessä studiossa"
           ],
           "correct_index": 1,
-          "evidence_fi": "näyttelijät tunsivat ainoastaan oman hahmonsa salaisuuden",
-          "why_uk": "Кожен актор знав лише таємницю свого персонажа, а репліки вигадували вже в студії. Сценарію з фіналом не було."
+          "evidence_fi": "Se tehtiin ilman käsikirjoitusta",
+          "why_uk": "Сценарію не було: актори знали лише таємницю свого персонажа, а репліки вигадували вже в студії."
         },
         {
           "id": "full07-l-radion-illan-ohjelmat-q4",
@@ -808,8 +808,8 @@
       "script_sha256": "a6fb494ff049f040c2b220a819406377f75758780a147a463531361fb4d53709",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-taysi",
-        "content_hash": "sha256:e66ce8fa53ea03e38c8302e7926a4527c59735bec86826cc890dd9f498ba23de"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:d0cc5951df3cd156b33e037075edf22c72b52f6f3e3c72b982fed376100d56dc"
       }
     },
     {
@@ -1050,15 +1050,15 @@
         {
           "id": "full07-l-hapanjuurileivan-ohje-q3",
           "type": "single_choice",
-          "prompt_fi": "Missä taikinaa kannattaa pitää, jos leipä paistetaan vasta seuraavana iltana?",
+          "prompt_fi": "Missä kulho on yön aikana, jos leipä paistetaan heti aamulla?",
           "options_fi": [
-            "Kylmässä jääkaapissa",
-            "Keittiön pöydällä",
-            "Lämpimässä uunissa"
+            "Pöydällä liinan alla",
+            "Jääkaapissa kannen alla",
+            "Uunissa pellin päällä"
           ],
           "correct_index": 0,
-          "evidence_fi": "Jääkaappiin se kannattaa panna, jos pääsette paistamaan vasta huomenillalla.",
-          "why_uk": "У холоді тісто підходить повільніше й не перекисає до вечора. На столі миску лишають, якщо хліб печуть зранку."
+          "evidence_fi": "Kotona kulho jätetään liinan alle pöydälle.",
+          "why_uk": "Миску лишають на столі під рушником. У холодильник її ставлять лише тоді, коли хліб печуть аж наступного вечора."
         },
         {
           "id": "full07-l-hapanjuurileivan-ohje-q4",
@@ -1075,8 +1075,8 @@
       "script_sha256": "79927c9f7ed04444deb6e2ab2e2a21d3852234163f761f731f2e32a31f860ea1",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-taysi",
-        "content_hash": "sha256:4b7ba886c7990391aaebd7217aa4ce8008c86c3fa90133aa06e3399060e6ff6b"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:a3a8c31a5d9944d86db56a358901e9470f62011f12f91a6a842b66bd39ae515e"
       }
     },
     {

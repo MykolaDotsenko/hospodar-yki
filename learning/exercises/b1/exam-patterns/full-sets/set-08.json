@@ -33,16 +33,16 @@
         {
           "id": "full08-r-influenssarokotukset-terveysasemalla-q2",
           "type": "true_false",
-          "statement_fi": "Neljäkymmentävuotias työssä käyvä mies saa rokotteen terveysasemalta maksutta.",
+          "statement_fi": "Ne, joille rokote ei ole maksuton, ostavat sen terveysasemalta.",
           "answer": false,
-          "evidence_fi": "Rokote on maksuton 65 vuotta täyttäneille, raskaana oleville ja alle 7-vuotiaille lapsille.",
-          "why_uk": "Безплатно щеплять людей від шістдесяти п'яти років, вагітних і дітей до семи років, а решта купує вакцину в аптеці."
+          "evidence_fi": "Muut voivat ostaa rokotteen apteekista reseptillä ja tuoda sen mukanaan.",
+          "why_uk": "Вакцину купують в аптеці за рецептом і приносять із собою. У поліклініці її тільки вводять."
         }
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-koe",
-        "content_hash": "sha256:193387fd2806515278f245341023f73464c4316cba335cfa20291a5d267f906f"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:e3fb2cf4329d45d2464b5217bc1e74a7669920740106cc8c684afa4dcb4ed22c"
       }
     },
     {
@@ -128,15 +128,15 @@
         {
           "id": "full08-r-hotellin-huonekansio-q3",
           "type": "single_choice",
-          "prompt_fi": "Ilmastointi lakkaa yhtäkkiä toimimasta. Mistä se todennäköisesti johtuu?",
+          "prompt_fi": "Mitä hotelli lupaa tehdä, jos huoneessa on kuuma, vaikka ikkuna on kiinni?",
           "options_fi": [
-            "Huoneen ikkuna on avattu.",
-            "Huone on jo viilennyt.",
-            "Laite on mennyt rikki."
+            "Tuoda huoneeseen tuulettimen",
+            "Lähettää huoneeseen korjaajan",
+            "Antaa tilalle toisen huoneen"
           ],
           "correct_index": 0,
-          "evidence_fi": "Laite sammuu itsestään, jos avaat ikkunan.",
-          "why_uk": "Кондиціонер вимикається сам, коли відчиняють вікно. У тексті прямо сказано, що це не поломка, а про потрібну температуру не йдеться."
+          "evidence_fi": "Tuomme sinulle tuulettimen.",
+          "why_uk": "Якщо зателефонувати, готель принесе вентилятор. Змінити номер пропонують в іншому випадку: коли заважає музика."
         },
         {
           "id": "full08-r-hotellin-huonekansio-q4",
@@ -162,8 +162,8 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-taysi",
-        "content_hash": "sha256:31370cfcd20ea169abba6a077f4b311e6c251f040be446ef947cf2de0ee9ae80"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:057e205f1fc72363fa2f68331c39f076f845559ab7a244f40fcecccbb4f0b948"
       }
     },
     {
@@ -1044,10 +1044,10 @@
         {
           "id": "full08-l-stressi-ja-palautuminen-q2",
           "type": "true_false",
-          "statement_fi": "Annen mielestä alle vartin tauko on liian lyhyt.",
+          "statement_fi": "Anne neuvoo lähtemään tauolla ulos kävelylle.",
           "answer": false,
-          "evidence_fi": "Viisi minuuttia riittää, kunhan teette jotakin muuta kuin työssänne.",
-          "why_uk": "Неправда: досить п'яти хвилин, якщо робити щось інше, ніж на роботі."
+          "evidence_fi": "Katsokaa mieluummin ikkunasta tai kiivetkää portaat.",
+          "why_uk": "Анне радить подивитися у вікно або піднятися сходами. Про прогулянку надворі не йдеться: перерва може тривати п'ять хвилин."
         },
         {
           "id": "full08-l-stressi-ja-palautuminen-q3",
@@ -1077,8 +1077,8 @@
       "script_sha256": "2c9feb69f2a6a9a9f68940090b0831ec4a5b0732b1e08802b82a9c2d6624c9ad",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-taysi",
-        "content_hash": "sha256:07cc93cc660c5f0836fa0058ca5e837bca839b49b6fc09e80d29b36c46655112"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:c3c52d773a88ea5f00b8d70a268a8bdde15f1ad31988635ef12eb1947a279b3d"
       }
     },
     {
@@ -1157,15 +1157,15 @@
         {
           "id": "full08-l-kesajuhla-ja-perheet-q4",
           "type": "single_choice",
-          "prompt_fi": "Mihin ratkaisuun Marja ja Timo päätyvät?",
+          "prompt_fi": "Mitä Marja ja Timo lopulta päättävät vieraista?",
           "options_fi": [
-            "Jokainen tuo yhden läheisen.",
-            "Perheet kutsutaan eri päivänä.",
-            "Perheet ovat mukana iltapäivän."
+            "Kukin saa tuoda yhden vieraan.",
+            "Vieraat tulevat vasta kuudelta.",
+            "Vieraat lähtevät jo kuudelta."
           ],
           "correct_index": 2,
           "evidence_fi": "Kuudelta vieraat lähtevät, ja me jatkamme omalla porukalla.",
-          "why_uk": "До шостої на подвір'ї можна бути з ким завгодно, а ввечері лишаються працівники. Ідея «один гість на кожного» не підходила батькам двох дітей."
+          "why_uk": "До шостої на подвір'ї можна бути з ким завгодно, а ввечері лишаються самі працівники. Думку про одного гостя вони відкинули."
         },
         {
           "id": "full08-l-kesajuhla-ja-perheet-q5",
@@ -1182,8 +1182,8 @@
       "script_sha256": "8c23ce76153a6ffbc94e436ccea2e3a5b0de878e8746c756050fb604873c0815",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-taysi",
-        "content_hash": "sha256:bfe5f4f0ef9620ff82f036ae91b40a9ff2d0880c79b014b5945e14fc4c02120a"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:47029c85c4a9631a54af564bbdf79b1dbe91f5384b53874a9cddffea992f0f15"
       }
     }
   ],

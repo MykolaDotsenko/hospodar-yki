@@ -772,15 +772,15 @@
               "why_uk": "Від багатьох студентів чути те саме: поговорити фінською не вдається, бо всі говорять англійською."
             },
             {
-              "fi": "Miksi opiskelijoille puhutaan englantia?",
+              "fi": "Mitä puhuja sanoo englannin käytöstä?",
               "options_fi": [
-                "Niin säästetään aikaa.",
-                "Niin vältetään virheitä.",
-                "Niin johto on päättänyt."
+                "Se on helppoa ja sujuvaa.",
+                "Se on monelle raskasta.",
+                "Se on työpaikan oma sääntö."
               ],
               "correct_index": 0,
               "evidence_fi": "asiat hoituu nopeesti ja vaivattomasti",
-              "why_uk": "Англійською справи залагоджуються швидко й без зусиль. Про страх помилок чи рішення керівництва не сказано."
+              "why_uk": "Англійською справи залагоджуються швидко й без зусиль, тому на неї й переходять. Важкою чи обов'язковою її не названо."
             }
           ],
           "stops": [
@@ -886,8 +886,8 @@
       },
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kysymykset",
-        "content_hash": "sha256:5162a3ecffa7ab1fe33acfcddfce8a60c5d9f9ef68af4c1b502b397286f1d15c"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:ad7ed1f29a288991499aa158d91006f847623529c84ff54089841af9fa5da0c4"
       }
     },
     {

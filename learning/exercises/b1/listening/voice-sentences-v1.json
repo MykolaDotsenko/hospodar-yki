@@ -240,11 +240,11 @@
         },
         {
           "text_fi": "Joillakin alueilla riittää, että vettä keitetään yhden minuutin ajan, toisilla alueilla tarvitaan useita minuutteja.",
-          "question_fi": "Mistä veden keittoaika riippuu?",
+          "question_fi": "Kuinka kauan vettä pitää vähintään keittää?",
           "options_fi": [
-            "Veden määrästä.",
-            "Paikasta, jossa ollaan.",
-            "Veden lämpötilasta."
+            "Kolme minuuttia.",
+            "Yhden minuutin.",
+            "Kaksi minuuttia."
           ],
           "correct_index": 1,
           "gap_fi": "Joillakin alueilla riittää",
@@ -314,8 +314,8 @@
       },
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kysymykset",
-        "content_hash": "sha256:4aea16b463f67677b89007e6caa7f461a4a1758615ee12879de8e944bec6d169"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:d580589fc7040d9bb320b8fe2f82df0a006dba04f2b5549e0f2a3ae4b9ce37db"
       }
     },
     {

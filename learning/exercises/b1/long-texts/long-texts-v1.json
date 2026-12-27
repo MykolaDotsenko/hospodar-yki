@@ -738,11 +738,11 @@
           "id": "long-health-terveysasema-4",
           "type": "true_false",
           "kind": "detail",
-          "statement_fi": "Lapsen käyttämättä jääneestä ajasta ei tule laskua.",
+          "statement_fi": "Vanhaan numeroon voi soittaa vielä kesäkuussa.",
           "answer": true,
-          "trap": "opposite",
-          "why_uk": "50 євро платять дорослі, які не скасували візит. Молодшим 18 років рахунку не надсилають.",
-          "evidence_fi": "Alle 18-vuotiaille laskua ei lähetetä."
+          "trap": "word",
+          "why_uk": "Запис змінюється першого червня, але старий номер працює ще до кінця місяця. Потім там буде лише запис із новим номером.",
+          "evidence_fi": "Vanha ajanvarausnumero toimii vielä kesäkuun loppuun asti."
         },
         {
           "id": "long-health-terveysasema-5",
@@ -824,8 +824,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kysymykset",
-        "content_hash": "sha256:ff8d21874536541b709daa0ad7f4943e7da42e3d7bef6541bd79a03555dd22c1"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:e7530e3fd34c94a2bed391f00b77cdf5dec2bbb55f6aabda2f98821deb408424"
       }
     },
     {

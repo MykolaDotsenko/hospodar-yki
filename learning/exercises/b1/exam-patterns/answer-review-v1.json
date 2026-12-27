@@ -339,9 +339,9 @@
         },
         {
           "id": "ex4-r-ensiapukurssi-q2",
-          "explains_fi": "Kuinka kauan kurssin todistus on voimassa? → Kolme vuotta",
-          "evidence_fi": "todistus, joka on voimassa kolme vuotta",
-          "why_uk": "Свідоцтво входить у ціну курсу й дійсне три роки."
+          "explains_fi": "Kuinka monta osallistujaa kurssille otetaan enintään? → Neljätoista",
+          "evidence_fi": "Kurssille otetaan enintään 14 osallistujaa",
+          "why_uk": "На курс беруть щонайбільше 14 людей. Інші числа в тексті означають дату, час і ціну."
         },
         {
           "id": "ex4-r-ensiapukurssi-q3",
@@ -357,8 +357,8 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kysymykset",
-        "content_hash": "sha256:664de7d7102d7d4f1274f1e9b0eb37c15b757cec9f6e5ac7b2f454a76fa897ac"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:88a5025fc2719ca6620be0492c68ff255ecd28213f770b40e6d5a343625fcc4e"
       }
     },
     {

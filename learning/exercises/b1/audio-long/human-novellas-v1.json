@@ -147,23 +147,23 @@
         },
         {
           "id": "novella-ihan-yksinkertaista-q5",
-          "prompt_fi": "Mitä opettaja kertoo merkityksistä lopussa?",
+          "prompt_fi": "Mitä Annie tekee lopussa?",
           "options_fi": [
-            "Ne löytyvät oppikirjasta.",
-            "Niitä olisi vielä lisää.",
-            "Ne pitää oppia kotona."
+            "Hän kirjoittaa esimerkit vihkoon.",
+            "Hän peittää kasvonsa käsillään.",
+            "Hän kokeilee sanoja itse ääneen."
           ],
           "correct_index": 1,
-          "why_uk": "Annie питає, чи це вже все, а вчитель обережно відповідає: не зовсім, решту, може, розповім колись потім.",
-          "evidence_fi": "mutta ehkä kerron loput joskus myöhemmin"
+          "why_uk": "Учитель каже, що й це ще не всі значення, і Annie затуляє обличчя руками та зітхає.",
+          "evidence_fi": "Annie painaa kasvot käsiinsä."
         }
       ],
       "speak_fi": "Mikä suomen sana tai ilmaus on sinusta hankala? Kerro, missä kuulit sen ja mitä se tarkoittaa. Kerro myös yksi esimerkki.",
       "speak_uk": "Яке фінське слово або який вислів здається тобі складним? Розкажи, де тобі довелося це почути і що це означає. Наведи також один приклад.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kysymykset",
-        "content_hash": "sha256:acb3b8cac907fd22185a3e8a46cd54ba5527fcf3e1ab96116c7207b31fc319fb"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:17bf32cc6fe1e371a8f75aa2dd2816c2c484a1bfbd0ea56c2b7a394dfdf09bb3"
       }
     },
     {
@@ -564,23 +564,23 @@
         },
         {
           "id": "novella-leo-ja-mats-q6",
-          "prompt_fi": "Miksi Leo jätti avaimet sohvalle ja meni keittiöön?",
+          "prompt_fi": "Mihin avaimet jäävät, kun Leo on tullut kotiin?",
           "options_fi": [
-            "Mats halusi syliin.",
-            "Mats halusi ruokaa.",
-            "Mats halusi ulos."
+            "Eteiseen oven viereen",
+            "Sohvalle tavaroiden sekaan",
+            "Keittiöön ruokakupin viereen"
           ],
           "correct_index": 1,
-          "why_uk": "На кухні занявчав голодний Mats, і Leo йде наповнити його миску. Отже, Mats — кіт; оповідач довго цього не каже.",
-          "evidence_fi": "Siellä Leo nosti lattialta Matsin ruokakupin ja täytti sen"
+          "why_uk": "Leo хотів покласти ключі так, щоб уранці легко знайти, але Mats покликав його на кухню, і ключі опинилися на дивані серед подушок та одягу.",
+          "evidence_fi": "Leo pudotti avaimet sohvalle tyynyjen ja vaatteiden sekaan"
         }
       ],
       "speak_fi": "Kerro ihmisestä tai eläimestä, jonka kanssa asut tai olet asunut. Mitä te teette yhdessä? Mikä on mukavaa, mikä joskus ärsyttää?",
       "speak_uk": "Розкажи про людину або тварину, з якою ти живеш або з якою доводилося жити раніше. Що ви робите разом? Що приємно, а що часом дратує?",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kysymykset",
-        "content_hash": "sha256:ba431756b8fbf1f885a62372126b226c049a6618f41edcd36c2b228a1c6e9bf0"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:d80df00e22a2f0195be3cdc520682cc473fcdb5f04fe7ab3366f061c5e5f5a46"
       }
     },
     {
@@ -1329,15 +1329,15 @@
         },
         {
           "id": "novella-unelmia-tietokoneluokassa-q5",
-          "prompt_fi": "Miksi Hinata on erään jalkapalloilijan fani?",
+          "prompt_fi": "Mitä uutta Hinata luki jalkapalloilijasta?",
           "options_fi": [
-            "Heillä on sama etunimi.",
-            "He ovat samanikäisiä.",
-            "He ovat pelanneet yhdessä."
+            "Pelaaja oli tehnyt maalin.",
+            "Pelaaja oli vaihtanut joukkuetta.",
+            "Pelaaja oli palannut Japaniin."
           ],
           "correct_index": 0,
-          "why_uk": "Футболістку теж звати Hinata, і обидві людини родом з Японії.",
-          "evidence_fi": "koska jalkapalloilijalla oli sama etunimi kuin Hinatalla"
+          "why_uk": "У новинах писали про гарний гол. Про Японію сказано інше: звідти родом і Hinata з класу, і Hinata Miyazawa.",
+          "evidence_fi": "jalkapalloilija-Hinata oli tehnyt hienon maalin"
         },
         {
           "id": "novella-unelmia-tietokoneluokassa-q6",
@@ -1356,8 +1356,8 @@
       "speak_uk": "Що ти щодня робиш на комп'ютері чи телефоні? Що легко, а що складно? У кого просиш допомоги?",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kysymykset",
-        "content_hash": "sha256:b0d086fff13413f9ce63d8ab55fceb5dc19cdaac79f30610330f6ebcfeaa7dee"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:d296ff5fd4bef36a4dc3c6f7429d0f83bfb6ae1eb7d517de2525ec0079a361f3"
       }
     },
     {

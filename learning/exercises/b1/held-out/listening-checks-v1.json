@@ -26,80 +26,80 @@
         {
           "id": "hold-pyorapaja-q1",
           "format": "single_choice",
-          "prompt_fi": "Kuka korjaa pyörän pajalla?",
+          "prompt_fi": "Milloin pajalle voi mennä?",
           "options_fi": [
-            "Pajan palkattu työntekijä",
-            "Pyörän omistaja",
-            "Kuka tahansa vapaaehtoinen"
+            "Lauantaina kello 12",
+            "Torstaina kello 18",
+            "Keskiviikkona kello 17"
           ],
           "correct_index": 1,
-          "why_uk": "Роботу робить сам клієнт. Волонтери лише радять, коли він не знає, що робити далі.",
-          "evidence_fi": "Sinä teet työn itse"
+          "why_uk": "Майстерня працює у вівторок і четвер з четвертої до восьмої вечора, тож підходить четвер о 18-й. У середу й суботу вона зачинена.",
+          "evidence_fi": "Paja on auki tiistaisin ja torstaisin kello neljästä kahdeksaan"
         },
         {
           "id": "hold-pyorapaja-q2",
           "format": "single_choice",
-          "prompt_fi": "Miksi pajalle kannattaa tulla talvella?",
+          "prompt_fi": "Missä kuussa puhuja neuvoo tulemaan pajalle?",
           "options_fi": [
-            "Silloin ei tarvitse odottaa kauan",
-            "Silloin osat ovat halvempia",
-            "Silloin paja on useammin auki"
+            "Helmikuussa",
+            "Toukokuussa",
+            "Lokakuussa"
           ],
           "correct_index": 0,
-          "why_uk": "Навесні велика черга, бо всі згадують про велосипед водночас. Узимку чекати доводиться менше.",
-          "evidence_fi": "Keväällä jono on pitkä"
+          "why_uk": "Навесні велика черга, тому радять прийти вже в лютому, навіть якщо надворі ще сніг.",
+          "evidence_fi": "Siksi kannattaa tulla jo helmikuussa"
         },
         {
           "id": "hold-pyorapaja-q3",
           "format": "single_choice",
-          "prompt_fi": "Mitä pitää hankkia muualta?",
+          "prompt_fi": "Mitä pajan varaosista kerrotaan?",
           "options_fi": [
-            "Työkalut korjausta varten",
-            "Käytetyt varaosat",
-            "Uudet varaosat"
+            "Käytetyt osat saa ilmaiseksi.",
+            "Uudet osat voi tilata pajalta.",
+            "Uudet osat ostetaan muualta."
           ],
           "correct_index": 2,
-          "why_uk": "Інструменти дають безкоштовно, уживані деталі продають на місці. Нових деталей немає, їх купують заздалегідь.",
+          "why_uk": "Нових деталей у майстерні немає, їх купують заздалегідь деінде. Уживані деталі продають дешево, а безкоштовні лише інструменти.",
           "evidence_fi": "Uusia osia meillä ei ole"
         },
         {
           "id": "hold-pyorapaja-q4",
           "format": "single_choice",
-          "prompt_fi": "Miltä puhujasta tuntui ensimmäisen illan jälkeen?",
+          "prompt_fi": "Mikä puhujan pyörässä oli rikki?",
           "options_fi": [
-            "Hän oli tyytyväinen itseensä",
-            "Hän oli väsynyt odottamiseen",
-            "Hän oli pettynyt tulokseen"
+            "Jarrut",
+            "Ketju",
+            "Rengas"
           ],
           "correct_index": 0,
-          "why_uk": "«Ylpeä» означає «гордий»: ремонт тривав увесь вечір, але вдався.",
-          "evidence_fi": "olin likainen mutta todella ylpeä"
+          "why_uk": "Не працювали гальма («jarrut»). Ланцюг згадано як приклад нової деталі, а колесо людина спершу просто не вміла зняти.",
+          "evidence_fi": "kun pyöräni jarrut eivät toimineet"
         },
         {
           "id": "hold-pyorapaja-q5",
           "format": "single_choice",
-          "prompt_fi": "Mitä hyötyä pajasta on ollut puhujalle?",
+          "prompt_fi": "Kuinka kauan puhujan ensimmäinen korjaus kesti?",
           "options_fi": [
-            "Hän on saanut sieltä ammatin",
-            "Hän on oppinut lisää suomea",
-            "Hän on löytänyt halvan pyörän"
+            "Pari tuntia",
+            "Koko illan",
+            "Kaksi iltaa"
           ],
           "correct_index": 1,
-          "why_uk": "Його фінська покращилася, бо назви інструментів швидко запам'ятовуються, коли вони потрібні.",
-          "evidence_fi": "samalla suomeni on parantunut"
+          "why_uk": "Перший ремонт тривав увесь вечір, і додому людина йшла брудна, але горда.",
+          "evidence_fi": "Ensimmäinen korjaus kesti koko illan"
         },
         {
           "id": "hold-pyorapaja-q6",
           "format": "single_choice",
-          "prompt_fi": "Mitä tapahtuu, jos pyörä on pajalla yli viikon?",
+          "prompt_fi": "Mitä pitää tehdä, jos pyörä jää pajalle?",
           "options_fi": [
-            "Se myydään osina",
-            "Omistajaan otetaan yhteyttä",
-            "Se siirretään ulos"
+            "Maksaa pieni säilytysmaksu",
+            "Kiinnittää siihen nimilappu",
+            "Sopia etukäteen hakupäivä"
           ],
           "correct_index": 1,
-          "why_uk": "Через тиждень власникові телефонують, бо місця мало. Про продаж чи винесення надвір не йдеться.",
-          "evidence_fi": "Viikon kuluttua soitamme sinulle"
+          "why_uk": "На велосипед чіпляють папірець з іменем і номером телефону. Про плату чи домовлену дату не йдеться: через тиждень телефонують самі працівники.",
+          "evidence_fi": "Kirjoita silloin nimesi ja puhelinnumerosi lapulle ja kiinnitä se pyörään"
         }
       ],
       "training_only": true,
@@ -113,8 +113,8 @@
       "text_sha256": "c9df80c1517bc51946e959ae78ee99e84ca31bd12435268af7b5552bda37ba46",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-varasto",
-        "content_hash": "sha256:12a17b6f36fea5b0a6730c24ed5ff9552879613706beabc9910fe54025cc7786"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:bf6dc1c2cb7d9445378c6c3ea59a9281f756bdbdecbb86578f05eb4e770d0f92"
       }
     },
     {
@@ -137,11 +137,11 @@
         {
           "id": "hold-talviuinti-q1",
           "format": "single_choice",
-          "prompt_fi": "Mitä uudelta osallistujalta odotetaan ensimmäisellä kerralla?",
+          "prompt_fi": "Mikä riittää ensimmäisellä kerralla?",
           "options_fi": [
-            "Että hän ui lyhyen matkan rannassa",
-            "Että hän menee veteen vain osittain",
-            "Että hän katsoo saunalta muiden uintia"
+            "Nopea käynti vedessä kaulaa myöten",
+            "Käynti vedessä nilkkoja myöten",
+            "Muiden uinnin katseleminen"
           ],
           "correct_index": 1,
           "why_uk": "Уперше досить намочити ноги. Занурюватися повністю не обов'язково.",
@@ -152,9 +152,9 @@
           "format": "single_choice",
           "prompt_fi": "Miksi saunalle ei pidä tulla heti viideltä?",
           "options_fi": [
-            "Sauna on silloin vielä kylmä",
-            "Sauna on silloin muiden käytössä",
-            "Ovi avataan vasta myöhemmin"
+            "Sauna on silloin vielä kylmä.",
+            "Sauna on silloin muiden käytössä.",
+            "Ovi avataan vasta myöhemmin."
           ],
           "correct_index": 1,
           "why_uk": "До пів на сьому сауною користуються члени клубу. Тепло там уже о п'ятій.",
@@ -176,40 +176,40 @@
         {
           "id": "hold-talviuinti-q4",
           "format": "single_choice",
-          "prompt_fi": "Miksi puhuja aloitti harrastuksen?",
+          "prompt_fi": "Kenen takia puhuja tuli mukaan ryhmään?",
           "options_fi": [
-            "Hän halusi parantaa terveyttään",
-            "Hän oli pitänyt vedestä jo lapsena",
-            "Hän piti kiinni lupauksestaan"
+            "Lääkärin",
+            "Ystävän",
+            "Siskon"
           ],
           "correct_index": 2,
-          "why_uk": "Причина – обіцянка сестрі. У дитинстві холодна вода якраз лякала.",
+          "why_uk": "Людина прийшла, бо пообіцяла це сестрі. Лікаря згадано лише в пораді для тих, хто має хворе серце.",
           "evidence_fi": "olin luvannut sen siskolleni"
         },
         {
           "id": "hold-talviuinti-q5",
           "format": "single_choice",
-          "prompt_fi": "Mitä puhuja on huomannut itsessään?",
+          "prompt_fi": "Mitä puhuja on huomannut harrastuksen aikana?",
           "options_fi": [
-            "Hänen yöunensa on parantunut",
-            "Hän sairastaa vähemmän",
-            "Hän kestää pakkasta pidempään"
+            "Talvi kuluu nopeammin.",
+            "Flunssia on vähemmän.",
+            "Pakkanen ei enää haittaa."
           ],
           "correct_index": 0,
-          "why_uk": "Сон став кращим. Чи поліпшилося здоров'я, сказати важко.",
-          "evidence_fi": "nukun paremmin"
+          "why_uk": "Темна зима здається коротшою. Чи стало краще здоров'я, сказати важко: «En osaa sanoa, olenko terveempi».",
+          "evidence_fi": "pimeä talvi tuntuu lyhyemmältä"
         },
         {
           "id": "hold-talviuinti-q6",
           "format": "single_choice",
-          "prompt_fi": "Mitä ryhmä tekee ensi viikolla?",
+          "prompt_fi": "Missä ryhmä tapaa ensi viikolla?",
           "options_fi": [
-            "Korjaa yhdessä laiturin",
-            "Keskustelee sisätiloissa",
-            "Kokoontuu tavalliseen tapaan"
+            "Saunalla",
+            "Kahvilassa",
+            "Uimahallissa"
           ],
           "correct_index": 1,
-          "why_uk": "Поки ремонтують поміст, група зустрінеться в кафе й говоритиме про все, що цікавить.",
+          "why_uk": "Поміст ремонтують, тому наступного тижня зустріч у кафе, а не на березі.",
           "evidence_fi": "Istumme silloin kahvilassa, ja saat kysyä mitä tahansa"
         }
       ],
@@ -224,8 +224,8 @@
       "text_sha256": "ab874ad8c8da14ed3c00b5b2a4dcb5c249adc730aed00073a25e07a7dd2ff1be",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-varasto",
-        "content_hash": "sha256:72ccd93bd75c6db01f9b87ce11ee48820e25e1254e2ea80d880a28c6e8e473d9"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:35296850e7a84afe2dfefb3cf6b6bd74b8fdd5ea68c1e750e332d57b965d5611"
       }
     },
     {
@@ -248,15 +248,15 @@
         {
           "id": "hold-lainaamo-q1",
           "format": "single_choice",
-          "prompt_fi": "Miksi lainaamo on puhujan mielestä hyödyllinen?",
+          "prompt_fi": "Mitä lainaamosta voi puhujan mukaan lainata?",
           "options_fi": [
-            "Kaikkea ei tarvitse ostaa itse",
-            "Uudet tavarat ovat liian kalliita",
-            "Vanhat tavarat kestävät pidempään"
+            "Astioita juhliin",
+            "Pelejä lapsille",
+            "Pyöriä retkille"
           ],
           "correct_index": 0,
-          "why_uk": "Дриль потрібен удома раз на рік, тож немає сенсу кожному купувати свій. Про ціни й міцність не сказано.",
-          "evidence_fi": "porakonetta tarvitaan kotona ehkä kerran vuodessa, joten miksi jokaisen pitäisi ostaa oma"
+          "why_uk": "Названо інструменти, спорядження для походів і посуд для свят («juhla-astioita»). Ігор і велосипедів у переліку немає.",
+          "evidence_fi": "Meiltä voi lainata työkaluja, retkeilyvarusteita ja juhla-astioita"
         },
         {
           "id": "hold-lainaamo-q2",
@@ -274,41 +274,41 @@
         {
           "id": "hold-lainaamo-q3",
           "format": "single_choice",
-          "prompt_fi": "Milloin laina-aikaa ei voi jatkaa?",
+          "prompt_fi": "Miten laina-aikaa voi jatkaa?",
           "options_fi": [
-            "Kun vuosimaksu on maksamatta",
-            "Kun joku toinen haluaa tavaran",
-            "Kun viikko on jo kulunut"
+            "Verkossa",
+            "Puhelimitse",
+            "Paikan päällä"
           ],
           "correct_index": 1,
-          "why_uk": "Продовжити можна, лише якщо на цю річ ніхто не чекає.",
-          "evidence_fi": "Jos kukaan muu ei odota samaa tavaraa, aikaa voi jatkaa"
+          "why_uk": "Термін продовжують телефоном («soittamalla»), якщо на цю річ ніхто не чекає.",
+          "evidence_fi": "aikaa voi jatkaa soittamalla"
         },
         {
           "id": "hold-lainaamo-q4",
           "format": "single_choice",
-          "prompt_fi": "Miten opiskelija pääsee jäseneksi ilmaiseksi?",
+          "prompt_fi": "Mitä opiskelija antaa vuosimaksun sijaan?",
           "options_fi": [
-            "Hän tekee vähän vapaaehtoistyötä",
-            "Hän tuo lainaamoon tavaroita",
-            "Hän näyttää opiskelijakortin"
+            "Yhden työillan vuodessa",
+            "Yhden työillan kuukaudessa",
+            "Yhden tavaran lainaamolle"
           ],
           "correct_index": 0,
-          "why_uk": "Студент не платить, якщо допомагає один вечір на рік. Про студентський квиток не згадано.",
+          "why_uk": "Студенти не платять, бо допомагають один вечір на рік. Речі приносять у подарунок інші люди, і це не умова.",
           "evidence_fi": "kun he auttavat meitä yhtenä iltana vuodessa"
         },
         {
           "id": "hold-lainaamo-q5",
           "format": "single_choice",
-          "prompt_fi": "Mikä on lainaamon ongelma nyt?",
+          "prompt_fi": "Mikä on yllättänyt lainaamon väen?",
           "options_fi": [
-            "Tavaroita häviää usein",
-            "Tavaroita menee rikki",
-            "Tavaroille ei ole tilaa"
+            "Tavaroiden häviäminen",
+            "Laitteiden rikkoutuminen",
+            "Lahjoitusten suuri määrä"
           ],
           "correct_index": 2,
-          "why_uk": "Речей дарують стільки, що вони не вміщаються на полицях. Зник за три роки лише один ліхтарик.",
-          "evidence_fi": "etteivät ne mahdu hyllyille"
+          "why_uk": "Здивувало те, скільки людей дарує власні речі. Боялися, що речі зникатимуть або ламатимуться, але так не сталося.",
+          "evidence_fi": "yllätyimme siitä, kuinka moni tuo omia tavaroitaan meille lahjaksi"
         },
         {
           "id": "hold-lainaamo-q6",
@@ -335,8 +335,8 @@
       "text_sha256": "d52a252d2961ac0a338b8ca569240498b857d14343bea3db34379ed9cf11e69e",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-varasto",
-        "content_hash": "sha256:a85a5e4281b2af7547b71b38ef4be90d231c56a9b39b506beaec2a54d7b4dd18"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:dff21120971927bad5d656b042bd0e7e62301700cb71418686d34ff7823c38c9"
       }
     }
   ]

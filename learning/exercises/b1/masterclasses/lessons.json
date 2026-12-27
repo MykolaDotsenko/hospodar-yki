@@ -271,11 +271,11 @@
         {
           "id": "check-1",
           "kind": "multiple_choice",
-          "question_fi": "Mitä asunnoissa ei ole huoltotöiden aikana?",
+          "question_fi": "Mistä asukkaille kerrotaan?",
           "options_fi": [
-            "Sähköä",
-            "Vettä",
-            "Lämmitystä"
+            "Sähkökatkosta",
+            "Vesikatkosta",
+            "Hissin korjauksesta"
           ],
           "correct_index": 1,
           "evidence_fi": "Vettä ei silloin tule asuntoihin",
@@ -324,8 +324,8 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kysymykset",
-        "content_hash": "sha256:9fc35f8892b04b21fde1beb3ca2b7bce93847719f01f86b5bb5aabec93e4525d"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:0497b9ed16c0d29e57011c72375c616a9af32acffcda3e2980f6468f887aaecd"
       }
     },
     {

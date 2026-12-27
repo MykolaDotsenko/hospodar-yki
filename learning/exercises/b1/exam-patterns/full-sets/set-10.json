@@ -335,15 +335,15 @@
         {
           "id": "full10-r-saatiedotus-pelottelee-q2",
           "type": "single_choice",
-          "prompt_fi": "Mitä kirjoittajan mielestä seuraa siitä, että jokaisesta lumisateesta tehdään uutinen?",
+          "prompt_fi": "Mitä kirjoittaja huomasi kaupassa?",
           "options_fi": [
-            "Todellinen vaara jää helposti huomaamatta.",
-            "Muut uutiset jäävät liian vähälle huomiolle.",
-            "Nuoret eivät opi varautumaan talveen."
+            "Muutkin olivat varautuneet.",
+            "Muut eivät olleet huolissaan.",
+            "Leipä oli ehtinyt loppua."
           ],
           "correct_index": 0,
-          "evidence_fi": "Kun jokainen hiutale on uutinen, vakavaa varoitusta ei enää erota tavallisesta tammikuusta.",
-          "why_uk": "Коли про кожну сніжинку пишуть новини, справжню небезпеку вже не відрізниш. Про молодь чи інші новини автор не говорить."
+          "evidence_fi": "En ollut ainoa, sillä kaupan hyllyt olivat puolityhjät.",
+          "why_uk": "Полиці були напівпорожні: інші теж скупилися через попередження. Хліба ще вистачило, автор купив його на три дні."
         },
         {
           "id": "full10-r-saatiedotus-pelottelee-q3",
@@ -356,15 +356,15 @@
         {
           "id": "full10-r-saatiedotus-pelottelee-q4",
           "type": "single_choice",
-          "prompt_fi": "Mitä kirjoittaja ymmärsi serkun vastauksesta?",
+          "prompt_fi": "Mitä serkku teki varoituksen takia?",
           "options_fi": [
-            "Varoitus oli tarkoitettu kuljettajille.",
-            "Varoitus oli osunut oikeaan muualla.",
-            "Varoitus oli tullut liian myöhään."
+            "Hän jäi itse yöksi työpaikalle.",
+            "Hän pyysi töihin lisää väkeä.",
+            "Hän siirsi oman lomansa alkua."
           ],
           "correct_index": 1,
-          "evidence_fi": "Ennuste voi pitää paikkansa, vaikka oma piha säästyy.",
-          "why_uk": "Прогноз справдився за тридцять кілометрів, де автобус опинився в кюветі, хоча власне подвір'я оминуло. Запізнілим автор його не називає."
+          "evidence_fi": "hän oli kutsunut töihin kaksi lisäkuljettajaa",
+          "why_uk": "Завдяки попередженню на роботу викликали ще двох водіїв. Візит до лікаря переніс сам автор, а не родич."
         },
         {
           "id": "full10-r-saatiedotus-pelottelee-q5",
@@ -390,8 +390,8 @@
       ],
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-taysi",
-        "content_hash": "sha256:8ef49cb86011a108a93374031bc98bb113f4ed88a5f06cf9437cb4f4c181cc47"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:374a0d0138faa1760facfea7196050237adaf0756cf1a0b45eeb8ebc19218cbb"
       }
     },
     {

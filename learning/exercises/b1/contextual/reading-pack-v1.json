@@ -17,14 +17,14 @@
         {
           "id": "ctx-reading-01-identity-q1",
           "type": "single_choice",
-          "prompt_fi": "Milloin ohjaaja auttaa?",
+          "prompt_fi": "Mistä ensimmäisellä kerralla keskustellaan?",
           "options_fi": [
-            "Kun ryhmä on liian suuri",
-            "Kun oikea sana puuttuu",
-            "Kun keskustelu loppuu kesken"
+            "Työelämästä ja opiskelusta",
+            "Vapaa-ajasta ja ystävistä",
+            "Kodista ja perheestä"
           ],
           "correct_index": 1,
-          "evidence_fi": "Ohjaaja auttaa, jos sopiva sana ei tule mieleen",
+          "evidence_fi": "Ensimmäisellä kerralla keskustellaan harrastuksista ja uusista ystävistä",
           "scoring": "exact_choice"
         },
         {
@@ -52,8 +52,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kysymykset",
-        "content_hash": "sha256:c46f5ae2c237c9f60c6bfc46b6eafb5fad1600b43757d6018ef007328849b4b3"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:477797100394c9a62cb8a5fb699dce74f61ec2de7dc2174fd8b73c4feb0846d8"
       }
     },
     {
@@ -177,9 +177,9 @@
         {
           "id": "ctx-reading-04-culture-q2",
           "type": "true_false",
-          "statement_fi": "Syksyn ryhmään pääsee ilman ilmoittautumista.",
+          "statement_fi": "Kokeilukerta loppuu kello 12.",
           "answer": false,
-          "evidence_fi": "siihen pitää ilmoittautua etukäteen verkkopalvelussa",
+          "evidence_fi": "Tapaaminen alkaa kello 11 ja kestää puolitoista tuntia",
           "scoring": "exact_boolean"
         },
         {
@@ -199,8 +199,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kysymykset",
-        "content_hash": "sha256:c7636a7e3570df8c5cec2a3c2602aee3145621e9acb4db625d29b1844848000f"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:f5833d37768f09b2e28809f8028a5d482f151314b29499d63875582c8a831fa6"
       }
     },
     {
@@ -262,14 +262,14 @@
         {
           "id": "ctx-reading-06-health-q1",
           "type": "single_choice",
-          "prompt_fi": "Miksi ajanvarausta muutetaan?",
+          "prompt_fi": "Milloin terveysasemalle voi soittaa?",
           "options_fi": [
-            "Jotta kiireelliset potilaat pääsisivät hoitoon nopeammin",
-            "Jotta puhelimessa ei tarvitsisi jonottaa niin paljon",
-            "Jotta asiakkaat peruisivat aikoja harvemmin"
+            "Arkisin kahdeksasta neljään",
+            "Arkisin kahdeksasta kolmeen",
+            "Arkisin yhdeksästä kolmeen"
           ],
           "correct_index": 1,
-          "evidence_fi": "Uuden käytännön tarkoitus on vähentää puhelinjonoja",
+          "evidence_fi": "soittaa arkisin kello 8–15",
           "scoring": "exact_choice"
         },
         {
@@ -297,8 +297,8 @@
       "is_official_exam": false,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kysymykset",
-        "content_hash": "sha256:8d1ea01b5092a8df1e7c32c94badee16ad3131b15e7a8e12e8c0601e3a3b8def"
+        "round": "2026-12-27-kysymykset",
+        "content_hash": "sha256:9b73148c67ca18d668162d7c7e368a76f29854ca72af6989c8d419bc5bc7342a"
       }
     },
     {
