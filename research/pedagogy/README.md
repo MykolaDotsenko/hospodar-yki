@@ -1,5 +1,7 @@
 # Pedagogy and learning-method evidence
 
+**Hints while recalling a word (27.12.2026) — [№38: a hint on request, never the whole word, an earlier return](38-hints-while-recalling-a-word-2026-12.md).** One paper read in full (English word pairs, tested after about two minutes), counter-evidence from abstracts; no learner study.
+
 **Whole sentences from memory (26.12.2026) — [№37: from a rule to the own text, until two sessions running are nearly clean, then new sentences](37-whole-sentences-from-memory-before-yki-2026-12.md).** One paper read in full (an artificial language, 14 days), the rest from abstracts; no learner study.
 
 **Solid grammar and words before YKI (26.12.2026) — [№36: a rule and much practice, comparison with Ukrainian, mixing, daily words](36-solid-grammar-and-words-before-yki-2026-12.md).** Three papers read in full, counter-evidence included; no learner study.

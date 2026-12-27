@@ -84,7 +84,7 @@ describe("«Мій словник»: learning (spaced-retrieval, COG-01, COG-08)
     const words = ["yksi", "kaksi", "kolme", "neljä", "viisi"].map(w => study(w));
     const x = session(words);
     expect(x.send({ type: "JUDGE", recalled: true })).toBe(x.s);                    // no judging before the meaning is shown
-    expect(firstAnswer(x.s, false)).toBe(false);
+    expect(firstAnswer(x.s, false)).toBe("no");
     x.send({ type: "SHOW" }); x.send({ type: "JUDGE", recalled: false });
     expect(x.s.queue.map(q => q.key)).toEqual(["o-kaksi", "o-kolme", "o-neljä", "o-yksi", "o-viisi"]);
     for (const _ of [1, 2, 3]) { x.send({ type: "SHOW" }); x.send({ type: "JUDGE", recalled: true }); }
@@ -92,7 +92,7 @@ describe("«Мій словник»: learning (spaced-retrieval, COG-01, COG-08)
     x.send({ type: "SHOW" }); x.send({ type: "JUDGE", recalled: true });
     x.send({ type: "SHOW" }); x.send({ type: "JUDGE", recalled: true });
     expect(x.s.phase).toBe("done");
-    expect(x.s.first).toEqual({ "o-yksi": false, "o-kaksi": true, "o-kolme": true, "o-neljä": true, "o-viisi": true });
+    expect(x.s.first).toEqual({ "o-yksi": "no", "o-kaksi": "own", "o-kolme": "own", "o-neljä": "own", "o-viisi": "own" });
     expect(x.s.recalled).toContain("o-yksi");
   });
   it("the session ends even when a word is never recalled", () => {
@@ -115,9 +115,9 @@ describe("«Мій словник»: learning (spaced-retrieval, COG-01, COG-08)
     const x = session([w], "write");
     expect(x.send({ type: "WRITE", text: "  " }).phase).toBe("ask");
     expect(x.send({ type: "WRITE", text: "varata aika" })).toMatchObject({ phase: "shown", verdict: "base", answer: "varata aika" });
-    expect(x.send({ type: "NEXT" }).first).toEqual({ [w.key]: false });
+    expect(x.send({ type: "NEXT" }).first).toEqual({ [w.key]: "no" });
     x.send({ type: "WRITE", text: "varata ajan" }); x.send({ type: "NEXT" });
-    expect(x.s).toMatchObject({ phase: "done", first: { [w.key]: false }, recalled: [w.key] });
+    expect(x.s).toMatchObject({ phase: "done", first: { [w.key]: "no" }, recalled: [w.key] });
   });
   it("a thing on a photo is named by its dictionary form: the form from the sentence is told apart, and the first answer counts like any other", () => {
     const key = studyWordOf(make({ fi: "avain", uk: "ключ", sentence_fi: "Unohdin avaimen sisälle.", photoId: "ow-avain" }));
@@ -126,10 +126,10 @@ describe("«Мій словник»: learning (spaced-retrieval, COG-01, COG-08)
     expect([checkSpelling("Avain", key, "name"), checkSpelling("avaimen", key, "name"), checkSpelling("avain", key)]).toEqual(["exact", "form", "base"]);
     const x = session([key], "photo");
     expect(x.send({ type: "SHOW" })).toMatchObject({ phase: "shown", verdict: "different" });         // not remembered: the word is shown
-    expect(x.send({ type: "NEXT" }).first).toEqual({ [key.key]: false });
+    expect(x.send({ type: "NEXT" }).first).toEqual({ [key.key]: "no" });
     expect(x.send({ type: "WRITE", text: "avain" })).toMatchObject({ verdict: "exact" });
     x.send({ type: "NEXT" });
-    expect(x.s).toMatchObject({ phase: "done", first: { [key.key]: false }, recalled: [key.key] });
+    expect(x.s).toMatchObject({ phase: "done", first: { [key.key]: "no" }, recalled: [key.key] });
   });
   it("by ear: a new word is understood first (the learner judges), a known one is written as it sounds in the sentence; a recording that does not play skips the word and moves no schedule", () => {
     const word = studyWordOf(make({ fi: "avain", uk: "ключ", sentence_fi: "Unohdin avaimen sisälle.", mark: "avaimen" })), known = { ...word, key: "o-known", card: { ...word.card, stage: 1 } };
@@ -138,11 +138,11 @@ describe("«Мій словник»: learning (spaced-retrieval, COG-01, COG-08)
     expect(x.send({ type: "WRITE", text: "avaimen" })).toMatchObject({ phase: "ask" });               // nothing to write while the sentence is only heard
     expect(x.send({ type: "SHOW" })).toMatchObject({ phase: "shown", verdict: null });
     expect(x.send({ type: "SKIP" })).toMatchObject({ phase: "shown" });                              // an answer that was given is not skipped away
-    expect(x.send({ type: "JUDGE", recalled: true }).first).toEqual({ [word.key]: true });
+    expect(x.send({ type: "JUDGE", recalled: true }).first).toEqual({ [word.key]: "own" });
     expect(x.send({ type: "WRITE", text: "avain" })).toMatchObject({ verdict: "base" });              // the dictionary form is not what sounded
     x.send({ type: "NEXT" });
     expect(x.s.queue[0]!.key).toBe("o-silent");
-    expect(x.send({ type: "SKIP" }).first).toEqual({ [word.key]: true, "o-known": false });           // the word that could not be heard has no answer
+    expect(x.send({ type: "SKIP" }).first).toEqual({ [word.key]: "own", "o-known": "no" });           // the word that could not be heard has no answer
     expect(x.send({ type: "WRITE", text: "avaimen" })).toMatchObject({ verdict: "exact" });
     expect(x.send({ type: "NEXT" })).toMatchObject({ phase: "done" });
   });
@@ -154,12 +154,12 @@ describe("«Мій словник»: learning (spaced-retrieval, COG-01, COG-08)
     const w = study("talo"); expect(gapSentence(w)).toBeNull(); expect(writeTarget(w)).toBe("talo");
   });
   it("1/3/7/14/30: a first recall on its day moves a word on, an early one changes nothing, a miss brings it back tomorrow", () => {
-    const c0 = study("talo").card, c1 = reviewCard(c0, true, now);
+    const c0 = study("talo").card, c1 = reviewCard(c0, "own", now);
     expect(c1).toMatchObject({ stage: 1, due: plusLocalDays(now, 1), reviews: 1, lastCorrect: true });
-    expect(reviewCard(c1, true, now)).toBe(c1);                                     // practised again the same day: no longer interval
+    expect(reviewCard(c1, "own", now)).toBe(c1);                                     // practised again the same day: no longer interval
     const later = new Date(2026, 11, 23, 9);
-    expect(reviewCard(c1, true, later)).toMatchObject({ stage: 2, due: plusLocalDays(later, 3) });
-    expect(reviewCard({ ...c1, stage: 4, due: "2027-01-10" }, false, now)).toMatchObject({ stage: 0, due: plusLocalDays(now, 1), failures: 1 });
+    expect(reviewCard(c1, "own", later)).toMatchObject({ stage: 2, due: plusLocalDays(later, 3) });
+    expect(reviewCard({ ...c1, stage: 4, due: "2027-01-10" }, "no", now)).toMatchObject({ stage: 0, due: plusLocalDays(now, 1), failures: 1 });
   });
   it("a session is a small set: the words due first, others only in a mode the learner chose", () => {
     const due = Array.from({ length: 10 }, (_, i) => study(`sana${"abcdefghij"[i]}`, "слово", { due: `2026-12-${String(12 + i).padStart(2, "0")}` }));

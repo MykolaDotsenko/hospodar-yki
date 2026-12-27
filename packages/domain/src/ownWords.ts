@@ -12,13 +12,14 @@
  *            write    the Ukrainian meaning, the picture and the sentence with a gap → the learner writes the Finnish
  *                     form, checked letter by letter against the word they saved
  *          A word that was not recalled comes back in the same session until it is recalled once (successive relearning);
- *          only the FIRST answer of the day moves the 1/3/7/14/30 schedule. Matching pairs is a warm-up: recognition,
+ *          only the FIRST answer of the day moves the 1/3/7/14/30 schedule. A hint is there whenever the learner wants one
+ *          (wordHints.ts): a word recalled with it counts as recalled, comes once more in the session and returns sooner. Matching pairs is a warm-up: recognition,
  *          so it never moves the schedule.
  * No points, no streak, no level: the schedule says when a word comes back, nothing else.
  *
  * Pure and framework independent: storage and pictures live in apps/web.
  */
-import { INTERVAL_DAYS, localDate, updateCard, type Card, type LocalDate } from "./learner.ts";
+import { INTERVAL_DAYS, localDate, plusLocalDays, updateCard, type Card, type LocalDate } from "./learner.ts";
 import { directionAt } from "./bothWays.ts";
 import { glossBaseParts } from "./words.ts";
 import type { PracticeCard } from "./practice.ts";
@@ -314,16 +315,22 @@ export function spellingDiff(answer: string, target: string): { ch: string; give
 
 /* ---- one session ---- */
 
+/** How the first answer went: the learner's own recall, recalled with a hint, or not recalled. */
+export type Recall = "own" | "hint" | "no";
 export interface WordStep { key: string; task: WordTask; retry: number }
 export interface WordSession {
   mode: WordMode; queue: WordStep[]; phase: "ask" | "shown" | "done";
   answer: string; verdict: SpellingVerdict | null;
+  /** How many hints of the word on screen are open. */
+  hints: number;
   /** The first answer of each word in this session — the only one the schedule sees. */
-  first: Record<string, boolean>;
-  /** Words recalled at least once, in the order they were. */
+  first: Record<string, Recall>;
+  /** Words recalled at least once, with a hint or without, in the order they were. */
   recalled: string[];
 }
 export type WordEvent = { type: "SHOW" } | { type: "WRITE"; text: string } | { type: "JUDGE"; recalled: boolean } | { type: "NEXT" }
+  /** One more hint, before the own answer. */
+  | { type: "HINT" }
   /** The task cannot be done now (its recording does not play): the word leaves the session, its schedule does not move. */
   | { type: "SKIP" };
 
@@ -334,14 +341,18 @@ export function sessionWords<T extends Pick<StudyWord, "uk" | "card">>(words: re
   return [...due, ...rest].slice(0, size);
 }
 export const startWordSession = (words: readonly Pick<StudyWord, "key" | "card">[], mode: WordMode): WordSession =>
-  ({ mode, queue: words.map(w => ({ key: w.key, task: taskOf(w, mode), retry: 0 })), phase: words.length ? "ask" : "done", answer: "", verdict: null, first: {}, recalled: [] });
+  ({ mode, queue: words.map(w => ({ key: w.key, task: taskOf(w, mode), retry: 0 })), phase: words.length ? "ask" : "done", answer: "", verdict: null, hints: 0, first: {}, recalled: [] });
 
+/** What an answer counts as: a hint opened before it makes the recall a helped one. */
+export const recallOf = (s: Pick<WordSession, "hints">, recalled: boolean): Recall => !recalled ? "no" : s.hints > 0 ? "hint" : "own";
 const settle = (s: WordSession, recalled: boolean): WordSession => {
   const [now, ...rest] = s.queue as [WordStep, ...WordStep[]];
-  const first = Object.hasOwn(s.first, now.key) ? s.first : { ...s.first, [now.key]: recalled };
-  const queue = recalled || now.retry >= WORD_RETRIES_MAX ? rest
+  const first = Object.hasOwn(s.first, now.key) ? s.first : { ...s.first, [now.key]: recallOf(s, recalled) };
+  // recalled with a hint: once more in this session, then it is enough
+  const again = recalled ? s.hints > 0 && now.retry === 0 : now.retry < WORD_RETRIES_MAX;
+  const queue = !again ? rest
     : [...rest.slice(0, RETRY_GAP), { ...now, retry: now.retry + 1 }, ...rest.slice(RETRY_GAP)];
-  return { ...s, first, queue, phase: queue.length ? "ask" : "done", answer: "", verdict: null,
+  return { ...s, first, queue, phase: queue.length ? "ask" : "done", answer: "", verdict: null, hints: 0,
     recalled: recalled && !s.recalled.includes(now.key) ? [...s.recalled, now.key] : s.recalled };
 };
 
@@ -353,6 +364,7 @@ export function wordSessionReducer(s: WordSession, word: Pick<StudyWord, "key" |
   const now = s.queue[0];
   if (!now || now.key !== word.key) return s;
   switch (e.type) {
+    case "HINT": return s.phase === "ask" ? { ...s, hints: s.hints + 1 } : s;
     case "SHOW": return s.phase === "ask" ? { ...s, phase: "shown", answer: "", verdict: selfJudged(now.task) ? null : "different" } : s;
     case "WRITE": {
       const answer = line(e.text, OWN_WORD_MAX.fi);
@@ -362,22 +374,26 @@ export function wordSessionReducer(s: WordSession, word: Pick<StudyWord, "key" |
     case "NEXT": return s.phase === "shown" && !selfJudged(now.task) ? settle(s, s.verdict === "exact") : s;
     case "SKIP": {
       const queue = s.queue.slice(1);
-      return s.phase === "ask" ? { ...s, queue, phase: queue.length ? "ask" : "done", answer: "", verdict: null } : s;
+      return s.phase === "ask" ? { ...s, queue, phase: queue.length ? "ask" : "done", answer: "", verdict: null, hints: 0 } : s;
     }
   }
 }
 /** What this step's answer will count as when it is settled: the first answer of the word, or null for a retry. */
-export const firstAnswer = (s: WordSession, recalled: boolean): boolean | null => {
+export const firstAnswer = (s: WordSession, recalled: boolean): Recall | null => {
   const now = s.queue[0];
-  return now && !Object.hasOwn(s.first, now.key) ? recalled : null;
+  return now && !Object.hasOwn(s.first, now.key) ? recallOf(s, recalled) : null;
 };
 
 /**
  * One first answer in the schedule. A word recalled before its day keeps its date (extra practice is not a longer
- * interval); a word not recalled comes back tomorrow, whenever it was asked.
+ * interval); a word not recalled comes back tomorrow, whenever it was asked. A word recalled with a hint keeps its step:
+ * no miss is counted, and it returns one interval sooner than without the hint (a word at the first step: tomorrow, too).
  */
-export function reviewCard(card: Card, recalled: boolean, now: Date = new Date()): Card {
-  return recalled && card.due > localDate(now) ? card : updateCard(card, recalled, now);
+export function reviewCard(card: Card, recall: Recall, now: Date = new Date()): Card {
+  if (recall !== "no" && card.due > localDate(now)) return card;
+  if (recall !== "hint") return updateCard(card, recall === "own", now);
+  const alone = Math.min(card.stage + 1, INTERVAL_DAYS.length);                                     // the step a recall without a hint would reach
+  return { ...card, due: plusLocalDays(now, INTERVAL_DAYS[Math.max(0, alone - 2)]!), reviews: card.reviews + 1, lastCorrect: false, lastReviewed: localDate(now) };
 }
 
 /* ---- matching pairs: a warm-up ---- */

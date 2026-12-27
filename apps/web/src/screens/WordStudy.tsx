@@ -1,9 +1,9 @@
 import { Fragment, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { firstAnswer, gapSentence, inNewVoice, localDate, markAt, OWN_CUE_MAX_CHARS, OWN_WORD_MAX, pairWords, selfJudged, sessionWords, shuffled, spellingDiff, startWordSession, taskTarget, withOwnCue, wordsDue, wordSessionReducer, WORD_RETRIES_MAX, WORD_SESSION_SIZE, writeTarget,
-  type LearnerState, type StudyWord, type WordEvent, type WordMode, type WordSession } from "@hospodar/domain";
-import { wordGrammar } from "../content/lexicon.ts";
+import { firstAnswer, gapSentence, hintsFor, inNewVoice, localDate, markAt, OWN_CUE_MAX_CHARS, OWN_WORD_MAX, pairWords, selfJudged, sessionWords, shuffled, spellingDiff, startWordSession, taskTarget, withOwnCue, wordsDue, wordKey, wordSessionReducer, WORD_RETRIES_MAX, WORD_SESSION_SIZE, writeTarget,
+  type LearnerState, type Recall, type StudyWord, type WordEvent, type WordMode, type WordSession } from "@hospodar/domain";
+import { lookUp, wordGrammar } from "../content/lexicon.ts";
 import { livePhrase, type LivePhrase } from "../content/liveWords.ts";
-import { isThingPhoto } from "../content/media.ts";
+import { isThingPhoto, photoOf } from "../content/media.ts";
 import { reviewedMarked } from "../content/myWords.ts";
 import { VOICE_CREDIT } from "../content/soundAudio.ts";
 import { canHear, hearable, sentenceAudio, sentenceReader } from "../content/wordAudio.ts";
@@ -20,6 +20,7 @@ import { OwnTextLook } from "../ui/OwnTextLook.tsx";
 import type { RecordingProblem } from "../ui/recording.ts";
 import { focusQuietly } from "../ui/stepStart.ts";
 import { TaskAudio } from "../ui/TaskAudio.tsx";
+import { WordHints } from "../ui/WordHints.tsx";
 import { WordPicture } from "../ui/WordPicture.tsx";
 
 export type Snap = { state: LearnerState; revision: number };
@@ -46,6 +47,13 @@ export function WordForms({ fi }: { fi: string }) {
 
 /** The word as it stands in a phrase read by a native speaker; the entry itself when there is none. */
 const spokenLive = (w: StudyWord): StudyWord => { const l = livePhrase(w.fi); return l ? { ...w, sentence_fi: l.fi, mark: l.mark, sentence_uk: l.uk } : w; };
+
+/** Another sentence with the word for a hint: a phrase read by a native speaker, else the sentence of the app's own entry. */
+function otherSentence(w: StudyWord): { fi: string; mark: string } | null {
+  const l = livePhrase(w.fi), e = lookUp(w.fi);
+  if (l && l.fi !== w.sentence_fi) return { fi: l.fi, mark: l.mark };
+  return e?.sentence_fi && e.sentence_fi !== w.sentence_fi && wordKey(e.fi) === wordKey(w.fi) ? { fi: e.sentence_fi, mark: e.mark ?? "" } : null;
+}
 
 /** After the answer: the same word in another sentence, said by a living voice — and by a second one, when the corpus has it. */
 export function LiveWord({ word }: { word: Pick<StudyWord, "fi"> }) {
@@ -104,11 +112,11 @@ export function WordStudy({ mode, words, own, store, onWords, repository, snapsh
   useLayoutEffect(() => { if (step > 0) { window.scrollTo(0, 0); if (title.current) focusQuietly(title.current); } }, [step]);
 
   /** The first answer of a word goes to where the word lives. Nothing moves on until it is confirmed. */
-  async function keep(w: StudyWord, recalled: boolean) {
+  async function keep(w: StudyWord, recall: Recall) {
     if (w.kind === "own") {
       const at = own.get(w.key);
-      if (at) { await store.review(w.key, at.revision, recalled); await onWords(); }
-    } else onSaved(await repository.commit(reviewedMarked(snapshot.state, w.key, recalled), snapshot.revision));
+      if (at) { await store.review(w.key, at.revision, recall); await onWords(); }
+    } else onSaved(await repository.commit(reviewedMarked(snapshot.state, w.key, recall), snapshot.revision));
   }
   async function send(e: WordEvent) {
     if (!word || !now || saving) return;
@@ -123,7 +131,7 @@ export function WordStudy({ mode, words, own, store, onWords, repository, snapsh
       catch (err) { if ((err as { code?: string }).code === "REVISION_CONFLICT") await onWords().catch(() => {}); setError({ text: writeFailureAdvice(err), retry: e }); setSaving(false); return; }
       setSaving(false);
     }
-    setS(next); setText("");
+    setS(next); if (e.type !== "HINT") setText("");                                             // a hint keeps what is typed already
     if (next.queue !== s.queue || next.phase === "done") setStep(n => n + 1);
   }
 
@@ -131,6 +139,8 @@ export function WordStudy({ mode, words, own, store, onWords, repository, snapsh
   const left = s.queue.length, target = taskTarget(word, now.task), gap = gapSentence(word), known = own.get(word.key);
   const asked = selfJudged(now.task), naming = now.task === "name", byEar = now.task === "hear" || now.task === "dictate", quiet = byEar && s.phase === "ask" && heard !== step;
   const askTitle = { meaning: "Згадай значення", hear: "Що ти чуєш?", dictate: "Яке слово ти чуєш?", name: "Що на фото?", write: "Напиши фінською" }[now.task];
+  const hints = s.phase === "ask" ? hintsFor(word, now.task, { photo: !!known?.hasPicture || !!photoOf(word.photoId), sentence: otherSentence(word) }) : [];
+  const hintBox = <WordHints key={`h${step}`} {...{ word, hints, store }} own={known} open={s.hints} disabled={quiet || saving} onOpen={() => void send({ type: "HINT" })} sentence={w => <InSentence w={w} />} />;
   const recording = byEar && <>
     <SentenceRecording key={step} sentence={word.sentence_fi} live={inLive.has(word.key) ? livePhrase(word.fi) : null} context={s.phase === "ask" ? "learn-task" : "learn-after"} onStarted={() => setHeard(step)} onSlower={() => setSlowed(step)} onProblem={setProblem} />
     {s.phase === "ask" && slowed === step && <p className="muted" role="status">До відповіді запис звучить у звичайному темпі. Повільніше можна послухати після неї.</p>}
@@ -139,20 +149,21 @@ export function WordStudy({ mode, words, own, store, onWords, repository, snapsh
     <section className="panel word-study" aria-labelledby="ws-title" data-testid="word-study">
       <Eyebrow accent="reading">Мій словник · {left === 1 ? "останнє слово" : `залишилося ${countUk(left, FORMS)}`}</Eyebrow>
       <h1 id="ws-title" ref={title} tabIndex={-1}>{s.phase === "shown" ? (asked ? "Звір значення" : s.verdict === "exact" ? "Правильно" : s.answer ? "Ще не так" : "Ось це слово") : askTitle}</h1>
-      {now.retry > 0 && s.phase === "ask" && <p className="muted">Це слово щойно не вдалося згадати, тому воно повернулося.</p>}
+      {now.retry > 0 && s.phase === "ask" && <p className="muted">{s.first[now.key] === "hint" && now.retry === 1 ? "Це слово згадалося з підказкою, тому прийшло ще раз." : "Це слово щойно не вдалося згадати, тому воно повернулося."}</p>}
 
       {asked ? (
         <>
           {byEar && s.phase === "ask" ? <p>Послухай речення, скільки потрібно, і згадай, що воно означає. Тексту ще немає.</p>
             : <div className="prompt" lang="fi"><p className="word-big">{word.fi}</p>{word.sentence_fi && <p><InSentence w={word} /></p>}</div>}
           {byEar ? recording : <SayWord key={word.key} text={word.fi} voice={voice} />}
-          {s.phase === "ask" ? <div className="actions"><button type="button" className="btn" disabled={quiet} onClick={() => void send({ type: "SHOW" })}>{byEar ? "Показати текст і значення" : "Показати значення"}</button></div> : <>
+          {s.phase === "ask" ? <>{hintBox}<div className="actions"><button type="button" className="btn" disabled={quiet} onClick={() => void send({ type: "SHOW" })}>{byEar ? "Показати текст і значення" : "Показати значення"}</button></div></> : <>
             <Answer word={word} store={store} own={known} heard={byEar} />
             {error ? null : <p className="muted">{byEar ? <>Чи впізналося на слух саме слово <span lang="fi">{word.fi}</span>?</> : "Чи згадалося саме це значення?"}</p>}
             <div className="actions">
               <button type="button" className="btn" disabled={saving} onClick={() => void send({ type: "JUDGE", recalled: true })}>{byEar ? "Так" : "Пам'ятаю"}</button>
               <button type="button" className="btn secondary" disabled={saving} onClick={() => void send({ type: "JUDGE", recalled: false })}>Ще ні</button>
             </div>
+            {s.hints > 0 && <CueNote word={word} own={known} {...{ store, onWords, repository, snapshot, onSaved }} />}
           </>}
         </>
       ) : s.phase === "ask" ? (
@@ -165,6 +176,7 @@ export function WordStudy({ mode, words, own, store, onWords, repository, snapsh
             {gap ? <p lang="fi"><GapSentence gap={gap} /></p> : null}
             {word.sentence_uk && <p className="muted">{word.sentence_uk}</p>}</div>
           <WordPicture word={word} store={store} own={known} quiet /></>}
+          {hintBox}
           <label className="field" htmlFor="ws-answer">{byEar ? "Пропущене слово — так, як воно звучить" : gap && !naming ? "Слово у формі, якої потребує речення" : "Фінське слово"}</label>
           <input id="ws-answer" className="answer" lang="fi" maxLength={OWN_WORD_MAX.fi} autoCapitalize="none" autoCorrect="off" spellCheck={false} value={text} onChange={e => setText(e.target.value)} />
           <FinnishLetters target="ws-answer" />
@@ -176,9 +188,10 @@ export function WordStudy({ mode, words, own, store, onWords, repository, snapsh
       ) : (
         <>
           <Verdict s={s} target={target} />
+          {s.verdict === "exact" && s.hints > 0 && <p className="muted">Згадано з підказкою.{now.retry === 0 && " Слово прийде ще раз у цьому занятті."}</p>}
           {byEar ? recording : <SayWord key={word.key} text={target} voice={voice} />}
           <Answer word={word} store={store} own={known} full heard={byEar} />
-          {s.verdict !== "exact" && <CueNote word={word} own={known} {...{ store, onWords, repository, snapshot, onSaved }} />}
+          {(s.verdict !== "exact" || s.hints > 0) && <CueNote word={word} own={known} {...{ store, onWords, repository, snapshot, onSaved }} />}
           <div className="actions"><button type="button" className="btn" disabled={saving} onClick={() => void send({ type: "NEXT" })}>Далі</button></div>
         </>
       )}
@@ -234,7 +247,7 @@ function Verdict({ s, target }: { s: WordSession; target: string }) {
   );
 }
 
-/** keyword-mnemonic-retrieval: only for a word that did not come back, and only if the learner wants it. */
+/** keyword-mnemonic-retrieval: only for a word that did not come back by itself (it is the first hint next time), and only if the learner wants it. */
 function CueNote({ word, own, store, onWords, repository, snapshot, onSaved }: { word: StudyWord; own: StoredWord | undefined } & Pick<StudyProps, "store" | "onWords" | "repository" | "snapshot" | "onSaved">) {
   const id = useId();
   const [cue, setCue] = useState(word.cue);
@@ -264,20 +277,20 @@ function Done({ s, chosen, live, own, store, onWords, onList, onAgain, onHear, t
   listLabel?: string;
   s: WordSession; chosen: readonly StudyWord[]; live: ReadonlyMap<string, StudyWord>; title: React.RefObject<HTMLHeadingElement | null>; onList: () => void; onAgain: () => void; onHear?: (keys: string[]) => void;
 } & Pick<StudyProps, "own" | "store" | "onWords" | "words">) {
-  const today = localDate(), answered = chosen.filter(w => Object.hasOwn(s.first, w.key)), firstTry = answered.filter(w => s.first[w.key]).length;
+  const today = localDate(), answered = chosen.filter(w => Object.hasOwn(s.first, w.key)), firstTry = answered.filter(w => s.first[w.key] !== "no").length, helped = answered.filter(w => s.first[w.key] === "hint").length;
   const more = wordsDue(words, today).length, toHear = answered.filter(canHear).map(w => w.key);
   // one new sentence with a word of this session — the one that was hardest, if it is the learner's own entry
-  const forText = answered.find(w => !s.first[w.key] && own.has(w.key)) ?? answered.find(w => own.has(w.key));
+  const forText = answered.find(w => s.first[w.key] === "no" && own.has(w.key)) ?? answered.find(w => s.first[w.key] === "hint" && own.has(w.key)) ?? answered.find(w => own.has(w.key));
   return (
     <section className="panel" aria-labelledby="ws-title" data-testid="word-done">
       <Eyebrow accent="reading">Мій словник</Eyebrow>
       <h1 id="ws-title" ref={title} tabIndex={-1}>{answered.length ? "Готово на зараз" : chosen.length ? "Відповідей не було" : "На сьогодні слів немає"}</h1>
       {answered.length === 0 && chosen.length > 0 && <p>До розкладу нічого не записано: слова чекають, як і раніше.</p>}
       {answered.length > 0 && <>
-        <p>З першої спроби згадано {firstTry} з {countUk(answered.length, ["слова", "слів", "слів"])}.</p>
+        <p>З першої спроби згадано {firstTry} з {countUk(answered.length, ["слова", "слів", "слів"])}{helped > 0 && <>, з них {helped} з підказкою</>}.</p>
         <ul className="skill-lines" aria-label="Слова цього заняття">
           {answered.map(w => { const at = live.get(w.key) ?? w; return (
-            <li key={w.key}><strong lang="fi">{at.fi}</strong> — {at.uk}<br /><span className="muted">{s.first[w.key] ? "згадано" : "не з першої спроби"} · повернеться {at.card.due > today ? whenUk(at.card.due, today) : "сьогодні"}</span></li>); })}
+            <li key={w.key}><strong lang="fi">{at.fi}</strong> — {at.uk}<br /><span className="muted">{{ own: "згадано", hint: "згадано з підказкою", no: "не з першої спроби" }[s.first[w.key]!]} · повернеться {at.card.due > today ? whenUk(at.card.due, today) : "сьогодні"}</span></li>); })}
         </ul>
       </>}
       {forText && <OwnSentence key={forText.key} word={live.get(forText.key) ?? forText} own={own.get(forText.key)!} store={store} onWords={onWords} />}
@@ -348,7 +361,7 @@ export function WordPairs({ words, onList, onLearn }: { words: readonly StudyWor
       <div className="pair-board"><ul aria-label="Фінські слова">{board.map(w => cell(w, "left"))}</ul><ul aria-label="Значення">{order.map(i => cell(board[i]!, "right"))}</ul></div>
       <p role="status" className="pair-note">{note}</p>
       <div className="actions">
-        {all && <button type="button" className="btn" onClick={onLearn}>Тепер згадати без підказок</button>}
+        {all && <button type="button" className="btn" onClick={onLearn}>Тепер згадати самостійно</button>}
         {all && words.length > board.length && <button type="button" className="btn secondary" onClick={() => setRound(n => n + 1)}>Інші пари</button>}
         <button type="button" className="btn secondary" onClick={onList}>До словника</button>
       </div>
