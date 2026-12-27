@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-27",
+  "purpose": "Short passages of training videos made by students, about talking to people after an accident and about work in security, for LEARN listening (learning/exercises/b1/audio-long/human-talk-v1.json). Not an exam recording.",
+  "work": "Auttaminen ensiaputilanteessa (videos Jatkotoimenpiteet and Tapaturmien ennaltaehkäisy)",
+  "speakers": "Kisakallion Urheiluopisto, students (not named by the publisher)",
+  "publisher": "Kisakallion Urheiluopisto",
+  "source_page": "https://aoe.fi/#/materiaali/1061",
+  "source_files": [
+    {
+      "part": 1,
+      "file": "https://aoe.fi/api/v1/download/file/jatkotoimenpiteet-1608546119751.mp4",
+      "sha256": "c2e46759ee04fc15c05dd1e9345a3c804d1c6dbd2879576432350a86c2509aaa",
+      "bytes": 17672665
+    },
+    {
+      "part": 2,
+      "file": "https://aoe.fi/api/v1/download/file/tapaturmienennaltaehkaisyturvallisuusala-1608546173361.mp4",
+      "sha256": "678dd73c840319b4ac6c65962e00b85e54fc73d871a33c76191b98a03327518a",
+      "bytes": 13675178
+    }
+  ],
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "speaker_note": "The publisher names the speakers only as students of the institute and says that the videos are not free of mistakes; no passage teaches a medical step.",
+  "changes": "The passages are cut out of the publisher's recording, mixed to one channel, brought to one loudness with a 40 ms fade at each end and saved as MP3 (96 kb/s). The captions are new: the words come from three independent speech recognisers, and each word was scored against the sound. Fillers (niinku, tota), repetitions and false starts are left out; colloquial forms are kept as they are said. The passages and the captions are shared under the same licence, CC BY 4.0.",
+  "about_uk": "допомога людям і робота в охороні",
+  "voice_uk": "жива розповідь, розмовна мова, швидкий темп",
+  "credit_uk": "Розповідають студенти Kisakallion Urheiluopisto. Уривок із навчальних відео «Auttaminen ensiaputilanteessa»",
+  "captions_note_uk": "Видавець не дав тексту розмови. Його склали з трьох програм розпізнавання, а кожне слово автоматично звірили зі звуком; на слух текст ніхто не звіряв. Розмовні форми залишено, а повтори й слова-заповнювачі (niinku, tota) пропущено.",
+  "checked_by_ear": false,
+  "total_seconds": 159.33,
+  "total_bytes": 1913639,
+  "items": [
+    {
+      "id": "vartijan-kunto",
+      "title_fi": "Vartijan kunto",
+      "path": "assets/audio/human/jatkotoimenpiteet/vartijan-kunto.mp3",
+      "captions_path": "assets/audio/human/jatkotoimenpiteet/vartijan-kunto.fi.vtt",
+      "part": 2,
+      "start_seconds": 152.3,
+      "end_seconds": 199.28,
+      "duration_seconds": 47.02,
+      "gain_db": 1.0,
+      "bytes": 564603,
+      "sha256": "362231b5f427519289f08b706a3c56a91dc3cc4b2ef25519ca4f319b904f2751"
+    },
+    {
+      "id": "kerro-mita-teet",
+      "title_fi": "Loukkaantuneen luona",
+      "path": "assets/audio/human/jatkotoimenpiteet/kerro-mita-teet.mp3",
+      "captions_path": "assets/audio/human/jatkotoimenpiteet/kerro-mita-teet.fi.vtt",
+      "part": 1,
+      "start_seconds": 57.58,
+      "end_seconds": 83.22,
+      "duration_seconds": 25.68,
+      "gain_db": 6.1,
+      "bytes": 308498,
+      "sha256": "8a5aca71c142b22b895de1ba522f914dae14403d0f3b6cc1cbc278e721524374"
+    },
+    {
+      "id": "alkaa-kuvatko",
+      "title_fi": "Uteliaat sivulliset",
+      "path": "assets/audio/human/jatkotoimenpiteet/alkaa-kuvatko.mp3",
+      "captions_path": "assets/audio/human/jatkotoimenpiteet/alkaa-kuvatko.fi.vtt",
+      "part": 1,
+      "start_seconds": 187.14,
+      "end_seconds": 210.26,
+      "duration_seconds": 23.17,
+      "gain_db": 3.6,
+      "bytes": 278405,
+      "sha256": "f9a5faf994fe3447b017e9886ba9da905c5df9f0519c443bcec47891ed32287a"
+    },
+    {
+      "id": "ennen-tyovuoroa",
+      "title_fi": "Ennen työvuoroa",
+      "path": "assets/audio/human/jatkotoimenpiteet/ennen-tyovuoroa.mp3",
+      "captions_path": "assets/audio/human/jatkotoimenpiteet/ennen-tyovuoroa.fi.vtt",
+      "part": 2,
+      "start_seconds": 76.52,
+      "end_seconds": 109.18,
+      "duration_seconds": 32.71,
+      "gain_db": 0.2,
+      "bytes": 392822,
+      "sha256": "bcc4d18dc5eec01c714629adfbb1b40ed19b87b7ce3f0208e93bdfa729db4e11"
+    },
+    {
+      "id": "kun-tilanne-jaa-mieleen",
+      "title_fi": "Auttajan olo jälkeenpäin",
+      "path": "assets/audio/human/jatkotoimenpiteet/kun-tilanne-jaa-mieleen.mp3",
+      "captions_path": "assets/audio/human/jatkotoimenpiteet/kun-tilanne-jaa-mieleen.fi.vtt",
+      "part": 1,
+      "start_seconds": 308.5,
+      "end_seconds": 339.2,
+      "duration_seconds": 30.75,
+      "gain_db": 7.7,
+      "bytes": 369311,
+      "sha256": "b10a0ea333052a0e41db841f59b6d4370e3fc0f41170e063990fb55c999697ce"
+    }
+  ]
+}

@@ -24018,6 +24018,455 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-27-elava",
+      "checked_at": "2026-12-27",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-27",
+      "scope": [
+        "finnish",
+        "answer_keys",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-27-elava.md",
+      "not_checked_uk": "Записів ніхто не слухав на слух: текст і межі звірено програмами розпізнавання мовлення. Відео ніхто не переглядав. Редактор не користувався словником і програмою розбору форм. Два питання й одне завдання змінено після останньої вичитки.",
+      "files": [
+        "learning/exercises/b1/audio-long/human-talk-v1.json",
+        "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+        "sources/youtube/youtube-video-missions-2026-12.json",
+        "learning/plans/course-v1.json",
+        "sources/youtube/youtube-catalog.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-julisteet-seinalla"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-vakavalla-naamalla"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-nelivuotias-lyo"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-miksi-minun-pitaa"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-mehua-lasista"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-apua-unohtamiseen"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-harrastus-ja-muu-elama"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-vaikea-vai-helppo"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-ihan-hyva"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-miksi-teit-nain"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-lapsi-pelikentalla"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-opettaja-jonka-muistaa"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-kuusi-selitysta"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-loma-on-eri-asia"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-hullu-idea"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-kaksi-yhden-hinnalla"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-mina-vain-katselen"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-tunne-ja-jarki"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-mainonnan-alku"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-kolme-ohjetta"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-musiikki-ja-valot"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-hyllyn-paadyt"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-huonot-arvostelut"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-en-muista-ulkoa"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-itameri-on-herkka"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-viimeinen-pisara"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-puun-poltto"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-hankala-teksti"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-yksi-asia-kerrallaan"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-vaikeat-sanat"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-kuka-tarvitsee-selkokielta"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-vartijan-kunto"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-kerro-mita-teet"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-alkaa-kuvatko"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-ennen-tyovuoroa"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-kun-tilanne-jaa-mieleen"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-julisteet-seinalla"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-vakavalla-naamalla"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-nelivuotias-lyo"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-miksi-minun-pitaa"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-mehua-lasista"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-apua-unohtamiseen"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-harrastus-ja-muu-elama"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-vaikea-vai-helppo"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-ihan-hyva"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-miksi-teit-nain"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-lapsi-pelikentalla"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-opettaja-jonka-muistaa"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-kuusi-selitysta"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-loma-on-eri-asia"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-hullu-idea"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-kaksi-yhden-hinnalla"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-mina-vain-katselen"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-tunne-ja-jarki"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-mainonnan-alku"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-kolme-ohjetta"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-musiikki-ja-valot"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-hyllyn-paadyt"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-huonot-arvostelut"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-en-muista-ulkoa"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-itameri-on-herkka"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-viimeinen-pisara"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-puun-poltto"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-hankala-teksti"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-yksi-asia-kerrallaan"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-vaikeat-sanat"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-kuka-tarvitsee-selkokielta"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-vartijan-kunto"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-kerro-mita-teet"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-alkaa-kuvatko"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-ennen-tyovuoroa"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-kun-tilanne-jaa-mieleen"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-yrittaja-seikkailu"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-yrittaja-langat"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-yrittaja-majatalo"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-uusi-elama-tavaroille"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-alanvaihtaja"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-puhelin-tyopaikalla"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-yhteiso-ja-kieli"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-helsinki-tyopaikkana"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-kotona-hoivakodissa"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-tyo-paivakodissa"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-metsan-antimet"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-lehmat-laitumella"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-ateriarytmi"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-nosta-viisaasti"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1-work"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b1plus-environment"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b21-services"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b21-culture"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b21-travel"
+        },
+        {
+          "file": "learning/plans/course-v1.json",
+          "id": "course-b21-environment"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r15-tAJNVrORBOw"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r15-aAF2cZXieS0"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r15-EknM7BKQ69Q"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r15-korPCCNoy3M"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r15-4yEJg4GpBOk"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r15-oHj2Q8CNjf4"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r15-WOcU13nSPsk"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r15-qFxjbhsoFCE"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r15-gngFaD0mUSc"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r15-t2OmUMHhd6w"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r15-Yh5dUBho1l8"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r15-mjK_zh85JEw"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r15-ikBl-heljlI"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r15-6C7FmBC0Xj8"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

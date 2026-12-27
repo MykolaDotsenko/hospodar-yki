@@ -31,12 +31,21 @@ SOURCES = {
     "assets/audio/human/yrittajan-matematiikka": ("https://aoe.fi/#/materiaali/1903", "CC BY-SA 4.0"),
     "assets/audio/human/oppimisen-pelot": ("https://aoe.fi/#/materiaali/1977", "CC BY-SA 4.0"),
     "assets/audio/human/puheterapeutin-tyo": ("https://aoe.fi/#/materiaali/6103", "CC BY 4.0"),
+    "assets/audio/human/furman-taidot": ("https://aoe.fi/#/materiaali/2462", "CC BY 4.0"),
+    "assets/audio/human/lammassaari-harrastus": ("https://aoe.fi/#/materiaali/2462", "CC BY 4.0"),
+    "assets/audio/human/sinkkonen-lapset": ("https://aoe.fi/#/materiaali/2462", "CC BY 4.0"),
+    "assets/audio/human/pesonen-matkailu": ("https://aoe.fi/#/materiaali/5297", "CC BY 4.0"),
+    "assets/audio/human/peuhkuri-myynti": ("https://aoe.fi/#/materiaali/3124", "CC BY 4.0"),
+    "assets/audio/human/pajari-ymparisto": ("https://aoe.fi/#/materiaali/4066", "CC BY 4.0"),
+    "assets/audio/human/airaksinen-selkokieli": ("https://aoe.fi/#/materiaali/2946", "CC BY-SA 4.0"),
+    "assets/audio/human/jatkotoimenpiteet": ("https://aoe.fi/#/materiaali/1061", "CC BY 4.0"),
 }
 BANK = "learning/exercises/b1/audio-long/human-talk-v1.json"
 KIND = "human_spontaneous_conversation"
+OLD_NEAR_WRITTEN = {"sama-juttu", "lahipiiri-mukaan", "yllattava-tyopaikka", "mika-innostaa"}   # before the lessons carried near_written
 MAX_SECONDS = 75                 # an unscripted passage is heard several times, so it stays short
 MAX_CHARS_PER_SECOND = 30        # ordinary speech is faster than a story read slowly
-FILLER = r"(?<!\w)(niinkun?|tota(?! (asiaa|puolta)))(?!\w)"   # «tota asiaa» is the pronoun (tuota asiaa), not the filler
+FILLER = r"(?<!\w)(niinkun?|tota(?! (asiaa|tekstin|puolta)))(?!\w)"   # «tota asiaa» is the pronoun (tuota asiaa), not the filler
 load = captions.load
 
 
@@ -127,8 +136,8 @@ def problems() -> list[str]:
             at = text.find(q["evidence_fi"])
             if len(set(q["options_fi"])) != 3 or not 0 <= q["correct_index"] < 3:
                 bad.append(f"{q['id']}: three different options and one key")
-        if not lesson["spoken_forms"]:
-            bad.append(f"{i}: no spoken forms")
+        if len(lesson["spoken_forms"]) < 3 and lesson.get("near_written") is not True and i not in OLD_NEAR_WRITTEN:
+            bad.append(f"{i}: fewer than three spoken forms; say near_written when the speaker talks almost as one writes")
         for f in lesson["spoken_forms"]:
             if not word_in(f["said_fi"], text, re.I) or f["said_fi"] == f["written_fi"]:
                 bad.append(f"{i}: «{f['said_fi']}» is not said, or is written the same way")

@@ -1694,3 +1694,12 @@ Source: [research/yki №29](../research/yki/29-what-the-digital-yki-test-looks-
 - **Schedule:** `helpedReview` in `learner.ts` is shared with «Мій словник»: the step stays, the card returns one interval sooner. A new phrase recalled with a hint comes back tomorrow, with no miss counted. A hint never turns «Частково» into a hit.
 - **Screen:** `ui/HintSteps.tsx` is shared by `ui/WordHints.tsx` and `ui/PracticeHints.tsx`.
 - **Checks:** `packages/domain/test/phrase-hints.test.ts`, `apps/web/src/content/practiceHints.test.ts` (every card, both directions), `e2e/phrase-hints.spec.ts`. Evidence and limits: `research/pedagogy/39-hints-while-recalling-a-phrase-2026-12.md`. The effect is not measured.
+
+## 27.12.2026: more live talk on everyday topics (CURATED-09, CURATED-10; methods `evidence-guided-listening`, `high-variability-phonetics`, `kirja-puhe`)
+
+- **«Жива розмова»:** 36 more passages (24.0 min, 17.3 MB, 108 questions) from six open-licensed materials on aoe.fi: `assets/audio/human/{furman-taidot,lammassaari-harrastus,sinkkonen-lapset,pesonen-matkailu,peuhkuri-myynti,pajari-ymparisto,airaksinen-selkokieli,jatkotoimenpiteet}/`. The bank now has 89 passages of fifteen recordings (57 min), and six more of them stand in the course. New topics: children, hobbies, travel, shops, the environment, plain Finnish, helping after an accident.
+- **Talk close to the written language:** a passage may carry `near_written`. It has at most two spoken forms, and with none the lesson shows no block for them. The validator asks for the flag whenever there are fewer than three.
+- **The list (UIO-01):** `ui/LevelLists.tsx` folds a level with more than ten remaining rows theme by theme, and its first three rows come from different themes. «Жива розмова» uses it: B1+ has 54 passages.
+- **YouTube:** 14 link-only missions, 79 in all.
+- **Checks:** both ends of all 89 files were recognised again and compared with the first and last caption; `validate_human_talk.py`; editor round `2026-12-27-elava`. Search round: `sources/audio/SEARCH-ROUND-2026-12-27-LIVE-TALK.md`.
+- **Limits:** nobody compared the captions by ear. Without the recordings a language model still guessed 99 of the 108 keys, 26 of them with confidence (103 and 63 in the first version). The new speakers are mostly teachers and experts talking alone. No learning effect was measured.

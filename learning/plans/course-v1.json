@@ -1379,7 +1379,8 @@
           "kind": "listening",
           "ids": [
             "07-tyo-notice",
-            "novella-hoitaja-puhelimessa"
+            "novella-hoitaja-puhelimessa",
+            "talk-ennen-tyovuoroa"
           ]
         },
         {
@@ -1416,8 +1417,8 @@
       "return_id": "b1-picture-woodturning",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-kertomukset",
-        "content_hash": "sha256:cb62a0bdb3327555a61379aa3267e3bfdab58ac393c2748eac168479b02d5b40"
+        "round": "2026-12-27-elava",
+        "content_hash": "sha256:dc6d6e646e9cb7b50505f4d1311bb18386b500d80b9ce03338af1359fc34619a"
       }
     },
     {
@@ -1958,7 +1959,8 @@
           "kind": "listening",
           "ids": [
             "b1long-05-taloyhtion-pihatalkoot",
-            "vx-luonto"
+            "vx-luonto",
+            "talk-viimeinen-pisara"
           ]
         },
         {
@@ -1995,8 +1997,8 @@
       "return_id": "opinion-015",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-puhelut",
-        "content_hash": "sha256:2bab57f4f476d1fe9280f56383e30bb5ebe9ce2208b41114b3de5909c0380fac"
+        "round": "2026-12-27-elava",
+        "content_hash": "sha256:c03b2bc62ec4d81df50f6a568d9816b3a9298e042cdc0a9516f91cc10b38584c"
       }
     },
     {
@@ -2183,7 +2185,8 @@
         {
           "kind": "listening",
           "ids": [
-            "sn-kauppaan"
+            "sn-kauppaan",
+            "talk-huonot-arvostelut"
           ]
         },
         {
@@ -2217,8 +2220,8 @@
       "return_id": "yt-w-juomaraha",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kurssi",
-        "content_hash": "sha256:037f9effbcb2b133b4abea08a7af4b8b4c84f741513aa97166fe54c04ffca62e"
+        "round": "2026-12-27-elava",
+        "content_hash": "sha256:2ba53ea6ca7d44e41279ed334954be33122d500fba6c70d2ee72256e8aa140fd"
       }
     },
     {
@@ -2237,7 +2240,8 @@
         {
           "kind": "listening",
           "ids": [
-            "b21-museo-ilman-teksteja"
+            "b21-museo-ilman-teksteja",
+            "talk-ihan-hyva"
           ]
         },
         {
@@ -2271,8 +2275,8 @@
       "return_id": "b2-picture-heritage-reuse",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kurssi",
-        "content_hash": "sha256:6a9ad102ace5181ebb4d73992017839c8505f51bcd2368bcac11ff3f0d0c8ec3"
+        "round": "2026-12-27-elava",
+        "content_hash": "sha256:e33f350fdc461e49a9a8f348705672b426463beb67e931eaf0562a5e945c07c4"
       }
     },
     {
@@ -2291,7 +2295,8 @@
         {
           "kind": "listening",
           "ids": [
-            "b21-yojunalla"
+            "b21-yojunalla",
+            "talk-hullu-idea"
           ]
         },
         {
@@ -2325,8 +2330,8 @@
       "return_id": "kk-auto",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kurssi",
-        "content_hash": "sha256:0df4c72099394bc9b0790b66f95ba2b76a724383197e364b276bcd4b49249878"
+        "round": "2026-12-27-elava",
+        "content_hash": "sha256:0a2be7417f89a41212a8ff6622324b98c65ca63c45fe6706faba16e9298c3b20"
       }
     },
     {
@@ -2458,7 +2463,8 @@
         {
           "kind": "listening",
           "ids": [
-            "b21-lupiinit"
+            "b21-lupiinit",
+            "talk-itameri-on-herkka"
           ]
         },
         {
@@ -2492,8 +2498,8 @@
       "return_id": "tl-roskat",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-25-kurssi",
-        "content_hash": "sha256:313a6b401631bd63ee236616752474a7a6840e6cb28021c8927f1189499ccfce"
+        "round": "2026-12-27-elava",
+        "content_hash": "sha256:c26810e3b79d1a0e6cf32efa31ba209572857bdd855299cef2173e9105dff0ec"
       }
     },
     {

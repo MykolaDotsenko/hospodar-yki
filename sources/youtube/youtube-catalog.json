@@ -7222,9 +7222,659 @@
         "round": "2026-12-23-kohtaukset",
         "content_hash": "sha256:5144a36ac243ecbdec5ba7ce674446469f804f9851c7847ed7b6ce6327d281ce"
       }
+    },
+    {
+      "id": "yt-r15-tAJNVrORBOw",
+      "provider": "youtube",
+      "youtube_video_id": "tAJNVrORBOw",
+      "watch_url": "https://www.youtube.com/watch?v=tAJNVrORBOw",
+      "creator": "Xamk - Kaakkois-Suomen ammattikorkeakoulu",
+      "title": "Yrittäjätarina | Seikkailuviikari Oy",
+      "publication_date": null,
+      "cefr_estimate": "B1+ (editorial task estimate, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "work",
+        "entrepreneurship"
+      ],
+      "product_fit_score_100": 80,
+      "why_useful": "A story of one entrepreneur, made for a training course for people over 50 who think of starting a business. Title and channel checked with YouTube oEmbed; nobody has watched it here, voices and subtitles not checked.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r15-tAJNVrORBOw-draft-1",
+          "prompt_fi": "Kuuntele yrittäjän tarina kerran. Kirjoita kolme asiaa: mitä yritys tekee, miten se sai alkunsa ja mikä työssä on hauskaa tai vaikeaa. Mainitse vain kuulemasi asiat. Jos jotakin ei kerrota, kirjoita ”ei kerrota”.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": "The publisher lists the material as CC BY 4.0 on aoe.fi/#/materiaali/6134; the YouTube copy is linked only.",
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-elava",
+        "content_hash": "sha256:832cd7cfe9f45a31fae4812790e94dc81e048ff51cc2e333093411aae13e5b64"
+      }
+    },
+    {
+      "id": "yt-r15-aAF2cZXieS0",
+      "provider": "youtube",
+      "youtube_video_id": "aAF2cZXieS0",
+      "watch_url": "https://www.youtube.com/watch?v=aAF2cZXieS0",
+      "creator": "Xamk - Kaakkois-Suomen ammattikorkeakoulu",
+      "title": "Yrittäjätarina | Lankojen Lumo Design Raija Lahti",
+      "publication_date": null,
+      "cefr_estimate": "B1+ (editorial task estimate, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "work",
+        "hobbies",
+        "culture"
+      ],
+      "product_fit_score_100": 80,
+      "why_useful": "An entrepreneur of yarn and design tells a story; the theme joins work and handicrafts as a hobby. Title and channel checked with YouTube oEmbed; nobody has watched it here, voices and subtitles not checked.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r15-aAF2cZXieS0-draft-1",
+          "prompt_fi": "Kuuntele yrittäjän tarina kerran. Miten käsityöt ja yritys liittyvät videossa toisiinsa? Kirjoita kaksi tai kolme lausetta. Mainitse vain kuulemasi asiat.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": "The publisher lists the material as CC BY 4.0 on aoe.fi/#/materiaali/6134; the YouTube copy is linked only.",
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-elava",
+        "content_hash": "sha256:eb40b250d65921cabacbdf87d8e4112c848742a03c0b6609e315c08eae07b708"
+      }
+    },
+    {
+      "id": "yt-r15-EknM7BKQ69Q",
+      "provider": "youtube",
+      "youtube_video_id": "EknM7BKQ69Q",
+      "watch_url": "https://www.youtube.com/watch?v=EknM7BKQ69Q",
+      "creator": "HaagaHelia",
+      "title": "Yrittäjyys 50+ | Leena’s B&B – Inspiroiva esimerkki elinikäisestä oppimisesta",
+      "publication_date": null,
+      "cefr_estimate": "B1+ (editorial task estimate, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "travel",
+        "work",
+        "study"
+      ],
+      "product_fit_score_100": 80,
+      "why_useful": "A bed-and-breakfast host over 50 is presented as an example of lifelong learning: travel, work and study in one story. Title and channel checked with YouTube oEmbed; nobody has watched it here, voices and subtitles not checked.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r15-EknM7BKQ69Q-draft-1",
+          "prompt_fi": "Kuuntele, mitä majatalosta ja sen pitäjästä kerrotaan. Kirjoita, millainen paikka on ja mitä uutta hän on opetellut. Mainitse vain kuulemasi asiat. Jos jotakin ei kerrota, kirjoita ”ei kerrota”.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": "The publisher lists the material as CC BY 4.0 on aoe.fi/#/materiaali/6134; the YouTube copy is linked only.",
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-elava",
+        "content_hash": "sha256:d683edefe731791df5686dc33e23f4df0b74baf5e658efa898007a64bcb5daed"
+      }
+    },
+    {
+      "id": "yt-r15-korPCCNoy3M",
+      "provider": "youtube",
+      "youtube_video_id": "korPCCNoy3M",
+      "watch_url": "https://www.youtube.com/watch?v=korPCCNoy3M",
+      "creator": "HaagaHelia",
+      "title": "Yrittäjyys 50+ | Dome Upcycling – käsityötä, kierrätystä ja yhteisöllisyyttä",
+      "publication_date": null,
+      "cefr_estimate": "B1+ (editorial task estimate, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "environment",
+        "work",
+        "hobbies"
+      ],
+      "product_fit_score_100": 80,
+      "why_useful": "A small business built on handicraft, recycling and community, as its title says: environment and work together. Title and channel checked with YouTube oEmbed; nobody has watched it here, voices and subtitles not checked.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r15-korPCCNoy3M-draft-1",
+          "prompt_fi": "Kuuntele video kerran. Mistä materiaalista tuotteet tehdään, ja mitä yhteisöllisyys tässä tarkoittaa? Kirjoita kaksi tai kolme lausetta. Mainitse vain kuulemasi asiat. Jos jotakin ei kerrota, kirjoita ”ei kerrota”.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": "The publisher lists the material as CC BY 4.0 on aoe.fi/#/materiaali/6134; the YouTube copy is linked only.",
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-elava",
+        "content_hash": "sha256:94d1bb407c562fe1977ee369f90c04188b022b94e55ae35f4edae8faa2512c9a"
+      }
+    },
+    {
+      "id": "yt-r15-4yEJg4GpBOk",
+      "provider": "youtube",
+      "youtube_video_id": "4yEJg4GpBOk",
+      "watch_url": "https://www.youtube.com/watch?v=4yEJg4GpBOk",
+      "creator": "TAKKin hankkeet",
+      "title": "Alanvaihtajan haastattelu - SOTE (Aladin-hanke)",
+      "publication_date": null,
+      "cefr_estimate": "B1 (editorial task estimate, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "work",
+        "study"
+      ],
+      "product_fit_score_100": 80,
+      "why_useful": "The publisher says that an adult student who changed to social and health care tells about studying and working. Title and channel checked with YouTube oEmbed; nobody has watched it here, voices and subtitles not checked.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r15-4yEJg4GpBOk-draft-1",
+          "prompt_fi": "Kuuntele haastattelu kerran. Miksi aikuisopiskelija vaihtoi alaa, ja millaista opiskelu hänen mielestään on? Kirjoita kaksi tai kolme lausetta. Mainitse vain kuulemasi asiat. Jos jotakin ei kerrota, kirjoita ”ei kerrota”.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": "The publisher lists the material as CC BY 4.0 on aoe.fi/#/materiaali/405; the YouTube copy is linked only.",
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-elava",
+        "content_hash": "sha256:47dd0c36e63d65c8c5f7ee1970b688256a186393418633211eac95f6d304ba9d"
+      }
+    },
+    {
+      "id": "yt-r15-oHj2Q8CNjf4",
+      "provider": "youtube",
+      "youtube_video_id": "oHj2Q8CNjf4",
+      "watch_url": "https://www.youtube.com/watch?v=oHj2Q8CNjf4",
+      "creator": "Diakonia-ammattikorkeakoulu",
+      "title": "3. Videoita vammaisalan työyhteisöille – Puhelutilanteet",
+      "publication_date": null,
+      "cefr_estimate": "B1+ (editorial task estimate, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "work",
+        "interaction"
+      ],
+      "product_fit_score_100": 80,
+      "why_useful": "The publisher describes a series about multilingual workplaces with concrete solutions; this part is about phone calls. Title and channel checked with YouTube oEmbed; nobody has watched it here, voices and subtitles not checked.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r15-oHj2Q8CNjf4-draft-1",
+          "prompt_fi": "Katso video kerran. Mikä puhelutilanteissa on vaikeaa, ja mikä voi auttaa? Kirjoita yksi ongelma ja yksi ratkaisu. Mainitse vain kuulemasi tai näkemäsi asiat. Jos jotakin ei kerrota, kirjoita ”ei kerrota”.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": "The publisher lists the material as CC BY-SA 4.0 on aoe.fi/#/materiaali/5514; the YouTube copy is linked only.",
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-elava",
+        "content_hash": "sha256:22e71e007ba18870597a00c5854676df936396846b629a0c86396b5444829a67"
+      }
+    },
+    {
+      "id": "yt-r15-WOcU13nSPsk",
+      "provider": "youtube",
+      "youtube_video_id": "WOcU13nSPsk",
+      "watch_url": "https://www.youtube.com/watch?v=WOcU13nSPsk",
+      "creator": "Diakonia-ammattikorkeakoulu",
+      "title": "5. Videoita vammaisalan työyhteisöille – Yhteisöllisyys tukee kielen oppimista",
+      "publication_date": null,
+      "cefr_estimate": "B1+ (editorial task estimate, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "work",
+        "language",
+        "society"
+      ],
+      "product_fit_score_100": 80,
+      "why_useful": "The publisher describes the series as everyday life in multilingual workplaces; this part is about how a community supports language learning. Title and channel checked with YouTube oEmbed; nobody has watched it here, voices and subtitles not checked.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r15-WOcU13nSPsk-draft-1",
+          "prompt_fi": "Katso video kerran. Miten työkaverit voivat auttaa kielen oppimisessa? Kirjoita yksi tai kaksi keinoa. Mainitse vain kuulemasi tai näkemäsi asiat.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": "The publisher lists the material as CC BY-SA 4.0 on aoe.fi/#/materiaali/5514; the YouTube copy is linked only.",
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-elava",
+        "content_hash": "sha256:e683bee91a0174ed9fa2b026f48426d31039ddbebda73ee10acd403e53647c23"
+      }
+    },
+    {
+      "id": "yt-r15-qFxjbhsoFCE",
+      "provider": "youtube",
+      "youtube_video_id": "qFxjbhsoFCE",
+      "watch_url": "https://www.youtube.com/watch?v=qFxjbhsoFCE",
+      "creator": "Helsingin kasvatus ja koulutus",
+      "title": "Helsingin kaupunki työpaikkana",
+      "publication_date": null,
+      "cefr_estimate": "B1+ (editorial task estimate, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "work",
+        "society"
+      ],
+      "product_fit_score_100": 80,
+      "why_useful": "A video of the city of Helsinki about itself as a workplace, part of a course for upper secondary students. Title and channel checked with YouTube oEmbed; nobody has watched it here, voices and subtitles not checked.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r15-qFxjbhsoFCE-draft-1",
+          "prompt_fi": "Kuuntele video kerran. Millaisia töitä kaupungilla on, ja miksi sinne kannattaa hakea? Kirjoita kaksi työtä tai syytä. Mainitse vain kuulemasi asiat.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": "The publisher lists the material as CC BY-SA 4.0 on aoe.fi/#/materiaali/2284; the YouTube copy is linked only.",
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-elava",
+        "content_hash": "sha256:347b5088d688cdda973d7a7ed5af951ca5f767b4564db78f4d27937091e80fb0"
+      }
+    },
+    {
+      "id": "yt-r15-gngFaD0mUSc",
+      "provider": "youtube",
+      "youtube_video_id": "gngFaD0mUSc",
+      "watch_url": "https://www.youtube.com/watch?v=gngFaD0mUSc",
+      "creator": "Aladin Takk",
+      "title": "Kotona hoivakodissa",
+      "publication_date": null,
+      "cefr_estimate": "B1 (editorial task estimate, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "health",
+        "housing",
+        "work"
+      ],
+      "product_fit_score_100": 80,
+      "why_useful": "A teaching video for practical nurses about everyday life in a care home. Title and channel checked with YouTube oEmbed; nobody has watched it here, voices and subtitles not checked.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r15-gngFaD0mUSc-draft-1",
+          "prompt_fi": "Katso video kerran. Mitä hoivakodin asukkaat tekevät päivän aikana, ja miten heitä autetaan? Kirjoita kaksi asiaa. Mainitse vain kuulemasi tai näkemäsi asiat.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": "The publisher lists the material as CC BY 4.0 on aoe.fi/#/materiaali/355; the YouTube copy is linked only.",
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-elava",
+        "content_hash": "sha256:61079359f233c39961d1557705a78edb266ce9530090872b3a92fc841c293d1c"
+      }
+    },
+    {
+      "id": "yt-r15-t2OmUMHhd6w",
+      "provider": "youtube",
+      "youtube_video_id": "t2OmUMHhd6w",
+      "watch_url": "https://www.youtube.com/watch?v=t2OmUMHhd6w",
+      "creator": "Aladin Takk",
+      "title": "Lähihoitajan työnkuva 0-3 -vuotiaiden päiväkotiryhmässä",
+      "publication_date": null,
+      "cefr_estimate": "B1 (editorial task estimate, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "family",
+        "work"
+      ],
+      "product_fit_score_100": 80,
+      "why_useful": "A teaching video for practical nurses about work in a daycare group of children under three. Title and channel checked with YouTube oEmbed; nobody has watched it here, voices and subtitles not checked.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r15-t2OmUMHhd6w-draft-1",
+          "prompt_fi": "Katso video kerran. Mitä työntekijä tekee pienten lasten kanssa päivän aikana? Kirjoita kolme asiaa. Mainitse vain kuulemasi tai näkemäsi asiat.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": "The publisher lists the material as CC BY 4.0 on aoe.fi/#/materiaali/355; the YouTube copy is linked only.",
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-elava",
+        "content_hash": "sha256:8e3c150c34a3d9b1ae7165a1cf69dff667688ea55b0e85da125e61af7f44d3a8"
+      }
+    },
+    {
+      "id": "yt-r15-Yh5dUBho1l8",
+      "provider": "youtube",
+      "youtube_video_id": "Yh5dUBho1l8",
+      "watch_url": "https://www.youtube.com/watch?v=Yh5dUBho1l8",
+      "creator": "Suomen metsäkeskus - Finlands skogscentral",
+      "title": "Metsästä muutakin kuin tukkia ja kuitua",
+      "publication_date": null,
+      "cefr_estimate": "B2.1 (editorial task estimate, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "environment",
+        "nature",
+        "work"
+      ],
+      "product_fit_score_100": 80,
+      "why_useful": "The publisher says that the video is about birch sap, resin, spruce tips and chaga, and when a forest owner should think of using them. Title and channel checked with YouTube oEmbed; nobody has watched it here, voices and subtitles not checked.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r15-Yh5dUBho1l8-draft-1",
+          "prompt_fi": "Kuuntele video kerran. Mitä muuta metsästä saa kuin puuta, ja mihin sitä käytetään? Kirjoita kaksi tuotetta ja niiden käyttö. Mainitse vain kuulemasi asiat. Jos jotakin ei kerrota, kirjoita ”ei kerrota”.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": "The publisher lists the material as CC BY-SA 4.0 on aoe.fi/#/materiaali/4387; the YouTube copy is linked only.",
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-elava",
+        "content_hash": "sha256:4b378bdf454991e43e7b593445269f2ea3644cce9367b213906a03f29500060a"
+      }
+    },
+    {
+      "id": "yt-r15-mjK_zh85JEw",
+      "provider": "youtube",
+      "youtube_video_id": "mjK_zh85JEw",
+      "watch_url": "https://www.youtube.com/watch?v=mjK_zh85JEw",
+      "creator": "HAMK Mustiala",
+      "title": "Laiduntaminen",
+      "publication_date": null,
+      "cefr_estimate": "B2.1 (editorial task estimate, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "environment",
+        "work"
+      ],
+      "product_fit_score_100": 80,
+      "why_useful": "The publisher says that a lecturer tells about grazing cows, heifers and calves, its history and its meaning for animals and economy. Title and channel checked with YouTube oEmbed; nobody has watched it here, voices and subtitles not checked.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r15-mjK_zh85JEw-draft-1",
+          "prompt_fi": "Kuuntele video tai ainakin sen alku. Miksi lehmät viedään laitumelle? Kirjoita yksi tai kaksi syytä. Mainitse vain kuulemasi syyt.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": "The publisher lists the material as CC BY-SA 4.0 on aoe.fi/#/materiaali/2410; the YouTube copy is linked only.",
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-elava",
+        "content_hash": "sha256:01e60eff5aa19030013f0307ddbeffd8c97a134429aa0518bdf9100d98d26d46"
+      }
+    },
+    {
+      "id": "yt-r15-ikBl-heljlI",
+      "provider": "youtube",
+      "youtube_video_id": "ikBl-heljlI",
+      "watch_url": "https://www.youtube.com/watch?v=ikBl-heljlI",
+      "creator": "Syö hyvää",
+      "title": "Syö hyvää - Ateriarytmi",
+      "publication_date": null,
+      "cefr_estimate": "B1 (editorial task estimate, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "health",
+        "food"
+      ],
+      "product_fit_score_100": 80,
+      "why_useful": "A short talk about the rhythm of meals; fits the YKI theme of health and well-being. Title and channel checked with YouTube oEmbed; nobody has watched it here, voices and subtitles not checked.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r15-ikBl-heljlI-draft-1",
+          "prompt_fi": "Kuuntele video kerran. Mitä ateriarytmistä sanotaan? Kirjoita kaksi asiaa. Mainitse vain kuulemasi asiat.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": "No open licence found; linked only.",
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-elava",
+        "content_hash": "sha256:7d32d771cff21f700353acb8cba8d73bdb154b9debfd074b61bd6e92d2503cb4"
+      }
+    },
+    {
+      "id": "yt-r15-6C7FmBC0Xj8",
+      "provider": "youtube",
+      "youtube_video_id": "6C7FmBC0Xj8",
+      "watch_url": "https://www.youtube.com/watch?v=6C7FmBC0Xj8",
+      "creator": "Työturvallisuuskeskus",
+      "title": "Nosta viisaasti",
+      "publication_date": null,
+      "cefr_estimate": "B1 (editorial task estimate, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "work",
+        "health"
+      ],
+      "product_fit_score_100": 80,
+      "why_useful": "The Finnish centre for occupational safety on lifting at work: instructions a new worker really hears. Title and channel checked with YouTube oEmbed; nobody has watched it here, voices and subtitles not checked.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r15-6C7FmBC0Xj8-draft-1",
+          "prompt_fi": "Katso video kerran. Mitä nostamisesta neuvotaan? Kirjoita kaksi ohjetta käskymuodossa. Mainitse vain kuulemasi tai näkemäsi ohjeet.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": "No open licence found; linked only.",
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-elava",
+        "content_hash": "sha256:87c305697f0283390967e89ff22454289f8f89dcff57c4f3c08f5b13c12d68c4"
+      }
     }
   ],
-  "last_curated_update": "2026-12-20",
+  "last_curated_update": "2026-12-27",
   "priority_note_round2": "Practical multi-speaker A2-B1 audio-only dialogues, YKI email self-production, Finnish Flow two-person conversations and natural Puhekieli take precedence over passive long grammar videos. Guide YKI 2026 not authoritative 2027 format.",
   "round3_update": "8 added with publisher watch-page URLs; six/seven are publisher described A1-A2 slow scenario stories best used as bridging material, not substitute for B1+ naturally spoken exam prep. One authentic Kielibuusti working-life interview. All remain pending playback and S2 verification.",
   "round4_update": "Quality-gated +6 video URLs (44 total). B1/B2 explicit listening, 2 independent productive YKI-style lessons, native workplace coffee phrases, natural-speed KatChats and two news discussion examples; no generic A1/A2 video dumps. All checked against 38 unique previous IDs, no duplicate.",
@@ -7243,5 +7893,6 @@
   "round11_update": "20.12.2026 media round 3 (round 11 of this catalog): eleven link-only videos found by web search for the places with fewest missions (environment, housing, culture, health, society): sorting waste (an easy-Finnish channel, the Helsinki-region waste authority, a museum), housing (a learner podcast, a first-home advice video, a tenant video), midsummer, Friends' Day and Christmas, a plain-language doctor visit and Kela's plain-language rehabilitation video. Title and channel of each confirmed by YouTube oEmbed; nothing watched, no chapters or captions read; each became one ungraded mission. Four further candidates answered 401/403/404 on oEmbed and were left out.",
   "round12_update": "20.12.2026 media round 4 (round 12 of this catalog): six link-only videos found by web search for housing, family, society and environment (Takuusäätiö rental housing in Finnish, Espoo child-health-clinic visit, Kuopio daycare meals, two Ministry of Justice plain-language voting videos, an educational everyman's-rights video). Title and channel of each confirmed by YouTube oEmbed; nothing watched, no chapters or captions read; each became one ungraded mission. The Mari Nikonen interview's channel name was corrected to the one oEmbed returns.",
   "round13_update": "20.12.2026 (round 13, PR #215): four new link-only practical videos, title/channel checked by oEmbed; one creator-described chapter segment; playback, voice source and captions not verified.",
-  "round14_update": "23.12.2026 (round 14): two link-only videos of the Omnia course (aoe.fi 2525); title/channel checked by oEmbed; parts of one video follow the publisher's own question points. The six videos of the restaurant scenes are linked from learning/exercises/b1/listening/video-scenes-v1.json."
+  "round14_update": "23.12.2026 (round 14): two link-only videos of the Omnia course (aoe.fi 2525); title/channel checked by oEmbed; parts of one video follow the publisher's own question points. The six videos of the restaurant scenes are linked from learning/exercises/b1/listening/video-scenes-v1.json.",
+  "round15_update": "27.12.2026 (round 15): fourteen link-only videos where people talk about their own work and life: four entrepreneurs, an adult who changed profession, multilingual workplaces, a city as an employer, a care home, a daycare group, forest products, grazing, meals, lifting at work. Twelve belong to materials published on aoe.fi. Title and channel of each confirmed by YouTube oEmbed; nothing watched, no chapters or captions read; each became one ungraded mission."
 }

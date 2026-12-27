@@ -65,6 +65,14 @@ on:
       - assets/audio/human/yrittajan-matematiikka/**
       - assets/audio/human/oppimisen-pelot/**
       - assets/audio/human/puheterapeutin-tyo/**
+      - assets/audio/human/furman-taidot/**
+      - assets/audio/human/lammassaari-harrastus/**
+      - assets/audio/human/sinkkonen-lapset/**
+      - assets/audio/human/pesonen-matkailu/**
+      - assets/audio/human/peuhkuri-myynti/**
+      - assets/audio/human/pajari-ymparisto/**
+      - assets/audio/human/airaksinen-selkokieli/**
+      - assets/audio/human/jatkotoimenpiteet/**
       - learning/exercises/b1/audio-long/human-talk-v1.json
       - assets/audio/human/nopea-puhe/**
       - assets/audio/human/asenne/**
@@ -147,6 +155,14 @@ on:
       - assets/audio/human/yrittajan-matematiikka/**
       - assets/audio/human/oppimisen-pelot/**
       - assets/audio/human/puheterapeutin-tyo/**
+      - assets/audio/human/furman-taidot/**
+      - assets/audio/human/lammassaari-harrastus/**
+      - assets/audio/human/sinkkonen-lapset/**
+      - assets/audio/human/pesonen-matkailu/**
+      - assets/audio/human/peuhkuri-myynti/**
+      - assets/audio/human/pajari-ymparisto/**
+      - assets/audio/human/airaksinen-selkokieli/**
+      - assets/audio/human/jatkotoimenpiteet/**
       - learning/exercises/b1/audio-long/human-talk-v1.json
       - assets/audio/human/nopea-puhe/**
       - assets/audio/human/asenne/**

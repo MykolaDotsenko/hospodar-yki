@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-27",
+  "purpose": "Short passages of a lecture about travel and the environment, for LEARN listening (learning/exercises/b1/audio-long/human-talk-v1.json). Not an exam recording.",
+  "work": "Kestävän matkailun markkinointi ja myynti (video lecture)",
+  "speakers": "Juho Pesonen",
+  "publisher": "Juho Pesonen, Itä-Suomen yliopisto",
+  "source_page": "https://aoe.fi/#/materiaali/5297",
+  "source_files": [
+    {
+      "file": "https://aoe.fi/api/v1/download/file/kestavanmatkailunmarkkinointijamyynti-1763296377604.mp4",
+      "sha256": "cf61e6fbfc0b51ca494a5c8d33a7b8b4577e2641c1c18266c44f7f3f40b17ad6",
+      "bytes": 698966869
+    }
+  ],
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "speaker_note": "One speaker, who says the name and the university in the recording.",
+  "changes": "The passages are cut out of the publisher's recording, mixed to one channel, brought to one loudness with a 40 ms fade at each end and saved as MP3 (96 kb/s). The captions are new: the words come from three independent speech recognisers, and each word was scored against the sound. Fillers (niinku, tota), repetitions and false starts are left out; colloquial forms are kept as they are said. The passages and the captions are shared under the same licence, CC BY 4.0.",
+  "about_uk": "подорожі й довкілля",
+  "voice_uk": "лекція, чітка мова, звичайний темп",
+  "credit_uk": "Розповідає Juho Pesonen (Itä-Suomen yliopisto). Уривок із відеолекції «Kestävän matkailun markkinointi ja myynti»",
+  "captions_note_uk": "Видавець не дав тексту розмови. Його склали з трьох програм розпізнавання, а кожне слово автоматично звірили зі звуком; на слух текст ніхто не звіряв. Розмовні форми залишено, а повтори й слова-заповнювачі (niinku, tota) пропущено.",
+  "checked_by_ear": false,
+  "total_seconds": 117.92,
+  "total_bytes": 1416075,
+  "items": [
+    {
+      "id": "kuusi-selitysta",
+      "title_fi": "Kuusi selitystä",
+      "path": "assets/audio/human/pesonen-matkailu/kuusi-selitysta.mp3",
+      "captions_path": "assets/audio/human/pesonen-matkailu/kuusi-selitysta.fi.vtt",
+      "start_seconds": 1105.76,
+      "end_seconds": 1146.2,
+      "duration_seconds": 40.49,
+      "gain_db": 11.1,
+      "bytes": 486236,
+      "sha256": "21b9cdce15b1ed5d68648d261ef59cefe22294ca44192301548e2ab7d7911d1c"
+    },
+    {
+      "id": "loma-on-eri-asia",
+      "title_fi": "Kaksi selitystä lisää",
+      "path": "assets/audio/human/pesonen-matkailu/loma-on-eri-asia.mp3",
+      "captions_path": "assets/audio/human/pesonen-matkailu/loma-on-eri-asia.fi.vtt",
+      "start_seconds": 1147.4,
+      "end_seconds": 1185.78,
+      "duration_seconds": 38.43,
+      "gain_db": 11.0,
+      "bytes": 461471,
+      "sha256": "10ef9d0768272e4f704ff04af881bad8a900fa0d0b6ee06a322141a5779780a2"
+    },
+    {
+      "id": "hullu-idea",
+      "title_fi": "Hullu idea?",
+      "path": "assets/audio/human/pesonen-matkailu/hullu-idea.mp3",
+      "captions_path": "assets/audio/human/pesonen-matkailu/hullu-idea.fi.vtt",
+      "start_seconds": 832.04,
+      "end_seconds": 871.0,
+      "duration_seconds": 39.0,
+      "gain_db": 11.4,
+      "bytes": 468368,
+      "sha256": "1ca9ed109bd957690f379d4ab8423662a4cf4ddb13079d9e26d01beacfd39cb8"
+    }
+  ]
+}

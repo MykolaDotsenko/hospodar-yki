@@ -106,4 +106,19 @@ export const EXTERNAL_MISSION_PLACE: Readonly<Record<string, PlaceId | null>> = 
   // 23.12.2026: videos of the Omnia course (aoe.fi 2525)
   "ytm-haastattelun-loppuosa": "work",
   "ytm-miksi-opiskella-suomea": "identity",
+  // 27.12.2026: people about their own work and life (aoe.fi 6134, 405, 355, 5514, 2284, 2410, 4387) and two short advice videos
+  "ytm-yrittaja-seikkailu": "work",            // an entrepreneur's story
+  "ytm-yrittaja-langat": "culture",            // handicraft as a hobby and a business
+  "ytm-yrittaja-majatalo": "travel",           // a bed and breakfast
+  "ytm-uusi-elama-tavaroille": "environment",  // handicraft from recycled things
+  "ytm-alanvaihtaja": "work",                  // a new profession as an adult
+  "ytm-puhelin-tyopaikalla": "work",           // phone calls at work
+  "ytm-yhteiso-ja-kieli": "society",           // a community supports language learning
+  "ytm-helsinki-tyopaikkana": "work",          // a city as an employer
+  "ytm-kotona-hoivakodissa": "health",         // life in a care home
+  "ytm-tyo-paivakodissa": "identity",          // family life: the youngest group of a daycare
+  "ytm-metsan-antimet": "environment",         // what a forest gives besides wood
+  "ytm-lehmat-laitumella": "environment",      // grazing: animals, food, landscape
+  "ytm-ateriarytmi": "health",                 // when and how often to eat
+  "ytm-nosta-viisaasti": "work",               // lifting at work
 });

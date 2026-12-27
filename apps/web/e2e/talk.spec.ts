@@ -84,13 +84,49 @@ test("another recording: who speaks and about what stays above the player until 
   await expect(page.getByTestId("scene")).toHaveCount(0);
 });
 
-test("seven recordings: a passage from a new recording opens from its level, names its people and licence, and asks before it shows any text", async ({ page }) => {
+test("fifteen recordings: a passage from a new recording opens from its level, names its people and licence, and asks before it shows any text", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 720 });
   await openTalk(page, "B2.1", /^Ensimmäinen työntekijä/);
   await expect(page.getByTestId("scene")).toBeVisible();
   await expect(page.getByText(/Marja Vartiainen/)).toBeVisible();
   await expect(page.getByText(/CC BY-SA 4\.0/)).toBeVisible();
   await expect(page.locator(".transcript, .line-now, audio track")).toHaveCount(0);
+  expect(await serious(page)).toEqual([]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});
+
+test("a talk said almost as it is written (evidence-guided-listening): the text comes after the answers as always, and no empty list of spoken forms stands under it", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  await openTalk(page, "B2.1", /^Herkkä Itämeri/);
+  await expect(page.getByText(/Liisa Pajari/)).toBeVisible();
+  await expect(page.getByText(/CC BY 4\.0/)).toBeVisible();
+  await expect(page.locator(".transcript, .line-now, audio track")).toHaveCount(0);
+  await page.locator("audio").evaluate(a => a.dispatchEvent(new Event("playing")));
+  await page.getByRole("button", { name: "До питань" }).click();
+  await answerLessonQuestions(page, 3);
+  await page.getByRole("button", { name: /Послухати ще раз із текстом і субтитрами/ }).click();
+  await expect(page.getByTestId("answer-places").locator("mark")).toHaveCount(3);
+  await expect(page.getByTestId("captions-note")).toContainText("на слух текст ніхто не звіряв");
+  await expect(page.getByTestId("spoken-forms")).toHaveCount(0);
+  expect(await serious(page)).toEqual([]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});
+
+test("a level with many passages folds them theme by theme (UIO-01): the first three come from different themes, a theme is found without scrolling through all", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  await page.goto("./");
+  await openTile(page, "nav-listening");
+  const level = page.getByTestId("talks-B1+");
+  await level.evaluate(d => { (d as HTMLDetailsElement).open = true; });
+  await expect(level.locator(":scope > ul > li")).toHaveCount(3);
+  const travel = page.getByTestId("talks-B2.1");
+  await travel.evaluate(d => { (d as HTMLDetailsElement).open = true; });
+  await expect(level.locator(":scope > details").first()).not.toHaveAttribute("open");
+  const total = await level.locator("li").count();
+  expect(total).toBe(54);                                                                            // every passage is in the list once
+  expect(new Set(await level.locator("li button").evaluateAll(b => b.map(x => x.getAttribute("data-opens")))).size).toBe(total);
+  await travel.locator("summary", { hasText: "Подорожі й транспорт" }).click();
+  await expect(travel.getByRole("list", { name: /Подорожі й транспорт/ }).getByRole("button").first()).toBeVisible();
   expect(await serious(page)).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 });

@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-27",
+  "purpose": "Short passages of a video lecture about the environment, for LEARN listening (learning/exercises/b1/audio-long/human-talk-v1.json). Not an exam recording.",
+  "work": "Ilmaston muutos yleisenä ilmiönä ja Suomen erityispiirteet (video lecture)",
+  "speakers": "Liisa Pajari",
+  "publisher": "Taitotalo, AEL-Amiedu Oy",
+  "source_page": "https://aoe.fi/#/materiaali/4066",
+  "source_files": [
+    {
+      "file": "https://aoe.fi/api/v1/download/file/pikeilmiot-1725601533492.mp4",
+      "sha256": "82eacdcb9fdc3b113781092566531984cc38fd8d811aac152d3e68dd4fa2f521",
+      "bytes": 1258652090
+    }
+  ],
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "speaker_note": "One speaker, who says the name in the recording. The talk sounds prepared: almost no spoken forms.",
+  "changes": "The passages are cut out of the publisher's recording, mixed to one channel, brought to one loudness with a 40 ms fade at each end and saved as MP3 (96 kb/s). The captions are new: the words come from three independent speech recognisers, and each word was scored against the sound. Fillers (niinku, tota), repetitions and false starts are left out; colloquial forms are kept as they are said. The passages and the captions are shared under the same licence, CC BY 4.0.",
+  "about_uk": "природа й довкілля",
+  "voice_uk": "підготовлена лекція, чітка літературна мова",
+  "credit_uk": "Розповідає Liisa Pajari. Уривок із відеолекції про довкілля, Taitotalo",
+  "captions_note_uk": "Видавець не дав тексту розмови. Його склали з трьох програм розпізнавання, а кожне слово автоматично звірили зі звуком; на слух текст ніхто не звіряв. Розмовні форми залишено, а повтори й слова-заповнювачі (niinku, tota) пропущено.",
+  "checked_by_ear": false,
+  "total_seconds": 99.22,
+  "total_bytes": 1191630,
+  "items": [
+    {
+      "id": "itameri-on-herkka",
+      "title_fi": "Herkkä Itämeri",
+      "path": "assets/audio/human/pajari-ymparisto/itameri-on-herkka.mp3",
+      "captions_path": "assets/audio/human/pajari-ymparisto/itameri-on-herkka.fi.vtt",
+      "start_seconds": 300.96,
+      "end_seconds": 334.44,
+      "duration_seconds": 33.52,
+      "gain_db": 4.2,
+      "bytes": 402539,
+      "sha256": "523a5c6eaec27014adbeba5349e543f6bfe91d7c2f7ec25cfdfa611281e084ab"
+    },
+    {
+      "id": "viimeinen-pisara",
+      "title_fi": "Viimeinen pisara",
+      "path": "assets/audio/human/pajari-ymparisto/viimeinen-pisara.mp3",
+      "captions_path": "assets/audio/human/pajari-ymparisto/viimeinen-pisara.fi.vtt",
+      "start_seconds": 494.92,
+      "end_seconds": 528.28,
+      "duration_seconds": 33.41,
+      "gain_db": 4.6,
+      "bytes": 401285,
+      "sha256": "a4e0a8f4e88ea6e68cd03f2b3cdf06d5bc06eaf9dc506afc388729ac1ae02923"
+    },
+    {
+      "id": "puun-poltto",
+      "title_fi": "Ilma kaupungissa",
+      "path": "assets/audio/human/pajari-ymparisto/puun-poltto.mp3",
+      "captions_path": "assets/audio/human/pajari-ymparisto/puun-poltto.fi.vtt",
+      "start_seconds": 555.84,
+      "end_seconds": 588.1,
+      "duration_seconds": 32.29,
+      "gain_db": 5.1,
+      "bytes": 387806,
+      "sha256": "30541504c984226699fd1eecdb24089b0fb405b7567fb5af906600082b393d00"
+    }
+  ]
+}

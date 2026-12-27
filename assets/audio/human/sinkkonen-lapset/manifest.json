@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-27",
+  "purpose": "Short passages of a video talk about children and the adults who lead their hobbies, for LEARN listening (learning/exercises/b1/audio-long/human-talk-v1.json). Not an exam recording.",
+  "work": "Harrastuksen ohjaaja lapsen ja nuoren kiintymyskohteena (video)",
+  "speakers": "Jari Sinkkonen",
+  "publisher": "Taideyliopiston Avoin kampus, Suomen taide- ja kulttuurikasvatuksen observatorio",
+  "source_page": "https://aoe.fi/#/materiaali/2462",
+  "source_files": [
+    {
+      "file": "https://aoe.fi/api/v1/download/file/ptpljnhjarisinkkonen1920x1080master6mbps-1713163806199.mp4",
+      "sha256": "ebd15c4720825d045212edaaeda3c66f48955b32e50c154c34aa6dc7bd1b9b0e",
+      "bytes": 537605525
+    }
+  ],
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "speaker_note": "The publisher's page names many people for the whole material; the speaker is named in the title of this video. The talk sounds prepared: almost no spoken forms.",
+  "changes": "The passages are cut out of the publisher's recording, mixed to one channel, brought to one loudness with a 40 ms fade at each end and saved as MP3 (96 kb/s). The captions are new: the words come from three independent speech recognisers, and each word was scored against the sound. Fillers (niinku, tota), repetitions and false starts are left out; colloquial forms are kept as they are said. The passages and the captions are shared under the same licence, CC BY 4.0.",
+  "about_uk": "діти й дорослі, які ведуть гуртки",
+  "voice_uk": "підготовлена розповідь, чітка літературна мова",
+  "credit_uk": "Розповідає Jari Sinkkonen. Уривок із відео для керівників дитячих гуртків, Taideyliopiston Avoin kampus",
+  "captions_note_uk": "Видавець не дав тексту розмови. Його склали з трьох програм розпізнавання, а кожне слово автоматично звірили зі звуком; на слух текст ніхто не звіряв. Розмовні форми залишено, а повтори й слова-заповнювачі (niinku, tota) пропущено.",
+  "checked_by_ear": false,
+  "total_seconds": 86.36,
+  "total_bytes": 1037045,
+  "items": [
+    {
+      "id": "lapsi-pelikentalla",
+      "title_fi": "Lapsi pelikentällä",
+      "path": "assets/audio/human/sinkkonen-lapset/lapsi-pelikentalla.mp3",
+      "captions_path": "assets/audio/human/sinkkonen-lapset/lapsi-pelikentalla.fi.vtt",
+      "start_seconds": 241.9,
+      "end_seconds": 289.74,
+      "duration_seconds": 47.88,
+      "gain_db": -1.0,
+      "bytes": 574947,
+      "sha256": "14843f5ee4efb3e78175da9cc391c522d1608553ac05a8079d803e6534c3779b"
+    },
+    {
+      "id": "opettaja-jonka-muistaa",
+      "title_fi": "Soittotunnilla",
+      "path": "assets/audio/human/sinkkonen-lapset/opettaja-jonka-muistaa.mp3",
+      "captions_path": "assets/audio/human/sinkkonen-lapset/opettaja-jonka-muistaa.fi.vtt",
+      "start_seconds": 315.5,
+      "end_seconds": 353.94,
+      "duration_seconds": 38.48,
+      "gain_db": -0.3,
+      "bytes": 462098,
+      "sha256": "abb2fb9f1e9525f455a344efb69b1bcd130d6372ea53f88e1d780b26374b41c8"
+    }
+  ]
+}
