@@ -72,8 +72,7 @@ export const CUE_READ_AGAINST: Readonly<Record<string, readonly string[]>> = Obj
 });
 
 /**
- * One worked example of each form on another word (LE-03: example → question → own): shown only while no task of the form has
- * come out at the first try. `base` is the dictionary form, the brackets mark what became of it. No word of an example is asked
+ * One worked example of each form on another word: shown with the question after every miss (DEC-08). `base` is the dictionary form, the brackets mark what became of it. No word of an example is asked
  * for in the bank, so it never gives a key away.
  */
 export interface RepairExample { base: string; fi: string; uk: string }

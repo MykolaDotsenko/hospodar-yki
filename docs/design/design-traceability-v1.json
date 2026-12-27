@@ -1,6 +1,6 @@
 {
   "schema": "hospodar-design-traceability-v1",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "purpose": "Every design/UX requirement from the canonical spec and research has an honest implementation status; ENFORCED and PARTIAL entries point to tests that exist. Checked by scripts/validate_design_traceability.py. Status describes the product, not a learning effect.",
   "sources": [
     "docs/15-two-modes-skill-scopes.md",
@@ -1322,33 +1322,26 @@
       "id": "SENS-06",
       "source": "research/design/18-multisensory-learning-interface-evidence-2026-10.md",
       "summary": "Meaning-first feedback → small grammar highlight → fading",
-      "status": "ENFORCED",
+      "status": "PARTIAL",
       "evidence": [
         {
           "file": "apps/web/e2e/focus.spec.ts",
           "contains": "focus budget and orientation hold on every mission step"
         },
         {
-          "file": "packages/domain/test/help-level.test.ts",
-          "contains": "example → question → own: nothing right yet, something right, the form known and three in a row"
-        },
-        {
-          "file": "packages/domain/test/help-level.test.ts",
-          "contains": "the help comes back with a miss, and fades again only after three more"
-        },
-        {
-          "file": "apps/web/e2e/fading-help.spec.ts",
-          "contains": "fading help: with nothing right yet a miss brings a question and a worked example on another word"
-        },
-        {
-          "file": "apps/web/e2e/fading-help.spec.ts",
-          "contains": "fading help: when the last ones came out alone there is no help at first; one tap brings the question, and the new situation after it has none"
-        },
-        {
           "file": "apps/web/src/content/repairCues.test.ts",
-          "contains": "every form has one worked example on a word the bank never asks for, so it gives no key away (LE-03)"
+          "contains": "every form has one worked example on a word the bank never asks for, so it gives no key away"
+        },
+        {
+          "file": "apps/web/e2e/repair-help.spec.ts",
+          "contains": "help after a miss ${who}: a question and a worked example on another word, never the key; the new situation has none"
+        },
+        {
+          "file": "apps/web/e2e/repair-help.spec.ts",
+          "contains": "also when the last ones all came out at the first try"
         }
-      ]
+      ],
+      "gap": "Feedback starts from the meaning, then shows the form. The cue does not fade over repetitions and is not planned to: owner decision DEC-08."
     },
     {
       "id": "SENS-07",
@@ -8287,23 +8280,15 @@
           "contains": "IV-REQ-07 writing clinic: own draft first → spot issues → model after attempt → rewrite diff → new task without model, all ungraded"
         },
         {
-          "file": "packages/domain/test/help-level.test.ts",
-          "contains": "example → question → own: nothing right yet, something right, the form known and three in a row"
+          "file": "apps/web/e2e/repair-help.spec.ts",
+          "contains": "help after a miss ${who}: a question and a worked example on another word, never the key; the new situation has none"
         },
         {
-          "file": "packages/domain/test/help-level.test.ts",
-          "contains": "the help comes back with a miss, and fades again only after three more"
-        },
-        {
-          "file": "apps/web/e2e/fading-help.spec.ts",
-          "contains": "fading help: with nothing right yet a miss brings a question and a worked example on another word"
-        },
-        {
-          "file": "apps/web/e2e/fading-help.spec.ts",
-          "contains": "fading help: when the last ones came out alone there is no help at first; one tap brings the question, and the new situation after it has none"
+          "file": "apps/web/e2e/repair-help.spec.ts",
+          "contains": "also when the last ones all came out at the first try"
         }
       ],
-      "gap": "In the grammar missions the help after a miss fades by the learner's own first answers: worked example → question → own try with the question a tap away; a miss brings it back. Listening, reading, writing and speaking tasks give the same help every time."
+      "gap": "The own first try, the help after a miss and the new situation without help are built. The help itself does not get weaker with repetitions and is not planned to: owner decision DEC-08."
     },
     {
       "id": "LE-04",
@@ -11568,7 +11553,7 @@
       "id": "AC-49",
       "source": "docs/15-two-modes-skill-scopes.md",
       "summary": "Different help levels for novice/advanced without changing goals; help gone in transfer",
-      "status": "ENFORCED",
+      "status": "PARTIAL",
       "evidence": [
         {
           "file": "apps/web/e2e/picture-mission.spec.ts",
@@ -11579,22 +11564,15 @@
           "contains": "spot → issues reports found/missed by sentence, then the model; model hidden again in transfer"
         },
         {
-          "file": "packages/domain/test/help-level.test.ts",
-          "contains": "example → question → own: nothing right yet, something right, the form known and three in a row"
+          "file": "apps/web/e2e/repair-help.spec.ts",
+          "contains": "help after a miss ${who}: a question and a worked example on another word, never the key; the new situation has none"
         },
         {
-          "file": "packages/domain/test/help-level.test.ts",
-          "contains": "the help comes back with a miss, and fades again only after three more"
-        },
-        {
-          "file": "apps/web/e2e/fading-help.spec.ts",
-          "contains": "fading help: with nothing right yet a miss brings a question and a worked example on another word"
-        },
-        {
-          "file": "apps/web/e2e/fading-help.spec.ts",
-          "contains": "fading help: when the last ones came out alone there is no help at first; one tap brings the question, and the new situation after it has none"
+          "file": "apps/web/e2e/repair-help.spec.ts",
+          "contains": "also when the last ones all came out at the first try"
         }
-      ]
+      ],
+      "gap": "The help is gone in the new situation. There are no weaker help levels for an advanced learner, by owner decision DEC-08: everybody gets the whole help after a miss."
     },
     {
       "id": "AC-50",
@@ -16455,6 +16433,24 @@
       "decided": "Від фінських оцінювачів і від записів носіїв на замовлення застосунок відмовляється повністю: вони не є вимогою, умовою випуску чи пунктом черги. Завдання з ними доробляються кодом на відкритих ліцензованих записах і синтетичному голосі, який так і названо. Письмо й мовлення лишаються без рівня; порівняльні чи вимірювані обіцянки не даються.",
       "decided_on": "2026-12-25",
       "decided_by": "product owner (in chat, 25.12.2026)"
+    },
+    {
+      "id": "DEC-08",
+      "question": "Чи слабшає підказка після помилки, коли учень уже відповідає правильно",
+      "options": [
+        "слабшає: приклад → запитання → нічого, доки не попросиш (LE-03, SENS-06, AC-49)",
+        "не слабшає: після кожної помилки запитання й приклад на іншому слові"
+      ],
+      "recommendation": "було запропоновано слабшання; власник обрав повну підказку, бо добре запам'ятовує через підказки",
+      "status": "DECIDED",
+      "affects": [
+        "LE-03",
+        "SENS-06",
+        "AC-49"
+      ],
+      "decided": "Підказка після помилки завжди повна, в усіх частинах навчання й підготовки до YKI. Без змін: спершу власна відповідь, ключ після неї, нова ситуація й відкладена перевірка без підказки, у симуляції підказок немає.",
+      "decided_on": "2026-12-27",
+      "decided_by": "product owner (in chat, 27.12.2026)"
     }
   ],
   "method_registry": "research/pedagogy/learning-methods-v1.json",
@@ -17299,10 +17295,6 @@
           "contains": "the missed questions come once more with the scheme of the text and without a key, then the keys, then an own retelling (yki-constructive-alignment, prompted-self-repair, LE-01)"
         },
         {
-          "file": "apps/web/e2e/fading-help.spec.ts",
-          "contains": "fading help: when the last ones came out alone there is no help at first; one tap brings the question, and the new situation after it has none"
-        },
-        {
           "file": "packages/domain/test/grammar-path.test.ts",
           "contains": "what a wrong answer says: a listed slip, only the dots, the dictionary form, or nothing named; never the key"
         },
@@ -17313,6 +17305,14 @@
         {
           "file": "apps/web/e2e/games.spec.ts",
           "contains": "games: the courier walks by the learner's own words, asks back in Finnish, and what was not done stays in the field to be mended (task-based, prompted-self-repair)"
+        },
+        {
+          "file": "apps/web/e2e/repair-help.spec.ts",
+          "contains": "help after a miss ${who}: a question and a worked example on another word, never the key; the new situation has none"
+        },
+        {
+          "file": "apps/web/e2e/repair-help.spec.ts",
+          "contains": "also when the last ones all came out at the first try"
         }
       ]
     },

@@ -45,7 +45,7 @@ describe("R03 / COG-05 contextual repair prompts", () => {
     expect(repairQuestionFor("rektio_elatiivi")).toMatch(/вираз/u);                   // «Kiitos ___ (apu)!» depends on a noun
     expect(repairQuestionFor("plural")).toMatch(/якщо є прикметник/u);                // «Lapset menevät …» has no adjective
   });
-  it("every form has one worked example on a word the bank never asks for, so it gives no key away (LE-03)", () => {
+  it("every form has one worked example on a word the bank never asks for, so it gives no key away", () => {
     const words = (t: string) => t.toLocaleLowerCase("fi-FI").match(/\p{L}+/gu) ?? [], keys = new Set(exercises.flatMap(t => words(t.answer_fi)).filter(w => w.length > 3));
     const bases = new Set(exercises.flatMap(t => words(/\(([^),]+)/.exec(t.prompt_fi)?.[1] ?? "")));
     for (const tag of coveredRepairTags()) {
