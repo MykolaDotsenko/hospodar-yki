@@ -7,7 +7,7 @@ const notes = (q: string) => readQuestion(q).notes.map(n => `${n.said} → ${n.b
 describe("«Знайди людину»: the people and the descriptions (evidence-guided-listening, SENS-09)", () => {
   it("whatever the seed: twelve different people, and a description fits exactly one of them and needs each of its sentences", () => {
     for (let seed = 1; seed <= 90; seed++) {
-      const faces = makeFaces(seed), size = 1 + seed % 3, g = openFaces(makeFaceTask("find", seed, size));
+      const faces = makeFaces(seed), size = 1 + seed % 2, g = openFaces(makeFaceTask("find", seed, size));
       expect(faces.map(f => f.name)).toEqual([...FACE_NAMES]);
       expect(new Set(faces.map(f => Object.keys(TRAITS).filter(id => hasTrait(f, id)).join())).size).toBe(12);
       expect(facesLeft(g.faces, g.says).map(f => f.name), `seed ${seed}`).toEqual([g.target]);
@@ -15,6 +15,11 @@ describe("«Знайди людину»: the people and the descriptions (eviden
       expect(g.says.filter(s => !s.yes)).toHaveLength(1);
       expect(openFaces(makeFaceTask("find", seed, size))).toEqual(g);
     }
+  });
+  it("a new game always opens and says as many sentences as its row promises, also where a board has nobody two sentences describe", () => {
+    const stuck = { ...makeFaceTask("ask", 135, 1), kind: "find" } as const;                   // the search for this board never ended before
+    expect(facesLeft(openFaces(stuck).faces, openFaces(stuck).says)).toHaveLength(1);
+    for (const size of [1, 2]) for (let seed = 1; seed <= 300; seed++) expect(openFaces(makeFaceTask("find", seed * 7919, size)).says, `seed ${seed}, size ${size}`).toHaveLength(size + 1);
   });
   it("every trait has its two sentences: having something in nominative, not having it in partitive", () => {
     const lines = faceLines().map(l => l.fi);

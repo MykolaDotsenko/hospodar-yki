@@ -91,18 +91,31 @@ export interface FaceSay { trait: string; yes: boolean }
 export interface FaceTask { id: string; level: string; kind: "find" | "ask"; title_uk: string; seed: number; size: number }
 export interface FaceGame { task: FaceTask; faces: Face[]; target: string; says: FaceSay[] }
 export const facesLeft = (faces: readonly Face[], says: readonly FaceSay[]): Face[] => faces.filter(f => says.every(s => hasTrait(f, s.trait) === s.yes));
-/** The people, the one who is meant, and — by ear — `size` + 1 sentences that fit nobody else, each of them needed. */
-export function openFaces(task: FaceTask): FaceGame {
-  const faces = makeFaces(task.seed), next = seeded(task.seed * 7 + 3), target = faces[Math.floor(next() * faces.length)]!;
-  if (task.kind === "ask") return { task, faces, target: target.name, says: [] };
-  for (let turn = 0; ; turn++) {
-    const count = Math.max(2, task.size + 1 - Math.floor(turn / 4000));
+/** `size` + 1 sentences that fit nobody else, each of them needed; fewer where so many do not exist; `null` where even two do not. The search always ends. */
+function describe(faces: readonly Face[], target: Face, next: () => number, size: number): FaceSay[] | null {
+  for (let turn = 0; turn < 4000 * Math.max(1, size); turn++) {
+    const count = Math.max(2, size + 1 - Math.floor(turn / 4000));
     const ids = mixed(Object.keys(TRAITS), next).filter(id => hasTrait(target, id)).slice(0, count - 1), not = mixed(Object.keys(TRAITS), next).find(id => !hasTrait(target, id) && !(target.hair === null && id.startsWith("hair:")) && !(id === "kalju" && ids.some(x => x.startsWith("hair:"))))!;
     const says = [...ids.map(trait => ({ trait, yes: true })), { trait: not, yes: false }];
-    if (facesLeft(faces, says).length === 1 && says.every((_, i) => facesLeft(faces, says.filter((__, k) => k !== i)).length > 1)) return { task, faces, target: target.name, says };
+    if (facesLeft(faces, says).length === 1 && says.every((_, i) => facesLeft(faces, says.filter((__, k) => k !== i)).length > 1)) return says;
+  }
+  return null;
+}
+/** The people, the one who is meant, and — by ear — what is said about them. About one board in a hundred has nobody two sentences describe: the next board is taken. */
+export function openFaces(task: FaceTask): FaceGame {
+  for (let board = task.seed; ; board++) {
+    const faces = makeFaces(board), next = seeded(board * 7 + 3), target = faces[Math.floor(next() * faces.length)]!;
+    if (task.kind === "ask") return { task, faces, target: target.name, says: [] };
+    const says = describe(faces, target, next, task.size);
+    if (says) return { task, faces, target: target.name, says };
   }
 }
-export const makeFaceTask = (kind: "find" | "ask", seed: number, size: number): FaceTask => ({ id: `gf-new-${kind}`, level: "A2.1", kind, title_uk: "", seed, size });
+/** A new task keeps its promise of `size` + 1 sentences, two or three: the first board from the seed on that has them (at most 60 are tried). Four needed sentences exist on about three boards in a hundred, so they are not offered. */
+export function makeFaceTask(kind: "find" | "ask", seed: number, wanted: number): FaceTask {
+  const size = Math.max(1, Math.min(2, wanted)), at = (k: number): FaceTask => ({ id: `gf-new-${kind}`, level: "A2.1", kind, title_uk: "", seed: seed + k, size });
+  if (kind === "find") for (let k = 0; k < 60; k++) if (openFaces(at(k)).says.length === size + 1) return at(k);
+  return at(0);
+}
 
 /* ---- a question ---- */
 

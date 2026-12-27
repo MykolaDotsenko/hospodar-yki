@@ -295,7 +295,7 @@ type Kind = "find" | "ask" | "order" | "follow" | "guide" | "put" | "tell" | "pu
 interface Row { id: string; level: string; title: ReactNode; kind: Kind }
 interface Group { kind: Kind; title: string; about: string; rows: Row[]; fresh?: { id: string; label: string; sizes: readonly [number, string][] } }
 const SIZES = [[1, "коротка"], [2, "середня"], [3, "довга"]] as const, COUNTS = [[3, "три речі"], [4, "чотири речі"], [5, "п'ять речей"]] as const;
-const CLUES = [[1, "дві ознаки"], [2, "три ознаки"], [3, "чотири ознаки"]] as const, ORDERS = [[1, "два замовлення"], [2, "три замовлення"], [3, "чотири замовлення"], [4, "п'ять замовлень"]] as const;
+const CLUES = [[1, "дві ознаки"], [2, "три ознаки"]] as const, ORDERS = [[1, "два замовлення"], [2, "три замовлення"], [3, "чотири замовлення"], [4, "п'ять замовлень"]] as const;
 const groups: readonly Group[] = [
   { kind: "ask", title: "Знайди людину: питай", about: "Питаєш фінською, а люди, яких відповідь не стосується, відпадають.", rows: faceTasks.filter(t => t.kind === "ask").map(t => ({ id: t.id, level: t.level, title: t.title_uk, kind: "ask" })), ...(newFaces ? { fresh: { id: "gf-new-ask", label: "Нові люди", sizes: [[2, "дванадцятеро"]] } } : {}) },
   { kind: "find", title: "Знайди людину: слухай", about: "Слухаєш опис і знаходиш, про кого мова.", rows: faceTasks.filter(t => t.kind === "find").map(t => ({ id: t.id, level: t.level, title: t.title_uk, kind: "find" })), ...(newFaces ? { fresh: { id: "gf-new-find", label: "Нові люди", sizes: CLUES } } : {}) },
@@ -314,9 +314,9 @@ const allRows = groups.flatMap(g => g.rows), isNew = (id: string) => id.includes
 /** One task by its id: from the list, for the reviewer's walk and from an unfinished lesson. */
 export function OneGame({ id, seed = null, size = 2, back, ...play }: Play & { id: string; back?: ToldReturn<ToldWord> | null }) {
   const [made] = useState(() => /^g[cr]-new-/.test(id) && seed !== null ? id === "gc-new-follow" || id === "gc-new-guide" ? { trip: makeTrip(id === "gc-new-follow" ? "follow" : "guide", seed, Math.min(3, size) as 1 | 2 | 3) } : { task: makeRoom(id === "gr-new-put" ? "put" : "tell", seed, Math.max(3, size) as 3 | 4 | 5) } : null);
+  const [face] = useState(() => id.startsWith("gf-") ? isNew(id) ? seed === null ? null : makeFaceTask(id === "gf-new-find" ? "find" : "ask", seed, size) : faceTasks.find(t => t.id === id) : null);
   const all = { ...play, seed, size };
   if (back) return <ToldBackGame back={back} {...all} />;
-  const face = id.startsWith("gf-") ? isNew(id) ? seed === null ? null : makeFaceTask(id === "gf-new-find" ? "find" : "ask", seed, size) : faceTasks.find(t => t.id === id) : null;
   if (face) return face.kind === "find" ? <FindGame task={face} {...all} /> : <AskGame task={face} {...all} />;
   const order = id.startsWith("gk-") ? isNew(id) ? seed === null ? null : makeCafe(seed, size) : cafeTasks.find(t => t.id === id) : null;
   if (order) return <CafeGame task={order} {...all} />;
