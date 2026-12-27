@@ -332,7 +332,7 @@ test("speaking in a run found again after its last answer: the saved answer is n
   await page.getByTestId("section-exam").click();
   await expect(talk(page)).toHaveAttribute("data-phase", "idle");
   await press(page, "Jatka osaa");
-  await expect(talk(page)).toHaveAttribute("data-phase", "name");
+  await until(page, phase(page, "name"), 1000);                                                    // the voice says so first: on a slow device it is cut only after five and a half seconds
   await expect(page.getByTestId("talk-status")).toContainText("Sano vielä etunimesi ja sukunimesi.");
   await until(page, phase(page, "over"), 1000);                                                    // the time for the name ends once, also on a slow device
   expect(await page.evaluate(() => { const w = window as unknown as { mics: number; takes: number }; return [w.mics, w.takes]; })).toEqual([0, 0]);   // no microphone and no second take
