@@ -40,8 +40,17 @@ export const spokenSeconds = (item: SpokenTask): number => {
  * The run keeps the two moments and their length; nothing is recorded then.
  */
 export const NAME_SECONDS = 10;
-/** Before the first line of a conversation the learner reads its situation. The practice test gives such a moment; its length here is this app's own. */
-export const TALK_READ_SECONDS = 20;
+/**
+ * Before the preparation time of a telling or an opinion the practice test gives some twenty seconds to look at the task, and
+ * before a conversation some thirty and some forty-five (its pauses measured, research/yki/29). A situation has its own reading time above.
+ */
+export const TASK_READ_SECONDS = 20;
+export const TALK_READ_SECONDS = 40;
+/**
+ * «The next page is opened at the sound signal with one click» (what the practice test says about the real one). After this
+ * many seconds the part goes on, whether the page has been opened or not; the length is this app's own.
+ */
+export const PAGE_SECONDS = 5;
 
 export interface SpeakingWindows { prepSeconds: number; responseSeconds: number; source: "practice" | "profile" }
 export type SpeakingPhase = "prep" | "respond" | "over";

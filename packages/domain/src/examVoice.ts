@@ -19,8 +19,9 @@ export const RUN_CUES = {
   "answer-one": "Vastaa kysymykseen.", "answer-many": "Vastaa kysymyksiin.", "part-1": "Osa yksi.", "part-2": "Osa kaksi.", "part-3": "Osa kolme.",
   // speaking
   "name-start": "Sano sukunimesi ja etunimesi.", "name-end": "Sano vielä etunimesi ja sukunimesi.", "task-1": "Tehtävä yksi.", "task-2": "Tehtävä kaksi.", "task-3": "Tehtävä kolme.", "task-4": "Tehtävä neljä.",
-  prepare: "Valmisteluaika alkaa.", "prepare-over": "Valmisteluaika päättyi. Puhu merkkiäänen jälkeen.",
+  "read-task": "Lue ensin tehtävä.", prepare: "Valmisteluaika alkaa.", "prepare-over": "Valmisteluaika päättyi. Puhu merkkiäänen jälkeen.",
   "read-talk": "Lue tilanne. Keskustelu alkaa kohta.", talk: "Keskustelu alkaa.", "read-situation": "Lue tilanne.", situation: "Kuuntele tilanne.", speak: "Puhu merkkiäänen jälkeen.",
+  "next-page": "Siirry seuraavalle sivulle merkkiäänen jälkeen.",
   over: "Kiitos. Puhumisen osa päättyi.",
 } as const satisfies Record<string, string>;
 export type RunCue = keyof typeof RUN_CUES;
@@ -31,14 +32,15 @@ export const CUE_SECONDS = 2;
 
 type Turn = Pick<ExamItem, "id" | "sourceId" | "taskKind" | "line" | "said">;
 const kindOf = (t: Turn) => t.taskKind ?? t.sourceId;
-/** What the voice says before a moment of the speaking part: the waiting time of a task, the partner or the situation, the answer. */
-export function talkCues(turns: readonly Turn[], item: Turn, moment: "wait" | "sound" | "answer"): RunCue[] {
+/** What the voice says before a moment of the speaking part: the time to read a task, its preparation, the partner or the situation, the answer. */
+export function talkCues(turns: readonly Turn[], item: Turn, moment: "read" | "prepare" | "sound" | "answer"): RunCue[] {
   const first = turns.find(t => t.sourceId === item.sourceId)?.id === item.id;
-  if (moment === "wait") {
+  if (moment === "prepare") return ["prepare"];
+  if (moment === "read") {
     const kinds = turns.map(kindOf).filter((k, i, all) => all.indexOf(k) === i), n = kinds.indexOf(kindOf(item)) + 1;
     const number = `task-${n}`;
     const opens = turns.find(t => kindOf(t) === kindOf(item))?.id === item.id && number in RUN_CUES ? [number as RunCue] : [];
-    return [...opens, item.line ? "read-talk" : item.said ? "read-situation" : "prepare"];
+    return [...opens, item.line ? "read-talk" : item.said ? "read-situation" : "read-task"];
   }
   // Inside a conversation nobody announces a line or an answer: the partner speaks, the signal sounds.
   if (moment === "sound") return item.said ? ["situation"] : item.line && first ? ["talk"] : [];

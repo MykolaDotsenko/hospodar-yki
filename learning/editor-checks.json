@@ -25610,6 +25610,50 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-27-sivu",
+      "checked_at": "2026-12-27",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-27",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-27-sivu.md",
+      "not_checked_uk": "Записів ніхто не слухав на слух: їх слухав лише розпізнавач мовлення. Редактор не користувався словником і програмою розбору форм.",
+      "files": [
+        "learning/exercises/b1/exam-patterns/exam-voice-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-aaece790"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-72fe6ccd"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-42a0f611"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-4a2e2f29"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-3a4b5a6b"
+        },
+        {
+          "file": "learning/exercises/b1/exam-patterns/exam-voice-v1.json",
+          "id": "voice-6310bcd8"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

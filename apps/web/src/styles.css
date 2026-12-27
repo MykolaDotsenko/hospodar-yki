@@ -556,6 +556,8 @@ html[data-mode="exam"] .panel.exam .eyebrow { color: var(--navy); }
 .run-status { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-md); background: var(--white); border-bottom: 1px solid var(--stroke); margin-bottom: var(--space-md); }
 .run-status .talk-status { flex: 1 1 16rem; }
 .run-status .talk-left { font-size: 1.4rem; }
+.talk-left[aria-hidden] { visibility: hidden; }
+.run-status.closed .voice-status { min-height: calc(3em + 23px); }                              /* two lines, whatever it says: the button below stays where it is */
 .run-pages { display: flex; flex-wrap: wrap; border-block: 1px solid var(--stroke); margin: var(--space-md) 0; }
 .run-pages button { flex: 1 1 5.5rem; min-height: 48px; padding: var(--space-xs) var(--space-sm); border: 0; border-bottom: 3px solid transparent; background: none; color: var(--ink); font: inherit; text-align: start; cursor: pointer; }
 .run-pages button small { display: block; color: var(--muted); font-variant-numeric: tabular-nums; }

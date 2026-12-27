@@ -107,10 +107,11 @@ test("after the last text the learner may look at it by the published criteria: 
 
 test("the breakdown comes late above the question the learner is answering: the page stays where it is, also in a browser that does not hold it by itself", async ({ page }) => {
   await page.addInitScript(() => {                                                             // the check answers only when the test says so
-    const w = window as unknown as { answer: () => void; held: number }, held: (() => void)[] = [], Real = window.Worker;
-    w.held = 0; w.answer = () => { for (const f of held.splice(0)) f(); };
+    const w = window as unknown as { answer: () => void; held: number; asked: number }, held: (() => void)[] = [], Real = window.Worker;
+    w.held = 0; w.asked = 0; w.answer = () => { for (const f of held.splice(0)) f(); };
     window.Worker = class extends Real {
       set onmessage(f: ((e: MessageEvent) => void) | null) { this.addEventListener("message", e => { w.held++; held.push(() => f?.(e)); }); }
+      override postMessage(m: unknown) { if ((m as { texts?: string[] }).texts) w.asked++; super.postMessage(m); }
     };
   });
   await page.setViewportSize({ width: 320, height: 640 });
@@ -120,9 +121,10 @@ test("the breakdown comes late above the question the learner is answering: the 
   await page.getByRole("button", { name: "Далі: нова ситуація" }).click();
   await page.getByLabel(/Твій новий текст/).fill(FLOW);
   await page.getByRole("button", { name: "Зберегти й завершити" }).click();
-  await page.waitForFunction(() => (window as unknown as { held: number }).held > 0);
   const look = page.getByTestId("criteria-writing"), task = look.locator("[data-point=task]").getByLabel("Так");
   await look.locator("summary").click();
+  // every answer is in hand: the word lists read ahead answer too, and before the texts do
+  await page.waitForFunction(() => { const w = window as unknown as { held: number; asked: number }; return w.asked > 1 && w.held === w.asked; });
   await task.evaluate(el => window.scrollBy(0, el.getBoundingClientRect().top - 300));
   const tall = () => page.evaluate(() => document.documentElement.scrollHeight), y = async () => Math.round((await task.boundingBox())!.y);
   const [was, height] = [await y(), await tall()];

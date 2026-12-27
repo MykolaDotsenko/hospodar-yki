@@ -176,8 +176,9 @@ describe("media rules on every screen with audio or video (docs/29 stage 3)", ()
     expect(read("screens/CallRun.tsx").match(/\bplay\(at(?: \+ 1)?\)/g)).toHaveLength(4);                              // the start, the next line, once more, after a failure: each from a button of the call
     expect(read("screens/DealTalk.tsx").match(/\bplay\([^)]*\)/g)).toHaveLength(8);                                       // its definition, a.play(), the next line after the own answer or decision, the start, going on, once more, after a failure
     expect(read("screens/ExamTalk.tsx").match(/\bplayLine\b/g)).toHaveLength(5);                                          // its definition, the turn in hand, the line or the situation after the reading time of the started part, «hear only» (a conversation and a run)
-    expect(read("screens/ExamTalk.tsx")).toMatch(/if \(goOn\.current\) \{ goOn\.current = false; begin\(\); \}/);
-    expect(read("screens/ExamTalk.tsx").match(/\bbegin\(\)/g)).toHaveLength(5);                                         // its definition, the learner's start, the start of the part, after the name said at the start of the part, the turn after an own answer
+    expect(read("screens/ExamTalk.tsx")).toMatch(/if \(goOn\.current\) \{ goOn\.current = false; if \(run && page !== item\.sourceId\) turnPage\(begin\); else begin\(\); \}/);
+    expect(read("screens/ExamTalk.tsx").match(/\bbegin\(\)/g)).toHaveLength(4);                                         // its definition, the learner's start, the start of the part, the turn after an own answer
+    expect(read("screens/ExamTalk.tsx").match(/turnPage\(begin\)/g)).toHaveLength(2);                                      // behind the signal for the next page: after the first name, and before another task
     // The simulation's voice speaks only after the learner's own press: «Kuuntele ohjeet», or inside a recording or a speaking part that was started, and only while «Ohjeiden ääni» is on.
     expect(files.filter(f => f !== "exam/voiceGuide.ts" && /\bsayClips\(/.test(code(read(f)))).sort()).toEqual(["screens/ExamRun.tsx", "screens/ExamSpoken.tsx", "screens/ExamTalk.tsx"]);
     expect(read("screens/ExamSpoken.tsx")).toMatch(/onClick=\{press\}/);

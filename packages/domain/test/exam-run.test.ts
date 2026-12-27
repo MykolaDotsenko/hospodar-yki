@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { CUE_SECONDS, PRACTICE_TASK_WINDOWS, PRACTICE_TEST_SEEN_ON, RUN_LEAST_WORDS, RUN_MINUTES, RUN_ORDER, answerSeconds, backFrom, buildFormItems, examInstructions, hearingParts, hearingSeconds, hearingStepAt, hearingSteps, inRunOrder, listeningMinutes, listeningSeconds, pageAt, partStarted, resolveExamRules, runChoices, runPages, simulationChoices, speakingWindows, validPracticeChoices,
+import { CUE_SECONDS, NAME_SECONDS, opensPage, PAGE_SECONDS, speakingSeconds, TALK_READ_SECONDS, TASK_READ_SECONDS, PRACTICE_TASK_WINDOWS, PRACTICE_TEST_SEEN_ON, RUN_LEAST_WORDS, RUN_MINUTES, RUN_ORDER, answerSeconds, backFrom, buildFormItems, examInstructions, hearingParts, hearingSeconds, hearingStepAt, hearingSteps, inRunOrder, listeningMinutes, listeningSeconds, pageAt, partStarted, resolveExamRules, runChoices, runPages, simulationChoices, speakingWindows, validPracticeChoices,
   type ExamBank, type ExamForm, type ExamItem, type ExamSkill } from "../src/index.ts";
 
 const read = (f: string) => JSON.parse(readFileSync(new URL(`../../../learning/exercises/b1/exam-patterns/${f}`, import.meta.url), "utf8"));
@@ -104,7 +104,7 @@ describe("a run like the test day (EXAM-PILLAR-01/04, YKI-FID-02)", () => {
     expect(make().parts.map(p => p.minutes)).toEqual([60, 60, 45, null]);
     for (const part of ["Aloitat jokaisen osan itse.", "Käynnistä jokainen äänite itse. Äänitteen voi käynnistää vain kerran.", "Kuulet äänitteen kaksi kertaa: ensin kokonaan ja sitten useimmiten osissa.", "Voit pysäyttää äänitteen, mutta et voi kelata sitä.",
       "Nauhoitus alkaa merkkiäänestä ja päättyy itsestään", "Vastausta ei voi nauhoittaa uudelleen.", "Tekstin kaikki kysymykset ovat samalla sivulla.", "Kun kirjoitat, näet, montako sanaa tekstissä on.", "montako sanaa tekstissä pitää vähintään olla",
-      "Tekstin ymmärtämisessä, kirjoittamisessa ja puheen ymmärtämisessä aika alkaa, kun aloitat osan.", "Puhuminen etenee itsestään", "Puhumisessa et voi palata edelliseen tehtävään. Muissa osissa voit palata saman osan edellisille sivuille."]) expect(text(make())).toContain(part);
+      "Tekstin ymmärtämisessä, kirjoittamisessa ja puheen ymmärtämisessä aika alkaa, kun aloitat osan.", "Puhumisen osa etenee itsestään, mutta sivua vaihdat itse. Siirry seuraavalle sivulle, kun kuulet kaksi merkkiääntä.", "Aika kuluu, vaikka et vaihtaisi sivua.", "Ennen valmisteluaikaa saat hetken aikaa lukea tehtävän.", "Puhumisessa et voi palata edelliseen tehtävään. Muissa osissa voit palata saman osan edellisille sivuille."]) expect(text(make())).toContain(part);
     for (const items of [make(), make("listening"), make("speaking"), make("reading"), make("writing", "speaking"), make("reading", "listening")]) {
       expect(text(items)).not.toMatch(/Äänite alkaa itsestään|Kokeessa ei ole aikarajaa|sivu vaihtuu/);
       for (const l of [...items.general, ...items.parts.flatMap(p => p.lines)]) { expect(l.fi).toMatch(/^[^\u0400-\u04FF]+[.]$/); expect(l.uk).toMatch(/^[\u0400-\u04FF].*[.]$/); }
@@ -115,5 +115,25 @@ describe("a run like the test day (EXAM-PILLAR-01/04, YKI-FID-02)", () => {
     expect(text(make("listening"))).toContain("Voit palata osan edellisille sivuille");
     expect(text(make("reading", "listening"))).toContain("Jokaisen osan aika alkaa, kun aloitat osan.");
     expect(text(make("writing", "speaking"))).toContain("Kirjoittamisessa aika alkaa, kun aloitat osan.");
+    expect(text(make("listening"))).not.toMatch(/merkkiää|vaihdat itse/);
+  });
+
+  it("exam run: in speaking a page is a task — a whole conversation or all situations stand on one — and its length counts the time to read, the signal for the page and what the voice says", () => {
+    const sound = (seconds: number) => ({ path: "x.ogg", seconds, text_fi: "Hei." }) as never;
+    const t = (id: string, sourceId: string, taskKind: string, more: object = {}) => ({ id, sourceId, skill: "speaking", kind: "text", prompt: "Puhu.", taskKind, ...more }) as unknown as ExamItem;
+    const own = [t("n", "n", "narrative"), t("a1", "a", "dialogue", { line: sound(4), answerSeconds: 10 }), t("a2", "a", "dialogue", { line: sound(6) }), t("s1", "s", "situations", { said: sound(8) }), t("s2", "s", "situations", { said: sound(8) }), t("o", "o", "opinion")];
+    expect(own.map(i => opensPage(own, i))).toEqual([true, true, false, true, false, true]);
+    const page = CUE_SECONDS + PAGE_SECONDS, name = CUE_SECONDS + NAME_SECONDS;
+    // two names, a page for each of the four tasks and one for the last name; then what each task takes with its sentences
+    const said = [4, 3, 0, 4, 3, 4].reduce((n, x) => n + x * CUE_SECONDS, 0);
+    expect(speakingSeconds(own)).toBe(2 * name + 5 * page + said + (20 + 60 + 90) + (40 + 4 + 10) + (6 + 20) + 2 * (20 + 8 + 30) + (20 + 120 + 120));
+    expect(speakingSeconds(run.filter(i => i.skill === "reading"))).toBe(0);
+    // Shorter than the one recording of the practice test (28 min 51 s): that one also holds a minute for the settings, its rules and longer announcements.
+    const theirs = seen.seen_in_the_practice_test.speaking.recording_seconds as number;
+    for (const set of sets) { const minutes = speakingSeconds(set) / 60; expect(minutes).toBeGreaterThan(20); expect(minutes).toBeLessThan(22); expect(minutes * 60).toBeLessThan(theirs); }
+    // The time to read, as measured in it: a task some twenty seconds, a conversation between its shorter and its longer pause.
+    const look = seen.voice_in_the_practice_test.speaking.look_at_the_task_seconds as { narrative: number; opinion: number; conversations: number[] };
+    for (const s of [look.narrative, look.opinion]) expect(Math.abs(s - TASK_READ_SECONDS)).toBeLessThanOrEqual(1);
+    expect(TALK_READ_SECONDS).toBeGreaterThanOrEqual(Math.min(...look.conversations)); expect(TALK_READ_SECONDS).toBeLessThanOrEqual(Math.max(...look.conversations));
   });
 });

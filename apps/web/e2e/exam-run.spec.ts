@@ -179,30 +179,51 @@ test("a full simulation like the test day, from the first text to the results: 3
   await expect(talk(page)).toHaveAttribute("data-phase", "name");
   await expect(page.getByTestId("talk-status")).toHaveText("Sano sukunimesi ja etunimesi. Nimeä ei nauhoiteta.");
   await expect(talk(page).locator(".exam-prompt")).toHaveCount(0);
-  await until(page, phase(page, "prep"), 1000);
   expect(await page.evaluate(() => (window as unknown as { takes: number }).takes)).toBe(0);
   const turns = set.speaking.flatMap(u => u.turns?.length ? u.turns.map((t, i) => ({ ...t, of: u.kind, first: i === 0 }))
     : [{ prompt_fi: u.alternative ? "Valitse toinen aiheista (A tai B)" : u.prompt_fi, line_fi: undefined, path: undefined, of: u.kind, first: true }]);
   expect(turns.map(t => t.of).filter((k, i, a) => a.indexOf(k) === i)).toEqual(["narrative", "dialogue", "situations", "opinion"]);
   expect(turns).toHaveLength(19);                                                                 // a telling, two conversations of six turns, five situations, an opinion
   expect(set.speaking.at(-1)!.alternative).toBeTruthy();
+  let pages = 0;
   for (const [i, t] of turns.entries()) {
     const said = talk(page).locator(".exam-prompt");
+    if (t.first) {                                                                                // a new page: opened by the learner at the signal, or by itself once its reading time is over
+      await until(page, phase(page, "turn"), 2000);
+      await expect(page.getByTestId("talk-status")).toHaveText("Siirry seuraavalle sivulle.");
+      await expect(said).toHaveCount(0);
+      if (pages++ % 2 === 0) { await press(page, "Seuraava sivu"); await expect(page.getByTestId("talk-status")).toBeFocused(); }
+      else {
+        await until(page, phase(page, t.of === "opinion" ? "look" : "prep"), 1000);
+        await expect(said).toHaveCount(0); await expect(page.getByTestId("talk-left")).toBeVisible();   // the time runs behind the closed page
+        await until(page, async () => (await said.count()) > 0, 1000);
+      }
+      await expect(page.getByRole("button", { name: "Seuraava sivu" })).toHaveCount(0);
+    }
     await expect(said).toContainText(t.prompt_fi.split("\n")[0]!);
     if (t.of === "opinion") await expect(said).toContainText(`B. ${set.speaking.at(-1)!.alternative!.prompt_fi.split("\n")[0]!}`);   // two topics, one to choose
     if (t.line_fi) {
-      if (t.first) { await until(page, phase(page, "prep"), 1000); await expect(page.getByTestId("talk-status")).toHaveText("Lue tilanne. Keskustelu alkaa kohta."); }
+      if (t.first && pages % 2 === 1) { await until(page, phase(page, "prep"), 1000); await expect(page.getByTestId("talk-status")).toHaveText("Lue tilanne. Keskustelu alkaa kohta."); }
       await until(page, phase(page, "line")); await expect(page.locator("main")).not.toContainText(t.line_fi); await ends(page);
     } else if (t.path) {                                                                          // a situation: read on the screen, then heard, then answered
-      await until(page, phase(page, "prep"), 1000);                                               // the voice first says what comes
-      await expect(page.getByTestId("talk-status")).toHaveText("Lue tilanne. Kuulet sen kohta.");
+      if (!t.first || pages % 2 === 1) {
+        await until(page, phase(page, "prep"), 1000);                                             // the voice first says what comes
+        await expect(page.getByTestId("talk-status")).toHaveText("Lue tilanne. Kuulet sen kohta.");
+      }
       await until(page, phase(page, "line")); await expect(said).toBeVisible(); await ends(page);
-    } else { await until(page, phase(page, "prep"), 1000); await until(page, phase(page, "answer")); }
+    } else {
+      if (pages % 2 === 1) { await until(page, phase(page, "look"), 1000); await expect(page.getByTestId("talk-status")).toHaveText("Lue ensin tehtävä. Valmisteluaika alkaa kohta."); }
+      await until(page, phase(page, "prep"), 1000);
+      await expect(page.getByTestId("talk-status")).toHaveText("Valmistaudu. Nauhoitus alkaa merkkiäänestä.");
+      await until(page, phase(page, "answer"));
+    }
     await until(page, phase(page, "answer"), 1000);
     await expect(page.getByRole("button", { name: /Valmis|Seuraava/ })).toHaveCount(0);            // an answer ends at its signal, not earlier
-    if (i < turns.length - 1) await until(page, async () => (await said.innerText()).startsWith(turns[i + 1]!.prompt_fi.split("\n")[0]!) && !(await phase(page, "answer")()));
+    if (turns[i + 1] && !turns[i + 1]!.first) await until(page, async () => (await said.innerText()).startsWith(turns[i + 1]!.prompt_fi.split("\n")[0]!) && !(await phase(page, "answer")()));
   }
-  await until(page, phase(page, "name"));
+  expect(pages).toBe(5);                                                                          // a telling, two conversations, the situations, the opinion
+  await until(page, phase(page, "turn"), 2000); await press(page, "Seuraava sivu");
+  await until(page, phase(page, "name"), 1000);
   await expect(page.getByTestId("talk-status")).toHaveText("Sano vielä etunimesi ja sukunimesi. Nimeä ei nauhoiteta.");
   expect(await page.evaluate(() => { const w = window as unknown as { mics: number; stopped: number; takes: number }; return [w.mics, w.stopped, w.takes]; })).toEqual([1, 1, 19]);   // one microphone, off before the name
   await until(page, phase(page, "over"), 1000);
@@ -284,7 +305,9 @@ test("speaking in a run on a slow device: a time that has run out ends once, so 
   await start(page);
   await until(page, phase(page, "prep"), 1000);
   await until(page, phase(page, "answer"));
-  await until(page, async () => (await page.getByTestId("run-task").innerText()).startsWith("Tehtävä 2"));
+  await until(page, phase(page, "turn"), 2000);
+  await press(page, "Seuraava sivu");
+  await expect(page.getByTestId("run-task")).toContainText("Tehtävä 2");
   expect(await page.evaluate(() => { const w = window as unknown as { begun: number; takes: number }; return [w.begun, w.takes]; })).toEqual([1, 1]);
 });
 
@@ -294,7 +317,7 @@ test("speaking in a run found again after its last answer: the saved answer is n
   await page.locator(".exam-talk input[type=checkbox]").check();                                   // the answers stay on the device
   await start(page);
   let answers = 0, before = "";
-  for (let i = 0; i < 800; i++) {                                                                  // more steps on a slow device: it also stands on «saving»
+  for (let i = 0; i < 1000; i++) {                                                                  // more steps on a slow device: it also stands on «saving»
     const p = (await talk(page).getAttribute("data-phase"))!;
     if (p === "answer" && before !== "answer") answers++;
     if (p === "name" && answers > 0) break;

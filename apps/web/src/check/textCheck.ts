@@ -6,7 +6,7 @@ import { forbiddenWords, type CheckFinding, type ToldWord } from "@hospodar/doma
 import type { CheckReply, CheckRequest } from "./textCheckEngine.ts";
 
 const cache = new Map<string, CheckFinding[]>(), waiting = new Map<number, { done: (r: CheckFinding[][], forbidden: string[]) => void; fail: () => void }>();
-let worker: Worker | null | undefined, last = 0;
+let worker: Worker | null | undefined, last = 0, ready = false;
 
 function start(): Worker | null {
   if (worker !== undefined) return worker;
@@ -25,6 +25,16 @@ const keyOf = (text: string, spoken: boolean) => `${spoken ? "s" : "w"}|${text}`
 export function knownChecks(texts: readonly string[], spoken: boolean): CheckFinding[][] | null {
   const found = texts.map(t => cache.get(keyOf(t, spoken)));
   return found.every(f => f !== undefined) ? found : null;
+}
+
+/** Has the word lists read in the worker ahead of the first text. Without a worker nothing is done ahead: it would freeze the page. */
+export function readyCheck(): void {
+  const w = start();
+  if (!w || ready) return;
+  ready = true;
+  const id = ++last;
+  waiting.set(id, { done: () => undefined, fail: () => { ready = false; } });
+  w.postMessage({ id, texts: [], spoken: false } satisfies CheckRequest);
 }
 
 /** Every finding in each of the texts, in the order of the text. Rejects only when the rules could not be loaded at all. */

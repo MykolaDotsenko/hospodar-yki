@@ -1727,10 +1727,25 @@ Source: [research/yki №29](../research/yki/29-what-the-digital-yki-test-looks-
 
 In OPH's practice tests an announcer leads listening and speaking; reading and writing have no recording ([research №29, «Голос веде частину»](../research/yki/29-what-the-digital-yki-test-looks-like-2026-12.md)). The simulation was silent there.
 
-- **What is said** (`packages/domain/src/examVoice.ts`): `RUN_CUES`, 26 short commands. `hearingSteps` puts them on each step of a recording, `talkCues` on each moment of speaking. Inside a conversation nothing is announced. A cue names what happens now and never how to answer.
+- **What is said** (`packages/domain/src/examVoice.ts`): `RUN_CUES`, 28 short commands. `hearingSteps` puts them on each step of a recording, `talkCues` on each moment of speaking. Inside a conversation nothing is announced. A cue names what happens now and never how to answer.
 - **Time:** a pause starts after its sentence. `hearingSeconds` counts `CUE_SECONDS` for each, so the length of a listening part said before it starts includes the voice.
 - **The player** (`apps/web/src/exam/voiceGuide.ts`): one audio element. A sentence that cannot sound is skipped, one that does not end is cut after its own length and 2.5 s, so the attempt never depends on it. The recording and the voice never sound together.
 - **«Kuuntele ohjeet»** (`ExamSpoken.tsx`) reads the written instructions when the learner asks. For reading and writing this is our own help: the practice test has no voice there.
 - **«Ohjeiden ääni»** in «Asetukset» of the attempt puts the voice off. Everything it says stands on the screen.
-- **Sentences:** `exam-voice-v1.json`, 178 sentences, written by `scripts/list_exam_voice.mjs` from the app's own instructions. A recording is found by the sentence on the screen, so a changed sentence never sounds with its old words: `examVoice.test.ts` fails first.
-- **Limits:** one synthetic voice, named as synthetic on the screen, checked by a recogniser and by nobody's ear. The practice test's extra time to look at a task and its page-turn sound are not in the simulation. No measured effect.
+- **Sentences:** `exam-voice-v1.json`, 182 sentences, written by `scripts/list_exam_voice.mjs` from the app's own instructions. A recording is found by the sentence on the screen, so a changed sentence never sounds with its old words: `examVoice.test.ts` fails first.
+- **Limits:** one synthetic voice, named as synthetic on the screen, checked by a recogniser and by nobody's ear. No measured effect.
+
+## 27.12.2026: the learner opens the pages of the speaking part (EXAM-PILLAR-04; methods `yki-constructive-alignment`, `digital-task-literacy`)
+
+OPH's practice test says of the real one that the next page is opened at the sound signal with one click, and that there is no way back. It also leaves time to look at a task before the preparation begins ([research №29](../research/yki/29-what-the-digital-yki-test-looks-like-2026-12.md)).
+
+- **A page is a task** (`opensPage`, `packages/domain/src/examRun.ts`): a telling, one whole conversation, the five situations, the opinion; the last name is a page too.
+- **The turn** (`turnPage` in `ExamTalk.tsx`): the voice says that the page changes, two falling tones sound, «Seuraava sivu» becomes active. `PAGE_SECONDS` (5) later the part goes on, opened or not. Behind a closed page only the status, the time and the button are shown. When the reading time ends, the page opens by itself, so nobody is recorded without seeing the task. What the real test does then is not known; this is our rule.
+- **Time to read:** `TASK_READ_SECONDS` (20) before the preparation of a telling or an opinion, `TALK_READ_SECONDS` (40, before: 20) before a conversation. The practice test had 21, 31 and 47 seconds.
+- **Length:** `speakingSeconds` counts every step and gives the minutes shown before the start: 20–22 for a full set; the practice recording is 28 min 51 s, with a minute for the settings and longer announcements.
+- **Tones** (`signal` in `ExamVoice.tsx`): a run opens one audio context inside the learner's press on «Aloita osa» and keeps it, because an iPhone does not let a later one sound. Not tried on a real iPhone.
+- **After an interruption** the page is open: «Jatka osaa» starts at the task that was on.
+
+## 27.12.2026: the word lists of the text check load while the learner writes (LEARN-11; method `writing-revision`)
+
+The check of a draft reads 1.5 MB of word lists first. That began only after the draft was finished, so on a slow device the step with the marked places could open before they were ready. `useEarlyCheck(text, writing)` now has the worker read the lists at the first typed letter (`readyCheck`); the text itself is still sent only after the learner has finished it. Without a worker nothing is loaded ahead. A list that is late all the same keeps the old way: the places come after the next press, and the page does not move.

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { NAME_SECONDS, PRACTICE_SPEAKING_WINDOWS, PRACTICE_TASK_WINDOWS, TALK_READ_SECONDS, speakingPhase, speakingWindows, spokenSeconds, type ExamItem, type ExamProfile } from "../src/index.ts";
+import { NAME_SECONDS, PRACTICE_SPEAKING_WINDOWS, PRACTICE_TASK_WINDOWS, TALK_READ_SECONDS, TASK_READ_SECONDS, PAGE_SECONDS, speakingPhase, speakingWindows, spokenSeconds, type ExamItem, type ExamProfile } from "../src/index.ts";
 
 const record = (parameter: string, value: number, verified: boolean) => ({
   parameter, value, source_url: verified ? "https://www.oph.fi/fi/example" : null, observed_on: verified ? "2026-11-01" : null,
@@ -35,7 +35,7 @@ describe("speaking as in the exam: preparation → signal → recording → resp
     expect(spokenSeconds({ taskKind: "situations", said: sound, answerSeconds: 25 })).toBe(20 + 9 + 25);              // read, hear, answer
     expect(spokenSeconds({ taskKind: "dialogue", line: { text_fi: "Hei!", ...sound }, answerSeconds: 15 })).toBe(9 + 15);
     expect(spokenSeconds({ taskKind: "narrative", answerSeconds: 5 })).toBe(60 + 5);
-    expect([NAME_SECONDS, TALK_READ_SECONDS]).toEqual([10, 20]);
+    expect([NAME_SECONDS, TASK_READ_SECONDS, TALK_READ_SECONDS, PAGE_SECONDS]).toEqual([10, 20, 40, 5]);
   });
 
   it("phases follow the clock: preparation, then response, then over; seconds count down", () => {
