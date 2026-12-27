@@ -1134,6 +1134,16 @@ h1:has(+ .task-kind) { margin-bottom: var(--space-xs); }
 .game details.why { margin-top: var(--space-base); }
 .game-town { margin: var(--space-lg) 0; }
 .game-town figcaption { color: var(--muted); }
+.cross-grid { display: block; width: 100%; height: auto; margin: var(--space-base) 0; color: var(--ink); }
+.cross-grid rect { fill: var(--white); stroke: var(--input-border); stroke-width: 1; }
+.cross-grid [data-now="yes"] rect { fill: var(--learn-tint); stroke: var(--navy); stroke-width: 2; }
+.cross-grid text { fill: currentColor; }
+.cross-grid .cross-n { font-size: 9px; }
+.cross-grid .cross-ch { font-size: 20px; font-weight: 700; }
+.cross-clue strong { display: block; font-size: 1.3rem; line-height: 1.3; }
+.cross-letters { margin: var(--space-xs) 0 var(--space-sm); font-size: 1.4rem; font-weight: 700; }
+.cross-note > p { margin: 0; }
+.cross-note > p + p { margin-top: var(--space-xs); }
 .game-windows { display: block; width: 100%; max-width: 24rem; height: auto; }
 .game-windows .roof { fill: none; stroke: var(--input-border); stroke-width: 1.5; stroke-linejoin: round; }
 .game-windows rect { fill: none; stroke: var(--input-border); stroke-width: 1; }

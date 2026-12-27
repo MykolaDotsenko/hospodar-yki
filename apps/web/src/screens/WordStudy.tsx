@@ -4,7 +4,6 @@ import { firstAnswer, gapSentence, hintsFor, inNewVoice, localDate, markAt, OWN_
 import { lookUp, wordGrammar } from "../content/lexicon.ts";
 import { livePhrase, type LivePhrase } from "../content/liveWords.ts";
 import { isThingPhoto, photoOf } from "../content/media.ts";
-import { reviewedMarked } from "../content/myWords.ts";
 import { VOICE_CREDIT } from "../content/soundAudio.ts";
 import { canHear, hearable, sentenceAudio, sentenceReader } from "../content/wordAudio.ts";
 import { writeFailureAdvice } from "../storage/browserStorageHealth.ts";
@@ -22,6 +21,7 @@ import { focusQuietly } from "../ui/stepStart.ts";
 import { TaskAudio } from "../ui/TaskAudio.tsx";
 import { WordHints } from "../ui/WordHints.tsx";
 import { WordPicture } from "../ui/WordPicture.tsx";
+import { keepRecall } from "./wordRecall.ts";
 
 export type Snap = { state: LearnerState; revision: number };
 export interface StudyProps {
@@ -49,7 +49,7 @@ export function WordForms({ fi }: { fi: string }) {
 const spokenLive = (w: StudyWord): StudyWord => { const l = livePhrase(w.fi); return l ? { ...w, sentence_fi: l.fi, mark: l.mark, sentence_uk: l.uk } : w; };
 
 /** Another sentence with the word for a hint: a phrase read by a native speaker, else the sentence of the app's own entry. */
-function otherSentence(w: StudyWord): { fi: string; mark: string } | null {
+export function otherSentence(w: StudyWord): { fi: string; mark: string } | null {
   const l = livePhrase(w.fi), e = lookUp(w.fi);
   if (l && l.fi !== w.sentence_fi) return { fi: l.fi, mark: l.mark };
   return e?.sentence_fi && e.sentence_fi !== w.sentence_fi && wordKey(e.fi) === wordKey(w.fi) ? { fi: e.sentence_fi, mark: e.mark ?? "" } : null;
@@ -111,13 +111,6 @@ export function WordStudy({ mode, words, own, store, onWords, repository, snapsh
   const word = entry && inLive.has(entry.key) ? spokenLive(entry) : entry;
   useLayoutEffect(() => { if (step > 0) { window.scrollTo(0, 0); if (title.current) focusQuietly(title.current); } }, [step]);
 
-  /** The first answer of a word goes to where the word lives. Nothing moves on until it is confirmed. */
-  async function keep(w: StudyWord, recall: Recall) {
-    if (w.kind === "own") {
-      const at = own.get(w.key);
-      if (at) { await store.review(w.key, at.revision, recall); await onWords(); }
-    } else onSaved(await repository.commit(reviewedMarked(snapshot.state, w.key, recall), snapshot.revision));
-  }
   async function send(e: WordEvent) {
     if (!word || !now || saving) return;
     const next = wordSessionReducer(s, word, e);
@@ -127,7 +120,7 @@ export function WordStudy({ mode, words, own, store, onWords, repository, snapsh
     const first = settled === null ? null : firstAnswer(s, settled);
     if (first !== null) {
       setSaving(true); setError(null);
-      try { await keep(word, first); }
+      try { await keepRecall({ own, store, onWords, repository, snapshot, onSaved }, word, first); }   // nothing moves on until it is confirmed
       catch (err) { if ((err as { code?: string }).code === "REVISION_CONFLICT") await onWords().catch(() => {}); setError({ text: writeFailureAdvice(err), retry: e }); setSaving(false); return; }
       setSaving(false);
     }

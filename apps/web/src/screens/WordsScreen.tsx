@@ -10,6 +10,7 @@ import { Icon } from "../ui/icons.tsx";
 import { Eyebrow } from "../ui/MissionChrome.tsx";
 import { WordPicture } from "../ui/WordPicture.tsx";
 import { CORE_PAGE, CoreWords } from "./CoreWords.tsx";
+import { CROSSWORD_PAGE, CrosswordPage } from "./CrosswordScreen.tsx";
 import { DailyWords, FindNew } from "./DailyWords.tsx";
 import { TODAY_LEARN, TODAY_NEW, TODAY_PAGE } from "./wordPages.ts";
 import { WordForm, WordListPaste } from "./WordForm.tsx";
@@ -51,6 +52,7 @@ export function WordsScreen({ page, go, onHome, unreadable, ...p }: StudyProps &
   if (page === TODAY_LEARN) return <WordStudy key={`${page}${run}`} mode="learn" {...p} onList={() => go(TODAY_PAGE)} listLabel="До слів на сьогодні" only={fresh.length ? p.words.filter(w => fresh.includes(w.fi)).map(w => w.key) : null}
     onAgain={() => { setFresh([]); setRun(n => n + 1); window.scrollTo(0, 0); }} onHear={keys => { setOnly(keys); go("hear"); window.scrollTo(0, 0); }} />;
   if (part === CORE_PAGE) return <CoreWords page={page!} {...p} go={go} />;
+  if (part === CROSSWORD_PAGE) return <CrosswordPage page={page!} {...p} go={go} onHear={keys => { setOnly(keys); go("hear"); window.scrollTo(0, 0); }} />;
   if (page === "learn" || page === "cards" || page === "write" || page === "photo" || page === "hear") return <WordStudy key={`${page}${run}`} mode={page} {...p} onList={list} only={only}
     onAgain={() => { setOnly(null); setRun(n => n + 1); window.scrollTo(0, 0); }} onHear={keys => { setOnly(keys); go("hear"); window.scrollTo(0, 0); }} />;
   if (page === "pairs") return <WordPairs words={p.words.filter(wordReady)} onList={list} onLearn={() => go("cards")} />;
@@ -100,6 +102,7 @@ function WordList({ words, own, store, go, onHome, unreadable, missing }: StudyP
             <li><button type="button" className="choice" onClick={() => go("write")}><span>Написати слово</span><small>Значення, фото й речення з пропуском: напиши фінською</small></button></li>
             {voiced >= 3 && <li><button type="button" className="choice" onClick={() => go("hear")}><span>На слух</span><small>Речення із запису: спершу зрозумій, згодом напиши почуте слово; частину читають носії</small></button></li>}
             {named >= 3 && <li><button type="button" className="choice" onClick={() => go("photo")}><span>Що на фото?</span><small>Лише фото предмета: напиши його назву фінською</small></button></li>}
+            <li><button type="button" className="choice" onClick={() => go(CROSSWORD_PAGE)}><span>Кросворд</span><small>Згадай слово за значенням і впиши: його літери допоможуть із сусіднім</small></button></li>
             {ready.length >= 3 && <li><button type="button" className="choice" onClick={() => go("pairs")}><span>Знайти пари</span><small>Коротка розминка</small></button></li>}
           </ul>
         </>}
