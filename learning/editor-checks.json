@@ -24578,6 +24578,47 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-27-asiat",
+      "checked_at": "2026-12-27",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-27",
+      "scope": [
+        "finnish",
+        "answer_keys",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-27-asiat.md",
+      "not_checked_uk": "Записи озвучив один синтетичний голос, люди їх не слухали. Чи триває справа саме 20 хвилин і чи допомагає вона, не міряли.",
+      "files": [
+        "learning/exercises/b1/scenarios/matters-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/scenarios/matters-v1.json",
+          "id": "mt-family"
+        },
+        {
+          "file": "learning/exercises/b1/scenarios/matters-v1.json",
+          "id": "mt-fridge"
+        },
+        {
+          "file": "learning/exercises/b1/scenarios/matters-v1.json",
+          "id": "mt-guitar"
+        },
+        {
+          "file": "learning/exercises/b1/scenarios/matters-v1.json",
+          "id": "mt-nighttrain"
+        },
+        {
+          "file": "learning/exercises/b1/scenarios/matters-v1.json",
+          "id": "mt-grant"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

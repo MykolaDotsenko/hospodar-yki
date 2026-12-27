@@ -1614,13 +1614,13 @@ Source: [research/yki №29](../research/yki/29-what-the-digital-yki-test-looks-
 
 ## 25.12.2026: «Справа на 20 хвилин», one matter through four skills (IV-07; methods `task-based`, `information-gap-decisions`, `negotiation-repair-dialogues`, `writing-revision`, `spaced-retrieval`)
 
-- **Bank:** `learning/exercises/b1/scenarios/matters-v1.json`, 4 matters. Editor round `2026-12-25-asia`. Domain `packages/domain/src/matters.ts`, screen `apps/web/src/screens/MatterRun.tsx`; the talk is the one of «Домовитися» (`useDealTalk`).
+- **Bank:** `learning/exercises/b1/scenarios/matters-v1.json`, 9 matters, one for each theme (work, health, environment, housing since 25.12.2026; identity, services, culture, travel, society since 27.12.2026). Editor rounds `2026-12-25-asia` and `2026-12-27-asiat`. Domain `packages/domain/src/matters.ts`, screen `apps/web/src/screens/MatterRun.tsx`; the talk is the one of «Домовитися» (`useDealTalk`).
 - **Order:** one role, one goal and one card of five conditions. Three offers, one of which suits; a voice message with news; the talk; a change of plans that has to be answered in writing; an answer from the other side, which has its own card. The next step is never told before.
 - **Before the key:** each step is answered first. A missed detail of the message is heard again at its place; the first answer is what counts. A message that was read is not counted as heard.
 - **What is kept:** reading and listening are scored by first answers, the talk, the letter and the reply are ungraded (`mt run r:3/3 v:2/2 n:2/3 f:4/5 d:5/6`). The five results stand apart and are never added up. After seven days the matter is told from memory to somebody who knows nothing of it.
 - **A stop in the middle:** every step is replayed from `hospodar-yki:web:matter-drafts:v1`; takes of the own voice are gone after a reload, and the screen says so.
-- **Audio:** 43 recordings (7.6 min, 2.3 MB) in `assets/audio/matters`, one synthetic voice.
-- **Limits:** the 20 minutes are an estimate from the length of the steps, not measured with learners. There are four matters, not one for each theme.
+- **Audio:** 101 recordings (18.4 min, 5.6 MB) in `assets/audio/matters`, one synthetic voice.
+- **Limits:** the 20 minutes are an estimate from the length of the steps, not measured with learners. One matter for each theme: after it is done, the same theme has no second one.
 
 ## 25.12.2026: genre, purpose and level of every task; «Які тексти даються важче» (E03-G02, UX-05; method `yki-constructive-alignment`)
 

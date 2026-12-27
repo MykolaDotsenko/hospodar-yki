@@ -1723,6 +1723,2188 @@
         "round": "2026-12-25-asia",
         "content_hash": "sha256:7a692dd8ab6e119370c97942568067a5f1668adf3e931c973f2bb2247a73569a"
       }
+    },
+    {
+      "id": "mt-family",
+      "level": "B1",
+      "place": "identity",
+      "title_uk": "Родина-друг",
+      "role_uk": "Ти живеш у Фінляндії з восьмирічною дитиною. Друзів поза роботою у вас мало, тож ти вибрав(ла) програму, де місцеві родини знайомляться з новими.",
+      "goal_uk": "Вибери родину, домовся про першу зустріч і впорайся, коли щось зміниться.",
+      "card": [
+        {
+          "id": "child",
+          "uk": "Дитині вісім років, їй бракує друзів приблизно такого віку."
+        },
+        {
+          "id": "allergy",
+          "uk": "У дитини сильна алергія на собак."
+        },
+        {
+          "id": "sunday",
+          "uk": "Вільний день у тебе один — неділя."
+        },
+        {
+          "id": "bus",
+          "uk": "Машини немає, ви їздите автобусом."
+        },
+        {
+          "id": "finnish",
+          "uk": "Ти хочеш говорити з родиною фінською, щоб звикнути до мови."
+        }
+      ],
+      "read": {
+        "intro_uk": "Три родини розповідають про себе. Порівняй їх зі своєю карткою.",
+        "offers": [
+          {
+            "id": "a",
+            "title_fi": "Perhe Salonen",
+            "text_fi": "Meitä on neljä: äiti, isä ja kaksi poikaa, 8 ja 10 vuotta. Asumme rivitalossa, ja bussi pysähtyy aivan vieressä. Sunnuntaisin leivomme tai käymme luistelemassa. Kotona puhumme suomea. Talossa asuu myös Nelli, iloinen kultainennoutaja, joka tervehtii jokaista vierasta."
+          },
+          {
+            "id": "b",
+            "title_fi": "Perhe Virtanen",
+            "text_fi": "Olemme Kaisa, Olli ja 9-vuotias Aada. Lemmikkejä meillä ei ole, mutta lautapelejä on hyllyt täynnä. Asumme kerrostalossa, ja bussipysäkki on melkein oven edessä. Viikonloppuisin meillä on yleensä aikaa. Puhumme rauhallisesti suomea ja autamme mielellämme uusien sanojen kanssa."
+          },
+          {
+            "id": "c",
+            "title_fi": "Perhe Lindgren",
+            "text_fi": "Meillä on 8-vuotiaat kaksoset ja iso piha, jossa voi leikkiä koko päivän. Eläimiä emme voi pitää, koska isä on allerginen. Vieraat ovat tervetulleita varsinkin sunnuntaisin. Kotikielemme on suomi. Asumme maalla, ja lähin bussipysäkki on kahdeksan kilometrin päässä. Autolla meille on helppo tulla."
+          }
+        ],
+        "fits": "b",
+        "others": [
+          {
+            "offer": "a",
+            "breaks": "allergy",
+            "evidence_fi": "Nelli, iloinen kultainennoutaja"
+          },
+          {
+            "offer": "c",
+            "breaks": "bus",
+            "evidence_fi": "lähin bussipysäkki on kahdeksan kilometrin päässä"
+          }
+        ]
+      },
+      "voice": {
+        "intro_uk": "Ти написав(ла), що хочеш познайомитися з родиною Віртаненів. Координаторка програми лишила голосове повідомлення.",
+        "from_uk": "Мер'я, координаторка програми",
+        "text_fi": "Hei, Merja tässä. Kiva, että valitsit Virtasen perheen! Heidän tyttärensä Aada on juuri aloittanut uuden harrastuksen, joten sunnuntait ovat perheellä nyt aika täynnä. Ei se silti haittaa, kyllä yhteinen aika varmasti löytyy. Voisitko soittaa Aadan äidille Kaisalle keskiviikkona kello kuuden jälkeen? Hän odottaa puheluasi.",
+        "text_uk": "Вітаю, це Мер'я. Добре, що ти вибрав(ла) родину Віртаненів! Їхня донька Аада щойно почала ходити на новий гурток, тому неділі в родини тепер досить зайняті. Але це не біда, спільний час точно знайдеться. Подзвони, будь ласка, мамі Аади, Кайсі, у середу після шостої. Вона чекає на твій дзвінок.",
+        "details": [
+          {
+            "prompt_fi": "Mitkä päivät ovat perheellä nyt aika täynnä?",
+            "kind": "word",
+            "answer_fi": "sunnuntait",
+            "accepted_fi": [
+              "sunnuntai",
+              "sunnuntaisin",
+              "sunnuntaina",
+              "su",
+              "sunnuntaipäivät",
+              "sunnuntait ovat täynnä"
+            ],
+            "evidence_fi": "sunnuntait ovat perheellä nyt aika täynnä"
+          },
+          {
+            "prompt_fi": "Minkä ajan jälkeen Kaisalle voi soittaa keskiviikkona?",
+            "kind": "time",
+            "answer_fi": "18.00",
+            "accepted_fi": [
+              "6.00"
+            ],
+            "evidence_fi": "kello kuuden jälkeen"
+          }
+        ]
+      },
+      "talk": {
+        "id": "mt-family-1",
+        "title_uk": "Родина-друг",
+        "situation_uk": "Ти телефонуєш Кайсі Віртанен, мамі дев'ятирічної Аади.",
+        "goal_uk": "Розкажи про вас і домовся про першу зустріч, яка вам підходить.",
+        "card": [
+          {
+            "id": "child",
+            "uk": "Дитині вісім років, їй бракує друзів приблизно такого віку."
+          },
+          {
+            "id": "allergy",
+            "uk": "У дитини сильна алергія на собак."
+          },
+          {
+            "id": "sunday",
+            "uk": "Вільний день у тебе один — неділя."
+          },
+          {
+            "id": "bus",
+            "uk": "Машини немає, ви їздите автобусом."
+          },
+          {
+            "id": "finnish",
+            "uk": "Ти хочеш говорити з родиною фінською, щоб звикнути до мови."
+          }
+        ],
+        "nodes": [
+          {
+            "id": "a",
+            "partner_fi": "Kaisa Virtanen.",
+            "partner_uk": "Кайса Віртанен слухає.",
+            "cue_uk": "Привітайся, скажи, хто ти і звідки в тебе цей номер.",
+            "check_uk": "Чи зрозуміло, хто телефонує і чому?",
+            "ways": [
+              {
+                "to": "b",
+                "model_fi": "Hei, täällä Sasha Koval. Sain numerosi Merjalta. Olemme kiinnostuneita teidän perheestänne."
+              }
+            ]
+          },
+          {
+            "id": "b",
+            "partner_fi": "Ai hei, ihana kuulla! Merja kertoikin, että soitat. Kerro vähän teistä. Keitä teidän perheeseenne kuuluu, ja mistä te tykkäätte?",
+            "partner_uk": "О, привіт, як приємно! Мер'я казала, що ти подзвониш. Розкажи трохи про вас. Хто у вас у родині і що ви любите?",
+            "cue_uk": "Розкажи, хто у вас у родині, скільки років дитині й що ви любите робити.",
+            "check_uk": "Чи почула б Кайса, хто ви і що любите?",
+            "ways": [
+              {
+                "to": "c",
+                "keeps": [
+                  "child"
+                ],
+                "model_fi": "Meitä on kaksi, minä ja lapseni, joka on kahdeksan. Tykkäämme uimisesta ja piirtämisestä, ja lapseni kaipaa kovasti leikkikavereita."
+              }
+            ]
+          },
+          {
+            "id": "c",
+            "partner_fi": "Kiva! Aada on yhdeksän, joten heistä tulee varmasti hyvät kaverit. Pääsisittekö te meille lauantaina kello kaksi? Sunnuntaisin Aadalla on koripalloharjoitukset, ja ne loppuvat vasta kello neljä.",
+            "partner_uk": "Чудово! Ааді дев'ять, тож вони точно подружаться. Зможете прийти до нас у суботу о другій? У неділю в Аади тренування з баскетболу, вони закінчуються аж о четвертій.",
+            "cue_uk": "Дай відповідь про день.",
+            "check_uk": "Чи зрозуміло, який день тобі підходить?",
+            "ways": [
+              {
+                "label_uk": "Погоджуюся на суботу",
+                "to": "d",
+                "breaks": [
+                  "sunday"
+                ],
+                "model_fi": "Lauantai sopii hyvin, tullaan kahdeksi."
+              },
+              {
+                "label_uk": "Пояснюю, що вільна лише неділя, і прошу інший час",
+                "to": "e",
+                "keeps": [
+                  "sunday"
+                ],
+                "model_fi": "Olen lauantaina töissä, sunnuntai on ainoa vapaapäiväni. Voisimmeko tulla harjoitusten jälkeen?"
+              }
+            ],
+            "note": {
+              "prompt_fi": "Mihin aikaan Aadan harjoitukset loppuvat sunnuntaina?",
+              "kind": "time",
+              "answer_fi": "16.00",
+              "accepted_fi": [
+                "4.00"
+              ],
+              "evidence_fi": "ne loppuvat vasta kello neljä"
+            }
+          },
+          {
+            "id": "d",
+            "partner_fi": "Hyvä, lauantaina kello kaksi. Naapurin koira on silloin meillä hoidossa. Haittaako se teitä?",
+            "partner_uk": "Добре, у суботу о другій. Тоді в нас гостює сусідський собака. Це вам не завадить?",
+            "cue_uk": "Дай відповідь про собаку.",
+            "check_uk": "Чи зрозуміло, чи може собака бути вдома?",
+            "ways": [
+              {
+                "label_uk": "Розповідаю про алергію й прошу знайти вихід",
+                "to": "g",
+                "keeps": [
+                  "allergy"
+                ],
+                "model_fi": "Valitettavasti haittaa. Lapseni on hyvin allerginen koirille. Voisiko koira olla sen päivän jossain muualla?"
+              },
+              {
+                "label_uk": "Кажу, що собака не заважає",
+                "to": "f",
+                "breaks": [
+                  "allergy"
+                ],
+                "model_fi": "Ei haittaa ollenkaan."
+              }
+            ],
+            "note": {
+              "prompt_fi": "Kenen koira on perheellä hoidossa?",
+              "kind": "word",
+              "answer_fi": "naapurin",
+              "accepted_fi": [
+                "naapuri",
+                "naapurin koira",
+                "naapurin koiraa",
+                "naapureiden",
+                "naapurien"
+              ],
+              "evidence_fi": "Naapurin koira"
+            }
+          },
+          {
+            "id": "e",
+            "partner_fi": "No, tulkaa sitten sunnuntaina kello viisi, niin syödään yhdessä. Naapurin koira on silloin meillä hoidossa. Haittaako se teitä?",
+            "partner_uk": "Ну, тоді приходьте в неділю о п'ятій, разом поїмо. Тоді в нас гостює сусідський собака. Це вам не завадить?",
+            "cue_uk": "Дай відповідь про собаку.",
+            "check_uk": "Чи зрозуміло, чи може собака бути вдома?",
+            "ways": [
+              {
+                "label_uk": "Розповідаю про алергію й прошу знайти вихід",
+                "to": "g",
+                "keeps": [
+                  "allergy"
+                ],
+                "model_fi": "Viideltä sopii hyvin, mutta koira on ongelma. Lapseni on hyvin allerginen koirille. Voisiko se olla sen illan jossain muualla?"
+              },
+              {
+                "label_uk": "Кажу, що собака не заважає",
+                "to": "f",
+                "breaks": [
+                  "allergy"
+                ],
+                "model_fi": "Viideltä sopii, eikä koira haittaa ollenkaan."
+              }
+            ],
+            "note": {
+              "prompt_fi": "Kenen koira on perheellä hoidossa?",
+              "kind": "word",
+              "answer_fi": "naapurin",
+              "accepted_fi": [
+                "naapuri",
+                "naapurin koira",
+                "naapurin koiraa",
+                "naapureiden",
+                "naapurien"
+              ],
+              "evidence_fi": "Naapurin koira"
+            }
+          },
+          {
+            "id": "f",
+            "partner_fi": "Hyvä, Aada tykkää siitä koirasta kovasti. Miten te tulette meille? Autolle löytyy paikka pihalta.",
+            "partner_uk": "Добре, Аада дуже любить того собаку. Як ви до нас доберетеся? Для машини є місце у дворі.",
+            "cue_uk": "Поясни, як ви приїдете, і запитай дорогу.",
+            "check_uk": "Чи зрозуміло, чим ви їдете, і чи є запитання про дорогу?",
+            "ways": [
+              {
+                "to": "h",
+                "keeps": [
+                  "bus"
+                ],
+                "model_fi": "Meillä ei ole autoa, joten tulemme bussilla. Millä bussilla teille pääsee?"
+              }
+            ]
+          },
+          {
+            "id": "g",
+            "partner_fi": "Voi, hyvä, että kerroit! Naapuri voi viedä koiran siskolleen, ja minä siivoan kunnolla. Miten te tulette meille? Autolle löytyy paikka pihalta.",
+            "partner_uk": "Ой, добре, що ти сказав(ла)! Сусід може відвезти собаку до сестри, а я ретельно приберу. Як ви до нас доберетеся? Для машини є місце у дворі.",
+            "cue_uk": "Поясни, як ви приїдете, і запитай дорогу.",
+            "check_uk": "Чи зрозуміло, чим ви їдете, і чи є запитання про дорогу?",
+            "ways": [
+              {
+                "to": "h",
+                "keeps": [
+                  "bus"
+                ],
+                "model_fi": "Meillä ei ole autoa, joten tulemme bussilla. Millä bussilla teille pääsee?"
+              }
+            ]
+          },
+          {
+            "id": "h",
+            "partner_fi": "Bussi kaksitoista pysähtyy melkein meidän oven edessä. Yksi juttu vielä. Mieheni Olli opiskelee englantia. Haittaako, jos puhumme välillä englantia?",
+            "partner_uk": "Автобус дванадцять зупиняється майже біля наших дверей. І ще одне. Мій чоловік Оллі вчить англійську. Ти не проти, якщо ми часом говоритимемо англійською?",
+            "cue_uk": "Дай відповідь про мову.",
+            "check_uk": "Чи зрозуміло, якою мовою ти хочеш говорити й чому?",
+            "ways": [
+              {
+                "label_uk": "Кажу, що хочу говорити фінською, і пояснюю чому",
+                "to": "x",
+                "keeps": [
+                  "finnish"
+                ],
+                "model_fi": "Puhuisin mieluummin suomea, koska haluan tottua siihen. Voitteko puhua vähän hitaammin, jos en ymmärrä?"
+              },
+              {
+                "label_uk": "Погоджуюся на англійську",
+                "to": "y",
+                "breaks": [
+                  "finnish"
+                ],
+                "model_fi": "Ei haittaa, voidaan puhua välillä englantia."
+              }
+            ],
+            "note": {
+              "prompt_fi": "Mikä on bussin numero?",
+              "kind": "number",
+              "answer_fi": "12",
+              "accepted_fi": [],
+              "evidence_fi": "Bussi kaksitoista"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "id": "x",
+            "partner_fi": "Totta kai, puhutaan suomea ja ihan rauhassa. Leivotaan yhdessä pullaa, se on helppo tapa aloittaa. Nähdään pian!",
+            "partner_uk": "Звісно, говоритимемо фінською, без поспіху. Спечемо разом булочки, з цього легко почати. До зустрічі!",
+            "agreed_uk": "Про зустріч домовлено, і вдома говоритимуть фінською.",
+            "note": {
+              "prompt_fi": "Mitä perheen kanssa leivotaan?",
+              "kind": "word",
+              "answer_fi": "pullaa",
+              "accepted_fi": [
+                "pulla",
+                "pullat",
+                "pullia",
+                "yhdessä pullaa",
+                "leivotaan pullaa",
+                "leivotaan yhdessä pullaa"
+              ],
+              "evidence_fi": "Leivotaan yhdessä pullaa"
+            }
+          },
+          {
+            "id": "y",
+            "partner_fi": "Kiva, Olli ilahtuu! Leivotaan yhdessä pullaa, se on helppo tapa aloittaa. Nähdään pian!",
+            "partner_uk": "Чудово, Оллі зрадіє! Спечемо разом булочки, з цього легко почати. До зустрічі!",
+            "agreed_uk": "Про зустріч домовлено, але частину часу говоритимуть англійською.",
+            "note": {
+              "prompt_fi": "Mitä perheen kanssa leivotaan?",
+              "kind": "word",
+              "answer_fi": "pullaa",
+              "accepted_fi": [
+                "pulla",
+                "pullat",
+                "pullia",
+                "yhdessä pullaa",
+                "leivotaan pullaa",
+                "leivotaan yhdessä pullaa"
+              ],
+              "evidence_fi": "Leivotaan yhdessä pullaa"
+            }
+          }
+        ]
+      },
+      "change": {
+        "intro_uk": "За два дні до зустрічі пише Кайса.",
+        "from_uk": "Кайса, мама Аади",
+        "text_fi": "Hei! Ikävä uutinen: Aada on kuumeessa, joten emme voi ottaa vieraita tänä viikonloppuna. Ensi viikonloppuna olemme mummolassa. Voimme nähdä joko ensi viikon keskiviikkona klo 17 tai kahden viikon päästä sunnuntaina klo 17. Kumpi sopii teille paremmin? Aada odottaa teitä kovasti! T. Kaisa",
+        "text_uk": "Привіт! Сумна новина: в Аади температура, тож ці вихідні ми не можемо приймати гостей. Наступні вихідні ми в бабусі. Можемо побачитися або наступної середи о 17-й, або за два тижні в неділю о 17-й. Що вам краще підходить? Аада дуже на вас чекає! Кайса",
+        "task_uk": "Напиши Кайсі. Відгукнися на новину про Ааду, вибери день і поясни, чому саме він.",
+        "ways": [
+          {
+            "label_uk": "Вибираю середу наступного тижня",
+            "model_fi": "Hei Kaisa!\n\nVoi Aadaa, toivottavasti hän paranee pian! Meille sopii hyvin ensi viikon keskiviikko kello 17, koska pääsen silloin töistä jo neljältä. Lapsenikin odottaa tapaamista kovasti, ja kaksi viikkoa tuntuisi hänestä pitkältä ajalta. Voimmeko tuoda jotain mukanamme?\n\nTerveisin\nSasha"
+          },
+          {
+            "label_uk": "Вибираю неділю за два тижні",
+            "model_fi": "Hei Kaisa!\n\nPaljon terveisiä Aadalle, toivottavasti kuume laskee pian! Arki-iltaisin meillä on vähän kiire, joten sunnuntai kahden viikon päästä sopisi paremmin. Silloin meillä on koko ilta aikaa, ja Aada ehtii parantua rauhassa. Tulemme siis kello 17.\n\nTerveisin\nSasha"
+          }
+        ],
+        "checks_uk": [
+          "Чи є добре слово для хворої дитини?",
+          "Чи зрозуміло, який день і час ти вибираєш?",
+          "Чи пояснено, чому саме цей день?"
+        ]
+      },
+      "switch": {
+        "role_uk": "Тепер ти — Мер'я, координаторка програми. Тобі пише мама, яка вагається.",
+        "card": [
+          "Перший раз можна зустрітися не вдома, а в бібліотеці чи парку, і ти теж можеш прийти.",
+          "Участь безкоштовна.",
+          "Якщо родини не порозуміються, ти шукаєш іншу, і ніхто не ображається."
+        ],
+        "text_fi": "Hei Merja! Tyttäreni haluaisi tutustua suomalaiseen perheeseen, mutta minua jännittää. Puhun suomea hitaasti, ja vieraaseen kotiin on outoa mennä. Mitä teemme, jos emme viihdy yhdessä? Ja maksaako tämä jotain? Terveisin Olena",
+        "text_uk": "Вітаю, Мер'є! Моя донька хотіла б познайомитися з фінською родиною, але я хвилююся. Я повільно говорю фінською, і якось дивно йти до чужого дому. Що нам робити, якщо нам не буде добре разом? І чи це щось коштує? З повагою, Олена",
+        "task_uk": "Дай відповідь Олені: підбадьор, поясни, як може пройти перша зустріч, і дай відповіді на її запитання.",
+        "checks_uk": [
+          "Чи є в тексті слова, які підбадьорюють?",
+          "Чи запропоновано, де й як зустрітися вперше?",
+          "Чи є відповіді про гроші й про те, що робити, якщо не складеться?"
+        ],
+        "model_fi": "Hei Olena!\n\nKiitos viestistäsi. Ymmärrän hyvin, että sinua jännittää. Se on ihan tavallista. Hidas suomi ei haittaa ollenkaan. Ensimmäisellä kerralla voitte tavata vaikka kirjastossa tai puistossa, ja minäkin voin tulla mukaan. Toiminta on ilmaista. Jos ette viihdy yhdessä, etsin teille toisen perheen, eikä kukaan loukkaannu. Kokeillaanko?\n\nTerveisin\nMerja"
+      },
+      "later": {
+        "task_uk": "Знайома людина щойно переїхала й нікого тут не знає. Розкажи з пам'яті, як ви знайшли родину: кого обрали, про що довелося домовлятися, що змінилося і чи радиш ти таку програму.",
+        "checks_uk": [
+          "Чи зрозуміло, яку родину ви обрали й чому?",
+          "Чи сказано, про що довелося домовлятися?",
+          "Чи сказано, що змінилося потім, і чи є порада?"
+        ],
+        "model_fi": "Ilmoittauduin ohjelmaan, jossa suomalaiset perheet tutustuvat uusiin ihmisiin. Luin kolmen perheen esittelyt ja valitsin perheen, jolla ei ole koiraa ja jonka luo pääsee bussilla. Puhelimessa kerroin meistä, ja sovimme ensimmäisestä tapaamisesta. Sitten perheen tytär tuli kipeäksi, ja jouduimme siirtämään tapaamista. Suosittelen ohjelmaa sinullekin. Kerro heti alussa, mikä sinulle on tärkeää, niin löydät sopivan perheen."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-asiat",
+        "content_hash": "sha256:8c61ba4d120d38058056d8675f52c10f24c6b41b7ae05c919dfb22fea4577bae"
+      }
+    },
+    {
+      "id": "mt-fridge",
+      "level": "B1",
+      "place": "services",
+      "title_uk": "Холодильник зламався",
+      "role_uk": "У четвер увечері в тебе зламався холодильник. Новий потрібен швидко, а кухня маленька.",
+      "goal_uk": "Вибери новий холодильник, домовся з магазином про доставку й ціну та впорайся, коли щось зміниться.",
+      "card": [
+        {
+          "id": "width",
+          "uk": "Місце на кухні завширшки 60 сантиметрів, ширший не стане."
+        },
+        {
+          "id": "money",
+          "uk": "Ти можеш заплатити щонайбільше 500 євро за все разом."
+        },
+        {
+          "id": "lift",
+          "uk": "Ти живеш на четвертому поверсі, ліфта немає."
+        },
+        {
+          "id": "home",
+          "uk": "У будні вдома хтось є лише після 16-ї."
+        },
+        {
+          "id": "old",
+          "uk": "Старий холодильник треба забрати: сам(а) його не вивезеш."
+        }
+      ],
+      "read": {
+        "intro_uk": "Три оголошення з магазинів. Порівняй їх зі своєю карткою.",
+        "offers": [
+          {
+            "id": "a",
+            "title_fi": "Perhekaappi Pakkanen",
+            "text_fi": "Tilaa koko perheen ruoille! Kaappi on 70 cm leveä ja 180 cm korkea, ja pakastimessa on neljä laatikkoa. Hinta on 480 euroa, ja siihen sisältyvät kuljetus, kantaminen myös hissittömään taloon ja vanhan laitteen kierrätys. Toimitamme arkisin kello 8–20."
+          },
+          {
+            "id": "b",
+            "title_fi": "Jääkaappi Viima",
+            "text_fi": "Hiljainen ja vähän sähköä kuluttava kaappi pieneen keittiöön, leveys 55 cm. Hinta on 399 euroa ja kotiinkuljetus 40 euroa. Kannamme kaapin ylös, vaikka hissiä ei olisi, ja viemme vanhan samalla pois. Automme liikkuu arkiaamuisin ennen kello kymmentä, joten uusi kaappi on paikallaan jo ennen lounasta."
+          },
+          {
+            "id": "c",
+            "title_fi": "Jääkaappi Halla",
+            "text_fi": "Korkea ja kapea: leveys 59 cm, korkeus 186 cm. Hinta 440 euroa. Kuljetus maksaa 30 euroa, ja ajan voit valita itse aamusta iltaan. Kysy myyjältä kantamisesta, jos talossa ei ole hissiä. Viemme vanhan kaapin samalla pois, jos kerrot siitä etukäteen."
+          }
+        ],
+        "fits": "c",
+        "others": [
+          {
+            "offer": "a",
+            "breaks": "width",
+            "evidence_fi": "Kaappi on 70 cm leveä"
+          },
+          {
+            "offer": "b",
+            "breaks": "home",
+            "evidence_fi": "Automme liikkuu arkiaamuisin ennen kello kymmentä"
+          }
+        ]
+      },
+      "voice": {
+        "intro_uk": "У п'ятницю ти замовив(ла) холодильник на сайті. З магазину лишили голосове повідомлення.",
+        "from_uk": "Тімо, продавець",
+        "text_fi": "Hei, Timo tässä kodinkoneliikkeestä. Kiitos tilauksesta! Huomasin juuri, että Halla on loppunut varastosta. Myymälässä on vielä yksi kappale, mutta sen ovessa on pieni naarmu. Soittaisitko minulle, niin mietitään, mitä tehdään? Olen täällä tänään seitsemään asti.",
+        "text_uk": "Вітаю, це Тімо з магазину побутової техніки. Дякую за замовлення! Щойно помітив, що «Галла» на складі закінчилася. У магазині є ще одна, але на її дверцятах маленька подряпина. Подзвони мені, будь ласка, подумаємо, що робити. Сьогодні я тут до сьомої.",
+        "details": [
+          {
+            "prompt_fi": "Mitä kaapin ovessa on?",
+            "kind": "word",
+            "answer_fi": "naarmu",
+            "accepted_fi": [
+              "pieni naarmu",
+              "naarmuja",
+              "ovessa on naarmu",
+              "ovessa on pieni naarmu",
+              "naarmu ovessa",
+              "pieni naarmu ovessa"
+            ],
+            "evidence_fi": "sen ovessa on pieni naarmu"
+          },
+          {
+            "prompt_fi": "Mihin asti Timo on tänään töissä?",
+            "kind": "time",
+            "answer_fi": "19.00",
+            "accepted_fi": [
+              "7.00"
+            ],
+            "evidence_fi": "Olen täällä tänään seitsemään asti"
+          }
+        ]
+      },
+      "talk": {
+        "id": "mt-fridge-1",
+        "title_uk": "Холодильник зламався",
+        "situation_uk": "Ти телефонуєш до магазину побутової техніки.",
+        "goal_uk": "Домовся, який холодильник, коли й за скільки тобі привезуть.",
+        "card": [
+          {
+            "id": "width",
+            "uk": "Місце на кухні завширшки 60 сантиметрів, ширший не стане."
+          },
+          {
+            "id": "money",
+            "uk": "Ти можеш заплатити щонайбільше 500 євро за все разом."
+          },
+          {
+            "id": "lift",
+            "uk": "Ти живеш на четвертому поверсі, ліфта немає."
+          },
+          {
+            "id": "home",
+            "uk": "У будні вдома хтось є лише після 16-ї."
+          },
+          {
+            "id": "old",
+            "uk": "Старий холодильник треба забрати: сам(а) його не вивезеш."
+          }
+        ],
+        "nodes": [
+          {
+            "id": "a",
+            "partner_fi": "Kodinkoneliike, Timo puhelimessa.",
+            "partner_uk": "Магазин побутової техніки, Тімо слухає.",
+            "cue_uk": "Привітайся, скажи, хто ти і в якій справі телефонуєш.",
+            "check_uk": "Чи зрозуміло, хто телефонує і про що йдеться?",
+            "ways": [
+              {
+                "to": "b",
+                "model_fi": "Hei, täällä Sasha Koval. Jätit minulle viestin jääkaapista, jonka tilasin."
+              }
+            ]
+          },
+          {
+            "id": "b",
+            "partner_fi": "Hei, kiva, että soitit! Voin siis myydä sen kaapin, jossa on naarmu, kymmenen euroa halvemmalla. Toinen vaihtoehto on Halla Plus. Se on ihan uusi ja samanhintainen kuin tilaamasi, mutta kymmenen senttiä leveämpi. Kumman otat?",
+            "partner_uk": "Привіт, добре, що дзвониш! Отже, можу продати ту, що з подряпиною, на десять євро дешевше. Інший варіант — «Галла плюс». Вона зовсім нова й коштує стільки ж, як та, що ти замовив(ла), але на десять сантиметрів ширша. Яку береш?",
+            "cue_uk": "Вибери холодильник і поясни чому.",
+            "check_uk": "Чи зрозуміло, який холодильник ти береш?",
+            "ways": [
+              {
+                "label_uk": "Беру той, що з подряпиною",
+                "to": "c",
+                "keeps": [
+                  "width"
+                ],
+                "model_fi": "Otan sen, jossa on naarmu. Leveämpi kaappi ei mahdu keittiööni."
+              },
+              {
+                "label_uk": "Беру новий, ширший",
+                "to": "d",
+                "breaks": [
+                  "width"
+                ],
+                "model_fi": "Otan mieluummin sen uuden Plussan."
+              }
+            ]
+          },
+          {
+            "id": "c",
+            "partner_fi": "Hyvä, naarmu on onneksi oven alareunassa. Monennessa kerroksessa asut, ja onko talossa hissi?",
+            "partner_uk": "Добре, подряпина, на щастя, внизу дверцят. На якому поверсі ти живеш і чи є в будинку ліфт?",
+            "cue_uk": "Дай відповідь на обидва запитання.",
+            "check_uk": "Чи названо поверх і чи сказано про ліфт?",
+            "ways": [
+              {
+                "to": "e",
+                "keeps": [
+                  "lift"
+                ],
+                "model_fi": "Asun neljännessä kerroksessa, eikä talossa ole hissiä."
+              }
+            ]
+          },
+          {
+            "id": "d",
+            "partner_fi": "Hyvä, siinä on kunnon pakastinkin. Monennessa kerroksessa asut, ja onko talossa hissi?",
+            "partner_uk": "Добре, у ній і морозильник чималий. На якому поверсі ти живеш і чи є в будинку ліфт?",
+            "cue_uk": "Дай відповідь на обидва запитання.",
+            "check_uk": "Чи названо поверх і чи сказано про ліфт?",
+            "ways": [
+              {
+                "to": "f",
+                "keeps": [
+                  "lift"
+                ],
+                "model_fi": "Asun neljännessä kerroksessa, eikä talossa ole hissiä."
+              }
+            ]
+          },
+          {
+            "id": "e",
+            "partner_fi": "Neljäs kerros ilman hissiä, selvä. Kantaminen maksaa silloin kuusikymmentä euroa. Yhteensä se tekee viisisataakaksikymmentä euroa. Sopiiko se?",
+            "partner_uk": "Четвертий поверх без ліфта, зрозуміло. Тоді занести нагору коштує шістдесят євро. Усе разом — п'ятсот двадцять євро. Підходить?",
+            "cue_uk": "Дай відповідь про ціну.",
+            "check_uk": "Чи зрозуміло, чи підходить тобі ця сума?",
+            "ways": [
+              {
+                "label_uk": "Кажу, що маю щонайбільше 500 євро",
+                "to": "h",
+                "keeps": [
+                  "money"
+                ],
+                "model_fi": "Se on minulle vähän liikaa. Voin maksaa enintään viisisataa euroa. Tulisitko vähän vastaan?"
+              },
+              {
+                "label_uk": "Погоджуюся на цю суму",
+                "to": "g",
+                "breaks": [
+                  "money"
+                ],
+                "model_fi": "Sopii, otetaan se niin."
+              }
+            ],
+            "note": {
+              "prompt_fi": "Paljonko kantaminen neljänteen kerrokseen maksaa?",
+              "kind": "price",
+              "answer_fi": "60 euroa",
+              "accepted_fi": [],
+              "evidence_fi": "Kantaminen maksaa silloin kuusikymmentä euroa"
+            }
+          },
+          {
+            "id": "f",
+            "partner_fi": "Neljäs kerros ilman hissiä, selvä. Kantaminen maksaa silloin kuusikymmentä euroa. Yhteensä se tekee viisisataakolmekymmentä euroa. Sopiiko se?",
+            "partner_uk": "Четвертий поверх без ліфта, зрозуміло. Тоді занести нагору коштує шістдесят євро. Усе разом — п'ятсот тридцять євро. Підходить?",
+            "cue_uk": "Дай відповідь про ціну.",
+            "check_uk": "Чи зрозуміло, чи підходить тобі ця сума?",
+            "ways": [
+              {
+                "label_uk": "Кажу, що маю щонайбільше 500 євро",
+                "to": "h",
+                "keeps": [
+                  "money"
+                ],
+                "model_fi": "Se on minulle vähän liikaa. Voin maksaa enintään viisisataa euroa. Tulisitko vähän vastaan?"
+              },
+              {
+                "label_uk": "Погоджуюся на цю суму",
+                "to": "g",
+                "breaks": [
+                  "money"
+                ],
+                "model_fi": "Sopii, otetaan se niin."
+              }
+            ],
+            "note": {
+              "prompt_fi": "Paljonko kantaminen neljänteen kerrokseen maksaa?",
+              "kind": "price",
+              "answer_fi": "60 euroa",
+              "accepted_fi": [],
+              "evidence_fi": "Kantaminen maksaa silloin kuusikymmentä euroa"
+            }
+          },
+          {
+            "id": "g",
+            "partner_fi": "Hienoa. Kuljettajat tulevat maanantaina kahdeksan ja kahdentoista välillä. Onko joku silloin kotona?",
+            "partner_uk": "Чудово. Водії приїдуть у понеділок між восьмою і дванадцятою. Чи буде хтось удома?",
+            "cue_uk": "Дай відповідь про час.",
+            "check_uk": "Чи зрозуміло, коли вдома хтось буде?",
+            "ways": [
+              {
+                "label_uk": "Погоджуюся на ранок",
+                "to": "i",
+                "breaks": [
+                  "home"
+                ],
+                "model_fi": "Kyllä, järjestän niin, että joku on kotona."
+              },
+              {
+                "label_uk": "Кажу, що вдома хтось є лише після 16-ї",
+                "to": "j",
+                "keeps": [
+                  "home"
+                ],
+                "model_fi": "Valitettavasti ei. Olen töissä neljään asti. Voisivatko he tulla vasta sen jälkeen?"
+              }
+            ],
+            "note": {
+              "prompt_fi": "Mitä aikaa Timo ehdottaa ensin?",
+              "kind": "hours",
+              "answer_fi": "8.00-12.00",
+              "accepted_fi": [
+                "8-12"
+              ],
+              "evidence_fi": "kahdeksan ja kahdentoista välillä"
+            }
+          },
+          {
+            "id": "h",
+            "partner_fi": "No, sovitaan viisisataa euroa kaikesta. Kuljettajat tulevat maanantaina kahdeksan ja kahdentoista välillä. Onko joku silloin kotona?",
+            "partner_uk": "Гаразд, домовмося на п'ятсот євро за все. Водії приїдуть у понеділок між восьмою і дванадцятою. Чи буде хтось удома?",
+            "cue_uk": "Дай відповідь про час.",
+            "check_uk": "Чи зрозуміло, коли вдома хтось буде?",
+            "ways": [
+              {
+                "label_uk": "Погоджуюся на ранок",
+                "to": "i",
+                "breaks": [
+                  "home"
+                ],
+                "model_fi": "Kyllä, järjestän niin, että joku on kotona."
+              },
+              {
+                "label_uk": "Кажу, що вдома хтось є лише після 16-ї",
+                "to": "j",
+                "keeps": [
+                  "home"
+                ],
+                "model_fi": "Valitettavasti ei. Olen töissä neljään asti. Voisivatko he tulla vasta sen jälkeen?"
+              }
+            ],
+            "note": {
+              "prompt_fi": "Mitä aikaa Timo ehdottaa ensin?",
+              "kind": "hours",
+              "answer_fi": "8.00-12.00",
+              "accepted_fi": [
+                "8-12"
+              ],
+              "evidence_fi": "kahdeksan ja kahdentoista välillä"
+            }
+          },
+          {
+            "id": "i",
+            "partner_fi": "Selvä, maanantaiaamuna sitten. Onko vielä jotain, mitä kuljettajien pitäisi tietää?",
+            "partner_uk": "Зрозуміло, тоді в понеділок зранку. Чи є ще щось, що треба знати водіям?",
+            "cue_uk": "Дай відповідь на запитання.",
+            "check_uk": "Чи зрозуміло, чи треба водіям щось іще?",
+            "ways": [
+              {
+                "label_uk": "Прошу забрати старий холодильник",
+                "to": "x",
+                "keeps": [
+                  "old"
+                ],
+                "model_fi": "On yksi asia. Voisivatko he viedä samalla vanhan jääkaapin pois?"
+              },
+              {
+                "label_uk": "Кажу, що це все",
+                "to": "y",
+                "breaks": [
+                  "old"
+                ],
+                "model_fi": "Ei ole, siinä oli kaikki."
+              }
+            ]
+          },
+          {
+            "id": "j",
+            "partner_fi": "Sitten laitan sinut päivän viimeiseksi, kello viiden jälkeen. Onko vielä jotain, mitä kuljettajien pitäisi tietää?",
+            "partner_uk": "Тоді приїдуть до тебе наприкінці дня, після п'ятої. Чи є ще щось, що треба знати водіям?",
+            "cue_uk": "Дай відповідь на запитання.",
+            "check_uk": "Чи зрозуміло, чи треба водіям щось іще?",
+            "ways": [
+              {
+                "label_uk": "Прошу забрати старий холодильник",
+                "to": "x",
+                "keeps": [
+                  "old"
+                ],
+                "model_fi": "On yksi asia. Voisivatko he viedä samalla vanhan jääkaapin pois?"
+              },
+              {
+                "label_uk": "Кажу, що це все",
+                "to": "y",
+                "breaks": [
+                  "old"
+                ],
+                "model_fi": "Ei ole, siinä oli kaikki."
+              }
+            ]
+          }
+        ],
+        "ends": [
+          {
+            "id": "x",
+            "partner_fi": "Totta kai, se onnistuu samalla kertaa. Tyhjennä se valmiiksi. Kuljettaja soittaa sinulle puoli tuntia ennen tuloaan. Hyvää viikonloppua!",
+            "partner_uk": "Звісно, заберуть тим самим рейсом. Звільни його заздалегідь. Водій подзвонить тобі за пів години до приїзду. Гарних вихідних!",
+            "agreed_uk": "Холодильник привезуть, а старий заберуть.",
+            "note": {
+              "prompt_fi": "Kuinka paljon ennen tuloaan kuljettaja soittaa?",
+              "kind": "word",
+              "answer_fi": "puoli tuntia",
+              "accepted_fi": [
+                "puoli tuntia ennen",
+                "puoli tuntia ennen tuloaan",
+                "puoli tuntia aikaisemmin",
+                "puolituntia",
+                "puoltituntia",
+                "30 min ennen",
+                "30 minuuttia",
+                "30 min",
+                "30 minuuttia ennen",
+                "kolmekymmentä minuuttia",
+                "puolen tunnin"
+              ],
+              "evidence_fi": "puoli tuntia ennen"
+            }
+          },
+          {
+            "id": "y",
+            "partner_fi": "Hyvä. Kuljettaja soittaa sinulle puoli tuntia ennen tuloaan. Hyvää viikonloppua!",
+            "partner_uk": "Добре. Водій подзвонить тобі за пів години до приїзду. Гарних вихідних!",
+            "agreed_uk": "Холодильник привезуть, але старий лишиться в тебе.",
+            "note": {
+              "prompt_fi": "Kuinka paljon ennen tuloaan kuljettaja soittaa?",
+              "kind": "word",
+              "answer_fi": "puoli tuntia",
+              "accepted_fi": [
+                "puoli tuntia ennen",
+                "puoli tuntia ennen tuloaan",
+                "puoli tuntia aikaisemmin",
+                "puolituntia",
+                "puoltituntia",
+                "30 min ennen",
+                "30 minuuttia",
+                "30 min",
+                "30 minuuttia ennen",
+                "kolmekymmentä minuuttia",
+                "puolen tunnin"
+              ],
+              "evidence_fi": "puoli tuntia ennen"
+            }
+          }
+        ]
+      },
+      "change": {
+        "intro_uk": "У неділю ввечері приходить повідомлення з магазину.",
+        "from_uk": "Тімо, продавець",
+        "text_fi": "Hei! Ikävä juttu: kuljetusautomme meni rikki, emmekä pääse tulemaan luoksesi maanantaina. Voimme tuoda jääkaapin torstaina klo 17 jälkeen. Voit myös hakea sen itse jo maanantai-iltana. Saat meiltä peräkärryn lainaksi, ja silloin et maksa kuljetuksesta etkä kantamisesta mitään. Kumpi sopii sinulle? T. Timo",
+        "text_uk": "Вітаю! Прикра річ: наша вантажівка зламалася, і в понеділок ми до тебе не доїдемо. Можемо привезти холодильник у четвер після 17-ї. Або можеш забрати його сам(а) вже в понеділок увечері. Причіп позичимо, і тоді за доставку й занесення нічого не платиш. Що тобі підходить? Тімо",
+        "task_uk": "Напиши Тімо. Скажи, що вибираєш, поясни чому й попроси про те, що тобі для цього потрібно.",
+        "ways": [
+          {
+            "label_uk": "Чекаю до четверга й прошу щось натомість",
+            "model_fi": "Hei Timo!\n\nHarmi, että auto meni rikki. En pysty hakemaan jääkaappia itse, koska minulla ei ole autoa ja asun neljännessä kerroksessa. Torstai kello 17 jälkeen siis sopii. Joudun kuitenkin olemaan vielä monta päivää ilman jääkaappia. Voisitteko lainata minulle siksi ajaksi kylmälaukun tai antaa pienen alennuksen?\n\nTerveisin\nSasha Koval"
+          },
+          {
+            "label_uk": "Забираю сам(а) в понеділок",
+            "model_fi": "Hei Timo!\n\nKiitos viestistä. En halua odottaa torstaihin, koska en pärjää niin kauan ilman jääkaappia. Haen jääkaapin itse maanantai-iltana noin kello 18, ja kaverini tulee autolla mukaan. Tarvitsemme peräkärryn lainaksi. Voisiko joku teiltä auttaa nostamaan kaapin kärryyn? Voinko tuoda vanhan kaapin samalla teille?\n\nTerveisin\nSasha Koval"
+          }
+        ],
+        "checks_uk": [
+          "Чи зрозуміло, що ти вибираєш і який це день?",
+          "Чи пояснено, чому саме так?",
+          "Чи є ввічливе прохання?"
+        ]
+      },
+      "switch": {
+        "role_uk": "Тепер ти — Тімо з магазину. Тобі пише покупчиня.",
+        "card": [
+          "Майстер може прийти завтра о 10-й або в п'ятницю о 15-й.",
+          "Холодильник на гарантії, ремонт безкоштовний.",
+          "Якщо полагодити не вдасться, магазин замінить його новим."
+        ],
+        "text_fi": "Hei! Ostin teiltä kolme viikkoa sitten jääkaapin, ja nyt se pitää niin kovaa ääntä, että herään siihen yöllä. Olen aika pettynyt. Voiko sen korjata, ja paljonko se maksaa? Olen kotona vain aamupäivisin. Terveisin Laura Niemi",
+        "text_uk": "Вітаю! Три тижні тому я купила у вас холодильник, а тепер він так гуде, що я вночі прокидаюся. Я доволі розчарована. Чи можна його полагодити і скільки це коштує? Я вдома лише в першій половині дня. З повагою, Лаура Ніємі",
+        "task_uk": "Дай відповідь Лаурі: вибачся, запропонуй час, який їй підходить, і поясни, що буде з грошима.",
+        "checks_uk": [
+          "Чи є вибачення?",
+          "Чи запропоновано час, який підходить покупчині?",
+          "Чи сказано про ціну й про те, що буде, якщо ремонт не допоможе?"
+        ],
+        "model_fi": "Hei Laura!\n\nOlen pahoillani, että uusi jääkaappi häiritsee untasi. Asentajamme voi tulla jo huomenna kello 10. Korjaus ei maksa sinulle mitään, koska kaapissa on takuu. Jos vikaa ei saada korjattua, vaihdamme kaapin uuteen. Sopiiko tämä aika sinulle?\n\nTerveisin\nTimo"
+      },
+      "later": {
+        "task_uk": "У колеги зламалася плита, і він питає, як це було в тебе. Розкажи з пам'яті: який холодильник ти вибрав(ла), про що довелося домовлятися з магазином, що пішло не так і що ти порадиш.",
+        "checks_uk": [
+          "Чи зрозуміло, що ти вибрав(ла) і чому?",
+          "Чи сказано, про що довелося домовлятися?",
+          "Чи сказано, що пішло не так, і чи є порада?"
+        ],
+        "model_fi": "Jääkaappini meni rikki, ja tarvitsin uuden nopeasti. Vertasin kolmea mainosta ja valitsin kapean kaapin, koska keittiöni on pieni. Tilaamani malli oli loppunut, joten soitin kauppaan ja sovin toisesta kaapista, hinnasta ja kuljetuksesta. Asun neljännessä kerroksessa ilman hissiä, ja kantamisesta pyydettiin lisämaksua. Sitten vielä kuljetusauto meni rikki, ja jouduimme sopimaan kaikesta uudestaan. Neuvoisin sinua mittaamaan keittiön ja kysymään heti kokonaishintaa."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-asiat",
+        "content_hash": "sha256:f7c230ab6b73a3febb2c68398e1ec70c665669d6fa3f247d2d97f30530094b4b"
+      }
+    },
+    {
+      "id": "mt-guitar",
+      "level": "B1",
+      "place": "culture",
+      "title_uk": "Перша гітара",
+      "role_uk": "Ти давно хочеш навчитися грати на гітарі, але досі не тримав(ла) її в руках.",
+      "goal_uk": "Вибери уроки, домовся з учителем про час, інструмент і ціну та впорайся, коли щось зміниться.",
+      "card": [
+        {
+          "id": "notes",
+          "uk": "Ти ніколи не грав(ла) й нот не знаєш."
+        },
+        {
+          "id": "evening",
+          "uk": "Навчатися можеш лише в будні після 18-ї."
+        },
+        {
+          "id": "money",
+          "uk": "Ти можеш платити щонайбільше 35 євро на тиждень."
+        },
+        {
+          "id": "own",
+          "uk": "Гітари в тебе немає."
+        },
+        {
+          "id": "song",
+          "uk": "За три місяці сестрі виповнюється тридцять: хочеш зіграти їй одну пісню."
+        }
+      ],
+      "read": {
+        "intro_uk": "Три оголошення про уроки гітари. Порівняй їх зі своєю карткою.",
+        "offers": [
+          {
+            "id": "a",
+            "title_fi": "Kitaraa aikuisille, opettaja Sampo Lehto",
+            "text_fi": "Opetan yhtä oppilasta kerrallaan. Aiempaa kokemusta ei tarvita, ja nuottien sijasta käytämme kuvia ja kuuntelemme. Soitamme lauluja, jotka valitset itse. Tunti maksaa 35 euroa viikossa. Opetan arkisin kello 14–20. Kysy myös lainakitaraa."
+          },
+          {
+            "id": "b",
+            "title_fi": "Kitararyhmä Kuusi kieltä",
+            "text_fi": "Soitamme pienessä ryhmässä tiistaisin kello 18.30. Kausi maksaa 180 euroa, siis 15 euroa viikossa, ja kitarat saa meiltä. Jokainen harjoittelee myös yhden oman laulun. Kurssikirja on kirjoitettu nuoteilla, joten niitä pitää osata lukea jo ensimmäisellä kerralla."
+          },
+          {
+            "id": "c",
+            "title_fi": "Musiikkikoulu Sävel: alkeet nopeasti",
+            "text_fi": "Yksityistunteja aikuisille, jotka aloittavat aivan nollasta. Nuotteja ei tarvitse osata. Valitset itse laulun, jonka haluat oppia, ja saat kitaran lainaksi kotiin. Hinta on 30 euroa viikossa. Tunnit pidetään, kun lapset ovat koulussa: maanantaista perjantaihin kello 9–14."
+          }
+        ],
+        "fits": "a",
+        "others": [
+          {
+            "offer": "b",
+            "breaks": "notes",
+            "evidence_fi": "Kurssikirja on kirjoitettu nuoteilla"
+          },
+          {
+            "offer": "c",
+            "breaks": "evening",
+            "evidence_fi": "maanantaista perjantaihin kello 9–14"
+          }
+        ]
+      },
+      "voice": {
+        "intro_uk": "Ти написав(ла) вчителеві. Він лишив голосове повідомлення.",
+        "from_uk": "Сампо, учитель гітари",
+        "text_fi": "Moi, Sampo Lehto tässä. Kiva, että haluat oppia soittamaan kitaraa! Tuntini ovat nyt melkein täynnä, mutta yksi aika on vielä vapaana. Myös kitarasta pitää vähän jutella. Voisitko soittaa minulle tänään? Opetan puoli kahdeksaan asti, joten soita vasta sen jälkeen.",
+        "text_uk": "Привіт, це Сампо Легто. Чудово, що хочеш навчитися грати на гітарі! Мої уроки зараз майже всі зайняті, але одна година ще вільна. Про гітару теж треба трохи поговорити. Подзвони мені, будь ласка, сьогодні. Я веду уроки до пів на восьму, тож дзвони вже після того.",
+        "details": [
+          {
+            "prompt_fi": "Montako aikaa Sampolla on vielä vapaana?",
+            "kind": "number",
+            "answer_fi": "1",
+            "accepted_fi": [
+              "yksi aika"
+            ],
+            "evidence_fi": "yksi aika on vielä vapaana"
+          },
+          {
+            "prompt_fi": "Mihin asti Sampo opettaa tänään?",
+            "kind": "time",
+            "answer_fi": "19.30",
+            "accepted_fi": [
+              "7.30"
+            ],
+            "evidence_fi": "Opetan puoli kahdeksaan asti"
+          }
+        ]
+      },
+      "talk": {
+        "id": "mt-guitar-1",
+        "title_uk": "Перша гітара",
+        "situation_uk": "Ти телефонуєш учителеві гітари ввечері, коли його уроки скінчилися.",
+        "goal_uk": "Домовся про перший урок так, щоб час, інструмент і ціна тобі підходили.",
+        "card": [
+          {
+            "id": "notes",
+            "uk": "Ти ніколи не грав(ла) й нот не знаєш."
+          },
+          {
+            "id": "evening",
+            "uk": "Навчатися можеш лише в будні після 18-ї."
+          },
+          {
+            "id": "money",
+            "uk": "Ти можеш платити щонайбільше 35 євро на тиждень."
+          },
+          {
+            "id": "own",
+            "uk": "Гітари в тебе немає."
+          },
+          {
+            "id": "song",
+            "uk": "За три місяці сестрі виповнюється тридцять: хочеш зіграти їй одну пісню."
+          }
+        ],
+        "nodes": [
+          {
+            "id": "a",
+            "partner_fi": "Sampo Lehto.",
+            "partner_uk": "Сампо Легто слухає.",
+            "cue_uk": "Привітайся, скажи, хто ти і чому телефонуєш.",
+            "check_uk": "Чи зрозуміло, хто телефонує і чому?",
+            "ways": [
+              {
+                "to": "b",
+                "model_fi": "Hei, täällä Sasha Koval. Jätit minulle viestin kitaratunneista."
+              }
+            ]
+          },
+          {
+            "id": "b",
+            "partner_fi": "Moi, kiva, että soitit! Kerro ensin vähän itsestäsi. Oletko soittanut jotain aikaisemmin, ja miksi valitsit juuri kitaran?",
+            "partner_uk": "Привіт, добре, що дзвониш! Спершу розкажи трохи про себе. Чи грав(ла) ти на чомусь раніше і чому вибрав(ла) саме гітару?",
+            "cue_uk": "Розкажи про свій досвід і поясни, чим тобі подобається гітара.",
+            "check_uk": "Чи сказано і про досвід, і про причину?",
+            "ways": [
+              {
+                "to": "c",
+                "keeps": [
+                  "notes"
+                ],
+                "model_fi": "En ole soittanut mitään enkä osaa lukea nuotteja. Valitsin kitaran, koska sen voi ottaa mukaan minne vain ja sen kanssa voi laulaa."
+              }
+            ]
+          },
+          {
+            "id": "c",
+            "partner_fi": "Ei haittaa, moni aloittaa nollasta. Minulla on nyt vapaana torstai kello viisi. Sopiiko se sinulle?",
+            "partner_uk": "Нічого, багато хто починає з нуля. Зараз у мене вільний четвер о п'ятій. Тобі підходить?",
+            "cue_uk": "Дай відповідь про час.",
+            "check_uk": "Чи зрозуміло, коли ти можеш навчатися?",
+            "ways": [
+              {
+                "label_uk": "Погоджуюся на цей час",
+                "to": "d",
+                "breaks": [
+                  "evening"
+                ],
+                "model_fi": "Torstai kello viisi sopii."
+              },
+              {
+                "label_uk": "Кажу, що можу лише після 18-ї",
+                "to": "e",
+                "keeps": [
+                  "evening"
+                ],
+                "model_fi": "Pääsen vasta kuuden jälkeen. Olisiko mitään myöhempää aikaa?"
+              }
+            ],
+            "note": {
+              "prompt_fi": "Mikä aika Sampolla on vapaana torstaina?",
+              "kind": "time",
+              "answer_fi": "17.00",
+              "accepted_fi": [
+                "5.00"
+              ],
+              "evidence_fi": "torstai kello viisi"
+            }
+          },
+          {
+            "id": "d",
+            "partner_fi": "Hyvä, merkitsen sinut torstaille. Entä soitin? Onko sinulla oma kitara?",
+            "partner_uk": "Добре, записую тебе на четвер. А інструмент? Чи є в тебе власна гітара?",
+            "cue_uk": "Дай відповідь і скажи, чого тобі треба.",
+            "check_uk": "Чи зрозуміло, чи є в тебе гітара?",
+            "ways": [
+              {
+                "to": "f",
+                "keeps": [
+                  "own"
+                ],
+                "model_fi": "Ei ole. Voisinko lainata sinulta kitaran aluksi?"
+              }
+            ]
+          },
+          {
+            "id": "e",
+            "partner_fi": "No, yksi oppilas voi varmasti vaihtaa aikaa. Tule torstaina kello seitsemän. Entä soitin? Onko sinulla oma kitara?",
+            "partner_uk": "Ну, один учень точно зможе помінятися. Приходь у четвер о сьомій. А інструмент? Чи є в тебе власна гітара?",
+            "cue_uk": "Дай відповідь і скажи, чого тобі треба.",
+            "check_uk": "Чи зрозуміло, чи є в тебе гітара?",
+            "ways": [
+              {
+                "to": "f",
+                "keeps": [
+                  "own"
+                ],
+                "model_fi": "Ei ole. Voisinko lainata sinulta kitaran aluksi?"
+              }
+            ]
+          },
+          {
+            "id": "f",
+            "partner_fi": "Voit lainata minulta, mutta lainakitara maksaa viisi euroa viikossa. Tunnin kanssa se on siis neljäkymmentä euroa viikossa. Käykö se?",
+            "partner_uk": "Можеш позичити в мене, але позичена гітара коштує п'ять євро на тиждень. Разом з уроком виходить сорок євро на тиждень. Згода?",
+            "cue_uk": "Дай відповідь про ціну.",
+            "check_uk": "Чи зрозуміло, скільки ти можеш платити?",
+            "ways": [
+              {
+                "label_uk": "Погоджуюся на цю ціну",
+                "to": "g",
+                "breaks": [
+                  "money"
+                ],
+                "model_fi": "Käy, se on ihan hyvä hinta."
+              },
+              {
+                "label_uk": "Кажу, що маю щонайбільше 35 євро",
+                "to": "h",
+                "keeps": [
+                  "money"
+                ],
+                "model_fi": "Voin maksaa enintään kolmekymmentäviisi euroa viikossa. Keksisitkö jotain?"
+              }
+            ],
+            "note": {
+              "prompt_fi": "Paljonko lainakitara maksaa viikossa?",
+              "kind": "price",
+              "answer_fi": "5 euroa",
+              "accepted_fi": [],
+              "evidence_fi": "lainakitara maksaa viisi euroa viikossa"
+            }
+          },
+          {
+            "id": "g",
+            "partner_fi": "Hienoa, se on sitten sovittu. Onko sinulla jokin tavoite, vai soitetaanko ihan omaksi iloksi?",
+            "partner_uk": "Чудово, домовилися. Чи є в тебе якась мета, чи граємо просто для задоволення?",
+            "cue_uk": "Дай відповідь про свою мету.",
+            "check_uk": "Чи зрозуміло, навіщо тобі ці уроки?",
+            "ways": [
+              {
+                "label_uk": "Розповідаю про пісню для сестри",
+                "to": "x",
+                "keeps": [
+                  "song"
+                ],
+                "model_fi": "On tavoite. Siskoni täyttää kolmekymmentä kolmen kuukauden päästä, ja haluaisin soittaa hänelle yhden laulun."
+              },
+              {
+                "label_uk": "Кажу, що граю просто для себе",
+                "to": "y",
+                "breaks": [
+                  "song"
+                ],
+                "model_fi": "Ei ole, haluan vain oppia soittamaan."
+              }
+            ]
+          },
+          {
+            "id": "h",
+            "partner_fi": "No, jos tunti on viisi minuuttia lyhyempi, saat kitaran samaan hintaan. Onko sinulla jokin tavoite, vai soitetaanko ihan omaksi iloksi?",
+            "partner_uk": "Ну, якщо урок буде на п'ять хвилин коротший, гітара піде в ту саму ціну. Чи є в тебе якась мета, чи граємо просто для задоволення?",
+            "cue_uk": "Дай відповідь про свою мету.",
+            "check_uk": "Чи зрозуміло, навіщо тобі ці уроки?",
+            "ways": [
+              {
+                "label_uk": "Розповідаю про пісню для сестри",
+                "to": "x",
+                "keeps": [
+                  "song"
+                ],
+                "model_fi": "On tavoite. Siskoni täyttää kolmekymmentä kolmen kuukauden päästä, ja haluaisin soittaa hänelle yhden laulun."
+              },
+              {
+                "label_uk": "Кажу, що граю просто для себе",
+                "to": "y",
+                "breaks": [
+                  "song"
+                ],
+                "model_fi": "Ei ole, haluan vain oppia soittamaan."
+              }
+            ]
+          }
+        ],
+        "ends": [
+          {
+            "id": "x",
+            "partner_fi": "Ihana ajatus! Yhden laulun ehtii kyllä oppia muutamassa kuukaudessa. Lähetä minulle laulun nimi, niin teen siitä helpon version. Ensimmäisellä kerralla opit kaksi sointua. Nähdään!",
+            "partner_uk": "Гарна думка! Одну пісню за кілька місяців точно можна вивчити. Надішли мені назву пісні, і я зроблю її простий варіант. На першому уроці вивчиш два акорди. До зустрічі!",
+            "agreed_uk": "Перший урок призначено, і вчитель готує пісню для сестри.",
+            "note": {
+              "prompt_fi": "Montako sointua opit ensimmäisellä kerralla?",
+              "kind": "number",
+              "answer_fi": "2",
+              "accepted_fi": [
+                "kaksi sointua"
+              ],
+              "evidence_fi": "kaksi sointua"
+            }
+          },
+          {
+            "id": "y",
+            "partner_fi": "Sekin on hyvä syy. Ensimmäisellä kerralla opit kaksi sointua. Nähdään!",
+            "partner_uk": "Це теж добра причина. На першому уроці вивчиш два акорди. До зустрічі!",
+            "agreed_uk": "Перший урок призначено, але вчитель не знає про пісню для сестри.",
+            "note": {
+              "prompt_fi": "Montako sointua opit ensimmäisellä kerralla?",
+              "kind": "number",
+              "answer_fi": "2",
+              "accepted_fi": [
+                "kaksi sointua"
+              ],
+              "evidence_fi": "kaksi sointua"
+            }
+          }
+        ]
+      },
+      "change": {
+        "intro_uk": "Минає три тижні, ти граєш удома майже щовечора. На дверях ти знаходиш записку.",
+        "from_uk": "Ейла, сусідка знизу",
+        "text_fi": "Hei! Asun alapuolellasi. Kuulen kitaran melkein joka ilta, usein vielä klo 21 jälkeen. On hienoa, että joku opettelee soittamaan, mutta herään töihin jo neljältä, ja minun pitäisi silloin nukkua. En halua riidellä. Voisimmeko sopia soittoajoista? Terveisin Eila, 2. kerros",
+        "text_uk": "Вітаю! Я живу поверхом нижче. Чую гітару майже щовечора, часто ще й після 21-ї. Чудово, що хтось учиться грати, але я прокидаюся на роботу вже о четвертій, і в цей час мені треба спати. Сваритися не хочу. Може, домовимося, коли можна грати? З повагою, Ейла, 2-й поверх",
+        "task_uk": "Напиши Ейлі. Вибачся, запропонуй, коли гратимеш, і зроби так, щоб між вами лишилися добрі стосунки.",
+        "ways": [
+          {
+            "label_uk": "Граю щодня, але не пізніше 20-ї",
+            "model_fi": "Hei Eila!\n\nOlen pahoillani, että soittoni on häirinnyt sinua. En tiennyt, että heräät niin aikaisin. Tästä lähtien lopetan soittamisen viimeistään kello 20. Sopiiko se sinulle? Jos kuulet vielä jotain, tule vain koputtamaan. Kiitos, että kirjoitit niin ystävällisesti.\n\nTerveisin\nSasha, 3. kerros"
+          },
+          {
+            "label_uk": "Переношу вправи на вихідні й питаю, які години зручні",
+            "model_fi": "Hei Eila!\n\nAnteeksi, että soittoni on häirinnyt untasi. Voin harjoitella enimmäkseen viikonloppuisin päivällä, jolloin sinunkaan ei varmaan tarvitse herätä aikaisin. Arkena soittaisin vain vähän ja hiljaa. Mitkä ajat sopisivat sinulle parhaiten? Tarjoan mielelläni kahvit, niin voimme jutella asiasta.\n\nTerveisin\nSasha, 3. kerros"
+          }
+        ],
+        "checks_uk": [
+          "Чи є вибачення?",
+          "Чи зрозуміло, коли ти гратимеш?",
+          "Чи звучить лист приязно?"
+        ]
+      },
+      "switch": {
+        "role_uk": "Тепер ти — Сампо, учитель. Учениця хоче все покинути.",
+        "card": [
+          "Два місяці тому вона не знала жодного акорду, а тепер грає чотири.",
+          "Пальці болять у багатьох, хто починає; допомагають коротші вправи — десять хвилин щодня.",
+          "Можна приходити раз на два тижні."
+        ],
+        "text_fi": "Hei Sampo! Olen ajatellut lopettaa tunnit. Olen harjoitellut kaksi kuukautta, mutta sormet ovat kipeät ja soitan yhä huonosti. Töissäkin on nyt kiire. Ehkä olen vain liian vanha oppimaan. Mitä mieltä olet? Minna",
+        "text_uk": "Привіт, Сампо! Я думаю покинути уроки. Займаюся вже два місяці, але пальці болять, а граю я й досі погано. Та й на роботі зараз завал. Мабуть, я просто застара, щоб учитися. Що ти думаєш? Мінна",
+        "task_uk": "Дай відповідь Мінні: підтримай її, нагадай, чого вона вже досягла, і запропонуй, як продовжити легше. Вирішує вона.",
+        "checks_uk": [
+          "Чи видно, що ти її розумієш?",
+          "Чи названо те, чого вона вже навчилася?",
+          "Чи є порада або пропозиція і чи лишається рішення за нею?"
+        ],
+        "model_fi": "Hei Minna!\n\nYmmärrän, että sinua väsyttää. Muista kuitenkin, että kaksi kuukautta sitten et osannut yhtään sointua, ja nyt soitat jo neljää. Sormet ovat kipeät monella aloittelijalla. Harjoittele vain kymmenen minuuttia päivässä, se auttaa. Voit myös tulla tunnille joka toinen viikko, jos on kiire. Et ole ollenkaan liian vanha! Mieti rauhassa ja kerro sitten, mitä päätät.\n\nTerveisin\nSampo"
+      },
+      "later": {
+        "task_uk": "Друг теж хоче навчитися грати на чомусь. Розкажи з пам'яті, як починав(ла) ти: які уроки обрав(ла), про що довелося домовлятися з учителем, що сталося із сусідкою і що ти порадиш.",
+        "checks_uk": [
+          "Чи зрозуміло, які уроки ти вибрав(ла) і чому?",
+          "Чи сказано, про що довелося домовлятися з учителем?",
+          "Чи сказано, що сталося із сусідкою, і чи є порада?"
+        ],
+        "model_fi": "Aloitin kitaransoiton, vaikka en osannut lukea nuotteja. Vertasin kolmea ilmoitusta ja valitsin opettajan, koska hän opettaa ilman nuotteja ja yhtä oppilasta kerrallaan. Puhelimessa sovimme ajasta, hinnasta ja lainakitarasta. Harjoittelin melkein joka ilta, kunnes alakerran naapuri kirjoitti, ettei hän saa nukuttua. Pyysin anteeksi, ja sovimme soittoajoista. Neuvoisin sinua kertomaan naapureille etukäteen, että alat soittaa."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-asiat",
+        "content_hash": "sha256:fcdc515f9348c3f8a58ef8c979d85bbf6f9182b78fc6f943113cd80e413861f3"
+      }
+    },
+    {
+      "id": "mt-nighttrain",
+      "level": "B1",
+      "place": "travel",
+      "title_uk": "Нічним поїздом на північ",
+      "role_uk": "Подруга з півночі святкує день народження в суботу. Ти їдеш туди з мамою, їй сімдесят чотири роки.",
+      "goal_uk": "Вибери, чим ви поїдете, домовся про місця й час та впорайся, коли щось зміниться.",
+      "card": [
+        {
+          "id": "two",
+          "uk": "Вас двоє: ти й мама."
+        },
+        {
+          "id": "lower",
+          "uk": "Мамі болить спина: уночі їй треба лежати, і лише внизу, бо нагору вона не залізе."
+        },
+        {
+          "id": "friday",
+          "uk": "У п'ятницю ти працюєш до 16-ї."
+        },
+        {
+          "id": "money",
+          "uk": "На дорогу туди є щонайбільше 200 євро на двох."
+        },
+        {
+          "id": "noon",
+          "uk": "Свято починається в суботу о 12-й, запізнюватися не можна."
+        }
+      ],
+      "read": {
+        "intro_uk": "Три способи дістатися на північ. Порівняй їх зі своєю карткою.",
+        "offers": [
+          {
+            "id": "a",
+            "title_fi": "Yöbussi pohjoiseen",
+            "text_fi": "Lähtö perjantaina klo 21, perillä lauantaina klo 9.30. Bussissa on wc, lukulamppu ja langaton netti. Tilavan istuimen selkänojaa voi kallistaa, ja jokainen saa peiton ja tyynyn. Kahden matkustajan hinta on yhteensä 118 euroa. Perille yhdellä kyydillä, ilman vaihtoja!"
+          },
+          {
+            "id": "b",
+            "title_fi": "Lennä ja säästä aikaa",
+            "text_fi": "Lentomme laskeutuu pohjoiseen reilussa tunnissa. Kone lähtee perjantaina klo 15.40, ja illalla olette jo hotellissa omissa sängyissänne. Kaksi menolippua maksaa nyt yhteensä 190 euroa, ja hintaan kuuluu yksi matkalaukku. Kentältä pääsee keskustaan bussilla."
+          },
+          {
+            "id": "c",
+            "title_fi": "Pohjoisen yöjuna",
+            "text_fi": "Nuku matkalla! Juna lähtee perjantaina klo 18.50 ja on perillä lauantaina klo 9.10. Kahden hengen hytissä on ala- ja ylävuode sekä oma pesuallas. Hytti maksaa 180 euroa, ja hinta on sama, matkusti siinä yksi tai kaksi ihmistä. Ravintolavaunu on auki myöhään."
+          }
+        ],
+        "fits": "c",
+        "others": [
+          {
+            "offer": "a",
+            "breaks": "lower",
+            "evidence_fi": "Tilavan istuimen selkänojaa voi kallistaa"
+          },
+          {
+            "offer": "b",
+            "breaks": "friday",
+            "evidence_fi": "Kone lähtee perjantaina klo 15.40"
+          }
+        ]
+      },
+      "voice": {
+        "intro_uk": "Ти забронював(ла) купе в нічному поїзді. За кілька днів до поїздки тобі лишають голосове повідомлення.",
+        "from_uk": "Айно, служба підтримки",
+        "text_fi": "Hei, Aino tässä Pohjoisen yöjunasta. Soitan teidän varauksestanne. Hytissänne on valitettavasti vesivahinko, emmekä ehdi korjata sitä ennen perjantaita. Löydämme teille kyllä uudet paikat samasta junasta. Soittakaa meille mahdollisimman pian. Palvelemme tänään kello kahdeksaan asti.",
+        "text_uk": "Вітаю, це Айно з «Нічного поїзда на північ». Телефоную щодо вашого бронювання. На жаль, ваше купе залило водою, і до п'ятниці ми не встигнемо його полагодити. Але ми знайдемо вам нові місця в тому самому поїзді. Подзвоніть нам якнайшвидше. Сьогодні ми працюємо до восьмої.",
+        "details": [
+          {
+            "prompt_fi": "Mikä vika hytissä on?",
+            "kind": "word",
+            "answer_fi": "vesivahinko",
+            "accepted_fi": [
+              "siellä on vesivahinko",
+              "hytissä on vesivahinko",
+              "vesi vahinko",
+              "vesivahinko hytissä",
+              "vesivahinkoa",
+              "vettä",
+              "siellä on vettä",
+              "hytissä on vettä"
+            ],
+            "evidence_fi": "Hytissänne on valitettavasti vesivahinko"
+          },
+          {
+            "prompt_fi": "Mihin asti puhelinpalvelu on tänään auki?",
+            "kind": "time",
+            "answer_fi": "20.00",
+            "accepted_fi": [
+              "8.00"
+            ],
+            "evidence_fi": "Palvelemme tänään kello kahdeksaan asti"
+          }
+        ]
+      },
+      "talk": {
+        "id": "mt-nighttrain-1",
+        "title_uk": "Нічним поїздом на північ",
+        "situation_uk": "Ти телефонуєш до служби підтримки нічного поїзда.",
+        "goal_uk": "Домовся про нові місця й дорогу так, щоб усе підходило вам обом.",
+        "card": [
+          {
+            "id": "two",
+            "uk": "Вас двоє: ти й мама."
+          },
+          {
+            "id": "lower",
+            "uk": "Мамі болить спина: уночі їй треба лежати, і лише внизу, бо нагору вона не залізе."
+          },
+          {
+            "id": "friday",
+            "uk": "У п'ятницю ти працюєш до 16-ї."
+          },
+          {
+            "id": "money",
+            "uk": "На дорогу туди є щонайбільше 200 євро на двох."
+          },
+          {
+            "id": "noon",
+            "uk": "Свято починається в суботу о 12-й, запізнюватися не можна."
+          }
+        ],
+        "nodes": [
+          {
+            "id": "a",
+            "partner_fi": "Pohjoisen yöjuna, Aino puhelimessa. Kuinka voin auttaa?",
+            "partner_uk": "«Нічний поїзд на північ», Айно слухає. Чим можу допомогти?",
+            "cue_uk": "Привітайся, скажи, хто ти, і поясни, чому телефонуєш.",
+            "check_uk": "Чи зрозуміло, хто телефонує і про яке бронювання йдеться?",
+            "ways": [
+              {
+                "to": "b",
+                "model_fi": "Hei, täällä Sasha Koval. Sain teiltä viestin, että hytissämme on vesivahinko."
+              }
+            ]
+          },
+          {
+            "id": "b",
+            "partner_fi": "Aivan, olen siitä todella pahoillani. Etsitään uudet paikat. Montako teitä matkustaa, ja onko teillä joitakin toiveita?",
+            "partner_uk": "Так, мені справді дуже прикро. Пошукаймо нові місця. Скільки вас їде і чи є у вас якісь побажання?",
+            "cue_uk": "Дай відповідь на обидва запитання.",
+            "check_uk": "Чи зрозуміло, скільки вас і що для вас важливо?",
+            "ways": [
+              {
+                "label_uk": "Кажу, що нас двоє й мамі потрібне нижнє місце",
+                "to": "c",
+                "keeps": [
+                  "two",
+                  "lower"
+                ],
+                "model_fi": "Meitä on kaksi, minä ja äitini. Äidilläni on kipeä selkä, joten hän tarvitsee alavuoteen."
+              },
+              {
+                "label_uk": "Кажу лише, що нас двоє",
+                "to": "d",
+                "keeps": [
+                  "two"
+                ],
+                "model_fi": "Meitä on kaksi, eikä meillä ole erityisiä toiveita."
+              }
+            ]
+          },
+          {
+            "id": "c",
+            "partner_fi": "Hyvä, että kerroitte. Vapaana on yksi hytti, jossa on kaksi alavuodetta. Se on isompi ja maksaa kaksisataakolmekymmentä euroa. Varaanko sen teille?",
+            "partner_uk": "Добре, що ви сказали. Вільне одне купе з двома нижніми місцями. Воно більше й коштує двісті тридцять євро. Забронювати його вам?",
+            "cue_uk": "Дай відповідь про ціну.",
+            "check_uk": "Чи зрозуміло, чи берете ви це купе і за яку ціну?",
+            "ways": [
+              {
+                "label_uk": "Кажу, що маємо щонайбільше 200 євро, і прошу стару ціну",
+                "to": "e",
+                "keeps": [
+                  "money"
+                ],
+                "model_fi": "Vahinko ei ollut meidän vikamme. Voimme maksaa enintään kaksisataa euroa. Voisimmeko saada hytin vanhalla hinnalla?"
+              },
+              {
+                "label_uk": "Погоджуюся на цю ціну",
+                "to": "f",
+                "breaks": [
+                  "money"
+                ],
+                "model_fi": "Kyllä, varaa se meille."
+              }
+            ],
+            "note": {
+              "prompt_fi": "Paljonko isompi hytti maksaa?",
+              "kind": "price",
+              "answer_fi": "230 euroa",
+              "accepted_fi": [],
+              "evidence_fi": "maksaa kaksisataakolmekymmentä euroa"
+            }
+          },
+          {
+            "id": "d",
+            "partner_fi": "Selvä. Edullisin vaihtoehto on kaksi ylävuodetta eri hyteissä. Saatte ne puoleen hintaan. Varaanko ne teille?",
+            "partner_uk": "Зрозуміло. Найдешевший варіант — два верхні місця в різних купе. Віддамо їх за пів ціни. Забронювати їх вам?",
+            "cue_uk": "Дай відповідь на пропозицію.",
+            "check_uk": "Чи зрозуміло, чи підходять вам такі місця?",
+            "ways": [
+              {
+                "label_uk": "Пояснюю, що мамі потрібне нижнє місце",
+                "to": "c",
+                "keeps": [
+                  "lower"
+                ],
+                "model_fi": "Ei käy, koska äitini ei pääse kiipeämään ylös. Hän tarvitsee ehdottomasti alavuoteen."
+              },
+              {
+                "label_uk": "Беру верхні місця за пів ціни",
+                "to": "f",
+                "keeps": [
+                  "money"
+                ],
+                "breaks": [
+                  "lower"
+                ],
+                "model_fi": "Kiitos, otamme ne puoleen hintaan."
+              }
+            ]
+          },
+          {
+            "id": "e",
+            "partner_fi": "Selvä, vika oli meidän, joten saatte hytin vanhalla hinnalla. Vielä yksi asia. Ratatöiden takia juna lähtee perjantaina tavallista aikaisemmin, jo kello neljä. Ehdittekö te silloin asemalle?",
+            "partner_uk": "Гаразд, це сталося з нашої вини, тож купе буде за старою ціною. І ще одне. Через ремонт колії поїзд у п'ятницю вирушає раніше, ніж зазвичай, уже о четвертій. Чи встигнете ви тоді на вокзал?",
+            "cue_uk": "Дай відповідь про час.",
+            "check_uk": "Чи зрозуміло, чи встигнете ви?",
+            "ways": [
+              {
+                "label_uk": "Кажу, що працюю до 16-ї, і питаю про вихід",
+                "to": "h",
+                "keeps": [
+                  "friday"
+                ],
+                "model_fi": "Emme valitettavasti ehdi, koska olen töissä neljään asti. Voisimmeko nousta junaan jossain muualla?"
+              },
+              {
+                "label_uk": "Погоджуюся, піду з роботи раніше",
+                "to": "g",
+                "breaks": [
+                  "friday"
+                ],
+                "model_fi": "Kyllä me ehdimme, lähden töistä aikaisemmin."
+              }
+            ],
+            "note": {
+              "prompt_fi": "Mihin aikaan juna lähtee perjantaina?",
+              "kind": "time",
+              "answer_fi": "16.00",
+              "accepted_fi": [
+                "4.00"
+              ],
+              "evidence_fi": "jo kello neljä"
+            }
+          },
+          {
+            "id": "f",
+            "partner_fi": "Hyvä, paikat on varattu. Vielä yksi asia. Ratatöiden takia juna lähtee perjantaina tavallista aikaisemmin, jo kello neljä. Ehdittekö te silloin asemalle?",
+            "partner_uk": "Добре, місця заброньовано. І ще одне. Через ремонт колії поїзд у п'ятницю вирушає раніше, ніж зазвичай, уже о четвертій. Чи встигнете ви тоді на вокзал?",
+            "cue_uk": "Дай відповідь про час.",
+            "check_uk": "Чи зрозуміло, чи встигнете ви?",
+            "ways": [
+              {
+                "label_uk": "Кажу, що працюю до 16-ї, і питаю про вихід",
+                "to": "h",
+                "keeps": [
+                  "friday"
+                ],
+                "model_fi": "Emme valitettavasti ehdi, koska olen töissä neljään asti. Voisimmeko nousta junaan jossain muualla?"
+              },
+              {
+                "label_uk": "Погоджуюся, піду з роботи раніше",
+                "to": "g",
+                "breaks": [
+                  "friday"
+                ],
+                "model_fi": "Kyllä me ehdimme, lähden töistä aikaisemmin."
+              }
+            ],
+            "note": {
+              "prompt_fi": "Mihin aikaan juna lähtee perjantaina?",
+              "kind": "time",
+              "answer_fi": "16.00",
+              "accepted_fi": [
+                "4.00"
+              ],
+              "evidence_fi": "jo kello neljä"
+            }
+          },
+          {
+            "id": "g",
+            "partner_fi": "Hienoa. Aamulla junasta jatketaan bussilla, ja se kuuluu hintaan. Ensimmäinen bussi on perillä puoli yhdeltätoista, ja toinen lähtee rauhallisen aamiaisen jälkeen ja on perillä puoli yhdeltä. Kumpaan varaan paikat?",
+            "partner_uk": "Чудово. Уранці з поїзда пересідають на автобус, він входить у ціну. Перший прибуває на місце о пів на одинадцяту, а другий вирушає після неспішного сніданку й прибуває о пів на першу. На який забронювати місця?",
+            "cue_uk": "Вибери автобус.",
+            "check_uk": "Чи зрозуміло, який автобус ти вибираєш?",
+            "ways": [
+              {
+                "label_uk": "Беру перший автобус",
+                "to": "x",
+                "keeps": [
+                  "noon"
+                ],
+                "model_fi": "Otamme ensimmäisen bussin, koska juhla alkaa kahdeltatoista."
+              },
+              {
+                "label_uk": "Беру другий, після сніданку",
+                "to": "y",
+                "breaks": [
+                  "noon"
+                ],
+                "model_fi": "Otetaan se toinen, niin ehdimme syödä rauhassa."
+              }
+            ],
+            "note": {
+              "prompt_fi": "Mihin aikaan ensimmäinen bussi on perillä?",
+              "kind": "time",
+              "answer_fi": "10.30",
+              "accepted_fi": [],
+              "evidence_fi": "Ensimmäinen bussi on perillä puoli yhdeltätoista"
+            }
+          },
+          {
+            "id": "h",
+            "partner_fi": "Ei hätää. Voitte nousta junaan myös Harjulassa. Siellä juna seisoo pitkään ja lähtee vasta puoli seitsemältä. Aamulla junasta jatketaan bussilla, ja se kuuluu hintaan. Ensimmäinen bussi on perillä puoli yhdeltätoista, ja toinen lähtee rauhallisen aamiaisen jälkeen ja on perillä puoli yhdeltä. Kumpaan varaan paikat?",
+            "partner_uk": "Нічого страшного. Можете сісти й у Гар'юлі. Там поїзд довго стоїть і вирушає аж о пів на сьому. Уранці з поїзда пересідають на автобус, він входить у ціну. Перший прибуває на місце о пів на одинадцяту, а другий вирушає після неспішного сніданку й прибуває о пів на першу. На який забронювати місця?",
+            "cue_uk": "Вибери автобус.",
+            "check_uk": "Чи зрозуміло, який автобус ти вибираєш?",
+            "ways": [
+              {
+                "label_uk": "Беру перший автобус",
+                "to": "x",
+                "keeps": [
+                  "noon"
+                ],
+                "model_fi": "Otamme ensimmäisen bussin, koska juhla alkaa kahdeltatoista."
+              },
+              {
+                "label_uk": "Беру другий, після сніданку",
+                "to": "y",
+                "breaks": [
+                  "noon"
+                ],
+                "model_fi": "Otetaan se toinen, niin ehdimme syödä rauhassa."
+              }
+            ],
+            "note": {
+              "prompt_fi": "Mihin aikaan ensimmäinen bussi on perillä?",
+              "kind": "time",
+              "answer_fi": "10.30",
+              "accepted_fi": [],
+              "evidence_fi": "Ensimmäinen bussi on perillä puoli yhdeltätoista"
+            }
+          }
+        ],
+        "ends": [
+          {
+            "id": "x",
+            "partner_fi": "Selvä, varaan teille paikat ensimmäiseen bussiin. Lähetän uudet liput sähköpostilla vielä tänään. Hyvää matkaa!",
+            "partner_uk": "Гаразд, бронюю вам місця на перший автобус. Нові квитки надішлю на пошту ще сьогодні. Щасливої дороги!",
+            "agreed_uk": "Місця є, і на свято ви встигаєте."
+          },
+          {
+            "id": "y",
+            "partner_fi": "Selvä, varaan teille paikat toiseen bussiin. Lähetän uudet liput sähköpostilla vielä tänään. Hyvää matkaa!",
+            "partner_uk": "Гаразд, бронюю вам місця на другий автобус. Нові квитки надішлю на пошту ще сьогодні. Щасливої дороги!",
+            "agreed_uk": "Місця є, але на початок свята ви запізнитеся."
+          }
+        ]
+      },
+      "change": {
+        "intro_uk": "За день до поїздки пише подруга.",
+        "from_uk": "Рійкка, подруга",
+        "text_fi": "Moi! Nyt tuli muutos: veljeni pääsee tulemaan vasta sunnuntaina, joten siirsin juhlat sunnuntaihin klo 13. Tulkaa silti jo lauantaina, niin ehdimme jutella! Minulla on yöksi vain yksi vapaa sänky ja patja lattialle. Naapurissa on majatalo, ja siellä huone maksaa 85 euroa. Missä te haluatte yöpyä? Riikka",
+        "text_uk": "Привіт! У нас зміна: брат зможе приїхати аж у неділю, тож я перенесла свято на неділю, на 13-ту. Але приїздіть усе одно вже в суботу, наговоримося! На ніч у мене лише одне вільне ліжко й матрац на підлогу. По сусідству є гостьовий будинок, кімната там коштує 85 євро. Де ви хочете ночувати? Рійкка",
+        "task_uk": "Напиши Рійцці. Скажи, коли ви приїдете й де ночуватимете, поясни чому й запитай або запропонуй щось для свята.",
+        "ways": [
+          {
+            "label_uk": "Ночуємо в подруги: мама на ліжку, я на матраці",
+            "model_fi": "Moi Riikka!\n\nEi se haittaa, tulemme silti jo lauantaina. Nukumme mielellämme sinun luonasi, jos siitä ei ole liikaa vaivaa. Äiti tarvitsee sängyn, koska hänen selkänsä on kipeä, ja minä voin nukkua patjalla. Kiva, että ehdimme jutella rauhassa! Voinko auttaa juhlien valmisteluissa, vaikka leipoa jotain?\n\nHalauksin\nSasha"
+          },
+          {
+            "label_uk": "Беремо кімнату в гостьовому будинку",
+            "model_fi": "Moi Riikka!\n\nTulemme lauantaina niin kuin sovimme. Kiitos, että tarjosit yöpaikkaa, mutta otamme huoneen majatalosta. Äidin selkä on kipeä, ja hän nukkuu paremmin rauhassa. Sinullakin on varmasti paljon tekemistä ennen juhlia. Voisimmeko syödä lauantaina yhdessä? Tuomme mukanamme jotain hyvää.\n\nHalauksin\nSasha"
+          }
+        ],
+        "checks_uk": [
+          "Чи зрозуміло, коли ви приїдете й де ночуватимете?",
+          "Чи пояснено, чому саме так?",
+          "Чи є запитання або пропозиція щодо свята?"
+        ]
+      },
+      "switch": {
+        "role_uk": "Тепер ти — Айно зі служби підтримки. Тобі пише незадоволений пасажир.",
+        "card": [
+          "Опалення у вагоні того разу справді не працювало.",
+          "Ти можеш повернути половину ціни, але не всю.",
+          "Гроші надходять за п'ять робочих днів; для цього потрібен номер рахунку."
+        ],
+        "text_fi": "Hei! Matkustin viime viikolla yöjunallanne, ja hytissä oli koko yön niin kylmä, että nukuin takki päällä. Konduktööri lupasi tuoda lisää peittoja, mutta häntä ei näkynyt. Haluan koko lipun hinnan takaisin. Koska saan rahani? Pekka Laine",
+        "text_uk": "Вітаю! Минулого тижня я їхав вашим нічним поїздом, і в купе цілу ніч було так холодно, що я спав у куртці. Провідник пообіцяв принести ще ковдр, але так і не з'явився. Я хочу, щоб мені повернули всю ціну квитка. Коли я отримаю гроші? Пекка Лайне",
+        "task_uk": "Дай відповідь пасажирові: вибачся, поясни причину, скажи, скільки можеш повернути і що для цього потрібно.",
+        "checks_uk": [
+          "Чи є вибачення й пояснення?",
+          "Чи ввічливо сказано, що вся сума не повертається, а лише половина?",
+          "Чи зрозуміло, що потрібно від пасажира і коли прийдуть гроші?"
+        ],
+        "model_fi": "Hei Pekka Laine!\n\nOlen todella pahoillani, että matkanne oli niin epämukava. Vaunun lämmitys oli rikki, ja peitot olisi pitänyt tuoda. Koko hintaa emme valitettavasti voi palauttaa, mutta saatte puolet lipun hinnasta takaisin. Lähettäisittekö meille tilinumeronne? Rahat tulevat tilillenne viiden työpäivän kuluessa.\n\nYstävällisin terveisin\nAino, Pohjoisen yöjuna"
+      },
+      "later": {
+        "task_uk": "Знайома збирається на північ із літнім батьком. Розкажи з пам'яті про вашу дорогу: що ти вибрав(ла) і чому, що сталося з купе, про що довелося домовлятися і що змінилося в останній момент.",
+        "checks_uk": [
+          "Чи зрозуміло, чим ви їхали й чому саме так?",
+          "Чи сказано, що сталося з купе і про що довелося домовлятися?",
+          "Чи сказано, що змінилося в останній момент?"
+        ],
+        "model_fi": "Matkustin äitini kanssa pohjoiseen ystäväni syntymäpäiville. Valitsin yöjunan, koska äidin täytyy päästä yöllä makuulle, enkä olisi ehtinyt perjantaina lentokoneeseen töiden jälkeen. Sitten hyttiimme tuli vesivahinko, ja jouduin soittamaan ja sopimaan uusista paikoista. Myös junan lähtöaika muuttui. Lopuksi ystäväni siirsi vielä juhlat sunnuntaihin, ja meidän piti miettiä, missä nukumme. Kannattaa kertoa heti, jos joku tarvitsee alavuoteen."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-asiat",
+        "content_hash": "sha256:adf469002465778dea3a61dfe584332dfa8eda5a94f69975f4935679841980de"
+      }
+    },
+    {
+      "id": "mt-grant",
+      "level": "B2.1",
+      "place": "society",
+      "title_uk": "Гроші на ідею району",
+      "role_uk": "Ти з сусідами хочеш зробити спільну шафу з інструментами: дриль, пилку чи драбину зможе позичити кожен. Бракує лише грошей.",
+      "goal_uk": "Вибери, куди подати заявку, переконай координатора міста й домовся про умови та впорайся, коли щось зміниться.",
+      "card": [
+        {
+          "id": "group",
+          "uk": "Вас шестеро сусідів, і засновувати об'єднання ви не хочете."
+        },
+        {
+          "id": "sum",
+          "uk": "Потрібно 1500 євро: на шафу, замок та інструменти."
+        },
+        {
+          "id": "advance",
+          "uk": "Заплатити наперед зі своєї кишені ніхто з вас не може."
+        },
+        {
+          "id": "may",
+          "uk": "Почати хочете ще в травні, до літніх ремонтів."
+        },
+        {
+          "id": "open",
+          "uk": "Позичати інструменти зможуть усі мешканці району, не лише ваш будинок."
+        }
+      ],
+      "read": {
+        "intro_uk": "Три місця, де можна попросити гроші на ідею. Порівняй їх зі своєю карткою.",
+        "offers": [
+          {
+            "id": "a",
+            "title_fi": "Kylmäniemen säätiö: rohkeasti yhdessä",
+            "text_fi": "Säätiö tukee kokeiluja, jotka tuovat eri-ikäisiä ihmisiä yhteen. Avustus on 1 000–4 000 euroa, ja se maksetaan kokonaan ennen toiminnan alkua. Päätökset tehdään huhtikuussa. Toiminnan on oltava kaikille avointa. Hakemukseen liitetään yhdistyksen säännöt ja viimeisin tilinpäätös."
+          },
+          {
+            "id": "b",
+            "title_fi": "Lähiöraha asukkaiden ideoille",
+            "text_fi": "Kaupunki jakaa keväisin pieniä avustuksia, enintään 2 000 euroa, jotta asuinalueista tulisi viihtyisämpiä. Hakijaksi kelpaa myös tavallinen naapuriporukka, kunhan yksi ihminen vastaa rahoista. Päätökset saa huhtikuun lopussa, ja maksuaikataulusta sovitaan erikseen. Edellytyksenä on, että kaikki alueen asukkaat voivat osallistua."
+          },
+          {
+            "id": "c",
+            "title_fi": "Kauppakeskus Kehrän naapuruuspalkinto",
+            "text_fi": "Mikä helpottaisi naapureiden arkea? Paras idea palkitaan 1 500 eurolla. Mukaan voi ilmoittautua millä tahansa porukalla, yhdistystä ei tarvita. Voittaja julkistetaan huhtikuussa, ja idean on oltava kaikkien alueen asukkaiden käytössä. Palkintosumma maksetaan, kun hanke on valmis ja kuitit on toimitettu meille."
+          }
+        ],
+        "fits": "b",
+        "others": [
+          {
+            "offer": "a",
+            "breaks": "group",
+            "evidence_fi": "Hakemukseen liitetään yhdistyksen säännöt"
+          },
+          {
+            "offer": "c",
+            "breaks": "advance",
+            "evidence_fi": "Palkintosumma maksetaan, kun hanke on valmis"
+          }
+        ]
+      },
+      "voice": {
+        "intro_uk": "Ви подали заявку на гроші від міста. Координатор лишив голосове повідомлення.",
+        "from_uk": "Туомас, координатор міста",
+        "text_fi": "Hei, täällä Tuomas Kallio kaupungin asukastoiminnasta. Luin hakemuksenne ja pidin ideasta kovasti. Lautakunta jäi kuitenkin miettimään, mitä tapahtuu, jos työkalut katoavat. Haluaisin siksi esittää teille muutaman kysymyksen ennen päätöstä. Tavoitat minut huomenna kello yhden ja kolmen välillä.",
+        "text_uk": "Вітаю, це Туомас Калліо з відділу міста, який працює з мешканцями. Я прочитав вашу заявку, і ідея мені дуже сподобалася. Проте комісія замислилася, що буде, якщо інструменти зникнуть. Тому до рішення я хотів би поставити вам кілька запитань. Завтра мене можна застати між першою і третьою.",
+        "details": [
+          {
+            "prompt_fi": "Mitä työkaluille voisi lautakunnan mielestä tapahtua?",
+            "kind": "word",
+            "answer_fi": "ne katoavat",
+            "accepted_fi": [
+              "katoavat",
+              "työkalut katoavat",
+              "ne voivat kadota",
+              "voivat kadota",
+              "kadota",
+              "katoaminen",
+              "ne voisivat kadota",
+              "voisivat kadota",
+              "voi kadota",
+              "ne voi kadota",
+              "työkalut voivat kadota",
+              "työkalut voisivat kadota",
+              "ne katoaa",
+              "katoaa",
+              "ne häviävät",
+              "häviävät",
+              "ne voivat hävitä"
+            ],
+            "evidence_fi": "jos työkalut katoavat"
+          },
+          {
+            "prompt_fi": "Mihin aikaan Tuomaksen tavoittaa huomenna?",
+            "kind": "hours",
+            "answer_fi": "13.00-15.00",
+            "accepted_fi": [
+              "1-3"
+            ],
+            "evidence_fi": "kello yhden ja kolmen välillä"
+          }
+        ]
+      },
+      "talk": {
+        "id": "mt-grant-1",
+        "title_uk": "Гроші на ідею району",
+        "situation_uk": "Ти телефонуєш координаторові міста від імені сусідів.",
+        "goal_uk": "Переконай його, що ідея надійна, і домовся про умови, які вам підходять.",
+        "card": [
+          {
+            "id": "group",
+            "uk": "Вас шестеро сусідів, і засновувати об'єднання ви не хочете."
+          },
+          {
+            "id": "sum",
+            "uk": "Потрібно 1500 євро: на шафу, замок та інструменти."
+          },
+          {
+            "id": "advance",
+            "uk": "Заплатити наперед зі своєї кишені ніхто з вас не може."
+          },
+          {
+            "id": "may",
+            "uk": "Почати хочете ще в травні, до літніх ремонтів."
+          },
+          {
+            "id": "open",
+            "uk": "Позичати інструменти зможуть усі мешканці району, не лише ваш будинок."
+          }
+        ],
+        "nodes": [
+          {
+            "id": "a",
+            "partner_fi": "Asukastoiminta, Tuomas Kallio.",
+            "partner_uk": "Відділ роботи з мешканцями, Туомас Калліо.",
+            "cue_uk": "Привітайся, скажи, хто ти, від чийого імені телефонуєш і чому.",
+            "check_uk": "Чи зрозуміло, хто телефонує і про яку заявку йдеться?",
+            "ways": [
+              {
+                "to": "b",
+                "model_fi": "Hei, täällä Sasha Koval. Soitan naapuriporukkamme puolesta, koska jätit minulle viestin hakemuksestamme."
+              }
+            ]
+          },
+          {
+            "id": "b",
+            "partner_fi": "Hyvä, että soitit. Aloitetaan ideasta. Miksi juuri teidän alueenne tarvitsee työkalulainaamon, ja ketkä sitä saisivat käyttää?",
+            "partner_uk": "Добре, що дзвониш. Почнімо з ідеї. Навіщо саме вашому району позичальня інструментів і хто міг би нею користуватися?",
+            "cue_uk": "Поясни, навіщо це району і хто зможе позичати інструменти.",
+            "check_uk": "Чи названо причину і чи зрозуміло, хто зможе користуватися?",
+            "ways": [
+              {
+                "to": "c",
+                "keeps": [
+                  "open"
+                ],
+                "model_fi": "Moni meistä asuu pienessä asunnossa, eikä porakonetta kannata ostaa yhden hyllyn takia. Lainaamo säästäisi rahaa ja tutustuttaisi ihmisiä toisiinsa. Se olisi avoin kaikille alueen asukkaille."
+              }
+            ]
+          },
+          {
+            "id": "c",
+            "partner_fi": "Tuo on hyvin perusteltu. Lautakunta pelkää kuitenkin, että työkalut katoavat vähitellen. Miten te estäisitte sen?",
+            "partner_uk": "Це переконливо. Проте комісія боїться, що інструменти поступово зникнуть. Як ви цьому завадите?",
+            "cue_uk": "Запропонуй спосіб і поясни, чому він спрацює.",
+            "check_uk": "Чи зрозуміло, як саме ви вбережете інструменти?",
+            "ways": [
+              {
+                "label_uk": "Пропоную список позик і чергових сусідів",
+                "to": "d",
+                "model_fi": "Jokainen lainaus kirjataan listaan, ja naapurit vastaavat kaapista vuorotellen. Silloin tiedämme aina, kenellä mikin työkalu on."
+              },
+              {
+                "label_uk": "Пропоную невелику заставу",
+                "to": "e",
+                "model_fi": "Lainaaja maksaisi pienen pantin, jonka hän saisi takaisin, kun työkalu palautuu ehjänä. Se motivoisi palauttamaan ajoissa."
+              }
+            ]
+          },
+          {
+            "id": "d",
+            "partner_fi": "Lista ja vastuuhenkilö riittävät varmasti. Monella hakijalla on takanaan yhdistys. Voisitteko perustaa sellaisen? Rekisteröinti voi kestää noin kaksi kuukautta.",
+            "partner_uk": "Списку й відповідальної людини точно вистачить. За багатьма заявниками стоїть об'єднання. Чи могли б ви заснувати таке? Реєстрація може тривати близько двох місяців.",
+            "cue_uk": "Дай відповідь на пропозицію й поясни своє рішення.",
+            "check_uk": "Чи зрозуміло, чи засновуватимете ви об'єднання?",
+            "ways": [
+              {
+                "label_uk": "Погоджуюся заснувати об'єднання",
+                "to": "f",
+                "breaks": [
+                  "group"
+                ],
+                "model_fi": "Se onnistuu, perustetaan yhdistys."
+              },
+              {
+                "label_uk": "Кажу, що лишимося групою, а за гроші відповідатиму я",
+                "to": "g",
+                "keeps": [
+                  "group"
+                ],
+                "model_fi": "Meille se olisi turhan raskasta, meitä on vain kuusi. Voisinko minä vastata rahoista ryhmän puolesta?"
+              }
+            ],
+            "note": {
+              "prompt_fi": "Montako kuukautta yhdistyksen rekisteröinti voi kestää?",
+              "kind": "number",
+              "answer_fi": "2",
+              "accepted_fi": [
+                "noin 2",
+                "kaksi kuukautta"
+              ],
+              "evidence_fi": "noin kaksi kuukautta"
+            }
+          },
+          {
+            "id": "e",
+            "partner_fi": "Pantti on toimiva ratkaisu, kunhan summa pysyy pienenä. Monella hakijalla on takanaan yhdistys. Voisitteko perustaa sellaisen? Rekisteröinti voi kestää noin kaksi kuukautta.",
+            "partner_uk": "Застава — робоче рішення, аби сума лишалася невеликою. За багатьма заявниками стоїть об'єднання. Чи могли б ви заснувати таке? Реєстрація може тривати близько двох місяців.",
+            "cue_uk": "Дай відповідь на пропозицію й поясни своє рішення.",
+            "check_uk": "Чи зрозуміло, чи засновуватимете ви об'єднання?",
+            "ways": [
+              {
+                "label_uk": "Погоджуюся заснувати об'єднання",
+                "to": "f",
+                "breaks": [
+                  "group"
+                ],
+                "model_fi": "Se onnistuu, perustetaan yhdistys."
+              },
+              {
+                "label_uk": "Кажу, що лишимося групою, а за гроші відповідатиму я",
+                "to": "g",
+                "keeps": [
+                  "group"
+                ],
+                "model_fi": "Meille se olisi turhan raskasta, meitä on vain kuusi. Voisinko minä vastata rahoista ryhmän puolesta?"
+              }
+            ],
+            "note": {
+              "prompt_fi": "Montako kuukautta yhdistyksen rekisteröinti voi kestää?",
+              "kind": "number",
+              "answer_fi": "2",
+              "accepted_fi": [
+                "noin 2",
+                "kaksi kuukautta"
+              ],
+              "evidence_fi": "noin kaksi kuukautta"
+            }
+          },
+          {
+            "id": "f",
+            "partner_fi": "Hienoa, se helpottaa paperitöitä, eikä rekisteröintiä tarvitse odottaa. Seuraavaksi raha. Hakijoita on tänä vuonna ennätysmäärä, ja voisin esittää teille tuhatta euroa. Tulisitteko toimeen sillä?",
+            "partner_uk": "Чудово, це полегшить роботу з паперами, і чекати на реєстрацію не треба. Далі гроші. Заявників цього року рекордна кількість, і я міг би запропонувати для вас тисячу євро. Чи впоралися б ви з такою сумою?",
+            "cue_uk": "Дай відповідь про суму й обґрунтуй її.",
+            "check_uk": "Чи зрозуміло, скільки вам потрібно й на що?",
+            "ways": [
+              {
+                "label_uk": "Погоджуюся на тисячу",
+                "to": "h",
+                "breaks": [
+                  "sum"
+                ],
+                "model_fi": "Kyllä me tulemme sillä toimeen."
+              },
+              {
+                "label_uk": "Пояснюю, навіщо потрібна вся сума",
+                "to": "i",
+                "keeps": [
+                  "sum"
+                ],
+                "model_fi": "Sillä saisimme vain kaapin ja lukon, emme työkaluja. Koko lainaamo maksaa tuhatviisisataa euroa. Onko siihen mitään mahdollisuutta?"
+              }
+            ],
+            "note": {
+              "prompt_fi": "Paljonko Tuomas voisi ensin esittää ryhmälle?",
+              "kind": "price",
+              "answer_fi": "1000 euroa",
+              "accepted_fi": [
+                "1 000 euroa",
+                "1000 €"
+              ],
+              "evidence_fi": "voisin esittää teille tuhatta euroa"
+            }
+          },
+          {
+            "id": "g",
+            "partner_fi": "Sekin käy, kunhan saan sinulta allekirjoituksen. Seuraavaksi raha. Hakijoita on tänä vuonna ennätysmäärä, ja voisin esittää teille tuhatta euroa. Tulisitteko toimeen sillä?",
+            "partner_uk": "І так можна, аби я мав твій підпис. Далі гроші. Заявників цього року рекордна кількість, і я міг би запропонувати для вас тисячу євро. Чи впоралися б ви з такою сумою?",
+            "cue_uk": "Дай відповідь про суму й обґрунтуй її.",
+            "check_uk": "Чи зрозуміло, скільки вам потрібно й на що?",
+            "ways": [
+              {
+                "label_uk": "Погоджуюся на тисячу",
+                "to": "h",
+                "breaks": [
+                  "sum"
+                ],
+                "model_fi": "Kyllä me tulemme sillä toimeen."
+              },
+              {
+                "label_uk": "Пояснюю, навіщо потрібна вся сума",
+                "to": "i",
+                "keeps": [
+                  "sum"
+                ],
+                "model_fi": "Sillä saisimme vain kaapin ja lukon, emme työkaluja. Koko lainaamo maksaa tuhatviisisataa euroa. Onko siihen mitään mahdollisuutta?"
+              }
+            ],
+            "note": {
+              "prompt_fi": "Paljonko Tuomas voisi ensin esittää ryhmälle?",
+              "kind": "price",
+              "answer_fi": "1000 euroa",
+              "accepted_fi": [
+                "1 000 euroa",
+                "1000 €"
+              ],
+              "evidence_fi": "voisin esittää teille tuhatta euroa"
+            }
+          },
+          {
+            "id": "h",
+            "partner_fi": "Selvä, kirjaan tuhat euroa. Sitten maksutapa. Yleensä puolet summasta maksetaan toukokuun alussa ja loput syksyllä kuitteja vastaan. Sopisiko se teille?",
+            "partner_uk": "Зрозуміло, записую тисячу євро. Тепер про виплату. Зазвичай половину суми виплачують на початку травня, а решту восени, коли є чеки. Чи підійшло б це вам?",
+            "cue_uk": "Дай відповідь про виплату й поясни чому.",
+            "check_uk": "Чи зрозуміло, коли вам потрібні гроші й чому?",
+            "ways": [
+              {
+                "label_uk": "Прошу виплатити все в травні й пояснюю чому",
+                "to": "x",
+                "keeps": [
+                  "advance",
+                  "may"
+                ],
+                "model_fi": "Valitettavasti emme pysty maksamaan mitään omasta pussista. Voisimmeko saada koko summan toukokuussa, jotta pääsemme alkuun ennen kesää?"
+              },
+              {
+                "label_uk": "Погоджуюся: половина в травні, решта восени",
+                "to": "y",
+                "keeps": [
+                  "may"
+                ],
+                "breaks": [
+                  "advance"
+                ],
+                "model_fi": "Sopii. Pääsemme alkuun jo toukokuussa ja maksamme loput ensin itse."
+              }
+            ]
+          },
+          {
+            "id": "i",
+            "partner_fi": "Ymmärrän, perustelit sen hyvin. Esitän siis koko summaa. Sitten maksutapa. Yleensä puolet summasta maksetaan toukokuun alussa ja loput syksyllä kuitteja vastaan. Sopisiko se teille?",
+            "partner_uk": "Розумію, обґрунтування добре. Тож запропоную комісії всю суму. Тепер про виплату. Зазвичай половину суми виплачують на початку травня, а решту восени, коли є чеки. Чи підійшло б це вам?",
+            "cue_uk": "Дай відповідь про виплату й поясни чому.",
+            "check_uk": "Чи зрозуміло, коли вам потрібні гроші й чому?",
+            "ways": [
+              {
+                "label_uk": "Прошу виплатити все в травні й пояснюю чому",
+                "to": "x",
+                "keeps": [
+                  "advance",
+                  "may"
+                ],
+                "model_fi": "Valitettavasti emme pysty maksamaan mitään omasta pussista. Voisimmeko saada koko summan toukokuussa, jotta pääsemme alkuun ennen kesää?"
+              },
+              {
+                "label_uk": "Погоджуюся: половина в травні, решта восени",
+                "to": "y",
+                "keeps": [
+                  "may"
+                ],
+                "breaks": [
+                  "advance"
+                ],
+                "model_fi": "Sopii. Pääsemme alkuun jo toukokuussa ja maksamme loput ensin itse."
+              }
+            ]
+          }
+        ],
+        "ends": [
+          {
+            "id": "x",
+            "partner_fi": "Se on ymmärrettävää. Kirjaan, että raha maksetaan kerralla toukokuun alussa. Lautakunta kokoontuu ensi maanantaina, ja ilmoitan teille heti sen jälkeen.",
+            "partner_uk": "Це зрозуміло. Записую, що гроші виплатять однією сумою на початку травня. Комісія збирається наступного понеділка, і я повідомлю вас одразу після того.",
+            "agreed_uk": "Туомас запропонує комісії виплатити все в травні.",
+            "note": {
+              "prompt_fi": "Minä päivänä lautakunta kokoontuu?",
+              "kind": "word",
+              "answer_fi": "maanantaina",
+              "accepted_fi": [
+                "ensi maanantaina",
+                "ensi maanantai",
+                "ensi viikon maanantaina",
+                "maanantai",
+                "ma"
+              ],
+              "evidence_fi": "kokoontuu ensi maanantaina"
+            }
+          },
+          {
+            "id": "y",
+            "partner_fi": "Hyvä, se on meille helpoin tapa. Lautakunta kokoontuu ensi maanantaina, ja ilmoitan teille heti sen jälkeen.",
+            "partner_uk": "Добре, для нас це найпростіше. Комісія збирається наступного понеділка, і я повідомлю вас одразу після того.",
+            "agreed_uk": "Туомас запропонує комісії виплатити половину восени: доведеться чекати на решту.",
+            "note": {
+              "prompt_fi": "Minä päivänä lautakunta kokoontuu?",
+              "kind": "word",
+              "answer_fi": "maanantaina",
+              "accepted_fi": [
+                "ensi maanantaina",
+                "ensi maanantai",
+                "ensi viikon maanantaina",
+                "maanantai",
+                "ma"
+              ],
+              "evidence_fi": "kokoontuu ensi maanantaina"
+            }
+          }
+        ]
+      },
+      "change": {
+        "intro_uk": "Наступного тижня приходить лист від координатора.",
+        "from_uk": "Туомас, координатор міста",
+        "text_fi": "Hei! Hyviä uutisia: lautakunta hyväksyi hakemuksenne. Yksi asia kuitenkin muuttui. Kaappi ei voi olla taloyhtiönne pihalla, koska ulkopuoliset eivät pääse sinne. Tarjolla on kaksi paikkaa. Kirjasto on auki iltaisin ja lauantaisin, mutta sinne mahtuu vain kapea kaappi. Asukastalossa tilaa riittää, mutta ovet suljetaan arkisin klo 16. Kumman valitsette ja miksi? Vastaattehan perjantaihin mennessä. Tuomas Kallio",
+        "text_uk": "Вітаю! Добрі новини: комісія схвалила вашу заявку. Проте одне змінилося. Шафа не може стояти у дворі вашого будинку, бо сторонні туди не потраплять. Є два місця. Бібліотека відчинена вечорами й у суботу, але там поміститься лише вузька шафа. У громадському домі місця досить, але в будні двері зачиняють о 16-й. Що ви вибираєте й чому? Прошу відповісти до п'ятниці. Туомас Калліо",
+        "task_uk": "Напиши Туомасові від імені сусідів. Подякуй, назви місце, обґрунтуй вибір і скажи, як ви впораєтеся з його слабким боком.",
+        "ways": [
+          {
+            "label_uk": "Вибираємо бібліотеку з вузькою шафою",
+            "model_fi": "Hei Tuomas!\n\nKiitos hienoista uutisista! Keskustelimme asiasta ja valitsimme kirjaston. Useimmat tarvitsevat työkaluja iltaisin tai lauantaisin, ja silloin kirjasto on auki. Kapea kaappi ei haittaa, sillä aloitamme työkaluista, joita kysytään eniten. Isommat, kuten tikkaat, voimme säilyttää naapurin varastossa ja lainata sopimuksen mukaan. Milloin voisimme käydä mittaamassa paikan?\n\nYstävällisin terveisin\nSasha Koval ja naapurit"
+          },
+          {
+            "label_uk": "Вибираємо громадський дім і просимо про вечір",
+            "model_fi": "Hei Tuomas!\n\nKiitos hienoista uutisista! Pohdimme molempia paikkoja ja päädyimme asukastaloon, koska sinne mahtuvat myös tikkaat ja muut isot työkalut. Aukioloajat ovat kuitenkin ongelma, sillä monet meistä ovat neljään asti töissä. Voisimmeko saada talon käyttöömme yhtenä iltana viikossa? Yksi meistä päivystäisi ja vastaisi ovista. Näin lainaaminen onnistuisi myös työssäkäyviltä.\n\nYstävällisin terveisin\nSasha Koval ja naapurit"
+          }
+        ],
+        "checks_uk": [
+          "Чи зрозуміло, яке місце ви вибираєте?",
+          "Чи обґрунтовано вибір потребами мешканців?",
+          "Чи сказано, як бути зі слабким боком цього місця?"
+        ]
+      },
+      "switch": {
+        "role_uk": "Тепер ти — Туомас, координатор міста. Тобі пише роздратована мешканка.",
+        "card": [
+          "Гроші на ідеї мешканців і гроші на шкільні подвір'я — це два окремі бюджети.",
+          "Подвір'я школи ремонтуватимуть наступного літа, це вже вирішено.",
+          "Новий набір ідей — у вересні, і заявку може подати кожен."
+        ],
+        "text_fi": "Hei! Luin lehdestä, että kaupunki antoi rahaa naapureiden työkaluihin. Samaan aikaan koulun piha on niin huonossa kunnossa, että lapset satuttavat siellä itsensä. Kuka päättää, että porakoneet ovat tärkeämpiä kuin lapset? Odotan kunnon vastausta enkä pelkkiä selityksiä. Sirpa Heino",
+        "text_uk": "Вітаю! Я прочитала в газеті, що місто дало гроші на інструменти для сусідів. А тим часом шкільне подвір'я в такому поганому стані, що діти там травмуються. Хто вирішує, що дрилі важливіші за дітей? Чекаю на нормальну відповідь, а не на самі лише виправдання. Сірпа Гейно",
+        "task_uk": "Дай відповідь мешканці: визнай, що її турбота слушна, поясни ситуацію без повчань і підкажи, що вона може зробити.",
+        "checks_uk": [
+          "Чи видно, що ти сприймаєш її турботу всерйоз?",
+          "Чи зрозуміло пояснено, що це різні гроші і коли відремонтують подвір'я?",
+          "Чи тон лишається спокійним і чи є запрошення щось запропонувати?"
+        ],
+        "model_fi": "Hei Sirpa Heino!\n\nKiitos viestistänne. Olette oikeassa siinä, että koulun pihan on oltava turvallinen. Asukkaiden ideoille ja koulujen pihoille on kuitenkin omat rahansa, joten toinen ei vie mitään toiselta. Koulun piha korjataan ensi kesänä, ja päätös on jo tehty. Jos teillä on ajatuksia alueen kehittämisestä, voitte itsekin hakea lähiörahaa. Seuraava haku alkaa syyskuussa, ja autan mielelläni hakemuksen kanssa.\n\nYstävällisin terveisin\nTuomas Kallio"
+      },
+      "later": {
+        "task_uk": "Група з іншого району хоче зробити щось схоже й кличе тебе поділитися досвідом. Розкажи з пам'яті: де ви просили гроші й чому саме там, що непокоїло комісію і що ти запропонував(ла), що змінилося і що ти порадиш.",
+        "checks_uk": [
+          "Чи пояснено, чому ви вибрали саме це джерело грошей?",
+          "Чи сказано, що непокоїло комісію і що ти запропонував(ла)?",
+          "Чи сказано, що змінилося потім, і чи є порада?"
+        ],
+        "model_fi": "Halusimme naapureiden kanssa yhteisen työkalulainaamon, johon tarvittiin rahaa. Haimme kaupungin avustusta, koska meillä ei ollut yhdistystä eikä kukaan voinut maksaa mitään etukäteen. Koordinaattori piti ideasta, mutta lautakunta pelkäsi, että työkalut katoavat. Kerroin, miten pitäisimme niistä huolta, ja sitten neuvottelimme summasta ja maksutavasta. Hakemus hyväksyttiin, mutta kaapille piti löytää uusi paikka. Neuvoisin teitä miettimään vastuuasiat valmiiksi, ennen kuin otatte yhteyttä kaupunkiin."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-asiat",
+        "content_hash": "sha256:119d8b444af0ae46e5fad5b2e8dae296a57fe7a8505b69511a54db1ec38cd4e1"
+      }
     }
   ]
 }

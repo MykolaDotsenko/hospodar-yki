@@ -30,6 +30,12 @@ describe("«Справа на 20 хвилин» in the app (IV-07, task-based)",
     }
   });
 
+  it("every one of the nine places has a matter of its own, and on every way through its talk the learner decides at least twice (task-based, LEARN-10)", () => {
+    expect([...new Set(matters.map(m => m.place))].sort()).toEqual(places.map(p => p.id).sort());
+    expect(new Set(matters.map(m => m.title_uk)).size).toBe(matters.length);
+    for (const m of matters) for (const p of dealPaths(m.talk)) expect(p.steps.filter(s => s.node.ways.length > 1).length, m.id).toBeGreaterThanOrEqual(2);
+  });
+
   it("the message and every line of the talk have their recording, and each exact thing of the message is found at its own sentence", () => {
     for (const m of matters) {
       const v = matterVoice(m);
