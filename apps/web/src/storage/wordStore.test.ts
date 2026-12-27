@@ -25,7 +25,7 @@ describe("own word store", () => {
   it("a word changed in another tab is not overwritten; an edit keeps the schedule and, unless told, the picture", async () => {
     const store = createWordStore(name());
     const { word } = await store.add(lasku, picture(), NOW);
-    const reviewed = await store.review(word.id, 1, true, NOW);
+    const reviewed = await store.review(word.id, 1, "own", NOW);
     expect(reviewed.word.card).toMatchObject({ stage: 1, reviews: 1 });
     await expect(store.edit(word.id, 1, { ...word, uk: "інше" })).rejects.toMatchObject({ code: "REVISION_CONFLICT" });
     const edited = await store.edit(word.id, 2, { ...word, uk: "рахунок до сплати" });

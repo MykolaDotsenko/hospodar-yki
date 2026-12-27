@@ -1,6 +1,6 @@
 {
   "schema": "hospodar-design-traceability-v1",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "purpose": "Every design/UX requirement from the canonical spec and research has an honest implementation status; ENFORCED and PARTIAL entries point to tests that exist. Checked by scripts/validate_design_traceability.py. Status describes the product, not a learning effect.",
   "sources": [
     "docs/15-two-modes-skill-scopes.md",
@@ -1322,33 +1322,26 @@
       "id": "SENS-06",
       "source": "research/design/18-multisensory-learning-interface-evidence-2026-10.md",
       "summary": "Meaning-first feedback → small grammar highlight → fading",
-      "status": "ENFORCED",
+      "status": "PARTIAL",
       "evidence": [
         {
           "file": "apps/web/e2e/focus.spec.ts",
           "contains": "focus budget and orientation hold on every mission step"
         },
         {
-          "file": "packages/domain/test/help-level.test.ts",
-          "contains": "example → question → own: nothing right yet, something right, the form known and three in a row"
-        },
-        {
-          "file": "packages/domain/test/help-level.test.ts",
-          "contains": "the help comes back with a miss, and fades again only after three more"
-        },
-        {
-          "file": "apps/web/e2e/fading-help.spec.ts",
-          "contains": "fading help: with nothing right yet a miss brings a question and a worked example on another word"
-        },
-        {
-          "file": "apps/web/e2e/fading-help.spec.ts",
-          "contains": "fading help: when the last ones came out alone there is no help at first; one tap brings the question, and the new situation after it has none"
-        },
-        {
           "file": "apps/web/src/content/repairCues.test.ts",
-          "contains": "every form has one worked example on a word the bank never asks for, so it gives no key away (LE-03)"
+          "contains": "every form has one worked example on a word the bank never asks for, so it gives no key away"
+        },
+        {
+          "file": "apps/web/e2e/repair-help.spec.ts",
+          "contains": "help after a miss ${who}: a question and a worked example on another word, never the key; the new situation has none"
+        },
+        {
+          "file": "apps/web/e2e/repair-help.spec.ts",
+          "contains": "also when the last ones all came out at the first try"
         }
-      ]
+      ],
+      "gap": "Feedback starts from the meaning, then shows the form. The cue does not fade over repetitions and is not planned to: owner decision DEC-08."
     },
     {
       "id": "SENS-07",
@@ -8253,6 +8246,10 @@
         {
           "file": "apps/web/e2e/thought-line.spec.ts",
           "contains": "the missed questions come once more with the scheme of the text and without a key, then the keys, then an own retelling (yki-constructive-alignment, prompted-self-repair, LE-01)"
+        },
+        {
+          "file": "packages/domain/test/word-hints.test.ts",
+          "contains": "a hint does not turn a wrong spelling into a right one"
         }
       ]
     },
@@ -8287,23 +8284,15 @@
           "contains": "IV-REQ-07 writing clinic: own draft first → spot issues → model after attempt → rewrite diff → new task without model, all ungraded"
         },
         {
-          "file": "packages/domain/test/help-level.test.ts",
-          "contains": "example → question → own: nothing right yet, something right, the form known and three in a row"
+          "file": "apps/web/e2e/repair-help.spec.ts",
+          "contains": "help after a miss ${who}: a question and a worked example on another word, never the key; the new situation has none"
         },
         {
-          "file": "packages/domain/test/help-level.test.ts",
-          "contains": "the help comes back with a miss, and fades again only after three more"
-        },
-        {
-          "file": "apps/web/e2e/fading-help.spec.ts",
-          "contains": "fading help: with nothing right yet a miss brings a question and a worked example on another word"
-        },
-        {
-          "file": "apps/web/e2e/fading-help.spec.ts",
-          "contains": "fading help: when the last ones came out alone there is no help at first; one tap brings the question, and the new situation after it has none"
+          "file": "apps/web/e2e/repair-help.spec.ts",
+          "contains": "also when the last ones all came out at the first try"
         }
       ],
-      "gap": "In the grammar missions the help after a miss fades by the learner's own first answers: worked example → question → own try with the question a tap away; a miss brings it back. Listening, reading, writing and speaking tasks give the same help every time."
+      "gap": "The own first try, the help after a miss and the new situation without help are built. The help itself does not get weaker with repetitions and is not planned to: owner decision DEC-08."
     },
     {
       "id": "LE-04",
@@ -11568,7 +11557,7 @@
       "id": "AC-49",
       "source": "docs/15-two-modes-skill-scopes.md",
       "summary": "Different help levels for novice/advanced without changing goals; help gone in transfer",
-      "status": "ENFORCED",
+      "status": "PARTIAL",
       "evidence": [
         {
           "file": "apps/web/e2e/picture-mission.spec.ts",
@@ -11579,22 +11568,15 @@
           "contains": "spot → issues reports found/missed by sentence, then the model; model hidden again in transfer"
         },
         {
-          "file": "packages/domain/test/help-level.test.ts",
-          "contains": "example → question → own: nothing right yet, something right, the form known and three in a row"
+          "file": "apps/web/e2e/repair-help.spec.ts",
+          "contains": "help after a miss ${who}: a question and a worked example on another word, never the key; the new situation has none"
         },
         {
-          "file": "packages/domain/test/help-level.test.ts",
-          "contains": "the help comes back with a miss, and fades again only after three more"
-        },
-        {
-          "file": "apps/web/e2e/fading-help.spec.ts",
-          "contains": "fading help: with nothing right yet a miss brings a question and a worked example on another word"
-        },
-        {
-          "file": "apps/web/e2e/fading-help.spec.ts",
-          "contains": "fading help: when the last ones came out alone there is no help at first; one tap brings the question, and the new situation after it has none"
+          "file": "apps/web/e2e/repair-help.spec.ts",
+          "contains": "also when the last ones all came out at the first try"
         }
-      ]
+      ],
+      "gap": "The help is gone in the new situation. There are no weaker help levels for an advanced learner, by owner decision DEC-08: everybody gets the whole help after a miss."
     },
     {
       "id": "AC-50",
@@ -16455,6 +16437,24 @@
       "decided": "Від фінських оцінювачів і від записів носіїв на замовлення застосунок відмовляється повністю: вони не є вимогою, умовою випуску чи пунктом черги. Завдання з ними доробляються кодом на відкритих ліцензованих записах і синтетичному голосі, який так і названо. Письмо й мовлення лишаються без рівня; порівняльні чи вимірювані обіцянки не даються.",
       "decided_on": "2026-12-25",
       "decided_by": "product owner (in chat, 25.12.2026)"
+    },
+    {
+      "id": "DEC-08",
+      "question": "Чи слабшає підказка після помилки, коли учень уже відповідає правильно",
+      "options": [
+        "слабшає: приклад → запитання → нічого, доки не попросиш (LE-03, SENS-06, AC-49)",
+        "не слабшає: після кожної помилки запитання й приклад на іншому слові"
+      ],
+      "recommendation": "було запропоновано слабшання; власник обрав повну підказку, бо добре запам'ятовує через підказки",
+      "status": "DECIDED",
+      "affects": [
+        "LE-03",
+        "SENS-06",
+        "AC-49"
+      ],
+      "decided": "Підказка після помилки завжди повна, в усіх частинах навчання й підготовки до YKI. Без змін: спершу власна відповідь, ключ після неї, нова ситуація й відкладена перевірка без підказки, у симуляції підказок немає.",
+      "decided_on": "2026-12-27",
+      "decided_by": "product owner (in chat, 27.12.2026)"
     }
   ],
   "method_registry": "research/pedagogy/learning-methods-v1.json",
@@ -16768,9 +16768,17 @@
         {
           "file": "apps/web/e2e/games.spec.ts",
           "contains": "games: a word is explained without itself in any form, and three days later the own explanation is guessed without its word (productive-paraphrasing, spaced-retrieval)"
+        },
+        {
+          "file": "apps/web/e2e/word-hints.spec.ts",
+          "contains": "a meaning recalled with hints: the photo and one letter, never the meaning; the word comes once more, counts as recalled and keeps its step, so it returns sooner than a word recalled alone"
+        },
+        {
+          "file": "packages/domain/test/word-hints.test.ts",
+          "contains": "on every step of 1/3/7/14/30 a helped recall returns no later than an own one, keeps its step and counts no miss"
         }
       ],
-      "gap": "Interim 1/3/7/14/30 heuristic (not learner-calibrated; FSRS is the separate fsrs-scheduler-chunks item). Scheduled after a failed retrieval: cloze items, self-reported problem chunks/rektio, and since 22.11.2026 also «Час дієслова й годинник» (a first choice that missed the key) and «Форма слова в реченні» (self-judged partly/different); a review of a seen keyed item is kept as ungraded practice, not a new scored first attempt. Saved task identities survive the 120-record diagnostic history cap and Web backup/restore; previously discarded legacy history cannot be reconstructed. Since 19.12.2026 also words the learner marked after their gloss in a LEARN reading text or long listening transcript: scheduled by the text's final save (marking is not a review: no failure counted), first back the next day in their own sentence, the own meaning recalled before the gloss, then an own new sentence; «same» climbs 1→3→7→14→30, anything else returns tomorrow; never served before due and never as a list to drill. (open production, transfer-oriented). Delayed 7/14/30 checks on new items exist for all four skills (speaking as a typed plan; small listening pool). The items are proofread by the AI language editor. The session plan excludes archived task prefixes when offering new tasks; archived IDs alone never count as newly completed plan items. Skill-check 7/14/30 windows keep their known start day when recent diagnostic history rolls over, even before the first delayed check. Since 18.12.2026 an external-source mission's later own recall comes back on the day its own Finnish task names (huomenna / seuraavana päivänä = 1, kahden / kolmen päivän päästä = 2 / 3, viikon päästä / kuluttua, seuraavalla / ensi viikolla = 7; a text without one unambiguous day stays an unscheduled suggestion), as a «Сьогодні» step after scheduled grammar, inside the «План заняття» review block (≈3 min, done only by its own record saved after the plan), in its life place (the row names the day and then opens the recall) and at the top of the mission list; it is answered once from memory without the source, a model or the earlier answer, saved ungraded, and only then shown beside the earlier text. A mission whose record left the bounded history is not rescheduled (no reminder rather than a wrong day). Since 19.12.2026 the same later recall (one shared rule, packages/domain/src/laterRecall.ts) also serves the live-voice picture missions: a lesson whose Finnish later task names its day (3 of the 5 A1.3–A2.2 lessons: huomenna = 1, viikon päästä / kuluttua = 7) comes back in «Фото-місії», in «Сьогодні» and in the «План заняття» review block, without photo, recording, model or the earlier answer; «myöhemmin» or no day stays a suggestion. One fixed delay per task, not an expanding schedule (research/pedagogy/27 §8: distributed practice helps L2 fluency at 1- and 7-day intervals alike in one EFL study; intervals in task-repetition research are rarely justified — so the saved record names the actual number of days); whether it improves delayed Finnish production is not measured. Six transport missions have a day-named recall: five next day, one after seven days; outcome research is pending. Outdoor round 20.12.2026: three complete publisher teaching recordings, one real photo and two link-only video missions; all six new tasks remain ungraded and labelled not yet proofread under the owner decision 20.12.2026. Recorded source text is not verified against the audio; captions and outcome evidence remain unchecked. Everyday intake 20.12.2026: four attributable Commons photos, four short individual phrase recordings and four link-only videos, all connected to LEARN ungraded first response and transfer with a named recall. Recording speech alignment and video captions/playback not independently verified; no measured effect or Android pack claim. 22.12.2026: the seven-day check of the form sets («Що вирішує закінчення», «Відкрий правило сам(а)») is now a «Сьогодні» step and part of the «План заняття» review, not only a list row; a finished course unit returns once after seven days with a new situation. Since 22.12.2026 also set phrases the learner marks beside an own reaction (up to five at a time; marking counts no review). 23.12.2026: «Мій словник» gives the learner's own words the same 1/3/7/14/30 days: recognition first, writing the word from the second step on, a missed word again in the same session; the schedule was not compared with another one. The lines of a filmed scene are asked once more from their meaning after seven days (23.12.2026). 23.12.2026: the ready sets now also hold the verbs, nouns and adjectives of each theme and linking words, so a learner can pick eight at a time; one review of word cards found larger effects for massed than for spaced practice, so the schedule stays a design choice. 23.12.2026: the same schedule can be answered by ear: a new word is understood in the recorded sentence, a known one is written as it sounds. 23.12.2026: a place described in a photo mission comes back after seven days with another, unmet photo (after the mission's own recall from memory, when it has one). 23.12.2026: each set of short recordings returns once after seven days with two recordings the learner has not heard. 23.12.2026: each told story returns once after seven days with a new topic for an own story and three new sentences. 23.12.2026: each theme of phone calls returns once after seven days with another call, without the plan and the phrases. 23.12.2026: each writing task set returns once after seven days with another task of the same kind, its key only after the own text. 23.12.2026: each speaking task set returns once after seven days with another situation of the same kind, its key only after the own answer. 23.12.2026: each set of «Послухати двічі» returns once after seven days with another recording, its key only after the own answers. 24.12.2026: each set of «Кілька текстів разом» returns once after seven days with three other texts. 24.12.2026: each set of «Фрази для листа» returns once after seven days: the same six phrases from memory, every key after the last one, and a letter to the other reader. 24.12.2026: words the learner did not know in «Базові слова» enter the same schedule only when added to the dictionary; the check itself schedules nothing. «Дві думки про одне» returns once after seven days with two other writers and the same small words in new sentences. «Швидка розмовна фінська» returns once after seven days with a passage not heard before. 24.12.2026: by ear, a dictionary word that has come back twice is asked in another sentence and voice. «Ставлення й натяк» returns once after seven days with another person. «Хід думки» returns once after seven days with another text. 25.12.2026: grammar has checks after 14 and 30 days on 60 withheld sentences, and the listening check has three recordings of its own; one item per skill and day, not equated on learners. 26.12.2026: each of 46 grammar rules returns after 7 and 30 days with sentences not seen before; «Слова на сьогодні» puts the words that came back first and then adds 4, 8 or 12 new ones, found by the learner's own recall. 26.12.2026: a set of «Цілі речення» comes back the next day until two sessions running have at most two slips, then after 14 days with eight sentences not seen before; the stopping rule comes from a correlation in one study."
+      "gap": "Interim 1/3/7/14/30 heuristic (not learner-calibrated; FSRS is the separate fsrs-scheduler-chunks item). Scheduled after a failed retrieval: cloze items, self-reported problem chunks/rektio, and since 22.11.2026 also «Час дієслова й годинник» (a first choice that missed the key) and «Форма слова в реченні» (self-judged partly/different); a review of a seen keyed item is kept as ungraded practice, not a new scored first attempt. Saved task identities survive the 120-record diagnostic history cap and Web backup/restore; previously discarded legacy history cannot be reconstructed. Since 19.12.2026 also words the learner marked after their gloss in a LEARN reading text or long listening transcript: scheduled by the text's final save (marking is not a review: no failure counted), first back the next day in their own sentence, the own meaning recalled before the gloss, then an own new sentence; «same» climbs 1→3→7→14→30, anything else returns tomorrow; never served before due and never as a list to drill. (open production, transfer-oriented). Delayed 7/14/30 checks on new items exist for all four skills (speaking as a typed plan; small listening pool). The items are proofread by the AI language editor. The session plan excludes archived task prefixes when offering new tasks; archived IDs alone never count as newly completed plan items. Skill-check 7/14/30 windows keep their known start day when recent diagnostic history rolls over, even before the first delayed check. Since 18.12.2026 an external-source mission's later own recall comes back on the day its own Finnish task names (huomenna / seuraavana päivänä = 1, kahden / kolmen päivän päästä = 2 / 3, viikon päästä / kuluttua, seuraavalla / ensi viikolla = 7; a text without one unambiguous day stays an unscheduled suggestion), as a «Сьогодні» step after scheduled grammar, inside the «План заняття» review block (≈3 min, done only by its own record saved after the plan), in its life place (the row names the day and then opens the recall) and at the top of the mission list; it is answered once from memory without the source, a model or the earlier answer, saved ungraded, and only then shown beside the earlier text. A mission whose record left the bounded history is not rescheduled (no reminder rather than a wrong day). Since 19.12.2026 the same later recall (one shared rule, packages/domain/src/laterRecall.ts) also serves the live-voice picture missions: a lesson whose Finnish later task names its day (3 of the 5 A1.3–A2.2 lessons: huomenna = 1, viikon päästä / kuluttua = 7) comes back in «Фото-місії», in «Сьогодні» and in the «План заняття» review block, without photo, recording, model or the earlier answer; «myöhemmin» or no day stays a suggestion. One fixed delay per task, not an expanding schedule (research/pedagogy/27 §8: distributed practice helps L2 fluency at 1- and 7-day intervals alike in one EFL study; intervals in task-repetition research are rarely justified — so the saved record names the actual number of days); whether it improves delayed Finnish production is not measured. Six transport missions have a day-named recall: five next day, one after seven days; outcome research is pending. Outdoor round 20.12.2026: three complete publisher teaching recordings, one real photo and two link-only video missions; all six new tasks remain ungraded and labelled not yet proofread under the owner decision 20.12.2026. Recorded source text is not verified against the audio; captions and outcome evidence remain unchecked. Everyday intake 20.12.2026: four attributable Commons photos, four short individual phrase recordings and four link-only videos, all connected to LEARN ungraded first response and transfer with a named recall. Recording speech alignment and video captions/playback not independently verified; no measured effect or Android pack claim. 22.12.2026: the seven-day check of the form sets («Що вирішує закінчення», «Відкрий правило сам(а)») is now a «Сьогодні» step and part of the «План заняття» review, not only a list row; a finished course unit returns once after seven days with a new situation. Since 22.12.2026 also set phrases the learner marks beside an own reaction (up to five at a time; marking counts no review). 23.12.2026: «Мій словник» gives the learner's own words the same 1/3/7/14/30 days: recognition first, writing the word from the second step on, a missed word again in the same session; the schedule was not compared with another one. The lines of a filmed scene are asked once more from their meaning after seven days (23.12.2026). 23.12.2026: the ready sets now also hold the verbs, nouns and adjectives of each theme and linking words, so a learner can pick eight at a time; one review of word cards found larger effects for massed than for spaced practice, so the schedule stays a design choice. 23.12.2026: the same schedule can be answered by ear: a new word is understood in the recorded sentence, a known one is written as it sounds. 23.12.2026: a place described in a photo mission comes back after seven days with another, unmet photo (after the mission's own recall from memory, when it has one). 23.12.2026: each set of short recordings returns once after seven days with two recordings the learner has not heard. 23.12.2026: each told story returns once after seven days with a new topic for an own story and three new sentences. 23.12.2026: each theme of phone calls returns once after seven days with another call, without the plan and the phrases. 23.12.2026: each writing task set returns once after seven days with another task of the same kind, its key only after the own text. 23.12.2026: each speaking task set returns once after seven days with another situation of the same kind, its key only after the own answer. 23.12.2026: each set of «Послухати двічі» returns once after seven days with another recording, its key only after the own answers. 24.12.2026: each set of «Кілька текстів разом» returns once after seven days with three other texts. 24.12.2026: each set of «Фрази для листа» returns once after seven days: the same six phrases from memory, every key after the last one, and a letter to the other reader. 24.12.2026: words the learner did not know in «Базові слова» enter the same schedule only when added to the dictionary; the check itself schedules nothing. «Дві думки про одне» returns once after seven days with two other writers and the same small words in new sentences. «Швидка розмовна фінська» returns once after seven days with a passage not heard before. 24.12.2026: by ear, a dictionary word that has come back twice is asked in another sentence and voice. «Ставлення й натяк» returns once after seven days with another person. «Хід думки» returns once after seven days with another text. 25.12.2026: grammar has checks after 14 and 30 days on 60 withheld sentences, and the listening check has three recordings of its own; one item per skill and day, not equated on learners. 26.12.2026: each of 46 grammar rules returns after 7 and 30 days with sentences not seen before; «Слова на сьогодні» puts the words that came back first and then adds 4, 8 or 12 new ones, found by the learner's own recall. 26.12.2026: a set of «Цілі речення» comes back the next day until two sessions running have at most two slips, then after 14 days with eight sentences not seen before; the stopping rule comes from a correlation in one study. 27.12.2026: a word of «Мій словник» recalled with a hint keeps its step and returns one interval sooner; that interval is a precaution, not a tested rule."
     },
     {
       "id": "yki-constructive-alignment",
@@ -17299,10 +17307,6 @@
           "contains": "the missed questions come once more with the scheme of the text and without a key, then the keys, then an own retelling (yki-constructive-alignment, prompted-self-repair, LE-01)"
         },
         {
-          "file": "apps/web/e2e/fading-help.spec.ts",
-          "contains": "fading help: when the last ones came out alone there is no help at first; one tap brings the question, and the new situation after it has none"
-        },
-        {
           "file": "packages/domain/test/grammar-path.test.ts",
           "contains": "what a wrong answer says: a listed slip, only the dots, the dictionary form, or nothing named; never the key"
         },
@@ -17313,6 +17317,14 @@
         {
           "file": "apps/web/e2e/games.spec.ts",
           "contains": "games: the courier walks by the learner's own words, asks back in Finnish, and what was not done stays in the field to be mended (task-based, prompted-self-repair)"
+        },
+        {
+          "file": "apps/web/e2e/repair-help.spec.ts",
+          "contains": "help after a miss ${who}: a question and a worked example on another word, never the key; the new situation has none"
+        },
+        {
+          "file": "apps/web/e2e/repair-help.spec.ts",
+          "contains": "also when the last ones all came out at the first try"
         }
       ]
     },
@@ -17995,9 +18007,13 @@
         {
           "file": "apps/web/src/content/lexicon.test.ts",
           "contains": "every photo of a thing brings its word into a theme, with a translated sentence and its author; a scene cannot ask for one word"
+        },
+        {
+          "file": "apps/web/e2e/word-hints.spec.ts",
+          "contains": "a photo asks and its sentence with a gap helps; by ear a hint waits until the sentence has sounded"
         }
       ],
-      "gap": " Everyday intake 20.12.2026: four attributable Commons photos, four short individual phrase recordings and four link-only videos, all connected to LEARN ungraded first response and transfer with a named recall. Recording speech alignment and video captions/playback not independently verified; no measured effect or Android pack claim. 23.12.2026: 129 photos of things name words directly in «Мій словник»; no effect on retention is measured. 26.12.2026: 132 more photos of things (261) and 20 more photos of Finnish situations (71), each with five words; retention still not measured."
+      "gap": " Everyday intake 20.12.2026: four attributable Commons photos, four short individual phrase recordings and four link-only videos, all connected to LEARN ungraded first response and transfer with a named recall. Recording speech alignment and video captions/playback not independently verified; no measured effect or Android pack claim. 23.12.2026: 129 photos of things name words directly in «Мій словник»; no effect on retention is measured. 26.12.2026: 132 more photos of things (261) and 20 more photos of Finnish situations (71), each with five words; retention still not measured. 27.12.2026: the photo of a word is also a hint on request."
     },
     {
       "id": "peer-writing-with-prompts",
@@ -19340,9 +19356,17 @@
         {
           "file": "apps/web/e2e/dictionary.spec.ts",
           "contains": "writing asks for the form its sentence needs; missing dots and letters are shown, then the word returns"
+        },
+        {
+          "file": "apps/web/e2e/word-hints.spec.ts",
+          "contains": "a written word: the first letter, half of the word, then its dictionary form; what was typed stays, a wrong form is still wrong, and the own association is the first hint next time"
+        },
+        {
+          "file": "packages/domain/test/word-hints.test.ts",
+          "contains": "a meaning is helped by the own association, another sentence, the photo and one letter; never by the meaning itself"
         }
       ],
-      "gap": "After a phrase/rektio card is judged 'partly' or 'different' (so it enters the 1/3/7/14/30 schedule) the learner may write an own memory cue (sound-alike word, image, situation; any language, ≤200 characters, one line). It is stored with that card only (never for a phrase known at first sight — the method's 'not for every word' limit), shown on the next review only on request before answering (the answer is then labelled 'after opening own memory cue'), editable or removable after the phrase is shown, never a key, never scored, never changes the schedule; then recall → the existing new-sentence transfer. Safe schema change: optional `ownCue` on the card, old states/exports read and restore unchanged, export → restore is lossless, a non-normalised cue or any other extra card field is rejected, the legacy app ignores the field. Since 19.12.2026 the same optional cue is offered for a word the learner marked in a reading text or listening transcript once its review is judged 'partly' or 'different', and kept with that word. Not yet: cues for grammar-mission cards, no guidance on cue quality, opening the cue does not fade or change scheduling, and no 14-day recall/use study (evidence is one EFL experiment). 23.12.2026: in «Мій словник» an own association is offered after a word that did not come back and is shown again only with the meaning."
+      "gap": "After a phrase/rektio card is judged 'partly' or 'different' (so it enters the 1/3/7/14/30 schedule) the learner may write an own memory cue (sound-alike word, image, situation; any language, ≤200 characters, one line). It is stored with that card only (never for a phrase known at first sight — the method's 'not for every word' limit), shown on the next review only on request before answering (the answer is then labelled 'after opening own memory cue'), editable or removable after the phrase is shown, never a key, never scored, never changes the schedule; then recall → the existing new-sentence transfer. Safe schema change: optional `ownCue` on the card, old states/exports read and restore unchanged, export → restore is lossless, a non-normalised cue or any other extra card field is rejected, the legacy app ignores the field. Since 19.12.2026 the same optional cue is offered for a word the learner marked in a reading text or listening transcript once its review is judged 'partly' or 'different', and kept with that word. Not yet: cues for grammar-mission cards, no guidance on cue quality, opening the cue of a phrase card does not change scheduling, and no 14-day recall/use study (evidence is one EFL experiment). 23.12.2026: in «Мій словник» an own association is offered after a word that did not come back and is shown again only with the meaning. 27.12.2026: there it is now the first hint before the answer, on request; a word recalled with a hint returns sooner. By the owner's decision DEC-08 hints do not fade."
     },
     {
       "id": "micro-missions",

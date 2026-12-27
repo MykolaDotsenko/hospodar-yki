@@ -1677,3 +1677,12 @@ Source: [research/yki №29](../research/yki/29-what-the-digital-yki-test-looks-
 - **Recordings.** 271 files in `assets/audio/games/` by `scripts/render_game_audio.py`, one labelled synthetic voice, in the offline pack of words.
 - **Checks.** `apps/web/src/content/games.test.ts` (one solution per puzzle, no forbidden words, a recording for every sentence), `packages/domain/test/game*.test.ts`, `e2e/games.spec.ts`; editor round `2026-12-26-pelit`. Evidence: `research/gameplay/03-games-where-finnish-is-the-move-2026-12.md`.
 - **Limits.** The game knows only its own words and may ask back about right Finnish. Nobody has listened to the recordings. No comparison with plain exercises was made.
+
+## 27.12.2026: hints while a word is recalled (LE-01, DEC-08; methods `keyword-mnemonic-retrieval`, `spaced-retrieval`, `multimedia-dual-code`)
+
+- **What opens.** `packages/domain/src/wordHints.ts` lists the hints of one step from the smallest help to the largest: own association, another sentence, photo or meaning, first letter, about half of the word, dictionary form. The list depends only on the word and the step, never on earlier results. One letter of every word stays hidden, and the dictionary form is left out where the answer stands in it («maksaa vuokra ajoissa» → ajoissa). A test reads the hints of every word the app offers.
+- **The session.** `WordSession.hints` counts the open ones. The first answer is `own`, `hint` or `no`. A word recalled with a hint comes once more in the session.
+- **The schedule.** `reviewCard` keeps the step of a helped word, counts no failure and returns it after 1, 1, 3, 7, 14 or 14 days (steps 0–5) where an own recall gives 1, 3, 7, 14, 30 or 30. The card has no new field, so old backups and the older app read it as before.
+- **The screen.** `apps/web/src/ui/WordHints.tsx`: the button names what it opens, the new hint takes the focus, what was typed stays. By ear it waits until the recording has sounded.
+- **Not there:** the check of new words, delayed checks, «Чи тримається основа» and the exam.
+- **Checks:** `packages/domain/test/word-hints.test.ts`, `apps/web/src/content/wordHints.test.ts`, `e2e/word-hints.spec.ts`. Evidence and its limits: `research/pedagogy/38-hints-while-recalling-a-word-2026-12.md`. The effect on Finnish is not measured.

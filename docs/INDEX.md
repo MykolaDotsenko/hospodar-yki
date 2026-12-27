@@ -26,6 +26,8 @@
 
 **Games where the Finnish is the move (26.12.2026):** [gameplay №03 courier, room, who is who, explain a word; evidence for and against](../research/gameplay/03-games-where-finnish-is-the-move-2026-12.md).
 
+**Hints while recalling a word (27.12.2026):** [№38 a hint on request in «Мій словник»; what it costs the schedule; evidence for and against](../research/pedagogy/38-hints-while-recalling-a-word-2026-12.md).
+
 **Whole sentences from memory (26.12.2026):** [№37 from a rule to the own text; when to stop repeating; the check before YKI preparation](../research/pedagogy/37-whole-sentences-from-memory-before-yki-2026-12.md).
 
 **Solid grammar and words before YKI (26.12.2026):** [№36 rule and practice, comparison with Ukrainian, mixing, daily words; evidence for and against](../research/pedagogy/36-solid-grammar-and-words-before-yki-2026-12.md).

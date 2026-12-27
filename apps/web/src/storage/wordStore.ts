@@ -7,7 +7,7 @@
  * overwritten) and is read back before it counts as saved. Nothing here is evidence of a skill or an exam result.
  */
 import Dexie, { type Table } from "dexie";
-import { editOwnWord, newOwnWord, OwnWordError, reviewCard, validOwnWord, validOwnWords, type OwnWord, type OwnWordInput } from "@hospodar/domain";
+import { editOwnWord, newOwnWord, OwnWordError, reviewCard, type Recall, validOwnWord, validOwnWords, type OwnWord, type OwnWordInput } from "@hospodar/domain";
 import { isQuotaFailure } from "./browserStorageHealth.ts";
 import { StorageError } from "./learnerRepository.ts";
 
@@ -29,7 +29,7 @@ export interface WordStore {
   /** `picture`: undefined keeps the stored one, null removes it. */
   edit(id: string, revision: number, input: OwnWordInput, picture?: WordPicture | null): Promise<StoredWord>;
   /** One first answer of a session in the 1/3/7/14/30 schedule. */
-  review(id: string, revision: number, recalled: boolean, now?: Date): Promise<StoredWord>;
+  review(id: string, revision: number, recall: Recall, now?: Date): Promise<StoredWord>;
   remove(id: string, revision: number): Promise<void>;
   count(): Promise<number>;
   eraseAll(): Promise<void>;
@@ -120,11 +120,11 @@ export function createWordStore(dbName: string = WORD_DB_NAME): WordStore {
         return await readBack(row);
       } catch (e) { throw failure(e); }
     },
-    async review(id, revision, recalled, now = new Date()) {
+    async review(id, revision, recall, now = new Date()) {
       try {
         const row = await db.transaction("rw", db.words, async () => {
           const old = await current(id, revision);
-          const r: WordRow = { ...old, revision: revision + 1, word: { ...old.word, card: reviewCard(old.word.card, recalled, now) }, savedAt: now.toISOString() };
+          const r: WordRow = { ...old, revision: revision + 1, word: { ...old.word, card: reviewCard(old.word.card, recall, now) }, savedAt: now.toISOString() };
           await db.words.put(r);
           return r;
         });
