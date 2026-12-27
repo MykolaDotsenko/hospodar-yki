@@ -10,7 +10,7 @@ import { countUk } from "../ui/formatUk.ts";
  * enrolment and the time log (learning progress stays). Nothing is sent anywhere.
  */
 const AREA_UK: Record<StudyArea, string> = {
-  grammar: "Граматика в контексті", practice: "Практика без підказки", reading: "Читання", listening: "Аудіювання", writing: "Письмо",
+  grammar: "Граматика в контексті", practice: "Практика з пам'яті", reading: "Читання", listening: "Аудіювання", writing: "Письмо",
   dialogue: "Діалоги", pictures: "Фото-ситуації", masterclass: "Майстер-класи", external: "Завдання із зовнішніх джерел", media: "Медіатека",
   diagnostic: "Діагностика", checks: "Відкладені перевірки", exam: "Симуляція іспиту",
 };

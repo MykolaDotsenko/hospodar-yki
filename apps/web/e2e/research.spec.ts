@@ -55,7 +55,7 @@ test("research mode (R01 readiness): opt-in with a study code and consent; activ
 
   await phraseCard(page);
   await openData(page);
-  await expect(panel.getByRole("list", { name: "Облічений час за розділами" })).toContainText("Практика без підказки: 1 хв");
+  await expect(panel.getByRole("list", { name: "Облічений час за розділами" })).toContainText("Практика з пам'яті: 1 хв");
 
   const [download] = await Promise.all([page.waitForEvent("download"), panel.getByRole("button", { name: "Завантажити файл для дослідника (JSON)" }).click()]);
   expect(download.suggestedFilename()).toBe("hospodar-research-R01-A17.json");
@@ -117,7 +117,7 @@ test("research mode: an idle screen stops counting 2 minutes after the last inpu
   await page.clock.runFor(10 * 60_000);                                     // ten idle minutes on a study screen
   await page.getByRole("button", { name: "На головну" }).click();
   await openData(page);
-  await expect(panel.getByRole("list", { name: "Облічений час за розділами" })).toHaveText(/^Практика без підказки: 2 хв$/);
+  await expect(panel.getByRole("list", { name: "Облічений час за розділами" })).toHaveText(/^Практика з пам'яті: 2 хв$/);
 });
 
 test("research mode: enrolling in another tab starts counting on a study screen that is already open", async ({ page, context }) => {
@@ -142,5 +142,5 @@ test("research mode: enrolling in another tab starts counting on a study screen 
   await page.getByRole("button", { name: "Інші види практики" }).click();
   await page.getByRole("button", { name: "На головну" }).click();
   await openData(page);
-  await expect(page.getByTestId("research-panel").getByRole("list", { name: "Облічений час за розділами" })).toContainText("Практика без підказки: 1 хв");
+  await expect(page.getByTestId("research-panel").getByRole("list", { name: "Облічений час за розділами" })).toContainText("Практика з пам'яті: 1 хв");
 });

@@ -26,6 +26,10 @@
 
 **Games where the Finnish is the move (26.12.2026):** [gameplay №03 courier, room, who is who, explain a word; evidence for and against](../research/gameplay/03-games-where-finnish-is-the-move-2026-12.md).
 
+**Speech recognition on the device (27.12.2026):** [№40 measured size, errors and memory; decision per platform](../research/pedagogy/40-on-device-speech-recognition-finnish-2026-12.md).
+
+**Hints for a phrase (27.12.2026):** [№39 «Практика з пам'яті»: hints for phrases, verbs and marked words](../research/pedagogy/39-hints-while-recalling-a-phrase-2026-12.md).
+
 **Hints while recalling a word (27.12.2026):** [№38 a hint on request in «Мій словник»; what it costs the schedule; evidence for and against](../research/pedagogy/38-hints-while-recalling-a-word-2026-12.md).
 
 **Whole sentences from memory (26.12.2026):** [№37 from a rule to the own text; when to stop repeating; the check before YKI preparation](../research/pedagogy/37-whole-sentences-from-memory-before-yki-2026-12.md).

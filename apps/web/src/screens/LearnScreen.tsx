@@ -108,7 +108,7 @@ export function LearnScreen({ state, go, openPlace, onHome, guide = false, goals
     ],
     writing: [],
     speaking: [
-      { id: "practice", icon: "practice", name: "практика без підказки", due: practiceDueNow.length, label: `Практика без підказки${practiceDueNow.length > 0 ? ` · повторити ${practiceDueNow.length}` : ""}`, note: "П'ять ситуацій поспіль, фрази, власна думка", to: "practice" },
+      { id: "practice", icon: "practice", name: "практика з пам'яті", due: practiceDueNow.length, label: `Практика з пам'яті${practiceDueNow.length > 0 ? ` · повторити ${practiceDueNow.length}` : ""}`, note: "П'ять ситуацій поспіль, фрази, власна думка", to: "practice" },
       { id: "pictures", icon: "photo", name: "фото-місії", due: pictureDue.length + photosBack.length, label: `Фото-місії${pictureDue.length > 0 ? ` · з пам'яті сьогодні: ${pictureDue.length}` : ""}${photosBack.length > 0 ? ` · нове фото сьогодні: ${photosBack.length}` : ""}`, note: "Справжні місця у Фінляндії, деякі — з живим голосом", to: "pictures" },
     ],
     grammar: [

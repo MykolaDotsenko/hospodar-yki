@@ -300,7 +300,7 @@ test("A10-12 page titled (WCAG 2.4.2): every screen names itself in the tab titl
   test.setTimeout(240_000);                                                  // up to 108 s in Firefox in CI
   const expected: Record<string, string> = {
     "home": "Головна", "cloze mission": "Граматика в контексті", "reading item": "Читання", "listening item": "Аудіювання", "short recordings": "Коротко на слух", "a recording heard twice": "Послухати двічі", "several texts at a time": "Кілька текстів разом", "phone call": "Розмова телефоном", "task to text": "Від завдання до тексту", "letter phrases": "Фрази для листа", "own to general": "Від свого до загального", "line of thought": "Хід думки", "two views": "Дві думки про одне", "fast speech": "Швидка розмовна фінська", "attitude": "Ставлення й натяк", "two listeners": "Двом слухачам", "told story": "Розкажи, як було",
-    "writing item": "Письмо", "dialogue item": "Говоріння", "practice card": "Практика без підказки", "picture mission": "Фото-місії",
+    "writing item": "Письмо", "dialogue item": "Говоріння", "practice card": "Практика з пам'яті", "picture mission": "Фото-місії",
     "media library": "Медіатека", "place (Моє господарство)": "Житло та побут · Моє господарство", "workshop (слабкі місця)": "Майстерня слабких місць",
     "diagnostic": "Стартова діагностика", "progress": "Мій прогрес", "my data": "Мої дані", "offline": "Офлайн-доступ",
     "exam setup": "Симуляція YKI", "exam item": "Симуляція YKI",

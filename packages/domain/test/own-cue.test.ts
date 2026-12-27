@@ -1,7 +1,7 @@
 /**
  * Own memory cue for a problem phrase (method keyword-mnemonic-retrieval; docs/29 stage 2: "a safe change of the card
  * schema — old data, export and restore pass tests"). The cue is the learner's own words, kept with a scheduled
- * chunk/rektio card, shown on a review only on request, never a key, never scored, never changes the schedule.
+ * chunk/rektio card, shown only on request, never a key, never scored; opening it is a hint (phrase-hints.test.ts).
  */
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
@@ -21,7 +21,7 @@ const DAY1 = new Date("2026-11-11T09:00:00+02:00"), DAY2 = new Date("2026-11-12T
 
 function run(card: PracticeCard, judged: "same" | "partly" | "different", opts: { cue?: string; showCue?: boolean } = {}): PracticeSession {
   let s = startPractice(card);
-  if (opts.showCue) s = practiceReducer(s, card, { type: "SHOW_CUE" });
+  if (opts.showCue) s = practiceReducer(s, card, { type: "HINT" });
   s = practiceReducer(s, card, { type: "ANSWER", value: "mennä Suomeen" });
   s = practiceReducer(s, card, { type: "JUDGE", judgement: judged });
   if (opts.cue !== undefined) s = practiceReducer(s, card, { type: "SET_CUE", text: opts.cue });
@@ -38,7 +38,7 @@ describe("own memory cue on a problem phrase (keyword-mnemonic-retrieval)", () =
     const known = completePractice(blankState(), run(chunk, "same", { cue: "не потрібна" }), chunk, DAY1);
     expect(known.cards[chunk.id]).toBeUndefined();
   });
-  it("never changes the schedule; survives every later review; can be replaced or removed", () => {
+  it("writing it never changes the schedule; it survives every later review; can be replaced or removed", () => {
     const withCue = completePractice(blankState(), run(chunk, "different", { cue: "мітла" }), chunk, DAY1);
     const noCue = completePractice(blankState(), run(chunk, "different"), chunk, DAY1);
     const { ownCue, ...schedule } = withCue.cards[chunk.id]!;
@@ -53,17 +53,17 @@ describe("own memory cue on a problem phrase (keyword-mnemonic-retrieval)", () =
   it("is offered only on problem phrases: shown before the answer only on request, written only after seeing the phrase", () => {
     let s = startPractice(chunk);
     expect(() => practiceReducer(s, chunk, { type: "SET_CUE", text: "x" })).toThrow();                // not before the answer
-    s = practiceReducer(s, chunk, { type: "SHOW_CUE" });
-    expect(s.cueShown).toBe(true);
+    s = practiceReducer(s, chunk, { type: "HINT" });
+    expect(s.hints).toBe(1);
     s = practiceReducer(s, chunk, { type: "ANSWER", value: "muuttaa Suomeen" });
-    expect(() => practiceReducer(s, chunk, { type: "SHOW_CUE" })).toThrow();                          // answer already frozen
-    expect(() => practiceReducer(startPractice(opinion), opinion, { type: "SHOW_CUE" })).toThrow();    // not a problem-phrase card
+    expect(() => practiceReducer(s, chunk, { type: "HINT" })).toThrow();                          // answer already frozen
+    expect(() => practiceReducer(startPractice(opinion), opinion, { type: "HINT" })).toThrow();    // not a problem-phrase card
   });
   it("an answer after opening the own cue is labelled so; the first answer stays ungraded and self-compared", () => {
     const [first] = practiceEvidence(run(chunk, "same", { showCue: true }), chunk);
     expect(first).toMatchObject({ status: "ungraded" });
-    expect(first!.response).toMatch(/^\[own first answer, after opening own memory cue; self-compared same\]/);
-    expect(practiceEvidence(run(chunk, "same"), chunk)[0]!.response).not.toMatch(/memory cue/);
+    expect(first!.response).toMatch(/^\[own first answer, after 1 hint; self-compared same\]/);
+    expect(practiceEvidence(run(chunk, "same"), chunk)[0]!.response).not.toMatch(/hint/);
   });
   it("normalisation: one line, at most 200 characters, empty means no cue", () => {
     expect(normaliseOwnCue("a\n\tb\u0007 c")).toBe("a b c");

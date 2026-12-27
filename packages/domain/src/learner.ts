@@ -24,8 +24,8 @@ export interface Card {
   lastReviewed: string;
   /**
    * Optional: the learner's OWN memory cue for a problem phrase (method keyword-mnemonic-retrieval). Their words, any
-   * language; shown again only when they ask for it during a review; never a key, never scored, never changes the
-   * schedule. Web-only field added 15.11.2026 without a version bump: older states simply have no cue; the legacy
+   * language; shown again only when they ask for it during a review; never a key, never scored. Opening it is a hint like any other
+   * (phraseHints.ts). Web-only field added 15.11.2026 without a version bump: older states simply have no cue; the legacy
    * app/core.mjs never writes one and its reader drops it (documented in the parity test).
    */
   ownCue?: string;
@@ -303,6 +303,13 @@ export function updateCard(previous: Partial<Card> | null | undefined, firstCorr
     lastReviewed: localDate(now),
     ...(isOwnCue(prior.ownCue) ? { ownCue: prior.ownCue } : {}),   // the learner's own cue survives every review
   };
+}
+/** Days until something recalled with a hint returns: one interval sooner than without it; at the first steps, tomorrow. */
+export const helpedDays = (stage: number): number => INTERVAL_DAYS[Math.max(0, Math.min(stage + 1, INTERVAL_DAYS.length) - 2)]!;
+/** A review recalled with a hint (LE-01, DEC-08): no miss is counted and the step stays, but the card returns sooner. */
+export function helpedReview(previous: Card | undefined, now: Date = new Date()): Card {
+  const card = previous ?? { stage: 0, due: "", reviews: 0, failures: 0, lastCorrect: false, lastReviewed: "" };
+  return { ...card, due: plusLocalDays(now, helpedDays(card.stage)), reviews: card.reviews + 1, lastCorrect: false, lastReviewed: localDate(now) };
 }
 export function dueCards(state: LearnerState, today: LocalDate = localDate()): Array<Card & { id: string }> {
   return Object.entries(state.cards)

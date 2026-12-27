@@ -452,6 +452,7 @@ Not covered by automation: screen readers (TalkBack/VoiceOver/NVDA), real device
 
 - **Flow:** after a phrase or rektio card is judged «Частково» or «Інакше» (so it enters the 1/3/7/14/30 schedule), «Своя зачіпка для пам'яті (за бажанням)» lets the learner write a sound-alike word, an image or a situation, in any language. A phrase judged «Те саме» on first sight gets no field: the method's limitation says not to make a mnemonic for every word. On the next review the cue stays hidden. «Показати мою зачіпку (за бажанням)» shows it before answering, and the text the learner has already typed is kept. After the phrase is shown again the cue can be edited or cleared. Then comes the existing new-sentence transfer.
 - **Honest evidence:** the cue is the learner's own note. It is never a key, never scored, and never changes the schedule. A first answer given after opening the cue is saved as `[own first answer, after opening own memory cue; …]`, still ungraded and self-compared.
+- **Changed 27.12.2026:** the own cue is now called «Своя асоціація» and is the first of the hints below; a phrase recalled with a hint returns sooner. The section is now called «Практика з пам'яті».
 - **Safe schema change:** `Card.ownCue?: string`. The field is optional, normalised (one line, 1–200 characters, no surrounding spaces) and has no version bump.
   - `readState` keeps a valid cue and drops a malformed one; the card and its schedule are always kept.
   - `updateCard` carries the cue through every review.
@@ -461,11 +462,10 @@ Not covered by automation: screen readers (TalkBack/VoiceOver/NVDA), real device
   - The legacy `app/core.mjs` never writes the field and its reader drops it; the parity divergence is pinned in `test/own-cue.test.ts`.
   - The V1 legacy import stays strict: legacy data has no cue.
   - Erasing LEARN data erases the cues with the cards.
-- **Code:** `packages/domain/src/learner.ts` (`OWN_CUE_MAX_CHARS`, `isOwnCue`, `normaliseOwnCue`, `withOwnCue`), `practice.ts` (`SHOW_CUE`, `SET_CUE`, `completePractice`), `dataRestore.ts`, `test/own-cue.test.ts`, `screens/PracticeScreen.tsx`, `e2e/practice.spec.ts`, `e2e/restore.spec.ts`.
+- **Code:** `packages/domain/src/learner.ts` (`OWN_CUE_MAX_CHARS`, `isOwnCue`, `normaliseOwnCue`, `withOwnCue`), `practice.ts` (`HINT`, `SET_CUE`, `completePractice`), `dataRestore.ts`, `test/own-cue.test.ts`, `screens/PracticeScreen.tsx`, `e2e/practice.spec.ts`, `e2e/restore.spec.ts`.
 - **Not done:**
   - cues for grammar-mission cards or for words met in reading;
   - guidance on cue quality;
-  - fading: opening the cue does not change scheduling;
   - the 14-day recall/use study (the evidence is one EFL experiment).
 
 ## 2026-11-15 — «План заняття» on 10, 20 or 30 minutes (docs/29 stage 3; DEC-01)
@@ -1495,7 +1495,7 @@ Screens were rendered as a learner preparing for YKI would see them; what looked
 Decisions and counter-evidence: [research/yki №27](../research/yki/27-no-rater-and-open-simulator-2026-12.md). The app still names no level for writing or speaking.
 
 - **«Моє мовлення — текстом»** (`ui/OwnSpeechText.tsx`, `domain/ownSpeech.ts`): the own recording is cut at its own silences into parts of up to 8 seconds; the learner writes down what was said, and the same on-device breakdown as for writing marks the places, with relaxed forms left alone. It stands after the answer in the simulation's results, «Від завдання до відповіді», «Двом слухачам», «П'ять ситуацій», the phone call, the briefs, the told story, the three tellings, the later speaking check and the own turn after a live voice. The text is not stored.
-- **Dictation** (`ui/dictation.ts`): the browser's own recognition, if it has one, only after a separate tick that says where the voice goes. Its words are a draft in the learner's field.
+- **Dictation** (`ui/dictation.ts`): the browser's own recognition, if it has one, only after a separate tick that says where the voice goes. Its words are a draft in the learner's field. Since 27.12.2026 it asks for five guesses and names the words they disagree on (`packages/domain/src/heardWords.ts`). It never calls `SpeechRecognition.available`: that closes the page in a Chromium without the on-device part (research №40).
 - **«Оцінка людини»** (`screens/HumanReview.tsx`, `domain/raterPackage.ts` v2): one HTML file with tasks, answers, the OPH criteria, a form and, only when ticked, the recordings. The person saves a review file; it is checked against the attempt, stored with it in the simulation history and shown beside each answer as that person's opinion.
 - **«Запитати стороннього помічника»** (`ui/HelperRequest.tsx`): a ready request to copy. The app sends nothing.
 - Sounds of own takes are kept as blobs in a small registry (`ui/OwnTake.tsx`), because the content policy does not allow fetching a `blob:` address.
@@ -1686,3 +1686,11 @@ Source: [research/yki №29](../research/yki/29-what-the-digital-yki-test-looks-
 - **The screen.** `apps/web/src/ui/WordHints.tsx`: the button names what it opens, the new hint takes the focus, what was typed stays. By ear it waits until the recording has sounded.
 - **Not there:** the check of new words, delayed checks, «Чи тримається основа» and the exam.
 - **Checks:** `packages/domain/test/word-hints.test.ts`, `apps/web/src/content/wordHints.test.ts`, `e2e/word-hints.spec.ts`. Evidence and its limits: `research/pedagogy/38-hints-while-recalling-a-word-2026-12.md`. The effect on Finnish is not measured.
+
+## 2026-12-27 — hints in «Практика з пам'яті» (keyword-mnemonic-retrieval, chunk-learning, spaced-retrieval; LE-01, DEC-08)
+
+- **Hints:** `packages/domain/src/phraseHints.ts` gives a phrase, a verb with its case, a set phrase or a marked word up to five hints: own association, sentence with a gap or the verb, dictionary form or parts, first letters, half of every word. A sentence whose phrase cannot be taken out whole is not offered. The understand direction gets letters of the Ukrainian meaning.
+- **Session:** `HINT` replaces `SHOW_CUE`, only before the answer is given. The draft stores how many hints are open; an old draft with an open cue becomes one hint. The state schema is unchanged.
+- **Schedule:** `helpedReview` in `learner.ts` is shared with «Мій словник»: the step stays, the card returns one interval sooner. A new phrase recalled with a hint comes back tomorrow, with no miss counted. A hint never turns «Частково» into a hit.
+- **Screen:** `ui/HintSteps.tsx` is shared by `ui/WordHints.tsx` and `ui/PracticeHints.tsx`.
+- **Checks:** `packages/domain/test/phrase-hints.test.ts`, `apps/web/src/content/practiceHints.test.ts` (every card, both directions), `e2e/phrase-hints.spec.ts`. Evidence and limits: `research/pedagogy/39-hints-while-recalling-a-phrase-2026-12.md`. The effect is not measured.

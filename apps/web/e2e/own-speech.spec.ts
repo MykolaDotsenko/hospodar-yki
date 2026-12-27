@@ -29,11 +29,13 @@ test.beforeEach(async ({ page }) => {
     const w = window as unknown as { heard: string[]; refuse?: boolean; SpeechRecognition?: unknown; webkitSpeechRecognition?: unknown };
     w.heard = [];
     class FakeRecognition {
-      lang = ""; continuous = false; interimResults = false; onresult: ((e: object) => void) | null = null; onerror: ((e: object) => void) | null = null; onend: (() => void) | null = null;
+      /** The real one closes the page in a Chromium without the on-device part: the app must never ask. */
+      static available() { w.heard.push("asked about the device"); return Promise.resolve("available"); }
+      lang = ""; maxAlternatives = 1; continuous = false; interimResults = false; onresult: ((e: object) => void) | null = null; onerror: ((e: object) => void) | null = null; onend: (() => void) | null = null;
       start() {
         w.heard.push(this.lang);
         if (w.refuse) { setTimeout(() => { this.onerror?.({ error: "network" }); this.onend?.(); }, 20); return; }
-        setTimeout(() => this.onresult?.({ resultIndex: 0, results: [Object.assign([{ transcript: "sopisiko perjantai" }], { isFinal: true })] }), 20);
+        setTimeout(() => this.onresult?.({ resultIndex: 0, results: [Object.assign([{ transcript: "sopisiko perjantai" }, { transcript: "sopisiko perjantaina" }, { transcript: "Sopisiko perjantai." }].slice(0, this.maxAlternatives), { isFinal: true })] }), 20);
       }
       stop() { setTimeout(() => this.onend?.(), 0); }
       abort() {}
@@ -93,6 +95,8 @@ test("own speech as text (LEARN-10): after the attempt the recording is heard pa
   await talk.getByLabel(/Дозволяю службі розпізнавання/).check();
   await talk.getByRole("button", { name: "Диктувати" }).click();
   await expect(text).toHaveValue("Moi mä oon Oleh, mä menen työ joka aamu sopisiko perjantai");
+  await expect(talk.getByTestId("unsure").getByRole("listitem")).toHaveText(["perjantai або perjantaina"]);   // where the browser itself hesitated
+  await expect(talk.getByTestId("unsure")).toContainText("Це не помилка");
   await talk.getByRole("button", { name: "Готово" }).click();
   await expect(talk.getByRole("button", { name: "Диктувати" })).toBeVisible();
   expect(await page.evaluate(() => (window as unknown as { heard: string[] }).heard)).toEqual(["fi-FI"]);

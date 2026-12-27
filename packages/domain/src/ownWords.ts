@@ -19,7 +19,7 @@
  *
  * Pure and framework independent: storage and pictures live in apps/web.
  */
-import { INTERVAL_DAYS, localDate, plusLocalDays, updateCard, type Card, type LocalDate } from "./learner.ts";
+import { helpedReview, INTERVAL_DAYS, localDate, plusLocalDays, updateCard, type Card, type LocalDate } from "./learner.ts";
 import { directionAt } from "./bothWays.ts";
 import { glossBaseParts } from "./words.ts";
 import type { PracticeCard } from "./practice.ts";
@@ -391,9 +391,7 @@ export const firstAnswer = (s: WordSession, recalled: boolean): Recall | null =>
  */
 export function reviewCard(card: Card, recall: Recall, now: Date = new Date()): Card {
   if (recall !== "no" && card.due > localDate(now)) return card;
-  if (recall !== "hint") return updateCard(card, recall === "own", now);
-  const alone = Math.min(card.stage + 1, INTERVAL_DAYS.length);                                     // the step a recall without a hint would reach
-  return { ...card, due: plusLocalDays(now, INTERVAL_DAYS[Math.max(0, alone - 2)]!), reviews: card.reviews + 1, lastCorrect: false, lastReviewed: localDate(now) };
+  return recall === "hint" ? helpedReview(card, now) : updateCard(card, recall === "own", now);
 }
 
 /* ---- matching pairs: a warm-up ---- */

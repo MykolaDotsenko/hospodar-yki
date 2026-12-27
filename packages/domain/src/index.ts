@@ -107,6 +107,8 @@ export * from "./reactionSeries.ts";
 export * from "./actPhrases.ts";
 export * from "./ownWords.ts";
 export * from "./wordHints.ts";
+export * from "./phraseHints.ts";
+export * from "./heardWords.ts";
 export * from "./coreWords.ts";
 export * from "./dailyWords.ts";
 export * from "./wholeSentences.ts";

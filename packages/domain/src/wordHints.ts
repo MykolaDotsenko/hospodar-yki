@@ -34,15 +34,15 @@ export interface MaskedWord { shown: string; hidden: number }
 export interface HintSources { photo: boolean; sentence?: { fi: string; mark: string } | null }
 
 /** The letters of a word, a hyphen or an apostrophe inside it included; brackets and commas belong to no word. */
-const WORDS = /[\p{L}\d]+(?:[-'’ʼ][\p{L}\d]+)*/gu;
-const masked = (text: string, show: (letters: number) => number): MaskedWord[] => (text.match(WORDS) ?? []).map(w => {
+export const WORDS = /[\p{L}\d]+(?:[-'’ʼ][\p{L}\d]+)*/gu;
+export const masked = (text: string, show: (letters: number) => number): MaskedWord[] => (text.match(WORDS) ?? []).map(w => {
   const letters = [...w], n = Math.min(Math.max(1, show(letters.length)), letters.length - 1);
   return { shown: letters.slice(0, Math.max(0, n)).join(""), hidden: letters.length - Math.max(0, n) };
 });
 /** The first of several meanings, without its notes in brackets: «сусід, сусідка» → «сусід». */
-const firstMeaning = (uk: string): string => uk.replace(/\([^)]*\)/g, " ").split(/[,;/]/).map(p => p.replace(/\s+/g, " ").trim()).find(Boolean) ?? "";
+export const firstMeaning = (uk: string): string => uk.replace(/\([^)]*\)/g, " ").split(/[,;/]/).map(p => p.replace(/\s+/g, " ").trim()).find(Boolean) ?? "";
 /** A meaning of two or three letters («він») is given away by its first one. */
-const MEANING_MIN = 4;
+export const MEANING_MIN = 4;
 
 /** The hints of this step, the smallest help first. The same word always has the same list, so a hint once seen stays. */
 export function hintsFor(w: Pick<StudyWord, "fi" | "uk" | "mark" | "sentence_fi" | "cue" | "own_fi">, task: WordTask, from: HintSources): WordHint[] {

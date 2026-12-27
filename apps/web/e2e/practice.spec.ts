@@ -109,7 +109,7 @@ test("Spaced retrieval of grammar choices: a wrong tense choice returns the next
   await page.getByRole("button", { name: "Відповісти" }).click();
   await expect(page.getByText("Ще не так")).toBeVisible();
   await expect(page.getByText(/повернеться на повторення \(1, 3, 7, 14, 30 днів\), бо вибір не збігся з ключем/)).toBeVisible();
-  await expect(page.getByLabel(/Своя зачіпка для пам'яті/)).toHaveCount(0);              // own cues stay with phrases
+  await expect(page.getByLabel(/Своя асоціація для пам'яті/)).toHaveCount(0);              // own cues stay with phrases
   await page.getByRole("button", { name: "Далі" }).click();
   await page.getByRole("textbox").fill("Opiskelen suomea joka ilta.");
   await page.getByRole("button", { name: "Зберегти й завершити" }).click();
@@ -171,16 +171,16 @@ test("own memory cue (keyword-mnemonic-retrieval): offered only for a phrase jud
   await open(page, /Фрази для життя/);
   await page.getByRole("textbox").fill("mennä Suomeen");
   await page.getByRole("button", { name: "Відповісти" }).click();
-  await expect(page.getByLabel(/Своя зачіпка для пам'яті/)).toHaveCount(0);            // not before the own judgement
+  await expect(page.getByLabel(/Своя асоціація для пам'яті/)).toHaveCount(0);            // not before the own judgement
   await page.getByRole("button", { name: "Те саме за змістом" }).click();
-  await expect(page.getByLabel(/Своя зачіпка для пам'яті/)).toHaveCount(0);            // a phrase already known gets no mnemonic
+  await expect(page.getByLabel(/Своя асоціація для пам'яті/)).toHaveCount(0);            // a phrase already known gets no mnemonic
   await page.getByRole("button", { name: "Частково" }).click();
-  await page.getByLabel(/Своя зачіпка для пам'яті/).fill("муттаа — мітла мете мене до Суомі");
+  await page.getByLabel(/Своя асоціація для пам'яті/).fill("муттаа — мітла мете мене до Суомі");
   await axe(page);
   await page.getByRole("button", { name: "Далі" }).click();
   await page.getByRole("textbox").fill("Ystäväni muutti Suomeen.");
   await page.getByRole("button", { name: "Зберегти й завершити" }).click();
-  await expect(page.getByText(/Твою зачіпку збережено разом із фразою/)).toBeVisible();
+  await expect(page.getByText(/Твою асоціацію збережено разом із фразою/)).toBeVisible();
 
   await page.clock.setFixedTime(new Date("2026-11-12T09:00:00+02:00"));
   await page.reload();
@@ -195,19 +195,19 @@ test("own memory cue (keyword-mnemonic-retrieval): offered only for a phrase jud
   await expect(page.getByText("Повторення: згадай без зразка.")).toBeVisible();
   await expect(page.getByText(/мітла мете/)).toHaveCount(0);                          // hidden until the learner asks
   await page.getByRole("textbox").fill("muuttaa");
-  await page.getByRole("button", { name: "Показати мою зачіпку (за бажанням)" }).click();
-  await expect(page.getByTestId("own-cue")).toContainText("муттаа — мітла мете мене до Суомі");
+  await page.getByRole("button", { name: "Підказка: твоя асоціація" }).click();
+  await expect(page.getByTestId("practice-hints").locator("[data-hint=cue]")).toContainText("муттаа — мітла мете мене до Суомі");
   await expect(page.getByRole("textbox")).toHaveValue("muuttaa");                     // opening the cue keeps the own answer
   await expect(page.getByText("muuttaa Suomeen")).toHaveCount(0);                     // the cue is not the key
   await axe(page);
   await page.getByRole("textbox").fill("muuttaa Suomeen");
   await page.getByRole("button", { name: "Відповісти" }).click();
-  await expect(page.getByLabel(/Своя зачіпка для пам'яті/)).toHaveValue("муттаа — мітла мете мене до Суомі");
+  await expect(page.getByLabel(/Своя асоціація для пам'яті/)).toHaveValue("муттаа — мітла мете мене до Суомі");
   await page.getByRole("button", { name: "Те саме за змістом" }).click();
   await page.getByRole("button", { name: "Далі" }).click();
   await page.getByRole("textbox").fill("Haluan muuttaa Suomeen.");
   await page.getByRole("button", { name: "Зберегти й завершити" }).click();
-  await expect(page.getByText(/Наступне повторення — через \d+ (день|дні|днів)\./)).toBeVisible();
+  await expect(page.getByText("Згадано з підказкою, тому фраза повернеться раніше: завтра.")).toBeVisible();
   expect(await page.locator("main").innerText()).not.toMatch(/\d\s*%|рівень|бал:/);
 });
 
