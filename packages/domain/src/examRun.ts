@@ -11,12 +11,14 @@
  *    the pauses for answering — mostly first whole, then in parts with the answer time printed beside each part (10 seconds
  *    per choice, some 20 per open answer); writing shows a word counter and a least number of words (40, 40, 70); speaking
  *    is led by one recording from the first task to the last;
+ *  - in listening and speaking a voice says what to do now (examVoice.ts);
  *  - reading and writing are usually done in a classroom, listening and speaking in a language studio (OPH) → the two pairs
  *    stand together, with a break before each part. The real order of the parts is not published: this one is ours.
  *
  * The seconds for reading the questions before a recording or a part are this simulator's own.
  */
 import type { ExamItem, ExamSession, ExamSkill } from "./exam.ts";
+import { CUE_SECONDS, type RunCue } from "./examVoice.ts";
 
 export const RUN_ORDER = Object.freeze(["reading", "writing", "listening", "speaking"] as const);
 /** The part that runs by itself once started: no way back, no early exit from a task. */
@@ -97,6 +99,7 @@ export interface HearingStep {
   kind: "read" | "play" | "answer"; /** Countdown steps. */ seconds?: number;
   /** Play steps: where in the recording, and which hearing. */ from?: number; to?: number | null; hearing?: 1 | 2;
   /** From 1; absent when the whole recording is meant. */ part?: number;
+  /** What the voice says before the step; the step's own time starts after it. */ cue?: RunCue[];
 }
 /**
  * What one press on «Toista» sets going. In parts: read the questions, the whole recording, then for each part a moment
@@ -105,12 +108,13 @@ export interface HearingStep {
  */
 export function hearingSteps(items: readonly Asked[], parts: readonly HearingPart[] | null): HearingStep[] {
   const read = step5(toRead(items) / 2, 15, 90);
-  if (!parts) return [{ kind: "read", seconds: read }, { kind: "play", from: 0, to: null, hearing: 1 }, { kind: "read", seconds: 10 },
-    { kind: "play", from: 0, to: null, hearing: 2 }, { kind: "answer", seconds: answerSeconds(items) }];
-  return [{ kind: "read", seconds: read }, { kind: "play", from: 0, to: null, hearing: 1 }, ...parts.flatMap((p, i): HearingStep[] => {
+  const toLook = (own: readonly Asked[]): RunCue => own.length === 1 ? "read-one" : "read-many", toAnswer = (own: readonly Asked[]): RunCue => own.length === 1 ? "answer-one" : "answer-many";
+  if (!parts) return [{ kind: "read", seconds: read, cue: ["twice-whole", toLook(items)] }, { kind: "play", from: 0, to: null, hearing: 1, cue: ["listen"] }, { kind: "read", seconds: 10, cue: ["again"] },
+    { kind: "play", from: 0, to: null, hearing: 2, cue: ["listen"] }, { kind: "answer", seconds: answerSeconds(items), cue: [toAnswer(items)] }];
+  return [{ kind: "read", seconds: read, cue: ["whole-then-parts", toLook(items)] }, { kind: "play", from: 0, to: null, hearing: 1, cue: ["listen"] }, ...parts.flatMap((p, i): HearingStep[] => {
     const own = items.filter(x => p.items.includes(x.id));
-    return [{ kind: "read", seconds: step5(toRead(own) / 2, 10, 15), part: i + 1 }, { kind: "play", from: p.from, to: p.to, hearing: 2, part: i + 1 },
-      { kind: "answer", seconds: answerSeconds(own), part: i + 1 }];
+    return [{ kind: "read", seconds: step5(toRead(own) / 2, 10, 15), part: i + 1, cue: [...(i === 0 ? ["in-parts" as const] : []), `part-${i + 1}` as RunCue, toLook(own)] },
+      { kind: "play", from: p.from, to: p.to, hearing: 2, part: i + 1, cue: ["listen"] }, { kind: "answer", seconds: answerSeconds(own), part: i + 1, cue: [toAnswer(own)] }];
   })];
 }
 /** Where a recording goes on after a break in the attempt: a hearing that was started is used, as in the test room. */
@@ -118,7 +122,7 @@ export const hearingStepAt = (steps: readonly HearingStep[], playsUsed: number):
   playsUsed <= 0 ? 0 : playsUsed === 1 ? steps.findIndex(s => s.kind === "play") + 1 : steps.length;
 /** Seconds one recording takes from the press to the last answer pause. */
 export const hearingSeconds = (steps: readonly HearingStep[], audioSeconds: number): number =>
-  steps.reduce((n, s) => n + (s.kind === "play" ? (s.to ?? audioSeconds) - (s.from ?? 0) : s.seconds ?? 0), 0);
+  steps.reduce((n, s) => n + (s.cue?.length ?? 0) * CUE_SECONDS + (s.kind === "play" ? (s.to ?? audioSeconds) - (s.from ?? 0) : s.seconds ?? 0), 0);
 export function listeningSeconds(items: readonly ExamItem[], audioSecondsOf: (sourceId: string) => number | null,
   partsOf: (sourceId: string, itemIds: readonly string[]) => HearingPart[] | null = () => null): number {
   return runPages(items.filter(i => i.skill === "listening"))

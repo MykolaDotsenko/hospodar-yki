@@ -87,5 +87,12 @@
     "whether pasting is blocked on the test centre's computer",
     "the length of the speaking part as a stated figure",
     "how many tasks and questions the live test has"
-  ]
+  ],
+  "voice_in_the_practice_test": {
+    "read_on": "2026-12-27",
+    "how": "an automatic speech recogniser read the recordings of the listening and speaking practice tests and a program measured the pauses; no person listened, the words may contain small errors, and nothing of it is stored here",
+    "reading_and_writing": "no recording",
+    "listening": {"opening_page_seconds": 70, "each_task": ["how the task is heard: whole and then in parts, or twice whole", "the number of the part", "read the questions", "listen", "answer"], "reading_pause_seconds": [11, 21], "answer_pause_seconds": [11, 31]},
+    "speaking": {"opening": ["a minute for text size and contrast", "rules of the part", "family name, then given name, about 10 seconds each"], "look_at_the_task_seconds": {"narrative": 21, "conversations": [31, 47], "situations": [22, 23], "opinion": 21}, "preparation_and_answer_seconds": {"narrative": [58, 88], "opinion": [122, 122]}, "situation_answer_seconds": [20, 32], "announced": ["look at the task", "preparation begins", "preparation is over, speak", "look at the situation", "listen to the situation", "speak", "go to the next page at the sound"], "inside_a_conversation": "only the partner and silent pauses", "end": ["given and family name", "thanks"]}
+  }
 }

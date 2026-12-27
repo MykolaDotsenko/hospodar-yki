@@ -1722,3 +1722,15 @@ Source: [research/yki №29](../research/yki/29-what-the-digital-yki-test-looks-
 - **Course:** one passage joins `course-b1plus-culture`.
 - **Checks:** both ends of every file were recognised again and compared with the captions; `validate_human_talk.py`; `e2e/talk.spec.ts`; editor round `2026-12-27-tila`. Search round: `sources/audio/SEARCH-ROUND-2026-12-27-NEW-PLACES.md`.
 - **Limits:** nobody compared the captions by ear. Without the recordings a language model still guessed 83 of the 86 keys, 28 of them with confidence (83 of 87 and 46 in the first version). No learning effect was measured.
+
+## 27.12.2026: a voice in the simulation (EXAM-05, EXAM-PILLAR-04; methods `yki-constructive-alignment`, `digital-task-literacy`)
+
+In OPH's practice tests an announcer leads listening and speaking; reading and writing have no recording ([research №29, «Голос веде частину»](../research/yki/29-what-the-digital-yki-test-looks-like-2026-12.md)). The simulation was silent there.
+
+- **What is said** (`packages/domain/src/examVoice.ts`): `RUN_CUES`, 26 short commands. `hearingSteps` puts them on each step of a recording, `talkCues` on each moment of speaking. Inside a conversation nothing is announced. A cue names what happens now and never how to answer.
+- **Time:** a pause starts after its sentence. `hearingSeconds` counts `CUE_SECONDS` for each, so the length of a listening part said before it starts includes the voice.
+- **The player** (`apps/web/src/exam/voiceGuide.ts`): one audio element. A sentence that cannot sound is skipped, one that does not end is cut after its own length and 2.5 s, so the attempt never depends on it. The recording and the voice never sound together.
+- **«Kuuntele ohjeet»** (`ExamSpoken.tsx`) reads the written instructions when the learner asks. For reading and writing this is our own help: the practice test has no voice there.
+- **«Ohjeiden ääni»** in «Asetukset» of the attempt puts the voice off. Everything it says stands on the screen.
+- **Sentences:** `exam-voice-v1.json`, 178 sentences, written by `scripts/list_exam_voice.mjs` from the app's own instructions. A recording is found by the sentence on the screen, so a changed sentence never sounds with its old words: `examVoice.test.ts` fails first.
+- **Limits:** one synthetic voice, named as synthetic on the screen, checked by a recogniser and by nobody's ear. The practice test's extra time to look at a task and its page-turn sound are not in the simulation. No measured effect.

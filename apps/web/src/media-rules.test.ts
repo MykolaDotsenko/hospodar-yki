@@ -133,6 +133,8 @@ const PLAY_CALLS: Record<string, RegExp> = {
   // evidence-guided-listening: «Послухати, де це сказано» in the review after the answers
   "screens/ListeningScreen.tsx": /const playFrom = \(sec: number\) => \{[\s\S]*?a\.play\(\)/,
   "screens/ExamReview.tsx": /const from = \(seconds: number\) => \{[\s\S]*?a\.play\(\)/,
+  // the voice of the simulation: only the three exam screens may ask it to speak (checked below)
+  "exam/voiceGuide.ts": /export function sayClips\([\s\S]*?a\.play\(\)/,
   // «Спробувати ще раз» after a recording that failed to load: the learner asked for the recording, so it starts (R11-13)
   "ui/TaskAudio.tsx": /const retry = \(\) => \{[\s\S]*?a\.play\(\)/,
 };
@@ -176,6 +178,12 @@ describe("media rules on every screen with audio or video (docs/29 stage 3)", ()
     expect(read("screens/ExamTalk.tsx").match(/\bplayLine\b/g)).toHaveLength(5);                                          // its definition, the turn in hand, the line or the situation after the reading time of the started part, «hear only» (a conversation and a run)
     expect(read("screens/ExamTalk.tsx")).toMatch(/if \(goOn\.current\) \{ goOn\.current = false; begin\(\); \}/);
     expect(read("screens/ExamTalk.tsx").match(/\bbegin\(\)/g)).toHaveLength(5);                                         // its definition, the learner's start, the start of the part, after the name said at the start of the part, the turn after an own answer
+    // The simulation's voice speaks only after the learner's own press: «Kuuntele ohjeet», or inside a recording or a speaking part that was started, and only while «Ohjeiden ääni» is on.
+    expect(files.filter(f => f !== "exam/voiceGuide.ts" && /\bsayClips\(/.test(code(read(f)))).sort()).toEqual(["screens/ExamRun.tsx", "screens/ExamSpoken.tsx", "screens/ExamTalk.tsx"]);
+    expect(read("screens/ExamSpoken.tsx")).toMatch(/onClick=\{press\}/);
+    expect(read("screens/ExamSpoken.tsx").match(/\bsayClips\(/g)).toHaveLength(1);
+    expect(read("screens/ExamRun.tsx")).toMatch(/!readAttemptView\(\)\.voice\) \{ begin\(\); return; \}[\s\S]*?sayClips\(/);
+    expect(read("screens/ExamTalk.tsx")).toMatch(/!readAttemptView\(\)\.voice\) \{ then\(\); return; \}[\s\S]*?sayClips\(/);
     expect(read("screens/ExamRun.tsx").match(/\ba\.play\(\)/g)).toHaveLength(2);                                          // the stretch that sounds, and the silent unlock inside the learner's own press
     expect(read("screens/ExamRun.tsx").match(/\bsound\(/g)).toHaveLength(2);                                              // its definition, and the step of a recording the learner started
     expect(read("screens/ExamRun.tsx").match(/onClick=\{press\}/g)).toHaveLength(2);                                      // «Käynnistä äänite» and «Jatka äänitettä» only

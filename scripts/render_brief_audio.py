@@ -3,7 +3,7 @@
 
 Every text is synthesized sentence by sentence and joined with short silences at an unchanged speed: one OGG/Vorbis file
 per recording in assets/audio/short-recordings/ and assets/audio/told-stories/, one per line of a call in
-assets/audio/phone-calls/, and the same in assets/audio/task-answers/, assets/audio/two-listeners/, assets/audio/deals/ and assets/audio/matters/. The manifest of each folder keeps where
+assets/audio/phone-calls/, and the same in assets/audio/task-answers/, assets/audio/two-listeners/, assets/audio/deals/, assets/audio/matters/ and assets/audio/exam-voice/. The manifest of each folder keeps where
 each sentence starts and ends, so a learner who missed something hears that sentence again and not the whole recording.
 The banks write numbers as words, so what is printed is what is said.
 
@@ -87,7 +87,10 @@ MATTERS = Collection("learning/exercises/b1/scenarios/matters-v1.json", "assets/
                      "The voice message of each matter of LEARN «Справа на 20 хвилин» and the partner's lines of its talk, one recording for each line of every way. Not an exam recording.",
                      f"One synthetic voice speaks for every caller and partner: {LIMITS}",
                      lambda m: [{"id": f"{m['id']}-voice", "text_fi": m["voice"]["text_fi"]}] + [{"id": f"{m['talk']['id']}-{line['id']}", "text_fi": line["partner_fi"]} for line in m["talk"]["nodes"] + m["talk"]["ends"]])
-COLLECTIONS = (BRIEFS, STORIES, CALLS, ANSWERS, LISTENERS, DEALS, MATTERS)
+EXAM_VOICE = Collection("learning/exercises/b1/exam-patterns/exam-voice-v1.json", "assets/audio/exam-voice", "tts_exam_voice", "sentences of the simulation's voice", "exam-voice", (0.4, 25),
+                        "The voice of the simulation: its instructions before a part and its short commands inside listening and speaking (scripts/list_exam_voice.mjs lists the sentences). The app's own words, not the official instructions.",
+                        f"One synthetic voice reads every sentence: {LIMITS}", lambda s: [s])
+COLLECTIONS = (BRIEFS, STORIES, CALLS, ANSWERS, LISTENERS, DEALS, MATTERS, EXAM_VOICE)
 
 
 def sentences(text: str) -> list[str]:
