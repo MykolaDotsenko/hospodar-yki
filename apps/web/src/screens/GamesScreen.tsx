@@ -1,13 +1,11 @@
-import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
+import { useState, type FormEvent, type ReactNode } from "react";
 import {
-  bestTold, completeGame, followEnd, followWords, fullAnswer, leftToSay, goodGameDraft, guideEnd, isTheWord, knownTaskIds, localDate, puzzleEnd, puzzleSolutions, putEnd, replayFollow, replayGuide, replayPut, replayPuzzle, replayRiddle, replayTell, riddleEnd,
-  GAME_VALUE_MAX, ROOM_SPOTS, ROOM_THINGS, saveTold, saveToldBack, shortestWay, tellEnd, thingKind, TOLD_MIN_WORDS, toldReturns, toldWordCount, TOWN_PLACES,
-  type CommandAsk, type CommandNote, type CourierAt, type CourierTrip, type GameEnd, type GameEvent, type LearnerState, type Puzzle, type PuzzleAnswer, type Riddle, type RoomTask, type ToldReturn, type ToldWord,
+  bestTold, followEnd, followWords, fullAnswer, leftToSay, goodGameDraft, guideEnd, isTheWord, knownTaskIds, localDate, puzzleEnd, puzzleSolutions, putEnd, replayFollow, replayGuide, replayPut, replayPuzzle, replayRiddle, replayTell, riddleEnd, GAME_VALUE_MAX, ROOM_SPOTS, ROOM_THINGS, saveTold, saveToldBack, shortestWay, tellEnd, thingKind, TOLD_MIN_WORDS, toldReturns, toldWordCount, TOWN_PLACES,
+  type CourierAt, type CourierTrip, type Puzzle, type PuzzleAnswer, type Riddle, type RoomTask, type ToldReturn, type ToldWord,
 } from "@hospodar/domain";
 import { forbiddenIn } from "../check/textCheck.ts";
-import { gameVoice, makeRoom, makeTrip, newRooms, newTrips, puzzles, riddles, rooms, toldVoice, toldWords, trips } from "../content/games.ts";
-import { writeFailureAdvice } from "../storage/browserStorageHealth.ts";
-import { keepState, type Saving } from "../storage/keepState.ts";
+import { cafeTasks, faceTasks, makeCafe, makeFaceTask, makeRoom, makeTrip, newFaces, newOrders, newRooms, newTrips, puzzles, riddles, rooms, toldVoice, toldWords, trips } from "../content/games.ts";
+import { type Saving } from "../storage/keepState.ts";
 import { gameDrafts } from "../storage/practiceDrafts.ts";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 import { countUk, dateUk, whenUk } from "../ui/formatUk.ts";
@@ -16,100 +14,13 @@ import { Eyebrow } from "../ui/MissionChrome.tsx";
 import { Dictation } from "../ui/OwnSpeechText.tsx";
 import { dictationSupported } from "../ui/dictation.ts";
 import { OwnTextLook } from "../ui/OwnTextLook.tsx";
-import { startStep } from "../ui/stepStart.ts";
+import { AskGame, CafeGame, FindGame } from "./GamesPeople.tsx";
+import { Ask, ASKED, Before, End, ended, Frame, heard, Lines, Mend, Message, Notes, OwnWords, Said, Synthetic, useGame, type Mode, type Play } from "./gameParts.tsx";
 import { TaskAudio } from "../ui/TaskAudio.tsx";
 import { TrustNote } from "../ui/TrustNote.tsx";
 import { useSubScreen } from "../ui/useSubScreen.ts";
 
-type Mode = "save" | "again" | "preview";
-interface Play { mode: Mode; saving?: Saving; seed?: number | null; size?: number; onExit: () => void; onNext?: { label: string; go: () => void } | null }
-const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
-const BLOCKS = ["квартал", "квартали", "кварталів"] as const, MOVES = ["перестановка", "перестановки", "перестановок"] as const, ASKED = ["раз", "рази", "разів"] as const;
-
-/* ---- one game: its events, its draft, and one save when it ends ---- */
-
-function useGame(id: string, { mode, saving, seed = null, size = 2 }: Play, first: readonly GameEvent[], finish: (events: readonly GameEvent[]) => ((s: LearnerState) => LearnerState) | null) {
-  const keep = mode === "save" && !!saving;
-  const [kept] = useState(() => { const d = keep ? goodGameDraft(gameDrafts.read()[id], id) : null; return d && d.seed === seed ? d : null; });
-  const [events, setEvents] = useState<GameEvent[]>(() => kept?.events ?? [...first]), [value, setValue] = useState(kept?.value ?? "");
-  const [error, setError] = useState<string | null>(null), [draftError, setDraftError] = useState(false), [state, setState] = useState<"idle" | "saving" | "saved">("idle"), busy = useRef(false);
-  const done = finish(events) !== null;
-  useEffect(() => {
-    if (!keep || state !== "idle" || done) return;
-    try {
-      if (events.length > first.length || value) gameDrafts.write(id, { id, seed, size, events, value, savedAt: new Date().toISOString() }); else gameDrafts.clear(id);
-      setDraftError(false);
-    } catch { setDraftError(true); }
-  }, [events, value]);
-  async function act(e: GameEvent, left = ""): Promise<boolean> {
-    if (busy.current || done) return false;
-    const next = [...events, e], change = finish(next);
-    setError(null);
-    if (change && keep) {
-      busy.current = true; setState("saving");
-      try {
-        const verified = await keepState(saving!, change(saving!.snapshot.state));
-        setState("saved"); saving!.onSaved(verified);
-        try { gameDrafts.clear(id); } catch { /* saved; the old draft only offers the game again */ }
-      } catch (err) { setState("idle"); setError(`Не збережено (${code(err)}). Твоя відповідь залишилася тут. ${writeFailureAdvice(err)}`); return false; } finally { busy.current = false; }
-    }
-    setEvents(next); setValue(left);
-    return true;
-  }
-  return { events, value, setValue, act, done, error, setError, draftError, restored: !!kept && state !== "saved" && !done, saving: state === "saving" };
-}
-type Game = ReturnType<typeof useGame>;
-const ended = (end: GameEnd | null) => end && ((s: LearnerState) => completeGame(s, end));
-
-function Frame({ accent, name, title, step, game, mode, children }: { accent: "listening" | "reading" | "writing"; name: string; title: ReactNode; step: string; game: Game; mode: Mode; children: ReactNode }) {
-  const heading = useRef<HTMLHeadingElement>(null);
-  useLayoutEffect(() => { startStep(heading.current); }, [step]);
-  return (
-    <section className="panel game" data-accent={accent} aria-labelledby="game-title" data-testid="game" data-step={step}>
-      {mode === "preview" && <p className="reviewer-banner" role="note">Перегляд для рецензента. Відповіді не зберігаються.</p>}
-      <p className="eyebrow"><span>Ігри · {name}</span></p>
-      <h1 id="game-title" ref={heading} tabIndex={-1}>{title}</h1>
-      {game.restored && <p className="feedback" role="status" data-testid="lesson-restored">Незавершену гру відновлено: продовжуй з того самого місця.</p>}
-      {game.draftError && <p className="feedback warn" role="alert">Браузер не зберіг незавершену гру: після перезавантаження вона почнеться заново.</p>}
-      {children}
-      {game.error && <p className="feedback error" role="alert">{game.error}</p>}
-    </section>
-  );
-}
-const KEPT_UK: Record<Mode, string> = { save: "Збережено на цьому пристрої.", again: "Це повторення: у поступ пішла перша відповідь.", preview: "Перегляд: нічого не збережено." };
-function End({ mode, onExit, onNext, children }: Pick<Play, "mode" | "onExit" | "onNext"> & { children?: ReactNode }) {
-  return <>
-    <p className="muted" data-testid="game-kept">{KEPT_UK[mode]}</p>
-    {children}
-    <div className="actions">
-      {onNext && <button type="button" className="btn" onClick={onNext.go}>{onNext.label}</button>}
-      <button type="button" className={onNext ? "btn secondary" : "btn"} onClick={onExit}>До ігор</button>
-    </div>
-  </>;
-}
-
-/* ---- what is heard ---- */
-
-/** The sentences of one message one after another in the same player, so that each can be heard again alone. */
-function Said({ voices, after = false, name }: { voices: readonly string[]; after?: boolean; name: string }) {
-  const [at, setAt] = useState(0), [on, setOn] = useState(false), all = useRef(false), player = useRef<HTMLAudioElement>(null), [turn, setTurn] = useState(0), [slowed, setSlowed] = useState(false);
-  useEffect(() => { if (turn > 0) void player.current?.play().catch(() => setOn(false)); }, [turn]);
-  const play = (i: number, whole: boolean) => { all.current = whole; setAt(i); setOn(true); setTurn(n => n + 1); };
-  const over = () => { if (all.current && at + 1 < voices.length) { setAt(at + 1); setTurn(n => n + 1); } else setOn(false); };
-  return (
-    <div className="game-said" data-testid="game-said">
-      <TaskAudio context={after ? "learn-after" : "learn-task"} src={voices[at]!} label={name} audioRef={player} bare onEnded={over} onError={() => setOn(false)} onSlower={() => setSlowed(true)} />
-      {slowed && !after && <p className="muted" role="status">До відповіді запис звучить у звичайному темпі. Повільніше можна послухати після неї.</p>}
-      <div className="actions">
-        <button type="button" className="btn secondary" onClick={() => { if (on) { player.current?.pause(); setOn(false); } else play(0, true); }}>{on ? "Зупинити" : voices.length > 1 ? "Послухати все" : "Послухати"}</button>
-        {voices.length > 1 && voices.map((_, i) => <button key={i} type="button" className="btn secondary" aria-label={`Речення ${i + 1}`} aria-pressed={on && at === i} onClick={() => play(i, false)}>{i + 1}</button>)}
-      </div>
-    </div>
-  );
-}
-const heard = (id: string, lines: readonly string[]): string[] | null => { const v = lines.map((l, i) => gameVoice(id, i, l)); return v.every(x => x !== null) ? v as string[] : null; };
-const Lines = ({ fi, uk }: { fi: readonly string[]; uk?: readonly string[] }) => <ol className="game-lines">{fi.map((l, i) => <li key={i}><span lang="fi">{l}</span>{uk && <><br /><span className="muted">{uk[i]}</span></>}</li>)}</ol>;
-const Synthetic = () => <p className="muted">Голос синтезовано.</p>;
+const BLOCKS = ["квартал", "квартали", "кварталів"] as const, MOVES = ["перестановка", "перестановки", "перестановок"] as const;
 
 /* ---- «Кур'єр»: find the house ---- */
 
@@ -181,40 +92,6 @@ export function PutGame({ task, ...play }: Play & { task: RoomTask }) {
       </>}
     </Frame>
   );
-}
-
-/* ---- the learner's own words move the world ---- */
-
-const Ask = ({ who, ask }: { who: string; ask: CommandAsk }) => <div className="game-ask"><p>{who}: <strong lang="fi">{ask.reply_fi}</strong><br /><span className="muted">{ask.reply_uk}</span></p><p>{ask.look_uk}</p></div>;
-const Mend = ({ on }: { on: boolean }) => on ? <p className="muted">Те, що ще не зроблено, лишилося в полі: виправ і надішли ще раз.</p> : null;
-const Notes = ({ notes }: { notes: readonly CommandNote[] }) => notes.length === 0 ? null : <ul className="plain-list" data-testid="game-notes">{notes.map((n, i) => <li key={i}><span lang="fi">{n.said}</span> → <strong lang="fi">{n.better}</strong>: {n.why_uk}</li>)}</ul>;
-/** The message to the one in the game: Enter sends it, dictation fills it. */
-function Message({ g, label, send, rest, onReset, canReset }: { g: Game; label: string; send: string; /** What of a message will stay undone: it is left in the field to be mended. */ rest: (text: string) => string; onReset: () => void; canReset: boolean }) {
-  const enter = (e: KeyboardEvent<HTMLTextAreaElement>) => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); e.currentTarget.form?.requestSubmit(); } };
-  const submit = (e: FormEvent) => { e.preventDefault(); if (!/\p{L}/u.test(g.value)) { g.setError("Спершу напиши повідомлення."); return; } const text = g.value.trim(); void g.act(`say:${text}`, rest(text)); };
-  return (
-    <form onSubmit={submit} noValidate>
-      <label className="field" htmlFor="game-message">{label}</label>
-      <textarea id="game-message" className="answer" lang="fi" rows={3} maxLength={300} autoComplete="off" autoCorrect="off" spellCheck={false} value={g.value} onKeyDown={enter} onChange={e => g.setValue(e.target.value.replace(/\n/g, " "))} />
-      <FinnishLetters target="game-message" />
-      {dictationSupported() && <Dictation onWords={w => g.setValue(v => `${v.trimEnd()} ${w}`.trim().slice(0, 300))} />}
-      <div className="actions">
-        <button type="submit" className="btn" disabled={g.saving}>{send}</button>
-        {canReset && <button type="button" className="btn secondary" onClick={onReset}>Почати спочатку</button>}
-      </div>
-    </form>
-  );
-}
-const Before = ({ texts }: { texts: readonly string[] }) => texts.length === 0 ? null : <details className="why"><summary>Твої повідомлення: {texts.length}</summary><Lines fi={texts} /></details>;
-function OwnWords({ id, texts, model, hint }: { id: string; texts: readonly string[]; model: readonly string[]; hint?: string }) {
-  return <>
-    <h2>Твої слова</h2>
-    <Lines fi={texts} />
-    <OwnTextLook id={id} texts={[texts.join(" ")]} spoken />
-    <h2>Можна й так</h2>
-    <Lines fi={model} />
-    {hint && <p className="muted">{hint}</p>}
-  </>;
 }
 
 export function GuideGame({ trip, ...play }: Play & { trip: CourierTrip }) {
@@ -414,11 +291,15 @@ export function ToldBackGame({ back, ...play }: Play & { back: ToldReturn<ToldWo
 
 /* ---- the list ---- */
 
-type Kind = "follow" | "guide" | "put" | "tell" | "puzzle" | "riddle" | "told";
+type Kind = "find" | "ask" | "order" | "follow" | "guide" | "put" | "tell" | "puzzle" | "riddle" | "told";
 interface Row { id: string; level: string; title: ReactNode; kind: Kind }
 interface Group { kind: Kind; title: string; about: string; rows: Row[]; fresh?: { id: string; label: string; sizes: readonly [number, string][] } }
 const SIZES = [[1, "коротка"], [2, "середня"], [3, "довга"]] as const, COUNTS = [[3, "три речі"], [4, "чотири речі"], [5, "п'ять речей"]] as const;
+const CLUES = [[1, "дві ознаки"], [2, "три ознаки"]] as const, ORDERS = [[1, "два замовлення"], [2, "три замовлення"], [3, "чотири замовлення"], [4, "п'ять замовлень"]] as const;
 const groups: readonly Group[] = [
+  { kind: "ask", title: "Знайди людину: питай", about: "Питаєш фінською, а люди, яких відповідь не стосується, відпадають.", rows: faceTasks.filter(t => t.kind === "ask").map(t => ({ id: t.id, level: t.level, title: t.title_uk, kind: "ask" })), ...(newFaces ? { fresh: { id: "gf-new-ask", label: "Нові люди", sizes: [[2, "дванадцятеро"]] } } : {}) },
+  { kind: "find", title: "Знайди людину: слухай", about: "Слухаєш опис і знаходиш, про кого мова.", rows: faceTasks.filter(t => t.kind === "find").map(t => ({ id: t.id, level: t.level, title: t.title_uk, kind: "find" })), ...(newFaces ? { fresh: { id: "gf-new-find", label: "Нові люди", sizes: CLUES } } : {}) },
+  { kind: "order", title: "Кав'ярня", about: "Запам'ятовуєш замовлення на слух і кажеш кухні. На таці буде те, що сказано.", rows: cafeTasks.map(t => ({ id: t.id, level: t.level, title: t.title_uk, kind: "order" })), ...(newOrders ? { fresh: { id: "gk-new-order", label: "Нові гості", sizes: ORDERS } } : {}) },
   { kind: "follow", title: "Кур'єр: знайди будинок", about: "Слухаєш дорогу, позначаєш будинок на карті.", rows: trips.filter(t => t.kind === "follow").map(t => ({ id: t.id, level: t.level, title: t.title_uk, kind: "follow" })), ...(newTrips ? { fresh: { id: "gc-new-follow", label: "Нова дорога", sizes: SIZES } } : {}) },
   { kind: "guide", title: "Кур'єр: поясни дорогу", about: "Пишеш або диктуєш, а кур'єр іде точно за твоїми словами.", rows: trips.filter(t => t.kind === "guide").map(t => ({ id: t.id, level: t.level, title: t.title_uk, kind: "guide" })), ...(newTrips ? { fresh: { id: "gc-new-guide", label: "Нова дорога", sizes: SIZES } } : {}) },
   { kind: "put", title: "Кімната: зроби, що просять", about: "Слухаєш прохання, ставиш речі на місця.", rows: rooms.filter(t => t.kind === "put").map(t => ({ id: t.id, level: t.level, title: t.title_uk, kind: "put" })), ...(newRooms ? { fresh: { id: "gr-new-put", label: "Нова кімната", sizes: COUNTS } } : {}) },
@@ -427,13 +308,18 @@ const groups: readonly Group[] = [
   { kind: "riddle", title: "Відгадай слово", about: "Три підказки на слух, від важчої до легшої.", rows: riddles.map((r, i) => ({ id: r.id, level: r.level, title: `Загадка ${i + 1}`, kind: "riddle" })) },
   { kind: "told", title: "Поясни слово", about: "Пояснюєш слово без нього самого. За три дні відгадуєш власне пояснення.", rows: toldWords.map(w => ({ id: w.id, level: w.level, title: <span lang="fi">{w.word_fi}</span>, kind: "told" })) },
 ].filter(g => g.rows.length > 0) as Group[];
+const AGAIN_UK: Readonly<Record<string, string>> = { gc: "Ще одна дорога", gr: "Ще одна кімната", gf: "Ще одна людина", gk: "Ще одні гості" };
 const allRows = groups.flatMap(g => g.rows), isNew = (id: string) => id.includes("-new-"), isBack = (id: string) => id.endsWith("-back");
 
 /** One task by its id: from the list, for the reviewer's walk and from an unfinished lesson. */
 export function OneGame({ id, seed = null, size = 2, back, ...play }: Play & { id: string; back?: ToldReturn<ToldWord> | null }) {
-  const [made] = useState(() => isNew(id) && seed !== null ? id === "gc-new-follow" || id === "gc-new-guide" ? { trip: makeTrip(id === "gc-new-follow" ? "follow" : "guide", seed, Math.min(3, size) as 1 | 2 | 3) } : { task: makeRoom(id === "gr-new-put" ? "put" : "tell", seed, Math.max(3, size) as 3 | 4 | 5) } : null);
+  const [made] = useState(() => /^g[cr]-new-/.test(id) && seed !== null ? id === "gc-new-follow" || id === "gc-new-guide" ? { trip: makeTrip(id === "gc-new-follow" ? "follow" : "guide", seed, Math.min(3, size) as 1 | 2 | 3) } : { task: makeRoom(id === "gr-new-put" ? "put" : "tell", seed, Math.max(3, size) as 3 | 4 | 5) } : null);
+  const [face] = useState(() => id.startsWith("gf-") ? isNew(id) ? seed === null ? null : makeFaceTask(id === "gf-new-find" ? "find" : "ask", seed, size) : faceTasks.find(t => t.id === id) : null);
   const all = { ...play, seed, size };
   if (back) return <ToldBackGame back={back} {...all} />;
+  if (face) return face.kind === "find" ? <FindGame task={face} {...all} /> : <AskGame task={face} {...all} />;
+  const order = id.startsWith("gk-") ? isNew(id) ? seed === null ? null : makeCafe(seed, size) : cafeTasks.find(t => t.id === id) : null;
+  if (order) return <CafeGame task={order} {...all} />;
   const trip = made?.trip ?? trips.find(t => t.id === id), task = made?.task ?? rooms.find(t => t.id === id), puzzle = puzzles.find(p => p.id === id), riddle = riddles.find(r => r.id === id), word = toldWords.find(w => w.id === id);
   return trip ? trip.kind === "follow" ? <FollowGame trip={trip} {...all} /> : <GuideGame trip={trip} {...all} /> : task ? task.kind === "put" ? <PutGame task={task} {...all} /> : <TellGame task={task} {...all} />
     : puzzle ? <PuzzleGame puzzle={puzzle} {...all} /> : riddle ? <RiddleGame riddle={riddle} {...all} /> : word ? <ToldGame word={word} {...all} /> : null;
@@ -445,7 +331,7 @@ interface Open { id: string; mode: Mode; seed: number | null; size: number; back
  * explain. Everything is open from the start; there are no points, no timer and no streak, and no game is ever needed for
  * anything else. A window lights up for each task that was really done.
  */
-export function GamesScreen({ repository, snapshot, onSaved, onHome, initialId }: Saving & { onHome: () => void; initialId?: string | null }) {
+export function GamesScreen({ repository, snapshot, onSaved, onHome, onCrossword, initialId }: Saving & { onHome: () => void; onCrossword?: () => void; initialId?: string | null }) {
   const { state } = snapshot, today = localDate(), saving = { repository, snapshot, onSaved }, drafts = gameDrafts.read(), known = knownTaskIds(state), returns = toldReturns(toldWords, state);
   const start = (id: string): Open | null => {
     const back = returns.find(r => `${r.word.id}-back` === id), d = goodGameDraft(drafts[id], id);
@@ -453,7 +339,7 @@ export function GamesScreen({ repository, snapshot, onSaved, onHome, initialId }
     if (isNew(id)) return d && d.seed !== null ? { id, mode: "save", seed: d.seed, size: d.size } : null;
     const row = allRows.find(r => r.id === id);
     // a first answer counts once; own words may be said better any number of times
-    return row ? { id, mode: known.has(id) && row.kind !== "guide" && row.kind !== "tell" ? "again" : "save", seed: null, size: 2 } : null;
+    return row ? { id, mode: known.has(id) && row.kind !== "guide" && row.kind !== "tell" && row.kind !== "ask" ? "again" : "save", seed: null, size: 2 } : null;
   };
   const [open, setOpen] = useState<Open | null>(() => initialId ? start(initialId) : null), [turn, setTurn] = useState(0), [sizes, setSizes] = useState<Record<string, number>>({});
   const go = (o: Open | null) => { setOpen(o); setTurn(n => n + 1); };
@@ -461,11 +347,11 @@ export function GamesScreen({ repository, snapshot, onSaved, onHome, initialId }
   useSubScreen(open ? open.id : "list", turn);
   if (open) {
     const group = groups.find(g => g.rows.some(r => r.id === open.id)), next = group?.rows.find(r => r.id !== open.id && !known.has(r.id));
-    const more = isNew(open.id) ? { label: open.id.startsWith("gc-") ? "Ще одна дорога" : "Ще одна кімната", go: () => fresh(open.id, open.size) } : next ? { label: "Наступне завдання", go: () => go(start(next.id)) } : null;
+    const more = isNew(open.id) ? { label: AGAIN_UK[open.id.slice(0, 2)]!, go: () => fresh(open.id, open.size) } : next ? { label: "Наступне завдання", go: () => go(start(next.id)) } : null;
     return <OneGame key={`${open.id}:${turn}`} id={open.id} seed={open.seed} size={open.size} back={open.back ?? null} mode={open.mode} saving={saving} onExit={() => go(null)} onNext={more} />;
   }
   const due = returns.filter(r => r.opens <= today), begun = (id: string) => goodGameDraft(drafts[id], id) !== null && !(known.has(id) && !isNew(id));
-  const paused = [...allRows.map(r => r.id), "gc-new-follow", "gc-new-guide", "gr-new-put", "gr-new-tell"].find(begun), done = allRows.filter(r => known.has(r.id)).length;
+  const paused = [...allRows.map(r => r.id), ...groups.flatMap(g => g.fresh ? [g.fresh.id] : [])].find(begun), done = allRows.filter(r => known.has(r.id)).length;
   // the next one: the group with the fewest done, so that all kinds take turns; easier levels first inside it
   const share = (g: Group) => g.rows.filter(r => known.has(r.id)).length / g.rows.length, nextGroup = [...groups].filter(g => share(g) < 1).sort((a, b) => share(a) - share(b))[0], next = nextGroup?.rows.find(r => !known.has(r.id));
   const lead = paused ?? (due[0] ? `${due[0].word.id}-back` : next?.id), leadGroup = groups.find(g => g.rows.some(r => r.id === lead) || g.fresh?.id === lead);
@@ -474,18 +360,18 @@ export function GamesScreen({ repository, snapshot, onSaved, onHome, initialId }
     <section className="panel" data-accent="writing" aria-labelledby="games-title">
       <Eyebrow accent="writing">Вивчення фінської</Eyebrow>
       <h1 id="games-title">Ігри</h1>
-      <p>Тут фінська щось робить: кур'єр іде, куди скажеш, речі стають туди, куди просиш. Усе відкрито, без балів і без часу.</p>
+      <p>Тут фінська щось робить: кур'єр іде, куди скажеш, а на таці стоїть те, що замовлено твоїми словами. Усе відкрито, без балів і без часу.</p>
       {lead && <div className="path-lead" data-testid="games-lead">
         <p>{paused ? "Не завершено" : due[0] ? "На сьогодні" : done > 0 ? "Далі" : "Почни звідси"}: <strong>{isBack(lead) ? "Відгадай власне пояснення" : leadGroup?.title}</strong><br /><span className="muted">{isBack(lead) ? "Твій текст без слова: чи зрозуміло, про що він?" : leadGroup?.about}</span></p>
         <div className="actions"><button type="button" className="btn" onClick={() => go(start(lead))}>{paused ? "Продовжити" : "Грати"}</button></div>
       </div>}
       <figure className="game-town"><TownOfGames done={done} of={allRows.length} /><figcaption>Світяться вікна зроблених завдань: {done} з {allRows.length}.</figcaption></figure>
-      <TrustNote many of={[...trips, ...rooms, ...puzzles, ...riddles, ...toldWords]} />
-      {groups.map(g => { const size = sizes[g.kind] ?? g.fresh?.sizes[1]![0] ?? 2; return (
+      <TrustNote many of={[...trips, ...rooms, ...faceTasks, ...cafeTasks, ...puzzles, ...riddles, ...toldWords]} />
+      {groups.map(g => { const size = sizes[g.kind] ?? (g.fresh?.sizes[1] ?? g.fresh?.sizes[0])?.[0] ?? 2; return (
         <details key={g.kind} className="part-rest" data-testid={`games-${g.kind}`}>
           <summary><span>{g.title} · {g.rows.filter(r => known.has(r.id)).length} з {g.rows.length}<small>{g.about}</small></span></summary>
           {g.fresh && <div className="game-new">
-            <label>{g.fresh.label}: <select value={size} onChange={e => setSizes(s => ({ ...s, [g.kind]: Number(e.target.value) }))}>{g.fresh.sizes.map(([n, t]) => <option key={n} value={n}>{t}</option>)}</select></label>
+            {g.fresh.sizes.length < 2 ? <span>{g.fresh.label}</span> : <label>{g.fresh.label}: <select value={size} onChange={e => setSizes(s => ({ ...s, [g.kind]: Number(e.target.value) }))}>{g.fresh.sizes.map(([n, t]) => <option key={n} value={n}>{t}</option>)}</select></label>}
             <button type="button" className="btn secondary" data-opens={g.fresh.id} onClick={() => fresh(g.fresh!.id, size)}>Почати нову</button>
             {begun(g.fresh.id) && <button type="button" className="btn secondary" onClick={() => go(start(g.fresh!.id))}>Продовжити попередню</button>}
           </div>}
@@ -494,6 +380,7 @@ export function GamesScreen({ repository, snapshot, onSaved, onHome, initialId }
             {g.rows.map(r => <li key={r.id}><button type="button" className="choice" data-opens={r.id} onClick={() => go(start(r.id))}><span>{r.title}</span><small>{note(r)}</small></button></li>)}
           </ul>
         </details>); })}
+      {onCrossword && <ul className="choices"><li><button type="button" className="choice" data-opens="crossword" onClick={onCrossword}><span>Кросворд</span><small>Слова з твого словника або з теми: літери одного допомагають згадати інше</small></button></li></ul>}
       <div className="actions"><button type="button" className="btn secondary" onClick={onHome}>На головну</button></div>
     </section>
   );

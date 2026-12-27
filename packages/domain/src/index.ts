@@ -122,3 +122,7 @@ export * from "./gamePuzzles.ts";
 export * from "./gameWordsTold.ts";
 export * from "./games.ts";
 export * from "./gameRuns.ts";
+export * from "./crossword.ts";
+export * from "./wordField.ts";
+export * from "./gameFaces.ts";
+export * from "./gameCafe.ts";

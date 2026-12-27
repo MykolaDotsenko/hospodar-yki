@@ -1,0 +1,239 @@
+{
+  "schema_version": "1.0.0",
+  "language": "fi",
+  "explanation_language": "uk",
+  "rights": "original",
+  "about_uk": "«Знайди людину»: дванадцять намальованих людей, одну з них загадано. Людей, загадану людину й речення гра складає з числа seed (gameFaces.ts); тут вони записані, щоб їх можна було прочитати, а games.test.ts звіряє, що збігаються.",
+  "tasks": [
+    {
+      "id": "gf-f1",
+      "level": "A2.1",
+      "kind": "find",
+      "title_uk": "Зустріч на вокзалі",
+      "seed": 3,
+      "size": 1,
+      "target": "Tuisku",
+      "lines_fi": [
+        "Hän juo kahvia.",
+        "Hänellä ei ole pitkiä hiuksia."
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-ihmiset",
+        "content_hash": "sha256:d3c692889043e617f0b484fb44ccc62f08f1210b596b41bde3da795486d29221"
+      }
+    },
+    {
+      "id": "gf-f2",
+      "level": "A2.1",
+      "kind": "find",
+      "title_uk": "Хто забув парасольку",
+      "seed": 14,
+      "size": 1,
+      "target": "Vieno",
+      "lines_fi": [
+        "Hänellä on harmaat hiukset.",
+        "Hänellä ei ole viiksiä."
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-ihmiset",
+        "content_hash": "sha256:44c1de798054fd0c88dba86ef4845365c391e26e1e0de9971e6b282ef0b24ac3"
+      }
+    },
+    {
+      "id": "gf-f3",
+      "level": "A2.1",
+      "kind": "find",
+      "title_uk": "Перший день на курсах",
+      "seed": 27,
+      "size": 2,
+      "target": "Kaino",
+      "lines_fi": [
+        "Hänellä on lyhyet hiukset.",
+        "Hänellä on korvakorut.",
+        "Hän ei juo kahvia."
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-ihmiset",
+        "content_hash": "sha256:f22977424fc979b18331c74c802f32732858a90575ab27711f95fc71059d5a02"
+      }
+    },
+    {
+      "id": "gf-f4",
+      "level": "A2.1",
+      "kind": "find",
+      "title_uk": "Гість на святі",
+      "seed": 41,
+      "size": 2,
+      "target": "Rae",
+      "lines_fi": [
+        "Hänellä on keltainen paita.",
+        "Hänellä on pitkät hiukset.",
+        "Hänellä ei ole harmaita hiuksia."
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-ihmiset",
+        "content_hash": "sha256:d4088de84dcf8c93d838cda12f6de8f3f27fd5af01c94041c160457814ccc4a4"
+      }
+    },
+    {
+      "id": "gf-f5",
+      "level": "A2.2",
+      "kind": "find",
+      "title_uk": "Хто чекає в черзі",
+      "seed": 58,
+      "size": 3,
+      "target": "Runo",
+      "lines_fi": [
+        "Hänellä on punainen paita.",
+        "Hänellä on koira.",
+        "Hänellä ei ole punaisia hiuksia."
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-ihmiset",
+        "content_hash": "sha256:10f113d35fe51f06cabf0fe8eaf2b4ef6487d3c76ceae9ba8dc43d32f1037788"
+      }
+    },
+    {
+      "id": "gf-f6",
+      "level": "A2.2",
+      "kind": "find",
+      "title_uk": "Свідок для поліції",
+      "seed": 73,
+      "size": 3,
+      "target": "Myrsky",
+      "lines_fi": [
+        "Hänellä on korvakorut.",
+        "Hänellä on pitkät hiukset.",
+        "Hänellä ei ole viiksiä."
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-ihmiset",
+        "content_hash": "sha256:87c82cd11f8411abf712890f8332c2caaffe58cb297fc09ab07aee685d48eef8"
+      }
+    },
+    {
+      "id": "gf-a1",
+      "level": "A2.1",
+      "kind": "ask",
+      "title_uk": "Хто телефонував?",
+      "seed": 5,
+      "size": 2,
+      "target": "Valo",
+      "model_fi": [
+        "Onko hänellä lyhyet hiukset?",
+        "Onko hänellä silmälasit?",
+        "Onko hänellä parta?",
+        "Onko hän kalju?"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-ihmiset",
+        "content_hash": "sha256:1eeb6eb3a162051feb606878b204c00406a0abc51921ba5bb90efe098579ddd9"
+      }
+    },
+    {
+      "id": "gf-a2",
+      "level": "A2.1",
+      "kind": "ask",
+      "title_uk": "Хто виграв приз?",
+      "seed": 19,
+      "size": 2,
+      "target": "Rae",
+      "model_fi": [
+        "Onko hänellä pitkät hiukset?",
+        "Onko hänellä silmälasit?",
+        "Onko hänellä hattu?",
+        "Onko hänellä keltainen paita?"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-ihmiset",
+        "content_hash": "sha256:918ff36ec670f3553b965b2be2520c7c1b4c245953725434ac0dc2ecb113a4e8"
+      }
+    },
+    {
+      "id": "gf-a3",
+      "level": "A2.1",
+      "kind": "ask",
+      "title_uk": "Чия це сумка?",
+      "seed": 33,
+      "size": 2,
+      "target": "Rae",
+      "model_fi": [
+        "Onko hänellä lyhyet hiukset?",
+        "Onko hänellä sininen paita?",
+        "Lukeeko hän kirjaa?"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-ihmiset",
+        "content_hash": "sha256:01a19f77436c5f2d635a4009ee1db1b948ad016b4568ed925a54b18a506a92b3"
+      }
+    },
+    {
+      "id": "gf-a4",
+      "level": "A2.1",
+      "kind": "ask",
+      "title_uk": "Хто приніс торт?",
+      "seed": 47,
+      "size": 2,
+      "target": "Valo",
+      "model_fi": [
+        "Hymyileekö hän?",
+        "Onko hänellä sininen paita?",
+        "Onko hänellä kaulaliina?",
+        "Juoko hän kahvia?"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-ihmiset",
+        "content_hash": "sha256:d7cee67eba4dcf1a689d26567bab464f57a008a8dae23ab0d8bf75708a16d664"
+      }
+    },
+    {
+      "id": "gf-a5",
+      "level": "A2.2",
+      "kind": "ask",
+      "title_uk": "Хто новий сусід?",
+      "seed": 62,
+      "size": 2,
+      "target": "Vieno",
+      "model_fi": [
+        "Onko hänellä lyhyet hiukset?",
+        "Onko hänellä parta?",
+        "Onko hänellä punaiset hiukset?"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-ihmiset",
+        "content_hash": "sha256:e1b91bcd492df6807d57d24f380d94d8582a8df58e30b036bdce248ac4b9e94b"
+      }
+    },
+    {
+      "id": "gf-a6",
+      "level": "A2.2",
+      "kind": "ask",
+      "title_uk": "Хто таємний гість?",
+      "seed": 88,
+      "size": 2,
+      "target": "Runo",
+      "model_fi": [
+        "Onko hänellä silmälasit?",
+        "Onko hänellä lyhyet hiukset?",
+        "Lukeeko hän kirjaa?",
+        "Onko hänellä viikset?"
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-27-ihmiset",
+        "content_hash": "sha256:5ac01159aa12ed60e3851304c049c7ef565a2a71eb28f51bc9f0f9d1dcda928a"
+      }
+    }
+  ]
+}

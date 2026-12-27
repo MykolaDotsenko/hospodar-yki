@@ -1206,7 +1206,7 @@
     "r08",
     "r08-later",
     "structured-input",
-    "grammar-path", "whole-sentences", "base-check", "games-courier", "games-room", "games-puzzles", "games-riddles", "games-words", "games-lines", "stem-forms",
+    "grammar-path", "whole-sentences", "base-check", "games-courier", "games-room", "games-faces", "games-cafe", "games-puzzles", "games-riddles", "games-words", "games-lines", "stem-forms",
     "place-cases",
     "verb-government",
     "object-case",

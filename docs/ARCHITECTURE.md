@@ -1703,3 +1703,14 @@ Source: [research/yki №29](../research/yki/29-what-the-digital-yki-test-looks-
 - **YouTube:** 14 link-only missions, 79 in all.
 - **Checks:** both ends of all 89 files were recognised again and compared with the first and last caption; `validate_human_talk.py`; editor round `2026-12-27-elava`. Search round: `sources/audio/SEARCH-ROUND-2026-12-27-LIVE-TALK.md`.
 - **Limits:** nobody compared the captions by ear. Without the recordings a language model still guessed 99 of the 108 keys, 26 of them with confidence (103 and 63 in the first version). The new speakers are mostly teachers and experts talking alone. No learning effect was measured.
+
+## 27.12.2026: games with own words, own questions and own orders (SENS-09, IV2-06, UIO-09, GAM-01, LE-01; methods `gamification`, `task-based`, `spaced-retrieval`, `information-gap-decisions`, `evidence-guided-listening`, `contrast-uk-fi`)
+
+- **«Кросворд».** `packages/domain/src/crossword.ts` lays due words of «Мій словник», or words of a theme, across each other. A word recalled into empty squares is an own recall; with a neighbour's letter or a hint it keeps its step and returns sooner. Screen: `CrosswordScreen.tsx`.
+- **«Знайди людину».** `gameFaces.ts` draws twelve people from a saved seed. In one game a description is heard; in the other the learner asks in Finnish and people fall away. A question the picture cannot answer takes nobody away.
+- **«Кав'ярня».** `gameCafe.ts`: guests order by ear, the learner tells the kitchen from memory, and the tray holds what was said. After one correction the order is shown.
+- **How Finnish is understood.** `readTokens` in `gameWords.ts` takes aliases (spoken forms, no remark), words that count only when exact (names), and a choice between near forms of one word («munkia» → munkkia). An understandable slip is acted on and the better form is named; anything else is asked back and stays in the field.
+- **«Гра на сьогодні».** `gameToday` in `wordField.ts`: a crossword when at least four own words are due, else an own explanation whose day has come, else the kinds of games in turn. One row on the learning page.
+- **«Поле слів».** `fieldBeds` groups words by the real step of their card. Only a review moves a word; days away change nothing. Six plant shapes with counts in words (`ui/WordField.tsx`).
+- **Recordings.** 84 more sentences in `assets/audio/games/`, one labelled synthetic voice. A recogniser heard them; nobody listened by ear.
+- **Checks.** `packages/domain/test/{crossword,gameFaces,gameCafe,wordField}.test.ts`, `apps/web/src/content/games.test.ts`, `e2e/games.spec.ts`, `e2e/crossword.spec.ts`; editor round `2026-12-27-ihmiset`. Evidence and limits: `research/gameplay/04-games-with-own-words-2026-12.md`. The effect on Finnish is not measured.

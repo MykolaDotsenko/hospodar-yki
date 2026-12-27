@@ -7,7 +7,7 @@ in assets/audio/library.json. A new way or a new room is put together only from 
 has recordings too; a task whose sentence stands there word for word has no second file (apps/web/src/content/games.ts).
 
 Printed sentences are never changed here. The voice is Piper fi-harri-low (one synthetic male voice, CC0 dataset); nobody
-has checked these recordings by ear. A speech recogniser listened to each of them on 2026-12-26: where it misheard a word,
+has checked these recordings by ear. A speech recogniser listened to each of them on 2026-12-26 and 27: where it misheard a word,
 more takes were made and the clearest was kept. A new render is a new take: check it the same way, or by ear.
 
     python3 scripts/render_game_audio.py            # render what is missing or whose sentence / spoken form changed
@@ -24,7 +24,7 @@ import tts_lines  # noqa: E402
 from tts_lines import ROOT, LineBank  # noqa: E402
 
 FOLDER = "learning/exercises/games/"
-COURIER, ROOM, TOLD, LINES = (FOLDER + f for f in ("courier-v1.json", "room-v1.json", "words-told-v1.json", "game-lines-v1.json"))
+COURIER, ROOM, FACES, CAFE, TOLD, LINES = (FOLDER + f for f in ("courier-v1.json", "room-v1.json", "faces-v1.json", "cafe-v1.json", "words-told-v1.json", "game-lines-v1.json"))
 
 
 def lines() -> list[dict]:
@@ -46,6 +46,9 @@ def lines() -> list[dict]:
         add(COURIER, x, x.get("lines_fi", []), known)
     for x in read(ROOM)["rooms"]:
         add(ROOM, x, [s["fi"] for s in x.get("steps", [])], known)
+    for bank in (FACES, CAFE):  # every sentence stands in game-lines-v1.json, so nothing new comes from here
+        for x in read(bank)["tasks"]:
+            add(bank, x, x.get("lines_fi", []), known)
     told = read(TOLD)
     for x in told["riddles"]:
         add(TOLD, x, [c["fi"] for c in x["clues"]], known)
@@ -65,9 +68,9 @@ def entry(row: dict) -> dict:
 BANK = LineBank(
     kind="tts_game", out_dir="assets/audio/games", lines=lines, entry=entry, manifest_key="game_manifest",
     noun="game sentences", min_bytes=4000,
-    about={"purpose": "What the games of «Ігри» say: ways through a town, requests in a room, clues to a word and explanations of one. Not an exam recording.",
-           "banks": [COURIER, ROOM, TOLD, LINES],
-           "takes": "Checked with a speech recogniser on 2026-12-26: more takes where it misheard a word, the clearest kept."},
+    about={"purpose": "What the games of «Ігри» say: ways through a town, requests in a room, how people look, orders in a café, clues to a word and explanations of one. Not an exam recording.",
+           "banks": [COURIER, ROOM, FACES, CAFE, TOLD, LINES],
+           "takes": "Checked with a speech recogniser on 2026-12-26 and 27: more takes where it misheard a word, the clearest kept."},
     limits="One synthetic male voice: this is not multi-talker audio and does not replace recordings of several Finnish speakers. "
            "Nobody has listened to these files; a mispronounced word is possible.")
 

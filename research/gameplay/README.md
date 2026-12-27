@@ -4,6 +4,8 @@
 
 **Games where the Finnish is the move (26.12.2026):** [№03 — courier, room, who is who, explain a word](03-games-where-finnish-is-the-move-2026-12.md). Built in `apps/web` («Ігри»); sources read as abstracts only, including a counter-result on interactivity; no points, timer or streak.
 
+**Games with the learner's own words (27.12.2026):** [№04 — crossword, find the person, the café, the field of words, the game of the day](04-games-with-own-words-2026-12.md). Built in `apps/web`; no controlled study of crosswords for second-language words with a delayed test was found; the effect is not measured.
+
 **[Q-01…Q-04 language-first NPC quest design](gameplay-learning-loops-v1.md)** — future Phaser implementation, not shipped gameplay.
 
 **Current status: design TARGET, not a Phaser game.** Sources: [game/Android ADR](../../docs/23-android-offline-game-and-3gb-media-architecture.md), [interactive visual research](../ux/interactive-visual-learning-v1.json), [modes](../user-cases/product-session-modes-v1.json), [learning methods](../pedagogy/learning-methods-v1.json).

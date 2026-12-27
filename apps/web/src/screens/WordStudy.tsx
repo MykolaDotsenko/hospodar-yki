@@ -1,10 +1,10 @@
 import { Fragment, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Plant } from "../ui/WordField.tsx";
 import { firstAnswer, gapSentence, hintsFor, inNewVoice, localDate, markAt, OWN_CUE_MAX_CHARS, OWN_WORD_MAX, pairWords, selfJudged, sessionWords, shuffled, spellingDiff, startWordSession, taskTarget, withOwnCue, wordsDue, wordKey, wordSessionReducer, WORD_RETRIES_MAX, WORD_SESSION_SIZE, writeTarget,
   type LearnerState, type Recall, type StudyWord, type WordEvent, type WordMode, type WordSession } from "@hospodar/domain";
 import { lookUp, wordGrammar } from "../content/lexicon.ts";
 import { livePhrase, type LivePhrase } from "../content/liveWords.ts";
 import { isThingPhoto, photoOf } from "../content/media.ts";
-import { reviewedMarked } from "../content/myWords.ts";
 import { VOICE_CREDIT } from "../content/soundAudio.ts";
 import { canHear, hearable, sentenceAudio, sentenceReader } from "../content/wordAudio.ts";
 import { writeFailureAdvice } from "../storage/browserStorageHealth.ts";
@@ -22,6 +22,7 @@ import { focusQuietly } from "../ui/stepStart.ts";
 import { TaskAudio } from "../ui/TaskAudio.tsx";
 import { WordHints } from "../ui/WordHints.tsx";
 import { WordPicture } from "../ui/WordPicture.tsx";
+import { keepRecall } from "./wordRecall.ts";
 
 export type Snap = { state: LearnerState; revision: number };
 export interface StudyProps {
@@ -49,7 +50,7 @@ export function WordForms({ fi }: { fi: string }) {
 const spokenLive = (w: StudyWord): StudyWord => { const l = livePhrase(w.fi); return l ? { ...w, sentence_fi: l.fi, mark: l.mark, sentence_uk: l.uk } : w; };
 
 /** Another sentence with the word for a hint: a phrase read by a native speaker, else the sentence of the app's own entry. */
-function otherSentence(w: StudyWord): { fi: string; mark: string } | null {
+export function otherSentence(w: StudyWord): { fi: string; mark: string } | null {
   const l = livePhrase(w.fi), e = lookUp(w.fi);
   if (l && l.fi !== w.sentence_fi) return { fi: l.fi, mark: l.mark };
   return e?.sentence_fi && e.sentence_fi !== w.sentence_fi && wordKey(e.fi) === wordKey(w.fi) ? { fi: e.sentence_fi, mark: e.mark ?? "" } : null;
@@ -111,13 +112,6 @@ export function WordStudy({ mode, words, own, store, onWords, repository, snapsh
   const word = entry && inLive.has(entry.key) ? spokenLive(entry) : entry;
   useLayoutEffect(() => { if (step > 0) { window.scrollTo(0, 0); if (title.current) focusQuietly(title.current); } }, [step]);
 
-  /** The first answer of a word goes to where the word lives. Nothing moves on until it is confirmed. */
-  async function keep(w: StudyWord, recall: Recall) {
-    if (w.kind === "own") {
-      const at = own.get(w.key);
-      if (at) { await store.review(w.key, at.revision, recall); await onWords(); }
-    } else onSaved(await repository.commit(reviewedMarked(snapshot.state, w.key, recall), snapshot.revision));
-  }
   async function send(e: WordEvent) {
     if (!word || !now || saving) return;
     const next = wordSessionReducer(s, word, e);
@@ -127,7 +121,7 @@ export function WordStudy({ mode, words, own, store, onWords, repository, snapsh
     const first = settled === null ? null : firstAnswer(s, settled);
     if (first !== null) {
       setSaving(true); setError(null);
-      try { await keep(word, first); }
+      try { await keepRecall({ own, store, onWords, repository, snapshot, onSaved }, word, first); }   // nothing moves on until it is confirmed
       catch (err) { if ((err as { code?: string }).code === "REVISION_CONFLICT") await onWords().catch(() => {}); setError({ text: writeFailureAdvice(err), retry: e }); setSaving(false); return; }
       setSaving(false);
     }
@@ -290,7 +284,7 @@ function Done({ s, chosen, live, own, store, onWords, onList, onAgain, onHear, t
         <p>З першої спроби згадано {firstTry} з {countUk(answered.length, ["слова", "слів", "слів"])}{helped > 0 && <>, з них {helped} з підказкою</>}.</p>
         <ul className="skill-lines" aria-label="Слова цього заняття">
           {answered.map(w => { const at = live.get(w.key) ?? w; return (
-            <li key={w.key}><strong lang="fi">{at.fi}</strong> — {at.uk}<br /><span className="muted">{{ own: "згадано", hint: "згадано з підказкою", no: "не з першої спроби" }[s.first[w.key]!]} · повернеться {at.card.due > today ? whenUk(at.card.due, today) : "сьогодні"}</span></li>); })}
+            <li key={w.key} className="with-plant"><Plant step={at.card.stage} /><span><strong lang="fi">{at.fi}</strong> — {at.uk}<br /><span className="muted">{{ own: "згадано", hint: "згадано з підказкою", no: "не з першої спроби" }[s.first[w.key]!]} · повернеться {at.card.due > today ? whenUk(at.card.due, today) : "сьогодні"}</span></span></li>); })}
         </ul>
       </>}
       {forText && <OwnSentence key={forText.key} word={live.get(forText.key) ?? forText} own={own.get(forText.key)!} store={store} onWords={onWords} />}
