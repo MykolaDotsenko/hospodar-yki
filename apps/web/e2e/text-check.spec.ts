@@ -89,6 +89,8 @@ test("after the last text the learner may look at it by the published criteria: 
   await page.getByRole("button", { name: "Далі: нова ситуація" }).click();
   await page.getByLabel(/Твій новий текст/).fill(FLOW);
   await page.getByRole("button", { name: "Зберегти й завершити" }).click();
+  // the tall breakdown above has come; an answer given just as it comes is the next test (a press lost in WebKit in CI, 28.12.2026)
+  await expect(page.locator(".text-check[data-ready=yes]")).toBeVisible();
   const look = page.getByTestId("criteria-writing");
   await look.locator("summary").click();
   await expect(look.locator("[data-point]")).toHaveCount(5);
