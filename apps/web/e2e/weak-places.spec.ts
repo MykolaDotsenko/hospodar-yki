@@ -134,6 +134,7 @@ test("the counts come from the attempt itself: a finished simulation and the lea
   await page.getByRole("button", { name: "Lopeta koe" }).click();
   await page.getByTestId("exam-points").locator("[data-skill=writing]").getByRole("button", { name: "Перевірити: письмо" }).click();
   const rows = page.locator(".answer-group[data-skill=writing]").getByTestId("own-check").first().getByRole("radiogroup");
+  await expect(rows.first()).toBeVisible();
   for (let i = 0; i < await rows.count(); i++) await rows.nth(i).getByRole("radio", { name: "Немає", exact: true }).check();
   await expect(page.getByTestId("exam-weak")).toContainText("Письмо");
   await openPrep(page);

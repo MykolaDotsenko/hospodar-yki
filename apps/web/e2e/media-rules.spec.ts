@@ -631,6 +631,7 @@ test("media rules · speaking task: no sample answer exists before the own one i
   await expect(page.locator("audio")).toHaveCount(0);
   await page.getByRole("button", { name: "Почати відповідь" }).click();
   await page.getByRole("button", { name: "Готово", exact: true }).click();
+  await expect(page.locator(".own-row").first()).toBeVisible();
   for (const row of await page.locator(".own-row").all()) await row.getByLabel("Є", { exact: true }).check();
   await page.getByRole("button", { name: "Далі", exact: true }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Слабша відповідь" })).toBeVisible();

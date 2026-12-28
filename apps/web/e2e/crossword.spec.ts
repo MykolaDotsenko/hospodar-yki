@@ -94,6 +94,7 @@ test("words of a theme: hints open one at a time, the grid can be tapped, and th
   await page.getByRole("button", { name: /^Кросворд/ }).click();
   await expect(page.getByRole("button", { name: /^Мої слова/ })).toBeDisabled();
   await page.getByRole("button", { name: "Житло та побут" }).click();
+  await expect(clue(page)).toBeVisible();
   const total = await page.locator(".cross-list li").count(), before = (await clue(page).textContent())!;
   await page.getByRole("button", { name: /^Підказка: / }).click();
   await expect(page.getByTestId("word-hints").getByRole("listitem")).toHaveCount(1);
