@@ -103,6 +103,7 @@ export * from "./courseMore.ts";
 export * from "./startAdvice.ts";
 export * from "./examPlan.ts";
 export * from "./examReport.ts";
+export * from "./weakPlaces.ts";
 export * from "./ownText.ts";
 export * from "./reactionSeries.ts";
 export * from "./actPhrases.ts";

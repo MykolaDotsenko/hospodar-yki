@@ -18,7 +18,7 @@
  *    A new rehearsal deletes the previous session's clips before clearing the checkpoint.
  */
 import { assign, fromPromise, setup } from "xstate";
-import { attachVoiceReceipt, createSession, pinTasks, settleTasks, tasksOfAttempt, recordPlay, type PracticeChoices, finishSession, isPartClosed, isPracticeExpired, navigateTo, resolveExamRules,
+import { attachVoiceReceipt, createSession, examReport, pinTasks, settleTasks, tasksOfAttempt, recordPlay, type PracticeChoices, finishSession, isPartClosed, isPracticeExpired, navigateTo, resolveExamRules,
   expirePart, inRunOrder, isPartTimeUp, partStarted, runsByItself, startPartClock, withPartHighWater, recordVoiceEvidence, removeVoiceReceipt, scoreAttempt, recordAudioState, type RecordingObservation,
   setVoiceConsent, withElapsedHighWater, writeAnswer, type ExamItem, type ExamSession, type ExamSkill, type SpeakingReceipt } from "@hospodar/domain";
 import type { ExamCheckpoint, ExamHistoryRecord, ExamRepository } from "../storage/examRepository.ts";
@@ -111,9 +111,10 @@ const tryAttach = (c: ExamContext, e: { itemId: string; receipt: SpeakingReceipt
     try { return attachVoiceReceipt(c.session!, e.itemId, e.receipt, new Date(e.now)); } catch { return null; }
   };
   const record = (c: ExamContext): ExamHistoryRecord => {
-    const s = c.session!;
+    const s = c.session!, score = scoreAttempt(c.items, s);
     return { sessionId: s.sessionId, blueprintId: s.blueprintId, contentVersion, skills: c.skills, startedAt: s.startedAt,
-      finishedAt: s.finishedAt!, timeLimitMinutes: s.timeLimitMinutes, bySkill: scoreAttempt(c.items, s).bySkill,
+      finishedAt: s.finishedAt!, timeLimitMinutes: s.timeLimitMinutes, bySkill: score.bySkill,
+      focus: examReport(c.items, s, score.details, {}).counts,
       ...(s.profileId && s.profileHash ? { profileId: s.profileId, profileHash: s.profileHash } : {}) };
   };
   // An unconsented recording lived only in that page: after a reload it is gone, so it must not count as an answer.

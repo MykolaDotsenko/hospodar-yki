@@ -327,7 +327,7 @@ function ExamResults({ items, session, repository, voiceStore, heading, error, b
     const next = withOwnMark(marks, key, total, index, value);
     setMarks(next);
     // one save at a time: a second mark never meets the readback of the first
-    saves.current = saves.current.then(() => repository.saveOwnMarks(session.sessionId, next)).then(() => setMarksError(null), (e: unknown) => setMarksError((e as { code?: string }).code ?? "SAVE_FAILED"));
+    saves.current = saves.current.then(() => repository.saveOwnMarks(session.sessionId, next, examReport(items, session, r.details, next).counts)).then(() => setMarksError(null), (e: unknown) => setMarksError((e as { code?: string }).code ?? "SAVE_FAILED"));
   };
   const report = useMemo(() => examReport(items, session, r.details, marks, session.practiceChoices?.partMinutes), [items, session, r, marks]);
   const kinds = useMemo(() => (["reading", "listening"] as const).map(skill => ({ skill, rows: examKinds(items, r.details, examLabelOf, skill) })), [items, r]);

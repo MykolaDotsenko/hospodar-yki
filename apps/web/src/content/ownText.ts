@@ -6,6 +6,7 @@ import { clinicTaskKind, ownTextCues, ownTextRepeats, ownTextWords, OWN_TEXT_MAX
   type OwnTextRepeat, type OwnTextRuleId } from "@hospodar/domain";
 import data from "../../../../learning/exercises/b1/high-yield/own-text-cues-v1.json";
 import forms from "../../../../knowledge/dictionaries/b1/word-forms-v1.json";
+import { isOwnText, OWN } from "./ownTextLabels.ts";
 import { learnerPool } from "./release.ts";
 import { clinicItems } from "./writingClinic.ts";
 
@@ -25,13 +26,11 @@ export const cueContext = (kind: ClinicTaskKind | null): OwnTextContext => ({ ki
 export const cuesFor = (text: string, kind: ClinicTaskKind | null, all = false): OwnTextCues =>
   ownTextCues(text, cueContext(kind), r => byRule.has(r), all ? OWN_TEXT_RULE_IDS.length : OWN_TEXT_MAX_CUES);
 
-/** Labels of texts written before any model or key of that task; a guided rewrite is never the learner's own pattern. */
-const OWN = /^\[(independent draft|new task, no (?:model|text) shown|new situation, no |changed situation, no |photo situation, own message before any model|picture, unassisted first attempt|self-check)[^\]]*\]\s*/;
 const kindOf = new Map<string, ClinicTaskKind | null>(clinicItems.flatMap(i => [[i.id, clinicTaskKind(i)], [`${i.id}-transfer`, clinicTaskKind(i)]] as const));
 
 /** The learner's own unaided Finnish texts, oldest first, without the evidence label. */
 export function ownTexts(state: Pick<LearnerState, "diagnostics">): { text: string; kind: ClinicTaskKind | null }[] {
-  return state.diagnostics.filter(d => d.skill === "writing" && d.status === "ungraded" && OWN.test(d.response ?? ""))
+  return state.diagnostics.filter(isOwnText)
     .map(d => ({ text: (d.response ?? "").replace(OWN, ""), kind: kindOf.get(d.taskId ?? "") ?? null }));
 }
 /** What repeats in the latest own texts, with its question; «of» is how many texts were read. */

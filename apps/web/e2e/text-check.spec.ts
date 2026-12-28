@@ -107,7 +107,7 @@ test("after the last text the learner may look at it by the published criteria: 
   expect(await serious(page)).toEqual([]);
 });
 
-test("the breakdown comes late above the question the learner is answering: the page stays where it is, also in a browser that does not hold it by itself", async ({ page }) => {
+test("the breakdown comes late above the question the learner is answering: the page stays where it is and a press lands, also in a browser that does not hold the page by itself", async ({ page }) => {
   await page.addInitScript(() => {                                                             // the check answers only when the test says so
     const w = window as unknown as { answer: () => void; held: number; asked: number }, held: (() => void)[] = [], Real = window.Worker;
     w.held = 0; w.asked = 0; w.answer = () => { for (const f of held.splice(0)) f(); };
@@ -131,7 +131,11 @@ test("the breakdown comes late above the question the learner is answering: the 
   const tall = () => page.evaluate(() => document.documentElement.scrollHeight), y = async () => Math.round((await task.boundingBox())!.y);
   const [was, height] = [await y(), await tall()];
   await page.evaluate(() => (window as unknown as { answer: () => void }).answer());
-  await expect.poll(tall).toBeGreaterThan(height + 300);                                       // a tall block has come above the question
+  await task.check();                                                                          // the answer comes, and the press at the same moment lands where it was aimed
+  expect(await tall()).toBeLessThan(height + 100);                                             // the tall block waits: nothing has moved
   expect(Math.abs(await y() - was)).toBeLessThanOrEqual(1);
-  await task.check();
+  await page.getByTestId("own-text-new").evaluate(el => el.scrollIntoView());
+  await expect(page.getByTestId("own-text-new")).toHaveAttribute("data-ready", "yes");          // drawn when the learner comes to it
+  await expect.poll(tall).toBeGreaterThan(height + 300);
+  await expect(task).toBeChecked();
 });

@@ -1,8 +1,9 @@
-import { useMemo } from "react";
+import { useMemo, useRef } from "react";
 import { OWN_TEXT_WRITTEN_ONLY } from "@hospodar/domain";
 import { cuesFor, WORD_FORMS_SOURCE_UK } from "../content/ownText.ts";
 import { ExtraCues, notNamed } from "./OwnTextCues.tsx";
 import { TextCheck, useTextChecks } from "./TextCheck.tsx";
+import { useWhenSeen } from "./whenSeen.ts";
 
 const words = (s: string) => s.split(/\s+/).filter(w => /\p{L}/u.test(w)).length;
 
@@ -13,9 +14,10 @@ const words = (s: string) => s.split(/\s+/).filter(w => /\p{L}/u.test(w)).length
  */
 export function OwnTextLook({ id, texts, spoken = false }: { id: string; texts: readonly string[]; spoken?: boolean }) {
   const own = useMemo(() => [...new Set(texts.map(t => t.trim()).filter(Boolean))], [texts.join("\u0000")]);
-  const found = useTextChecks(own, spoken);
+  const place = useRef<HTMLDivElement>(null), found = useTextChecks(own, spoken, useWhenSeen(place));
   const cues = useMemo(() => own.map(t => cuesFor(t, null, true).shown.filter(c => !(spoken && OWN_TEXT_WRITTEN_ONLY.includes(c.rule)))), [own, spoken]);
-  if (own.length === 0 || found === null) return null;
+  if (own.length === 0) return null;
+  if (found === null) return <div ref={place} />;                       // the place where it will stand
   const says = (i: number) => cues[i]!.length > 0 || Array.isArray(found) && found[i]!.length > 0;
   const at = Math.max(0, own.findIndex((_, i) => says(i)));
   // one word or two with nothing to say about them: no box

@@ -21,6 +21,7 @@ import { MyGoals, Welcome } from "./Welcome.tsx";
 import { ReminderBox } from "./ReminderBox.tsx";
 import { StudyPlanBox } from "./StudyPlanBox.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
+import { weakWhyUk } from "../ui/WeakPlaces.tsx";
 import { checkDaysUk, countUk, dateUk, listUk, turnUk } from "../ui/formatUk.ts";
 import { examCycleLine } from "../ui/examCycle.ts";
 import { examBlueprints } from "../content/examSets.ts";
@@ -181,10 +182,10 @@ export function HomeScreen({ state, go, session = null, onSession = () => {}, st
   const openMove = (m: CourseMove) => { const t = courseTask(moveTasks(m, state!)[0]!.id); start(t.view, t.id, m.unit.id); };
   const formChecks = state ? formChecksDue(state) : [];
   // The learner's own exam preparation is a step of the day like the course: the same part «Підготовка до YKI» would name.
-  const prep = state && !welcome ? prepMove(state, goals, localDate()) : null;
+  const prep = state && !welcome ? prepMove(state, goals, localDate(), examCycle?.history ?? null) : null;
   const small = (t: string) => t.replace(/^./, c => c.toLowerCase());
   const prepWhy = `Чому це: ${[exam && exam.daysLeft >= 0 ? small(daysLeftUk(exam.daysLeft)) : goals?.exam?.pace ? null : "твоя мета — скласти YKI", week && small(week)].filter(Boolean).join(", ")}. ${
-    prep?.because === "back" ? "Сьогодні повернулася вправа цієї частини." : prep?.because === "last" ? "В останні дні — лише знайоме." : "Обрано частину, з якої зроблено найменше."}`;
+    prep?.because === "back" ? "Сьогодні повернулася вправа цієї частини." : prep?.weak ? weakWhyUk(prep.weak) : prep?.because === "last" ? "В останні дні — лише знайоме." : "Обрано частину, з якої зроблено найменше."}`;
   const plan = state ? todayPlan({ unfinished: unfinished && { diagnostic: unfinished.view === "diagnostic" }, prep: prep && { leads: prep.leads }, delayedDue, wordsDue: wordsToday, phrasesDue, grammarDue, formChecksDue: formChecks.length, recallsDue, photoRepeatsDue: photosBack.length, turns: skillTurns(state, localDate()), focus, mix, course: led ? { returnsDue: moves.filter(m => m.kind === "return").length, hasStep: !!step } : null, ...(parts ? { parts } : {}),
     hasAnyEvidence: state.attempts.length > 0 || knownTaskIds(state).size > 0 }) : [];
   // The unfinished lesson may be the very task the course or the preparation offers next: then it is said once.
