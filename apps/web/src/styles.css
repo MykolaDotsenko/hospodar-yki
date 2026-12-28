@@ -295,7 +295,8 @@ audio + .own-rows, .own-answer-text + .own-rows { margin-top: var(--space-base);
 .coverage-lines li { margin: 2px 0; }
 .choices-set legend { font-weight: 700; margin-bottom: var(--space-base); float: left; width: 100%; padding: 0; }   /* float = not a "rendered legend": WebKit then wraps a long Finnish question instead of widening the page (R10-16) */
 .choice { position: relative; width: 100%; min-height: 44px; display: flex; flex-direction: column; gap: 2px; text-align: left; padding: 12px 36px 12px var(--space-sm); border: 1px solid transparent; border-bottom-color: var(--stroke); background: none; color: var(--ink); cursor: pointer; }
-.choice > :first-child { font-weight: 700; color: var(--navy); }
+.weak-note { display: grid; gap: 2px; padding: 12px var(--space-sm); border-bottom: 1px solid var(--stroke); }   /* a row of the same list that opens nothing */
+.choice > :first-child, .weak-note > :first-child { font-weight: 700; color: var(--navy); }
 .choice > .choice-plain { font-weight: 450; color: var(--ink); }   /* an answer option, not a row title */
 /* Every row that opens something says so with the same chevron: a ruled row without a box still has to look
    clickable (weak signifiers cost attention and certainty). */

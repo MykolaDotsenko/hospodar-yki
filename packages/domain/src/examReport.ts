@@ -118,7 +118,8 @@ export interface PartScore {
 export type WeakFocus = QuestionFocus | "points" | PartLook;
 export interface WeakSpot { skill: ExamSkill; focus: WeakFocus; missed: number; of: number }
 export type NextMove = { kind: "empty"; skill: ExamSkill; count: number; outOfTime: boolean } | ({ kind: "focus" } & WeakSpot);
-export interface ExamReport { parts: PartScore[]; weak: WeakSpot[]; moves: NextMove[] }
+/** `counts`: every kind that was asked, also those without a miss; kept with the attempt for the preparation (weakPlaces.ts). */
+export interface ExamReport { parts: PartScore[]; weak: WeakSpot[]; moves: NextMove[]; counts: WeakSpot[] }
 
 /** Minutes of a part's own time that were used, rounded up; its clock runs until the next part starts or the attempt ends. */
 function usedOf(session: ExamSession, skill: ExamSkill, minutes: number | null): number | null {
@@ -166,7 +167,7 @@ export function examReport(items: readonly ExamItem[], session: ExamSession, det
   });
   const weak = [...spots.values()].filter(s => s.missed > 0)
     .sort((a, b) => b.missed - a.missed || b.missed / b.of - a.missed / a.of || EXAM_SKILLS.indexOf(a.skill) - EXAM_SKILLS.indexOf(b.skill));
-  return { parts, weak, moves: nextMoves(parts, weak) };
+  return { parts, weak, moves: nextMoves(parts, weak), counts: [...spots.values()] };
 }
 
 export const MOVES = 3;

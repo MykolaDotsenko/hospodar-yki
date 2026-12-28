@@ -1,18 +1,23 @@
 import { Fragment, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
-import { daysUntil, examCountdown, examDaysAhead, examParts, familiarStep, goalRecord, homeExamStatus, lastDays, localDate, newThisWeek, newUntilExam, nextPart, nextPartStep, partProgress,
+import { daysUntil, examCountdown, examDaysAhead, examParts, familiarStep, goalRecord, homeExamStatus, lastDays, localDate, newThisWeek, newUntilExam, OWN_TEXT_REPEATS, nextPart, nextPartStep, partProgress,
   focusChoice, registrationOf, setStatuses, WEEK_PACES, weekOf, YKI_SKILLS, type ExamPlan, type GoalRecord, type LearnerState, type PartStepProgress, type StudyWord, type WeekPace, type YkiSkill } from "@hospodar/domain";
 import { examBlueprints } from "../content/examSets.ts";
 import { formChecksDue } from "../content/formChecks.ts";
 import { checkedOn, dayBriefs, officialDays, oldFacts, partSteps, partTarget, stepText, ykiDay, ykiGeneral, ykiPart, type PartSource, type PartTarget } from "../content/ykiParts.ts";
-import { partToday, prepToday } from "../content/ykiToday.ts";
+import { ownTextCount } from "../content/ownTextLabels.ts";
+import { partLead, partToday, prepToday } from "../content/ykiToday.ts";
+import { weakRows, weakTarget } from "../content/weakPlaces.ts";
 import type { ExamHistoryRecord } from "../storage/examRepository.ts";
 import { writeGoals } from "../storage/goals.ts";
 import { SKILL_FI, SKILL_UK } from "../ui/MissionChrome.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
+import { WeakPlaces, weakWhyUk } from "../ui/WeakPlaces.tsx";
 import { examCycleLine } from "../ui/examCycle.ts";
 import { dateUk, daysUk, listUk } from "../ui/formatUk.ts";
 import { lazyPart } from "../ui/lazyPart.ts";
 
+/** The rules that read the learner's texts come only when the learner opens the row. */
+const WritingRepeats = lazyPart(() => import("../ui/WritingRepeats.tsx").then(m => m.WritingRepeats), () => null);
 const CoreWordsNote = lazyPart(() => import("../ui/CoreWordsNote.tsx").then(m => m.CoreWordsNote), () => null);
 
 const PART_UK: Record<YkiSkill, string> = { reading: "читання", listening: "аудіювання", writing: "письмо", speaking: "говоріння" };
@@ -65,10 +70,10 @@ function stepStatus(s: PartStepProgress, isNext: boolean): string {
   return parts.filter(Boolean).join(" · ");
 }
 
-function Overview({ state, goals, history, onGoals, onPart, onRehearse, onHome, core, onDay, today, due }: Inner) {
-  const plan = goals?.exam ?? null, { mine, rest, progress: looks, last, left, over, pace, week, next, met, back } = prepToday(state, goals, today, due);
+function Overview({ state, goals, history, onGoals, onPart, onTask, onRehearse, onHome, core, onDay, today, due }: Inner) {
+  const plan = goals?.exam ?? null, { mine, rest, progress: looks, last, left, over, pace, week, next, met, back, weak, lead } = prepToday(state, goals, today, history, due);
   const row = (s: YkiSkill, extra: string | null = null) => {
-    const look = looks.get(s)!, known = left === null ? null : familiarStep(look, left), step = known?.step ?? nextPartStep(look), returned = look.reduce((n, x) => n + x.due.length, 0);
+    const look = looks.get(s)!, known = left === null ? null : familiarStep(look, left), usual = known?.step ?? nextPartStep(look), place = partLead(weak, s, usual ?? null, !!known), step = look.find(x => x.id === place?.step) ?? usual, returned = look.reduce((n, x) => n + x.due.length, 0);
     return (
       <li key={s}><button type="button" className="choice" data-testid={`yki-${s}`} onClick={() => onPart(s)}>
         <span>{SKILL_UK[s]} <span lang="fi" className="muted">· {SKILL_FI[s]}</span></span>
@@ -92,7 +97,9 @@ function Overview({ state, goals, history, onGoals, onPart, onRehearse, onHome, 
       <h2>{pace ? `Цей тиждень · ${weekUk(today)}` : last ? "Останні дні: лише знайоме" : rest.length > 0 ? "Твої частини" : "Чотири частини"}</h2>
       {met && <p role="status" data-testid="yki-week-met">Нове на цей тиждень зроблено. Далі — те, що повертається, або ще одна вправа, якщо хочеться.</p>}
       {next && <div className="actions"><button type="button" className={met && !back ? "btn secondary" : "btn"} data-testid="yki-go" onClick={() => onPart(next)}>{met && !back ? "Ще одна" : "Далі"}: {PART_UK[next]}</button></div>}
+      {lead && <p data-testid="yki-why"><UkWithFi text={weakWhyUk(lead)} /></p>}
       <ul className="choices" aria-label="Частини іспиту">{mine.map(s => row(s))}{rest.map(s => row(s, "не у твоєму плані"))}</ul>
+      {!over && <WeakPlaces rows={weak.filter(w => mine.includes(w.skill))} part={false} most={3} target={w => weakTarget(w, plan, today)} onTask={(t, w) => onTask(t, w.skill)} />}
       {(core || (dayRow && !near)) && <>
         <h2>Для всіх частин</h2>
         <ul className="choices">{core && <li><button type="button" className="choice" data-testid="yki-core-words" onClick={core.open}>
@@ -145,8 +152,12 @@ function DayPage({ state, goals, onPart, onDayBriefs, onDayWords, onHome, today 
 
 function Part({ skill, state, goals, history, onPart, onTask, onRehearse, onHome, today, due }: Inner & { skill: YkiSkill }) {
   const text = ykiPart(skill)!, plan = goals?.exam ?? null, look = partToday(skill, state, due, today, plan?.target);
-  const count = examCountdown(goals?.exam, today), known = lastDays(goals?.exam, today) ? familiarStep(look, count!.daysLeft) : null, next = known?.step ?? nextPartStep(look);
+  const count = examCountdown(goals?.exam, today), known = lastDays(goals?.exam, today) ? familiarStep(look, count!.daysLeft) : null, usual = known?.step ?? nextPartStep(look);
+  const weak = weakRows(state, history, today, s => s === skill ? look : []).filter(w => w.skill === skill);
+  // What came back today goes first, then a weak place, then the kind of exercise tried least.
+  const lead = partLead(weak, skill, usual ?? null, !!known), next = lead ? look.find(s => s.id === lead.step)! : usual;
   // The facts stand open until the learner has begun this part; afterwards they are one tap away and the exercises come first.
+  const [texts, setTexts] = useState(false);
   const [facts, setFacts] = useState(() => look.every(s => s.done === 0));
   const go = (s: PartStepProgress, id: string | null = s.next) => onTask(partTarget(s.id, id ?? partSteps(skill).find(x => x.id === s.id)!.tasks[0]!.id), skill);
   const mine = history?.filter(h => !h.skills || h.skills.includes(skill)) ?? [];
@@ -168,8 +179,9 @@ function Part({ skill, state, goals, history, onPart, onTask, onRehearse, onHome
     <section className="panel course" aria-labelledby="yki-part-title">
       <p className="eyebrow">Підготовка до YKI{count && count.daysLeft >= 0 && ` · ${daysLeftUk(count.daysLeft).toLowerCase()}`}</p>
       <h1 id="yki-part-title">{SKILL_UK[skill]} <span lang="fi" className="muted">· {SKILL_FI[skill]}</span></h1>
-      {next ? <div className="actions"><button type="button" className="btn" data-testid="yki-part-go" onClick={() => go(next, known?.id)}>{next.due.length > 0 ? "Повернулося сьогодні" : known ? "Знайоме" : "Далі"}: {stepText(skill, next.id).title_uk}</button></div>
+      {next ? <div className="actions"><button type="button" className="btn" data-testid="yki-part-go" onClick={() => go(next, known?.id ?? lead?.task ?? next.next)}>{next.due.length > 0 ? "Повернулося сьогодні" : known ? "Знайоме" : "Далі"}: {stepText(skill, next.id).title_uk}</button></div>
         : <p role="status">Усі вправи цієї частини пройдено. Будь-яку можна взяти ще раз.</p>}
+      {lead && <p data-testid="yki-why"><UkWithFi text={weakWhyUk(lead)} /></p>}
       <details className="part-rest" open={facts} onToggle={e => { if (e.currentTarget.open !== facts) setFacts(e.currentTarget.open); }} data-testid="yki-facts">
         <summary>Що просить ця частина</summary>
         <Bullets items={text.facts_uk} />
@@ -178,6 +190,11 @@ function Part({ skill, state, goals, history, onPart, onTask, onRehearse, onHome
         <p className="muted"><strong>Чого ми не знаємо.</strong> <UkWithFi text={text.unknown_uk} /></p>
         <Sources list={text.sources} today={today} />
       </details>
+      <WeakPlaces rows={weak} part target={w => weakTarget(w, plan, today)} onTask={t => onTask(t, skill)} />
+      {skill === "writing" && ownTextCount(state) >= OWN_TEXT_REPEATS && <details className="part-rest" data-testid="yki-own-repeats" onToggle={e => setTexts(e.currentTarget.open)}>
+        <summary>Що повторюється у твоїх текстах</summary>
+        {texts && <Suspense fallback={<p role="status">Перечитую твої тексти…</p>}><WritingRepeats state={state} open={id => onTask({ view: "mission", id }, skill)} /></Suspense>}
+      </details>}
       <h2>Вправи</h2>
       {rows(look.filter(s => !isLevel4(s)), "Вправи цієї частини")}
       {look.some(isLevel4) && <>

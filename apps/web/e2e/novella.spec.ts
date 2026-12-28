@@ -9,6 +9,7 @@ async function openNovella(page: Page, level: string, title: RegExp) {
   await page.goto("./");
   await openTile(page, "nav-listening");
   const group = page.getByTestId(`novellas-${level}`), row = group.getByRole("button", { name: title });
+  await expect(group).toBeVisible();
   for (const d of await group.locator("details").all()) if (!await d.evaluate(x => (x as HTMLDetailsElement).open)) await d.evaluate(x => { (x as HTMLDetailsElement).open = true; });
   if (!await group.evaluate(x => (x as HTMLDetailsElement).open)) await group.locator("summary").first().click();
   await row.click();

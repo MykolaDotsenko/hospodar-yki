@@ -121,6 +121,7 @@ test("a 0-based key reads as the option it points at; each unit opens at its tit
   await page.getByLabel("Псевдонімний ідентифікатор рецензента").press("Tab");
   await page.getByRole("button", { name: "Тексти для читання", exact: true }).click();
   const units = page.getByRole("list", { name: "Одиниці банку" }).getByRole("button");
+  await expect(units.first()).toBeVisible();
   const total = await units.count();
   await expect(page.getByTestId("bank-progress")).toHaveText(`Твоїх рішень у цьому банку: 0 з ${total}.`);
   await units.first().click();
@@ -178,6 +179,7 @@ test("every unit's browser hash equals the repository hash (one file format, one
   test.setTimeout(75_000);                                                   // up to 24 s in WebKit in CI
   await openReviewer(page);
   const requests: { file: string; id: string; hash: string }[] = [];
+  await expect(page.locator("tr[data-bank]").first()).toBeVisible();
   const banks = await page.locator("tr[data-bank]").count();
   for (let i = 0; i < banks; i++) {
     await page.locator("tr[data-bank]").nth(i).getByRole("button").click();

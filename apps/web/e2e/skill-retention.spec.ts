@@ -231,6 +231,7 @@ test("LE-01 after a delayed listening check showed its keys, the same recording 
   await expect(row).toContainText("уже прослухано");                    // the list knows it too, before it is opened
   await row.click();
   const skip = page.getByRole("button", { name: "Пропустити й слухати" });
+  await expect(skip.or(page.locator("audio")).first()).toBeAttached();
   if (await skip.count()) await skip.click();
   await page.locator("audio").first().evaluate(a => a.dispatchEvent(new Event("playing")));
   await page.getByRole("button", { name: "До питань" }).click();

@@ -6,6 +6,7 @@ import { useCallTakes, type Take } from "../ui/callTakes.ts";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 import { whenUk } from "../ui/formatUk.ts";
 import { OwnTextCues } from "../ui/OwnTextCues.tsx";
+import { useEarlierReady } from "../ui/OwnRepeats.tsx";
 import { useEarlyCheck } from "../ui/TextCheck.tsx";
 import { OWN_TAKE_CONSENT_UK } from "../ui/OwnTake.tsx";
 import { TaskAudio } from "../ui/TaskAudio.tsx";
@@ -63,6 +64,7 @@ export function TaskSpeakRun({ set, mode, preview, onExit, exitLabel = "До с�
   const check = session.mode === "check", phase = session.phase, written = session.own ? !session.own.aloud : chosen === "written";
   useLayoutEffect(() => { startStep(heading.current); }, [phase, repeated]);
   useEarlyCheck(written ? session.own && latestAnswer(session).text : null, written && input.text !== "");
+  useEarlierReady(written && input.text !== "");
   const last = session.own && latestAnswer(session), lastTake = own.takes[session.added ? ADDED : FIRST];
 
   const submitRead = submit(() => {

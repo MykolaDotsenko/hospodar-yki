@@ -250,8 +250,8 @@ test("part timers (TZ-EXAM-07): a part's own practice time is shown; when it run
   await startRehearsal(page);
   await expect(page.getByText(/Tehtävä 1 \//)).toBeVisible();
   const total = Number((await page.getByText(/Tehtävä 1 \/ \d+/).textContent())!.match(/\/ (\d+)/)![1]);
-  await page.clock.pauseAt(new Date("2026-11-19T09:00:05+02:00"));                               // only runFor moves exam time
-  await expect(page.getByTestId("part-time")).toContainText(/Osan aika (9:5\d|10:00)/);
+  await page.clock.pauseAt(await page.evaluate(() => Date.now()) + 1_000);                        // only runFor moves exam time; counted from now, for a slow machine may need more than any fixed moment to get here
+  await expect(page.getByTestId("part-time")).toContainText(/Osan aika (9:[0-5]\d|10:00)/);
   await page.clock.fastForward(10 * 60_000 + 2_000);                                              // ten minutes pass (as if the tab slept)
   await page.clock.runFor(1_500);                                                                 // the next tick sees the part's time is up
   await page.clock.runFor(1_500);

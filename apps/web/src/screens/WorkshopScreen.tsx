@@ -1,5 +1,4 @@
-import { useMemo } from "react";
-import { checkRepeats, HOSPODAR_WORKSHOP, isGovernment, localDate, noteFamily, OWN_TEXT_RECENT, workshopStatus, type CheckRepeat, type FamilyStatus, type LearnerState } from "@hospodar/domain";
+import { HOSPODAR_WORKSHOP, isGovernment, localDate, workshopStatus, type FamilyStatus, type LearnerState } from "@hospodar/domain";
 import { exercises } from "../content/cloze.ts";
 import { familyStems } from "../content/stemForms.ts";
 import { FAMILIES, familyInfo, familyInput, tagLabel, workshopItems } from "../content/workshop.ts";
@@ -9,9 +8,7 @@ import { TrustNote } from "../ui/TrustNote.tsx";
 import { countUk, daysUk } from "../ui/formatUk.ts";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
 import { Uk } from "./DiscoveryScreen.tsx";
-import { ownTexts, repeatsInOwnTexts } from "../content/ownText.ts";
-import { noteFor } from "../content/textCheckNotes.ts";
-import { useTextChecks } from "../ui/TextCheck.tsx";
+import { RepeatRows, useOwnRepeats, type OwnRepeats } from "../ui/OwnRepeats.tsx";
 
 const uaDate = (d: string) => d.split("-").reverse().join(".");
 const tagOf = (id: string) => exercises.find(e => e.id === id)?.grammar_tag ?? "";
@@ -31,8 +28,7 @@ export function WorkshopScreen({ state, guide = false, open, onMeaning, onHome }
 }) {
   const statuses = workshopStatus(state, FAMILIES, workshopItems, localDate());
   const anyAttempt = statuses.some(s => s.attempted > 0);
-  const recent = useMemo(() => ownTexts(state).slice(-OWN_TEXT_RECENT).map(t => t.text), [state.diagnostics]);
-  const found = useTextChecks(recent), repeats = useMemo(() => ownRepeats(state, found), [state.diagnostics, found]);
+  const repeats = useOwnRepeats(state);
   const firstBottleneck = statuses.find(s => s.isBottleneck)?.family;
 
   return (
@@ -55,40 +51,17 @@ export function WorkshopScreen({ state, guide = false, open, onMeaning, onHome }
   );
 }
 
-interface OwnRepeat { rule: string; title_uk: string; texts: number; latest: string; right: string | null; family: string | null }
-/** Repeats «Розбір тексту» sees with the right form, then those only the closed cues see; null while the texts are being read. */
-function ownRepeats(state: LearnerState, found: ReturnType<typeof useTextChecks>): { rows: OwnRepeat[]; of: number } | null {
-  if (found === null) return null;
-  const { rows, of } = repeatsInOwnTexts(state), seen: CheckRepeat[] = Array.isArray(found) ? checkRepeats(found) : [];
-  const same = (a: string, b: string) => a.length > 0 && (a.includes(b) || b.includes(a));
-  return { of, rows: [
-    ...seen.map(r => { const n = noteFor(r.rule); return { rule: r.rule, title_uk: n.title_uk, texts: r.texts, latest: r.latest.fragment, right: r.latest.fix, family: noteFamily(n, r.latest) }; }),
-    ...rows.filter(({ repeat }) => !seen.some(r => r.rule === repeat.rule || same(repeat.latest, r.latest.fragment)))
-      .map(({ repeat, card }) => ({ rule: repeat.rule, title_uk: card.title_uk, texts: repeat.texts, latest: repeat.latest, right: null, family: card.family ?? null })),
-  ] };
-}
 /**
  * What repeats in the learner's own unaided texts (LEARN writing only) — the other source of a weak spot beside wrong first
  * answers. Read from the saved texts each time; the row disappears after several texts without it.
  */
-function OwnTextRepeats({ rows, of, statuses, open }: { rows: OwnRepeat[]; of: number; statuses: FamilyStatus[]; open: (id: string) => void }) {
+function OwnTextRepeats({ rows, of, statuses, open }: OwnRepeats & { statuses: FamilyStatus[]; open: (id: string) => void }) {
   if (rows.length === 0) return null;
   return (
     <section className="own-text" aria-labelledby="ws-own" data-testid="workshop-own-texts">
       <h2 id="ws-own">Що повторюється у твоїх текстах</h2>
       <p>Останніх текстів, написаних без зразка: {of}. Ці місця програма знайшла щонайменше у двох із них.</p>
-      <ul className="cue-list">
-        {rows.map(r => {
-          const next = r.family ? statuses.find(f => f.family === r.family)?.set[0] : undefined;
-          return (
-            <li key={r.rule} data-rule={r.rule}>
-              <strong><UkWithFi text={r.title_uk} /></strong>
-              <p>Текстів: {r.texts}{r.latest && <>, востаннє <span lang="fi" className="learning-cue">{r.latest}</span></>}{r.right && <> → <strong lang="fi">{r.right}</strong></>}.</p>
-              {next && <div className="actions"><button type="button" className="btn secondary" onClick={() => open(next)}>Потренувати: <UkWithFi text={familyInfo(r.family!).title_uk} /></button></div>}
-            </li>
-          );
-        })}
-      </ul>
+      <RepeatRows rows={rows} statuses={statuses} open={open} />
     </section>
   );
 }

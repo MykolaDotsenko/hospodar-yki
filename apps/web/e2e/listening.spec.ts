@@ -359,8 +359,8 @@ test("listening list: a clip length a learner can picture («24 с», «2 хв 2
   await page.goto("./");
   await openTile(page, "nav-listening");
   const list = page.getByRole("list").filter({ has: page.getByRole("button", { name: /Kun verkkokaupan tilaus meni pieleen/ }) }).first();
+  await expect(list.locator("small").nth(5)).toBeVisible();                                     // the list has come: the page loads it when it is opened
   const rows = await list.locator("small").allInnerTexts();
-  expect(rows.length).toBeGreaterThan(5);
   for (const r of rows) {
     expect(r).not.toMatch(/\d\.\d\s*хв/);                                                       // no «0.4 хв»
     expect(r).toMatch(/(\d+ хв( \d+ с)?|\d+ с) · \d+ (питання|питань)/);
