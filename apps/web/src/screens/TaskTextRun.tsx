@@ -5,6 +5,7 @@ import { CriteriaLook } from "../ui/CriteriaLook.tsx";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 import { whenUk } from "../ui/formatUk.ts";
 import { OwnTextCues } from "../ui/OwnTextCues.tsx";
+import { useEarlierReady } from "../ui/OwnRepeats.tsx";
 import { useEarlyCheck } from "../ui/TextCheck.tsx";
 import { OwnTextLook } from "../ui/OwnTextLook.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
@@ -39,6 +40,7 @@ export function TaskTextRun({ set, mode, preview, onExit, exitLabel = "До сп
   const asked = points.map((_, i) => i).filter(i => !session.added || session.cover![i] === -1), step = asked.findIndex(i => (input.at[i] ?? null) === null);
   useLayoutEffect(() => { startStep(heading.current); }, [phase, step]);
   useEarlyCheck(session.own && latestAnswer(session).text, input.text !== "");
+  useEarlierReady(input.text !== "");
   const act: typeof go = ev => { setPick(null); go(ev); };
 
   const submitRead = submit(() => {

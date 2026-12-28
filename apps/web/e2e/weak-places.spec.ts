@@ -147,6 +147,13 @@ test("the counts come from the attempt itself: a finished simulation and the lea
 
 const REPEATED: [string, string][] = [["Hei! Tulen koti kello viisi. Voitko auttaa minua? Terveisin Oleh", "2027-01-02"], ["Moi! Menen koti nyt, koska olen väsynyt. Nähdään huomenna!", "2027-01-03"]];
 test("what repeated in earlier texts is named before the breakdown of a new draft, so the learner looks for it first; the breakdown stays whole, and the writing page of the preparation opens practice", async ({ page }) => {
+  await page.addInitScript(() => {                                                             // which texts were asked about, and how many answers came
+    const w = window as unknown as { asked: string[]; answers: number }, Real = window.Worker; w.asked = []; w.answers = 0;
+    window.Worker = class extends Real {
+      constructor(...a: ConstructorParameters<typeof Worker>) { super(...a); this.addEventListener("message", () => { w.answers++; }); }
+      override postMessage(m: unknown) { const t = (m as { texts?: string[] }).texts; if (t) w.asked.push(...t); super.postMessage(m); }
+    };
+  });
   await page.clock.setFixedTime(new Date("2027-01-04T12:00:00"));
   await page.setViewportSize({ width: 320, height: 720 });
   await page.goto("./");
@@ -162,10 +169,14 @@ test("what repeated in earlier texts is named before the breakdown of a new draf
   await page.getByRole("button", { name: "Зберегти чернетку й далі" }).click();
   await page.getByRole("button", { name: "Показати, що варто змінити" }).click();
   await page.getByRole("button", { name: "Далі: зразок" }).click();
+  // the earlier texts were asked about while the draft was being written; the learner of this test is quicker than the word lists
+  await page.waitForFunction(() => { const w = window as unknown as { asked: string[]; answers: number }; return w.asked.some(t => t.startsWith("Moi! Menen koti")) && w.answers >= 2; });
+  await page.evaluate(() => { const w = window as unknown as { late: boolean }; w.late = false; new MutationObserver(() => { w.late ||= document.body.innerText.includes("Перечитую"); }).observe(document.body, { subtree: true, childList: true, characterData: true }); });
   await page.getByRole("button", { name: "Переписати свій текст" }).click();
   const first = page.getByTestId("own-repeats-first"), cues = page.getByTestId("own-text-cues");
   await expect(first).toContainText("Перевір ці місця в чернетці, а тоді відкрий розбір.");
   await expect(first).toContainText("Текстів: 2, востаннє koti → kotiin.");
+  expect(await page.evaluate(() => (window as unknown as { late: boolean }).late)).toBe(false);   // the earlier texts were read while the draft was written: nothing comes later
   await expect(cues).toHaveCount(0);
   await expect(page.getByLabel(/Твій переписаний текст/)).toBeVisible();                        // the text can be changed before the breakdown
   expect(await overflow(page)).toBe(0);

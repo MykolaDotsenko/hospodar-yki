@@ -1,5 +1,6 @@
-import { useContext, useMemo } from "react";
+import { useContext, useEffect, useMemo } from "react";
 import { checkRepeats, noteFamily, OWN_TEXT_RECENT, type CheckRepeat, type FamilyStatus } from "@hospodar/domain";
+import { checkTexts } from "../check/textCheck.ts";
 import { ownTexts, repeatsInOwnTexts } from "../content/ownText.ts";
 import { noteFor } from "../content/textCheckNotes.ts";
 import { familyInfo } from "../content/workshop.ts";
@@ -20,8 +21,9 @@ function ownRepeats(state: OwnTexts, found: ReturnType<typeof useTextChecks>): O
       .map(({ repeat, card }) => ({ rule: repeat.rule, title_uk: card.title_uk, texts: repeat.texts, latest: repeat.latest, right: null, family: card.family ?? null })),
   ] };
 }
+const recentTexts = (state: OwnTexts) => ownTexts(state).slice(-OWN_TEXT_RECENT).map(t => t.text);
 export function useOwnRepeats(state: OwnTexts): OwnRepeats | null {
-  const recent = useMemo(() => ownTexts(state).slice(-OWN_TEXT_RECENT).map(t => t.text), [state.diagnostics]), found = useTextChecks(recent);
+  const recent = useMemo(() => recentTexts(state), [state.diagnostics]), found = useTextChecks(recent);
   return useMemo(() => ownRepeats(state, found), [state.diagnostics, found]);
 }
 /** What repeated in the texts before this one: the texts of the task in hand say nothing about themselves. */
@@ -29,6 +31,12 @@ export function useEarlierRepeats(mine: readonly string[]): OwnRepeats | null {
   const all = useContext(OwnTextsContext), key = mine.join("\u0000");
   const earlier = useMemo(() => ({ diagnostics: (all?.diagnostics ?? []).filter(d => !mine.some(t => t.trim() && (d.response ?? "").includes(t.trim()))) }), [all?.diagnostics, key]);
   return useOwnRepeats(earlier);
+}
+
+/** Has the earlier texts read while the learner still writes, as useEarlyCheck does with the draft: a reminder that came later would push the field down under the finger. */
+export function useEarlierReady(writing: boolean): void {
+  const all = useContext(OwnTextsContext);
+  useEffect(() => { if (writing && all) void checkTexts(recentTexts(all), false).catch(() => {}); }, [writing]);
 }
 
 export function RepeatSeen({ r }: { r: OwnRepeat }) {
