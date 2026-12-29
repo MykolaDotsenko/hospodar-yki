@@ -168,8 +168,14 @@ test("four spoken answers in a row: the screen leads from thinking to speaking t
   await expect(heading(page, "Одна відповідь ще раз, без відліку")).toBeFocused();
   await expect(page.getByRole("radio", { name: new RegExp(tasks[1]!.title_uk) })).toBeChecked();              // the one that was skipped
   await expect(main(page)).toContainText(tasks[1]!.words[0]!.uk);
-  await press(page, /^Сказати ще раз/); await press(page, /^Готово/);
+  await press(page, /^Сказати ще раз/);
+  await expect(main(page)).toContainText("Говори. Іде запис");
+  await expect(page.getByRole("radio")).toHaveCount(0);                                                     // no other answer can take over a recording that runs
+  await expect(main(page).getByRole("checkbox")).toHaveCount(0);
+  await expect(main(page)).toContainText(tasks[1]!.words[0]!.uk);                                           // the help stays
+  await press(page, /^Готово/);
   await expect(heading(page, "Що додалося?")).toBeFocused();
+  expect(await mics(page)).toEqual([2, 2, 4]);
   for (const row of await page.getByRole("radiogroup").all()) await row.getByLabel("Є", { exact: true }).check();
   await press(page, "Зберегти й завершити");
   await expect(heading(page, "Готово")).toBeFocused();
@@ -236,4 +242,49 @@ test("«Послухати двічі» at the pace of the practice test: time t
   await press(page, "Завершити");
   await expect(page.getByTestId("twice-advice")).toContainText("порожньо, бо час вийшов. Це про темп, а не про розуміння.");
   await expect(page.getByTestId("twice-done")).toContainText("У темпі тренувального тесту.");
+});
+
+test("«Послухати двічі»: the clock taken away while the recording plays or stands paused leaves the recording where it is (UIO-02, evidence-guided-listening)", async ({ page }) => {
+  await openStep(page, "listening", "twice");
+  await page.getByRole("button", { name: /^У темпі тренувального тесту/ }).click();
+  const once = page.getByTestId("listen-once"), audio = page.locator("audio");
+  await page.clock.runFor(20_100);
+  await expect(once).toHaveAttribute("data-state", "playing");
+  await audio.evaluate(a => { (a as HTMLAudioElement).dataset.same = "yes"; });
+  await once.getByRole("button", { name: /^Пауза/ }).click();
+  await press(page, "Прибрати відлік");
+  await expect(page.getByTestId("twice-left")).toHaveCount(0);
+  await expect(audio).toHaveAttribute("data-same", "yes");                                                  // the same player, so the same place
+  await expect(once).toHaveAttribute("data-state", "paused");
+  await once.getByRole("button", { name: /^Слухати далі/ }).click();
+  await expect(once).toHaveAttribute("data-state", "playing");
+  await audio.evaluate(a => { (a as HTMLAudioElement).pause(); a.dispatchEvent(new Event("ended")); });
+  await expect(once).toHaveAttribute("data-state", "heard");
+  await press(page, "Далі: слухати вдруге");
+  await expect(heading(page, "Друге прослуховування")).toBeFocused();
+  await expect(once).toHaveAttribute("data-state", "still");                                               // a new listening, started by the learner
+  await expect(once.getByRole("button", { name: /^Слухати вдруге/ })).toBeVisible();
+});
+
+test("one answer once more: finished without it while the browser still asks for the microphone — the microphone does not stay on (LEARN-10, privacy)", async ({ page }) => {
+  await openStep(page, "speaking", "timedtalk");
+  await time(page, 0);
+  for (let k = 0; k < 4; k++) {
+    await expect(heading(page, `Завдання ${k + 1} з 4`)).toBeFocused();
+    await press(page, "Говорити зараз"); await press(page, "Готово");
+  }
+  await expect(heading(page, "Що є у твоїх відповідях?")).toBeFocused();
+  for (const row of await page.getByRole("radiogroup").all()) await row.getByLabel("Є", { exact: true }).check();
+  await press(page, "Далі");
+  await expect(heading(page, "Одна відповідь ще раз, без відліку")).toBeFocused();
+  await page.evaluate(() => {
+    const w = window as unknown as { mics: number; stopped: number; allow: () => void };
+    navigator.mediaDevices.getUserMedia = () => new Promise(done => { w.allow = () => { w.mics++; done({ getTracks: () => [{ stop() { w.stopped++; } }] } as unknown as MediaStream); }; });
+  });
+  await main(page).getByRole("checkbox", { name: /дозволяю записати мій голос/ }).check();
+  await press(page, /^Сказати ще раз/);
+  await press(page, "Завершити без повтору");
+  await expect(heading(page, "Готово")).toBeFocused();
+  await page.evaluate(() => (window as unknown as { allow: () => void }).allow());
+  await expect.poll(() => mics(page)).toEqual([1, 1, 0]);
 });

@@ -216,6 +216,7 @@ export function TimedRun({ set, mode, preview, onExit, exitLabel = "До спи�
   const [saveState, setSaveState] = useState<"idle" | "saving" | "saved">("idle");
   const [savedDue, setSavedDue] = useState<string | null>(null);
   const [consent, setConsent] = useState(false), [going, setGoing] = useState(false), [asking, setAsking] = useState(false), [open, setOpen] = useState(false);
+  const [repeating, setRepeating] = useState(false);                          // the one answer is being said again right now
   const own = useCallTakes(TAKE_MAX_MS), busy = useRef(false), alive = useRef(true), heading = useRef<HTMLHeadingElement>(null), waiting = useRef<TimedEvent | null>(null);
   useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
   const { phase } = session, turn = session.first.length, left = phase === "work" && !spoken ? timedLeft(session.time, input) : null;
@@ -419,16 +420,16 @@ export function TimedRun({ set, mode, preview, onExit, exitLabel = "До спи�
       </>)}
       {phase === "fix" && spoken && (<>
         <p>{missing.length > 0 ? "Тут бракувало найбільше. Скажи цю відповідь ще раз, уже з підказками." : "Скажи одну з відповідей ще раз: додай причину, приклад або подробицю."}</p>
-        <fieldset className="choices-set"><legend>Яку відповідь повторити</legend>
+        {!repeating && <fieldset className="choices-set"><legend>Яку відповідь повторити</legend>
           {tasks.map((t, k) => { const n = timedMissing(session, k).length; return <label key={t.id} className="radio"><input type="radio" name="ct-which" checked={repeat === k} onChange={() => setInput(x => ({ ...x, again: k }))} /> <span>{taskName(t)}{n > 0 && <span className="muted"> · бракує: {n}</span>}</span></label>; })}
-        </fieldset>
+        </fieldset>}
         <TaskAgain key={`${task.id}-task`} task={task} />
         <Help key={task.id} task={task} spoken missing={missing} />
-        {consentBox}
+        {!repeating && consentBox}
         {problem}
         {waiting.current?.type === "FIX" && error
           ? <div className="actions"><button type="button" className="btn" onClick={() => act(waiting.current!)}>Зберегти ще раз</button></div>
-          : <SpeakTurn key={task.id} own={own} turn={AGAIN} timed={false} consent={consent} start="Сказати ще раз" onRun={() => {}} onSaid={() => act({ type: "FIX", task: repeat, aloud: true })}
+          : <SpeakTurn own={own} turn={AGAIN} timed={false} consent={consent} start="Сказати ще раз" onRun={setRepeating} onSaid={() => act({ type: "FIX", task: repeat, aloud: true })}
               aside={<button type="button" className="btn secondary" disabled={saveState === "saving"} onClick={() => act({ type: "SKIP" })}>{saveLabel("Завершити без повтору")}</button>} />}
       </>)}
       {phase === "again" && spoken && (

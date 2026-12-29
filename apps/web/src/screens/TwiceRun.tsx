@@ -277,7 +277,7 @@ export function TwiceRun({ set, mode, preview, onExit, exitLabel = "До спи�
             <button type="button" className="btn secondary" onClick={() => { setInput(x => ({ ...x, pace: false, left: null })); heading.current?.focus({ preventScroll: true }); }}>Прибрати відлік</button>
           </div>}
           <p className="visually-hidden" role="status">{pace && input.heard && (input.left ?? seconds) <= 10 ? "Лишилося десять секунд." : ""}</p>
-          <ListenOnce key={pace ? "pace" : phase} auto={pace && !input.heard && (phase === "second" || reading === 0)} src={rec.src} span={rec.span} whole={rec.whole} about={listen.scene_uk} heard={input.heard} onHeard={() => setInput(x => ({ ...x, heard: true, left: x.pace ? seconds : null }))}
+          <ListenOnce auto={pace && !input.heard && (phase === "second" || reading === 0)} src={rec.src} span={rec.span} whole={rec.whole} about={listen.scene_uk} heard={input.heard} onHeard={() => setInput(x => ({ ...x, heard: true, left: x.pace ? seconds : null }))}
             startLabel={phase === "first" ? "Почати запис" : "Слухати вдруге"} doneText={phase === "first" ? "Запис прозвучав. Допиши відповіді." : "Прозвучало вдруге. Перевір відповіді."} />
           <ol className="call-script twice-items">
             {listen.items.map((x, i) => {
