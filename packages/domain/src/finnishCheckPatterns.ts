@@ -58,7 +58,7 @@ export function patterns(kit: Kit, i: number): void {
   if (/^(pitää|täytyy|pitäisi|täytyisi|piti|kannattaa)$/.test(k.low) && some(p, cased("gen"))) { const v = t[after(i)]; if (inTo(v)) put("infinitive", "form", v!, v!, conj(verbOf(v), "inf1"), verb?.lemma ?? "pitää"); }
   if (/^(on|oli|olisi)(ko)?$/.test(k.low)) {
     const a = after(i), v = t[a + 1];
-    if (t[a] && PLEASANT.has(t[a]!.low) && near(t[a], v) && inTo(v)) put("infinitive", "form", v!, v!, conj(verbOf(v), "inf1"), t[a]!.low);
+    if (t[a] && PLEASANT.has(t[a]!.low) && near(t[a], v) && inTo(v) && !(/^(hyvä|parempi)$/.test(t[a]!.low) && t.slice(from, i).some(x => some(x, r => r.tag === "sg.nom")))) put("infinitive", "form", v!, v!, conj(verbOf(v), "inf1"), t[a]!.low);
     if (/^mahdollinen$/.test(t[a]?.low ?? "") && near(t[a], v) && plain(v)) put("on-adjective", "form", t[a]!, t[a]!, recast(t[a]!, "sg.par"), t[a]!.low);
   }
   if (verb && near(k, n)) {

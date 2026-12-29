@@ -19,11 +19,15 @@ import { clauses } from "./finnishCheckClauses.ts";
 import { context } from "./finnishCheckContext.ts";
 import { everyday } from "./finnishCheckEveryday.ts";
 import { general } from "./finnishCheckGeneral.ts";
+import { objects, wholeOrPart, PARTLY } from "./finnishCheckObjects.ts";
+import { ASKS_WIDE, wide } from "./finnishCheckWide.ts";
+import { details } from "./finnishCheckDetails.ts";
+import { early, govern } from "./finnishCheckGovern.ts";
 
 import type { CheckFinding, CheckLayer, CheckRule } from "./textCheckNotes.ts";
 
 /** The case each word asks for, wherever a rule of kind «government» may point: verbs, adjectives, kiitos and ikävä. */
-const ASKS: Readonly<Record<string, string>> = { ...Object.fromEntries(Object.entries(GOVERNS).map(([v, g]) => [v, g[1]])), ...Object.fromEntries(Object.entries(ADJECTIVE_ASKS).map(([v, g]) => [v, g[1]])),
+const ASKS: Readonly<Record<string, string>> = { ...Object.fromEntries([...PARTLY].map(v => [v, "par"])), ...ASKS_WIDE, ...Object.fromEntries(Object.entries(GOVERNS).map(([v, g]) => [v, g[1]])), ...Object.fromEntries(Object.entries(ADJECTIVE_ASKS).map(([v, g]) => [v, g[1]])),
   pitää: "ela", valittaa: "ela", leikkiä: "ade", soittaa: "all", kiitos: "ela", ikävä: "par", kotoisin: "ela", muistuttaa: "par", myöhästyä: "ela", pelata: "par", riippumatta: "ela", huolimatta: "ela", käyttää: "par", vaikuttaa: "abl", tuntua: "abl", kuulostaa: "abl", maistua: "abl", tuoksua: "abl", haista: "abl", näyttää: "abl", pyytää: "par", neuvoa: "par", kehottaa: "par", sopia: "all", uskoa: "ill", ihmetellä: "par", suositella: "par" };
 
 /** Forms people build by the general rule from a word that has its own: nothing to guess here. */
@@ -34,8 +38,11 @@ export function checkFinnish(text: string, lex: FinnishLexicon, opts: { spoken?:
   const t = tokens(text, lex), out: CheckFinding[] = [], taken: [number, number][] = [];
   const put = (rule: CheckRule, layer: CheckLayer, a: Tok, b: Tok, fix: string | null | undefined, lemma?: string, sure = true) => {
     if (fix === undefined || taken.some(([s, e]) => a.start < e && b.end > s)) return;
+    if (rule === "government" && a === b && some(a, r => r.tag === "inf1")) return;                                                // miten minun pitäisi toimia
+    if (layer === "form" && /^\s?[-–\/]\s?\p{L}/u.test(text.slice(b.end)) && !/^\s[-–]\s/.test(text.slice(b.end))) return;      // meikki- ja tuoksuosasto, taivas/helvetti
     const fragment = text.slice(a.start, b.end);
     if (fix !== null && (fix === fragment || !fix)) return;
+    if (/^\s?_{2}/.test(text.slice(b.end))) return;                                                                          // a gap to fill follows
     taken.push([a.start, b.end]);
     out.push({ rule, layer, start: a.start, end: b.end, fragment, sure: sure && fix !== null, fix, ...(lemma ? { lemma } : {}) });
   };
@@ -108,6 +115,9 @@ export function checkFinnish(text: string, lex: FinnishLexicon, opts: { spoken?:
   const later0 = (i: number) => t.slice(i + 1, seg(i)[1] + 1);
   const says = (x: Tok | undefined) => some(x, r => finite(r) && /^(sanoa|kysyä|huutaa|huudahtaa|vastata|selittää|kuiskata|todeta|ihmetellä)$/.test(r.lemma));
 
+  const kit: Kit = { t, lex, text, put, recast, phrase, turn, inCase, alone, next, seg, adverb, headIs, conj, onto, place, acts };
+  t.forEach((_, i) => early(kit, i));
+
   /* 1. words that no list has */
   t.forEach((k, i) => {
     const name = k.cap && !k.first;
@@ -151,7 +161,6 @@ export function checkFinnish(text: string, lex: FinnishLexicon, opts: { spoken?:
     put(rule, rule === "word-form" ? "form" : "spelling", k, k, like(k.text, pick.form), pick.lemma, k.cap && k.first && pick.cost > 0.3 && !pick.naive && !/^word-(length|dots)$/.test(rule) ? false : rule === "word-spelling" ? best.cost < 0.95 || (best.cost < 1.25 && k.low.length > 6 && !(rival && rival.cost < best.cost + 0.25)) : true);
   });
 
-  const kit: Kit = { t, lex, text, put, recast, phrase, turn, inCase, alone, next, seg, adverb, headIs, conj, onto, place, acts };
   t.forEach((_, i) => { context(kit, i); general(kit, i); everyday(kit, i); clauses(kit, i); patterns(kit, i); });
   t.forEach((k, i) => {
     const n = t[i + 1], p = t[i - 1], [from, to] = seg(i);
@@ -239,7 +248,7 @@ export function checkFinnish(text: string, lex: FinnishLexicon, opts: { spoken?:
       const c = next(i, true), here = near(k, n) && !quoted ? phrase(next(i)) : null, q = near(k, n) && !quoted ? phrase(c) : null, main = !CONJ.test(t[c]?.low ?? "");
       /* 6. the case a verb asks for */
       const g = GOVERNS[first.lemma];
-      if (g && q && main && t[q.b]!.low !== "loput" && !(headIs(q, SPAN) && (g[1] === "par" || /^(ennen|sitten|myöhemmin|aikaisemmin|aiemmin)$/.test(t[q.b + 1]?.low ?? ""))) && !WITH_GENITIVE.has(t[q.b + 1]?.low ?? "") && !(t[q.b + 1]?.cap && near(t[q.b], t[q.b + 1]) && !every(t[q.b + 1], r => /\.(ine|ela|ill|ade|abl|all)$/.test(r.tag))) && !/-$/.test(text.slice(0, t[q.b]!.end + 1)) && !some(t[q.b], r => r.tag === "inf1") && inCase(q, g[0]) && alone(q) && !(g[1] === "par" && headIs(q, TIME)) && !/^(kello|klo)$/.test(q.head[0]!.lemma) && !(first.clitic?.startsWith("k") && q.tags.some(x => x.endsWith("nom"))) && !(first.lemma === "nauttia" && inCase(q, "par") && /(juoma|alkoholi|ateria|lounas|kahvi|tee|vesi|viini|olut|ruoka)$/.test(q.head[0]!.lemma)) && !(first.lemma === "soittaa" && !headIs(q, PERSON)) && !(/^(vilkuttaa|hymyillä)$/.test(first.lemma) && !headIs(q, PERSON)) && !(first.lemma === "vastata" && inCase(q, "par") && !/^(kysymys|viesti|kirje|sähköposti|puhelin|tarjous|puhelu|kutsu)$/.test(q.head[0]!.lemma)) && !(q.tags.some(x => x.endsWith("nom")) && !personal && (some(k, r => r.part === "va") || t[q.b + 1] && near(t[q.b], t[q.b + 1]))) && !t.slice(from, i).some(x => some(x, r => r.tag.endsWith(`.${g[1]}`)) && !every(x, r => TIME.has(r.lemma))) && q.head.every(r => r.cls === "noun" || r.cls === "pron")
+      if (g && q && main && t[q.b]!.low !== "loput" && !(t[q.a]!.low === "joku" && !personal) && !(headIs(q, SPAN) && (g[1] === "par" || /^(ennen|sitten|myöhemmin|aikaisemmin|aiemmin)$/.test(t[q.b + 1]?.low ?? ""))) && !WITH_GENITIVE.has(t[q.b + 1]?.low ?? "") && !(t[q.b + 1]?.cap && near(t[q.b], t[q.b + 1]) && !every(t[q.b + 1], r => /\.(ine|ela|ill|ade|abl|all)$/.test(r.tag))) && !/-$/.test(text.slice(0, t[q.b]!.end + 1)) && !some(t[q.b], r => r.tag === "inf1") && inCase(q, g[0]) && alone(q) && !(g[1] === "par" && headIs(q, TIME)) && !/^(kello|klo)$/.test(q.head[0]!.lemma) && !(first.clitic?.startsWith("k") && q.tags.some(x => x.endsWith("nom"))) && !(first.lemma === "nauttia" && inCase(q, "par") && /(juoma|alkoholi|ateria|lounas|kahvi|tee|vesi|viini|olut|ruoka)$/.test(q.head[0]!.lemma)) && !(first.lemma === "soittaa" && !headIs(q, PERSON)) && !(/^(vilkuttaa|hymyillä)$/.test(first.lemma) && !headIs(q, PERSON)) && !(first.lemma === "vastata" && inCase(q, "par") && !/^(kysymys|viesti|kirje|sähköposti|puhelin|tarjous|puhelu|kutsu)$/.test(q.head[0]!.lemma)) && !(q.tags.some(x => x.endsWith("nom")) && !personal && (some(k, r => r.part === "va") || t[q.b + 1] && near(t[q.b], t[q.b + 1]))) && !t.slice(from, i).some(x => some(x, r => r.tag.endsWith(`.${g[1]}`)) && !every(x, r => TIME.has(r.lemma))) && q.head.every(r => r.cls === "noun" || r.cls === "pron")
         && !(q.tags.some(x => x.endsWith("nom")) && (t[q.a]!.cap || !personal && !subject && first.tag !== "inf1")) && !t.slice(from, to + 1).some((x, m) => m + from !== q.b && some(x, r => nominal(r) && r.tag.endsWith(g[1]) && r.cls !== "adj") && g[1] !== "par"))
         put("government", "form", t[q.a]!, t[q.b]!, turn(q, first.lemma === "vastata" && headIs(q, PERSON) ? "all" : g[1]), first.lemma);
       /* olen kiinnostunut suomen kieli: the owner stands right, the thing itself is left as in the dictionary */
@@ -265,7 +274,7 @@ export function checkFinnish(text: string, lex: FinnishLexicon, opts: { spoken?:
       const clause = t.slice(from, to + 1), must = clause.some(x => /^(pitää|täytyy|pitäisi|täytyisi|piti|täytyi|pakko|kannattaa|kannattaisi)$/.test(x.low)), denied = clause.some(x => some(x, r => r.cls === "neg"));
       if (HAS_OBJECT.has(first.lemma) && q && main && !denied && alone(q) && q.head.every(r => r.cls === "noun" && !r.poss) && (!headIs(q, TIME) || headIs(q, set("aika")) && /^(haluta|varata|saada|tarvita|tilata|perua)$/.test(first.lemma)) && !t[q.a]!.cap && !(t[q.b + 1]?.cap && near(t[q.b], t[q.b + 1]) && !every(t[q.b + 1], r => /\.(ine|ela|ill|ade|abl|all)$/.test(r.tag))) && !some(t[q.b], finite) && !/^(puoli|kello|kaikki|nolla)$/.test(q.head[0]!.lemma)) {
         const mine = first.tag === "inf1" ? !must && some([...t.slice(from, i)].reverse().find(x => some(x, finite)), r => finite(r) && /(sg1|sg2|pl1|pl2)$/.test(r.tag)) : personal || subject && t.slice(from, i).some(x => some(x, r => r.cls === "pron" && /^(hän|he|joku|kuka)$/.test(r.lemma)));
-        if (mine && !(first.tag === "inf1" && !t.slice(from, i).some(x => some(x, r => finite(r) && /(sg1|sg2|pl1|pl2)$/.test(r.tag)))) && q.tags.every(x => x === "sg.nom")) put("object", "form", t[q.a]!, t[q.b]!, turn(q, headIs(q, MASS) && !headIs(q, set("aika")) ? "par" : "gen"), q.head[0]!.lemma);
+        if (mine && !(first.tag === "inf1" && !t.slice(from, i).some(x => some(x, r => finite(r) && /(sg1|sg2|pl1|pl2)$/.test(r.tag)))) && q.tags.every(x => x === "sg.nom")) put("object", "form", t[q.a]!, t[q.b]!, turn(q, wholeOrPart(first.lemma, q.head[0]!.lemma, q.a < q.b)), q.head[0]!.lemma);
         if (first.tag === "inf1" && must && q.tags.every(x => x === "sg.gen")) put("object-must", "form", t[q.a]!, t[q.b]!, turn(q, headIs(q, MASS) ? "par" : "nom"), q.head[0]!.lemma);
       }
       /* 9. perfect: olen asui, olemme tehnyt, viime vuonna olen käynyt */
@@ -289,7 +298,7 @@ export function checkFinnish(text: string, lex: FinnishLexicon, opts: { spoken?:
     if (count && near(k, n) && !n!.cap && every(n, r => noun(r) && /nom$|pl\.par$|sg\.gen$/.test(r.tag) && !r.poss) && !some(n, r => r.tag === "sg.gen" && (digits || near(n, t[i + 2]) && some(t[i + 2], nominal))) && !(p && /^(klo|numero|kello|linja|bussi|luokka|sivu|vuosi|huone|talo|raitiovaunu|juna)/.test(p.low)) && !/^(artikla|kohta|luku|momentti|pykälä|kerros|kappale|luokka|kello|nolla)$/.test(n!.r[0]!.lemma)) put("quantity", "form", n!, n!, recast(n!, "sg.par"), k.low);
     if (every(k, r => MEASURE.has(r.lemma)) && near(k, n) && !(p && !near(p, k))) { const q = phrase(i + 1); if (q && inCase(q, "nom") && q.head.every(r => r.cls === "noun" && !r.poss && !MEASURE.has(r.lemma)) && !(some(k, r => r.tag === "sg.nom") && !(p && some(p, r => r.cls === "num")))) put("quantity", "form", t[q.a]!, t[q.b]!, turn(q, "par"), k.r[0]!.lemma); }
     if ((/^(paljon|vähän|enemmän|vähemmän|liikaa|tarpeeksi|monta|pari)$/.test(k.low) && near(k, n) && every(n, r => noun(r) && /nom$/.test(r.tag) && !r.poss && !r.lemma.endsWith("inen") && !lex.names.has(r.lemma)) && !some(n, r => r.type === 16) && !(some(n, r => r.cls === "adj") && !some(n, r => r.cls === "noun")) && !(p && /^(kuinka|miten)$/.test(p.low))) || k.low === "monta" && near(k, n) && every(n, r => noun(r) && r.tag === "pl.par")) { const r = n!.r[0]!; put(/^(monta|pari)$/.test(k.low) ? "quantity" : "much", "form", n!, n!, recast(n!, /^(monta|pari)$/.test(k.low) || MASS.has(r.lemma) || /(us|ys|nta|ntä|minen)$/.test(r.lemma) && r.tag.startsWith("sg") ? "sg.par" : "pl.par"), k.low); }
-    if (every(k, r => r.tag === "sg.par" && noun(r)) && p && (/^\d+$/.test(p.text) && Number(p.text) < 1900 || every(p, r => r.cls === "num" && r.tag === "sg.nom")) && near(p, k) && near(k, n) && every(n, r => finite(r) && /pl3$/.test(r.tag)) && !(near(t[i - 2], p) && some(t[i - 2], nominal))) put("number-verb", "form", n!, n!, conj(n!.r[0]!.lemma, n!.r[0]!.tag.replace("pl3", "sg3")), n!.r[0]!.lemma);
+    if (every(k, r => r.tag === "sg.par" && noun(r)) && p && (/^\d+$/.test(p.text) && Number(p.text) < 1900 || every(p, r => r.cls === "num" && r.tag === "sg.nom")) && near(p, k) && near(k, n) && every(n, r => finite(r) && /pl3$/.test(r.tag)) && !(near(t[i - 2], p) && (some(t[i - 2], nominal) || /^(ja|sekä|tai)$/.test(t[i - 2]!.low)))) put("number-verb", "form", n!, n!, conj(n!.r[0]!.lemma, n!.r[0]!.tag.replace("pl3", "sg3")), n!.r[0]!.lemma);
     /* monet nuori, tämä kengät */
     if (near(k, n) && every(n, r => noun(r) || adjective(r)) && (some(n, noun) || near(n, t[i + 2]) && some(t[i + 2], finite)) && !n!.cap) {
       const nn = n!.r[0]!;
@@ -366,14 +375,17 @@ export function checkFinnish(text: string, lex: FinnishLexicon, opts: { spoken?:
     if (/^(jota|jonka)$/.test(k.low) && p && /,/.test(k.gap) && near(k, n) && some(n, r => finite(r) && r.cls === "verb") && told && told !== (k.low === "jota" ? "par" : "gen") && !/^(gen|par)$/.test(told)) put("relative", "form", k, k, lex.inflect("joka", `sg.${told}`)[0], n!.r[0]!.lemma);
     if (k.low === "kuka" && p && /,/.test(k.gap) && some(p, r => noun(r)) && near(k, n) && some(n, finite) && !some(n, r => r.lemma === "tietää") && !t.slice(seg(i - 1)[0], i).some(x => some(x, finite)) && !t.slice(Math.max(0, i - 8), i).some(x => some(x, r => /^(tietää|kysyä|muistaa|kertoa|nähdä|sanoa|miettiä|selvittää|arvata)$/.test(r.lemma)))) put("relative", "form", k, k, "joka", "kuka");
     const clause = CLAUSE_WORD.has(k.low) || RELATIVE.has(k.low) || k.low === "joka" && !some(n, r => noun(r) || r.cls === "adj" || r.cls === "num" || r.lemma === "toinen" || r.lemma === "ainoa"), before = p ? t.slice(seg(i - 1)[0], i) : [], rest = t.slice(i + 1, to + 1);
-    if (clause && !(k.low === "että" && before.some(x => x.low === "sekä" || x.low === "niin")) && p && near(p, k) && !STOP_BEFORE_CLAUSE.has(p.low) && before.some(x => some(x, finite)) && rest.some(x => some(x, finite)) && !(RELATIVE.has(k.low) && some(p, r => /^(verb|word)$/.test(r.cls)) && !some(p, nominal))) put("comma", "spelling", p, k, `${p.text}, ${k.text}`, k.low);
+    if (clause && !/^(ja|tai|sekä|vai)$/.test(p?.low ?? "") && !(k.low === "että" && before.some(x => x.low === "sekä" || x.low === "niin")) && p && near(p, k) && !STOP_BEFORE_CLAUSE.has(p.low) && before.some(x => some(x, finite)) && rest.some(x => some(x, finite)) && !(RELATIVE.has(k.low) && some(p, r => /^(verb|word)$/.test(r.cls)) && !some(p, nominal))) put("comma", "spelling", p, k, `${p.text}, ${k.text}`, k.low);
     if (ASKING.has(k.low) && p && near(p, k) && every(p, r => /^(tietää|kertoa|kysyä|ymmärtää|muistaa|miettiä|sanoa|selvittää)$/.test(r.lemma)) && !/^(mitä|kuka|mikä)$/.test(k.low) && some(n, finite)) put("comma", "spelling", p, k, `${p.text}, ${k.text}`, k.low);
     if (k.low === "kun" && p && near(p, k) && every(p, r => r.type === 16 && r.tag.startsWith("sg")) && (ends(n) || !rest.some(x => some(x, finite)))) put("kuin", "spelling", k, k, "kuin");
     if (k.low === "kuin" && k.first && some(n, r => nominal(r) || finite(r)) && rest.some(x => some(x, finite))) put("kun", "spelling", k, k, like(k.text, "kun"));
     if (near(k, n) && k.low === n!.low && !some(k, r => r.cls === "num") && !/^(hip|hei|ha|hyvin|niin|se|ne|ollut|hei|moi|kyllä|joo|ei|todella|tosi|oli|on|kiitos|\d+)$/.test(k.low)) put("repeat", "spelling", k, n!, k.text, k.low);
     /* 19. a place with the other family of endings */
-    if (every(k, r => /^sg\.ine$/.test(r.tag) && ONLY_ONTO.has(r.lemma)) || every(k, r => OUTER_TOWNS.has(r.lemma) && /^sg\.(ine|ill)$/.test(r.tag))) put(/ill$/.test(k.r[0]!.tag) ? "where-to" : "where", "form", k, k, recast(k, /ill$/.test(k.r[0]!.tag) ? "sg.all" : "sg.ade"), k.r[0]!.lemma);
+    if (every(k, r => /^sg\.ine$/.test(r.tag) && ONLY_ONTO.has(r.lemma)) || every(k, r => OUTER_TOWNS.has(r.lemma) && /^sg\.(ine|ill)$/.test(r.tag))) { const to_ = /ill$/.test(k.r[0]!.tag) || t.slice(from, i).some(x => some(x, r => /^(viedä|tuoda|mennä|lähteä|saapua|ajaa)$/.test(r.lemma) && r.cls === "verb") && every(x, verbish)); put(to_ ? "where-to" : "where", "form", k, k, recast(k, to_ ? "sg.all" : "sg.ade"), k.r[0]!.lemma); }
   });
+  t.forEach((_, i) => { objects(kit, i); wide(kit, i); govern(kit, i); details(kit, i); });
+  /* where one speaks (mä oon, sun), «lapset menee» is speech too, not a mistake */
+  if (out.some(f => f.rule === "spoken")) for (const f of out) if (f.rule === "person" && f.fix && lex.readCommon(f.fragment).some(r => /sg3$/.test(r.tag)) && lex.readCommon(f.fix).some(r => /pl3$/.test(r.tag))) { f.rule = "spoken"; f.layer = "tone"; }
   const shown = opts.spoken ? out.filter(f => !["spoken", "possessive", "comma", "capital", "small-letter", "sentence-start", "compound", "split"].includes(f.rule)) : out;
   for (const f of shown) {
     const want = f.rule === "government" ? ASKS[f.lemma ?? ""] : undefined, last = /[A-Za-zÀ-ž]+$/.exec(f.fix ?? "")?.[0];

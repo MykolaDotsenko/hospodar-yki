@@ -82,6 +82,12 @@ on:
       - assets/audio/human/muhonen-viljelija/**
       - assets/audio/human/hartikainen-mansikkatila/**
       - assets/audio/human/saavutettava-opetus/**
+      - assets/audio/human/opiskelijan-nakokulma/**
+      - assets/audio/human/kieli-opetuksessa/**
+      - assets/audio/human/opiskelu-ennen-ja-nyt/**
+      - assets/audio/human/siivousfirma/**
+      - assets/audio/human/suomea-ammattiin/**
+      - assets/audio/human/synagoga-vierailu/**
       - learning/exercises/b1/audio-long/human-talk-v1.json
       - assets/audio/human/nopea-puhe/**
       - assets/audio/human/asenne/**
@@ -182,6 +188,12 @@ on:
       - assets/audio/human/muhonen-viljelija/**
       - assets/audio/human/hartikainen-mansikkatila/**
       - assets/audio/human/saavutettava-opetus/**
+      - assets/audio/human/opiskelijan-nakokulma/**
+      - assets/audio/human/kieli-opetuksessa/**
+      - assets/audio/human/opiskelu-ennen-ja-nyt/**
+      - assets/audio/human/siivousfirma/**
+      - assets/audio/human/suomea-ammattiin/**
+      - assets/audio/human/synagoga-vierailu/**
       - learning/exercises/b1/audio-long/human-talk-v1.json
       - assets/audio/human/nopea-puhe/**
       - assets/audio/human/asenne/**

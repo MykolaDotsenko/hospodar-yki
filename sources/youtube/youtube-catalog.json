@@ -7872,9 +7872,837 @@
         "round": "2026-12-27-elava",
         "content_hash": "sha256:87c305697f0283390967e89ff22454289f8f89dcff57c4f3c08f5b13c12d68c4"
       }
+    },
+    {
+      "id": "yt-r16-gyjg9SBoJOM",
+      "provider": "youtube",
+      "youtube_video_id": "gyjg9SBoJOM",
+      "watch_url": "https://www.youtube.com/watch?v=gyjg9SBoJOM",
+      "creator": "Tredun hankkeet",
+      "title": "Hätätilanteessa toimiminen",
+      "publication_date": null,
+      "cefr_estimate": "B1 (editorial task estimate, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "health",
+        "work"
+      ],
+      "product_fit_score_100": 80,
+      "why_useful": "The publisher says that the video teaches the first steps in an emergency at a building site and suits other work too. Title and channel checked with YouTube oEmbed; nobody has watched it here, voices and subtitles not checked.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r16-gyjg9SBoJOM-draft-1",
+          "prompt_fi": "Katso video kerran. Mitä hätätilanteessa tehdään ensin ja mitä sen jälkeen? Kirjoita kolme ohjetta järjestyksessä. Mainitse vain kuulemasi tai näkemäsi ohjeet.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": "The publisher lists the material as CC BY-SA 4.0 on aoe.fi/#/materiaali/4984; the YouTube copy is linked only.",
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:453dc911518e5bf96400c7dadda504395791cd1355889ad8caa26df77ddd2475"
+      }
+    },
+    {
+      "id": "yt-r16-Em4B1hpALZM",
+      "provider": "youtube",
+      "youtube_video_id": "Em4B1hpALZM",
+      "watch_url": "https://www.youtube.com/watch?v=Em4B1hpALZM",
+      "creator": "Tredun hankkeet",
+      "title": "Elvytys ja defibrillaattorin käyttö",
+      "publication_date": null,
+      "cefr_estimate": "B1+ (editorial task estimate, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "health"
+      ],
+      "product_fit_score_100": 80,
+      "why_useful": "The publisher says that the video teaches resuscitation and the use of a defibrillator. Title and channel checked with YouTube oEmbed; nobody has watched it here, voices and subtitles not checked.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r16-Em4B1hpALZM-draft-1",
+          "prompt_fi": "Katso video kerran. Milloin ihminen tarvitsee elvytystä, ja mitä auttaja tekee? Kirjoita kaksi tai kolme lausetta. Mainitse vain kuulemasi tai näkemäsi asiat.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": "The publisher lists the material as CC BY-SA 4.0 on aoe.fi/#/materiaali/4984; the YouTube copy is linked only.",
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:a8b268a3b02b3513aa452e6e9d38b96d9e9c1d3f65712df720feb6f14dc0e769"
+      }
+    },
+    {
+      "id": "yt-r16-L7G8q0H-BPA",
+      "provider": "youtube",
+      "youtube_video_id": "L7G8q0H-BPA",
+      "watch_url": "https://www.youtube.com/watch?v=L7G8q0H-BPA",
+      "creator": "Etelä-Savon Ammattiopisto",
+      "title": "Syödään hyvin - Ateria ikääntyneelle",
+      "publication_date": null,
+      "cefr_estimate": "B1 (editorial task estimate, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "health",
+        "food"
+      ],
+      "product_fit_score_100": 80,
+      "why_useful": "A teaching video for care workers about a good meal for an older person. Title and channel checked with YouTube oEmbed; nobody has watched it here, voices and subtitles not checked.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r16-L7G8q0H-BPA-draft-1",
+          "prompt_fi": "Katso video kerran. Millainen on hyvä ateria ikääntyneelle ihmiselle? Kirjoita kaksi asiaa ruoasta tai ruokailusta. Mainitse vain kuulemasi tai näkemäsi asiat.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": "The publisher lists the material as CC BY 4.0 on aoe.fi/#/materiaali/5395; the YouTube copy is linked only.",
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:96055838510d89792cf20244306cc1094966eeeac9f927f284caa3232f8c4fce"
+      }
+    },
+    {
+      "id": "yt-r16-l_6x7Xx00os",
+      "provider": "youtube",
+      "youtube_video_id": "l_6x7Xx00os",
+      "watch_url": "https://www.youtube.com/watch?v=l_6x7Xx00os",
+      "creator": "Etelä-Savon Ammattiopisto",
+      "title": "Muistioireisin asiakkaan kohtaaminen",
+      "publication_date": null,
+      "cefr_estimate": "B1+ (editorial task estimate, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "health",
+        "interaction",
+        "family"
+      ],
+      "product_fit_score_100": 80,
+      "why_useful": "A teaching video for care workers about meeting a person who has trouble with memory. Title and channel checked with YouTube oEmbed; nobody has watched it here, voices and subtitles not checked.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r16-l_6x7Xx00os-draft-1",
+          "prompt_fi": "Katso video kerran. Miten muistioireisen ihmisen kanssa kannattaa toimia tai puhua? Kirjoita kaksi neuvoa. Mainitse vain kuulemasi tai näkemäsi asiat.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": "The publisher lists the material as CC BY 4.0 on aoe.fi/#/materiaali/5395; the YouTube copy is linked only.",
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:2e6d10bf7b10452b400cfdee4c0f2f19f29bf699101dbb12412885f6448722af"
+      }
+    },
+    {
+      "id": "yt-r16-bD475bGHp1o",
+      "provider": "youtube",
+      "youtube_video_id": "bD475bGHp1o",
+      "watch_url": "https://www.youtube.com/watch?v=bD475bGHp1o",
+      "creator": "Kanneljärven Opisto",
+      "title": "Liikkumisen ohjaaminen",
+      "publication_date": null,
+      "cefr_estimate": "B1+ (editorial task estimate, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "health",
+        "hobbies"
+      ],
+      "product_fit_score_100": 80,
+      "why_useful": "A folk high school video about guiding people to move; fits the YKI theme of health and well-being. Title and channel checked with YouTube oEmbed; nobody has watched it here, voices and subtitles not checked.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r16-bD475bGHp1o-draft-1",
+          "prompt_fi": "Katso video kerran. Mitä ohjaajan kannattaa ottaa huomioon, kun hän ohjaa liikuntaa? Kirjoita kaksi asiaa. Mainitse vain kuulemasi tai näkemäsi asiat.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": "No open licence found; linked only.",
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:8439e12b73caeac8c9a2634eefd033e60ccb24b72ae97b92cd2dbc52704275f4"
+      }
+    },
+    {
+      "id": "yt-r16-tcoLyVFD8do",
+      "provider": "youtube",
+      "youtube_video_id": "tcoLyVFD8do",
+      "watch_url": "https://www.youtube.com/watch?v=tcoLyVFD8do",
+      "creator": "Tredun hankkeet",
+      "title": "Rakennettujen ympäristöjen esteettömyys ja saavutettavuus",
+      "publication_date": null,
+      "cefr_estimate": "B2.1 (editorial task estimate, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "housing",
+        "society"
+      ],
+      "product_fit_score_100": 80,
+      "why_useful": "The publisher says that the video tells how buildings can suit everybody, also people whose senses work differently. Title and channel checked with YouTube oEmbed; nobody has watched it here, voices and subtitles not checked.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r16-tcoLyVFD8do-draft-1",
+          "prompt_fi": "Kuuntele video kerran. Mikä tekee rakennuksesta sellaisen, että kaikki voivat käyttää sitä helposti? Kirjoita kaksi esimerkkiä ja kerro, kenelle niistä on apua. Mainitse vain kuulemasi tai näkemäsi asiat.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": "The publisher lists the material as CC BY-SA 4.0 on aoe.fi/#/materiaali/4983; the YouTube copy is linked only.",
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:079041eb57331b1cbc0cd06a155eb66b1d4e9fb765da9a809c330d0fb07ea4cb"
+      }
+    },
+    {
+      "id": "yt-r16-cpDqsi0o0Y4",
+      "provider": "youtube",
+      "youtube_video_id": "cpDqsi0o0Y4",
+      "watch_url": "https://www.youtube.com/watch?v=cpDqsi0o0Y4",
+      "creator": "Paasikivi-seura",
+      "title": "Suomi ja NATO",
+      "publication_date": null,
+      "cefr_estimate": "B2.1 (editorial task estimate, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "society"
+      ],
+      "product_fit_score_100": 80,
+      "why_useful": "The publisher says that a journalist interviews a former president, a former prime minister and a researcher; captions in three languages can be chosen. Title and channel checked with YouTube oEmbed; nobody has watched it here, voices and subtitles not checked.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r16-cpDqsi0o0Y4-draft-1",
+          "prompt_fi": "Kuuntele haastattelu tai sen alkuosa kerran. Kirjoita kaksi asiaa, jotka Suomesta ja Natosta sanotaan, ja kerro, kuka ne sanoo. Mainitse vain kuulemasi asiat.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": "The publisher lists the material as CC BY 4.0 on aoe.fi/#/materiaali/5572; the YouTube copy is linked only.",
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:7a8032d0f01e5b28b5397f9549f84e0031696be99bca17a8dd3701a8bbd3e4cf"
+      }
+    },
+    {
+      "id": "yt-r16-lPbChi-vnCY",
+      "provider": "youtube",
+      "youtube_video_id": "lPbChi-vnCY",
+      "watch_url": "https://www.youtube.com/watch?v=lPbChi-vnCY",
+      "creator": "Paasikivi-seura",
+      "title": "Suomen EU-jäsenyys",
+      "publication_date": null,
+      "cefr_estimate": "B2.1 (editorial task estimate, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "society"
+      ],
+      "product_fit_score_100": 80,
+      "why_useful": "The publisher says that a journalist interviews people who worked in politics about Finland and the European Union; captions in three languages can be chosen. Title and channel checked with YouTube oEmbed; nobody has watched it here, voices and subtitles not checked.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r16-lPbChi-vnCY-draft-1",
+          "prompt_fi": "Kuuntele haastattelu tai sen alkuosa kerran. Mitä Suomen EU-jäsenyydestä sanotaan, esimerkiksi sen syistä tai vaikutuksista? Kirjoita kaksi asiaa. Mainitse vain kuulemasi asiat.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": "The publisher lists the material as CC BY 4.0 on aoe.fi/#/materiaali/5572; the YouTube copy is linked only.",
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:e2940ccf9ca9ccb516764e24a00fc61a84edd63e4821450a25262542b340aaf6"
+      }
+    },
+    {
+      "id": "yt-r16-CnAWCuLbIz0",
+      "provider": "youtube",
+      "youtube_video_id": "CnAWCuLbIz0",
+      "watch_url": "https://www.youtube.com/watch?v=CnAWCuLbIz0",
+      "creator": "Paasikivi-seura",
+      "title": "Mitä on diplomatia?",
+      "publication_date": null,
+      "cefr_estimate": "B2.1 (editorial task estimate, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "society",
+        "work"
+      ],
+      "product_fit_score_100": 80,
+      "why_useful": "The publisher says that a politician and an official of the ministry for foreign affairs are interviewed; captions in three languages can be chosen. Title and channel checked with YouTube oEmbed; nobody has watched it here, voices and subtitles not checked.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r16-CnAWCuLbIz0-draft-1",
+          "prompt_fi": "Kuuntele haastattelu kerran. Mitä diplomatiasta tai diplomaatin työstä kerrotaan? Kirjoita kolme asiaa. Mainitse vain kuulemasi asiat.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": "The publisher lists the material as CC BY 4.0 on aoe.fi/#/materiaali/5572; the YouTube copy is linked only.",
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:cfe2af46d7c5235eb512416c29f443501d902e3e869670a87eb93d0002b595cb"
+      }
+    },
+    {
+      "id": "yt-r16-l7tQXT9Ib-c",
+      "provider": "youtube",
+      "youtube_video_id": "l7tQXT9Ib-c",
+      "watch_url": "https://www.youtube.com/watch?v=l7tQXT9Ib-c",
+      "creator": "Katariina Väisänen REDU",
+      "title": "Kaksivaiheinen tunnistautuminen",
+      "publication_date": null,
+      "cefr_estimate": "B1+ (editorial task estimate, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "services",
+        "digital"
+      ],
+      "product_fit_score_100": 80,
+      "why_useful": "The publisher says that the video tells a student step by step how to turn on a second confirmation on the phone. Title and channel checked with YouTube oEmbed; nobody has watched it here, voices and subtitles not checked.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r16-l7tQXT9Ib-c-draft-1",
+          "prompt_fi": "Katso video kerran. Mitä käyttäjän pitää tehdä? Kirjoita kolme vaihetta järjestyksessä. Mainitse vain kuulemasi tai näkemäsi vaiheet.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": "The publisher lists the material as CC BY-SA 4.0 on aoe.fi/#/materiaali/2519; the YouTube copy is linked only.",
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:596d114e97a1d61b7f440a82787ef5bfac8fa0fb8e06e989dd6583ede5328016"
+      }
+    },
+    {
+      "id": "yt-r16-4QqUrdWtfFg",
+      "provider": "youtube",
+      "youtube_video_id": "4QqUrdWtfFg",
+      "watch_url": "https://www.youtube.com/watch?v=4QqUrdWtfFg",
+      "creator": "Helsingin kasvatus ja koulutus",
+      "title": "Tietolähteen luotettavuus",
+      "publication_date": null,
+      "cefr_estimate": "B1+ (editorial task estimate, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "society",
+        "media"
+      ],
+      "product_fit_score_100": 80,
+      "why_useful": "A video of a course for upper secondary students about judging whether a source can be trusted. Title and channel checked with YouTube oEmbed; nobody has watched it here, voices and subtitles not checked.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r16-4QqUrdWtfFg-draft-1",
+          "prompt_fi": "Kuuntele video kerran. Mistä voi päätellä, onko tieto luotettavaa? Kirjoita kaksi keinoa. Mainitse vain kuulemasi asiat.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": "The publisher lists the material as CC BY-SA 4.0 on aoe.fi/#/materiaali/2284; the YouTube copy is linked only.",
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:e00288e0ee91777fd96b2cb5dd33e7017ba65ade51eedbaf87da51398e3cbbc2"
+      }
+    },
+    {
+      "id": "yt-r16-9jUWE4Mkt5Q",
+      "provider": "youtube",
+      "youtube_video_id": "9jUWE4Mkt5Q",
+      "watch_url": "https://www.youtube.com/watch?v=9jUWE4Mkt5Q",
+      "creator": "TTS Koulutusvideot",
+      "title": "Stihl pensasleikkuri",
+      "publication_date": null,
+      "cefr_estimate": "B1+ (editorial task estimate, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "housing",
+        "work"
+      ],
+      "product_fit_score_100": 80,
+      "why_useful": "A training institute shows how a hedge trimmer is used: instructions of the kind one hears in yard work. Title and channel checked with YouTube oEmbed; nobody has watched it here, voices and subtitles not checked.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r16-9jUWE4Mkt5Q-draft-1",
+          "prompt_fi": "Katso video kerran. Mitä pitää tehdä ennen laitteen käyttöä ja mitä työn aikana? Kirjoita kaksi ohjetta. Mainitse vain kuulemasi tai näkemäsi asiat.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": "No open licence found; linked only.",
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:c27f431c6d9df3bc4a8b1950d8fbcc056e1ceecfff6daf8ad52b527f4a7bd54f"
+      }
+    },
+    {
+      "id": "yt-r16-mAqO4Ymr2y0",
+      "provider": "youtube",
+      "youtube_video_id": "mAqO4Ymr2y0",
+      "watch_url": "https://www.youtube.com/watch?v=mAqO4Ymr2y0",
+      "creator": "HAMK Mustiala",
+      "title": "Virtuaaliretki Mustialan navettaan",
+      "publication_date": null,
+      "cefr_estimate": "B1 (editorial task estimate, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "travel",
+        "environment",
+        "work"
+      ],
+      "product_fit_score_100": 80,
+      "why_useful": "A virtual visit to a cow house of a school for farmers; practises following a guide. Title and channel checked with YouTube oEmbed; nobody has watched it here, voices and subtitles not checked.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r16-mAqO4Ymr2y0-draft-1",
+          "prompt_fi": "Katso video kerran. Mitä vierailija näkee navetassa? Kirjoita kolme asiaa siinä järjestyksessä, jossa ne näkyvät videolla. Mainitse vain kuulemasi tai näkemäsi asiat.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": "No open licence found; linked only.",
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:702a2f663c55c7e977bb8bbb6b76e95bbe952745798b5556a850b4773a38f561"
+      }
+    },
+    {
+      "id": "yt-r16-xRl3IdRbH6U",
+      "provider": "youtube",
+      "youtube_video_id": "xRl3IdRbH6U",
+      "watch_url": "https://www.youtube.com/watch?v=xRl3IdRbH6U",
+      "creator": "Kouvolan Ammattiopisto, EduKo",
+      "title": "Selkeästi maahanmuuttajalle: yhteinen kieli työpaikalla",
+      "publication_date": null,
+      "cefr_estimate": "B1 (editorial task estimate, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "work",
+        "language"
+      ],
+      "product_fit_score_100": 80,
+      "why_useful": "The publisher says that the video tells people who guide newcomers at work how to use easy Finnish. Title and channel checked with YouTube oEmbed; nobody has watched it here, voices and subtitles not checked.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r16-xRl3IdRbH6U-draft-1",
+          "prompt_fi": "Katso video kerran. Miten työpaikalla voi puhua niin, että kaikki ymmärtävät? Kirjoita kaksi neuvoa. Mainitse vain kuulemasi tai näkemäsi asiat.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": "The publisher lists the material as CC BY 4.0 on aoe.fi/#/materiaali/5936; the YouTube copy is linked only.",
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:931a80186f49363e974f8d0f25025672ebc17d6a075e06f7e9f6d3641b175449"
+      }
+    },
+    {
+      "id": "yt-r16-wIdoej9_lUQ",
+      "provider": "youtube",
+      "youtube_video_id": "wIdoej9_lUQ",
+      "watch_url": "https://www.youtube.com/watch?v=wIdoej9_lUQ",
+      "creator": "Kouvolan Ammattiopisto, EduKo",
+      "title": "Kielitaitotasot käytännössä",
+      "publication_date": null,
+      "cefr_estimate": "B1+ (editorial task estimate, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "language",
+        "study",
+        "work"
+      ],
+      "product_fit_score_100": 80,
+      "why_useful": "The publisher says that the video tells teachers and people who guide newcomers what the levels of language skill mean. Title and channel checked with YouTube oEmbed; nobody has watched it here, voices and subtitles not checked.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r16-wIdoej9_lUQ-draft-1",
+          "prompt_fi": "Kuuntele video kerran. Mitä ihminen osaa eri tasoilla? Valitse kaksi tasoa ja kirjoita kummastakin yksi asia. Mainitse vain kuulemasi asiat.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": "The publisher lists the material as CC BY 4.0 on aoe.fi/#/materiaali/5936; the YouTube copy is linked only.",
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:91d6beba6926c751ab3533815b9934052ae0453f1a04934d3aba391deb653124"
+      }
+    },
+    {
+      "id": "yt-r16-ppAH2BcHERQ",
+      "provider": "youtube",
+      "youtube_video_id": "ppAH2BcHERQ",
+      "watch_url": "https://www.youtube.com/watch?v=ppAH2BcHERQ",
+      "creator": "Sedu Aladin",
+      "title": "Mittojen otto vaatteiden valmistuksessa",
+      "publication_date": null,
+      "cefr_estimate": "B1 (editorial task estimate, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "services",
+        "work"
+      ],
+      "product_fit_score_100": 80,
+      "why_useful": "A vocational school shows how measurements are taken for clothes; words for the body and clothes at a tailor. Title and channel checked with YouTube oEmbed; nobody has watched it here, voices and subtitles not checked.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r16-ppAH2BcHERQ-draft-1",
+          "prompt_fi": "Katso video kerran. Mistä kohdista mitat otetaan? Kirjoita kolme kohtaa järjestyksessä. Mainitse vain kuulemasi tai näkemäsi asiat.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": "No open licence found; linked only.",
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:4d0b897e62c64f21162030e0759e9cca6359b0a3eec140f5373016165c1bf315"
+      }
+    },
+    {
+      "id": "yt-r16-tFPsTr9HtW4",
+      "provider": "youtube",
+      "youtube_video_id": "tFPsTr9HtW4",
+      "watch_url": "https://www.youtube.com/watch?v=tFPsTr9HtW4",
+      "creator": "Elina Johansson",
+      "title": "Katsomustietoinen työote",
+      "publication_date": null,
+      "cefr_estimate": "B2.1 (editorial task estimate, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "culture",
+        "work"
+      ],
+      "product_fit_score_100": 80,
+      "why_useful": "The publisher says that a lecturer tells how beliefs and views of life can be taken into account in one's own work. Title and channel checked with YouTube oEmbed; nobody has watched it here, voices and subtitles not checked.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r16-tFPsTr9HtW4-draft-1",
+          "prompt_fi": "Kuuntele video tai sen alkuosa kerran. Miten erilaiset katsomukset voi ottaa työssä huomioon? Kirjoita kaksi asiaa. Mainitse vain kuulemasi asiat.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": "The publisher lists the material as CC BY-SA 4.0 on aoe.fi/#/materiaali/4614; the YouTube copy is linked only.",
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:08729d322c459fda64d2057945a3cf0d5d39bb5ff44088c405b113dc658080ed"
+      }
+    },
+    {
+      "id": "yt-r16-1p3MUt2fzLM",
+      "provider": "youtube",
+      "youtube_video_id": "1p3MUt2fzLM",
+      "watch_url": "https://www.youtube.com/watch?v=1p3MUt2fzLM",
+      "creator": "LUMATIKKA",
+      "title": "Oma talous ja matematiikka",
+      "publication_date": null,
+      "cefr_estimate": "B2.1 (editorial task estimate, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "services",
+        "money"
+      ],
+      "product_fit_score_100": 80,
+      "why_useful": "Part of a collection for teachers that shows where mathematics is met in everyday life; this video is about one's own money. Title and channel checked with YouTube oEmbed; nobody has watched it here, voices and subtitles not checked.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r16-1p3MUt2fzLM-draft-1",
+          "prompt_fi": "Kuuntele video kerran. Missä raha-asioissa laskemisesta on hyötyä? Kirjoita kaksi tilannetta. Mainitse vain kuulemasi asiat.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": "The publisher lists the material as CC BY-SA 4.0 on aoe.fi/#/materiaali/2458; the YouTube copy is linked only.",
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:dfb6f577037490b42e87a6c0e91ee21db629c81fd7c02dbc0ef07518c6434457"
+      }
     }
   ],
-  "last_curated_update": "2026-12-27",
+  "last_curated_update": "2026-12-29",
   "priority_note_round2": "Practical multi-speaker A2-B1 audio-only dialogues, YKI email self-production, Finnish Flow two-person conversations and natural Puhekieli take precedence over passive long grammar videos. Guide YKI 2026 not authoritative 2027 format.",
   "round3_update": "8 added with publisher watch-page URLs; six/seven are publisher described A1-A2 slow scenario stories best used as bridging material, not substitute for B1+ naturally spoken exam prep. One authentic Kielibuusti working-life interview. All remain pending playback and S2 verification.",
   "round4_update": "Quality-gated +6 video URLs (44 total). B1/B2 explicit listening, 2 independent productive YKI-style lessons, native workplace coffee phrases, natural-speed KatChats and two news discussion examples; no generic A1/A2 video dumps. All checked against 38 unique previous IDs, no duplicate.",
@@ -7894,5 +8722,6 @@
   "round12_update": "20.12.2026 media round 4 (round 12 of this catalog): six link-only videos found by web search for housing, family, society and environment (Takuusäätiö rental housing in Finnish, Espoo child-health-clinic visit, Kuopio daycare meals, two Ministry of Justice plain-language voting videos, an educational everyman's-rights video). Title and channel of each confirmed by YouTube oEmbed; nothing watched, no chapters or captions read; each became one ungraded mission. The Mari Nikonen interview's channel name was corrected to the one oEmbed returns.",
   "round13_update": "20.12.2026 (round 13, PR #215): four new link-only practical videos, title/channel checked by oEmbed; one creator-described chapter segment; playback, voice source and captions not verified.",
   "round14_update": "23.12.2026 (round 14): two link-only videos of the Omnia course (aoe.fi 2525); title/channel checked by oEmbed; parts of one video follow the publisher's own question points. The six videos of the restaurant scenes are linked from learning/exercises/b1/listening/video-scenes-v1.json.",
-  "round15_update": "27.12.2026 (round 15): fourteen link-only videos where people talk about their own work and life: four entrepreneurs, an adult who changed profession, multilingual workplaces, a city as an employer, a care home, a daycare group, forest products, grazing, meals, lifting at work. Twelve belong to materials published on aoe.fi. Title and channel of each confirmed by YouTube oEmbed; nothing watched, no chapters or captions read; each became one ungraded mission."
+  "round15_update": "27.12.2026 (round 15): fourteen link-only videos where people talk about their own work and life: four entrepreneurs, an adult who changed profession, multilingual workplaces, a city as an employer, a care home, a daycare group, forest products, grazing, meals, lifting at work. Twelve belong to materials published on aoe.fi. Title and channel of each confirmed by YouTube oEmbed; nothing watched, no chapters or captions read; each became one ungraded mission.",
+  "round16_update": "29.12.2026 (round 16): eighteen link-only videos: an emergency, a defibrillator, a meal for an older person, talking with a person who forgets, guiding exercise, buildings that suit everybody, three interviews about foreign policy, a second confirmation at login, trusting a source, a hedge trimmer, a visit to a cow house, easy Finnish at work, levels of language skill, taking measurements, beliefs at work, own money. Fourteen belong to materials published on aoe.fi. Title and channel of each confirmed by YouTube oEmbed; nothing watched, no chapters or captions read; each became one ungraded mission."
 }

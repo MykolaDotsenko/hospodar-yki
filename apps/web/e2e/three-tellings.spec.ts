@@ -84,10 +84,10 @@ test("fluency-432: after consent every round is heard again — its long stops, 
   await expect(found.getByRole("listitem").first()).toContainText("valittaa");
   await found.getByRole("button", { name: /Додати у словник/ }).first().click();
   await expect(found.getByText("Є в «Моєму словнику».").first()).toBeVisible();
-  await page.getByLabel(/Якого слова бракувало/).fill("самоповага");                            // unknown to the app: the own entry
-  await page.getByLabel("Знайди його у своєму словнику й запиши фінською").fill("itsekunnioitus");
+  await page.getByLabel(/Якого слова бракувало/).fill("скнара");                            // unknown to the app: the own entry
+  await page.getByLabel("Знайди його у своєму словнику й запиши фінською").fill("saituri");
   await page.getByRole("button", { name: "Додати у словник", exact: true }).click();
-  await expect(page.getByText("Додано: itsekunnioitus")).toBeVisible();
+  await expect(page.getByText("Додано: saituri")).toBeVisible();
 
   await page.getByRole("button", { name: "Наступний раунд (90 с)" }).click();
   await expect(page.getByTestId("fluency-timer")).toContainText(/1:(30|29)/);

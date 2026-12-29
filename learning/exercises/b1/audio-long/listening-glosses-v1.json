@@ -8934,6 +8934,1930 @@
         "round": "2026-12-27-tila",
         "content_hash": "sha256:364de3f84a224f63b8db9b7f62f3714a602b0dcb9dc4fa8d5a519d1177697bfe"
       }
+    },
+    {
+      "id": "gloss-talk-kaverit-ympari-kaupunkia",
+      "lesson_id": "talk-kaverit-ympari-kaupunkia",
+      "glosses": [
+        {
+          "term_fi": "lähikoulu",
+          "gloss_uk": "школа поруч із домом",
+          "base_uk": "lähikoulu — найближча школа"
+        },
+        {
+          "term_fi": "asuinalueella",
+          "gloss_uk": "у районі, де живеш",
+          "base_uk": "asuinalue — житловий район"
+        },
+        {
+          "term_fi": "erityiskoulun",
+          "gloss_uk": "школу для дітей з особливими потребами",
+          "base_uk": "erityiskoulu — спеціальна школа"
+        },
+        {
+          "term_fi": "ympäri",
+          "gloss_uk": "по всьому, з усіх кінців",
+          "base_uk": "ympäri — навколо, по всьому"
+        },
+        {
+          "term_fi": "ulkopuolella",
+          "gloss_uk": "поза, за межами",
+          "base_uk": "ulkopuolella — поза, зовні"
+        },
+        {
+          "term_fi": "tottunu",
+          "gloss_uk": "звик, звикла",
+          "base_uk": "tottua — звикати"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:d4313ace442e10f26ee7f693ca9c2cac61a2d6821f4f4b064ab62974450451a8"
+      }
+    },
+    {
+      "id": "gloss-talk-pyyda-apua",
+      "lesson_id": "talk-pyyda-apua",
+      "glosses": [
+        {
+          "term_fi": "kuvasin",
+          "gloss_uk": "я описав, я описала",
+          "base_uk": "kuvata — описувати"
+        },
+        {
+          "term_fi": "ryhmätyössä",
+          "gloss_uk": "у груповій роботі",
+          "base_uk": "ryhmätyö — групова робота"
+        },
+        {
+          "term_fi": "jaetaan",
+          "gloss_uk": "розподіляють",
+          "base_uk": "jakaa — ділити, розподіляти"
+        },
+        {
+          "term_fi": "joudun",
+          "gloss_uk": "мушу, доводиться",
+          "base_uk": "joutua — мусити, потрапляти"
+        },
+        {
+          "term_fi": "rajote",
+          "gloss_uk": "обмеження",
+          "base_uk": "rajoite — обмеження"
+        },
+        {
+          "term_fi": "saman tien",
+          "gloss_uk": "одразу ж",
+          "base_uk": "saman tien — одразу, негайно"
+        },
+        {
+          "term_fi": "sensitiivisyyttä",
+          "gloss_uk": "чуйність",
+          "base_uk": "sensitiivisyys — чуйність, чутливість"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:b384d2c1333bc1c5c22f6199bedae7b2591dda863a5b891407c08b3b5643ff53"
+      }
+    },
+    {
+      "id": "gloss-talk-kukaan-ei-kytannyt",
+      "lesson_id": "talk-kukaan-ei-kytannyt",
+      "glosses": [
+        {
+          "term_fi": "etäopiskeluun",
+          "gloss_uk": "на дистанційне навчання",
+          "base_uk": "etäopiskelu — дистанційне навчання"
+        },
+        {
+          "term_fi": "lukiossa",
+          "gloss_uk": "у старшій школі",
+          "base_uk": "lukio — старша школа"
+        },
+        {
+          "term_fi": "älyttömästi",
+          "gloss_uk": "страшенно, шалено",
+          "base_uk": "älytön — шалений, безглуздий"
+        },
+        {
+          "term_fi": "hidastaa",
+          "gloss_uk": "сповільнює",
+          "base_uk": "hidastaa — сповільнювати"
+        },
+        {
+          "term_fi": "tehtävänannon",
+          "gloss_uk": "умову завдання",
+          "base_uk": "tehtävänanto — умова завдання"
+        },
+        {
+          "term_fi": "kytänny",
+          "gloss_uk": "пильнував, стежив",
+          "base_uk": "kytätä — пильнувати, стежити (розм.)"
+        },
+        {
+          "term_fi": "palautit",
+          "gloss_uk": "ти здавав, ти здавала",
+          "base_uk": "palauttaa — повертати, здавати роботу"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:3f358596d021bd2cde5e896a82f3f4a57757916f2fa3731a5c37fd0e39373ad2"
+      }
+    },
+    {
+      "id": "gloss-talk-kasi-pystyyn",
+      "lesson_id": "talk-kasi-pystyyn",
+      "glosses": [
+        {
+          "term_fi": "alotuskysely",
+          "gloss_uk": "анкета на початку",
+          "base_uk": "aloituskysely — вступна анкета"
+        },
+        {
+          "term_fi": "opintojakson",
+          "gloss_uk": "навчального курсу",
+          "base_uk": "opintojakso — навчальний курс"
+        },
+        {
+          "term_fi": "nimenhuudon",
+          "gloss_uk": "перекличку",
+          "base_uk": "nimenhuuto — перекличка"
+        },
+        {
+          "term_fi": "erityisjärjestelyjä",
+          "gloss_uk": "особливих умов",
+          "base_uk": "erityisjärjestely — особлива умова"
+        },
+        {
+          "term_fi": "jonkun sortin",
+          "gloss_uk": "якийсь такий",
+          "base_uk": "jonkin sortin — якогось роду"
+        },
+        {
+          "term_fi": "lomake",
+          "gloss_uk": "анкета, форма",
+          "base_uk": "lomake — бланк, форма"
+        },
+        {
+          "term_fi": "huomioida",
+          "gloss_uk": "врахувати",
+          "base_uk": "huomioida — враховувати"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:0e25554c0df10d87bdf24d704ab5f6f94b569896734503f834470c922252a994"
+      }
+    },
+    {
+      "id": "gloss-talk-paras-asiantuntija",
+      "lesson_id": "talk-paras-asiantuntija",
+      "glosses": [
+        {
+          "term_fi": "rajote",
+          "gloss_uk": "обмеження",
+          "base_uk": "rajoite — обмеження"
+        },
+        {
+          "term_fi": "asiantuntija",
+          "gloss_uk": "фахівець, знавець",
+          "base_uk": "asiantuntija — фахівець, експерт"
+        },
+        {
+          "term_fi": "vammasena",
+          "gloss_uk": "з інвалідністю",
+          "base_uk": "vammainen — людина з інвалідністю"
+        },
+        {
+          "term_fi": "perusteet",
+          "gloss_uk": "обґрунтування, причини",
+          "base_uk": "peruste — підстава, обґрунтування"
+        },
+        {
+          "term_fi": "ratkasuehdotuksen",
+          "gloss_uk": "пропозицію, як розв'язати проблему",
+          "base_uk": "ratkaisuehdotus — пропозиція, як розв'язати проблему"
+        },
+        {
+          "term_fi": "käykö tää näin",
+          "gloss_uk": "так підійде?",
+          "base_uk": "käydä jollekin — підходити комусь"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:12d5113c719e31056ec1d490ebd036d3368c46a20ff7b9ad327737fdccc56412"
+      }
+    },
+    {
+      "id": "gloss-talk-kyna-ja-paperi",
+      "lesson_id": "talk-kyna-ja-paperi",
+      "glosses": [
+        {
+          "term_fi": "jostain ihmeen syystä",
+          "gloss_uk": "бозна-чому",
+          "base_uk": "ihme — диво; syy — причина"
+        },
+        {
+          "term_fi": "siitä huolimatta",
+          "gloss_uk": "попри це",
+          "base_uk": "siitä huolimatta — попри це"
+        },
+        {
+          "term_fi": "sanakokeet",
+          "gloss_uk": "словникові контрольні",
+          "base_uk": "sanakoe — перевірка слів"
+        },
+        {
+          "term_fi": "pyyhekumi",
+          "gloss_uk": "гумка",
+          "base_uk": "pyyhekumi — гумка для стирання"
+        },
+        {
+          "term_fi": "suotakoon",
+          "gloss_uk": "хай уже буде, пробачмо",
+          "base_uk": "suoda — дозволяти, дарувати"
+        },
+        {
+          "term_fi": "hienomotorinen",
+          "gloss_uk": "пов'язаний із дрібними рухами",
+          "base_uk": "hienomotorinen — дрібномоторний"
+        },
+        {
+          "term_fi": "haastavaa",
+          "gloss_uk": "складне, непросте",
+          "base_uk": "haastava — складний"
+        },
+        {
+          "term_fi": "nimenomaan",
+          "gloss_uk": "саме",
+          "base_uk": "nimenomaan — саме, якраз"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:a41b5bbc81ba0424c484bef2c0b7717e531907533976fc63b0770a06bd553db3"
+      }
+    },
+    {
+      "id": "gloss-talk-hyva-heli",
+      "lesson_id": "talk-hyva-heli",
+      "glosses": [
+        {
+          "term_fi": "alustuksen",
+          "gloss_uk": "вступ, вступне слово",
+          "base_uk": "alustus — вступ"
+        },
+        {
+          "term_fi": "rupes vähän jännittään",
+          "gloss_uk": "почало трохи хвилювати",
+          "base_uk": "ruveta — почати; jännittää — хвилювати"
+        },
+        {
+          "term_fi": "lomakkeessa",
+          "gloss_uk": "в анкеті",
+          "base_uk": "lomake — бланк, форма"
+        },
+        {
+          "term_fi": "viereen",
+          "gloss_uk": "поруч, до мене",
+          "base_uk": "viereen — поруч (куди)"
+        },
+        {
+          "term_fi": "tiedoston",
+          "gloss_uk": "файл",
+          "base_uk": "tiedosto — файл"
+        },
+        {
+          "term_fi": "kehuin",
+          "gloss_uk": "я похвалив, я похвалила",
+          "base_uk": "kehua — хвалити"
+        },
+        {
+          "term_fi": "viimesen päälle",
+          "gloss_uk": "на найвищому рівні",
+          "base_uk": "viimeisen päälle — бездоганно"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:4f73f62950ead248664a954234b242bdcfacd0962cf31c1177d3a32360f47ed8"
+      }
+    },
+    {
+      "id": "gloss-talk-sormi-suussa",
+      "lesson_id": "talk-sormi-suussa",
+      "glosses": [
+        {
+          "term_fi": "katastrofin ainekset",
+          "gloss_uk": "усе, щоб сталася катастрофа",
+          "base_uk": "katastrofi — катастрофа; aines — складник"
+        },
+        {
+          "term_fi": "alustuksen",
+          "gloss_uk": "вступне слово",
+          "base_uk": "alustus — вступ"
+        },
+        {
+          "term_fi": "olemassa",
+          "gloss_uk": "тут: існую",
+          "base_uk": "olla olemassa — існувати"
+        },
+        {
+          "term_fi": "tehny sen selväks",
+          "gloss_uk": "дав це зрозуміти, дала це зрозуміти",
+          "base_uk": "tehdä selväksi — чітко пояснити"
+        },
+        {
+          "term_fi": "menny aikaa hukkaan",
+          "gloss_uk": "змарнувався б час",
+          "base_uk": "mennä hukkaan — змарнуватися"
+        },
+        {
+          "term_fi": "sormi suussa",
+          "gloss_uk": "розгублено, не знаючи, що робити",
+          "base_uk": "olla sormi suussa — бути розгубленим"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:e626cce55f859461d1ca29f4152187c11b366b4dd1a847131eca1d54e454896c"
+      }
+    },
+    {
+      "id": "gloss-talk-yksinkertainen-on-kaunista",
+      "lesson_id": "talk-yksinkertainen-on-kaunista",
+      "glosses": [
+        {
+          "term_fi": "nyrkkisääntö",
+          "gloss_uk": "просте правило на щодень",
+          "base_uk": "nyrkkisääntö — просте практичне правило"
+        },
+        {
+          "term_fi": "saavutettavuuden",
+          "gloss_uk": "доступності для всіх",
+          "base_uk": "saavutettavuus — доступність"
+        },
+        {
+          "term_fi": "näkökulmasta",
+          "gloss_uk": "з погляду",
+          "base_uk": "näkökulma — погляд, точка зору"
+        },
+        {
+          "term_fi": "dia",
+          "gloss_uk": "слайд",
+          "base_uk": "dia — слайд"
+        },
+        {
+          "term_fi": "kaavioo",
+          "gloss_uk": "схему, діаграму",
+          "base_uk": "kaavio — схема, діаграма"
+        },
+        {
+          "term_fi": "näkövamman",
+          "gloss_uk": "порушення зору",
+          "base_uk": "näkövamma — порушення зору"
+        },
+        {
+          "term_fi": "meneen rivit sekasin",
+          "gloss_uk": "рядки плутаються",
+          "base_uk": "mennä sekaisin — сплутатися"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:e950fb853ab27f07abe74ecd6b3c3c882fe2bed593f0f29e46cc2d38f1ee4e87"
+      }
+    },
+    {
+      "id": "gloss-talk-kahvikupin-aaressa",
+      "lesson_id": "talk-kahvikupin-aaressa",
+      "glosses": [
+        {
+          "term_fi": "rohkasen",
+          "gloss_uk": "заохочую",
+          "base_uk": "rohkaista — заохочувати, підбадьорювати"
+        },
+        {
+          "term_fi": "selviää",
+          "gloss_uk": "з'ясовується",
+          "base_uk": "selvitä — з'ясуватися"
+        },
+        {
+          "term_fi": "erityistarve",
+          "gloss_uk": "особлива потреба",
+          "base_uk": "erityistarve — особлива потреба"
+        },
+        {
+          "term_fi": "rento",
+          "gloss_uk": "невимушений, спокійний",
+          "base_uk": "rento — невимушений"
+        },
+        {
+          "term_fi": "kanssakäyminen",
+          "gloss_uk": "спілкування",
+          "base_uk": "kanssakäyminen — спілкування"
+        },
+        {
+          "term_fi": "kahvikupin ääressä",
+          "gloss_uk": "за чашкою кави",
+          "base_uk": "ääressä — за (столом, чашкою)"
+        },
+        {
+          "term_fi": "yhteistyö",
+          "gloss_uk": "співпраця",
+          "base_uk": "yhteistyö — співпраця"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:2dee73f31fb4ebf44fa20d77ccf6a83a8868b7d86a99f8375a8c05b569aa8df9"
+      }
+    },
+    {
+      "id": "gloss-talk-kiitos-palvelusta",
+      "lesson_id": "talk-kiitos-palvelusta",
+      "glosses": [
+        {
+          "term_fi": "vahvistamista",
+          "gloss_uk": "підкріплення",
+          "base_uk": "vahvistaa — зміцнювати, підкріплювати"
+        },
+        {
+          "term_fi": "ruokkii taas itteensä",
+          "gloss_uk": "знову живить саме себе",
+          "base_uk": "ruokkia — годувати, живити"
+        },
+        {
+          "term_fi": "eteenpäin",
+          "gloss_uk": "уперед, далі",
+          "base_uk": "eteenpäin — уперед"
+        },
+        {
+          "term_fi": "siitä huolimatta",
+          "gloss_uk": "попри це",
+          "base_uk": "siitä huolimatta — попри це"
+        },
+        {
+          "term_fi": "fiilis",
+          "gloss_uk": "настрій, відчуття (розм.)",
+          "base_uk": "fiilis — настрій, відчуття"
+        },
+        {
+          "term_fi": "saavutettavasti",
+          "gloss_uk": "так, щоб кожен міг скористатися",
+          "base_uk": "saavutettava — доступний"
+        },
+        {
+          "term_fi": "palvella",
+          "gloss_uk": "обслуговувати",
+          "base_uk": "palvella — обслуговувати"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:23ba7cd22e06e49cfba8418a9f86fc5a76b59aa9267fb5c13ecc2e170972bf03"
+      }
+    },
+    {
+      "id": "gloss-talk-eli-sana",
+      "lesson_id": "talk-eli-sana",
+      "glosses": [
+        {
+          "term_fi": "tukea",
+          "gloss_uk": "підтримувати",
+          "base_uk": "tukea — підтримувати"
+        },
+        {
+          "term_fi": "alan kieltä",
+          "gloss_uk": "мову фаху",
+          "base_uk": "ala — галузь, фах"
+        },
+        {
+          "term_fi": "lause",
+          "gloss_uk": "речення",
+          "base_uk": "lause — речення"
+        },
+        {
+          "term_fi": "toisin päin",
+          "gloss_uk": "навпаки",
+          "base_uk": "toisin päin — навпаки"
+        },
+        {
+          "term_fi": "erikoiskielellä",
+          "gloss_uk": "фаховою мовою",
+          "base_uk": "erikoiskieli — фахова мова"
+        },
+        {
+          "term_fi": "vastine",
+          "gloss_uk": "відповідник",
+          "base_uk": "vastine — відповідник"
+        },
+        {
+          "term_fi": "vaihtoehtosta",
+          "gloss_uk": "альтернативні",
+          "base_uk": "vaihtoehtoinen — альтернативний"
+        },
+        {
+          "term_fi": "suosittelen",
+          "gloss_uk": "раджу",
+          "base_uk": "suositella — радити, рекомендувати"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:a4421539b882b8e4e1f64902685d5c1efc2aa87596dc8fae0154dcf39a53710f"
+      }
+    },
+    {
+      "id": "gloss-talk-arjen-kieli",
+      "lesson_id": "talk-arjen-kieli",
+      "glosses": [
+        {
+          "term_fi": "koulupolun",
+          "gloss_uk": "навчання в школі",
+          "base_uk": "koulupolku — шкільне навчання, шкільні роки"
+        },
+        {
+          "term_fi": "kesken",
+          "gloss_uk": "посеред, не закінчивши",
+          "base_uk": "kesken — посеред"
+        },
+        {
+          "term_fi": "arjen kielitaito",
+          "gloss_uk": "щоденна, побутова мова",
+          "base_uk": "arki — будні; kielitaito — володіння мовою"
+        },
+        {
+          "term_fi": "hyvin hallussa",
+          "gloss_uk": "добре опанована",
+          "base_uk": "olla hallussa — бути опанованим"
+        },
+        {
+          "term_fi": "pärjääkin",
+          "gloss_uk": "і справді дає собі раду",
+          "base_uk": "pärjätä — давати собі раду"
+        },
+        {
+          "term_fi": "tiedonalojen",
+          "gloss_uk": "галузей знань",
+          "base_uk": "tiedonala — галузь знань"
+        },
+        {
+          "term_fi": "esiin",
+          "gloss_uk": "(tulee … esiin) виявляється",
+          "base_uk": "tulla esiin — виявлятися"
+        },
+        {
+          "term_fi": "havaitsee",
+          "gloss_uk": "помічає",
+          "base_uk": "havaita — помічати"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:7a9cf01b72c58d023796244e4f4498fa1cb8a96e3329d27444685ea103655504"
+      }
+    },
+    {
+      "id": "gloss-talk-ensin-potilas",
+      "lesson_id": "talk-ensin-potilas",
+      "glosses": [
+        {
+          "term_fi": "lähdetään liikkeelle",
+          "gloss_uk": "починають",
+          "base_uk": "lähteä liikkeelle — рушати, починати"
+        },
+        {
+          "term_fi": "rakenteista",
+          "gloss_uk": "зі структур",
+          "base_uk": "rakenne — структура, будова"
+        },
+        {
+          "term_fi": "konkretiasta",
+          "gloss_uk": "з конкретного",
+          "base_uk": "konkretia — конкретне"
+        },
+        {
+          "term_fi": "lääkärin vastaanotto",
+          "gloss_uk": "прийом у лікаря",
+          "base_uk": "vastaanotto — прийом"
+        },
+        {
+          "term_fi": "kouluttautuneet",
+          "gloss_uk": "здобули освіту",
+          "base_uk": "kouluttautua — здобувати освіту"
+        },
+        {
+          "term_fi": "perusterveydenhuolto",
+          "gloss_uk": "первинна медична допомога",
+          "base_uk": "perusterveydenhuolto — первинна медицина"
+        },
+        {
+          "term_fi": "erikoissairaanhoitoon",
+          "gloss_uk": "до лікарів-спеціалістів",
+          "base_uk": "erikoissairaanhoito — спеціалізована медична допомога"
+        },
+        {
+          "term_fi": "homma",
+          "gloss_uk": "справа (розм.)",
+          "base_uk": "homma — справа"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:523a920b81985f0531123d3729f3e48d072f8b7e3f6c400ecea963d95f31b151"
+      }
+    },
+    {
+      "id": "gloss-talk-kurssin-saannot",
+      "lesson_id": "talk-kurssin-saannot",
+      "glosses": [
+        {
+          "term_fi": "kieliperiaatteet",
+          "gloss_uk": "мовні правила, засади",
+          "base_uk": "periaate — принцип, засада"
+        },
+        {
+          "term_fi": "suosittelen",
+          "gloss_uk": "раджу",
+          "base_uk": "suositella — радити"
+        },
+        {
+          "term_fi": "täydellistä",
+          "gloss_uk": "ідеальної",
+          "base_uk": "täydellinen — досконалий"
+        },
+        {
+          "term_fi": "apukieliä",
+          "gloss_uk": "допоміжні мови",
+          "base_uk": "apukieli — допоміжна мова"
+        },
+        {
+          "term_fi": "suorituksessa",
+          "gloss_uk": "у виконаній роботі",
+          "base_uk": "suoritus — виконана робота, залік"
+        },
+        {
+          "term_fi": "tavoitteita",
+          "gloss_uk": "цілі",
+          "base_uk": "tavoite — ціль"
+        },
+        {
+          "term_fi": "arvioidaanko",
+          "gloss_uk": "чи оцінюють",
+          "base_uk": "arvioida — оцінювати"
+        },
+        {
+          "term_fi": "tuotoksia",
+          "gloss_uk": "роботи, готові тексти",
+          "base_uk": "tuotos — результат праці"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:77436a8f3728149baafe42aa1ed981d78e61b11346f410869234f0de2cbd78c9"
+      }
+    },
+    {
+      "id": "gloss-talk-sana-omasta-kielesta",
+      "lesson_id": "talk-sana-omasta-kielesta",
+      "glosses": [
+        {
+          "term_fi": "tapaamisella",
+          "gloss_uk": "на зустрічі",
+          "base_uk": "tapaaminen — зустріч"
+        },
+        {
+          "term_fi": "viehättävää",
+          "gloss_uk": "мило, чарівно",
+          "base_uk": "viehättävä — чарівний"
+        },
+        {
+          "term_fi": "liikenteeseen liittyvän",
+          "gloss_uk": "пов'язане з дорожнім рухом",
+          "base_uk": "liikenne — дорожній рух; liittyä — стосуватися"
+        },
+        {
+          "term_fi": "moninaisuus",
+          "gloss_uk": "різноманітність",
+          "base_uk": "moninaisuus — різноманітність"
+        },
+        {
+          "term_fi": "kielitiedettä",
+          "gloss_uk": "мовознавство",
+          "base_uk": "kielitiede — мовознавство"
+        },
+        {
+          "term_fi": "herkullista",
+          "gloss_uk": "тут: дуже цікаво, смачно",
+          "base_uk": "herkullinen — смачний"
+        },
+        {
+          "term_fi": "ilmiö",
+          "gloss_uk": "явище",
+          "base_uk": "ilmiö — явище"
+        },
+        {
+          "term_fi": "asiantuntemusta",
+          "gloss_uk": "знання справи",
+          "base_uk": "asiantuntemus — обізнаність, фаховість"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:fd31f3f6b9227f19ad4c20ee1ee9111d14e826b0392b9946d8ae61c47d997bc1"
+      }
+    },
+    {
+      "id": "gloss-talk-laiskuuden-puolelle",
+      "lesson_id": "talk-laiskuuden-puolelle",
+      "glosses": [
+        {
+          "term_fi": "varotuksen sanoja",
+          "gloss_uk": "слова застереження",
+          "base_uk": "varoitus — попередження"
+        },
+        {
+          "term_fi": "tekoälyä",
+          "gloss_uk": "штучний інтелект",
+          "base_uk": "tekoäly — штучний інтелект"
+        },
+        {
+          "term_fi": "laiskuuden",
+          "gloss_uk": "лінощів",
+          "base_uk": "laiskuus — лінощі"
+        },
+        {
+          "term_fi": "ilmauksia",
+          "gloss_uk": "вислови",
+          "base_uk": "ilmaus — вислів"
+        },
+        {
+          "term_fi": "käsite",
+          "gloss_uk": "поняття",
+          "base_uk": "käsite — поняття"
+        },
+        {
+          "term_fi": "surkastua",
+          "gloss_uk": "ослабнути, відмерти",
+          "base_uk": "surkastua — атрофуватися"
+        },
+        {
+          "term_fi": "lihas",
+          "gloss_uk": "м'яз",
+          "base_uk": "lihas — м'яз"
+        },
+        {
+          "term_fi": "laiskista",
+          "gloss_uk": "робить лінивим",
+          "base_uk": "laiskistaa — робити лінивим"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:4ddd3a7c9c068c3d51f72bc3b58a9aa5e1fc2744dd6b208d9289ac11210fc6b8"
+      }
+    },
+    {
+      "id": "gloss-talk-korjaa-virheeni",
+      "lesson_id": "talk-korjaa-virheeni",
+      "glosses": [
+        {
+          "term_fi": "väline",
+          "gloss_uk": "засіб, інструмент",
+          "base_uk": "väline — засіб, інструмент"
+        },
+        {
+          "term_fi": "korjaamiseen",
+          "gloss_uk": "для виправлення",
+          "base_uk": "korjata — виправляти"
+        },
+        {
+          "term_fi": "prompteja",
+          "gloss_uk": "запити до програми",
+          "base_uk": "prompti — запит до штучного інтелекту"
+        },
+        {
+          "term_fi": "vertailemaan",
+          "gloss_uk": "порівнювати",
+          "base_uk": "vertailla — порівнювати"
+        },
+        {
+          "term_fi": "kävi ilmi",
+          "gloss_uk": "з'ясувалося",
+          "base_uk": "käydä ilmi — з'ясовуватися"
+        },
+        {
+          "term_fi": "tarjoama",
+          "gloss_uk": "запропонована",
+          "base_uk": "tarjota — пропонувати"
+        },
+        {
+          "term_fi": "käyttökelposta",
+          "gloss_uk": "придатна",
+          "base_uk": "käyttökelpoinen — придатний"
+        },
+        {
+          "term_fi": "riittävän",
+          "gloss_uk": "достатньо",
+          "base_uk": "riittävä — достатній"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:b4bb9f937a6b16ff47f92919c56dc47cd702c484c3be71c665a1bdefd5f2dda8"
+      }
+    },
+    {
+      "id": "gloss-talk-painia-kielen-kanssa",
+      "lesson_id": "talk-painia-kielen-kanssa",
+      "glosses": [
+        {
+          "term_fi": "yksikielisen",
+          "gloss_uk": "одномовної",
+          "base_uk": "yksikielinen — одномовний"
+        },
+        {
+          "term_fi": "monikielisen",
+          "gloss_uk": "багатомовної",
+          "base_uk": "monikielinen — багатомовний"
+        },
+        {
+          "term_fi": "suoriutumista",
+          "gloss_uk": "те, як упоралися",
+          "base_uk": "suoriutua — упоратися"
+        },
+        {
+          "term_fi": "siivittää",
+          "gloss_uk": "окрилює, підносить",
+          "base_uk": "siivittää — окрилювати"
+        },
+        {
+          "term_fi": "madaltaa",
+          "gloss_uk": "знижує",
+          "base_uk": "madaltaa — знижувати"
+        },
+        {
+          "term_fi": "päinvastoin",
+          "gloss_uk": "навпаки",
+          "base_uk": "päinvastoin — навпаки"
+        },
+        {
+          "term_fi": "maltetaan",
+          "gloss_uk": "маємо терпіння",
+          "base_uk": "malttaa — мати терпіння"
+        },
+        {
+          "term_fi": "painia",
+          "gloss_uk": "боротися",
+          "base_uk": "painia — боротися"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:7d4bb072ed08f30ee1b35e6f27e817d3df87046680d2501ff8ac902004e62b2b"
+      }
+    },
+    {
+      "id": "gloss-talk-vain-minulla-on-vaikeaa",
+      "lesson_id": "talk-vain-minulla-on-vaikeaa",
+      "glosses": [
+        {
+          "term_fi": "harhaki",
+          "gloss_uk": "теж омана",
+          "base_uk": "harha — омана, ілюзія"
+        },
+        {
+          "term_fi": "kuvitelma",
+          "gloss_uk": "уявлення, вигадка",
+          "base_uk": "kuvitelma — уявлення, фантазія"
+        },
+        {
+          "term_fi": "hankalaa",
+          "gloss_uk": "важко, складно",
+          "base_uk": "hankala — складний, незручний"
+        },
+        {
+          "term_fi": "tosiasiassa",
+          "gloss_uk": "насправді",
+          "base_uk": "tosiasia — факт"
+        },
+        {
+          "term_fi": "äidinkielisille",
+          "gloss_uk": "для носіїв мови",
+          "base_uk": "äidinkielinen — носій мови"
+        },
+        {
+          "term_fi": "äärettömän arvokasta",
+          "gloss_uk": "надзвичайно цінне",
+          "base_uk": "ääretön — безмежний; arvokas — цінний"
+        },
+        {
+          "term_fi": "yleiskieli",
+          "gloss_uk": "літературна мова",
+          "base_uk": "yleiskieli — літературна мова"
+        },
+        {
+          "term_fi": "alakoulussa",
+          "gloss_uk": "у молодшій школі",
+          "base_uk": "alakoulu — молодша школа"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:a4588387e0cb2a5bfbd7c149b32fb60f516ab951c4ca9c003728324ea9f0f2df"
+      }
+    },
+    {
+      "id": "gloss-talk-pikkuhiljaa-pois",
+      "lesson_id": "talk-pikkuhiljaa-pois",
+      "glosses": [
+        {
+          "term_fi": "tietojenkäsittelyn",
+          "gloss_uk": "інформатики, обробки даних",
+          "base_uk": "tietojenkäsittely — обробка даних, інформатика"
+        },
+        {
+          "term_fi": "tosin",
+          "gloss_uk": "щоправда",
+          "base_uk": "tosin — щоправда"
+        },
+        {
+          "term_fi": "alun perin",
+          "gloss_uk": "спочатку",
+          "base_uk": "alun perin — спершу, від початку"
+        },
+        {
+          "term_fi": "vetäjänä",
+          "gloss_uk": "керівником",
+          "base_uk": "vetäjä — керівник, лідер"
+        },
+        {
+          "term_fi": "jäämässä eläkkeelle",
+          "gloss_uk": "іду на пенсію",
+          "base_uk": "jäädä eläkkeelle — іти на пенсію"
+        },
+        {
+          "term_fi": "pikkuhiljaa",
+          "gloss_uk": "потроху",
+          "base_uk": "pikkuhiljaa — потроху"
+        },
+        {
+          "term_fi": "luopumassa",
+          "gloss_uk": "відмовляюся від",
+          "base_uk": "luopua — відмовлятися від чогось"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:789e667b140121bb7daa625e9faaa71a8702334784fa91bd9b1f3e50d20339dd"
+      }
+    },
+    {
+      "id": "gloss-talk-viimeisen-yon-ihme",
+      "lesson_id": "talk-viimeisen-yon-ihme",
+      "glosses": [
+        {
+          "term_fi": "luottaa",
+          "gloss_uk": "покладаються, довіряють",
+          "base_uk": "luottaa — довіряти, покладатися"
+        },
+        {
+          "term_fi": "ihmeeseen",
+          "gloss_uk": "на диво",
+          "base_uk": "ihme — диво"
+        },
+        {
+          "term_fi": "määräaika",
+          "gloss_uk": "кінцевий термін",
+          "base_uk": "määräaika — строк, дедлайн"
+        },
+        {
+          "term_fi": "asettaa",
+          "gloss_uk": "встановлювати",
+          "base_uk": "asettaa — встановлювати"
+        },
+        {
+          "term_fi": "kattaa",
+          "gloss_uk": "охоплює",
+          "base_uk": "kattaa — охоплювати"
+        },
+        {
+          "term_fi": "harjotustyöt",
+          "gloss_uk": "навчальні роботи",
+          "base_uk": "harjoitustyö — практична робота"
+        },
+        {
+          "term_fi": "opinnäytteet",
+          "gloss_uk": "дипломні роботи",
+          "base_uk": "opinnäyte — дипломна робота"
+        },
+        {
+          "term_fi": "tarkastuspisteitä",
+          "gloss_uk": "проміжні перевірки",
+          "base_uk": "tarkastuspiste — контрольна точка"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:ad55cf38ae0e18668c673633fce768b9ee1a181f1401b134912c2f8c7739d537"
+      }
+    },
+    {
+      "id": "gloss-talk-sata-sivua",
+      "lesson_id": "talk-sata-sivua",
+      "glosses": [
+        {
+          "term_fi": "luomisesta",
+          "gloss_uk": "про створення",
+          "base_uk": "luoda — створювати"
+        },
+        {
+          "term_fi": "reiluks diiliks",
+          "gloss_uk": "чесною угодою",
+          "base_uk": "reilu — чесний, справедливий; diili — угода"
+        },
+        {
+          "term_fi": "ryhtyä",
+          "gloss_uk": "братися",
+          "base_uk": "ryhtyä — братися до чогось"
+        },
+        {
+          "term_fi": "vastakarvaan",
+          "gloss_uk": "через силу, проти шерсті",
+          "base_uk": "vastakarvaan — проти шерсті"
+        },
+        {
+          "term_fi": "tavotteita",
+          "gloss_uk": "цілі",
+          "base_uk": "tavoite — ціль"
+        },
+        {
+          "term_fi": "Todellisuudessa",
+          "gloss_uk": "насправді",
+          "base_uk": "todellisuus — дійсність"
+        },
+        {
+          "term_fi": "muuttujia",
+          "gloss_uk": "змінні, різні обставини",
+          "base_uk": "muuttuja — змінна"
+        },
+        {
+          "term_fi": "ottaa huomioon",
+          "gloss_uk": "брати до уваги",
+          "base_uk": "ottaa huomioon — враховувати"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:0fd5a59a43628dd2c6fe79584343441ca3545b1bc7ef75c2e9737c8d9532c78e"
+      }
+    },
+    {
+      "id": "gloss-talk-yhtakkia-yksin",
+      "lesson_id": "talk-yhtakkia-yksin",
+      "glosses": [
+        {
+          "term_fi": "tulee mieleen",
+          "gloss_uk": "спадає на думку",
+          "base_uk": "tulla mieleen — спадати на думку"
+        },
+        {
+          "term_fi": "kadottaneet",
+          "gloss_uk": "втратили",
+          "base_uk": "kadottaa — втратити, загубити"
+        },
+        {
+          "term_fi": "yhteisöllisyys",
+          "gloss_uk": "відчуття спільноти",
+          "base_uk": "yhteisöllisyys — спільність"
+        },
+        {
+          "term_fi": "kaveripiirejä",
+          "gloss_uk": "компанії друзів",
+          "base_uk": "kaveripiiri — коло друзів"
+        },
+        {
+          "term_fi": "tilastoissa",
+          "gloss_uk": "у статистиці",
+          "base_uk": "tilasto — статистика"
+        },
+        {
+          "term_fi": "kauhistelin",
+          "gloss_uk": "мене жахали (ці цифри)",
+          "base_uk": "kauhistella — жахатися"
+        },
+        {
+          "term_fi": "yksinäisyyden",
+          "gloss_uk": "самотності",
+          "base_uk": "yksinäisyys — самотність"
+        },
+        {
+          "term_fi": "masentuneisuus",
+          "gloss_uk": "пригніченість",
+          "base_uk": "masentuneisuus — пригніченість"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:826937e89606c46c20a4a09030eea143590c48ec97358f2711336dbecb7cf950"
+      }
+    },
+    {
+      "id": "gloss-talk-ruokalan-poydassa",
+      "lesson_id": "talk-ruokalan-poydassa",
+      "glosses": [
+        {
+          "term_fi": "jyllätessä",
+          "gloss_uk": "поки лютувала",
+          "base_uk": "jyllätä — лютувати, вирувати"
+        },
+        {
+          "term_fi": "pohtii",
+          "gloss_uk": "розмірковують",
+          "base_uk": "pohtia — розмірковувати"
+        },
+        {
+          "term_fi": "hoksattiin",
+          "gloss_uk": "здогадалися (розм.)",
+          "base_uk": "hoksata — здогадатися"
+        },
+        {
+          "term_fi": "vertailukohta",
+          "gloss_uk": "те, з чим порівнюєш",
+          "base_uk": "vertailukohta — точка порівняння"
+        },
+        {
+          "term_fi": "proffa",
+          "gloss_uk": "професор (розм.)",
+          "base_uk": "proffa — професор"
+        },
+        {
+          "term_fi": "ajallaan",
+          "gloss_uk": "вчасно",
+          "base_uk": "ajallaan — вчасно"
+        },
+        {
+          "term_fi": "kuvitteellisiin",
+          "gloss_uk": "з уявними",
+          "base_uk": "kuvitteellinen — уявний"
+        },
+        {
+          "term_fi": "noppaa",
+          "gloss_uk": "навчальних кредитів (розм.)",
+          "base_uk": "noppa — кредит (розм.)"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:44b2befe0bf4da97bbd00af9788def88098b52704bb44b5d4f122836efc874fb"
+      }
+    },
+    {
+      "id": "gloss-talk-eika-yksikaan",
+      "lesson_id": "talk-eika-yksikaan",
+      "glosses": [
+        {
+          "term_fi": "havainnon",
+          "gloss_uk": "спостереження",
+          "base_uk": "havainto — спостереження"
+        },
+        {
+          "term_fi": "oppijat",
+          "gloss_uk": "ті, хто вчиться",
+          "base_uk": "oppija — той, хто вчиться"
+        },
+        {
+          "term_fi": "välttämättä",
+          "gloss_uk": "обов'язково (із запереченням: не обов'язково)",
+          "base_uk": "välttämättä — обов'язково"
+        },
+        {
+          "term_fi": "opetusohjelman",
+          "gloss_uk": "навчальну програму для комп'ютера",
+          "base_uk": "opetusohjelma — навчальна програма"
+        },
+        {
+          "term_fi": "ohjelmoinnin",
+          "gloss_uk": "програмування",
+          "base_uk": "ohjelmointi — програмування"
+        },
+        {
+          "term_fi": "opiskelijapalautteen",
+          "gloss_uk": "відгуків студентів",
+          "base_uk": "opiskelijapalaute — відгуки студентів"
+        },
+        {
+          "term_fi": "onnettomat",
+          "gloss_uk": "нещасні, бідолашні",
+          "base_uk": "onneton — нещасний"
+        },
+        {
+          "term_fi": "suunnitelleet",
+          "gloss_uk": "запланували",
+          "base_uk": "suunnitella — планувати"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:458e0d5752db79778aa6409d297fdbd2bf0c3ee8f4503d3531475347b991e15b"
+      }
+    },
+    {
+      "id": "gloss-talk-omalla-kielella",
+      "lesson_id": "talk-omalla-kielella",
+      "glosses": [
+        {
+          "term_fi": "maisterivaiheessa",
+          "gloss_uk": "на рівні магістра",
+          "base_uk": "maisteri — магістр; vaihe — етап"
+        },
+        {
+          "term_fi": "hankalien",
+          "gloss_uk": "складних",
+          "base_uk": "hankala — складний"
+        },
+        {
+          "term_fi": "äskettäin",
+          "gloss_uk": "нещодавно",
+          "base_uk": "äskettäin — нещодавно"
+        },
+        {
+          "term_fi": "tentissä",
+          "gloss_uk": "на іспиті в університеті",
+          "base_uk": "tentti — іспит (в університеті)"
+        },
+        {
+          "term_fi": "substanssiasian",
+          "gloss_uk": "суті справи, самого предмета",
+          "base_uk": "substanssi — суть, зміст"
+        },
+        {
+          "term_fi": "lahjakkaita",
+          "gloss_uk": "здібні",
+          "base_uk": "lahjakas — здібний"
+        },
+        {
+          "term_fi": "sujuvasti",
+          "gloss_uk": "вільно, гладко",
+          "base_uk": "sujuva — плавний, вільний"
+        },
+        {
+          "term_fi": "harhaa",
+          "gloss_uk": "омана",
+          "base_uk": "harha — омана"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:ace2f03d211ad23e80b10722481be723426c95f09e3c8fd637059152ae745513"
+      }
+    },
+    {
+      "id": "gloss-talk-raja-menee-juutinraumassa",
+      "lesson_id": "talk-raja-menee-juutinraumassa",
+      "glosses": [
+        {
+          "term_fi": "eivät uskalla",
+          "gloss_uk": "не наважуються",
+          "base_uk": "uskaltaa — наважуватися"
+        },
+        {
+          "term_fi": "arvostella",
+          "gloss_uk": "критикувати",
+          "base_uk": "arvostella — критикувати, оцінювати"
+        },
+        {
+          "term_fi": "välittömämpi",
+          "gloss_uk": "безпосередніший",
+          "base_uk": "välitön — безпосередній"
+        },
+        {
+          "term_fi": "lainatakseni",
+          "gloss_uk": "якщо процитувати",
+          "base_uk": "lainata — цитувати, позичати"
+        },
+        {
+          "term_fi": "raja",
+          "gloss_uk": "межа, кордон",
+          "base_uk": "raja — межа, кордон"
+        },
+        {
+          "term_fi": "puhumattakaan",
+          "gloss_uk": "не кажучи вже про",
+          "base_uk": "puhumattakaan — не кажучи вже про"
+        },
+        {
+          "term_fi": "suurin piirtein",
+          "gloss_uk": "загалом, приблизно",
+          "base_uk": "suurin piirtein — приблизно, загалом"
+        },
+        {
+          "term_fi": "Juutinraumassa",
+          "gloss_uk": "у протоці між Швецією і Данією",
+          "base_uk": "Juutinrauma — протока Ересунн"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:c8b199c1a4c5496f4db5603e14710195aeea5de7a14a4876c2a2729e8eb10c1b"
+      }
+    },
+    {
+      "id": "gloss-talk-hiljainen-tieto",
+      "lesson_id": "talk-hiljainen-tieto",
+      "glosses": [
+        {
+          "term_fi": "ihmiskontakti",
+          "gloss_uk": "живе спілкування",
+          "base_uk": "ihmiskontakti — людський контакт"
+        },
+        {
+          "term_fi": "olennainen",
+          "gloss_uk": "суттєвий, важливий",
+          "base_uk": "olennainen — суттєвий"
+        },
+        {
+          "term_fi": "jatkossakin",
+          "gloss_uk": "і надалі",
+          "base_uk": "jatkossa — надалі"
+        },
+        {
+          "term_fi": "hiljainen tieto",
+          "gloss_uk": "неписані знання, досвід",
+          "base_uk": "hiljainen tieto — неписані знання"
+        },
+        {
+          "term_fi": "siirtyy",
+          "gloss_uk": "передається",
+          "base_uk": "siirtyä — переходити, передаватися"
+        },
+        {
+          "term_fi": "yhteisellä",
+          "gloss_uk": "спільному",
+          "base_uk": "yhteinen — спільний"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:29bc55ef4efc16b66402ef2f5c67e28b7e80bdb76b5742e49604d5b7ad0a2b1a"
+      }
+    },
+    {
+      "id": "gloss-talk-kaikki-mitataan",
+      "lesson_id": "talk-kaikki-mitataan",
+      "glosses": [
+        {
+          "term_fi": "työvuorot",
+          "gloss_uk": "робочі зміни",
+          "base_uk": "työvuoro — робоча зміна"
+        },
+        {
+          "term_fi": "numeerinen hahmotus",
+          "gloss_uk": "розуміння чисел",
+          "base_uk": "numeerinen — числовий; hahmotus — сприйняття, розуміння"
+        },
+        {
+          "term_fi": "kirjata itsensä töihin",
+          "gloss_uk": "відмітити свій прихід на роботу",
+          "base_uk": "kirjata — записувати, реєструвати"
+        },
+        {
+          "term_fi": "tietoteknisistä taidoista",
+          "gloss_uk": "про комп'ютерні навички",
+          "base_uk": "tietotekninen — комп'ютерний"
+        },
+        {
+          "term_fi": "kättelee toinen toisiaan",
+          "gloss_uk": "тут: пов'язані між собою",
+          "base_uk": "kätellä — тиснути руку"
+        },
+        {
+          "term_fi": "mitataan",
+          "gloss_uk": "міряють, відмірюють",
+          "base_uk": "mitata — міряти"
+        },
+        {
+          "term_fi": "käyttöliuokset",
+          "gloss_uk": "робочі розчини",
+          "base_uk": "käyttöliuos — робочий розчин"
+        },
+        {
+          "term_fi": "perustuu",
+          "gloss_uk": "ґрунтується",
+          "base_uk": "perustua — ґрунтуватися на чомусь"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:ed9664dab606c6f88f81e5db00b971994d361bce9711092a65dc4ce0f9f31a79"
+      }
+    },
+    {
+      "id": "gloss-talk-kummi-tyopaikalla",
+      "lesson_id": "talk-kummi-tyopaikalla",
+      "glosses": [
+        {
+          "term_fi": "perehdytystä",
+          "gloss_uk": "введення в роботу, інструктаж",
+          "base_uk": "perehdytys — введення в роботу"
+        },
+        {
+          "term_fi": "ideoimaan",
+          "gloss_uk": "придумувати, шукати ідеї",
+          "base_uk": "ideoida — придумувати ідеї"
+        },
+        {
+          "term_fi": "kummia",
+          "gloss_uk": "наставників",
+          "base_uk": "kummi — хрещений чи хрещена, тут: наставник"
+        },
+        {
+          "term_fi": "tukihenkilöinä",
+          "gloss_uk": "помічниками, людьми підтримки",
+          "base_uk": "tukihenkilö — людина підтримки"
+        },
+        {
+          "term_fi": "merkittynä",
+          "gloss_uk": "позначені",
+          "base_uk": "merkitä — позначати"
+        },
+        {
+          "term_fi": "taataan",
+          "gloss_uk": "гарантують",
+          "base_uk": "taata — гарантувати"
+        },
+        {
+          "term_fi": "määritellään",
+          "gloss_uk": "визначається",
+          "base_uk": "määritellä — визначати"
+        },
+        {
+          "term_fi": "laatu",
+          "gloss_uk": "якість",
+          "base_uk": "laatu — якість"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:ba46bd9aaccafe76d967066cf46a6c2f9e44b1edfd143533d0394134adedb601"
+      }
+    },
+    {
+      "id": "gloss-talk-testiviikko-siivousfirmassa",
+      "lesson_id": "talk-testiviikko-siivousfirmassa",
+      "glosses": [
+        {
+          "term_fi": "mukautuksia",
+          "gloss_uk": "пристосування, зміни під людину",
+          "base_uk": "mukautus — пристосування"
+        },
+        {
+          "term_fi": "harjottelua",
+          "gloss_uk": "практику, стажування",
+          "base_uk": "harjoittelu — практика, стажування"
+        },
+        {
+          "term_fi": "meni tosi nappiin",
+          "gloss_uk": "вийшло просто чудово",
+          "base_uk": "mennä nappiin — чудово вдатися"
+        },
+        {
+          "term_fi": "selkokielellä",
+          "gloss_uk": "простою мовою",
+          "base_uk": "selkokieli — проста, легка мова"
+        },
+        {
+          "term_fi": "tismalleen",
+          "gloss_uk": "точно",
+          "base_uk": "tismalleen — точно, точнісінько"
+        },
+        {
+          "term_fi": "itsetunto",
+          "gloss_uk": "впевненість у собі",
+          "base_uk": "itsetunto — самоповага, впевненість у собі"
+        },
+        {
+          "term_fi": "palautu",
+          "gloss_uk": "повернулася",
+          "base_uk": "palautua — повертатися, відновлюватися"
+        },
+        {
+          "term_fi": "arvokasta",
+          "gloss_uk": "цінне",
+          "base_uk": "arvokas — цінний"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:9bc7662642af83999a8a0454f0f1be0aa68eeb3f651c869ae380389f1e67201b"
+      }
+    },
+    {
+      "id": "gloss-talk-tunnistaa-ja-tunnustaa",
+      "lesson_id": "talk-tunnistaa-ja-tunnustaa",
+      "glosses": [
+        {
+          "term_fi": "tunnistaako",
+          "gloss_uk": "чи розпізнають",
+          "base_uk": "tunnistaa — розпізнавати, помічати"
+        },
+        {
+          "term_fi": "tunnustaako",
+          "gloss_uk": "чи зізнаються",
+          "base_uk": "tunnustaa — зізнаватися, визнавати"
+        },
+        {
+          "term_fi": "kansallisuutta",
+          "gloss_uk": "національностей",
+          "base_uk": "kansallisuus — національність"
+        },
+        {
+          "term_fi": "vajavaisuus",
+          "gloss_uk": "вада, те, чого бракує",
+          "base_uk": "vajavaisuus — нестача, недосконалість"
+        },
+        {
+          "term_fi": "rehellisen",
+          "gloss_uk": "чесної",
+          "base_uk": "rehellinen — чесний"
+        },
+        {
+          "term_fi": "lukihäiriö",
+          "gloss_uk": "дислексія, труднощі з читанням",
+          "base_uk": "lukihäiriö — дислексія"
+        },
+        {
+          "term_fi": "päätellä",
+          "gloss_uk": "зробити висновок",
+          "base_uk": "päätellä — робити висновок"
+        },
+        {
+          "term_fi": "heikkoutta",
+          "gloss_uk": "слабкість",
+          "base_uk": "heikkous — слабкість"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:7ac3a35c61c1bd2843a86e920c49cd9362e4d66ff789280c036c655f1f1f7d4c"
+      }
+    },
+    {
+      "id": "gloss-talk-selkokielen-tulkki",
+      "lesson_id": "talk-selkokielen-tulkki",
+      "glosses": [
+        {
+          "term_fi": "selkokielen tulkki",
+          "gloss_uk": "перекладач на просту мову",
+          "base_uk": "tulkki — усний перекладач; selkokieli — проста мова"
+        },
+        {
+          "term_fi": "kuvailemaan",
+          "gloss_uk": "описати",
+          "base_uk": "kuvailla — описувати"
+        },
+        {
+          "term_fi": "tarvittaessa",
+          "gloss_uk": "за потреби",
+          "base_uk": "tarvittaessa — за потреби"
+        },
+        {
+          "term_fi": "selkärangassa",
+          "gloss_uk": "тут: увійшло в кров, звичка",
+          "base_uk": "selkäranka — хребет"
+        },
+        {
+          "term_fi": "nollasta",
+          "gloss_uk": "з нуля",
+          "base_uk": "nolla — нуль"
+        },
+        {
+          "term_fi": "suhtaudun",
+          "gloss_uk": "ставлюся",
+          "base_uk": "suhtautua — ставитися до чогось"
+        },
+        {
+          "term_fi": "päättymätön",
+          "gloss_uk": "нескінченний",
+          "base_uk": "päättymätön — нескінченний"
+        },
+        {
+          "term_fi": "pyrkiä",
+          "gloss_uk": "прагнути",
+          "base_uk": "pyrkiä — прагнути чогось"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:d1e3d2060c86672bce2602767545efeedac2e5fa60ee4db9eaaaa15a2102e92f"
+      }
+    },
+    {
+      "id": "gloss-talk-paahine-lainaksi",
+      "lesson_id": "talk-paahine-lainaksi",
+      "glosses": [
+        {
+          "term_fi": "päähinettä",
+          "gloss_uk": "головний убір",
+          "base_uk": "päähine — головний убір"
+        },
+        {
+          "term_fi": "kunniatehtävä",
+          "gloss_uk": "почесне завдання",
+          "base_uk": "kunnia — честь; tehtävä — завдання"
+        },
+        {
+          "term_fi": "kuvitella",
+          "gloss_uk": "уявити",
+          "base_uk": "kuvitella — уявляти"
+        },
+        {
+          "term_fi": "juutalainen",
+          "gloss_uk": "єврейський, єврей",
+          "base_uk": "juutalainen — єврейський, єврей"
+        },
+        {
+          "term_fi": "suotavaa",
+          "gloss_uk": "бажано, прийнято",
+          "base_uk": "suotava — бажаний, прийнятний"
+        },
+        {
+          "term_fi": "edellyttää",
+          "gloss_uk": "вимагає",
+          "base_uk": "edellyttää — вимагати, передбачати"
+        },
+        {
+          "term_fi": "ennakolta",
+          "gloss_uk": "заздалегідь",
+          "base_uk": "ennakolta — заздалегідь"
+        },
+        {
+          "term_fi": "kunnioittava ele",
+          "gloss_uk": "жест поваги",
+          "base_uk": "ele — жест; kunnioittaa — поважати"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:745ea6a8f71f8ddc370df6ff8b473c698b2dc56c07ba2297bf9fbb3f7c440b0e"
+      }
+    },
+    {
+      "id": "gloss-talk-nakyma-ylhaalta",
+      "lesson_id": "talk-nakyma-ylhaalta",
+      "glosses": [
+        {
+          "term_fi": "hyödynnettäväksi",
+          "gloss_uk": "щоб скористатися",
+          "base_uk": "hyödyntää — використовувати"
+        },
+        {
+          "term_fi": "parvelle",
+          "gloss_uk": "на галерею, на балкон у залі",
+          "base_uk": "parvi — галерея, верхній ярус, зграя"
+        },
+        {
+          "term_fi": "innostuivat",
+          "gloss_uk": "захопилися",
+          "base_uk": "innostua — захопитися"
+        },
+        {
+          "term_fi": "uskonnollisten",
+          "gloss_uk": "релігійних",
+          "base_uk": "uskonnollinen — релігійний"
+        },
+        {
+          "term_fi": "varjot",
+          "gloss_uk": "тіні",
+          "base_uk": "varjo — тінь"
+        },
+        {
+          "term_fi": "lukumääriä",
+          "gloss_uk": "кількість",
+          "base_uk": "lukumäärä — кількість"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:6f418bf0c61be54233f543ba5d03173b8fe223c81cef0e8a950bb9ee9135822b"
+      }
+    },
+    {
+      "id": "gloss-talk-leijonat-ja-tahdet",
+      "lesson_id": "talk-leijonat-ja-tahdet",
+      "glosses": [
+        {
+          "term_fi": "perinteet",
+          "gloss_uk": "традиції",
+          "base_uk": "perinne — традиція"
+        },
+        {
+          "term_fi": "vaikuttava",
+          "gloss_uk": "вражаючий",
+          "base_uk": "vaikuttava — вражаючий"
+        },
+        {
+          "term_fi": "vartioivat",
+          "gloss_uk": "стережуть",
+          "base_uk": "vartioida — стерегти, охороняти"
+        },
+        {
+          "term_fi": "lain tauluja",
+          "gloss_uk": "скрижалі закону",
+          "base_uk": "laki — закон; taulu — таблиця, дошка"
+        },
+        {
+          "term_fi": "hihkui",
+          "gloss_uk": "вигукувала від радості",
+          "base_uk": "hihkua — вигукувати від захвату"
+        },
+        {
+          "term_fi": "oivalluksen",
+          "gloss_uk": "відкриття, здогаду",
+          "base_uk": "oivallus — раптове розуміння, здогад"
+        },
+        {
+          "term_fi": "päällekkäin",
+          "gloss_uk": "одне на одному",
+          "base_uk": "päällekkäin — одне на одному"
+        },
+        {
+          "term_fi": "kolmiosta",
+          "gloss_uk": "з (двох) трикутників",
+          "base_uk": "kolmio — трикутник"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:311baf244deef155a8e8e7415a3d17171074aad47dcb983304bab0810120671e"
+      }
+    },
+    {
+      "id": "gloss-talk-yksi-tuttu-sana",
+      "lesson_id": "talk-yksi-tuttu-sana",
+      "glosses": [
+        {
+          "term_fi": "kertomuksen",
+          "gloss_uk": "розповідь, історію",
+          "base_uk": "kertomus — розповідь, історія"
+        },
+        {
+          "term_fi": "täyttä hebreaa",
+          "gloss_uk": "зовсім незрозуміло, як китайська грамота",
+          "base_uk": "olla täyttä hebreaa — бути зовсім незрозумілим"
+        },
+        {
+          "term_fi": "hiirenhiljaa",
+          "gloss_uk": "тихо як мишки",
+          "base_uk": "hiirenhiljaa — дуже тихо"
+        },
+        {
+          "term_fi": "herkuillakin on sijansa",
+          "gloss_uk": "є місце й смаколикам",
+          "base_uk": "herkku — смаколик; sija — місце"
+        },
+        {
+          "term_fi": "rauhoittuivat",
+          "gloss_uk": "заспокоїлися",
+          "base_uk": "rauhoittua — заспокоюватися"
+        },
+        {
+          "term_fi": "päätteeksi",
+          "gloss_uk": "наприкінці",
+          "base_uk": "päätteeksi — наприкінці"
+        },
+        {
+          "term_fi": "kokoontuivat piiriin",
+          "gloss_uk": "зібралися в коло",
+          "base_uk": "kokoontua — збиратися; piiri — коло"
+        },
+        {
+          "term_fi": "mieleenpainuvinta",
+          "gloss_uk": "те, що запам'яталося найбільше",
+          "base_uk": "mieleenpainuva — той, що запам'ятовується"
+        }
+      ],
+      "provenance": "project_original_editorial_draft",
+      "quality_status": "pending_S2_teacher_review",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:898f15f75af3ae04e197fb8643c45901cbe7b6d0b76fdac809fc902e3c8794ae"
+      }
     }
   ]
 }

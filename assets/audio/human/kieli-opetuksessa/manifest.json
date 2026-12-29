@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-29",
+  "purpose": "Short passages of a podcast about language in teaching, for LEARN listening (learning/exercises/b1/audio-long/human-talk-v1.json). Not an exam recording.",
+  "work": "Keskusteluja saavutettavuudesta, osa 3: Kielellisen saavutettavuuden huomioiminen opetuksessa (podcast)",
+  "speakers": "Maija Tervola, Hanna-Ilona Härmävaara, Susanna Mettälä, Pipsa Ekman",
+  "publisher": "Tampereen yliopisto",
+  "source_page": "https://aoe.fi/#/materiaali/5801",
+  "source_files": [
+    {
+      "file": "https://aoe.fi/api/v1/download/file/osa3kielellinensaavutettavuus-1777304532215.mp3",
+      "sha256": "1235259383622c807732ec8b1a3bfdc190c50c05f0cb46df26ff0481a0d2b114",
+      "bytes": 66319057
+    }
+  ],
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "speaker_note": "Two guests and two hosts, named in the recording. The publisher's text version (slightly standardised) was used to check the words.",
+  "changes": "The passages are cut out of the publisher's recording, mixed to one channel, brought to one loudness with a 40 ms fade at each end and saved as MP3 (96 kb/s). The captions are new: the words come from two independent speech recognisers, and each word was scored against the sound. Fillers (niinku, tota), repetitions and false starts are left out; colloquial forms are kept as they are said. The passages and the captions are shared under the same licence, CC BY-SA 4.0.",
+  "about_uk": "мова в навчанні",
+  "voice_uk": "жива розмова колег, розмовна мова, швидкий темп",
+  "credit_uk": "Говорять Maija Tervola, Hanna-Ilona Härmävaara, Susanna Mettälä і Pipsa Ekman. Уривок із подкасту «Keskusteluja saavutettavuudesta», Tampereen yliopisto",
+  "captions_note_uk": "Текст звірено з текстом, який дав видавець, і з програмами розпізнавання; на слух текст ніхто не звіряв. Розмовні форми залишено, а повтори й слова-заповнювачі (niinku, tota) пропущено.",
+  "checked_by_ear": false,
+  "total_seconds": 451.24,
+  "total_bytes": 5418091,
+  "items": [
+    {
+      "id": "eli-sana",
+      "title_fi": "Opettajan vinkki",
+      "path": "assets/audio/human/kieli-opetuksessa/eli-sana.mp3",
+      "captions_path": "assets/audio/human/kieli-opetuksessa/eli-sana.fi.vtt",
+      "start_seconds": 671.14,
+      "end_seconds": 721.28,
+      "duration_seconds": 50.18,
+      "gain_db": 17.1,
+      "bytes": 602533,
+      "sha256": "9009aa3b31fa95b4f39b9922bcbd69879aadfd129481d6ff1b1097fae2b82e8c"
+    },
+    {
+      "id": "arjen-kieli",
+      "title_fi": "Kuinka kauan?",
+      "path": "assets/audio/human/kieli-opetuksessa/arjen-kieli.mp3",
+      "captions_path": "assets/audio/human/kieli-opetuksessa/arjen-kieli.fi.vtt",
+      "start_seconds": 751.36,
+      "end_seconds": 792.82,
+      "duration_seconds": 41.51,
+      "gain_db": 15.2,
+      "bytes": 498461,
+      "sha256": "cd0512b379db8737d2ec925d0c8e82aea87d44dcee36d9efa44b147b5933968d"
+    },
+    {
+      "id": "ensin-potilas",
+      "title_fi": "Lääkärikurssi",
+      "path": "assets/audio/human/kieli-opetuksessa/ensin-potilas.mp3",
+      "captions_path": "assets/audio/human/kieli-opetuksessa/ensin-potilas.fi.vtt",
+      "start_seconds": 1650.92,
+      "end_seconds": 1708.55,
+      "duration_seconds": 57.68,
+      "gain_db": 16.6,
+      "bytes": 692498,
+      "sha256": "daee3c4cfa5667fa1df299c0d7c01ea47c1be9f758209976343111028ea7309d"
+    },
+    {
+      "id": "kurssin-saannot",
+      "title_fi": "Kurssin alussa",
+      "path": "assets/audio/human/kieli-opetuksessa/kurssin-saannot.mp3",
+      "captions_path": "assets/audio/human/kieli-opetuksessa/kurssin-saannot.fi.vtt",
+      "start_seconds": 1295.88,
+      "end_seconds": 1340.44,
+      "duration_seconds": 44.59,
+      "gain_db": 18.5,
+      "bytes": 535450,
+      "sha256": "40770e8e34568dfb866d4d8c60dd58ac4146a7d8bb043b93bf91036439ae4fe9"
+    },
+    {
+      "id": "sana-omasta-kielesta",
+      "title_fi": "Ensimmäinen tapaaminen",
+      "path": "assets/audio/human/kieli-opetuksessa/sana-omasta-kielesta.mp3",
+      "captions_path": "assets/audio/human/kieli-opetuksessa/sana-omasta-kielesta.fi.vtt",
+      "start_seconds": 1423.26,
+      "end_seconds": 1467.82,
+      "duration_seconds": 44.59,
+      "gain_db": 16.5,
+      "bytes": 535450,
+      "sha256": "e07e3e695315682e2cc97dbabc0a24208abca026c790c8130a6f64f6f2185cf9"
+    },
+    {
+      "id": "laiskuuden-puolelle",
+      "title_fi": "Varoituksen sana",
+      "path": "assets/audio/human/kieli-opetuksessa/laiskuuden-puolelle.mp3",
+      "captions_path": "assets/audio/human/kieli-opetuksessa/laiskuuden-puolelle.fi.vtt",
+      "start_seconds": 2114.16,
+      "end_seconds": 2161.5,
+      "duration_seconds": 47.39,
+      "gain_db": 15.2,
+      "bytes": 568991,
+      "sha256": "0d6c6dbdd0e756a607fe39f04dc45d1ac1f324251d00368d6905595b063077d6"
+    },
+    {
+      "id": "korjaa-virheeni",
+      "title_fi": "Viime tunnilla",
+      "path": "assets/audio/human/kieli-opetuksessa/korjaa-virheeni.mp3",
+      "captions_path": "assets/audio/human/kieli-opetuksessa/korjaa-virheeni.fi.vtt",
+      "start_seconds": 2162.02,
+      "end_seconds": 2222.26,
+      "duration_seconds": 60.29,
+      "gain_db": 15.3,
+      "bytes": 723845,
+      "sha256": "3e5d094c0c672fbdfb19035c4180b405a526cde323a0406a7184ecae596033cf"
+    },
+    {
+      "id": "painia-kielen-kanssa",
+      "title_fi": "Erään tutkimuksen tulos",
+      "path": "assets/audio/human/kieli-opetuksessa/painia-kielen-kanssa.mp3",
+      "captions_path": "assets/audio/human/kieli-opetuksessa/painia-kielen-kanssa.fi.vtt",
+      "start_seconds": 2650.28,
+      "end_seconds": 2699.78,
+      "duration_seconds": 49.53,
+      "gain_db": 16.7,
+      "bytes": 594696,
+      "sha256": "c966bc62378498b6d4fb883b0c3b15746d6b246a656e9c21bed1dc143ab0a345"
+    },
+    {
+      "id": "vain-minulla-on-vaikeaa",
+      "title_fi": "Luulo ja totuus",
+      "path": "assets/audio/human/kieli-opetuksessa/vain-minulla-on-vaikeaa.mp3",
+      "captions_path": "assets/audio/human/kieli-opetuksessa/vain-minulla-on-vaikeaa.fi.vtt",
+      "start_seconds": 915.44,
+      "end_seconds": 970.88,
+      "duration_seconds": 55.48,
+      "gain_db": 17.2,
+      "bytes": 666167,
+      "sha256": "f8370c881ade5f16f21a0ab86e5ee6007ac48e4765715f20874c89c5ece0fb52"
+    }
+  ]
+}

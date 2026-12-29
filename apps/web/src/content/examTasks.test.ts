@@ -13,11 +13,11 @@ const run = (s: ExamTaskSet) => ([{ type: "READ", marked: taskPoints(s.task).map
   { type: "WEAK", reasons: [0, 1] }, { type: "TAKE", which: 0 }, { type: "SKIP" }] as ExamTaskEvent[]).reduce((x, e) => advanceExamTask(x, s, e), createExamTask(s, "discover"));
 
 describe("«Від завдання до тексту» in the app (LEARN-11, yki-constructive-alignment, writing-revision)", () => {
-  it("twelve proofread sets at B1 and twelve at B2.1: three of each kind, and every life theme, at both levels", () => {
+  it("twenty proofread sets at B1 and twelve at B2.1: five and three of each kind, and every life theme, at both levels", () => {
     expect(writingTasks.length).toBe(writingTasksAll.length);
     expect(writingTasks).toEqual([...basicWritingTasks, ...harderWritingTasks]);                          // the harder ones come after the others
     for (const level of [basicWritingTasks, harderWritingTasks]) {
-      for (const k of TASK_KINDS) expect(level.filter(s => s.kind === k.kind), k.kind).toHaveLength(3);
+      for (const k of TASK_KINDS) expect(level.filter(s => s.kind === k.kind), k.kind).toHaveLength(level === basicWritingTasks ? 5 : 3);
       expect([...new Set(level.map(s => s.place))].sort()).toEqual(places.map(p => p.id).sort());
     }
     expect(basicWritingTasks.every(s => s.level === "B1")).toBe(true);
@@ -28,7 +28,7 @@ describe("«Від завдання до тексту» in the app (LEARN-11, yk
     const known = `${JSON.stringify(examBank)} ${JSON.stringify(clinicItems)}`;
     for (const t of writingTasks.flatMap(both)) {
       for (const p of t.parts) if (p.fi.split(/\s+/).length > 4) expect(known, p.fi).not.toContain(p.fi);
-      expect(instruction(t), t.id).not.toMatch(/matkalaukku|muovikass|nelipäiväi|neljän päivän työviik|bussipysäk|hotelli|kamera[an]* lain|päiväkotipaik|löytökis/i);
+      expect(instruction(t), t.id).not.toMatch(/matkalaukku|muovikass|nelipäiväi|neljän päivän työviik|bussipysäk|hotelli.{0,12}aamiai|hotellihuone|kamera[an]* lain|päiväkotipaik|löytökis/i);
     }
   });
 

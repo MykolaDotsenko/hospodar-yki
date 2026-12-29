@@ -121,4 +121,23 @@ export const EXTERNAL_MISSION_PLACE: Readonly<Record<string, PlaceId | null>> = 
   "ytm-lehmat-laitumella": "environment",      // grazing: animals, food, landscape
   "ytm-ateriarytmi": "health",                 // when and how often to eat
   "ytm-nosta-viisaasti": "work",               // lifting at work
+  // Round of 29.12.2026: videos from the same search as the live talk of that day (aoe.fi materials that link to YouTube, and the channels behind them).
+  "ytm-hatatilanteessa": "health",
+  "ytm-sydaniskuri": "health",
+  "ytm-ateria-ikaantyneelle": "health",
+  "ytm-muistioireinen": "identity",
+  "ytm-liikkumaan-innostaminen": "health",
+  "ytm-esteeton-ymparisto": "housing",
+  "ytm-suomi-ja-nato": "society",
+  "ytm-suomi-ja-eu": "society",
+  "ytm-mita-on-diplomatia": "society",
+  "ytm-turvallinen-kirjautuminen": "services",
+  "ytm-voiko-tahan-luottaa": "society",
+  "ytm-pensasaidan-leikkuu": "housing",
+  "ytm-retki-navettaan": "travel",
+  "ytm-yhteinen-kieli-tyossa": "work",
+  "ytm-mita-tasot-tarkoittavat": "identity",
+  "ytm-mittojen-otto": "services",
+  "ytm-katsomukset-tyossa": "culture",
+  "ytm-raha-ja-laskut": "services",
 });

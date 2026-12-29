@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-29",
+  "purpose": "Short passages of a video interview about numbers and learning in cleaning work, for LEARN listening (learning/exercises/b1/audio-long/human-talk-v1.json). Not an exam recording.",
+  "work": "Matemaattisen osaamisen merkitys siivoustyössä (video)",
+  "speakers": "Paula Haanpää, Siskon Siivous",
+  "publisher": "Nordiskt Nätverk för Vuxnas Lärande",
+  "source_page": "https://aoe.fi/#/materiaali/1991",
+  "source_files": [
+    {
+      "file": "https://aoe.fi/api/v1/download/file/siskonsivous-1646123831922.mp4",
+      "sha256": "f130553e6109781e2dfc207088bb87e9b9e3611fa8bb1196cc55764393e5fdde",
+      "bytes": 293645947
+    }
+  ],
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "speaker_note": "The speaker is named in the video.",
+  "changes": "The passages are cut out of the publisher's recording, mixed to one channel, brought to one loudness with a 40 ms fade at each end and saved as MP3 (96 kb/s). The captions are new: the words come from two independent speech recognisers, and each word was scored against the sound. Fillers (niinku, tota), repetitions and false starts are left out; colloquial forms are kept as they are said. The passages and the captions are shared under the same licence, CC BY-SA 4.0.",
+  "about_uk": "робота в клінінговій фірмі",
+  "voice_uk": "жива розповідь, розмовна мова",
+  "credit_uk": "Говорить Paula Haanpää, Siskon Siivous. Уривок із відео «Matemaattisen osaamisen merkitys siivoustyössä», Nordiskt Nätverk för Vuxnas Lärande",
+  "captions_note_uk": "Видавець не дав тексту розмови. Його склали з двох програм розпізнавання, а кожне слово автоматично звірили зі звуком; на слух текст ніхто не звіряв. Розмовні форми залишено, а повтори й слова-заповнювачі (niinku, tota) пропущено.",
+  "checked_by_ear": false,
+  "total_seconds": 225.83,
+  "total_bytes": 2711375,
+  "items": [
+    {
+      "id": "kaikki-mitataan",
+      "title_fi": "Tavallinen työpäivä",
+      "path": "assets/audio/human/siivousfirma/kaikki-mitataan.mp3",
+      "captions_path": "assets/audio/human/siivousfirma/kaikki-mitataan.fi.vtt",
+      "start_seconds": 448.44,
+      "end_seconds": 510.94,
+      "duration_seconds": 62.54,
+      "gain_db": 11.2,
+      "bytes": 750804,
+      "sha256": "97f99478b9fa9ab58db1c8e85b1fdedbf79be8e7ad24fe848c1afb8a70b229d4"
+    },
+    {
+      "id": "kummi-tyopaikalla",
+      "title_fi": "Uusi työntekijä",
+      "path": "assets/audio/human/siivousfirma/kummi-tyopaikalla.mp3",
+      "captions_path": "assets/audio/human/siivousfirma/kummi-tyopaikalla.fi.vtt",
+      "start_seconds": 280.9,
+      "end_seconds": 323.66,
+      "duration_seconds": 42.79,
+      "gain_db": 10.4,
+      "bytes": 513821,
+      "sha256": "3296243c8d95527040d15f442ae204f1c485016995f5e604bbf7aa603991f8e6"
+    },
+    {
+      "id": "testiviikko-siivousfirmassa",
+      "title_fi": "Viikko ja sen jälkeen",
+      "path": "assets/audio/human/siivousfirma/testiviikko-siivousfirmassa.mp3",
+      "captions_path": "assets/audio/human/siivousfirma/testiviikko-siivousfirmassa.fi.vtt",
+      "start_seconds": 1336.04,
+      "end_seconds": 1391.58,
+      "duration_seconds": 55.59,
+      "gain_db": 10.0,
+      "bytes": 667421,
+      "sha256": "1a4b91035c0fd1cac3ba9b8832ab4f85f384f709bb75ea8f08de22e6f60d321e"
+    },
+    {
+      "id": "tunnistaa-ja-tunnustaa",
+      "title_fi": "Kysymys työntekijöistä",
+      "path": "assets/audio/human/siivousfirma/tunnistaa-ja-tunnustaa.mp3",
+      "captions_path": "assets/audio/human/siivousfirma/tunnistaa-ja-tunnustaa.fi.vtt",
+      "start_seconds": 826.26,
+      "end_seconds": 891.14,
+      "duration_seconds": 64.91,
+      "gain_db": 7.9,
+      "bytes": 779329,
+      "sha256": "f06eddb96f39a8a8626633bcb15b25fc4be48171fffae62c185d77c611283180"
+    }
+  ]
+}

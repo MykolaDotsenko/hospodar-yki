@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-29",
+  "purpose": "Short passages of a podcast in which a student tells how studies go with a disability, for LEARN listening (learning/exercises/b1/audio-long/human-talk-v1.json). Not an exam recording.",
+  "work": "Keskusteluja saavutettavuudesta, osa 1: Saavutettavuutta edistävä kulttuuri opiskelijan näkökulmasta (podcast)",
+  "speakers": "Joonas Tiilikka, Susanna Mettälä, Pipsa Ekman",
+  "publisher": "Tampereen yliopisto",
+  "source_page": "https://aoe.fi/#/materiaali/5532",
+  "source_files": [
+    {
+      "file": "https://aoe.fi/api/v1/download/file/osa1saavutettavuuttaedistavakulttuurioppijannakokulmasta-1770029111118.mp3",
+      "sha256": "de49960f8f466aac3e9e0efc899b89ee90a53769fc0bd7822bf1e4687ed27d3f",
+      "bytes": 74795196
+    }
+  ],
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "speaker_note": "A student and two hosts, named in the recording. The publisher's text version (slightly standardised) was used to check the words.",
+  "changes": "The passages are cut out of the publisher's recording, mixed to one channel, brought to one loudness with a 40 ms fade at each end and saved as MP3 (96 kb/s). The captions are new: the words come from two independent speech recognisers, and each word was scored against the sound. Fillers (niinku, tota), repetitions and false starts are left out; colloquial forms are kept as they are said. The passages and the captions are shared under the same licence, CC BY-SA 4.0.",
+  "about_uk": "навчання, коли погано бачиш",
+  "voice_uk": "жива розповідь, розмовна мова, швидкий темп",
+  "credit_uk": "Говорять Joonas Tiilikka, Susanna Mettälä і Pipsa Ekman. Уривок із подкасту «Keskusteluja saavutettavuudesta», Tampereen yliopisto",
+  "captions_note_uk": "Текст звірено з текстом, який дав видавець, і з програмами розпізнавання; на слух текст ніхто не звіряв. Розмовні форми залишено, а повтори й слова-заповнювачі (niinku, tota) пропущено.",
+  "checked_by_ear": false,
+  "total_seconds": 562.97,
+  "total_bytes": 6759516,
+  "items": [
+    {
+      "id": "kaverit-ympari-kaupunkia",
+      "title_fi": "Koulun jälkeen",
+      "path": "assets/audio/human/opiskelijan-nakokulma/kaverit-ympari-kaupunkia.mp3",
+      "captions_path": "assets/audio/human/opiskelijan-nakokulma/kaverit-ympari-kaupunkia.fi.vtt",
+      "start_seconds": 366.18,
+      "end_seconds": 413.59,
+      "duration_seconds": 47.44,
+      "gain_db": 5.8,
+      "bytes": 569618,
+      "sha256": "07f43a7f138a3b3e5060c7b502c122f1e7f13191602f83ecdc6eac491593d52f"
+    },
+    {
+      "id": "pyyda-apua",
+      "title_fi": "Kaupassa ja ryhmässä",
+      "path": "assets/audio/human/opiskelijan-nakokulma/pyyda-apua.mp3",
+      "captions_path": "assets/audio/human/opiskelijan-nakokulma/pyyda-apua.fi.vtt",
+      "start_seconds": 531.44,
+      "end_seconds": 576.72,
+      "duration_seconds": 45.32,
+      "gain_db": 5.6,
+      "bytes": 544227,
+      "sha256": "ca059838826cb6983e241d99eb9e55cc73ec148f87644f04b5f837466a6d8169"
+    },
+    {
+      "id": "kukaan-ei-kytannyt",
+      "title_fi": "Lukion aikaan",
+      "path": "assets/audio/human/opiskelijan-nakokulma/kukaan-ei-kytannyt.mp3",
+      "captions_path": "assets/audio/human/opiskelijan-nakokulma/kukaan-ei-kytannyt.fi.vtt",
+      "start_seconds": 785.74,
+      "end_seconds": 839.52,
+      "duration_seconds": 53.81,
+      "gain_db": 6.8,
+      "bytes": 646105,
+      "sha256": "ffcea4f3e1001b5aab5274a8c3f73a6e102ec7695de029e94fe0b98bd0730199"
+    },
+    {
+      "id": "kasi-pystyyn",
+      "title_fi": "Lomake opiskelijoille",
+      "path": "assets/audio/human/opiskelijan-nakokulma/kasi-pystyyn.mp3",
+      "captions_path": "assets/audio/human/opiskelijan-nakokulma/kasi-pystyyn.fi.vtt",
+      "start_seconds": 1392.64,
+      "end_seconds": 1461.76,
+      "duration_seconds": 69.15,
+      "gain_db": 6.7,
+      "bytes": 830111,
+      "sha256": "6c46f9d690a187799ccdc89548502baf11cb0058a0c0517ef05aad0b62c9fec2"
+    },
+    {
+      "id": "paras-asiantuntija",
+      "title_fi": "Kun tehtävä ei sovi",
+      "path": "assets/audio/human/opiskelijan-nakokulma/paras-asiantuntija.mp3",
+      "captions_path": "assets/audio/human/opiskelijan-nakokulma/paras-asiantuntija.fi.vtt",
+      "start_seconds": 1626.56,
+      "end_seconds": 1681.3,
+      "duration_seconds": 54.78,
+      "gain_db": 7.7,
+      "bytes": 657703,
+      "sha256": "19a8ccd76c1d9d29a4d226f49a10d47aad2ee3e2ae437d9298517b8d89b17569"
+    },
+    {
+      "id": "kyna-ja-paperi",
+      "title_fi": "Ruotsin tunneilla",
+      "path": "assets/audio/human/opiskelijan-nakokulma/kyna-ja-paperi.mp3",
+      "captions_path": "assets/audio/human/opiskelijan-nakokulma/kyna-ja-paperi.fi.vtt",
+      "start_seconds": 1737.38,
+      "end_seconds": 1808.54,
+      "duration_seconds": 71.21,
+      "gain_db": 9.2,
+      "bytes": 854876,
+      "sha256": "45f02c5d28c7c194874d9f76e6fc07e3386eaa2313417601e77f4a1848b0da5f"
+    },
+    {
+      "id": "hyva-heli",
+      "title_fi": "Ensimmäinen sanakoe",
+      "path": "assets/audio/human/opiskelijan-nakokulma/hyva-heli.mp3",
+      "captions_path": "assets/audio/human/opiskelijan-nakokulma/hyva-heli.fi.vtt",
+      "start_seconds": 1812.08,
+      "end_seconds": 1866.18,
+      "duration_seconds": 54.15,
+      "gain_db": 9.7,
+      "bytes": 650180,
+      "sha256": "1de5237cbd4870f359e0f2ede8dc3065bba09cef2c2c50827098a247e5d6f046"
+    },
+    {
+      "id": "sormi-suussa",
+      "title_fi": "Entä jos?",
+      "path": "assets/audio/human/opiskelijan-nakokulma/sormi-suussa.mp3",
+      "captions_path": "assets/audio/human/opiskelijan-nakokulma/sormi-suussa.fi.vtt",
+      "start_seconds": 1883.92,
+      "end_seconds": 1921.24,
+      "duration_seconds": 37.36,
+      "gain_db": 9.2,
+      "bytes": 448619,
+      "sha256": "7c5eeb60a0179ae01639ea94993f56176d9b222ecddf7689c8ac87a1f7854cd9"
+    },
+    {
+      "id": "yksinkertainen-on-kaunista",
+      "title_fi": "Hyvä esitys",
+      "path": "assets/audio/human/opiskelijan-nakokulma/yksinkertainen-on-kaunista.mp3",
+      "captions_path": "assets/audio/human/opiskelijan-nakokulma/yksinkertainen-on-kaunista.fi.vtt",
+      "start_seconds": 2031.38,
+      "end_seconds": 2063.56,
+      "duration_seconds": 32.21,
+      "gain_db": 11.5,
+      "bytes": 386866,
+      "sha256": "113ced4071f0588bdda1be0fc7e4f7e242c7db8014f3a96fc13c00bef1bbccc8"
+    },
+    {
+      "id": "kahvikupin-aaressa",
+      "title_fi": "Miten auttaa?",
+      "path": "assets/audio/human/opiskelijan-nakokulma/kahvikupin-aaressa.mp3",
+      "captions_path": "assets/audio/human/opiskelijan-nakokulma/kahvikupin-aaressa.fi.vtt",
+      "start_seconds": 2065.16,
+      "end_seconds": 2112.14,
+      "duration_seconds": 47.02,
+      "gain_db": 10.1,
+      "bytes": 564603,
+      "sha256": "71260017e56a4c35cb2c7b3832aa02006d681264154b2ee08f7dda6c1173fc4a"
+    },
+    {
+      "id": "kiitos-palvelusta",
+      "title_fi": "Palautetta",
+      "path": "assets/audio/human/opiskelijan-nakokulma/kiitos-palvelusta.mp3",
+      "captions_path": "assets/audio/human/opiskelijan-nakokulma/kiitos-palvelusta.fi.vtt",
+      "start_seconds": 2161.44,
+      "end_seconds": 2211.92,
+      "duration_seconds": 50.52,
+      "gain_db": 8.9,
+      "bytes": 606608,
+      "sha256": "e2ab64f65db080fbb5da8b8316e79731da91529b5e6b967ea934deaa9fd033ff"
+    }
+  ]
+}

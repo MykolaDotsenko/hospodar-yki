@@ -61,9 +61,9 @@ export function everyday(kit: Kit, i: number): void {
   if (own && /^(puhua|osata|ymmärtää|oppia)$/.test(own.lemma) && near(k, n)) { const x = t[next(i)]; if (every(x, r => LANGUAGE.has(r.lemma) && bare(r)) && !lemmaIs(t[t.indexOf(x!) + 1], set("kieli"))) put("language", "form", x!, x!, recast(x!, "sg.par"), own.lemma); }
   /* tulen koti, olen koti, olen töihin; lapset ovat koulu; olen ollut Suomi viisi vuotta */
   const who = own ?? (before.some(x => FORMS[x.low] || some(x, r => PERSON.has(r.lemma) && r.tag.endsWith("nom"))) ? k.r.find(r => finite(r) && r.cls === "verb") : undefined);
-  if (who && near(k, n)) {
+  if (who && near(k, n) && t[next(i)]) {
     let j = next(i); if (who.lemma === "olla" && t[j]?.low === "ollut" || t[j]?.low === "olleet") j = next(j);
-    const x = t[j]!, stop = ends(x) || /^(ja|mutta|koska|kun|sitten|kello|klo)$/.test(t[j + 1]?.low ?? "") || some(t[j + 1], r => TIME.has(r.lemma) || WEEKDAY.has(r.lemma) || r.cls === "num" || r.cls === "word");
+    const x = t[j] ?? n!, stop = ends(x) || /^(ja|mutta|koska|kun|sitten|kello|klo)$/.test(t[j + 1]?.low ?? "") || some(t[j + 1], r => TIME.has(r.lemma) || WEEKDAY.has(r.lemma) || r.cls === "num" || r.cls === "word");
     if (x.low === "koti" && stop) { if (who.lemma === "tulla" || GOING.has(who.lemma)) put("where-to", "form", x, x, "kotiin", "koti"); else if (who.lemma === "olla") put("where", "form", x, x, "kotona", "koti"); }
     if (who.lemma === "olla" && stop) {
       if (/^(töihin|kouluun|kotiin|kauppaan|sairaalaan|kirjastoon|työhön)$/.test(x.low)) put("where", "form", x, x, x.low === "kotiin" ? "kotona" : recast(x, x.r[0]!.tag.replace("ill", "ine")), x.r[0]!.lemma);
@@ -81,7 +81,7 @@ export function everyday(kit: Kit, i: number): void {
   /* kiitos sinun viesti → kiitos viestistäsi */
   if (k.low === "kiitos" && near(k, n) && near(n, t[i + 2])) { const w = Object.values(FORMS).find(x => x.gen === n!.low), x = t[i + 2]!; const r = x.r.find(y => y.cls === "noun" && /^(sg|pl)\.(nom|gen|par|ela)$/.test(y.tag) && !y.poss); if (w && r && every(x, y => y === r || y.cls === "noun" && !y.poss || verbish(y))) put("government", "form", n!, x, lex.possessed1(r.lemma, `${r.tag.slice(0, 2)}.ela`, w.own), "kiitos"); }
   /* ennen työ käyn, jälkeen työ olen */
-  if (k.low === "ennen" && near(k, n) && near(n, t[i + 2]) && every(n, r => r.cls === "noun" && bare(r)) && acts(t[i + 2])) put("before", "form", n!, n!, recast(n!, "sg.par"), "ennen");
+  if (k.low === "ennen" && near(k, n) && near(n, t[i + 2]) && every(n, r => r.cls === "noun" && bare(r)) && acts(t[i + 2]) && !some(t[i + 2], r => /pass/.test(r.tag))) put("before", "form", n!, n!, recast(n!, "sg.par"), "ennen");
   if (k.low === "jälkeen" && i === from && near(k, n)) { const q = phrase(i + 1); if (q && inCase(q, "nom gen par") && q.head.every(r => r.cls === "noun" && !r.poss) && near(t[q.b], t[q.b + 1]) && (acts(t[q.b + 1]) || FORMS[t[q.b + 1]!.low])) { const g = turn(q, "gen"); if (g) put("adposition-order", "form", k, t[q.b]!, `${like(k.text, g)} jälkeen`, "jälkeen"); } }
   /* viime viikko olin, maanantai menen, kello kymmenen aamu */
   if (/^(viime|ensi)$/.test(k.low) && n && LAST[n.low] && near(n, t[i + 2]) && acts(t[i + 2])) put("last-week", "form", n, n, LAST[n.low], n.low);

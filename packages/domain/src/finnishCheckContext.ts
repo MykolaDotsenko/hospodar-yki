@@ -78,7 +78,7 @@ export function context(kit: Kit, i: number): void {
   if (/^(pyytää|neuvoa|kehottaa|auttaa)$/.test(act) && near(k, n) && every(n, r => r.cls === "pron" && r.tag.endsWith(".acc")) && some(t[i + 2], r => r.tag === "inf3.ill")) put("government", "form", n!, n!, lex.inflect(n!.r[0]!.lemma, `${n!.r[0]!.tag.slice(0, 2)}.par`)[0], act);
   if (/^(lukea|lähettää|ostaa|näyttää|antaa|kertoa|opettaa)$/.test(act) && act !== "opettaa" && near(k, n) && every(n, r => r.cls === "pron" && r.tag === "sg.par" && /^(minä|sinä|hän)$/.test(r.lemma)) && near(n, t[i + 2])) { const q = phrase(i + 2); if (q && inCase(q, "par gen") && q.head.every(noun)) put("tell", "form", n!, n!, lex.inflect(n!.r[0]!.lemma, "sg.all")[0], act); }
   /* käytän ämpäri → ämpäriä; vietän aika lasten kanssa → aikaa */
-  if (act === "käyttää" && near(k, n) && !denied) { const q = phrase(next(i)); if (q && inCase(q, "nom") && q.head.every(r => noun(r) && !r.poss) && alone(q) && (personal || (!!inf || !!into) && !verb && before.some(x => some(x, r => finite(r) && PERSONAL.test(r.tag))) || before.some(x => some(x, r => r.tag.endsWith("nom"))))) put("government", "form", t[q.a]!, t[q.b]!, turn(q, "par"), act); }
+  if (act === "käyttää" && near(k, n) && !denied && !/^(joku|jokainen|kuka)$/.test(n!.low)) { const q = phrase(next(i)); if (q && inCase(q, "nom") && q.head.every(r => noun(r) && !r.poss) && alone(q) && (personal || (!!inf || !!into) && !verb && before.some(x => some(x, r => finite(r) && PERSONAL.test(r.tag))) || before.some(x => some(x, r => r.tag.endsWith("nom"))))) put("government", "form", t[q.a]!, t[q.b]!, turn(q, "par"), act); }
   if (act === "viettää" && n?.low === "aika" && near(k, n) && (ends(n) || some(t[i + 2], cased("gen", "ine", "ade")) || /^(yhdessä|kotona|siellä|täällä)$/.test(t[i + 2]?.low ?? ""))) put("object", "form", n, n, "aikaa", "aika");
 
   /* --- where and where to --- */
@@ -147,7 +147,7 @@ export function context(kit: Kit, i: number): void {
 
   /* --- questions --- */
   if (k.first && near(k, n) && verb && !verb.clitic && /(sg2|pl2)$/.test(verb.tag) && n!.low === (verb.tag.endsWith("sg2") ? "sinä" : "te") && /^[^.!?]*\?/.test(text.slice(k.end))) put("order", "form", k, k, `${k.text}${/[aouAOU]/.test(k.text) ? "ko" : "kö"}`, verb.lemma);
-  if (k.low === "jos" && p && /,/.test(k.gap) && near(k, n) && t.slice(seg(i - 1)[0], i).some(x => some(x, r => /^(tietää|kysyä|muistaa|ihmetellä|miettiä|tiedustella)$/.test(r.lemma) && r.cls === "verb" && (/neg$/.test(r.tag) || r.lemma !== "tietää" && r.lemma !== "muistaa")))) {
+  if (k.low === "jos" && p && /,/.test(k.gap) && near(k, n) && t.slice(seg(i - 1)[0], i).some(x => some(x, r => /^(tietää|kysyä|muistaa|ihmetellä|miettiä|tiedustella)$/.test(r.lemma) && r.cls === "verb" && (/neg$/.test(r.tag) || r.lemma !== "tietää" && r.lemma !== "muistaa")) && !(some(x, r => /^imp/.test(r.tag)) && some(x, r => r.lemma === "kysyä")))) {
     const m = later.findIndex(x => some(x, finite) && every(x, verbish)), v = later[m];
     if (v && m >= 1 && m <= 3) put("indirect", "form", k, v, `${v.low}${/[aou]/.test(v.low) ? "ko" : "kö"} ${text.slice(n!.start, later[m - 1]!.end)}`, "jos");
   }

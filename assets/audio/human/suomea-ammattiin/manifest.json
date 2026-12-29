@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-29",
+  "purpose": "Short passages of a video interview about teaching Finnish for a trade, for LEARN listening (learning/exercises/b1/audio-long/human-talk-v1.json). Not an exam recording.",
+  "work": "Tutustu ammattialaan ja opi suomea - koulutukset maahanmuuttaneille (video)",
+  "speakers": "Veera Viirtanen, Gradia",
+  "publisher": "Nordiskt Nätverk för Vuxnas Lärande",
+  "source_page": "https://aoe.fi/#/materiaali/3141",
+  "source_files": [
+    {
+      "file": "https://aoe.fi/api/v1/download/file/kielitieto4gradiahd1080p-1687181506186.mp4",
+      "sha256": "d7d3ce9af38fc2e0241dab16ef593870396a6529b6c1e5771b7f9a3d0494a964",
+      "bytes": 66800865
+    }
+  ],
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "speaker_note": "The speaker is named in the video.",
+  "changes": "The passages are cut out of the publisher's recording, mixed to one channel, brought to one loudness with a 40 ms fade at each end and saved as MP3 (96 kb/s). The captions are new: the words come from two independent speech recognisers, and each word was scored against the sound. Fillers (niinku, tota), repetitions and false starts are left out; colloquial forms are kept as they are said. The passages and the captions are shared under the same licence, CC BY-SA 4.0.",
+  "about_uk": "навчання фінської разом із фахом",
+  "voice_uk": "жива розповідь, спокійний темп",
+  "credit_uk": "Говорить Veera Viirtanen, Gradia. Уривок із відео «Tutustu ammattialaan ja opi suomea», Nordiskt Nätverk för Vuxnas Lärande",
+  "captions_note_uk": "Видавець не дав тексту розмови. Його склали з двох програм розпізнавання, а кожне слово автоматично звірили зі звуком; на слух текст ніхто не звіряв. Розмовні форми залишено, а повтори й слова-заповнювачі (niinku, tota) пропущено.",
+  "checked_by_ear": false,
+  "total_seconds": 74.92,
+  "total_bytes": 899388,
+  "items": [
+    {
+      "id": "selkokielen-tulkki",
+      "title_fi": "Aina päällä",
+      "path": "assets/audio/human/suomea-ammattiin/selkokielen-tulkki.mp3",
+      "captions_path": "assets/audio/human/suomea-ammattiin/selkokielen-tulkki.fi.vtt",
+      "start_seconds": 906.5,
+      "end_seconds": 981.39,
+      "duration_seconds": 74.92,
+      "gain_db": 7.9,
+      "bytes": 899388,
+      "sha256": "1a4ff133e62f9369ff802d252c37f2e8fd342569c104bbdaa2230dfa929078eb"
+    }
+  ]
+}

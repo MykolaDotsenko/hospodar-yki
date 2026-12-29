@@ -866,7 +866,7 @@
       "id": "check-duration",
       "rule": "duration",
       "title_uk": "Як довго?",
-      "why_uk": "«Скільки часу триває» — «kaksi vuotta». «За який час щось зроблено» — «kahdessa vuodessa».",
+      "why_uk": "«Скільки часу триває» — «kaksi vuotta». «За який час щось зроблено» — «kahdessa vuodessa». «На який час» — «viikoksi»: «lähden viikoksi».",
       "examples": [
         {
           "fi": "Opiskelin kaksi vuotta.",
@@ -876,8 +876,8 @@
       "family": null,
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-rozbir",
-        "content_hash": "sha256:f2ad3f7c00cf915f1bdba3d51fe0ea89a0424026732189ab58d96babc8fc6e2a"
+        "round": "2026-12-29-nabory",
+        "content_hash": "sha256:894f97e7f2baa1af142493529cf72c10085d4a5323581b55c69fd48539d3d3b3"
       }
     },
     {
@@ -1210,12 +1210,38 @@
         "loppua": "«Lopettaa» — хтось закінчує щось. «Loppua» — щось закінчується само.",
         "rikkoutua": "«Rikkoa» — хтось ламає щось. «Rikkoutua» — щось зламалося само.",
         "osata": "«Tietää» — знати факт, відповідь. «Osata» — вміти щось робити: плавати, готувати; а також знати мову.",
-        "soittaa": "«Pelata» — грати у футбол, шахи, комп'ютерну гру. «Soittaa» — грати на інструменті або дзвонити."
+        "soittaa": "«Pelata» — грати у футбол, шахи, комп'ютерну гру. «Soittaa» — грати на інструменті або дзвонити.",
+        "aloittaa": "«Aloittaa» — починати щось: курс, роботу. «Alkaa» — починатися (урок, дощ) або, перед дієсловом, почати щось робити: «alan lukea».",
+        "avautua": "«Avata» — хтось відчиняє або відкриває щось. «Avautua» — щось відчиняється або відкривається само: двері, сторінка, магазин.",
+        "johtua": "«Johtaa» — вести кудись, керувати. «Johtua» — виникати через щось: «mistä se johtuu» — через що це.",
+        "kauan": "Про тривалість питають «kuinka kauan» або «kuinka pitkään». «Pitkä» — довгий: шлях, лист, перерва."
       },
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-rozbir",
-        "content_hash": "sha256:a00f45f6e46d7fead6bdfc80484ce75a6647ce6a481eff357b674e45ad753721"
+        "round": "2026-12-29-nabory",
+        "content_hash": "sha256:bcee91d61a02a47a0f971a8e250d1d75fc36ebe501df4543137c7e1603c57b6e"
+      }
+    },
+    {
+      "id": "check-set-phrase",
+      "rule": "set-phrase",
+      "title_uk": "Так заведено казати",
+      "why_uk": "Це сталий вислів: відмінки в ньому не змінюються, тож його варто запам'ятати цілим.",
+      "examples": [
+        {
+          "fi": "Olen samaa mieltä.",
+          "uk": "Я такої самої думки."
+        },
+        {
+          "fi": "Soitan ensi tilassa.",
+          "uk": "Зателефоную за першої нагоди."
+        }
+      ],
+      "family": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-nabory",
+        "content_hash": "sha256:75527b1e67d873789435d4d11e546caa20a353826d4a8b58930465659d50fbe1"
       }
     },
     {

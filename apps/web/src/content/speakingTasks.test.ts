@@ -14,11 +14,11 @@ const run = (s: ExamTaskSet) => ([{ type: "READ", marked: taskPoints(s.task).map
   { type: "WEAK", reasons: [0, 1] }, { type: "TAKE", which: 0 }, { type: "SKIP" }] as ExamTaskEvent[]).reduce((x, e) => advanceExamTask(x, s, e), createExamTask(s, "discover"));
 
 describe("«Від завдання до відповіді» in the app (LEARN-10, yki-constructive-alignment, pre-task-planning)", () => {
-  it("twelve proofread sets at B1 and twelve at B2.1: three of each kind that was hard in the 2011 data, and every life theme, at both levels", () => {
+  it("twenty proofread sets at B1 and twelve at B2.1: five and three of each kind that was hard in the 2011 data, and every life theme, at both levels", () => {
     expect(speakingTasks.length).toBe(speakingTasksAll.length);
     expect(speakingTasks).toEqual([...basicSpeakingTasks, ...harderSpeakingTasks]);                       // the harder ones come after the others
     for (const level of [basicSpeakingTasks, harderSpeakingTasks]) {
-      for (const k of SPEAKING_KINDS) expect(level.filter(s => s.kind === k.kind), k.kind).toHaveLength(3);
+      for (const k of SPEAKING_KINDS) expect(level.filter(s => s.kind === k.kind), k.kind).toHaveLength(level === basicSpeakingTasks ? 5 : 3);
       expect([...new Set(level.map(s => s.place))].sort()).toEqual(places.map(p => p.id).sort());
     }
     expect(basicSpeakingTasks.every(s => s.level.startsWith("B1"))).toBe(true);
