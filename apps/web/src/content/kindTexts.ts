@@ -3,7 +3,7 @@
  * answers are kept (domain taskLabels.ts), and what to open next of one kind. Tasks without a key (an own retelling, a
  * YouTube question) have no such place and are not here.
  */
-import { answeredTexts, courseTaskDone, kindReport, levelBand, LEVEL_BANDS, type Genre, type LabelledText, type LearnerState, type TextRecord } from "@hospodar/domain";
+import { answeredTexts, courseTaskDone, kindReport, levelBand, LEVEL_BANDS, realPieces, type Genre, type LabelledText, type LearnerState, type TextRecord } from "@hospodar/domain";
 import inference from "../../../../learning/exercises/b1/high-yield/reading-inference-bank.json";
 import { baseline } from "./diagnostic.ts";
 import { briefSets } from "./briefs.ts";
@@ -16,6 +16,7 @@ import { masterclasses } from "./masterclasses.ts";
 import { matters } from "./matters.ts";
 import { photoSituations } from "./photoSituations.ts";
 import { readingItems } from "./reading.ts";
+import { realThemes } from "./realFinnish.ts";
 import { packSets } from "./severalTexts.ts";
 import { listeningCheckIds } from "./skillRetention.ts";
 import { stanceSets } from "./stance.ts";
@@ -37,6 +38,7 @@ const records: readonly (readonly [string, TextRecord])[] = [
   ...inSet("views", viewSets), ...inSet("thought", thoughtSets), ...inSet("twice", twiceSets), ...inSet("fast", fastSets), ...inSet("stance", stanceSets), ...inSet("scene", videoScenes),
   ...briefSets.flatMap(set => (["discover", "check"] as const).flatMap(mode => (mode === "check" ? set.delayed_check.briefs : set.briefs).map((b, at) => [b.id, { from: "briefs", set: set.id, mode, at }] as const))),
   ...packSets.flatMap(set => (["discover", "check"] as const).flatMap(mode => (mode === "check" ? set.delayed_check.pack : set.pack).texts.map((t, at) => [t.id, { from: "packs", set, mode, at }] as const))),
+  ...realThemes.flatMap(t => (["discover", "check"] as const).flatMap(mode => realPieces(t, mode).map((p, at) => [p.id, { from: "real", set: t.id, mode, at }] as const))),
   ...matters.flatMap(m => [[`${m.id}-offers`, { from: "matterOffers", set: m.id }], [`${m.id}-voice`, { from: "matterVoice", set: m.id }]] as const),
 ];
 export const labelledTexts: readonly LabelledText[] = records.flatMap(([id, record]) => { const label = labelOf(id); return label ? [{ id, label, record }] : []; });

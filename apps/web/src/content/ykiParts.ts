@@ -25,6 +25,7 @@ import { twiceSets } from "./listenTwice.ts";
 import { packSets } from "./severalTexts.ts";
 import { viewSets } from "./twoViews.ts";
 import { thoughtSets } from "./thoughtLine.ts";
+import { realThemes } from "./realFinnish.ts";
 import { fastSets } from "./fastSpeech.ts";
 import { stanceSets } from "./stance.ts";
 import { listenerSets } from "./twoListeners.ts";
@@ -60,6 +61,7 @@ const TASKS: Record<string, () => CourseTask[]> = {
   packs: () => cardsOf(packSets),
   views: () => cardsOf(viewSets),
   thought: () => cardsOf(thoughtSets),
+  real: () => cardsOf(realThemes),
   longread: () => session("longread"),
   evidence: () => session("reading"),
   parts: () => cardsOf(partsSets),

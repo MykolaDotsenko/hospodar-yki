@@ -15,6 +15,7 @@ import { countUk, durationUk } from "../ui/formatUk.ts";
 import { TaskAudio } from "../ui/TaskAudio.tsx";
 import { packAbout, packSets, packsNext } from "../content/severalTexts.ts";
 import { viewSets, viewsNext } from "../content/twoViews.ts";
+import { realNext, realThemes } from "../content/realFinnish.ts";
 import { thoughtNext, thoughtSets } from "../content/thoughtLine.ts";
 import { debouncedSave } from "../ui/leaveFlush.ts";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
@@ -29,12 +30,13 @@ type Loaded = { kind: "loading" } | { kind: "ready"; draft: ReadingDraftRow | nu
 const JUDGE_UK: Record<ReadingJudgement, string> = { same: "Те саме за змістом", partly: "Частково", different: "Інше" };
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 
-export function ReadingScreen({ repository, snapshot, onSaved, onHome, initialId, back, listenFirst, onPacks, onViews, onThought }: {
+export function ReadingScreen({ repository, snapshot, onSaved, onHome, initialId, back, listenFirst, onPacks, onViews, onThought, onReal }: {
   repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onHome: () => void; initialId?: string | null;
   /** The library's «Спершу послухати»: a text with a read-aloud recording opens by ear first (never a resumed draft). */
   listenFirst?: boolean;
   /** «Кілька текстів разом»: one set, or (null) their list. */ onPacks?: ((id: string | null) => void) | undefined;
   /** «Хід думки»: one set, or (null) their list. */ onThought?: ((id: string | null) => void) | undefined;
+  /** «Справжня фінська»: one theme, or (null) their list. */ onReal?: ((id: string | null) => void) | undefined;
   /** «Дві думки про одне»: one set, or (null) their list. */ onViews?: ((id: string | null) => void) | undefined;
   /** Opened as a step of a place's «Ціла справа»: leaving the task (done, save and exit, discard) returns to that place. */
   back?: { label: string; go: () => void };
@@ -97,7 +99,7 @@ export function ReadingScreen({ repository, snapshot, onSaved, onHome, initialId
   if (item) return <Reading key={item.id} item={item} repository={repository} snapshot={snapshot}
     initialDraft={resume ? loaded.draft : null} onSaved={onSaved} onExit={back?.go ?? clear} onHome={back?.go ?? onHome} exitLabel={back?.label}
     listenFirst={Boolean(listenFirst)} />;
-  const done = knownTaskIds(snapshot.state), pack = onPacks ? packsNext(snapshot.state) : null, views = onViews ? viewsNext(snapshot.state) : null, thought = onThought ? thoughtNext(snapshot.state) : null;
+  const done = knownTaskIds(snapshot.state), pack = onPacks ? packsNext(snapshot.state) : null, views = onViews ? viewsNext(snapshot.state) : null, thought = onThought ? thoughtNext(snapshot.state) : null, real = onReal ? realNext(snapshot.state) : null;
   return (
     <section className="panel" data-accent="reading" aria-labelledby="rd-title">
       <Eyebrow accent="reading">Навчання · читання</Eyebrow>
@@ -112,6 +114,22 @@ export function ReadingScreen({ repository, snapshot, onSaved, onHome, initialId
           </button></li>
         ))}
       </ul>
+      {onReal && realThemes.length > 0 && (
+        <>
+          <h2>Справжня фінська</h2>
+          <p className="muted">Блоги, новини й живі записи, зроблені не для підручника. Текст і запис чергуються, до кожного два питання.</p>
+          <ul className="choices" aria-label="Справжня фінська">
+            {real && <li><button type="button" className="choice" data-opens={`real:${real.set.id}`} onClick={() => onReal(real.set.id)}>
+              <span>{real.set.title_uk}</span>
+              <small>{real.set.level} · {real.due ? "сьогодні: новий текст і новий запис" : "наступна тема"}</small>
+            </button></li>}
+            <li><button type="button" className="choice" data-opens="real:all" onClick={() => onReal(null)}>
+              <span>Усі теми</span>
+              <small>{countUk(realThemes.length, ["тема", "теми", "тем"])} по п'ять уривків</small>
+            </button></li>
+          </ul>
+        </>
+      )}
       {onPacks && packSets.length > 0 && (
         <>
           <h2>Кілька текстів разом</h2>

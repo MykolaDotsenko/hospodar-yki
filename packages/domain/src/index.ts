@@ -78,6 +78,7 @@ export * from "./linkIdeas.ts";
 export * from "./wordParts.ts";
 export * from "./spokenNumbers.ts";
 export * from "./briefs.ts";
+export * from "./realFinnish.ts";
 export * from "./toldStories.ts";
 export * from "./phoneCalls.ts";
 export * from "./deals.ts";

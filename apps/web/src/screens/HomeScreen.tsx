@@ -29,7 +29,7 @@ import { DIAGNOSTIC_SKILLS_UK } from "../content/diagnostic.ts";
 import type { ExamHistoryRecord } from "../storage/examRepository.ts";
 import { contentStatusUk } from "../content/release.ts";
 
-export type HomeTarget = "learn" | "rules" | "sentences" | "games" | "words" | "course" | "yki" | "library" | "meaning" | "discovery" | "sounds" | "voices" | "briefs" | "told" | "calls" | "deals" | "matters" | "tasktext" | "letter" | "general" | "taskspeak" | "twice" | "packs" | "views" | "thought" | "fast" | "stance" | "listeners" | "timed" | "scenes" | "longread" | "workshop" | "mission" | "exam" | "reading" | "listening" | "writing" | "dialogue" | "practice" | "masterclass" | "external" | "pictures" | "media"
+export type HomeTarget = "learn" | "rules" | "sentences" | "games" | "words" | "course" | "yki" | "library" | "meaning" | "discovery" | "sounds" | "voices" | "briefs" | "told" | "calls" | "deals" | "matters" | "tasktext" | "letter" | "general" | "taskspeak" | "twice" | "packs" | "views" | "thought" | "real" | "fast" | "stance" | "listeners" | "timed" | "scenes" | "longread" | "workshop" | "mission" | "exam" | "reading" | "listening" | "writing" | "dialogue" | "practice" | "masterclass" | "external" | "pictures" | "media"
   | "diagnostic" | "retention" | "progress" | "import" | "data" | "offline";
 export const SKILL_VIEW: Record<Skill, HomeTarget> = { reading: "reading", listening: "listening", writing: "writing", speaking: "dialogue" };
 const ACCUSATIVE: Record<Skill, string> = { reading: "читання", listening: "аудіювання", writing: "письмо", speaking: "говоріння" };
@@ -81,6 +81,8 @@ function describe(a: TodayAction, recalls: RecallsDue = { external: a.count, pic
         why: `Чому зараз: інші слухачі й інша справа показують, чи ти вже й без підказок зважаєш на того, з ким говориш.${a.count > 1 ? ` Таких перевірок зараз ${a.count}.` : ""}` };
       if (moves.form!.view === "timed") return { title: `На час, нове завдання: минув тиждень після тренування «${moves.form!.title_uk}».`, go: "timed", cta: "Почати тренування", form: moves.form,
         why: `Чому зараз: інші завдання того самого виду показують, чи встигаєш усе й без підказок.${a.count > 1 ? ` Таких перевірок зараз ${a.count}.` : ""}` };
+      if (moves.form!.view === "real") return { title: `Новий текст і новий запис: минув тиждень після «${moves.form!.title_uk}».`, go: "real", cta: "Прочитати й послухати", form: moves.form,
+        why: `Чому зараз: незнайомі текст і запис покажуть, чи тема справді стала зрозумілою.${a.count > 1 ? ` Таких перевірок зараз ${a.count}.` : ""}` };
       if (moves.form!.view === "thought") return { title: `Новий текст: минув тиждень після «${moves.form!.title_uk}».`, go: "thought", cta: "Читати новий текст", form: moves.form,
         why: `Чому зараз: незнайомий текст покаже, чи ти простежиш думку автора й без схеми.${a.count > 1 ? ` Таких перевірок зараз ${a.count}.` : ""}` };
       if (moves.form!.view === "views") return { title: `Двоє інших авторів, нове питання: минув тиждень після «${moves.form!.title_uk}».`, go: "views", cta: "Читати нові тексти", form: moves.form,

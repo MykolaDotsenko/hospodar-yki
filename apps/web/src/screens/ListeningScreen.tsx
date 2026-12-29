@@ -4,6 +4,7 @@ import { addDiagnostic, answerPlaces, answerPlaceSegments, hasDiagnosticEvidence
 import { alternatesFor, anchorsFor, creditFor, cuesFor, glossesFor, lineCaptions, listeningLessons, liveVoiceOf, mediaFor, novellaLessons, sceneOf, talkAbout, talkLessons, videoLessonOf, videoLessons, type LiveVoice, type SpokenForm } from "../content/listening.ts";
 import { briefSets, briefsNext } from "../content/briefs.ts";
 import { fastNext, fastSets } from "../content/fastSpeech.ts";
+import { realNext, realThemes } from "../content/realFinnish.ts";
 import { stanceNext, stanceSets } from "../content/stance.ts";
 import { heardTwice, twiceNext, twiceSets } from "../content/listenTwice.ts";
 import { DictoglossRun } from "./DictoglossRun.tsx";
@@ -45,7 +46,7 @@ const mediaContext = (s: ListeningSession): MediaContext => s.phase === "listen"
 type Loaded = { kind: "loading" } | { kind: "ready"; draft: ListeningDraftRow | null; blocked: string | null };
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 
-export function ListeningScreen({ repository, snapshot, onSaved, onHome, initialId, back, onBriefs, onTwice, onFast, onStance }: {
+export function ListeningScreen({ repository, snapshot, onSaved, onHome, initialId, back, onBriefs, onTwice, onFast, onStance, onReal }: {
   repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onHome: () => void;
   /** Opened from a place: start this lesson (an unfinished draft still wins and is resumed first). */
   initialId?: string | null;
@@ -55,6 +56,7 @@ export function ListeningScreen({ repository, snapshot, onSaved, onHome, initial
   /** «Ставлення й натяк»: one set, or (null) their list. */ onStance?: ((id: string | null) => void) | undefined;
   /** «Послухати двічі»: one set, or (null) their list. */ onTwice?: (id: string | null) => void;
   /** «Коротко на слух»: one set of short recordings, or (null) their list. */ onBriefs?: (id: string | null) => void;
+  /** «Справжня фінська»: one theme, or (null) their list. */ onReal?: ((id: string | null) => void) | undefined;
 }) {
   const [selected, setSelected] = useState<ListeningLesson | null>(() => listeningLessons.find(l => l.id === initialId) ?? null);
   const [loaded, setLoaded] = useState<Loaded>({ kind: "loading" });
@@ -121,7 +123,7 @@ export function ListeningScreen({ repository, snapshot, onSaved, onHome, initial
     return <DictoglossRun key={`${dicto.lesson.id}-${dicto.cue}`} lesson={dicto.lesson} cue={cues[dicto.cue]!} cueIndex={dicto.cue} cueCount={cues.length}
       audioUrl={mediaFor(dicto.lesson).audio!} repository={repository} snapshot={snapshot} onSaved={onSaved} onExit={() => setDicto(null)} />;
   }
-  const done = knownTaskIds(snapshot.state), brief = briefsNext(snapshot.state), twice = twiceNext(snapshot.state), fast = onFast ? fastNext(snapshot.state) : null, stance = onStance ? stanceNext(snapshot.state) : null;
+  const done = knownTaskIds(snapshot.state), brief = briefsNext(snapshot.state), twice = twiceNext(snapshot.state), fast = onFast ? fastNext(snapshot.state) : null, stance = onStance ? stanceNext(snapshot.state) : null, real = onReal ? realNext(snapshot.state) : null;
   // Captions written line by line are too short for a dictogloss passage.
   const dictoLessons = listeningLessons.filter(l => cuesFor(l).length > 0 && lineCaptions(l).length === 0 && mediaFor(l).audio !== null);
   const recordings = listeningLessons.filter(l => !liveVoiceOf(l));
@@ -158,6 +160,22 @@ export function ListeningScreen({ repository, snapshot, onSaved, onHome, initial
             <li><button type="button" className="choice" data-opens="briefs:all" onClick={() => onBriefs(null)}>
               <span>Усі короткі записи</span>
               <small>{countUk(briefSets.length, ["набір", "набори", "наборів"])}, по одному на кожну тему</small>
+            </button></li>
+          </ul>
+        </>
+      )}
+      {onReal && realThemes.length > 0 && (
+        <>
+          <h2>Справжня фінська</h2>
+          <p className="muted">Блоги, новини й живі записи, зроблені не для підручника. Текст і запис чергуються, до кожного два питання.</p>
+          <ul className="choices" aria-label="Справжня фінська">
+            {real && <li><button type="button" className="choice" data-opens={`real:${real.set.id}`} onClick={() => onReal(real.set.id)}>
+              <span>{real.set.title_uk}</span>
+              <small>{real.set.level} · {real.due ? "сьогодні: новий текст і новий запис" : "наступна тема"}</small>
+            </button></li>}
+            <li><button type="button" className="choice" data-opens="real:all" onClick={() => onReal(null)}>
+              <span>Усі теми</span>
+              <small>{countUk(realThemes.length, ["тема", "теми", "тем"])} по п'ять уривків</small>
             </button></li>
           </ul>
         </>
