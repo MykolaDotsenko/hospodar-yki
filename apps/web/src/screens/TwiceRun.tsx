@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
-import { advanceTwice, completeTwice, createTwice, discoveryModeNow, discoveryStatus, emptyTwiceInput, localDate, restoreTwiceDraft, twiceChange, twiceDraft, twiceEmpty, twiceOf, twiceOutcomes, twiceResult, twiceToCompare,
+import { advanceTwice, completeTwice, createTwice, discoveryModeNow, discoveryStatus, emptyTwiceInput, localDate, restoreTwiceDraft, twiceAnswerSeconds, TWICE_PACE, twiceChange, twiceDraft, twiceEmpty, twiceOf, twiceOutcomes, twiceResult, twiceToCompare,
   type LearnerState, type TwiceAnswer, type TwiceEvent, type TwiceInput, type TwiceItem, type TwiceKind, type TwiceListen, type TwiceLook, type TwiceMode, type TwiceResult, type TwiceSession, type TwiceSet } from "@hospodar/domain";
 import { TWICE_KIND, twiceMet, twicePlace, twiceRecording, twiceSets } from "../content/listenTwice.ts";
 import { places } from "../content/places.ts";
@@ -174,7 +174,20 @@ export function TwiceRun({ set, mode, preview, onExit, exitLabel = "До спи�
   const [savedDue, setSavedDue] = useState<string | null>(null);
   const busy = useRef(false), heading = useRef<HTMLHeadingElement>(null);
   const { phase } = session, check = mode === "check", listening = phase === "first" || phase === "second";
-  useLayoutEffect(() => { startStep(heading.current); }, [phase]);
+  const pace = input.pace === true, seconds = twiceAnswerSeconds(listen);
+  const [reading, setReading] = useState<number>(TWICE_PACE.read);           // to read the questions before the first listening
+  useLayoutEffect(() => { startStep(heading.current); }, [phase, input.pace === null]);
+  // The practice pace: time to read, the recording, time to answer, the recording again. It runs only while the page is looked at.
+  const counting = listening && pace && (input.heard || (phase === "first" && reading > 0));
+  useEffect(() => {
+    if (!counting) return;
+    const id = window.setInterval(() => {
+      if (document.visibilityState !== "visible") return;
+      if (input.heard) setInput(x => ({ ...x, left: Math.max(0, (x.left ?? seconds) - 1) })); else setReading(r => Math.max(0, r - 1));
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [counting, input.heard]);
+  useEffect(() => { if (listening && pace && input.heard && input.left === 0) hand(true); }, [input.left]);
   useEffect(() => {
     if (!learner || saveState === "saved") return;
     try {
@@ -182,7 +195,7 @@ export function TwiceRun({ set, mode, preview, onExit, exitLabel = "До спи�
       if (d) twiceDrafts.write(set.id, d); else twiceDrafts.clear(set.id);
       setDraftError(null);
     } catch { setDraftError("Браузер не зберіг незавершене завдання: після перезавантаження воно почнеться заново."); }
-  }, [events, input]);
+  }, [events, input.answers, input.unsure, input.looks, input.heard, input.pace, input.left === null ? null : Math.floor(input.left / 5)]);
 
   const act = (ev: TwiceEvent, next: TwiceInput) => { setError(null); setMissing([]); setSession(advanceTwice(session, set, ev)); setEvents(e => [...e, ev]); setInput(next); };
   const answer = (i: number, a: TwiceAnswer) => { setMissing(m => m.filter(x => x !== i)); setInput(x => ({ ...x, answers: x.answers.map((v, k) => k === i ? a : v) })); };
@@ -191,16 +204,19 @@ export function TwiceRun({ set, mode, preview, onExit, exitLabel = "До спи�
   /** What the second listening is for: the empty places and the ones the learner was not sure about. */
   const watch = session.first ? [...new Set([...blank(session.first), ...session.unsure])].sort((a, b) => a - b) : [];
 
-  function submit(e: FormEvent) {
-    e.preventDefault();
-    if (phase === "first") { act({ type: "FIRST", answers: input.answers, unsure: input.unsure }, { ...input, heard: false }); return; }
+  function submit(e: FormEvent) { e.preventDefault(); hand(false); }
+  /** The answers as they stand go on: by the learner's press, or because the time of the practice pace is up. */
+  function hand(up: boolean) {
+    const next = { ...input, heard: false, left: null };
+    if (phase === "first") { act({ type: "FIRST", answers: input.answers, unsure: input.unsure, pace }, next); return; }
+    if (up) { act({ type: "SECOND", answers: input.answers, pace: true, up: true }, next); return; }
     const empty = twiceEmpty(listen, input.answers);
     if (empty.length > 0) {
       setMissing(empty); setError(`Без відповіді: ${nums(empty)}. Вибери щось у кожному твердженні, навіть якщо сумніваєшся.`);
       document.getElementById(`tl-${empty[0]}-yes`)?.focus();
       return;
     }
-    act({ type: "SECOND", answers: input.answers }, { ...input, heard: false });
+    act({ type: "SECOND", answers: input.answers, pace }, next);
   }
   async function finish(e: FormEvent) {
     e.preventDefault();
@@ -237,14 +253,31 @@ export function TwiceRun({ set, mode, preview, onExit, exitLabel = "До спи�
       {learner && kept && saveState !== "saved" && <p className="feedback" role="status" data-testid="lesson-restored">Незавершене завдання відновлено з цього пристрою — з того самого кроку; дані відповіді збережено.</p>}
       {draftError && <p className="feedback warn" role="alert">{draftError}</p>}
 
-      {listening && (
+      {listening && input.pace === null && (<>
+        <p><Uk text={listen.scene_uk} /></p>
+        <p>Запис прозвучить двічі. Між прослуховуваннями й після них є час відповісти.</p>
+        <h2 id="twice-pace">У якому темпі?</h2>
+        <ul className="choices" aria-labelledby="twice-pace">
+          <li><button type="button" className="choice" data-pace="test" onClick={() => setInput(x => ({ ...x, pace: true }))}><span>У темпі тренувального тесту</span>
+            <small>{TWICE_PACE.read} секунд прочитати питання, далі запис починається сам; після кожного разу {seconds} секунд на відповіді</small></button></li>
+          <li><button type="button" className="choice" data-pace="own" onClick={() => setInput(x => ({ ...x, pace: false }))}><span>У своєму темпі</span><small>без відліку, запис запускаєш ти</small></button></li>
+        </ul>
+        <p className="muted">Тренувальний тест — безкоштовний тест на сторінках іспиту: там дають близько 10 секунд на твердження і до 20 на відповідь словами. Чи буде на самому іспиті так само, не оголошено. Відлік можна прибрати будь-коли.</p>
+      </>)}
+      {listening && input.pace !== null && (
         <form onSubmit={submit} noValidate>
           <p><Uk text={listen.scene_uk} /></p>
           {met && phase === "first" && <p className="muted" data-testid="twice-met">Цей запис уже був у «Записах і розмовах», тож це повторення.</p>}
           {phase === "first"
             ? <p>Спершу прочитай усі питання. Відповідати можна під час запису й після нього; чого не вдалося почути, лиши порожнім.</p>
             : <p>{watch.length > 0 ? <strong>Слухай насамперед: {nums(watch)}.</strong> : "Усе заповнено. Перевір кожну відповідь."} Відповіді можна змінити. На іспиті за неправильну відповідь балів не знімають, тож не лишай порожніх.</p>}
-          <ListenOnce key={phase} src={rec.src} span={rec.span} whole={rec.whole} about={listen.scene_uk} heard={input.heard} onHeard={() => setInput(x => ({ ...x, heard: true }))}
+          {pace && <div className="timed-bar">
+            <p className="pack-clock" role="timer"><span>{input.heard ? "На відповіді ще\u00a0" : phase === "first" && reading > 0 ? "Прочитай питання. Запис почнеться за\u00a0" : "Слухай"}</span>
+              {(input.heard || (phase === "first" && reading > 0)) && <span data-testid="twice-left" className={input.heard && (input.left ?? seconds) <= 10 ? "pack-last" : undefined}>{input.heard ? input.left ?? seconds : reading}{"\u00a0"}с</span>}</p>
+            <button type="button" className="btn secondary" onClick={() => { setInput(x => ({ ...x, pace: false, left: null })); heading.current?.focus({ preventScroll: true }); }}>Прибрати відлік</button>
+          </div>}
+          <p className="visually-hidden" role="status">{pace && input.heard && (input.left ?? seconds) <= 10 ? "Лишилося десять секунд." : ""}</p>
+          <ListenOnce key={pace ? "pace" : phase} auto={pace && !input.heard && (phase === "second" || reading === 0)} src={rec.src} span={rec.span} whole={rec.whole} about={listen.scene_uk} heard={input.heard} onHeard={() => setInput(x => ({ ...x, heard: true, left: x.pace ? seconds : null }))}
             startLabel={phase === "first" ? "Почати запис" : "Слухати вдруге"} doneText={phase === "first" ? "Запис прозвучав. Допиши відповіді." : "Прозвучало вдруге. Перевір відповіді."} />
           <ol className="call-script twice-items">
             {listen.items.map((x, i) => {
@@ -305,6 +338,7 @@ export function TwiceRun({ set, mode, preview, onExit, exitLabel = "До спи�
         <div className="feedback" role="status" data-testid="twice-done">
           <p>{preview ? "Перегляд завершено. Нічого не збережено." : "Збережено на цьому пристрої."}</p>
           <Result r={result} />
+          {session.pace && <p>У темпі тренувального тесту.</p>}
           {met && <p>Запис був знайомий, тож це повторення, а не перша спроба.</p>}
           {learner && !check && savedDue && <p>Новий запис — {whenUk(savedDue, localDate())}.</p>}
           {learner && check && <p>Цей набір завершено.</p>}
@@ -325,12 +359,13 @@ export function TwiceRun({ set, mode, preview, onExit, exitLabel = "До спи�
 
 /** What the answers show and what to do next time: only what this run itself shows, one line for each. */
 function Advice({ change, sureWrong }: { change: NonNullable<ReturnType<typeof twiceChange>>; sureWrong: number }) {
-  const { fixed, spoiled, believed, missed } = change;
-  if (fixed.length + spoiled.length + believed.length + missed.length === 0) return <p data-testid="twice-advice">Усі твердження правильні вже з першого разу. Другий раз слухай так само: щоб перевірити, а не щоб міняти.</p>;
+  const { fixed, spoiled, believed, missed, empty } = change;
+  if (fixed.length + spoiled.length + believed.length + missed.length + empty.length === 0) return <p data-testid="twice-advice">Усі твердження правильні вже з першого разу. Другий раз слухай так само: щоб перевірити, а не щоб міняти.</p>;
   return (
     <div data-testid="twice-advice">
       <h2>На що звернути увагу</h2>
       <ul className="skill-lines">
+        {empty.length > 0 && <li>{nums(empty)}: порожньо, бо час вийшов. Це про темп, а не про розуміння. Познач відповідь одразу, як почуєш, навіть якщо сумніваєшся: другий раз покаже, чи міняти.</li>}
         {believed.length > 0 && <li>{nums(believed)}: здалося правдою, але в записі не так. Почути знайоме слово замало: перевір, що саме про нього сказано.</li>}
         {missed.length > 0 && <li>{nums(missed)}: це правда, але сказана іншими словами, ніж у записі. Слухай зміст, а не те саме слово.</li>}
         {fixed.length > 0 && <li>{nums(fixed)}: після другого разу стало правильно. Друге прослуховування тут допомогло.</li>}

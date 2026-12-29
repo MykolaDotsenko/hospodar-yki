@@ -32,6 +32,7 @@ import { thoughtSets } from "./thoughtLine.ts";
 import { fastSets } from "./fastSpeech.ts";
 import { stanceSets } from "./stance.ts";
 import { listenerSets } from "./twoListeners.ts";
+import { timedPlanMinutes, timedSets } from "./timedTraining.ts";
 import { voiceSets } from "./voiceSentences.ts";
 import { pictureMissions, missionTitle } from "./pictureMissions.ts";
 
@@ -40,7 +41,7 @@ type StoredStage = { id: CourseStageId; title: string; about_uk: string };
 export const courseStages = (plan as unknown as { stages: StoredStage[] }).stages;
 const stored = learnerPool((plan as unknown as { items: StoredUnit[] }).items);
 
-export type CourseView = "mission" | "reading" | "longread" | "listening" | "writing" | "dialogue" | "practice" | "meaning" | "discovery" | "voices" | "briefs" | "told" | "calls" | "deals" | "tasktext" | "letter" | "general" | "taskspeak" | "twice" | "packs" | "views" | "thought" | "fast" | "stance" | "listeners" | "pictures";
+export type CourseView = "mission" | "reading" | "longread" | "listening" | "writing" | "dialogue" | "practice" | "meaning" | "discovery" | "voices" | "briefs" | "told" | "calls" | "deals" | "tasktext" | "letter" | "general" | "taskspeak" | "twice" | "packs" | "views" | "thought" | "fast" | "stance" | "listeners" | "timed" | "pictures";
 /** One task of the course as the learner meets it: where it opens and what it is called. */
 export interface CourseTaskInfo extends CourseTask { view: CourseView; title: string; lang: "fi" | "uk"; minutes: number; skill: YkiSkill | null }
 
@@ -80,6 +81,8 @@ function resolve(id: string): CourseTaskInfo | null {
   if (fast) return { id, store: "cards", evidence: id, view: "fast", title: fast.title_uk, lang: "uk", minutes: FAST_MINUTES, skill: "listening" };
   const stance = stanceSets.find(s => s.id === id);
   if (stance) return { id, store: "cards", evidence: id, view: "stance", title: stance.title_uk, lang: "uk", minutes: STANCE_MINUTES, skill: "listening" };
+  const timed = timedSets.find(s => s.id === id);
+  if (timed) return { id, store: "cards", evidence: id, view: "timed", title: timed.title_uk, lang: "uk", minutes: timedPlanMinutes(timed), skill: timed.skill };
   const listeners = listenerSets.find(s => s.id === id);
   if (listeners) return { id, store: "cards", evidence: id, view: "listeners", title: listeners.title_uk, lang: "uk", minutes: LISTENER_MINUTES, skill: "speaking" };
   const views = viewSets.find(s => s.id === id);

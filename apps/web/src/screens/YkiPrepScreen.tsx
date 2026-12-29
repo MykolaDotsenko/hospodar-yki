@@ -163,7 +163,7 @@ function Part({ skill, state, goals, history, onPart, onTask, onRehearse, onHome
   const mine = history?.filter(h => !h.skills || h.skills.includes(skill)) ?? [];
   const last = mine.map(h => localDate(new Date(h.finishedAt))).sort().at(-1) ?? null;
   const fresh = history ? setStatuses(history, examBlueprints.map(b => b.id), [skill]).filter(s => s.unseenForChoice).length : null;
-  const untried = look.filter(s => s.done === 0 && !s.extra).length, isLevel4 = (s: PartStepProgress) => stepText(skill, s.id).level === 4;
+  const untried = look.filter(s => s.done === 0 && !s.extra).length, isLevel4 = (s: PartStepProgress) => stepText(skill, s.id).level === 4, isTimed = (s: PartStepProgress) => !!stepText(skill, s.id).timed;
   const rows = (of: PartStepProgress[], label: string) => (
       <ul className="choices" aria-label={label}>
         {of.map(s => (
@@ -195,8 +195,13 @@ function Part({ skill, state, goals, history, onPart, onTask, onRehearse, onHome
         <summary>Що повторюється у твоїх текстах</summary>
         {texts && <Suspense fallback={<p role="status">Перечитую твої тексти…</p>}><WritingRepeats state={state} open={id => onTask({ view: "mission", id }, skill)} /></Suspense>}
       </details>}
+      {look.some(isTimed) && <>
+        <h2>На час</h2>
+        <p>Коротке тренування з годинником, до 20 хвилин. Відлік можна не вмикати або прибрати. Якщо такого завдання ще не було, спершу візьми котрусь із вправ нижче.</p>
+        {rows(look.filter(isTimed), "Тренування на час")}
+      </>}
       <h2>Вправи</h2>
-      {rows(look.filter(s => !isLevel4(s)), "Вправи цієї частини")}
+      {rows(look.filter(s => !isLevel4(s) && !isTimed(s)), "Вправи цієї частини")}
       {look.some(isLevel4) && <>
         <h2>Для рівня 4</h2>
         <p>{plan?.target === 4 ? "У плані позначено, що тобі потрібен рівень 4. Тому ці вправи чергуються з рештою." : "Ці вправи складніші. Бери їх, якщо тобі потрібен саме рівень 4."}</p>

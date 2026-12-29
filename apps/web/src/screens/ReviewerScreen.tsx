@@ -48,11 +48,13 @@ import { ThoughtRun } from "./ThoughtRun.tsx";
 import { FastRun } from "./FastRun.tsx";
 import { StanceRun } from "./StanceRun.tsx";
 import { ListenersRun } from "./TwoListenersRun.tsx";
+import { TimedRun } from "./TimedRun.tsx";
 import { viewsAll } from "../content/twoViews.ts";
 import { thoughtAll } from "../content/thoughtLine.ts";
 import { fastAll } from "../content/fastSpeech.ts";
 import { stanceAll } from "../content/stance.ts";
 import { listenersAll } from "../content/twoListeners.ts";
+import { timedAll } from "../content/timedTraining.ts";
 import { TaskTextRun } from "./TaskTextRun.tsx";
 import { LetterPhraseRun } from "./LetterPhraseRun.tsx";
 import { GeneralRun } from "./GeneralRun.tsx";
@@ -486,7 +488,7 @@ function Walk({ bank, unit, onExit }: { bank: ReviewBank; unit: ReviewUnit | nul
   const [sandbox, setSandbox] = useState<ReviewSandbox | null>(null);
   const [snapshot, setSnapshot] = useState<LearnerSnapshot | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const needsSandbox = !["r08", "rules", "sentences", "base", "games", "discovery", "input", "stem", "sounds", "voices", "briefs", "told", "calls", "deals", "matters", "tasktext", "letter", "general", "taskspeak", "twice", "packs", "views", "thought", "fast", "stance", "listeners", "scenes"].includes(bank.walk?.screen ?? "");
+  const needsSandbox = !["r08", "rules", "sentences", "base", "games", "discovery", "input", "stem", "sounds", "voices", "briefs", "told", "calls", "deals", "matters", "tasktext", "letter", "general", "taskspeak", "twice", "packs", "views", "thought", "fast", "stance", "listeners", "timed", "scenes"].includes(bank.walk?.screen ?? "");
   useEffect(() => {
     if (!needsSandbox) return;
     let opened: ReviewSandbox | null = null, live = true;
@@ -581,6 +583,11 @@ function Walk({ bank, unit, onExit }: { bank: ReviewBank; unit: ReviewUnit | nul
     const set = listenersAll.find(x => x.id === unit?.id);
     if (!set) return null;
     return <><p className="muted">{set.id}</p><ListenersRun key={set.id} set={set} mode="discover" preview onExit={exit} /></>;
+  }
+  if (bank.walk?.screen === "timed") {
+    const set = timedAll.find(x => x.id === unit?.id);
+    if (!set) return null;
+    return <><p className="muted">{set.id}</p><TimedRun key={set.id} set={set} mode="discover" preview onExit={exit} /></>;
   }
   if (bank.walk?.screen === "views") {
     const set = viewsAll.find(x => x.id === unit?.id);

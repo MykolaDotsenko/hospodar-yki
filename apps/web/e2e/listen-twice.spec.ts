@@ -28,12 +28,15 @@ async function toTheEnd(page: Page, start: RegExp) {
   await page.locator("audio").evaluate(a => { (a as HTMLAudioElement).pause(); a.dispatchEvent(new Event("ended")); });
   await expect(player(page)).toHaveAttribute("data-state", "heard");
 }
-async function openSet(page: Page, id = set.id) {
+/** The questions wait until the learner has chosen a pace; the one with the clock has its own test (timed-training.spec.ts). */
+const ownPace = (page: Page) => page.getByRole("button", { name: /^У своєму темпі/ }).click();
+async function openSet(page: Page, id = set.id, resumed = false) {
   await page.goto("./");
   await openTile(page, "nav-listening");
   await page.locator('[data-opens="twice:all"]').click();
   await expect(heading(page, "Послухати двічі")).toBeVisible();
   await page.locator(`[data-opens="twice:${id}"]`).click();
+  if (!resumed) await ownPace(page);                                                                    // a run that goes on does not ask again
 }
 const stored = (page: Page) => page.evaluate(() => new Promise<{ firstAnswer: string; secondAnswer: string; firstCorrect: boolean; repairCorrect: boolean | null; grammarTag: string }[]>(done => {
   const req = indexedDB.open("hospodar-yki:web:v1");
@@ -115,14 +118,14 @@ test("a recording heard twice, interrupted: the step, the first answers and the 
   await choose(page, claims[0]!, true);
   await page.locator(`#tl-${opensOf(l)[0]}`).fill("melkein tunnin");
   await page.reload();
-  await openSet(page);
+  await openSet(page, set.id, true);
   await expect(page.getByTestId("lesson-restored")).toBeVisible();
   await expect(player(page)).toHaveAttribute("data-state", "heard");                                    // a finished listening is not given again
   await expect(page.locator(`#tl-${claims[0]}-yes`)).toBeChecked();
   await expect(page.locator(`#tl-${opensOf(l)[0]}`)).toHaveValue("melkein tunnin");
   await press(page, "Далі: слухати вдруге");
   await page.reload();
-  await openSet(page);
+  await openSet(page, set.id, true);
   await expect(heading(page, "Друге прослуховування")).toBeVisible();
   await expect(player(page)).toHaveAttribute("data-state", "still");
   await toTheEnd(page, /^Слухати вдруге/);

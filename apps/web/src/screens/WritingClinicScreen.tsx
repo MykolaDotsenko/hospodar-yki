@@ -30,6 +30,7 @@ import { countUk } from "../ui/formatUk.ts";
 import { startStep } from "../ui/stepStart.ts";
 import { TaskKind } from "../ui/TaskKind.tsx";
 import { levelOf } from "../content/taskLabels.ts";
+import { timedNext, timedTexts } from "../content/timedTraining.ts";
 
 type Snap = { state: LearnerState; revision: number };
 type Loaded = { kind: "loading" } | { kind: "ready"; draft: ClinicDraftRow | null; blocked: string | null };
@@ -41,7 +42,7 @@ const KINDS: { kind: ClinicTaskKind; title: string; note: string }[] = [
 ];
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 
-export function WritingClinicScreen({ repository, snapshot, onSaved, onHome, initialId, back, onPractice, onLink, onTask, onPhrases, onGeneral }: {
+export function WritingClinicScreen({ repository, snapshot, onSaved, onHome, initialId, back, onPractice, onLink, onTask, onPhrases, onGeneral, onTimed }: {
   repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onHome: () => void; initialId?: string | null;
   /** Opened as a step of a place's «Ціла справа»: leaving the task (done, save and exit, discard) returns to that place. */
   back?: { label: string; go: () => void };
@@ -51,6 +52,8 @@ export function WritingClinicScreen({ repository, snapshot, onSaved, onHome, ini
   onLink?: (setId: string) => void;
   /** «Від завдання до тексту»: one set, or (null) their list. */
   onTask?: (setId: string | null) => void;
+  /** One text with a practice clock («На час»). */
+  onTimed?: (setId: string | null) => void;
   /** «Фрази для листа»: one set, or (null) their list. */
   onPhrases?: (setId: string | null) => void;
   /** «Від свого до загального»: one set, or (null) their list. */
@@ -109,7 +112,7 @@ export function WritingClinicScreen({ repository, snapshot, onSaved, onHome, ini
   const clear = () => { setSelected(null); setLoaded({ kind: "ready", draft: null, blocked: null }); };
   if (item) return <Clinic key={item.id} item={item} repository={repository} snapshot={snapshot} onSaved={onSaved}
     initialDraft={resume ? loaded.draft : null} onExit={back?.go ?? clear} onHome={back?.go ?? onHome} exitLabel={back?.label} onPractice={onPractice} onLink={onLink} />;
-  const done = knownTaskIds(snapshot.state), link = onLink ? linkNext(snapshot.state) : null, asked = onTask ? writingTaskNext(snapshot.state) : null, phrases = onPhrases ? letterNext(snapshot.state) : null, general = onGeneral ? generalNext(snapshot.state) : null;
+  const done = knownTaskIds(snapshot.state), link = onLink ? linkNext(snapshot.state) : null, asked = onTask ? writingTaskNext(snapshot.state) : null, phrases = onPhrases ? letterNext(snapshot.state) : null, general = onGeneral ? generalNext(snapshot.state) : null, quick = onTimed ? timedNext("writing", snapshot.state) : null;
   return (
     <section className="panel" data-accent="writing" aria-labelledby="wc-title">
       <Eyebrow accent="writing">Навчання · письмо</Eyebrow>
@@ -128,6 +131,17 @@ export function WritingClinicScreen({ repository, snapshot, onSaved, onHome, ini
           </button></li>}
           <li><button type="button" className="choice" data-opens="tasktext:all" onClick={() => onTask(null)}>
             <span>Усі завдання</span><small>{countUk(2 * writingTasks.length, ["завдання", "завдання", "завдань"])}: лист, повідомлення, офіційний лист, думка</small>
+          </button></li>
+        </ul>
+      </>}
+      {onTimed && <>
+        <h2>На час</h2>
+        <ul className="choices" aria-label="На час">
+          {quick && <li><button type="button" className="choice" data-opens={`timed:${quick.set.id}`} onClick={() => onTimed(quick.set.id)}>
+            <span>{quick.set.title_uk}</span><small>{quick.set.level} · {quick.due ? "сьогодні: нове завдання" : "один текст за відведений час, потім доповнити без відліку"}</small>
+          </button></li>}
+          <li><button type="button" className="choice" data-opens="timed:all" onClick={() => onTimed(null)}>
+            <span>Усі тренування</span><small>{countUk(timedTexts.length, ["тренування", "тренування", "тренувань"])} з годинником, до 20 хвилин; відлік можна не вмикати</small>
           </button></li>
         </ul>
       </>}

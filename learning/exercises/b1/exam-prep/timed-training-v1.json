@@ -1,0 +1,3261 @@
+{
+  "schema_version": "1.0.0",
+  "id": "timed-training-2026-12",
+  "mode": "LEARN",
+  "created_at": "2026-12-29",
+  "type": "timed_training",
+  "origin": "original",
+  "is_official_yki": false,
+  "learn_only": true,
+  "purpose_uk": "«На час»: один текст або чотири усні відповіді поспіль із навчальним відліком, який можна прибрати; далі учень сам позначає, що з потрібного сказано, і доповнює відповідь без відліку, з усіма підказками. Через 7 днів — інші завдання того самого виду.",
+  "limits_uk": "Завдання написано для застосунку, це не завдання YKI. Час навчальний: за основу взято тривалість частин безкоштовного тренувального тесту; чи буде на самому іспиті так само, не оголошено. Власний текст і мовлення ніхто не оцінює. Можлива відповідь — приклад, а не зразок рівня.",
+  "research": "research/yki/26-four-exam-parts-preparation-2026-12.md",
+  "sets": [
+    {
+      "id": "ct-w-ennen-ja-nyt",
+      "skill": "writing",
+      "kind": "friend",
+      "level": "B1",
+      "place": "identity",
+      "title_uk": "Старе фото групи та спогади про дитинство",
+      "run": {
+        "id": "ct-w-ennen-ja-nyt-1",
+        "tasks": [
+          {
+            "id": "ct-w-ennen-ja-nyt-1a",
+            "kind": "friend",
+            "title_uk": "Старе фото з мовного курсу",
+            "parts": [
+              {
+                "fi": "Olit viisi vuotta sitten Martan kanssa samalla suomen kurssilla."
+              },
+              {
+                "fi": "Nyt hän on lähettänyt sinulle vanhan kuvan teidän ryhmästänne."
+              },
+              {
+                "fi": "Vastaa Martalle ja kerro, mitä kuva toi mieleesi.",
+                "point_uk": "розповісти, які спогади викликало фото"
+              },
+              {
+                "fi": "Kuvaile, millainen olit silloin ja mikä sinussa on nyt toisin.",
+                "point_uk": "описати себе тоді й сказати, що змінилося"
+              },
+              {
+                "fi": "Ehdota lopuksi, miten voisitte tavata pitkästä aikaa.",
+                "point_uk": "запропонувати зустріч"
+              },
+              {
+                "fi": "Kirjoita vähintään 40 sanaa."
+              }
+            ],
+            "words": [
+              {
+                "fi": "iloinen yllätys",
+                "uk": "приємна несподіванка"
+              },
+              {
+                "fi": "vain, jos on pakko",
+                "uk": "лише коли доводиться"
+              },
+              {
+                "fi": "rohkea",
+                "uk": "сміливий"
+              },
+              {
+                "fi": "jutella asiakkaiden kanssa",
+                "uk": "розмовляти з клієнтами"
+              },
+              {
+                "fi": "Mennäänkö kahville?",
+                "uk": "Ходімо на каву?"
+              }
+            ],
+            "model_fi": "Hei Marta!\n\nKiitos kuvasta, se oli iloinen yllätys! Muistin heti, miten nauroimme tauolla, kun yritimme sanoa sanan ”yö”.\n\nOlin silloin ujo ja puhuin suomea vain, jos oli pakko. Nyt olen paljon rohkeampi. Olen töissä kahvilassa ja juttelen asiakkaiden kanssa joka päivä. Yksi asia ei ole muuttunut: ”yö” on yhä vaikea sana!\n\nMennäänkö ensi viikolla kahville? Minulle sopii torstai tai lauantai.\n\nTerveisin\nSasha"
+          }
+        ]
+      },
+      "delayed_check": {
+        "run": {
+          "id": "ct-w-ennen-ja-nyt-2",
+          "tasks": [
+            {
+              "id": "ct-w-ennen-ja-nyt-2a",
+              "kind": "friend",
+              "title_uk": "Спогади про дитинство для школи",
+              "parts": [
+                {
+                  "fi": "Siskosi tytär Lina on 12-vuotias, ja hän tekee kouluun työtä aiheesta ”Millaista oli olla lapsi ennen?”."
+                },
+                {
+                  "fi": "Lina toivoo, että auttaisit häntä."
+                },
+                {
+                  "fi": "Kirjoita hänelle viesti ja kerro, missä vietit lapsuutesi ja millainen paikka se oli.",
+                  "point_uk": "розповісти, де минуло дитинство і яке це було місце"
+                },
+                {
+                  "fi": "Kuvaile jotakin leikkiä tai muuta tekemistä, josta pidit.",
+                  "point_uk": "описати гру або інше улюблене заняття"
+                },
+                {
+                  "fi": "Kysy myös, milloin työn pitää olla valmis ja tarvitseeko Lina valokuvia.",
+                  "point_uk": "запитати, коли робота має бути готова і чи потрібні фотографії"
+                },
+                {
+                  "fi": "Kirjoita vähintään 40 sanaa."
+                }
+              ],
+              "words": [
+                {
+                  "fi": "viettää lapsuutensa",
+                  "uk": "провести дитинство"
+                },
+                {
+                  "fi": "aamusta iltaan",
+                  "uk": "з ранку до вечора"
+                },
+                {
+                  "fi": "rakentaa maja",
+                  "uk": "збудувати курінь"
+                },
+                {
+                  "fi": "leikkiä kauppaa",
+                  "uk": "гратися в магазин"
+                },
+                {
+                  "fi": "olla valmis",
+                  "uk": "бути готовим"
+                }
+              ],
+              "model_fi": "Moi Lina!\n\nAutan sinua mielelläni. Vietin lapsuuteni pienessä kylässä joen rannalla. Siellä oli vain yksi kauppa, ja kaikki tunsivat toisensa.\n\nKesällä olimme ulkona aamusta iltaan. Rakensimme serkkujen kanssa puutarhaan majan ja leikimme siellä kauppaa. Rahana käytimme puiden lehtiä! Meillä ei ollut puhelimia, joten mummo huusi meidät ikkunasta syömään.\n\nMilloin työsi pitää olla valmis? Tarvitsetko myös valokuvia? Minulla on niitä muutama.\n\nTerveisin\nSasha"
+            }
+          ]
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-kello",
+        "content_hash": "sha256:c87724e9381fd7fbf32a3f0a5ddb484d9772c30ae17f932b96be9fd2dcad03a6"
+      }
+    },
+    {
+      "id": "ct-w-retki-ja-vierailu",
+      "skill": "writing",
+      "kind": "friend",
+      "level": "B1",
+      "place": "travel",
+      "title_uk": "Похід із наметом і гостини в Оулу",
+      "run": {
+        "id": "ct-w-retki-ja-vierailu-1",
+        "tasks": [
+          {
+            "id": "ct-w-retki-ja-vierailu-1a",
+            "kind": "friend",
+            "title_uk": "Запрошення в похід на тиждень",
+            "parts": [
+              {
+                "fi": "Ystäväsi Emil pyytää sinua heinäkuussa viikoksi vaeltamaan Lappiin."
+              },
+              {
+                "fi": "Yöt nukuttaisiin teltassa, ja kaikki tavarat kannettaisiin itse."
+              },
+              {
+                "fi": "Matka kuulostaa hienolta mutta liian raskaalta."
+              },
+              {
+                "fi": "Kirjoita Emilille, kiitä kutsusta ja selitä, miksi et lähde koko viikoksi.",
+                "point_uk": "подякувати за запрошення й пояснити, чому не на весь тиждень"
+              },
+              {
+                "fi": "Ehdota hänelle lyhyempää tai helpompaa retkeä.",
+                "point_uk": "запропонувати коротший або легший похід"
+              },
+              {
+                "fi": "Kysy myös jotakin varusteista, joita sellaisella retkellä tarvitaan.",
+                "point_uk": "запитати про спорядження"
+              },
+              {
+                "fi": "Kirjoita vähintään 40 sanaa."
+              }
+            ],
+            "words": [
+              {
+                "fi": "on minulle liikaa",
+                "uk": "це для мене забагато"
+              },
+              {
+                "fi": "painava reppu",
+                "uk": "важкий рюкзак"
+              },
+              {
+                "fi": "aloittaa pienemmästä",
+                "uk": "почати з меншого"
+              },
+              {
+                "fi": "yöpyä mökissä",
+                "uk": "ночувати в будиночку"
+              },
+              {
+                "fi": "Riittävätkö …?",
+                "uk": "Чи вистачить …?"
+              }
+            ],
+            "model_fi": "Hei Emil!\n\nKiitos, kun pyysit minua mukaan! Lapissa olisi varmasti upeaa, mutta viikko teltassa on minulle liikaa. En ole koskaan vaeltanut, ja selkäni väsyy nopeasti, jos kannan painavaa reppua.\n\nVoisimmeko aloittaa pienemmästä? Lähdetään vaikka elokuussa viikonlopuksi kansallispuistoon ja yövytään mökissä. Silloin voisimme kävellä päivällä ilman isoja reppuja.\n\nRiittävätkö minulle tavalliset lenkkarit, vai pitääkö minun ostaa vaelluskengät?\n\nTerveisin\nTaras"
+          }
+        ]
+      },
+      "delayed_check": {
+        "run": {
+          "id": "ct-w-retki-ja-vierailu-2",
+          "tasks": [
+            {
+              "id": "ct-w-retki-ja-vierailu-2a",
+              "kind": "friend",
+              "title_uk": "Подяка за гостини й забуті окуляри",
+              "parts": [
+                {
+                  "fi": "Palasit eilen Oulusta, jossa asuit viikon serkkusi Danielin luona."
+                },
+                {
+                  "fi": "Kotona huomasit, että lukulasisi olivat jääneet hänen luokseen."
+                },
+                {
+                  "fi": "Lähetä Danielille viesti, jossa kiität häntä viikosta.",
+                  "point_uk": "подякувати за тиждень у гостях"
+                },
+                {
+                  "fi": "Kerro, mikä vierailussa oli sinusta parasta.",
+                  "point_uk": "сказати, що сподобалося найбільше"
+                },
+                {
+                  "fi": "Kerro sitten laseista ja siitä, missä ne voisivat olla.",
+                  "point_uk": "розповісти про окуляри й де вони можуть бути"
+                },
+                {
+                  "fi": "Sovi myös, miten saat ne takaisin.",
+                  "point_uk": "домовитися, як повернути окуляри"
+                },
+                {
+                  "fi": "Kirjoita vähintään 40 sanaa."
+                }
+              ],
+              "words": [
+                {
+                  "fi": "Parasta oli …",
+                  "uk": "Найкращим було …"
+                },
+                {
+                  "fi": "jäädä jonnekin (Lasit jäivät teille.)",
+                  "uk": "залишитися десь (Окуляри залишилися у вас.)"
+                },
+                {
+                  "fi": "lähettää postissa",
+                  "uk": "надіслати поштою"
+                },
+                {
+                  "fi": "maksaa kulut",
+                  "uk": "оплатити витрати"
+                },
+                {
+                  "fi": "saada selvää (jostakin)",
+                  "uk": "розібрати (щось)"
+                }
+              ],
+              "model_fi": "Hei Daniel!\n\nPääsin eilen hyvin kotiin. Kiitos vielä ihanasta viikosta! Minulla oli teillä todella mukavaa. Parasta oli pyöräretki meren rannalla, vaikka tuuli olikin kova.\n\nMinulla on yksi pyyntö. Lukulasini jäivät teille. Luulen, että ne ovat yöpöydällä tai sohvan alla. Voisitko lähettää ne minulle postissa? Maksan tietysti kulut heti. Ilman laseja en saa lehdestä mitään selvää!\n\nNähdään keväällä meillä!\n\nTerveisin\nIryna"
+            }
+          ]
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-kello",
+        "content_hash": "sha256:c32db62c1d097167036866b1bfcee2ed9858a9fa2edcdec243cdae96a7f54213"
+      }
+    },
+    {
+      "id": "ct-w-kirja-ja-teatteri",
+      "skill": "writing",
+      "kind": "friend",
+      "level": "B1+",
+      "place": "culture",
+      "title_uk": "Недочитаний роман і роль у літньому театрі",
+      "run": {
+        "id": "ct-w-kirja-ja-teatteri-1",
+        "tasks": [
+          {
+            "id": "ct-w-kirja-ja-teatteri-1a",
+            "kind": "friend",
+            "title_uk": "Позичений і недочитаний роман",
+            "parts": [
+              {
+                "fi": "Naapurisi Kerttu lainasi sinulle kuukausi sitten lempiromaaninsa."
+              },
+              {
+                "fi": "Luit siitä puolet, mutta se ei ollut sinun makuusi."
+              },
+              {
+                "fi": "Nyt Kerttu kysyy viestillä, mitä pidit kirjasta."
+              },
+              {
+                "fi": "Vastaa hänelle ja kerro ystävällisesti mutta rehellisesti, miksi kirja jäi kesken.",
+                "point_uk": "чемно й чесно пояснити, чому книжка недочитана"
+              },
+              {
+                "fi": "Mainitse kuitenkin jotakin, mikä siinä oli hyvää.",
+                "point_uk": "назвати щось добре в книжці"
+              },
+              {
+                "fi": "Kerro lopuksi, millaisista kirjoista yleensä pidät, ja pyydä Kerttua suosittelemaan jotakin.",
+                "point_uk": "сказати, які книжки подобаються, і попросити пораду"
+              },
+              {
+                "fi": "Kirjoita vähintään 40 sanaa."
+              }
+            ],
+            "words": [
+              {
+                "fi": "jäädä kesken",
+                "uk": "залишитися незакінченим"
+              },
+              {
+                "fi": "Täytyy myöntää, että …",
+                "uk": "Мушу визнати, що …"
+              },
+              {
+                "fi": "joutua pysähtymään",
+                "uk": "бути змушеним зупинятися"
+              },
+              {
+                "fi": "luonnonkuvaus",
+                "uk": "опис природи"
+              },
+              {
+                "fi": "Tuleeko sinulle mieleen …?",
+                "uk": "Чи спадає тобі на думку …?"
+              }
+            ],
+            "model_fi": "Hei Kerttu!\n\nKiitos, että sain lainata kirjaasi. Täytyy myöntää, että se jäi minulta kesken. Vanhoja sanoja oli niin paljon, että jouduin pysähtymään joka sivulla. Luonnonkuvaukset olivat kuitenkin todella kauniita, ja luin yhden niistä ääneenkin.\n\nYleensä pidän dekkareista, joissa tapahtuu paljon. Tuleeko sinulle mieleen jokin lyhyt dekkari, josta voisin pitää? Voin tuoda romaanin sinulle takaisin huomenna töiden jälkeen.\n\nTerveisin\nMykola"
+          }
+        ]
+      },
+      "delayed_check": {
+        "run": {
+          "id": "ct-w-kirja-ja-teatteri-2",
+          "tasks": [
+            {
+              "id": "ct-w-kirja-ja-teatteri-2a",
+              "kind": "friend",
+              "title_uk": "Роль у літньому театрі",
+              "parts": [
+                {
+                  "fi": "Ystäväsi Helmi ohjaa kaupunginosan kesäteatteria."
+                },
+                {
+                  "fi": "Yksi näyttelijöistä on lopettanut, ja Helmi haluaisi sinut hänen tilalleen."
+                },
+                {
+                  "fi": "Rooli on pieni: torimyyjä, jolla on viisi repliikkiä."
+                },
+                {
+                  "fi": "Vastaa Helmille ja kerro, otatko roolin ja miksi.",
+                  "point_uk": "сказати, чи погоджуєшся на роль, і пояснити чому"
+                },
+                {
+                  "fi": "Selitä, mikä sinua jännittää, kun pitää esiintyä suomeksi.",
+                  "point_uk": "пояснити, що хвилює у виступі фінською"
+                },
+                {
+                  "fi": "Pyydä häneltä tietoja harjoituksista ja kerro, milloin itse pääset paikalle.",
+                  "point_uk": "попросити інформацію про репетиції й назвати свій вільний час"
+                },
+                {
+                  "fi": "Kirjoita vähintään 40 sanaa."
+                }
+              ],
+              "words": [
+                {
+                  "fi": "Tulen mielelläni mukaan.",
+                  "uk": "Залюбки приєднаюся."
+                },
+                {
+                  "fi": "kokeilla näyttelemistä",
+                  "uk": "спробувати себе в акторській грі"
+                },
+                {
+                  "fi": "käydä läpi",
+                  "uk": "пройти, розібрати"
+                },
+                {
+                  "fi": "kahdestaan",
+                  "uk": "удвох"
+                },
+                {
+                  "fi": "päästä paikalle",
+                  "uk": "могти прийти"
+                }
+              ],
+              "model_fi": "Moi Helmi!\n\nKiitos, kun ajattelit minua! Tulen mielelläni mukaan. Olen aina halunnut kokeilla näyttelemistä, ja torimyyjän rooli sopii minulle, koska olen oikeastikin ollut töissä torilla.\n\nMinua jännittää vain se, ymmärtääkö yleisö, mitä sanon. Voisimmeko käydä repliikit läpi kahdestaan ennen ensimmäisiä harjoituksia?\n\nMissä te harjoittelette ja kuinka usein? Pääsen paikalle maanantaisin ja keskiviikkoisin kuuden jälkeen, mutta viikonloppuisin olen usein töissä.\n\nTerveisin\nDanylo"
+            }
+          ]
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-kello",
+        "content_hash": "sha256:03cbbe710229157270c33ce26ce6d8e9fdbad6cb03f9a21cb9d178e7e35a4c70"
+      }
+    },
+    {
+      "id": "ct-w-seinat-ja-avain",
+      "skill": "writing",
+      "kind": "office",
+      "level": "B1",
+      "place": "housing",
+      "title_uk": "Фарбування стін і додатковий ключ",
+      "run": {
+        "id": "ct-w-seinat-ja-avain-1",
+        "tasks": [
+          {
+            "id": "ct-w-seinat-ja-avain-1a",
+            "kind": "office",
+            "title_uk": "Дозвіл пофарбувати стіни",
+            "parts": [
+              {
+                "fi": "Vuokra-asuntosi olohuoneessa on tummanruskeat seinät, ja huone tuntuu pimeältä."
+              },
+              {
+                "fi": "Haluaisit maalata seinät."
+              },
+              {
+                "fi": "Kirjoita vuokranantajallesi Raili Niemelle sähköposti, jossa kerrot, mitä haluaisit muuttaa ja miksi.",
+                "point_uk": "розповісти, що хочеться змінити і чому"
+              },
+              {
+                "fi": "Pyydä maalaamiseen lupa ja kerro, kuka tekisi työn ja milloin.",
+                "point_uk": "попросити дозволу й сказати, хто і коли фарбуватиме"
+              },
+              {
+                "fi": "Ota puheeksi myös maalien hinta: kuka sen maksaisi?",
+                "point_uk": "з'ясувати, хто заплатить за фарбу"
+              },
+              {
+                "fi": "Kirjoita vähintään 40 sanaa."
+              }
+            ],
+            "words": [
+              {
+                "fi": "Saisinko …?",
+                "uk": "Чи можна мені …?"
+              },
+              {
+                "fi": "maalata valkoiseksi",
+                "uk": "пофарбувати в білий колір"
+              },
+              {
+                "fi": "keskellä päivää",
+                "uk": "серед дня"
+              },
+              {
+                "fi": "olla ammatiltaan (maalari)",
+                "uk": "бути за фахом (маляром)"
+              },
+              {
+                "fi": "etukäteen",
+                "uk": "заздалегідь"
+              }
+            ],
+            "model_fi": "Hyvä Raili Niemi\n\nAsun osoitteessa Kanervatie 4 B 12. Viihdyn asunnossa hyvin, mutta olohuoneen seinät ovat niin tummat, että huone on pimeä jopa keskellä päivää.\n\nSaisinko maalata seinät valkoisiksi? Tekisin työn maaliskuussa siskoni kanssa. Hän on ammatiltaan maalari, joten jälki olisi varmasti siisti.\n\nMaalit maksavat noin sata euroa. Maksanko ne itse, vai voisitteko te maksaa osan? Voin lähettää teille värimallin etukäteen.\n\nYstävällisin terveisin\nHalyna Koval"
+          }
+        ]
+      },
+      "delayed_check": {
+        "run": {
+          "id": "ct-w-seinat-ja-avain-2",
+          "tasks": [
+            {
+              "id": "ct-w-seinat-ja-avain-2a",
+              "kind": "office",
+              "title_uk": "Додатковий ключ для брата",
+              "parts": [
+                {
+                  "fi": "Asut vuokratalossa, ja veljesi muuttaa luoksesi kesäkuun alussa."
+                },
+                {
+                  "fi": "Ilmoita asiasta vuokratoimistoon sähköpostilla: kerro, kuka muuttaa, mihin asuntoon ja milloin.",
+                  "point_uk": "повідомити, хто, куди й коли переїжджає"
+                },
+                {
+                  "fi": "Pyydä veljellesi avain ja kysy sen hintaa.",
+                  "point_uk": "попросити ключ для брата й запитати ціну"
+                },
+                {
+                  "fi": "Toimisto on auki vain silloin, kun olet töissä."
+                },
+                {
+                  "fi": "Kerro siitä ja ehdota, miten avaimen voisi hakea.",
+                  "point_uk": "пояснити це й запропонувати, як забрати ключ"
+                },
+                {
+                  "fi": "Kirjoita vähintään 40 sanaa."
+                }
+              ],
+              "words": [
+                {
+                  "fi": "lisäavain",
+                  "uk": "додатковий ключ"
+                },
+                {
+                  "fi": "Haluaisin myös tietää, …",
+                  "uk": "Мені також хотілося б знати, …"
+                },
+                {
+                  "fi": "vuokran yhteydessä",
+                  "uk": "разом з орендною платою"
+                },
+                {
+                  "fi": "aukioloaika",
+                  "uk": "години роботи"
+                },
+                {
+                  "fi": "hakea (jonkun) puolesta",
+                  "uk": "забрати замість (когось)"
+                }
+              ],
+              "model_fi": "Hei!\n\nAsun osoitteessa Rantakuja 7 A 3. Veljeni Andrii Melnyk muuttaa luokseni 1. kesäkuuta.\n\nVoisitteko tilata hänelle lisäavaimen? Haluaisin myös tietää, paljonko avain maksaa ja voiko sen maksaa vuokran yhteydessä.\n\nOlen arkisin töissä kuuteen asti, joten en pääse toimistoon sen aukioloaikana. Voisiko veljeni hakea avaimen puolestani? Hänellä on henkilökortti mukana. Avaimen voi myös antaa talonmiehelle, jos se on teille helpompaa.\n\nYstävällisin terveisin\nOksana Melnyk"
+            }
+          ]
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-kello",
+        "content_hash": "sha256:44de9fd0d29adfeeea5a3431549fedd8839b1f6c7f5bfba03c115e91387a60e9"
+      }
+    },
+    {
+      "id": "ct-w-kengat-ja-lehti",
+      "skill": "writing",
+      "kind": "office",
+      "level": "B1",
+      "place": "services",
+      "title_uk": "Взуття в ремонті та недоставлена газета",
+      "run": {
+        "id": "ct-w-kengat-ja-lehti-1",
+        "tasks": [
+          {
+            "id": "ct-w-kengat-ja-lehti-1a",
+            "kind": "office",
+            "title_uk": "Взуття не готове вчасно",
+            "parts": [
+              {
+                "fi": "Veit talvikenkäsi kolme viikkoa sitten suutarille korjattaviksi."
+              },
+              {
+                "fi": "Niiden piti olla valmiit viime perjantaina, mutta liikkeestä ei ole kuulunut mitään."
+              },
+              {
+                "fi": "Kirjoita suutarille sähköposti, jossa kerrot, millaiset kengät ovat ja mitä niissä piti korjata.",
+                "point_uk": "описати взуття й сказати, що треба було полагодити"
+              },
+              {
+                "fi": "Kysy, miten työ on edennyt.",
+                "point_uk": "запитати, як просувається робота"
+              },
+              {
+                "fi": "Selitä, miksi tarvitset kengät pian, ja pyydä vastausta johonkin tiettyyn päivään mennessä.",
+                "point_uk": "пояснити, чому взуття потрібне скоро, і попросити відповісти до певного дня"
+              },
+              {
+                "fi": "Kirjoita vähintään 40 sanaa."
+              }
+            ],
+            "words": [
+              {
+                "fi": "vetoketju on rikki",
+                "uk": "блискавка зламана"
+              },
+              {
+                "fi": "piti olla valmis",
+                "uk": "мало бути готове"
+              },
+              {
+                "fi": "Missä vaiheessa … on?",
+                "uk": "На якому етапі …?"
+              },
+              {
+                "fi": "pärjätä",
+                "uk": "обійтися, дати собі раду"
+              },
+              {
+                "fi": "viimeistään",
+                "uk": "щонайпізніше"
+              }
+            ],
+            "model_fi": "Hei!\n\nToin teille 3. marraskuuta mustat talvisaappaat, joiden vetoketju oli rikki. Niiden piti olla valmiit viime perjantaina, mutta en ole saanut teiltä viestiä.\n\nMissä vaiheessa korjaus on? Lähden ensi viikonloppuna sukulaisten luo Rovaniemelle, enkä pärjää siellä lenkkareilla. Pyydän, että vastaatte minulle viimeistään keskiviikkona. Jos ette ole vielä aloittaneet työtä, haen saappaat takaisin.\n\nYstävällisin terveisin\nSerhii Bondar"
+          }
+        ]
+      },
+      "delayed_check": {
+        "run": {
+          "id": "ct-w-kengat-ja-lehti-2",
+          "tasks": [
+            {
+              "id": "ct-w-kengat-ja-lehti-2a",
+              "kind": "office",
+              "title_uk": "Газета знову не прийшла",
+              "parts": [
+                {
+                  "fi": "Tilasit syksyllä paikallislehden, joka tuodaan kotiisi aamuisin."
+                },
+                {
+                  "fi": "Tässä kuussa lehti on jäänyt tulematta jo kolme kertaa."
+                },
+                {
+                  "fi": "Ota yhteyttä lehden asiakaspalveluun sähköpostilla ja kerro, mikä on vialla ja minä päivinä lehti ei tullut.",
+                  "point_uk": "розповісти про проблему й назвати дні без газети"
+                },
+                {
+                  "fi": "Kysy syytä.",
+                  "point_uk": "запитати про причину"
+                },
+                {
+                  "fi": "Kerro lopuksi, miten lehden pitäisi hyvittää asia sinulle.",
+                  "point_uk": "сказати, якої компенсації очікувати"
+                },
+                {
+                  "fi": "Kirjoita vähintään 40 sanaa."
+                }
+              ],
+              "words": [
+                {
+                  "fi": "jäädä tulematta",
+                  "uk": "не прийти"
+                },
+                {
+                  "fi": "Mistä … johtuu?",
+                  "uk": "Чим викликано …?"
+                },
+                {
+                  "fi": "jatkaa tilausta",
+                  "uk": "продовжити передплату"
+                },
+                {
+                  "fi": "palauttaa osa hinnasta",
+                  "uk": "повернути частину ціни"
+                },
+                {
+                  "fi": "toivon, että …",
+                  "uk": "сподіваюся, що …"
+                }
+              ],
+              "model_fi": "Hei!\n\nTilasin lehtenne syyskuussa vuodeksi ja olen ollut siihen tyytyväinen. Tässä kuussa se on kuitenkin jäänyt tulematta kolme kertaa: 4., 11. ja 18. päivänä.\n\nMistä tämä johtuu? Onko alueellamme uusi lehdenjakaja? Nimeni on ovessa, ja naapurini on saanut lehtensä joka aamu.\n\nVoisitteko jatkaa tilaustani kolmella päivällä tai palauttaa osan hinnasta? Toivon, että lehti tulee taas ajoissa, koska luen sen aina aamukahvin kanssa.\n\nYstävällisin terveisin\nNadija Kravets\nKoivutie 9 C 21"
+            }
+          ]
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-kello",
+        "content_hash": "sha256:757c626f7e74f93ac72c3fa5a8fc59213f6c1b5970465818981576021f2ce121"
+      }
+    },
+    {
+      "id": "ct-w-kaynti-vastaanotolla",
+      "skill": "writing",
+      "kind": "office",
+      "level": "B1+",
+      "place": "health",
+      "title_uk": "Відеоприйом і візит на кріслі колісному",
+      "run": {
+        "id": "ct-w-kaynti-vastaanotolla-1",
+        "tasks": [
+          {
+            "id": "ct-w-kaynti-vastaanotolla-1a",
+            "kind": "office",
+            "title_uk": "Прийом замість відеодзвінка",
+            "parts": [
+              {
+                "fi": "Sinulla on ensi viikolla ensimmäinen aika fysioterapeutille."
+              },
+              {
+                "fi": "Sait juuri viestin, että tapaatte videopuhelussa."
+              },
+              {
+                "fi": "Haluaisit kuitenkin käydä vastaanotolla."
+              },
+              {
+                "fi": "Kirjoita kuntoutuskeskuksen toimistoon ja kerro, mitä aikaa asiasi koskee.",
+                "point_uk": "назвати свій час прийому й суть справи"
+              },
+              {
+                "fi": "Perustele, miksi videopuhelu ei ole sinulle hyvä ratkaisu.",
+                "point_uk": "пояснити, чому відеодзвінок не підходить"
+              },
+              {
+                "fi": "Kysy, voisitko tulla paikan päälle, ja ehdota kahta sopivaa ajankohtaa.",
+                "point_uk": "запитати про візит на місці й запропонувати два варіанти часу"
+              },
+              {
+                "fi": "Kirjoita vähintään 40 sanaa."
+              }
+            ],
+            "words": [
+              {
+                "fi": "jonka mukaan …",
+                "uk": "згідно з яким …"
+              },
+              {
+                "fi": "Valitettavasti … ei sovi minulle.",
+                "uk": "На жаль, … мені не підходить."
+              },
+              {
+                "fi": "lisäksi",
+                "uk": "крім того"
+              },
+              {
+                "fi": "Olisiko mahdollista, että …?",
+                "uk": "Чи було б можливо, щоб …?"
+              },
+              {
+                "fi": "tulla paikan päälle",
+                "uk": "прийти на місце особисто"
+              }
+            ],
+            "model_fi": "Hei!\n\nMinulla on aika fysioterapeutti Laura Heinolle tiistaina 9. helmikuuta kello 14. Sain eilen viestin, jonka mukaan tapaamme videopuhelussa.\n\nValitettavasti se ei sovi minulle kovin hyvin. Asun pienessä asunnossa, eikä siellä ole tilaa tehdä liikkeitä kameran edessä. Lisäksi ymmärrän suomenkieliset ohjeet paremmin, kun joku näyttää liikkeen vieressäni.\n\nOlisiko mahdollista, että tulisin paikan päälle? Minulle sopisi sama tiistai tai torstai 11. helmikuuta iltapäivällä.\n\nYstävällisin terveisin\nViktor Savchenko"
+          }
+        ]
+      },
+      "delayed_check": {
+        "run": {
+          "id": "ct-w-kaynti-vastaanotolla-2",
+          "tasks": [
+            {
+              "id": "ct-w-kaynti-vastaanotolla-2a",
+              "kind": "office",
+              "title_uk": "Візит мами до стоматолога",
+              "parts": [
+                {
+                  "fi": "Olet varannut äidillesi ajan hammaslääkärille."
+                },
+                {
+                  "fi": "Hän käyttää pyörätuolia ja puhuu suomea vain vähän."
+                },
+                {
+                  "fi": "Kirjoita hammashoitolaan ennen käyntiä: kerro, milloin äitisi aika on ja miksi otat yhteyttä.",
+                  "point_uk": "назвати час маминого прийому й причину листа"
+                },
+                {
+                  "fi": "Ota selvää, miten hoitolaan pääsee pyörätuolilla.",
+                  "point_uk": "дізнатися, як потрапити до клініки на кріслі колісному"
+                },
+                {
+                  "fi": "Kysy myös, voitko olla mukana tulkkaamassa, ja pyydä käyntiin tavallista enemmän aikaa.",
+                  "point_uk": "запитати, чи можна бути поруч і перекладати, і попросити більше часу"
+                },
+                {
+                  "fi": "Kirjoita vähintään 40 sanaa."
+                }
+              ],
+              "words": [
+                {
+                  "fi": "sopia (jostakin) etukäteen",
+                  "uk": "домовитися (про щось) заздалегідь"
+                },
+                {
+                  "fi": "päästä sisään pyörätuolilla",
+                  "uk": "заїхати всередину на кріслі колісному"
+                },
+                {
+                  "fi": "Mahtuuko … hissiin?",
+                  "uk": "Чи поміститься … в ліфт?"
+                },
+                {
+                  "fi": "olla mukana",
+                  "uk": "бути поруч, бути присутнім"
+                },
+                {
+                  "fi": "tavallista enemmän",
+                  "uk": "більше, ніж зазвичай"
+                }
+              ],
+              "model_fi": "Hei!\n\nOlen varannut äidilleni Halyna Tkachenkolle ajan hammaslääkärille maanantaiksi 15. maaliskuuta kello 10.30. Hän käyttää pyörätuolia, joten haluaisin sopia muutamasta asiasta etukäteen.\n\nPääseekö teille sisään pyörätuolilla, vai onko ovella portaita? Mahtuuko tuoli hissiin?\n\nÄitini osaa suomea vain vähän. Voinko olla mukana ja tulkata, mitä lääkäri sanoo? Tulkkaaminen vie aikaa, joten pyydän, että varaatte käyntiin vähän tavallista enemmän aikaa.\n\nYstävällisin terveisin\nPavlo Tkachenko"
+            }
+          ]
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-kello",
+        "content_hash": "sha256:6fa927ddcca0f4f780344be8938ae5d8f9cc2526d99a23c265cb777977cbaca2"
+      }
+    },
+    {
+      "id": "ct-w-energiaa-saastamaan",
+      "skill": "writing",
+      "kind": "opinion",
+      "level": "B2.1",
+      "place": "environment",
+      "title_uk": "Прохолодніші квартири та темні вулиці вночі",
+      "run": {
+        "id": "ct-w-energiaa-saastamaan-1",
+        "tasks": [
+          {
+            "id": "ct-w-energiaa-saastamaan-1a",
+            "kind": "opinion",
+            "title_uk": "Чи знизити температуру в будинку",
+            "parts": [
+              {
+                "fi": "Taloyhtiösi hallitus haluaa säästää energiaa ja laskea asuntojen lämpötilan talveksi 22 asteesta 20 asteeseen."
+              },
+              {
+                "fi": "Ennen päätöstä asukkaat saavat sanoa mielipiteensä talon tiedotteessa."
+              },
+              {
+                "fi": "Kirjoita tiedotteeseen teksti, josta käy ilmi, kannatatko ajatusta ja millä perusteilla.",
+                "point_uk": "висловити свою позицію й обґрунтувати її"
+              },
+              {
+                "fi": "Kerro esimerkki omasta kodistasi tai arjestasi.",
+                "point_uk": "навести приклад зі свого дому чи побуту"
+              },
+              {
+                "fi": "Pohdi myös, kenelle viileämpi koti voisi olla ongelma.",
+                "point_uk": "поміркувати, для кого прохолодніша оселя може стати проблемою"
+              },
+              {
+                "fi": "Kirjoita vähintään 70 sanaa."
+              }
+            ],
+            "words": [
+              {
+                "fi": "kannattaa ehdotusta",
+                "uk": "підтримувати пропозицію"
+              },
+              {
+                "fi": "energiankulutus",
+                "uk": "споживання енергії"
+              },
+              {
+                "fi": "palella",
+                "uk": "мерзнути"
+              },
+              {
+                "fi": "olla samaa mieltä",
+                "uk": "бути тієї самої думки"
+              },
+              {
+                "fi": "ehdotan, että …",
+                "uk": "пропоную, щоб …"
+              }
+            ],
+            "model_fi": "Kannatan hallituksen ehdotusta. Ensinnäkin jo pieni muutos vähentäisi koko talon energiankulutusta, koska meitä asuu täällä paljon. Toiseksi monessa asunnossa on nyt niin kuuma, että ikkunoita pidetään auki keskellä talvea. Siinä ei ole mitään järkeä.\n\nOlen itse pitänyt makuuhuoneeni viileänä viime syksystä lähtien. Aluksi palelin vähän, mutta villasukat ja paksumpi peitto auttoivat. Nyt nukun paremmin kuin ennen.\n\nYmmärrän kuitenkin, jos joku ei ole samaa mieltä. Vanhukset ja pienten lasten vanhemmat ovat paljon kotona, ja heistä 20 astetta voi tuntua kylmältä. Siksi ehdotan, että kokeilemme muutosta ensin kaksi kuukautta ja kysymme sitten asukkaiden kokemuksia.\n\nKolmannen kerroksen asukas"
+          }
+        ]
+      },
+      "delayed_check": {
+        "run": {
+          "id": "ct-w-energiaa-saastamaan-2",
+          "tasks": [
+            {
+              "id": "ct-w-energiaa-saastamaan-2a",
+              "kind": "opinion",
+              "title_uk": "Чи вимикати вуличне світло вночі",
+              "parts": [
+                {
+                  "fi": "Kaupunkisi harkitsee, että katuvalot sammutettaisiin asuinalueilla öisin kello yhdestä viiteen."
+                },
+                {
+                  "fi": "Näin säästyisi sähköä, ja tähdetkin näkyisivät paremmin."
+                },
+                {
+                  "fi": "Ota asiaan kantaa paikallislehden lukijapalstalla ja kerro, pidätkö ideaa hyvänä ja miksi.",
+                  "point_uk": "висловити свою позицію й пояснити її"
+                },
+                {
+                  "fi": "Käytä esimerkkinä jotakin katua tai reittiä, jonka tunnet.",
+                  "point_uk": "навести як приклад знайому вулицю чи дорогу"
+                },
+                {
+                  "fi": "Mieti sen jälkeen, mitä toista mieltä olevat sanoisivat, ja vastaa heille.",
+                  "point_uk": "згадати думку іншої сторони й відповісти на неї"
+                },
+                {
+                  "fi": "Kirjoita vähintään 70 sanaa."
+                }
+              ],
+              "words": [
+                {
+                  "fi": "sammuttaa valot",
+                  "uk": "вимкнути світло"
+                },
+                {
+                  "fi": "uskaltaa",
+                  "uk": "наважуватися"
+                },
+                {
+                  "fi": "olla osittain oikeassa",
+                  "uk": "частково мати рацію"
+                },
+                {
+                  "fi": "himmentää",
+                  "uk": "приглушити (світло)"
+                },
+                {
+                  "fi": "kuluttaa turhaan (sähköä)",
+                  "uk": "марно витрачати (електроенергію)"
+                }
+              ],
+              "model_fi": "Mielestäni katuvaloja ei pidä sammuttaa öisin. Kaikki eivät ole silloin nukkumassa: moni palaa iltavuorosta tai lähtee töihin jo ennen viittä. Pimeällä kadulla on myös vaikea nähdä, onko tie jäinen.\n\nKävelen itse usein puoli kahden aikaan yöllä bussipysäkiltä kotiin. Reitti kulkee pienen metsän läpi, enkä uskaltaisi mennä siitä yksin ilman valoja.\n\nToista mieltä olevat sanovat varmasti, että valot kuluttavat turhaan sähköä. He ovat osittain oikeassa. Valoja ei kuitenkaan tarvitse sammuttaa kokonaan, vaan ne voisi himmentää yöksi. Silloin kaupunki säästäisi sähköä, mutta kenenkään ei tarvitsisi kulkea aivan pimeässä.\n\nYövuorolainen"
+            }
+          ]
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-kello",
+        "content_hash": "sha256:600ed9f5b2f0f635b5601ded16308592431d4227f42edf426dae6592aeb584b8"
+      }
+    },
+    {
+      "id": "ct-w-vuorot-ja-hakemukset",
+      "skill": "writing",
+      "kind": "opinion",
+      "level": "B2.1",
+      "place": "work",
+      "title_uk": "Самостійний графік змін і заявки без імені",
+      "run": {
+        "id": "ct-w-vuorot-ja-hakemukset-1",
+        "tasks": [
+          {
+            "id": "ct-w-vuorot-ja-hakemukset-1a",
+            "kind": "opinion",
+            "title_uk": "Хто складає графік змін",
+            "parts": [
+              {
+                "fi": "Työpaikallasi esihenkilö on aina päättänyt, kuka tekee minkäkin vuoron."
+              },
+              {
+                "fi": "Nyt henkilöstön keskustelusivulla mietitään, voisivatko työntekijät suunnitella vuorolistan itse yhdessä."
+              },
+              {
+                "fi": "Osallistu keskusteluun: kumpi tapa on sinusta parempi ja miksi?",
+                "point_uk": "сказати, який спосіб кращий, і пояснити чому"
+              },
+              {
+                "fi": "Kuvaile jokin tilanne omasta työstäsi, joka tukee ajatustasi.",
+                "point_uk": "навести приклад зі своєї роботи"
+              },
+              {
+                "fi": "Kerro myös, miksi osa työkavereista voisi vastustaa valitsemaasi tapaa, ja ehdota ratkaisua.",
+                "point_uk": "сказати, чому хтось із колег може бути проти, і запропонувати розв'язання"
+              },
+              {
+                "fi": "Kirjoita vähintään 70 sanaa."
+              }
+            ],
+            "words": [
+              {
+                "fi": "vaikuttaa (johonkin)",
+                "uk": "впливати (на щось)"
+              },
+              {
+                "fi": "viime hetkellä",
+                "uk": "в останню мить"
+              },
+              {
+                "fi": "kumpikaan meistä ei …",
+                "uk": "жоден із нас двох не …"
+              },
+              {
+                "fi": "selvät säännöt",
+                "uk": "чіткі правила"
+              },
+              {
+                "fi": "yhtä monta",
+                "uk": "однакова кількість"
+              }
+            ],
+            "model_fi": "Minusta meidän pitäisi suunnitella vuorot itse. Tiedämme parhaiten, milloin jaksamme ja ehdimme tehdä töitä. Kun jokainen voi vaikuttaa aikatauluunsa, vuoroja ei myöskään tarvitse vaihtaa viime hetkellä.\n\nMinä esimerkiksi haluaisin tehdä enemmän iltavuoroja, koska opiskelen aamupäivisin. Eräs työkaverini taas toivoo aamuja, sillä hänen lapsensa pääsevät koulusta aikaisin. Nyt kumpikaan meistä ei saa sopivia vuoroja, vaikka ratkaisu olisi helppo.\n\nOsa voi pelätä, että nopeimmat valitsevat parhaat vuorot ja muille jäävät viikonloput. Siksi tarvitsemme selvät säännöt. Jokainen tekisi yhtä monta viikonloppuvuoroa, ja esihenkilö tarkistaisi listan, ennen kuin se julkaistaan."
+          }
+        ]
+      },
+      "delayed_check": {
+        "run": {
+          "id": "ct-w-vuorot-ja-hakemukset-2",
+          "tasks": [
+            {
+              "id": "ct-w-vuorot-ja-hakemukset-2a",
+              "kind": "opinion",
+              "title_uk": "Заявка на роботу без імені",
+              "parts": [
+                {
+                  "fi": "Eräs suuri yritys on alkanut ottaa vastaan työhakemuksia, joissa ei ole hakijan nimeä, ikää eikä kuvaa."
+                },
+                {
+                  "fi": "Haastatteluun pääsee vain osaamisen perusteella."
+                },
+                {
+                  "fi": "Erään ammattilehden verkkosivulla keskustellaan nyt siitä, kannattaisiko muidenkin tehdä samoin."
+                },
+                {
+                  "fi": "Kirjoita sivulle, mitä sinä ajattelet asiasta, ja perustele näkemyksesi hyvin.",
+                  "point_uk": "висловити свою думку й обґрунтувати її"
+                },
+                {
+                  "fi": "Kerro jokin esimerkki omasta tai tuttavasi työnhausta.",
+                  "point_uk": "навести приклад із власного чи чужого пошуку роботи"
+                },
+                {
+                  "fi": "Selitä vielä, miksi jotkut yritykset eivät ehkä innostuisi ajatuksesta.",
+                  "point_uk": "пояснити, чому деяким компаніям ідея може не сподобатися"
+                },
+                {
+                  "fi": "Kirjoita vähintään 70 sanaa."
+                }
+              ],
+              "words": [
+                {
+                  "fi": "(jonkin) perusteella",
+                  "uk": "на підставі (чогось)"
+                },
+                {
+                  "fi": "uskaltaa hakea",
+                  "uk": "наважитися подати заявку"
+                },
+                {
+                  "fi": "päästä haastatteluun",
+                  "uk": "потрапити на співбесіду"
+                },
+                {
+                  "fi": "tuskin",
+                  "uk": "навряд чи"
+                },
+                {
+                  "fi": "reilu mahdollisuus",
+                  "uk": "чесний шанс"
+                }
+              ],
+              "model_fi": "Minusta hakemukset ilman nimeä ovat hyvä idea. Ensinnäkin hakija valitaan silloin taitojen eikä taustan perusteella. Toiseksi useampi uskaltaisi hakea, jos omaa ikää tai nimeä ei tarvitsisi miettiä.\n\nTuttavani lähetti viime vuonna yli kolmekymmentä hakemusta mutta ei päässyt yhteenkään haastatteluun. Lopulta hän sai harjoittelupaikan ja näytti, mitä osaa. Kuukauden kuluttua sama yritys palkkasi hänet. Osaamisessa ei siis ollut vikaa.\n\nKaikki yritykset tuskin innostuvat tästä. Pienessä firmassa halutaan tietää jo alussa, millainen ihminen on tulossa ryhmään, ja nimien poistaminen vie aikaa. Hakijaan ehtii kuitenkin tutustua myöhemmin. Tärkeintä on, että kaikilla on reilu mahdollisuus päästä haastatteluun."
+            }
+          ]
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-kello",
+        "content_hash": "sha256:f5b4983535df3b1dd2e24de393d7301c9acfc4b3b0412f7ddc03c83a2195ff9b"
+      }
+    },
+    {
+      "id": "ct-s-koti-ja-asukkaat",
+      "skill": "speaking",
+      "kind": "talk",
+      "level": "B1",
+      "place": "housing",
+      "title_uk": "Дім і сусіди, переїзд, ремонт",
+      "run": {
+        "id": "ct-s-koti-ja-asukkaat-1",
+        "tasks": [
+          {
+            "id": "ct-s-koti-ja-asukkaat-1a",
+            "kind": "tell",
+            "title_uk": "Улюблене місце вдома",
+            "parts": [
+              {
+                "fi": "Kerro paikasta kotonasi, jossa viihdyt parhaiten.",
+                "point_uk": "назвати місце вдома, де найприємніше бути"
+              },
+              {
+                "fi": "Kuvaile, millainen paikka on ja mitä siinä on.",
+                "point_uk": "описати це місце і що там є"
+              },
+              {
+                "fi": "Kerro, mitä teet siellä ja mihin aikaan päivästä.",
+                "point_uk": "розповісти, що там робиш і в який час дня"
+              },
+              {
+                "fi": "Kerro myös, miksi viihdyt juuri siinä.",
+                "point_uk": "пояснити, чому там так добре"
+              }
+            ],
+            "words": [
+              {
+                "fi": "viihtyä",
+                "uk": "добре почуватися (десь)"
+              },
+              {
+                "fi": "ikkunasta näkyy …",
+                "uk": "з вікна видно …"
+              },
+              {
+                "fi": "valoisa ja rauhallinen",
+                "uk": "світлий і спокійний"
+              },
+              {
+                "fi": "mieluiten",
+                "uk": "найохочіше"
+              }
+            ],
+            "model_fi": "Viihdyn kotona parhaiten keittiössä, ikkunan vieressä. Siinä on pieni pyöreä pöytä, kaksi vanhaa tuolia ja paljon kasveja ikkunalaudalla. Ikkunasta näkyy piha ja iso koivu. Istun siinä yleensä aikaisin aamulla, kun muut vielä nukkuvat. Juon kahvia, kuuntelen radiota ja mietin, mitä päivän aikana pitää tehdä. Illalla luen samassa paikassa tai soitan vanhemmilleni. Viihdyn siinä, koska paikka on valoisa ja rauhallinen. Keittiö on myös kodin lämpimin huone. Olohuone on isompi, mutta siellä on aina televisio päällä. Kun meille tulee vieraita, hekin istuvat mieluiten keittiössä. Siksi se on minusta kotimme tärkein paikka."
+          },
+          {
+            "id": "ct-s-koti-ja-asukkaat-1b",
+            "kind": "situation",
+            "title_uk": "Чужий лист",
+            "parts": [
+              {
+                "fi": "Postiluukustasi tuli kirje naapurillesi Maijalle, ja avasit sen vahingossa."
+              },
+              {
+                "fi": "Viet kirjeen nyt hänelle."
+              },
+              {
+                "fi": "Pyydä häneltä anteeksi.",
+                "point_uk": "перепросити"
+              },
+              {
+                "fi": "Selitä, miten se tapahtui.",
+                "point_uk": "пояснити, як це сталося"
+              }
+            ],
+            "words": [
+              {
+                "fi": "vahingossa",
+                "uk": "випадково"
+              },
+              {
+                "fi": "Olen todella pahoillani.",
+                "uk": "Мені справді дуже прикро."
+              },
+              {
+                "fi": "minun postini mukana",
+                "uk": "разом із моєю поштою"
+              },
+              {
+                "fi": "kuori",
+                "uk": "конверт"
+              }
+            ],
+            "model_fi": "Hei Maija! Tämä kirje on sinulle, mutta avasin sen vahingossa. Olen todella pahoillani. Se tuli minun postini mukana, enkä huomannut katsoa nimeä. Luin vain ensimmäisen rivin ja laitoin kirjeen heti takaisin kuoreen."
+          },
+          {
+            "id": "ct-s-koti-ja-asukkaat-1c",
+            "kind": "situation",
+            "title_uk": "Договір просто зараз",
+            "parts": [
+              {
+                "fi": "Katsot vuokra-asuntoa, josta pidät."
+              },
+              {
+                "fi": "Vuokranantaja, jota et tunne, haluaa, että allekirjoitat sopimuksen heti."
+              },
+              {
+                "fi": "Et ole vielä lukenut sitä."
+              },
+              {
+                "fi": "Kerro, miksi et voi allekirjoittaa sitä nyt.",
+                "point_uk": "пояснити, чому не можеш підписати зараз"
+              },
+              {
+                "fi": "Pyydä aikaa ja sano, milloin vastaat.",
+                "point_uk": "попросити час і сказати, коли даси відповідь"
+              }
+            ],
+            "words": [
+              {
+                "fi": "lukea rauhassa",
+                "uk": "прочитати спокійно, без поспіху"
+              },
+              {
+                "fi": "Voisinko saada …?",
+                "uk": "Чи можна мені отримати …?"
+              },
+              {
+                "fi": "miettiä asiaa yön yli",
+                "uk": "подумати до завтра"
+              },
+              {
+                "fi": "viimeistään",
+                "uk": "щонайпізніше"
+              }
+            ],
+            "model_fi": "Asunto on oikein mukava, ja olen kiinnostunut siitä. En kuitenkaan halua allekirjoittaa mitään, ennen kuin olen lukenut sopimuksen rauhassa. Voisinko saada siitä kopion ja miettiä asiaa yön yli? Soitan teille viimeistään huomenna kello kymmenen."
+          },
+          {
+            "id": "ct-s-koti-ja-asukkaat-1d",
+            "kind": "opinion",
+            "title_uk": "На самоті чи разом із кимось",
+            "parts": [
+              {
+                "fi": "Onko aikuisen mukavampi asua yksin vai yhdessä muiden kanssa?"
+              },
+              {
+                "fi": "Kerro, mitä ajattelet.",
+                "point_uk": "сказати, що, на твою думку, краще"
+              },
+              {
+                "fi": "Perustele vastauksesi kahdella syyllä.",
+                "point_uk": "навести дві причини"
+              },
+              {
+                "fi": "Kerro esimerkki omasta tai tuttaviesi elämästä.",
+                "point_uk": "навести приклад зі свого життя або життя знайомих"
+              }
+            ],
+            "words": [
+              {
+                "fi": "jakaa vuokra",
+                "uk": "ділити плату за житло"
+              },
+              {
+                "fi": "seura",
+                "uk": "товариство, компанія"
+              },
+              {
+                "fi": "nauttia hiljaisuudesta",
+                "uk": "насолоджуватися тишею"
+              },
+              {
+                "fi": "yksinäinen",
+                "uk": "самотній"
+              },
+              {
+                "fi": "oma rauha",
+                "uk": "особистий спокій, свій простір"
+              }
+            ],
+            "model_fi": "Minusta aikuisen on mukavampi asua yhdessä jonkun kanssa kuin yksin. Ensinnäkin se on halvempaa. Kun voi jakaa vuokran ja sähkölaskun, rahaa jää enemmän muuhun elämään. Toiseksi kotona on seuraa. Jos päivä on ollut huono, joku kysyy, mitä kuuluu. Asuin itse kaksi vuotta yksin pienessä yksiössä. Alussa nautin hiljaisuudesta, mutta talvella oloni oli iltaisin yksinäinen. Sitten muutin asuntoon, jossa oli kaksi muuta asukasta. Meillä oli joskus riitaa siivouksesta, mutta söimme usein yhdessä ja autoimme toisiamme. Ymmärrän kyllä, että joku tarvitsee omaa rauhaa ja haluaa päättää kaikesta itse. Minulle riittää kuitenkin oma huone, jonka oven voi sulkea."
+          }
+        ]
+      },
+      "delayed_check": {
+        "run": {
+          "id": "ct-s-koti-ja-asukkaat-2",
+          "tasks": [
+            {
+              "id": "ct-s-koti-ja-asukkaat-2a",
+              "kind": "tell",
+              "title_uk": "Переїзд, який запам'ятався",
+              "parts": [
+                {
+                  "fi": "Kerro muutosta, jonka muistat hyvin."
+                },
+                {
+                  "fi": "Kerro, mistä mihin muutit ja miksi.",
+                  "point_uk": "розповісти, звідки, куди і чому був переїзд"
+                },
+                {
+                  "fi": "Kerro, kuka auttoi ja miten tavarat kuljetettiin.",
+                  "point_uk": "розповісти, хто допомагав і як перевозили речі"
+                },
+                {
+                  "fi": "Kerro myös, millainen ensimmäinen ilta uudessa kodissa oli.",
+                  "point_uk": "описати перший вечір у новій оселі"
+                }
+              ],
+              "words": [
+                {
+                  "fi": "käydä liian pieneksi",
+                  "uk": "ставати замалим"
+                },
+                {
+                  "fi": "pakettiauto",
+                  "uk": "фургон, мікроавтобус для речей"
+                },
+                {
+                  "fi": "mahtua hissiin",
+                  "uk": "поміститися в ліфт"
+                },
+                {
+                  "fi": "kantaa portaita pitkin",
+                  "uk": "нести сходами"
+                },
+                {
+                  "fi": "tuntua omalta",
+                  "uk": "здаватися своїм, рідним"
+                }
+              ],
+              "model_fi": "Muistan hyvin, kun muutin kolme vuotta sitten yksiöstä kaksioon. Vanha asunto oli käynyt liian pieneksi, ja uudesta kodista oli lyhyempi matka töihin. Kaksi ystävääni tuli auttamaan, ja lainasimme tutulta pakettiauton. Olin pakannut kirjat liian isoihin laatikoihin, joten niitä oli melkein mahdoton nostaa. Lisäksi sohva ei mahtunut hissiin, ja kannoimme sen portaita pitkin neljänteen kerrokseen. Illalla kaikki olivat väsyneitä mutta iloisia. Pöytä oli vielä osina, joten istuimme lattialla ja söimme pitsaa suoraan laatikosta. Kun ystävät lähtivät, huomasin, etten tiennyt, missä lakanat olivat. Nukuin ensimmäisen yön makuupussissa, mutta olin silti tyytyväinen. Uusi koti tuntui heti omalta."
+            },
+            {
+              "id": "ct-s-koti-ja-asukkaat-2b",
+              "kind": "situation",
+              "title_uk": "Чуже авто на твоєму місці",
+              "parts": [
+                {
+                  "fi": "Palaat kotiin autolla."
+                },
+                {
+                  "fi": "Omalla pysäköintipaikallasi on vieras auto, ja sen kuljettaja istuu vielä sisällä."
+                },
+                {
+                  "fi": "Huomauta hänelle asiasta kohteliaasti.",
+                  "point_uk": "чемно вказати водієві на помилку"
+                },
+                {
+                  "fi": "Pyydä häntä siirtämään auto.",
+                  "point_uk": "попросити переставити авто"
+                }
+              ],
+              "words": [
+                {
+                  "fi": "kuulua asuntoon",
+                  "uk": "належати до квартири"
+                },
+                {
+                  "fi": "siirtää auto",
+                  "uk": "переставити авто"
+                },
+                {
+                  "fi": "päästä parkkiin",
+                  "uk": "мати змогу запаркуватися"
+                },
+                {
+                  "fi": "vieraspaikka",
+                  "uk": "гостьове паркомісце"
+                }
+              ],
+              "model_fi": "Anteeksi, ette varmaan huomanneet, mutta tämä paikka kuuluu minun asuntooni. Paikan numero on merkitty asfalttiin. Voisitteko siirtää autonne, niin pääsen parkkiin? Vieraspaikat ovat tuolla talon toisella puolella, ja siellä näytti olevan tilaa."
+            },
+            {
+              "id": "ct-s-koti-ja-asukkaat-2c",
+              "kind": "situation",
+              "title_uk": "Омріяна квартира дісталась іншому",
+              "parts": [
+                {
+                  "fi": "Ystäväsi on etsinyt kotia kolme kuukautta."
+                },
+                {
+                  "fi": "Äsken hän kuuli, että asunto, josta hän haaveili, annettiin toiselle."
+                },
+                {
+                  "fi": "Lohduta häntä.",
+                  "point_uk": "втішити"
+                },
+                {
+                  "fi": "Tarjoa hänelle apuasi.",
+                  "point_uk": "запропонувати свою допомогу"
+                }
+              ],
+              "words": [
+                {
+                  "fi": "toivoa jotakin",
+                  "uk": "сподіватися на щось, бажати чогось"
+                },
+                {
+                  "fi": "Älä menetä toivoasi.",
+                  "uk": "Не втрачай надії."
+                },
+                {
+                  "fi": "kyllä sopiva koti vielä löytyy",
+                  "uk": "підходяща оселя ще знайдеться"
+                },
+                {
+                  "fi": "ilmoitus",
+                  "uk": "оголошення"
+                }
+              ],
+              "model_fi": "Voi, olen tosi pahoillani. Tiedän, kuinka paljon toivoit juuri sitä asuntoa. Älä menetä toivoasi, kyllä sopiva koti vielä löytyy. Jos haluat, tulen illalla käymään, niin voimme katsoa uusia ilmoituksia yhdessä."
+            },
+            {
+              "id": "ct-s-koti-ja-asukkaat-2d",
+              "kind": "opinion",
+              "title_uk": "Ремонт власноруч",
+              "parts": [
+                {
+                  "fi": "Moni remontoi kotiaan itse, vaikka ei ole alan ammattilainen."
+                },
+                {
+                  "fi": "Onko se sinusta järkevää?",
+                  "point_uk": "сказати, чи розумно робити ремонт самостійно"
+                },
+                {
+                  "fi": "Perustele kantasi kahdella syyllä.",
+                  "point_uk": "навести дві причини"
+                },
+                {
+                  "fi": "Kerro esimerkki remontista, jonka olet nähnyt tai tehnyt.",
+                  "point_uk": "навести приклад ремонту, який доводилося бачити або робити"
+                }
+              ],
+              "words": [
+                {
+                  "fi": "säästää rahaa",
+                  "uk": "заощаджувати гроші"
+                },
+                {
+                  "fi": "omin käsin",
+                  "uk": "власними руками"
+                },
+                {
+                  "fi": "tulla kalliiksi",
+                  "uk": "дорого обійтися"
+                },
+                {
+                  "fi": "jäädä vinoksi",
+                  "uk": "вийти кривим"
+                },
+                {
+                  "fi": "tuntea omat rajansa",
+                  "uk": "знати свою межу"
+                }
+              ],
+              "model_fi": "Minusta pienet työt kannattaa tehdä itse, mutta isoihin töihin tarvitaan ammattilainen. Itse tekemällä säästää rahaa, ja samalla oppii uutta. On myös mukavaa katsella huonetta, jonka on maalannut omin käsin. Toisaalta virhe voi tulla kalliiksi. Jos esimerkiksi kylpyhuone tehdään huonosti, vettä voi päästä seinän sisään, eikä sitä huomaa heti. Ystäväni vaihtoi itse keittiön lattian. Hän katsoi netistä videoita ja luuli, että työ kestää viikonlopun. Lopulta siihen meni kolme viikkoa, ja yksi nurkka jäi vinoksi. Hän on silti ylpeä lattiastaan. Sähkötöitä hän ei kuitenkaan tekisi koskaan itse, enkä tekisi minäkään. Siksi ajattelen, että ihmisen pitää tuntea omat rajansa."
+            }
+          ]
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-kello",
+        "content_hash": "sha256:08b24ece297f77452b4cf449b984291dcf9aa926a596c93889e2fef0c4f6a4df"
+      }
+    },
+    {
+      "id": "ct-s-palkka-ja-tauot",
+      "skill": "speaking",
+      "kind": "talk",
+      "level": "B1",
+      "place": "work",
+      "title_uk": "Перша зарплата, перерви, робота в групі",
+      "run": {
+        "id": "ct-s-palkka-ja-tauot-1",
+        "tasks": [
+          {
+            "id": "ct-s-palkka-ja-tauot-1a",
+            "kind": "tell",
+            "title_uk": "Перша зарплата",
+            "parts": [
+              {
+                "fi": "Kerro ensimmäisestä palkasta, jonka olet ansainnut."
+              },
+              {
+                "fi": "Kerro, minkä ikäinen olit ja mitä työtä teit.",
+                "point_uk": "сказати, скільки тоді було років і яка це була робота"
+              },
+              {
+                "fi": "Kerro, mihin käytit rahat.",
+                "point_uk": "розповісти, на що пішли гроші"
+              },
+              {
+                "fi": "Kerro myös, miltä oman palkan saaminen tuntui.",
+                "point_uk": "описати, які були відчуття від власної зарплати"
+              }
+            ],
+            "words": [
+              {
+                "fi": "poimia marjoja",
+                "uk": "збирати ягоди"
+              },
+              {
+                "fi": "säästää loput",
+                "uk": "відкласти решту"
+              },
+              {
+                "fi": "pyytää rahaa joltakulta",
+                "uk": "просити в когось гроші"
+              },
+              {
+                "fi": "olla ylpeä",
+                "uk": "пишатися"
+              },
+              {
+                "fi": "tuntea itsensä aikuiseksi",
+                "uk": "почуватися по-дорослому"
+              }
+            ],
+            "model_fi": "Sain ensimmäisen palkkani, kun olin kuusitoistavuotias. Olin kesällä töissä tätini puutarhassa, jossa kasvatettiin vadelmia. Työ alkoi aamulla kuudelta, koska päivällä oli liian kuuma. Poimin marjoja, kannoin laatikoita ja autoin torilla. Ensimmäisen viikon jälkeen selkäni oli niin kipeä, että melkein lopetin. Kuukauden lopussa täti antoi minulle kirjekuoren, jossa oli rahaa. Ostin lenkkikengät, joita olin katsellut koko kevään, ja pienen lahjan äidille. Loput säästin. Oman palkan saaminen tuntui hienolta, koska minun ei tarvinnut pyytää rahaa keneltäkään. Olin ylpeä ja tunsin itseni melkein aikuiseksi. Muistan vieläkin, miten iloisena kävelin kotiin."
+          },
+          {
+            "id": "ct-s-palkka-ja-tauot-1b",
+            "kind": "situation",
+            "title_uk": "Тебе сплутали з продавцем",
+            "parts": [
+              {
+                "fi": "Olet rautakaupassa ostoksilla."
+              },
+              {
+                "fi": "Vieras asiakas luulee sinua myyjäksi ja pyytää sinua etsimään hänelle maalia."
+              },
+              {
+                "fi": "Korjaa väärinkäsitys ystävällisesti.",
+                "point_uk": "приязно виправити непорозуміння"
+              },
+              {
+                "fi": "Neuvo, mistä hän saa apua.",
+                "point_uk": "підказати, де можна отримати допомогу"
+              }
+            ],
+            "words": [
+              {
+                "fi": "en ole täällä töissä",
+                "uk": "я тут не працюю"
+              },
+              {
+                "fi": "juuri äsken",
+                "uk": "щойно"
+              },
+              {
+                "fi": "kannattaa kysyä",
+                "uk": "варто запитати"
+              },
+              {
+                "fi": "luullakseni",
+                "uk": "мені здається, гадаю"
+              }
+            ],
+            "model_fi": "Anteeksi, mutta en ole täällä töissä. Olen itsekin asiakas. Näin juuri äsken myyjän kassan vieressä, joten häneltä kannattaa kysyä. Maalit ovat luullakseni tuolla takaseinällä, mutta en ole aivan varma."
+          },
+          {
+            "id": "ct-s-palkka-ja-tauot-1c",
+            "kind": "situation",
+            "title_uk": "Пів на першу ночі",
+            "parts": [
+              {
+                "fi": "Kello on puoli yksi yöllä."
+              },
+              {
+                "fi": "Veljesi pelaa vielä tietokoneella, vaikka hän lähtee aamulla kuudelta junalla työhaastatteluun."
+              },
+              {
+                "fi": "Muistuta häntä aamusta.",
+                "point_uk": "нагадати про ранок"
+              },
+              {
+                "fi": "Ehdota, mitä hänen kannattaa tehdä nyt.",
+                "point_uk": "запропонувати, що краще зробити зараз"
+              }
+            ],
+            "words": [
+              {
+                "fi": "Muistathan, että …?",
+                "uk": "Ти ж пам'ятаєш, що …?"
+              },
+              {
+                "fi": "ehtiä nukkua",
+                "uk": "встигнути поспати"
+              },
+              {
+                "fi": "panna valmiiksi",
+                "uk": "підготувати заздалегідь"
+              },
+              {
+                "fi": "herättää",
+                "uk": "розбудити"
+              }
+            ],
+            "model_fi": "Hei, muistathan, että junasi lähtee jo kuudelta? Ehdit nukkua enää muutaman tunnin. Sulje kone nyt ja pane vaatteet ja paperit valmiiksi. Minä voin herättää sinut viideltä ja keittää kahvia, niin et myöhästy."
+          },
+          {
+            "id": "ct-s-palkka-ja-tauot-1d",
+            "kind": "opinion",
+            "title_uk": "Одна робота на все життя?",
+            "parts": [
+              {
+                "fi": "Jotkut ovat samassa työpaikassa koko elämänsä, toiset vaihtavat työtä muutaman vuoden välein."
+              },
+              {
+                "fi": "Kumpi on sinusta parempi tapa?",
+                "point_uk": "сказати, який шлях кращий"
+              },
+              {
+                "fi": "Kerro kaksi syytä.",
+                "point_uk": "навести дві причини"
+              },
+              {
+                "fi": "Kerro esimerkki itsestäsi tai jostakusta, jonka tunnet.",
+                "point_uk": "навести приклад про себе або когось знайомого"
+              }
+            ],
+            "words": [
+              {
+                "fi": "silloin tällöin",
+                "uk": "час від часу"
+              },
+              {
+                "fi": "kyllästyä",
+                "uk": "занудьгувати, втратити інтерес"
+              },
+              {
+                "fi": "vaihtaa työnantajaa",
+                "uk": "змінювати роботодавця"
+              },
+              {
+                "fi": "hakea paikkaa",
+                "uk": "подаватися на посаду"
+              },
+              {
+                "fi": "kunnolla",
+                "uk": "як слід"
+              }
+            ],
+            "model_fi": "Minusta on hyvä vaihtaa työpaikkaa silloin tällöin. Uudessa paikassa oppii uusia tapoja ja tutustuu uusiin ihmisiin. Jos tekee samaa työtä kaksikymmentä vuotta, voi kyllästyä. Toinen syy on palkka. Moni saa paremman palkan vasta, kun vaihtaa työnantajaa. Esimerkiksi serkkuni oli kahdeksan vuotta samassa varastossa. Hän piti työkavereistaan, mutta työ ei enää kiinnostanut häntä. Sitten hän haki paikkaa kuljetusyrityksestä, ja nyt hän suunnittelee reittejä ja on paljon iloisempi. Toisaalta en vaihtaisi työtä joka vuosi. Silloin ei ehdi oppia mitään kunnolla, ja jokainen alku on raskas. Viisi vuotta samassa paikassa tuntuu minusta sopivalta ajalta."
+          }
+        ]
+      },
+      "delayed_check": {
+        "run": {
+          "id": "ct-s-palkka-ja-tauot-2",
+          "tasks": [
+            {
+              "id": "ct-s-palkka-ja-tauot-2a",
+              "kind": "tell",
+              "title_uk": "Мої перерви",
+              "parts": [
+                {
+                  "fi": "Kerro, miten vietät taukosi, kun olet töissä tai opiskelet."
+                },
+                {
+                  "fi": "Kerro, milloin tauko on ja missä olet silloin.",
+                  "point_uk": "сказати, коли перерва і де ти тоді буваєш"
+                },
+                {
+                  "fi": "Kerro, mitä syöt tai juot ja kenen kanssa juttelet.",
+                  "point_uk": "розповісти, що їси чи п'єш і з ким розмовляєш"
+                },
+                {
+                  "fi": "Kerro myös, millainen tauko auttaa sinua jaksamaan loppupäivän.",
+                  "point_uk": "пояснити, яка перерва допомагає витримати решту дня"
+                }
+              ],
+              "words": [
+                {
+                  "fi": "omat eväät",
+                  "uk": "своя їжа з дому"
+                },
+                {
+                  "fi": "emme juuri koskaan",
+                  "uk": "ми майже ніколи не"
+                },
+                {
+                  "fi": "raitis ilma",
+                  "uk": "свіже повітря"
+                },
+                {
+                  "fi": "jättää tauko pitämättä",
+                  "uk": "не зробити перерви"
+                }
+              ],
+              "model_fi": "Työpäivässäni on kaksi taukoa: lounas puoli kahdeltatoista ja lyhyt kahvitauko kahden maissa. Syön yleensä taukohuoneessa omia eväitä, esimerkiksi keittoa tai eilistä ruokaa. Kahvilla istun kahden työkaverini kanssa. Puhumme lapsista, säästä ja viikonlopun suunnitelmista, emme juuri koskaan työstä. Alussa en uskaltanut sanoa paljon mitään, mutta nyt juttelen mielelläni. Jos taukohuoneessa on kova melu, lähden ulos ja kävelen korttelin ympäri. Parhaiten minua auttaa sellainen tauko, jonka aikana en katso puhelinta ollenkaan. Raitis ilma ja muutama ystävällinen sana riittävät. Jos jätän tauon pitämättä, olen kolmelta niin väsynyt, että teen virheitä."
+            },
+            {
+              "id": "ct-s-palkka-ja-tauot-2b",
+              "kind": "situation",
+              "title_uk": "Прохання про рекомендацію",
+              "parts": [
+                {
+                  "fi": "Ystäväsi hakee työtä samasta yrityksestä, jossa sinä työskentelet."
+                },
+                {
+                  "fi": "Hän pyytää sinua suosittelemaan häntä pomollesi, mutta ystäväsi on usein myöhässä."
+                },
+                {
+                  "fi": "Kieltäydy ystävällisesti.",
+                  "point_uk": "приязно відмовити"
+                },
+                {
+                  "fi": "Kerro hänelle syy suoraan.",
+                  "point_uk": "прямо назвати причину"
+                }
+              ],
+              "words": [
+                {
+                  "fi": "hakea töihin",
+                  "uk": "подаватися на роботу"
+                },
+                {
+                  "fi": "suositella jotakuta",
+                  "uk": "рекомендувати когось"
+                },
+                {
+                  "fi": "sanoa suoraan",
+                  "uk": "сказати прямо"
+                },
+                {
+                  "fi": "olla myöhässä",
+                  "uk": "запізнюватися"
+                }
+              ],
+              "model_fi": "Kiva, että haet meille töihin, mutta en voi suositella sinua pomolleni. Sanon tämän suoraan, koska olet ystäväni: olet melkein aina myöhässä, ja meillä se on iso ongelma. Autan sinua kuitenkin mielelläni hakemuksen kanssa."
+            },
+            {
+              "id": "ct-s-palkka-ja-tauot-2c",
+              "kind": "situation",
+              "title_uk": "Музика на складі",
+              "parts": [
+                {
+                  "fi": "Järjestelet varastossa tavaroita hyllyihin ja haluaisit kuunnella samalla musiikkia kuulokkeilla."
+                },
+                {
+                  "fi": "Puhut asiasta esihenkilöllesi."
+                },
+                {
+                  "fi": "Pyydä lupaa.",
+                  "point_uk": "попросити дозволу"
+                },
+                {
+                  "fi": "Vakuuta, ettei musiikki haittaa työtäsi.",
+                  "point_uk": "запевнити, що музика не заважатиме роботі"
+                }
+              ],
+              "words": [
+                {
+                  "fi": "Olisiko sinulla hetki aikaa?",
+                  "uk": "Маєш хвилинку?"
+                },
+                {
+                  "fi": "Saisinko …?",
+                  "uk": "Чи можна мені …?"
+                },
+                {
+                  "fi": "jaksaa",
+                  "uk": "мати сили"
+                },
+                {
+                  "fi": "toinen kuuloke",
+                  "uk": "один із двох навушників"
+                }
+              ],
+              "model_fi": "Hei, olisiko sinulla hetki aikaa? Saisinko kuunnella musiikkia kuulokkeilla, kun järjestän hyllyjä? Jaksaisin silloin paremmin. Pidän korvassa vain toista kuuloketta, joten kuulen kyllä, jos joku kutsuu minua tai trukki tulee lähelle."
+            },
+            {
+              "id": "ct-s-palkka-ja-tauot-2d",
+              "kind": "opinion",
+              "title_uk": "У групі чи кожен окремо",
+              "parts": [
+                {
+                  "fi": "Joissakin töissä tehdään lähes kaikki ryhmässä, toisissa jokainen vastaa vain omista tehtävistään."
+                },
+                {
+                  "fi": "Kumpi sopii sinulle paremmin?",
+                  "point_uk": "сказати, що підходить тобі більше"
+                },
+                {
+                  "fi": "Kerro kaksi syytä.",
+                  "point_uk": "навести дві причини"
+                },
+                {
+                  "fi": "Kerro esimerkki tilanteesta, jossa ryhmätyö onnistui tai epäonnistui.",
+                  "point_uk": "навести приклад, коли робота в групі вдалася або не вдалася"
+                }
+              ],
+              "words": [
+                {
+                  "fi": "huomata virhe",
+                  "uk": "помітити помилку"
+                },
+                {
+                  "fi": "kiireessä",
+                  "uk": "коли обмаль часу"
+                },
+                {
+                  "fi": "hoitaa tarjoilu",
+                  "uk": "подбати про подавання страв"
+                },
+                {
+                  "fi": "huonot puolet",
+                  "uk": "недоліки"
+                },
+                {
+                  "fi": "kuka tekee mitä",
+                  "uk": "хто що робить"
+                }
+              ],
+              "model_fi": "Minulle sopii paremmin ryhmä. Ryhmässä joku huomaa virheen, ennen kuin siitä tulee ongelma, ja kiireessä voi pyytää apua. Lisäksi opin kieltä, kun minun täytyy selittää asioita muille. Viime keväänä järjestimme kurssilla ruokapäivän viidellekymmenelle hengelle. Yksi osti ainekset, kaksi laittoi ruokaa ja minä hoidin tarjoilun. Kukaan ei olisi ehtinyt tehdä kaikkea yksin, mutta yhdessä se oli jopa hauskaa. Ryhmässä on kuitenkin myös huonot puolensa. Joskus yksi puhuu koko ajan ja toinen ei tee mitään, ja silloin tekisin työn mieluummin itse. Ryhmä toimii minusta hyvin vain, jos kaikki tietävät, kuka tekee mitä."
+            }
+          ]
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-kello",
+        "content_hash": "sha256:428eb53711bff33b516d74e4abde79d7a2fd35c2194f4002dc912850b4431918"
+      }
+    },
+    {
+      "id": "ct-s-tori-ja-jono",
+      "skill": "speaking",
+      "kind": "talk",
+      "level": "B1",
+      "place": "services",
+      "title_uk": "Базар і черга, покупки, лагодження речей",
+      "run": {
+        "id": "ct-s-tori-ja-jono-1",
+        "tasks": [
+          {
+            "id": "ct-s-tori-ja-jono-1a",
+            "kind": "tell",
+            "title_uk": "Місце, куди часто ходжу",
+            "parts": [
+              {
+                "fi": "Kerro kahvilasta, kaupasta tai torista, jossa käyt usein."
+              },
+              {
+                "fi": "Kerro, missä se on ja millainen se on.",
+                "point_uk": "сказати, де це місце і яке воно"
+              },
+              {
+                "fi": "Kerro, mitä siellä yleensä teet tai ostat.",
+                "point_uk": "розповісти, що там зазвичай робиш чи купуєш"
+              },
+              {
+                "fi": "Kerro myös, miksi menet juuri sinne etkä muualle.",
+                "point_uk": "пояснити, чому саме туди, а не деінде"
+              }
+            ],
+            "words": [
+              {
+                "fi": "siellä on aina elämää",
+                "uk": "там завжди вирує життя"
+              },
+              {
+                "fi": "tuore",
+                "uk": "свіжий"
+              },
+              {
+                "fi": "verrata hintoja",
+                "uk": "порівнювати ціни"
+              },
+              {
+                "fi": "kalakauppias",
+                "uk": "продавець риби"
+              },
+              {
+                "fi": "jutella myyjien kanssa",
+                "uk": "балакати з продавцями"
+              }
+            ],
+            "model_fi": "Käyn melkein joka lauantai torilla, joka on keskustassa vanhan kirkon vieressä. Se ei ole iso, mutta siellä on aina elämää, myös talvella. Kesällä ostan perunoita, marjoja ja tuoreita yrttejä, syksyllä omenoita ja sieniä. Ensin kierrän kaikki pöydät ja vertaan hintoja. Sen jälkeen juon kahvin pienessä teltassa ja syön munkin. Menen torille, koska siellä voi jutella myyjien kanssa. Kalakauppias tuntee minut jo ja neuvoo, miten kala kannattaa paistaa. Marketissa ostokset sujuvat nopeammin, mutta siellä en puhu kenenkään kanssa. Torilla opin joka kerta jonkin uuden sanan. Se on minulle enemmän kuin ostospaikka."
+          },
+          {
+            "id": "ct-s-tori-ja-jono-1b",
+            "kind": "situation",
+            "title_uk": "Нові окуляри",
+            "parts": [
+              {
+                "fi": "Sait viikko sitten uudet silmälasit."
+              },
+              {
+                "fi": "Kauas näet niillä hyvin, mutta lukeminen ei onnistu."
+              },
+              {
+                "fi": "Palaat optikkoliikkeeseen."
+              },
+              {
+                "fi": "Kerro myyjälle ongelmasta.",
+                "point_uk": "розповісти продавцеві про проблему"
+              },
+              {
+                "fi": "Sano, mitä toivot liikkeeltä.",
+                "point_uk": "сказати, чого очікуєш від крамниці"
+              }
+            ],
+            "words": [
+              {
+                "fi": "epäselvä",
+                "uk": "нечіткий"
+              },
+              {
+                "fi": "jokin on mennyt vikaan",
+                "uk": "щось пішло не так"
+              },
+              {
+                "fi": "Voisitteko tarkistaa …?",
+                "uk": "Чи могли б ви перевірити …?"
+              }
+            ],
+            "model_fi": "Hei! Hain teiltä viikko sitten nämä lasit. Kauas näen hyvin, mutta kun luen, kirjaimet ovat epäselviä. Luulen, että jokin on mennyt vikaan. Voisitteko tarkistaa lasit ja tehdä uudet, jos niissä on virhe?"
+          },
+          {
+            "id": "ct-s-tori-ja-jono-1c",
+            "kind": "situation",
+            "title_uk": "Вечеря на двох",
+            "parts": [
+              {
+                "fi": "Voitit arpajaisissa lahjakortin: illallinen kahdelle ravintola Kuunsillassa."
+              },
+              {
+                "fi": "Soitat ystävällesi."
+              },
+              {
+                "fi": "Kutsu hänet mukaan.",
+                "point_uk": "запросити із собою"
+              },
+              {
+                "fi": "Ehdota päivää ja kellonaikaa.",
+                "point_uk": "запропонувати день і годину"
+              }
+            ],
+            "words": [
+              {
+                "fi": "Arvaa mitä!",
+                "uk": "Вгадай, що сталося!"
+              },
+              {
+                "fi": "Lähtisitkö …?",
+                "uk": "Може, підеш …?"
+              },
+              {
+                "fi": "Sopisiko …?",
+                "uk": "Чи підійшло б …?"
+              },
+              {
+                "fi": "jos se ei käy",
+                "uk": "якщо це не підходить"
+              }
+            ],
+            "model_fi": "Moi! Arvaa mitä! Voitin arpajaisissa illallisen kahdelle. Lähtisitkö sinä minun kanssani syömään? Se ei maksa sinulle mitään. Sopisiko ensi perjantai kello seitsemän? Jos se ei käy, lauantaikin on minulla vapaa."
+          },
+          {
+            "id": "ct-s-tori-ja-jono-1d",
+            "kind": "opinion",
+            "title_uk": "Картки постійного покупця",
+            "parts": [
+              {
+                "fi": "Monella kaupalla on kanta-asiakaskortti: asiakas saa alennuksia, ja kauppa saa tietää, mitä hän ostaa."
+              },
+              {
+                "fi": "Ovatko tällaiset kortit sinusta hyvä asia?",
+                "point_uk": "сказати, чи такі картки — це добре"
+              },
+              {
+                "fi": "Kerro kaksi syytä.",
+                "point_uk": "навести дві причини"
+              },
+              {
+                "fi": "Kerro myös, miten itse käytät kortteja tai miksi et käytä niitä.",
+                "point_uk": "розповісти, як користуєшся картками або чому обходишся без них"
+              }
+            ],
+            "words": [
+              {
+                "fi": "enimmäkseen",
+                "uk": "здебільшого"
+              },
+              {
+                "fi": "olla tarkkana",
+                "uk": "бути уважним"
+              },
+              {
+                "fi": "tuntua kukkarossa",
+                "uk": "відчуватися в гаманці"
+              },
+              {
+                "fi": "houkutella ostamaan turhaa",
+                "uk": "спокушати купувати зайве"
+              },
+              {
+                "fi": "olla tarjouksessa",
+                "uk": "бути за акційною ціною"
+              }
+            ],
+            "model_fi": "Minusta kanta-asiakaskortit ovat enimmäkseen hyvä asia, mutta niiden kanssa pitää olla tarkkana. Hyvää on se, että kortilla säästää rahaa. Kun ostan ruokaa perheelle joka viikko, pienetkin alennukset tuntuvat kukkarossa. Minulla on kahden kaupan kortti, ja viime vuonna säästin niillä melkein sata euroa. Huono puoli on se, että alennus houkuttelee ostamaan turhaa. Ostin kerran kuusi pakettia pesuainetta vain siksi, että se oli tarjouksessa. Puolet paketeista on vieläkin kaapissa. Lisäksi minua vähän häiritsee, että kauppa tietää niin tarkasti, mitä syön. Siksi en ota korttia jokaisesta liikkeestä. Kaksi korttia riittää minulle, ja kirjoitan aina ostoslistan, ennen kuin lähden kauppaan."
+          }
+        ]
+      },
+      "delayed_check": {
+        "run": {
+          "id": "ct-s-tori-ja-jono-2",
+          "tasks": [
+            {
+              "id": "ct-s-tori-ja-jono-2a",
+              "kind": "tell",
+              "title_uk": "Довга черга",
+              "parts": [
+                {
+                  "fi": "Kerro kerrasta, jolloin jouduit jonottamaan pitkään."
+                },
+                {
+                  "fi": "Kerro, missä olit ja mitä jonotit.",
+                  "point_uk": "розповісти, де це було і за чим була черга"
+                },
+                {
+                  "fi": "Kerro, mitä sinä ja muut teitte jonossa.",
+                  "point_uk": "описати, що ти та інші робили в черзі"
+                },
+                {
+                  "fi": "Kerro myös, saitko lopulta sen, mitä halusit.",
+                  "point_uk": "сказати, чи вдалося врешті отримати бажане"
+                }
+              ],
+              "words": [
+                {
+                  "fi": "jonottaa jotakin",
+                  "uk": "стояти в черзі по щось"
+                },
+                {
+                  "fi": "taimi",
+                  "uk": "саджанець, розсада"
+                },
+                {
+                  "fi": "riittää kaikille",
+                  "uk": "вистачити на всіх"
+                },
+                {
+                  "fi": "loppua",
+                  "uk": "закінчитися"
+                },
+                {
+                  "fi": "pettynyt",
+                  "uk": "розчарований"
+                }
+              ],
+              "model_fi": "Viime toukokuussa kaupungin puutarha jakoi asukkaille ilmaisia tomaatintaimia, ja minä jonotin niitä kaksi tuntia. Tulin paikalle kello yhdeksän, mutta jonossa oli jo varmaan sata ihmistä. Tuuli oli kylmä, ja olin jättänyt hanskat kotiin. Aluksi katsoin vain kelloa. Sitten edessäni seisova vanhempi mies avasi termospullon ja tarjosi minulle teetä. Juttelimme kasveista, ja takanamme lapset keksivät oman leikin. Joku kysyi koko ajan, riittääkö taimia kaikille. Kun viimein pääsin pöydän luo, tomaatit olivat loppuneet. Sain kuitenkin kaksi kurkuntaimea. Ensin olin pettynyt, mutta kesällä söin parvekkeella omia kurkkuja. Sen miehen kanssa vaihdamme nykyään siemeniä joka kevät."
+            },
+            {
+              "id": "ct-s-tori-ja-jono-2b",
+              "kind": "situation",
+              "title_uk": "Ваза поштою",
+              "parts": [
+                {
+                  "fi": "Ystäväsi aikoo lähettää äidilleen lasimaljakon postissa."
+                },
+                {
+                  "fi": "Hän on käärinyt sen vain ohueen lahjapaperiin."
+                },
+                {
+                  "fi": "Varoita häntä.",
+                  "point_uk": "застерегти"
+                },
+                {
+                  "fi": "Neuvo, miten maljakko kannattaa pakata.",
+                  "point_uk": "порадити, як краще запакувати вазу"
+                }
+              ],
+              "words": [
+                {
+                  "fi": "särkyä",
+                  "uk": "розбитися"
+                },
+                {
+                  "fi": "kääriä pyyhkeeseen",
+                  "uk": "загорнути в рушник"
+                },
+                {
+                  "fi": "vahva laatikko",
+                  "uk": "міцна коробка"
+                },
+                {
+                  "fi": "kuplamuovi",
+                  "uk": "бульбашкова плівка"
+                }
+              ],
+              "model_fi": "Odota hetki, älä lähetä sitä vielä! Maljakko särkyy matkalla varmasti, jos sen ympärillä on vain ohut paperi. Kääri se ensin pyyhkeeseen ja laita vahvaan laatikkoon. Minulla on kotona kuplamuovia, annan sitä sinulle mielelläni."
+            },
+            {
+              "id": "ct-s-tori-ja-jono-2c",
+              "kind": "situation",
+              "title_uk": "Торт на інший день",
+              "parts": [
+                {
+                  "fi": "Olet tilannut leipomosta kakun lauantaiksi."
+                },
+                {
+                  "fi": "Juhlat siirtyvätkin sunnuntaille, ja soitat leipomoon."
+                },
+                {
+                  "fi": "Kerro, mikä tilauksessasi muuttuu.",
+                  "point_uk": "сказати, що змінюється в замовленні"
+                },
+                {
+                  "fi": "Kysy, sopiiko muutos heille.",
+                  "point_uk": "запитати, чи така зміна їм підходить"
+                }
+              ],
+              "words": [
+                {
+                  "fi": "siirtyä päivällä",
+                  "uk": "перенестися на день"
+                },
+                {
+                  "fi": "Olisiko mahdollista …?",
+                  "uk": "Чи було б можливо …?"
+                },
+                {
+                  "fi": "vasta sunnuntaina",
+                  "uk": "аж у неділю"
+                },
+                {
+                  "fi": "juuri ennen sulkemista",
+                  "uk": "якраз перед закриттям"
+                }
+              ],
+              "model_fi": "Hei, olen tilannut teiltä mansikkakakun lauantaiksi. Juhlamme siirtyivät valitettavasti päivällä. Olisiko mahdollista hakea kakku vasta sunnuntaina aamupäivällä? Jos olette silloin kiinni, voin hakea sen myös lauantaina juuri ennen sulkemista."
+            },
+            {
+              "id": "ct-s-tori-ja-jono-2d",
+              "kind": "opinion",
+              "title_uk": "Полагодити чи купити нове",
+              "parts": [
+                {
+                  "fi": "Kun jokin laite menee rikki, sen voi korjauttaa, tai sen tilalle voi ostaa uuden."
+                },
+                {
+                  "fi": "Kumpi on sinusta järkevämpää?",
+                  "point_uk": "сказати, що розумніше"
+                },
+                {
+                  "fi": "Kerro kaksi syytä.",
+                  "point_uk": "навести дві причини"
+                },
+                {
+                  "fi": "Kerro myös esimerkki laitteesta, joka sinulla on tai on ollut.",
+                  "point_uk": "навести приклад техніки, яка є або була в тебе"
+                }
+              ],
+              "words": [
+                {
+                  "fi": "korjauttaa",
+                  "uk": "віддати в ремонт"
+                },
+                {
+                  "fi": "alle puolet uuden hinnasta",
+                  "uk": "менше ніж половина ціни нового"
+                },
+                {
+                  "fi": "syntyy jätettä",
+                  "uk": "утворюються відходи"
+                },
+                {
+                  "fi": "akku",
+                  "uk": "акумулятор"
+                },
+                {
+                  "fi": "minun oli pakko",
+                  "uk": "мені довелося"
+                }
+              ],
+              "model_fi": "Minusta laite kannattaa korjauttaa, jos korjaus maksaa alle puolet uuden hinnasta. Ensimmäinen syy on raha, toinen on luonto. Kun ostamme koko ajan uutta, syntyy valtavasti jätettä, vaikka vanhoissa laitteissa on vielä paljon hyviä osia. Minulla on pölynimuri, joka on kolmetoista vuotta vanha. Viime talvena sen johto meni rikki. Korjaaja vaihtoi johdon parissa päivässä, ja maksoin siitä kolmekymmentä euroa. Uusi imuri olisi maksanut ainakin sataviisikymmentä. Aina korjaaminen ei kuitenkaan onnistu. Vanhaan puhelimeeni ei enää saanut uutta akkua, joten minun oli pakko ostaa toinen. Silloin valitsin käytetyn puhelimen. Toivoisin, että laitteet tehtäisiin niin, että ne on helppo avata ja korjata."
+            }
+          ]
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-kello",
+        "content_hash": "sha256:236b3f5a3e898208e1ee38b9c2225a53414b3cad7e54e4a716210f7addb20403"
+      }
+    },
+    {
+      "id": "ct-s-matkalla-ja-lomalla",
+      "skill": "speaking",
+      "kind": "talk",
+      "level": "B1+",
+      "place": "travel",
+      "title_uk": "Щоденна дорога, валізи, фото, відпустка",
+      "run": {
+        "id": "ct-s-matkalla-ja-lomalla-1",
+        "tasks": [
+          {
+            "id": "ct-s-matkalla-ja-lomalla-1a",
+            "kind": "tell",
+            "title_uk": "Моя щоденна дорога",
+            "parts": [
+              {
+                "fi": "Kerro matkasta, jonka kuljet lähes joka päivä, esimerkiksi töihin tai harrastukseen."
+              },
+              {
+                "fi": "Kerro, millä kuljet ja kuinka kauan matka kestää.",
+                "point_uk": "сказати, чим добираєшся і скільки триває дорога"
+              },
+              {
+                "fi": "Kuvaile, mitä matkalla näkyy.",
+                "point_uk": "описати, що видно дорогою"
+              },
+              {
+                "fi": "Kerro, miten käytät matka-ajan.",
+                "point_uk": "розповісти, що робиш у дорозі"
+              },
+              {
+                "fi": "Kerro myös, mikä matkassa ilahduttaa ja mikä ärsyttää sinua.",
+                "point_uk": "сказати, що в цій дорозі тішить, а що дратує"
+              }
+            ],
+            "words": [
+              {
+                "fi": "ajaa joen yli",
+                "uk": "їхати через річку"
+              },
+              {
+                "fi": "ilahduttaa",
+                "uk": "тішити"
+              },
+              {
+                "fi": "ärsyttävintä on …",
+                "uk": "найбільше дратує …"
+              },
+              {
+                "fi": "vaihto",
+                "uk": "пересадка"
+              },
+              {
+                "fi": "omaa aikaa",
+                "uk": "час для себе"
+              }
+            ],
+            "model_fi": "Kuljen arkisin töihin bussilla, ja matka kestää noin neljäkymmentä minuuttia. Kävelen ensin pysäkille pienen metsän läpi, ja talvella siellä on vielä aivan pimeää. Bussi ajaa joen yli, vanhan tehtaan ohi ja uuden asuinalueen läpi. Olen seurannut, miten talot siellä kasvavat kerros kerrokselta. Matkalla kuuntelen radiota tai suljen silmäni ja lepään, ja kotimatkalla soitan usein siskolleni. Minua ilahduttaa kuljettaja, joka toivottaa jokaiselle hyvää huomenta, vaikka kello on vasta puoli seitsemän. Ärsyttävintä on vaihto. Jos ensimmäinen bussi on kaksi minuuttia myöhässä, seuraava ehtii lähteä ja joudun seisomaan tuulessa neljännestunnin. En silti vaihtaisi bussia autoon, koska matka on minulle omaa aikaa."
+          },
+          {
+            "id": "ct-s-matkalla-ja-lomalla-1b",
+            "kind": "situation",
+            "title_uk": "Автобус ось-ось поїде",
+            "parts": [
+              {
+                "fi": "Olet bussiretkellä vieraassa kaupungissa."
+              },
+              {
+                "fi": "Opas sanoo, että bussi lähtee kahden minuutin kuluttua, mutta isäsi ei ole vielä palannut."
+              },
+              {
+                "fi": "Pyydä opasta odottamaan.",
+                "point_uk": "попросити екскурсовода зачекати"
+              },
+              {
+                "fi": "Kerro, mitä aiot itse tehdä.",
+                "point_uk": "сказати, що збираєшся зробити"
+              }
+            ],
+            "words": [
+              {
+                "fi": "Voisitteko odottaa …?",
+                "uk": "Чи могли б ви зачекати …?"
+              },
+              {
+                "fi": "jäädä ostamaan",
+                "uk": "затриматися, щоб купити"
+              },
+              {
+                "fi": "kulman takana",
+                "uk": "за рогом"
+              },
+              {
+                "fi": "juosta jotakuta vastaan",
+                "uk": "побігти комусь назустріч"
+              }
+            ],
+            "model_fi": "Anteeksi, voisitteko odottaa vielä hetken? Isäni ei ole vielä täällä. Hän jäi ostamaan kortteja kaupasta, joka on tuossa kulman takana. Soitan hänelle heti ja juoksen häntä vastaan. Lupaan, että olemme täällä viidessä minuutissa."
+          },
+          {
+            "id": "ct-s-matkalla-ja-lomalla-1c",
+            "kind": "situation",
+            "title_uk": "До аеропорту серед ночі",
+            "parts": [
+              {
+                "fi": "Lentosi lähtee aikaisin aamulla."
+              },
+              {
+                "fi": "Ystäväsi on herännyt keskellä yötä ja ajanut sinut lentokentälle."
+              },
+              {
+                "fi": "Seisotte nyt terminaalin edessä."
+              },
+              {
+                "fi": "Kiitä häntä.",
+                "point_uk": "подякувати"
+              },
+              {
+                "fi": "Lupaa hänelle jokin vastapalvelus.",
+                "point_uk": "пообіцяти віддячити чимось конкретним"
+              }
+            ],
+            "words": [
+              {
+                "fi": "Kiitos ihan valtavasti, että …",
+                "uk": "Величезне дякую, що …"
+              },
+              {
+                "fi": "minun takiani",
+                "uk": "заради мене"
+              },
+              {
+                "fi": "Ilman sinua en olisi …",
+                "uk": "Без тебе я б не …"
+              },
+              {
+                "fi": "tarjota kunnon illallinen",
+                "uk": "пригостити справжньою вечерею"
+              }
+            ],
+            "model_fi": "Kiitos ihan valtavasti, että nousit minun takiani keskellä yötä! Ilman sinua en olisi mitenkään ehtinyt lennolle. Kun tulen takaisin, tarjoan sinulle kunnon illallisen. Aja varovasti kotiin ja mene heti takaisin nukkumaan!"
+          },
+          {
+            "id": "ct-s-matkalla-ja-lomalla-1d",
+            "kind": "opinion",
+            "title_uk": "Чи не забагато фото в подорожах",
+            "parts": [
+              {
+                "fi": "Moni kuvaa matkalla kaiken: ruoan, maisemat ja itsensä."
+              },
+              {
+                "fi": "Toisten mielestä kamera estää näkemästä mitään kunnolla."
+              },
+              {
+                "fi": "Mitä sinä ajattelet asiasta ja miksi?",
+                "point_uk": "сказати свою думку і пояснити чому"
+              },
+              {
+                "fi": "Kerro, miten itse toimit matkoilla.",
+                "point_uk": "розповісти, як ти чиниш у подорожах"
+              },
+              {
+                "fi": "Sano myös, missä toista mieltä olevat ovat oikeassa.",
+                "point_uk": "сказати, у чому мають рацію ті, хто думає інакше"
+              }
+            ],
+            "words": [
+              {
+                "fi": "jäädä huomaamatta",
+                "uk": "залишитися непоміченим"
+              },
+              {
+                "fi": "korkeintaan",
+                "uk": "щонайбільше"
+              },
+              {
+                "fi": "pysyä repussa",
+                "uk": "залишатися в рюкзаку"
+              },
+              {
+                "fi": "Ymmärrän silti niitä, jotka …",
+                "uk": "І все ж розумію тих, хто …"
+              },
+              {
+                "fi": "sen avulla",
+                "uk": "за його допомогою"
+              }
+            ],
+            "model_fi": "Minusta matkalla kannattaa ottaa kuvia, mutta paljon vähemmän kuin monet ottavat. Kun ihminen katsoo näköalaa vain ruudun kautta, häneltä jäävät huomaamatta tuuli, äänet ja tuoksut. Lisäksi satojen kuvien joukosta on vaikea löytää niitä, jotka ovat tärkeitä. Päätin viime kesänä, että otan korkeintaan kymmenen kuvaa päivässä. Se toimi yllättävän hyvin: mietin tarkemmin, mitä kuvaan, ja muuten puhelin pysyi repussa. Kerran istuimme ystäväni kanssa tunnin vuoren huipulla ottamatta yhtään kuvaa, ja juuri sen hetken muistan parhaiten. Ymmärrän silti niitä, jotka kuvaavat paljon. Valokuva auttaa muistamaan, ja kaukana asuvat sukulaiset voivat sen avulla olla matkalla mukana. Pahinta on minusta se, että joku tukkii koko polun oman kuvansa takia."
+          }
+        ]
+      },
+      "delayed_check": {
+        "run": {
+          "id": "ct-s-matkalla-ja-lomalla-2",
+          "tasks": [
+            {
+              "id": "ct-s-matkalla-ja-lomalla-2a",
+              "kind": "tell",
+              "title_uk": "Як я збираю валізу",
+              "parts": [
+                {
+                  "fi": "Kerro, miten valmistaudut matkaan ja miten pakkaat."
+                },
+                {
+                  "fi": "Kerro, milloin aloitat ja mistä tiedät, mitä tarvitset.",
+                  "point_uk": "розповісти, коли починаєш і як визначаєш, що потрібно"
+                },
+                {
+                  "fi": "Kerro, mitä otat aina mukaan ja miksi.",
+                  "point_uk": "сказати, що завжди береш із собою і чому"
+                },
+                {
+                  "fi": "Kerro myös kerrasta, jolloin mukanasi oli liikaa tai vääriä tavaroita.",
+                  "point_uk": "розповісти про випадок, коли речей було забагато або вони були не ті"
+                }
+              ],
+              "words": [
+                {
+                  "fi": "ennen lähtöä",
+                  "uk": "перед від'їздом"
+                },
+                {
+                  "fi": "levittää sängylle",
+                  "uk": "розкласти на ліжку"
+                },
+                {
+                  "fi": "joka kerta",
+                  "uk": "щоразу"
+                },
+                {
+                  "fi": "painaa kaksikymmentä kiloa",
+                  "uk": "важити двадцять кілограмів"
+                },
+                {
+                  "fi": "siitä lähtien",
+                  "uk": "відтоді"
+                }
+              ],
+              "model_fi": "Aloitan pakkaamisen jo kolme päivää ennen lähtöä. Kirjoitan puhelimeen listan ja levitän kaikki tavarat sängylle. Sitten otan niistä pois ainakin kolmasosan, koska ennen kannoin aina liikaa. Mukaan lähtevät joka kerta villasukat, pieni pyyhe ja kirja. Villasukkia tarvitsen jopa kesällä, sillä en nuku hyvin, jos jalkani ovat kylmät. Kerran lähdin viikoksi pohjoiseen vaeltamaan ja otin mukaan kahdet farkut, hiustenkuivaajan ja neljä paksua kirjaa. Reppu painoi melkein kaksikymmentä kiloa. Jo ensimmäisenä päivänä olkapääni olivat niin kipeät, että lähetin puolet tavaroista postissa kotiin. Siitä lähtien olen kysynyt itseltäni jokaisen tavaran kohdalla, kantaisinko sitä mielelläni kymmenen kilometriä. Lista lyhenee silloin nopeasti."
+            },
+            {
+              "id": "ct-s-matkalla-ja-lomalla-2b",
+              "kind": "situation",
+              "title_uk": "Сестра чекає на вокзалі",
+              "parts": [
+                {
+                  "fi": "Siskosi soittaa vihaisena rautatieasemalta, koska et ole häntä vastassa."
+                },
+                {
+                  "fi": "Viestissään hän kuitenkin kirjoitti tulevansa vasta huomenna."
+                },
+                {
+                  "fi": "Selitä rauhallisesti, mistä on kyse.",
+                  "point_uk": "спокійно пояснити, у чому річ"
+                },
+                {
+                  "fi": "Ehdota, miten hän pääsee nyt luoksesi.",
+                  "point_uk": "запропонувати, як їй зараз дістатися до тебе"
+                }
+              ],
+              "words": [
+                {
+                  "fi": "viestissäsi lukee, että …",
+                  "uk": "у твоєму повідомленні написано, що …"
+                },
+                {
+                  "fi": "vasta tiistai",
+                  "uk": "ще тільки вівторок"
+                },
+                {
+                  "fi": "ottaa taksi",
+                  "uk": "взяти таксі"
+                },
+                {
+                  "fi": "puolen tunnin päästä",
+                  "uk": "за пів години"
+                }
+              ],
+              "model_fi": "Älä ole vihainen, en ole unohtanut sinua! Viestissäsi lukee, että tulet keskiviikkona, ja tänään on vasta tiistai. Ota asemalta taksi, minä maksan sen. Olen itse kotona puolen tunnin päästä, ja sitten syömme jotain hyvää."
+            },
+            {
+              "id": "ct-s-matkalla-ja-lomalla-2c",
+              "kind": "situation",
+              "title_uk": "Квиток у розрядженому телефоні",
+              "parts": [
+                {
+                  "fi": "Olet junassa."
+                },
+                {
+                  "fi": "Lipuntarkastaja pyytää lippuasi, mutta se on puhelimessa, jonka akku on juuri loppunut."
+                },
+                {
+                  "fi": "Selitä tilanne.",
+                  "point_uk": "пояснити ситуацію"
+                },
+                {
+                  "fi": "Kysy, miten voit todistaa ostaneesi lipun.",
+                  "point_uk": "запитати, як довести, що квиток куплено"
+                }
+              ],
+              "words": [
+                {
+                  "fi": "akku loppui",
+                  "uk": "розрядився акумулятор"
+                },
+                {
+                  "fi": "Löytyisikö se …?",
+                  "uk": "Чи не знайшовся б він …?"
+                },
+                {
+                  "fi": "järjestelmä",
+                  "uk": "система"
+                },
+                {
+                  "fi": "riittää",
+                  "uk": "вистачає, достатньо"
+                }
+              ],
+              "model_fi": "Olen pahoillani, minulla on kyllä lippu, mutta puhelimeni akku loppui juuri äsken. Ostin lipun eilen verkosta. Löytyisikö se järjestelmästä nimelläni? Tässä on henkilökorttini. Riittääkö se, vai voinko todistaa asian jotenkin muuten?"
+            },
+            {
+              "id": "ct-s-matkalla-ja-lomalla-2d",
+              "kind": "opinion",
+              "title_uk": "Відпустка: одна довга чи багато коротких",
+              "parts": [
+                {
+                  "fi": "Joku pitää vuodessa yhden pitkän loman, joku toinen taas monta lyhyttä."
+                },
+                {
+                  "fi": "Kumpi tapa on sinusta parempi ja miksi?",
+                  "point_uk": "сказати, що краще, і пояснити чому"
+                },
+                {
+                  "fi": "Kerro esimerkki omista lomistasi.",
+                  "point_uk": "навести приклад зі своїх відпусток"
+                },
+                {
+                  "fi": "Kerro myös, kenelle toinen tapa sopisi paremmin.",
+                  "point_uk": "сказати, кому більше підійшов би інший варіант"
+                }
+              ],
+              "words": [
+                {
+                  "fi": "pyöriä mielessä",
+                  "uk": "крутитися в голові"
+                },
+                {
+                  "fi": "ilman kiirettä",
+                  "uk": "без поспіху"
+                },
+                {
+                  "fi": "suurin osa ajasta",
+                  "uk": "більшість часу"
+                },
+                {
+                  "fi": "peräkkäin",
+                  "uk": "поспіль"
+                },
+                {
+                  "fi": "ympäri vuoden",
+                  "uk": "цілий рік"
+                }
+              ],
+              "model_fi": "Minusta on parempi pitää yksi pitkä loma kuin monta lyhyttä. Kun olen poissa vain muutaman päivän, työasiat pyörivät mielessä koko ajan. Vasta toisella viikolla huomaan, etten enää mieti sähköposteja. Pitkällä lomalla ehtii myös matkustaa kauas ja tavata sukulaisia ilman kiirettä. Pari vuotta sitten jaoin lomani viiteen osaan. Kävin monessa kaupungissa, mutta joka kerta suurin osa ajasta meni pakkaamiseen ja junassa istumiseen. Syksyllä olin yhtä väsynyt kuin keväällä. Viime kesänä olin vapaalla neljä viikkoa peräkkäin, ja ero oli valtava. Lyhyet lomat sopivat kuitenkin hyvin sellaiselle, jonka työ on raskasta ympäri vuoden. Hänellä on silloin useammin jotakin, mitä odottaa. Ne voivat sopia myös perheelle, jonka lapsilla on monta lyhyttä koululomaa."
+            }
+          ]
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-kello",
+        "content_hash": "sha256:a0b2d9fe374d160b0abf5af3e88ec1e57d6b30e0b0f336fbb20ef26d04a389ec"
+      }
+    },
+    {
+      "id": "ct-s-uutiset-ja-paatokset",
+      "skill": "speaking",
+      "kind": "talk",
+      "level": "B2.1",
+      "place": "society",
+      "title_uk": "Новини, спільні рішення, вибори, камери",
+      "run": {
+        "id": "ct-s-uutiset-ja-paatokset-1",
+        "tasks": [
+          {
+            "id": "ct-s-uutiset-ja-paatokset-1a",
+            "kind": "tell",
+            "title_uk": "Як я стежу за новинами",
+            "parts": [
+              {
+                "fi": "Kerro, miten seuraat uutisia."
+              },
+              {
+                "fi": "Kuvaile, mistä ja milloin luet, katsot tai kuuntelet niitä.",
+                "point_uk": "описати, звідки й коли дізнаєшся новини"
+              },
+              {
+                "fi": "Vertaa nykyisiä tapojasi aikaisempiin.",
+                "point_uk": "порівняти теперішні звички з колишніми"
+              },
+              {
+                "fi": "Kerro uutisesta, joka on jäänyt mieleesi, ja selitä, miksi se vaikutti sinuun.",
+                "point_uk": "розповісти про новину, яка запам'яталася, і пояснити, чому вона вразила"
+              }
+            ],
+            "words": [
+              {
+                "fi": "vilkaista",
+                "uk": "глянути, зиркнути"
+              },
+              {
+                "fi": "ilmoitus",
+                "uk": "сповіщення"
+              },
+              {
+                "fi": "levoton",
+                "uk": "неспокійний"
+              },
+              {
+                "fi": "jäädä mieleen",
+                "uk": "запам'ятатися"
+              },
+              {
+                "fi": "vaikuttaa johonkin",
+                "uk": "впливати на щось"
+              }
+            ],
+            "model_fi": "Seuraan uutisia kahdesti päivässä. Aamulla kuuntelen radiosta lyhyen uutislähetyksen, ja illalla luen paikallislehteä verkossa. Lisäksi vilkaisen, mitä kotimaassani tapahtuu. Aiemmin puhelin oli kädessäni jatkuvasti, ja luin samat otsikot kymmenen kertaa. Olin levoton enkä silti tiennyt asioista mitään tarkkaa. Siksi poistin puhelimesta kaikki ilmoitukset, ja nykyään luen mieluummin yhden pitkän jutun kuin kaksikymmentä lyhyttä. Mieleeni on jäänyt juttu pienen saaren kyläkoulusta, jossa oli enää kolme oppilasta. Saaren asukkaat alkoivat itse järjestää kerhoja, jotta lapsiperheet eivät muuttaisi pois. Juttu vaikutti minuun, koska se ei ollut pelkästään surullinen. Se osoitti, että tavalliset ihmiset voivat vaikuttaa siihen, mitä heidän ympärillään tapahtuu."
+          },
+          {
+            "id": "ct-s-uutiset-ja-paatokset-1b",
+            "kind": "situation",
+            "title_uk": "Надто складна промова",
+            "parts": [
+              {
+                "fi": "Olet kaupungin tilaisuudessa, joka on tarkoitettu asukkaille."
+              },
+              {
+                "fi": "Virkamies puhuu niin monimutkaisesti, etteivät muutkaan kuulijat näytä ymmärtävän."
+              },
+              {
+                "fi": "Keskeytä hänet kohteliaasti.",
+                "point_uk": "чемно перервати доповідача"
+              },
+              {
+                "fi": "Pyydä häntä puhumaan selkeämmin.",
+                "point_uk": "попросити говорити зрозуміліше"
+              }
+            ],
+            "words": [
+              {
+                "fi": "Anteeksi, että keskeytän.",
+                "uk": "Перепрошую, що перебиваю."
+              },
+              {
+                "fi": "pudota kärryiltä",
+                "uk": "загубити нитку розмови"
+              },
+              {
+                "fi": "arkikieli",
+                "uk": "повсякденна мова"
+              },
+              {
+                "fi": "käytännössä",
+                "uk": "на практиці"
+              }
+            ],
+            "model_fi": "Anteeksi, että keskeytän. Aihe on meille asukkaille tärkeä, mutta taidan olla pudonnut kärryiltä enkä varmaan ole ainoa. Voisitteko selittää saman arkikielellä ja antaa jonkin esimerkin? Mitä tämä merkitsee käytännössä tavalliselle perheelle?"
+          },
+          {
+            "id": "ct-s-uutiset-ja-paatokset-1c",
+            "kind": "situation",
+            "title_uk": "«Сучасна молодь ледача»",
+            "parts": [
+              {
+                "fi": "Olet sukujuhlissa."
+              },
+              {
+                "fi": "Enosi sanoo kovaan ääneen, että nykynuoret ovat laiskoja, ja vieressä istuva nuori serkkusi Aino menee hiljaiseksi."
+              },
+              {
+                "fi": "Sano enollesi ystävällisesti, että olet eri mieltä.",
+                "point_uk": "приязно сказати дядькові, що не погоджуєшся"
+              },
+              {
+                "fi": "Perustele se jollakin esimerkillä.",
+                "point_uk": "підкріпити це прикладом"
+              }
+            ],
+            "words": [
+              {
+                "fi": "olla eri mieltä",
+                "uk": "не погоджуватися"
+              },
+              {
+                "fi": "Katso vaikka …",
+                "uk": "Поглянь хоча б на …"
+              },
+              {
+                "fi": "tuon ikäisenä",
+                "uk": "у такому віці"
+              },
+              {
+                "fi": "ei puoliakaan",
+                "uk": "навіть половини не"
+              }
+            ],
+            "model_fi": "Nyt olen kyllä vähän eri mieltä, eno. Katso vaikka Ainoa: hän käy koulua, valmentaa pikkulapsia ja auttaa vielä mummoa. Minä en jaksanut tuon ikäisenä puoliakaan siitä. Nuorten tavat ovat erilaisia kuin meidän, mutta laiskoja he eivät ole."
+          },
+          {
+            "id": "ct-s-uutiset-ja-paatokset-1d",
+            "kind": "opinion",
+            "title_uk": "Чи має голосування бути обов'язковим",
+            "parts": [
+              {
+                "fi": "Joissakin maissa äänestäminen on pakollista, toisissa jokainen päättää itse, äänestääkö hän."
+              },
+              {
+                "fi": "Kumpi käytäntö on sinusta parempi ja miksi?",
+                "point_uk": "сказати, який порядок кращий, і пояснити чому"
+              },
+              {
+                "fi": "Anna esimerkki lähipiiristäsi tai jostakin maasta, jonka tunnet.",
+                "point_uk": "навести приклад зі свого оточення або країни, яку знаєш"
+              },
+              {
+                "fi": "Pohdi myös, mitä toista mieltä olevat voisivat sanoa.",
+                "point_uk": "розглянути, що сказали б ті, хто думає інакше"
+              }
+            ],
+            "words": [
+              {
+                "fi": "sakon pelossa",
+                "uk": "через страх перед штрафом"
+              },
+              {
+                "fi": "herättää ärtymystä",
+                "uk": "викликати роздратування"
+              },
+              {
+                "fi": "kuka tahansa",
+                "uk": "будь-хто"
+              },
+              {
+                "fi": "tasa-arvoinen",
+                "uk": "рівноправний"
+              },
+              {
+                "fi": "Siinä on järkeä.",
+                "uk": "У цьому є сенс."
+              }
+            ],
+            "model_fi": "Minusta äänestämisen pitää olla vapaaehtoista, vaikka äänestän itse aina, kun voin. Ihminen, joka äänestää vain sakon pelossa, saattaa valita kenet tahansa. Sellainen ääni ei kerro mitään siitä, mitä hän todella ajattelee. Lisäksi luulen, että pakko herättää ärtymystä eikä kiinnostusta. Olen nähnyt tämän omassa perheessäni. Isäni ei äänestänyt vuosiin, koska hänen mielestään mikään ei muutu. Kun kylämme koulu aiottiin sulkea, hän lähti äänestyspaikalle ensimmäisten joukossa. Kukaan ei pakottanut häntä, vaan asia oli tullut hänelle tärkeäksi. Toista mieltä olevat voivat sanoa, että pakko tekisi vaaleista tasa-arvoisemmat, koska silloin kuuluisi myös niiden ääni, jotka nyt jäävät kotiin. Siinä on järkeä. Parempi keino olisi kuitenkin kertoa vaaleista selkeästi ja monella kielellä, jotta jokainen uskaltaisi osallistua."
+          }
+        ]
+      },
+      "delayed_check": {
+        "run": {
+          "id": "ct-s-uutiset-ja-paatokset-2",
+          "tasks": [
+            {
+              "id": "ct-s-uutiset-ja-paatokset-2a",
+              "kind": "tell",
+              "title_uk": "Рішення, яке ухвалювали разом",
+              "parts": [
+                {
+                  "fi": "Kerro kerrasta, jolloin olit mukana tekemässä yhteistä päätöstä."
+                },
+                {
+                  "fi": "Kuvaile, mistä päätettiin ja ketkä olivat mukana.",
+                  "point_uk": "описати, що вирішували і хто брав участь"
+                },
+                {
+                  "fi": "Kerro, mistä oltiin eri mieltä.",
+                  "point_uk": "розповісти, у чому думки розійшлися"
+                },
+                {
+                  "fi": "Selitä, miten ratkaisu löytyi ja miten suhtaudut siihen nyt.",
+                  "point_uk": "пояснити, як знайшлося рішення і що думаєш про це тепер"
+                }
+              ],
+              "words": [
+                {
+                  "fi": "keskustelu kävi kuumana",
+                  "uk": "розмова була гаряча"
+                },
+                {
+                  "fi": "tulla ajatelleeksi",
+                  "uk": "подумати про щось, спасти на думку"
+                },
+                {
+                  "fi": "jakaa työt",
+                  "uk": "розподілити роботу"
+                },
+                {
+                  "fi": "hakea avustusta",
+                  "uk": "звертатися по фінансову підтримку"
+                },
+                {
+                  "fi": "jälkikäteen",
+                  "uk": "згодом, уже потім"
+                }
+              ],
+              "model_fi": "Vuosi sitten lapseni luokan vanhemmat kokoontuivat päättämään, mihin luokan yhteiset rahat käytetään. Meitä oli paikalla noin viisitoista. Osa halusi viedä lapset huvipuistoon, osa toivoi leirikoulua saaristossa. Keskustelu kävi välillä kuumana, sillä leirikouluun olisi tarvittu lisää rahaa ja monta aikuista. Minä ehdotin, että kysyisimme ensin lapsilta. Se tuntuu itsestään selvältä, mutta kukaan ei ollut tullut ajatelleeksi sitä. Lapset äänestivät, ja leirikoulu voitti selvästi. Sitten jaoimme työt: yksi haki avustusta, toiset leipoivat myyjäisiin ja minä varasin laivaliput. Jälkikäteen olen ajatellut, että hyvä päätös syntyy usein hitaammin kuin haluaisimme. Nekin, jotka olivat toivoneet huvipuistoa, tulivat mukaan, koska heitä oli kuunneltu."
+            },
+            {
+              "id": "ct-s-uutiset-ja-paatokset-2b",
+              "kind": "situation",
+              "title_uk": "Вагання через мову",
+              "parts": [
+                {
+                  "fi": "Naapurisi haluaisi alkaa ohjata kirjastossa lasten lautapelikerhoa."
+                },
+                {
+                  "fi": "Hän epäröi, koska ei omasta mielestään puhu tarpeeksi hyvää suomea."
+                },
+                {
+                  "fi": "Rohkaise häntä.",
+                  "point_uk": "підбадьорити"
+                },
+                {
+                  "fi": "Tarjoudu auttamaan alussa.",
+                  "point_uk": "запропонувати допомогу на початку"
+                }
+              ],
+              "words": [
+                {
+                  "fi": "luopua ajatuksesta",
+                  "uk": "відмовитися від задуму"
+                },
+                {
+                  "fi": "välittää jostakin",
+                  "uk": "зважати на щось, перейматися чимось"
+                },
+                {
+                  "fi": "kärsivällisesti",
+                  "uk": "терпляче"
+                },
+                {
+                  "fi": "ensimmäisellä kerralla",
+                  "uk": "першого разу"
+                }
+              ],
+              "model_fi": "Älä nyt sen takia luovu hienosta ajatuksesta! Lapset välittävät siitä, onko pelaaminen hauskaa, eivät siitä, meneekö jokin pääte väärin. Sinä osaat selittää säännöt kärsivällisesti. Jos haluat, voimme kirjoittaa kutsun yhdessä, ja ensimmäisellä kerralla tulen mukaan."
+            },
+            {
+              "id": "ct-s-uutiset-ja-paatokset-2c",
+              "kind": "situation",
+              "title_uk": "Чергування щосуботи",
+              "parts": [
+                {
+                  "fi": "Olet luvannut auttaa järjestön ruokajakelussa kerran kuussa."
+                },
+                {
+                  "fi": "Järjestön johtaja on kuitenkin merkinnyt sinut listaan joka lauantaiksi kysymättä sinulta."
+                },
+                {
+                  "fi": "Muistuta häntä siitä, mitä sovittiin.",
+                  "point_uk": "нагадати, про що домовлялися"
+                },
+                {
+                  "fi": "Ehdota hänelle ratkaisua.",
+                  "point_uk": "запропонувати вихід"
+                }
+              ],
+              "words": [
+                {
+                  "fi": "Sovimme kuitenkin, että …",
+                  "uk": "Та ми ж домовилися, що …"
+                },
+                {
+                  "fi": "en pysty enempään",
+                  "uk": "більше я не зможу"
+                },
+                {
+                  "fi": "hoitaa",
+                  "uk": "узяти на себе, виконати"
+                },
+                {
+                  "fi": "vuoro",
+                  "uk": "зміна, чергування"
+                }
+              ],
+              "model_fi": "Huomasin, että nimeni on listassa joka lauantaina. Sovimme kuitenkin, että autan kerran kuussa, enkä valitettavasti pysty enempään. Voisin hoitaa kuun ensimmäisen lauantain, ja kysyn mielelläni tuttaviltani, kiinnostaisivatko muut vuorot heitä."
+            },
+            {
+              "id": "ct-s-uutiset-ja-paatokset-2d",
+              "kind": "opinion",
+              "title_uk": "Камери спостереження",
+              "parts": [
+                {
+                  "fi": "Kaduilla, puistoissa ja busseissa on valvontakameroita."
+                },
+                {
+                  "fi": "Joku toivoo niitä lisää, joku toinen haluaisi niitä vähemmän."
+                },
+                {
+                  "fi": "Mitä itse toivot ja miksi?",
+                  "point_uk": "сказати, чого хочеш ти, і пояснити чому"
+                },
+                {
+                  "fi": "Kerro jokin esimerkki asuinpaikastasi.",
+                  "point_uk": "навести приклад зі свого міста чи району"
+                },
+                {
+                  "fi": "Pohdi myös, miksi toinen puoli ajattelee toisin.",
+                  "point_uk": "розглянути, чому інші думають інакше"
+                }
+              ],
+              "words": [
+                {
+                  "fi": "tallentaa",
+                  "uk": "записувати, фіксувати"
+                },
+                {
+                  "fi": "ilkivalta",
+                  "uk": "вандалізм"
+                },
+                {
+                  "fi": "tuoda turvaa",
+                  "uk": "давати відчуття безпеки"
+                },
+                {
+                  "fi": "kaivata jotakin",
+                  "uk": "потребувати чогось, прагнути чогось"
+                },
+                {
+                  "fi": "harva tietää",
+                  "uk": "мало хто знає"
+                }
+              ],
+              "model_fi": "Minusta kameroita on jo tarpeeksi, ja uusia pitäisi asentaa vain hyvästä syystä. Ensinnäkin kamera ei estä kaikkea. Se tallentaa tapahtuman, mutta ei auta sillä hetkellä ketään. Toiseksi minua vaivaa ajatus, että jokaista askeltani seurataan, vaikka en ole tehnyt mitään väärää. Harva tietää, kuka kuvia katsoo ja kuinka kauan niitä säilytetään. Meidän asemallamme ilkivalta väheni vasta, kun tunneliin tuotiin kunnon valot ja sen viereen avattiin pieni kahvila. Ihmiset toivat turvaa enemmän kuin laitteet. Ymmärrän kuitenkin niitä, jotka kaipaavat kameroita. Yövuorosta palaava voi tuntea olonsa rauhallisemmaksi, ja kuvista on joskus apua, kun selvitetään, mitä on tapahtunut. Siksi en poistaisi kameroita kokonaan, mutta kertoisin selvästi, missä ja miksi kuvataan."
+            }
+          ]
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-kello",
+        "content_hash": "sha256:b0e597ab4ec051db87307527dece3048e088b6382c54b4b208aa5bd473237b13"
+      }
+    },
+    {
+      "id": "ct-s-arki-ja-jaksaminen",
+      "skill": "speaking",
+      "kind": "talk",
+      "level": "B2.1",
+      "place": "health",
+      "title_uk": "Втома, звички і добре самопочуття",
+      "run": {
+        "id": "ct-s-arki-ja-jaksaminen-1",
+        "tasks": [
+          {
+            "id": "ct-s-arki-ja-jaksaminen-1a",
+            "kind": "tell",
+            "title_uk": "Коли справ було забагато",
+            "parts": [
+              {
+                "fi": "Kerro ajasta, jolloin sinulla oli arjessa liikaa tekemistä."
+              },
+              {
+                "fi": "Kuvaile, mistä kiire johtui ja miten se näkyi.",
+                "point_uk": "описати, чому бракувало часу і в чому це проявлялося"
+              },
+              {
+                "fi": "Kerro, mitä muutit tai mistä luovuit.",
+                "point_uk": "розповісти, що довелося змінити або від чого відмовитися"
+              },
+              {
+                "fi": "Kerro myös, mistä huomaat nykyään ajoissa, että pitäisi hidastaa.",
+                "point_uk": "сказати, як тепер вчасно помічаєш, що треба сповільнитися"
+              }
+            ],
+            "words": [
+              {
+                "fi": "vähitellen",
+                "uk": "поступово"
+              },
+              {
+                "fi": "ärsyyntyä pienistä asioista",
+                "uk": "дратуватися через дрібниці"
+              },
+              {
+                "fi": "näin ei voi jatkua",
+                "uk": "так далі не може тривати"
+              },
+              {
+                "fi": "lakata leipomasta",
+                "uk": "перестати пекти"
+              },
+              {
+                "fi": "sanoa ei",
+                "uk": "казати «ні»"
+              }
+            ],
+            "model_fi": "Kolme vuotta sitten opiskelin päivisin, siivosin iltaisin toimistoja ja yritin samalla hoitaa perheen asiat. Aluksi olin ylpeä siitä, että ehdin tehdä kaiken. Vähitellen aloin kuitenkin unohdella, mitä oli sovittu, ja ärsyyntyä pienistä asioista. Kerran löysin avaimeni jääkaapista. Nauroin, mutta samalla ymmärsin, että näin ei voi jatkua. Teimme puolisoni kanssa listan viikon tehtävistä. Vaihdoin iltatyön kahteen lyhyeen viikonloppuvuoroon ja lakkasin leipomasta jokaisiin koulun myyjäisiin. Maailma ei kaatunut siihen. Nykyään tunnistan merkit aikaisemmin. Jos en jaksa vastata ystävien viesteihin tai syön lounaan seisten, katson kalenteria ja poistan sieltä jotakin. Minun on edelleen vaikea sanoa ei, mutta osaan sen paljon paremmin kuin ennen."
+          },
+          {
+            "id": "ct-s-arki-ja-jaksaminen-1b",
+            "kind": "situation",
+            "title_uk": "Нічні повідомлення",
+            "parts": [
+              {
+                "fi": "Ystäväsi lähettää sinulle viestejä pitkin yötä, ja heräät niihin."
+              },
+              {
+                "fi": "Hän on sinulle tärkeä, etkä halua loukata häntä."
+              },
+              {
+                "fi": "Kerro hänelle, mikä sinua häiritsee.",
+                "point_uk": "сказати, що тобі заважає"
+              },
+              {
+                "fi": "Ehdota parempaa tapaa pitää yhteyttä.",
+                "point_uk": "запропонувати кращий спосіб спілкуватися"
+              }
+            ],
+            "words": [
+              {
+                "fi": "herätä jokaiseen ääneen",
+                "uk": "прокидатися від кожного звуку"
+              },
+              {
+                "fi": "olla ihan poikki",
+                "uk": "бути геть виснаженим"
+              },
+              {
+                "fi": "soitella",
+                "uk": "зідзвонюватися"
+              },
+              {
+                "fi": "jutella kunnolla",
+                "uk": "як слід поговорити"
+              }
+            ],
+            "model_fi": "Luen viestejäsi aina mielelläni, mutta yöllä herään jokaiseen ääneen, ja aamulla olen ihan poikki. Voisitko kirjoittaa ennen kymmentä? Vielä parempi olisi, jos soittelisimme vaikka sunnuntaisin. Silloin ehtisimme jutella kunnolla."
+          },
+          {
+            "id": "ct-s-arki-ja-jaksaminen-1c",
+            "kind": "situation",
+            "title_uk": "На занятті з йоги",
+            "parts": [
+              {
+                "fi": "Olet ensimmäistä kertaa joogatunnilla."
+              },
+              {
+                "fi": "Ohjaaja korjaa osallistujien asentoja käsillään ja on tulossa luoksesi."
+              },
+              {
+                "fi": "Et halua, että sinuun kosketaan."
+              },
+              {
+                "fi": "Sano se hänelle kohteliaasti.",
+                "point_uk": "чемно сказати про це"
+              },
+              {
+                "fi": "Pyydä häntä neuvomaan muulla tavalla.",
+                "point_uk": "попросити підказувати в інший спосіб"
+              }
+            ],
+            "words": [
+              {
+                "fi": "tottua johonkin",
+                "uk": "звикнути до чогось"
+              },
+              {
+                "fi": "koskea johonkuhun",
+                "uk": "торкатися когось"
+              },
+              {
+                "fi": "Voisitko mieluummin …?",
+                "uk": "Може, ти краще …?"
+              },
+              {
+                "fi": "näyttää liike",
+                "uk": "показати рух, вправу"
+              }
+            ],
+            "model_fi": "Anteeksi, en ole tottunut siihen, että minuun kosketaan, joten pyytäisin, ettet tekisi niin. Voisitko mieluummin neuvoa sanoilla tai näyttää liikkeen vielä kerran hitaasti? Yritän sitten korjata asentoni itse. Kiitos, että ymmärrät."
+          },
+          {
+            "id": "ct-s-arki-ja-jaksaminen-1d",
+            "kind": "opinion",
+            "title_uk": "Годинник, що рахує кроки і сон",
+            "parts": [
+              {
+                "fi": "Moni mittaa kellolla tai puhelimella askeleitaan ja untaan."
+              },
+              {
+                "fi": "Auttavatko tällaiset laitteet sinusta voimaan paremmin, vai lisäävätkö ne turhaa huolta?",
+                "point_uk": "сказати, чи такі пристрої допомагають, чи лише додають тривоги"
+              },
+              {
+                "fi": "Perustele näkemyksesi.",
+                "point_uk": "обґрунтувати свою думку"
+              },
+              {
+                "fi": "Kerro esimerkki omasta tai jonkun muun kokemuksesta.",
+                "point_uk": "навести приклад зі свого або чужого досвіду"
+              },
+              {
+                "fi": "Mainitse myös, miten asian voi nähdä toisin.",
+                "point_uk": "згадати, як ще можна на це дивитися"
+              }
+            ],
+            "words": [
+              {
+                "fi": "kunhan",
+                "uk": "аби тільки, за умови що"
+              },
+              {
+                "fi": "viedä huomio jostakin",
+                "uk": "відвертати увагу від чогось"
+              },
+              {
+                "fi": "olla innoissaan",
+                "uk": "бути в захваті"
+              },
+              {
+                "fi": "pirteä",
+                "uk": "бадьорий"
+              },
+              {
+                "fi": "kannustaa",
+                "uk": "заохочувати"
+              }
+            ],
+            "model_fi": "Minusta mittareista on hyötyä, kunhan ihminen ei anna niiden määrätä. Moni huomaa vasta kellosta, että on istunut koko päivän, ja lähtee sitten ulos. Laite voi kuitenkin viedä huomion siitä, miltä itsestä tuntuu. Kollegani osti kellon, joka antaa unelle pisteitä. Aluksi hän oli innoissaan, mutta sitten hän alkoi jännittää nukkumaanmenoa. Jos kello antoi aamulla huonot pisteet, hän uskoi olevansa väsynyt, vaikka oli herännyt pirteänä. Lopulta hän jätti kellon yöksi keittiöön ja nauroi koko asialle. Toisaalta tunnen ihmisiä, jotka eivät olisi omasta mielestään koskaan alkaneet liikkua ilman askelmittaria. Heille numero on kuin ystävä, joka kannustaa. Siksi en kehota ketään heittämään laitetta pois. Kysyisin kuitenkin joka aamu ensin itseltäni, miltä tuntuu, ja vasta sitten kellolta."
+          }
+        ]
+      },
+      "delayed_check": {
+        "run": {
+          "id": "ct-s-arki-ja-jaksaminen-2",
+          "tasks": [
+            {
+              "id": "ct-s-arki-ja-jaksaminen-2a",
+              "kind": "tell",
+              "title_uk": "Звичка, якої хочу позбутися",
+              "parts": [
+                {
+                  "fi": "Kerro tavasta, josta olet yrittänyt päästä eroon."
+                },
+                {
+                  "fi": "Kuvaile, millainen tapa se on ja miten se alkoi.",
+                  "point_uk": "описати цю звичку і як вона почалася"
+                },
+                {
+                  "fi": "Kerro, mitä haittaa siitä on ollut.",
+                  "point_uk": "розповісти, чим вона шкодила"
+                },
+                {
+                  "fi": "Selitä, mitä olet kokeillut ja mikä on auttanut.",
+                  "point_uk": "пояснити, які способи випробувано і що допомогло"
+                }
+              ],
+              "words": [
+                {
+                  "fi": "päästä eroon jostakin",
+                  "uk": "позбутися чогось"
+                },
+                {
+                  "fi": "lykätä",
+                  "uk": "відкладати"
+                },
+                {
+                  "fi": "maksaa ylimääräistä",
+                  "uk": "переплачувати"
+                },
+                {
+                  "fi": "muistilappu",
+                  "uk": "папірець-нагадування"
+                },
+                {
+                  "fi": "loppuun asti",
+                  "uk": "до кінця"
+                }
+              ],
+              "model_fi": "Olen vuosia yrittänyt päästä eroon tavasta lykätä ikäviä asioita. Se alkoi jo kouluaikana. Luin kokeisiin aina viimeisenä iltana, ja koska se yleensä onnistui, en nähnyt syytä muuttua. Aikuisena tavasta alkoi olla haittaa. Kerran jätin laskun avaamatta kuukaudeksi ja jouduin maksamaan ylimääräistä. Kokeilin ensin tiukkaa aikataulua, mutta se kesti neljä päivää. Muistilaputkaan jääkaapin ovessa eivät auttaneet, koska pian en enää huomannut niitä. Paremmin on toiminut sääntö, jonka kuulin ystävältäni: jos jokin vie alle viisi minuuttia, teen sen heti. Isommista asioista lupaan tehdä vain alun. Kun olen kerran aloittanut, jatkan yleensä loppuun asti. En ole vieläkään täydellinen, mutta avaan kirjeet nykyään samana päivänä."
+            },
+            {
+              "id": "ct-s-arki-ja-jaksaminen-2b",
+              "kind": "situation",
+              "title_uk": "Незнайомцеві зле у спеку",
+              "parts": [
+                {
+                  "fi": "On hyvin kuuma päivä."
+                },
+                {
+                  "fi": "Puiston penkillä istuu vanhempi mies, jota et tunne."
+                },
+                {
+                  "fi": "Hän on kalpea ja näyttää heikolta."
+                },
+                {
+                  "fi": "Kysy, miten hän voi.",
+                  "point_uk": "запитати про самопочуття"
+                },
+                {
+                  "fi": "Tarjoudu auttamaan jollakin tavalla.",
+                  "point_uk": "запропонувати якусь допомогу"
+                }
+              ],
+              "words": [
+                {
+                  "fi": "Onko teillä kaikki hyvin?",
+                  "uk": "З вами все гаразд?"
+                },
+                {
+                  "fi": "kalpea",
+                  "uk": "блідий"
+                },
+                {
+                  "fi": "Saanko tarjota …?",
+                  "uk": "Дозвольте запропонувати …"
+                },
+                {
+                  "fi": "istua seurana",
+                  "uk": "посидіти поруч за компанію"
+                }
+              ],
+              "model_fi": "Anteeksi, onko teillä kaikki hyvin? Näytätte vähän kalpealta. Minulla on repussa avaamaton vesipullo. Saanko tarjota sen teille? Voin myös istua tässä hetken seurana tai soittaa jollekulle, jos haluatte."
+            },
+            {
+              "id": "ct-s-arki-ja-jaksaminen-2c",
+              "kind": "situation",
+              "title_uk": "Плавати щоранку о шостій",
+              "parts": [
+                {
+                  "fi": "Ystäväsi ehdottaa, että alkaisitte uida järvessä joka aamu ennen töitä."
+                },
+                {
+                  "fi": "Idea kiinnostaa sinua, mutta et halua herätä aikaisin joka päivä."
+                },
+                {
+                  "fi": "Sano, mikä ehdotuksessa on hyvää.",
+                  "point_uk": "сказати, що в цій ідеї добре"
+                },
+                {
+                  "fi": "Kerro, millä ehdolla lähdet mukaan.",
+                  "point_uk": "назвати умову, за якої погоджуєшся"
+                }
+              ],
+              "words": [
+                {
+                  "fi": "kuulostaa ihanalta",
+                  "uk": "звучить чудово"
+                },
+                {
+                  "fi": "minulle liikaa",
+                  "uk": "для мене забагато"
+                },
+                {
+                  "fi": "lähden mukaan, jos …",
+                  "uk": "приєднаюся, якщо …"
+                },
+                {
+                  "fi": "kahdesti viikossa",
+                  "uk": "двічі на тиждень"
+                }
+              ],
+              "model_fi": "Aamu-uinti kuulostaa ihanalta, ja yksin en varmasti saisi sitä koskaan aloitettua. Joka aamu on minulle kuitenkin liikaa. Lähden mukaan, jos uimme kahdesti viikossa, vaikka tiistaisin ja perjantaisin. Kuukauden päästä voimme miettiä, haluammeko lisätä kertoja."
+            },
+            {
+              "id": "ct-s-arki-ja-jaksaminen-2d",
+              "kind": "opinion",
+              "title_uk": "Хто відповідає за втому на роботі",
+              "parts": [
+                {
+                  "fi": "Kun työntekijä väsyy työssään, joku sanoo, että hänen pitää levätä paremmin."
+                },
+                {
+                  "fi": "Joku toinen sanoo, että työnantajan pitää muuttaa työtä."
+                },
+                {
+                  "fi": "Kumpi on sinusta enemmän oikeassa ja miksi?",
+                  "point_uk": "сказати, хто має більше рації, і пояснити чому"
+                },
+                {
+                  "fi": "Kerro esimerkki, jonka olet nähnyt tai kuullut.",
+                  "point_uk": "навести приклад із побаченого або почутого"
+                },
+                {
+                  "fi": "Mainitse myös, mitä jää toisen osapuolen vastuulle.",
+                  "point_uk": "згадати, за що відповідає друга сторона"
+                }
+              ],
+              "words": [
+                {
+                  "fi": "ensisijaisesti",
+                  "uk": "насамперед"
+                },
+                {
+                  "fi": "työn määrä ja tahti",
+                  "uk": "обсяг і темп роботи"
+                },
+                {
+                  "fi": "määräaikainen",
+                  "uk": "тимчасовий, на визначений строк"
+                },
+                {
+                  "fi": "ilmapiiri",
+                  "uk": "атмосфера"
+                },
+                {
+                  "fi": "olla aivan lopussa",
+                  "uk": "бути на межі сил"
+                }
+              ],
+              "model_fi": "Minusta vastuu on ensisijaisesti työnantajalla, koska hän päättää työn määrästä ja tahdista. Jos kolmen ihmisen työt annetaan kahdelle, ei auta, vaikka he nukkuisivat kuinka hyvin. Lisäksi väsynyt ihminen ei aina uskalla valittaa, varsinkin jos hänen sopimuksensa on määräaikainen. Tuttavani työskenteli suurkeittiössä, josta puuttui jatkuvasti väkeä. Johtaja tarjosi henkilökunnalle rentoutuskurssia, mikä lähinnä nauratti kaikkia. Vasta kun keittiöön palkattiin yksi ihminen lisää ja kaikki pääsivät tauolle ajoissa, ilmapiiri parani. Työntekijälläkin on silti oma vastuunsa. Kukaan ei näe hänen päänsä sisään, joten hänen täytyy sanoa ajoissa, että työtä on liikaa. Hän myös päättää itse, miten käyttää vapaa-aikansa. Parasta olisi, jos asiasta puhuttaisiin säännöllisesti, ennen kuin kukaan on aivan lopussa."
+            }
+          ]
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-kello",
+        "content_hash": "sha256:8fd04e892c0696f988d39b4e217efa64c29a892e91b5817956c9375144535bc8"
+      }
+    }
+  ]
+}

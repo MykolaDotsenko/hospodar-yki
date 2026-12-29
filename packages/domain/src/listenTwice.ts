@@ -17,13 +17,24 @@
  * in other words. Open answers are compared by the learner, never graded. The official page says that recordings of this
  * level are heard twice; how the real screen looks and how long the pauses are is not known, and nothing here claims it.
  *
- * Storage: the ordinary mission record under the set id, tag `tl run c:2>3/4 o:1+1/2 u:1` (` r`: the recording was known).
+ * With a clock, when the learner chooses it before the questions are seen (yki-constructive-alignment, digital-task-literacy;
+ * research/yki №26 §7, item 19): seconds to read the questions, the recording, seconds to answer, twice in a row. The seconds
+ * are those the practice test of the Finnish National Agency for Education gives; the live test has not published its own.
+ * When the time is up the answers are taken as they stand, so an empty place may be left, and it is named apart from a wrong
+ * answer. The clock can be taken away at any moment; the keys and the comparison never have one.
+ *
+ * Storage: the ordinary mission record under the set id, tag `tl run c:2>3/4 o:1+1/2 u:1` (` r`: the recording was known;
+ * ` t`: with the clock to the end of the second listening).
  */
 import { DISCOVERY_CHECK_DAYS, discoveryModeNow, discoveryStatus } from "./corpusDiscovery.ts";
 import { completeMission, localDate, plusLocalDays, type LearnerState, type LocalDate, type MissionResult } from "./learner.ts";
 
 export const TWICE_CLAIMS = 4, TWICE_OPEN = 2;
 const MAX_OPEN = 160, MAX_EVENTS = 4;
+/** Seconds to read the questions, to answer one statement and to answer one open question. */
+export const TWICE_PACE = { read: 20, claim: 10, open: 20 } as const;
+/** Seconds to answer after a listening. */
+export const twiceAnswerSeconds = (l: TwiceListen): number => l.items.reduce((n, i) => n + TWICE_PACE[i.kind], 0);
 
 export interface TwiceClaim { kind: "claim"; fi: string; holds: boolean; /** The words of the recording that decide it. */ evidence_fi: string; why_uk: string }
 export interface TwiceOpen { kind: "open"; fi: string; answer_fi: string; /** What an answer has to contain. */ need_uk: string; evidence_fi: string }
@@ -40,11 +51,12 @@ export type TwicePhase = "first" | "second" | "keys" | "done";
 export type TwiceAnswer = boolean | string | null;
 export type TwiceLook = "yes" | "partly" | "no";
 export type TwiceEvent =
-  | { type: "FIRST"; answers: TwiceAnswer[]; unsure: number[] }
-  | { type: "SECOND"; answers: TwiceAnswer[] }
+  | { type: "FIRST"; answers: TwiceAnswer[]; unsure: number[]; /** With the clock. */ pace?: boolean }
+  | { type: "SECOND"; answers: TwiceAnswer[]; pace?: boolean; /** The clock took the answers. */ up?: boolean }
   | { type: "LOOK"; looks: (TwiceLook | null)[] };
 export interface TwiceSession {
   setId: string; mode: TwiceMode; phase: TwicePhase; preview: boolean;
+  /** With the clock from the first listening to the end of the second. */ pace: boolean;
   first: TwiceAnswer[] | null; unsure: number[]; second: TwiceAnswer[] | null; /** The learner's own comparison of the open answers. */ looks: (TwiceLook | null)[] | null;
 }
 
@@ -71,7 +83,7 @@ export const twiceOf = (set: TwiceSet, mode: TwiceMode): TwiceListen => mode ===
 /* ---------- one run ---------- */
 export function createTwice(set: TwiceSet, mode: TwiceMode, opts: { reviewerPreview?: boolean } = {}): TwiceSession {
   if (!validateTwiceSet(set)) throw new TypeError("Invalid listening set");
-  return { setId: set.id, mode, phase: "first", preview: !!opts.reviewerPreview, first: null, unsure: [], second: null, looks: null };
+  return { setId: set.id, mode, phase: "first", preview: !!opts.reviewerPreview, pace: false, first: null, unsure: [], second: null, looks: null };
 }
 function readAnswers(l: TwiceListen, answers: unknown, complete: boolean): TwiceAnswer[] {
   if (!Array.isArray(answers) || answers.length !== l.items.length) throw new TypeError("One answer for each question");
@@ -96,11 +108,14 @@ export function advanceTwice(s: TwiceSession, set: TwiceSet, ev: TwiceEvent): Tw
   const l = twiceOf(set, s.mode);
   switch (`${s.phase}:${ev.type}`) {
     case "first:FIRST": {
-      const { answers, unsure } = ev as Extract<TwiceEvent, { type: "FIRST" }>, first = readAnswers(l, answers, false);
+      const { answers, unsure, pace } = ev as Extract<TwiceEvent, { type: "FIRST" }>, first = readAnswers(l, answers, false);
       if (!Array.isArray(unsure) || new Set(unsure).size !== unsure.length || !unsure.every(i => Number.isInteger(i) && i >= 0 && i < l.items.length)) throw new TypeError("Unsure places of the task");
-      return { ...s, first, unsure: [...unsure].sort((a, b) => a - b), phase: "second" };
+      return { ...s, pace: pace === true, first, unsure: [...unsure].sort((a, b) => a - b), phase: "second" };
     }
-    case "second:SECOND": return { ...s, second: readAnswers(l, (ev as Extract<TwiceEvent, { type: "SECOND" }>).answers, true), phase: "keys" };
+    case "second:SECOND": {
+      const { answers, pace, up } = ev as Extract<TwiceEvent, { type: "SECOND" }>, timed = s.pace && pace === true;
+      return { ...s, pace: timed, second: readAnswers(l, answers, !(timed && up === true)), phase: "keys" };   // only the clock may leave a statement empty
+    }
     case "keys:LOOK": {
       const { looks } = ev as Extract<TwiceEvent, { type: "LOOK" }>, own = twiceToCompare(s, l);
       if (!Array.isArray(looks) || looks.length !== l.items.length || !looks.every((x, i) => own.includes(i) ? x === "yes" || x === "partly" || x === "no" : x === null)) throw new TypeError("Compare every written answer");
@@ -119,15 +134,16 @@ export function twiceResult(s: Pick<TwiceSession, "mode" | "first" | "second" | 
     sureWrong: l.items.filter((x, i) => x.kind === "claim" && typeof s.first?.[i] === "boolean" && s.first[i] !== x.holds && !s.unsure.includes(i)).length };
 }
 /** What the second listening did to the statements, and which kind of miss is left. Item numbers. */
-export interface TwiceChange { fixed: number[]; spoiled: number[]; /** False, and believed. */ believed: number[]; /** True, and not recognised. */ missed: number[] }
+export interface TwiceChange { fixed: number[]; spoiled: number[]; /** False, and believed. */ believed: number[]; /** True, and not recognised. */ missed: number[]; /** No answer: the time was up. */ empty: number[] }
 export function twiceChange(s: Pick<TwiceSession, "mode" | "first" | "second">, set: TwiceSet): TwiceChange {
-  const items = twiceOf(set, s.mode).items, out: TwiceChange = { fixed: [], spoiled: [], believed: [], missed: [] };
+  const items = twiceOf(set, s.mode).items, out: TwiceChange = { fixed: [], spoiled: [], believed: [], missed: [], empty: [] };
   items.forEach((x, i) => {
     if (x.kind !== "claim") return;
     const before = s.first?.[i] === x.holds, after = s.second?.[i] === x.holds;
     if (!before && after) out.fixed.push(i);
     if (before && !after) out.spoiled.push(i);
-    if (!after) (x.holds ? out.missed : out.believed).push(i);
+    if (typeof s.second?.[i] !== "boolean") out.empty.push(i);
+    else if (!after) (x.holds ? out.missed : out.believed).push(i);
   });
   return out;
 }
@@ -138,7 +154,7 @@ export function twiceMissionResult(s: TwiceSession, set: TwiceSet, met = false):
   if (s.preview) throw new TypeError("A reviewer preview is never learner evidence");
   if (s.phase !== "done" || !s.first || !s.second) throw new TypeError("The run is not finished");
   const r = twiceResult(s, set), l = twiceOf(set, s.mode), firstCorrect = r.claims.first === r.claims.of;
-  return { taskId: set.id, grammarTag: `tl ${s.mode === "check" ? "d7" : "run"} c:${r.claims.first}>${r.claims.second}/${r.claims.of} o:${r.open.yes}+${r.open.partly}/${r.open.of} u:${r.sureWrong}${met ? " r" : ""}`,
+  return { taskId: set.id, grammarTag: `tl ${s.mode === "check" ? "d7" : "run"} c:${r.claims.first}>${r.claims.second}/${r.claims.of} o:${r.open.yes}+${r.open.partly}/${r.open.of} u:${r.sureWrong}${met ? " r" : ""}${s.pace ? " t" : ""}`,
     firstAnswer: written(l, s.first), firstCorrect, secondAnswer: written(l, s.second), repairCorrect: firstCorrect ? null : r.claims.second === r.claims.of,
     transferText: twiceToCompare(s, l).map(i => String(s.second![i])).join(" · ") || "[no written answer]" };
 }
@@ -148,13 +164,13 @@ export function completeTwice(state: LearnerState, s: TwiceSession, set: TwiceSe
   if (s.mode === "discover") next.cards[set.id] = { ...next.cards[set.id]!, due: plusLocalDays(now, DISCOVERY_CHECK_DAYS) };
   return next;
 }
-export interface TwiceOutcome extends TwiceResult { /** The recording was known from a lesson. */ met: boolean }
+export interface TwiceOutcome extends TwiceResult { /** The recording was known from a lesson. */ met: boolean; /** With the clock. */ pace: boolean }
 /** The two runs still in the recent history (null: not done, or the record has left it). */
 export function twiceOutcomes(setId: string, attempts: LearnerState["attempts"]): { run: TwiceOutcome | null; check: TwiceOutcome | null } {
   const find = (kind: "run" | "d7"): TwiceOutcome | null => {
     for (const a of attempts) {
-      const m = a.taskId === setId ? /^tl (run|d7) c:(\d+)>(\d+)\/(\d+) o:(\d+)\+(\d+)\/(\d+) u:(\d+)( r)?$/.exec(a.grammarTag) : null;
-      if (m && m[1] === kind) return { claims: { first: Number(m[2]), second: Number(m[3]), of: Number(m[4]) }, open: { yes: Number(m[5]), partly: Number(m[6]), of: Number(m[7]) }, sureWrong: Number(m[8]), met: !!m[9] };
+      const m = a.taskId === setId ? /^tl (run|d7) c:(\d+)>(\d+)\/(\d+) o:(\d+)\+(\d+)\/(\d+) u:(\d+)( r)?( t)?$/.exec(a.grammarTag) : null;
+      if (m && m[1] === kind) return { claims: { first: Number(m[2]), second: Number(m[3]), of: Number(m[4]) }, open: { yes: Number(m[5]), partly: Number(m[6]), of: Number(m[7]) }, sureWrong: Number(m[8]), met: !!m[9], pace: !!m[10] };
     }
     return null;
   };
@@ -163,11 +179,13 @@ export function twiceOutcomes(setId: string, attempts: LearnerState["attempts"])
 
 /* ---------- an unfinished run ---------- */
 /** What stands in the open fields, and whether the listening of this step is over (an answer kept was given after it). */
-export interface TwiceInput { answers: TwiceAnswer[]; unsure: number[]; looks: (TwiceLook | null)[]; heard: boolean }
-export const emptyTwiceInput = (l: TwiceListen): TwiceInput => ({ answers: l.items.map(x => x.kind === "claim" ? null : ""), unsure: [], looks: l.items.map(() => null), heard: false });
+export interface TwiceInput { answers: TwiceAnswer[]; unsure: number[]; looks: (TwiceLook | null)[]; heard: boolean;
+  /** With the clock or without; null: not chosen yet, so the questions are not shown. */ pace: boolean | null; /** Seconds left to answer; null: that time is not running. */ left: number | null }
+export const emptyTwiceInput = (l: TwiceListen): TwiceInput => ({ answers: l.items.map(x => x.kind === "claim" ? null : ""), unsure: [], looks: l.items.map(() => null), heard: false, pace: null, left: null });
 export interface TwiceDraft { setId: string; mode: TwiceMode; reviews: number; events: TwiceEvent[]; input: TwiceInput; savedAt: string }
 const EVENTS = ["FIRST", "SECOND", "LOOK"];
 const goodInput = (x: TwiceInput | undefined, l: TwiceListen): x is TwiceInput => !!x && typeof x === "object" && typeof x.heard === "boolean" &&
+  (x.pace === undefined || x.pace === null || typeof x.pace === "boolean") && (x.left === undefined || x.left === null || (Number.isInteger(x.left) && x.left >= 0 && x.left <= twiceAnswerSeconds(l))) &&
   Array.isArray(x.answers) && x.answers.length === l.items.length && x.answers.every((a, i) => l.items[i]!.kind === "claim" ? a === null || typeof a === "boolean" : typeof a === "string" && a.length <= MAX_OPEN) &&
   Array.isArray(x.unsure) && x.unsure.every(i => Number.isInteger(i) && i >= 0 && i < l.items.length) && Array.isArray(x.looks) && x.looks.length === l.items.length && x.looks.every(v => v === null || v === "yes" || v === "partly" || v === "no");
 export function replayTwice(set: TwiceSet, mode: TwiceMode, events: unknown): TwiceSession | null {
@@ -181,7 +199,7 @@ export function replayTwice(set: TwiceSet, mode: TwiceMode, events: unknown): Tw
     return s;
   } catch { return null; }
 }
-const copy = (x: TwiceInput): TwiceInput => ({ answers: x.answers.map(a => typeof a === "string" ? a.slice(0, MAX_OPEN) : a), unsure: [...x.unsure], looks: [...x.looks], heard: x.heard });
+const copy = (x: TwiceInput): TwiceInput => ({ answers: x.answers.map(a => typeof a === "string" ? a.slice(0, MAX_OPEN) : a), unsure: [...x.unsure], looks: [...x.looks], heard: x.heard, pace: x.pace ?? false, left: x.left ?? null });
 /** A run worth keeping: past the first step, heard once, or with an answer in it. */
 export function twiceDraft(set: TwiceSet, mode: TwiceMode, reviews: number, events: TwiceEvent[], input: TwiceInput, now: Date = new Date()): TwiceDraft | null {
   const s = replayTwice(set, mode, events), touched = events.length > 0 || input.heard || input.unsure.length > 0 || input.answers.some(a => typeof a === "boolean" || !!a?.trim());

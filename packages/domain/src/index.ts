@@ -116,6 +116,7 @@ export * from "./dailyWords.ts";
 export * from "./wholeSentences.ts";
 export * from "./baseCheck.ts";
 export * from "./twoListeners.ts";
+export * from "./timedTraining.ts";
 export * from "./textCheckNotes.ts";
 export * from "./gameWords.ts";
 export * from "./gameCourier.ts";

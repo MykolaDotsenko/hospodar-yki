@@ -25654,6 +25654,99 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-29-kello",
+      "checked_at": "2026-12-29",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-29",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-29-kello.md",
+      "not_checked_uk": "Записів ніхто не слухав на слух: їх слухав лише розпізнавач мовлення. Редактор не користувався словником і програмою розбору форм.",
+      "files": [
+        "learning/exercises/b1/exam-prep/timed-training-v1.json",
+        "learning/plans/yki-parts-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/exam-prep/timed-training-v1.json",
+          "id": "ct-w-ennen-ja-nyt"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/timed-training-v1.json",
+          "id": "ct-w-retki-ja-vierailu"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/timed-training-v1.json",
+          "id": "ct-w-kirja-ja-teatteri"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/timed-training-v1.json",
+          "id": "ct-w-seinat-ja-avain"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/timed-training-v1.json",
+          "id": "ct-w-kengat-ja-lehti"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/timed-training-v1.json",
+          "id": "ct-w-kaynti-vastaanotolla"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/timed-training-v1.json",
+          "id": "ct-w-energiaa-saastamaan"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/timed-training-v1.json",
+          "id": "ct-w-vuorot-ja-hakemukset"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/timed-training-v1.json",
+          "id": "ct-s-koti-ja-asukkaat"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/timed-training-v1.json",
+          "id": "ct-s-palkka-ja-tauot"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/timed-training-v1.json",
+          "id": "ct-s-tori-ja-jono"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/timed-training-v1.json",
+          "id": "ct-s-matkalla-ja-lomalla"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/timed-training-v1.json",
+          "id": "ct-s-uutiset-ja-paatokset"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/timed-training-v1.json",
+          "id": "ct-s-arki-ja-jaksaminen"
+        },
+        {
+          "file": "learning/plans/yki-parts-v1.json",
+          "id": "yki-prep-reading"
+        },
+        {
+          "file": "learning/plans/yki-parts-v1.json",
+          "id": "yki-prep-listening"
+        },
+        {
+          "file": "learning/plans/yki-parts-v1.json",
+          "id": "yki-prep-writing"
+        },
+        {
+          "file": "learning/plans/yki-parts-v1.json",
+          "id": "yki-prep-speaking"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

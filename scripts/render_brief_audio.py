@@ -3,7 +3,7 @@
 
 Every text is synthesized sentence by sentence and joined with short silences at an unchanged speed: one OGG/Vorbis file
 per recording in assets/audio/short-recordings/ and assets/audio/told-stories/, one per line of a call in
-assets/audio/phone-calls/, and the same in assets/audio/task-answers/, assets/audio/two-listeners/, assets/audio/deals/, assets/audio/matters/ and assets/audio/exam-voice/. The manifest of each folder keeps where
+assets/audio/phone-calls/, and the same in assets/audio/task-answers/, assets/audio/two-listeners/, assets/audio/timed-answers/, assets/audio/deals/, assets/audio/matters/ and assets/audio/exam-voice/. The manifest of each folder keeps where
 each sentence starts and ends, so a learner who missed something hears that sentence again and not the whole recording.
 The banks write numbers as words, so what is printed is what is said.
 
@@ -79,6 +79,10 @@ LISTENERS = Collection("learning/exercises/b1/exam-prep/two-listeners-v1.json", 
                        lambda s: [{"id": f"{m['id']}-{what}", "text_fi": text} for m in (s["main"], s["delayed_check"]["matter"]) for what, text in (
                            ("opens-a", m["a"]["opens_fi"]), ("opens-b", m["b"]["opens_fi"]), ("ask", m["ask"]["fi"]),
                            ("model-a", m["models"]["a_fi"]), ("model-b", m["models"]["b_fi"]), ("model-ask", m["models"]["ask_fi"]))])
+TIMED = Collection("learning/exercises/b1/exam-prep/timed-training-v1.json", "assets/audio/timed-answers", "tts_timed_answers", "possible answers of the timed trainings", "timed-answer", (8, 90),
+                   "A possible answer to each spoken task of LEARN «На час», heard only after the learner's own. Not an exam recording and not a sample of a YKI level.",
+                   f"One synthetic voice speaks for every learner's answer: {LIMITS}",
+                   lambda s: [{"id": t["id"], "text_fi": t["model_fi"]} for r in (s["run"], s["delayed_check"]["run"]) for t in r["tasks"]] if s["skill"] == "speaking" else [])
 DEALS = Collection("learning/exercises/b1/speaking/deals-v1.json", "assets/audio/deals", "tts_deals", "lines of talks with own facts", "deal-line", (0.8, 25),
                    "The partner's lines of the talks of LEARN «Домовитися», one recording for each line of every way through a talk. Not an exam recording.",
                    f"One synthetic voice speaks for every partner: {LIMITS}",
@@ -90,7 +94,7 @@ MATTERS = Collection("learning/exercises/b1/scenarios/matters-v1.json", "assets/
 EXAM_VOICE = Collection("learning/exercises/b1/exam-patterns/exam-voice-v1.json", "assets/audio/exam-voice", "tts_exam_voice", "sentences of the simulation's voice", "exam-voice", (0.4, 25),
                         "The voice of the simulation: its instructions before a part and its short commands inside listening and speaking (scripts/list_exam_voice.mjs lists the sentences). The app's own words, not the official instructions.",
                         f"One synthetic voice reads every sentence: {LIMITS}", lambda s: [s])
-COLLECTIONS = (BRIEFS, STORIES, CALLS, ANSWERS, LISTENERS, DEALS, MATTERS, EXAM_VOICE)
+COLLECTIONS = (BRIEFS, STORIES, CALLS, ANSWERS, LISTENERS, TIMED, DEALS, MATTERS, EXAM_VOICE)
 
 
 def sentences(text: str) -> list[str]:

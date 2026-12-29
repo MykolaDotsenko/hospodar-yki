@@ -23,7 +23,7 @@ const SCREENS: Screen[] = [
   { name: "reading item", open: nav("reading", firstChoice) },
   { name: "listening item", open: nav("listening", async p => { await p.locator("[data-opens^='lesson:']").first().click(); }) },
   { name: "short recordings", open: nav("listening", async p => { await p.locator("[data-opens^='briefs:']").first().click(); }) },
-  { name: "a recording heard twice", open: nav("listening", async p => { await p.locator("[data-opens^='twice:tl-']").first().click(); }) },
+  { name: "a recording heard twice", open: nav("listening", async p => { await p.locator("[data-opens^='twice:tl-']").first().click(); await p.getByRole("button", { name: /^У своєму темпі/ }).click(); }) },
   { name: "several texts at a time", open: nav("reading", async p => { await p.locator("[data-opens^='packs:kt-']").first().click(); }) },
   { name: "writing item", open: nav("writing", async p => { await p.locator("[data-opens^='task:']").first().click(); }) },
   { name: "linking two thoughts (from writing)", open: nav("writing", async p => { await p.locator("[data-opens^='link:']").click(); }) },
