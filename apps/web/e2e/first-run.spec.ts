@@ -1,9 +1,9 @@
 import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page, openTile, tileSays, tileSilentOn } from "./fixtures";
+import { expect, test, type Page, PAST_FIRST_PAGE, openTile, tileSays, tileSilentOn } from "./fixtures";
 
-/** «Перший запуск» (docs/29 stage 3, code queue 8; MOT-02, MOT-11; R08-MOT §3). A truly new learner: nothing stored. */
-test.use({ storageState: { cookies: [], origins: [] } });
+/** «Перший запуск» (docs/29 stage 3, code queue 8; MOT-02, MOT-11; R08-MOT §3). A new learner who has just pressed «Почати» on the first page (about.spec.ts): nothing else is stored. */
+test.use({ storageState: PAST_FIRST_PAGE });
 
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
   .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => v.id);

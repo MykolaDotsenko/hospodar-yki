@@ -126,9 +126,17 @@
         {
           "file": "apps/web/src/design-language.test.ts",
           "contains": "a ruled row still looks clickable: every row that opens something carries the same chevron"
+        },
+        {
+          "file": "apps/web/e2e/about.spec.ts",
+          "contains": "first page: a new visitor meets it once, one press leads to the start, and Back never returns into it; later it opens from the foot of the app"
+        },
+        {
+          "file": "apps/web/src/design-language.test.ts",
+          "contains": "rule 10: the brand's own field, its gold and the large cut belong to the first page only; nothing there loops or moves by a stylesheet"
         }
       ],
-      "gap": "Threshold route with real steps and skill accent on every mission type. The H-mark's own bottom-right cut marks exactly one sheet per screen (next step / plan on Home, the task sheet elsewhere; none in the exam). The gold step is decoration and appears only on Home — along the cut of the next-step sheet and beside the two mode numerals — never on a task sheet (COG-07). Two typefaces give the two languages their own voice (Arsenal for Ukrainian, Finlandica for Finnish), scaled to one x-height, with the device font as the learner's choice. Finnish-first typography is tested (largest text, skill-coloured rule above it, hyphenation, a 45–75 character measure for long text). Overall composition still needs a human design review; recognisability without the logo is a user study (DESIGN-06/15); no effect of typography on learning is claimed (research/design №20)."
+      "gap": "Threshold route with real steps and skill accent on every mission type. The H-mark's own bottom-right cut marks exactly one sheet per screen (next step / plan on Home, the task sheet elsewhere; none in the exam). The gold step is decoration and appears only on Home — along the cut of the next-step sheet and beside the two mode numerals — never on a task sheet (COG-07). Two typefaces give the two languages their own voice (Arsenal for Ukrainian, Finlandica for Finnish), scaled to one x-height, with the device font as the learner's choice. Finnish-first typography is tested (largest text, skill-coloured rule above it, hyphenation, a 45–75 character measure for long text). Overall composition still needs a human design review; recognisability without the logo is a user study (DESIGN-06/15); no effect of typography on learning is claimed (research/design №20). Since 29.12.2026 a new visitor meets the mark itself: the H drawn as an open door on the brand's blue field (brand identity §9, rule 10)."
     },
     {
       "id": "DESIGN-03",
@@ -291,9 +299,17 @@
         {
           "file": "apps/web/src/design-language.test.ts",
           "contains": "every text input and textarea is a styled field"
+        },
+        {
+          "file": "apps/web/src/design-language.test.ts",
+          "contains": "rule 10: the brand's own field, its gold and the large cut belong to the first page only; nothing there loops or moves by a stylesheet"
+        },
+        {
+          "file": "apps/web/e2e/about.spec.ts",
+          "contains": "first page, ${colorScheme}: readable and whole at 1280, 390 and 320 px and at 200 % text; one cut on the page"
         }
       ],
-      "gap": "Rejected by tests in apps/web: emoji, gradients, glass blur, animation loops, drop shadows, accent stripes down the left edge of a box, rounded cards and pill shapes, uppercase tracked labels; rendered Home, task and exam screens are checked for these, and lists are ruled rows instead of card grids (brand identity §9, 15.11.2026). Still open: review by a human designer (no screenshot diff), one human-made illustration style (DESIGN-07), and the legacy app/ keeps its earlier look."
+      "gap": "Rejected by tests in apps/web: emoji, gradients, glass blur, animation loops, drop shadows, accent stripes down the left edge of a box, rounded cards and pill shapes, uppercase tracked labels; rendered Home, task and exam screens are checked for these, and lists are ruled rows instead of card grids (brand identity §9, 15.11.2026). Still open: review by a human designer (no screenshot diff), one human-made illustration style (DESIGN-07), and the legacy app/ keeps its earlier look. The first page follows the same rules: no gradient, no glass, no card grid; its one photograph stands in the H of the mark."
     },
     {
       "id": "DESIGN-12",
@@ -3373,9 +3389,21 @@
         {
           "file": "app/tests/r12-benchmark-evidence.test.mjs",
           "contains": "R12 is a frozen date-stamped source snapshot, not commercial endorsement"
+        },
+        {
+          "file": "apps/web/e2e/about.spec.ts",
+          "contains": "R12 first page: it names where another product suits better, dates the comparison and calls itself neither best nor proven"
+        },
+        {
+          "file": "apps/web/src/content/aboutFacts.test.ts",
+          "contains": "other products are named with links from the dated snapshot, all eight of them; no «best», no promise of a result, no official tie"
+        },
+        {
+          "file": "apps/web/src/content/aboutFacts.test.ts",
+          "contains": "every number is a floor of the real content; each of the ten full sets has exactly the tasks named"
         }
       ],
-      "gap": "Dated source snapshot guarded by tests; feature benchmark and outcome trial NOT RUN."
+      "gap": "Dated source snapshot guarded by tests; feature benchmark and outcome trial NOT RUN. The first page of the app names the eight products of the snapshot, says for which needs they suit better, dates the comparison and never calls itself best; its numbers are compared with the real content."
     },
     {
       "id": "AUD-01",
@@ -3779,6 +3807,10 @@
         {
           "file": "apps/web/e2e/research-design.spec.ts",
           "contains": "SD-G04/R7-12 reduced motion and SD-G08 dark theme: no transition anywhere, dark palette, AA contrast on every screen"
+        },
+        {
+          "file": "apps/web/e2e/about.spec.ts",
+          "contains": "R7-12 first page with ${how}: nothing moves, every step opens as a finished picture"
         }
       ]
     },
@@ -5298,6 +5330,14 @@
         {
           "file": "apps/web/e2e/research-design.spec.ts",
           "contains": "SD-G04/R7-12 reduced motion and SD-G08 dark theme: no transition anywhere, dark palette, AA contrast on every screen"
+        },
+        {
+          "file": "apps/web/e2e/about.spec.ts",
+          "contains": "SD-G04/IV2-AC-11 first page: the presentation plays once by itself when it is seen, stops and continues on a press, goes to any step, and ends without a loop"
+        },
+        {
+          "file": "apps/web/e2e/about.spec.ts",
+          "contains": "R7-12 first page with ${how}: nothing moves, every step opens as a finished picture"
         }
       ]
     },
@@ -10125,6 +10165,14 @@
         {
           "file": "apps/web/e2e/research-design.spec.ts",
           "contains": "SD-G04/R7-12 reduced motion and SD-G08 dark theme: no transition anywhere, dark palette, AA contrast on every screen"
+        },
+        {
+          "file": "apps/web/e2e/about.spec.ts",
+          "contains": "SD-G04/IV2-AC-11 first page: the presentation plays once by itself when it is seen, stops and continues on a press, goes to any step, and ends without a loop"
+        },
+        {
+          "file": "apps/web/e2e/about.spec.ts",
+          "contains": "R7-12 first page with ${how}: nothing moves, every step opens as a finished picture"
         }
       ]
     },
@@ -10861,7 +10909,7 @@
     {
       "id": "A11Y-04",
       "source": "research/design/18-multisensory-learning-interface-evidence-2026-10.md",
-      "summary": "Motion only user-triggered with a static equivalent; reduced motion; calm",
+      "summary": "Motion only user-triggered with a static equivalent; reduced motion; calm (one exception, owner request 29.12.2026: the presentation of the first page, outside learning, plays once with a pause beside it)",
       "status": "ENFORCED",
       "evidence": [
         {
@@ -10879,6 +10927,14 @@
         {
           "file": "apps/web/e2e/location-scheme.spec.ts",
           "contains": "SENS-08 one short motion on the learner's press: a mark goes into the place once, or out of it, and is gone; nothing moves by itself, and the still picture, words and table are the same without it — no button with reduced motion, in the calm view or where nothing moves"
+        },
+        {
+          "file": "apps/web/e2e/about.spec.ts",
+          "contains": "SD-G04/IV2-AC-11 first page: the presentation plays once by itself when it is seen, stops and continues on a press, goes to any step, and ends without a loop"
+        },
+        {
+          "file": "apps/web/e2e/about.spec.ts",
+          "contains": "R7-12 first page with ${how}: nothing moves, every step opens as a finished picture"
         }
       ]
     },

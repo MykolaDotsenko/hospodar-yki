@@ -18,6 +18,7 @@ const link = (name: string) => async (p: Page) => { await p.getByRole("button", 
 
 const SCREENS: Screen[] = [
   { name: "home", open: async () => {} },
+  { name: "first page", open: async p => { await p.getByTestId("open-about").click(); await expect(p.locator("#about-title")).toBeVisible(); } },
   { name: "cloze mission", open: async p => { await openLearn(p); } },
   { name: "reading list", open: nav("reading") },
   { name: "reading item", open: nav("reading", firstChoice) },
@@ -159,10 +160,14 @@ test("R10/DESIGN-14 every screen: landmarks, lang, axe, target sizes, 320–390 
       expect(internalIds(await page.locator("main").evaluate(m => m.textContent ?? "")), `${s.name}: internal requirement id shown to the learner`).toEqual([]);
       await expect(page.locator("[role=alert]")).toHaveCount(0);
       // Only token micro-transitions (≤ --motion-max 250 ms, finite) may run; no keyframe animation or loop.
-      expect(await page.evaluate(() => document.getAnimations().filter(a => {
-        const t = a.effect?.getComputedTiming();
+      // One exception, written in brand §9 rule 10: on the first page the door opens once, within three seconds, and then stands still.
+      const moving = (doorMayOpen: boolean) => page.evaluate(may => document.getAnimations().filter(a => {
+        const t = a.effect?.getComputedTiming(), at = (a.effect as KeyframeEffect | null)?.target;
+        if (may && at?.closest(".about-door") && t && t.iterations === 1 && Number(t.endTime) <= 3000) return false;
         return a.constructor.name === "CSSAnimation" || !t || t.iterations === Infinity || Number(t.duration) > 250;
-      }).length), `${s.name}: decorative animation`).toBe(0);
+      }).length, doorMayOpen);
+      expect(await moving(s.name === "first page"), `${s.name}: decorative animation`).toBe(0);
+      if (s.name === "first page") await expect.poll(() => moving(false), { message: "the door has opened and nothing moves any more", timeout: 10_000 }).toBe(0);
       expect(await page.locator("[aria-live=assertive]").count()).toBe(0);
 
       // DESIGN-14 / R10-18: axe WCAG 2.2 A/AA on every screen, light theme — no serious or critical violation.

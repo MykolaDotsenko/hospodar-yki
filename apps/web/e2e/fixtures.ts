@@ -101,6 +101,9 @@ export const test = base.extend<{ languageOfParts: void; browserLog: void }>({
   }, { auto: true }],
 });
 /** From the exam set-up to the first task: the Finnish instructions, then «Aloita» (EXAM-05). */
+/** A new learner who has only passed the first page (the preview servers of both builds): no goals, no answers. */
+export const PAST_FIRST_PAGE = { cookies: [], origins: ["http://127.0.0.1:4173", "http://127.0.0.1:4174"].map(origin => ({ origin, localStorage: [{ name: "hospodar-yki:web:about-seen", value: "yes" }] })) };
+
 export async function startRehearsal(page: Page) {
   await ownSettings(page);
   await page.getByRole("button", { name: /Ohjeet/ }).click();

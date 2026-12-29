@@ -46,6 +46,14 @@ describe("form language: a ruled ledger, not a dashboard (DESIGN-11)", () => {
     expect(css).toMatch(/\[data-appearance="calm"\] \.today::after \{ display: none; \}/);
     expect(css).toMatch(/\[data-appearance="calm"\] \.mode-entry::after \{ display: none; \}/);
   });
+  it("rule 10: the brand's own field, its gold and the large cut belong to the first page only; nothing there loops or moves by a stylesheet", () => {
+    const own = having(/var\(--field(-text|-muted|-gold)?\)/).flatMap(s => s.split(",")).map(s => s.trim());
+    expect(own.length).toBeGreaterThan(5);
+    expect(own.filter(s => !/^(\[data-appearance="calm"\] )?\.(about|door)-/.test(s))).toEqual([]);
+    expect(having(/clip-path\s*:\s*polygon\([^;]*72px/)).toEqual([".about-hero"]);
+    const page = rules.filter(r => /\.(about|reel|door)-/.test(r.selector));
+    expect(page.filter(r => /\b(animation|transition)(-[a-z]+)?\s*:/.test(r.body)).map(r => r.selector)).toEqual([]);
+  });
   it("two voices: Ukrainian guidance in Arsenal, Finnish in Finlandica — bundled files only, nothing fetched from another origin", () => {
     expect(css).toMatch(/:root \{[^}]*font-family: "Arsenal", system-ui/);
     expect(css).toMatch(/\[lang="fi"\] \{ font-family: "Finlandica", system-ui/);
