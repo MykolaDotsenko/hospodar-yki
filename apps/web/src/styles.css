@@ -1306,7 +1306,7 @@ h1:has(+ .task-kind) { margin-bottom: var(--space-xs); }
 .reel-steps button[aria-current] > span { color: var(--ink); }
 .reel-line { display: block; height: 3px; background: var(--stroke); }
 .reel-line > span { display: block; height: 100%; background: var(--navy); transform-origin: left; }
-.reel-toggle { align-self: flex-start; margin-top: var(--space-md); min-width: 11em; }
+.reel-toggle { align-self: flex-start; margin-top: var(--space-md); min-width: min(100%, 11em); }
 
 .about-listen { margin-top: clamp(48px, 8vw, 96px); padding-block: clamp(32px, 5vw, 64px); background: var(--learn-tint); }
 .about-listen .about-in { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl); }
