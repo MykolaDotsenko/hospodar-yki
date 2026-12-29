@@ -9,7 +9,7 @@ export const CHECK_RULES = [
   "word-form", "word-spelling", "word-dots", "word-length", "word-unknown", "spoken", "agree", "person", "negation", "necessity", "have", "age", "infinitive", "purpose",
   "quantity", "much", "number-verb", "government", "adposition", "adposition-order", "before", "none", "where-to", "where", "when", "month", "last-week", "tense",
   "perfect", "possessive", "compound", "capital", "small-letter", "sentence-start", "comma", "kuin", "kun", "repeat", "plural-predicate", "object", "object-must", "ask",
-  "buy-where", "duration", "relative", "become", "very", "more", "imperative", "split", "tell", "these", "word-choice", "well", "clock", "order", "each", "any", "also",
+  "buy-where", "duration", "relative", "become", "very", "more", "imperative", "split", "tell", "these", "word-choice", "set-phrase", "well", "clock", "order", "each", "any", "also",
   "and-not", "on-adjective", "as", "language", "condition", "superlative", "experiencer", "passive", "indirect", "extra-comma", "travel", "predicate", "copula",
   "link-who", "link-which", "link-where", "link-promise", "link-double", "link-koska", "link-ja", "link-same", "link-why",
 ] as const;

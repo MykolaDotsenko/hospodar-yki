@@ -103,7 +103,7 @@ describe("«Від завдання до тексту» (LEARN-11, yki-construct
   it("the bank: every set is valid, and a broken one is refused", () => {
     const bank = JSON.parse(readFileSync(new URL("../../../learning/exercises/b1/exam-prep/writing-tasks-v1.json", import.meta.url), "utf8")) as { sets: ExamTaskSet[] };
     expect(bank.sets.filter(s => !validateExamTaskSet(s)).map(s => s.id)).toEqual([]);
-    expect(bank.sets).toHaveLength(24);
+    expect(bank.sets).toHaveLength(32);
     const broken = (f: (s: ExamTaskSet) => void) => { const s = structuredClone(set); f(s); return validateExamTaskSet(s); };
     expect(broken(() => {})).toBe(true);
     for (const f of [(s: ExamTaskSet) => { s.compare.reasons[1]!.right = true; }, (s: ExamTaskSet) => { s.compare.take[0]!.fi = "Ei tekstissä."; }, (s: ExamTaskSet) => { s.task.parts[2]!.neutral = true; },

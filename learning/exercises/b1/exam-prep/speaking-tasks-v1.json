@@ -1954,6 +1954,1306 @@
       }
     },
     {
+      "id": "yt-s-ooppera",
+      "skill": "speaking",
+      "kind": "persuade",
+      "level": "B1",
+      "place": "culture",
+      "title_uk": "Умовити піти на виставу",
+      "task": {
+        "id": "yt-s-ooppera-1",
+        "title_uk": "Вечір в опері",
+        "parts": [
+          {
+            "fi": "Sait kaksi lippua oopperaan."
+          },
+          {
+            "fi": "Haluat, että naapurisi Janne lähtee sinne kanssasi.",
+            "neutral": true
+          },
+          {
+            "fi": "Kerro, mikä juuri tässä esityksessä kiinnostaa sinua.",
+            "point_uk": "скажи, що саме в цій виставі тебе цікавить"
+          },
+          {
+            "fi": "Kiitos, mutta ooppera ei ole minun juttuni.",
+            "letter": true
+          },
+          {
+            "fi": "Enhän minä edes ymmärrä, mitä siellä lauletaan.",
+            "point_uk": "поясни, як він зрозуміє, про що співають",
+            "letter": true
+          },
+          {
+            "fi": "Ja pitääkö sinne ostaa puku?",
+            "point_uk": "скажи, що можна вдягти",
+            "letter": true
+          }
+        ],
+        "to": {
+          "options_uk": [
+            "сусідові, невимушено, з розумінням до його сумнівів",
+            "сусідові, з подивом: як можна не любити оперу",
+            "усім мешканцям будинку, як оголошення про захід"
+          ],
+          "answer": 0,
+          "why_uk": "Янне відмовляється ввічливо й має свої причини. Легкий тон і відповідь на них подіють краще за подив."
+        },
+        "words": [
+          {
+            "fi": "ei ole minun juttuni",
+            "uk": "це не моє"
+          },
+          {
+            "fi": "esitys",
+            "uk": "вистава"
+          },
+          {
+            "fi": "lava",
+            "uk": "сцена"
+          },
+          {
+            "fi": "väliaika",
+            "uk": "антракт"
+          }
+        ],
+        "model_fi": "Ymmärrän kyllä, mutta anna oopperalle yksi mahdollisuus! Minua kiinnostaa varsinkin tarina, jossa nuori merimies eksyy vieraaseen kaupunkiin. Lisäksi lavalla laulaa valtava kuoro. Lavan yläpuolella näkyy koko ajan suomenkielinen teksti, joten pysyt hyvin mukana. Pukua et tarvitse. Minäkin laitan vain siistit housut ja paidan. Väliajalla tarjoan kahvit, ja jos sinulla on tylsää, voimme lähteä jo silloin. Tuletko?"
+      },
+      "compare": {
+        "weaker_fi": "Ooppera on tosi hieno ja kuuluisa. Kaikki pitävät siitä. Minulla on kaksi lippua. Ei sinne tarvitse pukua. Tule nyt, siitä tulee kivaa!",
+        "reasons": [
+          {
+            "uk": "Немає відповіді на запитання про костюм",
+            "right": false,
+            "why_uk": "Є: «Ei sinne tarvitse pukua». Коротко, але Янне вже знає, що купувати нічого не треба."
+          },
+          {
+            "uk": "Страх не зрозуміти спів лишився без відповіді",
+            "right": true,
+            "why_uk": "Саме це Янне назвав головною перешкодою. Поки він думає, що нічого не зрозуміє, він не піде."
+          },
+          {
+            "uk": "Про саму виставу не сказано нічого конкретного",
+            "right": true,
+            "why_uk": "«Tosi hieno ja kuuluisa» можна сказати про будь-що. Янне не дізнався навіть, про що ця опера."
+          },
+          {
+            "uk": "Бракує розповіді, звідки взялися квитки",
+            "right": false,
+            "why_uk": "Про це не просять, і на рішення Янне воно майже не вплине."
+          }
+        ],
+        "take": [
+          {
+            "fi": "Ymmärrän kyllä, mutta anna oopperalle yksi mahdollisuus!",
+            "uk": "Спершу розуміння, а вже потім прохання"
+          },
+          {
+            "fi": "Lavan yläpuolella näkyy koko ajan suomenkielinen teksti, joten pysyt hyvin mukana.",
+            "uk": "Відповідь саме на його страх: факт і висновок через «joten»"
+          },
+          {
+            "fi": "jos sinulla on tylsää, voimme lähteä jo silloin",
+            "uk": "Можливість піти раніше: погодитися стає легше"
+          }
+        ]
+      },
+      "delayed_check": {
+        "task": {
+          "id": "yt-s-ooppera-2",
+          "title_uk": "Пісні, які пам'ятає сусід",
+          "parts": [
+            {
+              "fi": "Naapurisi Veikko osaa vanhoja lauluja, joita moni ei enää muista."
+            },
+            {
+              "fi": "Haluaisit äänittää niitä puhelimellasi.",
+              "neutral": true
+            },
+            {
+              "fi": "Kerro, miksi laulut pitäisi sinusta säilyttää.",
+              "point_uk": "поясни, навіщо зберегти ці пісні"
+            },
+            {
+              "fi": "Selitä, miten äänitys sujuisi käytännössä.",
+              "point_uk": "опиши, як проходитиме запис"
+            },
+            {
+              "fi": "Voi, minun ääneni on jo ihan käheä.",
+              "letter": true
+            },
+            {
+              "fi": "Kuka minua nyt kuuntelisi?",
+              "point_uk": "скажи, хто радо його послухає",
+              "letter": true
+            }
+          ],
+          "to": {
+            "options_uk": [
+              "сусідові, наполегливо й без зайвих пояснень",
+              "працівникам архіву, офіційно, з переліком пісень",
+              "сусідові, тепло й з повагою, без поспіху"
+            ],
+            "answer": 2,
+            "why_uk": "Вейкко соромиться свого голосу. Тут допоможуть повага й спокій, а тиск лише налякає."
+          },
+          "words": [
+            {
+              "fi": "äänittää",
+              "uk": "записувати звук"
+            },
+            {
+              "fi": "säilyttää",
+              "uk": "зберігати"
+            },
+            {
+              "fi": "käheä",
+              "uk": "хрипкий"
+            }
+          ],
+          "model_fi": "Minä ainakin kuuntelisin, ja sinun lapsenlapsesi vielä enemmän! Eikä käheä ääni haittaa, se kuuluu näihin lauluihin. Niitä ei löydy mistään kirjasta. Jos kukaan ei äänitä niitä, ne unohtuvat kokonaan. Voisin tulla luoksesi jonain iltana. Juodaan kahvit keittiössä, minä laitan puhelimen pöydälle, ja sinä laulat sen verran kuin jaksat. Lopuksi kuunnellaan yhdessä, miltä se kuulostaa. Sopisiko vaikka sunnuntaina?"
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-nabory",
+        "content_hash": "sha256:d844695313bced028750d8d0fed03eaea62ddea814b321d9f0f4b882e55593bc"
+      }
+    },
+    {
+      "id": "yt-s-kuulotesti",
+      "skill": "speaking",
+      "kind": "persuade",
+      "level": "B1",
+      "place": "health",
+      "title_uk": "Умовити перевірити слух",
+      "task": {
+        "id": "yt-s-kuulotesti-1",
+        "title_uk": "Друг погано чує",
+        "parts": [
+          {
+            "fi": "Ystäväsi Raimo ei enää kuule kunnolla."
+          },
+          {
+            "fi": "Haluat, että hän varaa ajan kuulotestiin.",
+            "neutral": true
+          },
+          {
+            "fi": "Kerro jokin tilanne, jossa olet huomannut asian.",
+            "point_uk": "наведи випадок, коли це було помітно"
+          },
+          {
+            "fi": "Sano, mitä hyötyä testistä olisi.",
+            "point_uk": "скажи, що дасть перевірка"
+          },
+          {
+            "fi": "Kuulen minä ihan hyvin!",
+            "letter": true
+          },
+          {
+            "fi": "Ihmiset vain puhuvat nykyään niin epäselvästi.",
+            "letter": true
+          },
+          {
+            "fi": "Enkä minä mitään kuulolaitetta ala käyttää.",
+            "point_uk": "відповідай на небажання носити слуховий апарат",
+            "letter": true
+          }
+        ],
+        "to": {
+          "options_uk": [
+            "другові, жартома, але при всій компанії",
+            "другові, прямо, але дбайливо",
+            "лікареві, коротко, з переліком симптомів"
+          ],
+          "answer": 1,
+          "why_uk": "Раймо захищається, бо тема для нього неприємна. Говори відверто, але так, щоб було чути турботу."
+        },
+        "words": [
+          {
+            "fi": "kuulotesti",
+            "uk": "перевірка слуху"
+          },
+          {
+            "fi": "kuulolaite",
+            "uk": "слуховий апарат"
+          },
+          {
+            "fi": "epäselvästi",
+            "uk": "нерозбірливо"
+          }
+        ],
+        "model_fi": "Raimo, sanon tämän, koska välitän sinusta. Eilen kahvilassa vastasit tarjoilijalle ihan eri asiaan kuin mitä hän kysyi. Ja televisiosi kuuluu rappukäytävään asti. Testi on nopea, ja sen jälkeen tiedät, mistä on kyse. Ehkä syy on ihan pieni. Ja jos tarvitset kuulolaitteen, nykyiset ovat niin pieniä, ettei niitä juuri huomaa. Sitten pysyisit taas mukana, kun koko porukka juttelee. Varataanko aika saman tien?"
+      },
+      "compare": {
+        "weaker_fi": "Raimo, sinä et kuule mitään. Olet jo vanha. Sinun pitää mennä testiin. Kuulolaite on nykyään pieni, ei se haittaa. Varaa aika tänään.",
+        "reasons": [
+          {
+            "uk": "Тон ранить замість того, щоб переконувати",
+            "right": true,
+            "why_uk": "«Olet jo vanha» нічого не доводить, лише ображає. Після такого Раймо ще впертіше казатиме, що чує добре."
+          },
+          {
+            "uk": "Немає ні випадку з життя, ні користі від перевірки",
+            "right": true,
+            "why_uk": "«Sinä et kuule mitään» — перебільшення. Раймо легко заперечить, бо нічого конкретного не названо."
+          },
+          {
+            "uk": "Про слуховий апарат нічого не сказано",
+            "right": false,
+            "why_uk": "Сказано: «Kuulolaite on nykyään pieni». Це якраз розумна відповідь на його слова."
+          },
+          {
+            "uk": "Не пояснено, як саме перевіряють слух",
+            "right": false,
+            "why_uk": "Про це не просять. Подробиці Раймо почує на місці, спершу він має захотіти піти."
+          }
+        ],
+        "take": [
+          {
+            "fi": "Raimo, sanon tämän, koska välitän sinusta.",
+            "uk": "Початок неприємної розмови: одразу видно, що це турбота"
+          },
+          {
+            "fi": "Eilen kahvilassa vastasit tarjoilijalle ihan eri asiaan kuin mitä hän kysyi.",
+            "uk": "Один справжній випадок замість «ти нічого не чуєш»"
+          },
+          {
+            "fi": "Sitten pysyisit taas mukana, kun koko porukka juttelee.",
+            "uk": "Користь, яку він відчує щодня"
+          }
+        ]
+      },
+      "delayed_check": {
+        "task": {
+          "id": "yt-s-kuulotesti-2",
+          "title_uk": "Велосипед без шолома",
+          "parts": [
+            {
+              "fi": "Siskosi Emma ajaa joka päivä pyörällä töihin, mutta hän ei käytä kypärää."
+            },
+            {
+              "fi": "Yritä saada hänet käyttämään sitä.",
+              "neutral": true
+            },
+            {
+              "fi": "Sano, mikä hänen työmatkassaan pelottaa sinua.",
+              "point_uk": "скажи, що тебе лякає в її дорозі на роботу"
+            },
+            {
+              "fi": "Kypärä sotkee hiukset!",
+              "point_uk": "знайди вихід для зачіски",
+              "letter": true
+            },
+            {
+              "fi": "Ja sitä paitsi minä ajan aina varovasti.",
+              "point_uk": "відповідай на слова про обережну їзду",
+              "letter": true
+            }
+          ],
+          "to": {
+            "options_uk": [
+              "сестрі, по-домашньому, з турботою про її дорогу",
+              "сестрі, з погрозою: розповім батькам",
+              "колегам, у формі нагадування про безпеку"
+            ],
+            "answer": 0,
+            "why_uk": "Емма — близька людина. Просте «я за тебе боюся» діє краще за погрози."
+          },
+          "words": [
+            {
+              "fi": "kypärä",
+              "uk": "шолом"
+            },
+            {
+              "fi": "sotkea",
+              "uk": "псувати, розкуйовджувати"
+            },
+            {
+              "fi": "sitä paitsi",
+              "uk": "до того ж"
+            }
+          ],
+          "model_fi": "Tiedän, Emma, sinä ajat varovasti. Mutta muut eivät aina aja. Sinun reitilläsi on se iso risteys, jossa autot kääntyvät katsomatta sivuille, ja minua pelottaa joka aamu. Hiukset voi kammata töissä, siihen menee minuutti. Pidä vaikka harjaa laukussa. Minä ostan sinulle kypärän syntymäpäivälahjaksi, ja saat itse valita värin. Mennäänkö lauantaina yhdessä katsomaan?"
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-nabory",
+        "content_hash": "sha256:11e58121d8adf9902573a66d17ac22fbc40f1344a56acc02c754cc8ccdddcc32"
+      }
+    },
+    {
+      "id": "yt-s-ratissa",
+      "skill": "speaking",
+      "kind": "upset",
+      "level": "B1",
+      "place": "travel",
+      "title_uk": "Сказати, що тобі було страшно",
+      "task": {
+        "id": "yt-s-ratissa-1",
+        "title_uk": "Телефон за кермом",
+        "parts": [
+          {
+            "fi": "Olet automatkalla ystäväsi Jarnon kanssa."
+          },
+          {
+            "fi": "Hän lukee viestejä samalla, kun hän ajaa."
+          },
+          {
+            "fi": "Nyt pidätte taukoa huoltoasemalla."
+          },
+          {
+            "fi": "Ota asia puheeksi.",
+            "neutral": true
+          },
+          {
+            "fi": "Kerro, mitä äsken tapahtui tiellä.",
+            "point_uk": "розкажи, що щойно сталося на дорозі"
+          },
+          {
+            "fi": "Sano, miltä se sinusta tuntui.",
+            "point_uk": "скажи, як тобі було в ту мить"
+          },
+          {
+            "fi": "Ehdota, miten viestit hoidetaan loppumatkalla.",
+            "point_uk": "запропонуй, як бути з повідомленнями далі"
+          }
+        ],
+        "to": {
+          "options_uk": [
+            "другові, натяками, без жодного слова про телефон",
+            "поліції, точно, з місцем і часом події",
+            "другові, серйозно, без сварки"
+          ],
+          "answer": 2,
+          "why_uk": "Ідеться про безпеку вас обох, тож натяків замало. Водночас попереду ще спільна дорога, і сварка не допоможе."
+        },
+        "words": [
+          {
+            "fi": "ottaa puheeksi",
+            "uk": "порушити тему"
+          },
+          {
+            "fi": "huoltoasema",
+            "uk": "автозаправка"
+          },
+          {
+            "fi": "säikähtää",
+            "uk": "злякатися"
+          },
+          {
+            "fi": "loppumatka",
+            "uk": "решта дороги"
+          }
+        ],
+        "model_fi": "Jarno, minun on pakko sanoa yksi asia, ennen kuin jatketaan. Luit äsken viestejä, ja auto meni melkein vastaantulevien kaistalle. Minä säikähdin oikeasti, sydän hakkaa vieläkin. En halua riidellä. Haluan vain, että pääsemme molemmat ehjinä perille. Anna puhelin minulle, niin luen viestit ääneen ja vastaan puolestasi. Ja jos tulee jotain kiireellistä, pysähdytään hetkeksi. Sopiiko?"
+      },
+      "compare": {
+        "weaker_fi": "Jarno, sinä ajat huonosti. Se on vaarallista. Minua pelotti koko ajan. Sinun täytyy ajaa paremmin. No, mennään taas.",
+        "reasons": [
+          {
+            "uk": "Не сказано, що було страшно",
+            "right": false,
+            "why_uk": "Сказано прямо: «Minua pelotti koko ajan». Це якраз вдале речення."
+          },
+          {
+            "uk": "Не названо, що саме сталося",
+            "right": true,
+            "why_uk": "«Sinä ajat huonosti» — оцінка всієї їзди. Ярно образиться й не зрозуміє, що річ у телефоні."
+          },
+          {
+            "uk": "Починати таку розмову під час зупинки не варто",
+            "right": false,
+            "why_uk": "Навпаки, зупинка — найкращий момент: Ярно не за кермом і може слухати."
+          },
+          {
+            "uk": "Немає пропозиції, як бути з повідомленнями",
+            "right": true,
+            "why_uk": "«Sinun täytyy ajaa paremmin» не каже, що змінити. Через десять хвилин телефон задзвенить знову."
+          }
+        ],
+        "take": [
+          {
+            "fi": "Luit äsken viestejä, ja auto meni melkein vastaantulevien kaistalle.",
+            "uk": "Факт без оцінки: що було і чим це могло скінчитися"
+          },
+          {
+            "fi": "En halua riidellä.",
+            "uk": "Одне коротке речення, яке знімає напругу"
+          },
+          {
+            "fi": "Anna puhelin minulle, niin luen viestit ääneen ja vastaan puolestasi.",
+            "uk": "Вихід, зручний для обох: наказовий спосіб + «niin…»"
+          }
+        ]
+      },
+      "delayed_check": {
+        "task": {
+          "id": "yt-s-ratissa-2",
+          "title_uk": "Рюкзак після чужої подорожі",
+          "parts": [
+            {
+              "fi": "Lainasit hyvän rinkkasi Veetille Lapin-matkaa varten."
+            },
+            {
+              "fi": "Tänään löysit rinkan ovesi takaa likaisena, ja toinen hihna oli poikki."
+            },
+            {
+              "fi": "Veeti ei ole sanonut asiasta mitään."
+            },
+            {
+              "fi": "Soita hänelle.",
+              "neutral": true
+            },
+            {
+              "fi": "Kerro, missä kunnossa rinkka on.",
+              "point_uk": "опиши, у якому стані рюкзак"
+            },
+            {
+              "fi": "Sano, mikä sinua harmittaa eniten.",
+              "point_uk": "скажи, що тобі найприкріше"
+            },
+            {
+              "fi": "Pyydä häntä korjaamaan asia.",
+              "point_uk": "попроси все виправити"
+            }
+          ],
+          "to": {
+            "options_uk": [
+              "у майстерню, з описом поломки й запитанням про ціну",
+              "другові, спокійно, прямо й по суті",
+              "другові, сердито: більше нічого не проси"
+            ],
+            "answer": 1,
+            "why_uk": "Вееті — твій друг, і рюкзак можна полагодити. Досить спокійно назвати, що не так і чого ти чекаєш."
+          },
+          "words": [
+            {
+              "fi": "rinkka",
+              "uk": "великий похідний рюкзак"
+            },
+            {
+              "fi": "hihna",
+              "uk": "лямка, ремінь"
+            },
+            {
+              "fi": "poikki",
+              "uk": "порваний, навпіл"
+            },
+            {
+              "fi": "harmittaa",
+              "uk": "бути прикро"
+            }
+          ],
+          "model_fi": "Moi Veeti! Toivottavasti Lapissa oli hienoa. Löysin rinkan oven takaa. Se on aivan mudassa, ja toinen hihna on poikki. Tavarat menevät joskus rikki, sen minä ymmärrän. Eniten minua harmittaa se, ettet sanonut mitään. Yksi puhelu olisi riittänyt. Voisitko pestä rinkan ja viedä sen korjattavaksi? Tarvitsen sitä taas kahden viikon päästä. Ja tule sitten kertomaan, millainen matka oli!"
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-nabory",
+        "content_hash": "sha256:ce40f918245b00786420e09ce6d39be1b5e7d7a4649080734b0bb0569f6934f0"
+      }
+    },
+    {
+      "id": "yt-s-keilailta",
+      "skill": "speaking",
+      "kind": "upset",
+      "level": "B1",
+      "place": "work",
+      "title_uk": "Сказати колезі, що тебе не покликали",
+      "task": {
+        "id": "yt-s-keilailta-1",
+        "title_uk": "Вечір без тебе",
+        "parts": [
+          {
+            "fi": "Työkaverisi kävivät perjantaina yhdessä keilaamassa."
+          },
+          {
+            "fi": "Sinä kuulit siitä vasta tänään, kun muut muistelivat iltaa."
+          },
+          {
+            "fi": "Illan oli järjestänyt Sanna."
+          },
+          {
+            "fi": "Juttele hänen kanssaan kahden kesken.",
+            "neutral": true
+          },
+          {
+            "fi": "Kysy, miksi sinua ei kutsuttu.",
+            "point_uk": "запитай, чому тебе не запросили"
+          },
+          {
+            "fi": "Sano, miltä se sinusta tuntui.",
+            "point_uk": "скажи, що ти відчуваєш через це"
+          },
+          {
+            "fi": "Kerro, mitä toivot ensi kerralta.",
+            "point_uk": "скажи, чого хочеш наступного разу"
+          }
+        ],
+        "to": {
+          "options_uk": [
+            "колезі, відверто, без звинувачень",
+            "керівництву, письмовою скаргою на колектив",
+            "колезі, холодно, без жодних пояснень"
+          ],
+          "answer": 0,
+          "why_uk": "Ти ще не знаєш, чому так вийшло. Можливо, про тебе просто забули, тож звинувачувати зарано."
+        },
+        "words": [
+          {
+            "fi": "keilata",
+            "uk": "грати в боулінг"
+          },
+          {
+            "fi": "kahden kesken",
+            "uk": "наодинці"
+          },
+          {
+            "fi": "ulkopuolinen",
+            "uk": "чужий, сторонній"
+          }
+        ],
+        "model_fi": "Sanna, onko sinulla hetki? Kuulin vasta tänään, että olitte perjantaina keilaamassa. Unohtuiko minun kutsuni, vai oliko siihen jokin syy? Kun muut muistelivat iltaa, tunsin oloni aika ulkopuoliseksi. En usko, että teit sen tahallasi. Minä vain viihdyn teidän kanssanne ja olisin lähtenyt mielelläni. Voisitko ensi kerralla laittaa viestin koko tiimille? Silloin kukaan ei jää vahingossa pois."
+      },
+      "compare": {
+        "weaker_fi": "Moi Sanna. Te kävitte keilaamassa ilman minua. Miksi te ette kutsuneet minua? Te ette taida pitää minusta. No, minä en sitten tule enää kahvillekaan.",
+        "reasons": [
+          {
+            "uk": "Замість почуття — здогад про інших",
+            "right": true,
+            "why_uk": "«Te ette taida pitää minusta» говорить про них, а не про тебе. Санні лишається тільки виправдовуватися."
+          },
+          {
+            "uk": "Не запитано, чому не було запрошення",
+            "right": false,
+            "why_uk": "Запитання є: «Miksi te ette kutsuneet minua?». Воно пряме й цілком доречне."
+          },
+          {
+            "uk": "З таким треба йти до керівництва, а не до Санни",
+            "right": false,
+            "why_uk": "Вечір організувала Санна, тож почати варто з неї. Для скарги тут немає причини."
+          },
+          {
+            "uk": "Кінець закриває двері",
+            "right": true,
+            "why_uk": "«En sitten tule enää kahvillekaan» — образа, а просять сказати, чого тобі хочеться наступного разу."
+          }
+        ],
+        "take": [
+          {
+            "fi": "Unohtuiko minun kutsuni, vai oliko siihen jokin syy?",
+            "uk": "Запитання, яке залишає людині вихід"
+          },
+          {
+            "fi": "tunsin oloni aika ulkopuoliseksi",
+            "uk": "Про себе, а не про них: «tunsin oloni…»"
+          },
+          {
+            "fi": "Voisitko ensi kerralla laittaa viestin koko tiimille?",
+            "uk": "Просте прохання на майбутнє"
+          }
+        ]
+      },
+      "delayed_check": {
+        "task": {
+          "id": "yt-s-keilailta-2",
+          "title_uk": "П'ятнадцять хвилин до кінця зміни",
+          "parts": [
+            {
+              "fi": "Siivoat työparisi Henrikin kanssa ravintolan keittiön joka ilta."
+            },
+            {
+              "fi": "Henrik lähtee usein vartin liian aikaisin, ja viimeiset työt jäävät sinulle."
+            },
+            {
+              "fi": "Nyt hän pukee taas takkia päälleen."
+            },
+            {
+              "fi": "Sano jotain hyvää yhteistyöstänne.",
+              "point_uk": "скажи щось добре про вашу співпрацю"
+            },
+            {
+              "fi": "Selitä, mitä hänen lähtemisestään seuraa sinulle.",
+              "point_uk": "поясни, що означає для тебе те, що він іде раніше"
+            },
+            {
+              "fi": "Ehdota reilua tapaa lopettaa vuoro.",
+              "point_uk": "запропонуй чесний спосіб закінчувати зміну"
+            }
+          ],
+          "to": {
+            "options_uk": [
+              "колезі, з іронією, але з усмішкою",
+              "новому працівникові, як інструкцію",
+              "колезі, доброзичливо, але твердо"
+            ],
+            "answer": 2,
+            "why_uk": "Вам працювати разом і завтра. Іронія образить, а доброзичлива твердість дає шанс домовитися."
+          },
+          "words": [
+            {
+              "fi": "työpari",
+              "uk": "напарник"
+            },
+            {
+              "fi": "vartti",
+              "uk": "чверть години"
+            },
+            {
+              "fi": "reilu",
+              "uk": "чесний, справедливий"
+            }
+          ],
+          "model_fi": "Henrik, odota hetki, ennen kuin lähdet. Sinun kanssasi on mukava tehdä töitä, ja olet tosi nopea. Mutta tällä viikolla olet lähtenyt jo kolme kertaa ennen minua. Silloin minä pesen lattian ja vien roskat yksin, ja oma bussini ehtii mennä. Voitaisiinko sopia, että lähdemme aina yhtä aikaa? Ja jos sinulla on joskus kiire, sano se heti vuoron alussa. Kyllä me silloin jotain keksimme."
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-nabory",
+        "content_hash": "sha256:cdfb125cf1f7b7931d4b25cf40a8128fb0d32cdc255cda148bf39e7952531116"
+      }
+    },
+    {
+      "id": "yt-s-kihlaus",
+      "skill": "speaking",
+      "kind": "congratulate",
+      "level": "B1",
+      "place": "identity",
+      "title_uk": "Порадіти за пару",
+      "task": {
+        "id": "yt-s-kihlaus-1",
+        "title_uk": "Каблучка перед уроком",
+        "parts": [
+          {
+            "fi": "Kurssikaverisi Selma ja hänen poikaystävänsä Daniel ovat menneet kihloihin."
+          },
+          {
+            "fi": "Tapaat Selman ennen tunnin alkua, ja hän näyttää sinulle sormusta."
+          },
+          {
+            "fi": "Onnittele häntä.",
+            "point_uk": "привітай її"
+          },
+          {
+            "fi": "Kerro, miksi olet iloinen juuri heidän puolestaan.",
+            "point_uk": "скажи, чому радієш саме за них"
+          },
+          {
+            "fi": "Kysy, miten kaikki tapahtui.",
+            "point_uk": "запитай, як усе сталося"
+          },
+          {
+            "fi": "Toivota heille jotain hyvää.",
+            "point_uk": "побажай їм чогось доброго"
+          }
+        ],
+        "to": {
+          "options_uk": [
+            "незнайомій парі, урочисто й довго, як на листівці",
+            "подрузі з курсу, радісно й щиро",
+            "подрузі з курсу, з жартом про розлучення"
+          ],
+          "answer": 1,
+          "why_uk": "Сельма щаслива й сама показує каблучку. Радій разом із нею, без урочистих формул і без колючих жартів."
+        },
+        "words": [
+          {
+            "fi": "mennä kihloihin",
+            "uk": "заручитися"
+          },
+          {
+            "fi": "sormus",
+            "uk": "каблучка"
+          },
+          {
+            "fi": "kosia",
+            "uk": "робити пропозицію"
+          }
+        ],
+        "model_fi": "Ai ihanaa, Selma! Paljon onnea teille molemmille! Onpa kaunis sormus. Olen niin iloinen, koska te sovitte hyvin yhteen. Muistan, miten Daniel toi sinulle kuumaa teetä luokkaan, kun olit flunssassa. Kerro nyt, miten se tapahtui! Kosiko hän, vai kositko sinä? Toivon teille paljon naurua ja pitkää yhteistä elämää. Tauolla minä tarjoan kahvit, tätä pitää vähän juhlia!"
+      },
+      "compare": {
+        "weaker_fi": "Onneksi olkoon. Hyvä sormus. Paljonko se maksoi? Toivon teille hyvää elämää. Milloin häät ovat? Minä haluan tulla sinne.",
+        "reasons": [
+          {
+            "uk": "«Onneksi olkoon» кажуть лише на день народження",
+            "right": false,
+            "why_uk": "Ні, так вітають із будь-якою доброю подією, зокрема із заручинами."
+          },
+          {
+            "uk": "Немає побажання для пари",
+            "right": false,
+            "why_uk": "Є: «Toivon teille hyvää elämää». Просто, але саме те, про що просять."
+          },
+          {
+            "uk": "Запитання не ті: про ціну замість того, як усе було",
+            "right": true,
+            "why_uk": "«Paljonko se maksoi?» збиває радість. Сельма хоче розповісти історію, а про неї не питають."
+          },
+          {
+            "uk": "Не видно, що ти радієш саме за Сельму й Даніеля",
+            "right": true,
+            "why_uk": "Такі слова підійдуть будь-якій парі. Бракує одного речення про них самих."
+          }
+        ],
+        "take": [
+          {
+            "fi": "Muistan, miten Daniel toi sinulle kuumaa teetä luokkaan, kun olit flunssassa.",
+            "uk": "Маленький спогад показує, що слова саме для них: «muistan, miten…»"
+          },
+          {
+            "fi": "Kerro nyt, miten se tapahtui!",
+            "uk": "Запрошення розповісти, а не допит"
+          },
+          {
+            "fi": "Toivon teille paljon naurua ja pitkää yhteistä elämää.",
+            "uk": "Побажання: «toivon teille» + що саме"
+          }
+        ]
+      },
+      "delayed_check": {
+        "task": {
+          "id": "yt-s-kihlaus-2",
+          "title_uk": "Сусід без свого собаки",
+          "parts": [
+            {
+              "fi": "Naapurisi Eeron vanha koira Töpö on kuollut."
+            },
+            {
+              "fi": "Tapaat Eeron pihalla."
+            },
+            {
+              "fi": "Kotona on nyt niin kovin hiljaista.",
+              "letter": true
+            },
+            {
+              "fi": "Lohduta häntä.",
+              "point_uk": "утіш його"
+            },
+            {
+              "fi": "Kerro jokin mukava muisto Töpöstä.",
+              "point_uk": "згадай щось приємне про Тьопьо"
+            },
+            {
+              "fi": "Ehdota jotain pientä, mitä voisitte tehdä yhdessä.",
+              "point_uk": "запропонуй невелику спільну справу"
+            }
+          ],
+          "to": {
+            "options_uk": [
+              "сусідові, бадьоро й коротко: візьмеш нового",
+              "ветеринарові, стримано, із запитанням",
+              "сусідові, тихо й сердечно, з увагою до його втрати"
+            ],
+            "answer": 2,
+            "why_uk": "Для Ееро це втрата друга. Поспішна порада про нового собаку зараз може поранити."
+          },
+          "words": [
+            {
+              "fi": "lohduttaa",
+              "uk": "втішати"
+            },
+            {
+              "fi": "muisto",
+              "uk": "спогад"
+            },
+            {
+              "fi": "iltalenkki",
+              "uk": "вечірня прогулянка"
+            }
+          ],
+          "model_fi": "Voi Eero, olen todella pahoillani. Töpö oli sinun kanssasi niin monta vuotta, että kodin täytyy tuntua tyhjältä. Me kaikki tässä talossa pidimme siitä. Muistan, miten se odotti portilla, kun tulin töistä. Kerran se varasti minulta hanskan ja oli siitä tosi ylpeä. Jos haluat, voidaan kävellä iltalenkki yhdessä. Sinun ei tarvitse puhua mitään, ellei huvita. Tulenko hakemaan sinut huomenna kuudelta?"
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-nabory",
+        "content_hash": "sha256:47e572c04ac5134ae26e1e8c38aad404e6ef7e45ae21797b5fc63d52cf0e7a39"
+      }
+    },
+    {
+      "id": "yt-s-savuton-vuosi",
+      "skill": "speaking",
+      "kind": "congratulate",
+      "level": "B1",
+      "place": "health",
+      "title_uk": "Привітати з важкою перемогою",
+      "task": {
+        "id": "yt-s-savuton-vuosi-1",
+        "title_uk": "Рік без цигарок",
+        "parts": [
+          {
+            "fi": "Serkkusi Jaana lopetti tupakoinnin tasan vuosi sitten."
+          },
+          {
+            "fi": "Soita hänelle tänään.",
+            "neutral": true
+          },
+          {
+            "fi": "Onnittele Jaanaa.",
+            "point_uk": "привітай Яану"
+          },
+          {
+            "fi": "Kerro, mikä hänessä on sinusta muuttunut vuoden aikana.",
+            "point_uk": "скажи, що в ній змінилося за цей рік"
+          },
+          {
+            "fi": "Kysy, mikä auttoi häntä vaikeina hetkinä.",
+            "point_uk": "запитай, що допомагало у важкі хвилини"
+          }
+        ],
+        "to": {
+          "options_uk": [
+            "двоюрідній сестрі, з гордістю й теплом",
+            "двоюрідній сестрі, з осудом: давно було пора",
+            "пацієнтам, офіційно й детально, про шкоду куріння"
+          ],
+          "answer": 0,
+          "why_uk": "Яана вже зробила важку справу. Зараз їй потрібне визнання, а не докори за минуле."
+        },
+        "words": [
+          {
+            "fi": "lopettaa tupakointi",
+            "uk": "кинути курити"
+          },
+          {
+            "fi": "tasan",
+            "uk": "рівно"
+          },
+          {
+            "fi": "yskiä",
+            "uk": "кашляти"
+          },
+          {
+            "fi": "tehdä mieli",
+            "uk": "дуже хотітися"
+          }
+        ],
+        "model_fi": "Moi Jaana! Muistatko, mikä päivä tänään on? Siitä on nyt tasan vuosi, kun poltit viimeisen tupakkasi. Paljon onnea, olen sinusta tosi ylpeä! Kesällä juoksit lasten kanssa rannalla etkä yskinyt kertaakaan. Ennen sinun piti levätä jo portaissa. Mikä sinua auttoi silloin, kun teki kovasti mieli tupakkaa? Kerro salaisuus minullekin, niin yritän vihdoin lopettaa karkin syömisen."
+      },
+      "compare": {
+        "weaker_fi": "Hei Jaana. Onneksi olkoon. Et ole polttanut vuoteen. Se on hyvä, koska tupakka on kallista ja vaarallista. Älä aloita enää. Hei hei.",
+        "reasons": [
+          {
+            "uk": "Не видно, з чим саме вітають",
+            "right": false,
+            "why_uk": "Видно: «Et ole polttanut vuoteen». Привід названо зрозуміло."
+          },
+          {
+            "uk": "Привітання перетворюється на лекцію",
+            "right": true,
+            "why_uk": "Що «tupakka on kallista ja vaarallista», Яана знає сама. А «älä aloita enää» звучить як недовіра."
+          },
+          {
+            "uk": "Немає нічого про саму Яану",
+            "right": true,
+            "why_uk": "Не сказано, що в ній змінилося, і не запитано, як їй це вдалося. А саме це показує справжню увагу."
+          },
+          {
+            "uk": "Згадувати про куріння в такій розмові нечемно",
+            "right": false,
+            "why_uk": "Рік без цигарок — це й є привід для дзвінка, тож згадати про нього природно."
+          }
+        ],
+        "take": [
+          {
+            "fi": "olen sinusta tosi ylpeä!",
+            "uk": "Тепле визнання: «olla ylpeä» + «jostakusta»"
+          },
+          {
+            "fi": "Kesällä juoksit lasten kanssa rannalla etkä yskinyt kertaakaan.",
+            "uk": "Зміна, яку справді було видно, замість загального «це добре»"
+          },
+          {
+            "fi": "Mikä sinua auttoi silloin, kun teki kovasti mieli tupakkaa?",
+            "uk": "Запитання, на яке людині приємно відповісти"
+          }
+        ]
+      },
+      "delayed_check": {
+        "task": {
+          "id": "yt-s-savuton-vuosi-2",
+          "title_uk": "Знову на роботі",
+          "parts": [
+            {
+              "fi": "Työkaverisi Olli oli pitkään sairauslomalla selkäleikkauksen takia."
+            },
+            {
+              "fi": "Tänään hän on ensimmäistä päivää taas töissä varastolla."
+            },
+            {
+              "fi": "Toivota hänet tervetulleeksi.",
+              "point_uk": "привітай його з поверненням"
+            },
+            {
+              "fi": "Sano, mitä teiltä puuttui ilman häntä.",
+              "point_uk": "скажи, чого вам без нього бракувало"
+            },
+            {
+              "fi": "Lupaa auttaa häntä jossakin asiassa.",
+              "point_uk": "пообіцяй у чомусь допомогти"
+            }
+          ],
+          "to": {
+            "options_uk": [
+              "колезі, співчутливо й без жартів: ти ще слабкий",
+              "колезі, радісно й без жалощів",
+              "керівникові складу, як звіт про ситуацію"
+            ],
+            "answer": 1,
+            "why_uk": "Оллі повернувся, і це радісний день. Жалість нагадуватиме йому про хворобу, а не про вас."
+          },
+          "words": [
+            {
+              "fi": "sairausloma",
+              "uk": "лікарняний"
+            },
+            {
+              "fi": "selkäleikkaus",
+              "uk": "операція на спині"
+            },
+            {
+              "fi": "varasto",
+              "uk": "склад"
+            }
+          ],
+          "model_fi": "No mutta, Olli! Tervetuloa takaisin! Hienoa nähdä sinut taas jaloillasi. Täällä on ollut ihan liian hiljaista, kun kukaan ei ole kertonut huonoja vitsejä. Eikä kukaan muu löydä ylähyllyltä mitään. Ota nyt alku rauhallisesti. Minä nostan painavat laatikot, sano vain, kun tarvitset apua. Lähdetkö kymmeneltä kahville? Kaikki haluavat kuulla, miten olet voinut."
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-nabory",
+        "content_hash": "sha256:02adc3055b92c4b08d8a50c479f8a1221c1831f3c7cd99f43406fc8bcdf9f538"
+      }
+    },
+    {
+      "id": "yt-s-ruokaa-roskiin",
+      "skill": "speaking",
+      "kind": "advise",
+      "level": "B1",
+      "place": "environment",
+      "title_uk": "Порадити, як менше викидати",
+      "task": {
+        "id": "yt-s-ruokaa-roskiin-1",
+        "title_uk": "Їжа йде у смітник",
+        "parts": [
+          {
+            "fi": "Ystäväsi Amelie soittaa ja pyytää sinulta neuvoa.",
+            "neutral": true
+          },
+          {
+            "fi": "Meiltä menee joka viikko hirveästi ruokaa roskiin.",
+            "letter": true
+          },
+          {
+            "fi": "Ostan maanantaina ruoat koko viikoksi, mutta emme ehdi syödä niitä.",
+            "letter": true
+          },
+          {
+            "fi": "Kysy, mitä heiltä jää eniten yli.",
+            "point_uk": "запитай, що найчастіше лишається"
+          },
+          {
+            "fi": "Anna kaksi neuvoa, jotka sopivat kiireiseen arkeen.",
+            "point_uk": "дай дві поради, реальні для зайнятих людей"
+          },
+          {
+            "fi": "Kerro, mitä itse teet ruoantähteistä.",
+            "point_uk": "розкажи, що ти робиш із залишками їжі"
+          }
+        ],
+        "to": {
+          "options_uk": [
+            "подрузі, з докором: інші голодують",
+            "читачам газети, з цифрами й закликом",
+            "подрузі, по-простому, з власного досвіду"
+          ],
+          "answer": 2,
+          "why_uk": "Амелі сама бачить проблему й просить поради. Докір їй ні до чого, а твій досвід стане в пригоді."
+        },
+        "words": [
+          {
+            "fi": "mennä roskiin",
+            "uk": "потрапляти в смітник"
+          },
+          {
+            "fi": "ruoantähteet",
+            "uk": "залишки їжі"
+          },
+          {
+            "fi": "arki",
+            "uk": "будні"
+          }
+        ],
+        "model_fi": "Tuttu juttu, meillä oli ennen ihan samanlaista. Mitä teiltä jää eniten yli, leipää vai vihanneksia? Kokeile käydä kaupassa kaksi kertaa viikossa, niin et osta liikaa kerralla. Ja katso aina jääkaappiin, ennen kuin kirjoitat ostoslistan. Minä teen perjantaisin keiton kaikesta, mitä viikolta on jäänyt. Meillä sitä sanotaan yllätyskeitoksi. Joka kerta se maistuu vähän erilaiselta, mutta mitään ei mene hukkaan."
+      },
+      "compare": {
+        "weaker_fi": "Se ei ole hyvä asia. Ruoka on kallista, ja monella ihmisellä ei ole ruokaa. Osta vähemmän. Syökää kaikki. Minä en heitä ruokaa pois.",
+        "reasons": [
+          {
+            "uk": "Амелі просить поради, а чує докір",
+            "right": true,
+            "why_uk": "«Se ei ole hyvä asia» вона знає й сама, тому й телефонує. Після докору охота радитися зникає."
+          },
+          {
+            "uk": "Дві поради — це замало",
+            "right": false,
+            "why_uk": "Просять саме дві. Біда не в кількості."
+          },
+          {
+            "uk": "Поради не кажуть, як це зробити",
+            "right": true,
+            "why_uk": "«Osta vähemmän» — це мета, а не порада. Як не купити зайвого, лишається загадкою."
+          },
+          {
+            "uk": "Треба пояснити, чому викидати їжу погано",
+            "right": false,
+            "why_uk": "Амелі це розуміє. До того ж про ціну й голод у відповіді вже сказано."
+          }
+        ],
+        "take": [
+          {
+            "fi": "Tuttu juttu, meillä oli ennen ihan samanlaista.",
+            "uk": "Знімає сором: так було не тільки в неї"
+          },
+          {
+            "fi": "Kokeile käydä kaupassa kaksi kertaa viikossa, niin et osta liikaa kerralla.",
+            "uk": "Порада + що вона дасть: «kokeile…, niin…»"
+          },
+          {
+            "fi": "Minä teen perjantaisin keiton kaikesta, mitä viikolta on jäänyt.",
+            "uk": "Власний приклад, який легко повторити"
+          }
+        ]
+      },
+      "delayed_check": {
+        "task": {
+          "id": "yt-s-ruokaa-roskiin-2",
+          "title_uk": "Обід у коробці",
+          "parts": [
+            {
+              "fi": "Työkaverisi Nina ostaa joka päivä lounaan kertakäyttörasiassa."
+            },
+            {
+              "fi": "Taas yksi rasia ja muovihaarukka roskiin.",
+              "letter": true
+            },
+            {
+              "fi": "Minua harmittaa, mutta en ehdi aamulla laittaa eväitä.",
+              "letter": true
+            },
+            {
+              "fi": "Neuvo, miten eväät voi tehdä helposti.",
+              "point_uk": "порадь, як легко готувати їжу з собою"
+            },
+            {
+              "fi": "Kerro, mitä hyötyä siitä on hänelle itselleen.",
+              "point_uk": "скажи, яка з цього користь їй самій"
+            },
+            {
+              "fi": "Ehdota jotain, mitä voisitte tehdä yhdessä.",
+              "point_uk": "запропонуй щось зробити разом"
+            }
+          ],
+          "to": {
+            "options_uk": [
+              "колезі, легко, без повчань",
+              "колезі, суворо, без жодних поступок",
+              "працівникам їдальні, як скаргу"
+            ],
+            "answer": 0,
+            "why_uk": "Ніні самій прикро через сміття, і вона говорить про це відкрито. Їй потрібна ідея, а не лекція."
+          },
+          "words": [
+            {
+              "fi": "eväät",
+              "uk": "їжа, яку беруть із собою"
+            },
+            {
+              "fi": "kertakäyttörasia",
+              "uk": "одноразова коробка для їжі"
+            },
+            {
+              "fi": "vuorotellen",
+              "uk": "по черзі"
+            }
+          ],
+          "model_fi": "Tuo on tuttua, minullakin on aamuisin aina kiire. Laita illalla vähän enemmän ruokaa ja pakkaa osa heti rasiaan. Aamulla otat sen vain jääkaapista mukaan. Säästät rahaa, eikä sinun tarvitse seistä jonossa puolta taukoa. Ja hei, tuodaanko ensi viikolla lounas vuorotellen toisillemme? Minä voin aloittaa maanantaina, teen linssikeittoa."
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-nabory",
+        "content_hash": "sha256:7a2b02dc6372b10fc507fc3eb5b27ceb34723cb6dfb2bbb0c60c0dfe3356e0c1"
+      }
+    },
+    {
+      "id": "yt-s-uudet-tuttavat",
+      "skill": "speaking",
+      "kind": "advise",
+      "level": "B1",
+      "place": "society",
+      "title_uk": "Порадити, як знайти знайомих",
+      "task": {
+        "id": "yt-s-uudet-tuttavat-1",
+        "title_uk": "Вечори на самоті",
+        "parts": [
+          {
+            "fi": "Ystäväsi Farid on muuttanut pieneen kaupunkiin, eikä hän tunne sieltä vielä ketään."
+          },
+          {
+            "fi": "Hän kuulostaa puhelimessa surulliselta."
+          },
+          {
+            "fi": "Istun kaikki illat yksin kotona.",
+            "letter": true
+          },
+          {
+            "fi": "Kysy, mitä hän tekisi mielellään iltaisin.",
+            "point_uk": "запитай, чим він охоче займався б увечері"
+          },
+          {
+            "fi": "Neuvo, missä hän voisi tavata ihmisiä.",
+            "point_uk": "порадь, де можна зустріти людей"
+          },
+          {
+            "fi": "Kerro, miten itse sait ensimmäiset tuttusi Suomessa.",
+            "point_uk": "розкажи, як у тебе з'явилися перші знайомі у Фінляндії"
+          }
+        ],
+        "to": {
+          "options_uk": [
+            "другові, коротко: потерпи, звикнеш",
+            "другові, підбадьорливо, з конкретними ідеями",
+            "мешканцям містечка, з проханням про увагу"
+          ],
+          "answer": 1,
+          "why_uk": "Фаріду самотньо. Підбадьорення допоможе лише тоді, коли в ньому є щось, що можна зробити вже цього тижня."
+        },
+        "words": [
+          {
+            "fi": "tuttu",
+            "uk": "знайомий"
+          },
+          {
+            "fi": "kansalaisopisto",
+            "uk": "заклад з курсами для дорослих"
+          },
+          {
+            "fi": "vähitellen",
+            "uk": "поступово"
+          }
+        ],
+        "model_fi": "Voi Farid, alku on usein vaikea. Mitä tekisit mieluiten iltaisin, pelaisitko vaikka jalkapalloa vai laittaisitko ruokaa? Katso, mitä kursseja kansalaisopistossa on. Siellä samat ihmiset tapaavat joka viikko, ja juttelu alkaa vähitellen itsestään. Kysy myös kirjastosta, onko siellä kielikahvilaa. Minä sain ensimmäiset tuttuni kuorosta, vaikka aluksi en uskaltanut sanoa kenellekään mitään. Ja tule viikonloppuna meille käymään!"
+      },
+      "compare": {
+        "weaker_fi": "Suomalaiset ovat sellaisia. Ei se ole sinun vikasi. Mitä sinä harrastat? Mene ulos ja puhu ihmisille. Minulla on täällä jo paljon ystäviä.",
+        "reasons": [
+          {
+            "uk": "Не запитано, що Фарід любить робити",
+            "right": false,
+            "why_uk": "Запитано: «Mitä sinä harrastat?». Шкода лише, що порада потім із цим не пов'язана."
+          },
+          {
+            "uk": "Порада не каже, куди саме піти",
+            "right": true,
+            "why_uk": "«Mene ulos ja puhu ihmisille» — якраз те, що Фаріду й не вдається. Йому потрібне місце, де розмова почнеться сама."
+          },
+          {
+            "uk": "Слова «Ei se ole sinun vikasi» тут зайві",
+            "right": false,
+            "why_uk": "Навпаки, вони втішають. Самотній людині легко подумати, що річ у ній."
+          },
+          {
+            "uk": "Власний досвід нічим не допомагає",
+            "right": true,
+            "why_uk": "«Minulla on täällä jo paljon ystäviä» звучить як похвальба. Просять розповісти, як вони з'явилися."
+          }
+        ],
+        "take": [
+          {
+            "fi": "Siellä samat ihmiset tapaavat joka viikko, ja juttelu alkaa vähitellen itsestään.",
+            "uk": "Пояснення, чому порада спрацює"
+          },
+          {
+            "fi": "Minä sain ensimmäiset tuttuni kuorosta, vaikka aluksi en uskaltanut sanoa kenellekään mitään.",
+            "uk": "Власна історія, у якій спершу теж було важко"
+          },
+          {
+            "fi": "Ja tule viikonloppuna meille käymään!",
+            "uk": "Не лише порада, а й запрошення"
+          }
+        ]
+      },
+      "delayed_check": {
+        "task": {
+          "id": "yt-s-uudet-tuttavat-2",
+          "title_uk": "Дзвінок з газети",
+          "parts": [
+            {
+              "fi": "Paikallislehti haluaa haastatella tuttavaasi Irinaa hänen uudesta ompelimostaan."
+            },
+            {
+              "fi": "Irina kysyy, mitä sinä tekisit.",
+              "neutral": true
+            },
+            {
+              "fi": "En tiedä, suostunko.",
+              "letter": true
+            },
+            {
+              "fi": "Entä jos sanon jotain väärin ja koko kaupunki lukee sen?",
+              "point_uk": "розвій її страх сказати щось не так",
+              "letter": true
+            },
+            {
+              "fi": "Neuvo, mitä toimittajalta kannattaa kysyä etukäteen.",
+              "point_uk": "порадь, про що заздалегідь запитати журналіста"
+            },
+            {
+              "fi": "Sano, mitä hyvää jutusta voisi seurata.",
+              "point_uk": "скажи, що доброго може дати стаття"
+            }
+          ],
+          "to": {
+            "options_uk": [
+              "журналістові, офіційно, з умовами інтерв'ю",
+              "знайомій, захоплено й наполегливо: погоджуйся",
+              "знайомій, спокійно й практично"
+            ],
+            "answer": 2,
+            "why_uk": "Ірина вагається й питає твоєї думки. Спокійні практичні поради допоможуть їй вирішити самій."
+          },
+          "words": [
+            {
+              "fi": "haastatella",
+              "uk": "брати інтерв'ю"
+            },
+            {
+              "fi": "suostua",
+              "uk": "погоджуватися"
+            },
+            {
+              "fi": "toimittaja",
+              "uk": "журналіст"
+            },
+            {
+              "fi": "ompelimo",
+              "uk": "швейна майстерня"
+            }
+          ],
+          "model_fi": "Ymmärrän, että epäröit. Minä ehkä suostuisin, mutta sinä päätät. Kysy toimittajalta ensin, mistä aiheista hän haluaa puhua. Pyydä myös, että saat lukea omat sanasi, ennen kuin juttu ilmestyy. Jos jokin on silloin väärin, sen ehtii vielä korjata. Lukijoita kiinnostaa sinun työsi eikä se, meneekö jokin pääte väärin. Ja ajattele, moni ei edes tiedä sinun ompelimostasi. Jutun ansiosta voisit saada paljon uusia asiakkaita."
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-nabory",
+        "content_hash": "sha256:de2ee5db3ff79606b4e938f43205e72b54cfafe65b697f15f856a476bd585dad"
+      }
+    },
+    {
       "id": "yt-s-yoajo",
       "skill": "speaking",
       "kind": "persuade",

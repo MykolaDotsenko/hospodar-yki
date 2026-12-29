@@ -371,6 +371,7 @@ export class FinnishLexicon {
   /** The forms of a word for one tag: inflect("uusi", "sg.ine") → ["uudessa"]. */
   inflect(lemma: string, tag: string, cls?: WordClass): string[] {
     const own = PRONOUNS[lemma] ?? NUMERALS[lemma];
+    if (NUMERALS[lemma] && cls !== "noun") { const f = NUMERALS[lemma]!.filter(r => r[0] === tag).flatMap(r => r[1].split(" ")); if (f.length) return f; }          // kuusi: six before the spruce, kahdeksan: kahdeksaan
     if (own && !this.types.get(lemma)?.some(([t]) => t > 0 && t < 79)) return own.filter(r => r[0] === tag).flatMap(r => r[1].split(" "));
     const out: string[] = [];
     for (const e of this.entries(lemma)) {

@@ -25747,6 +25747,129 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-29-nabory",
+      "checked_at": "2026-12-29",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-29",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-29-nabory.md",
+      "not_checked_uk": "Редактор не користувався словником і програмою розбору форм. Озвучені відповіді ніхто не слухав на слух: їх слухав лише розпізнавач мовлення.",
+      "files": [
+        "learning/exercises/b1/exam-prep/several-texts-v1.json",
+        "learning/exercises/b1/exam-prep/writing-tasks-v1.json",
+        "learning/exercises/b1/exam-prep/speaking-tasks-v1.json",
+        "learning/exercises/b1/high-yield/text-check-notes-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/exam-prep/several-texts-v1.json",
+          "id": "kt-seitseman"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/several-texts-v1.json",
+          "id": "kt-kahdeksan"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/several-texts-v1.json",
+          "id": "kt-yhdeksan"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/several-texts-v1.json",
+          "id": "kt-kymmenen"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/several-texts-v1.json",
+          "id": "kt-yksitoista"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/several-texts-v1.json",
+          "id": "kt-kaksitoista"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/writing-tasks-v1.json",
+          "id": "yt-w-vaateostokset"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/writing-tasks-v1.json",
+          "id": "yt-w-asukastoimikunta"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/writing-tasks-v1.json",
+          "id": "yt-w-kahvi-kaatui"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/writing-tasks-v1.json",
+          "id": "yt-w-kaverin-kodissa"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/writing-tasks-v1.json",
+          "id": "yt-w-autopaikka"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/writing-tasks-v1.json",
+          "id": "yt-w-kiitos-mutta-ei"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/writing-tasks-v1.json",
+          "id": "yt-w-pihan-kamerat"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/writing-tasks-v1.json",
+          "id": "yt-w-tekstitys"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/speaking-tasks-v1.json",
+          "id": "yt-s-ooppera"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/speaking-tasks-v1.json",
+          "id": "yt-s-kuulotesti"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/speaking-tasks-v1.json",
+          "id": "yt-s-ratissa"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/speaking-tasks-v1.json",
+          "id": "yt-s-keilailta"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/speaking-tasks-v1.json",
+          "id": "yt-s-kihlaus"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/speaking-tasks-v1.json",
+          "id": "yt-s-savuton-vuosi"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/speaking-tasks-v1.json",
+          "id": "yt-s-ruokaa-roskiin"
+        },
+        {
+          "file": "learning/exercises/b1/exam-prep/speaking-tasks-v1.json",
+          "id": "yt-s-uudet-tuttavat"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-duration"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-word-choice"
+        },
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-set-phrase"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

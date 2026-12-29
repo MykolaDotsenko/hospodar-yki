@@ -11,4 +11,4 @@ const byRule = new Map(notes.map(n => [n.rule, n]));
 for (const r of CHECK_RULES) if (!byRule.has(r)) throw new Error(`text-check-notes-v1.json has no card for «${r}»`);
 export const noteFor = (rule: CheckRule): TextCheckNote => byRule.get(rule)!;
 /** Where the word lists come from (their licences ask for it to be said). */
-export const CHECK_SOURCES_UK = `Розбір працює на цьому пристрої й нічого не надсилає. У текстах, яких його правила не бачили, він знаходив приблизно половину помилок; зайвою була одна позначка із 72. Списки слів: ${classes.sources.map(s => `${s.title} — ${s.author}, ${s.license}`).join("; ")}.`;
+export const CHECK_SOURCES_UK = `Розбір працює на цьому пристрої й нічого не надсилає. У текстах, яких його правила не бачили, він знаходив приблизно дві помилки з п'яти, тож місця без позначок теж варто перечитати. Зрідка він позначає й те, що правильно. Списки слів: ${classes.sources.map(s => `${s.title} — ${s.author}, ${s.license}`).join("; ")}.`;

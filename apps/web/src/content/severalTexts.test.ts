@@ -15,13 +15,16 @@ const line = (t: PackText) => ` ${words(longText(t)).join(" ")} `;
 const DAYS = ["su", "ma", "ti", "ke", "to", "pe", "la"], LONG_DAYS = ["sunnuntai", "maanantai", "tiistai", "keskiviikko", "torstai", "perjantai", "lauantai"];
 
 describe("«Кілька текстів разом» in the app (yki-constructive-alignment, unseen-diagnostics; QL-07)", () => {
-  it("six proofread sets, twelve packs, 36 different texts of three genres each and 144 questions of three kinds", () => {
-    expect(packSets.length).toBe(packsAll.length); expect(packsAll).toHaveLength(6);
+  it("twelve proofread sets, 24 packs, 72 different texts of three genres each and 288 questions of three kinds: ten at B1, two longer ones at B2.1", () => {
+    expect(packSets.length).toBe(packsAll.length); expect(packsAll).toHaveLength(12); expect(packsAll.map(s => s.level)).toEqual([...Array(10).fill("B1"), "B2.1", "B2.1"]);
     for (const p of packs) expect(packProblems(p), p.id).toEqual([]);
     for (const s of packSets) expect(showsDraft(s.id), s.id).toBe(false);
-    expect(new Set(texts.map(t => t.title_fi)).size).toBe(36);
-    for (const p of packs) { expect(packWords(p), p.id).toBeGreaterThanOrEqual(280); expect(packWords(p), p.id).toBeLessThanOrEqual(400); }
-    for (const t of texts) { expect(t.word_count, t.id).toBeGreaterThanOrEqual(75); expect(t.word_count, t.id).toBeLessThanOrEqual(160); }
+    expect(new Set(texts.map(t => t.title_fi)).size).toBe(72);
+    for (const s of packsAll) for (const p of both(s)) {
+      const [min, max, short, long] = s.level === "B1" ? [280, 400, 75, 160] : [360, 480, 95, 190];
+      expect(packWords(p), p.id).toBeGreaterThanOrEqual(min!); expect(packWords(p), p.id).toBeLessThanOrEqual(max!);
+      for (const t of p.texts) { expect(t.word_count, t.id).toBeGreaterThanOrEqual(short!); expect(t.word_count, t.id).toBeLessThanOrEqual(long!); }
+    }
     const order = (p: TextPack) => p.texts.map(t => t.questions.map(q => q.type).join()).join("|");
     expect(new Set(packs.map(p => p.texts.findIndex(t => t.questions[0]!.type === "true_false"))), "the text with statements stands first, second and third").toEqual(new Set([0, 1, 2]));
     for (const s of packsAll) expect(order(s.pack), `${s.id}: a week later the kinds of questions stand in another order`).not.toBe(order(s.delayed_check.pack));

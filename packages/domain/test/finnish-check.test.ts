@@ -7,6 +7,8 @@ vi.setConfig({ testTimeout: 60_000 });                                          
 const read = (p: string) => JSON.parse(readFileSync(new URL(`../../../${p}`, import.meta.url), "utf8"));
 const lex = new FinnishLexicon({ ...read("knowledge/dictionaries/fi/word-classes-v1.json"), words: read("knowledge/dictionaries/fi/inflection-types-v1.json").words });
 const set: { wrong: { set: number; id: string; text: string; right: string }[]; ok: { id: string; text: string }[]; texts: { wrong: { id: string; text: string; edits: { wrong: string; right: string }[] }[]; ok: { id: string; text: string }[] } } = JSON.parse(readFileSync(new URL("./fixtures/learner-errors-v1.json", import.meta.url), "utf8"));
+const more: { sets: Record<string, typeof set.texts> } = JSON.parse(readFileSync(new URL("./fixtures/learner-texts-v2.json", import.meta.url), "utf8"));
+const same = (s: string) => s.toLowerCase().replace(/\s+/g, " ").replace(/[.!?]+$/, "");
 const notes: TextCheckNote[] = read("learning/exercises/b1/high-yield/text-check-notes-v1.json").items;
 const seen = new Map<string, CheckFinding[]>();                                        // the same sentence is read once
 const sure = (t: string) => { let f = seen.get(t); if (!f) seen.set(t, f = checkFinnish(t, lex).filter(x => x.sure)); return f; };
@@ -36,6 +38,20 @@ describe("«Розбір тексту»: rules on the device, no network, no gra
     expect(set.texts.ok.length).toBe(30);
     expect(set.texts.ok.flatMap(x => sure(x.text).filter(f => f.layer !== "tone").map(f => `${x.id} ${f.rule}: ${f.fragment} → ${f.fix}`))).toEqual([]);
   });
+  /* shares of sets that were read while the rules were written; on texts nobody had read it was 40–42 % (first_run in the fixture) */
+  it.each([["a", 384, 0.7, 0.62], ["b", 335, 0.5, 0.43], ["c", 319, 0.51, 0.44], ["d", 397, 0.61, 0.53]] as const)("whole learner texts, set %s: %i places, at least the measured share is found and corrected", (name, places, share, exact) => {
+    const { wrong, ok } = more.sets[name]!; let n = 0, found = 0, fixed = 0, elsewhere = 0;
+    for (const x of wrong) {
+      const f = sure(x.text), at = x.edits.map(e => { const a = x.text.indexOf(e.wrong); return [a, a + e.wrong.length, e.right] as const; });
+      n += at.length;
+      for (const [a, b, right] of at) { const here = f.filter(y => y.start < b && y.end > a); if (here.length) found++; if (here.length && same(correctedText(x.text, here)) === same(x.text.slice(0, a) + right + x.text.slice(b))) fixed++; }
+      elsewhere += f.filter(y => y.layer !== "tone" && !at.some(([a, b]) => y.start < b && y.end > a)).length;
+    }
+    expect(n).toBe(places); expect(found / n).toBeGreaterThanOrEqual(share); expect(fixed / n).toBeGreaterThanOrEqual(exact);
+    expect(elsewhere).toBeLessThanOrEqual(2);
+    expect(ok).toHaveLength(25);
+    expect(ok.flatMap(x => sure(x.text).filter(f => f.layer !== "tone")).length).toBeLessThanOrEqual(1);
+  });
   const ONE: [CheckRule, string, string][] = [
     ["word-spelling", "Tämä on hyvä ravintlola.", "Tämä on hyvä ravintola."],
     ["age", "Minulla on 35 vuotta.", "Minä olen 35 vuotta vanha."],
@@ -50,6 +66,26 @@ describe("«Розбір тексту»: rules on the device, no network, no gra
     ["government", "Olen kiinnostunut suomen kieli.", "Olen kiinnostunut suomen kielestä."],
     ["when", "Tulen maanantai töihin.", "Tulen maanantaina töihin."],
     ["government", "Tutustuin naapurin poika.", "Tutustuin naapurin poikaan."],
+    ["government", "Kysyn sinua.", "Kysyn sinulta."],
+    ["set-phrase", "Olen eri mieli.", "Olen eri mieltä."],
+    ["quantity", "Varastossa on monta vanhoja pyöriä.", "Varastossa on monta vanhaa pyörää."],
+    ["agree", "Moni siilejä nukkuu.", "Moni siili nukkuu."],
+    ["person", "Perhe syövät ilman minua.", "Perhe syö ilman minua."],
+    ["negation", "Älkää myöskään jättää kuppeja pöydälle.", "Älkää myöskään jättäkö kuppeja pöydälle."],
+    ["object", "Häkki ei tarvitse siivota.", "Häkkiä ei tarvitse siivota."],
+    ["none", "Kotona ei ole kukaan.", "Kotona ei ole ketään."],
+    ["word-choice", "Sivu ei avaa.", "Sivu ei avaudu."],
+    ["passive", "Koulutus järjestää 4. huhtikuuta.", "Koulutus järjestetään 4. huhtikuuta."],
+    ["duration", "Lähdemme viikolle Tallinnaan.", "Lähdemme viikoksi Tallinnaan."],
+    ["when", "Kissa herää vasta iltana.", "Kissa herää vasta illalla."],
+    ["possessive", "Haen ne mielellään.", "Haen ne mielelläni."],
+    ["copula", "Valot olleet rikki.", "Valot ovat olleet rikki."],
+    ["where", "Putosin tuolista.", "Putosin tuolilta."],
+    ["where-to", "Lapset olivat jo menneet kotona.", "Lapset olivat jo menneet kotiin."],
+    ["infinitive", "Kehotan teitä tarkistaa laskun.", "Kehotan teitä tarkistamaan laskun."],
+    ["predicate", "Reppu on iso ja painavaa.", "Reppu on iso ja painava."],
+    ["more", "Tämä on halvin kuin tuo.", "Tämä on halvempi kuin tuo."],
+    ["adposition", "Olen täällä kahdeksan asti.", "Olen täällä kahdeksaan asti."],
   ];
   it.each(ONE)("%s: %s", (rule, wrong, right) => {
     const f = sure(wrong);
@@ -62,6 +98,11 @@ describe("«Розбір тексту»: rules on the device, no network, no gra
       "Jos et ymmärrä jotain, pyydä apua.", "Museossa oppii helposti, koska asiat näkee itse.", "Menemme syyslomalla Lahteen avajaisviikoksi.",
       "Hotellin voin varata minä vielä tänään.", "Nyt se hetki sitten tulee.", "Mene sinä rauhassa, äläkä jätä mitään väliin.", "En usko, että teit sen tahallasi.", "Kävelimme vanhassakaupungissa.", "Tammikuu on kylmempi kuin lokakuu."]) expect(checkFinnish(ok, lex).map(f => `${f.rule}: ${f.fragment}`), ok).toEqual([]);
     for (const [wrong, rule] of [["Olen täällä jo syyskuu.", "month"], ["Kävin kaupassa ennen työn.", "before"], ["En ymmärrä jotain.", "any"], ["Lapset tekee itse ruokaa.", "person"], ["Voitko auttaa minä?", "government"], ["Muutan tänne kaksi vuotta sitten.", "tense"], ["Älkää ota sitä, äläkä otat tätä.", "negation"]] as const) expect(sure(wrong).map(f => f.rule), wrong).toContain(rule);
+  });
+  it("right sentences that look like the mistakes of the wider rules", () => {
+    for (const ok of ["Menen työhön joka aamu sopisiko perjantai", "Kuuntelen aamun uutiset.", "Kaikki, minkä näimme matkalla, oli uutta.", "En anna sen pilata iltaa.", "Joku mies kysyy sinua.", "Vuokrasin pöydän numero 57.", "Kola ja kaksi lapiota ovat oven takana.", "Odotan puoli tuntia.", "Säännöt pitää lukea.", "Hän voitti kilpailun, mikä on hienoa.", "Ovi ei avaa itseään.", "Minusta tuli opettaja.", "Lähden viikoksi ja palaan sunnuntai-iltana.", "Ryhmä ja opettaja syövät yhdessä.", "Osallistun kurssille.", "Ilmoittaudun verkossa.", "Portaat on juuri maalattu, ja maali on vielä märkää."])
+      expect(sure(ok).filter(f => f.layer !== "tone").map(f => `${ok} ${f.rule}: ${f.fragment} → ${f.fix}`)).toEqual([]);
+    expect(() => checkFinnish("Kaupassa on niin, lähellä", lex)).not.toThrow();      // a rule once looked past the last word
   });
   it("a day that is itself the matter, and a stretch of time, are left as they are", () => {
     for (const x of ["Sopisiko perjantai?", "Käykö sinulle maanantai?", "Mä menen töihin joka aamu, sopisiko perjantai", "Odotan hetken, että hän tulee.", "Ilmoittaudu viimeistään viikkoa ennen kurssia.", "Menen perjantai-iltana ravintolaan."])

@@ -1968,6 +1968,1340 @@
       }
     },
     {
+      "id": "yt-w-vaateostokset",
+      "skill": "writing",
+      "kind": "reply",
+      "level": "B1",
+      "place": "environment",
+      "title_uk": "Відповідь на лист: рік без нового одягу",
+      "task": {
+        "id": "yt-w-vaateostokset-1",
+        "title_uk": "Лист від Гейді",
+        "parts": [
+          {
+            "fi": "Et ole ostanut vuoteen uusia vaatteita, ja ystäväsi Heidi on kirjoittanut sinulle siitä."
+          },
+          {
+            "fi": "Vastaa hänelle.",
+            "neutral": true
+          },
+          {
+            "fi": "Kerro myös, mikä vuoden aikana on ollut vaikeinta.",
+            "point_uk": "розкажи, що за цей рік було найважче"
+          },
+          {
+            "fi": "Moi! Elina kertoi, että et osta enää uusia vaatteita.",
+            "letter": true
+          },
+          {
+            "fi": "Miksi päätit tehdä niin?",
+            "point_uk": "поясни, чому ти більше не купуєш нового одягу",
+            "letter": true
+          },
+          {
+            "fi": "Minun kaappini ovat ihan täynnä, mutta ostan silti jatkuvasti jotain alennuksesta.",
+            "letter": true
+          },
+          {
+            "fi": "Haluaisin muuttaa tapojani. Mistä minun kannattaisi aloittaa?",
+            "point_uk": "порадь, з чого почати",
+            "letter": true
+          },
+          {
+            "fi": "Terveisin Heidi",
+            "letter": true
+          }
+        ],
+        "to": {
+          "options_uk": [
+            "покупцям магазину, жваво й яскраво",
+            "другові, тепло й просто",
+            "до редакції журналу, офіційно"
+          ],
+          "answer": 1,
+          "why_uk": "Ви з Гейді друзі, і лист починається з «moi». Відповідай так само просто й по-дружньому."
+        },
+        "words": [
+          {
+            "fi": "alennus",
+            "uk": "знижка"
+          },
+          {
+            "fi": "tapa",
+            "uk": "звичка"
+          },
+          {
+            "fi": "käydä läpi",
+            "uk": "перебрати, переглянути"
+          }
+        ],
+        "model_fi": "Moi Heidi!\n\nKiva, että kirjoitit! Päätin tehdä niin, kun muutimme viime talvena. Löysin silloin kaapista kymmenen paitaa, joita en ollut käyttänyt kertaakaan. Se tuntui minusta tuhlaukselta.\n\nVaikeinta on ollut ennen juhlia, koska silloin tekee aina mieli ostaa jotain uutta. Keväällä lainasin siskoltani mekon häihin, ja se sopi oikein hyvin.\n\nKäy ensin läpi omat kaappisi. Löydät varmasti vaatteita, jotka olet unohtanut. Kokeile sitten yhtä kuukautta ilman ostoksia.\n\nTerveisin\nIryna"
+      },
+      "compare": {
+        "weaker_fi": "Moi Heidi!\n\nOn totta, että en osta uusia vaatteita. Aloitin tämän, koska haluan säästää luontoa. Välillä se on ollut vaikeaa. Sinäkin voit yrittää. Kyllä se onnistuu!\n\nTerveisin\nIryna",
+        "reasons": [
+          {
+            "uk": "Немає поради, з чого Гейді почати",
+            "right": true,
+            "why_uk": "Гейді прямо питає, з чого почати. «Kyllä se onnistuu!» підбадьорює, але не радить нічого конкретного."
+          },
+          {
+            "uk": "Не сказано, чому Ірина не купує нового",
+            "right": false,
+            "why_uk": "Причину названо: «koska haluan säästää luontoa». Бракує іншого."
+          },
+          {
+            "uk": "Не видно, що саме було важко",
+            "right": true,
+            "why_uk": "«Välillä se on ollut vaikeaa» — лише натяк. Завдання питає, що було найважче, тож потрібен хоча б один випадок."
+          },
+          {
+            "uk": "Лист другові треба починати з «Hyvä Heidi»",
+            "right": false,
+            "why_uk": "«Moi Heidi!» тут якраз доречно: так вітається й сама Гейді."
+          }
+        ],
+        "take": [
+          {
+            "fi": "Vaikeinta on ollut ennen juhlia, koska silloin tekee aina mieli ostaa jotain uutta.",
+            "uk": "Називає найважче й відразу пояснює: «vaikeinta on ollut…, koska…»"
+          },
+          {
+            "fi": "Käy ensin läpi omat kaappisi.",
+            "uk": "Проста порада, з якої можна почати вже сьогодні"
+          },
+          {
+            "fi": "Kokeile sitten yhtä kuukautta ilman ostoksia.",
+            "uk": "Другий крок: «ensin… sitten…» робить пораду зрозумілою"
+          }
+        ]
+      },
+      "delayed_check": {
+        "task": {
+          "id": "yt-w-vaateostokset-2",
+          "title_uk": "Лист від Яркко",
+          "parts": [
+            {
+              "fi": "Ystäväsi Jarkko on kuullut parvekkeesi kompostista ja kirjoittanut sinulle."
+            },
+            {
+              "fi": "Kirjoita hänelle vastaus.",
+              "neutral": true
+            },
+            {
+              "fi": "Kehu lopuksi jotain, mitä hän itse on tehnyt luonnon hyväksi.",
+              "point_uk": "наприкінці похвали Яркко за вчинок на користь природи"
+            },
+            {
+              "fi": "Hei! Onko sinulla tosiaan komposti parvekkeella?",
+              "letter": true
+            },
+            {
+              "fi": "Eivätkö naapurit valita hajusta?",
+              "point_uk": "напиши, чи скаржаться сусіди на запах",
+              "letter": true
+            },
+            {
+              "fi": "Ja mihin sinä käytät kaiken sen mullan?",
+              "point_uk": "розкажи, куди йде готова земля",
+              "letter": true
+            },
+            {
+              "fi": "Minä myin keväällä autoni ja pyöräilen nyt töihin, mutta ruokajätteille en ole keksinyt mitään.",
+              "letter": true
+            },
+            {
+              "fi": "Jarkko",
+              "letter": true
+            }
+          ],
+          "to": {
+            "options_uk": [
+              "сусідам по будинку, коротко й сухо",
+              "міській службі довкілля, ввічливо",
+              "другові, легко й по-приятельськи"
+            ],
+            "answer": 2,
+            "why_uk": "Ви з Яркко друзі, і лист короткий та невимушений. Відповідь може бути такою самою."
+          },
+          "words": [
+            {
+              "fi": "komposti",
+              "uk": "компост, ящик для компосту"
+            },
+            {
+              "fi": "multa",
+              "uk": "земля, ґрунт"
+            },
+            {
+              "fi": "kehua",
+              "uk": "хвалити"
+            }
+          ],
+          "model_fi": "Hei Jarkko!\n\nKyllä vain! Panen parvekkeen kompostiin kahvinporot ja vihannesten kuoret. Naapurit eivät ole valittaneet, koska laatikossa on tiivis kansi eikä haju pääse ulos. Kysyin asiasta kerran alakerran rouvalta, eikä hän ollut huomannut mitään.\n\nMullan käytän tomaatteihin ja yrtteihin. Viime kesänä basilikaa tuli niin paljon, että annoin sitä naapureillekin.\n\nHienoa, että myit auton ja pyöräilet töihin! Minä en ole vielä uskaltanut, koska matkalla on paljon liikennettä.\n\nTerveisin\nMykola"
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-nabory",
+        "content_hash": "sha256:876c213e9aa81aef9827da576b68f16e072648dd6bac05119c347c24381df479"
+      }
+    },
+    {
+      "id": "yt-w-asukastoimikunta",
+      "skill": "writing",
+      "kind": "reply",
+      "level": "B1",
+      "place": "society",
+      "title_uk": "Відповідь на лист про раду мешканців",
+      "task": {
+        "id": "yt-w-asukastoimikunta-1",
+        "title_uk": "Лист від Єнні",
+        "parts": [
+          {
+            "fi": "Olet ollut vuoden talosi asukastoimikunnassa. Ystäväsi Jenni on kirjoittanut sinulle."
+          },
+          {
+            "fi": "Vastaa hänelle.",
+            "neutral": true
+          },
+          {
+            "fi": "Moi! Meidänkin vuokrataloomme etsitään ihmisiä asukastoimikuntaan.",
+            "letter": true
+          },
+          {
+            "fi": "Mitä te siellä oikein teette?",
+            "point_uk": "розкажи, що робить рада мешканців",
+            "letter": true
+          },
+          {
+            "fi": "Meneekö siihen paljon aikaa?",
+            "point_uk": "напиши, скільки часу це забирає",
+            "letter": true
+          },
+          {
+            "fi": "Minua vähän jännittää, koska en ole koskaan ollut missään kokouksessa.",
+            "letter": true
+          },
+          {
+            "fi": "Sopisinko minä mielestäsi sellaiseen?",
+            "point_uk": "скажи, чи підійде це Єнні",
+            "letter": true
+          },
+          {
+            "fi": "Terveisin Jenni",
+            "letter": true
+          }
+        ],
+        "to": {
+          "options_uk": [
+            "другові, підбадьорливо й просто",
+            "власникові будинку, офіційно",
+            "усім мешканцям, коротко й сухо"
+          ],
+          "answer": 0,
+          "why_uk": "Ви з Єнні друзі, а нова справа трохи лякає. Тут потрібні зрозумілі відповіді й тепле слово."
+        },
+        "words": [
+          {
+            "fi": "asukastoimikunta",
+            "uk": "рада мешканців орендного будинку"
+          },
+          {
+            "fi": "kokous",
+            "uk": "збори, засідання"
+          },
+          {
+            "fi": "sopia johonkin",
+            "uk": "підходити для чогось"
+          }
+        ],
+        "model_fi": "Moi Jenni!\n\nHyvä, että kysyit! Me hoidamme talon yhteisiä asioita. Sovimme esimerkiksi pesutuvan säännöistä ja järjestämme pihajuhlan. Viime keväänä saimme pihalle uudet penkit.\n\nAikaa ei mene paljon. Kokous on kerran kahdessa kuussa, ja se kestää noin tunnin.\n\nSinä sopisit siihen oikein hyvin! Osaat kuunnella ihmisiä ja tunnet jo puolet naapureistasi. Kenenkään ei ole pakko pitää puheita. Minäkin vain kuuntelin koko ensimmäisen illan.\n\nTerveisin\nRoman"
+      },
+      "compare": {
+        "weaker_fi": "Moi!\n\nAsukastoimikunta on tosi hyvä asia. Siellä on mukavia ihmisiä, ja kahviakin saa. Kokous on kerran kahdessa kuussa ja kestää tunnin. Mene mukaan!\n\nTerveisin\nRoman",
+        "reasons": [
+          {
+            "uk": "Не сказано, скільки часу це забирає",
+            "right": false,
+            "why_uk": "Це якраз є: «Kokous on kerran kahdessa kuussa ja kestää tunnin»."
+          },
+          {
+            "uk": "Незрозуміло, що рада мешканців узагалі робить",
+            "right": true,
+            "why_uk": "Єнні питає саме про це. Люди й кава — приємно, але жодної справи не названо."
+          },
+          {
+            "uk": "Немає відповіді, чи підійде це Єнні",
+            "right": true,
+            "why_uk": "У листі є сумнів і хвилювання, а «Mene mukaan!» їх не помічає. Потрібне хоча б одне «чому»."
+          },
+          {
+            "uk": "Треба було назвати імена всіх членів ради",
+            "right": false,
+            "why_uk": "Про імена Єнні не питає. Незнайомі імена тут нічого не скажуть."
+          }
+        ],
+        "take": [
+          {
+            "fi": "Sovimme esimerkiksi pesutuvan säännöistä ja järjestämme pihajuhlan.",
+            "uk": "Дві конкретні справи замість загальних слів"
+          },
+          {
+            "fi": "Kokous on kerran kahdessa kuussa, ja se kestää noin tunnin.",
+            "uk": "Точна відповідь про час: як часто і як довго"
+          },
+          {
+            "fi": "Osaat kuunnella ihmisiä ja tunnet jo puolet naapureistasi.",
+            "uk": "Пояснює, чому Єнні підходить: названо дві конкретні речі"
+          }
+        ]
+      },
+      "delayed_check": {
+        "task": {
+          "id": "yt-w-asukastoimikunta-2",
+          "title_uk": "Лист від Томмі",
+          "parts": [
+            {
+              "fi": "Olet mukana vapaaehtoisessa palokunnassa. Entinen työkaverisi Tommi on kirjoittanut sinulle."
+            },
+            {
+              "fi": "Vastaa hänen viestiinsä.",
+              "neutral": true
+            },
+            {
+              "fi": "Terve! Näin lehdessä kuvan palokunnan harjoituksista, ja sinä seisoit siinä kypärä päässä!",
+              "letter": true
+            },
+            {
+              "fi": "Miten sinä päädyit sinne?",
+              "point_uk": "розкажи, як тебе туди занесло",
+              "letter": true
+            },
+            {
+              "fi": "Mitä harjoituksissa tehdään?",
+              "point_uk": "опиши, що роблять на тренуваннях",
+              "letter": true
+            },
+            {
+              "fi": "Minä vain istun illat sohvalla ja kaipaan tekemistä.",
+              "letter": true
+            },
+            {
+              "fi": "Voisinko tulla joskus katsomaan?",
+              "point_uk": "дай відповідь, чи можна Томмі прийти подивитися",
+              "letter": true
+            },
+            {
+              "fi": "Tommi",
+              "letter": true
+            }
+          ],
+          "to": {
+            "options_uk": [
+              "командирові пожежників, офіційно",
+              "колишньому колезі, по-дружньому",
+              "читачам газети, гучно й урочисто"
+            ],
+            "answer": 1,
+            "why_uk": "Ви з Томмі колись працювали разом, і лист починається з «terve». Підійде жвава дружня відповідь."
+          },
+          "words": [
+            {
+              "fi": "vapaaehtoinen palokunta",
+              "uk": "добровільна пожежна дружина"
+            },
+            {
+              "fi": "harjoitukset",
+              "uk": "тренування, навчання"
+            },
+            {
+              "fi": "päätyä",
+              "uk": "опинитися десь, потрапити"
+            }
+          ],
+          "model_fi": "Terve Tommi!\n\nHauska kuulla, että huomasit kuvan! Naapurini on ollut palokunnassa kymmenen vuotta, ja hän pyysi minut syksyllä mukaan. Pelkäsin ensin, että suomeni ei riitä, mutta siellä kaikki auttavat toisiaan.\n\nHarjoittelemme joka maanantai. Viimeksi opettelimme käyttämään paloletkua. Joskus vain pesemme paloauton ja tarkistamme varusteet.\n\nTotta kai voit tulla katsomaan! Kysyin jo ryhmän vetäjältä, ja ensi maanantai kello 18 sopii hyvin. Tavataanko paloaseman ovella?\n\nTerveisin\nIhor"
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-nabory",
+        "content_hash": "sha256:fc5ae5fd506ba3547626d3b043da18b70759927e97df2304e4e898a1dec94b8e"
+      }
+    },
+    {
+      "id": "yt-w-kahvi-kaatui",
+      "skill": "writing",
+      "kind": "message",
+      "level": "B1",
+      "place": "work",
+      "title_uk": "Повідомлення колезі: кава на клавіатурі",
+      "task": {
+        "id": "yt-w-kahvi-kaatui-1",
+        "title_uk": "Кава на клавіатурі",
+        "parts": [
+          {
+            "fi": "Kaadoit äsken kahvia työkaverisi Outin näppäimistölle, ja näppäimistö lakkasi toimimasta. Outi tulee töihin vasta huomenna."
+          },
+          {
+            "fi": "Kirjoita hänelle viesti.",
+            "neutral": true
+          },
+          {
+            "fi": "Pyydä anteeksi",
+            "point_uk": "вибачся"
+          },
+          {
+            "fi": "ja selitä, miten vahinko sattui.",
+            "point_uk": "поясни, як це сталося"
+          },
+          {
+            "fi": "Kerro, mitä olet jo tehnyt asian hyväksi,",
+            "point_uk": "напиши, що вже зроблено, щоб це виправити"
+          },
+          {
+            "fi": "ja neuvo, millä Outi voi kirjoittaa huomenna aamulla.",
+            "point_uk": "порадь, чим Оуті писати завтра вранці"
+          }
+        ],
+        "to": {
+          "options_uk": [
+            "до ІТ-підтримки, коротко й технічно",
+            "колезі, офіційно, як у скарзі",
+            "колезі, просто й щиро"
+          ],
+          "answer": 2,
+          "why_uk": "Ви з Оуті разом працюєте, і постраждало саме робоче місце Оуті. Потрібні щире вибачення й проста мова на «sinä»."
+        },
+        "words": [
+          {
+            "fi": "näppäimistö",
+            "uk": "клавіатура"
+          },
+          {
+            "fi": "lakata toimimasta",
+            "uk": "перестати працювати"
+          },
+          {
+            "fi": "vahinko",
+            "uk": "прикра випадковість, шкода"
+          }
+        ],
+        "model_fi": "Hei Outi!\n\nOlen todella pahoillani: näppäimistösi meni rikki, ja se on minun syytäni. Toin sinulle äsken papereita, ja kahvikuppini kaatui pöydällesi. Tietokone jäi onneksi kuivaksi.\n\nSiivosin pöydän heti ja tilasin IT-tuesta uuden näppäimistön. Se tulee torstaina.\n\nSiihen asti voit käyttää minun näppäimistöäni. Kiinnitin sen jo koneeseesi. Olen huomenna koko päivän koulutuksessa, joten en tarvitse sitä.\n\nTerveisin\nPavlo"
+      },
+      "compare": {
+        "weaker_fi": "Moi Outi!\n\nNäppäimistösi ei toimi, koska siihen meni kahvia. Se oli jo aika vanha. Uudet näppäimistöt ovat nykyään halpoja, ja kaupassa on paljon hyviä malleja. Nähdään huomenna!\n\nPavlo",
+        "reasons": [
+          {
+            "uk": "Немає вибачення, і не видно, хто розлив каву",
+            "right": true,
+            "why_uk": "«Siihen meni kahvia» звучить так, ніби кава пролилася сама. Почати треба з «olen pahoillani»."
+          },
+          {
+            "uk": "Не сказано, чим Оуті писати завтра вранці",
+            "right": true,
+            "why_uk": "Оуті прийде на роботу й не матиме на чому писати. Саме про це й просить завдання."
+          },
+          {
+            "uk": "Не пояснено, чому клавіатура не працює",
+            "right": false,
+            "why_uk": "Пояснення є: «koska siihen meni kahvia»."
+          },
+          {
+            "uk": "Треба було вказати точну ціну нової клавіатури",
+            "right": false,
+            "why_uk": "Про ціну не просили. Речення про дешеві клавіатури тут взагалі зайве."
+          }
+        ],
+        "take": [
+          {
+            "fi": "Olen todella pahoillani: näppäimistösi meni rikki, ja se on minun syytäni.",
+            "uk": "Вибачення, новина й визнання провини — одним реченням"
+          },
+          {
+            "fi": "Siivosin pöydän heti ja tilasin IT-tuesta uuden näppäimistön.",
+            "uk": "Показує, що справу вже розпочато"
+          },
+          {
+            "fi": "Siihen asti voit käyttää minun näppäimistöäni.",
+            "uk": "Готове рішення на завтра: «siihen asti voit…»"
+          }
+        ]
+      },
+      "delayed_check": {
+        "task": {
+          "id": "yt-w-kahvi-kaatui-2",
+          "title_uk": "Колега повертається",
+          "parts": [
+            {
+              "fi": "Työkaverisi Samuli on ollut puoli vuotta vanhempainvapaalla ja palaa maanantaina töihin."
+            },
+            {
+              "fi": "Kirjoita hänelle viesti.",
+              "neutral": true
+            },
+            {
+              "fi": "Toivota hänet tervetulleeksi takaisin.",
+              "point_uk": "привітай Самулі з поверненням"
+            },
+            {
+              "fi": "Kerro, mikä työpaikalla on muuttunut sillä aikaa.",
+              "point_uk": "розкажи, що змінилося на роботі"
+            },
+            {
+              "fi": "Neuvo, mitä hänen pitää hoitaa heti maanantaina,",
+              "point_uk": "порадь, що треба владнати відразу в понеділок"
+            },
+            {
+              "fi": "ja pyydä hänet kanssasi lounaalle.",
+              "point_uk": "запроси Самулі разом пообідати"
+            }
+          ],
+          "to": {
+            "options_uk": [
+              "колезі, якого ти знаєш, тепло й по-діловому",
+              "новому працівникові, сухо й офіційно",
+              "клієнтові фірми, ввічливо"
+            ],
+            "answer": 0,
+            "why_uk": "Ви з Самулі вже працювали разом. Повідомлення тепле, але інформація для роботи має бути чітка."
+          },
+          "words": [
+            {
+              "fi": "vanhempainvapaa",
+              "uk": "відпустка для догляду за дитиною"
+            },
+            {
+              "fi": "hoitaa",
+              "uk": "владнати, зробити (справу)"
+            },
+            {
+              "fi": "lounas",
+              "uk": "обід"
+            }
+          ],
+          "model_fi": "Moi Samuli!\n\nTervetuloa takaisin! Sinua on jo kaivattu, ja kaikki haluavat nähdä kuvia vauvasta.\n\nPari asiaa on muuttunut. Osastomme muutti toiseen kerrokseen, ja sinun pöytäsi on nyt ikkunan vieressä. Viikkopalaveri pidetään tiistaisin eikä enää perjantaisin.\n\nHae maanantaina ensimmäiseksi uusi avain aulasta, koska ovien lukot on vaihdettu.\n\nSyötäisiinkö samana päivänä lounas yhdessä? Kulman takana on uusi keittopaikka, ja minä tarjoan.\n\nTerveisin\nAlina"
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-nabory",
+        "content_hash": "sha256:b797f48063f77049b823ad51ddaf0cb60b7c6ed1281bf7a12439916fade05f3f"
+      }
+    },
+    {
+      "id": "yt-w-kaverin-kodissa",
+      "skill": "writing",
+      "kind": "message",
+      "level": "B1",
+      "place": "travel",
+      "title_uk": "Повідомлення другові після вихідних у його домі",
+      "task": {
+        "id": "yt-w-kaverin-kodissa-1",
+        "title_uk": "Вихідні в Турку",
+        "parts": [
+          {
+            "fi": "Vietit viikonlopun Turussa ja sait asua ystäväsi Jaakon kodissa, kun hän oli itse poissa. Nyt olet lähdössä junalle."
+          },
+          {
+            "fi": "Kirjoita Jaakolle viesti.",
+            "neutral": true
+          },
+          {
+            "fi": "Kiitä häntä asunnosta.",
+            "point_uk": "подякуй за житло"
+          },
+          {
+            "fi": "Kerro, mitä mukavaa ehdit tehdä kaupungissa.",
+            "point_uk": "розкажи, що цікавого вдалося зробити в місті"
+          },
+          {
+            "fi": "Kerro, mihin jätit avaimen,",
+            "point_uk": "напиши, де ключ"
+          },
+          {
+            "fi": "ja kutsu hänet vuorostasi luoksesi.",
+            "point_uk": "запроси Яакко до себе в гості"
+          }
+        ],
+        "to": {
+          "options_uk": [
+            "адміністрації готелю, ввічливо й стисло",
+            "другові, вдячно й невимушено",
+            "попутникам у потязі, жартома"
+          ],
+          "answer": 1,
+          "why_uk": "Яакко — твій друг, і ці вихідні ти живеш у його домі. Тон теплий, а про ключ — точно."
+        },
+        "words": [
+          {
+            "fi": "vuorostaan",
+            "uk": "своєю чергою, навзаєм"
+          },
+          {
+            "fi": "jättää",
+            "uk": "залишити"
+          },
+          {
+            "fi": "kutsua kylään",
+            "uk": "запросити в гості"
+          }
+        ],
+        "model_fi": "Moi Jaakko!\n\nSuuri kiitos, että sain asua kodissasi! Sänky oli mukava, ja keskustaan käveli kymmenessä minuutissa.\n\nLauantaina kävin linnassa ja söin jokirannassa hyvää lohikeittoa. Tänään ehdin vielä museoon. Ostin sinulle sieltä suklaata, ja se on keittiön pöydällä.\n\nAnnoin avaimen alakerran Marjatalle, niin kuin sovimme. Hän on kotona koko illan.\n\nTule sinä vuorostasi käymään Kuopiossa! Toukokuussa minulla on monta vapaata viikonloppua.\n\nTerveisin\nTaras"
+      },
+      "compare": {
+        "weaker_fi": "Hei Jaakko!\n\nKiitos paljon, asuntosi on tosi hyvä! Kävin linnassa, ja sää oli hieno. Turku on kiva kaupunki. Avain on tallessa. Lähden nyt junalla kotiin.\n\nTaras",
+        "reasons": [
+          {
+            "uk": "Незрозуміло, де саме ключ",
+            "right": true,
+            "why_uk": "«Avain on tallessa» — «ключ у надійному місці», але де? Так Яакко ключа не знайде."
+          },
+          {
+            "uk": "Немає подяки за житло",
+            "right": false,
+            "why_uk": "Подяка є в першому ж реченні: «Kiitos paljon»."
+          },
+          {
+            "uk": "Треба було вказати номер потяга",
+            "right": false,
+            "why_uk": "Яакко не зустрічає цей потяг, і завдання про нього не питає."
+          },
+          {
+            "uk": "Немає запрошення в гості",
+            "right": true,
+            "why_uk": "Це остання вимога завдання: «kutsu hänet vuorostasi luoksesi»."
+          }
+        ],
+        "take": [
+          {
+            "fi": "Suuri kiitos, että sain asua kodissasi!",
+            "uk": "Подяка за конкретну річ: «kiitos, että sain…»"
+          },
+          {
+            "fi": "Annoin avaimen alakerran Marjatalle, niin kuin sovimme.",
+            "uk": "Точно сказано, у кого ключ"
+          },
+          {
+            "fi": "Tule sinä vuorostasi käymään Kuopiossa!",
+            "uk": "Сердечне запрошення навзаєм: «tule vuorostasi…»"
+          }
+        ]
+      },
+      "delayed_check": {
+        "task": {
+          "id": "yt-w-kaverin-kodissa-2",
+          "title_uk": "Автомобілем до Норвегії",
+          "parts": [
+            {
+              "fi": "Lähdet heinäkuussa ystäväsi Karrin kanssa viikoksi Norjaan. Matkustatte autolla, ja molemmat osaatte ajaa."
+            },
+            {
+              "fi": "Kirjoita Karrille viesti.",
+              "neutral": true
+            },
+            {
+              "fi": "Kerro, minkä paikan haluat ehdottomasti nähdä.",
+              "point_uk": "напиши, яке місце хочеш побачити обов'язково"
+            },
+            {
+              "fi": "Ehdota, miten jaatte ajamisen.",
+              "point_uk": "запропонуй, як ви поділите між собою кермо"
+            },
+            {
+              "fi": "Kysy, mitä retkeilytavaroita hänellä on,",
+              "point_uk": "запитай, яке туристичне спорядження є в Каррі"
+            },
+            {
+              "fi": "ja sovi ilta, jolloin suunnittelette reittiä yhdessä.",
+              "point_uk": "домовся про вечір, щоб разом спланувати маршрут"
+            }
+          ],
+          "to": {
+            "options_uk": [
+              "другові, просто й приязно",
+              "агенції подорожей, стисло й ввічливо",
+              "підписникам блогу, захопливо"
+            ],
+            "answer": 0,
+            "why_uk": "Каррі їде разом із тобою. Пиши на «sinä», легко, але так, щоб про все можна було домовитися."
+          },
+          "words": [
+            {
+              "fi": "ehdottomasti",
+              "uk": "обов'язково, неодмінно"
+            },
+            {
+              "fi": "retkeilytavarat",
+              "uk": "туристичне спорядження"
+            },
+            {
+              "fi": "reitti",
+              "uk": "маршрут"
+            }
+          ],
+          "model_fi": "Moi Karri!\n\nEnää kuusi viikkoa matkaan! Minä haluan ehdottomasti nähdä Lofootit. En ole koskaan nähnyt korkeita vuoria aivan meren rannalla.\n\nAjopäivistä tulee pitkiä, joten vaihdetaanko kuljettajaa kahden tunnin välein? Minä voin aina ajaa ensin, koska herään helposti aikaisin.\n\nMitä retkeilytavaroita sinulla on? Minulla on teltta ja kaksi makuupussia, mutta keitin puuttuu.\n\nSopisiko sinulle ensi torstai kello 18? Tule meille, niin katsotaan yhdessä reitti kartasta.\n\nTerveisin\nDanylo"
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-nabory",
+        "content_hash": "sha256:cc5a928b4bbef49a472461229f2a3a3852a07d103a4da11129dd770b30288942"
+      }
+    },
+    {
+      "id": "yt-w-autopaikka",
+      "skill": "writing",
+      "kind": "formal",
+      "level": "B1",
+      "place": "housing",
+      "title_uk": "Лист управителеві про паркомісце",
+      "task": {
+        "id": "yt-w-autopaikka-1",
+        "title_uk": "Паркомісце без струму",
+        "parts": [
+          {
+            "fi": "Vuokraat taloyhtiöltäsi autopaikkaa, jossa auton voi talvella lämmittää sähköllä. Paikan pistorasia ei ole toiminut viikkoon."
+          },
+          {
+            "fi": "Kirjoita isännöitsijälle.",
+            "neutral": true
+          },
+          {
+            "fi": "Kerro, mikä autopaikka on kyseessä,",
+            "point_uk": "вкажи, про яке паркомісце йдеться"
+          },
+          {
+            "fi": "ja kuvaile, mitä haittaa viasta on ollut sinulle.",
+            "point_uk": "опиши, яких незручностей завдала несправність"
+          },
+          {
+            "fi": "Kysy, milloin pistorasia korjataan,",
+            "point_uk": "запитай, коли полагодять розетку"
+          },
+          {
+            "fi": "ja pyydä alennusta paikan vuokrasta.",
+            "point_uk": "попроси знижку на оренду місця"
+          }
+        ],
+        "to": {
+          "options_uk": [
+            "сусідові з паркінгу, легко й по-приятельськи",
+            "до автомайстерні, стисло",
+            "управителеві будинку, ввічливо й з точними фактами"
+          ],
+          "answer": 2,
+          "why_uk": "Управитель відповідає за багато будинків, тож без точних фактів не обійтися. Тон ввічливий."
+        },
+        "words": [
+          {
+            "fi": "autopaikka",
+            "uk": "паркомісце"
+          },
+          {
+            "fi": "pistorasia",
+            "uk": "розетка"
+          },
+          {
+            "fi": "haitta",
+            "uk": "шкода, незручність"
+          },
+          {
+            "fi": "isännöitsijä",
+            "uk": "управитель будинку"
+          }
+        ],
+        "model_fi": "Hei!\n\nVuokraan taloyhtiöltä autopaikkaa numero 14. Paikan pistorasia lakkasi toimimasta viime maanantaina.\n\nEn ole voinut lämmittää autoa viikkoon, ja kahtena aamuna se ei käynnistynyt lainkaan. Jouduin ottamaan taksin, jotta ehtisin aamuvuoroon sairaalaan.\n\nMilloin pistorasia korjataan? Voisinko käyttää siihen asti jotakin toista paikkaa?\n\nMaksan sähköstä joka kuukausi, mutta nyt en ole saanut sitä. Pyydän siksi alennusta tämän kuun vuokrasta.\n\nYstävällisin terveisin\nHalyna Kravets\nKoivukuja 3 B 21"
+      },
+      "compare": {
+        "weaker_fi": "Moi!\n\nAutopaikkani pistorasia ei toimi. Tämä on tosi ärsyttävää, koska ulkona on kylmä eikä auto käynnisty aamulla. Haluan alennusta. Milloin te oikein korjaatte sen?\n\nHalyna",
+        "reasons": [
+          {
+            "uk": "Не сказано, яке це паркомісце й де воно",
+            "right": true,
+            "why_uk": "З самого імені «Halyna» управитель не здогадається, про який двір мова. Потрібні номер місця й адреса."
+          },
+          {
+            "uk": "Немає запитання, коли полагодять розетку",
+            "right": false,
+            "why_uk": "Запитання є: «Milloin te oikein korjaatte sen?». Щоправда, звучить воно роздратовано."
+          },
+          {
+            "uk": "Тон різкий, і знижку радше вимагають, ніж просять",
+            "right": true,
+            "why_uk": "«tosi ärsyttävää» і «Haluan alennusta» звучать як сварка. Ввічливе «pyydän» діє краще."
+          },
+          {
+            "uk": "Треба було вказати марку авто",
+            "right": false,
+            "why_uk": "Марка авто нічого не змінює: зламалася розетка, а не машина."
+          }
+        ],
+        "take": [
+          {
+            "fi": "Vuokraan taloyhtiöltä autopaikkaa numero 14.",
+            "uk": "Найважливіший факт стоїть у першому ж реченні"
+          },
+          {
+            "fi": "Jouduin ottamaan taksin, jotta ehtisin aamuvuoroon sairaalaan.",
+            "uk": "Конкретний наслідок: «jouduin…, jotta…»"
+          },
+          {
+            "fi": "Pyydän siksi alennusta tämän kuun vuokrasta.",
+            "uk": "Ввічливе прохання, пов'язане з причиною словом «siksi»"
+          }
+        ]
+      },
+      "delayed_check": {
+        "task": {
+          "id": "yt-w-autopaikka-2",
+          "title_uk": "Більша квартира",
+          "parts": [
+            {
+              "fi": "Asut perheesi kanssa pienessä vuokra-asunnossa. Perheenne kasvaa, ja haluaisitte vaihtaa saman yhtiön isompaan asuntoon."
+            },
+            {
+              "fi": "Kirjoita vuokrayhtiön toimistoon.",
+              "neutral": true
+            },
+            {
+              "fi": "Kerro, missä asutte nyt,",
+              "point_uk": "напиши, де ви живете зараз"
+            },
+            {
+              "fi": "ja perustele, miksi nykyinen asunto ei enää riitä.",
+              "point_uk": "поясни, чому теперішньої квартири вже замало"
+            },
+            {
+              "fi": "Kuvaile, millaista asuntoa etsitte,",
+              "point_uk": "опиши, яка квартира вам потрібна"
+            },
+            {
+              "fi": "ja kysy, miten vaihtoa haetaan.",
+              "point_uk": "запитай, як подати заяву на обмін"
+            }
+          ],
+          "to": {
+            "options_uk": [
+              "знайомим, які шукають житло, легко й дружньо",
+              "орендній компанії, ввічливо",
+              "новим сусідам, привітно"
+            ],
+            "answer": 1,
+            "why_uk": "Це контора фірми, яка здає житло: ввічливе звертання, адреса й чіткі запитання."
+          },
+          "words": [
+            {
+              "fi": "vaihtaa johonkin",
+              "uk": "поміняти на щось"
+            },
+            {
+              "fi": "riittää",
+              "uk": "вистачати"
+            },
+            {
+              "fi": "hakea",
+              "uk": "подавати заяву, просити"
+            }
+          ],
+          "model_fi": "Hei!\n\nAsumme yhtiönne kaksiossa osoitteessa Pajutie 8 A 12. Olemme viihtyneet täällä kolme vuotta.\n\nHuhtikuussa meille syntyy toinen lapsi, ja asunto käy liian pieneksi. Nukumme jo nyt kaikki samassa huoneessa, eikä sinne mahdu enää toista lastensänkyä.\n\nEtsimme kolmiota samalta alueelta, jotta tyttäremme voi jatkaa tutussa päiväkodissa. Vuokra saisi olla enintään 1 100 euroa.\n\nMiten asunnon vaihtoa haetaan? Täytyykö meidän tehdä uusi hakemus?\n\nYstävällisin terveisin\nOksana Melnyk"
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-nabory",
+        "content_hash": "sha256:642ba55a2ce8629026cefe5a375491936b56e949cbcb006beb948a0c4eefc19f"
+      }
+    },
+    {
+      "id": "yt-w-kiitos-mutta-ei",
+      "skill": "writing",
+      "kind": "formal",
+      "level": "B1",
+      "place": "work",
+      "title_uk": "Лист до готелю: ввічлива відмова від роботи",
+      "task": {
+        "id": "yt-w-kiitos-mutta-ei-1",
+        "title_uk": "Відмова від роботи",
+        "parts": [
+          {
+            "fi": "Kävit hotellissa työhaastattelussa, ja nyt sinulle tarjotaan paikkaa vastaanotossa. Olet kuitenkin jo ottanut toisen työn."
+          },
+          {
+            "fi": "Kirjoita henkilöstöpäällikkö Minna Rantalalle.",
+            "neutral": true
+          },
+          {
+            "fi": "Kiitä häntä tarjouksesta.",
+            "point_uk": "подякуй за пропозицію"
+          },
+          {
+            "fi": "Ilmoita, että et ota paikkaa vastaan,",
+            "point_uk": "повідом, що відмовляєшся від цієї роботи"
+          },
+          {
+            "fi": "ja kerro päätökseesi yksi syy.",
+            "point_uk": "назви одну причину свого рішення"
+          },
+          {
+            "fi": "Kerro myös, millainen työ hotellissa voisi sopia sinulle myöhemmin.",
+            "point_uk": "напиши, яка робота в готелі підійшла б тобі пізніше"
+          }
+        ],
+        "to": {
+          "options_uk": [
+            "до відділу кадрів, ввічливо",
+            "другові, який шукає роботу, жартома",
+            "гостям готелю, привітно й коротко"
+          ],
+          "answer": 0,
+          "why_uk": "Мінна Рантала пропонує тобі роботу. Відмова має бути ввічлива: можливо, ви ще зустрінетеся."
+        },
+        "words": [
+          {
+            "fi": "vastaanotto",
+            "uk": "рецепція"
+          },
+          {
+            "fi": "henkilöstöpäällikkö",
+            "uk": "керівник відділу кадрів"
+          },
+          {
+            "fi": "ottaa paikka vastaan",
+            "uk": "погодитися на роботу"
+          }
+        ],
+        "model_fi": "Hyvä Minna Rantala,\n\nkiitos tarjouksestanne ja mukavasta haastattelusta. Oli ilo tutustua hotelliinne.\n\nValitettavasti en voi ottaa paikkaa vastaan. Sain samalla viikolla toisen työn läheltä kotiani, ja siellä teen vain päivävuoroja. Se on minulle tärkeää, koska lapseni aloittaa syksyllä koulun.\n\nHotellityö kiinnostaa minua silti edelleen. Voisin tehdä teillä myöhemmin esimerkiksi viikonloppuvuoroja. Toivottavasti saan silloin ottaa teihin yhteyttä.\n\nYstävällisin terveisin\nSvitlana Bondar"
+      },
+      "compare": {
+        "weaker_fi": "Hei!\n\nKiitos, mutta en tule teille töihin. Löysin paremman paikan. Siellä on isompi palkka, ja ihmisetkin ovat mukavampia. Hyvää jatkoa!\n\nSvitlana",
+        "reasons": [
+          {
+            "uk": "Не названо жодної причини відмови",
+            "right": false,
+            "why_uk": "Причина є: «isompi palkka». Біда в тому, як про неї сказано."
+          },
+          {
+            "uk": "Треба було вказати назву нової фірми",
+            "right": false,
+            "why_uk": "Завдання цього не просить, і готелю це знати не потрібно."
+          },
+          {
+            "uk": "Не сказано, яка робота в готелі підійшла б пізніше",
+            "right": true,
+            "why_uk": "Це окрема вимога завдання. До того ж вона лишає двері відчиненими."
+          },
+          {
+            "uk": "Порівняння з іншим місцем може образити",
+            "right": true,
+            "why_uk": "«ihmisetkin ovat mukavampia» читається як закид людям із готелю. У діловому листі пишуть про свою потребу."
+          }
+        ],
+        "take": [
+          {
+            "fi": "Valitettavasti en voi ottaa paikkaa vastaan.",
+            "uk": "Чітка відмова, яку пом'якшує «valitettavasti»"
+          },
+          {
+            "fi": "Se on minulle tärkeää, koska lapseni aloittaa syksyllä koulun.",
+            "uk": "Причина про власне життя, а не про вади готелю"
+          },
+          {
+            "fi": "Hotellityö kiinnostaa minua silti edelleen.",
+            "uk": "Лишає добре враження: «silti edelleen» — «усе ж і далі»"
+          }
+        ]
+      },
+      "delayed_check": {
+        "task": {
+          "id": "yt-w-kiitos-mutta-ei-2",
+          "title_uk": "Обіцяної відповіді немає",
+          "parts": [
+            {
+              "fi": "Kävit kaksi viikkoa sitten työhaastattelussa leipomossa. Sinulle luvattiin vastaus viikossa, mutta mitään ei ole kuulunut."
+            },
+            {
+              "fi": "Kirjoita leipomon johtajalle.",
+              "neutral": true
+            },
+            {
+              "fi": "Kerro, mitä paikkaa hait ja milloin kävit haastattelussa.",
+              "point_uk": "нагадай, на яку роботу й коли була співбесіда"
+            },
+            {
+              "fi": "Kysy, missä vaiheessa valinta on.",
+              "point_uk": "запитай, на якому етапі відбір"
+            },
+            {
+              "fi": "Kerro, miksi työ kiinnostaa sinua edelleen,",
+              "point_uk": "поясни, чому робота тебе й далі цікавить"
+            },
+            {
+              "fi": "ja ilmoita, milloin voisit aloittaa.",
+              "point_uk": "напиши, коли зможеш почати"
+            }
+          ],
+          "to": {
+            "options_uk": [
+              "пекареві-початківцю, просто й дохідливо",
+              "покупцям пекарні, без зайвих слів",
+              "керівникові, ввічливо й без докорів"
+            ],
+            "answer": 2,
+            "why_uk": "Від цієї людини залежить, чи отримаєш ти роботу. Нагадай про себе ввічливо, не дорікаючи за затримку."
+          },
+          "words": [
+            {
+              "fi": "valinta",
+              "uk": "вибір, відбір"
+            },
+            {
+              "fi": "vaihe",
+              "uk": "етап"
+            },
+            {
+              "fi": "mitään ei ole kuulunut",
+              "uk": "немає жодної звістки"
+            }
+          ],
+          "model_fi": "Hei!\n\nHain teiltä leipurin apulaisen paikkaa ja kävin haastattelussa tiistaina 9. maaliskuuta. Sain silloin tiedon, että päätös tehdään viikon kuluessa, mutta en ole vielä kuullut teistä.\n\nHaluaisin kysyä, missä vaiheessa valinta on. Tarvitsetteko minulta vielä lisää tietoja?\n\nTyö kiinnostaa minua edelleen kovasti. Pidin siitä, että teillä leivät tehdään käsin, ja aikaiset aamut sopivat minulle. Voisin aloittaa huhtikuun alussa.\n\nYstävällisin terveisin\nMaksym Lysenko"
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-nabory",
+        "content_hash": "sha256:56d69b0fd4f0f01c63516945eef33fbeba6d2155ebb01bc7693a9eb3a9e6004e"
+      }
+    },
+    {
+      "id": "yt-w-pihan-kamerat",
+      "skill": "writing",
+      "kind": "opinion",
+      "level": "B1",
+      "place": "housing",
+      "title_uk": "Думка: чи потрібні камери у дворі",
+      "task": {
+        "id": "yt-w-pihan-kamerat-1",
+        "title_uk": "Камери у дворі",
+        "parts": [
+          {
+            "fi": "Talosi pihalta on varastettu kolme polkupyörää. Taloyhtiö ehdottaa, että pihalle ja ulko-oville asennetaan valvontakamerat."
+          },
+          {
+            "fi": "Kirjoita mielipiteesi talon keskustelupalstalle.",
+            "neutral": true
+          },
+          {
+            "fi": "Kerro, kannatatko ehdotusta,",
+            "point_uk": "скажи, чи підтримуєш ти цю пропозицію"
+          },
+          {
+            "fi": "ja anna kaksi syytä.",
+            "point_uk": "наведи дві причини"
+          },
+          {
+            "fi": "Kerro myös, mikä kameroissa voi huolestuttaa asukkaita,",
+            "point_uk": "згадай, що в камерах може турбувати мешканців"
+          },
+          {
+            "fi": "ja ehdota, kuka saisi katsoa kuvia.",
+            "point_uk": "запропонуй, хто матиме право переглядати записи"
+          }
+        ],
+        "to": {
+          "options_uk": [
+            "поліції, як офіційну заяву",
+            "мешканцям свого будинку, спокійно й аргументовано",
+            "викрадачеві, сердито й коротко"
+          ],
+          "answer": 1,
+          "why_uk": "Текст читатимуть сусіди — і ті, хто за, і ті, хто проти. Переконують спокійний тон і причини."
+        },
+        "words": [
+          {
+            "fi": "valvontakamera",
+            "uk": "камера спостереження"
+          },
+          {
+            "fi": "kannattaa ehdotusta",
+            "uk": "підтримувати пропозицію"
+          },
+          {
+            "fi": "huolestuttaa",
+            "uk": "турбувати, непокоїти"
+          },
+          {
+            "fi": "asentaa",
+            "uk": "встановити"
+          }
+        ],
+        "model_fi": "Kannatan kameroita pihalle ja ulko-oville. Ensinnäkin varas miettii varmasti kaksi kertaa, jos hän näkee kameran. Toiseksi pihalla olisi mukavampi kulkea myöhään illalla. Minunkin pyöräni vietiin huhtikuussa, eikä kukaan ollut nähnyt mitään.\n\nYmmärrän kyllä, että asia huolestuttaa joitakin naapureita. He eivät halua, että joku seuraa, milloin he tulevat kotiin ja kenen kanssa.\n\nSiksi ehdotan, että kuvia saisi katsoa vain isännöitsijä ja vain silloin, kun jotain on tapahtunut. Vanhat kuvat pitäisi poistaa esimerkiksi kerran kuussa.\n\nVadym, B-rappu"
+      },
+      "compare": {
+        "weaker_fi": "Minusta kamerat ovat hyvä idea. Ne ovat hyviä, koska niistä on hyötyä. Varkaat ovat huonoja ihmisiä. Joku ehkä pelkää, että häntä katsotaan koko ajan. Kamerat pitää kuitenkin ostaa heti!\n\nVadym",
+        "reasons": [
+          {
+            "uk": "Причини порожні: нічого не доводять",
+            "right": true,
+            "why_uk": "«Ne ovat hyviä, koska niistä on hyötyä» ходить по колу. Потрібно сказати, що саме зміниться у дворі."
+          },
+          {
+            "uk": "Не згадано, що може турбувати мешканців",
+            "right": false,
+            "why_uk": "Це є: «Joku ehkä pelkää, että häntä katsotaan koko ajan»."
+          },
+          {
+            "uk": "Не можна починати словом «minusta»",
+            "right": false,
+            "why_uk": "«Minusta» — звичайний спосіб висловити думку, він тут цілком доречний."
+          },
+          {
+            "uk": "Не запропоновано, хто переглядатиме записи",
+            "right": true,
+            "why_uk": "Про це прямо просить завдання. Саме така пропозиція заспокоїла б тих, хто вагається."
+          }
+        ],
+        "take": [
+          {
+            "fi": "Ensinnäkin varas miettii varmasti kaksi kertaa, jos hän näkee kameran.",
+            "uk": "Перша причина, і зрозуміло, як вона працює"
+          },
+          {
+            "fi": "Ymmärrän kyllä, että asia huolestuttaa joitakin naapureita.",
+            "uk": "Повага до іншої думки: «ymmärrän kyllä, että…»"
+          },
+          {
+            "fi": "Siksi ehdotan, että kuvia saisi katsoa vain isännöitsijä",
+            "uk": "Точна пропозиція з правилом: «ehdotan, että… vain…»"
+          }
+        ]
+      },
+      "delayed_check": {
+        "task": {
+          "id": "yt-w-pihan-kamerat-2",
+          "title_uk": "Квартири для туристів",
+          "parts": [
+            {
+              "fi": "Muutama omistaja vuokraa talossasi asuntoaan matkailijoille yhdeksi tai kahdeksi yöksi. Osa asukkaista haluaisi kieltää tämän."
+            },
+            {
+              "fi": "Kirjoita mielipiteesi taloyhtiön verkkosivuille.",
+              "neutral": true
+            },
+            {
+              "fi": "Kerro, pitäisikö tällainen vuokraaminen kieltää.",
+              "point_uk": "скажи, чи треба заборонити таку оренду"
+            },
+            {
+              "fi": "Kuvaile, mitä itse olet huomannut talossa.",
+              "point_uk": "опиши, що помічаєш у будинку ти"
+            },
+            {
+              "fi": "Ota huomioon myös omistajien näkökulma",
+              "point_uk": "зваж і на погляд власників"
+            },
+            {
+              "fi": "ja ehdota yhtä sääntöä.",
+              "point_uk": "запропонуй одне правило"
+            }
+          ],
+          "to": {
+            "options_uk": [
+              "усім мешканцям будинку, врівноважено",
+              "туристам, як правила для гостей",
+              "одному з власників, як особистий докір"
+            ],
+            "answer": 0,
+            "why_uk": "На сайті будинку тебе прочитають і сусіди, і самі власники. Пиши так, щоб нікого не образити."
+          },
+          "words": [
+            {
+              "fi": "omistaja",
+              "uk": "власник"
+            },
+            {
+              "fi": "kieltää",
+              "uk": "заборонити"
+            },
+            {
+              "fi": "näkökulma",
+              "uk": "погляд, точка зору"
+            }
+          ],
+          "model_fi": "En kieltäisi lyhyitä vuokrauksia kokonaan, mutta tarvitsemme selvemmät säännöt.\n\nNaapuriasunnossani on uudet vieraat melkein joka viikonloppu. Useimmat heistä ovat ystävällisiä. Kesällä heräsin kuitenkin kahdesti keskellä yötä, koska matkailijat soittivat väärää ovikelloa.\n\nYmmärrän myös omistajia. Jos joku on puolet vuodesta muualla töissä, asunnon ei tarvitse olla tyhjänä. Monelle vuokra on tärkeä lisätulo.\n\nEhdotan, että omistaja antaa jokaiselle vieraalle selvät ohjeet: oikea ovi, hiljaiset tunnit ja numero, johon voi soittaa myös yöllä.\n\nKateryna"
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-nabory",
+        "content_hash": "sha256:be14177d8df3c81a093f46e9d1b47acbf926f70d76aff5e98074ce35c34f202e"
+      }
+    },
+    {
+      "id": "yt-w-tekstitys",
+      "skill": "writing",
+      "kind": "opinion",
+      "level": "B1",
+      "place": "culture",
+      "title_uk": "Думка: субтитри чи озвучення",
+      "task": {
+        "id": "yt-w-tekstitys-1",
+        "title_uk": "Субтитри чи озвучення",
+        "parts": [
+          {
+            "fi": "Suomessa ulkomaisia elokuvia katsotaan yleensä alkuperäisellä kielellä, ja ruudulla on suomenkielinen teksti. Lehden lukija toivoo, että elokuvissa puhuttaisiin suomea."
+          },
+          {
+            "fi": "Kirjoita mielipiteesi lehden verkkosivuille.",
+            "neutral": true
+          },
+          {
+            "fi": "Kerro, kumpi tapa on sinusta parempi,",
+            "point_uk": "скажи, який спосіб, на твою думку, кращий"
+          },
+          {
+            "fi": "ja perustele kantasi kahdella syyllä.",
+            "point_uk": "наведи дві причини"
+          },
+          {
+            "fi": "Vertaa Suomea johonkin toiseen maahan",
+            "point_uk": "порівняй Фінляндію з іншою країною"
+          },
+          {
+            "fi": "ja kerro, kenelle toinen tapa sopii.",
+            "point_uk": "напиши, кому підходить інший спосіб"
+          }
+        ],
+        "to": {
+          "options_uk": [
+            "акторові, як особистий лист",
+            "другові, з яким ходиш у кіно, жартома",
+            "читачам газети, з аргументами"
+          ],
+          "answer": 2,
+          "why_uk": "Це відкрита дискусія: тебе читають незнайомі люди, тож думку треба пояснити."
+        },
+        "words": [
+          {
+            "fi": "alkuperäinen",
+            "uk": "оригінальний"
+          },
+          {
+            "fi": "tekstitys",
+            "uk": "субтитри"
+          },
+          {
+            "fi": "ruutu",
+            "uk": "екран"
+          },
+          {
+            "fi": "verrata johonkin",
+            "uk": "порівнювати з чимось"
+          }
+        ],
+        "model_fi": "Minusta tekstitys on ehdottomasti parempi.\n\nEnsinnäkin näyttelijän oma ääni on osa elokuvaa. Jos joku toinen puhuu hänen puolestaan, tunne katoaa helposti. Toiseksi tekstityksestä oppii kieltä. Kun muutin Suomeen, katsoin joka ilta jotain sarjaa ja luin samalla suomenkielistä tekstiä. Sillä tavalla opin monta arkista sanaa.\n\nUkrainassa ulkomaisissa elokuvissa puhutaan yleensä ukrainaa, ja lapsena olin tottunut siihen. Nyt se kuulostaa minusta oudolta.\n\nSuomeksi puhuttu elokuva sopii kuitenkin pienille lapsille ja niille, jotka näkevät huonosti.\n\nYuliia"
+      },
+      "compare": {
+        "weaker_fi": "Olen sitä mieltä, että tekstitys on parempi. Haluan kuulla näyttelijän oman äänen, ja teksti auttaa minua oppimaan suomea. Katson paljon elokuvia. Lempielokuvani on vanha ranskalainen komedia, jossa on hauska poliisi. Kaikkien pitäisi katsoa se!\n\nYuliia",
+        "reasons": [
+          {
+            "uk": "Немає жодної причини, чому субтитри кращі",
+            "right": false,
+            "why_uk": "Причин аж дві: голос актора і вивчення фінської."
+          },
+          {
+            "uk": "Немає порівняння з іншою країною",
+            "right": true,
+            "why_uk": "Завдання просить порівняти: «vertaa Suomea johonkin toiseen maahan». Замість цього йдеться про улюблену комедію."
+          },
+          {
+            "uk": "Не сказано, кому підходить інший спосіб",
+            "right": true,
+            "why_uk": "Без цього текст бачить лише один бік. Вистачило б одного речення, наприклад про маленьких дітей."
+          },
+          {
+            "uk": "Треба було вказати назву улюбленого фільму",
+            "right": false,
+            "why_uk": "Про улюблений фільм не питали: ці речення відводять від теми."
+          }
+        ],
+        "take": [
+          {
+            "fi": "Ensinnäkin näyttelijän oma ääni on osa elokuvaa.",
+            "uk": "Перша причина, коротко й зрозуміло"
+          },
+          {
+            "fi": "Ukrainassa ulkomaisissa elokuvissa puhutaan yleensä ukrainaa, ja lapsena olin tottunut siihen.",
+            "uk": "Порівняння з іншою країною через власний досвід"
+          },
+          {
+            "fi": "Suomeksi puhuttu elokuva sopii kuitenkin pienille lapsille ja niille, jotka näkevät huonosti.",
+            "uk": "Визнає і другий спосіб: «sopii kuitenkin…»"
+          }
+        ]
+      },
+      "delayed_check": {
+        "task": {
+          "id": "yt-w-tekstitys-2",
+          "title_uk": "Малюнок на стіні",
+          "parts": [
+            {
+              "fi": "Kaupunkisi aikoo tilata taiteilijalta ison maalauksen vanhan kerrostalon harmaaseen seinään. Kaikki eivät pidä suunnitelmasta."
+            },
+            {
+              "fi": "Kirjoita mielipiteesi kaupunginosan verkkosivuille.",
+              "neutral": true
+            },
+            {
+              "fi": "Kerro, mitä mieltä olet maalauksesta.",
+              "point_uk": "скажи, що ти думаєш про цей малюнок"
+            },
+            {
+              "fi": "Kerro esimerkki katutaiteesta jossakin toisessa kaupungissa.",
+              "point_uk": "наведи приклад вуличного мистецтва в іншому місті"
+            },
+            {
+              "fi": "Vastaa niille, joiden mielestä raha menee hukkaan,",
+              "point_uk": "дай відповідь тим, хто вважає це марною тратою грошей"
+            },
+            {
+              "fi": "ja ehdota kuvalle aihetta.",
+              "point_uk": "запропонуй, що намалювати"
+            }
+          ],
+          "to": {
+            "options_uk": [
+              "художникові, стисло, але без критики",
+              "мешканцям району, переконливо, але без сварки",
+              "працівникам музею, офіційно"
+            ],
+            "answer": 1,
+            "why_uk": "Сторінку читають люди з твого району, і думки в них різні. Поясни свою, але нікого не принижуй."
+          },
+          "words": [
+            {
+              "fi": "maalaus",
+              "uk": "картина, малюнок фарбами"
+            },
+            {
+              "fi": "mennä hukkaan",
+              "uk": "піти намарно"
+            },
+            {
+              "fi": "aihe",
+              "uk": "тема, сюжет"
+            }
+          ],
+          "model_fi": "Minusta suunnitelma on hieno. Kävelen sen harmaan seinän ohi joka aamu, ja varsinkin marraskuussa kaipaan väriä.\n\nEntisessä kotikaupungissani Harkovassa on monta isoa seinämaalausta. Ihmiset sopivat tapaamisia niiden luo ja ottavat siellä kuvia. Yhdestä tylsästä kadusta tuli paikka, jonka kaikki tuntevat.\n\nJoidenkin mielestä raha menee hukkaan. Maalaus kestää kuitenkin vuosia, ja sitä voi katsoa kuka tahansa ilman pääsylippua.\n\nEhdotan aiheeksi alueen vanhaa leipomoa ja sen työntekijöitä. Silloin kuva kertoisi juuri meidän kadustamme.\n\nSerhii"
+        }
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-nabory",
+        "content_hash": "sha256:1d6fdef17cfbe416e9bf87f8bdd2dcb3c59f819488804e5743b32805cfc3b47f"
+      }
+    },
+    {
       "id": "yt-w-tyo-toisessa-kaupungissa",
       "skill": "writing",
       "kind": "reply",
