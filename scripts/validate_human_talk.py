@@ -45,6 +45,12 @@ SOURCES = {
     "assets/audio/human/muhonen-viljelija": ("https://aoe.fi/#/materiaali/1420", "CC BY-SA 4.0"),
     "assets/audio/human/hartikainen-mansikkatila": ("https://aoe.fi/#/materiaali/1315", "CC BY-SA 4.0"),
     "assets/audio/human/saavutettava-opetus": ("https://aoe.fi/#/materiaali/5533", "CC BY-SA 4.0"),
+    "assets/audio/human/opiskelijan-nakokulma": ("https://aoe.fi/#/materiaali/5532", "CC BY-SA 4.0"),
+    "assets/audio/human/kieli-opetuksessa": ("https://aoe.fi/#/materiaali/5801", "CC BY-SA 4.0"),
+    "assets/audio/human/opiskelu-ennen-ja-nyt": ("https://aoe.fi/#/materiaali/5802", "CC BY-SA 4.0"),
+    "assets/audio/human/siivousfirma": ("https://aoe.fi/#/materiaali/1991", "CC BY-SA 4.0"),
+    "assets/audio/human/suomea-ammattiin": ("https://aoe.fi/#/materiaali/3141", "CC BY-SA 4.0"),
+    "assets/audio/human/synagoga-vierailu": ("https://aoe.fi/#/materiaali/1694", "CC BY-SA 4.0"),
 }
 BANK = "learning/exercises/b1/audio-long/human-talk-v1.json"
 KIND = "human_spontaneous_conversation"

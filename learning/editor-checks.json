@@ -25870,6 +25870,478 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-29-elava",
+      "checked_at": "2026-12-29",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-29",
+      "scope": [
+        "finnish",
+        "answer_keys",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-29-elava.md",
+      "not_checked_uk": "Записів і відео ніхто не слухав на слух: текст і межі уривків звірено програмами розпізнавання мовлення. Редактори не користувалися словником і програмою розбору форм.",
+      "files": [
+        "learning/exercises/b1/audio-long/human-talk-v1.json",
+        "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+        "sources/youtube/youtube-video-missions-2026-12.json",
+        "sources/youtube/youtube-catalog.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-kaverit-ympari-kaupunkia"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-pyyda-apua"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-kaikki-mitataan"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-kummi-tyopaikalla"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-testiviikko-siivousfirmassa"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-tunnistaa-ja-tunnustaa"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-selkokielen-tulkki"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-paahine-lainaksi"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-nakyma-ylhaalta"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-leijonat-ja-tahdet"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-yksi-tuttu-sana"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-kukaan-ei-kytannyt"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-kasi-pystyyn"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-paras-asiantuntija"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-kyna-ja-paperi"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-hyva-heli"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-sormi-suussa"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-yksinkertainen-on-kaunista"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-kahvikupin-aaressa"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-kiitos-palvelusta"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-eli-sana"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-arjen-kieli"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-ensin-potilas"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-kurssin-saannot"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-sana-omasta-kielesta"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-laiskuuden-puolelle"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-korjaa-virheeni"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-painia-kielen-kanssa"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-vain-minulla-on-vaikeaa"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-pikkuhiljaa-pois"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-viimeisen-yon-ihme"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-sata-sivua"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-yhtakkia-yksin"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-ruokalan-poydassa"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-eika-yksikaan"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-omalla-kielella"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-raja-menee-juutinraumassa"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/human-talk-v1.json",
+          "id": "talk-hiljainen-tieto"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-kaverit-ympari-kaupunkia"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-pyyda-apua"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-kaikki-mitataan"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-kummi-tyopaikalla"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-testiviikko-siivousfirmassa"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-tunnistaa-ja-tunnustaa"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-selkokielen-tulkki"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-paahine-lainaksi"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-nakyma-ylhaalta"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-leijonat-ja-tahdet"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-yksi-tuttu-sana"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-kukaan-ei-kytannyt"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-kasi-pystyyn"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-paras-asiantuntija"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-kyna-ja-paperi"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-hyva-heli"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-sormi-suussa"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-yksinkertainen-on-kaunista"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-kahvikupin-aaressa"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-kiitos-palvelusta"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-eli-sana"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-arjen-kieli"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-ensin-potilas"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-kurssin-saannot"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-sana-omasta-kielesta"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-laiskuuden-puolelle"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-korjaa-virheeni"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-painia-kielen-kanssa"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-vain-minulla-on-vaikeaa"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-pikkuhiljaa-pois"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-viimeisen-yon-ihme"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-sata-sivua"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-yhtakkia-yksin"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-ruokalan-poydassa"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-eika-yksikaan"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-omalla-kielella"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-raja-menee-juutinraumassa"
+        },
+        {
+          "file": "learning/exercises/b1/audio-long/listening-glosses-v1.json",
+          "id": "gloss-talk-hiljainen-tieto"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-ateria-ikaantyneelle"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-esteeton-ymparisto"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-hatatilanteessa"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-katsomukset-tyossa"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-liikkumaan-innostaminen"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-mita-on-diplomatia"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-mita-tasot-tarkoittavat"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-mittojen-otto"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-muistioireinen"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-pensasaidan-leikkuu"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-raha-ja-laskut"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-retki-navettaan"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-suomi-ja-eu"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-suomi-ja-nato"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-sydaniskuri"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-turvallinen-kirjautuminen"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-voiko-tahan-luottaa"
+        },
+        {
+          "file": "sources/youtube/youtube-video-missions-2026-12.json",
+          "id": "ytm-yhteinen-kieli-tyossa"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r16-gyjg9SBoJOM"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r16-Em4B1hpALZM"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r16-L7G8q0H-BPA"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r16-l_6x7Xx00os"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r16-bD475bGHp1o"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r16-tcoLyVFD8do"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r16-cpDqsi0o0Y4"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r16-lPbChi-vnCY"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r16-CnAWCuLbIz0"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r16-l7tQXT9Ib-c"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r16-4QqUrdWtfFg"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r16-9jUWE4Mkt5Q"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r16-mAqO4Ymr2y0"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r16-xRl3IdRbH6U"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r16-wIdoej9_lUQ"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r16-ppAH2BcHERQ"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r16-tFPsTr9HtW4"
+        },
+        {
+          "file": "sources/youtube/youtube-catalog.json",
+          "id": "yt-r16-1p3MUt2fzLM"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

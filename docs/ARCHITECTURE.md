@@ -1769,3 +1769,11 @@ The check of a draft reads 1.5 MB of word lists first. That began only after the
 - **Where it stops.** The last group of rules added at most two points on the other sets. More hand-written rules are not worth it; the content of a text stays outside the check.
 - **Material.** Six sets of «Кілька текстів разом» (two longer ones at B2.1), eight writing and eight speaking sets at B1, sixteen synthetic model answers named as such. Nothing changed on the screens: the sets join the same schedule, places and labels.
 - **Not claimed.** No person has rated the sets, and nobody has measured whether learners write or read better after them.
+
+## 29.12.2026: more real talk about study and work, more videos (CURATED-09, CURATED-10; methods `evidence-guided-listening`, `high-variability-phonetics`, `kirja-puhe`)
+
+- **Learner problem.** The listening part is about people who speak freely, and only new voices and new subjects keep that skill growing.
+- **Material.** 38 passages (31.6 min) from six recordings on aoe.fi, all CC BY-SA 4.0: students, teachers, a cleaning company, a visit to a synagogue. «Жива розмова» now has 156 passages from 27 recordings; 17 of the new ones are B1+ and 21 B2.1. Eighteen YouTube tasks were added as links only.
+- **No new screens.** The passages use the same data, player, word help, places and later checks as the earlier ones; `listening.ts` reads six more folders.
+- **Checks.** Both ends of every file were recognised again and compared with the captions. Four files were cut again so that no neighbouring word is heard. `validate_human_talk.py`; `e2e/talk.spec.ts`; editor round `2026-12-29-elava`. Search round: `sources/audio/SEARCH-ROUND-2026-12-29-STUDY-AND-WORK.md`.
+- **Limits.** Nobody compared the captions by ear or watched the videos. Without the recordings a language model still picked 99 of the 114 keys, 7 of them with confidence (114 and 85 in the first version). No learning effect was measured.

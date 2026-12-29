@@ -3385,7 +3385,7 @@
       "evidence": [
         {
           "file": "apps/web/src/content/talks.test.ts",
-          "contains": "every saved passage of the twenty-one recordings is a listening lesson with captions, the credit, licence and page of its own recording"
+          "contains": "every saved passage of the twenty-seven recordings is a listening lesson with captions, the credit, licence and page of its own recording"
         },
         {
           "file": "apps/web/e2e/talk.spec.ts",
@@ -3903,7 +3903,7 @@
       "evidence": [
         {
           "file": "apps/web/src/content/talks.test.ts",
-          "contains": "every saved passage of the twenty-one recordings is a listening lesson with captions, the credit, licence and page of its own recording"
+          "contains": "every saved passage of the twenty-seven recordings is a listening lesson with captions, the credit, licence and page of its own recording"
         },
         {
           "file": "apps/web/e2e/talk.spec.ts",
@@ -6886,7 +6886,7 @@
         },
         {
           "file": "apps/web/src/content/talks.test.ts",
-          "contains": "every saved passage of the twenty-one recordings is a listening lesson with captions, the credit, licence and page of its own recording; the screen says that nobody checked the text by ear; none is exam or delayed-check material"
+          "contains": "every saved passage of the twenty-seven recordings is a listening lesson with captions, the credit, licence and page of its own recording; the screen says that nobody checked the text by ear; none is exam or delayed-check material"
         },
         {
           "file": "scripts/tests/test_validate_fast_speech.py",

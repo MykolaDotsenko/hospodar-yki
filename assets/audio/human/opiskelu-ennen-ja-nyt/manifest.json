@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-29",
+  "purpose": "Short passages of a podcast about students before and now, for LEARN listening (learning/exercises/b1/audio-long/human-talk-v1.json). Not an exam recording.",
+  "work": "Keskusteluja saavutettavuudesta, osa 4: Opiskelijat ja opiskelu ennen ja nyt sekä Z-opiskelijasukupolven maailma (podcast)",
+  "speakers": "Hannu-Matti Järvinen, Simo Ahonen, Susanna Mettälä, Pipsa Ekman",
+  "publisher": "Tampereen yliopisto",
+  "source_page": "https://aoe.fi/#/materiaali/5802",
+  "source_files": [
+    {
+      "file": "https://aoe.fi/api/v1/download/file/osa4opiskelijatjaopiskeluennenjanyt-1777310040200.mp3",
+      "sha256": "ee8ac254805a4f6d63e79eadc4cb0cd96d6c8628adc8c0beffca2050378197b2",
+      "bytes": 85010826
+    }
+  ],
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "speaker_note": "Two guests and two hosts, named in the recording. The publisher's text version (slightly standardised) was used to check the words.",
+  "changes": "The passages are cut out of the publisher's recording, mixed to one channel, brought to one loudness with a 40 ms fade at each end and saved as MP3 (96 kb/s). The captions are new: the words come from two independent speech recognisers, and each word was scored against the sound. Fillers (niinku, tota), repetitions and false starts are left out; colloquial forms are kept as they are said. The passages and the captions are shared under the same licence, CC BY-SA 4.0.",
+  "about_uk": "навчання колись і тепер",
+  "voice_uk": "жива розмова, спокійний темп, трохи розмовної мови",
+  "credit_uk": "Говорять Hannu-Matti Järvinen, Simo Ahonen, Susanna Mettälä і Pipsa Ekman. Уривок із подкасту «Keskusteluja saavutettavuudesta», Tampereen yliopisto",
+  "captions_note_uk": "Текст звірено з текстом, який дав видавець, і з програмами розпізнавання; на слух текст ніхто не звіряв. Розмовні форми залишено, а повтори й слова-заповнювачі (niinku, tota) пропущено.",
+  "checked_by_ear": false,
+  "total_seconds": 395.13,
+  "total_bytes": 4744760,
+  "items": [
+    {
+      "id": "pikkuhiljaa-pois",
+      "title_fi": "Professori esittäytyy",
+      "path": "assets/audio/human/opiskelu-ennen-ja-nyt/pikkuhiljaa-pois.mp3",
+      "captions_path": "assets/audio/human/opiskelu-ennen-ja-nyt/pikkuhiljaa-pois.fi.vtt",
+      "start_seconds": 56.14,
+      "end_seconds": 100.14,
+      "duration_seconds": 44.04,
+      "gain_db": 15.0,
+      "bytes": 528867,
+      "sha256": "41d779b7a6db9d83fe69d6b24cbd4577be6f937e6e73fd8780b5ce84ab63294c"
+    },
+    {
+      "id": "viimeisen-yon-ihme",
+      "title_fi": "Määräajat",
+      "path": "assets/audio/human/opiskelu-ennen-ja-nyt/viimeisen-yon-ihme.mp3",
+      "captions_path": "assets/audio/human/opiskelu-ennen-ja-nyt/viimeisen-yon-ihme.fi.vtt",
+      "start_seconds": 984.0,
+      "end_seconds": 1026.86,
+      "duration_seconds": 42.89,
+      "gain_db": 14.8,
+      "bytes": 515075,
+      "sha256": "7e49192e93ecf26147df57598e2b6a4eecd3f7513b480388ddce2e228a465d25"
+    },
+    {
+      "id": "sata-sivua",
+      "title_fi": "Rutiinit",
+      "path": "assets/audio/human/opiskelu-ennen-ja-nyt/sata-sivua.mp3",
+      "captions_path": "assets/audio/human/opiskelu-ennen-ja-nyt/sata-sivua.fi.vtt",
+      "start_seconds": 1370.54,
+      "end_seconds": 1406.42,
+      "duration_seconds": 35.92,
+      "gain_db": 17.6,
+      "bytes": 431378,
+      "sha256": "75df3f745509178bba66437f45e9e7cf2c51154ccae1b228687a88461ec65cd1"
+    },
+    {
+      "id": "yhtakkia-yksin",
+      "title_fi": "Etäaika",
+      "path": "assets/audio/human/opiskelu-ennen-ja-nyt/yhtakkia-yksin.mp3",
+      "captions_path": "assets/audio/human/opiskelu-ennen-ja-nyt/yhtakkia-yksin.fi.vtt",
+      "start_seconds": 1487.24,
+      "end_seconds": 1540.36,
+      "duration_seconds": 53.16,
+      "gain_db": 15.8,
+      "bytes": 638268,
+      "sha256": "73541fcf1c36805d324898ea5abd8c5eab3c0f2dbbec88ed028fd54c224c07b3"
+    },
+    {
+      "id": "ruokalan-poydassa",
+      "title_fi": "Syksy 2020",
+      "path": "assets/audio/human/opiskelu-ennen-ja-nyt/ruokalan-poydassa.mp3",
+      "captions_path": "assets/audio/human/opiskelu-ennen-ja-nyt/ruokalan-poydassa.fi.vtt",
+      "start_seconds": 1583.38,
+      "end_seconds": 1626.0,
+      "duration_seconds": 42.66,
+      "gain_db": 17.7,
+      "bytes": 512254,
+      "sha256": "24e9f5b41afa8a9f8770a53d3eebb06eaf6b90227a947f2d02d5dedc4565a7b0"
+    },
+    {
+      "id": "eika-yksikaan",
+      "title_fi": "Havainto",
+      "path": "assets/audio/human/opiskelu-ennen-ja-nyt/eika-yksikaan.mp3",
+      "captions_path": "assets/audio/human/opiskelu-ennen-ja-nyt/eika-yksikaan.fi.vtt",
+      "start_seconds": 1736.28,
+      "end_seconds": 1790.26,
+      "duration_seconds": 54.02,
+      "gain_db": 15.5,
+      "bytes": 648613,
+      "sha256": "c85a931e81e1dd794a505e3518ca3df8619535c8340f719afc211d5f0453f6c2"
+    },
+    {
+      "id": "omalla-kielella",
+      "title_fi": "Tentissä",
+      "path": "assets/audio/human/opiskelu-ennen-ja-nyt/omalla-kielella.mp3",
+      "captions_path": "assets/audio/human/opiskelu-ennen-ja-nyt/omalla-kielella.fi.vtt",
+      "start_seconds": 2231.14,
+      "end_seconds": 2284.08,
+      "duration_seconds": 52.98,
+      "gain_db": 16.6,
+      "bytes": 636074,
+      "sha256": "51185f35cccda445f36e6c17ef24161a209e4b438791196cb03cd8d960278588"
+    },
+    {
+      "id": "raja-menee-juutinraumassa",
+      "title_fi": "Vertailua",
+      "path": "assets/audio/human/opiskelu-ennen-ja-nyt/raja-menee-juutinraumassa.mp3",
+      "captions_path": "assets/audio/human/opiskelu-ennen-ja-nyt/raja-menee-juutinraumassa.fi.vtt",
+      "start_seconds": 1953.52,
+      "end_seconds": 1997.88,
+      "duration_seconds": 44.41,
+      "gain_db": 14.8,
+      "bytes": 533256,
+      "sha256": "bd7b05532ee020ab2833458b312e6dfafb2e578cba7d01c79d0511184594d719"
+    },
+    {
+      "id": "hiljainen-tieto",
+      "title_fi": "Professorin toive",
+      "path": "assets/audio/human/opiskelu-ennen-ja-nyt/hiljainen-tieto.mp3",
+      "captions_path": "assets/audio/human/opiskelu-ennen-ja-nyt/hiljainen-tieto.fi.vtt",
+      "start_seconds": 2413.64,
+      "end_seconds": 2438.64,
+      "duration_seconds": 25.05,
+      "gain_db": 14.0,
+      "bytes": 300975,
+      "sha256": "86a81235f39f88c9465ba65384b51681d2aae716d4c24197abc70c341695286b"
+    }
+  ]
+}

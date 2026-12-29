@@ -84,7 +84,7 @@ test("another recording: who speaks and about what stays above the player until 
   await expect(page.getByTestId("scene")).toHaveCount(0);
 });
 
-test("twenty-one recordings: a passage from a new recording opens from its level, names its people and licence, and asks before it shows any text", async ({ page }) => {
+test("twenty-seven recordings: a passage from a new recording opens from its level, names its people and licence, and asks before it shows any text", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 720 });
   await openTalk(page, "B2.1", /^Ensimmäinen työntekijä/);
   await expect(page.getByTestId("scene")).toBeVisible();
@@ -141,7 +141,7 @@ test("a level with many passages folds them theme by theme (UIO-01): the first t
   await travel.evaluate(d => { (d as HTMLDetailsElement).open = true; });
   await expect(level.locator(":scope > details").first()).not.toHaveAttribute("open");
   const total = await level.locator("li").count();
-  expect(total).toBe(67);                                                                            // every passage is in the list once
+  expect(total).toBe(84);                                                                            // every passage is in the list once
   expect(new Set(await level.locator("li button").evaluateAll(b => b.map(x => x.getAttribute("data-opens")))).size).toBe(total);
   await travel.locator("summary", { hasText: "Подорожі й транспорт" }).click();
   await expect(travel.getByRole("list", { name: /Подорожі й транспорт/ }).getByRole("button").first()).toBeVisible();

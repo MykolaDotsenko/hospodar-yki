@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "created_at": "2026-12-23",
-  "purpose": "Listening lessons on short passages of real conversations: three lecturers of Finnish (assets/audio/human/tamk-keskustelu, CC BY 4.0), a man who learned digital skills as an adult (assets/audio/human/sotepeda-digitaidot, CC BY-SA 4.0) and a community house for men in Tampere (assets/audio/human/miestamo-mattila, CC BY-SA 4.0); since 26.12.2026 also volunteers who help young people with mathematics (matikkakummit), an entrepreneur (yrittajan-matematiikka), a talk about fears of learning (oppimisen-pelot; all CC BY-SA 4.0) and two speech therapists (puheterapeutin-tyo, CC BY 4.0). LEARN only, never an EXAM item; the shape of a listening lesson, so the same mission, keys and evidence apply. The text stays hidden until the own answers or until the learner asks for help. scene_uk says before listening who speaks and about what, never an answer. The questions, keys, explanations, glosses, pairs of spoken and written forms and speaking turns are project originals; the conversations are not. Since 27.12.2026 also: children and their skills (furman-taidot), hobbies (lammassaari-harrastus, sinkkonen-lapset), travel (pesonen-matkailu), shops and advertising (peuhkuri-myynti), the environment (pajari-ymparisto), helping people and work in security (jatkotoimenpiteet; all CC BY 4.0) and plain Finnish (airaksinen-selkokieli, CC BY-SA 4.0). Since 27.12.2026 also: a mosque and an Orthodox church shown to children (moskeija-vierailu, kirkko-vierailu), a farm bakery (leipomo-maatilalla, muhonen-viljelija), a strawberry farm (hartikainen-mansikkatila) and teaching that leaves nobody out (saavutettava-opetus; all CC BY-SA 4.0).",
+  "purpose": "Listening lessons on short passages of real conversations: three lecturers of Finnish (assets/audio/human/tamk-keskustelu, CC BY 4.0), a man who learned digital skills as an adult (assets/audio/human/sotepeda-digitaidot, CC BY-SA 4.0) and a community house for men in Tampere (assets/audio/human/miestamo-mattila, CC BY-SA 4.0); since 26.12.2026 also volunteers who help young people with mathematics (matikkakummit), an entrepreneur (yrittajan-matematiikka), a talk about fears of learning (oppimisen-pelot; all CC BY-SA 4.0) and two speech therapists (puheterapeutin-tyo, CC BY 4.0). LEARN only, never an EXAM item; the shape of a listening lesson, so the same mission, keys and evidence apply. The text stays hidden until the own answers or until the learner asks for help. scene_uk says before listening who speaks and about what, never an answer. The questions, keys, explanations, glosses, pairs of spoken and written forms and speaking turns are project originals; the conversations are not. Since 27.12.2026 also: children and their skills (furman-taidot), hobbies (lammassaari-harrastus, sinkkonen-lapset), travel (pesonen-matkailu), shops and advertising (peuhkuri-myynti), the environment (pajari-ymparisto), helping people and work in security (jatkotoimenpiteet; all CC BY 4.0) and plain Finnish (airaksinen-selkokieli, CC BY-SA 4.0). Since 27.12.2026 also: a mosque and an Orthodox church shown to children (moskeija-vierailu, kirkko-vierailu), a farm bakery (leipomo-maatilalla, muhonen-viljelija), a strawberry farm (hartikainen-mansikkatila) and teaching that leaves nobody out (saavutettava-opetus; all CC BY-SA 4.0). Since 29.12.2026 also: a student with a disability (opiskelijan-nakokulma), language in teaching (kieli-opetuksessa), students before and now (opiskelu-ennen-ja-nyt), cleaning work (siivousfirma), Finnish for a trade (suomea-ammattiin) and a synagogue shown to children (synagoga-vierailu; all CC BY-SA 4.0).",
   "captions": "WebVTT beside each recording; cue ids are paragraph.line, and a paragraph is where the recording may stop.",
   "lessons": [
     {
@@ -9545,6 +9545,3140 @@
         "schema": "hospodar-editor-check-v1",
         "round": "2026-12-27-tila",
         "content_hash": "sha256:102627891d4b2184e221abbadeb2fb28c413f87bf9f73925290ebb78847ab4e9"
+      }
+    },
+    {
+      "id": "talk-kaverit-ympari-kaupunkia",
+      "recording_id": "kaverit-ympari-kaupunkia",
+      "title_fi": "Koulun jälkeen",
+      "topic": "identity",
+      "level_target": "B1+",
+      "material_type": "spontaneous_conversation_excerpt",
+      "narrators_type": "human_spontaneous_conversation",
+      "path": "assets/audio/human/opiskelijan-nakokulma/kaverit-ympari-kaupunkia.mp3",
+      "subtitles_path": "assets/audio/human/opiskelijan-nakokulma/kaverit-ympari-kaupunkia.fi.vtt",
+      "duration_seconds": 47.44,
+      "scene_uk": "Подкаст університету. Студент розповідає про себе. Тут — про школу й друзів.",
+      "questions": [
+        {
+          "id": "talk-kaverit-ympari-kaupunkia-q1",
+          "prompt_fi": "Missä Joonaksen koulu oli?",
+          "options_fi": [
+            "Aivan kodin lähellä",
+            "Toisessa kaupunginosassa",
+            "Naapurikunnan puolella"
+          ],
+          "correct_index": 1,
+          "why_uk": "Школа була в Тампере, але не поруч із домом.",
+          "evidence_fi": "ei ollu tietenkään siinä omalla alueella"
+        },
+        {
+          "id": "talk-kaverit-ympari-kaupunkia-q2",
+          "prompt_fi": "Kuinka usein koulukavereita nähtiin vapaalla?",
+          "options_fi": [
+            "Joka viikonloppu",
+            "Aika harvoin",
+            "Lähinnä kesäisin"
+          ],
+          "correct_index": 1,
+          "why_uk": "Діти приїздили з усього міста, тож поза школою бачилися не дуже багато.",
+          "evidence_fi": "Ei me sit nähty"
+        },
+        {
+          "id": "talk-kaverit-ympari-kaupunkia-q3",
+          "prompt_fi": "Mitä hän ei vieläkään oikein osaa?",
+          "options_fi": [
+            "Jutella tuntemattomien kanssa",
+            "Viettää iltaa yksin kotona",
+            "Ehdottaa yhteistä tekemistä"
+          ],
+          "correct_index": 2,
+          "why_uk": "Запропонувати комусь кудись піти після занять чи роботи досі незвично.",
+          "evidence_fi": "mennäänkö nyt sinne tai tänne"
+        }
+      ],
+      "spoken_forms": [
+        {
+          "said_fi": "mul on",
+          "written_fi": "minulla on"
+        },
+        {
+          "said_fi": "ku",
+          "written_fi": "kun"
+        },
+        {
+          "said_fi": "sä näät",
+          "written_fi": "sinä näet"
+        },
+        {
+          "said_fi": "mä kävin",
+          "written_fi": "minä kävin"
+        },
+        {
+          "said_fi": "ei me sit nähty",
+          "written_fi": "emme sitten nähneet"
+        },
+        {
+          "said_fi": "hirveesti",
+          "written_fi": "hirveästi"
+        },
+        {
+          "said_fi": "johonki",
+          "written_fi": "johonkin"
+        }
+      ],
+      "speak_fi": "Mistä sinä sait ensimmäiset kaverisi? Kerro, missä te tapasitte ja mitä teitte yhdessä.",
+      "speak_uk": "Звідки в тебе перші друзі? Розкажи, де ви зустрічалися і що робили разом.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:fbbfc33f4bf91aa2392f62c5420b49f5ba5da767aa52ddf42e8bf236ace78eef"
+      }
+    },
+    {
+      "id": "talk-pyyda-apua",
+      "recording_id": "pyyda-apua",
+      "title_fi": "Kaupassa ja ryhmässä",
+      "topic": "identity",
+      "level_target": "B1+",
+      "material_type": "spontaneous_conversation_excerpt",
+      "narrators_type": "human_spontaneous_conversation",
+      "path": "assets/audio/human/opiskelijan-nakokulma/pyyda-apua.mp3",
+      "subtitles_path": "assets/audio/human/opiskelijan-nakokulma/pyyda-apua.fi.vtt",
+      "duration_seconds": 45.32,
+      "scene_uk": "Подкаст університету. Студент розповідає про себе. Тут — про звичайні ситуації з іншими людьми.",
+      "questions": [
+        {
+          "id": "talk-pyyda-apua-q1",
+          "prompt_fi": "Mitä Joonas sanoo kaupassa?",
+          "options_fi": [
+            "Että hän vain katselee",
+            "Että hän kaipaa apua",
+            "Että hän etsii lahjaa"
+          ],
+          "correct_index": 1,
+          "why_uk": "У крамниці треба прямо сказати: потрібна допомога.",
+          "evidence_fi": "sä meet sanoon vaikka kaupassa"
+        },
+        {
+          "id": "talk-pyyda-apua-q2",
+          "prompt_fi": "Milloin hän joutuu kertomaan rajoitteestaan?",
+          "options_fi": [
+            "Kun sovitaan työnjaosta",
+            "Kun työ palautetaan",
+            "Kun ryhmä esittäytyy"
+          ],
+          "correct_index": 0,
+          "why_uk": "Коли в групі ділять завдання, доводиться пояснити своє обмеження.",
+          "evidence_fi": "ku niitä tehtäviä jaetaan"
+        },
+        {
+          "id": "talk-pyyda-apua-q3",
+          "prompt_fi": "Mitä hän kertoo muille samalla?",
+          "options_fi": [
+            "Mitä hän voi ottaa hoitaakseen",
+            "Kuka voisi olla hänen parinsa",
+            "Paljonko aikaa hän tarvitsee"
+          ],
+          "correct_index": 0,
+          "why_uk": "Разом із тим, що не вийде, одразу звучить і те, що можна зробити натомість.",
+          "evidence_fi": "mut mä voisin tehä vaikka ton"
+        }
+      ],
+      "spoken_forms": [
+        {
+          "said_fi": "mä kuvasin",
+          "written_fi": "minä kuvasin"
+        },
+        {
+          "said_fi": "sä meet sanoon",
+          "written_fi": "sinä menet sanomaan"
+        },
+        {
+          "said_fi": "mä tarviin",
+          "written_fi": "minä tarvitsen"
+        },
+        {
+          "said_fi": "nopeesti",
+          "written_fi": "nopeasti"
+        },
+        {
+          "said_fi": "rajote",
+          "written_fi": "rajoite"
+        },
+        {
+          "said_fi": "pysty tekeen",
+          "written_fi": "pysty tekemään"
+        },
+        {
+          "said_fi": "tehä",
+          "written_fi": "tehdä"
+        },
+        {
+          "said_fi": "ton",
+          "written_fi": "tuon"
+        }
+      ],
+      "speak_fi": "Milloin sinun on viimeksi pitänyt pyytää apua? Kerro, mitä sanoit ja miten sinulle vastattiin.",
+      "speak_uk": "Коли тобі востаннє довелося просити допомоги? Розкажи, якими були твої слова і як тобі відповіли.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:b4736285f9e5f4c575ee1b0edba6b84f24f262109e8a3de290863b3b70bd466c"
+      }
+    },
+    {
+      "id": "talk-kukaan-ei-kytannyt",
+      "recording_id": "kukaan-ei-kytannyt",
+      "title_fi": "Lukion aikaan",
+      "topic": "identity",
+      "level_target": "B1+",
+      "material_type": "spontaneous_conversation_excerpt",
+      "narrators_type": "human_spontaneous_conversation",
+      "path": "assets/audio/human/opiskelijan-nakokulma/kukaan-ei-kytannyt.mp3",
+      "subtitles_path": "assets/audio/human/opiskelijan-nakokulma/kukaan-ei-kytannyt.fi.vtt",
+      "duration_seconds": 53.81,
+      "scene_uk": "Подкаст університету. Студент розповідає про себе. Тут — про навчання з дому під час пандемії.",
+      "questions": [
+        {
+          "id": "talk-kukaan-ei-kytannyt-q1",
+          "prompt_fi": "Miltä etäopiskelu tuntui Joonaksesta?",
+          "options_fi": [
+            "Melko yksinäiseltä",
+            "Aluksi vaikealta",
+            "Aivan mahtavalta"
+          ],
+          "correct_index": 2,
+          "why_uk": "Навчатися дистанційно страшенно подобалося.",
+          "evidence_fi": "mä tykkäsin siitä ihan älyttömästi"
+        },
+        {
+          "id": "talk-kukaan-ei-kytannyt-q2",
+          "prompt_fi": "Mihin häneltä kuluu tavallista enemmän aikaa?",
+          "options_fi": [
+            "Kavereiden neuvomiseen",
+            "Ohjeisiin tutustumiseen",
+            "Matkoihin kouluun"
+          ],
+          "correct_index": 1,
+          "why_uk": "Уже на читання умови завдання йде більше часу.",
+          "evidence_fi": "et lukee tehtävänannon"
+        },
+        {
+          "id": "talk-kukaan-ei-kytannyt-q3",
+          "prompt_fi": "Mitä häneltä vaadittiin kotona?",
+          "options_fi": [
+            "Soittamista joka aamu",
+            "Kameran pitämistä päällä",
+            "Työn palauttamista ajoissa"
+          ],
+          "correct_index": 2,
+          "why_uk": "Був лише кінцевий термін, а за самою роботою ніхто не стежив.",
+          "evidence_fi": "sul oli deadline vaan"
+        }
+      ],
+      "spoken_forms": [
+        {
+          "said_fi": "sillon ku",
+          "written_fi": "silloin kun"
+        },
+        {
+          "said_fi": "tykkäsin",
+          "written_fi": "pidin"
+        },
+        {
+          "said_fi": "se perustu",
+          "written_fi": "se perustui"
+        },
+        {
+          "said_fi": "rajote",
+          "written_fi": "rajoite"
+        },
+        {
+          "said_fi": "sua",
+          "written_fi": "sinua"
+        },
+        {
+          "said_fi": "tehä",
+          "written_fi": "tehdä"
+        },
+        {
+          "said_fi": "sul oli",
+          "written_fi": "sinulla oli"
+        },
+        {
+          "said_fi": "onki",
+          "written_fi": "onkin"
+        }
+      ],
+      "speak_fi": "Opiskeletko tai työskenteletkö mieluummin kotona vai muiden kanssa? Perustele kahdella syyllä.",
+      "speak_uk": "Де тобі краще вчитися або працювати: вдома чи разом з іншими? Назви дві причини.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:74645b9dd52d68865a374c34d36fc15d27f409366e085c832cdbecab7faabc51"
+      }
+    },
+    {
+      "id": "talk-kasi-pystyyn",
+      "recording_id": "kasi-pystyyn",
+      "title_fi": "Lomake opiskelijoille",
+      "topic": "society",
+      "level_target": "B1+",
+      "material_type": "spontaneous_conversation_excerpt",
+      "narrators_type": "human_spontaneous_conversation",
+      "path": "assets/audio/human/opiskelijan-nakokulma/kasi-pystyyn.mp3",
+      "subtitles_path": "assets/audio/human/opiskelijan-nakokulma/kasi-pystyyn.fi.vtt",
+      "duration_seconds": 69.15,
+      "scene_uk": "Подкаст університету. Студент розповідає про себе. Тут — порада викладачам, як почати курс.",
+      "questions": [
+        {
+          "id": "talk-kasi-pystyyn-q1",
+          "prompt_fi": "Milloin kysely pitäisi tehdä?",
+          "options_fi": [
+            "Ennen ensimmäistä tuntia",
+            "Ensimmäisellä tunnilla",
+            "Ensimmäisen viikon jälkeen"
+          ],
+          "correct_index": 0,
+          "why_uk": "Анкету радять дати ще до початку курсу.",
+          "evidence_fi": "ennen opintojakson alkua"
+        },
+        {
+          "id": "talk-kasi-pystyyn-q2",
+          "prompt_fi": "Mitä lomakkeessa voi kysyä pakollisena?",
+          "options_fi": [
+            "Mitä kursseja on käyty",
+            "Miksi kurssi kiinnostaa",
+            "Missä on opiskellut ennen"
+          ],
+          "correct_index": 1,
+          "why_uk": "Серед обов'язкових питань — чому людина обрала саме цей курс.",
+          "evidence_fi": "miks oot just tälle kurssille"
+        },
+        {
+          "id": "talk-kasi-pystyyn-q3",
+          "prompt_fi": "Mitä lomakkeen lopussa pitäisi olla?",
+          "options_fi": [
+            "Lista valmiita vaihtoehtoja",
+            "Kohta puhelinnumerolle",
+            "Tilaa kirjoittaa vapaasti"
+          ],
+          "correct_index": 2,
+          "why_uk": "Наприкінці має бути велике поле, де можна написати все важливе.",
+          "evidence_fi": "loppuun semmonen iso laatikko"
+        }
+      ],
+      "spoken_forms": [
+        {
+          "said_fi": "semmonen",
+          "written_fi": "sellainen"
+        },
+        {
+          "said_fi": "tarvii",
+          "written_fi": "tarvitsee"
+        },
+        {
+          "said_fi": "eteenki",
+          "written_fi": "eteenkin"
+        },
+        {
+          "said_fi": "ois",
+          "written_fi": "olisi"
+        },
+        {
+          "said_fi": "miks oot",
+          "written_fi": "miksi olet"
+        },
+        {
+          "said_fi": "kertoo",
+          "written_fi": "kertoa"
+        }
+      ],
+      "speak_fi": "Miten sinun mielestäsi arasta asiasta kannattaa kysyä? Kerro hyvä ja huono tapa.",
+      "speak_uk": "Як, на твою думку, краще запитувати про делікатну річ? Назви вдалий і невдалий спосіб.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:0cfb2dd714fc963b6ba14069eaf978d1aee213ade8e75bf219fc09fc349103e5"
+      }
+    },
+    {
+      "id": "talk-paras-asiantuntija",
+      "recording_id": "paras-asiantuntija",
+      "title_fi": "Kun tehtävä ei sovi",
+      "topic": "identity",
+      "level_target": "B1+",
+      "material_type": "spontaneous_conversation_excerpt",
+      "narrators_type": "human_spontaneous_conversation",
+      "path": "assets/audio/human/opiskelijan-nakokulma/paras-asiantuntija.mp3",
+      "subtitles_path": "assets/audio/human/opiskelijan-nakokulma/paras-asiantuntija.fi.vtt",
+      "duration_seconds": 54.78,
+      "scene_uk": "Подкаст університету. Студент розповідає про себе. Тут — про розмову з викладачем.",
+      "questions": [
+        {
+          "id": "talk-paras-asiantuntija-q1",
+          "prompt_fi": "Mitä opettajalta ei voi odottaa?",
+          "options_fi": [
+            "Että hän osaa neuvoa oikein",
+            "Että hän tuntee kaikki rajoitteet",
+            "Että hän huomaa väsymyksen heti"
+          ],
+          "correct_index": 1,
+          "why_uk": "Викладач не може знати про всі обмеження.",
+          "evidence_fi": "niitä voi kaikkia tuntee"
+        },
+        {
+          "id": "talk-paras-asiantuntija-q2",
+          "prompt_fi": "Mitä ongelmasta pitää sanoa lisäksi?",
+          "options_fi": [
+            "Kauanko se kestää",
+            "Kuka sen voi todistaa",
+            "Mistä se johtuu"
+          ],
+          "correct_index": 2,
+          "why_uk": "До прохання варто додати трохи обґрунтування: чому так.",
+          "evidence_fi": "vähän perusteet päälle"
+        },
+        {
+          "id": "talk-paras-asiantuntija-q3",
+          "prompt_fi": "Kuinka usein ehdotus hyväksytään?",
+          "options_fi": [
+            "Lähes joka kerta",
+            "Noin joka toinen kerta",
+            "Harvemmin kuin luulisi"
+          ],
+          "correct_index": 0,
+          "why_uk": "Дев'ять разів із десяти викладач погоджується.",
+          "evidence_fi": "yheksän kertaa kymmenestä"
+        }
+      ],
+      "spoken_forms": [
+        {
+          "said_fi": "voi kaikkia tuntee",
+          "written_fi": "voi kaikkia tuntea"
+        },
+        {
+          "said_fi": "jol on",
+          "written_fi": "jolla on"
+        },
+        {
+          "said_fi": "rajote",
+          "written_fi": "rajoite"
+        },
+        {
+          "said_fi": "vammasena",
+          "written_fi": "vammaisena"
+        },
+        {
+          "said_fi": "mennä sanoon",
+          "written_fi": "mennä sanomaan"
+        },
+        {
+          "said_fi": "miks",
+          "written_fi": "miksi"
+        },
+        {
+          "said_fi": "voitasko me",
+          "written_fi": "voisimmeko me"
+        },
+        {
+          "said_fi": "yheksän",
+          "written_fi": "yhdeksän"
+        }
+      ],
+      "speak_fi": "Et pysty tekemään jotakin tehtävää niin kuin pyydetään. Kerro ongelma ja ehdota omaa ratkaisuasi.",
+      "speak_uk": "Ти не можеш виконати завдання так, як просять. Поясни проблему й запропонуй своє рішення.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:2392cd9db56fab3e86c8069d399f848551a0fea4d0f6ea51c87b5fb7e6745c57"
+      }
+    },
+    {
+      "id": "talk-kyna-ja-paperi",
+      "recording_id": "kyna-ja-paperi",
+      "title_fi": "Ruotsin tunneilla",
+      "topic": "society",
+      "level_target": "B1+",
+      "material_type": "spontaneous_conversation_excerpt",
+      "narrators_type": "human_spontaneous_conversation",
+      "path": "assets/audio/human/opiskelijan-nakokulma/kyna-ja-paperi.mp3",
+      "subtitles_path": "assets/audio/human/opiskelijan-nakokulma/kyna-ja-paperi.fi.vtt",
+      "duration_seconds": 71.21,
+      "scene_uk": "Подкаст університету. Студент розповідає про себе. Тут — про уроки шведської у старшій школі.",
+      "questions": [
+        {
+          "id": "talk-kyna-ja-paperi-q1",
+          "prompt_fi": "Mikä Joonasta ihmetytti?",
+          "options_fi": [
+            "Kokeiden määrä",
+            "Kokeiden arvostelu",
+            "Kokeiden tekotapa"
+          ],
+          "correct_index": 2,
+          "why_uk": "Усі словникові контрольні писали ручкою на папері.",
+          "evidence_fi": "kynä ja paperi ja pyyhekumi"
+        },
+        {
+          "id": "talk-kyna-ja-paperi-q2",
+          "prompt_fi": "Mitä hän ajattelee opettajan tavasta nyt?",
+          "options_fi": [
+            "Sen voi antaa anteeksi.",
+            "Siitä olisi pitänyt valittaa.",
+            "Siitä oli lopulta hyötyä."
+          ],
+          "correct_index": 0,
+          "why_uk": "Ставлення поблажливе: хай уже так буде, нічого страшного.",
+          "evidence_fi": "ja se hänelle suotakoon"
+        },
+        {
+          "id": "talk-kyna-ja-paperi-q3",
+          "prompt_fi": "Mikä on Joonakselle vaikeaa?",
+          "options_fi": [
+            "Käden pienet liikkeet",
+            "Ruotsin sanojen ääntäminen",
+            "Pitkään istuminen"
+          ],
+          "correct_index": 0,
+          "why_uk": "Важко даються дрібні рухи руки.",
+          "evidence_fi": "hienomotorinen työskentely"
+        }
+      ],
+      "spoken_forms": [
+        {
+          "said_fi": "tykkäs",
+          "written_fi": "tykkäsi"
+        },
+        {
+          "said_fi": "kakskytyks",
+          "written_fi": "kaksikymmentäyksi"
+        },
+        {
+          "said_fi": "tehä",
+          "written_fi": "tehdä"
+        },
+        {
+          "said_fi": "nykyaikasta",
+          "written_fi": "nykyaikaista"
+        },
+        {
+          "said_fi": "kumminki",
+          "written_fi": "kuitenkin"
+        },
+        {
+          "said_fi": "ois",
+          "written_fi": "olisi"
+        },
+        {
+          "said_fi": "tarkottaa",
+          "written_fi": "tarkoittaa"
+        },
+        {
+          "said_fi": "mun pitäs",
+          "written_fi": "minun pitäisi"
+        }
+      ],
+      "speak_fi": "Mikä koulussasi oli vanhanaikaista tai outoa? Kerro, mitä ajattelit siitä silloin.",
+      "speak_uk": "Що у твоїй школі було старомодним або дивним? Розкажи, як тобі це здавалося тоді.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:25dd99f748bb72686bf000056b4957053d0da1fb856f7b24f636c25d0c6ec42b"
+      }
+    },
+    {
+      "id": "talk-hyva-heli",
+      "recording_id": "hyva-heli",
+      "title_fi": "Ensimmäinen sanakoe",
+      "topic": "society",
+      "level_target": "B1+",
+      "material_type": "spontaneous_conversation_excerpt",
+      "narrators_type": "human_spontaneous_conversation",
+      "path": "assets/audio/human/opiskelijan-nakokulma/hyva-heli.mp3",
+      "subtitles_path": "assets/audio/human/opiskelijan-nakokulma/hyva-heli.fi.vtt",
+      "duration_seconds": 54.15,
+      "scene_uk": "Подкаст університету. Студент розповідає про себе. Тут — про першу контрольну зі шведської.",
+      "questions": [
+        {
+          "id": "talk-hyva-heli-q1",
+          "prompt_fi": "Mitä opettaja teki aluksi?",
+          "options_fi": [
+            "Kutsui Joonaksen luokseen",
+            "Jakoi vanhat kokeet takaisin",
+            "Kertoi, miten koe tehdään"
+          ],
+          "correct_index": 2,
+          "why_uk": "Спершу на уроці коротко пояснили, як писатимуть контрольну.",
+          "evidence_fi": "hän piti tämmösen alustuksen"
+        },
+        {
+          "id": "talk-hyva-heli-q2",
+          "prompt_fi": "Miltä Joonaksesta tuntui silloin?",
+          "options_fi": [
+            "Pettyneeltä",
+            "Rauhalliselta",
+            "Hermostuneelta"
+          ],
+          "correct_index": 2,
+          "why_uk": "Перед контрольною з'явилося легке хвилювання, що ж тепер буде.",
+          "evidence_fi": "mua rupes vähän jännittään"
+        },
+        {
+          "id": "talk-hyva-heli-q3",
+          "prompt_fi": "Miten Joonas palautti kokeensa?",
+          "options_fi": [
+            "Paperilla",
+            "Sähköisesti",
+            "Suullisesti"
+          ],
+          "correct_index": 1,
+          "why_uk": "Контрольну можна було писати на комп'ютері, а файл надіслати.",
+          "evidence_fi": "sit jaat sen tiedoston"
+        }
+      ],
+      "spoken_forms": [
+        {
+          "said_fi": "ekaan",
+          "written_fi": "ensimmäiseen"
+        },
+        {
+          "said_fi": "mua rupes vähän jännittään",
+          "written_fi": "minua alkoi vähän jännittää"
+        },
+        {
+          "said_fi": "huomas mut",
+          "written_fi": "huomasi minut"
+        },
+        {
+          "said_fi": "sano",
+          "written_fi": "sanoi"
+        },
+        {
+          "said_fi": "muistiki",
+          "written_fi": "muistikin"
+        },
+        {
+          "said_fi": "vaikee tehä",
+          "written_fi": "vaikea tehdä"
+        },
+        {
+          "said_fi": "viimesen päälle",
+          "written_fi": "viimeisen päälle"
+        }
+      ],
+      "speak_fi": "Kerro opettajasta tai työkaverista, joka auttoi sinua oikealla hetkellä. Mitä hän teki?",
+      "speak_uk": "Розкажи про вчителя чи колегу, чия допомога прийшла вчасно. Що зробила ця людина?",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:12937de2a94049e30747e2d0c9386da4ef1f01f88ad48e7b13693ac57c416d6a"
+      }
+    },
+    {
+      "id": "talk-sormi-suussa",
+      "recording_id": "sormi-suussa",
+      "title_fi": "Entä jos?",
+      "topic": "society",
+      "level_target": "B1+",
+      "material_type": "spontaneous_conversation_excerpt",
+      "narrators_type": "human_spontaneous_conversation",
+      "path": "assets/audio/human/opiskelijan-nakokulma/sormi-suussa.mp3",
+      "subtitles_path": "assets/audio/human/opiskelijan-nakokulma/sormi-suussa.fi.vtt",
+      "duration_seconds": 37.36,
+      "scene_uk": "Подкаст університету. Студент розповідає про себе. Тут — спогад про шкільну контрольну й роздуми, як могло б бути.",
+      "questions": [
+        {
+          "id": "talk-sormi-suussa-q1",
+          "prompt_fi": "Miten Joonas kuvaa alkutilannetta?",
+          "options_fi": [
+            "Kaikki oli hyvin valmisteltu.",
+            "Huonosti olisi voinut käydä.",
+            "Se oli hänelle ihan tuttu."
+          ],
+          "correct_index": 1,
+          "why_uk": "За словами студента, було все потрібне для катастрофи.",
+          "evidence_fi": "katastrofin ainekset"
+        },
+        {
+          "id": "talk-sormi-suussa-q2",
+          "prompt_fi": "Mitä Joonas olisi tehnyt, jos opettaja olisi unohtanut asian?",
+          "options_fi": [
+            "Jättänyt kokeen väliin",
+            "Yrittänyt kirjoittaa käsin",
+            "Mennyt puhumaan opettajalle"
+          ],
+          "correct_index": 2,
+          "why_uk": "Довелося б підійти до вчительського столу й усе пояснити.",
+          "evidence_fi": "mennä sanoon, et hei"
+        },
+        {
+          "id": "talk-sormi-suussa-q3",
+          "prompt_fi": "Mitä todellisuudessa tapahtui?",
+          "options_fi": [
+            "Aikaa kului hukkaan.",
+            "Koe tehtiin myöhemmin.",
+            "Ongelmaa ei syntynyt."
+          ],
+          "correct_index": 2,
+          "why_uk": "Марний час і розгубленість — лише уявний випадок. Насправді так не сталося.",
+          "evidence_fi": "ei tarvinnu olla"
+        }
+      ],
+      "spoken_forms": [
+        {
+          "said_fi": "ois",
+          "written_fi": "olisi"
+        },
+        {
+          "said_fi": "muistanu",
+          "written_fi": "muistanut"
+        },
+        {
+          "said_fi": "selväks",
+          "written_fi": "selväksi"
+        },
+        {
+          "said_fi": "sithän se",
+          "written_fi": "sittenhän se"
+        },
+        {
+          "said_fi": "mun ois pitäny",
+          "written_fi": "minun olisi pitänyt"
+        },
+        {
+          "said_fi": "sanoon",
+          "written_fi": "sanomaan"
+        },
+        {
+          "said_fi": "mitäs",
+          "written_fi": "mitä"
+        }
+      ],
+      "speak_fi": "Kerro tilanteesta, joka melkein meni pieleen. Mitä olisi tapahtunut, jos joku olisi unohtanut jotakin?",
+      "speak_uk": "Розкажи про випадок, коли все мало не пішло шкереберть. Що було б, якби хтось щось забув?",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:2e709463295d10af77c9fc5b3b6c67f77d7704e6cae7fb095025d3ba00e4cad0"
+      }
+    },
+    {
+      "id": "talk-yksinkertainen-on-kaunista",
+      "recording_id": "yksinkertainen-on-kaunista",
+      "title_fi": "Hyvä esitys",
+      "topic": "work",
+      "level_target": "B1+",
+      "material_type": "spontaneous_conversation_excerpt",
+      "narrators_type": "human_spontaneous_conversation",
+      "path": "assets/audio/human/opiskelijan-nakokulma/yksinkertainen-on-kaunista.mp3",
+      "subtitles_path": "assets/audio/human/opiskelijan-nakokulma/yksinkertainen-on-kaunista.fi.vtt",
+      "duration_seconds": 32.21,
+      "scene_uk": "Подкаст університету. Студент розповідає про себе. Тут — порада, як готувати слайди.",
+      "questions": [
+        {
+          "id": "talk-yksinkertainen-on-kaunista-q1",
+          "prompt_fi": "Mitä hän sanoo diojen määrästä?",
+          "options_fi": [
+            "Niitä on yleensä liikaa.",
+            "Sillä ei ole merkitystä.",
+            "Niitä saa olla enemmän."
+          ],
+          "correct_index": 2,
+          "why_uk": "Краще додати ще кілька слайдів.",
+          "evidence_fi": "laittakaa sinne muutama dia lisää"
+        },
+        {
+          "id": "talk-yksinkertainen-on-kaunista-q2",
+          "prompt_fi": "Mitä yhdellä dialla ei saisi olla?",
+          "options_fi": [
+            "Liian pientä tekstiä",
+            "Monta kuvaa vierekkäin",
+            "Kirkkaita taustavärejä"
+          ],
+          "correct_index": 1,
+          "why_uk": "Не варто ставити купу схем і картинок на один слайд.",
+          "evidence_fi": "miljoonaa kaavioo ja kuvaa"
+        },
+        {
+          "id": "talk-yksinkertainen-on-kaunista-q3",
+          "prompt_fi": "Mitä hänelle käy, jos dia on liian täynnä?",
+          "options_fi": [
+            "Hän sekoaa riveissä.",
+            "Hänen silmänsä väsyvät pian.",
+            "Hänen päätään alkaa särkeä."
+          ],
+          "correct_index": 0,
+          "why_uk": "Через порушення зору рядки починають плутатися.",
+          "evidence_fi": "meneen rivit sekasin"
+        }
+      ],
+      "spoken_forms": [
+        {
+          "said_fi": "yksinkertanen",
+          "written_fi": "yksinkertainen"
+        },
+        {
+          "said_fi": "miljoonaa kaavioo",
+          "written_fi": "miljoonaa kaaviota"
+        },
+        {
+          "said_fi": "ainaki mulla",
+          "written_fi": "ainakin minulla"
+        },
+        {
+          "said_fi": "vuoks",
+          "written_fi": "vuoksi"
+        },
+        {
+          "said_fi": "rupee meneen",
+          "written_fi": "rupeaa menemään"
+        },
+        {
+          "said_fi": "sekasin",
+          "written_fi": "sekaisin"
+        }
+      ],
+      "speak_fi": "Millainen esitys tai ohje on sinusta selkeä? Anna kaksi neuvoa ihmiselle, joka tekee sellaista.",
+      "speak_uk": "Яка презентація чи інструкція здається тобі зрозумілою? Дай дві поради тому, хто таке готує.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:89e76a033f012bd132df780aa04ac16998ec46c61acaec1200131d4c9a3f5add"
+      }
+    },
+    {
+      "id": "talk-kahvikupin-aaressa",
+      "recording_id": "kahvikupin-aaressa",
+      "title_fi": "Miten auttaa?",
+      "topic": "identity",
+      "level_target": "B1+",
+      "material_type": "spontaneous_conversation_excerpt",
+      "narrators_type": "human_spontaneous_conversation",
+      "path": "assets/audio/human/opiskelijan-nakokulma/kahvikupin-aaressa.mp3",
+      "subtitles_path": "assets/audio/human/opiskelijan-nakokulma/kahvikupin-aaressa.fi.vtt",
+      "duration_seconds": 47.02,
+      "scene_uk": "Подкаст університету. Студент розповідає про себе. Порада викладачам: хтось на курсі потребує допомоги.",
+      "questions": [
+        {
+          "id": "talk-kahvikupin-aaressa-q1",
+          "prompt_fi": "Milloin asia otetaan puheeksi?",
+          "options_fi": [
+            "Kun tarve tulee tietoon",
+            "Kun uusi kurssi alkaa",
+            "Kun joku jää jälkeen"
+          ],
+          "correct_index": 0,
+          "why_uk": "Запитати варто тоді, коли викладач дізнається про особливу потребу.",
+          "evidence_fi": "sit ku teille selviää"
+        },
+        {
+          "id": "talk-kahvikupin-aaressa-q2",
+          "prompt_fi": "Mihin hyvää keskustelua verrataan?",
+          "options_fi": [
+            "Kotimatkaan työkaverin kanssa",
+            "Kahvihetkeen ystävän kanssa",
+            "Puheluun omalle perheelle"
+          ],
+          "correct_index": 1,
+          "why_uk": "Говорити варто так, як із добрим другом за кавою.",
+          "evidence_fi": "ihan samalla lailla ku juttelisit"
+        },
+        {
+          "id": "talk-kahvikupin-aaressa-q3",
+          "prompt_fi": "Mitä näin yleensä saadaan?",
+          "options_fi": [
+            "Nopein ratkaisu",
+            "Vähiten virheitä",
+            "Toimivin yhteistyö"
+          ],
+          "correct_index": 2,
+          "why_uk": "Невимушена розмова зазвичай дає найкращу співпрацю.",
+          "evidence_fi": "paras yhteistyö"
+        }
+      ],
+      "spoken_forms": [
+        {
+          "said_fi": "rohkasen",
+          "written_fi": "rohkaisen"
+        },
+        {
+          "said_fi": "tämmönen",
+          "written_fi": "tällainen"
+        },
+        {
+          "said_fi": "rohkeesti",
+          "written_fi": "rohkeasti"
+        },
+        {
+          "said_fi": "sua",
+          "written_fi": "sinua"
+        },
+        {
+          "said_fi": "ku juttelisit",
+          "written_fi": "kuin juttelisit"
+        },
+        {
+          "said_fi": "jollekki",
+          "written_fi": "jollekin"
+        }
+      ],
+      "speak_fi": "Uusi ihminen tulee ryhmääsi tai työpaikallesi. Miten aloitat keskustelun hänen kanssaan?",
+      "speak_uk": "До твоєї групи чи на роботу приходить нова людина. Як ти починаєш із нею розмову?",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:b6225d1f03566edbcd2d5ef89e34b34608dccb80e9711c5d438321d493743723"
+      }
+    },
+    {
+      "id": "talk-kiitos-palvelusta",
+      "recording_id": "kiitos-palvelusta",
+      "title_fi": "Palautetta",
+      "topic": "services",
+      "level_target": "B1+",
+      "material_type": "spontaneous_conversation_excerpt",
+      "narrators_type": "human_spontaneous_conversation",
+      "path": "assets/audio/human/opiskelijan-nakokulma/kiitos-palvelusta.mp3",
+      "subtitles_path": "assets/audio/human/opiskelijan-nakokulma/kiitos-palvelusta.fi.vtt",
+      "duration_seconds": 50.52,
+      "scene_uk": "Подкаст університету. Студент розповідає про себе. Тут — про обслуговування.",
+      "questions": [
+        {
+          "id": "talk-kiitos-palvelusta-q1",
+          "prompt_fi": "Mitä myönteisestä palautteesta sanotaan?",
+          "options_fi": [
+            "Se unohtuu kovin nopeasti.",
+            "Se tuottaa lisää hyvää.",
+            "Se nolostuttaa monia."
+          ],
+          "correct_index": 1,
+          "why_uk": "Добрий відгук живить сам себе й допомагає рухатися далі.",
+          "evidence_fi": "se ruokkii taas itteensä"
+        },
+        {
+          "id": "talk-kiitos-palvelusta-q2",
+          "prompt_fi": "Mitä puhuja tekee saatuaan apua?",
+          "options_fi": [
+            "Kirjoittaa arvion verkkoon",
+            "Kehuu sitä ääneen",
+            "Suosittelee paikkaa tutuille"
+          ],
+          "correct_index": 1,
+          "why_uk": "Людині, яка допомогла, прямо кажуть, що обслуговування було дуже добрим.",
+          "evidence_fi": "tosi hyvää palvelua, siitä huolimatta"
+        },
+        {
+          "id": "talk-kiitos-palvelusta-q3",
+          "prompt_fi": "Mitä työntekijät usein vastaavat?",
+          "options_fi": [
+            "Että eivät itse tajunneet sitä",
+            "Että tekivät vain omaa työtään",
+            "Että ovat saaneet koulutusta"
+          ],
+          "correct_index": 0,
+          "why_uk": "Люди часто не знали, що роблять саме так, як треба.",
+          "evidence_fi": "mä en ymmärtäny"
+        }
+      ],
+      "spoken_forms": [
+        {
+          "said_fi": "aikaseks",
+          "written_fi": "aikaiseksi"
+        },
+        {
+          "said_fi": "itteensä",
+          "written_fi": "itseään"
+        },
+        {
+          "said_fi": "oon kokenu",
+          "written_fi": "olen kokenut"
+        },
+        {
+          "said_fi": "mua on autettu",
+          "written_fi": "minua on autettu"
+        },
+        {
+          "said_fi": "rajote",
+          "written_fi": "rajoite"
+        },
+        {
+          "said_fi": "aijaa",
+          "written_fi": "ai jaa"
+        },
+        {
+          "said_fi": "en tienny",
+          "written_fi": "en tiennyt"
+        },
+        {
+          "said_fi": "vammasia",
+          "written_fi": "vammaisia"
+        }
+      ],
+      "speak_fi": "Kerro hyvästä palvelusta, jonka olet saanut. Mitä työntekijä teki, ja mitä sanoit hänelle?",
+      "speak_uk": "Розкажи про випадок, коли тебе добре обслужили. Що зробив працівник і що було сказано йому у відповідь?",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:6bca9365d90fa9eab061d3a3508d3e9a67ca7642825c3668903ddfc7e43ce2a4"
+      }
+    },
+    {
+      "id": "talk-eli-sana",
+      "recording_id": "eli-sana",
+      "title_fi": "Opettajan vinkki",
+      "topic": "work",
+      "level_target": "B2.1",
+      "material_type": "spontaneous_conversation_excerpt",
+      "narrators_type": "human_spontaneous_conversation",
+      "path": "assets/audio/human/kieli-opetuksessa/eli-sana.mp3",
+      "subtitles_path": "assets/audio/human/kieli-opetuksessa/eli-sana.fi.vtt",
+      "duration_seconds": 50.18,
+      "scene_uk": "Подкаст університету про фінську як другу мову. Тут — про один прийом викладача.",
+      "questions": [
+        {
+          "id": "talk-eli-sana-q1",
+          "prompt_fi": "Kumpi ilmaus sanotaan ensin, helppo vai ammattikielinen?",
+          "options_fi": [
+            "Aina helppo",
+            "Aina ammattikielinen",
+            "Kumpi tahansa"
+          ],
+          "correct_index": 2,
+          "why_uk": "Можна почати з простого, а можна й навпаки.",
+          "evidence_fi": "Tai toisin päin"
+        },
+        {
+          "id": "talk-eli-sana-q2",
+          "prompt_fi": "Mitä kuulija saa ensinnäkin?",
+          "options_fi": [
+            "Pidemmän hetken miettiä",
+            "Selvän kuvan mieleensä",
+            "Luvan kysyä uudestaan"
+          ],
+          "correct_index": 0,
+          "why_uk": "Поки думку повторюють, є більше часу її зрозуміти.",
+          "evidence_fi": "antaa ensinnäkin aikaa"
+        },
+        {
+          "id": "talk-eli-sana-q3",
+          "prompt_fi": "Mitä puhuja neuvoo lopuksi?",
+          "options_fi": [
+            "Käyttämään yhtä sanaa",
+            "Puhumaan hitaammin",
+            "Piirtämään taululle"
+          ],
+          "correct_index": 0,
+          "why_uk": "Порада наприкінці: частіше казати це коротке слово.",
+          "evidence_fi": "suosittelen eli-sanan käyttöä"
+        }
+      ],
+      "spoken_forms": [
+        {
+          "said_fi": "selkeesti",
+          "written_fi": "selkeästi"
+        },
+        {
+          "said_fi": "tarkottaa",
+          "written_fi": "tarkoittaa"
+        },
+        {
+          "said_fi": "tää",
+          "written_fi": "tämä"
+        },
+        {
+          "said_fi": "kaks",
+          "written_fi": "kaksi"
+        },
+        {
+          "said_fi": "vaihtoehtosta",
+          "written_fi": "vaihtoehtoista"
+        },
+        {
+          "said_fi": "jotka tukee",
+          "written_fi": "jotka tukevat"
+        }
+      ],
+      "speak_fi": "Selitä yksi vaikea sana omasta työstäsi tai opinnoistasi. Sano ensin sana ja sitten eli sekä helppo selitys.",
+      "speak_uk": "Поясни одне складне слово зі своєї роботи чи навчання. Спершу назви слово, потім скажи eli й дай просте пояснення.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:0b770c964233079a36cc2e0e41db2bc9bba167d4f3472ae1019452c4907e1bc8"
+      }
+    },
+    {
+      "id": "talk-arjen-kieli",
+      "recording_id": "arjen-kieli",
+      "title_fi": "Kuinka kauan?",
+      "topic": "society",
+      "level_target": "B2.1",
+      "material_type": "spontaneous_conversation_excerpt",
+      "narrators_type": "human_spontaneous_conversation",
+      "path": "assets/audio/human/kieli-opetuksessa/arjen-kieli.mp3",
+      "subtitles_path": "assets/audio/human/kieli-opetuksessa/arjen-kieli.fi.vtt",
+      "duration_seconds": 41.51,
+      "scene_uk": "Подкаст університету про фінську як другу мову. Тут — про студентів, які приїхали до Фінляндії ще школярами.",
+      "questions": [
+        {
+          "id": "talk-arjen-kieli-q1",
+          "prompt_fi": "Kauanko arkikielen oppiminen vie?",
+          "options_fi": [
+            "Viitisen vuotta",
+            "Puolisen vuotta",
+            "Pari vuotta"
+          ],
+          "correct_index": 2,
+          "why_uk": "Побутову мову зазвичай опановують приблизно за два роки.",
+          "evidence_fi": "noin kaks vuotta"
+        },
+        {
+          "id": "talk-arjen-kieli-q2",
+          "prompt_fi": "Miten opiskelun kieli kehittyy arkikieleen verrattuna?",
+          "options_fi": [
+            "Suunnilleen samaan tahtiin",
+            "Vähän nopeammin",
+            "Moninkertaisesti hitaammin"
+          ],
+          "correct_index": 2,
+          "why_uk": "Мова навчання й науки розвивається набагато повільніше.",
+          "evidence_fi": "ihan hirveesti hitaammin"
+        },
+        {
+          "id": "talk-arjen-kieli-q3",
+          "prompt_fi": "Missä kielivaikeudet huomataan usein ensin?",
+          "options_fi": [
+            "Suullisissa kokeissa",
+            "Kirjallisissa töissä",
+            "Ryhmän keskusteluissa"
+          ],
+          "correct_index": 1,
+          "why_uk": "Труднощі часто стають помітні тоді, коли треба писати.",
+          "evidence_fi": "kun kirjotetaan"
+        }
+      ],
+      "spoken_forms": [
+        {
+          "said_fi": "varsinki",
+          "written_fi": "varsinkin"
+        },
+        {
+          "said_fi": "muuttanu",
+          "written_fi": "muuttanut"
+        },
+        {
+          "said_fi": "semmonen",
+          "written_fi": "sellainen"
+        },
+        {
+          "said_fi": "kaks",
+          "written_fi": "kaksi"
+        },
+        {
+          "said_fi": "hirveesti",
+          "written_fi": "hirveästi"
+        },
+        {
+          "said_fi": "kirjotetaan",
+          "written_fi": "kirjoitetaan"
+        }
+      ],
+      "speak_fi": "Milloin sinun on helpompi käyttää suomea: puhuessasi vai kirjoittaessasi? Kerro, mistä se johtuu.",
+      "speak_uk": "Коли тобі легше користуватися фінською: під час розмови чи на письмі? Розкажи, чому так.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:03328d69330ad7b7444140a62d18f21223d65fe5ef6fadb7126d6fcae2a2ce75"
+      }
+    },
+    {
+      "id": "talk-ensin-potilas",
+      "recording_id": "ensin-potilas",
+      "title_fi": "Lääkärikurssi",
+      "topic": "work",
+      "level_target": "B2.1",
+      "material_type": "spontaneous_conversation_excerpt",
+      "narrators_type": "human_spontaneous_conversation",
+      "path": "assets/audio/human/kieli-opetuksessa/ensin-potilas.mp3",
+      "subtitles_path": "assets/audio/human/kieli-opetuksessa/ensin-potilas.fi.vtt",
+      "duration_seconds": 57.68,
+      "scene_uk": "Подкаст університету про фінську як другу мову. Курс для лікарів з інших країн. Раніше він починався з установ: хто за що відповідає.",
+      "questions": [
+        {
+          "id": "talk-ensin-potilas-q1",
+          "prompt_fi": "Kuka ehdotti muutosta?",
+          "options_fi": [
+            "Kurssin osallistujat",
+            "Suomen kielen opettajat",
+            "Sairaalan johtajat"
+          ],
+          "correct_index": 1,
+          "why_uk": "Змінити порядок запропонували викладачі мови.",
+          "evidence_fi": "kielenopettajat sitten ehdotettiin"
+        },
+        {
+          "id": "talk-ensin-potilas-q2",
+          "prompt_fi": "Mitä kurssilla harjoiteltiin muutoksen jälkeen ensin?",
+          "options_fi": [
+            "Keskustelua vastaanotolla",
+            "Lähetteen kirjoittamista",
+            "Leikkaussalin sanastoa"
+          ],
+          "correct_index": 0,
+          "why_uk": "Спершу вчили, що каже пацієнт і що відповідає лікар.",
+          "evidence_fi": "niin mitä potilas sanoo"
+        },
+        {
+          "id": "talk-ensin-potilas-q3",
+          "prompt_fi": "Mitä käsiteltiin sen jälkeen?",
+          "options_fi": [
+            "Lääkkeiden suomenkielisiä nimiä",
+            "Lääkärin oikeuksia työssä",
+            "Potilaan hoitopolkua"
+          ],
+          "correct_index": 2,
+          "why_uk": "Далі розбирали, звідки пацієнт прийшов і куди піде.",
+          "evidence_fi": "mistä tämä potilas tuli"
+        }
+      ],
+      "spoken_forms": [
+        {
+          "said_fi": "me kielenopettajat sitten ehdotettiin",
+          "written_fi": "me kielenopettajat sitten ehdotimme"
+        },
+        {
+          "said_fi": "semmosista",
+          "written_fi": "sellaisista"
+        },
+        {
+          "said_fi": "lääkäriks",
+          "written_fi": "lääkäriksi"
+        },
+        {
+          "said_fi": "sun eteen",
+          "written_fi": "sinun eteesi"
+        },
+        {
+          "said_fi": "harjoteltiin",
+          "written_fi": "harjoiteltiin"
+        },
+        {
+          "said_fi": "lähdetäänki",
+          "written_fi": "lähdetäänkin"
+        },
+        {
+          "said_fi": "helpottu",
+          "written_fi": "helpottui"
+        }
+      ],
+      "speak_fi": "Miten sinä opit uuden asian parhaiten: ensin säännöt vai ensin käytäntö? Kerro esimerkki.",
+      "speak_uk": "Як тобі легше вивчати нове: спершу правила чи спершу практика? Наведи приклад.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:b9af0b4a82991f308f42bef3bae998acdf79c2e37715093cd795ee922343c0bc"
+      }
+    },
+    {
+      "id": "talk-kurssin-saannot",
+      "recording_id": "kurssin-saannot",
+      "title_fi": "Kurssin alussa",
+      "topic": "society",
+      "level_target": "B2.1",
+      "material_type": "spontaneous_conversation_excerpt",
+      "narrators_type": "human_spontaneous_conversation",
+      "path": "assets/audio/human/kieli-opetuksessa/kurssin-saannot.mp3",
+      "subtitles_path": "assets/audio/human/kieli-opetuksessa/kurssin-saannot.fi.vtt",
+      "duration_seconds": 44.59,
+      "scene_uk": "Подкаст університету про фінську як другу мову. Порада іншим викладачам.",
+      "questions": [
+        {
+          "id": "talk-kurssin-saannot-q1",
+          "prompt_fi": "Mihin säännöt voisi laittaa?",
+          "options_fi": [
+            "Sähköpostiin ennen kurssia",
+            "Oven viereen seinälle",
+            "Esityksen yhdelle sivulle"
+          ],
+          "correct_index": 2,
+          "why_uk": "Досить одного слайда, де це написано.",
+          "evidence_fi": "ihan joka kurssille kieliperiaatteet, tai yks dia"
+        },
+        {
+          "id": "talk-kurssin-saannot-q2",
+          "prompt_fi": "Mikä keskustelussa on sallittua?",
+          "options_fi": [
+            "Koneen avulla kääntäminen",
+            "Useamman kielen käyttö",
+            "Pelkkä kuunteleminen"
+          ],
+          "correct_index": 1,
+          "why_uk": "Можна користуватися й іншими мовами, щоб знайти слово.",
+          "evidence_fi": "saa käyttää apukieliä"
+        },
+        {
+          "id": "talk-kurssin-saannot-q3",
+          "prompt_fi": "Mitä kielestä pitäisi kertoa?",
+          "options_fi": [
+            "Vaikuttaako se arvosanaan",
+            "Voiko työn palauttaa englanniksi",
+            "Saako apua oikolukuun"
+          ],
+          "correct_index": 0,
+          "why_uk": "Треба сказати, чи оцінюють у роботах і мову.",
+          "evidence_fi": "arvioidaanko sitä"
+        }
+      ],
+      "spoken_forms": [
+        {
+          "said_fi": "mun mielest",
+          "written_fi": "minun mielestäni"
+        },
+        {
+          "said_fi": "tämmöset",
+          "written_fi": "tällaiset"
+        },
+        {
+          "said_fi": "yks",
+          "written_fi": "yksi"
+        },
+        {
+          "said_fi": "suomeks",
+          "written_fi": "suomeksi"
+        },
+        {
+          "said_fi": "onks",
+          "written_fi": "onko"
+        },
+        {
+          "said_fi": "sama ku",
+          "written_fi": "sama kuin"
+        },
+        {
+          "said_fi": "kirjotetaan",
+          "written_fi": "kirjoitetaan"
+        }
+      ],
+      "speak_fi": "Mitkä kaksi sääntöä haluaisit suomen kurssille? Perustele ne.",
+      "speak_uk": "Які два правила тобі хотілося б мати на курсі фінської? Поясни, чому саме ці.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:b02204bb9abcdecb805bae4e0b67514c9089b521842ca56d5d0778555b371e1c"
+      }
+    },
+    {
+      "id": "talk-sana-omasta-kielesta",
+      "recording_id": "sana-omasta-kielesta",
+      "title_fi": "Ensimmäinen tapaaminen",
+      "topic": "culture",
+      "level_target": "B2.1",
+      "material_type": "spontaneous_conversation_excerpt",
+      "narrators_type": "human_spontaneous_conversation",
+      "path": "assets/audio/human/kieli-opetuksessa/sana-omasta-kielesta.mp3",
+      "subtitles_path": "assets/audio/human/kieli-opetuksessa/sana-omasta-kielesta.fi.vtt",
+      "duration_seconds": 44.59,
+      "scene_uk": "Подкаст університету про фінську як другу мову. Тут — про групу, де люди говорять різними мовами.",
+      "questions": [
+        {
+          "id": "talk-sana-omasta-kielesta-q1",
+          "prompt_fi": "Mihin aiheeseen sanat liittyivät?",
+          "options_fi": [
+            "Perheeseen ja kotiin",
+            "Ruokaan ja juhliin",
+            "Kadulla kulkemiseen"
+          ],
+          "correct_index": 2,
+          "why_uk": "Кожен навчив інших слова про дорожній рух.",
+          "evidence_fi": "liikenteeseen liittyvän sanan"
+        },
+        {
+          "id": "talk-sana-omasta-kielesta-q2",
+          "prompt_fi": "Mitä toinen puhuja opettaa?",
+          "options_fi": [
+            "Suomea juuri maahan muuttaneille",
+            "Sitä, miten kieli toimii",
+            "Vieraita kieliä aikuisille"
+          ],
+          "correct_index": 1,
+          "why_uk": "Ця людина викладає переважно мовознавство.",
+          "evidence_fi": "opetan kielitiedettä"
+        },
+        {
+          "id": "talk-sana-omasta-kielesta-q3",
+          "prompt_fi": "Mitä opettaja ajattelee kielten vertailusta?",
+          "options_fi": [
+            "Se on joskus hankalaa.",
+            "Se on tentissä tarpeen.",
+            "Se on todella hauskaa."
+          ],
+          "correct_index": 2,
+          "why_uk": "Порівнювати явища в різних мовах — справжня насолода.",
+          "evidence_fi": "tosi herkullista"
+        }
+      ],
+      "spoken_forms": [
+        {
+          "said_fi": "must oli",
+          "written_fi": "minusta oli"
+        },
+        {
+          "said_fi": "hirveen",
+          "written_fi": "hirveän"
+        },
+        {
+          "said_fi": "tämmönen",
+          "written_fi": "tällainen"
+        },
+        {
+          "said_fi": "kaikki esitteli",
+          "written_fi": "kaikki esittelivät"
+        },
+        {
+          "said_fi": "näkyväks",
+          "written_fi": "näkyväksi"
+        },
+        {
+          "said_fi": "kysyy",
+          "written_fi": "kysyä"
+        },
+        {
+          "said_fi": "mites",
+          "written_fi": "miten"
+        },
+        {
+          "said_fi": "joku muu",
+          "written_fi": "jokin muu"
+        }
+      ],
+      "speak_fi": "Opeta yksi sana äidinkielestäsi. Kerro suomeksi, mitä se tarkoittaa ja milloin sitä käytetään.",
+      "speak_uk": "Навчи інших одного слова зі своєї рідної мови. Поясни фінською, що воно означає і коли його кажуть.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:d32b2c54ea24407350bab013801948ce4c49fec1e2f408475fad65f4fae73d51"
+      }
+    },
+    {
+      "id": "talk-laiskuuden-puolelle",
+      "recording_id": "laiskuuden-puolelle",
+      "title_fi": "Varoituksen sana",
+      "topic": "society",
+      "level_target": "B1+",
+      "material_type": "spontaneous_conversation_excerpt",
+      "narrators_type": "human_spontaneous_conversation",
+      "path": "assets/audio/human/kieli-opetuksessa/laiskuuden-puolelle.mp3",
+      "subtitles_path": "assets/audio/human/kieli-opetuksessa/laiskuuden-puolelle.fi.vtt",
+      "duration_seconds": 47.39,
+      "scene_uk": "Подкаст університету про фінську як другу мову. Тут — про штучний інтелект у вивченні мови.",
+      "questions": [
+        {
+          "id": "talk-laiskuuden-puolelle-q1",
+          "prompt_fi": "Mistä puhuja varoittaa?",
+          "options_fi": [
+            "Virheellisistä vastauksista",
+            "Oman ajattelun vähenemisestä",
+            "Omien tietojen leviämisestä"
+          ],
+          "correct_index": 1,
+          "why_uk": "Небезпека в тому, що людина перестає шукати слова сама.",
+          "evidence_fi": "laiskuuden puolelle"
+        },
+        {
+          "id": "talk-laiskuuden-puolelle-q2",
+          "prompt_fi": "Mihin kielitaitoa verrataan?",
+          "options_fi": [
+            "Työkaluun",
+            "Kehon osaan",
+            "Soittimeen"
+          ],
+          "correct_index": 1,
+          "why_uk": "Уміння порівнюють із м'язом: без вправ він слабшає.",
+          "evidence_fi": "voi surkastua se lihas"
+        },
+        {
+          "id": "talk-laiskuuden-puolelle-q3",
+          "prompt_fi": "Mitä puhuja sanoo tekoälystä?",
+          "options_fi": [
+            "Sitä voi käyttää harkiten.",
+            "Se säästää paljon aikaa.",
+            "Se auttaa eniten alussa."
+          ],
+          "correct_index": 0,
+          "why_uk": "Користуватися можна, але обережно.",
+          "evidence_fi": "jos käytät apuna"
+        }
+      ],
+      "spoken_forms": [
+        {
+          "said_fi": "varotuksen",
+          "written_fi": "varoituksen"
+        },
+        {
+          "said_fi": "menis",
+          "written_fi": "menisi"
+        },
+        {
+          "said_fi": "katotaan",
+          "written_fi": "katsotaan"
+        },
+        {
+          "said_fi": "tää",
+          "written_fi": "tämä"
+        },
+        {
+          "said_fi": "sillon",
+          "written_fi": "silloin"
+        },
+        {
+          "said_fi": "ilmasta",
+          "written_fi": "ilmaista"
+        }
+      ],
+      "speak_fi": "Milloin käytät tekoälyä apuna, kun puhut tai kirjoitat suomea? Kerro, mitä teet ensin itse.",
+      "speak_uk": "Коли ти користуєшся штучним інтелектом, щоб говорити чи писати фінською? Розкажи, що робиш спершу самостійно.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:38e4bcc1352e328f5db798900ac51d0158aa98e82a239a9b51b41d8f31315a80"
+      }
+    },
+    {
+      "id": "talk-korjaa-virheeni",
+      "recording_id": "korjaa-virheeni",
+      "title_fi": "Viime tunnilla",
+      "topic": "society",
+      "level_target": "B2.1",
+      "material_type": "spontaneous_conversation_excerpt",
+      "narrators_type": "human_spontaneous_conversation",
+      "path": "assets/audio/human/kieli-opetuksessa/korjaa-virheeni.mp3",
+      "subtitles_path": "assets/audio/human/kieli-opetuksessa/korjaa-virheeni.fi.vtt",
+      "duration_seconds": 60.29,
+      "scene_uk": "Подкаст університету про фінську як другу мову. Тут — про урок зі штучним інтелектом.",
+      "questions": [
+        {
+          "id": "talk-korjaa-virheeni-q1",
+          "prompt_fi": "Minkä roolin tekoäly sai?",
+          "options_fi": [
+            "Opiskelukaverin",
+            "Toimittajan",
+            "Opettajan"
+          ],
+          "correct_index": 2,
+          "why_uk": "Програмі казали бути вчителем фінської.",
+          "evidence_fi": "olet minun suomen kielen opettajani"
+        },
+        {
+          "id": "talk-korjaa-virheeni-q2",
+          "prompt_fi": "Mitä opiskelijat tekivät, kun korjaukset olivat valmiit?",
+          "options_fi": [
+            "Vertasivat niitä alkuperäiseen",
+            "Valitsivat niistä parhaimmat",
+            "Laskivat virheiden määrän"
+          ],
+          "correct_index": 0,
+          "why_uk": "Виправлене треба було порівняти зі своїм текстом.",
+          "evidence_fi": "joutu vertailemaan niitä"
+        },
+        {
+          "id": "talk-korjaa-virheeni-q3",
+          "prompt_fi": "Mitä käyttäjältä vaaditaan?",
+          "options_fi": [
+            "Melko vahvaa kielitaitoa",
+            "Oikein tarkkoja kysymyksiä",
+            "Kokemusta tietokoneista"
+          ],
+          "correct_index": 0,
+          "why_uk": "Щоб оцінити відповідь програми, треба вже добре знати мову.",
+          "evidence_fi": "sen verran korkee"
+        }
+      ],
+      "spoken_forms": [
+        {
+          "said_fi": "harjoteltiin",
+          "written_fi": "harjoiteltiin"
+        },
+        {
+          "said_fi": "yks oli sellanen",
+          "written_fi": "yksi oli sellainen"
+        },
+        {
+          "said_fi": "oli korjannu",
+          "written_fi": "oli korjannut"
+        },
+        {
+          "said_fi": "joutu vertailemaan",
+          "written_fi": "joutui vertailemaan"
+        },
+        {
+          "said_fi": "vois",
+          "written_fi": "voisi"
+        },
+        {
+          "said_fi": "nopeesti",
+          "written_fi": "nopeasti"
+        },
+        {
+          "said_fi": "onks se",
+          "written_fi": "onko se"
+        },
+        {
+          "said_fi": "käyttökelposta",
+          "written_fi": "käyttökelpoista"
+        }
+      ],
+      "speak_fi": "Luotatko tekoälyn korjauksiin? Kerro, miten tarkistat, että korjattu lause on oikein.",
+      "speak_uk": "Чи довіряєш ти виправленням штучного інтелекту? Розкажи, як перевіряєш, що виправлене речення правильне.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:c8df553a0779970bab2d5c59fe4265be2db94ad09d03ad6e971b0fe9a436440a"
+      }
+    },
+    {
+      "id": "talk-painia-kielen-kanssa",
+      "recording_id": "painia-kielen-kanssa",
+      "title_fi": "Erään tutkimuksen tulos",
+      "topic": "society",
+      "level_target": "B2.1",
+      "material_type": "spontaneous_conversation_excerpt",
+      "narrators_type": "human_spontaneous_conversation",
+      "path": "assets/audio/human/kieli-opetuksessa/painia-kielen-kanssa.mp3",
+      "subtitles_path": "assets/audio/human/kieli-opetuksessa/painia-kielen-kanssa.fi.vtt",
+      "duration_seconds": 49.53,
+      "scene_uk": "Подкаст університету про фінську як другу мову. Порівнювали дві групи студентів: одна говорила однією мовою, друга — кількома.",
+      "questions": [
+        {
+          "id": "talk-painia-kielen-kanssa-q1",
+          "prompt_fi": "Kummalla ryhmällä oli enemmän vaikeuksia?",
+          "options_fi": [
+            "Monikielisellä",
+            "Yksikielisellä",
+            "Kummallakin yhtä paljon"
+          ],
+          "correct_index": 0,
+          "why_uk": "Більше труднощів було в багатомовної групи.",
+          "evidence_fi": "koki enemmän vaikeuksia"
+        },
+        {
+          "id": "talk-painia-kielen-kanssa-q2",
+          "prompt_fi": "Kumpi menestyi lopulta paremmin?",
+          "options_fi": [
+            "Yksikielinen ryhmä",
+            "Molemmat yhtä hyvin",
+            "Monikielinen ryhmä"
+          ],
+          "correct_index": 2,
+          "why_uk": "Наприкінці багатомовна група мала вищий результат.",
+          "evidence_fi": "lopussa oli korkeampi"
+        },
+        {
+          "id": "talk-painia-kielen-kanssa-q3",
+          "prompt_fi": "Mitä ryhmältä puhujan mielestä vaaditaan?",
+          "options_fi": [
+            "Ennakkoluulottomuutta",
+            "Kärsivällisyyttä",
+            "Aktiivisuutta"
+          ],
+          "correct_index": 1,
+          "why_uk": "Треба мати терпіння попрацювати над мовними питаннями.",
+          "evidence_fi": "kun me maltetaan"
+        }
+      ],
+      "spoken_forms": [
+        {
+          "said_fi": "tää",
+          "written_fi": "tämä"
+        },
+        {
+          "said_fi": "mua jotenkin kannustanu",
+          "written_fi": "minua jotenkin kannustanut"
+        },
+        {
+          "said_fi": "haasteet tuntuu",
+          "written_fi": "haasteet tuntuvat"
+        },
+        {
+          "said_fi": "ne usein siivittää",
+          "written_fi": "ne usein siivittävät"
+        },
+        {
+          "said_fi": "korkeemmalle",
+          "written_fi": "korkeammalle"
+        },
+        {
+          "said_fi": "tarkota",
+          "written_fi": "tarkoita"
+        },
+        {
+          "said_fi": "me maltetaan",
+          "written_fi": "me maltamme"
+        }
+      ],
+      "speak_fi": "Kerro asiasta, joka oli aluksi vaikea mutta josta oli lopulta hyötyä.",
+      "speak_uk": "Розкажи про те, що спершу було важким, а зрештою стало в пригоді.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:12717b97c70a04d926173510ff7f16e2bb66d482fd0d69723084f478b90a9a7c"
+      }
+    },
+    {
+      "id": "talk-vain-minulla-on-vaikeaa",
+      "recording_id": "vain-minulla-on-vaikeaa",
+      "title_fi": "Luulo ja totuus",
+      "topic": "identity",
+      "level_target": "B2.1",
+      "material_type": "spontaneous_conversation_excerpt",
+      "narrators_type": "human_spontaneous_conversation",
+      "path": "assets/audio/human/kieli-opetuksessa/vain-minulla-on-vaikeaa.mp3",
+      "subtitles_path": "assets/audio/human/kieli-opetuksessa/vain-minulla-on-vaikeaa.fi.vtt",
+      "duration_seconds": 55.48,
+      "scene_uk": "Подкаст університету про фінську як другу мову. Тут — про мову навчання.",
+      "questions": [
+        {
+          "id": "talk-vain-minulla-on-vaikeaa-q1",
+          "prompt_fi": "Millaisen opiskelijan ajatuksia puhuja kuvailee?",
+          "options_fi": [
+            "Ensimmäistä kurssiaan käyvän",
+            "Suomea toisena kielenä puhuvan",
+            "Kesken vuoden aloittaneen"
+          ],
+          "correct_index": 1,
+          "why_uk": "Так думає людина, для якої фінська не рідна.",
+          "evidence_fi": "koska minulle suomi ei oo äidinkieli"
+        },
+        {
+          "id": "talk-vain-minulla-on-vaikeaa-q2",
+          "prompt_fi": "Milloin opiskelun kieltä opetellaan eniten?",
+          "options_fi": [
+            "Opintojen alkuvuosina",
+            "Lopputyön aikana",
+            "Jo ennen yliopistoa"
+          ],
+          "correct_index": 0,
+          "why_uk": "Мови науки вчаться всі, саме на перших двох курсах.",
+          "evidence_fi": "toisen vuoden aikana"
+        },
+        {
+          "id": "talk-vain-minulla-on-vaikeaa-q3",
+          "prompt_fi": "Missä yleiskieli opitaan?",
+          "options_fi": [
+            "Kotona ennen koulua",
+            "Lukion viimeisillä kursseilla",
+            "Peruskoulun alaluokilla"
+          ],
+          "correct_index": 2,
+          "why_uk": "Літературну мову всі починають учити в молодшій школі.",
+          "evidence_fi": "siellä alakoulussa"
+        }
+      ],
+      "spoken_forms": [
+        {
+          "said_fi": "jatkasin tosta",
+          "written_fi": "jatkaisin tuosta"
+        },
+        {
+          "said_fi": "harhaki",
+          "written_fi": "harhakin"
+        },
+        {
+          "said_fi": "ei oo",
+          "written_fi": "ei ole"
+        },
+        {
+          "said_fi": "me alotettiin",
+          "written_fi": "me aloitimme"
+        },
+        {
+          "said_fi": "sellanen",
+          "written_fi": "sellainen"
+        },
+        {
+          "said_fi": "seki",
+          "written_fi": "sekin"
+        },
+        {
+          "said_fi": "tietenki",
+          "written_fi": "tietenkin"
+        }
+      ],
+      "speak_fi": "Milloin sinusta on tuntunut, että kaikki muut osaavat paremmin? Mikä auttoi silloin?",
+      "speak_uk": "Коли тобі здавалося, що всі інші вміють краще? Що тоді допомогло?",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:bd96840816609d206212a079d2ac2a3e03d2383c42a304bb6b484a629370b48e"
+      }
+    },
+    {
+      "id": "talk-pikkuhiljaa-pois",
+      "recording_id": "pikkuhiljaa-pois",
+      "title_fi": "Professori esittäytyy",
+      "topic": "identity",
+      "level_target": "B1+",
+      "material_type": "spontaneous_conversation_excerpt",
+      "narrators_type": "human_spontaneous_conversation",
+      "path": "assets/audio/human/opiskelu-ennen-ja-nyt/pikkuhiljaa-pois.mp3",
+      "subtitles_path": "assets/audio/human/opiskelu-ennen-ja-nyt/pikkuhiljaa-pois.fi.vtt",
+      "duration_seconds": 44.04,
+      "scene_uk": "Подкаст університету про студентів колись і тепер. Професор розповідає про себе.",
+      "questions": [
+        {
+          "id": "talk-pikkuhiljaa-pois-q1",
+          "prompt_fi": "Kauanko professori on ollut yliopistolla?",
+          "options_fi": [
+            "Vajaat kaksi vuosikymmentä",
+            "Tasan kolme vuosikymmentä",
+            "Reilut neljä vuosikymmentä"
+          ],
+          "correct_index": 2,
+          "why_uk": "Професор уже сорок три роки в цьому університеті.",
+          "evidence_fi": "neljäkymmentäkolme vuotta"
+        },
+        {
+          "id": "talk-pikkuhiljaa-pois-q2",
+          "prompt_fi": "Mikä päättyi viime kuussa?",
+          "options_fi": [
+            "Koko työsuhde",
+            "Johtajan tehtävä",
+            "Viimeinen kurssi"
+          ],
+          "correct_index": 1,
+          "why_uk": "Керівна робота завершилася наприкінці минулого місяця.",
+          "evidence_fi": "loppunut viime kuun lopussa"
+        },
+        {
+          "id": "talk-pikkuhiljaa-pois-q3",
+          "prompt_fi": "Milloin hän jää eläkkeelle?",
+          "options_fi": [
+            "Vuoden lopussa",
+            "Syksyllä",
+            "Kesällä"
+          ],
+          "correct_index": 2,
+          "why_uk": "Вихід на пенсію буде влітку.",
+          "evidence_fi": "jäämässä eläkkeelle kesällä"
+        }
+      ],
+      "spoken_forms": [
+        {
+          "said_fi": "tän",
+          "written_fi": "tämän"
+        },
+        {
+          "said_fi": "opiskelijoitten",
+          "written_fi": "opiskelijoiden"
+        }
+      ],
+      "near_written": true,
+      "speak_fi": "Kerro työstäsi tai opinnoistasi: kauanko olet ollut siellä, ja mikä on muuttunut?",
+      "speak_uk": "Розкажи про свою роботу чи навчання: скільки часу ти там і що змінилося?",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:a181e3f59d3f456fe00a8c0c82cab0ebeaccc1e85d0c022b4a0f94b6e9e49716"
+      }
+    },
+    {
+      "id": "talk-viimeisen-yon-ihme",
+      "recording_id": "viimeisen-yon-ihme",
+      "title_fi": "Määräajat",
+      "topic": "society",
+      "level_target": "B1+",
+      "material_type": "spontaneous_conversation_excerpt",
+      "narrators_type": "human_spontaneous_conversation",
+      "path": "assets/audio/human/opiskelu-ennen-ja-nyt/viimeisen-yon-ihme.mp3",
+      "subtitles_path": "assets/audio/human/opiskelu-ennen-ja-nyt/viimeisen-yon-ihme.fi.vtt",
+      "duration_seconds": 42.89,
+      "scene_uk": "Подкаст університету про студентів колись і тепер. Професор говорить про письмові роботи.",
+      "questions": [
+        {
+          "id": "talk-viimeisen-yon-ihme-q1",
+          "prompt_fi": "Miten viimeisen yön työ onnistuu?",
+          "options_fi": [
+            "Kokeneilta helposti",
+            "Useimmilta hyvin",
+            "Yleensä huonosti"
+          ],
+          "correct_index": 2,
+          "why_uk": "Студенти сподіваються на диво, але воно не дуже спрацьовує.",
+          "evidence_fi": "ei se oikein toimi"
+        },
+        {
+          "id": "talk-viimeisen-yon-ihme-q2",
+          "prompt_fi": "Mitä muuta kuin harjoitustöitä neuvo koskee?",
+          "options_fi": [
+            "Ryhmätöitä",
+            "Lopputöitä",
+            "Tenttejä"
+          ],
+          "correct_index": 1,
+          "why_uk": "Строки потрібні і для навчальних, і для дипломних робіт.",
+          "evidence_fi": "opinnäytteet myös"
+        },
+        {
+          "id": "talk-viimeisen-yon-ihme-q3",
+          "prompt_fi": "Mitä ohjaaja perinteisesti antoi opiskelijalle?",
+          "options_fi": [
+            "Aiheen ja lukulistan",
+            "Aiheen ja aikataulun",
+            "Pelkän aiheen"
+          ],
+          "correct_index": 2,
+          "why_uk": "Давали тему й казали прийти, коли все буде готове.",
+          "evidence_fi": "tos on aihe"
+        }
+      ],
+      "spoken_forms": [
+        {
+          "said_fi": "lisäks",
+          "written_fi": "lisäksi"
+        },
+        {
+          "said_fi": "opiskelijat luottaa",
+          "written_fi": "opiskelijat luottavat"
+        },
+        {
+          "said_fi": "viimesenä",
+          "written_fi": "viimeisenä"
+        },
+        {
+          "said_fi": "pitäis opettajat vastata",
+          "written_fi": "pitäisi opettajien vastata"
+        },
+        {
+          "said_fi": "harjotustyöt",
+          "written_fi": "harjoitustyöt"
+        },
+        {
+          "said_fi": "tos on",
+          "written_fi": "tuossa on"
+        },
+        {
+          "said_fi": "tuu",
+          "written_fi": "tule"
+        }
+      ],
+      "speak_fi": "Teetkö tehtävät ajoissa vai viime hetkellä? Kerro, miten se yleensä sujuu.",
+      "speak_uk": "Ти виконуєш завдання вчасно чи в останню мить? Розкажи, як це зазвичай минає.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:e5ba6017f5ef16d056ae8814623db89fd68add1125f7aa469725d4dc62f0f69f"
+      }
+    },
+    {
+      "id": "talk-sata-sivua",
+      "recording_id": "sata-sivua",
+      "title_fi": "Rutiinit",
+      "topic": "health",
+      "level_target": "B1+",
+      "material_type": "spontaneous_conversation_excerpt",
+      "narrators_type": "human_spontaneous_conversation",
+      "path": "assets/audio/human/opiskelu-ennen-ja-nyt/sata-sivua.mp3",
+      "subtitles_path": "assets/audio/human/opiskelu-ennen-ja-nyt/sata-sivua.fi.vtt",
+      "duration_seconds": 35.92,
+      "scene_uk": "Подкаст університету про студентів колись і тепер. Говорить психолог, який допомагає студентам.",
+      "questions": [
+        {
+          "id": "talk-sata-sivua-q1",
+          "prompt_fi": "Millaista opiskelun pitäisi olla?",
+          "options_fi": [
+            "Sellaista, josta saa palkinnon",
+            "Sellaista, johon on helppo tarttua",
+            "Sellaista, jota tehdään yhdessä"
+          ],
+          "correct_index": 1,
+          "why_uk": "Навчання має бути таким, щоб за нього спокійно братися.",
+          "evidence_fi": "ihan okei ryhtyä"
+        },
+        {
+          "id": "talk-sata-sivua-q2",
+          "prompt_fi": "Minkä perusteella asetetaan helposti liian kova tavoite?",
+          "options_fi": [
+            "Ystävän tulosten",
+            "Yhden hyvän päivän",
+            "Kurssin vaatimusten"
+          ],
+          "correct_index": 1,
+          "why_uk": "Раз удалося прочитати сто сторінок, і людина чекає цього щодня.",
+          "evidence_fi": "lukenu sata sivua"
+        },
+        {
+          "id": "talk-sata-sivua-q3",
+          "prompt_fi": "Mitä pitää ottaa huomioon?",
+          "options_fi": [
+            "Päivien erilaisuus",
+            "Muiden kurssien työt",
+            "Riittävä nukkuminen"
+          ],
+          "correct_index": 0,
+          "why_uk": "Дні бувають різні, і на це треба зважати.",
+          "evidence_fi": "kaikki päivät ei oo samanlaisia"
+        }
+      ],
+      "spoken_forms": [
+        {
+          "said_fi": "ainaki",
+          "written_fi": "ainakin"
+        },
+        {
+          "said_fi": "itelle semmoseks",
+          "written_fi": "itselle sellaiseksi"
+        },
+        {
+          "said_fi": "reiluks diiliks",
+          "written_fi": "reiluksi diiliksi"
+        },
+        {
+          "said_fi": "tavotteita",
+          "written_fi": "tavoitteita"
+        },
+        {
+          "said_fi": "ihmiset aattelee",
+          "written_fi": "ihmiset ajattelevat"
+        },
+        {
+          "said_fi": "lukenu",
+          "written_fi": "lukenut"
+        },
+        {
+          "said_fi": "päivät ei oo",
+          "written_fi": "päivät eivät ole"
+        }
+      ],
+      "speak_fi": "Millaisen tavoitteen olet asettanut suomen opiskelulle? Onko se sopiva tavalliseen päivään?",
+      "speak_uk": "Яку ціль ти маєш для вивчення фінської? Чи підходить вона для звичайного дня?",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:7882ef15a8f7e767ced4bd148a74e7320109a7932b3c5da0507327444e35efb4"
+      }
+    },
+    {
+      "id": "talk-yhtakkia-yksin",
+      "recording_id": "yhtakkia-yksin",
+      "title_fi": "Etäaika",
+      "topic": "health",
+      "level_target": "B2.1",
+      "material_type": "spontaneous_conversation_excerpt",
+      "narrators_type": "human_spontaneous_conversation",
+      "path": "assets/audio/human/opiskelu-ennen-ja-nyt/yhtakkia-yksin.mp3",
+      "subtitles_path": "assets/audio/human/opiskelu-ennen-ja-nyt/yhtakkia-yksin.fi.vtt",
+      "duration_seconds": 53.16,
+      "scene_uk": "Подкаст університету про студентів колись і тепер. Професор згадує пандемію: навчання раптом перенесли додому.",
+      "questions": [
+        {
+          "id": "talk-yhtakkia-yksin-q1",
+          "prompt_fi": "Mikä opiskelijoilta professorin mielestä katosi?",
+          "options_fi": [
+            "Kiinnostus opintoihin",
+            "Säännöllinen päivärytmi",
+            "Yhteenkuuluvuuden tunne"
+          ],
+          "correct_index": 2,
+          "why_uk": "Зникло відчуття спільноти.",
+          "evidence_fi": "Se yhteisöllisyys on"
+        },
+        {
+          "id": "talk-yhtakkia-yksin-q2",
+          "prompt_fi": "Mistä ongelman huomasi?",
+          "options_fi": [
+            "Kerätyistä luvuista",
+            "Opiskelijoiden viesteistä",
+            "Tyhjistä luentosaleista"
+          ],
+          "correct_index": 0,
+          "why_uk": "Це було видно зі статистики.",
+          "evidence_fi": "näkyi sitten tilastoissa"
+        },
+        {
+          "id": "talk-yhtakkia-yksin-q3",
+          "prompt_fi": "Kuinka montaa opiskelijaa ongelma koski?",
+          "options_fi": [
+            "Noin kolmasosaa",
+            "Enemmistöä",
+            "Joka kymmenettä"
+          ],
+          "correct_index": 1,
+          "why_uk": "Самотність і пригніченість відчувала понад половина студентів.",
+          "evidence_fi": "Yli puolet opiskelijoista"
+        }
+      ],
+      "spoken_forms": [
+        {
+          "said_fi": "joitten",
+          "written_fi": "joiden"
+        },
+        {
+          "said_fi": "jotka varmasti on",
+          "written_fi": "jotka varmasti ovat"
+        },
+        {
+          "said_fi": "tää",
+          "written_fi": "tämä"
+        }
+      ],
+      "speak_fi": "Mikä sinua auttaa, kun tuntuu yksinäiseltä? Anna kaksi neuvoa ystävälle.",
+      "speak_uk": "Що допомагає тобі, коли самотньо? Дай дві поради другові чи подрузі.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:56fbfbba2703ef61d4d2448255f39e8b8a689e2579ce83d114aa1dadaa080865"
+      }
+    },
+    {
+      "id": "talk-ruokalan-poydassa",
+      "recording_id": "ruokalan-poydassa",
+      "title_fi": "Syksy 2020",
+      "topic": "identity",
+      "level_target": "B2.1",
+      "material_type": "spontaneous_conversation_excerpt",
+      "narrators_type": "human_spontaneous_conversation",
+      "path": "assets/audio/human/opiskelu-ennen-ja-nyt/ruokalan-poydassa.mp3",
+      "subtitles_path": "assets/audio/human/opiskelu-ennen-ja-nyt/ruokalan-poydassa.fi.vtt",
+      "duration_seconds": 42.66,
+      "scene_uk": "Подкаст університету про студентів колись і тепер. Говорить психолог, який допомагає студентам.",
+      "questions": [
+        {
+          "id": "talk-ruokalan-poydassa-q1",
+          "prompt_fi": "Mitä opiskelijat epäilivät?",
+          "options_fi": [
+            "Alan valintaa",
+            "Tutkinnon arvoa",
+            "Työpaikan saamista"
+          ],
+          "correct_index": 0,
+          "why_uk": "Багато хто питав себе, чи не помилився з фахом.",
+          "evidence_fi": "väärällä alalla"
+        },
+        {
+          "id": "talk-ruokalan-poydassa-q2",
+          "prompt_fi": "Mitä heiltä puuttui?",
+          "options_fi": [
+            "Säännöllinen päivärytmi",
+            "Palaute opettajilta",
+            "Juttelu lounaalla"
+          ],
+          "correct_index": 2,
+          "why_uk": "Не було звичайних розмов з друзями в їдальні.",
+          "evidence_fi": "ruokalassa kavereiden kesken"
+        },
+        {
+          "id": "talk-ruokalan-poydassa-q3",
+          "prompt_fi": "Mihin he vertasivat itseään?",
+          "options_fi": [
+            "Kurssin nopeimpiin tekijöihin",
+            "Vuoden opintotavoitteeseen",
+            "Edellisen vuoden tuloksiinsa"
+          ],
+          "correct_index": 1,
+          "why_uk": "Порівнювали себе з офіційною нормою кредитів на рік.",
+          "evidence_fi": "virallisiin, kuuskyt noppaa"
+        }
+      ],
+      "spoken_forms": [
+        {
+          "said_fi": "sillon",
+          "written_fi": "silloin"
+        },
+        {
+          "said_fi": "me lähettiin",
+          "written_fi": "me lähdimme"
+        },
+        {
+          "said_fi": "miks",
+          "written_fi": "miksi"
+        },
+        {
+          "said_fi": "jotka pohtii",
+          "written_fi": "jotka pohtivat"
+        },
+        {
+          "said_fi": "musta",
+          "written_fi": "minusta"
+        },
+        {
+          "said_fi": "ymmärsiksä",
+          "written_fi": "ymmärsitkö sinä"
+        },
+        {
+          "said_fi": "ootteks te tehny",
+          "written_fi": "oletteko te tehneet"
+        },
+        {
+          "said_fi": "ihmiset rupes vertailee",
+          "written_fi": "ihmiset rupesivat vertailemaan"
+        },
+        {
+          "said_fi": "kuuskyt noppaa",
+          "written_fi": "kuusikymmentä opintopistettä"
+        }
+      ],
+      "speak_fi": "Kenen kanssa puhut opinnoista tai työstä? Kerro, miten se auttaa sinua.",
+      "speak_uk": "З ким ти говориш про навчання чи роботу? Розкажи, як це тобі допомагає.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:645d507c0b8e059d0c368e6115ce90a2cf9ca88e6fc703b493a72a3b0a5ce07f"
+      }
+    },
+    {
+      "id": "talk-eika-yksikaan",
+      "recording_id": "eika-yksikaan",
+      "title_fi": "Havainto",
+      "topic": "work",
+      "level_target": "B2.1",
+      "material_type": "spontaneous_conversation_excerpt",
+      "narrators_type": "human_spontaneous_conversation",
+      "path": "assets/audio/human/opiskelu-ennen-ja-nyt/eika-yksikaan.mp3",
+      "subtitles_path": "assets/audio/human/opiskelu-ennen-ja-nyt/eika-yksikaan.fi.vtt",
+      "duration_seconds": 54.02,
+      "scene_uk": "Подкаст університету про студентів колись і тепер. Професора питають, чого навчив досвід.",
+      "questions": [
+        {
+          "id": "talk-eika-yksikaan-q1",
+          "prompt_fi": "Mihin tarkoitukseen ohjelma tehtiin?",
+          "options_fi": [
+            "Kokeiden arvosteluun",
+            "Koodauksen opetteluun",
+            "Luentojen tallentamiseen"
+          ],
+          "correct_index": 1,
+          "why_uk": "Вона мала допомагати вчити програмування.",
+          "evidence_fi": "ohjelmoinnin opetusta varten"
+        },
+        {
+          "id": "talk-eika-yksikaan-q2",
+          "prompt_fi": "Millaista palaute oli?",
+          "options_fi": [
+            "Yllättävän huonoa",
+            "Hyvin ristiriitaista",
+            "Melko myönteistä"
+          ],
+          "correct_index": 2,
+          "why_uk": "За відгуками студентів, програма працювала добре.",
+          "evidence_fi": "se toimi ihan hyvin"
+        },
+        {
+          "id": "talk-eika-yksikaan-q3",
+          "prompt_fi": "Moniko haastatelluista käytti ohjelmaa suunnitellulla tavalla?",
+          "options_fi": [
+            "Noin puolet",
+            "Suurin osa",
+            "Ei kukaan"
+          ],
+          "correct_index": 2,
+          "why_uk": "Жоден з опитаних не користувався нею так, як задумали автори.",
+          "evidence_fi": "eikä yksikään käyttänyt sitä"
+        }
+      ],
+      "spoken_forms": [
+        {
+          "said_fi": "mul on",
+          "written_fi": "minulla on"
+        },
+        {
+          "said_fi": "semmosen",
+          "written_fi": "sellaisen"
+        },
+        {
+          "said_fi": "joku asia",
+          "written_fi": "jokin asia"
+        }
+      ],
+      "speak_fi": "Kerro tilanteesta, jossa joku käytti jotakin aivan eri tavalla kuin oli tarkoitus.",
+      "speak_uk": "Розкажи про випадок, коли хтось користувався чимось зовсім не так, як було задумано.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:b7206fc678ce504112578b3c55ac35ea42069645fac99364f266437f995050f9"
+      }
+    },
+    {
+      "id": "talk-omalla-kielella",
+      "recording_id": "omalla-kielella",
+      "title_fi": "Tentissä",
+      "topic": "society",
+      "level_target": "B1+",
+      "material_type": "spontaneous_conversation_excerpt",
+      "narrators_type": "human_spontaneous_conversation",
+      "path": "assets/audio/human/opiskelu-ennen-ja-nyt/omalla-kielella.mp3",
+      "subtitles_path": "assets/audio/human/opiskelu-ennen-ja-nyt/omalla-kielella.fi.vtt",
+      "duration_seconds": 52.98,
+      "scene_uk": "Подкаст університету про студентів колись і тепер. Професор говорить, якою мовою вчаться в магістратурі.",
+      "questions": [
+        {
+          "id": "talk-omalla-kielella-q1",
+          "prompt_fi": "Keiden opinnoista suomi on lähes hävinnyt?",
+          "options_fi": [
+            "Opettajien",
+            "Lääkärien",
+            "Insinöörien"
+          ],
+          "correct_index": 2,
+          "why_uk": "На технічних спеціальностях фінської в магістратурі майже немає.",
+          "evidence_fi": "tekniikan puolelta"
+        },
+        {
+          "id": "talk-omalla-kielella-q2",
+          "prompt_fi": "Miksi opiskelija ei vastannut?",
+          "options_fi": [
+            "Aika loppui kesken.",
+            "Yksi sana oli vieras.",
+            "Kysymys oli epäselvä."
+          ],
+          "correct_index": 1,
+          "why_uk": "Студент не знав лише одного слова.",
+          "evidence_fi": "hän ei tunne tuota yhtä sanaa"
+        },
+        {
+          "id": "talk-omalla-kielella-q3",
+          "prompt_fi": "Keitä professori ei halua unohtaa?",
+          "options_fi": [
+            "Lahjakkaimpia",
+            "Ulkomailta tulleita",
+            "Suomea puhuvia"
+          ],
+          "correct_index": 2,
+          "why_uk": "Професор не хоче забувати про фінів: не всім легко вчитися чужою мовою.",
+          "evidence_fi": "niitä meidän suomalaisia"
+        }
+      ],
+      "spoken_forms": [
+        {
+          "said_fi": "me ei voida",
+          "written_fi": "me emme voi"
+        },
+        {
+          "said_fi": "eivät oo",
+          "written_fi": "eivät ole"
+        },
+        {
+          "said_fi": "tää",
+          "written_fi": "tämä"
+        }
+      ],
+      "speak_fi": "Mitä asioita hoidat mieluiten omalla äidinkielelläsi? Kerro, miksi.",
+      "speak_uk": "Які справи ти волієш залагоджувати рідною мовою? Розкажи чому.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:a466269f26aff298482d5781b3695f7b05bdd9ea1fab09d51c817f59abcd13bd"
+      }
+    },
+    {
+      "id": "talk-raja-menee-juutinraumassa",
+      "recording_id": "raja-menee-juutinraumassa",
+      "title_fi": "Vertailua",
+      "topic": "culture",
+      "level_target": "B2.1",
+      "material_type": "spontaneous_conversation_excerpt",
+      "narrators_type": "human_spontaneous_conversation",
+      "path": "assets/audio/human/opiskelu-ennen-ja-nyt/raja-menee-juutinraumassa.mp3",
+      "subtitles_path": "assets/audio/human/opiskelu-ennen-ja-nyt/raja-menee-juutinraumassa.fi.vtt",
+      "duration_seconds": 44.41,
+      "scene_uk": "Подкаст університету про студентів колись і тепер. Професор ділиться своєю думкою: порівнює Фінляндію з іншими країнами.",
+      "questions": [
+        {
+          "id": "talk-raja-menee-juutinraumassa-q1",
+          "prompt_fi": "Mikä on Suomen vahvuus?",
+          "options_fi": [
+            "Kurssien vapaa valinta",
+            "Koulutuksen maksuttomuus",
+            "Rennot välit opettajiin"
+          ],
+          "correct_index": 2,
+          "why_uk": "Стосунки між студентом і викладачем тут безпосередні.",
+          "evidence_fi": "on välittömämpi"
+        },
+        {
+          "id": "talk-raja-menee-juutinraumassa-q2",
+          "prompt_fi": "Kenen sanoja professori toistaa?",
+          "options_fi": [
+            "Opiskelijan Aasiasta",
+            "Kollegan Tanskasta",
+            "Ystävän Etelä-Euroopasta"
+          ],
+          "correct_index": 1,
+          "why_uk": "Це слова колеги з Данії.",
+          "evidence_fi": "yhtä tanskalaista kollegaa"
+        },
+        {
+          "id": "talk-raja-menee-juutinraumassa-q3",
+          "prompt_fi": "Mitä hän ajattelee Suomen tilanteesta?",
+          "options_fi": [
+            "Se huononee koko ajan.",
+            "Se vaatii isoja muutoksia.",
+            "Se on pääosin kunnossa."
+          ],
+          "correct_index": 2,
+          "why_uk": "Наприкінці сказано, що загалом справи добрі.",
+          "evidence_fi": "suurin piirtein asiat hyvin"
+        }
+      ],
+      "spoken_forms": [
+        {
+          "said_fi": "sano",
+          "written_fi": "sanoi"
+        },
+        {
+          "said_fi": "meil on",
+          "written_fi": "meillä on"
+        }
+      ],
+      "near_written": true,
+      "speak_fi": "Miten opettajalle tai pomolle puhutaan Suomessa ja muualla, missä olet asunut? Vertaa.",
+      "speak_uk": "Як говорять із учителем чи начальником у Фінляндії і там, де тобі доводилося жити? Порівняй.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:74e109195cd4972889a04e2083ab7085a70f9aab482d3c7b4fb74c7febf1d7e8"
+      }
+    },
+    {
+      "id": "talk-hiljainen-tieto",
+      "recording_id": "hiljainen-tieto",
+      "title_fi": "Professorin toive",
+      "topic": "work",
+      "level_target": "B2.1",
+      "material_type": "spontaneous_conversation_excerpt",
+      "narrators_type": "human_spontaneous_conversation",
+      "path": "assets/audio/human/opiskelu-ennen-ja-nyt/hiljainen-tieto.mp3",
+      "subtitles_path": "assets/audio/human/opiskelu-ennen-ja-nyt/hiljainen-tieto.fi.vtt",
+      "duration_seconds": 25.05,
+      "scene_uk": "Подкаст університету про студентів колись і тепер. Чого, на думку професора, не можна втратити.",
+      "questions": [
+        {
+          "id": "talk-hiljainen-tieto-q1",
+          "prompt_fi": "Mihin muuhun kuin opintoihin ihmiskontakti kuuluu?",
+          "options_fi": [
+            "Harrastuksiin ja lomiin",
+            "Työhön ja arkeen",
+            "Perheeseen ja sukuun"
+          ],
+          "correct_index": 1,
+          "why_uk": "Живе спілкування важливе в навчанні, роботі й житті.",
+          "evidence_fi": "ja työtä ja elämää"
+        },
+        {
+          "id": "talk-hiljainen-tieto-q2",
+          "prompt_fi": "Missä hiljainen tieto ei siirry?",
+          "options_fi": [
+            "Työpaikan käytävillä",
+            "Yhteisillä aterioilla",
+            "Verkkokokouksissa"
+          ],
+          "correct_index": 2,
+          "why_uk": "Неписані знання не передаються на онлайн-нараді.",
+          "evidence_fi": "ei siirry Teams-kokouksessa"
+        },
+        {
+          "id": "talk-hiljainen-tieto-q3",
+          "prompt_fi": "Missä hiljainen tieto siirtyy puhujan esimerkin mukaan?",
+          "options_fi": [
+            "Taukohuoneessa",
+            "Työpöydän ääressä",
+            "Kirjastossa"
+          ],
+          "correct_index": 0,
+          "why_uk": "Воно передається за кавою чи спільним обідом.",
+          "evidence_fi": "siellä kahvitauolla"
+        }
+      ],
+      "spoken_forms": [
+        {
+          "said_fi": "tää",
+          "written_fi": "tämä"
+        },
+        {
+          "said_fi": "sellanen",
+          "written_fi": "sellainen"
+        },
+        {
+          "said_fi": "mut",
+          "written_fi": "mutta"
+        }
+      ],
+      "speak_fi": "Mitä opit työkavereilta tai muilta opiskelijoilta tauolla? Kerro esimerkki.",
+      "speak_uk": "Чого ти вчишся від колег чи інших студентів на перерві? Наведи приклад.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:6369e972502f9fe778b7aecaf3fb0922c1329b3c93fa03b6683d63f284cdf322"
+      }
+    },
+    {
+      "id": "talk-kaikki-mitataan",
+      "recording_id": "kaikki-mitataan",
+      "title_fi": "Tavallinen työpäivä",
+      "topic": "work",
+      "level_target": "B2.1",
+      "material_type": "spontaneous_conversation_excerpt",
+      "narrators_type": "human_spontaneous_conversation",
+      "path": "assets/audio/human/siivousfirma/kaikki-mitataan.mp3",
+      "subtitles_path": "assets/audio/human/siivousfirma/kaikki-mitataan.fi.vtt",
+      "duration_seconds": 62.54,
+      "scene_uk": "Розповідь із клінінгової фірми. Тут — про звичайний робочий день.",
+      "questions": [
+        {
+          "id": "talk-kaikki-mitataan-q1",
+          "prompt_fi": "Mitä järjestelmästä löytyy?",
+          "options_fi": [
+            "Ohjeet joka huoneeseen",
+            "Asiakkaiden palaute",
+            "Tieto omista työajoista"
+          ],
+          "correct_index": 2,
+          "why_uk": "У системі видно робочі зміни.",
+          "evidence_fi": "Siellä tulee työvuorot"
+        },
+        {
+          "id": "talk-kaikki-mitataan-q2",
+          "prompt_fi": "Mitä työntekijä merkitsee sinne?",
+          "options_fi": [
+            "Milloin hän aloittaa ja lopettaa",
+            "Mitkä huoneet hän on siivonnut",
+            "Montako pyyhettä hän on vienyt"
+          ],
+          "correct_index": 0,
+          "why_uk": "Він позначає початок і кінець зміни, від цього залежить зарплата.",
+          "evidence_fi": "kirjata itsensä töihin"
+        },
+        {
+          "id": "talk-kaikki-mitataan-q3",
+          "prompt_fi": "Miksi pullon tekstiä luetaan?",
+          "options_fi": [
+            "Jotta näkee, onko aine vanhaa",
+            "Jotta aineen osaa laimentaa",
+            "Jotta osaa suojata kätensä"
+          ],
+          "correct_index": 1,
+          "why_uk": "На пляшці написано, скільки води додати до засобу.",
+          "evidence_fi": "oikea määrä puhdistusaineeseen vettä"
+        }
+      ],
+      "spoken_forms": [
+        {
+          "said_fi": "esimerkiks",
+          "written_fi": "esimerkiksi"
+        },
+        {
+          "said_fi": "tämmösen",
+          "written_fi": "tällaisen"
+        },
+        {
+          "said_fi": "elikkä",
+          "written_fi": "eli"
+        },
+        {
+          "said_fi": "kirjotustaito",
+          "written_fi": "kirjoitustaito"
+        },
+        {
+          "said_fi": "siel on",
+          "written_fi": "siellä on"
+        },
+        {
+          "said_fi": "nää kaikki kättelee",
+          "written_fi": "nämä kaikki kättelevät"
+        }
+      ],
+      "speak_fi": "Mihin sinä tarvitset laskemista työssäsi tai kotona? Anna kaksi esimerkkiä.",
+      "speak_uk": "Навіщо тобі потрібно рахувати на роботі чи вдома? Наведи два приклади.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:ac5071e66c98428dd44c60226b869434cf98175a5cb5be429cddd3b621c78d77"
+      }
+    },
+    {
+      "id": "talk-kummi-tyopaikalla",
+      "recording_id": "kummi-tyopaikalla",
+      "title_fi": "Uusi työntekijä",
+      "topic": "work",
+      "level_target": "B2.1",
+      "material_type": "spontaneous_conversation_excerpt",
+      "narrators_type": "human_spontaneous_conversation",
+      "path": "assets/audio/human/siivousfirma/kummi-tyopaikalla.mp3",
+      "subtitles_path": "assets/audio/human/siivousfirma/kummi-tyopaikalla.fi.vtt",
+      "duration_seconds": 42.79,
+      "scene_uk": "Розповідь із клінінгової фірми. Тут — про новеньких у фірмі.",
+      "questions": [
+        {
+          "id": "talk-kummi-tyopaikalla-q1",
+          "prompt_fi": "Kuinka moni on koulutettu auttamaan uusia?",
+          "options_fi": [
+            "Reilusti yli sata",
+            "Suunnilleen kymmenen",
+            "Vajaa neljäkymmentä"
+          ],
+          "correct_index": 2,
+          "why_uk": "У фірмі тридцять шість підготовлених наставників.",
+          "evidence_fi": "kolmekymmentäkuusi koulutettua kummia"
+        },
+        {
+          "id": "talk-kummi-tyopaikalla-q2",
+          "prompt_fi": "Miten kummin ja uuden työntekijän yhteinen aika järjestyy?",
+          "options_fi": [
+            "Siitä sovitaan joka aamu.",
+            "Esimies ilmoittaa siitä viestillä.",
+            "Se on valmiina työvuorolistassa."
+          ],
+          "correct_index": 2,
+          "why_uk": "Спільні зміни вже записані в системі робочого часу.",
+          "evidence_fi": "merkittynä työaikajärjestelmään"
+        },
+        {
+          "id": "talk-kummi-tyopaikalla-q3",
+          "prompt_fi": "Mistä velvollisuus opastaa tulee?",
+          "options_fi": [
+            "Asiakkaiden toiveista",
+            "Lainsäädännöstä",
+            "Omistajan päätöksestä"
+          ],
+          "correct_index": 1,
+          "why_uk": "Вчити нового працівника фірму зобов'язує закон.",
+          "evidence_fi": "joka laissa meille määritellään"
+        }
+      ],
+      "spoken_forms": [
+        {
+          "said_fi": "ruvettiin",
+          "written_fi": "alettiin"
+        },
+        {
+          "said_fi": "me tarjotaan",
+          "written_fi": "me tarjoamme"
+        },
+        {
+          "said_fi": "jotka toimii",
+          "written_fi": "jotka toimivat"
+        },
+        {
+          "said_fi": "työntekijöitten",
+          "written_fi": "työntekijöiden"
+        },
+        {
+          "said_fi": "et meidän täytyy",
+          "written_fi": "että meidän täytyy"
+        }
+      ],
+      "speak_fi": "Millaista apua sinä haluaisit ensimmäisenä päivänä uudessa työssä? Kerro kaksi asiaa.",
+      "speak_uk": "Якої допомоги тобі хотілося б у перший день на новій роботі? Назви дві речі.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:b03a33afa264ca30146bf4819b29f8cec7351b713a21aeb4be75af6a4a816d39"
+      }
+    },
+    {
+      "id": "talk-testiviikko-siivousfirmassa",
+      "recording_id": "testiviikko-siivousfirmassa",
+      "title_fi": "Viikko ja sen jälkeen",
+      "topic": "work",
+      "level_target": "B1+",
+      "material_type": "spontaneous_conversation_excerpt",
+      "narrators_type": "human_spontaneous_conversation",
+      "path": "assets/audio/human/siivousfirma/testiviikko-siivousfirmassa.mp3",
+      "subtitles_path": "assets/audio/human/siivousfirma/testiviikko-siivousfirmassa.fi.vtt",
+      "duration_seconds": 55.59,
+      "scene_uk": "Розповідь із клінінгової фірми. Сюди прийшла людина на практику.",
+      "questions": [
+        {
+          "id": "talk-testiviikko-siivousfirmassa-q1",
+          "prompt_fi": "Miten ensimmäinen viikko sujui?",
+          "options_fi": [
+            "Vaihtelevasti",
+            "Erinomaisesti",
+            "Aluksi huonosti"
+          ],
+          "correct_index": 1,
+          "why_uk": "Вислів означає, що все вийшло якнайкраще.",
+          "evidence_fi": "Testiviikko meni tosi nappiin"
+        },
+        {
+          "id": "talk-testiviikko-siivousfirmassa-q2",
+          "prompt_fi": "Kuinka kauan harjoittelija lopulta viipyi?",
+          "options_fi": [
+            "Lähes vuoden",
+            "Vain sen viikon",
+            "Pari kuukautta"
+          ],
+          "correct_index": 2,
+          "why_uk": "Після пробного тижня практика тривала два місяці.",
+          "evidence_fi": "sit kaks kuukautta harjottelussa"
+        },
+        {
+          "id": "talk-testiviikko-siivousfirmassa-q3",
+          "prompt_fi": "Mitä harjoittelija itse kertoi saaneensa?",
+          "options_fi": [
+            "Ammatin perustaidot",
+            "Uusia ystäviä",
+            "Varmuutta itseensä"
+          ],
+          "correct_index": 2,
+          "why_uk": "За словами практиканта, повернулася віра в себе.",
+          "evidence_fi": "hänen itsetunto palautu"
+        }
+      ],
+      "spoken_forms": [
+        {
+          "said_fi": "mul oli",
+          "written_fi": "minulla oli"
+        },
+        {
+          "said_fi": "justiin",
+          "written_fi": "juuri"
+        },
+        {
+          "said_fi": "heti ku",
+          "written_fi": "heti kun"
+        },
+        {
+          "said_fi": "harjottelua",
+          "written_fi": "harjoittelua"
+        },
+        {
+          "said_fi": "multa",
+          "written_fi": "minulta"
+        },
+        {
+          "said_fi": "hänen kans",
+          "written_fi": "hänen kanssaan"
+        },
+        {
+          "said_fi": "jollonka",
+          "written_fi": "jolloin"
+        },
+        {
+          "said_fi": "palautu",
+          "written_fi": "palautui"
+        }
+      ],
+      "speak_fi": "Kerro omasta harjoittelustasi tai ensimmäisestä työviikostasi. Mikä oli vaikeaa ja mikä auttoi?",
+      "speak_uk": "Розкажи про свою практику або перший робочий тиждень. Що було важко і що допомогло?",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:f835a56a66658ba7d503a07d372063c0d050692bae64ec18dad8fe4f7c6e34a9"
+      }
+    },
+    {
+      "id": "talk-tunnistaa-ja-tunnustaa",
+      "recording_id": "tunnistaa-ja-tunnustaa",
+      "title_fi": "Kysymys työntekijöistä",
+      "topic": "work",
+      "level_target": "B2.1",
+      "material_type": "spontaneous_conversation_excerpt",
+      "narrators_type": "human_spontaneous_conversation",
+      "path": "assets/audio/human/siivousfirma/tunnistaa-ja-tunnustaa.mp3",
+      "subtitles_path": "assets/audio/human/siivousfirma/tunnistaa-ja-tunnustaa.fi.vtt",
+      "duration_seconds": 64.91,
+      "scene_uk": "Розповідь із клінінгової фірми. Питання — про працівників і математику.",
+      "questions": [
+        {
+          "id": "talk-tunnistaa-ja-tunnustaa-q1",
+          "prompt_fi": "Kuinka monen maan ihmisiä firmassa on?",
+          "options_fi": [
+            "Noin kolmenkymmenen",
+            "Alle kahdenkymmenen",
+            "Yli viidenkymmenen"
+          ],
+          "correct_index": 2,
+          "why_uk": "У фірмі працюють люди шістдесяти однієї національності.",
+          "evidence_fi": "kuuttakymmentäyhtä kansallisuutta"
+        },
+        {
+          "id": "talk-tunnistaa-ja-tunnustaa-q2",
+          "prompt_fi": "Kenelle vaikeuksista kertominen on hankalaa?",
+          "options_fi": [
+            "Varsinkin vanhemmille miehille",
+            "Taustasta riippumatta jokaiselle",
+            "Erityisesti juuri muuttaneille"
+          ],
+          "correct_index": 1,
+          "why_uk": "Хоч би звідки людина була, зізнатися в такому важко всім.",
+          "evidence_fi": "kaikille meille ihmisille"
+        },
+        {
+          "id": "talk-tunnistaa-ja-tunnustaa-q3",
+          "prompt_fi": "Kuka ottaa asian usein puheeksi?",
+          "options_fi": [
+            "Ei yleensä kukaan",
+            "Työntekijä itse",
+            "Joku toinen"
+          ],
+          "correct_index": 2,
+          "why_uk": "Часто про це розповідає хтось поруч: колега, наставник чи керівник.",
+          "evidence_fi": "työkaveri kertoo"
+        }
+      ],
+      "spoken_forms": [
+        {
+          "said_fi": "nää",
+          "written_fi": "nämä"
+        },
+        {
+          "said_fi": "tunnistaako he",
+          "written_fi": "tunnistavatko he"
+        },
+        {
+          "said_fi": "tää",
+          "written_fi": "tämä"
+        },
+        {
+          "said_fi": "meil on",
+          "written_fi": "meillä on"
+        },
+        {
+          "said_fi": "me ei tiedetä",
+          "written_fi": "me emme tiedä"
+        },
+        {
+          "said_fi": "ihmisen kans",
+          "written_fi": "ihmisen kanssa"
+        },
+        {
+          "said_fi": "he voi sanoo",
+          "written_fi": "he voivat sanoa"
+        },
+        {
+          "said_fi": "ei oo pakko",
+          "written_fi": "ei ole pakko"
+        }
+      ],
+      "speak_fi": "Onko sinun helppo myöntää, että et osaa jotakin? Kerro esimerkki.",
+      "speak_uk": "Чи легко тобі визнати, що ти чогось не вмієш? Наведи приклад.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:ed081d9b550ef6c3fb4fef99345519850f12e2ea9cec5a75a6b1d499c1cef621"
+      }
+    },
+    {
+      "id": "talk-selkokielen-tulkki",
+      "recording_id": "selkokielen-tulkki",
+      "title_fi": "Aina päällä",
+      "topic": "identity",
+      "level_target": "B2.1",
+      "material_type": "spontaneous_conversation_excerpt",
+      "narrators_type": "human_spontaneous_conversation",
+      "path": "assets/audio/human/suomea-ammattiin/selkokielen-tulkki.mp3",
+      "subtitles_path": "assets/audio/human/suomea-ammattiin/selkokielen-tulkki.fi.vtt",
+      "duration_seconds": 74.92,
+      "scene_uk": "Про те, як вчать фінської майбутніх фахівців. Тут — про одну звичку.",
+      "questions": [
+        {
+          "id": "talk-selkokielen-tulkki-q1",
+          "prompt_fi": "Montako vaihtoehtoa vaikealle sanalle löytyy heti?",
+          "options_fi": [
+            "Vähintään kolme",
+            "Yleensä yksi",
+            "Usein kymmenkunta"
+          ],
+          "correct_index": 0,
+          "why_uk": "Щойно чути складне слово, на думку спадає щонайменше три простіші.",
+          "evidence_fi": "heti mietin ainaki"
+        },
+        {
+          "id": "talk-selkokielen-tulkki-q2",
+          "prompt_fi": "Milloin puhuja alkoi opiskella suomea?",
+          "options_fi": [
+            "Lapsena kotona",
+            "Vasta täysi-ikäisenä",
+            "Yläkouluun mennessään"
+          ],
+          "correct_index": 1,
+          "why_uk": "Фінську довелося вчити дорослою людиною, з нуля.",
+          "evidence_fi": "ihan nollasta lähtien"
+        },
+        {
+          "id": "talk-selkokielen-tulkki-q3",
+          "prompt_fi": "Miten puhuja suhtautuu kieleen?",
+          "options_fi": [
+            "Kuin lapsi leikkiin",
+            "Kuin kirjailija tekstiinsä",
+            "Kuin tutkija aiheeseensa"
+          ],
+          "correct_index": 2,
+          "why_uk": "Мова для цієї людини — предмет дослідження, і це дослідження не закінчується.",
+          "evidence_fi": "jatkuva tutkimuksen kohde"
+        }
+      ],
+      "spoken_forms": [
+        {
+          "said_fi": "mullahan on semmonen",
+          "written_fi": "minullahan on sellainen"
+        },
+        {
+          "said_fi": "jotenki",
+          "written_fi": "jotenkin"
+        },
+        {
+          "said_fi": "ainaki",
+          "written_fi": "ainakin"
+        },
+        {
+          "said_fi": "itsekin lähteny",
+          "written_fi": "itsekin lähtenyt"
+        },
+        {
+          "said_fi": "ei oo",
+          "written_fi": "ei ole"
+        },
+        {
+          "said_fi": "mulle",
+          "written_fi": "minulle"
+        }
+      ],
+      "speak_fi": "Miten puhut ihmiselle, joka ei heti ymmärrä sinua? Kerro esimerkki.",
+      "speak_uk": "Як ти говориш із людиною, яка не одразу тебе розуміє? Наведи приклад.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:25dc12b4e4e99f7703f9d97f2495ee041e7e0b282465ff79a8c49464d3a95d10"
+      }
+    },
+    {
+      "id": "talk-paahine-lainaksi",
+      "recording_id": "paahine-lainaksi",
+      "title_fi": "Mitä päälle?",
+      "topic": "culture",
+      "level_target": "B2.1",
+      "material_type": "spontaneous_conversation_excerpt",
+      "narrators_type": "human_spontaneous_conversation",
+      "path": "assets/audio/human/synagoga-vierailu/paahine-lainaksi.mp3",
+      "subtitles_path": "assets/audio/human/synagoga-vierailu/paahine-lainaksi.fi.vtt",
+      "duration_seconds": 46.03,
+      "scene_uk": "Розповідь про екскурсію дітей до синагоги в Гельсінкі. Тут — про одяг.",
+      "questions": [
+        {
+          "id": "talk-paahine-lainaksi-q1",
+          "prompt_fi": "Miltä kipan käyttäminen pojista tuntuu?",
+          "options_fi": [
+            "Sitä vähän ujostellaan.",
+            "Siitä ollaan ylpeitä.",
+            "Siitä tulee liian kuuma."
+          ],
+          "correct_index": 1,
+          "why_uk": "Для хлопців це почесне завдання.",
+          "evidence_fi": "Pojille tämä on kunniatehtävä"
+        },
+        {
+          "id": "talk-paahine-lainaksi-q2",
+          "prompt_fi": "Kuinka usein lapsilta vaaditaan erityisiä vaatteita?",
+          "options_fi": [
+            "Melkein aina",
+            "Ei koskaan",
+            "Vain joskus"
+          ],
+          "correct_index": 2,
+          "why_uk": "Від дітей рідко вимагають особливого одягу.",
+          "evidence_fi": "näitä kuitenkaan harvoin on"
+        },
+        {
+          "id": "talk-paahine-lainaksi-q3",
+          "prompt_fi": "Mistä kipan saa?",
+          "options_fi": [
+            "Paikan päältä",
+            "Omasta koulusta",
+            "Vanhemmilta kotoa"
+          ],
+          "correct_index": 0,
+          "why_uk": "Шапочки гостям позичає сама синагога.",
+          "evidence_fi": "synagoga lainaa vierailijoilleen kipat"
+        }
+      ],
+      "spoken_forms": [],
+      "near_written": true,
+      "speak_fi": "Olet menossa vieraaseen juhlaan tai pyhään paikkaan. Kerro, mitä selvität etukäteen ja miksi.",
+      "speak_uk": "Ти йдеш на незнайоме свято або до святого місця. Розкажи, про що дізнаєшся заздалегідь і навіщо.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:c88ede4f3dc84d52f3d29abcc3b86757b24fbf448daa16882dc6495ab083f591"
+      }
+    },
+    {
+      "id": "talk-nakyma-ylhaalta",
+      "recording_id": "nakyma-ylhaalta",
+      "title_fi": "Parvella",
+      "topic": "culture",
+      "level_target": "B2.1",
+      "material_type": "spontaneous_conversation_excerpt",
+      "narrators_type": "human_spontaneous_conversation",
+      "path": "assets/audio/human/synagoga-vierailu/nakyma-ylhaalta.mp3",
+      "subtitles_path": "assets/audio/human/synagoga-vierailu/nakyma-ylhaalta.fi.vtt",
+      "duration_seconds": 28.87,
+      "scene_uk": "Розповідь про екскурсію дітей до синагоги в Гельсінкі. Діти піднялися нагору.",
+      "questions": [
+        {
+          "id": "talk-nakyma-ylhaalta-q1",
+          "prompt_fi": "Mitä tilan tutkimiseen suositellaan?",
+          "options_fi": [
+            "Yhtä aihetta kerrallaan",
+            "Pienissä ryhmissä kulkemista",
+            "Katsomista monesta suunnasta"
+          ],
+          "correct_index": 2,
+          "why_uk": "Простір радять розглядати з різних точок.",
+          "evidence_fi": "Eri perspektiivit tilan"
+        },
+        {
+          "id": "talk-nakyma-ylhaalta-q2",
+          "prompt_fi": "Miltä sali näytti parvelta katsottuna?",
+          "options_fi": [
+            "Toisenlaiselta kuin alhaalta",
+            "Pimeämmältä kuin alhaalta",
+            "Pienemmältä kuin luultiin"
+          ],
+          "correct_index": 0,
+          "why_uk": "Згори простір має зовсім інший вигляд.",
+          "evidence_fi": "näyttää niin kovin erilaiselta"
+        },
+        {
+          "id": "talk-nakyma-ylhaalta-q3",
+          "prompt_fi": "Mitä lapset laskivat?",
+          "options_fi": [
+            "Kynttilöitä",
+            "Ikkunaruutuja",
+            "Lamppuja"
+          ],
+          "correct_index": 0,
+          "why_uk": "Лампи й вікна розглядали, а рахували свічки.",
+          "evidence_fi": "laskea hyvin kynttilöiden lukumääriä"
+        }
+      ],
+      "spoken_forms": [],
+      "near_written": true,
+      "speak_fi": "Kuvaile paikkaa, jota olet katsonut ylhäältä. Mitä sieltä näkyi, ja mikä näytti erilaiselta?",
+      "speak_uk": "Опиши місце, на яке тобі випало дивитися згори. Що було видно і що мало інший вигляд?",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:6875c4f48b139f378605524f11a4e8ea3a4a557e1b0b5b0e77c7bd255d22dbc8"
+      }
+    },
+    {
+      "id": "talk-leijonat-ja-tahdet",
+      "recording_id": "leijonat-ja-tahdet",
+      "title_fi": "Kuvia ja merkkejä",
+      "topic": "culture",
+      "level_target": "B2.1",
+      "material_type": "spontaneous_conversation_excerpt",
+      "narrators_type": "human_spontaneous_conversation",
+      "path": "assets/audio/human/synagoga-vierailu/leijonat-ja-tahdet.mp3",
+      "subtitles_path": "assets/audio/human/synagoga-vierailu/leijonat-ja-tahdet.fi.vtt",
+      "duration_seconds": 53.63,
+      "scene_uk": "Розповідь про екскурсію дітей до синагоги в Гельсінкі. Діти розглядають зображення.",
+      "questions": [
+        {
+          "id": "talk-leijonat-ja-tahdet-q1",
+          "prompt_fi": "Mikä riippuu uskonnon perinteistä?",
+          "options_fi": [
+            "Milloin kynttilät palavat",
+            "Missä kukin saa istua",
+            "Saako ihmisiä kuvata"
+          ],
+          "correct_index": 2,
+          "why_uk": "Традиція вирішує, чи можна зображати людей і деяких тварин.",
+          "evidence_fi": "pidetäänkö ihmisen"
+        },
+        {
+          "id": "talk-leijonat-ja-tahdet-q2",
+          "prompt_fi": "Mitä leijonat vartioivat?",
+          "options_fi": [
+            "Suurta kynttelikköä",
+            "Rakennuksen pääovea",
+            "Jumalan käskyjä"
+          ],
+          "correct_index": 2,
+          "why_uk": "Леви стережуть скрижалі закону, які Мойсей отримав від Бога.",
+          "evidence_fi": "jotka vartioivat Mooseksen"
+        },
+        {
+          "id": "talk-leijonat-ja-tahdet-q3",
+          "prompt_fi": "Kuinka paljon tähtiä löytyi?",
+          "options_fi": [
+            "Parikymmentä",
+            "Useita satoja",
+            "Vajaa sata"
+          ],
+          "correct_index": 1,
+          "why_uk": "Одна дитина порахувала зірки: їх були сотні.",
+          "evidence_fi": "Tähtiä löytyi kuulemma"
+        }
+      ],
+      "spoken_forms": [],
+      "near_written": true,
+      "speak_fi": "Millaisia kuvia tai merkkejä on paikassa, jossa olet käynyt? Kuvaile yhtä ja kerro, mitä se tarkoittaa.",
+      "speak_uk": "Які зображення чи знаки є в місці, де тобі доводилося бувати? Опиши одне й розкажи, що воно означає.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:689e0d445e9588255a24949cbae95c27e091d379c0d7d69a05fa43cb1236d958"
+      }
+    },
+    {
+      "id": "talk-yksi-tuttu-sana",
+      "recording_id": "yksi-tuttu-sana",
+      "title_fi": "Kertomus Esteristä",
+      "topic": "culture",
+      "level_target": "B2.1",
+      "material_type": "spontaneous_conversation_excerpt",
+      "narrators_type": "human_spontaneous_conversation",
+      "path": "assets/audio/human/synagoga-vierailu/yksi-tuttu-sana.mp3",
+      "subtitles_path": "assets/audio/human/synagoga-vierailu/yksi-tuttu-sana.fi.vtt",
+      "duration_seconds": 54.39,
+      "scene_uk": "Розповідь про екскурсію дітей до синагоги в Гельсінкі. Кінець відвідин: дітям розповідають історію.",
+      "questions": [
+        {
+          "id": "talk-yksi-tuttu-sana-q1",
+          "prompt_fi": "Miten lapset kuuntelivat?",
+          "options_fi": [
+            "Levottomasti",
+            "Keskittyneesti",
+            "Välillä kysellen"
+          ],
+          "correct_index": 1,
+          "why_uk": "Хоч мова була чужа, діти сиділи тихо, як миші.",
+          "evidence_fi": "aivan hiirenhiljaa"
+        },
+        {
+          "id": "talk-yksi-tuttu-sana-q2",
+          "prompt_fi": "Minkä sanan lapset tunnistivat?",
+          "options_fi": [
+            "Tutun eläimen nimen",
+            "Suuren juhlan nimen",
+            "Makean herkun nimen"
+          ],
+          "correct_index": 2,
+          "why_uk": "Вони впізнали одне слово: шоколад.",
+          "evidence_fi": "kun ymmärsivät kertomuksesta yhden sanan"
+        },
+        {
+          "id": "talk-yksi-tuttu-sana-q3",
+          "prompt_fi": "Missä lapset piirsivät?",
+          "options_fi": [
+            "Lattialla piirissä",
+            "Parvella ikkunan luona",
+            "Penkkien ääressä"
+          ],
+          "correct_index": 2,
+          "why_uk": "Для малювання придалися лави, а в коло діти зібралися вже наприкінці.",
+          "evidence_fi": "penkit palvelivat hyvin"
+        }
+      ],
+      "spoken_forms": [],
+      "near_written": true,
+      "speak_fi": "Kerro tilanteesta, jossa kuulit vierasta kieltä ja ymmärsit vain vähän. Mistä sait selvää?",
+      "speak_uk": "Розкажи про випадок, коли поруч говорили незнайомою мовою, а зрозуміти вдалося лише трохи. Що саме вдалося розібрати?",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:84285fed8b7c802968e936dfb8737b21bfb47c50599f19af80cbccbb85ef0634"
       }
     }
   ]

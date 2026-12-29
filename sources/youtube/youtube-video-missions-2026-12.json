@@ -2433,6 +2433,546 @@
         "round": "2026-12-27-elava",
         "content_hash": "sha256:12ef64b1b621f5af6098268ad7735cdc0ef23849f69d97660334e7b0939c9a0a"
       }
+    },
+    {
+      "id": "ytm-hatatilanteessa",
+      "youtube_catalog_id": "yt-r16-gyjg9SBoJOM",
+      "title_fi": "Hätätilanteessa toimiminen",
+      "title_uk": "перші дії в екстреній ситуації",
+      "cefr_suggested": "B1",
+      "material_kind": "youtube_video",
+      "publisher": "Tredun hankkeet",
+      "source_page": "https://www.youtube.com/watch?v=gyjg9SBoJOM",
+      "source_note_uk": "Відео відкривається на YouTube; застосунок його не копіює й не вбудовує.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "the oEmbed title and channel and the publisher's description of the material (aoe.fi 4984); the task author did not watch the video",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso video kerran. Mitä hätätilanteessa tehdään ensin ja mitä sen jälkeen? Kirjoita kolme ohjetta järjestyksessä. Mainitse vain kuulemasi tai näkemäsi ohjeet.",
+        "reflection_uk": "Подивися відео ще раз і перевір порядок своїх трьох порад. Скажи їх уголос зі словами ensin, sitten, lopuksi.",
+        "transfer_prompt_fi": "Näet kadulla ihmisen, joka on kaatunut eikä nouse ylös. Soitat hätänumeroon 112. Kerro, missä olet, mitä on tapahtunut ja missä kunnossa ihminen on.",
+        "delayed_recall_prompt_fi": "Huomenna: sano ilman videota kolme asiaa, jotka tehdään hätätilanteessa, ja kerro, mihin numeroon soitetaan."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:5c565dd0e896f6f0e8f72d9daea13918efddf1dbd19e52a7789d8ff59f64f257"
+      }
+    },
+    {
+      "id": "ytm-sydaniskuri",
+      "youtube_catalog_id": "yt-r16-Em4B1hpALZM",
+      "title_fi": "Elvytys ja defibrillaattorin käyttö",
+      "title_uk": "як користуватися дефібрилятором",
+      "cefr_suggested": "B1+",
+      "material_kind": "youtube_video",
+      "publisher": "Tredun hankkeet",
+      "source_page": "https://www.youtube.com/watch?v=Em4B1hpALZM",
+      "source_note_uk": "Відео відкривається на YouTube; застосунок його не копіює й не вбудовує.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "the oEmbed title and channel and the publisher's description of the material (aoe.fi 4984); the task author did not watch the video",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso video kerran. Milloin ihminen tarvitsee elvytystä, ja mitä auttaja tekee? Kirjoita kaksi tai kolme lausetta. Mainitse vain kuulemasi tai näkemäsi asiat.",
+        "reflection_uk": "Подивися відео ще раз і випиши дієслова, які називають дії того, хто допомагає. Візьми два з них і склади власні поради для іншої ситуації.",
+        "transfer_prompt_fi": "Työpaikallesi on tullut uusi defibrillaattori. Kerro työkaverillesi lyhyesti, mikä laite se on, missä sitä säilytetään ja milloin sitä tarvitaan.",
+        "delayed_recall_prompt_fi": "Viikon kuluttua: kerro ilman videota, mihin defibrillaattoria käytetään ja mitä muuta auttaja tekee."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:a9d8d943c58956f7d1f0ccdc42a315944ba5c5645e55635bef45f72bb675a574"
+      }
+    },
+    {
+      "id": "ytm-ateria-ikaantyneelle",
+      "youtube_catalog_id": "yt-r16-L7G8q0H-BPA",
+      "title_fi": "Syödään hyvin - Ateria ikääntyneelle",
+      "title_uk": "яка їжа потрібна літній людині",
+      "cefr_suggested": "B1",
+      "material_kind": "youtube_video",
+      "publisher": "Etelä-Savon Ammattiopisto",
+      "source_page": "https://www.youtube.com/watch?v=L7G8q0H-BPA",
+      "source_note_uk": "Відео відкривається на YouTube; застосунок його не копіює й не вбудовує.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "the oEmbed title and channel and the publisher's description of the material (aoe.fi 5395); the task author did not watch the video",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso video kerran. Millainen on hyvä ateria ikääntyneelle ihmiselle? Kirjoita kaksi asiaa ruoasta tai ruokailusta. Mainitse vain kuulemasi tai näkemäsi asiat.",
+        "reflection_uk": "Подивися відео ще раз і випиши назви продуктів або страв, які почуєш або прочитаєш на екрані. Познач ті, що стоять у партитиві, і скажи кожну в називному відмінку.",
+        "transfer_prompt_fi": "Isoäitisi ei jaksa enää laittaa ruokaa joka päivä. Soitat sukulaisellesi. Ehdota kaksi tapaa auttaa ja kysy, mitä hän ajattelee niistä.",
+        "delayed_recall_prompt_fi": "Kolmen päivän päästä: kerro ilman videota, mikä ikääntyneen ihmisen ateriassa on tärkeää, ja vertaa sitä omaan lounaaseesi."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:9290da943f9766c3fefec54fc43d30a96f8ad5468a17c49a5f519ca8fcd56653"
+      }
+    },
+    {
+      "id": "ytm-muistioireinen",
+      "youtube_catalog_id": "yt-r16-l_6x7Xx00os",
+      "title_fi": "Muistioireisin asiakkaan kohtaaminen",
+      "title_uk": "як спілкуватися з людиною, яка має проблеми з пам'яттю",
+      "cefr_suggested": "B1+",
+      "material_kind": "youtube_video",
+      "publisher": "Etelä-Savon Ammattiopisto",
+      "source_page": "https://www.youtube.com/watch?v=l_6x7Xx00os",
+      "source_note_uk": "Відео відкривається на YouTube; застосунок його не копіює й не вбудовує.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "the oEmbed title and channel and the publisher's description of the material (aoe.fi 5395); the task author did not watch the video",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso video kerran. Miten muistioireisen ihmisen kanssa kannattaa toimia tai puhua? Kirjoita kaksi neuvoa. Mainitse vain kuulemasi tai näkemäsi asiat.",
+        "reflection_uk": "Подивися відео ще раз і знайди одну фразу, яку можна сказати людині з проблемами пам'яті. Якщо такої фрази немає, склади власну. Повтори її вголос спокійно й повільно.",
+        "transfer_prompt_fi": "Naapurisi on iäkäs ja kysyy sinulta samaa asiaa jo kolmannen kerran. Sano, mitä vastaat hänelle ystävällisesti, ja jatka keskustelua yhdellä omalla kysymyksellä.",
+        "delayed_recall_prompt_fi": "Viikon kuluttua: anna ilman videota kaksi neuvoa ihmiselle, jonka läheinen unohtaa asioita."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:b294e2d3ab8e536d35bab7f3a1cba1108e4b05315f939b699005122103a0a49b"
+      }
+    },
+    {
+      "id": "ytm-liikkumaan-innostaminen",
+      "youtube_catalog_id": "yt-r16-bD475bGHp1o",
+      "title_fi": "Liikkumisen ohjaaminen",
+      "title_uk": "як проводити заняття з рухової активності",
+      "cefr_suggested": "B1+",
+      "material_kind": "youtube_video",
+      "publisher": "Kanneljärven Opisto",
+      "source_page": "https://www.youtube.com/watch?v=bD475bGHp1o",
+      "source_note_uk": "Відео відкривається на YouTube; застосунок його не копіює й не вбудовує.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "the oEmbed title and channel; the task author did not watch the video",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso video kerran. Mitä ohjaajan kannattaa ottaa huomioon, kun hän ohjaa liikuntaa? Kirjoita kaksi asiaa. Mainitse vain kuulemasi tai näkemäsi asiat.",
+        "reflection_uk": "Подивися відео ще раз і доповни свою відповідь однією деталлю. Перетвори одну з порад на запрошення: Tule mukaan, …",
+        "transfer_prompt_fi": "Järjestät naapureille yhteisen kävelyretken. Kirjoita lyhyt ilmoitus rappukäytävään: kerro, milloin ja missä tavataan ja kenelle retki sopii.",
+        "delayed_recall_prompt_fi": "Viikon kuluttua: kerro ilman videota, mitä liikunnan ohjaajan kannattaa ottaa huomioon, ja sano, mikä innostaa sinua itseäsi liikkumaan."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:b7600ef69af2ad083af1445455106f87ecc78054b515e621539c5ee00c99ec2c"
+      }
+    },
+    {
+      "id": "ytm-esteeton-ymparisto",
+      "youtube_catalog_id": "yt-r16-tcoLyVFD8do",
+      "title_fi": "Rakennettujen ympäristöjen esteettömyys ja saavutettavuus",
+      "title_uk": "будинки й двори, зручні для кожного",
+      "cefr_suggested": "B2.1",
+      "material_kind": "youtube_video",
+      "publisher": "Tredun hankkeet",
+      "source_page": "https://www.youtube.com/watch?v=tcoLyVFD8do",
+      "source_note_uk": "Відео відкривається на YouTube; застосунок його не копіює й не вбудовує.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "the oEmbed title and channel and the publisher's description of the material (aoe.fi 4983); the task author did not watch the video",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Kuuntele video kerran. Mikä tekee rakennuksesta sellaisen, että kaikki voivat käyttää sitä helposti? Kirjoita kaksi esimerkkiä ja kerro, kenelle niistä on apua. Mainitse vain kuulemasi tai näkemäsi asiat.",
+        "reflection_uk": "Подивися відео ще раз і випиши два довгі слова, які можна зрозуміти за їхніми частинами. Поясни кожне фінською простими словами.",
+        "transfer_prompt_fi": "Talossanne on kolme porrasta ennen hissiä, ja eräs asukas käyttää pyörätuolia. Kirjoita taloyhtiön hallitukselle viesti: kerro ongelma, ehdota ratkaisua ja perustele se.",
+        "delayed_recall_prompt_fi": "Viikon kuluttua: selitä ilman videota, mitä esteettömyys tarkoittaa, ja kerro yksi hyvä ja yksi huono esimerkki omasta kaupungistasi."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:c653b8a51ceb6041f8f7fe59ab8728fb4400b41f6d36a6f955f5f39d567eaa8b"
+      }
+    },
+    {
+      "id": "ytm-suomi-ja-nato",
+      "youtube_catalog_id": "yt-r16-cpDqsi0o0Y4",
+      "title_fi": "Suomi ja NATO",
+      "title_uk": "Фінляндія і НАТО: інтерв'ю",
+      "cefr_suggested": "B2.1",
+      "material_kind": "youtube_video",
+      "publisher": "Paasikivi-seura",
+      "source_page": "https://www.youtube.com/watch?v=cpDqsi0o0Y4",
+      "source_note_uk": "Відео відкривається на YouTube; застосунок його не копіює й не вбудовує.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "the oEmbed title and channel and the publisher's description of the material (aoe.fi 5572); the task author did not watch the video",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Kuuntele haastattelu tai sen alkuosa kerran. Kirjoita kaksi asiaa, jotka Suomesta ja Natosta sanotaan, ja kerro, kuka ne sanoo. Mainitse vain kuulemasi asiat.",
+        "reflection_uk": "Подивися той самий фрагмент ще раз, за бажання з фінськими субтитрами, якщо вони є. Відділи факт від думки: випиши одне речення з фактом і одне з думкою.",
+        "transfer_prompt_fi": "Ulkomailla asuva ystäväsi kysyy, miten Suomessa puhutaan maan turvallisuudesta. Kerro hänelle noin minuutin ajan. Erota se, minkä tiedät, siitä, mitä itse ajattelet.",
+        "delayed_recall_prompt_fi": "Viikon kuluttua: kerro ilman videota yksi haastattelussa kuulemasi perustelu tai mielipide ja sano, oletko samaa mieltä."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:06015d9c1cf48b04c88c7bbb75094e0238808fae4c909e2ea07e7c4307bb18ee"
+      }
+    },
+    {
+      "id": "ytm-suomi-ja-eu",
+      "youtube_catalog_id": "yt-r16-lPbChi-vnCY",
+      "title_fi": "Suomen EU-jäsenyys",
+      "title_uk": "членство Фінляндії в Європейському Союзі",
+      "cefr_suggested": "B2.1",
+      "material_kind": "youtube_video",
+      "publisher": "Paasikivi-seura",
+      "source_page": "https://www.youtube.com/watch?v=lPbChi-vnCY",
+      "source_note_uk": "Відео відкривається на YouTube; застосунок його не копіює й не вбудовує.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "the oEmbed title and channel and the publisher's description of the material (aoe.fi 5572); the task author did not watch the video",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Kuuntele haastattelu tai sen alkuosa kerran. Mitä Suomen EU-jäsenyydestä sanotaan, esimerkiksi sen syistä tai vaikutuksista? Kirjoita kaksi asiaa. Mainitse vain kuulemasi asiat.",
+        "reflection_uk": "Подивися той самий фрагмент ще раз і випиши одне слово або зворот, яким пояснюють причину. Склади з ним власне речення.",
+        "transfer_prompt_fi": "Työkaverisi sanoo, ettei EU näy hänen arjessaan mitenkään. Vastaa hänelle ja kerro noin minuutin ajan, miten Euroopan unioni näkyy tavallisen ihmisen arjessa, esimerkiksi matkustaessa, ostoksilla tai töissä. Anna kaksi esimerkkiä.",
+        "delayed_recall_prompt_fi": "Viikon kuluttua: kerro ilman videota yksi asia, jonka kuulit Suomen EU-jäsenyydestä, ja yksi asia, josta ihmiset voivat olla eri mieltä."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:3910127a400d3fe1a780fec8129287e4f7f38494abebd30488a8a938cc65420e"
+      }
+    },
+    {
+      "id": "ytm-mita-on-diplomatia",
+      "youtube_catalog_id": "yt-r16-CnAWCuLbIz0",
+      "title_fi": "Mitä on diplomatia?",
+      "title_uk": "що таке дипломатія",
+      "cefr_suggested": "B2.1",
+      "material_kind": "youtube_video",
+      "publisher": "Paasikivi-seura",
+      "source_page": "https://www.youtube.com/watch?v=CnAWCuLbIz0",
+      "source_note_uk": "Відео відкривається на YouTube; застосунок його не копіює й не вбудовує.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "the oEmbed title and channel and the publisher's description of the material (aoe.fi 5572); the task author did not watch the video",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Kuuntele haastattelu kerran. Mitä diplomatiasta tai diplomaatin työstä kerrotaan? Kirjoita kolme asiaa. Mainitse vain kuulemasi asiat.",
+        "reflection_uk": "Подивися відео ще раз і перевір свою відповідь. Поясни слово diplomatia фінською одним простим реченням так, щоб зрозумів школяр.",
+        "transfer_prompt_fi": "Kaksi ystävääsi on riidellyt, eivätkä he puhu toisilleen. Yrität auttaa heitä sopimaan riidan. Kerro, mitä sanot kummallekin erikseen.",
+        "delayed_recall_prompt_fi": "Viikon kuluttua: selitä ilman videota, mitä diplomatia on, ja kerro tilanne, jossa sinun piti itse olla diplomaattinen."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:98c5f3832664f7e6a24e6faeaa0f74b6e865f80ac5f7c909347e9e34e8b6791a"
+      }
+    },
+    {
+      "id": "ytm-turvallinen-kirjautuminen",
+      "youtube_catalog_id": "yt-r16-l7tQXT9Ib-c",
+      "title_fi": "Kaksivaiheinen tunnistautuminen",
+      "title_uk": "вхід до сервісу з підтвердженням у телефоні",
+      "cefr_suggested": "B1+",
+      "material_kind": "youtube_video",
+      "publisher": "Katariina Väisänen REDU",
+      "source_page": "https://www.youtube.com/watch?v=l7tQXT9Ib-c",
+      "source_note_uk": "Відео відкривається на YouTube; застосунок його не копіює й не вбудовує.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "the oEmbed title and channel and the publisher's description of the material (aoe.fi 2519); the task author did not watch the video",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso video kerran. Mitä käyttäjän pitää tehdä? Kirjoita kolme vaihetta järjestyksessä. Mainitse vain kuulemasi tai näkemäsi vaiheet.",
+        "reflection_uk": "Подивися відео ще раз і перевір порядок кроків. Випиши три слова, пов'язані з входом до сервісу, і скажи, що вони означають.",
+        "transfer_prompt_fi": "Vanha puhelimesi meni rikki, etkä pääse uudella puhelimella kirjautumaan palveluun. Soita tukeen: kerro ongelma, vastaa kysymykseen ”Mitä olet jo kokeillut?” ja pyydä apua.",
+        "delayed_recall_prompt_fi": "Huomenna: selitä ilman videota ystävälle, miksi pelkkä salasana ei riitä ja mitä muuta tarvitaan."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:e2988585588c061b80ef1de6a8d0db71a7d3b95c1c9ed9ef02e61d429fc898c9"
+      }
+    },
+    {
+      "id": "ytm-voiko-tahan-luottaa",
+      "youtube_catalog_id": "yt-r16-4QqUrdWtfFg",
+      "title_fi": "Tietolähteen luotettavuus",
+      "title_uk": "чи можна вірити тому, що читаєш",
+      "cefr_suggested": "B1+",
+      "material_kind": "youtube_video",
+      "publisher": "Helsingin kasvatus ja koulutus",
+      "source_page": "https://www.youtube.com/watch?v=4QqUrdWtfFg",
+      "source_note_uk": "Відео відкривається на YouTube; застосунок його не копіює й не вбудовує.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "the oEmbed title and channel and the publisher's description of the material (aoe.fi 2284); the task author did not watch the video",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Kuuntele video kerran. Mistä voi päätellä, onko tieto luotettavaa? Kirjoita kaksi keinoa. Mainitse vain kuulemasi asiat.",
+        "reflection_uk": "Подивися відео ще раз і перетвори почуте на питання, які можна поставити до будь-якої новини: Kuka …? Milloin …?",
+        "transfer_prompt_fi": "Ystäväsi lähettää sinulle uutisen, joka tuntuu oudolta. Kirjoita hänelle vastaus: kerro kohteliaasti, miksi epäilet uutista ja miten sen voisi tarkistaa.",
+        "delayed_recall_prompt_fi": "Viikon kuluttua: kerro ilman videota, miten itse tarkistat uutisen. Anna yksi esimerkki."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:bfcc0574c6294f364f94cf689450f3ed57bf0571680175086f57878d1eba742c"
+      }
+    },
+    {
+      "id": "ytm-pensasaidan-leikkuu",
+      "youtube_catalog_id": "yt-r16-9jUWE4Mkt5Q",
+      "title_fi": "Stihl pensasleikkuri",
+      "title_uk": "як безпечно підстригти живопліт",
+      "cefr_suggested": "B1+",
+      "material_kind": "youtube_video",
+      "publisher": "TTS Koulutusvideot",
+      "source_page": "https://www.youtube.com/watch?v=9jUWE4Mkt5Q",
+      "source_note_uk": "Відео відкривається на YouTube; застосунок його не копіює й не вбудовує.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "the oEmbed title and channel; the task author did not watch the video",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso video kerran. Mitä pitää tehdä ennen laitteen käyttöä ja mitä työn aikana? Kirjoita kaksi ohjetta. Mainitse vain kuulemasi tai näkemäsi asiat.",
+        "reflection_uk": "Подивися відео ще раз і випиши, що людина має на собі або тримає в руках. Поясни одним реченням, навіщо це потрібно.",
+        "transfer_prompt_fi": "Taloyhtiössä on lauantaina talkoot, ja sinä jaat työt. Kerro naapureille, mitä kukin tekee, ja muistuta kahdesta turvallisuusasiasta.",
+        "delayed_recall_prompt_fi": "Kolmen päivän päästä: kerro ilman videota, miten pihalla työskennellään turvallisesti."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:7b07b4dff3c0a0d24ab907b4fbd50d7a8bcb02844cd1b0cf5b85173ab286d561"
+      }
+    },
+    {
+      "id": "ytm-retki-navettaan",
+      "youtube_catalog_id": "yt-r16-mAqO4Ymr2y0",
+      "title_fi": "Virtuaaliretki Mustialan navettaan",
+      "title_uk": "екскурсія до корівника",
+      "cefr_suggested": "B1",
+      "material_kind": "youtube_video",
+      "publisher": "HAMK Mustiala",
+      "source_page": "https://www.youtube.com/watch?v=mAqO4Ymr2y0",
+      "source_note_uk": "Відео відкривається на YouTube; застосунок його не копіює й не вбудовує.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "the oEmbed title and channel; the task author did not watch the video",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso video kerran. Mitä vierailija näkee navetassa? Kirjoita kolme asiaa siinä järjestyksessä, jossa ne näkyvät videolla. Mainitse vain kuulemasi tai näkemäsi asiat.",
+        "reflection_uk": "Подивися відео ще раз і перевір порядок. Скажи, де що стоїть, трьома реченнями зі словами vieressä, takana, edessä.",
+        "transfer_prompt_fi": "Ystäväsi tulee ensimmäistä kertaa sinun kaupunkiisi. Suunnittele hänelle lyhyt kierros: valitse kolme paikkaa ja kerro, mitä missäkin voi nähdä.",
+        "delayed_recall_prompt_fi": "Viikon kuluttua: kerro ilman videota, millaisella retkellä olit, ikään kuin olisit itse käynyt navetassa."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:c4c41ea50cd4a8096d19bcf11af34136c2b54de91c8a76f071c953b1446f1b9e"
+      }
+    },
+    {
+      "id": "ytm-yhteinen-kieli-tyossa",
+      "youtube_catalog_id": "yt-r16-xRl3IdRbH6U",
+      "title_fi": "Selkeästi maahanmuuttajalle: yhteinen kieli työpaikalla",
+      "title_uk": "зрозуміла мова на роботі",
+      "cefr_suggested": "B1",
+      "material_kind": "youtube_video",
+      "publisher": "Kouvolan Ammattiopisto, EduKo",
+      "source_page": "https://www.youtube.com/watch?v=xRl3IdRbH6U",
+      "source_note_uk": "Відео відкривається на YouTube; застосунок його не копіює й не вбудовує.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "the oEmbed title and channel and the publisher's description of the material (aoe.fi 5936); the task author did not watch the video",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso video kerran. Miten työpaikalla voi puhua niin, että kaikki ymmärtävät? Kirjoita kaksi neuvoa. Mainitse vain kuulemasi tai näkemäsi asiat.",
+        "reflection_uk": "Подивися відео ще раз і знайди приклад складної та простої фрази. Якщо його немає, спрости одну фразу зі своєї роботи.",
+        "transfer_prompt_fi": "Uusi työkaverisi puhuu nopeasti ja käyttää vaikeita sanoja. Kerro hänelle ystävällisesti, miten hän voi auttaa sinua ymmärtämään, ja anna yksi esimerkki.",
+        "delayed_recall_prompt_fi": "Huomenna: anna ilman videota kaksi neuvoa ihmiselle, jonka työkaveri vasta opettelee suomea."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:6813356fb5bd513c7debd264d8d7324aa55f8fab9b590a9aa1ac189631a14c58"
+      }
+    },
+    {
+      "id": "ytm-mita-tasot-tarkoittavat",
+      "youtube_catalog_id": "yt-r16-wIdoej9_lUQ",
+      "title_fi": "Kielitaitotasot käytännössä",
+      "title_uk": "що людина вміє на різних рівнях володіння мовою",
+      "cefr_suggested": "B1+",
+      "material_kind": "youtube_video",
+      "publisher": "Kouvolan Ammattiopisto, EduKo",
+      "source_page": "https://www.youtube.com/watch?v=wIdoej9_lUQ",
+      "source_note_uk": "Відео відкривається на YouTube; застосунок його не копіює й не вбудовує.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "the oEmbed title and channel and the publisher's description of the material (aoe.fi 5936); the task author did not watch the video",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Kuuntele video kerran. Mitä ihminen osaa eri tasoilla? Valitse kaksi tasoa ja kirjoita kummastakin yksi asia. Mainitse vain kuulemasi asiat.",
+        "reflection_uk": "Подивися відео ще раз і перевір свою відповідь. Запиши одну річ, яку ти вже вмієш фінською, і одну, яку ще ні: Osaan …, mutta en vielä …",
+        "transfer_prompt_fi": "Työhaastattelussa kysytään: ”Millainen suomen kielen taitosi on?” Vastaa noin minuutin ajan. Kerro, missä tilanteissa pärjäät hyvin ja mitä vielä harjoittelet.",
+        "delayed_recall_prompt_fi": "Viikon kuluttua: kerro ilman videota, mitä osaat tehdä suomeksi nyt paremmin kuin vuosi sitten. Anna kaksi esimerkkiä."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:5e59fe879c1c61db31e7e523864e355440c342458b7b59c02a2cd14d66bdcc1b"
+      }
+    },
+    {
+      "id": "ytm-mittojen-otto",
+      "youtube_catalog_id": "yt-r16-ppAH2BcHERQ",
+      "title_fi": "Mittojen otto vaatteiden valmistuksessa",
+      "title_uk": "як знімають мірки для одягу",
+      "cefr_suggested": "B1",
+      "material_kind": "youtube_video",
+      "publisher": "Sedu Aladin",
+      "source_page": "https://www.youtube.com/watch?v=ppAH2BcHERQ",
+      "source_note_uk": "Відео відкривається на YouTube; застосунок його не копіює й не вбудовує.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "the oEmbed title and channel; the task author did not watch the video",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso video kerran. Mistä kohdista mitat otetaan? Kirjoita kolme kohtaa järjestyksessä. Mainitse vain kuulemasi tai näkemäsi asiat.",
+        "reflection_uk": "Подивися відео ще раз і випиши назви частин тіла, які почуєш або прочитаєш на екрані. Скажи, у якій формі вони стоять, і постав їх у називний відмінок.",
+        "transfer_prompt_fi": "Uusi takkisi on liian pitkä ja leveä. Viet sen ompelijalle. Kerro hänelle, mitä takille pitää tehdä, kysy hintaa ja sovi, milloin takki on valmis.",
+        "delayed_recall_prompt_fi": "Kolmen päivän päästä: kerro ilman videota, miten vaatteita varten otetaan mitat."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:dbd9ca91b004003ce5e04d42dea54c02c049ecb836d39e72f7183a227869a7f4"
+      }
+    },
+    {
+      "id": "ytm-katsomukset-tyossa",
+      "youtube_catalog_id": "yt-r16-tFPsTr9HtW4",
+      "title_fi": "Katsomustietoinen työote",
+      "title_uk": "різні релігії та світогляди на роботі",
+      "cefr_suggested": "B2.1",
+      "material_kind": "youtube_video",
+      "publisher": "Elina Johansson",
+      "source_page": "https://www.youtube.com/watch?v=tFPsTr9HtW4",
+      "source_note_uk": "Відео відкривається на YouTube; застосунок його не копіює й не вбудовує.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "the oEmbed title and channel and the publisher's description of the material (aoe.fi 4614); the task author did not watch the video",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Kuuntele video tai sen alkuosa kerran. Miten erilaiset katsomukset voi ottaa työssä huomioon? Kirjoita kaksi asiaa. Mainitse vain kuulemasi asiat.",
+        "reflection_uk": "Послухай те саме місце ще раз і перевір, чи справді прозвучали обидва пункти твоєї відповіді. Поясни слово katsomus фінською своїми словами й назви один приклад.",
+        "transfer_prompt_fi": "Työpaikan kesäjuhlat ovat päivänä, joka on eräälle työkaverille uskonnollinen juhla. Ehdota ryhmäviestissä ratkaisua, joka sopii kaikille, ja perustele se.",
+        "delayed_recall_prompt_fi": "Viikon kuluttua: kerro ilman videota yksi keino ottaa toisten katsomukset huomioon ja yksi tilanne, jossa siitä on hyötyä."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:484c5a03321144aee8d443c161db2d29e4c2621638ddb913bcf7d9996a2884d9"
+      }
+    },
+    {
+      "id": "ytm-raha-ja-laskut",
+      "youtube_catalog_id": "yt-r16-1p3MUt2fzLM",
+      "title_fi": "Oma talous ja matematiikka",
+      "title_uk": "власні гроші й розрахунки",
+      "cefr_suggested": "B2.1",
+      "material_kind": "youtube_video",
+      "publisher": "LUMATIKKA",
+      "source_page": "https://www.youtube.com/watch?v=1p3MUt2fzLM",
+      "source_note_uk": "Відео відкривається на YouTube; застосунок його не копіює й не вбудовує.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "the oEmbed title and channel and the publisher's description of the material (aoe.fi 2458); the task author did not watch the video",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Kuuntele video kerran. Missä raha-asioissa laskemisesta on hyötyä? Kirjoita kaksi tilannetta. Mainitse vain kuulemasi asiat.",
+        "reflection_uk": "Подивися відео ще раз і випиши числа або відсотки, які почуєш. Прочитай їх уголос фінською.",
+        "transfer_prompt_fi": "Haluat säästää rahaa lomamatkaa varten. Kerro ystävällesi noin minuutin ajan, mitä menoja voit vähentää, mistä et halua luopua ja kuinka kauan säästäminen kestää.",
+        "delayed_recall_prompt_fi": "Viikon kuluttua: kerro ilman videota yksi tilanne, jossa laskeminen auttaa säästämään, ja anna siitä oma esimerkkisi."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-29-elava",
+        "content_hash": "sha256:ec9052af1b4164c23ba03c4995ca393c6103d766bb676e75b35af334c7f75454"
+      }
     }
   ]
 }

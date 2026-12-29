@@ -23,19 +23,26 @@ import bakery from "../../../../assets/audio/human/leipomo-maatilalla/manifest.j
 import farmer from "../../../../assets/audio/human/muhonen-viljelija/manifest.json";
 import berries from "../../../../assets/audio/human/hartikainen-mansikkatila/manifest.json";
 import access from "../../../../assets/audio/human/saavutettava-opetus/manifest.json";
+import student from "../../../../assets/audio/human/opiskelijan-nakokulma/manifest.json";
+import teaching from "../../../../assets/audio/human/kieli-opetuksessa/manifest.json";
+import studies from "../../../../assets/audio/human/opiskelu-ennen-ja-nyt/manifest.json";
+import cleaning from "../../../../assets/audio/human/siivousfirma/manifest.json";
+import trade from "../../../../assets/audio/human/suomea-ammattiin/manifest.json";
+import synagogue from "../../../../assets/audio/human/synagoga-vierailu/manifest.json";
 import { courseUnits } from "./course.ts";
 import { creditFor, cuesFor, glossesFor, lineCaptions, listeningLessons, liveVoiceOf, mediaFor, sceneOf, talkLessons } from "./listening.ts";
 import { skillRetentionBank } from "./skillRetention.ts";
 
-const sources = [lecturers, digital, mattila, maths, business, fears, speech, skills, hobby, children, travel, selling, nature, plain, helping, mosque, church, bakery, farmer, berries, access];
+const sources = [lecturers, digital, mattila, maths, business, fears, speech, skills, hobby, children, travel, selling, nature, plain, helping, mosque, church, bakery, farmer, berries, access,
+  student, teaching, studies, cleaning, trade, synagogue];
 const sourceOf = (path: string) => sources.find(m => m.items.some(i => i.path === path))!;
 /** «tota asiaa» is the pronoun (tuota asiaa) and «niinku pappi» means "like a priest"; alone both are fillers. */
 const FILLER = /(?<!\p{L})(niinkun?(?! pappi)|tota(?! (asiaa|tekstin|puolta|seinää)))(?!\p{L})/iu;
 const said = (term: string, text: string) => new RegExp(`(?<!\\p{L})${term}(?!\\p{L})`, "iu").test(text);
 
 describe("real conversations: real people, an ordinary speaking rate, an open licence", () => {
-  it("every saved passage of the twenty-one recordings is a listening lesson with captions, the credit, licence and page of its own recording; the screen says that nobody checked the text by ear; none is exam or delayed-check material", () => {
-    expect(sources.map(m => m.items.length)).toEqual([15, 6, 10, 6, 5, 3, 8, 6, 4, 2, 3, 9, 3, 4, 5, 5, 2, 5, 3, 6, 8]);
+  it("every saved passage of the twenty-seven recordings is a listening lesson with captions, the credit, licence and page of its own recording; the screen says that nobody checked the text by ear; none is exam or delayed-check material", () => {
+    expect(sources.map(m => m.items.length)).toEqual([15, 6, 10, 6, 5, 3, 8, 6, 4, 2, 3, 9, 3, 4, 5, 5, 2, 5, 3, 6, 8, 11, 9, 9, 4, 1, 4]);
     expect(talkLessons.map(l => l.path).sort()).toEqual(sources.flatMap(m => m.items.map(i => i.path)).sort());
     const held = JSON.stringify([exam, skillRetentionBank.listening]);                   // fast talk would make a later check harder than the earlier one
     for (const l of talkLessons) {
@@ -43,7 +50,8 @@ describe("real conversations: real people, an ordinary speaking rate, an open li
       expect(listeningLessons).toContain(l);
       expect(m.audio && m.subtitles && m.transcript, l.id).toBeTruthy();
       expect(credit).toMatchObject({ licence: from.license, source: from.source_page, line_uk: from.credit_uk });
-      expect(credit.line_uk).toContain(from.speakers.split(",")[0]!.replace(/ and .*/, ""));
+      if (from.speakers.startsWith("One narrator (not named)")) expect(credit.line_uk).toMatch(/Оповідача у відео не названо/);
+      else expect(credit.line_uk).toContain(from.speakers.split(",")[0]!.replace(/ and .*/, ""));
       expect(liveVoiceOf(l)!.voice_uk).toBe(from.voice_uk);
       expect(liveVoiceOf(l)!.captions_note_uk).toMatch(/на слух текст ніхто не звіряв/);
       expect(held).not.toContain(l.id);
@@ -51,6 +59,7 @@ describe("real conversations: real people, an ordinary speaking rate, an open li
     }
     expect(new Set(sources.map(m => `${m.license} ${m.source_page} ${m.credit_uk}`)).size).toBe(sources.length);
     expect(sources.every(m => m.checked_by_ear === false)).toBe(true);
+    for (const m of sources) expect(m.about_uk, "a label on its own in the list: a nominative, not «про роботу»").not.toMatch(/^\p{L}+[ую] /u);
   });
 
   it("a passage is short enough to be heard again and again, and its captions are the words said without the fillers", () => {

@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-29",
+  "purpose": "Short passages of a film about children visiting a synagogue, for LEARN listening (learning/exercises/b1/audio-long/human-talk-v1.json). Not an exam recording.",
+  "work": "Pyhiä tiloja tutkimassa - Vierailulle katsomusyhteisöihin: Synagoga (video)",
+  "speakers": "One narrator (not named) and people of the visit",
+  "publisher": "Helsingin yliopisto",
+  "source_page": "https://aoe.fi/#/materiaali/1694",
+  "source_files": [
+    {
+      "file": "https://aoe.fi/api/v1/download/file/synagoga-1631705587988.mp4",
+      "sha256": "d3749ddbfa594cc647849f33f96f15969e86088a226d539502e0bc59983de65e",
+      "bytes": 204702636
+    }
+  ],
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "speaker_note": "The publisher names only the authors of the material.",
+  "changes": "The passages are cut out of the publisher's recording, mixed to one channel, brought to one loudness with a 40 ms fade at each end and saved as MP3 (96 kb/s). The captions are new: the words come from two independent speech recognisers, and each word was scored against the sound. Fillers (niinku, tota), repetitions and false starts are left out; colloquial forms are kept as they are said. The passages and the captions are shared under the same licence, CC BY-SA 4.0.",
+  "about_uk": "екскурсія дітей до синагоги",
+  "voice_uk": "спокійна розповідь, майже без розмовних форм",
+  "credit_uk": "Оповідача у відео не названо. Уривок із відео «Pyhiä tiloja tutkimassa: Synagoga», Helsingin yliopisto",
+  "captions_note_uk": "Видавець не дав тексту розмови. Його склали з двох програм розпізнавання, а кожне слово автоматично звірили зі звуком; на слух текст ніхто не звіряв. Розмовні форми залишено, а повтори й слова-заповнювачі (niinku, tota) пропущено.",
+  "checked_by_ear": false,
+  "total_seconds": 182.92,
+  "total_bytes": 2196345,
+  "items": [
+    {
+      "id": "paahine-lainaksi",
+      "title_fi": "Mitä päälle?",
+      "path": "assets/audio/human/synagoga-vierailu/paahine-lainaksi.mp3",
+      "captions_path": "assets/audio/human/synagoga-vierailu/paahine-lainaksi.fi.vtt",
+      "start_seconds": 194.36,
+      "end_seconds": 240.34,
+      "duration_seconds": 46.03,
+      "gain_db": 2.2,
+      "bytes": 552691,
+      "sha256": "ee6288754cf1dedad2fa521c6ab37fb1c529a482649de51cb1531e01fe266605"
+    },
+    {
+      "id": "nakyma-ylhaalta",
+      "title_fi": "Parvella",
+      "path": "assets/audio/human/synagoga-vierailu/nakyma-ylhaalta.mp3",
+      "captions_path": "assets/audio/human/synagoga-vierailu/nakyma-ylhaalta.fi.vtt",
+      "start_seconds": 243.56,
+      "end_seconds": 272.38,
+      "duration_seconds": 28.87,
+      "gain_db": 2.1,
+      "bytes": 346742,
+      "sha256": "5abe35406c5c865f744fc6fa1b77a09ff3a63a2e67b979e94561ef7a9e66ca05"
+    },
+    {
+      "id": "leijonat-ja-tahdet",
+      "title_fi": "Kuvia ja merkkejä",
+      "path": "assets/audio/human/synagoga-vierailu/leijonat-ja-tahdet.mp3",
+      "captions_path": "assets/audio/human/synagoga-vierailu/leijonat-ja-tahdet.fi.vtt",
+      "start_seconds": 276.44,
+      "end_seconds": 330.04,
+      "duration_seconds": 53.63,
+      "gain_db": 0.9,
+      "bytes": 643911,
+      "sha256": "12715cf109c4bf6905f8d2b0c87a26a554c922019ca8351fa499622a28c847dd"
+    },
+    {
+      "id": "yksi-tuttu-sana",
+      "title_fi": "Kertomus Esteristä",
+      "path": "assets/audio/human/synagoga-vierailu/yksi-tuttu-sana.mp3",
+      "captions_path": "assets/audio/human/synagoga-vierailu/yksi-tuttu-sana.fi.vtt",
+      "start_seconds": 363.82,
+      "end_seconds": 418.18,
+      "duration_seconds": 54.39,
+      "gain_db": 3.8,
+      "bytes": 653001,
+      "sha256": "606aaae49b0c269f1b4e83a4d0a6382bbb651e5d1bee18275c36443ddaa4d8ed"
+    }
+  ]
+}
