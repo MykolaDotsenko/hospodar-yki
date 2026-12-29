@@ -304,7 +304,7 @@ test("with an exam day and a weekly pace Home's next step is the learner's own p
   await page.goto("./");
   const today = page.locator(".today"), rest = page.getByRole("list", { name: "Також на сьогодні" }).getByRole("button");
   await expect(today.locator(".today-title")).toContainText("Курс ·");                      // a new learner: the course and the diagnostic, the exam after them
-  await expect(rest).toContainText([/знайомства/, /Підготовка до YKI · Читання: що просить ця частина/]);
+  await expect(rest).toContainText([/знайомства/, /Підготовка до YKI · Читання: Довгі тексти/]);
   // One saved answer: from now on the week's exam work goes first.
   await openTile(page, "nav-practice");
   await page.getByRole("button", { name: /Фрази для життя/ }).click();
@@ -317,14 +317,14 @@ test("with an exam day and a weekly pace Home's next step is the learner's own p
   await page.getByRole("button", { name: "Зберегти й завершити" }).click();
   await expect(page.getByText(/Картку збережено/)).toBeVisible();
   await page.goto("./");
-  await expect(today.locator(".today-title")).toHaveText("Підготовка до YKI · Читання: що просить ця частина й перша вправа.");
+  await expect(today.locator(".today-title")).toHaveText("Підготовка до YKI · Читання: Довгі тексти.");
   await expect(today.locator(".today-why")).toHaveText("Чому це: до іспиту 51 день, нових вправ цього тижня: 0 з 4. Обрано частину, з якої зроблено найменше.");
   await expect(rest.first()).toContainText("Курс ·");
   expect(await today.innerText()).not.toMatch(/\d\s*%|готовність|рівень/i);
   expect(await serious(page)).toEqual([]);
-  await today.getByRole("button", { name: "Відкрити частину" }).click();
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Читання");
+  await today.getByRole("button", { name: "Почати вправу" }).click();                       // the exercise itself, not a page about it
+  await expect(page.getByTestId("yki-banner")).toContainText("Підготовка до YKI · Читання.");
   await expect(page.getByRole("navigation", { name: "Розділи" }).locator("[aria-current=page]")).toHaveAccessibleName("Підготовка до YKI");
   await page.getByTestId("section-yki").click();
-  await expect(page.getByTestId("yki-go")).toHaveText("Далі: читання");                      // the two screens name the same part
+  await expect(page.getByTestId("yki-now")).toContainText("Читання · почни звідси");                      // the two screens name the same part
 });

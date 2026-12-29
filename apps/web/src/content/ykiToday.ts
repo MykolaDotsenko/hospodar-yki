@@ -5,7 +5,7 @@
 import { daysUntil, examParts, familiarStep, lastDays, newThisWeek, nextPart, nextPartStep, partProgress, weakLead, YKI_SKILLS, type GoalRecord, type LearnerState, type PartStepProgress, type WeekPace, type YkiSkill } from "@hospodar/domain";
 import { formChecksDue } from "./formChecks.ts";
 import type { ExamHistoryRecord } from "../storage/examRepository.ts";
-import { weakRows, weakTarget, type WeakRow } from "./weakPlaces.ts";
+import { weakRows, type WeakRow } from "./weakPlaces.ts";
 import { partSteps, partTarget, ykiPart, type PartTarget } from "./ykiParts.ts";
 
 /** The finished simulations of this device; null while they are not read. */
@@ -27,6 +27,15 @@ export const partToday = (skill: YkiSkill, state: LearnerState, due: ReadonlySet
 export const partLead = (weak: readonly WeakRow[], skill: YkiSkill, usual: PartStepProgress | null, familiar: boolean): WeakRow | null =>
   familiar || (usual?.due.length ?? 0) > 0 ? null : weak.find(w => w.skill === skill && w.state !== "rests" && w.task !== null) ?? null;
 
+/** The one exercise a part offers now: what came back today, then a weak place, then the kind tried least; in the last days only known work. */
+export interface PartMove { step: PartStepProgress; id: string; because: "back" | "weak" | "last" | "next"; weak: WeakRow | null }
+export function partMove(skill: YkiSkill, look: readonly PartStepProgress[], weak: readonly WeakRow[], left: number | null, chosen: WeakRow | null = null): PartMove | null {
+  const known = left === null ? null : familiarStep(look, left), usual = known?.step ?? nextPartStep(look), lead = chosen ?? partLead(weak, skill, usual, !!known), at = lead && look.find(s => s.id === lead.step);
+  if (lead?.task && at) return { step: at, id: lead.task, because: "weak", weak: lead };
+  if (!usual) return null;
+  return { step: usual, id: known?.id ?? usual.next ?? partSteps(skill).find(s => s.id === usual.id)!.tasks[0]!.id, because: usual.due.length > 0 ? "back" : known ? "last" : "next", weak: null };
+}
+
 export function prepToday(state: LearnerState, goals: GoalRecord | null, today: string, history: PrepHistory = null, due: ReadonlySet<string> = new Set(formChecksDue(state, today).map(f => f.id))): PrepToday {
   const plan = goals?.exam ?? null, mine = examParts(plan).filter(s => ykiPart(s)), rest = YKI_SKILLS.filter(s => ykiPart(s) && !mine.includes(s));
   const progress = new Map([...mine, ...rest].map(s => [s, partToday(s, state, due, today, plan?.target)] as const));
@@ -44,7 +53,7 @@ export function prepToday(state: LearnerState, goals: GoalRecord | null, today: 
 /** The next step of the preparation as Home offers it. */
 export interface PrepMove {
   skill: YkiSkill; step: string;
-  /** Null for a part not begun: its page comes first, with what the exam asks there. */ target: PartTarget | null;
+  target: PartTarget;
   /** The week still asks for work, or the exam is days away: it goes before the course and other new work. */ leads: boolean;
   /** Why this part: something of it came back today, points were lost there, the last days offer only known work, or it has the least done. */ because: "back" | "weak" | "last" | "least";
   weak?: WeakRow;
@@ -58,11 +67,7 @@ export function prepMove(state: LearnerState, goals: GoalRecord | null, today: s
   if (!plan?.date && !plan?.pace && !goals?.goals.includes("yki")) return null;
   const p = prepToday(state, goals, today, history);
   if (p.over || !p.next || (p.met && !p.back)) return null;
-  const begun = p.progress.get(p.next)!.some(s => s.done > 0);
-  if (p.lead) return { skill: p.lead.skill, step: p.lead.step!, target: begun ? weakTarget(p.lead, plan, today) : null, leads: !!p.pace, because: "weak", weak: p.lead };
-  const look = p.progress.get(p.next)!, known = p.left === null ? null : familiarStep(look, p.left), step = known?.step ?? nextPartStep(look);
-  if (!step) return null;
-  const id = known?.id ?? step.next ?? partSteps(p.next).find(s => s.id === step.id)!.tasks[0]!.id;
-  return { skill: p.next, step: step.id, target: !begun ? null : partTarget(step.id, id), leads: p.last || !!p.pace,
-    because: step.due.length > 0 ? "back" : p.last ? "last" : "least" };
+  const m = partMove(p.next, p.progress.get(p.next)!, p.weak, p.left, p.lead);
+  if (!m) return null;
+  return { skill: p.next, step: m.step.id, target: partTarget(m.step.id, m.id), leads: (m.because !== "weak" && p.last) || !!p.pace, because: m.because === "next" ? "least" : m.because, ...(m.weak ? { weak: m.weak } : {}) };
 }

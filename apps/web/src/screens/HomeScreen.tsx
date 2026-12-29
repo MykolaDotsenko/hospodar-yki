@@ -114,8 +114,8 @@ function describe(a: TodayAction, recalls: RecallsDue = { external: a.count, pic
       return { title: `Продовж незакінчене: ${o.lang === "uk" ? `«${o.title}».` : ""}`.trim(), ...(o.lang === "fi" ? { titleFi: o.title } : {}), go: o.view, cta: "Продовжити вправу", open: o, task: o.id,
         why: `Чому це: вправу розпочато, але не завершено (${dateUk(localDate(new Date(o.savedAt)))}). Твої відповіді збережено на цьому пристрої.` }; }
     case "prep_step": { const p = moves.prep!;
-      return { title: `Підготовка до YKI · ${SKILL_UK[p.skill]}: ${p.target ? stepText(p.skill, p.step).title_uk : "що просить ця частина й перша вправа"}.`, go: "yki", cta: p.target ? "Почати вправу" : "Відкрити частину",
-        prep: p, task: p.target?.id ?? null, why: moves.prepWhy! }; }
+      return { title: `Підготовка до YKI · ${SKILL_UK[p.skill]}: ${stepText(p.skill, p.step).title_uk}.`, go: "yki", cta: "Почати вправу",
+        prep: p, task: p.target.id, why: moves.prepWhy! }; }
     case "course_step": {
       const m = moves.step as Extract<CourseMove, { kind: "step" }>, step = m.unit.steps[m.step]!, many = step.kind === "phrases", more = m.more;
       const t = courseTask(((state && moveTasks(m, state)[0]) ?? step.tasks[0]!).id);       // the task the button opens
@@ -196,7 +196,7 @@ export function HomeScreen({ state, go, session = null, onSession = () => {}, st
   /** Where an unfinished lesson belongs, so its screen leads back there: the unit of the course or the part of the exam. */
   const markOf = (id: string | null) => !id ? null : step?.kind === "step" && step.unit.steps[step.step]!.tasks.some(t => t.id === id) ? step.unit.id
     : prep && partSteps(prep.skill).some(s => s.tasks.some(t => t.id === id)) ? partMark(prep.skill) : null;
-  const act = (d: Step) => d.open ? start(d.open.view, d.open.id, markOf(d.open.id)) : d.prep ? (d.prep.target ? start(d.prep.target.view, d.prep.target.id, partMark(d.prep.skill)) : start("yki", d.prep.skill)) : d.move ? openMove(d.move) : d.form ? start(d.form.view, d.form.id) : d.photo ? start("pictures", d.photo.id) : go(d.go);
+  const act = (d: Step) => d.open ? start(d.open.view, d.open.id, markOf(d.open.id)) : d.prep ? start(d.prep.target.view, d.prep.target.id, partMark(d.prep.skill)) : d.move ? openMove(d.move) : d.form ? start(d.form.view, d.form.id) : d.photo ? start("pictures", d.photo.id) : go(d.go);
   const at = step?.unit ?? back?.unit ?? (led ? kept : undefined);
   const learnLine = at ? `Курс: ${unitName(at)} · кроків зроблено: ${courseUnitProgress(at, state!).complete} з ${at.steps.length}`
     : wordsToday > 0 ? `У словнику на сьогодні: ${countUk(wordsToday, ["слово", "слова", "слів"])}` : null;

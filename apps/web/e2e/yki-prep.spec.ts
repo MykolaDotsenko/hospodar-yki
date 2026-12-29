@@ -110,12 +110,19 @@ test("a part's page: what is asked, what nobody knows, the exercises in turn wit
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Письмо · Kirjoittaminen");
   await expect(page.getByRole("heading", { level: 1 })).toBeFocused();
   const text = plan.items.find(i => i.skill === "writing")!, facts = page.getByTestId("yki-facts");
-  await expect(facts).toHaveAttribute("open", "");                                  // not begun yet: the facts stand open
+  // The first screen of a phone holds one line about the part and the first exercise; the facts and the reasons are one tap away (UIO-01, UX-05).
+  await expect(page.getByTestId("yki-glance")).toHaveText(text.glance_uk!);
+  await expect(page.getByTestId("yki-now")).toContainText("Почни звідсиВід завдання до тексту");
+  await expect(page.getByTestId("yki-part-go")).toBeInViewport({ ratio: 1 });
+  await expect(page.getByRole("heading", { level: 2 })).toHaveText(["Від завдання до тексту", "1 Вправи", "2 На час", "3 Симуляція"]);
+  await expect(facts).not.toHaveAttribute("open", "");
+  await facts.locator("summary").click();
   for (const f of [...text.facts_uk, ...text.watch_uk!]) await expect(facts).toContainText(f);
   await expect(facts).toContainText(text.unknown_uk);
   for (const s of text.sources) await expect(facts.locator(`a[href="${s.url}"]`)).toBeVisible();
+  for (const s of text.steps!) await expect(facts).toContainText(s.why_uk);          // why these exercises: kept, out of the way
   const steps = page.getByRole("list", { name: "Вправи цієї частини" }).getByRole("button");
-  await expect(steps).toHaveText([/Від завдання до тексту.*зроблено 0 з 20 · далі/s, /Фрази для листа.*зроблено 0 з 12/s, /Зв'язати думки.*зроблено 0 з 10/s, /Майстерня письма.*зроблено 0 з 47/s]);
+  await expect(steps).toHaveText([/Від завдання до тексту.*20 завдань$/s, /Фрази для листа.*12 завдань$/s, /Зв'язати думки.*10 завдань$/s, /Майстерня письма.*47 завдань$/s]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   expect(await serious(page)).toEqual([]);
 
@@ -149,12 +156,15 @@ test("level 4 is the learner's own choice: its exercises stand in a group of the
   await page.setViewportSize({ width: 390, height: 844 });
   await open(page);
   await page.getByTestId("yki-writing").click();
-  const harder = page.getByRole("list", { name: "Вправи для рівня 4" });
-  await expect(harder.getByRole("button")).toHaveText([/Від свого до загального.*зроблено 0 з 8$/s, /Лист і думка: тон і доводи.*зроблено 0 з 12$/s]);
-  await expect(page.locator("main")).toContainText("Ці вправи складніші. Бери їх, якщо тобі потрібен саме рівень 4.");
+  const harder = page.getByRole("list", { name: "Вправи для рівня 4" }), fold = page.getByTestId("yki-harder");
+  await expect(harder).toBeHidden();                                                // harder ones do not stand in the way of a learner who does not need them
+  await fold.locator("summary").click();
+  await expect(harder.getByRole("button")).toHaveText([/Від свого до загального.*8 завдань$/s, /Лист і думка: тон і доводи.*12 завдань$/s]);
+  await expect(fold.locator("summary")).toHaveText("Складніші вправи для рівня 4 (2)");
   await press(page, "До всіх частин");
   await page.getByTestId("yki-speaking").click();
-  await expect(harder.getByRole("button")).toHaveText([/Двом слухачам.*зроблено 0 з \d+$/s, /Ситуації: тон і доводи.*зроблено 0 з 12$/s]);
+  await fold.locator("summary").click();
+  await expect(harder.getByRole("button")).toHaveText([/Двом слухачам.*\d+ завдан\S+$/s, /Ситуації: тон і доводи.*12 завдань$/s]);
   await press(page, "До всіх частин");
   await page.getByTestId("yki-day").click();
   const level = page.getByRole("group", { name: "Який рівень тобі потрібен?" });
@@ -165,7 +175,8 @@ test("level 4 is the learner's own choice: its exercises stand in a group of the
   await expect(page.getByTestId("yki-exam-day")).toContainText("Готуєш: усі чотири частини. Потрібен рівень 4.");
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem("hospodar-yki:web:goals:v1") ?? "{}").exam)).toEqual({ date: null, parts: ["reading", "listening", "writing", "speaking"], target: 4 });
   await page.getByTestId("yki-writing").click();
-  await expect(page.locator("main")).toContainText("Тому ці вправи чергуються з рештою.");
+  await expect(page.locator("main")).toContainText("У плані позначено рівень 4, тож ці вправи чергуються з рештою.");
+  await expect(harder).toBeVisible();                                               // the learner's own plan opens them
   await expect(harder.getByRole("button")).toHaveCount(2);
   expect(await serious(page)).toEqual([]);
 });
@@ -179,14 +190,15 @@ test("progress of a part: finished work is counted, the least tried kind comes n
   await page.getByTestId("nav-yki").click();
   await page.getByTestId("yki-writing").click();
   await expect(page.getByTestId("yki-step-tasktext")).toContainText("зроблено 1 з 20");
-  await expect(page.getByTestId("yki-part-go")).toHaveText("Далі: Фрази для листа");     // the next kind before a second one of the same
-  await expect(page.getByTestId("yki-facts")).not.toHaveAttribute("open", "");          // begun: the exercises come first
+  await expect(page.getByTestId("yki-part-go")).toHaveText("Почати вправу");
+  await expect(page.getByTestId("yki-now")).toContainText("ДаліФрази для листа");      // the next kind before a second one of the same
   await saveSet(page, "yt-w-uusi-tyo", "2026-12-14");
   await page.reload();
   await page.getByTestId("nav-yki").click();
-  await expect(page.getByTestId("yki-go")).toHaveText("Далі: письмо");
+  await expect(page.getByTestId("yki-now")).toContainText("Письмо · повернулося сьогодніВід завдання до тексту");
   await page.getByTestId("yki-writing").click();
-  await expect(page.getByTestId("yki-part-go")).toHaveText("Повернулося сьогодні: Від завдання до тексту");
+  await expect(page.getByTestId("yki-now")).toContainText("Повернулося сьогодніВід завдання до тексту");
+  await expect(page.getByTestId("yki-part-go")).toHaveText("Повторити");
   await expect(page.getByTestId("yki-step-tasktext")).toContainText("сьогодні повернулося: 1");
 });
 
@@ -217,12 +229,12 @@ test("«Цей тиждень»: the learner's own pace counts new work by week,
   await expect(page.getByTestId("yki-week")).toHaveText("Нових вправ цього тижня: 2 з 4");
   await page.getByTestId("nav-yki").click();
   await expect(parts).toHaveText([/Читання.*нових: 1 з 1/, /Аудіювання.*нових: 0 з 1/, /Письмо.*нових: 2 з 1/, /Говоріння.*нових: 0 з 1/]);
-  await expect(page.getByTestId("yki-go")).toHaveText("Далі: аудіювання");
+  await expect(page.getByTestId("yki-now")).toContainText("Аудіювання · почни звідси");
   for (const id of ["br-housing", "yt-s-tallinna"]) await saveSet(page, id, "2026-12-24");
   await page.reload();
   await page.getByTestId("nav-yki").click();
   await expect(page.getByTestId("yki-week-met")).toHaveText("Нове на цей тиждень зроблено. Далі — те, що повертається, або ще одна вправа, якщо хочеться.");
-  await expect(page.getByTestId("yki-go")).toHaveText(/^Ще одна: /);
+  await expect(page.getByTestId("yki-now")).toContainText("ще одна, якщо хочеться");
   expect(await serious(page)).toEqual([]);
 
   // A new week starts from nothing and says nothing about the one before.
@@ -241,9 +253,9 @@ test("«Цей тиждень»: the learner's own pace counts new work by week,
   await page.getByTestId("nav-yki").click();
   await expect(page.getByRole("heading", { name: "Останні дні: лише знайоме" })).toBeVisible();
   await expect(page.getByTestId("yki-writing")).toContainText("знайоме: Фрази для листа");
-  await expect(page.getByTestId("yki-go")).toHaveText("Далі: говоріння");                 // the parts take turns by the day
+  await expect(page.getByTestId("yki-now")).toContainText("Говоріння · знайоме перед іспитом");                 // the parts take turns by the day
   await page.getByTestId("yki-writing").click();
-  await expect(page.getByTestId("yki-part-go")).toHaveText("Знайоме: Фрази для листа");
+  await expect(page.getByTestId("yki-now")).toContainText("Знайоме перед іспитомФрази для листа");
   await page.getByTestId("yki-part-go").click();
   await expect(page.getByTestId("yki-banner")).toContainText("Письмо.");
   await expect(page.getByRole("heading", { name: /Можлив(ий|і) лист/ })).toBeVisible();   // the finished set, with its letters to read again
@@ -301,4 +313,26 @@ test("YKI-FID-10: rules read before the first exam day of 2027 are called old on
   await press(page, "До всіх частин");
   await page.getByTestId("yki-writing").click();
   await expect(page.getByTestId("yki-old-facts")).toBeVisible();
+});
+
+test("the overview starts with an exercise, not with a text about the preparation: one tap opens it, and every part names its next one (UIO-01, UX-05)", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await open(page);
+  const first = plan.items.find(i => i.skill === "reading")!.steps![0]!;
+  await expect(page.getByTestId("yki-now")).toContainText(first.title_uk);
+  await expect(page.getByTestId("yki-now")).toContainText(first.do_uk!);
+  await expect(page.getByTestId("yki-go")).toBeInViewport({ ratio: 1 });
+  await expect(page.getByTestId("yki-reading")).toBeInViewport({ ratio: 1 });              // the four parts begin on the same screen
+  for (const s of ["reading", "listening", "writing", "speaking"]) await expect(page.getByTestId(`yki-${s}`)).toContainText("далі: ");
+  await expect(page.getByTestId("yki-general")).not.toHaveAttribute("open", "");
+  expect(await serious(page)).toEqual([]);
+  await page.getByTestId("yki-go").click();
+  await expect(page.getByTestId("yki-banner")).toContainText("Підготовка до YKI · Читання.");
+  await expect(page.locator("main h1")).toBeFocused();
+  // On a phone the steps of an exercise take one line; a screen reader still hears every name.
+  const steps = page.locator(".threshold-route li");
+  await expect(steps).toHaveText([/01Питання/, /02Розбір/, /03Твій текст/]);
+  expect(new Set(await steps.evaluateAll(els => els.map(e => Math.round(e.getBoundingClientRect().top)))).size).toBe(1);
+  await page.getByRole("button", { name: "Назад до частини" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Читання · Tekstin ymmärtäminen");
 });

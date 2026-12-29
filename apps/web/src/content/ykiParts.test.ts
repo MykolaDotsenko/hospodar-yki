@@ -16,6 +16,16 @@ describe("«Підготовка до YKI»: the four parts (yki-constructive-al
     expect(checkedOn).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
 
+  it("each part says in one line what it is and each exercise what the learner does; unhurried ones come first, then the clock, then level 4 (UIO-01, graduated-task-sequencing)", () => {
+    for (const skill of YKI_SKILLS) {
+      const text = ykiPart(skill)!;
+      expect(text.glance_uk.length, skill).toBeLessThanOrEqual(110);
+      for (const s of text.steps) { expect(s.do_uk, s.id).toMatch(/\.$/); expect(s.do_uk.length, s.id).toBeLessThanOrEqual(80); expect(s.do_uk, s.id).not.toBe(s.why_uk); }
+      const rank = text.steps.map(s => s.level === 4 ? 2 : s.timed ? 1 : 0);
+      expect(rank, skill).toEqual([...rank].sort());
+    }
+  });
+
   it("every part names confirmed facts with their source, what nobody knows, and at least three kinds of exercise that open", () => {
     expect(ykiGeneral).not.toBeNull();
     for (const skill of YKI_SKILLS) {

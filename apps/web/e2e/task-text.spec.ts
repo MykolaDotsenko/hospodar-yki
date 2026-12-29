@@ -196,6 +196,7 @@ test("B2.1: the weaker text does everything asked and still loses on tone and re
   await page.goto("./");
   await page.getByTestId("nav-yki").click();
   await page.getByTestId("yki-writing").click();
+  await page.getByTestId("yki-harder").locator("summary").first().click();
   await page.getByTestId("yki-step-tone").click();
   await expect(heading(page, "Що просять у завданні?")).toBeVisible();                                 // the step opens its first task at once
   await openTask(page, harder.id);

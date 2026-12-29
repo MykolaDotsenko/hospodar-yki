@@ -28,7 +28,6 @@ export function WeakPlaces({ rows, part, target, onTask, most = Infinity }: { ro
   return (
     <section aria-labelledby="yki-weak-title" data-testid="yki-weak">
       <h2 id="yki-weak-title">Слабкі місця</h2>
-      <p>Місце зникає зі списку, коли нова вправа вдалася й через тиждень вдалася ще одна.{part && (rows[0]!.skill === "writing" || rows[0]!.skill === "speaking") && " Письмо й говоріння програма не оцінює, тому тут рахується зроблена вправа."}</p>
       {shown.length > 0 && <ul className="choices">
         {shown.map(w => {
           const t = target(w), about = <>
@@ -41,7 +40,7 @@ export function WeakPlaces({ rows, part, target, onTask, most = Infinity }: { ro
       </ul>}
       {later > 0 && <p className="muted">Ще {later} — на сторінках частин.</p>}
       {rests.length > 0 && <p className="muted" data-testid="yki-weak-rests">Відпочиває: {rests.map((w, i) => <span key={`${w.skill}-${w.focus}`}>{i > 0 && "; "}<UkWithFi text={part ? focusUk(w) : `${SKILL_UK[w.skill].toLowerCase()} · ${focusUk(w)}`} /> — до {dayUk(w.returns!)}</span>)}.</p>}
-      <p className="muted">Це підказка, куди дивитися: питань одного виду небагато, тож про рівень вона нічого не каже.</p>
+      <p className="muted">Місце зникає після двох вдалих вправ із проміжком у тиждень.{part && (rows[0]!.skill === "writing" || rows[0]!.skill === "speaking") && " Письмо й говоріння програма не оцінює, тому тут рахується зроблена вправа."} Про рівень цей список нічого не каже.</p>
     </section>
   );
 }
