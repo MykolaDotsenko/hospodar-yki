@@ -104,6 +104,15 @@ describe("«Розбір тексту»: rules on the device, no network, no gra
       expect(sure(ok).filter(f => f.layer !== "tone").map(f => `${ok} ${f.rule}: ${f.fragment} → ${f.fix}`)).toEqual([]);
     expect(() => checkFinnish("Kaupassa on niin, lähellä", lex)).not.toThrow();      // a rule once looked past the last word
   });
+  it("a boat moored at a pier and a walk inside a place are right; standing on the platform and going to a place still need another form", () => {
+    for (const ok of ["Vene on kiinni laiturissa.", "Laiva odottaa laiturissa.", "Minä kävelen kirjastossa.", "Ajoin keskustassa.", "Bussi pysähtyi Lahdessa.", "Isoäiti kaatui liukkaalla tiellä."]) expect(sure(ok).map(f => `${f.fragment} → ${f.fix}`), ok).toEqual([]);
+    for (const [wrong, right] of [["Seisoin laiturissa viisi minuuttia.", "Seisoin laiturilla viisi minuuttia."], ["Menen kirjastossa.", "Menen kirjastoon."]] as const) expect(correctedText(wrong, sure(wrong))).toBe(right);
+  });
+  it("right sentences of the app's own material that the wider rules once marked", () => {
+    for (const ok of ["Sopisiko sinulle ensi lauantai?", "Käyn vanhempieni luona joka toinen viikonloppu.", "Teksti on liian pientä, tarvitsen silmälasit.", "Kevätjää on heikkoa.", "Saunan käyttö on maksutonta.", "Tiedän kyllä, ettei se ole helppoa.", "Meillä käy paljon asiakkaita.", "Osa halusi viedä lapset huvipuistoon.",
+      "Yhdistys auttaa uusia tulijoita arjessa.", "Saisinko vielä palan kakkua?", "Pakkaukset pitää tarvittaessa huuhtaista.", "Minulla on ikävä kotimaata.", "Testi on nyt ohi, kiitos kaikille.", "Lapset voi ottaa mukaan.", "Ammateissa on enemmän yhteistä kuin luulisi.", "Ennen ei ostettu uutta, vaan korjattiin vanha.", "Näytöt siirtää muuttofirma."])
+      expect(sure(ok).filter(f => f.layer !== "tone").map(f => `${ok} ${f.rule}: ${f.fragment} → ${f.fix}`)).toEqual([]);
+  });
   it("a day that is itself the matter, and a stretch of time, are left as they are", () => {
     for (const x of ["Sopisiko perjantai?", "Käykö sinulle maanantai?", "Mä menen töihin joka aamu, sopisiko perjantai", "Odotan hetken, että hän tulee.", "Ilmoittaudu viimeistään viikkoa ennen kurssia.", "Menen perjantai-iltana ravintolaan."])
       expect(sure(x).filter(f => f.layer !== "tone").map(f => `${x} ${f.rule}`)).toEqual([]);

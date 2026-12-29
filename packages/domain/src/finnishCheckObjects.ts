@@ -90,6 +90,7 @@ export function objects(kit: Kit, i: number): void {
   }
   const x = t[q.b + 1], joined = near(t[q.b], x);
   if (!q.head.every(r => r.cls === "noun" && !r.poss && !r.clitic) || t[q.a]!.cap || headIs(q, TIME) && lemma !== "aika" || lemma === "kello" && (!/^(siirtää|korjata|ostaa|unohtaa|hukata|tarvita)$/.test(act.lemma) || joined0(t[q.b + 1])) || headIs(q, MONTH) || headIs(q, WEEKDAY) || /^(sillain|puoli|kaikki|nolla|loppu|osa|pari|tuhat|miljoona|väli|kerta|pala)$/.test(lemma) || /^(sitten|yllä|alla|päällä|vieressä|kohti|muuten)$/.test(t[q.b + 1]?.low ?? "") || /(kaan|kään)$/.test(t[q.b]!.low) || some(t[q.b], finite) && !every(t[q.b], r => nominal(r) || r.tag === "pres.neg")) return;
+  if (t[q.b]!.low === "sillain") return;
   const lasts = joined && every(x, r => r.cls === "num") && lemmaIs(t[q.b + 2], TIME) || joined && adverb(x) && !some(x, r => finite(r) || r.cls === "neg");
   if (/-$/.test(text.slice(0, t[q.b]!.end + 1)) || joined && !lasts && (x!.cap || some(x, r => finite(r) || r.cls === "neg" || r.tag === "inf1" || r.part === "va" || r.part === "ma" || /^inf/.test(r.tag)) || some(x, r => nominal(r) && r.tag.endsWith("nom") && r.cls !== "adj") && !CONJ.test(x!.low) || /^(kuin|kerrallaan|vastaan|eli|per|ja|tai|sekä)$/.test(x!.low) && !/^(ja|tai|sekä)$/.test(x!.low))) return;
   if (headIs(q, MEASURE) && joined && some(x, r => /par$/.test(r.tag)) || /^joku$/.test(t[j]!.low) && who && !/(sg1|sg2|pl1|pl2)$/.test(who.tag)) return;
@@ -100,7 +101,7 @@ export function objects(kit: Kit, i: number): void {
   if (act.lemma === "käyttää" && t[j]!.low === "kaikki") return;
   if (act.lemma === "kuunnella" && t.slice(i + 1, i + 5).some(x => some(x, r => /^(uutinen|ohjelma|laulu|levy|podcast|viesti)$/.test(r.lemma)))) return;          // the whole broadcast: kuuntelen aamun uutiset
   if (PARTLY.has(act.lemma) && !(act.lemma === "vaatia" && whole)) { if (nom || gen && !DONE_TOO.has(act.lemma) || many && act.lemma !== "etsiä" && !/3$/.test(who?.tag ?? "")) put("government", "form", a, b, fix("par"), act.lemma); return; }
-  if (nom && person3(who) && headIs(q, PERSON)) return;                                       // päätökset tekee opettaja
+  if (nom && person3(who) && (headIs(q, PERSON) || /(firma|yritys|yhtiö|kaupunki|kunta|virasto|poliisi|taloyhtiö|huolto)$/.test(lemma))) return;                                       // päätökset tekee opettaja
   if (nom && t.slice(from, i).some(x => /^(me|mä|mää)$/.test(x.low)) && k.r.some(r => /pass/.test(r.tag) || r.tag === "inf1") && t.slice(from, i + 1).some(x => some(x, r => /pass/.test(r.tag)) || /tais$|täis$|dais$|däis$/.test(x.low))) return;                 // me voitais ottaa lasku
   if (nom && some(t[i], r => r.lemma === "tuoda") && k.low === "toi" && /^(on|oli|onko)$/.test(t[i - 1]?.low ?? "")) return;      // se on toi salaatti
   if (nom) put("object", "form", a, b, fix(wholeOrPart(act.lemma, lemma, q.a < q.b)), lemma);
