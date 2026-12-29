@@ -93,6 +93,8 @@ describe("«Розкажи, як було» (yki-constructive-alignment, explici
     const back = restoreToldDraft(JSON.parse(JSON.stringify(d)), set, state, "2026-12-07")!;
     expect([back.session.phase, back.draft.input.tenses[0]]).toEqual(["tenses", "on asunut"]);
     expect(toldDraft(set, "discover", 0, whole, input, day)).toBeNull();
+    expect(back.draft.input.heard).toBeUndefined();                                      // an order never says that the story sounded
+    expect(restoreToldDraft(toldDraft(set, "discover", 0, whole.slice(0, 2), { ...input, heard: true }, day), set, state, "2026-12-07")?.draft.input.heard).toBe(true);
     for (const bad of [{ ...d, setId: "ta-work" }, { ...d, reviews: 1 }, { ...d, mode: "check" }, { ...d, input: { ...input, order: [1, 1] } }, { ...d, input: { ...input, order: [7] } }, { ...d, events: [on] }, { ...d, events: [{ type: "GRADE" }] }, null, 5])
       expect(restoreToldDraft(bad, set, state, "2026-12-07")).toBeNull();
     expect(restoreToldDraft(d, set, completeTold(state, run(whole), set, day), "2026-12-07")).toBeNull();

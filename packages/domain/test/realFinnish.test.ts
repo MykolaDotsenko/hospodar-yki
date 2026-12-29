@@ -58,6 +58,10 @@ describe("«Справжня фінська»", () => {
     expect(restoreRealDraft({ ...draft, reviews: 1 }, theme, blankState())).toBeNull();
     expect(restoreRealDraft({ ...draft, events: [on] }, theme, blankState())).toBeNull();
     expect(restoreRealDraft({ ...draft, input: { picks: [5], words: [] } }, theme, blankState())).toBeNull();
+    // A chosen option never says that the recording sounded; only the mark set by the player does.
+    expect(restoreRealDraft(draft, theme, blankState())?.draft.input.heard).toBeUndefined();
+    expect(restoreRealDraft(realDraft(theme, "discover", 0, events, { ...input, heard: true }, day), theme, blankState())?.draft.input.heard).toBe(true);
+    expect(restoreRealDraft({ ...draft, input: { ...input, heard: "yes" } }, theme, blankState())).toBeNull();
   });
 
   it("a theme without proof in its own piece, with two of one kind in a row or without a place to hear is refused", () => {

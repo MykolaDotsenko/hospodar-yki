@@ -154,11 +154,11 @@ export function realOutcomes(themeId: string, attempts: LearnerState["attempts"]
 
 /* ---------- an unfinished run ---------- */
 /** What stands open: the chosen options of a piece, or the words of the sentences. */
-export interface RealInput { picks: (number | null)[]; words: string[] }
+export interface RealInput { picks: (number | null)[]; words: string[]; /** The recording of this step really sounded: an answer chosen before it says nothing about that. */ heard?: true }
 export interface RealDraft { themeId: string; mode: RealMode; reviews: number; events: RealEvent[]; input: RealInput; savedAt: string }
 const EVENTS = ["ANSWER", "ANSWER_AGAIN", "SKIP_AGAIN", "CONTINUE", "WRITE"];
 const goodInput = (x: RealInput | undefined): x is RealInput => !!x && typeof x === "object" && Array.isArray(x.picks) && x.picks.length <= REAL_QUESTIONS && x.picks.every(p => p === null || [0, 1, 2].includes(p)) &&
-  Array.isArray(x.words) && x.words.length <= REAL_GAPS && x.words.every(w => typeof w === "string" && w.length <= MAX_WORD);
+  Array.isArray(x.words) && x.words.length <= REAL_GAPS && x.words.every(w => typeof w === "string" && w.length <= MAX_WORD) && (x.heard === undefined || x.heard === true);
 export function replayReal(t: RealTheme, mode: RealMode, events: unknown): RealSession | null {
   if (!Array.isArray(events) || events.length > REAL_PIECES * 3 + 2) return null;
   try {
@@ -171,7 +171,7 @@ export function replayReal(t: RealTheme, mode: RealMode, events: unknown): RealS
   } catch { return null; }
 }
 export function realDraft(t: RealTheme, mode: RealMode, reviews: number, events: RealEvent[], input: RealInput, now: Date = new Date()): RealDraft | null {
-  const s = replayReal(t, mode, events), kept: RealInput = { picks: [...input.picks], words: input.words.map(w => w.slice(0, MAX_WORD)) };
+  const s = replayReal(t, mode, events), kept: RealInput = { picks: [...input.picks], words: input.words.map(w => w.slice(0, MAX_WORD)), ...(input.heard && { heard: true as const }) };
   const touched = events.length > 0 || kept.picks.some(p => p !== null);
   return !s || s.phase === "done" || !touched ? null : { themeId: t.id, mode, reviews, events: events.map(e => ({ ...e })), input: kept, savedAt: now.toISOString() };
 }
@@ -182,5 +182,5 @@ export function restoreRealDraft(raw: unknown, t: RealTheme, state: Pick<Learner
   // `reviews` belongs to the run the draft was started in: a draft left behind by a run already saved is refused.
   if (!mode || d.mode !== mode || d.reviews !== (state.cards[t.id]?.reviews ?? 0)) return null;
   const session = replayReal(t, mode, d.events);
-  return session && session.phase !== "done" ? { draft: { ...d, events: d.events.map(e => ({ ...e })), input: { picks: [...d.input.picks], words: [...d.input.words] } }, session } : null;
+  return session && session.phase !== "done" ? { draft: { ...d, events: d.events.map(e => ({ ...e })), input: { ...d.input, picks: [...d.input.picks], words: [...d.input.words] } }, session } : null;
 }

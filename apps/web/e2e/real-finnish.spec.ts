@@ -60,6 +60,11 @@ test("real Finnish: a miss is sent to its own place and asked once more, only th
   await expect(heading(page, sound.title_uk)).toBeFocused();
   await expect(page.getByRole("button", { name: "Перевірити", exact: true })).toBeDisabled();
   await expect(main(page)).not.toContainText(words(sound.text_fi));
+  await pick(page, sound.questions[0], false);                                                      // chosen before anything sounded …
+  await page.reload();
+  await openTheme(page);
+  await expect(page.getByTestId("lesson-restored")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Перевірити", exact: true })).toBeDisabled();       // … proves no listening after a reload either
   await started(page);
   for (const q of sound.questions) await pick(page, q, false);
   await page.reload();                                                                              // an unfinished run comes back where it was

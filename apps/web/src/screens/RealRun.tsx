@@ -154,8 +154,6 @@ export function RealRun({ theme, mode, preview, onExit, exitLabel = "До спи
   const [session, setSession] = useState<RealSession>(() => kept?.session ?? createReal(theme, mode, { reviewerPreview: preview }));
   const [events, setEvents] = useState<RealEvent[]>(() => kept?.draft.events ?? []);
   const [input, setInput] = useState<RealInput>(() => kept?.draft.input ?? EMPTY);
-  // The recording that really sounded. Answers kept from an earlier visit were given after listening, so they stay open.
-  const [sounded, setSounded] = useState<number | null>(() => kept?.session.phase === "piece" && kept.draft.input.picks.some(p => p !== null) ? realAt(kept.session) : null);
   const [slowed, setSlowed] = useState<number | null>(null);
   const [missing, setMissing] = useState<number[]>([]);
   const [error, setError] = useState<string | null>(null);
@@ -164,7 +162,7 @@ export function RealRun({ theme, mode, preview, onExit, exitLabel = "До спи
   const [savedDue, setSavedDue] = useState<string | null>(null);
   const busy = useRef(false), heading = useRef<HTMLHeadingElement>(null);
   const pieces = realPieces(theme, session.mode), check = session.mode === "check", { phase } = session, at = realAt(session), piece = pieces[at], answer = session.answers[at];
-  const read = !!piece && isRead(piece), ready = read || sounded === at;
+  const read = !!piece && isRead(piece), ready = read || input.heard === true;
   const missed = phase === "again" && answer ? answer.right.flatMap((ok, i) => ok ? [] : [i]) : [];
 
   useLayoutEffect(() => { startStep(heading.current); }, [phase, at]);
@@ -242,7 +240,7 @@ export function RealRun({ theme, mode, preview, onExit, exitLabel = "До спи
           {check && at === 0 && <p>Новий текст і новий запис. Відповіді — після обох.</p>}
           {read ? <PieceText piece={piece} show={[]} /> : <>
             <p className="muted">Спершу прочитай питання, тоді слухай. Можна кілька разів і з паузами.</p>
-            <TaskAudio keep key={piece.id} context="learn-task" src={realAudio(piece).src} label={piece.title_uk} hint="Без звуку це завдання не зробити — повернися до нього пізніше." onStarted={() => setSounded(at)} onSlower={() => setSlowed(at)} />
+            <TaskAudio keep key={piece.id} context="learn-task" src={realAudio(piece).src} label={piece.title_uk} hint="Без звуку це завдання не зробити — повернися до нього пізніше." onStarted={() => setInput(x => ({ ...x, heard: true }))} onSlower={() => setSlowed(at)} />
             {slowed === at && <p className="muted" role="status">До відповіді запис звучить у звичайному темпі. Повільніше можна послухати після неї.</p>}
           </>}
           {piece.questions.map(question)}

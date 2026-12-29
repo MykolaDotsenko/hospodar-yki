@@ -127,6 +127,9 @@ describe("«Коротко на слух» (yki-constructive-alignment, evidence
     expect(restoreBriefDraft(JSON.parse(JSON.stringify(draft)), set, state, "2026-12-07")).toMatchObject({ session: { phase: "listen", answers: [{ gistRight: true }] }, draft: { input } });
     expect(briefDraft(set, "discover", 0, [], { gist: null, details: ["", ""], reply: "" })).toBeNull();                     // nothing done yet
     expect(briefDraft(set, "discover", 0, [], input)).not.toBeNull();
+    expect(draft.input.heard).toBeUndefined();                                                                               // written things never say that the recording sounded
+    expect(restoreBriefDraft(briefDraft(set, "discover", 0, [right, on], { ...input, heard: true }, day), set, state, "2026-12-07")?.draft.input.heard).toBe(true);
+    expect(restoreBriefDraft({ ...draft, input: { ...input, heard: 1 } }, set, state, "2026-12-07")).toBeNull();
     for (const bad of [null, { ...draft, setId: "br-work" }, { ...draft, reviews: 1 }, { ...draft, mode: "check" }, { ...draft, events: [on] }, { ...draft, input: { gist: 7, details: [], reply: "" } }, { ...draft, savedAt: "x" }])
       expect(restoreBriefDraft(bad, set, state, "2026-12-07")).toBeNull();
   });

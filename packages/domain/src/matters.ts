@@ -222,14 +222,14 @@ export function matterOutcomes(id: string, attempts: LearnerState["attempts"]): 
 }
 
 /** What stands in the open fields. */
-export interface MatterInput { text: string; fits: string; breaks: string[]; notes: string[]; card: (FactFate | "")[]; did: (CallDid | "")[]; /** The message was asked for as a text. */ read: boolean }
+export interface MatterInput { text: string; fits: string; breaks: string[]; notes: string[]; card: (FactFate | "")[]; did: (CallDid | "")[]; /** The message was asked for as a text. */ read: boolean; /** The recording of this step really sounded: an answer chosen before it says nothing about that. */ heard?: true }
 export const EMPTY_MATTER_INPUT: MatterInput = { text: "", fits: "", breaks: [], notes: [], card: [], did: [], read: false };
 export interface MatterDraft { matterId: string; mode: MatterMode; reviews: number; events: MatterEvent[]; input: MatterInput; savedAt: string }
 const EVENTS = ["BEGIN", "READ", "VOICE", "VOICE_AGAIN", "SKIP_AGAIN", "SAID", "WAY", "HEARD", "FACTS", "WRITE", "CHOSE", "REPLY", "TELL", "LOOK", "CONTINUE"], LONGEST_RUN = 32;
 const texts = (x: unknown, n: number, max: number) => Array.isArray(x) && x.length <= n && x.every(v => typeof v === "string" && v.length <= max);
 export const goodMatterInput = (x: MatterInput | undefined): x is MatterInput => !!x && typeof x === "object" && typeof x.text === "string" && x.text.length <= MAX_TEXT && typeof x.fits === "string" && x.fits.length <= 5 &&
-  texts(x.breaks, 2, 20) && texts(x.notes, 4, MAX_NOTE) && texts(x.card, 6, 10) && x.card.every(v => v === "" || FACT_FATES.includes(v)) && texts(x.did, MATTER_CHECKS, 10) && x.did.every(v => ["", "yes", "partly", "no"].includes(v)) && typeof x.read === "boolean";
-export const trimMatterInput = (x: MatterInput): MatterInput => ({ text: x.text.slice(0, MAX_TEXT), fits: x.fits, breaks: x.breaks.map(v => v ?? ""), notes: x.notes.map(v => (v ?? "").slice(0, MAX_NOTE)), card: x.card.map(v => v ?? ""), did: x.did.map(v => v ?? ""), read: x.read });
+  texts(x.breaks, 2, 20) && texts(x.notes, 4, MAX_NOTE) && texts(x.card, 6, 10) && x.card.every(v => v === "" || FACT_FATES.includes(v)) && texts(x.did, MATTER_CHECKS, 10) && x.did.every(v => ["", "yes", "partly", "no"].includes(v)) && typeof x.read === "boolean" && (x.heard === undefined || x.heard === true);
+export const trimMatterInput = (x: MatterInput): MatterInput => ({ text: x.text.slice(0, MAX_TEXT), fits: x.fits, breaks: x.breaks.map(v => v ?? ""), notes: x.notes.map(v => (v ?? "").slice(0, MAX_NOTE)), card: x.card.map(v => v ?? ""), did: x.did.map(v => v ?? ""), read: x.read, ...(x.heard && { heard: true as const }) });
 export function replayMatter(m: Matter, mode: MatterMode, events: unknown): MatterSession | null {
   if (!Array.isArray(events) || events.length > LONGEST_RUN) return null;
   try {

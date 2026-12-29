@@ -144,7 +144,7 @@ export function MatterRun({ matter: m, mode, unsaved = null, onExit, exitLabel =
   const [way, setWay] = useState<CallWay>("aloud");
   const [consent, setConsent] = useState(false);
   const [asking, setAsking] = useState(false);
-  const [sounded, setSounded] = useState(() => kept?.session.phase === "voice" && kept.draft.input.notes.some(Boolean));
+  const sounded = input.heard === true;
   const [slowed, setSlowed] = useState(false);
   const [take, setTake] = useTakeUrl();
   /** The own look is done and the possible text stands beside the own one. */
@@ -353,7 +353,7 @@ export function MatterRun({ matter: m, mode, unsaved = null, onExit, exitLabel =
         <form onSubmit={submitVoice} noValidate>
           <p><Uk text={m.voice.intro_uk} /></p>
           {input.read ? <Letter fi={m.voice.text_fi} />
-            : <TaskAudio keep context="learn-task" src={voice.src} label="Голосове повідомлення" hint="Можна прочитати повідомлення замість слухання." onStarted={() => setSounded(true)} onSlower={() => setSlowed(true)} />}
+            : <TaskAudio keep context="learn-task" src={voice.src} label="Голосове повідомлення" hint="Можна прочитати повідомлення замість слухання." onStarted={() => setInput(x => ({ ...x, heard: true }))} onSlower={() => setSlowed(true)} />}
           {slowed && !input.read && <p className="muted" role="status">До відповіді запис звучить у звичайному темпі. Повільніше можна послухати після неї.</p>}
           {input.read ? <p className="muted">Те, що прочитано, не рахується як почуте.</p>
             : <div className="actions"><button type="button" className="btn secondary" onClick={() => setInput(x => ({ ...x, read: true }))}>Прочитати замість слухати</button></div>}
