@@ -60,6 +60,7 @@ export function useAppHistory<V extends string, P extends string>(nav: Nav<V, P>
   const shown = useRef<string | null>(null);                       // id of the entry on screen
   const scroll = useRef(new Map<string, number>());                // where the learner was on each screen of this visit
   const restore = useRef<{ key: string; y: number } | null>(null);
+  const inPlace = useRef(false);
   const key = screenKey(nav);
 
   useEffect(() => {
@@ -91,11 +92,14 @@ export function useAppHistory<V extends string, P extends string>(nav: Nav<V, P>
     const id = newId();
     // The first screen of a visit (also after a reload), an entry the browser made for a #fragment, or one this build cannot
     // read takes this screen's name in place; every later screen change is a new entry.
-    const kind = shown.current === null || entry === null || entry === "invalid" ? "replace" : "push";
+    const kind = inPlace.current || shown.current === null || entry === null || entry === "invalid" ? "replace" : "push";
+    inPlace.current = false;
     if (write(kind, entryOf(id, latest.current.nav))) shown.current = id;
   }, [key]);
 
   return {
+    /** The next screen takes this one's entry: the app itself chose another first screen, and Back must not lead to the one never shown. */
+    replaceNext: () => { inPlace.current = true; },
     /** Call just before an in-app navigation: Back to this screen returns to where the learner was on it. */
     remember: () => { restore.current = null; if (shown.current) scroll.current.set(shown.current, scrollY); },
     /** Where a newly shown screen starts: its remembered position after Back/Forward, otherwise its top. */

@@ -116,6 +116,8 @@ const TASK_PLAYERS: { file: string; contexts: MediaContext[]; e2e: string; count
   // the partner's line of a dialogue, heard before it is read (and the partner's «I did not understand»): replies are
   // never scored, so nothing here is help that would have to be recorded
   { file: "screens/DialogueScreen.tsx", contexts: ["library"], e2e: `${E2E} dialogue by ear`, count: 2 },
+  // ten seconds of real speech on the first page: outside learning, nothing is kept or scored, silent until started
+  { file: "screens/AboutScreen.tsx", contexts: ["library"], e2e: `${E2E} first page` },
 ];
 /** Where code may call .play(): only inside a handler of the learner's own button. */
 const PLAY_CALLS: Record<string, RegExp> = {

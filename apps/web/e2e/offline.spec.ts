@@ -116,6 +116,7 @@ test("R11-11: after the whole browser is closed and opened again with no network
   let page = first.pages()[0] ?? await first.newPage();
   await page.goto("./");
   await controlled(page);
+  await page.getByRole("button", { name: "Почати", exact: true }).first().click();      // the first page
   await page.getByRole("button", { name: "Без знайомства — одразу до справ" }).click();   // a new learner: the goal record is written
   await openTile(page, "nav-practice");                                       // one phrase card: LEARN evidence in IndexedDB
   await page.getByRole("button", { name: /Фрази для життя/ }).click();

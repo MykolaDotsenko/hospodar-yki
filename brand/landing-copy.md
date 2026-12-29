@@ -1,6 +1,8 @@
 # Hospodar YKI — landing page draft (UA first)
 
 > Це готовий **draft copy**, а не вже опублікована сторінка чи твердження, що всі функції завершені. Перед публікацією звірити із фактичним MVP.
+>
+> **29.12.2026:** чинна перша сторінка живе в застосунку: [`AboutScreen.tsx`](../apps/web/src/screens/AboutScreen.tsx), факти до неї — [`aboutFacts.ts`](../apps/web/src/content/aboutFacts.ts). Нижче — попередні варіанти тексту.
 
 ## Позиціювання й secondary copy v0.2
 

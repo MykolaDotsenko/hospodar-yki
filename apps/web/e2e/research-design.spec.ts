@@ -18,6 +18,7 @@ const link = (name: string) => async (p: Page) => { await p.getByRole("button", 
 
 const SCREENS: Screen[] = [
   { name: "home", open: async () => {} },
+  { name: "first page", open: async p => { await p.getByTestId("open-about").click(); await expect(p.locator("#about-title")).toBeVisible(); } },
   { name: "cloze mission", open: async p => { await openLearn(p); } },
   { name: "reading list", open: nav("reading") },
   { name: "reading item", open: nav("reading", firstChoice) },

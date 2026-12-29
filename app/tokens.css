@@ -38,6 +38,10 @@
   --persona-vest-shade:#24443A;
   --persona-stitch:#083B7A;
   --persona-gold:#C99135;
+  --field:#083B7A;
+  --field-text:#F8F5ED;
+  --field-muted:#C9D6E6;
+  --field-gold:#D9A84E;
   --space-xs:4px;
   --space-sm:8px;
   --space-md:12px;
@@ -90,6 +94,10 @@
   --persona-vest-shade:#24443A;
   --persona-stitch:#083B7A;
   --persona-gold:#C99135;
+  --field:#083B7A;
+  --field-text:#F8F5ED;
+  --field-muted:#C9D6E6;
+  --field-gold:#D9A84E;
 }
 }
 :root[data-theme-support="dark"][data-theme="dark"]{
@@ -130,6 +138,10 @@
   --persona-vest-shade:#24443A;
   --persona-stitch:#083B7A;
   --persona-gold:#C99135;
+  --field:#083B7A;
+  --field-text:#F8F5ED;
+  --field-muted:#C9D6E6;
+  --field-gold:#D9A84E;
 }
 /* COLOR-07/18 high contrast: the learner's choice or prefers-contrast: more (apps/web/src/appearance.ts). */
 :root[data-contrast="high"]{
@@ -169,6 +181,10 @@
   --persona-vest-shade:#24443A;
   --persona-stitch:#083B7A;
   --persona-gold:#C99135;
+  --field:#00295C;
+  --field-text:#FFFFFF;
+  --field-muted:#D9E4F2;
+  --field-gold:#F5CE85;
 }
 @media (prefers-color-scheme: dark){
 :root[data-contrast="high"][data-theme-support="dark"]:not([data-theme="light"]){
@@ -208,6 +224,10 @@
   --persona-vest-shade:#24443A;
   --persona-stitch:#083B7A;
   --persona-gold:#C99135;
+  --field:#00295C;
+  --field-text:#FFFFFF;
+  --field-muted:#D9E4F2;
+  --field-gold:#F5CE85;
 }
 }
 :root[data-contrast="high"][data-theme-support="dark"][data-theme="dark"]{
@@ -247,4 +267,8 @@
   --persona-vest-shade:#24443A;
   --persona-stitch:#083B7A;
   --persona-gold:#C99135;
+  --field:#00295C;
+  --field-text:#FFFFFF;
+  --field-muted:#D9E4F2;
+  --field-gold:#F5CE85;
 }

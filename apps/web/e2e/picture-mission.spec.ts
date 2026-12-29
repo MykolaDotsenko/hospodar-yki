@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { allQuests, openPictures, unfoldPictures } from "./helpers.ts";
-import { expect, test, type Page, openTile, tileSays, openLearnPage } from "./fixtures";
+import { expect, test, type Page, PAST_FIRST_PAGE, openTile, tileSays, openLearnPage } from "./fixtures";
 
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
   .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => v.id);
@@ -57,7 +57,7 @@ test("wide screen (IV2-10): the photo on the left stays in view while the learne
   await page.getByRole("button", { name: "Далі: нова ситуація" }).click();
   await expect(page.getByTestId("picture-layout")).not.toHaveClass(/split/);                 // no photo, one column
 
-  const phone = await browser.newContext({ viewport: { width: 390, height: 844 }, baseURL: test.info().project.use.baseURL });
+  const phone = await browser.newContext({ viewport: { width: 390, height: 844 }, baseURL: test.info().project.use.baseURL, storageState: PAST_FIRST_PAGE });
   const ph = await phone.newPage();                                                          // a fresh learner, no draft
   await ph.goto("./");
   await openPictures(ph);

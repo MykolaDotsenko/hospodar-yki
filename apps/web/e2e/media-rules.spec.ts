@@ -762,3 +762,15 @@ test("media rules · agreeing: silent until the learner starts; each line sounds
   expect(all.length).toBeGreaterThan(0);
   for (const a of all) expect(a).toEqual(["learn-task", true, false, "none"]);
 });
+
+test("media rules · first page: the short dialogue of real people waits for the visitor's press, with ordinary controls; the presentation beside it has no sound", async ({ page }) => {
+  await page.goto("./");
+  await page.getByTestId("open-about").click();
+  const audio = page.locator("audio");
+  await expect(audio).toHaveCount(1);
+  await expect(audio).toHaveAttribute("data-media-context", "library");
+  await page.getByTestId("reel-stage").scrollIntoViewIfNeeded();
+  await expect(page.getByRole("button", { name: "Пауза" })).toBeVisible();
+  expect(await audio.evaluate(e => { const m = e as HTMLAudioElement; return [m.paused, m.autoplay, m.controls]; })).toEqual([true, false, true]);
+  await expect(page.locator("video")).toHaveCount(0);
+});
