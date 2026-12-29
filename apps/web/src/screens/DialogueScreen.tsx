@@ -27,6 +27,7 @@ import { useSubScreen } from "../ui/useSubScreen.ts";
 import { OwnTextLook } from "../ui/OwnTextLook.tsx";
 import { GlossBox, useWordGlosses } from "../ui/WordGlosses.tsx";
 import { voicesOfFolder } from "../content/readers.ts";
+import { timedNext, timedTalks } from "../content/timedTraining.ts";
 import { TaskKind } from "../ui/TaskKind.tsx";
 
 const VOICES = voicesOfFolder("dialogues", "Голос синтетичний, один диктор на всі ролі; записи ніхто не прослуховував.");
@@ -39,7 +40,7 @@ const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAIL
 /** An own spoken role-play (a few turns), cut off after three minutes; heard only in this tab. */
 const DIALOGUE_TAKE_MAX_MS = 180_000;
 
-export function DialogueScreen({ repository, snapshot, onSaved, onHome, initialId, back, onEcho, onSeries, onStories, onCalls, onDeals, onMatters, onTask, onListeners }: { repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onHome: () => void; initialId?: string | null;
+export function DialogueScreen({ repository, snapshot, onSaved, onHome, initialId, back, onEcho, onSeries, onStories, onCalls, onDeals, onMatters, onTask, onListeners, onTimed }: { repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onHome: () => void; initialId?: string | null;
   /** Opened as a step of a place's «Ціла справа»: leaving the task (done, save and exit, discard) returns to that place. */
   back?: { label: string; go: () => void };
   /** shadowing: the dialogues are text only, so the speaking area points to a live voice — the echo player of the media library. */
@@ -57,7 +58,9 @@ export function DialogueScreen({ repository, snapshot, onSaved, onHome, initialI
   /** «Від завдання до відповіді»: one situation, or (null) their list. */
   onTask?: (id: string | null) => void;
   /** «Двом слухачам» (pragmatic-speech-acts, yki-constructive-alignment): one matter told to two listeners, or the list of matters. */
-  onListeners?: (id: string | null) => void }) {
+  onListeners?: (id: string | null) => void;
+  /** Four answers in a row with a practice clock («На час»). */
+  onTimed?: (id: string | null) => void }) {
   const [selected, setSelected] = useState<DialogueItem | null>(() => dialogues.find(d => d.id === initialId) ?? null);
   // «На слух»: the partner's lines are heard before they are read. The learner's choice on this screen; not stored.
   const [byEar, setByEar] = useState(false);
@@ -118,7 +121,7 @@ export function DialogueScreen({ repository, snapshot, onSaved, onHome, initialI
   if (item) return <Dialogue key={`${item.id}:${run}`} item={item} repository={repository} snapshot={snapshot}
     initialDraft={resume ? loaded.draft : null} onSaved={onSaved} onExit={back?.go ?? clear} onAgain={again} onHome={back?.go ?? onHome} exitLabel={back?.label}
     byEar={byEar && dialogueByEar(item)} />;
-  const done = knownTaskIds(snapshot.state), story = toldNext(snapshot.state), phone = callNext(snapshot.state), deal = dealNext(snapshot.state), long = matterNext(snapshot.state), asked = speakingTaskNext(snapshot.state), matter = listenersNext(snapshot.state);
+  const done = knownTaskIds(snapshot.state), story = toldNext(snapshot.state), phone = callNext(snapshot.state), deal = dealNext(snapshot.state), long = matterNext(snapshot.state), asked = speakingTaskNext(snapshot.state), matter = listenersNext(snapshot.state), quick = timedNext("speaking", snapshot.state);
   return (
     <section className="panel" data-accent="speaking" aria-labelledby="dl-title">
       <Eyebrow accent="speaking">Навчання · розмова</Eyebrow>
@@ -152,6 +155,17 @@ export function DialogueScreen({ repository, snapshot, onSaved, onHome, initialI
           </button></li>}
           <li><button type="button" className="choice" data-opens="listeners:all" onClick={() => onListeners(null)}>
             <span>Усі справи</span><small>{countUk(2 * listenerSets.length, ["справа", "справи", "справ"])}: місто, робота, здоров'я, діти, служби, довкілля</small>
+          </button></li>
+        </ul>
+      </>}
+      {onTimed && <>
+        <h2>На час</h2>
+        <ul className="choices" aria-label="На час">
+          {quick && <li><button type="button" className="choice" data-opens={`timed:${quick.set.id}`} onClick={() => onTimed(quick.set.id)}>
+            <span>{quick.set.title_uk}</span><small>{quick.set.level} · {quick.due ? "сьогодні: нове завдання" : "чотири відповіді поспіль, як у тренувальному тесті"}</small>
+          </button></li>}
+          <li><button type="button" className="choice" data-opens="timed:all" onClick={() => onTimed(null)}>
+            <span>Усі тренування</span><small>{countUk(timedTalks.length, ["тренування", "тренування", "тренувань"])} з годинником, до 20 хвилин; відлік можна не вмикати</small>
           </button></li>
         </ul>
       </>}

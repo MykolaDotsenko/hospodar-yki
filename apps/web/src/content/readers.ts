@@ -9,6 +9,7 @@ import answers from "../../../../assets/audio/task-answers/manifest.json";
 import library from "../../../../assets/audio/reading-library/manifest.json";
 import stories from "../../../../assets/audio/told-stories/manifest.json";
 import listeners from "../../../../assets/audio/two-listeners/manifest.json";
+import timed from "../../../../assets/audio/timed-answers/manifest.json";
 
 /**
  * People who read the app's texts aloud (scripts/recording_kit.py; CC BY 4.0, each with a consent). Where a person has read
@@ -41,5 +42,5 @@ export const readerName = (path: string): string | null => takes.get(path)?.row.
 /** The take of a person for this recording, or null: for lists that keep only the file. */
 export const readerSrc = (path: string): string | null => takes.get(path)?.src ?? null;
 const TOTAL: Record<string, number> = { "short-recordings": briefs.items.length, "phone-calls": calls.items.length, deals: deals.items.length, matters: matters.items.length, "task-answers": answers.items.length, "told-stories": stories.items.length,
-  "two-listeners": listeners.items.length, "reading-library": library.items.length, dialogues: dialogues.items.length, "structured-input": sentences.items.length };
+  "two-listeners": listeners.items.length, "timed-answers": timed.items.length, "reading-library": library.items.length, dialogues: dialogues.items.length, "structured-input": sentences.items.length };
 export const voicesOfFolder = (folder: string, synthetic: string): string => voiceNote(items, folder, TOTAL[folder]!, synthetic);

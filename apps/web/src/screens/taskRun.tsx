@@ -31,7 +31,7 @@ export function TaskResult({ r, where }: { r: ExamTaskResult; where: string }) {
 }
 
 /** The task as the exam gives it: the instruction, then the letter it comes with, or what the other person says. */
-export function TaskText({ task, said }: { task: ExamTask; said?: boolean }) {
+export function TaskText({ task, said }: { task: Pick<ExamTask, "parts">; said?: boolean }) {
   const say = (letter: boolean) => task.parts.filter(p => !!p.letter === letter).map(p => p.fi).join(" "), letter = say(true);
   return (
     <div className="task-text" lang="fi" data-testid="task-text">
@@ -41,7 +41,7 @@ export function TaskText({ task, said }: { task: ExamTask; said?: boolean }) {
     </div>
   );
 }
-export const TaskAgain = ({ task, said }: { task: ExamTask; said?: boolean }) => <details className="why"><summary>Завдання</summary><TaskText task={task} said={said} /></details>;
+export const TaskAgain = ({ task, said }: { task: Pick<ExamTask, "parts">; said?: boolean }) => <details className="why"><summary>Завдання</summary><TaskText task={task} said={said} /></details>;
 /** What each place of the task asks for, and for whom the answer is; with `read`, beside what the learner had marked. */
 export function TaskKey({ task, read }: { task: ExamTask; read?: ExamTaskSession["read"] }) {
   const extra = (read?.marked ?? []).filter(i => !task.parts[i]!.point_uk && !task.parts[i]!.neutral), right = read?.to === task.to.answer;

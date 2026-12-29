@@ -48,12 +48,13 @@ const RAW: { file: string; tag: "audio" | "video"; context: MediaContext; e2e: s
   { file: "ui/EchoPlayer.tsx", tag: "audio", context: "library", e2e: `${E2E} echo player`, why: "no controls; one phrase of a library recording, started only by the learner's button" },
   { file: "ui/VoiceButtons.tsx", tag: "audio", context: "learn-after", e2e: `${E2E} long and short sounds`, why: "no controls; a phrase or one word of it by each speaker, after the answer, started only by the learner's button" },
   { file: "ui/PassageButton.tsx", tag: "audio", context: "learn-task", e2e: `${E2E} short recordings`, why: "no controls; one sentence of a recording already answered once, at the usual speed, started only by the learner's button" },
-  { file: "ui/ListenOnce.tsx", tag: "audio", context: "learn-task", e2e: `${E2E} listening twice`, why: "no player controls; one listening from beginning to end at the usual speed, started, paused and continued only by the learner's button" },
+  { file: "ui/ListenOnce.tsx", tag: "audio", context: "learn-task", e2e: `${E2E} listening twice`, why: "no player controls; one listening from beginning to end at the usual speed, started, paused and continued by the learner's button, or started by itself only in a run where the learner has just chosen the pace of the practice test (timed-training.spec.ts)" },
   { file: "screens/CallRun.tsx", tag: "audio", context: "learn-task", e2e: `${E2E} phone call`, why: "no controls; the partner of a phone call: one line after another at the usual speed, each after the learner's own «Готово» or at the end of the practice window the learner has chosen" },
   { file: "screens/CallRun.tsx", tag: "audio", context: "own-recording", e2e: "", why: "the own answers of a phone call, heard again once it is over, on request, only in the tab" },
   { file: "screens/DealTalk.tsx", tag: "audio", context: "learn-task", e2e: `${E2E} agreeing`, why: "no controls; the partner of a branching talk: one line at the usual speed, the next one only after the learner's own answer and decision" },
   { file: "screens/DealTalk.tsx", tag: "audio", context: "own-recording", e2e: "", why: "the own answers of a talk, heard again once it is over, on request, only in the tab" },
   { file: "screens/MatterRun.tsx", tag: "audio", context: "own-recording", e2e: "", why: "the own answer from the other side or the matter told from memory, heard before three questions about it, on request, only in the tab" },
+  { file: "screens/TimedRun.tsx", tag: "audio", context: "own-recording", e2e: "", why: "the own spoken answers of a training with a clock, heard to look for each asked thing, on request, only in the tab" },
   { file: "screens/TaskSpeakRun.tsx", tag: "audio", context: "own-recording", e2e: "", why: "the own answer to a speaking task, heard to see whether everything asked for is in it, on request, only in the tab" },
   { file: "screens/TwoListenersRun.tsx", tag: "audio", context: "own-recording", e2e: "", why: "the own answers to two listeners, heard to see how each was spoken to and what each was told, on request, only in the tab" },
   { file: "ui/OwnTake.tsx", tag: "audio", context: "own-recording", e2e: "", why: "the learner's own take (an echo phrase, a spoken practice answer, a role-play), played back on request, only in the tab" },
@@ -110,6 +111,8 @@ const TASK_PLAYERS: { file: string; contexts: MediaContext[]; e2e: string; count
   { file: "screens/ToldRun.tsx", contexts: ["learn-task", "learn-after"], e2e: `${E2E} told stories`, count: 2 },
   // a possible answer to a speaking task: only after the own one, beside its text
   { file: "screens/TaskSpeakRun.tsx", contexts: ["learn-after"], e2e: `${E2E} speaking task` },
+  // a possible spoken answer of a training with a clock: only after the own answers are looked through, beside its text
+  { file: "screens/TimedRun.tsx", contexts: ["learn-after"], e2e: `${E2E} training with a clock` },
   // the partner's line of a dialogue, heard before it is read (and the partner's «I did not understand»): replies are
   // never scored, so nothing here is help that would have to be recorded
   { file: "screens/DialogueScreen.tsx", contexts: ["library"], e2e: `${E2E} dialogue by ear`, count: 2 },

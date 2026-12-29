@@ -33,7 +33,7 @@ export function SpeakTurn({ own, turn, timed, consent, start, onSaid, onRun, asi
     if (stage !== "still") return;
     setStage("asking");
     if (consent && own.mic !== "on") await own.open();
-    if (!alive.current) return;
+    if (!alive.current) { own.close(); return; }                             // gone while the browser asked: the microphone does not stay on
     if (timed) { setStage("prep"); onRun(true); } else speak();
   }
   if (stage === "still" || stage === "asking")

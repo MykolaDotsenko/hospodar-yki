@@ -28,12 +28,13 @@ import { thoughtSets } from "./thoughtLine.ts";
 import { fastSets } from "./fastSpeech.ts";
 import { stanceSets } from "./stance.ts";
 import { listenerSets } from "./twoListeners.ts";
+import { timedTalks, timedTexts } from "./timedTraining.ts";
 import { seriesItems, seriesReady, SERIES_ID } from "./reactionSeries.ts";
 import { taskById, type CourseView } from "./course.ts";
 
 export interface PartSource { title: string; url: string }
-/** `level: 4`: the step stands in its own group, for whoever needs level 4 (ExamPlan.target). */
-interface StoredStep { id: string; title_uk: string; why_uk: string; level?: 4 }
+/** `level: 4`: the step stands in its own group, for whoever needs level 4 (ExamPlan.target). `timed`: it can be done with a practice clock, and stands in the group «На час». */
+interface StoredStep { id: string; title_uk: string; why_uk: string; level?: 4; timed?: true }
 export interface YkiPartText { id: string; skill: YkiSkill; facts_uk: string[]; watch_uk: string[]; unknown_uk: string; steps: StoredStep[]; rehearsal_uk: string; sources: PartSource[] }
 export interface YkiGeneralText { id: string; facts_uk: string[]; unknown_uk: string; sources: PartSource[] }
 /** The day itself: what the official pages say to do before it, to bring, to keep to and to expect after it. */
@@ -82,6 +83,8 @@ const TASKS: Record<string, () => CourseTask[]> = {
   deals: () => cardsOf(dealSets),
   told: () => cardsOf(toldSets),
   listeners: () => cardsOf(listenerSets),
+  timedtext: () => cardsOf(timedTexts),
+  timedtalk: () => cardsOf(timedTalks),
   opinion: () => practiceCards.filter(c => c.kind === "opinion").map(c => ({ id: c.id, store: "diagnostics", evidence: `${c.id}-transfer` })),
 };
 export const STEP_KINDS = Object.keys(TASKS);

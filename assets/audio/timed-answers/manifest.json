@@ -1,0 +1,1949 @@
+{
+  "schema_version": "1.0.0",
+  "purpose": "A possible answer to each spoken task of LEARN «На час», heard only after the learner's own. Not an exam recording and not a sample of a YKI level.",
+  "texts": "learning/exercises/b1/exam-prep/timed-training-v1.json",
+  "synthetic": true,
+  "speakers": 1,
+  "checked_by_ear": false,
+  "voice": {
+    "name": "Piper fi-harri-low",
+    "model_sha256": "208847719a1906e2af69dfabc3be4f192536beb1394e253e294690a8ea239853",
+    "sample_rate_hz": 16000,
+    "source": "https://github.com/rhasspy/piper/releases/tag/v0.0.2",
+    "dataset_licence": "CC0-1.0"
+  },
+  "limits": "One synthetic voice speaks for every learner's answer: this is not multi-talker audio and has no background noise. Nobody has listened to these files; a mispronounced word is possible.",
+  "sentences": "[start, end] of each sentence in seconds, in the order of the text",
+  "total_seconds": 1704.35,
+  "total_bytes": 8391551,
+  "items": [
+    {
+      "id": "ct-s-koti-ja-asukkaat-1a",
+      "level": "B1",
+      "path": "assets/audio/timed-answers/ct-s-koti-ja-asukkaat-1a.ogg",
+      "duration_seconds": 48.58,
+      "bytes": 235315,
+      "sha256": "2a1ab8f87265db13132c2f5b6f8cf8c07c546a182925e43eaa451eea08778daf",
+      "text_sha256": "9af74a0473beedb4da936b4765fb1449e0c840e7afa209abefb91752a76aceeb",
+      "sentences": [
+        [
+          0.0,
+          4.05
+        ],
+        [
+          4.5,
+          10.59
+        ],
+        [
+          11.04,
+          13.49
+        ],
+        [
+          13.94,
+          18.18
+        ],
+        [
+          18.63,
+          23.96
+        ],
+        [
+          24.41,
+          28.11
+        ],
+        [
+          28.56,
+          32.59
+        ],
+        [
+          33.04,
+          35.66
+        ],
+        [
+          36.11,
+          40.62
+        ],
+        [
+          41.07,
+          45.35
+        ],
+        [
+          45.8,
+          48.58
+        ]
+      ]
+    },
+    {
+      "id": "ct-s-koti-ja-asukkaat-1b",
+      "level": "B1",
+      "path": "assets/audio/timed-answers/ct-s-koti-ja-asukkaat-1b.ogg",
+      "duration_seconds": 16.92,
+      "bytes": 81058,
+      "sha256": "38aad77440ddd9ebcf5441c1e5ced91fd1c9dc9cc7f81cdd2d1f05fad2a4b2ba",
+      "text_sha256": "6e1b0f05269cef4df04aca9483e73470c04569358b190ea3f07f8ce847717a8b",
+      "sentences": [
+        [
+          0.0,
+          0.8
+        ],
+        [
+          1.25,
+          4.88
+        ],
+        [
+          5.33,
+          6.98
+        ],
+        [
+          7.43,
+          11.33
+        ],
+        [
+          11.78,
+          16.92
+        ]
+      ]
+    },
+    {
+      "id": "ct-s-koti-ja-asukkaat-1c",
+      "level": "B1",
+      "path": "assets/audio/timed-answers/ct-s-koti-ja-asukkaat-1c.ogg",
+      "duration_seconds": 18.02,
+      "bytes": 92625,
+      "sha256": "21c06342590846f2577286eedc99087590370b8ff147c90eb160ddddb9b07277",
+      "text_sha256": "36dbbd697cfa8150e2917643888899dd52793e01a6f9ddcb0b5917368a4e8420",
+      "sentences": [
+        [
+          0.0,
+          4.1
+        ],
+        [
+          4.55,
+          10.58
+        ],
+        [
+          11.03,
+          14.58
+        ],
+        [
+          15.03,
+          18.02
+        ]
+      ]
+    },
+    {
+      "id": "ct-s-koti-ja-asukkaat-1d",
+      "level": "B1",
+      "path": "assets/audio/timed-answers/ct-s-koti-ja-asukkaat-1d.ogg",
+      "duration_seconds": 51.62,
+      "bytes": 245244,
+      "sha256": "37d9f8cc7051b810fa09fa04e1f73ff1bc30f96670ecba58ebc7fdc2ce923c7c",
+      "text_sha256": "b505bd92f04bcb1724b264c992d73010f03032a681c86212beb2d1fd8aa84cbc",
+      "sentences": [
+        [
+          0.0,
+          4.69
+        ],
+        [
+          5.14,
+          7.03
+        ],
+        [
+          7.48,
+          12.02
+        ],
+        [
+          12.47,
+          14.57
+        ],
+        [
+          15.02,
+          19.32
+        ],
+        [
+          19.77,
+          23.48
+        ],
+        [
+          23.93,
+          29.63
+        ],
+        [
+          30.08,
+          34.19
+        ],
+        [
+          34.64,
+          40.35
+        ],
+        [
+          40.8,
+          46.75
+        ],
+        [
+          47.2,
+          51.62
+        ]
+      ]
+    },
+    {
+      "id": "ct-s-koti-ja-asukkaat-2a",
+      "level": "B1",
+      "path": "assets/audio/timed-answers/ct-s-koti-ja-asukkaat-2a.ogg",
+      "duration_seconds": 51.83,
+      "bytes": 255386,
+      "sha256": "1425e46276243ffa1613115c6b5de1cf459dc3fa2f28e2c6e6203ced98527639",
+      "text_sha256": "de018911ef060a37d2378eed78fa51a6f2c4f7864289fa3e1e92303a58490925",
+      "sentences": [
+        [
+          0.0,
+          4.42
+        ],
+        [
+          4.87,
+          11.04
+        ],
+        [
+          11.49,
+          16.56
+        ],
+        [
+          17.01,
+          23.08
+        ],
+        [
+          23.53,
+          29.08
+        ],
+        [
+          29.53,
+          33.21
+        ],
+        [
+          33.66,
+          39.0
+        ],
+        [
+          39.45,
+          44.08
+        ],
+        [
+          44.53,
+          49.2
+        ],
+        [
+          49.65,
+          51.83
+        ]
+      ]
+    },
+    {
+      "id": "ct-s-koti-ja-asukkaat-2b",
+      "level": "B1",
+      "path": "assets/audio/timed-answers/ct-s-koti-ja-asukkaat-2b.ogg",
+      "duration_seconds": 18.39,
+      "bytes": 93065,
+      "sha256": "9bc88b6dd8ccc24548ddaa0c02da71758a970dd1acdf82103e2e1e851f095be7",
+      "text_sha256": "e245300c6e5c1159aadbc1f870cd529cccc0811e79e76c2339e0ed4e7eed2182",
+      "sentences": [
+        [
+          0.0,
+          5.04
+        ],
+        [
+          5.49,
+          8.4
+        ],
+        [
+          8.85,
+          12.44
+        ],
+        [
+          12.89,
+          18.39
+        ]
+      ]
+    },
+    {
+      "id": "ct-s-koti-ja-asukkaat-2c",
+      "level": "B1",
+      "path": "assets/audio/timed-answers/ct-s-koti-ja-asukkaat-2c.ogg",
+      "duration_seconds": 17.32,
+      "bytes": 85273,
+      "sha256": "55629ee8a80c6c6741effd717efafac92a65ccb4c329669ffa7658dc607be7c6",
+      "text_sha256": "3aaaa4019465adec40f8acf77c580769ff0855fde75c078df9acc98e8b01f0f1",
+      "sentences": [
+        [
+          0.0,
+          2.16
+        ],
+        [
+          2.61,
+          6.27
+        ],
+        [
+          6.72,
+          10.76
+        ],
+        [
+          11.21,
+          17.32
+        ]
+      ]
+    },
+    {
+      "id": "ct-s-koti-ja-asukkaat-2d",
+      "level": "B1",
+      "path": "assets/audio/timed-answers/ct-s-koti-ja-asukkaat-2d.ogg",
+      "duration_seconds": 52.44,
+      "bytes": 256472,
+      "sha256": "e7cc96cf82278658b9f024f827a0506a5992296d044a0ddc8e3988151a71010f",
+      "text_sha256": "dd858753c572c0e1b221270af3be17711b76c80da2b6c07931e5b123a9f184e2",
+      "sentences": [
+        [
+          0.0,
+          5.46
+        ],
+        [
+          5.91,
+          9.97
+        ],
+        [
+          10.42,
+          14.95
+        ],
+        [
+          15.4,
+          17.96
+        ],
+        [
+          18.41,
+          25.21
+        ],
+        [
+          25.66,
+          28.79
+        ],
+        [
+          29.24,
+          34.01
+        ],
+        [
+          34.46,
+          39.34
+        ],
+        [
+          39.79,
+          42.37
+        ],
+        [
+          42.82,
+          47.39
+        ],
+        [
+          47.84,
+          52.44
+        ]
+      ]
+    },
+    {
+      "id": "ct-s-palkka-ja-tauot-1a",
+      "level": "B1",
+      "path": "assets/audio/timed-answers/ct-s-palkka-ja-tauot-1a.ogg",
+      "duration_seconds": 51.06,
+      "bytes": 247316,
+      "sha256": "922cafaa69abc50f0a756ae42469f28c7fba3d1496f786817302f6691f74e8e0",
+      "text_sha256": "148371ab5f56cec691c8508d482773c10ee269e38dc7f2d3aa68c1f2296a5f2d",
+      "sentences": [
+        [
+          0.0,
+          4.27
+        ],
+        [
+          4.72,
+          9.51
+        ],
+        [
+          9.96,
+          14.2
+        ],
+        [
+          14.65,
+          18.58
+        ],
+        [
+          19.03,
+          23.94
+        ],
+        [
+          24.39,
+          28.87
+        ],
+        [
+          29.32,
+          35.05
+        ],
+        [
+          35.5,
+          36.86
+        ],
+        [
+          37.31,
+          43.18
+        ],
+        [
+          43.63,
+          47.3
+        ],
+        [
+          47.75,
+          51.06
+        ]
+      ]
+    },
+    {
+      "id": "ct-s-palkka-ja-tauot-1b",
+      "level": "B1",
+      "path": "assets/audio/timed-answers/ct-s-palkka-ja-tauot-1b.ogg",
+      "duration_seconds": 16.42,
+      "bytes": 83141,
+      "sha256": "c6705398f8b2a63acab931924bea26787c7af34df8c0dc99b2ac6aa8d284ec61",
+      "text_sha256": "128b2ecc4f14e82928411b0b907fbc192ce109a167fb35713c5d3e7ada644353",
+      "sentences": [
+        [
+          0.0,
+          2.77
+        ],
+        [
+          3.22,
+          5.3
+        ],
+        [
+          5.75,
+          10.88
+        ],
+        [
+          11.33,
+          16.42
+        ]
+      ]
+    },
+    {
+      "id": "ct-s-palkka-ja-tauot-1c",
+      "level": "B1",
+      "path": "assets/audio/timed-answers/ct-s-palkka-ja-tauot-1c.ogg",
+      "duration_seconds": 15.83,
+      "bytes": 80309,
+      "sha256": "ebd7993a98a6d8efed1d5617b5545f09eb5be33a7a4cff795796d5f57cb28bd5",
+      "text_sha256": "4f6d372c7d29d47c044c7490c3adc2b0821c651644f57063a0fe71054350b347",
+      "sentences": [
+        [
+          0.0,
+          3.28
+        ],
+        [
+          3.73,
+          6.35
+        ],
+        [
+          6.8,
+          10.96
+        ],
+        [
+          11.41,
+          15.83
+        ]
+      ]
+    },
+    {
+      "id": "ct-s-palkka-ja-tauot-1d",
+      "level": "B1",
+      "path": "assets/audio/timed-answers/ct-s-palkka-ja-tauot-1d.ogg",
+      "duration_seconds": 49.51,
+      "bytes": 241762,
+      "sha256": "17d43c2ab8699851f77fb754aff7dd2a6cc31a3e8cb9995ed445825dbac180c7",
+      "text_sha256": "1f8fc1f9664b4ada9636f6aa2ebf5b7508e9fa0dc37c7f5624c8dcb112f2da2b",
+      "sentences": [
+        [
+          0.0,
+          3.06
+        ],
+        [
+          3.51,
+          8.19
+        ],
+        [
+          8.64,
+          12.82
+        ],
+        [
+          13.27,
+          14.87
+        ],
+        [
+          15.32,
+          19.03
+        ],
+        [
+          19.48,
+          24.07
+        ],
+        [
+          24.52,
+          28.65
+        ],
+        [
+          29.1,
+          36.01
+        ],
+        [
+          36.46,
+          39.33
+        ],
+        [
+          39.78,
+          44.88
+        ],
+        [
+          45.33,
+          49.51
+        ]
+      ]
+    },
+    {
+      "id": "ct-s-palkka-ja-tauot-2a",
+      "level": "B1",
+      "path": "assets/audio/timed-answers/ct-s-palkka-ja-tauot-2a.ogg",
+      "duration_seconds": 49.86,
+      "bytes": 244138,
+      "sha256": "7c859bcb655a380e832e710a88d80bf28e56b2e40d152940a46ebc682dd0e54d",
+      "text_sha256": "0cee99f4422c1b971eaa3e0acfd04f4e8205fb782b9519546077f034652d520d",
+      "sentences": [
+        [
+          0.0,
+          6.91
+        ],
+        [
+          7.36,
+          13.23
+        ],
+        [
+          13.68,
+          16.58
+        ],
+        [
+          17.03,
+          22.6
+        ],
+        [
+          23.05,
+          28.02
+        ],
+        [
+          28.47,
+          34.09
+        ],
+        [
+          34.54,
+          40.41
+        ],
+        [
+          40.86,
+          44.49
+        ],
+        [
+          44.94,
+          49.86
+        ]
+      ]
+    },
+    {
+      "id": "ct-s-palkka-ja-tauot-2b",
+      "level": "B1",
+      "path": "assets/audio/timed-answers/ct-s-palkka-ja-tauot-2b.ogg",
+      "duration_seconds": 15.6,
+      "bytes": 78559,
+      "sha256": "d6b69a1225a0fd93dc0c26ea940bccbc5934c7e98ed05a4e605f157a5f677427",
+      "text_sha256": "850864ff3ed9400205c4eeff75d42f8623c640b7ca403301ed0ac4b580f3445a",
+      "sentences": [
+        [
+          0.0,
+          4.34
+        ],
+        [
+          4.79,
+          11.78
+        ],
+        [
+          12.23,
+          15.6
+        ]
+      ]
+    },
+    {
+      "id": "ct-s-palkka-ja-tauot-2c",
+      "level": "B1",
+      "path": "assets/audio/timed-answers/ct-s-palkka-ja-tauot-2c.ogg",
+      "duration_seconds": 16.73,
+      "bytes": 84207,
+      "sha256": "1a15cd03f80e56be71c0b759970f40dc502a8804dee9d2cb0b0f95cab64edd56",
+      "text_sha256": "1ba650d2f3297c2dc4bbc8cb29ed7eb0c585f0e74ede74e1c147f2cc0f954c9c",
+      "sentences": [
+        [
+          0.0,
+          2.35
+        ],
+        [
+          2.8,
+          7.3
+        ],
+        [
+          7.75,
+          9.48
+        ],
+        [
+          9.93,
+          16.73
+        ]
+      ]
+    },
+    {
+      "id": "ct-s-palkka-ja-tauot-2d",
+      "level": "B1",
+      "path": "assets/audio/timed-answers/ct-s-palkka-ja-tauot-2d.ogg",
+      "duration_seconds": 46.19,
+      "bytes": 223765,
+      "sha256": "1c2211594b1de27c0ae57d6cf30229b999eb3c88c7fa51326e0e8ba44181842d",
+      "text_sha256": "32647a83248038bfa6a24d62959a0a2920be5772c6503b9f599fe943b0e3a1cf",
+      "sentences": [
+        [
+          0.0,
+          1.95
+        ],
+        [
+          2.4,
+          9.03
+        ],
+        [
+          9.48,
+          14.05
+        ],
+        [
+          14.5,
+          19.09
+        ],
+        [
+          19.54,
+          24.34
+        ],
+        [
+          24.79,
+          30.35
+        ],
+        [
+          30.8,
+          33.79
+        ],
+        [
+          34.24,
+          41.26
+        ],
+        [
+          41.71,
+          46.19
+        ]
+      ]
+    },
+    {
+      "id": "ct-s-tori-ja-jono-1a",
+      "level": "B1",
+      "path": "assets/audio/timed-answers/ct-s-tori-ja-jono-1a.ogg",
+      "duration_seconds": 45.99,
+      "bytes": 222310,
+      "sha256": "e0fc84e4b5861f9486303b965d5a524dbdc9541df5a96b2ff82a3e5f1d76fc97",
+      "text_sha256": "ab873a24fbe6834649663da08445af58475a1f724d9178a65b55c077b3e7bf32",
+      "sentences": [
+        [
+          0.0,
+          5.2
+        ],
+        [
+          5.65,
+          9.51
+        ],
+        [
+          9.96,
+          15.8
+        ],
+        [
+          16.25,
+          19.61
+        ],
+        [
+          20.06,
+          24.25
+        ],
+        [
+          24.7,
+          28.27
+        ],
+        [
+          28.72,
+          33.5
+        ],
+        [
+          33.95,
+          39.76
+        ],
+        [
+          40.21,
+          43.02
+        ],
+        [
+          43.47,
+          45.99
+        ]
+      ]
+    },
+    {
+      "id": "ct-s-tori-ja-jono-1b",
+      "level": "B1",
+      "path": "assets/audio/timed-answers/ct-s-tori-ja-jono-1b.ogg",
+      "duration_seconds": 16.12,
+      "bytes": 77869,
+      "sha256": "11dda5c84280e1643e07a0a19cd8cc411e7bf84183ccf14f74ae82829094a008",
+      "text_sha256": "67b7013b24b8a9e8f8d633bc1fd917458cc0a28f76484d32f345baeffa6cfda4",
+      "sentences": [
+        [
+          0.0,
+          0.34
+        ],
+        [
+          0.79,
+          3.36
+        ],
+        [
+          3.81,
+          8.71
+        ],
+        [
+          9.16,
+          11.62
+        ],
+        [
+          12.07,
+          16.12
+        ]
+      ]
+    },
+    {
+      "id": "ct-s-tori-ja-jono-1c",
+      "level": "B1",
+      "path": "assets/audio/timed-answers/ct-s-tori-ja-jono-1c.ogg",
+      "duration_seconds": 17.82,
+      "bytes": 83537,
+      "sha256": "aaa8932fbcb3c38c9b8100e1e73c48ad7d025864f58f09b5416ce97d28e4f4e9",
+      "text_sha256": "e692fc82ccdb13719e5a997bb7cec93d7d45975be0ad31faf653c49141586b68",
+      "sentences": [
+        [
+          0.0,
+          0.38
+        ],
+        [
+          0.83,
+          1.92
+        ],
+        [
+          2.37,
+          5.3
+        ],
+        [
+          5.75,
+          8.01
+        ],
+        [
+          8.46,
+          10.38
+        ],
+        [
+          10.83,
+          13.58
+        ],
+        [
+          14.03,
+          17.82
+        ]
+      ]
+    },
+    {
+      "id": "ct-s-tori-ja-jono-1d",
+      "level": "B1",
+      "path": "assets/audio/timed-answers/ct-s-tori-ja-jono-1d.ogg",
+      "duration_seconds": 52.15,
+      "bytes": 257538,
+      "sha256": "362ffd210226b8a4373bb8b839ecf3d30d0794ee3c1e29c154d859e30067fbe9",
+      "text_sha256": "e8d952b416d54b13f685a190f2b4ca714a4853d21d1e299081a6819007d39487",
+      "sentences": [
+        [
+          0.0,
+          6.69
+        ],
+        [
+          7.14,
+          10.39
+        ],
+        [
+          10.84,
+          15.92
+        ],
+        [
+          16.37,
+          22.09
+        ],
+        [
+          22.54,
+          27.08
+        ],
+        [
+          27.53,
+          33.24
+        ],
+        [
+          33.69,
+          36.83
+        ],
+        [
+          37.28,
+          42.13
+        ],
+        [
+          42.58,
+          46.02
+        ],
+        [
+          46.47,
+          52.15
+        ]
+      ]
+    },
+    {
+      "id": "ct-s-tori-ja-jono-2a",
+      "level": "B1",
+      "path": "assets/audio/timed-answers/ct-s-tori-ja-jono-2a.ogg",
+      "duration_seconds": 51.97,
+      "bytes": 253432,
+      "sha256": "b071d3467213e0d4769984f8428097bc4e3e205fc47d90f6ecfb56d21ba7fd55",
+      "text_sha256": "0e5294ab570141f213da06cbcdfa167e405aeeb95cc6fec0096637a7cfb860ff",
+      "sentences": [
+        [
+          0.0,
+          8.18
+        ],
+        [
+          8.63,
+          13.41
+        ],
+        [
+          13.86,
+          17.4
+        ],
+        [
+          17.85,
+          19.81
+        ],
+        [
+          20.26,
+          25.86
+        ],
+        [
+          26.31,
+          30.67
+        ],
+        [
+          31.12,
+          35.02
+        ],
+        [
+          35.47,
+          39.93
+        ],
+        [
+          40.38,
+          42.82
+        ],
+        [
+          43.27,
+          48.05
+        ],
+        [
+          48.5,
+          51.97
+        ]
+      ]
+    },
+    {
+      "id": "ct-s-tori-ja-jono-2b",
+      "level": "B1",
+      "path": "assets/audio/timed-answers/ct-s-tori-ja-jono-2b.ogg",
+      "duration_seconds": 16.71,
+      "bytes": 83344,
+      "sha256": "d754acd7ddd5c7b27164a7aedad9ecc267c6c2fa041cc80e3fbf4f7124d434a2",
+      "text_sha256": "c621c32bc3f9bcb8aa87aa0d9040243d6467158220e0719b782788cf62fc4ee8",
+      "sentences": [
+        [
+          0.0,
+          2.75
+        ],
+        [
+          3.2,
+          7.79
+        ],
+        [
+          8.24,
+          12.24
+        ],
+        [
+          12.69,
+          16.71
+        ]
+      ]
+    },
+    {
+      "id": "ct-s-tori-ja-jono-2c",
+      "level": "B1",
+      "path": "assets/audio/timed-answers/ct-s-tori-ja-jono-2c.ogg",
+      "duration_seconds": 18.18,
+      "bytes": 93114,
+      "sha256": "a1af3cd68b5adb7d861d74e9f4775f0fdfc77ca25b1ce0447997e0217b90a118",
+      "text_sha256": "598c29f1879dda19127aa50d79d5673c92b94c54ce6cdadc80a88d6750bec9b1",
+      "sentences": [
+        [
+          0.0,
+          3.76
+        ],
+        [
+          4.21,
+          7.2
+        ],
+        [
+          7.65,
+          11.8
+        ],
+        [
+          12.25,
+          18.18
+        ]
+      ]
+    },
+    {
+      "id": "ct-s-tori-ja-jono-2d",
+      "level": "B1",
+      "path": "assets/audio/timed-answers/ct-s-tori-ja-jono-2d.ogg",
+      "duration_seconds": 53.24,
+      "bytes": 255854,
+      "sha256": "1be72ae849ed2682b2623b3fe00f496e0a7e1db5d99c287e0494c9e9baf35716",
+      "text_sha256": "e90c4d7ef4243d14a6b87feaf0d8a847227fdb8208518cfb220bb791a80189c7",
+      "sentences": [
+        [
+          0.0,
+          5.41
+        ],
+        [
+          5.86,
+          9.3
+        ],
+        [
+          9.75,
+          17.24
+        ],
+        [
+          17.69,
+          21.51
+        ],
+        [
+          21.96,
+          24.62
+        ],
+        [
+          25.07,
+          30.51
+        ],
+        [
+          30.96,
+          34.88
+        ],
+        [
+          35.33,
+          38.08
+        ],
+        [
+          38.53,
+          44.69
+        ],
+        [
+          45.14,
+          47.76
+        ],
+        [
+          48.21,
+          53.24
+        ]
+      ]
+    },
+    {
+      "id": "ct-s-matkalla-ja-lomalla-1a",
+      "level": "B1+",
+      "path": "assets/audio/timed-answers/ct-s-matkalla-ja-lomalla-1a.ogg",
+      "duration_seconds": 54.08,
+      "bytes": 265216,
+      "sha256": "a35bc18b368a4309a2ff8806b3e0e70d11ccc2d06dd6a82c0d15b07a869044ea",
+      "text_sha256": "6e35de8ae64a52bd45522f6c10f1f3e4f63f6edd2ff61111b93437eb6f8fa5d2",
+      "sentences": [
+        [
+          0.0,
+          5.71
+        ],
+        [
+          6.16,
+          11.6
+        ],
+        [
+          12.05,
+          17.01
+        ],
+        [
+          17.46,
+          22.04
+        ],
+        [
+          22.49,
+          29.26
+        ],
+        [
+          29.71,
+          37.31
+        ],
+        [
+          37.76,
+          39.61
+        ],
+        [
+          40.06,
+          48.59
+        ],
+        [
+          49.04,
+          54.08
+        ]
+      ]
+    },
+    {
+      "id": "ct-s-matkalla-ja-lomalla-1b",
+      "level": "B1+",
+      "path": "assets/audio/timed-answers/ct-s-matkalla-ja-lomalla-1b.ogg",
+      "duration_seconds": 18.36,
+      "bytes": 90970,
+      "sha256": "105a05b5f95056d9c568f2ec481b19176eca0bafda6d3ff31435237ec92beea6",
+      "text_sha256": "1bc776ab1ca1975bcc0be24769fac3538a5f79de70880fd5263e2ab336a1fb1a",
+      "sentences": [
+        [
+          0.0,
+          3.23
+        ],
+        [
+          3.68,
+          5.95
+        ],
+        [
+          6.4,
+          10.92
+        ],
+        [
+          11.37,
+          14.13
+        ],
+        [
+          14.58,
+          18.36
+        ]
+      ]
+    },
+    {
+      "id": "ct-s-matkalla-ja-lomalla-1c",
+      "level": "B1+",
+      "path": "assets/audio/timed-answers/ct-s-matkalla-ja-lomalla-1c.ogg",
+      "duration_seconds": 16.74,
+      "bytes": 85129,
+      "sha256": "6741866a07a777e29a5eb440b813967dfec98cbd0bb9477f0e2d891cfe8b74a7",
+      "text_sha256": "ee4e01e02c23b73fb5a337c96bae6d674b1b58cd247aedfb79af582055426833",
+      "sentences": [
+        [
+          0.0,
+          4.64
+        ],
+        [
+          5.09,
+          8.31
+        ],
+        [
+          8.76,
+          12.77
+        ],
+        [
+          13.22,
+          16.74
+        ]
+      ]
+    },
+    {
+      "id": "ct-s-matkalla-ja-lomalla-1d",
+      "level": "B1+",
+      "path": "assets/audio/timed-answers/ct-s-matkalla-ja-lomalla-1d.ogg",
+      "duration_seconds": 55.15,
+      "bytes": 272829,
+      "sha256": "47e12bb32f3e6436a3e0b2e3a9320b478085533c73e4c2049921a7ab8117f848",
+      "text_sha256": "ffc4405f57ee81aa1ba7c96ef8f33a7b24d6c491f49a3c836a07b92068eac270",
+      "sentences": [
+        [
+          0.0,
+          5.66
+        ],
+        [
+          6.11,
+          12.82
+        ],
+        [
+          13.27,
+          18.05
+        ],
+        [
+          18.5,
+          23.03
+        ],
+        [
+          23.48,
+          30.44
+        ],
+        [
+          30.89,
+          38.44
+        ],
+        [
+          38.89,
+          42.54
+        ],
+        [
+          42.99,
+          49.47
+        ],
+        [
+          49.92,
+          55.15
+        ]
+      ]
+    },
+    {
+      "id": "ct-s-matkalla-ja-lomalla-2a",
+      "level": "B1+",
+      "path": "assets/audio/timed-answers/ct-s-matkalla-ja-lomalla-2a.ogg",
+      "duration_seconds": 54.66,
+      "bytes": 272439,
+      "sha256": "df2067aab4ac9211608b188b3653d5086a34eaba036de6af860723f47cb196c1",
+      "text_sha256": "7c39412cafd5b4ecf5af0dcf2fad3a969749206a9a75a479f6ed59dc4657ee6e",
+      "sentences": [
+        [
+          0.0,
+          3.3
+        ],
+        [
+          3.75,
+          8.45
+        ],
+        [
+          8.9,
+          13.7
+        ],
+        [
+          14.15,
+          18.5
+        ],
+        [
+          18.95,
+          25.14
+        ],
+        [
+          25.59,
+          33.98
+        ],
+        [
+          34.43,
+          37.05
+        ],
+        [
+          37.5,
+          44.33
+        ],
+        [
+          44.78,
+          52.03
+        ],
+        [
+          52.48,
+          54.66
+        ]
+      ]
+    },
+    {
+      "id": "ct-s-matkalla-ja-lomalla-2b",
+      "level": "B1+",
+      "path": "assets/audio/timed-answers/ct-s-matkalla-ja-lomalla-2b.ogg",
+      "duration_seconds": 17.13,
+      "bytes": 86547,
+      "sha256": "ee99ccebbeb31f0c4e62501fdf967fa56f6460cf4bd7f1bac5ed8251e7ea1830",
+      "text_sha256": "52380d17ce4655b2d650a51e8f93f8a9e862813ca17ecb4e252640e20701396c",
+      "sentences": [
+        [
+          0.0,
+          2.91
+        ],
+        [
+          3.36,
+          8.53
+        ],
+        [
+          8.98,
+          11.94
+        ],
+        [
+          12.39,
+          17.13
+        ]
+      ]
+    },
+    {
+      "id": "ct-s-matkalla-ja-lomalla-2c",
+      "level": "B1+",
+      "path": "assets/audio/timed-answers/ct-s-matkalla-ja-lomalla-2c.ogg",
+      "duration_seconds": 18.86,
+      "bytes": 92200,
+      "sha256": "0a81a1f1aad3809d93fab40aa3d122bb896866f5ea510c73f49bfd98a2f9b00d",
+      "text_sha256": "fca4e39676af602e681bfb7f89ee06d84626470f3b06b7aed5103973ead5a145",
+      "sentences": [
+        [
+          0.0,
+          6.1
+        ],
+        [
+          6.55,
+          9.09
+        ],
+        [
+          9.54,
+          12.12
+        ],
+        [
+          12.57,
+          14.42
+        ],
+        [
+          14.87,
+          18.86
+        ]
+      ]
+    },
+    {
+      "id": "ct-s-matkalla-ja-lomalla-2d",
+      "level": "B1+",
+      "path": "assets/audio/timed-answers/ct-s-matkalla-ja-lomalla-2d.ogg",
+      "duration_seconds": 56.18,
+      "bytes": 274037,
+      "sha256": "d6dc05d8dd637d64e1bc27f10d9cd60cb2a2177880f0103864d1a6eab76966c6",
+      "text_sha256": "afbdd3ee32a88cfb36855ec3888a8453d06e73f6bf421908e14f80e552433fa1",
+      "sentences": [
+        [
+          0.0,
+          3.94
+        ],
+        [
+          4.39,
+          9.35
+        ],
+        [
+          9.8,
+          13.78
+        ],
+        [
+          14.23,
+          20.23
+        ],
+        [
+          20.68,
+          23.62
+        ],
+        [
+          24.07,
+          30.86
+        ],
+        [
+          31.31,
+          34.06
+        ],
+        [
+          34.51,
+          40.4
+        ],
+        [
+          40.85,
+          46.62
+        ],
+        [
+          47.07,
+          50.64
+        ],
+        [
+          51.09,
+          56.18
+        ]
+      ]
+    },
+    {
+      "id": "ct-s-uutiset-ja-paatokset-1a",
+      "level": "B2.1",
+      "path": "assets/audio/timed-answers/ct-s-uutiset-ja-paatokset-1a.ogg",
+      "duration_seconds": 57.09,
+      "bytes": 282627,
+      "sha256": "2c83818207a51121a0b4d04c738bdad62d261b8acd39c12b1e43f51093d9fa31",
+      "text_sha256": "3a947614051fadc622e9bc9d2323ace6c5e2aa2fdd19960edc0b84ab7fe0c041",
+      "sentences": [
+        [
+          0.0,
+          2.72
+        ],
+        [
+          3.17,
+          9.71
+        ],
+        [
+          10.16,
+          13.65
+        ],
+        [
+          14.1,
+          19.37
+        ],
+        [
+          19.82,
+          23.61
+        ],
+        [
+          24.06,
+          31.61
+        ],
+        [
+          32.06,
+          38.32
+        ],
+        [
+          38.77,
+          45.53
+        ],
+        [
+          45.98,
+          50.21
+        ],
+        [
+          50.66,
+          57.09
+        ]
+      ]
+    },
+    {
+      "id": "ct-s-uutiset-ja-paatokset-1b",
+      "level": "B2.1",
+      "path": "assets/audio/timed-answers/ct-s-uutiset-ja-paatokset-1b.ogg",
+      "duration_seconds": 17.24,
+      "bytes": 88706,
+      "sha256": "13219eb0748ada7ee0b7a9d24856a3127925c0d155ead117e9448bcae7cc6e70",
+      "text_sha256": "4a9d59c4429af6714d71532288144dae67b69c63c418be382e4820a5a035c177",
+      "sentences": [
+        [
+          0.0,
+          2.37
+        ],
+        [
+          2.82,
+          8.69
+        ],
+        [
+          9.14,
+          13.64
+        ],
+        [
+          14.09,
+          17.24
+        ]
+      ]
+    },
+    {
+      "id": "ct-s-uutiset-ja-paatokset-1c",
+      "level": "B2.1",
+      "path": "assets/audio/timed-answers/ct-s-uutiset-ja-paatokset-1c.ogg",
+      "duration_seconds": 19.14,
+      "bytes": 93878,
+      "sha256": "a966333772ebd88e0628f5e193412f7d59183425239ec2b139a2ee1f511941db",
+      "text_sha256": "2e629831fcbecd81664373fa85f0be0a35e1618b0459d9b75e9e3676d141122e",
+      "sentences": [
+        [
+          0.0,
+          2.51
+        ],
+        [
+          2.96,
+          9.39
+        ],
+        [
+          9.84,
+          13.38
+        ],
+        [
+          13.83,
+          19.14
+        ]
+      ]
+    },
+    {
+      "id": "ct-s-uutiset-ja-paatokset-1d",
+      "level": "B2.1",
+      "path": "assets/audio/timed-answers/ct-s-uutiset-ja-paatokset-1d.ogg",
+      "duration_seconds": 60.66,
+      "bytes": 297360,
+      "sha256": "5891092ff015cbaf60aaf7536edca3f56fa81385e801eb1c9921398c24d3c0ed",
+      "text_sha256": "8d123a3be386d86d068d17c54beb290e28d4b5a5f2e4d1adac1e36b878964ee0",
+      "sentences": [
+        [
+          0.0,
+          5.3
+        ],
+        [
+          5.75,
+          11.23
+        ],
+        [
+          11.68,
+          16.76
+        ],
+        [
+          17.21,
+          22.04
+        ],
+        [
+          22.49,
+          24.78
+        ],
+        [
+          25.23,
+          29.77
+        ],
+        [
+          30.22,
+          36.35
+        ],
+        [
+          36.8,
+          41.09
+        ],
+        [
+          41.54,
+          50.4
+        ],
+        [
+          50.85,
+          52.23
+        ],
+        [
+          52.68,
+          60.66
+        ]
+      ]
+    },
+    {
+      "id": "ct-s-uutiset-ja-paatokset-2a",
+      "level": "B2.1",
+      "path": "assets/audio/timed-answers/ct-s-uutiset-ja-paatokset-2a.ogg",
+      "duration_seconds": 54.99,
+      "bytes": 271315,
+      "sha256": "8a486d5dd2a48e4ec2b6fdb9e7b003538f1b6c98dd821ef16b9020429c78b922",
+      "text_sha256": "853a52392849649d83fc6c3030d65dcc116e2097e9b6c87d043e033f97c6c916",
+      "sentences": [
+        [
+          0.0,
+          6.16
+        ],
+        [
+          6.61,
+          8.91
+        ],
+        [
+          9.36,
+          14.79
+        ],
+        [
+          15.24,
+          22.01
+        ],
+        [
+          22.46,
+          25.42
+        ],
+        [
+          25.87,
+          30.91
+        ],
+        [
+          31.36,
+          35.21
+        ],
+        [
+          35.66,
+          42.35
+        ],
+        [
+          42.8,
+          48.61
+        ],
+        [
+          49.06,
+          54.99
+        ]
+      ]
+    },
+    {
+      "id": "ct-s-uutiset-ja-paatokset-2b",
+      "level": "B2.1",
+      "path": "assets/audio/timed-answers/ct-s-uutiset-ja-paatokset-2b.ogg",
+      "duration_seconds": 20.36,
+      "bytes": 102977,
+      "sha256": "998d45858c13a3ddd7738519c90e02c6732266fee3b970f05b3b050d626593c1",
+      "text_sha256": "f79599d875a865a8e8dfc9a98bb14f22c0d8a747305e227dd5336bfdb5b4e395",
+      "sentences": [
+        [
+          0.0,
+          3.28
+        ],
+        [
+          3.73,
+          10.1
+        ],
+        [
+          10.55,
+          13.73
+        ],
+        [
+          14.18,
+          20.36
+        ]
+      ]
+    },
+    {
+      "id": "ct-s-uutiset-ja-paatokset-2c",
+      "level": "B2.1",
+      "path": "assets/audio/timed-answers/ct-s-uutiset-ja-paatokset-2c.ogg",
+      "duration_seconds": 18.37,
+      "bytes": 92263,
+      "sha256": "3d58dae150854c730be93ed1a80f12ed0c38d3250f2486164ced7be2c3625e59",
+      "text_sha256": "8d89e3caaa12de5ae8206d6e24024393c72a203366ce21326d6de86ac304461e",
+      "sentences": [
+        [
+          0.0,
+          3.79
+        ],
+        [
+          4.24,
+          10.05
+        ],
+        [
+          10.5,
+          18.37
+        ]
+      ]
+    },
+    {
+      "id": "ct-s-uutiset-ja-paatokset-2d",
+      "level": "B2.1",
+      "path": "assets/audio/timed-answers/ct-s-uutiset-ja-paatokset-2d.ogg",
+      "duration_seconds": 56.71,
+      "bytes": 281890,
+      "sha256": "8f39592f5974a650e720d6e47608c11d62e77a620febec8f8961397d1e74dea9",
+      "text_sha256": "c2b7e7ec3340ced12d558e7f5b5f9f8e8cddb46a949b43ee16a042bf9858748f",
+      "sentences": [
+        [
+          0.0,
+          5.58
+        ],
+        [
+          6.03,
+          8.74
+        ],
+        [
+          9.19,
+          13.68
+        ],
+        [
+          14.13,
+          20.77
+        ],
+        [
+          21.22,
+          26.58
+        ],
+        [
+          27.03,
+          34.09
+        ],
+        [
+          34.54,
+          37.5
+        ],
+        [
+          37.95,
+          41.66
+        ],
+        [
+          42.11,
+          49.55
+        ],
+        [
+          50.0,
+          56.71
+        ]
+      ]
+    },
+    {
+      "id": "ct-s-arki-ja-jaksaminen-1a",
+      "level": "B2.1",
+      "path": "assets/audio/timed-answers/ct-s-arki-ja-jaksaminen-1a.ogg",
+      "duration_seconds": 57.25,
+      "bytes": 284343,
+      "sha256": "06ae7b2e3ed785a557a4bc4135082904d97d8b788bb84a434e0749602c0fb760",
+      "text_sha256": "12d1dc361fb8c8295c814ae1f7761615eddd28d93f06ec64b0a25fe6b850c8bb",
+      "sentences": [
+        [
+          0.0,
+          7.34
+        ],
+        [
+          7.79,
+          11.65
+        ],
+        [
+          12.1,
+          18.45
+        ],
+        [
+          18.9,
+          21.75
+        ],
+        [
+          22.2,
+          26.78
+        ],
+        [
+          27.23,
+          30.35
+        ],
+        [
+          30.8,
+          38.09
+        ],
+        [
+          38.54,
+          40.48
+        ],
+        [
+          40.93,
+          43.6
+        ],
+        [
+          44.05,
+          52.03
+        ],
+        [
+          52.48,
+          57.25
+        ]
+      ]
+    },
+    {
+      "id": "ct-s-arki-ja-jaksaminen-1b",
+      "level": "B2.1",
+      "path": "assets/audio/timed-answers/ct-s-arki-ja-jaksaminen-1b.ogg",
+      "duration_seconds": 17.67,
+      "bytes": 87119,
+      "sha256": "54dd91e8b8fe525749a3ec0f58849080c4407943ba827a8de76d4c4e27486685",
+      "text_sha256": "bac7e22f07c619d10f4d9e4662ba8afe592f4985f9817c2ace801d5ee2dca7d4",
+      "sentences": [
+        [
+          0.0,
+          7.87
+        ],
+        [
+          8.32,
+          10.4
+        ],
+        [
+          10.85,
+          14.92
+        ],
+        [
+          15.37,
+          17.67
+        ]
+      ]
+    },
+    {
+      "id": "ct-s-arki-ja-jaksaminen-1c",
+      "level": "B2.1",
+      "path": "assets/audio/timed-answers/ct-s-arki-ja-jaksaminen-1c.ogg",
+      "duration_seconds": 17.17,
+      "bytes": 87327,
+      "sha256": "069ab962f24ec69f833f1821b8b21b1de9ef8fa3c5fe0bc4f822f8951f2a23b4",
+      "text_sha256": "bb2ee2f9781cc3ecfbd6f82e4684e26b4f9adf3746f6f945128b50e4ace4bf0c",
+      "sentences": [
+        [
+          0.0,
+          6.26
+        ],
+        [
+          6.71,
+          11.46
+        ],
+        [
+          11.91,
+          14.85
+        ],
+        [
+          15.3,
+          17.17
+        ]
+      ]
+    },
+    {
+      "id": "ct-s-arki-ja-jaksaminen-1d",
+      "level": "B2.1",
+      "path": "assets/audio/timed-answers/ct-s-arki-ja-jaksaminen-1d.ogg",
+      "duration_seconds": 59.11,
+      "bytes": 289113,
+      "sha256": "9c23c32a0562cac6693b2966fe9c42f95f23e7acb65121e83d82a70f54644329",
+      "text_sha256": "01823ade1b4497f2642bde69d496361e7286135fe9e4330a248b2df14c0861c4",
+      "sentences": [
+        [
+          0.0,
+          4.14
+        ],
+        [
+          4.59,
+          9.86
+        ],
+        [
+          10.31,
+          14.96
+        ],
+        [
+          15.41,
+          19.38
+        ],
+        [
+          19.83,
+          24.94
+        ],
+        [
+          25.39,
+          31.99
+        ],
+        [
+          32.44,
+          37.24
+        ],
+        [
+          37.69,
+          45.33
+        ],
+        [
+          45.78,
+          48.91
+        ],
+        [
+          49.36,
+          52.72
+        ],
+        [
+          53.17,
+          59.11
+        ]
+      ]
+    },
+    {
+      "id": "ct-s-arki-ja-jaksaminen-2a",
+      "level": "B2.1",
+      "path": "assets/audio/timed-answers/ct-s-arki-ja-jaksaminen-2a.ogg",
+      "duration_seconds": 54.55,
+      "bytes": 265912,
+      "sha256": "f0b55a08a73cf887ee74d2537ba24ef6b790e696a0dbec90bd231803e9972ebf",
+      "text_sha256": "68ab96af3c7dd6c54f771ea011cfda6f4bdad735a327d4b1d4036b1e56aa7bd4",
+      "sentences": [
+        [
+          0.0,
+          4.93
+        ],
+        [
+          5.38,
+          7.23
+        ],
+        [
+          7.68,
+          13.97
+        ],
+        [
+          14.42,
+          17.24
+        ],
+        [
+          17.69,
+          23.27
+        ],
+        [
+          23.72,
+          28.33
+        ],
+        [
+          28.78,
+          34.56
+        ],
+        [
+          35.01,
+          41.85
+        ],
+        [
+          42.3,
+          45.09
+        ],
+        [
+          45.54,
+          49.49
+        ],
+        [
+          49.94,
+          54.55
+        ]
+      ]
+    },
+    {
+      "id": "ct-s-arki-ja-jaksaminen-2b",
+      "level": "B2.1",
+      "path": "assets/audio/timed-answers/ct-s-arki-ja-jaksaminen-2b.ogg",
+      "duration_seconds": 16.07,
+      "bytes": 78858,
+      "sha256": "15d0f142f189b079b795b524896232c7e15b2df85da300e90dbf89f08b4f1e8b",
+      "text_sha256": "91f6ce9ee75e297e501e7d40282b7bba2f3435b4b9adcfc309271badb5ab5c84",
+      "sentences": [
+        [
+          0.0,
+          2.62
+        ],
+        [
+          3.07,
+          4.98
+        ],
+        [
+          5.43,
+          8.34
+        ],
+        [
+          8.79,
+          10.42
+        ],
+        [
+          10.87,
+          16.07
+        ]
+      ]
+    },
+    {
+      "id": "ct-s-arki-ja-jaksaminen-2c",
+      "level": "B2.1",
+      "path": "assets/audio/timed-answers/ct-s-arki-ja-jaksaminen-2c.ogg",
+      "duration_seconds": 18.52,
+      "bytes": 94737,
+      "sha256": "e61ac0430a6f2daf7b0d52872d64b92ba7bee570264d729a7ade0edd954c7c45",
+      "text_sha256": "e56b7cfc3c40d0ba7c5687cf89dc7a6014fb8796559b6e74a0fe8751e0b7b269",
+      "sentences": [
+        [
+          0.0,
+          4.99
+        ],
+        [
+          5.44,
+          8.13
+        ],
+        [
+          8.58,
+          13.89
+        ],
+        [
+          14.34,
+          18.52
+        ]
+      ]
+    },
+    {
+      "id": "ct-s-arki-ja-jaksaminen-2d",
+      "level": "B2.1",
+      "path": "assets/audio/timed-answers/ct-s-arki-ja-jaksaminen-2d.ogg",
+      "duration_seconds": 59.79,
+      "bytes": 299126,
+      "sha256": "2e1ae09572ba9c570765237440446463b1317e257437ea4c36a50d55dfb1561a",
+      "text_sha256": "48b5ca499e0a2598199d17cbc6cf53d4544958d4db677a31f30c06941fd90348",
+      "sentences": [
+        [
+          0.0,
+          6.32
+        ],
+        [
+          6.77,
+          12.47
+        ],
+        [
+          12.92,
+          19.59
+        ],
+        [
+          20.04,
+          24.82
+        ],
+        [
+          25.27,
+          31.18
+        ],
+        [
+          31.63,
+          39.66
+        ],
+        [
+          40.11,
+          43.0
+        ],
+        [
+          43.45,
+          49.5
+        ],
+        [
+          49.95,
+          53.15
+        ],
+        [
+          53.6,
+          59.79
+        ]
+      ]
+    }
+  ]
+}

@@ -14,7 +14,8 @@
  *
  * What was right in the first round and what was right without the clock stay two results. A place left empty and then answered
  * right was a matter of time; a place wrong both times was not. The time spent on each text is shown beside that. The minutes
- * are this project's practice time: how long the reading part of the new exam is has not been published.
+ * are this project's practice time: 20 minutes for twelve questions is about the pace of the practice test (60 minutes, 33 questions,
+ * research/yki/oph-practice-test-observation-2026-12-25.json); whether the exam itself keeps it is not known.
  *
  * Storage: the ordinary mission record under the set id, tag `kt run k:6>8/9 o:2+1/3 t:210+240+330 e:3 l:15`
  * (keyed answers, own comparison of the open ones, seconds for each text, places left empty in the round, minutes; 0: no clock).

@@ -646,6 +646,27 @@ test("media rules · speaking task: no sample answer exists before the own one i
   await expect.poll(() => rate(page)).toBe(0.5);
 });
 
+test("media rules · training with a clock: no possible answer can be heard while the learner speaks or looks through the own answers; then it stays quiet until started, beside its text", async ({ page }) => {
+  await page.goto("./");
+  await page.getByTestId("nav-yki").click();
+  await page.getByTestId("yki-speaking").click();
+  await page.getByTestId("yki-step-timedtalk").click();
+  await page.locator('[data-time="0"]').click();
+  for (let k = 0; k < 4; k++) {
+    await expect(page.getByRole("heading", { level: 1, name: `Завдання ${k + 1} з 4` })).toBeVisible();
+    await expect(page.locator("audio")).toHaveCount(0);
+    await page.getByRole("button", { name: "Говорити зараз" }).click();
+    await page.getByRole("button", { name: "Готово", exact: true }).click();
+  }
+  await expect(page.getByRole("heading", { level: 1, name: "Що є у твоїх відповідях?" })).toBeVisible();
+  await expect(page.locator("audio")).toHaveCount(0);
+  for (const row of await page.getByRole("radiogroup").all()) await row.getByLabel("Є", { exact: true }).check();
+  await page.getByRole("button", { name: "Далі", exact: true }).click();
+  await expect(page.locator("audio")).toHaveCount(1);
+  await expect(page.locator("audio")).toHaveAttribute("data-media-context", "learn-after");
+  expect(await quiet(page)).toBe(true);
+});
+
 test("media rules · echo player: one phrase at a time, only from the learner's button; nothing plays or loads before", async ({ page }) => {
   await page.goto("./");
   await openTile(page, "nav-media");
@@ -688,6 +709,8 @@ test("media rules · listening twice: silent until started, without controls and
   await page.goto("./");
   await openTile(page, "nav-listening");
   await page.locator("[data-opens^='twice:tl-']").first().click();
+  await expect(page.locator("audio")).toHaveCount(0);                                            // nothing can sound before the pace is chosen
+  await page.getByRole("button", { name: /^У своєму темпі/ }).click();
   const sound = page.locator("audio"), box = page.getByTestId("listen-once");
   await expect(sound).toHaveCount(1);
   await expect(sound).toHaveAttribute("data-media-context", "learn-task");
