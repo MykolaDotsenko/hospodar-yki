@@ -202,7 +202,7 @@ export function App({ repository, examRepository, voiceStore, wordStore, markUrl
   const goTo = (v: View, id: string | null = null, workshop = false, note: { place: string; text: string } | null = null, course: string | null = null) => {
     flushOnLeave();                                                    // what was typed in the last pause is saved first
     appHistory.remember();
-    if (view === "about") { markAboutSeen(); setFirstVisit(false); }   // the visitor's own step on: Home opens from now on
+    if (view === "about") { markAboutSeen(); if (firstVisit) appHistory.replaceNext(); setFirstVisit(false); }   // the visitor's own step on: Home opens from now on, and Back does not lead into the introduction
     setStartId(id); setFromWorkshop(workshop); setScenarioNote(note); setCourseFrom(course); setView(v);
   };
   // A «Ціла справа» step returns to its place when the learner leaves the task (done, save and exit, discard), where the

@@ -19,8 +19,10 @@ test("first page: a new visitor meets it once, one press leads to the start, and
   await expect(start).toBeInViewport({ ratio: 1 });                                          // the way in stands on a phone's first screen
   await expect(page.getByRole("navigation", { name: /Розділ/ })).toHaveCount(0);
   expect(await page.evaluate(() => localStorage.getItem("hospodar-yki:web:about-seen"))).toBeNull();   // looking stores nothing
+  const entries = await page.evaluate(() => history.length);
   await start.click();
   await expect(page.getByRole("heading", { name: "Перший раз тут" })).toBeVisible();
+  expect(await page.evaluate(() => history.length)).toBe(entries);                            // Home took its entry: Back at once has no first page to return to
   await page.getByTestId("nav-yki").click();
   await expect(page.getByRole("heading", { name: "Підготовка до YKI" }).first()).toBeVisible();
   await page.goBack();

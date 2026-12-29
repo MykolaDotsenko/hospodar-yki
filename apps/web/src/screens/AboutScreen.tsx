@@ -75,7 +75,7 @@ export function AboutScreen({ first, onStart, onOpen }: { first: boolean; onStar
         <h3 className="about-else">Коли краще обрати інше</h3>
         <dl className="about-ledger">
           {ALTERNATIVES.map(a => (
-            <div key={a.need}><dt>{a.need}</dt><dd>{a.links.map((l, i) => <span key={l.name}>{i > 0 && ", "}<a href={l.href} target="_blank" rel="noopener noreferrer"><span lang="en">{l.name}</span></a></span>)} — {a.what}.</dd></div>
+            <div key={a.need}><dt>{a.need}</dt><dd>{a.links.map((l, i) => <span key={l.name}>{i > 0 && ", "}<a href={l.href} target="_blank" rel="noopener noreferrer">{l.name}</a></span>)} — {a.what}.</dd></div>
           ))}
           <div><dt>Щоб твоє письмо й мовлення оцінила людина</dt><dd>Викладач або курс. Застосунок цього не замінить.</dd></div>
           <div className="about-ours"><dt>Один шлях від A1.3 до симуляції YKI, українською</dt><dd><strong>Hospodar YKI</strong></dd></div>
@@ -99,11 +99,11 @@ export function AboutScreen({ first, onStart, onOpen }: { first: boolean; onStar
           <button type="button" className="btn about-start" onClick={onStart}>{start}</button>
         </div>
       </section>
-      <footer className="about-in about-credits">
+      <div className="about-in about-credits">
         <h2>Фото</h2>
         {["tampere-raitiovaunu-hameenkatu", SHOWN.photo].map(id => { const p = photoOf(id); return p && <CreditLine key={id} c={p.credit} />; })}
         <p className="credit">Фото обрізано.</p>
-      </footer>
+      </div>
     </div>
   );
 }
