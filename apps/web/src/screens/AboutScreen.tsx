@@ -127,7 +127,7 @@ function Doorway({ moves }: { moves: boolean }) {
       <defs><clipPath id="door-hole"><path d="M50 0H450V560H50z" /></clipPath></defs>
       <g clipPath="url(#door-hole)">
         {photo && <image className="door-photo" href={photo.url} x="-352" y="0" width="880" height="560" preserveAspectRatio="xMidYMid slice" />}
-        <path className="door-leaf door-left" d="M50 0H250V560H50z" /><path className="door-leaf door-right" d="M250 0H450V560H250z" />
+        <path className="door-leaf door-left" d="M46 -4H251V564H46z" /><path className="door-leaf door-right" d="M249 -4H454V564H249z" />
       </g>
       <g className="door-frame"><path pathLength={1} d="M50 560V0" /><path pathLength={1} d="M450 560V0" /><path pathLength={1} d="M50 385H450" /></g>
       <path className="door-step" pathLength={1} d="M452 540L502 490" />

@@ -301,7 +301,9 @@ export function App({ repository, examRepository, voiceStore, wordStore, markUrl
   useEffect(() => {
     repository.read().then(s => {
       setSnapshot(s);
-      if (latestView.current !== "home" || aboutSeen() || !shouldWelcome(s.state, readGoals())) return;
+      if (aboutSeen()) return;
+      if (!shouldWelcome(s.state, readGoals())) { markAboutSeen(); return; }   // someone who already learns here is no new visitor, not even after erasing the progress
+      if (latestView.current !== "home") return;
       appHistory.replaceNext(); setFirstVisit(true); setView("about");
     }, () => setNotRead(true));
   }, [repository]);
