@@ -1359,4 +1359,4 @@ h1:has(+ .task-kind) { margin-bottom: var(--space-xs); }
   .about-stairs li:nth-child(n) { margin-top: 0; height: auto; }
   .about-ledger > div { grid-template-columns: minmax(0, 1fr); }
 }
-@media (forced-colors: active) { .about-hero { clip-path: none; border-bottom: 1px solid CanvasText; } .reel-stage { border: 1px solid CanvasText; } .reel-bar > span, .reel-line > span, .reel-days-line, .reel-found-mark { background: CanvasText; } }
+@media (forced-colors: active) { .door-frame path { stroke: CanvasText; } .door-leaf { fill: Canvas; }  .about-hero { clip-path: none; border-bottom: 1px solid CanvasText; } .reel-stage { border: 1px solid CanvasText; } .reel-bar > span, .reel-line > span, .reel-days-line, .reel-found-mark { background: CanvasText; } }
