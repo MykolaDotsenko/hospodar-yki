@@ -48,6 +48,11 @@ export const test = base.extend<{ languageOfParts: void; browserLog: void }>({
     context.on("requestfailed", q => say(`request failed: ${q.url()} ${q.failure()?.errorText ?? ""}`));
     context.on("console", m => { if (m.type() === "error" || m.type() === "warning") say(`console ${m.type()}: ${m.text()}`); });
     context.on("weberror", e => say(`page error: ${e.error().message}`));
+    // When each opening began, was drawn and ended: a page that stops answering tells nothing itself (Chromium and WebKit in CI, 29.12.2026).
+    context.on("page", p => {
+      p.on("framenavigated", f => { if (f === p.mainFrame()) say(`opened: ${f.url()}`); });
+      p.on("domcontentloaded", () => say("document read")); p.on("load", () => say("page loaded")); p.on("crash", () => say("the page crashed"));
+    });
     await use();
     if (info.status === info.expectedStatus) return;
     const open = context.pages()[0];
