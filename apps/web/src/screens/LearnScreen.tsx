@@ -18,6 +18,7 @@ import { placeIndex, places } from "../content/places.ts";
 import { learnerR08Tasks } from "../content/r08.ts";
 import { libraryTexts } from "../content/reading.ts";
 import { grammarChecks } from "../content/grammarCheck.ts";
+import { realThemes } from "../content/realFinnish.ts";
 import { skillRetentionBank } from "../content/skillRetention.ts";
 import { soundSets } from "../content/soundLength.ts";
 import { wordSets } from "../content/stemForms.ts";
@@ -99,6 +100,8 @@ export function LearnScreen({ state, go, openPlace, onHome, guide = false, goals
   const finished = missionsFinished(state, exercises.map(e => e.id));
   const more: Record<Strand, Tile[]> = {
     reading: [
+      ...(realThemes.length > 0 ? [{ id: "real", icon: "reading" as IconName, name: "справжня фінська", due: checksIn("real"), label: `Справжня фінська${checksIn("real") > 0 ? ` · перевірка сьогодні: ${checksIn("real")}` : ""}`,
+        note: `${countUk(realThemes.length, ["тема", "теми", "тем"])}: блоги, новини й живі записи людей по черзі, до кожного два питання`, to: "real" as HomeTarget }] : []),
       ...(libraryTexts.length > 0 ? [{ id: "library", icon: "reading" as IconName, name: "бібліотека", due: libraryReturn ? 1 : 0, label: `Бібліотека для читання${libraryReturn ? " · новий текст того ж типу, що тиждень тому" : ""}`,
         note: `${countUk(libraryTexts.length, ["текст", "тексти", "текстів"])} ${LIBRARY_LEVELS[0]}–${LIBRARY_LEVELS[LIBRARY_LEVELS.length - 1]}: обери один із трьох і читай заради змісту`, to: "library" as HomeTarget }] : []),
       ...(longTexts.length > 0 ? [{ id: "longread", icon: "reading" as IconName, name: "довгі тексти", due: 0, label: "Довгі тексти",

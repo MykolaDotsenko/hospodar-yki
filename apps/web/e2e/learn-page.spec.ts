@@ -5,7 +5,7 @@ import { expect, test, openLearnPage, openTile } from "./fixtures";
 /** «Вивчення фінської» (owner request 25.12.2026): one system instead of four, short enough to see at a glance. */
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze()).violations
   .filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => v.id);
-const FOLDED = { reading: ["library", "longread"], listening: ["sounds", "voices", "scenes", "media", "external"], speaking: ["practice", "pictures"], grammar: ["workshop", "meaning", "discovery"] };
+const FOLDED = { reading: ["real", "library", "longread"], listening: ["sounds", "voices", "scenes", "media", "external"], speaking: ["practice", "pictures"], grammar: ["workshop", "meaning", "discovery"] };
 
 test("the learning page: every exercise stands once, under the skill it trains; the folded line names what is inside; all five strands end within two phone screens (UX-05, UIO-01)", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -14,7 +14,7 @@ test("the learning page: every exercise stands once, under the skill it trains; 
   await expect(page.locator("main h2")).toHaveText(["Щодня", "Що тренувати", "Моє господарство у Фінляндії", "Усі навички разом"]);
   const ids = await page.locator("main [data-testid^=nav-]").evaluateAll(els => els.map(e => e.getAttribute("data-testid")!));
   expect(new Set(ids).size).toBe(ids.length);
-  expect(ids.length).toBe(27);                                                         // nothing was lost when the lists were merged; + the path of rules, the words and the game for today
+  expect(ids.length).toBe(28);                                                         // nothing was lost when the lists were merged; + the path of rules, the words and the game for today
   for (const [strand, items] of Object.entries(FOLDED)) {
     const fold = page.getByTestId(`more-${strand}`), line = fold.locator("summary");
     await expect(line).toBeVisible();

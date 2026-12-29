@@ -8,6 +8,7 @@
  *  - One kind is called harder only with enough answers and a gap that chance alone rarely makes. The texts differ in
  *    difficulty too, so the finding says where to practise next; it is no level and no forecast.
  */
+import { realOutcomes, type RealMode } from "./realFinnish.ts";
 import { type BriefMode, briefOutcomes } from "./briefs.ts";
 import { fastOutcomes } from "./fastSpeech.ts";
 import type { ExamItem } from "./exam.ts";
@@ -50,6 +51,7 @@ export type TextRecord =
   | { from: "questions"; ids: readonly string[] }
   | { from: "views" | "thought" | "twice" | "fast" | "stance" | "scene"; set: string }
   | { from: "briefs"; set: string; mode: BriefMode; at: number }
+  | { from: "real"; set: string; mode: RealMode; at: number }
   | { from: "packs"; set: PackSet; mode: PackMode; at: number }
   | { from: "matterOffers" | "matterVoice"; set: string };
 export interface LabelledText { id: string; label: TaskLabel; record: TextRecord }
@@ -84,6 +86,10 @@ function runsOf(r: TextRecord, state: Pick<History, "attempts">, answers: Readon
     case "scene": { const q = sceneOutcomes(r.set, attempts).run?.questions; return q ? [q] : []; }
     case "briefs": {
       const x = briefOutcomes(r.set, attempts), part = (r.mode === "check" ? x.check : x.run)?.parts?.[r.at];
+      return part ? [part] : [];
+    }
+    case "real": {
+      const x = realOutcomes(r.set, attempts), part = (r.mode === "check" ? x.check : x.run)?.pieces[r.at];
       return part ? [part] : [];
     }
     case "packs": {

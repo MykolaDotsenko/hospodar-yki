@@ -256,11 +256,11 @@ export function briefOutcomes(setId: string, attempts: LearnerState["attempts"])
 
 /* ---------- an unfinished run ---------- */
 /** What stands in the open fields: the chosen option and the written things, or the reply. */
-export interface BriefInput { gist: number | null; details: string[]; reply: string }
+export interface BriefInput { gist: number | null; details: string[]; reply: string; /** The recording of this step really sounded: an answer chosen before it says nothing about that. */ heard?: true }
 export interface BriefDraft { setId: string; mode: BriefMode; reviews: number; events: BriefEvent[]; input: BriefInput; savedAt: string }
 const EVENTS = ["ANSWER", "ANSWER_AGAIN", "SKIP_AGAIN", "CONTINUE", "SUBMIT_REPLY"];
 const goodInput = (x: BriefInput | undefined): x is BriefInput => !!x && typeof x === "object" && (x.gist === null || [0, 1, 2].includes(x.gist)) && Array.isArray(x.details) && x.details.length <= 3 &&
-  x.details.every(d => typeof d === "string" && d.length <= MAX_DETAIL) && typeof x.reply === "string" && x.reply.length <= MAX_REPLY;
+  x.details.every(d => typeof d === "string" && d.length <= MAX_DETAIL) && typeof x.reply === "string" && x.reply.length <= MAX_REPLY && (x.heard === undefined || x.heard === true);
 export function replayBriefs(set: BriefSet, mode: BriefMode, events: unknown): BriefSession | null {
   if (!Array.isArray(events) || events.length > BRIEFS_IN_SET * 3 + 1) return null;
   try {
@@ -273,7 +273,7 @@ export function replayBriefs(set: BriefSet, mode: BriefMode, events: unknown): B
   } catch { return null; }
 }
 export function briefDraft(set: BriefSet, mode: BriefMode, reviews: number, events: BriefEvent[], input: BriefInput, now: Date = new Date()): BriefDraft | null {
-  const s = replayBriefs(set, mode, events), kept = { gist: input.gist, details: input.details.map(d => d.slice(0, MAX_DETAIL)), reply: input.reply.slice(0, MAX_REPLY) };
+  const s = replayBriefs(set, mode, events), kept = { gist: input.gist, details: input.details.map(d => d.slice(0, MAX_DETAIL)), reply: input.reply.slice(0, MAX_REPLY), ...(input.heard && { heard: true as const }) };
   const touched = events.length > 0 || kept.gist !== null || kept.details.some(d => d.trim());
   return !s || s.phase === "done" || !touched ? null : { setId: set.id, mode, reviews, events: events.map(e => ({ ...e })), input: kept, savedAt: now.toISOString() };
 }

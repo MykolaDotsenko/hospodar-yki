@@ -6,7 +6,7 @@ import { longTexts } from "./longTexts.ts";
 import { libraryTexts, readingItems } from "./reading.ts";
 import { showsDraft } from "./release.ts";
 import { packAbout, packSets, packsAll, packsNext } from "./severalTexts.ts";
-import { partSteps, partTarget } from "./ykiParts.ts";
+import { partSteps, partTarget, ykiPart } from "./ykiParts.ts";
 
 const both = (s: PackSet): TextPack[] => [s.pack, s.delayed_check.pack];
 const packs = packsAll.flatMap(both), texts = packs.flatMap(p => p.texts), all = texts.flatMap(t => t.questions.map(q => ({ t, q })));
@@ -80,8 +80,9 @@ describe("«Кілька текстів разом» in the app (yki-constructiv
     }
   });
 
-  it("it is the first exercise of the reading part, and comes back after a week with three other texts", () => {
-    expect(partSteps("reading")[0]!.id).toBe("packs");
+  it("it opens the clocked exercises of the reading part, after the unhurried ones, and comes back after a week with three other texts", () => {
+    expect(ykiPart("reading")!.steps.find(s => s.timed)!.id).toBe("packs");
+    expect(partSteps("reading")[0]!.id).toBe("longread");
     const set = packSets[0]!, day = new Date("2026-12-07T09:00:00"), qs = packQuestions(set.pack), answers = qs.map(q => longKey(q));
     expect(partTarget("packs", set.id)).toEqual({ view: "packs", id: set.id });
     const s = [{ type: "START" as const, minutes: 20 }, { type: "ROUND" as const, answers, unsure: [], seconds: [200, 210, 190], clock: "on" as const }, { type: "LOOK" as const, answers }, { type: "COMPARE" as const, looks: qs.map(q => q.type === "open" ? "yes" as const : null) }]

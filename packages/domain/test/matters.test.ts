@@ -87,6 +87,8 @@ describe("«Справа на 20 хвилин» (task-based, information-gap-dec
     const d = matterDraft(m, "discover", 0, events.slice(0, 4), EMPTY_MATTER_INPUT)!;
     expect(restoreMatterDraft(d, bank[1]!, state, today)).toBeNull();
     expect(restoreMatterDraft({ ...d, reviews: 1 }, m, state, today)).toBeNull();
+    expect(restoreMatterDraft({ ...d, input: { ...d.input, notes: ["18"] } }, m, state, today)?.draft.input.heard).toBeUndefined();   // a note never says that the message sounded
+    expect(restoreMatterDraft({ ...d, input: { ...d.input, heard: true } }, m, state, today)?.draft.input.heard).toBe(true);
     expect(replayMatter(m, "discover", [...events.slice(0, 2), { type: "FACTS" }])).toBeNull();
     expect(dealNode(m.talk, "a")).toBeTruthy();
   });

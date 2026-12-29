@@ -23,7 +23,7 @@ import { videoScenes } from "../content/videoScenes.ts";
 import { clinicItems } from "../content/writingClinic.ts";
 import type { LearnerRepository } from "../storage/learnerRepository.ts";
 import { baseDrafts, gameDrafts, sentenceDrafts, callDrafts, dealDrafts, matterDrafts, briefDrafts, discoveryDrafts, externalDrafts, fastDrafts, generalDrafts, inputDrafts, letterDrafts, linkDrafts, listenerDrafts, timedDrafts, longDrafts, masterclassDrafts, packDrafts, partsDrafts, pathDrafts,
-  pictureRecallDrafts, r08Drafts, readPracticeDrafts, recallDrafts, sceneDrafts, SERIES_DRAFT_ID, seriesDrafts, situationDrafts, soundDrafts, stanceDrafts, stemDrafts, taskDrafts, thoughtDrafts, toldDrafts, twiceDrafts, viewDrafts, voiceDrafts } from "../storage/practiceDrafts.ts";
+  pictureRecallDrafts, r08Drafts, readPracticeDrafts, recallDrafts, sceneDrafts, SERIES_DRAFT_ID, seriesDrafts, situationDrafts, soundDrafts, stanceDrafts, stemDrafts, taskDrafts, thoughtDrafts, realDrafts, toldDrafts, twiceDrafts, viewDrafts, voiceDrafts } from "../storage/practiceDrafts.ts";
 import type { HomeTarget } from "./HomeScreen.tsx";
 import type { PlanTarget } from "./SessionPlanPanel.tsx";
 
@@ -41,7 +41,7 @@ const external = (id: string, start: string): Found | null => { const t = outsid
 /** Every store of unfinished lessons in localStorage, with how an entry of it opens. unfinished.test.ts: none is missing. */
 export const KEPT: readonly { read: () => Record<string, { savedAt: string }>; open: (id: string) => Found | null }[] = [
   ...[{ read: readPracticeDrafts }, inputDrafts, stemDrafts, linkDrafts, partsDrafts, discoveryDrafts, briefDrafts, toldDrafts, callDrafts, dealDrafts, matterDrafts, taskDrafts, letterDrafts, generalDrafts, twiceDrafts, packDrafts, viewDrafts,
-    thoughtDrafts, fastDrafts, stanceDrafts, listenerDrafts, timedDrafts, voiceDrafts, longDrafts].map(s => ({ read: s.read, open: task })),
+    thoughtDrafts, realDrafts, fastDrafts, stanceDrafts, listenerDrafts, timedDrafts, voiceDrafts, longDrafts].map(s => ({ read: s.read, open: task })),
   { read: pathDrafts.read, open: id => uk("rules", id, id === WARM_UP_ID ? "Граматика впереміш" : id.startsWith("gs-probe-") ? "Що вже знаєш із граматики" : ruleNames.find(r => r.id === id)?.title_uk) },
   { read: sentenceDrafts.read, open: id => uk("sentences", id, sentenceSetNames.find(s => s.id === id)?.title_uk) },
   { read: gameDrafts.read, open: id => uk("games", id, gameTitle(id.replace(/-back$/, "")) ?? undefined) },

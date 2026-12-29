@@ -146,6 +146,7 @@ test("the preparation page of the reading part leads to the exercise as a level-
   await page.goto("./");
   await page.getByTestId("nav-yki").click();
   await page.getByTestId("yki-reading").click();
+  await page.getByTestId("yki-harder").locator("summary").first().click();
   await page.getByTestId("yki-step-thought").click();
   await expect(heading(page, "Прочитай і відповідай")).toBeVisible();
   await expect(page.getByTestId("yki-banner")).toBeVisible();
@@ -178,6 +179,7 @@ test("a new step starts at its heading on a phone also in a browser that does no
   await page.goto("./");
   await page.getByTestId("nav-yki").click();
   await page.getByTestId("yki-reading").click();
+  await page.getByTestId("yki-harder").locator("summary").first().click();
   await page.getByTestId("yki-step-thought").click();
   for (let i = 0; i < 5; i++) await choose(page, part.questions[i]!, i);
   expect(await page.evaluate(() => scrollY)).toBeGreaterThan(800);                                       // really low on the page

@@ -164,6 +164,7 @@ test("the preparation page of the reading part leads to the exercise as a level-
   await page.goto("./");
   await page.getByTestId("nav-yki").click();
   await page.getByTestId("yki-reading").click();
+  await page.getByTestId("yki-harder").locator("summary").first().click();
   await page.getByTestId("yki-step-views").click();
   await expect(heading(page, part.question_uk)).toBeVisible();
   await expect(page.getByTestId("yki-banner")).toBeVisible();

@@ -204,8 +204,7 @@ export function ToldRun({ set, mode, preview, onExit, exitLabel = "До спис
   const [session, setSession] = useState<ToldSession>(() => kept?.session ?? createTold(set, mode, { reviewerPreview: preview }));
   const [events, setEvents] = useState<ToldEvent[]>(() => kept?.draft.events ?? []);
   const [input, setInput] = useState<ToldInput>(() => kept ? { ...kept.draft.input, tenses: EMPTY.tenses.map((_, i) => kept.draft.input.tenses[i] ?? ""), plan: EMPTY.plan.map((_, i) => kept.draft.input.plan[i] ?? "") } : EMPTY);
-  // The story really sounded. An order kept from an earlier visit was made after listening, so it stays open.
-  const [sounded, setSounded] = useState(() => (kept?.draft.input.order.length ?? 0) > 0);
+  const sounded = input.heard === true;
   const [slowed, setSlowed] = useState(false);
   const [consent, setConsent] = useState(false);
   const [take, setTake] = useTakeUrl();
@@ -296,7 +295,7 @@ export function ToldRun({ set, mode, preview, onExit, exitLabel = "До спис
 
       {phase === "order" && (<>
         <p><Uk text={story.situation_uk} /></p>
-        <TaskAudio keep context="learn-task" src={storyAudio(story).src} label="Історія" hint="Без звуку це завдання не зробити — повернися до нього пізніше." onStarted={() => setSounded(true)} onSlower={() => setSlowed(true)} />
+        <TaskAudio keep context="learn-task" src={storyAudio(story).src} label="Історія" hint="Без звуку це завдання не зробити — повернися до нього пізніше." onStarted={() => setInput(x => ({ ...x, heard: true }))} onSlower={() => setSlowed(true)} />
         {slowed && <p className="muted" role="status">До відповіді історія звучить у звичайному темпі. Повільніше можна послухати після неї.</p>}
         <p>Історію розказано не за порядком. Натискай події так, як вони сталися: спершу найранішу. Ще одне натискання прибирає номер.</p>
         <Order story={story} order={input.order} before={null} onChange={o => setInput(x => ({ ...x, order: o }))} />

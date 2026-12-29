@@ -21,6 +21,7 @@ import wordParts from "../../../../learning/exercises/b1/grammar/word-parts-v1.j
 import collocations from "../../../../learning/exercises/b1/grammar/corpus-collocations-v1.json";
 import photoRun from "../screens/PhotoSituationRun.tsx?raw";
 import baseline from "../../../../learning/exercises/b1/diagnostics/baseline-v1.json";
+import real from "../../../../learning/exercises/b1/mixed/real-finnish-v1.json";
 import longTexts from "../../../../learning/exercises/b1/long-texts/long-texts-v1.json";
 import several from "../../../../learning/exercises/b1/exam-prep/several-texts-v1.json";
 import practiceForms from "../../../../learning/exercises/b1/exam-patterns/practice-forms-v2.json";
@@ -45,7 +46,7 @@ const keyed = (node: unknown, found: Item[] = []): Item[] => {
   return found;
 };
 const BANKS: [string, unknown][] = [
-  ["long recordings", longListening], ["course recordings", courseAudio], ["novellas", novellas], ["conversation", talks], ["fast speech", fast], ["attitude", stance], ["a writer's thought", thought], ["theme recordings", themeAudio],
+  ["long recordings", longListening], ["course recordings", courseAudio], ["novellas", novellas], ["conversation", talks], ["fast speech", fast], ["attitude", stance], ["real Finnish", real], ["a writer's thought", thought], ["theme recordings", themeAudio],
   ["filmed scenes", scenes], ["short recordings", shortRecordings], ["voice sentences", voices], ["video lessons", videos], ["reading library", library],
   ["reading pack and inference texts", [pack, inference]], ["the same in other words", paraphrase], ["masterclasses", masterclasses],
   ["practice exam", practiceForms], ...fullSets.map(([file, set]): [string, unknown] => [`full practice exam ${file.slice(-7, -5)}`, set]), ["what the examples have in common (Ukrainian)", [discovery, collocations]],

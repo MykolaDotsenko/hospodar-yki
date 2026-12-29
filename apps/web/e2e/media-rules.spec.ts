@@ -572,6 +572,39 @@ test("media rules · short recordings: quiet until started, the answers cannot b
   await expect.poll(() => rate(page)).toBe(0.5);                                                  // after the answer the speed is the learner's own
 });
 
+test("media rules · real Finnish: the recording is quiet until started, its answers cannot be handed in before it sounds; a slower speed goes back to 1× before the answer and is free after it", async ({ page }) => {
+  await page.goto("./");
+  await openTile(page, "nav-listening");
+  await page.getByRole("list", { name: "Справжня фінська" }).getByRole("button").first().click();
+  await expect(page.locator("main fieldset")).toHaveCount(2);                                           // the screen loads on demand
+  await expect(page.locator("audio")).toHaveCount(0);                                             // a text comes first
+  for (const q of await page.locator("main fieldset").all()) await q.getByRole("radio").first().check();
+  await page.getByRole("button", { name: "Перевірити", exact: true }).click();
+  // Both first options may be right by chance: then there is no second try. Wait for the step that did open before choosing.
+  const show = page.getByRole("button", { name: "Показати відповіді" }), on = page.getByRole("button", { name: /^Далі: / });
+  await expect(show.or(on)).toBeVisible();
+  if (await show.isVisible()) await show.click();
+  await on.click();
+  await expect(page.locator("audio")).toHaveCount(1);
+  await expect(page.locator("audio")).toHaveAttribute("data-media-context", "learn-task");
+  expect(await quiet(page)).toBe(true);
+  expect(await noBrowserSpeedMenu(page)).toBe(true);
+  const check = page.getByRole("button", { name: "Перевірити", exact: true });
+  await expect(check).toBeDisabled();
+  await slowDownOutsideApp(page);
+  await expect.poll(() => rate(page)).toBe(1);
+  await expect(page.locator("main")).toContainText("До відповіді запис звучить у звичайному темпі");
+  await started(page);
+  for (const q of await page.locator("main fieldset").all()) await q.getByRole("radio").first().check();
+  await check.click();
+  await expect(show.or(on)).toBeVisible();
+  if (await show.isVisible()) await show.click();
+  await expect(page.locator("audio")).toHaveAttribute("data-media-context", "learn-after");
+  expect(await quiet(page)).toBe(true);
+  await slowDownOutsideApp(page);
+  await expect.poll(() => rate(page)).toBe(0.5);
+});
+
 test("media rules · told stories: quiet until started, the order cannot be handed in before the story sounds; a slower speed goes back to 1× before the answer; one place again sounds only from the learner's button and stops by itself; with the text any speed is free", async ({ page }) => {
   await page.goto("./");
   await openTile(page, "nav-speaking");

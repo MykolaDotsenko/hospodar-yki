@@ -276,8 +276,8 @@ test("a place by exam parts (yki-constructive-alignment, UIO-01, UIO-08): the fo
   await expect(page.getByTestId("part-writing-count")).toHaveText("Ти вже пробував(ла): 0 з 8.");
   await expect(writing.getByRole("list", { name: "Письмо: наступна справа" }).getByRole("button")).toHaveCount(1);
   await expect(writing.getByRole("list", { name: "Письмо: наступна справа" }).getByRole("button")).toContainText("Autolla vai bussilla?");
-  await expect(reading.locator("details")).toHaveCount(0);                                    // three quests: no extra step
-  await expect(reading.getByRole("button")).toHaveCount(3);
+  await expect(reading.getByRole("list", { name: "Читання: наступна справа" }).getByRole("button")).toHaveCount(1);
+  await expect(reading.locator("summary")).toHaveText("Ще 3 справи у цьому розділі");        // four quests: the first one and one step to the rest
   const visibleRows = await quests.locator("button.choice:visible").count();
   expect(visibleRows).toBeLessThanOrEqual(12);                                                // was one list of 37 rows
   await expect(page.locator("main")).not.toContainText(/замкнено до|відкриється після|спершу пройди/i);   // MOT-04: no gate
@@ -302,4 +302,9 @@ test("a place by exam parts (yki-constructive-alignment, UIO-01, UIO-08): the fo
   await expect(world.locator("details")).not.toHaveAttribute("open", "");
   // No score, percentage, level or streak in the parts (MOT-06, MOT-08).
   expect(await quests.innerText()).not.toMatch(/стрік|\bXP\b|рівень \d|рейтинг|\d\s*%|бал/i);
+  // A part of three quests stands whole, with no extra step.
+  await page.goto("./");
+  await openTile(page, "place-services");
+  await expect(reading.getByRole("list", { name: "Читання: справи" }).getByRole("button")).toHaveCount(3);
+  await expect(reading.locator("details")).toHaveCount(0);
 });

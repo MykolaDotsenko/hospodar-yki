@@ -226,6 +226,7 @@ test("B2.1: the weaker answer says everything asked and still loses on reasons o
   await page.goto("./");
   await page.getByTestId("nav-yki").click();
   await page.getByTestId("yki-speaking").click();
+  await page.getByTestId("yki-harder").locator("summary").first().click();
   await page.getByTestId("yki-step-situations").click();
   await expect(heading(page, "Що просять у завданні?")).toBeVisible();                                 // the step opens its first task at once
   await openTask(page, harder.id);

@@ -169,8 +169,6 @@ export function BriefRun({ set, mode, preview, onExit, exitLabel = "До спи�
   const [session, setSession] = useState<BriefSession>(() => kept?.session ?? createBriefs(set, mode, { reviewerPreview: preview }));
   const [events, setEvents] = useState<BriefEvent[]>(() => kept?.draft.events ?? []);
   const [input, setInput] = useState<BriefInput>(() => kept ? { ...kept.draft.input, details: [0, 1, 2].map(i => kept.draft.input.details[i] ?? "") } : EMPTY);
-  // The recording that really sounded. Answers kept from an earlier visit were given after listening, so they stay open.
-  const [sounded, setSounded] = useState<number | null>(() => kept?.session.phase === "listen" && (kept.draft.input.gist !== null || kept.draft.input.details.some(Boolean)) ? briefAt(kept.session) : null);
   const [slowed, setSlowed] = useState<number | null>(null);
   const [consent, setConsent] = useState(false);
   const [take, setTake] = useTakeUrl();
@@ -182,7 +180,7 @@ export function BriefRun({ set, mode, preview, onExit, exitLabel = "До спи�
   const busy = useRef(false);
   const heading = useRef<HTMLHeadingElement>(null);
   const briefs = briefsOf(set, session.mode), check = session.mode === "check", { phase } = session, at = briefAt(session), brief = briefs[at], answer = session.answers[at];
-  const heardIt = sounded === at;
+  const heardIt = input.heard === true;
   const missed = answer && phase === "again" ? briefMissed(answer) : null;
   useLayoutEffect(() => { startStep(heading.current); }, [phase, at]);
   useEffect(() => {
@@ -267,7 +265,7 @@ export function BriefRun({ set, mode, preview, onExit, exitLabel = "До спи�
           {check && at === 0 && <p>Два нові записи. Тексти й відповіді — після останнього.</p>}
           <p><Uk text={brief.situation_uk} /></p>
           <TaskAudio keep key={brief.id} context="learn-task" src={briefAudio(brief).src} label={`Запис ${at + 1}`} hint="Без звуку це завдання не зробити — повернися до нього пізніше."
-            onStarted={() => setSounded(at)} onSlower={() => setSlowed(at)} />
+            onStarted={() => setInput(x => ({ ...x, heard: true }))} onSlower={() => setSlowed(at)} />
           {slowed === at && <p className="muted" role="status">До відповіді запис звучить у звичайному темпі. Повільніше можна послухати після неї.</p>}
           <p className="muted">Спершу прочитай питання, тоді слухай. Можна кілька разів і з паузами. Якщо чогось не вдалося почути, лиши поле порожнім.</p>
           {options(brief, null)}

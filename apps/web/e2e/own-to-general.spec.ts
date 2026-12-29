@@ -192,6 +192,7 @@ test("the preparation page of the writing part leads to the exercise and back (y
   await page.goto("./");
   await page.getByTestId("nav-yki").click();
   await page.getByTestId("yki-writing").click();
+  await page.getByTestId("yki-harder").locator("summary").first().click();
   await page.getByTestId("yki-step-general").click();
   await expect(heading(page, sets[0]!.title_uk)).toBeVisible();
   await expect(page.getByTestId("yki-banner")).toBeVisible();

@@ -107,6 +107,8 @@ const TASK_PLAYERS: { file: string; contexts: MediaContext[]; e2e: string; count
   // a whole sentence only beside its key; the word by ear of the base check at the usual speed until every answer is given
   { file: "screens/SentencesScreen.tsx", contexts: ["learn-task", "learn-after"], e2e: `${E2E} whole sentences`, count: 3 },
   { file: "screens/BriefRun.tsx", contexts: ["learn-task", "learn-after"], e2e: `${E2E} short recordings`, count: 2 },
+  // a recording of real speech between real texts: at the usual speed until its answers; whole and at any speed beside its text
+  { file: "screens/RealRun.tsx", contexts: ["learn-task", "learn-after"], e2e: `${E2E} real Finnish`, count: 2 },
   // a told story: at the usual speed until its order is answered; whole and at any speed beside its text
   { file: "screens/ToldRun.tsx", contexts: ["learn-task", "learn-after"], e2e: `${E2E} told stories`, count: 2 },
   // a possible answer to a speaking task: only after the own one, beside its text

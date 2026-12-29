@@ -26342,6 +26342,106 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-29-pochatok",
+      "checked_at": "2026-12-29",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-29",
+      "scope": [
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-29-pochatok.md",
+      "not_checked_uk": "Жодна людина цих рядків не читала. Чи зрозуміліша сторінка учням, не перевіряли.",
+      "files": [
+        "learning/plans/yki-parts-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/plans/yki-parts-v1.json",
+          "id": "yki-prep-reading"
+        },
+        {
+          "file": "learning/plans/yki-parts-v1.json",
+          "id": "yki-prep-listening"
+        },
+        {
+          "file": "learning/plans/yki-parts-v1.json",
+          "id": "yki-prep-writing"
+        },
+        {
+          "file": "learning/plans/yki-parts-v1.json",
+          "id": "yki-prep-speaking"
+        }
+      ],
+      "unchecked": []
+    },
+    {
+      "id": "2026-12-29-spravzhnia",
+      "checked_at": "2026-12-29",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-29",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-29-spravzhnia.md",
+      "not_checked_uk": "Жодна людина цих рядків не читала й записів на слух не звіряла.",
+      "files": [
+        "learning/exercises/b1/mixed/real-finnish-v1.json",
+        "learning/plans/yki-parts-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/mixed/real-finnish-v1.json",
+          "id": "rf-identity"
+        },
+        {
+          "file": "learning/exercises/b1/mixed/real-finnish-v1.json",
+          "id": "rf-housing"
+        },
+        {
+          "file": "learning/exercises/b1/mixed/real-finnish-v1.json",
+          "id": "rf-work"
+        },
+        {
+          "file": "learning/exercises/b1/mixed/real-finnish-v1.json",
+          "id": "rf-services"
+        },
+        {
+          "file": "learning/exercises/b1/mixed/real-finnish-v1.json",
+          "id": "rf-culture"
+        },
+        {
+          "file": "learning/exercises/b1/mixed/real-finnish-v1.json",
+          "id": "rf-travel"
+        },
+        {
+          "file": "learning/exercises/b1/mixed/real-finnish-v1.json",
+          "id": "rf-health"
+        },
+        {
+          "file": "learning/exercises/b1/mixed/real-finnish-v1.json",
+          "id": "rf-environment"
+        },
+        {
+          "file": "learning/exercises/b1/mixed/real-finnish-v1.json",
+          "id": "rf-society"
+        },
+        {
+          "file": "learning/plans/yki-parts-v1.json",
+          "id": "yki-prep-reading"
+        },
+        {
+          "file": "learning/plans/yki-parts-v1.json",
+          "id": "yki-prep-listening"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

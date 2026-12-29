@@ -215,12 +215,12 @@ export function toldOutcomes(setId: string, attempts: LearnerState["attempts"]):
 
 /* ---------- an unfinished run ---------- */
 /** What stands in the open fields. */
-export interface ToldInput { order: number[]; tenses: string[]; plan: string[]; told: string }
+export interface ToldInput { order: number[]; tenses: string[]; plan: string[]; told: string; /** The recording of this step really sounded: an answer chosen before it says nothing about that. */ heard?: true }
 export interface ToldDraft { setId: string; mode: ToldMode; reviews: number; events: ToldEvent[]; input: ToldInput; savedAt: string }
 const EVENTS = ["ORDER", "ORDER_AGAIN", "TENSES", "TENSES_AGAIN", "SKIP_AGAIN", "CONTINUE", "PLAN", "TELL"], LONGEST_RUN = 9;
 const texts = (x: unknown, max: number, each: number) => Array.isArray(x) && x.length <= max && x.every(v => typeof v === "string" && v.length <= each);
 const goodInput = (x: ToldInput | undefined): x is ToldInput => !!x && typeof x === "object" && Array.isArray(x.order) && x.order.length <= STORY_EVENTS && new Set(x.order).size === x.order.length &&
-  x.order.every(v => Number.isInteger(v) && v >= 0 && v < STORY_EVENTS) && texts(x.tenses, TENSES_IN_SET, MAX_FORM) && texts(x.plan, PLAN_FIELDS, MAX_PLAN) && typeof x.told === "string" && x.told.length <= MAX_TOLD;
+  x.order.every(v => Number.isInteger(v) && v >= 0 && v < STORY_EVENTS) && texts(x.tenses, TENSES_IN_SET, MAX_FORM) && texts(x.plan, PLAN_FIELDS, MAX_PLAN) && typeof x.told === "string" && x.told.length <= MAX_TOLD && (x.heard === undefined || x.heard === true);
 export function replayTold(set: ToldSet, mode: ToldMode, events: unknown): ToldSession | null {
   if (!Array.isArray(events) || events.length > LONGEST_RUN) return null;
   try {
@@ -233,7 +233,7 @@ export function replayTold(set: ToldSet, mode: ToldMode, events: unknown): ToldS
   } catch { return null; }
 }
 export function toldDraft(set: ToldSet, mode: ToldMode, reviews: number, events: ToldEvent[], input: ToldInput, now: Date = new Date()): ToldDraft | null {
-  const s = replayTold(set, mode, events), kept: ToldInput = { order: [...input.order], tenses: input.tenses.map(x => x.slice(0, MAX_FORM)), plan: input.plan.map(x => x.slice(0, MAX_PLAN)), told: input.told.slice(0, MAX_TOLD) };
+  const s = replayTold(set, mode, events), kept: ToldInput = { order: [...input.order], tenses: input.tenses.map(x => x.slice(0, MAX_FORM)), plan: input.plan.map(x => x.slice(0, MAX_PLAN)), told: input.told.slice(0, MAX_TOLD), ...(input.heard && { heard: true as const }) };
   const touched = events.length > 0 || kept.order.length > 0 || kept.told.trim() !== "";
   return !s || s.phase === "done" || !touched ? null : { setId: set.id, mode, reviews, events: events.map(e => ({ ...e })), input: kept, savedAt: now.toISOString() };
 }
@@ -244,5 +244,5 @@ export function restoreToldDraft(raw: unknown, set: ToldSet, state: Pick<Learner
   // `reviews` belongs to the run the draft was started in: a draft left behind by a run already saved is refused.
   if (!mode || d.mode !== mode || d.reviews !== (state.cards[set.id]?.reviews ?? 0)) return null;
   const session = replayTold(set, mode, d.events);
-  return session && session.phase !== "done" ? { draft: { ...d, events: d.events.map(e => ({ ...e })), input: { order: [...d.input.order], tenses: [...d.input.tenses], plan: [...d.input.plan], told: d.input.told } }, session } : null;
+  return session && session.phase !== "done" ? { draft: { ...d, events: d.events.map(e => ({ ...e })), input: { ...d.input, order: [...d.input.order], tenses: [...d.input.tenses], plan: [...d.input.plan] } }, session } : null;
 }

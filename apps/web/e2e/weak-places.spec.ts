@@ -47,11 +47,11 @@ test("the preparation goes where points were lost: the part, the reason and a ne
   await page.setViewportSize({ width: 390, height: 844 });
   await openPrep(page);
   await expect(page.getByTestId("yki-weak")).toHaveCount(0);                                  // nothing is shown before anything was seen
-  await expect(page.getByTestId("yki-go")).toHaveText("Далі: читання");
+  await expect(page.getByTestId("yki-now")).toContainText("Читання ·");
   await saveSimulation(page, "2027-01-04", COUNTS);
   await openPrep(page);
   const weak = page.getByTestId("yki-weak"), row = weak.locator("[data-weak=listening-detail]");
-  await expect(page.getByTestId("yki-go")).toHaveText("Далі: аудіювання");
+  await expect(page.getByTestId("yki-now")).toContainText("Аудіювання · слабке місце");
   await expect(page.getByTestId("yki-why")).toHaveText("Слабке місце — точні дані: коли, де, скільки (у симуляції 04.01: помилок 6 з 11).");
   await expect(weak.locator("[data-weak]")).toHaveCount(3);                                   // three at a time; the rest on the pages of the parts
   await expect(weak).toContainText("Ще 1 — на сторінках частин.");
@@ -64,8 +64,8 @@ test("the preparation goes where points were lost: the part, the reason and a ne
   await shot(page, "overview");
 
   // the page of the part: the same first step, with what helps there
-  await page.getByTestId("yki-go").click();
-  await expect(page.getByTestId("yki-part-go")).toHaveText("Далі: Коротко на слух");
+  await page.getByTestId("yki-listening").click();
+  await expect(page.getByTestId("yki-now").getByRole("heading")).toHaveText("Коротко на слух");
   await expect(page.getByTestId("yki-why")).toContainText("помилок 6 з 11");
   await expect(page.getByTestId("yki-weak")).toContainText("Перед записом подивися, що треба почути");
   await shot(page, "part");
@@ -79,13 +79,13 @@ test("the preparation goes where points were lost: the part, the reason and a ne
   await openPrep(page);
   await expect(page.getByTestId("yki-weak-rests")).toHaveText("Відпочиває: аудіювання · точні дані: коли, де, скільки — до 12.01.");
   await expect(row).toHaveCount(0);
-  await expect(page.getByTestId("yki-go")).toHaveText("Далі: читання");
+  await expect(page.getByTestId("yki-now")).toContainText("Читання ·");
   await expect(page.getByTestId("yki-why")).toContainText("питання «чому»");
   await page.clock.setFixedTime(new Date("2027-01-12T12:00:00"));
   await openPrep(page);
   await expect(row).toContainText("час перевірити");
   await expect(row).toHaveAttribute("data-state", "back");
-  await expect(page.getByTestId("yki-go")).toHaveText("Далі: аудіювання");
+  await expect(page.getByTestId("yki-now")).toContainText("Аудіювання · слабке місце");
   await saveLearning(page, [["br-services", "2027-01-12", "br run g:3/3 d:6/6 p:3/3,3/3,3/3"]]);
   await page.clock.setFixedTime(new Date("2027-01-13T12:00:00"));
   await openPrep(page);
