@@ -15169,6 +15169,10 @@
         {
           "file": "apps/web/e2e/text-check.spec.ts",
           "contains": "the breakdown comes late above the question the learner is answering: the page stays where it is and a press lands, also in a browser that does not hold the page by itself"
+        },
+        {
+          "file": "apps/web/e2e/opening.spec.ts",
+          "contains": "the letters of the first screens arrive while the app opens, so no heading changes its number of lines under the learner's finger"
         }
       ]
     },
