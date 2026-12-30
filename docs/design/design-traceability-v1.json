@@ -1273,6 +1273,10 @@
         {
           "file": "apps/web/e2e/guide.spec.ts",
           "contains": "«Моя мета» offers the guide first among the ways to choose new tasks, and choosing a skill there lets the guide go"
+        },
+        {
+          "file": "apps/web/e2e/retention-progress.spec.ts",
+          "contains": "UX-05 progress: every late part of the page comes in one go, so an opened «Докладно» never grows under the finger and «На головну» takes the first press"
         }
       ]
     },
