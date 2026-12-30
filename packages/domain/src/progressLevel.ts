@@ -159,7 +159,7 @@ export const CHECK_EVERY_DAYS = 14, CHECK_ANSWERS = 6, CHECK_TEXTS = 2;
 export const CHECK_MOST = 5;
 const sum = (ts: readonly CheckTask[]) => ts.reduce((n, t) => n + t.questions, 0);
 export interface CheckTask { id: string; skill: KeyedSkill; band: LevelBand; questions: number; /** Taken first: a recording of a real person. */ first?: boolean }
-export type CheckStatus = { state: "new"; skill: KeyedSkill } | { state: "second"; skill: KeyedSkill; last: LocalDate; opens: LocalDate } | { state: "open" } | { state: "due" | "waiting"; last: LocalDate; opens: LocalDate };
+export type CheckStatus = { state: "new"; skill: KeyedSkill; parts: 1 | 2 } | { state: "second"; skill: KeyedSkill; last: LocalDate; opens: LocalDate } | { state: "open" } | { state: "due" | "waiting"; last: LocalDate; opens: LocalDate };
 /**
  * The first check comes in two parts, one skill each, because together they take half an hour (owner decision 30.12.2026):
  * reading, then listening, on the same day or later. `left`: the skills that still have a text or recording never met; a
@@ -167,8 +167,8 @@ export type CheckStatus = { state: "new"; skill: KeyedSkill } | { state: "second
  */
 export function checkStatus(log: ProgressLog, today: LocalDate = localDate(), left: readonly KeyedSkill[] = KEYED_SKILLS): CheckStatus {
   if (log.open) return { state: "open" };
-  const last = log.checks.at(-1)?.day, part = KEYED_SKILLS.find(s => left.includes(s) && !log.checks.some(c => c[s][1] > 0));
-  if (!last) return { state: "new", skill: part ?? KEYED_SKILLS[0]! };
+  const last = log.checks.at(-1)?.day, parts = KEYED_SKILLS.filter(s => left.includes(s) && !log.checks.some(c => c[s][1] > 0)), part = parts[0];
+  if (!last) return { state: "new", skill: part ?? KEYED_SKILLS[0]!, parts: parts.length > 1 ? 2 : 1 };
   const opens = plusLocalDays(new Date(`${last}T12:00:00`), CHECK_EVERY_DAYS);
   if (part && log.checks.length === 1) return { state: "second", skill: part, last, opens };
   return { state: opens <= today ? "due" : "waiting", last, opens };

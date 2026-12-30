@@ -129,7 +129,7 @@ export function ListeningScreen({ repository, snapshot, onSaved, onHome, initial
       <small>{[what, durationUk(l.duration_seconds), countUk(l.questions.length, QUESTIONS), heardUk(l) && done].filter(Boolean).join(" · ")}</small>
     </button></li>
   );
-  const page = (about: string, children: ReactNode) => <ListPage accent="listening" title={kind.title_uk} about={<p className="muted">{about}</p>} onBack={() => nav.open("listening")}>{children}</ListPage>;
+  const page = (about: string, children: ReactNode, more?: ReactNode) => <ListPage accent="listening" title={kind.title_uk} about={<><p className="muted">{about}</p>{more}</>} onBack={() => nav.open("listening")}>{children}</ListPage>;
   if (name === "videos") return page("Говорять не з аркуша, а дехто й розмовною мовою. Дивися частинами; субтитри можна відкрити як підтримку.",
     <ul className="choices" aria-label="Відео">{videoLessons.map(l => row(l, rowLabel(l.id), "уже переглянуто"))}</ul>);
   if (name === "talks") return page("Уривки до хвилини з невеликим. Говорять швидко й розмовною мовою, тож слухай кілька разів.",
@@ -149,8 +149,11 @@ export function ListeningScreen({ repository, snapshot, onSaved, onHome, initial
         );
       })}
     </ul>);
-  return page("Більшість записів озвучив один синтетичний голос (Piper TTS); «живий голос» — казка, яку читає людина (LibriVox, суспільне надбання). Синтезовані записи не є автентичним мовленням YKI.",
-    <ul className="choices" aria-label="Аудіозаписи">{recordings.map(l => row(l, `${rowLabel(l.id)} · ${/tts/i.test(l.narrators_type) ? "синтетичний голос" : "живий голос"}`, "уже прослухано"))}</ul>);
+  return page("Майже всі озвучив синтетичний голос.",
+    <ul className="choices" aria-label="Аудіозаписи">{recordings.map(l => row(l, `${rowLabel(l.id)} · ${/tts/i.test(l.narrators_type) ? "синтетичний голос" : "живий голос"}`, "уже прослухано"))}</ul>,
+    <details className="part-rest" data-testid="voices-more"><summary><span>Докладніше про голоси</span></summary>
+      <p>Синтетичний голос один на всі ролі (Piper TTS). Так, як на YKI, він не звучить. «Живий голос» — казка, яку читає людина (LibriVox, суспільне надбання).</p>
+    </details>);
 }
 
 /** Words of an unscripted conversation as they are said: the learner recalls the written form first, then sees it (kirja-puhe). Nothing is kept. */

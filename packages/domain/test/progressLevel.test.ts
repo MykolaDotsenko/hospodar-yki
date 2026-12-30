@@ -96,13 +96,13 @@ describe("the regular check (unseen-diagnostics, GL-05)", () => {
     const both = part(one, { reading: [0, 0], listening: [8, 12] }, "2027-01-05");
     expect(checkStatus(both, "2027-01-06")).toEqual({ state: "waiting", last: "2027-01-05", opens: "2027-01-19" });
     // Nothing left to read: the first part is listening, and no part waits for reading for ever.
-    expect(checkStatus(NO_PROGRESS_LOG, "2026-12-30", ["listening"])).toEqual({ state: "new", skill: "listening" });
+    expect(checkStatus(NO_PROGRESS_LOG, "2026-12-30", ["listening"])).toEqual({ state: "new", skill: "listening", parts: 1 });
     expect(checkStatus(part(NO_PROGRESS_LOG, { reading: [0, 0], listening: [8, 12] }, "2026-12-30"), "2026-12-31", ["listening"])).toMatchObject({ state: "waiting" });
     // A second part whose recordings could not play is no reason to ask for ever.
     expect(checkStatus(part(one, { reading: [0, 0], listening: [0, 0] }, "2026-12-31"), "2027-01-02")).toMatchObject({ state: "waiting" });
   });
   it("comes back after two weeks, can be begun and left, and nothing is lost when it is late", () => {
-    expect(checkStatus(NO_PROGRESS_LOG, "2026-12-30")).toEqual({ state: "new", skill: "reading" });
+    expect(checkStatus(NO_PROGRESS_LOG, "2026-12-30")).toEqual({ state: "new", skill: "reading", parts: 2 });
     const open = openCheck(NO_PROGRESS_LOG, ["r-a"], "2026-12-30");
     expect(checkStatus(open, "2027-02-01")).toEqual({ state: "open" });
     const done = finishCheck(open, { reading: [2, 3], listening: [1, 3] }, "2026-12-30");

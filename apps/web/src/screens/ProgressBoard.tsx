@@ -77,9 +77,9 @@ export function ProgressBoard({ state, onTask, onCheck, onBase }: { state: Learn
 
     {(check.state === "open" || plan.length > 0) && (
       <section className="prep-now" aria-labelledby="check-title" data-testid="progress-check">
-        <p className="prep-now-when">{first ? `Перша перевірка, частина ${check.state === "new" ? 1 : 2} з 2: ${SKILL_UK[check.skill].toLowerCase()}` : check.state === "open" ? "Незавершена" : check.state === "due" ? "Час перевірити себе" : `Наступна ${whenUk(check.opens, today)}`}</p>
+        <p className="prep-now-when">{first ? `Перша перевірка${check.state === "new" && check.parts === 1 ? "" : `, частина ${check.state === "new" ? 1 : 2} з 2`}: ${SKILL_UK[check.skill].toLowerCase()}` : check.state === "open" ? "Незавершена" : check.state === "due" ? "Час перевірити себе" : `Наступна ${whenUk(check.opens, today)}`}</p>
         <h2 id="check-title">Перевірка прогресу</h2>
-        <p>{!first ? "Нові для тебе тексти й записи" : check.skill === "reading" ? "Нові для тебе тексти" : "Нові для тебе записи"}, без підказок. {check.state === "open" ? "Відповіді збережено, можна продовжити." : `≈${checkMinutes(plan)} хв. ${check.state === "new" ? "Друга частина — іншим разом, коли зручно." : check.state === "second" ? "Далі — раз на два тижні, обидві навички разом." : "Раз на два тижні."}`}</p>
+        <p>{!first ? "Нові для тебе тексти й записи" : check.skill === "reading" ? "Нові для тебе тексти" : "Нові для тебе записи"}, без підказок. {check.state === "open" ? "Відповіді збережено, можна продовжити." : `≈${checkMinutes(plan)} хв. ${check.state === "new" && check.parts === 2 ? "Друга частина — іншим разом, коли зручно." : check.state === "second" ? "Далі — раз на два тижні, обидві навички разом." : check.state === "new" ? "Далі — раз на два тижні." : "Раз на два тижні."}`}</p>
         <div className="actions"><button type="button" className={check.state === "waiting" ? "btn secondary" : "btn"} aria-describedby="check-title" data-testid="check-go" onClick={onCheck}>{check.state === "open" ? "Продовжити" : check.state === "waiting" ? "Перевірити раніше" : check.state === "second" ? "Почати другу частину" : "Перевірити себе"}</button></div>
       </section>
     )}
