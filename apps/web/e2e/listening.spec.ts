@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page, openTile } from "./fixtures";
+import { expect, test, type Page, goOn, openList, openTile } from "./fixtures";
 import { readFileSync } from "node:fs";
 import { charsPerLine, allQuests, throughSecondListen } from "./helpers.ts";
 
@@ -8,7 +8,7 @@ const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags([
 const startedPlaying = (page: Page) => page.locator("audio").evaluate(a => a.dispatchEvent(new Event("playing")));
 async function open(page: Page) {
   await page.goto("./");
-  await openTile(page, "nav-listening");
+  await openTile(page, "nav-listening"); await openList(page, "recordings");
   await page.getByRole("list", { name: "Аудіозаписи" }).getByRole("button", { name: /Kun verkkokaupan tilaus meni pieleen/ }).click();
   await page.getByRole("button", { name: "Пропустити й слухати" }).click();
 }
@@ -76,7 +76,7 @@ test("a recording listened to again is practice: no second «Правильно�
   expect(first).not.toBeNull();
 
   await page.goto("./");
-  await openTile(page, "nav-listening");
+  await openTile(page, "nav-listening"); await openList(page, "recordings");
   await page.getByRole("list", { name: "Аудіозаписи" }).getByRole("button", { name: /Kun verkkokaupan tilaus meni pieleen/ }).click();
   await page.getByRole("button", { name: "Пропустити й слухати" }).click();
   await startedPlaying(page);
@@ -124,7 +124,7 @@ test("mediation after listening: explain what you heard to a friend without Finn
 test("the fairy tale read by a person: its text comes after the answers as whole paragraphs, without the marks of its plain-text edition, with explained words", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("./");
-  await openTile(page, "nav-listening");
+  await openTile(page, "nav-listening"); await openList(page, "recordings");
   await page.getByRole("button", { name: /Todellinen prinsessa/ }).click();
   await page.getByRole("button", { name: "Пропустити й слухати" }).click();
   await startedPlaying(page);
@@ -183,6 +183,7 @@ test("glosses in a listening transcript: none before the own answers, not even i
   // The transcript as support before the answers carries no glosses: the words come only after the own answers.
   await page.goto("./");
   await openTile(page, "nav-listening");
+  await openList(page, "recordings");
   await page.getByRole("list", { name: "Аудіозаписи" }).getByRole("button", { name: /Muuttunut bussireitti/ }).click();
   await page.getByRole("button", { name: "Пропустити й слухати" }).click();
   await page.getByRole("button", { name: "Показати текст (підтримка)" }).click();
@@ -278,6 +279,7 @@ test("saved theme recording (CURATED-09): a place's notice is a listening lesson
 test("evidence-guided-listening: only in the review after the answers, the transcript marks where each answer is said and a button replays from about that place", async ({ page }) => {
   await page.goto("./");
   await openTile(page, "nav-listening");
+  await openList(page, "recordings");
   await page.getByRole("list", { name: "Аудіозаписи" }).getByRole("button", { name: /Digituki kirjastossa/ }).click();
   await page.getByRole("button", { name: "Пропустити й слухати" }).click();
   await startedPlaying(page);
@@ -323,7 +325,7 @@ test("where it is said, theme recordings: after the answers both questions of a 
   const startOf = (sentence: string) => measured.find(s => s[0] === script.indexOf(sentence))![1];
   const expected = [startOf("Muutin tänne kesällä"), startOf("Kurssin jälkeen meillä")].map(t => Math.floor(t) - 1);
   await page.goto("./");
-  await openTile(page, "nav-listening");
+  await openTile(page, "nav-listening"); await openList(page, "recordings");
   await page.getByRole("button", { name: /Ensimmäinen päivä kurssilla/ }).first().click();
   await page.getByRole("button", { name: "Пропустити й слухати" }).click();
   await startedPlaying(page);
@@ -357,7 +359,7 @@ test("where it is said, theme recordings: after the answers both questions of a 
 
 test("listening list: a clip length a learner can picture («24 с», «2 хв 24 с»), never a decimal minute; the noun agrees with the number", async ({ page }) => {
   await page.goto("./");
-  await openTile(page, "nav-listening");
+  await openTile(page, "nav-listening"); await openList(page, "recordings");
   const list = page.getByRole("list").filter({ has: page.getByRole("button", { name: /Kun verkkokaupan tilaus meni pieleen/ }) }).first();
   await expect(list.locator("small").nth(5)).toBeVisible();                                     // the list has come: the page loads it when it is opened
   const rows = await list.locator("small").allInnerTexts();
@@ -410,6 +412,7 @@ test("listening in parts (UIO-02): chosen before the first answer; the recording
   const [end1, end2, end3] = busPartEnds();
   await page.goto("./");
   await openTile(page, "nav-listening");
+  await openList(page, "recordings");
   await page.getByRole("list", { name: "Аудіозаписи" }).getByRole("button", { name: /Muuttunut bussireitti/ }).click();
   await page.getByRole("button", { name: "Пропустити й слухати" }).click();
   const mode = page.getByTestId("listen-mode");
@@ -446,7 +449,7 @@ test("listening in parts (UIO-02): chosen before the first answer; the recording
 
   // A reload keeps the place: part 2, one answer given, nothing asked before its part.
   await page.reload();
-  await openTile(page, "nav-listening");
+  await openTile(page, "nav-listening"); await goOn(page);
   await expect(page.getByText("Незавершене аудіювання відновлено з цього пристрою.")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Слухай: частина 2 з 4" })).toBeVisible();
   const ends = [end2!, end3!];
@@ -479,6 +482,7 @@ test("listening in parts: a real playback stops by itself in the pause after the
   const [end1] = busPartEnds();
   await page.goto("./");
   await openTile(page, "nav-listening");
+  await openList(page, "recordings");
   await page.getByRole("list", { name: "Аудіозаписи" }).getByRole("button", { name: /Muuttunut bussireitti/ }).click();
   await page.getByRole("button", { name: "Пропустити й слухати" }).click();
   await page.getByTestId("listen-mode").getByRole("button", { name: /^Частинами/ }).click();
@@ -538,7 +542,7 @@ test("a missed answer sends the ear back to its place first (IV-04, prompted-sel
   await page.getByRole("button", { name: "Зберегти та вийти" }).click();
   await expect(page.getByRole("heading", { name: "Що сьогодні робимо?" })).toBeVisible();
   await page.reload();
-  await openTile(page, "nav-listening");
+  await openTile(page, "nav-listening"); await goOn(page);
   await expect(heading).toHaveText(`Послухай ще раз: питання ${asked}`);
   await expect(page.locator('input[name="lq2"]').first()).toBeChecked();
   await step.getByRole("button", { name: "Відповісти ще раз" }).click();

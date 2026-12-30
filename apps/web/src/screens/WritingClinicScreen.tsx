@@ -2,10 +2,6 @@ import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "re
 import { addDiagnostic, clinicEvidence, clinicReducer, clinicView, startClinic, ClinicError, CLINIC_MAX_CHARS, CLINIC_PLAN_FRAME_UK, CLINIC_PLAN_MAX_CHARS,
   clinicTaskKind, placeOfTheme, type ClinicEvent, type ClinicItem, type ClinicSession, type ClinicTaskKind, type LearnerState, knownTaskIds, localDate, workshopStatus } from "@hospodar/domain";
 import { clinicItems, contentFirstHint, FOCUS_UK, writingCriteria } from "../content/writingClinic.ts";
-import { linkNext } from "../content/linkIdeas.ts";
-import { writingTaskNext, writingTasks } from "../content/examTasks.ts";
-import { letterNext, letterSets } from "../content/letterPhrases.ts";
-import { generalNext, generalSets } from "../content/ownToGeneral.ts";
 import { places } from "../content/places.ts";
 import { FAMILIES, familyInfo, workshopItems } from "../content/workshop.ts";
 import { clinicPayload, validClinicDraft } from "../storage/clinicDraft.ts";
@@ -18,7 +14,7 @@ import { TrustNote } from "../ui/TrustNote.tsx";
 import { StepUp } from "./StepUp.tsx";
 import { PeerFeedback, PeerShare } from "./PeerReview.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
-import { debouncedSave } from "../ui/leaveFlush.ts";
+import { debouncedSave, savesSettled } from "../ui/leaveFlush.ts";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 import { DiscardDraft } from "../ui/DiscardDraft.tsx";
 import { SpokenForms } from "../ui/SpokenForms.tsx";
@@ -30,19 +26,19 @@ import { countUk } from "../ui/formatUk.ts";
 import { startStep } from "../ui/stepStart.ts";
 import { TaskKind } from "../ui/TaskKind.tsx";
 import { levelOf } from "../content/taskLabels.ts";
-import { timedNext, timedTexts } from "../content/timedTraining.ts";
+import { byLevel, clinicOf, listOf, themeOf } from "../content/skillKinds.ts";
+import { ListPage } from "../ui/ListPage.tsx";
+import { SkillPage, type SkillNav } from "../ui/SkillPage.tsx";
 
 type Snap = { state: LearnerState; revision: number };
 type Loaded = { kind: "loading" } | { kind: "ready"; draft: ClinicDraftRow | null; blocked: string | null };
 /** The three kinds of text of the YKI writing part, in exam order; each list row names its life place. */
-const KINDS: { kind: ClinicTaskKind; title: string; note: string }[] = [
-  { kind: "message", title: "Особисте повідомлення", note: "Другові чи знайомому: запросити, подякувати, попросити, розповісти." },
-  { kind: "formal", title: "Офіційне повідомлення", note: "Установі, орендодавцю, роботодавцю, вчителеві: запит, прохання, скарга." },
-  { kind: "opinion", title: "Думка з аргументами", note: "Власна позиція, дві причини й інший бік питання." },
+const KINDS: { kind: ClinicTaskKind; title: string }[] = [
+  { kind: "message", title: "Особисте повідомлення" }, { kind: "formal", title: "Офіційне повідомлення" }, { kind: "opinion", title: "Думка з аргументами" },
 ];
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 
-export function WritingClinicScreen({ repository, snapshot, onSaved, onHome, initialId, back, onPractice, onLink, onTask, onPhrases, onGeneral, onTimed }: {
+export function WritingClinicScreen({ repository, snapshot, onSaved, onHome, initialId, back, onPractice, onLink, nav }: {
   repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onHome: () => void; initialId?: string | null;
   /** Opened as a step of a place's «Ціла справа»: leaving the task (done, save and exit, discard) returns to that place. */
   back?: { label: string; go: () => void };
@@ -50,36 +46,31 @@ export function WritingClinicScreen({ repository, snapshot, onSaved, onHome, ini
   onPractice?: (taskId: string) => void;
   /** Opens the next set of «Зв'язати думки»: joining sentences before a whole text. */
   onLink?: (setId: string) => void;
-  /** «Від завдання до тексту»: one set, or (null) their list. */
-  onTask?: (setId: string | null) => void;
-  /** One text with a practice clock («На час»). */
-  onTimed?: (setId: string | null) => void;
-  /** «Фрази для листа»: one set, or (null) their list. */
-  onPhrases?: (setId: string | null) => void;
-  /** «Від свого до загального»: one set, or (null) their list. */
-  onGeneral?: (setId: string | null) => void;
+  nav: SkillNav;
 }) {
   const [selected, setSelected] = useState<ClinicItem | null>(() => clinicItems.find(i => i.id === initialId) ?? null);
   const [loaded, setLoaded] = useState<Loaded>({ kind: "loading" });
   const [loadError, setLoadError] = useState<string | null>(null);
   const [discarding, setDiscarding] = useState(false);
-  const openDraft = loaded.kind === "ready" && !loaded.blocked ? loaded.draft : null;
+  // The page of the skill offers the unfinished task and keeps the rest open; a task or a list goes straight on with it.
+  const goesOn = initialId != null;
+  const openDraft = loaded.kind === "ready" && !loaded.blocked && goesOn ? loaded.draft : null;
   const shownId = clinicItems.find(i => i.id === openDraft?.session.itemId)?.id ?? selected?.id;
   useSubScreen(loaded.kind === "loading" ? null : loaded.blocked ? "blocked" : shownId ? `task:${shownId}` : "list");   // the list returns to the row of the task just left
   useEffect(() => {
     let alive = true;
-    void repository.readClinicDraft().then(row => {
+    void savesSettled().then(() => repository.readClinicDraft()).then(row => {
       if (!alive) return;
       const item = clinicItems.find(i => i.id === row?.session?.itemId);
       const blocked = row && (!item || !validClinicDraft({
         session: row.session, input: row.input, contentFingerprint: row.contentFingerprint,
       }, item) || row.learnerRevision !== snapshot.revision)
         ? "Незавершений текст або навчальний прогрес змінився. Чернетку не відкрито, щоб не показати зразок завчасно й не втратити твої відповіді." : null;
-      if (row && !blocked && item) setSelected(item); // Keep the active screen mounted after the final checkpoint is atomically removed.
+      if (row && !blocked && item && goesOn) setSelected(item); // Keep the active screen mounted after the final checkpoint is atomically removed.
       setLoaded({ kind: "ready", draft: row, blocked });
     }).catch(e => { if (alive) { setLoadError(code(e)); setLoaded({ kind: "ready", draft: null, blocked: "Не вдалося прочитати чернетку. Нічого не перезаписано." }); } });
     return () => { alive = false; };
-  }, [repository, snapshot.revision]);
+  }, [repository, snapshot.revision, goesOn]);
 
   async function discardBlocked() {
     if (loaded.kind !== "ready" || !loaded.draft || discarding) return;
@@ -107,86 +98,27 @@ export function WritingClinicScreen({ repository, snapshot, onSaved, onHome, ini
     </section>
   );
 
-  const resume = loaded.draft ? clinicItems.find(i => i.id === loaded.draft?.session.itemId) ?? null : null;
+  const waiting = loaded.draft ? clinicItems.find(i => i.id === loaded.draft?.session.itemId) ?? null : null, resume = goesOn ? waiting : null;
   const item = resume ?? selected;
   const clear = () => { setSelected(null); setLoaded({ kind: "ready", draft: null, blocked: null }); };
   if (item) return <Clinic key={item.id} item={item} repository={repository} snapshot={snapshot} onSaved={onSaved}
     initialDraft={resume ? loaded.draft : null} onExit={back?.go ?? clear} onHome={back?.go ?? onHome} exitLabel={back?.label} onPractice={onPractice} onLink={onLink} />;
-  const done = knownTaskIds(snapshot.state), link = onLink ? linkNext(snapshot.state) : null, asked = onTask ? writingTaskNext(snapshot.state) : null, phrases = onPhrases ? letterNext(snapshot.state) : null, general = onGeneral ? generalNext(snapshot.state) : null, quick = onTimed ? timedNext("writing", snapshot.state) : null;
+  const list = listOf(initialId), k = KINDS.find(x => x.kind === list);
+  if (!k) return <SkillPage strand="writing" state={snapshot.state} nav={nav} unfinished={waiting && { view: "writing", id: waiting.id, title: waiting.title_fi }} />;
+  const done = knownTaskIds(snapshot.state), of = byLevel(clinicOf(k.kind));
   return (
-    <section className="panel" data-accent="writing" aria-labelledby="wc-title">
-      <Eyebrow accent="writing">Навчання · письмо</Eyebrow>
-      <h1 id="wc-title">Майстерня письма</h1>
-      <p>Спершу пишеш сам(а), потім шукаєш проблеми в слабкій чернетці, бачиш зразок, переписуєш свій текст і пишеш новий — уже без зразка.</p>
-      <TrustNote many of={clinicItems}>Письмо автоматично не оцінюється.</TrustNote>
-      {link && <ul className="choices" aria-label="Перед текстом"><li><button type="button" className="choice" data-opens={`link:${link.set.id}`} onClick={() => onLink!(link.set.id)}>
-        <span>Перед текстом: {link.set.title_uk}</span>
-        <small>{link.due ? "перевірка сьогодні: три нові пари" : "як зв'язати дві думки в одне речення · зв'язність є серед критеріїв письма YKI"}</small>
-      </button></li></ul>}
-      {onTask && <>
-        <h2>Від завдання до тексту</h2>
-        <ul className="choices" aria-label="Від завдання до тексту">
-          {asked && <li><button type="button" className="choice" data-opens={`tasktext:${asked.set.id}`} onClick={() => onTask(asked.set.id)}>
-            <span>{asked.set.title_uk}</span><small>{asked.set.level} · {asked.due ? "сьогодні: нове завдання" : "знайди все, що просять, напиши й покажи це у своєму тексті"}</small>
-          </button></li>}
-          <li><button type="button" className="choice" data-opens="tasktext:all" onClick={() => onTask(null)}>
-            <span>Усі завдання</span><small>{countUk(2 * writingTasks.length, ["завдання", "завдання", "завдань"])}: лист, повідомлення, офіційний лист, думка</small>
+    <ListPage accent="writing" title={k.title} onBack={() => nav.open("writing")} about={<>
+      <p className="muted">Спершу пишеш сам(а), потім шукаєш слабкі місця в чужій чернетці, бачиш зразок і переписуєш свій текст.</p>
+      <TrustNote many of={of}>Письмо автоматично не оцінюється.</TrustNote></>}>
+      <ul className="choices" aria-label={k.title}>
+        {of.map(i => { const place = places.find(p => p.id === themeOf(i)); return (
+          <li key={i.id}><button type="button" className="choice" data-opens={`task:${i.id}`} onClick={() => setSelected(i)}>
+            <span lang="fi">{i.title_fi}</span>
+            <small>{levelOf(i.id)} · {place ? `${place.title_uk} · ` : ""}{done.has(i.id + "-transfer") ? "уже пройдено" : "ще не пройдено"}</small>
           </button></li>
-        </ul>
-      </>}
-      {onTimed && <>
-        <h2>На час</h2>
-        <ul className="choices" aria-label="На час">
-          {quick && <li><button type="button" className="choice" data-opens={`timed:${quick.set.id}`} onClick={() => onTimed(quick.set.id)}>
-            <span>{quick.set.title_uk}</span><small>{quick.set.level} · {quick.due ? "сьогодні: нове завдання" : "один текст за відведений час, потім доповнити без відліку"}</small>
-          </button></li>}
-          <li><button type="button" className="choice" data-opens="timed:all" onClick={() => onTimed(null)}>
-            <span>Усі тренування</span><small>{countUk(timedTexts.length, ["тренування", "тренування", "тренувань"])} з годинником, до 20 хвилин; відлік можна не вмикати</small>
-          </button></li>
-        </ul>
-      </>}
-      {onPhrases && <>
-        <h2>Фрази для листа</h2>
-        <ul className="choices" aria-label="Фрази для листа">
-          {phrases && <li><button type="button" className="choice" data-opens={`letter:${phrases.set.id}`} onClick={() => onPhrases(phrases.set.id)}>
-            <span>{phrases.set.title_uk}</span><small>{phrases.set.level} · {phrases.due ? "сьогодні: фрази з пам'яті й новий лист" : "та сама думка двом різним читачам: фрази з пам'яті, потім свій лист"}</small>
-          </button></li>}
-          <li><button type="button" className="choice" data-opens="letter:all" onClick={() => onPhrases(null)}>
-            <span>Усі набори</span><small>{countUk(letterSets.length, ["набір", "набори", "наборів"])} по шість фраз: від «привіт» до «підсумовуючи»</small>
-          </button></li>
-        </ul>
-      </>}
-      {onGeneral && <>
-        <h2>Від свого до загального</h2>
-        <ul className="choices" aria-label="Від свого до загального">
-          {general && <li><button type="button" className="choice" data-opens={`general:${general.set.id}`} onClick={() => onGeneral(general.set.id)}>
-            <span>{general.set.title_uk}</span><small>{general.set.level} · {general.due ? "сьогодні: нові речення й нове питання" : "розгорни свою думку: не лише про себе, інший бік, власний приклад"}</small>
-          </button></li>}
-          <li><button type="button" className="choice" data-opens="general:all" onClick={() => onGeneral(null)}>
-            <span>Усі набори</span><small>{countUk(generalSets.length, ["набір", "набори", "наборів"])}: можна, треба, так заведено, багато хто, можна було б та інші</small>
-          </button></li>
-        </ul>
-      </>}
-      {KINDS.map(k => {
-        // Within a kind the rows follow the order of the life places, so the same place is found in the same spot of each group.
-        const placeOrder = (i: ClinicItem) => { const n = places.findIndex(p => p.id === placeOfTheme(i.topic)); return n < 0 ? places.length : n; };
-        const of = clinicItems.filter(i => clinicTaskKind(i) === k.kind).sort((a, b) => placeOrder(a) - placeOrder(b));
-        return of.length === 0 ? null : (
-        <div key={k.kind}>
-          <h2 id={`wc-${k.kind}`}>{k.title}</h2>
-          <p className="muted">{k.note} Пройдено {of.filter(i => done.has(i.id + "-transfer")).length} з {of.length}.</p>
-          <ul className="choices" aria-labelledby={`wc-${k.kind}`}>
-            {of.map(i => { const place = places.find(p => p.id === placeOfTheme(i.topic)); return (
-              <li key={i.id}><button type="button" className="choice" data-opens={`task:${i.id}`} onClick={() => setSelected(i)}>
-                <span lang="fi">{i.title_fi}</span>
-                <small>{levelOf(i.id)} · {place ? `${place.title_uk} · ` : ""}{done.has(i.id + "-transfer") ? "уже пройдено" : "ще не пройдено"}</small>
-              </button></li>
-            ); })}
-          </ul>
-        </div>
-      ); })}
-      <div className="actions"><button type="button" className="btn secondary" onClick={onHome}>На головну</button></div>
-    </section>
+        ); })}
+      </ul>
+    </ListPage>
   );
 }
 
@@ -244,7 +176,7 @@ function Clinic({ item, repository, snapshot, initialDraft, onSaved, onExit, onH
     const id = generation.current;
     return debouncedSave(() => {      // at the end of the pause, or at once when the learner leaves
       if (id !== generation.current) return;
-      void checkpoint(latest.current, inputRef.current).catch(e => {
+      return checkpoint(latest.current, inputRef.current).catch(e => {
         setStatus("error"); setError("Автозбереження не підтверджене (" + code(e) + "). " + writeFailureAdvice(e));
       });
     });

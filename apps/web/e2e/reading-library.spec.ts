@@ -79,10 +79,10 @@ test("reading library: one of three texts at the suggested level, own gist then 
   // Six days later: no weekly return yet. Seven days later: Home names it, and a new notice comes first.
   await page.clock.setFixedTime(new Date("2026-12-07T09:00:00"));
   await page.goto("./");
-  await tileSilentOn(page, "nav-library", "того ж типу");
+  await tileSilentOn(page, "nav-library", "на сьогодні");
   await page.clock.setFixedTime(new Date("2026-12-08T09:00:00"));
   await page.goto("./");
-  await tileSays(page, "nav-library", "новий текст того ж типу, що тиждень тому");
+  await tileSays(page, "nav-library", "на сьогодні: 1");
   await openTile(page, "nav-library");
   await expect(choice(page).first()).toContainText(nextNotice.title_fi);
   await expect(choice(page).first()).toContainText("тиждень тому ти читав(ла) такий самий тип тексту");

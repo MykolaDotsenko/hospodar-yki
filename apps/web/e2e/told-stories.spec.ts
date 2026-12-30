@@ -147,6 +147,8 @@ test("told stories: seven days later a new own story first, then three new sente
   await expect(page.locator("li button", { hasText: "Розкажи, як було" })).toContainText("сьогодні — нова історія");
   await page.goto("./");
   await openTile(page, "nav-speaking");
+  await expect(page.getByTestId("nav-told")).toContainText("на сьогодні: 1");
+  await page.getByTestId("nav-told").click();
   await expect(row(page)).toContainText("сьогодні: твоя нова історія");
   await row(page).click();
   await expect(heading(page, "Твоя нова історія")).toBeFocused();

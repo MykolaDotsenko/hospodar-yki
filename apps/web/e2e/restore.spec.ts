@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page, openTile, tileSays, tileSilentOn } from "./fixtures";
+import { expect, test, type Page, openList, openTile, tileSays, tileSilentOn } from "./fixtures";
 import { openLearn } from "./helpers.ts";
 
 /** User-level recovery of a NEW Web export, never a legacy V1 file. */
@@ -126,7 +126,7 @@ test("a second tab wins the race: restore is refused without overwriting its fir
 
 test("PSY-07 a text done long ago stays «уже прочитано» once its answers left the recent history (archive), and its repeat is still a repeat; Home says «ще раз» only after a finished diagnostic", async ({ page }) => {
   await page.goto("./");
-  await openTile(page, "nav-reading");
+  await openTile(page, "nav-reading"); await openList(page, "texts");
   await page.getByRole("button", { name: /^Kirjaston kielikahvila/ }).click();
   await page.getByLabel("Vapaa-ajasta ja ystävistä").check();
   await page.getByRole("button", { name: "Відповісти" }).click();
@@ -157,7 +157,7 @@ test("PSY-07 a text done long ago stays «уже прочитано» once its a
   await expect(page.getByText(/Навчання відновлено та перечитано зі сховища/)).toBeVisible();
 
   await page.goto("./");
-  await openTile(page, "nav-reading");
+  await openTile(page, "nav-reading"); await openList(page, "texts");
   const row = page.getByRole("button", { name: /^Kirjaston kielikahvila/ });
   await expect(row).toContainText("уже прочитано");
   await row.click();
@@ -166,7 +166,7 @@ test("PSY-07 a text done long ago stays «уже прочитано» once its a
 
 test("MOT-04 progress counts every known answer: after the answers left the recent history (archive), the skill lines and the YKI map keep their totals, a skill trained before is never «ще не тренувалося», and Home never calls it untried", async ({ page }) => {
   await page.goto("./");
-  await openTile(page, "nav-reading");
+  await openTile(page, "nav-reading"); await openList(page, "texts");
   await page.getByRole("button", { name: /^Kirjaston kielikahvila/ }).click();
   await page.getByLabel("Vapaa-ajasta ja ystävistä").check();
   await page.getByRole("button", { name: "Відповісти" }).click();

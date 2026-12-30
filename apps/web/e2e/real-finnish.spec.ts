@@ -20,7 +20,7 @@ const words = (text: string) => text.split(/\s+/).slice(0, 6).join(" ");
 
 async function openTheme(page: Page) {
   await openTile(page, "nav-reading");
-  await page.getByRole("list", { name: "Справжня фінська" }).getByRole("button", { name: /Усі теми/ }).click();
+  await page.locator('[data-opens="real:all"]').click();
   await expect(heading(page, "Справжня фінська")).toBeVisible();
   await row(page).click();
 }
@@ -46,7 +46,7 @@ test("real Finnish: a miss is sent to its own place and asked once more, only th
   await press(page, "Перевірити");
 
   await expect(heading(page, "Подивись на це місце ще раз")).toBeFocused();
-  await expect(page.getByRole("group")).toHaveCount(1);                                             // what was right is not asked again
+  await expect(page.locator("main").getByRole("group")).toHaveCount(1);                                             // what was right is not asked again
   await expect(page.getByRole("radio")).toHaveCount(2);                                             // the refused answer is gone
   await expect(page.locator("mark")).toHaveText(text.questions[0].evidence_fi);
   await expect(main(page)).not.toContainText(text.questions[0].why_uk.slice(0, 40));

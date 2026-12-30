@@ -1,10 +1,10 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page, openTile } from "./fixtures";
+import { expect, test, type Page, goOn, openList, openTile } from "./fixtures";
 import { throughSecondListen } from "./helpers.ts";
 
 const PREDICTION = "Luulen, että puhutaan vesikatkosta ja korjaustöistä.";
 async function choose(page: Page) {
-  await openTile(page, "nav-listening");
+  await openTile(page, "nav-listening"); await openList(page, "recordings");
   await page.getByRole("list", { name: "Аудіозаписи" }).getByRole("button", { name: /Kun verkkokaupan tilaus meni pieleen/ }).click();
 }
 async function start(page: Page) {
@@ -15,7 +15,7 @@ async function resume(page: Page) {
   // Only reload after the save-and-exit receipt, never race an in-flight IndexedDB transaction.
   await expect(page.getByRole("heading", { name: "Що сьогодні робимо?" })).toBeVisible();
   await page.reload();
-  await openTile(page, "nav-listening");
+  await openTile(page, "nav-listening"); await goOn(page);
 }
 async function answerAll(page: Page) {
   for (let i = 0; i < 4; i++) {
@@ -72,7 +72,7 @@ test("LEARN Listening: exact prediction survives reload; no first answer or key 
   await expect(page.getByText(/Самостійні відповіді записано окремо/)).toBeVisible();
   await page.reload();
   await openTile(page, "nav-listening");
-  await expect(page.getByRole("heading", { name: "Обери запис" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: /^Аудіювання/ })).toBeVisible();
 });
 
 test("LEARN Listening: persisted transcript support stays ungraded after reload and finish", async ({ page }) => {
@@ -89,7 +89,7 @@ test("LEARN Listening: persisted transcript support stays ungraded after reload 
   await page.getByRole("button", { name: "Зберегти результат" }).click();
   await expect(page.getByText(/збережено без оцінки/)).toBeVisible();
   await page.getByRole("button", { name: "До списку записів" }).click();
-  await page.getByRole("button", { name: "На головну" }).click();
+  await page.locator("header .brand").click();
   await page.getByRole("button", { name: "Мій прогрес" }).click();
   await expect(page.getByTestId("skill-totals").locator("> li", { hasText: "Аудіювання" })).toContainText("0 з 0 перевірених відповідей правильні; 4 без оцінки");
 });
@@ -114,10 +114,10 @@ test("LEARN Listening: stale second tab never advances the checkpoint or discard
   await start(page);
   await page.getByRole("button", { name: "Пропустити й слухати" }).click();
   await page.getByRole("button", { name: "Зберегти та вийти" }).click();
-  await openTile(page, "nav-listening");
+  await openTile(page, "nav-listening"); await goOn(page);
   const stale = await context.newPage();
   await stale.goto("./");
-  await openTile(stale, "nav-listening");
+  await openTile(stale, "nav-listening"); await goOn(stale);
   await expect(stale.getByRole("heading", { name: "Слухай" })).toBeVisible();
   await page.getByRole("button", { name: "Показати текст (підтримка)" }).click();
   await expect(page.locator(".transcript")).toBeVisible();
@@ -125,7 +125,7 @@ test("LEARN Listening: stale second tab never advances the checkpoint or discard
   await expect(stale.getByRole("alert")).toContainText("REVISION_CONFLICT");
   await expect(stale.locator(".transcript")).toHaveCount(0);
   await stale.reload();
-  await openTile(stale, "nav-listening");
+  await openTile(stale, "nav-listening"); await goOn(stale);
   await expect(stale.locator(".transcript")).toBeVisible();
 });
 
@@ -142,5 +142,5 @@ test("LEARN Listening: data inventory and typed LEARN erase account for paused a
   await expect(page.getByText(/Прогрес навчання видалено й перевірено/)).toBeVisible();
   await page.reload();
   await openTile(page, "nav-listening");
-  await expect(page.getByRole("heading", { name: "Обери запис" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: /^Аудіювання/ })).toBeVisible();
 });

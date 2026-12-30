@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, openTile, test, type Page } from "./fixtures";
+import { expect, openList, openTile, test, type Page } from "./fixtures";
 
 /**
  * «Розбір тексту» as a whole: a text with many kinds of mistakes, narrow screen, no network
@@ -11,7 +11,7 @@ const DRAFT = "Hei! Minä asun Turku kaksi vuotta. Minulla ei ole aika. Haluan o
 
 async function draft(page: Page, text: string) {
   await page.goto("./");
-  await openTile(page, "nav-writing");
+  await openTile(page, "nav-writing"); await openList(page, "formal");
   await page.getByRole("button", { name: /Kosteusvaurio epäilyttää/ }).click();
   await page.getByLabel(/Твій текст фінською/).fill(text);
   await page.getByRole("button", { name: "Готово — перевірити себе" }).click();
@@ -38,7 +38,7 @@ test("a draft with many places: five at once, the rest one tap away; every place
 
 test("the breakdown works without a network and sends nothing anywhere", async ({ page, context }) => {
   await page.goto("./");
-  await openTile(page, "nav-writing");
+  await openTile(page, "nav-writing"); await openList(page, "formal");
   await page.getByRole("button", { name: /Kosteusvaurio epäilyttää/ }).click();
   await page.getByLabel(/Твій текст фінською/).fill(DRAFT);
   await page.getByRole("button", { name: "Готово — перевірити себе" }).click();

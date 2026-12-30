@@ -11,7 +11,7 @@ import { Eyebrow, ThresholdRoute } from "../ui/MissionChrome.tsx";
 import { Icon } from "../ui/icons.tsx";
 import { PhotoFigure } from "../ui/PhotoFigure.tsx";
 import { TrustNote } from "../ui/TrustNote.tsx";
-import { debouncedSave } from "../ui/leaveFlush.ts";
+import { debouncedSave, savesSettled } from "../ui/leaveFlush.ts";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 import { CreditLine } from "../ui/CreditLine.tsx";
 import { TaskAudio } from "../ui/TaskAudio.tsx";
@@ -57,7 +57,7 @@ export function PictureMissionScreen({ repository, snapshot, onSaved, onHome, in
     : shownId ? `mission:${shownId}` : "list");
   useEffect(() => {
     let active = true;
-    void repository.readPictureDraft().then(row => {
+    void savesSettled().then(() => repository.readPictureDraft()).then(row => {
       if (!active) return;
       const mission = pictureMissions.find(x => x.lesson.lesson_id === row?.session?.lessonId);
       const blocked = row && (!mission || !validPictureDraft({
@@ -247,7 +247,7 @@ function PictureMission({ m, repository, snapshot, initialDraft, onSaved, onExit
     const current = generation.current;
     return debouncedSave(() => {      // at the end of the pause, or at once when the learner leaves
       if (current !== generation.current) return;
-      void checkpoint(latest.current, inputRef.current).catch(e => {
+      return checkpoint(latest.current, inputRef.current).catch(e => {
         setStatus("error");
         setError("Автозбереження не підтверджене (" + code(e) + "). " + writeFailureAdvice(e));
       });

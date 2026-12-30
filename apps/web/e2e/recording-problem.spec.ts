@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, startRehearsal, type Page, openTile, openExam } from "./fixtures";
+import { expect, test, startRehearsal, type Page, openList, openTile, openExam, goOn } from "./fixtures";
 import { openConditions } from "./helpers.ts";
 
 /**
@@ -11,7 +11,7 @@ const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags([
 
 async function openListening(page: Page) {
   await expect(page.locator(".today")).toBeVisible();
-  await openTile(page, "nav-listening");
+  await openTile(page, "nav-listening"); await openList(page, "recordings");
   await page.getByRole("list", { name: "Аудіозаписи" }).getByRole("button", { name: /Kun verkkokaupan tilaus meni pieleen/ }).click();
   await page.getByRole("button", { name: "Пропустити й слухати" }).click();
   await expect(page.getByRole("heading", { name: "Слухай" })).toBeVisible();
@@ -77,7 +77,7 @@ test.describe("offline", () => {
     await page.getByRole("button", { name: "На головну" }).click();
     await context.setOffline(true);
     await expect(page.locator(".today")).toBeVisible();
-    await openTile(page, "nav-listening");                              // the saved draft resumes at once
+    await openTile(page, "nav-listening"); await goOn(page);                              // the saved draft resumes at once
     await expect(page.getByRole("heading", { name: "Головне: про що це?" })).toBeVisible();
     const played = await page.locator("audio").evaluate(async a => {
       const m = a as HTMLAudioElement;
@@ -123,7 +123,7 @@ test.describe("UC-02 saving from the task", () => {
     await context.setOffline(true);
     await page.reload();
     await expect(page.locator(".today")).toBeVisible();
-    await openTile(page, "nav-listening");                                     // the task begun before the reload opens by itself
+    await openTile(page, "nav-listening"); await goOn(page);                                     // the task begun before the reload opens by itself
     await expect(page.locator("audio")).toHaveCount(1);
     await expect(notice).toHaveCount(0);
     expect(await page.locator("audio").evaluate(async a => { const m = a as HTMLAudioElement; m.muted = true; await m.play(); await new Promise(r => setTimeout(r, 300)); return m.currentTime > 0; })).toBe(true);

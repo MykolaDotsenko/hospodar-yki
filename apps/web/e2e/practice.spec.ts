@@ -81,7 +81,7 @@ test("Spaced retrieval: a phrase judged 'partly' returns the next day to be unde
 
   await page.clock.setFixedTime(new Date("2026-11-12T09:00:00+02:00"));
   await page.reload();
-  await tileSays(page, "nav-practice", "повторити 1");
+  await tileSays(page, "nav-practice", "на сьогодні: 1");
   await openTile(page, "nav-practice");
   await page.getByRole("button", { name: "Повторити" }).click();
   await understood(page, "muuttaa Suomeen", "переїхати до Фінляндії");              // COG-09: first understood …
@@ -119,7 +119,7 @@ test("Spaced retrieval of grammar choices: a wrong tense choice returns the next
 
   await page.clock.setFixedTime(new Date("2026-11-12T09:00:00+02:00"));
   await page.reload();
-  await tileSays(page, "nav-practice", "повторити 1");
+  await tileSays(page, "nav-practice", "на сьогодні: 1");
   await openTile(page, "nav-practice");
   await page.getByRole("button", { name: "Повторити" }).click();
   await expect(page.getByText("Повторення: згадай без зразка.")).toBeVisible();

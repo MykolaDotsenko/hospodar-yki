@@ -1,12 +1,8 @@
-import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { addDiagnostic, answerPlaces, answerPlaceSegments, hasDiagnosticEvidence, keepFirstAttempts, markedWordIds, nextDictoglossCue, listeningEvidence, listeningReducer, listeningView, scheduleMarkedWords, startListening,
   rateVerdict, type LearnerState, type ListeningLesson, type ListeningSession, type ListeningEvent, type MediaContext, ListeningError, knownTaskIds } from "@hospodar/domain";
 import { alternatesFor, anchorsFor, creditFor, cuesFor, glossesFor, lineCaptions, listeningLessons, liveVoiceOf, mediaFor, novellaLessons, sceneOf, talkAbout, talkLessons, videoLessonOf, videoLessons, type LiveVoice, type SpokenForm } from "../content/listening.ts";
-import { briefSets, briefsNext } from "../content/briefs.ts";
-import { fastNext, fastSets } from "../content/fastSpeech.ts";
-import { realNext, realThemes } from "../content/realFinnish.ts";
-import { stanceNext, stanceSets } from "../content/stance.ts";
-import { heardTwice, twiceNext, twiceSets } from "../content/listenTwice.ts";
+import { heardTwice } from "../content/listenTwice.ts";
 import { DictoglossRun } from "./DictoglossRun.tsx";
 import { MediationStep } from "./MediationStep.tsx";
 import { listeningPayload, validListeningDraft } from "../storage/listeningDraft.ts";
@@ -27,12 +23,15 @@ import { LineNow } from "../ui/LineNow.tsx";
 import { NextByEar } from "../ui/NextByEar.tsx";
 import { GlossBox, useWordGlosses, WordsScheduled } from "../ui/WordGlosses.tsx";
 import { wordCards } from "../content/words.ts";
-import { debouncedSave } from "../ui/leaveFlush.ts";
+import { debouncedSave, savesSettled } from "../ui/leaveFlush.ts";
 import { DiscardDraft } from "../ui/DiscardDraft.tsx";
 import { useSubScreen } from "../ui/useSubScreen.ts";
 import { OwnSpeechText } from "../ui/OwnSpeechText.tsx";
 import { TaskKind } from "../ui/TaskKind.tsx";
-import { rowLabel } from "../content/taskLabels.ts";
+import { levelOf, rowLabel } from "../content/taskLabels.ts";
+import { dictoLessons, heardAll, listOf, recordings, skillKinds } from "../content/skillKinds.ts";
+import { ListPage } from "../ui/ListPage.tsx";
+import { SkillPage, type SkillNav } from "../ui/SkillPage.tsx";
 
 const QUESTIONS = ["питання", "питання", "питань"] as const;
 /** From this length on the screen advises listening in parts (an editorial threshold, not a measured one). */
@@ -46,37 +45,35 @@ const mediaContext = (s: ListeningSession): MediaContext => s.phase === "listen"
 type Loaded = { kind: "loading" } | { kind: "ready"; draft: ListeningDraftRow | null; blocked: string | null };
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 
-export function ListeningScreen({ repository, snapshot, onSaved, onHome, initialId, back, onBriefs, onTwice, onFast, onStance, onReal }: {
+export function ListeningScreen({ repository, snapshot, onSaved, onHome, initialId, back, nav }: {
   repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onHome: () => void;
   /** Opened from a place: start this lesson (an unfinished draft still wins and is resumed first). */
   initialId?: string | null;
   /** Opened as a step of a place's «Ціла справа»: leaving the task (done, save and exit, discard) returns to that place. */
   back?: { label: string; go: () => void };
-  /** «Швидка розмовна фінська»: one set, or (null) their list. */ onFast?: ((id: string | null) => void) | undefined;
-  /** «Ставлення й натяк»: one set, or (null) their list. */ onStance?: ((id: string | null) => void) | undefined;
-  /** «Послухати двічі»: one set, or (null) their list. */ onTwice?: (id: string | null) => void;
-  /** «Коротко на слух»: one set of short recordings, or (null) their list. */ onBriefs?: (id: string | null) => void;
-  /** «Справжня фінська»: one theme, or (null) their list. */ onReal?: ((id: string | null) => void) | undefined;
+  nav: SkillNav;
 }) {
   const [selected, setSelected] = useState<ListeningLesson | null>(() => listeningLessons.find(l => l.id === initialId) ?? null);
   const [loaded, setLoaded] = useState<Loaded>({ kind: "loading" });
   const [loadError, setLoadError] = useState<string | null>(null);
   const [discarding, setDiscarding] = useState(false);
   const [dicto, setDicto] = useState<{ lesson: ListeningLesson; cue: number } | null>(null);
-  const openDraft = loaded.kind === "ready" && !loaded.blocked ? loaded.draft : null;
+  // The page of the skill offers the unfinished task and keeps the rest open; a task or a list goes straight on with it.
+  const goesOn = initialId != null && initialId !== "list:dicto";
+  const openDraft = loaded.kind === "ready" && !loaded.blocked && goesOn ? loaded.draft : null;
   const shownId = listeningLessons.find(l => l.id === openDraft?.session.lessonId)?.id ?? selected?.id;
   useSubScreen(loaded.kind === "loading" ? null : loaded.blocked ? "blocked"       // a recording starts at its top; the list returns to its row
     : shownId ? `lesson:${shownId}` : dicto ? `dicto:${dicto.lesson.id}` : "list");
   useEffect(() => {
     let alive = true;
-    void repository.readListeningDraft().then(row => {
+    void savesSettled().then(() => repository.readListeningDraft()).then(row => {
       if (!alive) return;
       const lesson = listeningLessons.find(l => l.id === row?.session?.lessonId);
       const blocked = row && (!lesson || !validListeningDraft({
         session: row.session, input: row.input, contentFingerprint: row.contentFingerprint,
       }, lesson, glossTermsOf(lesson)) || row.learnerRevision !== snapshot.revision)
         ? "Незавершене аудіювання несумісне з поточним матеріалом або прогресом. Підказки й результати приховано; чернетку не перезаписано." : null;
-      if (row && !blocked && lesson) setSelected(lesson); // Preserve the done stage after atomic draft deletion.
+      if (row && !blocked && lesson && goesOn) setSelected(lesson); // Preserve the done stage after atomic draft deletion.
       setLoaded({ kind: "ready", draft: row, blocked });
     }).catch(e => {
       if (alive) {
@@ -85,7 +82,7 @@ export function ListeningScreen({ repository, snapshot, onSaved, onHome, initial
       }
     });
     return () => { alive = false; };
-  }, [repository, snapshot.revision]);
+  }, [repository, snapshot.revision, goesOn]);
 
   async function discardBlocked() {
     if (loaded.kind !== "ready" || !loaded.draft || discarding) return;
@@ -112,7 +109,7 @@ export function ListeningScreen({ repository, snapshot, onSaved, onHome, initial
       {loaded.draft?.learnerRevision !== snapshot.revision && <p className="muted">Онови сторінку: прогрес з іншої вкладки не можна перезаписувати.</p>}
     </section>
   );
-  const resume = loaded.draft ? listeningLessons.find(l => l.id === loaded.draft?.session.lessonId) ?? null : null;
+  const waiting = loaded.draft ? listeningLessons.find(l => l.id === loaded.draft?.session.lessonId) ?? null : null, resume = goesOn ? waiting : null;
   const lesson = resume ?? selected;
   const clear = () => { setSelected(null); setLoaded({ kind: "ready", draft: null, blocked: null }); };
   if (lesson) return <ListeningMission key={lesson.id} lesson={lesson} repository={repository} snapshot={snapshot}
@@ -123,159 +120,37 @@ export function ListeningScreen({ repository, snapshot, onSaved, onHome, initial
     return <DictoglossRun key={`${dicto.lesson.id}-${dicto.cue}`} lesson={dicto.lesson} cue={cues[dicto.cue]!} cueIndex={dicto.cue} cueCount={cues.length}
       audioUrl={mediaFor(dicto.lesson).audio!} repository={repository} snapshot={snapshot} onSaved={onSaved} onExit={() => setDicto(null)} />;
   }
-  const done = knownTaskIds(snapshot.state), brief = briefsNext(snapshot.state), twice = twiceNext(snapshot.state), fast = onFast ? fastNext(snapshot.state) : null, stance = onStance ? stanceNext(snapshot.state) : null, real = onReal ? realNext(snapshot.state) : null;
-  // Captions written line by line are too short for a dictogloss passage.
-  const dictoLessons = listeningLessons.filter(l => cuesFor(l).length > 0 && lineCaptions(l).length === 0 && mediaFor(l).audio !== null);
-  const recordings = listeningLessons.filter(l => !liveVoiceOf(l));
-  const heardUk = (l: ListeningLesson) => l.questions.every(q => hasDiagnosticEvidence(snapshot.state, q.id));
-  return (
-    <section className="panel" data-accent="listening" aria-labelledby="lst-title">
-      <Eyebrow accent="listening">Навчання · аудіювання</Eyebrow>
-      <h1 id="lst-title">Обери запис</h1>
-      {onTwice && twiceSets.length > 0 && (
-        <>
-          <h2>Послухати двічі</h2>
-          <p className="muted">Як на іспиті: питання, запис, відповіді, той самий запис удруге. Живі голоси: розповіді й розмови.</p>
-          <ul className="choices" aria-label="Послухати двічі">
-            {twice && <li><button type="button" className="choice" data-opens={`twice:${twice.set.id}`} onClick={() => onTwice(twice.set.id)}>
-              <span>{twice.set.title_uk}</span>
-              <small>{twice.set.level} · {twice.due ? "сьогодні: новий запис" : "чотири твердження й два короткі питання"}</small>
-            </button></li>}
-            <li><button type="button" className="choice" data-opens="twice:all" onClick={() => onTwice(null)}>
-              <span>Усі записи</span>
-              <small>{countUk(2 * twiceSets.length, ["запис", "записи", "записів"])}: шість розповідей і шість розмов, до кожної ще одна через тиждень</small>
-            </button></li>
-          </ul>
-        </>
-      )}
-      {onBriefs && (
-        <>
-          <h2>Коротко на слух</h2>
-          <p className="muted">Голосові повідомлення, оголошення, новини й реклама, до пів хвилини: про що йдеться і точні дані — час, ціна, номер.</p>
-          <ul className="choices" aria-label="Коротко на слух">
-            {brief && <li><button type="button" className="choice" data-opens={`briefs:${brief.set.id}`} onClick={() => onBriefs(brief.set.id)}>
-              <span>{brief.set.title_uk}</span>
-              <small>{brief.set.level} · {brief.due ? "перевірка сьогодні: нові записи" : "3 короткі записи, далі твоя відповідь"}</small>
-            </button></li>}
-            <li><button type="button" className="choice" data-opens="briefs:all" onClick={() => onBriefs(null)}>
-              <span>Усі короткі записи</span>
-              <small>{countUk(briefSets.length, ["набір", "набори", "наборів"])}, по одному на кожну тему</small>
-            </button></li>
-          </ul>
-        </>
-      )}
-      {onReal && realThemes.length > 0 && (
-        <>
-          <h2>Справжня фінська</h2>
-          <p className="muted">Блоги, новини й живі записи, зроблені не для підручника. Текст і запис чергуються, до кожного два питання.</p>
-          <ul className="choices" aria-label="Справжня фінська">
-            {real && <li><button type="button" className="choice" data-opens={`real:${real.set.id}`} onClick={() => onReal(real.set.id)}>
-              <span>{real.set.title_uk}</span>
-              <small>{real.set.level} · {real.due ? "сьогодні: новий текст і новий запис" : "наступна тема"}</small>
-            </button></li>}
-            <li><button type="button" className="choice" data-opens="real:all" onClick={() => onReal(null)}>
-              <span>Усі теми</span>
-              <small>{countUk(realThemes.length, ["тема", "теми", "тем"])} по п'ять уривків</small>
-            </button></li>
-          </ul>
-        </>
-      )}
-      {onFast && fastSets.length > 0 && (
-        <>
-          <h2>Швидка розмовна фінська</h2>
-          <p className="muted">Уривки справжніх розмов: запис зупиняється, а ти записуєш останні почуті слова. Це важче за решту.</p>
-          <ul className="choices" aria-label="Швидка розмовна фінська">
-            {fast && <li><button type="button" className="choice" data-opens={`fast:${fast.set.id}`} onClick={() => onFast(fast.set.id)}>
-              <span>{fast.set.title_uk}</span>
-              <small>{fast.set.level} · {fast.due ? "сьогодні: новий уривок" : "наступний набір"}</small>
-            </button></li>}
-            <li><button type="button" className="choice" data-opens="fast:all" onClick={() => onFast(null)}>
-              <span>Усі набори</span>
-              <small>{countUk(fastSets.length, ["набір", "набори", "наборів"])}, до кожного ще один уривок через тиждень</small>
-            </button></li>
-          </ul>
-        </>
-      )}
-      {onStance && stanceSets.length > 0 && (
-        <>
-          <h2>Ставлення й натяк</h2>
-          <p className="muted">Справжні розповіді, де людина не каже прямо, що думає: жарт, скромність, обережна скарга. Орієнтовно рівень B2.1, за нашою оцінкою.</p>
-          <ul className="choices" aria-label="Ставлення й натяк">
-            {stance && <li><button type="button" className="choice" data-opens={`stance:${stance.set.id}`} onClick={() => onStance(stance.set.id)}>
-              <span>{stance.set.title_uk}</span>
-              <small>{stance.set.level} · {stance.due ? "сьогодні: інша людина" : "наступний набір"}</small>
-            </button></li>}
-            <li><button type="button" className="choice" data-opens="stance:all" onClick={() => onStance(null)}>
-              <span>Усі набори</span>
-              <small>{countUk(stanceSets.length, ["набір", "набори", "наборів"])}, до кожного ще одна людина через тиждень</small>
-            </button></li>
-          </ul>
-        </>
-      )}
-      {videoLessons.length > 0 && (
-        <>
-          <h2>Живі люди на відео</h2>
-          <p className="muted">Так говорять насправді: не з аркуша, зі своїм темпом, а дехто й розмовною мовою. Це важче за записи нижче — можна дивитися частинами, а субтитри відкрити як підтримку.</p>
-          <ul className="choices" aria-label="Відео">
-            {videoLessons.map(l => (
-              <li key={l.id}><button type="button" className="choice" data-opens={`lesson:${l.id}`} onClick={() => setSelected(l)}>
-                <span lang="fi">{l.title_fi}</span>
-                <small>{rowLabel(l.id)} · {durationUk(l.duration_seconds)} · {countUk(l.questions.length, QUESTIONS)}{heardUk(l) ? " · уже переглянуто" : ""}</small>
-              </button></li>
-            ))}
-          </ul>
-        </>
-      )}
-      {talkLessons.length > 0 && (
-        <>
-          <h2>Жива розмова</h2>
-          <p className="muted">Справжні розмови й розповіді: робота, навчання, діти, крамниці, подорожі, довкілля. Уривки до хвилини з невеликим. Говорять швидко й розмовною мовою, тож слухай кілька разів.</p>
-          <LevelLists label="Жива розмова" noun={["уривок", "уривки", "уривків"]} testId="talks" items={talkLessons.map(l => ({
-            level: l.level_target, done: heardUk(l), group: places.find(p => p.id === l.topic)!.title_uk, row: (
-              <li key={l.id}><button type="button" className="choice" data-opens={`lesson:${l.id}`} onClick={() => setSelected(l)}>
-                <span lang="fi">{l.title_fi}</span>
-                <small>{talkAbout(l)} · {durationUk(l.duration_seconds)} · {countUk(l.questions.length, QUESTIONS)}{heardUk(l) ? " · уже прослухано" : ""}</small>
-              </button></li>) }))} />
-        </>
-      )}
-      {novellaLessons.length > 0 && (
-        <>
-          <h2>Новели живим голосом</h2>
-          <p className="muted">Короткі історії простою фінською: навчання, робота, дім, дружба. Їх читає людина, повільніше, ніж говорять у житті. Довгу історію легше слухати частинами.</p>
-          <LevelLists label="Новели" noun={["новела", "новели", "новел"]} testId="novellas" items={novellaLessons.map(l => ({
-            level: l.level_target, done: heardUk(l), row: (
-              <li key={l.id}><button type="button" className="choice" data-opens={`lesson:${l.id}`} onClick={() => setSelected(l)}>
-                <span lang="fi">{l.title_fi}</span>
-                <small>{durationUk(l.duration_seconds)} · {countUk(l.questions.length, QUESTIONS)}{heardUk(l) ? " · уже прослухано" : ""}</small>
-              </button></li>) }))} />
-        </>
-      )}
-      <h2>Аудіозаписи</h2>
-      <p className="muted">Більшість записів цього списку синтезовано одним голосом (Piper TTS); «живий голос» — казка, яку читає людина (LibriVox, суспільне надбання). Синтезовані записи не є автентичним мовленням YKI.</p>
-      <ul className="choices" aria-label="Аудіозаписи">
-        {recordings.map(l => (
-          <li key={l.id}><button type="button" className="choice" data-opens={`lesson:${l.id}`} onClick={() => setSelected(l)}>
-            <span lang="fi">{l.title_fi}</span>
-            <small>{rowLabel(l.id)} · {/tts/i.test(l.narrators_type) ? "синтетичний голос" : "живий голос"} · {durationUk(l.duration_seconds)} · {countUk(l.questions.length, QUESTIONS)}{heardUk(l) ? " · уже прослухано" : ""}</small>
-          </button></li>
-        ))}
-      </ul>
-      <h2>Диктоглос: відтвори уривок</h2>
-      <p className="muted">Короткий уривок (~10 с) — послухай до двох разів, запиши фінською з пам'яті, потім порівняй з оригіналом. Без оцінки.</p>
-      <ul className="choices" aria-label="Диктоглос">
-        {dictoLessons.map(l => {
-          const n = cuesFor(l).length, next = nextDictoglossCue(done, l.id, n);
-          return (
-            <li key={l.id}><button type="button" className="choice" data-opens={`dicto:${l.id}`} disabled={next === null} onClick={() => next !== null && setDicto({ lesson: l, cue: next })}>
-              <span lang="fi">{l.title_fi}</span>
-              <small>{next === null ? `усі ${n} уривків відтворено` : `уривок ${next + 1} з ${n}`}</small>
-            </button></li>
-          );
-        })}
-      </ul>
-      <div className="actions"><button type="button" className="btn secondary" onClick={onHome}>На головну</button></div>
-    </section>
+  const known = knownTaskIds(snapshot.state), name = listOf(initialId), kind = name === null ? null : skillKinds("listening", snapshot.state, nav.has).flatMap(g => g.kinds).find(k => k.at === initialId) ?? null;
+  if (!kind) return <SkillPage strand="listening" state={snapshot.state} nav={nav} unfinished={waiting && { view: "listening", id: waiting.id, title: waiting.title_fi }} />;
+  const heardUk = (l: ListeningLesson) => heardAll(l, snapshot.state);
+  const row = (l: ListeningLesson, what: string, done: string) => (
+    <li key={l.id}><button type="button" className="choice" data-opens={`lesson:${l.id}`} onClick={() => setSelected(l)}>
+      <span lang="fi">{l.title_fi}</span>
+      <small>{[what, durationUk(l.duration_seconds), countUk(l.questions.length, QUESTIONS), heardUk(l) && done].filter(Boolean).join(" · ")}</small>
+    </button></li>
   );
+  const page = (about: string, children: ReactNode) => <ListPage accent="listening" title={kind.title_uk} about={<p className="muted">{about}</p>} onBack={() => nav.open("listening")}>{children}</ListPage>;
+  if (name === "videos") return page("Говорять не з аркуша, а дехто й розмовною мовою. Дивися частинами; субтитри можна відкрити як підтримку.",
+    <ul className="choices" aria-label="Відео">{videoLessons.map(l => row(l, rowLabel(l.id), "уже переглянуто"))}</ul>);
+  if (name === "talks") return page("Уривки до хвилини з невеликим. Говорять швидко й розмовною мовою, тож слухай кілька разів.",
+    <LevelLists label="Жива розмова" noun={["уривок", "уривки", "уривків"]} testId="talks" items={talkLessons.map(l => ({
+      level: l.level_target, done: heardUk(l), group: places.find(p => p.id === l.topic)!.title_uk, row: row(l, talkAbout(l), "уже прослухано") }))} />);
+  if (name === "novellas") return page("Історії про навчання, роботу, дім і дружбу. Читає людина, повільніше, ніж говорять у житті. Довгу історію легше слухати частинами.",
+    <LevelLists label="Новели" noun={["новела", "новели", "новел"]} testId="novellas" items={novellaLessons.map(l => ({ level: l.level_target, done: heardUk(l), row: row(l, "", "уже прослухано") }))} />);
+  if (name === "dicto") return page("Послухай уривок до двох разів, запиши фінською з пам'яті, потім порівняй з оригіналом. Без оцінки.",
+    <ul className="choices" aria-label="Диктоглос">
+      {dictoLessons.map(l => {
+        const n = cuesFor(l).length, next = nextDictoglossCue(known, l.id, n);
+        return (
+          <li key={l.id}><button type="button" className="choice" data-opens={`dicto:${l.id}`} disabled={next === null} onClick={() => next !== null && setDicto({ lesson: l, cue: next })}>
+            <span lang="fi">{l.title_fi}</span>
+            <small>{levelOf(l.id) && `${levelOf(l.id)} · `}{next === null ? `усі ${n} уривків відтворено` : `уривок ${next + 1} з ${n}`}</small>
+          </button></li>
+        );
+      })}
+    </ul>);
+  return page("Більшість записів озвучив один синтетичний голос (Piper TTS); «живий голос» — казка, яку читає людина (LibriVox, суспільне надбання). Синтезовані записи не є автентичним мовленням YKI.",
+    <ul className="choices" aria-label="Аудіозаписи">{recordings.map(l => row(l, `${rowLabel(l.id)} · ${/tts/i.test(l.narrators_type) ? "синтетичний голос" : "живий голос"}`, "уже прослухано"))}</ul>);
 }
 
 /** Words of an unscripted conversation as they are said: the learner recalls the written form first, then sees it (kirja-puhe). Nothing is kept. */
@@ -459,7 +334,7 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
     const id = generation.current;
     return debouncedSave(() => {      // at the end of the pause, or at once when the learner leaves
       if (id !== generation.current) return;
-      void checkpoint(latest.current, inputRef.current).catch(e => {
+      return checkpoint(latest.current, inputRef.current).catch(e => {
         setStatus("error"); setError("Автозбереження не підтверджене (" + code(e) + "). " + writeFailureAdvice(e));
       });
     });

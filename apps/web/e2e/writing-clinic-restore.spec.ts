@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page, openTile } from "./fixtures";
+import { expect, test, type Page, goOn, openList, openTile } from "./fixtures";
 
 const DRAFT = "Hei! Kylpyhuoneen seinässä on tumma läikkä. Voitteko tulla katsomaan?";
 const TRANSFER = "Hei! Keittiön ikkunasta vetää kylmää. Sopiiko huolto tiistaina tai torstaina?";
@@ -8,7 +8,7 @@ async function openClinic(page: Page) {
 }
 async function start(page: Page) {
   await page.goto("./");
-  await openClinic(page);
+  await openClinic(page); await openList(page, "formal");
   await page.getByRole("button", { name: /Kosteusvaurio epäilyttää/ }).click();
 }
 
@@ -18,7 +18,7 @@ test("LEARN Writing Clinic: verified Finnish text and self-check survive a real 
   await page.getByRole("button", { name: "Зберегти та вийти" }).click();
   await expect(page.getByRole("heading", { name: "Що сьогодні робимо?" })).toBeVisible();
   await page.reload();
-  await openClinic(page);
+  await openClinic(page); await goOn(page);
   await expect(page.getByRole("heading", { name: "Твій текст" })).toBeVisible();
   await expect(page.getByLabel(/Твій текст фінською/)).toHaveValue(DRAFT);
   await expect(page.getByText(/Незавершену майстерню відновлено/)).toBeVisible();
@@ -28,7 +28,7 @@ test("LEARN Writing Clinic: verified Finnish text and self-check survive a real 
   await expect(page.getByRole("heading", { name: "Перевір себе" })).toBeVisible();
   await page.getByRole("button", { name: "Зберегти та вийти" }).click();
   await page.reload();
-  await openClinic(page);
+  await openClinic(page); await goOn(page);
   await expect(page.getByRole("heading", { name: "Перевір себе" })).toBeVisible();
   await expect(page.getByText(DRAFT)).toBeVisible();
 });
@@ -42,7 +42,7 @@ test("LEARN Writing Clinic: spot/model/rewrite/transfer checkpoints preserve bou
   await expect(page.getByRole("heading", { name: "Знайди проблеми в чужій чернетці" })).toBeVisible();
   await page.getByRole("button", { name: "Зберегти та вийти" }).click();
   await page.reload();
-  await openClinic(page);
+  await openClinic(page); await goOn(page);
   await expect(page.getByRole("heading", { name: "Знайди проблеми в чужій чернетці" })).toBeVisible();
   await expect(page.getByText(/Huomasin kylpyhuoneen seinässä tumman läikän/)).toHaveCount(0);
   await page.getByLabel(/Minulla on huono seinä kylpyhuone/).check();
@@ -65,7 +65,7 @@ test("LEARN Writing Clinic: spot/model/rewrite/transfer checkpoints preserve bou
   }));
   expect(savedInput).toBe(rewrite);
   await page.reload();
-  await openClinic(page);
+  await openClinic(page); await goOn(page);
   await expect(page.getByRole("heading", { name: "Перепиши свій текст" })).toBeVisible();
   await expect(page.getByLabel(/Твій переписаний текст/)).toHaveValue(rewrite);
   await page.getByRole("button", { name: "Далі: нова ситуація" }).click();
@@ -76,8 +76,8 @@ test("LEARN Writing Clinic: spot/model/rewrite/transfer checkpoints preserve bou
   await expect(page.getByRole("heading", { name: "Готово" })).toBeVisible();
   await page.reload();
   await openClinic(page);
-  await expect(page.getByRole("heading", { name: "Майстерня письма" })).toBeVisible();
-  await page.getByRole("button", { name: "На головну" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: /^Письмо/ })).toBeVisible();
+  await page.locator("header .brand").click();
   await page.getByRole("button", { name: "Мій прогрес" }).click();
   await expect(page.getByTestId("skill-totals").locator("> li").filter({ has: page.locator("strong", { hasText: /^Письмо$/ }) })).toContainText("3 без оцінки");
 });
@@ -86,10 +86,10 @@ test("LEARN Writing Clinic: stale second tab cannot replace a newer Finnish answ
   await start(page);
   await page.getByLabel(/Твій текст фінською/).fill(DRAFT);
   await page.getByRole("button", { name: "Зберегти та вийти" }).click();
-  await openClinic(page);
+  await openClinic(page); await goOn(page);
   const other = await context.newPage();
   await other.goto("./");
-  await openClinic(other);
+  await openClinic(other); await goOn(other);
   await expect(other.getByLabel(/Твій текст фінською/)).toHaveValue(DRAFT);
   await page.getByLabel(/Твій текст фінською/).fill(TRANSFER);
   await page.getByRole("button", { name: "Зберегти та вийти" }).click();
@@ -97,6 +97,6 @@ test("LEARN Writing Clinic: stale second tab cannot replace a newer Finnish answ
   await expect(other.getByRole("alert")).toContainText("REVISION_CONFLICT");
   await expect(other.getByLabel(/Твій текст фінською/)).toHaveValue(DRAFT);
   await other.reload();
-  await openClinic(other);
+  await openClinic(other); await goOn(other);
   await expect(other.getByLabel(/Твій текст фінською/)).toHaveValue(TRANSFER);
 });

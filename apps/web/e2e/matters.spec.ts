@@ -189,7 +189,7 @@ test("a matter said aloud: one microphone for the talk and one for the other sid
 
   await page.clock.setFixedTime(new Date("2026-12-30T10:00:00"));
   await page.goto("./");
-  await openTile(page, "nav-speaking");
+  await openTile(page, "nav-speaking"); await page.locator('[data-opens="matters:all"]').click();
   await expect(page.locator(`[data-opens="matters:${m.id}"]`)).toContainText("сьогодні: розповісти з пам'яті");
   await page.locator(`[data-opens="matters:${m.id}"]`).click();
   await expect(heading(page, "Розкажи з пам'яті")).toBeFocused();

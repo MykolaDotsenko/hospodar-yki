@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page, openTile } from "./fixtures";
+import { expect, test, type Page, openList, openTile } from "./fixtures";
 import { answerLessonQuestions } from "./helpers.ts";
 
 /** Easy-Finnish short stories read aloud by a person (CURATED-09, comprehensible-input, read-while-listen-scaffold). */
@@ -7,7 +7,7 @@ const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags([
   .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => v.id);
 async function openNovella(page: Page, level: string, title: RegExp) {
   await page.goto("./");
-  await openTile(page, "nav-listening");
+  await openTile(page, "nav-listening"); await openList(page, "novellas");
   const group = page.getByTestId(`novellas-${level}`), row = group.getByRole("button", { name: title });
   await expect(group).toBeVisible();
   for (const d of await group.locator("details").all()) if (!await d.evaluate(x => (x as HTMLDetailsElement).open)) await d.evaluate(x => { (x as HTMLDetailsElement).open = true; });
@@ -47,8 +47,8 @@ test("story read aloud (CURATED-09): own answers without the text; then the line
 test("story read aloud: the list groups the stories by level, a long one advises listening in parts, and the course opens its story", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 720 });
   await page.goto("./");
-  await openTile(page, "nav-listening");
-  await expect(page.getByRole("heading", { name: "Новели живим голосом" })).toBeVisible();
+  await openTile(page, "nav-listening"); await openList(page, "novellas");
+  await expect(page.getByRole("heading", { name: "Новели" })).toBeVisible();
   await expect(page.getByTestId("novellas").locator(":scope > details")).toHaveCount(3);
   await expect(page.getByTestId("novellas").locator(":scope > details[open]")).toHaveCount(1);     // one level open, the others a line each
   expect(await serious(page)).toEqual([]);

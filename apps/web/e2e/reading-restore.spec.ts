@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page, openTile } from "./fixtures";
+import { expect, test, type Page, goOn, openList, openTile } from "./fixtures";
 
 const FIRST_TEXT = "He tutustuvat toisiinsa.";
 const TRANSFER = "Hei! Haluaisin tulla kielikahvilaan keskiviikkona, koska haluan puhua enemmän.";
@@ -8,7 +8,7 @@ async function openReading(page: Page) {
 }
 async function start(page: Page) {
   await page.goto("./");
-  await openReading(page);
+  await openReading(page); await openList(page, "texts");
   await page.getByRole("button", { name: /Kirjaston kielikahvila/ }).click();
 }
 async function resume(page: Page) {
@@ -16,7 +16,7 @@ async function resume(page: Page) {
   // Wait for that receipt before simulating reload; otherwise Chromium can race the write.
   await expect(page.getByRole("heading", { name: "Що сьогодні робимо?" })).toBeVisible();
   await page.reload();
-  await openReading(page);
+  await openReading(page); await goOn(page);
 }
 
 test("Reading: save first answer and editorial phase checkpoints; reload cannot reveal keys early", async ({ page }) => {
@@ -57,8 +57,8 @@ test("Reading: save first answer and editorial phase checkpoints; reload cannot 
   await expect(page.getByText(/Збережено на цьому пристрої/)).toBeVisible();
   await page.reload();
   await openReading(page);
-  await expect(page.getByRole("heading", { name: "Читання з доказами" })).toBeVisible();
-  await page.getByRole("button", { name: "На головну" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: /^Читання/ })).toBeVisible();
+  await page.locator("header .brand").click();
   await page.getByRole("button", { name: "Мій прогрес" }).click();
   await expect(page.getByTestId("skill-totals").locator("> li").filter({ has: page.locator("strong", { hasText: /^Читання$/ }) })).toContainText("1 з 2 перевірених відповідей правильні; 1 без оцінки");
 });
@@ -67,10 +67,10 @@ test("Reading: stale second tab cannot silently advance, discard or overwrite an
   await start(page);
   await page.getByLabel("Vapaa-ajasta ja ystävistä").check();
   await page.getByRole("button", { name: "Зберегти та вийти" }).click();
-  await openReading(page);
+  await openReading(page); await goOn(page);
   const stale = await context.newPage();
   await stale.goto("./");
-  await openReading(stale);
+  await openReading(stale); await goOn(stale);
   await expect(stale.getByLabel("Vapaa-ajasta ja ystävistä")).toBeChecked();
   await page.getByRole("button", { name: "Відповісти" }).click();
   await expect(page.getByText(/Питання 2 з 3/)).toBeVisible();
@@ -78,7 +78,7 @@ test("Reading: stale second tab cannot silently advance, discard or overwrite an
   await expect(stale.getByRole("alert")).toContainText("REVISION_CONFLICT");
   await expect(stale.getByRole("heading", { name: "Прочитай і відповідай" })).toBeVisible();
   await stale.reload();
-  await openReading(stale);
+  await openReading(stale); await goOn(stale);
   await expect(stale.getByText(/Питання 2 з 3/)).toBeVisible();
 });
 
@@ -95,5 +95,5 @@ test("Reading: privacy inventory, fail-closed restore and explicit erasure inclu
   await expect(page.getByRole("status").filter({ hasText: /Прогрес навчання видалено/ })).toBeVisible();
   await page.reload();
   await openTile(page, "nav-reading");
-  await expect(page.getByRole("heading", { name: "Читання з доказами" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: /^Читання/ })).toBeVisible();
 });

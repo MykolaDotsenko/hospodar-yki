@@ -6,7 +6,7 @@
  * - a new step places its focus while it is drawn, so it never takes it from a field the learner already touched;
  * - the rule never puts the focus on a control: a second Enter or Space must not start anything.
  */
-import { expect, test, startRehearsal, type Page, openTile, openLearnPage, openExam, ownSettings } from "./fixtures";
+import { expect, test, startRehearsal, type Page, openList, openTile, openLearnPage, openExam, ownSettings } from "./fixtures";
 
 const PHONE = { width: 390, height: 844 };
 const scrollTop = (page: Page) => page.evaluate(() => Math.round(window.scrollY));
@@ -20,7 +20,7 @@ async function startsAtItsHeading(page: Page) {
 /** The cafe dialogue up to its questions (own first line, the rest of the turns skipped). */
 async function toDialogueQuestions(page: Page) {
   await page.goto("./");
-  await openTile(page, "nav-speaking");
+  await openTile(page, "nav-speaking"); await openList(page, "dialogues");
   await page.getByRole("button", { name: /Ensimmäinen kerta kielikahvilassa/ }).click();
   await page.getByLabel(/Твоя репліка фінською/).fill("Hei! Olen uusi täällä.");
   await page.getByRole("button", { name: "Сказати" }).click();
@@ -118,8 +118,8 @@ test("a card, a lesson or a mission opened from the end of a long list starts at
   await expect(rows.last()).toBeInViewport();
 
   await page.goto("./");
-  await openTile(page, "nav-listening");
-  await expect(page.getByRole("heading", { name: "Обери запис" })).toBeFocused();   // this screen first looks for a draft: its heading comes later
+  await openTile(page, "nav-listening"); await openList(page, "dicto");
+  await expect(page.getByRole("heading", { name: "Диктоглос" })).toBeFocused();   // this screen first looks for a draft: its heading comes later
   const excerpts = page.locator('main ul[aria-label="Диктоглос"] .choice');
   await excerpts.last().click();
   await startsAtItsHeading(page);
@@ -149,7 +149,7 @@ test("a slow device: while a screen still looks for a draft its waiting line hol
   const waiting = page.getByText("Перевіряю незавершене аудіювання…");
   await expect(waiting).toBeFocused();                                   // not <body>: there is something to read while waiting
   await release();
-  await expect(page.getByRole("heading", { name: "Обери запис" })).toBeFocused();
+  await expect(page.getByRole("heading", { level: 1, name: /^Аудіювання/ })).toBeFocused();
   expect(await scrollTop(page)).toBe(0);
   await expect(page.locator("main section[tabindex]")).toHaveCount(0);    // the waiting line leaves no mark behind
 });
@@ -175,7 +175,7 @@ test("inside a step the focus follows what the action brought: the own answer �
   await expect(focused).toContainText("Питання 2 з 2");                  // not the «Відповісти» of the question before
 
   await page.goto("./");
-  await openTile(page, "nav-reading");
+  await openTile(page, "nav-reading"); await openList(page, "texts");
   await page.locator("main .choices .choice").first().click();
   const word = page.locator(".gloss-term").first();
   await word.click();

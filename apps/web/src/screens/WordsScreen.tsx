@@ -83,7 +83,7 @@ function WordList({ words, own, store, go, onHome, unreadable, missing }: StudyP
       {unreadable > 0 && <p className="feedback warn" role="alert">{countUk(unreadable, FORMS)} не вдалося прочитати. {unreadable === 1 ? "Воно лишається" : "Вони лишаються"} на пристрої, але тут не показано.</p>}
       {words.length === 0 ? <>
         <p>Зберігай сюди слова, які зустрічаєш, і вчи їх картками та на письмі: разом із реченням і фото.</p>
-        <div className="actions"><button type="button" className="btn" onClick={() => go(TODAY_PAGE)}>Слова на сьогодні</button><button type="button" className="btn secondary" onClick={() => go("add")}>Додати перше слово</button></div>
+        <div className="actions"><button type="button" className="btn" data-testid="to-today" onClick={() => go(TODAY_PAGE)}>Слова на сьогодні</button><button type="button" className="btn secondary" onClick={() => go("add")}>Додати перше слово</button></div>
         <ul className="choices">
           <li><button type="button" className="choice" onClick={() => go("sets")}><span>Готові набори за темами</span><small>Слова й фрази з реченнями та фото: обери, які потрібні</small></button></li>
           <li><button type="button" className="choice" onClick={() => go(CORE_PAGE)}><span>Базові слова</span><small>Найуживаніші слова фінської: перевір, які ти вже знаєш, і візьми решту</small></button></li>

@@ -95,12 +95,12 @@ test("echo player: a long phrase may be spoken along with the voice; a recording
   await expect(box.getByRole("button", { name: "Слухати ще раз" })).toBeVisible();
 });
 
-test("echo player from the speaking area: «Діалоги» → «Вимова» opens the media library at the first echo player — card title in view, phrases open, focus on them; back returns to the dialogues", async ({ page }) => {
+test("echo player from the speaking area: «Говоріння» → «Вимова за живим голосом» opens the media library at the first echo player — card title in view, phrases open, focus on them; back returns to the speaking page", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("./");
   await openTile(page, "nav-speaking");
-  await expect(page.getByRole("heading", { name: "Діалоги: твоя репліка" })).toBeVisible();
-  const row = page.getByRole("list", { name: "Вимова" }).getByRole("button", { name: /Повторювати за живим голосом — фраза за фразою/ });
+  await expect(page.getByRole("heading", { level: 1, name: /^Говоріння/ })).toBeVisible();
+  const row = page.getByTestId("nav-echo");
   await row.click();
 
   await expect(page.getByRole("heading", { level: 1, name: "Медіатека" })).toBeAttached();
@@ -115,9 +115,9 @@ test("echo player from the speaking area: «Діалоги» → «Вимова�
   expect(await serious(page)).toEqual([]);
 
   await page.getByRole("button", { name: "Назад до діалогів" }).click();
-  await expect(page.getByRole("heading", { name: "Діалоги: твоя репліка" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: /^Говоріння/ })).toBeVisible();
   // From Home the library opens as before: at its top, nothing unfolded.
-  await page.getByRole("button", { name: "На головну" }).click();
+  await page.locator("header .brand").click();
   await openTile(page, "nav-media");
   await expect(page.locator('details[data-testid^="echo-"][open]')).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Назад до діалогів" })).toHaveCount(0);

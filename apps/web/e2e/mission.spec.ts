@@ -118,6 +118,9 @@ test("empty answer is refused with an accessible error; keyboard-only flow works
   await tabTo("door-learn");
   await page.keyboard.press("Enter");
   await expect(page.locator("#learn-title")).toBeFocused();
+  await tabTo("nav-grammar");
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#skill-title")).toBeFocused();
   await tabTo("nav-mission");
   await page.keyboard.press("Enter");
   await expect(page.getByRole("heading", { name: "Твоя відповідь" })).toBeFocused();

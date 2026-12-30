@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page, openTile } from "./fixtures";
+import { expect, test, type Page, openList, openTile } from "./fixtures";
 
 /**
  * LEARN-10 / research #31 R04-L2: in a speaking practice card the learner may record the own spoken answer and hear it
@@ -119,7 +119,7 @@ test("a written practice card has no recorder: the own voice is for spoken answe
 
 test("LEARN-10 in a dialogue: the own role-play can be recorded, is heard again when the condition changes, and the changed reply gets its own take; nothing stored", async ({ page }) => {
   await page.goto("./");
-  await openTile(page, "nav-speaking");
+  await openTile(page, "nav-speaking"); await openList(page, "dialogues");
   await page.getByRole("button", { name: /Ensimmäinen kerta kielikahvilassa/ }).click();
   await page.getByLabel(/Твоя репліка фінською/).fill("Hei! Olen uusi täällä.");
   await page.getByRole("button", { name: "Сказати" }).click();

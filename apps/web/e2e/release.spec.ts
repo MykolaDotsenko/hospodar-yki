@@ -1,6 +1,6 @@
 import { openPictures } from "./helpers.ts";
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page, openTile, openExam, openLearnPage } from "./fixtures";
+import { expect, test, type Page, openList, openTile, openExam, openLearnPage } from "./fixtures";
 
 /**
  * Release build (docs/29 stage 1, code queue 2; QL-01; owner decision 20.12.2026): no teacher-review gate. Learners get
@@ -22,11 +22,11 @@ test.describe("beta build (today's default)", () => {
     await home(page);
     await expect(page.locator(".qualification")).toContainText("вичитав і виправив мовний редактор-ШІ");
     await expect(page.locator("body")).not.toContainText("S2");
-    const checked: [string, RegExp][] = [["nav-listening", /Kun verkkokaupan tilaus meni pieleen/], ["nav-speaking", /Ensimmäinen kerta kielikahvilassa/],
-      ["nav-reading", /Kirjaston kielikahvila/], ["nav-writing", /Kosteusvaurio epäilyttää/], ["nav-listening", /Yhteinen piha, yhteinen päätös/]];
-    for (const [nav, item] of checked) {
+    const checked: [string, string, RegExp][] = [["nav-listening", "recordings", /Kun verkkokaupan tilaus meni pieleen/], ["nav-speaking", "dialogues", /Ensimmäinen kerta kielikahvilassa/],
+      ["nav-reading", "texts", /Kirjaston kielikahvila/], ["nav-writing", "formal", /Kosteusvaurio epäilyttää/], ["nav-listening", "recordings", /Yhteinen piha, yhteinen päätös/]];
+    for (const [nav, list, item] of checked) {
       await home(page);
-      await openTile(page, nav);
+      await openTile(page, nav); await openList(page, list);
       await page.getByRole("button", { name: item }).first().click();
       await expect(page.locator(".draft-note"), String(item)).toHaveCount(0);
       await expect(page.locator("body"), String(item)).not.toContainText("S2");
@@ -91,20 +91,21 @@ test.describe("release build", () => {
 
   test("release build: units proofread in the last round reach learners — a recording once held back, the new writing tasks", async ({ page }) => {
     await home(page);
-    await openTile(page, "nav-listening");
+    await openTile(page, "nav-listening"); await openList(page, "recordings");
     await expect(page.getByRole("button", { name: /Kun verkkokaupan tilaus meni pieleen/ }).first()).toBeVisible();
     await expect(page.getByRole("button", { name: /Yhteinen piha, yhteinen päätös/ }).first()).toBeVisible();
     await home(page);
-    await openTile(page, "nav-writing");
+    await openTile(page, "nav-writing"); await openList(page, "formal");
     await expect(page.getByRole("button", { name: /Kosteusvaurio epäilyttää/ }).first()).toBeVisible();
+    await page.goBack(); await openList(page, "message");
     await expect(page.getByRole("button", { name: /Ensimmäinen viesti uudelle ystävälle/ }).first()).toBeVisible();
     await expect(draftLabels(page)).toHaveCount(0);
   });
 
-  test("release build: speaking keeps the echo player of licensed live voices — «Вимова» opens it in the media library, no draft label", async ({ page }) => {
+  test("release build: speaking keeps the echo player of licensed live voices — «Вимова за живим голосом» opens it in the media library, no draft label", async ({ page }) => {
     await home(page);
     await openTile(page, "nav-speaking");
-    await page.getByRole("list", { name: "Вимова" }).getByRole("button", { name: /Повторювати за живим голосом — фраза за фразою/ }).click();
+    await page.getByTestId("nav-echo").click();
     await expect(page.locator('details[data-testid^="echo-"][open]').first()).toBeVisible();
     await expect(page.locator('details[data-testid^="echo-"] > summary').first()).toBeFocused();
     await expect(draftLabels(page)).toHaveCount(0);

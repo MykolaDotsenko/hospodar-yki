@@ -127,7 +127,7 @@ test("a filmed scene: after seven days Home and its place ask for the same lines
 
   await page.clock.setFixedTime(new Date("2026-12-30T09:00:00+02:00"));
   await page.goto("./");
-  await tileSays(page, "nav-scenes", "з пам'яті сьогодні: 1");
+  await tileSays(page, "nav-scenes", "на сьогодні: 1");
   await expect(main(page)).toContainText(`Скажи з пам'яті репліки зі сцени «${scene.title_uk}»`);
   await openTile(page, "place-services");
   await expect(main(page)).toContainText(/сцен.* на YouTube · пройдено 1 · сьогодні — з пам'яті: 1/);

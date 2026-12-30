@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, openTile, openExam, openLearnPage } from "./fixtures";
+import { expect, test, openTile, openExam, openLearnPage, openSettings } from "./fixtures";
 import { openLearn, allQuests } from "./helpers.ts";
 
 /** «Моє господарство» — the name made visible, with game elements only where research allows (R08-MOT, GAM-01, UIO-09). */
@@ -143,11 +143,13 @@ test("Господар persona: guides on the learning page and place screens on
   await page.goto("./");
   await openLearnPage(page);
   await expect(guide).toHaveCount(1);
+  await openSettings(page);
   await page.getByLabel("Показувати Господаря").uncheck();
   await expect(guide).toHaveCount(0);
   await page.reload();
   await openLearnPage(page);
   await expect(guide).toHaveCount(0);
+  await openSettings(page);
   await page.getByLabel("Показувати Господаря").check();
   await expect(guide).toHaveCount(1);
   await page.getByRole("button", { name: "Спокійний режим" }).click();

@@ -12,7 +12,7 @@ const shot = async (page: Page, name: string) => { if (process.env.SHOTS) await 
 test("R8-16 words for today: the learner sets how many, recalls each word before its meaning, passes over the known ones and learns the unknown ones at once; a day later they come first", async ({ page }) => {
   await page.clock.install({ time: new Date("2026-12-23T09:00:00+02:00") });
   await page.goto("./");
-  await openTile(page, "nav-today");
+  await openTile(page, "nav-words"); await page.getByTestId("to-today").click();
   await expect(heading(page, "Слова на сьогодні")).toBeVisible();
   await expect(page.getByTestId("day-due")).toHaveText("Повторити: 0");
   await page.getByRole("radio", { name: /^4/ }).check();
@@ -53,7 +53,7 @@ test("R8-16 words for today: the learner sets how many, recalls each word before
 
   await page.clock.setFixedTime(new Date("2026-12-24T09:00:00+02:00"));
   await page.reload();
-  await openTile(page, "nav-today");
+  await openTile(page, "nav-words"); await page.getByTestId("to-today").click();
   await expect(page.getByTestId("day-due")).toHaveText("Повторити: 4");
   await expect(page.getByRole("button", { name: "Повторити: 4 слова" })).toBeVisible();
   await press(page, "Знайти 4 нові слова");

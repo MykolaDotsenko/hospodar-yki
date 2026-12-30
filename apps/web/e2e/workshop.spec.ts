@@ -59,7 +59,7 @@ test("workshop: two wrong FIRST answers make a family a weak spot; the set mixes
   expect(await page.locator("main").innerText()).not.toMatch(/рівень \d|\d\s*%|опанован|mastered/i);   // no level, percentage or mastery claim
   expect(await serious(page)).toEqual([]);
   await page.goto("./");
-  await tileSays(page, "nav-workshop", "слабких місць: 1");
+  await tileSays(page, "nav-workshop", "Слабких місць: 1");
 
   // Seven days later the next new task is a delayed check; its first answer is reported as delayed evidence.
   await page.clock.setFixedTime(DAY7);

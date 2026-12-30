@@ -135,7 +135,7 @@ test("an unfinished set keeps its step and answers; after seven days two other w
 
   await page.clock.setFixedTime(new Date("2026-12-14T09:00:00"));
   await page.goto("./");
-  await openTile(page, "nav-reading");
+  await openTile(page, "nav-reading"); await page.locator('[data-opens="views:all"]').click();
   const row = page.locator(`[data-opens="views:${set.id}"]`);
   await expect(row).toContainText("сьогодні: два нові тексти");
   await row.click();

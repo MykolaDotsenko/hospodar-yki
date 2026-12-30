@@ -176,9 +176,9 @@ export function PlaceScreen({ id, state, open, onHome, words = null, guide = fal
       )}
 
       <dl className="place-status">
-        <div><dt>Двері</dt><dd data-testid="place-door">{progress.doorOpen ? "відчинені — ти вже пробував(ла) тут сам(а)" : "ще зачинені — відчиняться після твоєї першої спроби"}</dd></div>
-        <div><dt><Icon name="key" size={18} /> Ключі</dt><dd data-testid="place-keys">{progress.keys} <span className="muted">— правильні перші відповіді без підказки</span></dd></div>
-        <div><dt>Спроби фінською</dt><dd>{progress.practice} <span className="muted">— твої тексти й відповіді без оцінки; це теж практика</span></dd></div>
+        <div><dt>Двері</dt><dd data-testid="place-door">{progress.doorOpen ? "відчинені" : "ще зачинені"}</dd></div>
+        <div><dt><Icon name="key" size={18} /> Ключі</dt><dd data-testid="place-keys">{progress.keys}</dd></div>
+        <div><dt>Спроби фінською</dt><dd>{progress.practice}</dd></div>
       </dl>
 
       {!!state.archivedDiagnosticIds?.length && <p className="muted">Давні спроби залишають двері відчиненими. Відомі перші результати зберігаються навіть без тексту відповіді. Невідомі результати не додаються до лічильників; повтор не додає нового ключа.</p>}
@@ -188,12 +188,12 @@ export function PlaceScreen({ id, state, open, onHome, words = null, guide = fal
       {scenario && (
         <section className="scenario" aria-labelledby="scenario-title" data-complete={scenario.complete ? "yes" : "no"}>
           <h2 id="scenario-title">Ціла справа: від розуміння до дії</h2>
-          <p>Одна життєва ситуація цього місця по кроках: спершу зрозуміти, потім сказати, потім написати. Можна повернутися до будь-якого пройденого кроку.</p>
+          <p>Одна ситуація по кроках: зрозуміти, сказати, написати.</p>
           {run && script && (
             <div className="scenario-role" data-testid="scenario-role">
               <p><strong>Твоя роль:</strong> {script.role_uk}</p>
               <p><strong>Мета:</strong> <UkWithFi text={script.goal_uk} /></p>
-              <p className="muted">Орієнтовно {countUk(script.minutes, ["хвилина", "хвилини", "хвилин"])}, без таймера. Перед кожним кроком умова трохи змінюється — як у житті. Після кроку перевір себе за критеріями: це твоя самооцінка, не оцінка.</p>
+              <p className="muted">Орієнтовно {countUk(script.minutes, ["хвилина", "хвилини", "хвилин"])}, без таймера. Перед кожним кроком умова трохи змінюється.</p>
             </div>
           )}
           <ol className="scenario-steps">
@@ -221,7 +221,7 @@ export function PlaceScreen({ id, state, open, onHome, words = null, guide = fal
       )}
 
       <h2 id="quests-title">Справи тут</h2>
-      <p className="muted">Розкладено за вміннями, як на іспиті YKI. У кожному розділі вгорі — справа, з якої можна почати; решта — під нею. Нічого не замкнено.</p>
+      <p className="muted">За вміннями, як на іспиті YKI. Можна почати з будь-якої.</p>
       <div data-testid="place-quests">
         {parts.map(pt => {
           const { title, fi } = PART_UK[pt.part];

@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page, openTile } from "./fixtures";
+import { expect, test, type Page, goOn, openList, openTile } from "./fixtures";
 import { readFileSync } from "node:fs";
 
 const FIRST = "Hei, haluan harjoitella suomea uudessa kielikahvilassa.";
@@ -9,7 +9,7 @@ async function open(page: Page) {
   await openTile(page, "nav-speaking");
 }
 async function start(page: Page) {
-  await page.goto("./"); await open(page);
+  await page.goto("./"); await open(page); await openList(page, "dialogues");
   await page.getByRole("button", { name: /Ensimmäinen kerta kielikahvilassa/ }).click();
 }
 async function saveExit(page: Page) {
@@ -18,7 +18,7 @@ async function saveExit(page: Page) {
   await expect(page.getByRole("heading", { name: "Що сьогодні робимо?" })).toBeVisible();
 }
 async function resume(page: Page) {
-  await page.reload(); await open(page);
+  await page.reload(); await open(page); await goOn(page);
   await expect(page.getByText(/Незавершений діалог відновлено/)).toBeVisible();
 }
 
@@ -44,15 +44,15 @@ test("Dialogue v7: stale tab cannot replace a learner's reply or change the chec
   await start(page);
   await page.getByLabel(/Твоя репліка фінською/).fill(FIRST);
   await saveExit(page);
-  await open(page);
+  await open(page); await goOn(page);
   const stale = await context.newPage();
-  await stale.goto("./"); await open(stale);
+  await stale.goto("./"); await open(stale); await goOn(stale);
   await expect(stale.getByLabel(/Твоя репліка фінською/)).toHaveValue(FIRST);
   await page.getByRole("button", { name: "Сказати" }).click();
   await expect(page.getByText(FIRST)).toBeVisible();
   await stale.getByRole("button", { name: "Сказати" }).click();
   await expect(stale.getByRole("alert")).toContainText("REVISION_CONFLICT");
-  await stale.reload(); await open(stale);
+  await stale.reload(); await open(stale); await goOn(stale);
   await expect(stale.getByText(FIRST)).toBeVisible();
 });
 
@@ -72,5 +72,5 @@ test("Dialogue v7 privacy inventory: unfinished text omitted from export and era
   await page.getByRole("button", { name: "Видалити прогрес навчання" }).click();
   await expect(page.getByRole("status").filter({ hasText: /Прогрес навчання видалено/ })).toBeVisible();
   await page.reload(); await open(page);
-  await expect(page.getByRole("heading", { name: "Діалоги: твоя репліка" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: /^Говоріння/ })).toBeVisible();
 });

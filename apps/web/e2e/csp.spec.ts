@@ -1,4 +1,4 @@
-import { expect, test, type Page, openTile, openExam } from "./fixtures";
+import { expect, test, type Page, openList, openTile, openExam } from "./fixtures";
 
 /** PR 1 (release): the built app carries a strict CSP and no screen violates it — everything is same-origin or blob:. */
 async function watchViolations(page: Page) {
@@ -26,12 +26,12 @@ test("no CSP violation across home, a mission, listening audio, reading, practic
   await openTile(page, "nav-mission");
   await expect(page.getByLabel("Впиши пропущену форму фінською")).toBeVisible();
   await page.goto("./");
-  await openTile(page, "nav-listening");
+  await openTile(page, "nav-listening"); await openList(page, "recordings");
   await page.getByRole("list", { name: "Аудіозаписи" }).getByRole("button", { name: /Kun verkkokaupan tilaus meni pieleen/ }).click();
   await page.getByRole("button", { name: "Пропустити й слухати" }).click();
   await expect(page.locator("audio")).toHaveCount(1);
   await page.goto("./");
-  await openTile(page, "nav-reading");
+  await openTile(page, "nav-reading"); await openList(page, "texts");
   await page.getByRole("button", { name: /Kirjaston kielikahvila/ }).click();
   await page.goto("./");
   await openTile(page, "nav-practice");

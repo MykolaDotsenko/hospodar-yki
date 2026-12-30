@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { readFileSync } from "node:fs";
-import { expect, test, type Page, openTile } from "./fixtures";
+import { expect, test, type Page, openList, openTile } from "./fixtures";
 import { finishClaesLesson } from "./helpers.ts";
 
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
@@ -106,7 +106,7 @@ test("new YouTube chapter links (CURATED-09): publisher offsets open externally;
 
 test("human-voiced story is a listening mission with credit; options are not always in the first position", async ({ page }) => {
   await page.goto("./");
-  await openTile(page, "nav-listening");
+  await openTile(page, "nav-listening"); await openList(page, "recordings");
   await page.getByRole("button", { name: /Todellinen prinsessa/ }).click();
   await page.getByRole("button", { name: "Пропустити й слухати" }).click();
   await expect(page.getByText(/живий голос, один читець/)).toBeVisible();

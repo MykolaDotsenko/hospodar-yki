@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { debouncedSave, flushOnLeave, waitingSaves } from "./leaveFlush.ts";
+import { debouncedSave, flushOnLeave, savesSettled, waitingSaves } from "./leaveFlush.ts";
 
 describe("a task's waiting save runs at the end of the pause, or at once when the learner leaves — never twice, never after it was cancelled", () => {
   afterEach(() => { vi.useRealTimers(); });
@@ -42,5 +42,19 @@ describe("a task's waiting save runs at the end of the pause, or at once when th
     expect(() => flushOnLeave()).not.toThrow();
     expect(ok).toHaveBeenCalledTimes(1);
     expect(waitingSaves()).toBe(0);
+  });
+
+  it("the next screen can wait for the save that leaving began; a failed save does not break it, a stuck one does not hold it", async () => {
+    let finish = () => {}; const order: string[] = [];
+    debouncedSave(() => new Promise<void>(done => { finish = () => { order.push("saved"); done(); }; }), 650);
+    flushOnLeave();
+    const next = savesSettled().then(() => order.push("read"));
+    await Promise.resolve(); expect(order).toEqual([]);
+    finish(); await next;
+    expect(order).toEqual(["saved", "read"]);
+    debouncedSave(() => Promise.reject(new Error("full")), 650); flushOnLeave();
+    await expect(savesSettled()).resolves.toBeUndefined();
+    debouncedSave(() => new Promise<void>(() => {}), 650); flushOnLeave();
+    await expect(savesSettled(20)).resolves.toBeUndefined();
   });
 });

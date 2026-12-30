@@ -123,7 +123,7 @@ test("an unfinished text keeps its step and answers; after seven days another te
 
   await page.clock.setFixedTime(new Date("2026-12-14T09:00:00"));
   await page.goto("./");
-  await openTile(page, "nav-reading");
+  await openTile(page, "nav-reading"); await page.locator('[data-opens="thought:all"]').click();
   const row = page.locator(`[data-opens="thought:${set.id}"]`);
   await expect(row).toContainText("сьогодні: новий текст");
   await row.click();

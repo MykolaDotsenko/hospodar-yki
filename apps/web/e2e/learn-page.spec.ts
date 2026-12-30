@@ -1,43 +1,91 @@
 import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
-import { expect, test, openLearnPage, openTile } from "./fixtures";
+import { expect, test, openLearnPage, openList, goOn, openTile } from "./fixtures";
 
-/** «Вивчення фінської» (owner request 25.12.2026): one system instead of four, short enough to see at a glance. */
+/** «Вивчення фінської» (owner requests 25.12 and 30.12.2026): one step to do now, five clean skills, one page per skill. */
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze()).violations
   .filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => v.id);
-const FOLDED = { reading: ["real", "library", "longread"], listening: ["sounds", "voices", "scenes", "media", "external"], speaking: ["practice", "pictures"], grammar: ["workshop", "meaning", "discovery"] };
+const wide = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+const pages = (page: Page) => page.evaluate(() => document.querySelector("main")!.scrollHeight / innerHeight);
+const SKILLS = { reading: ["Читання", 7], listening: ["Аудіювання", 15], writing: ["Письмо", 8], speaking: ["Говоріння", 13], grammar: ["Граматика", 5] } as const;
 
-test("the learning page: every exercise stands once, under the skill it trains; the folded line names what is inside; all five strands end within two phone screens (UX-05, UIO-01)", async ({ page }) => {
+test("the learning page: one thing to do now with one button on the first phone screen, then the basis, the five skills, life by places; every row stands once (UX-05, UIO-01)", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("./");
   await openLearnPage(page);
-  await expect(page.locator("main h2")).toHaveText(["Щодня", "Що тренувати", "Моє господарство у Фінляндії", "Усі навички разом"]);
+  await expect(page.locator("main nav h2")).toHaveText(["Основа", "За навичкою", "Моє господарство у Фінляндії", "Ігри, уроки, перевірка"]);
+  const go = page.getByTestId("learn-go"), box = (await go.boundingBox())!;
+  expect(box.y + box.height).toBeLessThan(844);
+  await expect(page.locator("main .btn")).toHaveCount(1);                              // one loud thing on the page
   const ids = await page.locator("main [data-testid^=nav-]").evaluateAll(els => els.map(e => e.getAttribute("data-testid")!));
-  expect(new Set(ids).size).toBe(ids.length);
-  expect(ids.length).toBe(28);                                                         // nothing was lost when the lists were merged; + the path of rules, the words and the game for today
-  for (const [strand, items] of Object.entries(FOLDED)) {
-    const fold = page.getByTestId(`more-${strand}`), line = fold.locator("summary");
-    await expect(line).toBeVisible();
-    await expect(line).toContainText(new RegExp(`Ще ${items.length} вид`));
-    expect((await line.locator("small").innerText()).split(", ").length).toBe(items.length);
-    for (const id of items) { await expect(fold.getByTestId(`nav-${id}`)).toHaveCount(1); await expect(page.getByTestId(`nav-${id}`)).toBeHidden(); }
-    expect((await line.boundingBox())!.height).toBeGreaterThanOrEqual(44);
-  }
-  const places = (await page.locator(".estate").boundingBox())!.y;
-  expect(places).toBeLessThan(2 * 844);                                                // what to train ends before the third screen
-  expect(await serious(page)).toEqual([]);
-  // Every row opened by the learner carries an icon that is really drawn.
-  for (const strand of Object.keys(FOLDED)) await page.getByTestId(`more-${strand}`).locator("summary").click();
+  expect(ids).toEqual(["rules", "sentences", "words", "course", "reading", "listening", "writing", "speaking", "grammar", "game-today", "games", "masterclass", "base", "diagnostic"].map(x => `nav-${x}`));
   expect(await page.locator("main [data-testid^=nav-] svg.icon").evaluateAll(els => els.filter(e => e.childElementCount === 0).length)).toBe(0);
-  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  expect((await page.locator(".estate").boundingBox())!.y).toBeLessThan(2 * 844);      // everything up to the skills takes two phone screens
+  expect(await wide(page)).toBeLessThanOrEqual(0);
   expect(await serious(page)).toEqual([]);
 });
 
-test("the learning page: a folded line says how much of it came back today, and an unfolded strand is still unfolded after Back from an exercise (UIO-08)", async ({ page }) => {
+test("the learning page and Home name the same next step, and one press leads to it (UIO-01, MODE-05)", async ({ page }) => {
+  await page.goto("./");
+  const said = await page.locator(".today .today-title").innerText();
+  await openLearnPage(page);
+  await expect(page.locator("#learn-now")).toHaveText(said);
+  await page.getByTestId("learn-go").click();
+  await expect(page.locator("#learn-title")).toHaveCount(0);
+  await expect(page.locator("main h1")).toBeFocused();
+});
+
+for (const width of [390, 320]) test(`a page for every skill: one thing to do now, then every kind of exercise as one row, short enough to look through; at ${width} px (UX-05, UIO-01, LEARN-02)`, async ({ page }) => {
+  await page.setViewportSize({ width, height: 844 });
+  await page.goto("./");
+  for (const [skill, [title, kinds]] of Object.entries(SKILLS)) {
+    await openLearnPage(page);
+    await expect(page.getByTestId(`nav-${skill}`)).toContainText(new RegExp(`${kinds} вид`));
+    await page.getByTestId(`nav-${skill}`).click();
+    await expect(page.locator("#skill-title")).toContainText(title);
+    await expect(page.getByTestId("skill-now")).toContainText("Почни звідси");
+    await expect(page.locator("main .btn")).toHaveCount(1);
+    const box = (await page.getByTestId("skill-go").boundingBox())!;
+    expect(box.y + box.height, skill).toBeLessThan(844);
+    await expect(page.locator("main .choice")).toHaveCount(kinds);
+    if (width === 390) expect(await pages(page), skill).toBeLessThan(3.2);              // the listening page was thirteen screens long
+    expect(await wide(page), skill).toBeLessThanOrEqual(0);
+    expect(await serious(page), skill).toEqual([]);
+    await page.getByTestId("up").click();
+  }
+});
+
+test("one step up is always in the same place: a list returns to its skill, a skill to the learning page, Back does the same and finds the row again; at the top of a section there is nothing above (UX-05, UIO-08)", async ({ page }) => {
+  await page.goto("./");
+  await expect(page.getByTestId("up")).toHaveCount(0);
+  await openTile(page, "nav-listening");
+  await openList(page, "recordings");
+  const levels = (await page.getByRole("list", { name: "Аудіозаписи" }).locator("small").allInnerTexts()).map(t => /[ABC]\d\.\d\+?|[ABC]\d\+?/.exec(t)![0]);
+  expect(levels).toEqual([...levels].sort());                                          // from the easier to the harder
+  await page.goBack();
+  await expect(page.locator("#skill-title")).toBeVisible();
+  await expect(page.getByTestId("nav-recordings")).toBeInViewport();
+  await openList(page, "videos");
+  await expect(page.getByTestId("up")).toHaveText("Аудіювання");
+  await page.getByTestId("up").click();
+  await expect(page.locator("#skill-title")).toBeFocused();
+  await page.getByTestId("nav-briefs").click();                                        // a kind with a screen of its own
+  await expect(page.getByTestId("up")).toHaveText("Аудіювання");
+  await page.getByTestId("up").click();
+  await expect(page.getByTestId("up")).toHaveText("Вивчення фінської");
+  await page.getByTestId("up").click();
+  await expect(page.locator("#learn-title")).toBeFocused();
+  await expect(page.getByTestId("up")).toHaveCount(0);
+  await page.getByTestId("section-yki").click();
+  await expect(page.getByTestId("up")).toHaveCount(0);
+  await page.getByTestId("yki-reading").click();
+  await expect(page.getByTestId("up")).toHaveText("Підготовка до YKI");
+});
+
+test("what came back today leads the page of its skill and stands on its row; the learning page counts it (UIO-08, COG-11)", async ({ page }) => {
   await page.goto("./");
   await openLearnPage(page);
-  const line = page.getByTestId("more-speaking").locator("summary");
-  await expect(line).not.toContainText("на сьогодні");
+  await expect(page.getByTestId("nav-speaking")).not.toContainText("на сьогодні");
   await openTile(page, "nav-practice");
   await page.getByRole("button", { name: /Фрази для життя/ }).click();
   await page.getByRole("button", { name: /^Картка 1 / }).click();
@@ -51,14 +99,44 @@ test("the learning page: a folded line says how much of it came back today, and 
   await page.clock.setFixedTime(new Date(Date.now() + 2 * 86_400_000));
   await page.goto("./");
   await openLearnPage(page);
-  await expect(line).toContainText("Ще 2 види вправ · на сьогодні: 1");
-  await expect(page.getByTestId("more-reading").locator("summary")).not.toContainText("на сьогодні");
-  await line.click();
-  await expect(page.getByTestId("nav-practice")).toContainText("повторити 1");
-  await page.getByTestId("nav-pictures").click();
-  await expect(page.locator("#learn-title")).toHaveCount(0);
+  await expect(page.getByTestId("nav-speaking")).toContainText("на сьогодні: 1");
+  await expect(page.getByTestId("nav-reading")).not.toContainText("на сьогодні");
+  await page.getByTestId("nav-speaking").click();
+  await expect(page.getByTestId("skill-now")).toContainText("Повернулося сьогодні");
+  await expect(page.getByTestId("skill-now")).toHaveAttribute("data-kind", "practice");
+  await expect(page.getByTestId("nav-practice")).toContainText("на сьогодні: 1");
+  await page.getByTestId("skill-go").click();
+  await expect(page.getByRole("button", { name: /Фрази для життя/ })).toBeVisible();
+});
+
+test("settings are one line at the foot of the page and open whole; the task on a phone starts higher (UIO-01, COG-07)", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("./");
+  await expect(page.locator("#theme")).toBeHidden();
+  await page.getByTestId("settings").locator("summary").click();
+  for (const id of ["#theme", "#contrast", "#font"]) await expect(page.locator(id)).toBeVisible();
+  await openTile(page, "nav-mission");
+  expect((await page.locator(".prompt[lang=fi]").boundingBox())!.y).toBeLessThan(340);
+  const marks = await page.locator(".confidence-set .radio").evaluateAll(els => new Set(els.map(e => Math.round(e.getBoundingClientRect().top))).size);
+  expect(marks).toBeLessThanOrEqual(2);                                                 // the optional mark takes a line or two, not three rows
+});
+
+test("Back from a task never opens it again: the page of the skill offers the unfinished task first and keeps every other exercise open (COG-11, UIO-08, LEARN-02)", async ({ page }) => {
+  await page.goto("./");
+  await openTile(page, "nav-writing"); await openList(page, "formal");
+  await page.getByRole("button", { name: /Kosteusvaurio epäilyttää/ }).click();
+  const box = page.getByLabel(/Твій текст фінською/);
+  await box.fill("Hei! Kylpyhuoneessa on läikkä.");
   await page.goBack();
-  await expect(page.locator("#learn-title")).toBeVisible();
-  await expect(page.getByTestId("nav-pictures")).toBeVisible();
-  await expect(page.getByTestId("nav-library")).toBeHidden();
+  const now = page.getByTestId("skill-now");
+  await expect(page.locator("#skill-title")).toBeVisible();
+  await expect(now).toHaveAttribute("data-kind", "unfinished");
+  await expect(now.locator("h2 span")).toHaveAttribute("lang", "fi");
+  await expect(now).toContainText("Твої відповіді збережено");
+  await page.getByTestId("nav-letter").click();                                      // another kind of writing is not held back
+  await expect(page.locator("#skill-title")).toHaveCount(0);
+  await expect(page.getByTestId("up")).toHaveText("Письмо");
+  await page.getByTestId("up").click();
+  await goOn(page);
+  await expect(box).toHaveValue("Hei! Kylpyhuoneessa on läikkä.");
 });

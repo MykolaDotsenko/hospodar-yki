@@ -167,7 +167,7 @@ test("the own 30 seconds: they start with the learner's own tap, end with a calm
   await page.clock.install({ time: new Date("2026-12-22T09:00:00") });
   await page.goto("./");
   await openTile(page, "nav-speaking");
-  await page.getByTestId("dialogue-to-series").click();
+  await page.getByTestId("nav-series").click();
   await page.getByLabel(/Записати мене/).check();
   await page.getByLabel(/30 секунд на відповідь/).check();
   await page.getByRole("button", { name: "Почати", exact: true }).click();

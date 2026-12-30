@@ -16,7 +16,7 @@ import { TrustNote } from "../ui/TrustNote.tsx";
 import { LocationScheme } from "../ui/LocationScheme.tsx";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
-import { debouncedSave } from "../ui/leaveFlush.ts";
+import { debouncedSave, savesSettled } from "../ui/leaveFlush.ts";
 import { DiscardDraft } from "../ui/DiscardDraft.tsx";
 import { OwnTextLook } from "../ui/OwnTextLook.tsx";
 import { startStep } from "../ui/stepStart.ts";
@@ -111,7 +111,7 @@ export function MissionScreen({ repository, snapshot, onSaved, onHome, initialTa
 
   useEffect(() => {
     let alive = true;
-    void repository.readMissionDraft().then(draft => {
+    void savesSettled().then(() => repository.readMissionDraft()).then(draft => {
       if (!alive) return;
       if (draft) {
         draftRevision.current = draft.revision;
@@ -160,7 +160,7 @@ export function MissionScreen({ repository, snapshot, onSaved, onHome, initialTa
     const generation = editGeneration.current;
     return debouncedSave(() => {      // at the end of the pause, or at once when the learner leaves
       if (generation !== editGeneration.current) return;
-      void enqueueCheckpoint(mission, input).catch(e => {
+      return enqueueCheckpoint(mission, input).catch(e => {
         setDraftStatus("error");
         setError("Автозбереження не підтверджено (" +
           String((e as { code?: string })?.code ?? "SAVE_FAILED") + "). " + writeFailureAdvice(e));
@@ -369,8 +369,7 @@ export function MissionScreen({ repository, snapshot, onSaved, onHome, initialTa
             {draftStatus === "saving" ? "Зберігаю чернетку…" :
               draftStatus === "saved" ? "Чернетку збережено на цьому пристрої." :
               draftStatus === "error" ? "Останні зміни не підтверджено. Використай «Зберегти та вийти»." :
-              "Зміни в полі автоматично зберігаються після короткої паузи. Для негайного збереження — «Зберегти та вийти»."}
-            {" "}Чернетка не вважається завершеною місією.
+              "Чернетка зберігається сама."}
           </p>
         </form>
       )}

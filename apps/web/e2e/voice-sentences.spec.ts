@@ -108,7 +108,7 @@ test("one sentence in two voices: after seven days two new sentences come withou
 
   await page.clock.setFixedTime(new Date("2026-12-30T09:00:00+02:00"));
   await page.reload();
-  await tileSays(page, "nav-voices", "перевірка сьогодні: 1");
+  await tileSays(page, "nav-voices", "на сьогодні: 1");
   await expect(main(page)).toContainText("Послухай нові речення двома голосами");
   await openTile(page, "nav-voices");
   await expect(row(page)).toContainText("перевірка сьогодні: нові речення");

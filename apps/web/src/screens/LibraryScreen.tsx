@@ -60,7 +60,7 @@ export function LibraryScreen({ repository, snapshot, onSaved, onHome, initialId
     return () => { alive = false; };
   }, [repository, snapshot.revision, open]);
   useSubScreen(open ? `text:${open}` : "library");
-  if (open) return <ReadingScreen repository={repository} snapshot={snapshot} onSaved={onSaved} onHome={onHome} initialId={open} listenFirst={listenFirst}
+  if (open) return <ReadingScreen repository={repository} snapshot={snapshot} onSaved={onSaved} onHome={onHome} initialId={open} listenFirst={listenFirst} nav={{ open: () => setOpen(null), has: () => false }}
     back={{ label: "До бібліотеки", go: () => setOpen(null) }} />;
 
   const today = localDate();

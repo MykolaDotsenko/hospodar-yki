@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page, openTile } from "./fixtures";
+import { expect, test, type Page, openList, openTile } from "./fixtures";
 import { DIAGNOSTIC_LISTENING_KEYS, throughDiagnosticListening, throughSecondListen } from "./helpers";
 
 const T0 = new Date("2026-11-03T09:00:00+02:00");
@@ -164,7 +164,7 @@ test("GL-03 speaking: the delayed check is answered aloud — an own take after 
 test("GL-03 listening: audio first, a lesson never met before; text support saves ungraded", async ({ page }) => {
   await page.clock.install({ time: T0 });
   await page.goto("./");
-  await openTile(page, "nav-listening");
+  await openTile(page, "nav-listening"); await openList(page, "recordings");
   await page.getByRole("list", { name: "Аудіозаписи" }).getByRole("button", { name: /Kun verkkokaupan tilaus meni pieleen/ }).click();
   await page.getByRole("button", { name: "Пропустити й слухати" }).click();
   await page.locator("audio").evaluate(a => a.dispatchEvent(new Event("playing")));
@@ -226,7 +226,7 @@ test("LE-01 after a delayed listening check showed its keys, the same recording 
 
   // The same recording in LEARN: said to be a repeat before the first answer; saved without points.
   await page.goto("./");
-  await openTile(page, "nav-listening");
+  await openTile(page, "nav-listening"); await openList(page, "recordings");
   const row = page.getByRole("list", { name: "Аудіозаписи" }).getByRole("button", { name: title }).first();
   await expect(row).toContainText("уже прослухано");                    // the list knows it too, before it is opened
   await row.click();
