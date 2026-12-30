@@ -108,7 +108,7 @@ function Stage({ s, at, open, words, goals, go }: { s: GuideStage; at: boolean; 
       <summary><span>{courseStage(s.stage).title}{at && " · ти тут"}<small>правила {s.rules.done}/{s.rules.of} · речення {s.sentences.done}/{s.sentences.of} · теми {s.themes.done}/{s.themes.of}</small></span></summary>
       <ul className="choices">
         {line("rules", "Правила", s.rules.done, s.rules.of, rule && rule.strand !== "themes" ? <>далі: {guideTitle(rule)}</> : "повторюй упереміш", () => rule && rule.strand !== "themes" ? go("rules", rule.id) : go("rules"))}
-        {line("sentences", "Цілі речення", s.sentences.done, s.sentences.of, set && set.strand !== "themes" ? <>далі: {guideTitle(set)}</> : "відкриються після своїх правил", () => set && set.strand !== "themes" ? go("sentences", set.id) : go("sentences"))}
+        {line("sentences", "Цілі речення", s.sentences.done, s.sentences.of, set && set.strand !== "themes" ? <>далі: {guideTitle(set)}</> : "прийдуть після своїх правил", () => set && set.strand !== "themes" ? go("sentences", set.id) : go("sentences"))}
         {line("themes", "Теми", s.themes.done, s.themes.of, theme?.strand === "themes" && <>далі: {unitName(theme.move.unit)}</>, () => theme?.strand === "themes" ? go("course", theme.move.unit.id) : go("course"))}
         <li><button type="button" className="choice" data-testid={`road-${s.stage}-words`} onClick={() => go("words", stagePage(s.stage))}><span>Слова: {w.mine + w.known} з {w.of}</span><small>знаєш або вчиш · за типами: дієслова, іменники, прикметники…</small></button></li>
       </ul>
