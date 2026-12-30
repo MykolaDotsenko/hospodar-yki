@@ -12,7 +12,7 @@ import { studyWords } from "./content/myWords.ts";
 import { useWords } from "./ui/useWords.ts";
 import { lazyPart } from "./ui/lazyPart.ts";
 import { NotLoaded, NotRead, Opening } from "./ui/Opening.tsx";
-import { OwnTextsContext } from "./ui/ownTextsContext.ts";
+import { OwnTextsContext, OwnWordsContext } from "./ui/ownTextsContext.ts";
 import { WordSaverContext } from "./ui/wordSaver.ts";
 import { MissionScreen } from "./screens/MissionScreen.tsx";
 import { ImportScreen } from "./screens/ImportScreen.tsx";
@@ -403,7 +403,7 @@ export function App({ repository, examRepository, voiceStore, wordStore, markUrl
         )}
         {up && <nav className="wrap up" aria-label="На рівень вище"><button type="button" className="link-btn" data-testid="up" onClick={() => goTo(up)}>{VIEW_TITLE[up]}</button></nav>}
       </header>
-      <OwnTextsContext value={snapshot?.state ?? null}><WordSaverContext value={wordSaver}>
+      <OwnTextsContext value={snapshot?.state ?? null}><OwnWordsContext value={allWords}><WordSaverContext value={wordSaver}>
       <main id="main" className={view === "about" ? "about-main" : "wrap"} tabIndex={-1}>
         {updateReady && view !== "exam" && (                                   // WEB-06 update guard: never offered inside the exam
           <div className="feedback" role="status"><p>Доступна нова версія застосунку. Прогрес збережено на пристрої й не зміниться.</p>
@@ -552,7 +552,7 @@ export function App({ repository, examRepository, voiceStore, wordStore, markUrl
             initialTaskId={startId} workshop={fromWorkshop ? { label: "До майстерні слабких місць", onBack: () => goTo("workshop") } : unit ? { label: courseBack!.label, onBack: courseBack!.go, course: true } : undefined} />
         )}
       </main>
-      </WordSaverContext></OwnTextsContext>
+      </WordSaverContext></OwnWordsContext></OwnTextsContext>
       <footer className="wrap footer">
         <p>Незалежний навчальний застосунок, не пов'язаний з OPH/JYU. Не є офіційним YKI. Прогрес зберігається лише на цьому пристрої.</p>
         {!focused && <>

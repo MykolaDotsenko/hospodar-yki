@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { FieldStrip, WordFieldPage } from "../ui/WordField.tsx";
-import { localDate, PLACE_IDS, wordKey, wordReady, wordsDue, WORD_SESSION_SIZE, type PlaceId, type StudyWord } from "@hospodar/domain";
+import { localDate, PLACE_IDS, wordKey, wordReady, wordsDue, WORD_SESSION_SIZE, type LearnerState, type PlaceId, type StudyWord } from "@hospodar/domain";
 import { entryInput, examDayWords, instructionWords, linkWords, lookUp, THEME_WORDS, themeVocabulary, themeWords, THINGS, type InstructionGroup, type LexiconEntry, type LinkGroup } from "../content/lexicon.ts";
 import { withoutMarked } from "../content/myWords.ts";
+import { freeTexts } from "../content/ownTextLabels.ts";
 import { canHear } from "../content/wordAudio.ts";
 import { places } from "../content/places.ts";
 import { SayWord, useFinnishVoice } from "../ui/DeviceVoice.tsx";
@@ -10,6 +11,7 @@ import { countUk, dateUk, whenUk } from "../ui/formatUk.ts";
 import { Icon } from "../ui/icons.tsx";
 import { Eyebrow } from "../ui/MissionChrome.tsx";
 import { WordPicture } from "../ui/WordPicture.tsx";
+import { useUsedWords } from "../ui/WordsInText.tsx";
 import { CORE_PAGE, CoreWords } from "./CoreWords.tsx";
 import { CROSSWORD_PAGE, CrosswordPage } from "./CrosswordScreen.tsx";
 import { DailyWords, FindNew } from "./DailyWords.tsx";
@@ -62,17 +64,19 @@ export function WordsScreen({ page, go, onHome, unreadable, ...p }: StudyProps &
   return <WordList {...p} unreadable={unreadable} missing={!!page} go={study} onHome={onHome} />;
 }
 
-type Show = "all" | "due" | "hard" | "empty";
+type Show = "all" | "due" | "hard" | "empty" | "used";
 const PAGE = 60;
 
-function WordList({ words, own, store, go, onHome, unreadable, missing }: StudyProps & { go: (page: string | null) => void; onHome: () => void; unreadable: number; missing: boolean }) {
+function WordList({ words, own, store, snapshot, go, onHome, unreadable, missing }: StudyProps & { go: (page: string | null) => void; onHome: () => void; unreadable: number; missing: boolean }) {
   const today = localDate();
   const [find, setFind] = useState(""), [show, setShow] = useState<Show>("all"), [limit, setLimit] = useState(PAGE);
   const due = wordsDue(words, today), ready = words.filter(wordReady), empty = words.length - ready.length, named = ready.filter(w => nameable(w, own)).length, voiced = ready.filter(canHear).length;
   const next = due.length === 0 ? ready.map(w => w.card.due).sort()[0] : undefined;
   const q = wordKey(find), qUk = find.trim().toLocaleLowerCase("uk");
   const hard = (w: StudyWord) => w.card.failures >= 2 && w.card.stage < 3;
-  const shown = words.filter(w => (show === "all" || (show === "due" ? due.includes(w) : show === "empty" ? !wordReady(w) : hard(w))) &&
+  const mine = useMemo(() => show === "used" ? freeTexts(snapshot.state) : [], [show, snapshot.state]), read = useUsedWords(mine, show === "used" ? ready : []);
+  const used = useMemo(() => new Set((read ?? []).flat().map(u => u.key)), [read]), reading = show === "used" && mine.length > 0 && ready.length > 0 && !read;
+  const shown = words.filter(w => (show === "all" || (show === "used" ? used.has(w.key) : show === "due" ? due.includes(w) : show === "empty" ? !wordReady(w) : hard(w))) &&
     (!qUk || wordKey(w.fi).includes(q || "\u0000") || w.uk.toLocaleLowerCase("uk").includes(qUk)));
   const session = Math.min(due.length, WORD_SESSION_SIZE);
   return (
@@ -124,9 +128,10 @@ function WordList({ words, own, store, go, onHome, unreadable, missing }: StudyP
           <select id="wd-show" value={show} onChange={e => { setShow(e.target.value as Show); setLimit(PAGE); }}>
             <option value="all">усі слова ({words.length})</option><option value="due">на сьогодні ({due.length})</option>
             <option value="hard">важкі ({words.filter(hard).length})</option><option value="empty">без значення ({empty})</option>
+            <option value="used">є в моїх останніх текстах</option>
           </select>
         </div>
-        <p className="muted" role="status">{shown.length === words.length ? "" : shown.length ? `Знайдено: ${shown.length}.` : "Нічого не знайдено."}</p>
+        <p className="muted" role="status">{reading ? "Перечитую твої тексти…" : shown.length === words.length ? "" : shown.length ? `Знайдено: ${shown.length}.` : "Нічого не знайдено."}</p>
         <ul className="choices word-rows" aria-labelledby="wd-all">
           {shown.slice(0, limit).map(w => <li key={w.key}><button type="button" className="choice word-row" data-testid="word-row" onClick={() => go(w.key)}>
             <span className="word-row-text"><span lang="fi" className="word-row-fi">{w.fi}</span><span>{w.uk || "значення ще немає"}</span>
@@ -138,6 +143,14 @@ function WordList({ words, own, store, go, onHome, unreadable, missing }: StudyP
       <div className="actions"><button type="button" className="btn secondary" onClick={onHome}>На головну</button></div>
     </section>
   );
+}
+/** Where the learner has used the word in an own text of the recent history: the sentence as they wrote it, slips and all. */
+const MINE_AT_ONCE = 2;
+function InMyTexts({ word, state }: { word: StudyWord; state: LearnerState }) {
+  const texts = useMemo(() => freeTexts(state), [state]), one = useMemo(() => wordReady(word) ? [word] : [], [word]);
+  const found = [...new Set((useUsedWords(texts, one) ?? []).flat().map(u => u.sentence))].slice(0, MINE_AT_ONCE);
+  if (found.length === 0) return null;
+  return <div data-testid="word-in-my-texts"><h2>У твоїх текстах</h2><ul className="skill-lines">{found.map(s => <li key={s} lang="fi">{s}</li>)}</ul></div>;
 }
 const CatchHint = () => <p className="muted">У будь-якій вправі виділи фінське слово пальцем або мишею: унизу з'явиться «Додати в словник». Слово збережеться разом із реченням.</p>;
 
@@ -176,6 +189,7 @@ function WordPage({ word, own, store, onWords, repository, snapshot, onSaved, on
       <p className="muted">{word.kind === "marked" ? <>Позначено тут: <span lang="fi">{word.from}</span></> : <>Звідки: {word.from}</>}. {word.card.reviews ? `Повторень: ${word.card.reviews}. ` : "Ще не повторювалося. "}
         {wordReady(word) && <>Наступне: {word.card.due <= today ? "сьогодні" : whenUk(word.card.due, today)}.</>}</p>
       {stored && wordReady(word) && <OwnSentence word={word} own={stored} store={store} onWords={onWords} />}
+      <InMyTexts word={word} state={snapshot.state} />
       <h2>Перевірити в іншому словнику</h2>
       <p>Відкриється сайт в інтернеті; туди піде лише це слово.</p>
       <ul className="word-links">

@@ -20,6 +20,11 @@
       <!-- Shown after some seconds by a small file of its own (late-line-plugin.ts): the app's script is not here yet. -->
       <p id="late-line" hidden>Перше відкриття на повільному зв'язку триває довше. Якщо нічого не змінюється, <a href="./">відкрий сторінку ще раз</a>.</p></main>
   </div>
+  <!-- The letters the first screens need and this page does not use: bold Ukrainian (every heading) and Finnish. A browser asks
+       for a face only when something is set in it. Without this line they came after Home was drawn: a long heading went from
+       two lines to one, everything below rose by 44 px, and a press landed beside its button (WebKit, 30.12.2026). Not a
+       <link rel="preload">: Safari keeps one that failed (WebKit bug 270357). -->
+  <p class="first-letters" aria-hidden="true"><strong>Я</strong> <span lang="fi">ä</span></p>
   <noscript><p class="wrap">Hospodar YKI працює в браузері з увімкненим JavaScript.</p></noscript>
   <script type="module" src="/src/main.tsx"></script>
 </body>

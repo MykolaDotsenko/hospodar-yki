@@ -60,14 +60,15 @@ export type ExamTaskPhase = "read" | "key" | "answer" | "cover" | "add" | "weak"
 export type ExamTaskEvent =
   | { type: "READ"; marked: number[]; to: number }
   | { type: "CONTINUE" }
-  | { type: "ANSWER"; text?: string; aloud?: boolean }
+  | { type: "ANSWER"; text?: string; aloud?: boolean; words?: boolean }
   | { type: "COVER"; at: number[] }
   | { type: "ADD"; text?: string; aloud?: boolean }
   | { type: "SKIP" }
   | { type: "WEAK"; reasons: number[] }
   | { type: "TAKE"; which: number }
   | { type: "AGAIN"; text?: string; aloud?: boolean };
-export interface OwnAnswer { text: string; aloud: boolean }
+/** `words`: Finnish words of the learner's own dictionary were open while this was written. */
+export interface OwnAnswer { text: string; aloud: boolean; words?: true }
 export interface ExamTaskSession {
   setId: string; mode: ExamTaskMode; phase: ExamTaskPhase; preview: boolean;
   read: { marked: number[]; to: number } | null;
@@ -123,10 +124,10 @@ export function createExamTask(set: ExamTaskSet, mode: ExamTaskMode, opts: { rev
   if (!validateExamTaskSet(set)) throw new TypeError("Invalid exam task set");
   return { setId: set.id, mode, phase: "read", preview: !!opts.reviewerPreview, read: null, own: null, cover: null, added: null, coverAgain: null, weak: null, take: null, again: null };
 }
-const answerOf = (set: ExamTaskSet, ev: { text?: string; aloud?: boolean }): OwnAnswer => {
+const answerOf = (set: ExamTaskSet, ev: { text?: string; aloud?: boolean; words?: boolean }): OwnAnswer => {
   const text = String(ev.text ?? "").slice(0, MAX_TEXT).trim(), aloud = set.skill === "speaking" && ev.aloud === true;
   if (!text && !aloud) throw new Error("Empty answer");
-  return { text, aloud };
+  return { text, aloud, ...(ev.words === true ? { words: true as const } : {}) };
 };
 /** How many own sentences there are to point at; an answer said aloud only has «said». */
 const places = (a: OwnAnswer): number => a.text ? ownSentences(a.text).length : 1;
@@ -197,7 +198,7 @@ export function completeExamTask(state: LearnerState, s: ExamTaskSession, set: E
   const mission = examTaskMissionResult(s, set), own = s.own!;
   const next = completeMission(state, mission, now);
   if (s.mode === "discover") next.cards[set.id] = { ...next.cards[set.id]!, due: plusLocalDays(now, DISCOVERY_CHECK_DAYS) };
-  return addDiagnostic(next, { skill: set.skill, taskId: examTaskOf(set, s.mode).id, status: "ungraded", response: own.text || "[said aloud, not recorded here]" }, now);
+  return addDiagnostic(next, { skill: set.skill, taskId: examTaskOf(set, s.mode).id, status: "ungraded", response: own.text ? `${own.words ? "[own text, own dictionary words shown] " : ""}${own.text}` : "[said aloud, not recorded here]" }, now);
 }
 /** The two runs still in the recent history (null: not done, or the record has left it). */
 export function examTaskOutcomes(setId: string, attempts: LearnerState["attempts"]): { run: ExamTaskResult | null; check: ExamTaskResult | null } {

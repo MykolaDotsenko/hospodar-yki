@@ -2,3 +2,4 @@
 export { checkFinnish, correctedText } from "./finnishCheck.ts";
 export { FinnishLexicon } from "./finnishLexicon.ts";
 export { linkFindings } from "./textLinks.ts";
+export { wordFinder } from "./usedWords.ts";

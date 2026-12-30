@@ -84,5 +84,6 @@ describe("writing clinic: optional own plan before writing (pre-task-planning)",
     expect(planned).toMatchObject({ status: "ungraded" });
     expect(planned!.response).toMatch(/^\[independent draft after an own plan; self-check 0\//);
     expect(clinicEvidence(s, I, "draft")[0]!.response).toMatch(/^\[independent draft; self-check/);
+    expect(clinicEvidence(s, I, "draft", { planned: true, words: true })[0]!.response).toMatch(/^\[independent draft after an own plan with own dictionary words shown; self-check 0\//);
   });
 });

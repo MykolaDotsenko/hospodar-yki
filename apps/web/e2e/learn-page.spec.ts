@@ -118,6 +118,7 @@ test("what came back today leads the page of its skill and stands on its row; th
 test("settings are one line at the foot of the page and open whole; the task on a phone starts higher (UIO-01, COG-07)", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("./");
+  await expect(page.locator("#home-title")).toBeVisible();                              // while the app opens the foot stands higher: a press then misses the line as it moves down
   await expect(page.locator("#theme")).toBeHidden();
   await page.getByTestId("settings").locator("summary").click();
   for (const id of ["#theme", "#contrast", "#font"]) await expect(page.locator(id)).toBeVisible();

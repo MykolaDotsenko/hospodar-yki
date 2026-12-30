@@ -45,6 +45,7 @@ main .pill { white-space: normal; }   /* R10-16: the native file picker never wi
 .wrap { max-width: 860px; margin: 0 auto; padding: 0 var(--space-base); }
 .skip { position: absolute; left: -9999px; top: 0; background: var(--white); padding: var(--space-sm); z-index: 5; }
 .skip:focus { left: var(--space-sm); }
+.first-letters { position: absolute; top: 0; left: 0; margin: 0; visibility: hidden; }   /* index.html: asks for two faces early; drawn for nobody */
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .topbar { border-bottom: 2px solid var(--ink); }
@@ -257,6 +258,10 @@ code.hash { overflow-wrap: anywhere; word-break: break-all; font-size: .85em; }
 .why { margin: 0 0 var(--space-base); padding: var(--space-md) var(--space-base); border: 1px solid var(--stroke); background: var(--surface-subtle); }
 .why summary { cursor: pointer; font-weight: 700; color: var(--navy); min-height: 24px; }
 .why ul { margin: var(--space-sm) 0; padding-left: 1.2em; }
+.why ul.skill-lines { padding-left: 0; }
+.actions + .words-for-text { margin-top: var(--space-md); }
+.words-for-text li { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--space-sm); }
+.words-for-text .link-btn { margin-left: auto; }
 /* EXAM results: the learner's own open answer, read again after the finish; line breaks kept, ~70 characters a line */
 .discard-confirm { flex-basis: 100%; }                 /* inside an .actions row: the question takes its own line */
 .discard-confirm p { margin: 0; }

@@ -83,6 +83,19 @@ test("the app's script is only slow: one quiet line, then the explanation, and n
   expect(opened).toBe(1);
 });
 
+test("the letters of the first screens arrive while the app opens, so no heading changes its number of lines under the learner's finger", async ({ page }) => {
+  let go = () => {};
+  const wait = new Promise<void>(done => { go = done; }), came = new Set<string>();
+  page.on("requestfinished", r => { const face = r.url().match(/\/assets\/(arsenal-cyrillic-700|finlandica-latin-wght)-/)?.[1]; if (face) came.add(face); });
+  await page.route(/\/assets\/index-[^/]*\.js$/, async route => { await wait; await route.continue(); });
+  await page.goto("./", { waitUntil: "commit" });
+  await expect(page.getByRole("status")).toHaveText("Відкриваю…");
+  await expect.poll(() => [...came].sort()).toEqual(["arsenal-cyrillic-700", "finlandica-latin-wght"]);   // the app's own script is still on its way
+  await expect(page.locator(".first-letters")).toBeHidden();                    // for the browser, not for the learner
+  go();
+  await expect(page.getByRole("heading", { name: "Що сьогодні робимо?" })).toBeVisible();
+});
+
 test("a screen whose file does not arrive: the app stays, names it and offers to try again; the other sections still open", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   const file = /\/assets\/ExamScreen-[^/]*\.js$/;

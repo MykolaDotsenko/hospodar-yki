@@ -21,6 +21,7 @@ import { SpokenForms } from "../ui/SpokenForms.tsx";
 import { OwnTextAfter, OwnTextCues } from "../ui/OwnTextCues.tsx";
 import { useEarlierReady } from "../ui/OwnRepeats.tsx";
 import { useEarlyCheck } from "../ui/TextCheck.tsx";
+import { WordsForText } from "../ui/WordsForText.tsx";
 import { useSubScreen } from "../ui/useSubScreen.ts";
 import { countUk } from "../ui/formatUk.ts";
 import { startStep } from "../ui/stepStart.ts";
@@ -148,6 +149,7 @@ function Clinic({ item, repository, snapshot, initialDraft, onSaved, onExit, onH
   // Optional own plan (pre-task-planning): session only, never stored or scored; in view while writing, back next to the model.
   const [planStep, setPlanStep] = useState<"none" | "editing" | "done">("none");
   const [plan, setPlan] = useState("");
+  const wordsShown = useRef(false);                                 // Finnish words of the own dictionary were open while writing
   const ownPlan = planStep === "done" && plan.trim() ? plan.trim() : null;
   useLayoutEffect(() => { startStep(heading.current); }, [s.phase]);
 
@@ -218,7 +220,7 @@ function Clinic({ item, repository, snapshot, initialDraft, onSaved, onExit, onH
       const current = latest.current;
       next = clinicReducer(clinicReducer(current, item, { type: "DRAFT_SAVED" }), item, { type: "CONTINUE" });
       newState = snap.current.state;
-      for (const ev of clinicEvidence(current, item, "draft", { planned: Boolean(ownPlan) })) newState = addDiagnostic(newState, ev);
+      for (const ev of clinicEvidence(current, item, "draft", { planned: Boolean(ownPlan), words: wordsShown.current })) newState = addDiagnostic(newState, ev);
     } catch (e) { setError("Не вдалося підготувати запис (" + code(e) + ")."); return; }
     busy.current = true; setWorking(true); generation.current++; setError(null); setStatus("saving");
     try {
@@ -336,6 +338,7 @@ function Clinic({ item, repository, snapshot, initialDraft, onSaved, onExit, onH
             <div className="actions"><button type="button" className="btn secondary" onClick={() => setPlanStep("editing")}>Спершу скласти план (за бажанням)</button></div>
           )}
           {s.phase === "write" && ownPlan && <div className="plan-back" data-testid="clinic-plan"><strong>Твій план:</strong> {ownPlan}</div>}
+          {s.phase === "write" && <WordsForText key={item.id} place={themeOf(item)} onShown={() => { wordsShown.current = true; }} />}
           {textarea(s.phase === "write" ? "cl-draft" : "cl-transfer",
             s.phase === "write" ? "Твій текст фінською (зразок з'явиться пізніше)" : "Твій новий текст фінською (зразка й чернетки тут немає)")}
           <div className="actions"><button type="submit" className="btn" disabled={working}>{s.phase === "write" ? "Готово — перевірити себе" : working ? "Зберігаю…" : "Зберегти й завершити"}</button></div>

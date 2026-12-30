@@ -69,6 +69,9 @@ describe("«Від завдання до тексту» (LEARN-11, yki-construct
     expect(state.attempts[0]).toMatchObject({ taskId: set.id, grammarTag: "yt run r:3/3+0 a:1 c:2/3/3", firstCorrect: true, repairCorrect: null });
     expect(state.diagnostics[0]).toMatchObject({ skill: "writing", taskId: "yt-w-koe-1", status: "ungraded", response: own });
     expect([state.cards[set.id]!.due, discoveryStatus(set, state, "2026-12-08").state]).toEqual([plusLocalDays(day, 7), "waiting"]);
+    const helped = completeExamTask(blankState(), run(whole.map(e => e.type === "ANSWER" ? { ...e, words: true } : e)), set, day);   // Finnish words of the own dictionary were open
+    expect(helped.diagnostics.at(-1)!.response).toMatch(/^\[own text, own dictionary words shown\] /);
+    expect(state.diagnostics.at(-1)!.response).not.toContain("dictionary");
     const later = completeExamTask(state, run([{ type: "READ", marked: [0, 2], to: 0 }, { type: "ANSWER", text: "Moi!" }, { type: "COVER", at: [0, -1, -1] }, { type: "SKIP" }, { type: "CONTINUE" }], "check"), set, new Date("2026-12-14T09:00:00"));
     expect(discoveryStatus(set, later, "2026-12-14").state).toBe("done");
     expect(examTaskOutcomes(set.id, later.attempts)).toEqual({ run: { read: { found: 3, of: 3, extra: 0, to: true }, covered: { first: 2, last: 3, of: 3 }, weak: null },
