@@ -7,6 +7,8 @@ import { whenUk } from "../ui/formatUk.ts";
 import { OwnTextCues } from "../ui/OwnTextCues.tsx";
 import { useEarlierReady } from "../ui/OwnRepeats.tsx";
 import { useEarlyCheck } from "../ui/TextCheck.tsx";
+import { WordsForText } from "../ui/WordsForText.tsx";
+import { WordsInText } from "../ui/WordsInText.tsx";
 import { OwnTextLook } from "../ui/OwnTextLook.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
 import type { R08Saving } from "./R08MissionScreen.tsx";
@@ -34,7 +36,7 @@ export function TaskTextScreen(p: Omit<R08Saving, "onNext"> & { onHome: () => vo
 export function TaskTextRun({ set, mode, preview, onExit, exitLabel = "До списку", saving }: TaskRunProps) {
   const { learner, kept, session, input, setInput, error, setError, draftError, saveState, savedDue, task, points, act: go, finish, toggle, submit } = useTaskRun({ set, mode, preview, saving, stays: "Твій текст залишився на екрані." });
   const [pick, setPick] = useState<number | null>(null);                    // the look at one point, before «Далі»
-  const heading = useRef<HTMLHeadingElement>(null);
+  const heading = useRef<HTMLHeadingElement>(null), wordsShown = useRef(false);   // Finnish words of the own dictionary were open while writing
   const check = session.mode === "check", phase = session.phase;
   // the points still to be shown: all of them at first, after an addition only what was missing
   const asked = points.map((_, i) => i).filter(i => !session.added || session.cover![i] === -1), step = asked.findIndex(i => (input.at[i] ?? null) === null);
@@ -50,7 +52,7 @@ export function TaskTextRun({ set, mode, preview, onExit, exitLabel = "До сп
   });
   const submitText = submit(() => {
     if (!input.text.trim()) return "Спершу напиши текст.";
-    act({ type: "ANSWER", text: input.text });
+    act({ type: "ANSWER", text: input.text, ...(wordsShown.current ? { words: true } : {}) });
   });
   const submitCover = submit(() => {
     if (pick === null) return "Познач речення або «У тексті цього немає».";
@@ -111,6 +113,7 @@ export function TaskTextRun({ set, mode, preview, onExit, exitLabel = "До сп
         <form onSubmit={submitText} noValidate>
           <TaskText task={task} />
           <p className="muted">Списку прохань тут немає: на іспиті його теж не буде. Приклад, який побачиш пізніше, має приблизно {Math.round(wordsIn(task.model_fi) / 10) * 10} слів.</p>
+          {!check && <WordsForText place={set.place} onShown={() => { wordsShown.current = true; }} />}
           {field("tt-text", "Твій текст фінською")}
           {problem}
           <div className="actions"><button type="submit" className="btn">Далі: показати в тексті</button></div>
@@ -203,6 +206,7 @@ export function TaskTextRun({ set, mode, preview, onExit, exitLabel = "До сп
         <h2>Твій текст</h2>
         <OwnText fi={(session.again ?? latestAnswer(session)).text} />
         {check && <OwnTextLook id="tt-look" texts={[latestAnswer(session).text]} />}
+        {!check && <WordsInText texts={[(session.again ?? latestAnswer(session)).text]} />}
         <CriteriaLook skill="writing" />
         <div className="actions">
           {learner && saving!.onNext && <button type="button" className="btn" onClick={saving!.onNext}>Наступне завдання</button>}

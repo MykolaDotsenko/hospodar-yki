@@ -2,10 +2,10 @@
  * «Розбір тексту» for the screens: the text goes to a worker on this device and comes back as places with a right form
  * (LEARN-11). Without a worker (an old browser, a test) the same rules run on the page itself.
  */
-import { forbiddenWords, type CheckFinding, type ToldWord } from "@hospodar/domain";
+import { forbiddenWords, type CheckFinding, type LookedFor, type ToldWord, type UsedWord } from "@hospodar/domain";
 import type { CheckReply, CheckRequest } from "./textCheckEngine.ts";
 
-const cache = new Map<string, CheckFinding[]>(), waiting = new Map<number, { done: (r: CheckFinding[][], forbidden: string[]) => void; fail: () => void }>();
+const cache = new Map<string, CheckFinding[]>(), waiting = new Map<number, { done: (r: CheckFinding[][], forbidden: string[], used: UsedWord[][]) => void; fail: () => void }>();
 let worker: Worker | null | undefined, last = 0, ready = false;
 
 function start(): Worker | null {
@@ -13,7 +13,7 @@ function start(): Worker | null {
   if (typeof Worker === "undefined") return worker = null;
   try {
     const w = new Worker(new URL("./textCheck.worker.ts", import.meta.url), { type: "module" });
-    w.onmessage = (e: MessageEvent<CheckReply>) => { const x = waiting.get(e.data.id); waiting.delete(e.data.id); if (e.data.findings) x?.done(e.data.findings, e.data.forbidden ?? []); else x?.fail(); };
+    w.onmessage = (e: MessageEvent<CheckReply>) => { const x = waiting.get(e.data.id); waiting.delete(e.data.id); if (e.data.findings) x?.done(e.data.findings, e.data.forbidden ?? [], e.data.used ?? []); else x?.fail(); };
     w.onerror = () => { w.terminate(); worker = null; for (const x of waiting.values()) x.fail(); waiting.clear(); };
     return worker = w;
   } catch { return worker = null; }
@@ -58,4 +58,12 @@ export async function forbiddenIn(text: string, word: Pick<ToldWord, "word_fi" |
   try {
     return w ? await new Promise<string[]>((done, fail) => { const id = ++last; waiting.set(id, { done: (_, f) => done(f), fail: () => fail(new Error("worker")) }); w.postMessage({ id, texts: [text], spoken: true, told } satisfies CheckRequest); }).catch(alone) : await alone();
   } catch { return forbiddenWords(text, told, null); }
+}
+
+/** «Свої слова в тексті»: which words of the dictionary stand in each text, in any of their forms. Rejects when the word list cannot be read. */
+export async function usedIn(texts: readonly string[], looked: readonly LookedFor[]): Promise<UsedWord[][]> {
+  const words = looked.map(({ key, fi, mark }) => ({ key, fi, mark })), w = start();
+  const alone = async () => { const { runUsed } = await import("./textCheckEngine.ts"); return runUsed(texts, words); };
+  if (texts.length === 0 || words.length === 0) return texts.map(() => []);
+  return w ? await new Promise<UsedWord[][]>((done, fail) => { const id = ++last; waiting.set(id, { done: (_, _f, used) => done(used), fail: () => fail(new Error("worker")) }); w.postMessage({ id, texts: [...texts], spoken: false, words } satisfies CheckRequest); }).catch(alone) : await alone();
 }

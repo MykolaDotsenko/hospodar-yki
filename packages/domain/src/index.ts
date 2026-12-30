@@ -131,3 +131,4 @@ export * from "./wordField.ts";
 export * from "./gameFaces.ts";
 export * from "./gameCafe.ts";
 export * from "./progressLevel.ts";
+export { OFFER_FROM_STAGE, OFFER_LEAST, OFFER_SIZE, wordsToOffer, type LookedFor, type UsedWord } from "./usedWords.ts";

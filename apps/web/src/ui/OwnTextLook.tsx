@@ -4,15 +4,20 @@ import { cuesFor, WORD_FORMS_SOURCE_UK } from "../content/ownText.ts";
 import { ExtraCues, notNamed } from "./OwnTextCues.tsx";
 import { TextCheck, useTextChecks } from "./TextCheck.tsx";
 import { useWhenSeen } from "./whenSeen.ts";
+import { WordsInText } from "./WordsInText.tsx";
 
 const words = (s: string) => s.split(/\s+/).filter(w => /\p{L}/u.test(w)).length;
 
 /**
  * After any own text of a LEARN task has been saved (LEARN-11, LE-06; prompted-self-repair, feedback-uptake-not-rewriting):
  * «Розбір твого тексту» at once — the newest text first, an earlier one of the same task only when nothing was found in it.
- * A reply written down as speech (`spoken`) is not told about relaxed forms and commas.
+ * A reply written down as speech (`spoken`) is not told about relaxed forms and commas. Below it: which words of the learner's
+ * dictionary are in the texts (`asked`: the text was about one given word, so nothing is named).
  */
-export function OwnTextLook({ id, texts, spoken = false }: { id: string; texts: readonly string[]; spoken?: boolean }) {
+export function OwnTextLook({ asked = false, ...p }: { id: string; texts: readonly string[]; spoken?: boolean; asked?: boolean }) {
+  return <><Breakdown {...p} />{!asked && <WordsInText texts={p.texts} />}</>;
+}
+function Breakdown({ id, texts, spoken = false }: { id: string; texts: readonly string[]; spoken?: boolean }) {
   const own = useMemo(() => [...new Set(texts.map(t => t.trim()).filter(Boolean))], [texts.join("\u0000")]);
   const place = useRef<HTMLDivElement>(null), found = useTextChecks(own, spoken, useWhenSeen(place));
   const cues = useMemo(() => own.map(t => cuesFor(t, null, true).shown.filter(c => !(spoken && OWN_TEXT_WRITTEN_ONLY.includes(c.rule)))), [own, spoken]);

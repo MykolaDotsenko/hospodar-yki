@@ -314,7 +314,7 @@ export function OwnSentence({ word, own, store, onWords }: { word: StudyWord; ow
       <div className="actions"><button type="button" className="btn secondary" disabled={state === "saving" || !text.trim() || text.trim() === own.word.own_fi} onClick={() => void save()}>Зберегти речення</button></div>
       <p role="status">{state === "saved" && "Збережено біля слова. Не оцінюється."}</p>
       {typeof state === "object" && <p className="feedback error" role="alert">{state.error}</p>}
-      {state === "saved" && <OwnTextLook id="word-own" texts={[text]} />}
+      {state === "saved" && <OwnTextLook id="word-own" texts={[text]} asked />}
     </div>
   );
 }

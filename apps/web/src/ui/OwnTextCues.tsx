@@ -6,6 +6,7 @@ import { RepeatSeen, useEarlierRepeats } from "./OwnRepeats.tsx";
 import { TextCheck, useTextChecks } from "./TextCheck.tsx";
 import { UkWithFi } from "./UkWithFi.tsx";
 import { useWhenSeen } from "./whenSeen.ts";
+import { WordsInText } from "./WordsInText.tsx";
 
 /** So many questions stand open below the named places; the others wait behind one line. */
 const CUES_AT_ONCE = 2;
@@ -85,6 +86,7 @@ export function OwnTextAfter({ draft, rewrite, fresh, kind, practice, onTrain }:
       {before.length > 0 && <p>У чернетці місць, які варто змінити, було {before.length}; у переписаному тексті з них лишилося {left}.</p>}
       <TextCheck id="own-after" testId="own-text-new" title="Розбір нового тексту" sources={WORD_FORMS_SOURCE_UK} text={fresh} before={had} {...(practice ? { practice } : {})} {...(onTrain ? { onTrain } : {})}
         extra={taken => { const rest = notNamed(cues, taken); return rest.length > 0 && <ExtraCues cues={rest} kind={kind} />; }} />
+      <WordsInText texts={[draft, fresh]} />
     </div>
   );
 }
