@@ -85,13 +85,13 @@ test("the app's script is only slow: one quiet line, then the explanation, and n
 
 test("the letters of the first screens arrive while the app opens, so no heading changes its number of lines under the learner's finger", async ({ page }) => {
   let go = () => {};
-  const wait = new Promise<void>(done => { go = done; });
+  const wait = new Promise<void>(done => { go = done; }), came = new Set<string>();
+  page.on("requestfinished", r => { const face = r.url().match(/\/assets\/(arsenal-cyrillic-700|finlandica-latin-wght)-/)?.[1]; if (face) came.add(face); });
   await page.route(/\/assets\/index-[^/]*\.js$/, async route => { await wait; await route.continue(); });
   await page.goto("./", { waitUntil: "commit" });
   await expect(page.getByRole("status")).toHaveText("Відкриваю…");
-  // Bold Ukrainian and Finnish are not on this page yet; without being asked for they came only after Home was drawn.
-  await expect.poll(() => page.evaluate(() => [...document.fonts].filter(f => f.status === "loaded" && (f.family.includes("Finlandica") || (["700", "bold"].includes(f.weight) && /U\+0?4/i.test(f.unicodeRange))))
-    .map(f => f.family.replace(/"/g, "")).sort())).toEqual(["Arsenal", "Finlandica"]);
+  await expect.poll(() => [...came].sort()).toEqual(["arsenal-cyrillic-700", "finlandica-latin-wght"]);   // the app's own script is still on its way
+  await expect(page.locator(".first-letters")).toBeHidden();                    // for the browser, not for the learner
   go();
   await expect(page.getByRole("heading", { name: "Що сьогодні робимо?" })).toBeVisible();
 });

@@ -45,6 +45,7 @@ main .pill { white-space: normal; }   /* R10-16: the native file picker never wi
 .wrap { max-width: 860px; margin: 0 auto; padding: 0 var(--space-base); }
 .skip { position: absolute; left: -9999px; top: 0; background: var(--white); padding: var(--space-sm); z-index: 5; }
 .skip:focus { left: var(--space-sm); }
+.first-letters { position: absolute; top: 0; left: 0; margin: 0; visibility: hidden; }   /* index.html: asks for two faces early; drawn for nobody */
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .topbar { border-bottom: 2px solid var(--ink); }
