@@ -17,9 +17,10 @@ import { LocationScheme } from "../ui/LocationScheme.tsx";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
 import { debouncedSave, savesSettled } from "../ui/leaveFlush.ts";
-import { DiscardDraft } from "../ui/DiscardDraft.tsx";
 import { OwnTextLook } from "../ui/OwnTextLook.tsx";
 import { startStep } from "../ui/stepStart.ts";
+import { DraftBar } from "../ui/DraftBar.tsx";
+import { useTaskOpen } from "../ui/taskOpen.ts";
 
 const STEPS: Array<{ phase: MissionPhase; label: string }> = [
   { phase: "answer", label: "Спроба" },
@@ -271,6 +272,7 @@ export function MissionScreen({ repository, snapshot, onSaved, onHome, initialTa
 
   const cta = { answer: "Перевірити", repair: "Перевірити ще раз", feedback: "Далі: нова ситуація", transfer: "Зберегти місію", done: "" }[mission.phase];
 
+  useTaskOpen(ready && !blocked && mission.phase !== "done");
   if (!ready) return <section className="panel" role="status">Перевіряю незавершену місію на цьому пристрої…</section>;
   if (blocked) return (
     <section className="panel" aria-labelledby="draft-blocked">
@@ -362,16 +364,17 @@ export function MissionScreen({ repository, snapshot, onSaved, onHome, initialTa
           {error && <p id="mission-error" className="feedback error" role="alert">{error}</p>}
           <div className="actions">
             <button type="submit" className="btn" disabled={working}>{cta}</button>
-            <button type="button" className="btn secondary" disabled={working} onClick={() => void pause()}>Зберегти та вийти</button>
           </div>
-          {/* Below the task and its buttons: the Finnish task comes first on a phone, the save state next to «Зберегти та вийти». */}
-          <p className="muted" role="status" data-testid="mission-save-state">
-            {draftStatus === "saving" ? "Зберігаю чернетку…" :
-              draftStatus === "saved" ? "Чернетку збережено на цьому пристрої." :
-              draftStatus === "error" ? "Останні зміни не підтверджено. Використай «Зберегти та вийти»." :
-              "Чернетка зберігається сама."}
-          </p>
         </form>
+      )}
+      {/* Below the task and its button: the Finnish task comes first on a phone. Discard only when there is something (a kept
+          draft or a typed answer) and nothing is frozen yet: past the first answer a restart of the same task would let a
+          retry — even one after the key — stand as the first attempt. */}
+      {mission.phase !== "done" && (
+        <DraftBar status={draftStatus} working={working} testId="mission-save-state" onPause={() => void pause()}
+          onDiscard={view.discardable && (draftRevision.current > 0 || input.trim() !== "") ? () => void discard() : null}>
+          {!view.discardable && <p className="muted" data-testid="no-discard">Перша відповідь уже зафіксована: її не відкидають і не переписують.</p>}
+        </DraftBar>
       )}
 
       {mission.phase === "answer" && (
@@ -379,7 +382,7 @@ export function MissionScreen({ repository, snapshot, onSaved, onHome, initialTa
           <summary>Чому це завдання зараз?</summary>
           {why.length ? <ul>{why.map(w => <li key={w}>{w}</li>)}</ul> : <p>Немає особливих сигналів — це наступне доступне завдання.</p>}
           <p className="muted">Рекомендація лише з твоїх відповідей на цьому пристрої, без оцінки рівня.</p>
-          {draftRevision.current > 0 && <p className="muted">Щоб обрати інше завдання, відкинь поточну чернетку кнопкою нижче.</p>}
+          {draftRevision.current > 0 && <p className="muted">Щоб обрати інше завдання, спершу відкинь чернетку.</p>}
           <button type="button" className="btn secondary" disabled={working} aria-expanded={choosing} onClick={() => setChoosing(c => !c)}>Обрати інше завдання</button>
           {choosing && (
             <ul className="choices" aria-label="Інші завдання">
@@ -393,16 +396,6 @@ export function MissionScreen({ repository, snapshot, onSaved, onHome, initialTa
         </details>
       )}
 
-      {/* Only when there is something to discard (a kept draft or a typed answer) and nothing is frozen yet: past the first
-          answer a restart of the same task would let a retry — even one after the key — stand as the first attempt. */}
-      {view.discardable && (draftRevision.current > 0 || input.trim() !== "") && (
-        <div className="actions">
-          <DiscardDraft label="Відкинути чернетку та почати заново" className="btn secondary" disabled={working} onConfirm={() => void discard()} />
-        </div>
-      )}
-      {!view.discardable && mission.phase !== "done" && (
-        <p className="muted" data-testid="no-discard">Перша відповідь уже зафіксована — її не відкидають і не переписують. Можна піти й повернутися: місія чекатиме тут.</p>
-      )}
 
       {mission.phase === "done" && save.kind === "saved" && <OwnTextLook id="mission-own" texts={[mission.transferText]} />}
       {mission.phase === "done" && (

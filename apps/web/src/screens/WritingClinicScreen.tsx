@@ -16,7 +16,6 @@ import { PeerFeedback, PeerShare } from "./PeerReview.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
 import { debouncedSave, savesSettled } from "../ui/leaveFlush.ts";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
-import { DiscardDraft } from "../ui/DiscardDraft.tsx";
 import { SpokenForms } from "../ui/SpokenForms.tsx";
 import { OwnTextAfter, OwnTextCues } from "../ui/OwnTextCues.tsx";
 import { useEarlierReady } from "../ui/OwnRepeats.tsx";
@@ -30,6 +29,8 @@ import { levelOf } from "../content/taskLabels.ts";
 import { byLevel, clinicOf, listOf, themeOf } from "../content/skillKinds.ts";
 import { ListPage } from "../ui/ListPage.tsx";
 import { SkillPage, type SkillNav } from "../ui/SkillPage.tsx";
+import { DraftBar } from "../ui/DraftBar.tsx";
+import { TaskEnd } from "../ui/TaskEnd.tsx";
 
 type Snap = { state: LearnerState; revision: number };
 type Loaded = { kind: "loading" } | { kind: "ready"; draft: ClinicDraftRow | null; blocked: string | null };
@@ -102,11 +103,13 @@ export function WritingClinicScreen({ repository, snapshot, onSaved, onHome, ini
   const waiting = loaded.draft ? clinicItems.find(i => i.id === loaded.draft?.session.itemId) ?? null : null, resume = goesOn ? waiting : null;
   const item = resume ?? selected;
   const clear = () => { setSelected(null); setLoaded({ kind: "ready", draft: null, blocked: null }); };
+  const written = knownTaskIds(snapshot.state), kindNow = item && clinicTaskKind(item), next = kindNow && !back ? byLevel(clinicOf(kindNow)).find(i => i.id !== item!.id && !written.has(i.id + "-transfer")) ?? null : null;
   if (item) return <Clinic key={item.id} item={item} repository={repository} snapshot={snapshot} onSaved={onSaved}
-    initialDraft={resume ? loaded.draft : null} onExit={back?.go ?? clear} onHome={back?.go ?? onHome} exitLabel={back?.label} onPractice={onPractice} onLink={onLink} />;
+    initialDraft={resume ? loaded.draft : null} onExit={back?.go ?? clear} onHome={back?.go ?? onHome} exitLabel={back?.label} onPractice={onPractice} onLink={onLink}
+    onNext={next && (() => { setSelected(next); setLoaded({ kind: "ready", draft: null, blocked: null }); })} />;
   const list = listOf(initialId), k = KINDS.find(x => x.kind === list);
   if (!k) return <SkillPage strand="writing" state={snapshot.state} nav={nav} unfinished={waiting && { view: "writing", id: waiting.id, title: waiting.title_fi }} />;
-  const done = knownTaskIds(snapshot.state), of = byLevel(clinicOf(k.kind));
+  const done = written, of = byLevel(clinicOf(k.kind));
   return (
     <ListPage accent="writing" title={k.title} onBack={() => nav.open("writing")} about={<>
       <p className="muted">Спершу пишеш сам(а), потім шукаєш слабкі місця в чужій чернетці, бачиш зразок і переписуєш свій текст.</p>
@@ -123,9 +126,9 @@ export function WritingClinicScreen({ repository, snapshot, onSaved, onHome, ini
   );
 }
 
-function Clinic({ item, repository, snapshot, initialDraft, onSaved, onExit, onHome, exitLabel, onPractice, onLink }: {
+function Clinic({ item, repository, snapshot, initialDraft, onSaved, onExit, onHome, exitLabel, onPractice, onLink, onNext }: {
   item: ClinicItem; repository: LearnerRepository; snapshot: Snap; initialDraft: ClinicDraftRow | null;
-  onSaved: (s: Snap) => void; onExit: () => void; onHome: () => void; exitLabel?: string; onPractice?: (taskId: string) => void; onLink?: (setId: string) => void;
+  onSaved: (s: Snap) => void; onExit: () => void; onHome: () => void; exitLabel?: string; onPractice?: (taskId: string) => void; onLink?: (setId: string) => void; onNext: (() => void) | null;
 }) {
   // Shown only when this screen OPENED from a kept draft — not when a later save re-reads it (that is no restore).
   const [restoredAtOpen] = useState(() => Boolean(initialDraft));
@@ -422,20 +425,9 @@ function Clinic({ item, repository, snapshot, initialDraft, onSaved, onExit, onH
       )}
 
       {s.phase !== "done" && (
-        <>
-          {/* Under the task, next to «Зберегти та вийти»: the Finnish task and the own text come first. */}
-          <p className="muted" role="status" data-testid="clinic-save-state">
-            {status === "saving" ? "Зберігаю…" : status === "saved" ? "Чернетку збережено на цьому пристрої." :
-              status === "error" ? "Останнє збереження не підтверджено." : "Зміни зберігаються після короткої паузи. Для негайного запису натисни «Зберегти та вийти»."}
-            {" "}Незавершена майстерня не входить у копію даних («Мої дані»).
-          </p>
-          <div className="actions">
-            <button type="button" className="btn secondary" disabled={working} onClick={() => void pause()}>Зберегти та вийти</button>
-            {/* Only when there is something to discard: a kept draft, typed text, or a workshop past its first step. */}
-            {(draftRevision.current > 0 || text.trim() !== "" || s.phase !== "write") &&
-              <DiscardDraft label="Відкинути незавершену чернетку" className="btn secondary" disabled={working} onConfirm={() => void discard()} />}
-          </div>
-        </>
+        /* Under the task: the Finnish task and the own text come first. Discard only when there is something: a kept draft, typed text, or a workshop past its first step. */
+        <DraftBar status={status} working={working} testId="clinic-save-state" onPause={() => void pause()}
+          onDiscard={draftRevision.current > 0 || text.trim() !== "" || s.phase !== "write" ? () => void discard() : null} />
       )}
 
       {s.phase === "done" && v.diff && (
@@ -452,7 +444,7 @@ function Clinic({ item, repository, snapshot, initialDraft, onSaved, onExit, onH
           })} {...(onLink ? { onTrain: onLink } : {})} />
           <CriteriaLook skill="writing" />
           <HelperRequest skill="writing" prompt={item.prompt_fi} text={s.rewrite} />
-          <div className="actions"><button type="button" className="btn" onClick={onExit}>{exitLabel ?? "До списку завдань"}</button></div>
+          <TaskEnd next={onNext && { label: "Наступне завдання", go: onNext }} onExit={onExit} exitLabel={exitLabel ?? "До списку завдань"} />
         </div>
       )}
       {s.phase === "done" && (                                         // graduated-task-sequencing: the same message, richer each step

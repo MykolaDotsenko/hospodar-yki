@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type RefObject } from "react";
  * On a phone the text and its questions stand one under the other: one pinned button takes the learner to the other of
  * the two and back to the very place they left (a wide screen shows both side by side and has no such button).
  */
-export function PaneJump({ text, questions, answered, of, there = "До питань · відповідей" }: { text: RefObject<HTMLHeadingElement | null>; questions: RefObject<HTMLHeadingElement | null>; answered: number; of: number; /** What the button says from the text, before «2 з 5». */ there?: string }) {
+export function PaneJump({ text, questions, answered, of, there = "До питань · відповідей" }: { text: RefObject<HTMLElement | null>; questions: RefObject<HTMLElement | null>; answered: number; of: number; /** What the button says from the text, before «2 з 5». */ there?: string }) {
   const [below, setBelow] = useState(false);
   const left = useRef<{ text: number | null; questions: number | null; control: HTMLElement | null }>({ text: null, questions: null, control: null });
   const bar = useRef<HTMLDivElement>(null);

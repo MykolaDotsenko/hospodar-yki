@@ -54,7 +54,7 @@ function pointText(p: TimelinePoint, objective: boolean): string {
 }
 
 /** UX-05 / UIO-08 / IV-REQ-09 / DEC-09: what holds now, the regular check and how much is done (ProgressBoard); today's steps; the separate signals per skill below, one tap away. No %, no YKI forecast. */
-export function ProgressScreen({ state, examRepository, onHome, onLearn, onPractice, onRetention, onPlace, onExternal = () => {}, onPictures = () => {}, onExam, onTask, onCheck, onBase }: { state: LearnerState; onCheck: () => void; onBase: () => void; onTask?: (task: CourseTaskInfo) => void; examRepository: ExamRepository; onHome: () => void; onLearn: () => void; onPractice: () => void; onRetention: () => void; onPlace?: (id: PlaceId) => void; onExternal?: () => void; onPictures?: () => void; onExam?: () => void }) {
+export function ProgressScreen({ state, examRepository, onHome, onLearn, onPractice, onRetention, onPlace, onExternal = () => {}, onPictures = () => {}, onExam, onTask, onCheck, onBase, onDiagnostic }: { onDiagnostic?: () => void; state: LearnerState; onCheck: () => void; onBase: () => void; onTask?: (task: CourseTaskInfo) => void; examRepository: ExamRepository; onHome: () => void; onLearn: () => void; onPractice: () => void; onRetention: () => void; onPlace?: (id: PlaceId) => void; onExternal?: () => void; onPictures?: () => void; onExam?: () => void }) {
   const [tab, setTab] = useState<"learn" | "exam">("learn");
   const [history, setHistory] = useState<ExamHistoryRecord[] | null>(null);
   const [unfinished, setUnfinished] = useState(false);
@@ -121,7 +121,7 @@ export function ProgressScreen({ state, examRepository, onHome, onLearn, onPract
         </div>
       ) : (
         <div role="tabpanel">
-          <Suspense fallback={<p className="muted board-wait" role="status">Рахую твій прогрес…</p>}><ProgressBoard state={state} onTask={onTask} onCheck={onCheck} onBase={onBase} /></Suspense>
+          <Suspense fallback={<p className="muted board-wait" role="status">Рахую твій прогрес…</p>}><ProgressBoard state={state} onTask={onTask} onCheck={onCheck} onBase={onBase} onDiagnostic={onDiagnostic} /></Suspense>
           <h2>Сьогодні</h2>
           {actions.length ? <ul className="choices">{actions.map(x => <li key={x.text}><button type="button" className="choice" onClick={x.go}>{x.text}</button></li>)}</ul>
             : next ? <p data-testid="next-review">Сьогодні повторювати нічого. Наступне повторення — {whenUk(next.day, today)}: {countUk(next.count, ["завдання", "завдання", "завдань"])}. Можна почати нову місію.</p>

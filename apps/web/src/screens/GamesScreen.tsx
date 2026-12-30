@@ -1,10 +1,11 @@
 import { useState, type FormEvent, type ReactNode } from "react";
 import {
   bestTold, followEnd, followWords, fullAnswer, leftToSay, goodGameDraft, guideEnd, isTheWord, knownTaskIds, localDate, puzzleEnd, puzzleSolutions, putEnd, replayFollow, replayGuide, replayPut, replayPuzzle, replayRiddle, replayTell, riddleEnd, GAME_VALUE_MAX, ROOM_SPOTS, ROOM_THINGS, saveTold, saveToldBack, shortestWay, tellEnd, thingKind, TOLD_MIN_WORDS, toldReturns, toldWordCount, TOWN_PLACES,
-  type CourierAt, type CourierTrip, type Puzzle, type PuzzleAnswer, type Riddle, type RoomTask, type ToldReturn, type ToldWord,
+  type CourierAt, type CourierTrip, type Puzzle, type PuzzleAnswer, type Riddle, type RoomTask, type ToldReturn, type StudyWord, type ToldWord
 } from "@hospodar/domain";
 import { forbiddenIn } from "../check/textCheck.ts";
 import { cafeTasks, faceTasks, makeCafe, makeFaceTask, makeRoom, makeTrip, newFaces, newOrders, newRooms, newTrips, puzzles, riddles, rooms, toldVoice, toldWords, trips } from "../content/games.ts";
+import { playToday } from "../content/gameNames.ts";
 import { type Saving } from "../storage/keepState.ts";
 import { gameDrafts } from "../storage/practiceDrafts.ts";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
@@ -331,7 +332,7 @@ interface Open { id: string; mode: Mode; seed: number | null; size: number; back
  * explain. Everything is open from the start; there are no points, no timer and no streak, and no game is ever needed for
  * anything else. A window lights up for each task that was really done.
  */
-export function GamesScreen({ repository, snapshot, onSaved, onHome, onCrossword, initialId }: Saving & { onHome: () => void; onCrossword?: () => void; initialId?: string | null }) {
+export function GamesScreen({ repository, snapshot, onSaved, onHome, onCrossword, initialId, words = [] }: Saving & { onHome: () => void; onCrossword?: (own: boolean) => void; initialId?: string | null; words?: readonly StudyWord[] }) {
   const { state } = snapshot, today = localDate(), saving = { repository, snapshot, onSaved }, drafts = gameDrafts.read(), known = knownTaskIds(state), returns = toldReturns(toldWords, state);
   const start = (id: string): Open | null => {
     const back = returns.find(r => `${r.word.id}-back` === id), d = goodGameDraft(drafts[id], id);
@@ -352,18 +353,17 @@ export function GamesScreen({ repository, snapshot, onSaved, onHome, onCrossword
   }
   const due = returns.filter(r => r.opens <= today), begun = (id: string) => goodGameDraft(drafts[id], id) !== null && !(known.has(id) && !isNew(id));
   const paused = [...allRows.map(r => r.id), ...groups.flatMap(g => g.fresh ? [g.fresh.id] : [])].find(begun), done = allRows.filter(r => known.has(r.id)).length;
-  // the next one: the group with the fewest done, so that all kinds take turns; easier levels first inside it
-  const share = (g: Group) => g.rows.filter(r => known.has(r.id)).length / g.rows.length, nextGroup = [...groups].filter(g => share(g) < 1).sort((a, b) => share(a) - share(b))[0], next = nextGroup?.rows.find(r => !known.has(r.id));
-  const lead = paused ?? (due[0] ? `${due[0].word.id}-back` : next?.id), leadGroup = groups.find(g => g.rows.some(r => r.id === lead) || g.fresh?.id === lead);
+  // what was left open, else the game the learning page names for today
+  const offer = playToday(words, state), play = paused || offer?.kind !== "crossword" || onCrossword ? offer : null;
+  const lead = paused ?? play?.id ?? null, crossword = !paused && play?.kind === "crossword", leadGroup = groups.find(g => g.rows.some(r => r.id === lead) || g.fresh?.id === lead);
   const note = (r: Row) => { const best = known.has(r.id) ? bestTold(state, r.id) : null; return `${r.level}${begun(r.id) ? " · не завершено" : known.has(r.id) ? best ? ` · зроблено, перепитували: ${best.stops}` : " · зроблено" : ""}`; };
   return (
     <section className="panel" data-accent="writing" aria-labelledby="games-title">
       <Eyebrow accent="writing">Вивчення фінської</Eyebrow>
       <h1 id="games-title">Ігри</h1>
-      <p>Тут фінська щось робить: кур'єр іде, куди скажеш, а на таці стоїть те, що замовлено твоїми словами. Усе відкрито, без балів і без часу.</p>
-      {lead && <div className="path-lead" data-testid="games-lead">
-        <p>{paused ? "Не завершено" : due[0] ? "На сьогодні" : done > 0 ? "Далі" : "Почни звідси"}: <strong>{isBack(lead) ? "Відгадай власне пояснення" : leadGroup?.title}</strong><br /><span className="muted">{isBack(lead) ? "Твій текст без слова: чи зрозуміло, про що він?" : leadGroup?.about}</span></p>
-        <div className="actions"><button type="button" className="btn" onClick={() => go(start(lead))}>{paused ? "Продовжити" : "Грати"}</button></div>
+      {(lead || crossword) && <div className="path-lead" data-testid="games-lead">
+        <p>{paused ? "Не завершено" : "На сьогодні"}: <strong>{crossword ? "Кросворд із твоїх слів" : lead && isBack(lead) ? "Відгадай власне пояснення" : leadGroup?.title}</strong><br /><span className="muted">{!paused && play && play.kind !== "game" ? play.note : leadGroup?.about}</span></p>
+        <div className="actions"><button type="button" className="btn" onClick={() => lead ? go(start(lead)) : onCrossword!(true)}>{paused ? "Продовжити" : "Грати"}</button></div>
       </div>}
       <figure className="game-town"><TownOfGames done={done} of={allRows.length} /><figcaption>Світяться вікна зроблених завдань: {done} з {allRows.length}.</figcaption></figure>
       <TrustNote many of={[...trips, ...rooms, ...faceTasks, ...cafeTasks, ...puzzles, ...riddles, ...toldWords]} />
@@ -380,7 +380,7 @@ export function GamesScreen({ repository, snapshot, onSaved, onHome, onCrossword
             {g.rows.map(r => <li key={r.id}><button type="button" className="choice" data-opens={r.id} onClick={() => go(start(r.id))}><span>{r.title}</span><small>{note(r)}</small></button></li>)}
           </ul>
         </details>); })}
-      {onCrossword && <ul className="choices"><li><button type="button" className="choice" data-opens="crossword" onClick={onCrossword}><span>Кросворд</span><small>Слова з твого словника або з теми: літери одного допомагають згадати інше</small></button></li></ul>}
+      {onCrossword && <ul className="choices"><li><button type="button" className="choice" data-opens="crossword" onClick={() => onCrossword(false)}><span>Кросворд</span><small>Слова з твого словника або з теми: літери одного допомагають згадати інше</small></button></li></ul>}
       <div className="actions"><button type="button" className="btn secondary" onClick={onHome}>На головну</button></div>
     </section>
   );

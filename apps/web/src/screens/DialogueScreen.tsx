@@ -16,7 +16,6 @@ import { countUk } from "../ui/formatUk.ts";
 import { debouncedSave, savesSettled } from "../ui/leaveFlush.ts";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 import { OwnTakeRecorder, useTakeUrl } from "../ui/OwnTake.tsx";
-import { DiscardDraft } from "../ui/DiscardDraft.tsx";
 import { useSubScreen } from "../ui/useSubScreen.ts";
 import { OwnTextLook } from "../ui/OwnTextLook.tsx";
 import { GlossBox, useWordGlosses } from "../ui/WordGlosses.tsx";
@@ -26,6 +25,7 @@ import { levelOf } from "../content/taskLabels.ts";
 import { byLevel, listOf } from "../content/skillKinds.ts";
 import { ListPage } from "../ui/ListPage.tsx";
 import { SkillPage, type SkillNav } from "../ui/SkillPage.tsx";
+import { DraftBar } from "../ui/DraftBar.tsx";
 
 const VOICES = voicesOfFolder("dialogues", "Голос синтетичний, один диктор на всі ролі; записи ніхто не прослуховував.");
 
@@ -100,12 +100,13 @@ export function DialogueScreen({ repository, snapshot, onSaved, onHome, initialI
   // The same conversation with the other decision: a new attempt from the first line (the finished one is saved already).
   const again = () => { setSelected(item); setLoaded({ kind: "ready", draft: null, blocked: null }); setRun(n => n + 1); };
   const clear = () => { setSelected(null); setLoaded({ kind: "ready", draft: null, blocked: null }); };
+  const played = knownTaskIds(snapshot.state), next = item && !back ? byLevel(dialogues.filter(d => !!d.fork === !!item.fork)).find(d => d.id !== item.id && !played.has(`${d.id}-roleplay`)) ?? null : null;
   if (item) return <Dialogue key={`${item.id}:${run}`} item={item} repository={repository} snapshot={snapshot}
     initialDraft={resume ? loaded.draft : null} onSaved={onSaved} onExit={back?.go ?? clear} onAgain={again} onHome={back?.go ?? onHome} exitLabel={back?.label}
-    byEar={byEar && dialogueByEar(item)} />;
+    byEar={byEar && dialogueByEar(item)} onNext={next && (() => { setSelected(next); setLoaded({ kind: "ready", draft: null, blocked: null }); })} />;
   const list = listOf(initialId);
   if (list === null) return <SkillPage strand="speaking" state={snapshot.state} nav={nav} unfinished={waiting && { view: "dialogue", id: waiting.id, title: waiting.title_fi }} />;
-  const done = knownTaskIds(snapshot.state), fork = list === "decide", title = fork ? "Діалоги, де вирішуєш ти" : "Діалоги", of = byLevel(dialogues.filter(d => !!d.fork === fork));
+  const done = played, fork = list === "decide", title = fork ? "Діалоги, де вирішуєш ти" : "Діалоги", of = byLevel(dialogues.filter(d => !!d.fork === fork));
   return (
     <ListPage accent="speaking" title={title} onBack={() => nav.open("dialogue")} about={<>
       <p>Ти — один зі співрозмовників. Спершу пишеш свою репліку, потім бачиш один із можливих варіантів. {fork
@@ -128,9 +129,9 @@ export function DialogueScreen({ repository, snapshot, onSaved, onHome, initialI
   );
 }
 
-function Dialogue({ item, repository, snapshot, initialDraft, onSaved, onExit, onAgain, onHome, exitLabel, byEar }: {
+function Dialogue({ item, repository, snapshot, initialDraft, onSaved, onExit, onAgain, onHome, exitLabel, byEar, onNext }: {
   item: DialogueItem; repository: LearnerRepository; snapshot: Snap; initialDraft: DialogueDraftRow | null;
-  onSaved: (s: Snap) => void; onExit: () => void; onAgain: () => void; onHome: () => void; exitLabel?: string;
+  onSaved: (s: Snap) => void; onExit: () => void; onAgain: () => void; onHome: () => void; exitLabel?: string; onNext: (() => void) | null;
   /** The partner's lines are heard first: a line's text appears once the learner has answered it, or on request. */
   byEar: boolean;
 }) {
@@ -487,12 +488,7 @@ function Dialogue({ item, repository, snapshot, initialDraft, onSaved, onExit, o
       {s.phase !== "done" && (
         <>
           {error && <p className="feedback error" role="alert">{error}</p>}
-          <p className="muted" role="status">{status === "dirty" ? "Є незбережені зміни." : status === "saving" ? "Зберігаю локально…" :
-            status === "saved" ? "Чернетка збережена на цьому пристрої." : status === "error" ? "Чернетку не підтверджено." : "Збереження почнеться після першої відповіді."}</p>
-          <div className="actions">
-            <button type="button" className="btn secondary" disabled={working} onClick={() => void pause()}>Зберегти та вийти</button>
-            {status !== "idle" && <DiscardDraft label="Відкинути чернетку" disabled={working} onConfirm={() => void discard()} />}
-          </div>
+          <DraftBar status={status} working={working} onPause={() => void pause()} onDiscard={status !== "idle" ? () => void discard() : null} />
         </>
       )}
       {s.phase === "done" && (
@@ -501,7 +497,8 @@ function Dialogue({ item, repository, snapshot, initialDraft, onSaved, onExit, o
           {!item.negotiation && planBack}
           {item.fork && <p>Ця розмова може піти інакше: спробуй ще раз і виріши по-іншому.</p>}
           <div className="actions">
-            <button type="button" className="btn" onClick={onExit}>{exitLabel ?? "До списку діалогів"}</button>
+            {onNext && <button type="button" className="btn" data-testid="next-task" onClick={onNext}>Наступний діалог</button>}
+            <button type="button" className={onNext ? "btn secondary" : "btn"} onClick={onExit}>{exitLabel ?? "До списку діалогів"}</button>
             {item.fork && <button type="button" className="btn secondary" onClick={onAgain}>Та сама розмова — інше рішення</button>}
           </div>
         </div>

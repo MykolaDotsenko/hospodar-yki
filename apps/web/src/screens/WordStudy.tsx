@@ -23,6 +23,7 @@ import { TaskAudio } from "../ui/TaskAudio.tsx";
 import { WordHints } from "../ui/WordHints.tsx";
 import { WordPicture } from "../ui/WordPicture.tsx";
 import { keepRecall } from "./wordRecall.ts";
+import { useTaskOpen } from "../ui/taskOpen.ts";
 
 export type Snap = { state: LearnerState; revision: number };
 export interface StudyProps {
@@ -129,6 +130,7 @@ export function WordStudy({ mode, words, own, store, onWords, repository, snapsh
     if (next.queue !== s.queue || next.phase === "done") setStep(n => n + 1);
   }
 
+  useTaskOpen(s.phase !== "done" && !!word);
   if (s.phase === "done" || !word || !now) return <Done {...{ s, chosen, live, own, store, onWords, onList, onAgain, title, words, listLabel }} onHear={mode === "hear" ? undefined : onHear} />;
   const left = s.queue.length, target = taskTarget(word, now.task), gap = gapSentence(word), known = own.get(word.key);
   const asked = selfJudged(now.task), naming = now.task === "name", byEar = now.task === "hear" || now.task === "dictate", quiet = byEar && s.phase === "ask" && heard !== step;

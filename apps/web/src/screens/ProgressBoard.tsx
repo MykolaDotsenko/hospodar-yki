@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { checkWaits, KEYED_SKILLS, LEVEL_BANDS, levelMonths, localDate, plusLocalDays, PROGRESS_STRANDS, skillLook, sumDone, weeksDone, type LearnerState, type LevelBand, type ProgressStrand } from "@hospodar/domain";
 import type { CourseTaskInfo } from "../content/course.ts";
+import { diagnosticFinished } from "../content/diagnostic.ts";
 import { labelledTexts, nextOfLevel } from "../content/kindTexts.ts";
 import { baseLook, checkAhead, checkMinutes, doneBySkill, looksOf, noted } from "../content/progress.ts";
 import { readProgressLog, updateProgressLog } from "../storage/progressLog.ts";
@@ -24,7 +25,7 @@ export function Ladder({ level, next }: { level: LevelBand | null; next: LevelBa
  * hold now, separately for reading and listening; the regular check; how much is done. The level never takes the count
  * into account, and writing and speaking have no level here: no key can judge them.
  */
-export function ProgressBoard({ state, onTask, onCheck, onBase }: { state: LearnerState; onTask?: (t: CourseTaskInfo) => void; onCheck: () => void; onBase: () => void }) {
+export function ProgressBoard({ state, onTask, onCheck, onBase, onDiagnostic }: { state: LearnerState; onTask?: (t: CourseTaskInfo) => void; onCheck: () => void; onBase: () => void; onDiagnostic?: () => void }) {
   const [stored] = useState(readProgressLog), today = localDate();
   const log = useMemo(() => noted(stored, state), [stored, state]);
   // The page reads what the state shows even when the browser refuses to keep it; the log is built again next time.
@@ -54,7 +55,7 @@ export function ProgressBoard({ state, onTask, onCheck, onBase }: { state: Learn
           <h3><Icon name="grammar" size={22} /><span>Граматика й слова: {base.level ? LEVEL_NAME[base.level] : base.tried ? "основа ще не тримається" : "ще не перевірено"}</span></h3>
           <Ladder level={base.level} next={null} />
           <p>{base.day ? `Перевірено ${dateUk(base.day)}: нові речення, слова й слова на слух без підказки.` : "Це покаже окрема перевірка: нові речення, слова й слова на слух без підказки."}</p>
-          <button type="button" className="choice" onClick={onBase}><span>Чи тримається основа</span></button>
+          <button type="button" className="choice" data-testid="nav-base" onClick={onBase}><span>Чи тримається основа</span></button>
         </li>
         <li data-testid="level-none">
           <h3><Icon name="writing" size={22} /><span>Письмо й говоріння: без рівня</span></h3>
@@ -83,6 +84,9 @@ export function ProgressBoard({ state, onTask, onCheck, onBase }: { state: Learn
         <div className="actions"><button type="button" className={check.state === "waiting" ? "btn secondary" : "btn"} aria-describedby="check-title" data-testid="check-go" onClick={onCheck}>{check.state === "open" ? "Продовжити" : check.state === "waiting" ? "Перевірити раніше" : check.state === "second" ? "Почати другу частину" : "Перевірити себе"}</button></div>
       </section>
     )}
+
+    {onDiagnostic && <ul className="choices"><li><button type="button" className="choice" data-testid="nav-diagnostic" onClick={onDiagnostic}>
+      <span>{diagnosticFinished(state) ? "Стартова діагностика (ще раз)" : "Стартова діагностика"}</span><small>Короткі завдання всіх навичок без оцінки рівня: звідки почати</small></button></li></ul>}
 
     <section aria-labelledby="done-title" data-testid="done-scale">
       <h2 id="done-title">Скільки зроблено</h2>

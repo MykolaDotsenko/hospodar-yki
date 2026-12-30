@@ -24,7 +24,6 @@ import { NextByEar } from "../ui/NextByEar.tsx";
 import { GlossBox, useWordGlosses, WordsScheduled } from "../ui/WordGlosses.tsx";
 import { wordCards } from "../content/words.ts";
 import { debouncedSave, savesSettled } from "../ui/leaveFlush.ts";
-import { DiscardDraft } from "../ui/DiscardDraft.tsx";
 import { useSubScreen } from "../ui/useSubScreen.ts";
 import { OwnSpeechText } from "../ui/OwnSpeechText.tsx";
 import { TaskKind } from "../ui/TaskKind.tsx";
@@ -32,6 +31,8 @@ import { levelOf, rowLabel } from "../content/taskLabels.ts";
 import { dictoLessons, heardAll, listOf, recordings, skillKinds } from "../content/skillKinds.ts";
 import { ListPage } from "../ui/ListPage.tsx";
 import { SkillPage, type SkillNav } from "../ui/SkillPage.tsx";
+import { DraftBar } from "../ui/DraftBar.tsx";
+import { TaskEnd } from "../ui/TaskEnd.tsx";
 
 const QUESTIONS = ["питання", "питання", "питань"] as const;
 /** From this length on the screen advises listening in parts (an editorial threshold, not a measured one). */
@@ -112,9 +113,11 @@ export function ListeningScreen({ repository, snapshot, onSaved, onHome, initial
   const waiting = loaded.draft ? listeningLessons.find(l => l.id === loaded.draft?.session.lessonId) ?? null : null, resume = goesOn ? waiting : null;
   const lesson = resume ?? selected;
   const clear = () => { setSelected(null); setLoaded({ kind: "ready", draft: null, blocked: null }); };
+  const following = lesson && !back ? [recordings, videoLessons, talkLessons, novellaLessons].find(of => of.includes(lesson))?.find(l => l.id !== lesson.id && !heardAll(l, snapshot.state)) ?? null : null;
   if (lesson) return <ListeningMission key={lesson.id} lesson={lesson} repository={repository} snapshot={snapshot}
     initialDraft={resume ? loaded.draft : null} onSaved={onSaved} onExit={back?.go ?? clear} onHome={back?.go ?? onHome} exitLabel={back?.label}
-    onNext={id => setSelected(listeningLessons.find(l => l.id === id) ?? null)} />;
+    onNext={id => setSelected(listeningLessons.find(l => l.id === id) ?? null)}
+    onFollowing={following && (() => { setSelected(following); setLoaded({ kind: "ready", draft: null, blocked: null }); })} />;
   if (dicto) {
     const cues = cuesFor(dicto.lesson);
     return <DictoglossRun key={`${dicto.lesson.id}-${dicto.cue}`} lesson={dicto.lesson} cue={cues[dicto.cue]!} cueIndex={dicto.cue} cueCount={cues.length}
@@ -188,10 +191,10 @@ function OwnTurn({ lesson }: { lesson: LiveVoice }) {
   );
 }
 
-function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved, onExit, onHome, exitLabel, onNext }: {
+function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved, onExit, onHome, exitLabel, onNext, onFollowing }: {
   lesson: ListeningLesson; repository: LearnerRepository; snapshot: Snap; initialDraft: ListeningDraftRow | null;
   onSaved: (s: Snap) => void; onExit: () => void; onHome: () => void; exitLabel?: string;
-  /** Opens another recording in place of this one. */ onNext: (lessonId: string) => void;
+  /** Opens another recording in place of this one. */ onNext: (lessonId: string) => void; /** The next recording of the same kind not heard yet. */ onFollowing: (() => void) | null;
 }) {
   // Shown only when this screen OPENED from a kept draft — not when a later save re-reads it (that is no restore).
   const [restoredAtOpen] = useState(() => Boolean(initialDraft));
@@ -643,26 +646,16 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
         </>
       )}
       {s.phase !== "done" && (
-        <>
-          <p className="muted" role="status">{
-            status === "dirty" ? "Є зміни, які ще не підтверджено в сховищі." :
-            status === "saving" ? "Зберігаю на пристрої…" :
-            status === "saved" ? "Чернетку підтверджено в сховищі пристрою." :
-            status === "error" ? "Чернетку не підтверджено — не закривай вкладку." : "Чернетка ще не збережена."
-          }</p>
-          <div className="actions">
-            <button type="button" className="btn secondary" disabled={working} onClick={() => void pause()}>Зберегти та вийти</button>
-            {status !== "idle" && v.discardable && <DiscardDraft label="Відкинути чернетку" disabled={working} onConfirm={() => void discard()} />}
-          </div>
-          {!v.discardable && <p className="muted" data-testid="no-discard">{second ? "Уже видно, де помилка" : "Ключі вже показано"}, тому перші відповіді лишаються твоїми: їх не відкидають. Можна зберегти й повернутися пізніше.</p>}
-        </>
+        <DraftBar status={status} working={working} onPause={() => void pause()} onDiscard={status !== "idle" && v.discardable ? () => void discard() : null}>
+          {!v.discardable && <p className="muted" data-testid="no-discard">{second ? "Уже видно, де помилка" : "Ключі вже показано"}, тому перші відповіді лишаються: їх не відкидають.</p>}
+        </DraftBar>
       )}
       {s.phase === "done" && (
         <div className="feedback" role="status">
           <p><Icon name="ok" /> Збережено на цьому пристрої. {answeredBefore.size > 0 ? "Це повторення: відповіді збережено без балу, перші лишаються такими, як були." : metTwice ? "Цей запис був знайомий, тож відповіді збережено без балу."
             : v.independent ? "Самостійні відповіді записано окремо для аудіювання." : "Відповіді з підтримкою збережено без оцінки."}</p>
           <WordsScheduled count={markedWordIds(lesson.id, s.review, wordCards).length} />
-          <div className="actions"><button type="button" className="btn" onClick={onExit}>{exitLabel ?? "До списку записів"}</button></div>
+          <TaskEnd next={onFollowing && { label: "Наступний запис", go: onFollowing }} onExit={onExit} exitLabel={exitLabel ?? "До списку записів"} />
         </div>
       )}
       {s.phase === "done" && live && <OwnTurn lesson={live} />}

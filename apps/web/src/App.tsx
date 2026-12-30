@@ -97,7 +97,7 @@ import { useStudyMeter } from "./ui/useStudyMeter.ts";
 import { screenKey, useAppHistory, type Nav } from "./ui/useAppHistory.ts";
 import { scrollBack } from "./ui/scrollBack.ts";
 import { updateProgressLog } from "./storage/progressLog.ts";
-import { BASE_PAGE } from "./screens/wordPages.ts";
+import { BASE_PAGE, OWN_CROSSWORD } from "./screens/wordPages.ts";
 import { flushOnLeave, savesSettled } from "./ui/leaveFlush.ts";
 import { onWaitingLine, watchSteps } from "./ui/stepStart.ts";
 import { applyAppearance, applyContrast, applyFont, applyGuide, applyLetters, applyTheme, readAppearance, readContrast, readFont, readGuide, readLetters, readTheme, type Appearance, type Contrast, type FontChoice, type Theme } from "./appearance.ts";
@@ -189,9 +189,9 @@ const PARENTS: Partial<Record<View, readonly View[]>> = {
   tasktext: ["writing"], letter: ["writing"], general: ["writing"], timed: ["writing", "dialogue"],
   told: ["dialogue"], calls: ["dialogue"], deals: ["dialogue"], matters: ["dialogue"], taskspeak: ["dialogue"], listeners: ["dialogue"], practice: ["dialogue"], pictures: ["dialogue"],
   mission: ["grammar"], meaning: ["grammar", "writing"], discovery: ["grammar"], workshop: ["grammar"],
-  rules: ["learn", "grammar"], sentences: ["learn"], games: ["learn"], words: ["learn"], course: ["learn"], masterclass: ["learn"], diagnostic: ["learn"], startcheck: ["course"], retention: ["learn"], place: ["learn"], check: ["progress"],
+  rules: ["grammar"], sentences: ["learn", "progress"], games: ["learn"], words: ["learn"], course: ["learn"], masterclass: ["learn"], diagnostic: ["learn", "progress"], startcheck: ["course"], retention: ["learn"], place: ["learn"], check: ["progress"],
 };
-/** `last`: the skill page the learner was on most lately, for an exercise that stands on two of them. */
+/** `last`: the page with rows the learner was on most lately, for an exercise that stands on two of them. */
 function upFrom(view: View, startId: string | null, last: View | null): View | null {
   if (SKILL_PAGES.includes(view)) return startId ? view : "learn";
   if (startId && (view === "yki" || view === "course" || view === "words")) return view;
@@ -241,7 +241,7 @@ export function App({ repository, examRepository, voiceStore, wordStore, markUrl
   const skillNav: SkillNav = { open: (v, id) => goTo(v, id ?? null), has: v => !EMPTY_IN_RELEASE[v] };
   // One step up, in the same place on every screen of the two sections; a task opened from a unit, a case or the preparation has its own way back.
   const lastSkill = useRef<View | null>(null);
-  if (SKILL_PAGES.includes(view)) lastSkill.current = view;
+  if (SKILL_PAGES.includes(view) || view === "learn" || view === "progress") lastSkill.current = view;
   const up = scenarioNote || unit && startId && view !== "course" || (prep || fromDay) && startId && view !== "yki" ? null : upFrom(view, startId, lastSkill.current);
   // Research mode only (opt-in): active time on study screens, counted on this device (domain research.ts).
   useStudyMeter(EMPTY_IN_RELEASE[view] ? null : STUDY_AREA[view] ?? null);
@@ -478,7 +478,7 @@ export function App({ repository, examRepository, voiceStore, wordStore, markUrl
         {view === "meaning" && !EMPTY_IN_RELEASE.meaning && snapshot && <R08Screen key={startId ?? "list"} repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} initialId={startId}
           workshop={fromWorkshop ? { label: "До майстерні слабких місць", onBack: () => goTo("workshop") } : courseBack ? { label: courseBack.label, onBack: courseBack.go } : undefined} />}
         {view === "library" && !EMPTY_IN_RELEASE.library && snapshot && <LibraryScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} initialId={startId} />}
-        {view === "games" && !EMPTY_IN_RELEASE.games && snapshot && <Suspense fallback={loadingScreen}><GamesScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} onCrossword={() => goTo("words", "crossword")} initialId={startId} /></Suspense>}
+        {view === "games" && !EMPTY_IN_RELEASE.games && snapshot && <Suspense fallback={loadingScreen}><GamesScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} words={allWords} onCrossword={own => goTo("words", own ? OWN_CROSSWORD : "crossword")} initialId={startId} /></Suspense>}
         {view === "sentences" && !EMPTY_IN_RELEASE.sentences && snapshot && <Suspense fallback={loadingScreen}><SentencesScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} initialId={startId} onRule={id => goTo("rules", id ?? null)} onYki={() => goTo("yki")} /></Suspense>}
         {view === "rules" && !EMPTY_IN_RELEASE.rules && snapshot && <Suspense fallback={loadingScreen}><GrammarPathScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} initialId={startId}
           back={courseBack} relatedOf={r => (r.more ?? []).flatMap(id => { const t = taskById(id); return t && !EMPTY_IN_RELEASE[t.view] ? [{ view: t.view, id, title: t.title }] : []; })} onTask={t => goTo(t.view as View, t.id)} /></Suspense>}
@@ -542,7 +542,7 @@ export function App({ repository, examRepository, voiceStore, wordStore, markUrl
         {view === "startcheck" && !EMPTY_IN_RELEASE.startcheck && snapshot && <StartCheckScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onCourse={() => goTo("course")} onDiagnostic={() => goTo("diagnostic")} />}
         {view === "retention" && snapshot && <RetentionScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} onWorkshop={EMPTY_IN_RELEASE.workshop ? undefined : () => goTo("workshop")} />}
         {view === "check" && snapshot && <Suspense fallback={loadingScreen}><ProgressCheckScreen repository={repository} snapshot={snapshot} onSaved={setSnapshot} onProgress={() => goTo("progress")} /></Suspense>}
-        {view === "progress" && snapshot && <ProgressScreen state={snapshot.state} onCheck={() => goTo("check")} onBase={() => goTo("sentences", BASE_PAGE)} onTask={t => goTo(t.view, t.id)} examRepository={examRepository} onHome={() => goTo("home")} onLearn={() => goTo("mission")} onPractice={() => goTo("practice")} onRetention={() => goTo("retention")} onExternal={() => goTo("external")} onPictures={() => goTo("pictures")} onExam={() => goTo("exam")} onPlace={id => { setPlace(id); goTo("place"); }} />}
+        {view === "progress" && snapshot && <ProgressScreen state={snapshot.state} onCheck={() => goTo("check")} onBase={() => goTo("sentences", BASE_PAGE)} onDiagnostic={EMPTY_IN_RELEASE.diagnostic ? undefined : () => goTo("diagnostic")} onTask={t => goTo(t.view, t.id)} examRepository={examRepository} onHome={() => goTo("home")} onLearn={() => goTo("mission")} onPractice={() => goTo("practice")} onRetention={() => goTo("retention")} onExternal={() => goTo("external")} onPictures={() => goTo("pictures")} onExam={() => goTo("exam")} onPlace={id => { setPlace(id); goTo("place"); }} />}
         {view === "import" && snapshot && <ImportScreen repository={repository} current={snapshot} onImported={s => { setSnapshot(s); setSession(null); }} onHome={() => goTo("home")} />}
         {view === "review" && !IN_RELEASE && <Suspense fallback={loadingScreen}><ReviewerScreen onHome={() => { leaveReview(); goTo("home"); }} /></Suspense>}
         {view === "workshop" && !EMPTY_IN_RELEASE.workshop && snapshot && <WorkshopScreen state={snapshot.state} guide={showGuide} onHome={() => goTo("home")} open={id => goTo("mission", id, true)}

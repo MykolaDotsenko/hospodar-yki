@@ -53,7 +53,7 @@ async function lesson(page: Page, rule: Rule, of = 10) {
 
 test("the path of rules: own guess before the rule, a wrong form is named without the key and repaired, what never came out returns at the end, a reload keeps the place", async ({ page }) => {
   await page.goto("./");
-  await tileSays(page, "nav-rules", "Перше правило");
+  await tileSays(page, "nav-grammar", "Перше правило");
   await openPath(page);
   await expect(page.getByTestId("path-lead")).toContainText("Почни звідси");
   await expect(page.locator("details[data-testid^='path-']")).toHaveCount(6);

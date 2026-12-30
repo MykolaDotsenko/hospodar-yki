@@ -120,9 +120,9 @@ test("the field shows the real break of each word and moves only by a review; th
   await page.setViewportSize({ width: 320, height: 720 });
   await page.clock.install({ time: DAY1 });
   await page.goto("./");
-  const bed = (n: number) => page.locator(`.field-beds [data-bed="${n}"]`), today = page.getByTestId("nav-game-today"), learn = () => openTile(page, "nav-words");
+  const bed = (n: number) => page.locator(`.field-beds [data-bed="${n}"]`), today = page.getByTestId("nav-games"), learn = () => openTile(page, "nav-words");
   await page.getByTestId("door-learn").click();
-  await expect(today).toContainText(/^Гра на сьогодні: (?!кросворд)/);                              // no words yet: one of the games
+  await expect(today).toContainText(/Сьогодні: (?!кросворд)/);                              // no words yet: one of the games
   await page.goto("./");
   await learn();
   await paste(page, UK);
@@ -158,7 +158,8 @@ test("the field shows the real break of each word and moves only by a review; th
   await page.goto("./");
   await page.getByTestId("door-learn").click();
   await expect(today).toContainText("кросворд із твоїх слів");
-  await expect(today).toContainText("8 слів чекають");
   await today.click();
+  await expect(page.getByTestId("games-lead")).toContainText("8 слів чекають");                     // «Ігри» open with the game the learning page named
+  await page.getByTestId("games-lead").getByRole("button").click();
   await expect(page.getByTestId("cross-grid")).toBeVisible();
 });

@@ -20,7 +20,6 @@ import { LaterRecallRun } from "../ui/LaterRecallRun.tsx";
 import { pictureRecallTexts, readPictureRecallDraft } from "../storage/practiceDrafts.ts";
 import { countUk, dateUk, daysUk, whenUk } from "../ui/formatUk.ts";
 import { LevelLists, type LevelRow } from "../ui/LevelLists.tsx";
-import { DiscardDraft } from "../ui/DiscardDraft.tsx";
 import { useSubScreen } from "../ui/useSubScreen.ts";
 import { WordsScheduled } from "../ui/WordGlosses.tsx";
 import { OwnTextLook } from "../ui/OwnTextLook.tsx";
@@ -30,6 +29,7 @@ import { PhotoSituationRun } from "./PhotoSituationRun.tsx";
 import { situationDrafts } from "../storage/practiceDrafts.ts";
 import { startStep } from "../ui/stepStart.ts";
 import { TaskKind } from "../ui/TaskKind.tsx";
+import { DraftBar } from "../ui/DraftBar.tsx";
 
 type Snap = { state: LearnerState; revision: number };
 type Mission = (typeof pictureMissions)[number];
@@ -427,13 +427,7 @@ function PictureMission({ m, repository, snapshot, initialDraft, onSaved, onExit
       {s.phase !== "done" && (
         <>
           {error && <p className="feedback error" role="alert">{error}</p>}
-          <p className="muted" role="status">{status === "dirty" ? "Є незбережені зміни." : status === "saving" ? "Зберігаю локально…" :
-            status === "saved" ? "Чернетка збережена на цьому пристрої." : status === "error" ? "Чернетку не підтверджено." :
-            "Збереження почнеться після першої відповіді."}</p>
-          <div className="actions">
-            <button type="button" className="btn secondary" disabled={working} onClick={() => void pause()}>Зберегти та вийти</button>
-            {status !== "idle" && <DiscardDraft label="Відкинути чернетку" disabled={working} onConfirm={() => void discard()} />}
-          </div>
+          <DraftBar status={status} working={working} onPause={() => void pause()} onDiscard={status !== "idle" ? () => void discard() : null} />
         </>
       )}
       {s.phase === "done" && <OwnTextLook id="picture-own" texts={[s.transfer, s.first]} />}

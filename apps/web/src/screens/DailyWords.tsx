@@ -12,6 +12,7 @@ import { wordErrorUk } from "../ui/wordErrorUk.ts";
 import { WordPicture } from "../ui/WordPicture.tsx";
 import { TODAY_LEARN, TODAY_NEW, TODAY_PAGE } from "./wordPages.ts";
 import { InSentence, SentenceRecording, WordForms, type StudyProps } from "./WordStudy.tsx";
+import { useTaskOpen } from "../ui/taskOpen.ts";
 
 const FORMS = ["слово", "слова", "слів"] as const, NEW = ["нове слово", "нові слова", "нових слів"] as const;
 type Props = StudyProps & { go: (page: string | null) => void };
@@ -58,6 +59,7 @@ export function FindNew({ words, own, store, onWords, go, onLearn }: Props & { o
   const done = pickDone(pick), word = done ? undefined : all.find(w => w.id === pick.ids[pick.at]), found = pick.found.map(id => all.find(w => w.id === id)!);
   useLayoutEffect(() => { if (first.current) { first.current = false; return; } window.scrollTo(0, 0); if (title.current) focusQuietly(title.current); }, [pick.at, done]);
   const back = () => go(TODAY_PAGE);
+  useTaskOpen(!!word);
   async function learn() {
     setSaving(true); setError(null);
     try { await store.addMany(found.map(entryInput)); await onWords(); onLearn(found.map(w => w.fi)); }

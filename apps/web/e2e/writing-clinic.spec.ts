@@ -224,7 +224,7 @@ test("a fresh workshop: the Finnish task comes before the save notice; nothing t
   await page.goto("./");
   await openTile(page, "nav-writing"); await openList(page, "formal");
   await page.getByRole("button", { name: /Kosteusvaurio epäilyttää/ }).click();
-  const discard = page.getByRole("button", { name: "Відкинути незавершену чернетку" });
+  const discard = page.getByRole("button", { name: "Відкинути чернетку" });
   await expect(discard).toHaveCount(0);
   const prompt = await page.locator(".prompt[lang=fi]").first().boundingBox();
   const notice = await page.getByTestId("clinic-save-state").boundingBox();
@@ -243,7 +243,7 @@ test("discarding a draft asks first (WCAG 3.3.4): «Залишити» keeps the
   const field = page.getByLabel(/Твій текст фінською/);
   await field.fill(DRAFT);
   await expect(page.getByTestId("clinic-save-state")).toContainText("Чернетку збережено на цьому пристрої");
-  const discard = page.getByRole("button", { name: "Відкинути незавершену чернетку" });
+  const discard = page.getByRole("button", { name: "Відкинути чернетку" });
   await discard.click();                                                                         // next to «Зберегти та вийти»: a mis-tap only asks
   const ask = page.getByTestId("discard-confirm");
   await expect(ask).toContainText("Відкинути чернетку? Твої відповіді в ній зникнуть з цього пристрою.");
@@ -401,7 +401,7 @@ test("spoken forms in a formal message: named next to the learner's own text onl
     await expect(page.getByRole("heading", { name: "Зразок" })).toBeVisible();
   };
   const leave = async () => {
-    await page.getByRole("button", { name: "Відкинути незавершену чернетку" }).click();
+    await page.getByRole("button", { name: "Відкинути чернетку" }).click();
     await page.getByRole("button", { name: "Так, відкинути" }).click();
     await expect(page.getByRole("heading", { name: "Офіційне повідомлення" })).toBeVisible();
   };

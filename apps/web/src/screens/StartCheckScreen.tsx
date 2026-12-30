@@ -9,6 +9,7 @@ import { StartReason } from "../ui/StartReason.tsx";
 import { TaskAudio } from "../ui/TaskAudio.tsx";
 import { TrustNote } from "../ui/TrustNote.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
+import { useTaskOpen } from "../ui/taskOpen.ts";
 
 type Snap = { state: LearnerState; revision: number };
 
@@ -52,6 +53,7 @@ export function StartCheckScreen({ repository, snapshot, onSaved, onCourse, onDi
     finally { busy.current = false; setWorking(false); }
   }
 
+  useTaskOpen(!!advice && !!pack && !!(keysOf ?? now));
   if (!advice || !pack) return (
     <section className="panel" aria-labelledby="start-title">
       <h1 id="start-title" ref={heading} tabIndex={-1}>Звідки почати курс</h1>

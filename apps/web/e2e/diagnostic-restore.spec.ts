@@ -106,7 +106,7 @@ test("Diagnostic self-check: ticks given in one quick burst all stay ticked, are
   // (the boxes sprang back) and the summary then told the learner they had not ticked them.
   await page.locator("fieldset input[type=checkbox]").evaluateAll(boxes => boxes.forEach(b => (b as HTMLInputElement).click()));
   for (const point of ["oma kielitaso", "sopiva aikataulu", "tarkka kysymys"]) await expect(page.getByLabel(point)).toBeChecked();
-  await expect(page.getByText("Чернетка збережена на пристрої.")).toBeVisible();
+  await expect(page.getByText("Чернетку збережено на цьому пристрої.")).toBeVisible();
   await page.reload(); await open(page);
   for (const point of ["oma kielitaso", "sopiva aikataulu", "tarkka kysymys"]) await expect(page.getByLabel(point)).toBeChecked();
   await page.getByLabel("sopiva aikataulu").uncheck();                                             // a tick can still be taken back
