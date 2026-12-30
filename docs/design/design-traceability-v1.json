@@ -3452,7 +3452,7 @@
         },
         {
           "file": "apps/web/src/content/aboutFacts.test.ts",
-          "contains": "other products are named with links from the dated snapshot, all eight of them; no «best», no promise of a result, no official tie"
+          "contains": "other products are named with links from the dated snapshot, seven of the eight reviewed (the need Yle YKItreenit meets has its own section here); no «best», no promise of a result, no official tie"
         },
         {
           "file": "apps/web/src/content/aboutFacts.test.ts",

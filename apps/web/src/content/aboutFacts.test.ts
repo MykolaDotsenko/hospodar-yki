@@ -4,6 +4,7 @@ import { INTERVAL_DAYS } from "@hospodar/domain";
 import { checkFinnish, FinnishLexicon } from "@hospodar/domain/finnish";
 import clinic from "../../../../learning/exercises/b1/high-yield/writing-repair-clinic.json";
 import lessons from "../../../../learning/exercises/a1/audio-visual/lessons.json";
+import realFinnish from "../../../../learning/exercises/b1/mixed/real-finnish-v1.json";
 import snapshot from "../../../../research/benchmark/r12-competitor-evidence-snapshot-2026-10.json";
 import { ABOUT, ALTERNATIVES, ALTERNATIVES_CHECKED, HEARD, SHOWN } from "./aboutFacts.ts";
 import { courseUnits } from "./course.ts";
@@ -48,10 +49,15 @@ describe("the first page says only what can be checked (R12, MVP)", () => {
     expect(HEARD.lines.map(l => l.fi)).toEqual(lesson.model_after_attempt_fi);
     expect(page).not.toMatch(/full\d\d-|ex\d-[rlws]-/);
   });
-  it("other products are named with links from the dated snapshot, all eight of them; no «best», no promise of a result, no official tie", () => {
+  it("other products are named with links from the dated snapshot, seven of the eight reviewed (the need Yle YKItreenit meets has its own section here); no «best», no promise of a result, no official tie", () => {
     const sources = JSON.stringify(snapshot), links = ALTERNATIVES.flatMap(a => a.links);
     expect(links.filter(l => !sources.includes(l.href)).map(l => l.name)).toEqual([]);
-    expect(links).toHaveLength(snapshot.products.filter(p => p.id !== "hospodar-yki").length);
+    expect(snapshot.products.filter(p => p.id !== "hospodar-yki")).toHaveLength(8);
+    expect(links).toHaveLength(7);
+    // the row about Yle went because this app has nine themes of real texts and recordings, ten questions each: the reason must stay true
+    expect(links.some(l => /yle/i.test(l.name))).toBe(false);
+    expect(realFinnish.themes).toHaveLength(9);
+    for (const t of realFinnish.themes) expect((t.pieces as { questions: unknown[] }[]).flatMap(p => p.questions), t.id).toHaveLength(10);
     expect(page).toContain("жодного з восьми переглянутих продуктів");
     expect(ALTERNATIVES_CHECKED).toBe(snapshot.evidenceAsOf.split("-").reverse().join("."));
     const said = page.replace(/\/\*[\s\S]*?\*\//g, "").replace("тому «найкращим» ми себе не називаємо", "");

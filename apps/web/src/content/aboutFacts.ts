@@ -33,15 +33,14 @@ export const HEARD = {
   answer: 1,
 } as const;
 
-/** Where another product may suit better: public descriptions only (research/benchmark/r12-competitor-evidence-snapshot-2026-10.json). */
+/** Where another product may suit better: public descriptions only (research/benchmark/r12-competitor-evidence-snapshot-2026-10.json).
+ * Yle YKItreenit, the eighth product reviewed, has no row since 30.12.2026 (owner request): «Справжня фінська» covers the same need. */
 export interface Alternative { need: string; what: string; links: readonly { name: string; href: string }[] }
 const KIELIBUUSTI = "https://www.kielibuusti.fi/en/learn-finnish/learning-materials-and-courses/find-online-learning-materials";
 export const ALTERNATIVES: readonly Alternative[] = [
   { need: "Розмовляти з ШІ й одразу отримувати виправлення", what: "за їхніми описами, ШІ відповідає на письмо й мовлення; Finnish it! має й український інтерфейс",
     links: [{ name: "Finnish it!", href: "https://apps.apple.com/fi/app/finnish-it-yki-test-practice/id6742380858" }, { name: "YKI Trainer", href: "https://ykitrainer.fi/en" },
       { name: "Lukla", href: `${KIELIBUUSTI}/lukla` }, { name: "Finnly", href: "https://play.google.com/store/apps/details?id=com.havilahworks.finn" }] },
-  { need: "Працювати саме з матеріалами Yle", what: "безкоштовні завдання суспільного мовника за дев'ятьма темами; наш розділ «Справжня фінська» має свої тексти й записи",
-    links: [{ name: "Yle YKItreenit", href: `${KIELIBUUSTI}/ykitreenit` }] },
   { need: "Почати з нуля або вчити найперші слова", what: "короткі уроки й корисні фрази для початківців",
     links: [{ name: "Duolingo", href: "https://www.kielibuusti.fi/en/front-page/learn-finnish/self-study/duolingo" }, { name: "WordDive", href: "https://www.worddive.com/fi/opi-suomea/" }, { name: "Speakly", href: KIELIBUUSTI }] },
 ];
