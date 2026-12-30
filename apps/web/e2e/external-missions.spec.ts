@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { allQuests } from "./helpers.ts";
-import { expect, test, openTile } from "./fixtures";
+import { openProgressDetails, expect, test, openTile } from "./fixtures";
 
 const serious = async (page: import("@playwright/test").Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
   .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => v.id);
@@ -30,7 +30,7 @@ test("external mission (CURATED-09): the publisher's audio index first; own word
   await expect(page.getByText(/Місію збережено на цьому пристрої — без оцінки/)).toBeVisible();
   await expect(page.getByTestId("ext-later")).toBeVisible();
   await page.goto("./");
-  await page.getByRole("button", { name: "Мій прогрес" }).click();
+  await openProgressDetails(page);
   await expect(page.getByTestId("skill-totals").locator("> li", { hasText: "Аудіювання" })).toContainText("1 без оцінки");
 });
 
@@ -104,7 +104,7 @@ test("external mission (CURATED-09): a track that cannot be found ends the missi
   await page.getByRole("button", { name: "Не можу знайти запис чи матеріал" }).click();
   await expect(page.getByTestId("ext-not-found")).toContainText("нічого не збережено");
   await page.goto("./");
-  await page.getByRole("button", { name: "Мій прогрес" }).click();
+  await openProgressDetails(page);
   await expect(page.getByTestId("skill-totals").locator("> li", { hasText: "Аудіювання" })).not.toContainText("без оцінки");
 });
 
@@ -210,13 +210,13 @@ test("external recall (spaced retrieval, MEM-01): on the day the task names, the
   await expect(page.getByRole("button", { name: /Kurssivaraus/ })).toContainText("уже пройдено · без зразка — через 3 дні (04.12.2026)");
   await page.goto("./");
   await expect(page.getByRole("button", { name: /Відпові(сти|дай) з пам'яті/ })).toHaveCount(0);           // nothing before the day
-  await page.getByRole("button", { name: "Мій прогрес" }).click();
+  await openProgressDetails(page);
   await expect(page.getByTestId("next-review")).toContainText("Наступне повторення — через 3 дні (04.12.2026): 1 завдання.");
 
   await page.clock.setFixedTime(new Date("2026-12-04T09:00:00"));
   await page.goto("./");
   await expect(page.locator(".today-title")).toContainText("Відповідай з пам'яті, без джерела й зразка: 1 місія із зовнішнім джерелом.");
-  await page.getByRole("button", { name: "Мій прогрес" }).click();                                 // progress no longer says «nothing today»
+  await openProgressDetails(page);                                 // progress no longer says «nothing today»
   await expect(page.getByTestId("next-review")).toHaveCount(0);
   await page.getByRole("button", { name: "Відповісти з пам'яті: 1 місія із зовнішнім джерелом" }).click();
   await page.getByTestId("ext-recalls-due").getByRole("button", { name: /Kurssivaraus/ }).click();
@@ -247,7 +247,7 @@ test("external recall (spaced retrieval, MEM-01): on the day the task names, the
   await expect(page.getByRole("button", { name: /Kurssivaraus/ })).toContainText("уже пройдено · з пам'яті — зроблено");
   await page.reload();
   await expect(page.getByRole("button", { name: /Відпові(сти|дай) з пам'яті/ })).toHaveCount(0);
-  await page.getByRole("button", { name: "Мій прогрес" }).click();
+  await openProgressDetails(page);
   await expect(page.getByTestId("skill-totals").locator("> li", { hasText: "Говоріння" })).toContainText("2 без оцінки");
 });
 

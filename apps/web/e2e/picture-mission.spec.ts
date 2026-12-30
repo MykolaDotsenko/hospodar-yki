@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { allQuests, openPictures, unfoldPictures } from "./helpers.ts";
-import { expect, test, type Page, PAST_FIRST_PAGE, openTile, tileSays, openLearnPage } from "./fixtures";
+import { openProgressDetails, expect, test, type Page, PAST_FIRST_PAGE, openTile, tileSays, openLearnPage } from "./fixtures";
 
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
   .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => v.id);
@@ -34,7 +34,7 @@ test("IV-REQ-06 picture mission: unassisted first, models + Ukrainian gloss only
   await page.getByRole("button", { name: "Зберегти й завершити" }).click();
   await expect(page.getByText(/Збережено на цьому пристрої без оцінки/)).toBeVisible();
   await page.goto("./");
-  await page.getByRole("button", { name: "Мій прогрес" }).click();
+  await openProgressDetails(page);
   await expect(page.getByTestId("skill-totals").locator("> li").filter({ has: page.locator("strong", { hasText: /^Письмо$/ }) })).toContainText("2 без оцінки");
 });
 
@@ -118,7 +118,7 @@ test("A1.3–A2.2 live voice + photo (audio-visual lessons): the learner starts 
   await page.getByRole("button", { name: "До списку фото-місій" }).click();
   await expect(page.getByTestId("voice-missions").getByRole("button", { name: /Магазин: попросити повторити/ })).toContainText("уже пройдено");
   await page.goto("./");
-  await page.getByRole("button", { name: "Мій прогрес" }).click();
+  await openProgressDetails(page);
   await expect(page.getByTestId("skill-totals").locator("> li").filter({ has: page.locator("strong", { hasText: /^Письмо$/ }) })).toContainText("2 без оцінки");
 });
 
@@ -148,7 +148,7 @@ test("voice mission recall (spaced retrieval, MEM-01): on the day its Finnish la
     .toContainText("уже пройдено · з пам'яті — через 7 днів (08.12.2026)");
   await page.goto("./");
   await expect(page.getByRole("button", { name: /Відпові(сти|дай) з пам'яті/ })).toHaveCount(0);           // nothing before the day
-  await page.getByRole("button", { name: "Мій прогрес" }).click();
+  await openProgressDetails(page);
   await expect(page.getByTestId("next-review")).toContainText("Наступне повторення — через 7 днів (08.12.2026): 1 завдання.");
 
   await page.clock.setFixedTime(new Date("2026-12-08T09:00:00"));
@@ -196,7 +196,7 @@ test("voice mission recall (spaced retrieval, MEM-01): on the day its Finnish la
     .toContainText("уже пройдено · з пам'яті — зроблено");
   await page.reload();
   await expect(page.getByRole("button", { name: /Відпові(сти|дай) з пам'яті/ })).toHaveCount(0);
-  await page.getByRole("button", { name: "Мій прогрес" }).click();
+  await openProgressDetails(page);
   await expect(page.getByTestId("skill-totals").locator("> li").filter({ has: page.locator("strong", { hasText: /^Говоріння$/ }) })).toContainText("1 без оцінки");
   await expect(page.getByTestId("skill-totals").locator("> li").filter({ has: page.locator("strong", { hasText: /^Письмо$/ }) })).toContainText("2 без оцінки");
 });
@@ -247,7 +247,7 @@ test("a voice mission lives in its place: «Магазини та послуги
   await expect(tile).toHaveAttribute("data-door", "open");
   await expect(tile).toContainText("ключів: 0 · спроб фінською: 2");                                    // own answers, never keys
   await page.locator("header .brand").click();
-  await page.getByRole("button", { name: "Мій прогрес" }).click();
+  await openProgressDetails(page);
   await expect(page.getByTestId("yki-map-summary")).toContainText("Спробувано поєднань тема-навичка: 0 з");  // no YKI cell from an A1.3 mission
   await page.goto("./");
   await openTile(page, "place-services");
@@ -380,7 +380,7 @@ test("IV-REQ-06 another photo after a week: the place comes back with a photo ne
 
   await page.clock.setFixedTime(new Date("2026-12-07T09:00:00"));                          // six days: not yet, and Progress names the day
   await page.goto("./");
-  await page.getByRole("button", { name: "Мій прогрес" }).click();
+  await openProgressDetails(page);
   await expect(page.getByTestId("next-review")).toContainText("Наступне повторення — завтра (08.12.2026)");
 
   await page.clock.setFixedTime(new Date("2026-12-08T09:00:00"));

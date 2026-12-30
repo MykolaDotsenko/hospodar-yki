@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "./fixtures";
+import { openProgressDetails, expect, test, type Page } from "./fixtures";
 import { openLearn } from "./helpers.ts";
 
 // First unattempted exercise for a fresh profile: b1-g-001 "Huomenna menen ___ (kirjasto)." → kirjastoon
@@ -68,7 +68,7 @@ test("wrong → repair without key → feedback with key in its sentence beside 
   await page.reload();
   await expect(page.getByTestId("grammar-count")).toContainText(/Граматичні місії: пройдено 1 з \d+/);
   // nothing due today, but the missed task is planned for tomorrow: «Сьогодні» says when, never «nothing planned»
-  await page.getByRole("button", { name: "Мій прогрес" }).click();
+  await openProgressDetails(page);
   await expect(page.getByTestId("next-review")).toHaveText(/^Сьогодні повторювати нічого\. Наступне повторення — завтра \(\d\d\.\d\d\.\d{4}\): 1 завдання\./);
   await expect(page.getByText(/Немає запланованих повторень|Запланованих повторень немає/)).toHaveCount(0);
 });
@@ -268,7 +268,7 @@ test("LE-11 own confidence mark: optional, frozen with the first answer, survive
   await expect(page.getByText(/Збережено на цьому пристрої/)).toBeVisible();
 
   await page.goto("./");
-  await page.getByRole("button", { name: "Мій прогрес" }).click();
+  await openProgressDetails(page);
   const cal = page.getByTestId("calibration");
   await expect(cal).toContainText("Коли ти позначав(ла) «Знаю»: правильно 0 з 1");
   await expect(cal).not.toContainText("«Вгадую»");                                                // only marks that were used
@@ -286,7 +286,7 @@ test("LE-11: without a mark nothing changes — no note, no calibration block", 
   await page.getByRole("button", { name: "Зберегти місію" }).click();
   await expect(page.getByText(/Збережено на цьому пристрої/)).toBeVisible();
   await page.goto("./");
-  await page.getByRole("button", { name: "Мій прогрес" }).click();
+  await openProgressDetails(page);
   await expect(page.getByTestId("calibration")).toHaveCount(0);
 });
 

@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page, goOn, openList, openTile } from "./fixtures";
+import { openProgressDetails, expect, test, type Page, goOn, openList, openTile } from "./fixtures";
 import { throughSecondListen } from "./helpers.ts";
 
 const PREDICTION = "Luulen, että puhutaan vesikatkosta ja korjaustöistä.";
@@ -90,7 +90,7 @@ test("LEARN Listening: persisted transcript support stays ungraded after reload 
   await expect(page.getByText(/збережено без оцінки/)).toBeVisible();
   await page.getByRole("button", { name: "До списку записів" }).click();
   await page.locator("header .brand").click();
-  await page.getByRole("button", { name: "Мій прогрес" }).click();
+  await openProgressDetails(page);
   await expect(page.getByTestId("skill-totals").locator("> li", { hasText: "Аудіювання" })).toContainText("0 з 0 перевірених відповідей правильні; 4 без оцінки");
 });
 

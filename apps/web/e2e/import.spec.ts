@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "./fixtures";
+import { openProgressDetails, expect, test, type Page } from "./fixtures";
 
 const at = "2026-11-01T10:00:00.000Z";
 const V1 = JSON.stringify({
@@ -78,14 +78,14 @@ test("a full mission history (120 kept on this device) is named on «Мій пр
   await page.getByRole("button", { name: "Перенести прогрес" }).click();
   await expect(page.getByText(/Перенесено й перевірено: 120 місій/)).toBeVisible();
   await page.goto("./");
-  await page.getByRole("button", { name: "Мій прогрес" }).click();
+  await openProgressDetails(page);
   await expect(page.getByText("Самостійно правильно з першої спроби:")).toContainText("120 з 120");
   await expect(page.getByTestId("grammar-history-limit")).toHaveText("Граматика: тут рахуються останні 120 місій — старіші записи цей пристрій не зберігає.");
 });
 
 test("fewer than 120 missions: no history note", async ({ page }) => {
   await page.goto("./");
-  await page.getByRole("button", { name: "Мій прогрес" }).click();
+  await openProgressDetails(page);
   await expect(page.getByRole("heading", { name: "Граматика в контексті" })).toBeVisible();
   await expect(page.getByTestId("grammar-history-limit")).toHaveCount(0);
 });

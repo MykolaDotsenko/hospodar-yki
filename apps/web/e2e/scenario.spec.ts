@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page, openTile } from "./fixtures";
+import { openProgressDetails, expect, test, type Page, openTile } from "./fixtures";
 import { throughSecondListen } from "./helpers.ts";
 
 /** task-based: «Ціла справа» — one life situation per place, understand → say → write; done = own attempt, never a grade. */
@@ -86,7 +86,7 @@ test("whole task run (task-based): a role and goal; a purpose before understandi
   await openTile(page, "place-services");
   await expect(page.getByTestId("scenario-checked-listening")).toContainText("1 з 3");       // kept on this device
   await page.goto("./");
-  await page.getByRole("button", { name: "Мій прогрес" }).click();
+  await openProgressDetails(page);
   await expect(page.locator("main")).not.toContainText("самоперевірка");                    // never part of progress
   expect(await page.evaluate(() => localStorage.getItem("hospodar-yki:web:scenario-checks:v1"))).toContain("services:listening");
 });

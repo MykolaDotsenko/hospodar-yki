@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page, openTile, tileSays } from "./fixtures";
+import { openProgressDetails, expect, test, type Page, openTile, tileSays } from "./fixtures";
 
 async function open(page: Page, kind: RegExp) {
   await page.goto("./");
@@ -161,7 +161,7 @@ test("Spaced retrieval of grammar choices: a wrong tense choice returns the next
   await expect(page.getByText(/Це завдання повторимо завтра: вибір не збігся з ключем/)).toBeVisible();
   await page.getByRole("button", { name: "До списку карток" }).click();
   await page.getByRole("button", { name: "На головну" }).click();
-  await page.getByRole("button", { name: "Мій прогрес" }).click();
+  await openProgressDetails(page);
   await expect(page.getByTestId("skill-totals").locator("> li").filter({ has: page.locator("strong", { hasText: /^Читання$/ }) }))
     .toContainText("1 з 2 перевірених відповідей правильні; 2 без оцінки");          // two first answers scored; the two repeats are not
 });
@@ -294,7 +294,7 @@ test("graduated task sequencing: after a saved reaction card, the same situation
   expect((await page.locator("main").innerText()).replace("це не оцінка й не рівень", "")).not.toMatch(/\d\s*%|рівень|бал/);   // the breakdown itself says it is neither
 
   await page.goto("./");
-  await page.getByRole("button", { name: "Мій прогрес" }).click();
+  await openProgressDetails(page);
   await expect(page.getByTestId("skill-totals").locator("> li").filter({ has: page.locator("strong", { hasText: /^Говоріння$/ }) })).toContainText("без оцінки");
 });
 

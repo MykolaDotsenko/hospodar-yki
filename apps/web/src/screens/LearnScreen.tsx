@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { courseUnitProgress, delayedTransferQueue, focusMix, focusSkill, gameKind, gameToday, goalPlaces, hospodarHome, hospodarMoment, knownTaskIds, nextRule,
   placeProgress, ruleStatus, sentenceStatus, skillPracticeCounts, skillRetentionQueue, toldReturnsDue, wordsDue as dueWords, type GoalRecord, type LearnerState, type PlaceId, type Skill, type StudyWord } from "@hospodar/domain";
 import { courseUnits } from "../content/course.ts";
@@ -22,6 +23,14 @@ import { UkWithFi } from "../ui/UkWithFi.tsx";
 import { unitName } from "./CourseScreen.tsx";
 import { daySteps, SKILL_VIEW, type HomeTarget } from "./HomeScreen.tsx";
 import type { Unfinished } from "./unfinished.ts";
+import { lazyPart } from "../ui/lazyPart.ts";
+import { PROGRESS_NOTE } from "../ui/levelWords.ts";
+
+/** The level counts every labelled text of the app: the row says so once its script is here. */
+const ProgressRow = lazyPart(() => import("./ProgressBoard.tsx").then(m => m.ProgressRow), ({ onOpen }: { onOpen: () => void }) => <PlainRow onOpen={onOpen} />);
+const PlainRow = ({ onOpen }: { onOpen: () => void }) => (
+  <button type="button" className="more-tile" data-testid="nav-progress" onClick={onOpen}><Icon name="steps" size={22} /><span><strong>Мій прогрес</strong><small>{PROGRESS_NOTE}</small></span></button>
+);
 
 const GAME_KIND_NOTE: Readonly<Record<string, string>> = {
   gc: "Кур'єр іде туди, куди ведуть слова", gr: "Речі стають туди, куди скажеш", gf: "Питай фінською або слухай опис", gk: "Почуй замовлення й перекажи кухні",
@@ -80,6 +89,8 @@ export function LearnScreen({ state, go, start, has, openPlace, guide = false, g
           <div className="actions"><button type="button" className="btn" aria-describedby="learn-now" data-testid="learn-go" onClick={() => day.act(first)}>{first.cta}</button></div>
         </section>
       )}
+
+      <Suspense fallback={<PlainRow onOpen={() => go("progress")} />}><ProgressRow state={state} onOpen={() => go("progress")} /></Suspense>
 
       <nav aria-labelledby="route-title">
         <h2 id="route-title">Основа</h2>

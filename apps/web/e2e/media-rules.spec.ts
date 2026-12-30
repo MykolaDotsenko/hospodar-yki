@@ -190,6 +190,31 @@ test("media rules · starting step by ear: quiet until started, no text and no s
   await expect.poll(() => rate(page)).toBe(0.5);
 });
 
+test("media rules · progress check: quiet until started, no text and no slower speed before the last answer of a recording; afterwards the text and any speed", async ({ page }) => {
+  test.setTimeout(60_000);
+  // The reading part is behind this learner: the listening part comes next.
+  await page.addInitScript(() => { if (!localStorage.getItem("hospodar-yki:web:progress-log:v1")) localStorage.setItem("hospodar-yki:web:progress-log:v1", JSON.stringify({ version: 1, texts: {}, weeks: {}, last: null, checks: [{ day: "2026-12-29", reading: [9, 12], listening: [0, 0] }], open: null })); });
+  await page.goto("./");
+  await openTile(page, "nav-progress");
+  await page.getByTestId("check-go").click();
+  await page.getByTestId("check-begin").click();
+  const next = page.getByRole("button", { name: "Відповісти" }), first = page.locator("input[name=check-q]").first();
+  await expect(page.locator("audio")).toHaveAttribute("data-media-context", "learn-task");
+  expect(await quiet(page)).toBe(true);
+  expect(await noBrowserSpeedMenu(page)).toBe(true);
+  await expect(page.locator(".transcript, track")).toHaveCount(0);
+  await expect(first).toBeDisabled();
+  await slowDownOutsideApp(page);
+  await expect.poll(() => rate(page)).toBe(1);
+  await expect(page.getByText("До відповідей запис звучить у звичайному темпі")).toBeVisible();
+  await started(page);
+  while (await next.count()) { const q = await page.locator(".question-focus").textContent(); await first.check(); await next.click(); await expect(page.locator(".question-focus").filter({ hasText: q! })).toHaveCount(0); }
+  await expect(page.locator("audio")).toHaveAttribute("data-media-context", "learn-after");
+  await expect(page.getByText("Текст запису")).toBeVisible();
+  await slowDownOutsideApp(page);
+  await expect.poll(() => rate(page)).toBe(0.5);
+});
+
 test("media rules · diagnostic listening: quiet until started, the questions stay closed until it sounds, no text before the last answer; a slower speed goes back to 1× (a probe has no help); afterwards the text and a free replay", async ({ page }) => {
   await page.goto("./");
   await openTile(page, "nav-diagnostic");

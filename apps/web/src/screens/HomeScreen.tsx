@@ -1,4 +1,4 @@
-import { examCountdown, planParts, wordsDue as dueWords, type StudyWord, courseMoves, courseUnitProgress, followedCourse, delayedTransferQueue, dueCards, dueCheckDays, externalRecallsDue, focusMix, focusSkill, homeExamStatus, missionsFinished, type DueCheckDay, goalPlaces, pictureRecallsDue, pictureRepeatsDue, localDate, shouldWelcome, practiceDue, skillPracticeCounts, skillTurns, skillRetentionQueue, todayPlan,
+import { checkWaits, examCountdown, planParts, wordsDue as dueWords, type StudyWord, courseMoves, courseUnitProgress, followedCourse, delayedTransferQueue, dueCards, dueCheckDays, externalRecallsDue, focusMix, focusSkill, homeExamStatus, missionsFinished, type DueCheckDay, goalPlaces, pictureRecallsDue, pictureRepeatsDue, localDate, shouldWelcome, practiceDue, skillPracticeCounts, skillTurns, skillRetentionQueue, todayPlan,
   type CourseMove, type GoalRecord, type LearnerState, type PlaceId, type Skill, type TodayAction, knownTaskIds } from "@hospodar/domain";
 import { courseTask, courseUnit, courseUnits, moveTasks } from "../content/course.ts";
 import { courseKit } from "../content/courseMore.ts";
@@ -27,10 +27,11 @@ import { examCycleLine } from "../ui/examCycle.ts";
 import { examBlueprints } from "../content/examSets.ts";
 import { DIAGNOSTIC_SKILLS_UK } from "../content/diagnostic.ts";
 import type { ExamHistoryRecord } from "../storage/examRepository.ts";
+import { readProgressLog } from "../storage/progressLog.ts";
 import { contentStatusUk } from "../content/release.ts";
 
 export type HomeTarget = "learn" | "grammar" | "rules" | "sentences" | "games" | "words" | "course" | "yki" | "library" | "meaning" | "discovery" | "sounds" | "voices" | "briefs" | "told" | "calls" | "deals" | "matters" | "tasktext" | "letter" | "general" | "taskspeak" | "twice" | "packs" | "views" | "thought" | "real" | "fast" | "stance" | "listeners" | "timed" | "scenes" | "longread" | "workshop" | "mission" | "exam" | "reading" | "listening" | "writing" | "dialogue" | "practice" | "masterclass" | "external" | "pictures" | "media"
-  | "diagnostic" | "retention" | "progress" | "import" | "data" | "offline";
+  | "diagnostic" | "retention" | "progress" | "check" | "import" | "data" | "offline";
 export const SKILL_VIEW: Record<Skill, HomeTarget> = { reading: "reading", listening: "listening", writing: "writing", speaking: "dialogue" };
 const ACCUSATIVE: Record<Skill, string> = { reading: "читання", listening: "аудіювання", writing: "письмо", speaking: "говоріння" };
 
@@ -210,6 +211,7 @@ export function HomeScreen({ state, go, session = null, onSession = () => {}, st
   // work is counted on its own tiles, so the line names what it counts instead of «Виконано місій: 0» after them.
   const finished = state ? missionsFinished(state, exercises.map(e => e.id)) : 0;
   const practice = state ? skillPracticeCounts(state) : { reading: 0, listening: 0, writing: 0, speaking: 0 };
+  const progressWaits = checkWaits(readProgressLog());
   const answers = Object.values(practice).reduce((n, x) => n + x, 0);
   const at = step?.unit ?? back?.unit ?? (led ? kept : undefined);
   const learnLine = at ? `Курс: ${unitName(at)} · кроків зроблено: ${courseUnitProgress(at, state!).complete} з ${at.steps.length}`
@@ -267,7 +269,7 @@ export function HomeScreen({ state, go, session = null, onSession = () => {}, st
       {!welcome && state && (
         <section aria-labelledby="own-title" className="own-plan">
           <h2 id="own-title">Моя мета й мій прогрес</h2>
-          <ul className="choices"><li><button type="button" className="choice" onClick={() => go("progress")}><span>Мій прогрес</span>
+          <ul className="choices"><li><button type="button" className="choice" onClick={() => go("progress")}><span>Мій прогрес{progressWaits && " · час перевірити себе"}</span>
             <small>Збережено відповідей: {answers}{exercises.length > 0 && <span data-testid="grammar-count"> · Граматичні місії: пройдено {finished} з {exercises.length}</span>}</small></button></li></ul>
           <MyGoals record={goals} onSaved={onGoals} />
           <StudyPlanBox onStart={skill => go(SKILL_VIEW[skill])} />

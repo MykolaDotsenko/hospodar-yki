@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page, openTile } from "./fixtures";
+import { openProgressDetails, expect, test, type Page, openTile } from "./fixtures";
 
 const axe = async (page: Page) => {
   const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze();
@@ -71,7 +71,7 @@ test("masterclass (CURATED-09): own answers first; key, better version and model
   await expect(page.getByText(/Урок збережено на цьому пристрої/)).toBeVisible();
 
   await page.goto("./");
-  await page.getByRole("button", { name: "Мій прогрес" }).click();
+  await openProgressDetails(page);
   await expect(page.getByTestId("skill-totals").locator("> li", { hasText: "Читання" })).toContainText("1 з 2 перевірених відповідей правильні");
   await expect(page.getByTestId("skill-totals").locator("> li").filter({ has: page.locator("strong", { hasText: /^Письмо$/ }) })).toContainText("3 без оцінки");
 });
@@ -100,7 +100,7 @@ test("a masterclass done again is practice: its two questions are no new first a
   };
   const readingLine = async () => {
     await page.goto("./");
-    await page.getByRole("button", { name: "Мій прогрес" }).click();
+    await openProgressDetails(page);
     return page.getByTestId("skill-totals").locator("> li").filter({ has: page.locator("strong", { hasText: /^Читання$/ }) });
   };
   expect(await runLesson()).toContain("Правильно з першої спроби");

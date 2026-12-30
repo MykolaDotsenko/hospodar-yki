@@ -5,6 +5,7 @@
  * alone are insufficient for ingestion: typed, lossless validation is mandatory.
  * Never mix EXAM history/recording receipts into LEARN. No browser or storage APIs.
  */
+import { parseProgressLog, type ProgressLog } from "./progressLevel.ts";
 import { readState, isOwnCue, isConfidence, isArchivedDiagnosticIds, isArchivedSkillStartDates, isArchivedFirstDiagnostics, HISTORY_LIMIT, ERROR_LIMIT, INTERVAL_DAYS, type LearnerState } from "./learner.ts";
 import { verifyDataExport, type DataExport, type DataExportCounts } from "./dataExport.ts";
 import { validOwnWords, type OwnWord } from "./ownWords.ts";
@@ -17,7 +18,7 @@ export type WebRestoreImport = {
   importedAt: string; revision: number;
 };
 export type WebLearnRestoreCheck =
-  | { ok: true; state: LearnerState; imports: WebRestoreImport[]; words: OwnWord[]; counts: DataExportCounts; hasExamData: boolean }
+  | { ok: true; state: LearnerState; imports: WebRestoreImport[]; words: OwnWord[]; /** Derived data: a damaged entry is dropped, never a reason to refuse the copy. */ progress: ProgressLog; counts: DataExportCounts; hasExamData: boolean }
   | { ok: false; reason: "TOO_LARGE" | "NOT_JSON" | "WRONG_FORMAT" | "UNSUPPORTED_VERSION" | "MALFORMED" | "COUNT_MISMATCH" | "UNSAFE_LEARN_DATA" | "UNSAFE_IMPORT_RECEIPTS" | "UNSAFE_WORDS" };
 
 type Rec = Record<string, unknown>;
@@ -124,6 +125,6 @@ export function inspectWebLearnBackup(text: string): WebLearnRestoreCheck {
   if (!validOwnWords(data.learn.words ?? [])) return { ok: false, reason: "UNSAFE_WORDS" };
   if (!integer(data.learn.revision) || !utc(data.exportedAt) || typeof data.contentVersion !== "string")
     return { ok: false, reason: "MALFORMED" };
-  return { ok: true, state: data.learn.state, imports: data.learn.importReceipts, words: data.learn.words ?? [],
+  return { ok: true, state: data.learn.state, imports: data.learn.importReceipts, words: data.learn.words ?? [], progress: parseProgressLog(data.learn.progress),
     counts: basic.counts, hasExamData: basic.counts.examCurrent > 0 || basic.counts.examHistory > 0 };
 }

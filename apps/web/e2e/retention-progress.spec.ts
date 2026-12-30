@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "./fixtures";
+import { openProgressDetails, expect, test, type Page } from "./fixtures";
 import { openLearn } from "./helpers.ts";
 
 const T0 = new Date("2026-11-03T09:00:00+02:00");
@@ -27,17 +27,18 @@ async function wrongMission(page: Page) {
   await page.getByRole("button", { name: "На головну" }).click();
 }
 
-test("UX-05/UIO-08 progress: separate honest signals, actionable next step, no % or level", async ({ page }) => {
+test("UX-05/UIO-08 progress: separate honest signals, actionable next step, no %, no level without enough answers", async ({ page }) => {
   await page.goto("./");
-  await page.getByRole("button", { name: "Мій прогрес" }).click();
+  await openProgressDetails(page);
   await expect(page.getByText("Ще не тренувалося в навчанні.").first()).toBeVisible();
   await page.getByRole("button", { name: "На головну" }).click();
   await wrongMission(page);
-  await page.getByRole("button", { name: "Мій прогрес" }).click();
+  await openProgressDetails(page);
   await expect(page.getByText("Самостійно правильно з першої спроби:")).toContainText("0 з 1");
   await expect(page.getByText(/Виправлено з підказкою/)).toContainText("1");
   const panel = page.getByRole("tabpanel");
   expect(await panel.innerText()).not.toMatch(/\d\s*%/);
+  for (const s of ["reading", "listening"]) await expect(page.getByTestId(`level-of-${s}`)).toHaveText("ще замало відповідей");
   expect(await serious(page)).toEqual([]);
   await page.getByRole("tab", { name: "Симуляції" }).click();
   await expect(page.getByRole("tabpanel")).toContainText("не змішуються");
@@ -65,7 +66,7 @@ test("IV-REQ-03: day-7 delayed check appears only after 7 real days, is saved un
   expect(await serious(page)).toEqual([]);
   await page.reload();
   await expect(page.getByText("Сьогодні є відкладена перевірка")).toHaveCount(0);
-  await page.getByRole("button", { name: "Мій прогрес" }).click();
+  await openProgressDetails(page);
   await expect(page.getByRole("listitem").filter({ hasText: /^Виконано: / })).toContainText("1");
 });
 
@@ -113,7 +114,7 @@ test("IV-REQ-03: complete two due novel transfers one by one without merging or 
   await expect(page.getByTestId("ret-topic")).toContainText("elatiivi");
   await page.reload();
   await expect(page.getByText("Сьогодні є відкладена перевірка")).toHaveCount(0);
-  await page.getByRole("button", { name: "Мій прогрес" }).click();
+  await openProgressDetails(page);
   await expect(page.getByRole("listitem").filter({ hasText: /^Виконано: / })).toContainText("2");
   const content = await page.getByRole("tabpanel").innerText();
   expect(content).not.toMatch(/офіційний рівень|YKI 3|\d+\s*%/i);

@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page, openList, openTile, tileSays, tileSilentOn } from "./fixtures";
+import { openProgressDetails, expect, test, type Page, openList, openTile, tileSays, tileSilentOn } from "./fixtures";
 import { openLearn } from "./helpers.ts";
 
 /** User-level recovery of a NEW Web export, never a legacy V1 file. */
@@ -181,7 +181,7 @@ test("MOT-04 progress counts every known answer: after the answers left the rece
   await expect(page.getByText(/відповіді з вибором — з першої спроби/)).toBeVisible();
   const lines = async () => {
     await page.goto("./");
-    await page.getByRole("button", { name: "Мій прогрес" }).click();
+    await openProgressDetails(page);
     const line = (name: string) => page.getByTestId("skill-totals").locator("> li").filter({ has: page.locator("strong", { hasText: new RegExp(`^${name}$`) }) });
     return { reading: await line("Читання").innerText(), writing: await line("Письмо").innerText(),
       map: await page.getByTestId("yki-map-summary").innerText() };

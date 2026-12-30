@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page, openList, openTile, goOn } from "./fixtures";
+import { openProgressDetails, expect, test, type Page, openList, openTile, goOn } from "./fixtures";
 
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
   .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => v.id);
@@ -52,7 +52,7 @@ test("IV-REQ-05 reading: answer first; keys + exact evidence span with label onl
   await page.getByRole("button", { name: "Зберегти й завершити" }).click();
   await expect(page.getByText(/Збережено на цьому пристрої/)).toBeVisible();
   await page.goto("./");
-  await page.getByRole("button", { name: "Мій прогрес" }).click();
+  await openProgressDetails(page);
   await expect(page.getByTestId("skill-totals").locator("> li").filter({ has: page.locator("strong", { hasText: /^Читання$/ }) })).toContainText("1 з 2 перевірених відповідей правильні; 1 без оцінки");
 });
 
@@ -74,7 +74,7 @@ test("a text read again is practice: the note says so before the questions, a ma
   };
   const readingLine = async () => {
     await page.goto("./");
-    await page.getByRole("button", { name: "Мій прогрес" }).click();
+    await openProgressDetails(page);
     return page.getByTestId("skill-totals").locator("> li").filter({ has: page.locator("strong", { hasText: /^Читання$/ }) });
   };
   await page.goto("./");

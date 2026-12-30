@@ -1,5 +1,7 @@
 # UX / accessibility / interaction evidence
 
+**30.12.2026 — [№26: how much is done, which level of tasks holds, a check every two weeks](26-progress-level-and-regular-check-2026-12.md):** the count and the level stand apart; a level for reading and listening only, from first answers without help; evidence on monitoring progress with its counter-evidence on dashboards and on short tests. No learner study.
+
 **30.12.2026 — [№25: learning and preparation screens](25-learning-and-preparation-screens-2026-12.md):** one step to do now on the page of every skill, one row per kind of exercise, long lists on their own pages; measured before and after (listening: 13.4 → 3.4 phone screens), evidence on choice and on one path with its counter-evidence. No learner study.
 
 **25.12.2026 — [№24: «Вивчення фінської», one system instead of four](24-learning-page-one-system-2026-12.md):** the learning page measured before and after (4697 → 3134 px on a phone), folding evidence with its counter-evidence. No learner study.
