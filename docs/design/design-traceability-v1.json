@@ -9296,6 +9296,10 @@
         {
           "file": "apps/web/e2e/opening.spec.ts",
           "contains": "the app's script is only slow: one quiet line, then the explanation, and no opening of its own accord"
+        },
+        {
+          "file": "packages/domain/test/word-start.test.ts",
+          "contains": "is found as a whole word only, letters with dots and digits included, the same as by a regular expression"
         }
       ]
     },

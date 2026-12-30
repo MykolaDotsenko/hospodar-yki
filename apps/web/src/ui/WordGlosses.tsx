@@ -1,3 +1,4 @@
+import { keepBottomFree } from "./bottomSpace.ts";
 import { useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { glossEntry, glossMarks, glossSentence, wordKey, type ReadingGloss } from "@hospodar/domain";
 import { writeFailureAdvice } from "../storage/browserStorageHealth.ts";
@@ -64,12 +65,12 @@ export function GlossBox({ g, draft, mark, children }: {
   useEffect(() => {
     const el = box.current;
     if (!openTerm || !el) return;
-    const scrollers = [document.documentElement, ...scrollAncestors(el)];
-    const keepFree = () => { const pad = `${Math.ceil(el.getBoundingClientRect().height) + 8}px`; for (const s of scrollers) s.style.scrollPaddingBottom = pad; };
+    const scrollers = [document.documentElement, ...scrollAncestors(el)], owner = {};
+    const keepFree = () => { for (const s of scrollers) keepBottomFree(s, owner, el.getBoundingClientRect().height); };
     keepFree();
     const watch = typeof ResizeObserver === "function" ? new ResizeObserver(() => { keepFree(); uncoverWord(el); }) : null;
     watch?.observe(el);
-    return () => { watch?.disconnect(); for (const s of scrollers) s.style.removeProperty("scroll-padding-bottom"); };
+    return () => { watch?.disconnect(); for (const s of scrollers) keepBottomFree(s, owner, 0); };
   }, [openTerm]);
   useEffect(() => {
     const el = box.current;

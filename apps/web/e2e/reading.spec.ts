@@ -193,7 +193,7 @@ test("A10-06 (WCAG 2.4.11): with a word's meaning open — pinned to the bottom 
   await page.goto("./");
   await openTile(page, "nav-reading"); await openList(page, "texts");
   await page.getByRole("button", { name: /^Kirjaston kielikahvila/ }).click();
-  for (const [width, height] of [[1024, 600], [390, 844], [320, 640]] as const) {
+  for (const [width, height] of [[1280, 800], [1024, 600], [390, 844], [320, 640]] as const) {
     await page.setViewportSize({ width, height });
     const first = page.locator(".reading-text .gloss-term").first();
     await first.click();
@@ -219,7 +219,10 @@ test("A10-06 (WCAG 2.4.11): with a word's meaning open — pinned to the bottom 
     }
     expect(visited).toBeGreaterThan(8);                                                    // past the text into the questions
     await box.getByRole("button", { name: "Сховати" }).click();
-    expect(await page.evaluate(() => document.documentElement.style.scrollPaddingBottom)).toBe("");
+    // The room of the meaning is given back. On a phone the button «До питань» is pinned again and keeps its own height free; a wide screen has no such button.
+    const bar = () => page.getByTestId("pane-jump").locator("..").evaluate(b => b.getBoundingClientRect().height), kept = () => page.evaluate(() => document.documentElement.style.scrollPaddingBottom);
+    expect(await bar() > 0, `${width}px`).toBe(width < 1100);
+    await expect.poll(async () => { const h = await bar(); return await kept() === (h > 0 ? `${Math.ceil(h) + 8}px` : ""); }, { message: `${width}px` }).toBe(true);
   }
 });
 

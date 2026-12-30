@@ -81,11 +81,21 @@ export function evidenceSpans(item: Pick<ReadingItem, "text_fi" | "questions">):
   return sorted.map(({ questionId, start, end }) => ({ questionId, start, end }));
 }
 
-const wordAt = (term: string) => new RegExp(`(?<![\\p{L}\\p{N}])${term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}\\p{N}])`, "u");
+const LETTER = /[\p{L}\p{N}]/u;
+/**
+ * Where the term first stands as a whole word, or -1. A plain search and a look at the two neighbours: a regular expression
+ * built for every term cost over half of the time the app needs to open (thousands of terms are checked at the start).
+ */
+export function wordStart(text: string, term: string): number {
+  if (!term) return -1;
+  for (let at = text.indexOf(term); at >= 0; at = text.indexOf(term, at + 1))
+    if (!LETTER.test(text[at - 1] ?? " ") && !LETTER.test(text[at + term.length] ?? " ")) return at;
+  return -1;
+}
 
 /** Where each glossed term is marked: its first whole-word occurrence, in text order; null if missing or overlapping. */
 export function glossMarks(text: string, glosses: readonly ReadingGloss[]): { term: string; start: number; end: number }[] | null {
-  const hits = glosses.map(g => { const m = wordAt(g.term_fi).exec(text); return m ? { term: g.term_fi, start: m.index, end: m.index + g.term_fi.length } : null; });
+  const hits = glosses.map(g => { const start = wordStart(text, g.term_fi); return start >= 0 ? { term: g.term_fi, start, end: start + g.term_fi.length } : null; });
   if (hits.some(h => h === null)) return null;
   const sorted = (hits as { term: string; start: number; end: number }[]).sort((a, b) => a.start - b.start);
   for (let i = 1; i < sorted.length; i++) if (sorted[i]!.start < sorted[i - 1]!.end) return null;
