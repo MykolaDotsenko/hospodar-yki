@@ -108,7 +108,7 @@ test("first page: ten seconds of real speech, the own answer before the text; a 
 test("R12 first page: it names where another product suits better, dates the comparison and calls itself neither best nor proven", async ({ page }) => {
   await page.goto("./");
   const part = page.getByRole("region", { name: "Чим це відрізняється від інших" });
-  await expect(part.getByRole("link")).toHaveCount(8);
+  await expect(part.getByRole("link")).toHaveCount(7);  // seven of the eight products reviewed: «Справжня фінська» covers what Yle YKItreenit offers
   await expect(part).toContainText("станом на 28.10.2026");
   await expect(part).toContainText("тому «найкращим» ми себе не називаємо");
   await expect(page.getByRole("region", { name: "Чого ми не обіцяємо" })).toContainText("Користь для учнів ще не вимірювали");

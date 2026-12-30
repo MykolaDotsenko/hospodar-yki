@@ -26,8 +26,8 @@ test("UIO-01 home: one recommended next step with its reason; four skills with c
   }
   const colours = await tiles.evaluateAll(els => els.map(e => getComputedStyle(e).borderTopColor));   // the rule each skill hangs from
   expect(new Set(colours).size).toBe(4);                                                    // one constant colour per skill
-  const small = await page.locator("main button:visible").evaluateAll(els => els.filter(e => e.getBoundingClientRect().height < 44).map(e => e.textContent));
-  expect(small).toEqual([]);                                                                 // ≥44 px targets
+  // ≥44 px targets; polled, because «Мій прогрес» swaps its plain row for the full one once its part has loaded, and a row just taken out measures 0
+  await expect.poll(() => page.locator("main button:visible").evaluateAll(els => els.filter(e => e.getBoundingClientRect().height < 44).map(e => e.textContent))).toEqual([]);
   expect(await page.locator("main").innerText()).not.toMatch(/[\u{1F300}-\u{1FAFF}]/u);     // own icons, no emoji
   const css = await page.evaluate(() => [...document.styleSheets].flatMap(sh => [...sh.cssRules].map(r => r.cssText)).join("\n"));
   expect(css.length).toBeGreaterThan(2000);
