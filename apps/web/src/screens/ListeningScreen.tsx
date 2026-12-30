@@ -122,7 +122,7 @@ export function ListeningScreen({ repository, snapshot, onSaved, onHome, initial
   }
   const known = knownTaskIds(snapshot.state), name = listOf(initialId), kind = name === null ? null : skillKinds("listening", snapshot.state, nav.has).flatMap(g => g.kinds).find(k => k.at === initialId) ?? null;
   if (!kind) return <SkillPage strand="listening" state={snapshot.state} nav={nav} unfinished={waiting && { view: "listening", id: waiting.id, title: waiting.title_fi }} />;
-  const heardUk = (l: ListeningLesson) => heardAll(l, known);
+  const heardUk = (l: ListeningLesson) => heardAll(l, snapshot.state);
   const row = (l: ListeningLesson, what: string, done: string) => (
     <li key={l.id}><button type="button" className="choice" data-opens={`lesson:${l.id}`} onClick={() => setSelected(l)}>
       <span lang="fi">{l.title_fi}</span>

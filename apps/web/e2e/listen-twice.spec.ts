@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { readFileSync } from "node:fs";
-import { expect, test, type Page, openTile } from "./fixtures";
+import { expect, test, type Page, openTile, openList } from "./fixtures";
 
 /**
  * «Послухати двічі» (yki-constructive-alignment, evidence-guided-listening, spaced-retrieval; research/yki №26): the questions are
@@ -178,6 +178,7 @@ test("a recording heard twice makes its lesson a repeat (LE-01): the questions o
   await expect(page.getByTestId("twice-done")).toBeVisible();
   await page.goto("./");
   await openTile(page, "nav-listening");
+  await openList(page, "novellas");
   const { lessons } = JSON.parse(readFileSync(new URL("../../../learning/exercises/b1/audio-long/human-novellas-v1.json", import.meta.url), "utf8")) as { lessons: { id: string; title_fi: string }[] };
   const all = page.getByTestId("novellas");
   await expect(all).toBeVisible();                                                                      // the list is there once the progress has loaded

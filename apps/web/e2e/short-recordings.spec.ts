@@ -20,7 +20,7 @@ const main = (page: Page) => page.locator("main");
 async function openList(page: Page) {
   await page.goto("./");
   await openTile(page, "nav-listening");
-  await page.getByRole("list", { name: "Коротко на слух" }).getByRole("button", { name: /Усі короткі записи/ }).click();
+  await page.locator('[data-opens="briefs:all"]').click();
   await expect(heading(page, "Коротко на слух")).toBeVisible();
 }
 async function answer(page: Page, b: Brief, button = "Перевірити") {
@@ -100,9 +100,8 @@ test("short recordings: the answers open once the recording sounds; a miss bring
 
 test("short recordings: seven days later two new recordings, no key before the last answer, and Home, the listening screen and the place all lead to them (spaced-retrieval)", async ({ page }) => {
   await page.clock.install({ time: new Date("2026-12-23T09:00:00+02:00") });
-  await page.goto("./");
-  await openTile(page, "nav-listening");
-  await page.getByRole("list", { name: "Коротко на слух" }).getByRole("button", { name: new RegExp(set.title_uk) }).click();
+  await openList(page);
+  await row(page).click();
   for (const b of set.briefs) { await answer(page, b); await press(page, b === set.briefs[2] ? "Далі: твоя відповідь" : "Далі: новий запис"); }
   await page.locator("#brief-reply").fill("Hei Petri, torstai ei sovi minulle. Voitteko tulla perjantaina?");
   await press(page, "Завершити");
@@ -120,8 +119,10 @@ test("short recordings: seven days later two new recordings, no key before the l
   await expect(page.locator("li button", { hasText: "Коротко на слух" })).toContainText("сьогодні — нові записи");
   await page.goto("./");
   await openTile(page, "nav-listening");
-  await expect(page.getByRole("list", { name: "Коротко на слух" })).toContainText("перевірка сьогодні: нові записи");
-  await page.getByRole("list", { name: "Коротко на слух" }).getByRole("button").first().click();
+  await expect(page.getByTestId("nav-briefs")).toContainText("на сьогодні: 1");
+  await page.getByTestId("nav-briefs").click();
+  await expect(row(page)).toContainText("перевірка сьогодні: нові записи");
+  await row(page).click();
   const [a, b] = set.delayed_check.briefs;
   await expect(heading(page, /^Запис 1 з 2/)).toBeFocused();
   await started(page);

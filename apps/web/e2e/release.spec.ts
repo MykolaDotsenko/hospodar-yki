@@ -22,11 +22,11 @@ test.describe("beta build (today's default)", () => {
     await home(page);
     await expect(page.locator(".qualification")).toContainText("вичитав і виправив мовний редактор-ШІ");
     await expect(page.locator("body")).not.toContainText("S2");
-    const checked: [string, RegExp][] = [["nav-listening", /Kun verkkokaupan tilaus meni pieleen/], ["nav-speaking", /Ensimmäinen kerta kielikahvilassa/],
-      ["nav-reading", /Kirjaston kielikahvila/], ["nav-writing", /Kosteusvaurio epäilyttää/], ["nav-listening", /Yhteinen piha, yhteinen päätös/]];
-    for (const [nav, item] of checked) {
+    const checked: [string, string, RegExp][] = [["nav-listening", "recordings", /Kun verkkokaupan tilaus meni pieleen/], ["nav-speaking", "dialogues", /Ensimmäinen kerta kielikahvilassa/],
+      ["nav-reading", "texts", /Kirjaston kielikahvila/], ["nav-writing", "formal", /Kosteusvaurio epäilyttää/], ["nav-listening", "recordings", /Yhteinen piha, yhteinen päätös/]];
+    for (const [nav, list, item] of checked) {
       await home(page);
-      await openTile(page, nav);
+      await openTile(page, nav); await openList(page, list);
       await page.getByRole("button", { name: item }).first().click();
       await expect(page.locator(".draft-note"), String(item)).toHaveCount(0);
       await expect(page.locator("body"), String(item)).not.toContainText("S2");

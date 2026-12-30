@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, startRehearsal, type Page, openTile, openExam } from "./fixtures";
+import { expect, test, startRehearsal, type Page, openList, openSettings, openTile, openExam } from "./fixtures";
 import { openLearn } from "./helpers.ts";
 
 /**
@@ -14,6 +14,8 @@ const nav = (id: string, then?: (p: Page) => Promise<void>) => async (p: Page) =
   if (then) await then(p);
 };
 const firstChoice = async (p: Page) => { await p.locator(".choice").first().click(); };
+/** An exercise behind the row of its kind on the page of the skill: «Письмо» → «Фрази для листа» → the first set. */
+const first = (skill: string, kind: string, row: string, then?: (p: Page) => Promise<void>) => nav(skill, async p => { await p.getByTestId(`nav-${kind}`).click(); await p.locator(row).first().click(); if (then) await then(p); });
 const link = (name: string) => async (p: Page) => { await p.getByRole("button", { name }).click(); };
 
 const SCREENS: Screen[] = [
@@ -21,30 +23,32 @@ const SCREENS: Screen[] = [
   { name: "first page", open: async p => { await p.getByTestId("open-about").click(); await expect(p.locator("#about-title")).toBeVisible(); } },
   { name: "cloze mission", open: async p => { await openLearn(p); } },
   { name: "reading list", open: nav("reading") },
-  { name: "reading item", open: nav("reading", firstChoice) },
-  { name: "listening item", open: nav("listening", async p => { await p.locator("[data-opens^='lesson:']").first().click(); }) },
-  { name: "short recordings", open: nav("listening", async p => { await p.locator("[data-opens^='briefs:']").first().click(); }) },
-  { name: "a recording heard twice", open: nav("listening", async p => { await p.locator("[data-opens^='twice:tl-']").first().click(); await p.getByRole("button", { name: /^У своєму темпі/ }).click(); }) },
-  { name: "several texts at a time", open: nav("reading", async p => { await p.locator("[data-opens^='packs:kt-']").first().click(); }) },
-  { name: "writing item", open: nav("writing", async p => { await p.locator("[data-opens^='task:']").first().click(); }) },
-  { name: "linking two thoughts (from writing)", open: nav("writing", async p => { await p.locator("[data-opens^='link:']").click(); }) },
-  { name: "dialogue item", open: nav("speaking", async p => { await p.getByRole("button", { name: /Uusi naapuri/ }).first().click(); }) },
-  { name: "phone call", open: nav("speaking", async p => { await p.locator("[data-opens^='calls:pc-']").first().click(); }) },
+  { name: "grammar", open: nav("grammar") },
+  { name: "list of recordings", open: nav("listening", p => openList(p, "recordings")) },
+  { name: "reading item", open: first("reading", "texts", "[data-opens^='text:']") },
+  { name: "listening item", open: first("listening", "recordings", "[data-opens^='lesson:']") },
+  { name: "short recordings", open: first("listening", "briefs", "ul [data-opens^='briefs:']:not([data-opens$=':all'])") },
+  { name: "a recording heard twice", open: first("listening", "twice", "[data-opens^='twice:tl-']", p => p.getByRole("button", { name: /^У своєму темпі/ }).click()) },
+  { name: "several texts at a time", open: first("reading", "packs", "[data-opens^='packs:kt-']") },
+  { name: "writing item", open: first("writing", "formal", "[data-opens^='task:']") },
+  { name: "linking two thoughts (from writing)", open: nav("writing", async p => { await p.getByTestId("nav-link").click(); }) },
+  { name: "dialogue item", open: first("speaking", "dialogues", "[data-opens^='dialogue:']") },
+  { name: "phone call", open: first("speaking", "calls", "[data-opens^='calls:pc-']") },
   { name: "exam preparation", open: async p => { await p.getByTestId("nav-yki").click(); } },
   { name: "exam preparation, one part", open: async p => { await p.getByTestId("nav-yki").click(); await p.getByTestId("yki-writing").click(); } },
   { name: "exam preparation, the day itself", open: async p => { await p.getByTestId("nav-yki").click(); await p.getByTestId("yki-day-page").click(); } },
   { name: "core words", open: async p => { await p.getByTestId("nav-yki").click(); await p.getByTestId("yki-core-words").click(); } },
   { name: "core words: the meaning", open: async p => { await p.getByTestId("nav-yki").click(); await p.getByTestId("yki-core-words").click(); await p.getByTestId("core-go").click(); await p.getByRole("button", { name: "Показати значення" }).click(); } },
-  { name: "letter phrases", open: nav("writing", async p => { await p.locator("[data-opens^='letter:lp-']").first().click(); }) },
-  { name: "own to general", open: nav("writing", async p => { await p.locator("[data-opens^='general:ge-']").first().click(); }) },
-  { name: "two views", open: nav("reading", async p => { await p.locator("[data-opens^='views:kk-']").first().click(); }) },
-  { name: "line of thought", open: nav("reading", async p => { await p.locator("[data-opens^='thought:ak-']").first().click(); }) },
-  { name: "attitude", open: nav("listening", async p => { await p.locator("[data-opens^='stance:sn-']").first().click(); }) },
-  { name: "fast speech", open: nav("listening", async p => { await p.locator("[data-opens^='fast:fs-']").first().click(); }) },
-  { name: "task to text", open: nav("writing", async p => { await p.locator("[data-opens^='tasktext:yt-']").first().click(); }) },
-  { name: "two listeners", open: nav("speaking", async p => { await p.locator("[data-opens^='listeners:tl-']").first().click(); }) },
-  { name: "told story", open: nav("speaking", async p => { await p.locator("[data-opens^='told:ta-']").first().click(); }) },
-  { name: "five situations: start", open: nav("speaking", async p => { await p.getByTestId("dialogue-to-series").click(); }) },
+  { name: "letter phrases", open: first("writing", "letter", "[data-opens^='letter:lp-']") },
+  { name: "own to general", open: first("writing", "general", "[data-opens^='general:ge-']") },
+  { name: "two views", open: first("reading", "views", "[data-opens^='views:kk-']") },
+  { name: "line of thought", open: first("reading", "thought", "[data-opens^='thought:ak-']") },
+  { name: "attitude", open: first("listening", "stance", "[data-opens^='stance:sn-']") },
+  { name: "fast speech", open: first("listening", "fast", "[data-opens^='fast:fs-']") },
+  { name: "task to text", open: first("writing", "tasktext", "[data-opens^='tasktext:yt-']") },
+  { name: "two listeners", open: first("speaking", "listeners", "[data-opens^='listeners:tl-']") },
+  { name: "told story", open: first("speaking", "told", "[data-opens^='told:ta-']") },
+  { name: "five situations: start", open: nav("speaking", async p => { await p.getByTestId("nav-series").click(); }) },
   { name: "five situations: look back", open: nav("practice", async p => {
     await p.getByTestId("to-series").click();
     await p.getByLabel(/Письмово/).check();
@@ -243,18 +247,21 @@ test("SD-G08 theme choice: explicit light or dark wins over the system and persi
   await page.goto("./");
   const scheme = () => page.evaluate(() => getComputedStyle(document.documentElement).colorScheme);
   expect(await scheme()).toBe("dark");
+  await openSettings(page);
   await page.getByLabel("Тема").selectOption("light");
   expect(await scheme()).toBe("light");
   await page.reload();
   await expect(page.getByLabel("Тема")).toHaveValue("light");
   expect(await scheme()).toBe("light");
   await page.emulateMedia({ colorScheme: "light" });
+  await openSettings(page);
   await page.getByLabel("Тема").selectOption("dark");
   expect(await scheme()).toBe("dark");
   const learnBg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
   await openExam(page);
   await expect(page.locator("html")).toHaveAttribute("data-mode", "exam");
   expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).not.toBe(learnBg);
+  await openSettings(page);
   await page.getByLabel("Тема").selectOption("system");
   expect(await scheme()).toBe("light");
 });

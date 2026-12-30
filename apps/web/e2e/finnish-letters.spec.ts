@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, startRehearsal, type Page, openExam } from "./fixtures";
+import { expect, test, startRehearsal, type Page, openExam, openSettings } from "./fixtures";
 import { openLearn } from "./helpers.ts";
 
 /**
@@ -89,6 +89,7 @@ test("a different slip keeps the grammar question; a learner with a Finnish keyb
   await expect(page.getByTestId("dots-hint")).toHaveCount(0);
   await expect(letters(page)).toBeVisible();
 
+  await openSettings(page);
   const choice = page.getByLabel("Кнопки ä ö під полями для фінської");          // the footer, beside theme and font
   await expect(choice).toBeChecked();
   await choice.uncheck();
@@ -98,6 +99,7 @@ test("a different slip keeps the grammar question; a learner with a Finnish keyb
   await expect(page.getByRole("heading", { name: "Спробуй виправити сам(а)" })).toBeVisible();
   await expect(field(page)).toBeVisible();
   await expect(letters(page)).toBeHidden();
+  await openSettings(page);
   await expect(page.getByLabel("Кнопки ä ö під полями для фінської")).not.toBeChecked();
   await page.getByLabel("Кнопки ä ö під полями для фінської").check();
   await expect(letters(page)).toBeVisible();

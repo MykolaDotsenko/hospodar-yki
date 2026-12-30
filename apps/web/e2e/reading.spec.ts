@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page, openList, openTile } from "./fixtures";
+import { expect, test, type Page, openList, openTile, goOn } from "./fixtures";
 
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
   .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => v.id);
@@ -134,7 +134,7 @@ test("mediation after reading: explain the notice in Ukrainian to a friend witho
 test("on a phone the next question takes the focus in place: no jump back above the whole text after each answer; the screen still opens at its heading", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("./");
-  await openTile(page, "nav-reading");
+  await openTile(page, "nav-reading"); await openList(page, "texts");
   await page.locator("main ul button.choice").first().click();
   await expect(page.getByRole("heading", { name: "Прочитай і відповідай" })).toBeFocused();
   await page.locator('main input[type="radio"]').first().check();
@@ -169,7 +169,7 @@ test("word gloss on demand (glosses, IV2-01): one meaning at a time, dictionary 
   expect(await serious(page)).toEqual([]);
 
   await page.reload();                                                                             // the support record survives
-  await openTile(page, "nav-reading");
+  await openTile(page, "nav-reading"); await goOn(page);
   await expect(page.getByText("Незавершене читання відновлено з цього пристрою.")).toBeVisible();
   await expect(page.getByTestId("gloss-rule")).toContainText("відповіді з питання 2");
   await page.getByLabel("Väärin").check();

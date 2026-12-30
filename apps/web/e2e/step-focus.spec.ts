@@ -175,7 +175,7 @@ test("inside a step the focus follows what the action brought: the own answer �
   await expect(focused).toContainText("Питання 2 з 2");                  // not the «Відповісти» of the question before
 
   await page.goto("./");
-  await openTile(page, "nav-reading");
+  await openTile(page, "nav-reading"); await openList(page, "texts");
   await page.locator("main .choices .choice").first().click();
   const word = page.locator(".gloss-term").first();
   await word.click();

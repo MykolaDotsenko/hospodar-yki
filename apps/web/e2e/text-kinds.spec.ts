@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { readFileSync } from "node:fs";
-import { expect, openLearnPage, test, type Page } from "./fixtures";
+import { expect, openLearnPage, openList, openTile, test, type Page } from "./fixtures";
 
 /**
  * «Які тексти даються важче» (E03-G02, UX-05): every task says its genre and level, the purpose of a text waits for the
@@ -68,8 +68,7 @@ test("with few answers progress compares nothing and says how much is needed (E0
 
 test("an own writing task says its genre, purpose and level at once (E03-G02)", async ({ page }) => {
   await page.goto("./");
-  await openLearnPage(page);
-  await page.getByRole("button", { name: /Письмо/ }).first().click();
+  await openTile(page, "nav-writing"); await openList(page, "formal");
   await page.locator('[data-opens="task:b1-clinic-001"]').click();
   await expect(page.getByTestId("task-kind")).toContainText("Лист до установи · мета: попросити або домовитися · B1");
 });

@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page, openList, openTile } from "./fixtures";
+import { expect, test, type Page, openList, openTile, goOn } from "./fixtures";
 import { throughSecondListen } from "./helpers.ts";
 
 /**
@@ -37,7 +37,7 @@ test("words met in reading come back the next day: marked after the gloss (kept 
   await page.getByRole("button", { name: "Зберегти та вийти" }).click();                               // a verified save of the unfinished text
   await expect(page.getByTestId("door-learn")).toBeVisible();
   await page.reload();                                                                                 // the mark is kept with it
-  await openTile(page, "nav-reading");
+  await openTile(page, "nav-reading"); await goOn(page);
   await expect(page.getByText("Незавершене читання відновлено з цього пристрою.")).toBeVisible();
   await page.getByRole("button", { name: "kokoontuu" }).click();
   await expect(box.getByRole("checkbox", { name: "Повторити це слово згодом" })).toBeChecked();
@@ -139,7 +139,7 @@ test("a word met in a listening transcript: marked in the review after the own a
   await page.getByRole("button", { name: "Зберегти та вийти" }).click();
   await expect(page.getByTestId("door-learn")).toBeVisible();
   await page.reload();
-  await openTile(page, "nav-listening");
+  await openTile(page, "nav-listening"); await goOn(page);
   await page.locator(".transcript .gloss-term").first().click();
   await expect(page.getByTestId("gloss-box").getByRole("checkbox", { name: "Повторити це слово згодом" })).toBeChecked();
   await page.getByRole("button", { name: "Зберегти результат" }).click();

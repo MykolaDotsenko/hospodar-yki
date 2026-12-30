@@ -544,7 +544,8 @@ test("media rules · one sentence in two voices: quiet until started, the answer
 test("media rules · short recordings: quiet until started, the answers cannot be handed in before the recording sounds; a slower speed goes back to 1× before the answer; one sentence again sounds only from the learner's button and stops by itself; with the key any speed is free", async ({ page }) => {
   await page.goto("./");
   await openTile(page, "nav-listening");
-  await page.getByRole("list", { name: "Коротко на слух" }).getByRole("button").first().click();
+  await page.locator('[data-opens="briefs:all"]').click();
+  await page.getByRole("list", { name: "Набори коротких записів" }).getByRole("button").first().click();
   await expect(page.locator("audio")).toHaveCount(1);
   await expect(page.locator("audio")).toHaveAttribute("data-media-context", "learn-task");
   expect(await quiet(page)).toBe(true);
@@ -575,7 +576,8 @@ test("media rules · short recordings: quiet until started, the answers cannot b
 test("media rules · real Finnish: the recording is quiet until started, its answers cannot be handed in before it sounds; a slower speed goes back to 1× before the answer and is free after it", async ({ page }) => {
   await page.goto("./");
   await openTile(page, "nav-listening");
-  await page.getByRole("list", { name: "Справжня фінська" }).getByRole("button").first().click();
+  await page.locator('[data-opens="real:all"]').click();
+  await page.getByRole("list", { name: "Теми" }).getByRole("button").first().click();
   await expect(page.locator("main fieldset")).toHaveCount(2);                                           // the screen loads on demand
   await expect(page.locator("audio")).toHaveCount(0);                                             // a text comes first
   for (const q of await page.locator("main fieldset").all()) await q.getByRole("radio").first().check();

@@ -3,7 +3,7 @@
  * in the order from the easier to the harder. A kind knows how much of it was met, what of it came back today and what
  * comes next, so the page can open with one thing to do. Counts only: never a grade, never a level of the learner.
  */
-import { clinicTaskKind, discoveryStatus, dueCards, externalRecallsDue, knownTaskIds, localDate, missionsFinished, nextDictoglossCue, pictureRecallsDue, pictureRepeatsDue, placeOfTheme, practiceDue, ruleStatus, sameKindDue, workshopStatus,
+import { hasDiagnosticEvidence, clinicTaskKind, discoveryStatus, dueCards, externalRecallsDue, knownTaskIds, localDate, missionsFinished, nextDictoglossCue, pictureRecallsDue, pictureRepeatsDue, placeOfTheme, practiceDue, ruleStatus, sameKindDue, workshopStatus,
   type ClinicItem, type ClinicTaskKind, type LearnerState, type ListeningLesson, type LocalDate, type PlaceId, type Skill } from "@hospodar/domain";
 import type { HomeTarget } from "../screens/HomeScreen.tsx";
 import { countUk } from "../ui/formatUk.ts";
@@ -73,7 +73,7 @@ type Noun = readonly [string, string, string];
 const span = (levels: readonly string[]) => { const l = [...new Set(levels.flatMap(x => x.split("–")).filter(Boolean))].sort(); return l.length > 1 ? `${l[0]}–${l.at(-1)}` : l[0] ?? ""; };
 
 /** Has every question of a recording been answered? */
-export const heardAll = (l: ListeningLesson, known: ReadonlySet<string>) => l.questions.every(q => known.has(q.id));
+export const heardAll = (l: ListeningLesson, state: LearnerState) => l.questions.every(q => hasDiagnosticEvidence(state, q.id));
 export const byLevel = <T extends { id: string }>(items: readonly T[]): T[] => [...items].sort((a, b) => (levelOf(a.id) || "~").localeCompare(levelOf(b.id) || "~"));
 export const recordings: readonly ListeningLesson[] = byLevel(listeningLessons.filter(l => !liveVoiceOf(l)));
 /** Captions written line by line are too short for a dictogloss passage. */
@@ -100,7 +100,7 @@ export function skillKinds(strand: Strand, state: LearnerState, has: (v: HomeTar
   /** A screen with its own order inside: it is opened whole. */
   const whole = (id: string, view: HomeTarget, at: string | null, title_uk: string, what_uk: string, due = 0, more: Partial<Kind> = {}): Kind =>
     ({ id, view, at, title_uk, what_uk, levels: "", done: 0, total: 0, count_uk: "", due, next: null, leads: false, ...more });
-  const heard = (l: ListeningLesson) => heardAll(l, known);
+  const heard = (l: ListeningLesson) => heardAll(l, state);
   const groups: Record<Strand, () => KindGroup[]> = {
     reading: () => [
       { title_uk: "Прочитати й відповісти", kinds: [

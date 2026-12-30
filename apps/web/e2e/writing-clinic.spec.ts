@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page, openList, openTile } from "./fixtures";
+import { expect, test, type Page, openList, openTile, goOn } from "./fixtures";
 
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
   .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => v.id);
@@ -197,7 +197,7 @@ test("planning is optional: 'Без плану' goes straight to writing with no
 
 test("«відновлено» only after a real return: saving the own draft and going on does not claim the workshop was restored; a reload does", async ({ page }) => {
   await page.goto("./");
-  await openTile(page, "nav-writing");
+  await openTile(page, "nav-writing"); await openList(page, "formal");
   await page.locator("main [data-opens^='task:']").first().click();
   await page.getByLabel(/Твій текст фінською/).fill("Hei! Kylpyhuoneessa on kosteutta. Huomasin sen viime viikolla. Voisitteko tulla katsomaan?");
   await page.getByRole("button", { name: /Готово — перевірити себе/ }).click();
@@ -205,13 +205,13 @@ test("«відновлено» only after a real return: saving the own draft an
   await expect(page.getByRole("heading", { name: "Знайди проблеми в чужій чернетці" })).toBeVisible();
   await expect(page.getByText(/відновлено з перевіреної чернетки/)).toHaveCount(0);       // nothing was restored
   await page.reload();
-  await openTile(page, "nav-writing");
+  await openTile(page, "nav-writing"); await goOn(page);
   await expect(page.getByText(/відновлено з перевіреної чернетки/)).toBeVisible();        // now it was
 });
 
 test("a neutral word count under the own text: no target, no score", async ({ page }) => {
   await page.goto("./");
-  await openTile(page, "nav-writing");
+  await openTile(page, "nav-writing"); await openList(page, "formal");
   await page.locator("main [data-opens^='task:']").first().click();
   await expect(page.getByTestId("word-count")).toHaveText("Слів: 0");
   await page.getByLabel(/Твій текст фінською/).fill("Hei! Kylpyhuoneessa on kosteutta, ja se on huono asia. Yhteys-tiedot alla.");
@@ -254,10 +254,11 @@ test("discarding a draft asks first (WCAG 3.3.4): «Залишити» keeps the
   await expect(ask).toHaveCount(0);
   await expect(discard).toBeFocused();
   await page.reload();
-  await openTile(page, "nav-writing");                                                 // the unfinished workshop reopens by itself
+  await openTile(page, "nav-writing"); await goOn(page);                                                 // the unfinished workshop reopens by itself
   await expect(field).toHaveValue(DRAFT);                                                        // kept on the device
   await discard.click();
   await page.getByRole("button", { name: "Так, відкинути" }).click();
+  await openList(page, "formal");
   await page.getByRole("button", { name: /Kosteusvaurio epäilyttää/ }).click();
   await expect(field).toHaveValue("");
   await page.reload();
@@ -304,7 +305,7 @@ test("peer-writing-with-prompts: once the own text is frozen, the learner may se
   // waiting for the partner: the workshop keeps the frozen text, and the model stays closed
   await page.getByRole("button", { name: "Зберегти та вийти" }).click();
   await page.reload();
-  await openTile(page, "nav-writing");
+  await openTile(page, "nav-writing"); await goOn(page);
   await expect(page.getByRole("heading", { name: "Перевір себе" })).toBeVisible();
   await expect(page.getByText(MODEL_START)).toHaveCount(0);
   await page.getByLabel("paikka").check();
@@ -322,7 +323,7 @@ test("peer-writing-with-prompts: once the own text is frozen, the learner may se
   expect(await serious(page)).toEqual([]);
   await page.getByRole("button", { name: "Зберегти та вийти" }).click();
   await page.reload();
-  await openTile(page, "nav-writing");
+  await openTile(page, "nav-writing"); await goOn(page);
   await expect(page.getByRole("heading", { name: "Перепиши свій текст" })).toBeVisible();
   await page.getByTestId("peer-feedback").locator("summary").first().click();
   await expect(page.getByTestId("peer-feedback").getByLabel(/Встав відповідь партнера/)).toHaveValue("");   // never stored
@@ -386,9 +387,9 @@ test("writing by the YKI kind of text: three lists (personal message, formal mes
 });
 
 test("spoken forms in a formal message: named next to the learner's own text only after the draft is in, as a cue for the own rewrite; a text without them and a message to a friend get no such line", async ({ page }) => {
-  const toModel = async (title: RegExp, text: string) => {
+  const toModel = async (kind: string, title: RegExp, text: string) => {
     await page.goto("./");
-    await openTile(page, "nav-writing");
+    await openTile(page, "nav-writing"); await openList(page, kind);
     await page.getByRole("button", { name: title }).click();
     await page.getByLabel(/Твій текст фінською/).fill(text);
     await expect(page.getByTestId("clinic-spoken-left")).toHaveCount(0);                           // never while writing
@@ -404,15 +405,17 @@ test("spoken forms in a formal message: named next to the learner's own text onl
     await page.getByRole("button", { name: "Так, відкинути" }).click();
     await expect(page.getByRole("heading", { name: "Офіційне повідомлення" })).toBeVisible();
   };
-  await toModel(/Kosteusvaurio epäilyttää/, "Hei! Mä huomasin tumman läikän, mut en tiedä syytä. Voitteko tulla?");
+  await toModel("formal", /Kosteusvaurio epäilyttää/, "Hei! Mä huomasin tumman läikän, mut en tiedä syytä. Voitteko tulla?");
   await expect(page.getByTestId("clinic-spoken-left")).toContainText("mä → minä, mut → mutta");
   expect(await serious(page)).toEqual([]);
   await leave();
-  await toModel(/Kosteusvaurio epäilyttää/, "Hei! Huomasin tumman läikän, mutta en tiedä syytä. Voitteko tulla?");
+  await toModel("formal", /Kosteusvaurio epäilyttää/, "Hei! Huomasin tumman läikän, mutta en tiedä syytä. Voitteko tulla?");
   await expect(page.getByTestId("clinic-spoken-left")).toHaveCount(0);
   await leave();
+  await page.goto("./");
+  await openTile(page, "nav-writing"); await openList(page, "message");
   const friend = page.getByRole("list", { name: /Особисте повідомлення/ }).getByRole("button").first();
   const title = (await friend.locator("[lang=fi]").textContent())!;
-  await toModel(new RegExp(title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")), "Moi! Mä oon kipee, mut nähdään ens viikolla!");
+  await toModel("message", new RegExp(title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")), "Moi! Mä oon kipee, mut nähdään ens viikolla!");
   await expect(page.getByTestId("clinic-spoken-left")).toHaveCount(0);
 });

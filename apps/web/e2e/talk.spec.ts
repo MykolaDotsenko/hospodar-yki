@@ -7,7 +7,7 @@ const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags([
   .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => v.id);
 async function openTalk(page: Page, level: string, title: RegExp) {
   await page.goto("./");
-  await openTile(page, "nav-listening");
+  await openTile(page, "nav-listening"); await openList(page, "talks");
   const group = page.getByTestId(`talks-${level}`);
   await group.waitFor({ state: "attached" });
   for (const d of [group, ...await group.locator("details").all()]) await d.evaluate(x => { (x as HTMLDetailsElement).open = true; });
