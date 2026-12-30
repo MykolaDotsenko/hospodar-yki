@@ -171,7 +171,7 @@ test("word parts: seven days later new words, no part, key or rule before the la
   await press(page, "Далі: твій текст");
   await page.locator("#parts-own").fill("Laukussani on kahvikuppi ja lasipurkki.");
   await press(page, "Завершити");
-  await expect(page.getByTestId("parts-done")).toContainText("Цей набір завершено.");
+  await expect(page.getByTestId("parts-done")).toContainText("Вийшло не все, тож це повернеться через 7 днів");
 });
 
 test("word parts at 320 px: the longest word, its parts and the field fit without horizontal scroll", async ({ page }) => {

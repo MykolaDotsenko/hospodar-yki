@@ -172,7 +172,7 @@ test("an unfinished set keeps its step and the phrase being typed; after seven d
   await page.getByLabel("Твій лист фінською").fill("Moi Jere! En pääsekään sunnuntaina.");
   await press(page, "Далі: порівняти");
   await press(page, "Завершити");
-  await expect(page.getByTestId("letter-done")).toContainText("Цей набір завершено.");
+  await expect(page.getByTestId("letter-done")).toContainText("Вийшло не все, тож це повернеться через 7 днів");
   expect((await stored(page)).attempts.map(a => a.grammarTag)).toEqual(["lp run s:6/6 w:6/6", "lp d7 s:0/0 w:5/6"]);
 });
 

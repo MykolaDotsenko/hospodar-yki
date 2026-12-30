@@ -140,7 +140,7 @@ test("short recordings: seven days later two new recordings, no key before the l
   await expect(main(page)).toContainText(set.delayed_check.reply_fi);
   await page.locator("#brief-reply").fill("Kiitos, Salla! Tulen kello seitsemän.");
   await press(page, "Завершити");
-  await expect(page.getByTestId("brief-done")).toContainText("Цей набір завершено.");
+  await expect(page.getByTestId("brief-done")).toContainText("Вийшло не все, тож це повернеться через 7 днів");
 });
 
 test("short recordings at 320 px: a recording, the second try and the key fit without horizontal scroll", async ({ page }) => {

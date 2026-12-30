@@ -133,7 +133,7 @@ test("an unfinished text keeps its step and answers; after seven days another te
   await expect(heading(page, "Відповіді")).toBeFocused();
   await expect(main(page)).toContainText("Правильно 4 з 5.");
   await press(page, "Завершити");
-  await expect(page.getByTestId("thought-done")).toContainText("Цей набір завершено.");
+  await expect(page.getByTestId("thought-done")).toContainText("Вийшло не все, тож це повернеться через 7 днів");
   expect((await stored(page)).attempts.map(a => a.grammarTag.replace(/ x:.*$/, ""))).toEqual([`ak run q:5>5/5 m:${part.moves.length}/${part.moves.length}`, "ak d7 q:4>4/5 m:-"]);
   // Two texts answered: the list counts the first answers by the kind of question.
   await press(page, "До списку");

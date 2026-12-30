@@ -165,7 +165,7 @@ test("link ideas: seven days later three new pairs, all written before any key o
   await expect(page.locator("#link-text")).toHaveValue("");
   await page.locator("#link-text").fill("En pääse tänään juhliin, koska olen töissä. Siksi tulen huomenna.");
   await press(page, "Завершити");
-  await expect(page.getByTestId("link-done")).toContainText("Цей набір завершено.");
+  await expect(page.getByTestId("link-done")).toContainText("Вийшло не все, тож це повернеться через 7 днів");
 });
 
 test("link ideas at 320 px: the two thoughts, the field and both texts fit without horizontal scroll", async ({ page }) => {

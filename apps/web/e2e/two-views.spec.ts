@@ -155,7 +155,7 @@ test("an unfinished set keeps its step and answers; after seven days two other w
   await page.getByLabel("Твоя відповідь фінською").fill("Minusta molemmat ovat oikeassa.");
   await press(page, "Далі: порівняти");
   await press(page, "Завершити");
-  await expect(page.getByTestId("views-done")).toContainText("Цей набір завершено.");
+  await expect(page.getByTestId("views-done")).toContainText("Вийшло не все, тож це повернеться через 7 днів");
   expect((await stored(page)).attempts.map(a => a.grammarTag)).toEqual(["kk run w:6>6/6 t:3/3", "kk d7 w:3>3/4 t:2/3"]);
 });
 

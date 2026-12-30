@@ -44,7 +44,7 @@ type RecallsDue = { external: number; pictures: number; first: "external" | "pic
 interface Step { title: string; titleFi?: string; why: string; cta: string; go: HomeTarget; task?: string | null; move?: CourseMove; form?: FormCheck; photo?: NewPhoto; open?: Unfinished; prep?: PrepMove }
 /** A check that was missed a week ago is the same one again: Home must not promise new sentences or an unknown recording. */
 const returning = (a: TodayAction, s: Step): Step => a.kind !== "form_check" || !s.form?.again ? s : { ...s, title: `Ще раз: «${s.form.title_uk}».`, cta: "Спробувати ще раз",
-  why: `Чому зараз: тиждень тому тут вийшло не все. Згадай ще раз сам(а), а тоді подивись відповіді.${a.count > 1 ? ` Таких перевірок зараз ${a.count}.` : ""}` };
+  why: `Чому зараз: минулого разу тут вийшло не все. Згадай ще раз сам(а), а тоді подивись відповіді.${a.count > 1 ? ` Таких перевірок зараз ${a.count}.` : ""}` };
 /** What the learner reads for each recommended step: the action, why now, and the button. Never a level or a score. */
 /** `checkDays`: the delayed checks open today by day (dueCheckDays), so «why now» names the day and what is checked. */
 function describe(a: TodayAction, recalls: RecallsDue = { external: a.count, pictures: 0, first: "external" }, checkDays: readonly DueCheckDay[] = [],

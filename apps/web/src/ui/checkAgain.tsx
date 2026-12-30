@@ -14,6 +14,6 @@ export function AgainNote({ status }: { status: DiscoveryStatus }) {
 /** The last screen of a check: finished, or — when something was missed — the day the same check comes back. */
 export function AfterCheck({ id, state, done }: { id: string; state: Pick<LearnerState, "cards"> | undefined; done: string }) {
   const st = state && discoveryStatus({ id }, state);
-  if (st && st.state === "waiting" && st.again) return <p data-testid="check-again">Вийшло не все, тож це повернеться {whenUk(st.opens, localDate())}: згадати вдруге після перерви допомагає більше, ніж перечитати.</p>;
+  if (st && st.state === "waiting" && st.again) return <p data-testid="check-again">Вийшло не все, тож це повернеться {whenUk(st.opens, localDate())}.</p>;
   return <p>{done}</p>;
 }

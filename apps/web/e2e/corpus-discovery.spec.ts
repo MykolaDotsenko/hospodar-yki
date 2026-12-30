@@ -142,7 +142,7 @@ test("corpus discovery: a missed check comes back in a week and is offered from 
   await expect(page.getByTestId("discovery-done")).not.toContainText("Набір пройдено");
   await page.getByRole("button", { name: "До списку" }).click();
   const row = rows(page).filter({ hasText: set.title_uk });
-  await expect(row).toContainText("ще раз — через 7 днів: минулого разу вийшло не все");
+  await expect(row).toContainText(/ще раз — через 7 днів.*: минулого разу вийшло не все/);
   await row.click();
   await expect(page.getByTestId("check-again")).toContainText("Минулого разу вийшло не все.");
   await expect(page.locator("main")).toContainText("Через тиждень: ще не та");
@@ -151,7 +151,7 @@ test("corpus discovery: a missed check comes back in a week and is offered from 
   // A week later Home offers it again; a right first answer ends the set.
   await at("2026-12-15"); await page.goto("./");
   await expect(page.locator(".today")).toContainText(`Ще раз: «${set.title_uk}».`);
-  await expect(page.locator(".today")).toContainText("тиждень тому тут вийшло не все");
+  await expect(page.locator(".today")).toContainText("минулого разу тут вийшло не все");
   await expect(page.locator(".today")).not.toContainText("нових реченнях");
   await page.getByRole("button", { name: "Спробувати ще раз" }).click();
   await expect(page.locator(".discovery-examples")).toHaveCount(0);

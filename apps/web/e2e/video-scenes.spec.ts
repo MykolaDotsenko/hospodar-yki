@@ -148,7 +148,7 @@ test("a filmed scene: after seven days Home and its place ask for the same lines
   await page.getByRole("button", { name: "Завершити" }).click();
   await expect(page.getByTestId("scene-done")).toContainText("З пам'яті, як у розмові чи стандартною мовою: 2 з 3.");
   await page.getByRole("button", { name: "До списку" }).click();
-  await expect(row(page)).toContainText("пройдено · через тиждень з пам'яті 2 з 3");
+  await expect(row(page)).toContainText(/ще раз — через 7 днів.*: минулого разу вийшло не все/);
 });
 
 test("the last scene of a filmed conversation leads to one new recording that is only heard, on the same theme (IV2-02); a scene in the middle does not", async ({ page }) => {

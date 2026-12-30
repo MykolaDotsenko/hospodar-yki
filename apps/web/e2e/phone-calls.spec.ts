@@ -262,7 +262,7 @@ test("phone call: after seven days another call of the same theme, with the goal
   await press(page, "Показати приклади");
   await press(page, "Завершити");
   await expect(page.getByTestId("call-done")).toContainText("Почуто й записано правильно: 2 з 3.");
-  await expect(page.getByTestId("call-done")).toContainText("Цю тему завершено.");
+  await expect(page.getByTestId("call-done")).toContainText("Вийшло не все, тож це повернеться через 7 днів");
   await press(page, "До списку");
-  await expect(page.locator(`[data-opens="calls:${set.id}"]`)).toContainText("у другому дзвінку почуто й записано 2 з 3");
+  await expect(page.locator(`[data-opens="calls:${set.id}"]`)).toContainText(/ще раз — через 7 днів.*: минулого разу вийшло не все/);
 });

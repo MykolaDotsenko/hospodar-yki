@@ -184,7 +184,7 @@ test("an unfinished set keeps its step and the sentence being typed; after seven
   await page.getByLabel("Твоя відповідь фінською").fill("Torilla voi maistaa ennen kuin ostaa.");
   await press(page, "Далі: порівняти");
   await press(page, "Завершити");
-  await expect(page.getByTestId("general-done")).toContainText("Цей набір завершено.");
+  await expect(page.getByTestId("general-done")).toContainText("Вийшло не все, тож це повернеться через 7 днів");
   expect((await stored(page)).attempts.map(a => a.grammarTag)).toEqual(["ge run w:4/4 o:0 n:3/3", "ge d7 w:2/3 o:0 n:0/0"]);
 });
 
