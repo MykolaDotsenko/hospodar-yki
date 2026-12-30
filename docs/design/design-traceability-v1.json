@@ -9429,7 +9429,7 @@
         },
         {
           "file": "apps/web/e2e/progress-level.spec.ts",
-          "contains": "the regular check: new texts and recordings, no key before the last question of each, a reload goes on, and it ends with the level before and now (unseen-diagnostics, LE-01, DEC-09)"
+          "contains": "the first check in two parts, reading then listening: nothing met before, no key before the last question of a text, a reload goes on, each part ends with its level, the second waits for the learner (unseen-diagnostics, LE-01, DEC-09)"
         }
       ]
     },
@@ -16767,7 +16767,7 @@
         "R6-10",
         "PER-06"
       ],
-      "decided": "«Мій прогрес» показує шкалу зробленого, рівень завдань, які вдаються, і зміни за місяцями; раз на два тижні пропонує перевірку на нових завданнях. Рівня письма й говоріння, загального рівня, відсотків і прогнозу YKI немає.",
+      "decided": "«Мій прогрес» показує шкалу зробленого, рівень завдань, які вдаються, і зміни за місяцями; раз на два тижні пропонує перевірку на нових завданнях; першу поділено на дві частини, читання й аудіювання (рішення того самого дня). Рівня письма й говоріння, загального рівня, відсотків і прогнозу YKI немає.",
       "decided_on": "2026-12-30",
       "decided_by": "product owner (asked for it in chat, 30.12.2026)"
     }
@@ -18166,7 +18166,7 @@
         },
         {
           "file": "apps/web/e2e/progress-level.spec.ts",
-          "contains": "the regular check: new texts and recordings, no key before the last question of each, a reload goes on, and it ends with the level before and now (unseen-diagnostics, LE-01, DEC-09)"
+          "contains": "the first check in two parts, reading then listening: nothing met before, no key before the last question of a text, a reload goes on, each part ends with its level, the second waits for the learner (unseen-diagnostics, LE-01, DEC-09)"
         },
         {
           "file": "apps/web/src/content/progress.test.ts",
@@ -18174,7 +18174,7 @@
         },
         {
           "file": "apps/web/src/content/progress.test.ts",
-          "contains": "the first check is long enough for a level, goes question by question, and the next one takes only what was not met"
+          "contains": "the first check has two parts of at most twenty minutes, each long enough for a level; the next one takes only what was not met"
         }
       ],
       "gap": "One starting diagnostic of all four skills (since 19.12.2026 listening too: a recorded LEARN lesson the learner has not met, exposure-checked, first answers frozen and scored, keys and transcript after the last answer; a recording that cannot play may be skipped before the first answer, nothing scored; when every candidate is known the run has no listening part). Its listening answers are the listening start point; a later LEARN replay of that recording is a repeat. The re-checks on NEW items are the 7/14/30 delayed checks per skill (withheld reading texts and theme tasks, listening lessons the learner has not met). Since 22.11.2026 «Мій прогрес» shows per skill a separate line: the starting diagnostic and each day-7/14/30 check as its own point (first-answer counts for scored reading/listening, «з текстом чи повільніше — без оцінки» for supported listening, «збережено без оцінки» for writing/speaking, missed/due/unavailable said honestly), never summed, averaged, turned into a % or a level, with a note that the items' difficulty is not equated. Not yet: a held-out diagnostic bank with equated forms, and re-checks beyond day 30. Saved listening question identities in the diagnostic archive also exclude previously answered lessons after history eviction; old discarded history and pre-save exposure remain unknown. Evicted delayed answers never create a skill start date. History already lost before the new archive cannot be reconstructed. 24.12.2026: a set of three unseen texts tells a lack of time (empty, then right without the clock) from a lack of understanding (wrong without any hurry); it is advice for one set, not a measured ability. 25.12.2026: grammar has checks after 14 and 30 days on 60 withheld sentences, and the listening check has three recordings of its own; one item per skill and day, not equated on learners. 26.12.2026: a short grammar check asks one unseen sentence for each rule of a level and says where to start; one sentence does not prove a rule, and nothing is locked. 26.12.2026: «Чи тримається основа» asks eight new sentences, five words and five words by ear on each of three steps before the YKI preparation, all keys at the end. It names rules and words to go back to; 18 tasks are a small sample, no level is given and nothing is locked. 30.12.2026: a check every 14 days on LEARN texts and recordings the learner has not met, at the edge of the level of the tasks that hold (DEC-09); the 7/14/30 points above stay separate from it. The difficulty is still the editor's estimate, not equated on learners."

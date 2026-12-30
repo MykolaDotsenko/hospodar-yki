@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { addDiagnostic, blankState, LEVEL_BANDS, NO_PROGRESS_LOG, openCheck, PROGRESS_STRANDS } from "@hospodar/domain";
+import { addDiagnostic, blankState, finishCheck, LEVEL_BANDS, NO_PROGRESS_LOG, openCheck, PROGRESS_STRANDS } from "@hospodar/domain";
 import exam from "../../../../learning/exercises/b1/exam-patterns/mini-rehearsals-v1.json";
-import { BASE_STEPS, baseLook, checkChoices, checkMinutes, checkNow, checkPiece, checkPlan, checkPool, doneBySkill, looksOf, noted } from "./progress.ts";
+import { BASE_STEPS, baseLook, checkAhead, checkChoices, checkMinutes, checkNow, checkPiece,  checkPool, doneBySkill, looksOf, noted } from "./progress.ts";
 import { labelledTexts, nextOfLevel } from "./kindTexts.ts";
 import { listeningCheckIds, skillRetentionBank } from "./skillRetention.ts";
 import { baseStagesAll } from "./wholeSentences.ts";
@@ -19,18 +19,23 @@ describe("«Мій прогрес»: the material (DEC-09, unseen-diagnostics)",
     }
     for (const skill of ["reading", "listening"] as const) for (const band of LEVEL_BANDS) expect(checkPool.filter(t => t.skill === skill && t.band === band).length, `${skill} ${band}`).toBeGreaterThanOrEqual(6);
   });
-  it("the first check is long enough for a level, goes question by question, and the next one takes only what was not met", () => {
-    const ids = checkPlan(NO_PROGRESS_LOG, blankState()), log = openCheck(NO_PROGRESS_LOG, ids), all = answerAll(ids);
-    expect(checkMinutes(ids)).toBeGreaterThanOrEqual(5);
-    expect(checkNow(ids, blankState())).toMatchObject({ at: 0, n: 1, of: ids.length });
-    expect(checkNow(ids, answerAll(ids.slice(0, 1)))).toMatchObject({ at: 0, n: 2 });
-    expect(checkNow(ids, all)).toBeNull();
-    const looks = looksOf(noted(log, all));
+  it("the first check has two parts of at most twenty minutes, each long enough for a level; the next one takes only what was not met", () => {
+    const one = checkAhead(NO_PROGRESS_LOG, blankState()), log = openCheck(NO_PROGRESS_LOG, one.ids), read = answerAll(one.ids);
+    expect([one.status.state, new Set(one.ids.map(id => checkPiece(id)!.skill))]).toEqual(["new", new Set(["reading"])]);
+    expect(checkNow(one.ids, blankState())).toMatchObject({ at: 0, n: 1, of: one.ids.length });
+    expect(checkNow(one.ids, answerAll(one.ids.slice(0, 1)))).toMatchObject({ at: 0, n: 2 });
+    expect(checkNow(one.ids, read)).toBeNull();
+    const after = finishCheck(noted(log, read), { reading: [12, 12], listening: [0, 0] }), two = checkAhead(after, read);
+    expect(two.status).toMatchObject({ state: "second", skill: "listening" });
+    expect(new Set(two.ids.map(id => checkPiece(id)!.skill))).toEqual(new Set(["listening"]));
+    for (const ids of [one.ids, two.ids]) { expect(checkMinutes(ids)).toBeGreaterThanOrEqual(5); expect(checkMinutes(ids)).toBeLessThanOrEqual(20); }
+    const ids = [...one.ids, ...two.ids], all = answerAll(ids), looks = looksOf(noted(after, all));
     expect([looks.reading.level, looks.listening.level]).toEqual(["B1", "B1"]);
-    const again = checkPlan(noted(NO_PROGRESS_LOG, all), all);
-    expect(again.length).toBeLessThan(ids.length);
-    expect(again.filter(id => ids.includes(id))).toEqual([]);
-    expect([...new Set(again.map(id => checkPool.find(t => t.id === id)!.band))]).toEqual(["B1+"]);
+    const last = finishCheck(openCheck(noted(after, all), two.ids), { reading: [0, 0], listening: [12, 12] }), again = checkAhead(last, all);
+    expect(again.status.state).toBe("waiting");
+    expect(again.ids.length).toBeLessThan(ids.length);
+    expect(again.ids.filter(id => ids.includes(id))).toEqual([]);
+    expect([...new Set(again.ids.map(id => checkPool.find(t => t.id === id)!.band))]).toEqual(["B1+"]);
     expect(looksOf(noted(log, answerAll(ids, false))).reading).toMatchObject({ level: null, known: true, next: "A" });
   });
   it("counts finished tasks by skill, each once; an untouched app leaves no log; every difficulty has a next task to open", () => {

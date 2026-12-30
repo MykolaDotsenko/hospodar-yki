@@ -192,15 +192,13 @@ test("media rules · starting step by ear: quiet until started, no text and no s
 
 test("media rules · progress check: quiet until started, no text and no slower speed before the last answer of a recording; afterwards the text and any speed", async ({ page }) => {
   test.setTimeout(60_000);
+  // The reading part is behind this learner: the listening part comes next.
+  await page.addInitScript(() => { if (!localStorage.getItem("hospodar-yki:web:progress-log:v1")) localStorage.setItem("hospodar-yki:web:progress-log:v1", JSON.stringify({ version: 1, texts: {}, weeks: {}, last: null, checks: [{ day: "2026-12-29", reading: [9, 12], listening: [0, 0] }], open: null })); });
   await page.goto("./");
   await openTile(page, "nav-progress");
   await page.getByTestId("check-go").click();
   await page.getByTestId("check-begin").click();
   const next = page.getByRole("button", { name: "Відповісти" }), first = page.locator("input[name=check-q]").first();
-  while (!(await page.locator("audio").count())) {                                 // the texts come first
-    while (await next.count()) { const q = await page.locator(".question-focus").textContent(); await first.check(); await next.click(); await expect(page.locator(".question-focus").filter({ hasText: q! })).toHaveCount(0); }
-    await page.getByRole("button", { name: /^Далі: / }).click();
-  }
   await expect(page.locator("audio")).toHaveAttribute("data-media-context", "learn-task");
   expect(await quiet(page)).toBe(true);
   expect(await noBrowserSpeedMenu(page)).toBe(true);

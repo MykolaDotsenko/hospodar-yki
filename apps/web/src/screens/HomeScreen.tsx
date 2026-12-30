@@ -1,4 +1,4 @@
-import { checkStatus, examCountdown, planParts, wordsDue as dueWords, type StudyWord, courseMoves, courseUnitProgress, followedCourse, delayedTransferQueue, dueCards, dueCheckDays, externalRecallsDue, focusMix, focusSkill, homeExamStatus, missionsFinished, type DueCheckDay, goalPlaces, pictureRecallsDue, pictureRepeatsDue, localDate, shouldWelcome, practiceDue, skillPracticeCounts, skillTurns, skillRetentionQueue, todayPlan,
+import { checkWaits, examCountdown, planParts, wordsDue as dueWords, type StudyWord, courseMoves, courseUnitProgress, followedCourse, delayedTransferQueue, dueCards, dueCheckDays, externalRecallsDue, focusMix, focusSkill, homeExamStatus, missionsFinished, type DueCheckDay, goalPlaces, pictureRecallsDue, pictureRepeatsDue, localDate, shouldWelcome, practiceDue, skillPracticeCounts, skillTurns, skillRetentionQueue, todayPlan,
   type CourseMove, type GoalRecord, type LearnerState, type PlaceId, type Skill, type TodayAction, knownTaskIds } from "@hospodar/domain";
 import { courseTask, courseUnit, courseUnits, moveTasks } from "../content/course.ts";
 import { courseKit } from "../content/courseMore.ts";
@@ -211,7 +211,7 @@ export function HomeScreen({ state, go, session = null, onSession = () => {}, st
   // work is counted on its own tiles, so the line names what it counts instead of «Виконано місій: 0» after them.
   const finished = state ? missionsFinished(state, exercises.map(e => e.id)) : 0;
   const practice = state ? skillPracticeCounts(state) : { reading: 0, listening: 0, writing: 0, speaking: 0 };
-  const checkWaits = ["due", "open"].includes(checkStatus(readProgressLog()).state);
+  const progressWaits = checkWaits(readProgressLog());
   const answers = Object.values(practice).reduce((n, x) => n + x, 0);
   const at = step?.unit ?? back?.unit ?? (led ? kept : undefined);
   const learnLine = at ? `Курс: ${unitName(at)} · кроків зроблено: ${courseUnitProgress(at, state!).complete} з ${at.steps.length}`
@@ -269,7 +269,7 @@ export function HomeScreen({ state, go, session = null, onSession = () => {}, st
       {!welcome && state && (
         <section aria-labelledby="own-title" className="own-plan">
           <h2 id="own-title">Моя мета й мій прогрес</h2>
-          <ul className="choices"><li><button type="button" className="choice" onClick={() => go("progress")}><span>Мій прогрес{checkWaits && " · час перевірити себе"}</span>
+          <ul className="choices"><li><button type="button" className="choice" onClick={() => go("progress")}><span>Мій прогрес{progressWaits && " · час перевірити себе"}</span>
             <small>Збережено відповідей: {answers}{exercises.length > 0 && <span data-testid="grammar-count"> · Граматичні місії: пройдено {finished} з {exercises.length}</span>}</small></button></li></ul>
           <MyGoals record={goals} onSaved={onGoals} />
           <StudyPlanBox onStart={skill => go(SKILL_VIEW[skill])} />

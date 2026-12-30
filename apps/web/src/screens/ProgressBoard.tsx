@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
-import { checkStatus, KEYED_SKILLS, LEVEL_BANDS, levelMonths, localDate, plusLocalDays, PROGRESS_STRANDS, skillLook, sumDone, weeksDone, type LearnerState, type LevelBand, type ProgressStrand } from "@hospodar/domain";
+import { checkWaits, KEYED_SKILLS, LEVEL_BANDS, levelMonths, localDate, plusLocalDays, PROGRESS_STRANDS, skillLook, sumDone, weeksDone, type LearnerState, type LevelBand, type ProgressStrand } from "@hospodar/domain";
 import type { CourseTaskInfo } from "../content/course.ts";
 import { labelledTexts, nextOfLevel } from "../content/kindTexts.ts";
-import { baseLook, checkMinutes, checkPlan, doneBySkill, looksOf, noted } from "../content/progress.ts";
+import { baseLook, checkAhead, checkMinutes, doneBySkill, looksOf, noted } from "../content/progress.ts";
 import { readProgressLog, updateProgressLog } from "../storage/progressLog.ts";
 import { countUk, dateUk, whenUk } from "../ui/formatUk.ts";
 import { Icon } from "../ui/icons.tsx";
@@ -32,7 +32,7 @@ export function ProgressBoard({ state, onTask, onCheck, onBase }: { state: Learn
   const looks = useMemo(() => looksOf(log), [log]), monthAgo = plusLocalDays(new Date(), -30);
   const done = useMemo(() => doneBySkill(state), [state]), now = Object.fromEntries(PROGRESS_STRANDS.map(s => [s, done[s].done])) as Record<ProgressStrand, number>;
   const all = PROGRESS_STRANDS.reduce((n, s) => n + done[s].total, 0), weeks = weeksDone(log, now, today), most = Math.max(1, ...weeks.map(w => w.done));
-  const check = checkStatus(log, today), plan = check.state === "open" ? log.open!.ids : checkPlan(log, state), base = baseLook(state);
+  const { status: check, ids: plan } = checkAhead(log, state, today), first = check.state === "new" || check.state === "second", base = baseLook(state);
   const months = KEYED_SKILLS.map(s => ({ skill: s, at: levelMonths(log, labelledTexts, s, today, 4) })), columns = months.map(m => m.at).sort((a, b) => b.length - a.length)[0]!.map(m => m.until);
   return (<>
     <section aria-labelledby="level-title" data-testid="levels">
@@ -77,16 +77,16 @@ export function ProgressBoard({ state, onTask, onCheck, onBase }: { state: Learn
 
     {(check.state === "open" || plan.length > 0) && (
       <section className="prep-now" aria-labelledby="check-title" data-testid="progress-check">
-        <p className="prep-now-when">{check.state === "new" ? "Перша перевірка" : check.state === "open" ? "Незавершена" : check.state === "due" ? "Час перевірити себе" : `Наступна ${whenUk(check.opens, today)}`}</p>
+        <p className="prep-now-when">{first ? `Перша перевірка, частина ${check.state === "new" ? 1 : 2} з 2: ${SKILL_UK[check.skill].toLowerCase()}` : check.state === "open" ? "Незавершена" : check.state === "due" ? "Час перевірити себе" : `Наступна ${whenUk(check.opens, today)}`}</p>
         <h2 id="check-title">Перевірка прогресу</h2>
-        <p>Нові для тебе тексти й записи, без підказок. {check.state === "open" ? "Відповіді збережено, можна продовжити." : `≈${checkMinutes(plan)} хв${check.state === "new" ? ", можна з перервами. Далі — раз на два тижні, коротше" : ", раз на два тижні"}.`}</p>
-        <div className="actions"><button type="button" className={check.state === "waiting" ? "btn secondary" : "btn"} aria-describedby="check-title" data-testid="check-go" onClick={onCheck}>{check.state === "open" ? "Продовжити" : check.state === "waiting" ? "Перевірити раніше" : "Перевірити себе"}</button></div>
+        <p>{!first ? "Нові для тебе тексти й записи" : check.skill === "reading" ? "Нові для тебе тексти" : "Нові для тебе записи"}, без підказок. {check.state === "open" ? "Відповіді збережено, можна продовжити." : `≈${checkMinutes(plan)} хв. ${check.state === "new" ? "Друга частина — іншим разом, коли зручно." : check.state === "second" ? "Далі — раз на два тижні, обидві навички разом." : "Раз на два тижні."}`}</p>
+        <div className="actions"><button type="button" className={check.state === "waiting" ? "btn secondary" : "btn"} aria-describedby="check-title" data-testid="check-go" onClick={onCheck}>{check.state === "open" ? "Продовжити" : check.state === "waiting" ? "Перевірити раніше" : check.state === "second" ? "Почати другу частину" : "Перевірити себе"}</button></div>
       </section>
     )}
 
     <section aria-labelledby="done-title" data-testid="done-scale">
       <h2 id="done-title">Скільки зроблено</h2>
-      <p>Усього {countUk(sumDone(now), TASKS)} з {all}.{weeks.length > 0 && <> Цього тижня: <strong data-testid="done-week">{weeks.at(-1)!.done}</strong>.</>}</p>
+      <p>Усього {countUk(sumDone(now), TASKS)} з {all}.{weeks.length > 0 && <> Цього тижня: <strong data-testid="done-week">{weeks.at(-1)!.done}</strong>.</>}{log.checks.length > 0 && " Тексти й записи з перевірок сюди не входять."}</p>
       <ul className="done-bars">
         {PROGRESS_STRANDS.map(s => <li key={s} data-accent={s} data-testid={`done-${s}`}>
           <span className="done-name">{STRAND_UK[s]}</span><span className="done-count">{done[s].done} з {done[s].total}</span>
@@ -107,9 +107,9 @@ export function ProgressBoard({ state, onTask, onCheck, onBase }: { state: Learn
 /** The row on «Вивчення фінської»: the levels and the count in one line, and whether it is time for a check. */
 export function ProgressRow({ state, onOpen }: { state: LearnerState; onOpen: () => void }) {
   const line = useMemo(() => {
-    const log = noted(readProgressLog(), state), looks = looksOf(log), by = doneBySkill(state), done = PROGRESS_STRANDS.reduce((n, s) => n + by[s].done, 0), check = checkStatus(log).state;
+    const log = noted(readProgressLog(), state), looks = looksOf(log), by = doneBySkill(state), done = PROGRESS_STRANDS.reduce((n, s) => n + by[s].done, 0), due = checkWaits(log);
     const levels = KEYED_SKILLS.filter(s => looks[s].known).map(s => `${SKILL_UK[s].toLowerCase()} ${levelTitle(looks[s])}`);
-    return { due: check === "due" || check === "open", note: done === 0 && levels.length === 0 ? PROGRESS_NOTE : [...levels, `зроблено ${countUk(done, TASKS)}`].join(" · ") };
+    return { due, note: done === 0 && levels.length === 0 ? PROGRESS_NOTE : [...levels, `зроблено ${countUk(done, TASKS)}`].join(" · ") };
   }, [state]);
   return (
     <button type="button" className="more-tile" data-testid="nav-progress" onClick={onOpen}>

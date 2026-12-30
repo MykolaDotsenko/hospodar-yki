@@ -159,21 +159,32 @@ export const CHECK_EVERY_DAYS = 14, CHECK_ANSWERS = 6, CHECK_TEXTS = 2;
 export const CHECK_MOST = 5;
 const sum = (ts: readonly CheckTask[]) => ts.reduce((n, t) => n + t.questions, 0);
 export interface CheckTask { id: string; skill: KeyedSkill; band: LevelBand; questions: number; /** Taken first: a recording of a real person. */ first?: boolean }
-export type CheckStatus = { state: "new" } | { state: "open" } | { state: "due" | "waiting"; last: LocalDate; opens: LocalDate };
-export function checkStatus(log: ProgressLog, today: LocalDate = localDate()): CheckStatus {
+export type CheckStatus = { state: "new"; skill: KeyedSkill } | { state: "second"; skill: KeyedSkill; last: LocalDate; opens: LocalDate } | { state: "open" } | { state: "due" | "waiting"; last: LocalDate; opens: LocalDate };
+/**
+ * The first check comes in two parts, one skill each, because together they take half an hour (owner decision 30.12.2026):
+ * reading, then listening, on the same day or later. `left`: the skills that still have a text or recording never met; a
+ * part with nothing to take is no part. From then on one short check has both skills.
+ */
+export function checkStatus(log: ProgressLog, today: LocalDate = localDate(), left: readonly KeyedSkill[] = KEYED_SKILLS): CheckStatus {
   if (log.open) return { state: "open" };
-  const last = log.checks.at(-1)?.day;
-  if (!last) return { state: "new" };
+  const last = log.checks.at(-1)?.day, part = KEYED_SKILLS.find(s => left.includes(s) && !log.checks.some(c => c[s][1] > 0));
+  if (!last) return { state: "new", skill: part ?? KEYED_SKILLS[0]! };
   const opens = plusLocalDays(new Date(`${last}T12:00:00`), CHECK_EVERY_DAYS);
+  if (part && log.checks.length === 1) return { state: "second", skill: part, last, opens };
   return { state: opens <= today ? "due" : "waiting", last, opens };
+}
+/** Worth a word on Home: a check begun and left, or two weeks since the last one. */
+export function checkWaits(log: ProgressLog, today: LocalDate = localDate()): boolean {
+  const s = checkStatus(log, today);
+  return s.state === "open" || s.state === "due" || s.state === "second" && s.opens <= today;
 }
 /**
  * The texts and recordings of the next check: never met before, at the difficulty where new answers tell most; when none is
  * left there, the nearest one. One skill after the other; a skill without a new task is left out. Where nothing can be said
  * yet, the check is longer: as many texts and answers as a level needs, so that the first check already tells something.
  */
-export function planCheck(pool: readonly CheckTask[], look: Readonly<Record<KeyedSkill, SkillLook>>, met: ReadonlySet<string>, turn: number): string[] {
-  return KEYED_SKILLS.flatMap(skill => {
+export function planCheck(pool: readonly CheckTask[], look: Readonly<Record<KeyedSkill, SkillLook>>, met: ReadonlySet<string>, turn: number, skills: readonly KeyedSkill[] = KEYED_SKILLS): string[] {
+  return skills.flatMap(skill => {
     const want = LEVEL_BANDS.indexOf(look[skill].next), far = (t: CheckTask) => Math.abs(LEVEL_BANDS.indexOf(t.band) - want);
     const left = pool.filter(t => t.skill === skill && !met.has(t.id)), near = Math.min(...left.map(far));
     const here = left.filter(t => far(t) === near), people = here.filter(t => t.first), need = look[skill].bands.find(b => b.band === look[skill].next)!;

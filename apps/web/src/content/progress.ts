@@ -3,8 +3,8 @@
  * reads and says here — first answers of every labelled LEARN text, the count of finished tasks by skill, and the texts and
  * recordings a regular check may take. Nothing of the simulation and nothing kept for the 7/14/30-day checks is in the pool.
  */
-import { hasDiagnosticEvidence, KEYED_SKILLS, levelBand, longCorrect, longKey, longPrompt, noteProgress, planCheck, PROGRESS_STRANDS, shownChoices, skillLook,
-  type CheckTask, type DoneCount, type KeyedSkill, type LearnerState, type LevelBand, type ListeningLesson, type LocalDate, type LongText, type ProgressLog, type ProgressStrand, type ReadingItem, type SkillLook } from "@hospodar/domain";
+import { checkStatus, hasDiagnosticEvidence, KEYED_SKILLS, levelBand, longCorrect, longKey, longPrompt, noteProgress, planCheck, PROGRESS_STRANDS, shownChoices, skillLook,
+  type CheckStatus, type CheckTask, type DoneCount, type KeyedSkill, type LearnerState, type LevelBand, type ListeningLesson, type LocalDate, type LongText, type ProgressLog, type ProgressStrand, type ReadingItem, type SkillLook } from "@hospodar/domain";
 import { labelledTexts } from "./kindTexts.ts";
 import { isNovella, listeningLessons, liveVoiceOf, mediaFor, videoLessonOf } from "./listening.ts";
 import { longTexts } from "./longTexts.ts";
@@ -67,10 +67,12 @@ const piecesAll: readonly CheckPiece[] = [
 const pieceById = new Map(piecesAll.map(p => [p.id, p]));
 export const checkPiece = (id: string): CheckPiece | null => pieceById.get(id) ?? null;
 export const checkPool: readonly CheckTask[] = piecesAll.map(p => ({ id: p.id, skill: p.skill, band: levelBand(p.level), questions: p.questions.length, ...(p.kind === "recording" && liveVoiceOf(p.item) ? { first: true } : {}) }));
-/** The check to begin now; [] — every text and recording has been met. */
-export function checkPlan(log: ProgressLog, state: LearnerState): string[] {
-  const met = new Set(piecesAll.filter(p => p.questions.some(q => hasDiagnosticEvidence(state, q.id))).map(p => p.id));
-  return planCheck(checkPool, looksOf(log), met, log.checks.length);
+const metOf = (state: LearnerState) => new Set(piecesAll.filter(p => p.questions.some(q => hasDiagnosticEvidence(state, q.id))).map(p => p.id));
+/** Where the check stands and what it would take; `ids` [] — every text and recording has been met. */
+export function checkAhead(log: ProgressLog, state: LearnerState, today?: LocalDate): { status: CheckStatus; ids: string[] } {
+  const met = metOf(state), left = KEYED_SKILLS.filter(s => checkPool.some(t => t.skill === s && !met.has(t.id))), status = checkStatus(log, today, left);
+  if (status.state === "open") return { status, ids: log.open!.ids.filter(id => checkPiece(id)) };
+  return { status, ids: planCheck(checkPool, looksOf(log), met, log.checks.length, "skill" in status ? [status.skill] : undefined) };
 }
 /** The question to answer next; null — all of them have their first answer. A text gone from this build is passed over. */
 export function checkNow(ids: readonly string[], state: LearnerState): { piece: CheckPiece; at: number; n: number; of: number } | null {

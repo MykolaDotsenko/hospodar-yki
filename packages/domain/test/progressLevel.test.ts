@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  addDiagnostic, blankState, buildDataExport, CHECK_MOST, checkStatus, finishCheck, firstRuns, inspectWebLearnBackup, LEVEL_ANSWERS, levelChange, levelMonths, mondayOf, noteProgress, NO_PROGRESS_LOG, openCheck,
+  addDiagnostic, blankState, buildDataExport, CHECK_MOST, checkWaits, checkStatus, finishCheck, firstRuns, inspectWebLearnBackup, LEVEL_ANSWERS, levelChange, levelMonths, mondayOf, noteProgress, NO_PROGRESS_LOG, openCheck,
   parseProgressLog, planCheck, serialiseDataExport, skillLook, weeksDone, type CheckTask, type DoneCount, type LabelledText, type LearnerState, type ProgressLog, type TextMark,
 } from "../src/index.ts";
 
@@ -87,11 +87,25 @@ describe("the regular check (unseen-diagnostics, GL-05)", () => {
     expect(planCheck(many, { reading: look("B1", false), listening: look("B1") }, new Set(), 0)).toEqual(["r-0", "r-1", "r-2", "r-3"]);
     expect(planCheck(many.map(t => ({ ...t, questions: 2 })), { reading: look("B1", false), listening: look("B1") }, new Set(), 0)).toHaveLength(CHECK_MOST);
   });
+  it("comes the first time in two parts, a skill each: the second at once or later, then one check for both", () => {
+    const part = (log: ProgressLog, right: { reading: [number, number]; listening: [number, number] }, day: string) => finishCheck(openCheck(log, ["x"], day), right, day);
+    const one = part(NO_PROGRESS_LOG, { reading: [9, 12], listening: [0, 0] }, "2026-12-30");
+    expect(checkStatus(one, "2026-12-30")).toEqual({ state: "second", skill: "listening", last: "2026-12-30", opens: "2027-01-13" });
+    expect([checkWaits(NO_PROGRESS_LOG, "2026-12-30"), checkWaits(one, "2027-01-12"), checkWaits(one, "2027-01-13")]).toEqual([false, false, true]);
+    expect(planCheck(pool, { reading: look("B1"), listening: look("B1") }, new Set(), 0, ["listening"])).toEqual(["l-1", "s-1"]);
+    const both = part(one, { reading: [0, 0], listening: [8, 12] }, "2027-01-05");
+    expect(checkStatus(both, "2027-01-06")).toEqual({ state: "waiting", last: "2027-01-05", opens: "2027-01-19" });
+    // Nothing left to read: the first part is listening, and no part waits for reading for ever.
+    expect(checkStatus(NO_PROGRESS_LOG, "2026-12-30", ["listening"])).toEqual({ state: "new", skill: "listening" });
+    expect(checkStatus(part(NO_PROGRESS_LOG, { reading: [0, 0], listening: [8, 12] }, "2026-12-30"), "2026-12-31", ["listening"])).toMatchObject({ state: "waiting" });
+    // A second part whose recordings could not play is no reason to ask for ever.
+    expect(checkStatus(part(one, { reading: [0, 0], listening: [0, 0] }, "2026-12-31"), "2027-01-02")).toMatchObject({ state: "waiting" });
+  });
   it("comes back after two weeks, can be begun and left, and nothing is lost when it is late", () => {
-    expect(checkStatus(NO_PROGRESS_LOG, "2026-12-30")).toEqual({ state: "new" });
+    expect(checkStatus(NO_PROGRESS_LOG, "2026-12-30")).toEqual({ state: "new", skill: "reading" });
     const open = openCheck(NO_PROGRESS_LOG, ["r-a"], "2026-12-30");
     expect(checkStatus(open, "2027-02-01")).toEqual({ state: "open" });
-    const done = finishCheck(open, { reading: [2, 3], listening: [0, 0] }, "2026-12-30");
+    const done = finishCheck(open, { reading: [2, 3], listening: [1, 3] }, "2026-12-30");
     expect(checkStatus(done, "2027-01-12")).toEqual({ state: "waiting", last: "2026-12-30", opens: "2027-01-13" });
     expect(checkStatus(done, "2027-03-01")).toMatchObject({ state: "due" });
     expect(finishCheck(done, { reading: [0, 0], listening: [0, 0] })).toBe(done);

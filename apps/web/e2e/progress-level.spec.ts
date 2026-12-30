@@ -55,16 +55,18 @@ test("the level says which texts hold now, on how many answers it rests and what
   await expect(next).toContainText("B1+");
   await next.click();
   await expect(page.getByTestId("levels")).toHaveCount(0);
+  await page.goto("./");
   await openLearnPage(page);
   await expect(page.getByTestId("nav-progress")).toContainText("Читання B1 · зроблено 10 завдань");
   await shot(page, "learn");
 });
 
-test("the regular check: new texts and recordings, no key before the last question of each, a reload goes on, and it ends with the level before and now (unseen-diagnostics, LE-01, DEC-09)", async ({ page }) => {
+test("the first check in two parts, reading then listening: nothing met before, no key before the last question of a text, a reload goes on, each part ends with its level, the second waits for the learner (unseen-diagnostics, LE-01, DEC-09)", async ({ page }) => {
   test.setTimeout(90_000);
   await withProgress(page, [...answers(of(/ B1\.\d$/).slice(0, 2), 0, 3), ...done(of(/ B1\.\d$/).slice(0, 2), 3)]);
   await openProgress(page);
   await expect(page.getByTestId("level-of-reading")).toHaveText("ще замало відповідей");
+  await expect(page.getByTestId("progress-check")).toContainText("Перша перевірка, частина 1 з 2: читання");
   await page.getByTestId("check-go").click();
   await expect(page.getByRole("heading", { name: "Перевірка прогресу" })).toBeFocused();
   await shot(page, "check-intro");
@@ -86,16 +88,30 @@ test("the regular check: new texts and recordings, no key before the last questi
   await openProgress(page);
   await page.getByTestId("check-go").click();                                    // «Продовжити»
   await expect(page.locator(".question-focus")).toContainText("Питання 2 з");
-  for (let step = 0; step < 60 && !(await page.getByRole("heading", { name: "Що показала перевірка" }).count()); step++) {
+  const through = async () => { for (let step = 0; step < 60 && !(await page.getByRole("heading", { name: "Що показала перевірка" }).count()); step++) {
     if (await next.count()) { await answerOne(); continue; }
     await expect(main).toContainText("ключ:");
     if (step < 12) await shot(page, "check-keys");
     await page.getByRole("button", { name: /^(Далі: (текст|запис)|Показати підсумок)$/ }).click();
-  }
+  } };
+  await through();
   await expect(page.getByRole("heading", { name: "Що показала перевірка" })).toBeFocused();
-  for (const s of ["reading", "listening"]) await expect(page.getByTestId(`check-result-${s}`)).toContainText(/правильно \d+ з \d+/);
+  await expect(page.getByTestId("check-result-reading")).toContainText(/правильно \d+ з \d+/);
+  await expect(page.getByTestId("check-result-listening")).toHaveCount(0);
+  await expect(main).toContainText("Лишилася друга частина: аудіювання");
   expect(await serious(page)).toEqual([]);
   await shot(page, "check-result");
+  await page.getByRole("button", { name: "До мого прогресу" }).click();
+  await expect(page.getByTestId("level-of-reading")).not.toHaveText("ще замало відповідей");
+  await expect(page.getByTestId("progress-check")).toContainText("частина 2 з 2: аудіювання");
+  await expect(page.getByTestId("done-scale")).toContainText("Тексти й записи з перевірок сюди не входять.");
+  await shot(page, "check-second");
+  await page.getByRole("button", { name: "Почати другу частину" }).click();
+  await expect(main).toContainText("Частина 2 з 2: аудіювання");
+  await page.getByTestId("check-begin").click();
+  await through();
+  await expect(page.getByTestId("check-result-listening")).toContainText(/правильно \d+ з \d+/);
+  await expect(page.getByTestId("check-second")).toHaveCount(0);
   await page.getByRole("button", { name: "До мого прогресу" }).click();
   await expect(page.getByTestId("progress-check")).toContainText("Наступна через 14 днів");
   for (const s of ["reading", "listening"]) await expect(page.getByTestId(`level-of-${s}`)).not.toHaveText("ще замало відповідей");   // the first check is long enough to say something

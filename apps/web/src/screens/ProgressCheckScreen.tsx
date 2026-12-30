@@ -2,7 +2,7 @@ import { useLayoutEffect, useMemo, useRef, useState, type FormEvent } from "reac
 import { addDiagnostic, finishCheck, firstOutcomes, KEYED_SKILLS, localDate, openCheck, skillLook, type KeyedSkill, type LearnerState, type ProgressLog } from "@hospodar/domain";
 import { labelledTexts } from "../content/kindTexts.ts";
 import { creditFor, liveVoiceOf, mediaFor } from "../content/listening.ts";
-import { checkChoices, checkedSkills, checkMinutes, checkNow, checkPiece, checkPlan, noted, type CheckPiece } from "../content/progress.ts";
+import { checkChoices, checkedSkills, checkMinutes, checkAhead, checkNow, checkPiece, noted, type CheckPiece } from "../content/progress.ts";
 import { readProgressLog, updateProgressLog } from "../storage/progressLog.ts";
 import type { LearnerRepository } from "../storage/learnerRepository.ts";
 import { writeFailureAdvice } from "../storage/browserStorageHealth.ts";
@@ -36,7 +36,7 @@ const without = (log: ProgressLog, ids: readonly string[]): ProgressLog => ({ ..
 export function ProgressCheckScreen({ repository, snapshot, onSaved, onProgress }: { repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onProgress: () => void }) {
   const { state } = snapshot;
   const [log, setLog] = useState(() => noted(readProgressLog(), state));
-  const plan = useMemo(() => log.open ? log.open.ids.filter(id => checkPiece(id)) : checkPlan(log, state), [log, state]);
+  const { status, ids: plan } = useMemo(() => checkAhead(log, state), [log, state]);
   const now = log.open ? checkNow(plan, state) : null;
   const [keysOf, setKeysOf] = useState<string | null>(null);
   const [result, setResult] = useState<{ ids: readonly string[]; right: Right; before: ProgressLog; after: ProgressLog } | null>(null);
@@ -98,12 +98,16 @@ export function ProgressCheckScreen({ repository, snapshot, onSaved, onProgress 
           );
         })}
       </ul>
-      <p>Наступна перевірка через два тижні. До неї найбільше дадуть нові завдання на твоїй складності: вони є в «Моєму прогресі».</p>
-      <div className="actions"><button type="button" className="btn" onClick={onProgress}>До мого прогресу</button></div>
+      {status.state === "second" && plan.length > 0
+        ? <p>Лишилася друга частина: {SKILL_UK[status.skill].toLowerCase()}, ≈{checkMinutes(plan)} хв. Можна зараз, можна іншим разом.</p>
+        : <p>Наступна перевірка через два тижні. До неї найбільше дадуть нові завдання на твоїй складності: вони є в «Моєму прогресі».</p>}
+      <div className="actions"><button type="button" className="btn" onClick={onProgress}>До мого прогресу</button>
+        {status.state === "second" && plan.length > 0 && <button type="button" className="btn secondary" data-testid="check-second" onClick={() => setResult(null)}>Друга частина</button>}</div>
     </section>
   );
   if (!log.open) { const n = checkedSkills(plan); return (
     <section className="panel" aria-labelledby="check-h">
+      {(status.state === "new" || status.state === "second") && plan.length > 0 && <p className="eyebrow">Частина {status.state === "new" ? 1 : 2} з 2: {SKILL_UK[status.skill].toLowerCase()}</p>}
       <h1 id="check-h" ref={heading} tabIndex={-1}>Перевірка прогресу</h1>
       {plan.length === 0 ? <p>Нових текстів і записів для перевірки не лишилося: ти вже бачив(ла) їх усі. Рівень далі рахується за твоїми новими завданнями.</p> : <>
         <p>{[n.reading > 0 && countUk(n.reading, ["текст", "тексти", "текстів"]), n.listening > 0 && countUk(n.listening, ["запис", "записи", "записів"])].filter(Boolean).join(" і ")}, ≈{checkMinutes(plan)} хв. Усе нове для тебе.</p>
