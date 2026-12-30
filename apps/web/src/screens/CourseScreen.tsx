@@ -49,7 +49,7 @@ export function CourseScreen({ unitId, state, goals, onGoals, onUnit, onTask, on
   const position = { at: goals?.course?.at ?? null, goals: goalIds };
   /** The learner's own choice only: the goals stay, a skill focus gives way to the course (one thing leads the new tasks). */
   function follow(on: boolean, at: string | null): boolean {
-    const next = goalRecord(goals?.goals ?? [], goals?.seen ?? today, on ? null : focusChoice(goals), { on, at }, goals?.exam);
+    const next = goalRecord(goals?.goals ?? [], goals?.seen ?? today, on ? null : focusChoice(goals), { on, at }, goals?.exam, goals?.guide && { ...goals.guide, on: false });
     try { writeGoals(next); onGoals(next); setError(null); return true; }
     catch { setError("Не вдалося зберегти вибір на цьому пристрої. Нічого не змінено: блоки можна проходити й так."); return false; }
   }

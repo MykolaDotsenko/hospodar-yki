@@ -22,7 +22,7 @@ import { useTaskOpen } from "../ui/taskOpen.ts";
 
 type Snap = { state: LearnerState; revision: number };
 /** Where each next step leads: the summary's rows open the matching LEARN screen (UIO-01, actionable next step). */
-export type DiagnosticNextView = "reading" | "listening" | "writing" | "dialogue" | "mission" | "course" | "startcheck";
+export type DiagnosticNextView = "reading" | "listening" | "writing" | "dialogue" | "mission" | "guide" | "startcheck";
 const NEXT_UK: Record<string, { to: DiagnosticNextView; title: string; advice: string }> = {
   reading_detail: { to: "reading", title: "Читання", advice: "перечитай речення з ключовими словами часу й заперечення (ei, eikä, mutta)." },
   writing_points: { to: "writing", title: "Письмо", advice: "у наступному тексті признач кожному пункту завдання окреме речення." },
@@ -478,11 +478,11 @@ function Summary({ s, state, repeat, listeningRepeat, probesUsed, onHome, onOpen
       </ul>
     </div>
     {advice && <section aria-labelledby="dg-start-title" data-testid="dg-start">
-      <h2 id="dg-start-title">Звідки почати курс: сходинка {courseStage(advice.stage).title}</h2>
+      <h2 id="dg-start-title">Звідки почати: сходинка {courseStage(advice.stage).title}</h2>
       <StartReason advice={advice} />
       <div className="actions">
         {left !== "none" && <button type="button" className="btn" onClick={() => onOpen("startcheck")}>{startStepUk(advice)}</button>}
-        <button type="button" className={left === "none" ? "btn" : "btn secondary"} onClick={() => onOpen("course")}>До курсу</button>
+        <button type="button" className={left === "none" ? "btn" : "btn secondary"} onClick={() => onOpen("guide")}>До путівника</button>
       </div>
     </section>}
     {/* Each next step is a row that opens its LEARN screen: the advice and the way to act on it in one place. */}

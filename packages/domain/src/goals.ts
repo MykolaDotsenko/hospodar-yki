@@ -11,6 +11,7 @@
  * The record also says that the learner has seen the first-run screen, so it is shown once: a learner with no saved
  * evidence and no record sees it; anyone who has saved anything never does.
  */
+import { COURSE_STAGES, type CourseStageId } from "./course.ts";
 import { examPlanOf, type ExamPlan } from "./examPlan.ts";
 import type { LearnerState } from "./learner.ts";
 import { PLACE_IDS, YKI_SKILLS, type PlaceId, type YkiSkill } from "./places.ts";
@@ -37,11 +38,14 @@ export interface GoalRecord {
    * is kept when another focus is chosen, so coming back to the course continues where it was.
    */
   course?: { on: boolean; at: string | null };
+  /** «Путівник» (guide.ts): `on` — the route leads the new tasks (then neither the course nor a skill focus does); `from` — the stage the learner starts at, kept when something else is chosen. */
+  guide?: GuideChoice;
   /** «Підготовка до YKI» (examPlan.ts): the exam day and the parts the learner takes; no key when nothing was chosen. */
   exam?: ExamPlan;
 }
 /** «Фокус навчання» as the learner sets it: one skill, the course, or (both empty) all four skills in turn. */
 export interface CourseChoice { on: boolean; at: string | null }
+export interface GuideChoice { on: boolean; from: CourseStageId }
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const ordered = (goals: readonly unknown[]): LearnerGoal[] =>
@@ -52,7 +56,7 @@ export function parseGoalRecord(raw: unknown): GoalRecord | null {
   if (!raw || typeof raw !== "object") return null;
   const r = raw as { version?: unknown; goals?: unknown; seen?: unknown };
   if (r.version !== 1 || !Array.isArray(r.goals) || typeof r.seen !== "string" || !DATE.test(r.seen)) return null;
-  return { version: 1, goals: ordered(r.goals), seen: r.seen, ...routeOf((r as { focus?: unknown }).focus ?? (r as { mix?: unknown }).mix, (r as { course?: unknown }).course), ...examOf((r as { exam?: unknown }).exam) };
+  return { version: 1, goals: ordered(r.goals), seen: r.seen, ...routeOf((r as { focus?: unknown }).focus ?? (r as { mix?: unknown }).mix, (r as { course?: unknown }).course, (r as { guide?: unknown }).guide), ...examOf((r as { exam?: unknown }).exam) };
 }
 
 /** A focus is one of the four YKI skills or a list of two or three of them; anything else — all four and none included — reads as «all four» (tolerant, never throws). */
@@ -69,21 +73,30 @@ const courseOf = (raw: unknown): { course?: CourseChoice } => {
   const at = typeof c.at === "string" && UNIT.test(c.at) ? c.at : null;
   return c.on === true || at ? { course: { on: c.on === true, at } } : {};
 };
-/** One thing leads the new tasks: while the course does, there is no skill focus. */
-const routeOf = (focus: unknown, course: unknown): { focus?: YkiSkill; mix?: YkiSkill[]; course?: CourseChoice } => {
-  const c = courseOf(course);
-  return c.course?.on ? c : { ...focusOf(focus), ...c };
+const guideOf = (raw: unknown): { guide?: GuideChoice } => {
+  if (!raw || typeof raw !== "object") return {};
+  const g = raw as { on?: unknown; from?: unknown }, from = COURSE_STAGES.find(s => s === g.from);
+  return from ? { guide: { on: g.on === true, from } } : {};
+};
+/** One thing leads the new tasks: the guide, else the course, else a skill focus. The place in the course is kept beside the guide. */
+const routeOf = (focus: unknown, course: unknown, guide: unknown): Pick<GoalRecord, "focus" | "mix" | "course" | "guide"> => {
+  const c = courseOf(course), g = guideOf(guide);
+  if (g.guide?.on) return { ...(c.course?.at ? { course: { on: false, at: c.course.at } } : {}), ...g };
+  return c.course?.on ? { ...c, ...g } : { ...focusOf(focus), ...c, ...g };
 };
 
 const examOf = (raw: unknown): { exam?: ExamPlan } => { const exam = examPlanOf(raw); return exam ? { exam } : {}; };
 
-export function goalRecord(goals: readonly unknown[], today: string, focus: unknown = null, course: unknown = null, exam: unknown = null): GoalRecord {
+export function goalRecord(goals: readonly unknown[], today: string, focus: unknown = null, course: unknown = null, exam: unknown = null, guide: unknown = null): GoalRecord {
   if (!DATE.test(today)) throw new TypeError("Invalid local date");
-  return { version: 1, goals: ordered(goals), seen: today, ...routeOf(focus, course), ...examOf(exam) };
+  return { version: 1, goals: ordered(goals), seen: today, ...routeOf(focus, course, guide), ...examOf(exam) };
 }
 
 /** The course the learner follows (its chosen unit, null before one is chosen), or null when the course does not lead. */
 export const followedCourse = (record: GoalRecord | null): { at: string | null } | null => record?.course?.on ? { at: record.course.at } : null;
+
+/** The stage the guide starts at while it leads the new tasks, or null. */
+export const followedGuide = (record: GoalRecord | null): CourseStageId | null => record?.guide?.on ? record.guide.from : null;
 
 /** The learner's chosen skill focus, or null for all four skills in turn. */
 export const focusSkill = (record: GoalRecord | null): YkiSkill | null => record?.focus ?? null;

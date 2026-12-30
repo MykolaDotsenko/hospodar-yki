@@ -121,7 +121,7 @@ test("the stem of a word: seven days later four new words come before any key or
   await page.getByRole("button", { name: "Далі: твій текст" }).click();
   await page.getByLabel(/Твій текст фінською/).fill("Kirja on repussa.");
   await page.getByRole("button", { name: "Завершити" }).click();
-  await expect(page.getByTestId("stem-done")).toContainText("Вийшло не все, тож це повернеться через 7 днів");
+  await expect(page.getByTestId("stem-done")).toContainText("Повернеться лише те, що не вийшло: через 7 днів");
   await page.getByRole("button", { name: "До списку" }).click();
-  await expect(row(page)).toContainText(/ще раз — через 7 днів.*: минулого разу вийшло не все/);
+  await expect(row(page)).toContainText(/ще раз — через 7 днів.*: лише те, що не вийшло \(1\)/);
 });

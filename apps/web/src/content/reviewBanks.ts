@@ -13,6 +13,7 @@ import structuredInput from "../../../../learning/exercises/b1/grammar/structure
 import objectCase from "../../../../learning/exercises/b1/grammar/object-case-v1.json";
 import linkIdeas from "../../../../learning/exercises/b1/grammar/link-ideas-v1.json";
 import wordParts from "../../../../learning/exercises/b1/grammar/word-parts-v1.json";
+import againWords from "../../../../learning/exercises/b1/grammar/again-words-v1.json";
 import placeCases from "../../../../learning/exercises/b1/grammar/place-cases-v1.json";
 import government from "../../../../learning/exercises/b1/grammar/verb-government-v1.json";
 import grammarPath from "../../../../learning/exercises/grammar/path/grammar-path-v1.json";
@@ -127,9 +128,10 @@ export const EXAM_ONLY_FILES = ["learning/exercises/b1/exam-patterns/mini-rehear
   "learning/exercises/b1/exam-patterns/exam-sets-v1.json", "learning/exercises/b1/exam-patterns/exam-task-labels-v1.json", "learning/exercises/b1/exam-patterns/exam-voice-v1.json", ...Array.from({ length: 10 }, (_, i) => `learning/exercises/b1/exam-patterns/full-sets/set-${String(i + 1).padStart(2, "0")}.json`)];
 /** Files a LEARN screen loads that hold no authored Finnish (Ukrainian criteria labels; a list of outbound links whose
  *  titles are the publishers' own; Ukrainian scenario roles, conditions and criteria; the generated list of word forms that
- *  the own-text rules look up and no screen shows; the genre, purpose and level of each task): nothing for a reviewer. */
+ *  the own-text rules look up and no screen shows; the genre, purpose and level of each task; the stage and type of each word, by id): nothing for a reviewer. */
 export const NO_FINNISH_FILES = ["learning/exercises/b1/feedback-rubrics.json", "knowledge/dictionaries/fi/sources-v1.json", "learning/exercises/b1/high-yield/independent-sources.json",
-  "learning/exercises/b1/scenarios/whole-task-v1.json", "knowledge/dictionaries/b1/word-forms-v1.json", "learning/plans/task-labels-v1.json", "learning/plans/course-more-v1.json"];
+  "learning/exercises/b1/scenarios/whole-task-v1.json", "knowledge/dictionaries/b1/word-forms-v1.json", "learning/plans/task-labels-v1.json", "learning/plans/course-more-v1.json",
+  "knowledge/dictionaries/b1/word-levels-v1.json"];
 
 /** Mission catalogs in sources/ whose original Finnish task texts learners see; mirrors REVIEWABLE_SOURCE_CATALOGS in
  *  scripts/validate_content_publication.py (reviewBanks.test.ts checks they agree). */
@@ -229,6 +231,9 @@ export const reviewBanks: ReviewBank[] = [
   { id: "place-cases", title_uk: "Де, звідки, куди: форми місця в реченнях", skills: ["grammar", "writing"], audio: false, source: ORIGINAL,
     where_uk: "Граматика → «Форма і значення» → «Де, звідки, куди»: перший прохід (тут); перевірка через 7 днів іде на нових реченнях без карток", walk: { screen: "stem", perItem: true },
     ...rows(placeCases, "sets", `${B1}/grammar/place-cases-v1.json`) },
+  { id: "again-words", title_uk: "Повернення: нові речення для того, що не вийшло в перевірці", skills: ["grammar", "writing"], audio: false, source: ORIGINAL,
+    where_uk: "Граматика → «Форма і значення»: через тиждень після перевірки з помилкою; тут – усі речення набору поспіль, учень бачить лише ті, що не вийшли", walk: { screen: "stem", perItem: true },
+    ...rows(againWords, "sets", `${B1}/grammar/again-words-v1.json`) },
   { id: "verb-government", title_uk: "Дієслово вирішує відмінок: керування в реченнях", skills: ["grammar", "writing"], audio: false, source: ORIGINAL,
     where_uk: "Граматика → «Форма і значення» → «Дієслово вирішує відмінок»: перший прохід (тут); перевірка через 7 днів іде на тих самих дієсловах у нових реченнях", walk: { screen: "stem", perItem: true },
     ...rows(government, "sets", `${B1}/grammar/verb-government-v1.json`) },

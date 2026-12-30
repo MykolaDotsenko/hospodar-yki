@@ -18,7 +18,7 @@ test("the learning page: one thing to do now with one button on the first phone 
   expect(box.y + box.height).toBeLessThan(844);
   await expect(page.locator("main .btn")).toHaveCount(1);                              // one loud thing on the page
   const ids = await page.locator("main [data-testid^=nav-]").evaluateAll(els => els.map(e => e.getAttribute("data-testid")!));
-  expect(ids).toEqual(["progress", "grammar", "sentences", "words", "course", "reading", "listening", "writing", "speaking", "games", "masterclass"].map(x => `nav-${x}`));
+  expect(ids).toEqual(["guide", "progress", "grammar", "sentences", "words", "reading", "listening", "writing", "speaking", "course", "games", "masterclass"].map(x => `nav-${x}`));
   expect(await page.locator("main [data-testid^=nav-] svg.icon").evaluateAll(els => els.filter(e => e.childElementCount === 0).length)).toBe(0);
   expect((await page.locator(".estate").boundingBox())!.y).toBeLessThan(1.6 * 844);    // everything up to the skills takes a screen and a half
   expect(await pages(page)).toBeLessThan(2.8);                                         // was 3.7 phone screens

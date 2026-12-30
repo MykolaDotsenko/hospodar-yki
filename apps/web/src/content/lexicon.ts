@@ -130,6 +130,8 @@ export const dailyPool = (first: readonly PlaceId[]): { core: LexiconEntry[]; th
   return { core: core.filter(once), themed: order.flatMap(of).filter(once) };
 };
 
+/** Core and theme words with their forms, for the drill of forms (wordLevels.ts). */
+export const formItems: readonly { id: string; pos: string; word_fi: string; meaning_uk: string; forms_fi?: string }[] = [...themeItems, ...coreItems];
 /** What to learn with a word beside its meaning: its forms (a verb's with the person they belong to) and the question it asks. */
 export interface WordGrammar { forms: string; asks: string }
 const grammar = new Map([...coreItems, ...themeItems].filter(i => i.forms_fi || i.asks_fi).map(i => [wordKey(i.word_fi), { forms: formsLine(i.pos, i.forms_fi ?? ""), asks: i.asks_fi ?? "" }] as const));

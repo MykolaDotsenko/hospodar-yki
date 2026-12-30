@@ -56,10 +56,10 @@ export function StartCheckScreen({ repository, snapshot, onSaved, onCourse, onDi
   useTaskOpen(!!advice && !!pack && !!(keysOf ?? now));
   if (!advice || !pack) return (
     <section className="panel" aria-labelledby="start-title">
-      <h1 id="start-title" ref={heading} tabIndex={-1}>Звідки почати курс</h1>
+      <h1 id="start-title" ref={heading} tabIndex={-1}>Звідки почати</h1>
       {advice ? <><p className="today-title">Почни зі сходинки {courseStage(advice.stage).title}</p><StartReason advice={advice} /></>
         : <p>Порада з'явиться після стартової діагностики: вона показує, які матеріали тобі вже зрозумілі.</p>}
-      <div className="actions"><button type="button" className="btn" onClick={advice ? onCourse : onDiagnostic}>{advice ? "До курсу" : "Пройти стартову діагностику"}</button></div>
+      <div className="actions"><button type="button" className="btn" onClick={advice ? onCourse : onDiagnostic}>{advice ? "До путівника" : "Пройти стартову діагностику"}</button></div>
     </section>
   );
 
@@ -68,7 +68,7 @@ export function StartCheckScreen({ repository, snapshot, onSaved, onCourse, onDi
   const list = part === "reading" ? pack.text.questions : pack.recording.questions;
   return (
     <section className="panel" aria-labelledby="start-title">
-      <p className="eyebrow">Звідки почати курс{part && ` · ${part === "reading" ? 1 : 2} з 2`}</p>
+      <p className="eyebrow">Звідки почати{part && ` · ${part === "reading" ? 1 : 2} з 2`}</p>
       <h1 id="start-title" ref={heading} tabIndex={-1}>{keysOf ? "Відповіді" : part === "reading" ? "Короткий текст" : part === "listening" ? "Короткий запис" : "Готово"}</h1>
       {part && <TrustNote of={units[part === "reading" ? 0 : 1]} />}
       {part && !keysOf && <p className="muted">{pack.id === "lower" ? "Простіше, ніж у діагностиці." : "Складніше, ніж у діагностиці."} Перша відповідь зберігається одразу; ключі — після трьох питань.</p>}
@@ -115,7 +115,7 @@ export function StartCheckScreen({ repository, snapshot, onSaved, onCourse, onDi
       {!part && <>
         <p className="today-title" role="status"><Icon name="ok" /> Почни зі сходинки {courseStage(advice.stage).title}</p>
         <StartReason advice={advice} />
-        <div className="actions"><button type="button" className="btn" onClick={onCourse}>До курсу</button></div>
+        <div className="actions"><button type="button" className="btn" onClick={onCourse}>До путівника</button></div>
       </>}
     </section>
   );

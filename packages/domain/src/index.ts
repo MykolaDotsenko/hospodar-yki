@@ -48,6 +48,8 @@ export * from "./pragmatics.ts";
 export * from "./deeds.ts";
 export * from "./sessionPlan.ts";
 export * from "./goals.ts";
+export * from "./guide.ts";
+export * from "./formDrill.ts";
 export * from "./mediaRules.ts";
 export * from "./locationCases.ts";
 export * from "./examRules.ts";

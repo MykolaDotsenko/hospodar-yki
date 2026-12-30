@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { checkWaits, KEYED_SKILLS, LEVEL_BANDS, levelMonths, localDate, plusLocalDays, PROGRESS_STRANDS, skillLook, sumDone, weeksDone, type LearnerState, type LevelBand, type ProgressStrand } from "@hospodar/domain";
+import { checksLook, checkWaits, HISTORY_LIMIT, KEYED_SKILLS, LEVEL_BANDS, levelMonths, localDate, plusLocalDays, PROGRESS_STRANDS, skillLook, sumDone, weeksDone, type LearnerState, type LevelBand, type ProgressStrand } from "@hospodar/domain";
 import type { CourseTaskInfo } from "../content/course.ts";
 import { diagnosticFinished } from "../content/diagnostic.ts";
 import { labelledTexts, nextOfLevel } from "../content/kindTexts.ts";
@@ -18,6 +18,27 @@ const TASKS: [string, string, string] = ["завдання", "завдання",
 export function Ladder({ level, next }: { level: LevelBand | null; next: LevelBand | null }) {
   const at = level ? LEVEL_BANDS.indexOf(level) : -1;
   return <span className="ladder" aria-hidden="true">{LEVEL_BANDS.map((b, i) => <span key={b} data-held={i <= at || undefined} data-next={b === next && i > at || undefined}><small>{LEVEL_NAME[b]}</small></span>)}</span>;
+}
+
+/**
+ * What holds after a week without looking (spaced-retrieval, error-bottleneck-deliberate; COG-15): the seven-day checks,
+ * and what became of the misses that came back. First answers only, counted; never a level, a share or a forecast.
+ */
+function HeldAfterAWeek({ state }: { state: LearnerState }) {
+  const look = checksLook(state.attempts);
+  return (
+    <section aria-labelledby="held-title" data-testid="held">
+      <h2 id="held-title">Що тримається через тиждень</h2>
+      {look.checks === 0 && look.returns === 0
+        ? <p>Тут буде видно, що ти згадуєш без підказки через тиждень після вправи. Перевірка приходить сама через 7 днів.</p>
+        : <ul className="skill-lines">
+          {look.checks > 0 && <li data-testid="held-checks">Без помилок з першої спроби: <strong>{look.whole} з {countUk(look.checks, ["перевірки", "перевірок", "перевірок"])}</strong>.</li>}
+          {look.returns > 0 && <li data-testid="held-returns">Поверталося те, що не вийшло: {countUk(look.returns, ["раз", "рази", "разів"])}. Тоді вийшло без помилок: <strong>{look.recovered}</strong>.</li>}
+          {look.words.returned > 0 && <li data-testid="held-words">Слова й фрази, які поверталися: {look.words.returned}. Згадано з першої спроби: <strong>{look.words.recalled}</strong>.</li>}
+        </ul>}
+      {state.attempts.length >= HISTORY_LIMIT && <p className="muted">За останніми {HISTORY_LIMIT} вправами.</p>}
+    </section>
+  );
 }
 
 /**
@@ -87,6 +108,8 @@ export function ProgressBoard({ state, onTask, onCheck, onBase, onDiagnostic }: 
 
     {onDiagnostic && <ul className="choices"><li><button type="button" className="choice" data-testid="nav-diagnostic" onClick={onDiagnostic}>
       <span>{diagnosticFinished(state) ? "Стартова діагностика (ще раз)" : "Стартова діагностика"}</span><small>Короткі завдання всіх навичок без оцінки рівня: звідки почати</small></button></li></ul>}
+
+    <HeldAfterAWeek state={state} />
 
     <section aria-labelledby="done-title" data-testid="done-scale">
       <h2 id="done-title">Скільки зроблено</h2>

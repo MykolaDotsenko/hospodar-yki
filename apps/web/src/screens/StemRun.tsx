@@ -4,13 +4,14 @@ import { PLACE_CARDS, advanceStem, choosesForm, completeStem, createStem, isGove
 import { writeFailureAdvice } from "../storage/browserStorageHealth.ts";
 import { stemDrafts } from "../storage/practiceDrafts.ts";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
-import { whenUk } from "../ui/formatUk.ts";
+import { countUk, whenUk } from "../ui/formatUk.ts";
 import { OwnTextLook } from "../ui/OwnTextLook.tsx";
 import { PlaceBuilder, PlaceFigure, PlaceWords, relationFi } from "../ui/PlaceBuilder.tsx";
 import { Highlighted, Uk } from "./DiscoveryScreen.tsx";
 import type { R08Saving } from "./R08MissionScreen.tsx";
 import { startStep } from "../ui/stepStart.ts";
 import { AfterCheck, AgainNote } from "../ui/checkAgain.tsx";
+import { wordSetNow } from "../content/stemForms.ts";
 
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 /** What the pair starts from: the dictionary form (kauppa → kaupassa), in a government set the verb and its question (pitää mistä? → kahvista). */
@@ -111,9 +112,11 @@ export function StemReread({ set, status, state, onExit, exitLabel = "До сп�
 }
 
 /** One run of a set (finnish-morph-contrast). In `preview` (reviewer) nothing is persisted; a learner run is saved at its end. */
-export function StemRun({ set, mode, preview, onExit, exitLabel = "До списку", saving }: { set: StemSet; mode: StemMode; preview: boolean; onExit: () => void; exitLabel?: string; saving?: R08Saving }) {
+export function StemRun({ set: whole, mode, preview, onExit, exitLabel = "До списку", saving }: { set: StemSet; mode: StemMode; preview: boolean; onExit: () => void; exitLabel?: string; saving?: R08Saving }) {
   const learner = !preview && !!saving;
-  const reviews = saving?.snapshot.state.cards[set.id]?.reviews ?? 0;
+  const reviews = saving?.snapshot.state.cards[whole.id]?.reviews ?? 0;
+  // Fixed for the whole run: saving changes the record this is read from.
+  const [set] = useState(() => (learner ? wordSetNow(whole, saving!.snapshot.state) : whole));
   const [kept] = useState(() => (learner ? restoreStemDraft(stemDrafts.read()[set.id], set, saving!.snapshot.state) : null));
   const [session, setSession] = useState<StemSession>(() => kept?.session ?? createStem(set, mode, { reviewerPreview: preview }));
   const [events, setEvents] = useState<StemEvent[]>(() => kept?.draft.events ?? []);
@@ -125,7 +128,7 @@ export function StemRun({ set, mode, preview, onExit, exitLabel = "До спис
   const [savedDue, setSavedDue] = useState<string | null>(null);
   const busy = useRef(false);
   const heading = useRef<HTMLHeadingElement>(null);
-  const { words, transfer_prompt_uk } = stemPart(set, session.mode);
+  const { words, transfer_prompt_uk, places: back } = stemPart(set, session.mode);
   // A government set never lists its verbs while words are still to come: the list would answer them.
   const gov = isGovernment(set), object = set.part === "object", places = isPlace(set);
   const check = session.mode === "check", { phase } = session;
@@ -196,7 +199,7 @@ export function StemRun({ set, mode, preview, onExit, exitLabel = "До спис
       {asked && word && (
         <form onSubmit={submit} noValidate>
           {phase === "word" && at === 0 && (check
-            ? <p>{gov ? "Ті самі шість дієслів у нових реченнях." : set.both_forms ? "Два нові речення, кожне двічі. Обидві форми правильні: обирай за перекладом." : object || places ? "Чотири нові речення." : "Чотири нові слова."} Спершу всі твої відповіді, ключі й правило — у кінці.</p>
+            ? <p data-testid="stem-start">{back ? `Лише те, що минулого разу не вийшло${back.length > 1 ? `: ${countUk(back.length, ["речення", "речення", "речень"])}` : ""}.` : gov ? "Ті самі шість дієслів у нових реченнях." : set.both_forms ? "Два нові речення, кожне двічі. Обидві форми правильні: обирай за перекладом." : object || places ? "Чотири нові речення." : "Чотири нові слова."} {back?.length === 1 ? "Спершу твоя відповідь, потім ключ і правило." : "Спершу всі твої відповіді, ключі й правило — у кінці."}</p>
             : <><p>{gov ? "Кожне дієслово ставить своє запитання, і відмінок залежить від нього. Подивися на три приклади, а далі буде шість інших дієслів."
               : set.both_forms ? "Кожне речення тут трапиться двічі, і граматично правильні обидві форми. Яку написати, каже переклад. Порівняй приклади, а далі вирішуй сам(а)."
               : places ? "Форма місця – це два рішення: про що питає дієслово й де це відбувається – усередині чи на поверхні. Подивися на приклади, а далі склади схему сам(а)."
@@ -277,7 +280,7 @@ export function StemRun({ set, mode, preview, onExit, exitLabel = "До спис
           <p>Твій текст: <span lang="fi">{session.transfer?.answer}</span></p>
           {gov && !check && <p className="discovery-rule"><Uk text={set.rule_uk} /></p>}
           {learner && !check && savedDue && <p>Перевірка — {whenUk(savedDue, localDate())}: {gov ? "ті самі дієслова в нових реченнях" : set.both_forms ? "два нові речення, кожне двічі" : object || places ? "чотири нові речення" : "чотири нові слова"}, правило після них.</p>}
-          {learner && check && <AfterCheck id={set.id} state={saving?.snapshot.state} done="Цей набір завершено." />}
+          {learner && check && <AfterCheck id={set.id} state={saving?.snapshot.state} done="Цей набір завершено." only />}
           <div className="actions">
             {learner && saving!.onNext && <button type="button" className="btn" onClick={saving!.onNext}>Наступний набір</button>}
             <button type="button" className={learner && saving!.onNext ? "btn secondary" : "btn"} onClick={onExit}>{exitLabel}</button>

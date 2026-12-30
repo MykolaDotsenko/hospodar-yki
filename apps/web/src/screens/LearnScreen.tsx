@@ -19,7 +19,7 @@ import { SKILL_FI, SKILL_UK } from "../ui/MissionChrome.tsx";
 import { PlaceGlyph } from "../ui/PlaceGlyph.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
 import { unitName } from "./CourseScreen.tsx";
-import { daySteps, SKILL_VIEW, type HomeTarget } from "./HomeScreen.tsx";
+import { daySteps, guideLine, SKILL_VIEW, type HomeTarget } from "./HomeScreen.tsx";
 import type { Unfinished } from "./unfinished.ts";
 import { lazyPart } from "../ui/lazyPart.ts";
 import { PROGRESS_NOTE } from "../ui/levelWords.ts";
@@ -40,13 +40,13 @@ const Due = ({ n }: { n: number }) => n > 0 ? <span className="due"> · на с�
  * choose, each with a page of its own that names every kind of exercise; then life by places, the games and the lessons
  * that take all skills at once. Nothing stands here twice; the checks live in «Мій прогрес». Preparation by exam part and the simulation have their own doors on Home and in the header.
  */
-export function LearnScreen({ state, go, start, has, openPlace, guide = false, goals = null, words = [], unfinished = null }: {
-  state: LearnerState; go: (v: HomeTarget, id?: string) => void; openPlace: (id: PlaceId) => void; guide?: boolean; goals?: GoalRecord | null; words?: readonly StudyWord[];
+export function LearnScreen({ state, go, start, has, openPlace, guide = false, goals = null, words = [], newWords = 0, unfinished = null }: {
+  state: LearnerState; go: (v: HomeTarget, id?: string) => void; openPlace: (id: PlaceId) => void; guide?: boolean; goals?: GoalRecord | null; words?: readonly StudyWord[]; /** New words still open today. */ newWords?: number;
   /** Opens a task with the unit of the course it belongs to. */ start: Parameters<typeof daySteps>[0]["start"];
   /** Which screens hold something in this build. */ has: (v: HomeTarget) => boolean;
   /** The lesson left in the middle lately. */ unfinished?: Unfinished | null;
 }) {
-  const day = daySteps({ state, goals, words, unfinished, withPrep: false, go, start }), first = day.steps[0];
+  const day = daySteps({ state, goals, words, newWords, unfinished, withPrep: false, go, start }), first = day.steps[0];
   const goalPlaceIds = goalPlaces(goals), focus = focusSkill(goals), mix = focusMix(goals), practice = skillPracticeCounts(state), wordsToday = dueWords(words).length;
   const skillQueue = skillRetentionQueue(state, skillRetentionBank), delayedDue = [...delayedTransferQueue(state, transferBank), ...grammarChecks(state), ...skillQueue].filter(q => q.due).length;
   const unit = day.step?.unit ?? day.back?.unit ?? day.kept, unitDone = unit ? courseUnitProgress(unit, state) : null;
@@ -78,6 +78,7 @@ export function LearnScreen({ state, go, start, has, openPlace, guide = false, g
         </section>
       )}
 
+      {courseUnits.length > 0 && <ul className="more-grid">{row({ id: "guide", icon: "guide", label: "Путівник", to: "guide", note: day.guide ? guideLine(day.guide) : "Що вчити за чим: слова, правила, речення й теми однією дорогою" })}</ul>}
       <Suspense fallback={<PlainRow onOpen={() => go("progress")} />}><ProgressRow state={state} onOpen={() => go("progress")} /></Suspense>
 
       <nav aria-labelledby="route-title">
@@ -89,9 +90,7 @@ export function LearnScreen({ state, go, start, has, openPlace, guide = false, g
           {sentenceSetNames.length > 0 && row({ id: "sentences", icon: "writing", label: "Цілі речення", due: sentencesToday, to: "sentences",
             note: sentencesDone > 0 ? `${sentencesDone} з ${sentenceSetNames.length} наборів. Правила в дії, з пам'яті` : "Правила в дії: усе речення з пам'яті" })}
           {row({ id: "words", icon: "words", label: "Слова", due: wordsToday, to: "words",
-            note: words.length ? `Мій словник: ${countUk(words.length, ["слово", "слова", "слів"])}. Повторити давні, взяти нові` : "Кілька нових щодня, картки, написання" })}
-          {courseUnits.length > 0 && row({ id: "course", icon: "steps", label: "Курс за темами", to: "course",
-            note: unit && unitDone ? `${day.led ? "Ти тут" : "Курс зупинено"}: ${unitName(unit)} · кроків зроблено: ${unitDone.complete} з ${unitDone.steps.length}` : "Дев'ять тем іспиту від A1.3 до B2.1, усі навички" })}
+            note: words.length ? `Мій словник: ${countUk(words.length, ["слово", "слова", "слів"])}. За типами й рівнями, нові щодня` : "За типами й рівнями, кілька нових щодня" })}
           {delayedDue > 0 && row({ id: "retention", icon: "start", label: "Відкладені перевірки", due: delayedDue, note: "Нове завдання без підказки через 7, 14 або 30 днів", to: "retention" })}
         </ul>
       </nav>
@@ -130,6 +129,8 @@ export function LearnScreen({ state, go, start, has, openPlace, guide = false, g
             );
           })}
         </ul>
+        {courseUnits.length > 0 && <ul className="more-grid">{row({ id: "course", icon: "steps", label: "Курс за темами", to: "course",
+            note: unit && unitDone ? `${day.led ? "Ти тут" : "Курс зупинено"}: ${unitName(unit)} · кроків зроблено: ${unitDone.complete} з ${unitDone.steps.length}` : "Дев'ять тем іспиту від A1.3 до B2.1, усі навички" })}</ul>}
       </nav>
 
       <nav aria-labelledby="more-title">

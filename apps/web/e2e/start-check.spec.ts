@@ -3,7 +3,7 @@ import { expect, test, type Page, openTile } from "./fixtures";
 import { DIAGNOSTIC_LISTENING_KEYS, throughDiagnosticListening } from "./helpers";
 import bank from "../../../learning/exercises/b1/diagnostics/start-step-v1.json" with { type: "json" };
 
-/** RANGE-01, RANGE-02, PER-01: «Звідки почати курс» — the diagnostic suggests where the course materials fit, and why. */
+/** RANGE-01, RANGE-02, PER-01: «Звідки почати» — the diagnostic suggests where the course materials fit, and why. */
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
   .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => v.id);
 type Pack = "lower" | "upper";
@@ -47,7 +47,7 @@ const sounds = (page: Page) => page.locator("audio").evaluate(a => a.dispatchEve
 test("RANGE-01 RANGE-02 after an unlucky diagnostic an easier text and recording decide between two first stages: each first answer is saved at once, a reload goes on from the next question, keys come after three", async ({ page }) => {
   await diagnostic(page, false);
   const start = page.getByTestId("dg-start");
-  await expect(start.getByRole("heading")).toContainText("Звідки почати курс: сходинка A2.2");
+  await expect(start.getByRole("heading")).toContainText("Звідки почати: сходинка A2.2");
   await expect(start.getByTestId("start-why")).toContainText("правильно 0 з 6");
   await expect(start).toContainText("Це не твій рівень і не прогноз YKI");
   await start.getByRole("button", { name: /^Уточнити: простіший текст і запис/ }).click();
@@ -85,12 +85,12 @@ test("RANGE-01 RANGE-02 after an unlucky diagnostic an easier text and recording
   await expect(page.getByTestId("start-why")).toContainText("Простіший текст і запис: правильно 5 з 6.");
   expect(await page.locator("main").innerText()).not.toMatch(/\d\s*%|твій рівень —|бал/);
   expect(await serious(page)).toEqual([]);
-  await page.getByRole("button", { name: "До курсу" }).click();
+  await page.getByRole("button", { name: "До путівника" }).click();
   await expect(page.getByRole("radio", { name: /^A2\.2 —/ })).toBeChecked();                   // chosen for the learner, free to change
   await expect(page.getByRole("radio")).toHaveCount(5);
   await page.getByRole("radio", { name: /^A1\.3–A2\.1 —/ }).check();
-  await page.getByRole("button", { name: "Почати курс" }).click();
-  await expect(page.locator(".eyebrow")).toHaveText("Курс за темами · A1.3–A2.1 · блок 1 з 9");
+  await page.getByTestId("guide-start").click();
+  await expect(page.getByTestId("road-a13").locator("summary")).toContainText("ти тут");
 });
 
 test("RANGE-01 after a perfect diagnostic a harder text and recording may lead to the hardest stage", async ({ page }) => {
@@ -103,9 +103,9 @@ test("RANGE-01 after a perfect diagnostic a harder text and recording may lead t
   for (const q of recording("upper").questions) await answer(page, q);
   await page.getByRole("button", { name: "Далі: звідки почати" }).click();
   await expect(page.getByRole("status")).toContainText("Почни зі сходинки B2.1");
-  await page.getByRole("button", { name: "До курсу" }).click();
+  await page.getByRole("button", { name: "До путівника" }).click();
   await expect(page.getByRole("radio", { name: /^B2\.1 —/ })).toBeChecked();
-  await expect(page.getByTestId("course-advice")).toContainText("Радимо: B2.1.");
+  await expect(page.getByTestId("guide-advice")).toContainText("Складніший текст і запис: правильно 6 з 6.");
 });
 
 test.describe("a recording that does not load", () => {

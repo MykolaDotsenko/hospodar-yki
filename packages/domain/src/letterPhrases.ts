@@ -24,7 +24,7 @@
  *
  * Storage: the ordinary mission record under the set id, tag `lp run s:5/6 w:4/6`; the letter is also kept as ungraded writing.
  */
-import { DISCOVERY_CHECK_DAYS, discoveryModeNow, discoveryStatus } from "./corpusDiscovery.ts";
+import { DISCOVERY_CHECK_DAYS, discoveryModeNow, discoveryStatus, checkReturn, missTag } from "./corpusDiscovery.ts";
 import { addDiagnostic, completeMission, localDate, normalizeFinnish, plusLocalDays, type LearnerState, type LocalDate, type MissionResult } from "./learner.ts";
 
 export const LETTER_POINTS = 3;
@@ -43,7 +43,7 @@ export interface LetterTask { to: LetterSide; task_fi: string; task_uk: string; 
 export interface LetterPhraseSet {
   id: string; level: string; title_uk: string; /** Whom one writes to: «другу чи подрузі», «в установу». */ sides_uk: [string, string];
   start: { uk: string; to_uk: [string, string] };
-  points: LetterPoint[]; rule_uk: string; letter: LetterTask; delayed_check: { letter: LetterTask };
+  points: LetterPoint[]; rule_uk: string; letter: LetterTask; delayed_check: { letter: LetterTask; /** Only in a check that came back (letterReturn): the phrases to recall, by number. */ places?: readonly number[] };
 }
 export type LetterMode = "discover" | "check";
 export type LetterPhase = "own" | "sort" | "sorted" | "recall" | "repair" | "key" | "again" | "again_key" | "keys" | "letter" | "compare" | "done";
@@ -116,7 +116,15 @@ const ORDERS = [
 const turn = (set: Pick<LetterPhraseSet, "id">) => ORDERS[[...set.id].reduce((n, c) => n + c.charCodeAt(0), 0) % ORDERS.length]!;
 /** The order the phrases are sorted in, and the order they are recalled in: a pair never stands side by side. */
 export const sortOrder = (set: Pick<LetterPhraseSet, "id">): readonly number[] => turn(set).sort;
-export const recallOrder = (set: Pick<LetterPhraseSet, "id">, mode: LetterMode): readonly number[] => mode === "check" ? turn(set).check : turn(set).recall;
+export const recallOrder = (set: Pick<LetterPhraseSet, "id"> & { delayed_check?: { places?: readonly number[] } }, mode: LetterMode): readonly number[] => {
+  const back = set.delayed_check?.places;
+  return mode !== "check" ? turn(set).recall : back ? turn(set).check.filter(n => back.includes(n)) : turn(set).check;
+};
+/** The set as it stands today: a check that came back asks only the phrases that were missed. */
+export function letterReturn(set: LetterPhraseSet, state: Pick<LearnerState, "cards" | "attempts">): LetterPhraseSet {
+  const back = checkReturn(set.id, LETTER_PHRASES, state);
+  return back ? { ...set, delayed_check: { ...set.delayed_check, places: back.places } } : set;
+}
 
 /** What can be told about a typed phrase without guessing. Throws on an empty one. */
 export function lookAtPhrase(set: LetterPhraseSet, n: number, answer: unknown): PhraseLook {
@@ -209,7 +217,7 @@ export function advanceLetter(s: LetterSession, set: LetterPhraseSet, ev: Letter
       const answer = own((ev as { answer: string }).answer, MAX_PHRASE), { verdict } = lookAtPhrase(set, order[s.answers.length]!, answer);
       const answers: PhraseAnswer[] = [...s.answers, { answer, verdict, repair: null }];
       // The check keeps every key back until the last phrase is typed: one key would teach the others.
-      if (s.mode === "check") return { ...s, answers, phase: answers.length < LETTER_PHRASES ? "recall" : "keys" };
+      if (s.mode === "check") return { ...s, answers, phase: answers.length < order.length ? "recall" : "keys" };
       return verdict === "match" ? onward({ ...s, answers }) : { ...s, answers, phase: "repair" };
     }
     case "repair:REPAIR": {
@@ -241,8 +249,8 @@ export function letterMissionResult(s: LetterSession, set: LetterPhraseSet): Mis
   if (s.setId !== set.id) throw new TypeError("Session belongs to another set");
   if (s.preview) throw new TypeError("A reviewer preview is never learner evidence");
   if (s.phase !== "done" || !s.letter) throw new TypeError("The run is not finished");
-  const r = letterResult(s, set);
-  return { taskId: set.id, grammarTag: `lp ${s.mode === "check" ? "d7" : "run"} s:${r.sorted?.right ?? 0}/${r.sorted?.of ?? 0} w:${r.recalled.right}/${r.recalled.of}`,
+  const r = letterResult(s, set), order = recallOrder(set, s.mode), lost = s.mode === "check" ? s.answers.flatMap((a, i) => a.verdict === "match" ? [] : [order[i]!]).sort() : [];
+  return { taskId: set.id, grammarTag: `lp ${s.mode === "check" ? "d7" : "run"} s:${r.sorted?.right ?? 0}/${r.sorted?.of ?? 0} w:${r.recalled.right}/${r.recalled.of}${missTag(lost)}`,
     firstAnswer: s.answers.map(a => a.answer).join(" · "), firstCorrect: r.recalled.right === r.recalled.of, secondAnswer: "", repairCorrect: null, transferText: s.letter };
 }
 /** Saves a finished run: the mission record, and the own letter as writing that nobody has judged. */
@@ -255,7 +263,7 @@ export function completeLetter(state: LearnerState, s: LetterSession, set: Lette
 export function letterOutcomes(setId: string, attempts: LearnerState["attempts"]): { run: LetterResult | null; check: LetterResult | null } {
   const find = (kind: "run" | "d7"): LetterResult | null => {
     for (const a of attempts) {
-      const m = a.taskId === setId ? /^lp (run|d7) s:(\d+)\/(\d+) w:(\d+)\/(\d+)$/.exec(a.grammarTag) : null;
+      const m = a.taskId === setId ? /^lp (run|d7) s:(\d+)\/(\d+) w:(\d+)\/(\d+)(?: m:[\d,]+)?$/.exec(a.grammarTag) : null;
       if (m && m[1] === kind) return { sorted: m[3] === "0" ? null : { right: Number(m[2]), of: Number(m[3]) }, recalled: { right: Number(m[4]), of: Number(m[5]) } };
     }
     return null;

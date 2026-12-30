@@ -1,5 +1,7 @@
 # Pedagogy and learning-method evidence
 
+**What to learn after what, and words by type and level (30.12.2026) — [№42: one route of rules, whole sentences and themes; 2,602 words by stage and type; drill of word forms; only what was missed returns, in new sentences](42-order-of-learning-and-words-by-type-2026-12.md).** Abstracts and search extracts only. The order and the stage of a word are design decisions, not measured or official; studies disagree on whether word type matters.
+
 **Missed checks come back (30.12.2026) — [№41: a seven-day check that went wrong returns, at most twice, until a first answer is right](41-missed-checks-come-back-2026-12.md).** Abstracts and search extracts only, no paper read in full. Same sentences return because the banks have no third part, so this supports keeping the material and does not show transfer; no measurement with learners.
 
 **Speech recognition on the device (27.12.2026) — [№40: what a packaged recogniser hears in Finnish, and why it is not packaged](40-on-device-speech-recognition-finnish-2026-12.md).** A measurement on recordings, not on learners: every sixth word of a native reader wrong, doubt marks useful.

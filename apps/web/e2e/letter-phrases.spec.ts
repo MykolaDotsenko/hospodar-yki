@@ -172,8 +172,24 @@ test("an unfinished set keeps its step and the phrase being typed; after seven d
   await page.getByLabel("Твій лист фінською").fill("Moi Jere! En pääsekään sunnuntaina.");
   await press(page, "Далі: порівняти");
   await press(page, "Завершити");
-  await expect(page.getByTestId("letter-done")).toContainText("Вийшло не все, тож це повернеться через 7 днів");
-  expect((await stored(page)).attempts.map(a => a.grammarTag)).toEqual(["lp run s:6/6 w:6/6", "lp d7 s:0/0 w:5/6"]);
+  await expect(page.getByTestId("letter-done")).toContainText("Повернеться лише те, що не вийшло: через 7 днів");
+  expect((await stored(page)).attempts.map(a => a.grammarTag)).toEqual(["lp run s:6/6 w:6/6", expect.stringMatching(/^lp d7 s:0\/0 w:5\/6 m:\d$/)]);
+
+  // a week later only the phrase that was not recalled, then the letter again
+  await page.clock.setFixedTime(new Date("2026-12-21T09:00:00"));
+  await page.goto("./");
+  await openTile(page, "nav-writing"); await page.locator('[data-opens="letter:all"]').click();
+  await expect(row).toContainText("сьогодні ще раз: лише те, що не вийшло (1)");
+  await row.click();
+  await expect(heading(page, "Фраза 1 з 1")).toBeFocused();
+  await field(page).fill((await asked(page)).fi); await press(page, "Далі");
+  await expect(heading(page, "Що пам'ятаєш")).toBeFocused();
+  await expect(main(page)).toContainText("З пам'яті, з першої спроби: 1 з 1.");
+  await expect(main(page).getByText("Згадано.")).toHaveCount(1);
+  await press(page, "Далі: лист");
+  await page.getByLabel("Твій лист фінською").fill("Moi Jere! En pääse sunnuntaina.");
+  await press(page, "Далі: порівняти"); await press(page, "Завершити");
+  await expect(page.getByTestId("letter-done")).toContainText("Цей набір завершено.");
 });
 
 test("the preparation page of the writing part leads to the phrases and back (yki-constructive-alignment, LEARN-02)", async ({ page }) => {

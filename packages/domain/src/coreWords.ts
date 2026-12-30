@@ -37,7 +37,7 @@ export function parseCoreRecord(value: unknown): CoreRecord | null {
   if (version !== 1 || typeof words !== "object" || words === null || Array.isArray(words)) return null;
   const good = Object.entries(words as Record<string, unknown>).flatMap(([id, a]) => {
     const { known, at } = (a ?? {}) as { known?: unknown; at?: unknown };
-    return /^(cw|tw|ow)-[a-z\d-]+$/.test(id) && typeof known === "boolean" && isStoredDate(at) ? [[id, { known, at }] as const] : [];
+    return /^[a-z][a-z\d]*(?:-[a-z\d]+)+$/.test(id) && typeof known === "boolean" && isStoredDate(at) ? [[id, { known, at }] as const] : [];
   });
   return { version: 1, words: Object.fromEntries(good) };
 }
