@@ -39,7 +39,7 @@ test("first page: a new visitor meets it once, one press leads to the start, and
 });
 
 test("first page: every «відкрити» leads to the place it names, so a claim can be seen for oneself", async ({ page }) => {
-  for (const [press, where] of [["Відкрити навчання", "Вивчення фінської"], ["Відкрити підготовку", "Підготовка до YKI"], ["Послухати", "Обери запис"], ["Спробувати письмо", "Майстерня письма"]] as const) {
+  for (const [press, where] of [["Відкрити навчання", "Вивчення фінської"], ["Відкрити підготовку", "Підготовка до YKI"], ["Послухати", "Аудіювання"], ["Спробувати письмо", "Письмо"]] as const) {
     await page.goto("./");
     await page.evaluate(() => localStorage.removeItem("hospodar-yki:web:about-seen"));
     await page.reload();

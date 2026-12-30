@@ -654,6 +654,7 @@ function Walk({ bank, unit, onExit }: { bank: ReviewBank; unit: ReviewUnit | nul
   if (error) return <section className="panel">{note}<p className="feedback error" role="alert">Не вдалося відкрити пісочницю ({error}).</p><button type="button" className="btn secondary" onClick={exit}>Назад</button></section>;
   if (!sandbox || !snapshot) return <section className="panel">{note}<p role="status">Готуємо пісочницю…</p></section>;
   const common = { repository: sandbox.repository, snapshot, onSaved: setSnapshot, onHome: exit };
+  const nav = { open: exit, has: () => false };                           // the walk ends with the unit: a skill page has nowhere to lead here
   const id = unit?.id ?? null;
   return (
     <div className="review-walk" data-sandbox="on">
@@ -661,11 +662,11 @@ function Walk({ bank, unit, onExit }: { bank: ReviewBank; unit: ReviewUnit | nul
       <div className="actions"><button type="button" className="btn secondary" onClick={exit}>Вийти з проходження</button></div>
       {bank.walk?.screen === "mission" && <MissionScreen {...common} initialTaskId={id} />}
       {bank.walk?.screen === "practice" && <PracticeScreen {...common} initialCardId={id} />}
-      {bank.walk?.screen === "dialogue" && <DialogueScreen {...common} initialId={id} />}
-      {bank.walk?.screen === "reading" && <ReadingScreen {...common} initialId={id} />}
+      {bank.walk?.screen === "dialogue" && <DialogueScreen {...common} nav={nav} initialId={id} />}
+      {bank.walk?.screen === "reading" && <ReadingScreen {...common} nav={nav} initialId={id} />}
       {bank.walk?.screen === "longread" && <LongReadingScreen {...common} initialId={id} preview />}
-      {bank.walk?.screen === "writing" && <WritingClinicScreen {...common} initialId={id} />}
-      {bank.walk?.screen === "listening" && <ListeningScreen {...common} initialId={id} />}
+      {bank.walk?.screen === "writing" && <WritingClinicScreen {...common} nav={nav} initialId={id} />}
+      {bank.walk?.screen === "listening" && <ListeningScreen {...common} nav={nav} initialId={id} />}
       {bank.walk?.screen === "pictures" && <PictureMissionScreen {...common} />}
       {bank.walk?.screen === "diagnostic" && <DiagnosticScreen {...common} onOpen={exit} />}
       {bank.walk?.screen === "media" && <MediaScreen {...common} />}

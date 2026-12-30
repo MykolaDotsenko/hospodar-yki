@@ -778,7 +778,7 @@
         },
         {
           "file": "apps/web/e2e/learn-page.spec.ts",
-          "contains": "the learning page: every exercise stands once, under the skill it trains; the folded line names what is inside; all five strands end within two phone screens (UX-05, UIO-01)"
+          "contains": "the learning page: one thing to do now with one button on the first phone screen, then the basis, the five skills, life by places; every row stands once (UX-05, UIO-01)"
         },
         {
           "file": "apps/web/e2e/talk.spec.ts",
@@ -791,6 +791,14 @@
         {
           "file": "apps/web/src/content/ykiParts.test.ts",
           "contains": "each part says in one line what it is and each exercise what the learner does; unhurried ones come first, then the clock, then level 4 (UIO-01, graduated-task-sequencing)"
+        },
+        {
+          "file": "apps/web/e2e/learn-page.spec.ts",
+          "contains": "a page for every skill: one thing to do now, then every kind of exercise as one row, short enough to look through; at ${width} px (UX-05, UIO-01, LEARN-02)"
+        },
+        {
+          "file": "apps/web/e2e/learn-page.spec.ts",
+          "contains": "settings are one line at the foot of the page and open whole; the task on a phone starts higher (UIO-01, COG-07)"
         }
       ]
     },
@@ -1052,7 +1060,15 @@
         },
         {
           "file": "apps/web/e2e/learn-page.spec.ts",
-          "contains": "the learning page: a folded line says how much of it came back today, and an unfolded strand is still unfolded after Back from an exercise (UIO-08)"
+          "contains": "what came back today leads the page of its skill and stands on its row; the learning page counts it (UIO-08, COG-11)"
+        },
+        {
+          "file": "apps/web/src/content/skillKinds.test.ts",
+          "contains": "what came back today goes first; with nothing back the kind met least is next, not the first in the list again"
+        },
+        {
+          "file": "apps/web/e2e/learn-page.spec.ts",
+          "contains": "Back from a task never opens it again: the page of the skill offers the unfinished task first and keeps every other exercise open (COG-11, UIO-08, LEARN-02)"
         }
       ]
     },
@@ -1208,7 +1224,7 @@
         },
         {
           "file": "apps/web/e2e/learn-page.spec.ts",
-          "contains": "the learning page: every exercise stands once, under the skill it trains; the folded line names what is inside; all five strands end within two phone screens (UX-05, UIO-01)"
+          "contains": "the learning page: one thing to do now with one button on the first phone screen, then the basis, the five skills, life by places; every row stands once (UX-05, UIO-01)"
         },
         {
           "file": "apps/web/e2e/text-kinds.spec.ts",
@@ -1217,6 +1233,10 @@
         {
           "file": "apps/web/e2e/yki-prep.spec.ts",
           "contains": "the overview starts with an exercise, not with a text about the preparation: one tap opens it, and every part names its next one (UIO-01, UX-05)"
+        },
+        {
+          "file": "apps/web/e2e/learn-page.spec.ts",
+          "contains": "one step up is always in the same place: a list returns to its skill, a skill to the learning page, Back does the same and finds the row again; at the top of a section there is nothing above (UX-05, UIO-08)"
         }
       ]
     },
@@ -2356,6 +2376,14 @@
         {
           "file": "apps/web/src/screens/unfinished.test.ts",
           "contains": "knows every store of unfinished lessons, so a new kind of exercise is not left out of Home"
+        },
+        {
+          "file": "apps/web/e2e/learn-page.spec.ts",
+          "contains": "what came back today leads the page of its skill and stands on its row; the learning page counts it (UIO-08, COG-11)"
+        },
+        {
+          "file": "apps/web/e2e/learn-page.spec.ts",
+          "contains": "Back from a task never opens it again: the page of the skill offers the unfinished task first and keeps every other exercise open (COG-11, UIO-08, LEARN-02)"
         }
       ],
       "gap": "No forced breaks exist and saved work survives reload. Practice cards, masterclasses and external-source missions now pause and resume: the unfinished item is kept on this device (one record per item, at most 20 per kind), restored at the same step with the text being typed, and a reload can never re-open a frozen answer; lists mark it «незавершена/ий»; drafts are listed in «Мої дані», never exported and erased with LEARN data. Every other LEARN screen already had its own checkpoint. Still by design: an opinion card with an own pre-task plan stays session-only (the plan is never stored), an honest «не знайшов» keeps nothing, and there is no 'take a break' prompt — the learner simply leaves and comes back."
@@ -7830,6 +7858,14 @@
         {
           "file": "apps/web/e2e/timed-training.spec.ts",
           "contains": "every training can be chosen from the pages of writing and speaking, with its state (LEARN-02)"
+        },
+        {
+          "file": "apps/web/src/content/skillKinds.test.ts",
+          "contains": "every kind stands once on its page, says what the learner does in one short line, and leads somewhere"
+        },
+        {
+          "file": "apps/web/e2e/learn-page.spec.ts",
+          "contains": "Back from a task never opens it again: the page of the skill offers the unfinished task first and keeps every other exercise open (COG-11, UIO-08, LEARN-02)"
         }
       ],
       "gap": "«Курс за темами» since 22.12.2026: 27 units (nine places at A2.2, B1 and B1+), since 25.12.2026 45 units (also A1.3–A2.1 and B2.1), six steps each, a new situation seven days after the last step. Since 23.12.2026 a B1 unit has two grammar sets and a B1+ unit also a set of sentences in two natural voices. The stage is the author's estimate of the materials, not a measured level of the learner; since 25.12.2026 the starting diagnostic suggests a stage and says why (RANGE-01); each unit returns once; no learning effect is measured."
@@ -9006,6 +9042,10 @@
         {
           "file": "packages/domain/test/course.test.ts",
           "contains": "leads the new tasks only while it is on, and keeps the place in the course when the learner changes the focus"
+        },
+        {
+          "file": "apps/web/e2e/learn-page.spec.ts",
+          "contains": "the learning page and Home name the same next step, and one press leads to it (UIO-01, MODE-05)"
         }
       ],
       "gap": "The stored choice is «Фокус навчання» in «Моя мета»: all four skills in turn (default), the course by topic with the learner's place in it, or one skill; kept on this device with the goals (erased with LEARN data, not in the JSON copy) and changed only by the learner. A custom mix of two or three skills (MODE-02) is not built."
@@ -17054,7 +17094,7 @@
         },
         {
           "file": "apps/web/e2e/writing-clinic.spec.ts",
-          "contains": "writing list by the YKI kind of text: three groups (personal message, formal message, opinion) with their own progress; every row names its life place and state; an issue's kind is shown in Ukrainian, never as an internal key"
+          "contains": "writing by the YKI kind of text: three lists (personal message, formal message, opinion), each on its own page with all nine life places; Back returns to its row; an issue's kind is shown in Ukrainian, never as an internal key"
         },
         {
           "file": "apps/web/e2e/places.spec.ts",
@@ -19831,11 +19871,11 @@
         },
         {
           "file": "apps/web/e2e/echo.spec.ts",
-          "contains": "echo player from the speaking area: «Діалоги» → «Вимова» opens the media library at the first echo player — card title in view, phrases open, focus on them; back returns to the dialogues"
+          "contains": "echo player from the speaking area: «Говоріння» → «Вимова за живим голосом» opens the media library at the first echo player — card title in view, phrases open, focus on them; back returns to the speaking page"
         },
         {
           "file": "apps/web/e2e/release.spec.ts",
-          "contains": "release build: speaking keeps the echo player of licensed live voices — «Вимова» opens it in the media library, no draft label"
+          "contains": "release build: speaking keeps the echo player of licensed live voices — «Вимова за живим голосом» opens it in the media library, no draft label"
         },
         {
           "file": "apps/web/e2e/voice-sentences.spec.ts",

@@ -13,10 +13,6 @@ import { MediationStep } from "./MediationStep.tsx";
 import { TrustNote } from "../ui/TrustNote.tsx";
 import { countUk, durationUk } from "../ui/formatUk.ts";
 import { TaskAudio } from "../ui/TaskAudio.tsx";
-import { packAbout, packSets, packsNext } from "../content/severalTexts.ts";
-import { viewSets, viewsNext } from "../content/twoViews.ts";
-import { realNext, realThemes } from "../content/realFinnish.ts";
-import { thoughtNext, thoughtSets } from "../content/thoughtLine.ts";
 import { debouncedSave } from "../ui/leaveFlush.ts";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 import { DiscardDraft } from "../ui/DiscardDraft.tsx";
@@ -24,29 +20,31 @@ import { useSubScreen } from "../ui/useSubScreen.ts";
 import { OwnTextLook } from "../ui/OwnTextLook.tsx";
 import { TaskKind } from "../ui/TaskKind.tsx";
 import { rowLabel } from "../content/taskLabels.ts";
+import { byLevel, listOf } from "../content/skillKinds.ts";
+import { ListPage } from "../ui/ListPage.tsx";
+import { SkillPage, type SkillNav } from "../ui/SkillPage.tsx";
 
 type Snap = { state: LearnerState; revision: number };
 type Loaded = { kind: "loading" } | { kind: "ready"; draft: ReadingDraftRow | null; blocked: string | null };
 const JUDGE_UK: Record<ReadingJudgement, string> = { same: "Те саме за змістом", partly: "Частково", different: "Інше" };
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 
-export function ReadingScreen({ repository, snapshot, onSaved, onHome, initialId, back, listenFirst, onPacks, onViews, onThought, onReal }: {
+export function ReadingScreen({ repository, snapshot, onSaved, onHome, initialId, back, listenFirst, nav }: {
   repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onHome: () => void; initialId?: string | null;
   /** The library's «Спершу послухати»: a text with a read-aloud recording opens by ear first (never a resumed draft). */
   listenFirst?: boolean;
-  /** «Кілька текстів разом»: one set, or (null) their list. */ onPacks?: ((id: string | null) => void) | undefined;
-  /** «Хід думки»: one set, or (null) their list. */ onThought?: ((id: string | null) => void) | undefined;
-  /** «Справжня фінська»: one theme, or (null) their list. */ onReal?: ((id: string | null) => void) | undefined;
-  /** «Дві думки про одне»: one set, or (null) their list. */ onViews?: ((id: string | null) => void) | undefined;
   /** Opened as a step of a place's «Ціла справа»: leaving the task (done, save and exit, discard) returns to that place. */
   back?: { label: string; go: () => void };
+  nav: SkillNav;
 }) {
   // A place in «Моє господарство» may open one text directly; an unfinished draft still wins below.
   const [selected, setSelected] = useState<ReadingItem | null>(() => readingItems.find(i => i.id === initialId) ?? null);
   const [loaded, setLoaded] = useState<Loaded>({ kind: "loading" });
   const [loadError, setLoadError] = useState<string | null>(null);
   const [discarding, setDiscarding] = useState(false);
-  const openDraft = loaded.kind === "ready" && !loaded.blocked ? loaded.draft : null;
+  // The page of the skill offers the unfinished task and keeps the rest open; a task or a list goes straight on with it.
+  const goesOn = initialId != null;
+  const openDraft = loaded.kind === "ready" && !loaded.blocked && goesOn ? loaded.draft : null;
   const shownId = readingItems.find(i => i.id === openDraft?.session.itemId)?.id ?? selected?.id;
   useSubScreen(loaded.kind === "loading" ? null : loaded.blocked ? "blocked" : shownId ? `text:${shownId}` : "list");   // the list returns to the row of the text just left
   useEffect(() => {
@@ -58,7 +56,7 @@ export function ReadingScreen({ repository, snapshot, onSaved, onHome, initialId
         session: row.session, input: row.input, contentFingerprint: row.contentFingerprint,
       }, item) || row.learnerRevision !== snapshot.revision)
         ? "Незавершене читання несумісне з поточним матеріалом або прогресом. Чернетку не відкрито, щоб не показати відповіді завчасно й не втратити роботу." : null;
-      if (row && !blocked && item) setSelected(item); // Keep the completed stage mounted after atomic checkpoint removal.
+      if (row && !blocked && item && goesOn) setSelected(item); // Keep the completed stage mounted after atomic checkpoint removal.
       setLoaded({ kind: "ready", draft: row, blocked });
     }).catch(e => {
       if (alive) {
@@ -67,7 +65,7 @@ export function ReadingScreen({ repository, snapshot, onSaved, onHome, initialId
       }
     });
     return () => { alive = false; };
-  }, [repository, snapshot.revision]);
+  }, [repository, snapshot.revision, goesOn]);
 
   async function discardBlocked() {
     if (loaded.kind !== "ready" || !loaded.draft || discarding) return;
@@ -93,93 +91,27 @@ export function ReadingScreen({ repository, snapshot, onSaved, onHome, initialId
       {loaded.draft?.learnerRevision !== snapshot.revision && <p className="muted">Онови сторінку: прогрес іншої вкладки не можна перезаписувати.</p>}
     </section>
   );
-  const resume = loaded.draft ? readingItems.find(i => i.id === loaded.draft?.session.itemId) ?? null : null;
+  const waiting = loaded.draft ? readingItems.find(i => i.id === loaded.draft?.session.itemId) ?? null : null, resume = goesOn ? waiting : null;
   const item = resume ?? selected;
   const clear = () => { setSelected(null); setLoaded({ kind: "ready", draft: null, blocked: null }); };
   if (item) return <Reading key={item.id} item={item} repository={repository} snapshot={snapshot}
     initialDraft={resume ? loaded.draft : null} onSaved={onSaved} onExit={back?.go ?? clear} onHome={back?.go ?? onHome} exitLabel={back?.label}
     listenFirst={Boolean(listenFirst)} />;
-  const done = knownTaskIds(snapshot.state), pack = onPacks ? packsNext(snapshot.state) : null, views = onViews ? viewsNext(snapshot.state) : null, thought = onThought ? thoughtNext(snapshot.state) : null, real = onReal ? realNext(snapshot.state) : null;
+  if (listOf(initialId) !== "texts") return <SkillPage strand="reading" state={snapshot.state} nav={nav} unfinished={waiting && { view: "reading", id: waiting.id, title: waiting.title_fi }} />;
+  const done = knownTaskIds(snapshot.state);
   return (
-    <section className="panel" data-accent="reading" aria-labelledby="rd-title">
-      <Eyebrow accent="reading">Навчання · читання</Eyebrow>
-      <h1 id="rd-title">Читання з доказами</h1>
-      <p>Спершу відповідаєш сам(а). Потім бачиш відповіді й підсвічене місце в тексті, де це сказано.</p>
-      <TrustNote many of={evidenceReadingItems}>Тексти, що є в симуляції YKI, тут не показуються.</TrustNote>
+    <ListPage accent="reading" title="Читання з доказами" onBack={() => nav.open("reading")} about={<>
+      <p className="muted">Спершу відповідаєш сам(а). Потім бачиш відповіді й підсвічене місце в тексті, де це сказано.</p>
+      <TrustNote many of={evidenceReadingItems}>Тексти, що є в симуляції YKI, тут не показуються.</TrustNote></>}>
       <ul className="choices" aria-label="Тексти">
-        {evidenceReadingItems.map(i => (
+        {byLevel(evidenceReadingItems).map(i => (
           <li key={i.id}><button type="button" className="choice" data-opens={`text:${i.id}`} onClick={() => setSelected(i)}>
             <span lang="fi">{i.title_fi}</span>
             <small>{rowLabel(i.id)} · {countUk(i.questions.length, ["питання", "питання", "питань"])}{done.has(`${i.id}-transfer`) ? " · уже прочитано" : ""}</small>
           </button></li>
         ))}
       </ul>
-      {onReal && realThemes.length > 0 && (
-        <>
-          <h2>Справжня фінська</h2>
-          <p className="muted">Блоги, новини й живі записи, зроблені не для підручника. Текст і запис чергуються, до кожного два питання.</p>
-          <ul className="choices" aria-label="Справжня фінська">
-            {real && <li><button type="button" className="choice" data-opens={`real:${real.set.id}`} onClick={() => onReal(real.set.id)}>
-              <span>{real.set.title_uk}</span>
-              <small>{real.set.level} · {real.due ? "сьогодні: новий текст і новий запис" : "наступна тема"}</small>
-            </button></li>}
-            <li><button type="button" className="choice" data-opens="real:all" onClick={() => onReal(null)}>
-              <span>Усі теми</span>
-              <small>{countUk(realThemes.length, ["тема", "теми", "тем"])} по п'ять уривків</small>
-            </button></li>
-          </ul>
-        </>
-      )}
-      {onPacks && packSets.length > 0 && (
-        <>
-          <h2>Кілька текстів разом</h2>
-          <p className="muted">Як на іспиті: різні тексти разом, порядок обираєш сам(а). З відліком часу або без нього.</p>
-          <ul className="choices" aria-label="Кілька текстів разом">
-            {pack && <li><button type="button" className="choice" data-opens={`packs:${pack.set.id}`} onClick={() => onPacks(pack.set.id)}>
-              <span>{pack.set.title_uk}</span>
-              <small>{pack.set.level} · {pack.due ? "сьогодні: три нові тексти" : `${packAbout(pack.set.pack).genres_uk}`}</small>
-            </button></li>}
-            <li><button type="button" className="choice" data-opens="packs:all" onClick={() => onPacks(null)}>
-              <span>Усі набори</span>
-              <small>{countUk(packSets.length, ["набір", "набори", "наборів"])} по три тексти, до кожного ще три через тиждень</small>
-            </button></li>
-          </ul>
-        </>
-      )}
-      {onViews && viewSets.length > 0 && (
-        <>
-          <h2>Дві думки про одне</h2>
-          <p className="muted">Двоє людей відповідають на те саме питання: хто що думає і яким тоном це сказано.</p>
-          <ul className="choices" aria-label="Дві думки про одне">
-            {views && <li><button type="button" className="choice" data-opens={`views:${views.set.id}`} onClick={() => onViews(views.set.id)}>
-              <span>{views.set.title_uk}</span>
-              <small>{views.set.level} · {views.due ? "сьогодні: два нові тексти" : "наступний набір"}</small>
-            </button></li>}
-            <li><button type="button" className="choice" data-opens="views:all" onClick={() => onViews(null)}>
-              <span>Усі набори</span>
-              <small>{countUk(viewSets.length, ["набір", "набори", "наборів"])}, до кожного ще два тексти через тиждень</small>
-            </button></li>
-          </ul>
-        </>
-      )}
-      {onThought && thoughtSets.length > 0 && (
-        <>
-          <h2>Хід думки</h2>
-          <p className="muted">Один автор, довший текст: куди веде думка, навіщо приклад, що сказано лише натяком.</p>
-          <ul className="choices" aria-label="Хід думки">
-            {thought && <li><button type="button" className="choice" data-opens={`thought:${thought.set.id}`} onClick={() => onThought(thought.set.id)}>
-              <span>{thought.set.title_uk}</span>
-              <small>{thought.set.level} · {thought.due ? "сьогодні: новий текст" : "наступний текст"}</small>
-            </button></li>}
-            <li><button type="button" className="choice" data-opens="thought:all" onClick={() => onThought(null)}>
-              <span>Усі тексти</span>
-              <small>{countUk(thoughtSets.length, ["текст", "тексти", "текстів"])}, до кожного ще один через тиждень</small>
-            </button></li>
-          </ul>
-        </>
-      )}
-      <div className="actions"><button type="button" className="btn secondary" onClick={onHome}>На головну</button></div>
-    </section>
+    </ListPage>
   );
 }
 

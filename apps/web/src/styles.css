@@ -161,10 +161,7 @@ nav > h2 { margin-top: var(--space-xl); padding-top: var(--space-sm); border-top
 .skill-tile[data-accent="grammar"] .skill-tile-head { color: var(--ink); }
 .skill-grid { align-items: start; }
 .skill-grid > li:last-child { grid-column: 1 / -1; }
-/* The rest of a strand, folded under its row: the line names what is inside, so nothing has to be guessed. */
-.strand-more { border-top: 1px solid var(--stroke); padding-left: var(--space-sm); }
 .part-rest > summary small { display: block; color: var(--muted); font-size: .9rem; font-weight: 450; }
-.strand-more > .more-grid { margin-bottom: var(--space-md); }
 .skill-tile-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px var(--space-sm); color: var(--forest); }
 .skill-tile-head .icon { align-self: center; }
 .skill-tile-head strong { font-size: 1.3rem; color: var(--ink); }
@@ -623,11 +620,10 @@ html[data-mode="exam"] .panel.exam .eyebrow { color: var(--navy); }
 .place-head h1 { margin: 0; }
 .place-fi { margin: 2px 0 0; font-size: 1.2rem; color: var(--muted); }
 .place-goal { font-size: 1.1rem; max-width: 40em; }
-.place-status { display: grid; gap: var(--space-xs); margin: 0 0 var(--space-lg); }
-.place-status div { display: grid; grid-template-columns: minmax(7rem, auto) 1fr; gap: var(--space-sm); align-items: baseline; }
+.place-status { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); margin: 0 0 var(--space-lg); }
+.place-status div { display: flex; gap: var(--space-sm); align-items: baseline; }
 .place-status dt { font-weight: 700; display: inline-flex; align-items: center; gap: 4px; }
 .place-status dd { margin: 0; }
-@media (max-width: 560px) { .place-status div { grid-template-columns: 1fr; gap: 0; } }
 @media (prefers-reduced-motion: no-preference) { .place-tile, .choice { transition: background-color var(--motion-micro); } }
 @media (max-width: 560px) { .place-tile .place-glyph { width: 36px; height: 36px; } }
 /* «Господар» persona — TEMPORARY silhouette until the illustrator (DESIGN-07). Static, beside real text, outside tasks only. */
@@ -1401,3 +1397,28 @@ h1:has(+ .task-kind) { margin-bottom: var(--space-xs); }
 .step-reasons dt { font-weight: 700; }
 .step-reasons dd { margin: 0 0 var(--space-sm); }
 .prep h1 > [lang="fi"] { font-size: .62em; font-weight: 500; }
+
+/* One system for the pages of the two sections: the way up under the section names, a page of a skill, folded settings. */
+.up { padding-block: 0; }
+.up > .link-btn { min-height: 44px; font-weight: 500; }
+.up > .link-btn::before { content: ""; width: 8px; height: 8px; margin: 0 3px 0 2px; border: solid currentColor; border-width: 0 0 2px 2px; transform: rotate(45deg); }
+.skill-page h1 { margin-top: 0; }
+.skill-page > div > h2 { margin-bottom: var(--space-xs); }
+.prep-now[data-accent="grammar"] { border-top-color: var(--ink); }
+.prep-now[data-accent="grammar"] > .prep-now-when { color: var(--ink); }
+.skill-page .choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); column-gap: var(--space-lg); }
+.skill-page .choices > li { display: grid; }
+.mode-choice { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-sm); margin: var(--space-md) 0; }
+.mode-choice > span { flex-basis: 100%; }
+/* The mark of confidence is optional: one line under the answer, never as loud as the task. */
+.confidence-set { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-md); }
+.confidence-set > legend { font-weight: 450; margin-bottom: 0; }
+.confidence-set > * + * { margin-top: 0; }
+.settings > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--navy); font-weight: 700; }
+.settings > summary::before { content: "▶"; content: "▶" / ""; margin-right: 8px; font-size: .75em; }
+.settings[open] > summary::before { content: "▼"; content: "▼" / ""; }
+@media (max-width: 560px) {
+  .topbar-inner { min-height: 60px; }
+  .topbar-inner:not(.about-top) .brand small { display: none; }   /* the motto is on the first page; here the task needs the room */
+  .brand-mark { width: 38px; height: 38px; }
+}

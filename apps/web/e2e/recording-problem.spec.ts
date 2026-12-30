@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, startRehearsal, type Page, openTile, openExam } from "./fixtures";
+import { expect, test, startRehearsal, type Page, openList, openTile, openExam } from "./fixtures";
 import { openConditions } from "./helpers.ts";
 
 /**
@@ -11,7 +11,7 @@ const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags([
 
 async function openListening(page: Page) {
   await expect(page.locator(".today")).toBeVisible();
-  await openTile(page, "nav-listening");
+  await openTile(page, "nav-listening"); await openList(page, "recordings");
   await page.getByRole("list", { name: "Аудіозаписи" }).getByRole("button", { name: /Kun verkkokaupan tilaus meni pieleen/ }).click();
   await page.getByRole("button", { name: "Пропустити й слухати" }).click();
   await expect(page.getByRole("heading", { name: "Слухай" })).toBeVisible();

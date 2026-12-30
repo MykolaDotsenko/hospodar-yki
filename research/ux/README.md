@@ -1,5 +1,7 @@
 # UX / accessibility / interaction evidence
 
+**30.12.2026 — [№25: learning and preparation screens](25-learning-and-preparation-screens-2026-12.md):** one step to do now on the page of every skill, one row per kind of exercise, long lists on their own pages; measured before and after (listening: 13.4 → 3.4 phone screens), evidence on choice and on one path with its counter-evidence. No learner study.
+
 **25.12.2026 — [№24: «Вивчення фінської», one system instead of four](24-learning-page-one-system-2026-12.md):** the learning page measured before and after (4697 → 3134 px on a phone), folding evidence with its counter-evidence. No learner study.
 
 **25.12.2026 — [№23: Home and moving between sections](23-home-and-moving-between-sections-2026-12.md):** measured own screens, visible-menu evidence with its limits, one next step that knows unfinished work and the exam plan. No learner study.

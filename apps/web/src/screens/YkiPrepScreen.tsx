@@ -153,7 +153,7 @@ function DayPage({ state, goals, onPart, onDayBriefs, onDayWords, onHome, today 
   const text = ykiDay!, count = examCountdown(goals?.exam, today), briefs = dayBriefs, card = briefs && state.cards[briefs.id];
   return (
     <section className="panel course" aria-labelledby="yki-day-title">
-      <p className="eyebrow">Підготовка до YKI{count && count.daysLeft >= 0 && ` · ${daysLeftUk(count.daysLeft).toLowerCase()}`}</p>
+      {count && count.daysLeft >= 0 && <p className="eyebrow">{daysLeftUk(count.daysLeft)}</p>}
       <h1 id="yki-day-title">День іспиту</h1>
       {text.sections.map(s => <Fragment key={s.id}><h2>{s.title_uk}</h2><Bullets items={s.items_uk} /></Fragment>)}
       <p className="muted"><strong>Чого ми не знаємо.</strong> <UkWithFi text={text.unknown_uk} /></p>
@@ -205,7 +205,7 @@ function Part({ skill, state, goals, history, onPart, onTask, onRehearse, onHome
   const stage = (title: string) => <h2 className="stage"><span className="stage-no">{++n}</span> {title}</h2>;
   return (
     <section className="panel course prep" aria-labelledby="yki-part-title">
-      <p className="eyebrow">Підготовка до YKI{count && count.daysLeft >= 0 && ` · ${daysLeftUk(count.daysLeft).toLowerCase()}`}</p>
+      {count && count.daysLeft >= 0 && <p className="eyebrow">{daysLeftUk(count.daysLeft)}</p>}
       <h1 id="yki-part-title">{SKILL_UK[skill]} <span lang="fi" className="muted">· {SKILL_FI[skill]}</span></h1>
       <p data-testid="yki-glance">{text.glance_uk}</p>
       {now ? <Now skill={skill} move={now} begun={look.some(s => s.done > 0)} more={false} onTask={onTask} testid="yki-part-go" />

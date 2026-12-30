@@ -114,7 +114,7 @@ test("long and short sounds: after seven days new phrases in new voices come wit
 
   await page.clock.setFixedTime(new Date("2026-12-29T09:00:00+02:00"));
   await page.reload();
-  await tileSays(page, "nav-sounds", "перевірка сьогодні: 1");
+  await tileSays(page, "nav-sounds", "на сьогодні: 1");
   await expect(page.locator("main")).toContainText("Перевір слух на нових голосах");
   await openTile(page, "nav-sounds");
   await expect(row(page)).toContainText("перевірка сьогодні: нові фрази, нові голоси");

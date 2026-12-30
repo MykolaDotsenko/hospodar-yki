@@ -88,7 +88,7 @@ test("R08 learner route: a task done today comes back the next day — first in 
 
   await page.clock.setFixedTime(new Date("2026-12-22T09:00:00+02:00"));
   await page.reload();
-  await tileSays(page, "nav-meaning", "Форма і значення · на сьогодні: 1");
+  await tileSays(page, "nav-meaning", "на сьогодні: 1");
   await openTile(page, "nav-meaning");
   await expect(rows.first()).toContainText("Olen ___ (kauppa).");
   await expect(rows.first()).toContainText("повторити сьогодні");

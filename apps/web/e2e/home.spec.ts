@@ -22,7 +22,7 @@ test("UIO-01 home: one recommended next step with its reason; four skills with c
     const t = page.getByTestId(`nav-${id}`);
     await expect(t).toContainText(uk); await expect(t.locator("[lang=fi]")).toHaveText(fi);
     await expect(t.locator("svg.icon")).toHaveCount(1);                                      // never colour alone
-    await expect(t).toContainText("Ще не тренувалося");
+    await expect(t).toContainText(/\d+ (вид|види|видів) вправ/); await expect(t).not.toContainText("збережено відповідей");
   }
   const colours = await tiles.evaluateAll(els => els.map(e => getComputedStyle(e).borderTopColor));   // the rule each skill hangs from
   expect(new Set(colours).size).toBe(4);                                                    // one constant colour per skill
@@ -53,9 +53,9 @@ test("home follows the learner: after first practice the next step names the ski
   await page.goto("./");
   await expect(page.locator(".today")).toContainText("Потренуй читання.");
   await expect(page.locator(".today")).toContainText("ще немає жодної твоєї відповіді");
-  await tileSays(page, "nav-writing", "Збережено відповідей: 2");
+  await tileSays(page, "nav-writing", "збережено відповідей: 2");
   await page.locator(".today .btn:not(.secondary)").click();
-  await expect(page.getByRole("heading", { name: "Читання з доказами" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: /^Читання/ })).toBeVisible();
 });
 
 test("MODE-05/LEARN-03/AC-09 learning focus: chosen in «Моя мета» and kept on the device; Home's next step and a new plan follow it; back to all four, the next step follows the new choice at once and no answer is lost", async ({ page }) => {
@@ -83,8 +83,8 @@ test("MODE-05/LEARN-03/AC-09 learning focus: chosen in «Моя мета» and k
   await expect(page.getByTestId("learn-focus")).toHaveText("Фокус навчання: говоріння.");
   await expect(today).toContainText("Потренуй говоріння.");
   await expect(today).toContainText("Чому це: це твій фокус навчання. Змінити його можна в «Моя мета».");
-  await tileSays(page, "nav-speaking", "Твій фокус · Ще не тренувалося");
-  await tileSilentOn(page, "nav-reading", "Твій фокус");
+  await tileSays(page, "nav-speaking", "твій фокус");
+  await tileSilentOn(page, "nav-reading", "твій фокус");
 
   await page.reload();                                                                           // kept on this device
   await expect(today).toContainText("Потренуй говоріння.");
@@ -101,8 +101,8 @@ test("MODE-05/LEARN-03/AC-09 learning focus: chosen in «Моя мета» and k
   await page.getByRole("radio", { name: /^Усі чотири навички по черзі/ }).check();
   await page.getByRole("button", { name: "Зберегти" }).click();
   await expect(today).toContainText("Потренуй читання.");                                      // the next step follows the new choice at once
-  await tileSays(page, "nav-writing", "Збережено відповідей: 2");      // no answer lost by either change
-  await tileSilentOn(page, "nav-speaking", "Твій фокус");
+  await tileSays(page, "nav-writing", "збережено відповідей: 2");      // no answer lost by either change
+  await tileSilentOn(page, "nav-speaking", "твій фокус");
 });
 
 test("MODE-02 a mix of the learner's own: two or three skills take turns, one or four are asked again, the plan takes new tasks from the chosen ones only, and it is kept on the device", async ({ page }) => {
@@ -130,8 +130,8 @@ test("MODE-02 a mix of the learner's own: two or three skills take turns, one or
   await expect(page.getByTestId("learn-focus")).toHaveText("Фокус навчання: аудіювання й говоріння по черзі.");
   const today = page.locator(".today");
   await expect(today).toContainText("Потренуй аудіювання.");                                    // reading was next with all four
-  await tileSays(page, "nav-speaking", "Твій фокус");
-  await tileSilentOn(page, "nav-reading", "Твій фокус");
+  await tileSays(page, "nav-speaking", "твій фокус");
+  await tileSilentOn(page, "nav-reading", "твій фокус");
   await page.reload();
   await page.getByRole("group", { name: "Або склади план заняття:" }).getByRole("button", { name: "30 хв" }).click();
   await expect(page.locator("#plan-skill option").first()).toHaveText("З обраних: аудіювання, говоріння");
@@ -224,8 +224,7 @@ test("a screen opened from low on Home starts at its top with its heading focuse
   await openFromLow("Мої дані: копія й видалення", "Мої дані");
   await page.getByRole("button", { name: "На головну" }).first().click();
   await expect.poll(() => page.evaluate(() => Math.round(scrollY))).toBe(0);
-  await openLearnPage(page);
-  await page.getByTestId("more-listening").locator("summary").click();
+  await openTile(page, "nav-listening");
   await openFromLow(/Місії із зовнішніми джерелами/, "Місії із зовнішніми джерелами");
   await page.getByRole("button", { name: "На головну" }).first().click();
   await openFromLow("Мій прогрес", "Що вже вмієш і що далі");

@@ -84,7 +84,7 @@ test("corpus discovery: hypothesis frozen before the rule, first answer before t
   // Day 7: Home names the check; the run starts at the new sentence, with no example and no rule before the answer.
   await page.clock.setFixedTime(new Date("2026-12-08T09:00:00"));
   await page.goto("./");
-  await tileSays(page, "nav-discovery", "перевірка сьогодні: 1");
+  await tileSays(page, "nav-discovery", "на сьогодні: 1");
   await expect(page.locator(".today")).toContainText(`Перевір на нових реченнях, без правила: «${set.title_uk}».`);     // the next step, not only a list row
   await expect(page.locator(".today")).toContainText("Чому зараз: минув тиждень, відколи ти розбирав(ла) цю форму.");
   await page.getByRole("button", { name: "Перевірити форму" }).click();

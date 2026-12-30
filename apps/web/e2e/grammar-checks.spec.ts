@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { readFileSync } from "node:fs";
-import { expect, openTile, test, type Page } from "./fixtures";
+import { expect, openList, openTile, test, type Page } from "./fixtures";
 
 const T0 = new Date("2026-11-03T09:00:00+02:00"), DAY14 = new Date("2026-11-17T09:00:00+02:00"), DAY30 = new Date("2026-12-03T09:00:00+02:00");
 type Item = { id: string; family: string; day: number; prompt_fi: string; answer_fi: string; explanation_uk: string };
@@ -94,6 +94,6 @@ test("the listening check of day 30 plays its own recording, which no lesson lis
   }
   await expect(page.getByText("Правильно з першої спроби")).toHaveCount(6);
   await page.goto("./");
-  await openTile(page, "nav-listening");
+  await openTile(page, "nav-listening"); await openList(page, "recordings");
   for (const l of lessons) await expect(page.getByText(l.title_fi)).toHaveCount(0);
 });

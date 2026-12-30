@@ -212,7 +212,7 @@ test("deal: after seven days another talk with another card and no ready phrases
 
   await page.clock.setFixedTime(new Date("2026-12-30T10:00:00"));
   await page.goto("./");
-  await openTile(page, "nav-speaking");
+  await openTile(page, "nav-speaking"); await page.locator('[data-opens="deals:all"]').click();
   await expect(page.locator(`[data-opens="deals:${set.id}"]`)).toContainText("сьогодні: нова розмова");
   await page.locator(`[data-opens="deals:${set.id}"]`).click();
   const next = set.delayed_check.talk;

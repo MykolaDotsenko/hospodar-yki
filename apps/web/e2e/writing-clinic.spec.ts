@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page, openTile } from "./fixtures";
+import { expect, test, type Page, openList, openTile } from "./fixtures";
 
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
   .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => v.id);
@@ -8,7 +8,7 @@ const MODEL_START = "Huomasin kylpyhuoneen seinässä tumman läikän";
 
 async function toTransfer(page: Page) {
   await page.goto("./");
-  await openTile(page, "nav-writing");
+  await openTile(page, "nav-writing"); await openList(page, "formal");
   await page.getByRole("button", { name: /Kosteusvaurio epäilyttää/ }).click();
   await expect(page.getByText(MODEL_START)).toHaveCount(0);
   await expect(page.getByText("Minulla on huono seinä")).toHaveCount(0);
@@ -66,7 +66,7 @@ test("IV-REQ-07 writing clinic: own draft first → spot issues → model after 
 
 test("own draft before the rewrite (prompted-self-repair): every place with its reason, the form behind a tap; the rewrite is checked while it is typed; the new text is read afresh and a repeated place opens practice", async ({ page }) => {
   await page.goto("./");
-  await openTile(page, "nav-writing");
+  await openTile(page, "nav-writing"); await openList(page, "formal");
   await page.getByRole("button", { name: /Kosteusvaurio epäilyttää/ }).click();
   await page.getByLabel(/Твій текст фінською/).fill("Minun kylpyhuone on märkä jo monta päivä. Minä menen työ joka aamu, koska olen kokki. Tulkaa heti.");
   await page.getByRole("button", { name: "Готово — перевірити себе" }).click();
@@ -159,7 +159,7 @@ test("final save conflict keeps the learner on the new-task step with their text
 test("pre-task planning: an optional own plan before writing stays in view while writing, comes back next to the model, and is absent in the new situation", async ({ page }) => {
   const PLAN = "huoltoyhtiölle: läikkä, kauanko, milloin kotona";
   await page.goto("./");
-  await openTile(page, "nav-writing");
+  await openTile(page, "nav-writing"); await openList(page, "formal");
   await page.getByRole("button", { name: /Kosteusvaurio epäilyttää/ }).click();
   await page.getByRole("button", { name: "Спершу скласти план (за бажанням)" }).click();
   await expect(page.locator(".plan-frame li")).toHaveCount(3);
@@ -186,7 +186,7 @@ test("pre-task planning: an optional own plan before writing stays in view while
 
 test("planning is optional: 'Без плану' goes straight to writing with no plan box", async ({ page }) => {
   await page.goto("./");
-  await openTile(page, "nav-writing");
+  await openTile(page, "nav-writing"); await openList(page, "formal");
   await page.getByRole("button", { name: /Kosteusvaurio epäilyttää/ }).click();
   await page.getByRole("button", { name: "Спершу скласти план (за бажанням)" }).click();
   await page.getByRole("button", { name: "Без плану" }).click();
@@ -222,7 +222,7 @@ test("a neutral word count under the own text: no target, no score", async ({ pa
 test("a fresh workshop: the Finnish task comes before the save notice; nothing to discard → no discard button; own text brings it", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("./");
-  await openTile(page, "nav-writing");
+  await openTile(page, "nav-writing"); await openList(page, "formal");
   await page.getByRole("button", { name: /Kosteusvaurio epäilyttää/ }).click();
   const discard = page.getByRole("button", { name: "Відкинути незавершену чернетку" });
   await expect(discard).toHaveCount(0);
@@ -238,7 +238,7 @@ test("a fresh workshop: the Finnish task comes before the save notice; nothing t
 test("discarding a draft asks first (WCAG 3.3.4): «Залишити» keeps the text and gives focus back to the button; «Так, відкинути» removes it from the device, also after a reload", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("./");
-  await openTile(page, "nav-writing");
+  await openTile(page, "nav-writing"); await openList(page, "formal");
   await page.getByRole("button", { name: /Kosteusvaurio epäilyttää/ }).click();
   const field = page.getByLabel(/Твій текст фінською/);
   await field.fill(DRAFT);
@@ -261,7 +261,7 @@ test("discarding a draft asks first (WCAG 3.3.4): «Залишити» keeps the
   await page.getByRole("button", { name: /Kosteusvaurio epäilyttää/ }).click();
   await expect(field).toHaveValue("");
   await page.reload();
-  await openTile(page, "nav-writing");
+  await openTile(page, "nav-writing"); await openList(page, "formal");
   await page.getByRole("button", { name: /Kosteusvaurio epäilyttää/ }).click();
   await expect(field).toHaveValue("");                                                           // gone from the device
 });
@@ -275,7 +275,7 @@ test("peer-writing-with-prompts: once the own text is frozen, the learner may se
   });
   const sent = () => page.evaluate(() => (window as unknown as { __sent: string[] }).__sent);
   await page.goto("./");
-  await openTile(page, "nav-writing");
+  await openTile(page, "nav-writing"); await openList(page, "formal");
   await page.getByRole("button", { name: /Kosteusvaurio epäilyttää/ }).click();
   await expect(page.getByTestId("peer-share")).toHaveCount(0);                                   // the first attempt is the learner's own
   await page.getByLabel(/Твій текст фінською/).fill(DRAFT);
@@ -346,13 +346,14 @@ test("peer-writing-with-prompts: once the own text is frozen, the learner may se
   await expect(page.getByTestId("peer-share")).toHaveCount(0);
 });
 
-test("writing list by the YKI kind of text: three groups (personal message, formal message, opinion) with their own progress; every row names its life place and state; an issue's kind is shown in Ukrainian, never as an internal key", async ({ page }) => {
+test("writing by the YKI kind of text: three lists (personal message, formal message, opinion), each on its own page with all nine life places; Back returns to its row; an issue's kind is shown in Ukrainian, never as an internal key", async ({ page }) => {
   await page.goto("./");
   await openTile(page, "nav-writing");
   const groups = { message: "Особисте повідомлення", formal: "Офіційне повідомлення", opinion: "Думка з аргументами" };
   const placeNames = new Set<string>();
-  for (const title of Object.values(groups)) {
-    await expect(page.getByRole("heading", { level: 2, name: title })).toBeVisible();
+  for (const [kind, title] of Object.entries(groups)) {
+    await openList(page, kind);
+    await expect(page.getByRole("heading", { level: 1, name: title })).toBeVisible();
     const rows = page.getByRole("list", { name: title }).getByRole("listitem");
     expect(await rows.count()).toBeGreaterThanOrEqual(9);
     const notes = await rows.locator("small").allTextContents();
@@ -363,9 +364,11 @@ test("writing list by the YKI kind of text: three groups (personal message, form
     }
     expect(inGroup.size).toBe(9);                                           // all nine life places in every kind of text
     inGroup.forEach(n => placeNames.add(n));
+    await page.goBack();
+    await expect(page.locator("#skill-title")).toBeVisible();
   }
   expect(placeNames.size).toBe(9);
-  await expect(page.getByText(/Пройдено 0 з \d+\./)).toHaveCount(3);
+  await openList(page, "opinion");
   // one new task up to the issue list: «rektio» is named in Ukrainian
   await page.getByRole("list", { name: groups.opinion }).getByRole("button", { name: /Kerrostalo vai omakotitalo\?/ }).click();
   await expect(page.getByText("Minun mielestäni kerrostalossa keskustassa on parempi asua")).toHaveCount(0);   // no model before the own text

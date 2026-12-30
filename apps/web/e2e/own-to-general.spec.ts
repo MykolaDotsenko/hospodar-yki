@@ -164,7 +164,7 @@ test("an unfinished set keeps its step and the sentence being typed; after seven
 
   await page.clock.setFixedTime(new Date("2026-12-14T09:00:00"));
   await page.goto("./");
-  await openTile(page, "nav-writing");
+  await openTile(page, "nav-writing"); await page.locator('[data-opens="general:all"]').click();
   const row = page.locator(`[data-opens="general:${set.id}"]`);
   await expect(row).toContainText("сьогодні: нові речення й нове питання");
   await row.click();

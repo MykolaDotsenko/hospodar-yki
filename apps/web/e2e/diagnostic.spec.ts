@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page, openTile } from "./fixtures";
+import { expect, test, type Page, openList, openTile } from "./fixtures";
 import { DIAGNOSTIC_LISTENING_KEYS, throughDiagnosticListening, throughSecondListen } from "./helpers";
 
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
@@ -129,6 +129,7 @@ test("PER-01 diagnostic listening: the recording answered here is «уже пр�
   expect(await serious(page)).toEqual([]);
 
   await page.locator("[data-next=listening_next]").click();                          // the row opens the listening missions
+  await openList(page, "recordings");
   const item = page.getByRole("list", { name: "Аудіозаписи" }).getByRole("button", { name: /Muuttunut bussireitti/ });
   await expect(item).toContainText("уже прослухано");
   await item.click();

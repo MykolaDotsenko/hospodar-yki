@@ -1,5 +1,5 @@
 import { expect, type Page } from "@playwright/test";
-import { openTile } from "./fixtures";
+import { openList, openTile } from "./fixtures";
 
 /**
  * Open the LEARN cloze mission from Home. Home re-lays out once the stored progress has loaded (`.today` appears);
@@ -106,7 +106,7 @@ export async function openPictures(page: Page) {
 /** A video lesson (Listening → «Живі люди на відео») up to the listening step, nothing started yet. */
 export async function openVideoLesson(page: Page, title: RegExp) {
   await page.goto("./");
-  await openTile(page, "nav-listening");
+  await openTile(page, "nav-listening"); await openList(page, "videos");
   await page.getByRole("list", { name: "Відео" }).getByRole("button", { name: title }).click();
   await page.getByRole("button", { name: "Пропустити й слухати" }).click();
   await expect(page.getByRole("heading", { name: "Слухай" })).toBeVisible();

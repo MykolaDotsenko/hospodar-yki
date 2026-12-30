@@ -163,7 +163,7 @@ test("if-then plan (micro-missions, R08-MOT): optional, in the learner's own wor
 
   await page.reload();
   await page.getByTestId("study-plan").getByRole("button", { name: "Почати зараз" }).click();
-  await expect(page.getByRole("list", { name: "Аудіозаписи" })).toBeVisible();              // the chosen skill opens
+  await expect(page.getByRole("heading", { level: 1, name: /^Аудіювання/ })).toBeVisible();              // the chosen skill opens
   await page.goto("./");
   await page.getByTestId("study-plan").getByRole("button", { name: "Змінити" }).click();
   await page.getByTestId("study-plan").getByLabel("Говоріння").check();

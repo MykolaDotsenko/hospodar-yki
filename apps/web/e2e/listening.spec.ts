@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page, openTile } from "./fixtures";
+import { expect, test, type Page, openList, openTile } from "./fixtures";
 import { readFileSync } from "node:fs";
 import { charsPerLine, allQuests, throughSecondListen } from "./helpers.ts";
 
@@ -8,7 +8,7 @@ const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags([
 const startedPlaying = (page: Page) => page.locator("audio").evaluate(a => a.dispatchEvent(new Event("playing")));
 async function open(page: Page) {
   await page.goto("./");
-  await openTile(page, "nav-listening");
+  await openTile(page, "nav-listening"); await openList(page, "recordings");
   await page.getByRole("list", { name: "Аудіозаписи" }).getByRole("button", { name: /Kun verkkokaupan tilaus meni pieleen/ }).click();
   await page.getByRole("button", { name: "Пропустити й слухати" }).click();
 }
@@ -76,7 +76,7 @@ test("a recording listened to again is practice: no second «Правильно�
   expect(first).not.toBeNull();
 
   await page.goto("./");
-  await openTile(page, "nav-listening");
+  await openTile(page, "nav-listening"); await openList(page, "recordings");
   await page.getByRole("list", { name: "Аудіозаписи" }).getByRole("button", { name: /Kun verkkokaupan tilaus meni pieleen/ }).click();
   await page.getByRole("button", { name: "Пропустити й слухати" }).click();
   await startedPlaying(page);
@@ -124,7 +124,7 @@ test("mediation after listening: explain what you heard to a friend without Finn
 test("the fairy tale read by a person: its text comes after the answers as whole paragraphs, without the marks of its plain-text edition, with explained words", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("./");
-  await openTile(page, "nav-listening");
+  await openTile(page, "nav-listening"); await openList(page, "recordings");
   await page.getByRole("button", { name: /Todellinen prinsessa/ }).click();
   await page.getByRole("button", { name: "Пропустити й слухати" }).click();
   await startedPlaying(page);
@@ -323,7 +323,7 @@ test("where it is said, theme recordings: after the answers both questions of a 
   const startOf = (sentence: string) => measured.find(s => s[0] === script.indexOf(sentence))![1];
   const expected = [startOf("Muutin tänne kesällä"), startOf("Kurssin jälkeen meillä")].map(t => Math.floor(t) - 1);
   await page.goto("./");
-  await openTile(page, "nav-listening");
+  await openTile(page, "nav-listening"); await openList(page, "recordings");
   await page.getByRole("button", { name: /Ensimmäinen päivä kurssilla/ }).first().click();
   await page.getByRole("button", { name: "Пропустити й слухати" }).click();
   await startedPlaying(page);
@@ -357,7 +357,7 @@ test("where it is said, theme recordings: after the answers both questions of a 
 
 test("listening list: a clip length a learner can picture («24 с», «2 хв 24 с»), never a decimal minute; the noun agrees with the number", async ({ page }) => {
   await page.goto("./");
-  await openTile(page, "nav-listening");
+  await openTile(page, "nav-listening"); await openList(page, "recordings");
   const list = page.getByRole("list").filter({ has: page.getByRole("button", { name: /Kun verkkokaupan tilaus meni pieleen/ }) }).first();
   await expect(list.locator("small").nth(5)).toBeVisible();                                     // the list has come: the page loads it when it is opened
   const rows = await list.locator("small").allInnerTexts();

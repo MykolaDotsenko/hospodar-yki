@@ -148,7 +148,7 @@ test("link ideas: seven days later three new pairs, all written before any key o
   await page.reload();
   await tileSays(page, "nav-meaning", "на сьогодні: 1");
   await openTile(page, "nav-writing");
-  await page.getByRole("list", { name: "Перед текстом" }).getByRole("button").click();
+  await page.getByTestId("nav-link").click();
   const [a, b, c] = set.delayed_check.pairs as [Pair, Pair, Pair];
   await expect(heading(page, "Пара 1 з 3")).toBeFocused();
   for (const [i, text] of [a.traps![0]!.text_fi, b.answer_fi, c.answer_fi].entries()) {

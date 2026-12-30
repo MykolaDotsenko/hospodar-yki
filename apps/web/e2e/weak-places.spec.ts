@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { blankState, type WeakSpot } from "@hospodar/domain";
-import { expect, openTile, test, type Page } from "./fixtures";
+import { expect, openList, openTile, test, type Page } from "./fixtures";
 
 /**
  * «Слабкі місця» of «Підготовка до YKI» (yki-constructive-alignment, error-bottleneck-deliberate, EXAM-PILLAR-06, TZ-EXAM-16)
@@ -161,7 +161,7 @@ test("what repeated in earlier texts is named before the breakdown of a new draf
   await expect(page.locator(".today")).toBeVisible();
   await saveLearning(page, [], REPEATED);
   await page.goto("./");
-  await openTile(page, "nav-writing");
+  await openTile(page, "nav-writing"); await openList(page, "formal");
   await page.getByRole("button", { name: /Kosteusvaurio epäilyttää/ }).click();
   await expect(page.getByTestId("own-repeats-first")).toHaveCount(0);
   await page.getByLabel(/Твій текст фінською/).fill("Hei! Kylpyhuone on märkä. Tulen koti illalla. Voisitteko auttaa? Terveisin Oleh");

@@ -116,19 +116,32 @@ export async function openLearnPage(page: Page) {
   await expect(list.or(door).first()).toBeVisible({ timeout: 10_000 });
   if (!(await list.isVisible())) { await door.click(); await expect(list).toBeVisible(); }
 }
-export async function openTile(page: Page, testId: string) {
+/** Exercises that stand on the page of their skill, not on the learning page itself (src/content/skillKinds.ts). */
+const ON_SKILL: Record<string, string> = Object.fromEntries(Object.entries({
+  reading: ["library", "longread", "real"], listening: ["sounds", "voices", "scenes", "media", "external"], speaking: ["practice", "pictures"], grammar: ["mission", "meaning", "discovery", "workshop"],
+}).flatMap(([skill, ids]) => ids.map(id => [`nav-${id}`, skill])));
+/** Brings the row of an exercise on the screen, the way a learner gets there. */
+export async function showTile(page: Page, testId: string) {
   await openLearnPage(page);
-  // An exercise of a skill may stand folded under its row: unfold it the way a learner does.
-  const fold = page.locator(`details:not([open]):has([data-testid="${testId}"])`);
-  if (await fold.count()) await fold.locator("summary").click();
+  const skill = ON_SKILL[testId];
+  if (skill) { await page.getByTestId(`nav-${skill}`).click(); await expect(page.locator("#skill-title")).toBeVisible(); }
+}
+export async function openTile(page: Page, testId: string) {
+  await showTile(page, testId);
   await page.getByTestId(testId).click();
 }
-/** What a tile of the learning page says (or does not say); leaves the page on Home. */
+/** Theme, contrast, font, the guide and the ä ö row stand folded at the foot of every page. */
+export async function openSettings(page: Page) { await page.getByTestId("settings").evaluate(d => { (d as HTMLDetailsElement).open = true; }); }
+/** Opens one long list from the page of its skill: «Аудіозаписи», «Діалоги», «Офіційне повідомлення»… */
+export async function openList(page: Page, kind: string) { await page.getByTestId(`nav-${kind}`).click(); await expect(page.locator("#list-title")).toBeVisible(); }
+/** The page of a skill offers the unfinished task first; this goes on with it. */
+export async function goOn(page: Page) { await page.locator('[data-testid="skill-now"][data-kind="unfinished"]').getByTestId("skill-go").click(); }
+/** What the row of an exercise says (or does not say); leaves the page on Home. */
 export async function tileSays(page: Page, testId: string, text: string | RegExp) {
-  await openLearnPage(page); await expect(page.getByTestId(testId)).toContainText(text); await page.locator("header .brand").click();
+  await showTile(page, testId); await expect(page.getByTestId(testId)).toContainText(text); await page.locator("header .brand").click();
 }
 export async function tileSilentOn(page: Page, testId: string, text: string | RegExp) {
-  await openLearnPage(page); await expect(page.getByTestId(testId)).toBeAttached(); await expect(page.getByTestId(testId)).not.toContainText(text); await page.locator("header .brand").click();
+  await showTile(page, testId); await expect(page.getByTestId(testId)).toBeAttached(); await expect(page.getByTestId(testId)).not.toContainText(text); await page.locator("header .brand").click();
 }
 /** «03 · Симуляція YKI» from Home. On the set-up the learner's own settings are opened: most tests choose a set or a rule. */
 export async function openExam(page: Page) { await page.getByTestId("door-exam").click(); await ownSettings(page); }

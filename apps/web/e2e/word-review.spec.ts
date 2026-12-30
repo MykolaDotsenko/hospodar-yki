@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page, openTile } from "./fixtures";
+import { expect, test, type Page, openList, openTile } from "./fixtures";
 import { throughSecondListen } from "./helpers.ts";
 
 /**
@@ -15,7 +15,7 @@ const DAY1 = new Date("2026-12-20T09:00:00+02:00"), DAY2 = new Date("2026-12-21T
 test("words met in reading come back the next day: marked after the gloss (kept over a reload), scheduled by the final save; the card asks the meaning in its sentence first, the gloss only after", async ({ page }) => {
   await page.clock.install({ time: DAY1 });
   await page.goto("./");
-  await openTile(page, "nav-reading");
+  await openTile(page, "nav-reading"); await openList(page, "texts");
   await page.getByRole("button", { name: /^Kirjaston kielikahvila/ }).click();
   const box = page.getByTestId("gloss-box");
   await expect(page.getByTestId("mark-word")).toHaveCount(0);                                        // nothing to mark before a meaning is open
@@ -117,7 +117,7 @@ test("words met in reading come back the next day: marked after the gloss (kept 
 test("a word met in a listening transcript: marked in the review after the own answers, kept over a reload, back the next day as a sentence from the recording", async ({ page }) => {
   await page.clock.install({ time: DAY1 });
   await page.goto("./");
-  await openTile(page, "nav-listening");
+  await openTile(page, "nav-listening"); await openList(page, "recordings");
   await page.getByRole("list", { name: "Аудіозаписи" }).getByRole("button", { name: /Kun verkkokaupan tilaus meni pieleen/ }).click();
   await page.getByRole("button", { name: "Пропустити й слухати" }).click();
   await page.locator("audio").evaluate(a => a.dispatchEvent(new Event("playing")));

@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, type Page, openSettings } from "./fixtures";
 import { openLearn } from "./helpers.ts";
 
 const bg = (page: Page, sel: string) => page.locator(sel).first().evaluate(e => getComputedStyle(e).backgroundColor);
@@ -64,6 +64,7 @@ test("COLOR-07/COLOR-18 high contrast changes the presentation only: every text 
   await page.emulateMedia({ colorScheme: "light" });
   await page.goto("./");
   await expect(page.locator("html")).not.toHaveAttribute("data-contrast", "high");
+  await openSettings(page);
   await page.getByLabel("Контраст").selectOption("high");
   await expect(page.locator("html")).toHaveAttribute("data-contrast", "high");
   await expect(page.locator(".today")).toBeVisible();
@@ -101,6 +102,7 @@ test("COLOR-07/COLOR-18 high contrast changes the presentation only: every text 
     (window as unknown as { deviceContrast: () => void }).deviceContrast = () => { device.matches = true; device.dispatchEvent(new Event("change")); };
   });
   await page.goto("./");
+  await openSettings(page);
   await page.getByLabel("Контраст").selectOption("system");                    // «Як у системі»: the device decides, also while the app is open
   await expect(page.locator("html")).not.toHaveAttribute("data-contrast", "high");
   if (standIn) await page.evaluate(() => (window as unknown as { deviceContrast: () => void }).deviceContrast());

@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, startRehearsal, type Page, openTile, openExam, tileSays } from "./fixtures";
+import { expect, test, startRehearsal, type Page, openList, openTile, openExam, tileSays } from "./fixtures";
 
 /**
  * «Мій словник» (methods spaced-retrieval, multimedia-dual-code, chunk-learning, keyword-mnemonic-retrieval,
@@ -102,7 +102,7 @@ test("«Мій словник»: a word from the app in one tap, an own word wit
 
 test("«Мій словник»: a Finnish word selected in a reading text is saved with its own sentence and no meaning is shown in the task; never in EXAM", async ({ page }) => {
   await page.goto("./");
-  await openTile(page, "nav-reading");
+  await openTile(page, "nav-reading"); await openList(page, "texts");
   await page.getByRole("button", { name: /^Kirjaston kielikahvila/ }).click();
   const bar = page.getByTestId("word-catcher");
   await expect(bar).toBeHidden();

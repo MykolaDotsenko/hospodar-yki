@@ -160,7 +160,7 @@ test("voice mission recall (spaced retrieval, MEM-01): on the day its Finnish la
   await expect(today.locator(".today-why")).toHaveText("Чому зараз: настав 7-й день після початку практики — письмо. Так видно, що справді залишилося в пам'яті.");
   const recallStep = today.getByRole("list", { name: "Також на сьогодні" }).getByRole("listitem").filter({ hasText: "з живим голосом" });
   await expect(recallStep).toContainText("Відповідай з пам'яті, без фото, запису й зразка: 1 фото-місія з живим голосом.");
-  await tileSays(page, "nav-pictures", "Фото-місії · з пам'яті сьогодні: 1");
+  await tileSays(page, "nav-pictures", "на сьогодні: 1");
   await recallStep.getByRole("button").click();
   const due = page.getByTestId("voice-recalls-due");
   await expect(due).toContainText("місію пройдено 01.12.2026 · відповісти з пам'яті");

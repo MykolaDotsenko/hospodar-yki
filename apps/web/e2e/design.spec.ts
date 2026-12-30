@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, startRehearsal, type Page, openTile, openExam, openLearnPage } from "./fixtures";
+import { expect, test, startRehearsal, type Page, openList, openTile, openExam, openLearnPage, openSettings } from "./fixtures";
 
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
   .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => v.id);
@@ -7,7 +7,7 @@ const px = (page: Page, sel: string, prop: string) => page.locator(sel).first().
 
 test("Finnish first: the Finnish task is the largest text, carries the skill-coloured rule and hyphenates; Ukrainian helpers step back", async ({ page }) => {
   await page.goto("./");
-  await openTile(page, "nav-reading");
+  await openTile(page, "nav-reading"); await openList(page, "texts");
   await page.locator(".choice").first().click();
   const fi = parseFloat(await px(page, ".prompt[lang=fi]", "font-size"));
   const label = parseFloat(await px(page, "legend", "font-size"));
@@ -83,7 +83,7 @@ test("DESIGN-11 authored form language: two typefaces loaded from the app itself
   // A ruled row still shows that it opens something.
   await openLearnPage(page);
   for (const row of [".place-tile", ".more-tile", ".skill-tile"]) expect(await page.locator(row).first().evaluate(e => getComputedStyle(e, "::after").borderTopWidth), row).toBe("2px");
-  await openTile(page, "nav-reading");
+  await openTile(page, "nav-reading"); await openList(page, "texts");
   await page.locator(".choice").first().click();
   await expect(page.locator(".prompt[lang=fi]")).toBeVisible();
   expect(await audit()).toEqual({ round: [], stripes: [], upper: [], cuts: ["panel"], gold: 0 });     // a task: the quiet cut only — no gold, no decoration (COG-07)
@@ -115,6 +115,7 @@ test("typeface is the learner's choice: the device font for both languages, kept
   await openLearnPage(page);
   const text = await page.locator("main").innerText();
   expect(await px(page, "h1", "font-family")).toMatch(/^"?Arsenal/);
+  await openSettings(page);
   await page.getByLabel("Шрифт").selectOption({ label: "Звичний шрифт пристрою" });
   await expect(page.locator("html")).toHaveAttribute("data-font", "system");
   expect(await px(page, "h1", "font-family")).toMatch(/^system-ui/);
@@ -123,6 +124,7 @@ test("typeface is the learner's choice: the device font for both languages, kept
   expect(await serious(page)).toEqual([]);
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-font", "system");
+  await openSettings(page);
   await page.getByLabel("Шрифт").selectOption({ label: "Фірмові: Arsenal і Finlandica" });
   await expect(page.locator("html")).not.toHaveAttribute("data-font", "system");
   expect(await px(page, "h1", "font-family")).toMatch(/^"?Arsenal/);

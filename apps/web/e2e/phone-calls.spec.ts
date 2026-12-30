@@ -246,7 +246,7 @@ test("phone call: after seven days another call of the same theme, with the goal
 
   await page.clock.setFixedTime(new Date("2026-12-30T10:00:00"));
   await page.goto("./");
-  await openTile(page, "nav-speaking");
+  await openTile(page, "nav-speaking"); await page.locator('[data-opens="calls:all"]').click();
   await expect(page.locator(`[data-opens="calls:${set.id}"]`)).toContainText("сьогодні: новий дзвінок");
   await page.locator(`[data-opens="calls:${set.id}"]`).click();
   const next = set.delayed_check.call;
