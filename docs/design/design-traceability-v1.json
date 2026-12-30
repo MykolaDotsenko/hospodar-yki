@@ -778,7 +778,7 @@
         },
         {
           "file": "apps/web/e2e/learn-page.spec.ts",
-          "contains": "the learning page: one thing to do now with one button on the first phone screen, then the basis, the five skills, life by places; every row stands once (UX-05, UIO-01)"
+          "contains": "the learning page: one thing to do now with one button on the first phone screen, then the basis, the four skills, life by places; every row stands once and nothing is asked twice (UX-05, UIO-01)"
         },
         {
           "file": "apps/web/e2e/talk.spec.ts",
@@ -799,6 +799,10 @@
         {
           "file": "apps/web/e2e/learn-page.spec.ts",
           "contains": "settings are one line at the foot of the page and open whole; the task on a phone starts higher (UIO-01, COG-07)"
+        },
+        {
+          "file": "apps/web/e2e/task-frame.spec.ts",
+          "contains": "the learning page and «Ігри» name the same game for today, and the checks stand in «Мій прогрес» only (UIO-01, UX-05)"
         }
       ]
     },
@@ -1077,6 +1081,10 @@
         {
           "file": "apps/web/e2e/progress-level.spec.ts",
           "contains": "a new learner sees an honest beginning: no level, nothing counted, and a first check to take (DEC-09, R6-08)"
+        },
+        {
+          "file": "apps/web/e2e/task-frame.spec.ts",
+          "contains": "an open exercise on a phone keeps one line above itself, the way up; the text and the question are one press apart; at ${width} px (UIO-08, COG-07)"
         }
       ]
     },
@@ -1232,7 +1240,7 @@
         },
         {
           "file": "apps/web/e2e/learn-page.spec.ts",
-          "contains": "the learning page: one thing to do now with one button on the first phone screen, then the basis, the five skills, life by places; every row stands once (UX-05, UIO-01)"
+          "contains": "the learning page: one thing to do now with one button on the first phone screen, then the basis, the four skills, life by places; every row stands once and nothing is asked twice (UX-05, UIO-01)"
         },
         {
           "file": "apps/web/e2e/text-kinds.spec.ts",
@@ -1249,6 +1257,10 @@
         {
           "file": "apps/web/e2e/progress-level.spec.ts",
           "contains": "the level says which texts hold now, on how many answers it rests and what changed in a month; the count of finished tasks stands apart (DEC-09, UX-05, QL-09, R6-10)"
+        },
+        {
+          "file": "apps/web/e2e/task-frame.spec.ts",
+          "contains": "a finished text offers the next one with one button and the list with the quiet one; the next opens as a new task (UX-05, LEARN-02)"
         }
       ]
     },
@@ -2274,6 +2286,10 @@
         {
           "file": "apps/web/e2e/design.spec.ts",
           "contains": "DESIGN-11 authored form language: two typefaces loaded from the app itself, square ruled surfaces, one signature cut per screen"
+        },
+        {
+          "file": "apps/web/e2e/task-frame.spec.ts",
+          "contains": "an open exercise on a phone keeps one line above itself, the way up; the text and the question are one press apart; at ${width} px (UIO-08, COG-07)"
         }
       ]
     },
@@ -7894,6 +7910,10 @@
         {
           "file": "apps/web/e2e/learn-page.spec.ts",
           "contains": "Back from a task never opens it again: the page of the skill offers the unfinished task first and keeps every other exercise open (COG-11, UIO-08, LEARN-02)"
+        },
+        {
+          "file": "apps/web/e2e/task-frame.spec.ts",
+          "contains": "a finished text offers the next one with one button and the list with the quiet one; the next opens as a new task (UX-05, LEARN-02)"
         }
       ],
       "gap": "«Курс за темами» since 22.12.2026: 27 units (nine places at A2.2, B1 and B1+), since 25.12.2026 45 units (also A1.3–A2.1 and B2.1), six steps each, a new situation seven days after the last step. Since 23.12.2026 a B1 unit has two grammar sets and a B1+ unit also a set of sentences in two natural voices. The stage is the author's estimate of the materials, not a measured level of the learner; since 25.12.2026 the starting diagnostic suggests a stage and says why (RANGE-01); each unit returns once; no learning effect is measured."

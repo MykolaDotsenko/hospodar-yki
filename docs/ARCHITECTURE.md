@@ -1819,3 +1819,10 @@ The check of a draft reads 1.5 MB of word lists first. That began only after the
 - **After** (`ui/WordsInText.tsx`): under every breakdown of an own text, the words of the dictionary found in it. `wordFinder` reads forms with the word list of the text check, in the same worker. A phrase counts only when its words stand together in one sentence.
 - **In the dictionary:** a word's page shows the learner's own sentences with it; the list has a filter for the words of the recent own texts. Both are derived from the kept history (`freeTexts`), nothing new is stored.
 - **Limits.** 97 % of the dictionary's words are found in their own example sentences; frequent homonyms («voi») are left out, so nothing is ever called unused. The schedule does not move. No learning effect was measured.
+
+## 30.12.2026: the frame of an open exercise, shorter pages (UIO-01, UIO-08, UX-05, COG-07, LEARN-02; [research/ux №27](../research/ux/27-exercise-frame-and-shorter-pages-2026-12.md))
+
+- **Frame.** `ui/taskOpen.ts` sets `data-task="open"` on the root while an exercise is open (`useSubScreen` keys that name a list or a choice do not count); below 640 px the styles then hide the brand row and the section menu, and the way up stays. The exam never sets it.
+- **Foot and end.** `ui/DraftBar.tsx` is the one foot of an unfinished task, `ui/TaskEnd.tsx` the one end: the next exercise of the same kind is the main button.
+- **Learning page.** Every row stands once; «Граматика» leads to its own page, whose button opens the next rule. `playToday` (`content/gameNames.ts`) is the only choice of the game of the day, for the learning page and «Ігри». The base check and the starting diagnostic are opened from «Мій прогрес».
+- **Limits.** No learner study; no study was found that measured learning with a hidden menu.
