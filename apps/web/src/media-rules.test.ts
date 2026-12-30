@@ -78,6 +78,8 @@ const TASK_PLAYERS: { file: string; contexts: MediaContext[]; e2e: string; count
   { file: "screens/DiagnosticScreen.tsx", contexts: ["learn-task", "learn-after"], e2e: `${E2E} diagnostic listening` },
   // RANGE-01: the second step of «Звідки почати курс»: at the usual speed until its answers, then beside its text
   { file: "screens/StartCheckScreen.tsx", contexts: ["learn-task", "learn-after"], e2e: `${E2E} starting step by ear` },
+  // DEC-09: a recording of «Перевірка прогресу»: at the usual speed until its answers, then beside its text
+  { file: "screens/ProgressCheckScreen.tsx", contexts: ["learn-task", "learn-after"], e2e: `${E2E} progress check` },
   { file: "screens/PictureMissionScreen.tsx", contexts: ["learn-task", "learn-after"], e2e: `${E2E} voice mission` },
   // two exam players: the native one (unlimited plays, pause/seek allowed) and the counted one with no controls; after the
   // finish, a partner's line of a conversation again

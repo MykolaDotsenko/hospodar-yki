@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page, openList, openTile } from "./fixtures";
+import { openProgressDetails, expect, test, type Page, openList, openTile } from "./fixtures";
 import { DIAGNOSTIC_LISTENING_KEYS, throughDiagnosticListening, throughSecondListen } from "./helpers";
 
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
@@ -53,7 +53,7 @@ test("UX-06 diagnostic: reading keys only after answers; writing/speaking ungrad
   await page.locator("[data-next=writing_points]").click();                                          // a next step opens its screen
   await expect(page).toHaveTitle(/^Письмо/);
   await page.goto("./");
-  await page.getByRole("button", { name: "Мій прогрес" }).click();
+  await openProgressDetails(page);
   await expect(page.getByTestId("skill-totals").locator("> li").filter({ has: page.locator("strong", { hasText: /^Письмо$/ }) })).toContainText("1 без оцінки");
   await expect(page.getByTestId("skill-totals").locator("> li").filter({ has: page.locator("strong", { hasText: /^Говоріння$/ }) })).toContainText("1 без оцінки");
 });
@@ -145,7 +145,7 @@ test("PER-01 diagnostic listening: the recording answered here is «уже пр�
   await page.getByRole("button", { name: "Зберегти результат" }).click();
   await expect(page.getByText(/Це повторення: відповіді збережено без балу/)).toBeVisible();
   await page.goto("./");
-  await page.getByRole("button", { name: "Мій прогрес" }).click();
+  await openProgressDetails(page);
   await expect(page.getByTestId("skill-totals").locator("> li").filter({ has: page.locator("strong", { hasText: /^Аудіювання$/ }) }))
     .toContainText("4 з 4 перевірених відповідей правильні");                          // the repeat adds no first answer
   await expect(page.getByTestId("check-line-listening")).toContainText("Початкова діагностика");
@@ -175,7 +175,7 @@ test("PER-01 diagnostic listening: a recording this browser cannot play is said 
   await expect(lines.nth(1)).toHaveText("Аудіювання: пропущено — запис не відтворився на цьому пристрої.");
   await expect(page.locator("[data-next=listening_missions] small")).toHaveText("у цьому проході не перевірялося — почни з першого запису в місіях.");
   await page.goto("./");
-  await page.getByRole("button", { name: "Мій прогрес" }).click();
+  await openProgressDetails(page);
   await expect(page.getByTestId("check-line-listening")).toHaveText(/^Перевірки на нових завданнях — через 7, 14 і 30 днів/);
   await expect(page.getByTestId("skill-totals").locator("> li").filter({ has: page.locator("strong", { hasText: /^Аудіювання$/ }) })).not.toContainText("правильні");
 });

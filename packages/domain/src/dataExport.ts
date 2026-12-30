@@ -10,12 +10,13 @@
  */
 import type { LearnerState } from "./learner.ts";
 import type { OwnWord } from "./ownWords.ts";
+import type { ProgressLog } from "./progressLevel.ts";
 
 export const DATA_EXPORT_FORMAT = "hospodar-yki-web-export";
 export const DATA_EXPORT_VERSION = 1;
 
 export interface DataExportInput {
-  learn: { state: LearnerState; revision: number; imports: unknown[]; /** «Мій словник» (ownWords.ts), without own pictures. */ words?: OwnWord[] };
+  learn: { state: LearnerState; revision: number; imports: unknown[]; /** «Мій словник» (ownWords.ts), without own pictures. */ words?: OwnWord[]; /** The days and first results behind «Мій прогрес» (progressLevel.ts). */ progress?: ProgressLog };
   exam: { current: unknown | null; history: unknown[] };
   exportedAt: Date;
   contentVersion?: string;
@@ -30,7 +31,7 @@ export interface DataExport {
   format: typeof DATA_EXPORT_FORMAT; version: typeof DATA_EXPORT_VERSION; exportedAt: string; contentVersion: string;
   notice_uk: string;
   counts: DataExportCounts;
-  learn: { revision: number; state: LearnerState; importReceipts: unknown[]; words?: OwnWord[] };
+  learn: { revision: number; state: LearnerState; importReceipts: unknown[]; words?: OwnWord[]; progress?: ProgressLog };
   exam: { current: unknown | null; history: unknown[] };
 }
 
@@ -51,7 +52,7 @@ export function buildDataExport(input: DataExportInput): DataExport {
     format: DATA_EXPORT_FORMAT, version: DATA_EXPORT_VERSION, exportedAt: input.exportedAt.toISOString(),
     contentVersion: input.contentVersion ?? "unversioned", notice_uk: NOTICE_UK,
     counts: countsOf(input.learn, input.exam),
-    learn: { revision: input.learn.revision, state: input.learn.state, importReceipts: [...input.learn.imports], ...(input.learn.words ? { words: [...input.learn.words] } : {}) },
+    learn: { revision: input.learn.revision, state: input.learn.state, importReceipts: [...input.learn.imports], ...(input.learn.words ? { words: [...input.learn.words] } : {}), ...(input.learn.progress ? { progress: input.learn.progress } : {}) },
     exam: { current: input.exam.current, history: [...input.exam.history] },
   };
 }

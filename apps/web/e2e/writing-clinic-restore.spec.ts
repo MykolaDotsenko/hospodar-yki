@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page, goOn, openList, openTile } from "./fixtures";
+import { openProgressDetails, expect, test, type Page, goOn, openList, openTile } from "./fixtures";
 
 const DRAFT = "Hei! Kylpyhuoneen seinässä on tumma läikkä. Voitteko tulla katsomaan?";
 const TRANSFER = "Hei! Keittiön ikkunasta vetää kylmää. Sopiiko huolto tiistaina tai torstaina?";
@@ -78,7 +78,7 @@ test("LEARN Writing Clinic: spot/model/rewrite/transfer checkpoints preserve bou
   await openClinic(page);
   await expect(page.getByRole("heading", { level: 1, name: /^Письмо/ })).toBeVisible();
   await page.locator("header .brand").click();
-  await page.getByRole("button", { name: "Мій прогрес" }).click();
+  await openProgressDetails(page);
   await expect(page.getByTestId("skill-totals").locator("> li").filter({ has: page.locator("strong", { hasText: /^Письмо$/ }) })).toContainText("3 без оцінки");
 });
 

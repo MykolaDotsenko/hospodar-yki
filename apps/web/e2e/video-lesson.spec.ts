@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page, openTile } from "./fixtures";
+import { openProgressDetails, expect, test, type Page, openTile } from "./fixtures";
 import { answerLessonQuestions, finishClaesLesson, openVideoLesson } from "./helpers.ts";
 
 /** Real speakers on video as listening lessons (CURATED-10, A11Y-03, UIO-02): own answers first, captions as help or afterwards. */
@@ -39,7 +39,7 @@ test("video lesson (A11Y-03, CURATED-10): a real speaker, own answers without ca
   await expect(turn.locator("[lang=fi]").first()).toContainText("Esittele itsesi");
   expect(await serious(page)).toEqual([]);
   await page.goto("./");
-  await page.getByRole("button", { name: "Мій прогрес" }).click();
+  await openProgressDetails(page);
   await expect(page.getByTestId("skill-totals").locator("> li", { hasText: "Аудіювання" })).toContainText("з 5 перевірених відповідей правильні; 0 без оцінки");
 });
 

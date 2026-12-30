@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page, openList, openTile } from "./fixtures";
+import { openProgressDetails, expect, test, type Page, openList, openTile } from "./fixtures";
 import { DIAGNOSTIC_LISTENING_KEYS, throughDiagnosticListening, throughSecondListen } from "./helpers";
 
 const T0 = new Date("2026-11-03T09:00:00+02:00");
@@ -74,7 +74,7 @@ test("GL-03 reading: day-7 check on a withheld text; first answers frozen; keys 
   await page.getByRole("button", { name: "Пройти" }).click();
   await expect(page.locator(".skill-lines li", { hasText: "Читання" })).toContainText("Виконано: день 7");
   await page.goto("./");
-  await page.getByRole("button", { name: "Мій прогрес" }).click();
+  await openProgressDetails(page);
   await expect(page.getByTestId("check-line-reading")).toContainText("День 7, нове завдання (10.11.2026): 2 з 3 перших відповідей правильні");
 });
 
@@ -218,7 +218,7 @@ test("LE-01 after a delayed listening check showed its keys, the same recording 
   await expect(page.getByText(/Перенесено й перевірено/)).toBeVisible();
   const line = async () => {
     await page.goto("./");
-    await page.getByRole("button", { name: "Мій прогрес" }).click();
+    await openProgressDetails(page);
     return (await page.getByTestId("skill-totals").locator("> li", { hasText: "Аудіювання" }).first().innerText()).match(/(\d+) з (\d+) перевірених відповідей правильні/)?.slice(1);
   };
   const before = await line();
@@ -260,7 +260,7 @@ test("unseen-diagnostics: per-skill line in progress — the start and each new-
   const [k1, k2, , k4] = DIAGNOSTIC_LISTENING_KEYS;
   await throughDiagnosticListening(page, [k1, k2, "Hän seurasi karttaa puhelimesta", k4]);                  // one wrong on purpose
   await page.goto("./");
-  await page.getByRole("button", { name: "Мій прогрес" }).click();
+  await openProgressDetails(page);
   const reading = page.getByTestId("check-line-reading");
   await expect(reading).toContainText("Початкова діагностика (03.11.2026): 1 з 2 перших відповідей правильні");
   await expect(reading).toContainText("День 7, нове завдання: ще попереду — відкриється 10.11.2026");   // a day to plan for
@@ -286,7 +286,7 @@ test("unseen-diagnostics: per-skill line in progress — the start and each new-
   await page.getByRole("button", { name: "Відповісти" }).click();
   await expect(page.getByText("Перевірку збережено на цьому пристрої.")).toBeVisible();
   await page.goto("./");
-  await page.getByRole("button", { name: "Мій прогрес" }).click();
+  await openProgressDetails(page);
   await expect(reading).toContainText("Початкова діагностика (03.11.2026): 1 з 2 перших відповідей правильні");   // the start point is untouched
   await expect(reading).toContainText("День 7, нове завдання (10.11.2026): 2 з 3 перших відповідей правильні");
   await expect(reading).toContainText("День 14, нове завдання: ще попереду — відкриється 17.11.2026");

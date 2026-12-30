@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page, goOn, openList, openTile } from "./fixtures";
+import { openProgressDetails, expect, test, type Page, goOn, openList, openTile } from "./fixtures";
 
 const FIRST_TEXT = "He tutustuvat toisiinsa.";
 const TRANSFER = "Hei! Haluaisin tulla kielikahvilaan keskiviikkona, koska haluan puhua enemmän.";
@@ -59,7 +59,7 @@ test("Reading: save first answer and editorial phase checkpoints; reload cannot 
   await openReading(page);
   await expect(page.getByRole("heading", { level: 1, name: /^Читання/ })).toBeVisible();
   await page.locator("header .brand").click();
-  await page.getByRole("button", { name: "Мій прогрес" }).click();
+  await openProgressDetails(page);
   await expect(page.getByTestId("skill-totals").locator("> li").filter({ has: page.locator("strong", { hasText: /^Читання$/ }) })).toContainText("1 з 2 перевірених відповідей правильні; 1 без оцінки");
 });
 

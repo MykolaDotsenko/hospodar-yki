@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page, openTile } from "./fixtures";
+import { openProgressDetails, expect, test, type Page, openTile } from "./fixtures";
 import { brokenWords, allQuests, throughSecondListen } from "./helpers.ts";
 
 /** yki-constructive-alignment: the 9 YKI themes × 4 skills map, counts only; listening lessons now live in their places. */
@@ -8,7 +8,7 @@ const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags([
 const map = (page: Page) => page.locator(".yki-map");
 async function openProgress(page: Page) {
   await page.goto("./");
-  await page.getByRole("button", { name: "Мій прогрес" }).click();
+  await openProgressDetails(page);
   await expect(page.getByRole("heading", { name: "Карта підготовки: 9 тем YKI × 4 навички" })).toBeVisible();
 }
 

@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { readFileSync } from "node:fs";
-import { expect, openLearnPage, openList, openTile, test, type Page } from "./fixtures";
+import { openProgressDetails, expect, openLearnPage, openList, openTile, test, type Page } from "./fixtures";
 
 /**
  * «Які тексти даються важче» (E03-G02, UX-05): every task says its genre and level, the purpose of a text waits for the
@@ -27,7 +27,7 @@ async function withProgress(page: Page, diagnostics: object[]) {
   await expect(page.getByText(/Перенесено й перевірено/)).toBeVisible();
   await page.getByRole("button", { name: "На головну" }).click();
 }
-const openProgress = (page: Page) => page.getByRole("button", { name: /Мій прогрес/ }).first().click();
+const openProgress = openProgressDetails;
 
 test("progress names the kind of text that goes worse, in counts, and opens a task of that kind; its purpose is not told before the answers (E03-G02, UX-05)", async ({ page }) => {
   const opinions = ofGenre("opinion").slice(0, 6), notices = ofGenre("notice").slice(0, 6);

@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page, openList, openTile, goOn } from "./fixtures";
+import { openProgressDetails, expect, test, type Page, openList, openTile, goOn } from "./fixtures";
 
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
   .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => v.id);
@@ -60,7 +60,7 @@ test("IV-REQ-07 writing clinic: own draft first → spot issues → model after 
   await expect(page.locator(".diff ins")).toHaveText("Olen kotona arkisin kello 17 jälkeen.");
   expect(await serious(page)).toEqual([]);
   await page.goto("./");
-  await page.getByRole("button", { name: "Мій прогрес" }).click();
+  await openProgressDetails(page);
   await expect(page.getByTestId("skill-totals").locator("> li").filter({ has: page.locator("strong", { hasText: /^Письмо$/ }) })).toContainText("3 без оцінки");
 });
 
@@ -133,7 +133,7 @@ test("graduated task sequencing in the writing clinic: after the task is saved, 
   await page.getByRole("button", { name: "Досить на сьогодні" }).click();
   await expect(page.getByTestId("stepup-done")).toContainText("Ускладнень пройдено: 1 з 3");
   await page.goto("./");
-  await page.getByRole("button", { name: "Мій прогрес" }).click();
+  await openProgressDetails(page);
   await expect(page.getByTestId("skill-totals").locator("> li").filter({ has: page.locator("strong", { hasText: /^Письмо$/ }) })).toContainText("4 без оцінки");
 });
 

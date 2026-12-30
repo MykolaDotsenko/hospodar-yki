@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page, openTile } from "./fixtures";
+import { openProgressDetails, expect, test, type Page, openTile } from "./fixtures";
 import { readFileSync } from "node:fs";
 
 const FIRST = "Tässä on tori ja monia ihmisiä. He ostavat ruokaa.";
@@ -57,7 +57,7 @@ test("Picture v8: independent first text/phase, support and unguided transfer su
   await page.reload(); await open(page);
   await expect(page.getByRole("heading", { name: "Фото-місії" })).toBeVisible();
   await page.getByRole("button", { name: "На головну" }).click();
-  await page.getByRole("button", { name: "Мій прогрес" }).click();
+  await openProgressDetails(page);
   await expect(page.getByTestId("skill-totals").locator("> li").filter({ has: page.locator("strong", { hasText: /^Письмо$/ }) })).toContainText("2 без оцінки");
 });
 

@@ -13,6 +13,7 @@ import { clearScenarioChecks, hasScenarioChecks } from "../storage/scenarioCheck
 import { clearStudyPlan, hasStudyPlan } from "../storage/studyPlan.ts";
 import { clearVideoExposure, hasVideoExposure } from "../storage/videoExposure.ts";
 import { clearCoreWords, hasCoreWords } from "../storage/coreWords.ts";
+import { clearProgressLog, hasProgressLog, readProgressLog, updateProgressLog } from "../storage/progressLog.ts";
 import { clearGoals, hasGoals } from "../storage/goals.ts";
 import { clearResearch, hasResearchData } from "../storage/research.ts";
 import { ResearchPanel } from "./ResearchPanel.tsx";
@@ -101,7 +102,7 @@ export function DataScreen({ repository, examRepository, voiceStore, wordStore, 
     setExported(null);
     try {
       const { words, unreadableWords, learn, imports, current, history } = await collect();
-      const text = serialiseDataExport(buildDataExport({ learn: { ...learn, imports, ...(words.length ? { words } : {}) }, exam: { current, history }, exportedAt: new Date(), contentVersion: examContentVersion }));
+      const text = serialiseDataExport(buildDataExport({ learn: { ...learn, imports, ...(words.length ? { words } : {}), ...(hasProgressLog() ? { progress: readProgressLog() } : {}) }, exam: { current, history }, exportedAt: new Date(), contentVersion: examContentVersion }));
       const check = verifyDataExport(text);
       if (!check.ok) { setExported({ error: check.reason }); return; }              // fail closed: no unverifiable file
       const url = URL.createObjectURL(new Blob([text], { type: "application/json;charset=utf-8" }));
@@ -123,7 +124,7 @@ export function DataScreen({ repository, examRepository, voiceStore, wordStore, 
         // erased snapshot even if a clear is refused (that error is then shown).
         // Each store is cleared on its own, research first (privacy), so one refused clear never leaves the others behind.
         const failed = ([["research", clearResearch], ["deeds", clearDeeds], ["scenario", clearScenarioChecks], ["plan", clearStudyPlan],
-          ["goals", clearGoals], ["core words", clearCoreWords], ["drafts", clearPracticeDrafts]] as const).flatMap(([name, clear]) => { try { clear(); return []; } catch { return [name as string]; } });
+          ["goals", clearGoals], ["core words", clearCoreWords], ["progress log", clearProgressLog], ["drafts", clearPracticeDrafts]] as const).flatMap(([name, clear]) => { try { clear(); return []; } catch { return [name as string]; } });
         try { await wordStore.eraseAll(); } catch { failed.push("words"); }
         await onWords();
         onErased(next);
@@ -160,6 +161,8 @@ export function DataScreen({ repository, examRepository, voiceStore, wordStore, 
       let next: Snap;
       try { next = await repository.restoreWebLearn(restoreCheck.state, restoreCheck.imports, snapshot.revision); }
       catch (e) { for (const w of restoreCheck.words) await wordStore.remove(w.id, 1); throw e; }
+      // Derived data: when the browser refuses it, «Мій прогрес» is built again from the answers themselves.
+      try { updateProgressLog(() => restoreCheck.progress); } catch { /* the progress itself is restored */ }
       await onWords();
       onErased(next);                            // update the same root LEARN snapshot
       setRestoreConfirmed(false);
@@ -276,7 +279,7 @@ export function DataScreen({ repository, examRepository, voiceStore, wordStore, 
       <p>Навчання й симуляції іспиту видаляються окремо. Видалення навчання охоплює всі незавершені місії, письмо, читання, аудіювання, діалоги, фото-місії, діагностики, практичні картки, майстер-класи, місії із зовнішніми джерелами, твій словник із картинками, позначки «знаю» біля базових слів, твою мету, план «коли …, я …», приватні позначки «зробив(ла) це в житті», твою самоперевірку кроків «Цілої справи» та участь у дослідженні з обліком часу (вони в копію даних не входять). Видалення остаточне: копії на пристрої не лишається. Спершу краще завершити чернетку та завантажити копію.</p>
       <fieldset className="choices-set">
         <legend>Що видалити</legend>
-        <label className="radio"><input type="radio" name="erase" checked={scope === "learn"} disabled={!c || (learnCount === 0 && snapshot.revision === 0 && !hasDeeds() && !hasScenarioChecks() && !hasStudyPlan() && !hasGoals() && !hasCoreWords() && !hasResearchData() && !hasPracticeDrafts())}
+        <label className="radio"><input type="radio" name="erase" checked={scope === "learn"} disabled={!c || (learnCount === 0 && snapshot.revision === 0 && !hasDeeds() && !hasScenarioChecks() && !hasStudyPlan() && !hasGoals() && !hasCoreWords() && !hasProgressLog() && !hasResearchData() && !hasPracticeDrafts())}
           onChange={() => { setScope("learn"); setErase("idle"); }} /> Увесь прогрес навчання{c && learnCount === 0 ? " (порожньо)" : ""}</label>
         <label className="radio"><input type="radio" name="erase" checked={scope === "exam"} disabled={!c || (examCount === 0 && !hasVideoExposure())}
           onChange={() => { setScope("exam"); setErase("idle"); }} /> Усі симуляції іспиту, їхню історію, голосові записи й позначки переглянутих зразків відповідей{c && examCount === 0 && !hasVideoExposure() ? " (порожньо)" : ""}</label>

@@ -152,3 +152,9 @@ export async function ownSettings(page: Page) {
   if (await own.count() && !(await own.evaluate(d => (d as HTMLDetailsElement).open))) await own.locator("summary").first().click();
 }
 export { expect };
+
+/** «Мій прогрес» from the page the learner is on, with the older sections («Докладно») unfolded (DEC-09). */
+export async function openProgressDetails(page: Page) {
+  await page.getByRole("button", { name: /Мій прогрес/ }).first().click();
+  await page.getByTestId("progress-more").locator("summary").first().click();
+}

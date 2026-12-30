@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page, openList, goOn, openTile } from "./fixtures";
+import { openProgressDetails, expect, test, type Page, openList, goOn, openTile } from "./fixtures";
 
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
   .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => v.id);
@@ -51,7 +51,7 @@ test("IV-REQ-07 dialogue: learner replies first as speaker A; script line only a
   await page.getByRole("button", { name: "Зберегти й завершити" }).click();
   await expect(page.getByText(/Збережено на цьому пристрої без оцінки/)).toBeVisible();
   await page.goto("./");
-  await page.getByRole("button", { name: "Мій прогрес" }).click();
+  await openProgressDetails(page);
   await expect(page.getByTestId("skill-totals").locator("> li").filter({ has: page.locator("strong", { hasText: /^Говоріння$/ }) })).toContainText("2 без оцінки");
   await expect(page.getByTestId("skill-totals").locator("> li").filter({ has: page.locator("strong", { hasText: /^Читання$/ }) })).toContainText("2 без оцінки");
 });
@@ -92,7 +92,7 @@ test("graduated task sequencing in a dialogue: after the dialogue is saved, the 
   await page.getByRole("button", { name: "Досить на сьогодні" }).click();
   await expect(page.getByTestId("stepup-done")).toHaveText("Ускладнень пройдено: 1 з 3. Текст збережено без оцінки; перевіряв(ла) ти сам(а). Текст останнього кроку не збережено: «Зберегти крок» не натиснуто.");
   await page.goto("./");
-  await page.getByRole("button", { name: "Мій прогрес" }).click();
+  await openProgressDetails(page);
   await expect(page.getByTestId("skill-totals").locator("> li").filter({ has: page.locator("strong", { hasText: /^Говоріння$/ }) })).toContainText("3 без оцінки");
 });
 
@@ -151,7 +151,7 @@ test("Negotiation: partner asks to clarify → second wording before the script 
   await page.getByRole("button", { name: "Зберегти й завершити" }).click();
   await expect(page.getByText(/повторення іншими словами, твої репліки у своїй ситуації і відповідь на змінену умову/)).toBeVisible();
   await page.goto("./");
-  await page.getByRole("button", { name: "Мій прогрес" }).click();
+  await openProgressDetails(page);
   await expect(page.getByTestId("skill-totals").locator("> li").filter({ has: page.locator("strong", { hasText: /^Говоріння$/ }) })).toContainText("3 без оцінки");
 });
 
@@ -234,7 +234,7 @@ test("interlocutor ladder after a dialogue (pragmatic-speech-acts): the own role
   await expect(compare.locator("dd[lang=fi]")).toHaveCount(3);
   await expect(compare.getByRole("status")).toContainText("Збережено без оцінки: 3 з 3");
   await page.goto("./");
-  await page.getByRole("button", { name: "Мій прогрес" }).click();
+  await openProgressDetails(page);
   await expect(page.getByTestId("skill-totals").locator("> li").filter({ has: page.locator("strong", { hasText: /^Говоріння$/ }) })).toContainText("5 без оцінки");
 });
 
@@ -289,7 +289,7 @@ test("mediation after a dialogue (cefr-mediation-paraphrase): tell a friend who 
   await med.getByRole("button", { name: "Зберегти розповідь" }).click();
   await expect(page.getByTestId("mediation-done")).toContainText("без оцінки");
   await page.goto("./");
-  await page.getByRole("button", { name: "Мій прогрес" }).click();
+  await openProgressDetails(page);
   await expect(page.getByTestId("skill-totals").locator("> li").filter({ has: page.locator("strong", { hasText: /^Читання$/ }) })).toContainText("3 без оцінки");   // 2 dialogue questions + the relay
 });
 

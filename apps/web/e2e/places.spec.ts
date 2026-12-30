@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, openTile, openExam, openLearnPage, openSettings } from "./fixtures";
+import { openProgressDetails, expect, test, openTile, openExam, openLearnPage, openSettings } from "./fixtures";
 import { openLearn, allQuests } from "./helpers.ts";
 
 /** «Моє господарство» — the name made visible, with game elements only where research allows (R08-MOT, GAM-01, UIO-09). */
@@ -72,7 +72,7 @@ test("private real-life deed mark (real-world-interaction, MOT-03 opt-in with re
   await openLearnPage(page);
   await expect(page.locator(".estate-count")).toContainText("Відчинено дверей: 0 з 9 · ключів: 0");   // no door, key or count from a deed
   await page.locator("header .brand").click();
-  await page.getByRole("button", { name: "Мій прогрес" }).click();
+  await openProgressDetails(page);
   await expect(page.locator("main")).not.toContainText("в житті");                   // never part of progress or a level
 
   await page.goto("./");
@@ -178,7 +178,7 @@ test("deed reflection (real-world-interaction): after a real-life mark an option
   await expect(page.getByTestId("deed-last-time")).toContainText("Voisitteko puhua hitaammin?");
   await expect(page.getByTestId("deed-last-time")).toContainText("потренувати цю ситуацію");
   await page.goto("./");
-  await page.getByRole("button", { name: "Мій прогрес" }).click();
+  await openProgressDetails(page);
   await expect(page.locator("main")).not.toContainText("hitaammin");                     // never part of progress
 
   await page.goto("./");

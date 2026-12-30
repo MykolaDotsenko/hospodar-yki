@@ -3,7 +3,7 @@
  * answers are kept (domain taskLabels.ts), and what to open next of one kind. Tasks without a key (an own retelling, a
  * YouTube question) have no such place and are not here.
  */
-import { answeredTexts, courseTaskDone, kindReport, levelBand, LEVEL_BANDS, realPieces, type Genre, type LabelledText, type LearnerState, type TextRecord } from "@hospodar/domain";
+import { answeredTexts, courseTaskDone, kindReport, levelBand, LEVEL_BANDS, realPieces, type Genre, type LabelledText, type LearnerState, type LevelBand, type TextRecord } from "@hospodar/domain";
 import inference from "../../../../learning/exercises/b1/high-yield/reading-inference-bank.json";
 import { baseline } from "./diagnostic.ts";
 import { briefSets } from "./briefs.ts";
@@ -44,14 +44,20 @@ const records: readonly (readonly [string, TextRecord])[] = [
 export const labelledTexts: readonly LabelledText[] = records.flatMap(([id, record]) => { const label = labelOf(id); return label ? [{ id, label, record }] : []; });
 
 export const kindsOf = (state: LearnerState, skill: "reading" | "listening") => kindReport(labelledTexts, state, skill);
-/** Tasks of one kind not done yet, nearest first to the difficulty this learner has met most in that skill. */
-export function nextOfKind(state: LearnerState, skill: "reading" | "listening", genre: Genre, most = 3): CourseTaskInfo[] {
-  const met = [...kindsOf(state, skill).level].sort((a, b) => b.texts - a.texts)[0]?.kind ?? "B1", seen = new Set<string>(), answered = answeredTexts(labelledTexts, state);
-  const far = (t: LabelledText) => Math.abs(LEVEL_BANDS.indexOf(levelBand(t.label.level)) - LEVEL_BANDS.indexOf(met));
-  return labelledTexts.filter(t => t.label.skill === skill && t.label.genre === genre && !answered.has(t.id)).sort((a, b) => far(a) - far(b)).flatMap(t => {
+/** Tasks not answered yet that `wanted` lets through, nearest first to one difficulty; each task once. */
+function nextTasks(state: LearnerState, skill: "reading" | "listening", band: LevelBand, wanted: (t: LabelledText) => boolean, most: number): CourseTaskInfo[] {
+  const seen = new Set<string>(), answered = answeredTexts(labelledTexts, state);
+  const far = (t: LabelledText) => Math.abs(LEVEL_BANDS.indexOf(levelBand(t.label.level)) - LEVEL_BANDS.indexOf(band));
+  return labelledTexts.filter(t => t.label.skill === skill && wanted(t) && !answered.has(t.id)).sort((a, b) => far(a) - far(b)).flatMap(t => {
     const r = t.record, id = r.from === "questions" ? t.id : r.from === "packs" ? r.set.id : r.set;
     const task = seen.has(id) ? null : taskById(id);
     seen.add(id);
     return task && task.skill === skill && !courseTaskDone(task, state).done ? [task] : [];
   }).slice(0, most);
 }
+/** Tasks of one kind not done yet, nearest first to the difficulty this learner has met most in that skill. */
+export const nextOfKind = (state: LearnerState, skill: "reading" | "listening", genre: Genre, most = 3): CourseTaskInfo[] =>
+  nextTasks(state, skill, [...kindsOf(state, skill).level].sort((a, b) => b.texts - a.texts)[0]?.kind ?? "B1", t => t.label.genre === genre, most);
+/** Tasks of exactly one difficulty not done yet («Мій прогрес»: what tells most next). */
+export const nextOfLevel = (state: LearnerState, skill: "reading" | "listening", band: LevelBand, most = 1): CourseTaskInfo[] =>
+  nextTasks(state, skill, band, t => levelBand(t.label.level) === band, most);

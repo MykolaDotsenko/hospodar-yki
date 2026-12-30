@@ -1422,3 +1422,34 @@ h1:has(+ .task-kind) { margin-bottom: var(--space-xs); }
   .topbar-inner:not(.about-top) .brand small { display: none; }   /* the motto is on the first page; here the task needs the room */
   .brand-mark { width: 38px; height: 38px; }
 }
+
+/* «Мій прогрес» (DEC-09): the level as four steps, the count as bars, the weeks as columns. Every number is also in words. */
+.levels { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: var(--space-lg); }
+.levels > li { border-top: 2px solid var(--stroke); padding-top: var(--space-sm); }
+.levels h2, .levels h3 { display: flex; align-items: flex-start; gap: 8px; margin: 0; font-size: 1.15rem; }
+.levels p { margin: var(--space-xs) 0 0; }
+.levels .choice { margin-top: var(--space-sm); }
+.levels .icon { flex: none; margin-top: .15em; }
+:is(.levels, .done-bars) > li :is(.icon, .ladder, .done-bar) { color: var(--ink); }
+:is(.levels, .done-bars) > [data-accent="reading"] :is(.icon, .ladder, .done-bar) { color: var(--skill-reading); }
+:is(.levels, .done-bars) > [data-accent="listening"] :is(.icon, .ladder, .done-bar) { color: var(--skill-listening); }
+.done-bars > [data-accent="writing"] .done-bar { color: var(--skill-writing); }
+.done-bars > [data-accent="speaking"] .done-bar { color: var(--skill-speaking); }
+.ladder { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; margin: var(--space-sm) 0; }
+.ladder > span { border-top: 10px solid var(--route-track); padding-top: 2px; }
+.ladder > span[data-held] { border-top-color: currentColor; }
+.ladder > span[data-next] { border-top-style: dotted; border-top-color: currentColor; }
+.ladder small { color: var(--muted); font-size: .85rem; }
+.ladder > span[data-held] small { color: var(--ink); font-weight: 700; }
+.done-bars { list-style: none; padding: 0; margin: var(--space-sm) 0 0; display: grid; gap: var(--space-sm); }
+.done-bars > li { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; }
+.done-count { color: var(--muted); }
+.done-bar { grid-column: 1 / -1; height: 8px; background: var(--route-track); }
+.done-bar > span { display: block; height: 100%; background: currentColor; }
+.week-bars { list-style: none; padding: 0; margin: var(--space-sm) 0 0; display: flex; gap: var(--space-sm); max-width: 28rem; }
+.week-bars > li { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-height: 112px; }
+.week-bar { width: min(100%, 28px); background: var(--forest); }
+.week-bars small { color: var(--muted); }
+.board-wait { min-height: 60vh; }
+.prep > .more-tile { height: auto; margin-top: var(--space-sm); }
+@media (forced-colors: active) { .ladder > span { border-top-color: GrayText; } .ladder > span[data-held], .ladder > span[data-next] { border-top-color: CanvasText; } .done-bar { border: 1px solid CanvasText; } .done-bar > span, .week-bar { background: CanvasText; forced-color-adjust: none; } }

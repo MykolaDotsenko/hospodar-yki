@@ -13,7 +13,7 @@ import { type BriefMode, briefOutcomes } from "./briefs.ts";
 import { fastOutcomes } from "./fastSpeech.ts";
 import type { ExamItem } from "./exam.ts";
 import type { AttemptDetail } from "./examAudio.ts";
-import { knownTaskIds, type LearnerState, type Skill } from "./learner.ts";
+import { knownTaskIds, localDate, type LearnerState, type LocalDate, type Skill } from "./learner.ts";
 import { twiceOutcomes } from "./listenTwice.ts";
 import { matterOutcomes } from "./matters.ts";
 import { packParts, type PackMode, type PackSet } from "./severalTexts.ts";
@@ -133,6 +133,21 @@ const share = (k: Pick<KindCount, "right" | "of">) => k.right / k.of;
 /** The first known run of each text, for the texts that have one. */
 export const firstScores = (texts: readonly LabelledText[], state: Pick<History, "attempts">, answers: ReadonlyMap<string, boolean>): { right: number; of: number }[] =>
   texts.flatMap(t => runsOf(t.record, state, answers).slice(0, 1));
+/**
+ * The first known run of every text with its day: of its last first answer, or of the set it belongs to; "" when the day
+ * left the recent history with the answer (progressLevel.ts keeps both from then on).
+ */
+export function firstRuns(texts: readonly LabelledText[], state: History): Map<string, Part & { day: LocalDate | "" }> {
+  const answers = keyedFirstAnswers(state), when = new Map<string, string>(), sets = new Map<string, string>();
+  for (const d of state.diagnostics ?? []) if (!when.has(d.taskId)) when.set(d.taskId, d.completedAt);
+  for (const a of state.attempts) if (!sets.has(a.taskId)) sets.set(a.taskId, a.completedAt);
+  const dayOf = (r: TextRecord): LocalDate | "" => {
+    const at = r.from === "questions" ? r.ids.flatMap(id => DAYS.flatMap(d => answers.has(d + id) ? when.get(d + id) ?? [] : [])).sort().at(-1)
+      : sets.get(typeof r.set === "string" ? r.set : r.set.id);
+    return at ? localDate(new Date(at)) : "";
+  };
+  return new Map(texts.flatMap(t => { const run = runsOf(t.record, state, answers)[0]; return run ? [[t.id, { ...run, day: dayOf(t.record) }] as const] : []; }));
+}
 /** Texts with a first answer already behind them: nothing new to answer there. */
 export function answeredTexts(texts: readonly LabelledText[], state: History): Set<string> {
   const answers = keyedFirstAnswers(state);

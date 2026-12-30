@@ -130,3 +130,4 @@ export * from "./crossword.ts";
 export * from "./wordField.ts";
 export * from "./gameFaces.ts";
 export * from "./gameCafe.ts";
+export * from "./progressLevel.ts";

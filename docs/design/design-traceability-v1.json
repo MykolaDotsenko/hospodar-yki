@@ -988,7 +988,7 @@
       "evidence": [
         {
           "file": "apps/web/e2e/retention-progress.spec.ts",
-          "contains": "UX-05/UIO-08 progress: separate honest signals, actionable next step, no % or level"
+          "contains": "UX-05/UIO-08 progress: separate honest signals, actionable next step, no %, no level without enough answers"
         },
         {
           "file": "apps/web/e2e/home.spec.ts",
@@ -1069,6 +1069,14 @@
         {
           "file": "apps/web/e2e/learn-page.spec.ts",
           "contains": "Back from a task never opens it again: the page of the skill offers the unfinished task first and keeps every other exercise open (COG-11, UIO-08, LEARN-02)"
+        },
+        {
+          "file": "apps/web/e2e/progress-level.spec.ts",
+          "contains": "the level says which texts hold now, on how many answers it rests and what changed in a month; the count of finished tasks stands apart (DEC-09, UX-05, QL-09, R6-10)"
+        },
+        {
+          "file": "apps/web/e2e/progress-level.spec.ts",
+          "contains": "a new learner sees an honest beginning: no level, nothing counted, and a first check to take (DEC-09, R6-08)"
         }
       ]
     },
@@ -1212,7 +1220,7 @@
       "evidence": [
         {
           "file": "apps/web/e2e/retention-progress.spec.ts",
-          "contains": "UX-05/UIO-08 progress: separate honest signals, actionable next step, no % or level"
+          "contains": "UX-05/UIO-08 progress: separate honest signals, actionable next step, no %, no level without enough answers"
         },
         {
           "file": "apps/web/e2e/exam-prep.spec.ts",
@@ -1237,6 +1245,10 @@
         {
           "file": "apps/web/e2e/learn-page.spec.ts",
           "contains": "one step up is always in the same place: a list returns to its skill, a skill to the learning page, Back does the same and finds the row again; at the top of a section there is nothing above (UX-05, UIO-08)"
+        },
+        {
+          "file": "apps/web/e2e/progress-level.spec.ts",
+          "contains": "the level says which texts hold now, on how many answers it rests and what changed in a month; the count of finished tasks stands apart (DEC-09, UX-05, QL-09, R6-10)"
         }
       ]
     },
@@ -1887,11 +1899,15 @@
       "evidence": [
         {
           "file": "apps/web/e2e/retention-progress.spec.ts",
-          "contains": "UX-05/UIO-08 progress: separate honest signals, actionable next step, no % or level"
+          "contains": "UX-05/UIO-08 progress: separate honest signals, actionable next step, no %, no level without enough answers"
         },
         {
           "file": "apps/web/e2e/r06-r08.spec.ts",
           "contains": "R06: mission explains why it was chosen and lets the learner pick another"
+        },
+        {
+          "file": "apps/web/e2e/progress-level.spec.ts",
+          "contains": "the level says which texts hold now, on how many answers it rests and what changed in a month; the count of finished tasks stands apart (DEC-09, UX-05, QL-09, R6-10)"
         }
       ]
     },
@@ -2436,7 +2452,7 @@
         },
         {
           "file": "apps/web/e2e/retention-progress.spec.ts",
-          "contains": "UX-05/UIO-08 progress: separate honest signals, actionable next step, no % or level"
+          "contains": "UX-05/UIO-08 progress: separate honest signals, actionable next step, no %, no level without enough answers"
         }
       ]
     },
@@ -3086,7 +3102,7 @@
         },
         {
           "file": "apps/web/e2e/retention-progress.spec.ts",
-          "contains": "UX-05/UIO-08 progress: separate honest signals, actionable next step, no % or level"
+          "contains": "UX-05/UIO-08 progress: separate honest signals, actionable next step, no %, no level without enough answers"
         },
         {
           "file": "apps/web/e2e/places.spec.ts",
@@ -3366,7 +3382,7 @@
         },
         {
           "file": "apps/web/e2e/retention-progress.spec.ts",
-          "contains": "UX-05/UIO-08 progress: separate honest signals, actionable next step, no % or level"
+          "contains": "UX-05/UIO-08 progress: separate honest signals, actionable next step, no %, no level without enough answers"
         }
       ]
     },
@@ -3568,7 +3584,7 @@
       "evidence": [
         {
           "file": "apps/web/e2e/retention-progress.spec.ts",
-          "contains": "UX-05/UIO-08 progress: separate honest signals, actionable next step, no % or level"
+          "contains": "UX-05/UIO-08 progress: separate honest signals, actionable next step, no %, no level without enough answers"
         },
         {
           "file": "apps/web/e2e/mission.spec.ts",
@@ -4288,6 +4304,10 @@
         {
           "file": "apps/web/e2e/yki-prep.spec.ts",
           "contains": "«Цей тиждень»: the learner's own pace counts new work by week, carries nothing over, and the last days offer only what is known (MOT-04)"
+        },
+        {
+          "file": "apps/web/e2e/progress-level.spec.ts",
+          "contains": "a new learner sees an honest beginning: no level, nothing counted, and a first check to take (DEC-09, R6-08)"
         }
       ]
     },
@@ -4327,7 +4347,11 @@
         },
         {
           "file": "apps/web/e2e/retention-progress.spec.ts",
-          "contains": "UX-05/UIO-08 progress: separate honest signals, actionable next step, no % or level"
+          "contains": "UX-05/UIO-08 progress: separate honest signals, actionable next step, no %, no level without enough answers"
+        },
+        {
+          "file": "apps/web/e2e/progress-level.spec.ts",
+          "contains": "the level says which texts hold now, on how many answers it rests and what changed in a month; the count of finished tasks stands apart (DEC-09, UX-05, QL-09, R6-10)"
         }
       ]
     },
@@ -5876,11 +5900,15 @@
       "evidence": [
         {
           "file": "apps/web/e2e/retention-progress.spec.ts",
-          "contains": "UX-05/UIO-08 progress: separate honest signals, actionable next step, no % or level"
+          "contains": "UX-05/UIO-08 progress: separate honest signals, actionable next step, no %, no level without enough answers"
         },
         {
           "file": "apps/web/e2e/import.spec.ts",
           "contains": "a full mission history (120 kept on this device) is named on «Мій прогрес»: the grammar counts are the last 120, older records are not kept"
+        },
+        {
+          "file": "apps/web/e2e/progress-level.spec.ts",
+          "contains": "the level says which texts hold now, on how many answers it rests and what changed in a month; the count of finished tasks stands apart (DEC-09, UX-05, QL-09, R6-10)"
         }
       ]
     },
@@ -6205,7 +6233,7 @@
         },
         {
           "file": "apps/web/e2e/retention-progress.spec.ts",
-          "contains": "UX-05/UIO-08 progress: separate honest signals, actionable next step, no % or level"
+          "contains": "UX-05/UIO-08 progress: separate honest signals, actionable next step, no %, no level without enough answers"
         },
         {
           "file": "apps/web/e2e/places.spec.ts",
@@ -6346,7 +6374,7 @@
       "evidence": [
         {
           "file": "apps/web/e2e/retention-progress.spec.ts",
-          "contains": "UX-05/UIO-08 progress: separate honest signals, actionable next step, no % or level"
+          "contains": "UX-05/UIO-08 progress: separate honest signals, actionable next step, no %, no level without enough answers"
         },
         {
           "file": "apps/web/e2e/research-design.spec.ts",
@@ -6362,7 +6390,7 @@
       "evidence": [
         {
           "file": "apps/web/e2e/retention-progress.spec.ts",
-          "contains": "UX-05/UIO-08 progress: separate honest signals, actionable next step, no % or level"
+          "contains": "UX-05/UIO-08 progress: separate honest signals, actionable next step, no %, no level without enough answers"
         },
         {
           "file": "packages/domain/test/places.test.ts",
@@ -6426,7 +6454,7 @@
         },
         {
           "file": "apps/web/e2e/retention-progress.spec.ts",
-          "contains": "UX-05/UIO-08 progress: separate honest signals, actionable next step, no % or level"
+          "contains": "UX-05/UIO-08 progress: separate honest signals, actionable next step, no %, no level without enough answers"
         },
         {
           "file": "packages/domain/test/places.test.ts",
@@ -6748,7 +6776,7 @@
         },
         {
           "file": "apps/web/e2e/retention-progress.spec.ts",
-          "contains": "UX-05/UIO-08 progress: separate honest signals, actionable next step, no % or level"
+          "contains": "UX-05/UIO-08 progress: separate honest signals, actionable next step, no %, no level without enough answers"
         },
         {
           "file": "app/tests/r08-motivation-core.test.mjs",
@@ -6793,7 +6821,7 @@
       "evidence": [
         {
           "file": "apps/web/e2e/retention-progress.spec.ts",
-          "contains": "UX-05/UIO-08 progress: separate honest signals, actionable next step, no % or level"
+          "contains": "UX-05/UIO-08 progress: separate honest signals, actionable next step, no %, no level without enough answers"
         },
         {
           "file": "apps/web/e2e/retention-progress.spec.ts",
@@ -9381,7 +9409,7 @@
         },
         {
           "file": "apps/web/e2e/retention-progress.spec.ts",
-          "contains": "UX-05/UIO-08 progress: separate honest signals, actionable next step, no % or level"
+          "contains": "UX-05/UIO-08 progress: separate honest signals, actionable next step, no %, no level without enough answers"
         },
         {
           "file": "apps/web/e2e/skill-retention.spec.ts",
@@ -9398,6 +9426,10 @@
         {
           "file": "packages/domain/test/skill-retention.test.ts",
           "contains": "bank from real repo content is valid, withheld from EXAM and from every LEARN pool"
+        },
+        {
+          "file": "apps/web/e2e/progress-level.spec.ts",
+          "contains": "the regular check: new texts and recordings, no key before the last question of each, a reload goes on, and it ends with the level before and now (unseen-diagnostics, LE-01, DEC-09)"
         }
       ]
     },
@@ -10577,7 +10609,11 @@
       "evidence": [
         {
           "file": "apps/web/e2e/retention-progress.spec.ts",
-          "contains": "UX-05/UIO-08 progress: separate honest signals, actionable next step, no % or level"
+          "contains": "UX-05/UIO-08 progress: separate honest signals, actionable next step, no %, no level without enough answers"
+        },
+        {
+          "file": "apps/web/e2e/progress-level.spec.ts",
+          "contains": "the level says which texts hold now, on how many answers it rests and what changed in a month; the count of finished tasks stands apart (DEC-09, UX-05, QL-09, R6-10)"
         }
       ]
     },
@@ -10857,11 +10893,15 @@
       "evidence": [
         {
           "file": "apps/web/e2e/retention-progress.spec.ts",
-          "contains": "UX-05/UIO-08 progress: separate honest signals, actionable next step, no % or level"
+          "contains": "UX-05/UIO-08 progress: separate honest signals, actionable next step, no %, no level without enough answers"
         },
         {
           "file": "apps/web/e2e/listening.spec.ts",
           "contains": "support before answering (transcript) is allowed for accessibility but saved ungraded"
+        },
+        {
+          "file": "apps/web/e2e/progress-level.spec.ts",
+          "contains": "the level says which texts hold now, on how many answers it rests and what changed in a month; the count of finished tasks stands apart (DEC-09, UX-05, QL-09, R6-10)"
         }
       ]
     },
@@ -11448,7 +11488,7 @@
         },
         {
           "file": "apps/web/e2e/retention-progress.spec.ts",
-          "contains": "UX-05/UIO-08 progress: separate honest signals, actionable next step, no % or level"
+          "contains": "UX-05/UIO-08 progress: separate honest signals, actionable next step, no %, no level without enough answers"
         }
       ]
     },
@@ -11859,7 +11899,7 @@
         },
         {
           "file": "apps/web/e2e/retention-progress.spec.ts",
-          "contains": "UX-05/UIO-08 progress: separate honest signals, actionable next step, no % or level"
+          "contains": "UX-05/UIO-08 progress: separate honest signals, actionable next step, no %, no level without enough answers"
         }
       ]
     },
@@ -12183,7 +12223,7 @@
       "evidence": [
         {
           "file": "apps/web/e2e/retention-progress.spec.ts",
-          "contains": "UX-05/UIO-08 progress: separate honest signals, actionable next step, no % or level"
+          "contains": "UX-05/UIO-08 progress: separate honest signals, actionable next step, no %, no level without enough answers"
         },
         {
           "file": "apps/web/e2e/mission.spec.ts",
@@ -16707,6 +16747,29 @@
       "decided": "Підказка після помилки завжди повна, в усіх частинах навчання й підготовки до YKI. Без змін: спершу власна відповідь, ключ після неї, нова ситуація й відкладена перевірка без підказки, у симуляції підказок немає.",
       "decided_on": "2026-12-27",
       "decided_by": "product owner (in chat, 27.12.2026)"
+    },
+    {
+      "id": "DEC-09",
+      "question": "Чи показувати учневі рівень, який постійно оновлюється, і скільки завдань зроблено",
+      "options": [
+        "без рівня: лише лічильники відповідей",
+        "рівень завдань, які вдаються, для читання й аудіювання, окремо від лічильника зробленого, з перевіркою раз на два тижні",
+        "один загальний рівень або відсоток готовності до YKI"
+      ],
+      "recommendation": "другий варіант: рівень лише там, де є ключ, з кількістю відповідей поруч",
+      "status": "DECIDED",
+      "affects": [
+        "UX-05",
+        "UIO-08",
+        "IV-REQ-09",
+        "QL-09",
+        "R6-08",
+        "R6-10",
+        "PER-06"
+      ],
+      "decided": "«Мій прогрес» показує шкалу зробленого, рівень завдань, які вдаються, і зміни за місяцями; раз на два тижні пропонує перевірку на нових завданнях. Рівня письма й говоріння, загального рівня, відсотків і прогнозу YKI немає.",
+      "decided_on": "2026-12-30",
+      "decided_by": "product owner (asked for it in chat, 30.12.2026)"
     }
   ],
   "method_registry": "research/pedagogy/learning-methods-v1.json",
@@ -18100,9 +18163,21 @@
         {
           "file": "apps/web/e2e/whole-sentences.spec.ts",
           "contains": "the ground before YKI: eight new sentences, five words and five by ear without help, every key at the end, what to go back to; nothing is locked and nothing scrolls sideways at 320 px"
+        },
+        {
+          "file": "apps/web/e2e/progress-level.spec.ts",
+          "contains": "the regular check: new texts and recordings, no key before the last question of each, a reload goes on, and it ends with the level before and now (unseen-diagnostics, LE-01, DEC-09)"
+        },
+        {
+          "file": "apps/web/src/content/progress.test.ts",
+          "contains": "every text of a check has its label, its key and choices in Finnish, and none of the simulation or of the 7/14/30-day checks is among them"
+        },
+        {
+          "file": "apps/web/src/content/progress.test.ts",
+          "contains": "the first check is long enough for a level, goes question by question, and the next one takes only what was not met"
         }
       ],
-      "gap": "One starting diagnostic of all four skills (since 19.12.2026 listening too: a recorded LEARN lesson the learner has not met, exposure-checked, first answers frozen and scored, keys and transcript after the last answer; a recording that cannot play may be skipped before the first answer, nothing scored; when every candidate is known the run has no listening part). Its listening answers are the listening start point; a later LEARN replay of that recording is a repeat. The re-checks on NEW items are the 7/14/30 delayed checks per skill (withheld reading texts and theme tasks, listening lessons the learner has not met). Since 22.11.2026 «Мій прогрес» shows per skill a separate line: the starting diagnostic and each day-7/14/30 check as its own point (first-answer counts for scored reading/listening, «з текстом чи повільніше — без оцінки» for supported listening, «збережено без оцінки» for writing/speaking, missed/due/unavailable said honestly), never summed, averaged, turned into a % or a level, with a note that the items' difficulty is not equated. Not yet: a held-out diagnostic bank with equated forms, and re-checks beyond day 30. Saved listening question identities in the diagnostic archive also exclude previously answered lessons after history eviction; old discarded history and pre-save exposure remain unknown. Evicted delayed answers never create a skill start date. History already lost before the new archive cannot be reconstructed. 24.12.2026: a set of three unseen texts tells a lack of time (empty, then right without the clock) from a lack of understanding (wrong without any hurry); it is advice for one set, not a measured ability. 25.12.2026: grammar has checks after 14 and 30 days on 60 withheld sentences, and the listening check has three recordings of its own; one item per skill and day, not equated on learners. 26.12.2026: a short grammar check asks one unseen sentence for each rule of a level and says where to start; one sentence does not prove a rule, and nothing is locked. 26.12.2026: «Чи тримається основа» asks eight new sentences, five words and five words by ear on each of three steps before the YKI preparation, all keys at the end. It names rules and words to go back to; 18 tasks are a small sample, no level is given and nothing is locked."
+      "gap": "One starting diagnostic of all four skills (since 19.12.2026 listening too: a recorded LEARN lesson the learner has not met, exposure-checked, first answers frozen and scored, keys and transcript after the last answer; a recording that cannot play may be skipped before the first answer, nothing scored; when every candidate is known the run has no listening part). Its listening answers are the listening start point; a later LEARN replay of that recording is a repeat. The re-checks on NEW items are the 7/14/30 delayed checks per skill (withheld reading texts and theme tasks, listening lessons the learner has not met). Since 22.11.2026 «Мій прогрес» shows per skill a separate line: the starting diagnostic and each day-7/14/30 check as its own point (first-answer counts for scored reading/listening, «з текстом чи повільніше — без оцінки» for supported listening, «збережено без оцінки» for writing/speaking, missed/due/unavailable said honestly), never summed, averaged, turned into a % or a level, with a note that the items' difficulty is not equated. Not yet: a held-out diagnostic bank with equated forms, and re-checks beyond day 30. Saved listening question identities in the diagnostic archive also exclude previously answered lessons after history eviction; old discarded history and pre-save exposure remain unknown. Evicted delayed answers never create a skill start date. History already lost before the new archive cannot be reconstructed. 24.12.2026: a set of three unseen texts tells a lack of time (empty, then right without the clock) from a lack of understanding (wrong without any hurry); it is advice for one set, not a measured ability. 25.12.2026: grammar has checks after 14 and 30 days on 60 withheld sentences, and the listening check has three recordings of its own; one item per skill and day, not equated on learners. 26.12.2026: a short grammar check asks one unseen sentence for each rule of a level and says where to start; one sentence does not prove a rule, and nothing is locked. 26.12.2026: «Чи тримається основа» asks eight new sentences, five words and five words by ear on each of three steps before the YKI preparation, all keys at the end. It names rules and words to go back to; 18 tasks are a small sample, no level is given and nothing is locked. 30.12.2026: a check every 14 days on LEARN texts and recordings the learner has not met, at the edge of the level of the tasks that hold (DEC-09); the 7/14/30 points above stay separate from it. The difficulty is still the editor's estimate, not equated on learners."
     },
     {
       "id": "writing-revision",
@@ -19642,7 +19717,7 @@
       "evidence": [
         {
           "file": "apps/web/e2e/retention-progress.spec.ts",
-          "contains": "UX-05/UIO-08 progress: separate honest signals, actionable next step, no % or level"
+          "contains": "UX-05/UIO-08 progress: separate honest signals, actionable next step, no %, no level without enough answers"
         }
       ]
     },

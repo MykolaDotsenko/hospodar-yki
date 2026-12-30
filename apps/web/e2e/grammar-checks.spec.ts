@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { readFileSync } from "node:fs";
-import { expect, openList, openTile, test, type Page } from "./fixtures";
+import { openProgressDetails, expect, openList, openTile, test, type Page } from "./fixtures";
 
 const T0 = new Date("2026-11-03T09:00:00+02:00"), DAY14 = new Date("2026-11-17T09:00:00+02:00"), DAY30 = new Date("2026-12-03T09:00:00+02:00");
 type Item = { id: string; family: string; day: number; prompt_fi: string; answer_fi: string; explanation_uk: string };
@@ -65,7 +65,7 @@ test("grammar check on withheld sentences: day 14 brings six new ones, no key be
   await expect(row(page)).toContainText("день 14: 4 з 6 (17.11.2026) · наступна – через 16 днів");
   await expect(row(page).getByRole("button")).toHaveCount(0);                                                   // once only
   await page.reload();
-  await page.getByRole("button", { name: "Мій прогрес" }).click();
+  await openProgressDetails(page);
   await expect(page.getByTestId("form-check-result")).toHaveText("Місцеві відмінки: де? звідки? куди?, день 14: 4 з 6 нових речень правильно з першої спроби");
 
   await page.clock.setFixedTime(DAY30);
