@@ -13,7 +13,7 @@ import { StepUp } from "./StepUp.tsx";
 import { InterlocutorShift } from "./InterlocutorShift.tsx";
 import { MediationStep } from "./MediationStep.tsx";
 import { countUk } from "../ui/formatUk.ts";
-import { debouncedSave } from "../ui/leaveFlush.ts";
+import { debouncedSave, savesSettled } from "../ui/leaveFlush.ts";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 import { OwnTakeRecorder, useTakeUrl } from "../ui/OwnTake.tsx";
 import { DiscardDraft } from "../ui/DiscardDraft.tsx";
@@ -55,7 +55,7 @@ export function DialogueScreen({ repository, snapshot, onSaved, onHome, initialI
   useSubScreen(loaded.kind === "loading" ? null : loaded.blocked ? "blocked" : shownId ? `dialogue:${shownId}` : "list");   // the list returns to the row of the dialogue just left
   useEffect(() => {
     let alive = true;
-    void repository.readDialogueDraft().then(row => {
+    void savesSettled().then(() => repository.readDialogueDraft()).then(row => {
       if (!alive) return;
       const item = dialogues.find(d => d.id === row?.session?.itemId);
       const blocked = row && (!item || !validDialogueDraft({
@@ -225,7 +225,7 @@ function Dialogue({ item, repository, snapshot, initialDraft, onSaved, onExit, o
     const id = generation.current;
     return debouncedSave(() => {      // at the end of the pause, or at once when the learner leaves
       if (id !== generation.current) return;
-      void checkpoint(latest.current, inputRef.current).catch(e => {
+      return checkpoint(latest.current, inputRef.current).catch(e => {
         setStatus("error"); setError("Автозбереження не підтверджене (" + code(e) + "). " + writeFailureAdvice(e));
       });
     });

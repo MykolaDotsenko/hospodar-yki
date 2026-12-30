@@ -23,7 +23,7 @@ import { LineNow } from "../ui/LineNow.tsx";
 import { NextByEar } from "../ui/NextByEar.tsx";
 import { GlossBox, useWordGlosses, WordsScheduled } from "../ui/WordGlosses.tsx";
 import { wordCards } from "../content/words.ts";
-import { debouncedSave } from "../ui/leaveFlush.ts";
+import { debouncedSave, savesSettled } from "../ui/leaveFlush.ts";
 import { DiscardDraft } from "../ui/DiscardDraft.tsx";
 import { useSubScreen } from "../ui/useSubScreen.ts";
 import { OwnSpeechText } from "../ui/OwnSpeechText.tsx";
@@ -66,7 +66,7 @@ export function ListeningScreen({ repository, snapshot, onSaved, onHome, initial
     : shownId ? `lesson:${shownId}` : dicto ? `dicto:${dicto.lesson.id}` : "list");
   useEffect(() => {
     let alive = true;
-    void repository.readListeningDraft().then(row => {
+    void savesSettled().then(() => repository.readListeningDraft()).then(row => {
       if (!alive) return;
       const lesson = listeningLessons.find(l => l.id === row?.session?.lessonId);
       const blocked = row && (!lesson || !validListeningDraft({
@@ -334,7 +334,7 @@ function ListeningMission({ lesson, repository, snapshot, initialDraft, onSaved,
     const id = generation.current;
     return debouncedSave(() => {      // at the end of the pause, or at once when the learner leaves
       if (id !== generation.current) return;
-      void checkpoint(latest.current, inputRef.current).catch(e => {
+      return checkpoint(latest.current, inputRef.current).catch(e => {
         setStatus("error"); setError("Автозбереження не підтверджене (" + code(e) + "). " + writeFailureAdvice(e));
       });
     });

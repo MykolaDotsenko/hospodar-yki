@@ -9,7 +9,7 @@ import { Eyebrow, ThresholdRoute } from "../ui/MissionChrome.tsx";
 import { Icon } from "../ui/icons.tsx";
 import { TrustNote } from "../ui/TrustNote.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
-import { debouncedSave } from "../ui/leaveFlush.ts";
+import { debouncedSave, savesSettled } from "../ui/leaveFlush.ts";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 import { DiscardDraft } from "../ui/DiscardDraft.tsx";
 import { StartReason, startStepLeft, startStepUk } from "../ui/StartReason.tsx";
@@ -69,7 +69,7 @@ export function DiagnosticScreen({ repository, snapshot, onSaved, onHome, onOpen
   const [normalTempo, setNormalTempo] = useState(false);                     // a slower speed was asked for and put back
   useEffect(() => {
     let alive = true;
-    void repository.readDiagnosticDraft().then(row => {
+    void savesSettled().then(() => repository.readDiagnosticDraft()).then(row => {
       if (!alive) return;
       const invalid = row && (!validDiagnosticDraft({
         session: row.session, input: row.input, pick: row.pick, contentFingerprint: row.contentFingerprint,
@@ -118,7 +118,7 @@ export function DiagnosticScreen({ repository, snapshot, onSaved, onHome, onOpen
     const id = generation.current;
     return debouncedSave(() => {      // at the end of the pause, or at once when the learner leaves
       if (id !== generation.current) return;
-      void checkpoint(current.current, textRef.current, pickRef.current).catch(failure);
+      return checkpoint(current.current, textRef.current, pickRef.current).catch(failure);
     });
   }, [loaded.kind, s, text, pick]);
   // A voice clip lives only in this tab: the durable draft keeps the typed plan, or returns to the speaking step.

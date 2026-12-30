@@ -96,7 +96,7 @@ import { SkillPage, type SkillNav } from "./ui/SkillPage.tsx";
 import { useStudyMeter } from "./ui/useStudyMeter.ts";
 import { screenKey, useAppHistory, type Nav } from "./ui/useAppHistory.ts";
 import { scrollBack } from "./ui/scrollBack.ts";
-import { flushOnLeave } from "./ui/leaveFlush.ts";
+import { flushOnLeave, savesSettled } from "./ui/leaveFlush.ts";
 import { onWaitingLine, watchSteps } from "./ui/stepStart.ts";
 import { applyAppearance, applyContrast, applyFont, applyGuide, applyLetters, applyTheme, readAppearance, readContrast, readFont, readGuide, readLetters, readTheme, type Appearance, type Contrast, type FontChoice, type Theme } from "./appearance.ts";
 
@@ -354,7 +354,7 @@ export function App({ repository, examRepository, voiceStore, wordStore, markUrl
     if (view !== "home" && view !== "learn") return;
     let live = true;
     const timer = setTimeout(() => { if (live) setLeftOver(l => l ?? null); }, 800);
-    unfinishedLesson(repository).then(l => { if (live) setLeftOver(l); }, () => { if (live) setLeftOver(null); }).finally(() => clearTimeout(timer));
+    savesSettled().then(() => unfinishedLesson(repository)).then(l => { if (live) setLeftOver(l); }, () => { if (live) setLeftOver(null); }).finally(() => clearTimeout(timer));
     return () => { live = false; clearTimeout(timer); setLeftOver(undefined); };
   }, [view, repository]);
 

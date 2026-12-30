@@ -7,14 +7,19 @@
  * (an edit generation, a step in progress) still decide whether anything is written.
  */
 const waiting = new Set<() => void>();
+/** Saves that have begun and are not confirmed yet: the next screen waits for them before it looks for an unfinished task. */
+const running = new Set<Promise<unknown>>();
 
 /** Run `save` after `delay` ms, or at once if the learner leaves first. Returns the effect cleanup. */
-export function debouncedSave(save: () => void, delay = 650): () => void {
+export function debouncedSave(save: () => void | Promise<unknown>, delay = 650): () => void {
   let done = false;
   const run = () => {
     if (done) return;
     done = true; clearTimeout(timer); waiting.delete(run);
-    save();
+    const going = save();
+    if (!going) return;
+    const kept: Promise<unknown> = going.catch(() => { /* a screen reports its own save failure */ }).finally(() => running.delete(kept));
+    running.add(kept);
   };
   const timer = setTimeout(run, delay);
   waiting.add(run);
@@ -26,6 +31,14 @@ export function flushOnLeave() {
   for (const run of [...waiting]) {
     try { run(); } catch { /* a screen reports its own save failure */ }
   }
+}
+
+/** Resolves when the saves already begun are over (at once if there are none), or after `limit` ms: a stuck save never holds a screen. */
+export async function savesSettled(limit = 1500): Promise<void> {
+  if (running.size === 0) return;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  await Promise.race([Promise.all([...running]), new Promise(done => { timer = setTimeout(done, limit); })]);
+  clearTimeout(timer);
 }
 
 /** Waiting saves (tests). */

@@ -13,7 +13,7 @@ import { MediationStep } from "./MediationStep.tsx";
 import { TrustNote } from "../ui/TrustNote.tsx";
 import { countUk, durationUk } from "../ui/formatUk.ts";
 import { TaskAudio } from "../ui/TaskAudio.tsx";
-import { debouncedSave } from "../ui/leaveFlush.ts";
+import { debouncedSave, savesSettled } from "../ui/leaveFlush.ts";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 import { DiscardDraft } from "../ui/DiscardDraft.tsx";
 import { useSubScreen } from "../ui/useSubScreen.ts";
@@ -49,7 +49,7 @@ export function ReadingScreen({ repository, snapshot, onSaved, onHome, initialId
   useSubScreen(loaded.kind === "loading" ? null : loaded.blocked ? "blocked" : shownId ? `text:${shownId}` : "list");   // the list returns to the row of the text just left
   useEffect(() => {
     let alive = true;
-    void repository.readReadingDraft().then(row => {
+    void savesSettled().then(() => repository.readReadingDraft()).then(row => {
       if (!alive) return;
       const item = readingItems.find(i => i.id === row?.session?.itemId);
       const blocked = row && (!item || !validReadingDraft({
@@ -202,7 +202,7 @@ function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, on
     const id = generation.current;
     return debouncedSave(() => {      // at the end of the pause, or at once when the learner leaves
       if (id !== generation.current) return;
-      void checkpoint(latest.current, inputRef.current).catch(e => {
+      return checkpoint(latest.current, inputRef.current).catch(e => {
         setStatus("error");
         setError("Автозбереження не підтверджене (" + code(e) + "). " + writeFailureAdvice(e));
       });
