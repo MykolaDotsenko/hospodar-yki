@@ -107,7 +107,7 @@ export function ProgressCheckScreen({ repository, snapshot, onSaved, onProgress 
   );
   if (!log.open) { const n = checkedSkills(plan); return (
     <section className="panel" aria-labelledby="check-h">
-      {(status.state === "new" || status.state === "second") && plan.length > 0 && <p className="eyebrow">Частина {status.state === "new" ? 1 : 2} з 2: {SKILL_UK[status.skill].toLowerCase()}</p>}
+      {(status.state === "new" && status.parts === 2 || status.state === "second") && plan.length > 0 && <p className="eyebrow">Частина {status.state === "new" ? 1 : 2} з 2: {SKILL_UK[status.skill].toLowerCase()}</p>}
       <h1 id="check-h" ref={heading} tabIndex={-1}>Перевірка прогресу</h1>
       {plan.length === 0 ? <p>Нових текстів і записів для перевірки не лишилося: ти вже бачив(ла) їх усі. Рівень далі рахується за твоїми новими завданнями.</p> : <>
         <p>{[n.reading > 0 && countUk(n.reading, ["текст", "тексти", "текстів"]), n.listening > 0 && countUk(n.listening, ["запис", "записи", "записів"])].filter(Boolean).join(" і ")}, ≈{checkMinutes(plan)} хв. Усе нове для тебе.</p>

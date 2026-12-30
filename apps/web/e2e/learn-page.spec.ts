@@ -62,6 +62,12 @@ test("one step up is always in the same place: a list returns to its skill, a sk
   await openList(page, "recordings");
   const levels = (await page.getByRole("list", { name: "Аудіозаписи" }).locator("small").allInnerTexts()).map(t => /[ABC]\d\.\d\+?|[ABC]\d\+?/.exec(t)![0]);
   expect(levels).toEqual([...levels].sort());                                          // from the easier to the harder
+  // What voice it is stands in one line above the list and in every row; the rest is one tap away.
+  await expect(page.getByText("Майже всі озвучив синтетичний голос.", { exact: true })).toBeVisible();
+  const more = page.getByTestId("voices-more"), what = more.getByText(/Так, як на YKI, він не звучить/);
+  await expect(what).toBeHidden();
+  await more.locator("summary").click();
+  await expect(what).toBeVisible();
   await page.goBack();
   await expect(page.locator("#skill-title")).toBeVisible();
   await expect(page.getByTestId("nav-recordings")).toBeInViewport();
