@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type MutableRefObject, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type MutableRefObject, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { hearingSeconds, hearingStepAt, hearingSteps, instructionsDuring, pageAt, PART_BEGINS, partRemainingSeconds, partSizeFi, partStarted, playsUsed, RUN_LEAST_WORDS, RUN_ORDER, runPages, runsByItself, speakingWindows,
   voiceEvidenceOf, type ExamInstructions, type ExamItem, type ExamProfile, type ExamRules, type ExamSession, type ExamSkill, type HearingStep, type InstructionPart, type RecordingObservation, type RunPage } from "@hospodar/domain";
@@ -271,8 +271,8 @@ function Hearing({ page, from, session, rules, ready, send, observe, places, slo
   const lead = useRef<number | null>(null), [saying, setSaying] = useState(false);   // the voice is saying what comes next; the step itself has not begun
   const live = useRef({ now, at, until }); live.current = { now, at, until };
   const step: HearingStep | undefined = steps[at];
-  // Leaving the page stops the sound and keeps the place.
-  useEffect(() => () => {
+  // Leaving the page stops the sound and keeps the place: before the player leaves the document, or its place is lost.
+  useLayoutEffect(() => () => {
     const { now, at, until } = live.current, a = audio.current, s = steps[at];
     const saying = lead.current !== null;
     a?.pause(); quiet();

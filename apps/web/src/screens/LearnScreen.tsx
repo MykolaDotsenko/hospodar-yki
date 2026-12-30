@@ -78,7 +78,7 @@ export function LearnScreen({ state, go, start, has, openPlace, guide = false, g
         </section>
       )}
 
-      {courseUnits.length > 0 && <ul className="more-grid">{row({ id: "guide", icon: "guide", label: "Путівник", to: "guide", note: day.guide ? guideLine(day.guide) : "Що вчити за чим: слова, правила, речення й теми однією дорогою" })}</ul>}
+      {courseUnits.length > 0 && <ul className="more-grid">{row({ id: "guide", icon: "guide", label: "Путівник", to: "guide", note: day.guide ? guideLine(day.guide) : "Що вчити за чим, крок за кроком" })}</ul>}
       <Suspense fallback={<PlainRow onOpen={() => go("progress")} />}><ProgressRow state={state} onOpen={() => go("progress")} /></Suspense>
 
       <nav aria-labelledby="route-title">
@@ -130,14 +130,14 @@ export function LearnScreen({ state, go, start, has, openPlace, guide = false, g
           })}
         </ul>
         {courseUnits.length > 0 && <ul className="more-grid">{row({ id: "course", icon: "steps", label: "Курс за темами", to: "course",
-            note: unit && unitDone ? `${day.led ? "Ти тут" : "Курс зупинено"}: ${unitName(unit)} · кроків зроблено: ${unitDone.complete} з ${unitDone.steps.length}` : "Дев'ять тем іспиту від A1.3 до B2.1, усі навички" })}</ul>}
+            note: unit && unitDone ? `${day.led ? "Ти тут" : "Курс зупинено"}: ${unitName(unit)} · кроків зроблено: ${unitDone.complete} з ${unitDone.steps.length}` : "Дев'ять тем іспиту від A1.3 до B2.1" })}</ul>}
       </nav>
 
       <nav aria-labelledby="more-title">
         <h2 id="more-title">Ігри й уроки</h2>
         <ul className="more-grid">
           {gameNames.length > 0 && row({ id: "games", icon: "start", label: "Ігри", due: toldToday, note: play ? `Сьогодні: ${play.label}` : "Знайди людину, кав'ярня, кур'єр, кросворд", to: "games" })}
-          {row({ id: "masterclass", icon: "steps", label: "Майстер-класи", note: "Урок на 25 хвилин: текст, виправлення, своя відповідь", to: "masterclass" })}
+          {row({ id: "masterclass", icon: "steps", label: "Майстер-класи", note: "Урок на 25 хвилин із власною відповіддю", to: "masterclass" })}
         </ul>
       </nav>
     </section>
