@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
-import { advanceLetter, completeLetter, createLetter, discoveryModeNow, discoveryStatus, letterAt, letterDraft, letterLeft, letterOf, letterOutcomes, letterResult, localDate, lookAtPhrase, LETTER_PHRASES, normalizeFinnish,
+import { advanceLetter, completeLetter, createLetter, discoveryModeNow, checkSeen, discoveryStatus, letterAt, letterDraft, letterLeft, letterOf, letterOutcomes, letterResult, localDate, lookAtPhrase, LETTER_PHRASES, normalizeFinnish,
   phraseAt, phraseSide, phrasesIn, recallOrder, restoreLetterDraft, sortOrder,
   type LearnerState, type LetterEvent, type LetterInput, type LetterMode, type LetterPhraseSet, type LetterResult, type LetterSession, type LetterSide } from "@hospodar/domain";
 import { letterSets } from "../content/letterPhrases.ts";
@@ -16,6 +16,7 @@ import type { R08Saving } from "./R08MissionScreen.tsx";
 import { cap, OwnText, wordsIn } from "./taskRun.tsx";
 import { startStep } from "../ui/stepStart.ts";
 import { TaskKind } from "../ui/TaskKind.tsx";
+import { AfterCheck, AgainNote, againUk } from "../ui/checkAgain.tsx";
 import { rowLabel } from "../content/taskLabels.ts";
 
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
@@ -85,6 +86,7 @@ export function LetterPhraseScreen({ onHome, initialId, back, ...saving }: Omit<
     const st = statusOf(s);
     if (unfinished.has(s.id)) return "незавершене — продовжиться з того самого місця";
     if (st.state === "new") return "ще не пройдено";
+    const again = againUk(st, today); if (again) return again;
     if (st.state === "due") return "сьогодні: фрази з пам'яті й новий лист";
     if (st.state === "waiting") return `з пам'яті — ${whenUk(st.opens, today)} · переглянути ще раз`;
     const o = letterOutcomes(s.id, snapshot.state.attempts).check;
@@ -119,13 +121,14 @@ function LetterReread({ set, state, onExit, exitLabel = "До списку" }: {
     <section className="panel" aria-labelledby="letter-read-title">
       <p className="eyebrow">Навчання · фрази для листа</p>
       <h1 id="letter-read-title" ref={heading} tabIndex={-1}>{set.title_uk}</h1>
-      {status.state === "waiting" && <p className="feedback" role="status">Ці фрази з пам'яті й новий лист — {whenUk(status.opens, localDate())}.</p>}
+      <AgainNote status={status} />
+      {status.state === "waiting" && !status.again && <p className="feedback" role="status">Ці фрази з пам'яті й новий лист — {whenUk(status.opens, localDate())}.</p>}
       {o.run && <p>Перший раз. {resultUk(o.run)}</p>}
       {o.check && <p>Через тиждень. {resultUk(o.check)}</p>}
       <Pairs set={set} />
       <p className="discovery-rule"><Uk text={set.rule_uk} /></p>
-      <h2>{status.state === "done" ? "Можливі листи" : "Можливий лист"}</h2>
-      {(status.state === "done" ? [set.letter, set.delayed_check.letter] : [set.letter]).map(t => <Marked key={t.task_fi} set={set} text={t.model_fi} />)}
+      <h2>{checkSeen(status) ? "Можливі листи" : "Можливий лист"}</h2>
+      {(checkSeen(status) ? [set.letter, set.delayed_check.letter] : [set.letter]).map(t => <Marked key={t.task_fi} set={set} text={t.model_fi} />)}
       <div className="actions"><button type="button" className="btn" onClick={onExit}>{exitLabel}</button></div>
     </section>
   );
@@ -331,7 +334,7 @@ export function LetterPhraseRun({ set, mode, preview, onExit, exitLabel = "До 
           <p>{preview ? "Перегляд завершено. Нічого не збережено." : "Збережено на цьому пристрої."}</p>
           <p>{resultUk(result)}</p>
           {learner && !check && savedDue && <p>{cap(whenUk(savedDue, localDate()))} — ті самі фрази з пам'яті й інший лист, {set.sides_uk[set.delayed_check.letter.to]}.</p>}
-          {learner && check && <p>Цей набір завершено.</p>}
+          {learner && check && <AfterCheck id={set.id} state={saving?.snapshot.state} done="Цей набір завершено." />}
         </div>
         <OwnTextLook id="letter-look" texts={[session.letter!]} />
         <div className="actions">

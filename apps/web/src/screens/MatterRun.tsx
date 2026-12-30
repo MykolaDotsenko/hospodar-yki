@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
-import { advanceMatter, completeMatter, createMatter, dealElsewhere, dealEnd, dealNode, dealNotes, discoveryModeNow, discoveryStatus, localDate, matterDraft, matterOutcomes, matterResult, matterStep, restoreMatterDraft, sentenceOf, startTalk,
+import { advanceMatter, completeMatter, createMatter, dealElsewhere, dealEnd, dealNode, dealNotes, discoveryModeNow, checkSeen, discoveryStatus, localDate, matterDraft, matterOutcomes, matterResult, matterStep, restoreMatterDraft, sentenceOf, startTalk,
   EMPTY_MATTER_INPUT, MATTER_STEPS, type BriefDetail, type CallDid, type CallWay, type FactFate, type LearnerState, type Matter, type MatterEvent, type MatterInput, type MatterMode, type MatterResult, type MatterSession } from "@hospodar/domain";
 import { dealLine } from "../content/dealAudio.ts";
 import { matters, matterVoice } from "../content/matters.ts";
@@ -24,6 +24,7 @@ import { DealCard, DealElsewhere, DealFateFields, DealFateKey, DealOwn, HeardKey
 import { Uk } from "./DiscoveryScreen.tsx";
 import type { R08Saving } from "./R08MissionScreen.tsx";
 import { TaskKind } from "../ui/TaskKind.tsx";
+import { AfterCheck, AgainNote, againUk } from "../ui/checkAgain.tsx";
 
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 /** One answer in the talk is short; the answer of the other side and the story may take longer. */
@@ -80,6 +81,7 @@ export function MatterScreen({ onHome, initialId, back, ...saving }: Omit<R08Sav
     const st = statusOf(m);
     if (unfinished.has(m.id)) return "незавершене — продовжиться з того самого місця";
     if (st.state === "new") return "ще не пройдено";
+    const again = againUk(st, today); if (again) return again;
     if (st.state === "due") return "сьогодні: розповісти з пам'яті";
     if (st.state === "waiting") return `розповісти з пам'яті — ${whenUk(st.opens, today)} · переглянути ще раз`;
     return "пройдено · переглянути ще раз";
@@ -114,7 +116,8 @@ function MatterReread({ matter: m, state, onExit, exitLabel = "До списку
     <section className="panel" aria-labelledby="matter-read-title">
       <p className="eyebrow">Навчання · справа на 20 хвилин</p>
       <h1 id="matter-read-title" ref={heading} tabIndex={-1}>{m.title_uk}</h1>
-      {status.state === "waiting" && <p className="feedback" role="status">Розповісти цю справу з пам'яті — {whenUk(status.opens, localDate())}.</p>}
+      <AgainNote status={status} />
+      {status.state === "waiting" && !status.again && <p className="feedback" role="status">Розповісти цю справу з пам'яті — {whenUk(status.opens, localDate())}.</p>}
       {o.run && <Result r={o.run} />}
       <p><Uk text={m.role_uk} /> <Uk text={m.goal_uk} /></p>
       <DealCard deal={m.talk} />
@@ -123,7 +126,7 @@ function MatterReread({ matter: m, state, onExit, exitLabel = "До списку
       <h2>Коли плани змінилися</h2>
       <Message from={m.change.from_uk} fi={m.change.text_fi} uk={m.change.text_uk} />
       {m.change.ways.map(w => <details className="why" key={w.label_uk}><summary>Можливий лист: {w.label_uk.replace(/^./u, c => c.toLocaleLowerCase("uk"))}</summary><Letter fi={w.model_fi} /></details>)}
-      {status.state === "done" && <details className="why"><summary>Можлива розповідь з пам'яті</summary><Letter fi={m.later.model_fi} /></details>}
+      {checkSeen(status) && <details className="why"><summary>Можлива розповідь з пам'яті</summary><Letter fi={m.later.model_fi} /></details>}
       <Voice />
       <div className="actions"><button type="button" className="btn" onClick={onExit}>{exitLabel}</button></div>
     </section>
@@ -466,7 +469,7 @@ export function MatterRun({ matter: m, mode, unsaved = null, onExit, exitLabel =
         <div className="feedback" role="status" data-testid="matter-done">
           <p>{unsaved === "reviewer" ? "Перегляд завершено. Нічого не збережено." : unsaved ? "Ця спроба не записується." : "Збережено на цьому пристрої."}</p>
           {learner && !check && savedDue && <p>{whenUk(savedDue, localDate()).replace(/^./u, c => c.toLocaleUpperCase("uk"))} — розповісти цю справу з пам'яті.</p>}
-          {learner && check && <p>Цю справу пройдено до кінця.</p>}
+          {learner && check && <AfterCheck id={m.id} state={saving?.snapshot.state} done="Цю справу пройдено до кінця." />}
         </div>
         {check ? <p>У розповіді, на твою думку, сказано: {of(matterResult(session, m).did)}.</p> : <Result r={matterResult(session, m)} />}
         <p className="muted">Це не оцінка рівня: сказане й написане програма не перевіряє.</p>

@@ -143,14 +143,28 @@ export function completeDiscovery(state: LearnerState, s: DiscoverySession, set:
 
 export type DiscoveryStatus =
   | { state: "new" }
-  | { state: "waiting"; opens: LocalDate }
-  | { state: "due"; opens: LocalDate }
+  /** `again`: the check was taken and something in it was missed, so the same check comes back (CHECK_AGAIN_MAX). */
+  | { state: "waiting"; opens: LocalDate; again?: true }
+  | { state: "due"; opens: LocalDate; again?: true }
   | { state: "done" };
+/**
+ * A check that was missed is not the end of the set: it comes back a week after the last try, at most twice more, and
+ * leaves as soon as a first answer is right (spaced-retrieval, error-bottleneck-deliberate). A check that went well never
+ * returns, so the time goes to what does not hold yet. The answers of a return are practice on known sentences, not a new
+ * independent check.
+ */
+export const CHECK_AGAIN_MAX = 2;
+/** The check was taken at least once, so its sentences and results may be shown. */
+export const checkSeen = (s: DiscoveryStatus): boolean => s.state === "done" || ((s.state === "waiting" || s.state === "due") && s.again === true);
 /** Where a set stands for this learner, from its card (kept beyond the bounded history). */
 export function discoveryStatus(set: Pick<DiscoverySet, "id">, state: Pick<LearnerState, "cards">, today: LocalDate = localDate()): DiscoveryStatus {
   const card = state.cards[set.id];
   if (!card || !card.reviews) return { state: "new" };
-  if (card.reviews >= 2) return { state: "done" };
+  if (card.reviews >= 2) {
+    if (card.lastCorrect || !card.lastReviewed || card.reviews >= 2 + CHECK_AGAIN_MAX) return { state: "done" };
+    const opens = plusLocalDays(new Date(`${card.lastReviewed}T12:00:00`), DISCOVERY_CHECK_DAYS);
+    return { state: opens <= today ? "due" : "waiting", opens, again: true };
+  }
   return card.due <= today ? { state: "due", opens: card.due } : { state: "waiting", opens: card.due };
 }
 /** The run a set opens now, or null while the check is not open yet / after it was answered. */

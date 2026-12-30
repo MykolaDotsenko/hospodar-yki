@@ -19,6 +19,7 @@ import { OwnTextLook } from "../ui/OwnTextLook.tsx";
 import { voicesOfFolder } from "../content/readers.ts";
 import { startStep } from "../ui/stepStart.ts";
 import { TaskKind } from "../ui/TaskKind.tsx";
+import { AfterCheck } from "../ui/checkAgain.tsx";
 
 /** An own take is cut off after three minutes: long enough for any of these answers. */
 const TAKE_MAX_MS = 180_000;
@@ -275,7 +276,7 @@ export function TaskSpeakRun({ set, mode, preview, onExit, exitLabel = "До с�
           <p>{preview ? "Перегляд завершено. Нічого не збережено." : written ? "Збережено на цьому пристрої." : "Збережено, що завдання виконано вголос. Самого голосу не збережено."}</p>
           <TaskResult r={result!} where={COPY.where} />
           {learner && !check && savedDue && <p>{cap(whenUk(savedDue, localDate()))} — нове завдання такого виду, без підказок до твоєї відповіді.</p>}
-          {learner && check && <p>Цей набір завершено.</p>}
+          {learner && check && <AfterCheck id={set.id} state={saving?.snapshot.state} done="Цей набір завершено." />}
         </div>
         {written && <><h2>Твоя відповідь</h2><OwnText fi={(session.again ?? last!).text} /><OwnTextLook id="taskspeak-look" texts={[(session.again ?? last!).text]} spoken /></>}
         {(own.takes[AGAIN] ?? lastTake) && <OwnSpeechText id="taskspeak" url={(own.takes[AGAIN] ?? lastTake)!.url} />}

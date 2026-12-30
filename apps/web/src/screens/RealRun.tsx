@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
-import { advanceReal, checkGap, completeReal, createReal, discoveryModeNow, discoveryStatus, localDate, realAt, realDraft, realGapText, realOutcomes, realPieces, realResult, restoreRealDraft,
+import { advanceReal, checkGap, completeReal, createReal, discoveryModeNow, checkSeen, discoveryStatus, localDate, realAt, realDraft, realGapText, realOutcomes, realPieces, realResult, restoreRealDraft,
   type LearnerState, type RealAnswer, type RealEvent, type RealInput, type RealMode, type RealPiece, type RealQuestion, type RealResult, type RealSession, type RealTheme } from "@hospodar/domain";
 import { places } from "../content/places.ts";
 import { realAudio, realCredit, realGlosses, realThemes } from "../content/realFinnish.ts";
@@ -16,6 +16,7 @@ import { TrustNote } from "../ui/TrustNote.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
 import { useSubScreen } from "../ui/useSubScreen.ts";
 import { GlossBox, useWordGlosses } from "../ui/WordGlosses.tsx";
+import { AfterCheck, AgainNote, againUk } from "../ui/checkAgain.tsx";
 import type { R08Saving } from "./R08MissionScreen.tsx";
 
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
@@ -93,6 +94,7 @@ export function RealScreen({ onHome, initialId, back, ...saving }: Omit<R08Savin
     const st = statusOf(t);
     if (unfinished.has(t.id)) return "незавершене — продовжиться з того самого місця";
     if (st.state === "new") return "3 тексти, 2 записи, 5 речень";
+    const again = againUk(st, today); if (again) return again;
     if (st.state === "due") return "сьогодні: новий текст і новий запис";
     const run = realOutcomes(t.id, snapshot.state.attempts).run;
     return `${run ? `${resultUk(run)} ` : ""}${st.state === "waiting" ? `Нові текст і запис — ${whenUk(st.opens, today)}.` : "Пройдено, можна перечитати."}`;
@@ -123,12 +125,13 @@ function RealReread({ theme, state, onExit, exitLabel = "До списку" }: {
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => { heading.current?.focus(); }, []);
   const status = discoveryStatus(theme, state), o = realOutcomes(theme.id, state.attempts);
-  const parts = [{ mode: "discover" as const, out: o.run, title: "Перший раз" }, ...(status.state === "done" ? [{ mode: "check" as const, out: o.check, title: "Через тиждень" }] : [])];
+  const parts = [{ mode: "discover" as const, out: o.run, title: "Перший раз" }, ...(checkSeen(status) ? [{ mode: "check" as const, out: o.check, title: "Через тиждень" }] : [])];
   return (
     <section className="panel" aria-labelledby="real-read-title">
       <p className="eyebrow">Справжня фінська · {placeUk(theme)}</p>
       <h1 id="real-read-title" ref={heading} tabIndex={-1}>{theme.title_uk}</h1>
-      {status.state === "waiting" && <p className="feedback" role="status">Новий текст і новий запис — {whenUk(status.opens, localDate())}. Їх тут не показано.</p>}
+      <AgainNote status={status} />
+      {status.state === "waiting" && !status.again && <p className="feedback" role="status">Новий текст і новий запис — {whenUk(status.opens, localDate())}. Їх тут не показано.</p>}
       {parts.map(p => (
         <div key={p.mode}>
           <h2>{p.title}</h2>
@@ -305,7 +308,7 @@ export function RealRun({ theme, mode, preview, onExit, exitLabel = "До спи
           <p>{preview ? "Перегляд завершено. Нічого не збережено." : "Збережено на цьому пристрої."}</p>
           <p>{resultUk(realResult(session, theme))}</p>
           {learner && !check && savedDue && <p>Новий текст і новий запис на цю тему — {whenUk(savedDue, localDate())}.</p>}
-          {learner && check && <p>Цю тему завершено.</p>}
+          {learner && check && <AfterCheck id={theme.id} state={saving?.snapshot.state} done="Цю тему завершено." />}
           <div className="actions">
             {learner && saving!.onNext && <button type="button" className="btn" onClick={saving!.onNext}>Наступна тема</button>}
             <button type="button" className={learner && saving!.onNext ? "btn secondary" : "btn"} onClick={onExit}>{exitLabel}</button>

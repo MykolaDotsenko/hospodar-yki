@@ -14,6 +14,7 @@ import { countUk, whenUk } from "../ui/formatUk.ts";
 import { externalMissions } from "../content/externalMissions.ts";
 import { pictureBank, pictureMissions } from "../content/pictureMissions.ts";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
+import { againUk } from "../ui/checkAgain.tsx";
 
 const WORDS_NOTE = "Слова й фрази з реченнями";
 const ThemeWordsNote = lazyPart(() => import("../ui/ThemeWordsNote.tsx").then(m => m.ThemeWordsNote), () => WORDS_NOTE);
@@ -68,38 +69,47 @@ export function PlaceScreen({ id, state, open, onHome, words = null, guide = fal
   const status = (q: Quest) => {
     if (q.view === "tasktext") {
       const b = briefOf(q);
+      const again = againUk(b, today); if (again) return again;
       return b.state === "new" ? "пишеш і показуєш у тексті все, що просили · ще не пройдено" : b.state === "due" ? "перше завдання зроблено · сьогодні — друге" : b.state === "waiting" ? `перше завдання зроблено · друге — ${whenUk(b.opens, today)}` : "пройдено";
     }
     if (q.view === "twice") {
       const b = briefOf(q);
+      const again = againUk(b, today); if (again) return again;
       return b.state === "new" ? "запис звучить двічі, далі пояснення · ще не пройдено" : b.state === "due" ? "перший запис пройдено · сьогодні — новий" : b.state === "waiting" ? `перший запис пройдено · новий — ${whenUk(b.opens, localDate())}` : "пройдено обидва записи";
     }
     if (q.view === "real") {
       const b = briefOf(q);
+      const again = againUk(b, today); if (again) return again;
       return b.state === "new" ? "живі тексти й записи, 10 питань · ще не пройдено" : b.state === "due" ? "пройдено · сьогодні — новий текст і новий запис" : b.state === "waiting" ? `пройдено · новий текст і запис — ${whenUk(b.opens, localDate())}` : "пройдено двічі";
     }
     if (q.view === "taskspeak") {
       const b = briefOf(q);
+      const again = againUk(b, today); if (again) return again;
       return b.state === "new" ? "кажеш усе, що просять, і перевіряєш себе · ще не пройдено" : b.state === "due" ? "перше завдання зроблено · сьогодні — друге" : b.state === "waiting" ? `перше завдання зроблено · друге — ${whenUk(b.opens, today)}` : "пройдено";
     }
     if (q.view === "calls") {
       const b = briefOf(q);
+      const again = againUk(b, today); if (again) return again;
       return b.state === "new" ? "відповідаєш одразу, вголос · ще не пробував(ла)" : b.state === "due" ? "ти вже пробував(ла) · сьогодні — новий дзвінок" : b.state === "waiting" ? `ти вже пробував(ла) · новий дзвінок — ${whenUk(b.opens, today)}` : "пройдено";
     }
     if (q.view === "deals") {
       const b = briefOf(q);
+      const again = againUk(b, today); if (again) return again;
       return b.state === "new" ? "твоя картка, твої рішення · ще не пробував(ла)" : b.state === "due" ? "ти вже пробував(ла) · сьогодні — нова розмова" : b.state === "waiting" ? `ти вже пробував(ла) · нова розмова — ${whenUk(b.opens, today)}` : "обидві розмови пройдено";
     }
     if (q.view === "matters") {
       const b = briefOf(q);
+      const again = againUk(b, today); if (again) return again;
       return b.state === "new" ? "від першої пропозиції до зміни планів · ще не пробував(ла)" : b.state === "due" ? "пройдено · сьогодні — розповісти з пам'яті" : b.state === "waiting" ? `пройдено · розповісти з пам'яті — ${whenUk(b.opens, today)}` : "пройдено до кінця";
     }
     if (q.view === "told") {
       const b = briefOf(q);
+      const again = againUk(b, today); if (again) return again;
       return b.state === "new" ? "історія на слух, потім твоя · ще не пробував(ла)" : b.state === "due" ? "ти вже пробував(ла) · сьогодні — нова історія" : b.state === "waiting" ? `ти вже пробував(ла) · нова історія — ${whenUk(b.opens, today)}` : "пройдено";
     }
     if (q.view === "briefs") {
       const b = briefOf(q);
+      const again = againUk(b, today); if (again) return again;
       return b.state === "new" ? "3 записи до пів хвилини · ще не пробував(ла)" : b.state === "due" ? "ти вже пробував(ла) · сьогодні — нові записи" : b.state === "waiting" ? `ти вже пробував(ла) · нові записи — ${whenUk(b.opens, today)}` : "пройдено";
     }
     if (q.view === "scenes") {

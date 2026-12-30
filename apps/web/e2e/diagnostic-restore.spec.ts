@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { openProgressDetails, expect, test, type Page, openTile, openLearnPage } from "./fixtures";
+import { openProgressDetails, expect, test, type Page, openTile } from "./fixtures";
 import { readFileSync } from "node:fs";
 import { DIAGNOSTIC_LISTENING_KEYS, throughDiagnosticListening } from "./helpers";
 
@@ -159,8 +159,7 @@ test("Diagnostic: no discard once the reading keys are shown; «ще раз» re
   await expect(await readingLine()).toContainText("2 з 2 перевірених відповідей правильні");
 
   await page.goto("./");
-  await openLearnPage(page);
-  await page.getByRole("button", { name: "Стартова діагностика (ще раз)" }).click();
+  await openTile(page, "nav-diagnostic");
   await expect(page.getByTestId("dg-repeat")).toContainText("цього разу відповіді — повторення, без балу");
   await runReading();
   await expect(page.getByText("Правильно з першої спроби")).toHaveCount(0);

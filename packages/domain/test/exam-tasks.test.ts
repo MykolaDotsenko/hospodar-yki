@@ -73,7 +73,7 @@ describe("«Від завдання до тексту» (LEARN-11, yki-construct
     expect(helped.diagnostics.at(-1)!.response).toMatch(/^\[own text, own dictionary words shown\] /);
     expect(state.diagnostics.at(-1)!.response).not.toContain("dictionary");
     const later = completeExamTask(state, run([{ type: "READ", marked: [0, 2], to: 0 }, { type: "ANSWER", text: "Moi!" }, { type: "COVER", at: [0, -1, -1] }, { type: "SKIP" }, { type: "CONTINUE" }], "check"), set, new Date("2026-12-14T09:00:00"));
-    expect(discoveryStatus(set, later, "2026-12-14").state).toBe("done");
+    expect(discoveryStatus(set, later, "2026-12-14")).toMatchObject({ state: "waiting", again: true });
     expect(examTaskOutcomes(set.id, later.attempts)).toEqual({ run: { read: { found: 3, of: 3, extra: 0, to: true }, covered: { first: 2, last: 3, of: 3 }, weak: null },
       check: { read: { found: 1, of: 3, extra: 1, to: true }, covered: { first: 1, last: 1, of: 3 }, weak: null } });
     expect(() => examTaskMissionResult(run(upTo), set)).toThrow();

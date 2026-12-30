@@ -82,7 +82,7 @@ describe("«Розмова телефоном» (LEARN-10, negotiation-repair-di
     const check = run([...talk("written", "Joo"), { type: "NOTES", answers: ["5", "14", "passi"] }, { type: "SKIP_AGAIN" }, { type: "LOOK", did: did.map(() => "yes" as const) }, { type: "CONTINUE" }], "check");
     expect(check.phase).toBe("done");
     state = completeCall(state, check, set, new Date("2026-12-14T09:00:00"));
-    expect(discoveryStatus(set, state, "2026-12-14")).toEqual({ state: "done" });
+    expect(discoveryStatus(set, state, "2026-12-14")).toMatchObject({ state: "waiting", again: true });
     expect(state.diagnostics.map(d => d.taskId)).toEqual(["pc-work-1", "pc-work-2"]);
     expect(callOutcomes(set.id, state.attempts)).toEqual({ run: { notes: { right: 3, of: 3 }, did: { yes: 4, of: 6 } }, check: { notes: { right: 2, of: 3 }, did: { yes: 6, of: 6 } } });
   });

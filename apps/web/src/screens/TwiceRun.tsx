@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
-import { advanceTwice, completeTwice, createTwice, discoveryModeNow, discoveryStatus, emptyTwiceInput, localDate, restoreTwiceDraft, twiceAnswerSeconds, TWICE_PACE, twiceChange, twiceDraft, twiceEmpty, twiceOf, twiceOutcomes, twiceResult, twiceToCompare,
+import { advanceTwice, completeTwice, createTwice, discoveryModeNow, checkSeen, discoveryStatus, emptyTwiceInput, localDate, restoreTwiceDraft, twiceAnswerSeconds, TWICE_PACE, twiceChange, twiceDraft, twiceEmpty, twiceOf, twiceOutcomes, twiceResult, twiceToCompare,
   type LearnerState, type TwiceAnswer, type TwiceEvent, type TwiceInput, type TwiceItem, type TwiceKind, type TwiceListen, type TwiceLook, type TwiceMode, type TwiceResult, type TwiceSession, type TwiceSet } from "@hospodar/domain";
 import { TWICE_KIND, twiceMet, twicePlace, twiceRecording, twiceSets } from "../content/listenTwice.ts";
 import { places } from "../content/places.ts";
@@ -18,6 +18,7 @@ import { Uk } from "./DiscoveryScreen.tsx";
 import type { R08Saving } from "./R08MissionScreen.tsx";
 import { startStep } from "../ui/stepStart.ts";
 import { TaskKind } from "../ui/TaskKind.tsx";
+import { AfterCheck, AgainNote, againUk } from "../ui/checkAgain.tsx";
 import { rowLabel } from "../content/taskLabels.ts";
 
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
@@ -59,6 +60,7 @@ export function TwiceScreen({ onHome, initialId, back, ...saving }: Omit<R08Savi
     const st = statusOf(s);
     if (unfinished.has(s.id)) return "незавершене — продовжиться з того самого кроку";
     if (st.state === "new") return twiceMet(snapshot.state, s, "discover") ? "запис уже знайомий із «Записів і розмов»" : "ще не пройдено";
+    const again = againUk(st, today); if (again) return again;
     if (st.state === "due") return "сьогодні: новий запис";
     if (st.state === "waiting") return `новий запис — ${whenUk(st.opens, today)} · перечитати`;
     const o = twiceOutcomes(s.id, snapshot.state.attempts).check;
@@ -133,12 +135,13 @@ function TwiceReread({ set, state, onExit, exitLabel = "До списку" }: { 
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => { heading.current?.focus(); }, []);
   const status = discoveryStatus(set, state), o = twiceOutcomes(set.id, state.attempts);
-  const parts = [{ mode: "discover" as const, out: o.run, title: "Перший запис" }, ...(status.state === "done" ? [{ mode: "check" as const, out: o.check, title: "Через тиждень, новий запис" }] : [])];
+  const parts = [{ mode: "discover" as const, out: o.run, title: "Перший запис" }, ...(checkSeen(status) ? [{ mode: "check" as const, out: o.check, title: "Через тиждень, новий запис" }] : [])];
   return (
     <section className="panel" aria-labelledby="twice-read-title">
       <p className="eyebrow">Підготовка до YKI · послухати двічі</p>
       <h1 id="twice-read-title" ref={heading} tabIndex={-1}>{set.title_uk}</h1>
-      {status.state === "waiting" && <p className="feedback" role="status">Новий запис — {whenUk(status.opens, localDate())}. Його тут не показано.</p>}
+      <AgainNote status={status} />
+      {status.state === "waiting" && !status.again && <p className="feedback" role="status">Новий запис — {whenUk(status.opens, localDate())}. Його тут не показано.</p>}
       {parts.map((p, k) => { const listen = twiceOf(set, p.mode); return (
         <div key={p.mode}>
           <h2>{p.title}</h2>
@@ -247,7 +250,7 @@ export function TwiceRun({ set, mode, preview, onExit, exitLabel = "До спи�
   return (
     <section className="panel" aria-labelledby="twice-title">
       {preview && <p className="reviewer-banner" role="note">Перегляд для рецензента. Відповіді не зберігаються.</p>}
-      <p className="eyebrow"><span>Підготовка до YKI · {check ? "новий запис через тиждень" : set.title_uk}</span></p>
+      <p className="eyebrow"><span>Підготовка до YKI · {check ? "перевірка через тиждень" : set.title_uk}</span></p>
       <h1 id="twice-title" ref={heading} tabIndex={-1}>{title}</h1>
       <TaskKind id={set.id} answered={phase === "done"} />
       {learner && kept && saveState !== "saved" && <p className="feedback" role="status" data-testid="lesson-restored">Незавершене завдання відновлено з цього пристрою — з того самого кроку; дані відповіді збережено.</p>}
@@ -341,7 +344,7 @@ export function TwiceRun({ set, mode, preview, onExit, exitLabel = "До спи�
           {session.pace && <p>У темпі тренувального тесту.</p>}
           {met && <p>Запис був знайомий, тож це повторення, а не перша спроба.</p>}
           {learner && !check && savedDue && <p>Новий запис — {whenUk(savedDue, localDate())}.</p>}
-          {learner && check && <p>Цей набір завершено.</p>}
+          {learner && check && <AfterCheck id={set.id} state={saving?.snapshot.state} done="Цей набір завершено." />}
         </div>
         <Advice change={change} sureWrong={result.sureWrong} />
         <h2>Що прозвучало</h2>

@@ -135,7 +135,7 @@ export function stanceOutcomes(setId: string, attempts: LearnerState["attempts"]
     const run = /^sn run q:(\d+)>(\d+)\/(\d+) s:([01])>([01]) p:([01])$/.exec(a.grammarTag)?.slice(1).map(Number);
     const d7 = /^sn d7 q:(\d+)\/(\d+) s:([01])$/.exec(a.grammarTag)?.slice(1).map(Number);
     if (run) out.run = { questions: { first: run[0]!, second: run[1]!, of: run[2]! }, stance: { first: run[3] === 1, second: run[4] === 1 }, place: run[5] === 1 };
-    if (d7) out.check = { questions: { first: d7[0]!, second: d7[0]!, of: d7[1]! }, stance: { first: d7[2] === 1, second: d7[2] === 1 }, place: null };
+    if (d7 && !out.check) out.check = { questions: { first: d7[0]!, second: d7[0]!, of: d7[1]! }, stance: { first: d7[2] === 1, second: d7[2] === 1 }, place: null };
   }
   return out;
 }

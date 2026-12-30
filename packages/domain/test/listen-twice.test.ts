@@ -75,7 +75,7 @@ describe("«Послухати двічі» (yki-constructive-alignment, evidenc
     expect(discoveryStatus(set, one, localDate(later)).state).toBe("due");
     const two = completeTwice(one, run([first, second, looks], "check"), set, later, true);
     expect(twiceOutcomes("tl-test", two.attempts)).toMatchObject({ run: { claims: { first: 2, second: 2, of: 4 }, met: false }, check: { sureWrong: 1, met: true } });
-    expect(discoveryStatus(set, two, localDate(later)).state).toBe("done");
+    expect(discoveryStatus(set, two, localDate(later))).toMatchObject({ state: "waiting", again: true });
   });
 
   it("an unfinished run is replayed from its answers; a broken, foreign or already saved one is refused", () => {

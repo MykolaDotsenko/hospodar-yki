@@ -19,6 +19,7 @@ import type { R08Saving } from "./R08MissionScreen.tsx";
 import { startStep } from "../ui/stepStart.ts";
 import { VideoGone } from "../ui/VideoGone.tsx";
 import { TaskKind } from "../ui/TaskKind.tsx";
+import { AfterCheck, AgainNote, againUk } from "../ui/checkAgain.tsx";
 
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 const SCENES: [string, string, string] = ["сцена", "сцени", "сцен"], LINES: [string, string, string] = ["репліка", "репліки", "реплік"];
@@ -107,6 +108,7 @@ export function SceneScreen({ onHome, initialId, onListen, ...saving }: Omit<R08
     const st = statusOf(s);
     if (unfinished.has(s.id)) return "незавершене — продовжиться з того самого кроку";
     if (st.state === "new") return "ще не пройдено";
+    const again = againUk(st, today); if (again) return again;
     if (st.state === "due") return "сьогодні: ті самі репліки з пам'яті";
     if (st.state === "waiting") return `репліки з пам'яті — ${whenUk(st.opens, today)} · перечитати`;
     const o = sceneOutcomes(s.id, snapshot.state.attempts).check;
@@ -150,7 +152,8 @@ function SceneReread({ scene, state, onExit }: { scene: VideoScene; state: Learn
     <section className="panel" aria-labelledby="scene-read-title">
       <p className="eyebrow">Навчання · живі сцени</p>
       <h1 id="scene-read-title" ref={heading} tabIndex={-1}>{scene.title_uk}</h1>
-      {status.state === "waiting" && <p className="feedback" role="status">Репліки з пам'яті — {whenUk(status.opens, localDate())}. До того дня краще сюди не зазирати: тоді побачиш, що справді залишилося.</p>}
+      <AgainNote status={status} />
+      {status.state === "waiting" && !status.again && <p className="feedback" role="status">Репліки з пам'яті — {whenUk(status.opens, localDate())}. До того дня краще сюди не зазирати: тоді побачиш, що справді залишилося.</p>}
       {o.run && <p>{runUk(o.run)}</p>}
       {o.check && <p>Через тиждень з пам'яті: {o.check.right} з {o.check.of}.</p>}
       <VideoGone url={sceneUrl(videoOf(scene), scene, false)} />
@@ -335,7 +338,7 @@ export function SceneRun({ scene, mode, preview, onExit, saving, after }: { scen
           <p>{preview ? "Перегляд завершено. Нічого не збережено." : "Збережено на цьому пристрої."}</p>
           <p>{check ? `З пам'яті, як у розмові чи стандартною мовою: ${sceneCounts(session, scene).lines.right} з ${of}.` : runUk(sceneCounts(session, scene))}</p>
           {learner && !check && savedDue && <p>Ці самі репліки з пам'яті — {whenUk(savedDue, localDate())}.</p>}
-          {learner && check && <p>Цю сцену завершено.</p>}
+          {learner && check && <AfterCheck id={scene.id} state={saving?.snapshot.state} done="Цю сцену завершено." />}
           <div className="actions">
             {learner && saving!.onNext && <button type="button" className="btn" onClick={saving!.onNext}>Наступна сцена</button>}
             <button type="button" className={learner && saving!.onNext ? "btn secondary" : "btn"} onClick={onExit}>До списку</button>

@@ -12,6 +12,7 @@ import { OwnTextLook } from "../ui/OwnTextLook.tsx";
 import { Highlighted, Uk } from "./DiscoveryScreen.tsx";
 import type { R08Saving } from "./R08MissionScreen.tsx";
 import { startStep } from "../ui/stepStart.ts";
+import { AfterCheck, AgainNote } from "../ui/checkAgain.tsx";
 
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 export const meaningUk = (m: InputMeaning) => `${m.right} з ${m.of}${m.byEar > 0 ? ` (на слух — ${m.byEar})` : ""}`;
@@ -54,7 +55,8 @@ export function InputReread({ set, status, state, onExit, exitLabel = "До сп
     <section className="panel" aria-labelledby="input-read-title">
       <p className="eyebrow">Навчання · що вирішує закінчення</p>
       <h1 id="input-read-title" ref={heading} tabIndex={-1}><Uk text={set.title_uk} /></h1>
-      {status.state === "waiting" && <p className="feedback" role="status">Перевірка на нових реченнях — {whenUk(status.opens, localDate())}. Їх тут не показано.</p>}
+      <AgainNote status={status} />
+      {status.state === "waiting" && !status.again && <p className="feedback" role="status">Перевірка на нових реченнях — {whenUk(status.opens, localDate())}. Їх тут не показано.</p>}
       <Rule set={set} />
       {parts.map(p => (
         <div key={p.title}>
@@ -240,7 +242,7 @@ export function StructuredInputRun({ set, mode, byEar, preview, onExit, exitLabe
           <p>Зрозуміло одразу: {meaningUk(m)}. Форма: {session.first?.correct ? "правильна з першої спроби" : "ще не та"}. Твій текст — без автоматичної оцінки.</p>
           <p>Твій текст: <span lang="fi">{session.transfer?.answer}</span></p>
           {learner && !check && savedDue && <p>Перевірка — {whenUk(savedDue, localDate())}: спершу нові речення, правило після них.</p>}
-          {learner && check && <p>Цей набір завершено.</p>}
+          {learner && check && <AfterCheck id={set.id} state={saving?.snapshot.state} done="Цей набір завершено." />}
           <div className="actions">
             {learner && saving!.onNext && <button type="button" className="btn" onClick={saving!.onNext}>Наступне завдання</button>}
             <button type="button" className={learner && saving!.onNext ? "btn secondary" : "btn"} onClick={onExit}>{exitLabel}</button>

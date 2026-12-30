@@ -10,6 +10,7 @@ import { PlaceBuilder, PlaceFigure, PlaceWords, relationFi } from "../ui/PlaceBu
 import { Highlighted, Uk } from "./DiscoveryScreen.tsx";
 import type { R08Saving } from "./R08MissionScreen.tsx";
 import { startStep } from "../ui/stepStart.ts";
+import { AfterCheck, AgainNote } from "../ui/checkAgain.tsx";
 
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 /** What the pair starts from: the dictionary form (kauppa → kaupassa), in a government set the verb and its question (pitää mistä? → kahvista). */
@@ -93,7 +94,8 @@ export function StemReread({ set, status, state, onExit, exitLabel = "До сп�
     <section className="panel" aria-labelledby="stem-read-title">
       <p className="eyebrow">Навчання · {kindUk(set)}</p>
       <h1 id="stem-read-title" ref={heading} tabIndex={-1}><Uk text={set.title_uk} /></h1>
-      {status.state === "waiting" && <p className="feedback" role="status">Перевірка на нових {choosesForm(set) ? "реченнях" : "словах"} — {whenUk(status.opens, localDate())}. Їх тут не показано.</p>}
+      <AgainNote status={status} />
+      {status.state === "waiting" && !status.again && <p className="feedback" role="status">Перевірка на нових {choosesForm(set) ? "реченнях" : "словах"} — {whenUk(status.opens, localDate())}. Їх тут не показано.</p>}
       <p className="discovery-rule"><Uk text={set.rule_uk} /></p>
       <Examples set={set} />
       {parts.map(p => (
@@ -275,7 +277,7 @@ export function StemRun({ set, mode, preview, onExit, exitLabel = "До спис
           <p>Твій текст: <span lang="fi">{session.transfer?.answer}</span></p>
           {gov && !check && <p className="discovery-rule"><Uk text={set.rule_uk} /></p>}
           {learner && !check && savedDue && <p>Перевірка — {whenUk(savedDue, localDate())}: {gov ? "ті самі дієслова в нових реченнях" : set.both_forms ? "два нові речення, кожне двічі" : object || places ? "чотири нові речення" : "чотири нові слова"}, правило після них.</p>}
-          {learner && check && <p>Цей набір завершено.</p>}
+          {learner && check && <AfterCheck id={set.id} state={saving?.snapshot.state} done="Цей набір завершено." />}
           <div className="actions">
             {learner && saving!.onNext && <button type="button" className="btn" onClick={saving!.onNext}>Наступний набір</button>}
             <button type="button" className={learner && saving!.onNext ? "btn secondary" : "btn"} onClick={onExit}>{exitLabel}</button>

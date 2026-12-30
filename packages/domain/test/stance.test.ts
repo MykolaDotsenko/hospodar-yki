@@ -65,7 +65,7 @@ describe("«Ставлення й натяк»: a week later and an interrupted 
     expect(one.cards["sn-testi"]).toMatchObject({ reviews: 1, due: plusLocalDays(day, 7) });
     expect(discoveryStatus(set, one, localDate(day)).state).toBe("waiting");
     const two = completeStance(one, run(CHECK, "check"), set, later);
-    expect(discoveryStatus(set, two, localDate(later)).state).toBe("done");
+    expect(discoveryStatus(set, two, localDate(later))).toMatchObject({ state: "waiting", again: true });
     expect(stanceOutcomes("sn-testi", two.attempts)).toEqual({ run: stanceResult(run(RUN), set), check: stanceResult(run(CHECK, "check"), set) });
     expect(stanceOutcomes("sn-muu", two.attempts)).toEqual({ run: null, check: null });
   });

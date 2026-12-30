@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
-import { advanceTold, completeTold, createTold, discoveryModeNow, discoveryStatus, localDate, outOfPlace, PLAN_FIELDS, restoreToldDraft, sentenceOf, TENSE_OF_SENSE, tenseKey, tenseSlip, tensesOf, toldDraft, toldOutcomes, toldResult,
+import { advanceTold, completeTold, createTold, discoveryModeNow, checkSeen, discoveryStatus, localDate, outOfPlace, PLAN_FIELDS, restoreToldDraft, sentenceOf, TENSE_OF_SENSE, tenseKey, tenseSlip, tensesOf, toldDraft, toldOutcomes, toldResult,
   type LearnerState, type TenseGap, type TimeSense, type ToldEvent, type ToldInput, type ToldMode, type ToldResult, type ToldSession, type ToldSet, type ToldStory } from "@hospodar/domain";
 import { places } from "../content/places.ts";
 import { storyAudio, toldSets, TOLD_FRAMES } from "../content/toldStories.ts";
@@ -20,6 +20,7 @@ import { OwnSpeechText } from "../ui/OwnSpeechText.tsx";
 import { voicesOfFolder } from "../content/readers.ts";
 import { startStep } from "../ui/stepStart.ts";
 import { TaskKind } from "../ui/TaskKind.tsx";
+import { AfterCheck, AgainNote, againUk } from "../ui/checkAgain.tsx";
 
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 /** A story takes a minute or two; a take is cut off after three minutes and heard only in this tab. */
@@ -122,6 +123,7 @@ export function ToldScreen({ onHome, initialId, back, ...saving }: Omit<R08Savin
     const st = statusOf(s);
     if (unfinished.has(s.id)) return "незавершене — продовжиться з того самого кроку";
     if (st.state === "new") return "ще не пройдено";
+    const again = againUk(st, today); if (again) return again;
     if (st.state === "due") return "сьогодні: твоя нова історія";
     if (st.state === "waiting") return `нова історія — ${whenUk(st.opens, today)} · переглянути ще раз`;
     const o = toldOutcomes(s.id, snapshot.state.attempts).check;
@@ -157,13 +159,14 @@ function ToldReread({ set, state, onExit, exitLabel = "До списку" }: { s
     <section className="panel" aria-labelledby="told-read-title">
       <p className="eyebrow">Навчання · розкажи, як було</p>
       <h1 id="told-read-title" ref={heading} tabIndex={-1}>{set.title_uk}</h1>
-      {status.state === "waiting" && <p className="feedback" role="status">Твоя нова історія — {whenUk(status.opens, localDate())}. Тему побачиш того дня.</p>}
+      <AgainNote status={status} />
+      {status.state === "waiting" && !status.again && <p className="feedback" role="status">Твоя нова історія — {whenUk(status.opens, localDate())}. Тему побачиш того дня.</p>}
       {o.run && <p>{resultUk(o.run)}</p>}
       <Story story={set.story} />
       <h2>Який час і чому</h2>
       <Forms gaps={set.tenses} />
       {o.run?.told && <><h2>Твоя історія</h2><p lang="fi" className="own-answer-text">{o.run.told}</p></>}
-      {status.state === "done" && <>
+      {checkSeen(status) && <>
         <h2>Через тиждень</h2>
         {o.check && <p>{resultUk(o.check)}</p>}
         <Forms gaps={set.delayed_check.tenses} />
@@ -387,7 +390,7 @@ export function ToldRun({ set, mode, preview, onExit, exitLabel = "До спис
           <p>{preview ? "Перегляд завершено. Нічого не збережено." : "Збережено на цьому пристрої."}</p>
           <p>{resultUk(toldResult(session))}</p>
           {learner && !check && savedDue && <p>{whenUk(savedDue, localDate()).replace(/^./u, c => c.toLocaleUpperCase("uk"))} — нова історія на іншу тему й три нові речення.</p>}
-          {learner && check && <p>Цей набір завершено.</p>}
+          {learner && check && <AfterCheck id={set.id} state={saving?.snapshot.state} done="Цей набір завершено." />}
         </div>
       )}
       {phase === "done" && check && tenses && <><h2>Три речення</h2><Forms gaps={gaps} first={tenses.first} right={tenses.right} /></>}

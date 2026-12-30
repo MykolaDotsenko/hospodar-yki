@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
-import { advanceViews, completeViews, createViews, discoveryModeNow, discoveryStatus, emptyViewInput, localDate, longText, restoreViewDraft, VIEW_WHO, viewDraft, viewFindings, viewMissed, viewOptions, viewOutcomes, viewPart, viewResult,
+import { advanceViews, completeViews, createViews, discoveryModeNow, checkSeen, discoveryStatus, emptyViewInput, localDate, longText, restoreViewDraft, VIEW_WHO, viewDraft, viewFindings, viewMissed, viewOptions, viewOutcomes, viewPart, viewResult,
   viewText, viewToneAt, viewWriter,
   type LearnerState, type ViewEvent, type ViewInput, type ViewMode, type ViewPart, type ViewResult, type ViewSession, type ViewSet, type ViewStatement, type ViewText, type ViewWho, type ViewWord } from "@hospodar/domain";
 import { viewAbout, viewSets } from "../content/twoViews.ts";
@@ -20,6 +20,7 @@ import type { R08Saving } from "./R08MissionScreen.tsx";
 import { cap, OwnText } from "./taskRun.tsx";
 import { startStep } from "../ui/stepStart.ts";
 import { TaskKind } from "../ui/TaskKind.tsx";
+import { AfterCheck, AgainNote, againUk } from "../ui/checkAgain.tsx";
 
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 const nums = (xs: readonly number[]) => xs.map(i => i + 1).join(", ");
@@ -114,6 +115,7 @@ export function ViewsScreen({ onHome, initialId, back, ...saving }: Omit<R08Savi
     const st = statusOf(s);
     if (unfinished.has(s.id)) return "незавершене — продовжиться з того самого місця";
     if (st.state === "new") return "ще не пройдено";
+    const again = againUk(st, today); if (again) return again;
     if (st.state === "due") return "сьогодні: два нові тексти";
     if (st.state === "waiting") return `нові тексти — ${whenUk(st.opens, today)} · перечитати`;
     const o = viewOutcomes(s.id, snapshot.state.attempts).check;
@@ -144,12 +146,13 @@ export function ViewsScreen({ onHome, initialId, back, ...saving }: Omit<R08Savi
 function ViewsReread({ set, state, onExit, exitLabel = "До списку" }: { set: ViewSet; state: LearnerState; onExit: () => void; exitLabel?: string | undefined }) {
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => { heading.current?.focus(); }, []);
-  const status = discoveryStatus(set, state), o = viewOutcomes(set.id, state.attempts), over = status.state === "done";
+  const status = discoveryStatus(set, state), o = viewOutcomes(set.id, state.attempts), over = checkSeen(status);
   return (
     <section className="panel" data-accent="reading" aria-labelledby="views-read-title">
       <p className="eyebrow">Підготовка до YKI · дві думки про одне</p>
       <h1 id="views-read-title" ref={heading} tabIndex={-1}>{set.title_uk}</h1>
-      {status.state === "waiting" && <p className="feedback" role="status">Два нові тексти — {whenUk(status.opens, localDate())}. Їх тут не показано.</p>}
+      <AgainNote status={status} />
+      {status.state === "waiting" && !status.again && <p className="feedback" role="status">Два нові тексти — {whenUk(status.opens, localDate())}. Їх тут не показано.</p>}
       <h2>Маленькі слова</h2>
       <ul className="skill-lines">{set.words.map(w => <li key={w.word_fi}><Word w={w} /></li>)}</ul>
       {[{ part: set.first, out: o.run, id: "views-r1" }, ...(over ? [{ part: set.delayed_check, out: o.check, id: "views-r2" }] : [])].map(({ part, out, id }) => (
@@ -339,7 +342,7 @@ export function ViewsRun({ set, mode, preview, onExit, exitLabel = "До спи�
           <p>{preview ? "Перегляд завершено. Нічого не збережено." : "Збережено на цьому пристрої."}</p>
           <p>{resultUk(result, check)}</p>
           {learner && !check && savedDue && <p>{cap(whenUk(savedDue, localDate()))} — двоє інших авторів, інше питання і ті самі маленькі слова.</p>}
-          {learner && check && <p>Цей набір завершено.</p>}
+          {learner && check && <AfterCheck id={set.id} state={saving?.snapshot.state} done="Цей набір завершено." />}
         </div>
         <OwnTextLook id="views-look" texts={[session.text!]} />
         <div className="actions">

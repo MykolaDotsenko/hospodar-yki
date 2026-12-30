@@ -22,6 +22,7 @@ import { LinkReread, LinkRun } from "./LinkRun.tsx";
 import { PartsReread, WordPartsRun } from "./WordPartsRun.tsx";
 import { voicesOfFolder } from "../content/readers.ts";
 import { startStep } from "../ui/stepStart.ts";
+import { againUk } from "../ui/checkAgain.tsx";
 
 type Snap = { state: LearnerState; revision: number };
 /** A learner run saves through the ordinary mission store; a reviewer preview has none and records nothing. */
@@ -135,6 +136,7 @@ export function R08Screen({ repository, snapshot, onSaved, onHome, initialId, wo
     const st = statusOf(s);
     if (unfinished.has(s.id)) return "незавершене — продовжиться з того самого кроку";
     if (st.state === "new") return "ще не пройдено";
+    const again = againUk(st, today); if (again) return again;
     if (st.state === "due") return "перевірка сьогодні: нові речення, без правила";
     if (st.state === "waiting") return `перевірка на нових реченнях — ${whenUk(st.opens, today)}`;
     const o = inputOutcomes(s.id, snapshot.state.attempts).check;
@@ -144,6 +146,7 @@ export function R08Screen({ repository, snapshot, onSaved, onHome, initialId, wo
     const st = statusOf(s);
     if (unfinished.has(s.id)) return "незавершене — продовжиться з того самого кроку";
     if (st.state === "new") return "ще не пройдено";
+    const again = againUk(st, today); if (again) return again;
     if (st.state === "due") return `перевірка сьогодні: ${isGovernment(s) ? "ті самі дієслова, нові речення" : choosesForm(s) ? "нові речення" : "нові слова"}, без правила`;
     if (st.state === "waiting") return `перевірка на нових ${choosesForm(s) ? "реченнях" : "словах"} — ${whenUk(st.opens, today)}`;
     const o = stemOutcomes(s.id, snapshot.state.attempts).check;
@@ -153,6 +156,7 @@ export function R08Screen({ repository, snapshot, onSaved, onHome, initialId, wo
     const st = statusOf(s);
     if (unfinished.has(s.id)) return "незавершене — продовжиться з того самого кроку";
     if (st.state === "new") return "ще не пройдено";
+    const again = againUk(st, today); if (again) return again;
     if (st.state === "due") return "перевірка сьогодні: нові слова, без правила";
     if (st.state === "waiting") return `перевірка на нових словах — ${whenUk(st.opens, today)}`;
     const o = partsOutcomes(s.id, snapshot.state.attempts).check;
@@ -162,6 +166,7 @@ export function R08Screen({ repository, snapshot, onSaved, onHome, initialId, wo
     const st = statusOf(s);
     if (unfinished.has(s.id)) return "незавершене — продовжиться з того самого кроку";
     if (st.state === "new") return "ще не пройдено";
+    const again = againUk(st, today); if (again) return again;
     if (st.state === "due") return "перевірка сьогодні: нові пари, без правила";
     if (st.state === "waiting") return `перевірка на нових парах — ${whenUk(st.opens, today)}`;
     const o = linkOutcomes(s.id, snapshot.state.attempts).check;

@@ -1826,3 +1826,10 @@ The check of a draft reads 1.5 MB of word lists first. That began only after the
 - **Foot and end.** `ui/DraftBar.tsx` is the one foot of an unfinished task, `ui/TaskEnd.tsx` the one end: the next exercise of the same kind is the main button.
 - **Learning page.** Every row stands once; «Граматика» leads to its own page, whose button opens the next rule. `playToday` (`content/gameNames.ts`) is the only choice of the game of the day, for the learning page and «Ігри». The base check and the starting diagnostic are opened from «Мій прогрес».
 - **Limits.** No learner study; no study was found that measured learning with a hidden menu.
+
+## 30.12.2026: a missed check comes back (methods `spaced-retrieval`, `error-bottleneck-deliberate`; [research/pedagogy №41](../research/pedagogy/41-missed-checks-come-back-2026-12.md); owner request)
+
+- `discoveryStatus` (`packages/domain/src/corpusDiscovery.ts`) serves every set with a seven-day check. A check with a wrong first answer is now `waiting`/`due` with `again: true`, seven days after `lastReviewed`, at most `CHECK_AGAIN_MAX` = 2 times; then, or after a right one, `done`. No stored field or migration: an old card with a missed check becomes due by the same rule.
+- `checkSeen` says whether the material of a check may be shown. The outcome functions keep the first check, so a return never replaces the independent answer.
+- `ui/checkAgain.tsx` holds the wording for lists, the page of a set and the last screen. `formChecksDue` puts checks on new material before returns, and Home names a return as one.
+- Limits: the same sentences return; a check that went well does not; nothing measured with learners.

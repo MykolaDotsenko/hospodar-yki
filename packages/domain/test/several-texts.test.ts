@@ -98,7 +98,7 @@ describe("«Кілька текстів разом» (yki-constructive-alignment
     expect(packParts(blankState().attempts, set, "discover")).toBeNull();
     expect(packParts([{ ...two.attempts.find(a => a.grammarTag.startsWith("kt run"))!, firstAnswer: "a · b" }], set, "discover")).toBeNull();
     expect(packOutcomes("kt-test", two.attempts)).toMatchObject({ run: { keyed: { first: 4, second: 7, of: 9 }, empty: 4, seconds: [120, 700, 80], minutes: 15 }, check: { minutes: 0 } });
-    expect(discoveryStatus(set, two, localDate(later)).state).toBe("done");
+    expect(discoveryStatus(set, two, localDate(later))).toMatchObject({ state: "waiting", again: true });
   });
 
   it("an unfinished run comes back with its answers and its time; a broken, foreign or already saved one is refused", () => {

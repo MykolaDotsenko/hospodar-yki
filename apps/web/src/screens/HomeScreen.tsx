@@ -42,6 +42,9 @@ type RecallsDue = { external: number; pictures: number; first: "external" | "pic
 
 /** One recommended step: what the learner reads and where its button leads. `task`: the task it opens, when it is one. */
 interface Step { title: string; titleFi?: string; why: string; cta: string; go: HomeTarget; task?: string | null; move?: CourseMove; form?: FormCheck; photo?: NewPhoto; open?: Unfinished; prep?: PrepMove }
+/** A check that was missed a week ago is the same one again: Home must not promise new sentences or an unknown recording. */
+const returning = (a: TodayAction, s: Step): Step => a.kind !== "form_check" || !s.form?.again ? s : { ...s, title: `Ще раз: «${s.form.title_uk}».`, cta: "Спробувати ще раз",
+  why: `Чому зараз: тиждень тому тут вийшло не все. Згадай ще раз сам(а), а тоді подивись відповіді.${a.count > 1 ? ` Таких перевірок зараз ${a.count}.` : ""}` };
 /** What the learner reads for each recommended step: the action, why now, and the button. Never a level or a score. */
 /** `checkDays`: the delayed checks open today by day (dueCheckDays), so «why now» names the day and what is checked. */
 function describe(a: TodayAction, recalls: RecallsDue = { external: a.count, pictures: 0, first: "external" }, checkDays: readonly DueCheckDay[] = [],
@@ -178,7 +181,7 @@ export function daySteps({ state, goals, words, unfinished, history = null, with
   const plan = state ? todayPlan({ unfinished: unfinished && { diagnostic: unfinished.view === "diagnostic" }, prep: prep && { leads: prep.leads }, delayedDue, wordsDue: wordsToday, phrasesDue, grammarDue, formChecksDue: formChecks.length, recallsDue, photoRepeatsDue: photosBack.length, turns: skillTurns(state, localDate()), focus, mix, course: led ? { returnsDue: moves.filter(m => m.kind === "return").length, hasStep: !!step } : null, ...(parts ? { parts } : {}),
     hasAnyEvidence: state.attempts.length > 0 || knownTaskIds(state).size > 0 }) : [];
   // The unfinished lesson may be the very task the course or the preparation offers next: then it is said once.
-  const steps = plan.map(a => describe(a, recalls, checkDays, { back, step, form: formChecks[0], photo, open: unfinished, prep, prepWhy }, state)).filter((d, _, all) => d.open || !d.task || !all.some(x => x.open && x.task === d.task));
+  const steps = plan.map(a => returning(a, describe(a, recalls, checkDays, { back, step, form: formChecks[0], photo, open: unfinished, prep, prepWhy }, state))).filter((d, _, all) => d.open || !d.task || !all.some(x => x.open && x.task === d.task));
   /** Where an unfinished lesson belongs, so its screen leads back there: the unit of the course or the part of the exam. */
   const markOf = (id: string | null) => !id ? null : step?.kind === "step" && step.unit.steps[step.step]!.tasks.some(t => t.id === id) ? step.unit.id
     : prep && partSteps(prep.skill).some(s => s.tasks.some(t => t.id === id)) ? partMark(prep.skill) : null;

@@ -10,6 +10,7 @@ import { KeepWord } from "../ui/WordGlosses.tsx";
 import { Highlighted, Uk } from "./DiscoveryScreen.tsx";
 import type { R08Saving } from "./R08MissionScreen.tsx";
 import { startStep } from "../ui/stepStart.ts";
+import { AfterCheck, AgainNote } from "../ui/checkAgain.tsx";
 
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 /** Understanding and building are two results, said apart (E03-G02: never one score). */
@@ -70,7 +71,8 @@ export function PartsReread({ set, status, state, onExit, exitLabel = "До сп
     <section className="panel" aria-labelledby="parts-read-title">
       <p className="eyebrow">Навчання · з чого складене слово</p>
       <h1 id="parts-read-title" ref={heading} tabIndex={-1}><Uk text={set.title_uk} /></h1>
-      {status.state === "waiting" && <p className="feedback" role="status">Перевірка на нових словах — {whenUk(status.opens, localDate())}. Їх тут не показано.</p>}
+      <AgainNote status={status} />
+      {status.state === "waiting" && !status.again && <p className="feedback" role="status">Перевірка на нових словах — {whenUk(status.opens, localDate())}. Їх тут не показано.</p>}
       <Rule set={set} />
       {halves.map(h => (
         <div key={h.title}>
@@ -237,7 +239,7 @@ export function WordPartsRun({ set, mode, preview, onExit, exitLabel = "До с�
           <p>{partsUk(result)}</p>
           <p>Твій текст:</p><p lang="fi" className="own-answer-text">{session.own?.answer}</p>
           {learner && !check && savedDue && <p>Перевірка — {whenUk(savedDue, localDate())}: нові слова, без частин і правила до останньої відповіді.</p>}
-          {learner && check && <p>Цей набір завершено.</p>}
+          {learner && check && <AfterCheck id={set.id} state={saving?.snapshot.state} done="Цей набір завершено." />}
           <div className="actions">
             {learner && saving!.onNext && <button type="button" className="btn" onClick={saving!.onNext}>Наступний набір</button>}
             <button type="button" className={learner && saving!.onNext ? "btn secondary" : "btn"} onClick={onExit}>{exitLabel}</button>
