@@ -8312,9 +8312,21 @@
         {
           "file": "apps/web/e2e/timed-training.spec.ts",
           "contains": "a text with the clock: the task comes when the time starts, the clock takes the text as it stands, and what was missing is added without it and with all the help (yki-constructive-alignment, prompted-self-repair)"
+        },
+        {
+          "file": "apps/web/e2e/own-text-look.spec.ts",
+          "contains": "a place without a rule is a question: the sentence first, the usual form one tap away, the own repair is looked at again, and it works without a network (LEARN-11, prompted-self-repair)"
+        },
+        {
+          "file": "apps/web/e2e/own-text-look.spec.ts",
+          "contains": "the rules speak alone, and nothing is said to be missing (LEARN-11)"
+        },
+        {
+          "file": "packages/domain/test/finnish-form-guess.test.ts",
+          "contains": "only a question: never sure, never a place of the rules, with a form of the same word"
         }
       ],
-      "gap": "«Розбір тексту» sees about half of the mistakes in whole learner texts its rules have not met (71 of 141 in a kept-aside half; the texts are AI-written, not a learner corpus), the same after every LEARN task that ends in the learner's own Finnish; content, style and rarer forms get no feedback without a person. 24.12.2026: a person's opinion on a simulation's answers can be asked for in a file and kept beside them; the writing workshop has only the partner's questions and a ready request to copy. 23.12.2026: «Від завдання до тексту» (24 tasks) lets the learner find what a Finnish task asks for, show each asked thing in the own text and add what is missing; whether the sentence really does it is the learner's own mark. 24.12.2026: «Фрази для листа» adds tone: six phrases for two readers typed from memory, then a letter; a phrase the bank does not know is never called wrong, and nobody judges the tone of the letter. 24.12.2026: «Від свого до загального» asks for a short own answer, shows how one author's answer grew, and asks for the own answer again, wider; the app compares only the single sentences, nobody rates the text. 24.12.2026: twelve B2.1 sets (24 whole letters, messages and opinions) where the weaker text does everything asked and loses on tone, reasons or one-sidedness; three questions then lead back to the own text, and nobody checks the answers. 25.12.2026: the breakdown now asks about the course of thought before the forms, sets apart the forms that say another thing, and offers the learner's own look by the published criteria of levels 3 and 4. 28.12.2026: what repeated in the earlier unaided texts is named before the breakdown of a new draft and stands on the writing page of the preparation; 29.12.2026: more rules, measured on a set of texts nobody had read: 40 % of 397 places found (31 % before), 32 % corrected exactly; the learner is told «two of five», so nothing named does not mean nothing wrong."
+      "gap": "«Розбір тексту» and its questions about unusual forms see about 70 % of the mistakes in whole texts they have not met (532 of 758 in two closed sets, 31.12.2026; the rules alone 422; the texts are AI-written, not a learner corpus), the same after every LEARN task that ends in the learner's own Finnish; content, style and rarer forms get no feedback without a person. 24.12.2026: a person's opinion on a simulation's answers can be asked for in a file and kept beside them; the writing workshop has only the partner's questions and a ready request to copy. 23.12.2026: «Від завдання до тексту» (24 tasks) lets the learner find what a Finnish task asks for, show each asked thing in the own text and add what is missing; whether the sentence really does it is the learner's own mark. 24.12.2026: «Фрази для листа» adds tone: six phrases for two readers typed from memory, then a letter; a phrase the bank does not know is never called wrong, and nobody judges the tone of the letter. 24.12.2026: «Від свого до загального» asks for a short own answer, shows how one author's answer grew, and asks for the own answer again, wider; the app compares only the single sentences, nobody rates the text. 24.12.2026: twelve B2.1 sets (24 whole letters, messages and opinions) where the weaker text does everything asked and loses on tone, reasons or one-sidedness; three questions then lead back to the own text, and nobody checks the answers. 25.12.2026: the breakdown now asks about the course of thought before the forms, sets apart the forms that say another thing, and offers the learner's own look by the published criteria of levels 3 and 4. 28.12.2026: what repeated in the earlier unaided texts is named before the breakdown of a new draft and stands on the writing page of the preparation; 29.12.2026: more rules, measured on a set of texts nobody had read: 40 % of 397 places found (31 % before), 32 % corrected exactly; the learner is told «two of five», so nothing named does not mean nothing wrong."
     },
     {
       "id": "LEARN-12",
@@ -17900,6 +17912,14 @@
         {
           "file": "apps/web/e2e/real-finnish.spec.ts",
           "contains": "real Finnish: a miss is sent to its own place and asked once more, only then the key; a recording opens its answers when it sounds and hides its text (evidence-guided-listening, prompted-self-repair)"
+        },
+        {
+          "file": "apps/web/e2e/own-text-look.spec.ts",
+          "contains": "a place without a rule is a question: the sentence first, the usual form one tap away, the own repair is looked at again, and it works without a network (LEARN-11, prompted-self-repair)"
+        },
+        {
+          "file": "packages/domain/test/finnish-form-guess.test.ts",
+          "contains": "only a question: never sure, never a place of the rules, with a form of the same word"
         }
       ]
     },

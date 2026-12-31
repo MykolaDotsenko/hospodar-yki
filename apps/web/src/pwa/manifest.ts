@@ -11,7 +11,7 @@ export interface OfflinePack { id: "audio" | "words" | "stories" | "pictures" | 
 export interface OfflineManifest { buildId: string; shell: string[]; shellBytes: number; packs: OfflinePack[]; notOffline: { videos: number } }
 
 const ext = (f: string) => (f.split("?")[0]!.match(/\.([a-z0-9]+)$/i)?.[1] ?? "").toLowerCase();
-const SHELL = new Set(["html", "js", "css", "svg", "woff", "woff2", "ico", "json", "webmanifest", "vtt"]);
+const SHELL = new Set(["html", "js", "css", "svg", "woff", "woff2", "ico", "json", "webmanifest", "vtt", "bin"]);
 const AUDIO = new Set(["mp3", "ogg", "oga", "opus", "wav", "m4a"]);
 const PICTURES = new Set(["jpg", "jpeg", "png", "webp", "gif", "avif"]);
 const VIDEO = new Set(["webm", "mp4", "m4v", "mov"]);

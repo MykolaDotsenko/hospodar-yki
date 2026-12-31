@@ -1,6 +1,6 @@
 {
  "schema_version": "1.0.0",
- "name": "Sources of the word lists behind «Розбір тексту», as shown to the learner",
+ "name": "Sources of the word lists and of the form model behind «Розбір тексту», as shown to the learner",
  "sources": [
   {
    "title": "Kotimaisten kielten tutkimuskeskuksen nykysuomen sanalista, versio 1",
@@ -29,6 +29,27 @@
    "license": "CC BY-SA 4.0",
    "source_url": "https://github.com/UniversalDependencies/UD_Finnish-TDT",
    "used_for": "word-classes-v1.json"
+  },
+  {
+   "title": "Tatoeba (Finnish sentences)",
+   "author": "Tatoeba contributors",
+   "license": "CC BY 2.0 FR",
+   "source_url": "https://tatoeba.org",
+   "used_for": "form-weights-v1.bin, form-words-v1.json"
+  },
+  {
+   "title": "Finnish Wikipedia (wiki40b)",
+   "author": "Wikipedia contributors",
+   "license": "CC BY-SA 3.0",
+   "source_url": "https://fi.wikipedia.org",
+   "used_for": "form-weights-v1.bin, form-words-v1.json"
+  },
+  {
+   "title": "Common Voice (Finnish sentences)",
+   "author": "Common Voice contributors",
+   "license": "CC0 1.0",
+   "source_url": "https://github.com/common-voice/common-voice",
+   "used_for": "form-weights-v1.bin, form-words-v1.json"
   }
  ]
 }

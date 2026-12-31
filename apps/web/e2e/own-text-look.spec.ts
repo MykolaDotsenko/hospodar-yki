@@ -85,3 +85,51 @@ test("own text after a short task: a text without found places says only what th
   await expect(look).toContainText("не розуміє змісту, тож це не оцінка й не рівень");
   await expect(look).not.toContainText(/без помилок|все правильно|бездоганно/i);
 });
+
+const TOLD = "Hei! Ekopiste on pysäköintihallissa. Kerroin asiasta naapuri. Terveisin Olena";
+test("a place without a rule is a question: the sentence first, the usual form one tap away, the own repair is looked at again, and it works without a network (LEARN-11, prompted-self-repair)", async ({ page, context }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await situation(page, TOLD, "En tiedä. Voit kysyä kaupasta.");
+  const look = page.getByTestId("own-text-look"), usual = look.getByTestId("check-usual").locator("> li");
+  await expect(usual).toHaveCount(1);
+  await expect(look.getByRole("status").first()).toHaveText("Правила помилок не знайшли, але дещо варто перечитати.");
+  await expect(look.locator(".check-list > li")).toHaveCount(0);                                    // not among the mistakes
+  await expect(look.getByRole("heading", { name: "Що ще варто перевірити" })).toBeVisible();
+  await expect(look).toContainText("це запитання, а не виправлення");
+  await expect(usual.locator("mark")).toHaveText("naapuri");
+  await expect(usual).not.toContainText("naapurille");                                              // the form waits for a tap
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+  expect(await serious(page)).toEqual([]);
+
+  await context.setOffline(true);                                                                   // the weights are on the device now
+  await look.getByRole("button", { name: "Спершу виправити самостійно" }).click();
+  const field = look.getByRole("textbox");
+  await field.fill(TOLD.replace("naapuri.", "naapurin."));
+  await look.getByRole("button", { name: "Перевірити ще раз" }).click();
+  await expect(usual).toHaveAttribute("data-state", "changed");
+  await expect(usual).toContainText("Порівняй із тим, що тут зазвичай стоїть");
+  await field.fill(TOLD.replace("naapuri.", "naapurille."));
+  await look.getByRole("button", { name: "Перевірити ще раз" }).click();
+  await expect(usual).toHaveAttribute("data-state", "fixed");
+  await expect(usual).toContainText("Змінено так, як тут зазвичай пишуть.");
+  await field.fill(TOLD);
+  await look.getByRole("button", { name: "Перевірити ще раз" }).click();
+  await usual.getByRole("button", { name: /^Показати, що тут зазвичай стоїть/ }).click();
+  const form = look.getByTestId("check-usual-form");
+  await expect(form).toBeFocused();
+  await expect(form).toContainText("naapurille");
+  await context.setOffline(false);
+});
+
+test.describe("the table of usual forms cannot be loaded", () => {
+  test.use({ serviceWorkers: "block" });                                                            // else the offline copy hands it over
+  test("the rules speak alone, and nothing is said to be missing (LEARN-11)", async ({ page, context }) => {
+    let refused = 0;
+    await context.route(/form-(weights|words)-v1/, r => { refused++; return r.abort(); });
+    await situation(page, `${TOLD} Tulen koti illalla.`, "En tiedä. Voit kysyä kaupasta.");
+    const look = page.getByTestId("own-text-look");
+    await expect(look.locator(".check-list > li")).toHaveAttribute("data-rule", "where-to");
+    await expect(look.getByTestId("check-usual")).toHaveCount(0);
+    expect(refused).toBeGreaterThan(0);
+  });
+});

@@ -1,5 +1,5 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { cutText, formUk, groupFindings, noteExample, noteFamily, otherUk, placeStates, whyUk, type CheckFinding, type CheckRule, type PlaceState } from "@hospodar/domain";
+import { cutText, formUk, groupFindings, noteExample, noteFamily, otherUk, placeInSentence, placeStates, whyUk, type CheckFinding, type CheckRule, type PlaceState } from "@hospodar/domain";
 import { checkTexts, knownChecks, readyCheck } from "../check/textCheck.ts";
 import { CHECK_SOURCES_UK, noteFor } from "../content/textCheckNotes.ts";
 import { afterPress } from "./afterPress.ts";
@@ -70,6 +70,24 @@ function Place({ f, n, state, shown, repeated, earlier, onShow }: { f: CheckFind
 }
 
 /**
+ * «Що ще варто перевірити»: no rule spoke here, but in sentences like this one another form of the same word usually stands.
+ * The learner looks at the sentence first; the usual form is one tap away. A question, not a mistake: both may be right.
+ */
+function UsualForm({ f, text, state, shown, onShow }: { f: CheckFinding; text: string; state: PlaceState; shown: boolean; onShow: () => void }) {
+  const at = placeInSentence(text, f), form = formUk(f.form), right = useRef<HTMLParagraphElement>(null), asked = useRef(false);
+  useLayoutEffect(() => { if (shown && asked.current) { asked.current = false; right.current?.focus(); } }, [shown]);
+  return (
+    <li data-rule={f.rule} data-state={state}>
+      <p className="check-text" lang="fi">{at.before}<mark>{f.fragment}</mark>{at.after}</p>
+      {state === "fixed" && !shown ? <p className="cue-state">Змінено так, як тут зазвичай пишуть.</p>
+        : shown ? <p className="check-right" ref={right} tabIndex={-1} data-testid="check-usual-form">Зазвичай тут: <strong lang="fi">{f.fix}</strong>{f.or ? <> або <strong lang="fi">{f.or}</strong></> : form && f.form && <> — від <span lang="fi">{f.form.lemma}</span>, {form}</>}</p>
+        : <>{state === "changed" && <p className="cue-state">Змінено. Порівняй із тим, що тут зазвичай стоїть.</p>}
+          <div className="actions"><button type="button" className="btn secondary" onClick={() => { asked.current = true; onShow(); }}>Показати, що тут зазвичай стоїть<span className="visually-hidden">, про слово <span lang="fi">{f.fragment}</span></span></button></div></>}
+    </li>
+  );
+}
+
+/**
  * «Розбір твого тексту» (LEARN-11, LE-06; prompted-self-repair, feedback-uptake-not-rewriting): right after the text is saved,
  * every place the rules on this device can see — what is wrong, why, an example on another word; the right form one tap away.
  * The learner may first repair the text: it is checked again, and each place says whether it is fixed. Nothing of this is
@@ -82,7 +100,7 @@ export function TextCheck({ id, text, spoken = false, now, extra, practice, befo
   /** Rules that already spoke about an earlier text of the same task. */
   before?: ReadonlySet<CheckRule>; sources?: string; /** Kinds of place that repeated in earlier texts, and in how many. */ repeats?: ReadonlyMap<string, number>; /** Opened by a press: the title takes the focus. */ opened?: boolean; onTrain?: (setId: string) => void; practice?: (family: string) => { label: string; open: () => void } | null; title?: string; level?: "h2" | "h3" | "h4"; testId?: string;
 }) {
-  const uid = useId(), [mine, setMine] = useState<string | null>(null), [checked, setChecked] = useState(text), [shown, setShown] = useState<ReadonlySet<number>>(new Set()), [all, setAll] = useState(false), [whole, setWhole] = useState(false);
+  const uid = useId(), [mine, setMine] = useState<string | null>(null), [checked, setChecked] = useState(text), [shown, setShown] = useState<ReadonlySet<number>>(new Set()), [guessed, setGuessed] = useState<ReadonlySet<number>>(new Set()), [all, setAll] = useState(false), [whole, setWhole] = useState(false);
   const field = useRef<HTMLTextAreaElement>(null), wholeText = useRef<HTMLHeadingElement>(null), editing = mine !== null;
   useLayoutEffect(() => { if (editing) field.current?.focus(); }, [editing]);
   useLayoutEffect(() => { if (whole) wholeText.current?.focus(); }, [whole]);
@@ -96,7 +114,8 @@ export function TextCheck({ id, text, spoken = false, now, extra, practice, befo
   const g = useMemo(() => Array.isArray(first) ? groupFindings(first[0]!) : null, [first]);
   const states = useMemo(() => g && placeStates(g.places, text, edited, Array.isArray(again) ? again[0]! : g.places), [g, again, edited, text]);
   const linkStates = useMemo(() => g ? placeStates(g.links, text, edited, Array.isArray(again) ? again[0]! : g.links) : [], [g, again, edited, text]);
-  const rest = extra?.(g ? [...g.places, ...g.tone] : []);
+  const usualStates = useMemo(() => g ? placeStates(g.usual, text, edited, Array.isArray(again) ? again[0]! : g.usual) : [], [g, again, edited, text]);
+  const rest = extra?.(g ? [...g.places, ...g.tone, ...g.usual] : []);
   if (first === "failed") return rest ? <section className="own-text" aria-labelledby={`${uid}-t`} data-testid={testId}><H id={`${uid}-t`}>{title}</H>{rest}</section> : null;
   // a form that says another thing stops the reader; the others are mostly understood as they are, so they come after
   const places = g?.places ?? [], other = places.filter(f => f.other), plain = places.filter(f => !f.other), listed = [...other, ...(all ? plain : plain.slice(0, Math.max(0, AT_ONCE - other.length)))], done = states?.filter(s => s !== "open").length ?? 0;
@@ -108,11 +127,11 @@ export function TextCheck({ id, text, spoken = false, now, extra, practice, befo
       <H id={`${uid}-t`} {...(opened ? { ref: title_, tabIndex: -1 } : {})}>{title}</H>
       <p role="status">{!g ? "Розбираю текст…" : places.length > 0
         ? <>Знайдено {countUk(places.length, PLACES)}, {places.length % 10 === 1 && places.length % 100 !== 11 ? "яке" : "які"} варто змінити.{edited !== text && <> Змінено: {done} з {places.length}.</>}</>
-        : "Помилок програма не побачила."}</p>
+        : g.usual.length > 0 ? "Правила помилок не знайшли, але дещо варто перечитати." : "Помилок програма не побачила."}</p>
       {g && <>
         <OwnTextFlow key={text} text={text} notes={g.links} states={linkStates} {...(onTrain ? { onTrain } : {})} />
-        {places.length > 0 && <>
-          <MarkedText text={text} places={places} />
+        {places.length > 0 && <MarkedText text={text} places={places} />}
+        {places.length + g.usual.length > 0 && <>
           {now === undefined && (mine === null
             ? <div className="actions"><button type="button" className="btn secondary" onClick={() => setMine(text)}>Спершу виправити самостійно</button></div>
             : <>
@@ -128,6 +147,11 @@ export function TextCheck({ id, text, spoken = false, now, extra, practice, befo
           </>}
           {listed.some(f => !f.other) && <ol className="cue-list check-list">{listed.filter(f => !f.other).map(row)}</ol>}
           {places.length > listed.length && <div className="actions"><button type="button" className="btn secondary" onClick={() => setAll(true)}>Показати ще {countUk(places.length - listed.length, PLACES)}</button></div>}
+          {g.usual.length > 0 && <>
+            <H className="check-sub"><UkWithFi text={noteFor("usual-form").title_uk} /></H>
+            <p><UkWithFi text={noteFor("usual-form").why_uk} /></p>
+            <ul className="cue-list" data-testid="check-usual">{g.usual.map((f, i) => <UsualForm key={f.start} f={f} text={text} state={usualStates[i]!} shown={guessed.has(i)} onShow={() => setGuessed(new Set([...guessed, i]))} />)}</ul>
+          </>}
         </>}
         {g.tone.length > 0 && <>
           <H className="check-sub">Розмовні форми</H>

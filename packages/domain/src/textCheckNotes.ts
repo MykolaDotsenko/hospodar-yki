@@ -12,6 +12,7 @@ export const CHECK_RULES = [
   "buy-where", "duration", "relative", "become", "very", "more", "imperative", "split", "tell", "these", "word-choice", "set-phrase", "well", "clock", "order", "each", "any", "also",
   "and-not", "on-adjective", "as", "language", "condition", "superlative", "experiencer", "passive", "indirect", "extra-comma", "travel", "predicate", "copula",
   "link-who", "link-which", "link-where", "link-promise", "link-double", "link-koska", "link-ja", "link-same", "link-why",
+  "usual-form",
 ] as const;
 export type CheckRule = (typeof CHECK_RULES)[number];
 /** A form that is right Finnish for another meaning (formImpact.ts, R04-T04). */
@@ -33,6 +34,8 @@ export interface CheckFinding {
   sure: boolean;
   /** What to write instead of the fragment; null when the program only knows that something is wrong. */
   fix: string | null;
+  /** «usual-form» only: another form that is nearly as likely as `fix`. */
+  or?: string;
   /** The dictionary form the reason speaks about. */
   lemma?: string;
   /** The case that `lemma` asks for («ela»), when the reason is what a word asks for. */
@@ -67,9 +70,11 @@ export interface TextCheckGroups {
   links: CheckFinding[];
   /** Words no list has, or whose nearest word is far: only a question to the learner. */
   doubts: CheckFinding[];
+  /** Places where another form of the same word usually stands in such a sentence (finnishFormGuess.ts): a question, no reason known. */
+  usual: CheckFinding[];
 }
 export function groupFindings(findings: readonly CheckFinding[]): TextCheckGroups {
-  return { places: findings.filter(f => f.sure && f.layer !== "tone" && f.layer !== "link"), tone: findings.filter(f => f.sure && f.layer === "tone"), links: findings.filter(f => f.layer === "link"), doubts: findings.filter(f => !f.sure && f.layer !== "link") };
+  return { places: findings.filter(f => f.sure && f.layer !== "tone" && f.layer !== "link"), tone: findings.filter(f => f.sure && f.layer === "tone"), links: findings.filter(f => f.layer === "link"), doubts: findings.filter(f => !f.sure && f.layer !== "link" && f.rule !== "usual-form"), usual: findings.filter(f => f.rule === "usual-form") };
 }
 /** The text cut at the findings, so that a screen can mark each place: every character of the text is in exactly one piece. */
 export function cutText(text: string, findings: readonly CheckFinding[]): { text: string; finding: CheckFinding | null }[] {
@@ -90,12 +95,12 @@ export function placeInSentence(text: string, f: Pick<CheckFinding, "start" | "e
   return { before: text.slice(a, f.start).trimStart(), after: text.slice(f.end, Math.min(text.length, b + 1)).trimEnd() };
 }
 
-const CASES: Readonly<Record<string, string>> = { nom: "основна форма", gen: "генітив, -n", par: "партитив, -a/-ä або -ta/-tä", ine: "«де? у чому?», -ssa/-ssä", ela: "«звідки? про що?», -sta/-stä", ill: "«куди? у що?», -an/-en/-seen",
+const CASES: Readonly<Record<string, string>> = { nom: "основна форма", gen: "генітив, -n", par: "партитив, -a/-ä або -ta/-tä", ine: "«де? у чому?», -ssa/-ssä", ela: "«звідки? про що?», -sta/-stä", ill: "«куди? у що?», наприклад -oon, -iin, -seen",
   ade: "«на чому? чим?», -lla/-llä", abl: "аблатив, -lta/-ltä", all: "«кому? на що?», -lle", ess: "«ким? як хто?», -na/-nä", tra: "«ким стати? якою мовою?», -ksi" };
 /** «{need}»: the case a word asks for, said through its question and its ending. */
 export const caseUk = (c: string): string => CASES[c] ?? c;
 const PERSONS: Readonly<Record<string, string>> = { sg1: "«я»", sg2: "«ти»", sg3: "«він, вона»", pl1: "«ми»", pl2: "«ви»", pl3: "«вони»" };
-/** What form the right word is in, for the line «від kauppa: «куди?», -an/-en/-seen»; null when there is nothing useful to say. */
+/** What form the right word is in, for the line «від kauppa: «куди?», наприклад -oon»; null when there is nothing useful to say. */
 export function formUk(f: CheckFinding["form"]): string | null {
   if (!f) return null;
   const [a, b] = f.tag.split(".") as [string, string | undefined];
@@ -140,7 +145,7 @@ export function placeStates(places: readonly CheckFinding[], before: string, now
     const at = left.indexOf(`${f.rule}|${f.fragment.toLocaleLowerCase("fi-FI")}`);
     if (at >= 0) { left.splice(at, 1); return "open"; }
     if (now === before) return "open";
-    return f.fix !== null && times(now, f.fix) > times(before, f.fix) ? "fixed" : short ? "open" : "changed";
+    return [f.fix, f.or].some(w => w && times(now, w) > times(before, w)) ? "fixed" : short ? "open" : "changed";
   });
 }
 

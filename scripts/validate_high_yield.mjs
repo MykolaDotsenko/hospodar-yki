@@ -35,10 +35,10 @@ ok(cues.length===33&&new Set(cues.map(c=>c.rule)).size===cues.length,"Own-text c
 for(const c of cues)ok(c.id===`cue-${c.rule}`&&c.title_uk&&/\?/.test(c.ask_uk)&&c.examples.length>=2&&c.examples.every(e=>e.fi&&e.uk),"Bad own-text cue "+c.id);
 // «Розбір тексту»: one explanation per rule of packages/domain finnishCheck.ts, an example on another word, and the authors of the word lists.
 const notes=load(root+"text-check-notes-v1.json");
-ok(notes.length===82&&new Set(notes.map(c=>c.rule)).size===notes.length,"Text check: one card per rule");
+ok(notes.length===83&&new Set(notes.map(c=>c.rule)).size===notes.length,"Text check: one card per rule");
 for(const c of notes)ok(c.id===`check-${c.rule}`&&c.title_uk&&c.why_uk&&c.why_uk.length<=220&&c.examples.length&&c.examples.every(e=>e.fi&&e.uk&&!/[а-яіїєґ]/i.test(e.fi)),"Bad text-check card "+c.id);
 const lists=JSON.parse(fs.readFileSync("knowledge/dictionaries/fi/sources-v1.json","utf8")).sources;
-ok(lists.length===4&&lists.every(s=>s.title&&s.author&&s.license&&s.used_for),"Text check: licence and authors of the word lists");
+ok(lists.length===7&&lists.every(s=>s.title&&s.author&&s.license&&s.used_for),"Text check: licence and authors of the word lists");
 const forms=JSON.parse(fs.readFileSync("knowledge/dictionaries/b1/word-forms-v1.json","utf8"));
 ok(forms.license==="CC BY-SA 4.0"&&forms.provenance.length===3&&forms.provenance.every(s=>s.author&&s.license&&s.source_url),"Word forms: licence and authors");
 for(const k of ["one","many","inf","real"]){const words=forms[k].split(" ");ok(words.length===new Set(words).size&&words.every(x=>/^[a-zåäö-]+$/.test(x)),`Word forms: list ${k}`)}
