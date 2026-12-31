@@ -16,8 +16,7 @@ const all = parts.flatMap(r => r.items.map(i => ({ r, i })));
 /** People, places and one adverb the word list does not hold, in any case. */
 const NAME = /: (Emilia|Esa|Juho|Kati|Mervi(llä)?|Mikolla|Saimaa|Silja|Tara(ksella|ksen)|Vilma|Aho|Ahvenanmaa|Ann[aei]|Anneli|Ant(ti|in)|Anu|Arttu|Eero|Eetu|Elina|Ella?|Elli|Emma|Hanna|Heikki|Ida|Iida|Ilkka|Iryna|Jaana|Jari|Joel|Johanna|Jouni|Juha|Kaisa|Katja|Kimmo|Laura|Lauri|Leena|Leo|Liisa|Mari[ao]|Marko|Matias|Mikael|Mikko|Mikon|Minna|Misu|Musti|Nea|Nina|Noora|Oksana|Olena|Olga|Olli|Oskar|Outi|Paavo|Pasi|Pentti|Petra|Petri|Reetta|Toissapäivä|Ulla|Reijo|Riik?ka|Riitta|Riita|Saara|Sami|Samuli|Sanna|Seija|Sirpa|Sofia|Taras|Teemu|Tero|Timo|Tuula|Veera|Veeti|Ville|Väinö)[a-zäö]* ·/;
 /** Correct sentences the cautious checker still marks: read by hand, each by its rule and the words it marks. */
-const FALSE_ALARM = new Set(["adposition takki", "word-dots Väinö", "word-length Veeti", "compound posti laatikosta", "object meitä", "person on", "tense Luuletko", "tense Epäilen",
-  "quantity oppilaat", "adposition lämpimät vaatteet", "quantity kaikki", "buy-where netissä", "tense kertoo", "adposition lasku", "person maalaisi"]);
+const FALSE_ALARM = new Set(["adposition takki", "word-dots Väinö", "word-length Veeti", "compound posti laatikosta", "object meitä", "person on", "tense Luuletko"]);
 const words = (s: string) => s.match(/[A-Za-zÅÄÖåäö-]+/g) ?? [];
 
 describe("«Граматика крок за кроком»: the bank of rules (explicit-context-grammar, contrast-uk-fi)", () => {

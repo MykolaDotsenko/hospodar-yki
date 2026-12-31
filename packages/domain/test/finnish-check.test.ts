@@ -173,6 +173,15 @@ describe("«Розбір тексту»: the explanation beside each place (bala
     expect(marked("Kaikki lahjat on ostettu.")).toEqual([]);
     expect(marked("Kaikki lapset on kotona.")).toEqual(["person: on → ovat"]);
   });
+  it("a small word that belongs to the verb, a time of day, a report of the past and «if one did» are right; the same words used wrongly are still marked", () => {
+    for (const ok of ["Kello neljä oppilaat lähtevät kotiin.", "Kellon lyödessä kaksitoista kaikki nostivat lasinsa.", "Lapset, pukekaa lämpimät vaatteet päälle!", "Käydään lasku läpi yhdessä!",
+      "Löydät halvan lennon vertailemalla hintoja netissä.", "Lehti kertoo matkailijoiden määrän kasvaneen viime vuonna.", "Epäilen jonkun varastaneen pyöräni eilen.", "Keittiöstä saisi valoisamman, jos seinät maalaisi valkoisiksi."]) expect([ok, marked(ok)]).toEqual([ok, []]);
+    expect(marked("Kaksi oppilaat tulivat myöhässä.")).toEqual(["quantity: oppilaat → oppilasta"]);
+    expect(marked("Pallo on tuoli päälle.")).toEqual(["adposition: tuoli → tuolin"]);
+    expect(marked("Löysin puhelimen netissä.")).toEqual(["buy-where: netissä → netistä"]);
+    expect(marked("Eilen ostan uuden puhelimen.")).toEqual(["tense: ostan → ostin"]);
+    expect(marked("Jos lapset ostaisi jäätelöä, äiti suuttuisi.")).toEqual(["person: ostaisi → ostaisivat"]);
+  });
   it("names the form of the right word in the learner's language", () => {
     expect(formUk({ lemma: "kauppa", tag: "sg.ill" })).toBe("«куди? у що?», -an/-en/-seen");
     expect(formUk({ lemma: "asua", tag: "pres.sg1" })).toBe("теперішній час, «я»");
