@@ -165,6 +165,18 @@ test("a recording heard twice, interrupted: the step, the first answers and the 
   await expect(page.getByText("Послухати весь уривок")).toHaveCount(2);
 });
 
+test("a recording heard twice: when the browser answers late that the first listening has begun, the second one still offers its own start", async ({ page }) => {
+  await page.addInitScript(() => { HTMLMediaElement.prototype.play = () => new Promise(r => setTimeout(() => { (window as unknown as { begun: number }).begun = 1; r(); }, 1500)); });
+  await openSet(page);
+  await toTheEnd(page, /^Почати запис/);
+  await press(page, "Далі: слухати вдруге");
+  await expect(heading(page, "Друге прослуховування")).toBeVisible();
+  expect(await page.evaluate(() => (window as unknown as { begun?: number }).begun ?? 0)).toBe(0);      // the answer comes only now
+  await page.waitForFunction(() => (window as unknown as { begun?: number }).begun === 1);
+  await expect(player(page).getByRole("button", { name: /^Слухати вдруге/ })).toBeVisible();
+  await expect(player(page)).toHaveAttribute("data-state", "still");
+});
+
 test("a recording heard twice makes its lesson a repeat (LE-01): the questions of the lesson are practice then, and the reason is said", async ({ page }) => {
   const l = set.listen;
   await openSet(page);
