@@ -88,6 +88,15 @@ on:
       - assets/audio/human/siivousfirma/**
       - assets/audio/human/suomea-ammattiin/**
       - assets/audio/human/synagoga-vierailu/**
+      - assets/audio/human/puheluita-toista/**
+      - assets/audio/human/palvelutilanteita/**
+      - assets/audio/human/tyoelaman-puhetilanteet/**
+      - assets/audio/human/yrittajan-tarina/**
+      - assets/audio/human/kestava-matkailu/**
+      - assets/audio/human/matkailuinnovaatiot/**
+      - assets/audio/human/matkailun-vaikutukset/**
+      - assets/audio/human/tutkijan-tyo/**
+      - assets/audio/human/oppimisvaikeus-aikuisena/**
       - learning/exercises/b1/audio-long/human-talk-v1.json
       - assets/audio/human/nopea-puhe/**
       - assets/audio/human/asenne/**
@@ -198,6 +207,15 @@ on:
       - assets/audio/human/siivousfirma/**
       - assets/audio/human/suomea-ammattiin/**
       - assets/audio/human/synagoga-vierailu/**
+      - assets/audio/human/puheluita-toista/**
+      - assets/audio/human/palvelutilanteita/**
+      - assets/audio/human/tyoelaman-puhetilanteet/**
+      - assets/audio/human/yrittajan-tarina/**
+      - assets/audio/human/kestava-matkailu/**
+      - assets/audio/human/matkailuinnovaatiot/**
+      - assets/audio/human/matkailun-vaikutukset/**
+      - assets/audio/human/tutkijan-tyo/**
+      - assets/audio/human/oppimisvaikeus-aikuisena/**
       - learning/exercises/b1/audio-long/human-talk-v1.json
       - assets/audio/human/nopea-puhe/**
       - assets/audio/human/asenne/**

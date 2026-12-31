@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-31",
+  "purpose": "Short passages of a panel talk about new ideas in tourism, for LEARN listening (learning/exercises/b1/audio-long/human-talk-v1.json). Not an exam recording.",
+  "work": "Kestävien matkailuinnovaatioiden merkitys ja toteutus Suomessa -paneelikeskustelu (video)",
+  "speakers": "Nina Vesterinen",
+  "publisher": "Itä-Suomen yliopisto",
+  "source_page": "https://aoe.fi/#/materiaali/6281",
+  "source_files": [
+    {
+      "file": "https://aoe.fi/api/v1/download/file/uefkestavatmatkailuinnovaatiottekstitys-1794405702950.mp4",
+      "sha256": "803275d8c8de71f3fb27a07df8f5d4530e36af83fc36e5c9476206f31e135448",
+      "bytes": 408496318
+    }
+  ],
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "speaker_note": "The publisher names the guests; the speaker was taken from the introductions.",
+  "changes": "The passages are cut out of the publisher's recording, mixed to one channel, brought to one loudness with a 40 ms fade at each end and saved as MP3 (96 kb/s). The captions are new: the words come from two independent speech recognisers, and each word was scored against the sound. Fillers (niinku, tota), repetitions and false starts are left out; colloquial forms are kept as they are said. The passages and the captions are shared under the same licence, CC BY-SA 4.0.",
+  "about_uk": "туристи в Гельсінкі",
+  "voice_uk": "жива розповідь, розмовна мова, швидкий темп",
+  "credit_uk": "Говорить Nina Vesterinen. Запис Itä-Suomen yliopisto",
+  "captions_note_uk": "Видавець не дав тексту розмови. Його склали з двох програм розпізнавання, а кожне слово автоматично звірили зі звуком; на слух текст ніхто не звіряв. Розмовні форми залишено, а повтори й слова-заповнювачі (niinku, tota) пропущено.",
+  "checked_by_ear": false,
+  "total_seconds": 45.9,
+  "total_bytes": 551124,
+  "items": [
+    {
+      "id": "kuinka-monta-turistia",
+      "title_fi": "Aika monta",
+      "path": "assets/audio/human/matkailuinnovaatiot/kuinka-monta-turistia.mp3",
+      "captions_path": "assets/audio/human/matkailuinnovaatiot/kuinka-monta-turistia.fi.vtt",
+      "start_seconds": 1241.98,
+      "end_seconds": 1287.84,
+      "duration_seconds": 45.9,
+      "gain_db": -0.6,
+      "bytes": 551124,
+      "sha256": "f94f32c07b775b021e3f87efd678d183d3d3593752cd273f425706db88d16704"
+    }
+  ]
+}

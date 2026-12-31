@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-31",
+  "purpose": "Short passages of an acted telephone call about a trainee place, for LEARN listening (learning/exercises/b1/audio-long/human-talk-v1.json). Not an exam recording.",
+  "work": "Communication and interaction in mother tongue, Finnish as a second language (VVAI22): task 1C, sound files 1 and 2",
+  "speakers": "Anne Kolehmainen and the other authors of the course (the two voices are not named)",
+  "publisher": "VIERKO; Savon ammattiopisto, Tampereen seudun ammattiopisto Tredu, Ylä-Savon ammattiopisto, Ammattiopisto Lappia, WinNova",
+  "source_page": "https://aoe.fi/#/materiaali/4333",
+  "source_files": [
+    {
+      "part": 1,
+      "file": "https://aoe.fi/api/v1/download/file/vierkos2materiaalintehtavan1caanitiedostoosa1-1732618449728.m4a",
+      "sha256": "fee104eb8accbace63da93a3d3c1affc759db48a78fd534e1b51baad6076a184",
+      "bytes": 1167447
+    },
+    {
+      "part": 2,
+      "file": "https://aoe.fi/api/v1/download/file/vierkos2materiaalintehtavan1caanitiedostoosa2-1732618449870.m4a",
+      "sha256": "4559ecb17c75db8524caf05c7e315b9927c5015fe101bba428a443c920c0b2cc",
+      "bytes": 1019435
+    }
+  ],
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "speaker_note": "An acted call made for the course; the publisher does not name the two voices.",
+  "changes": "The passages are cut out of the publisher's recording, mixed to one channel, brought to one loudness with a 40 ms fade at each end and saved as MP3 (96 kb/s). The captions are new: the words come from two independent speech recognisers, and each word was scored against the sound. Fillers (niinku, tota), repetitions and false starts are left out; colloquial forms are kept as they are said. The passages and the captions are shared under the same licence, CC BY 4.0.",
+  "about_uk": "дзвінки щодо місця практики",
+  "voice_uk": "розіграна розмова двох людей, розмовна мова, спокійний темп",
+  "credit_uk": "Матеріал підготували Anne Kolehmainen та інші автори курсу VIERKO; хто говорить, видавець не назвав",
+  "captions_note_uk": "Видавець не дав тексту розмови. Його склали з двох програм розпізнавання, а кожне слово автоматично звірили зі звуком; на слух текст ніхто не звіряв. Розмовні форми залишено, а повтори й слова-заповнювачі (niinku, tota) пропущено.",
+  "checked_by_ear": false,
+  "total_seconds": 118.34,
+  "total_bytes": 1420732,
+  "items": [
+    {
+      "id": "harjoittelupaikka-puhelimessa",
+      "title_fi": "Hetki aikaa puhua",
+      "path": "assets/audio/human/puheluita-toista/harjoittelupaikka-puhelimessa.mp3",
+      "captions_path": "assets/audio/human/puheluita-toista/harjoittelupaikka-puhelimessa.fi.vtt",
+      "part": 1,
+      "start_seconds": 6.8,
+      "end_seconds": 67.8,
+      "duration_seconds": 61.05,
+      "gain_db": 3.5,
+      "bytes": 732936,
+      "sha256": "3f81f7eb7b2041b125aae78ad7b911943b6ce2d6f1b7a4758adf7791b46d3ef6"
+    },
+    {
+      "id": "haastattelu-sovitaan",
+      "title_fi": "Tervetuloa käymään",
+      "path": "assets/audio/human/puheluita-toista/haastattelu-sovitaan.mp3",
+      "captions_path": "assets/audio/human/puheluita-toista/haastattelu-sovitaan.fi.vtt",
+      "part": 2,
+      "start_seconds": 1.02,
+      "end_seconds": 58.26,
+      "duration_seconds": 57.29,
+      "gain_db": 2.9,
+      "bytes": 687796,
+      "sha256": "7c42c0eebbc382697cd7fb9638c47b342da898b6ca6bf3800a62dafbf0e93707"
+    }
+  ]
+}

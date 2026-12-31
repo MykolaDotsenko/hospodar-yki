@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-31",
+  "purpose": "Short passages of acted service talks and one introduction, for LEARN listening (learning/exercises/b1/audio-long/human-talk-v1.json). Not an exam recording.",
+  "work": "S2: suomeksi ammattiin tukimateriaali (Moodle course)",
+  "speakers": "Sirpa Karjalainen, Anne Vimpari, Inka Ukonmaanaho (authors of the course; the voices of the acted talks are not named)",
+  "publisher": "Koulutuskuntayhtymä OSAO",
+  "source_page": "https://aoe.fi/#/materiaali/595",
+  "source_files": [
+    {
+      "part": 1,
+      "file": "https://aoe.fi/api/v1/download/file/varmuuskopiomoodle2course7022s212365202008271323nu-1598527953915.mbz",
+      "member": "files-5b7e74c9ceb99.mp3",
+      "sha256": "aac89797eae55ea4f7185e9f1d54d62c891d873f62817a389ea98dc7fd9e3251",
+      "bytes": 1762971
+    },
+    {
+      "part": 2,
+      "file": "https://aoe.fi/api/v1/download/file/varmuuskopiomoodle2course7022s212365202008271323nu-1598527953915.mbz",
+      "member": "files-5b6976670b16d.mp3",
+      "sha256": "964183bda73d05a3a1ed93fb4568ce0b16c77f09162270e53d35d84e0d7176d2",
+      "bytes": 988599
+    },
+    {
+      "part": 3,
+      "file": "https://aoe.fi/api/v1/download/file/varmuuskopiomoodle2course7022s212365202008271323nu-1598527953915.mbz",
+      "member": "Esittely.m4a",
+      "sha256": "03b25a96a40051853f01502b51e4e6cf67a172a0daeea56a89c3e33c08e7b107",
+      "bytes": 1826392
+    },
+    {
+      "part": 4,
+      "file": "https://aoe.fi/api/v1/download/file/varmuuskopiomoodle2course7022s212365202008271323nu-1598527953915.mbz",
+      "member": "files-5bae0df80dcde.wav",
+      "sha256": "25295c715ca292fbc81e5106d574ecc482772ef4ca08df10f075aaf2a09bf6d1",
+      "bytes": 146713042
+    }
+  ],
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "speaker_note": "Acted talks made for the course; the publisher does not name the voices. The recording lies inside the publisher's course package (a Moodle backup); the hash is of the recording itself, named in member.",
+  "changes": "The passages are cut out of the publisher's recording, mixed to one channel, brought to one loudness with a 40 ms fade at each end and saved as MP3 (96 kb/s). The captions are new: the words come from two independent speech recognisers, and each word was scored against the sound. Fillers (niinku, tota), repetitions and false starts are left out; colloquial forms are kept as they are said. The passages and the captions are shared under the same licence, CC BY-SA 4.0.",
+  "about_uk": "у ресторані та в автомайстерні",
+  "voice_uk": "розіграні розмови й одна розповідь про себе, розмовна мова, живий темп",
+  "credit_uk": "Матеріал підготували Sirpa Karjalainen, Anne Vimpari та Inka Ukonmaanaho; хто говорить, видавець не назвав",
+  "captions_note_uk": "Видавець не дав тексту розмови. Його склали з двох програм розпізнавання, а кожне слово автоматично звірили зі звуком; на слух текст ніхто не звіряв. Розмовні форми залишено, а повтори й слова-заповнювачі (niinku, tota) пропущено.",
+  "checked_by_ear": false,
+  "total_seconds": 352.0,
+  "total_bytes": 4226506,
+  "items": [
+    {
+      "id": "poyta-isolle-joukolle",
+      "title_fi": "Varaus ravintolaan",
+      "path": "assets/audio/human/palvelutilanteita/poyta-isolle-joukolle.mp3",
+      "captions_path": "assets/audio/human/palvelutilanteita/poyta-isolle-joukolle.fi.vtt",
+      "part": 1,
+      "start_seconds": 8.44,
+      "end_seconds": 69.02,
+      "duration_seconds": 60.63,
+      "gain_db": 14.3,
+      "bytes": 727920,
+      "sha256": "b1d914e8da5f49b13f7039c1393d6a23175fd321a06b4a1e02761952807a55e3",
+      "voice_uk": "розіграна розмова, розмовна мова, живий темп"
+    },
+    {
+      "id": "kuka-syo-mitakin",
+      "title_fi": "Kuka syö mitäkin?",
+      "path": "assets/audio/human/palvelutilanteita/kuka-syo-mitakin.mp3",
+      "captions_path": "assets/audio/human/palvelutilanteita/kuka-syo-mitakin.fi.vtt",
+      "part": 1,
+      "start_seconds": 69.44,
+      "end_seconds": 103.92,
+      "duration_seconds": 34.51,
+      "gain_db": 14.9,
+      "bytes": 414451,
+      "sha256": "905492ab094d0aa5cfc89da1f94798c72fa0248fc4dc7a7c27e064953b7c1cf4",
+      "voice_uk": "розіграна розмова, розмовна мова, живий темп"
+    },
+    {
+      "id": "lounas-kahdelle",
+      "title_fi": "Tulen ihan pian",
+      "path": "assets/audio/human/palvelutilanteita/lounas-kahdelle.mp3",
+      "captions_path": "assets/audio/human/palvelutilanteita/lounas-kahdelle.fi.vtt",
+      "part": 2,
+      "start_seconds": 0.96,
+      "end_seconds": 66.22,
+      "duration_seconds": 65.31,
+      "gain_db": 17.2,
+      "bytes": 784031,
+      "sha256": "8fb102fa71312077c49ed7515bffa6fb8e0b3c309d5db0ad777c5dd9b70a28ed",
+      "voice_uk": "розіграна розмова, розмовна мова, живий темп"
+    },
+    {
+      "id": "inkan-esittely",
+      "title_fi": "Hei, minun nimeni on Inka",
+      "path": "assets/audio/human/palvelutilanteita/inkan-esittely.mp3",
+      "captions_path": "assets/audio/human/palvelutilanteita/inkan-esittely.fi.vtt",
+      "part": 3,
+      "start_seconds": 0.94,
+      "end_seconds": 70.68,
+      "duration_seconds": 69.77,
+      "gain_db": 2.6,
+      "bytes": 837635,
+      "sha256": "529d406ad25f2f98030d4d6dad2b817755e4b6c65417462f629e8a03780e50f5",
+      "voice_uk": "жива розповідь, розмовна мова, живий темп"
+    },
+    {
+      "id": "auto-savuttaa",
+      "title_fi": "Musta pilvi perässä",
+      "path": "assets/audio/human/palvelutilanteita/auto-savuttaa.mp3",
+      "captions_path": "assets/audio/human/palvelutilanteita/auto-savuttaa.fi.vtt",
+      "part": 4,
+      "start_seconds": 47.76,
+      "end_seconds": 89.5,
+      "duration_seconds": 41.77,
+      "gain_db": 10.0,
+      "bytes": 501596,
+      "sha256": "8205704bf5a84ca2629c85d442493f3e5cf25908c07ef8d5b8f6c6fca619c489",
+      "voice_uk": "розіграна розмова, розмовна мова, живий темп"
+    },
+    {
+      "id": "auto-seisoo",
+      "title_fi": "Se ei siitä tykkää",
+      "path": "assets/audio/human/palvelutilanteita/auto-seisoo.mp3",
+      "captions_path": "assets/audio/human/palvelutilanteita/auto-seisoo.fi.vtt",
+      "part": 4,
+      "start_seconds": 218.16,
+      "end_seconds": 254.62,
+      "duration_seconds": 36.49,
+      "gain_db": 10.7,
+      "bytes": 438275,
+      "sha256": "fc11e59fcb21a5841d1662471be053378b5fc687207fefb64371a30b726af200",
+      "voice_uk": "розіграна розмова, розмовна мова, живий темп"
+    },
+    {
+      "id": "auto-ujeltaa",
+      "title_fi": "Härveli matkailuautossa",
+      "path": "assets/audio/human/palvelutilanteita/auto-ujeltaa.mp3",
+      "captions_path": "assets/audio/human/palvelutilanteita/auto-ujeltaa.fi.vtt",
+      "part": 4,
+      "start_seconds": 641.18,
+      "end_seconds": 684.66,
+      "duration_seconds": 43.52,
+      "gain_db": 10.2,
+      "bytes": 522598,
+      "sha256": "24cfabd4e92f15d153e3d23d8823e68a1cdec49883d7c51251b3c809bf26992e",
+      "voice_uk": "розіграна розмова, розмовна мова, живий темп"
+    }
+  ]
+}

@@ -125,7 +125,7 @@ export function skillKinds(strand: Strand, state: LearnerState, has: (v: HomeTar
         sets("twice", "twice", "Послухати двічі", "Як у тренувальному тесті: питання, запис, відповіді, той самий запис удруге.", twiceSets),
       ] },
       { title_uk: "Як говорять насправді", kinds: [
-        list("talks", "listening", "talks", "Жива розмова", "Уривки справжніх розмов про роботу, дітей, крамниці й подорожі.", byLevel(talkLessons), heard, l => l.title_fi, ["уривок", "уривки", "уривків"]),
+        list("talks", "listening", "talks", "Жива розмова", "Живі голоси: робота, діти, крамниці, подорожі.", byLevel(talkLessons), heard, l => l.title_fi, ["уривок", "уривки", "уривків"]),
         list("videos", "listening", "videos", "Живі люди на відео", "Люди розповідають про себе своїм темпом. Можна дивитися частинами.", byLevel(videoLessons), heard, l => l.title_fi, ["відео", "відео", "відео"]),
         sets("real", "real", "Справжня фінська", "Блоги, новини й живі записи: текст і запис чергуються.", realThemes, THEMES),
         sets("scenes", "scenes", "Живі сцени", "Ресторан на відео: зрозумій розмову, а тоді скажи те саме сам(а).", videoScenes as readonly { id: string; title_uk: string }[], ["сцена", "сцени", "сцен"]),

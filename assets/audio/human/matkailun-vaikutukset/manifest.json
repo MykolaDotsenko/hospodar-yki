@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-31",
+  "purpose": "Short passages of a lecture about what tourism gives and takes, for LEARN listening (learning/exercises/b1/audio-long/human-talk-v1.json). Not an exam recording.",
+  "work": "Kestävä matkailuliiketoiminta (video)",
+  "speakers": "Juho Pesonen",
+  "publisher": "Itä-Suomen yliopisto",
+  "source_page": "https://aoe.fi/#/materiaali/5132",
+  "source_files": [
+    {
+      "file": "https://aoe.fi/api/v1/download/file/kestavamatkailuliiketoiminta-1757073614106.mp4",
+      "sha256": "46af3874042c98f0a80f4b3a31ff8e6ef7dfe833aee66a0d5bc89676964e668e",
+      "bytes": 476470767
+    }
+  ],
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "speaker_note": "The speaker is named by the publisher.",
+  "changes": "The passages are cut out of the publisher's recording, mixed to one channel, brought to one loudness with a 40 ms fade at each end and saved as MP3 (96 kb/s). The captions are new: the words come from two independent speech recognisers, and each word was scored against the sound. Fillers (niinku, tota), repetitions and false starts are left out; colloquial forms are kept as they are said. The passages and the captions are shared under the same licence, CC BY 4.0.",
+  "about_uk": "що дає і що забирає туризм",
+  "voice_uk": "підготовлена розповідь, майже як у письмі",
+  "credit_uk": "Говорить Juho Pesonen, Itä-Suomen yliopisto",
+  "captions_note_uk": "Видавець не дав тексту розмови. Його склали з двох програм розпізнавання, а кожне слово автоматично звірили зі звуком; на слух текст ніхто не звіряв. Розмовні форми залишено, а повтори й слова-заповнювачі (niinku, tota) пропущено.",
+  "checked_by_ear": false,
+  "total_seconds": 47.88,
+  "total_bytes": 574947,
+  "items": [
+    {
+      "id": "matkailun-hyodyt-ja-haitat",
+      "title_fi": "Matkailun hyödyt ja haitat",
+      "path": "assets/audio/human/matkailun-vaikutukset/matkailun-hyodyt-ja-haitat.mp3",
+      "captions_path": "assets/audio/human/matkailun-vaikutukset/matkailun-hyodyt-ja-haitat.fi.vtt",
+      "start_seconds": 337.6,
+      "end_seconds": 385.44,
+      "duration_seconds": 47.88,
+      "gain_db": 6.8,
+      "bytes": 574947,
+      "sha256": "0210ebd56cf774c854b93062ebff0e91eb6fdf0dbddfd4d822a5a1bdd4e4030b"
+    }
+  ]
+}

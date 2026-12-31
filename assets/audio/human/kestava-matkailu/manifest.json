@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-31",
+  "purpose": "Short passages of a panel talk about sustainable travel, for LEARN listening (learning/exercises/b1/audio-long/human-talk-v1.json). Not an exam recording.",
+  "work": "UEF, Kestävä matkailu -paneelikeskustelu (video)",
+  "speakers": "Juho Pesonen, Juhana Venäläinen, Helena Tarvainen-Puhakka",
+  "publisher": "Itä-Suomen yliopisto",
+  "source_page": "https://aoe.fi/#/materiaali/6280",
+  "source_files": [
+    {
+      "file": "https://aoe.fi/api/v1/download/file/uefkestavamatkailupaneelikeskustelutekstitys-1794403600081.mp4",
+      "sha256": "d3c3d40e133ad3440126c3799a37229f04f6cd5b182285f633f67184a64960ee",
+      "bytes": 673957780
+    }
+  ],
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "speaker_note": "The publisher names the three guests; who speaks was taken from their own introductions.",
+  "changes": "The passages are cut out of the publisher's recording, mixed to one channel, brought to one loudness with a 40 ms fade at each end and saved as MP3 (96 kb/s). The captions are new: the words come from two independent speech recognisers, and each word was scored against the sound. Fillers (niinku, tota), repetitions and false starts are left out; colloquial forms are kept as they are said. The passages and the captions are shared under the same licence, CC BY-SA 4.0.",
+  "about_uk": "подорожі без шкоди довкіллю",
+  "voice_uk": "жива розмова, розмовна мова, швидкий темп",
+  "credit_uk": "Говорять Juho Pesonen, Juhana Venäläinen та Helena Tarvainen-Puhakka. Запис Itä-Suomen yliopisto",
+  "captions_note_uk": "Видавець не дав тексту розмови. Його склали з двох програм розпізнавання, а кожне слово автоматично звірили зі звуком; на слух текст ніхто не звіряв. Розмовні форми залишено, а повтори й слова-заповнювачі (niinku, tota) пропущено.",
+  "checked_by_ear": false,
+  "total_seconds": 296.24,
+  "total_bytes": 3557249,
+  "items": [
+    {
+      "id": "mokilla-tofunakkeja",
+      "title_fi": "Mökkiviikonloppu kavereiden kanssa",
+      "path": "assets/audio/human/kestava-matkailu/mokilla-tofunakkeja.mp3",
+      "captions_path": "assets/audio/human/kestava-matkailu/mokilla-tofunakkeja.fi.vtt",
+      "start_seconds": 606.02,
+      "end_seconds": 637.86,
+      "duration_seconds": 31.87,
+      "gain_db": -2.1,
+      "bytes": 382791,
+      "sha256": "fa10515df2c3d214e3a04edd0990025b2596776724dff59208a129edfab3b2b0"
+    },
+    {
+      "id": "kolme-vuorokautta-junassa",
+      "title_fi": "Junalla Espanjaan",
+      "path": "assets/audio/human/kestava-matkailu/kolme-vuorokautta-junassa.mp3",
+      "captions_path": "assets/audio/human/kestava-matkailu/kolme-vuorokautta-junassa.fi.vtt",
+      "start_seconds": 690.24,
+      "end_seconds": 731.9,
+      "duration_seconds": 41.69,
+      "gain_db": -2.3,
+      "bytes": 500655,
+      "sha256": "8651f81938c21a5a43857dcec3af17eafb64234b52bb751ed05e2a2ea3480863"
+    },
+    {
+      "id": "liput-samasta-paikasta",
+      "title_fi": "Juna vai lentokone?",
+      "path": "assets/audio/human/kestava-matkailu/liput-samasta-paikasta.mp3",
+      "captions_path": "assets/audio/human/kestava-matkailu/liput-samasta-paikasta.fi.vtt",
+      "start_seconds": 1182.48,
+      "end_seconds": 1211.78,
+      "duration_seconds": 29.34,
+      "gain_db": -1.4,
+      "bytes": 352384,
+      "sha256": "5969d5ef81b3d4e21b03ae306fad8162b43b0aeac5b9e7bbee1b43f27b361e8c"
+    },
+    {
+      "id": "aina-samalla-tavalla",
+      "title_fi": "Entä jos kokeilisin?",
+      "path": "assets/audio/human/kestava-matkailu/aina-samalla-tavalla.mp3",
+      "captions_path": "assets/audio/human/kestava-matkailu/aina-samalla-tavalla.fi.vtt",
+      "start_seconds": 2025.96,
+      "end_seconds": 2076.1,
+      "duration_seconds": 50.18,
+      "gain_db": -1.7,
+      "bytes": 602533,
+      "sha256": "f64fcf960f9ea9fdcef9a77e86fe91f903ac9908e4866ab9e4f7a6fafcf6b1ff"
+    },
+    {
+      "id": "kaikki-menee-rovaniemelle",
+      "title_fi": "Itä vai pohjoinen?",
+      "path": "assets/audio/human/kestava-matkailu/kaikki-menee-rovaniemelle.mp3",
+      "captions_path": "assets/audio/human/kestava-matkailu/kaikki-menee-rovaniemelle.fi.vtt",
+      "start_seconds": 2207.16,
+      "end_seconds": 2261.38,
+      "duration_seconds": 54.26,
+      "gain_db": -0.1,
+      "bytes": 651434,
+      "sha256": "665e7f1a42d9b8b1071bdc5bc98478391b7d4d1ce5c633f56ca8f94f08e2506e"
+    },
+    {
+      "id": "milta-karjala-maistuu",
+      "title_fi": "Hotellia suunnittelemassa",
+      "path": "assets/audio/human/kestava-matkailu/milta-karjala-maistuu.mp3",
+      "captions_path": "assets/audio/human/kestava-matkailu/milta-karjala-maistuu.fi.vtt",
+      "start_seconds": 2694.16,
+      "end_seconds": 2746.9,
+      "duration_seconds": 52.77,
+      "gain_db": 1.7,
+      "bytes": 633566,
+      "sha256": "9f9f26444631cdd3f0206070b3a9cae420d11e296ad880c2da3259f186ecc58e"
+    },
+    {
+      "id": "keittio-hotellihuoneessa",
+      "title_fi": "Keittiö hotellihuoneessa",
+      "path": "assets/audio/human/kestava-matkailu/keittio-hotellihuoneessa.mp3",
+      "captions_path": "assets/audio/human/kestava-matkailu/keittio-hotellihuoneessa.fi.vtt",
+      "start_seconds": 912.48,
+      "end_seconds": 948.58,
+      "duration_seconds": 36.13,
+      "gain_db": 1.6,
+      "bytes": 433886,
+      "sha256": "9b21c1592136b02219c8398eb6f23f56493aead0d8e1be068e89c7cac7b960b2"
+    }
+  ]
+}

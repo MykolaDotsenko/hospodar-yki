@@ -2973,6 +2973,366 @@
         "round": "2026-12-29-elava",
         "content_hash": "sha256:ec9052af1b4164c23ba03c4995ca393c6103d766bb676e75b35af334c7f75454"
       }
+    },
+    {
+      "id": "ytm-tuulivoiman-tyontekija",
+      "youtube_catalog_id": "yt-r17-p_MM06gIDG4",
+      "title_fi": "TUULI - Uutta nostetta tuulivoima-alan osaamistarpeisiin opiskelijatarina / Sami Tallgren",
+      "title_uk": "робота на вітрових електростанціях",
+      "cefr_suggested": "B1+",
+      "material_kind": "youtube_video",
+      "publisher": "Essmoments",
+      "source_page": "https://www.youtube.com/watch?v=p_MM06gIDG4",
+      "source_note_uk": "Відео відкривається на YouTube; застосунок його не копіює й не вбудовує.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "the oEmbed title and channel and the publisher's description of the material (aoe.fi 5113); the task author did not watch the video",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso video kerran. Mitä Sami kertoo työstään ja opiskelustaan? Kirjoita kaksi asiaa kummastakin. Mainitse vain kuulemasi asiat.",
+        "reflection_uk": "Подивися відео ще раз і випиши три слова про роботу, які почуєш. Постав їх у називний відмінок і перевір у словнику.",
+        "transfer_prompt_fi": "Kaverisi haluaa vaihtaa alaa. Kerro hänelle noin minuutin ajan alasta, joka sinua kiinnostaa: mitä työssä tehdään, mikä siinä on vaikeaa ja miten ammattiin opiskellaan.",
+        "delayed_recall_prompt_fi": "Viikon kuluttua: kerro ilman videota, mitä Sami tekee työssään ja sopisiko se sinulle. Perustele."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-31-aani",
+        "content_hash": "sha256:8f85be2cf38dedee1bc265e1e7a28cde0b3c1c54f29b905466c0210535b15bb5"
+      }
+    },
+    {
+      "id": "ytm-leikit-ulkona",
+      "youtube_catalog_id": "yt-r17-_Mz3E1srr4c",
+      "title_fi": "Perhepäivähoidon ulkopedagogiikan materiaalipaketin esittely (tekstitetty suomeksi)",
+      "title_uk": "ігри з дітьми надворі",
+      "cefr_suggested": "B1+",
+      "material_kind": "youtube_video",
+      "publisher": "Turun kaupunki - lapset ja nuoret",
+      "source_page": "https://www.youtube.com/watch?v=_Mz3E1srr4c",
+      "source_note_uk": "Відео відкривається на YouTube; застосунок його не копіює й не вбудовує.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "the oEmbed title and channel and the publisher's description of the material (aoe.fi 1704); the task author did not watch the video",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso video kerran. Mitä leikkejä siinä esitellään? Kirjoita kaksi leikkiä ja se, mitä niissä tehdään. Mainitse vain kuulemasi tai näkemäsi asiat.",
+        "reflection_uk": "Подивися ще раз місце з однією грою і випиши дієслова, які називають рухи дітей. Скажи кожне в минулому часі.",
+        "transfer_prompt_fi": "Olet pihalla kolmen pienen lapsen kanssa, ja alkaa sataa. Ehdota lapsille leikkiä: kerro säännöt lyhyesti ja sano, mitä tarvitaan.",
+        "delayed_recall_prompt_fi": "Kolmen päivän päästä: selitä ilman videota yhden ulkoleikin säännöt niin, että toinen voi leikkiä sitä."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-31-aani",
+        "content_hash": "sha256:00b4aa2d0cff83699151e768bab131dc5807e971ae5f1d4f32d703e6fe8ad2bd"
+      }
+    },
+    {
+      "id": "ytm-luonnonlaidun",
+      "youtube_catalog_id": "yt-r17-h1GnpCVoB6g",
+      "title_fi": "Virtuaaliretki Mustialan opetus- ja tutkimusmaatilan luonnonlaitumelle",
+      "title_uk": "прогулянка природним пасовищем",
+      "cefr_suggested": "B2.1",
+      "material_kind": "youtube_video",
+      "publisher": "HAMK Mustiala",
+      "source_page": "https://www.youtube.com/watch?v=h1GnpCVoB6g",
+      "source_note_uk": "Відео відкривається на YouTube; застосунок його не копіює й не вбудовує.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "the oEmbed title and channel and the publisher's description of the material (aoe.fi 2021); the task author did not watch the video",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso video tai sen alkuosa kerran. Mikä luonnonlaidun on, ja miten sitä hoidetaan? Kirjoita kaksi asiaa. Mainitse vain kuulemasi tai näkemäsi asiat.",
+        "reflection_uk": "Подивися те саме місце ще раз. Випиши назви двох рослин або тварин і поясни фінською, що про них сказано.",
+        "transfer_prompt_fi": "Kaupunki haluaa rakentaa parkkipaikan niitylle, jolla kasvaa harvinaisia kukkia. Kerro asukasillassa mielipiteesi ja perustele se kahdella syyllä.",
+        "delayed_recall_prompt_fi": "Viikon kuluttua: kerro ilman videota, miksi eläimiä pidetään luonnonlaitumella ja mitä hyötyä siitä on."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-31-aani",
+        "content_hash": "sha256:9a5537b385992e93f7aec1f7458b894e3def62673be7ff82cbfd3b875e753724"
+      }
+    },
+    {
+      "id": "ytm-ole-rehellinen",
+      "youtube_catalog_id": "yt-r17-fJUFYiynUdc",
+      "title_fi": "VIERKO - Ole rehellinen",
+      "title_uk": "чесність у навчанні",
+      "cefr_suggested": "B1+",
+      "material_kind": "youtube_video",
+      "publisher": "Sedu eKampus",
+      "source_page": "https://www.youtube.com/watch?v=fJUFYiynUdc",
+      "source_note_uk": "Відео відкривається на YouTube; застосунок його не копіює й не вбудовує.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "the oEmbed title and channel and the publisher's description of the material (aoe.fi 4243); the task author did not watch the video",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso video kerran. Mikä opiskelussa on kiellettyä? Kirjoita kaksi asiaa. Mainitse vain kuulemasi asiat.",
+        "reflection_uk": "Подивися відео ще раз і перевір, чи обидва пункти там справді є. Поясни своїми словами, що таке tekijänoikeus.",
+        "transfer_prompt_fi": "Opiskelukaverisi pyytää saada kopioida tehtäväsi. Vastaa hänelle ystävällisesti: kieltäydy, kerro syy ja ehdota, miten voit auttaa.",
+        "delayed_recall_prompt_fi": "Kolmen päivän päästä: kerro ilman videota kaksi sääntöä, joita opiskelijan pitää noudattaa."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-31-aani",
+        "content_hash": "sha256:4802f092d87577d4d92cb8160f75161fe55cd4a0da497a8e987db10d7ea4aad3"
+      }
+    },
+    {
+      "id": "ytm-elamaa-viljapellolla",
+      "youtube_catalog_id": "yt-r17-xkhB8qaiMEY",
+      "title_fi": "Luomu: (Maatiais)Viljapellon luonnon monimuotoisuus 2/5",
+      "title_uk": "життя на хлібному полі",
+      "cefr_suggested": "B2.1",
+      "material_kind": "youtube_video",
+      "publisher": "HAMK Mustiala",
+      "source_page": "https://www.youtube.com/watch?v=xkhB8qaiMEY",
+      "source_note_uk": "Відео відкривається на YouTube; застосунок його не копіює й не вбудовує.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "the oEmbed title and channel and the publisher's description of the material (aoe.fi 6095); the task author did not watch the video",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso video tai sen alkuosa kerran. Mitä pellolla elää tai kasvaa viljan lisäksi? Kirjoita kaksi asiaa. Mainitse vain kuulemasi tai näkemäsi asiat.",
+        "reflection_uk": "Подивися те саме місце ще раз. З яких частин складене слово monimuotoisuus? Поясни його одним реченням фінською.",
+        "transfer_prompt_fi": "Naapurisi leikkaa nurmikkonsa joka viikko aivan lyhyeksi. Kerro hänelle kohteliaasti, miksi osan pihasta voisi jättää kasvamaan vapaasti.",
+        "delayed_recall_prompt_fi": "Viikon kuluttua: selitä ilman videota, mitä luonnon monimuotoisuus tarkoittaa, ja anna yksi esimerkki läheltä kotiasi."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-31-aani",
+        "content_hash": "sha256:efda14a9edeba809ce5a5749c3ec0372a7701d614c15b83a331af3182968da71"
+      }
+    },
+    {
+      "id": "ytm-mika-on-kieliprofiili",
+      "youtube_catalog_id": "yt-r17-H9zuqTBuZ0A",
+      "title_fi": "Mikä on kieliprofiili?",
+      "title_uk": "мовний профіль: які мови я знаю",
+      "cefr_suggested": "B1+",
+      "material_kind": "youtube_video",
+      "publisher": "Opetushallitus – Utbildningsstyrelsen",
+      "source_page": "https://www.youtube.com/watch?v=H9zuqTBuZ0A",
+      "source_note_uk": "Відео відкривається на YouTube; застосунок його не копіює й не вбудовує.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "the oEmbed title and channel and the publisher's description of the material (aoe.fi 2418); the task author did not watch the video",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso video kerran. Mitä kieliprofiiliin kirjoitetaan, ja mitä hyötyä siitä on? Kirjoita kaksi asiaa. Mainitse vain kuulemasi asiat.",
+        "reflection_uk": "Подивися відео ще раз і випиши одне речення зі словом kieli. У якій формі стоїть це слово й чому?",
+        "transfer_prompt_fi": "Kuvaile omaa kieliprofiiliasi ääneen: mitä kieliä osaat, missä käytät niitä ja mitä haluat oppia seuraavaksi. Puhu noin minuutti.",
+        "delayed_recall_prompt_fi": "Viikon kuluttua: kerro ilman videota, miksi kannattaa miettiä omaa kielitaitoaan, ja sano yksi tavoitteesi."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-31-aani",
+        "content_hash": "sha256:301d9c377c6b1e9894c8ed78aeeef33aa39d07266b94e124323b645d59697c66"
+      }
+    },
+    {
+      "id": "ytm-apua-verkossa",
+      "youtube_catalog_id": "yt-r17-MpDXDbuoAF0",
+      "title_fi": "Virtuaaliluotsi opiskelijan tukena - toimintamallin esittely",
+      "title_uk": "допомога студентам онлайн",
+      "cefr_suggested": "B2.1",
+      "material_kind": "youtube_video",
+      "publisher": "Sedu eKampus",
+      "source_page": "https://www.youtube.com/watch?v=MpDXDbuoAF0",
+      "source_note_uk": "Відео відкривається на YouTube; застосунок його не копіює й не вбудовує.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "the oEmbed title and channel and the publisher's description of the material (aoe.fi 1905); the task author did not watch the video",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Kuuntele video tai sen alkuosa kerran. Missä asioissa virtuaaliluotsi auttaa? Kirjoita kaksi asiaa. Mainitse vain kuulemasi asiat.",
+        "reflection_uk": "Послухай те саме місце ще раз. Хто такий luotsi у звичайному житті? Поясни, чому обрали саме це слово.",
+        "transfer_prompt_fi": "Et pääse kirjautumaan verkkokurssille, ja tehtävä pitää palauttaa tänään. Pyydä apua viestillä: kerro ongelma, mitä olet jo kokeillut ja mitä tarvitset.",
+        "delayed_recall_prompt_fi": "Viikon kuluttua: kerro ilman videota, miten opiskelija voi saada tukea verkossa, ja vertaa sitä kasvokkain saatavaan apuun."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-31-aani",
+        "content_hash": "sha256:cf2332090424a0660d044f2ad4d64ca6d8e7aacf09bfd5bf67823b9aa1a1dfee"
+      }
+    },
+    {
+      "id": "ytm-kompostin-perustaminen",
+      "youtube_catalog_id": "yt-r17-aeyXDumT0X0",
+      "title_fi": "Bioaktiivisen kompostin perustaminen",
+      "title_uk": "як закласти компост",
+      "cefr_suggested": "B1+",
+      "material_kind": "youtube_video",
+      "publisher": "AhlmanEdu",
+      "source_page": "https://www.youtube.com/watch?v=aeyXDumT0X0",
+      "source_note_uk": "Відео відкривається на YouTube; застосунок його не копіює й не вбудовує.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "the oEmbed title and channel and the publisher's description of the material (aoe.fi 2544); the task author did not watch the video",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso video kerran. Mitä kompostiin laitetaan, ja missä järjestyksessä? Kirjoita kolme vaihetta. Mainitse vain kuulemasi tai näkemäsi asiat.",
+        "reflection_uk": "Подивися відео ще раз і перевір порядок. З'єднай три кроки в одну розповідь словами ensin, sitten, lopuksi.",
+        "transfer_prompt_fi": "Taloyhtiösi pihalle voisi tehdä kompostin. Kirjoita naapureille viesti: ehdota kompostia, kerro yksi hyöty ja vastaa etukäteen yhteen huoleen, esimerkiksi hajuun.",
+        "delayed_recall_prompt_fi": "Kolmen päivän päästä: neuvo ilman videota, miten komposti perustetaan."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-31-aani",
+        "content_hash": "sha256:c45c5182c53eec457ccd375013ac157ad902ed5c47344187007f36b7d93b7bd4"
+      }
+    },
+    {
+      "id": "ytm-numerot-arjessa",
+      "youtube_catalog_id": "yt-r17-QIRyEoclaXE",
+      "title_fi": "Arjen matematiikkaa",
+      "title_uk": "числа у звичайному дні",
+      "cefr_suggested": "B1+",
+      "material_kind": "youtube_video",
+      "publisher": "LUMATIKKA",
+      "source_page": "https://www.youtube.com/watch?v=QIRyEoclaXE",
+      "source_note_uk": "Відео відкривається на YouTube; застосунок його не копіює й не вбудовує.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "the oEmbed title and channel and the publisher's description of the material (aoe.fi 2463); the task author did not watch the video",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Katso video kerran. Missä arjen tilanteissa lasketaan tai mitataan? Kirjoita kaksi tilannetta. Mainitse vain kuulemasi tai näkemäsi asiat.",
+        "reflection_uk": "Подивися відео ще раз і випиши слова, які означають кількість або розмір. Склади з двома з них свої речення.",
+        "transfer_prompt_fi": "Leivot lapsen kanssa, ja kakusta tulee kaksi kertaa isompi kuin ohjeessa. Selitä lapselle, mitä mittaatte ja kuinka paljon kutakin ainetta tarvitaan.",
+        "delayed_recall_prompt_fi": "Kolmen päivän päästä: kerro ilman videota, missä sinä laskit tai mittasit jotain tänään."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-31-aani",
+        "content_hash": "sha256:16adf32705b006c5882e254e34ac5ac132e1e144c4525e8c3cb7702cb77e806f"
+      }
+    },
+    {
+      "id": "ytm-metsa-ja-hiili",
+      "youtube_catalog_id": "yt-r17-4n1n7JW8mAc",
+      "title_fi": "Metsien hiilinielulaskelmat – mikä niissä on niin vaikeaa? (Tieteen päivät 2025)",
+      "title_uk": "чому важко порахувати, скільки вуглецю зв'язує ліс",
+      "cefr_suggested": "B2.1",
+      "material_kind": "youtube_video",
+      "publisher": "Tiedetv",
+      "source_page": "https://www.youtube.com/watch?v=4n1n7JW8mAc",
+      "source_note_uk": "Відео відкривається на YouTube; застосунок його не копіює й не вбудовує.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "the oEmbed title and channel and the publisher's description of the material (aoe.fi 5989); the task author did not watch the video",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Kuuntele noin viisi minuuttia alusta. Mitä metsistä ja hiilestä kerrotaan? Kirjoita kaksi asiaa. Mainitse vain kuulemasi asiat.",
+        "reflection_uk": "Послухай ті самі хвилини ще раз. Поясни слово hiilinielu за його частинами й скажи, з чим людина, яка виступає, порівнює ліс, якщо таке порівняння є.",
+        "transfer_prompt_fi": "Lehdessä väitetään, että metsiä pitäisi hakata enemmän työpaikkojen vuoksi. Kirjoita lyhyt mielipide: kerro, oletko samaa mieltä, ja ota huomioon myös toinen näkökulma.",
+        "delayed_recall_prompt_fi": "Viikon kuluttua: selitä ilman videota, mikä hiilinielu on ja miksi sen laskeminen on vaikeaa."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-31-aani",
+        "content_hash": "sha256:6cff06f1aec16a37b431cfddcb3443d7bc780797cfc02ff6a6f5de13a4c129ec"
+      }
+    },
+    {
+      "id": "ytm-rehtori-kertoo",
+      "youtube_catalog_id": "yt-r17-CM2oT2NUox8",
+      "title_fi": "Erityispedagoginen tuki - rehtorin näkökulma moniammatilliseen yhteistyöhön & toimivaan työyhteisöön",
+      "title_uk": "як у школі працюють разом",
+      "cefr_suggested": "B2.1",
+      "material_kind": "youtube_video",
+      "publisher": "TRYcamps Kielikoulu OY / Language School Ltd",
+      "source_page": "https://www.youtube.com/watch?v=CM2oT2NUox8",
+      "source_note_uk": "Відео відкривається на YouTube; застосунок його не копіює й не вбудовує.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "the oEmbed title and channel and the publisher's description of the material (aoe.fi 2862); the task author did not watch the video",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Kuuntele noin viisi minuuttia alusta. Mitä koulun yhteistyöstä kerrotaan? Kirjoita kaksi asiaa. Mainitse vain kuulemasi asiat.",
+        "reflection_uk": "Послухай ті самі хвилини ще раз і випиши одне речення з думкою директора школи. Перекажи його простішими словами.",
+        "transfer_prompt_fi": "Työpaikallasi tieto ei kulje: kaksi ihmistä tekee usein samaa työtä. Ota asia puheeksi palaverissa, kuvaile ongelma ketään syyttämättä ja ehdota ratkaisua.",
+        "delayed_recall_prompt_fi": "Viikon kuluttua: kerro ilman videota, millainen on toimiva työyhteisö, ja vertaa sitä omaan kokemukseesi."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-31-aani",
+        "content_hash": "sha256:60bd8022805b597fcb2b1fb223e6322aa5dcdd2b5cc324fac048fb0ea654308e"
+      }
+    },
+    {
+      "id": "ytm-laakkeet-turvallisesti",
+      "youtube_catalog_id": "yt-r17-tDkNEzvd5Ck",
+      "title_fi": "TOTA-hankkeen lääkitysturvallisuuskoulutus",
+      "title_uk": "про безпечне застосування ліків",
+      "cefr_suggested": "B2.1",
+      "material_kind": "youtube_video",
+      "publisher": "RoboAI",
+      "source_page": "https://www.youtube.com/watch?v=tDkNEzvd5Ck",
+      "source_note_uk": "Відео відкривається на YouTube; застосунок його не копіює й не вбудовує.",
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "access": "external_link_only",
+      "media_binaries_imported": 0,
+      "task_written_from": "the oEmbed title and channel and the publisher's description of the material (aoe.fi 6090); the task author did not watch the video",
+      "teaching_review": "pending",
+      "is_official_yki": false,
+      "graded": false,
+      "ui_status": "external_task_usable_now",
+      "mission": {
+        "independent_prompt_fi": "Kuuntele noin viisi minuuttia alusta. Mitä turvallisesta lääkehoidosta kerrotaan? Kirjoita kaksi asiaa. Mainitse vain kuulemasi asiat.",
+        "reflection_uk": "Послухай ті самі хвилини ще раз і випиши слова, які починаються з lääke або lääki. Поясни два з них фінською.",
+        "transfer_prompt_fi": "Haet apteekista lääkettä isovanhemmallesi, joka käyttää jo kahta muuta lääkettä. Kysy, sopivatko ne yhteen, milloin lääke otetaan ja mitä tehdä, jos annos unohtuu.",
+        "delayed_recall_prompt_fi": "Viikon kuluttua: kerro ilman videota kaksi asiaa, jotka tekevät lääkehoidosta turvallista."
+      },
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-31-aani",
+        "content_hash": "sha256:e60b7c60eb60d77ba386d12a320371c5ed5c7277435e2a7a54685faf0950fee2"
+      }
     }
   ]
 }

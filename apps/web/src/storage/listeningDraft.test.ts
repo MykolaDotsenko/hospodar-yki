@@ -111,7 +111,7 @@ describe("LEARN listening in parts (UIO-02): the checkpoint replays the alternat
       ["b1long-03-verkkokaupan-palautus", "b1long-04-muuttunut-bussireitti", "b1long-05-taloyhtion-pihatalkoot", "b1long-06-uimahallin-uusi-ryhma",
         "b1plus-nimi", "b1plus-yksio", "b1plus-kehityskeskustelu", "a21-tarja", "a21-huoltomies", "a21-tarjoukset", "a21-perhepaiva", "a21-uusi-laakariaika", "a21-sarin-vuoro", "a21-viikonlopun-saa", "a21-henkilokortti",
         "b21-saunavuoro", "b21-museo-ilman-teksteja", "b21-yojunalla", "b21-lupiinit",
-        "a21-pyora-kunnossa", "a21-kissa-kadonnut", "a21-paivaretki", "a21-kakkukahvit", "a22-kimppakyyti", "a22-vaatekerays", "video-jenni", "video-claes", "video-kinola", ...novellaLessons.map(l => l.id), ...talkLessons.map(l => l.id)]);
+        "a21-pyora-kunnossa", "a21-kissa-kadonnut", "a21-paivaretki", "a21-kakkukahvit", "a22-kimppakyyti", "a22-vaatekerays", "video-jenni", "video-claes", "video-kinola", ...novellaLessons.map(l => l.id), ...talkLessons.filter(l => l.id !== "talk-yrittajaksi-vahingossa").map(l => l.id) /* that one: all three answers stand in one sentence, which is not cut */]);
     expect(P.parts!.map(p => p.questionIds.length)).toEqual([1, 2, 1]);
     expect(whole.parts).toBeUndefined();
     // Derived, not content: the unit serialises exactly as its repository file (the editor check is bound to that hash).

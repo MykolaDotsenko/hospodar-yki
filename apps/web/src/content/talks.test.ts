@@ -29,20 +29,30 @@ import studies from "../../../../assets/audio/human/opiskelu-ennen-ja-nyt/manife
 import cleaning from "../../../../assets/audio/human/siivousfirma/manifest.json";
 import trade from "../../../../assets/audio/human/suomea-ammattiin/manifest.json";
 import synagogue from "../../../../assets/audio/human/synagoga-vierailu/manifest.json";
+import calls from "../../../../assets/audio/human/puheluita-toista/manifest.json";
+import service from "../../../../assets/audio/human/palvelutilanteita/manifest.json";
+import working from "../../../../assets/audio/human/tyoelaman-puhetilanteet/manifest.json";
+import owner from "../../../../assets/audio/human/yrittajan-tarina/manifest.json";
+import greenTravel from "../../../../assets/audio/human/kestava-matkailu/manifest.json";
+import visitors from "../../../../assets/audio/human/matkailuinnovaatiot/manifest.json";
+import effects from "../../../../assets/audio/human/matkailun-vaikutukset/manifest.json";
+import researcher from "../../../../assets/audio/human/tutkijan-tyo/manifest.json";
+import reader from "../../../../assets/audio/human/oppimisvaikeus-aikuisena/manifest.json";
 import { courseUnits } from "./course.ts";
 import { creditFor, cuesFor, glossesFor, lineCaptions, listeningLessons, liveVoiceOf, mediaFor, sceneOf, talkLessons } from "./listening.ts";
 import { skillRetentionBank } from "./skillRetention.ts";
 
 const sources = [lecturers, digital, mattila, maths, business, fears, speech, skills, hobby, children, travel, selling, nature, plain, helping, mosque, church, bakery, farmer, berries, access,
-  student, teaching, studies, cleaning, trade, synagogue];
+  student, teaching, studies, cleaning, trade, synagogue,
+  calls, service, working, owner, greenTravel, visitors, effects, researcher, reader];
 const sourceOf = (path: string) => sources.find(m => m.items.some(i => i.path === path))!;
 /** «tota asiaa» is the pronoun (tuota asiaa) and «niinku pappi» means "like a priest"; alone both are fillers. */
 const FILLER = /(?<!\p{L})(niinkun?(?! pappi)|tota(?! (asiaa|tekstin|puolta|seinää)))(?!\p{L})/iu;
 const said = (term: string, text: string) => new RegExp(`(?<!\\p{L})${term}(?!\\p{L})`, "iu").test(text);
 
 describe("real conversations: real people, an ordinary speaking rate, an open licence", () => {
-  it("every saved passage of the twenty-seven recordings is a listening lesson with captions, the credit, licence and page of its own recording; the screen says that nobody checked the text by ear; none is exam or delayed-check material", () => {
-    expect(sources.map(m => m.items.length)).toEqual([15, 6, 10, 6, 5, 3, 8, 6, 4, 2, 3, 9, 3, 4, 5, 5, 2, 5, 3, 6, 8, 11, 9, 9, 4, 1, 4]);
+  it("every saved passage of the thirty-six recordings is a listening lesson with captions, the credit, licence and page of its own recording; the screen says that nobody checked the text by ear; none is exam or delayed-check material", () => {
+    expect(sources.map(m => m.items.length)).toEqual([15, 6, 10, 6, 5, 3, 8, 6, 4, 2, 3, 9, 3, 4, 5, 5, 2, 5, 3, 6, 8, 11, 9, 9, 4, 1, 4, 2, 7, 7, 2, 7, 1, 1, 2, 1]);
     expect(talkLessons.map(l => l.path).sort()).toEqual(sources.flatMap(m => m.items.map(i => i.path)).sort());
     const held = JSON.stringify([exam, skillRetentionBank.listening]);                   // fast talk would make a later check harder than the earlier one
     for (const l of talkLessons) {
@@ -52,7 +62,7 @@ describe("real conversations: real people, an ordinary speaking rate, an open li
       expect(credit).toMatchObject({ licence: from.license, source: from.source_page, line_uk: from.credit_uk });
       if (from.speakers.startsWith("One narrator (not named)")) expect(credit.line_uk).toMatch(/Оповідача у відео не названо/);
       else expect(credit.line_uk).toContain(from.speakers.split(",")[0]!.replace(/ and .*/, ""));
-      expect(liveVoiceOf(l)!.voice_uk).toBe(from.voice_uk);
+      expect(liveVoiceOf(l)!.voice_uk).toBe((from.items as { path: string; voice_uk?: string }[]).find(x => x.path === l.path)?.voice_uk ?? from.voice_uk);
       expect(liveVoiceOf(l)!.captions_note_uk).toMatch(/на слух текст ніхто не звіряв/);
       expect(held).not.toContain(l.id);
       expect(glossesFor(l)!.glosses.length, l.id).toBeGreaterThanOrEqual(6);

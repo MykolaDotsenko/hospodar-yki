@@ -8700,9 +8700,560 @@
         "round": "2026-12-29-elava",
         "content_hash": "sha256:dfb6f577037490b42e87a6c0e91ee21db629c81fd7c02dbc0ef07518c6434457"
       }
+    },
+    {
+      "id": "yt-r17-p_MM06gIDG4",
+      "provider": "youtube",
+      "youtube_video_id": "p_MM06gIDG4",
+      "watch_url": "https://www.youtube.com/watch?v=p_MM06gIDG4",
+      "creator": "Essmoments",
+      "title": "TUULI - Uutta nostetta tuulivoima-alan osaamistarpeisiin opiskelijatarina / Sami Tallgren",
+      "publication_date": null,
+      "cefr_estimate": "B1+ (editorial task estimate, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "work",
+        "environment"
+      ],
+      "product_fit_score_100": 80,
+      "why_useful": "A student story of a person who repairs the blades of wind turbines; words for work, training and safety. Title and channel checked with YouTube oEmbed; nobody has watched it here, voices and subtitles not checked.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r17-p_MM06gIDG4-draft-1",
+          "prompt_fi": "Katso video kerran. Mitä Sami kertoo työstään ja opiskelustaan? Kirjoita kaksi asiaa kummastakin. Mainitse vain kuulemasi asiat.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": "The publisher lists the material as CC BY-SA 4.0 on aoe.fi/#/materiaali/5113; the YouTube copy is linked only.",
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-31-aani",
+        "content_hash": "sha256:f577c6ba558fdd3336e155df263e0766d62e3dc1fc63893064fffdb69dd71071"
+      }
+    },
+    {
+      "id": "yt-r17-_Mz3E1srr4c",
+      "provider": "youtube",
+      "youtube_video_id": "_Mz3E1srr4c",
+      "watch_url": "https://www.youtube.com/watch?v=_Mz3E1srr4c",
+      "creator": "Turun kaupunki - lapset ja nuoret",
+      "title": "Perhepäivähoidon ulkopedagogiikan materiaalipaketin esittely (tekstitetty suomeksi)",
+      "publication_date": null,
+      "cefr_estimate": "B1+ (editorial task estimate, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "identity",
+        "work"
+      ],
+      "product_fit_score_100": 80,
+      "why_useful": "The city of Turku shows games for small children outdoors; the title says that it has Finnish subtitles. Title and channel checked with YouTube oEmbed; nobody has watched it here, voices and subtitles not checked.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r17-_Mz3E1srr4c-draft-1",
+          "prompt_fi": "Katso video kerran. Mitä leikkejä siinä esitellään? Kirjoita kaksi leikkiä ja se, mitä niissä tehdään. Mainitse vain kuulemasi tai näkemäsi asiat.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": "The publisher lists the material as CC BY-SA 4.0 on aoe.fi/#/materiaali/1704; the YouTube copy is linked only.",
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-31-aani",
+        "content_hash": "sha256:7842781492df769789dc328bb95d72f7402602fba2a87d75e1f7a2088a4d382a"
+      }
+    },
+    {
+      "id": "yt-r17-h1GnpCVoB6g",
+      "provider": "youtube",
+      "youtube_video_id": "h1GnpCVoB6g",
+      "watch_url": "https://www.youtube.com/watch?v=h1GnpCVoB6g",
+      "creator": "HAMK Mustiala",
+      "title": "Virtuaaliretki Mustialan opetus- ja tutkimusmaatilan luonnonlaitumelle",
+      "publication_date": null,
+      "cefr_estimate": "B2.1 (editorial task estimate, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "environment",
+        "travel"
+      ],
+      "product_fit_score_100": 80,
+      "why_useful": "The publisher says that the video shows natural pastures, how they came to be, what grows there and how they are looked after. Title and channel checked with YouTube oEmbed; nobody has watched it here, voices and subtitles not checked.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r17-h1GnpCVoB6g-draft-1",
+          "prompt_fi": "Katso video tai sen alkuosa kerran. Mikä luonnonlaidun on, ja miten sitä hoidetaan? Kirjoita kaksi asiaa. Mainitse vain kuulemasi tai näkemäsi asiat.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": "The publisher lists the material as CC BY-SA 4.0 on aoe.fi/#/materiaali/2021; the YouTube copy is linked only.",
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-31-aani",
+        "content_hash": "sha256:bbbeff3c82c8738741cc96289a79272f315855a545a333c078d6a2929499c6fb"
+      }
+    },
+    {
+      "id": "yt-r17-fJUFYiynUdc",
+      "provider": "youtube",
+      "youtube_video_id": "fJUFYiynUdc",
+      "watch_url": "https://www.youtube.com/watch?v=fJUFYiynUdc",
+      "creator": "Sedu eKampus",
+      "title": "VIERKO - Ole rehellinen",
+      "publication_date": null,
+      "cefr_estimate": "B1+ (editorial task estimate, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "society",
+        "work"
+      ],
+      "product_fit_score_100": 80,
+      "why_useful": "The publisher says that the video tells the main things about honesty in studies and about copyright. Title and channel checked with YouTube oEmbed; nobody has watched it here, voices and subtitles not checked.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r17-fJUFYiynUdc-draft-1",
+          "prompt_fi": "Katso video kerran. Mikä opiskelussa on kiellettyä? Kirjoita kaksi asiaa. Mainitse vain kuulemasi asiat.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": "The publisher lists the material as CC BY 4.0 on aoe.fi/#/materiaali/4243; the YouTube copy is linked only.",
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-31-aani",
+        "content_hash": "sha256:53077a6f73b1aaf130c3cede7a95683542b25ce5881a943697878925be747d9d"
+      }
+    },
+    {
+      "id": "yt-r17-xkhB8qaiMEY",
+      "provider": "youtube",
+      "youtube_video_id": "xkhB8qaiMEY",
+      "watch_url": "https://www.youtube.com/watch?v=xkhB8qaiMEY",
+      "creator": "HAMK Mustiala",
+      "title": "Luomu: (Maatiais)Viljapellon luonnon monimuotoisuus 2/5",
+      "publication_date": null,
+      "cefr_estimate": "B2.1 (editorial task estimate, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "environment"
+      ],
+      "product_fit_score_100": 80,
+      "why_useful": "A video of an agricultural school about the variety of nature in a field of old grain kinds in organic farming. Title and channel checked with YouTube oEmbed; nobody has watched it here, voices and subtitles not checked.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r17-xkhB8qaiMEY-draft-1",
+          "prompt_fi": "Katso video tai sen alkuosa kerran. Mitä pellolla elää tai kasvaa viljan lisäksi? Kirjoita kaksi asiaa. Mainitse vain kuulemasi tai näkemäsi asiat.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": "The publisher lists the material as CC BY 4.0 on aoe.fi/#/materiaali/6095; the YouTube copy is linked only.",
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-31-aani",
+        "content_hash": "sha256:5165421d0e271fecb4df44053852038efa038ef41f4ab2197c72b57a581ddff1"
+      }
+    },
+    {
+      "id": "yt-r17-H9zuqTBuZ0A",
+      "provider": "youtube",
+      "youtube_video_id": "H9zuqTBuZ0A",
+      "watch_url": "https://www.youtube.com/watch?v=H9zuqTBuZ0A",
+      "creator": "Opetushallitus – Utbildningsstyrelsen",
+      "title": "Mikä on kieliprofiili?",
+      "publication_date": null,
+      "cefr_estimate": "B1+ (editorial task estimate, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "identity",
+        "society"
+      ],
+      "product_fit_score_100": 80,
+      "why_useful": "The publisher says that a language profile makes the many language skills of a student visible and helps to find ways to learn. Title and channel checked with YouTube oEmbed; nobody has watched it here, voices and subtitles not checked.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r17-H9zuqTBuZ0A-draft-1",
+          "prompt_fi": "Katso video kerran. Mitä kieliprofiiliin kirjoitetaan, ja mitä hyötyä siitä on? Kirjoita kaksi asiaa. Mainitse vain kuulemasi asiat.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": "The publisher lists the material as CC BY-SA 4.0 on aoe.fi/#/materiaali/2418; the YouTube copy is linked only.",
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-31-aani",
+        "content_hash": "sha256:f57092dd6a45833306dad8a04357fc19a99ae815830b60ace28966c3c4a12d0d"
+      }
+    },
+    {
+      "id": "yt-r17-MpDXDbuoAF0",
+      "provider": "youtube",
+      "youtube_video_id": "MpDXDbuoAF0",
+      "watch_url": "https://www.youtube.com/watch?v=MpDXDbuoAF0",
+      "creator": "Sedu eKampus",
+      "title": "Virtuaaliluotsi opiskelijan tukena - toimintamallin esittely",
+      "publication_date": null,
+      "cefr_estimate": "B2.1 (editorial task estimate, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "services",
+        "work"
+      ],
+      "product_fit_score_100": 80,
+      "why_useful": "The publisher says that a helper who works on line supports students and teachers; words for asking for help. Title and channel checked with YouTube oEmbed; nobody has watched it here, voices and subtitles not checked.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r17-MpDXDbuoAF0-draft-1",
+          "prompt_fi": "Kuuntele video tai sen alkuosa kerran. Missä asioissa virtuaaliluotsi auttaa? Kirjoita kaksi asiaa. Mainitse vain kuulemasi asiat.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": "The publisher lists the material as CC BY-SA 4.0 on aoe.fi/#/materiaali/1905; the YouTube copy is linked only.",
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-31-aani",
+        "content_hash": "sha256:42265530410400a23d997ed4065386e7c0908cef79ccd4ae403d06516eabc3ea"
+      }
+    },
+    {
+      "id": "yt-r17-aeyXDumT0X0",
+      "provider": "youtube",
+      "youtube_video_id": "aeyXDumT0X0",
+      "watch_url": "https://www.youtube.com/watch?v=aeyXDumT0X0",
+      "creator": "AhlmanEdu",
+      "title": "Bioaktiivisen kompostin perustaminen",
+      "publication_date": null,
+      "cefr_estimate": "B1+ (editorial task estimate, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "housing",
+        "environment"
+      ],
+      "product_fit_score_100": 80,
+      "why_useful": "The publisher says that the video shows step by step how a compost heap is started. Title and channel checked with YouTube oEmbed; nobody has watched it here, voices and subtitles not checked.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r17-aeyXDumT0X0-draft-1",
+          "prompt_fi": "Katso video kerran. Mitä kompostiin laitetaan, ja missä järjestyksessä? Kirjoita kolme vaihetta. Mainitse vain kuulemasi tai näkemäsi asiat.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": "The publisher lists the material as CC BY 4.0 on aoe.fi/#/materiaali/2544; the YouTube copy is linked only.",
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-31-aani",
+        "content_hash": "sha256:d6af92221f673599fea949ab5bcf18aa9d53082c884e579c6393d9d1c8f2ea2a"
+      }
+    },
+    {
+      "id": "yt-r17-QIRyEoclaXE",
+      "provider": "youtube",
+      "youtube_video_id": "QIRyEoclaXE",
+      "watch_url": "https://www.youtube.com/watch?v=QIRyEoclaXE",
+      "creator": "LUMATIKKA",
+      "title": "Arjen matematiikkaa",
+      "publication_date": null,
+      "cefr_estimate": "B1+ (editorial task estimate, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "housing",
+        "identity"
+      ],
+      "product_fit_score_100": 80,
+      "why_useful": "Part of a collection for people who work with small children; this video is about mathematics in everyday life. Title and channel checked with YouTube oEmbed; nobody has watched it here, voices and subtitles not checked.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r17-QIRyEoclaXE-draft-1",
+          "prompt_fi": "Katso video kerran. Missä arjen tilanteissa lasketaan tai mitataan? Kirjoita kaksi tilannetta. Mainitse vain kuulemasi tai näkemäsi asiat.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": "The publisher lists the material as CC BY-SA 4.0 on aoe.fi/#/materiaali/2463; the YouTube copy is linked only.",
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-31-aani",
+        "content_hash": "sha256:5dd2f5ca5cc58b5d725341602bd924d4a7e2371b9475c1df232b503ea3f66e2e"
+      }
+    },
+    {
+      "id": "yt-r17-4n1n7JW8mAc",
+      "provider": "youtube",
+      "youtube_video_id": "4n1n7JW8mAc",
+      "watch_url": "https://www.youtube.com/watch?v=4n1n7JW8mAc",
+      "creator": "Tiedetv",
+      "title": "Metsien hiilinielulaskelmat – mikä niissä on niin vaikeaa? (Tieteen päivät 2025)",
+      "publication_date": null,
+      "cefr_estimate": "B2.1 (editorial task estimate, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "environment",
+        "society"
+      ],
+      "product_fit_score_100": 80,
+      "why_useful": "A talk at a public science event about why it is hard to work out how much carbon forests bind. Title and channel checked with YouTube oEmbed; nobody has watched it here, voices and subtitles not checked.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r17-4n1n7JW8mAc-draft-1",
+          "prompt_fi": "Kuuntele noin viisi minuuttia alusta. Mitä metsistä ja hiilestä kerrotaan? Kirjoita kaksi asiaa. Mainitse vain kuulemasi asiat.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": "The publisher lists the material as CC BY-SA 4.0 on aoe.fi/#/materiaali/5989; the YouTube copy is linked only.",
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-31-aani",
+        "content_hash": "sha256:30736818725e579bf31818cac5392203f0d6abd57d89351a1a2bfd7770451eb9"
+      }
+    },
+    {
+      "id": "yt-r17-CM2oT2NUox8",
+      "provider": "youtube",
+      "youtube_video_id": "CM2oT2NUox8",
+      "watch_url": "https://www.youtube.com/watch?v=CM2oT2NUox8",
+      "creator": "TRYcamps Kielikoulu OY / Language School Ltd",
+      "title": "Erityispedagoginen tuki - rehtorin näkökulma moniammatilliseen yhteistyöhön & toimivaan työyhteisöön",
+      "publication_date": null,
+      "cefr_estimate": "B2.1 (editorial task estimate, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "work",
+        "society"
+      ],
+      "product_fit_score_100": 80,
+      "why_useful": "The publisher says that a head teacher tells how people of different professions work together at school and what makes a good working community. Title and channel checked with YouTube oEmbed; nobody has watched it here, voices and subtitles not checked.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r17-CM2oT2NUox8-draft-1",
+          "prompt_fi": "Kuuntele noin viisi minuuttia alusta. Mitä koulun yhteistyöstä kerrotaan? Kirjoita kaksi asiaa. Mainitse vain kuulemasi asiat.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": "The publisher lists the material as CC BY 4.0 on aoe.fi/#/materiaali/2862; the YouTube copy is linked only.",
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-31-aani",
+        "content_hash": "sha256:9040226ea139164ba75ebd4b8fcf3cf59dc59df4f22ee8412e27ce5bf7c6975f"
+      }
+    },
+    {
+      "id": "yt-r17-tDkNEzvd5Ck",
+      "provider": "youtube",
+      "youtube_video_id": "tDkNEzvd5Ck",
+      "watch_url": "https://www.youtube.com/watch?v=tDkNEzvd5Ck",
+      "creator": "RoboAI",
+      "title": "TOTA-hankkeen lääkitysturvallisuuskoulutus",
+      "publication_date": null,
+      "cefr_estimate": "B2.1 (editorial task estimate, not certified)",
+      "skills": [
+        "listening",
+        "speaking"
+      ],
+      "yki_topics": [
+        "health",
+        "work"
+      ],
+      "product_fit_score_100": 80,
+      "why_useful": "A recorded lecture for people who look after persons with an intellectual disability, about giving medicines safely. Title and channel checked with YouTube oEmbed; nobody has watched it here, voices and subtitles not checked.",
+      "source_verification": "youtube_oembed_title_and_channel_seen",
+      "playback_verified": false,
+      "embeddable": null,
+      "subtitles_fi_verified": false,
+      "transcript_locally_stored": false,
+      "license": "youtube_link_only_no_redistribution_license_assumed",
+      "teacher_review": "pending",
+      "learning_mode_only": true,
+      "official_yki_material": false,
+      "chapters": [],
+      "original_question_seeds": [
+        {
+          "id": "yt-r17-tDkNEzvd5Ck-draft-1",
+          "prompt_fi": "Kuuntele noin viisi minuuttia alusta. Mitä turvallisesta lääkehoidosta kerrotaan? Kirjoita kaksi asiaa. Mainitse vain kuulemasi asiat.",
+          "answer_key": null,
+          "status": "original_draft_pending_teacher_review"
+        }
+      ],
+      "title_is_editorial_summary": false,
+      "known_rights_note": "The publisher lists the material as CC BY 4.0 on aoe.fi/#/materiaali/6090; the YouTube copy is linked only.",
+      "learning_role": "supplemental_authentic_or_task_stimulus",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-31-aani",
+        "content_hash": "sha256:04125d1e90350bdc84751a53fa4d0dc7491c41acdd1ebd2a0860403ee44f13cb"
+      }
     }
   ],
-  "last_curated_update": "2026-12-29",
+  "last_curated_update": "2026-12-31",
   "priority_note_round2": "Practical multi-speaker A2-B1 audio-only dialogues, YKI email self-production, Finnish Flow two-person conversations and natural Puhekieli take precedence over passive long grammar videos. Guide YKI 2026 not authoritative 2027 format.",
   "round3_update": "8 added with publisher watch-page URLs; six/seven are publisher described A1-A2 slow scenario stories best used as bridging material, not substitute for B1+ naturally spoken exam prep. One authentic Kielibuusti working-life interview. All remain pending playback and S2 verification.",
   "round4_update": "Quality-gated +6 video URLs (44 total). B1/B2 explicit listening, 2 independent productive YKI-style lessons, native workplace coffee phrases, natural-speed KatChats and two news discussion examples; no generic A1/A2 video dumps. All checked against 38 unique previous IDs, no duplicate.",
@@ -8723,5 +9274,6 @@
   "round13_update": "20.12.2026 (round 13, PR #215): four new link-only practical videos, title/channel checked by oEmbed; one creator-described chapter segment; playback, voice source and captions not verified.",
   "round14_update": "23.12.2026 (round 14): two link-only videos of the Omnia course (aoe.fi 2525); title/channel checked by oEmbed; parts of one video follow the publisher's own question points. The six videos of the restaurant scenes are linked from learning/exercises/b1/listening/video-scenes-v1.json.",
   "round15_update": "27.12.2026 (round 15): fourteen link-only videos where people talk about their own work and life: four entrepreneurs, an adult who changed profession, multilingual workplaces, a city as an employer, a care home, a daycare group, forest products, grazing, meals, lifting at work. Twelve belong to materials published on aoe.fi. Title and channel of each confirmed by YouTube oEmbed; nothing watched, no chapters or captions read; each became one ungraded mission.",
-  "round16_update": "29.12.2026 (round 16): eighteen link-only videos: an emergency, a defibrillator, a meal for an older person, talking with a person who forgets, guiding exercise, buildings that suit everybody, three interviews about foreign policy, a second confirmation at login, trusting a source, a hedge trimmer, a visit to a cow house, easy Finnish at work, levels of language skill, taking measurements, beliefs at work, own money. Fourteen belong to materials published on aoe.fi. Title and channel of each confirmed by YouTube oEmbed; nothing watched, no chapters or captions read; each became one ungraded mission."
+  "round16_update": "29.12.2026 (round 16): eighteen link-only videos: an emergency, a defibrillator, a meal for an older person, talking with a person who forgets, guiding exercise, buildings that suit everybody, three interviews about foreign policy, a second confirmation at login, trusting a source, a hedge trimmer, a visit to a cow house, easy Finnish at work, levels of language skill, taking measurements, beliefs at work, own money. Fourteen belong to materials published on aoe.fi. Title and channel of each confirmed by YouTube oEmbed; nothing watched, no chapters or captions read; each became one ungraded mission.",
+  "round17_update": "31.12.2026 (round 17): twelve link-only videos: a worker of wind turbines tells how they studied, outdoor play for small children, a natural pasture, honest studying, life in a grain field, a language profile, help on line for students, a compost heap, everyday numbers, how forests bind carbon, a head teacher on working together, safe medicines. All belong to materials published on aoe.fi. Title and channel of each confirmed by YouTube oEmbed; nothing watched, no chapters or captions read; each became one ungraded mission."
 }
