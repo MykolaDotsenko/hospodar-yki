@@ -14,6 +14,7 @@ import { TaskAudio } from "../ui/TaskAudio.tsx";
 import { TrustNote } from "../ui/TrustNote.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
 import { Ladder } from "./ProgressBoard.tsx";
+import { useTaskOpen } from "../ui/taskOpen.ts";
 
 type Snap = { state: LearnerState; revision: number };
 type Right = Record<KeyedSkill, [number, number]>;
@@ -80,6 +81,7 @@ export function ProgressCheckScreen({ repository, snapshot, onSaved, onProgress 
   }
 
   const shown = keysOf ? checkPiece(keysOf) : now?.piece ?? null;
+  useTaskOpen(!result && !!log.open && !!shown);
   const alert = message && <p className="feedback error" role="alert">{message}</p>;
   if (result) return (
     <section className="panel" aria-labelledby="check-h">

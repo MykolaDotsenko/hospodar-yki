@@ -15,7 +15,9 @@ import { useUsedWords } from "../ui/WordsInText.tsx";
 import { CORE_PAGE, CoreWords } from "./CoreWords.tsx";
 import { CROSSWORD_PAGE, CrosswordPage } from "./CrosswordScreen.tsx";
 import { DailyWords, FindNew } from "./DailyWords.tsx";
-import { FIELD_PAGE, TODAY_LEARN, TODAY_NEW, TODAY_PAGE } from "./wordPages.ts";
+import { FIELD_PAGE, FORMS_PAGE, TODAY_LEARN, TODAY_NEW, TODAY_PAGE, TYPES_PAGE } from "./wordPages.ts";
+import { FormDrill, useForms } from "./FormDrill.tsx";
+import { WordTypes } from "./WordTypes.tsx";
 import { WordForm, WordListPaste } from "./WordForm.tsx";
 import { inDictionary, WordSet } from "./WordSet.tsx";
 import { wordErrorUk } from "../ui/wordErrorUk.ts";
@@ -55,6 +57,8 @@ export function WordsScreen({ page, go, onHome, unreadable, ...p }: StudyProps &
   if (page === TODAY_LEARN) return <WordStudy key={`${page}${run}`} mode="learn" {...p} onList={() => go(TODAY_PAGE)} listLabel="До слів на сьогодні" only={fresh.length ? p.words.filter(w => fresh.includes(w.fi)).map(w => w.key) : null}
     onAgain={() => { setFresh([]); setRun(n => n + 1); window.scrollTo(0, 0); }} onHear={keys => { setOnly(keys); go("hear"); window.scrollTo(0, 0); }} />;
   if (page === FIELD_PAGE) return <WordFieldPage words={p.words} onWord={go} onLearn={() => go("learn")} onList={list} />;
+  if (page === FORMS_PAGE) return <FormDrill key={`forms${run}`} words={p.words} back={{ label: "До слів на сьогодні", go: () => go(TODAY_PAGE) }} onAgain={() => { setRun(n => n + 1); window.scrollTo(0, 0); }} />;
+  if (part === TYPES_PAGE) return <WordTypes page={page!} {...p} go={go} />;
   if (part === CORE_PAGE) return <CoreWords page={page!} {...p} go={go} />;
   if (part === CROSSWORD_PAGE) return <CrosswordPage page={page!} {...p} go={go} onHear={keys => { setOnly(keys); go("hear"); window.scrollTo(0, 0); }} />;
   if (page === "learn" || page === "cards" || page === "write" || page === "photo" || page === "hear") return <WordStudy key={`${page}${run}`} mode={page} {...p} onList={list} only={only}
@@ -78,7 +82,7 @@ function WordList({ words, own, store, snapshot, go, onHome, unreadable, missing
   const used = useMemo(() => new Set((read ?? []).flat().map(u => u.key)), [read]), reading = show === "used" && mine.length > 0 && ready.length > 0 && !read;
   const shown = words.filter(w => (show === "all" || (show === "used" ? used.has(w.key) : show === "due" ? due.includes(w) : show === "empty" ? !wordReady(w) : hard(w))) &&
     (!qUk || wordKey(w.fi).includes(q || "\u0000") || w.uk.toLocaleLowerCase("uk").includes(qUk)));
-  const session = Math.min(due.length, WORD_SESSION_SIZE);
+  const session = Math.min(due.length, WORD_SESSION_SIZE), shapes = useForms(ready).next.length;
   return (
     <section className="panel word-list-screen" aria-labelledby="wd-title">
       <Eyebrow accent="reading">Слова, які ти хочеш знати</Eyebrow>
@@ -89,6 +93,7 @@ function WordList({ words, own, store, snapshot, go, onHome, unreadable, missing
         <p>Зберігай сюди слова, які зустрічаєш, і вчи їх картками та на письмі: разом із реченням і фото.</p>
         <div className="actions"><button type="button" className="btn" data-testid="to-today" onClick={() => go(TODAY_PAGE)}>Слова на сьогодні</button><button type="button" className="btn secondary" onClick={() => go("add")}>Додати перше слово</button></div>
         <ul className="choices">
+          <li><button type="button" className="choice" data-testid="to-types" onClick={() => go(TYPES_PAGE)}><span>За типами й рівнями</span><small>Дієслова, іменники, прикметники… від A1.3 до B2.1</small></button></li>
           <li><button type="button" className="choice" onClick={() => go("sets")}><span>Готові набори за темами</span><small>Слова й фрази з реченнями та фото: обери, які потрібні</small></button></li>
           <li><button type="button" className="choice" onClick={() => go(CORE_PAGE)}><span>Базові слова</span><small>Найуживаніші слова фінської: перевір, які ти вже знаєш, і візьми решту</small></button></li>
           <li><button type="button" className="choice" onClick={() => go("paste")}><span>Додати списком</span><small>Із нотаток, таблиці або Quizlet</small></button></li>
@@ -106,6 +111,7 @@ function WordList({ words, own, store, snapshot, go, onHome, unreadable, missing
           <ul className="choices">
             <li><button type="button" className="choice" onClick={() => go("cards")}><span>Картки</span><small>Слово в реченні: згадай значення, потім звір</small></button></li>
             <li><button type="button" className="choice" onClick={() => go("write")}><span>Написати слово</span><small>Значення, фото й речення з пропуском: напиши фінською</small></button></li>
+            {shapes > 0 && <li><button type="button" className="choice" data-testid="to-forms" onClick={() => go(FORMS_PAGE)}><span>Форми слова</span><small>Згадай форму, якої потребує речення: <span lang="fi">haen, haki, hakenut</span>. Чекає: {shapes}</small></button></li>}
             {voiced >= 3 && <li><button type="button" className="choice" onClick={() => go("hear")}><span>На слух</span><small>Речення із запису: спершу зрозумій, згодом напиши почуте слово; частину читають носії</small></button></li>}
             {named >= 3 && <li><button type="button" className="choice" onClick={() => go("photo")}><span>Що на фото?</span><small>Лише фото предмета: напиши його назву фінською</small></button></li>}
             <li><button type="button" className="choice" onClick={() => go(CROSSWORD_PAGE)}><span>Кросворд</span><small>Згадай слово за значенням і впиши: його літери допоможуть із сусіднім</small></button></li>
@@ -115,6 +121,7 @@ function WordList({ words, own, store, snapshot, go, onHome, unreadable, missing
         {ready.length > 0 && <FieldStrip words={words} onOpen={() => go(FIELD_PAGE)} />}
         <h2>Поповнити</h2>
         <ul className="choices">
+          <li><button type="button" className="choice" data-testid="to-types" onClick={() => go(TYPES_PAGE)}><span>За типами й рівнями</span><small>Дієслова, іменники, прикметники… від A1.3 до B2.1</small></button></li>
           <li><button type="button" className="choice" onClick={() => go("sets")}><span>Готові набори за темами</span><small>Слова й фрази з реченнями та фото</small></button></li>
           <li><button type="button" className="choice" onClick={() => go(CORE_PAGE)}><span>Базові слова</span><small>Найуживаніші слова фінської: перевір, які ти вже знаєш, і візьми решту</small></button></li>
           <li><button type="button" className="choice" onClick={() => go("paste")}><span>Додати списком</span><small>Із нотаток, таблиці або Quizlet</small></button></li>

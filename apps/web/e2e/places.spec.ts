@@ -275,16 +275,16 @@ test("a place by exam parts (yki-constructive-alignment, UIO-01, UIO-08): the fo
   await expect(quests.locator("h3 [lang=fi]")).toHaveCount(4);
   // A long part shows ONE quest to start with; a short one is shown whole. Nothing is hidden for good.
   const writing = page.getByTestId("part-writing"), reading = page.getByTestId("part-reading"), world = page.getByTestId("part-world");
-  await expect(page.getByTestId("part-writing-count")).toHaveText("Ти вже пробував(ла): 0 з 8.");
+  await expect(page.getByTestId("part-writing-count")).toHaveText("Ти вже пробував(ла): 0 з 8");
   await expect(writing.getByRole("list", { name: "Письмо: наступна справа" }).getByRole("button")).toHaveCount(1);
   await expect(writing.getByRole("list", { name: "Письмо: наступна справа" }).getByRole("button")).toContainText("Autolla vai bussilla?");
   await expect(reading.getByRole("list", { name: "Читання: наступна справа" }).getByRole("button")).toHaveCount(1);
-  await expect(reading.locator("summary")).toHaveText("Ще 3 справи у цьому розділі");        // four quests: the first one and one step to the rest
+  await expect(reading.locator("summary")).toHaveText("Ще 3 справи");        // four quests: the first one and one step to the rest
   const visibleRows = await quests.locator("button.choice:visible").count();
   expect(visibleRows).toBeLessThanOrEqual(12);                                                // was one list of 37 rows
   await expect(page.locator("main")).not.toContainText(/замкнено до|відкриється після|спершу пройди/i);   // MOT-04: no gate
   const rest = writing.locator("details");
-  await expect(rest.locator("summary")).toHaveText("Ще 7 справ у цьому розділі");
+  await expect(rest.locator("summary")).toHaveText("Ще 7 справ");
   await rest.locator("summary").click();
   await expect(writing.getByRole("list", { name: "Письмо: решта справ" }).getByRole("button")).toHaveCount(7);
   await expect(writing.getByRole("button").last()).toContainText("Від завдання до тексту B2.1");    // the harder one last, and it says so
@@ -298,7 +298,7 @@ test("a place by exam parts (yki-constructive-alignment, UIO-01, UIO-08): the fo
   await page.getByLabel(/Твій текст фінською|фінською/).first().fill("Minun mielestäni bussi on parempi, koska se on halvempi kuin auto.");
   await page.getByRole("button", { name: /Зберегти та вийти/ }).click();
   await openTile(page, "place-travel");
-  await expect(page.getByTestId("part-writing-count")).toHaveText("Ти вже пробував(ла): 0 з 8.");   // a draft is not an attempt yet
+  await expect(page.getByTestId("part-writing-count")).toHaveText("Ти вже пробував(ла): 0 з 8");   // a draft is not an attempt yet
   // The long part the learner unfolded stays unfolded for this visit of the app.
   await expect(page.getByTestId("part-writing").locator("details")).toHaveAttribute("open", "");
   await expect(world.locator("details")).not.toHaveAttribute("open", "");

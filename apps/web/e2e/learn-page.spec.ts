@@ -2,25 +2,26 @@ import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
 import { expect, test, openLearnPage, openList, goOn, openTile } from "./fixtures";
 
-/** «Вивчення фінської» (owner requests 25.12 and 30.12.2026): one step to do now, five clean skills, one page per skill. */
+/** «Вивчення фінської» (owner requests 25.12 and 30.12.2026): one step to do now, the basis, four clean skills, one page per skill. */
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze()).violations
   .filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => v.id);
 const wide = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
 const pages = (page: Page) => page.evaluate(() => document.querySelector("main")!.scrollHeight / innerHeight);
 const SKILLS = { reading: ["Читання", 7], listening: ["Аудіювання", 15], writing: ["Письмо", 8], speaking: ["Говоріння", 13], grammar: ["Граматика", 5] } as const;
 
-test("the learning page: one thing to do now with one button on the first phone screen, then the basis, the five skills, life by places; every row stands once (UX-05, UIO-01)", async ({ page }) => {
+test("the learning page: one thing to do now with one button on the first phone screen, then the basis, the four skills, life by places; every row stands once and nothing is asked twice (UX-05, UIO-01)", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("./");
   await openLearnPage(page);
-  await expect(page.locator("main nav h2")).toHaveText(["Основа", "За навичкою", "Моє господарство у Фінляндії", "Ігри, уроки, перевірка"]);
+  await expect(page.locator("main nav h2")).toHaveText(["Основа", "За навичкою", "Моє господарство у Фінляндії", "Ігри й уроки"]);
   const go = page.getByTestId("learn-go"), box = (await go.boundingBox())!;
   expect(box.y + box.height).toBeLessThan(844);
   await expect(page.locator("main .btn")).toHaveCount(1);                              // one loud thing on the page
   const ids = await page.locator("main [data-testid^=nav-]").evaluateAll(els => els.map(e => e.getAttribute("data-testid")!));
-  expect(ids).toEqual(["progress", "rules", "sentences", "words", "course", "reading", "listening", "writing", "speaking", "grammar", "game-today", "games", "masterclass", "base", "diagnostic"].map(x => `nav-${x}`));
+  expect(ids).toEqual(["guide", "progress", "grammar", "sentences", "words", "reading", "listening", "writing", "speaking", "course", "games", "masterclass"].map(x => `nav-${x}`));
   expect(await page.locator("main [data-testid^=nav-] svg.icon").evaluateAll(els => els.filter(e => e.childElementCount === 0).length)).toBe(0);
-  expect((await page.locator(".estate").boundingBox())!.y).toBeLessThan(2 * 844);      // everything up to the skills takes two phone screens
+  expect((await page.locator(".estate").boundingBox())!.y).toBeLessThan(1.6 * 844);    // everything up to the skills takes a screen and a half
+  expect(await pages(page)).toBeLessThan(2.8);                                         // was 3.7 phone screens
   expect(await wide(page)).toBeLessThanOrEqual(0);
   expect(await serious(page)).toEqual([]);
 });
@@ -40,7 +41,7 @@ for (const width of [390, 320]) test(`a page for every skill: one thing to do no
   await page.goto("./");
   for (const [skill, [title, kinds]] of Object.entries(SKILLS)) {
     await openLearnPage(page);
-    await expect(page.getByTestId(`nav-${skill}`)).toContainText(new RegExp(`${kinds} вид`));
+    if (skill !== "grammar") await expect(page.getByTestId(`nav-${skill}`)).toContainText(new RegExp(`${kinds} вид`));
     await page.getByTestId(`nav-${skill}`).click();
     await expect(page.locator("#skill-title")).toContainText(title);
     await expect(page.getByTestId("skill-now")).toContainText("Почни звідси");
@@ -146,4 +147,27 @@ test("Back from a task never opens it again: the page of the skill offers the un
   await page.getByTestId("up").click();
   await goOn(page);
   await expect(box).toHaveValue("Hei! Kylpyhuoneessa on läikkä.");
+});
+
+test.describe("a slow connection", () => {
+  test.use({ serviceWorkers: "block" });
+  test("UX-05 «Мій прогрес» on the learning page: its line comes late, the button stays the same one, so a press that has begun is not lost and the focus stays", async ({ page }) => {
+    let open = () => { /* set below */ };
+    const held = new Promise<void>(done => { open = done; });
+    await page.route(/\/ProgressBoard-[^/]*\.js/, async route => { await held; await route.continue(); });
+    await page.goto("./");
+    await openLearnPage(page);
+    const row = page.getByTestId("nav-progress");
+    await expect(row).toBeVisible();
+    await row.focus();
+    const same = await row.elementHandle(), box = (await row.boundingBox())!;
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await page.mouse.down();
+    const came = page.waitForResponse(/ProgressBoard-[^/]*\.js/);
+    open(); await came;
+    await page.waitForTimeout(400);                                                                 // time enough to draw what came
+    expect(await same!.evaluate(b => b.isConnected && document.activeElement === b)).toBe(true);
+    await page.mouse.up();
+    await expect(page.locator("#prog-title")).toBeVisible();
+  });
 });

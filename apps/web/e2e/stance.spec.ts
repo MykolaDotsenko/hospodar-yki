@@ -151,7 +151,7 @@ test("attitude, interrupted: the step, the answers and the own words come back; 
   await expect(main(page)).toContainText(later.parts[0]!.text_fi.slice(0, 30));
   expect(await serious(page)).toEqual([]);
   await press(page, "Завершити");
-  await expect(page.getByTestId("stance-done")).toContainText("Цей набір завершено.");
+  await expect(page.getByTestId("stance-done")).toContainText("Вийшло не все, тож це повернеться через 7 днів");
   expect(await stored(page)).toContain("sn d7 q:2/3 s:1");
   await press(page, "До списку");
   await row.click();

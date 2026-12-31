@@ -14,6 +14,7 @@ import { countUk, whenUk } from "../ui/formatUk.ts";
 import { externalMissions } from "../content/externalMissions.ts";
 import { pictureBank, pictureMissions } from "../content/pictureMissions.ts";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
+import { againUk } from "../ui/checkAgain.tsx";
 
 const WORDS_NOTE = "Слова й фрази з реченнями";
 const ThemeWordsNote = lazyPart(() => import("../ui/ThemeWordsNote.tsx").then(m => m.ThemeWordsNote), () => WORDS_NOTE);
@@ -68,38 +69,47 @@ export function PlaceScreen({ id, state, open, onHome, words = null, guide = fal
   const status = (q: Quest) => {
     if (q.view === "tasktext") {
       const b = briefOf(q);
+      const again = againUk(b, today); if (again) return again;
       return b.state === "new" ? "пишеш і показуєш у тексті все, що просили · ще не пройдено" : b.state === "due" ? "перше завдання зроблено · сьогодні — друге" : b.state === "waiting" ? `перше завдання зроблено · друге — ${whenUk(b.opens, today)}` : "пройдено";
     }
     if (q.view === "twice") {
       const b = briefOf(q);
+      const again = againUk(b, today); if (again) return again;
       return b.state === "new" ? "запис звучить двічі, далі пояснення · ще не пройдено" : b.state === "due" ? "перший запис пройдено · сьогодні — новий" : b.state === "waiting" ? `перший запис пройдено · новий — ${whenUk(b.opens, localDate())}` : "пройдено обидва записи";
     }
     if (q.view === "real") {
       const b = briefOf(q);
+      const again = againUk(b, today); if (again) return again;
       return b.state === "new" ? "живі тексти й записи, 10 питань · ще не пройдено" : b.state === "due" ? "пройдено · сьогодні — новий текст і новий запис" : b.state === "waiting" ? `пройдено · новий текст і запис — ${whenUk(b.opens, localDate())}` : "пройдено двічі";
     }
     if (q.view === "taskspeak") {
       const b = briefOf(q);
+      const again = againUk(b, today); if (again) return again;
       return b.state === "new" ? "кажеш усе, що просять, і перевіряєш себе · ще не пройдено" : b.state === "due" ? "перше завдання зроблено · сьогодні — друге" : b.state === "waiting" ? `перше завдання зроблено · друге — ${whenUk(b.opens, today)}` : "пройдено";
     }
     if (q.view === "calls") {
       const b = briefOf(q);
+      const again = againUk(b, today); if (again) return again;
       return b.state === "new" ? "відповідаєш одразу, вголос · ще не пробував(ла)" : b.state === "due" ? "ти вже пробував(ла) · сьогодні — новий дзвінок" : b.state === "waiting" ? `ти вже пробував(ла) · новий дзвінок — ${whenUk(b.opens, today)}` : "пройдено";
     }
     if (q.view === "deals") {
       const b = briefOf(q);
+      const again = againUk(b, today); if (again) return again;
       return b.state === "new" ? "твоя картка, твої рішення · ще не пробував(ла)" : b.state === "due" ? "ти вже пробував(ла) · сьогодні — нова розмова" : b.state === "waiting" ? `ти вже пробував(ла) · нова розмова — ${whenUk(b.opens, today)}` : "обидві розмови пройдено";
     }
     if (q.view === "matters") {
       const b = briefOf(q);
+      const again = againUk(b, today); if (again) return again;
       return b.state === "new" ? "від першої пропозиції до зміни планів · ще не пробував(ла)" : b.state === "due" ? "пройдено · сьогодні — розповісти з пам'яті" : b.state === "waiting" ? `пройдено · розповісти з пам'яті — ${whenUk(b.opens, today)}` : "пройдено до кінця";
     }
     if (q.view === "told") {
       const b = briefOf(q);
+      const again = againUk(b, today); if (again) return again;
       return b.state === "new" ? "історія на слух, потім твоя · ще не пробував(ла)" : b.state === "due" ? "ти вже пробував(ла) · сьогодні — нова історія" : b.state === "waiting" ? `ти вже пробував(ла) · нова історія — ${whenUk(b.opens, today)}` : "пройдено";
     }
     if (q.view === "briefs") {
       const b = briefOf(q);
+      const again = againUk(b, today); if (again) return again;
       return b.state === "new" ? "3 записи до пів хвилини · ще не пробував(ла)" : b.state === "due" ? "ти вже пробував(ла) · сьогодні — нові записи" : b.state === "waiting" ? `ти вже пробував(ла) · нові записи — ${whenUk(b.opens, today)}` : "пройдено";
     }
     if (q.view === "scenes") {
@@ -151,7 +161,7 @@ export function PlaceScreen({ id, state, open, onHome, words = null, guide = fal
   const [checks, setChecks] = useState(readScenarioChecks);
   const verb: Record<YkiSkill, string> = { reading: "Зрозумій текст", listening: "Зрозумій на слух", speaking: "Скажи", writing: "Напиши" };
   const titleOfStep = (itemId: string) => place.quests.find(q => q.itemId === itemId)?.title ?? itemId;
-  const stepStatus = { todo: "ще не пробував(ла)", done: "є самостійна спроба", supported: "є спроба з підтримкою", archived: "є попередня спроба — подробиці не збережені" } as const;
+  const stepStatus = { done: "є самостійна спроба", supported: "є спроба з підтримкою", archived: "є попередня спроба — подробиці не збережені" } as const;
   const openStep = (i: number) => {
     const step = scenario?.steps[i];
     if (step) open(viewOfSkill(step.skill), step.itemId, run?.[i]?.condition_uk);
@@ -188,19 +198,18 @@ export function PlaceScreen({ id, state, open, onHome, words = null, guide = fal
       {scenario && (
         <section className="scenario" aria-labelledby="scenario-title" data-complete={scenario.complete ? "yes" : "no"}>
           <h2 id="scenario-title">Ціла справа: від розуміння до дії</h2>
-          <p>Одна ситуація по кроках: зрозуміти, сказати, написати.</p>
           {run && script && (
             <div className="scenario-role" data-testid="scenario-role">
               <p><strong>Твоя роль:</strong> {script.role_uk}</p>
               <p><strong>Мета:</strong> <UkWithFi text={script.goal_uk} /></p>
-              <p className="muted">Орієнтовно {countUk(script.minutes, ["хвилина", "хвилини", "хвилин"])}, без таймера. Перед кожним кроком умова трохи змінюється.</p>
+              <p className="muted">Орієнтовно {countUk(script.minutes, ["хвилина", "хвилини", "хвилин"])}, без таймера. На кожному кроці умова змінюється.</p>
             </div>
           )}
           <ol className="scenario-steps">
             {scenario.steps.map((st, i) => (
               <li key={st.itemId} data-status={st.status}>
                 <span>{verb[st.skill]} · <span lang="fi">{titleOfStep(st.itemId)}</span></span>
-                <small className="muted"> — {stepStatus[st.status]}{scenario.next === i ? " · наступний крок" : ""}</small>
+                {(st.status !== "todo" || scenario.next === i) && <small className="muted"> — {[st.status !== "todo" && stepStatus[st.status], scenario.next === i && "наступний крок"].filter(Boolean).join(" · ")}</small>}
                 {run && scenario.next === i && <p className="scenario-condition" data-testid="scenario-condition">{run[i]!.condition_uk}</p>}
                 {st.status !== "todo" && <div className="actions"><button type="button" className="btn secondary" onClick={() => openStep(i)} aria-label={`Повторити крок: ${verb[st.skill]} · ${titleOfStep(st.itemId)}`}>Повторити крок</button></div>}
                 {run && st.status !== "todo" && (
@@ -211,7 +220,7 @@ export function PlaceScreen({ id, state, open, onHome, words = null, guide = fal
             ))}
           </ol>
           {scenario.next !== null
-            ? <button type="button" className="btn secondary" onClick={() => openStep(scenario.next!)}>
+            ? <button type="button" className="btn" onClick={() => openStep(scenario.next!)}>
                 {scenario.next === 0 ? "Почати справу" : `Продовжити: крок ${scenario.next + 1} з ${scenario.steps.length}`}</button>
             : <p className="voice-status" role="status" data-testid="scenario-done">
                 Є спроби в усіх кроках справи. {scenario.steps.some(st => st.status === "supported") && "Деякі спроби зроблено з підтримкою. Можеш повторити їх без неї. "}
@@ -221,7 +230,6 @@ export function PlaceScreen({ id, state, open, onHome, words = null, guide = fal
       )}
 
       <h2 id="quests-title">Справи тут</h2>
-      <p className="muted">За вміннями, як на іспиті YKI. Можна почати з будь-якої.</p>
       <div data-testid="place-quests">
         {parts.map(pt => {
           const { title, fi } = PART_UK[pt.part];
@@ -230,10 +238,9 @@ export function PlaceScreen({ id, state, open, onHome, words = null, guide = fal
           const rest = pt.quests.filter(q => q !== first);
           return (
             <section key={pt.part} className="place-part" data-testid={`part-${pt.part}`} aria-labelledby={`part-${pt.part}-title`}>
-              <h3 id={`part-${pt.part}-title`}>{title}{fi && <> · <span lang="fi">{fi}</span></>}</h3>
-              <p className="muted part-count" data-testid={`part-${pt.part}-count`}>Ти вже пробував(ла): {pt.started} з {pt.total}.
-                {pt.reason === "due" && " Сьогодні тут справа з пам'яті."}
-                {pt.reason === null && " Нового тут не лишилося — повторити можна будь-що."}</p>
+              <div className="part-head"><h3 id={`part-${pt.part}-title`}>{title}{fi && <> · <span lang="fi">{fi}</span></>}</h3>
+                <p className="muted" data-testid={`part-${pt.part}-count`}><span className="visually-hidden">Ти вже пробував(ла): </span>{pt.started} з {pt.total}</p></div>
+              {pt.reason !== "new" && <p className="muted part-note">{pt.reason === "due" ? "Сьогодні тут справа з пам'яті." : "Нового тут не лишилося — повторити можна будь-що."}</p>}
               <ul className="choices" aria-label={`${title}: ${whole ? "справи" : pt.reason === null ? "перша справа" : "наступна справа"}`}>
                 {(whole ? pt.quests : [first]).map(row)}
                 {pt.part === "phrases" && words && (
@@ -244,7 +251,7 @@ export function PlaceScreen({ id, state, open, onHome, words = null, guide = fal
               </ul>
               {!whole && (
                 <details className="part-rest" open={openParts.has(pt.part)} onToggle={e => rememberPart(pt.part, e.currentTarget.open)}>
-                  <summary>Ще {countUk(rest.length, ["справа", "справи", "справ"])} у цьому розділі</summary>
+                  <summary>Ще {countUk(rest.length, ["справа", "справи", "справ"])}</summary>
                   <ul className="choices" aria-label={`${title}: решта справ`}>{rest.map(row)}</ul>
                 </details>
               )}

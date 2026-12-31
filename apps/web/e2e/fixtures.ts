@@ -118,12 +118,15 @@ export async function openLearnPage(page: Page) {
 }
 /** Exercises that stand on the page of their skill, not on the learning page itself (src/content/skillKinds.ts). */
 const ON_SKILL: Record<string, string> = Object.fromEntries(Object.entries({
-  reading: ["library", "longread", "real"], listening: ["sounds", "voices", "scenes", "media", "external"], speaking: ["practice", "pictures"], grammar: ["mission", "meaning", "discovery", "workshop"],
+  reading: ["library", "longread", "real"], listening: ["sounds", "voices", "scenes", "media", "external"], speaking: ["practice", "pictures"], grammar: ["rules", "mission", "meaning", "discovery", "workshop"],
 }).flatMap(([skill, ids]) => ids.map(id => [`nav-${id}`, skill])));
+/** Checks that stand in «Мій прогрес». */
+const ON_PROGRESS = ["nav-base", "nav-diagnostic"];
 /** Brings the row of an exercise on the screen, the way a learner gets there. */
 export async function showTile(page: Page, testId: string) {
   await openLearnPage(page);
   const skill = ON_SKILL[testId];
+  if (ON_PROGRESS.includes(testId)) { await page.getByTestId("nav-progress").click(); await expect(page.getByTestId(testId)).toBeVisible(); }
   if (skill) { await page.getByTestId(`nav-${skill}`).click(); await expect(page.locator("#skill-title")).toBeVisible(); }
 }
 export async function openTile(page: Page, testId: string) {

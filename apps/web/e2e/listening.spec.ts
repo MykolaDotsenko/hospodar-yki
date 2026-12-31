@@ -576,7 +576,7 @@ test("starting the recording again while a question is open keeps the choice alr
   const pick = page.locator('input[name="lq"]').nth(1);
   await pick.check();
   await startedPlaying(page);                                                                       // to make sure, before sending
-  await expect(page.getByText("Чернетку підтверджено в сховищі пристрою.")).toBeVisible();
+  await expect(page.getByText("Чернетку збережено на цьому пристрої.")).toBeVisible();
   await expect(pick).toBeChecked();
   await page.getByRole("button", { name: "Показати текст (підтримка)" }).click();
   await expect(page.locator(".transcript")).toBeVisible();

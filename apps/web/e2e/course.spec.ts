@@ -253,7 +253,7 @@ test("RANGE-02 a unit adapts to the first answers: after a text that went badly 
   // Home and the plan lead to the same extra task and say why.
   await page.getByRole("button", { name: "На головну" }).click();
   await expect(page.locator(".today")).toContainText(`Ще одне на те саме: ${extra}`);
-  await expect(page.locator(".today")).toContainText("Чому це: у попередньому завданні курсу з першого разу правильно 0 з 2.");
+  await expect(page.locator(".today")).toContainText("Чому це: у попередньому завданні цієї теми з першого разу правильно 0 з 2.");
   await page.getByRole("group", { name: "Або склади план заняття:" }).getByRole("button", { name: "20 хв" }).click();
   await expect(page.locator("[data-testid=plan-block]").first()).toContainText(extra);
   await expect(page.locator("[data-testid=plan-block]").first()).toContainText("Чому: ще одне на те саме");

@@ -149,25 +149,21 @@ nav > h2 { margin-top: var(--space-xl); padding-top: var(--space-sm); border-top
 /* Four skills: constant colour + icon + Ukrainian and Finnish name; state is text, never a percentage.
    Each skill is a column hung from a rule in its own colour — the colour sits on the rule and the icon, not on a box. */
 .skill-grid, .more-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 var(--space-lg); }
-.skill-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+.skill-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: var(--space-xs) var(--space-md); }   /* two by two on a phone, one under another at large text */
 .more-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); border-top: 1px solid var(--stroke); }
-.skill-tile { position: relative; width: 100%; min-height: 44px; display: flex; flex-direction: column; gap: var(--space-xs); text-align: left; padding: var(--space-md) 36px var(--space-base) var(--space-sm); background: none; color: var(--ink);
+.skill-tile { position: relative; width: 100%; min-height: 44px; display: flex; flex-direction: column; gap: 2px; height: 100%; text-align: left; padding: var(--space-sm) 24px var(--space-md) var(--space-xs); background: none; color: var(--ink);
   border: 1px solid transparent; border-top: 4px solid var(--forest); cursor: pointer; }
 .skill-tile:hover, .more-tile:hover { background: var(--white); }
 .skill-tile[data-accent="reading"] { border-top-color: var(--skill-reading); }
 .skill-tile[data-accent="listening"] { border-top-color: var(--skill-listening); }
 .skill-tile[data-accent="writing"] { border-top-color: var(--skill-writing); }
 .skill-tile[data-accent="speaking"] { border-top-color: var(--skill-speaking); }
-.skill-tile[data-accent="grammar"] { border-top-color: var(--ink); }   /* not a fifth skill colour: grammar serves the four */
-.skill-tile[data-accent="grammar"] .skill-tile-head { color: var(--ink); }
-.skill-grid { align-items: start; }
-.skill-grid > li:last-child { grid-column: 1 / -1; }
 .part-rest > summary small { display: block; color: var(--muted); font-size: .9rem; font-weight: 450; }
-.skill-tile-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px var(--space-sm); color: var(--forest); }
-.skill-tile-head .icon { align-self: center; }
-.skill-tile-head strong { font-size: 1.3rem; color: var(--ink); }
-.skill-tile-fi { font-size: .95rem; font-weight: 600; }
-.skill-tile-what { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-md); font-size: 1rem; }
+.skill-tile-head { display: flex; align-items: center; gap: 4px var(--space-sm); color: var(--forest); }
+.skill-tile-head .icon { flex: none; }
+.skill-tile-head strong { font-size: 1.15rem; line-height: 1.2; color: var(--ink); }
+.skill-tile-fi { font-size: .95rem; line-height: 1.3; color: var(--muted); }
+.due { font-weight: 700; color: var(--navy); }   /* what came back today, in the same words, easier to find */
 .skill-tile small, .more-tile small { color: var(--muted); font-size: .9rem; }
 .more-tile { position: relative; width: 100%; height: 100%; min-height: 56px; display: flex; align-items: center; gap: var(--space-md); text-align: left; padding: 10px 36px 10px var(--space-sm); background: none; color: var(--navy);
   border: 1px solid transparent; border-bottom-color: var(--stroke); cursor: pointer; }
@@ -306,7 +302,7 @@ audio + .own-rows, .own-answer-text + .own-rows { margin-top: var(--space-base);
 .choice:disabled::after { display: none; }
 .choice::after, .place-tile::after, .more-tile::after, .skill-tile::after { content: ""; position: absolute; right: 14px; top: 50%; width: 9px; height: 9px; margin-top: -5px;
   border-top: 2px solid var(--navy); border-right: 2px solid var(--navy); transform: rotate(45deg); }
-.skill-tile::after { top: 30px; }
+.skill-tile::after { top: 24px; right: 6px; }
 .choice:hover { background: var(--surface-subtle); }
 .choice small { color: var(--muted); }
 .reviewer-banner { margin: 0 0 var(--space-base); padding: var(--space-sm) var(--space-md); border-top: 3px solid var(--navy); background: var(--exam-tint); font-weight: 700; }
@@ -494,6 +490,22 @@ code { font-size: .9em; background: var(--surface-subtle); padding: 0 4px; }
 .long-open { font-size: 1.1rem; }
 .split-task > form > h2:first-child { margin-top: 0; }
 /* The two halves of the task on a phone: one pinned button leads from the text to its questions and back. */
+/* The foot of an unfinished task: quiet ways out, so the task's own button is the only filled one. */
+.draft-bar { margin-top: var(--space-lg); padding-top: var(--space-xs); border-top: 1px solid var(--stroke); }
+.draft-bar > p { margin: var(--space-xs) 0 0; font-size: .95rem; }
+.draft-bar > .actions { margin-top: 0; gap: 0 var(--space-lg); }
+.draft-bar > .actions > .btn.secondary { padding-inline: 0; border-color: transparent; background: none; font-size: 1rem; text-decoration: underline; text-underline-offset: 3px; }
+/* Answers to choose from are ruled rows the width of the sheet, so a whole row is the target; the chosen row is tinted as well as marked. The exam keeps its own plain look. */
+html:not([data-mode="exam"]) [class="choices-set"] > .radio { margin-top: 0; padding: 10px var(--space-sm); border-bottom: 1px solid var(--stroke); }
+html:not([data-mode="exam"]) [class="choices-set"] > legend + .radio { border-top: 1px solid var(--stroke); }
+html:not([data-mode="exam"]) [class="choices-set"] > .radio:has(> input:checked) { background: var(--learn-tint); }
+/* A phone: an open exercise begins right under one line, the way up; the brand row and the section names wait outside it. */
+@media (max-width: 640px) {
+  :root[data-task] .topbar-inner, :root[data-task] .sections { display: none; }
+  :root[data-task] .topbar { border-bottom-width: 1px; }
+  :root[data-task] .panel .actions > .btn:not(.secondary) { flex: 1 1 100%; }
+  .panel:has(.gloss-box[data-open="true"]) .pane-jump { display: none; }
+}
 .pane-jump { position: sticky; bottom: 0; z-index: 2; padding: var(--space-sm) 0; background: var(--white); border-top: 1px solid var(--stroke); }
 @media (min-width: 1100px) { .pane-jump { display: none; } }
 /* Word gloss on demand (IV2-01): an inline word, dotted, no button chrome; one meaning shown at a time below the text. */
@@ -605,7 +617,6 @@ html[data-mode="exam"] .panel.exam .eyebrow { color: var(--navy); }
 .place-tile-fi { font-size: .95rem; color: var(--muted); }
 .place-tile small { color: var(--muted); display: block; margin-top: 2px; }
 .place-tile small .icon { vertical-align: -0.2em; margin-right: 2px; color: var(--forest); }
-.estate-count { margin: var(--space-sm) 0 0; }
 .place-glyph { flex: none; color: var(--muted); }
 .place-glyph[data-door="open"] { color: var(--forest); }
 .place-door { fill: var(--surface-subtle); }
@@ -613,9 +624,12 @@ html[data-mode="exam"] .panel.exam .eyebrow { color: var(--navy); }
 .place-leaf { fill: currentColor; }
 .place-step { stroke: var(--gold); stroke-width: 3.25; }
 /* A place by exam parts: a ruled heading per part, its next quest as a row, the rest of a long part one step away. */
-.place-part { margin-top: var(--space-lg); }
+.place-part { margin-top: var(--space-base); }
 .place-part h3 { margin: 0; }
-.place-part .part-count { margin: 2px 0 0; }
+.part-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-md); }
+.part-head h3 [lang="fi"] { font-weight: 450; color: var(--muted); }
+.part-head p { flex: none; margin: 0; }
+.place-part .part-note { margin: 2px 0 0; }
 .place-part .choices { margin-top: var(--space-sm); }
 .part-rest > summary { cursor: pointer; min-height: 44px; padding: var(--space-xs) 0; display: flex; align-items: center; color: var(--navy); font-weight: 700; }
 .part-rest > .choices { margin-top: 0; }
@@ -625,12 +639,17 @@ html[data-mode="exam"] .panel.exam .eyebrow { color: var(--navy); }
 .place-head h1 { margin: 0; }
 .place-fi { margin: 2px 0 0; font-size: 1.2rem; color: var(--muted); }
 .place-goal { font-size: 1.1rem; max-width: 40em; }
-.place-status { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); margin: 0 0 var(--space-lg); }
+.place-status { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-md); margin: 0 0 var(--space-base); }
 .place-status div { display: flex; gap: var(--space-sm); align-items: baseline; }
 .place-status dt { font-weight: 700; display: inline-flex; align-items: center; gap: 4px; }
 .place-status dd { margin: 0; }
 @media (prefers-reduced-motion: no-preference) { .place-tile, .choice { transition: background-color var(--motion-micro); } }
-@media (max-width: 560px) { .place-tile .place-glyph { width: 36px; height: 36px; } }
+@media (max-width: 560px) {   /* a thin row per place: both names on one line where they fit */
+  .place-tile { padding-block: 6px; }
+  .place-tile .place-glyph { width: 28px; height: 28px; }
+  .place-tile-text { flex-flow: row wrap; align-items: baseline; gap: 0 var(--space-sm); }
+  .place-tile small { flex-basis: 100%; margin-top: 0; }
+}
 /* «Господар» persona — TEMPORARY silhouette until the illustrator (DESIGN-07). Static, beside real text, outside tasks only. */
 .hospodar { display: flex; align-items: flex-end; gap: var(--space-md); margin: 0 0 var(--space-base); }
 .hospodar-figure { flex: none; }

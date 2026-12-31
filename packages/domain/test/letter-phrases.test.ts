@@ -134,7 +134,7 @@ describe("«Фрази для листа»: a run (own-first-attempt, chunk-lear
     expect(s.phase).toBe("keys");
     state = completeLetter(state, [next, letter, next].reduce((x, e) => advanceLetter(x, set, e), s), set, new Date("2026-12-14T09:00:00"));
     expect(letterOutcomes(set.id, state.attempts)).toEqual({ run: { sorted: { right: 6, of: 6 }, recalled: { right: 6, of: 6 } }, check: { sorted: null, recalled: { right: 5, of: 6 } } });
-    expect(discoveryStatus(set, state, "2026-12-15").state).toBe("done");
+    expect(discoveryStatus(set, state, "2026-12-15")).toMatchObject({ state: "waiting", again: true });
   });
   it("a reviewer's walk and an unfinished run leave no record", () => {
     expect(() => letterMissionResult(play(set, "discover", whole(set), true), set)).toThrow(TypeError);

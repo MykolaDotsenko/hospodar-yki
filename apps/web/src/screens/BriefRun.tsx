@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
-import { advanceBriefs, briefAt, briefDraft, briefMissed, briefOutcomes, briefResult, briefsOf, completeBriefs, createBriefs, detailSlip, discoveryModeNow, discoveryStatus, localDate, restoreBriefDraft, sentenceOf,
+import { advanceBriefs, briefAt, briefDraft, briefMissed, briefOutcomes, briefResult, briefsOf, completeBriefs, createBriefs, detailSlip, discoveryModeNow, checkSeen, discoveryStatus, localDate, restoreBriefDraft, sentenceOf,
   type Brief, type BriefAnswer, type BriefDetail, type BriefEvent, type BriefInput, type BriefMode, type BriefResult, type BriefSession, type BriefSet, type DetailKind, type LearnerState } from "@hospodar/domain";
 import { briefAudio, briefSets, GENRE_UK } from "../content/briefs.ts";
 import { places } from "../content/places.ts";
@@ -21,6 +21,7 @@ import { voicesOfFolder } from "../content/readers.ts";
 import { startStep } from "../ui/stepStart.ts";
 import { genresUk } from "../content/taskLabels.ts";
 import { TaskKind } from "../ui/TaskKind.tsx";
+import { AfterCheck, AgainNote, againUk } from "../ui/checkAgain.tsx";
 
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 const RECORDINGS: [string, string, string] = ["запис", "записи", "записів"];
@@ -107,6 +108,7 @@ export function BriefScreen({ onHome, initialId, back, ...saving }: Omit<R08Savi
     const st = statusOf(s);
     if (unfinished.has(s.id)) return "незавершене — продовжиться з того самого кроку";
     if (st.state === "new") return "ще не пройдено";
+    const again = againUk(st, today); if (again) return again;
     if (st.state === "due") return "перевірка сьогодні: нові записи";
     if (st.state === "waiting") return `перевірка на нових записах — ${whenUk(st.opens, today)} · послухати ще раз`;
     const o = briefOutcomes(s.id, snapshot.state.attempts).check;
@@ -139,12 +141,13 @@ function BriefReread({ set, state, onExit, exitLabel = "До списку" }: { 
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => { heading.current?.focus(); }, []);
   const status = discoveryStatus(set, state), o = briefOutcomes(set.id, state.attempts);
-  const parts = [{ mode: "discover" as const, out: o.run, title: "Перший раз" }, ...(status.state === "done" ? [{ mode: "check" as const, out: o.check, title: "Через тиждень, нові записи" }] : [])];
+  const parts = [{ mode: "discover" as const, out: o.run, title: "Перший раз" }, ...(checkSeen(status) ? [{ mode: "check" as const, out: o.check, title: "Через тиждень, нові записи" }] : [])];
   return (
     <section className="panel" aria-labelledby="brief-read-title">
       <p className="eyebrow">Навчання · коротко на слух</p>
       <h1 id="brief-read-title" ref={heading} tabIndex={-1}>{set.title_uk}</h1>
-      {status.state === "waiting" && <p className="feedback" role="status">Перевірка на нових записах — {whenUk(status.opens, localDate())}. Їх тут не показано.</p>}
+      <AgainNote status={status} />
+      {status.state === "waiting" && !status.again && <p className="feedback" role="status">Перевірка на нових записах — {whenUk(status.opens, localDate())}. Їх тут не показано.</p>}
       {parts.map(p => (
         <div key={p.mode}>
           <h2>{p.title}</h2>
@@ -255,7 +258,7 @@ export function BriefRun({ set, mode, preview, onExit, exitLabel = "До спи�
   return (
     <section className="panel" aria-labelledby="brief-title">
       {preview && <p className="reviewer-banner" role="note">Перегляд для рецензента. Відповіді не зберігаються.</p>}
-      <p className="eyebrow"><span>Навчання · {check ? "нові записи через тиждень" : set.title_uk}</span></p>
+      <p className="eyebrow"><span>Навчання · {check ? "перевірка через тиждень" : set.title_uk}</span></p>
       <h1 id="brief-title" ref={heading} tabIndex={-1}>{title}</h1>
       {learner && kept && saveState !== "saved" && <p className="feedback" role="status" data-testid="lesson-restored">Незавершене завдання відновлено з цього пристрою — з того самого кроку; дані відповіді збережено.</p>}
       {draftError && <p className="feedback warn" role="alert">{draftError}</p>}
@@ -330,7 +333,7 @@ export function BriefRun({ set, mode, preview, onExit, exitLabel = "До спи�
           <p>{resultUk(briefResult(session))}</p>
           {session.reply?.answer && <><p>Твоя відповідь:</p><p lang="fi" className="own-answer-text">{session.reply.answer}</p></>}
           {learner && !check && savedDue && <p>Перевірка — {whenUk(savedDue, localDate())}: {countUk(set.delayed_check.briefs.length, RECORDINGS)}, яких ще не було.</p>}
-          {learner && check && <p>Цей набір завершено.</p>}
+          {learner && check && <AfterCheck id={set.id} state={saving?.snapshot.state} done="Цей набір завершено." />}
           <div className="actions">
             {learner && saving!.onNext && <button type="button" className="btn" onClick={saving!.onNext}>Наступний набір</button>}
             <button type="button" className={learner && saving!.onNext ? "btn secondary" : "btn"} onClick={onExit}>{exitLabel}</button>

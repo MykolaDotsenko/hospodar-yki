@@ -30,6 +30,10 @@ export function newWordQueue<T extends Candidate>(core: readonly T[], themed: re
   }
   return { waiting: of("waiting", all), fresh };
 }
+/** Several ordered lists as one: each keeps its order and they run out together, so kinds of words are met side by side. */
+export function blend<T>(lists: readonly (readonly T[])[]): T[] {
+  return lists.flatMap((xs, k) => xs.map((x, i) => ({ x, at: (i + .5) / xs.length, k }))).sort((a, b) => a.at - b.at || a.k - b.k).map(e => e.x);
+}
 /** New words of this day, wherever they came from: a word caught in a text counts too. */
 export const addedOn = (words: readonly { addedAt: string }[], day: LocalDate): number => words.filter(w => localDate(new Date(w.addedAt)) === day).length;
 

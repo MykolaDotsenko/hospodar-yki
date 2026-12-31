@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
-import { advanceDiscovery, completeDiscovery, createDiscovery, discoveryDraft, discoveryGap, discoveryModeNow, discoveryOutcomes, discoveryStatus,
+import { advanceDiscovery, completeDiscovery, createDiscovery, discoveryDraft, discoveryGap, discoveryModeNow, discoveryOutcomes, checkSeen, discoveryStatus,
   localDate, restoreDiscoveryDraft, type DiscoveryEvent, type DiscoveryExample, type DiscoveryGap, type DiscoveryMode, type DiscoverySession,
   type DiscoverySet, type DiscoveryStatus, type LearnerState } from "@hospodar/domain";
 import { discoverySets, DISCOVERY_SOURCE_UK } from "../content/corpusDiscovery.ts";
@@ -15,6 +15,7 @@ import { countUk, whenUk } from "../ui/formatUk.ts";
 import { useSubScreen } from "../ui/useSubScreen.ts";
 import { OwnTextLook } from "../ui/OwnTextLook.tsx";
 import { startStep } from "../ui/stepStart.ts";
+import { AfterCheck, AgainNote, againUk } from "../ui/checkAgain.tsx";
 
 type Snap = { state: LearnerState; revision: number };
 export interface DiscoverySaving { repository: LearnerRepository; snapshot: Snap; onSaved: (s: Snap) => void; onNext: (() => void) | null; onMission?: (id: string) => void }
@@ -120,6 +121,7 @@ export function DiscoveryScreen({ repository, snapshot, onSaved, onHome, initial
   const note = (s: DiscoverySet, st: DiscoveryStatus) => {
     if (unfinished.has(s.id)) return "незавершене — продовжиться з того самого кроку";
     if (st.state === "new") return "ще не пройдено";
+    const again = againUk(st, today); if (again) return again;
     if (st.state === "due") return "перевірка сьогодні: нове речення, без прикладів";
     if (st.state === "waiting") return `перевірка на новому реченні — ${whenUk(st.opens, today)}`;
     const o = discoveryOutcomes(s.id, snapshot.state.attempts);
@@ -164,14 +166,15 @@ function Reread({ set, status, state, onExit, exitLabel = "До списку" }:
     <section className="panel" aria-labelledby="discovery-read-title">
       <p className="eyebrow">Навчання · відкрий правило сам(а)</p>
       <h1 id="discovery-read-title" ref={heading} tabIndex={-1}><Uk text={set.title_uk} /></h1>
-      {status.state === "waiting" && <p className="feedback" role="status">Перевірка на новому реченні — {whenUk(status.opens, localDate())}. Її речення тут не показано.</p>}
+      <AgainNote status={status} />
+      {status.state === "waiting" && !status.again && <p className="feedback" role="status">Перевірка на новому реченні — {whenUk(status.opens, localDate())}. Її речення тут не показано.</p>}
       <Examples examples={set.examples} />
       <h2>Правило</h2>
       <p className="discovery-rule"><Uk text={set.rule_uk} /></p>
       <h2>Речення, які ти заповнював(ла)</h2>
       <ul className="skill-lines">
         <li><Spoken gap={set.new_situation} /><KeySentence gap={set.new_situation} lead={set.kind === "register" ? "Пишуть:" : undefined} />{o.first !== null && <p className="muted">Перша відповідь: {o.first ? "правильна" : "ще не та"}</p>}</li>
-        {status.state === "done" && <li><Spoken gap={set.delayed_check} /><KeySentence gap={set.delayed_check} lead={set.kind === "register" ? "Пишуть:" : undefined} />{o.check !== null && <p className="muted">Через тиждень: {o.check ? "правильна з першої спроби" : "ще не та"}</p>}</li>}
+        {checkSeen(status) && <li><Spoken gap={set.delayed_check} /><KeySentence gap={set.delayed_check} lead={set.kind === "register" ? "Пишуть:" : undefined} />{o.check !== null && <p className="muted">Через тиждень: {o.check ? "правильна з першої спроби" : "ще не та"}</p>}</li>}
       </ul>
       <p className="muted">{DISCOVERY_SOURCE_UK}</p>
       <div className="actions"><button type="button" className="btn" onClick={onExit}>{exitLabel}</button></div>
@@ -282,7 +285,7 @@ export function DiscoveryRun({ set, mode, preview, onExit, exitLabel = "До с�
 
       {session.phase === "gap" && (
         <form onSubmit={submit} noValidate>
-          {check && <p>Нове речення до правила, яке ти відкривав(ла) тиждень тому. Спершу твоя відповідь — приклади й правило потім.</p>}
+          {check && <p>Речення до правила, яке ти вже відкривав(ла). Спершу твоя відповідь — приклади й правило потім.</p>}
           <Spoken gap={gap} />
           <p className="prompt" lang="fi">{gap.prompt_fi}</p>
           {gap.choices_fi ? (
@@ -354,7 +357,7 @@ export function DiscoveryRun({ set, mode, preview, onExit, exitLabel = "До с�
           {register && <p>Твій текст: <span lang="fi">{session.transfer?.answer}</span></p>}
           {register && <SpokenForms text={session.transfer?.answer ?? ""} testId="discovery-spoken-left" />}
           {learner && !check && savedDue && <p data-testid="discovery-next-check">Перевірка цього правила на новому реченні — {whenUk(savedDue, today)}, ще до прикладів.</p>}
-          {learner && check && <p>Набір пройдено. Речення і правило можна переглянути зі списку.</p>}
+          {learner && check && <AfterCheck id={set.id} state={saving?.snapshot.state} done="Набір пройдено. Речення і правило можна переглянути зі списку." />}
           {learner && saving!.onMission && heard.length > 0 && (
             <>
               <p id="discovery-heard">Живий запис, де за сценарієм видавця є така розмовна форма, — спробуй її почути:</p>

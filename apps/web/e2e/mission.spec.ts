@@ -92,7 +92,7 @@ test("retrieval-cloze: a form people say is called spoken, never wrong, and anot
 test("AC-47 first answer frozen: past it there is no discard that would restart the same task — not in repair, not after the key; leaving and coming back keeps the step", async ({ page }) => {
   await startMission(page);
   await page.getByLabel("Впиши пропущену форму фінською").fill("kirjasto");
-  await expect(page.getByRole("button", { name: "Відкинути чернетку та почати заново" })).toBeVisible();   // nothing frozen yet
+  await expect(page.getByRole("button", { name: "Відкинути чернетку" })).toBeVisible();   // nothing frozen yet
   await page.getByRole("button", { name: "Перевірити" }).click();
   await expect(page.getByRole("heading", { name: "Спробуй виправити сам(а)" })).toBeVisible();
   await expect(page.getByRole("button", { name: /Відкинути/ })).toHaveCount(0);
@@ -233,7 +233,7 @@ test("LEARN-07: autonomous answer field autosaves after a pause; discard is deli
   await openLearn(page);
   await expect(page.getByLabel("Впиши пропущену форму фінською")).toHaveValue("kirjast");
   await expect(page.getByText(/Продовжуємо незавершену місію/)).toBeVisible();
-  await page.getByRole("button", { name: "Відкинути чернетку та почати заново" }).click();
+  await page.getByRole("button", { name: "Відкинути чернетку" }).click();
   await expect(page.getByLabel("Впиши пропущену форму фінською")).toHaveValue("kirjast");     // asked first, nothing gone yet
   await page.getByRole("button", { name: "Так, відкинути" }).click();
   await expect(page.getByLabel("Впиши пропущену форму фінською")).toHaveValue("");
@@ -293,7 +293,7 @@ test("LE-11: without a mark nothing changes — no note, no calibration block", 
 test("a fresh mission on a phone: the Finnish task comes before the save notice; nothing to discard → no discard button; a typed answer brings it", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await startMission(page);
-  const discard = page.getByRole("button", { name: "Відкинути чернетку та почати заново" });
+  const discard = page.getByRole("button", { name: "Відкинути чернетку" });
   await expect(discard).toHaveCount(0);
   const prompt = await page.locator(".prompt[lang=fi]").first().boundingBox();
   const notice = await page.getByTestId("mission-save-state").boundingBox();

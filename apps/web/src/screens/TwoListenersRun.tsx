@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { advanceListeners, completeListeners, createListeners, discoveryModeNow, discoveryStatus, emptyListenerInput, LISTENER_CHOICES, LISTENER_LOOK_ORDER, listenerDraft, listenerMatter, listenerMissing, listenerOutcomes, listenerResult, localDate, PRACTICE_SPEAKING_WINDOWS as TIME, restoreListenerDraft,
+import { advanceListeners, completeListeners, createListeners, discoveryModeNow, checkSeen, discoveryStatus, emptyListenerInput, LISTENER_CHOICES, LISTENER_LOOK_ORDER, listenerDraft, listenerMatter, listenerMissing, listenerOutcomes, listenerResult, localDate, PRACTICE_SPEAKING_WINDOWS as TIME, restoreListenerDraft,
   type LearnerState, type ListenerChoice, type ListenerEvent, type ListenerInput, type ListenerLook, type ListenerMatter, type ListenerMode, type ListenerPhase, type ListenerResult, type ListenerSession, type ListenerSet, type SaidTurn } from "@hospodar/domain";
 import { places } from "../content/places.ts";
 import { listenerAudio, listenerSets, type ListenerVoice } from "../content/twoListeners.ts";
@@ -23,6 +23,7 @@ import { OwnTextLook } from "../ui/OwnTextLook.tsx";
 import { voicesOfFolder } from "../content/readers.ts";
 import { startStep } from "../ui/stepStart.ts";
 import { TaskKind } from "../ui/TaskKind.tsx";
+import { AfterCheck, AgainNote, againUk } from "../ui/checkAgain.tsx";
 
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 /** Two minutes are plenty for any turn of this talk. */
@@ -129,6 +130,7 @@ export function ListenersScreen({ onHome, initialId, back, ...saving }: Omit<R08
     const st = statusOf(s);
     if (unfinished.has(s.id)) return "незавершене — продовжиться з того самого місця";
     if (st.state === "new") return "ще не пройдено";
+    const again = againUk(st, today); if (again) return again;
     if (st.state === "due") return "сьогодні: нова справа";
     if (st.state === "waiting") return `нова справа — ${whenUk(st.opens, today)} · перечитати`;
     const o = listenerOutcomes(s.id, snapshot.state.attempts).check;
@@ -160,12 +162,13 @@ function ListenersReread({ set, state, onExit, exitLabel = "До списку" }
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => { heading.current?.focus(); }, []);
   const status = discoveryStatus(set, state), o = listenerOutcomes(set.id, state.attempts);
-  const parts = [{ m: set.main, r: o.run, first: true }, ...(status.state === "done" ? [{ m: set.delayed_check.matter, r: o.check, first: false }] : [])];
+  const parts = [{ m: set.main, r: o.run, first: true }, ...(checkSeen(status) ? [{ m: set.delayed_check.matter, r: o.check, first: false }] : [])];
   return (
     <section className="panel" data-accent="speaking" aria-labelledby="tl-read-title">
       <p className="eyebrow">Підготовка до YKI · двом слухачам</p>
       <h1 id="tl-read-title" ref={heading} tabIndex={-1}>{set.title_uk}</h1>
-      {status.state === "waiting" && <p className="feedback" role="status">Нова справа — {whenUk(status.opens, localDate())}. Її тут не показано.</p>}
+      <AgainNote status={status} />
+      {status.state === "waiting" && !status.again && <p className="feedback" role="status">Нова справа — {whenUk(status.opens, localDate())}. Її тут не показано.</p>}
       {parts.map(p => (
         <div key={p.m.id}>
           {!p.first && <h2>Через тиждень: {p.m.title_uk}</h2>}
@@ -279,7 +282,7 @@ export function ListenersRun({ set, mode, preview, onExit, exitLabel = "До с�
   return (
     <section className="panel" data-accent="speaking" aria-labelledby="tl-title">
       {preview && <p className="reviewer-banner" role="note">Перегляд для рецензента. Відповіді не зберігаються.</p>}
-      <p className="eyebrow">Підготовка до YKI · {check ? "нова справа через тиждень" : "двом слухачам"}</p>
+      <p className="eyebrow">Підготовка до YKI · {check ? "перевірка через тиждень" : "двом слухачам"}</p>
       <h1 id="tl-title" ref={heading} tabIndex={-1}>{TITLE[phase]}</h1>
       <TaskKind id={set.id} />
       {learner && kept && saveState !== "saved" && <p className="feedback" role="status" data-testid="lesson-restored">Незавершене завдання відновлено з цього пристрою — з того самого місця. Записи голосу не зберігаються.</p>}
@@ -399,7 +402,7 @@ export function ListenersRun({ set, mode, preview, onExit, exitLabel = "До с�
           <p>{preview ? "Перегляд завершено. Нічого не збережено." : written ? "Збережено на цьому пристрої." : "Збережено, що завдання виконано вголос. Самого голосу не збережено."}</p>
           <Result r={listenerResult(session, set)} />
           {learner && !check && savedDue && <p>{cap(whenUk(savedDue, localDate()))} — нова справа і два нові слухачі, без підказок.</p>}
-          {learner && check && <p>Цей набір завершено.</p>}
+          {learner && check && <AfterCheck id={set.id} state={saving?.snapshot.state} done="Цей набір завершено." />}
         </div>
         {written && <><h2>Твоя відповідь другому слухачеві</h2><OwnText fi={(session.again ?? session.b!).text} /><OwnTextLook id="listeners-look" texts={[(session.again ?? session.b!).text]} spoken /></>}
         {(own.takes[AGAIN] ?? own.takes[OFFICE]) && <OwnSpeechText id="listeners" url={(own.takes[AGAIN] ?? own.takes[OFFICE])!.url} />}

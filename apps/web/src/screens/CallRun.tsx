@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
-import { advanceCall, callDraft, callOf, callOutcomes, callResult, completeCall, createCall, discoveryModeNow, discoveryStatus, localDate, noteTurn, pauseProfile, restoreCallDraft,
+import { advanceCall, callDraft, callOf, callOutcomes, callResult, completeCall, createCall, discoveryModeNow, checkSeen, discoveryStatus, localDate, noteTurn, pauseProfile, restoreCallDraft,
   type CallDid, type CallEvent, type CallInput, type CallMode, type CallResult, type CallSession, type CallSet, type CallWay, type LearnerState, type PhoneCall } from "@hospodar/domain";
 import { CALL_FRAMES, CALL_STALL, callLine, callSets } from "../content/phoneCalls.ts";
 import { places } from "../content/places.ts";
@@ -24,6 +24,7 @@ import { OwnSpeechText } from "../ui/OwnSpeechText.tsx";
 import { voicesOfFolder } from "../content/readers.ts";
 import { startStep } from "../ui/stepStart.ts";
 import { TaskKind } from "../ui/TaskKind.tsx";
+import { AfterCheck, AgainNote, againUk } from "../ui/checkAgain.tsx";
 
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 /** One turn of a call is short; a longer take is cut off. */
@@ -96,6 +97,7 @@ export function CallScreen({ onHome, initialId, back, ...saving }: Omit<R08Savin
     const st = statusOf(s);
     if (unfinished.has(s.id)) return "незавершене — продовжиться з того самого місця";
     if (st.state === "new") return "ще не пройдено";
+    const again = againUk(st, today); if (again) return again;
     if (st.state === "due") return "сьогодні: новий дзвінок";
     if (st.state === "waiting") return `новий дзвінок — ${whenUk(st.opens, today)} · переглянути ще раз`;
     const o = callOutcomes(s.id, snapshot.state.attempts).check;
@@ -138,9 +140,10 @@ function CallReread({ set, state, onExit, exitLabel = "До списку" }: { s
     <section className="panel" aria-labelledby="call-read-title">
       <p className="eyebrow">Навчання · розмова телефоном</p>
       <h1 id="call-read-title" ref={heading} tabIndex={-1}>{set.title_uk}</h1>
-      {status.state === "waiting" && <p className="feedback" role="status">Новий дзвінок на цю тему — {whenUk(status.opens, localDate())}.</p>}
+      <AgainNote status={status} />
+      {status.state === "waiting" && !status.again && <p className="feedback" role="status">Новий дзвінок на цю тему — {whenUk(status.opens, localDate())}.</p>}
       {part(set.call, o.run)}
-      {status.state === "done" && <><h2>Другий дзвінок: {set.delayed_check.call.title_uk}</h2>{part(set.delayed_check.call, o.check)}</>}
+      {checkSeen(status) && <><h2>Другий дзвінок: {set.delayed_check.call.title_uk}</h2>{part(set.delayed_check.call, o.check)}</>}
       <Voice />
       <div className="actions"><button type="button" className="btn" onClick={onExit}>{exitLabel}</button></div>
     </section>
@@ -454,7 +457,7 @@ export function CallRun({ set, mode, preview, onExit, exitLabel = "До спис
           <p>{preview ? "Перегляд завершено. Нічого не збережено." : "Збережено на цьому пристрої."}</p>
           <p>{resultUk(callResult(session, set))}</p>
           {learner && !check && savedDue && <p>{whenUk(savedDue, localDate()).replace(/^./u, c => c.toLocaleUpperCase("uk"))} — новий дзвінок на цю тему, без плану.</p>}
-          {learner && check && <p>Цю тему завершено.</p>}
+          {learner && check && <AfterCheck id={set.id} state={saving?.snapshot.state} done="Цю тему завершено." />}
         </div>
         {session.after?.answer && <><h2>Твоє повідомлення</h2><p lang="fi" className="own-answer-text">{session.after.answer}</p><OwnTextLook id="call-after-look" texts={[session.after.answer]} spoken /></>}
         {message && !session.after?.answer && <OwnSpeechText id="call-message" url={message} />}

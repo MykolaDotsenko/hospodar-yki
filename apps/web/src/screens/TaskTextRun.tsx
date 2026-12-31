@@ -15,6 +15,7 @@ import type { R08Saving } from "./R08MissionScreen.tsx";
 import { cap, OwnText, TakeOne, TaskAgain, TaskKey, TaskRead, TaskResult, TaskScreen, TaskText, useTaskRun, WeakKey, WeakReasons, wordsIn, type TaskCopy, type TaskRunProps } from "./taskRun.tsx";
 import { startStep } from "../ui/stepStart.ts";
 import { TaskKind } from "../ui/TaskKind.tsx";
+import { AfterCheck } from "../ui/checkAgain.tsx";
 
 const clinicKind = (s: ExamTaskSet): ClinicTaskKind => s.kind === "formal" || s.kind === "opinion" ? s.kind : "message";
 const COPY: TaskCopy = {
@@ -201,7 +202,7 @@ export function TaskTextRun({ set, mode, preview, onExit, exitLabel = "До сп
           <p>{preview ? "Перегляд завершено. Нічого не збережено." : "Збережено на цьому пристрої."}</p>
           <TaskResult r={result!} where={COPY.where} />
           {learner && !check && savedDue && <p>{cap(whenUk(savedDue, localDate()))} — нове завдання такого виду, без підказок до твого тексту.</p>}
-          {learner && check && <p>Цей набір завершено.</p>}
+          {learner && check && <AfterCheck id={set.id} state={saving?.snapshot.state} done="Цей набір завершено." />}
         </div>
         <h2>Твій текст</h2>
         <OwnText fi={(session.again ?? latestAnswer(session)).text} />

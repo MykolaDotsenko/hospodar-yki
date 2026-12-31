@@ -82,7 +82,7 @@ describe("«Розкажи, як було» (yki-constructive-alignment, explici
     const done = advanceTold(mid, set, { type: "TENSES", answers: ["asui", "asui", "on asunut"] });
     expect([done.phase, toldResult(done)]).toEqual(["done", { order: null, tenses: { right: 2, of: 3 } }]);
     state = completeTold(state, done, set, later);
-    expect(discoveryStatus(set, state, "2026-12-14")).toEqual({ state: "done" });
+    expect(discoveryStatus(set, state, "2026-12-14")).toMatchObject({ state: "waiting", again: true });
     expect(toldOutcomes(set.id, state.attempts)).toEqual({ run: { order: true, tenses: { right: 4, of: 4 }, told: "Kesällä kadotin avaimet." }, check: { order: null, tenses: { right: 2, of: 3 }, told: "Löysin kissan." } });
   });
 

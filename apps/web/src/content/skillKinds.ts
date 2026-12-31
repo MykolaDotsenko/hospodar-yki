@@ -3,7 +3,7 @@
  * in the order from the easier to the harder. A kind knows how much of it was met, what of it came back today and what
  * comes next, so the page can open with one thing to do. Counts only: never a grade, never a level of the learner.
  */
-import { hasDiagnosticEvidence, clinicTaskKind, discoveryStatus, dueCards, externalRecallsDue, knownTaskIds, localDate, missionsFinished, nextDictoglossCue, pictureRecallsDue, pictureRepeatsDue, placeOfTheme, practiceDue, ruleStatus, sameKindDue, workshopStatus,
+import { hasDiagnosticEvidence, clinicTaskKind, discoveryStatus, dueCards, externalRecallsDue, knownTaskIds, localDate, missionsFinished, nextDictoglossCue, nextRule, pictureRecallsDue, pictureRepeatsDue, placeOfTheme, practiceDue, ruleStatus, sameKindDue, workshopStatus,
   type ClinicItem, type ClinicTaskKind, type LearnerState, type ListeningLesson, type LocalDate, type PlaceId, type Skill } from "@hospodar/domain";
 import type { HomeTarget } from "../screens/HomeScreen.tsx";
 import { countUk } from "../ui/formatUk.ts";
@@ -179,11 +179,12 @@ export function skillKinds(strand: Strand, state: LearnerState, has: (v: HomeTar
       ] },
     ],
     grammar: () => {
-      const rules = ruleNames.map(r => ruleStatus(r, state, today).state), meaning = [...inputSets, ...wordSets, ...linkSets, ...partsSets];
+      const rules = ruleNames.map(r => ruleStatus(r, state, today).state), ruleUp = nextRule(ruleNames, state, today), meaning = [...inputSets, ...wordSets, ...linkSets, ...partsSets];
       const due = dueCards(state), shop = workshopStatus(state, FAMILIES, workshopItems, today), weak = shop.filter(w => w.isBottleneck).length;
       return [
         { title_uk: "Зрозуміти правило", kinds: [
-          whole("rules", "rules", null, "Граматика крок за кроком", "Здогадка, правило, вправи, своє речення.", rules.filter(x => x === "due").length, { levels: "A1.3–B2.1", done: rules.filter(x => x !== "new").length, total: rules.length, count_uk: countUk(rules.length, ["правило", "правила", "правил"]), leads: true }),
+          whole("rules", "rules", null, "Граматика крок за кроком", "Здогадка, правило, вправи, своє речення.", rules.filter(x => x === "due").length, { levels: "A1.3–B2.1", done: rules.filter(x => x !== "new").length, total: rules.length, count_uk: countUk(rules.length, ["правило", "правила", "правил"]), leads: true,
+            next: ruleUp && { view: "rules", id: ruleUp.id, title: ruleUp.title_uk, lang: "uk", level: ruleUp.level } }),
           sets("discovery", "discovery", "Відкрий правило сам(а)", "Справжні речення: спершу твоя здогадка, потім правило.", discoverySets),
           sets("meaning", "meaning", "Форма і значення", "Закінчення, основа слова, відмінок після дієслова.", meaning, SETS, { due: meaning.filter(s => discoveryStatus(s, state, today).state === "due").length + due.filter(c => learnerR08Tasks.some(t => t.id === c.id)).length, next: null }),
         ] },

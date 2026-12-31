@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
-import { advanceDeal, completeDeal, createDeal, dealDraft, dealEnd, dealElsewhere, dealNode, dealNotes, dealOf, dealOutcomes, dealResult, discoveryModeNow, discoveryStatus, localDate, restoreDealDraft,
+import { advanceDeal, completeDeal, createDeal, dealDraft, dealEnd, dealElsewhere, dealNode, dealNotes, dealOf, dealOutcomes, dealResult, discoveryModeNow, checkSeen, discoveryStatus, localDate, restoreDealDraft,
   EMPTY_DEAL_INPUT, type CallDid, type CallWay, type Deal, type DealEvent, type DealInput, type DealMode, type DealResult, type DealSession, type DealSet, type FactFate, type LearnerState } from "@hospodar/domain";
 import { DEAL_FRAMES, dealLine, dealSets } from "../content/deals.ts";
 import { places } from "../content/places.ts";
@@ -22,6 +22,7 @@ import { DealCard, DealElsewhere, DealFateFields, DealFateKey, DealOwn, HeardKey
 import { Uk } from "./DiscoveryScreen.tsx";
 import type { R08Saving } from "./R08MissionScreen.tsx";
 import { TaskKind } from "../ui/TaskKind.tsx";
+import { AfterCheck, AgainNote, againUk } from "../ui/checkAgain.tsx";
 
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 /** One answer of a talk is short; a longer take is cut off. */
@@ -79,6 +80,7 @@ export function DealScreen({ onHome, initialId, back, ...saving }: Omit<R08Savin
     const st = statusOf(s);
     if (unfinished.has(s.id)) return "незавершене — продовжиться з того самого місця";
     if (st.state === "new") return "ще не пройдено";
+    const again = againUk(st, today); if (again) return again;
     if (st.state === "due") return "сьогодні: нова розмова";
     if (st.state === "waiting") return `нова розмова — ${whenUk(st.opens, today)} · переглянути ще раз`;
     return "пройдено · переглянути ще раз";
@@ -121,9 +123,10 @@ function DealReread({ set, state, onExit, exitLabel = "До списку", onAga
     <section className="panel" aria-labelledby="deal-read-title">
       <p className="eyebrow">Навчання · домовитися</p>
       <h1 id="deal-read-title" ref={heading} tabIndex={-1}>{set.title_uk}</h1>
-      {status.state === "waiting" && <p className="feedback" role="status">Нова розмова на цю тему — {whenUk(status.opens, localDate())}.</p>}
+      <AgainNote status={status} />
+      {status.state === "waiting" && !status.again && <p className="feedback" role="status">Нова розмова на цю тему — {whenUk(status.opens, localDate())}.</p>}
       {part(set.talk, o.run, "discover")}
-      {status.state === "done" && <><h2>Друга розмова: {set.delayed_check.talk.title_uk}</h2>{part(set.delayed_check.talk, o.check, "check")}</>}
+      {checkSeen(status) && <><h2>Друга розмова: {set.delayed_check.talk.title_uk}</h2>{part(set.delayed_check.talk, o.check, "check")}</>}
       <Voice />
       <div className="actions"><button type="button" className="btn" onClick={onExit}>{exitLabel}</button></div>
     </section>
@@ -341,7 +344,7 @@ export function DealRun({ set, mode, unsaved = null, onExit, exitLabel = "До �
           <p>{end!.agreed_uk}</p>
           <p>{resultUk(dealResult(session, deal))}</p>
           {learner && !check && savedDue && <p>{whenUk(savedDue, localDate()).replace(/^./u, c => c.toLocaleUpperCase("uk"))} — нова розмова на цю тему, з іншими умовами.</p>}
-          {learner && check && <p>Цю тему завершено.</p>}
+          {learner && check && <AfterCheck id={set.id} state={saving?.snapshot.state} done="Цю тему завершено." />}
         </div>
         <div className="actions">
           {learner && saving!.onNext && <button type="button" className="btn" onClick={saving!.onNext}>Наступна розмова</button>}

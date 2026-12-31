@@ -1,5 +1,7 @@
 # UX / accessibility / interaction evidence
 
+**30.12.2026 — [№27: the frame of an exercise and shorter pages](27-exercise-frame-and-shorter-pages-2026-12.md):** on a phone an open exercise keeps one line above itself, one filled button, and offers the next exercise at the end; the learning page says everything once (3.7 → 2.8 phone screens); counter-evidence included, no direct study of hidden menus found. No learner study.
+
 **30.12.2026 — [№26: how much is done, which level of tasks holds, a check every two weeks](26-progress-level-and-regular-check-2026-12.md):** the count and the level stand apart; a level for reading and listening only, from first answers without help; evidence on monitoring progress with its counter-evidence on dashboards and on short tests. No learner study.
 
 **30.12.2026 — [№25: learning and preparation screens](25-learning-and-preparation-screens-2026-12.md):** one step to do now on the page of every skill, one row per kind of exercise, long lists on their own pages; measured before and after (listening: 13.4 → 3.4 phone screens), evidence on choice and on one path with its counter-evidence. No learner study.

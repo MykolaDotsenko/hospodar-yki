@@ -143,15 +143,63 @@ export function completeDiscovery(state: LearnerState, s: DiscoverySession, set:
 
 export type DiscoveryStatus =
   | { state: "new" }
-  | { state: "waiting"; opens: LocalDate }
-  | { state: "due"; opens: LocalDate }
+  /** `again`: the check was taken and something in it was missed, so the same check comes back (CHECK_AGAIN_MAX). */
+  | { state: "waiting"; opens: LocalDate; again?: true }
+  | { state: "due"; opens: LocalDate; again?: true }
   | { state: "done" };
+/**
+ * A check that was missed is not the end of the set: it comes back a week after the last try, at most twice more, and
+ * leaves as soon as a first answer is right (spaced-retrieval, error-bottleneck-deliberate). A check that went well never
+ * returns, so the time goes to what does not hold yet. The answers of a return are practice on known sentences, not a new
+ * independent check.
+ */
+export const CHECK_AGAIN_MAX = 2;
+/** The check was taken at least once, so its sentences and results may be shown. */
+export const checkSeen = (s: DiscoveryStatus): boolean => s.state === "done" || ((s.state === "waiting" || s.state === "due") && s.again === true);
 /** Where a set stands for this learner, from its card (kept beyond the bounded history). */
 export function discoveryStatus(set: Pick<DiscoverySet, "id">, state: Pick<LearnerState, "cards">, today: LocalDate = localDate()): DiscoveryStatus {
   const card = state.cards[set.id];
   if (!card || !card.reviews) return { state: "new" };
-  if (card.reviews >= 2) return { state: "done" };
+  if (card.reviews >= 2) {
+    if (card.lastCorrect || !card.lastReviewed || card.reviews >= 2 + CHECK_AGAIN_MAX) return { state: "done" };
+    const opens = plusLocalDays(new Date(`${card.lastReviewed}T12:00:00`), DISCOVERY_CHECK_DAYS);
+    return { state: opens <= today ? "due" : "waiting", opens, again: true };
+  }
   return card.due <= today ? { state: "due", opens: card.due } : { state: "waiting", opens: card.due };
+}
+/**
+ * What a check that comes back asks: only what was missed, never again what already held (spaced-retrieval,
+ * error-bottleneck-deliberate). A finished check writes the places of its misses into its record (` m:0,3`); a place is
+ * always the one in the set's own check, so it stays the same through every return. `round`: 1 – the first return, 2 – the
+ * second. Null: this is not a return, or the record has left the history and the whole check is asked.
+ */
+export const missTag = (places: readonly number[]): string => places.length > 0 ? ` m:${places.join(",")}` : "";
+/** Only these two families name single places; in other records `m:` means something else. */
+const missedPlaces = (tag: string): number[] | null => /^(?:st|lp) d7 .* m:(\d+(?:,\d+)*)$/.exec(tag)?.[1]!.split(",").map(Number) ?? null;
+export interface CheckReturn { round: number; places: readonly number[] }
+export function checkReturn(setId: string, of: number, state: Pick<LearnerState, "cards" | "attempts">): CheckReturn | null {
+  const card = state.cards[setId];
+  if (!card || card.reviews < 2 || card.lastCorrect) return null;
+  const places = missedPlaces(state.attempts.filter(a => a.taskId === setId).pop()?.grammarTag ?? "");   // the last record: the history grows at its end
+  return places && places.every(p => p < of) && new Set(places).size === places.length ? { round: card.reviews - 1, places } : null;
+}
+/**
+ * What the seven-day checks in the recent history say, first answers only: how many checks there were and how many came out
+ * whole; how many came back after a miss and how many of those came out whole then; and, where the record names single words
+ * or phrases, how many were missed and how many of them were recalled on their return. Counts, never a level or a share.
+ */
+export interface ChecksLook { checks: number; whole: number; returns: number; recovered: number; words: { returned: number; recalled: number } }
+export function checksLook(attempts: LearnerState["attempts"]): ChecksLook {
+  const look: ChecksLook = { checks: 0, whole: 0, returns: 0, recovered: 0, words: { returned: 0, recalled: 0 } }, last = new Map<string, LearnerState["attempts"][number]>();
+  for (const a of attempts) {
+    if (!/^\S+ d7(?: |$)/.test(a.grammarTag)) continue;
+    const before = last.get(a.taskId), asked = before && missedPlaces(before.grammarTag);
+    if (!before) { look.checks++; if (a.firstCorrect) look.whole++; }
+    else { look.returns++; if (a.firstCorrect) look.recovered++; }
+    if (asked) { look.words.returned += asked.length; look.words.recalled += asked.filter(p => !missedPlaces(a.grammarTag)?.includes(p)).length; }
+    last.set(a.taskId, a);
+  }
+  return look;
 }
 /** The run a set opens now, or null while the check is not open yet / after it was answered. */
 export function discoveryModeNow(status: DiscoveryStatus): DiscoveryMode | null {

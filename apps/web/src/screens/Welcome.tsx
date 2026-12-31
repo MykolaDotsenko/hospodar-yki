@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { focusChoice, followedCourse, goalRecord, localDate, LEARNER_GOAL_IDS, YKI_SKILLS, type GoalRecord, type LearnerGoal, type YkiSkill } from "@hospodar/domain";
-import { courseUnit, courseUnits } from "../content/course.ts";
+import { COURSE_DEFAULT_STAGE, focusChoice, followedCourse, followedGuide, goalRecord, localDate, LEARNER_GOAL_IDS, YKI_SKILLS, type GoalRecord, type LearnerGoal, type YkiSkill } from "@hospodar/domain";
+import { courseStage, courseUnit, courseUnits } from "../content/course.ts";
 import { unitName } from "./CourseScreen.tsx";
 import { places } from "../content/places.ts";
 import { DIAGNOSTIC_SKILLS_UK } from "../content/diagnostic.ts";
@@ -35,7 +35,7 @@ function GoalChoice({ value, onChange, legend }: { value: LearnerGoal[]; onChang
 const FOCUS_NAME: Record<YkiSkill, string> = { reading: "читання", listening: "аудіювання", writing: "письмо", speaking: "говоріння" };
 
 /** What leads the new tasks: one skill, «Курс за темами», or (null) all four skills in turn. */
-type Focus = YkiSkill | "course" | readonly YkiSkill[] | null;
+type Focus = YkiSkill | "guide" | "course" | readonly YkiSkill[] | null;
 const isMix = (f: Focus): f is readonly YkiSkill[] => Array.isArray(f);
 
 /**
@@ -47,7 +47,9 @@ function FocusChoice({ value, onChange }: { value: Focus; onChange: (v: Focus) =
     <fieldset className="choices-set focus-choice">
       <legend>Фокус навчання: звідки брати нові завдання</legend>
       <label className="radio"><input type="radio" name="learn-focus" checked={value === null} onChange={() => onChange(null)} />{" "}
-        <span>Усі чотири навички по черзі <span className="muted">— рекомендовано: YKI перевіряє всі чотири</span></span></label>
+        <span>Усі чотири навички по черзі <span className="muted">— YKI перевіряє всі чотири</span></span></label>
+      {courseUnits.length > 0 && <label className="radio"><input type="radio" name="learn-focus" checked={value === "guide"} onChange={() => onChange("guide")} />{" "}
+        <span>Путівник: що вчити за чим <span className="muted">— рекомендовано: слова, правила, речення й теми в одному порядку</span></span></label>}
       {courseUnits.length > 0 && <label className="radio"><input type="radio" name="learn-focus" checked={value === "course"} onChange={() => onChange("course")} />{" "}
         <span>Курс за темами: від A1.3 до B2.1 <span className="muted">— наступний крок теми, теж усі чотири навички</span></span></label>}
       {YKI_SKILLS.map(k => (
@@ -108,20 +110,21 @@ export function Welcome({ onDone }: { onDone: (record: GoalRecord, next: "diagno
 export function MyGoals({ record, onSaved }: { record: GoalRecord | null; onSaved: (r: GoalRecord) => void }) {
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState<LearnerGoal[]>(record?.goals ?? []);
-  const led = followedCourse(record), stored: Focus = led ? "course" : focusChoice(record), at = courseUnit(led?.at);
+  const led = followedCourse(record), guided = followedGuide(record), stored: Focus = guided ? "guide" : led ? "course" : focusChoice(record), at = courseUnit(record?.course?.at);
   const [focus, setFocus] = useState<Focus>(stored);
   const [error, setError] = useState<string | null>(null);
   const names = goalNames(record?.goals ?? []);
   function save() {
     if (isMix(focus) && (focus.length < 2 || focus.length > 3)) { setError(focus.length > 3 ? "Обрано всі чотири: познач дві або три чи обери «Усі чотири навички по черзі»." : "Познач дві або три навички."); return; }
-    const next = goalRecord(draft, record?.seen ?? localDate(), focus === "course" ? null : focus, { on: focus === "course", at: record?.course?.at ?? null }, record?.exam);   // the place in the course and the exam day are kept
+    const next = goalRecord(draft, record?.seen ?? localDate(), focus === "course" || focus === "guide" ? null : focus, { on: focus === "course", at: record?.course?.at ?? null }, record?.exam,
+      focus === "guide" ? { on: true, from: record?.guide?.from ?? at?.stage ?? COURSE_DEFAULT_STAGE } : record?.guide && { ...record.guide, on: false });   // the place in the course and the exam day are kept
     try { writeGoals(next); onSaved(next); setEditing(false); setError(null); }
     catch { setError("Не вдалося зберегти на цьому пристрої. Попередній вибір не змінено."); }
   }
   return (
     <div className="my-goals">
       <p><strong>Моя мета:</strong> {names.length ? names.join(", ") : "ще не обрано"}.{" "}
-        <span data-testid="learn-focus"><strong>Фокус навчання:</strong> {led ? `курс за темами${at ? ` (${unitName(at)})` : ""}` : record?.focus ? FOCUS_NAME[record.focus] : record?.mix ? `${listUk(record.mix.map(k => FOCUS_NAME[k]))} по черзі` : "усі чотири навички по черзі"}.</span>{" "}
+        <span data-testid="learn-focus"><strong>Фокус навчання:</strong> {guided ? `путівник (від ${courseStage(guided).title})` : led ? `курс за темами${at ? ` (${unitName(at)})` : ""}` : record?.focus ? FOCUS_NAME[record.focus] : record?.mix ? `${listUk(record.mix.map(k => FOCUS_NAME[k]))} по черзі` : "усі чотири навички по черзі"}.</span>{" "}
         {!editing && <button type="button" className="link-btn" onClick={() => { setDraft(record?.goals ?? []); setFocus(stored); setError(null); setEditing(true); }}>Змінити мету</button>}</p>
       {editing && (
         <>

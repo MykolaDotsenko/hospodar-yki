@@ -268,7 +268,7 @@ function ExamDay({ goals, onGoals, today }: { goals: GoalRecord | null; onGoals:
   const heading = useRef<HTMLHeadingElement>(null), moved = useRef(false);
   useEffect(() => { if (moved.current) heading.current?.focus(); }, [editing, plan]);   // the pressed button is gone: focus goes to what replaced it
   function save(exam: ExamPlan | null) {
-    const next = goalRecord(goals?.goals ?? [], goals?.seen ?? today, focusChoice(goals), goals?.course ?? null, exam);
+    const next = goalRecord(goals?.goals ?? [], goals?.seen ?? today, focusChoice(goals), goals?.course ?? null, exam, goals?.guide);
     try { writeGoals(next); moved.current = true; onGoals(next); setEditing(false); setError(null); }
     catch { setError("Не вдалося зберегти на цьому пристрої. Попередній вибір не змінено."); }
   }

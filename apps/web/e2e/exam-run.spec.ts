@@ -387,6 +387,24 @@ test("listening in a run: the learner starts a recording and can stop it; leavin
   await expect(page.getByTestId("run-now")).toContainText("2. kuuntelu");                             // the first hearing is not given again
 });
 
+test("listening in a run: a page left while its recording sounds stops it at once and goes on from the same place, never from the beginning again", async ({ page }) => {
+  await open(page, "listening");
+  await start(page);
+  await press(page, "Käynnistä äänite");
+  await until(page, now(page, "play")); await sounds(page);
+  const place = () => recording(page).evaluate(a => (a as HTMLAudioElement).currentTime);
+  await recording(page).evaluate(a => { (a as HTMLAudioElement).currentTime = 9; });
+  await expect.poll(place).toBeGreaterThanOrEqual(9);
+  await press(page, "Seuraava");
+  await expect(listening(page)).toHaveAttribute("data-now", "new");
+  await press(page, "Edellinen");
+  await expect(listening(page)).toHaveAttribute("data-now", "stopped");
+  await press(page, "Jatka äänitettä");
+  await until(page, now(page, "play")); await sounds(page);
+  expect(await place()).toBeGreaterThanOrEqual(8.5);
+  await expect(page.getByTestId("run-now")).toContainText("1. kuuntelu");
+});
+
 test("listening in a run: when its 45 minutes are over the part closes by itself, also in the middle of a recording, and the answers stay", async ({ page }) => {
   await open(page, "listening");
   await start(page);

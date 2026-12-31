@@ -15,7 +15,6 @@ import { countUk, durationUk } from "../ui/formatUk.ts";
 import { TaskAudio } from "../ui/TaskAudio.tsx";
 import { debouncedSave, savesSettled } from "../ui/leaveFlush.ts";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
-import { DiscardDraft } from "../ui/DiscardDraft.tsx";
 import { useSubScreen } from "../ui/useSubScreen.ts";
 import { OwnTextLook } from "../ui/OwnTextLook.tsx";
 import { TaskKind } from "../ui/TaskKind.tsx";
@@ -23,6 +22,9 @@ import { rowLabel } from "../content/taskLabels.ts";
 import { byLevel, listOf } from "../content/skillKinds.ts";
 import { ListPage } from "../ui/ListPage.tsx";
 import { SkillPage, type SkillNav } from "../ui/SkillPage.tsx";
+import { DraftBar } from "../ui/DraftBar.tsx";
+import { TaskEnd } from "../ui/TaskEnd.tsx";
+import { PaneJump } from "../ui/PaneJump.tsx";
 
 type Snap = { state: LearnerState; revision: number };
 type Loaded = { kind: "loading" } | { kind: "ready"; draft: ReadingDraftRow | null; blocked: string | null };
@@ -94,11 +96,12 @@ export function ReadingScreen({ repository, snapshot, onSaved, onHome, initialId
   const waiting = loaded.draft ? readingItems.find(i => i.id === loaded.draft?.session.itemId) ?? null : null, resume = goesOn ? waiting : null;
   const item = resume ?? selected;
   const clear = () => { setSelected(null); setLoaded({ kind: "ready", draft: null, blocked: null }); };
+  const read = knownTaskIds(snapshot.state), next = item && !back ? byLevel(evidenceReadingItems).find(i => i.id !== item.id && !read.has(`${i.id}-transfer`)) ?? null : null;
   if (item) return <Reading key={item.id} item={item} repository={repository} snapshot={snapshot}
     initialDraft={resume ? loaded.draft : null} onSaved={onSaved} onExit={back?.go ?? clear} onHome={back?.go ?? onHome} exitLabel={back?.label}
-    listenFirst={Boolean(listenFirst)} />;
+    listenFirst={Boolean(listenFirst)} onNext={next && (() => { setSelected(next); setLoaded({ kind: "ready", draft: null, blocked: null }); })} />;
   if (listOf(initialId) !== "texts") return <SkillPage strand="reading" state={snapshot.state} nav={nav} unfinished={waiting && { view: "reading", id: waiting.id, title: waiting.title_fi }} />;
-  const done = knownTaskIds(snapshot.state);
+  const done = read;
   return (
     <ListPage accent="reading" title="Читання з доказами" onBack={() => nav.open("reading")} about={<>
       <p className="muted">Спершу відповідаєш сам(а). Потім бачиш відповіді й підсвічене місце в тексті, де це сказано.</p>
@@ -115,9 +118,9 @@ export function ReadingScreen({ repository, snapshot, onSaved, onHome, initialId
   );
 }
 
-function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, onHome, exitLabel, listenFirst }: {
+function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, onHome, exitLabel, listenFirst, onNext }: {
   item: ReadingItem; repository: LearnerRepository; snapshot: Snap; initialDraft: ReadingDraftRow | null;
-  onSaved: (s: Snap) => void; onExit: () => void; onHome: () => void; exitLabel?: string; listenFirst: boolean;
+  onSaved: (s: Snap) => void; onExit: () => void; onHome: () => void; exitLabel?: string; listenFirst: boolean; /** The next unread text, unless the task was opened from a unit or a place. */ onNext: (() => void) | null;
 }) {
   /**
    * Read-aloud recording of a library text (one synthetic voice). «Спершу послухати» opens the text by ear: the recording
@@ -128,6 +131,7 @@ function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, on
   const readAloud = libraryAudio(item.id);
   const [byEar] = useState(() => Boolean(listenFirst && readAloud && !initialDraft));
   const [listening, setListening] = useState(byEar);
+  const source = useRef<HTMLDivElement>(null);
   const [heardNote, setHeardNote] = useState("");
   // Shown only when this screen OPENED from a kept draft — not when a later save re-reads it (that is no restore).
   const [restoredAtOpen] = useState(() => Boolean(initialDraft));
@@ -321,7 +325,7 @@ function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, on
         <div className="split-source">
           {v.showText && (() => {
             let offset = 0;
-            return <div className="prompt reading-text" lang="fi">
+            return <div className="prompt reading-text" lang="fi" ref={source} tabIndex={-1}>
               {v.segments.map((seg, i) => {
                 const start = offset; offset += seg.text.length;
                 return seg.questionNumber === null ? <span key={i}>{withGlosses(seg.text, start)}</span> : (
@@ -333,8 +337,8 @@ function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, on
           {v.showText && v.glosses && (
             <GlossBox g={glossUi} draft={readingGlossesDraft(item.id)} mark={{ marked: v.review, toggle: markWord, disabled: working }}>
               {s.phase === "questions" && <p className="muted" data-testid="gloss-rule">{v.supportedFrom
-                ? `Ти відкрив(ла) переклад слова: відповіді з питання ${v.supportedFrom} збережуться як «з підтримкою», без балу.`
-                : "Переклад — це підтримка: якщо відкриєш його, відповідь на це й наступні питання збережеться як «з підтримкою», без балу."}</p>}
+                ? `Відкрито переклад: відповіді з питання ${v.supportedFrom} збережуться як «з підтримкою», без балу.`
+                : "Переклад допоможе, але якщо відкриєш його, це й наступні питання будуть «з підтримкою», без балу."}</p>}
             </GlossBox>
           )}
           {s.phase === "feedback" && readAloud && (
@@ -345,7 +349,7 @@ function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, on
             </figure>
           )}
         </div>
-        <div className="split-task">
+        <div className="split-task" data-pane="questions">
           {s.phase === "questions" && answeredBefore.size > 0 && <p className="muted" data-testid="rd-repeat">Ти вже читав(ла) цей текст: цього разу відповіді — повторення, без балу. Перші відповіді лишаються такими, як були.</p>}
           {s.phase === "questions" && v.question && (
             <form onSubmit={e => { e.preventDefault(); void transition({ type: "ANSWER", questionId: v.question!.id, value: inputRef.current }); }} noValidate>
@@ -370,7 +374,7 @@ function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, on
               )}
               {error && <p className="feedback error" role="alert">{error}</p>}
               <div className="actions"><button type="submit" className="btn" disabled={working}>{working ? "Зберігаю…" : "Відповісти"}</button></div>
-              <p className="muted">Перша відповідь фіксується; ключі й місце в тексті — після всіх питань.</p>
+              {v.question.n === 1 && <p className="muted">Відповідь потім не змінити. Ключі й місце в тексті побачиш після всіх питань.</p>}
             </form>
           )}
           {s.phase === "feedback" && v.results && (
@@ -415,6 +419,7 @@ function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, on
           )}
         </div>
       </div>}
+      {!listening && s.phase === "questions" && v.showText && v.question && <PaneJump text={source} questions={questionRef} there="До питання" answered={v.question.n} of={v.question.of} />}
       {s.phase === "transfer" && (
         <form onSubmit={e => void finish(e)} noValidate>
           <p className="prompt" lang="fi">{v.transfer_fi}</p>
@@ -428,28 +433,20 @@ function Reading({ item, repository, snapshot, initialDraft, onSaved, onExit, on
         </form>
       )}
       {s.phase !== "done" && !listening && (
-        <>
-          <p className="muted" role="status">{
-            status === "dirty" ? "Є зміни, які ще не підтверджено в сховищі." :
-            status === "saving" ? "Зберігаю на пристрої…" :
-            status === "saved" ? "Чернетку підтверджено в сховищі пристрою." :
-            status === "error" ? "Чернетку не підтверджено — не закривай вкладку." : "Чернетка ще не збережена."
-          }</p>
-          <div className="actions">
-            <button type="button" className="btn secondary" disabled={working} onClick={() => void pause()}>Зберегти та вийти</button>
-            {status !== "idle" && v.discardable && <DiscardDraft label="Відкинути чернетку" disabled={working} onConfirm={() => void discard()} />}
-          </div>
-          {!v.discardable && <p className="muted" data-testid="no-discard">Ключі вже показано, тому перші відповіді лишаються твоїми: їх не відкидають. Можна зберегти й повернутися пізніше.</p>}
-        </>
+        <DraftBar status={status} working={working} onPause={() => void pause()} onDiscard={status !== "idle" && v.discardable ? () => void discard() : null}>
+          {!v.discardable && <p className="muted" data-testid="no-discard">Ключі вже показано, тому перші відповіді лишаються: їх не відкидають.</p>}
+        </DraftBar>
       )}
       {s.phase === "done" && <OwnTextLook id="reading-own" texts={[s.transfer]} spoken={s.transferKind === "speaking"} />}
       {s.phase === "done" && (
         <div className="feedback" role="status">
           <p><Icon name="ok" /> Збережено на цьому пристрої: відповіді з вибором — {answeredBefore.size > 0 ? "повторення, без балу (перші лишаються такими, як були)" : <>з першої спроби{s.glossFrom !== undefined ? " (після перекладу слова — з підтримкою, без балу)" : ""}</>}; відкриті відповіді й нове завдання — без оцінки.</p>
           <WordsScheduled count={markedWordIds(item.id, s.review, wordCards).length} />
-          <MediationStep itemId={item.id} title_fi={item.title_fi} text_fi={item.text_fi} repository={repository} snapshot={snap.current} onSaved={s2 => { snap.current = s2; onSaved(s2); }} />
-          <div className="actions"><button type="button" className="btn" onClick={onExit}>{exitLabel ?? "До списку текстів"}</button></div>
+          <TaskEnd next={onNext && { label: "Наступний текст", go: onNext }} onExit={onExit} exitLabel={exitLabel ?? "До списку текстів"} />
         </div>
+      )}
+      {s.phase === "done" && (
+        <MediationStep itemId={item.id} title_fi={item.title_fi} text_fi={item.text_fi} repository={repository} snapshot={snap.current} onSaved={s2 => { snap.current = s2; onSaved(s2); }} />
       )}
     </section>
   );

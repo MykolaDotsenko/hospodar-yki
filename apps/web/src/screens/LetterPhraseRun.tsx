@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
-import { advanceLetter, completeLetter, createLetter, discoveryModeNow, discoveryStatus, letterAt, letterDraft, letterLeft, letterOf, letterOutcomes, letterResult, localDate, lookAtPhrase, LETTER_PHRASES, normalizeFinnish,
+import { advanceLetter, checkReturn, completeLetter, createLetter, discoveryModeNow, checkSeen, discoveryStatus, letterAt, letterDraft, letterLeft, letterOf, letterOutcomes, letterResult, letterReturn, localDate, lookAtPhrase, LETTER_PHRASES, normalizeFinnish,
   phraseAt, phraseSide, phrasesIn, recallOrder, restoreLetterDraft, sortOrder,
   type LearnerState, type LetterEvent, type LetterInput, type LetterMode, type LetterPhraseSet, type LetterResult, type LetterSession, type LetterSide } from "@hospodar/domain";
 import { letterSets } from "../content/letterPhrases.ts";
@@ -16,6 +16,7 @@ import type { R08Saving } from "./R08MissionScreen.tsx";
 import { cap, OwnText, wordsIn } from "./taskRun.tsx";
 import { startStep } from "../ui/stepStart.ts";
 import { TaskKind } from "../ui/TaskKind.tsx";
+import { AfterCheck, AgainNote, againUk } from "../ui/checkAgain.tsx";
 import { rowLabel } from "../content/taskLabels.ts";
 
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
@@ -71,7 +72,7 @@ export function LetterPhraseScreen({ onHome, initialId, back, ...saving }: Omit<
   });
   useSubScreen(open ? `letter:${open.set.id}` : "list");
   const drafts = letterDrafts.read();
-  const unfinished = new Set(letterSets.filter(s => restoreLetterDraft(drafts[s.id], s, snapshot.state, today)).map(s => s.id));
+  const unfinished = new Set(letterSets.filter(s => restoreLetterDraft(drafts[s.id], letterReturn(s, snapshot.state), snapshot.state, today)).map(s => s.id));
   const rank = (s: LetterPhraseSet) => { const st = statusOf(s).state; return unfinished.has(s.id) ? 0 : st === "due" ? 1 : st === "new" ? 2 : st === "waiting" ? 3 : 4; };
   const sets = [...letterSets].sort((a, b) => rank(a) - rank(b));
   if (open) {
@@ -85,6 +86,7 @@ export function LetterPhraseScreen({ onHome, initialId, back, ...saving }: Omit<
     const st = statusOf(s);
     if (unfinished.has(s.id)) return "незавершене — продовжиться з того самого місця";
     if (st.state === "new") return "ще не пройдено";
+    const again = againUk(st, today, checkReturn(s.id, LETTER_PHRASES, snapshot.state)?.places.length); if (again) return again;
     if (st.state === "due") return "сьогодні: фрази з пам'яті й новий лист";
     if (st.state === "waiting") return `з пам'яті — ${whenUk(st.opens, today)} · переглянути ще раз`;
     const o = letterOutcomes(s.id, snapshot.state.attempts).check;
@@ -119,13 +121,14 @@ function LetterReread({ set, state, onExit, exitLabel = "До списку" }: {
     <section className="panel" aria-labelledby="letter-read-title">
       <p className="eyebrow">Навчання · фрази для листа</p>
       <h1 id="letter-read-title" ref={heading} tabIndex={-1}>{set.title_uk}</h1>
-      {status.state === "waiting" && <p className="feedback" role="status">Ці фрази з пам'яті й новий лист — {whenUk(status.opens, localDate())}.</p>}
+      <AgainNote status={status} />
+      {status.state === "waiting" && !status.again && <p className="feedback" role="status">Ці фрази з пам'яті й новий лист — {whenUk(status.opens, localDate())}.</p>}
       {o.run && <p>Перший раз. {resultUk(o.run)}</p>}
       {o.check && <p>Через тиждень. {resultUk(o.check)}</p>}
       <Pairs set={set} />
       <p className="discovery-rule"><Uk text={set.rule_uk} /></p>
-      <h2>{status.state === "done" ? "Можливі листи" : "Можливий лист"}</h2>
-      {(status.state === "done" ? [set.letter, set.delayed_check.letter] : [set.letter]).map(t => <Marked key={t.task_fi} set={set} text={t.model_fi} />)}
+      <h2>{checkSeen(status) ? "Можливі листи" : "Можливий лист"}</h2>
+      {(checkSeen(status) ? [set.letter, set.delayed_check.letter] : [set.letter]).map(t => <Marked key={t.task_fi} set={set} text={t.model_fi} />)}
       <div className="actions"><button type="button" className="btn" onClick={onExit}>{exitLabel}</button></div>
     </section>
   );
@@ -138,9 +141,11 @@ const startOf = (s: LetterSession): LetterInput => {
 };
 
 /** One run. In `preview` (reviewer) nothing is persisted; a learner's run is saved at its end. */
-export function LetterPhraseRun({ set, mode, preview, onExit, exitLabel = "До списку", saving }: { set: LetterPhraseSet; mode: LetterMode; preview: boolean; onExit: () => void; exitLabel?: string; saving?: R08Saving }) {
+export function LetterPhraseRun({ set: whole, mode, preview, onExit, exitLabel = "До списку", saving }: { set: LetterPhraseSet; mode: LetterMode; preview: boolean; onExit: () => void; exitLabel?: string; saving?: R08Saving }) {
   const learner = !preview && !!saving;
-  const reviews = saving?.snapshot.state.cards[set.id]?.reviews ?? 0;
+  const reviews = saving?.snapshot.state.cards[whole.id]?.reviews ?? 0;
+  // Fixed for the whole run: saving changes the record this is read from.
+  const [set] = useState(() => (learner ? letterReturn(whole, saving!.snapshot.state) : whole));
   const [kept] = useState(() => (learner ? restoreLetterDraft(letterDrafts.read()[set.id], set, saving!.snapshot.state) : null));
   const [session, setSession] = useState<LetterSession>(() => kept?.session ?? createLetter(set, mode, { reviewerPreview: preview }));
   const [events, setEvents] = useState<LetterEvent[]>(() => kept?.draft.events ?? []);
@@ -207,7 +212,7 @@ export function LetterPhraseRun({ set, mode, preview, onExit, exitLabel = "До 
   /** A phrase is one line: Enter sends it, as in a chat. */
   const onEnter = (e: KeyboardEvent<HTMLTextAreaElement>) => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); e.currentTarget.form?.requestSubmit(); } };
 
-  const title = { own: set.title_uk, sort: "Кому пасує кожна фраза?", sorted: "Одна думка — два тони", recall: `Фраза ${at + 1} з ${LETTER_PHRASES}`, repair: "Ще одна спроба", key: repaired === "match" ? "Тепер так" : "Ось ця фраза",
+  const title = { own: set.title_uk, sort: "Кому пасує кожна фраза?", sorted: "Одна думка — два тони", recall: `Фраза ${at + 1} з ${order.length}`, repair: "Ще одна спроба", key: repaired === "match" ? "Тепер так" : "Ось ця фраза",
     again: "Ще раз ця фраза", again_key: "Ось ця фраза", keys: "Що пам'ятаєш", letter: "Тепер цілий лист", compare: "Твій лист і можливий лист", done: "Готово" }[phase];
   const problem = error && <p className="feedback error" role="alert">{error}</p>;
   const left = letterLeft(session).length;
@@ -291,7 +296,7 @@ export function LetterPhraseRun({ set, mode, preview, onExit, exitLabel = "До 
 
       {phase === "keys" && (<>
         <div className="feedback" role="status"><p>{resultUk(result)}</p></div>
-        <Pairs set={set} under={x => { const a = session.answers[order.indexOf(x)]!; return a.verdict === "match" && same(a.answer, phraseAt(set, x).fi) ? <p>Згадано.</p>
+        <Pairs set={set} under={x => { const a = session.answers[order.indexOf(x)]; return !a ? null : a.verdict === "match" && same(a.answer, phraseAt(set, x).fi) ? <p>Згадано.</p>
           : <p>{a.verdict === "match" ? "Твоя фраза теж правильна" : "Твоя відповідь"}: <span lang="fi">{a.answer}</span></p>; }} />
         <details className="why"><summary>Що змінює тон</summary><p className="discovery-rule"><Uk text={set.rule_uk} /></p></details>
         <div className="actions"><button type="button" className="btn" onClick={() => act({ type: "CONTINUE" })}>Далі: лист</button></div>
@@ -331,7 +336,7 @@ export function LetterPhraseRun({ set, mode, preview, onExit, exitLabel = "До 
           <p>{preview ? "Перегляд завершено. Нічого не збережено." : "Збережено на цьому пристрої."}</p>
           <p>{resultUk(result)}</p>
           {learner && !check && savedDue && <p>{cap(whenUk(savedDue, localDate()))} — ті самі фрази з пам'яті й інший лист, {set.sides_uk[set.delayed_check.letter.to]}.</p>}
-          {learner && check && <p>Цей набір завершено.</p>}
+          {learner && check && <AfterCheck id={set.id} state={saving?.snapshot.state} done="Цей набір завершено." only />}
         </div>
         <OwnTextLook id="letter-look" texts={[session.letter!]} />
         <div className="actions">

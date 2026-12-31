@@ -110,6 +110,58 @@ test("corpus discovery: hypothesis frozen before the rule, first answer before t
   expect(await serious(page)).toEqual([]);
 });
 
+test("corpus discovery: a missed check comes back in a week and is offered from Home, and a right first answer ends it", async ({ page }) => {
+  test.slow();
+  const answer = async (text: string) => {
+    await page.getByLabel(/Впиши форму слова/).fill(text);
+    await page.getByRole("button", { name: "Перевірити" }).click();
+  };
+  const finish = async () => {
+    await page.getByRole("button", { name: "Далі: твоє речення" }).click();
+    await page.getByLabel(/Твоє речення фінською/).fill("Ostin kolme omenaa.");
+    await page.getByRole("button", { name: "Завершити" }).click();
+  };
+  const at = (day: string) => page.clock.setFixedTime(new Date(`${day}T09:00:00`));
+  await page.clock.install({ time: new Date("2026-12-01T09:00:00") });
+  await page.goto("./");
+  await openTile(page, "nav-discovery");
+  await rows(page).filter({ hasText: set.title_uk }).click();
+  await page.getByRole("button", { name: "Не знаю — покажи правило" }).click();
+  await page.getByRole("button", { name: "Далі: нове речення" }).click();
+  await answer(set.new_situation.answer_fi);
+  await finish();
+  await expect(page.getByTestId("discovery-next-check")).toContainText("через 7 днів");
+
+  // Day 7: the check goes wrong. The set does not end there; its result stays readable.
+  await at("2026-12-08"); await page.goto("./");
+  await page.getByRole("button", { name: "Перевірити форму" }).click();
+  await answer("xxxx");
+  await page.getByRole("button", { name: "Показати правильну форму" }).click();
+  await finish();
+  await expect(page.getByTestId("check-again")).toContainText("Вийшло не все, тож це повернеться через 7 днів");
+  await expect(page.getByTestId("discovery-done")).not.toContainText("Набір пройдено");
+  await page.getByRole("button", { name: "До списку" }).click();
+  const row = rows(page).filter({ hasText: set.title_uk });
+  await expect(row).toContainText(/ще раз — через 7 днів.*: минулого разу вийшло не все/);
+  await row.click();
+  await expect(page.getByTestId("check-again")).toContainText("Минулого разу вийшло не все.");
+  await expect(page.locator("main")).toContainText("Через тиждень: ще не та");
+  expect(await serious(page)).toEqual([]);
+
+  // A week later Home offers it again; a right first answer ends the set.
+  await at("2026-12-15"); await page.goto("./");
+  await expect(page.locator(".today")).toContainText(`Ще раз: «${set.title_uk}».`);
+  await expect(page.locator(".today")).toContainText("минулого разу тут вийшло не все");
+  await expect(page.locator(".today")).not.toContainText("нових реченнях");
+  await page.getByRole("button", { name: "Спробувати ще раз" }).click();
+  await expect(page.locator(".discovery-examples")).toHaveCount(0);
+  await answer(set.delayed_check.answer_fi);
+  await finish();
+  await expect(page.getByTestId("discovery-done")).toContainText("Набір пройдено");
+  await at("2027-02-15"); await page.goto("./");
+  await expect(page.locator(".today")).not.toContainText(set.title_uk);
+});
+
 test("corpus discovery reviewer walk: the set runs from the hypothesis in a preview that records nothing", async ({ page }) => {
   await openReviewer(page);
   await page.getByRole("button", { name: /Відкрий правило сам\(а\)/ }).click();

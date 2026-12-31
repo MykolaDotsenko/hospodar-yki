@@ -11,17 +11,18 @@ import { TrustNote } from "../ui/TrustNote.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
 import { debouncedSave, savesSettled } from "../ui/leaveFlush.ts";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
-import { DiscardDraft } from "../ui/DiscardDraft.tsx";
 import { StartReason, startStepLeft, startStepUk } from "../ui/StartReason.tsx";
 import { adviceFor } from "../content/startPacks.ts";
 import { courseStage, courseUnits } from "../content/course.ts";
 import { TaskAudio } from "../ui/TaskAudio.tsx";
 import { AudioNotesBack, AudioNotesBox, EMPTY_AUDIO_NOTES, type AudioNotesValue } from "../ui/AudioNotes.tsx";
 import type { RecordingProblem } from "../ui/recording.ts";
+import { DraftBar } from "../ui/DraftBar.tsx";
+import { useTaskOpen } from "../ui/taskOpen.ts";
 
 type Snap = { state: LearnerState; revision: number };
 /** Where each next step leads: the summary's rows open the matching LEARN screen (UIO-01, actionable next step). */
-export type DiagnosticNextView = "reading" | "listening" | "writing" | "dialogue" | "mission" | "course" | "startcheck";
+export type DiagnosticNextView = "reading" | "listening" | "writing" | "dialogue" | "mission" | "guide" | "startcheck";
 const NEXT_UK: Record<string, { to: DiagnosticNextView; title: string; advice: string }> = {
   reading_detail: { to: "reading", title: "Читання", advice: "перечитай речення з ключовими словами часу й заперечення (ei, eikä, mutta)." },
   writing_points: { to: "writing", title: "Письмо", advice: "у наступному тексті признач кожному пункту завдання окреме речення." },
@@ -225,6 +226,7 @@ export function DiagnosticScreen({ repository, snapshot, onSaved, onHome, onOpen
     } catch (e) { setLoadError(code(e)); }
     finally { setDiscarding(false); }
   }
+  useTaskOpen(loaded.kind === "ready" && !loaded.blocked && s.step !== "summary");
   if (loaded.kind === "loading") return <section className="panel" role="status">Читаю незавершену діагностику…</section>;
   if (loaded.blocked) return <section className="panel" aria-labelledby="dg-blocked">
     <h1 id="dg-blocked">Чернетка діагностики потребує уваги</h1>
@@ -237,6 +239,7 @@ export function DiagnosticScreen({ repository, snapshot, onSaved, onHome, onOpen
       <button type="button" className="btn secondary" onClick={onHome}>На головну</button>
     </div>
   </section>;
+  const begun = saveStatus !== "idle" || revision.current > 0, keysShown = s.step === "reading_feedback" || s.step === "listening_feedback";
   const saveError = message && <p className="feedback error" role="alert">{message}</p>;
   const titles = { reading: "Читання", reading_feedback: "Читання: що вийшло", listening: "Аудіювання", listening_feedback: "Аудіювання: що вийшло",
     writing: "Письмо", writing_check: "Письмо: перевір себе", speaking: "Говоріння", speaking_check: "Говоріння: перевір себе", summary: "Що далі" };
@@ -378,22 +381,14 @@ export function DiagnosticScreen({ repository, snapshot, onSaved, onHome, onOpen
 
       {s.step !== "summary" && <>
         {saveError}
-        <p className="muted" role="status">{saveStatus === "dirty" ? "Є незбережені зміни." : saveStatus === "saving" ? "Зберігаю локально…" :
-          saveStatus === "saved" ? "Чернетка збережена на пристрої." : saveStatus === "error" ? "Чернетку не підтверджено." :
-          "Збереження почнеться після відповіді."}</p>
         {s.step === "speaking_check" && s.speaking.voiceRecorded &&
           <p className="muted">Аудіо тимчасове: якщо вийти, голосову відповідь доведеться повторити. Аудіофайли не зберігаються.</p>}
-        <div className="actions">
-          <button type="button" className="btn secondary" disabled={working} onClick={() => void pause()}>Зберегти та вийти</button>
-          {/* Nothing typed, picked or saved yet → nothing to discard. With the reading keys on screen a restart would let the
-              same questions be first-answered with the keys known (MOT-07, as in reading and listening): no discard there. */}
-          {(saveStatus !== "idle" || revision.current > 0) && s.step !== "reading_feedback" && s.step !== "listening_feedback" &&
-            <DiscardDraft label="Відкинути чернетку" disabled={working} onConfirm={() => void discard()} />}
-        </div>
-        {s.step === "reading_feedback" || s.step === "listening_feedback"
-          ? <p className="muted" data-testid="no-discard">Ключі вже показано, тому відповіді з {s.step === "reading_feedback" ? "читання" : "аудіювання"} лишаються твоїми: їх не відкидають. Можна зберегти й повернутися пізніше.</p>
-          : (saveStatus !== "idle" || revision.current > 0) &&
-            <p className="muted">Відкидання чернетки не видаляє вже записані результати попередніх кроків. Для повного видалення відкрий «Мої дані».</p>}
+        {/* Nothing typed, picked or saved yet → nothing to discard. With the reading keys on screen a restart would let the
+            same questions be first-answered with the keys known (MOT-07, as in reading and listening): no discard there. */}
+        <DraftBar status={saveStatus} working={working} onPause={() => void pause()} onDiscard={begun && !keysShown ? () => void discard() : null}>
+          {keysShown ? <p className="muted" data-testid="no-discard">Ключі вже показано, тому відповіді з {s.step === "reading_feedback" ? "читання" : "аудіювання"} лишаються: їх не відкидають.</p>
+            : begun && <p className="muted">Якщо відкинути чернетку, записані відповіді попередніх кроків залишаться.</p>}
+        </DraftBar>
       </>}
       {s.step === "summary" && <Summary s={s} state={snapshot.state} repeat={repeat} listeningRepeat={listeningRepeat} probesUsed={diagnosticProbesUsed(snapshot.state, B)} onHome={onHome} onOpen={onOpen} />}
     </section>
@@ -483,11 +478,11 @@ function Summary({ s, state, repeat, listeningRepeat, probesUsed, onHome, onOpen
       </ul>
     </div>
     {advice && <section aria-labelledby="dg-start-title" data-testid="dg-start">
-      <h2 id="dg-start-title">Звідки почати курс: сходинка {courseStage(advice.stage).title}</h2>
+      <h2 id="dg-start-title">Звідки почати: сходинка {courseStage(advice.stage).title}</h2>
       <StartReason advice={advice} />
       <div className="actions">
         {left !== "none" && <button type="button" className="btn" onClick={() => onOpen("startcheck")}>{startStepUk(advice)}</button>}
-        <button type="button" className={left === "none" ? "btn" : "btn secondary"} onClick={() => onOpen("course")}>До курсу</button>
+        <button type="button" className={left === "none" ? "btn" : "btn secondary"} onClick={() => onOpen("guide")}>До путівника</button>
       </div>
     </section>}
     {/* Each next step is a row that opens its LEARN screen: the advice and the way to act on it in one place. */}

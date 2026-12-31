@@ -1,0 +1,5736 @@
+{
+  "schema_version": "1.0.0",
+  "id": "again-words-2026-12",
+  "mode": "LEARN",
+  "method_id": "spaced-retrieval",
+  "created_at": "2026-12-30",
+  "origin": "original_hospodar_editorial_text",
+  "is_official_exam_content": false,
+  "is_official_yki": false,
+  "key_check": "30.12.2026: written for this bank and read by a second AI language editor (round 2026-12-30-povernennia). No dictionary or analyser was consulted and no person has checked them.",
+  "instructions_uk": "Речення, з якими повертається те, що не вийшло в перевірці через тиждень. Для кожного слова перевірки є одне нове: те саме дієслово, та сама причина форми, те саме місце чи той самий тип слова, але інший іменник і нове речення. Якщо не вийде й воно, ще через тиждень прийде речення з першої перевірки.",
+  "sets": [
+    {
+      "id": "again-st-kauppa",
+      "set_id": "st-kauppa",
+      "level": "A2.2",
+      "title_uk": "Слова типу kauppa, tyttö, kukka",
+      "words": [
+        {
+          "lemma_fi": "kaappi",
+          "meaning_uk": "шафа",
+          "ask_uk": "де? -ssa / -ssä",
+          "prompt_fi": "Puhtaat pyyhkeet ovat ___.",
+          "stem_fi": "kaapi",
+          "ending_fi": "ssa",
+          "answer_fi": "kaapissa",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Чисті рушники в шафі.",
+          "why_uk": "pp → p"
+        },
+        {
+          "lemma_fi": "kakku",
+          "meaning_uk": "торт",
+          "ask_uk": "що? (увесь предмет) -n",
+          "prompt_fi": "Leivon lauantaiksi ___.",
+          "stem_fi": "kaku",
+          "ending_fi": "n",
+          "answer_fi": "kakun",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "На суботу спечу торт.",
+          "why_uk": "kk → k"
+        },
+        {
+          "lemma_fi": "nurkka",
+          "meaning_uk": "куток",
+          "ask_uk": "куди? подвоєний голосний + -n",
+          "prompt_fi": "Siirrämme sohvan ___.",
+          "stem_fi": "nurkka",
+          "ending_fi": "an",
+          "answer_fi": "nurkkaan",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Пересунемо диван у куток.",
+          "why_uk": "у формі «куди?» подвійне kk лишається"
+        },
+        {
+          "lemma_fi": "penkki",
+          "meaning_uk": "лавка",
+          "ask_uk": "під чим? -n",
+          "prompt_fi": "Pallo on ___ alla.",
+          "stem_fi": "penki",
+          "ending_fi": "n",
+          "answer_fi": "penkin",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "М'яч під лавкою.",
+          "why_uk": "kk → k"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-30-povernennia",
+        "content_hash": "sha256:338ef78736ca7d34ee420697c409f7461551bc9b6b1f54d892063f9bebacface"
+      }
+    },
+    {
+      "id": "again-st-katu",
+      "set_id": "st-katu",
+      "level": "A2.2",
+      "title_uk": "Слова типу katu, leipä, jalka",
+      "words": [
+        {
+          "lemma_fi": "täti",
+          "meaning_uk": "тітка",
+          "ask_uk": "кому? -lle",
+          "prompt_fi": "Kuka avaa ___ oven?",
+          "stem_fi": "tädi",
+          "ending_fi": "lle",
+          "answer_fi": "tädille",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Хто відчинить тітці двері?",
+          "why_uk": "t → d"
+        },
+        {
+          "lemma_fi": "kipu",
+          "meaning_uk": "біль",
+          "ask_uk": "що? (увесь предмет) -n",
+          "prompt_fi": "Lääke vie ___ pois.",
+          "stem_fi": "kivu",
+          "ending_fi": "n",
+          "answer_fi": "kivun",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Ліки знімають біль.",
+          "why_uk": "p → v"
+        },
+        {
+          "lemma_fi": "pipo",
+          "meaning_uk": "шапка",
+          "ask_uk": "що? (увесь предмет) -n",
+          "prompt_fi": "Isoäiti neuloi vauvalle ___.",
+          "stem_fi": "pipo",
+          "ending_fi": "n",
+          "answer_fi": "pipon",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Бабуся зв'язала немовляті шапочку.",
+          "why_uk": "новіше слово: p лишається"
+        },
+        {
+          "lemma_fi": "reikä",
+          "meaning_uk": "дірка, отвір",
+          "ask_uk": "що? (увесь предмет) -n",
+          "prompt_fi": "Isä porasi seinään ___.",
+          "stem_fi": "reiä",
+          "ending_fi": "n",
+          "answer_fi": "reiän",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Тато просвердлив у стіні отвір.",
+          "why_uk": "k зникає"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-30-povernennia",
+        "content_hash": "sha256:d71fb380d684af2debe7278b578bbc4fa9532f4f48f8858fdf1b67df21334a4f"
+      }
+    },
+    {
+      "id": "again-st-ilta",
+      "set_id": "st-ilta",
+      "level": "A2.2",
+      "title_uk": "Слова типу ilta, ranta, kaupunki",
+      "words": [
+        {
+          "lemma_fi": "asunto",
+          "meaning_uk": "квартира",
+          "ask_uk": "чий? чого? -n",
+          "prompt_fi": "Paljonko ___ vuokra on?",
+          "stem_fi": "asunno",
+          "ending_fi": "n",
+          "answer_fi": "asunnon",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Скільки коштує оренда квартири?",
+          "why_uk": "nt → nn"
+        },
+        {
+          "lemma_fi": "sänky",
+          "meaning_uk": "ліжко",
+          "ask_uk": "що? (увесь предмет) -n",
+          "prompt_fi": "Lapsi tarvitsee isomman ___.",
+          "stem_fi": "sängy",
+          "ending_fi": "n",
+          "answer_fi": "sängyn",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Дитині потрібне більше ліжко.",
+          "why_uk": "nk → ng"
+        },
+        {
+          "lemma_fi": "kulta",
+          "meaning_uk": "золото",
+          "ask_uk": "з чого? (партитив) -a / -ä",
+          "prompt_fi": "Sormus on puhdasta ___.",
+          "stem_fi": "kulta",
+          "ending_fi": "a",
+          "answer_fi": "kultaa",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Перстень із чистого золота.",
+          "why_uk": "перед -a сполучення lt лишається"
+        },
+        {
+          "lemma_fi": "luento",
+          "meaning_uk": "лекція",
+          "ask_uk": "що? (увесь предмет) -n",
+          "prompt_fi": "Opettaja perui huomisen ___.",
+          "stem_fi": "luenno",
+          "ending_fi": "n",
+          "answer_fi": "luennon",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Викладач скасував завтрашню лекцію.",
+          "why_uk": "nt → nn"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-30-povernennia",
+        "content_hash": "sha256:f782ab6c4d01c4b4effbd1051ddfc21b684c525ccba2a08d007cc05c88a0a70d"
+      }
+    },
+    {
+      "id": "again-st-ovi",
+      "set_id": "st-ovi",
+      "level": "A2.2",
+      "title_uk": "Слова типу ovi, järvi, pieni",
+      "words": [
+        {
+          "lemma_fi": "hiiri",
+          "meaning_uk": "миша",
+          "ask_uk": "що? (увесь предмет) -n",
+          "prompt_fi": "Kissa toi sisälle ___.",
+          "stem_fi": "hiire",
+          "ending_fi": "n",
+          "answer_fi": "hiiren",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Кішка принесла в дім мишу.",
+          "why_uk": "давнє слово: -i → -e-"
+        },
+        {
+          "lemma_fi": "nuori",
+          "meaning_uk": "молодий",
+          "ask_uk": "який? (узгоджуємо з іменником) -lle",
+          "prompt_fi": "Asunto myytiin ___ parille.",
+          "stem_fi": "nuore",
+          "ending_fi": "lle",
+          "answer_fi": "nuorelle",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Квартиру продали молодій парі.",
+          "why_uk": "давнє слово: -i → -e-"
+        },
+        {
+          "lemma_fi": "paperi",
+          "meaning_uk": "папір, аркуш",
+          "ask_uk": "де? на чому? -lla / -llä",
+          "prompt_fi": "Ohjeet ovat tällä ___.",
+          "stem_fi": "paperi",
+          "ending_fi": "lla",
+          "answer_fi": "paperilla",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Інструкція на цьому аркуші.",
+          "why_uk": "запозичення: -i лишається"
+        },
+        {
+          "lemma_fi": "Suomi",
+          "meaning_uk": "Фінляндія",
+          "ask_uk": "де? -ssa / -ssä",
+          "prompt_fi": "Kuinka kauan olet asunut ___?",
+          "stem_fi": "Suome",
+          "ending_fi": "ssa",
+          "answer_fi": "Suomessa",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Скільки часу ти живеш у Фінляндії?",
+          "why_uk": "давнє слово: -i → -e-"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-30-povernennia",
+        "content_hash": "sha256:b4b6d3d755c431a9bc0cd7be2356d9052435df9f675abc6ff4161cf6537e1c7d"
+      }
+    },
+    {
+      "id": "again-st-vesi",
+      "set_id": "st-vesi",
+      "level": "A2.2",
+      "title_uk": "Слова типу vesi, käsi, uusi",
+      "words": [
+        {
+          "lemma_fi": "kausi",
+          "meaning_uk": "сезон",
+          "ask_uk": "чий? чого? -n",
+          "prompt_fi": "Joukkue voitti ___ viimeisen pelin.",
+          "stem_fi": "kaude",
+          "ending_fi": "n",
+          "answer_fi": "kauden",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Команда виграла останню гру сезону.",
+          "why_uk": "-si → -de-"
+        },
+        {
+          "lemma_fi": "taksi",
+          "meaning_uk": "таксі",
+          "ask_uk": "де? -ssa / -ssä",
+          "prompt_fi": "Kuljettaja odottaa ___.",
+          "stem_fi": "taksi",
+          "ending_fi": "ssa",
+          "answer_fi": "taksissa",
+          "accepted_alternatives_fi": [
+            "taksissaan"
+          ],
+          "translation_uk": "Водій чекає в таксі.",
+          "why_uk": "запозичення: -i лишається"
+        },
+        {
+          "lemma_fi": "reisi",
+          "meaning_uk": "стегно",
+          "ask_uk": "що? (увесь предмет) -n",
+          "prompt_fi": "Lääkäri tutki potilaan oikean ___.",
+          "stem_fi": "reide",
+          "ending_fi": "n",
+          "answer_fi": "reiden",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Лікар оглянув праве стегно пацієнта.",
+          "why_uk": "-si → -de-"
+        },
+        {
+          "lemma_fi": "liesi",
+          "meaning_uk": "плита",
+          "ask_uk": "де? на чому? -lla / -llä",
+          "prompt_fi": "Keitto kiehuu ___.",
+          "stem_fi": "liede",
+          "ending_fi": "llä",
+          "answer_fi": "liedellä",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Суп кипить на плиті.",
+          "why_uk": "-si → -de-"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-30-povernennia",
+        "content_hash": "sha256:03900a2eb6b0ee294fa48f317ad015c344716d3a0f4dbfdc9f54f737daf0fc00"
+      }
+    },
+    {
+      "id": "again-st-nainen",
+      "set_id": "st-nainen",
+      "level": "A2.2",
+      "title_uk": "Слова типу nainen, suomalainen, Virtanen",
+      "words": [
+        {
+          "lemma_fi": "ensimmäinen",
+          "meaning_uk": "перший",
+          "ask_uk": "який? (узгоджуємо з іменником) -lla / -llä",
+          "prompt_fi": "Istumme ___ rivillä.",
+          "stem_fi": "ensimmäise",
+          "ending_fi": "llä",
+          "answer_fi": "ensimmäisellä",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Сидимо в першому ряду.",
+          "why_uk": "-nen → -se-"
+        },
+        {
+          "lemma_fi": "sininen",
+          "meaning_uk": "синій",
+          "ask_uk": "який? (узгоджуємо з іменником) -n",
+          "prompt_fi": "Kuka jätti tänne ___ laukun?",
+          "stem_fi": "sinise",
+          "ending_fi": "n",
+          "answer_fi": "sinisen",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Хто залишив тут синю сумку?",
+          "why_uk": "-nen → -se-"
+        },
+        {
+          "lemma_fi": "saksalainen",
+          "meaning_uk": "німецький",
+          "ask_uk": "який? (узгоджуємо з іменником) -lle",
+          "prompt_fi": "Näytämme kaupunkia ___ vieraalle.",
+          "stem_fi": "saksalaise",
+          "ending_fi": "lle",
+          "answer_fi": "saksalaiselle",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Показуємо місто німецькому гостеві.",
+          "why_uk": "-nen → -se-"
+        },
+        {
+          "lemma_fi": "Lahtinen",
+          "meaning_uk": "Лахтінен (прізвище)",
+          "ask_uk": "у кого? -lta / -ltä",
+          "prompt_fi": "Kysytään asiaa ___.",
+          "stem_fi": "Lahtise",
+          "ending_fi": "lta",
+          "answer_fi": "Lahtiselta",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Запитаймо про це в Лахтінена.",
+          "why_uk": "прізвища на -nen змінюються так само"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-30-povernennia",
+        "content_hash": "sha256:ef8fccd59e27693803e3efcdb6508113d806342909e637e66edc1d8651349c1e"
+      }
+    },
+    {
+      "id": "again-st-huone",
+      "set_id": "st-huone",
+      "level": "A2.2",
+      "title_uk": "Слова типу huone, perhe, osoite",
+      "words": [
+        {
+          "lemma_fi": "lähete",
+          "meaning_uk": "направлення",
+          "ask_uk": "що? (увесь предмет) -n",
+          "prompt_fi": "Lääkäri kirjoitti minulle ___.",
+          "stem_fi": "lähettee",
+          "ending_fi": "n",
+          "answer_fi": "lähetteen",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Лікар виписав мені направлення.",
+          "why_uk": "-e → -ee- і t → tt"
+        },
+        {
+          "lemma_fi": "vene",
+          "meaning_uk": "човен",
+          "ask_uk": "чим? -lla / -llä",
+          "prompt_fi": "Pääsemme saareen ___.",
+          "stem_fi": "venee",
+          "ending_fi": "llä",
+          "answer_fi": "veneellä",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Дістанемося на острів човном.",
+          "why_uk": "-e → -ee-"
+        },
+        {
+          "lemma_fi": "tuote",
+          "meaning_uk": "продукт",
+          "ask_uk": "де? у чому? -ssa / -ssä",
+          "prompt_fi": "Tässä ___ on paljon sokeria.",
+          "stem_fi": "tuottee",
+          "ending_fi": "ssa",
+          "answer_fi": "tuotteessa",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "У цьому продукті багато цукру.",
+          "why_uk": "-e → -ee- і t → tt"
+        },
+        {
+          "lemma_fi": "raide",
+          "meaning_uk": "колія",
+          "ask_uk": "звідки? -lta / -ltä",
+          "prompt_fi": "Juna lähtee ___ kolme.",
+          "stem_fi": "raitee",
+          "ending_fi": "lta",
+          "answer_fi": "raiteelta",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Потяг відправляється з третьої колії.",
+          "why_uk": "-e → -ee- і d → t"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-30-povernennia",
+        "content_hash": "sha256:5594e0fc3613e12fce8664c239883b193c2f3737d0325ba941242e9fadecbe21"
+      }
+    },
+    {
+      "id": "again-st-lukea",
+      "set_id": "st-lukea",
+      "level": "A2.2",
+      "title_uk": "Дієслова типу lukea, ottaa, antaa",
+      "words": [
+        {
+          "lemma_fi": "laittaa",
+          "meaning_uk": "готувати (їжу)",
+          "ask_uk": "minä: -n",
+          "prompt_fi": "Minä ___ ruokaa joka ilta.",
+          "stem_fi": "laita",
+          "ending_fi": "n",
+          "answer_fi": "laitan",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Я готую їжу щовечора.",
+          "why_uk": "tt → t"
+        },
+        {
+          "lemma_fi": "päättää",
+          "meaning_uk": "вирішувати",
+          "ask_uk": "me: -mme",
+          "prompt_fi": "Me ___ asiasta huomenna.",
+          "stem_fi": "päätä",
+          "ending_fi": "mme",
+          "answer_fi": "päätämme",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Ми вирішимо це завтра.",
+          "why_uk": "tt → t"
+        },
+        {
+          "lemma_fi": "ymmärtää",
+          "meaning_uk": "розуміти",
+          "ask_uk": "he: -vat / -vät",
+          "prompt_fi": "He ___ hyvin suomea.",
+          "stem_fi": "ymmärtä",
+          "ending_fi": "vät",
+          "answer_fi": "ymmärtävät",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Вони добре розуміють фінську.",
+          "why_uk": "у формі he приголосний t лишається"
+        },
+        {
+          "lemma_fi": "pyytää",
+          "meaning_uk": "просити",
+          "ask_uk": "minä: -n",
+          "prompt_fi": "Minä ___ apua naapurilta.",
+          "stem_fi": "pyydä",
+          "ending_fi": "n",
+          "answer_fi": "pyydän",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Я попрошу допомоги в сусіда.",
+          "why_uk": "t → d"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-30-povernennia",
+        "content_hash": "sha256:c11d1874429c5bf327bd947dccb671bfaec45c9cf928750ea3cb13225f424c0d"
+      }
+    },
+    {
+      "id": "again-st-ajatella",
+      "set_id": "st-ajatella",
+      "level": "A2.2",
+      "title_uk": "Дієслова типу tulla, nousta, ajatella",
+      "words": [
+        {
+          "lemma_fi": "suunnitella",
+          "meaning_uk": "планувати",
+          "ask_uk": "minä: -n",
+          "prompt_fi": "Minä ___ uutta keittiötä.",
+          "stem_fi": "suunnittele",
+          "ending_fi": "n",
+          "answer_fi": "suunnittelen",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Я планую нову кухню.",
+          "why_uk": "t → tt і -e-"
+        },
+        {
+          "lemma_fi": "hymyillä",
+          "meaning_uk": "усміхатися",
+          "ask_uk": "sinä: -t",
+          "prompt_fi": "Sinä ___ kauniisti.",
+          "stem_fi": "hymyile",
+          "ending_fi": "t",
+          "answer_fi": "hymyilet",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Ти гарно всміхаєшся.",
+          "why_uk": "-lä відпадає, додається -e-"
+        },
+        {
+          "lemma_fi": "ommella",
+          "meaning_uk": "шити",
+          "ask_uk": "minä: -n",
+          "prompt_fi": "Minä ___ uudet verhot.",
+          "stem_fi": "ompele",
+          "ending_fi": "n",
+          "answer_fi": "ompelen",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Я пошию нові штори.",
+          "why_uk": "mm → mp і -e-"
+        },
+        {
+          "lemma_fi": "väitellä",
+          "meaning_uk": "сперечатися",
+          "ask_uk": "me: -mme",
+          "prompt_fi": "Me ___ usein politiikasta.",
+          "stem_fi": "väittele",
+          "ending_fi": "mme",
+          "answer_fi": "väittelemme",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Ми часто сперечаємося про політику.",
+          "why_uk": "t → tt і -e-"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-30-povernennia",
+        "content_hash": "sha256:dcf7033dff98b8c67f91ea0bff1b1e83d4627619601360c59d6f35225335c17e"
+      }
+    },
+    {
+      "id": "again-st-tavata",
+      "set_id": "st-tavata",
+      "level": "A2.2",
+      "title_uk": "Дієслова типу haluta, vastata, tavata",
+      "words": [
+        {
+          "lemma_fi": "leikata",
+          "meaning_uk": "стригти, різати",
+          "ask_uk": "minä: -n",
+          "prompt_fi": "Minä ___ nurmikon huomenna.",
+          "stem_fi": "leikkaa",
+          "ending_fi": "n",
+          "answer_fi": "leikkaan",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Завтра я підстрижу газон.",
+          "why_uk": "k → kk і -a-"
+        },
+        {
+          "lemma_fi": "korjata",
+          "meaning_uk": "ремонтувати",
+          "ask_uk": "me: -mme",
+          "prompt_fi": "Me ___ vanhoja huonekaluja.",
+          "stem_fi": "korjaa",
+          "ending_fi": "mme",
+          "answer_fi": "korjaamme",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Ми ремонтуємо старі меблі.",
+          "why_uk": "-ta відпадає, додається -a-"
+        },
+        {
+          "lemma_fi": "verrata",
+          "meaning_uk": "порівнювати",
+          "ask_uk": "minä: -n",
+          "prompt_fi": "Minä ___ hintoja netissä.",
+          "stem_fi": "vertaa",
+          "ending_fi": "n",
+          "answer_fi": "vertaan",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Я порівнюю ціни в інтернеті.",
+          "why_uk": "rr → rt і -a-"
+        },
+        {
+          "lemma_fi": "lainata",
+          "meaning_uk": "позичати",
+          "ask_uk": "minä: -n",
+          "prompt_fi": "Minä ___ sinulle sateenvarjon.",
+          "stem_fi": "lainaa",
+          "ending_fi": "n",
+          "answer_fi": "lainaan",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Я позичу тобі парасольку.",
+          "why_uk": "-ta відпадає, додається -a-"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-30-povernennia",
+        "content_hash": "sha256:5be94020cacfe1ac7305ec39dab6f9f749bd87698c750ece6e067a174b683203"
+      }
+    },
+    {
+      "id": "again-st-kallis",
+      "set_id": "st-kallis",
+      "level": "B1",
+      "title_uk": "Слова типу kallis, sairas, asiakas",
+      "words": [
+        {
+          "lemma_fi": "oppilas",
+          "meaning_uk": "учень",
+          "ask_uk": "кому? -lle",
+          "prompt_fi": "Opettaja selitti tehtävän uudelle ___.",
+          "stem_fi": "oppilaa",
+          "ending_fi": "lle",
+          "answer_fi": "oppilaalle",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Учитель пояснив завдання новому учневі.",
+          "why_uk": "-as → -aa-"
+        },
+        {
+          "lemma_fi": "rakas",
+          "meaning_uk": "дорогий, любий",
+          "ask_uk": "який? (узгоджуємо з іменником) -lta / -ltä",
+          "prompt_fi": "Kortti tuli ___ ystävältä.",
+          "stem_fi": "rakkaa",
+          "ending_fi": "lta",
+          "answer_fi": "rakkaalta",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Листівка прийшла від дорогого друга.",
+          "why_uk": "-as → -aa- і k → kk"
+        },
+        {
+          "lemma_fi": "raskas",
+          "meaning_uk": "важкий",
+          "ask_uk": "який? (узгоджуємо з іменником) -n",
+          "prompt_fi": "Kuka jaksaa nostaa ___ laatikon?",
+          "stem_fi": "raskaa",
+          "ending_fi": "n",
+          "answer_fi": "raskaan",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Хто зможе підняти важку коробку?",
+          "why_uk": "-as → -aa-"
+        },
+        {
+          "lemma_fi": "hidas",
+          "meaning_uk": "повільний",
+          "ask_uk": "який? (узгоджуємо з іменником) -lla / -llä",
+          "prompt_fi": "Video ei toimi ___ yhteydellä.",
+          "stem_fi": "hitaa",
+          "ending_fi": "lla",
+          "answer_fi": "hitaalla",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "З повільним інтернетом відео не працює.",
+          "why_uk": "-as → -aa- і d → t"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-30-povernennia",
+        "content_hash": "sha256:bd92496d5eee7dd0ba037a56f2b58cb210ebc4f4e9cb8c6a757d7e4c335b6452"
+      }
+    },
+    {
+      "id": "again-st-kysymys",
+      "set_id": "st-kysymys",
+      "level": "B1",
+      "title_uk": "Слова типу vastaus, kokous, kerros",
+      "words": [
+        {
+          "lemma_fi": "varaus",
+          "meaning_uk": "бронювання",
+          "ask_uk": "що? (увесь предмет) -n",
+          "prompt_fi": "Peruimme ___ puhelimitse.",
+          "stem_fi": "varaukse",
+          "ending_fi": "n",
+          "answer_fi": "varauksen",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Ми скасували бронювання телефоном.",
+          "why_uk": "-us → -ukse-"
+        },
+        {
+          "lemma_fi": "esitys",
+          "meaning_uk": "вистава",
+          "ask_uk": "де? -ssa / -ssä",
+          "prompt_fi": "Kuka näyttelee tässä ___?",
+          "stem_fi": "esitykse",
+          "ending_fi": "ssä",
+          "answer_fi": "esityksessä",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Хто грає в цій виставі?",
+          "why_uk": "-ys → -ykse-"
+        },
+        {
+          "lemma_fi": "rokotus",
+          "meaning_uk": "щеплення",
+          "ask_uk": "після чого? -n",
+          "prompt_fi": "Odotamme ___ jälkeen vielä hetken.",
+          "stem_fi": "rokotukse",
+          "ending_fi": "n",
+          "answer_fi": "rokotuksen",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Після щеплення ще трохи почекаємо.",
+          "why_uk": "-us → -ukse-"
+        },
+        {
+          "lemma_fi": "tulos",
+          "meaning_uk": "результат",
+          "ask_uk": "з чого? -sta / -stä",
+          "prompt_fi": "Joukkue iloitsi hyvästä ___.",
+          "stem_fi": "tulokse",
+          "ending_fi": "sta",
+          "answer_fi": "tuloksesta",
+          "accepted_alternatives_fi": [
+            "tuloksestaan"
+          ],
+          "translation_uk": "Команда тішилася з доброго результату.",
+          "why_uk": "-os → -okse-"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-30-povernennia",
+        "content_hash": "sha256:637c463465fb5bfc7bcac3a40e2d118e26049bf3f1d68909ecf7f0b594400974"
+      }
+    },
+    {
+      "id": "again-st-terveys",
+      "set_id": "st-terveys",
+      "level": "B1",
+      "title_uk": "Слова типу terveys, vapaus, mahdollisuus",
+      "words": [
+        {
+          "lemma_fi": "tulevaisuus",
+          "meaning_uk": "майбутнє",
+          "ask_uk": "коли? -ssa / -ssä",
+          "prompt_fi": "Missä haluat asua ___?",
+          "stem_fi": "tulevaisuude",
+          "ending_fi": "ssa",
+          "answer_fi": "tulevaisuudessa",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Де ти хочеш жити в майбутньому?",
+          "why_uk": "-uus → -uude-"
+        },
+        {
+          "lemma_fi": "leveys",
+          "meaning_uk": "ширина",
+          "ask_uk": "що? (увесь предмет) -n",
+          "prompt_fi": "Mittasimme oven ___.",
+          "stem_fi": "leveyde",
+          "ending_fi": "n",
+          "answer_fi": "leveyden",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Ми виміряли ширину дверей.",
+          "why_uk": "від прикметника leveä: -s → -de-"
+        },
+        {
+          "lemma_fi": "siivous",
+          "meaning_uk": "прибирання",
+          "ask_uk": "у чому? -ssa / -ssä",
+          "prompt_fi": "Kuka auttaa sinua ___?",
+          "stem_fi": "siivoukse",
+          "ending_fi": "ssa",
+          "answer_fi": "siivouksessa",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Хто допомагає тобі з прибиранням?",
+          "why_uk": "від дієслова siivota: -us → -ukse-"
+        },
+        {
+          "lemma_fi": "yksinäisyys",
+          "meaning_uk": "самотність",
+          "ask_uk": "від чого? -sta / -stä",
+          "prompt_fi": "Moni vanhus kärsii ___.",
+          "stem_fi": "yksinäisyyde",
+          "ending_fi": "stä",
+          "answer_fi": "yksinäisyydestä",
+          "accepted_alternatives_fi": [
+            "yksinäisyydestään"
+          ],
+          "translation_uk": "Багато літніх людей страждає від самотності.",
+          "why_uk": "-yys → -yyde-"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-30-povernennia",
+        "content_hash": "sha256:efd4aeedeeee3dbafd71a5db58eaa7992828f0ff026f5fa4fd39caba14c69d7e"
+      }
+    },
+    {
+      "id": "again-st-tarvita",
+      "set_id": "st-tarvita",
+      "level": "B1",
+      "title_uk": "Дієслова типу tarvita, valita, vanheta",
+      "words": [
+        {
+          "lemma_fi": "tulkita",
+          "meaning_uk": "тлумачити",
+          "ask_uk": "sinä: -t",
+          "prompt_fi": "Sinä ___ viestin väärin.",
+          "stem_fi": "tulkitse",
+          "ending_fi": "t",
+          "answer_fi": "tulkitset",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Ти неправильно тлумачиш повідомлення.",
+          "why_uk": "-ita → -itse-"
+        },
+        {
+          "lemma_fi": "lukita",
+          "meaning_uk": "замикати",
+          "ask_uk": "minä: -n",
+          "prompt_fi": "Minä ___ oven aina yöksi.",
+          "stem_fi": "lukitse",
+          "ending_fi": "n",
+          "answer_fi": "lukitsen",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Я завжди замикаю двері на ніч.",
+          "why_uk": "-ita → -itse-"
+        },
+        {
+          "lemma_fi": "lyhetä",
+          "meaning_uk": "коротшати",
+          "ask_uk": "hän: довгий голосний",
+          "prompt_fi": "Päivä ___ syksyllä.",
+          "stem_fi": "lyhene",
+          "ending_fi": "e",
+          "answer_fi": "lyhenee",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Восени день коротшає.",
+          "why_uk": "-etä → -ene-"
+        },
+        {
+          "lemma_fi": "punnita",
+          "meaning_uk": "зважувати",
+          "ask_uk": "me: -mme",
+          "prompt_fi": "Me ___ hedelmät kaupassa.",
+          "stem_fi": "punnitse",
+          "ending_fi": "mme",
+          "answer_fi": "punnitsemme",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Ми зважуємо фрукти в магазині.",
+          "why_uk": "-ita → -itse-"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-30-povernennia",
+        "content_hash": "sha256:7d4c76e636fd9cfc19444fbc999a134fd2233ffaa3e73f879a12f856eede406f"
+      }
+    },
+    {
+      "id": "again-st-maksaa",
+      "set_id": "st-maksaa",
+      "level": "B1",
+      "title_uk": "Минулий час: maksaa, ottaa, ymmärtää",
+      "words": [
+        {
+          "lemma_fi": "valmistaa",
+          "meaning_uk": "готувати",
+          "ask_uk": "me, минулий час: -imme",
+          "prompt_fi": "Me ___ ruoan yhdessä.",
+          "stem_fi": "valmist",
+          "ending_fi": "imme",
+          "answer_fi": "valmistimme",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Ми приготували їжу разом.",
+          "why_uk": "три склади: -a зникає"
+        },
+        {
+          "lemma_fi": "kantaa",
+          "meaning_uk": "нести",
+          "ask_uk": "me, минулий час: -imme",
+          "prompt_fi": "Me ___ sohvan kolmanteen kerrokseen.",
+          "stem_fi": "kanno",
+          "ending_fi": "imme",
+          "answer_fi": "kannoimme",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Ми занесли диван на третій поверх.",
+          "why_uk": "a в першому складі: a → o"
+        },
+        {
+          "lemma_fi": "pakata",
+          "meaning_uk": "пакувати",
+          "ask_uk": "me, минулий час: -imme",
+          "prompt_fi": "Me ___ laukut eilen illalla.",
+          "stem_fi": "pakkas",
+          "ending_fi": "imme",
+          "answer_fi": "pakkasimme",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Учора ввечері ми спакували валізи.",
+          "why_uk": "-ata → -asi-"
+        },
+        {
+          "lemma_fi": "kääntää",
+          "meaning_uk": "перекладати",
+          "ask_uk": "hän, минулий час: -i",
+          "prompt_fi": "Siskoni ___ kirjeen suomeksi.",
+          "stem_fi": "kääns",
+          "ending_fi": "i",
+          "answer_fi": "käänsi",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Моя сестра переклала лист фінською.",
+          "why_uk": "-ntää → -nsi-"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-30-povernennia",
+        "content_hash": "sha256:220bf23ad28e8c1c4235694408e3f5893153c7561615328698c69988717c8991"
+      }
+    },
+    {
+      "id": "again-st-taloja",
+      "set_id": "st-taloja",
+      "level": "B1",
+      "title_uk": "Партитив множини: talo, kirja, koira",
+      "words": [
+        {
+          "lemma_fi": "marja",
+          "meaning_uk": "ягода",
+          "ask_uk": "партитив множини",
+          "prompt_fi": "Pakastimessa on vielä ___.",
+          "stem_fi": "marjoj",
+          "ending_fi": "a",
+          "answer_fi": "marjoja",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "У морозильнику ще є ягоди.",
+          "why_uk": "перший голосний a: a → o"
+        },
+        {
+          "lemma_fi": "muna",
+          "meaning_uk": "яйце",
+          "ask_uk": "партитив множини",
+          "prompt_fi": "Osta maitoa ja ___.",
+          "stem_fi": "muni",
+          "ending_fi": "a",
+          "answer_fi": "munia",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Купи молока та яєць.",
+          "why_uk": "перший голосний u: a зникає"
+        },
+        {
+          "lemma_fi": "hinta",
+          "meaning_uk": "ціна",
+          "ask_uk": "партитив множини",
+          "prompt_fi": "Kauppa ei nosta ___ tänä vuonna.",
+          "stem_fi": "hintoj",
+          "ending_fi": "a",
+          "answer_fi": "hintoja",
+          "accepted_alternatives_fi": [
+            "hintojaan",
+            "hintojansa"
+          ],
+          "translation_uk": "Цього року магазин не підвищує цін.",
+          "why_uk": "перший голосний i: a → o"
+        },
+        {
+          "lemma_fi": "kurssi",
+          "meaning_uk": "курс",
+          "ask_uk": "партитив множини",
+          "prompt_fi": "Syksyllä alkaa uusia ___.",
+          "stem_fi": "kurssej",
+          "ending_fi": "a",
+          "answer_fi": "kursseja",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Восени починаються нові курси.",
+          "why_uk": "запозичення: i → e"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-30-povernennia",
+        "content_hash": "sha256:c0b488042d4946cc38b152ff83c9bf09c6486db41588a9a5967c2626da7e7aa3"
+      }
+    },
+    {
+      "id": "again-st-ravintoloita",
+      "set_id": "st-ravintoloita",
+      "level": "B1+",
+      "title_uk": "Партитив множини: opiskelija, nainen, huone",
+      "words": [
+        {
+          "lemma_fi": "hakija",
+          "meaning_uk": "кандидат, претендент",
+          "ask_uk": "партитив множини",
+          "prompt_fi": "Tähän työhön on paljon ___.",
+          "stem_fi": "hakijoi",
+          "ending_fi": "ta",
+          "answer_fi": "hakijoita",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "На цю роботу багато кандидатів.",
+          "why_uk": "a → o і -ita"
+        },
+        {
+          "lemma_fi": "hevonen",
+          "meaning_uk": "кінь",
+          "ask_uk": "партитив множини",
+          "prompt_fi": "Lapset ruokkivat ___ maatilalla.",
+          "stem_fi": "hevosi",
+          "ending_fi": "a",
+          "answer_fi": "hevosia",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Діти годують коней на фермі.",
+          "why_uk": "-nen → -si-"
+        },
+        {
+          "lemma_fi": "tarjous",
+          "meaning_uk": "вигідна пропозиція",
+          "ask_uk": "партитив множини",
+          "prompt_fi": "Kaupassa on tällä viikolla hyviä ___.",
+          "stem_fi": "tarjouksi",
+          "ending_fi": "a",
+          "answer_fi": "tarjouksia",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Цього тижня в магазині є вигідні пропозиції.",
+          "why_uk": "-us → -uksi-"
+        },
+        {
+          "lemma_fi": "virhe",
+          "meaning_uk": "помилка",
+          "ask_uk": "партитив множини",
+          "prompt_fi": "Tekstissä on vielä pieniä ___.",
+          "stem_fi": "virhei",
+          "ending_fi": "tä",
+          "answer_fi": "virheitä",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "У тексті ще є дрібні помилки.",
+          "why_uk": "-e → -ei-"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-30-povernennia",
+        "content_hash": "sha256:53b91800d9647cfbaddf49ecab6e3dc7d89a9c0c99c03a5eb2f77256605c2337"
+      }
+    },
+    {
+      "id": "again-st-puhelin",
+      "set_id": "st-puhelin",
+      "level": "B1+",
+      "title_uk": "Слова типу puhelin, työtön, väsynyt",
+      "words": [
+        {
+          "lemma_fi": "turvaistuin",
+          "meaning_uk": "дитяче автокрісло",
+          "ask_uk": "де? -ssa / -ssä",
+          "prompt_fi": "Vauva nukkuu ___.",
+          "stem_fi": "turvaistuime",
+          "ending_fi": "ssa",
+          "answer_fi": "turvaistuimessa",
+          "accepted_alternatives_fi": [
+            "turvaistuimessaan"
+          ],
+          "translation_uk": "Немовля спить в автокріслі.",
+          "why_uk": "-in → -ime-"
+        },
+        {
+          "lemma_fi": "rauhaton",
+          "meaning_uk": "неспокійний",
+          "ask_uk": "який? (узгоджуємо з іменником) -n",
+          "prompt_fi": "Vietimme ___ yön sairaalassa.",
+          "stem_fi": "rauhattoma",
+          "ending_fi": "n",
+          "answer_fi": "rauhattoman",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Ми провели неспокійну ніч у лікарні.",
+          "why_uk": "-ton → -ttoma-"
+        },
+        {
+          "lemma_fi": "loukkaantunut",
+          "meaning_uk": "постраждалий",
+          "ask_uk": "кому? -lle",
+          "prompt_fi": "Soitimme ambulanssin ___.",
+          "stem_fi": "loukkaantunee",
+          "ending_fi": "lle",
+          "answer_fi": "loukkaantuneelle",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Ми викликали постраждалому швидку.",
+          "why_uk": "-nut → -nee-"
+        },
+        {
+          "lemma_fi": "eläin",
+          "meaning_uk": "тварина",
+          "ask_uk": "що? (увесь предмет) -n",
+          "prompt_fi": "Poika piirsi oudon ___.",
+          "stem_fi": "eläime",
+          "ending_fi": "n",
+          "answer_fi": "eläimen",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Хлопчик намалював дивну тварину.",
+          "why_uk": "-in → -ime-"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-30-povernennia",
+        "content_hash": "sha256:8bd2bec702562af00ca9e727f443fe0e1962a700ab24ed703c881e0fcdba1ead"
+      }
+    },
+    {
+      "id": "again-st-sekoitus-sanat",
+      "set_id": "st-sekoitus-sanat",
+      "level": "A2.2",
+      "title_uk": "Мішанка: іменники й прикметники",
+      "words": [
+        {
+          "lemma_fi": "kenkä",
+          "meaning_uk": "черевик",
+          "ask_uk": "де? -ssa / -ssä",
+          "prompt_fi": "Minulla on kivi ___.",
+          "stem_fi": "kengä",
+          "ending_fi": "ssä",
+          "answer_fi": "kengässä",
+          "accepted_alternatives_fi": [
+            "kengässäni"
+          ],
+          "translation_uk": "У мене в черевику камінець.",
+          "why_uk": "nk → ng"
+        },
+        {
+          "lemma_fi": "iloinen",
+          "meaning_uk": "веселий",
+          "ask_uk": "який? (узгоджуємо з іменником) -sta / -stä",
+          "prompt_fi": "Pidän ___ musiikista.",
+          "stem_fi": "iloise",
+          "ending_fi": "sta",
+          "answer_fi": "iloisesta",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Мені подобається весела музика.",
+          "why_uk": "-nen → -se-"
+        },
+        {
+          "lemma_fi": "joki",
+          "meaning_uk": "річка",
+          "ask_uk": "де? на чому? -lla / -llä",
+          "prompt_fi": "Vietämme koko päivän ___.",
+          "stem_fi": "joe",
+          "ending_fi": "lla",
+          "answer_fi": "joella",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Проводимо цілий день на річці.",
+          "why_uk": "k зникає і -i → -e-"
+        },
+        {
+          "lemma_fi": "lause",
+          "meaning_uk": "речення",
+          "ask_uk": "де? у чому? -ssa / -ssä",
+          "prompt_fi": "Tässä ___ on virhe.",
+          "stem_fi": "lausee",
+          "ending_fi": "ssa",
+          "answer_fi": "lauseessa",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "У цьому реченні є помилка.",
+          "why_uk": "-e → -ee-"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-30-povernennia",
+        "content_hash": "sha256:379187bcbf1476fcf4842b8bbb6777ac9e82555ab761d6e438b69aabefbf7aea"
+      }
+    },
+    {
+      "id": "again-st-sekoitus-verbit",
+      "set_id": "st-sekoitus-verbit",
+      "level": "B1",
+      "title_uk": "Мішанка: дієслова теперішнього часу",
+      "words": [
+        {
+          "lemma_fi": "näyttää",
+          "meaning_uk": "показувати",
+          "ask_uk": "minä: -n",
+          "prompt_fi": "Minä ___ sinulle kuvan.",
+          "stem_fi": "näytä",
+          "ending_fi": "n",
+          "answer_fi": "näytän",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Я покажу тобі фото.",
+          "why_uk": "два голосні: tt → t"
+        },
+        {
+          "lemma_fi": "kohdella",
+          "meaning_uk": "ставитися до когось",
+          "ask_uk": "he: -vat / -vät",
+          "prompt_fi": "He ___ asiakkaita hyvin.",
+          "stem_fi": "kohtele",
+          "ending_fi": "vat",
+          "answer_fi": "kohtelevat",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Вони добре ставляться до клієнтів.",
+          "why_uk": "-lla: додаємо -e-, d → t"
+        },
+        {
+          "lemma_fi": "mitata",
+          "meaning_uk": "міряти",
+          "ask_uk": "minä: -n",
+          "prompt_fi": "Minä ___ lapselta kuumeen.",
+          "stem_fi": "mittaa",
+          "ending_fi": "n",
+          "answer_fi": "mittaan",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Я поміряю дитині температуру.",
+          "why_uk": "-ata: додаємо -a-, t → tt"
+        },
+        {
+          "lemma_fi": "hoitaa",
+          "meaning_uk": "залагоджувати, доглядати",
+          "ask_uk": "minä: -n",
+          "prompt_fi": "Minä ___ asian huomenna.",
+          "stem_fi": "hoida",
+          "ending_fi": "n",
+          "answer_fi": "hoidan",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Завтра я залагоджу цю справу.",
+          "why_uk": "два голосні: t → d"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-30-povernennia",
+        "content_hash": "sha256:eee1526cada04ec174d12ce49e14e736e80160a293739c6ef55e9d2304a5a703"
+      }
+    },
+    {
+      "id": "again-st-sekoitus-pitkat",
+      "set_id": "st-sekoitus-pitkat",
+      "level": "B1+",
+      "title_uk": "Мішанка: довші слова",
+      "words": [
+        {
+          "lemma_fi": "todistus",
+          "meaning_uk": "свідоцтво, довідка",
+          "ask_uk": "що? (увесь предмет) -n",
+          "prompt_fi": "Saat ___ kurssin lopuksi.",
+          "stem_fi": "todistukse",
+          "ending_fi": "n",
+          "answer_fi": "todistuksen",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Наприкінці курсу ти отримаєш свідоцтво.",
+          "why_uk": "-us → -ukse-"
+        },
+        {
+          "lemma_fi": "potilas",
+          "meaning_uk": "пацієнт",
+          "ask_uk": "у кого? -lla / -llä",
+          "prompt_fi": "Tällä ___ on kova kuume.",
+          "stem_fi": "potilaa",
+          "ending_fi": "lla",
+          "answer_fi": "potilaalla",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "У цього пацієнта висока температура.",
+          "why_uk": "-as → -aa-"
+        },
+        {
+          "lemma_fi": "lapsuus",
+          "meaning_uk": "дитинство",
+          "ask_uk": "про що? -sta / -stä",
+          "prompt_fi": "Mummo puhuu usein ___.",
+          "stem_fi": "lapsuude",
+          "ending_fi": "sta",
+          "answer_fi": "lapsuudesta",
+          "accepted_alternatives_fi": [
+            "lapsuudestaan"
+          ],
+          "translation_uk": "Бабуся часто говорить про дитинство.",
+          "why_uk": "-uus → -uude-"
+        },
+        {
+          "lemma_fi": "tilanne",
+          "meaning_uk": "ситуація",
+          "ask_uk": "де? -ssa / -ssä",
+          "prompt_fi": "Mitä teet tällaisessa ___?",
+          "stem_fi": "tilantee",
+          "ending_fi": "ssa",
+          "answer_fi": "tilanteessa",
+          "accepted_alternatives_fi": [],
+          "translation_uk": "Що ти робиш у такій ситуації?",
+          "why_uk": "-e → -ee- і nn → nt"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-30-povernennia",
+        "content_hash": "sha256:fdff61a863833ebd439d5c87f406ff240c493bb7997350e30ae70974184d8fb9"
+      }
+    },
+    {
+      "id": "again-rk-pitaa",
+      "set_id": "rk-pitaa",
+      "level": "A2.2",
+      "title_uk": "Pitää, rakastaa, odottaa: mistä? чи mitä?",
+      "words": [
+        {
+          "verb_fi": "nauttia",
+          "governs_fi": "mistä?",
+          "lemma_fi": "viikonloppu",
+          "meaning_uk": "вихідні",
+          "ask_uk": "форма, якої вимагає nauttia",
+          "prompt_fi": "Nauttikaa ___!",
+          "stem_fi": "viikonlopu",
+          "ending_fi": "sta",
+          "answer_fi": "viikonlopusta",
+          "accepted_alternatives_fi": [
+            "viikonlopustanne",
+            "viikonlopuista",
+            "viikonlopuistanne"
+          ],
+          "other_forms": [
+            {
+              "form_fi": "viikonloppua",
+              "case_uk": "партитив (mitä? ketä?)"
+            },
+            {
+              "form_fi": "viikonlopun",
+              "case_uk": "форма на -n"
+            },
+            {
+              "form_fi": "viikonlopussa",
+              "case_uk": "missä?"
+            }
+          ],
+          "translation_uk": "Насолоджуйтеся вихідними!",
+          "why_uk": "Nauttia mistä?; pp → p"
+        },
+        {
+          "verb_fi": "tarvita",
+          "governs_fi": "mitä?",
+          "lemma_fi": "vesi",
+          "meaning_uk": "вода",
+          "ask_uk": "форма, якої вимагає tarvita",
+          "prompt_fi": "Kukat tarvitsevat ___ joka päivä.",
+          "stem_fi": "vet",
+          "ending_fi": "tä",
+          "answer_fi": "vettä",
+          "accepted_alternatives_fi": [],
+          "other_forms": [
+            {
+              "form_fi": "veden",
+              "case_uk": "форма на -n"
+            },
+            {
+              "form_fi": "vedestä",
+              "case_uk": "mistä?"
+            },
+            {
+              "form_fi": "vedessä",
+              "case_uk": "missä?"
+            }
+          ],
+          "translation_uk": "Квітам щодня потрібна вода.",
+          "why_uk": "Tarvita mitä?; vesi → vet-"
+        },
+        {
+          "verb_fi": "pitää",
+          "governs_fi": "mistä?",
+          "lemma_fi": "musiikki",
+          "meaning_uk": "музика",
+          "ask_uk": "форма, якої вимагає pitää",
+          "prompt_fi": "Pitävätkö lapsesi ___?",
+          "stem_fi": "musiiki",
+          "ending_fi": "sta",
+          "answer_fi": "musiikista",
+          "accepted_alternatives_fi": [],
+          "other_forms": [
+            {
+              "form_fi": "musiikkia",
+              "case_uk": "партитив (mitä? ketä?)"
+            },
+            {
+              "form_fi": "musiikin",
+              "case_uk": "форма на -n"
+            },
+            {
+              "form_fi": "musiikissa",
+              "case_uk": "missä?"
+            }
+          ],
+          "translation_uk": "Твої діти люблять музику?",
+          "why_uk": "Pitää mistä?; kk → k"
+        },
+        {
+          "verb_fi": "odottaa",
+          "governs_fi": "mitä?",
+          "lemma_fi": "bussi",
+          "meaning_uk": "автобус",
+          "ask_uk": "форма, якої вимагає odottaa",
+          "prompt_fi": "Odotatko sinäkin ___?",
+          "stem_fi": "bussi",
+          "ending_fi": "a",
+          "answer_fi": "bussia",
+          "accepted_alternatives_fi": [
+            "bussiasi"
+          ],
+          "other_forms": [
+            {
+              "form_fi": "bussin",
+              "case_uk": "форма на -n"
+            },
+            {
+              "form_fi": "bussista",
+              "case_uk": "mistä?"
+            },
+            {
+              "form_fi": "bussille",
+              "case_uk": "mille?"
+            }
+          ],
+          "translation_uk": "Ти теж чекаєш на автобус?",
+          "why_uk": "Odottaa mitä?"
+        },
+        {
+          "verb_fi": "kiinnostua",
+          "governs_fi": "mistä?",
+          "lemma_fi": "asunto",
+          "meaning_uk": "квартира",
+          "ask_uk": "форма, якої вимагає kiinnostua",
+          "prompt_fi": "Moni ostaja kiinnostui ___.",
+          "stem_fi": "asunno",
+          "ending_fi": "sta",
+          "answer_fi": "asunnosta",
+          "accepted_alternatives_fi": [
+            "asunnoista",
+            "asunnostamme",
+            "asunnostani",
+            "asunnostasi",
+            "asunnostanne"
+          ],
+          "other_forms": [
+            {
+              "form_fi": "asuntoa",
+              "case_uk": "партитив (mitä? ketä?)"
+            },
+            {
+              "form_fi": "asuntoon",
+              "case_uk": "mihin?"
+            },
+            {
+              "form_fi": "asunnossa",
+              "case_uk": "missä?"
+            }
+          ],
+          "translation_uk": "Квартирою зацікавилося багато покупців.",
+          "why_uk": "Kiinnostua mistä?; nt → nn"
+        },
+        {
+          "verb_fi": "rakastaa",
+          "governs_fi": "mitä?",
+          "lemma_fi": "meri",
+          "meaning_uk": "море",
+          "ask_uk": "форма, якої вимагає rakastaa",
+          "prompt_fi": "Vanhempani rakastavat ___.",
+          "stem_fi": "mer",
+          "ending_fi": "ta",
+          "answer_fi": "merta",
+          "accepted_alternatives_fi": [],
+          "other_forms": [
+            {
+              "form_fi": "merestä",
+              "case_uk": "mistä?"
+            },
+            {
+              "form_fi": "meren",
+              "case_uk": "форма на -n"
+            },
+            {
+              "form_fi": "merellä",
+              "case_uk": "millä?"
+            }
+          ],
+          "translation_uk": "Мої батьки люблять море.",
+          "why_uk": "Rakastaa mitä?; meri → merta"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-30-povernennia",
+        "content_hash": "sha256:3a3e29f88618f132f75fc0f0b96bf9e3af3bbf4cab0f557a5cb27a7cba797551"
+      }
+    },
+    {
+      "id": "again-rk-osallistua",
+      "set_id": "rk-osallistua",
+      "level": "B1",
+      "title_uk": "Osallistua, tottua, luopua: mihin? чи mistä?",
+      "words": [
+        {
+          "verb_fi": "vaikuttaa",
+          "governs_fi": "mihin?",
+          "lemma_fi": "terveys",
+          "meaning_uk": "здоров'я",
+          "ask_uk": "форма, якої вимагає vaikuttaa",
+          "prompt_fi": "Vaikuttaako melu lasten ___?",
+          "stem_fi": "terveyte",
+          "ending_fi": "en",
+          "answer_fi": "terveyteen",
+          "accepted_alternatives_fi": [],
+          "other_forms": [
+            {
+              "form_fi": "terveydestä",
+              "case_uk": "mistä?"
+            },
+            {
+              "form_fi": "terveyden",
+              "case_uk": "форма на -n"
+            },
+            {
+              "form_fi": "terveydessä",
+              "case_uk": "missä?"
+            }
+          ],
+          "translation_uk": "Чи впливає шум на здоров'я дітей?",
+          "why_uk": "Vaikuttaa mihin?; -ys → -yte-"
+        },
+        {
+          "verb_fi": "luopua",
+          "governs_fi": "mistä?",
+          "lemma_fi": "mökki",
+          "meaning_uk": "дача",
+          "ask_uk": "форма, якої вимагає luopua",
+          "prompt_fi": "Kannattaako meidän luopua ___?",
+          "stem_fi": "möki",
+          "ending_fi": "stä",
+          "answer_fi": "mökistä",
+          "accepted_alternatives_fi": [
+            "mökistämme"
+          ],
+          "other_forms": [
+            {
+              "form_fi": "mökkiä",
+              "case_uk": "партитив (mitä? ketä?)"
+            },
+            {
+              "form_fi": "mökkiin",
+              "case_uk": "mihin?"
+            },
+            {
+              "form_fi": "mökin",
+              "case_uk": "форма на -n"
+            }
+          ],
+          "translation_uk": "Чи варто нам відмовитися від дачі?",
+          "why_uk": "Luopua mistä?; kk → k"
+        },
+        {
+          "verb_fi": "tottua",
+          "governs_fi": "mihin?",
+          "lemma_fi": "ilmasto",
+          "meaning_uk": "клімат",
+          "ask_uk": "форма, якої вимагає tottua",
+          "prompt_fi": "Oletko jo tottunut Suomen ___?",
+          "stem_fi": "ilmasto",
+          "ending_fi": "on",
+          "answer_fi": "ilmastoon",
+          "accepted_alternatives_fi": [],
+          "other_forms": [
+            {
+              "form_fi": "ilmastossa",
+              "case_uk": "missä?"
+            },
+            {
+              "form_fi": "ilmastosta",
+              "case_uk": "mistä?"
+            },
+            {
+              "form_fi": "ilmaston",
+              "case_uk": "форма на -n"
+            }
+          ],
+          "translation_uk": "Ти вже звик (звикла) до клімату Фінляндії?",
+          "why_uk": "Tottua mihin?"
+        },
+        {
+          "verb_fi": "johtua",
+          "governs_fi": "mistä?",
+          "lemma_fi": "myrsky",
+          "meaning_uk": "буря",
+          "ask_uk": "форма, якої вимагає johtua",
+          "prompt_fi": "Sähkökatko johtui ___.",
+          "stem_fi": "myrsky",
+          "ending_fi": "stä",
+          "answer_fi": "myrskystä",
+          "accepted_alternatives_fi": [
+            "myrskyistä"
+          ],
+          "other_forms": [
+            {
+              "form_fi": "myrskyyn",
+              "case_uk": "mihin?"
+            },
+            {
+              "form_fi": "myrskyssä",
+              "case_uk": "missä?"
+            },
+            {
+              "form_fi": "myrskyä",
+              "case_uk": "партитив (mitä? ketä?)"
+            }
+          ],
+          "translation_uk": "Світло зникло через бурю.",
+          "why_uk": "Johtua mistä?"
+        },
+        {
+          "verb_fi": "osallistua",
+          "governs_fi": "mihin?",
+          "lemma_fi": "kokous",
+          "meaning_uk": "нарада, збори",
+          "ask_uk": "форма, якої вимагає osallistua",
+          "prompt_fi": "En voi osallistua huomisen ___.",
+          "stem_fi": "kokoukse",
+          "ending_fi": "en",
+          "answer_fi": "kokoukseen",
+          "accepted_alternatives_fi": [
+            "kokouksiin"
+          ],
+          "other_forms": [
+            {
+              "form_fi": "kokouksessa",
+              "case_uk": "missä?"
+            },
+            {
+              "form_fi": "kokouksesta",
+              "case_uk": "mistä?"
+            },
+            {
+              "form_fi": "kokousta",
+              "case_uk": "партитив (mitä? ketä?)"
+            }
+          ],
+          "translation_uk": "Я не можу взяти участь у завтрашній нараді.",
+          "why_uk": "Osallistua mihin?; -us → -ukse-"
+        },
+        {
+          "verb_fi": "keskittyä",
+          "governs_fi": "mihin?",
+          "lemma_fi": "asia",
+          "meaning_uk": "справа",
+          "ask_uk": "форма, якої вимагає keskittyä",
+          "prompt_fi": "Keskitytään nyt ___!",
+          "stem_fi": "asia",
+          "ending_fi": "an",
+          "answer_fi": "asiaan",
+          "accepted_alternatives_fi": [
+            "asioihin"
+          ],
+          "other_forms": [
+            {
+              "form_fi": "asiassa",
+              "case_uk": "missä?"
+            },
+            {
+              "form_fi": "asiaa",
+              "case_uk": "партитив (mitä? ketä?)"
+            },
+            {
+              "form_fi": "asiasta",
+              "case_uk": "mistä?"
+            }
+          ],
+          "translation_uk": "Зосередьмося тепер на справі!",
+          "why_uk": "Keskittyä mihin?"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-30-povernennia",
+        "content_hash": "sha256:15c535045662e172d277c962309e2bd03a5bab6e9fcb88cb0b4ffcb717616654"
+      }
+    },
+    {
+      "id": "again-rk-auttaa",
+      "set_id": "rk-auttaa",
+      "level": "A2.2",
+      "title_uk": "Auttaa, vastata, pyytää: у якій формі людина?",
+      "words": [
+        {
+          "verb_fi": "häiritä",
+          "governs_fi": "ketä?",
+          "lemma_fi": "vauva",
+          "meaning_uk": "немовля",
+          "ask_uk": "форма, якої вимагає häiritä",
+          "prompt_fi": "Häiritseekö musiikki ___?",
+          "stem_fi": "vauva",
+          "ending_fi": "a",
+          "answer_fi": "vauvaa",
+          "accepted_alternatives_fi": [
+            "vauvaasi",
+            "vauvaanne",
+            "vauvoja"
+          ],
+          "other_forms": [
+            {
+              "form_fi": "vauvalle",
+              "case_uk": "kenelle?"
+            },
+            {
+              "form_fi": "vauvan",
+              "case_uk": "форма на -n"
+            },
+            {
+              "form_fi": "vauvalta",
+              "case_uk": "keneltä?"
+            }
+          ],
+          "translation_uk": "Чи заважає музика немовляті?",
+          "why_uk": "Häiritä ketä?"
+        },
+        {
+          "verb_fi": "kiittää",
+          "governs_fi": "ketä?",
+          "lemma_fi": "ystävä",
+          "meaning_uk": "друг, подруга",
+          "ask_uk": "форма, якої вимагає kiittää",
+          "prompt_fi": "Kiitimme ___ kyydistä.",
+          "stem_fi": "ystävä",
+          "ending_fi": "ä",
+          "answer_fi": "ystävää",
+          "accepted_alternatives_fi": [
+            "ystäväämme",
+            "ystäviä",
+            "ystäviämme"
+          ],
+          "other_forms": [
+            {
+              "form_fi": "ystävälle",
+              "case_uk": "kenelle?"
+            },
+            {
+              "form_fi": "ystävän",
+              "case_uk": "форма на -n"
+            },
+            {
+              "form_fi": "ystävältä",
+              "case_uk": "keneltä?"
+            }
+          ],
+          "translation_uk": "Ми подякували другові за те, що він нас підвіз.",
+          "why_uk": "Kiittää ketä?"
+        },
+        {
+          "verb_fi": "saada",
+          "governs_fi": "keneltä?",
+          "lemma_fi": "veli",
+          "meaning_uk": "брат",
+          "ask_uk": "форма, якої вимагає saada",
+          "prompt_fi": "Mitä sait ___ lahjaksi?",
+          "stem_fi": "velje",
+          "ending_fi": "ltä",
+          "answer_fi": "veljeltä",
+          "accepted_alternatives_fi": [
+            "veljeltäsi",
+            "veljiltä",
+            "veljiltäsi"
+          ],
+          "other_forms": [
+            {
+              "form_fi": "veljestä",
+              "case_uk": "kenestä?"
+            },
+            {
+              "form_fi": "veljelle",
+              "case_uk": "kenelle?"
+            },
+            {
+              "form_fi": "veljeä",
+              "case_uk": "партитив (mitä? ketä?)"
+            }
+          ],
+          "translation_uk": "Що ти отримав (отримала) від брата в подарунок?",
+          "why_uk": "Saada keneltä?; veli → velje-"
+        },
+        {
+          "verb_fi": "vastata",
+          "governs_fi": "kenelle?",
+          "lemma_fi": "opiskelija",
+          "meaning_uk": "студент",
+          "ask_uk": "форма, якої вимагає vastata",
+          "prompt_fi": "Miksi kukaan ei vastannut ___?",
+          "stem_fi": "opiskelija",
+          "ending_fi": "lle",
+          "answer_fi": "opiskelijalle",
+          "accepted_alternatives_fi": [
+            "opiskelijoille"
+          ],
+          "other_forms": [
+            {
+              "form_fi": "opiskelijaa",
+              "case_uk": "партитив (mitä? ketä?)"
+            },
+            {
+              "form_fi": "opiskelijalta",
+              "case_uk": "keneltä?"
+            },
+            {
+              "form_fi": "opiskelijan",
+              "case_uk": "форма на -n"
+            }
+          ],
+          "translation_uk": "Чому ніхто не відповів студентові?",
+          "why_uk": "Vastata kenelle?"
+        },
+        {
+          "verb_fi": "onnitella",
+          "governs_fi": "ketä?",
+          "lemma_fi": "isä",
+          "meaning_uk": "тато",
+          "ask_uk": "форма, якої вимагає onnitella",
+          "prompt_fi": "Muistitko onnitella ___?",
+          "stem_fi": "isä",
+          "ending_fi": "ä",
+          "answer_fi": "isää",
+          "accepted_alternatives_fi": [
+            "isääsi"
+          ],
+          "other_forms": [
+            {
+              "form_fi": "isälle",
+              "case_uk": "kenelle?"
+            },
+            {
+              "form_fi": "isän",
+              "case_uk": "форма на -n"
+            },
+            {
+              "form_fi": "isältä",
+              "case_uk": "keneltä?"
+            }
+          ],
+          "translation_uk": "Ти не забув (забула) привітати тата?",
+          "why_uk": "Onnitella ketä?"
+        },
+        {
+          "verb_fi": "pyytää",
+          "governs_fi": "keneltä?",
+          "lemma_fi": "tarjoilija",
+          "meaning_uk": "офіціант",
+          "ask_uk": "форма, якої вимагає pyytää",
+          "prompt_fi": "Pyydä ___ lasku.",
+          "stem_fi": "tarjoilija",
+          "ending_fi": "lta",
+          "answer_fi": "tarjoilijalta",
+          "accepted_alternatives_fi": [
+            "tarjoilijoilta"
+          ],
+          "other_forms": [
+            {
+              "form_fi": "tarjoilijalle",
+              "case_uk": "kenelle?"
+            },
+            {
+              "form_fi": "tarjoilijaa",
+              "case_uk": "партитив (mitä? ketä?)"
+            },
+            {
+              "form_fi": "tarjoilijan",
+              "case_uk": "форма на -n"
+            }
+          ],
+          "translation_uk": "Попроси в офіціанта рахунок.",
+          "why_uk": "Pyytää keneltä?"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-30-povernennia",
+        "content_hash": "sha256:97bd18a85808d4bf4f94cfab6ab048c3b55d03700d208fcb2dff180cf06d4088"
+      }
+    },
+    {
+      "id": "again-rk-loytaa",
+      "set_id": "rk-loytaa",
+      "level": "B1",
+      "title_uk": "Löytää, jättää, unohtaa: там, де українською «де?»",
+      "words": [
+        {
+          "verb_fi": "unohtaa",
+          "governs_fi": "mihin?",
+          "lemma_fi": "lukko",
+          "meaning_uk": "замок (у дверях)",
+          "ask_uk": "форма, якої вимагає unohtaa",
+          "prompt_fi": "Kuka unohti avaimen ___?",
+          "stem_fi": "lukko",
+          "ending_fi": "on",
+          "answer_fi": "lukkoon",
+          "accepted_alternatives_fi": [],
+          "other_forms": [
+            {
+              "form_fi": "lukossa",
+              "case_uk": "missä?"
+            },
+            {
+              "form_fi": "lukosta",
+              "case_uk": "mistä?"
+            },
+            {
+              "form_fi": "lukkoa",
+              "case_uk": "партитив (mitä? ketä?)"
+            }
+          ],
+          "translation_uk": "Хто забув ключ у замку?",
+          "why_uk": "Unohtaa mihin?; kk лишається"
+        },
+        {
+          "verb_fi": "ostaa",
+          "governs_fi": "mistä?",
+          "lemma_fi": "netti",
+          "meaning_uk": "інтернет",
+          "ask_uk": "форма, якої вимагає ostaa",
+          "prompt_fi": "Ostimme tämän sohvan ___.",
+          "stem_fi": "neti",
+          "ending_fi": "stä",
+          "answer_fi": "netistä",
+          "accepted_alternatives_fi": [],
+          "other_forms": [
+            {
+              "form_fi": "netissä",
+              "case_uk": "missä?"
+            },
+            {
+              "form_fi": "nettiin",
+              "case_uk": "mihin?"
+            },
+            {
+              "form_fi": "netin",
+              "case_uk": "форма на -n"
+            }
+          ],
+          "translation_uk": "Цей диван ми купили в інтернеті.",
+          "why_uk": "Ostaa mistä?; tt → t"
+        },
+        {
+          "verb_fi": "jättää",
+          "governs_fi": "mihin?",
+          "lemma_fi": "varasto",
+          "meaning_uk": "комора",
+          "ask_uk": "форма, якої вимагає jättää",
+          "prompt_fi": "Jätimme pyörät ___ talveksi.",
+          "stem_fi": "varasto",
+          "ending_fi": "on",
+          "answer_fi": "varastoon",
+          "accepted_alternatives_fi": [
+            "varastoomme"
+          ],
+          "other_forms": [
+            {
+              "form_fi": "varastossa",
+              "case_uk": "missä?"
+            },
+            {
+              "form_fi": "varastosta",
+              "case_uk": "mistä?"
+            }
+          ],
+          "translation_uk": "На зиму ми залишили велосипеди в коморі.",
+          "why_uk": "Jättää mihin?"
+        },
+        {
+          "verb_fi": "löytää",
+          "governs_fi": "mistä?",
+          "lemma_fi": "kellari",
+          "meaning_uk": "підвал",
+          "ask_uk": "форма, якої вимагає löytää",
+          "prompt_fi": "Isä löysi vanhat valokuvat ___.",
+          "stem_fi": "kellari",
+          "ending_fi": "sta",
+          "answer_fi": "kellarista",
+          "accepted_alternatives_fi": [
+            "kellaristaan",
+            "kellaristansa",
+            "kellaristamme"
+          ],
+          "other_forms": [
+            {
+              "form_fi": "kellarissa",
+              "case_uk": "missä?"
+            },
+            {
+              "form_fi": "kellariin",
+              "case_uk": "mihin?"
+            }
+          ],
+          "translation_uk": "Тато знайшов старі фотографії в підвалі.",
+          "why_uk": "Löytää mistä?"
+        },
+        {
+          "verb_fi": "kirjoittaa",
+          "governs_fi": "mihin?",
+          "lemma_fi": "kalenteri",
+          "meaning_uk": "календар",
+          "ask_uk": "форма, якої вимагає kirjoittaa",
+          "prompt_fi": "Kirjoititko tapaamisen ___?",
+          "stem_fi": "kalenteri",
+          "ending_fi": "in",
+          "answer_fi": "kalenteriin",
+          "accepted_alternatives_fi": [
+            "kalenteriisi"
+          ],
+          "other_forms": [
+            {
+              "form_fi": "kalenterissa",
+              "case_uk": "missä?"
+            },
+            {
+              "form_fi": "kalenterista",
+              "case_uk": "mistä?"
+            },
+            {
+              "form_fi": "kalenterin",
+              "case_uk": "форма на -n"
+            }
+          ],
+          "translation_uk": "Ти записав (записала) зустріч у календар?",
+          "why_uk": "Kirjoittaa mihin?"
+        },
+        {
+          "verb_fi": "lukea",
+          "governs_fi": "mistä?",
+          "lemma_fi": "pakkaus",
+          "meaning_uk": "упаковка",
+          "ask_uk": "форма, якої вимагає lukea",
+          "prompt_fi": "Lue käyttöohje ___.",
+          "stem_fi": "pakkaukse",
+          "ending_fi": "sta",
+          "answer_fi": "pakkauksesta",
+          "accepted_alternatives_fi": [],
+          "other_forms": [
+            {
+              "form_fi": "pakkauksessa",
+              "case_uk": "missä?"
+            },
+            {
+              "form_fi": "pakkausta",
+              "case_uk": "партитив (mitä? ketä?)"
+            },
+            {
+              "form_fi": "pakkaukseen",
+              "case_uk": "mihin?"
+            }
+          ],
+          "translation_uk": "Прочитай інструкцію на упаковці.",
+          "why_uk": "Lukea mistä?; -us → -ukse-"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-30-povernennia",
+        "content_hash": "sha256:f1a2ebab903b41101c58739fca3f156bee579ce558a80190ae88a35b91d189ee"
+      }
+    },
+    {
+      "id": "again-rk-tuntua",
+      "set_id": "rk-tuntua",
+      "level": "B1",
+      "title_uk": "Tuntua, kuulostaa, muuttua: miltä? чи miksi?",
+      "words": [
+        {
+          "verb_fi": "valmistua",
+          "governs_fi": "miksi?",
+          "lemma_fi": "lääkäri",
+          "meaning_uk": "лікар",
+          "ask_uk": "форма, якої вимагає valmistua",
+          "prompt_fi": "Milloin valmistuit ___?",
+          "stem_fi": "lääkäri",
+          "ending_fi": "ksi",
+          "answer_fi": "lääkäriksi",
+          "accepted_alternatives_fi": [],
+          "other_forms": [
+            {
+              "form_fi": "lääkäriltä",
+              "case_uk": "miltä?"
+            },
+            {
+              "form_fi": "lääkärinä",
+              "case_uk": "minä? (-na / -nä)"
+            },
+            {
+              "form_fi": "lääkäriin",
+              "case_uk": "mihin?"
+            }
+          ],
+          "translation_uk": "Коли ти отримав (отримала) диплом лікаря?",
+          "why_uk": "Valmistua miksi?"
+        },
+        {
+          "verb_fi": "tuntua",
+          "governs_fi": "miltä?",
+          "lemma_fi": "pitkä",
+          "meaning_uk": "довгий",
+          "ask_uk": "форма, якої вимагає tuntua",
+          "prompt_fi": "Matka tuntui lapsista ___.",
+          "stem_fi": "pitkä",
+          "ending_fi": "ltä",
+          "answer_fi": "pitkältä",
+          "accepted_alternatives_fi": [],
+          "other_forms": [
+            {
+              "form_fi": "pitkäksi",
+              "case_uk": "miksi?"
+            },
+            {
+              "form_fi": "pitkästä",
+              "case_uk": "mistä?"
+            },
+            {
+              "form_fi": "pitkää",
+              "case_uk": "партитив (mitä? ketä?)"
+            }
+          ],
+          "spoken_forms_fi": [
+            "pitkälle"
+          ],
+          "translation_uk": "Дітям дорога здалася довгою.",
+          "why_uk": "Tuntua miltä?"
+        },
+        {
+          "verb_fi": "vaikuttaa",
+          "governs_fi": "miltä?",
+          "lemma_fi": "ystävällinen",
+          "meaning_uk": "приязний",
+          "ask_uk": "форма, якої вимагає vaikuttaa",
+          "prompt_fi": "Uusi naapuri vaikuttaa ___.",
+          "stem_fi": "ystävällise",
+          "ending_fi": "ltä",
+          "answer_fi": "ystävälliseltä",
+          "accepted_alternatives_fi": [],
+          "other_forms": [
+            {
+              "form_fi": "ystävälliseksi",
+              "case_uk": "miksi?"
+            },
+            {
+              "form_fi": "ystävälliseen",
+              "case_uk": "mihin?"
+            },
+            {
+              "form_fi": "ystävällistä",
+              "case_uk": "партитив (mitä? ketä?)"
+            }
+          ],
+          "spoken_forms_fi": [
+            "ystävälliselle"
+          ],
+          "translation_uk": "Новий сусід здається приязним.",
+          "why_uk": "Vaikuttaa miltä?; -nen → -se-"
+        },
+        {
+          "verb_fi": "muuttua",
+          "governs_fi": "miksi?",
+          "lemma_fi": "sateinen",
+          "meaning_uk": "дощовий",
+          "ask_uk": "форма, якої вимагає muuttua",
+          "prompt_fi": "Iltapäivällä sää muuttui ___.",
+          "stem_fi": "sateise",
+          "ending_fi": "ksi",
+          "answer_fi": "sateiseksi",
+          "accepted_alternatives_fi": [],
+          "other_forms": [
+            {
+              "form_fi": "sateiselta",
+              "case_uk": "miltä?"
+            },
+            {
+              "form_fi": "sateisesta",
+              "case_uk": "mistä?"
+            },
+            {
+              "form_fi": "sateista",
+              "case_uk": "партитив (mitä? ketä?)"
+            }
+          ],
+          "translation_uk": "Пополудні погода стала дощовою.",
+          "why_uk": "Muuttua miksi?; -nen → -se-"
+        },
+        {
+          "verb_fi": "kuulostaa",
+          "governs_fi": "miltä?",
+          "lemma_fi": "heikko",
+          "meaning_uk": "слабкий",
+          "ask_uk": "форма, якої вимагає kuulostaa",
+          "prompt_fi": "Miksi äänesi kuulostaa niin ___?",
+          "stem_fi": "heiko",
+          "ending_fi": "lta",
+          "answer_fi": "heikolta",
+          "accepted_alternatives_fi": [],
+          "other_forms": [
+            {
+              "form_fi": "heikoksi",
+              "case_uk": "miksi?"
+            },
+            {
+              "form_fi": "heikosta",
+              "case_uk": "mistä?"
+            },
+            {
+              "form_fi": "heikkoa",
+              "case_uk": "партитив (mitä? ketä?)"
+            }
+          ],
+          "spoken_forms_fi": [
+            "heikolle"
+          ],
+          "translation_uk": "Чому твій голос звучить так слабко?",
+          "why_uk": "Kuulostaa miltä?; kk → k"
+        },
+        {
+          "verb_fi": "tuoksua",
+          "governs_fi": "miltä?",
+          "lemma_fi": "saippua",
+          "meaning_uk": "мило",
+          "ask_uk": "форма, якої вимагає tuoksua",
+          "prompt_fi": "Kätesi tuoksuvat ___.",
+          "stem_fi": "saippua",
+          "ending_fi": "lta",
+          "answer_fi": "saippualta",
+          "accepted_alternatives_fi": [
+            "saippualle"
+          ],
+          "other_forms": [
+            {
+              "form_fi": "saippuasta",
+              "case_uk": "mistä?"
+            },
+            {
+              "form_fi": "saippuaa",
+              "case_uk": "партитив (mitä? ketä?)"
+            },
+            {
+              "form_fi": "saippuassa",
+              "case_uk": "missä?"
+            }
+          ],
+          "translation_uk": "Твої руки пахнуть милом.",
+          "why_uk": "Tuoksua miltä? або mille?"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-30-povernennia",
+        "content_hash": "sha256:7cb6fed70da1808f2ae1cced3dd013dc6a964211d0ecba4a50901d271444dd09"
+      }
+    },
+    {
+      "id": "again-rk-oppia",
+      "set_id": "rk-oppia",
+      "level": "B1",
+      "title_uk": "Haluta, oppia, kieltäytyä: у якій формі друге дієслово?",
+      "words": [
+        {
+          "verb_fi": "haluta",
+          "governs_fi": "tehdä",
+          "lemma_fi": "syödä",
+          "meaning_uk": "їсти",
+          "ask_uk": "форма, якої вимагає haluta",
+          "prompt_fi": "Haluatteko ___ ulkona?",
+          "stem_fi": "syö",
+          "ending_fi": "dä",
+          "answer_fi": "syödä",
+          "accepted_alternatives_fi": [],
+          "other_forms": [
+            {
+              "form_fi": "syömään",
+              "case_uk": "tekemään"
+            },
+            {
+              "form_fi": "syömästä",
+              "case_uk": "tekemästä"
+            },
+            {
+              "form_fi": "syömässä",
+              "case_uk": "tekemässä"
+            }
+          ],
+          "translation_uk": "Хочете поїсти надворі?",
+          "why_uk": "Haluta tehdä"
+        },
+        {
+          "verb_fi": "joutua",
+          "governs_fi": "tekemään",
+          "lemma_fi": "ostaa",
+          "meaning_uk": "купувати",
+          "ask_uk": "форма, якої вимагає joutua",
+          "prompt_fi": "Jouduimme ___ uuden pesukoneen.",
+          "stem_fi": "osta",
+          "ending_fi": "maan",
+          "answer_fi": "ostamaan",
+          "accepted_alternatives_fi": [],
+          "other_forms": [
+            {
+              "form_fi": "ostaa",
+              "case_uk": "tehdä"
+            },
+            {
+              "form_fi": "ostamasta",
+              "case_uk": "tekemästä"
+            },
+            {
+              "form_fi": "ostamassa",
+              "case_uk": "tekemässä"
+            }
+          ],
+          "translation_uk": "Нам довелося купити нову пральну машину.",
+          "why_uk": "Joutua tekemään"
+        },
+        {
+          "verb_fi": "kieltäytyä",
+          "governs_fi": "tekemästä",
+          "lemma_fi": "ottaa",
+          "meaning_uk": "брати, приймати",
+          "ask_uk": "форма, якої вимагає kieltäytyä",
+          "prompt_fi": "Potilas kieltäytyi ___ lääkettä.",
+          "stem_fi": "otta",
+          "ending_fi": "masta",
+          "answer_fi": "ottamasta",
+          "accepted_alternatives_fi": [],
+          "other_forms": [
+            {
+              "form_fi": "ottaa",
+              "case_uk": "tehdä"
+            },
+            {
+              "form_fi": "ottamaan",
+              "case_uk": "tekemään"
+            },
+            {
+              "form_fi": "ottamassa",
+              "case_uk": "tekemässä"
+            }
+          ],
+          "translation_uk": "Пацієнт відмовився приймати ліки.",
+          "why_uk": "Kieltäytyä tekemästä; основа otta-"
+        },
+        {
+          "verb_fi": "pystyä",
+          "governs_fi": "tekemään",
+          "lemma_fi": "kävellä",
+          "meaning_uk": "ходити",
+          "ask_uk": "форма, якої вимагає pystyä",
+          "prompt_fi": "Pystyykö isoisä ___ portaissa?",
+          "stem_fi": "kävele",
+          "ending_fi": "mään",
+          "answer_fi": "kävelemään",
+          "accepted_alternatives_fi": [],
+          "other_forms": [
+            {
+              "form_fi": "kävelemästä",
+              "case_uk": "tekemästä"
+            },
+            {
+              "form_fi": "kävelemässä",
+              "case_uk": "tekemässä"
+            }
+          ],
+          "spoken_forms_fi": [
+            "kävellä"
+          ],
+          "translation_uk": "Чи може дідусь ходити сходами?",
+          "why_uk": "Pystyä tekemään; основа kävele-"
+        },
+        {
+          "verb_fi": "oppia",
+          "governs_fi": "tekemään",
+          "lemma_fi": "puhua",
+          "meaning_uk": "говорити",
+          "ask_uk": "форма, якої вимагає oppia",
+          "prompt_fi": "Missä opit ___ suomea?",
+          "stem_fi": "puhu",
+          "ending_fi": "maan",
+          "answer_fi": "puhumaan",
+          "accepted_alternatives_fi": [],
+          "other_forms": [
+            {
+              "form_fi": "puhua",
+              "case_uk": "tehdä"
+            },
+            {
+              "form_fi": "puhumasta",
+              "case_uk": "tekemästä"
+            }
+          ],
+          "translation_uk": "Де ти навчився (навчилася) говорити фінською?",
+          "why_uk": "Oppia tekemään"
+        },
+        {
+          "verb_fi": "aikoa",
+          "governs_fi": "tehdä",
+          "lemma_fi": "myydä",
+          "meaning_uk": "продавати",
+          "ask_uk": "форма, якої вимагає aikoa",
+          "prompt_fi": "Emme aio ___ tätä taloa.",
+          "stem_fi": "myy",
+          "ending_fi": "dä",
+          "answer_fi": "myydä",
+          "accepted_alternatives_fi": [],
+          "other_forms": [
+            {
+              "form_fi": "myymään",
+              "case_uk": "tekemään"
+            },
+            {
+              "form_fi": "myymästä",
+              "case_uk": "tekemästä"
+            },
+            {
+              "form_fi": "myymässä",
+              "case_uk": "tekemässä"
+            }
+          ],
+          "translation_uk": "Ми не збираємося продавати цей будинок.",
+          "why_uk": "Aikoa tehdä"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-30-povernennia",
+        "content_hash": "sha256:4fa4dcd45bd8a6b0794834c24083c46fbc03587bf64245a56725958c188e58eb"
+      }
+    },
+    {
+      "id": "again-rk-tyytyvainen",
+      "set_id": "rk-tyytyvainen",
+      "level": "B1",
+      "title_uk": "Olla tyytyväinen, vihainen, huolissaan",
+      "words": [
+        {
+          "verb_fi": "olla huolissaan",
+          "governs_fi": "mistä?",
+          "lemma_fi": "liikenne",
+          "meaning_uk": "дорожній рух",
+          "ask_uk": "форма, якої вимагає olla huolissaan",
+          "prompt_fi": "Asukkaat ovat huolissaan ___.",
+          "stem_fi": "liikentee",
+          "ending_fi": "stä",
+          "answer_fi": "liikenteestä",
+          "accepted_alternatives_fi": [],
+          "other_forms": [
+            {
+              "form_fi": "liikenteeseen",
+              "case_uk": "mihin?"
+            },
+            {
+              "form_fi": "liikennettä",
+              "case_uk": "партитив (mitä? ketä?)"
+            },
+            {
+              "form_fi": "liikenteen",
+              "case_uk": "форма на -n"
+            }
+          ],
+          "translation_uk": "Мешканців непокоїть дорожній рух.",
+          "why_uk": "Huolissaan mistä?; liikenne → liikentee-"
+        },
+        {
+          "verb_fi": "olla valmis",
+          "governs_fi": "mihin?",
+          "lemma_fi": "ottelu",
+          "meaning_uk": "матч",
+          "ask_uk": "форма, якої вимагає olla valmis",
+          "prompt_fi": "Joukkue on valmis illan ___.",
+          "stem_fi": "ottelu",
+          "ending_fi": "un",
+          "answer_fi": "otteluun",
+          "accepted_alternatives_fi": [
+            "otteluihin"
+          ],
+          "other_forms": [
+            {
+              "form_fi": "ottelusta",
+              "case_uk": "mistä?"
+            },
+            {
+              "form_fi": "ottelussa",
+              "case_uk": "missä?"
+            },
+            {
+              "form_fi": "ottelulle",
+              "case_uk": "mille?"
+            }
+          ],
+          "translation_uk": "Команда готова до вечірнього матчу.",
+          "why_uk": "Valmis mihin?"
+        },
+        {
+          "verb_fi": "olla tyytyväinen",
+          "governs_fi": "mihin?",
+          "lemma_fi": "puhelin",
+          "meaning_uk": "телефон",
+          "ask_uk": "форма, якої вимагає olla tyytyväinen",
+          "prompt_fi": "Oletko ollut tyytyväinen ___?",
+          "stem_fi": "puhelime",
+          "ending_fi": "en",
+          "answer_fi": "puhelimeen",
+          "accepted_alternatives_fi": [
+            "puhelimeesi"
+          ],
+          "other_forms": [
+            {
+              "form_fi": "puhelimesta",
+              "case_uk": "mistä?"
+            },
+            {
+              "form_fi": "puhelimessa",
+              "case_uk": "missä?"
+            },
+            {
+              "form_fi": "puhelimen",
+              "case_uk": "форма на -n"
+            }
+          ],
+          "translation_uk": "Ти задоволений (задоволена) телефоном?",
+          "why_uk": "Tyytyväinen mihin?; -in → -ime-"
+        },
+        {
+          "verb_fi": "olla hyvä",
+          "governs_fi": "missä?",
+          "lemma_fi": "tennis",
+          "meaning_uk": "теніс",
+          "ask_uk": "форма, якої вимагає olla hyvä",
+          "prompt_fi": "Oletko sinäkin hyvä ___?",
+          "stem_fi": "tennikse",
+          "ending_fi": "ssä",
+          "answer_fi": "tenniksessä",
+          "accepted_alternatives_fi": [],
+          "other_forms": [
+            {
+              "form_fi": "tennistä",
+              "case_uk": "партитив (mitä? ketä?)"
+            },
+            {
+              "form_fi": "tenniksestä",
+              "case_uk": "mistä?"
+            },
+            {
+              "form_fi": "tennikseen",
+              "case_uk": "mihin?"
+            }
+          ],
+          "translation_uk": "Ти теж добре граєш у теніс?",
+          "why_uk": "Hyvä missä?; -is → -ikse-"
+        },
+        {
+          "verb_fi": "olla vihainen",
+          "governs_fi": "kenelle?",
+          "lemma_fi": "lapsi",
+          "meaning_uk": "дитина",
+          "ask_uk": "форма, якої вимагає olla vihainen",
+          "prompt_fi": "Älä ole vihainen ___!",
+          "stem_fi": "lapse",
+          "ending_fi": "lle",
+          "answer_fi": "lapselle",
+          "accepted_alternatives_fi": [
+            "lapsellesi",
+            "lapsille",
+            "lapsillesi"
+          ],
+          "other_forms": [
+            {
+              "form_fi": "lapseen",
+              "case_uk": "kehen?"
+            },
+            {
+              "form_fi": "lapsesta",
+              "case_uk": "kenestä?"
+            },
+            {
+              "form_fi": "lasta",
+              "case_uk": "партитив (mitä? ketä?)"
+            }
+          ],
+          "translation_uk": "Не сердься на дитину!",
+          "why_uk": "Vihainen kenelle?; -i → -e-"
+        },
+        {
+          "verb_fi": "olla kiitollinen",
+          "governs_fi": "mistä?",
+          "lemma_fi": "mahdollisuus",
+          "meaning_uk": "можливість",
+          "ask_uk": "форма, якої вимагає olla kiitollinen",
+          "prompt_fi": "Olemme kiitollisia ___ osallistua.",
+          "stem_fi": "mahdollisuude",
+          "ending_fi": "sta",
+          "answer_fi": "mahdollisuudesta",
+          "accepted_alternatives_fi": [],
+          "other_forms": [
+            {
+              "form_fi": "mahdollisuuteen",
+              "case_uk": "mihin?"
+            },
+            {
+              "form_fi": "mahdollisuutta",
+              "case_uk": "партитив (mitä? ketä?)"
+            },
+            {
+              "form_fi": "mahdollisuuden",
+              "case_uk": "форма на -n"
+            }
+          ],
+          "translation_uk": "Ми вдячні за можливість узяти участь.",
+          "why_uk": "Kiitollinen mistä?; -uus → -uude-"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-30-povernennia",
+        "content_hash": "sha256:37a400302aabadbd434f81137ae068e823b4b95906c669d4276927a5d1db16f0"
+      }
+    },
+    {
+      "id": "again-rk-tyo",
+      "set_id": "rk-tyo",
+      "level": "B1+",
+      "title_uk": "Робота: vastata, sitoutua, neuvotella",
+      "words": [
+        {
+          "verb_fi": "ilmoittautua",
+          "governs_fi": "mihin?",
+          "lemma_fi": "seminaari",
+          "meaning_uk": "семінар",
+          "ask_uk": "форма, якої вимагає ilmoittautua",
+          "prompt_fi": "Kuinka moni ilmoittautui ___?",
+          "stem_fi": "seminaari",
+          "ending_fi": "in",
+          "answer_fi": "seminaariin",
+          "accepted_alternatives_fi": [
+            "seminaareihin"
+          ],
+          "other_forms": [
+            {
+              "form_fi": "seminaarissa",
+              "case_uk": "missä?"
+            },
+            {
+              "form_fi": "seminaarista",
+              "case_uk": "mistä?"
+            },
+            {
+              "form_fi": "seminaaria",
+              "case_uk": "партитив (mitä? ketä?)"
+            }
+          ],
+          "translation_uk": "Скільки людей записалося на семінар?",
+          "why_uk": "Ilmoittautua mihin?"
+        },
+        {
+          "verb_fi": "vastata",
+          "governs_fi": "mistä?",
+          "lemma_fi": "asiakaspalvelu",
+          "meaning_uk": "обслуговування клієнтів",
+          "ask_uk": "форма, якої вимагає vastata",
+          "prompt_fi": "Siskoni vastaa yrityksen ___.",
+          "stem_fi": "asiakaspalvelu",
+          "ending_fi": "sta",
+          "answer_fi": "asiakaspalvelusta",
+          "accepted_alternatives_fi": [],
+          "other_forms": [
+            {
+              "form_fi": "asiakaspalveluun",
+              "case_uk": "mihin?"
+            },
+            {
+              "form_fi": "asiakaspalvelua",
+              "case_uk": "партитив (mitä? ketä?)"
+            },
+            {
+              "form_fi": "asiakaspalvelun",
+              "case_uk": "форма на -n"
+            }
+          ],
+          "translation_uk": "Моя сестра відповідає в компанії за обслуговування клієнтів.",
+          "why_uk": "Vastata mistä?"
+        },
+        {
+          "verb_fi": "erikoistua",
+          "governs_fi": "mihin?",
+          "lemma_fi": "ohjelmointi",
+          "meaning_uk": "програмування",
+          "ask_uk": "форма, якої вимагає erikoistua",
+          "prompt_fi": "Aiotko erikoistua ___?",
+          "stem_fi": "ohjelmointi",
+          "ending_fi": "in",
+          "answer_fi": "ohjelmointiin",
+          "accepted_alternatives_fi": [],
+          "other_forms": [
+            {
+              "form_fi": "ohjelmoinnissa",
+              "case_uk": "missä?"
+            },
+            {
+              "form_fi": "ohjelmoinnista",
+              "case_uk": "mistä?"
+            },
+            {
+              "form_fi": "ohjelmoinnin",
+              "case_uk": "форма на -n"
+            }
+          ],
+          "translation_uk": "Ти плануєш спеціалізуватися на програмуванні?",
+          "why_uk": "Erikoistua mihin?; nt лишається"
+        },
+        {
+          "verb_fi": "valittaa",
+          "governs_fi": "mistä?",
+          "lemma_fi": "sää",
+          "meaning_uk": "погода",
+          "ask_uk": "форма, якої вимагає valittaa",
+          "prompt_fi": "Kaikki valittavat taas ___.",
+          "stem_fi": "sää",
+          "ending_fi": "stä",
+          "answer_fi": "säästä",
+          "accepted_alternatives_fi": [
+            "säistä"
+          ],
+          "other_forms": [
+            {
+              "form_fi": "säähän",
+              "case_uk": "mihin?"
+            },
+            {
+              "form_fi": "säätä",
+              "case_uk": "партитив (mitä? ketä?)"
+            },
+            {
+              "form_fi": "sään",
+              "case_uk": "форма на -n"
+            }
+          ],
+          "translation_uk": "Усі знову скаржаться на погоду.",
+          "why_uk": "Valittaa mistä?"
+        },
+        {
+          "verb_fi": "neuvotella",
+          "governs_fi": "mistä?",
+          "lemma_fi": "hinta",
+          "meaning_uk": "ціна",
+          "ask_uk": "форма, якої вимагає neuvotella",
+          "prompt_fi": "Autokaupassa voi neuvotella ___.",
+          "stem_fi": "hinna",
+          "ending_fi": "sta",
+          "answer_fi": "hinnasta",
+          "accepted_alternatives_fi": [
+            "hinnoista"
+          ],
+          "other_forms": [
+            {
+              "form_fi": "hintaa",
+              "case_uk": "партитив (mitä? ketä?)"
+            },
+            {
+              "form_fi": "hintaan",
+              "case_uk": "mihin?"
+            },
+            {
+              "form_fi": "hinnalle",
+              "case_uk": "mille?"
+            }
+          ],
+          "translation_uk": "В автосалоні можна домовлятися про ціну.",
+          "why_uk": "Neuvotella mistä?; nt → nn"
+        },
+        {
+          "verb_fi": "sitoutua",
+          "governs_fi": "mihin?",
+          "lemma_fi": "hanke",
+          "meaning_uk": "проєкт",
+          "ask_uk": "форма, якої вимагає sitoutua",
+          "prompt_fi": "Koko tiimi on sitoutunut ___.",
+          "stem_fi": "hankkee",
+          "ending_fi": "seen",
+          "answer_fi": "hankkeeseen",
+          "accepted_alternatives_fi": [
+            "hankkeisiin",
+            "hankkeeseensa",
+            "hankkeeseemme"
+          ],
+          "other_forms": [
+            {
+              "form_fi": "hankkeessa",
+              "case_uk": "missä?"
+            },
+            {
+              "form_fi": "hankkeesta",
+              "case_uk": "mistä?"
+            },
+            {
+              "form_fi": "hanketta",
+              "case_uk": "партитив (mitä? ketä?)"
+            }
+          ],
+          "translation_uk": "Уся команда віддана проєкту.",
+          "why_uk": "Sitoutua mihin?; k → kk, -e → -ee-"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-30-povernennia",
+        "content_hash": "sha256:e37384c231c50c9aceff837917888ed2767a185e58aceddf2a50055dee35486c"
+      }
+    },
+    {
+      "id": "again-rk-sairastua",
+      "set_id": "rk-sairastua",
+      "level": "B1",
+      "title_uk": "Здоров'я й почуття: sairastua, kärsiä, yllättyä",
+      "words": [
+        {
+          "verb_fi": "kärsiä",
+          "governs_fi": "mistä?",
+          "lemma_fi": "kuivuus",
+          "meaning_uk": "посуха",
+          "ask_uk": "форма, якої вимагає kärsiä",
+          "prompt_fi": "Kukat kärsivät viime kesänä ___.",
+          "stem_fi": "kuivuude",
+          "ending_fi": "sta",
+          "answer_fi": "kuivuudesta",
+          "accepted_alternatives_fi": [],
+          "other_forms": [
+            {
+              "form_fi": "kuivuuteen",
+              "case_uk": "mihin?"
+            },
+            {
+              "form_fi": "kuivuudessa",
+              "case_uk": "missä?"
+            },
+            {
+              "form_fi": "kuivuuden",
+              "case_uk": "форма на -n"
+            }
+          ],
+          "translation_uk": "Минулого літа квіти страждали від посухи.",
+          "why_uk": "Kärsiä mistä?; -uus → -uude-"
+        },
+        {
+          "verb_fi": "rakastua",
+          "governs_fi": "mihin?",
+          "lemma_fi": "luonto",
+          "meaning_uk": "природа",
+          "ask_uk": "форма, якої вимагає rakastua",
+          "prompt_fi": "Turistit rakastuvat usein Suomen ___.",
+          "stem_fi": "luonto",
+          "ending_fi": "on",
+          "answer_fi": "luontoon",
+          "accepted_alternatives_fi": [],
+          "other_forms": [
+            {
+              "form_fi": "luonnosta",
+              "case_uk": "mistä?"
+            },
+            {
+              "form_fi": "luonnossa",
+              "case_uk": "missä?"
+            },
+            {
+              "form_fi": "luontoa",
+              "case_uk": "партитив (mitä? ketä?)"
+            }
+          ],
+          "translation_uk": "Туристи часто закохуються у фінську природу.",
+          "why_uk": "Rakastua mihin?; nt лишається"
+        },
+        {
+          "verb_fi": "sairastua",
+          "governs_fi": "mihin?",
+          "lemma_fi": "vatsatauti",
+          "meaning_uk": "кишкова інфекція",
+          "ask_uk": "форма, якої вимагає sairastua",
+          "prompt_fi": "Puolet luokasta sairastui ___.",
+          "stem_fi": "vatsatauti",
+          "ending_fi": "in",
+          "answer_fi": "vatsatautiin",
+          "accepted_alternatives_fi": [],
+          "other_forms": [
+            {
+              "form_fi": "vatsataudista",
+              "case_uk": "mistä?"
+            },
+            {
+              "form_fi": "vatsataudissa",
+              "case_uk": "missä?"
+            },
+            {
+              "form_fi": "vatsataudin",
+              "case_uk": "форма на -n"
+            }
+          ],
+          "translation_uk": "Пів класу захворіло на кишкову інфекцію.",
+          "why_uk": "Sairastua mihin?; t лишається"
+        },
+        {
+          "verb_fi": "yllättyä",
+          "governs_fi": "mistä?",
+          "lemma_fi": "lahja",
+          "meaning_uk": "подарунок",
+          "ask_uk": "форма, якої вимагає yllättyä",
+          "prompt_fi": "Yllätyitkö ___?",
+          "stem_fi": "lahja",
+          "ending_fi": "sta",
+          "answer_fi": "lahjasta",
+          "accepted_alternatives_fi": [
+            "lahjastasi",
+            "lahjoista",
+            "lahjoistasi",
+            "lahjastani",
+            "lahjastamme"
+          ],
+          "other_forms": [
+            {
+              "form_fi": "lahjaan",
+              "case_uk": "mihin?"
+            },
+            {
+              "form_fi": "lahjaa",
+              "case_uk": "партитив (mitä? ketä?)"
+            },
+            {
+              "form_fi": "lahjan",
+              "case_uk": "форма на -n"
+            }
+          ],
+          "translation_uk": "Тебе здивував подарунок?",
+          "why_uk": "Yllättyä mistä?"
+        },
+        {
+          "verb_fi": "selvitä",
+          "governs_fi": "mistä?",
+          "lemma_fi": "talvi",
+          "meaning_uk": "зима",
+          "ask_uk": "форма, якої вимагає selvitä",
+          "prompt_fi": "Miten selvisitte Suomen ___?",
+          "stem_fi": "talve",
+          "ending_fi": "sta",
+          "answer_fi": "talvesta",
+          "accepted_alternatives_fi": [
+            "talvista"
+          ],
+          "other_forms": [
+            {
+              "form_fi": "talvessa",
+              "case_uk": "missä?"
+            },
+            {
+              "form_fi": "talveen",
+              "case_uk": "mihin?"
+            },
+            {
+              "form_fi": "talvea",
+              "case_uk": "партитив (mitä? ketä?)"
+            }
+          ],
+          "translation_uk": "Як ви пережили фінську зиму?",
+          "why_uk": "Selvitä mistä?; -i → -e-"
+        },
+        {
+          "verb_fi": "kyllästyä",
+          "governs_fi": "mihin?",
+          "lemma_fi": "sade",
+          "meaning_uk": "дощ",
+          "ask_uk": "форма, якої вимагає kyllästyä",
+          "prompt_fi": "Kaikki ovat jo kyllästyneet ___.",
+          "stem_fi": "satee",
+          "ending_fi": "seen",
+          "answer_fi": "sateeseen",
+          "accepted_alternatives_fi": [
+            "sateisiin"
+          ],
+          "other_forms": [
+            {
+              "form_fi": "sateesta",
+              "case_uk": "mistä?"
+            },
+            {
+              "form_fi": "sadetta",
+              "case_uk": "партитив (mitä? ketä?)"
+            },
+            {
+              "form_fi": "sateen",
+              "case_uk": "форма на -n"
+            }
+          ],
+          "translation_uk": "Дощ уже всім набрид.",
+          "why_uk": "Kyllästyä mihin?; d → t, -e → -ee-"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-30-povernennia",
+        "content_hash": "sha256:4a6c7aab5b1c84c4c459d105f3179961eba7a2fa8a593df272c1f8408814cb94"
+      }
+    },
+    {
+      "id": "again-rk-sekoitus-arki",
+      "set_id": "rk-sekoitus-arki",
+      "level": "B1",
+      "title_uk": "Мішанка: щоденні справи",
+      "words": [
+        {
+          "verb_fi": "kysyä",
+          "governs_fi": "keneltä?",
+          "lemma_fi": "asiantuntija",
+          "meaning_uk": "фахівець",
+          "ask_uk": "форма, якої вимагає kysyä",
+          "prompt_fi": "Kannattaa kysyä neuvoa ___.",
+          "stem_fi": "asiantuntija",
+          "ending_fi": "lta",
+          "answer_fi": "asiantuntijalta",
+          "accepted_alternatives_fi": [
+            "asiantuntijoilta"
+          ],
+          "other_forms": [
+            {
+              "form_fi": "asiantuntijaa",
+              "case_uk": "партитив (mitä? ketä?)"
+            },
+            {
+              "form_fi": "asiantuntijalle",
+              "case_uk": "kenelle?"
+            },
+            {
+              "form_fi": "asiantuntijasta",
+              "case_uk": "kenestä?"
+            }
+          ],
+          "translation_uk": "Варто спитати поради у фахівця.",
+          "why_uk": "Kysyä keneltä?"
+        },
+        {
+          "verb_fi": "pitää",
+          "governs_fi": "mistä?",
+          "lemma_fi": "kakku",
+          "meaning_uk": "торт",
+          "ask_uk": "форма, якої вимагає pitää",
+          "prompt_fi": "Pitivätkö vieraat ___?",
+          "stem_fi": "kaku",
+          "ending_fi": "sta",
+          "answer_fi": "kakusta",
+          "accepted_alternatives_fi": [
+            "kakuista",
+            "kakustasi",
+            "kakustani",
+            "kakustamme",
+            "kakustanne"
+          ],
+          "other_forms": [
+            {
+              "form_fi": "kakkua",
+              "case_uk": "партитив (mitä? ketä?)"
+            },
+            {
+              "form_fi": "kakun",
+              "case_uk": "форма на -n"
+            },
+            {
+              "form_fi": "kakkuun",
+              "case_uk": "mihin?"
+            }
+          ],
+          "translation_uk": "Гостям сподобався торт?",
+          "why_uk": "Pitää mistä?; kk → k"
+        },
+        {
+          "verb_fi": "näyttää",
+          "governs_fi": "miltä?",
+          "lemma_fi": "pieni",
+          "meaning_uk": "маленький",
+          "ask_uk": "форма, якої вимагає näyttää",
+          "prompt_fi": "Asunto näyttää kuvissa ___.",
+          "stem_fi": "piene",
+          "ending_fi": "ltä",
+          "answer_fi": "pieneltä",
+          "accepted_alternatives_fi": [],
+          "other_forms": [
+            {
+              "form_fi": "pieneksi",
+              "case_uk": "miksi?"
+            },
+            {
+              "form_fi": "pienestä",
+              "case_uk": "mistä?"
+            },
+            {
+              "form_fi": "pientä",
+              "case_uk": "партитив (mitä? ketä?)"
+            }
+          ],
+          "spoken_forms_fi": [
+            "pienelle"
+          ],
+          "translation_uk": "На фотографіях квартира здається маленькою.",
+          "why_uk": "Näyttää miltä?; -i → -e-"
+        },
+        {
+          "verb_fi": "unohtaa",
+          "governs_fi": "mihin?",
+          "lemma_fi": "bussi",
+          "meaning_uk": "автобус",
+          "ask_uk": "форма, якої вимагає unohtaa",
+          "prompt_fi": "Unohdimme vesipullot ___.",
+          "stem_fi": "bussi",
+          "ending_fi": "in",
+          "answer_fi": "bussiin",
+          "accepted_alternatives_fi": [],
+          "other_forms": [
+            {
+              "form_fi": "bussissa",
+              "case_uk": "missä?"
+            },
+            {
+              "form_fi": "bussista",
+              "case_uk": "mistä?"
+            },
+            {
+              "form_fi": "bussilla",
+              "case_uk": "millä?"
+            }
+          ],
+          "translation_uk": "Ми забули пляшки з водою в автобусі.",
+          "why_uk": "Unohtaa mihin?"
+        },
+        {
+          "verb_fi": "osallistua",
+          "governs_fi": "mihin?",
+          "lemma_fi": "leikki",
+          "meaning_uk": "гра",
+          "ask_uk": "форма, якої вимагає osallistua",
+          "prompt_fi": "Kaikki lapset osallistuivat ___.",
+          "stem_fi": "leikki",
+          "ending_fi": "in",
+          "answer_fi": "leikkiin",
+          "accepted_alternatives_fi": [
+            "leikkeihin"
+          ],
+          "other_forms": [
+            {
+              "form_fi": "leikissä",
+              "case_uk": "missä?"
+            },
+            {
+              "form_fi": "leikistä",
+              "case_uk": "mistä?"
+            },
+            {
+              "form_fi": "leikkiä",
+              "case_uk": "партитив (mitä? ketä?)"
+            }
+          ],
+          "translation_uk": "Усі діти взяли участь у грі.",
+          "why_uk": "Osallistua mihin?; kk лишається"
+        },
+        {
+          "verb_fi": "auttaa",
+          "governs_fi": "ketä?",
+          "lemma_fi": "ystävä",
+          "meaning_uk": "друг, подруга",
+          "ask_uk": "форма, якої вимагає auttaa",
+          "prompt_fi": "Autoimme ___ muutossa.",
+          "stem_fi": "ystävä",
+          "ending_fi": "ä",
+          "answer_fi": "ystävää",
+          "accepted_alternatives_fi": [
+            "ystäväämme",
+            "ystäviä",
+            "ystäviämme"
+          ],
+          "other_forms": [
+            {
+              "form_fi": "ystävälle",
+              "case_uk": "kenelle?"
+            },
+            {
+              "form_fi": "ystävän",
+              "case_uk": "форма на -n"
+            },
+            {
+              "form_fi": "ystävältä",
+              "case_uk": "keneltä?"
+            }
+          ],
+          "translation_uk": "Ми допомогли другові з переїздом.",
+          "why_uk": "Auttaa ketä?"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-30-povernennia",
+        "content_hash": "sha256:1084bc2eecc39c7a204308bcccffdca088b2d7f52a6c485e16f1238fb938bfb1"
+      }
+    },
+    {
+      "id": "again-rk-sekoitus-yhteiskunta",
+      "set_id": "rk-sekoitus-yhteiskunta",
+      "level": "B1+",
+      "title_uk": "Мішанка: дім, місто, суспільство",
+      "words": [
+        {
+          "verb_fi": "liittyä",
+          "governs_fi": "mihin?",
+          "lemma_fi": "ammattiliitto",
+          "meaning_uk": "профспілка",
+          "ask_uk": "форма, якої вимагає liittyä",
+          "prompt_fi": "Milloin liityit ___?",
+          "stem_fi": "ammattiliitto",
+          "ending_fi": "on",
+          "answer_fi": "ammattiliittoon",
+          "accepted_alternatives_fi": [],
+          "other_forms": [
+            {
+              "form_fi": "ammattiliitossa",
+              "case_uk": "missä?"
+            },
+            {
+              "form_fi": "ammattiliitosta",
+              "case_uk": "mistä?"
+            },
+            {
+              "form_fi": "ammattiliiton",
+              "case_uk": "форма на -n"
+            }
+          ],
+          "translation_uk": "Коли ти вступив (вступила) до профспілки?",
+          "why_uk": "Liittyä mihin?; tt лишається"
+        },
+        {
+          "verb_fi": "johtua",
+          "governs_fi": "mistä?",
+          "lemma_fi": "sumu",
+          "meaning_uk": "туман",
+          "ask_uk": "форма, якої вимагає johtua",
+          "prompt_fi": "Onnettomuus johtui ___.",
+          "stem_fi": "sumu",
+          "ending_fi": "sta",
+          "answer_fi": "sumusta",
+          "accepted_alternatives_fi": [],
+          "other_forms": [
+            {
+              "form_fi": "sumuun",
+              "case_uk": "mihin?"
+            },
+            {
+              "form_fi": "sumussa",
+              "case_uk": "missä?"
+            },
+            {
+              "form_fi": "sumua",
+              "case_uk": "партитив (mitä? ketä?)"
+            }
+          ],
+          "translation_uk": "Аварія сталася через туман.",
+          "why_uk": "Johtua mistä?"
+        },
+        {
+          "verb_fi": "huolehtia",
+          "governs_fi": "mistä?",
+          "lemma_fi": "terveys",
+          "meaning_uk": "здоров'я",
+          "ask_uk": "форма, якої вимагає huolehtia",
+          "prompt_fi": "Muista huolehtia myös ___!",
+          "stem_fi": "terveyde",
+          "ending_fi": "stä",
+          "answer_fi": "terveydestä",
+          "accepted_alternatives_fi": [
+            "terveydestäsi"
+          ],
+          "other_forms": [
+            {
+              "form_fi": "terveyteen",
+              "case_uk": "mihin?"
+            },
+            {
+              "form_fi": "terveyttä",
+              "case_uk": "партитив (mitä? ketä?)"
+            },
+            {
+              "form_fi": "terveyden",
+              "case_uk": "форма на -n"
+            }
+          ],
+          "translation_uk": "Не забувай дбати й про здоров'я!",
+          "why_uk": "Huolehtia mistä?; -ys → -yde-"
+        },
+        {
+          "verb_fi": "vaikuttaa",
+          "governs_fi": "mihin?",
+          "lemma_fi": "sato",
+          "meaning_uk": "урожай",
+          "ask_uk": "форма, якої вимагає vaikuttaa",
+          "prompt_fi": "Kylmä kevät vaikuttaa ___.",
+          "stem_fi": "sato",
+          "ending_fi": "on",
+          "answer_fi": "satoon",
+          "accepted_alternatives_fi": [
+            "satoihin"
+          ],
+          "other_forms": [
+            {
+              "form_fi": "satoa",
+              "case_uk": "партитив (mitä? ketä?)"
+            },
+            {
+              "form_fi": "sadossa",
+              "case_uk": "missä?"
+            },
+            {
+              "form_fi": "sadosta",
+              "case_uk": "mistä?"
+            }
+          ],
+          "translation_uk": "Холодна весна впливає на врожай.",
+          "why_uk": "Vaikuttaa mihin?; t лишається"
+        },
+        {
+          "verb_fi": "ilmoittaa",
+          "governs_fi": "kenelle?",
+          "lemma_fi": "vartija",
+          "meaning_uk": "охоронець",
+          "ask_uk": "форма, якої вимагає ilmoittaa",
+          "prompt_fi": "Ilmoititko varkaudesta ___?",
+          "stem_fi": "vartija",
+          "ending_fi": "lle",
+          "answer_fi": "vartijalle",
+          "accepted_alternatives_fi": [
+            "vartijoille"
+          ],
+          "other_forms": [
+            {
+              "form_fi": "vartijaa",
+              "case_uk": "партитив (mitä? ketä?)"
+            },
+            {
+              "form_fi": "vartijan",
+              "case_uk": "форма на -n"
+            },
+            {
+              "form_fi": "vartijalta",
+              "case_uk": "keneltä?"
+            }
+          ],
+          "translation_uk": "Ти повідомив (повідомила) охоронця про крадіжку?",
+          "why_uk": "Ilmoittaa kenelle?"
+        },
+        {
+          "verb_fi": "syyttää",
+          "governs_fi": "ketä?",
+          "lemma_fi": "ministeri",
+          "meaning_uk": "міністр",
+          "ask_uk": "форма, якої вимагає syyttää",
+          "prompt_fi": "Kaikki syyttivät ___ virheestä.",
+          "stem_fi": "ministeri",
+          "ending_fi": "ä",
+          "answer_fi": "ministeriä",
+          "accepted_alternatives_fi": [
+            "ministereitä",
+            "ministerejä"
+          ],
+          "other_forms": [
+            {
+              "form_fi": "ministerin",
+              "case_uk": "форма на -n"
+            },
+            {
+              "form_fi": "ministerille",
+              "case_uk": "kenelle?"
+            },
+            {
+              "form_fi": "ministeriltä",
+              "case_uk": "keneltä?"
+            }
+          ],
+          "translation_uk": "Усі звинувачували міністра в помилці.",
+          "why_uk": "Syyttää ketä?"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-30-povernennia",
+        "content_hash": "sha256:107b774c3be5d0fd2f2bec601711b32d39dc7ce6a9a849b8cde790b4e7123e4c"
+      }
+    },
+    {
+      "id": "again-ob-kielto",
+      "set_id": "ob-kielto",
+      "level": "A2.2",
+      "title_uk": "Зроблено чи ні: яка форма додатка?",
+      "words": [
+        {
+          "lemma_fi": "takki",
+          "meaning_uk": "куртка, пальто",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Veljeni osti ___ alennuksesta.",
+          "stem_fi": "taki",
+          "ending_fi": "n",
+          "answer_fi": "takin",
+          "accepted_alternatives_fi": [
+            "takkinsa"
+          ],
+          "reason": "whole",
+          "decided_by": {
+            "uk": "купив"
+          },
+          "other_forms": [
+            {
+              "form_fi": "takkia",
+              "case_uk": "партитив"
+            },
+            {
+              "form_fi": "takit",
+              "case_uk": "множина на -t"
+            },
+            {
+              "form_fi": "takkiin",
+              "case_uk": "mihin?"
+            }
+          ],
+          "translation_uk": "Мій брат купив куртку на розпродажі.",
+          "why_uk": "справу зроблено → -n; kk → k"
+        },
+        {
+          "lemma_fi": "televisio",
+          "meaning_uk": "телевізор",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Älä sammuta ___, haluan katsoa uutiset.",
+          "stem_fi": "televisio",
+          "ending_fi": "ta",
+          "answer_fi": "televisiota",
+          "accepted_alternatives_fi": [],
+          "reason": "negation",
+          "decided_by": {
+            "fi": "Älä"
+          },
+          "other_forms": [
+            {
+              "form_fi": "television",
+              "case_uk": "форма на -n"
+            },
+            {
+              "form_fi": "televisiot",
+              "case_uk": "множина на -t"
+            },
+            {
+              "form_fi": "televisiossa",
+              "case_uk": "missä?"
+            }
+          ],
+          "translation_uk": "Не вимикай телевізора, я хочу подивитися новини.",
+          "why_uk": "заперечення älä → партитив"
+        },
+        {
+          "lemma_fi": "ovikello",
+          "meaning_uk": "дверний дзвінок",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Emme kuulleet ___, koska musiikki soi.",
+          "stem_fi": "ovikello",
+          "ending_fi": "a",
+          "answer_fi": "ovikelloa",
+          "accepted_alternatives_fi": [],
+          "reason": "negation",
+          "decided_by": {
+            "fi": "Emme"
+          },
+          "other_forms": [
+            {
+              "form_fi": "ovikellon",
+              "case_uk": "форма на -n"
+            },
+            {
+              "form_fi": "ovikellot",
+              "case_uk": "множина на -t"
+            },
+            {
+              "form_fi": "ovikellossa",
+              "case_uk": "missä?"
+            }
+          ],
+          "translation_uk": "Ми не почули дзвінка у двері, бо грала музика.",
+          "why_uk": "заперечення emme → партитив"
+        },
+        {
+          "lemma_fi": "kännykkä",
+          "meaning_uk": "мобільний телефон",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Poika löysi ___ bussista.",
+          "stem_fi": "kännykä",
+          "ending_fi": "n",
+          "answer_fi": "kännykän",
+          "accepted_alternatives_fi": [
+            "kännykkänsä",
+            "kännykkäni"
+          ],
+          "reason": "whole",
+          "decided_by": {
+            "uk": "знайшов"
+          },
+          "other_forms": [
+            {
+              "form_fi": "kännykkää",
+              "case_uk": "партитив"
+            },
+            {
+              "form_fi": "kännykät",
+              "case_uk": "множина на -t"
+            },
+            {
+              "form_fi": "kännykässä",
+              "case_uk": "missä?"
+            }
+          ],
+          "translation_uk": "Хлопчик знайшов в автобусі мобільний телефон.",
+          "why_uk": "справу зроблено → -n; kk → k"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-30-povernennia",
+        "content_hash": "sha256:64c09b4847f9bd73bcba4db08d56219bf26020ad1f35bfb31f0dc65220377f66"
+      }
+    },
+    {
+      "id": "again-ob-paljonko",
+      "set_id": "ob-paljonko",
+      "level": "A2.2",
+      "title_uk": "Хліба чи весь хліб: скільки саме?",
+      "words": [
+        {
+          "lemma_fi": "piirakka",
+          "meaning_uk": "пиріг",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Onko joku syönyt koko ___?",
+          "stem_fi": "piiraka",
+          "ending_fi": "n",
+          "answer_fi": "piirakan",
+          "accepted_alternatives_fi": [],
+          "reason": "whole",
+          "decided_by": {
+            "fi": "koko"
+          },
+          "other_forms": [
+            {
+              "form_fi": "piirakkaa",
+              "case_uk": "партитив"
+            },
+            {
+              "form_fi": "piirakat",
+              "case_uk": "множина на -t"
+            },
+            {
+              "form_fi": "piirakassa",
+              "case_uk": "missä?"
+            }
+          ],
+          "translation_uk": "Хтось з'їв увесь пиріг?",
+          "why_uk": "koko – усе до кінця → -n; kk → k"
+        },
+        {
+          "lemma_fi": "kerma",
+          "meaning_uk": "вершки",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Voisitko laittaa kastikkeeseen ___?",
+          "stem_fi": "kerma",
+          "ending_fi": "a",
+          "answer_fi": "kermaa",
+          "accepted_alternatives_fi": [],
+          "reason": "quantity",
+          "decided_by": {
+            "uk": "вершків"
+          },
+          "other_forms": [
+            {
+              "form_fi": "kerman",
+              "case_uk": "форма на -n"
+            },
+            {
+              "form_fi": "kermat",
+              "case_uk": "множина на -t"
+            },
+            {
+              "form_fi": "kermassa",
+              "case_uk": "missä?"
+            }
+          ],
+          "translation_uk": "Можеш додати в соус вершків?",
+          "why_uk": "якась кількість → партитив"
+        },
+        {
+          "lemma_fi": "riisi",
+          "meaning_uk": "рис",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Saanko vielä ___?",
+          "stem_fi": "riisi",
+          "ending_fi": "ä",
+          "answer_fi": "riisiä",
+          "accepted_alternatives_fi": [],
+          "reason": "quantity",
+          "decided_by": {
+            "uk": "рису"
+          },
+          "other_forms": [
+            {
+              "form_fi": "riisin",
+              "case_uk": "форма на -n"
+            },
+            {
+              "form_fi": "riisit",
+              "case_uk": "множина на -t"
+            },
+            {
+              "form_fi": "riisissä",
+              "case_uk": "missä?"
+            }
+          ],
+          "translation_uk": "Можна мені ще рису?",
+          "why_uk": "якась кількість → партитив"
+        },
+        {
+          "lemma_fi": "sarja",
+          "meaning_uk": "серіал",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Katsoimme koko ___ viikonloppuna.",
+          "stem_fi": "sarja",
+          "ending_fi": "n",
+          "answer_fi": "sarjan",
+          "accepted_alternatives_fi": [],
+          "reason": "whole",
+          "decided_by": {
+            "fi": "koko"
+          },
+          "other_forms": [
+            {
+              "form_fi": "sarjaa",
+              "case_uk": "партитив"
+            },
+            {
+              "form_fi": "sarjat",
+              "case_uk": "множина на -t"
+            },
+            {
+              "form_fi": "sarjassa",
+              "case_uk": "missä?"
+            }
+          ],
+          "translation_uk": "За вихідні ми подивилися весь серіал.",
+          "why_uk": "koko – усе до кінця → -n"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-30-povernennia",
+        "content_hash": "sha256:ed3509f0bbbee2cf04e7ff135aff160e4230ced732cbd7d37a5581c43758fa54"
+      }
+    },
+    {
+      "id": "again-ob-kesken",
+      "set_id": "ob-kesken",
+      "level": "B1",
+      "title_uk": "Робити чи зробити: що каже додаток?",
+      "words": [
+        {
+          "lemma_fi": "keittiö",
+          "meaning_uk": "кухня",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Remontoimme parhaillaan ___.",
+          "stem_fi": "keittiö",
+          "ending_fi": "tä",
+          "answer_fi": "keittiötä",
+          "accepted_alternatives_fi": [
+            "keittiötämme"
+          ],
+          "reason": "ongoing",
+          "decided_by": {
+            "fi": "parhaillaan"
+          },
+          "other_forms": [
+            {
+              "form_fi": "keittiön",
+              "case_uk": "форма на -n"
+            },
+            {
+              "form_fi": "keittiöt",
+              "case_uk": "множина на -t"
+            },
+            {
+              "form_fi": "keittiöön",
+              "case_uk": "mihin?"
+            }
+          ],
+          "translation_uk": "Ми саме ремонтуємо кухню.",
+          "why_uk": "parhaillaan – дія триває → партитив"
+        },
+        {
+          "lemma_fi": "aamiainen",
+          "meaning_uk": "сніданок",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Söimme ___ viidessä minuutissa.",
+          "stem_fi": "aamiaise",
+          "ending_fi": "n",
+          "answer_fi": "aamiaisen",
+          "accepted_alternatives_fi": [
+            "aamiaisemme"
+          ],
+          "reason": "whole",
+          "decided_by": {
+            "fi": "viidessä minuutissa"
+          },
+          "other_forms": [
+            {
+              "form_fi": "aamiaista",
+              "case_uk": "партитив"
+            },
+            {
+              "form_fi": "aamiaiset",
+              "case_uk": "множина на -t"
+            },
+            {
+              "form_fi": "aamiaisella",
+              "case_uk": "millä?"
+            }
+          ],
+          "translation_uk": "Ми з'їли сніданок за п'ять хвилин.",
+          "why_uk": "за п'ять хвилин – отже, до кінця → -n; -nen → -se-"
+        },
+        {
+          "lemma_fi": "silta",
+          "meaning_uk": "міст",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Kaupunki korjaa ___ jo toista vuotta.",
+          "stem_fi": "silta",
+          "ending_fi": "a",
+          "answer_fi": "siltaa",
+          "accepted_alternatives_fi": [
+            "siltoja"
+          ],
+          "reason": "ongoing",
+          "decided_by": {
+            "fi": "jo toista vuotta"
+          },
+          "other_forms": [
+            {
+              "form_fi": "sillan",
+              "case_uk": "форма на -n"
+            },
+            {
+              "form_fi": "sillat",
+              "case_uk": "множина на -t"
+            },
+            {
+              "form_fi": "sillassa",
+              "case_uk": "missä?"
+            }
+          ],
+          "translation_uk": "Місто ремонтує міст уже другий рік.",
+          "why_uk": "дія триває → партитив"
+        },
+        {
+          "lemma_fi": "hylly",
+          "meaning_uk": "полиця, стелаж",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Saimme lopulta ___ koottua.",
+          "stem_fi": "hylly",
+          "ending_fi": "n",
+          "answer_fi": "hyllyn",
+          "accepted_alternatives_fi": [
+            "hyllymme"
+          ],
+          "reason": "whole",
+          "decided_by": {
+            "uk": "вдалося зібрати"
+          },
+          "other_forms": [
+            {
+              "form_fi": "hyllyä",
+              "case_uk": "партитив"
+            },
+            {
+              "form_fi": "hyllyt",
+              "case_uk": "множина на -t"
+            },
+            {
+              "form_fi": "hyllyssä",
+              "case_uk": "missä?"
+            }
+          ],
+          "translation_uk": "Нам нарешті вдалося зібрати стелаж.",
+          "why_uk": "saimme koottua – до кінця → -n"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-30-povernennia",
+        "content_hash": "sha256:bfc495219881c6aece3c1cb4b0a5ba78e527422b907208cdcc1da8ab53bf7404"
+      }
+    },
+    {
+      "id": "again-ob-kasky",
+      "set_id": "ob-kasky",
+      "level": "B1",
+      "title_uk": "Прохання, обов'язок, «роблять»: яка форма додатка?",
+      "words": [
+        {
+          "lemma_fi": "tietokone",
+          "meaning_uk": "комп'ютер",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Sammuta ___ ja tule syömään!",
+          "stem_fi": "tietokone",
+          "ending_fi": "",
+          "answer_fi": "tietokone",
+          "accepted_alternatives_fi": [
+            "tietokoneesi"
+          ],
+          "reason": "no_n",
+          "decided_by": {
+            "fi": "Sammuta"
+          },
+          "other_forms": [
+            {
+              "form_fi": "tietokoneen",
+              "case_uk": "форма на -n"
+            },
+            {
+              "form_fi": "tietokonetta",
+              "case_uk": "партитив"
+            },
+            {
+              "form_fi": "tietokoneet",
+              "case_uk": "множина на -t"
+            }
+          ],
+          "translation_uk": "Вимкни комп'ютер і йди їсти!",
+          "why_uk": "пряме прохання, весь предмет → словникова форма"
+        },
+        {
+          "lemma_fi": "lattia",
+          "meaning_uk": "підлога",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Teidän ei tarvitse pestä ___.",
+          "stem_fi": "lattia",
+          "ending_fi": "a",
+          "answer_fi": "lattiaa",
+          "accepted_alternatives_fi": [
+            "lattioita"
+          ],
+          "reason": "negation",
+          "decided_by": {
+            "fi": "ei tarvitse"
+          },
+          "other_forms": [
+            {
+              "form_fi": "lattian",
+              "case_uk": "форма на -n"
+            },
+            {
+              "form_fi": "lattia",
+              "case_uk": "словникова форма"
+            },
+            {
+              "form_fi": "lattiat",
+              "case_uk": "множина на -t"
+            }
+          ],
+          "translation_uk": "Вам не треба мити підлогу.",
+          "why_uk": "заперечення → партитив"
+        },
+        {
+          "lemma_fi": "varaus",
+          "meaning_uk": "бронювання",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Minun on pakko perua ___.",
+          "stem_fi": "varaus",
+          "ending_fi": "",
+          "answer_fi": "varaus",
+          "accepted_alternatives_fi": [
+            "varaukseni"
+          ],
+          "reason": "no_n",
+          "decided_by": {
+            "fi": "on pakko"
+          },
+          "other_forms": [
+            {
+              "form_fi": "varauksen",
+              "case_uk": "форма на -n"
+            },
+            {
+              "form_fi": "varausta",
+              "case_uk": "партитив"
+            },
+            {
+              "form_fi": "varaukset",
+              "case_uk": "множина на -t"
+            }
+          ],
+          "translation_uk": "Мені доведеться скасувати бронювання.",
+          "why_uk": "on pakko, весь предмет → словникова форма"
+        },
+        {
+          "lemma_fi": "sokeri",
+          "meaning_uk": "цукор",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Lisää taikinaan vielä ___!",
+          "stem_fi": "sokeri",
+          "ending_fi": "a",
+          "answer_fi": "sokeria",
+          "accepted_alternatives_fi": [],
+          "reason": "quantity",
+          "decided_by": {
+            "uk": "цукру"
+          },
+          "other_forms": [
+            {
+              "form_fi": "sokerin",
+              "case_uk": "форма на -n"
+            },
+            {
+              "form_fi": "sokeri",
+              "case_uk": "словникова форма"
+            },
+            {
+              "form_fi": "sokerit",
+              "case_uk": "множина на -t"
+            }
+          ],
+          "translation_uk": "Додай у тісто ще цукру!",
+          "why_uk": "прохання, але якась кількість → партитив"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-30-povernennia",
+        "content_hash": "sha256:1cac0a2d3a61a55f8f00a78beaa0cda6e5b683a7fe06026bfc7204147e0543d8"
+      }
+    },
+    {
+      "id": "again-ob-monikko",
+      "set_id": "ob-monikko",
+      "level": "B1",
+      "title_uk": "Яблук чи всі вікна: коли предметів багато",
+      "words": [
+        {
+          "lemma_fi": "lettu",
+          "meaning_uk": "млинець",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Paistoimme lapsille ___.",
+          "stem_fi": "lettuj",
+          "ending_fi": "a",
+          "answer_fi": "lettuja",
+          "accepted_alternatives_fi": [],
+          "reason": "quantity",
+          "decided_by": {
+            "uk": "млинців"
+          },
+          "other_forms": [
+            {
+              "form_fi": "letut",
+              "case_uk": "множина на -t"
+            },
+            {
+              "form_fi": "letun",
+              "case_uk": "форма однини на -n"
+            },
+            {
+              "form_fi": "letuissa",
+              "case_uk": "missä?"
+            }
+          ],
+          "translation_uk": "Ми насмажили дітям млинців.",
+          "why_uk": "якась кількість → партитив множини"
+        },
+        {
+          "lemma_fi": "lasku",
+          "meaning_uk": "рахунок",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Maksamme aina kaikki ___ ajoissa.",
+          "stem_fi": "lasku",
+          "ending_fi": "t",
+          "answer_fi": "laskut",
+          "accepted_alternatives_fi": [
+            "laskumme"
+          ],
+          "reason": "whole_plural",
+          "decided_by": {
+            "fi": "kaikki"
+          },
+          "other_forms": [
+            {
+              "form_fi": "laskuja",
+              "case_uk": "партитив множини"
+            },
+            {
+              "form_fi": "laskun",
+              "case_uk": "форма однини на -n"
+            },
+            {
+              "form_fi": "laskua",
+              "case_uk": "партитив однини"
+            }
+          ],
+          "translation_uk": "Ми завжди вчасно оплачуємо всі рахунки.",
+          "why_uk": "kaikki – усе → -t"
+        },
+        {
+          "lemma_fi": "naapuri",
+          "meaning_uk": "сусід",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Emme vielä tunne ___.",
+          "stem_fi": "naapurei",
+          "ending_fi": "ta",
+          "answer_fi": "naapureita",
+          "accepted_alternatives_fi": [
+            "naapureja",
+            "naapureitamme",
+            "naapurejamme"
+          ],
+          "reason": "negation",
+          "decided_by": {
+            "fi": "Emme"
+          },
+          "other_forms": [
+            {
+              "form_fi": "naapurit",
+              "case_uk": "множина на -t"
+            },
+            {
+              "form_fi": "naapurin",
+              "case_uk": "форма однини на -n"
+            },
+            {
+              "form_fi": "naapuria",
+              "case_uk": "партитив однини"
+            }
+          ],
+          "translation_uk": "Ми ще не знаємо сусідів.",
+          "why_uk": "заперечення → партитив множини"
+        },
+        {
+          "lemma_fi": "lelu",
+          "meaning_uk": "іграшка",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Lapset keräsivät kaikki ___ lattialta.",
+          "stem_fi": "lelu",
+          "ending_fi": "t",
+          "answer_fi": "lelut",
+          "accepted_alternatives_fi": [
+            "lelunsa"
+          ],
+          "reason": "whole_plural",
+          "decided_by": {
+            "fi": "kaikki"
+          },
+          "other_forms": [
+            {
+              "form_fi": "leluja",
+              "case_uk": "партитив множини"
+            },
+            {
+              "form_fi": "lelun",
+              "case_uk": "форма однини на -n"
+            },
+            {
+              "form_fi": "lelua",
+              "case_uk": "партитив однини"
+            }
+          ],
+          "translation_uk": "Діти зібрали з підлоги всі іграшки.",
+          "why_uk": "kaikki – усе → -t"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-30-povernennia",
+        "content_hash": "sha256:c49ed2a1a077b87b9deb1e93ea08e5d786c002b89a5cf3104ea8260d6be7917d"
+      }
+    },
+    {
+      "id": "again-ob-kaksi-muotoa",
+      "set_id": "ob-kaksi-muotoa",
+      "level": "B1",
+      "title_uk": "Одне речення, дві форми: що ти хочеш сказати?",
+      "words": [
+        {
+          "lemma_fi": "aita",
+          "meaning_uk": "паркан",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Maalasimme kesällä ___.",
+          "stem_fi": "aida",
+          "ending_fi": "n",
+          "answer_fi": "aidan",
+          "accepted_alternatives_fi": [
+            "aitamme"
+          ],
+          "reason": "whole",
+          "decided_by": {
+            "uk": "пофарбували"
+          },
+          "other_forms": [
+            {
+              "form_fi": "aitaa",
+              "case_uk": "партитив"
+            },
+            {
+              "form_fi": "aidat",
+              "case_uk": "множина на -t"
+            },
+            {
+              "form_fi": "aidassa",
+              "case_uk": "missä?"
+            }
+          ],
+          "translation_uk": "Улітку ми пофарбували паркан.",
+          "why_uk": "пофарбували – до кінця → -n; t → d"
+        },
+        {
+          "lemma_fi": "jäätelö",
+          "meaning_uk": "морозиво",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Poika söi rannalla ___.",
+          "stem_fi": "jäätelö",
+          "ending_fi": "ä",
+          "answer_fi": "jäätelöä",
+          "accepted_alternatives_fi": [
+            "jäätelöään",
+            "jäätelöänsä"
+          ],
+          "reason": "quantity",
+          "decided_by": {
+            "uk": "їв морозиво"
+          },
+          "other_forms": [
+            {
+              "form_fi": "jäätelön",
+              "case_uk": "форма на -n"
+            },
+            {
+              "form_fi": "jäätelössä",
+              "case_uk": "missä?"
+            },
+            {
+              "form_fi": "jäätelöön",
+              "case_uk": "mihin?"
+            }
+          ],
+          "translation_uk": "На пляжі хлопчик їв морозиво.",
+          "why_uk": "їв, а чи все, не сказано → партитив"
+        },
+        {
+          "lemma_fi": "aita",
+          "meaning_uk": "паркан",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Maalasimme kesällä ___.",
+          "stem_fi": "aita",
+          "ending_fi": "a",
+          "answer_fi": "aitaa",
+          "accepted_alternatives_fi": [
+            "aitaamme"
+          ],
+          "reason": "ongoing",
+          "decided_by": {
+            "uk": "фарбували"
+          },
+          "other_forms": [
+            {
+              "form_fi": "aidan",
+              "case_uk": "форма на -n"
+            },
+            {
+              "form_fi": "aidat",
+              "case_uk": "множина на -t"
+            },
+            {
+              "form_fi": "aidassa",
+              "case_uk": "missä?"
+            }
+          ],
+          "translation_uk": "Улітку ми фарбували паркан.",
+          "why_uk": "фарбували, а чи до кінця, не сказано → партитив"
+        },
+        {
+          "lemma_fi": "jäätelö",
+          "meaning_uk": "морозиво",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Poika söi rannalla ___.",
+          "stem_fi": "jäätelö",
+          "ending_fi": "n",
+          "answer_fi": "jäätelön",
+          "accepted_alternatives_fi": [
+            "jäätelönsä"
+          ],
+          "reason": "whole",
+          "decided_by": {
+            "uk": "з'їв усе морозиво"
+          },
+          "other_forms": [
+            {
+              "form_fi": "jäätelöä",
+              "case_uk": "партитив"
+            },
+            {
+              "form_fi": "jäätelössä",
+              "case_uk": "missä?"
+            },
+            {
+              "form_fi": "jäätelöön",
+              "case_uk": "mihin?"
+            }
+          ],
+          "translation_uk": "На пляжі хлопчик з'їв усе морозиво.",
+          "why_uk": "з'їв усе → -n"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-30-povernennia",
+        "content_hash": "sha256:761ad96771c73f2557eb2c748da1fe6d1020577b1e29bde1ab62ed0c76b731cd"
+      }
+    },
+    {
+      "id": "again-ob-sekoitus-koti",
+      "set_id": "ob-sekoitus-koti",
+      "level": "B1",
+      "title_uk": "Мішанка: дім і покупки",
+      "words": [
+        {
+          "lemma_fi": "salaatti",
+          "meaning_uk": "салат",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Otan vielä vähän ___.",
+          "stem_fi": "salaatti",
+          "ending_fi": "a",
+          "answer_fi": "salaattia",
+          "accepted_alternatives_fi": [],
+          "reason": "quantity",
+          "decided_by": {
+            "fi": "vähän"
+          },
+          "other_forms": [
+            {
+              "form_fi": "salaatin",
+              "case_uk": "форма на -n"
+            },
+            {
+              "form_fi": "salaatit",
+              "case_uk": "множина на -t"
+            },
+            {
+              "form_fi": "salaatissa",
+              "case_uk": "missä?"
+            }
+          ],
+          "translation_uk": "Я візьму ще трохи салату.",
+          "why_uk": "vähän – лише частина → партитив"
+        },
+        {
+          "lemma_fi": "asunto",
+          "meaning_uk": "квартира",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Maalasimme koko ___ valkoiseksi.",
+          "stem_fi": "asunno",
+          "ending_fi": "n",
+          "answer_fi": "asunnon",
+          "accepted_alternatives_fi": [
+            "asuntomme"
+          ],
+          "reason": "whole",
+          "decided_by": {
+            "fi": "koko"
+          },
+          "other_forms": [
+            {
+              "form_fi": "asuntoa",
+              "case_uk": "партитив"
+            },
+            {
+              "form_fi": "asunnot",
+              "case_uk": "множина на -t"
+            },
+            {
+              "form_fi": "asunnossa",
+              "case_uk": "missä?"
+            }
+          ],
+          "translation_uk": "Ми пофарбували всю квартиру в білий колір.",
+          "why_uk": "koko – усе до кінця → -n; nt → nn"
+        },
+        {
+          "lemma_fi": "katto",
+          "meaning_uk": "дах",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Meidän pitää korjata ___ ennen talvea.",
+          "stem_fi": "katto",
+          "ending_fi": "",
+          "answer_fi": "katto",
+          "accepted_alternatives_fi": [
+            "kattomme"
+          ],
+          "reason": "no_n",
+          "decided_by": {
+            "fi": "pitää"
+          },
+          "other_forms": [
+            {
+              "form_fi": "katon",
+              "case_uk": "форма на -n"
+            },
+            {
+              "form_fi": "kattoa",
+              "case_uk": "партитив"
+            },
+            {
+              "form_fi": "katot",
+              "case_uk": "множина на -t"
+            }
+          ],
+          "translation_uk": "Нам треба полагодити дах до зими.",
+          "why_uk": "pitää, весь предмет → словникова форма"
+        },
+        {
+          "lemma_fi": "villapaita",
+          "meaning_uk": "светр",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Älä pese ___ koneessa!",
+          "stem_fi": "villapaita",
+          "ending_fi": "a",
+          "answer_fi": "villapaitaa",
+          "accepted_alternatives_fi": [
+            "villapaitaasi",
+            "villapaitaani",
+            "villapaitoja"
+          ],
+          "reason": "negation",
+          "decided_by": {
+            "fi": "Älä"
+          },
+          "other_forms": [
+            {
+              "form_fi": "villapaidan",
+              "case_uk": "форма на -n"
+            },
+            {
+              "form_fi": "villapaita",
+              "case_uk": "словникова форма"
+            },
+            {
+              "form_fi": "villapaidat",
+              "case_uk": "множина на -t"
+            }
+          ],
+          "translation_uk": "Не пери светра в машинці!",
+          "why_uk": "заперечення älä → партитив"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-30-povernennia",
+        "content_hash": "sha256:29f870e8c11e326391a07f30ebc45926c54974a4a4977d2af1051ab127f96b9c"
+      }
+    },
+    {
+      "id": "again-ob-sekoitus-tyo",
+      "set_id": "ob-sekoitus-tyo",
+      "level": "B1+",
+      "title_uk": "Мішанка: робота й установи",
+      "words": [
+        {
+          "lemma_fi": "asiakirja",
+          "meaning_uk": "документ",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Tulostitko jo kaikki ___?",
+          "stem_fi": "asiakirja",
+          "ending_fi": "t",
+          "answer_fi": "asiakirjat",
+          "accepted_alternatives_fi": [
+            "asiakirjasi"
+          ],
+          "reason": "whole_plural",
+          "decided_by": {
+            "fi": "kaikki"
+          },
+          "other_forms": [
+            {
+              "form_fi": "asiakirjoja",
+              "case_uk": "партитив множини"
+            },
+            {
+              "form_fi": "asiakirjan",
+              "case_uk": "форма однини на -n"
+            },
+            {
+              "form_fi": "asiakirjaa",
+              "case_uk": "партитив однини"
+            }
+          ],
+          "translation_uk": "Ти вже роздрукував (роздрукувала) всі документи?",
+          "why_uk": "kaikki – усе → -t"
+        },
+        {
+          "lemma_fi": "valitus",
+          "meaning_uk": "скарга",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Emme voi käsitellä ___ ilman allekirjoitusta.",
+          "stem_fi": "valitus",
+          "ending_fi": "ta",
+          "answer_fi": "valitusta",
+          "accepted_alternatives_fi": [
+            "valitustanne",
+            "valitustasi",
+            "valituksia"
+          ],
+          "reason": "negation",
+          "decided_by": {
+            "fi": "Emme"
+          },
+          "other_forms": [
+            {
+              "form_fi": "valituksen",
+              "case_uk": "форма на -n"
+            },
+            {
+              "form_fi": "valitukset",
+              "case_uk": "множина на -t"
+            },
+            {
+              "form_fi": "valituksessa",
+              "case_uk": "missä?"
+            }
+          ],
+          "translation_uk": "Ми не можемо розглянути скаргу без підпису.",
+          "why_uk": "заперечення → партитив"
+        },
+        {
+          "lemma_fi": "tulostin",
+          "meaning_uk": "принтер",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Toimistoon hankittiin ___.",
+          "stem_fi": "tulostin",
+          "ending_fi": "",
+          "answer_fi": "tulostin",
+          "accepted_alternatives_fi": [],
+          "reason": "no_n",
+          "decided_by": {
+            "uk": "придбали"
+          },
+          "other_forms": [
+            {
+              "form_fi": "tulostimen",
+              "case_uk": "форма на -n"
+            },
+            {
+              "form_fi": "tulostinta",
+              "case_uk": "партитив"
+            },
+            {
+              "form_fi": "tulostimet",
+              "case_uk": "множина на -t"
+            }
+          ],
+          "translation_uk": "Для офісу придбали принтер.",
+          "why_uk": "пасив, весь предмет → словникова форма"
+        },
+        {
+          "lemma_fi": "lasku",
+          "meaning_uk": "рахунок",
+          "ask_uk": "форма, якої вимагає зміст речення",
+          "prompt_fi": "Kirjanpitäjä tarkistaa parhaillaan ___.",
+          "stem_fi": "lasku",
+          "ending_fi": "a",
+          "answer_fi": "laskua",
+          "accepted_alternatives_fi": [
+            "laskuja",
+            "laskuasi",
+            "laskuanne",
+            "laskuamme"
+          ],
+          "reason": "ongoing",
+          "decided_by": {
+            "fi": "parhaillaan"
+          },
+          "other_forms": [
+            {
+              "form_fi": "laskun",
+              "case_uk": "форма на -n"
+            },
+            {
+              "form_fi": "laskut",
+              "case_uk": "множина на -t"
+            },
+            {
+              "form_fi": "laskussa",
+              "case_uk": "missä?"
+            }
+          ],
+          "translation_uk": "Бухгалтерка саме перевіряє рахунок.",
+          "why_uk": "parhaillaan – дія триває → партитив"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-30-povernennia",
+        "content_hash": "sha256:7e61595b7a4defbedef475d508d12938e0b668cddb449ca2e701f2a8f3256d89"
+      }
+    },
+    {
+      "id": "again-pa-unohtaa",
+      "set_id": "pa-unohtaa",
+      "level": "A2.2",
+      "title_uk": "Забути в автобусі: bussissa чи bussiin?",
+      "words": [
+        {
+          "lemma_fi": "pukuhuone",
+          "meaning_uk": "роздягальня",
+          "ask_uk": "форма місця для цього речення",
+          "prompt_fi": "Pyyhkeeni jäi ___.",
+          "stem_fi": "pukuhuonee",
+          "ending_fi": "seen",
+          "answer_fi": "pukuhuoneeseen",
+          "accepted_alternatives_fi": [],
+          "verb_fi": "jäädä",
+          "relation": "into",
+          "series": "inner",
+          "other_forms": [
+            {
+              "form_fi": "pukuhuoneessa",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "inner"
+            },
+            {
+              "form_fi": "pukuhuoneesta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "inner"
+            },
+            {
+              "form_fi": "pukuhuoneella",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "outer"
+            },
+            {
+              "form_fi": "pukuhuoneelta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "outer"
+            },
+            {
+              "form_fi": "pukuhuoneelle",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "outer"
+            }
+          ],
+          "translation_uk": "Мій рушник залишився в роздягальні.",
+          "why_uk": "jäädä питає mihin?, а українською «залишитися де?»"
+        },
+        {
+          "lemma_fi": "puisto",
+          "meaning_uk": "парк",
+          "ask_uk": "форма місця для цього речення",
+          "prompt_fi": "Syömme jäätelöä ___.",
+          "stem_fi": "puisto",
+          "ending_fi": "ssa",
+          "answer_fi": "puistossa",
+          "accepted_alternatives_fi": [],
+          "verb_fi": "syödä",
+          "relation": "in",
+          "series": "inner",
+          "other_forms": [
+            {
+              "form_fi": "puistosta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "inner"
+            },
+            {
+              "form_fi": "puistolla",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "outer"
+            },
+            {
+              "form_fi": "puistolta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "outer"
+            },
+            {
+              "form_fi": "puistolle",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "outer"
+            },
+            {
+              "form_fi": "puistoon",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "inner"
+            }
+          ],
+          "translation_uk": "Ми їмо морозиво в парку.",
+          "why_uk": "syödä missä?: просто щось роблять на місці"
+        },
+        {
+          "lemma_fi": "leikkikenttä",
+          "meaning_uk": "дитячий майданчик",
+          "ask_uk": "форма місця для цього речення",
+          "prompt_fi": "Lapsi unohti pallon ___.",
+          "stem_fi": "leikkikentä",
+          "ending_fi": "lle",
+          "answer_fi": "leikkikentälle",
+          "accepted_alternatives_fi": [],
+          "verb_fi": "unohtaa",
+          "relation": "into",
+          "series": "outer",
+          "other_forms": [
+            {
+              "form_fi": "leikkikentässä",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "inner"
+            },
+            {
+              "form_fi": "leikkikentästä",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "inner"
+            },
+            {
+              "form_fi": "leikkikentällä",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "outer"
+            },
+            {
+              "form_fi": "leikkikentältä",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "outer"
+            },
+            {
+              "form_fi": "leikkikenttään",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "inner"
+            }
+          ],
+          "translation_uk": "Дитина забула м'яч на дитячому майданчику.",
+          "why_uk": "unohtaa питає «куди?»; майданчик – відкрите місце, тому -lle; tt → t"
+        },
+        {
+          "lemma_fi": "parkkipaikka",
+          "meaning_uk": "парковка",
+          "ask_uk": "форма місця для цього речення",
+          "prompt_fi": "Tapaamme ___ kello kolme.",
+          "stem_fi": "parkkipaika",
+          "ending_fi": "lla",
+          "answer_fi": "parkkipaikalla",
+          "accepted_alternatives_fi": [],
+          "verb_fi": "tavata",
+          "relation": "in",
+          "series": "outer",
+          "other_forms": [
+            {
+              "form_fi": "parkkipaikassa",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "inner"
+            },
+            {
+              "form_fi": "parkkipaikasta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "inner"
+            },
+            {
+              "form_fi": "parkkipaikalta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "outer"
+            },
+            {
+              "form_fi": "parkkipaikalle",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "outer"
+            },
+            {
+              "form_fi": "parkkipaikkaan",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "inner"
+            }
+          ],
+          "translation_uk": "Зустрінемося на парковці о третій.",
+          "why_uk": "tavata missä?; kk → k"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-30-povernennia",
+        "content_hash": "sha256:45223f9de9e475b5e2ef1439bcf269b088e364b444810240b6b41e31e7c8cab5"
+      }
+    },
+    {
+      "id": "again-pa-ostaa",
+      "set_id": "pa-ostaa",
+      "level": "A2.2",
+      "title_uk": "Купити в супермаркеті: marketissa чи marketista?",
+      "words": [
+        {
+          "lemma_fi": "satama",
+          "meaning_uk": "порт",
+          "ask_uk": "форма місця для цього речення",
+          "prompt_fi": "Vuokrasimme veneen ___.",
+          "stem_fi": "satama",
+          "ending_fi": "sta",
+          "answer_fi": "satamasta",
+          "accepted_alternatives_fi": [],
+          "verb_fi": "vuokrata",
+          "relation": "from",
+          "series": "inner",
+          "other_forms": [
+            {
+              "form_fi": "satamassa",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "inner"
+            },
+            {
+              "form_fi": "satamalla",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "outer"
+            },
+            {
+              "form_fi": "satamalta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "outer"
+            },
+            {
+              "form_fi": "satamalle",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "outer"
+            },
+            {
+              "form_fi": "satamaan",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "inner"
+            }
+          ],
+          "translation_uk": "Ми взяли напрокат човен у порту.",
+          "why_uk": "vuokrata питає mistä?, а українською «взяти напрокат де?»"
+        },
+        {
+          "lemma_fi": "metsä",
+          "meaning_uk": "ліс",
+          "ask_uk": "форма місця для цього речення",
+          "prompt_fi": "Lapset leikkivät usein ___.",
+          "stem_fi": "metsä",
+          "ending_fi": "ssä",
+          "answer_fi": "metsässä",
+          "accepted_alternatives_fi": [],
+          "verb_fi": "leikkiä",
+          "relation": "in",
+          "series": "inner",
+          "other_forms": [
+            {
+              "form_fi": "metsästä",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "inner"
+            },
+            {
+              "form_fi": "metsällä",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "outer"
+            },
+            {
+              "form_fi": "metsältä",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "outer"
+            },
+            {
+              "form_fi": "metsälle",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "outer"
+            },
+            {
+              "form_fi": "metsään",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "inner"
+            }
+          ],
+          "translation_uk": "Діти часто граються в лісі.",
+          "why_uk": "leikkiä missä?: діти там просто граються"
+        },
+        {
+          "lemma_fi": "keittokirja",
+          "meaning_uk": "кулінарна книга",
+          "ask_uk": "форма місця для цього речення",
+          "prompt_fi": "Löysimme reseptin ___.",
+          "stem_fi": "keittokirja",
+          "ending_fi": "sta",
+          "answer_fi": "keittokirjasta",
+          "accepted_alternatives_fi": [
+            "keittokirjastamme"
+          ],
+          "verb_fi": "löytää",
+          "relation": "from",
+          "series": "inner",
+          "other_forms": [
+            {
+              "form_fi": "keittokirjassa",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "inner"
+            },
+            {
+              "form_fi": "keittokirjalla",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "outer"
+            },
+            {
+              "form_fi": "keittokirjalta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "outer"
+            },
+            {
+              "form_fi": "keittokirjalle",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "outer"
+            },
+            {
+              "form_fi": "keittokirjaan",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "inner"
+            }
+          ],
+          "translation_uk": "Ми знайшли рецепт у кулінарній книзі.",
+          "why_uk": "löytää питає mistä?, а українською «знайти де?»"
+        },
+        {
+          "lemma_fi": "huoltoasema",
+          "meaning_uk": "заправка",
+          "ask_uk": "форма місця для цього речення",
+          "prompt_fi": "Ostimme kahvia ___.",
+          "stem_fi": "huoltoasema",
+          "ending_fi": "lta",
+          "answer_fi": "huoltoasemalta",
+          "accepted_alternatives_fi": [],
+          "verb_fi": "ostaa",
+          "relation": "from",
+          "series": "outer",
+          "other_forms": [
+            {
+              "form_fi": "huoltoasemassa",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "inner"
+            },
+            {
+              "form_fi": "huoltoasemasta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "inner"
+            },
+            {
+              "form_fi": "huoltoasemalla",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "outer"
+            },
+            {
+              "form_fi": "huoltoasemalle",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "outer"
+            },
+            {
+              "form_fi": "huoltoasemaan",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "inner"
+            }
+          ],
+          "translation_uk": "Ми купили кави на заправці.",
+          "why_uk": "ostaa питає «звідки?»; huoltoasema має форми -lla, -lta, -lle"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-30-povernennia",
+        "content_hash": "sha256:12c9c8daa988cddbbe37efe1fd3aa26ec883803b55a9860479a1758879d68b31"
+      }
+    },
+    {
+      "id": "again-pa-keittio",
+      "set_id": "pa-keittio",
+      "level": "A2.2–B1",
+      "title_uk": "На кухні, на вулиці: -ssa чи -lla?",
+      "words": [
+        {
+          "lemma_fi": "työhaastattelu",
+          "meaning_uk": "співбесіда",
+          "ask_uk": "форма місця для цього речення",
+          "prompt_fi": "Mistä puhuitte ___?",
+          "stem_fi": "työhaastattelu",
+          "ending_fi": "ssa",
+          "answer_fi": "työhaastattelussa",
+          "accepted_alternatives_fi": [
+            "työhaastattelussanne"
+          ],
+          "verb_fi": "puhua",
+          "relation": "in",
+          "series": "inner",
+          "other_forms": [
+            {
+              "form_fi": "työhaastattelusta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "inner"
+            },
+            {
+              "form_fi": "työhaastattelulla",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "outer"
+            },
+            {
+              "form_fi": "työhaastattelulta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "outer"
+            },
+            {
+              "form_fi": "työhaastattelulle",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "outer"
+            },
+            {
+              "form_fi": "työhaastatteluun",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "inner"
+            }
+          ],
+          "translation_uk": "Про що ви говорили на співбесіді?",
+          "why_uk": "puhua missä?; työhaastattelu має форми -ssa, -sta, -Vn, як і kokous"
+        },
+        {
+          "lemma_fi": "työmatka",
+          "meaning_uk": "відрядження",
+          "ask_uk": "форма місця для цього речення",
+          "prompt_fi": "Vaimoni on tällä viikolla ___.",
+          "stem_fi": "työmatka",
+          "ending_fi": "lla",
+          "answer_fi": "työmatkalla",
+          "accepted_alternatives_fi": [],
+          "verb_fi": "olla",
+          "relation": "in",
+          "series": "outer",
+          "other_forms": [
+            {
+              "form_fi": "työmatkassa",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "inner"
+            },
+            {
+              "form_fi": "työmatkasta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "inner"
+            },
+            {
+              "form_fi": "työmatkalta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "outer"
+            },
+            {
+              "form_fi": "työmatkalle",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "outer"
+            },
+            {
+              "form_fi": "työmatkaan",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "inner"
+            }
+          ],
+          "translation_uk": "Моя дружина цього тижня у відрядженні.",
+          "why_uk": "työmatka має форми -lla, -lta, -lle"
+        },
+        {
+          "lemma_fi": "leikkaus",
+          "meaning_uk": "операція",
+          "ask_uk": "форма місця для цього речення",
+          "prompt_fi": "Isä menee huomenna ___.",
+          "stem_fi": "leikkaukse",
+          "ending_fi": "en",
+          "answer_fi": "leikkaukseen",
+          "accepted_alternatives_fi": [],
+          "verb_fi": "mennä",
+          "relation": "into",
+          "series": "inner",
+          "other_forms": [
+            {
+              "form_fi": "leikkauksessa",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "inner"
+            },
+            {
+              "form_fi": "leikkauksesta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "inner"
+            },
+            {
+              "form_fi": "leikkauksella",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "outer"
+            },
+            {
+              "form_fi": "leikkaukselta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "outer"
+            },
+            {
+              "form_fi": "leikkaukselle",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "outer"
+            }
+          ],
+          "translation_uk": "Тато завтра йде на операцію.",
+          "why_uk": "mennä mihin?; leikkaus має форми -ssa, -sta, -Vn"
+        },
+        {
+          "lemma_fi": "mökki",
+          "meaning_uk": "літній будиночок",
+          "ask_uk": "форма місця для цього речення",
+          "prompt_fi": "Palaamme ___ sunnuntaina.",
+          "stem_fi": "möki",
+          "ending_fi": "ltä",
+          "answer_fi": "mökiltä",
+          "accepted_alternatives_fi": [
+            "mökiltämme"
+          ],
+          "verb_fi": "palata",
+          "relation": "from",
+          "series": "outer",
+          "other_forms": [
+            {
+              "form_fi": "mökissä",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "inner"
+            },
+            {
+              "form_fi": "mökistä",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "inner"
+            },
+            {
+              "form_fi": "mökillä",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "outer"
+            },
+            {
+              "form_fi": "mökille",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "outer"
+            },
+            {
+              "form_fi": "mökkiin",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "inner"
+            }
+          ],
+          "translation_uk": "У неділю ми повертаємося з літнього будиночка.",
+          "why_uk": "mökki має форми -lla, -lta, -lle; kk → k"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-30-povernennia",
+        "content_hash": "sha256:073dfa3720c03bccbc1767831272c7d64306560d37b8f89ca5522e1ef75af117"
+      }
+    },
+    {
+      "id": "again-pa-turku",
+      "set_id": "pa-turku",
+      "level": "B1",
+      "title_uk": "Turussa, але Tampereella",
+      "words": [
+        {
+          "lemma_fi": "Vaasa",
+          "meaning_uk": "Вааса",
+          "ask_uk": "форма місця для цього речення",
+          "prompt_fi": "Lähdemme huomenna ___.",
+          "stem_fi": "Vaasa",
+          "ending_fi": "an",
+          "answer_fi": "Vaasaan",
+          "accepted_alternatives_fi": [],
+          "verb_fi": "lähteä",
+          "relation": "into",
+          "series": "inner",
+          "other_forms": [
+            {
+              "form_fi": "Vaasassa",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "inner"
+            },
+            {
+              "form_fi": "Vaasasta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "inner"
+            },
+            {
+              "form_fi": "Vaasalla",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "outer"
+            },
+            {
+              "form_fi": "Vaasalta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "outer"
+            },
+            {
+              "form_fi": "Vaasalle",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "outer"
+            }
+          ],
+          "translation_uk": "Завтра ми їдемо до Вааси.",
+          "why_uk": "Vaasa – як більшість міст: -Vn"
+        },
+        {
+          "lemma_fi": "Nurmijärvi",
+          "meaning_uk": "Нурміярві",
+          "ask_uk": "форма місця для цього речення",
+          "prompt_fi": "Pääseekö täältä bussilla ___?",
+          "stem_fi": "Nurmijärve",
+          "ending_fi": "lle",
+          "answer_fi": "Nurmijärvelle",
+          "accepted_alternatives_fi": [],
+          "verb_fi": "päästä",
+          "relation": "into",
+          "series": "outer",
+          "other_forms": [
+            {
+              "form_fi": "Nurmijärvessä",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "inner"
+            },
+            {
+              "form_fi": "Nurmijärvestä",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "inner"
+            },
+            {
+              "form_fi": "Nurmijärvellä",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "outer"
+            },
+            {
+              "form_fi": "Nurmijärveltä",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "outer"
+            },
+            {
+              "form_fi": "Nurmijärveen",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "inner"
+            }
+          ],
+          "translation_uk": "Чи можна доїхати звідси автобусом до Нурміярві?",
+          "why_uk": "назви на -järvi здебільшого мають -lle"
+        },
+        {
+          "lemma_fi": "Puola",
+          "meaning_uk": "Польща",
+          "ask_uk": "форма місця для цього речення",
+          "prompt_fi": "Ystäväni on kotoisin ___.",
+          "stem_fi": "Puola",
+          "ending_fi": "sta",
+          "answer_fi": "Puolasta",
+          "accepted_alternatives_fi": [],
+          "verb_fi": "olla kotoisin",
+          "relation": "from",
+          "series": "inner",
+          "other_forms": [
+            {
+              "form_fi": "Puolassa",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "inner"
+            },
+            {
+              "form_fi": "Puolalla",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "outer"
+            },
+            {
+              "form_fi": "Puolalta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "outer"
+            },
+            {
+              "form_fi": "Puolalle",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "outer"
+            },
+            {
+              "form_fi": "Puolaan",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "inner"
+            }
+          ],
+          "translation_uk": "Мій друг родом із Польщі.",
+          "why_uk": "Puola – як більшість країн: -sta"
+        },
+        {
+          "lemma_fi": "Kalajoki",
+          "meaning_uk": "Калайокі",
+          "ask_uk": "форма місця для цього речення",
+          "prompt_fi": "Vietimme loman ___.",
+          "stem_fi": "Kalajoe",
+          "ending_fi": "lla",
+          "answer_fi": "Kalajoella",
+          "accepted_alternatives_fi": [],
+          "verb_fi": "viettää",
+          "relation": "in",
+          "series": "outer",
+          "other_forms": [
+            {
+              "form_fi": "Kalajoessa",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "inner"
+            },
+            {
+              "form_fi": "Kalajoesta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "inner"
+            },
+            {
+              "form_fi": "Kalajoelta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "outer"
+            },
+            {
+              "form_fi": "Kalajoelle",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "outer"
+            },
+            {
+              "form_fi": "Kalajokeen",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "inner"
+            }
+          ],
+          "translation_uk": "Ми провели відпустку в Калайокі.",
+          "why_uk": "назви міст на -joki здебільшого мають -lla; k зникає"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-30-povernennia",
+        "content_hash": "sha256:cb5be4be2463d4423116fb95bc3ad2c4e39b284b631c0fd5f35e4eae14c6a6b0"
+      }
+    },
+    {
+      "id": "again-pa-sekoitus-koti",
+      "set_id": "pa-sekoitus-koti",
+      "level": "B1",
+      "title_uk": "Мішанка: дім і двір",
+      "words": [
+        {
+          "lemma_fi": "katto",
+          "meaning_uk": "дах",
+          "ask_uk": "форма місця для цього речення",
+          "prompt_fi": "Linnut istuvat ___.",
+          "stem_fi": "kato",
+          "ending_fi": "lla",
+          "answer_fi": "katolla",
+          "accepted_alternatives_fi": [],
+          "verb_fi": "istua",
+          "relation": "in",
+          "series": "outer",
+          "other_forms": [
+            {
+              "form_fi": "katossa",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "inner"
+            },
+            {
+              "form_fi": "katosta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "inner"
+            },
+            {
+              "form_fi": "katolta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "outer"
+            },
+            {
+              "form_fi": "katolle",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "outer"
+            },
+            {
+              "form_fi": "kattoon",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "inner"
+            }
+          ],
+          "translation_uk": "Птахи сидять на даху.",
+          "why_uk": "istua missä?; дах – поверхня, тому -lla; tt → t"
+        },
+        {
+          "lemma_fi": "varasto",
+          "meaning_uk": "комора",
+          "ask_uk": "форма місця для цього речення",
+          "prompt_fi": "Jätimme sukset ___.",
+          "stem_fi": "varasto",
+          "ending_fi": "on",
+          "answer_fi": "varastoon",
+          "accepted_alternatives_fi": [
+            "varastoomme"
+          ],
+          "verb_fi": "jättää",
+          "relation": "into",
+          "series": "inner",
+          "other_forms": [
+            {
+              "form_fi": "varastossa",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "inner"
+            },
+            {
+              "form_fi": "varastosta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "inner"
+            },
+            {
+              "form_fi": "varastolla",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "outer"
+            },
+            {
+              "form_fi": "varastolta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "outer"
+            },
+            {
+              "form_fi": "varastolle",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "outer"
+            }
+          ],
+          "translation_uk": "Ми залишили лижі в коморі.",
+          "why_uk": "jättää питає mihin?, а українською «залишити де?»"
+        },
+        {
+          "lemma_fi": "pöytä",
+          "meaning_uk": "стіл",
+          "ask_uk": "форма місця для цього речення",
+          "prompt_fi": "Löysimme lapun ___.",
+          "stem_fi": "pöydä",
+          "ending_fi": "ltä",
+          "answer_fi": "pöydältä",
+          "accepted_alternatives_fi": [
+            "pöydältämme"
+          ],
+          "verb_fi": "löytää",
+          "relation": "from",
+          "series": "outer",
+          "other_forms": [
+            {
+              "form_fi": "pöydässä",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "inner"
+            },
+            {
+              "form_fi": "pöydästä",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "inner"
+            },
+            {
+              "form_fi": "pöydällä",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "outer"
+            },
+            {
+              "form_fi": "pöydälle",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "outer"
+            },
+            {
+              "form_fi": "pöytään",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "inner"
+            }
+          ],
+          "translation_uk": "Ми знайшли записку на столі.",
+          "why_uk": "löytää питає «звідки?»; стіл – поверхня, тому -ltä; t → d"
+        },
+        {
+          "lemma_fi": "rivitalo",
+          "meaning_uk": "рядний будинок, таунхаус",
+          "ask_uk": "форма місця для цього речення",
+          "prompt_fi": "Muutamme syksyllä ___.",
+          "stem_fi": "rivitalo",
+          "ending_fi": "on",
+          "answer_fi": "rivitaloon",
+          "accepted_alternatives_fi": [],
+          "verb_fi": "muuttaa",
+          "relation": "into",
+          "series": "inner",
+          "other_forms": [
+            {
+              "form_fi": "rivitalossa",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "inner"
+            },
+            {
+              "form_fi": "rivitalosta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "inner"
+            },
+            {
+              "form_fi": "rivitalolla",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "outer"
+            },
+            {
+              "form_fi": "rivitalolta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "outer"
+            },
+            {
+              "form_fi": "rivitalolle",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "outer"
+            }
+          ],
+          "translation_uk": "Восени ми переїжджаємо в таунхаус.",
+          "why_uk": "muuttaa питає mihin?; будинок – місце, у якому живуть: -Vn"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-30-povernennia",
+        "content_hash": "sha256:45d67dbf1588a14f3afbbbcfdd88fb004ba2aa8fbf4577766f6a83b0cf6f7895"
+      }
+    },
+    {
+      "id": "again-pa-sekoitus-asiat",
+      "set_id": "pa-sekoitus-asiat",
+      "level": "B1",
+      "title_uk": "Мішанка: справи в місті",
+      "words": [
+        {
+          "lemma_fi": "lähikauppa",
+          "meaning_uk": "магазин біля дому",
+          "ask_uk": "форма місця для цього речення",
+          "prompt_fi": "Haemme paketin ___.",
+          "stem_fi": "lähikaupa",
+          "ending_fi": "sta",
+          "answer_fi": "lähikaupasta",
+          "accepted_alternatives_fi": [
+            "lähikaupastamme"
+          ],
+          "verb_fi": "hakea",
+          "relation": "from",
+          "series": "inner",
+          "other_forms": [
+            {
+              "form_fi": "lähikaupassa",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "inner"
+            },
+            {
+              "form_fi": "lähikaupalla",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "outer"
+            },
+            {
+              "form_fi": "lähikaupalta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "outer"
+            },
+            {
+              "form_fi": "lähikaupalle",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "outer"
+            },
+            {
+              "form_fi": "lähikauppaan",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "inner"
+            }
+          ],
+          "translation_uk": "Ми заберемо посилку в магазині біля дому.",
+          "why_uk": "hakea питає mistä?, а українською можна «забрати де?»; pp → p"
+        },
+        {
+          "lemma_fi": "tiski",
+          "meaning_uk": "прилавок, стійка",
+          "ask_uk": "форма місця для цього речення",
+          "prompt_fi": "Joku unohti puhelimen ___.",
+          "stem_fi": "tiski",
+          "ending_fi": "lle",
+          "answer_fi": "tiskille",
+          "accepted_alternatives_fi": [],
+          "verb_fi": "unohtaa",
+          "relation": "into",
+          "series": "outer",
+          "other_forms": [
+            {
+              "form_fi": "tiskissä",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "inner"
+            },
+            {
+              "form_fi": "tiskistä",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "inner"
+            },
+            {
+              "form_fi": "tiskillä",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "outer"
+            },
+            {
+              "form_fi": "tiskiltä",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "outer"
+            },
+            {
+              "form_fi": "tiskiin",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "inner"
+            }
+          ],
+          "translation_uk": "Хтось забув телефон на прилавку.",
+          "why_uk": "unohtaa питає «куди?»; прилавок – поверхня, тому -lle"
+        },
+        {
+          "lemma_fi": "suurlähetystö",
+          "meaning_uk": "посольство",
+          "ask_uk": "форма місця для цього речення",
+          "prompt_fi": "Meidän pitää käydä ___.",
+          "stem_fi": "suurlähetystö",
+          "ending_fi": "ssä",
+          "answer_fi": "suurlähetystössä",
+          "accepted_alternatives_fi": [],
+          "verb_fi": "käydä",
+          "relation": "in",
+          "series": "inner",
+          "other_forms": [
+            {
+              "form_fi": "suurlähetystöstä",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "inner"
+            },
+            {
+              "form_fi": "suurlähetystöllä",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "outer"
+            },
+            {
+              "form_fi": "suurlähetystöltä",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "outer"
+            },
+            {
+              "form_fi": "suurlähetystölle",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "outer"
+            },
+            {
+              "form_fi": "suurlähetystöön",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "inner"
+            }
+          ],
+          "translation_uk": "Нам треба сходити до посольства.",
+          "why_uk": "käydä питає missä?, а українською «сходити куди?»"
+        },
+        {
+          "lemma_fi": "terveysasema",
+          "meaning_uk": "поліклініка",
+          "ask_uk": "форма місця для цього речення",
+          "prompt_fi": "Rokotukset annetaan ___.",
+          "stem_fi": "terveysasema",
+          "ending_fi": "lla",
+          "answer_fi": "terveysasemalla",
+          "accepted_alternatives_fi": [],
+          "verb_fi": "antaa",
+          "relation": "in",
+          "series": "outer",
+          "other_forms": [
+            {
+              "form_fi": "terveysasemassa",
+              "case_uk": "missä?",
+              "relation": "in",
+              "series": "inner"
+            },
+            {
+              "form_fi": "terveysasemasta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "inner"
+            },
+            {
+              "form_fi": "terveysasemalta",
+              "case_uk": "mistä?",
+              "relation": "from",
+              "series": "outer"
+            },
+            {
+              "form_fi": "terveysasemalle",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "outer"
+            },
+            {
+              "form_fi": "terveysasemaan",
+              "case_uk": "mihin?",
+              "relation": "into",
+              "series": "inner"
+            }
+          ],
+          "translation_uk": "Щеплення роблять у поліклініці.",
+          "why_uk": "antaa missä?; terveysasema має форми -lla, -lta, -lle, як і asema"
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-30-povernennia",
+        "content_hash": "sha256:781438cd8a9a28779bc5dde2e6da32f6f70eff319f67679eb28fbd9d41f4f326"
+      }
+    }
+  ]
+}

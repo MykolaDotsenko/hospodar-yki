@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
-import { checkWaits, KEYED_SKILLS, LEVEL_BANDS, levelMonths, localDate, plusLocalDays, PROGRESS_STRANDS, skillLook, sumDone, weeksDone, type LearnerState, type LevelBand, type ProgressStrand } from "@hospodar/domain";
+import { checksLook, checkWaits, HISTORY_LIMIT, KEYED_SKILLS, LEVEL_BANDS, levelMonths, localDate, plusLocalDays, PROGRESS_STRANDS, skillLook, sumDone, weeksDone, type LearnerState, type LevelBand, type ProgressStrand } from "@hospodar/domain";
 import type { CourseTaskInfo } from "../content/course.ts";
+import { diagnosticFinished } from "../content/diagnostic.ts";
 import { labelledTexts, nextOfLevel } from "../content/kindTexts.ts";
 import { baseLook, checkAhead, checkMinutes, doneBySkill, looksOf, noted } from "../content/progress.ts";
 import { readProgressLog, updateProgressLog } from "../storage/progressLog.ts";
@@ -20,11 +21,32 @@ export function Ladder({ level, next }: { level: LevelBand | null; next: LevelBa
 }
 
 /**
+ * What holds after a week without looking (spaced-retrieval, error-bottleneck-deliberate; COG-15): the seven-day checks,
+ * and what became of the misses that came back. First answers only, counted; never a level, a share or a forecast.
+ */
+function HeldAfterAWeek({ state }: { state: LearnerState }) {
+  const look = checksLook(state.attempts);
+  return (
+    <section aria-labelledby="held-title" data-testid="held">
+      <h2 id="held-title">Що тримається через тиждень</h2>
+      {look.checks === 0 && look.returns === 0
+        ? <p>Тут буде видно, що ти згадуєш без підказки через тиждень після вправи. Перевірка приходить сама через 7 днів.</p>
+        : <ul className="skill-lines">
+          {look.checks > 0 && <li data-testid="held-checks">Без помилок з першої спроби: <strong>{look.whole} з {countUk(look.checks, ["перевірки", "перевірок", "перевірок"])}</strong>.</li>}
+          {look.returns > 0 && <li data-testid="held-returns">Поверталося те, що не вийшло: {countUk(look.returns, ["раз", "рази", "разів"])}. Тоді вийшло без помилок: <strong>{look.recovered}</strong>.</li>}
+          {look.words.returned > 0 && <li data-testid="held-words">Слова й фрази, які поверталися: {look.words.returned}. Згадано з першої спроби: <strong>{look.words.recalled}</strong>.</li>}
+        </ul>}
+      {state.attempts.length >= HISTORY_LIMIT && <p className="muted">За останніми {HISTORY_LIMIT} вправами.</p>}
+    </section>
+  );
+}
+
+/**
  * «Мій прогрес», the first thing on the page (DEC-09; UX-05, UIO-08, IV-REQ-09, QL-09, R6-10): the level of the tasks that
  * hold now, separately for reading and listening; the regular check; how much is done. The level never takes the count
  * into account, and writing and speaking have no level here: no key can judge them.
  */
-export function ProgressBoard({ state, onTask, onCheck, onBase }: { state: LearnerState; onTask?: (t: CourseTaskInfo) => void; onCheck: () => void; onBase: () => void }) {
+export function ProgressBoard({ state, onTask, onCheck, onBase, onDiagnostic }: { state: LearnerState; onTask?: (t: CourseTaskInfo) => void; onCheck: () => void; onBase: () => void; onDiagnostic?: () => void }) {
   const [stored] = useState(readProgressLog), today = localDate();
   const log = useMemo(() => noted(stored, state), [stored, state]);
   // The page reads what the state shows even when the browser refuses to keep it; the log is built again next time.
@@ -54,7 +76,7 @@ export function ProgressBoard({ state, onTask, onCheck, onBase }: { state: Learn
           <h3><Icon name="grammar" size={22} /><span>Граматика й слова: {base.level ? LEVEL_NAME[base.level] : base.tried ? "основа ще не тримається" : "ще не перевірено"}</span></h3>
           <Ladder level={base.level} next={null} />
           <p>{base.day ? `Перевірено ${dateUk(base.day)}: нові речення, слова й слова на слух без підказки.` : "Це покаже окрема перевірка: нові речення, слова й слова на слух без підказки."}</p>
-          <button type="button" className="choice" onClick={onBase}><span>Чи тримається основа</span></button>
+          <button type="button" className="choice" data-testid="nav-base" onClick={onBase}><span>Чи тримається основа</span></button>
         </li>
         <li data-testid="level-none">
           <h3><Icon name="writing" size={22} /><span>Письмо й говоріння: без рівня</span></h3>
@@ -84,6 +106,11 @@ export function ProgressBoard({ state, onTask, onCheck, onBase }: { state: Learn
       </section>
     )}
 
+    {onDiagnostic && <ul className="choices"><li><button type="button" className="choice" data-testid="nav-diagnostic" onClick={onDiagnostic}>
+      <span>{diagnosticFinished(state) ? "Стартова діагностика (ще раз)" : "Стартова діагностика"}</span><small>Короткі завдання всіх навичок без оцінки рівня: звідки почати</small></button></li></ul>}
+
+    <HeldAfterAWeek state={state} />
+
     <section aria-labelledby="done-title" data-testid="done-scale">
       <h2 id="done-title">Скільки зроблено</h2>
       <p>Усього {countUk(sumDone(now), TASKS)} з {all}.{weeks.length > 0 && <> Цього тижня: <strong data-testid="done-week">{weeks.at(-1)!.done}</strong>.</>}{log.checks.length > 0 && " Тексти й записи з перевірок сюди не входять."}</p>
@@ -105,15 +132,9 @@ export function ProgressBoard({ state, onTask, onCheck, onBase }: { state: Learn
 }
 
 /** The row on «Вивчення фінської»: the levels and the count in one line, and whether it is time for a check. */
-export function ProgressRow({ state, onOpen }: { state: LearnerState; onOpen: () => void }) {
-  const line = useMemo(() => {
-    const log = noted(readProgressLog(), state), looks = looksOf(log), by = doneBySkill(state), done = PROGRESS_STRANDS.reduce((n, s) => n + by[s].done, 0), due = checkWaits(log);
-    const levels = KEYED_SKILLS.filter(s => looks[s].known).map(s => `${SKILL_UK[s].toLowerCase()} ${levelTitle(looks[s])}`);
-    return { due, note: done === 0 && levels.length === 0 ? PROGRESS_NOTE : [...levels, `зроблено ${countUk(done, TASKS)}`].join(" · ") };
-  }, [state]);
-  return (
-    <button type="button" className="more-tile" data-testid="nav-progress" onClick={onOpen}>
-      <Icon name="steps" size={22} /><span><strong>Мій прогрес{line.due ? " · час перевірити себе" : ""}</strong><small>{line.note.replace(/^./, c => c.toUpperCase())}</small></span>
-    </button>
-  );
+export function progressLine(state: LearnerState): { due: boolean; note: string } {
+  const log = noted(readProgressLog(), state), looks = looksOf(log), by = doneBySkill(state), done = PROGRESS_STRANDS.reduce((n, s) => n + by[s].done, 0);
+  const levels = KEYED_SKILLS.filter(s => looks[s].known).map(s => `${SKILL_UK[s].toLowerCase()} ${levelTitle(looks[s])}`);
+  const note = done === 0 && levels.length === 0 ? PROGRESS_NOTE : [...levels, `зроблено ${countUk(done, TASKS)}`].join(" · ");
+  return { due: checkWaits(log), note: note.replace(/^./, c => c.toUpperCase()) };
 }

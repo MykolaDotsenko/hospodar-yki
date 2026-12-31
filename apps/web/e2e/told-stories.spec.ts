@@ -161,7 +161,7 @@ test("told stories: seven days later a new own story first, then three new sente
   await press(page, "Завершити");
   const done = page.getByTestId("told-done");
   await expect(done).toContainText("Форми часу: 2 з 3.");
-  await expect(done).toContainText("Цей набір завершено.");
+  await expect(done).toContainText("Вийшло не все, тож це повернеться через 7 днів");
   await expect(main(page)).toContainText("Твоя перша відповідь: порожньо");
   await expect(main(page)).toContainText("Viime talvena kadotin avaimet.");                         // both stories side by side, no mark
   await expect(main(page)).toContainText("Sain vanhan kellon isoäidiltä.");

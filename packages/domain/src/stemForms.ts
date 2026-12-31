@@ -39,7 +39,7 @@
  * Storage: the ordinary grammar mission record under the set id, tag `st run w:4/6 s:1` (right first answers; first
  * answers whose ending was right and stem was not). The card counts the runs exactly as for guided discovery.
  */
-import { DISCOVERY_CHECK_DAYS, discoveryModeNow, discoveryStatus } from "./corpusDiscovery.ts";
+import { DISCOVERY_CHECK_DAYS, discoveryModeNow, discoveryStatus, checkReturn, missTag } from "./corpusDiscovery.ts";
 import type { LocationRelation, LocationSeries } from "./locationCases.ts";
 import { completeMission, localDate, normalizeFinnish, plusLocalDays, type LearnerState, type LocalDate, type MissionResult } from "./learner.ts";
 
@@ -78,7 +78,7 @@ export interface StemWord {
   /** Place sets: the two decisions behind the key. */
   relation?: LocationRelation; series?: LocationSeries;
 }
-export interface StemPart { words: StemWord[]; transfer_prompt_uk: string }
+export interface StemPart { words: StemWord[]; transfer_prompt_uk: string; /** Only in a check that came back (stemReturn): the place of each word in the set's own check. */ places?: readonly number[] }
 export interface StemSet extends StemPart {
   id: string; level: string; part: "nominal" | "verb" | "government" | "object" | "place";
   /** Several types together (interleaving): offered after the sets of one type, never locked. */
@@ -214,20 +214,20 @@ export function validateStemSet(s: StemSet): boolean {
   if (!s || !ID[s.part]?.test(s.id ?? "") || !filled(s.level) || !filled(s.title_uk) || !filled(s.focus_uk) || !filled(s.rule_uk)) return false;
   if (!Array.isArray(s.examples) || s.examples.length !== 3 || !s.examples.every(e => filled(e.lemma_fi) && filled(e.form_fi) && filled(e.gloss_uk) &&
     normalizeFinnish(e.text_fi).includes(normalizeFinnish(e.form_fi)))) return false;
-  const government = isGovernment(s);
-  if (!validPart(s, STEM_WORDS, s.part) || !validPart(s.delayed_check, government ? GOVERNMENT_CHECK_WORDS : STEM_CHECK_WORDS, s.part)) return false;
+  const government = isGovernment(s), back = s.delayed_check?.places, runs = back ? [s.words] : [s.words, s.delayed_check?.words ?? []];   // a return holds only what was missed: no list to balance
+  if (!validPart(s, STEM_WORDS, s.part) || !validPart(s.delayed_check, back ? back.length : government ? GOVERNMENT_CHECK_WORDS : STEM_CHECK_WORDS, s.part)) return false;
   if (government) {                                                            // the check asks exactly the practised verbs; the examples show others
     const verbs = s.words.map(w => w.verb_fi!), again = s.delayed_check.words.map(w => w.verb_fi!), shown = s.examples.map(e => e.verb_fi);
     if (!s.examples.every(e => filled(e.verb_fi) && filled(e.governs_fi)) || new Set([...verbs, ...shown]).size !== verbs.length + shown.length ||
-      [...verbs].sort().join("|") !== [...again].sort().join("|") || verbs.join("|") === again.join("|")) return false;
+      (back ? !again.every(v => verbs.includes(v)) : [...verbs].sort().join("|") !== [...again].sort().join("|") || verbs.join("|") === again.join("|"))) return false;
   }
-  if (s.part === "object" && (!filled(s.cue_uk) || ![s.words, s.delayed_check.words].every(list => {       // a decision in every run: partitive and not, never three alike in a row
+  if (s.part === "object" && (!filled(s.cue_uk) || !runs.every(list => {       // a decision in every run: partitive and not, never three alike in a row
     const partitive = list.map(w => PARTITIVE_REASONS.includes(w.reason!));
     return partitive.filter(Boolean).length >= 2 && partitive.filter(x => !x).length >= 2 && !partitive.some((x, i) => i > 1 && x === partitive[i - 1] && x === partitive[i - 2]);
   }))) return false;
-  if (isPlace(s) && (!filled(s.cue_uk) || !filled(s.explain?.prompt_uk) || !filled(s.explain?.model_uk) || ![s.words, s.delayed_check.words].every(list =>   // both decisions stay open in every run, never the same one three times in a row
+  if (isPlace(s) && (!filled(s.cue_uk) || !filled(s.explain?.prompt_uk) || !filled(s.explain?.model_uk) || !runs.every(list =>   // both decisions stay open in every run, never the same one three times in a row
     new Set(list.map(w => w.relation)).size > 1 && new Set(list.map(w => w.series)).size > 1 && !list.some((w, i) => i > 1 && samePlace(w, list[i - 1]) && samePlace(w, list[i - 2]))))) return false;
-  if (s.both_forms && (s.part !== "object" || !pairedForms(s.words) || !pairedForms(s.delayed_check.words))) return false;
+  if (s.both_forms && (s.part !== "object" || !runs.every(pairedForms))) return false;
   // the words of the check are new: never an example or a practised word of the same set (M3-04, M3-09)
   const lemmas = (list: ReadonlyArray<{ lemma_fi: string }>) => { const l = list.map(w => normalizeFinnish(w.lemma_fi)); return s.both_forms ? [...new Set(l)] : l; };
   const all = [s.examples, s.words, s.delayed_check.words].flatMap(lemmas);
@@ -245,6 +245,16 @@ export const stemLeft = (s: StemSession): number[] =>
 /** The word on screen: being answered, or (after a key) just answered. */
 export const stemAt = (s: StemSession): number =>
   s.phase === "word" ? s.answers.length : s.phase === "again" ? stemLeft(s)[0]! : s.phase === "again_key" ? s.again[s.again.length - 1]!.at : s.answers.length - 1;
+
+/**
+ * The set as it stands today. A check that came back asks only the words that were missed: the first time each of them in a
+ * new sentence for the same rule (`fresh`, one for every word of the check, the same verb, reason or place), so the rule is
+ * recalled and not the sentence; the second time in the sentence of the first check, two weeks old by then.
+ */
+export function stemReturn(set: StemSet, state: Pick<LearnerState, "cards" | "attempts">, fresh: readonly StemWord[] = []): StemSet {
+  const own = set.delayed_check.words, back = checkReturn(set.id, own.length, state);
+  return back ? { ...set, delayed_check: { ...set.delayed_check, places: back.places, words: back.places.map(p => (back.round === 1 && fresh[p]) || own[p]!) } } : set;
+}
 
 /** One step. Throws on an empty answer or an event that does not belong to the phase (first answers never change). */
 export function advanceStem(s: StemSession, set: StemSet, ev: StemEvent): StemSession {
@@ -302,7 +312,8 @@ export function stemMissionResult(s: StemSession, set: StemSet): MissionResult {
   if (s.preview) throw new TypeError("A reviewer preview is never learner evidence");
   if (s.phase !== "done" || !s.transfer) throw new TypeError("The run is not finished");
   const r = stemResult(s, set);
-  return { taskId: set.id, grammarTag: `st ${s.mode === "check" ? "d7" : "run"} w:${r.right}/${r.of} s:${r.stem}${r.case === undefined ? "" : ` c:${r.case}`}${r.cards === undefined ? "" : ` b:${r.cards}/${r.cardsOf}`}`,
+  const { places } = stemPart(set, s.mode), lost = s.mode === "check" ? s.answers.flatMap((a, i) => a.correct ? [] : [places?.[i] ?? i]) : [];
+  return { taskId: set.id, grammarTag: `st ${s.mode === "check" ? "d7" : "run"} w:${r.right}/${r.of} s:${r.stem}${r.case === undefined ? "" : ` c:${r.case}`}${r.cards === undefined ? "" : ` b:${r.cards}/${r.cardsOf}`}${missTag(lost)}`,
     firstAnswer: s.answers.map(a => a.answer).join(" · "), firstCorrect: r.right === r.of, secondAnswer: "", repairCorrect: null, transferText: s.transfer.answer };
 }
 /** Saves a finished run; the first run brings the set back for its check after 7 days. */
@@ -315,7 +326,7 @@ export function completeStem(state: LearnerState, s: StemSession, set: StemSet, 
 export function stemOutcomes(setId: string, attempts: LearnerState["attempts"]): { run: StemResult | null; check: StemResult | null } {
   const find = (kind: "run" | "d7"): StemResult | null => {
     for (const a of attempts) {
-      const m = a.taskId === setId ? /^st (run|d7) w:(\d+)\/(\d+) s:(\d+)(?: c:(\d+))?(?: b:(\d+)\/(\d+))?$/.exec(a.grammarTag) : null;
+      const m = a.taskId === setId ? /^st (run|d7) w:(\d+)\/(\d+) s:(\d+)(?: c:(\d+))?(?: b:(\d+)\/(\d+))?(?: m:[\d,]+)?$/.exec(a.grammarTag) : null;
       if (m && m[1] === kind) return { right: Number(m[2]), of: Number(m[3]), stem: Number(m[4]), ...(m[5] === undefined ? {} : { case: Number(m[5]) }), ...(m[6] === undefined ? {} : { cards: Number(m[6]), cardsOf: Number(m[7]) }) };
     }
     return null;

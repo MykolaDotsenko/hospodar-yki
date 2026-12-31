@@ -9,6 +9,7 @@ import { OwnTextLook } from "../ui/OwnTextLook.tsx";
 import { Highlighted, Uk } from "./DiscoveryScreen.tsx";
 import type { R08Saving } from "./R08MissionScreen.tsx";
 import { startStep } from "../ui/stepStart.ts";
+import { AfterCheck, AgainNote } from "../ui/checkAgain.tsx";
 
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 /** What the sentence would be compared by: capitals, stops and commas aside. */
@@ -74,7 +75,8 @@ export function LinkReread({ set, status, state, onExit, exitLabel = "До сп�
     <section className="panel" aria-labelledby="link-read-title">
       <p className="eyebrow">Навчання · зв'язати думки</p>
       <h1 id="link-read-title" ref={heading} tabIndex={-1}>{set.title_uk}</h1>
-      {status.state === "waiting" && <p className="feedback" role="status">Перевірка на нових реченнях — {whenUk(status.opens, localDate())}. Їх тут не показано.</p>}
+      <AgainNote status={status} />
+      {status.state === "waiting" && !status.again && <p className="feedback" role="status">Перевірка на нових реченнях — {whenUk(status.opens, localDate())}. Їх тут не показано.</p>}
       <p className="discovery-rule"><Uk text={set.rule_uk} /></p>
       <Examples set={set} />
       {parts.map(p => (
@@ -242,7 +244,7 @@ export function LinkRun({ set, mode, preview, onExit, exitLabel = "До спис
           <p>{resultUk(result)}</p>
           {check && <><p>Твій текст:</p><p lang="fi" className="own-answer-text">{session.text?.answer}</p></>}
           {learner && !check && savedDue && <p>Перевірка — {whenUk(savedDue, localDate())}: три нові пари, без правила до останньої відповіді.</p>}
-          {learner && check && <p>Цей набір завершено.</p>}
+          {learner && check && <AfterCheck id={set.id} state={saving?.snapshot.state} done="Цей набір завершено." />}
           <div className="actions">
             {learner && saving!.onNext && <button type="button" className="btn" onClick={saving!.onNext}>Наступний набір</button>}
             <button type="button" className={learner && saving!.onNext ? "btn secondary" : "btn"} onClick={onExit}>{exitLabel}</button>

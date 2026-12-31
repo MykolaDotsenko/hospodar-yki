@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from "react";
 import { focusQuietly } from "./stepStart.ts";
+import { isTaskKey, useTaskOpen } from "./taskOpen.ts";
 
 /**
  * A part of a screen that the learner opens from a list — a card, a lesson, a mission — is a screen of its own: it
@@ -15,6 +16,7 @@ import { focusQuietly } from "./stepStart.ts";
  */
 export function useSubScreen(key: string | null, run = 0): void {
   const last = useRef<{ key: string; run: number } | null>(null);
+  useTaskOpen(isTaskKey(key));
   useLayoutEffect(() => {
     if (key === null) return;                                             // still finding out what to show
     const from = last.current;

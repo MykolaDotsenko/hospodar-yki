@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { advanceExamTask, completeExamTask, createExamTask, discoveryModeNow, discoveryStatus, examTaskDraft, examTaskOf, examTaskOutcomes, latestAnswer, localDate, reasonOrder, restoreExamTaskDraft, taskPoints,
+import { advanceExamTask, completeExamTask, createExamTask, discoveryModeNow, checkSeen, discoveryStatus, examTaskDraft, examTaskOf, examTaskOutcomes, latestAnswer, localDate, reasonOrder, restoreExamTaskDraft, taskPoints,
   type ExamTask, type ExamTaskEvent, type ExamTaskInput, type ExamTaskMode, type ExamTaskResult, type ExamTaskSession, type ExamTaskSet, type LearnerState } from "@hospodar/domain";
 import { places } from "../content/places.ts";
 import { writeFailureAdvice } from "../storage/browserStorageHealth.ts";
@@ -9,6 +9,7 @@ import { Eyebrow } from "../ui/MissionChrome.tsx";
 import { TrustNote } from "../ui/TrustNote.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
 import { useSubScreen } from "../ui/useSubScreen.ts";
+import { againUk, AgainNote } from "../ui/checkAgain.tsx";
 import type { R08Saving } from "./R08MissionScreen.tsx";
 
 /**
@@ -197,6 +198,7 @@ export function TaskScreen({ sets, copy, Run, Model, onHome, initialId, back, ..
     const st = statusOf(s);
     if (unfinished.has(s.id)) return "незавершене — продовжиться з того самого місця";
     if (st.state === "new") return "ще не пройдено";
+    const again = againUk(st, today); if (again) return again;
     if (st.state === "due") return "сьогодні: нове завдання";
     if (st.state === "waiting") return `нове завдання — ${whenUk(st.opens, today)} · переглянути ще раз`;
     const o = examTaskOutcomes(s.id, snapshot.state.attempts).check;
@@ -240,9 +242,10 @@ function TaskReread({ set, copy, Model, state, onExit, exitLabel = "До спи�
     <section className="panel" aria-labelledby="tt-read-title">
       <p className="eyebrow">{copy.crumb}</p>
       <h1 id="tt-read-title" ref={heading} tabIndex={-1}>{set.title_uk}</h1>
-      {status.state === "waiting" && <p className="feedback" role="status">Нове завдання такого виду — {whenUk(status.opens, localDate())}.</p>}
+      <AgainNote status={status} />
+      {status.state === "waiting" && !status.again && <p className="feedback" role="status">Нове завдання такого виду — {whenUk(status.opens, localDate())}.</p>}
       {part(set.task, o.run)}
-      {status.state === "done" && <><h2>Друге завдання: {set.delayed_check.task.title_uk}</h2>{part(set.delayed_check.task, o.check)}</>}
+      {checkSeen(status) && <><h2>Друге завдання: {set.delayed_check.task.title_uk}</h2>{part(set.delayed_check.task, o.check)}</>}
       <div className="actions"><button type="button" className="btn" onClick={onExit}>{exitLabel}</button></div>
     </section>
   );

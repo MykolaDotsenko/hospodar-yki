@@ -11,6 +11,7 @@ import { Icon } from "../ui/icons.tsx";
 import { countUk } from "../ui/formatUk.ts";
 import { FinnishLetters } from "../ui/FinnishLetters.tsx";
 import { IN_RELEASE, draftCount } from "../content/release.ts";
+import { useTaskOpen } from "../ui/taskOpen.ts";
 
 /**
  * LE-10 / IV-REQ-03: independent 7/14/30-day retrieval, then optional
@@ -37,6 +38,7 @@ export function RetentionScreen({ repository, snapshot, onSaved, onHome, onWorks
   const [skillRun, setSkillRun] = useState(false);
   const onRunning = useCallback((on: boolean) => setSkillRun(on), []);
   const [formsRun, setFormsRun] = useState(false);
+  useTaskOpen(skillRun || formsRun);
   const onForms = useCallback((on: boolean) => setFormsRun(on), []);
 
   async function submit(e: FormEvent) {

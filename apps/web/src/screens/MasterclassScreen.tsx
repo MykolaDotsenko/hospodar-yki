@@ -39,7 +39,7 @@ export function MasterclassScreen({ repository, snapshot, onSaved, onHome, onLis
     <section className="panel" data-accent="reading" aria-labelledby="mc-title">
       <Eyebrow accent="reading">Навчання · майстер-класи</Eyebrow>
       <h1 id="mc-title">Майстер-класи</h1>
-      <p>Короткі уроки на 25 хвилин, кожен про одну навичку. Спершу твої відповіді. Потім ключ, краща версія і зразок. Наостанок нова ситуація без зразка.</p>
+      <p>Урок на 25 хвилин про одну навичку: твоя відповідь, ключ і зразок, потім нова ситуація.</p>
       <TrustNote many of={masterclasses}>Підготовка до YKI keskitaso, не офіційні завдання. Тексти не оцінюються автоматично.</TrustNote>
       <ul className="choices" aria-label="Майстер-класи">
         {masterclasses.map((m, i) => (

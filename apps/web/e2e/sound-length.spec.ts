@@ -133,7 +133,7 @@ test("long and short sounds: after seven days new phrases in new voices come wit
   expect(await serious(page)).toEqual([]);
   await page.getByRole("button", { name: "Завершити" }).click();
   await expect(page.getByTestId("sound-done")).toContainText("Розрізнено одразу: 3 з 4.");
-  await expect(page.getByTestId("sound-done")).toContainText("Цей набір завершено.");
+  await expect(page.getByTestId("sound-done")).toContainText("Вийшло не все, тож це повернеться через 7 днів");
   await page.getByRole("button", { name: "До списку" }).click();
-  await expect(row(page)).toContainText("пройдено · нові голоси через тиждень: 3 з 4");
+  await expect(row(page)).toContainText(/ще раз — через 7 днів.*: минулого разу вийшло не все/);
 });

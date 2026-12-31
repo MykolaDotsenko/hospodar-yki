@@ -178,7 +178,7 @@ test("from a task to a text, interrupted: the run and the open text come back; a
   await expect(main(page)).toContainText(second.model_fi.split("\n")[2]!);
   expect(await serious(page)).toEqual([]);
   await press(page, "Завершити");
-  await expect(page.getByTestId("tasktext-done")).toContainText("Цей набір завершено.");
+  await expect(page.getByTestId("tasktext-done")).toContainText("Вийшло не все, тож це повернеться через 7 днів");
   expect((await stored(page)).rows.map(r => r.taskId).sort()).toEqual([`${set.id}-1`, `${set.id}-2`]);
 });
 

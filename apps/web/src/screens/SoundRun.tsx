@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
-import { advanceSound, completeSound, createSound, discoveryModeNow, discoveryStatus, lengthLetters, lengthSlips, localDate, markShared, restoreSoundDraft, soundAt,
+import { advanceSound, completeSound, createSound, discoveryModeNow, checkSeen, discoveryStatus, lengthLetters, lengthSlips, localDate, markShared, restoreSoundDraft, soundAt,
   soundDraft, soundHeard, soundOutcomes, soundPairOf, soundPart, type LearnerState, type SoundEvent, type SoundItem, type SoundLength, type SoundMode, type SoundPair,
   type SoundSession, type SoundSet } from "@hospodar/domain";
 import { SOUND_CREDIT, soundVoiceCount, soundVoices } from "../content/soundAudio.ts";
@@ -18,6 +18,7 @@ import { useSubScreen } from "../ui/useSubScreen.ts";
 import { Highlighted, Uk } from "./DiscoveryScreen.tsx";
 import type { R08Saving } from "./R08MissionScreen.tsx";
 import { startStep } from "../ui/stepStart.ts";
+import { AfterCheck, AgainNote, againUk } from "../ui/checkAgain.tsx";
 
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 const VOICES: [string, string, string] = ["голос", "голоси", "голосів"];
@@ -77,6 +78,7 @@ export function SoundScreen({ onHome, initialId, back, ...saving }: Omit<R08Savi
     const st = statusOf(s);
     if (unfinished.has(s.id)) return "незавершене — продовжиться з того самого кроку";
     if (st.state === "new") return "ще не пройдено";
+    const again = againUk(st, today); if (again) return again;
     if (st.state === "due") return "перевірка сьогодні: нові фрази, нові голоси";
     if (st.state === "waiting") return `перевірка з новими голосами — ${whenUk(st.opens, today)} · послухати фрази ще раз`;
     const o = soundOutcomes(s.id, snapshot.state.attempts).check;
@@ -109,12 +111,13 @@ function SoundReread({ set, state, onExit, exitLabel = "До списку" }: { 
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => { heading.current?.focus(); }, []);
   const status = discoveryStatus(set, state), o = soundOutcomes(set.id, state.attempts);
-  const parts = [{ mode: "discover" as const, out: o.run, title: "Перший раз" }, ...(status.state === "done" ? [{ mode: "check" as const, out: o.check, title: "Через тиждень, нові голоси" }] : [])];
+  const parts = [{ mode: "discover" as const, out: o.run, title: "Перший раз" }, ...(checkSeen(status) ? [{ mode: "check" as const, out: o.check, title: "Через тиждень, нові голоси" }] : [])];
   return (
     <section className="panel" aria-labelledby="sound-read-title">
       <p className="eyebrow">Навчання · довгі й короткі звуки</p>
       <h1 id="sound-read-title" ref={heading} tabIndex={-1}><Uk text={set.title_uk} /></h1>
-      {status.state === "waiting" && <p className="feedback" role="status">Перевірка з новими голосами — {whenUk(status.opens, localDate())}. Її фраз тут не показано.</p>}
+      <AgainNote status={status} />
+      {status.state === "waiting" && !status.again && <p className="feedback" role="status">Перевірка з новими голосами — {whenUk(status.opens, localDate())}. Її фраз тут не показано.</p>}
       <Rule set={set} />
       {parts.map(p => (
         <div key={p.mode}>
@@ -211,7 +214,7 @@ export function SoundRun({ set, mode, preview, onExit, exitLabel = "До спи�
   return (
     <section className="panel" aria-labelledby="sound-title">
       {preview && <p className="reviewer-banner" role="note">Перегляд для рецензента. Відповіді не зберігаються.</p>}
-      <p className="eyebrow"><span>Навчання · {check ? "нові голоси через тиждень" : <Uk text={set.title_uk} />}</span></p>
+      <p className="eyebrow"><span>Навчання · {check ? "перевірка через тиждень" : <Uk text={set.title_uk} />}</span></p>
       <h1 id="sound-title" ref={heading} tabIndex={-1}>{title}</h1>
       {learner && kept && saveState !== "saved" && <p className="feedback" role="status" data-testid="lesson-restored">Незавершене завдання відновлено з цього пристрою — з того самого кроку; дані відповіді збережено.</p>}
       {draftError && <p className="feedback warn" role="alert">{draftError}</p>}
@@ -280,7 +283,7 @@ export function SoundRun({ set, mode, preview, onExit, exitLabel = "До спи�
           <p>Розрізнено одразу: {heardUk(h)}. Слово з коротким звуком — {heardUk(h.short)}, з довгим — {heardUk(h.long)}. Різних голосів: {soundVoiceCount(set, session.mode)}.</p>
           <p>Слово на письмі: {session.written?.correct ? "правильно" : "ще не так"}.</p>
           {learner && !check && savedDue && <p>Перевірка — {whenUk(savedDue, localDate())}: {countUk(set.delayed_check.items.length, PHRASES)} з новими голосами.</p>}
-          {learner && check && <p>Цей набір завершено.</p>}
+          {learner && check && <AfterCheck id={set.id} state={saving?.snapshot.state} done="Цей набір завершено." />}
           <div className="actions">
             {learner && saving!.onNext && <button type="button" className="btn" onClick={saving!.onNext}>Наступний набір</button>}
             <button type="button" className={learner && saving!.onNext ? "btn secondary" : "btn"} onClick={onExit}>{exitLabel}</button>

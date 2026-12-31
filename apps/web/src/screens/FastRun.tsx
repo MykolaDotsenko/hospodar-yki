@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
-import { advanceFast, completeFast, createFast, discoveryModeNow, discoveryStatus, emptyFastInput, FAST_STOPS, fastAt, fastClips, fastDraft, fastMissed, fastOutcomes, fastResult, fastStops, heardCount, heardWords, localDate, normalizeFinnish, restoreFastDraft, saidLine, standardLine,
+import { advanceFast, completeFast, createFast, discoveryModeNow, checkSeen, discoveryStatus, emptyFastInput, FAST_STOPS, fastAt, fastClips, fastDraft, fastMissed, fastOutcomes, fastResult, fastStops, heardCount, heardWords, localDate, normalizeFinnish, restoreFastDraft, saidLine, standardLine,
   type FastClip, type FastEvent, type FastInput, type FastLine, type FastMode, type FastResult, type FastSession, type FastSet, type FastSound, type FastStop, type FastWord, type LearnerState } from "@hospodar/domain";
 import { FAST_NOTE_UK, fastRecording, fastSets } from "../content/fastSpeech.ts";
 import { writeFailureAdvice } from "../storage/browserStorageHealth.ts";
@@ -19,6 +19,7 @@ import type { R08Saving } from "./R08MissionScreen.tsx";
 import { cap } from "./taskRun.tsx";
 import { startStep } from "../ui/stepStart.ts";
 import { TaskKind } from "../ui/TaskKind.tsx";
+import { AfterCheck, AgainNote, againUk } from "../ui/checkAgain.tsx";
 import { rowLabel } from "../content/taskLabels.ts";
 
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
@@ -107,6 +108,7 @@ export function FastScreen({ onHome, initialId, back, ...saving }: Omit<R08Savin
     const st = statusOf(s);
     if (unfinished.has(s.id)) return "незавершене — продовжиться з того самого місця";
     if (st.state === "new") return "ще не пройдено";
+    const again = againUk(st, today); if (again) return again;
     if (st.state === "due") return "сьогодні: новий уривок";
     if (st.state === "waiting") return `новий уривок — ${whenUk(st.opens, today)} · перечитати`;
     const o = fastOutcomes(s.id, snapshot.state.attempts).check;
@@ -138,12 +140,13 @@ function FastReread({ set, state, onExit, exitLabel = "До списку" }: { s
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => { heading.current?.focus(); }, []);
   const status = discoveryStatus(set, state), o = fastOutcomes(set.id, state.attempts);
-  const parts = [{ clip: set.main, title: "Перший уривок", out: o.run, check: false }, { clip: set.place, title: "Інший уривок", out: null, check: false }, ...(status.state === "done" ? [{ clip: set.delayed_check.clip, title: "Через тиждень", out: o.check, check: true }] : [])];
+  const parts = [{ clip: set.main, title: "Перший уривок", out: o.run, check: false }, { clip: set.place, title: "Інший уривок", out: null, check: false }, ...(checkSeen(status) ? [{ clip: set.delayed_check.clip, title: "Через тиждень", out: o.check, check: true }] : [])];
   return (
     <section className="panel" data-accent="listening" aria-labelledby="fast-read-title">
       <p className="eyebrow">Підготовка до YKI · швидка розмовна фінська</p>
       <h1 id="fast-read-title" ref={heading} tabIndex={-1}>{set.title_uk}</h1>
-      {status.state === "waiting" && <p className="feedback" role="status">Новий уривок — {whenUk(status.opens, localDate())}. Його тут не показано.</p>}
+      <AgainNote status={status} />
+      {status.state === "waiting" && !status.again && <p className="feedback" role="status">Новий уривок — {whenUk(status.opens, localDate())}. Його тут не показано.</p>}
       <h2>Що впізнавати на слух</h2>
       <ul className="skill-lines">{set.sounds.map(s => <li key={s.said_fi}><Sound s={s} /></li>)}</ul>
       {parts.map((p, k) => (
@@ -238,7 +241,7 @@ export function FastRun({ set, mode, preview, onExit, exitLabel = "До спис
   return (
     <section className="panel" data-accent="listening" aria-labelledby="fast-title">
       {preview && <p className="reviewer-banner" role="note">Перегляд для рецензента. Відповіді не зберігаються.</p>}
-      <p className="eyebrow">Підготовка до YKI · {check ? "новий уривок через тиждень" : "швидка розмовна фінська"}</p>
+      <p className="eyebrow">Підготовка до YKI · {check ? "перевірка через тиждень" : "швидка розмовна фінська"}</p>
       <h1 id="fast-title" ref={heading} tabIndex={-1}>{title}</h1>
       <TaskKind id={set.id} answered={phase === "done"} />
       {learner && kept && saveState !== "saved" && <p className="feedback" role="status" data-testid="lesson-restored">Незавершене завдання відновлено з цього пристрою — з того самого місця.</p>}
@@ -314,7 +317,7 @@ export function FastRun({ set, mode, preview, onExit, exitLabel = "До спис
           <p>{preview ? "Перегляд завершено. Нічого не збережено." : "Збережено на цьому пристрої."}</p>
           <Result r={result} check={check} />
           {learner && !check && savedDue && <p>{cap(whenUk(savedDue, localDate()))} — новий уривок і нові зупинки.</p>}
-          {learner && check && <p>Цей набір завершено.</p>}
+          {learner && check && <AfterCheck id={set.id} state={saving?.snapshot.state} done="Цей набір завершено." />}
         </div>
         {missed.length > 0 && (
           <div data-testid="fast-missed">

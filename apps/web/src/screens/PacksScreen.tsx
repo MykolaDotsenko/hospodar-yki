@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { advancePack, completePack, createPack, discoveryModeNow, discoveryStatus, emptyPackInput, localDate, longAnswerText, longChoices, longCorrect, longEvidence, longKey, longPrompt, longText, longTrap, packBlank, packDraft, packEmpty, packFindings, packLeft,
+import { advancePack, completePack, createPack, discoveryModeNow, checkSeen, discoveryStatus, emptyPackInput, localDate, longAnswerText, longChoices, longCorrect, longEvidence, longKey, longPrompt, longText, longTrap, packBlank, packDraft, packEmpty, packFindings, packLeft,
   packOf, packOutcomes, packQuestions, packResult, packTextOf, packToCompare, packWords, restorePackDraft, LONG_ANSWER_MAX, PACK_MINUTES, PACK_QUESTIONS,
   type LearnerState, type PackAnswer, type PackEvent, type PackInput, type PackLook, type PackMode, type PackQuestion, type PackResult, type PackSession, type PackSet, type PackText, type TextPack } from "@hospodar/domain";
 import { packAbout, packSets } from "../content/severalTexts.ts";
@@ -18,6 +18,7 @@ import type { R08Saving } from "./R08MissionScreen.tsx";
 import { startStep } from "../ui/stepStart.ts";
 import { levelOf } from "../content/taskLabels.ts";
 import { TaskKind } from "../ui/TaskKind.tsx";
+import { AfterCheck, AgainNote, againUk } from "../ui/checkAgain.tsx";
 
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 const nums = (at: readonly number[]) => at.map(i => i + 1).join(", ").replace(/, (?=\d+$)/, " і ");
@@ -61,6 +62,7 @@ export function PacksScreen({ onHome, initialId, back, ...saving }: Omit<R08Savi
     const st = statusOf(s);
     if (unfinished.has(s.id)) return "незавершене — продовжиться з того самого місця";
     if (st.state === "new") return "ще не пройдено";
+    const again = againUk(st, today); if (again) return again;
     if (st.state === "due") return "сьогодні: три нові тексти";
     if (st.state === "waiting") return `нові тексти — ${whenUk(st.opens, today)} · перечитати`;
     const o = packOutcomes(s.id, snapshot.state.attempts).check;
@@ -161,13 +163,14 @@ function PackReread({ set, state, onExit, exitLabel = "До списку" }: { s
   const [open, setOpen] = useState<{ mode: PackMode; at: number }>({ mode: "discover", at: 0 });
   useEffect(() => { heading.current?.focus(); }, []);
   const status = discoveryStatus(set, state), o = packOutcomes(set.id, state.attempts);
-  const parts = [{ mode: "discover" as const, out: o.run, title: "Перші три тексти" }, ...(status.state === "done" ? [{ mode: "check" as const, out: o.check, title: "Нові тексти через тиждень" }] : [])];
+  const parts = [{ mode: "discover" as const, out: o.run, title: "Перші три тексти" }, ...(checkSeen(status) ? [{ mode: "check" as const, out: o.check, title: "Нові тексти через тиждень" }] : [])];
   const text = packOf(set, open.mode).texts[open.at]!, from = open.at * PACK_QUESTIONS;
   return (
     <section className="panel packs" data-accent="reading" aria-labelledby="packs-read-title">
       <p className="eyebrow">Підготовка до YKI · кілька текстів</p>
       <h1 id="packs-read-title" ref={heading} tabIndex={-1}>{set.title_uk}</h1>
-      {status.state === "waiting" && <p className="feedback" role="status">Три нові тексти — {whenUk(status.opens, localDate())}. Їх тут не показано.</p>}
+      <AgainNote status={status} />
+      {status.state === "waiting" && !status.again && <p className="feedback" role="status">Три нові тексти — {whenUk(status.opens, localDate())}. Їх тут не показано.</p>}
       {parts.map(p => (
         <div key={p.mode} className="pack-part">
           <h2>{p.title}</h2>
@@ -312,7 +315,7 @@ export function PackRun({ set, mode, preview, onExit, exitLabel = "До спис
   return (
     <section className="panel packs" data-accent="reading" data-layout={answering ? "split" : undefined} aria-labelledby="packs-title">
       {preview && <p className="reviewer-banner" role="note">Перегляд для рецензента. Відповіді не зберігаються.</p>}
-      <p className="eyebrow">Підготовка до YKI · {check ? "нові тексти через тиждень" : set.title_uk}</p>
+      <p className="eyebrow">Підготовка до YKI · {check ? "перевірка через тиждень" : set.title_uk}</p>
       <h1 id="packs-title" ref={heading} tabIndex={-1}>{title}</h1>
       {learner && kept && saveState !== "saved" && <p className="feedback" role="status" data-testid="lesson-restored">Незавершене завдання відновлено з цього пристрою — з того самого місця. Поки сторінку було закрито, час не йшов.</p>}
       {draftError && <p className="feedback warn" role="alert">{draftError}</p>}
@@ -408,7 +411,7 @@ export function PackRun({ set, mode, preview, onExit, exitLabel = "До спис
           <Result r={result} />
           {before && <p>Минулого разу, на інших текстах: правильно {before.keyed.first} з {before.keyed.of}, порожніх місць {before.empty}.</p>}
           {learner && !check && savedDue && <p>Три нові тексти — {whenUk(savedDue, localDate())}.</p>}
-          {learner && check && <p>Цей набір завершено.</p>}
+          {learner && check && <AfterCheck id={set.id} state={saving?.snapshot.state} done="Цей набір завершено." />}
         </div>
         <Advice session={session} set={set} result={result} />
         <h2>Час і мета кожного тексту</h2>

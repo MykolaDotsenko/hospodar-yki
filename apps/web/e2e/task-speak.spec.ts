@@ -216,7 +216,7 @@ test("from a task to an answer, written and interrupted: it comes back; after se
   await expect(main(page)).toContainText(second.model_fi);
   expect(await serious(page)).toEqual([]);
   await press(page, "Завершити");
-  await expect(page.getByTestId("taskspeak-done")).toContainText("Цей набір завершено.");
+  await expect(page.getByTestId("taskspeak-done")).toContainText("Вийшло не все, тож це повернеться через 7 днів");
   expect((await stored(page)).rows.map(r => r.taskId).sort()).toEqual([`${set.id}-1`, `${set.id}-2`]);
 });
 

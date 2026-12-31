@@ -49,7 +49,7 @@ export function CourseScreen({ unitId, state, goals, onGoals, onUnit, onTask, on
   const position = { at: goals?.course?.at ?? null, goals: goalIds };
   /** The learner's own choice only: the goals stay, a skill focus gives way to the course (one thing leads the new tasks). */
   function follow(on: boolean, at: string | null): boolean {
-    const next = goalRecord(goals?.goals ?? [], goals?.seen ?? today, on ? null : focusChoice(goals), { on, at }, goals?.exam);
+    const next = goalRecord(goals?.goals ?? [], goals?.seen ?? today, on ? null : focusChoice(goals), { on, at }, goals?.exam, goals?.guide && { ...goals.guide, on: false });
     try { writeGoals(next); onGoals(next); setError(null); return true; }
     catch { setError("Не вдалося зберегти вибір на цьому пристрої. Нічого не змінено: блоки можна проходити й так."); return false; }
   }
@@ -81,7 +81,7 @@ function Overview({ state, today, led, position, follow, onUnit, onHome, error, 
     <section className="panel course" aria-labelledby="course-title">
       <p className="eyebrow">Навчання</p>
       <h1 id="course-title">Курс за темами</h1>
-      <p>Дев'ять тем іспиту на п'яти сходинках, від A1.3 до B2.1. У кожному блоці ти читаєш, слухаєш, береш фрази й граматику, а потім кажеш і пишеш своє. Через тиждень після блоку тема повертається новою ситуацією.</p>
+      {!led && <p>Дев'ять тем іспиту на п'яти сходинках. У блоці читаєш, слухаєш, береш фрази й граматику, потім кажеш і пишеш своє.</p>}
 
       {led ? (
         <section className="course-next" aria-labelledby="course-next-title" data-testid="course-next">
@@ -110,16 +110,15 @@ function Overview({ state, today, led, position, follow, onUnit, onHome, error, 
                   <span><strong>{s.title}</strong> <span className="muted">— {s.about_uk}{advice?.stage === s.id && " · радимо тобі"}</span></span></label>
               ))}
             </fieldset>
-            <p className="muted">Це складність матеріалів, а не твій рівень. Почати можна будь-де й будь-коли перейти на іншу сходинку.</p>
             <div className="actions"><button type="button" className="btn" onClick={() => { const u = courseStart(courseUnits, stage, position.goals); if (u && follow(true, u.id)) onUnit(u.id); }}>Почати курс</button></div>
+            <p className="muted">Це складність матеріалів, а не твій рівень. Сходинку можна змінити будь-коли.</p>
           </>)}
-          <p className="muted">Головна й план заняття братимуть нові завдання з курсу. Повторення й відкладені перевірки приходитимуть, як і раніше.</p>
         </section>
       )}
       {error && <p className="feedback error" role="alert">{error}</p>}
 
       <h2>Усі блоки</h2>
-      <p className="muted">Нічого не замкнено: відкрий будь-який блок. На блок іде від години до двох; кроки можна розкласти на кілька днів.</p>
+      <p className="muted">Відкрий будь-який. На блок іде від години до двох, можна за кілька днів.</p>
       {courseStages.map(s => {
         const mine = progress.filter(p => p.unit.stage === s.id), finished = mine.filter(p => p.next === null).length;
         return (

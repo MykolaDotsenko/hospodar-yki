@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
-import { advanceGeneral, completeGeneral, createGeneral, discoveryModeNow, discoveryStatus, GENERAL_ADDED, generalAt, generalDraft, generalItems, generalLeft, generalOutcomes, generalResult, generalTask, localDate,
+import { advanceGeneral, completeGeneral, createGeneral, discoveryModeNow, checkSeen, discoveryStatus, GENERAL_ADDED, generalAt, generalDraft, generalItems, generalLeft, generalOutcomes, generalResult, generalTask, localDate,
   lookAtGeneral, normalizeFinnish, restoreGeneralDraft,
   type GeneralAnswer, type GeneralEvent, type GeneralInput, type GeneralItem, type GeneralMode, type GeneralResult, type GeneralSession, type GeneralSet, type GeneralTask, type LearnerState } from "@hospodar/domain";
 import { generalSets } from "../content/ownToGeneral.ts";
@@ -16,6 +16,7 @@ import type { R08Saving } from "./R08MissionScreen.tsx";
 import { cap, OwnText, wordsIn } from "./taskRun.tsx";
 import { startStep } from "../ui/stepStart.ts";
 import { TaskKind } from "../ui/TaskKind.tsx";
+import { AfterCheck, AgainNote, againUk } from "../ui/checkAgain.tsx";
 
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 const BLANK: GeneralInput = { text: "", picked: [] };
@@ -111,6 +112,7 @@ export function GeneralScreen({ onHome, initialId, back, ...saving }: Omit<R08Sa
     const st = statusOf(s);
     if (unfinished.has(s.id)) return "незавершене — продовжиться з того самого місця";
     if (st.state === "new") return "ще не пройдено";
+    const again = againUk(st, today); if (again) return again;
     if (st.state === "due") return "сьогодні: нові речення й нове питання";
     if (st.state === "waiting") return `нові речення — ${whenUk(st.opens, today)} · переглянути ще раз`;
     const o = generalOutcomes(s.id, snapshot.state.attempts).check;
@@ -140,12 +142,13 @@ export function GeneralScreen({ onHome, initialId, back, ...saving }: Omit<R08Sa
 function GeneralReread({ set, state, onExit, exitLabel = "До списку" }: { set: GeneralSet; state: LearnerState; onExit: () => void; exitLabel?: string }) {
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => { heading.current?.focus(); }, []);
-  const status = discoveryStatus(set, state), o = generalOutcomes(set.id, state.attempts), over = status.state === "done";
+  const status = discoveryStatus(set, state), o = generalOutcomes(set.id, state.attempts), over = checkSeen(status);
   return (
     <section className="panel" aria-labelledby="general-read-title">
       <p className="eyebrow">Навчання · від свого до загального</p>
       <h1 id="general-read-title" ref={heading} tabIndex={-1}>{set.title_uk}</h1>
-      {status.state === "waiting" && <p className="feedback" role="status">Нові речення й нове питання — {whenUk(status.opens, localDate())}.</p>}
+      <AgainNote status={status} />
+      {status.state === "waiting" && !status.again && <p className="feedback" role="status">Нові речення й нове питання — {whenUk(status.opens, localDate())}.</p>}
       {o.run && <p>Перший раз. {resultUk(o.run)}</p>}
       {o.check && <p>Через тиждень. {resultUk(o.check)}</p>}
       <p className="discovery-rule"><Uk text={set.rule_uk} /></p>
@@ -286,7 +289,7 @@ export function GeneralRun({ set, mode, preview, onExit, exitLabel = "До сп�
       {asked && item && (
         <form onSubmit={submit} noValidate>
           {came && <p className="feedback" role="status" data-testid="general-came">Так: <span lang="fi">{came.item.answer_fi}</span>{!same(came.answer, came.item.answer_fi) && <> Твоє речення теж правильне: <span lang="fi">{came.answer.replace(/[.!\s]+$/, "")}</span>.</>} <Uk text={came.item.why_uk} /></p>}
-          {phase === "item" && at === 0 && <p>{check ? "Минув щонайменше тиждень. Три нові речення; ключі й пояснення побачиш після останнього." : "Речення нижче — про себе. Скажи те саме так, щоб це стосувалося всіх."} Замість кнопки можна натиснути Enter.</p>}
+          {phase === "item" && at === 0 && <p>{check ? "Минув щонайменше тиждень. Три речення; ключі й пояснення побачиш після останнього." : "Речення нижче — про себе. Скажи те саме так, щоб це стосувалося всіх."} Замість кнопки можна натиснути Enter.</p>}
           <p className="general-from">Про себе: <span lang="fi">{item.from_fi}</span></p>
           <p className="prompt">{item.say_uk}</p>
           {phase === "repair" && <div className="feedback warn" role="status"><p>Твоя відповідь: <span lang="fi">{answer!.answer}</span></p><Cue item={item} answer={answer!.answer} />
@@ -348,7 +351,7 @@ export function GeneralRun({ set, mode, preview, onExit, exitLabel = "До сп�
           <p>{preview ? "Перегляд завершено. Нічого не збережено." : "Збережено на цьому пристрої."}</p>
           <p>{resultUk(result)}</p>
           {learner && !check && savedDue && <p>{cap(whenUk(savedDue, localDate()))} — три нові речення (ключі побачиш після останнього) і нове питання.</p>}
-          {learner && check && <p>Цей набір завершено.</p>}
+          {learner && check && <AfterCheck id={set.id} state={saving?.snapshot.state} done="Цей набір завершено." />}
         </div>
         <OwnTextLook id="general-look" texts={[session.text!]} />
         <div className="actions">

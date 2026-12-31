@@ -125,7 +125,7 @@ test("one sentence in two voices: after seven days two new sentences come withou
   expect(await serious(page)).toEqual([]);
   await page.getByRole("button", { name: "Завершити" }).click();
   await expect(page.getByTestId("voice-done")).toContainText("Зміст зрозуміло одразу: 1 з 2. Слова на слух: 2 з 2.");
-  await expect(page.getByTestId("voice-done")).toContainText("Цей набір завершено.");
+  await expect(page.getByTestId("voice-done")).toContainText("Вийшло не все, тож це повернеться через 7 днів");
   await page.getByRole("button", { name: "До списку" }).click();
-  await expect(row(page)).toContainText("пройдено · через тиждень зміст 1 з 2, слова 2 з 2");
+  await expect(row(page)).toContainText(/ще раз — через 7 днів.*: минулого разу вийшло не все/);
 });

@@ -118,7 +118,7 @@ test("real Finnish: seven days later a new text and a new recording, no key befo
   await expect(main(page)).toContainText("Аудіювання: 2 з 2");
   expect(await serious(page)).toEqual([]);
   await press(page, "Завершити");
-  await expect(page.getByTestId("real-done")).toContainText("Цю тему завершено.");
+  await expect(page.getByTestId("real-done")).toContainText("Вийшло не все, тож це повернеться через 7 днів");
 });
 
 test("real Finnish: the learning page leads to the nine themes, folded with the other reading exercises", async ({ page }) => {

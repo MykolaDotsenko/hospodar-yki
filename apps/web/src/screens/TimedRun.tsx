@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { advanceTimed, completeTimed, createTimed, discoveryModeNow, discoveryStatus, emptyTimedInput, localDate, ownSentences, restoreTimedDraft, taskPoints, timedAdvice, timedChoices, timedDraft, timedLeft, timedMissing, timedOutcomes, timedResult,
+import { advanceTimed, completeTimed, createTimed, discoveryModeNow, checkSeen, discoveryStatus, emptyTimedInput, localDate, ownSentences, restoreTimedDraft, taskPoints, timedAdvice, timedChoices, timedDraft, timedLeft, timedMissing, timedOutcomes, timedResult,
   timedRound, timedRoundMinutes, timedToRepeat, timedWindow, TIMED_MIN_WORDS, type LearnerState, type TimedAdvice, type TimedClock, type TimedEvent, type TimedInput, type TimedMode, type TimedResult, type TimedSession, type TimedSet, type TimedTask } from "@hospodar/domain";
 import { places } from "../content/places.ts";
 import { voicesOfFolder } from "../content/readers.ts";
@@ -23,6 +23,7 @@ import { useEarlyCheck } from "../ui/TextCheck.tsx";
 import { TrustNote } from "../ui/TrustNote.tsx";
 import { UkWithFi } from "../ui/UkWithFi.tsx";
 import { useSubScreen } from "../ui/useSubScreen.ts";
+import { AfterCheck, AgainNote } from "../ui/checkAgain.tsx";
 import type { R08Saving } from "./R08MissionScreen.tsx";
 import { SpeakTurn } from "./SpeakTurn.tsx";
 import { cap, OwnText, TaskAgain, TaskText, wordsIn } from "./taskRun.tsx";
@@ -146,9 +147,10 @@ function TimedReread({ set, state, onExit, exitLabel = "До списку" }: { 
     <section className="panel" aria-labelledby="timed-read-title">
       <p className="eyebrow">Підготовка до YKI · на час</p>
       <h1 id="timed-read-title" ref={heading} tabIndex={-1}>{set.title_uk}</h1>
-      {status.state === "waiting" && <p className="feedback" role="status">Нове завдання — {whenUk(status.opens, localDate())}. Його тут не показано.</p>}
+      <AgainNote status={status} />
+      {status.state === "waiting" && !status.again && <p className="feedback" role="status">Нове завдання — {whenUk(status.opens, localDate())}. Його тут не показано.</p>}
       <h2>Перше тренування</h2>{part("discover", o.run)}
-      {status.state === "done" && <><h2>Через тиждень</h2>{part("check", o.check)}</>}
+      {checkSeen(status) && <><h2>Через тиждень</h2>{part("check", o.check)}</>}
       {spoken && <p className="muted">{voicesOfFolder("timed-answers", VOICE_UK)}</p>}
       <div className="actions"><button type="button" className="btn" onClick={onExit}>{exitLabel}</button></div>
     </section>
@@ -330,7 +332,7 @@ export function TimedRun({ set, mode, preview, onExit, exitLabel = "До спи�
   return (
     <section className="panel timed" data-accent={set.skill} aria-labelledby="timed-title">
       {preview && <p className="reviewer-banner" role="note">Перегляд для рецензента. Відповіді не зберігаються.</p>}
-      <p className="eyebrow">Підготовка до YKI · {check ? "нове завдання через тиждень" : "на час"}</p>
+      <p className="eyebrow">Підготовка до YKI · {check ? "перевірка через тиждень" : "на час"}</p>
       <h1 id="timed-title" ref={heading} tabIndex={-1}>{title[phase]}</h1>
       {!spoken && <TaskKind id={set.id} answered={phase === "done"} />}
       {learner && kept && saveState !== "saved" && <p className="feedback" role="status" data-testid="lesson-restored">Незавершене тренування відновлено з цього пристрою — з того самого місця.{spoken ? " Записів голосу застосунок не зберігає." : " Поки його не було на екрані, час не йшов."}</p>}
@@ -447,7 +449,7 @@ export function TimedRun({ set, mode, preview, onExit, exitLabel = "До спи�
           <Result r={result} set={set} tasks={tasks} />
           {before && <p>Минулого разу: {before.points.first} з {before.points.of}. Завдання були різні, тож це орієнтир, а не оцінка.</p>}
           {learner && !check && savedDue && <p>Нове завдання такого виду — {whenUk(savedDue, localDate())}.</p>}
-          {learner && check && <p>Цей набір завершено.</p>}
+          {learner && check && <AfterCheck id={set.id} state={saving?.snapshot.state} done="Цей набір завершено." />}
         </div>
         <Advice what={timedAdvice(session, set)} set={set} timed={session.time !== null} />
         {!spoken && <><h2>Твій текст</h2>{session.fixed ? <OwnText fi={session.fixed.text} /> : text && <OwnText fi={text} />}{session.fixed && text && <details className="why"><summary>Перший текст</summary><OwnText fi={text} /></details>}</>}

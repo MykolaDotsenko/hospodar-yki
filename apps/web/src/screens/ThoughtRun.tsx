@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
-import { advanceThought, completeThought, createThought, discoveryModeNow, discoveryStatus, emptyThoughtInput, localDate, longText, restoreThoughtDraft, THOUGHT_KINDS, thoughtByKind, thoughtDraft, thoughtMarks, thoughtMissed, thoughtMoves,
+import { advanceThought, completeThought, createThought, discoveryModeNow, checkSeen, discoveryStatus, emptyThoughtInput, localDate, longText, restoreThoughtDraft, THOUGHT_KINDS, thoughtByKind, thoughtDraft, thoughtMarks, thoughtMissed, thoughtMoves,
   thoughtOutcomes, thoughtPart, thoughtResult, thoughtText,
   type LearnerState, type ThoughtEvent, type ThoughtInput, type ThoughtKind, type ThoughtMode, type ThoughtResult, type ThoughtSession, type ThoughtSet, type ThoughtText } from "@hospodar/domain";
 import { THOUGHT_KIND, thoughtAbout, thoughtSets } from "../content/thoughtLine.ts";
@@ -19,6 +19,7 @@ import type { R08Saving } from "./R08MissionScreen.tsx";
 import { cap, OwnText } from "./taskRun.tsx";
 import { startStep } from "../ui/stepStart.ts";
 import { TaskKind } from "../ui/TaskKind.tsx";
+import { AfterCheck, AgainNote, againUk } from "../ui/checkAgain.tsx";
 import { rowLabel } from "../content/taskLabels.ts";
 
 const code = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
@@ -91,6 +92,7 @@ export function ThoughtScreen({ onHome, initialId, back, ...saving }: Omit<R08Sa
     const st = statusOf(s);
     if (unfinished.has(s.id)) return "незавершене — продовжиться з того самого місця";
     if (st.state === "new") return "ще не пройдено";
+    const again = againUk(st, today); if (again) return again;
     if (st.state === "due") return "сьогодні: новий текст";
     if (st.state === "waiting") return `новий текст — ${whenUk(st.opens, today)} · перечитати`;
     const o = thoughtOutcomes(s.id, snapshot.state.attempts).check;
@@ -130,13 +132,14 @@ export function ThoughtScreen({ onHome, initialId, back, ...saving }: Omit<R08Sa
 function ThoughtReread({ set, state, onExit, exitLabel = "До списку" }: { set: ThoughtSet; state: LearnerState; onExit: () => void; exitLabel?: string | undefined }) {
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => { heading.current?.focus(); }, []);
-  const status = discoveryStatus(set, state), o = thoughtOutcomes(set.id, state.attempts), over = status.state === "done";
+  const status = discoveryStatus(set, state), o = thoughtOutcomes(set.id, state.attempts), over = checkSeen(status);
   const Keys = ({ part }: { part: ThoughtText }) => <><h3>Питання</h3><ol className="call-script">{part.questions.map((q, i) => <li key={q.fi}><QuestionKey part={part} at={i} /></li>)}</ol></>;
   return (
     <section className="panel thought" data-accent="reading" aria-labelledby="thought-read-title">
       <p className="eyebrow">Підготовка до YKI · хід думки</p>
       <h1 id="thought-read-title" ref={heading} tabIndex={-1}>{set.title_uk}</h1>
-      {status.state === "waiting" && <p className="feedback" role="status">Новий текст — {whenUk(status.opens, localDate())}. Його тут не показано.</p>}
+      <AgainNote status={status} />
+      {status.state === "waiting" && !status.again && <p className="feedback" role="status">Новий текст — {whenUk(status.opens, localDate())}. Його тут не показано.</p>}
       {o.run && <p>{resultUk(o.run)}</p>}
       <TextAfter text={set.first} id="thought-r1" />
       <h3>Що робить кожен абзац</h3>
@@ -326,7 +329,7 @@ export function ThoughtRun({ set, mode, preview, onExit, exitLabel = "До сп�
           <p>{preview ? "Перегляд завершено. Нічого не збережено." : "Збережено на цьому пристрої."}</p>
           <p>{resultUk(result, check)}</p>
           {learner && !check && savedDue && <p>{cap(whenUk(savedDue, localDate()))} — інший текст із такими самими видами питань, уже без схеми.</p>}
-          {learner && check && <p>Цей набір завершено.</p>}
+          {learner && check && <AfterCheck id={set.id} state={saving?.snapshot.state} done="Цей набір завершено." />}
         </div>
         {session.text && <OwnTextLook id="thought-look" texts={[session.text]} />}
         <div className="actions">

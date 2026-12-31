@@ -22,6 +22,8 @@ async function hears(page: Page, from: number, expected: string[]) {
 const press = (page: Page, name: string) => page.getByRole("button", { name, exact: true }).click();
 const listening = (page: Page) => page.getByTestId("listening-run"), talk = (page: Page) => page.locator(".exam-talk");
 const recording = (page: Page) => page.locator(".exam-run audio[data-media-context=exam]");
+/** Heard by the learner: a player that is only being unlocked for iOS runs too, but muted. */
+const heard = (page: Page) => recording(page).evaluate(a => !(a as HTMLAudioElement).paused && !(a as HTMLAudioElement).muted);
 const recordingOver = (page: Page) => recording(page).evaluate(a => { (a as HTMLAudioElement).pause(); a.dispatchEvent(new Event("ended")); });
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
   .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => `${v.id}: ${v.nodes[0]?.target}`);
@@ -120,15 +122,18 @@ test("listening led by the voice: it says each step before it begins, a pause co
   await sentenceOver(page); await sentenceOver(page);
   await expect(listening(page)).not.toHaveAttribute("data-saying", "");
   await expect(page.getByTestId("talk-left")).toHaveText(/Aikaa (1:[0-3]\d|0:[1-5]\d)/);           // the whole time to read, from its first second
-  for (let i = 0; i < 40 && (await listening(page).getAttribute("data-now")) === "read"; i++) { await page.clock.runFor(3000); await page.waitForTimeout(20); }
+  // by what is said, not by what is drawn: a screen drawn late would let the clock run past the sentence and cut it
+  for (let i = 0; i < 120 && (await said(page)).at(-1) !== "Kuuntele nyt."; i++) await page.clock.runFor(1000);
   await expect.poll(async () => (await said(page)).at(-1)).toBe("Kuuntele nyt.");
-  expect(await recording(page).evaluate(a => (a as HTMLAudioElement).paused)).toBe(true);          // never two voices at once
+  await expect(listening(page)).toHaveAttribute("data-saying", "");
+  expect(await heard(page)).toBe(false);                                                           // never two voices at once
   await page.clock.runFor(8000);                                                                   // this sentence never ends: it is cut
-  await expect.poll(() => recording(page).evaluate(a => (a as HTMLAudioElement).paused)).toBe(false);
+  await expect.poll(() => heard(page)).toBe(true);
   await expect(page.getByTestId("run-now")).toContainText("1. kuuntelu");
   await recordingOver(page);
   await expect.poll(async () => (await said(page)).at(-1)).toMatch(/^(Nyt kuulet .*|Kuulet äänitteen uudelleen)\.$/);
   await press(page, "Seuraava");                                                                   // another page: the voice stops with the recording
+  await expect(listening(page)).toHaveAttribute("data-now", "new");
   const n = (await said(page)).length;
   await page.clock.runFor(60_000);
   expect(await said(page)).toHaveLength(n);

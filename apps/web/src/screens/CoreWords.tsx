@@ -12,6 +12,7 @@ import { Eyebrow } from "../ui/MissionChrome.tsx";
 import { focusQuietly } from "../ui/stepStart.ts";
 import { WordSet } from "./WordSet.tsx";
 import { InSentence, SentenceRecording, WordForms, type StudyProps } from "./WordStudy.tsx";
+import { useTaskOpen } from "../ui/taskOpen.ts";
 
 const FORMS = ["слово", "слова", "слів"] as const;
 /** The dictionary's pages of the core words: the overview, one group (`core:3`), the words said to be unknown but not added yet. */
@@ -70,6 +71,7 @@ function Group({ group, record, mine, onRecord, onAgain, ...p }: Props & { group
   const [check, setCheck] = useState(() => startCoreCheck(round)), [error, setError] = useState<{ text: string; known: boolean } | null>(null);
   const voice = useFinnishVoice(), title = useRef<HTMLHeadingElement>(null);
   const done = coreCheckDone(check), word = round[check.at];
+  useTaskOpen(!done && !!word);
   useLayoutEffect(() => { if (check.at > 0 && !done) { window.scrollTo(0, 0); if (title.current) focusQuietly(title.current); } }, [check.at, done]);
   const back = { label: "До базових слів", go: () => p.go(CORE_PAGE) }, learn = () => p.go("learn");
 

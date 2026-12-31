@@ -293,9 +293,10 @@ test("unseen-diagnostics: per-skill line in progress — the start and each new-
   await expect(listening).toContainText("Початкова діагностика (03.11.2026): 3 з 4 перших відповідей правильні");
   await expect(listening).toContainText("День 7, нове завдання: відкрита зараз");                  // another recording waits
   await expect(page.getByText(/точки не складаються в лінію рівня/)).toBeVisible();
-  const panel = await page.getByRole("tabpanel").innerText();
-  expect(panel).not.toMatch(/\d\s*%/);
-  expect(panel).not.toMatch(/\b(A1|A2|B1|B2)\b(?! і не прогноз)/);
+  // The board above shows the level of the tasks that hold (DEC-09); these lines count first answers and never name a level.
+  await expect(page.getByTestId("levels")).toBeVisible();
+  expect(await page.getByRole("tabpanel").innerText()).not.toMatch(/\d\s*%/);
+  expect(await page.getByTestId("skill-totals").innerText()).not.toMatch(/\b(A1|A2|B1|B2)\b/);
   expect(await serious(page)).toEqual([]);
 });
 

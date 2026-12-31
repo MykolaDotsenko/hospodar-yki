@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
-import { advanceStance, completeStance, createStance, discoveryModeNow, discoveryStatus, emptyStanceInput, localDate, restoreStanceDraft, STANCE_AT, stanceClip, stanceDraft, stanceEnough, stanceOutcomes, stanceResult,
+import { advanceStance, completeStance, createStance, discoveryModeNow, checkSeen, discoveryStatus, emptyStanceInput, localDate, restoreStanceDraft, STANCE_AT, stanceClip, stanceDraft, stanceEnough, stanceOutcomes, stanceResult,
   type LearnerState, type StanceClip, type StanceEvent, type StanceInput, type StanceMode, type StanceResult, type StanceSession, type StanceSet } from "@hospodar/domain";
 import { STANCE_NOTE_UK, stanceRecording, stanceSets } from "../content/stance.ts";
 import { writeFailureAdvice } from "../storage/browserStorageHealth.ts";
@@ -19,6 +19,7 @@ import type { R08Saving } from "./R08MissionScreen.tsx";
 import { cap, OwnText } from "./taskRun.tsx";
 import { startStep } from "../ui/stepStart.ts";
 import { TaskKind } from "../ui/TaskKind.tsx";
+import { AfterCheck, AgainNote, againUk } from "../ui/checkAgain.tsx";
 import { rowLabel } from "../content/taskLabels.ts";
 
 /**
@@ -110,6 +111,7 @@ export function StanceScreen({ onHome, initialId, back, ...saving }: Omit<R08Sav
     const st = statusOf(s);
     if (unfinished.has(s.id)) return "незавершене — продовжиться з того самого місця";
     if (st.state === "new") return "ще не пройдено";
+    const again = againUk(st, today); if (again) return again;
     if (st.state === "due") return "сьогодні: інша людина";
     if (st.state === "waiting") return `інша людина — ${whenUk(st.opens, today)} · перечитати`;
     const o = stanceOutcomes(s.id, snapshot.state.attempts).check;
@@ -141,12 +143,13 @@ function StanceReread({ set, state, onExit, exitLabel = "До списку" }: {
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => { heading.current?.focus(); }, []);
   const status = discoveryStatus(set, state), o = stanceOutcomes(set.id, state.attempts);
-  const parts = [{ clip: set.main, title: "Перший запис", out: o.run, check: false }, ...(status.state === "done" ? [{ clip: set.delayed_check.clip, title: "Через тиждень", out: o.check, check: true }] : [])];
+  const parts = [{ clip: set.main, title: "Перший запис", out: o.run, check: false }, ...(checkSeen(status) ? [{ clip: set.delayed_check.clip, title: "Через тиждень", out: o.check, check: true }] : [])];
   return (
     <section className="panel" data-accent="listening" aria-labelledby="stance-read-title">
       <p className="eyebrow">{EYEBROW} · ставлення й натяк</p>
       <h1 id="stance-read-title" ref={heading} tabIndex={-1}>{set.title_uk}</h1>
-      {status.state === "waiting" && <p className="feedback" role="status">Інша людина — {whenUk(status.opens, localDate())}. Її запису тут не показано.</p>}
+      <AgainNote status={status} />
+      {status.state === "waiting" && !status.again && <p className="feedback" role="status">Інша людина — {whenUk(status.opens, localDate())}. Її запису тут не показано.</p>}
       <p><UkWithFi text={set.rule_uk} /></p>
       {parts.map((p, k) => (
         <div key={p.clip.id}>
@@ -245,7 +248,7 @@ export function StanceRun({ set, mode, preview, onExit, exitLabel = "До спи
   return (
     <section className="panel" data-accent="listening" aria-labelledby="stance-title">
       {preview && <p className="reviewer-banner" role="note">Перегляд для рецензента. Відповіді не зберігаються.</p>}
-      <p className="eyebrow">{EYEBROW} · {check ? "інша людина через тиждень" : "ставлення й натяк"}</p>
+      <p className="eyebrow">{EYEBROW} · {check ? "перевірка через тиждень" : "ставлення й натяк"}</p>
       <h1 id="stance-title" ref={heading} tabIndex={-1}>{title}</h1>
       <TaskKind id={set.id} answered={phase === "done"} />
       {learner && kept && saveState !== "saved" && <p className="feedback" role="status" data-testid="lesson-restored">Незавершене завдання відновлено з цього пристрою — з того самого місця.</p>}
@@ -331,7 +334,7 @@ export function StanceRun({ set, mode, preview, onExit, exitLabel = "До спи
           <p>{preview ? "Перегляд завершено. Нічого не збережено." : "Збережено на цьому пристрої."}</p>
           <Result r={result} check={check} />
           {learner && !check && savedDue && <p>{cap(whenUk(savedDue, localDate()))} — інша людина й новий запис.</p>}
-          {learner && check && <p>Цей набір завершено.</p>}
+          {learner && check && <AfterCheck id={set.id} state={saving?.snapshot.state} done="Цей набір завершено." />}
         </div>
         {session.own && <OwnTextLook id="stance-look" texts={[session.own]} />}
         <div className="actions">

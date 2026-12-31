@@ -120,3 +120,31 @@ test("IV-REQ-03: complete two due novel transfers one by one without merging or 
   expect(content).not.toMatch(/офіційний рівень|YKI 3|\d+\s*%/i);
   expect(await serious(page)).toEqual([]);
 });
+
+test.describe("a slow connection", () => {
+  test.use({ serviceWorkers: "block" });
+  test("UX-05 progress: every late part of the page comes in one go, so an opened «Докладно» never grows under the finger and «На головну» takes the first press", async ({ page }) => {
+    const go: Record<string, () => void> = {}, asked: string[] = [];
+    await page.route(/\/(TextKinds|ProgressBoard)-[^/]*\.js/, async route => {
+      const part = /(TextKinds|ProgressBoard)-/.exec(route.request().url())![1]!;
+      asked.push(part);
+      await new Promise<void>(done => { go[part] = done; });
+      await route.continue();
+    });
+    await page.goto("./");
+    const more = page.getByTestId("progress-more"), wait = page.getByText("Рахую твій прогрес…"), back = page.locator("main").getByRole("button", { name: "На головну" });
+    await page.getByRole("button", { name: /Мій прогрес/ }).first().click();
+    await expect.poll(() => [...new Set(asked)].sort()).toEqual(["ProgressBoard", "TextKinds"]);
+    const waiting = async () => { await expect(wait).toBeVisible(); await expect(more).toHaveCount(0); await expect(back).toHaveCount(0); };   // the header leads Home meanwhile
+    await waiting();
+    const came = page.waitForResponse(/ProgressBoard-[^/]*\.js/);
+    go.ProgressBoard!(); await came;
+    await page.waitForTimeout(300);                                                                 // time enough to draw the half that is here
+    await waiting();
+    go.TextKinds!();
+    await more.locator("summary").first().click();
+    await expect(page.getByRole("heading", { name: "Які тексти даються важче" })).toBeVisible();
+    await back.click();
+    await expect(page.getByTestId("door-learn")).toBeVisible();
+  });
+});

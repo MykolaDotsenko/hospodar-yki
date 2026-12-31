@@ -1,11 +1,11 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
-import { advanceR08, choosesForm, completeMission, createR08Trial, discoveryModeNow, discoveryStatus, dueCards, inputOutcomes, isGovernment, localDate, restoreInputDraft, linkOutcomes, partsOutcomes, r08Draft, r08MeaningOf, r08MissionResult, r08ContrastSet, r08SameMeaning, r08SeenSentence, r08SentenceNow, r08SentenceOf, r08View, restoreLinkDraft, restorePartsDraft, restoreR08Draft, restoreStemDraft, stemOutcomes,
+import { advanceR08, checkReturn, choosesForm, completeMission, createR08Trial, discoveryModeNow, discoveryStatus, dueCards, inputOutcomes, isGovernment, localDate, restoreInputDraft, linkOutcomes, partsOutcomes, r08Draft, r08MeaningOf, r08MissionResult, r08ContrastSet, r08SameMeaning, r08SeenSentence, r08SentenceNow, r08SentenceOf, r08View, restoreLinkDraft, restorePartsDraft, restoreR08Draft, restoreStemDraft, stemOutcomes,
   R08_CHOICE_UK, R08_FAMILY_UK, type InputMode, type InputSet, type LearnerState, type LinkMode, type LinkSet, type PartsMode, type PartsSet, type R08Event, type R08Session, type R08Task, type StemMode, type StemSet } from "@hospodar/domain";
 import { learnerR08Sentences, learnerR08Tasks, r08TaskNow } from "../content/r08.ts";
 import { inputByEar, inputSets } from "../content/structuredInput.ts";
 import { linkSets } from "../content/linkIdeas.ts";
 import { partsSets } from "../content/wordParts.ts";
-import { governmentSets, objectSets, placeSets, STEM_GROUPS, stemSets, wordSets } from "../content/stemForms.ts";
+import { governmentSets, objectSets, placeSets, STEM_GROUPS, stemSets, wordSets, wordSetNow } from "../content/stemForms.ts";
 import type { LearnerRepository } from "../storage/learnerRepository.ts";
 import { writeFailureAdvice } from "../storage/browserStorageHealth.ts";
 import { inputDrafts, linkDrafts, partsDrafts, r08Drafts, stemDrafts } from "../storage/practiceDrafts.ts";
@@ -22,6 +22,7 @@ import { LinkReread, LinkRun } from "./LinkRun.tsx";
 import { PartsReread, WordPartsRun } from "./WordPartsRun.tsx";
 import { voicesOfFolder } from "../content/readers.ts";
 import { startStep } from "../ui/stepStart.ts";
+import { againUk } from "../ui/checkAgain.tsx";
 
 type Snap = { state: LearnerState; revision: number };
 /** A learner run saves through the ordinary mission store; a reviewer preview has none and records nothing. */
@@ -88,7 +89,7 @@ export function R08Screen({ repository, snapshot, onSaved, onHome, initialId, wo
   const stored = r08Drafts.read(), storedInput = inputDrafts.read(), storedStem = stemDrafts.read(), storedLink = linkDrafts.read(), storedParts = partsDrafts.read();
   const unfinished = new Set([...learnerR08Tasks.filter(t => restoreR08Draft(stored[t.id], r08TaskNow(t, snapshot.state, draftOf(stored[t.id])), snapshot.state.attempts)).map(t => t.id),
     ...inputSets.filter(s => restoreInputDraft(storedInput[s.id], s, snapshot.state, today)).map(s => s.id),
-    ...wordSets.filter(s => restoreStemDraft(storedStem[s.id], s, snapshot.state, today)).map(s => s.id),
+    ...wordSets.filter(s => restoreStemDraft(storedStem[s.id], wordSetNow(s, snapshot.state), snapshot.state, today)).map(s => s.id),
     ...linkSets.filter(s => restoreLinkDraft(storedLink[s.id], s, snapshot.state, today)).map(s => s.id),
     ...partsSets.filter(s => restorePartsDraft(storedParts[s.id], s, snapshot.state, today)).map(s => s.id)]);
   const rank = (t: R08Task) => unfinished.has(t.id) ? 0 : due.has(t.id) ? 1 : !known.has(t.id) ? 2 : 3;
@@ -135,6 +136,7 @@ export function R08Screen({ repository, snapshot, onSaved, onHome, initialId, wo
     const st = statusOf(s);
     if (unfinished.has(s.id)) return "незавершене — продовжиться з того самого кроку";
     if (st.state === "new") return "ще не пройдено";
+    const again = againUk(st, today); if (again) return again;
     if (st.state === "due") return "перевірка сьогодні: нові речення, без правила";
     if (st.state === "waiting") return `перевірка на нових реченнях — ${whenUk(st.opens, today)}`;
     const o = inputOutcomes(s.id, snapshot.state.attempts).check;
@@ -144,6 +146,7 @@ export function R08Screen({ repository, snapshot, onSaved, onHome, initialId, wo
     const st = statusOf(s);
     if (unfinished.has(s.id)) return "незавершене — продовжиться з того самого кроку";
     if (st.state === "new") return "ще не пройдено";
+    const again = againUk(st, today, checkReturn(s.id, s.delayed_check.words.length, snapshot.state)?.places.length); if (again) return again;
     if (st.state === "due") return `перевірка сьогодні: ${isGovernment(s) ? "ті самі дієслова, нові речення" : choosesForm(s) ? "нові речення" : "нові слова"}, без правила`;
     if (st.state === "waiting") return `перевірка на нових ${choosesForm(s) ? "реченнях" : "словах"} — ${whenUk(st.opens, today)}`;
     const o = stemOutcomes(s.id, snapshot.state.attempts).check;
@@ -153,6 +156,7 @@ export function R08Screen({ repository, snapshot, onSaved, onHome, initialId, wo
     const st = statusOf(s);
     if (unfinished.has(s.id)) return "незавершене — продовжиться з того самого кроку";
     if (st.state === "new") return "ще не пройдено";
+    const again = againUk(st, today); if (again) return again;
     if (st.state === "due") return "перевірка сьогодні: нові слова, без правила";
     if (st.state === "waiting") return `перевірка на нових словах — ${whenUk(st.opens, today)}`;
     const o = partsOutcomes(s.id, snapshot.state.attempts).check;
@@ -162,6 +166,7 @@ export function R08Screen({ repository, snapshot, onSaved, onHome, initialId, wo
     const st = statusOf(s);
     if (unfinished.has(s.id)) return "незавершене — продовжиться з того самого кроку";
     if (st.state === "new") return "ще не пройдено";
+    const again = againUk(st, today); if (again) return again;
     if (st.state === "due") return "перевірка сьогодні: нові пари, без правила";
     if (st.state === "waiting") return `перевірка на нових парах — ${whenUk(st.opens, today)}`;
     const o = linkOutcomes(s.id, snapshot.state.attempts).check;

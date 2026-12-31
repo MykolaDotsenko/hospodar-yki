@@ -26442,6 +26442,210 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-30-povernennia",
+      "checked_at": "2026-12-30",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-30",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-30-povernennia.md",
+      "not_checked_uk": "Жодна людина цих речень не читала; словника й аналізатора не використано.",
+      "files": [
+        "learning/exercises/b1/grammar/again-words-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/grammar/again-words-v1.json",
+          "id": "again-st-kauppa"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/again-words-v1.json",
+          "id": "again-st-katu"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/again-words-v1.json",
+          "id": "again-st-ilta"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/again-words-v1.json",
+          "id": "again-st-ovi"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/again-words-v1.json",
+          "id": "again-st-vesi"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/again-words-v1.json",
+          "id": "again-st-nainen"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/again-words-v1.json",
+          "id": "again-st-huone"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/again-words-v1.json",
+          "id": "again-st-lukea"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/again-words-v1.json",
+          "id": "again-st-ajatella"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/again-words-v1.json",
+          "id": "again-st-tavata"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/again-words-v1.json",
+          "id": "again-st-kallis"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/again-words-v1.json",
+          "id": "again-st-kysymys"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/again-words-v1.json",
+          "id": "again-st-terveys"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/again-words-v1.json",
+          "id": "again-st-tarvita"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/again-words-v1.json",
+          "id": "again-st-maksaa"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/again-words-v1.json",
+          "id": "again-st-taloja"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/again-words-v1.json",
+          "id": "again-st-ravintoloita"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/again-words-v1.json",
+          "id": "again-st-puhelin"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/again-words-v1.json",
+          "id": "again-st-sekoitus-sanat"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/again-words-v1.json",
+          "id": "again-st-sekoitus-verbit"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/again-words-v1.json",
+          "id": "again-st-sekoitus-pitkat"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/again-words-v1.json",
+          "id": "again-rk-pitaa"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/again-words-v1.json",
+          "id": "again-rk-osallistua"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/again-words-v1.json",
+          "id": "again-rk-auttaa"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/again-words-v1.json",
+          "id": "again-rk-loytaa"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/again-words-v1.json",
+          "id": "again-rk-tuntua"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/again-words-v1.json",
+          "id": "again-rk-oppia"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/again-words-v1.json",
+          "id": "again-rk-tyytyvainen"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/again-words-v1.json",
+          "id": "again-rk-tyo"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/again-words-v1.json",
+          "id": "again-rk-sairastua"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/again-words-v1.json",
+          "id": "again-rk-sekoitus-arki"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/again-words-v1.json",
+          "id": "again-rk-sekoitus-yhteiskunta"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/again-words-v1.json",
+          "id": "again-ob-kielto"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/again-words-v1.json",
+          "id": "again-ob-paljonko"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/again-words-v1.json",
+          "id": "again-ob-kesken"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/again-words-v1.json",
+          "id": "again-ob-kasky"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/again-words-v1.json",
+          "id": "again-ob-monikko"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/again-words-v1.json",
+          "id": "again-ob-kaksi-muotoa"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/again-words-v1.json",
+          "id": "again-ob-sekoitus-koti"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/again-words-v1.json",
+          "id": "again-ob-sekoitus-tyo"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/again-words-v1.json",
+          "id": "again-pa-unohtaa"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/again-words-v1.json",
+          "id": "again-pa-ostaa"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/again-words-v1.json",
+          "id": "again-pa-keittio"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/again-words-v1.json",
+          "id": "again-pa-turku"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/again-words-v1.json",
+          "id": "again-pa-sekoitus-koti"
+        },
+        {
+          "file": "learning/exercises/b1/grammar/again-words-v1.json",
+          "id": "again-pa-sekoitus-asiat"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

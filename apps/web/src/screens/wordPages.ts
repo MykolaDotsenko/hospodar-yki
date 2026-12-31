@@ -4,3 +4,6 @@ export const TODAY_PAGE = "today", TODAY_LEARN = "today:learn", TODAY_NEW = "tod
 export const BASE_PAGE = "base";
 /** The crossword of the learner's own words, and the field that shows how long a break each word stands. */
 export const OWN_CROSSWORD = "crossword:own", FIELD_PAGE = "field";
+/** Words by stage and type (screens/WordTypes.tsx) and the drill of their forms. */
+export const TYPES_PAGE = "types", FORMS_PAGE = "forms";
+export const stagePage = (stage: string, type?: string) => [TYPES_PAGE, stage, type].filter(Boolean).join(":");

@@ -6,11 +6,12 @@
  * built from the verb's question and the type of place. Four banks and four lists, because a wrong stem, a verb's case,
  * the meaning of the object's form and the direction of a place are different mistakes (M3-02).
  */
-import { discoveryStatus, isGovernment, localDate, validateStemSet, type FamilyStatus, type LearnerState, type LocalDate, type StemSet } from "@hospodar/domain";
+import { discoveryStatus, isGovernment, localDate, stemReturn, validateStemSet, type FamilyStatus, type LearnerState, type LocalDate, type StemSet, type StemWord } from "@hospodar/domain";
 import data from "../../../../learning/exercises/b1/grammar/stem-forms-v1.json";
 import government from "../../../../learning/exercises/b1/grammar/verb-government-v1.json";
 import object from "../../../../learning/exercises/b1/grammar/object-case-v1.json";
 import place from "../../../../learning/exercises/b1/grammar/place-cases-v1.json";
+import again from "../../../../learning/exercises/b1/grammar/again-words-v1.json";
 import { learnerPool } from "./release.ts";
 
 export const stemAll: readonly StemSet[] = (data as unknown as { sets: StemSet[] }).sets;
@@ -28,6 +29,20 @@ export const placeSets: readonly StemSet[] = learnerPool(placeAll);
 /** All four lists: every set the word-by-word screen (StemRun.tsx) opens. */
 export const wordSetsAll: readonly StemSet[] = [...stemAll, ...governmentAll, ...objectAll, ...placeAll];
 export const wordSets: readonly StemSet[] = [...stemSets, ...governmentSets, ...objectSets, ...placeSets];
+
+/**
+ * What a missed word of a check comes back with: for every word of every check one more sentence for the same rule, in the
+ * same place of the list (spaced-retrieval, error-bottleneck-deliberate). Each set must hold together as a check of its own.
+ */
+export interface AgainWords { id: string; set_id: string; level: string; title_uk: string; words: StemWord[] }
+export const againAll: readonly AgainWords[] = (again as unknown as { sets: AgainWords[] }).sets;
+/** The set with these sentences in the place of its check. */
+export const withAgain = (set: StemSet, words: readonly StemWord[]): StemSet => ({ ...set, delayed_check: { ...set.delayed_check, words: [...words] } });
+if (!againAll.every(a => { const set = wordSetsAll.find(s => s.id === a.set_id); return !!set && a.id === `again-${set.id}` && validateStemSet(withAgain(set, a.words)); }))
+  throw new Error("again-words-v1.json has an invalid set");
+const againSets = learnerPool(againAll);
+/** The set as this learner meets it now: after a check with misses only the missed words, in new sentences (stemReturn). */
+export const wordSetNow = (set: StemSet, state: Pick<LearnerState, "cards" | "attempts">): StemSet => stemReturn(set, state, againSets.find(a => a.set_id === set.id)?.words);
 
 /** The list's three groups, in the bank's order: one type at a time first, the mixed sets last (interleaving-grammar). */
 export const STEM_GROUPS: readonly { id: string; title_uk: string; of: (s: StemSet) => boolean }[] = [

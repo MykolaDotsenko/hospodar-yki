@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { openProgressDetails, expect, test, type Page, openTile, openLearnPage } from "./fixtures";
+import { openProgressDetails, expect, test, type Page, openTile } from "./fixtures";
 import { readFileSync } from "node:fs";
 import { DIAGNOSTIC_LISTENING_KEYS, throughDiagnosticListening } from "./helpers";
 
@@ -106,7 +106,7 @@ test("Diagnostic self-check: ticks given in one quick burst all stay ticked, are
   // (the boxes sprang back) and the summary then told the learner they had not ticked them.
   await page.locator("fieldset input[type=checkbox]").evaluateAll(boxes => boxes.forEach(b => (b as HTMLInputElement).click()));
   for (const point of ["oma kielitaso", "sopiva aikataulu", "tarkka kysymys"]) await expect(page.getByLabel(point)).toBeChecked();
-  await expect(page.getByText("Чернетка збережена на пристрої.")).toBeVisible();
+  await expect(page.getByText("Чернетку збережено на цьому пристрої.")).toBeVisible();
   await page.reload(); await open(page);
   for (const point of ["oma kielitaso", "sopiva aikataulu", "tarkka kysymys"]) await expect(page.getByLabel(point)).toBeChecked();
   await page.getByLabel("sopiva aikataulu").uncheck();                                             // a tick can still be taken back
@@ -159,8 +159,7 @@ test("Diagnostic: no discard once the reading keys are shown; «ще раз» re
   await expect(await readingLine()).toContainText("2 з 2 перевірених відповідей правильні");
 
   await page.goto("./");
-  await openLearnPage(page);
-  await page.getByRole("button", { name: "Стартова діагностика (ще раз)" }).click();
+  await openTile(page, "nav-diagnostic");
   await expect(page.getByTestId("dg-repeat")).toContainText("цього разу відповіді — повторення, без балу");
   await runReading();
   await expect(page.getByText("Правильно з першої спроби")).toHaveCount(0);

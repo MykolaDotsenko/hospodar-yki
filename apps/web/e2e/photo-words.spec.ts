@@ -42,7 +42,7 @@ test("words of this photo: only after the own description, beside the photo; a m
   const pole = rows.filter({ hasText: "Pysäkillä on katos." }).getByRole("checkbox", { name: "Повторити згодом" });
   await pole.check();
   await pole.uncheck();                                                                            // unmarked again: not scheduled
-  await expect(page.getByText("Чернетка збережена на цьому пристрої.")).toBeVisible();
+  await expect(page.getByText("Чернетку збережено на цьому пристрої.")).toBeVisible();
 
   await page.getByRole("button", { name: "Зберегти та вийти" }).click();
   await expect(page.getByTestId("door-learn")).toBeVisible();

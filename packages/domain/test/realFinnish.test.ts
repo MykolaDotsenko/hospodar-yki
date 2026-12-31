@@ -47,7 +47,7 @@ describe("«Справжня фінська»", () => {
     expect(check.phase).toBe("keys");
     const later = completeReal(state, advanceReal(check, theme, on), theme, new Date("2026-12-14T09:00:00"));
     expect(realOutcomes("rf-home", later.attempts)).toMatchObject({ run: { gaps: { right: 3, of: 5 } }, check: { read: { right: 1, of: 2 }, hear: { right: 2, of: 2 }, gaps: { of: 0 } } });
-    expect(discoveryStatus(theme, later, "2026-12-15").state).toBe("done");
+    expect(discoveryStatus(theme, later, "2026-12-15")).toMatchObject({ state: "waiting", again: true });
   });
 
   it("an unfinished run is replayed step by step; a draft of a run already saved is refused (REL)", () => {
