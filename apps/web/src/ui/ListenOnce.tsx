@@ -50,7 +50,8 @@ export function ListenOnce({ src, span, whole, about, heard, startLabel, doneTex
     if (problem) recheck();
     if (a.error) a.load();
     if (state === "still") { try { a.currentTime = Math.max(0, from - (whole ? 0 : air[0])); } catch { /* before metadata: the browser seeks once it has loaded */ } }
-    a.play().then(() => setState("playing"), (e: unknown) => { const name = (e as { name?: string })?.name; if (name === "AbortError" || (auto && name === "NotAllowedError")) return; failed(); setState("still"); });
+    // The answer may come after this listening has already ended: then nothing plays and nothing changes.
+    a.play().then(() => { if (!a.paused) setState("playing"); }, (e: unknown) => { const name = (e as { name?: string })?.name; if (name === "AbortError" || (auto && name === "NotAllowedError")) return; failed(); setState("still"); });
   }
   return (
     <div className="listen-once" data-state={heard ? "heard" : state} data-testid="listen-once">
