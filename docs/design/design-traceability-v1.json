@@ -13113,6 +13113,10 @@
         {
           "file": "apps/web/src/storage/wordStore.test.ts",
           "contains": "saving one task (a word, a card) carries the learner's paused drafts along; a draft that was already stale stays stale"
+        },
+        {
+          "file": "apps/web/e2e/word-types.spec.ts",
+          "contains": "WEB-07 «Форми слова»: the schedule of forms is in the copy of my data and comes back whole; a refused write changes nothing and a form already practised here is never replaced"
         }
       ],
       "note": "Local export/erase in apps/web is tested; GDPR legal review, restore-from-export and Android Room parity are not done."

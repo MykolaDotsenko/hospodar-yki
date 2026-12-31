@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { addDiagnostic, blankState, buildDataExport, completeMission, inspectWebLearnBackup,
-  newOwnWord, recordDelayedTransfer, serialiseDataExport, type OwnWord, type TransferBank, type LearnerState } from "../src/index.ts";
+  newOwnWord, NO_FORMS, recordDelayedTransfer, serialiseDataExport, withForm, type OwnWord, type TransferBank, type LearnerState } from "../src/index.ts";
 
 const T = new Date("2026-11-04T10:00:00.000Z");
 const saved = () => completeMission(blankState(), {
@@ -67,6 +67,21 @@ describe("Web v1 LEARN restore inspection (fail closed)", () => {
     }
     const orphan = JSON.parse(file(state)); delete orphan.learn.state.archivedDiagnosticIds;
     expect(inspectWebLearnBackup(JSON.stringify(orphan))).toMatchObject({ ok: false, reason: "UNSAFE_LEARN_DATA" });
+  });
+  it("word forms are in the copy with their schedule and come back whole; a copy that would lose or change one is refused", () => {
+    const wordForms = withForm(withForm(NO_FORMS, "tw-hakea/past", true, T), "tw-hakea/now", false, T);
+    const learn = { state: saved(), revision: 2, imports: [] };
+    const text = serialiseDataExport(buildDataExport({ learn: { ...learn, wordForms }, exam: { current: null, history: [] }, exportedAt: T }));
+    expect(inspectWebLearnBackup(text)).toMatchObject({ ok: true, wordForms, counts: { wordForms: 2 } });
+    const older = inspectWebLearnBackup(file());                                         // a copy made before forms were in it
+    expect(older).toMatchObject({ ok: true, wordForms: NO_FORMS });
+    if (older.ok) expect(older.counts).not.toHaveProperty("wordForms");
+    const spoil = (change: (d: { learn: { wordForms: { version: unknown; forms: Record<string, unknown> } | null } }) => void) => { const d = JSON.parse(text); change(d); return inspectWebLearnBackup(JSON.stringify(d)); };
+    expect(spoil(d => { delete d.learn.wordForms!.forms["tw-hakea/now"]; })).toMatchObject({ ok: false, reason: "COUNT_MISMATCH" });
+    expect(spoil(d => { d.learn.wordForms = null; })).toMatchObject({ ok: false, reason: "MALFORMED" });
+    expect(spoil(d => { d.learn.wordForms!.version = 2; })).toMatchObject({ ok: false, reason: "UNSAFE_WORD_FORMS" });
+    for (const bad of [{ stage: 9 }, { due: "2026-02-31" }, { lastCorrect: "yes" }, { note: "extra" }])
+      expect(spoil(d => { Object.assign(d.learn.wordForms!.forms["tw-hakea/now"] as object, bad); })).toMatchObject({ ok: false, reason: "UNSAFE_WORD_FORMS" });
   });
   it("accepts an empty history without EXAM data", () => {
     const text = serialiseDataExport(buildDataExport({

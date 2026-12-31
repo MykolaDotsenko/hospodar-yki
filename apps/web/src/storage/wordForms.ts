@@ -1,7 +1,7 @@
 /**
  * The schedule of word forms («Форми слова», domain formDrill.ts), on this device only. Written and read back before the
  * key is shown; the newest stored record is read before each write, so two tabs keep each other's answers. Erased with
- * LEARN data. Like the answers about the core words it is a help for practice and not part of the data copy.
+ * LEARN data, and part of the copy of all data: these are the learner's own answers and cannot be worked out again.
  */
 import { NO_FORMS, parseFormRecord, withForm, type Card, type FormRecord } from "@hospodar/domain";
 
@@ -16,6 +16,13 @@ export function saveWordForm(key: string, right: boolean, before: Card | undefin
   localStorage.setItem(WORD_FORMS_KEY, text);
   if (localStorage.getItem(WORD_FORMS_KEY) !== text) throw new Error("READBACK_MISMATCH");
   return next;
+}
+/** From a copy, only where no form is stored yet: a record made here is never replaced. Throws when the write is refused. */
+export function restoreWordForms(record: FormRecord): void {
+  if (hasWordForms()) throw Object.assign(new Error("NOT_EMPTY"), { code: "NOT_EMPTY" });
+  const text = JSON.stringify(record);
+  localStorage.setItem(WORD_FORMS_KEY, text);
+  if (localStorage.getItem(WORD_FORMS_KEY) !== text) throw new Error("READBACK_MISMATCH");
 }
 export const hasWordForms = () => Object.keys(readWordForms().forms).length > 0;
 /** Throws when the record is still there afterwards. */
