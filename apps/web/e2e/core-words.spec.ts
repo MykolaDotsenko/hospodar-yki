@@ -116,16 +116,37 @@ test("yki-constructive-alignment: the preparation hub leads to the core words an
   await expect(heading(page, "Базові слова")).toBeVisible();
 });
 
-test("LEARN-16 only core-word answers on the device: they can be erased with the learning progress, and the copy says they are not in it", async ({ page }) => {
+test("LEARN-16/WEB-07 only core-word answers on the device: they are in the copy of my data, go with the learning progress and come back from the copy; a restore the browser refuses leaves nothing half done", async ({ page }) => {
   await openCore(page);
   await page.getByTestId("core-go").click();
-  await round(page, group(1).slice(0, 1), () => true);
+  await round(page, group(1).slice(0, 2), n => n === 0);
+  const before = await stored(page);
+  expect(Object.values(before!.words).map(w => w.known)).toEqual([true, false]);
   await page.goto("./");
   await page.getByRole("button", { name: "Мої дані: копія й видалення" }).click();
-  await expect(page.locator("main")).toContainText("без позначок «знаю» біля базових слів");
+  await expect(page.getByTestId("stored-learn")).toContainText("2 позначки «знаю» або «ще ні»");
+  const [download] = await Promise.all([page.waitForEvent("download"), press(page, "Завантажити мої дані (JSON)")]);
+  const copy = readFileSync((await download.path())!, "utf8");
+  expect(JSON.parse(copy).learn.coreWords).toEqual(before);
   await page.getByLabel("Увесь прогрес навчання").check();
   await page.getByLabel(/введи слово ВИДАЛИТИ/).fill("видалити");
   await page.getByRole("button", { name: "Видалити прогрес навчання" }).click();
   await expect(page.getByText(/Прогрес навчання видалено й перевірено/)).toBeVisible();
   expect(await stored(page)).toBeNull();
+
+  await page.goto("./");
+  await page.getByRole("button", { name: "Мої дані: копія й видалення" }).click();
+  await page.getByLabel(/Копія даних з цієї версії/).setInputFiles({ name: "my-data.json", mimeType: "application/json", buffer: Buffer.from(copy, "utf8") });
+  await expect(page.getByText(/Копію прочитано без втрати записів: 2 позначки/)).toBeVisible();
+  await page.evaluate(k => { const set = Storage.prototype.setItem; (window as unknown as { restoreSet: () => void }).restoreSet = () => { Storage.prototype.setItem = set; };
+    Storage.prototype.setItem = function (key, v) { if (key === k) throw new DOMException("full", "QuotaExceededError"); set.call(this, key, v); }; }, KEY);
+  await page.getByLabel(/Підтверджую: відновлюю лише навчання/).check();
+  await press(page, "Відновити навчання");
+  await expect(page.getByRole("alert")).toBeVisible();
+  await expect(page.getByTestId("stored-learn")).toContainText("ще нічого не збережено");
+  await page.evaluate(() => (window as unknown as { restoreSet: () => void }).restoreSet());
+  await press(page, "Відновити навчання");
+  await expect(page.getByText(/Навчання відновлено та перечитано зі сховища/)).toBeVisible();
+  await page.reload();
+  expect(await stored(page)).toEqual(before);
 });

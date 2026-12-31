@@ -9,6 +9,8 @@ import { parseProgressLog, type ProgressLog } from "./progressLevel.ts";
 import { readState, isOwnCue, isConfidence, isArchivedDiagnosticIds, isArchivedSkillStartDates, isArchivedFirstDiagnostics, HISTORY_LIMIT, ERROR_LIMIT, INTERVAL_DAYS, type LearnerState } from "./learner.ts";
 import { verifyDataExport, type DataExport, type DataExportCounts } from "./dataExport.ts";
 import { validOwnWords, type OwnWord } from "./ownWords.ts";
+import { NO_FORMS, parseFormRecord, type FormRecord } from "./formDrill.ts";
+import { NO_CORE_ANSWERS, parseCoreRecord, type CoreRecord } from "./coreWords.ts";
 
 export const MAX_WEB_BACKUP_CHARS = 8_000_000;
 export type WebRestoreImport = {
@@ -18,8 +20,8 @@ export type WebRestoreImport = {
   importedAt: string; revision: number;
 };
 export type WebLearnRestoreCheck =
-  | { ok: true; state: LearnerState; imports: WebRestoreImport[]; words: OwnWord[]; /** Derived data: a damaged entry is dropped, never a reason to refuse the copy. */ progress: ProgressLog; counts: DataExportCounts; hasExamData: boolean }
-  | { ok: false; reason: "TOO_LARGE" | "NOT_JSON" | "WRONG_FORMAT" | "UNSUPPORTED_VERSION" | "MALFORMED" | "COUNT_MISMATCH" | "UNSAFE_LEARN_DATA" | "UNSAFE_IMPORT_RECEIPTS" | "UNSAFE_WORDS" };
+  | { ok: true; state: LearnerState; imports: WebRestoreImport[]; words: OwnWord[]; /** Derived data: a damaged entry is dropped, never a reason to refuse the copy. */ progress: ProgressLog; /** The learner's own answers: taken only whole, like the words. */ wordForms: FormRecord; coreWords: CoreRecord; counts: DataExportCounts; hasExamData: boolean }
+  | { ok: false; reason: "TOO_LARGE" | "NOT_JSON" | "WRONG_FORMAT" | "UNSUPPORTED_VERSION" | "MALFORMED" | "COUNT_MISMATCH" | "UNSAFE_LEARN_DATA" | "UNSAFE_IMPORT_RECEIPTS" | "UNSAFE_WORDS" | "UNSAFE_WORD_FORMS" | "UNSAFE_CORE_WORDS" };
 
 type Rec = Record<string, unknown>;
 const obj = (v: unknown): v is Rec => v !== null && typeof v === "object" && !Array.isArray(v);
@@ -123,8 +125,13 @@ export function inspectWebLearnBackup(text: string): WebLearnRestoreCheck {
   if (!validState(data.learn.state)) return { ok: false, reason: "UNSAFE_LEARN_DATA" };
   if (!validImports(data.learn.importReceipts)) return { ok: false, reason: "UNSAFE_IMPORT_RECEIPTS" };
   if (!validOwnWords(data.learn.words ?? [])) return { ok: false, reason: "UNSAFE_WORDS" };
+  // The tolerant reader drops what it does not know; a copy that would lose anything that way is refused.
+  const wordForms = data.learn.wordForms === undefined ? NO_FORMS : parseFormRecord(data.learn.wordForms);
+  if (!wordForms || (data.learn.wordForms && stable(wordForms) !== stable(data.learn.wordForms))) return { ok: false, reason: "UNSAFE_WORD_FORMS" };
+  const coreWords = data.learn.coreWords === undefined ? NO_CORE_ANSWERS : parseCoreRecord(data.learn.coreWords);
+  if (!coreWords || (data.learn.coreWords && stable(coreWords) !== stable(data.learn.coreWords))) return { ok: false, reason: "UNSAFE_CORE_WORDS" };
   if (!integer(data.learn.revision) || !utc(data.exportedAt) || typeof data.contentVersion !== "string")
     return { ok: false, reason: "MALFORMED" };
-  return { ok: true, state: data.learn.state, imports: data.learn.importReceipts, words: data.learn.words ?? [], progress: parseProgressLog(data.learn.progress),
+  return { ok: true, state: data.learn.state, imports: data.learn.importReceipts, words: data.learn.words ?? [], progress: parseProgressLog(data.learn.progress), wordForms, coreWords,
     counts: basic.counts, hasExamData: basic.counts.examCurrent > 0 || basic.counts.examHistory > 0 };
 }

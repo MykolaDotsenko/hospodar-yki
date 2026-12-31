@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, openTile, test, type Page } from "./fixtures";
 
@@ -91,4 +92,59 @@ test("«Форми слова»: an answer the browser refuses to keep is not ju
   await press(page, "Повторити збереження");
   await expect(page.getByTestId("form-verdict")).toBeVisible();
   expect(Object.keys((await stored(page)).forms)).toHaveLength(1);
+});
+
+test("WEB-07 «Форми слова»: the schedule of forms is in the copy of my data and comes back whole; a refused write changes nothing and a form already practised here is never replaced", async ({ page }) => {
+  await page.goto("./");
+  await openTile(page, "nav-words");
+  await page.getByTestId("to-types").click();
+  await page.getByTestId("type-a13-noun").click();
+  await page.getByTestId("type-list").click();
+  await press(page, /^Позначити наступні/);
+  await press(page, /^Додати: 8$/);
+  await press(page, "Вчити");
+  await press(page, "Завершити зараз");
+  await page.getByTestId("type-forms").click();
+  for (let n = 0; n < 2; n++) { await press(page, "Не пам'ятаю"); await press(page, "Далі"); }
+  const before = await stored(page);
+  expect(Object.keys(before.forms)).toHaveLength(2);
+
+  const data = async () => { await page.goto("./"); await press(page, "Мої дані: копія й видалення"); };
+  await data();
+  await expect(page.getByTestId("stored-learn")).toContainText("2 форми слів");
+  const [download] = await Promise.all([page.waitForEvent("download"), press(page, "Завантажити мої дані (JSON)")]);
+  const copy = readFileSync((await download.path())!, "utf8");
+  expect(JSON.parse(copy).learn.wordForms).toEqual(before);
+  const choose = async () => {
+    await page.getByLabel(/Копія даних з цієї версії/).setInputFiles({ name: "my-data.json", mimeType: "application/json", buffer: Buffer.from(copy, "utf8") });
+    await expect(page.getByText(/Копію прочитано без втрати записів: .*2 форми слів/)).toBeVisible();
+  };
+  await choose();
+  await expect(page.getByText(/Для відновлення потрібен порожній профіль/)).toBeVisible();
+  await page.getByLabel("Увесь прогрес навчання").check();
+  await page.getByLabel(/введи слово ВИДАЛИТИ/).fill("ВИДАЛИТИ");
+  await press(page, "Видалити прогрес навчання");
+  await expect(page.getByText(/Прогрес навчання видалено й перевірено/)).toBeVisible();
+  expect(await stored(page)).toBeNull();
+
+  // Only forms are stored here: still not an empty profile, so nothing of them can be replaced.
+  await page.evaluate(([k, v]) => localStorage.setItem(k!, v!), [KEY, JSON.stringify({ version: 1, forms: { "tw-oma/part": Object.values(before.forms)[0] } })]);
+  await data(); await choose();
+  await expect(page.getByText(/Для відновлення потрібен порожній профіль/)).toBeVisible();
+  await expect(page.getByRole("button", { name: "Відновити навчання" })).toHaveCount(0);
+  await page.evaluate(k => localStorage.removeItem(k), KEY);
+
+  await data(); await choose();
+  await page.evaluate(k => { const set = Storage.prototype.setItem; (window as unknown as { back: () => void }).back = () => { Storage.prototype.setItem = set; };
+    Storage.prototype.setItem = function (key, v) { if (key === k) throw new DOMException("full", "QuotaExceededError"); set.call(this, key, v); }; }, KEY);
+  await page.getByLabel(/Підтверджую: відновлюю лише навчання/).check();
+  await press(page, "Відновити навчання");
+  await expect(page.getByRole("alert")).toBeVisible();
+  await expect(page.getByTestId("stored-learn")).toContainText("ще нічого не збережено");
+  await page.evaluate(() => (window as unknown as { back: () => void }).back());
+  await press(page, "Відновити навчання");
+  await expect(page.getByText(/Навчання відновлено та перечитано зі сховища/)).toBeVisible();
+  await expect(page.getByTestId("stored-learn")).toContainText("8 слів у словнику, 2 форми слів");
+  await page.reload();
+  expect(await stored(page)).toEqual(before);
 });
