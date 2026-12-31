@@ -9,7 +9,9 @@ import { expect, openTile, test, type Page, tileSays } from "./fixtures";
 interface Item { kind: "choose" | "write"; prompt_fi: string; uk: string; answer_fi: string; options_fi?: string[]; why_uk: string; slips: { fi: string; uk: string }[] }
 interface Rule { id: string; level: string; title_uk: string; guess: { answer: number }; rule_uk: string[]; lesson: Item[]; mix: Item[]; check: Item[]; check_later: Item[] }
 const { rules } = JSON.parse(readFileSync(new URL("../../../learning/exercises/grammar/path/grammar-path-v1.json", import.meta.url), "utf8")) as { rules: Rule[] };
-const byPrompt = new Map(rules.flatMap(r => [...r.lesson, ...r.mix, ...r.check, ...r.check_later].map(i => [i.prompt_fi + i.uk, i] as const)));
+const { rules: further } = JSON.parse(readFileSync(new URL("../../../learning/exercises/grammar/path/grammar-path-again-v1.json", import.meta.url), "utf8")) as { rules: { rule_id: string; items: Item[] }[] };
+const again = further.find(f => f.rule_id === rules[0]!.id)!.items;
+const byPrompt = new Map([...rules.flatMap(r => [...r.lesson, ...r.mix, ...r.check, ...r.check_later]), ...again].map(i => [i.prompt_fi + i.uk, i] as const));
 const [one, two] = rules as [Rule, Rule], DRAFTS = "hospodar-yki:web:grammar-path-drafts:v1";
 const serious = async (page: Page) => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
   .violations.filter(v => ["serious", "critical"].includes(v.impact ?? "")).map(v => v.id);
@@ -187,4 +189,53 @@ test("the path of rules: the short check of a level says where to start and lock
   await press(page, "Перевірити здогад");
   expect(await fits()).toBe(true);
   await shot(page, "path-rule-320");
+});
+
+test("the path of rules: a rule that did not hold after a month comes back in a week with sentences not met before, and is done only when a month later it held", async ({ page }) => {
+  test.slow();
+  const on = async (day: string) => { await page.clock.setFixedTime(new Date(`${day}T09:00:00+02:00`)); await page.reload(); await openPath(page); await press(page, "Почати перевірку"); };
+  /** Five sentences, the first `wrong` of them with a slip; the prompts that were asked. */
+  const five = async (wrong: number) => {
+    const asked: string[] = [];
+    for (let n = 1; n <= 5; n++) {
+      await expect(heading(page, `Речення ${n} з 5`)).toBeVisible();
+      const item = await now(page);
+      asked.push(item.prompt_fi);
+      await give(page, item, n <= wrong ? item.slips[0]!.fi : item.answer_fi, "Далі");
+    }
+    await expect(page.locator("main")).toContainText(`Правильно з першої спроби: ${5 - wrong} з 5`);
+    return asked;
+  };
+  const own = async () => { await press(page, "До власного речення"); await page.getByLabel(/Твій текст фінською/).fill("Me puhumme suomea."); await press(page, "Завершити"); };
+  await page.clock.install({ time: new Date("2026-12-23T09:00:00+02:00") });
+  await page.goto("./");
+  await openPath(page);
+  await page.getByTestId("path-lead").getByRole("button").click();
+  await lesson(page, one);
+  await on("2026-12-30");
+  await five(0);
+  await own();
+  await expect(page.getByTestId("path-done")).toContainText("Тримається. Ще одна перевірка");
+  await on("2027-01-29");
+  await five(2);
+  await own();
+  await expect(page.getByTestId("path-done")).toContainText("Поки не тримається, тож правило повернеться");
+  expect(await serious(page)).toEqual([]);
+  await shot(page, "path-returns");
+
+  await on("2027-02-05");
+  await expect(page.locator(".eyebrow")).toContainText("ще раз без правила");
+  await expect(page.getByTestId("rule-text")).toHaveCount(0);
+  expect(await five(1)).toEqual(again.slice(0, 5).map(i => i.prompt_fi));
+  expect(await serious(page)).toEqual([]);
+  await shot(page, "path-again");
+  await press(page, "Завершити");                                                                // sentences only: no own text is asked again
+  await expect(page.getByTestId("path-done")).toContainText("Тримається. Ще одна перевірка");
+  await on("2027-03-07");
+  expect(await five(0)).toEqual(again.slice(5).map(i => i.prompt_fi));
+  await press(page, "Завершити");
+  await expect(page.getByTestId("path-done")).toContainText("Через місяць правило тримається.");
+  await shot(page, "path-held");
+  await press(page, "До списку");
+  await expect(page.locator(`[data-opens="path:${one.id}"]`)).toContainText("востаннє 5 з 5");
 });

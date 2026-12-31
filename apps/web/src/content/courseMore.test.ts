@@ -1,9 +1,11 @@
-import { addDiagnostic, blankState, courseMoves, type LearnerState } from "@hospodar/domain";
+import { addDiagnostic, advancePath, blankState, completePath, courseMoves, createPath, nearRefs, type LearnerState } from "@hospodar/domain";
 import { describe, expect, it } from "vitest";
 import { courseTask, courseUnits, moveTasks, taskById } from "./course.ts";
 import { courseKit, firstScore, isExtra, levelStep, moreFor, nearForms } from "./courseMore.ts";
 import { examBank, examBlueprints } from "./exam.ts";
+import { nearBank, nearSets } from "./grammarPath.ts";
 import { labelledTexts } from "./kindTexts.ts";
+import { nearNames } from "./nearSets.ts";
 import { listeningLessons } from "./listening.ts";
 import plan from "../../../../learning/plans/course-more-v1.json";
 
@@ -26,7 +28,7 @@ describe("RANGE-02 one more task of the same kind: what the course can offer", (
     for (const t of labelledTexts) expect(levelStep(t.label.level), `${t.id}: ${t.label.level}`).not.toBeNull();
   });
 
-  it("a grammar set gets the near tasks the plan names, all of them real; the few sets without one are known", () => {
+  it("every grammar set of the course has near tasks, all of them real", () => {
     const forms = tasksOf("form");
     for (const [id, near] of Object.entries(nearForms)) {
       expect(forms, id).toContain(id);
@@ -36,6 +38,7 @@ describe("RANGE-02 one more task of the same kind: what the course can offer", (
       expect(courseKit.spare(id).map(s => s.task.id)).toEqual([...near]);
     }
     expect([...Object.keys(nearForms), ...plan.none].sort(), "each grammar set of the course is decided: with near tasks or without").toEqual([...forms].sort());
+    expect(plan.none).toEqual([]);
     for (const id of tasksOf("phrases", "speaking", "writing")) expect(courseKit.spare(id), id).toEqual([]);
   });
 
@@ -72,6 +75,30 @@ describe("RANGE-02 one more task of the same kind: what the course can offer", (
       seen++;
     }
     expect(seen).toBeGreaterThanOrEqual(30);
+  });
+
+  it("a set with nothing near in the bank has six sentences of its own: offered after a bad run of that very set, not after a good one, and not again once done", () => {
+    expect(nearSets.map(s => [s.id, s.after, s.title_uk])).toEqual(nearNames.map(s => [s.id, s.after, s.title_uk]));   // the light index is the bank
+    const tags: Record<string, [string, string]> = { si: ["si run c:1/6 ear:0", "si run c:6/6 ear:0"], st: ["st run w:1/6 s:0", "st run w:6/6 s:0"], li: ["li run w:1/6 o:0", "li run w:6/6 o:0"] };
+    for (const set of nearSets) {
+      expect(nearForms[set.after], set.id).toEqual([set.id]);
+      const unit = courseUnits.find(u => u.steps.some(s => s.tasks.some(t => t.id === set.after)))!, title = courseTask(set.after).title;
+      expect(set.title_uk, set.id).not.toBe(title);
+      const tag = tags[set.after.slice(0, 2)];
+      if (!tag) continue;
+      const ran = (right: boolean): LearnerState => ({ ...structuredClone(blankState()), attempts: [{ taskId: set.after, grammarTag: tag[Number(right)], firstCorrect: right, completedAt: at(1) }] }) as unknown as LearnerState;
+      expect(moreFor(unit, ran(false)), set.id).toMatchObject({ after: { id: set.after }, task: { id: set.id }, easier: false });
+      let run = createPath(set.id, "near", nearRefs(set), nearBank);
+      for (let n = 0; run.phase !== "done" && n < 40; n++) run = advancePath(run, nearBank, run.phase === "item" ? { type: "ANSWER", answer: set.items[run.answers.length]!.answer_fi } : { type: "CONTINUE" });
+      expect(moreFor(unit, completePath(ran(false), run, new Date(at(20)))), set.id).toBeNull();
+    }
+  });
+
+  it("speaking in general and phrases of a letter are counted too: what the app cannot judge is left out of the count", () => {
+    const ran = (id: string, tag: string) => ({ ...structuredClone(blankState()), attempts: [{ taskId: id, grammarTag: tag, firstCorrect: false, completedAt: at(1) }] }) as unknown as LearnerState;
+    expect(firstScore("ge-voi", ran("ge-voi", "ge run w:2/6 o:1 n:2/3"))).toEqual({ right: 2, of: 5 });
+    expect(firstScore("ge-voi", ran("ge-voi", "ge run w:0/6 o:6 n:2/3"))).toBeNull();
+    expect(firstScore("lp-toinen-puoli", ran("lp-toinen-puoli", "lp run s:4/6 w:3/8"))).toEqual({ right: 3, of: 8 });
   });
 
   it("the easiest stage has recordings to spare too", () => {

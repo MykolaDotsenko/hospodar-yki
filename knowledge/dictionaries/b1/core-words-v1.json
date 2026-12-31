@@ -19,14 +19,14 @@
       "word_fi": "tulla",
       "forms_fi": "tulen, tuli, tullut",
       "asks_fi": "mistä? mihin?",
-      "meaning_uk": "приходити, приїжджати",
+      "meaning_uk": "приходити, приїжджати; ставати (ким, яким)",
       "sentence_fi": "Mihin aikaan tulet töistä kotiin?",
       "mark_fi": "tulet",
       "sentence_uk": "О котрій ти приходиш із роботи додому?",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-perussanat",
-        "content_hash": "sha256:15d0d1aaf09e02b30faa9fa2e9d6badae91a768b36da9abf085b5beda3889106"
+        "round": "2026-12-31-pravyla",
+        "content_hash": "sha256:c417a1ae7c38faaa73138ea647e76f87a3d16077cc8a1a200871037c053a9f82"
       }
     },
     {
@@ -10496,14 +10496,14 @@
       "pos": "adjective",
       "word_fi": "varsinainen",
       "forms_fi": "varsinaisen, varsinaista, varsinaisia",
-      "meaning_uk": "власне, основний",
+      "meaning_uk": "основний, справжній",
       "sentence_fi": "Varsinainen työ alkaa vasta huomenna.",
       "mark_fi": "Varsinainen",
-      "sentence_uk": "Власне робота почнеться лише завтра.",
+      "sentence_uk": "Основна робота почнеться лише завтра.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-24-perussanat",
-        "content_hash": "sha256:54c2e08f2f4fad81bb9f90f25eafa9a99b28283e850d9761e03dd3888cefc3f3"
+        "round": "2026-12-31-pravyla",
+        "content_hash": "sha256:067f767f0cec1abc0ef036b7c7abbb2c75fde3b9db5b54206f8c51621a9ed7ae"
       }
     },
     {
@@ -12762,14 +12762,14 @@
       "pos": "noun",
       "word_fi": "kohde",
       "forms_fi": "kohteen, kohdetta, kohteita",
-      "meaning_uk": "місце подорожі, туристичний напрямок; об'єкт, ціль",
+      "meaning_uk": "об'єкт, ціль; туристичний напрямок",
       "sentence_fi": "Lappi on suosittu kohde myös kesällä.",
       "mark_fi": "kohde",
       "sentence_uk": "Лапландія — популярний туристичний напрямок і влітку.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-26-sanat",
-        "content_hash": "sha256:e6e41b0ec1cdbbe5912e82616b0272cb3204eb586aa921abe74a8497de84ff55"
+        "round": "2026-12-31-pravyla",
+        "content_hash": "sha256:126bbe0f8deda01a931f9e21e544a92f17c136570278efbc6097bf60e9aa186c"
       }
     },
     {
@@ -16650,14 +16650,14 @@
       "pos": "adjective",
       "word_fi": "runsas",
       "forms_fi": "runsaan, runsasta, runsaita",
-      "meaning_uk": "щедрий, багатий, рясний",
+      "meaning_uk": "рясний, багатий, чималий; трохи більше ніж",
       "sentence_fi": "Hotellissa oli todella runsas aamiainen.",
       "mark_fi": "runsas",
-      "sentence_uk": "У готелі був справді щедрий сніданок.",
+      "sentence_uk": "У готелі був справді багатий сніданок.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-26-sanat",
-        "content_hash": "sha256:60e6f193ee4d858e9e54c63cdfdc027cf0c375fe28d55f676b651aa722d36fde"
+        "round": "2026-12-31-pravyla",
+        "content_hash": "sha256:b4b05b9825dc75579995a8a66ae8d1500670e9476f6615ae7365afa6a8053f2d"
       }
     },
     {
@@ -17583,14 +17583,14 @@
       "pos": "adjective",
       "word_fi": "reilu",
       "forms_fi": "reilun, reilua, reiluja",
-      "meaning_uk": "справедливий, чесний",
+      "meaning_uk": "справедливий, чесний; трохи більше ніж",
       "sentence_fi": "Olisi reilua jakaa kulut puoliksi.",
       "mark_fi": "reilua",
       "sentence_uk": "Було б справедливо поділити витрати навпіл.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-26-sanat",
-        "content_hash": "sha256:6a547b8cd6dbbd1492e72756940469593687acc363f54d1d90ed5e8a31c5784f"
+        "round": "2026-12-31-pravyla",
+        "content_hash": "sha256:c2bc5e679e694fd35d36f84646d8ca6b22cda030db32f674da9e649c3c9cd07c"
       }
     },
     {

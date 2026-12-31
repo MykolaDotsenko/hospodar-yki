@@ -253,14 +253,14 @@
       "id": "iw-vaihtoehto",
       "group": "task",
       "word_fi": "vaihtoehto",
-      "meaning_uk": "варіант (відповіді)",
+      "meaning_uk": "варіант, альтернатива",
       "sentence_fi": "Vain yksi vaihtoehto on oikein.",
       "mark_fi": "vaihtoehto",
       "sentence_uk": "Правильний лише один варіант.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-ohjeet",
-        "content_hash": "sha256:5c42da7683163853b631090c025721caab4db268523c70169c1c5c1266de1d9f"
+        "round": "2026-12-31-pravyla",
+        "content_hash": "sha256:c6766ecf5d5e1f087984efdcb71b0135d52c70a0a486d0523da9910eff1578d3"
       }
     },
     {
@@ -281,14 +281,14 @@
       "id": "iw-kohta",
       "group": "task",
       "word_fi": "kohta",
-      "meaning_uk": "пункт; місце в тексті",
+      "meaning_uk": "місце, пункт (у тексті, завданні)",
       "sentence_fi": "Vastaa tehtävän jokaiseen kohtaan.",
       "mark_fi": "kohtaan",
       "sentence_uk": "Дай відповідь на кожен пункт завдання.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-ohjeet",
-        "content_hash": "sha256:9eee611b3dd202537e382148178febc1dd00a80933c9dee01f991326fbd30a0b"
+        "round": "2026-12-31-pravyla",
+        "content_hash": "sha256:3ede22fc1bd1726f99b5ab4fd0ce4c07fda1477fd9f1af84cc2192ab0337134d"
       }
     },
     {

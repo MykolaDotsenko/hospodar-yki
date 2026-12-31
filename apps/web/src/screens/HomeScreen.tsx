@@ -72,7 +72,7 @@ function describe(a: TodayAction, recalls: RecallsDue = { external: a.count, pic
       why: "Чому зараз: настав запланований день повторення саме цих фраз." };
     case "grammar_review": return { title: `Повтори граматичні завдання, заплановані на сьогодні: ${a.count}.`, go: "mission", cta: "Повторити граматику",
       why: "Чому зараз: настав запланований день повторення цих завдань." };
-    case "form_check": if (moves.form!.view === "rules") return { title: `П'ять нових речень без правила: «${moves.form!.title_uk}».`, go: "rules", cta: "Почати перевірку", form: moves.form,
+    case "form_check": if (moves.form!.view === "rules") return { title: `П'ять речень без правила: «${moves.form!.title_uk}».`, go: "rules", cta: "Почати перевірку", form: moves.form,
       why: `Чому зараз: настав день перевірки цього правила. Нові речення показують, чи тримається воно без підказки.${a.count > 1 ? ` Таких перевірок зараз ${a.count}.` : ""}` };
       if (moves.form!.view === "sentences") return moves.form!.fresh ? { title: `Вісім нових речень: «${moves.form!.title_uk}».`, go: "sentences", cta: "До нових речень", form: moves.form,
       why: `Чому зараз: минуло два тижні, відколи набір двічі вийшов майже без помилок. Нові речення показують, чи тримаються самі правила.${a.count > 1 ? ` Таких перевірок зараз ${a.count}.` : ""}` } : { title: `Ще раз цілі речення: «${moves.form!.title_uk}».`, go: "sentences", cta: "Згадати речення", form: moves.form,

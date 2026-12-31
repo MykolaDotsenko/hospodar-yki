@@ -17,6 +17,8 @@ import againWords from "../../../../learning/exercises/b1/grammar/again-words-v1
 import placeCases from "../../../../learning/exercises/b1/grammar/place-cases-v1.json";
 import government from "../../../../learning/exercises/b1/grammar/verb-government-v1.json";
 import grammarPath from "../../../../learning/exercises/grammar/path/grammar-path-v1.json";
+import grammarAgain from "../../../../learning/exercises/grammar/path/grammar-path-again-v1.json";
+import nearSets from "../../../../learning/exercises/grammar/near/near-sets-v1.json";
 import wholeSentences from "../../../../learning/exercises/grammar/sentences/whole-sentences-v1.json";
 import courierGames from "../../../../learning/exercises/games/courier-v1.json";
 import roomGames from "../../../../learning/exercises/games/room-v1.json";
@@ -195,6 +197,12 @@ export const reviewBanks: ReviewBank[] = [
   { id: "grammar-path", title_uk: "Граматика крок за кроком: правила A1.3–B2.1", skills: ["grammar", "writing"], audio: false, source: ORIGINAL,
     where_uk: "Вивчення фінської → «Граматика крок за кроком»: перший прохід правила (тут); через 7 і 30 днів — інші речення", walk: { screen: "rules", perItem: true },
     ...rows(grammarPath, "rules", "learning/exercises/grammar/path/grammar-path-v1.json") },
+  { id: "grammar-path-again", title_uk: "Граматика крок за кроком: речення для правил, які ще не втрималися", skills: ["grammar"], audio: false, source: ORIGINAL,
+    where_uk: "Вивчення фінської → «Граматика крок за кроком»: після обох перевірок, коли правило повертається; тут – усі десять речень поспіль, учень отримує по п'ять", walk: { screen: "rules", perItem: true },
+    ...rows(grammarAgain, "rules", "learning/exercises/grammar/path/grammar-path-again-v1.json") },
+  { id: "near-sets", title_uk: "Ще одне на те саме: шість речень після граматичного набору курсу", skills: ["grammar"], audio: false, source: ORIGINAL,
+    where_uk: "Курс за темами: після граматичного набору, у якому перші відповіді вийшли погано", walk: { screen: "rules", perItem: true },
+    ...rows(nearSets, "sets", "learning/exercises/grammar/near/near-sets-v1.json") },
   { id: "whole-sentences", title_uk: "Цілі речення: 15 наборів A1.3–B2.1", skills: ["grammar", "writing"], audio: true, source: ORIGINAL,
     where_uk: "Вивчення фінської → «Цілі речення»: перше заняття набору (тут); через два тижні — вісім нових речень", walk: { screen: "sentences", perItem: true },
     ...rows(wholeSentences, "sets", "learning/exercises/grammar/sentences/whole-sentences-v1.json") },

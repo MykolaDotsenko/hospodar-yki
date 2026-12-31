@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { advancePath, checkRefs, completePath, createPath, keysAtEnd, lessonRefs, localDate, mixDue, nextRule, normalizeFinnish, pathAt, pathDraft, pathLeft, pathMissed, pathResult, probeId, probeRefs, refItem,
-  restorePathDraft, ruleMet, ruleOutcomes, ruleProbe, ruleSlip, ruleStatus, warmUpRefs, WARM_UP, WARM_UP_ID, type GrammarRule, type LearnerState, type PathAnswer, type PathEvent, type PathKind, type PathSession, type RuleItem, type RuleLevel, type RuleRef } from "@hospodar/domain";
-import { pathBank, ruleLevels, rules } from "../content/grammarPath.ts";
+import { advancePath, checkIsNew, checkRefs, completePath, createPath, keysAtEnd, lessonRefs, localDate, mixDue, nearRefs, nextRule, normalizeFinnish, pathAt, pathDraft, pathLeft, pathMissed, pathResult, probeId, probeRefs, refItem,
+  restorePathDraft, ruleMet, ruleOutcomes, ruleProbe, ruleSlip, ruleStatus, warmUpRefs, RULE_CHECK_STEADY, WARM_UP, WARM_UP_ID, type CheckRun, type GrammarRule, type LearnerState, type NearSet, type PathAnswer, type PathEvent, type PathKind, type PathSession, type RuleItem, type RuleLevel, type RuleRef } from "@hospodar/domain";
+import { nearBank, nearSets, pathBank, ruleLevels, rules } from "../content/grammarPath.ts";
 import type { LearnerRepository } from "../storage/learnerRepository.ts";
 import { writeFailureAdvice } from "../storage/browserStorageHealth.ts";
 import { pathDrafts } from "../storage/practiceDrafts.ts";
@@ -53,6 +53,11 @@ export function RuleText({ rule, examples = false }: { rule: GrammarRule; exampl
     </div>
   );
 }
+/** The rule a sentence belongs to, to read beside it: a rule of the path, or the short one of a near set. */
+function RuleOf({ id }: { id: string }) {
+  const rule = pathBank.get(id), near = nearSets.find(s => s.id === id);
+  return rule ? <RuleText rule={rule} /> : near ? <p><Uk text={near.rule_uk} /></p> : null;
+}
 /** One sentence with its key; the learner's own first answer when it was another one. */
 function Keyed({ item, answer, of }: { item: RuleItem; answer?: PathAnswer; of?: string }) {
   const [before = "", after = ""] = item.prompt_fi.split("___"), slip = answer && !answer.correct ? ruleSlip(item, answer.answer) : null;
@@ -78,12 +83,12 @@ function RuleReread({ rule, state, onExit, exitLabel, related, onTask, onAgain }
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => { heading.current?.focus(); }, []);
   const st = ruleStatus(rule, state), o = ruleOutcomes(rule.id, state.attempts);
-  const lines = [["Перший раз", o.run], [st.state === "done" ? "Через тиждень" : "Перевірка", o.d7], ["Через місяць", o.d30]] as const;
+  const lines = [["Перший раз", o.run], [st.state === "done" ? "Через тиждень" : "Перевірка", o.d7], ["Через місяць", o.d30], ["Востаннє", o.again]] as const, fresh = st.state === "waiting" && checkIsNew(rule, st.run, state.cards[rule.id]?.reviews);
   return (
     <section className="panel" aria-labelledby="rule-read-title">
       <Eyebrow accent="grammar">Граматика крок за кроком · {rule.level}</Eyebrow>
       <h1 id="rule-read-title" ref={heading} tabIndex={-1}><Uk text={rule.title_uk} /></h1>
-      {st.state === "waiting" && <p className="feedback" role="status">П'ять нових речень на це правило — {whenUk(st.opens, localDate())}. Їх тут не показано.</p>}
+      {st.state === "waiting" && <p className="feedback" role="status">П'ять {fresh ? "нових речень" : "речень"} на це правило — {whenUk(st.opens, localDate())}. Їх тут не показано.</p>}
       <RuleText rule={rule} examples />
       {lines.some(([, v]) => v) && <ul className="skill-lines">{lines.map(([name, v]) => v && <li key={name}>{name}: {v.right} з {v.of} з першої спроби</li>)}</ul>}
       <Related items={related} onTask={onTask} />
@@ -107,10 +112,10 @@ type Mode = "save" | "again" | "preview";
 export function PathRun({ run, mode = "save", saving, onExit, exitLabel = "До списку", onNext, onRule, related = [], onTask }: {
   run: Run; mode?: Mode; saving?: PathSaving; onExit: () => void; exitLabel?: string; onNext?: { label: string; go: () => void } | null; onRule?: (id: string) => void; related?: Target[]; onTask?: (t: Target) => void;
 }) {
-  const keep = mode === "save" && !!saving, reviews = saving?.snapshot.state.cards[run.id]?.reviews ?? 0;
+  const bank = run.kind === "near" ? nearBank : pathBank, keep = mode === "save" && !!saving, reviews = saving?.snapshot.state.cards[run.id]?.reviews ?? 0;
   const [before] = useState(() => saving?.snapshot.state ?? null);
-  const [kept] = useState(() => (keep ? restorePathDraft(pathDrafts.read()[run.id], run.id, run.kind, reviews, pathBank) : null));
-  const [session, setSession] = useState<PathSession>(() => kept?.session ?? createPath(run.id, run.kind, run.refs, pathBank));
+  const [kept] = useState(() => (keep ? restorePathDraft(pathDrafts.read()[run.id], run.id, run.kind, reviews, bank) : null));
+  const [session, setSession] = useState<PathSession>(() => kept?.session ?? createPath(run.id, run.kind, run.refs, bank));
   const [events, setEvents] = useState<PathEvent[]>(() => kept?.draft.events ?? []);
   const [input, setInput] = useState(kept?.draft.value ?? "");
   const [error, setError] = useState<string | null>(null);
@@ -119,7 +124,7 @@ export function PathRun({ run, mode = "save", saving, onExit, exitLabel = "До 
   const busy = useRef(false), heading = useRef<HTMLHeadingElement>(null);
   const { phase, kind, refs, answers } = session, rule = pathBank.get(run.id);
   const at = ["item", "repair", "key", "again", "again_key"].includes(phase) ? pathAt(session) : -1;
-  const ref = refs[at], item = ref ? refItem(ref, pathBank) : null, answer = answers[at], step = `${phase}:${at}:${session.again.length}`;
+  const ref = refs[at], item = ref ? refItem(ref, bank) : null, answer = answers[at], step = `${phase}:${at}:${session.again.length}`;
   const asked = phase === "item" || phase === "repair" || phase === "again", late = keysAtEnd(kind);
   useLayoutEffect(() => { startStep(heading.current); }, [step]);
   useEffect(() => {
@@ -135,8 +140,8 @@ export function PathRun({ run, mode = "save", saving, onExit, exitLabel = "До 
     if (busy.current) return;
     setError(null);
     let next: PathSession;
-    try { next = advancePath(session, pathBank, ev); }
-    catch { setError(ev.type === "GUESS" ? "Спершу обери один варіант." : ev.type === "OWN" ? "Спершу напиши своє речення." : item?.kind === "choose" ? "Спершу обери одну форму." : "Спершу впиши форму."); return; }
+    try { next = advancePath(session, bank, ev); }
+    catch { setError(ev.type === "GUESS" ? "Спершу обери один варіант." : ev.type === "OWN" ? "Спершу напиши своє речення." : item?.kind === "choose" ? "Спершу обери один варіант." : "Спершу впиши форму."); return; }
     if (next.phase === "done" && keep) {
       busy.current = true; setSaveState("saving");
       const { repository, snapshot, onSaved } = saving!;
@@ -168,7 +173,7 @@ export function PathRun({ run, mode = "save", saving, onExit, exitLabel = "До 
   const goOn = phase === "key" && answers.length < refs.length ? "Наступне речення" : left > 0 ? "Ще раз те, що не вийшло" : kind === "learn" ? "До власного речення" : "Завершити";
   const saveNote = saveState === "saving" ? "Зберігаю…" : null, own = rule && ownTask(rule, kind), firstText = kind === "later" ? before?.attempts.find(a => a.taskId === run.id && a.grammarTag.startsWith("gs run"))?.transferText : null;
   const notYet = pathMissed(session).filter(id => id !== run.id);
-  const eyebrow = kind === "learn" ? null : kind === "check" ? "перевірка через тиждень" : kind === "later" ? "перевірка через місяць" : null;
+  const eyebrow = kind === "learn" ? null : kind === "check" ? "перевірка через тиждень" : kind === "later" ? "перевірка через місяць" : kind === "again" ? "ще раз без правила" : null;
   const saveError = error && <p className="feedback error" role="alert">{error}</p>;
 
   return (
@@ -198,6 +203,7 @@ export function PathRun({ run, mode = "save", saving, onExit, exitLabel = "До 
       {asked && item && (
         <form onSubmit={submit} noValidate>
           {phase === "item" && at === 0 && late && <p>{countUk(refs.length, SENTENCES)} без правила. Відповіді покажемо після останнього.</p>}
+          {phase === "item" && at === 0 && kind === "near" && <p>{countUk(refs.length, SENTENCES)} на те саме: спершу обери, потім впиши.</p>}
           {phase === "item" && at === 0 && kind === "mix" && <p>Правила йдуть упереміш: спершу зрозумій, яке з них тут потрібне.</p>}
           <p>{item.uk}</p>
           <p className="prompt" lang="fi">{item.prompt_fi}</p>
@@ -205,11 +211,11 @@ export function PathRun({ run, mode = "save", saving, onExit, exitLabel = "До 
             <div className="feedback warn" role="status">
               <p>Твоя відповідь: <span lang="fi">{answer.answer}</span>.</p>
               <p data-testid="path-slip"><Uk text={slipUk(item, answer.answer)} /></p>
-              <details className="why"><summary>Правило</summary><RuleText rule={pathBank.get(ref!.rule)!} /></details>
+              <details className="why"><summary>Правило</summary><RuleOf id={ref!.rule} /></details>
             </div>
           )}
           {item.kind === "choose" ? (
-            <fieldset className="choices-set"><legend>Яка форма тут потрібна?</legend>
+            <fieldset className="choices-set"><legend>{kind === "near" ? "Що тут потрібне?" : "Яка форма тут потрібна?"}</legend>
               {item.options_fi!.filter(o => phase !== "repair" || normalizeFinnish(o) !== normalizeFinnish(answer?.answer)).map(o => <label key={o} className="radio"><input type="radio" name="path-choice" value={o} checked={input === o} onChange={() => setInput(o)} /> <span lang="fi">{o}</span></label>)}
             </fieldset>
           ) : <>
@@ -230,10 +236,10 @@ export function PathRun({ run, mode = "save", saving, onExit, exitLabel = "До 
 
       {phase === "keys" && <>
         <div className="feedback" role="status"><p>Правильно з першої спроби: <strong>{result.right} з {result.of}</strong>.</p></div>
-        <ol className="skill-lines">{refs.map((r, i) => <li key={i}><Keyed item={refItem(r, pathBank)} answer={answers[i]} of={kind === "probe" ? pathBank.get(r.rule)!.title_uk : undefined} /></li>)}</ol>
+        <ol className="skill-lines">{refs.map((r, i) => <li key={i}><Keyed item={refItem(r, bank)} answer={answers[i]} of={kind === "probe" ? pathBank.get(r.rule)!.title_uk : undefined} /></li>)}</ol>
         {rule && result.right < result.of && <><h2>Правило</h2><RuleText rule={rule} /></>}
         {saveError}
-        <div className="actions"><button type="button" className="btn" disabled={!!saveNote} onClick={() => void act({ type: "CONTINUE" })}>{saveNote ?? (kind === "probe" ? "Зберегти й побачити, з чого почати" : "До власного речення")}</button></div>
+        <div className="actions"><button type="button" className="btn" disabled={!!saveNote} onClick={() => void act({ type: "CONTINUE" })}>{saveNote ?? (kind === "probe" ? "Зберегти й побачити, з чого почати" : kind === "again" ? "Завершити" : "До власного речення")}</button></div>
       </>}
 
       {phase === "own" && own && (
@@ -262,8 +268,8 @@ function Done({ session: s, rule, mode, saving, own, firstText, onExit, exitLabe
   let next: ReactNode = null;
   if (start) next = <p>Почни з правила «<Uk text={pathBank.get(start)!.title_uk} />»: тут форма ще не вийшла. Решту теж можна пройти в будь-якому порядку.</p>;
   else if (probe) next = <p>Усі форми вийшли з першого разу. Одне речення ще не доводить, що правило засвоєно, тож ці правила траплятимуться «Впереміш».</p>;
-  else if (st?.state === "waiting") next = <p>{st.run === "check" ? "П'ять нових речень на це правило" : "Ще одна перевірка"} — {whenUk(st.opens, localDate())}.</p>;
-  else if (st?.state === "done") next = <p>Правило пройдено тричі. Далі воно траплятиметься «Впереміш».</p>;
+  else if (st?.state === "waiting") next = <p>{s.kind === "learn" ? "П'ять нових речень на це правило" : r.right >= RULE_CHECK_STEADY ? "Тримається. Ще одна перевірка" : "Поки не тримається, тож правило повернеться"} — {whenUk(st.opens, localDate())}.</p>;
+  else if (st?.state === "done") next = <p>Через місяць правило тримається. Далі воно траплятиметься «Впереміш».</p>;
   return <>
     <div className="feedback" role="status" data-testid="path-done">
       <p>{mode === "save" ? "Збережено на цьому пристрої. " : mode === "preview" ? "Перегляд завершено. Нічого не збережено. " : ""}Правильно з першої спроби: <strong>{r.right} з {r.of}</strong>.{r.mixedOf > 0 && ` Попередні правила впереміш: ${r.mixed} з ${r.mixedOf}.`}</p>
@@ -293,6 +299,7 @@ const LEVEL_NOTE: Record<RuleLevel, string> = {
   "A1.3": "Хто діє, що є, де і чого немає", "A2.1": "Учора, багато, треба й можна", "A2.2": "Цілий вислів в одній формі, досвід, умова",
   B1: "Множина в усіх формах, пасив, описати й пояснити", "B1+": "Коротші речення письмової мови", "B2.1": "Стисло, як у статті чи листі до установи",
 };
+const nearRun = (s: NearSet): Run => ({ id: s.id, kind: "near", refs: nearRefs(s), title: s.title_uk });
 type Open = { what: "run"; run: Run; mode: Mode } | { what: "read"; rule: GrammarRule };
 
 /**
@@ -306,15 +313,17 @@ export function GrammarPathScreen({ repository, snapshot, onSaved, onHome, initi
   relatedOf?: (rule: GrammarRule) => Target[]; onTask?: (t: Target) => void;
 }) {
   const { state } = snapshot, today = localDate(), stored = pathDrafts.read(), saving = { repository, snapshot, onSaved };
-  const draftOf = (id: string, kind: PathKind) => restorePathDraft(stored[id], id, kind, state.cards[id]?.reviews ?? 0, pathBank);
+  const draftOf = (id: string, kind: PathKind) => restorePathDraft(stored[id], id, kind, state.cards[id]?.reviews ?? 0, kind === "near" ? nearBank : pathBank);
   const runOf = (id: string): Run | null => {
     if (id === WARM_UP_ID) { const refs = draftOf(id, "mix")?.draft.refs ?? warmUpRefs(rules, state, today); return refs.length ? { id, kind: "mix", refs, title: "впереміш" } : null; }
     const level = ruleLevels.find(l => probeId(l) === id);
     if (level) return { id, kind: "probe", refs: probeRefs(level, rules), title: `що вже знаєш, ${level}` };
+    const near = nearSets.find(s => s.id === id);
+    if (near) return nearRun(near);
     const rule = pathBank.get(id), st = rule && ruleStatus(rule, state, today);
     if (!rule || !st || st.state === "waiting" || st.state === "done") return null;
     const kind: PathKind = st.state === "new" ? "learn" : st.run;
-    return { id, kind, refs: draftOf(id, kind)?.draft.refs ?? (kind === "learn" ? lessonRefs(rule, rules, state) : checkRefs(rule, kind as "check" | "later")), title: rule.title_uk };
+    return { id, kind, refs: draftOf(id, kind)?.draft.refs ?? (kind === "learn" ? lessonRefs(rule, rules, state) : checkRefs(rule, kind as CheckRun, state.cards[id]?.reviews)), title: rule.title_uk };
   };
   const start = (id: string): Open | null => { const run = runOf(id), rule = pathBank.get(id); return run ? { what: "run", run, mode: "save" } : rule ? { what: "read", rule } : null; };
   const [open, setOpen] = useState<Open | null>(() => (initialId ? start(initialId) : null));
@@ -328,7 +337,7 @@ export function GrammarPathScreen({ repository, snapshot, onSaved, onHome, initi
   const next = nextRule(rules, state, today), nextOpen = next && runOf(next.id) ? next : null, mixToday = mixDue(rules, state, today).length, met = rules.filter(r => ruleMet(r, state)).length;
   if (open?.what === "run") {
     const { run } = open, other = nextOpen && nextOpen.id !== run.id ? nextOpen : null;
-    return <PathRun key={`${run.id}:${turn}`} run={run} mode={open.mode} saving={saving} onExit={back?.go ?? (() => go(null))} exitLabel={back?.label} related={run.kind === "mix" || run.kind === "probe" ? [] : related(pathBank.get(run.id))} onTask={back ? undefined : onTask}
+    return <PathRun key={`${run.id}:${turn}`} run={run} mode={open.mode} saving={saving} onExit={back?.go ?? (() => go(null))} exitLabel={back?.label} related={run.kind === "mix" || run.kind === "probe" || run.kind === "near" ? [] : related(pathBank.get(run.id))} onTask={back ? undefined : onTask}
       onRule={back ? undefined : id => go(start(id))} onNext={back ? null : other ? { label: "Наступне правило", go: () => go(start(other.id)) } : null} />;
   }
   if (open?.what === "read") {
@@ -339,10 +348,10 @@ export function GrammarPathScreen({ repository, snapshot, onSaved, onHome, initi
   const paused = [...unfinished].sort((a, b) => stored[b]!.savedAt.localeCompare(stored[a]!.savedAt))[0], lead = paused ?? nextOpen?.id ?? null;
   const leadRule = lead ? pathBank.get(lead) : undefined, leadStatus = leadRule && ruleStatus(leadRule, state, today);
   const note = (r: GrammarRule): string => {
-    const st = ruleStatus(r, state, today), o = ruleOutcomes(r.id, state.attempts), last = o.d30 ?? o.d7 ?? o.run, tally = last ? ` · востаннє ${last.right} з ${last.of}` : "";
+    const st = ruleStatus(r, state, today), o = ruleOutcomes(r.id, state.attempts), last = o.again ?? o.d30 ?? o.d7 ?? o.run, tally = last ? ` · востаннє ${last.right} з ${last.of}` : "";
     if (unfinished.has(r.id)) return "не завершено, продовжиться з того самого місця";
     if (st.state === "new") { const p = ruleProbe(r, state); return p === "right" ? "у короткій перевірці вийшло" : p === "wrong" ? "у короткій перевірці ще не вийшло" : "ще не пройдено"; }
-    if (st.state === "due") return "перевірка сьогодні: п'ять нових речень";
+    if (st.state === "due") return `перевірка сьогодні: п'ять ${checkIsNew(r, st.run, state.cards[r.id]?.reviews) ? "нових речень" : "речень"}`;
     return st.state === "waiting" ? `перевірка ${whenUk(st.opens, today)}${tally}` : `пройдено${tally}`;
   };
   const openLevel = leadRule?.level ?? next?.level ?? ruleLevels[0];
@@ -351,10 +360,10 @@ export function GrammarPathScreen({ repository, snapshot, onSaved, onHome, initi
     <section className="panel grammar-path" data-accent="grammar" aria-labelledby="path-list-title">
       <Eyebrow accent="grammar">Вивчення фінської · граматика</Eyebrow>
       <h1 id="path-list-title">Граматика крок за кроком</h1>
-      <p>{countUk(rules.length, RULES)} від A1.3 до B2.1, одне за одним. Спершу твій здогад із прикладів, потім правило, вправи й власне речення. Через тиждень і через місяць — нові речення на те саме.</p>
+      <p>{countUk(rules.length, RULES)} від A1.3 до B2.1, одне за одним. Спершу твій здогад із прикладів, потім правило, вправи й власне речення. Далі нові речення на те саме: через тиждень, через місяць і доти, доки правило не втримається.</p>
       {lead && (
         <div className="path-lead" data-testid="path-lead">
-          <p>{paused ? "Не завершено" : leadStatus?.state === "due" ? "Перевірка сьогодні" : met === 0 ? "Почни звідси" : "Наступне правило"}: <strong><Uk text={leadRule?.title_uk ?? (lead === WARM_UP_ID ? "Впереміш" : "Що вже знаєш")} /></strong>{leadRule && <><br /><span className="muted">Після нього ти зможеш {leadRule.can_uk[0]!.toLocaleLowerCase("uk")}<Uk text={leadRule.can_uk.slice(1)} /></span></>}</p>
+          <p>{paused ? "Не завершено" : leadStatus?.state === "due" ? "Перевірка сьогодні" : met === 0 ? "Почни звідси" : "Наступне правило"}: <strong><Uk text={leadRule?.title_uk ?? (lead === WARM_UP_ID ? "Впереміш" : nearSets.find(s => s.id === lead)?.title_uk ?? "Що вже знаєш")} /></strong>{leadRule && <><br /><span className="muted">Після нього ти зможеш {leadRule.can_uk[0]!.toLocaleLowerCase("uk")}<Uk text={leadRule.can_uk.slice(1)} /></span></>}</p>
           <div className="actions"><button type="button" className="btn" onClick={() => go(start(lead))}>{paused ? "Продовжити" : leadStatus?.state === "due" ? "Почати перевірку" : "Почати"}</button></div>
         </div>
       )}

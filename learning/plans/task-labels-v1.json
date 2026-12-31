@@ -1471,7 +1471,7 @@
     "r08",
     "r08-later",
     "structured-input",
-    "grammar-path",
+    "grammar-path", "grammar-path-again", "near-sets",
     "whole-sentences", "again-words",
     "base-check",
     "games-courier",

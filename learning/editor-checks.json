@@ -26646,6 +26646,411 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-31-pravyla",
+      "checked_at": "2026-12-31",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-31",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-31-pravyla.md",
+      "not_checked_uk": "Жодна людина цих речень не читала; словника й аналізатора не використано.",
+      "files": [
+        "knowledge/dictionaries/b1/core-words-v1.json",
+        "knowledge/dictionaries/b1/instruction-words-v1.json",
+        "knowledge/dictionaries/b1/object-words-v1.json",
+        "knowledge/dictionaries/b1/theme-words-v1.json",
+        "learning/exercises/grammar/near/near-sets-v1.json",
+        "learning/exercises/grammar/path/grammar-path-again-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/grammar/path/grammar-path-again-v1.json",
+          "id": "gs-persons-again"
+        },
+        {
+          "file": "learning/exercises/grammar/path/grammar-path-again-v1.json",
+          "id": "gs-verb-types-again"
+        },
+        {
+          "file": "learning/exercises/grammar/path/grammar-path-again-v1.json",
+          "id": "gs-negation-again"
+        },
+        {
+          "file": "learning/exercises/grammar/path/grammar-path-again-v1.json",
+          "id": "gs-questions-again"
+        },
+        {
+          "file": "learning/exercises/grammar/path/grammar-path-again-v1.json",
+          "id": "gs-genitive-again"
+        },
+        {
+          "file": "learning/exercises/grammar/path/grammar-path-again-v1.json",
+          "id": "gs-have-again"
+        },
+        {
+          "file": "learning/exercises/grammar/path/grammar-path-again-v1.json",
+          "id": "gs-partitive-again"
+        },
+        {
+          "file": "learning/exercises/grammar/path/grammar-path-again-v1.json",
+          "id": "gs-inside-again"
+        },
+        {
+          "file": "learning/exercises/grammar/path/grammar-path-again-v1.json",
+          "id": "gs-surface-again"
+        },
+        {
+          "file": "learning/exercises/grammar/path/grammar-path-again-v1.json",
+          "id": "gs-verb-gradation-again"
+        },
+        {
+          "file": "learning/exercises/grammar/path/grammar-path-again-v1.json",
+          "id": "gs-noun-gradation-again"
+        },
+        {
+          "file": "learning/exercises/grammar/path/grammar-path-again-v1.json",
+          "id": "gs-past-again"
+        },
+        {
+          "file": "learning/exercises/grammar/path/grammar-path-again-v1.json",
+          "id": "gs-past-negative-again"
+        },
+        {
+          "file": "learning/exercises/grammar/path/grammar-path-again-v1.json",
+          "id": "gs-object-again"
+        },
+        {
+          "file": "learning/exercises/grammar/path/grammar-path-again-v1.json",
+          "id": "gs-plural-again"
+        },
+        {
+          "file": "learning/exercises/grammar/path/grammar-path-again-v1.json",
+          "id": "gs-imperative-again"
+        },
+        {
+          "file": "learning/exercises/grammar/path/grammar-path-again-v1.json",
+          "id": "gs-must-again"
+        },
+        {
+          "file": "learning/exercises/grammar/path/grammar-path-again-v1.json",
+          "id": "gs-want-can-again"
+        },
+        {
+          "file": "learning/exercises/grammar/path/grammar-path-again-v1.json",
+          "id": "gs-when-again"
+        },
+        {
+          "file": "learning/exercises/grammar/path/grammar-path-again-v1.json",
+          "id": "gs-agreement-again"
+        },
+        {
+          "file": "learning/exercises/grammar/path/grammar-path-again-v1.json",
+          "id": "gs-perfect-again"
+        },
+        {
+          "file": "learning/exercises/grammar/path/grammar-path-again-v1.json",
+          "id": "gs-past-or-perfect-again"
+        },
+        {
+          "file": "learning/exercises/grammar/path/grammar-path-again-v1.json",
+          "id": "gs-verb-case-again"
+        },
+        {
+          "file": "learning/exercises/grammar/path/grammar-path-again-v1.json",
+          "id": "gs-go-doing-again"
+        },
+        {
+          "file": "learning/exercises/grammar/path/grammar-path-again-v1.json",
+          "id": "gs-there-is-again"
+        },
+        {
+          "file": "learning/exercises/grammar/path/grammar-path-again-v1.json",
+          "id": "gs-conditional-again"
+        },
+        {
+          "file": "learning/exercises/grammar/path/grammar-path-again-v1.json",
+          "id": "gs-comparison-again"
+        },
+        {
+          "file": "learning/exercises/grammar/path/grammar-path-again-v1.json",
+          "id": "gs-possessive-again"
+        },
+        {
+          "file": "learning/exercises/grammar/path/grammar-path-again-v1.json",
+          "id": "gs-plural-partitive-again"
+        },
+        {
+          "file": "learning/exercises/grammar/path/grammar-path-again-v1.json",
+          "id": "gs-plural-cases-again"
+        },
+        {
+          "file": "learning/exercises/grammar/path/grammar-path-again-v1.json",
+          "id": "gs-passive-again"
+        },
+        {
+          "file": "learning/exercises/grammar/path/grammar-path-again-v1.json",
+          "id": "gs-passive-past-again"
+        },
+        {
+          "file": "learning/exercises/grammar/path/grammar-path-again-v1.json",
+          "id": "gs-pluperfect-again"
+        },
+        {
+          "file": "learning/exercises/grammar/path/grammar-path-again-v1.json",
+          "id": "gs-which-again"
+        },
+        {
+          "file": "learning/exercises/grammar/path/grammar-path-again-v1.json",
+          "id": "gs-as-become-again"
+        },
+        {
+          "file": "learning/exercises/grammar/path/grammar-path-again-v1.json",
+          "id": "gs-asking-politely-again"
+        },
+        {
+          "file": "learning/exercises/grammar/path/grammar-path-again-v1.json",
+          "id": "gs-doing-noun-again"
+        },
+        {
+          "file": "learning/exercises/grammar/path/grammar-path-again-v1.json",
+          "id": "gs-would-have-again"
+        },
+        {
+          "file": "learning/exercises/grammar/path/grammar-path-again-v1.json",
+          "id": "gs-done-thing-again"
+        },
+        {
+          "file": "learning/exercises/grammar/path/grammar-path-again-v1.json",
+          "id": "gs-doing-person-again"
+        },
+        {
+          "file": "learning/exercises/grammar/path/grammar-path-again-v1.json",
+          "id": "gs-while-again"
+        },
+        {
+          "file": "learning/exercises/grammar/path/grammar-path-again-v1.json",
+          "id": "gs-by-doing-again"
+        },
+        {
+          "file": "learning/exercises/grammar/path/grammar-path-again-v1.json",
+          "id": "gs-after-again"
+        },
+        {
+          "file": "learning/exercises/grammar/path/grammar-path-again-v1.json",
+          "id": "gs-in-order-again"
+        },
+        {
+          "file": "learning/exercises/grammar/path/grammar-path-again-v1.json",
+          "id": "gs-think-that-again"
+        },
+        {
+          "file": "learning/exercises/grammar/path/grammar-path-again-v1.json",
+          "id": "gs-made-by-again"
+        },
+        {
+          "file": "learning/exercises/grammar/near/near-sets-v1.json",
+          "id": "gn-minulla-on"
+        },
+        {
+          "file": "learning/exercises/grammar/near/near-sets-v1.json",
+          "id": "gn-lauantaisin"
+        },
+        {
+          "file": "learning/exercises/grammar/near/near-sets-v1.json",
+          "id": "gn-vuoroni"
+        },
+        {
+          "file": "learning/exercises/grammar/near/near-sets-v1.json",
+          "id": "gn-kylmempi"
+        },
+        {
+          "file": "learning/exercises/grammar/near/near-sets-v1.json",
+          "id": "gn-viimeinen"
+        },
+        {
+          "file": "learning/exercises/grammar/near/near-sets-v1.json",
+          "id": "gn-kello"
+        },
+        {
+          "file": "learning/exercises/grammar/near/near-sets-v1.json",
+          "id": "gn-syy"
+        },
+        {
+          "file": "learning/exercises/grammar/near/near-sets-v1.json",
+          "id": "gn-ajatella"
+        },
+        {
+          "file": "learning/exercises/grammar/near/near-sets-v1.json",
+          "id": "gn-tekija"
+        },
+        {
+          "file": "learning/exercises/grammar/near/near-sets-v1.json",
+          "id": "gn-kayda"
+        },
+        {
+          "file": "learning/exercises/grammar/near/near-sets-v1.json",
+          "id": "gn-ennen-jalkeen"
+        },
+        {
+          "file": "learning/exercises/grammar/near/near-sets-v1.json",
+          "id": "gn-maan"
+        },
+        {
+          "file": "learning/exercises/grammar/near/near-sets-v1.json",
+          "id": "gn-saada"
+        },
+        {
+          "file": "learning/exercises/grammar/near/near-sets-v1.json",
+          "id": "gn-essive"
+        },
+        {
+          "file": "learning/exercises/grammar/near/near-sets-v1.json",
+          "id": "gn-translative"
+        },
+        {
+          "file": "learning/exercises/grammar/near/near-sets-v1.json",
+          "id": "gn-relative"
+        },
+        {
+          "file": "learning/exercises/grammar/near/near-sets-v1.json",
+          "id": "gn-oppia"
+        },
+        {
+          "file": "learning/exercises/grammar/near/near-sets-v1.json",
+          "id": "gn-pitaa"
+        },
+        {
+          "file": "learning/exercises/grammar/near/near-sets-v1.json",
+          "id": "gn-comparative"
+        },
+        {
+          "file": "learning/exercises/grammar/near/near-sets-v1.json",
+          "id": "gn-joka"
+        },
+        {
+          "file": "learning/exercises/grammar/near/near-sets-v1.json",
+          "id": "gn-ravintoloita"
+        },
+        {
+          "file": "learning/exercises/grammar/near/near-sets-v1.json",
+          "id": "gn-tehda"
+        },
+        {
+          "file": "learning/exercises/grammar/near/near-sets-v1.json",
+          "id": "gn-huomio"
+        },
+        {
+          "file": "learning/exercises/grammar/near/near-sets-v1.json",
+          "id": "gn-taloja"
+        },
+        {
+          "file": "learning/exercises/grammar/near/near-sets-v1.json",
+          "id": "gn-ottaa"
+        },
+        {
+          "file": "learning/exercises/grammar/near/near-sets-v1.json",
+          "id": "gn-jossa"
+        },
+        {
+          "file": "learning/exercises/grammar/near/near-sets-v1.json",
+          "id": "gn-tapana"
+        },
+        {
+          "file": "learning/exercises/grammar/near/near-sets-v1.json",
+          "id": "gn-toinen-puoli"
+        },
+        {
+          "file": "learning/exercises/grammar/near/near-sets-v1.json",
+          "id": "gn-voi"
+        },
+        {
+          "file": "learning/exercises/grammar/near/near-sets-v1.json",
+          "id": "gn-ehdotus"
+        },
+        {
+          "file": "learning/exercises/grammar/near/near-sets-v1.json",
+          "id": "gn-kun"
+        },
+        {
+          "file": "learning/exercises/grammar/near/near-sets-v1.json",
+          "id": "gn-ge-pitaa"
+        },
+        {
+          "file": "learning/exercises/grammar/near/near-sets-v1.json",
+          "id": "gn-moni"
+        },
+        {
+          "file": "learning/exercises/grammar/near/near-sets-v1.json",
+          "id": "gn-ennen"
+        },
+        {
+          "file": "learning/exercises/grammar/near/near-sets-v1.json",
+          "id": "gn-kaksi-puolta"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-tulla"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-varsinainen"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-kohde"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-runsas"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/core-words-v1.json",
+          "id": "cw-reilu"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-vaihtoehto"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/instruction-words-v1.json",
+          "id": "iw-kohta"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-makkara"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/object-words-v1.json",
+          "id": "ow-hiiri"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-syntya"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-sovittaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-jarjestaa"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kilpailu"
+        },
+        {
+          "file": "knowledge/dictionaries/b1/theme-words-v1.json",
+          "id": "tw-kannattaa"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [
