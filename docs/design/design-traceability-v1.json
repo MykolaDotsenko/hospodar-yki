@@ -13117,6 +13117,10 @@
         {
           "file": "apps/web/e2e/word-types.spec.ts",
           "contains": "WEB-07 «Форми слова»: the schedule of forms is in the copy of my data and comes back whole; a refused write changes nothing and a form already practised here is never replaced"
+        },
+        {
+          "file": "apps/web/e2e/core-words.spec.ts",
+          "contains": "LEARN-16/WEB-07 only core-word answers on the device: they are in the copy of my data, go with the learning progress and come back from the copy; a restore the browser refuses leaves nothing half done"
         }
       ],
       "note": "Local export/erase in apps/web is tested; GDPR legal review, restore-from-export and Android Room parity are not done."

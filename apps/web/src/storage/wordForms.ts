@@ -17,12 +17,13 @@ export function saveWordForm(key: string, right: boolean, before: Card | undefin
   if (localStorage.getItem(WORD_FORMS_KEY) !== text) throw new Error("READBACK_MISMATCH");
   return next;
 }
-/** From a copy, only where no form is stored yet: a record made here is never replaced. Throws when the write is refused. */
-export function restoreWordForms(record: FormRecord): void {
+/** From a copy, only where no form is stored yet: a record made here is never replaced. Throws when the write is refused; returns the way back. */
+export function restoreWordForms(record: FormRecord): () => void {
   if (hasWordForms()) throw Object.assign(new Error("NOT_EMPTY"), { code: "NOT_EMPTY" });
   const text = JSON.stringify(record);
   localStorage.setItem(WORD_FORMS_KEY, text);
   if (localStorage.getItem(WORD_FORMS_KEY) !== text) throw new Error("READBACK_MISMATCH");
+  return () => localStorage.removeItem(WORD_FORMS_KEY);
 }
 export const hasWordForms = () => Object.keys(readWordForms().forms).length > 0;
 /** Throws when the record is still there afterwards. */

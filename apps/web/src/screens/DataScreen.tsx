@@ -12,7 +12,7 @@ import { clearPracticeDrafts, hasPracticeDrafts, lessonDraftCounts } from "../st
 import { clearScenarioChecks, hasScenarioChecks } from "../storage/scenarioChecks.ts";
 import { clearStudyPlan, hasStudyPlan } from "../storage/studyPlan.ts";
 import { clearVideoExposure, hasVideoExposure } from "../storage/videoExposure.ts";
-import { clearCoreWords, hasCoreWords } from "../storage/coreWords.ts";
+import { clearCoreWords, hasCoreWords, readCoreWords, restoreCoreWords } from "../storage/coreWords.ts";
 import { clearWordForms, hasWordForms, readWordForms, restoreWordForms } from "../storage/wordForms.ts";
 import { clearProgressLog, hasProgressLog, readProgressLog, updateProgressLog } from "../storage/progressLog.ts";
 import { clearGoals, hasGoals } from "../storage/goals.ts";
@@ -28,6 +28,7 @@ const F = {
   check: ["відкладена перевірка", "відкладені перевірки", "відкладених перевірок"], card: ["картка повторення", "картки повторення", "карток повторення"],
   word: ["слово у словнику", "слова у словнику", "слів у словнику"],
   form: ["форма слова", "форми слів", "форм слів"],
+  mark: ["позначка «знаю» або «ще ні»", "позначки «знаю» або «ще ні»", "позначок «знаю» або «ще ні»"],
   receipt: ["запис про перенесення з попередньої версії", "записи про перенесення з попередньої версії", "записів про перенесення з попередньої версії"],
   clinic: ["майстерня письма", "майстерні письма", "майстерень письма"], reading: ["вправа читання", "вправи читання", "вправ читання"],
   listening: ["вправа аудіювання", "вправи аудіювання", "вправ аудіювання"], dialogue: ["діалог", "діалоги", "діалогів"],
@@ -51,6 +52,8 @@ async function sha256Hex(text: string) {
   const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
   return [...new Uint8Array(d)].map(b => b.toString(16).padStart(2, "0")).join("");
 }
+/** The answers about words kept beside the progress; each only when there is something of it. */
+const ownMarks = () => ({ ...(hasWordForms() ? { wordForms: readWordForms() } : {}), ...(hasCoreWords() ? { coreWords: readCoreWords() } : {}) });
 const codeOf = (e: unknown) => String((e as { code?: string })?.code ?? "SAVE_FAILED");
 
 export function DataScreen({ repository, examRepository, voiceStore, wordStore, onWords, snapshot, onErased, onHome }: {
@@ -94,7 +97,7 @@ export function DataScreen({ repository, examRepository, voiceStore, wordStore, 
   async function refresh() {
     try {
       const { words, learn, imports, current, history, missionDraft, clinicDraft, readingDraft, listeningDraft, dialogueDraft, pictureDraft, diagnosticDraft } = await collect();
-      const d = buildDataExport({ learn: { ...learn, imports, ...(words.length ? { words } : {}), ...(hasWordForms() ? { wordForms: readWordForms() } : {}) }, exam: { current, history }, exportedAt: new Date() });
+      const d = buildDataExport({ learn: { ...learn, imports, ...(words.length ? { words } : {}), ...ownMarks() }, exam: { current, history }, exportedAt: new Date() });
       setLoaded({ counts: d.counts, examRevision: current?.revision ?? 0, voiceClips: await voiceStore.count().catch(() => 0), draftPresent: Boolean(missionDraft), draftRevision: missionDraft?.revision ?? 0, clinicDraftPresent: Boolean(clinicDraft), clinicDraftRevision: clinicDraft?.revision ?? 0, readingDraftPresent: Boolean(readingDraft), readingDraftRevision: readingDraft?.revision ?? 0, listeningDraftPresent: Boolean(listeningDraft), listeningDraftRevision: listeningDraft?.revision ?? 0, dialogueDraftPresent: Boolean(dialogueDraft), dialogueDraftRevision: dialogueDraft?.revision ?? 0, pictureDraftPresent: Boolean(pictureDraft), pictureDraftRevision: pictureDraft?.revision ?? 0, diagnosticDraftPresent: Boolean(diagnosticDraft), diagnosticDraftRevision: diagnosticDraft?.revision ?? 0 });
     } catch (e) { setLoaded({ error: codeOf(e) }); }
   }
@@ -104,7 +107,7 @@ export function DataScreen({ repository, examRepository, voiceStore, wordStore, 
     setExported(null);
     try {
       const { words, unreadableWords, learn, imports, current, history } = await collect();
-      const text = serialiseDataExport(buildDataExport({ learn: { ...learn, imports, ...(words.length ? { words } : {}), ...(hasProgressLog() ? { progress: readProgressLog() } : {}), ...(hasWordForms() ? { wordForms: readWordForms() } : {}) }, exam: { current, history }, exportedAt: new Date(), contentVersion: examContentVersion }));
+      const text = serialiseDataExport(buildDataExport({ learn: { ...learn, imports, ...(words.length ? { words } : {}), ...(hasProgressLog() ? { progress: readProgressLog() } : {}), ...ownMarks() }, exam: { current, history }, exportedAt: new Date(), contentVersion: examContentVersion }));
       const check = verifyDataExport(text);
       if (!check.ok) { setExported({ error: check.reason }); return; }              // fail closed: no unverifiable file
       const url = URL.createObjectURL(new Blob([text], { type: "application/json;charset=utf-8" }));
@@ -160,12 +163,14 @@ export function DataScreen({ repository, examRepository, voiceStore, wordStore, 
     try {
       // Words first, into an empty dictionary only: if the progress is then refused, they are taken out again and nothing changed.
       if (restoreCheck.words.length) await wordStore.restore(restoreCheck.words);
-      let next: Snap, formsWritten = false;
+      let next: Snap;
+      const undo: (() => void)[] = [];
       try {
-        if (Object.keys(restoreCheck.wordForms.forms).length) { restoreWordForms(restoreCheck.wordForms); formsWritten = true; }
+        if (Object.keys(restoreCheck.wordForms.forms).length) undo.push(restoreWordForms(restoreCheck.wordForms));
+        if (Object.keys(restoreCheck.coreWords.words).length) undo.push(restoreCoreWords(restoreCheck.coreWords));
         next = await repository.restoreWebLearn(restoreCheck.state, restoreCheck.imports, snapshot.revision);
       }
-      catch (e) { if (formsWritten) clearWordForms(); for (const w of restoreCheck.words) await wordStore.remove(w.id, 1); throw e; }
+      catch (e) { undo.forEach(u => u()); for (const w of restoreCheck.words) await wordStore.remove(w.id, 1); throw e; }
       // Derived data: when the browser refuses it, «Мій прогрес» is built again from the answers themselves.
       try { updateProgressLog(() => restoreCheck.progress); } catch { /* the progress itself is restored */ }
       await onWords();
@@ -178,7 +183,7 @@ export function DataScreen({ repository, examRepository, voiceStore, wordStore, 
 
   const c = loaded && !("error" in loaded) ? loaded.counts : null;
   const draftPresent = loaded && !("error" in loaded) ? loaded.draftPresent : false;
-  const learnCount = c ? c.attempts + c.diagnostics + c.retention + c.cards + c.imports + (c.words ?? 0) + (c.wordForms ?? 0) + (draftPresent ? 1 : 0) + (loaded && !("error" in loaded) && loaded.clinicDraftPresent ? 1 : 0) + (loaded && !("error" in loaded) && loaded.readingDraftPresent ? 1 : 0) + (loaded && !("error" in loaded) && loaded.listeningDraftPresent ? 1 : 0) + (loaded && !("error" in loaded) && loaded.dialogueDraftPresent ? 1 : 0) + (loaded && !("error" in loaded) && loaded.pictureDraftPresent ? 1 : 0) + (loaded && !("error" in loaded) && loaded.diagnosticDraftPresent ? 1 : 0) : 0;
+  const learnCount = c ? c.attempts + c.diagnostics + c.retention + c.cards + c.imports + (c.words ?? 0) + (c.wordForms ?? 0) + (c.coreWords ?? 0) + (draftPresent ? 1 : 0) + (loaded && !("error" in loaded) && loaded.clinicDraftPresent ? 1 : 0) + (loaded && !("error" in loaded) && loaded.readingDraftPresent ? 1 : 0) + (loaded && !("error" in loaded) && loaded.listeningDraftPresent ? 1 : 0) + (loaded && !("error" in loaded) && loaded.dialogueDraftPresent ? 1 : 0) + (loaded && !("error" in loaded) && loaded.pictureDraftPresent ? 1 : 0) + (loaded && !("error" in loaded) && loaded.diagnosticDraftPresent ? 1 : 0) : 0;
   const voiceClips = loaded && !("error" in loaded) ? loaded.voiceClips : 0;
   const examCount = c ? c.examCurrent + c.examHistory + voiceClips : 0;
   // Restore is deliberately LEARN-only. No cross-DB partial restore of exam or unavailable voice bytes.
@@ -226,7 +231,7 @@ export function DataScreen({ repository, examRepository, voiceStore, wordStore, 
       ) : (
         <ul className="skill-lines" aria-label="Збережені дані">
           {(() => {
-            const done = present([[c!.attempts, F.mission], [c!.diagnostics, F.answer], [c!.retention, F.check], [c!.cards, F.card], [c!.words ?? 0, F.word], [c!.wordForms ?? 0, F.form], [c!.imports, F.receipt]]);
+            const done = present([[c!.attempts, F.mission], [c!.diagnostics, F.answer], [c!.retention, F.check], [c!.cards, F.card], [c!.words ?? 0, F.word], [c!.wordForms ?? 0, F.form], [c!.coreWords ?? 0, F.mark], [c!.imports, F.receipt]]);
             const drafts = present([[(draftPresent ? 1 : 0) + lessonDraftCounts().r08, F.mission], [loaded.clinicDraftPresent ? 1 : 0, F.clinic], [loaded.readingDraftPresent ? 1 : 0, F.reading],
               [loaded.listeningDraftPresent ? 1 : 0, F.listening], [loaded.dialogueDraftPresent ? 1 : 0, F.dialogue], [(loaded.pictureDraftPresent ? 1 : 0) + lessonDraftCounts().pictureRecall, F.picture],
               [loaded.diagnosticDraftPresent ? 1 : 0, F.diagnostic], [lessonDraftCounts().practice, F.practice], [lessonDraftCounts().masterclass, F.masterclass],
@@ -242,7 +247,7 @@ export function DataScreen({ repository, examRepository, voiceStore, wordStore, 
       )}
 
       <h2>Завантажити копію</h2>
-      <p>Один JSON-файл із завершеними відповідями й текстами, повтореннями, твоїм словником, формами слів та історією симуляцій. Без незавершених чернеток і без позначок «знаю» біля базових слів. Без оцінок рівня й без прогнозу YKI. Перед завантаженням файл перечитується й перевіряється.</p>
+      <p>Один JSON-файл із завершеними відповідями й текстами, повтореннями, твоїм словником, формами слів, позначками «знаю» й «ще ні» та історією симуляцій. Без незавершених чернеток. Без оцінок рівня й без прогнозу YKI. Перед завантаженням файл перечитується й перевіряється.</p>
       <p className="muted">Голосові записи (аудіо) у файл не входять, лише їхні квитанції (розмір, тривалість, контрольна сума). Також не експортуються незавершені чернетки місій навчання, майстерні письма, вправ читання, аудіювання, діалогів, фото-місій та діагностик. Заверши їх перед перенесенням браузера або пристрою. Прослухати аудіо можна в результатах симуляції. Твої власні картинки до слів теж лишаються тільки тут.</p>
       <div className="actions"><button type="button" className="btn" onClick={() => void download()}>Завантажити мої дані (JSON)</button></div>
       {exported && ("error" in exported
@@ -251,14 +256,14 @@ export function DataScreen({ repository, examRepository, voiceStore, wordStore, 
       <p className="muted">Файл може містити твої власні тексти. Зберігай його приватно.</p>
 
       <h2>Відновити прогрес навчання з копії</h2>
-      <p>Обери JSON-файл, створений кнопкою «Завантажити мої дані» в цій версії Hospodar. Відновлюємо <strong>лише навчання</strong> — завдання, перші відповіді, повторення, словник, форми слів, діагностику і старі квитанції імпорту. <strong>Симуляції іспиту та голосові записи з файлу не відновлюються</strong>, а симуляції іспиту, уже збережені тут, не змінюються.</p>
+      <p>Обери JSON-файл, створений кнопкою «Завантажити мої дані» в цій версії Hospodar. Відновлюємо <strong>лише навчання</strong> — завдання, перші відповіді, повторення, словник, форми слів, позначки «знаю» й «ще ні», діагностику і старі квитанції імпорту. <strong>Симуляції іспиту та голосові записи з файлу не відновлюються</strong>, а симуляції іспиту, уже збережені тут, не змінюються.</p>
       <p className="muted">Це не перевірка авторства файлу: JSON не має цифрового підпису. Дані перевіряються локально, без завантаження на сервер. Об'єднання двох профілів недоступне.</p>
       <label className="field" htmlFor="web-restore-file">Копія даних з цієї версії (.json, не більш як 8 МБ)</label>
       <input id="web-restore-file" type="file" accept=".json,application/json" disabled={restoreStatus === "working"}
         onChange={e => void chooseBackup(e.target.files?.[0])} />
       {restoreCheck && (restoreCheck.ok ? (
         <div className="feedback" role="status">
-          <p>Копію прочитано без втрати записів: {present([[restoreCheck.counts.attempts, F.mission], [restoreCheck.counts.diagnostics, F.answer], [restoreCheck.counts.retention, F.check], [restoreCheck.counts.cards, F.card], [restoreCheck.counts.words ?? 0, F.word], [restoreCheck.counts.wordForms ?? 0, F.form], [restoreCheck.counts.imports, F.receipt]]).join(", ") || "записів немає"}.</p>
+          <p>Копію прочитано без втрати записів: {present([[restoreCheck.counts.attempts, F.mission], [restoreCheck.counts.diagnostics, F.answer], [restoreCheck.counts.retention, F.check], [restoreCheck.counts.cards, F.card], [restoreCheck.counts.words ?? 0, F.word], [restoreCheck.counts.wordForms ?? 0, F.form], [restoreCheck.counts.coreWords ?? 0, F.mark], [restoreCheck.counts.imports, F.receipt]]).join(", ") || "записів немає"}.</p>
           {restoreCheck.hasExamData && <p>У копії також є симуляції іспиту — їх не буде відновлено.</p>}
         </div>
       ) : <p className="feedback error" role="alert">Копія непридатна для відновлення ({restoreCheck.reason}). Жодні дані не змінено.</p>)}

@@ -1,7 +1,7 @@
 /**
  * What the learner said about the core words («знаю» / «ще ні»), on this device only. Written at once after each word, so a
  * round left half way loses nothing; the newest stored record is read before each write, so two tabs do not overwrite each
- * other's words. Erased with LEARN data. The words to learn live in «Мій словник», which is part of the data copy.
+ * other's words. Erased with LEARN data and part of the copy of all data. The words to learn live in «Мій словник».
  */
 import { NO_CORE_ANSWERS, parseCoreRecord, parseDailyNew, withCoreAnswer, type CoreRecord, type DailyNew, type LocalDate } from "@hospodar/domain";
 
@@ -20,6 +20,14 @@ export function saveCoreAnswer(id: string, known: boolean, at: LocalDate): CoreR
   return next;
 }
 
+/** From a copy, only where nothing was said yet: an answer given here is never replaced. Throws when the write is refused; returns the way back. */
+export function restoreCoreWords(record: CoreRecord): () => void {
+  if (hasCoreWords()) throw Object.assign(new Error("NOT_EMPTY"), { code: "NOT_EMPTY" });
+  const text = JSON.stringify(record);
+  localStorage.setItem(CORE_WORDS_KEY, text);
+  if (localStorage.getItem(CORE_WORDS_KEY) !== text) throw new Error("READBACK_MISMATCH");
+  return () => localStorage.removeItem(CORE_WORDS_KEY);
+}
 export const hasCoreWords = () => Object.keys(readCoreWords().words).length > 0;
 
 /** Throws when the record is still there afterwards. */
