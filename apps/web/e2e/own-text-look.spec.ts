@@ -132,4 +132,11 @@ test.describe("the table of usual forms cannot be loaded", () => {
     await expect(look.getByTestId("check-usual")).toHaveCount(0);
     expect(refused).toBeGreaterThan(0);
   });
+  test("a table that is still on its way does not hold up the rules (LEARN-11)", async ({ page, context }) => {
+    await context.route(/form-weights-v1/, () => undefined);                                        // asked for, never answered
+    await situation(page, `${TOLD} Tulen koti illalla.`, "En tiedä. Voit kysyä kaupasta.");
+    const look = page.getByTestId("own-text-look");
+    await expect(look.locator(".check-list > li")).toHaveAttribute("data-rule", "where-to", { timeout: 15_000 });
+    await expect(look.getByTestId("check-usual")).toHaveCount(0);
+  });
 });

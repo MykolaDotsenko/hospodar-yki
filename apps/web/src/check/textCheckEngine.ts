@@ -22,6 +22,8 @@ const loadUsual = async (lex: FinnishLexicon): Promise<Usual> => {
   const model = new FormModel(w), code = wordCoder(v, lex);
   return (text, taken) => usualForms(text, lex, model, code, taken);
 };
+/** How long the marks of the rules wait for the table on a slow network; a table that comes later serves the next text. */
+const PATIENCE = 4000;
 const usualIn = (lex: FinnishLexicon) => usual ??= loadUsual(lex).catch(() => { usual = null; return null; });
 export const runForbidden = async (text: string, told: Pick<ToldWord, "word_fi" | "avoid" | "accept_fi">): Promise<string[]> => forbiddenWords(text, told, await words());
 let finder: { lex: FinnishLexicon; find: ReturnType<typeof wordFinder> } | null = null;
@@ -31,12 +33,12 @@ export async function runUsed(texts: readonly string[], looked: readonly LookedF
   return texts.map(t => finder!.find(t, looked));
 }
 export async function runCheck(texts: readonly string[], spoken: boolean): Promise<CheckFinding[][]> {
-  const lex = await words(), ask = await usualIn(lex);
+  const lex = await words(), ask = await Promise.race([usualIn(lex), new Promise<null>(r => setTimeout(r, PATIENCE, null))]);
   // how the thoughts hold together is read in written texts only: speech strings them with «ja» and «sitten», and may
   return texts.map(t => t.normalize("NFC")).map(t => {
     const found = checkFinnish(t, lex, { spoken });
     let more: CheckFinding[] = [];
-    try { more = ask?.(t, found) ?? []; } catch { /* the rules stay */ }
+    try { more = ask?.(t, spoken ? checkFinnish(t, lex) : found) ?? []; } catch { /* the rules stay */ }                  // in speech a relaxed form is not asked about
     return [...found, ...more, ...(spoken ? [] : linkFindings(t, lex))];
   });
 }
