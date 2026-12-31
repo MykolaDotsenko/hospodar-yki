@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-31",
+  "purpose": "Short passages of a lecture about learning difficulties in adult life, for LEARN listening (learning/exercises/b1/audio-long/human-talk-v1.json). Not an exam recording.",
+  "work": "Lapsuuden matematiikan oppimisvaikeuksien vaikutus työikäisen aikuisen elämään (video)",
+  "speakers": "Tuija Aro",
+  "publisher": "Nordiskt Nätverk för Vuxnas Lärande",
+  "source_page": "https://aoe.fi/#/materiaali/1974",
+  "source_files": [
+    {
+      "file": "https://aoe.fi/api/v1/download/file/mattetuijaaro-1645609707378.mp4",
+      "sha256": "4a3ce0d93c89640ca0194b6acffea1aab173d5944c701043d253fafaa7423933",
+      "bytes": 75607492
+    }
+  ],
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "speaker_note": "The speaker is named by the publisher.",
+  "changes": "The passages are cut out of the publisher's recording, mixed to one channel, brought to one loudness with a 40 ms fade at each end and saved as MP3 (96 kb/s). The captions are new: the words come from two independent speech recognisers, and each word was scored against the sound. Fillers (niinku, tota), repetitions and false starts are left out; colloquial forms are kept as they are said. The passages and the captions are shared under the same licence, CC BY-SA 4.0.",
+  "about_uk": "як жити з труднощами в навчанні",
+  "voice_uk": "жива доповідь, розмовна мова, швидкий темп",
+  "credit_uk": "Говорить Tuija Aro. Запис Nordiskt Nätverk för Vuxnas Lärande",
+  "captions_note_uk": "Видавець не дав тексту розмови. Його склали з двох програм розпізнавання, а кожне слово автоматично звірили зі звуком; на слух текст ніхто не звіряв. Розмовні форми залишено, а повтори й слова-заповнювачі (niinku, tota) пропущено.",
+  "checked_by_ear": false,
+  "total_seconds": 43.76,
+  "total_bytes": 525419,
+  "items": [
+    {
+      "id": "hidas-lukija-aikuisena",
+      "title_fi": "Selviätkö vaikeuden kanssa?",
+      "path": "assets/audio/human/oppimisvaikeus-aikuisena/hidas-lukija-aikuisena.mp3",
+      "captions_path": "assets/audio/human/oppimisvaikeus-aikuisena/hidas-lukija-aikuisena.fi.vtt",
+      "start_seconds": 439.54,
+      "end_seconds": 483.26,
+      "duration_seconds": 43.76,
+      "gain_db": 10.2,
+      "bytes": 525419,
+      "sha256": "028189ae41b066c9ed8c4d8608d348f5e2a7a3090e796d5d42a07e8c1dc71861"
+    }
+  ]
+}

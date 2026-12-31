@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-31",
+  "purpose": "Short passages of people telling about talking at work, for LEARN listening (learning/exercises/b1/audio-long/human-talk-v1.json). Not an exam recording.",
+  "work": "Työelämän puhetilanteet - rohkeutta esiintymiseen (Moodle course)",
+  "speakers": "Katariina, Elias, Petri (first names, as the publisher gives them), Sinikka Siira-Jokinen",
+  "publisher": "Turun ammatti-instituutti",
+  "source_page": "https://aoe.fi/#/materiaali/2380",
+  "source_files": [
+    {
+      "part": 1,
+      "file": "https://aoe.fi/api/v1/download/file/varmuuskopiotyoelamanpuhetilanteet-1663150020740.mbz",
+      "member": "Katariina, siistijä.mp4",
+      "sha256": "8a355b146b83a4f23cd3dbde638b900dc113956285a098231045a6676bc31816",
+      "bytes": 1180641
+    },
+    {
+      "part": 2,
+      "file": "https://aoe.fi/api/v1/download/file/varmuuskopiotyoelamanpuhetilanteet-1663150020740.mbz",
+      "member": "Elias, media-assistentti.m4a",
+      "sha256": "9bb80dbed1e805660fd5394b6604005cd0f8fa8865dafa7e5f7eeca06b35e939",
+      "bytes": 1884414
+    },
+    {
+      "part": 3,
+      "file": "https://aoe.fi/api/v1/download/file/varmuuskopiotyoelamanpuhetilanteet-1663150020740.mbz",
+      "member": "files-6243f93aea352.m4a",
+      "sha256": "ec680eaedc708954876af3fb0b4fba791766f61a7fbb285b8d7886835929260a",
+      "bytes": 1810766
+    },
+    {
+      "part": 4,
+      "file": "https://aoe.fi/api/v1/download/file/varmuuskopiotyoelamanpuhetilanteet-1663150020740.mbz",
+      "member": "Petri, koneasentaja.mp4",
+      "sha256": "3382d09f8db6858edab61fba9451ba5af1a83a887d5a7557b37f76ee8fadc456",
+      "bytes": 3606009
+    }
+  ],
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "speaker_note": "The publisher names three speakers by the first name and the trade. The recording lies inside the publisher's course package (a Moodle backup); the hash is of the recording itself, named in member.",
+  "changes": "The passages are cut out of the publisher's recording, mixed to one channel, brought to one loudness with a 40 ms fade at each end and saved as MP3 (96 kb/s). The captions are new: the words come from two independent speech recognisers, and each word was scored against the sound. Fillers (niinku, tota), repetitions and false starts are left out; colloquial forms are kept as they are said. The passages and the captions are shared under the same licence, CC BY-SA 4.0.",
+  "about_uk": "про що говорять на роботі",
+  "voice_uk": "жива розповідь, розмовна мова; дехто говорить майже як у письмі",
+  "credit_uk": "Говорять Katariina, Elias, Petri та Sinikka Siira-Jokinen. Матеріал курсу Turun ammatti-instituutti",
+  "captions_note_uk": "Видавець не дав тексту розмови. Його склали з двох програм розпізнавання, а кожне слово автоматично звірили зі звуком; на слух текст ніхто не звіряв. Розмовні форми залишено, а повтори й слова-заповнювачі (niinku, tota) пропущено.",
+  "checked_by_ear": false,
+  "total_seconds": 332.52,
+  "total_bytes": 3992658,
+  "items": [
+    {
+      "id": "siivoojan-puhetilanteet",
+      "title_fi": "Töissä lukion ohella",
+      "path": "assets/audio/human/tyoelaman-puhetilanteet/siivoojan-puhetilanteet.mp3",
+      "captions_path": "assets/audio/human/tyoelaman-puhetilanteet/siivoojan-puhetilanteet.fi.vtt",
+      "part": 1,
+      "start_seconds": 0.8,
+      "end_seconds": 52.38,
+      "duration_seconds": 51.62,
+      "gain_db": 4.2,
+      "bytes": 619774,
+      "sha256": "bad7d1017c6c9dde8ba91cc9a9e0cab29987b0bb38916531ea27de0aa8b7ebc5"
+    },
+    {
+      "id": "hankala-hoitaja",
+      "title_fi": "Ihmisiä on moneen lähtöön",
+      "path": "assets/audio/human/tyoelaman-puhetilanteet/hankala-hoitaja.mp3",
+      "captions_path": "assets/audio/human/tyoelaman-puhetilanteet/hankala-hoitaja.fi.vtt",
+      "part": 1,
+      "start_seconds": 53.36,
+      "end_seconds": 89.91,
+      "duration_seconds": 36.6,
+      "gain_db": 2.9,
+      "bytes": 439529,
+      "sha256": "3899fcb166a032a2daff93c2d725c4510f2e07b95d9ea55bba2fcc48ea4266cf"
+    },
+    {
+      "id": "jos-puhuminen-jannittaa",
+      "title_fi": "Jos puhuminen jännittää",
+      "path": "assets/audio/human/tyoelaman-puhetilanteet/jos-puhuminen-jannittaa.mp3",
+      "captions_path": "assets/audio/human/tyoelaman-puhetilanteet/jos-puhuminen-jannittaa.fi.vtt",
+      "part": 1,
+      "start_seconds": 89.52,
+      "end_seconds": 140.36,
+      "duration_seconds": 50.89,
+      "gain_db": 3.1,
+      "bytes": 610996,
+      "sha256": "1540e8c3c8cfeb4fb767653def3dcafb9cb95e9fb91f81313e090a6f03405ceb"
+    },
+    {
+      "id": "tyo-painotalossa",
+      "title_fi": "Tarroja ja mainoksia",
+      "path": "assets/audio/human/tyoelaman-puhetilanteet/tyo-painotalossa.mp3",
+      "captions_path": "assets/audio/human/tyoelaman-puhetilanteet/tyo-painotalossa.fi.vtt",
+      "part": 2,
+      "start_seconds": 0.96,
+      "end_seconds": 47.14,
+      "duration_seconds": 46.21,
+      "gain_db": 12.5,
+      "bytes": 554885,
+      "sha256": "588fd2aed9951f718d7270e3c1476cd552806eff5035595c46a2d03fa2b2fd9a"
+    },
+    {
+      "id": "ensimmainen-tyopaiva",
+      "title_fi": "Turha stressata",
+      "path": "assets/audio/human/tyoelaman-puhetilanteet/ensimmainen-tyopaiva.mp3",
+      "captions_path": "assets/audio/human/tyoelaman-puhetilanteet/ensimmainen-tyopaiva.fi.vtt",
+      "part": 2,
+      "start_seconds": 48.96,
+      "end_seconds": 85.12,
+      "duration_seconds": 36.21,
+      "gain_db": 16.1,
+      "bytes": 434827,
+      "sha256": "d90417ad9decf7ed0dc5b0eef22a3865bb19168da0b3cd40802608e692a99c66"
+    },
+    {
+      "id": "viha-rakkaussuhde",
+      "title_fi": "Viha-rakkaussuhde",
+      "path": "assets/audio/human/tyoelaman-puhetilanteet/viha-rakkaussuhde.mp3",
+      "captions_path": "assets/audio/human/tyoelaman-puhetilanteet/viha-rakkaussuhde.fi.vtt",
+      "part": 3,
+      "start_seconds": 20.42,
+      "end_seconds": 69.46,
+      "duration_seconds": 49.08,
+      "gain_db": 3.6,
+      "bytes": 589367,
+      "sha256": "c8cc0cfc0942d226df1db12e204c710e8908005016364e45b177be822f98d21c"
+    },
+    {
+      "id": "ongelmista-puhutaan",
+      "title_fi": "Terve, sanotaan aamulla",
+      "path": "assets/audio/human/tyoelaman-puhetilanteet/ongelmista-puhutaan.mp3",
+      "captions_path": "assets/audio/human/tyoelaman-puhetilanteet/ongelmista-puhutaan.fi.vtt",
+      "part": 4,
+      "start_seconds": 64.16,
+      "end_seconds": 126.04,
+      "duration_seconds": 61.91,
+      "gain_db": -14.9,
+      "bytes": 743280,
+      "sha256": "ec2c23f21f0f82f7bddcc1bce7f8dddd1a288e1d75d703ea99f0fd49a47e4dd2"
+    }
+  ]
+}

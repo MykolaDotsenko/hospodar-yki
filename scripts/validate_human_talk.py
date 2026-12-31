@@ -51,6 +51,15 @@ SOURCES = {
     "assets/audio/human/siivousfirma": ("https://aoe.fi/#/materiaali/1991", "CC BY-SA 4.0"),
     "assets/audio/human/suomea-ammattiin": ("https://aoe.fi/#/materiaali/3141", "CC BY-SA 4.0"),
     "assets/audio/human/synagoga-vierailu": ("https://aoe.fi/#/materiaali/1694", "CC BY-SA 4.0"),
+    "assets/audio/human/puheluita-toista": ("https://aoe.fi/#/materiaali/4333", "CC BY 4.0"),
+    "assets/audio/human/palvelutilanteita": ("https://aoe.fi/#/materiaali/595", "CC BY-SA 4.0"),
+    "assets/audio/human/tyoelaman-puhetilanteet": ("https://aoe.fi/#/materiaali/2380", "CC BY-SA 4.0"),
+    "assets/audio/human/yrittajan-tarina": ("https://aoe.fi/#/materiaali/1683", "CC BY-SA 4.0"),
+    "assets/audio/human/kestava-matkailu": ("https://aoe.fi/#/materiaali/6280", "CC BY-SA 4.0"),
+    "assets/audio/human/matkailuinnovaatiot": ("https://aoe.fi/#/materiaali/6281", "CC BY-SA 4.0"),
+    "assets/audio/human/matkailun-vaikutukset": ("https://aoe.fi/#/materiaali/5132", "CC BY 4.0"),
+    "assets/audio/human/tutkijan-tyo": ("https://aoe.fi/#/materiaali/6326", "CC BY-SA 4.0"),
+    "assets/audio/human/oppimisvaikeus-aikuisena": ("https://aoe.fi/#/materiaali/1974", "CC BY-SA 4.0"),
 }
 BANK = "learning/exercises/b1/audio-long/human-talk-v1.json"
 KIND = "human_spontaneous_conversation"
@@ -105,12 +114,14 @@ def problems() -> list[str]:
     lessons = load(BANK)["lessons"]
     items: dict[str, dict] = {}
     licence_of: dict[str, str] = {}
+    voice_of: dict[str, str] = {}
     for folder, (page, licence) in SOURCES.items():
         bad += [f"{folder}: {p}" for p in source_problems(folder, page, licence)]
         for x in load(f"{folder}/manifest.json")["items"]:
             if x["id"] in items:
                 bad.append(f"{x['id']}: two passages share an id")
             items[x["id"]], licence_of[x["path"]] = x, licence
+            voice_of[x["path"]] = x.get("voice_uk") or load(f"{folder}/manifest.json")["voice_uk"]
     if sorted(x["recording_id"] for x in lessons) != sorted(items):
         bad.append("every passage has exactly one lesson")
     library = {x["path"]: x for x in load(captions.LIBRARY)["entries"] if x["kind"] == KIND}
@@ -153,6 +164,9 @@ def problems() -> list[str]:
         for f in lesson["spoken_forms"]:
             if not word_in(f["said_fi"], text, re.I) or f["said_fi"] == f["written_fi"]:
                 bad.append(f"{i}: «{f['said_fi']}» is not said, or is written the same way")
+        acted = lesson["material_type"] == "rehearsed_conversation"
+        if acted != bool(library.get(row["path"], {}).get("rehearsed")) or acted != ("розігран" in voice_of[row["path"]]):
+            bad.append(f"{i}: a talk acted for a course is called acted in the lesson, the library and the line the learner reads")
         if not glosses.get(lesson["id"]):
             bad.append(f"{i}: no word explanations")
         bad += [f"{i}: «{g['term_fi']}» is explained but not said" for g in glosses.get(lesson["id"], []) if not word_in(g["term_fi"], text)]

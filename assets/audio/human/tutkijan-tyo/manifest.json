@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-31",
+  "purpose": "Short passages of a researcher telling about the work, for LEARN listening (learning/exercises/b1/audio-long/human-talk-v1.json). Not an exam recording.",
+  "work": "Tutki, kysy, ymmärrä: Tutkija Niina Putkonen kertoo tutkimuksestaan (video)",
+  "speakers": "Niina Putkonen",
+  "publisher": "Helsingin yliopisto",
+  "source_page": "https://aoe.fi/#/materiaali/6326",
+  "source_files": [
+    {
+      "file": "https://aoe.fi/api/v1/download/file/helsinginyliopistokvsskrniinaputkonenvimeo-1795440918259.mp4",
+      "sha256": "57c17f7c0f224a9704c1d6c246a9597a7b9490fd23140a0ca9c83b54c9449567",
+      "bytes": 248371449
+    }
+  ],
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "speaker_note": "The speaker is named by the publisher.",
+  "changes": "The passages are cut out of the publisher's recording, mixed to one channel, brought to one loudness with a 40 ms fade at each end and saved as MP3 (96 kb/s). The captions are new: the words come from two independent speech recognisers, and each word was scored against the sound. Fillers (niinku, tota), repetitions and false starts are left out; colloquial forms are kept as they are said. The passages and the captions are shared under the same licence, CC BY-SA 4.0.",
+  "about_uk": "робота в університеті",
+  "voice_uk": "підготовлена розповідь, майже як у письмі, спокійний темп",
+  "credit_uk": "Говорить Niina Putkonen, Helsingin yliopisto",
+  "captions_note_uk": "Видавець не дав тексту розмови. Його склали з двох програм розпізнавання, а кожне слово автоматично звірили зі звуком; на слух текст ніхто не звіряв. Розмовні форми залишено, а повтори й слова-заповнювачі (niinku, tota) пропущено.",
+  "checked_by_ear": false,
+  "total_seconds": 122.46,
+  "total_bytes": 1470260,
+  "items": [
+    {
+      "id": "yliopisto-opettajan-tyo",
+      "title_fi": "Töissä yliopistolla",
+      "path": "assets/audio/human/tutkijan-tyo/yliopisto-opettajan-tyo.mp3",
+      "captions_path": "assets/audio/human/tutkijan-tyo/yliopisto-opettajan-tyo.fi.vtt",
+      "start_seconds": 5.58,
+      "end_seconds": 55.98,
+      "duration_seconds": 50.44,
+      "gain_db": 2.8,
+      "bytes": 605667,
+      "sha256": "7fc38cdc3218c1a90de934844387e170ad9839860950b2311a3552f227f2f917"
+    },
+    {
+      "id": "kirjeita-kuudella-kielella",
+      "title_fi": "Tutkimus monella kielellä",
+      "path": "assets/audio/human/tutkijan-tyo/kirjeita-kuudella-kielella.mp3",
+      "captions_path": "assets/audio/human/tutkijan-tyo/kirjeita-kuudella-kielella.fi.vtt",
+      "start_seconds": 142.2,
+      "end_seconds": 214.18,
+      "duration_seconds": 72.02,
+      "gain_db": 3.3,
+      "bytes": 864593,
+      "sha256": "541cf2a8e87eb78c1fef148b13ed04d4f75b2431b5decbd792bc19a2f1cb0ef2"
+    }
+  ]
+}

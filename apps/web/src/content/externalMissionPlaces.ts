@@ -140,4 +140,17 @@ export const EXTERNAL_MISSION_PLACE: Readonly<Record<string, PlaceId | null>> = 
   "ytm-mittojen-otto": "services",
   "ytm-katsomukset-tyossa": "culture",
   "ytm-raha-ja-laskut": "services",
+  // Round of 31.12.2026: videos behind aoe.fi materials found together with the live talk of that day.
+  "ytm-tuulivoiman-tyontekija": "work",
+  "ytm-leikit-ulkona": "identity",
+  "ytm-luonnonlaidun": "environment",
+  "ytm-ole-rehellinen": "society",
+  "ytm-elamaa-viljapellolla": "environment",
+  "ytm-mika-on-kieliprofiili": "identity",
+  "ytm-apua-verkossa": "services",
+  "ytm-kompostin-perustaminen": "housing",
+  "ytm-numerot-arjessa": "housing",
+  "ytm-metsa-ja-hiili": "environment",
+  "ytm-rehtori-kertoo": "work",
+  "ytm-laakkeet-turvallisesti": "health",
 });

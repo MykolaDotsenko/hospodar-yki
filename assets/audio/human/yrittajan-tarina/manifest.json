@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-31",
+  "purpose": "Short passages of a story about running a business of one's own, for LEARN listening (learning/exercises/b1/audio-long/human-talk-v1.json). Not an exam recording.",
+  "work": "Viestintä ja vuorovaikutus äidinkielellä, suomi (Moodle course): yrittäjyystarina",
+  "speakers": "Tiina, as named in the recording",
+  "publisher": "Turun ammatti-instituutti",
+  "source_page": "https://aoe.fi/#/materiaali/1683",
+  "source_files": [
+    {
+      "file": "https://aoe.fi/api/v1/download/file/viestintajavuorovaikutusaidinkielellasuomipakollinen4osp202108261200nu-1631008136605.mbz",
+      "member": "TiinaNA_yrittäjyystarina (1).mp4",
+      "sha256": "57687403345148a13067de8158cbf91396fbf289809965674bab3439d8eda721",
+      "bytes": 105631547
+    }
+  ],
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "speaker_note": "The speaker gives the name in the recording. The recording lies inside the publisher's course package (a Moodle backup); the hash is of the recording itself, named in member.",
+  "changes": "The passages are cut out of the publisher's recording, mixed to one channel, brought to one loudness with a 40 ms fade at each end and saved as MP3 (96 kb/s). The captions are new: the words come from two independent speech recognisers, and each word was scored against the sound. Fillers (niinku, tota), repetitions and false starts are left out; colloquial forms are kept as they are said. The passages and the captions are shared under the same licence, CC BY-SA 4.0.",
+  "about_uk": "власна справа",
+  "voice_uk": "жива розповідь, розмовна мова, швидкий темп",
+  "credit_uk": "Говорить Tiina. Матеріал курсу Turun ammatti-instituutti",
+  "captions_note_uk": "Видавець не дав тексту розмови. Його склали з двох програм розпізнавання, а кожне слово автоматично звірили зі звуком; на слух текст ніхто не звіряв. Розмовні форми залишено, а повтори й слова-заповнювачі (niinku, tota) пропущено.",
+  "checked_by_ear": false,
+  "total_seconds": 86.99,
+  "total_bytes": 1044569,
+  "items": [
+    {
+      "id": "yrittajaksi-vahingossa",
+      "title_fi": "Kovaa työn imua",
+      "path": "assets/audio/human/yrittajan-tarina/yrittajaksi-vahingossa.mp3",
+      "captions_path": "assets/audio/human/yrittajan-tarina/yrittajaksi-vahingossa.fi.vtt",
+      "start_seconds": 4.34,
+      "end_seconds": 42.3,
+      "duration_seconds": 38.01,
+      "gain_db": 11.4,
+      "bytes": 456456,
+      "sha256": "387506e1c3de4694ae0a7254f218abe98ad476fc2545fd170e46e2d2371760c1"
+    },
+    {
+      "id": "kolikon-toinen-puoli",
+      "title_fi": "Kolikon toinen puoli",
+      "path": "assets/audio/human/yrittajan-tarina/kolikon-toinen-puoli.mp3",
+      "captions_path": "assets/audio/human/yrittajan-tarina/kolikon-toinen-puoli.fi.vtt",
+      "start_seconds": 43.02,
+      "end_seconds": 91.96,
+      "duration_seconds": 48.98,
+      "gain_db": 9.9,
+      "bytes": 588113,
+      "sha256": "3093b6fbd2d2349845024c4ef018e0b675d350c3ee6e59866c212a2e18522b29"
+    }
+  ]
+}

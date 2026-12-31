@@ -36,6 +36,15 @@ import talkStudies from "../../../../assets/audio/human/opiskelu-ennen-ja-nyt/ma
 import talkCleaning from "../../../../assets/audio/human/siivousfirma/manifest.json";
 import talkTrade from "../../../../assets/audio/human/suomea-ammattiin/manifest.json";
 import talkSynagogue from "../../../../assets/audio/human/synagoga-vierailu/manifest.json";
+import talkCalls from "../../../../assets/audio/human/puheluita-toista/manifest.json";
+import talkService from "../../../../assets/audio/human/palvelutilanteita/manifest.json";
+import talkWork from "../../../../assets/audio/human/tyoelaman-puhetilanteet/manifest.json";
+import talkOwner from "../../../../assets/audio/human/yrittajan-tarina/manifest.json";
+import talkGreenTravel from "../../../../assets/audio/human/kestava-matkailu/manifest.json";
+import talkVisitors from "../../../../assets/audio/human/matkailuinnovaatiot/manifest.json";
+import talkEffects from "../../../../assets/audio/human/matkailun-vaikutukset/manifest.json";
+import talkResearcher from "../../../../assets/audio/human/tutkijan-tyo/manifest.json";
+import talkReader from "../../../../assets/audio/human/oppimisvaikeus-aikuisena/manifest.json";
 import exam from "../../../../learning/exercises/b1/exam-patterns/mini-rehearsals-v1.json";
 import training from "../../../../learning/exercises/b1/audio-training/index.json";
 import inferenceBank from "../../../../learning/exercises/b1/high-yield/reading-inference-bank.json";
@@ -163,11 +172,12 @@ export const isNovella = (l: { id: string }): boolean => novellaIds.has(l.id);
  */
 export interface SpokenForm { said_fi: string; written_fi: string }
 export type TalkListening = ListeningLesson & { recording_id: string; topic: string; level_target: string; scene_uk?: string; speak_fi: string; speak_uk: string; spoken_forms: SpokenForm[]; near_written?: true };
-type TalkSource = { speakers: string; license: string; source_page: string; about_uk: string; voice_uk: string; credit_uk: string; captions_note_uk: string; items: { id: string; path: string; captions_path: string }[] };
+type TalkSource = { speakers: string; license: string; source_page: string; about_uk: string; voice_uk: string; credit_uk: string; captions_note_uk: string; items: { id: string; path: string; captions_path: string; voice_uk?: string }[] };
 const talkSources: TalkSource[] = [talkLecturers, talkDigital, talkMattila, talkMaths, talkBusiness, talkFears, talkSpeech,
   talkSkills, talkHobby, talkChildren, talkTravel, talkSelling, talkNature, talkPlain, talkHelping,
   talkMosque, talkChurch, talkBakery, talkFarmer, talkBerries, talkAccess,
-  talkStudent, talkTeaching, talkStudies, talkCleaning, talkTrade, talkSynagogue];
+  talkStudent, talkTeaching, talkStudies, talkCleaning, talkTrade, talkSynagogue,
+  talkCalls, talkService, talkWork, talkOwner, talkGreenTravel, talkVisitors, talkEffects, talkResearcher, talkReader];
 const talkSourceOf = (l: { path: string }): TalkSource | undefined => talkSources.find(m => m.items.some(x => x.path === l.path));
 const talkCredit = new Map<string, LessonCredit>();
 export const talkLessons: TalkListening[] = learnerPool((talkData as unknown as { lessons: TalkListening[] }).lessons).filter(l => {
@@ -187,7 +197,7 @@ export const sceneOf = (l: { id: string }): string | null => talkLessons.find(x 
 /** A lesson with a real voice that ends in the learner's own turn aloud; what the screen says about its voice and its text. */
 export interface LiveVoice { voice_uk: string; captions_note_uk: string; speak_fi: string; speak_uk: string; spoken_forms?: SpokenForm[] }
 export const liveVoiceOf = (l: ListeningLesson): LiveVoice | null => videoLessonOf(l) ?? (isTalk(l) ? {
-  voice_uk: talkSourceOf(l)!.voice_uk,
+  voice_uk: talkSourceOf(l)!.items.find(x => x.path === l.path)?.voice_uk ?? talkSourceOf(l)!.voice_uk,   // one recording can hold acted and free talk
   captions_note_uk: talkSourceOf(l)!.captions_note_uk,
   speak_fi: (l as TalkListening).speak_fi, speak_uk: (l as TalkListening).speak_uk, spoken_forms: (l as TalkListening).spoken_forms } : isNovella(l) ? {
   voice_uk: "живий голос, повільне читання",
@@ -201,9 +211,9 @@ export const allListeningLessons: (ListeningLesson & { credit?: LessonCredit })[
   [...learnerPool((data as unknown as { lessons: ListeningLesson[] }).lessons), ...courseLessons, ...human, ...trainingLessons, ...videoLessons, ...novellaLessons, ...talkLessons];
 /** The LEARN listening pool: never a lesson an EXAM blueprint uses (EXAM-11 held-out isolation). */
 export const listeningLessons = allListeningLessons.filter(l => !examIds.has(l.id));
-const audio = import.meta.glob(["../../../../assets/audio/long/b1/*.ogg", "../../../../assets/audio/human/short-stories/*.mp3", "../../../../assets/audio/human/selkonovellit/*.mp3", "../../../../assets/audio/human/tamk-keskustelu/*.mp3", "../../../../assets/audio/human/sotepeda-digitaidot/*.mp3", "../../../../assets/audio/human/miestamo-mattila/*.mp3", "../../../../assets/audio/human/{matikkakummit,yrittajan-matematiikka,oppimisen-pelot,puheterapeutin-tyo,furman-taidot,lammassaari-harrastus,sinkkonen-lapset,pesonen-matkailu,peuhkuri-myynti,pajari-ymparisto,airaksinen-selkokieli,jatkotoimenpiteet,moskeija-vierailu,kirkko-vierailu,leipomo-maatilalla,muhonen-viljelija,hartikainen-mansikkatila,saavutettava-opetus,opiskelijan-nakokulma,kieli-opetuksessa,opiskelu-ennen-ja-nyt,siivousfirma,suomea-ammattiin,synagoga-vierailu}/*.mp3", "../../../../assets/audio/tts/harri/*.ogg", "../../../../assets/video/open/*.webm"],
+const audio = import.meta.glob(["../../../../assets/audio/long/b1/*.ogg", "../../../../assets/audio/human/short-stories/*.mp3", "../../../../assets/audio/human/selkonovellit/*.mp3", "../../../../assets/audio/human/tamk-keskustelu/*.mp3", "../../../../assets/audio/human/sotepeda-digitaidot/*.mp3", "../../../../assets/audio/human/miestamo-mattila/*.mp3", "../../../../assets/audio/human/{matikkakummit,yrittajan-matematiikka,oppimisen-pelot,puheterapeutin-tyo,furman-taidot,lammassaari-harrastus,sinkkonen-lapset,pesonen-matkailu,peuhkuri-myynti,pajari-ymparisto,airaksinen-selkokieli,jatkotoimenpiteet,moskeija-vierailu,kirkko-vierailu,leipomo-maatilalla,muhonen-viljelija,hartikainen-mansikkatila,saavutettava-opetus,opiskelijan-nakokulma,kieli-opetuksessa,opiskelu-ennen-ja-nyt,siivousfirma,suomea-ammattiin,synagoga-vierailu,puheluita-toista,palvelutilanteita,tyoelaman-puhetilanteet,yrittajan-tarina,kestava-matkailu,matkailuinnovaatiot,matkailun-vaikutukset,tutkijan-tyo,oppimisvaikeus-aikuisena}/*.mp3", "../../../../assets/audio/tts/harri/*.ogg", "../../../../assets/video/open/*.webm"],
   { query: "?url", import: "default", eager: true }) as Record<string, string>;
-const vtt = import.meta.glob(["../../../../assets/audio/long/b1/*.vtt", "../../../../assets/audio/human/selkonovellit/*.vtt", "../../../../assets/audio/human/tamk-keskustelu/*.vtt", "../../../../assets/audio/human/sotepeda-digitaidot/*.vtt", "../../../../assets/audio/human/miestamo-mattila/*.vtt", "../../../../assets/audio/human/{matikkakummit,yrittajan-matematiikka,oppimisen-pelot,puheterapeutin-tyo,furman-taidot,lammassaari-harrastus,sinkkonen-lapset,pesonen-matkailu,peuhkuri-myynti,pajari-ymparisto,airaksinen-selkokieli,jatkotoimenpiteet,moskeija-vierailu,kirkko-vierailu,leipomo-maatilalla,muhonen-viljelija,hartikainen-mansikkatila,saavutettava-opetus,opiskelijan-nakokulma,kieli-opetuksessa,opiskelu-ennen-ja-nyt,siivousfirma,suomea-ammattiin,synagoga-vierailu}/*.vtt", "../../../../assets/video/open/*.vtt"], { query: "?url", import: "default", eager: true }) as Record<string, string>;
+const vtt = import.meta.glob(["../../../../assets/audio/long/b1/*.vtt", "../../../../assets/audio/human/selkonovellit/*.vtt", "../../../../assets/audio/human/tamk-keskustelu/*.vtt", "../../../../assets/audio/human/sotepeda-digitaidot/*.vtt", "../../../../assets/audio/human/miestamo-mattila/*.vtt", "../../../../assets/audio/human/{matikkakummit,yrittajan-matematiikka,oppimisen-pelot,puheterapeutin-tyo,furman-taidot,lammassaari-harrastus,sinkkonen-lapset,pesonen-matkailu,peuhkuri-myynti,pajari-ymparisto,airaksinen-selkokieli,jatkotoimenpiteet,moskeija-vierailu,kirkko-vierailu,leipomo-maatilalla,muhonen-viljelija,hartikainen-mansikkatila,saavutettava-opetus,opiskelijan-nakokulma,kieli-opetuksessa,opiskelu-ennen-ja-nyt,siivousfirma,suomea-ammattiin,synagoga-vierailu,puheluita-toista,palvelutilanteita,tyoelaman-puhetilanteet,yrittajan-tarina,kestava-matkailu,matkailuinnovaatiot,matkailun-vaikutukset,tutkijan-tyo,oppimisvaikeus-aikuisena}/*.vtt", "../../../../assets/video/open/*.vtt"], { query: "?url", import: "default", eager: true }) as Record<string, string>;
 const txt = import.meta.glob(["../../../../assets/audio/long/b1/*.txt", "../../../../assets/audio/human/short-stories/*.txt"], { query: "?raw", import: "default", eager: true }) as Record<string, string>;
 const find = (m: Record<string, string>, repoPath?: string) => repoPath ? Object.entries(m).find(([k]) => k.endsWith("/" + repoPath))?.[1] ?? null : null;
 const posters = import.meta.glob("../../../../assets/video/open/*.jpg", { query: "?url", import: "default", eager: true }) as Record<string, string>;
@@ -218,7 +228,7 @@ export const alternatesFor = (l: ListeningLesson) => ((l as Partial<TrainingList
   .map(a => ({ ...a, url: find(audio, a.path) })).filter((a): a is AltRecording & { url: string } => a.url !== null);
 
 /** Subtitle cues of a lesson (its own transcript chunks with timing) — the segments for dictogloss. */
-const vttRaw = import.meta.glob(["../../../../assets/audio/long/b1/*.vtt", "../../../../assets/audio/human/selkonovellit/*.vtt", "../../../../assets/audio/human/tamk-keskustelu/*.vtt", "../../../../assets/audio/human/sotepeda-digitaidot/*.vtt", "../../../../assets/audio/human/miestamo-mattila/*.vtt", "../../../../assets/audio/human/{matikkakummit,yrittajan-matematiikka,oppimisen-pelot,puheterapeutin-tyo,furman-taidot,lammassaari-harrastus,sinkkonen-lapset,pesonen-matkailu,peuhkuri-myynti,pajari-ymparisto,airaksinen-selkokieli,jatkotoimenpiteet,moskeija-vierailu,kirkko-vierailu,leipomo-maatilalla,muhonen-viljelija,hartikainen-mansikkatila,saavutettava-opetus,opiskelijan-nakokulma,kieli-opetuksessa,opiskelu-ennen-ja-nyt,siivousfirma,suomea-ammattiin,synagoga-vierailu}/*.vtt", "../../../../assets/video/open/*.vtt"], { query: "?raw", import: "default", eager: true }) as Record<string, string>;
+const vttRaw = import.meta.glob(["../../../../assets/audio/long/b1/*.vtt", "../../../../assets/audio/human/selkonovellit/*.vtt", "../../../../assets/audio/human/tamk-keskustelu/*.vtt", "../../../../assets/audio/human/sotepeda-digitaidot/*.vtt", "../../../../assets/audio/human/miestamo-mattila/*.vtt", "../../../../assets/audio/human/{matikkakummit,yrittajan-matematiikka,oppimisen-pelot,puheterapeutin-tyo,furman-taidot,lammassaari-harrastus,sinkkonen-lapset,pesonen-matkailu,peuhkuri-myynti,pajari-ymparisto,airaksinen-selkokieli,jatkotoimenpiteet,moskeija-vierailu,kirkko-vierailu,leipomo-maatilalla,muhonen-viljelija,hartikainen-mansikkatila,saavutettava-opetus,opiskelijan-nakokulma,kieli-opetuksessa,opiskelu-ennen-ja-nyt,siivousfirma,suomea-ammattiin,synagoga-vierailu,puheluita-toista,palvelutilanteita,tyoelaman-puhetilanteet,yrittajan-tarina,kestava-matkailu,matkailuinnovaatiot,matkailun-vaikutukset,tutkijan-tyo,oppimisvaikeus-aikuisena}/*.vtt", "../../../../assets/video/open/*.vtt"], { query: "?raw", import: "default", eager: true }) as Record<string, string>;
 export const cuesFor = (l: ListeningLesson): VttCue[] => {
   const raw = find(vttRaw, l.subtitles_path);
   return raw ? parseVttCues(raw) : [];
