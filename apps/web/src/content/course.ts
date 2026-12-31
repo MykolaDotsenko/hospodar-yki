@@ -14,6 +14,7 @@ import { exercises } from "./cloze.ts";
 import { practiceCards } from "./practice.ts";
 import { inputSets } from "./structuredInput.ts";
 import { linkSets } from "./linkIdeas.ts";
+import { nearNames } from "./nearSets.ts";
 import { partsSets } from "./wordParts.ts";
 import { wordSets } from "./stemForms.ts";
 import { discoverySets } from "./corpusDiscovery.ts";
@@ -42,12 +43,12 @@ type StoredStage = { id: CourseStageId; title: string; about_uk: string };
 export const courseStages = (plan as unknown as { stages: StoredStage[] }).stages;
 const stored = learnerPool((plan as unknown as { items: StoredUnit[] }).items);
 
-export type CourseView = "mission" | "reading" | "longread" | "listening" | "writing" | "dialogue" | "practice" | "meaning" | "discovery" | "voices" | "briefs" | "told" | "calls" | "deals" | "tasktext" | "letter" | "general" | "taskspeak" | "twice" | "packs" | "views" | "thought" | "real" | "fast" | "stance" | "listeners" | "timed" | "pictures";
+export type CourseView = "mission" | "reading" | "longread" | "listening" | "writing" | "dialogue" | "practice" | "meaning" | "discovery" | "rules" | "voices" | "briefs" | "told" | "calls" | "deals" | "tasktext" | "letter" | "general" | "taskspeak" | "twice" | "packs" | "views" | "thought" | "real" | "fast" | "stance" | "listeners" | "timed" | "pictures";
 /** One task of the course as the learner meets it: where it opens and what it is called. */
 export interface CourseTaskInfo extends CourseTask { view: CourseView; title: string; lang: "fi" | "uk"; minutes: number; skill: YkiSkill | null }
 
 /** Editorial estimates in minutes, shown as «≈» (not measured), like the ones of the session plan. */
-const SENTENCE_MINUTES = 4, CARD_MINUTES = 10, SET_MINUTES = 8, LINK_MINUTES = 12, PHOTO_MINUTES = 8, TOLD_MINUTES = 15, CALL_MINUTES = 12, DEAL_MINUTES = 12, LISTENER_MINUTES = 12, TASK_MINUTES = 20, LETTER_MINUTES = 15, GENERAL_MINUTES = 15, SAY_MINUTES = 12, TWICE_MINUTES = 10, PACK_TASK_MINUTES = 25, VIEWS_MINUTES = 20, THOUGHT_MINUTES = 20, REAL_MINUTES = 15, FAST_MINUTES = 15, STANCE_MINUTES = 12;
+const SENTENCE_MINUTES = 4, NEAR_MINUTES = 5, CARD_MINUTES = 10, SET_MINUTES = 8, LINK_MINUTES = 12, PHOTO_MINUTES = 8, TOLD_MINUTES = 15, CALL_MINUTES = 12, DEAL_MINUTES = 12, LISTENER_MINUTES = 12, TASK_MINUTES = 20, LETTER_MINUTES = 15, GENERAL_MINUTES = 15, SAY_MINUTES = 12, TWICE_MINUTES = 10, PACK_TASK_MINUTES = 25, VIEWS_MINUTES = 20, THOUGHT_MINUTES = 20, REAL_MINUTES = 15, FAST_MINUTES = 15, STANCE_MINUTES = 12;
 function resolve(id: string): CourseTaskInfo | null {
   const t = sessionTasks.find(x => x.id === id);
   if (t) return { id, store: "diagnostics", evidence: t.donePrefix ?? t.prefix, view: t.view, title: t.title_fi, lang: "fi", minutes: t.minutes, skill: t.skill };
@@ -61,6 +62,8 @@ function resolve(id: string): CourseTaskInfo | null {
   if (partsSets.some(s => s.id === id)) return { id, store: "cards", evidence: id, view: "meaning", title: set!.title_uk, lang: "uk", minutes: SET_MINUTES, skill: null };
   if (linkSets.some(s => s.id === id)) return { id, store: "cards", evidence: id, view: "meaning", title: set!.title_uk, lang: "uk", minutes: LINK_MINUTES, skill: null };
   if (set) return { id, store: "cards", evidence: id, view: input ? "meaning" : "discovery", title: set.title_uk, lang: "uk", minutes: SET_MINUTES, skill: null };
+  const near = nearNames.find(s => s.id === id);
+  if (near) return { id, store: "cards", evidence: id, view: "rules", title: near.title_uk, lang: "uk", minutes: NEAR_MINUTES, skill: null };
   const voices = voiceSets.find(s => s.id === id);
   if (voices) return { id, store: "cards", evidence: id, view: "voices", title: voices.title_uk, lang: "uk", minutes: SET_MINUTES, skill: "listening" };
   const briefs = briefSets.find(s => s.id === id);

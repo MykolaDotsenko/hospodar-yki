@@ -5,7 +5,7 @@
  * general rules. Same terms as in finnishCheckPatterns.ts.
  */
 import type { Reading } from "./finnishLexicon.ts";
-import { cased, ends, every, finite, GOING, lemmaIs, like, MONTH, near, nominal, set, some, TIME, CONJ, HAS_OBJECT, type Kit, type Tok } from "./finnishCheckBase.ts";
+import { cased, ends, every, finite, GOING, lemmaIs, like, MONTH, near, nominal, set, some, TIME, CONJ, HAS_OBJECT, PERSON, type Kit, type Tok } from "./finnishCheckBase.ts";
 
 /** vaikuttaa, tuntua, maistua ask how something seems: -lta. */
 const SEEMS = set("vaikuttaa tuntua kuulostaa maistua tuoksua haista näyttää");
@@ -93,7 +93,7 @@ export function context(kit: Kit, i: number): void {
   /* muutin uudessa asunnossa → uuteen asuntoon */
   if (act === "muuttaa" && near(k, n)) { const q = phrase(next(i)), x = q && q.tags.every(y => y === "sg.ine") && q.head.every(r => /^(asunto|talo|kaupunki|maa|huone|kämppä|yksiö|kaksio|kolmio|rivitalo|kerrostalo|kylä)$/.test(r.lemma) && !r.poss) ? q : null; if (x) put("where-to", "form", t[x.a]!, t[x.b]!, turn(x, "ill"), x.head[0]!.lemma); }
   /* löysin kirpputorissa, tilasin verkkokaupassa → -sta, -lta */
-  if (/^(löytää|tilata|ostaa|hakea|lainata)$/.test(act)) for (const x of later) if (every(x, r => noun(r) && /^sg\.(ine|ade)$/.test(r.tag) && [...SHOP].some(s => r.lemma === s || s.length > 4 && r.lemma.endsWith(s)))) {
+  if (/^(löytää|tilata|ostaa|hakea|lainata)$/.test(act)) for (const x of later) if (!later.slice(0, later.indexOf(x)).some(y => some(y, r => r.tag === "inf3.ade")) && every(x, r => noun(r) && /^sg\.(ine|ade)$/.test(r.tag) && [...SHOP].some(s => r.lemma === s || s.length > 4 && r.lemma.endsWith(s)))) {
     const l = x.r[0]!.lemma; if (act !== "löytää" || /(kirpputori|kauppa|netti)$/.test(l)) { put("buy-where", "form", x, x, recast(x, onto(l) ? "sg.abl" : "sg.ela"), l); break; }
   }
   /* mennä auton kanssa → autolla */
@@ -111,6 +111,7 @@ export function context(kit: Kit, i: number): void {
     const lead = a < 0 ? before : before.slice(0, a), rest = a < 0 ? [] : before.slice(a), of = every(n, r => r.lemma === "olla");
     if (many && !some(k, r => r.tag === "sg.nom") && lead.every(x => every(x, r => /^sg\.(ine|ade|ess|gen)$/.test(r.tag) || r.cls === "word") || CONJ.test(x.low)) && !(of && (lead.some(x => some(x, r => /\.ade$/.test(r.tag))) || t.slice(i + 2, i + 5).some(x => some(x, r => r.part === "ttu" || r.part === "tava" || r.tag === "inf1" || r.tag.endsWith("nom") && r.cls === "noun")))) && rest.every(x => some(x, r => r.tag === "pl.nom"))
       && !(t[i + 2]?.low === "itse" && ends(t[i + 2]!) && !PEOPLE.test(k.low))                                              // asiat näkee itse: anyone sees them
+      && !(t[from]!.low === "jos" && some(n, r => r.tag === "cond.sg3" && (HAS_OBJECT.has(r.lemma) || r.lemma === "maalata")) && !PEOPLE.test(k.low) && !some(k, r => PERSON.has(r.lemma)))      // jos seinät maalaisi: if one painted them
       && !(t[i + 2]?.cap && lex.isPerson(t[i + 2]!.text)) && !later.slice(1).some(x => every(x, r => r.tag === "sg.nom" && (r.cls === "noun" || r.cls === "pron")))) {
       const f = n!.r.find(r => finite(r) && r.tag.endsWith("sg3"))!; put("person", "form", n!, n!, f.cls === "neg" ? "eivät" : conj(f.lemma, f.tag.replace("sg3", "pl3")), f.lemma);
     }

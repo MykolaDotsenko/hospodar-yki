@@ -2475,15 +2475,15 @@
       "id": "ow-makkara",
       "theme": "services",
       "word_fi": "makkara",
-      "meaning_uk": "ковбаска",
+      "meaning_uk": "ковбаса, сосиска",
       "sentence_fi": "Grillasimme makkaraa järven rannalla.",
       "mark_fi": "makkaraa",
       "sentence_uk": "Ми смажили ковбаски на березі озера.",
       "image_id": "ow-makkara",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-26-sanakuvat",
-        "content_hash": "sha256:10361013999e691790c39bbc6f751deea878573474acc5b93ca9e3d89ba5c12a"
+        "round": "2026-12-31-pravyla",
+        "content_hash": "sha256:f47c7c1ba7e18ff6694dcf8efcef6ceff072e71f397d38912e536577d848a862"
       }
     },
     {
@@ -2865,15 +2865,15 @@
       "id": "ow-hiiri",
       "theme": "work",
       "word_fi": "hiiri",
-      "meaning_uk": "миша (комп'ютерна)",
+      "meaning_uk": "миша (комп'ютерна або тварина)",
       "sentence_fi": "Hiiri ei toimi, voisitko katsoa sitä?",
       "mark_fi": "Hiiri",
       "sentence_uk": "Миша не працює, можеш, будь ласка, подивитися?",
       "image_id": "ow-hiiri",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-26-sanakuvat",
-        "content_hash": "sha256:ae6adf8b83760088983502f5dd5cf961ebc69a5bbb909e3f2218c994b49e1d10"
+        "round": "2026-12-31-pravyla",
+        "content_hash": "sha256:44730ca3ebc153a15474904357ddd2d5c60fa2e54003f6c34edad5a48682ba43"
       }
     },
     {

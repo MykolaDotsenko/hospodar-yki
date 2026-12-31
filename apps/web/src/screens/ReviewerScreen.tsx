@@ -1,7 +1,9 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import {
   blankState,
+  checkRefs,
   lessonRefs,
+  nearRefs,
   itemReviewStatus, R08_CHOICE_UK, RETURN_CATEGORIES, RETURN_CATEGORY_UK, REDISTRIBUTABLE_LICENSES, REVIEW_LEVELS, REVIEW_SKILLS, REVIEW_SKILL_UK,
   REVIEW_SOURCE_KINDS, reviewDecisionErrors, reviewDecisionsFile, parseReviewDecisionsFile, upsertDecision, validReviewerId,
   type ItemReviewStatus, type ReturnCategory, type ReviewDecision, type ReviewLevel, type ReviewSkill, type ReviewSourceKind,
@@ -19,7 +21,7 @@ import { PathRun } from "./GrammarPathScreen.tsx";
 import { OneGame } from "./GamesScreen.tsx";
 import { BaseRun, SentenceSetRun } from "./SentencesScreen.tsx";
 import { baseStagesAll, sentenceSetsAll } from "../content/wholeSentences.ts";
-import { pathBank } from "../content/grammarPath.ts";
+import { moreAll, nearSets, pathBank } from "../content/grammarPath.ts";
 import { LinkRun } from "./LinkRun.tsx";
 import { WordPartsRun } from "./WordPartsRun.tsx";
 import { StructuredInputRun } from "./StructuredInputRun.tsx";
@@ -511,7 +513,10 @@ function Walk({ bank, unit, onExit }: { bank: ReviewBank; unit: ReviewUnit | nul
     return <><p className="muted">{set.id}</p><StructuredInputRun key={set.id} set={set} mode="discover" byEar={false} preview onExit={exit} /></>;
   }
   if (bank.walk?.screen === "rules") {
-    const rule = pathBank.get(unit?.id ?? "");
+    const near = nearSets.find(s => s.id === unit?.id), more = moreAll.find(m => m.id === unit?.id);
+    if (near) return <><p className="muted">{near.id}</p><PathRun key={near.id} run={{ id: near.id, kind: "near", refs: nearRefs(near), title: near.title_uk }} mode="preview" onExit={exit} /></>;
+    const rule = pathBank.get(more?.rule_id ?? unit?.id ?? "");
+    if (rule && more) return <><p className="muted">{more.id}</p><PathRun key={more.id} run={{ id: rule.id, kind: "again", refs: [...checkRefs(rule, "again", 3), ...checkRefs(rule, "again", 4)], title: rule.title_uk }} mode="preview" onExit={exit} /></>;
     if (!rule) return <p className="feedback error" role="alert">Правило не знайдено.</p>;
     return <><p className="muted">{rule.id}</p><PathRun key={rule.id} run={{ id: rule.id, kind: "learn", refs: lessonRefs(rule, [rule], blankState()), title: rule.title_uk }} mode="preview" onExit={exit} /></>;
   }

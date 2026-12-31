@@ -8,7 +8,8 @@ These are real authoring files consumed by the Web MVP and validators, not catal
 | --- | --- |
 | 8 image-led A1.3–B1.1 practical missions | [A1.3 image-led lessons](a1/image-led/README.md) (draft, verified local photos) |
 | 5 audio/photo A1.3–A2.2 LEARN missions | [Audio-visual lessons](a1/audio-visual/README.md) (existing human recordings, draft, ungraded) |
-| Path of 46 grammar rules, A1.3–B2.1 | [path](grammar/path/grammar-path-v1.json) |
+| Path of 46 grammar rules, A1.3–B2.1 | [path](grammar/path/grammar-path-v1.json), [further sentences for a rule that did not hold](grammar/path/grammar-path-again-v1.json) |
+| Six sentences near a grammar set of the course | [near sets](grammar/near/near-sets-v1.json) |
 | Games: a courier, a room, who is who, guess and explain a word (A2.1–B2.1) | [games](games/) |
 | Finnish tenses across A1.3–B2.1 | [tenses](grammar/tenses/README.md) |
 | Clock, schedules and time expressions from A1.3 | [time-and-clock](grammar/time-and-clock/README.md) |

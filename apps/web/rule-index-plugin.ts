@@ -7,6 +7,7 @@ const game = (p: string) => fileURLToPath(new URL(`../../learning/exercises/game
 /** Virtual module → the one physical bank, its list and the fields a name needs. */
 const INDEXES: Record<string, { file: string; list: string; fields: string[] }> = {
   "virtual:grammar-path-index": { file: at("path/grammar-path-v1.json"), list: "rules", fields: ["id", "level", "group", "title_uk", "can_uk", "editor_check"] },
+  "virtual:near-set-index": { file: at("near/near-sets-v1.json"), list: "sets", fields: ["id", "after", "level", "title_uk", "editor_check"] },
   "virtual:sentence-set-index": { file: at("sentences/whole-sentences-v1.json"), list: "sets", fields: ["id", "level", "title_uk", "rules", "editor_check"] },
   "virtual:game-trip-index": { file: game("courier-v1.json"), list: "trips", fields: ["id", "level", "title_uk", "editor_check"] },
   "virtual:game-room-index": { file: game("room-v1.json"), list: "rooms", fields: ["id", "level", "title_uk", "editor_check"] },

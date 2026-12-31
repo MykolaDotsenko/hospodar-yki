@@ -4,13 +4,15 @@
  * and theme; a grammar set gets what learning/plans/course-more-v1.json names for it. Tasks the course itself uses are
  * never offered here, so an extra never uses up a later step, and what this build has no task for is left out.
  */
-import { courseMore, discoveryOutcomes, firstScores, inputOutcomes, keyedFirstAnswers, linkOutcomes, partsOutcomes, stemOutcomes, voiceOutcomes, type CourseKit, type CourseScore, type CourseSpare, type CourseUnit,
+import { courseMore, discoveryOutcomes, firstScores, generalOutcomes, inputOutcomes, keyedFirstAnswers, letterOutcomes, linkOutcomes, partsOutcomes, stemOutcomes, voiceOutcomes, type CourseKit, type CourseScore, type CourseSpare, type CourseUnit,
   type LabelledText, type LearnerState } from "@hospodar/domain";
 import more from "../../../../learning/plans/course-more-v1.json";
 import { courseUnits, taskById, type CourseTaskInfo } from "./course.ts";
 import { discoverySets } from "./corpusDiscovery.ts";
 import { labelledTexts } from "./kindTexts.ts";
+import { letterSets } from "./letterPhrases.ts";
 import { linkSets } from "./linkIdeas.ts";
+import { generalSets } from "./ownToGeneral.ts";
 import { sessionTasks } from "./session.ts";
 import { wordSets } from "./stemForms.ts";
 import { inputSets } from "./structuredInput.ts";
@@ -36,6 +38,9 @@ export function firstScore(id: string, state: LearnerState): CourseScore | null 
   if (has(wordSets, id)) { const r = stemOutcomes(id, past).run; return r && { right: r.right, of: r.of }; }
   if (has(linkSets, id)) { const r = linkOutcomes(id, past).run; return r && { right: r.right, of: r.of }; }
   if (has(partsSets, id)) { const r = partsOutcomes(id, past).run; return r && sum([r.words, r.build]); }
+  // What has no single key here (a sentence said another way, a message to a person) stands in no plan of near tasks.
+  if (nearForms[id] && has(generalSets, id)) { const r = generalOutcomes(id, past).run; const of = r ? r.said.of - r.said.open : 0; return of > 0 ? { right: r!.said.right, of } : null; }
+  if (nearForms[id] && has(letterSets, id)) { const r = letterOutcomes(id, past).run; return r && { right: r.recalled.right, of: r.recalled.of }; }
   if (has(discoverySets, id)) { const first = discoveryOutcomes(id, past).first; return first === null ? null : { right: Number(first), of: 1 }; }
   return null;
 }

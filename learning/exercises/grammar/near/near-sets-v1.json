@@ -1,0 +1,4838 @@
+{
+  "schema": "hospodar-near-sets-v1",
+  "mode": "LEARN",
+  "method_id": "graduated-task-sequencing",
+  "created_at": "2026-12-31",
+  "origin": "original_hospodar_editorial_text",
+  "is_official_yki": false,
+  "key_check": "31.12.2026: written for this bank and read by a second AI language editor (round 2026-12-31-pravyla). No dictionary or analyser was consulted and no person has checked them.",
+  "note": "«Ще одне на те саме» в курсі: по шість речень на те, чого вчить один граматичний набір курсу (after). Пропонується, коли перші відповіді в тому наборі вийшли погано.",
+  "sets": [
+    {
+      "id": "gn-minulla-on",
+      "after": "si-minulla-on",
+      "level": "A2.1",
+      "title_uk": "У кого є і на чому лежить: -lla / -llä",
+      "rule_uk": "Людина + -lla / -llä + on: у когось щось є. Ystävällä on auto. Немає — ei ole. Займенники: minä — minulla, me — meillä.\nРіч + те саме закінчення: «на». Pöydällä on kuppi.",
+      "items": [
+        {
+          "kind": "choose",
+          "prompt_fi": "___ on uusi polkupyörä.",
+          "options_fi": [
+            "Veljeni",
+            "Veljelläni",
+            "Veljeltäni"
+          ],
+          "answer_fi": "Veljelläni",
+          "uk": "У мого брата новий велосипед.",
+          "why_uk": "Велосипед є в людини: людина стоїть у формі на -lla / -llä, далі -ni «мій».",
+          "slips": [
+            {
+              "fi": "Veljeni",
+              "uk": "Це просто «мій брат»: виходить, що брат — це велосипед."
+            },
+            {
+              "fi": "Veljeltäni",
+              "uk": "Це «від мого брата»: щось беруть або отримують від нього."
+            }
+          ]
+        },
+        {
+          "kind": "choose",
+          "prompt_fi": "___ on vanha kartta.",
+          "options_fi": [
+            "Hyllyllä",
+            "Hyllyltä",
+            "Hyllyn"
+          ],
+          "answer_fi": "Hyllyllä",
+          "uk": "На полиці лежить стара карта.",
+          "why_uk": "Полиця — річ, тому -llä означає «на».",
+          "slips": [
+            {
+              "fi": "Hyllyltä",
+              "uk": "Це «з полиці»: звідти щось беруть."
+            },
+            {
+              "fi": "Hyllyn",
+              "uk": "Це «полиці», чого?: місця така форма не називає."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "___ on tänään syntymäpäivä.",
+          "word_fi": "Anna",
+          "answer_fi": "Annalla",
+          "accept_fi": [],
+          "uk": "В Анни сьогодні день народження.",
+          "why_uk": "День народження в когось: ім'я стоїть перед on у формі на -lla.",
+          "slips": [
+            {
+              "fi": "Annan",
+              "uk": "Це «Анни», чиє?: перед on потрібна форма «у кого»."
+            },
+            {
+              "fi": "Annalle",
+              "uk": "Це «Анні», кому?: так кажуть про подарунок для неї."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Onko ___ hetki aikaa?",
+          "word_fi": "te",
+          "answer_fi": "teillä",
+          "accept_fi": [],
+          "uk": "У вас є хвилинка часу?",
+          "why_uk": "Питають, чи є час «у вас»: te змінюється так само, як me — meillä.",
+          "slips": [
+            {
+              "fi": "teidän",
+              "uk": "Це «ваш»: воно каже, чиє щось, а не в кого воно є."
+            },
+            {
+              "fi": "meillä",
+              "uk": "Це «у нас», а питають про вас."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Kissa nukkuu ___.",
+          "word_fi": "lattia",
+          "answer_fi": "lattialla",
+          "accept_fi": [],
+          "uk": "Кіт спить на підлозі.",
+          "why_uk": "Підлога — річ, кіт лежить на ній: де? — -lla.",
+          "slips": [
+            {
+              "fi": "lattialle",
+              "uk": "Це «на підлогу», куди?: кіт туди ще тільки лягає."
+            },
+            {
+              "fi": "lattiassa",
+              "uk": "Це «в підлозі»: так кажуть, наприклад, про дірку."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "___ ei ole vielä asuntoa.",
+          "word_fi": "he",
+          "answer_fi": "Heillä",
+          "accept_fi": [],
+          "uk": "У них ще немає квартири.",
+          "why_uk": "Чогось немає «у них»: форма та сама, що й перед on.",
+          "slips": [
+            {
+              "fi": "He",
+              "uk": "Це просто «вони», а потрібно «у них»."
+            },
+            {
+              "fi": "Heidän",
+              "uk": "Це «їхній»: воно каже, чиє щось, а не в кого воно є."
+            }
+          ]
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-31-pravyla",
+        "content_hash": "sha256:8cf7e3b5891a9a3dfc9b3e39819c77e90a8f66329245f8744dd31a508bbb664d"
+      }
+    },
+    {
+      "id": "gn-lauantaisin",
+      "after": "si-lauantaisin",
+      "level": "A2.1",
+      "title_uk": "Дні тижня: у, що-, від, до",
+      "rule_uk": "Один день: lauantaina — у суботу. Щотижня: lauantaisin — щосуботи.\nВід якого дня: lauantaista. До якого дня: lauantaihin.",
+      "items": [
+        {
+          "kind": "choose",
+          "prompt_fi": "Naapurit saunovat ___.",
+          "options_fi": [
+            "torstaina",
+            "torstaihin",
+            "torstaisin"
+          ],
+          "answer_fi": "torstaisin",
+          "uk": "Сусіди ходять у сауну щочетверга.",
+          "why_uk": "«Щочетверга» — це кожного тижня: -isin.",
+          "slips": [
+            {
+              "fi": "torstaina",
+              "uk": "Це «в четвер», один раз."
+            },
+            {
+              "fi": "torstaihin",
+              "uk": "Це «до четверга»."
+            }
+          ]
+        },
+        {
+          "kind": "choose",
+          "prompt_fi": "Hammaslääkäri soittaa ensi ___.",
+          "options_fi": [
+            "perjantaina",
+            "perjantaisin",
+            "perjantaista"
+          ],
+          "answer_fi": "perjantaina",
+          "uk": "Стоматолог подзвонить наступної п'ятниці.",
+          "why_uk": "Ensi — «наступний»: це один певний день, тому -na.",
+          "slips": [
+            {
+              "fi": "perjantaisin",
+              "uk": "Це «щоп'ятниці», а дзвінок буде один."
+            },
+            {
+              "fi": "perjantaista",
+              "uk": "Це «від п'ятниці»."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Loma alkaa maanantaina ja kestää ___.",
+          "word_fi": "sunnuntai",
+          "answer_fi": "sunnuntaihin",
+          "accept_fi": [
+            "sunnuntaihin asti",
+            "sunnuntaihin saakka"
+          ],
+          "uk": "Відпустка починається в понеділок і триває до неділі.",
+          "why_uk": "Kestää — «триває»: до якого дня? — -hin.",
+          "slips": [
+            {
+              "fi": "sunnuntaina",
+              "uk": "Це «в неділю»: один день, а не межа."
+            },
+            {
+              "fi": "sunnuntaista",
+              "uk": "Це «від неділі»: початок, а не кінець."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Auto on korjaamossa, mutta saan sen takaisin ___.",
+          "word_fi": "keskiviikko",
+          "answer_fi": "keskiviikkona",
+          "accept_fi": [],
+          "uk": "Машина в ремонті, але я отримаю її назад у середу.",
+          "why_uk": "Машину повернуть один раз, у певний день: -na.",
+          "slips": [
+            {
+              "fi": "keskiviikkoisin",
+              "uk": "Це «щосереди», а машину повернуть лише раз."
+            },
+            {
+              "fi": "keskiviikkoon",
+              "uk": "Це «до середи»: так називають кінець якогось часу."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Mummo leipoo pullaa ___.",
+          "word_fi": "maanantai",
+          "answer_fi": "maanantaisin",
+          "accept_fi": [
+            "joka maanantai"
+          ],
+          "uk": "Бабуся пече булочки щопонеділка.",
+          "why_uk": "Так буває кожного тижня: -isin.",
+          "slips": [
+            {
+              "fi": "maanantaina",
+              "uk": "Це «в понеділок», один раз."
+            },
+            {
+              "fi": "maanantaista",
+              "uk": "Це «від понеділка»."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Uusi aikataulu on voimassa ___ alkaen.",
+          "word_fi": "tiistai",
+          "answer_fi": "tiistaista",
+          "accept_fi": [],
+          "uk": "Новий розклад діє від вівторка.",
+          "why_uk": "Alkaen — «починаючи»: від якого дня? — -sta.",
+          "slips": [
+            {
+              "fi": "tiistaihin",
+              "uk": "Це «до вівторка»: кінець, а тут початок."
+            },
+            {
+              "fi": "tiistaina",
+              "uk": "Це «у вівторок»: поруч з alkaen потрібна форма «від»."
+            }
+          ]
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-31-pravyla",
+        "content_hash": "sha256:db73edb12550efe89051f2f2371b83182dba64a711570199b34fdd0e1c41d885"
+      }
+    },
+    {
+      "id": "gn-vuoroni",
+      "after": "si-vuoroni",
+      "level": "A2.1",
+      "title_uk": "Мій, твій, наш, ваш: кінець слова",
+      "rule_uk": "Чиє це, каже кінець слова: kassini — моя сумка, kassisi — твоя, kassimme — наша, kassinne — ваша. Minun, sinun, meidän, teidän можна не казати.",
+      "items": [
+        {
+          "kind": "choose",
+          "prompt_fi": "Onko tämä ___?",
+          "options_fi": [
+            "kynäni",
+            "kynäsi",
+            "kynämme"
+          ],
+          "answer_fi": "kynäsi",
+          "uk": "Це твоя ручка?",
+          "why_uk": "«Твоя» — -si.",
+          "slips": [
+            {
+              "fi": "kynäni",
+              "uk": "Це «моя ручка», а питають про твою."
+            },
+            {
+              "fi": "kynämme",
+              "uk": "Це «наша ручка»."
+            }
+          ]
+        },
+        {
+          "kind": "choose",
+          "prompt_fi": "___ on pieni mutta valoisa.",
+          "options_fi": [
+            "Asuntomme",
+            "Asuntoni",
+            "Asuntonne"
+          ],
+          "answer_fi": "Asuntomme",
+          "uk": "Наша квартира маленька, але світла.",
+          "why_uk": "«Наша» — -mme.",
+          "slips": [
+            {
+              "fi": "Asuntoni",
+              "uk": "Це «моя квартира»: власник один."
+            },
+            {
+              "fi": "Asuntonne",
+              "uk": "Це «ваша квартира»."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "___ on tyhjä.",
+          "word_fi": "lasi",
+          "answer_fi": "Lasini",
+          "accept_fi": [
+            "Minun lasini"
+          ],
+          "uk": "Моя склянка порожня.",
+          "why_uk": "«Моя» — -ni.",
+          "slips": [
+            {
+              "fi": "Lasisi",
+              "uk": "Це «твоя склянка»."
+            },
+            {
+              "fi": "Lasimme",
+              "uk": "Це «наша склянка»."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Puhuuko ___ suomea?",
+          "word_fi": "vaimo",
+          "answer_fi": "vaimosi",
+          "accept_fi": [
+            "sinun vaimosi"
+          ],
+          "uk": "Твоя дружина говорить фінською?",
+          "why_uk": "«Твоя» — -si.",
+          "slips": [
+            {
+              "fi": "vaimoni",
+              "uk": "Це «моя дружина», а питають про твою."
+            },
+            {
+              "fi": "vaimonne",
+              "uk": "Це «ваша дружина»: так питають, коли звертаються на «ви»."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "___ on jo kaksitoista vuotta vanha.",
+          "word_fi": "koira",
+          "answer_fi": "Koiramme",
+          "accept_fi": [
+            "Meidän koiramme"
+          ],
+          "uk": "Нашому собаці вже дванадцять років.",
+          "why_uk": "«Наш» — -mme.",
+          "slips": [
+            {
+              "fi": "Koirani",
+              "uk": "Це «мій собака»: власник один."
+            },
+            {
+              "fi": "Koiranne",
+              "uk": "Це «ваш собака»."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Onko ___ lämmin talvella?",
+          "word_fi": "talo",
+          "answer_fi": "talonne",
+          "accept_fi": [
+            "teidän talonne"
+          ],
+          "uk": "Ваш будинок узимку теплий?",
+          "why_uk": "«Ваш» — -nne.",
+          "slips": [
+            {
+              "fi": "talosi",
+              "uk": "Це «твій будинок»: так питають одну людину на «ти»."
+            },
+            {
+              "fi": "talomme",
+              "uk": "Це «наш будинок»."
+            }
+          ]
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-31-pravyla",
+        "content_hash": "sha256:61c69b153d23c9e891c75d6722eba0db8521c6d1346b31d617844dfb1d18da68"
+      }
+    },
+    {
+      "id": "gn-kylmempi",
+      "after": "si-kylmempi",
+      "level": "A2.1",
+      "title_uk": "Дешевший чи найдешевший: -mpi та -in",
+      "rule_uk": "Порівняння — -mpi, поруч часто kuin: isompi kuin. Найбільше з усіх — -in: isoin.\nУ коротких словах на -a / -ä перед -mpi стоїть e: kova — kovempi; перед -in ця голосна зникає: kylmä — kylmin. Подвійні kk, pp, tt стають одинарними: tarkka — tarkempi.",
+      "items": [
+        {
+          "kind": "choose",
+          "prompt_fi": "Tämä takki on ___ kuin tuo.",
+          "options_fi": [
+            "halpa",
+            "halvin",
+            "halvempi"
+          ],
+          "answer_fi": "halvempi",
+          "uk": "Ця куртка дешевша, ніж та.",
+          "why_uk": "Kuin — «ніж»: порівнюють дві куртки, тому -mpi.",
+          "slips": [
+            {
+              "fi": "halpa",
+              "uk": "Це просто «дешева», без порівняння."
+            },
+            {
+              "fi": "halvin",
+              "uk": "Це «найдешевша»: так кажуть, коли речей більше ніж дві."
+            }
+          ]
+        },
+        {
+          "kind": "choose",
+          "prompt_fi": "Saimaa on Suomen ___ järvi.",
+          "options_fi": [
+            "suurempi",
+            "suurin",
+            "suuri"
+          ],
+          "answer_fi": "suurin",
+          "uk": "Сайма — найбільше озеро Фінляндії.",
+          "why_uk": "Сайма більша за всі інші озера країни: -in.",
+          "slips": [
+            {
+              "fi": "suurempi",
+              "uk": "Це «більше»: тоді треба сказати, ніж яке."
+            },
+            {
+              "fi": "suuri",
+              "uk": "Це просто «велике», без порівняння."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Tämä tehtävä on ___ kuin edellinen.",
+          "word_fi": "helppo",
+          "answer_fi": "helpompi",
+          "accept_fi": [],
+          "uk": "Це завдання легше, ніж попереднє.",
+          "why_uk": "Kuin — «ніж»: порівняння, тому -mpi; pp стає p.",
+          "slips": [
+            {
+              "fi": "helppo",
+              "uk": "Це просто «легке», без порівняння."
+            },
+            {
+              "fi": "helpoin",
+              "uk": "Це «найлегше», а порівнюють лише з попереднім."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Elokuva oli ___ kuin kirja.",
+          "word_fi": "hauska",
+          "answer_fi": "hauskempi",
+          "accept_fi": [],
+          "uk": "Фільм був веселіший, ніж книжка.",
+          "why_uk": "Kuin — «ніж»: -mpi, а кінцеве a перед ним стає e.",
+          "slips": [
+            {
+              "fi": "hauskampi",
+              "uk": "Перед цим закінченням голосна в короткому слові змінюється."
+            },
+            {
+              "fi": "hauskin",
+              "uk": "Це «найвеселіший», а порівнюють лише дві речі."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Tämä on kaupungin ___ talo.",
+          "word_fi": "vanha",
+          "answer_fi": "vanhin",
+          "accept_fi": [],
+          "uk": "Це найстаріший будинок у місті.",
+          "why_uk": "З усіх будинків міста: -in.",
+          "slips": [
+            {
+              "fi": "vanhempi",
+              "uk": "Це «старіший»: тоді треба сказати, ніж який."
+            },
+            {
+              "fi": "vanha",
+              "uk": "Це просто «старий», без порівняння."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Pihalla on kolme poikaa. Mikko on heistä ___.",
+          "word_fi": "nuori",
+          "answer_fi": "nuorin",
+          "accept_fi": [],
+          "uk": "На подвір'ї троє хлопців. Мікко з них наймолодший.",
+          "why_uk": "Heistä — «з них»: один з усіх, тому -in.",
+          "slips": [
+            {
+              "fi": "nuorempi",
+              "uk": "Це «молодший» із двох, а хлопців більше."
+            },
+            {
+              "fi": "nuori",
+              "uk": "Це просто «молодий», без порівняння."
+            }
+          ]
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-31-pravyla",
+        "content_hash": "sha256:35e3dc3cca64b8292a0008d4b12116a026bf32937038fa78cd40fd40364d7dcc"
+      }
+    },
+    {
+      "id": "gn-viimeinen",
+      "after": "wp-viimeinen",
+      "level": "A2.2",
+      "title_uk": "Два слова в одному: головне — в кінці",
+      "rule_uk": "Головне слово стоїть останнім, а перше каже, яке воно: kala + keitto — kalakeitto, рибний суп. Пишуть разом. Відмінюють лише останнє: kalakeitossa.",
+      "items": [
+        {
+          "kind": "choose",
+          "prompt_fi": "Uusi ___ on pyöreä.",
+          "options_fi": [
+            "pöytäkeittiö",
+            "keittiötuoli",
+            "keittiöpöytä"
+          ],
+          "answer_fi": "keittiöpöytä",
+          "uk": "Новий кухонний стіл круглий.",
+          "why_uk": "Це стіл, тому pöytä стоїть останнім.",
+          "slips": [
+            {
+              "fi": "pöytäkeittiö",
+              "uk": "Тут головне слово «кухня», а круглий у нас стіл."
+            },
+            {
+              "fi": "keittiötuoli",
+              "uk": "Tuoli — стілець: це «кухонний стілець»."
+            }
+          ]
+        },
+        {
+          "kind": "choose",
+          "prompt_fi": "Onko ___ loppu?",
+          "options_fi": [
+            "appelsiinimehu",
+            "mehuappelsiini",
+            "appelsiinikakku"
+          ],
+          "answer_fi": "appelsiinimehu",
+          "uk": "Апельсиновий сік закінчився?",
+          "why_uk": "Це сік, тому mehu стоїть останнім.",
+          "slips": [
+            {
+              "fi": "mehuappelsiini",
+              "uk": "Тут головне слово «апельсин»: так звуть апельсин, з якого вичавлюють сік."
+            },
+            {
+              "fi": "appelsiinikakku",
+              "uk": "Kakku — торт: це «апельсиновий торт»."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "___ soi jo kaksi kertaa.",
+          "word_fi": "ovi + kello",
+          "answer_fi": "Ovikello",
+          "accept_fi": [],
+          "uk": "Дверний дзвінок продзвенів уже двічі.",
+          "why_uk": "Дзвінок — головне слово, тому kello стоїть останнім.",
+          "slips": [
+            {
+              "fi": "Kello-ovi",
+              "uk": "Тут головним стало слово «двері», а дзвенить дзвінок."
+            },
+            {
+              "fi": "Ovi kello",
+              "uk": "Це два окремі слова, а назва речі тут одна."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Missä teillä on ___?",
+          "word_fi": "kylpy + huone",
+          "answer_fi": "kylpyhuone",
+          "accept_fi": [],
+          "uk": "Де у вас ванна кімната?",
+          "why_uk": "Це кімната, тому huone стоїть останнім.",
+          "slips": [
+            {
+              "fi": "huonekylpy",
+              "uk": "Головне слово тут «купання», а шукають кімнату."
+            },
+            {
+              "fi": "kylpyhuonetta",
+              "uk": "Це форма для частини чогось, а питають про одну певну кімнату."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Juusto on ___.",
+          "word_fi": "jää + kaappi",
+          "answer_fi": "jääkaapissa",
+          "accept_fi": [],
+          "uk": "Сир у холодильнику.",
+          "why_uk": "Де? — -ssa: відмінюється лише останнє слово, а pp стає p.",
+          "slips": [
+            {
+              "fi": "jääkaappi",
+              "uk": "Це словникова форма: виходить, що сир — це холодильник."
+            },
+            {
+              "fi": "kaappijäässä",
+              "uk": "Тут головним стало слово «лід», а сир лежить у холодній шафі."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Tämä ___ on auki sunnuntainakin.",
+          "word_fi": "ruoka + kauppa",
+          "answer_fi": "ruokakauppa",
+          "accept_fi": [],
+          "uk": "Цей продуктовий магазин відчинений і в неділю.",
+          "why_uk": "Це магазин, тому kauppa стоїть останнім.",
+          "slips": [
+            {
+              "fi": "kaupparuoka",
+              "uk": "Тут головне слово «їжа»: це «їжа з магазину»."
+            },
+            {
+              "fi": "ruoka kauppa",
+              "uk": "Це два окремі слова, а назва місця тут одна."
+            }
+          ]
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-31-pravyla",
+        "content_hash": "sha256:eb497e8671d2359a2a59be4af5a08e908294413a6b91d50ee40f60083edd9bfe"
+      }
+    },
+    {
+      "id": "gn-kello",
+      "after": "si-kello",
+      "level": "A2.2",
+      "title_uk": "О котрій, на котру, до котрої",
+      "rule_uk": "О котрій — kuudelta. На котру, не пізніше — kuudeksi. Від котрої — kuudesta. До котрої, увесь час — kuuteen: остання голосна стає довгою, і додається n. Основа тут буває трохи інша, ніж у kuudelta.",
+      "items": [
+        {
+          "kind": "choose",
+          "prompt_fi": "Treenit alkavat ___.",
+          "options_fi": [
+            "seitsemään",
+            "seitsemältä",
+            "seitsemäksi"
+          ],
+          "answer_fi": "seitsemältä",
+          "uk": "Тренування починається о сьомій.",
+          "why_uk": "О котрій починається? — -ltä.",
+          "slips": [
+            {
+              "fi": "seitsemään",
+              "uk": "Це «до сьомої»: так кажуть про кінець."
+            },
+            {
+              "fi": "seitsemäksi",
+              "uk": "Це «на сьому, не пізніше»: так кажуть, коли треба встигнути."
+            }
+          ]
+        },
+        {
+          "kind": "choose",
+          "prompt_fi": "Siivoa huoneesi ___, silloin tulevat vieraat.",
+          "options_fi": [
+            "viiteen",
+            "viidestä",
+            "viideksi"
+          ],
+          "answer_fi": "viideksi",
+          "uk": "Прибери свою кімнату на п'яту: тоді прийдуть гості.",
+          "why_uk": "До приходу гостей усе має бути готове: -ksi.",
+          "slips": [
+            {
+              "fi": "viiteen",
+              "uk": "Це «до п'ятої, увесь час»: виходить, що прибирати треба аж до п'ятої."
+            },
+            {
+              "fi": "viidestä",
+              "uk": "Це «від п'ятої»: тоді гості вже тут."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Lauantaisin nukun ___.",
+          "word_fi": "yhdeksän",
+          "answer_fi": "yhdeksään",
+          "accept_fi": [
+            "yhdeksään asti",
+            "yhdeksään saakka",
+            "kello yhdeksään",
+            "kello yhdeksään asti",
+            "kello yhdeksään saakka"
+          ],
+          "uk": "Щосуботи я сплю до дев'ятої.",
+          "why_uk": "Сон триває аж до цієї години: довгий голосний + n.",
+          "slips": [
+            {
+              "fi": "yhdeksältä",
+              "uk": "Це «о дев'ятій»: один момент, а сон триває."
+            },
+            {
+              "fi": "yhdeksäksi",
+              "uk": "Це «на дев'яту»: так кажуть, коли треба кудись устигнути."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Lentomme lähtee ___.",
+          "word_fi": "kolme",
+          "answer_fi": "kolmelta",
+          "accept_fi": [
+            "kello kolme",
+            "kello kolmelta"
+          ],
+          "uk": "Наш рейс вилітає о третій.",
+          "why_uk": "О котрій? — -lta.",
+          "slips": [
+            {
+              "fi": "kolmeksi",
+              "uk": "Це «на третю»: на цей час треба встигнути, а не вилетіти."
+            },
+            {
+              "fi": "kolmeen",
+              "uk": "Це «до третьої»: так кажуть про те, що триває."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Ehditkö kotiin ___?",
+          "word_fi": "neljä",
+          "answer_fi": "neljäksi",
+          "accept_fi": [
+            "kello neljäksi",
+            "neljään mennessä",
+            "kello neljään mennessä"
+          ],
+          "uk": "Ти встигнеш додому на четверту?",
+          "why_uk": "Ehtiä — «встигнути»: на котру годину? — -ksi.",
+          "slips": [
+            {
+              "fi": "neljältä",
+              "uk": "Це «о четвертій»: точний час, коли щось починається, а тут треба встигнути."
+            },
+            {
+              "fi": "neljästä",
+              "uk": "Це «від четвертої»: початок проміжку."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Kirpputori on auki ___ kahteen.",
+          "word_fi": "kymmenen",
+          "answer_fi": "kymmenestä",
+          "accept_fi": [
+            "kello kymmenestä"
+          ],
+          "uk": "Блошиний ринок відчинений від десятої до другої.",
+          "why_uk": "Від котрої? — -stä; до котрої — kahteen.",
+          "slips": [
+            {
+              "fi": "kymmeneltä",
+              "uk": "Це «о десятій»: один момент, а тут початок проміжку."
+            },
+            {
+              "fi": "kymmeneen",
+              "uk": "Це «до десятої», а кінець у реченні вже названо."
+            }
+          ]
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-31-pravyla",
+        "content_hash": "sha256:904294351ee8bfde1f165fb29149e4ff371266244d030b315b855c0a9e2170a6"
+      }
+    },
+    {
+      "id": "gn-syy",
+      "after": "li-syy",
+      "level": "A2.2",
+      "title_uk": "Чому так і що з того: чотири слова",
+      "rule_uk": "Після koska і sillä стоїть причина, після joten і siksi — наслідок. З koska можна почати речення, із sillä — ні. Siksi починає нове речення або стоїть після ja: On myöhä, ja siksi lähden.",
+      "items": [
+        {
+          "kind": "choose",
+          "prompt_fi": "Avaa ikkuna, ___ täällä on kuuma.",
+          "options_fi": [
+            "joten",
+            "koska",
+            "siksi"
+          ],
+          "answer_fi": "koska",
+          "uk": "Відчини вікно, бо тут спекотно.",
+          "why_uk": "Спека — причина, чому просять відчинити вікно.",
+          "slips": [
+            {
+              "fi": "joten",
+              "uk": "Це «тож»: виходить, що спекотно стало через вікно."
+            },
+            {
+              "fi": "siksi",
+              "uk": "Це «тому»: воно веде до наслідку, а спека тут — причина."
+            }
+          ]
+        },
+        {
+          "kind": "choose",
+          "prompt_fi": "Ulkona sataa, ___ otamme bussin.",
+          "options_fi": [
+            "joten",
+            "koska",
+            "sillä"
+          ],
+          "answer_fi": "joten",
+          "uk": "Надворі дощ, тож ми поїдемо автобусом.",
+          "why_uk": "Автобус — наслідок дощу.",
+          "slips": [
+            {
+              "fi": "koska",
+              "uk": "Це «бо»: виходить, що дощ іде через автобус."
+            },
+            {
+              "fi": "sillä",
+              "uk": "Це «бо»: після нього стоїть причина, а автобус — наслідок."
+            }
+          ]
+        },
+        {
+          "kind": "choose",
+          "prompt_fi": "Avaimet jäivät kotiin. ___ istun portailla.",
+          "options_fi": [
+            "Koska",
+            "Sillä",
+            "Siksi"
+          ],
+          "answer_fi": "Siksi",
+          "uk": "Ключі залишилися вдома. Тому я сиджу на сходах.",
+          "why_uk": "Нове речення називає наслідок.",
+          "slips": [
+            {
+              "fi": "Koska",
+              "uk": "Це «оскільки»: після нього стоїть причина, і речення лишилося б незакінченим."
+            },
+            {
+              "fi": "Sillä",
+              "uk": "Це «бо»: виходить, що ключі вдома через сходи."
+            }
+          ]
+        },
+        {
+          "kind": "choose",
+          "prompt_fi": "___ Liisa on lomalla, Pekka vastaa puhelimeen.",
+          "options_fi": [
+            "Sillä",
+            "Koska",
+            "Joten"
+          ],
+          "answer_fi": "Koska",
+          "uk": "Оскільки Лійса у відпустці, на дзвінки відповідає Пекка.",
+          "why_uk": "Причина стоїть на початку речення, перед комою.",
+          "slips": [
+            {
+              "fi": "Sillä",
+              "uk": "Воно теж про причину, але не може стояти на початку, перед головною частиною."
+            },
+            {
+              "fi": "Joten",
+              "uk": "Це «тож»: воно веде до наслідку, а відпустка — причина."
+            }
+          ]
+        },
+        {
+          "kind": "choose",
+          "prompt_fi": "Kävelen töihin, ___ matka on lyhyt.",
+          "options_fi": [
+            "siksi",
+            "joten",
+            "sillä"
+          ],
+          "answer_fi": "sillä",
+          "uk": "Я ходжу на роботу пішки, бо дорога коротка.",
+          "why_uk": "Коротка дорога — причина ходити пішки.",
+          "slips": [
+            {
+              "fi": "siksi",
+              "uk": "Це «тому»: виходить, що дорога коротка через ходьбу."
+            },
+            {
+              "fi": "joten",
+              "uk": "Це «тож»: після нього стоїть наслідок, а коротка дорога — причина."
+            }
+          ]
+        },
+        {
+          "kind": "choose",
+          "prompt_fi": "Isoäiti täyttää 80 vuotta, ja ___ menemme Turkuun.",
+          "options_fi": [
+            "siksi",
+            "joten",
+            "koska"
+          ],
+          "answer_fi": "siksi",
+          "uk": "Бабусі виповнюється 80 років, і тому ми їдемо в Турку.",
+          "why_uk": "Поїздка — наслідок, а перед словом уже стоїть ja.",
+          "slips": [
+            {
+              "fi": "joten",
+              "uk": "Воно теж про наслідок, але саме з'єднує речення: після ja його не ставлять."
+            },
+            {
+              "fi": "koska",
+              "uk": "Це «бо»: після нього стоїть причина, а поїздка — наслідок."
+            }
+          ]
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-31-pravyla",
+        "content_hash": "sha256:03143475f02f6b9470cbc85c33bc64fd3360fdce8c14467cbaf5ad008069b3a5"
+      }
+    },
+    {
+      "id": "gn-ajatella",
+      "after": "st-ajatella",
+      "level": "A2.2",
+      "title_uk": "Panna, ommella, hymyillä: я, ти, ми",
+      "rule_uk": "Відкинь -la / -lä, -na / -nä, -ta / -tä і додай -e- та особове закінчення: tulla — tulen. У довших словах k, p, t сильні: jutella — juttelen, kuunnella — kuuntelen (nn стає nt, а mm — mp).",
+      "items": [
+        {
+          "kind": "choose",
+          "prompt_fi": "Minä ___ uutta reseptiä.",
+          "options_fi": [
+            "kokeilee",
+            "kokeilla",
+            "kokeilen"
+          ],
+          "answer_fi": "kokeilen",
+          "uk": "Я пробую новий рецепт.",
+          "why_uk": "Minä: -e- і -n.",
+          "slips": [
+            {
+              "fi": "kokeilee",
+              "uk": "Це «він або вона пробує»."
+            },
+            {
+              "fi": "kokeilla",
+              "uk": "Це «пробувати», словникова форма."
+            }
+          ]
+        },
+        {
+          "kind": "choose",
+          "prompt_fi": "Me ___ uimaan tänä kesänä.",
+          "options_fi": [
+            "opetelemme",
+            "opettelemme",
+            "opettelette"
+          ],
+          "answer_fi": "opettelemme",
+          "uk": "Цього літа ми вчимося плавати.",
+          "why_uk": "Me: -mme; t стає tt.",
+          "slips": [
+            {
+              "fi": "opetelemme",
+              "uk": "Закінчення правильне, але приголосний тут має бути сильний."
+            },
+            {
+              "fi": "opettelette",
+              "uk": "Це «ви вчитеся»."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Minä ___ maidon jääkaappiin.",
+          "word_fi": "panna",
+          "answer_fi": "panen",
+          "accept_fi": [],
+          "uk": "Я поставлю молоко в холодильник.",
+          "why_uk": "Panna без -na, далі -e- і -n.",
+          "slips": [
+            {
+              "fi": "pannen",
+              "uk": "Одне n тут зайве: відпадає весь останній склад."
+            },
+            {
+              "fi": "panee",
+              "uk": "Це «він або вона поставить»."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Me ___ matkasta illalla.",
+          "word_fi": "keskustella",
+          "answer_fi": "keskustelemme",
+          "accept_fi": [],
+          "uk": "Увечері ми поговоримо про поїздку.",
+          "why_uk": "Keskustella без -la, далі -e- і -mme.",
+          "slips": [
+            {
+              "fi": "keskustellemme",
+              "uk": "Одне l тут зайве: відпадає весь останній склад."
+            },
+            {
+              "fi": "keskustelette",
+              "uk": "Це «ви поговорите»."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Sinä ___ kuvassa kauniisti.",
+          "word_fi": "hymyillä",
+          "answer_fi": "hymyilet",
+          "accept_fi": [],
+          "uk": "Ти гарно всміхаєшся на фото.",
+          "why_uk": "Hymyillä без -lä, далі -e- і -t.",
+          "slips": [
+            {
+              "fi": "hymyillät",
+              "uk": "Закінчення додано просто до словникової форми, а останній склад має відпасти."
+            },
+            {
+              "fi": "hymyilen",
+              "uk": "Це «я всміхаюся»."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Minä ___ napin paitaan.",
+          "word_fi": "ommella",
+          "answer_fi": "ompelen",
+          "accept_fi": [],
+          "uk": "Я пришию ґудзик до сорочки.",
+          "why_uk": "Mm стає mp, далі -e- і -n.",
+          "slips": [
+            {
+              "fi": "ommelen",
+              "uk": "Закінчення правильне, але приголосні тут мають бути сильні, з p."
+            },
+            {
+              "fi": "ompelee",
+              "uk": "Це «він або вона пришиє»."
+            }
+          ]
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-31-pravyla",
+        "content_hash": "sha256:05fc3b33c0a2d67191b82502c26d6e29a30a0023b227c03db29fe75cc573a6d6"
+      }
+    },
+    {
+      "id": "gn-tekija",
+      "after": "wp-tekija",
+      "level": "A2.2",
+      "title_uk": "Людина чи дія: -ja / -jä та -us",
+      "rule_uk": "Хто це робить — -ja / -jä: myydä — myyjä. Кінцеве e основи стає i: lukea — lukija. Дієслова на -ata мають довге aa: tilata — tilaaja.\nДія або її результат часто має -us або -ys: varata — varaus.",
+      "items": [
+        {
+          "kind": "choose",
+          "prompt_fi": "Tämän kirjan ___ asuu Turussa.",
+          "options_fi": [
+            "kirjoittaja",
+            "kirjoitus",
+            "kirjoittaminen"
+          ],
+          "answer_fi": "kirjoittaja",
+          "uk": "Автор цієї книжки живе в Турку.",
+          "why_uk": "Живе людина, тому -ja.",
+          "slips": [
+            {
+              "fi": "kirjoitus",
+              "uk": "Це «напис» або «стаття», а живе людина."
+            },
+            {
+              "fi": "kirjoittaminen",
+              "uk": "Це «писання», дія, а живе людина."
+            }
+          ]
+        },
+        {
+          "kind": "choose",
+          "prompt_fi": "___ kesti vain kymmenen minuuttia.",
+          "options_fi": [
+            "Esittäjä",
+            "Esittää",
+            "Esitys"
+          ],
+          "answer_fi": "Esitys",
+          "uk": "Виступ тривав лише десять хвилин.",
+          "why_uk": "Триває дія, а не людина: -ys.",
+          "slips": [
+            {
+              "fi": "Esittäjä",
+              "uk": "Це людина, яка виступає, а йдеться про сам виступ."
+            },
+            {
+              "fi": "Esittää",
+              "uk": "Це дієслово «виконувати, показувати», а потрібна назва дії."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Bändin ___ on Virosta.",
+          "word_fi": "laulaa",
+          "answer_fi": "laulaja",
+          "accept_fi": [],
+          "uk": "Вокаліст гурту — з Естонії.",
+          "why_uk": "Хто співає: -ja.",
+          "slips": [
+            {
+              "fi": "laulu",
+              "uk": "Це «пісня», а потрібна людина."
+            },
+            {
+              "fi": "laulaa",
+              "uk": "Це «співати», словникова форма дієслова."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Joukkueen paras ___ sai palkinnon.",
+          "word_fi": "pelata",
+          "answer_fi": "pelaaja",
+          "accept_fi": [],
+          "uk": "Найкращий гравець команди отримав приз.",
+          "why_uk": "Хто грає: довге aa і -ja.",
+          "slips": [
+            {
+              "fi": "pelaja",
+              "uk": "Закінчення правильне, але голосна перед ним має бути довга."
+            },
+            {
+              "fi": "peli",
+              "uk": "Це «гра», а приз отримала людина."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Auton ___ maksoi kaksisataa euroa.",
+          "word_fi": "korjata",
+          "answer_fi": "korjaus",
+          "accept_fi": [
+            "korjaaminen"
+          ],
+          "uk": "Ремонт машини коштував двісті євро.",
+          "why_uk": "Платили за дію, а не за людину: -us.",
+          "slips": [
+            {
+              "fi": "korjaaja",
+              "uk": "Це людина, яка ремонтує, а йдеться про роботу."
+            },
+            {
+              "fi": "korjata",
+              "uk": "Це «ремонтувати», словникова форма дієслова."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Yläkerrassa asuu nuori ___.",
+          "word_fi": "opiskella",
+          "answer_fi": "opiskelija",
+          "accept_fi": [],
+          "uk": "Поверхом вище живе молодий студент.",
+          "why_uk": "Хто навчається: e основи стає i, далі -ja.",
+          "slips": [
+            {
+              "fi": "opiskeleja",
+              "uk": "Закінчення правильне, але голосна e перед ним має змінитися."
+            },
+            {
+              "fi": "opiskelu",
+              "uk": "Це «навчання», дія, а живе людина."
+            }
+          ]
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-31-pravyla",
+        "content_hash": "sha256:9ecb3e493208769ba9c5baa53e1a6189a268edcb0e1db7dc50031a03daafe9e5"
+      }
+    },
+    {
+      "id": "gn-kayda",
+      "after": "col-kayda",
+      "level": "B1",
+      "title_uk": "Käydä чи mennä?",
+      "rule_uk": "Сходити й повернутися — käydä + «де»: käydä kirjastossa. Рух туди — mennä + «куди»: mennä kirjastoon.\nkäydä läpi — переглянути по пунктах; käydä keskustelua — вести обговорення.",
+      "items": [
+        {
+          "kind": "choose",
+          "prompt_fi": "___ eilen hammaslääkärissä.",
+          "options_fi": [
+            "Menin",
+            "Kävin",
+            "Tein"
+          ],
+          "answer_fi": "Kävin",
+          "uk": "Учора я був (була) у стоматолога.",
+          "why_uk": "Hammaslääkärissä — форма «де», людина вже повернулася: käydä.",
+          "slips": [
+            {
+              "fi": "Menin",
+              "uk": "Після нього потрібна форма «куди», а тут hammaslääkärissä — «де»."
+            },
+            {
+              "fi": "Tein",
+              "uk": "Це «зробив (зробила)»: про відвідини так не кажуть."
+            }
+          ]
+        },
+        {
+          "kind": "choose",
+          "prompt_fi": "Maito on loppu, joten ___ kauppaan.",
+          "options_fi": [
+            "käyn",
+            "teen",
+            "menen"
+          ],
+          "answer_fi": "menen",
+          "uk": "Молоко закінчилося, тож я йду в магазин.",
+          "why_uk": "Kauppaan — форма «куди», рух туди: mennä.",
+          "slips": [
+            {
+              "fi": "käyn",
+              "uk": "Після нього потрібна форма «де», а тут kauppaan — «куди»."
+            },
+            {
+              "fi": "teen",
+              "uk": "Це «роблю»: руху воно не називає."
+            }
+          ]
+        },
+        {
+          "kind": "choose",
+          "prompt_fi": "___ lasku läpi yhdessä!",
+          "options_fi": [
+            "Käydään",
+            "Tehdään",
+            "Otetaan"
+          ],
+          "answer_fi": "Käydään",
+          "uk": "Перегляньмо рахунок разом!",
+          "why_uk": "Läpi і те, що переглядають: käydä läpi.",
+          "slips": [
+            {
+              "fi": "Tehdään",
+              "uk": "Це «зробімо»: з läpi такого звороту немає."
+            },
+            {
+              "fi": "Otetaan",
+              "uk": "Це «візьмімо»: з läpi такого звороту немає."
+            }
+          ]
+        },
+        {
+          "kind": "choose",
+          "prompt_fi": "Isoäiti ___ uimahallissa kolme kertaa viikossa.",
+          "options_fi": [
+            "menee",
+            "käy",
+            "tekee"
+          ],
+          "answer_fi": "käy",
+          "uk": "Бабуся тричі на тиждень ходить у басейн.",
+          "why_uk": "Uimahallissa — «де», і так буває постійно: käydä.",
+          "slips": [
+            {
+              "fi": "menee",
+              "uk": "Після нього потрібна форма «куди», а тут uimahallissa — «де»."
+            },
+            {
+              "fi": "tekee",
+              "uk": "Це «робить»: про відвідування так не кажуть."
+            }
+          ]
+        },
+        {
+          "kind": "choose",
+          "prompt_fi": "Kokouksessa ___ vilkasta keskustelua uusista työajoista.",
+          "options_fi": [
+            "tehtiin",
+            "mentiin",
+            "käytiin"
+          ],
+          "answer_fi": "käytiin",
+          "uk": "На зборах жваво обговорювали новий робочий графік.",
+          "why_uk": "Поруч keskustelua — «обговорення»: вести його — käydä.",
+          "slips": [
+            {
+              "fi": "tehtiin",
+              "uk": "Це «робили»: зі словом «обговорення» фінською так не кажуть."
+            },
+            {
+              "fi": "mentiin",
+              "uk": "Це «йшли»: воно називає рух, а не розмову."
+            }
+          ]
+        },
+        {
+          "kind": "choose",
+          "prompt_fi": "Ensi kesänä ___ Lappiin junalla.",
+          "options_fi": [
+            "menemme",
+            "käymme",
+            "otamme"
+          ],
+          "answer_fi": "menemme",
+          "uk": "Наступного літа ми поїдемо в Лапландію потягом.",
+          "why_uk": "Lappiin — форма «куди»: mennä.",
+          "slips": [
+            {
+              "fi": "käymme",
+              "uk": "Після нього потрібна форма «де», а тут Lappiin — «куди»."
+            },
+            {
+              "fi": "otamme",
+              "uk": "Це «візьмемо»: руху воно не називає."
+            }
+          ]
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-31-pravyla",
+        "content_hash": "sha256:0e5b39c8940185c743c5ca5b49c47907c957edd95d36d1a5cba3664e56f081a3"
+      }
+    },
+    {
+      "id": "gn-ennen-jalkeen",
+      "after": "cd-ennen-jalkeen",
+      "level": "B1",
+      "title_uk": "До і після: партитив чи генетив",
+      "rule_uk": "Ennen стоїть перед словом, далі партитив: ennen lomaa. Jälkeen стоїть після слова в генетиві: loman jälkeen.",
+      "items": [
+        {
+          "kind": "choose",
+          "prompt_fi": "Pese kädet aina ennen ___.",
+          "options_fi": [
+            "ruoan",
+            "ruokaa",
+            "ruoka"
+          ],
+          "answer_fi": "ruokaa",
+          "uk": "Завжди мий руки перед їдою.",
+          "why_uk": "Ennen вимагає партитива.",
+          "slips": [
+            {
+              "fi": "ruoan",
+              "uk": "Це генетив: він потрібен біля jälkeen."
+            },
+            {
+              "fi": "ruoka",
+              "uk": "Це словникова форма: після ennen вона змінюється."
+            }
+          ]
+        },
+        {
+          "kind": "choose",
+          "prompt_fi": "___ jälkeen lapset katsovat elokuvan.",
+          "options_fi": [
+            "Saunan",
+            "Saunaa",
+            "Sauna"
+          ],
+          "answer_fi": "Saunan",
+          "uk": "Після сауни діти подивляться фільм.",
+          "why_uk": "Перед jälkeen стоїть генетив.",
+          "slips": [
+            {
+              "fi": "Saunaa",
+              "uk": "Це партитив: він потрібен після ennen."
+            },
+            {
+              "fi": "Sauna",
+              "uk": "Це словникова форма: перед jälkeen вона змінюється."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Soitan sinulle ennen ___.",
+          "word_fi": "kokous",
+          "answer_fi": "kokousta",
+          "accept_fi": [],
+          "uk": "Я подзвоню тобі перед нарадою.",
+          "why_uk": "Ennen вимагає партитива.",
+          "slips": [
+            {
+              "fi": "kokouksen",
+              "uk": "Це генетив: він потрібен біля jälkeen."
+            },
+            {
+              "fi": "kokous",
+              "uk": "Це словникова форма: після ennen вона змінюється."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "___ jälkeen kadut olivat märkiä.",
+          "word_fi": "sade",
+          "answer_fi": "Sateen",
+          "accept_fi": [],
+          "uk": "Після дощу вулиці були мокрі.",
+          "why_uk": "Перед jälkeen стоїть генетив.",
+          "slips": [
+            {
+              "fi": "Sadetta",
+              "uk": "Це партитив: він потрібен після ennen."
+            },
+            {
+              "fi": "Sade",
+              "uk": "Це словникова форма: перед jälkeen вона змінюється."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Mitä aiot tehdä ___ jälkeen?",
+          "word_fi": "kurssi",
+          "answer_fi": "kurssin",
+          "accept_fi": [],
+          "uk": "Що ти плануєш робити після курсу?",
+          "why_uk": "Перед jälkeen стоїть генетив.",
+          "slips": [
+            {
+              "fi": "kurssia",
+              "uk": "Це партитив: він потрібен після ennen."
+            },
+            {
+              "fi": "kurssilla",
+              "uk": "Це «на курсі»: де, а не після чого."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Syödään jotain ennen ___.",
+          "word_fi": "konsertti",
+          "answer_fi": "konserttia",
+          "accept_fi": [],
+          "uk": "З'їжмо щось перед концертом.",
+          "why_uk": "Ennen вимагає партитива.",
+          "slips": [
+            {
+              "fi": "konsertin",
+              "uk": "Це генетив: він потрібен біля jälkeen."
+            },
+            {
+              "fi": "konserttiin",
+              "uk": "Це «на концерт»: куди, а не перед чим."
+            }
+          ]
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-31-pravyla",
+        "content_hash": "sha256:ff4bbfd56ffba23dbb862f8cd5b4f417d424d95df77e134d6362946ad4eee166"
+      }
+    },
+    {
+      "id": "gn-maan",
+      "after": "cd-maan",
+      "level": "B1",
+      "title_uk": "Іду їсти, хочу читати: дві форми",
+      "rule_uk": "Після слів руху (mennä, tulla, lähteä) та oppia — -maan / -mään: menen ostamaan. Основа — як у he ostavat.\nПісля haluta і voida — словникова форма: voin ostaa.",
+      "items": [
+        {
+          "kind": "choose",
+          "prompt_fi": "Lähdetkö kanssani ___?",
+          "options_fi": [
+            "kalastaa",
+            "kalastamassa",
+            "kalastamaan"
+          ],
+          "answer_fi": "kalastamaan",
+          "uk": "Поїдеш зі мною рибалити?",
+          "why_uk": "Lähteä — слово руху: -maan.",
+          "slips": [
+            {
+              "fi": "kalastaa",
+              "uk": "Це словникова форма: вона буває після haluta чи voida, а тут рух."
+            },
+            {
+              "fi": "kalastamassa",
+              "uk": "Це «там, де рибалять»: людина вже на місці."
+            }
+          ]
+        },
+        {
+          "kind": "choose",
+          "prompt_fi": "Haluan ___ tämän kirjan loppuun.",
+          "options_fi": [
+            "lukemaan",
+            "lukea",
+            "lukemassa"
+          ],
+          "answer_fi": "lukea",
+          "uk": "Я хочу дочитати цю книжку.",
+          "why_uk": "Haluta бере словникову форму.",
+          "slips": [
+            {
+              "fi": "lukemaan",
+              "uk": "Ця форма буває після слів руху та oppia, а не після haluta."
+            },
+            {
+              "fi": "lukemassa",
+              "uk": "Це «за читанням»: воно каже, чим людина зараз зайнята."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Lapset menivät pihalle ___.",
+          "word_fi": "leikkiä",
+          "answer_fi": "leikkimään",
+          "accept_fi": [],
+          "uk": "Діти пішли надвір гратися.",
+          "why_uk": "Mennä — слово руху: -mään.",
+          "slips": [
+            {
+              "fi": "leikkiä",
+              "uk": "Це словникова форма: після слова руху її не досить."
+            },
+            {
+              "fi": "leikkimässä",
+              "uk": "Так кажуть, коли діти вже там і граються."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Voitko ___ ikkunan?",
+          "word_fi": "sulkea",
+          "answer_fi": "sulkea",
+          "accept_fi": [],
+          "uk": "Можеш зачинити вікно?",
+          "why_uk": "Voida бере словникову форму.",
+          "slips": [
+            {
+              "fi": "sulkemaan",
+              "uk": "Ця форма буває після слів руху та oppia, а не після voida."
+            },
+            {
+              "fi": "suljet",
+              "uk": "Це «ти зачиняєш», а особу тут уже показує voitko."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Poikani oppi ___ viime kesänä.",
+          "word_fi": "pyöräillä",
+          "answer_fi": "pyöräilemään",
+          "accept_fi": [],
+          "uk": "Мій син навчився їздити на велосипеді минулого літа.",
+          "why_uk": "Oppia + -mään; основа — як у he pyöräilevät.",
+          "slips": [
+            {
+              "fi": "pyöräillä",
+              "uk": "Це словникова форма: після oppia її не досить."
+            },
+            {
+              "fi": "pyöräillemään",
+              "uk": "Закінчення правильне, але основа має бути така, як у формі «вони їздять»."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Tule ___, ruoka on valmis!",
+          "word_fi": "syödä",
+          "answer_fi": "syömään",
+          "accept_fi": [],
+          "uk": "Іди їсти, їжа готова!",
+          "why_uk": "Tulla — слово руху: -mään.",
+          "slips": [
+            {
+              "fi": "syödä",
+              "uk": "Це словникова форма: після слова руху її не досить."
+            },
+            {
+              "fi": "syömässä",
+              "uk": "Так кажуть, коли людина вже їсть."
+            }
+          ]
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-31-pravyla",
+        "content_hash": "sha256:d3377dfde6de1911510e3614e18252935af792531d88b63eb448fd9dc88b4559"
+      }
+    },
+    {
+      "id": "gn-saada",
+      "after": "col-saada",
+      "level": "B1",
+      "title_uk": "Saada, varata, viettää чи ottaa?",
+      "rule_uk": "Отримати від когось — saada: saada lupa, saada tietoa. Записатися на прийом — varata aika. Проводити час — viettää aikaa. Узяти щось у руки чи із собою — ottaa: ottaa kirja hyllystä.",
+      "items": [
+        {
+          "kind": "choose",
+          "prompt_fi": "Mistä ___ lisätietoa kurssista?",
+          "options_fi": [
+            "otan",
+            "saan",
+            "teen"
+          ],
+          "answer_fi": "saan",
+          "uk": "Де я отримаю докладнішу інформацію про курс?",
+          "why_uk": "Інформацію хтось дає, її отримують: saada.",
+          "slips": [
+            {
+              "fi": "otan",
+              "uk": "Це «беру»: про інформацію від когось фінською так не кажуть."
+            },
+            {
+              "fi": "teen",
+              "uk": "Це «роблю»: з інформацією воно не поєднується."
+            }
+          ]
+        },
+        {
+          "kind": "choose",
+          "prompt_fi": "Aino soitti kampaajalle ja ___ ajan perjantaiksi.",
+          "options_fi": [
+            "varasi",
+            "kirjoitti",
+            "vietti"
+          ],
+          "answer_fi": "varasi",
+          "uk": "Айно подзвонила в перукарню й записалася на п'ятницю.",
+          "why_uk": "«Записатися» фінською — забронювати час: varata aika.",
+          "slips": [
+            {
+              "fi": "kirjoitti",
+              "uk": "Це «написала»: на прийом фінською не «пишуться»."
+            },
+            {
+              "fi": "vietti",
+              "uk": "Це «провела» час, а в п'ятницю візит тільки буде."
+            }
+          ]
+        },
+        {
+          "kind": "choose",
+          "prompt_fi": "Lapset ___ paljon aikaa mummolassa.",
+          "options_fi": [
+            "tekevät",
+            "ottavat",
+            "viettävät"
+          ],
+          "answer_fi": "viettävät",
+          "uk": "Діти проводять багато часу в бабусі.",
+          "why_uk": "«Проводити час» — viettää aikaa.",
+          "slips": [
+            {
+              "fi": "tekevät",
+              "uk": "Це «роблять»: зі словом «час» так не кажуть."
+            },
+            {
+              "fi": "ottavat",
+              "uk": "Це «беруть», а діти час проводять."
+            }
+          ]
+        },
+        {
+          "kind": "choose",
+          "prompt_fi": "Me ___ luvan maalata seinät.",
+          "options_fi": [
+            "otimme",
+            "saimme",
+            "teimme"
+          ],
+          "answer_fi": "saimme",
+          "uk": "Ми отримали дозвіл пофарбувати стіни.",
+          "why_uk": "Дозвіл дає хтось інший: saada lupa.",
+          "slips": [
+            {
+              "fi": "otimme",
+              "uk": "Це «взяли», а дозвіл нам хтось дав."
+            },
+            {
+              "fi": "teimme",
+              "uk": "Це «зробили», а дозвіл дає хтось інший."
+            }
+          ]
+        },
+        {
+          "kind": "choose",
+          "prompt_fi": "___ takki mukaan, illalla on kylmä.",
+          "options_fi": [
+            "Saa",
+            "Vietä",
+            "Ota"
+          ],
+          "answer_fi": "Ota",
+          "uk": "Візьми із собою куртку, увечері буде холодно.",
+          "why_uk": "Куртку беруть із собою: ottaa mukaan.",
+          "slips": [
+            {
+              "fi": "Saa",
+              "uk": "Це «отримай», а куртка вже є: її треба лише прихопити."
+            },
+            {
+              "fi": "Vietä",
+              "uk": "Це «проведи»: воно поєднується з часом або святом."
+            }
+          ]
+        },
+        {
+          "kind": "choose",
+          "prompt_fi": "Olemme jo ___ vastauksen vuokranantajalta.",
+          "options_fi": [
+            "saaneet",
+            "ottaneet",
+            "varanneet"
+          ],
+          "answer_fi": "saaneet",
+          "uk": "Ми вже отримали відповідь від орендодавця.",
+          "why_uk": "Відповідь прийшла від когось: saada.",
+          "slips": [
+            {
+              "fi": "ottaneet",
+              "uk": "Це «взяли», а відповідь нам хтось надіслав."
+            },
+            {
+              "fi": "varanneet",
+              "uk": "Це «забронювали»: відповідь не бронюють."
+            }
+          ]
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-31-pravyla",
+        "content_hash": "sha256:c8db575d59fca91617034f32b06bbeeca09eebf52e1ca315c2408ce9a2f6623e"
+      }
+    },
+    {
+      "id": "gn-essive",
+      "after": "cd-essive",
+      "level": "B1",
+      "title_uk": "Ким або яким саме у певний час: -na / -nä",
+      "rule_uk": "-na / -nä каже, ким або яким хтось чи щось є в цей час: vanhana — у старості, työskentelen siivoojana. Основа — як у генетиві, але приголосні сильні: poika — poikana.\nПросто назвати фах — звичайна форма: olen siivooja.",
+      "items": [
+        {
+          "kind": "choose",
+          "prompt_fi": "Taras työskentelee ___.",
+          "options_fi": [
+            "kokki",
+            "kokiksi",
+            "kokkina"
+          ],
+          "answer_fi": "kokkina",
+          "uk": "Тарас працює кухарем.",
+          "why_uk": "Це його роль на роботі: -na.",
+          "slips": [
+            {
+              "fi": "kokki",
+              "uk": "Це словникова форма: після «працює» роль потребує закінчення."
+            },
+            {
+              "fi": "kokiksi",
+              "uk": "Так кажуть, коли хтось лише стає кухарем."
+            }
+          ]
+        },
+        {
+          "kind": "choose",
+          "prompt_fi": "Juon kahvini aina ___.",
+          "options_fi": [
+            "mustaksi",
+            "mustana",
+            "mustan"
+          ],
+          "answer_fi": "mustana",
+          "uk": "Каву я завжди п'ю чорною.",
+          "why_uk": "Яка кава в ту мить, коли її п'ють: -na.",
+          "slips": [
+            {
+              "fi": "mustaksi",
+              "uk": "Це про зміну: кава мала б стати чорною."
+            },
+            {
+              "fi": "mustan",
+              "uk": "Це «чорної» або «чорну»: воно не каже, у якому вигляді каву п'ють."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "___ Mikko asui Oulussa.",
+          "word_fi": "opiskelija",
+          "answer_fi": "Opiskelijana",
+          "accept_fi": [],
+          "uk": "Коли Мікко був студентом, він жив в Оулу.",
+          "why_uk": "Ким він був у той час: -na.",
+          "slips": [
+            {
+              "fi": "Opiskelijaksi",
+              "uk": "Так кажуть, коли хтось лише стає студентом."
+            },
+            {
+              "fi": "Opiskelijalla",
+              "uk": "Це «у студента»: у кого щось є."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Liisa makaa ___ sängyssä.",
+          "word_fi": "kipeä",
+          "answer_fi": "kipeänä",
+          "accept_fi": [],
+          "uk": "Лійса лежить хвора в ліжку.",
+          "why_uk": "У якому вона стані: -nä.",
+          "slips": [
+            {
+              "fi": "kipeäksi",
+              "uk": "Це про зміну: так кажуть, коли хтось занедужує."
+            },
+            {
+              "fi": "kipeässä",
+              "uk": "Виходить, що хворе ліжко, а не Лійса."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Mikon isä on ammatiltaan ___.",
+          "word_fi": "kuljettaja",
+          "answer_fi": "kuljettaja",
+          "accept_fi": [],
+          "uk": "Батько Мікко за фахом водій.",
+          "why_uk": "Ammatiltaan — «за фахом»: професію просто названо.",
+          "slips": [
+            {
+              "fi": "kuljettajana",
+              "uk": "Так кажуть про роль у певний час, після «працює», а тут фах просто названо."
+            },
+            {
+              "fi": "kuljettajaksi",
+              "uk": "Так кажуть, коли хтось лише стає водієм."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Keitto pitää syödä ___.",
+          "word_fi": "kuuma",
+          "answer_fi": "kuumana",
+          "accept_fi": [],
+          "uk": "Суп треба їсти гарячим.",
+          "why_uk": "Який суп у той час, коли його їдять: -na.",
+          "slips": [
+            {
+              "fi": "kuumaksi",
+              "uk": "Це про зміну: суп мав би стати гарячим."
+            },
+            {
+              "fi": "kuuman",
+              "uk": "Це «гарячого»: воно не каже, у якому вигляді суп їдять."
+            }
+          ]
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-31-pravyla",
+        "content_hash": "sha256:32892ff19d6dadf68690e62cc0ccf82db1ac9e04ea05359228c138ad05739f77"
+      }
+    },
+    {
+      "id": "gn-translative",
+      "after": "cd-translative",
+      "level": "B1",
+      "title_uk": "Ким або яким стає: -ksi",
+      "rule_uk": "-ksi називає результат зміни: tulla vanhaksi — постаріти, valmistua kokiksi — вивчитися на кухаря. Слова на -nen: punainen — punaiseksi.\nКим хтось уже працює — -na / -nä: toimia kokkina.",
+      "items": [
+        {
+          "kind": "choose",
+          "prompt_fi": "Illalla sää muuttui ___.",
+          "options_fi": [
+            "kylmäksi",
+            "kylmänä",
+            "kylmä"
+          ],
+          "answer_fi": "kylmäksi",
+          "uk": "Увечері погода стала холодною.",
+          "why_uk": "Muuttua — «змінитися»: якою стала? — -ksi.",
+          "slips": [
+            {
+              "fi": "kylmänä",
+              "uk": "Це «холодною» як стан, без зміни."
+            },
+            {
+              "fi": "kylmä",
+              "uk": "Це словникова форма: результат зміни вона не показує."
+            }
+          ]
+        },
+        {
+          "kind": "choose",
+          "prompt_fi": "Oksana toimii nyt ryhmän ___.",
+          "options_fi": [
+            "ohjaajaksi",
+            "ohjaaja",
+            "ohjaajana"
+          ],
+          "answer_fi": "ohjaajana",
+          "uk": "Оксана зараз працює керівницею групи.",
+          "why_uk": "Це її роль зараз, а не зміна: -na.",
+          "slips": [
+            {
+              "fi": "ohjaajaksi",
+              "uk": "Так кажуть, коли хтось лише стає керівником."
+            },
+            {
+              "fi": "ohjaaja",
+              "uk": "Це словникова форма: після toimii роль потребує закінчення."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Aino valmistuu keväällä ___.",
+          "word_fi": "sairaanhoitaja",
+          "answer_fi": "sairaanhoitajaksi",
+          "accept_fi": [],
+          "uk": "Навесні Айно закінчить навчання і стане медсестрою.",
+          "why_uk": "Ким вона стане: -ksi.",
+          "slips": [
+            {
+              "fi": "sairaanhoitajana",
+              "uk": "Так кажуть про ту, яка вже працює медсестрою."
+            },
+            {
+              "fi": "sairaanhoitajan",
+              "uk": "Це «медсестри», чиє?"
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Maalaamme keittiön ___.",
+          "word_fi": "valkoinen",
+          "answer_fi": "valkoiseksi",
+          "accept_fi": [],
+          "uk": "Ми пофарбуємо кухню в білий колір.",
+          "why_uk": "Якою кухня стане: -ksi.",
+          "slips": [
+            {
+              "fi": "valkoisena",
+              "uk": "Це «білою» як стан: виходить, що вона біла вже тепер."
+            },
+            {
+              "fi": "valkoinen",
+              "uk": "Це словникова форма: результат зміни вона не показує."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Vesi muuttui yöllä ___.",
+          "word_fi": "jää",
+          "answer_fi": "jääksi",
+          "accept_fi": [],
+          "uk": "Уночі вода перетворилася на лід.",
+          "why_uk": "На що перетворилася: -ksi.",
+          "slips": [
+            {
+              "fi": "jäänä",
+              "uk": "Це «у вигляді льоду»: стан, а не зміна."
+            },
+            {
+              "fi": "jäätä",
+              "uk": "Це партитив: якась кількість льоду, а не результат зміни."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Kun kuulin uutisen, tulin ___.",
+          "word_fi": "surullinen",
+          "answer_fi": "surulliseksi",
+          "accept_fi": [],
+          "uk": "Коли я почув (почула) новину, мені стало сумно.",
+          "why_uk": "Настрій змінився: tulla + -ksi.",
+          "slips": [
+            {
+              "fi": "surullisena",
+              "uk": "Це «прийшов (прийшла) в сумному настрої»: людина вже була сумна й кудись прийшла."
+            },
+            {
+              "fi": "surullinen",
+              "uk": "Це словникова форма: результат зміни вона не показує."
+            }
+          ]
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-31-pravyla",
+        "content_hash": "sha256:953e2ee38bdf0fb3e4ff32daabdab778ce7cac6d9bb2fd64de48f5b7db049fda"
+      }
+    },
+    {
+      "id": "gn-relative",
+      "after": "cd-relative",
+      "level": "B1+",
+      "title_uk": "Який, яку, якому, про який: joka",
+      "rule_uk": "Відмінок слова joka залежить від його ролі у своїй частині речення. Зроби з неї окреме речення: asun talossa — talo, jossa asun; maksan kortilla — kortti, jolla maksan.",
+      "items": [
+        {
+          "kind": "choose",
+          "prompt_fi": "Tämä on se bussi, ___ menee keskustaan.",
+          "options_fi": [
+            "jonka",
+            "joka",
+            "jota"
+          ],
+          "answer_fi": "joka",
+          "uk": "Це той автобус, що їде в центр.",
+          "why_uk": "Автобус сам їде: він виконує дію, тому словникова форма.",
+          "slips": [
+            {
+              "fi": "jonka",
+              "uk": "Це «якого» або «який» як предмет дії, а автобус їде сам."
+            },
+            {
+              "fi": "jota",
+              "uk": "Це партитив: так кажуть, наприклад, про автобус, на який чекають."
+            }
+          ]
+        },
+        {
+          "kind": "choose",
+          "prompt_fi": "Tässä on avain, ___ sinä etsit.",
+          "options_fi": [
+            "joka",
+            "johon",
+            "jota"
+          ],
+          "answer_fi": "jota",
+          "uk": "Ось ключ, який ти шукаєш.",
+          "why_uk": "Etsiä avainta: шукати вимагає партитива.",
+          "slips": [
+            {
+              "fi": "joka",
+              "uk": "Виходить, що шукає сам ключ."
+            },
+            {
+              "fi": "johon",
+              "uk": "Це «в який»: куди, а не що шукають."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Missä on se kirja, ___ ostimme sinulle?",
+          "word_fi": "joka",
+          "answer_fi": "jonka",
+          "accept_fi": [],
+          "uk": "Де та книжка, яку ми тобі купили?",
+          "why_uk": "Ostimme kirjan: куплено всю річ, тому -n.",
+          "slips": [
+            {
+              "fi": "joka",
+              "uk": "Виходить, що купувала сама книжка."
+            },
+            {
+              "fi": "jota",
+              "uk": "Це партитив: так кажуть про незавершену дію, а книжку вже куплено."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Talo, ___ muutamme, on järven rannalla.",
+          "word_fi": "joka",
+          "answer_fi": "johon",
+          "accept_fi": [
+            "jonne"
+          ],
+          "uk": "Будинок, у який ми переїжджаємо, стоїть на березі озера.",
+          "why_uk": "Muutamme taloon: куди?",
+          "slips": [
+            {
+              "fi": "jossa",
+              "uk": "Це «в якому»: де, а не куди."
+            },
+            {
+              "fi": "joka",
+              "uk": "Виходить, що переїжджає сам будинок."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Ystävä, ___ lähetimme kortin, asuu Virossa.",
+          "word_fi": "joka",
+          "answer_fi": "jolle",
+          "accept_fi": [],
+          "uk": "Друг, якому ми надіслали листівку, живе в Естонії.",
+          "why_uk": "Lähetimme ystävälle: кому? — -lle.",
+          "slips": [
+            {
+              "fi": "jolta",
+              "uk": "Це «від якого»: тоді листівку надіслав би він."
+            },
+            {
+              "fi": "jonka",
+              "uk": "Це «чий» або «якого»: кому, воно не каже."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Ravintola, ___ kerroitte, on tänään kiinni.",
+          "word_fi": "joka",
+          "answer_fi": "josta",
+          "accept_fi": [],
+          "uk": "Ресторан, про який ви розповідали, сьогодні зачинений.",
+          "why_uk": "Kerroitte ravintolasta: про що? — -sta.",
+          "slips": [
+            {
+              "fi": "jossa",
+              "uk": "Це «в якому»: виходить, що ви розповідали щось у самому ресторані."
+            },
+            {
+              "fi": "jota",
+              "uk": "Це партитив: з «розповідати» він не означає «про що»."
+            }
+          ]
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-31-pravyla",
+        "content_hash": "sha256:1071f8393783eaf2a6263deaf714bd3928d25c1106df670f37d0ba0829646944"
+      }
+    },
+    {
+      "id": "gn-oppia",
+      "after": "rk-oppia",
+      "level": "B1+",
+      "title_uk": "Яке перше дієслово, така й форма другого",
+      "rule_uk": "haluta, osata, aikoa — tehdä.\noppia, joutua, ruveta, pystyä — tekemään: ніби рух до дії.\nlakata, kieltäytyä — tekemästä: ніби рух геть від дії.\nОснова — як у he tekevät.",
+      "items": [
+        {
+          "kind": "choose",
+          "prompt_fi": "Puhelimeni lakkasi ___.",
+          "options_fi": [
+            "toimimasta",
+            "toimimaan",
+            "toimia"
+          ],
+          "answer_fi": "toimimasta",
+          "uk": "Мій телефон перестав працювати.",
+          "why_uk": "Lakata — «перестати»: -masta.",
+          "slips": [
+            {
+              "fi": "toimimaan",
+              "uk": "Ця форма буває, коли дія починається, а тут вона припинилася."
+            },
+            {
+              "fi": "toimia",
+              "uk": "Це словникова форма: lakata її не бере."
+            }
+          ]
+        },
+        {
+          "kind": "choose",
+          "prompt_fi": "Taras osaa ___ hyvää kahvia.",
+          "options_fi": [
+            "keittämään",
+            "keittämästä",
+            "keittää"
+          ],
+          "answer_fi": "keittää",
+          "uk": "Тарас уміє варити смачну каву.",
+          "why_uk": "Osata бере словникову форму.",
+          "slips": [
+            {
+              "fi": "keittämään",
+              "uk": "Ця форма буває після oppia: «навчитися», а не «вміти»."
+            },
+            {
+              "fi": "keittämästä",
+              "uk": "Ця форма буває після «перестати» або «відмовитися»."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Jouduin ___ uuden lipun.",
+          "word_fi": "ostaa",
+          "answer_fi": "ostamaan",
+          "accept_fi": [],
+          "uk": "Мені довелося купити новий квиток.",
+          "why_uk": "Joutua + -maan.",
+          "slips": [
+            {
+              "fi": "ostaa",
+              "uk": "Це словникова форма: joutua її не бере."
+            },
+            {
+              "fi": "ostamasta",
+              "uk": "Ця форма буває після «перестати» або «відмовитися»."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Aiomme ___ illan kotona.",
+          "word_fi": "viettää",
+          "answer_fi": "viettää",
+          "accept_fi": [],
+          "uk": "Ми збираємося провести вечір удома.",
+          "why_uk": "Aikoa бере словникову форму.",
+          "slips": [
+            {
+              "fi": "viettämään",
+              "uk": "Ця форма буває після oppia чи joutua, а не після aikoa."
+            },
+            {
+              "fi": "viettämässä",
+              "uk": "Це про те, чим хтось зайнятий зараз."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Lapsi kieltäytyi ___ keittoa.",
+          "word_fi": "syödä",
+          "answer_fi": "syömästä",
+          "accept_fi": [],
+          "uk": "Дитина відмовилася їсти суп.",
+          "why_uk": "Kieltäytyä — «відмовитися»: -mästä.",
+          "slips": [
+            {
+              "fi": "syömään",
+              "uk": "Це форма руху до дії, а дитина від неї відмовляється."
+            },
+            {
+              "fi": "syödä",
+              "uk": "Це словникова форма: kieltäytyä її не бере."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Musiikki alkoi, ja vieraat rupesivat ___.",
+          "word_fi": "tanssia",
+          "answer_fi": "tanssimaan",
+          "accept_fi": [],
+          "uk": "Заграла музика, і гості почали танцювати.",
+          "why_uk": "Ruveta — «почати»: -maan.",
+          "slips": [
+            {
+              "fi": "tanssia",
+              "uk": "Це словникова форма: ruveta її не бере."
+            },
+            {
+              "fi": "tanssimasta",
+              "uk": "Ця форма буває, коли дія припиняється."
+            }
+          ]
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-31-pravyla",
+        "content_hash": "sha256:c75be03eecb752480b4697db0ba19a9e006b994fc23aa491584ded899e808185"
+      }
+    },
+    {
+      "id": "gn-pitaa",
+      "after": "col-pitaa",
+      "level": "B1+",
+      "title_uk": "Зв'язок, турбота, збори: pitää чи ні?",
+      "rule_uk": "З pitää кажуть: pitää huolta jostakin — піклуватися, pitää yhteyttä — підтримувати зв'язок, pitää hauskaa — розважатися, pitää kokous — провести збори, pitää paikkansa — бути правдою. Але звернутися до когось — ottaa yhteyttä.",
+      "items": [
+        {
+          "kind": "choose",
+          "prompt_fi": "Oksana on ___ huolta naapurin kissasta koko viikon.",
+          "options_fi": [
+            "tehnyt",
+            "pitänyt",
+            "ottanut"
+          ],
+          "answer_fi": "pitänyt",
+          "uk": "Оксана цілий тиждень піклується про сусідського кота.",
+          "why_uk": "Huolta jostakin — «піклуватися»: pitää.",
+          "slips": [
+            {
+              "fi": "tehnyt",
+              "uk": "Це «зробила»: з huolta такого звороту немає."
+            },
+            {
+              "fi": "ottanut",
+              "uk": "Це «взяла»: з huolta такого звороту немає."
+            }
+          ]
+        },
+        {
+          "kind": "choose",
+          "prompt_fi": "Asumme eri kaupungeissa, mutta ___ yhteyttä joka viikko.",
+          "options_fi": [
+            "viemme",
+            "teemme",
+            "pidämme"
+          ],
+          "answer_fi": "pidämme",
+          "uk": "Ми живемо в різних містах, але щотижня підтримуємо зв'язок.",
+          "why_uk": "Зв'язок не переривається: pitää yhteyttä.",
+          "slips": [
+            {
+              "fi": "viemme",
+              "uk": "Це «відносимо, відвозимо»: зі «зв'язком» так не кажуть."
+            },
+            {
+              "fi": "teemme",
+              "uk": "Це «робимо»: зі «зв'язком» так не кажуть."
+            }
+          ]
+        },
+        {
+          "kind": "choose",
+          "prompt_fi": "Lapset ___ hauskaa lumessa koko päivän.",
+          "options_fi": [
+            "pitivät",
+            "tekivät",
+            "ottivat"
+          ],
+          "answer_fi": "pitivät",
+          "uk": "Діти цілий день розважалися в снігу.",
+          "why_uk": "«Розважатися» — pitää hauskaa.",
+          "slips": [
+            {
+              "fi": "tekivät",
+              "uk": "Це «робили»: з hauskaa такого звороту немає."
+            },
+            {
+              "fi": "ottivat",
+              "uk": "Це «брали»: з hauskaa такого звороту немає."
+            }
+          ]
+        },
+        {
+          "kind": "choose",
+          "prompt_fi": "___ yhteyttä isännöitsijään, jos hana vuotaa.",
+          "options_fi": [
+            "Pidä",
+            "Ota",
+            "Tee"
+          ],
+          "answer_fi": "Ota",
+          "uk": "Якщо кран тече, звернися до управителя будинку.",
+          "why_uk": "Звернутися один раз, коли є потреба: ottaa yhteyttä.",
+          "slips": [
+            {
+              "fi": "Pidä",
+              "uk": "Це про постійний зв'язок, а тут треба звернутися раз, через кран."
+            },
+            {
+              "fi": "Tee",
+              "uk": "Це «зроби»: зі «зв'язком» так не кажуть."
+            }
+          ]
+        },
+        {
+          "kind": "choose",
+          "prompt_fi": "Taloyhtiö ___ kokouksen viime viikolla.",
+          "options_fi": [
+            "teki",
+            "otti",
+            "piti"
+          ],
+          "answer_fi": "piti",
+          "uk": "Минулого тижня мешканці будинку провели збори.",
+          "why_uk": "«Провести збори» — pitää kokous.",
+          "slips": [
+            {
+              "fi": "teki",
+              "uk": "Це «зробили»: про збори фінською так не кажуть."
+            },
+            {
+              "fi": "otti",
+              "uk": "Це «взяли»: про збори так не кажуть."
+            }
+          ]
+        },
+        {
+          "kind": "choose",
+          "prompt_fi": "Nämä hinnat eivät enää ___ paikkaansa.",
+          "options_fi": [
+            "tee",
+            "pidä",
+            "ota"
+          ],
+          "answer_fi": "pidä",
+          "uk": "Ці ціни вже не відповідають дійсності.",
+          "why_uk": "«Бути правдою» — pitää paikkansa; із запереченням paikkaansa.",
+          "slips": [
+            {
+              "fi": "tee",
+              "uk": "Це «роблять»: з paikkaansa воно не означає «бути правдою»."
+            },
+            {
+              "fi": "ota",
+              "uk": "Це «беруть»: про правдивість так не кажуть."
+            }
+          ]
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-31-pravyla",
+        "content_hash": "sha256:a26f02df427d3bcef0128cb357344acb20a5aaabca332ec49bf555c04ba0e744"
+      }
+    },
+    {
+      "id": "gn-comparative",
+      "after": "cd-comparative",
+      "level": "B1+",
+      "title_uk": "Котре з двох: -mpi чи звичайна форма",
+      "rule_uk": "Одне «більшою мірою», ніж інше: -mpi до основи генетива. У двоскладових словах -a / -ä змінюється на e: tumma → tummempi; довші слова голосний зберігають: ihana → ihanampi. Якщо обоє однакові, після yhtä стоїть звичайна форма: yhtä tumma kuin.",
+      "items": [
+        {
+          "kind": "choose",
+          "prompt_fi": "Tämä huone on ___ kuin keittiö.",
+          "options_fi": [
+            "lämmin",
+            "lämpimämpi",
+            "lämpimin"
+          ],
+          "answer_fi": "lämpimämpi",
+          "uk": "Ця кімната тепліша за кухню.",
+          "why_uk": "Дві кімнати порівнюють через kuin: -mpi.",
+          "slips": [
+            {
+              "fi": "lämmin",
+              "uk": "Це просто «тепла», без порівняння."
+            },
+            {
+              "fi": "lämpimin",
+              "uk": "Це «найтепліша» з усіх, а тут лише дві кімнати."
+            }
+          ]
+        },
+        {
+          "kind": "choose",
+          "prompt_fi": "Poikani on jo yhtä ___ kuin minä.",
+          "options_fi": [
+            "pidempi",
+            "pisin",
+            "pitkä"
+          ],
+          "answer_fi": "pitkä",
+          "uk": "Мій син уже такий самий високий, як я.",
+          "why_uk": "Yhtä … kuin — «такий самий, як»: різниці немає, тож і -mpi не треба.",
+          "slips": [
+            {
+              "fi": "pidempi",
+              "uk": "Це «вищий»: один вищий за іншого, а тут зріст однаковий."
+            },
+            {
+              "fi": "pisin",
+              "uk": "Це «найвищий» з усіх."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Bussi on ___ kuin juna, mutta matka kestää kauemmin.",
+          "word_fi": "halpa",
+          "answer_fi": "halvempi",
+          "accept_fi": [],
+          "uk": "Автобус дешевший за поїзд, але їхати довше.",
+          "why_uk": "Порівнюють автобус і поїзд: генетив halvan, a → e, далі -mpi.",
+          "slips": [
+            {
+              "fi": "halpempi",
+              "uk": "Основу треба взяти з генетива, а там p змінюється."
+            },
+            {
+              "fi": "halvin",
+              "uk": "Це «найдешевший» з усіх, а тут їх лише два."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Tämä talvi on viime talvea paljon ___.",
+          "word_fi": "kylmä",
+          "answer_fi": "kylmempi",
+          "accept_fi": [],
+          "uk": "Ця зима набагато холодніша за минулу.",
+          "why_uk": "Слова kuin немає, але партитив viime talvea означає «за минулу зиму»: це порівняння.",
+          "slips": [
+            {
+              "fi": "kylmämpi",
+              "uk": "У двоскладовому слові кінцевий голосний перед цим закінченням інший."
+            },
+            {
+              "fi": "kylmin",
+              "uk": "Це «найхолодніша» з усіх, а тут порівнюють дві зими."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Kumpi on ___, sinun laukkusi vai minun?",
+          "word_fi": "painava",
+          "answer_fi": "painavampi",
+          "accept_fi": [],
+          "uk": "Котра важча, твоя сумка чи моя?",
+          "why_uk": "Kumpi питає, котра з двох.",
+          "slips": [
+            {
+              "fi": "painava",
+              "uk": "Це просто «важка», без порівняння."
+            },
+            {
+              "fi": "painavin",
+              "uk": "Це «найважча» з багатьох, а сумок дві."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Ajokoe oli ___ kuin odotin.",
+          "word_fi": "vaikea",
+          "answer_fi": "vaikeampi",
+          "accept_fi": [],
+          "uk": "Іспит з водіння був складніший, ніж я очікував (очікувала).",
+          "why_uk": "Іспит порівняно з очікуванням: kuin odotin.",
+          "slips": [
+            {
+              "fi": "vaikea",
+              "uk": "Це просто «складний». А kuin odotin показує порівняння."
+            },
+            {
+              "fi": "vaikein",
+              "uk": "Це «найскладніший» з усіх."
+            }
+          ]
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-31-pravyla",
+        "content_hash": "sha256:9a7b4c2a5472962b3829cf835a00329a7721e5364c04aae26063d1a7029c392e"
+      }
+    },
+    {
+      "id": "gn-joka",
+      "after": "li-joka",
+      "level": "B1+",
+      "title_uk": "Хто діє, що зроблено, чий: форма слова joka",
+      "rule_uk": "Постав у частину з joka займенник і подивися на його форму: joka бере таку саму. У множині видно добре: autan heitä → joita, heidän nimensä → joiden. Хто діє — називний; що цілком або чий — генетив; після auttaa, etsiä — партитив.",
+      "items": [
+        {
+          "kind": "choose",
+          "prompt_fi": "Lääkäri, ___ hoitaa minua, on ystävällinen.",
+          "options_fi": [
+            "jota",
+            "joka",
+            "jonka"
+          ],
+          "answer_fi": "joka",
+          "uk": "Лікар, який мене лікує, привітний.",
+          "why_uk": "Хто лікує? Лікар — діяч: joka.",
+          "slips": [
+            {
+              "fi": "jota",
+              "uk": "Це «якого» (партитив). А тут лікар сам діє."
+            },
+            {
+              "fi": "jonka",
+              "uk": "Це «чий» або «якого». А тут питання «хто лікує?»."
+            }
+          ]
+        },
+        {
+          "kind": "choose",
+          "prompt_fi": "Leipä, ___ leivoin aamulla, on jo syöty.",
+          "options_fi": [
+            "jonka",
+            "joka",
+            "jotka"
+          ],
+          "answer_fi": "jonka",
+          "uk": "Хліб, який я спік (спекла) вранці, уже з'їли.",
+          "why_uk": "Leivoin sen: хліб спечено цілком, пекли його — jonka.",
+          "slips": [
+            {
+              "fi": "joka",
+              "uk": "Так вийшло б, що хліб сам щось пік."
+            },
+            {
+              "fi": "jotka",
+              "uk": "Це множина, а хліб один."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Kollega, ___ puhelin soi jatkuvasti, on tänään lomalla.",
+          "word_fi": "joka",
+          "answer_fi": "jonka",
+          "accept_fi": [],
+          "uk": "Колега, чий телефон постійно дзвонить, сьогодні у відпустці.",
+          "why_uk": "Чий телефон? Hänen → jonka.",
+          "slips": [
+            {
+              "fi": "joka",
+              "uk": "Так дзвонив би сам колега. Спитай: чий телефон?"
+            },
+            {
+              "fi": "jota",
+              "uk": "Це партитив, а тут треба показати власника."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Kahvila, ___ etsit, on tämän kadun päässä.",
+          "word_fi": "joka",
+          "answer_fi": "jota",
+          "accept_fi": [],
+          "uk": "Кав'ярня, яку ти шукаєш, у кінці цієї вулиці.",
+          "why_uk": "Etsiä питає mitä: etsit sitä → jota.",
+          "slips": [
+            {
+              "fi": "jonka",
+              "uk": "Так було б про щось зроблене цілком, а шукати — це дія без результату."
+            },
+            {
+              "fi": "joka",
+              "uk": "Шукає не кав'ярня, а ти."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Ihmiset, ___ asuvat tässä talossa, tuntevat toisensa.",
+          "word_fi": "joka",
+          "answer_fi": "jotka",
+          "accept_fi": [],
+          "uk": "Люди, які живуть у цьому будинку, знають одне одного.",
+          "why_uk": "Людей багато, і вони діють: he asuvat → jotka.",
+          "slips": [
+            {
+              "fi": "joka",
+              "uk": "Це однина, а дієслово asuvat стоїть у множині."
+            },
+            {
+              "fi": "joita",
+              "uk": "Множина правильна, але це «яких», а тут люди самі живуть."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Soitan sähkömiehelle, ___ korjaa lampun.",
+          "word_fi": "joka",
+          "answer_fi": "joka",
+          "accept_fi": [],
+          "uk": "Подзвоню електрикові, який полагодить лампу.",
+          "why_uk": "Хто полагодить? Електрик — діяч у своїй частині речення.",
+          "slips": [
+            {
+              "fi": "jolle",
+              "uk": "Форму взято зі слова sähkömiehelle, а дивитися треба на дієслово korjaa."
+            },
+            {
+              "fi": "jonka",
+              "uk": "Це «чий» або «якого», а електрик сам лагодить."
+            }
+          ]
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-31-pravyla",
+        "content_hash": "sha256:df8ef0c9260f2bb3344164a8e42d587008658c1509410b8ecdbb10a88c33464f"
+      }
+    },
+    {
+      "id": "gn-ravintoloita",
+      "after": "st-ravintoloita",
+      "level": "B1+",
+      "title_uk": "Багато, нові, немає: партитив множини довших слів",
+      "rule_uk": "Неозначена кількість або «немає» — партитив множини: kahvila → kahviloita, але opettaja → opettajia; sade → sateita; päätös → päätöksiä; varas → varkaita. Якщо мова про конкретні, відомі речі, стоїть називний множини: nämä sateet.",
+      "items": [
+        {
+          "kind": "choose",
+          "prompt_fi": "Hotelli etsii kesäksi uusia ___.",
+          "options_fi": [
+            "siivoojat",
+            "siivoojaa",
+            "siivoojia"
+          ],
+          "answer_fi": "siivoojia",
+          "uk": "Готель шукає на літо нових прибиральників.",
+          "why_uk": "Uusia — партитив множини, і скільки людей, не сказано: -ia.",
+          "slips": [
+            {
+              "fi": "siivoojat",
+              "uk": "Це «ці прибиральники», усі відомі. А слово uusia вже в партитиві."
+            },
+            {
+              "fi": "siivoojaa",
+              "uk": "Це однина, а uusia — множина."
+            }
+          ]
+        },
+        {
+          "kind": "choose",
+          "prompt_fi": "Nämä ___ ovat liian kalliita.",
+          "options_fi": [
+            "hameita",
+            "hameet",
+            "hametta"
+          ],
+          "answer_fi": "hameet",
+          "uk": "Ці спідниці задорогі.",
+          "why_uk": "Nämä — саме ці, відомі: називний множини.",
+          "slips": [
+            {
+              "fi": "hameita",
+              "uk": "Це «якісь спідниці». А тут саме ці: nämä."
+            },
+            {
+              "fi": "hametta",
+              "uk": "Це партитив однини, а nämä — множина."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Maahan rakennetaan uusia ___.",
+          "word_fi": "sairaala",
+          "answer_fi": "sairaaloita",
+          "accept_fi": [
+            "sairaaloja"
+          ],
+          "uk": "У країні будують нові лікарні.",
+          "why_uk": "Uusia — партитив множини; слово на -la: a → o.",
+          "slips": [
+            {
+              "fi": "sairaalia",
+              "uk": "У словах на -la кінцевий a не зникає, а змінюється."
+            },
+            {
+              "fi": "sairaalat",
+              "uk": "Це «ті лікарні», усі відомі. А uusia вимагає партитива."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Saan enää harvoin ___.",
+          "word_fi": "kirje",
+          "answer_fi": "kirjeitä",
+          "accept_fi": [],
+          "uk": "Я вже рідко отримую листи.",
+          "why_uk": "Скільки листів, не сказано: партитив множини, -e → -ei-.",
+          "slips": [
+            {
+              "fi": "kirjeet",
+              "uk": "Це «ті самі листи», усі відомі. А тут листи взагалі."
+            },
+            {
+              "fi": "kirjejä",
+              "uk": "Слова на -e мають довгу основу: згадай генетив."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Netissä on joka päivä uusia ___.",
+          "word_fi": "ilmoitus",
+          "answer_fi": "ilmoituksia",
+          "accept_fi": [],
+          "uk": "В інтернеті щодня нові оголошення.",
+          "why_uk": "Після uusia — партитив множини; -us → -uksi-.",
+          "slips": [
+            {
+              "fi": "ilmoitusia",
+              "uk": "Слова на -us мають іншу основу: згадай генетив."
+            },
+            {
+              "fi": "ilmoitukset",
+              "uk": "Це «ті оголошення», а uusia вимагає партитива."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Vauvalla ei ole vielä ___.",
+          "word_fi": "hammas",
+          "answer_fi": "hampaita",
+          "accept_fi": [],
+          "uk": "У малюка ще немає зубів.",
+          "why_uk": "Ei ole — партитив, зубів багато — множина; mm → mp.",
+          "slips": [
+            {
+              "fi": "hammaita",
+              "uk": "Приголосні в основі тут інші: згадай генетив."
+            },
+            {
+              "fi": "hampaat",
+              "uk": "Після ei ole називний не стоїть."
+            }
+          ]
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-31-pravyla",
+        "content_hash": "sha256:4196dcf2c06caeb00c2522a819bc068b8c57f3e953972c5434b4f40016966eec"
+      }
+    },
+    {
+      "id": "gn-tehda",
+      "after": "col-tehda",
+      "level": "B1+",
+      "title_uk": "Рішення й угоди: «брати» чи «робити»?",
+      "rule_uk": "Рішення, договір, вибір і помилку фінською «роблять»: hän tekee päätöksen. Українські «прийняти» й «укласти» не підказують: ottaa päätös не кажуть. Але й не кожне українське «зробити» — це tehdä: вчи дієслово разом з іменником.",
+      "items": [
+        {
+          "kind": "choose",
+          "prompt_fi": "Milloin te ___ päätöksen?",
+          "options_fi": [
+            "otatte",
+            "teette",
+            "saatte"
+          ],
+          "answer_fi": "teette",
+          "uk": "Коли ви приймете рішення?",
+          "why_uk": "Päätös фінською «роблять».",
+          "slips": [
+            {
+              "fi": "otatte",
+              "uk": "Це дослівне «візьмете»: рішення фінською не «беруть»."
+            },
+            {
+              "fi": "saatte",
+              "uk": "Це «отримаєте рішення», тобто вирішить хтось інший."
+            }
+          ]
+        },
+        {
+          "kind": "choose",
+          "prompt_fi": "Taras ___ sopimuksen puhelinyhtiön kanssa.",
+          "options_fi": [
+            "teki",
+            "otti",
+            "antoi"
+          ],
+          "answer_fi": "teki",
+          "uk": "Тарас уклав договір з телефонною компанією.",
+          "why_uk": "Sopimus … kanssa — «укласти договір з кимось»: його «роблять».",
+          "slips": [
+            {
+              "fi": "otti",
+              "uk": "Це «взяв»: зі словом kanssa так не кажуть."
+            },
+            {
+              "fi": "antoi",
+              "uk": "Це «дав»: дати можна кому, а не kanssa."
+            }
+          ]
+        },
+        {
+          "kind": "choose",
+          "prompt_fi": "Anteeksi, ___ virheen laskussa.",
+          "options_fi": [
+            "annoin",
+            "otin",
+            "tein"
+          ],
+          "answer_fi": "tein",
+          "uk": "Вибачте, я припустився (припустилася) помилки в рахунку.",
+          "why_uk": "Virhe — «помилка», її «роблять».",
+          "slips": [
+            {
+              "fi": "annoin",
+              "uk": "Це «дав (дала)»: помилку нікому не дають."
+            },
+            {
+              "fi": "otin",
+              "uk": "Це «взяв (взяла)»: з virhe це дієслово не вживають."
+            }
+          ]
+        },
+        {
+          "kind": "choose",
+          "prompt_fi": "___ meistä kuvan tämän talon edessä?",
+          "options_fi": [
+            "Teetkö",
+            "Annatko",
+            "Otatko"
+          ],
+          "answer_fi": "Otatko",
+          "uk": "Сфотографуєш нас перед цим будинком?",
+          "why_uk": "Фото фінською «беруть»: kuva тут має інше дієслово, ніж päätös.",
+          "slips": [
+            {
+              "fi": "Teetkö",
+              "uk": "Так можна сказати про малюнок, а фотографують фінською іншим дієсловом."
+            },
+            {
+              "fi": "Annatko",
+              "uk": "Це «даси», а тут прохання сфотографувати."
+            }
+          ]
+        },
+        {
+          "kind": "choose",
+          "prompt_fi": "Olen ___ valintani: muutan Ouluun.",
+          "options_fi": [
+            "ottanut",
+            "tehnyt",
+            "antanut"
+          ],
+          "answer_fi": "tehnyt",
+          "uk": "Я зробив (зробила) свій вибір: переїжджаю до Оулу.",
+          "why_uk": "Valinta — «вибір», його «роблять», як і в українській.",
+          "slips": [
+            {
+              "fi": "ottanut",
+              "uk": "Це «взяв (взяла)»: вибір фінською не «беруть»."
+            },
+            {
+              "fi": "antanut",
+              "uk": "Це «дав (дала)»: з valinta це дієслово не вживають."
+            }
+          ]
+        },
+        {
+          "kind": "choose",
+          "prompt_fi": "Päätöstä ei ole vielä ___.",
+          "options_fi": [
+            "tehty",
+            "otettu",
+            "pidetty"
+          ],
+          "answer_fi": "tehty",
+          "uk": "Рішення ще не прийнято.",
+          "why_uk": "Päätös — те саме дієслово і в пасиві.",
+          "slips": [
+            {
+              "fi": "otettu",
+              "uk": "Українське «прийнято» підказує хибно: це «взято»."
+            },
+            {
+              "fi": "pidetty",
+              "uk": "Це «проведено» або «утримано»: так кажуть про збори, а не про рішення."
+            }
+          ]
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-31-pravyla",
+        "content_hash": "sha256:4624b248266bbd22cd4495974108532aea96999c0aed16d1df57bacfc97e47a2"
+      }
+    },
+    {
+      "id": "gn-huomio",
+      "after": "col-huomio",
+      "level": "B1+",
+      "title_uk": "Увага, допомога, порада: дієслово до іменника",
+      "rule_uk": "На щось звертають увагу: kiinnittää huomiota + «куди». Допомоги просять: pyytää apua. Пораду дають: antaa neuvo. Запитання ставлять: esittää kysymys. Форма huomioon належить іншому звороту: ottaa huomioon — врахувати.",
+      "items": [
+        {
+          "kind": "choose",
+          "prompt_fi": "En ___ huomiota hintaan, kun valitsin lampun.",
+          "options_fi": [
+            "tehnyt",
+            "ottanut",
+            "kiinnittänyt"
+          ],
+          "answer_fi": "kiinnittänyt",
+          "uk": "Я не звернув (звернула) уваги на ціну, коли вибирав (вибирала) лампу.",
+          "why_uk": "Huomiota + hintaan (куди) — «звернути увагу на щось».",
+          "slips": [
+            {
+              "fi": "tehnyt",
+              "uk": "Це «зробив (зробила)»: huomiota з ним не поєднують."
+            },
+            {
+              "fi": "ottanut",
+              "uk": "Це дієслово стоїть зі словом huomioon, а тут huomiota."
+            }
+          ]
+        },
+        {
+          "kind": "choose",
+          "prompt_fi": "___ apua naapurilta, kun muutin.",
+          "options_fi": [
+            "Annoin",
+            "Pyysin",
+            "Tein"
+          ],
+          "answer_fi": "Pyysin",
+          "uk": "Я попросив (попросила) сусіда допомогти, коли переїжджав (переїжджала).",
+          "why_uk": "Naapurilta — «від сусіда»: допомоги просять у когось.",
+          "slips": [
+            {
+              "fi": "Annoin",
+              "uk": "Це «дав (дала)»: тоді сусід був би «кому», naapurille."
+            },
+            {
+              "fi": "Tein",
+              "uk": "Це «зробив (зробила)»: з apua це дієслово не вживають."
+            }
+          ]
+        },
+        {
+          "kind": "choose",
+          "prompt_fi": "Aino ___ minulle hyvän neuvon.",
+          "options_fi": [
+            "antoi",
+            "sanoi",
+            "teki"
+          ],
+          "answer_fi": "antoi",
+          "uk": "Айно дала мені добру пораду.",
+          "why_uk": "Neuvo — «порада», її дають комусь: minulle.",
+          "slips": [
+            {
+              "fi": "sanoi",
+              "uk": "Це «сказала»: пораду фінською не «кажуть»."
+            },
+            {
+              "fi": "teki",
+              "uk": "Це «зробила»: з neuvo це дієслово не вживають."
+            }
+          ]
+        },
+        {
+          "kind": "choose",
+          "prompt_fi": "Kun varaat matkaa, ___ huomioon myös sää.",
+          "options_fi": [
+            "kiinnitä",
+            "tee",
+            "ota"
+          ],
+          "answer_fi": "ota",
+          "uk": "Коли бронюєш поїздку, врахуй і погоду.",
+          "why_uk": "Форма huomioon — це зворот «врахувати».",
+          "slips": [
+            {
+              "fi": "kiinnitä",
+              "uk": "Із цим дієсловом слово стоїть у партитиві: huomiota. А тут huomioon."
+            },
+            {
+              "fi": "tee",
+              "uk": "Це «зроби»: з huomioon це дієслово не вживають."
+            }
+          ]
+        },
+        {
+          "kind": "choose",
+          "prompt_fi": "Yleisö ___ paljon hyviä kysymyksiä.",
+          "options_fi": [
+            "pani",
+            "esitti",
+            "antoi"
+          ],
+          "answer_fi": "esitti",
+          "uk": "Публіка поставила багато добрих запитань.",
+          "why_uk": "Kysymys — «запитання», для нього є своє дієслово.",
+          "slips": [
+            {
+              "fi": "pani",
+              "uk": "Це «поставила» про річ на столі, а не про запитання."
+            },
+            {
+              "fi": "antoi",
+              "uk": "Це «дала»: запитання фінською не «дають»."
+            }
+          ]
+        },
+        {
+          "kind": "choose",
+          "prompt_fi": "Autoilijat ___ liian vähän huomiota pyöräilijöihin.",
+          "options_fi": [
+            "ottavat",
+            "kiinnittävät",
+            "pitävät"
+          ],
+          "answer_fi": "kiinnittävät",
+          "uk": "Водії звертають замало уваги на велосипедистів.",
+          "why_uk": "Huomiota + pyöräilijöihin (куди) — «звертати увагу».",
+          "slips": [
+            {
+              "fi": "ottavat",
+              "uk": "Це дієслово стоїть зі словом huomioon, а тут huomiota."
+            },
+            {
+              "fi": "pitävät",
+              "uk": "Це «тримають»: з huomiota це дієслово не вживають."
+            }
+          ]
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-31-pravyla",
+        "content_hash": "sha256:37aa8d2a834acaea18978a895674781d96431e9147b48233d2a385608c20cd80"
+      }
+    },
+    {
+      "id": "gn-taloja",
+      "after": "st-taloja",
+      "level": "B1+",
+      "title_uk": "Кілька чи багато: коротке слово в множині",
+      "rule_uk": "Кілька чи багато — партитив множини: hylly → hyllyjä; marja → marjoja (a, e, i в першому складі); juoma → juomia (o, u). Кінцевий -ä зникає: metsä → metsiä. Запозичення: hissi → hissejä. Після числа — партитив однини: kaksi hyllyä.",
+      "items": [
+        {
+          "kind": "choose",
+          "prompt_fi": "Keittiössä on neljä ___.",
+          "options_fi": [
+            "tuoleja",
+            "tuolia",
+            "tuolit"
+          ],
+          "answer_fi": "tuolia",
+          "uk": "На кухні чотири стільці.",
+          "why_uk": "Після числа neljä — партитив однини.",
+          "slips": [
+            {
+              "fi": "tuoleja",
+              "uk": "Це «стільці» без точної кількості, а тут є число."
+            },
+            {
+              "fi": "tuolit",
+              "uk": "Це «ті стільці»: після числа ця форма не стоїть."
+            }
+          ]
+        },
+        {
+          "kind": "choose",
+          "prompt_fi": "Järven rannalla on pieniä ___.",
+          "options_fi": [
+            "mökkejä",
+            "mökkiä",
+            "mökit"
+          ],
+          "answer_fi": "mökkejä",
+          "uk": "На березі озера є невеликі дачні будиночки.",
+          "why_uk": "Pieniä — партитив множини; у mökki i → e.",
+          "slips": [
+            {
+              "fi": "mökkiä",
+              "uk": "Це партитив однини, а pieniä — множина."
+            },
+            {
+              "fi": "mökit",
+              "uk": "Це «ті будиночки», а pieniä вимагає партитива."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Talvella pihallamme käy paljon ___.",
+          "word_fi": "lintu",
+          "answer_fi": "lintuja",
+          "accept_fi": [],
+          "uk": "Узимку до нас у двір прилітає багато птахів.",
+          "why_uk": "Paljon — багато кого: партитив множини; u лишається.",
+          "slips": [
+            {
+              "fi": "lintua",
+              "uk": "Це однина, а птахів багато."
+            },
+            {
+              "fi": "linnut",
+              "uk": "Це «ті птахи»: після paljon потрібен партитив."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Teemme kesällä lyhyitä ___.",
+          "word_fi": "matka",
+          "answer_fi": "matkoja",
+          "accept_fi": [],
+          "uk": "Улітку ми вирушаємо в короткі поїздки.",
+          "why_uk": "Lyhyitä — партитив множини; у першому складі a, тож a → o.",
+          "slips": [
+            {
+              "fi": "matkia",
+              "uk": "Так було б, якби в першому складі стояв o або u."
+            },
+            {
+              "fi": "matkat",
+              "uk": "Це «ті поїздки», а lyhyitä вимагає партитива."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Meillä ei ole enää ___.",
+          "word_fi": "muna",
+          "answer_fi": "munia",
+          "accept_fi": [],
+          "uk": "У нас більше немає яєць.",
+          "why_uk": "Ei ole — партитив, яєць багато — множина; у першому складі u, тож a зникає.",
+          "slips": [
+            {
+              "fi": "munoja",
+              "uk": "Так було б, якби в першому складі стояв a, e або i."
+            },
+            {
+              "fi": "munat",
+              "uk": "Після ei ole називний не стоїть."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Laatikossa on vanhoja ___.",
+          "word_fi": "kynä",
+          "answer_fi": "kyniä",
+          "accept_fi": [],
+          "uk": "У шухляді лежать старі ручки.",
+          "why_uk": "Vanhoja — партитив множини; у двоскладовому слові ä зникає.",
+          "slips": [
+            {
+              "fi": "kynöjä",
+              "uk": "У двоскладових словах на -ä цей голосний не змінюється на інший."
+            },
+            {
+              "fi": "kynät",
+              "uk": "Це «ті ручки», а vanhoja вимагає партитива."
+            }
+          ]
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-31-pravyla",
+        "content_hash": "sha256:9d2d05fe129e0955db22a23d91c421b1638aa0464ba7fb7e88304fc05de93f1b"
+      }
+    },
+    {
+      "id": "gn-ottaa",
+      "after": "col-ottaa",
+      "level": "B1+",
+      "title_uk": "З'ясувати, взяти участь: звороти з одним дієсловом",
+      "rule_uk": "З'ясувати, ризикнути, зв'язатися, взяти участь, прийняти ліки — фінською все це ottaa: ottaisin selvää, ottaisin riskin. Але коли зв'язок із кимось постійний, а не одноразовий, дієслово інше.",
+      "items": [
+        {
+          "kind": "choose",
+          "prompt_fi": "Minä ___ selvää, milloin juna lähtee.",
+          "options_fi": [
+            "pidän",
+            "annan",
+            "otan"
+          ],
+          "answer_fi": "otan",
+          "uk": "Я з'ясую, коли відправляється поїзд.",
+          "why_uk": "Selvää — частина звороту «з'ясувати».",
+          "slips": [
+            {
+              "fi": "pidän",
+              "uk": "Це «тримаю»: зі словом selvää це дієслово не вживають."
+            },
+            {
+              "fi": "annan",
+              "uk": "Це «дам»: зі словом selvää це дієслово не вживають."
+            }
+          ]
+        },
+        {
+          "kind": "choose",
+          "prompt_fi": "Sinuun ___ yhteyttä huomenna.",
+          "options_fi": [
+            "otetaan",
+            "pidetään",
+            "annetaan"
+          ],
+          "answer_fi": "otetaan",
+          "uk": "З тобою зв'яжуться завтра.",
+          "why_uk": "Один раз, завтра: зворот «зв'язатися».",
+          "slips": [
+            {
+              "fi": "pidetään",
+              "uk": "Це про постійний зв'язок, а тут один раз, завтра."
+            },
+            {
+              "fi": "annetaan",
+              "uk": "Це «дають»: зі словом yhteyttä це дієслово не вживають."
+            }
+          ]
+        },
+        {
+          "kind": "choose",
+          "prompt_fi": "Miten ___ yhteyttä ystäviisi Ukrainassa?",
+          "options_fi": [
+            "otat",
+            "pidät",
+            "teet"
+          ],
+          "answer_fi": "pidät",
+          "uk": "Як ти підтримуєш зв'язок із друзями в Україні?",
+          "why_uk": "Зв'язок постійний, його «тримають».",
+          "slips": [
+            {
+              "fi": "otat",
+              "uk": "Це «зв'язуєшся» один раз, а тут мова про постійний зв'язок."
+            },
+            {
+              "fi": "teet",
+              "uk": "Це «робиш»: зі словом yhteyttä це дієслово не вживають."
+            }
+          ]
+        },
+        {
+          "kind": "choose",
+          "prompt_fi": "Emme ___ riskiä, vaan varasimme paikat heti.",
+          "options_fi": [
+            "tehneet",
+            "ottaneet",
+            "antaneet"
+          ],
+          "answer_fi": "ottaneet",
+          "uk": "Ми не стали ризикувати, а одразу забронювали місця.",
+          "why_uk": "Riski — «ризик», його «беруть».",
+          "slips": [
+            {
+              "fi": "tehneet",
+              "uk": "Це «робили»: ризик фінською не «роблять»."
+            },
+            {
+              "fi": "antaneet",
+              "uk": "Це «давали»: з riski це дієслово не вживають."
+            }
+          ]
+        },
+        {
+          "kind": "choose",
+          "prompt_fi": "Oletko jo ___ lääkkeen?",
+          "options_fi": [
+            "ottanut",
+            "tehnyt",
+            "pitänyt"
+          ],
+          "answer_fi": "ottanut",
+          "uk": "Ти вже прийняв (прийняла) ліки?",
+          "why_uk": "Lääke — «ліки», їх «беруть».",
+          "slips": [
+            {
+              "fi": "tehnyt",
+              "uk": "Це «зробив (зробила)», тобто виготовив (виготовила) ліки."
+            },
+            {
+              "fi": "pitänyt",
+              "uk": "Це «тримав (тримала)», а тут — «прийняти»."
+            }
+          ]
+        },
+        {
+          "kind": "choose",
+          "prompt_fi": "Yli sata ihmistä ___ osaa kilpailuun.",
+          "options_fi": [
+            "teki",
+            "antoi",
+            "otti"
+          ],
+          "answer_fi": "otti",
+          "uk": "Понад сто людей узяли участь у змаганні.",
+          "why_uk": "Osaa + kilpailuun (куди) — «взяти участь».",
+          "slips": [
+            {
+              "fi": "teki",
+              "uk": "Це «зробило»: зі словом osaa це дієслово не вживають."
+            },
+            {
+              "fi": "antoi",
+              "uk": "Це «дало»: зі словом osaa це дієслово не вживають."
+            }
+          ]
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-31-pravyla",
+        "content_hash": "sha256:2c5eefb79f6c4f33b3c160cd6d2a56a29a80ab8bce177cf183640419628e8b7c"
+      }
+    },
+    {
+      "id": "gn-jossa",
+      "after": "li-jossa",
+      "level": "B1+",
+      "title_uk": "Питання до дієслова вибирає форму joka",
+      "rule_uk": "Форму слова joka вибирає його дієслово, а не український прийменник. У множині так само: pidän heistä → joista, tutustun heihin → joihin, istumme tuoleilla → joilla, kirjoitan heille → joille, saan heiltä → joilta.",
+      "items": [
+        {
+          "kind": "choose",
+          "prompt_fi": "Hotelli, ___ yövyimme, oli meren rannalla.",
+          "options_fi": [
+            "johon",
+            "jossa",
+            "josta"
+          ],
+          "answer_fi": "jossa",
+          "uk": "Готель, у якому ми ночували, був біля моря.",
+          "why_uk": "Yöpyä missä? Hotellissa → jossa.",
+          "slips": [
+            {
+              "fi": "johon",
+              "uk": "Це «в який», куди. А ночують десь: missä?"
+            },
+            {
+              "fi": "josta",
+              "uk": "Це «з якого», звідки. А ночують десь: missä?"
+            }
+          ]
+        },
+        {
+          "kind": "choose",
+          "prompt_fi": "Penkki, ___ istut, on juuri maalattu.",
+          "options_fi": [
+            "jolla",
+            "jolle",
+            "jolta"
+          ],
+          "answer_fi": "jolla",
+          "uk": "Лавка, на якій ти сидиш, щойно пофарбована.",
+          "why_uk": "Istua millä? Penkillä → jolla.",
+          "slips": [
+            {
+              "fi": "jolle",
+              "uk": "Це «на яку», куди. А ти вже сидиш: де?"
+            },
+            {
+              "fi": "jolta",
+              "uk": "Це «з якої», звідки. А ти сидиш: де?"
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Kirja, ___ puhuimme, löytyi kirjastosta.",
+          "word_fi": "joka",
+          "answer_fi": "josta",
+          "accept_fi": [],
+          "uk": "Книжка, про яку ми говорили, знайшлася в бібліотеці.",
+          "why_uk": "Puhua mistä? Siitä → josta.",
+          "slips": [
+            {
+              "fi": "jota",
+              "uk": "Це партитив, а puhua «про що» питає mistä."
+            },
+            {
+              "fi": "jossa",
+              "uk": "Це «в якій», де. А puhua «про що» питає mistä."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Ystävä, ___ luotan eniten, asuu kaukana.",
+          "word_fi": "joka",
+          "answer_fi": "johon",
+          "accept_fi": [],
+          "uk": "Друг, якому я найбільше довіряю, живе далеко.",
+          "why_uk": "Luottaa mihin, kehen? Häneen → johon.",
+          "slips": [
+            {
+              "fi": "jolle",
+              "uk": "Українською «якому», але luottaa питає kehen, а не kenelle."
+            },
+            {
+              "fi": "jota",
+              "uk": "Це партитив, а luottaa питає mihin, kehen."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Mies, ___ ostin pyörän, asuu naapurissa.",
+          "word_fi": "joka",
+          "answer_fi": "jolta",
+          "accept_fi": [],
+          "uk": "Чоловік, у якого я купив (купила) велосипед, живе по сусідству.",
+          "why_uk": "Ostaa keneltä? Häneltä → jolta.",
+          "slips": [
+            {
+              "fi": "jolla",
+              "uk": "Українською «у якого», але ostaa питає keneltä, від кого."
+            },
+            {
+              "fi": "jolle",
+              "uk": "Це «якому»: тоді велосипед куплено для нього."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Lapsi, ___ luin sadun, nukahti heti.",
+          "word_fi": "joka",
+          "answer_fi": "jolle",
+          "accept_fi": [],
+          "uk": "Дитина, якій я прочитав (прочитала) казку, одразу заснула.",
+          "why_uk": "Lukea kenelle? Hänelle → jolle.",
+          "slips": [
+            {
+              "fi": "jolla",
+              "uk": "Це «в якої», а читають комусь: kenelle?"
+            },
+            {
+              "fi": "jota",
+              "uk": "Це партитив, а lukea «кому» питає kenelle."
+            }
+          ]
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-31-pravyla",
+        "content_hash": "sha256:fc48598a500f90eae59f6e1f6acbd7db813c9f3bf6b4c6428ef1b4decad5ffd0"
+      }
+    },
+    {
+      "id": "gn-tapana",
+      "after": "ge-tapana",
+      "level": "B2.1",
+      "title_uk": "Роблять усі, не лише я: пасив",
+      "rule_uk": "Так заведено — пасив: myyn → myydään, en osta → ei osteta. Хто саме, не сказано, предмет стоїть без -n: talo myydään. Якщо в реченні мова про себе (minä), лишається особова форма: myyn talon.",
+      "items": [
+        {
+          "kind": "choose",
+          "prompt_fi": "Ennen ruokaa ___ kädet.",
+          "options_fi": [
+            "pesevät",
+            "pesen",
+            "pestään"
+          ],
+          "answer_fi": "pestään",
+          "uk": "Перед їжею миють руки.",
+          "why_uk": "Так заведено в усіх: пасив.",
+          "slips": [
+            {
+              "fi": "pesevät",
+              "uk": "Це «вони миють», конкретні люди, а тут загальне правило."
+            },
+            {
+              "fi": "pesen",
+              "uk": "Це «я мию», а тут правило для всіх."
+            }
+          ]
+        },
+        {
+          "kind": "choose",
+          "prompt_fi": "Yleensä kahvi juodaan mustana, mutta minä ___ siihen maitoa.",
+          "options_fi": [
+            "laitetaan",
+            "laitan",
+            "laittaa"
+          ],
+          "answer_fi": "laitan",
+          "uk": "Зазвичай каву п'ють чорною, а я додаю молоко.",
+          "why_uk": "У другій частині є minä: мова вже про себе.",
+          "slips": [
+            {
+              "fi": "laitetaan",
+              "uk": "Це «додають» узагалі, а в цій частині є minä."
+            },
+            {
+              "fi": "laittaa",
+              "uk": "Це «він або вона додає», а тут minä."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Jouluna ___ pipareita.",
+          "word_fi": "leipoa",
+          "answer_fi": "leivotaan",
+          "accept_fi": [],
+          "uk": "На Різдво печуть імбирне печиво.",
+          "why_uk": "Так заведено на Різдво: пасив, p → v.",
+          "slips": [
+            {
+              "fi": "leipovat",
+              "uk": "Це «вони печуть», конкретні люди, а тут звичай."
+            },
+            {
+              "fi": "leivon",
+              "uk": "Це «я печу», а тут звичай для всіх."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Sisällä ei ___ kenkiä.",
+          "word_fi": "käyttää",
+          "answer_fi": "käytetä",
+          "accept_fi": [],
+          "uk": "У приміщенні взуття не носять.",
+          "why_uk": "Після ei — пасив без кінцівки -än: так заведено.",
+          "slips": [
+            {
+              "fi": "käytä",
+              "uk": "Так було б про одну людину, а тут звичай."
+            },
+            {
+              "fi": "käytetään",
+              "uk": "Це стверджувальна форма, а перед нею вже є ei."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Syksyllä ___ sieniä metsästä.",
+          "word_fi": "kerätä",
+          "answer_fi": "kerätään",
+          "accept_fi": [],
+          "uk": "Восени в лісі збирають гриби.",
+          "why_uk": "Так роблять восени взагалі: пасив.",
+          "slips": [
+            {
+              "fi": "kerään",
+              "uk": "Це «я збираю», а тут мова про всіх."
+            },
+            {
+              "fi": "keräävät",
+              "uk": "Це «вони збирають», конкретні люди, а тут звичай."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Lapsille ___ illalla satu.",
+          "word_fi": "lukea",
+          "answer_fi": "luetaan",
+          "accept_fi": [],
+          "uk": "Дітям увечері читають казку.",
+          "why_uk": "Satu стоїть без -n, і хто читає, не сказано: пасив.",
+          "slips": [
+            {
+              "fi": "luen",
+              "uk": "Це «я читаю», і тоді було б sadun."
+            },
+            {
+              "fi": "lukevat",
+              "uk": "Це «вони читають», і тоді було б sadun."
+            }
+          ]
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-31-pravyla",
+        "content_hash": "sha256:d5c5fe7a7d9ad4ee16b8c20df0b4a5aaa48ea81c36553896ae3c22de3298a881"
+      }
+    },
+    {
+      "id": "gn-toinen-puoli",
+      "after": "lp-toinen-puoli",
+      "level": "B2.1",
+      "title_uk": "Так, але…: слово між двома думками",
+      "rule_uk": "Слово на стику показує, куди йде думка: згадати мінус (tosin — щоправда), сказати всупереч (kuitenkin — проте), назвати наслідок (joten — отже) чи підсумувати (lopuksi — наприкінці). Спитай себе: друга думка сперечається з першою чи випливає з неї?",
+      "items": [
+        {
+          "kind": "choose",
+          "prompt_fi": "Kaupungissa on paljon tekemistä. ___ siellä on myös melua.",
+          "options_fi": [
+            "Siksi",
+            "Toisaalta",
+            "Esimerkiksi"
+          ],
+          "answer_fi": "Toisaalta",
+          "uk": "У місті є чим зайнятися. З іншого боку, там і шумно.",
+          "why_uk": "Спершу плюс, потім мінус: інший бік.",
+          "slips": [
+            {
+              "fi": "Siksi",
+              "uk": "Це «тому», а шум не є наслідком розваг."
+            },
+            {
+              "fi": "Esimerkiksi",
+              "uk": "Це «наприклад», а шум — не приклад розваг, а мінус."
+            }
+          ]
+        },
+        {
+          "kind": "choose",
+          "prompt_fi": "___ matka on pitkä, lähden mielelläni mukaan.",
+          "options_fi": [
+            "Koska",
+            "Jos",
+            "Vaikka"
+          ],
+          "answer_fi": "Vaikka",
+          "uk": "Хоча дорога довга, я охоче поїду з вами.",
+          "why_uk": "Довга дорога — мінус, але рішення всупереч йому.",
+          "slips": [
+            {
+              "fi": "Koska",
+              "uk": "Це «бо»: вийшло б, що їдеш саме через довгу дорогу."
+            },
+            {
+              "fi": "Jos",
+              "uk": "Це «якщо», а дорога справді довга."
+            }
+          ]
+        },
+        {
+          "kind": "choose",
+          "prompt_fi": "Satoi koko päivän, mutta retki oli ___ mukava.",
+          "options_fi": [
+            "silti",
+            "siksi",
+            "esimerkiksi"
+          ],
+          "answer_fi": "silti",
+          "uk": "Цілий день ішов дощ, але прогулянка все одно була приємна.",
+          "why_uk": "Приємно всупереч дощу.",
+          "slips": [
+            {
+              "fi": "siksi",
+              "uk": "Це «тому»: вийшло б, що було приємно через дощ."
+            },
+            {
+              "fi": "esimerkiksi",
+              "uk": "Це «наприклад», а тут не приклад, а «всупереч»."
+            }
+          ]
+        },
+        {
+          "kind": "choose",
+          "prompt_fi": "Asunto on pieni ja kallis. ___ emme osta sitä.",
+          "options_fi": [
+            "Silti",
+            "Siksi",
+            "Toisaalta"
+          ],
+          "answer_fi": "Siksi",
+          "uk": "Квартира мала й дорога. Тому ми її не купимо.",
+          "why_uk": "Друга думка випливає з першої: це наслідок.",
+          "slips": [
+            {
+              "fi": "Silti",
+              "uk": "Це «все одно», а тут рішення не всупереч, а через ці мінуси."
+            },
+            {
+              "fi": "Toisaalta",
+              "uk": "Це «з іншого боку», а тут не інший бік, а висновок."
+            }
+          ]
+        },
+        {
+          "kind": "choose",
+          "prompt_fi": "___ voi sanoa, että muutto kannatti.",
+          "options_fi": [
+            "Toisaalta",
+            "Esimerkiksi",
+            "Yhteenvetona"
+          ],
+          "answer_fi": "Yhteenvetona",
+          "uk": "Підсумовуючи, можна сказати, що переїхати було варто.",
+          "why_uk": "Це підсумок усього сказаного.",
+          "slips": [
+            {
+              "fi": "Toisaalta",
+              "uk": "Це «з іншого боку», а тут підсумок."
+            },
+            {
+              "fi": "Esimerkiksi",
+              "uk": "Це «наприклад», а тут підсумок, а не приклад."
+            }
+          ]
+        },
+        {
+          "kind": "choose",
+          "prompt_fi": "___ kallista, mutta laatu on hyvä.",
+          "options_fi": [
+            "Onko se",
+            "Onhan se",
+            "Olipa se"
+          ],
+          "answer_fi": "Onhan se",
+          "uk": "Дорого, звісно, але якість добра.",
+          "why_uk": "Спершу визнають мінус («звісно»), далі кажуть своє: mutta.",
+          "slips": [
+            {
+              "fi": "Onko se",
+              "uk": "Це запитання «чи це дорого?», а тут людина погоджується."
+            },
+            {
+              "fi": "Olipa se",
+              "uk": "Це вигук про минуле: «ну й дорого було!»."
+            }
+          ]
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-31-pravyla",
+        "content_hash": "sha256:05ebd8b0807f44201c8e6ebf83a2177067f9bb58f200a8fb84e4ae779ae9b7e9"
+      }
+    },
+    {
+      "id": "gn-voi",
+      "after": "ge-voi",
+      "level": "B2.1",
+      "title_uk": "Можна, видно, встигнеш: дієслово без особи",
+      "rule_uk": "Про будь-кого — третя особа, і слова hän немає: tuntee, että on kevät. Українською це «можна», «видно», «не знайдеш». Предмет може мати -n: talon myy nopeasti. Після ei — без закінчення: ei tunne. Про себе — форма на -n.",
+      "items": [
+        {
+          "kind": "choose",
+          "prompt_fi": "Pihalla ___ grillata iltakymmeneen asti.",
+          "options_fi": [
+            "saan",
+            "saavat",
+            "saa"
+          ],
+          "answer_fi": "saa",
+          "uk": "У дворі дозволено смажити на грилі до десятої вечора.",
+          "why_uk": "Дозвіл для всіх: третя особа без hän.",
+          "slips": [
+            {
+              "fi": "saan",
+              "uk": "Це «мені дозволено», а правило для всіх."
+            },
+            {
+              "fi": "saavat",
+              "uk": "Це «їм дозволено», конкретним людям."
+            }
+          ]
+        },
+        {
+          "kind": "choose",
+          "prompt_fi": "Minulla on vapaapäivä, joten ___ nukkua pitkään.",
+          "options_fi": [
+            "voi",
+            "voin",
+            "voivat"
+          ],
+          "answer_fi": "voin",
+          "uk": "У мене вихідний, тож я можу довго спати.",
+          "why_uk": "Minulla on — мова про себе.",
+          "slips": [
+            {
+              "fi": "voi",
+              "uk": "Це «можна» будь-кому, а вихідний саме в тебе."
+            },
+            {
+              "fi": "voivat",
+              "uk": "Це «вони можуть», а тут ідеться про себе."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Lipun ___ ostaa myös kuljettajalta.",
+          "word_fi": "voida",
+          "answer_fi": "voi",
+          "accept_fi": [
+            "voit"
+          ],
+          "uk": "Квиток можна купити й у водія.",
+          "why_uk": "Можна будь-кому: третя особа; lipun має -n, тож це не пасив.",
+          "slips": [
+            {
+              "fi": "voin",
+              "uk": "Це «я можу», а тут може кожен."
+            },
+            {
+              "fi": "voidaan",
+              "uk": "Це пасив: з ним предмет був би без -n, lippu."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Tornista ___ koko kaupungin.",
+          "word_fi": "nähdä",
+          "answer_fi": "näkee",
+          "accept_fi": [
+            "näet"
+          ],
+          "uk": "З вежі видно все місто.",
+          "why_uk": "Видно будь-кому: третя особа; kaupungin має -n.",
+          "slips": [
+            {
+              "fi": "näen",
+              "uk": "Це «я бачу», а тут побачить кожен."
+            },
+            {
+              "fi": "nähdään",
+              "uk": "Це пасив: з ним було б kaupunki, без -n."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Bussilla ___ lentokentälle, jos lähtee kello kuusi.",
+          "word_fi": "ehtiä",
+          "answer_fi": "ehtii",
+          "accept_fi": [],
+          "uk": "Автобусом встигнеш в аеропорт, якщо виїхати о шостій.",
+          "why_uk": "Lähtee — про будь-кого, тож і друге дієслово в третій особі.",
+          "slips": [
+            {
+              "fi": "ehdin",
+              "uk": "Це «я встигну», а lähtee — про будь-кого."
+            },
+            {
+              "fi": "ehdit",
+              "uk": "Українською «встигнеш», але далі lähtee, а не lähdet: мова про будь-кого."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Täältä ei ___ parkkipaikkaa, vaikka etsisi tunnin.",
+          "word_fi": "löytää",
+          "answer_fi": "löydä",
+          "accept_fi": [],
+          "uk": "Тут не знайдеш місця для паркування, хоч цілу годину шукай.",
+          "why_uk": "Після ei — без закінчення, t → d; etsisi теж про будь-кого.",
+          "slips": [
+            {
+              "fi": "löytää",
+              "uk": "Після ei особового закінчення немає."
+            },
+            {
+              "fi": "löydän",
+              "uk": "Це форма «я», а перед нею стоїть ei, не en."
+            }
+          ]
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-31-pravyla",
+        "content_hash": "sha256:9c4ba0c4b8895787ac6c034236b728cfa4aa06604e5b8bff606fb0c9450278c5"
+      }
+    },
+    {
+      "id": "gn-ehdotus",
+      "after": "ge-ehdotus",
+      "level": "B2.1",
+      "title_uk": "Пропоную м'яко: форма на -isi",
+      "rule_uk": "Пропозиція без «я» і без тиску — умовний спосіб у третій особі: täytyisi (треба було б). Предмет має -n: penkin maalaisi. З пасивом, pitäisi й kannattaisi він без -n: penkki maalattaisiin. Якщо пропонуєш щось від себе (minä), додай -n: maalaisin.",
+      "items": [
+        {
+          "kind": "choose",
+          "prompt_fi": "Pihalle ___ istuttaa pari puuta.",
+          "options_fi": [
+            "voin",
+            "voisi",
+            "voisin"
+          ],
+          "answer_fi": "voisi",
+          "uk": "На подвір'ї можна було б посадити кілька дерев.",
+          "why_uk": "«Можна було б», і хто саме, не сказано.",
+          "slips": [
+            {
+              "fi": "voin",
+              "uk": "Це «я можу»: і про себе, і без «б»."
+            },
+            {
+              "fi": "voisin",
+              "uk": "Це «я міг (могла) би», а пропозиція для всіх."
+            }
+          ]
+        },
+        {
+          "kind": "choose",
+          "prompt_fi": "Vanha matto ___ vaihtaa uuteen.",
+          "options_fi": [
+            "voisi",
+            "voisin",
+            "voitaisiin"
+          ],
+          "answer_fi": "voitaisiin",
+          "uk": "Старий килим можна було б замінити новим.",
+          "why_uk": "Vanha matto стоїть без -n: потрібен пасив.",
+          "slips": [
+            {
+              "fi": "voisi",
+              "uk": "Зміст той самий, але предмет тоді був би з -n: vanhan maton."
+            },
+            {
+              "fi": "voisin",
+              "uk": "Це «я міг (могла) би», і предмет тоді був би з -n."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Tästä asiasta ___ puhua yhdessä.",
+          "word_fi": "pitää",
+          "answer_fi": "pitäisi",
+          "accept_fi": [],
+          "uk": "Про цю справу слід було б поговорити разом.",
+          "why_uk": "«Слід було б» — м'яка порада всім: -isi.",
+          "slips": [
+            {
+              "fi": "pitää",
+              "uk": "Це тверде «треба», без «б»."
+            },
+            {
+              "fi": "pitäisin",
+              "uk": "Тут не потрібна форма «я»: порада для всіх."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Keittiöstä ___ valoisamman, jos seinät maalaisi valkoisiksi.",
+          "word_fi": "saada",
+          "answer_fi": "saisi",
+          "accept_fi": [],
+          "uk": "Кухню можна було б зробити світлішою, якщо пофарбувати стіни в біле.",
+          "why_uk": "Поруч maalaisi: обидва дієслова в умовному способі й без особи.",
+          "slips": [
+            {
+              "fi": "saa",
+              "uk": "Це «можна зробити», без «б», а поруч стоїть maalaisi."
+            },
+            {
+              "fi": "saisin",
+              "uk": "Це «я зробив (зробила) б», а maalaisi — про будь-кого."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Kokous ___ aloittaa vähän aikaisemmin.",
+          "word_fi": "kannattaa",
+          "answer_fi": "kannattaisi",
+          "accept_fi": [],
+          "uk": "Збори варто було б починати трохи раніше.",
+          "why_uk": "«Варто було б» — порада м'яка: -isi.",
+          "slips": [
+            {
+              "fi": "kannattaa",
+              "uk": "Це «варто», без «б»: порада звучить твердіше."
+            },
+            {
+              "fi": "kannattaisin",
+              "uk": "Це «я підтримав (підтримала) б»: зовсім інший зміст."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Minä ___ tuoda kaikille kahvia, jos se sopii.",
+          "word_fi": "voida",
+          "answer_fi": "voisin",
+          "accept_fi": [],
+          "uk": "Я міг би (могла б) принести всім кави, якщо ви не проти.",
+          "why_uk": "Є minä: пропозиція від себе, але м'яка.",
+          "slips": [
+            {
+              "fi": "voisi",
+              "uk": "Це «можна було б» без особи, а в реченні є minä."
+            },
+            {
+              "fi": "voin",
+              "uk": "Це «можу», без «б»."
+            }
+          ]
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-31-pravyla",
+        "content_hash": "sha256:a6118047ba3eaacfa15a5242d8f860247c1d6271e55018f47d16ae2c34643980"
+      }
+    },
+    {
+      "id": "gn-kun",
+      "after": "ge-kun",
+      "level": "B2.1",
+      "title_uk": "Без «я» і без hän: коли мова про будь-кого",
+      "rule_uk": "Про будь-кого — обидва дієслова в третій особі без hän: Kun matkustaa paljon, väsyy. Подивися на друге дієслово: якщо воно на -n (väsyn), то й перше про «я»: matkustan. Після ei закінчення немає: ei matkusta.",
+      "items": [
+        {
+          "kind": "choose",
+          "prompt_fi": "Kun ___ liian nopeasti, vatsa tulee kipeäksi.",
+          "options_fi": [
+            "syövät",
+            "syö",
+            "syön"
+          ],
+          "answer_fi": "syö",
+          "uk": "Коли людина їсть надто швидко, болить живіт.",
+          "why_uk": "Мова про будь-кого: третя особа без hän.",
+          "slips": [
+            {
+              "fi": "syövät",
+              "uk": "Це «вони їдять», конкретні люди."
+            },
+            {
+              "fi": "syön",
+              "uk": "Це «я їм», а тут мова про будь-кого."
+            }
+          ]
+        },
+        {
+          "kind": "choose",
+          "prompt_fi": "Kun ___ aikaisin, ehdin lukea uutiset ennen töitä.",
+          "options_fi": [
+            "herään",
+            "herää",
+            "heräävät"
+          ],
+          "answer_fi": "herään",
+          "uk": "Коли я рано прокидаюся, встигаю почитати новини перед роботою.",
+          "why_uk": "Ehdin — «я встигаю», тож і перше дієслово про «я».",
+          "slips": [
+            {
+              "fi": "herää",
+              "uk": "Це про будь-кого, а друге дієслово ehdin — про «я»."
+            },
+            {
+              "fi": "heräävät",
+              "uk": "Це «вони прокидаються», а ehdin — про «я»."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Jos ei ___ ohjetta, voi tehdä virheen.",
+          "word_fi": "lukea",
+          "answer_fi": "lue",
+          "accept_fi": [],
+          "uk": "Якщо не прочитати інструкцію, можна помилитися.",
+          "why_uk": "Мова про будь-кого; після ei — основа без закінчення, k зникає.",
+          "slips": [
+            {
+              "fi": "lukee",
+              "uk": "Після ei особового закінчення немає."
+            },
+            {
+              "fi": "luen",
+              "uk": "Це форма «я», а перед нею стоїть ei, не en."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Kun ___ lenkillä, nukkuu paremmin.",
+          "word_fi": "käydä",
+          "answer_fi": "käy",
+          "accept_fi": [],
+          "uk": "Коли людина бігає, вона краще спить.",
+          "why_uk": "Nukkuu — третя особа без hän, тож і перше дієслово таке саме.",
+          "slips": [
+            {
+              "fi": "käyn",
+              "uk": "Це «я», а nukkuu — про будь-кого."
+            },
+            {
+              "fi": "käydään",
+              "uk": "Це пасив, а друге дієслово nukkuu — у третій особі."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Jos unohtaa avaimet, ___ odottamaan ulkona.",
+          "word_fi": "joutua",
+          "answer_fi": "joutuu",
+          "accept_fi": [],
+          "uk": "Якщо забути ключі, доводиться чекати надворі.",
+          "why_uk": "Unohtaa — про будь-кого, тож і друге дієслово в третій особі.",
+          "slips": [
+            {
+              "fi": "joudun",
+              "uk": "Це «мені доводиться», а unohtaa — про будь-кого."
+            },
+            {
+              "fi": "joutuvat",
+              "uk": "Це «їм доводиться», а unohtaa стоїть в однині."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Kun ___ vanhan ystävän, ei muista katsoa kelloa.",
+          "word_fi": "tavata",
+          "answer_fi": "tapaa",
+          "accept_fi": [],
+          "uk": "Коли зустрічаєш давнього друга, забуваєш дивитися на годинник.",
+          "why_uk": "Далі ei muista — про будь-кого, без hän; тож і тут третя особа, v → p.",
+          "slips": [
+            {
+              "fi": "tapaat",
+              "uk": "Українською «зустрічаєш», але далі ei muista, а не et muista: мова про будь-кого."
+            },
+            {
+              "fi": "tavaa",
+              "uk": "Особа правильна, але приголосний лишився як у словниковій формі."
+            }
+          ]
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-31-pravyla",
+        "content_hash": "sha256:0d339da47ccdf2a651201a8206528385ca2b8ca425ef01b76641383daa081157"
+      }
+    },
+    {
+      "id": "gn-ge-pitaa",
+      "after": "ge-pitaa",
+      "level": "B2.1",
+      "title_uk": "Порада всім: без minun, завжди третя особа",
+      "rule_uk": "Порада для всіх: minun немає, дієслово стоїть у третій особі однини, навіть коли речей багато: Astiat pitää pestä. Після ei — форма без закінчення. Розрізняй: «не обов'язково» — tarvita, «не можна» — saada, «не слід» — pitää.",
+      "items": [
+        {
+          "kind": "choose",
+          "prompt_fi": "Talvella ___ pukeutua lämpimästi.",
+          "options_fi": [
+            "kannatan",
+            "kannattavat",
+            "kannattaa"
+          ],
+          "answer_fi": "kannattaa",
+          "uk": "Узимку варто тепло вдягатися.",
+          "why_uk": "Порада всім: третя особа однини.",
+          "slips": [
+            {
+              "fi": "kannatan",
+              "uk": "Це «я підтримую»: інша особа й інший зміст."
+            },
+            {
+              "fi": "kannattavat",
+              "uk": "Це множина, а порада завжди в однині."
+            }
+          ]
+        },
+        {
+          "kind": "choose",
+          "prompt_fi": "Koiraa ___ jättää kuumaan autoon.",
+          "options_fi": [
+            "ei tarvitse",
+            "ei saa",
+            "en saa"
+          ],
+          "answer_fi": "ei saa",
+          "uk": "Собаку не можна залишати в гарячій машині.",
+          "why_uk": "Це заборона для всіх.",
+          "slips": [
+            {
+              "fi": "ei tarvitse",
+              "uk": "Це «не обов'язково», а тут заборона."
+            },
+            {
+              "fi": "en saa",
+              "uk": "Це «мені не можна», а заборона для всіх."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Autoa ei ___ ottaa mukaan, koska keskustassa on vaikea pysäköidä.",
+          "word_fi": "kannattaa",
+          "answer_fi": "kannata",
+          "accept_fi": [],
+          "uk": "Машину брати не варто, бо в центрі важко припаркуватися.",
+          "why_uk": "Після ei — форма без закінчення: порада для всіх.",
+          "slips": [
+            {
+              "fi": "kannattaa",
+              "uk": "Після ei особового закінчення немає."
+            },
+            {
+              "fi": "kannatan",
+              "uk": "Це форма «я», а перед нею стоїть ei, не en."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Nämä lääkkeet ___ ottaa ruuan kanssa.",
+          "word_fi": "täytyä",
+          "answer_fi": "täytyy",
+          "accept_fi": [],
+          "uk": "Ці ліки треба приймати під час їжі.",
+          "why_uk": "Дієслово стоїть в однині, хоч ліків кілька.",
+          "slips": [
+            {
+              "fi": "täytyvät",
+              "uk": "Дієслово не змінюється за предметом, навіть коли той у множині."
+            },
+            {
+              "fi": "täytyn",
+              "uk": "Це дієслово не має форми «я»: воно завжди в третій особі."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Kutsuun ei ___ vastata heti.",
+          "word_fi": "tarvita",
+          "answer_fi": "tarvitse",
+          "accept_fi": [],
+          "uk": "На запрошення не обов'язково відповідати одразу.",
+          "why_uk": "«Не обов'язково» для всіх: ei + форма без закінчення.",
+          "slips": [
+            {
+              "fi": "tarvitsee",
+              "uk": "Після ei особового закінчення немає."
+            },
+            {
+              "fi": "tarvitsen",
+              "uk": "Це форма «я», а перед нею стоїть ei, не en."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Toisten viestejä ei ___ lukea.",
+          "word_fi": "pitää",
+          "answer_fi": "pidä",
+          "accept_fi": [
+            "pitäisi"
+          ],
+          "uk": "Чужих повідомлень читати не слід.",
+          "why_uk": "«Не слід» для всіх: ei + форма без закінчення, t → d.",
+          "slips": [
+            {
+              "fi": "pitää",
+              "uk": "Після ei особового закінчення немає."
+            },
+            {
+              "fi": "pidän",
+              "uk": "Це форма «я», а перед нею стоїть ei, не en."
+            }
+          ]
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-31-pravyla",
+        "content_hash": "sha256:9cad4c11f8fafe23c168483f347fcae012eee21f28e44d346a3fcc91379065d0"
+      }
+    },
+    {
+      "id": "gn-moni",
+      "after": "ge-moni",
+      "level": "B2.1",
+      "title_uk": "Moni чи monet: однина чи множина далі?",
+      "rule_uk": "Однина: moni matkustaa, osa matkustaa. Множина: monet matkustavat, jotkut matkustavat; так само й інші слова на -t про багатьох. «Не всі»: kaikki eivät matkusta — множину вже показує eivät, а дієслово без закінчення.",
+      "items": [
+        {
+          "kind": "choose",
+          "prompt_fi": "Moni ___ kesällä mökillä.",
+          "options_fi": [
+            "käyvät",
+            "käy",
+            "käyn"
+          ],
+          "answer_fi": "käy",
+          "uk": "Багато хто їздить улітку на дачу.",
+          "why_uk": "Moni — однина, хоч людей багато.",
+          "slips": [
+            {
+              "fi": "käyvät",
+              "uk": "Це множина: так було б із monet."
+            },
+            {
+              "fi": "käyn",
+              "uk": "Це «я їжджу», а тут мова про багатьох."
+            }
+          ]
+        },
+        {
+          "kind": "choose",
+          "prompt_fi": "___ suomalaiset puhuvat hyvin englantia.",
+          "options_fi": [
+            "Moni",
+            "Osa",
+            "Useimmat"
+          ],
+          "answer_fi": "Useimmat",
+          "uk": "Більшість фінів добре розмовляє англійською.",
+          "why_uk": "Suomalaiset puhuvat — множина, і мова про більшість.",
+          "slips": [
+            {
+              "fi": "Moni",
+              "uk": "Після нього все стоїть в однині: suomalainen puhuu."
+            },
+            {
+              "fi": "Osa",
+              "uk": "Це «частина», і далі було б suomalaisista."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Monet ___ töihin bussilla.",
+          "word_fi": "mennä",
+          "answer_fi": "menevät",
+          "accept_fi": [],
+          "uk": "Багато хто їздить на роботу автобусом.",
+          "why_uk": "Monet — множина.",
+          "slips": [
+            {
+              "fi": "menee",
+              "uk": "Це однина: так було б із moni."
+            },
+            {
+              "fi": "menen",
+              "uk": "Це «я їжджу», а тут мова про багатьох."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Suurin osa henkilökunnasta ___ lounaan töissä.",
+          "word_fi": "syödä",
+          "answer_fi": "syö",
+          "accept_fi": [],
+          "uk": "Більшість персоналу обідає на роботі.",
+          "why_uk": "Osa й henkilökunta — слова в однині, хоч людей багато.",
+          "slips": [
+            {
+              "fi": "syövät",
+              "uk": "Це множина, а osa й henkilökunta — слова в однині."
+            },
+            {
+              "fi": "syön",
+              "uk": "Це «я їм», а тут мова про більшість персоналу."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Kaikki eivät ___ kahvia.",
+          "word_fi": "juoda",
+          "answer_fi": "juo",
+          "accept_fi": [],
+          "uk": "Не всі п'ють каву.",
+          "why_uk": "Множину вже показує eivät, далі — основа без закінчення.",
+          "slips": [
+            {
+              "fi": "juovat",
+              "uk": "Закінчення множини вже є в eivät, удруге воно не потрібне."
+            },
+            {
+              "fi": "juoda",
+              "uk": "Це словникова форма, після eivät вона не стоїть."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Jotkut ___ musiikkia myös töissä.",
+          "word_fi": "kuunnella",
+          "answer_fi": "kuuntelevat",
+          "accept_fi": [],
+          "uk": "Дехто слухає музику й на роботі.",
+          "why_uk": "Jotkut — множина; nn → nt.",
+          "slips": [
+            {
+              "fi": "kuuntelee",
+              "uk": "Це однина, а jotkut — множина."
+            },
+            {
+              "fi": "kuunnelevat",
+              "uk": "Число правильне, але приголосні лишилися як у словниковій формі."
+            }
+          ]
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-31-pravyla",
+        "content_hash": "sha256:b68e233f3fd6dd7084d221bc3e689259002da7cb72f497851e7dfb557f0e4b56"
+      }
+    },
+    {
+      "id": "gn-ennen",
+      "after": "ge-ennen",
+      "level": "B2.1",
+      "title_uk": "Як жили раніше: пасив у минулому",
+      "rule_uk": "Як було заведено раніше — пасив на -ttiin / -tiin: talo myytiin. Заперечення: ei myyty. Предмет без -n. Коли мова про теперішнє (nykyään), стоїть пасив теперішнього часу: talo myydään.",
+      "items": [
+        {
+          "kind": "choose",
+          "prompt_fi": "Ennen maito ___ suoraan maatilalta.",
+          "options_fi": [
+            "hain",
+            "haetaan",
+            "haettiin"
+          ],
+          "answer_fi": "haettiin",
+          "uk": "Раніше молоко брали просто на фермі.",
+          "why_uk": "Ennen — минуле; maito без -n, хто брав, не сказано: пасив.",
+          "slips": [
+            {
+              "fi": "hain",
+              "uk": "Це «я брав (брала)», і тоді було б maidon."
+            },
+            {
+              "fi": "haetaan",
+              "uk": "Це теперішнє «беруть», а ennen — минуле."
+            }
+          ]
+        },
+        {
+          "kind": "choose",
+          "prompt_fi": "Ennen ostettiin sanomalehti, mutta nykyään uutiset ___ puhelimesta.",
+          "options_fi": [
+            "luettiin",
+            "luetaan",
+            "luen"
+          ],
+          "answer_fi": "luetaan",
+          "uk": "Раніше купували газету, а тепер новини читають у телефоні.",
+          "why_uk": "Nykyään — тепер: пасив теперішнього часу.",
+          "slips": [
+            {
+              "fi": "luettiin",
+              "uk": "Це «читали», а nykyään — про теперішнє."
+            },
+            {
+              "fi": "luen",
+              "uk": "Це «я читаю», а тут мова про всіх."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Ennen kouluun ___ kävellen.",
+          "word_fi": "mennä",
+          "answer_fi": "mentiin",
+          "accept_fi": [],
+          "uk": "Раніше до школи ходили пішки.",
+          "why_uk": "Ennen — минуле, хто ходив, не сказано: пасив.",
+          "slips": [
+            {
+              "fi": "menin",
+              "uk": "Це «я ходив (ходила)», а тут мова про всіх."
+            },
+            {
+              "fi": "mennään",
+              "uk": "Це теперішнє «ходять», а ennen — минуле."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Ennen ei ___ ruokaa kotiin.",
+          "word_fi": "tilata",
+          "answer_fi": "tilattu",
+          "accept_fi": [],
+          "uk": "Раніше їжу додому не замовляли.",
+          "why_uk": "Після ei в минулому пасиві — форма на -ttu.",
+          "slips": [
+            {
+              "fi": "tilannut",
+              "uk": "Так кажуть про одну конкретну людину, а тут мова про всіх."
+            },
+            {
+              "fi": "tilattiin",
+              "uk": "Це стверджувальна форма, а перед нею вже є ei."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Ennen leipä ___ itse.",
+          "word_fi": "leipoa",
+          "answer_fi": "leivottiin",
+          "accept_fi": [],
+          "uk": "Раніше хліб пекли самі.",
+          "why_uk": "Ennen — минуле; leipä без -n: пасив, p → v.",
+          "slips": [
+            {
+              "fi": "leipottiin",
+              "uk": "Час правильний, але p у цій формі змінюється."
+            },
+            {
+              "fi": "leivotaan",
+              "uk": "Це теперішнє «печуть», а ennen — минуле."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Ennen joulukortit ___ käsin.",
+          "word_fi": "tehdä",
+          "answer_fi": "tehtiin",
+          "accept_fi": [],
+          "uk": "Раніше різдвяні листівки робили вручну.",
+          "why_uk": "Ennen — минуле, хто робив, не сказано: пасив.",
+          "slips": [
+            {
+              "fi": "tekivät",
+              "uk": "Це «вони робили», а листівки самі нічого не роблять."
+            },
+            {
+              "fi": "tehdään",
+              "uk": "Це теперішнє «роблять», а ennen — минуле."
+            }
+          ]
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-31-pravyla",
+        "content_hash": "sha256:d6b0e950384f7de9dffba0e47b0cff97ac1c4e7bfff03d62582f66d37dfd5dc1"
+      }
+    },
+    {
+      "id": "gn-kaksi-puolta",
+      "after": "ge-kaksi-puolta",
+      "level": "B2.1",
+      "title_uk": "Плюс і мінус: пасив чи третя особа",
+      "rule_uk": "Обирай за змістом: так заведено — пасив (myydään); будь-хто — третя особа без hän (kun myy); не всі — kaikki eivät myy; після ei закінчення немає. Мінус після плюса — «з іншого боку», наслідок — «тому».",
+      "items": [
+        {
+          "kind": "choose",
+          "prompt_fi": "Juna on nopea. ___ liput ovat kalliita.",
+          "options_fi": [
+            "Toisaalta",
+            "Siksi",
+            "Esimerkiksi"
+          ],
+          "answer_fi": "Toisaalta",
+          "uk": "Поїзд швидкий. З іншого боку, квитки дорогі.",
+          "why_uk": "Спершу плюс, далі мінус.",
+          "slips": [
+            {
+              "fi": "Siksi",
+              "uk": "Це «тому», а тут не наслідок, а мінус."
+            },
+            {
+              "fi": "Esimerkiksi",
+              "uk": "Це «наприклад», а ціна — не приклад швидкості."
+            }
+          ]
+        },
+        {
+          "kind": "choose",
+          "prompt_fi": "Autolla ___ perille nopeasti, mutta pysäköinti maksaa.",
+          "options_fi": [
+            "pääsen",
+            "pääsevät",
+            "pääsee"
+          ],
+          "answer_fi": "pääsee",
+          "uk": "Машиною швидко доїдеш, але паркування платне.",
+          "why_uk": "Мова про будь-кого: третя особа без hän.",
+          "slips": [
+            {
+              "fi": "pääsen",
+              "uk": "Це «я доїду», а тут мова про будь-кого."
+            },
+            {
+              "fi": "pääsevät",
+              "uk": "Це «вони доїдуть», конкретні люди."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Kaikki eivät ___ ajaa autoa, joten busseja tarvitaan.",
+          "word_fi": "osata",
+          "answer_fi": "osaa",
+          "accept_fi": [],
+          "uk": "Не всі вміють водити машину, тож автобуси потрібні.",
+          "why_uk": "Множину вже показує eivät, далі — основа без закінчення множини.",
+          "slips": [
+            {
+              "fi": "osaavat",
+              "uk": "Закінчення множини вже є в eivät, удруге воно не потрібне."
+            },
+            {
+              "fi": "osata",
+              "uk": "Це словникова форма, після eivät вона не стоїть."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Jouluna ___ paljon lahjoja, vaikka moni ei tarvitse mitään.",
+          "word_fi": "ostaa",
+          "answer_fi": "ostetaan",
+          "accept_fi": [],
+          "uk": "На Різдво купують багато подарунків, хоча багатьом нічого не треба.",
+          "why_uk": "Так заведено на Різдво: пасив.",
+          "slips": [
+            {
+              "fi": "ostan",
+              "uk": "Це «я купую», а тут звичай."
+            },
+            {
+              "fi": "ostavat",
+              "uk": "Це «вони купують», конкретні люди, а тут звичай."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Kun ___ maalla, saa olla rauhassa, mutta kauppaan on pitkä matka.",
+          "word_fi": "asua",
+          "answer_fi": "asuu",
+          "accept_fi": [],
+          "uk": "Коли живеш за містом, маєш спокій, але до магазину далеко.",
+          "why_uk": "Мова про будь-кого: saa в третій особі, і перше дієслово так само.",
+          "slips": [
+            {
+              "fi": "asut",
+              "uk": "Українською «живеш», але далі saa, а не saat: мова про будь-кого."
+            },
+            {
+              "fi": "asutaan",
+              "uk": "Це пасив, а друге дієслово saa — у третій особі."
+            }
+          ]
+        },
+        {
+          "kind": "write",
+          "prompt_fi": "Päätöstä ei ___ tehdä heti, mutta asiaa kannattaa miettiä.",
+          "word_fi": "tarvita",
+          "answer_fi": "tarvitse",
+          "accept_fi": [],
+          "uk": "Рішення не обов'язково ухвалювати одразу, але подумати варто.",
+          "why_uk": "«Не обов'язково» для всіх: ei + форма без закінчення.",
+          "slips": [
+            {
+              "fi": "tarvitsee",
+              "uk": "Після ei особового закінчення немає."
+            },
+            {
+              "fi": "tarvitsen",
+              "uk": "Це форма «я», а перед нею стоїть ei, не en."
+            }
+          ]
+        }
+      ],
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-31-pravyla",
+        "content_hash": "sha256:ffda2b200381e5709453394a6de92448e02f0b320a4d5ea8976566f62e82fb5b"
+      }
+    }
+  ]
+}

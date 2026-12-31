@@ -4,6 +4,7 @@ import { throughSecondListen } from "./helpers";
 import plan from "../../../learning/plans/course-v1.json" with { type: "json" };
 import training from "../../../learning/exercises/b1/audio-training/index.json" with { type: "json" };
 import library from "../../../learning/exercises/b1/reading-library/graded-reading-v1.json" with { type: "json" };
+import near from "../../../learning/exercises/grammar/near/near-sets-v1.json" with { type: "json" };
 import lessons from "../../../learning/exercises/b1/audio-long/course-lessons-v1.json" with { type: "json" };
 
 /** LEARN-02, AC-03, MODE-05: «Курс за темами» — nine places at five stages, four skills in each unit, a new situation a week later. */
@@ -339,4 +340,61 @@ test("RANGE-02 after a recording that went badly the unit offers one more record
   await expect(page.getByTestId("course-more")).toContainText(`Аудіювання: з першого разу правильно 0 з ${lesson.questions.length}.`);
   await page.getByTestId("course-go").click();
   await expect(page.getByTestId("course-banner")).toContainText("Ще одне на те саме.");
+});
+
+test("RANGE-02 a set about speaking in general that went badly is followed by six sentences on the same thing: own repair before the key, then the course goes on", async ({ page }) => {
+  const unit = plan.items.find(u => u.steps.some(s => s.kind === "form" && s.ids.includes("ge-voi")))!, set = near.sets.find(s => s.after === "ge-voi")!;
+  await openCourse(page);
+  await page.getByTestId("course-start").getByRole("radio", { name: /^B2\.1/ }).check();
+  await page.getByTestId("course-start").getByRole("button", { name: "Почати курс" }).click();
+  await page.getByTestId("course-step-phrases").click();                                           // a first saved task: the learner's record exists
+  await answerCard(page, "minun mielestäni");
+  await page.evaluate(() => new Promise<void>((done, fail) => {
+    const req = indexedDB.open("hospodar-yki:web:v1");
+    req.onerror = () => fail(req.error);
+    req.onsuccess = () => {
+      const tx = req.result.transaction("learner", "readwrite"), store = tx.objectStore("learner"), get = store.get("current");
+      get.onsuccess = () => { try {
+        const row = get.result, at = new Date().toISOString(), id = "ge-voi";
+        row.state.cards[id] = { stage: 1, due: "2099-01-01", reviews: 1, failures: 1, lastCorrect: false, lastReviewed: at };
+        row.state.attempts.push({ taskId: id, grammarTag: "ge run w:2/6 o:1 n:2/3", firstAnswer: "x", firstCorrect: false, finalCorrect: false, transfer: "x", completedAt: at });
+        if (store.keyPath === null) store.put(row, "current"); else store.put(row);
+        } catch (e) { fail(e); }
+      };
+      tx.oncomplete = () => { req.result.close(); done(); };
+      tx.onerror = () => fail(tx.error);
+    };
+  }));
+  await openCourse(page);
+  await openUnit(page, unit.id);
+  await expect(page.getByTestId("course-more")).toContainText("з першого разу правильно 2 з 5");
+  await page.getByTestId("course-go").click();
+  await expect(page.getByTestId("course-banner")).toContainText("Ще одне на те саме.");
+  await expect(page.locator("main")).toContainText("6 речень на те саме");
+  expect(await serious(page)).toEqual([]);
+  if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/near-start.png`, fullPage: true });
+  for (const [n, item] of set.items.entries()) {
+    await expect(page.getByRole("heading", { level: 1, name: `Речення ${n + 1} з 6` })).toBeVisible();
+    const say = async (form: string) => { if (item.kind === "choose") await page.getByRole("radio", { name: form, exact: true }).check(); else await page.getByLabel(/Впиши потрібну форму/).fill(form); };
+    if (n === 0) {
+      await say(item.slips[0]!.fi);
+      await page.getByRole("button", { name: "Перевірити", exact: true }).click();
+      await expect(page.getByTestId("path-slip")).toHaveText(item.slips[0]!.uk);
+      await expect(page.locator("main")).not.toContainText(item.why_uk);
+      await say(item.answer_fi);
+      await page.getByRole("button", { name: "Перевірити ще раз" }).click();
+    } else {
+      await say(item.answer_fi);
+      await page.getByRole("button", { name: "Перевірити", exact: true }).click();
+    }
+    await expect(page.locator("main")).toContainText(item.why_uk);
+    if (n < 5) await page.getByRole("button", { name: "Наступне речення" }).click();
+  }
+  if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/near-last.png`, fullPage: true });
+  await page.locator("main .actions .btn").first().click();
+  await expect(page.getByTestId("path-done")).toContainText("Правильно з першої спроби: 5 з 6");
+  expect(await serious(page)).toEqual([]);
+  if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/near-done.png`, fullPage: true });
+  await page.getByTestId("course-banner").getByRole("button", { name: "Назад до блоку" }).click();
+  await expect(page.getByTestId("course-more")).toHaveCount(0);                                    // done once: not offered again
 });

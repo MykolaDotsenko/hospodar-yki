@@ -83,14 +83,14 @@
       "pos": "verb",
       "word_fi": "syntyä",
       "forms_fi": "synnyn, syntyi, syntynyt",
-      "meaning_uk": "народитися",
+      "meaning_uk": "народитися; виникнути",
       "sentence_fi": "Poikamme syntyi viime talvena.",
       "mark_fi": "syntyi",
       "sentence_uk": "Наш син народився минулої зими.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-words",
-        "content_hash": "sha256:386f0457d8b4b1c77b978e1773390ef039b2720dbaeea248ba1d44757c534e79"
+        "round": "2026-12-31-pravyla",
+        "content_hash": "sha256:5743b588956ae159870a74df5c72522d3a26af87af170f76e0d958754c456751"
       }
     },
     {
@@ -3620,14 +3620,14 @@
       "pos": "verb",
       "word_fi": "sovittaa",
       "forms_fi": "sovitan, sovitti, sovittanut",
-      "meaning_uk": "приміряти",
+      "meaning_uk": "приміряти; узгоджувати",
       "sentence_fi": "Saanko sovittaa tätä takkia?",
       "mark_fi": "sovittaa",
       "sentence_uk": "Можна приміряти цю куртку?",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-words",
-        "content_hash": "sha256:bbdc208fbe7834b8636fb8b4edc619eedad71d8da0ce084eb6000806295c9f2e"
+        "round": "2026-12-31-pravyla",
+        "content_hash": "sha256:66e468f107ade8580d25cfb680cdc5c80eea0f9098c5fd9c4044d3ed93299c14"
       }
     },
     {
@@ -4857,14 +4857,14 @@
       "pos": "verb",
       "word_fi": "järjestää",
       "forms_fi": "järjestän, järjesti, järjestänyt",
-      "meaning_uk": "організовувати",
+      "meaning_uk": "організовувати, влаштовувати; упорядковувати",
       "sentence_fi": "Kirjasto järjestää keskusteluillan joka kuukausi.",
       "mark_fi": "järjestää",
       "sentence_uk": "Бібліотека щомісяця влаштовує вечір розмов.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-words",
-        "content_hash": "sha256:8d1941b90504d623242311089e3e2ecc248399630c88e98b0e0892d2f187674e"
+        "round": "2026-12-31-pravyla",
+        "content_hash": "sha256:55a4cdb9211b2e77112c3478fc87ea07ad4191ba27f9a6e995e29a1bdb24bed9"
       }
     },
     {
@@ -5034,14 +5034,14 @@
       "pos": "noun",
       "word_fi": "kilpailu",
       "forms_fi": "kilpailun, kilpailua, kilpailuja",
-      "meaning_uk": "змагання, конкурс",
+      "meaning_uk": "змагання, конкурс; конкуренція",
       "sentence_fi": "Kilpailuun voi osallistua kuka tahansa.",
       "mark_fi": "Kilpailuun",
       "sentence_uk": "У конкурсі може взяти участь будь-хто.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-words",
-        "content_hash": "sha256:0282582d5fb8dbb03bf7e2c795b050f72cf8461e7dd2c8381acab503b65b1a10"
+        "round": "2026-12-31-pravyla",
+        "content_hash": "sha256:34649aa25e7b1d5a166548a78d005a092227e6f47af6479da5eb2ac3b474078c"
       }
     },
     {
@@ -13336,14 +13336,14 @@
       "word_fi": "kannattaa",
       "forms_fi": "kannatan, kannatti, kannattanut",
       "asks_fi": "mitä?",
-      "meaning_uk": "підтримувати; бути вартим",
+      "meaning_uk": "підтримувати; варто (щось робити)",
       "sentence_fi": "Kannatan ehdotusta, koska se auttaa nuoria.",
       "mark_fi": "Kannatan",
       "sentence_uk": "Підтримую пропозицію, бо вона допоможе молоді.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
-        "round": "2026-12-23-words",
-        "content_hash": "sha256:298df11260194da6502fa3d598c5c5d1173177adeba7f44dfd4ea2722651257a"
+        "round": "2026-12-31-pravyla",
+        "content_hash": "sha256:2b02ae1e8fd7ed35fc840a9d38ee2239deb73764a52305f4bf6e98339ee4ae28"
       }
     },
     {

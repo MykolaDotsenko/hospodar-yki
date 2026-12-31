@@ -13,6 +13,7 @@ import { masterclasses } from "../content/masterclasses.ts";
 import { photoSituations } from "../content/photoSituations.ts";
 import { missionTitle, pictureMissions } from "../content/pictureMissions.ts";
 import { ruleNames } from "../content/grammarRules.ts";
+import { nearNames } from "../content/nearSets.ts";
 import { sentenceSetNames } from "../content/sentenceSets.ts";
 import { gameTitle } from "../content/gameNames.ts";
 import { learnerR08Tasks } from "../content/r08.ts";
@@ -42,7 +43,7 @@ const external = (id: string, start: string): Found | null => { const t = outsid
 export const KEPT: readonly { read: () => Record<string, { savedAt: string }>; open: (id: string) => Found | null }[] = [
   ...[{ read: readPracticeDrafts }, inputDrafts, stemDrafts, linkDrafts, partsDrafts, discoveryDrafts, briefDrafts, toldDrafts, callDrafts, dealDrafts, matterDrafts, taskDrafts, letterDrafts, generalDrafts, twiceDrafts, packDrafts, viewDrafts,
     thoughtDrafts, realDrafts, fastDrafts, stanceDrafts, listenerDrafts, timedDrafts, voiceDrafts, longDrafts].map(s => ({ read: s.read, open: task })),
-  { read: pathDrafts.read, open: id => uk("rules", id, id === WARM_UP_ID ? "Граматика впереміш" : id.startsWith("gs-probe-") ? "Що вже знаєш із граматики" : ruleNames.find(r => r.id === id)?.title_uk) },
+  { read: pathDrafts.read, open: id => uk("rules", id, id === WARM_UP_ID ? "Граматика впереміш" : id.startsWith("gs-probe-") ? "Що вже знаєш із граматики" : ruleNames.find(r => r.id === id)?.title_uk ?? nearNames.find(s => s.id === id)?.title_uk) },
   { read: sentenceDrafts.read, open: id => uk("sentences", id, sentenceSetNames.find(s => s.id === id)?.title_uk) },
   { read: gameDrafts.read, open: id => uk("games", id, gameTitle(id.replace(/-back$/, "")) ?? undefined) },
   { read: baseDrafts.read, open: id => uk("sentences", id, "Чи тримається основа") },
