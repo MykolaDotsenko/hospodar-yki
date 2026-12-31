@@ -148,3 +148,26 @@ test("Back from a task never opens it again: the page of the skill offers the un
   await goOn(page);
   await expect(box).toHaveValue("Hei! Kylpyhuoneessa on läikkä.");
 });
+
+test.describe("a slow connection", () => {
+  test.use({ serviceWorkers: "block" });
+  test("UX-05 «Мій прогрес» on the learning page: its line comes late, the button stays the same one, so a press that has begun is not lost and the focus stays", async ({ page }) => {
+    let open = () => { /* set below */ };
+    const held = new Promise<void>(done => { open = done; });
+    await page.route(/\/ProgressBoard-[^/]*\.js/, async route => { await held; await route.continue(); });
+    await page.goto("./");
+    await openLearnPage(page);
+    const row = page.getByTestId("nav-progress");
+    await expect(row).toBeVisible();
+    await row.focus();
+    const same = await row.elementHandle(), box = (await row.boundingBox())!;
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await page.mouse.down();
+    const came = page.waitForResponse(/ProgressBoard-[^/]*\.js/);
+    open(); await came;
+    await page.waitForTimeout(400);                                                                 // time enough to draw what came
+    expect(await same!.evaluate(b => b.isConnected && document.activeElement === b)).toBe(true);
+    await page.mouse.up();
+    await expect(page.locator("#prog-title")).toBeVisible();
+  });
+});

@@ -132,15 +132,9 @@ export function ProgressBoard({ state, onTask, onCheck, onBase, onDiagnostic }: 
 }
 
 /** The row on «Вивчення фінської»: the levels and the count in one line, and whether it is time for a check. */
-export function ProgressRow({ state, onOpen }: { state: LearnerState; onOpen: () => void }) {
-  const line = useMemo(() => {
-    const log = noted(readProgressLog(), state), looks = looksOf(log), by = doneBySkill(state), done = PROGRESS_STRANDS.reduce((n, s) => n + by[s].done, 0), due = checkWaits(log);
-    const levels = KEYED_SKILLS.filter(s => looks[s].known).map(s => `${SKILL_UK[s].toLowerCase()} ${levelTitle(looks[s])}`);
-    return { due, note: done === 0 && levels.length === 0 ? PROGRESS_NOTE : [...levels, `зроблено ${countUk(done, TASKS)}`].join(" · ") };
-  }, [state]);
-  return (
-    <button type="button" className="more-tile" data-testid="nav-progress" onClick={onOpen}>
-      <Icon name="steps" size={22} /><span><strong>Мій прогрес{line.due ? " · час перевірити себе" : ""}</strong><small>{line.note.replace(/^./, c => c.toUpperCase())}</small></span>
-    </button>
-  );
+export function progressLine(state: LearnerState): { due: boolean; note: string } {
+  const log = noted(readProgressLog(), state), looks = looksOf(log), by = doneBySkill(state), done = PROGRESS_STRANDS.reduce((n, s) => n + by[s].done, 0);
+  const levels = KEYED_SKILLS.filter(s => looks[s].known).map(s => `${SKILL_UK[s].toLowerCase()} ${levelTitle(looks[s])}`);
+  const note = done === 0 && levels.length === 0 ? PROGRESS_NOTE : [...levels, `зроблено ${countUk(done, TASKS)}`].join(" · ");
+  return { due: checkWaits(log), note: note.replace(/^./, c => c.toUpperCase()) };
 }

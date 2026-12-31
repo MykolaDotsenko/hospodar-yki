@@ -1277,6 +1277,10 @@
         {
           "file": "apps/web/e2e/retention-progress.spec.ts",
           "contains": "UX-05 progress: every late part of the page comes in one go, so an opened «Докладно» never grows under the finger and «На головну» takes the first press"
+        },
+        {
+          "file": "apps/web/e2e/learn-page.spec.ts",
+          "contains": "UX-05 «Мій прогрес» on the learning page: its line comes late, the button stays the same one, so a press that has begun is not lost and the focus stays"
         }
       ]
     },

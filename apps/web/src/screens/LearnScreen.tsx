@@ -1,4 +1,4 @@
-import { Suspense, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { courseUnitProgress, delayedTransferQueue, focusMix, focusSkill, goalPlaces, hospodarHome, hospodarMoment, nextRule,
   placeProgress, ruleStatus, sentenceStatus, skillPracticeCounts, skillRetentionQueue, toldReturnsDue, wordsDue as dueWords, type GoalRecord, type LearnerState, type PlaceId, type Skill, type StudyWord } from "@hospodar/domain";
 import { courseUnits } from "../content/course.ts";
@@ -21,14 +21,28 @@ import { UkWithFi } from "../ui/UkWithFi.tsx";
 import { unitName } from "./CourseScreen.tsx";
 import { daySteps, guideLine, SKILL_VIEW, type HomeTarget } from "./HomeScreen.tsx";
 import type { Unfinished } from "./unfinished.ts";
-import { lazyPart } from "../ui/lazyPart.ts";
 import { PROGRESS_NOTE } from "../ui/levelWords.ts";
 
-/** The level counts every labelled text of the app: the row says so once its script is here. */
-const ProgressRow = lazyPart(() => import("./ProgressBoard.tsx").then(m => m.ProgressRow), ({ onOpen }: { onOpen: () => void }) => <PlainRow onOpen={onOpen} />);
-const PlainRow = ({ onOpen }: { onOpen: () => void }) => (
-  <button type="button" className="more-tile" data-testid="nav-progress" onClick={onOpen}><Icon name="steps" size={22} /><span><strong>Мій прогрес</strong><small>{PROGRESS_NOTE}</small></span></button>
-);
+/**
+ * The level counts every labelled text of the app, so the line comes with its own script. Only the words change then: a
+ * new button in place of the old one took a press that had already begun, and the focus (WebKit in CI, 31.12.2026).
+ */
+let lineOf: typeof import("./ProgressBoard.tsx").progressLine | null = null;
+function ProgressRow({ state, onOpen }: { state: LearnerState; onOpen: () => void }) {
+  const [here, setHere] = useState(lineOf !== null);
+  useEffect(() => {
+    if (here) return;
+    let shown = true;
+    import("./ProgressBoard.tsx").then(m => { lineOf = m.progressLine; if (shown) setHere(true); }, () => { /* no connection: the plain words stay */ });
+    return () => { shown = false; };
+  }, [here]);
+  const line = useMemo(() => here && lineOf ? lineOf(state) : { due: false, note: PROGRESS_NOTE }, [here, state]);
+  return (
+    <button type="button" className="more-tile" data-testid="nav-progress" onClick={onOpen}>
+      <Icon name="steps" size={22} /><span><strong>Мій прогрес{line.due ? " · час перевірити себе" : ""}</strong><small>{line.note}</small></span>
+    </button>
+  );
+}
 
 const SKILLS = Object.keys(SKILL_VIEW) as Skill[];
 /** What came back today: the same words as ever, only easier to find in a row. */
@@ -79,7 +93,7 @@ export function LearnScreen({ state, go, start, has, openPlace, guide = false, g
       )}
 
       {courseUnits.length > 0 && <ul className="more-grid">{row({ id: "guide", icon: "guide", label: "Путівник", to: "guide", note: day.guide ? guideLine(day.guide) : "Що вчити за чим, крок за кроком" })}</ul>}
-      <Suspense fallback={<PlainRow onOpen={() => go("progress")} />}><ProgressRow state={state} onOpen={() => go("progress")} /></Suspense>
+      <ProgressRow state={state} onOpen={() => go("progress")} />
 
       <nav aria-labelledby="route-title">
         <h2 id="route-title">Основа</h2>
