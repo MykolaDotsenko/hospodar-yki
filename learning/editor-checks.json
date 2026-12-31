@@ -27051,6 +27051,30 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2026-12-31-formy",
+      "checked_at": "2026-12-31",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2026-12-31",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2026-12-31-formy.md",
+      "not_checked_uk": "Жодна людина цього тексту не читала; словника й аналізатора не використано.",
+      "files": [
+        "learning/exercises/b1/high-yield/text-check-notes-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/exercises/b1/high-yield/text-check-notes-v1.json",
+          "id": "check-usual-form"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

@@ -75,7 +75,7 @@ export function patterns(kit: Kit, i: number): void {
       if (!adverb(x) && !every(x, r => nominal(r) && (TIME.has(r.lemma) || place(r)))) break;
     }
     /* tietää, kysyä, aloittaa, rikkoa: another verb is meant */
-    if (/\.(sg\d|pl\d|neg)$/.test(verb.tag) && verb.lemma === "tietää" && plain(v)) put("word-choice", "form", k, k, like(k.text, conj("osata", verb.tag) ?? ""), "osata");
+    if (/\.(sg\d|pl\d|neg)$/.test(verb.tag) && verb.lemma === "tietää" && plain(v) && !some(v, r => /^(varata|varautua|odottaa|ottaa|valita|etsiä|kysyä|pyytää|hakea|varoa|tuoda|olla)$/.test(r.lemma))) put("word-choice", "form", k, k, like(k.text, conj("osata", verb.tag) ?? ""), "osata");
     if (verb.lemma === "kysyä") { const q = phrase(a), x = q && t[q.b + 1]; if (q && q.tags.some(y => y.endsWith("par")) && near(t[q.b], x!) && inTo(x)) put("word-choice", "form", k, k, like(k.text, conj("pyytää", verb.tag) ?? ""), "pyytää"); }
     /* what the verb asks for */
     const q = phrase(next(i)), w = q && t[q.a]!;

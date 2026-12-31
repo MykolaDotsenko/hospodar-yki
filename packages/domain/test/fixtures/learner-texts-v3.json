@@ -1,0 +1,4583 @@
+{
+ "schema": "hospodar-yki.learner-texts.v3",
+ "about": "Two sets of whole learner texts at A2.2–B1 with every mistake marked, and right texts that must be left alone. Written for this project by AI writers who had seen neither the rules nor the form model; closed until the rules, the weights and the thresholds were fixed. Not taken from any learner corpus.",
+ "first_run": {
+  "e": {
+   "places": 390,
+   "rules": "209 found (54 %), 177 corrected (45 %)",
+   "with_questions": "270 found (69 %), 229 corrected (59 %)",
+   "right_texts": "rules 8 marks, questions 3, in 25 texts"
+  },
+  "f": {
+   "places": 368,
+   "rules": "213 found (58 %), 155 corrected (42 %)",
+   "with_questions": "262 found (71 %), 193 corrected (52 %)",
+   "right_texts": "rules 3 marks, questions 5, in 25 texts"
+  },
+  "note": "measured once, 31.12.2026, before anyone had read them; read afterwards: ten of the eleven needless marks of the rules are gone"
+ },
+ "sets": {
+  "e": {
+   "wrong": [
+    {
+     "id": "e01",
+     "genre": "message to a friend",
+     "text": "Moi Olena! Mitä sinulla kuuluu? Me muutimme viime viikko uuteen asuntoon. Asunto on Tampereessa, ja siinä on kolme huoneet. Keittiö on pieni mutta parveke on tosi iso. Meillä ei ole vielä sohva, joten istumme lattialla. Haluaisin kutsua sinut kylässä. Voitko tulla ensi lauantaina? Lähellä on hyvä uimahalli, jossa lapset käyvät joka viikolla. Ota uimapuku mukaan! Bussi numero 8 tulee melkein ovelle. Soita minua, kun tiedät, milloin tulet. Terveisin Iryna",
+     "edits": [
+      {
+       "wrong": "sinulla",
+       "right": "sinulle",
+       "kind": "case after verb"
+      },
+      {
+       "wrong": "viikko",
+       "right": "viikolla",
+       "kind": "time expression"
+      },
+      {
+       "wrong": "Tampereessa",
+       "right": "Tampereella",
+       "kind": "place name case"
+      },
+      {
+       "wrong": "huoneet",
+       "right": "huonetta",
+       "kind": "partitive after number"
+      },
+      {
+       "wrong": "pieni mutta",
+       "right": "pieni, mutta",
+       "kind": "comma"
+      },
+      {
+       "wrong": "sohva",
+       "right": "sohvaa",
+       "kind": "partitive in negation"
+      },
+      {
+       "wrong": "kylässä",
+       "right": "kylään",
+       "kind": "local case"
+      },
+      {
+       "wrong": "viikolla",
+       "right": "viikko",
+       "kind": "time expression"
+      },
+      {
+       "wrong": "minua",
+       "right": "minulle",
+       "kind": "case after verb"
+      }
+     ]
+    },
+    {
+     "id": "e02",
+     "genre": "message to a friend",
+     "text": "Hei Sanna! Kiitos kortista, se oli todella ihana. Olen nyt kotona, koska mursin minun ranne kaksi viikko sitten. Liukastuin jäisellä pihalla, kun vein roskia. Sairaalassa lääkäri laittoi kipsi ja käski levätä. En voin kirjoittaa oikealla kädessä, ja siksi tämä viesti on lyhyt. Mieheni laittaa ruokaa ja siivoa, mikä on aika hauska! Olisi kiva nähdä sinut pian. Tuletko käydä sunnuntaina? Voimme juoda kahvia ja jutella rauhassa. Kipsi otetaan pois vasta Tammikuussa. Terveisin Kateryna",
+     "edits": [
+      {
+       "wrong": "mursin minun ranne",
+       "right": "mursin ranteeni",
+       "kind": "object and possessive"
+      },
+      {
+       "wrong": "viikko",
+       "right": "viikkoa",
+       "kind": "partitive after number"
+      },
+      {
+       "wrong": "kipsi",
+       "right": "kipsin",
+       "kind": "object case"
+      },
+      {
+       "wrong": "voin",
+       "right": "voi",
+       "kind": "negative verb form"
+      },
+      {
+       "wrong": "kädessä",
+       "right": "kädellä",
+       "kind": "local case"
+      },
+      {
+       "wrong": "siivoa",
+       "right": "siivoaa",
+       "kind": "vowel length"
+      },
+      {
+       "wrong": "hauska",
+       "right": "hauskaa",
+       "kind": "predicative case"
+      },
+      {
+       "wrong": "käydä",
+       "right": "käymään",
+       "kind": "infinitive"
+      },
+      {
+       "wrong": "Tammikuussa",
+       "right": "tammikuussa",
+       "kind": "capital letter"
+      }
+     ]
+    },
+    {
+     "id": "e03",
+     "genre": "message to a friend",
+     "text": "Terve Mikko! Säätiedotus mukaan viikonloppuna paistaa aurinko. Lähdetäänkö kalaan? Minulla on uusi onki, jota ostin alennuksesta. Voimme ajaa minun autolla järvelle ja olla siellä iltaan asti. Viimeksi sain vain yksi pieni ahven, mutta nyt toivon parempi onni. Vaimoni tekee meille eväät, eikä sinun tarvitse ottaa jotain mukaan. Muista kuitenkin lämpimät vaatteet, koska järvellä tuulee aina. Kysy myös Jarilla, jos hän haluaa tulla mukaan. Vastaa minulle ennen perjantai, jotta ehdin suunnitella kaiken. Andrij",
+     "edits": [
+      {
+       "wrong": "Säätiedotus",
+       "right": "Säätiedotuksen",
+       "kind": "postposition case"
+      },
+      {
+       "wrong": "jota ostin",
+       "right": "jonka ostin",
+       "kind": "relative pronoun"
+      },
+      {
+       "wrong": "autolla",
+       "right": "autollani",
+       "kind": "possessive suffix"
+      },
+      {
+       "wrong": "yksi pieni ahven",
+       "right": "yhden pienen ahvenen",
+       "kind": "object case"
+      },
+      {
+       "wrong": "parempi onni",
+       "right": "parempaa onnea",
+       "kind": "case after verb"
+      },
+      {
+       "wrong": "jotain",
+       "right": "mitään",
+       "kind": "pronoun in negation"
+      },
+      {
+       "wrong": "Jarilla",
+       "right": "Jarilta",
+       "kind": "case after verb"
+      },
+      {
+       "wrong": "jos hän haluaa",
+       "right": "haluaako hän",
+       "kind": "indirect question"
+      },
+      {
+       "wrong": "perjantai",
+       "right": "perjantaita",
+       "kind": "preposition case"
+      }
+     ]
+    },
+    {
+     "id": "e04",
+     "genre": "message to a friend",
+     "text": "Moikka Natalia! Arvaa mitä! Pääsin eilen läpi ajokoe! Olen niin onnellinen. Ajoin melkein tunti, ja aluksi minun kädet tärisivät. Opettaja oli rauhallinen ja puhui hitasti, joten ymmärsin kaikki. Olen käynyt autokoulua viisi kuukausi, ja se maksoi paljon rahaa. Nyt etsin halpa käytetty auto. Tunnetko jonkun, kuka ymmärtää autoista jotain? Pelkään että ostan huonon auton. Juhlitaan yhdessä ensi viikolla. Minä tarjoan kakkua. Milloin sinulla on aika? Terkuin Viktoria",
+     "edits": [
+      {
+       "wrong": "ajokoe",
+       "right": "ajokokeesta",
+       "kind": "case after verb"
+      },
+      {
+       "wrong": "tunti",
+       "right": "tunnin",
+       "kind": "duration case"
+      },
+      {
+       "wrong": "minun kädet",
+       "right": "minun käteni",
+       "kind": "possessive suffix"
+      },
+      {
+       "wrong": "hitasti",
+       "right": "hitaasti",
+       "kind": "vowel length"
+      },
+      {
+       "wrong": "kaikki",
+       "right": "kaiken",
+       "kind": "object case"
+      },
+      {
+       "wrong": "kuukausi",
+       "right": "kuukautta",
+       "kind": "partitive after number"
+      },
+      {
+       "wrong": "halpa käytetty auto",
+       "right": "halpaa käytettyä autoa",
+       "kind": "case after verb"
+      },
+      {
+       "wrong": "kuka",
+       "right": "joka",
+       "kind": "relative pronoun"
+      },
+      {
+       "wrong": "Pelkään että",
+       "right": "Pelkään, että",
+       "kind": "comma"
+      },
+      {
+       "wrong": "aika",
+       "right": "aikaa",
+       "kind": "partitive"
+      }
+     ]
+    },
+    {
+     "id": "e05",
+     "genre": "message to a friend",
+     "text": "Hei Laura! Minulla olisi pieni pyyntö. Matkustamme perheen kanssa Puolassa kymmenen päiväksi, ja kissamme jää kotona. Voisitko käydä meillä ruokkia sitä? Riittää, että tulet kerran päivä. Ruoka on keittiön kaapissa, ja vesi pitää vaihtaa joka päivä. Misu on vähän ujo, mutta se ei pure kukaan. Avaimen voin tuoda sinulle torstai iltana töiden jälkeen. Tuon sinulle matkalta jotain hyvä, esimerkiksi suklata. Jos et ehdi, se ei haittaa. Kysyn sitten naapurilta. Kerro pian! Terveisin Oksana",
+     "edits": [
+      {
+       "wrong": "Puolassa",
+       "right": "Puolaan",
+       "kind": "local case"
+      },
+      {
+       "wrong": "kymmenen",
+       "right": "kymmeneksi",
+       "kind": "time expression"
+      },
+      {
+       "wrong": "kotona",
+       "right": "kotiin",
+       "kind": "local case"
+      },
+      {
+       "wrong": "ruokkia",
+       "right": "ruokkimassa",
+       "kind": "infinitive"
+      },
+      {
+       "wrong": "kerran päivä",
+       "right": "kerran päivässä",
+       "kind": "time expression"
+      },
+      {
+       "wrong": "kukaan",
+       "right": "ketään",
+       "kind": "pronoun case"
+      },
+      {
+       "wrong": "torstai iltana",
+       "right": "torstai-iltana",
+       "kind": "compound hyphen"
+      },
+      {
+       "wrong": "hyvä",
+       "right": "hyvää",
+       "kind": "partitive"
+      },
+      {
+       "wrong": "suklata",
+       "right": "suklaata",
+       "kind": "vowel length"
+      }
+     ]
+    },
+    {
+     "id": "e06",
+     "genre": "message to a friend",
+     "text": "Hei Dmytro! Miten menee? Sain töistä kaksi lippua jääkiekko ottelulle ja ajattelin heti sinusta. Ottelu alkaa lauantaina kello 17, mutta voimme tavata jo neljältä keskustassa ja syödä jotain. Tiedän hyvä pizzeria, joka sijaitsee aseman vieressa. En ole koskaan ollut isossa halissa, ja siksi olen innostunut. Naapurini sanoi että siellä on usein kylmää, joten laita päällesi villapaita. Ottelun jälken voin viedä sinut kotiin. Ilmoita minulle huomiseen mennessä, tuletko. Muuten pyydän veljeltäni. Moikka, Pavlo",
+     "edits": [
+      {
+       "wrong": "jääkiekko ottelulle",
+       "right": "jääkiekko-otteluun",
+       "kind": "compound and local case"
+      },
+      {
+       "wrong": "sinusta",
+       "right": "sinua",
+       "kind": "case after verb"
+      },
+      {
+       "wrong": "hyvä pizzeria",
+       "right": "hyvän pizzerian",
+       "kind": "object case"
+      },
+      {
+       "wrong": "vieressa",
+       "right": "vieressä",
+       "kind": "vowel harmony"
+      },
+      {
+       "wrong": "halissa",
+       "right": "hallissa",
+       "kind": "double consonant"
+      },
+      {
+       "wrong": "Naapurini sanoi että",
+       "right": "Naapurini sanoi, että",
+       "kind": "comma"
+      },
+      {
+       "wrong": "kylmää",
+       "right": "kylmä",
+       "kind": "predicative case"
+      },
+      {
+       "wrong": "jälken",
+       "right": "jälkeen",
+       "kind": "vowel length"
+      },
+      {
+       "wrong": "veljeltäni",
+       "right": "veljeäni",
+       "kind": "case after verb"
+      }
+     ]
+    },
+    {
+     "id": "e07",
+     "genre": "message to a friend",
+     "text": "Hei pitkästä aikaa, Tetiana! Anteeksi, etten ole kirjoitanut. Aloitin marraskuussa uusi työ leipomossa ja herään joka aamulla kello kolme. Aluksi se vaikeaa, mutta nyt olen jo tottunut tälle. Leivon sämpylöitä ja pullia, ja työkaverit ovat mukavia. Palkka on parempi kun entisessä työssäni kaupassa. Ainoa ongelma on, että illalla olen niin väsynyt, etten jaksa tehdä jotain. Kaipaan yhteiset kävelyretket. Nähdäänkö sunnuntaissa puistossa? Tuon tuore leipä! Rakkain terveisin Svitlana",
+     "edits": [
+      {
+       "wrong": "kirjoitanut",
+       "right": "kirjoittanut",
+       "kind": "double consonant"
+      },
+      {
+       "wrong": "uusi työ",
+       "right": "uuden työn",
+       "kind": "object case"
+      },
+      {
+       "wrong": "aamulla",
+       "right": "aamu",
+       "kind": "time expression"
+      },
+      {
+       "wrong": "Aluksi se vaikeaa",
+       "right": "Aluksi se oli vaikeaa",
+       "kind": "missing verb"
+      },
+      {
+       "wrong": "tälle",
+       "right": "tähän",
+       "kind": "case after verb"
+      },
+      {
+       "wrong": "parempi kun",
+       "right": "parempi kuin",
+       "kind": "conjunction"
+      },
+      {
+       "wrong": "jotain",
+       "right": "mitään",
+       "kind": "pronoun in negation"
+      },
+      {
+       "wrong": "yhteiset kävelyretket",
+       "right": "yhteisiä kävelyretkiämme",
+       "kind": "case after verb"
+      },
+      {
+       "wrong": "sunnuntaissa",
+       "right": "sunnuntaina",
+       "kind": "time expression"
+      },
+      {
+       "wrong": "tuore leipä",
+       "right": "tuoretta leipää",
+       "kind": "partitive"
+      }
+     ]
+    },
+    {
+     "id": "e08",
+     "genre": "message to a friend",
+     "text": "Moi Heidi! Muistatko, että Anna on syntymäpäivä ensi kuussa? Hän täytyy neljäkymmentä vuotta. Voisimme ostaa yhdessä lahja. Minusta paras idea olisi lahjakortti kylpylässä, sillä hän on ollut viime aikoina stressaantunut. Jos jokainen maksavat kaksikymmentä euro, saamme tarpeeksi rahaa. Voin kerätä rahat ja käydä ostaa kortin. Älä kerro Annalle mitään, koska minä haluan että se on yllätys! Juhlat pidetään hänen sisko luona Espoossa. Tiedätkö, miten sinne pääsee junassa? Halaus, Maryna",
+     "edits": [
+      {
+       "wrong": "Anna on",
+       "right": "Annalla on",
+       "kind": "possessive construction"
+      },
+      {
+       "wrong": "täytyy",
+       "right": "täyttää",
+       "kind": "word confusion"
+      },
+      {
+       "wrong": "yhdessä lahja",
+       "right": "yhdessä lahjan",
+       "kind": "object case"
+      },
+      {
+       "wrong": "kylpylässä",
+       "right": "kylpylään",
+       "kind": "local case"
+      },
+      {
+       "wrong": "maksavat",
+       "right": "maksaa",
+       "kind": "agreement"
+      },
+      {
+       "wrong": "euro",
+       "right": "euroa",
+       "kind": "partitive after number"
+      },
+      {
+       "wrong": "käydä ostaa",
+       "right": "käydä ostamassa",
+       "kind": "infinitive"
+      },
+      {
+       "wrong": "koska minä haluan että",
+       "right": "koska minä haluan, että",
+       "kind": "comma"
+      },
+      {
+       "wrong": "hänen sisko",
+       "right": "hänen siskonsa",
+       "kind": "genitive and possessive"
+      },
+      {
+       "wrong": "junassa",
+       "right": "junalla",
+       "kind": "local case"
+      }
+     ]
+    },
+    {
+     "id": "e09",
+     "genre": "message to a friend",
+     "text": "Moi Timo! Täällä Kuopiossa on satanut lumi jo kolme päivää. Eilen kokeilin hiihtämistä ensimmäinen kerta elämässäni. Kaaduin ainakin kymmenen kertaa, mutta minulla oli silti hauska. Pieni tyttö hiihti ohitseni ja nauroi minua. Sukset vuokrasin urheilu keskuksesta, ja ne maksoivat viisitoista euroja päivältä. Tänään jokainen lihas on kipeä, enkä pysty nousta sohvalta. Aion silti jatkaan, koska liikunta auttaa minulle nukkumaan paremmin. Voisitko opettaa minua laskea mäkeä? Sinähän osaat sen hyvin. Terveisin Bohdan",
+     "edits": [
+      {
+       "wrong": "lumi",
+       "right": "lunta",
+       "kind": "partitive"
+      },
+      {
+       "wrong": "ensimmäinen kerta",
+       "right": "ensimmäistä kertaa",
+       "kind": "time expression"
+      },
+      {
+       "wrong": "hauska",
+       "right": "hauskaa",
+       "kind": "partitive"
+      },
+      {
+       "wrong": "nauroi minua",
+       "right": "nauroi minulle",
+       "kind": "case after verb"
+      },
+      {
+       "wrong": "urheilu keskuksesta",
+       "right": "urheilukeskuksesta",
+       "kind": "compound word"
+      },
+      {
+       "wrong": "euroja",
+       "right": "euroa",
+       "kind": "partitive after number"
+      },
+      {
+       "wrong": "nousta",
+       "right": "nousemaan",
+       "kind": "infinitive"
+      },
+      {
+       "wrong": "jatkaan",
+       "right": "jatkaa",
+       "kind": "infinitive"
+      },
+      {
+       "wrong": "minulle",
+       "right": "minua",
+       "kind": "case after verb"
+      },
+      {
+       "wrong": "laskea",
+       "right": "laskemaan",
+       "kind": "infinitive"
+      }
+     ]
+    },
+    {
+     "id": "e10",
+     "genre": "message to a friend",
+     "text": "Hei Riikka! Kysyit borssin resepti, joten tässä se tulee. Keitä ensin naudanlihaa noin kaksi tunti. Sitten kuori punajuuret, porkkanat ja perunat ja leikkaa ne pienet palat. Paista sipulia pannulla ja lisää tomaatti pyreetä. Laita kaikki kattilassa ja keitä hiljaa puoli tuntia. Lopuksi lisää valkosipulia, suolaa ja vähän sokeri. Keitto on parasta seuraava päivä. Ukrainassa me syömme sitä smetanan ja ruisleipän kanssa. Kokeile ja kerro, maistuiko se lapsille! Jos jokin on epäselva, soita minulle. Terveisin Larysa",
+     "edits": [
+      {
+       "wrong": "resepti",
+       "right": "reseptiä",
+       "kind": "object case"
+      },
+      {
+       "wrong": "kaksi tunti",
+       "right": "kaksi tuntia",
+       "kind": "partitive after number"
+      },
+      {
+       "wrong": "pienet palat",
+       "right": "pieniksi paloiksi",
+       "kind": "translative"
+      },
+      {
+       "wrong": "tomaatti pyreetä",
+       "right": "tomaattipyreetä",
+       "kind": "compound word"
+      },
+      {
+       "wrong": "kattilassa",
+       "right": "kattilaan",
+       "kind": "local case"
+      },
+      {
+       "wrong": "sokeri",
+       "right": "sokeria",
+       "kind": "partitive"
+      },
+      {
+       "wrong": "seuraava päivä",
+       "right": "seuraavana päivänä",
+       "kind": "time expression"
+      },
+      {
+       "wrong": "ruisleipän",
+       "right": "ruisleivän",
+       "kind": "consonant gradation"
+      },
+      {
+       "wrong": "epäselva",
+       "right": "epäselvää",
+       "kind": "vowel harmony and case"
+      }
+     ]
+    },
+    {
+     "id": "e11",
+     "genre": "formal message",
+     "text": "Hyvä asiakaspalvelu, tilasin verkko kaupastanne talvikengät 12. marraskuuta (tilausnumero 48213). Paketti saapui vasta kolme viikon kuluttua, ja kengät oli väärä koko. Tilasin koko 39, mutta laatikossa oli koko 37. Lisäksi vasen kengän vetoketju on rikki. Olen soittanut teitä kaksi kertaa, mutta kukaan ei ole vastanut. Haluan palauttaa kengät ja saada rahani takaisin. Voitteko lähettää minulle palautuslomake sähköpostitse? Odotan teidän vastaus tämän viikon aikana. Ystävällisin terveisin Halyna Kovalenko",
+     "edits": [
+      {
+       "wrong": "verkko kaupastanne",
+       "right": "verkkokaupastanne",
+       "kind": "compound word"
+      },
+      {
+       "wrong": "kolme",
+       "right": "kolmen",
+       "kind": "numeral case"
+      },
+      {
+       "wrong": "kengät oli",
+       "right": "kengät olivat",
+       "kind": "agreement"
+      },
+      {
+       "wrong": "väärä koko",
+       "right": "väärää kokoa",
+       "kind": "case"
+      },
+      {
+       "wrong": "koko 39",
+       "right": "koon 39",
+       "kind": "object case"
+      },
+      {
+       "wrong": "vasen",
+       "right": "vasemman",
+       "kind": "adjective agreement"
+      },
+      {
+       "wrong": "teitä",
+       "right": "teille",
+       "kind": "case after verb"
+      },
+      {
+       "wrong": "vastanut",
+       "right": "vastannut",
+       "kind": "double consonant"
+      },
+      {
+       "wrong": "palautuslomake",
+       "right": "palautuslomakkeen",
+       "kind": "object case"
+      },
+      {
+       "wrong": "teidän vastaus",
+       "right": "teidän vastaustanne",
+       "kind": "case after verb"
+      }
+     ]
+    },
+    {
+     "id": "e12",
+     "genre": "formal message",
+     "text": "Hyvä vastaanottaja, haen keittiöapulaisen paikka, josta kerroitte verkkosivuillanne. Olen 34 vuotias ja asun Vantaassa. Ukrainassa työskentelin kuusi vuosi koulun ruokalassa, jossa valmistin lounasta kolmesataa oppilaalle. Suomessa olen suorittanut hygieniapassin ja opiskellut suomi vuoden ajan. Olen ahkera ja täsmälinen ja tulen hyvin toimeen erilaiset ihmiset kanssa. Voin aloittaa työt heti ja tehdä myös viikonloppuvuoroja. Liitteenä on ansioluetteloni. Tulisin mielelläni kertoa itsestä lisää haastattelussa. Kunnioittavasti Lesia Bondar",
+     "edits": [
+      {
+       "wrong": "paikka",
+       "right": "paikkaa",
+       "kind": "case after verb"
+      },
+      {
+       "wrong": "34 vuotias",
+       "right": "34-vuotias",
+       "kind": "compound hyphen"
+      },
+      {
+       "wrong": "Vantaassa",
+       "right": "Vantaalla",
+       "kind": "place name case"
+      },
+      {
+       "wrong": "vuosi",
+       "right": "vuotta",
+       "kind": "partitive after number"
+      },
+      {
+       "wrong": "kolmesataa oppilaalle",
+       "right": "kolmellesadalle oppilaalle",
+       "kind": "numeral case"
+      },
+      {
+       "wrong": "suomi",
+       "right": "suomea",
+       "kind": "object case"
+      },
+      {
+       "wrong": "täsmälinen",
+       "right": "täsmällinen",
+       "kind": "double consonant"
+      },
+      {
+       "wrong": "erilaiset ihmiset",
+       "right": "erilaisten ihmisten",
+       "kind": "postposition case"
+      },
+      {
+       "wrong": "kertoa",
+       "right": "kertomaan",
+       "kind": "infinitive"
+      },
+      {
+       "wrong": "itsestä",
+       "right": "itsestäni",
+       "kind": "possessive suffix"
+      }
+     ]
+    },
+    {
+     "id": "e13",
+     "genre": "formal message",
+     "text": "Hei, sain teiltä eilen päätös asumistuesta. Päätöksessä lukee, että minun tulot ovat 1 900 euroa kuukaudessa, mutta se ei pidä paikkansa. Olen ollut osa-aikatyössä elokuussa lähtien ja saan nyt vain noin 1 200 euroa. Lähetin palkkatodistuksen jo syyskuun lopussa verkkopalvelu kautta. Pyydän teitä tarkistaa päätöksen. Tarvitsetteko vielä muita papereita? Minulla on kaksi alaikäiset lapset, ja vuokran maksaminen on tällä hetkellä vaikea. Toivon että asia käsitellään nopeasti. Ystävälisin terveisin Yuliia Shevchuk",
+     "edits": [
+      {
+       "wrong": "päätös",
+       "right": "päätöksen",
+       "kind": "object case"
+      },
+      {
+       "wrong": "minun tulot",
+       "right": "minun tuloni",
+       "kind": "possessive suffix"
+      },
+      {
+       "wrong": "paikkansa",
+       "right": "paikkaansa",
+       "kind": "idiom form"
+      },
+      {
+       "wrong": "elokuussa",
+       "right": "elokuusta",
+       "kind": "time expression"
+      },
+      {
+       "wrong": "verkkopalvelu",
+       "right": "verkkopalvelun",
+       "kind": "postposition case"
+      },
+      {
+       "wrong": "tarkistaa",
+       "right": "tarkistamaan",
+       "kind": "infinitive"
+      },
+      {
+       "wrong": "alaikäiset lapset",
+       "right": "alaikäistä lasta",
+       "kind": "partitive after number"
+      },
+      {
+       "wrong": "vaikea",
+       "right": "vaikeaa",
+       "kind": "predicative case"
+      },
+      {
+       "wrong": "Toivon että",
+       "right": "Toivon, että",
+       "kind": "comma"
+      },
+      {
+       "wrong": "Ystävälisin",
+       "right": "Ystävällisin",
+       "kind": "double consonant"
+      }
+     ]
+    },
+    {
+     "id": "e14",
+     "genre": "formal message",
+     "text": "Hyvä junayhtiö, matkustin 3. lokakuuta Oulusta Helsingissä. Juna lähti puolitoista tunti myöhässä, ja vaunussa ei ollut lämmitys. Vanha äitini matkusti minun kanssa, ja hän sairasti heti matkan jälkeen. Konduktööri ei osannut kertoa, miksi seisoi juna Kokkolassa niin pitkään. Myöhästyimme lisäksi lento ja jouduimme ostaa uudet liput. Mielestäni teidän pitäisitte korvata ainakin junaliput. Lähetän kuitit tämän viestin liitteenä. Pyydän kirjallinen vastaus kahden viikon kuluessa. Terveisin Serhii Melnyk",
+     "edits": [
+      {
+       "wrong": "Helsingissä",
+       "right": "Helsinkiin",
+       "kind": "local case"
+      },
+      {
+       "wrong": "tunti",
+       "right": "tuntia",
+       "kind": "partitive after number"
+      },
+      {
+       "wrong": "lämmitys",
+       "right": "lämmitystä",
+       "kind": "partitive in negation"
+      },
+      {
+       "wrong": "minun kanssa",
+       "right": "minun kanssani",
+       "kind": "possessive suffix"
+      },
+      {
+       "wrong": "sairasti",
+       "right": "sairastui",
+       "kind": "word choice"
+      },
+      {
+       "wrong": "seisoi juna",
+       "right": "juna seisoi",
+       "kind": "word order"
+      },
+      {
+       "wrong": "lento",
+       "right": "lennolta",
+       "kind": "case after verb"
+      },
+      {
+       "wrong": "ostaa",
+       "right": "ostamaan",
+       "kind": "infinitive"
+      },
+      {
+       "wrong": "teidän pitäisitte",
+       "right": "teidän pitäisi",
+       "kind": "necessity construction"
+      },
+      {
+       "wrong": "kirjallinen vastaus",
+       "right": "kirjallista vastausta",
+       "kind": "case after verb"
+      }
+     ]
+    },
+    {
+     "id": "e15",
+     "genre": "formal message",
+     "text": "Arvoisa vastaanottaja, minulla on varattu aika hammaslääkärille keskiviikkona 14.1. kello 9.15. Valitettavasti minä en pääsen silloin paikalle, koska minulla on työhaastattelu samalla aamulla. Voisinko saada uusi aika seuraavalta viikolta, mieluiten iltapäivältä? Yksi minun hampaat on ollut kipeä jo jonkin aikaa, ja särky pahenee, kun juon kylmää. En haluaisi odottaa monta viikkoja. Olen allerginen penisilliinista, joten toivon, että tieto on löytyy potilastiedoistani. Voitte soittaa minulle arkisin kello kaksi jälkeen. Kiitos avustanne! Ystävällisin terveisin Roman Tkachenko",
+     "edits": [
+      {
+       "wrong": "Valitettavasti minä en pääsen",
+       "right": "Valitettavasti minä en pääse",
+       "kind": "negative verb form"
+      },
+      {
+       "wrong": "samalla aamulla",
+       "right": "samana aamuna",
+       "kind": "time expression"
+      },
+      {
+       "wrong": "uusi aika",
+       "right": "uuden ajan",
+       "kind": "object case"
+      },
+      {
+       "wrong": "Yksi minun hampaat",
+       "right": "Yksi hampaistani",
+       "kind": "elative after numeral"
+      },
+      {
+       "wrong": "viikkoja",
+       "right": "viikkoa",
+       "kind": "partitive after quantifier"
+      },
+      {
+       "wrong": "penisilliinista",
+       "right": "penisilliinille",
+       "kind": "case after adjective"
+      },
+      {
+       "wrong": "tieto on löytyy",
+       "right": "tieto löytyy",
+       "kind": "extra verb"
+      },
+      {
+       "wrong": "kaksi",
+       "right": "kahden",
+       "kind": "numeral case"
+      }
+     ]
+    },
+    {
+     "id": "e16",
+     "genre": "formal message",
+     "text": "Hyvä hakutoimisto, haluaisin hakea lähihoitajan koulutuksessa, joka alkaa elokuussa. Olen asunut Suomessa kaksi ja puoli vuotta ja opiskellut suomea kotoutumiskoulutuksessa. Kotimaassani valmistuin sairaanhoitajana, mutta tutkintoani ei ole vielä tunnustanut. Haluaisin tietää täytyykö minä osallistua kielikokeessa. Onko mahdollista opiskelen osittain verkossa? Minulla on pieni lapsi, joka on päiväkodissa vain neljä asti. Minä kiinnostaisi myös kuulla, milloin hakuaika päätyy ja mitä todistuksia minun pitää lähettää. Kiitos etukäteen! Terveisin Inna Polishchuk",
+     "edits": [
+      {
+       "wrong": "lähihoitajan koulutuksessa",
+       "right": "lähihoitajan koulutukseen",
+       "kind": "local case"
+      },
+      {
+       "wrong": "sairaanhoitajana",
+       "right": "sairaanhoitajaksi",
+       "kind": "translative"
+      },
+      {
+       "wrong": "tunnustanut",
+       "right": "tunnustettu",
+       "kind": "passive participle"
+      },
+      {
+       "wrong": "tietää täytyykö",
+       "right": "tietää, täytyykö",
+       "kind": "comma"
+      },
+      {
+       "wrong": "minä osallistua",
+       "right": "minun osallistua",
+       "kind": "necessity construction"
+      },
+      {
+       "wrong": "kielikokeessa",
+       "right": "kielikokeeseen",
+       "kind": "case after verb"
+      },
+      {
+       "wrong": "opiskelen",
+       "right": "opiskella",
+       "kind": "infinitive"
+      },
+      {
+       "wrong": "neljä",
+       "right": "neljään",
+       "kind": "numeral case"
+      },
+      {
+       "wrong": "Minä kiinnostaisi",
+       "right": "Minua kiinnostaisi",
+       "kind": "case with verb"
+      },
+      {
+       "wrong": "päätyy",
+       "right": "päättyy",
+       "kind": "double consonant"
+      }
+     ]
+    },
+    {
+     "id": "e17",
+     "genre": "formal message",
+     "text": "Hei! Kirjoitan teille, koska viimeisin puhelinlaskuni on aivan liian suuri. Yleensä maksan noin 20 euroa, mutta tämä kerta lasku on 86 euroa. Laskussa mainitaan ulkomaan puheluita, jotka en ole soittanut. Kävin myymäläänne viime tiistaina, mutta myyja ei osannut auttaa minua. Hän vain neuvoi lähettämään sähköpostia. En aion maksaa laskun, ennen kun asia on selvitetty. Pyydän teitä tarkistamaan tilini ja lähettämään korjattu lasku. Jos ongelma jatkuu, vaihdan toinen operaattori. Asiakasnumeroni on 553 871. Taras Hnatiuk",
+     "edits": [
+      {
+       "wrong": "tämä kerta",
+       "right": "tällä kertaa",
+       "kind": "time expression"
+      },
+      {
+       "wrong": "ulkomaan puheluita",
+       "right": "ulkomaanpuheluita",
+       "kind": "compound word"
+      },
+      {
+       "wrong": "jotka",
+       "right": "joita",
+       "kind": "relative pronoun case"
+      },
+      {
+       "wrong": "myymäläänne",
+       "right": "myymälässänne",
+       "kind": "local case"
+      },
+      {
+       "wrong": "myyja",
+       "right": "myyjä",
+       "kind": "vowel harmony"
+      },
+      {
+       "wrong": "aion",
+       "right": "aio",
+       "kind": "negative verb form"
+      },
+      {
+       "wrong": "maksaa laskun",
+       "right": "maksaa laskua",
+       "kind": "partitive in negation"
+      },
+      {
+       "wrong": "ennen kun",
+       "right": "ennen kuin",
+       "kind": "conjunction"
+      },
+      {
+       "wrong": "korjattu lasku",
+       "right": "korjatun laskun",
+       "kind": "object case"
+      },
+      {
+       "wrong": "toinen operaattori",
+       "right": "toiseen operaattoriin",
+       "kind": "case after verb"
+      }
+     ]
+    },
+    {
+     "id": "e18",
+     "genre": "formal message",
+     "text": "Hyvä kaupunginhallitus, asun Kaukajärvessä ja haluaisin kertoa vaarallinen risteys. Koulun edessä ei ole liikennevalot, ja autot ajavat siinä liian kova. Viime kuukaudessa poikani melkein jäi auton alla, kun hän oli menossa kouluun. Myös muut vanhemmat ovat huolissa. Talvella tilanne on vielä enemmän paha, koska pimeää ja tie on liukkas. Ehdotan, että kaupunki rakentaa siihen hidaste tai asentaa valot. Olemme keränneet yli sata nimeä adressiin, joka on tämän kirjeen liitteenä. Toivomme pikaista vastausta. Kunnioittavasti Nadiia Moroz",
+     "edits": [
+      {
+       "wrong": "Kaukajärvessä",
+       "right": "Kaukajärvellä",
+       "kind": "place name case"
+      },
+      {
+       "wrong": "vaarallinen risteys",
+       "right": "vaarallisesta risteyksestä",
+       "kind": "case after verb"
+      },
+      {
+       "wrong": "liikennevalot",
+       "right": "liikennevaloja",
+       "kind": "partitive in negation"
+      },
+      {
+       "wrong": "kova",
+       "right": "kovaa",
+       "kind": "adverbial form"
+      },
+      {
+       "wrong": "kuukaudessa",
+       "right": "kuussa",
+       "kind": "time expression"
+      },
+      {
+       "wrong": "alla",
+       "right": "alle",
+       "kind": "local case"
+      },
+      {
+       "wrong": "huolissa",
+       "right": "huolissaan",
+       "kind": "possessive suffix"
+      },
+      {
+       "wrong": "enemmän paha",
+       "right": "pahempi",
+       "kind": "comparative"
+      },
+      {
+       "wrong": "koska pimeää",
+       "right": "koska on pimeää",
+       "kind": "missing verb"
+      },
+      {
+       "wrong": "liukkas",
+       "right": "liukas",
+       "kind": "double consonant"
+      },
+      {
+       "wrong": "hidaste",
+       "right": "hidasteen",
+       "kind": "object case"
+      }
+     ]
+    },
+    {
+     "id": "e19",
+     "genre": "formal message",
+     "text": "Hei, haluaisin irtisanoa kuntosalijäsenyys. Syy on se, että muutan työ takia Jyväskylään tammikuun alussa. Siellä ei ole teidän salianne. Sopimukseni on voimassa maaliskuu asti, mutta luin säännöissä, että muuton vuoksi sen voi lopettaa aikaisemmin. Voinko lähettää muuttoilmoitus sähköpostilla, vai pitääkö minun käydä paikan päällä? Haluan myös kiittää ryhmäliikunnan ohjaajille, joka olivat todella kannustavia. Olen käynyt salillanne kaksi vuotta, ja selkäni on nyt paljon parempi kunossa. Ystävällisin terveisin Artem Lysenko",
+     "edits": [
+      {
+       "wrong": "kuntosalijäsenyys",
+       "right": "kuntosalijäsenyyden",
+       "kind": "object case"
+      },
+      {
+       "wrong": "työ",
+       "right": "työn",
+       "kind": "postposition case"
+      },
+      {
+       "wrong": "maaliskuu",
+       "right": "maaliskuuhun",
+       "kind": "postposition case"
+      },
+      {
+       "wrong": "säännöissä",
+       "right": "säännöistä",
+       "kind": "case after verb"
+      },
+      {
+       "wrong": "muuttoilmoitus",
+       "right": "muuttoilmoituksen",
+       "kind": "object case"
+      },
+      {
+       "wrong": "ohjaajille",
+       "right": "ohjaajia",
+       "kind": "case after verb"
+      },
+      {
+       "wrong": "joka",
+       "right": "jotka",
+       "kind": "relative pronoun agreement"
+      },
+      {
+       "wrong": "parempi",
+       "right": "paremmassa",
+       "kind": "adjective agreement"
+      },
+      {
+       "wrong": "kunossa",
+       "right": "kunnossa",
+       "kind": "double consonant"
+      }
+     ]
+    },
+    {
+     "id": "e20",
+     "genre": "formal message",
+     "text": "Hyvä ravintolapäällikkö, vietimme viime lauantaina tyttäreni valmistujaisia ravintolassanne. Valitettavasti ilta ei sujui niin kuin toivoimme. Pöytämme oli varattu kello 18 mutta pääsimme istumaan vasta kolme varttia myöhemmin. Kaksi vierasta oli kasvissyöjä, ja olin kertonut siitä varauksessa. Silti heitä tarjottiin lihakeittoa. Tarjoilija ei pahoitelut tilanne, vaan näytti ärtynyt. Lasku oli 340 euroa, mikä on mielestäni liikaa tällainen palvelusta. Odotan teistä anteeksipyyntöä ja osittaista hyvitystä. Terveisin Liudmyla Kravets",
+     "edits": [
+      {
+       "wrong": "sujui",
+       "right": "sujunut",
+       "kind": "negative past"
+      },
+      {
+       "wrong": "kello 18 mutta",
+       "right": "kello 18, mutta",
+       "kind": "comma"
+      },
+      {
+       "wrong": "kasvissyöjä",
+       "right": "kasvissyöjiä",
+       "kind": "predicative case"
+      },
+      {
+       "wrong": "heitä",
+       "right": "heille",
+       "kind": "case after verb"
+      },
+      {
+       "wrong": "pahoitelut",
+       "right": "pahoitellut",
+       "kind": "double consonant"
+      },
+      {
+       "wrong": "tilanne",
+       "right": "tilannetta",
+       "kind": "case after verb"
+      },
+      {
+       "wrong": "ärtynyt",
+       "right": "ärtyneeltä",
+       "kind": "case after verb"
+      },
+      {
+       "wrong": "tällainen",
+       "right": "tällaisesta",
+       "kind": "pronoun agreement"
+      },
+      {
+       "wrong": "teistä",
+       "right": "teiltä",
+       "kind": "local case"
+      }
+     ]
+    },
+    {
+     "id": "e21",
+     "genre": "message at work / landlord / school / neighbour",
+     "text": "Hei Pekka! Kylpyhuonen hana on vuotanut jo viikko. Laitoin sen alla ämpäri, mutta se täytyy joka yö. Pelkään että vesi menee alakerran naapurin kattoon. Lisäksi seinässä suihkun vieressä on musta läikkä. Voiko se olla home? Vaimoni on raskaana, joten asia huolestuttaa meille paljon. Voisitko lähettää putkimies mahdollisimman pian? Olemme kotona joka päivä neljän jälkeen, ja aamulla voin jättää avaimen huoltoyhtiössä. Lähetän sinulle myös kuvia, niin näet, miten seinä näyttää. Terveisin Denys, asunto B 12",
+     "edits": [
+      {
+       "wrong": "Kylpyhuonen",
+       "right": "Kylpyhuoneen",
+       "kind": "vowel length"
+      },
+      {
+       "wrong": "viikko",
+       "right": "viikon",
+       "kind": "duration case"
+      },
+      {
+       "wrong": "alla",
+       "right": "alle",
+       "kind": "local case"
+      },
+      {
+       "wrong": "ämpäri",
+       "right": "ämpärin",
+       "kind": "object case"
+      },
+      {
+       "wrong": "täytyy",
+       "right": "täyttyy",
+       "kind": "double consonant"
+      },
+      {
+       "wrong": "Pelkään että",
+       "right": "Pelkään, että",
+       "kind": "comma"
+      },
+      {
+       "wrong": "home",
+       "right": "hometta",
+       "kind": "predicative case"
+      },
+      {
+       "wrong": "meille",
+       "right": "meitä",
+       "kind": "case after verb"
+      },
+      {
+       "wrong": "putkimies",
+       "right": "putkimiehen",
+       "kind": "object case"
+      },
+      {
+       "wrong": "huoltoyhtiössä",
+       "right": "huoltoyhtiöön",
+       "kind": "local case"
+      },
+      {
+       "wrong": "miten",
+       "right": "miltä",
+       "kind": "question word"
+      }
+     ]
+    },
+    {
+     "id": "e22",
+     "genre": "message at work / landlord / school / neighbour",
+     "text": "Hei Marjo! Valitettavasti en voi tulla tänään töissä, koska minun tyttärellä on korkea kuumetta. Vein hänen aamulla terveyskeskukseen, ja lääkäri määräsi antibiootteja. Hän täytyy olla kotona ainakin kolme päivää. Soitin Elinan ja kysyin, jos hän voisi tehdä iltavuoroni. Hän lupasi tulla kello kahdessa. Perjantaina olen varmasti töissä, sillä äitini lentää huomenna Suomeen ja auttaa meitä. Voin tehdä ylimääräinen vuoro ensi viikonloppuna, jos se sopii sinulle. Lähetän lääkärin todistuksen heti, kun saan sen. Olen pahoillani tästä tilanteesta. Terveisin Olha",
+     "edits": [
+      {
+       "wrong": "tänään töissä",
+       "right": "tänään töihin",
+       "kind": "local case"
+      },
+      {
+       "wrong": "minun tyttärellä",
+       "right": "minun tyttärelläni",
+       "kind": "possessive suffix"
+      },
+      {
+       "wrong": "kuumetta",
+       "right": "kuume",
+       "kind": "case"
+      },
+      {
+       "wrong": "hänen",
+       "right": "hänet",
+       "kind": "object pronoun"
+      },
+      {
+       "wrong": "Hän täytyy",
+       "right": "Hänen täytyy",
+       "kind": "necessity construction"
+      },
+      {
+       "wrong": "Elinan",
+       "right": "Elinalle",
+       "kind": "case after verb"
+      },
+      {
+       "wrong": "jos hän voisi",
+       "right": "voisiko hän",
+       "kind": "indirect question"
+      },
+      {
+       "wrong": "kahdessa",
+       "right": "kahdelta",
+       "kind": "time expression"
+      },
+      {
+       "wrong": "ylimääräinen vuoro",
+       "right": "ylimääräisen vuoron",
+       "kind": "object case"
+      },
+      {
+       "wrong": "lääkärin todistuksen",
+       "right": "lääkärintodistuksen",
+       "kind": "compound word"
+      }
+     ]
+    },
+    {
+     "id": "e23",
+     "genre": "message at work / landlord / school / neighbour",
+     "text": "Hyvä opettaja, poikani Maksym on teidän luokalla (3B). Hän kertoi että luokka lähtee toukokuussa retkelle Korkeasaarelle. Haluaisin kysyä muutama asia. Paljonko retki maksa, ja mihin mennessä se pitää maksaa? Tarvitseeko lapsi omat eväät? Maksym ei saa syödä pähkinät, koska hän on niille hyvin allerginen. Hänellä on aina lääke reppussa, mutta hän ei uskalla ottamaan sitä yksin. Voisin lähteä mukaan retkellä, jos tarvitsette aikuisia apuun. Minulla on silloin vapaa päivä. Ystävällisin terveisin Hanna Rudenko",
+     "edits": [
+      {
+       "wrong": "luokalla",
+       "right": "luokallanne",
+       "kind": "possessive suffix"
+      },
+      {
+       "wrong": "Hän kertoi että",
+       "right": "Hän kertoi, että",
+       "kind": "comma"
+      },
+      {
+       "wrong": "Korkeasaarelle",
+       "right": "Korkeasaareen",
+       "kind": "place name case"
+      },
+      {
+       "wrong": "muutama asia",
+       "right": "muutaman asian",
+       "kind": "object case"
+      },
+      {
+       "wrong": "retki maksa",
+       "right": "retki maksaa",
+       "kind": "verb form"
+      },
+      {
+       "wrong": "pähkinät",
+       "right": "pähkinöitä",
+       "kind": "partitive in negation"
+      },
+      {
+       "wrong": "reppussa",
+       "right": "repussa",
+       "kind": "consonant gradation"
+      },
+      {
+       "wrong": "ottamaan",
+       "right": "ottaa",
+       "kind": "infinitive"
+      },
+      {
+       "wrong": "retkellä",
+       "right": "retkelle",
+       "kind": "local case"
+      },
+      {
+       "wrong": "vapaa päivä",
+       "right": "vapaapäivä",
+       "kind": "compound word"
+      }
+     ]
+    },
+    {
+     "id": "e24",
+     "genre": "message at work / landlord / school / neighbour",
+     "text": "Hyvät naapurit! Juhlimme lauantaina mieheni viisikymppiset, joten meiltä voi kuulua tavallista enemmän ääntä. Vieraat tulevat noin kaksikymmentä, ja osa heistä soittaa kitaraa ja laulaa. Lupaamme lopettaa musiiki viimeistään yksitoista. Jos melu häiritsee teille, voitte soittaa minulle tai koputtaa oveen. Autot pysäköimme kadulla, jotta pihan paikat pysyvät vapaina. Olette myös lämpimästi tervetuloa maistaa kakkua. Siivoamme sunnuntaina rappu käytävän, vaikka ei olekaan meidän siivousvuoromme. Kiitos ymmärryksestä! Terveisin Zoia ja Petro, asunto 7",
+     "edits": [
+      {
+       "wrong": "viisikymppiset",
+       "right": "viisikymppisiä",
+       "kind": "case after verb"
+      },
+      {
+       "wrong": "Vieraat tulevat",
+       "right": "Vieraita tulee",
+       "kind": "existential clause"
+      },
+      {
+       "wrong": "musiiki",
+       "right": "musiikin",
+       "kind": "object case"
+      },
+      {
+       "wrong": "yksitoista",
+       "right": "yhdeltätoista",
+       "kind": "time expression"
+      },
+      {
+       "wrong": "teille",
+       "right": "teitä",
+       "kind": "case after verb"
+      },
+      {
+       "wrong": "kadulla",
+       "right": "kadulle",
+       "kind": "local case"
+      },
+      {
+       "wrong": "tervetuloa",
+       "right": "tervetulleita",
+       "kind": "word choice"
+      },
+      {
+       "wrong": "maistaa",
+       "right": "maistamaan",
+       "kind": "infinitive"
+      },
+      {
+       "wrong": "rappu käytävän",
+       "right": "rappukäytävän",
+       "kind": "compound word"
+      }
+     ]
+    },
+    {
+     "id": "e25",
+     "genre": "message at work / landlord / school / neighbour",
+     "text": "Hei Jukka! En ehtinyt eilen puhua sinun kanssa, joten kirjoitan lyhyesti. Varaston uusi ohjelma ei toimii kunnolla. Kun skannaan paketin, ohjelma näyttää väärä osoite. Eilen kolme lähetystä menivät tämän takia väärälle kaupungille, ja asiakkaat olivat vihaisia. Kerroin asiasta jo vuoropäällikölle, mutta hän on lomassa maanantaihin asti. Tiedätkö kenelle meidän pitäisi ilmoitamme viasta? Siihen asti kirjoitan osoitteet käsillä, vaikka se vie paljon aika. Olisi hyvä järjestää myös koulutus, koska moni ei osaa vielä käyttää ohjelmaa. Terveisin Vadym",
+     "edits": [
+      {
+       "wrong": "sinun kanssa",
+       "right": "sinun kanssasi",
+       "kind": "possessive suffix"
+      },
+      {
+       "wrong": "toimii",
+       "right": "toimi",
+       "kind": "negative verb form"
+      },
+      {
+       "wrong": "väärä osoite",
+       "right": "väärän osoitteen",
+       "kind": "object case"
+      },
+      {
+       "wrong": "lähetystä menivät",
+       "right": "lähetystä meni",
+       "kind": "agreement"
+      },
+      {
+       "wrong": "väärälle kaupungille",
+       "right": "väärään kaupunkiin",
+       "kind": "local case"
+      },
+      {
+       "wrong": "lomassa",
+       "right": "lomalla",
+       "kind": "local case"
+      },
+      {
+       "wrong": "Tiedätkö kenelle",
+       "right": "Tiedätkö, kenelle",
+       "kind": "comma"
+      },
+      {
+       "wrong": "ilmoitamme",
+       "right": "ilmoittaa",
+       "kind": "infinitive"
+      },
+      {
+       "wrong": "käsillä",
+       "right": "käsin",
+       "kind": "word choice"
+      },
+      {
+       "wrong": "aika",
+       "right": "aikaa",
+       "kind": "partitive after quantifier"
+      }
+     ]
+    },
+    {
+     "id": "e26",
+     "genre": "message at work / landlord / school / neighbour",
+     "text": "Hei! Tänään Sofiian hakee päiväkodissa hänen isoäiti, koska olen töissä iltana asti. Isoäidin nimi on Valentyna, ja hän ottaa passi mukaan. Hän ei puhu suomea, mutta ymmärtä vähän. Sofiia on ollut hieman nuhainen, joten hän voi jäädä sisällä, jos ulkona on kova pakkanen. Vaihtovaatteet ja uudet kumi saappaat ovat sinisessä kassissa. Eilen Sofiian lapaset hävittivät. Ne ovat punaiset, ja niissä valkoiset pilkut. Jos löydätte ne, voisitteko laittaa ne hänen lokeroon? Mukavaa päivää! Terveisin Kristina",
+     "edits": [
+      {
+       "wrong": "päiväkodissa",
+       "right": "päiväkodista",
+       "kind": "local case"
+      },
+      {
+       "wrong": "hänen isoäiti",
+       "right": "hänen isoäitinsä",
+       "kind": "possessive suffix"
+      },
+      {
+       "wrong": "iltana",
+       "right": "iltaan",
+       "kind": "postposition case"
+      },
+      {
+       "wrong": "passi",
+       "right": "passin",
+       "kind": "object case"
+      },
+      {
+       "wrong": "ymmärtä",
+       "right": "ymmärtää",
+       "kind": "vowel length"
+      },
+      {
+       "wrong": "sisällä",
+       "right": "sisälle",
+       "kind": "local case"
+      },
+      {
+       "wrong": "kumi saappaat",
+       "right": "kumisaappaat",
+       "kind": "compound word"
+      },
+      {
+       "wrong": "hävittivät",
+       "right": "hävisivät",
+       "kind": "word choice"
+      },
+      {
+       "wrong": "niissä valkoiset pilkut",
+       "right": "niissä on valkoisia pilkkuja",
+       "kind": "missing verb and partitive"
+      },
+      {
+       "wrong": "hänen lokeroon",
+       "right": "hänen lokeroonsa",
+       "kind": "possessive suffix"
+      }
+     ]
+    },
+    {
+     "id": "e27",
+     "genre": "message at work / landlord / school / neighbour",
+     "text": "Hei Tuula, haluaisin sopia minun kesälomasta. Voisinko pitää kolme viikkoa heinäkuussa ja yksi viikko elokuun lopussa? Elokuussa siskoni menee naimisissa Lvivissä, enkä haluaisi jättää häät väliin. Tiedän, että heinäkuussa moni muukin haluaa lomaan, joten voin myös joustaa vähän. Toinen asia koskee työvaatteistani. Takin vetoketju on mennyt riki, ja kengät ovat jo kuluneet. Voinko tilaan uudet? Kokoni on M, ja kengän numeroni on 43. Voimme jutella tämä myös kahvitauolla. Terveisin Ihor",
+     "edits": [
+      {
+       "wrong": "minun kesälomasta",
+       "right": "minun kesälomastani",
+       "kind": "possessive suffix"
+      },
+      {
+       "wrong": "yksi viikko",
+       "right": "yhden viikon",
+       "kind": "object case"
+      },
+      {
+       "wrong": "naimisissa",
+       "right": "naimisiin",
+       "kind": "local case"
+      },
+      {
+       "wrong": "häät",
+       "right": "häitä",
+       "kind": "partitive in negation"
+      },
+      {
+       "wrong": "lomaan",
+       "right": "lomalle",
+       "kind": "local case"
+      },
+      {
+       "wrong": "työvaatteistani",
+       "right": "työvaatteitani",
+       "kind": "case after verb"
+      },
+      {
+       "wrong": "riki",
+       "right": "rikki",
+       "kind": "double consonant"
+      },
+      {
+       "wrong": "Voinko tilaan",
+       "right": "Voinko tilata",
+       "kind": "infinitive"
+      },
+      {
+       "wrong": "kengän numeroni",
+       "right": "kengännumeroni",
+       "kind": "compound word"
+      },
+      {
+       "wrong": "tämä",
+       "right": "tästä",
+       "kind": "case after verb"
+      }
+     ]
+    },
+    {
+     "id": "e28",
+     "genre": "message at work / landlord / school / neighbour",
+     "text": "Hyvä isännöitsijä, kirjoitan taloyhtiömme pesutupasta. Toinen pesukone on ollut epäkunnossa jo syksy asti, ja siksi jonot ovat pitkiä. Lisäksi jotkut asukkaat ei noudata varauslista. Viime sunnuntaina märät vaatteeni olivat heitetty lattialla, vaikka oma vuoroni ei ollut vielä päättynyt. Olisiko mahdollista ottaa käytössä sähköinen varausjärjestelmä? Sellainen on ystäväni talossa, ja se toimii hyvin. Myös kuivaushuoneessa haisee paha, koska ilman vaihto ei toimi. Olen valmis auttaa, jos tarvitsette vapaaehtoisia. Terveisin Alina Savchuk, C 31",
+     "edits": [
+      {
+       "wrong": "pesutupasta",
+       "right": "pesutuvasta",
+       "kind": "consonant gradation"
+      },
+      {
+       "wrong": "syksy",
+       "right": "syksystä",
+       "kind": "postposition case"
+      },
+      {
+       "wrong": "ei noudata",
+       "right": "eivät noudata",
+       "kind": "agreement"
+      },
+      {
+       "wrong": "varauslista",
+       "right": "varauslistaa",
+       "kind": "case after verb"
+      },
+      {
+       "wrong": "olivat heitetty",
+       "right": "oli heitetty",
+       "kind": "passive form"
+      },
+      {
+       "wrong": "lattialla",
+       "right": "lattialle",
+       "kind": "local case"
+      },
+      {
+       "wrong": "käytössä",
+       "right": "käyttöön",
+       "kind": "local case"
+      },
+      {
+       "wrong": "paha",
+       "right": "pahalle",
+       "kind": "case after verb"
+      },
+      {
+       "wrong": "ilman vaihto",
+       "right": "ilmanvaihto",
+       "kind": "compound word"
+      },
+      {
+       "wrong": "auttaa",
+       "right": "auttamaan",
+       "kind": "infinitive"
+      }
+     ]
+    },
+    {
+     "id": "e29",
+     "genre": "message at work / landlord / school / neighbour",
+     "text": "Hei Kirsi! Kiitos eilinen tunnista, se oli mielenkiintoinen. En valitettavasti pääse kurssille torstaina, koska minulla on tapaaminen pankkissa. Voisitko lähettää minulle tehtävät etukäteen? Yritän tehdä ne kotona viikonloppu aikana. Minulla on myös kysymys verbista. En ymmärrä, milloin käyttää imperfektiä ja milloin perfektiä. Kun puhun naapurini kanssa, sekoitan ne koko ajan. Voisimmeko harjoitella tätä vielä kerta? Luulen että muillakin on sama ongelma. Lisäksi tarvitsen todistus siitä, että osallistun kurssissa. Työnantajani pyysi sitä. Terveisin Mykola",
+     "edits": [
+      {
+       "wrong": "eilinen",
+       "right": "eilisestä",
+       "kind": "adjective agreement"
+      },
+      {
+       "wrong": "pankkissa",
+       "right": "pankissa",
+       "kind": "consonant gradation"
+      },
+      {
+       "wrong": "viikonloppu",
+       "right": "viikonlopun",
+       "kind": "postposition case"
+      },
+      {
+       "wrong": "verbista",
+       "right": "verbeistä",
+       "kind": "vowel harmony and number"
+      },
+      {
+       "wrong": "käyttää",
+       "right": "käytetään",
+       "kind": "passive"
+      },
+      {
+       "wrong": "kerta",
+       "right": "kerran",
+       "kind": "time expression"
+      },
+      {
+       "wrong": "Luulen että",
+       "right": "Luulen, että",
+       "kind": "comma"
+      },
+      {
+       "wrong": "todistus",
+       "right": "todistuksen",
+       "kind": "object case"
+      },
+      {
+       "wrong": "kurssissa",
+       "right": "kurssille",
+       "kind": "case after verb"
+      }
+     ]
+    },
+    {
+     "id": "e30",
+     "genre": "message at work / landlord / school / neighbour",
+     "text": "Hei Ritva, muutan pois asunnosta 28. helmikuu, kuten sovimme puhelimessa. Siivoan asunto huolellisesti ja maalaan olohuoneen seinän, jossa on pieni naarmu. Voisimmeko tarkistaa asunnon yhdessä muutto päivänä? Silloin voin myös annan kaikki avaimet takaisin. Vuokravakuus on 950 euroa, ja toivon, että palautat se kaksi viikon sisällä. Tilinumeroni on sama kun ennen. Jätän asunnossa verhot ja keittiön hyllyn, jos uusi vuokralainen haluaa ne. Olen vihtynyt täällä hyvin ja kiitän sinulle kaikesta. Terveisin Vira Panchenko",
+     "edits": [
+      {
+       "wrong": "helmikuu",
+       "right": "helmikuuta",
+       "kind": "date form"
+      },
+      {
+       "wrong": "asunto",
+       "right": "asunnon",
+       "kind": "object case"
+      },
+      {
+       "wrong": "muutto päivänä",
+       "right": "muuttopäivänä",
+       "kind": "compound word"
+      },
+      {
+       "wrong": "annan",
+       "right": "antaa",
+       "kind": "infinitive"
+      },
+      {
+       "wrong": "palautat se",
+       "right": "palautat sen",
+       "kind": "object pronoun"
+      },
+      {
+       "wrong": "kaksi",
+       "right": "kahden",
+       "kind": "numeral case"
+      },
+      {
+       "wrong": "kun",
+       "right": "kuin",
+       "kind": "conjunction"
+      },
+      {
+       "wrong": "asunnossa",
+       "right": "asuntoon",
+       "kind": "local case"
+      },
+      {
+       "wrong": "vihtynyt",
+       "right": "viihtynyt",
+       "kind": "vowel length"
+      },
+      {
+       "wrong": "sinulle",
+       "right": "sinua",
+       "kind": "case after verb"
+      }
+     ]
+    },
+    {
+     "id": "e31",
+     "genre": "opinion text",
+     "text": "Mielestäni oppilaat ei pitäisi käyttää puhelinta oppitunneilla. Puhelin häiritsee keskittymistä, ja opetajan on vaikeaa opettaa, kun puolet luokasta katsoo videoita. Omassa lapsuudessani meillä ei ollut älypuhelimet, ja välitunneilla me leikkimme ja juttelimme. Nykyään monet lapset istuvat hiljainen ruudun edessä. Toisaalta puhelimesta on hyöty, jos lapsen täytyy soittaa kotona. Siksi ehdotan, että puhelimet kerätään aamulla laatikossa ja annetaan takaisin koulupäivä jälkeen. Näin kaikki oppisivat paremmin ja ystävyyssuhteet vahvistuisivat. Vanhempien pitää näyttää hyvä esimerkki.",
+     "edits": [
+      {
+       "wrong": "oppilaat ei",
+       "right": "oppilaiden ei",
+       "kind": "necessity construction"
+      },
+      {
+       "wrong": "opetajan",
+       "right": "opettajan",
+       "kind": "double consonant"
+      },
+      {
+       "wrong": "älypuhelimet",
+       "right": "älypuhelimia",
+       "kind": "partitive in negation"
+      },
+      {
+       "wrong": "leikkimme",
+       "right": "leikimme",
+       "kind": "consonant gradation"
+      },
+      {
+       "wrong": "hiljainen",
+       "right": "hiljaa",
+       "kind": "adverb form"
+      },
+      {
+       "wrong": "hyöty",
+       "right": "hyötyä",
+       "kind": "partitive"
+      },
+      {
+       "wrong": "kotona",
+       "right": "kotiin",
+       "kind": "local case"
+      },
+      {
+       "wrong": "laatikossa",
+       "right": "laatikkoon",
+       "kind": "local case"
+      },
+      {
+       "wrong": "koulupäivä",
+       "right": "koulupäivän",
+       "kind": "postposition case"
+      },
+      {
+       "wrong": "hyvä esimerkki",
+       "right": "hyvää esimerkkiä",
+       "kind": "partitive object"
+      }
+     ]
+    },
+    {
+     "id": "e32",
+     "genre": "opinion text",
+     "text": "Monet sanovat, että auto on välttämätön. Minä olen eri mielessä, ainakin jos asuu kaupunkissa. Itse myyin autoni viime kevät ja nyt kuljen töihin bussissa tai pyörällä. Säästän joka kuukausi noin kaksisataa euroa ja olen myös terveellisempi. Autot saastuttavat ilmaa ja vievät paljon tila. Tietysti maalla tilanne on toinen, koska siellä bussit kulkevat harvoin. Valtion pitäisi tukea joukkoliikenne enemmän, jotta liput olisivat halvempia. Jos matka maksaisi vain euron, yhä useampi jättäisi auto kotona. Se olisi hyväksi meille kaikkille.",
+     "edits": [
+      {
+       "wrong": "mielessä",
+       "right": "mieltä",
+       "kind": "idiom form"
+      },
+      {
+       "wrong": "kaupunkissa",
+       "right": "kaupungissa",
+       "kind": "consonant gradation"
+      },
+      {
+       "wrong": "myyin",
+       "right": "myin",
+       "kind": "past tense form"
+      },
+      {
+       "wrong": "kevät",
+       "right": "keväänä",
+       "kind": "time expression"
+      },
+      {
+       "wrong": "bussissa",
+       "right": "bussilla",
+       "kind": "local case"
+      },
+      {
+       "wrong": "terveellisempi",
+       "right": "terveempi",
+       "kind": "word choice"
+      },
+      {
+       "wrong": "paljon tila",
+       "right": "paljon tilaa",
+       "kind": "partitive after quantifier"
+      },
+      {
+       "wrong": "joukkoliikenne",
+       "right": "joukkoliikennettä",
+       "kind": "case after verb"
+      },
+      {
+       "wrong": "jättäisi auto",
+       "right": "jättäisi auton",
+       "kind": "object case"
+      },
+      {
+       "wrong": "kotona",
+       "right": "kotiin",
+       "kind": "local case"
+      },
+      {
+       "wrong": "kaikkille",
+       "right": "kaikille",
+       "kind": "consonant gradation"
+      }
+     ]
+    },
+    {
+     "id": "e33",
+     "genre": "opinion text",
+     "text": "Etätyö on yleistynyt viime vuosissa. Minusta siinä on sekä hyviä että huonot puolet. Hyvä puoli on se, että ei tarvitse matkustaa, ja aikaa jää enemmän perheelle. Kotona on myös helpompi keskityä vaikeisiin tehtäviin. Huono puoli on yksinäisyys. Maahanmuuttajalle työpaikka on paras paikka oppimaan suomea, ja kotona kukaan puhuu kanssani. Lisäksi jotkut ei osaa lopettaa työtä illalla, vaan vastaavat sähköpostille yömyöhään. Mielestäni paras ratkaisu on että työskennellä kaksi päivää etänä ja loput toimistolla. Silloin saa molemmat tapojen edut.",
+     "edits": [
+      {
+       "wrong": "vuosissa",
+       "right": "vuosina",
+       "kind": "time expression"
+      },
+      {
+       "wrong": "huonot puolet",
+       "right": "huonoja puolia",
+       "kind": "partitive plural"
+      },
+      {
+       "wrong": "keskityä vaikeisiin",
+       "right": "keskittyä vaikeisiin",
+       "kind": "double consonant"
+      },
+      {
+       "wrong": "oppimaan",
+       "right": "oppia",
+       "kind": "infinitive"
+      },
+      {
+       "wrong": "kukaan puhuu",
+       "right": "kukaan ei puhu",
+       "kind": "missing negation"
+      },
+      {
+       "wrong": "jotkut ei osaa",
+       "right": "jotkut eivät osaa",
+       "kind": "agreement"
+      },
+      {
+       "wrong": "sähköpostille",
+       "right": "sähköposteihin",
+       "kind": "case after verb"
+      },
+      {
+       "wrong": "paras ratkaisu on että työskennellä",
+       "right": "paras ratkaisu on työskennellä",
+       "kind": "extra conjunction"
+      },
+      {
+       "wrong": "molemmat",
+       "right": "molempien",
+       "kind": "agreement"
+      }
+     ]
+    },
+    {
+     "id": "e34",
+     "genre": "opinion text",
+     "text": "Pitäisikö epäterveelisen ruoan olla kalliimpaa? Minun mielestä kyllä. Suomessa karkit ja limsat maksavat vähän, kun taas tuoreet marjat ja vihannekset ovat talvella kallita. Köyhä perhe ostaa sitä, mihin on vara. Jos valtio alentaisi hedelmien veroa ja korottaisi makeisten veroa, ihmiset syövät terveellisemmin. Jotkut ajattelevat, että jokainen pitää itse päättää, mitä syö. Ymmärrän heille, mutta sairauksien hoito maksaa meille kaikille. Lapset täytyy opettaa jo varhain, miten valmistetaan hyvä kotiruoka. Se on paras läke.",
+     "edits": [
+      {
+       "wrong": "epäterveelisen",
+       "right": "epäterveellisen",
+       "kind": "double consonant"
+      },
+      {
+       "wrong": "Minun mielestä",
+       "right": "Minun mielestäni",
+       "kind": "possessive suffix"
+      },
+      {
+       "wrong": "kallita",
+       "right": "kalliita",
+       "kind": "vowel length"
+      },
+      {
+       "wrong": "vara",
+       "right": "varaa",
+       "kind": "partitive"
+      },
+      {
+       "wrong": "syövät",
+       "right": "söisivät",
+       "kind": "conditional"
+      },
+      {
+       "wrong": "jokainen pitää",
+       "right": "jokaisen pitää",
+       "kind": "necessity construction"
+      },
+      {
+       "wrong": "heille",
+       "right": "heitä",
+       "kind": "case after verb"
+      },
+      {
+       "wrong": "Lapset täytyy",
+       "right": "Lapsille täytyy",
+       "kind": "case after verb"
+      },
+      {
+       "wrong": "hyvä kotiruoka",
+       "right": "hyvää kotiruokaa",
+       "kind": "partitive object"
+      },
+      {
+       "wrong": "läke",
+       "right": "lääke",
+       "kind": "spelling"
+      }
+     ]
+    },
+    {
+     "id": "e35",
+     "genre": "opinion text",
+     "text": "Voiko koira pitää kerrostalossa? Tämä aihe keskustellaan usein. Minulla on itselläni pieni koira, ja tiedän että se on iso vastuu. Koira pitää viedä ulkona vähintään kolme kertaa päivässä, myös sateella ja pakkasella. Jos omistaja on töissä koko päivä, koira haukkuu ikävästä ja häiritsee naapureille. Toisaalta lemmikki tekee ihmisen onnellinen ja pakottaa hänet liikkua. Olen tutustunut monet ihmiset koirapuistossa. Mielestäni kerrostalossa voi pitää koiraa, jos siitä huolehditaan hyvin ja sen jätokset kerätään aina pois.",
+     "edits": [
+      {
+       "wrong": "koira pitää",
+       "right": "koiraa pitää",
+       "kind": "object case"
+      },
+      {
+       "wrong": "Tämä aihe",
+       "right": "Tästä aiheesta",
+       "kind": "case after verb"
+      },
+      {
+       "wrong": "ja tiedän että",
+       "right": "ja tiedän, että",
+       "kind": "comma"
+      },
+      {
+       "wrong": "ulkona",
+       "right": "ulos",
+       "kind": "local case"
+      },
+      {
+       "wrong": "päivä,",
+       "right": "päivän,",
+       "kind": "duration case"
+      },
+      {
+       "wrong": "naapureille",
+       "right": "naapureita",
+       "kind": "case after verb"
+      },
+      {
+       "wrong": "onnellinen",
+       "right": "onnelliseksi",
+       "kind": "translative"
+      },
+      {
+       "wrong": "liikkua",
+       "right": "liikkumaan",
+       "kind": "infinitive"
+      },
+      {
+       "wrong": "monet ihmiset",
+       "right": "moneen ihmiseen",
+       "kind": "case after verb"
+      },
+      {
+       "wrong": "jätokset",
+       "right": "jätökset",
+       "kind": "vowel harmony"
+      }
+     ]
+    },
+    {
+     "id": "e36",
+     "genre": "opinion text",
+     "text": "Usein kysytään, pitääkö maahanmuuttaja oppia suomea ennen työn aloittaminen. Minun mielestäni kieli oppii parhaiten töissä. Kurssilla opimme kielioppia, mutta oikeassa elämässä ihmiset puhuvat nopeesti ja käyttävät murteita. Kun aloitin siivoojana, en ymmärsin melkein mitään. Puoli vuoden kuluttua pystyin jo vitsailla työkavereiden kanssa. Toki joissakin töissä, esimerkiksi sairaalassa, kielitaito täytyy olla hyvä heti alusta. Työnantajien pitäisi olla rohkeampi ja antaa ihmisiä mahdollisuus. Aksentti ei ole ongelma, jos ihminen on motivoitunut.",
+     "edits": [
+      {
+       "wrong": "maahanmuuttaja",
+       "right": "maahanmuuttajan",
+       "kind": "necessity construction"
+      },
+      {
+       "wrong": "aloittaminen",
+       "right": "aloittamista",
+       "kind": "preposition case"
+      },
+      {
+       "wrong": "kieli oppii",
+       "right": "kieltä oppii",
+       "kind": "object case"
+      },
+      {
+       "wrong": "nopeesti",
+       "right": "nopeasti",
+       "kind": "spoken form"
+      },
+      {
+       "wrong": "en ymmärsin",
+       "right": "en ymmärtänyt",
+       "kind": "negative past"
+      },
+      {
+       "wrong": "Puoli",
+       "right": "Puolen",
+       "kind": "numeral case"
+      },
+      {
+       "wrong": "vitsailla",
+       "right": "vitsailemaan",
+       "kind": "infinitive"
+      },
+      {
+       "wrong": "kielitaito",
+       "right": "kielitaidon",
+       "kind": "necessity construction"
+      },
+      {
+       "wrong": "rohkeampi",
+       "right": "rohkeampia",
+       "kind": "predicative agreement"
+      },
+      {
+       "wrong": "ihmisiä",
+       "right": "ihmisille",
+       "kind": "case after verb"
+      }
+     ]
+    },
+    {
+     "id": "e37",
+     "genre": "opinion text",
+     "text": "Lapin matkailu kasvaa joka vuosi. Se tuo alueella rahaa ja uudet työpaikat, mikä on tietenkin hienoa. Kävin itse Rovaniemessä viime talvena ja näin revontulet ensimmäisellä kerralla. Samalla huomasin että kaikkialla oli liikaa turistit. Hotellit ovat niin kaliita, etteivät tavalliset suomalaiset voi lomailla siellä. Myös luonto karsii, kun metsiin rakennetaan lisää teitä ja mökkejä. En halua kieltää matkailun, mutta sitä pitäisi rajoittaa. Matkailijat pitäisi kunnioittaa paikallisten elämää ja luontoa. Muuten Lappi menettää sen, minkä takia sinne matkustetaan.",
+     "edits": [
+      {
+       "wrong": "alueella",
+       "right": "alueelle",
+       "kind": "local case"
+      },
+      {
+       "wrong": "uudet työpaikat",
+       "right": "uusia työpaikkoja",
+       "kind": "partitive plural"
+      },
+      {
+       "wrong": "Rovaniemessä",
+       "right": "Rovaniemellä",
+       "kind": "place name case"
+      },
+      {
+       "wrong": "ensimmäisellä kerralla",
+       "right": "ensimmäistä kertaa",
+       "kind": "time expression"
+      },
+      {
+       "wrong": "Samalla huomasin että",
+       "right": "Samalla huomasin, että",
+       "kind": "comma"
+      },
+      {
+       "wrong": "turistit",
+       "right": "turisteja",
+       "kind": "partitive after quantifier"
+      },
+      {
+       "wrong": "kaliita",
+       "right": "kalliita",
+       "kind": "double consonant"
+      },
+      {
+       "wrong": "karsii",
+       "right": "kärsii",
+       "kind": "vowel harmony"
+      },
+      {
+       "wrong": "matkailun",
+       "right": "matkailua",
+       "kind": "partitive in negation"
+      },
+      {
+       "wrong": "Matkailijat",
+       "right": "Matkailijoiden",
+       "kind": "necessity construction"
+      }
+     ]
+    },
+    {
+     "id": "e38",
+     "genre": "opinion text",
+     "text": "Minusta kirpputorit ovat loistava keksintö. Ostan siellä melkein kaikki minun vaatteet ja lasteni lelut. Tavarat ovat halpoja, ja usein he ovat lähes uusia. Samalla säästän luontoa, koska uusien vaatteiden tuotanto kulutta valtavasti vesi. Jotkut tuttujeni mielestä käytetyt vaatteet ovat likaisia, mutta sehän on vain ennakko luulo. Kaikki voi pestä. Kannattaa kuitenkin tarkistaa housujen ja takkien saumat ennen ostamista. Nettikirpputoreilla täytyy olla varovainen, sillä siellä liikkuu myös huijarit. Toivon, että yhä useampi antaisi vanhat tavarat uuden elämän.",
+     "edits": [
+      {
+       "wrong": "Ostan siellä",
+       "right": "Ostan sieltä",
+       "kind": "local case"
+      },
+      {
+       "wrong": "kaikki minun vaatteet",
+       "right": "kaikki minun vaatteeni",
+       "kind": "possessive suffix"
+      },
+      {
+       "wrong": "usein he",
+       "right": "usein ne",
+       "kind": "pronoun choice"
+      },
+      {
+       "wrong": "kulutta",
+       "right": "kuluttaa",
+       "kind": "vowel length"
+      },
+      {
+       "wrong": "vesi",
+       "right": "vettä",
+       "kind": "partitive"
+      },
+      {
+       "wrong": "Jotkut",
+       "right": "Joidenkin",
+       "kind": "agreement"
+      },
+      {
+       "wrong": "ennakko luulo",
+       "right": "ennakkoluulo",
+       "kind": "compound word"
+      },
+      {
+       "wrong": "Kaikki voi",
+       "right": "Kaiken voi",
+       "kind": "object case"
+      },
+      {
+       "wrong": "huijarit",
+       "right": "huijareita",
+       "kind": "existential clause"
+      },
+      {
+       "wrong": "vanhat tavarat",
+       "right": "vanhoille tavaroille",
+       "kind": "case after verb"
+      }
+     ]
+    },
+    {
+     "id": "e39",
+     "genre": "opinion text",
+     "text": "Kotimaassani vanhukset asuvat yleensä heidän lasten kanssa. Suomessa moni vanhus asuu yksin tai hoitokodissa, ja se tuntui minulle aluksi outo. Nyt ymmärrän, että itsenäisyys on Suomalaisille hyvin tärkeää. Olen työskennelyt vuoden kotihoidossa ja nähnyt, kuinka yksinäisiä jotkut asiakkaat ovat. He odottavat minut enemmän kuin lääkkeitään. Mielestäni aikuiset lapset pitäisi käydä vanhempiensa luokse useammin tai ainakin soittaa heidät. Myös naapurit voivat auttaa: pieni hetki kahvikupin ääressä ei maksa mitään. Joku päivä mekin olemme vanhoja.",
+     "edits": [
+      {
+       "wrong": "heidän lasten kanssa",
+       "right": "lastensa kanssa",
+       "kind": "possessive suffix"
+      },
+      {
+       "wrong": "minulle",
+       "right": "minusta",
+       "kind": "case after verb"
+      },
+      {
+       "wrong": "outo",
+       "right": "oudolta",
+       "kind": "case after verb"
+      },
+      {
+       "wrong": "Suomalaisille",
+       "right": "suomalaisille",
+       "kind": "capital letter"
+      },
+      {
+       "wrong": "työskennelyt",
+       "right": "työskennellyt",
+       "kind": "double consonant"
+      },
+      {
+       "wrong": "minut",
+       "right": "minua",
+       "kind": "case after verb"
+      },
+      {
+       "wrong": "aikuiset lapset pitäisi",
+       "right": "aikuisten lasten pitäisi",
+       "kind": "necessity construction"
+      },
+      {
+       "wrong": "luokse",
+       "right": "luona",
+       "kind": "local case"
+      },
+      {
+       "wrong": "heidät",
+       "right": "heille",
+       "kind": "case after verb"
+      },
+      {
+       "wrong": "Joku päivä",
+       "right": "Jonain päivänä",
+       "kind": "time expression"
+      }
+     ]
+    },
+    {
+     "id": "e40",
+     "genre": "opinion text",
+     "text": "Lasten harrastukset ovat nykyään liian kallis. Poikani pelaa jalkapallo, ja maksamme seuralle yli sata euroa kuukausi. Lisäksi tarvitaan kengät, pallo ja rahaa turnaus matkoihin. Kaikki perheet ei ole siihen mahdollisuutta, ja silloin lapsi jää ilman ystävät. Minun lapsuudessani koulu järjesti ilmaisia kerhoja, jossa saimme laulaa, piirtää ja urheilla. Samanlainen järjestelmä sopisi myös Suomessa. Kunta voisi avata liikuntasalit iltaisin ja palkata nuoria ohjaajia. Harrastaminen pitää lapset terveet ja antaa heitä itseluottamusta. Siksi siihen kannattaa käyttää yhteisiä varoja.",
+     "edits": [
+      {
+       "wrong": "kallis",
+       "right": "kalliita",
+       "kind": "predicative agreement"
+      },
+      {
+       "wrong": "jalkapallo",
+       "right": "jalkapalloa",
+       "kind": "case after verb"
+      },
+      {
+       "wrong": "kuukausi",
+       "right": "kuukaudessa",
+       "kind": "time expression"
+      },
+      {
+       "wrong": "turnaus matkoihin",
+       "right": "turnausmatkoihin",
+       "kind": "compound word"
+      },
+      {
+       "wrong": "Kaikki perheet",
+       "right": "Kaikilla perheillä",
+       "kind": "possessive construction"
+      },
+      {
+       "wrong": "ystävät",
+       "right": "ystäviä",
+       "kind": "preposition case"
+      },
+      {
+       "wrong": "jossa",
+       "right": "joissa",
+       "kind": "relative pronoun agreement"
+      },
+      {
+       "wrong": "Suomessa",
+       "right": "Suomeen",
+       "kind": "local case"
+      },
+      {
+       "wrong": "terveet",
+       "right": "terveinä",
+       "kind": "essive"
+      },
+      {
+       "wrong": "heitä",
+       "right": "heille",
+       "kind": "case after verb"
+      }
+     ]
+    }
+   ],
+   "ok": [
+    {
+     "id": "eo01",
+     "text": "Moi Elsa! Mä pääsin just töistä ja oon ihan poikki. Meillä oli tänään inventaario, ja laskin varmaan tuhat ruuvia. Onneks huomenna on vapaata. Lähetkö mun kanssa saunaan illalla? Mun serkku lainaa meille mökkiä, ja siellä on puusauna ihan järven rannassa. Voin hakee sut kuudelta, jos sulle sopii. Ota pyyhe ja jotain juotavaa mukaan, mä ostan makkarat. Laita viestiä, niin tiedän varata paikan autosta. Terkuin Jonna"
+    },
+    {
+     "id": "eo02",
+     "text": "Moikka! Kiitti eilisestä, oli tosi kivaa pitkästä aikaa. Unohdin muuten mun sateenvarjon teille, se on varmaan eteisessä. Voisitko ottaa sen mukaan, kun nähdään torstaina? Meidän Eetu on puhunut koko päivän siitä teidän koirasta, ja nyt se haluaa oman. Mä sanoin, että mietitään asiaa ensi vuonna. Tiedätkö muuten, mistä teidän sohva on ostettu? Se oli ihan huippu, ja meidän vanha alkaa olla aika surkeessa kunnossa. Nähdään! Saara"
+    },
+    {
+     "id": "eo03",
+     "text": "Hei Kalle! Mitä sulle kuuluu? Täällä menee ihan hyvin, vaikka flunssa vei multa koko viime viikon. Makasin sohvalla ja katoin varmaan kolme tuotantokautta samaa sarjaa. Nyt oon jo terve ja menin eilen ekaa kertaa taas lenkille. Osallistutko sä keväällä siihen puolimaratoniin? Mä mietin vielä, koska polvi vähän vihoittelee. Ois kuitenkin hauskaa treenata yhdessä, vaikka kerran viikossa. Kerro, mitä mieltä oot. Moido, Ville"
+    },
+    {
+     "id": "eo04",
+     "text": "Moi Noora! Arvaa mitä, me saatiin se asunto! Pankki soitti aamulla, ja huomenna allekirjoitetaan paperit. Muutto on vasta maaliskuun alussa, joten ehditään rauhassa pakata. Tarviin sun apua, koska sulla on hyvä värisilmä. Olohuoneen seinät on nyt keltaiset, ja me halutaan niihin jotain rauhallisempaa. Tuutko sunnuntaina kattomaan värikarttoja? Mä leivon mustikkapiirakan. Kerro terkkuja Oskarille ja sano, että pakettiautolle ois käyttöä. Halauksia, Pinja"
+    },
+    {
+     "id": "eo05",
+     "text": "Heippa Tuomas! Oon nyt toista viikkoa Lissabonissa, ja täällä on ihan mahtavaa. Aamuisin käyn kielikurssilla ja iltapäivät kävelen kaupungilla tai istun rannalla. Portugali on vaikeempaa kuin luulin, mutta kahvin osaan jo tilata. Eilen eksyin vanhassakaupungissa ja löysin samalla maailman parhaan leipomon. Lämpöö on parikymmentä astetta, vaikka on marraskuu. Tuu ihmeessä käymään, mun kämpässä on vierassänky! Lennot on just nyt aika halpoja. Terveisin Iida"
+    },
+    {
+     "id": "eo06",
+     "text": "Moro Antti! Mun pyörästä hajos ketju, ja mietin, voisinko lainata sun vanhaa pyörää pari päivää. Huoltoon saa aikoja vasta ensi viikolle, ja bussilla mulla menee töihin melkein tunti. Voin tulla hakemaan sen tänään, vaikka seitsemän jälkeen. Palautan sen viimeistään perjantaina ja tarjoon samalla oluen. Jos sä tarviit sitä itse, niin ei hätää, keksin kyllä jotain muuta. Soittele, kun ehdit! Riku"
+    },
+    {
+     "id": "eo07",
+     "text": "Hei Maija! Onnea uudesta työpaikasta, olet todella ansainnut sen! Kuulin asiasta eilen Kirsiltä ja ilahduin kovasti. Milloin aloitat, ja millainen työmatka sinulla on? Haluaisin viedä sinut syömään, jotta voimme juhlia kunnolla. Keskustaan on avattu pieni italialainen ravintola, jota kaikki kehuvat. Sopisiko sinulle ensi viikon keskiviikko tai torstai? Minä pääsen töistä jo neljältä, joten voin varata pöydän vaikka viideksi. Kerro, kumpi päivä sopii paremmin. Lämpimin terveisin Anneli"
+    },
+    {
+     "id": "eo08",
+     "text": "Moi Sini! Kävin tänään kattomassa mummoa, ja se kyseli taas sun kuulumisia. Lonkkaleikkaus meni hyvin, ja kävely sujuu jo kepin kanssa. Ens viikolla mummo pääsee kotiin, mutta kaupassa käymiseen se tarvii vielä apua. Mä voin hoitaa maanantait ja keskiviikot. Pystyisitkö sä käymään siellä viikonloppuisin? Äiti lupas laittaa ruokaa pakkaseen, niin ettei meidän tarvi kokata. Jutellaan illalla puhelimessa lisää. Terkuin Aleksi"
+    },
+    {
+     "id": "eo09",
+     "text": "Hyvä vastaanottaja, tilasin teiltä 4. lokakuuta työpöydän, jonka piti saapua kahden viikon kuluessa. Pöytä toimitettiin vasta eilen, ja sen toinen jalka on taipunut. Lisäksi paketista puuttuivat ruuvit ja kokoamisohje. Pyydän teitä toimittamaan minulle uuden pöydän ja noutamaan viallisen veloituksetta. Mikäli tämä ei onnistu kuun loppuun mennessä, haluan purkaa kaupan ja saada rahani takaisin. Liitteenä on kaksi valokuvaa vauriosta sekä kopio kuitista. Ystävällisin terveisin Eeva Lahtinen"
+    },
+    {
+     "id": "eo10",
+     "text": "Hyvä rekrytoija, haen avointa kirjastovirkailijan tehtävää. Olen valmistunut filosofian maisteriksi Turun yliopistosta, ja pääaineeni oli kotimainen kirjallisuus. Olen työskennellyt kaksi vuotta Raision kirjastossa, jossa vastasin lasten satutunneista ja aineiston hankinnasta. Pidän asiakaspalvelusta ja osaan neuvoa eri-ikäisiä ihmisiä myös tietotekniikan käytössä. Suomen lisäksi puhun sujuvasti ruotsia ja englantia. Voin aloittaa työt helmikuun alussa. Kerron mielelläni lisää osaamisestani haastattelussa. Kunnioittavasti Henrik Salo"
+    },
+    {
+     "id": "eo11",
+     "text": "Hei, olen saanut teiltä pysäköintivirhemaksun, jota pidän aiheettomana. Pysäköin autoni 18. syyskuuta Puistokadulle kello 13.10 ja ostin kahden tunnin lipun. Palasin autolle kello 14.45, jolloin maksu oli jo tuulilasissa. Lippu oli koko ajan näkyvissä kojelaudalla, ja sen voimassaolo päättyi vasta kello 15.10. Pyydän, että maksu perutaan. Lähetän ohessa kuvan lipusta ja virhemaksusta. Toivon saavani kirjallisen päätöksen mahdollisimman pian. Terveisin Markku Nieminen"
+    },
+    {
+     "id": "eo12",
+     "text": "Hyvä terveysaseman johtaja, haluan antaa palautetta käynnistäni päivystyksessä viime torstaina. Odotin neljä tuntia, eikä kukaan osannut sanoa, milloin pääsisin lääkärin vastaanotolle. Odotustilassa ei ollut edes juomavettä. Ymmärrän hyvin, että henkilökunnalla on kiire, mutta tilanteesta olisi voinut tiedottaa paremmin. Itse hoito oli kuitenkin erinomaista, ja haluan kiittää erityisesti sairaanhoitajaa, joka rauhoitteli pelokasta poikaani. Toivon, että palautteestani on hyötyä palvelun kehittämisessä. Ystävällisin terveisin Johanna Virta"
+    },
+    {
+     "id": "eo13",
+     "text": "Arvoisa vastaanottaja, yhdistyksemme järjestää perheille talvitapahtuman lauantaina 7. helmikuuta. Pyydämme lupaa käyttää kaupungin omistamaa kenttää kello 10–15. Odotamme paikalle noin kahtasataa kävijää. Tapahtumassa on luistelua, pulkkamäki ja pieni kahvila. Vastaamme itse järjestyksenvalvonnasta, ensiavusta ja kentän siivoamisesta. Musiikkia soitetaan vain iltapäivällä, eikä siitä aiheudu haittaa lähitalojen asukkaille. Tarvitsisimme lisäksi sähköliittymän kahvilaa varten. Annamme mielellämme lisätietoja puhelimitse. Kunnioittavasti Pia Rantanen, Koivurannan asukasyhdistys"
+    },
+    {
+     "id": "eo14",
+     "text": "Hei! Osallistuin syyskuussa järjestämällenne valokuvauskurssille, joka peruttiin kahden kerran jälkeen opettajan sairastuttua. Meille luvattiin, että kurssimaksu palautetaan osittain, mutta en ole vieläkään saanut rahoja. Maksoin kurssista 120 euroa, ja kahdeksasta kerrasta kuusi jäi pitämättä. Voisitteko tarkistaa, onko palautus jo käsitelty? Jos kurssi aiotaan järjestää uudelleen keväällä, voin vaihtoehtoisesti siirtää ilmoittautumiseni sinne. Kurssi oli nimittäin hyvin innostava. Tilinumeroni löytyy ilmoittautumislomakkeesta. Ystävällisin terveisin Leena Harju"
+    },
+    {
+     "id": "eo15",
+     "text": "Hyvät asukkaat! Taloyhtiömme vesi on poikki tiistaina 12. tammikuuta kello 9–14 putkiremontin vuoksi. Varatkaa juomavettä etukäteen ja pitäkää hanat suljettuina katkon ajan. Kun vesi tulee takaisin, se voi olla hetken ruskeaa. Antakaa sen silloin juosta muutama minuutti ennen käyttöä. Saunavuorot siirtyvät poikkeuksellisesti keskiviikolle, ja pesutupa on suljettu koko tiistain. Pahoittelemme häiriötä. Kiireellisissä asioissa voitte soittaa huoltoyhtiöön, joka päivystää ympäri vuorokauden. Terveisin isännöitsijä Kari Mäkelä"
+    },
+    {
+     "id": "eo16",
+     "text": "Hei kaikki, muistuttaisin torstain tiimipalaverista, joka pidetään poikkeuksellisesti neuvotteluhuone Kuusessa. Aloitamme kello 9 ja käymme ensin läpi syksyn asiakaskyselyn tulokset. Sen jälkeen suunnittelemme alkuvuoden vuorolistoja, joten miettikää valmiiksi lomatoiveenne. Jos teillä on muita aiheita, lisätkää ne jaettuun asialistaan keskiviikkoon mennessä. Etänä voi osallistua tavalliseen tapaan, ja linkki löytyy kalenterikutsusta. Tarjolla on kahvia ja karjalanpiirakoita. Ilmoittakaa minulle, jos ette pääse mukaan. Terveisin Satu"
+    },
+    {
+     "id": "eo17",
+     "text": "Hei Pertti! Olemme asuneet nyt kuukauden vuokra-asunnossasi ja viihtyneet erinomaisesti. Yksi asia vaatisi kuitenkin korjausta: makuuhuoneen ikkuna ei mene kunnolla kiinni, ja sieltä vetää kylmää ilmaa. Nyt kun pakkaset ovat alkaneet, huoneessa on yöllä vain kuusitoista astetta. Voisitko käydä katsomassa ikkunaa tällä viikolla? Olemme kotona arkisin viiden jälkeen, mutta saat mennä sisään myös omalla avaimellasi, kunhan ilmoitat siitä etukäteen. Kiitos avusta! Terveisin Emilia ja Joonas"
+    },
+    {
+     "id": "eo18",
+     "text": "Hyvä luokanopettaja, tyttäremme Venla on viime viikkoina ollut haluton lähtemään kouluun. Hän on kertonut, että muutama luokkakaveri jättää hänet välitunnilla leikin ulkopuolelle. Olemme jutelleet asiasta kotona, mutta haluaisimme kuulla myös sinun havaintosi. Voisimmeko tavata ensi viikolla? Meille sopisi parhaiten maanantai- tai tiistaiaamu ennen kahdeksaa. Venla ei vielä tiedä, että olemme ottaneet yhteyttä, joten toivomme, ettet kerro siitä luokassa. Muuten hän pitää koulusta ja opettajastaan kovasti. Terveisin Hanna ja Lauri Peltola"
+    },
+    {
+     "id": "eo19",
+     "text": "Hei naapuri! Aloitamme maanantaina keittiöremontin, ja asunnostamme kuuluu varmasti melua parin viikon ajan. Työmiehet ovat paikalla arkisin kello 8–16, eikä iltaisin tai viikonloppuisin tehdä mitään äänekästä. Pahin poraaminen on toivottavasti ohi keskiviikkona. Jos sinulla on pieni lapsi tai teet töitä kotona, kerro meille, niin yritämme sopia rauhallisista tunneista. Pidämme rappukäytävän puhtaana, ja vanhat kaapit haetaan pois heti. Kiitos kärsivällisyydestäsi! Terveisin Outi ja Janne, kolmas kerros"
+    },
+    {
+     "id": "eo20",
+     "text": "Hei Susanna! Joudun valitettavasti siirtämään huomisen perehdytyksen, sillä kuopukseni sairastui yöllä vatsatautiin. Olen kotona ainakin torstaihin asti. Uuden työntekijän nimi on Omar, ja hän tulee toimistolle yhdeksältä. Voisitko ottaa hänet vastaan ja näyttää hänelle työpisteen? Tunnukset ja kulkukortti ovat kirjekuoressa pöydälläni. Lähetin hänelle jo aikataulun sähköpostitse ja voin vastata kysymyksiin puhelimitse iltapäivällä. Lupaan korvata tämän sinulle jollakin tavalla. Suuri kiitos avusta! Terveisin Mirva"
+    },
+    {
+     "id": "eo21",
+     "text": "Viime aikoina on keskusteltu paljon siitä, pitäisikö kesäajasta luopua. Minusta kellojen siirtäminen on turhaa. Se sekoittaa unirytmin kahdesti vuodessa, ja erityisesti pienet lapset ja vanhukset kärsivät siitä. Alun perin kesäajalla haluttiin säästää energiaa, mutta nykyään hyöty on hyvin pieni. Toisaalta valoisat kesäillat ovat monille tärkeitä. Suomessa valoa kuitenkin riittää kesällä joka tapauksessa. Toivon, että Euroopan maat pääsevät vihdoin yhteisymmärrykseen, sillä asia on ollut auki jo vuosia."
+    },
+    {
+     "id": "eo22",
+     "text": "Kirjastojen aukioloaikoja on lyhennetty monessa kunnassa säästöjen vuoksi. Mielestäni tämä on lyhytnäköistä politiikkaa. Kirjasto ei ole pelkkä kirjavarasto, vaan paikka, jossa opiskellaan, tavataan ystäviä ja saadaan apua sähköisten palvelujen käyttöön. Kaikilla ei ole kotona rauhallista työtilaa tai varaa ostaa kirjoja. Omatoimikirjastot ovat hyvä lisä, mutta ne eivät korvaa osaavaa henkilökuntaa. Jos nuorilta viedään ilmaiset kokoontumispaikat, ongelmat siirtyvät ostoskeskuksiin ja kaduille. Silloin säästöt muuttuvat nopeasti kuluiksi."
+    },
+    {
+     "id": "eo23",
+     "text": "Yhä useampi suomalainen tilaa ruokaostokset kotiin. Ymmärrän, miksi palvelu houkuttelee: aikaa säästyy, eikä kaupassa tarvitse jonottaa. Lapsiperheille ja liikuntarajoitteisille kotiinkuljetus on suuri apu. Itse käyn silti mieluummin kaupassa, koska haluan valita hedelmät ja kalan omin silmin. Lisäksi törmään siellä usein tuttuihin. Pelkään myös, että pienet lähikaupat katoavat, jos kaikki siirtyy verkkoon. Ehkä paras ratkaisu olisi tilata painavat tavarat kotiin ja ostaa tuoretuotteet itse lähikaupasta."
+    },
+    {
+     "id": "eo24",
+     "text": "Pitäisikö kotitehtävistä luopua kokonaan? Opettajana en kannata ajatusta. Lyhyt kertaus iltapäivällä auttaa muistamaan, mitä koulussa on opittu, ja samalla lapsi oppii kantamaan vastuuta. Tehtäviä ei kuitenkaan saa olla liikaa. Jos ekaluokkalainen istuu pöydän ääressä tunnin, jotain on pielessä. On myös reilua muistaa, etteivät kaikki saa kotona apua. Siksi koulujen pitäisi tarjota läksykerhoja, joissa aikuinen on paikalla. Leikille, levolle ja ulkoilulle täytyy jäädä aikaa joka päivä."
+    },
+    {
+     "id": "eo25",
+     "text": "Kaupunkimme aikoo kaataa metsän uuden parkkipaikan tieltä. En voi hyväksyä suunnitelmaa. Metsässä liikkuu päivittäin satoja ihmisiä: lenkkeilijöitä, koiranulkoiluttajia ja päiväkotiryhmiä. Tutkimusten mukaan jo lyhyt kävely luonnossa alentaa verenpainetta ja parantaa mielialaa. Keskustassa on jo kaksi pysäköintitaloa, jotka ovat puoliksi tyhjillään. Olisi järkevämpää laskea niiden hintoja kuin asfaltoida viimeinenkin vihreä alue. Kun metsä on kerran kaadettu, sitä ei saa takaisin meidän elinaikanamme. Toivon, että päättäjät harkitsevat asiaa uudelleen."
+    }
+   ]
+  },
+  "f": {
+   "wrong": [
+    {
+     "id": "f01",
+     "genre": "message to a friend",
+     "text": "Hei Leena! Kiitos sinun viestistä. Olen pahoillani, että en vastasin heti, mutta minulla oli koko viikon ilta vuoro ja olin tosi väsynyt. Haluaisin tulla sinun juhlat, mutta lauantaina minun täytyy olla töissä kello kuusi asti. Voinko tulla vähän myöhemin, kun olen käynyt kotissa suihkussa? Tuon mukanani iso kakku, jonka leipon perjantaina. Kerro minulle myös, mitä sinun tytär toivoo lahjaksi. Asutteko te vielä samassa osoitteella? Terveisin Oksana",
+     "edits": [
+      {
+       "wrong": "Kiitos sinun viestistä",
+       "right": "Kiitos viestistäsi",
+       "kind": "possessive"
+      },
+      {
+       "wrong": "vastasin",
+       "right": "vastannut",
+       "kind": "negative past"
+      },
+      {
+       "wrong": "ilta vuoro",
+       "right": "iltavuoro",
+       "kind": "compound"
+      },
+      {
+       "wrong": "juhlat",
+       "right": "juhliisi",
+       "kind": "case"
+      },
+      {
+       "wrong": "kello kuusi asti",
+       "right": "kello kuuteen asti",
+       "kind": "numeral case"
+      },
+      {
+       "wrong": "myöhemin",
+       "right": "myöhemmin",
+       "kind": "spelling"
+      },
+      {
+       "wrong": "kotissa",
+       "right": "kotona",
+       "kind": "local case"
+      },
+      {
+       "wrong": "iso kakku",
+       "right": "ison kakun",
+       "kind": "object case"
+      },
+      {
+       "wrong": "leipon",
+       "right": "leivon",
+       "kind": "consonant gradation"
+      },
+      {
+       "wrong": "sinun tytär",
+       "right": "tyttäresi",
+       "kind": "possessive"
+      },
+      {
+       "wrong": "osoitteella",
+       "right": "osoitteessa",
+       "kind": "local case"
+      }
+     ]
+    },
+    {
+     "id": "f02",
+     "genre": "message to workplace, day care, landlord, housing company or neighbour",
+     "text": "Hei Marko! Kirjoitan sinulle, koska siivous kone kolmannessa kerroksessa ei toimii. Eilen puhdistin suodattimen, mutta kone pitää edelleen kovaa ääntä ja jättää lattia märkä. Voitko soittaa huolto tai tuoda meille toinen kone? Minä tarvitsen se viimeistään torstaina, koska silloin pitää pestä kaikki käytävät. Toinen asia on, että käsineet loppui varastosta jo viime viikko. Olen ostanut itse kaksi paketit, ja kuitti on sinun pöydällä. Terveisin Oksana",
+     "edits": [
+      {
+       "wrong": "siivous kone",
+       "right": "siivouskone",
+       "kind": "compound"
+      },
+      {
+       "wrong": "toimii",
+       "right": "toimi",
+       "kind": "negative verb form"
+      },
+      {
+       "wrong": "lattia märkä",
+       "right": "lattian märäksi",
+       "kind": "case"
+      },
+      {
+       "wrong": "huolto",
+       "right": "huoltoon",
+       "kind": "local case"
+      },
+      {
+       "wrong": "toinen kone",
+       "right": "toisen koneen",
+       "kind": "object case"
+      },
+      {
+       "wrong": "tarvitsen se",
+       "right": "tarvitsen sen",
+       "kind": "object case"
+      },
+      {
+       "wrong": "käsineet loppui",
+       "right": "käsineet loppuivat",
+       "kind": "agreement"
+      },
+      {
+       "wrong": "viikko",
+       "right": "viikolla",
+       "kind": "time expression"
+      },
+      {
+       "wrong": "paketit",
+       "right": "pakettia",
+       "kind": "case after numeral"
+      },
+      {
+       "wrong": "sinun pöydällä",
+       "right": "pöydälläsi",
+       "kind": "possessive"
+      }
+     ]
+    },
+    {
+     "id": "f03",
+     "genre": "message to a friend",
+     "text": "Moro Jari! Mitä kuuluu? Me ollaan nyt Oulusa työmaalla. Täällä on kylma, mutta porukka on hyvä. Mä ostin viime viikolla vanha pakettiauto, ja nyt siinä on joku vika, kun se ei aina käynisty aamulla. Voitko sä katsoa se, kun mä tulen perjantaina Tampereseen? Mulla on kyllä uusi akuu, niin se ei voi olla siitä kiinni. Mä maksan sulle ja tuon pari olut. Monelta sä pääset töista? Soita mulle illalla, koska mä ei voi puhua päivällä. T. Andrii",
+     "edits": [
+      {
+       "wrong": "Oulusa",
+       "right": "Oulussa",
+       "kind": "spelling"
+      },
+      {
+       "wrong": "kylma",
+       "right": "kylmä",
+       "kind": "spelling"
+      },
+      {
+       "wrong": "vanha pakettiauto",
+       "right": "vanhan pakettiauton",
+       "kind": "object case"
+      },
+      {
+       "wrong": "käynisty",
+       "right": "käynnisty",
+       "kind": "spelling"
+      },
+      {
+       "wrong": "katsoa se",
+       "right": "katsoa sitä",
+       "kind": "object case"
+      },
+      {
+       "wrong": "Tampereseen",
+       "right": "Tampereelle",
+       "kind": "local case"
+      },
+      {
+       "wrong": "akuu",
+       "right": "akku",
+       "kind": "spelling"
+      },
+      {
+       "wrong": "olut",
+       "right": "olutta",
+       "kind": "partitive"
+      },
+      {
+       "wrong": "töista",
+       "right": "töistä",
+       "kind": "spelling"
+      },
+      {
+       "wrong": "mä ei voi",
+       "right": "mä en voi",
+       "kind": "negative verb"
+      }
+     ]
+    },
+    {
+     "id": "f04",
+     "genre": "opinion piece",
+     "text": "Minusta kaupunki hoitaa pyöräteitä huonosti talvella. Ajan joka aamu pyöralla työmaalle kello kuusi, ja silloin tiellä on paljon lumi ja jää. Autotiet on aina puhtaat, mutta pyöräilijä joutuu ajamaan auton seassa, ja se on vaaralinen. Viime talvena yksi työkaveri kaatui ja mursi käsi. Ymmärrän, että rahaa on vähän, mutta sairaalahoito maksaa vielä enemän. Kaupunki pitäisi aurata ensin ne tiet, joita ihmiset käyttävät työmatkoillaan. Se ei ole mikään mahdotonta asia.",
+     "edits": [
+      {
+       "wrong": "pyöralla",
+       "right": "pyörällä",
+       "kind": "spelling"
+      },
+      {
+       "wrong": "lumi",
+       "right": "lunta",
+       "kind": "partitive"
+      },
+      {
+       "wrong": "jää",
+       "right": "jäätä",
+       "kind": "partitive"
+      },
+      {
+       "wrong": "Autotiet on",
+       "right": "Autotiet ovat",
+       "kind": "agreement"
+      },
+      {
+       "wrong": "auton seassa",
+       "right": "autojen seassa",
+       "kind": "number"
+      },
+      {
+       "wrong": "vaaralinen",
+       "right": "vaarallista",
+       "kind": "spelling and case"
+      },
+      {
+       "wrong": "mursi käsi",
+       "right": "mursi kätensä",
+       "kind": "object case"
+      },
+      {
+       "wrong": "enemän",
+       "right": "enemmän",
+       "kind": "spelling"
+      },
+      {
+       "wrong": "Kaupunki pitäisi",
+       "right": "Kaupungin pitäisi",
+       "kind": "necessive subject"
+      },
+      {
+       "wrong": "mahdotonta asia",
+       "right": "mahdoton asia",
+       "kind": "case"
+      }
+     ]
+    },
+    {
+     "id": "f05",
+     "genre": "formal message",
+     "text": "Hyvä vastaanottaja, olen kiinnostunut teidän koulutus, jonka ilmoituksen näin teidän nettisivulla. Olen työskennellyt hoiva-avustajana kaksi vuotta ja haluaisin nyt opiskella lähihoitajana. Minulla on kuitenkin muutama kysymys. Voinko suorittaa koulutus työn ohessa, ja kuinka monena päivänä viikossa opetusta on? Täytyykö minun lähettää kaikki todistuksia suomeksi käännettyinä? Olen suorittanut kielitutkinnon ja sain siitä arvosana kolme. Olisin kiitollinen, jos vastatte minulle ennen kuin hakuaika päättyy. Ystävällisin terveisiin Iryna Koval",
+     "edits": [
+      {
+       "wrong": "teidän koulutus",
+       "right": "koulutuksestanne",
+       "kind": "government"
+      },
+      {
+       "wrong": "teidän nettisivulla",
+       "right": "nettisivuillanne",
+       "kind": "possessive"
+      },
+      {
+       "wrong": "lähihoitajana",
+       "right": "lähihoitajaksi",
+       "kind": "case"
+      },
+      {
+       "wrong": "koulutus työn",
+       "right": "koulutuksen työn",
+       "kind": "object case"
+      },
+      {
+       "wrong": "kaikki todistuksia",
+       "right": "kaikki todistukset",
+       "kind": "object case"
+      },
+      {
+       "wrong": "arvosana kolme",
+       "right": "arvosanan kolme",
+       "kind": "object case"
+      },
+      {
+       "wrong": "vastatte",
+       "right": "vastaisitte",
+       "kind": "mood"
+      },
+      {
+       "wrong": "terveisiin",
+       "right": "terveisin",
+       "kind": "case"
+      }
+     ]
+    },
+    {
+     "id": "f06",
+     "genre": "opinion piece",
+     "text": "Työskentelen kotihoidossa ja tapaan joka päivä monta vanhukset, jotka ovat yksin. Meillä on yhdelle asiakkaalle vain viisitoista minuuttia aikaa, ja siinä ajassa pitää antaa lääkkeet, lämmittää ruoan ja kirjoittaa raportin. Kukaan ei ehdi kuunnella ihminen, vaikka monelle se olisi tärkein asia. Olen huomannut, että yksinäinen ihminen syö vähemmän ja sairastaa helpommin. Minun mielestä kunnan täytyy palkata lisää hoitajia, mutta myös jokainen meistä voimme käydä vanhan naapurin luona kerran viikko ja juoda kahvia hänen kanssa.",
+     "edits": [
+      {
+       "wrong": "vanhukset",
+       "right": "vanhusta",
+       "kind": "case after quantifier"
+      },
+      {
+       "wrong": "ruoan",
+       "right": "ruoka",
+       "kind": "object case"
+      },
+      {
+       "wrong": "raportin",
+       "right": "raportti",
+       "kind": "object case"
+      },
+      {
+       "wrong": "kuunnella ihminen",
+       "right": "kuunnella ihmistä",
+       "kind": "object case"
+      },
+      {
+       "wrong": "sairastaa",
+       "right": "sairastuu",
+       "kind": "word choice"
+      },
+      {
+       "wrong": "mielestä",
+       "right": "mielestäni",
+       "kind": "possessive"
+      },
+      {
+       "wrong": "voimme",
+       "right": "voi",
+       "kind": "agreement"
+      },
+      {
+       "wrong": "kerran viikko",
+       "right": "kerran viikossa",
+       "kind": "time expression"
+      },
+      {
+       "wrong": "hänen kanssa",
+       "right": "hänen kanssaan",
+       "kind": "possessive"
+      }
+     ]
+    },
+    {
+     "id": "f07",
+     "genre": "message to a friend",
+     "text": "Terve Pekka! Viime sunnuntai olin järvessä ja sain kolme hauki. Vaimo teki niistä keitto, ja se oli todella hyvää. Sinä et on ollut kalassa koko kesä, ja siksi haluan kutsua sinä mukaan. Lähdemme lauantai aamulla kello viisi, kun ei ole vielä tuuli. Minulla on sinulle toinen vapa, mutta ota mukaan lämmin takki, koska veneessä on kylmä. Soita minua perjantaina, niin sovitaan, missä tapaamme. Terveisin Mykola",
+     "edits": [
+      {
+       "wrong": "Viime sunnuntai",
+       "right": "Viime sunnuntaina",
+       "kind": "time expression"
+      },
+      {
+       "wrong": "järvessä",
+       "right": "järvellä",
+       "kind": "local case"
+      },
+      {
+       "wrong": "hauki",
+       "right": "haukea",
+       "kind": "case after numeral"
+      },
+      {
+       "wrong": "keitto",
+       "right": "keiton",
+       "kind": "object case"
+      },
+      {
+       "wrong": "et on",
+       "right": "et ole",
+       "kind": "negative verb form"
+      },
+      {
+       "wrong": "koko kesä",
+       "right": "koko kesänä",
+       "kind": "time expression"
+      },
+      {
+       "wrong": "sinä",
+       "right": "sinut",
+       "kind": "object case"
+      },
+      {
+       "wrong": "lauantai aamulla",
+       "right": "lauantaiaamulla",
+       "kind": "compound"
+      },
+      {
+       "wrong": "tuuli",
+       "right": "tuulta",
+       "kind": "partitive"
+      },
+      {
+       "wrong": "minua",
+       "right": "minulle",
+       "kind": "government"
+      }
+     ]
+    },
+    {
+     "id": "f08",
+     "genre": "message to workplace, day care, landlord, housing company or neighbour",
+     "text": "Hei! Olen Mykola ja asun asunto B 14. Minun keittiössä hana vuotaa jo kolme päivä, ja kaapin alla on paljon vesi. Panin sinne ämpäri, mutta se täyttyy joka yö, ja minä pelkään, että vesi valuu alakerta naapurille. Olen soittanut huoltoyhtiö kaksi kertaa, mutta kukaan ei tulee. Voitteko te lähettää putkimies vielä tällä viikolla? Olen kotona joka päivä kello neljän jälkeen. Minun puhelin numero on 040 123 4567. Terveisin Mykola Bondar",
+     "edits": [
+      {
+       "wrong": "asunto",
+       "right": "asunnossa",
+       "kind": "local case"
+      },
+      {
+       "wrong": "Minun keittiössä",
+       "right": "Keittiössäni",
+       "kind": "possessive"
+      },
+      {
+       "wrong": "vuotaa jo",
+       "right": "on vuotanut jo",
+       "kind": "tense"
+      },
+      {
+       "wrong": "kolme päivä",
+       "right": "kolme päivää",
+       "kind": "case after numeral"
+      },
+      {
+       "wrong": "paljon vesi",
+       "right": "paljon vettä",
+       "kind": "partitive"
+      },
+      {
+       "wrong": "ämpäri",
+       "right": "ämpärin",
+       "kind": "object case"
+      },
+      {
+       "wrong": "alakerta naapurille",
+       "right": "alakerran naapurille",
+       "kind": "genitive"
+      },
+      {
+       "wrong": "huoltoyhtiö",
+       "right": "huoltoyhtiöön",
+       "kind": "local case"
+      },
+      {
+       "wrong": "ei tulee",
+       "right": "ei ole tullut",
+       "kind": "negative perfect"
+      },
+      {
+       "wrong": "putkimies",
+       "right": "putkimiehen",
+       "kind": "object case"
+      },
+      {
+       "wrong": "Minun puhelin numero",
+       "right": "Puhelinnumeroni",
+       "kind": "possessive and compound"
+      }
+     ]
+    },
+    {
+     "id": "f09",
+     "genre": "formal message",
+     "text": "Hyvä asiakaspalvelu, kirjoitan teille matkavakuutukseni koskien. Vakuutukseni päättyi toukokuun lopussa, mutta teidän yritys veloitti minulta kesäkuussa uudelleen 48 euroa. Soitin teille heti, mutta virkailija, jonka kanssa puhuin, ei osannut vastata minun kysymykseen. Hän lupasi, että minulle soitetaan kolme päivän kuluessa, mutta siitä on jo kaksi viikkoa. En ole tyytyväinen siitä, miten asiaani on hoidettu. Pyydän teitä palauttaa rahat tililleni ja vahvistamaan kirjallisesti, että sopimus on päättynyt. Odotan teidän vastausta viimeistään ensi perjantaina. Kunnioittavasti Natalia Hrytsenko",
+     "edits": [
+      {
+       "wrong": "matkavakuutukseni koskien",
+       "right": "matkavakuutustani koskien",
+       "kind": "government"
+      },
+      {
+       "wrong": "teidän yritys",
+       "right": "yrityksenne",
+       "kind": "possessive"
+      },
+      {
+       "wrong": "minun kysymykseen",
+       "right": "kysymykseeni",
+       "kind": "possessive"
+      },
+      {
+       "wrong": "kolme päivän",
+       "right": "kolmen päivän",
+       "kind": "numeral case"
+      },
+      {
+       "wrong": "tyytyväinen siitä",
+       "right": "tyytyväinen siihen",
+       "kind": "government"
+      },
+      {
+       "wrong": "palauttaa rahat",
+       "right": "palauttamaan rahat",
+       "kind": "infinitive"
+      },
+      {
+       "wrong": "teidän vastausta",
+       "right": "vastaustanne",
+       "kind": "possessive"
+      }
+     ]
+    },
+    {
+     "id": "f10",
+     "genre": "opinion piece",
+     "text": "Luin lehdestänne, että yhä useammat kahvilat ei ota vastaan käteistä. Mielestäni se ei ole reilua vanhoille ihmisille kohtaan. Anoppini on 84-vuotias, eikä hän luota pankkikorttia. Hän on tottunut laskea rahansa kukkarosta, ja sillä tavalla hän tietää tarkasti, kuinka paljon hänellä on jäljellä. Tietenkin kortti on nopea, ja itsekin maksan sen kanssa melkein aina. Silti jokaisen pitäisi saada valita miten hän maksaa. Lisäksi sähkökatko aikana kortti ei auta ketään. Toivon, että kauppiaat ajattelevat myös niistä asiakkaista, joille muutos on vaikea.",
+     "edits": [
+      {
+       "wrong": "ei ota",
+       "right": "eivät ota",
+       "kind": "agreement"
+      },
+      {
+       "wrong": "vanhoille ihmisille kohtaan",
+       "right": "vanhoja ihmisiä kohtaan",
+       "kind": "government"
+      },
+      {
+       "wrong": "pankkikorttia",
+       "right": "pankkikorttiin",
+       "kind": "government"
+      },
+      {
+       "wrong": "laskea",
+       "right": "laskemaan",
+       "kind": "infinitive"
+      },
+      {
+       "wrong": "sen kanssa",
+       "right": "sillä",
+       "kind": "case"
+      },
+      {
+       "wrong": "valita miten",
+       "right": "valita, miten",
+       "kind": "comma"
+      },
+      {
+       "wrong": "sähkökatko aikana",
+       "right": "sähkökatkon aikana",
+       "kind": "genitive"
+      },
+      {
+       "wrong": "niistä asiakkaista",
+       "right": "niitä asiakkaita",
+       "kind": "government"
+      }
+     ]
+    },
+    {
+     "id": "f11",
+     "genre": "message to a friend",
+     "text": "Moi Ville! Mä en oo nahnyt sua pitkään aikaan, onks kaikki ok? Mulla alkoi uusi kurssit yliopistolla, ja niissä on hirveesti lukemista. Me mietittiin Samin kanssa, että voitais mennä viikonloppuna pelaamaan sulkapallo. Halli on ihan keskustaan lähellä, ja opiskelijat saa siitä alennusta. Sä voit lainaa mun mailaa, jos sulla ei oo oma. Sen jälkeen mennaan syömään, mulla on yks tosi hyvä paika mielessä. Kerro mulla huomiseen mennessä, tuletko sä, koska mun pitaa varata kenttä. Nähdään! Dima",
+     "edits": [
+      {
+       "wrong": "nahnyt",
+       "right": "nähnyt",
+       "kind": "spelling"
+      },
+      {
+       "wrong": "uusi kurssit",
+       "right": "uudet kurssit",
+       "kind": "agreement"
+      },
+      {
+       "wrong": "sulkapallo",
+       "right": "sulkapalloa",
+       "kind": "partitive"
+      },
+      {
+       "wrong": "keskustaan lähellä",
+       "right": "keskustan lähellä",
+       "kind": "genitive"
+      },
+      {
+       "wrong": "lainaa",
+       "right": "lainata",
+       "kind": "infinitive"
+      },
+      {
+       "wrong": "oma",
+       "right": "omaa",
+       "kind": "partitive"
+      },
+      {
+       "wrong": "mennaan",
+       "right": "mennään",
+       "kind": "spelling"
+      },
+      {
+       "wrong": "paika",
+       "right": "paikka",
+       "kind": "spelling"
+      },
+      {
+       "wrong": "Kerro mulla",
+       "right": "Kerro mulle",
+       "kind": "local case"
+      },
+      {
+       "wrong": "pitaa",
+       "right": "pitää",
+       "kind": "spelling"
+      }
+     ]
+    },
+    {
+     "id": "f12",
+     "genre": "opinion piece",
+     "text": "Yliopistossani melkein puolet luennoista on nykyään vain verkossa. Se on kätevää, jos asuu kaukana, mutta minä opin paremin, kun istun samassa huonessa muiden kanssa. Kotona avaan helposti puhelimen ja katson jotain video, enkä sitten muistan luennosta mitään. Lisäksi uusi opiskelija ei tutustuu kehenkään, jos hän näkee toiset vain ruudulla. Tiedän, että monet käyvät töissä opintojen ohesa ja että tallenteet auttaa heitä. Siksi olisi parasta, jos opettaja piti luennon salissa ja laittaisi tallenteen nettiin.",
+     "edits": [
+      {
+       "wrong": "paremin",
+       "right": "paremmin",
+       "kind": "spelling"
+      },
+      {
+       "wrong": "huonessa",
+       "right": "huoneessa",
+       "kind": "spelling"
+      },
+      {
+       "wrong": "video",
+       "right": "videota",
+       "kind": "object case"
+      },
+      {
+       "wrong": "muistan",
+       "right": "muista",
+       "kind": "negative verb form"
+      },
+      {
+       "wrong": "tutustuu",
+       "right": "tutustu",
+       "kind": "negative verb form"
+      },
+      {
+       "wrong": "ohesa",
+       "right": "ohessa",
+       "kind": "spelling"
+      },
+      {
+       "wrong": "auttaa",
+       "right": "auttavat",
+       "kind": "agreement"
+      },
+      {
+       "wrong": "piti",
+       "right": "pitäisi",
+       "kind": "mood"
+      }
+     ]
+    },
+    {
+     "id": "f13",
+     "genre": "message to a friend",
+     "text": "Rakas Marja! Kiitos kauniista kortti, se nyt jääkaapin ovessa. Minä olen ollut kipea melkein kaksi viikkoa, ja lääkäri sanoi että minun pitää vielä levätä. Lapsenlapset käyvät minun luo joka päivä ja tuovat keitto. Kun olen terve, haluan leipoa sinulle piirakka, jossa on omenoita ja kaneli. Muistatko, kun kävelimme viime syksynä metsassa ja löysimme niin paljon sieni? Se oli minun kaunein päivä Suomessa. Toivottavasti näemme pian. Terveisin Halyna",
+     "edits": [
+      {
+       "wrong": "kortti",
+       "right": "kortista",
+       "kind": "government"
+      },
+      {
+       "wrong": "nyt jääkaapin",
+       "right": "on nyt jääkaapin",
+       "kind": "missing verb"
+      },
+      {
+       "wrong": "kipea",
+       "right": "kipeä",
+       "kind": "spelling"
+      },
+      {
+       "wrong": "sanoi että",
+       "right": "sanoi, että",
+       "kind": "comma"
+      },
+      {
+       "wrong": "minun luo",
+       "right": "luonani",
+       "kind": "local case"
+      },
+      {
+       "wrong": "keitto",
+       "right": "keittoa",
+       "kind": "partitive"
+      },
+      {
+       "wrong": "piirakka",
+       "right": "piirakan",
+       "kind": "object case"
+      },
+      {
+       "wrong": "kaneli",
+       "right": "kanelia",
+       "kind": "partitive"
+      },
+      {
+       "wrong": "metsassa",
+       "right": "metsässä",
+       "kind": "spelling"
+      },
+      {
+       "wrong": "sieni",
+       "right": "sieniä",
+       "kind": "partitive"
+      },
+      {
+       "wrong": "minun kaunein päivä",
+       "right": "kaunein päiväni",
+       "kind": "possessive"
+      }
+     ]
+    },
+    {
+     "id": "f14",
+     "genre": "message to workplace, day care, landlord, housing company or neighbour",
+     "text": "Hyvä naapuri! Minä asun teidän yläpuolella. Teidän koira haukkuu joka päivä monta tunti, kun te olette töissa. Minä vanha ihminen ja nukun öisin huonosti, joten tarvitsen päivällä rauhaa. En ole vihainen koiralle, sillä se vain surullinen ja yksinäinen. Minulla on paljon vapaa aikaa, ja voisin viedä koira ulos kerran päivässä. En halua siitä rahaa. Tulkaa joskus minun luona kahville, niin puhumme asiasta. Olen melkein aina kotona, paitsi keskiviikko aamuna, jolloin olen kielikurssilla. Terveisin Halyna, asunto 22",
+     "edits": [
+      {
+       "wrong": "teidän yläpuolella",
+       "right": "yläpuolellanne",
+       "kind": "possessive"
+      },
+      {
+       "wrong": "Teidän koira",
+       "right": "Koiranne",
+       "kind": "possessive"
+      },
+      {
+       "wrong": "tunti",
+       "right": "tuntia",
+       "kind": "case after quantifier"
+      },
+      {
+       "wrong": "töissa",
+       "right": "töissä",
+       "kind": "spelling"
+      },
+      {
+       "wrong": "vanha ihminen",
+       "right": "olen vanha ihminen",
+       "kind": "missing verb"
+      },
+      {
+       "wrong": "se vain",
+       "right": "se on vain",
+       "kind": "missing verb"
+      },
+      {
+       "wrong": "vapaa aikaa",
+       "right": "vapaa-aikaa",
+       "kind": "compound"
+      },
+      {
+       "wrong": "koira ulos",
+       "right": "koiran ulos",
+       "kind": "object case"
+      },
+      {
+       "wrong": "minun luona",
+       "right": "luokseni",
+       "kind": "local case"
+      },
+      {
+       "wrong": "keskiviikko aamuna",
+       "right": "keskiviikkoaamuna",
+       "kind": "compound"
+      }
+     ]
+    },
+    {
+     "id": "f15",
+     "genre": "message to workplace, day care, landlord, housing company or neighbour",
+     "text": "Moi Timo! Minun hitsaus maski on rikki. Lasi on halki, ja silmät sattuu illalla niin, että en saa unta. Kysyin varastolta uusi, mutta siellä sanottiin, että uusia maskeja tulee vasta ensi kuusa. Minä ei voi odottaa niin kauan, koska Rauman tilaus pitää olla valmis perjantaina. Voitko sinä tilata yksi maski suoraan kaupasta? Voin myös itse hakea se Porista, jos firma maksaa bensa. Muuten joudun ensi viikolla tekemään toiset hommat. Terveisin Serhii",
+     "edits": [
+      {
+       "wrong": "hitsaus maski",
+       "right": "hitsausmaskini",
+       "kind": "compound and possessive"
+      },
+      {
+       "wrong": "silmät sattuu",
+       "right": "silmiin sattuu",
+       "kind": "government"
+      },
+      {
+       "wrong": "varastolta uusi",
+       "right": "varastolta uutta",
+       "kind": "partitive"
+      },
+      {
+       "wrong": "kuusa",
+       "right": "kuussa",
+       "kind": "spelling"
+      },
+      {
+       "wrong": "ei voi",
+       "right": "en voi",
+       "kind": "negative verb"
+      },
+      {
+       "wrong": "tilaus",
+       "right": "tilauksen",
+       "kind": "necessive subject"
+      },
+      {
+       "wrong": "yksi maski",
+       "right": "yhden maskin",
+       "kind": "object case"
+      },
+      {
+       "wrong": "hakea se",
+       "right": "hakea sen",
+       "kind": "object case"
+      },
+      {
+       "wrong": "bensa",
+       "right": "bensan",
+       "kind": "object case"
+      },
+      {
+       "wrong": "toiset hommat",
+       "right": "muita hommia",
+       "kind": "word choice and case"
+      }
+     ]
+    },
+    {
+     "id": "f16",
+     "genre": "opinion piece",
+     "text": "Bensa maksaa taas yli kaksi euro, ja päättäjät sanovat, että ihmiset pitää käyttää bussia. Täällä maalla bussi kulkee kaksi kertaa päivästä, eikä se sopii yhtään vuorotyöhön. Minun työ matka on 45 kilometriä, ja aloitan aamulla kello kuusi. Ilman auto en voisi käydä töissä ollenkaan. Sähköauto on hyvä ajatus, mutta tavallisella hitsaajalla ei ole siihen raha. Minusta valtio täytyy laskea veroa niille, kuka asuu kaukana kaupungista. Muuten pienet kylät kuolee, ja sitten on liian myöhä.",
+     "edits": [
+      {
+       "wrong": "euro",
+       "right": "euroa",
+       "kind": "case after numeral"
+      },
+      {
+       "wrong": "ihmiset pitää",
+       "right": "ihmisten pitää",
+       "kind": "necessive subject"
+      },
+      {
+       "wrong": "päivästä",
+       "right": "päivässä",
+       "kind": "time expression"
+      },
+      {
+       "wrong": "sopii",
+       "right": "sovi",
+       "kind": "negative verb form"
+      },
+      {
+       "wrong": "työ matka",
+       "right": "työmatkani",
+       "kind": "compound and possessive"
+      },
+      {
+       "wrong": "Ilman auto",
+       "right": "Ilman autoa",
+       "kind": "government"
+      },
+      {
+       "wrong": "raha",
+       "right": "rahaa",
+       "kind": "partitive"
+      },
+      {
+       "wrong": "valtio täytyy",
+       "right": "valtion täytyy",
+       "kind": "necessive subject"
+      },
+      {
+       "wrong": "kuka asuu",
+       "right": "jotka asuvat",
+       "kind": "relative pronoun"
+      },
+      {
+       "wrong": "kuolee",
+       "right": "kuolevat",
+       "kind": "agreement"
+      },
+      {
+       "wrong": "myöhä",
+       "right": "myöhäistä",
+       "kind": "word form"
+      }
+     ]
+    },
+    {
+     "id": "f17",
+     "genre": "message to workplace, day care, landlord, housing company or neighbour",
+     "text": "Hei! Danylo ei tule huomena päiväkotiin, koska hänellä on kuumetta ja hän on yskinyt koko yön. Hänen kurahousut jäi teille maanantaina, ja luulen, että ne ovat kuivaus kaapissa. Voiko joku laittaa ne hänen lokeroon? Haluaisin myös kysyä retkestä, joka on ensi viikolla. Pitääkö minun antaa hänelle oma eväät, vai saavatko lapset ruokaa teiltä? Danylo nukuu nyt, mutta otan teihin yhteytä torstaina, kun tiedämme, onko hän jo terve. Kiitos, että te aina autate meitä. Terveisin Kateryna, Danylon äiti",
+     "edits": [
+      {
+       "wrong": "huomena",
+       "right": "huomenna",
+       "kind": "spelling"
+      },
+      {
+       "wrong": "kurahousut",
+       "right": "kurahousunsa",
+       "kind": "possessive"
+      },
+      {
+       "wrong": "jäi",
+       "right": "jäivät",
+       "kind": "agreement"
+      },
+      {
+       "wrong": "kuivaus kaapissa",
+       "right": "kuivauskaapissa",
+       "kind": "compound"
+      },
+      {
+       "wrong": "hänen lokeroon",
+       "right": "hänen lokeroonsa",
+       "kind": "possessive"
+      },
+      {
+       "wrong": "oma eväät",
+       "right": "omat eväät",
+       "kind": "agreement"
+      },
+      {
+       "wrong": "nukuu",
+       "right": "nukkuu",
+       "kind": "spelling"
+      },
+      {
+       "wrong": "yhteytä",
+       "right": "yhteyttä",
+       "kind": "spelling"
+      },
+      {
+       "wrong": "autate",
+       "right": "autatte",
+       "kind": "spelling"
+      }
+     ]
+    },
+    {
+     "id": "f18",
+     "genre": "message to a friend",
+     "text": "Moi Sanna! Meillä on hyviä uutisia: saimme vihdoin isompi asunto ja muutamme elokuun alussa. Siinä on kolme huonetta ja iso parveke, joka voin kasvattaa tomaatteja. Nyt minun pitää pakkaa kaikki, ja se on vaikeaa pienen lapsen kanssa, koska hän otta tavarat takaisin laatikoista. Oletko sinulla muuttolaatikoita, joita et enää tarvitset? Voin hakea ne illalla, kun mieheni tulee töistä ja voi olla Danylon kansa. Uuden asunnon lähelä on hyvä leikkipuisto, joten teidän pitää tulla kylässä heti, kun olemme muuttanut. Halaus! Katja",
+     "edits": [
+      {
+       "wrong": "isompi asunto",
+       "right": "isomman asunnon",
+       "kind": "object case"
+      },
+      {
+       "wrong": "joka voin",
+       "right": "jolla voin",
+       "kind": "relative pronoun case"
+      },
+      {
+       "wrong": "pakkaa",
+       "right": "pakata",
+       "kind": "infinitive"
+      },
+      {
+       "wrong": "hän otta",
+       "right": "hän ottaa",
+       "kind": "spelling"
+      },
+      {
+       "wrong": "Oletko sinulla",
+       "right": "Onko sinulla",
+       "kind": "possessive construction"
+      },
+      {
+       "wrong": "tarvitset",
+       "right": "tarvitse",
+       "kind": "negative verb form"
+      },
+      {
+       "wrong": "kansa",
+       "right": "kanssa",
+       "kind": "spelling"
+      },
+      {
+       "wrong": "lähelä",
+       "right": "lähellä",
+       "kind": "spelling"
+      },
+      {
+       "wrong": "kylässä",
+       "right": "kylään",
+       "kind": "local case"
+      },
+      {
+       "wrong": "muuttanut",
+       "right": "muuttaneet",
+       "kind": "agreement"
+      }
+     ]
+    },
+    {
+     "id": "f19",
+     "genre": "message to a friend",
+     "text": "Moikka Emmi! Arvaa mitä, mä sain uutta työpaikkaa! Se on pieni italialainen ravintola Turun satamassa lähellä, ja mun esimies on tosi mukava. Ekana päivänä mulle näytti keittiö ja kaikki laitteet, mutta mä unohin melkein kaikki nimet heti. Illalla asiakaat tuli yhtä aikaa, ja mä kaatoin punaviiniä yhden miehen paidalla. Onneksi hän vain naurasi. Sulla on ensi viikolla synttärit, eikö niin? Tule meille syömässä, niin mä tarjoan sulle jälkiruoan. Kerro, mikä päivä sopii sua. T. Vika",
+     "edits": [
+      {
+       "wrong": "uutta työpaikkaa",
+       "right": "uuden työpaikan",
+       "kind": "object case"
+      },
+      {
+       "wrong": "satamassa lähellä",
+       "right": "sataman lähellä",
+       "kind": "genitive"
+      },
+      {
+       "wrong": "näytti",
+       "right": "näytettiin",
+       "kind": "passive"
+      },
+      {
+       "wrong": "unohin",
+       "right": "unohdin",
+       "kind": "consonant gradation"
+      },
+      {
+       "wrong": "asiakaat",
+       "right": "asiakkaat",
+       "kind": "spelling"
+      },
+      {
+       "wrong": "kaatoin",
+       "right": "kaadoin",
+       "kind": "consonant gradation"
+      },
+      {
+       "wrong": "paidalla",
+       "right": "paidalle",
+       "kind": "local case"
+      },
+      {
+       "wrong": "naurasi",
+       "right": "nauroi",
+       "kind": "past tense"
+      },
+      {
+       "wrong": "syömässä",
+       "right": "syömään",
+       "kind": "infinitive"
+      },
+      {
+       "wrong": "sopii sua",
+       "right": "sopii sulle",
+       "kind": "government"
+      }
+     ]
+    },
+    {
+     "id": "f20",
+     "genre": "formal message",
+     "text": "Arvoisa vastaanottaja, haluan irtisanoa jäsenyys teidän kuntosalilla. Liityin jäsenenä tammikuussa, mutta muutan ensi kuussa toisen kaupunkiin, jossa teillä ei ole sali. Sopimuksessa lukee, että irtisanomisaika on yksi kuukausi. Tarkoittaako tämä, että minun täytyy maksan vielä kesäkuusta? Yritin peruuta sopimuksen myös sovelluksessa, mutta se ilmoitti vain virheestä. Pyydän, että lähetätte minulle vahvistus sähköpostilla. Avainkortin voin palautan vastaanottoon viimeinen päivä. Kunnioittavasti Viktoriia Melnyk",
+     "edits": [
+      {
+       "wrong": "jäsenyys",
+       "right": "jäsenyyteni",
+       "kind": "object case"
+      },
+      {
+       "wrong": "teidän kuntosalilla",
+       "right": "kuntosalillanne",
+       "kind": "possessive"
+      },
+      {
+       "wrong": "jäsenenä",
+       "right": "jäseneksi",
+       "kind": "case"
+      },
+      {
+       "wrong": "toisen kaupunkiin",
+       "right": "toiseen kaupunkiin",
+       "kind": "agreement"
+      },
+      {
+       "wrong": "ei ole sali",
+       "right": "ei ole salia",
+       "kind": "partitive"
+      },
+      {
+       "wrong": "maksan",
+       "right": "maksaa",
+       "kind": "infinitive"
+      },
+      {
+       "wrong": "peruuta",
+       "right": "peruuttaa",
+       "kind": "infinitive"
+      },
+      {
+       "wrong": "vahvistus",
+       "right": "vahvistuksen",
+       "kind": "object case"
+      },
+      {
+       "wrong": "palautan",
+       "right": "palauttaa",
+       "kind": "infinitive"
+      },
+      {
+       "wrong": "viimeinen päivä",
+       "right": "viimeisenä päivänä",
+       "kind": "time expression"
+      }
+     ]
+    },
+    {
+     "id": "f21",
+     "genre": "formal message",
+     "text": "Hei, tilasin verkko kaupastanne langattomat kuulokkeet 3. maaliskuuta. Paketti tuli ajoissa, mutta vasemmasta kuulokkeesta ei kuulu mitään ääni. Olen kokeillut heitä kahdella eri puhelimella ja päivittänyt ohjelmiston, mutta ongelma ei ratkaisi. Haluan palauta tuotteen ja saada minun rahat takaisin. Kertoisitteko, mihin osoitteeseen paketti pitää lähettää ja kuka maksaa posti kulut? Jos teidän on sama malli varastossa, voin ottaa myös uudet kuulokeet. Kuva kuitista on tämän viestin liitteenä. Ystävällisin terveisin Oleh Savchuk",
+     "edits": [
+      {
+       "wrong": "verkko kaupastanne",
+       "right": "verkkokaupastanne",
+       "kind": "compound"
+      },
+      {
+       "wrong": "ääni",
+       "right": "ääntä",
+       "kind": "partitive"
+      },
+      {
+       "wrong": "heitä",
+       "right": "niitä",
+       "kind": "pronoun"
+      },
+      {
+       "wrong": "ratkaisi",
+       "right": "ratkennut",
+       "kind": "word choice"
+      },
+      {
+       "wrong": "palauta",
+       "right": "palauttaa",
+       "kind": "infinitive"
+      },
+      {
+       "wrong": "minun rahat",
+       "right": "rahani",
+       "kind": "possessive"
+      },
+      {
+       "wrong": "posti kulut",
+       "right": "postikulut",
+       "kind": "compound"
+      },
+      {
+       "wrong": "teidän on",
+       "right": "teillä on",
+       "kind": "possessive construction"
+      },
+      {
+       "wrong": "kuulokeet",
+       "right": "kuulokkeet",
+       "kind": "spelling"
+      }
+     ]
+    },
+    {
+     "id": "f22",
+     "genre": "message to workplace, day care, landlord, housing company or neighbour",
+     "text": "Hei taloyhtiön hallitus! Asun A-rapussa ja haluaisin ehdottaa sähköautojen lataus paikkaa talomme pihalla. Ainakin neljä asukkaat omistavat jo sähköauton, ja nyt he joutuvat ajamaan kauppa keskukseen lataamaan. Se ottaa joka kerta noin tunnin. Olen kysynyt hintaa kahdelta firmalta, ja laitteet maksaisi noin 6 000 euroa. Voin lähettää teille tarjoukset, jos olette kiinnostuneita asiasta. Työskentelen IT-alalla ja voin auttaa myös asennuksen kanssa. Toivon, että asiasta keskustellaan seuraavassa yhtiökokouksessa. Terveisin Oleh, A 7",
+     "edits": [
+      {
+       "wrong": "lataus paikkaa",
+       "right": "latauspaikkaa",
+       "kind": "compound"
+      },
+      {
+       "wrong": "pihalla",
+       "right": "pihalle",
+       "kind": "local case"
+      },
+      {
+       "wrong": "asukkaat",
+       "right": "asukasta",
+       "kind": "case after numeral"
+      },
+      {
+       "wrong": "omistavat",
+       "right": "omistaa",
+       "kind": "agreement"
+      },
+      {
+       "wrong": "kauppa keskukseen",
+       "right": "kauppakeskukseen",
+       "kind": "compound"
+      },
+      {
+       "wrong": "Se ottaa",
+       "right": "Se vie",
+       "kind": "word choice"
+      },
+      {
+       "wrong": "maksaisi",
+       "right": "maksaisivat",
+       "kind": "agreement"
+      },
+      {
+       "wrong": "asennuksen kanssa",
+       "right": "asennuksessa",
+       "kind": "government"
+      }
+     ]
+    },
+    {
+     "id": "f23",
+     "genre": "formal message",
+     "text": "Hyvä museon henkilökunta, olen ukrainan kielen opettaja ja suunnittelen ryhmälleni retkeä museoonne. Ryhmässä on neljätoista oppilaita, jotka ovat 9–12-vuotiaita. Haluaisin tietää onko museossa mahdollista saada opastuksen selkosuomeksi. Lapset osaavat jo suomea hyvin, mutta vanhat sanat ovat heille vielä vaikeat. He ovat erityisen kiinnostuneita vanhoihin leluihin. Meille sopisi parhaiten toukokuun toinen viikko. Viime vuonna kävimme tiedekeskuksessa, josta kaikki pitivät, mutta siellä oli liian monta kävijöitä. Kiitos vastauksestanne jo etukäteen. Ystävällisin terveisin Tetiana Kravets",
+     "edits": [
+      {
+       "wrong": "oppilaita",
+       "right": "oppilasta",
+       "kind": "case after numeral"
+      },
+      {
+       "wrong": "tietää onko",
+       "right": "tietää, onko",
+       "kind": "comma"
+      },
+      {
+       "wrong": "opastuksen",
+       "right": "opastus",
+       "kind": "object case"
+      },
+      {
+       "wrong": "vaikeat",
+       "right": "vaikeita",
+       "kind": "case"
+      },
+      {
+       "wrong": "vanhoihin leluihin",
+       "right": "vanhoista leluista",
+       "kind": "government"
+      },
+      {
+       "wrong": "kävijöitä",
+       "right": "kävijää",
+       "kind": "case after quantifier"
+      }
+     ]
+    },
+    {
+     "id": "f24",
+     "genre": "opinion piece",
+     "text": "Opettajana ja äitinä seuraan tarkasti keskustelu kotitehtävistä. Monet vanhemmat ajattelevat että lapset tekevät koulussa tarpeeksi työtä ja että tehtävät pilaavat illat. Ymmärrän heitä, mutta olen silti eri mieltä. Lapsi, joka lukee joka ilta kymmenen minuutin, oppii vuodessa valtavasti uusia sanoja. Tärkeää on, että tehtävät eivät ole liian pitkiä ja että niillä on selvän tarkoituksen. Jos vanhemmat eivät osaa auttaa lapselle, koulun pitäisi järjestää läksykerhon. Meillä toimii sellainen, ja lapset, jotka aikaisemmin vihasivat matematiikan, käyvät siellä nyt mielellään.",
+     "edits": [
+      {
+       "wrong": "tarkasti keskustelu",
+       "right": "tarkasti keskustelua",
+       "kind": "object case"
+      },
+      {
+       "wrong": "ajattelevat että",
+       "right": "ajattelevat, että",
+       "kind": "comma"
+      },
+      {
+       "wrong": "minuutin",
+       "right": "minuuttia",
+       "kind": "case after numeral"
+      },
+      {
+       "wrong": "selvän tarkoituksen",
+       "right": "selvä tarkoitus",
+       "kind": "case"
+      },
+      {
+       "wrong": "lapselle",
+       "right": "lasta",
+       "kind": "government"
+      },
+      {
+       "wrong": "läksykerhon",
+       "right": "läksykerho",
+       "kind": "object case"
+      },
+      {
+       "wrong": "matematiikan",
+       "right": "matematiikkaa",
+       "kind": "object case"
+      }
+     ]
+    },
+    {
+     "id": "f25",
+     "genre": "message to a friend",
+     "text": "Moi Eetu! Mä oon nyt amis ja opiskelen sähköasentaja. Ryhmä on hyvä, mutta opettaja puhuu niin nopea, että mä en aina ymmärtää. Viime viikolla mä aloitin ajokortti ja kävin jo kaksi ajotuntia. Auto sammu mulla keskellä risteys, ja kaikki töötäsi. Lähdetkö sä viikonloppuna uimassa? Järvi on jo lämpimä, ja mun veli voi viedä meille sinne autolla. Ota pallo mukaan, niin pelataan rannalla. T. Bohdan",
+     "edits": [
+      {
+       "wrong": "amis",
+       "right": "amiksessa",
+       "kind": "local case"
+      },
+      {
+       "wrong": "sähköasentaja",
+       "right": "sähköasentajaksi",
+       "kind": "case"
+      },
+      {
+       "wrong": "nopea",
+       "right": "nopeasti",
+       "kind": "adverb"
+      },
+      {
+       "wrong": "ymmärtää",
+       "right": "ymmärrä",
+       "kind": "negative verb form"
+      },
+      {
+       "wrong": "ajokortti",
+       "right": "ajokortin",
+       "kind": "object case"
+      },
+      {
+       "wrong": "kaksi ajotuntia",
+       "right": "kahdella ajotunnilla",
+       "kind": "local case"
+      },
+      {
+       "wrong": "sammu mulla",
+       "right": "sammui mulla",
+       "kind": "past tense"
+      },
+      {
+       "wrong": "risteys",
+       "right": "risteystä",
+       "kind": "government"
+      },
+      {
+       "wrong": "töötäsi",
+       "right": "tööttäsi",
+       "kind": "spelling"
+      },
+      {
+       "wrong": "uimassa",
+       "right": "uimaan",
+       "kind": "infinitive"
+      },
+      {
+       "wrong": "lämpimä",
+       "right": "lämmin",
+       "kind": "word form"
+      },
+      {
+       "wrong": "meille",
+       "right": "meidät",
+       "kind": "object case"
+      }
+     ]
+    },
+    {
+     "id": "f26",
+     "genre": "message to workplace, day care, landlord, housing company or neighbour",
+     "text": "Hei Riitta! Olen Bohdan, uusi kesätyöntekiä puutarhalla. Sain eilen työvuorot, mutta niissä on yksi ongelma. Minut on merkitty töihin torstaiksi 12. kesäkuuta, ja samana päivä minulla on ajokoe. Kysyin Joonakselta voiko hän vaihtaa vuoro kanssani, ja se sopii hänet. Hän tekisi minun torstai ja minä hänen lauantain. Tarvitsen myös työ kengät, koska märässä mullassa ei ole kiva seistä lenkkareissa. Mistä minä voin saan ne? Kokoni on 44. Terveisin Bohdan",
+     "edits": [
+      {
+       "wrong": "kesätyöntekiä",
+       "right": "kesätyöntekijä",
+       "kind": "spelling"
+      },
+      {
+       "wrong": "päivä",
+       "right": "päivänä",
+       "kind": "time expression"
+      },
+      {
+       "wrong": "Kysyin Joonakselta voiko",
+       "right": "Kysyin Joonakselta, voiko",
+       "kind": "comma"
+      },
+      {
+       "wrong": "vaihtaa vuoro",
+       "right": "vaihtaa vuoroa",
+       "kind": "object case"
+      },
+      {
+       "wrong": "sopii hänet",
+       "right": "sopii hänelle",
+       "kind": "government"
+      },
+      {
+       "wrong": "minun torstai",
+       "right": "minun torstaini",
+       "kind": "possessive"
+      },
+      {
+       "wrong": "hänen lauantain",
+       "right": "hänen lauantainsa",
+       "kind": "possessive"
+      },
+      {
+       "wrong": "työ kengät",
+       "right": "työkengät",
+       "kind": "compound"
+      },
+      {
+       "wrong": "kiva",
+       "right": "kivaa",
+       "kind": "case"
+      },
+      {
+       "wrong": "saan",
+       "right": "saada",
+       "kind": "infinitive"
+      }
+     ]
+    },
+    {
+     "id": "f27",
+     "genre": "message to workplace, day care, landlord, housing company or neighbour",
+     "text": "Hei Päivi! Huomenna meidän keittiössä on vain kaksi työntekijät, koska Anne on sairaana. Siksi ehdotan muuttaa ruokalista. Kalapihvien sijasta voimme tehdä makaronilaatikkoa, koska jauheliha on jo sulanut. Allergisille lapsille teen erikseen gluteeniton annokset. Lisäksi maito loppuu torstaina, jos uusi tilaus ei saapuu. Voitko soittaa tukkuun ja pyytää heille tuomaan kaksikymmentä litraa? Minä jään tänään tunti pitempään ja kuorin perunat valmiiksi. Autatko minua aamulla kantaa laatikot kylmiöstä? Terveisin Liudmyla",
+     "edits": [
+      {
+       "wrong": "meidän keittiössä",
+       "right": "keittiössämme",
+       "kind": "possessive"
+      },
+      {
+       "wrong": "työntekijät",
+       "right": "työntekijää",
+       "kind": "case after numeral"
+      },
+      {
+       "wrong": "ehdotan muuttaa ruokalista",
+       "right": "ehdotan, että muutamme ruokalistaa",
+       "kind": "clause structure"
+      },
+      {
+       "wrong": "gluteeniton annokset",
+       "right": "gluteenittomat annokset",
+       "kind": "agreement"
+      },
+      {
+       "wrong": "saapuu",
+       "right": "saavu",
+       "kind": "negative verb form"
+      },
+      {
+       "wrong": "heille",
+       "right": "heitä",
+       "kind": "object case"
+      },
+      {
+       "wrong": "tunti",
+       "right": "tunnin",
+       "kind": "object case"
+      },
+      {
+       "wrong": "kantaa",
+       "right": "kantamaan",
+       "kind": "infinitive"
+      }
+     ]
+    },
+    {
+     "id": "f28",
+     "genre": "formal message",
+     "text": "Hyvät järjestäjät, luin teidän ilmoitus kansainvälisestä ruokafestivaalista ja haluaisin osallistua siinä. Olen ammatiltani kokki ja olen valmistanut ukrainalaiset ruoat yli kolmekymmentä vuosia. Voisin myydä borssikeittoa ja pienet piirakat, joissa on kaali tai perunaa. Tarvitsen paikan, johon tulee sähkö, koska keitto täytyy pitää kuumaa. Paljonko paikka maksaa, ja mihin mennessä minun pitää ilmoittautua? Minulla on hygieniapassi, ja siskoni auttaa minulle myynnissä. Voin lähettää teille kuvia minun annokset. Kiitos vastauksesta! Liudmyla Shevchuk",
+     "edits": [
+      {
+       "wrong": "teidän ilmoitus",
+       "right": "ilmoituksenne",
+       "kind": "object case"
+      },
+      {
+       "wrong": "siinä",
+       "right": "siihen",
+       "kind": "government"
+      },
+      {
+       "wrong": "ukrainalaiset ruoat",
+       "right": "ukrainalaisia ruokia",
+       "kind": "object case"
+      },
+      {
+       "wrong": "vuosia",
+       "right": "vuotta",
+       "kind": "case after numeral"
+      },
+      {
+       "wrong": "pienet piirakat",
+       "right": "pieniä piirakoita",
+       "kind": "object case"
+      },
+      {
+       "wrong": "kaali",
+       "right": "kaalia",
+       "kind": "partitive"
+      },
+      {
+       "wrong": "kuumaa",
+       "right": "kuumana",
+       "kind": "case"
+      },
+      {
+       "wrong": "auttaa minulle",
+       "right": "auttaa minua",
+       "kind": "government"
+      },
+      {
+       "wrong": "minun annokset",
+       "right": "annoksistani",
+       "kind": "government"
+      }
+     ]
+    },
+    {
+     "id": "f29",
+     "genre": "formal message",
+     "text": "Hyvä terveysasema, minulla oli aika lääkärille maanantaina 14. lokakuuta, mutta vastaanottoon sanottiin, että aikaani ei löydy järjestelmästä. Odotin yli tunti, ja lopuksi kaksi hoitajaa sanoivat minulle, että minun täytyy varata uusi aika. Seuraava vapaa aika on vasta kuuden viikkojen päästä. Selkäni on kipeä, ja ajan työkseni bussia, joten en voi odotan näin kauan ilman hoito. Minulla on tallessa tekstiviesti, jossa lukee aika ja lääkärin nimi. Pyydän, että te tarkistaa asian ja annatte minulle nopeampi aika. Minut tavoittaa puhelimella iltapäivissä. Kunnioittavasti Yurii Lysenko",
+     "edits": [
+      {
+       "wrong": "vastaanottoon",
+       "right": "vastaanotolla",
+       "kind": "local case"
+      },
+      {
+       "wrong": "yli tunti",
+       "right": "yli tunnin",
+       "kind": "object case"
+      },
+      {
+       "wrong": "sanoivat",
+       "right": "sanoi",
+       "kind": "agreement"
+      },
+      {
+       "wrong": "kuuden viikkojen",
+       "right": "kuuden viikon",
+       "kind": "numeral case"
+      },
+      {
+       "wrong": "odotan",
+       "right": "odottaa",
+       "kind": "infinitive"
+      },
+      {
+       "wrong": "hoito",
+       "right": "hoitoa",
+       "kind": "government"
+      },
+      {
+       "wrong": "te tarkistaa",
+       "right": "te tarkistatte",
+       "kind": "agreement"
+      },
+      {
+       "wrong": "nopeampi aika",
+       "right": "nopeamman ajan",
+       "kind": "object case"
+      },
+      {
+       "wrong": "iltapäivissä",
+       "right": "iltapäivisin",
+       "kind": "time expression"
+      }
+     ]
+    },
+    {
+     "id": "f30",
+     "genre": "opinion piece",
+     "text": "Olen ajanut bussilla Vantaalla neljä vuotta ja haluan kertoa jotakin matkustajille. Useimmat ihmiset on ystävällisiä, mutta jotkut huutaa kuljettajalle, kun bussi on myöhäinen. Me emme voi mitään ruuhkalle emmekä lumelle. Kun matkustaja tulee pysäkille viime hetkessä ja koputtaa ovessa, minä en aina saan avata sitä, sillä bussi on jo liikkeellä. Toivoisin myös, että kaikki ottaisi repun selästään, koska silloin käytävällä on enemmän tila. Pieni huomenentoivotus ei maksa mitään, mutta se tekee minun päivä paremmaksi.",
+     "edits": [
+      {
+       "wrong": "bussilla",
+       "right": "bussia",
+       "kind": "object case"
+      },
+      {
+       "wrong": "ihmiset on",
+       "right": "ihmiset ovat",
+       "kind": "agreement"
+      },
+      {
+       "wrong": "huutaa",
+       "right": "huutavat",
+       "kind": "agreement"
+      },
+      {
+       "wrong": "myöhäinen",
+       "right": "myöhässä",
+       "kind": "word choice"
+      },
+      {
+       "wrong": "viime hetkessä",
+       "right": "viime hetkellä",
+       "kind": "time expression"
+      },
+      {
+       "wrong": "ovessa",
+       "right": "oveen",
+       "kind": "local case"
+      },
+      {
+       "wrong": "saan",
+       "right": "saa",
+       "kind": "negative verb form"
+      },
+      {
+       "wrong": "ottaisi",
+       "right": "ottaisivat",
+       "kind": "agreement"
+      },
+      {
+       "wrong": "tila",
+       "right": "tilaa",
+       "kind": "partitive"
+      },
+      {
+       "wrong": "minun päivä paremmaksi",
+       "right": "päivästäni paremman",
+       "kind": "government"
+      }
+     ]
+    },
+    {
+     "id": "f31",
+     "genre": "message to a friend",
+     "text": "Hei Johanna! Anteeksi, että en ole soitin, mutta kampaamo on ollut ihan täynä ennen joulua. Minä tapain eilen Minnan, ja hän kertoi, että sinä menet naimisissa! Paljon onnea! Minä voin leikan ja kampaa sinun hiukset ennen hää juhlaa, ja se on minun lahja sinulle. Haluat sinä pitää hiukset auki vai tehdäänkö nuttura? Lähetä minulle pari kuvat kampauksista, josta pidät, niin mietitään yhdessä. Nähdään pian! Alina",
+     "edits": [
+      {
+       "wrong": "soitin",
+       "right": "soittanut",
+       "kind": "perfect tense"
+      },
+      {
+       "wrong": "täynä",
+       "right": "täynnä",
+       "kind": "spelling"
+      },
+      {
+       "wrong": "tapain",
+       "right": "tapasin",
+       "kind": "past tense"
+      },
+      {
+       "wrong": "naimisissa",
+       "right": "naimisiin",
+       "kind": "local case"
+      },
+      {
+       "wrong": "leikan",
+       "right": "leikata",
+       "kind": "infinitive"
+      },
+      {
+       "wrong": "ja kampaa",
+       "right": "ja kammata",
+       "kind": "infinitive"
+      },
+      {
+       "wrong": "sinun hiukset",
+       "right": "sinun hiuksesi",
+       "kind": "possessive"
+      },
+      {
+       "wrong": "hää juhlaa",
+       "right": "hääjuhlaa",
+       "kind": "compound"
+      },
+      {
+       "wrong": "minun lahja",
+       "right": "minun lahjani",
+       "kind": "possessive"
+      },
+      {
+       "wrong": "Haluat sinä",
+       "right": "Haluatko sinä",
+       "kind": "question"
+      },
+      {
+       "wrong": "kuvat",
+       "right": "kuvaa",
+       "kind": "case after numeral"
+      },
+      {
+       "wrong": "josta",
+       "right": "joista",
+       "kind": "number"
+      }
+     ]
+    },
+    {
+     "id": "f32",
+     "genre": "message to workplace, day care, landlord, housing company or neighbour",
+     "text": "Hei Heikki! Haluaisin maalan olohuoneen seinät, koska ne ovat nyt tosi tumma. Ajattelin valkoista tai vaalean harmaa. Maksan maalin itse, ja mieheni osaa tehdä työn siististi. Saammeko tekee sen ennen pääsiäistä? Toinen asia on makuuhuoneen patteri. Se ei lämmetä, ja lapsi nuku kahden peitto alla. Voisitko katsot sitä, kun tulet lukemaan vesi mittari? Keskiviikkona olen töissä iltaan asti, mutta muut päivät pääsen kotiin jo kolmelta. Terveisin Alina, asunto 5",
+     "edits": [
+      {
+       "wrong": "maalan",
+       "right": "maalata",
+       "kind": "infinitive"
+      },
+      {
+       "wrong": "tumma",
+       "right": "tummat",
+       "kind": "agreement"
+      },
+      {
+       "wrong": "vaalean harmaa",
+       "right": "vaaleanharmaata",
+       "kind": "compound and case"
+      },
+      {
+       "wrong": "tekee sen",
+       "right": "tehdä sen",
+       "kind": "infinitive"
+      },
+      {
+       "wrong": "lämmetä",
+       "right": "lämpene",
+       "kind": "negative verb form"
+      },
+      {
+       "wrong": "lapsi nuku",
+       "right": "lapsi nukkuu",
+       "kind": "verb form"
+      },
+      {
+       "wrong": "peitto",
+       "right": "peiton",
+       "kind": "genitive"
+      },
+      {
+       "wrong": "katsot",
+       "right": "katsoa",
+       "kind": "infinitive"
+      },
+      {
+       "wrong": "vesi mittari",
+       "right": "vesimittarin",
+       "kind": "compound and object case"
+      },
+      {
+       "wrong": "muut päivät",
+       "right": "muina päivinä",
+       "kind": "time expression"
+      }
+     ]
+    },
+    {
+     "id": "f33",
+     "genre": "message to workplace, day care, landlord, housing company or neighbour",
+     "text": "Hei Antti! Lehmä numero 34 ei söi aamulla mitään, ja sen jalka on turvonut. Laitoin se omaan karsinaan, mutta minusta eläinlääkäri pitäisi tulla jo tänään. Aita metsän vieressä on myös rikki, ja kaksi hieho oli yöllä tien. Sain he takaisin, mutta tarvitsen uusia tolppia ja lankaa. Traktorissa on vähän polttoaine, joten en voi hakee heiniä, ennen kun tuot lisää. Soita minulle, kun olet paikan. Terveisin Roman",
+     "edits": [
+      {
+       "wrong": "ei söi",
+       "right": "ei syönyt",
+       "kind": "negative past"
+      },
+      {
+       "wrong": "turvonut",
+       "right": "turvonnut",
+       "kind": "spelling"
+      },
+      {
+       "wrong": "Laitoin se",
+       "right": "Laitoin sen",
+       "kind": "object case"
+      },
+      {
+       "wrong": "eläinlääkäri pitäisi",
+       "right": "eläinlääkärin pitäisi",
+       "kind": "necessive subject"
+      },
+      {
+       "wrong": "kaksi hieho",
+       "right": "kaksi hiehoa",
+       "kind": "case after numeral"
+      },
+      {
+       "wrong": "tien",
+       "right": "tiellä",
+       "kind": "local case"
+      },
+      {
+       "wrong": "he takaisin",
+       "right": "ne takaisin",
+       "kind": "pronoun"
+      },
+      {
+       "wrong": "polttoaine",
+       "right": "polttoainetta",
+       "kind": "partitive"
+      },
+      {
+       "wrong": "hakee",
+       "right": "hakea",
+       "kind": "infinitive"
+      },
+      {
+       "wrong": "ennen kun",
+       "right": "ennen kuin",
+       "kind": "conjunction"
+      },
+      {
+       "wrong": "paikan",
+       "right": "paikalla",
+       "kind": "local case"
+      }
+     ]
+    },
+    {
+     "id": "f34",
+     "genre": "formal message",
+     "text": "Hyvä Maahanmuuttovirasto, minun oleskelulupa loppuu huhtikuu, ja jätin uuden hakemus tammikuun alusa. En ole vielä saanut vastaus. Työnantajani kysyy joka viikko, saanko minä jatkaa työtä maatilalla. Hän tarvitsee minulta paperi, jossa lukee, että minulla on työnteko oikeus. Voiko te lähettää minulle sellainen todistus? Vaihdoin myös osoitetta maaliskuussa ja ilmoitin siitä heti, mutta kirjeet tulevat edelleen vanha osoitteeseen. Kiitos avusta. Terveisin Roman Tkachuk",
+     "edits": [
+      {
+       "wrong": "oleskelulupa",
+       "right": "oleskelulupani",
+       "kind": "possessive"
+      },
+      {
+       "wrong": "huhtikuu",
+       "right": "huhtikuussa",
+       "kind": "time expression"
+      },
+      {
+       "wrong": "hakemus",
+       "right": "hakemuksen",
+       "kind": "object case"
+      },
+      {
+       "wrong": "alusa",
+       "right": "alussa",
+       "kind": "spelling"
+      },
+      {
+       "wrong": "vastaus",
+       "right": "vastausta",
+       "kind": "object case"
+      },
+      {
+       "wrong": "paperi",
+       "right": "paperin",
+       "kind": "object case"
+      },
+      {
+       "wrong": "työnteko oikeus",
+       "right": "työnteko-oikeus",
+       "kind": "compound"
+      },
+      {
+       "wrong": "Voiko te",
+       "right": "Voitteko te",
+       "kind": "agreement"
+      },
+      {
+       "wrong": "sellainen todistus",
+       "right": "sellaisen todistuksen",
+       "kind": "object case"
+      },
+      {
+       "wrong": "vanha osoitteeseen",
+       "right": "vanhaan osoitteeseen",
+       "kind": "agreement"
+      }
+     ]
+    },
+    {
+     "id": "f35",
+     "genre": "message to a friend",
+     "text": "Moi Tiina! Kiitos kutsusta, tulemme mielellämme mökille! Lapset ovat odottaneet tämä matka jo koko viikon. Voin tuoda grillattavaa ja vähän uudet perunat, joita äitini kasvattaa. Onko siellä lapsille pelastusliivit, vai pitääkö meidän ostaa ne? Poika osaa jo uida, mutta tyttö pelkää syvän veden. Voimmeko ottaa koiraa mukaan, vai onko jollakin allergia? Se on kiltti eikä haukku vieraille. Ai niin, löysin kirpputorilta juuri ne vanhoja kahvikuppeja, joita sinä etsit! Lähdemme lauantaina yhdeksältä ja olemme perillä ennen kaksitoista. Terveisin Svitlana",
+     "edits": [
+      {
+       "wrong": "tämä matka",
+       "right": "tätä matkaa",
+       "kind": "object case"
+      },
+      {
+       "wrong": "uudet perunat",
+       "right": "uusia perunoita",
+       "kind": "object case"
+      },
+      {
+       "wrong": "syvän veden",
+       "right": "syvää vettä",
+       "kind": "object case"
+      },
+      {
+       "wrong": "koiraa",
+       "right": "koiran",
+       "kind": "object case"
+      },
+      {
+       "wrong": "haukku",
+       "right": "hauku",
+       "kind": "consonant gradation"
+      },
+      {
+       "wrong": "vanhoja kahvikuppeja",
+       "right": "vanhat kahvikupit",
+       "kind": "object case"
+      },
+      {
+       "wrong": "kaksitoista",
+       "right": "kahtatoista",
+       "kind": "numeral case"
+      }
+     ]
+    },
+    {
+     "id": "f36",
+     "genre": "opinion piece",
+     "text": "Olen töissä päiväkodissa ja haluan kirjoittaa vanhempien puhelimista. Iltapäivällä lapsi juoksee eteiseen ja haluaa näyttää piirustuksensa, mutta isä tai äiti puhuu puhelimessa eikä huomaa lapsen. Näen sellaiset tilanteet melkein joka päivä. En halua syyttää vanhemmat, sillä tiedän, että monilla on raskaita työpäiviä ja kiire kotiin. Silti viisi minuuttia ilman puhelinta riittäisi. Olemme laittaneet oveen iloista kuvaa, jossa puhelin nukkuu, ja se on jo auttanut monet perheet. Toivon, että myös muut päiväkodit kokeilee tätä.",
+     "edits": [
+      {
+       "wrong": "lapsen",
+       "right": "lasta",
+       "kind": "object case"
+      },
+      {
+       "wrong": "sellaiset tilanteet",
+       "right": "sellaisia tilanteita",
+       "kind": "object case"
+      },
+      {
+       "wrong": "vanhemmat",
+       "right": "vanhempia",
+       "kind": "object case"
+      },
+      {
+       "wrong": "iloista kuvaa",
+       "right": "iloisen kuvan",
+       "kind": "object case"
+      },
+      {
+       "wrong": "monet perheet",
+       "right": "monia perheitä",
+       "kind": "object case"
+      },
+      {
+       "wrong": "kokeilee",
+       "right": "kokeilevat",
+       "kind": "agreement"
+      }
+     ]
+    },
+    {
+     "id": "f37",
+     "genre": "formal message",
+     "text": "Hyvä ylilääkäri Lahtinen, valmistuin lääkäriksi Harkovassa vuonna 2021 ja suoritan parhaillaan laillistukseen vaadittavat kuulustelut. Etsin harjoittelupaikkaa sisätautien osastolta, ja kollegani kehotti minua ottamaan yhteyttä teille. Olen työskennellyt kaksi vuotta päivystyksessä, jossa totuin nopeaan päätöksiin, ja olen perehtynyt diabeteksen hoidosta. Suomen kielen taitoni riittää potilastyöhön, vaikka kirjallisten lausuntojen laatiminen vie minulta vielä tavallisesta enemmän aikaa. Olisiko teillä mahdollisuus tavata minut lyhyesti jo ennen juhannusta? Voisin aloittaa elokuun alussa. Lähetän mielelläni ansioluetteloni ja kaksi suosituskirjettä. Kunnioittavasti Vira Doroshenko",
+     "edits": [
+      {
+       "wrong": "vaadittavat kuulustelut",
+       "right": "vaadittavia kuulusteluja",
+       "kind": "object case"
+      },
+      {
+       "wrong": "teille",
+       "right": "teihin",
+       "kind": "government"
+      },
+      {
+       "wrong": "nopeaan päätöksiin",
+       "right": "nopeisiin päätöksiin",
+       "kind": "agreement"
+      },
+      {
+       "wrong": "hoidosta",
+       "right": "hoitoon",
+       "kind": "government"
+      },
+      {
+       "wrong": "tavallisesta enemmän",
+       "right": "tavallista enemmän",
+       "kind": "comparison"
+      }
+     ]
+    },
+    {
+     "id": "f38",
+     "genre": "opinion piece",
+     "text": "Talvisin terveysasemat täyttyvät flunssapotilailla, joista suurin osa paranisivat kotona levolla. Ymmärrän huolen varsinkin silloin, kun kyseessä on pieni lapsi, mutta antibiootti ei tehoa virukseen, ja turhasta kuurista voi olla enemmän haittaa kuin hyötyä. Mielestäni kuntien pitäisi kertoa selkeämmin, milloin on syytä hakeutumaan lääkäriin ja milloin riittää, että jää kotiin. Maassa, jossa olen syntynyt, antibiootteja sai pitkään ilman reseptiä, ja seurauksena on bakteereita, joille tavalliset lääkkeet eivät enää vaikuta. Suomessa tilanne on vielä hyvä, ja meidän kaikkien pitäisi pitää siitä huoli.",
+     "edits": [
+      {
+       "wrong": "flunssapotilailla",
+       "right": "flunssapotilaista",
+       "kind": "government"
+      },
+      {
+       "wrong": "paranisivat",
+       "right": "paranisi",
+       "kind": "agreement"
+      },
+      {
+       "wrong": "hakeutumaan",
+       "right": "hakeutua",
+       "kind": "infinitive"
+      },
+      {
+       "wrong": "joille",
+       "right": "joihin",
+       "kind": "government"
+      },
+      {
+       "wrong": "huoli",
+       "right": "huolta",
+       "kind": "government"
+      }
+     ]
+    },
+    {
+     "id": "f39",
+     "genre": "formal message",
+     "text": "Hyvä vastaanottaja! Työsopimus minun loppui 31. elokuuta, koska varasto muutti Viro. Ilmoittauduin työnhakijana heti seuraava päivä, mutta en vielä ole tiedä, saanko päiväraha. Osaan ajaa trukki, ja minulla on voimassa oleva kortti. Ymmärrän hyvin puhe suomeksi, mutta kirjoittaa on vaikea. Voinko mennä kielikurssi, jos en löydä pian työtä? Toivon tapaaminen virkailijan kanssa, koska puhelimessa en aina ymmärrä kaikkea. Terveisin Pavlo Moroz",
+     "edits": [
+      {
+       "wrong": "Työsopimus minun",
+       "right": "Työsopimukseni",
+       "kind": "possessive"
+      },
+      {
+       "wrong": "muutti Viro",
+       "right": "muutti Viroon",
+       "kind": "local case"
+      },
+      {
+       "wrong": "työnhakijana",
+       "right": "työnhakijaksi",
+       "kind": "case"
+      },
+      {
+       "wrong": "seuraava päivä",
+       "right": "seuraavana päivänä",
+       "kind": "time expression"
+      },
+      {
+       "wrong": "en vielä ole tiedä",
+       "right": "en vieläkään tiedä",
+       "kind": "negative verb form"
+      },
+      {
+       "wrong": "päiväraha",
+       "right": "päivärahaa",
+       "kind": "object case"
+      },
+      {
+       "wrong": "trukki",
+       "right": "trukkia",
+       "kind": "object case"
+      },
+      {
+       "wrong": "puhe suomeksi",
+       "right": "puhuttua suomea",
+       "kind": "object case"
+      },
+      {
+       "wrong": "kirjoittaa on vaikea",
+       "right": "kirjoittaminen on vaikeaa",
+       "kind": "infinitive"
+      },
+      {
+       "wrong": "kielikurssi",
+       "right": "kielikurssille",
+       "kind": "local case"
+      },
+      {
+       "wrong": "tapaaminen",
+       "right": "tapaamista",
+       "kind": "object case"
+      }
+     ]
+    },
+    {
+     "id": "f40",
+     "genre": "opinion piece",
+     "text": "Ennen Suomessa kaupat oli sunnuntaina kiinni, ja minusta se oli hyvä asia. Nyt ihmiset ostaa ruoka joka päivä, vaikka jääkaappi on jo täynnä. Olin töissä varastossa kymmenen vuosi ja sunnuntaisin melkein aina. Minun pojat kasvoi sillä aikaa isoiksi. Rahaa minä sain enemmän, mutta sitä aika en saa takaisin. Pieni kauppa voi olla auki, mutta isot marketit ei tarvitse. Perheet tarvitsee yhden päivä, jolloin kaikki ovat yhdessä ja kukaan ei katsoo kelloa.",
+     "edits": [
+      {
+       "wrong": "kaupat oli",
+       "right": "kaupat olivat",
+       "kind": "agreement"
+      },
+      {
+       "wrong": "ostaa ruoka",
+       "right": "ostavat ruokaa",
+       "kind": "agreement and object case"
+      },
+      {
+       "wrong": "vuosi",
+       "right": "vuotta",
+       "kind": "case after numeral"
+      },
+      {
+       "wrong": "Minun pojat",
+       "right": "Poikani",
+       "kind": "possessive"
+      },
+      {
+       "wrong": "kasvoi",
+       "right": "kasvoivat",
+       "kind": "agreement"
+      },
+      {
+       "wrong": "sitä aika",
+       "right": "sitä aikaa",
+       "kind": "partitive"
+      },
+      {
+       "wrong": "isot marketit ei tarvitse",
+       "right": "isojen markettien ei tarvitse",
+       "kind": "necessive subject"
+      },
+      {
+       "wrong": "tarvitsee",
+       "right": "tarvitsevat",
+       "kind": "agreement"
+      },
+      {
+       "wrong": "yhden päivä",
+       "right": "yhden päivän",
+       "kind": "object case"
+      },
+      {
+       "wrong": "katsoo",
+       "right": "katso",
+       "kind": "negative verb form"
+      }
+     ]
+    }
+   ],
+   "ok": [
+    {
+     "id": "fo01",
+     "text": "Moikka Saara! Kiitti vielä viime viikonlopusta, oli ihan sairaan kivaa nähdä pitkästä aikaa. Mä unohdin teille mun harmaan villapaidan, se on varmaan siinä eteisen tuolilla. Ei oo mikään kiire sen kanssa, mutta jos satut tulemaan keskustaan päin, niin voitaisiin mennä samalla lounaalle. Mulla on torstaina ja perjantaina etäpäivä, joten pääsen irti melkein milloin vaan. Miten Nuutin hammas muuten, lähtikö se vihdoin? Terkkuja koko porukalle! Jenna"
+    },
+    {
+     "id": "fo02",
+     "text": "Moi! Hei, ootko sä menossa siihen Antin läksiäisjuttuun perjantaina? Mä mietin, pitäisikö meidän ostaa sille joku yhteinen lahja. Kysyin jo Mikalta ja Sannilta, ja ne on ainakin mukana. Ajattelin, että kerättäisiin vaikka kymppi per nenä ja ostettaisiin lahjakortti siihen kiipeilyhalliin, kun se on siitä niin innoissaan. Mä voin hoitaa sen kortin, jos joku muu kirjoittaa jotain hauskaa. Laita viestiä, niin tiedän, paljonko rahaa on kasassa. Tiina"
+    },
+    {
+     "id": "fo03",
+     "text": "No terve! Me päästiin eilen illalla perille, ja mökillä oli kaikki kunnossa, mitä nyt yks hiiri oli käynyt keittiössä. Jää on vielä tosi paksua, mutta aurinko lämmittää jo niin, että kahvit voi juoda laiturilla. Isä kairas aamulla kymmenen reikää eikä saanut yhtään mitään, ja nyt se on sitä mieltä, että syy on kairassa. Tulkaa tekin käymään, täällä on tilaa vaikka kuinka. Tuokaa mukananne vähän polttopuita ja pullaa! Kaisa"
+    },
+    {
+     "id": "fo04",
+     "text": "Hei beibi, mä jään tänään vähän pidempään töihin, kun Lauri on kipeenä ja mun pitää sulkea kassa. Voisitko sä hakea Eevin treeneistä puoli seitsemältä? Sen kengät on varmasti taas ihan märät, joten ota ne toiset mukaan. Jääkaapissa on eilistä lasagnea, sitä riittää teille molemmille. Mä syön täällä jotain. Ai niin, ja se huoltomies soitti, että se tulee katsomaan pesukonetta vasta maanantaina. Pusuja!"
+    },
+    {
+     "id": "fo05",
+     "text": "Moi Jonna! Kuulin äidiltä, että sä oot hakenut opiskelemaan Jyväskylään. Ihan mahtavaa! Mä asuin siellä neljä vuotta ja tykkäsin tosi paljon, varsinkin kesällä, kun kaikki istuu iltaisin satamassa. Jos sä pääset sisään, niin laita heti hakemus opiskelija-asuntoihin, koska jonot on elokuussa ihan hulluja. Mulla on siellä vielä pari hyvää kaveria, jotka voi näyttää sulle paikkoja. Peukut pystyssä, kerro sitten, miten kävi! Terkuin serkkus Outi"
+    },
+    {
+     "id": "fo06",
+     "text": "Hahaa, arvaa, kuka lukitsi itsensä ulos pelkissä sukissa! Mä vein aamulla roskat, ja ovi pamahti kiinni. Puhelin jäi tietysti keittiön pöydälle. Onneksi naapurin Pirkko oli kotona ja keitti mulle kahvit sillä aikaa, kun odotettiin huoltoyhtiötä. Siinä meni melkein tunti ja viiskymppiä rahaa, mutta kuulinpahan kaikki talon juorut. Nyt mä vien vara-avaimen sulle, sovitaanko niin? Oon kotona kuuden jälkeen, joten tuu vaikka saunaan samalla. Riikka"
+    },
+    {
+     "id": "fo07",
+     "text": "Moi Petri! Se sun vanha polkupyörä on edelleen meidän varastossa, ja nyt taloyhtiö haluaa tyhjentää sen ennen vappua. Tarviitko sä sitä vielä, vai voinko mä antaa sen eteenpäin? Eturengas on tyhjä ja ketjut ruosteessa, mutta runko näyttää ihan hyvältä. Mun työkaveri korjaa noita harrastuksena ja ottaisi sen mielellään. Jos sä haluut sen takaisin, niin käy hakemassa viimeistään ensi sunnuntaina. Soitellaan! Jukka"
+    },
+    {
+     "id": "fo08",
+     "text": "Heippa! Pitkästä aikaa oikein kunnon viesti. Meille kuuluu hyvää, vaikka arki on yhtä hulinaa. Onni aloitti jalkapallon, ja Elsa puhuu nykyään taukoamatta. Mä vaihdoin työpaikkaa helmikuussa, enkä oo katunut hetkeäkään: matkaan menee vartti, ja iltaisin ehtii vielä lenkille. Ootteko te tulossa juhannuksena tänne päin? Olis ihanaa grillata ja istua terassilla niin kuin ennen vanhaan. Halataan sitten, kun nähdään! Terkuin Maiju"
+    },
+    {
+     "id": "fo09",
+     "text": "Hyvä vastaanottaja, varasin hotellistanne kahden hengen huoneen heinäkuun toiseksi viikonlopuksi. Matkasuunnitelmamme ovat kuitenkin muuttuneet, ja saavumme vasta lauantaina myöhään illalla. Onko vastaanotto silloin auki, vai saammeko avaimen jollakin muulla tavalla? Lisäksi haluaisin tietää, voiko aamiaisella ottaa huomioon keliakian ja veloitetaanko pysäköinnistä erikseen. Olen maksanut varauksen etukäteen, ja varausnumero löytyy viestin otsikosta. Ystävällisin terveisin Hannele Koskinen"
+    },
+    {
+     "id": "fo10",
+     "text": "Hei, lähetin teille kolme viikkoa sitten hakemuksen kesäyliopiston espanjan alkeiskurssille, mutta en ole vielä saanut vahvistusta. Ilmoittautumislomakkeen lopussa mainittiin, että paikat täytetään ilmoittautumisjärjestyksessä. Voisitteko tarkistaa, onko hakemukseni tullut perille? Jos kurssi on jo täynnä, otan mielelläni paikan jonotuslistalta. Samalla kysyisin, kuuluuko oppikirja kurssimaksuun vai pitääkö se hankkia itse. Kiitos avustanne jo etukäteen. Terveisin Markku Heinonen"
+    },
+    {
+     "id": "fo11",
+     "text": "Arvoisa asiakaspalvelu, ostin myymälästänne viime marraskuussa talvikengät, joiden pohja irtosi jo neljän kuukauden käytön jälkeen. Olen hoitanut kenkiä ohjeiden mukaan ja käyttänyt niitä ainoastaan kaupungilla. Mielestäni kyseessä on valmistusvirhe, sillä samanmerkkiset kengät ovat aikaisemmin kestäneet minulla useita vuosia. Toivon, että vaihdatte parin uuteen tai palautatte kauppahinnan. Kuitti ja kaksi valokuvaa ovat liitteenä. Vastausta odottaen Seppo Laaksonen"
+    },
+    {
+     "id": "fo12",
+     "text": "Hyvä kirjaston väki, haluan kiittää teitä viime torstain kirjailijaillasta. Tunnelma oli lämmin, ja keskustelu jatkui vielä pitkään ohjelman päätyttyä. Esittäisin silti yhden pienen toiveen: takarivissä puhujaa oli vaikea kuulla, koska mikrofoni pätki. Ehkä äänentoiston voisi ensi kerralla kokeilla ennen yleisön saapumista. Onko syksylle muuten jo suunnitteilla vastaavia tilaisuuksia? Tulisin mielelläni uudestaan ja toisin mukanani koko lukupiirimme. Lämpimin terveisin Aino Rantanen"
+    },
+    {
+     "id": "fo13",
+     "text": "Hei, olen kiinnostunut ilmoittamastanne osa-aikaisesta puutarhurin tehtävästä. Valmistuin alalle viisi vuotta sitten, minkä jälkeen olen hoitanut sekä yksityisiä pihoja että kaupungin istutuksia. Pidän erityisesti perennoista, ja leikkuukoneiden pienet huollot sujuvat minulta omin voimin. Voisin aloittaa huhtikuun alusta, ja työajoista pystyn joustamaan. Kerron mielelläni lisää haastattelussa. Suosittelijana toimii nykyinen esimieheni, jonka yhteystiedot löydätte ansioluettelosta. Ystävällisin terveisin Elina Mäki"
+    },
+    {
+     "id": "fo14",
+     "text": "Hyvä isännöitsijä, B-portaan ulko-ovi ei ole viikkoon sulkeutunut kunnolla, ja varsinkin öisin rappukäytävässä on vieraita kulkijoita. Eilen aamulla lastenvaunujen vierestä oli kadonnut yksi polkupyörä. Asukkaat ovat huolissaan, ja moni pelkää jättää tavaroitaan alakertaan. Ovipumppu pitäisi ilmeisesti vaihtaa, sillä huoltomies on säätänyt sitä jo kahdesti ilman pysyvää tulosta. Kuinka pian korjaus voidaan tehdä? Pyydän teitä tiedottamaan asiasta myös muille asukkaille. Terveisin Pentti Salo, B 12"
+    },
+    {
+     "id": "fo15",
+     "text": "Hei naapurit! Täytän lauantaina neljäkymmentä, ja juhlimme sitä kotonani kello kuudesta eteenpäin. Vieraita tulee parikymmentä, joten rappukäytävässä saattaa olla tavallista enemmän vilskettä. Laitamme musiikin hiljemmalle viimeistään kymmeneltä ja siivoamme jälkemme heti seuraavana aamuna. Jos meteli kuitenkin häiritsee, soittakaa ovikelloa tai lähettäkää viesti alla olevaan numeroon. Kakkua riittää varmasti, joten poiketkaa ihmeessä kahville! Terveisin Laura kolmannesta kerroksesta"
+    },
+    {
+     "id": "fo16",
+     "text": "Hei! Aada on ollut viime päivinä tavallista itkuisempi aamuisin, ja mietimme kotona, onko ryhmässä tapahtunut jotakin. Hän on kertonut, että hänen paras ystävänsä leikkii nykyään mieluummin muiden kanssa. Oletteko te huomanneet samaa? Emme halua tehdä asiasta suurta numeroa, mutta olisi hyvä kuulla teidän näkemyksenne. Haen Aadan tänään jo kolmelta, joten ehtisimme jutella hetken, jos se teille sopii. Terveisin Johanna Lehto"
+    },
+    {
+     "id": "fo17",
+     "text": "Hyvät työkaverit, kahvihuoneen jääkaappi tyhjennetään perjantaina iltapäivällä. Hyllyillä on useita rasioita, joiden sisältöä on enää mahdoton tunnistaa, ja maitopurkkeja, joiden päiväys on mennyt umpeen jo syyskuussa. Merkitkää siis nimenne niihin eväisiin, jotka haluatte säilyttää, sillä kaikki muu päätyy biojätteeseen. Samalla etsitään vapaaehtoisia hoitamaan viherkasveja kesälomien ajan. Listan löydätte ilmoitustaululta tulostimen vierestä. Kiitos yhteistyöstä! Terveisin Ritva"
+    },
+    {
+     "id": "fo18",
+     "text": "Hei Esa, ehdotan, että siirtäisimme maanantain palaverin tiistaiksi. Suurin osa myyntitiimistä on silloin messuilla, ja ilman heitä emme pysty päättämään syksyn kampanjasta. Tiistaina iso neuvotteluhuone on vapaana yhdeksästä puoleenpäivään. Olen koonnut esityslistan valmiiksi ja lisännyt siihen Marjan toivoman kohdan etätyökäytännöistä. Jos uusi aika sopii sinulle, lähetän kutsun kaikille vielä tämän päivän aikana. Kerrothan pian, käykö tämä. Terveisin Kirsi"
+    },
+    {
+     "id": "fo19",
+     "text": "Kaupunkimme aikoo sulkea kolme pientä kirjastoa säästöjen vuoksi. Laskelmissa puhutaan neliöistä ja lainausmääristä, mutta niistä puuttuu se, mitä kirjasto merkitsee lähiöiden asukkaille. Siellä koululainen tekee läksynsä, eläkeläinen lukee lehtensä ja maahan juuri muuttanut harjoittelee kieltä. Kun ovet kerran suljetaan, niitä tuskin enää avataan. Säästöt ovat välttämättömiä, sen ymmärrän kyllä, mutta leikkauksille on etsittävä parempi kohde. Päättäjien kannattaisi viettää yksi iltapäivä lähikirjastossa ennen äänestystä."
+    },
+    {
+     "id": "fo20",
+     "text": "Keskustelu koirien kytkemisestä palaa lehtien sivuille joka kevät yhtä varmasti kuin muuttolinnut. Olen itsekin koiranomistaja, ja silti minua harmittaa, kun vapaana juokseva karvakaveri ryntää lenkkipolulla vastaan omistajan huudellessa kaukaa, ettei se mitään tee. Kaikki eivät pidä koirista, ja joku voi pelätä niitä kovasti. Hihna ei ole rangaistus vaan osoitus siitä, että otamme toiset huomioon. Vapaana koira saa juosta aidatussa puistossa, joita kaupungissamme on onneksi jo viisi."
+    },
+    {
+     "id": "fo21",
+     "text": "Pitäisikö lukiolaisten aloittaa koulupäivänsä vasta kymmeneltä? Ajatus kuulostaa monesta hemmottelulta, mutta unitutkijat ovat puhuneet asiasta jo vuosia. Murrosikäisen vuorokausirytmi siirtyy myöhemmäksi, eikä kahdeksalta alkava matematiikan tunti tavoita puolinukuksissa istuvaa nuorta. Muutos vaatisi toki uudet bussiaikataulut ja joustoa opettajilta. Kokeilua ei silti tarvitse pelätä: jos tulokset jäävät laihoiksi, vanhaan voidaan aina palata. Itse olisin ollut parempi oppilas, jos olisin saanut nukkua."
+    },
+    {
+     "id": "fo22",
+     "text": "Suomalaiset ostavat valtavia määriä vaatteita, joita käytetään vain muutaman kerran. Halpa paita tuntuu löydöltä, kunnes sen saumat repeävät ensimmäisessä pesussa. Aloin itse pari vuotta sitten korjata vaatteitani, ja se osoittautui yllättävän rentouttavaksi puuhaksi. Harva meistä osaa enää parsia sukkia, vaikka taito oppitaan yhdessä illassa. Kansalaisopistot voisivat järjestää korjauspajoja, joihin jokainen toisi oman rikkinäisen vaatteensa. Samalla säästyisi rahaa, ja kaatopaikalle päätyisi vähemmän tavaraa."
+    },
+    {
+     "id": "fo23",
+     "text": "Muutin viisi vuotta sitten kerrostalosta maalle, ja minulta kysytään yhä, enkö kaipaa kaupunkiin. Vastaus riippuu päivästä. Marraskuussa, kun tie on kuraa ja lähimpään kauppaan on kaksikymmentä kilometriä, haaveilen raitiovaunusta. Toukokuun aamuina en vaihtaisi pihaani mihinkään. Päättäjille haluaisin kuitenkin sanoa, että toimiva verkkoyhteys ja kunnossa pidetyt tiet eivät ole ylellisyyttä. Ilman niitä maaseudulle ei muuta kukaan, jonka on elätettävä itsensä työllä."
+    },
+    {
+     "id": "fo24",
+     "text": "Sosiaalisessa mediassa ihmetellään, miksi nuoret eivät enää vastaa puhelimeen. Minusta kyse ei ole laiskuudesta. Soitto keskeyttää sen, mitä toinen on juuri tekemässä, kun taas viestiin voi vastata silloin, kun ehtii. Toisaalta moni väärinkäsitys selviäisi kahden minuutin puhelulla, joka korvaisi neljänkymmenen viestin ketjun. Ehkä voisimme sopia yksinkertaisesta säännöstä: kiireettömät asiat kirjoitetaan, tärkeät puhutaan. Isovanhemmille soitetaan joka tapauksessa, koska he ansaitsevat kuulla äänemme."
+    },
+    {
+     "id": "fo25",
+     "text": "Hyvä hammashoitola, tyttärelleni varattiin tarkastusaika ensi keskiviikoksi, mutta hänen luokkansa on silloin leirikoulussa. Voisimmeko siirtää ajan myöhempään ajankohtaan? Meille sopisivat parhaiten iltapäivät kello kahden jälkeen, ja tarvittaessa pääsemme paikalle lyhyelläkin varoitusajalla. Tyttäreni jännittää hoitoa kovasti, joten toivoisin, että hänet ottaisi vastaan sama hammaslääkäri kuin viimeksi. Hän osasi selittää jokaisen vaiheen rauhallisesti, ja käynti sujui ilman kyyneleitä. Ystävällisin terveisin Mari Virtanen"
+    }
+   ]
+  }
+ }
+}

@@ -119,7 +119,7 @@ describe("«Розбір тексту»: rules on the device, no network, no gra
   });
   it("every rule has met a mistake it corrects", () => {
     const met = new Set([...set.wrong.map(x => x.text), ...ONE.map(x => x[1]), "Haluan ostaa pölynimurrin.", "Mä oon kotona.", "Hän opettaja."].flatMap(t => checkFinnish(t, lex).map(f => f.rule)));
-    expect(CHECK_RULES.filter(r => !r.startsWith("link-") && !met.has(r))).toEqual([]);      // the link rules correct nothing: own-text-flow.test.ts
+    expect(CHECK_RULES.filter(r => !r.startsWith("link-") && r !== "usual-form" && !met.has(r))).toEqual([]);      // the link rules correct nothing: own-text-flow.test.ts; «usual-form» is no rule: finnish-form-guess.test.ts
   });
   it("relaxed forms are not mistakes: apart from the rest, and silent in the learner's own speech", () => {
     const g = groupFindings(checkFinnish("Mä oon kotona ja sä tuut kohta.", lex));
@@ -183,7 +183,7 @@ describe("«Розбір тексту»: the explanation beside each place (bala
     expect(marked("Jos lapset ostaisi jäätelöä, äiti suuttuisi.")).toEqual(["person: ostaisi → ostaisivat"]);
   });
   it("names the form of the right word in the learner's language", () => {
-    expect(formUk({ lemma: "kauppa", tag: "sg.ill" })).toBe("«куди? у що?», -an/-en/-seen");
+    expect(formUk({ lemma: "kauppa", tag: "sg.ill" })).toBe("«куди? у що?», наприклад -oon, -iin, -seen");
     expect(formUk({ lemma: "asua", tag: "pres.sg1" })).toBe("теперішній час, «я»");
     expect(formUk(undefined)).toBeNull();
   });
@@ -206,5 +206,16 @@ describe("«Розбір тексту»: after the learner's own repair (prompte
     const cut = cutText(text, first);
     expect(cut.map(p => p.text).join("")).toBe(text);
     expect(cut.filter(p => p.finding).map(p => p.text)).toEqual(["uusi hana", "päivä"]);
+  });
+  it("relaxed forms of a friend's message are named as spoken, never as mistakes", () => {
+    const rules = (t: string) => checkFinnish(t, lex).map(f => `${f.rule} ${f.fragment} → ${f.fix}`);
+    expect(rules("Voin hakee sut kuudelta.")).toEqual(["spoken hakee → hakea", "spoken sut → sinut"]);
+    expect(rules("Meidän vanha alkaa olla aika surkeessa kunnossa.")).toEqual(["spoken surkeessa → surkeassa"]);
+    expect(rules("Olin eilen kipeenä.")).toEqual(["spoken kipeenä → kipeänä"]);
+    expect(rules("Tarviin apua.")).toEqual(["spoken Tarviin → Tarvitsen"]);
+  });
+  it("right phrases that look like a known mistake are left alone, and the mistake itself is still found", () => {
+    for (const t of ["Flunssa vei minulta koko viime viikon.", "Odotamme paikalle noin kahtasataa kävijää.", "Osallistuin syyskuussa järjestämällenne valokuvauskurssille.", "Laita viestiä, niin tiedän varata paikan autosta."]) expect(checkFinnish(t, lex), t).toEqual([]);
+    for (const [t, fix] of [["Olin kipeä viime viikon.", "viikolla"], ["Osallistuin kurssissa.", "kurssiin"], ["Minä tiedän uida.", "osaan"]] as const) expect(checkFinnish(t, lex).map(f => f.fix), t).toContain(fix);
   });
 });

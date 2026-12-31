@@ -1601,6 +1601,24 @@
         "round": "2026-12-25-zvyazok",
         "content_hash": "sha256:b51ccaf44c89f113d9e89f30c7f11c77d0e66329f6f2d3d3783a301fbcc9ae38"
       }
+    },
+    {
+      "id": "check-usual-form",
+      "rule": "usual-form",
+      "title_uk": "Що ще варто перевірити",
+      "why_uk": "У схожих реченнях тут зазвичай стоїть інша форма слова. Причини програма не знає, тож це запитання, а не виправлення: інколи правильно й так, як у тебе, а інколи не підходить і форма з підказки.",
+      "examples": [
+        {
+          "fi": "Kuulin hyvän uutisen.",
+          "uk": "Я почув(ла) добру новину."
+        }
+      ],
+      "family": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2026-12-31-formy",
+        "content_hash": "sha256:88f7a5ea3e8bc89262b28292816c206d77bce9f664a3e5a3beba2f901c9127df"
+      }
     }
   ]
 }
