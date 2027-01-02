@@ -41,6 +41,21 @@ export function caughtWord(selection: Selection | null): Caught | null {
 }
 
 /**
+ * The dictionary form of a caught word and its meaning, when the form can be one word only («taloissa» → talo): a card for a
+ * form alone would teach «у будинках» as a word of its own. Read on the device within a moment, else the word stays as met.
+ */
+const BASE_WAIT = 1500;
+async function baseOf(word: string): Promise<{ fi: string; uk: string } | null> {
+  if (!/^\p{L}+$/u.test(word)) return null;
+  const read = async () => {
+    const [{ lookWords }, { meaningOf, onlyWord }] = await Promise.all([import("../check/textCheck.ts"), import("../content/wordLook.ts")]);
+    const one = onlyWord((await lookWords([word]))[0]!);
+    return one && { fi: one.lemma, uk: meaningOf(one.lemma)?.uk ?? "" };
+  };
+  return Promise.race([read().catch(() => null), new Promise<null>(r => setTimeout(r, BASE_WAIT, null))]);
+}
+
+/**
  * «Додати в словник» on any LEARN screen: select a Finnish word, one tap saves it with its sentence. The meaning is NOT
  * shown here, even when the app knows it — in the middle of a task it would be a hint before the own first answer
  * (LE-01). Never in the exam, the delayed checks or the starting diagnostic (App decides where it is mounted).
@@ -67,16 +82,16 @@ export function WordCatcher({ store, words, from, onAdded }: { store: WordStore;
     const known = lookUpMet(c.word, c.sentence);
     // the first word of a sentence is not a name because of its capital letter
     const plain = c.sentence.startsWith(c.word) && /^\p{Lu}[^\p{Lu}]*$/u.test(c.word) ? c.word[0]!.toLocaleLowerCase("fi") + c.word.slice(1) : c.word;
-    const fi = known?.fi ?? plain;
-    if (words.some(w => wordKey(w.fi) === wordKey(fi) || wordKey(w.mark) === wordKey(c.word))) { setCaught(null); setSaid({ text: "Це слово вже є у твоєму словнику." }); return; }
     setSaving(true);
+    const base = known ? null : await baseOf(plain), fi = known?.fi ?? base?.fi ?? plain;
+    if (words.some(w => wordKey(w.fi) === wordKey(fi) || wordKey(w.mark) === wordKey(c.word))) { setSaving(false); setCaught(null); setSaid({ text: "Це слово вже є у твоєму словнику." }); return; }
     try {
       // the sentence is the one the learner met; the app's own translation belongs to its own example only
       const met = c.sentence ? { sentence_fi: c.sentence, mark: c.word, sentence_uk: known?.sentence_fi === c.sentence ? known.sentence_uk : "" } : {};
-      await store.add({ ...(known ? entryInput(known) : { fi }), ...met, from });
+      await store.add({ ...(known ? entryInput(known) : base ?? { fi }), ...met, from });
       await onAdded();
       const saved = c.sentence ? "Збережено в «Мій словник» разом із реченням." : "Збережено в «Мій словник».";
-      setSaid({ text: known ? saved : `${saved} Значення допишеш там.` });
+      setSaid({ text: known || base?.uk ? saved : `${saved} Значення допишеш там.` });
       getSelection()?.removeAllRanges();
     } catch (e) {
       const code = (e as { code?: string }).code;

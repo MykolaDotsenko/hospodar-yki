@@ -59,6 +59,8 @@ import reactions from "../../../../learning/exercises/b1/high-yield/speaking-rea
 import speechActs from "../../../../learning/exercises/b1/high-yield/speech-acts-v1.json";
 import opinions from "../../../../learning/exercises/b1/high-yield/opinion-argumentation-v1.json";
 import chunks from "../../../../knowledge/dictionaries/b1/contextual-chunks-v1.json";
+import formMeanings from "../../../../knowledge/dictionaries/fi/form-meanings-v1.json";
+import shortMeanings from "../../../../knowledge/dictionaries/fi/short-meanings-v1.json";
 import coreWords from "../../../../knowledge/dictionaries/b1/core-words-v1.json";
 import livePhrases from "../../../../knowledge/dictionaries/b1/live-phrases-v1.json";
 import instructionWords from "../../../../knowledge/dictionaries/b1/instruction-words-v1.json";
@@ -471,6 +473,12 @@ export const reviewBanks: ReviewBank[] = [
   { id: "core-words", title_uk: "Базові слова (найуживаніші слова, яких немає в наборах тем)", skills: ["vocabulary", "reading", "listening"], audio: false, source: ORIGINAL,
     where_uk: "«Мій словник» → «Базові слова» і рядок «Базові слова» в «Підготовці до YKI»: перевірка «знаю / ще ні», далі картки, письмо й слухання у словнику", walk: null,
     ...rows(coreWords, "items", "knowledge/dictionaries/b1/core-words-v1.json") },
+  { id: "short-meanings", title_uk: "Короткі значення частих слів («Знайти слово»)", skills: ["vocabulary", "reading"], audio: false, source: ORIGINAL,
+    where_uk: "«Мій словник» → «Знайти слово»: значення словникової форми, коли слова немає в наборах; те саме значення під час додавання слова", walk: null,
+    ...rows(shortMeanings, "items", "knowledge/dictionaries/fi/short-meanings-v1.json") },
+  { id: "form-meanings", title_uk: "Що каже закінчення («Знайти слово»)", skills: ["grammar", "reading"], audio: false, source: ORIGINAL,
+    where_uk: "«Мій словник» → «Знайти слово»: пояснення кожної частини форми, приклад і правило", walk: null,
+    ...rows(formMeanings, "items", "knowledge/dictionaries/fi/form-meanings-v1.json") },
   { id: "live-phrases", title_uk: "Слова словника в живій мові: фрази FLORES-200, читають носії з Google FLEURS (CC BY 4.0)", skills: ["vocabulary", "listening"], audio: true,
     source: { kind: "licensed", license: "CC BY 4.0" },
     where_uk: "«Мій словник»: під прикладом на картці після відповіді й на сторінці слова; у режимі «На слух», коли слово повертається вдруге", walk: null,

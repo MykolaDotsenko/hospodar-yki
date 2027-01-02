@@ -4,3 +4,4 @@ export { FinnishLexicon } from "./finnishLexicon.ts";
 export { FormModel, usualForms, wordCoder, type FormVocabulary } from "./finnishFormGuess.ts";
 export { linkFindings } from "./textLinks.ts";
 export { wordFinder } from "./usedWords.ts";
+export { lookWord } from "./wordLook.ts";

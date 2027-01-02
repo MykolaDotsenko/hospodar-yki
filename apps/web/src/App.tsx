@@ -463,7 +463,7 @@ export function App({ repository, examRepository, voiceStore, wordStore, markUrl
           onDay={() => goTo("yki", DAY_PAGE)} onDayBriefs={id => goTo("briefs", id, false, null, DAY_MARK)} onDayWords={EMPTY_IN_RELEASE.words ? null : () => goTo("words", "set:examday", false, null, DAY_MARK)} />}
         {view === "words" && snapshot && (words.failed ? <p className="feedback error" role="alert">Словник не вдалося прочитати. Нічого не змінено. <button type="button" className="btn secondary" onClick={() => void words.reload()}>Спробувати ще раз</button></p>
           : words.loaded ? <Suspense fallback={loadingScreen}><WordsScreen page={startId} go={id => goTo("words", id)} words={allWords} own={words.byId} unreadable={words.unreadable} store={wordStore} onWords={words.reload}
-            repository={repository} snapshot={snapshot} onSaved={setSnapshot} onHome={() => goTo("home")} /></Suspense> : loadingScreen)}
+            repository={repository} snapshot={snapshot} onSaved={setSnapshot} onRule={id => goTo("rules", id)} onHome={() => goTo("home")} /></Suspense> : loadingScreen)}
         {CATCH_VIEWS.includes(view) && !EMPTY_IN_RELEASE[view] && snapshot && <Suspense fallback={null}><WordCatcher key={view} store={wordStore} words={allWords} from={VIEW_TITLE[view]} onAdded={words.reload} /></Suspense>}
         {view === "offline" && <OfflineScreen onHome={() => goTo("home")} />}
         {view === "data" && snapshot && <DataScreen repository={repository} examRepository={examRepository} voiceStore={voiceStore} wordStore={wordStore} onWords={words.reload} snapshot={snapshot} onErased={s => { setSnapshot(s); setSession(null); setGoals(readGoals()); }} onHome={() => goTo("home")} />}

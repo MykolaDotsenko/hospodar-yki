@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { FieldStrip, WordFieldPage } from "../ui/WordField.tsx";
 import { localDate, PLACE_IDS, wordKey, wordReady, wordsDue, WORD_SESSION_SIZE, type LearnerState, type PlaceId, type StudyWord } from "@hospodar/domain";
 import { entryInput, examDayWords, instructionWords, linkWords, lookUp, THEME_WORDS, themeVocabulary, themeWords, THINGS, type InstructionGroup, type LexiconEntry, type LinkGroup } from "../content/lexicon.ts";
+import { meaningOf } from "../content/wordLook.ts";
 import { withoutMarked } from "../content/myWords.ts";
 import { freeTexts } from "../content/ownTextLabels.ts";
 import { canHear } from "../content/wordAudio.ts";
@@ -15,7 +16,8 @@ import { useUsedWords } from "../ui/WordsInText.tsx";
 import { CORE_PAGE, CoreWords } from "./CoreWords.tsx";
 import { CROSSWORD_PAGE, CrosswordPage } from "./CrosswordScreen.tsx";
 import { DailyWords, FindNew } from "./DailyWords.tsx";
-import { FIELD_PAGE, FORMS_PAGE, TODAY_LEARN, TODAY_NEW, TODAY_PAGE, TYPES_PAGE } from "./wordPages.ts";
+import { FIELD_PAGE, FORMS_PAGE, LOOK_PAGE, TODAY_LEARN, TODAY_NEW, TODAY_PAGE, TYPES_PAGE } from "./wordPages.ts";
+import { WordLookScreen } from "./WordLookScreen.tsx";
 import { FormDrill, useForms } from "./FormDrill.tsx";
 import { WordTypes } from "./WordTypes.tsx";
 import { WordForm, WordListPaste } from "./WordForm.tsx";
@@ -32,7 +34,7 @@ const at = (part: string, id: string) => `${part}:${id}`;
  * the ways to learn them. One list for own entries and marked words. `page` comes from the app's history, so the phone's
  * Back returns from a word or a session to the list.
  */
-export function WordsScreen({ page, go, onHome, unreadable, ...p }: StudyProps & { page: string | null; go: (page: string | null) => void; onHome: () => void; unreadable: number }) {
+export function WordsScreen({ page, go, onHome, onRule, unreadable, ...p }: StudyProps & { onRule: (id: string) => void; page: string | null; go: (page: string | null) => void; onHome: () => void; unreadable: number }) {
   const [run, setRun] = useState(0);
   const [only, setOnly] = useState<readonly string[] | null>(null);          // the words of the session just finished, once more by ear
   const [fresh, setFresh] = useState<readonly string[]>([]);                 // the words just found in «Слова на сьогодні»
@@ -56,6 +58,7 @@ export function WordsScreen({ page, go, onHome, unreadable, ...p }: StudyProps &
   if (page === TODAY_NEW) return <FindNew key={run} {...p} go={go} onLearn={fi => { setFresh(fi); go(TODAY_LEARN); window.scrollTo(0, 0); }} />;
   if (page === TODAY_LEARN) return <WordStudy key={`${page}${run}`} mode="learn" {...p} onList={() => go(TODAY_PAGE)} listLabel="До слів на сьогодні" only={fresh.length ? p.words.filter(w => fresh.includes(w.fi)).map(w => w.key) : null}
     onAgain={() => { setFresh([]); setRun(n => n + 1); window.scrollTo(0, 0); }} onHear={keys => { setOnly(keys); go("hear"); window.scrollTo(0, 0); }} />;
+  if (page === LOOK_PAGE) return <WordLookScreen words={p.words} store={p.store} onWords={p.onWords} onOpen={go} onRule={onRule} onList={list} />;
   if (page === FIELD_PAGE) return <WordFieldPage words={p.words} onWord={go} onLearn={() => go("learn")} onList={list} />;
   if (page === FORMS_PAGE) return <FormDrill key={`forms${run}`} words={p.words} back={{ label: "До слів на сьогодні", go: () => go(TODAY_PAGE) }} onAgain={() => { setRun(n => n + 1); window.scrollTo(0, 0); }} />;
   if (part === TYPES_PAGE) return <WordTypes page={page!} {...p} go={go} />;
@@ -93,6 +96,7 @@ function WordList({ words, own, store, snapshot, go, onHome, unreadable, missing
         <p>Зберігай сюди слова, які зустрічаєш, і вчи їх картками та на письмі: разом із реченням і фото.</p>
         <div className="actions"><button type="button" className="btn" data-testid="to-today" onClick={() => go(TODAY_PAGE)}>Слова на сьогодні</button><button type="button" className="btn secondary" onClick={() => go("add")}>Додати перше слово</button></div>
         <ul className="choices">
+          <li><button type="button" className="choice" data-testid="to-look" onClick={() => go(LOOK_PAGE)}><span>Знайти слово в будь-якій формі</span><small>Словникова форма, значення й що каже кожне закінчення</small></button></li>
           <li><button type="button" className="choice" data-testid="to-types" onClick={() => go(TYPES_PAGE)}><span>За типами й рівнями</span><small>Дієслова, іменники, прикметники… від A1.3 до B2.1</small></button></li>
           <li><button type="button" className="choice" onClick={() => go("sets")}><span>Готові набори за темами</span><small>Слова й фрази з реченнями та фото: обери, які потрібні</small></button></li>
           <li><button type="button" className="choice" onClick={() => go(CORE_PAGE)}><span>Базові слова</span><small>Найуживаніші слова фінської: перевір, які ти вже знаєш, і візьми решту</small></button></li>
@@ -106,6 +110,7 @@ function WordList({ words, own, store, snapshot, go, onHome, unreadable, missing
           <button type="button" className={due.length ? "btn secondary" : "btn"} data-testid="to-today" onClick={() => go(TODAY_PAGE)}>Слова на сьогодні</button>
           <button type="button" className="btn secondary" onClick={() => go("add")}>Додати слово</button>
         </div>
+        <ul className="choices"><li><button type="button" className="choice" data-testid="to-look" onClick={() => go(LOOK_PAGE)}><span>Знайти слово в будь-якій формі</span><small>Словникова форма, значення й що каже кожне закінчення</small></button></li></ul>
         {ready.length > 0 && <>
           <h2>Як вчити</h2>
           <ul className="choices">
@@ -129,7 +134,7 @@ function WordList({ words, own, store, snapshot, go, onHome, unreadable, missing
         <CatchHint />
         <h2 id="wd-all">Усі слова</h2>
         <div className="list-filter" role="search">
-          <label htmlFor="wd-find">Знайти слово</label>
+          <label htmlFor="wd-find">Знайти серед своїх слів</label>
           <input id="wd-find" type="search" className="answer" value={find} onChange={e => { setFind(e.target.value); setLimit(PAGE); }} autoCapitalize="none" autoCorrect="off" spellCheck={false} />
           <label htmlFor="wd-show">Показати</label>
           <select id="wd-show" value={show} onChange={e => { setShow(e.target.value as Show); setLimit(PAGE); }}>
@@ -162,7 +167,7 @@ function InMyTexts({ word, state }: { word: StudyWord; state: LearnerState }) {
 const CatchHint = () => <p className="muted">У будь-якій вправі виділи фінське слово пальцем або мишею: унизу з'явиться «Додати в словник». Слово збережеться разом із реченням.</p>;
 
 function WordPage({ word, own, store, onWords, repository, snapshot, onSaved, onEdit, onList }: StudyProps & { word: StudyWord; onEdit: () => void; onList: () => void }) {
-  const today = localDate(), stored = own.get(word.key), known = stored && !wordReady(word) ? lookUp(word.fi) : null;
+  const today = localDate(), stored = own.get(word.key), known = stored && !wordReady(word) ? lookUp(word.fi) ?? meaningOf(word.fi) : null;
   const voice = useFinnishVoice();
   const [asking, setAsking] = useState(false), [error, setError] = useState<string | null>(null);
   const question = useRef<HTMLParagraphElement>(null);

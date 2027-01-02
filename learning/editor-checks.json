@@ -27458,6 +27458,463 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2027-01-02-sanahaku",
+      "checked_at": "2027-01-02",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2027-01-02",
+      "scope": [
+        "finnish",
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2027-01-02-sanahaku.md",
+      "not_checked_uk": "Слова звіряли за знанням мови, без друкованого словника: рідкісні значення могли лишитися неназваними.",
+      "files": [
+        "knowledge/dictionaries/fi/form-meanings-v1.json",
+        "knowledge/dictionaries/fi/short-meanings-v1.json"
+      ],
+      "units": [
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-base"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-pl.nom"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-pl"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-case.gen"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-case.acc"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-pl.acc"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-case.par"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-case.ine"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-case.ela"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-case.ill"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-case.ade"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-case.abl"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-case.all"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-case.ess"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-case.tra"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-case.abe"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-case.ins"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-case.com"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-poss.sg1"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-poss.sg2"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-poss.3"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-poss.pl1"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-poss.pl2"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-clitic.kin"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-clitic.kaan"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-clitic.ko"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-clitic.han"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-clitic.pa"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-comp"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-sup"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-adv"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-person.sg1"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-person.sg2"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-person.sg3"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-person.pl1"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-person.pl2"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-person.pl3"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-past"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-cond"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-pot"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-pass"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-pass.past"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-pass.cond"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-pass.pot"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-pres.neg"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-cond.neg"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-pot.neg"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-pass.neg"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-imp.sg2"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-imp.pl2"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-imp.pl1"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-imp.sg3"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-imp.pl3"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-imp.neg"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-imp.pass"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-inf1.tra"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-inf2.ine"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-inf2.pass"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-inf2.ins"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-inf3.ine"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-inf3.ela"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-inf3.ill"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-inf3.ade"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-inf3.abe"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-after"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-part.nut"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-part.ttu"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-part.va"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-part.tava"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-part.ma"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-part.minen"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/form-meanings-v1.json",
+          "id": "fm-part.maton"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/short-meanings-v1.json",
+          "id": "sm-01"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/short-meanings-v1.json",
+          "id": "sm-02"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/short-meanings-v1.json",
+          "id": "sm-03"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/short-meanings-v1.json",
+          "id": "sm-04"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/short-meanings-v1.json",
+          "id": "sm-05"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/short-meanings-v1.json",
+          "id": "sm-06"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/short-meanings-v1.json",
+          "id": "sm-07"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/short-meanings-v1.json",
+          "id": "sm-08"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/short-meanings-v1.json",
+          "id": "sm-09"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/short-meanings-v1.json",
+          "id": "sm-10"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/short-meanings-v1.json",
+          "id": "sm-11"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/short-meanings-v1.json",
+          "id": "sm-12"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/short-meanings-v1.json",
+          "id": "sm-13"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/short-meanings-v1.json",
+          "id": "sm-14"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/short-meanings-v1.json",
+          "id": "sm-15"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/short-meanings-v1.json",
+          "id": "sm-16"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/short-meanings-v1.json",
+          "id": "sm-17"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/short-meanings-v1.json",
+          "id": "sm-18"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/short-meanings-v1.json",
+          "id": "sm-19"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/short-meanings-v1.json",
+          "id": "sm-20"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/short-meanings-v1.json",
+          "id": "sm-21"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/short-meanings-v1.json",
+          "id": "sm-22"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/short-meanings-v1.json",
+          "id": "sm-23"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/short-meanings-v1.json",
+          "id": "sm-24"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/short-meanings-v1.json",
+          "id": "sm-25"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/short-meanings-v1.json",
+          "id": "sm-26"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/short-meanings-v1.json",
+          "id": "sm-27"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/short-meanings-v1.json",
+          "id": "sm-28"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/short-meanings-v1.json",
+          "id": "sm-29"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/short-meanings-v1.json",
+          "id": "sm-30"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/short-meanings-v1.json",
+          "id": "sm-31"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/short-meanings-v1.json",
+          "id": "sm-32"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/short-meanings-v1.json",
+          "id": "sm-33"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/short-meanings-v1.json",
+          "id": "sm-34"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/short-meanings-v1.json",
+          "id": "sm-35"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/short-meanings-v1.json",
+          "id": "sm-36"
+        },
+        {
+          "file": "knowledge/dictionaries/fi/short-meanings-v1.json",
+          "id": "sm-37"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

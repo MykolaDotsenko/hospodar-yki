@@ -111,6 +111,8 @@ export * from "./ownText.ts";
 export * from "./reactionSeries.ts";
 export * from "./actPhrases.ts";
 export * from "./ownWords.ts";
+export { lineWords, LOOK_LENGTH, LOOK_WORDS } from "./lookLine.ts";
+export type { FormMark, FormReading, LookedItem, LookedWord } from "./wordLook.ts";
 export * from "./wordHints.ts";
 export * from "./phraseHints.ts";
 export * from "./heardWords.ts";

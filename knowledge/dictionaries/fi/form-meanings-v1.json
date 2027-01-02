@@ -1,0 +1,1074 @@
+{
+  "schema": 1,
+  "mode": "LEARN",
+  "created_at": "2027-01-02",
+  "origin": "Written for this project",
+  "is_official_yki": false,
+  "note": "What each ending of a Finnish form says, for «Знайти слово» (packages/domain/src/wordLook.ts). mark = FormMark.id; rule = a rule of grammar-path-v1.json.",
+  "items": [
+    {
+      "id": "fm-base",
+      "mark": "base",
+      "name_fi": "perusmuoto",
+      "label_uk": "словникова форма",
+      "more_uk": "Так слово стоїть у словнику.",
+      "rule": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:b1298e494eee7c156a7f64d06057c911f9935158e56725cb11f3eaf5498e7659"
+      }
+    },
+    {
+      "id": "fm-pl.nom",
+      "mark": "pl.nom",
+      "name_fi": "monikko",
+      "label_uk": "множина",
+      "more_uk": "Кілька певних предметів чи людей або всі такі загалом.",
+      "rule": "gs-plural",
+      "example_fi": "Autot ovat pihalla.",
+      "example_uk": "Машини у дворі.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:b06573310605258ebc96be4bb15dcec34becd43efb91d569363bb17bb8071c7f"
+      }
+    },
+    {
+      "id": "fm-pl",
+      "mark": "pl",
+      "name_fi": "monikko",
+      "label_uk": "множина",
+      "more_uk": "Більше ніж один.",
+      "rule": "gs-plural-cases",
+      "example_fi": "Asumme vanhoissa taloissa.",
+      "example_uk": "Ми живемо у старих будинках.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:00a5f19c849ba8b8c23cebaac8747b7c1548acd5e43e6c84500fde93d9dffb5a"
+      }
+    },
+    {
+      "id": "fm-case.gen",
+      "mark": "case.gen",
+      "name_fi": "genetiivi",
+      "label_uk": "чий? кого? чого?",
+      "more_uk": "Належність. Стоїть і перед словами «під», «після» та в «мені треба». В однині так виглядає й весь предмет дії: купити машину.",
+      "rule": "gs-genitive",
+      "example_fi": "Talon katto on punainen.",
+      "example_uk": "Дах будинку червоний.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:d74175f5641ffde86826e9a3e59a662d18b08e62afac9cee343f05a050ec4588"
+      }
+    },
+    {
+      "id": "fm-case.acc",
+      "mark": "case.acc",
+      "name_fi": "akkusatiivi",
+      "label_uk": "кого?",
+      "more_uk": "Лише займенники: мене, тебе, кого. Людина як весь предмет дії.",
+      "rule": "gs-object",
+      "example_fi": "Näen sinut huomenna.",
+      "example_uk": "Побачу тебе завтра.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:d62efe3857ee9630f9800775d1f3b50e83b413045c83af9fa2571ebfef945bbd"
+      }
+    },
+    {
+      "id": "fm-pl.acc",
+      "mark": "pl.acc",
+      "name_fi": "akkusatiivi",
+      "label_uk": "кого?",
+      "more_uk": "Лише займенники: нас, вас, їх. Люди як весь предмет дії.",
+      "rule": "gs-object",
+      "example_fi": "Näen teidät huomenna.",
+      "example_uk": "Побачу вас завтра.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:dc6fb817dc9010b96bc7ef5774afa6568ccd7b1c7fbf1150f8d0777b79969b0d"
+      }
+    },
+    {
+      "id": "fm-case.par",
+      "mark": "case.par",
+      "name_fi": "partitiivi",
+      "label_uk": "чого? кого? скільки чого?",
+      "more_uk": "Частина або невизначена кількість. Стоїть після чисел від двох, після багатьох дієслів і для предмета дії в реченні з «не».",
+      "rule": "gs-partitive",
+      "example_fi": "Juon kahvia.",
+      "example_uk": "Я п'ю каву.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:53dca4acb8b101baba013189b2dc8fd13949d4ae7baf6b688eb066fe9aa79139"
+      }
+    },
+    {
+      "id": "fm-case.ine",
+      "mark": "case.ine",
+      "name_fi": "inessiivi",
+      "label_uk": "де? у чому? коли?",
+      "more_uk": "Усередині місця чи речі. Також місяць (у січні) або час, за який щось устигають.",
+      "rule": "gs-inside",
+      "example_fi": "Lapset ovat koulussa.",
+      "example_uk": "Діти у школі.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:f16daa80eade013911ae2c4654fc19624d2bd282c03914b801acc978036a813a"
+      }
+    },
+    {
+      "id": "fm-case.ela",
+      "mark": "case.ela",
+      "name_fi": "elatiivi",
+      "label_uk": "звідки? з чого? про що?",
+      "more_uk": "Зсередини назовні. Також тема розмови і те, що подобається.",
+      "rule": "gs-inside",
+      "example_fi": "Tulen kaupasta.",
+      "example_uk": "Я йду з магазину.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:28b08d54bc3c2183c15ed88820e1f509216785f263ab62d2c93d6760a6757e1f"
+      }
+    },
+    {
+      "id": "fm-case.ill",
+      "mark": "case.ill",
+      "name_fi": "illatiivi",
+      "label_uk": "куди? у що?",
+      "more_uk": "Усередину, до місця.",
+      "rule": "gs-inside",
+      "example_fi": "Menen kauppaan.",
+      "example_uk": "Я йду в магазин.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:bd74f66f0f62464c629b951ce4dfcaf8dc67739008ea3d18eca356af9b94e917"
+      }
+    },
+    {
+      "id": "fm-case.ade",
+      "mark": "case.ade",
+      "name_fi": "adessiivi",
+      "label_uk": "де? на чому? у кого? чим? коли?",
+      "more_uk": "На поверхні, у когось або за допомогою чогось. Також час: улітку, увечері.",
+      "rule": "gs-surface",
+      "example_fi": "Kirja on pöydällä.",
+      "example_uk": "Книжка на столі.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:840c4d12b766c09c04854dc5471e231acf8d455139dcafa0c9faf44bff251dc6"
+      }
+    },
+    {
+      "id": "fm-case.abl",
+      "mark": "case.abl",
+      "name_fi": "ablatiivi",
+      "label_uk": "звідки? від кого? о котрій?",
+      "more_uk": "З поверхні або від людини. Також година: о восьмій; і те, яким щось здається: добрим, холодним.",
+      "rule": "gs-surface",
+      "example_fi": "Ostan pyörän naapurilta.",
+      "example_uk": "Я купую велосипед у сусіда.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:5b855c08591d8a8e711cf6d55766c4fd84a2f2b78a74ccf9ad67c23c247b92fb"
+      }
+    },
+    {
+      "id": "fm-case.all",
+      "mark": "case.all",
+      "name_fi": "allatiivi",
+      "label_uk": "куди? кому?",
+      "more_uk": "На поверхню або до людини.",
+      "rule": "gs-surface",
+      "example_fi": "Annan kirjan ystävälle.",
+      "example_uk": "Я даю книжку другові.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:1e33a4ab076e8dc42b27bf4c00a044f2cec9f835a124e19f92eacd571ffeb609"
+      }
+    },
+    {
+      "id": "fm-case.ess",
+      "mark": "case.ess",
+      "name_fi": "essiivi",
+      "label_uk": "ким? яким? коли?",
+      "more_uk": "Роль чи стан на певний час; також день чи свято.",
+      "rule": "gs-as-become",
+      "example_fi": "Työskentelen opettajana.",
+      "example_uk": "Я працюю вчителем.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:601f1e68b83a442c50d2173a207744e169fe2a1af5653d6edacca3579bcd2233"
+      }
+    },
+    {
+      "id": "fm-case.tra",
+      "mark": "case.tra",
+      "name_fi": "translatiivi",
+      "label_uk": "ким? яким? на який час? якою мовою?",
+      "more_uk": "Ким або чим хтось стає, на який час чи до якого строку. Також мова: фінською.",
+      "rule": "gs-as-become",
+      "example_fi": "Hän opiskelee lääkäriksi.",
+      "example_uk": "Ця людина вчиться на лікаря.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:e71d1238b204d9bfab90499ba6775077580faab51300c723e952ad8f531f6862"
+      }
+    },
+    {
+      "id": "fm-case.abe",
+      "mark": "case.abe",
+      "name_fi": "abessiivi",
+      "label_uk": "без кого? без чого?",
+      "more_uk": "Чогось немає. Трапляється нечасто, переважно в письмовій мові.",
+      "rule": null,
+      "example_fi": "Matka sujui ongelmitta.",
+      "example_uk": "Поїздка минула без проблем.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:8398c04555329018cbaca635583cc05bdd9a8fac65fd5b48f177ef07b56c6e73"
+      }
+    },
+    {
+      "id": "fm-case.ins",
+      "mark": "case.ins",
+      "name_fi": "instruktiivi",
+      "label_uk": "як? чим?",
+      "more_uk": "Спосіб дії. Живе здебільшого в усталених зворотах.",
+      "rule": null,
+      "example_fi": "Hän näki sen omin silmin.",
+      "example_uk": "Ця людина бачила це на власні очі.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:69ed85e3f534c958c94867ea2fe69ccdb5a46e210002dc240cf22cf56ee4c1b4"
+      }
+    },
+    {
+      "id": "fm-case.com",
+      "mark": "case.com",
+      "name_fi": "komitatiivi",
+      "label_uk": "разом із ким? із чим?",
+      "more_uk": "Супровід. Форма однакова для одного й для кількох. Трапляється здебільшого в офіційних текстах.",
+      "rule": null,
+      "example_fi": "Hän tuli lapsineen.",
+      "example_uk": "Ця людина прийшла зі своїми дітьми.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:3caa59ebcf2cd25d51fab47726c5aa2f3f12fca1dcec5899b76db16f1c244e42"
+      }
+    },
+    {
+      "id": "fm-poss.sg1",
+      "mark": "poss.sg1",
+      "name_fi": "omistusliite",
+      "label_uk": "мій",
+      "more_uk": "Належить мені. У формі дієслова показує, що дію роблю я.",
+      "rule": "gs-possessive",
+      "example_fi": "Autoni on pihalla.",
+      "example_uk": "Моя машина у дворі.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:7368956102141265655cc53ba7cbefc2187ca3bcaee8f0a834545557d77021c5"
+      }
+    },
+    {
+      "id": "fm-poss.sg2",
+      "mark": "poss.sg2",
+      "name_fi": "omistusliite",
+      "label_uk": "твій",
+      "more_uk": "Належить тобі. У формі дієслова показує, що дію робиш ти.",
+      "rule": "gs-possessive",
+      "example_fi": "Missä autosi on?",
+      "example_uk": "Де твоя машина?",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:71a27c15e772607b412794390ec75656a51ae8acf88a91f1b7dbf43ea730ab25"
+      }
+    },
+    {
+      "id": "fm-poss.3",
+      "mark": "poss.3",
+      "name_fi": "omistusliite",
+      "label_uk": "його, її, їхній",
+      "more_uk": "Належить тому, про кого йдеться: часто українською «свій». У формі дієслова показує, що дію робить саме ця людина або ці люди.",
+      "rule": "gs-possessive",
+      "example_fi": "Hän etsii avaimiaan.",
+      "example_uk": "Ця людина шукає свої ключі.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:573db28cb35c96bbc87a2c069b4194d30dd0d08bd1ebc0241dd6b15e812affea"
+      }
+    },
+    {
+      "id": "fm-poss.pl1",
+      "mark": "poss.pl1",
+      "name_fi": "omistusliite",
+      "label_uk": "наш",
+      "more_uk": "Належить нам. У формі дієслова показує, що дію робимо ми.",
+      "rule": "gs-possessive",
+      "example_fi": "Kotimme on pieni.",
+      "example_uk": "Наша оселя мала.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:0710e1dafa28de73b472a1c98e128083ae962516d93a8e997a9ed5283a23cd93"
+      }
+    },
+    {
+      "id": "fm-poss.pl2",
+      "mark": "poss.pl2",
+      "name_fi": "omistusliite",
+      "label_uk": "ваш",
+      "more_uk": "Належить вам. У формі дієслова показує, що дію робите ви.",
+      "rule": "gs-possessive",
+      "example_fi": "Onko tämä kotinne?",
+      "example_uk": "Це ваша оселя?",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:4f01d8e22238d8276dc31d2431447ca11ea980c1b3671d54460249e7c9709dc5"
+      }
+    },
+    {
+      "id": "fm-clitic.kin",
+      "mark": "clitic.kin",
+      "name_fi": "liite",
+      "label_uk": "теж, також",
+      "more_uk": "Додається до слова, якого стосується. Інколи означає «навіть» або «таки».",
+      "rule": null,
+      "example_fi": "Minäkin tulen.",
+      "example_uk": "Я теж прийду.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:c2a1ae8ab439f486124f167ecf0d3fa2788105cd7673179b0aa278da85f21b72"
+      }
+    },
+    {
+      "id": "fm-clitic.kaan",
+      "mark": "clitic.kaan",
+      "name_fi": "liite",
+      "label_uk": "теж не",
+      "more_uk": "Те саме в реченні з «не». Інколи означає «навіть не» або «все-таки не».",
+      "rule": null,
+      "example_fi": "En tule minäkään.",
+      "example_uk": "Я теж не прийду.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:7e6045ecec0ec8f1a5de565edcadfabba571a15c1e0a43a36cdfde565d249b10"
+      }
+    },
+    {
+      "id": "fm-clitic.ko",
+      "mark": "clitic.ko",
+      "name_fi": "liite",
+      "label_uk": "чи",
+      "more_uk": "Перетворює речення на питання.",
+      "rule": "gs-questions",
+      "example_fi": "Onko sinulla aikaa?",
+      "example_uk": "Чи є в тебе час?",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:149f8ef5d2dee9670fcba5fb2b750ef60e6f7dd2107c7210661b8439ad02e40f"
+      }
+    },
+    {
+      "id": "fm-clitic.han",
+      "mark": "clitic.han",
+      "name_fi": "liite",
+      "label_uk": "адже; цікаво, чи",
+      "more_uk": "Нагадує про відоме або пом'якшує питання.",
+      "rule": null,
+      "example_fi": "Tämähän on helppoa!",
+      "example_uk": "Це ж легко!",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:d766e1061ce3002130326338d33f3f276773213824b413ac579900f485c15859"
+      }
+    },
+    {
+      "id": "fm-clitic.pa",
+      "mark": "clitic.pa",
+      "name_fi": "liite",
+      "label_uk": "ну ж бо, от",
+      "more_uk": "Додає жвавості або пом'якшує прохання.",
+      "rule": null,
+      "example_fi": "Katsopa tätä!",
+      "example_uk": "Ану глянь на це!",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:095442fe41a79d98495dd794cdf01fe10cfdc8b7cc5026918cb6a0916db58488"
+      }
+    },
+    {
+      "id": "fm-comp",
+      "mark": "comp",
+      "name_fi": "komparatiivi",
+      "label_uk": "більш який? -іший",
+      "more_uk": "Порівняння: ця ознака в когось або чогось сильніша.",
+      "rule": "gs-comparison",
+      "example_fi": "Tämä talo on isompi.",
+      "example_uk": "Цей будинок більший.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:17728838fd8a865f6e3e652dd386296bf9ceb18fe5c8546c0b3916952b06260d"
+      }
+    },
+    {
+      "id": "fm-sup",
+      "mark": "sup",
+      "name_fi": "superlatiivi",
+      "label_uk": "найбільш який? най-",
+      "more_uk": "Ця ознака найсильніша з усіх.",
+      "rule": "gs-comparison",
+      "example_fi": "Tämä on halvin lippu.",
+      "example_uk": "Це найдешевший квиток.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:a7d8773e01fc30fa4a25bf7d721a7e27750dd029f10fa1a17e46b7752f095d1c"
+      }
+    },
+    {
+      "id": "fm-adv",
+      "mark": "adv",
+      "name_fi": "adverbi",
+      "label_uk": "як?",
+      "more_uk": "Прислівник, утворений від прикметника.",
+      "rule": null,
+      "example_fi": "Hän puhuu nopeasti.",
+      "example_uk": "Ця людина говорить швидко.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:7e7eca335091e0b4dd82e51c11a715c039f67765b43d2f733151ad9ffb8ba33f"
+      }
+    },
+    {
+      "id": "fm-person.sg1",
+      "mark": "person.sg1",
+      "name_fi": "minä",
+      "label_uk": "я",
+      "more_uk": "Роблю я.",
+      "rule": "gs-persons",
+      "example_fi": "Puhun suomea.",
+      "example_uk": "Я говорю фінською.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:de8666e45e200f4e4baac2ed1d97ef0ef88c0285e25502632aef2f928b3ab03d"
+      }
+    },
+    {
+      "id": "fm-person.sg2",
+      "mark": "person.sg2",
+      "name_fi": "sinä",
+      "label_uk": "ти",
+      "more_uk": "Робиш ти.",
+      "rule": "gs-persons",
+      "example_fi": "Puhut hyvin.",
+      "example_uk": "Ти добре говориш.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:a0a461c6bf3756e77fda1cbe63b66692910c0495c9c47d1ac974bbcf61bdd40d"
+      }
+    },
+    {
+      "id": "fm-person.sg3",
+      "mark": "person.sg3",
+      "name_fi": "hän, se",
+      "label_uk": "він, вона, воно",
+      "more_uk": "Робить хтось один або щось одне.",
+      "rule": "gs-persons",
+      "example_fi": "Hän puhuu suomea.",
+      "example_uk": "Ця людина говорить фінською.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:80e0a4db0592cd796c9c975872c87b99974307703c2e4841d367794ad92f65b1"
+      }
+    },
+    {
+      "id": "fm-person.pl1",
+      "mark": "person.pl1",
+      "name_fi": "me",
+      "label_uk": "ми",
+      "more_uk": "Робимо ми.",
+      "rule": "gs-persons",
+      "example_fi": "Puhumme suomea.",
+      "example_uk": "Ми говоримо фінською.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:b7c4760e0374e6e12dd02afec39f162909b4b134114f7b48d585593a3b148010"
+      }
+    },
+    {
+      "id": "fm-person.pl2",
+      "mark": "person.pl2",
+      "name_fi": "te",
+      "label_uk": "ви",
+      "more_uk": "Робите ви.",
+      "rule": "gs-persons",
+      "example_fi": "Puhutte hyvin.",
+      "example_uk": "Ви добре говорите.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:b4717aa7043c028535db7edb0997e49ccad6453b10adebd5d3ea4c8995c31702"
+      }
+    },
+    {
+      "id": "fm-person.pl3",
+      "mark": "person.pl3",
+      "name_fi": "he, ne",
+      "label_uk": "вони",
+      "more_uk": "Роблять вони.",
+      "rule": "gs-persons",
+      "example_fi": "He puhuvat suomea.",
+      "example_uk": "Вони говорять фінською.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:32c45a738c47d425594d2b8aa119d001380632dff1b42739a97d79af1167c0b8"
+      }
+    },
+    {
+      "id": "fm-past",
+      "mark": "past",
+      "name_fi": "imperfekti",
+      "label_uk": "минулий час",
+      "more_uk": "Дія або стан у минулому: було тоді, не тепер.",
+      "rule": "gs-past",
+      "example_fi": "Asuimme Turussa.",
+      "example_uk": "Ми жили в Турку.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:0fb2c2846870265060a0ca3c9bf50eb102ca29c79b504d5d4fcb54a68f07b8a1"
+      }
+    },
+    {
+      "id": "fm-cond",
+      "mark": "cond",
+      "name_fi": "konditionaali",
+      "label_uk": "би",
+      "more_uk": "Ввічливе прохання, бажання або «якби».",
+      "rule": "gs-conditional",
+      "example_fi": "Haluaisin kahvia.",
+      "example_uk": "Мені хотілося б кави.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:124908854b86ca20878d4703478b4054512aa48300bc66d03c5a18b5c8ec603b"
+      }
+    },
+    {
+      "id": "fm-pot",
+      "mark": "pot",
+      "name_fi": "potentiaali",
+      "label_uk": "мабуть",
+      "more_uk": "Припущення. Трапляється в новинах і офіційних текстах.",
+      "rule": null,
+      "example_fi": "Hän lienee kotona.",
+      "example_uk": "Ця людина, мабуть, удома.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:326b58d94e1aa5758572609ee9b1c8259603659f22f6e77a57bb9481550a7dfc"
+      }
+    },
+    {
+      "id": "fm-pass",
+      "mark": "pass",
+      "name_fi": "passiivi",
+      "label_uk": "без діяча: роблять",
+      "more_uk": "Роблять, але не сказано хто. У розмові також «ми робимо» або «робімо».",
+      "rule": "gs-passive",
+      "example_fi": "Täällä puhutaan suomea.",
+      "example_uk": "Тут говорять фінською.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:dd2a1ceebeb61dc0fd7d9e1c4c7c1d9e20f77f3409242697b06ddc7cc844ee58"
+      }
+    },
+    {
+      "id": "fm-pass.past",
+      "mark": "pass.past",
+      "name_fi": "passiivi, imperfekti",
+      "label_uk": "без діяча, у минулому",
+      "more_uk": "Робили, але не сказано хто. У розмові також «ми робили».",
+      "rule": "gs-passive-past",
+      "example_fi": "Talo rakennettiin viime vuonna.",
+      "example_uk": "Будинок збудували торік.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:2c1a135a301d371ebdea71bb8d1dc9e6b04148417b7ef3298929730efaf90ce9"
+      }
+    },
+    {
+      "id": "fm-pass.cond",
+      "mark": "pass.cond",
+      "name_fi": "passiivi, konditionaali",
+      "label_uk": "без діяча, з «би»",
+      "more_uk": "Робили б, але не сказано хто.",
+      "rule": "gs-passive",
+      "example_fi": "Siellä voitaisiin tavata.",
+      "example_uk": "Там можна було б зустрітися.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:48f62f9005a1b62725cfb5342d8e43a3f8b4d278d60cd3f85496ce0d8aeb496d"
+      }
+    },
+    {
+      "id": "fm-pass.pot",
+      "mark": "pass.pot",
+      "name_fi": "passiivi, potentiaali",
+      "label_uk": "без діяча, «мабуть»",
+      "more_uk": "Мабуть, роблять. Дуже рідкісна форма.",
+      "rule": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:6885e125221227d0e63a4321e6b8f1d0ebf498378e2ba068b05ee45ee171a155"
+      }
+    },
+    {
+      "id": "fm-pres.neg",
+      "mark": "pres.neg",
+      "name_fi": "kieltomuoto",
+      "label_uk": "дієслово після «не»",
+      "more_uk": "Дієслово в запереченні: особу показує слово «не».",
+      "rule": "gs-negation",
+      "example_fi": "En puhu ruotsia.",
+      "example_uk": "Я не говорю шведською.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:b73a482f60b6239813c6a77bb9609ec08efd20185c71561008c844ed33a96289"
+      }
+    },
+    {
+      "id": "fm-cond.neg",
+      "mark": "cond.neg",
+      "name_fi": "kieltomuoto",
+      "label_uk": "дієслово після «не», з «би»",
+      "more_uk": "Заперечення з «би».",
+      "rule": "gs-conditional",
+      "example_fi": "En haluaisi lähteä.",
+      "example_uk": "Мені не хотілося б іти.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:8c70c78a8b0df15679d02bb9957c9537105434665f9f80f8333aae7c4f9f6d0b"
+      }
+    },
+    {
+      "id": "fm-pot.neg",
+      "mark": "pot.neg",
+      "name_fi": "kieltomuoto",
+      "label_uk": "дієслово після «не», «мабуть»",
+      "more_uk": "Заперечення з припущенням. Рідкісна форма.",
+      "rule": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:e9600e7297170353d77669a5a7a33f3ebf077fbc8ac28f80155c8cf1a7ae21ac"
+      }
+    },
+    {
+      "id": "fm-pass.neg",
+      "mark": "pass.neg",
+      "name_fi": "passiivin kieltomuoto",
+      "label_uk": "після «не», без діяча",
+      "more_uk": "Не роблять, і не сказано хто.",
+      "rule": "gs-passive",
+      "example_fi": "Täällä ei puhuta ruotsia.",
+      "example_uk": "Тут не говорять шведською.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:edcdca8d88b939985f931cb455a5f914d663412c3c176fecfca5ad95c13af886"
+      }
+    },
+    {
+      "id": "fm-imp.sg2",
+      "mark": "imp.sg2",
+      "name_fi": "käsky",
+      "label_uk": "наказ або прохання до одного",
+      "more_uk": "Кажуть тому, з ким на «ти». Разом із «не» це заборона: не ходи.",
+      "rule": "gs-imperative",
+      "example_fi": "Tule tänne!",
+      "example_uk": "Іди сюди!",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:b3f850d91347116dc2c0d4298f5245303db12006662169e969db03f51655d2bc"
+      }
+    },
+    {
+      "id": "fm-imp.pl2",
+      "mark": "imp.pl2",
+      "name_fi": "käsky",
+      "label_uk": "наказ або прохання до кількох чи на «ви»",
+      "more_uk": "Кажуть кільком людям або ввічливо одній.",
+      "rule": "gs-imperative",
+      "example_fi": "Tulkaa sisään!",
+      "example_uk": "Заходьте!",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:a7894a2615c18a6c0bd58c05fa5e7356f96c6e00ec19f43f798923f667aed2d2"
+      }
+    },
+    {
+      "id": "fm-imp.pl1",
+      "mark": "imp.pl1",
+      "name_fi": "käsky",
+      "label_uk": "робімо",
+      "more_uk": "Заклик зробити разом. Трапляється в урочистих текстах.",
+      "rule": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:0aaa78680861b27b71345fa3778f72e3f5d73cb416e400fba3a655560d745ff2"
+      }
+    },
+    {
+      "id": "fm-imp.sg3",
+      "mark": "imp.sg3",
+      "name_fi": "käsky",
+      "label_uk": "нехай зробить",
+      "more_uk": "Побажання або дозвіл для іншої людини. Книжна форма.",
+      "rule": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:e71a0c581acc7b93e4499531d4153406dc18c5414de15f0df88f4f4c0ed15dd6"
+      }
+    },
+    {
+      "id": "fm-imp.pl3",
+      "mark": "imp.pl3",
+      "name_fi": "käsky",
+      "label_uk": "нехай зроблять",
+      "more_uk": "Побажання або дозвіл для інших людей. Книжна форма.",
+      "rule": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:ffd7066d6f079f1d047f4ed98c1e315be4bd5f1ce8cecfb3bd79a467b27e4e20"
+      }
+    },
+    {
+      "id": "fm-imp.neg",
+      "mark": "imp.neg",
+      "name_fi": "kieltomuoto",
+      "label_uk": "дієслово в забороні",
+      "more_uk": "Стоїть після «не», коли забороняють кільком людям чи на «ви» або кажуть «нехай не робить».",
+      "rule": "gs-imperative",
+      "example_fi": "Älkää juosko täällä!",
+      "example_uk": "Не бігайте тут!",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:12e04f43b0f244eda4382cdd345ac16f1b6a9538573fd382b67fd5af2d7f7104"
+      }
+    },
+    {
+      "id": "fm-imp.pass",
+      "mark": "imp.pass",
+      "name_fi": "käsky",
+      "label_uk": "нехай буде зроблено",
+      "more_uk": "Книжна форма без діяча.",
+      "rule": null,
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:f04537c8cff8c31d42ce726d1afb0676c4cc0ec6becc5a69cbaf81becaa5ab24"
+      }
+    },
+    {
+      "id": "fm-inf1.tra",
+      "mark": "inf1.tra",
+      "name_fi": "infinitiivi",
+      "label_uk": "щоб зробити",
+      "more_uk": "Мета дії. Закінчення далі показує, чия це мета.",
+      "rule": "gs-in-order",
+      "example_fi": "Opiskelen saadakseni työtä.",
+      "example_uk": "Я вчуся, щоб отримати роботу.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:f39d65911e4d8403d840c19e8fc545da85468654f7252acc12ebf4623818a0fd"
+      }
+    },
+    {
+      "id": "fm-inf2.ine",
+      "mark": "inf2.ine",
+      "name_fi": "infinitiivi",
+      "label_uk": "роблячи; коли хтось робить",
+      "more_uk": "Дві дії одночасно.",
+      "rule": "gs-while",
+      "example_fi": "Syödessäni kuuntelen radiota.",
+      "example_uk": "Коли я їм, я слухаю радіо.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:50911819ad577054dd56b586d864dbae8be5075062f3b2c0722add5858e6356c"
+      }
+    },
+    {
+      "id": "fm-inf2.pass",
+      "mark": "inf2.pass",
+      "name_fi": "infinitiivi",
+      "label_uk": "коли роблять",
+      "more_uk": "Дві дії одночасно, діяча не названо.",
+      "rule": "gs-while",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:8c10f5cdbd3141e3ae08fef6c49cf8f9927335632b24c8d1b18699bf5c45f37d"
+      }
+    },
+    {
+      "id": "fm-inf2.ins",
+      "mark": "inf2.ins",
+      "name_fi": "infinitiivi",
+      "label_uk": "роблячи: як саме",
+      "more_uk": "Спосіб дії. Здебільшого в письмовій мові та в усталених зворотах.",
+      "rule": null,
+      "example_fi": "Hän vastasi hymyillen.",
+      "example_uk": "Ця людина відповіла усміхаючись.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:bbd6b73ea4e0fd7f3757ecc6fec69a394cb0ec078f598b9e457f9bd7742c8aa6"
+      }
+    },
+    {
+      "id": "fm-inf3.ine",
+      "mark": "inf3.ine",
+      "name_fi": "infinitiivi",
+      "label_uk": "саме робить; там, де робить",
+      "more_uk": "Після слів «бути», «сидіти»: зайнятість дією.",
+      "rule": "gs-go-doing",
+      "example_fi": "Olen syömässä.",
+      "example_uk": "Я саме їм.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:8d64da1248e51b2c33ae56081e85ace37eec3be9177726a82d982b45ed842636"
+      }
+    },
+    {
+      "id": "fm-inf3.ela",
+      "mark": "inf3.ela",
+      "name_fi": "infinitiivi",
+      "label_uk": "із заняття; перестати робити",
+      "more_uk": "Повертатися із заняття, переставати або забороняти щось робити.",
+      "rule": "gs-go-doing",
+      "example_fi": "Tulen uimasta.",
+      "example_uk": "Я йду з плавання.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:e21bf95a49a61e8f7b6cbdd2684697c64fe2c41e4dce1ce82482deba1651bb9c"
+      }
+    },
+    {
+      "id": "fm-inf3.ill",
+      "mark": "inf3.ill",
+      "name_fi": "infinitiivi",
+      "label_uk": "робити (піти, почати, навчитися)",
+      "more_uk": "Після дієслів руху та дієслів на зразок «починати» й «навчитися».",
+      "rule": "gs-go-doing",
+      "example_fi": "Menen syömään.",
+      "example_uk": "Я йду їсти.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:24a463be3f577da807609016b9bdb8df651f6e8a1fcbdbcee05a4f2ade6f5a74"
+      }
+    },
+    {
+      "id": "fm-inf3.ade",
+      "mark": "inf3.ade",
+      "name_fi": "infinitiivi",
+      "label_uk": "роблячи: за допомогою чого",
+      "more_uk": "Засіб, яким чогось досягають.",
+      "rule": "gs-by-doing",
+      "example_fi": "Sanoja oppii lukemalla.",
+      "example_uk": "Слова можна вивчити, читаючи.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:cc17423f0d3c436c8969723e3644c84055d6e49f8014ed13b51edb83ce614e43"
+      }
+    },
+    {
+      "id": "fm-inf3.abe",
+      "mark": "inf3.abe",
+      "name_fi": "infinitiivi",
+      "label_uk": "не роблячи; не зробивши",
+      "more_uk": "Дії не було.",
+      "rule": "gs-by-doing",
+      "example_fi": "Hän lähti maksamatta.",
+      "example_uk": "Ця людина пішла, не заплативши.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:c4992be5232dd2dadf26b8527728cad68dc9aa81ac33bffe5f3f91b9a810c525"
+      }
+    },
+    {
+      "id": "fm-after",
+      "mark": "after",
+      "name_fi": "partisiippi",
+      "label_uk": "зробивши; після того як",
+      "more_uk": "Спершу ця дія, потім інша.",
+      "rule": "gs-after",
+      "example_fi": "Syötyämme lähdimme kotiin.",
+      "example_uk": "Поївши, ми пішли додому.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:3c7a97e9aaa104be4047daef20cf075b06b49cfad546c0ba8f5ec69285e6bf6f"
+      }
+    },
+    {
+      "id": "fm-part.nut",
+      "mark": "part.nut",
+      "name_fi": "partisiippi",
+      "label_uk": "минула дія; той, хто це зробив",
+      "more_uk": "Після «бути» і після «не» це минула дія, перед іменником ознака.",
+      "rule": "gs-perfect",
+      "example_fi": "Olen asunut täällä kauan.",
+      "example_uk": "Я давно тут живу.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:2200e9d2cd60c3b55a5461653a98f316c1b1bbcce89ec4d053be44734029e5ab"
+      }
+    },
+    {
+      "id": "fm-part.ttu",
+      "mark": "part.ttu",
+      "name_fi": "partisiippi",
+      "label_uk": "зроблений; зроблено",
+      "more_uk": "Результат дії, діяча не названо. Після «не» це минулий час: не говорили.",
+      "rule": "gs-done-thing",
+      "example_fi": "Ovi on suljettu.",
+      "example_uk": "Двері зачинено.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:fc3c622955585c7dd88759b9c9a85bb59dc4817008b8d44896703752fae4afb0"
+      }
+    },
+    {
+      "id": "fm-part.va",
+      "mark": "part.va",
+      "name_fi": "partisiippi",
+      "label_uk": "той, хто робить; те, що діє",
+      "more_uk": "Ознака через дію, яка триває.",
+      "rule": "gs-doing-person",
+      "example_fi": "Helsingissä asuva siskoni soitti.",
+      "example_uk": "Подзвонила моя сестра, яка живе в Гельсінкі.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:5f1a462b7b70bf11ef3707489e443f1204a2353585351c4b04213349bc76eed8"
+      }
+    },
+    {
+      "id": "fm-part.tava",
+      "mark": "part.tava",
+      "name_fi": "partisiippi",
+      "label_uk": "який треба або можна зробити",
+      "more_uk": "Дію ще треба чи можна виконати. Разом із «є» означає «треба».",
+      "rule": "gs-doing-person",
+      "example_fi": "Minulla on paljon luettavaa.",
+      "example_uk": "Мені треба багато прочитати.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:35239311988d9811ae5629b14c20c05d24787a3192353922d9e9bd750de2ca43"
+      }
+    },
+    {
+      "id": "fm-part.ma",
+      "mark": "part.ma",
+      "name_fi": "partisiippi",
+      "label_uk": "зроблений кимось",
+      "more_uk": "Діяча названо перед цим словом або присвійним закінченням: мій, твій.",
+      "rule": "gs-made-by",
+      "example_fi": "Annan leipoma kakku oli hyvä.",
+      "example_uk": "Торт, який спекла Анна, був смачний.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:10227a74f8ca6bc35b94b6f38e3ae908b3612762d7822809ff5692491080f6f7"
+      }
+    },
+    {
+      "id": "fm-part.minen",
+      "mark": "part.minen",
+      "name_fi": "teonnimi",
+      "label_uk": "дія як іменник",
+      "more_uk": "Назва самої дії: плавання, читання.",
+      "rule": "gs-doing-noun",
+      "example_fi": "Uiminen on hauskaa.",
+      "example_uk": "Плавати весело.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:189457faf73a66e43945a25ea1e0421e8f2c58fd3a5239d8019aabca5af6f7c2"
+      }
+    },
+    {
+      "id": "fm-part.maton",
+      "mark": "part.maton",
+      "name_fi": "partisiippi",
+      "label_uk": "не зроблений",
+      "more_uk": "Дії не було або вона неможлива.",
+      "rule": null,
+      "example_fi": "Pöydällä on avaamaton kirje.",
+      "example_uk": "На столі невідкритий лист.",
+      "editor_check": {
+        "schema": "hospodar-editor-check-v1",
+        "round": "2027-01-02-sanahaku",
+        "content_hash": "sha256:51df70b0c9c87bac34477136cd34206da9babae0ad58f086546c82a0e5928cf3"
+      }
+    }
+  ]
+}

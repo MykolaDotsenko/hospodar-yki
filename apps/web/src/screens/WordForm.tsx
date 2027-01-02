@@ -1,5 +1,7 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
-import { guessMark, markAt, OWN_WORD_MAX, parseWordList, sentenceWords, wordKey, type OwnWordInput, type PlaceId, type StudyWord } from "@hospodar/domain";
+import { guessMark, markAt, OWN_WORD_MAX, parseWordList, sentenceWords, wordKey, type OwnWordInput, type LookedItem, type PlaceId, type StudyWord } from "@hospodar/domain";
+import { lookWords } from "../check/textCheck.ts";
+import { itemsOf, lookedInput, meaningOf } from "../content/wordLook.ts";
 import { entryInput, lookUp, suggest, themeWords, type LexiconEntry } from "../content/lexicon.ts";
 import { photoOf } from "../content/media.ts";
 import { places } from "../content/places.ts";
@@ -11,6 +13,18 @@ import { useOwnPicture } from "../ui/WordPicture.tsx";
 import { wordErrorUk } from "../ui/wordErrorUk.ts";
 
 const said = (words: readonly Pick<StudyWord, "fi">[], fi: string) => words.some(w => wordKey(w.fi) === wordKey(fi));
+
+/** The dictionary words of one typed form, once typing has paused; nothing while it is a dictionary form itself or not known. */
+function useBases(typed: string): LookedItem[] {
+  const [bases, setBases] = useState<{ of: string; items: LookedItem[] }>({ of: "", items: [] }), word = typed.trim();
+  useEffect(() => {
+    if (!/^[a-zåäö]{3,}$/iu.test(word)) return;
+    let live = true;
+    const t = setTimeout(() => { lookWords([word]).then(([l]) => { if (live) setBases({ of: word, items: itemsOf(l!).some(i => wordKey(i.lemma) === wordKey(word)) ? [] : l!.items }); }, () => undefined); }, 500);
+    return () => { live = false; clearTimeout(t); };
+  }, [word]);
+  return bases.of === word ? bases.items : [];
+}
 
 const EMPTY = { fi: "", uk: "", sentence_fi: "", mark: "", sentence_uk: "", cue: "", photoId: null as string | null, own_fi: "" };
 type Fields = typeof EMPTY;
@@ -31,6 +45,7 @@ export function WordForm({ store, words, word, onSaved, onOpen, onDone }: {
   const set = (patch: Partial<Fields>) => { setF(o => ({ ...o, ...patch })); setState(s => s.kind === "saving" ? s : { kind: "idle" }); };
   const field = useRef<HTMLInputElement>(null);
   const found = w || state.kind === "saved" ? [] : suggest(f.fi);
+  const bases = useBases(w || state.kind === "saved" ? "" : f.fi).filter(b => !found.some(e => wordKey(e.fi) === wordKey(b.lemma)));
   const at = f.sentence_fi && f.fi ? (markAt(f.sentence_fi, f.mark) ? f.mark : guessMark(f.fi, f.sentence_fi)) : null;
 
   async function save(input: OwnWordInput, own: PreparedPicture | null | undefined) {
@@ -57,6 +72,11 @@ export function WordForm({ store, words, word, onSaved, onOpen, onDone }: {
     void save({ ...entryInput(e), ...(f.cue ? { cue: f.cue } : {}) }, undefined);
   };
 
+  const pickBase = (b: LookedItem) => {
+    if (said(words, b.lemma)) { setState({ kind: "error", text: wordErrorUk({ code: "DUPLICATE" }) }); return; }
+    void save({ ...lookedInput(b), ...(f.uk.trim() ? { uk: f.uk } : {}), ...(f.cue ? { cue: f.cue } : {}) }, undefined);
+  };
+
   return (
     <section className="panel" aria-labelledby="wf-title">
       <Eyebrow accent="reading">Мій словник</Eyebrow>
@@ -73,6 +93,12 @@ export function WordForm({ store, words, word, onSaved, onOpen, onDone }: {
               <span><span lang="fi">{e.fi}</span> — {e.uk}</span><small lang="fi">{e.sentence_fi}</small></button></li>)}
           </ul>
         )}
+        {bases.length > 0 && <>
+          <p>Це форма слова. У словнику вчать його основну форму:</p>
+          <ul className="choices" aria-label="Основна форма: додати одним дотиком">
+            {bases.map(b => <li key={b.lemma}><button type="button" className="choice word-add" disabled={state.kind === "saving"} onClick={() => pickBase(b)}>
+              <span><span lang="fi">{b.lemma}</span>{meaningOf(b.lemma) && ` — ${meaningOf(b.lemma)!.uk}`}</span></button></li>)}
+          </ul></>}
         <div role="status" className="word-saved">{state.kind === "saved" && <p className="feedback">Додано: <strong lang="fi">{state.fi}</strong>{state.uk ? ` — ${state.uk}` : ". Значення можна дописати згодом"}.{" "}
           <button type="button" className="link-btn" onClick={() => onOpen(state.key)}>Відкрити слово</button></p>}</div>
 

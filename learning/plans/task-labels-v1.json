@@ -1541,6 +1541,8 @@
     "theme-words",
     "instruction-words",
     "core-words",
+    "short-meanings",
+    "form-meanings",
     "live-phrases",
     "speech-acts"
    ]
