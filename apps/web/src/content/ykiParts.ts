@@ -4,7 +4,7 @@
  * exercises themselves come from their own banks through the same registry as the course, so no EXAM item, no withheld
  * item and no task that does not exist can stand here. A kind with nothing left in a release build is left out.
  */
-import { SERIES_SIZE, YKI_SKILLS, factsOld, type CourseTask, type OfficialExamDay, type PartStep, type YkiSkill } from "@hospodar/domain";
+import { SERIES_SIZE, YKI_SKILLS, factsOld, type CourseTask, type OfficialExamDay, type PartPair, type PartStep, type YkiSkill } from "@hospodar/domain";
 import plan from "../../../../learning/plans/yki-parts-v1.json";
 import { learnerPool } from "./release.ts";
 import { sessionTasks } from "./session.ts";
@@ -33,14 +33,17 @@ import { timedTalks, timedTexts } from "./timedTraining.ts";
 import { seriesItems, seriesReady, SERIES_ID } from "./reactionSeries.ts";
 import { taskById, type CourseView } from "./course.ts";
 
-export interface PartSource { title: string; url: string }
+/** `lang`: the title is not in Finnish. */
+export interface PartSource { title: string; url: string; lang?: "en" }
 /** `level: 4`: the step stands in its own group, for whoever needs level 4 (ExamPlan.target). `timed`: it can be done with a practice clock, and stands in the group «На час». */
 interface StoredStep { id: string; title_uk: string; /** What the learner does there, in one line; `why_uk` waits in the fold. */ do_uk: string; why_uk: string; level?: 4; timed?: true }
 export interface YkiPartText { id: string; skill: YkiSkill; /** The part at a glance, from the practice test. */ glance_uk: string; facts_uk: string[]; watch_uk: string[]; unknown_uk: string; steps: StoredStep[]; rehearsal_uk: string; sources: PartSource[] }
 export interface YkiGeneralText { id: string; facts_uk: string[]; unknown_uk: string; sources: PartSource[] }
 /** The day itself: what the official pages say to do before it, to bring, to keep to and to expect after it. */
 export interface YkiDayText { id: string; checked_on: string; sections: { id: string; title_uk: string; items_uk: string[] }[]; unknown_uk: string; sources: PartSource[] }
-type Stored = YkiPartText | YkiGeneralText | YkiDayText;
+/** Why two parts can be enough: the pairs the Finnish Immigration Service takes together, and what else its page asks for. */
+export interface YkiCitizenText extends YkiGeneralText { checked_on: string; pairs: PartPair[] }
+type Stored = YkiPartText | YkiGeneralText | YkiDayText | YkiCitizenText;
 
 const items = learnerPool((plan as unknown as { items: Stored[] }).items);
 export const officialDays = (plan as unknown as { official_days: OfficialExamDay[] }).official_days;
@@ -49,6 +52,7 @@ export const checkedOn = (plan as { checked_on: string }).checked_on;
 export const oldFacts = (on: string, today: string) => factsOld(on, officialDays[0]!.date, today);
 export const ykiGeneral = items.find((i): i is YkiGeneralText => i.id === "yki-prep-general") ?? null;
 export const ykiDay = items.find((i): i is YkiDayText => i.id === "yki-prep-day") ?? null;
+export const ykiCitizen = items.find((i): i is YkiCitizenText => i.id === "yki-prep-citizenship") ?? null;
 export const ykiPart = (skill: YkiSkill): YkiPartText | null => items.find((i): i is YkiPartText => "skill" in i && i.skill === skill) ?? null;
 
 export type PartView = CourseView | "library";

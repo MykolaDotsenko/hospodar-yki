@@ -113,4 +113,15 @@
 17. 100-point scores, leaderboards and claims "best" **blocked** until observed complete matched evidence; `null` before trials.
 18. Result is versioned, testable, cross-linked to product strategy docs/28 and updated after real official/market changes.
 
+## 9. Addendum 02.01.2027: Suomistart (public pages only, `vendor_claim`)
+
+Read on 02.01.2027: [pricing](https://suomistart.fi/uk/pricing), [how it works](https://suomistart.fi/uk/how-it-works) and the guides, as its robots.txt allows. The exercises stand behind an account and were not seen, so nothing is said here about their quality or effect.
+
+- **Stated offer:** explanations in Ukrainian, English, Arabic and Finnish; free tier with a task of each part and one automatic feedback on writing; 19 € a month (stages 1–20, one timed practice YKI, ten feedbacks on writing); 39 € a month (34 stages, four practice YKI, a hundred feedbacks). An AI assistant answers questions; the vendor says it may be wrong and that its level estimate is unofficial. Questions for the citizenship test are included.
+- **ADOPT (built 02.01.2027):** the pairs of parts accepted for citizenship, as a purpose in the exam plan. The facts come from Migri and OPH, not from the vendor.
+- **ADAPT (not built, P2):** looking a word up in the form in which it was met, with its base form and what the ending means.
+- **RECHECK:** a section of reading texts for the citizenship test, only from the learning material of Migri once it is published. Scope is an owner decision.
+- **REJECT:** a generative assistant and an automatic level for writing (product direction, no grade for writing), and monthly limits on practice.
+- **Risk and test:** the rule can change, so it carries a date and the warning of YKI-FID-10. Whether preparing two parts instead of four brings a better result has not been measured.
+
 **Conclusion:** today's valuable result is a **truthful product differentiator map and empirical test design**, not a winner's podium. Hospodar's biggest advantage is still a **hypothesis** (expert-reviewed, rights-cleared, authentic Finnish + measured durable transfer + legal offline YKI simulation) and its biggest risk is presenting reference code as a finished flagship product.

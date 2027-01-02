@@ -27435,6 +27435,29 @@
         }
       ],
       "unchecked": []
+    },
+    {
+      "id": "2027-01-02-pary",
+      "checked_at": "2027-01-02",
+      "checker_role": "ai_language_editor",
+      "human_s2_review": false,
+      "accepted_by": "owner",
+      "accepted_at": "2027-01-02",
+      "scope": [
+        "ukrainian"
+      ],
+      "log": "learning/editor-check-2027-01-02-pary.md",
+      "not_checked_uk": "Сторінки Migri того дня не відкривалися напряму; факти звірено з пошуком, обмеженим migri.fi, і з прочитанням 21.10.2026.",
+      "files": [
+        "learning/plans/yki-parts-v1.json"
+      ],
+      "units": [
+        {
+          "file": "learning/plans/yki-parts-v1.json",
+          "id": "yki-prep-citizenship"
+        }
+      ],
+      "unchecked": []
     }
   ],
   "withheld": [

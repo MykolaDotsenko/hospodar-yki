@@ -87,6 +87,74 @@ test("the exam day and parts are the learner's own choice: a countdown with two 
   expect(await stored()).toBeUndefined();
 });
 
+test("for citizenship two parts are enough: the plan offers only the accepted pairs, says what a single part lacks, and keeps the rules with their date (yki-constructive-alignment)", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2027-01-02T10:00:00"));
+  await page.setViewportSize({ width: 390, height: 844 });
+  await open(page);
+  const day = page.getByTestId("yki-exam-day"), pairs = page.getByTestId("yki-pairs"), save = day.getByRole("button", { name: "Зберегти" });
+  const stored = () => page.evaluate(() => JSON.parse(localStorage.getItem("hospodar-yki:web:goals:v1") ?? "{}").exam);
+  await page.getByTestId("yki-day").click();
+  await expect(pairs).toHaveCount(0);                                                    // nobody is asked about pairs before they name the purpose
+  await expect(day).not.toContainText("пара підходить");
+  await day.getByRole("radio", { name: /Для громадянства/ }).check();
+  await expect(day.getByText("ця пара підходить для громадянства")).toHaveCount(3);
+  await expect(pairs.getByRole("radio")).toHaveCount(5);
+  await expect(pairs.getByRole("radio", { name: /Усі чотири/ })).toBeChecked();
+  await expect(page.getByTestId("yki-citizen")).toContainText("Тоді платять за всі");      // what the choice costs is there before it is saved
+  await expect(day.getByRole("checkbox")).toHaveCount(0);
+  await expect(day.locator("[name=yki-target]")).toHaveCount(0);                         // level 3 is what the rule asks
+  // A day with two parts holds one pair; the chosen pair stays when the next day has it too, and gives way when it does not.
+  await day.getByRole("radio", { name: /10\.03\.2027/ }).check();
+  await expect(pairs.getByRole("radio")).toHaveCount(2);
+  await expect(pairs.getByRole("radio", { name: "Читання й говоріння" })).toBeChecked();
+  await day.getByRole("radio", { name: /10\.04\.2027/ }).check();
+  await expect(pairs.getByRole("radio", { name: "Читання й говоріння" })).toBeChecked();
+  await day.getByRole("radio", { name: /12\.05\.2027/ }).check();
+  await expect(pairs.getByRole("radio", { name: "Аудіювання й письмо" })).toBeChecked();
+  // One part alone, when the other is in a certificate already: kept, with what it lacks said at once.
+  await day.getByRole("radio", { name: /13\.02\.2027/ }).check();
+  await pairs.getByRole("radio", { name: /Інший набір/ }).check();
+  await expect(day.getByRole("checkbox")).toHaveCount(4);
+  await expect(page.getByTestId("yki-pair-gap")).toHaveCount(0);
+  await day.getByRole("checkbox", { name: /Аудіювання/ }).uncheck();
+  await expect(page.getByTestId("yki-pair-gap")).toContainText("До пари потрібен іще рівень 3 за аудіювання або говоріння");
+  await day.getByRole("checkbox", { name: /Письмо/ }).uncheck();
+  await expect(save).toBeDisabled();
+  await day.getByRole("checkbox", { name: /Говоріння/ }).check();
+  await expect(page.getByTestId("yki-pair-gap")).toContainText("цієї частини замало. До пари потрібен іще рівень 3 за читання або письмо");
+  expect(await serious(page)).toEqual([]);
+  await pairs.getByRole("radio", { name: "Письмо й говоріння" }).check();
+  await expect(day.getByRole("checkbox")).toHaveCount(0);
+  await save.click();
+  expect(await stored()).toEqual({ date: "2027-02-13", parts: ["writing", "speaking"], purpose: "citizenship" });
+  await expect(day).toContainText("13.02.2027 · письмо й говоріння · для громадянства");
+  await expect(page.getByTestId("yki-pair-gap")).toHaveCount(0);
+  await expect(page.getByRole("list", { name: "Частини іспиту" }).getByRole("button")).toHaveText([/Письмо/, /Говоріння/, /Читання.*не у твоєму плані/, /Аудіювання.*не у твоєму плані/]);
+  const rules = page.getByTestId("yki-citizen");
+  await rules.locator("summary").click();
+  await expect(rules).toContainText("іспит на громадянство (kansalaisuuskoe)");
+  await expect(rules).toContainText("Перевірено 02.01.2027");
+  await expect(rules.getByRole("link", { name: /Maahanmuuttovirasto/ })).toHaveAttribute("href", "https://migri.fi/kielitaito");
+  expect(await serious(page)).toEqual([]);
+  // The choice comes back in the form; without the purpose the plan is what it was before.
+  await page.reload();
+  await page.getByTestId("nav-yki").click();
+  await page.getByTestId("yki-dates").locator("summary").click();
+  await press(page, "Змінити план");
+  await expect(pairs.getByRole("radio", { name: "Письмо й говоріння" })).toBeChecked();
+  await day.getByRole("radio", { name: /Інше або ще не знаю/ }).check();
+  await expect(day.getByRole("checkbox", { name: /Письмо/ })).toBeChecked();
+  await save.click();
+  expect(await stored()).toEqual({ date: "2027-02-13", parts: ["writing", "speaking"] });
+  await expect(rules).toHaveCount(0);
+  // The rules were read before the first exam day of 2027: once it has passed, the page says so in the open.
+  await page.evaluate(() => { const k = "hospodar-yki:web:goals:v1", r = JSON.parse(localStorage.getItem(k)!); r.exam.purpose = "citizenship"; localStorage.setItem(k, JSON.stringify(r)); });
+  await page.clock.setFixedTime(new Date("2027-01-20T10:00:00"));
+  await page.reload();
+  await page.getByTestId("nav-yki").click();
+  await expect(day.getByTestId("yki-old-facts")).toBeVisible();
+});
+
 test("a day of one's own: a past one is refused with a reason, a later one is kept", async ({ page }) => {
   await page.clock.setFixedTime(new Date("2026-12-23T10:00:00"));
   await open(page);

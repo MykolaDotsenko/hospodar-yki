@@ -15,8 +15,9 @@ import { YKI_SKILLS, type YkiSkill } from "./places.ts";
 export const WEEK_PACES = Object.freeze([1, 2, 3] as const);
 export type WeekPace = typeof WEEK_PACES[number];
 /** `parts` in the fixed order of YKI_SKILLS, never empty: all four when the learner narrowed nothing. No `pace`: nothing is counted by week.
- *  `target`: the learner needs level 4, so the harder kinds of exercise come in turn with the others. Their word, never the app's estimate. */
-export interface ExamPlan { date: string | null; parts: YkiSkill[]; pace?: WeekPace; target?: 4 }
+ *  `target`: the learner needs level 4, so the harder kinds of exercise come in turn with the others. Their word, never the app's estimate.
+ *  `purpose`: the certificate is for Finnish citizenship, where two parts are enough if they make an accepted pair. */
+export interface ExamPlan { date: string | null; parts: YkiSkill[]; pace?: WeekPace; target?: 4; purpose?: "citizenship" }
 export interface OfficialExamDay { date: string; parts: YkiSkill[]; registration_open: string; registration_close: string }
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -35,14 +36,24 @@ export const factsOld = (checkedOn: string, firstExamDay: string, today: string)
 /** Tolerant reader: an impossible day reads as «no day yet», unknown parts are dropped, none left means all four. */
 export function examPlanOf(raw: unknown): ExamPlan | null {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
-  const r = raw as { date?: unknown; parts?: unknown; pace?: unknown; target?: unknown }, listed = Array.isArray(r.parts) ? r.parts : [];
-  const parts = YKI_SKILLS.filter(s => listed.includes(s)), date = real(r.date) ? r.date : null, pace = WEEK_PACES.find(p => p === r.pace), target = r.target === 4;
-  if (!date && !pace && !target && (parts.length === 0 || parts.length === YKI_SKILLS.length)) return null;          // nothing was chosen
-  return { date, parts: parts.length ? parts : [...YKI_SKILLS], ...(pace ? { pace } : {}), ...(target ? { target: 4 as const } : {}) };
+  const r = raw as { date?: unknown; parts?: unknown; pace?: unknown; target?: unknown; purpose?: unknown }, listed = Array.isArray(r.parts) ? r.parts : [];
+  const parts = YKI_SKILLS.filter(s => listed.includes(s)), date = real(r.date) ? r.date : null, pace = WEEK_PACES.find(p => p === r.pace), target = r.target === 4, citizen = r.purpose === "citizenship";
+  if (!date && !pace && !target && !citizen && (parts.length === 0 || parts.length === YKI_SKILLS.length)) return null;          // nothing was chosen
+  return { date, parts: parts.length ? parts : [...YKI_SKILLS], ...(pace ? { pace } : {}), ...(target ? { target: 4 as const } : {}), ...(citizen ? { purpose: "citizenship" as const } : {}) };
 }
 
 /** The parts the learner prepares for: all four without a plan. */
 export const examParts = (plan: ExamPlan | null | undefined): YkiSkill[] => plan ? [...plan.parts] : [...YKI_SKILLS];
+
+/** Two parts that the Finnish Immigration Service takes together as proof of the language; the list itself is dated evidence kept with its source. */
+export type PartPair = readonly [YkiSkill, YkiSkill];
+/** The accepted pairs that can be taken on a day with these parts. */
+export const pairsWithin = (pairs: readonly PartPair[], held: readonly YkiSkill[]): PartPair[] => pairs.filter(p => p.every(s => held.includes(s)));
+/** The pair that these parts are, no more and no less; null when they are another set. */
+export const pairOf = (pairs: readonly PartPair[], parts: readonly YkiSkill[]): PartPair | null => parts.length === 2 ? pairsWithin(pairs, parts)[0] ?? null : null;
+/** The parts that would complete a pair with one of these; empty when a pair is already among them, so nothing is missing. */
+export const pairNeeds = (pairs: readonly PartPair[], parts: readonly YkiSkill[]): YkiSkill[] => pairsWithin(pairs, parts).length > 0 ? []
+  : YKI_SKILLS.filter(s => !parts.includes(s) && pairs.some(p => p.includes(s) && p.some(x => parts.includes(x))));
 
 /** The parts that narrow what the app proposes; null when nothing does: no plan, all four parts, or a day already behind. */
 export function planParts(plan: ExamPlan | null | undefined, today: string): YkiSkill[] | null {

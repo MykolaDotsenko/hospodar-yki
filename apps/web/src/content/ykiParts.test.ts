@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { YKI_SKILLS } from "@hospodar/domain";
+import { pairOf, YKI_SKILLS } from "@hospodar/domain";
 import audit from "../../../../research/yki/official-yki-deep-audit-v2.json";
 import { examBlueprints, itemsFor } from "./exam.ts";
 import { seriesItem } from "./reactionSeries.ts";
 import { libraryTexts } from "./reading.ts";
 import { taskById } from "./course.ts";
-import { checkedOn, DAY_MARK, DAY_PAGE, dayBriefs, isPart, officialDays, partMark, partOfMark, partSteps, partTarget, PLAN_MARK, STEP_KINDS, ykiDay, ykiGeneral, ykiPart } from "./ykiParts.ts";
+import { checkedOn, DAY_MARK, DAY_PAGE, dayBriefs, isPart, officialDays, partMark, partOfMark, partSteps, partTarget, PLAN_MARK, STEP_KINDS, ykiCitizen, ykiDay, ykiGeneral, ykiPart } from "./ykiParts.ts";
 
 const examIds = new Set(examBlueprints.flatMap(b => itemsFor(b.id).map(i => i.id)));
 describe("«Підготовка до YKI»: the four parts (yki-constructive-alignment, EXAM-PILLAR-04, LEARN-02)", () => {
@@ -48,11 +48,11 @@ describe("«Підготовка до YKI»: the four parts (yki-constructive-al
   });
 
   it("the texts promise no level, score or result, and name a time only where they say it comes from the practice test", () => {
-    const all = JSON.stringify([ykiGeneral, ykiDay, ...YKI_SKILLS.map(ykiPart)]);
+    const all = JSON.stringify([ykiGeneral, ykiDay, ykiCitizen, ...YKI_SKILLS.map(ykiPart)]);
     expect(all).not.toMatch(/гаранту|складеш|твій рівень|ти готов|прогноз/i);
     const strings: string[] = [];
     const walk = (v: unknown): void => { if (typeof v === "string") strings.push(v); else if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v === "object") Object.values(v).forEach(walk); };
-    walk([ykiGeneral, ykiDay, ...YKI_SKILLS.map(ykiPart)]);
+    walk([ykiGeneral, ykiDay, ykiCitizen, ...YKI_SKILLS.map(ykiPart)]);
     const timed = strings.filter(x => /\d+\s*(хв|секунд)/i.test(x));
     expect(timed.length).toBeGreaterThanOrEqual(5);                                            // reading, listening (twice), writing, speaking
     for (const x of timed) expect(x, x).toMatch(/тренувальн(ому|ий|ого) тест/);
@@ -71,6 +71,19 @@ describe("«Підготовка до YKI»: the four parts (yki-constructive-al
     expect(day.unknown_uk).toMatch(/не сказано/);
     expect(dayBriefs?.id).toBe("br-examday");
     expect([partOfMark(DAY_MARK), isPart(DAY_PAGE)]).toEqual([null, false]);          // a page of its own, not a fifth part
+  });
+
+  it("for citizenship: the three pairs of the Migri page and no other, dated and sourced, with what the certificate does not replace", () => {
+    const c = ykiCitizen!;
+    expect(c.pairs.map(p => p.join("+")).sort()).toEqual(["listening+writing", "reading+speaking", "writing+speaking"]);
+    for (const p of c.pairs) expect(p.some(s => s === "writing" || s === "speaking"), p.join()).toBe(true);
+    expect(c.checked_on >= checkedOn).toBe(true);
+    expect(c.sources[0]!.url).toMatch(/^https:\/\/migri\.fi\//);
+    for (const s of c.sources) expect(s.url).toMatch(/^https:\/\/(migri\.fi|www\.oph\.fi)\//);
+    expect(c.facts_uk.join(" ")).toMatch(/kansalaisuuskoe.*YKI його не замінює/);
+    expect(c.unknown_uk).toMatch(/Вирішує Migri/);
+    // Every official day with two parts is one of these pairs: the note beside it in the plan is never a guess.
+    expect(officialDays.filter(d => d.parts.length === 2).map(d => [d.date, pairOf(c.pairs, d.parts) !== null])).toEqual([["2027-03-10", true], ["2027-05-12", true], ["2027-06-02", true]]);
   });
 
   it("the mark of a part leads back to it and to nothing else", () => {
