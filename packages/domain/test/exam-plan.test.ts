@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { blankState, examCountdown, examDaysAhead, examParts, examPlanOf, factsOld, goalRecord, familiarStep, lastDays, newThisWeek, newUntilExam, nextPart, nextPartStep, parseGoalRecord, partProgress, partTried, planParts, planSession, registrationOf, todayPlan,
-  weekOf, type LearnerState, type OfficialExamDay, type SkillTurn } from "../src/index.ts";
+import { blankState, examCountdown, examDaysAhead, examParts, examPlanOf, factsOld, goalRecord, familiarStep, lastDays, newThisWeek, newUntilExam, nextPart, nextPartStep, pairNeeds, pairOf, pairsWithin, parseGoalRecord, partProgress, partTried, planParts, planSession, registrationOf, todayPlan,
+  weekOf, type LearnerState, type OfficialExamDay, type PartPair, type SkillTurn } from "../src/index.ts";
 const turns = (days: Record<"reading" | "listening" | "writing" | "speaking", number>): SkillTurn[] => (Object.entries(days) as [SkillTurn["skill"], number][]).sort((a, b) => a[1] - b[1])
   .map(([skill, n]) => ({ skill, reason: n ? "least_practised" : "never_practised", days: n, right: 0, of: 0 }));
 
@@ -22,6 +22,23 @@ describe("«Підготовка до YKI»: the learner's exam plan (yki-constr
     expect(parseGoalRecord(JSON.parse(JSON.stringify(r)))).toEqual(r);
     expect(goalRecord(["yki"], "2026-12-23")).not.toHaveProperty("exam");
     expect(parseGoalRecord({ ...r, exam: { date: "soon" } })).not.toHaveProperty("exam");
+  });
+
+  it("for citizenship: the purpose is the learner's own word, kept alone too; a pair is accepted only as it stands in the list, and a single part says what would complete it", () => {
+    const pairs: PartPair[] = [["writing", "speaking"], ["listening", "writing"], ["reading", "speaking"]];
+    expect(examPlanOf({ date: null, parts: [...ALL], purpose: "citizenship" })).toEqual({ date: null, parts: [...ALL], purpose: "citizenship" });
+    for (const purpose of ["work", 1, null, true]) expect(examPlanOf({ date: "2027-02-13", parts: [...ALL], purpose })).toEqual({ date: "2027-02-13", parts: [...ALL] });
+    const r = goalRecord(["yki"], "2027-01-02", null, null, { date: "2027-03-10", parts: ["reading", "speaking"], purpose: "citizenship" });
+    expect(parseGoalRecord(JSON.parse(JSON.stringify(r)))).toEqual(r);
+    expect(pairsWithin(pairs, ["reading", "speaking"])).toEqual([["reading", "speaking"]]);
+    expect(pairsWithin(pairs, ALL)).toEqual(pairs);
+    expect(pairOf(pairs, ["writing", "listening"])).toEqual(["listening", "writing"]);
+    for (const no of [["reading", "writing"], ["listening", "speaking"], ["reading", "listening"]] as const) { expect(pairOf(pairs, no)).toBeNull(); expect(pairNeeds(pairs, no)).not.toEqual([]); }
+    expect(pairOf(pairs, ALL)).toBeNull();
+    expect(pairNeeds(pairs, ALL)).toEqual([]);
+    expect(pairNeeds(pairs, ["reading"])).toEqual(["speaking"]);
+    expect(pairNeeds(pairs, ["speaking"])).toEqual(["reading", "writing"]);
+    expect(pairNeeds(pairs, ["reading", "listening"])).toEqual(["writing", "speaking"]);
   });
 
   it("the countdown gives the last day on which a new set and a rehearsal still come back before the exam", () => {

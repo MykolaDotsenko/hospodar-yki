@@ -1,9 +1,9 @@
 import { Fragment, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
-import { daysUntil, examCountdown, examDaysAhead, examParts, familiarStep, goalRecord, homeExamStatus, lastDays, localDate, newThisWeek, newUntilExam, OWN_TEXT_REPEATS, nextPart, nextPartStep, partProgress,
+import { daysUntil, examCountdown, examDaysAhead, examParts, familiarStep, goalRecord, homeExamStatus, lastDays, localDate, newThisWeek, newUntilExam, OWN_TEXT_REPEATS, nextPart, nextPartStep, pairNeeds, pairOf, pairsWithin, partProgress,
   focusChoice, registrationOf, setStatuses, WEEK_PACES, weekOf, YKI_SKILLS, type ExamPlan, type GoalRecord, type LearnerState, type PartStepProgress, type StudyWord, type WeekPace, type YkiSkill } from "@hospodar/domain";
 import { examBlueprints } from "../content/examSets.ts";
 import { formChecksDue } from "../content/formChecks.ts";
-import { checkedOn, dayBriefs, officialDays, oldFacts, partSteps, partTarget, stepText, ykiDay, ykiGeneral, ykiPart, type PartSource, type PartTarget } from "../content/ykiParts.ts";
+import { checkedOn, dayBriefs, officialDays, oldFacts, partSteps, partTarget, stepText, ykiCitizen, ykiDay, ykiGeneral, ykiPart, type PartSource, type PartTarget } from "../content/ykiParts.ts";
 import { ownTextCount } from "../content/ownTextLabels.ts";
 import { partMove, partToday, prepToday, type PartMove } from "../content/ykiToday.ts";
 import { weakRows, weakTarget } from "../content/weakPlaces.ts";
@@ -61,7 +61,7 @@ export function YkiPrepScreen(p: PrepProps) {
 type Inner = PrepProps & { today: string; due: ReadonlySet<string> };
 
 function Sources({ list, on = checkedOn }: { list: readonly PartSource[]; on?: string }) {
-  return <p className="muted">Перевірено {dateUk(on)}: {list.map((s, i) => <span key={s.url}>{i > 0 && ", "}<a href={s.url} target="_blank" rel="noopener noreferrer"><span lang="fi">{s.title}</span> ↗</a></span>)}.</p>;
+  return <p className="muted">Перевірено {dateUk(on)}: {list.map((s, i) => <span key={s.url}>{i > 0 && ", "}<a href={s.url} target="_blank" rel="noopener noreferrer"><span lang={s.lang ?? "fi"}>{s.title}</span> ↗</a></span>)}.</p>;
 }
 /** YKI-FID-10: stands in the open, not in a fold, once the rules read then may have changed. */
 const OldFacts = ({ on = checkedOn, today }: { on?: string; today: string }) => !oldFacts(on, today) ? null
@@ -263,6 +263,7 @@ const DAY_NEAR = 14;
 /** The learner's exam day and parts: shown as a countdown with two useful dates, changed only by «Зберегти» (MOT-11). */
 function ExamDay({ goals, onGoals, today }: { goals: GoalRecord | null; onGoals: (r: GoalRecord) => void; today: string }) {
   const plan = goals?.exam ?? null, count = examCountdown(plan, today), passed = !!count && count.daysLeft < 0;
+  const citizen = plan?.purpose === "citizenship" && ykiCitizen !== null;
   const [editing, setEditing] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const heading = useRef<HTMLHeadingElement>(null), moved = useRef(false);
@@ -280,7 +281,7 @@ function ExamDay({ goals, onGoals, today }: { goals: GoalRecord | null; onGoals:
   let body: ReactNode;
   if (editing) body = <DayForm plan={passed ? null : plan} today={today} error={error} onSave={save} onCancel={() => edit(false)} />;
   else if (count && plan) body = (<>
-    <p>{dateUk(plan.date!)} · {partsUk(plan.parts)}</p>
+    <p>{dateUk(plan.date!)} · {partsUk(plan.parts)}{citizen && " · для громадянства"}</p>
     {/* What cannot wait stands open: the registration, when it is open or near, and the last days. The rest is one tap away. */}
     {!passed && soon && <p>{registration}</p>}
     {!passed && !count.lastNewSet && count.daysLeft > 0 && <p>Нова вправа вже не встигне повернутися до іспиту. Краще бери те, що повернулося сьогодні, і знайомі завдання.</p>}
@@ -295,14 +296,16 @@ function ExamDay({ goals, onGoals, today }: { goals: GoalRecord | null; onGoals:
       </ul>
       <div className="actions"><button type="button" className="btn secondary" onClick={() => edit(true)}>Змінити план</button></div>
     </details>}
+    {citizen && !passed && <CitizenFacts parts={plan.parts} today={today} />}
     {passed && <div className="actions">
       <button type="button" className="btn secondary" onClick={() => edit(true)}>Обрати інший день</button>
       <button type="button" className="btn secondary" onClick={() => save(null)}>Прибрати дату</button>
     </div>}
   </>);
   else body = (<>
-    {plan && <p>Дату ще не обрано. Готуєш: {partsUk(plan.parts)}.{plan.target === 4 && " Потрібен рівень 4."}</p>}
+    {plan && <p>Дату ще не обрано. Готуєш: {partsUk(plan.parts)}.{plan.target === 4 && " Потрібен рівень 4."}{citizen && " Свідоцтво для громадянства."}</p>}
     <button type="button" className="link-btn" data-testid="yki-day" onClick={() => edit(true)}>{plan ? "Змінити план" : "Скласти план"}</button>
+    {plan && citizen && <CitizenFacts parts={plan.parts} today={today} />}
   </>);
   return (
     <section className="prep-day" aria-labelledby="yki-day-title" data-testid="yki-exam-day">
@@ -313,23 +316,64 @@ function ExamDay({ goals, onGoals, today }: { goals: GoalRecord | null; onGoals:
   );
 }
 
+/** What two parts can do for citizenship, in one line when the plan's own parts do not make a pair; the rules and their source in a fold. */
+function CitizenFacts({ parts, today }: { parts: readonly YkiSkill[]; today: string }) {
+  return (<>
+    <PairGap parts={parts} />
+    <CitizenRules today={today} />
+  </>);
+}
+/** The rules with their date and source, one tap away; that they may be old stands in the open (YKI-FID-10). */
+function CitizenRules({ today }: { today: string }) {
+  const c = ykiCitizen!;
+  return (<>
+    <OldFacts on={c.checked_on} today={today} />
+    <details className="part-rest" data-testid="yki-citizen">
+      <summary>Правила для громадянства</summary>
+      <Bullets items={c.facts_uk} />
+      <p>{c.unknown_uk}</p>
+      <Sources list={c.sources} on={c.checked_on} />
+    </details>
+  </>);
+}
+/** The chosen parts do not make an accepted pair: says what would, for whoever has the other part already. */
+function PairGap({ parts }: { parts: readonly YkiSkill[] }) {
+  const needs = pairNeeds(ykiCitizen!.pairs, parts);
+  return needs.length === 0 ? null : <p data-testid="yki-pair-gap">Для громадянства {parts.length === 1 ? "цієї частини" : "цих частин"} замало. До пари потрібен іще рівень 3 за {listOr(needs.map(s => PART_UK[s]))}: з цього іспиту або з іншого свідоцтва.</p>;
+}
+const listOr = (x: readonly string[]) => x.length < 2 ? x.join("") : `${x.slice(0, -1).join(", ")} або ${x[x.length - 1]}`;
+
 function DayForm({ plan, today, error, onSave, onCancel }: { plan: ExamPlan | null; today: string; error: string | null; onSave: (p: ExamPlan | null) => void; onCancel: () => void }) {
   const days = examDaysAhead(officialDays, today), listed = days.some(d => d.date === plan?.date);
   const [pick, setPick] = useState(plan?.date ? listed ? plan.date : OTHER : UNKNOWN);
   const [own, setOwn] = useState(plan?.date && !listed ? plan.date : "");
   const held = (id: string): readonly YkiSkill[] => days.find(d => d.date === id)?.parts ?? YKI_SKILLS;
   const [parts, setParts] = useState<YkiSkill[]>(plan ? [...plan.parts] : [...held(pick)]);
-  const choose = (id: string) => { setPick(id); setParts([...held(id)]); };
+  const choose = (id: string) => {
+    // A pair chosen for citizenship stays with the learner when the new day has it too.
+    const keep = citizen && parts.length < YKI_SKILLS.length && parts.every(s => held(id).includes(s));
+    setPick(id); if (!keep) { setParts([...held(id)]); setFree(false); }
+  };
   const [pace, setPace] = useState<WeekPace | 0>(plan?.pace ?? 0), [target, setTarget] = useState(plan?.target === 4);
+  const [citizen, setCitizen] = useState(plan?.purpose === "citizenship" && ykiCitizen !== null);
+  const pairs = citizen ? pairsWithin(ykiCitizen!.pairs, held(pick)) : [], whole = held(pick).length === YKI_SKILLS.length && parts.length === YKI_SKILLS.length;
+  // The learner's own set of parts is opened by hand, and stands open when the plan already holds one that is no pair.
+  const [free, setFree] = useState(false), pair = pairOf(pairs, parts), ownSet = free || (!pair && !whole);
   const date = pick === UNKNOWN ? null : pick === OTHER ? own : pick, late = pick === OTHER && own !== "" && daysUntil(own, today) < 0;
   const ready = parts.length > 0 && (pick !== OTHER || (own !== "" && !late));
   return (
-    <form onSubmit={e => { e.preventDefault(); if (ready) onSave({ date, parts, ...(pace ? { pace } : {}), ...(target ? { target: 4 as const } : {}) }); }}>
+    <form onSubmit={e => { e.preventDefault(); if (ready) onSave({ date, parts, ...(pace ? { pace } : {}), ...(citizen ? { purpose: "citizenship" as const } : target ? { target: 4 as const } : {}) }); }}>
+      {ykiCitizen && <fieldset className="choices-set">
+        <legend>Для чого свідоцтво?</legend>
+        <label className="radio"><input type="radio" name="yki-purpose" checked={citizen} onChange={() => setCitizen(true)} />{" "}
+          <span>Для громадянства Фінляндії<small className="muted radio-note">для мовної вимоги досить двох частин, але не будь-яких</small></span></label>
+        <label className="radio"><input type="radio" name="yki-purpose" checked={!citizen} onChange={() => setCitizen(false)} /> <span>Інше або ще не знаю</span></label>
+      </fieldset>}
       <fieldset className="choices-set">
         <legend>День</legend>
         {days.map(d => (
           <label key={d.date} className="radio"><input type="radio" name="yki-day" checked={pick === d.date} onChange={() => choose(d.date)} />{" "}
-            <span>{dateUk(d.date)} <span className="muted">· {partsUk(d.parts)}</span><small className="muted radio-note">запис {dateUk(d.registration_open)}–{dateUk(d.registration_close)}{registrationOf(d, today) === "closed" ? ", уже закрито" : registrationOf(d, today) === "open" ? ", відкрито" : ""}</small></span></label>
+            <span>{dateUk(d.date)} <span className="muted">· {partsUk(d.parts)}</span><small className="muted radio-note">запис {dateUk(d.registration_open)}–{dateUk(d.registration_close)}{registrationOf(d, today) === "closed" ? ", уже закрито" : registrationOf(d, today) === "open" ? ", відкрито" : ""}{citizen && pairOf(ykiCitizen!.pairs, d.parts) && "; ця пара підходить для громадянства"}</small></span></label>
         ))}
         <label className="radio"><input type="radio" name="yki-day" checked={pick === OTHER} onChange={() => choose(OTHER)} /> <span>Інший день</span></label>
         <label className="radio"><input type="radio" name="yki-day" checked={pick === UNKNOWN} onChange={() => choose(UNKNOWN)} /> <span>Ще не знаю</span></label>
@@ -339,21 +383,36 @@ function DayForm({ plan, today, error, onSave, onCancel }: { plan: ExamPlan | nu
         <input id="yki-own-day" className="plan-notes own-day" type="date" min={today} value={own} onChange={e => setOwn(e.target.value)} />
         {late && <p className="feedback error" role="alert">Цей день уже минув. Вкажи сьогоднішній або пізніший.</p>}
       </>)}
-      <fieldset className="choices-set">
+      {citizen && (<>
+        <fieldset className="choices-set" data-testid="yki-pairs">
+          <legend>Яку пару готуєш?</legend>
+          {pairs.map(x => (
+            <label key={x.join()} className="radio"><input type="radio" name="yki-pair" checked={!ownSet && pair === x} onChange={() => { setParts([...x]); setFree(false); }} /> <span>{partsUk(x).replace(/^./, c => c.toUpperCase())}</span></label>
+          ))}
+          {held(pick).length === YKI_SKILLS.length && <label className="radio"><input type="radio" name="yki-pair" checked={!ownSet && whole} onChange={() => { setParts([...YKI_SKILLS]); setFree(false); }} />{" "}
+            <span>Усі чотири частини<small className="muted radio-note">роботи більше, зате підійде будь-яка з пар</small></span></label>}
+          <label className="radio"><input type="radio" name="yki-pair" checked={ownSet} onChange={() => setFree(true)} />{" "}
+            <span>Інший набір<small className="muted radio-note">наприклад, одна частина, якщо за другу вже є рівень 3</small></span></label>
+        </fieldset>
+        <p className="muted">Потрібен рівень 3 в обох частинах пари. У кожній парі є письмо або говоріння.</p>
+        <CitizenRules today={today} />
+      </>)}
+      {(!citizen || ownSet) && <fieldset className="choices-set">
         <legend>Які частини готуєш?</legend>
         {held(pick).map(s => (
           <label key={s} className="radio"><input type="checkbox" checked={parts.includes(s)} onChange={e => setParts(p => YKI_SKILLS.filter(x => x === s ? e.target.checked : p.includes(x)))} />{" "}
             <span>{SKILL_UK[s]} <span lang="fi" className="muted">· {SKILL_FI[s]}</span></span></label>
         ))}
-      </fieldset>
+      </fieldset>}
+      {citizen && ownSet && <PairGap parts={parts} />}
       {parts.length === 0 && <p className="feedback error" role="alert">Обери хоча б одну частину.</p>}
-      <fieldset className="choices-set">
+      {!citizen && (<><fieldset className="choices-set">
         <legend>Який рівень тобі потрібен?</legend>
         <label className="radio"><input type="radio" name="yki-target" checked={!target} onChange={() => setTarget(false)} /> <span>3 або ще не знаю</span></label>
         <label className="radio"><input type="radio" name="yki-target" checked={target} onChange={() => setTarget(true)} />{" "}
           <span>4<small className="muted radio-note">складніші вправи чергуватимуться з рештою</small></span></label>
       </fieldset>
-      <p className="muted">Який рівень потрібен саме тобі, скаже установа, до якої ти подаєш свідоцтво. Обидва рівні перевіряє той самий іспит.</p>
+      <p className="muted">Який рівень потрібен саме тобі, скаже установа, до якої ти подаєш свідоцтво. Обидва рівні перевіряє той самий іспит.</p></>)}
       <fieldset className="choices-set">
         <legend>Скільки нових вправ на тиждень?</legend>
         <label className="radio"><input type="radio" name="yki-pace" checked={pace === 0} onChange={() => setPace(0)} /> <span>Не рахувати</span></label>
