@@ -150,3 +150,21 @@ test("the browser refuses the storage: no tile that leads to an empty page and n
   await page.goto("./");
   await expect(page.getByRole("heading", { name: "Що сьогодні робимо?" })).toBeVisible();
 });
+
+// WebKit in CI, 02.01.2027: the learning page was drawn from what Home had read, went back to «Відкриваю…» while it read
+// the unfinished lesson itself, and came a second time; the heading that already had the focus was gone with the first one.
+test("a page opened from Home is drawn once: no step back to «Відкриваю…», and its heading has the focus", async ({ page }) => {
+  await page.goto("./");
+  await expect(page.locator(".today")).toBeVisible();
+  await page.evaluate(() => {
+    const w = window as unknown as { drawn: number };
+    w.drawn = 0;
+    new MutationObserver(all => { for (const r of all) for (const n of r.addedNodes) if (n instanceof Element && (n.matches("#learn-title") || n.querySelector("#learn-title"))) w.drawn++; })
+      .observe(document.getElementById("main")!, { subtree: true, childList: true });
+  });
+  await page.getByTestId("door-learn").press("Enter");
+  await expect(page.locator("#learn-title")).toBeFocused();
+  await page.evaluate(() => new Promise(done => setTimeout(done, 1000)));      // the unfinished lesson is read by now, or given up after 0.8 s
+  await expect(page.locator("#learn-title")).toBeFocused();
+  expect(await page.evaluate(() => (window as unknown as { drawn: number }).drawn)).toBe(1);
+});

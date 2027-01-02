@@ -370,14 +370,17 @@ export function App({ repository, examRepository, voiceStore, wordStore, markUrl
     return () => { live = false; clearTimeout(timer); };
   }, [view, examRepository]);
   // The lesson left in the middle (COG-11), read each time Home, the learning page or the guide opens and waited for in the same way. Forgotten
-  // when it closes: the learner may finish it before coming back, and it must not be offered for a moment.
-  const [leftOver, setLeftOver] = useState<Unfinished | null | undefined>(undefined);
+  // when it closes: the learner may finish it before coming back, and it must not be offered for a moment. Kept with the
+  // page it was read for: what Home knew drew the learning page at once, then it went back to «Відкриваю…» and came a
+  // second time, and the focus that its heading already had was lost (WebKit in CI, 02.01.2027).
+  const [left, setLeft] = useState<{ view: View; lesson: Unfinished | null } | null>(null);
+  const leftOver = left?.view === view ? left.lesson : undefined;
   useEffect(() => {
     if (view !== "home" && view !== "learn" && view !== "guide") return;
     let live = true;
-    const timer = setTimeout(() => { if (live) setLeftOver(l => l ?? null); }, 800);
-    savesSettled().then(() => unfinishedLesson(repository)).then(l => { if (live) setLeftOver(l); }, () => { if (live) setLeftOver(null); }).finally(() => clearTimeout(timer));
-    return () => { live = false; clearTimeout(timer); setLeftOver(undefined); };
+    const timer = setTimeout(() => { if (live) setLeft(l => l ?? { view, lesson: null }); }, 800);
+    savesSettled().then(() => unfinishedLesson(repository)).then(lesson => { if (live) setLeft({ view, lesson }); }, () => { if (live) setLeft({ view, lesson: null }); }).finally(() => clearTimeout(timer));
+    return () => { live = false; clearTimeout(timer); setLeft(null); };
   }, [view, repository]);
 
   return (
