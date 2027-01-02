@@ -48,6 +48,9 @@ test("look up: one form of several words, a spoken form, a slip and an unknown w
   await expect(result(page)).toContainText("На письмі: olen");
   await find(page, "aikana");
   await expect(page.getByTestId("look-item").first()).toContainText("aikana — під час");
+  await find(page, "paremmin");                                                                    // a comparing adverb, no form of «parempi»
+  await expect(page.getByTestId("look-item")).toHaveCount(1);
+  await expect(page.getByTestId("look-item")).toContainText("paremmin — краще");
   await find(page, "kaupungisa");
   await expect(result(page)).toContainText("Такої форми застосунок не знає");
   await result(page).getByRole("button", { name: "kaupungissa" }).click();

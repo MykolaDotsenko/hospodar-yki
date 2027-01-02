@@ -35,6 +35,15 @@ describe("«Знайти слово» (finnish-morph-contrast, glosses)", () => 
     expect(look("voi").items[0]!.readings.map(r => r.marks.at(-1)!.id)).toEqual(["person.sg3", "person.sg3", "imp.sg2", "pres.neg"]);
     expect(look("taloni").items[0]!.readings).toEqual([expect.objectContaining({ also: true })]);
   });
+  it("comparing adverbs are adverbs, and every word that is given has something said about its form", () => {
+    expect(cut(look("nopeammin"))).toBe("nopea mm=comp in=adv");
+    expect(cut(look("nopeimmin"))).toBe("nope imm=sup in=adv");
+    expect(cut(look("kauniimmin"))).toBe("kaunii mm=comp in=adv");
+    expect(look("lähemmin")).toMatchObject({ items: [{ lemma: "lähemmin" }], near: [] });
+    expect(look("nopeammin").items[0]!.readings).toHaveLength(1);
+    expect(look("paremmin").items.map(i => i.lemma)).toEqual(["paremmin"]);                 // and not «parempi» with nothing to say
+    for (const w of ["paremmin", "aiemmin", "lähemmin", "myöhemmin", "harvemmin", "parempi", "aiempi", "vanhemmat", "parhaiten", "eniten", "enemmän"]) { expect(look(w).items.length, w).toBeGreaterThan(0); for (const i of look(w).items) expect(i.readings.length, `${w}: ${i.lemma}`).toBeGreaterThan(0); }
+  });
   it("spoken forms lead to the written one; a written word is never taken for a spoken one", () => {
     expect(look("oon")).toMatchObject({ written: "olen", items: [{ lemma: "olla" }] });
     expect(look("semmosen")).toMatchObject({ written: "semmoisen", items: [{ lemma: "semmoinen" }] });

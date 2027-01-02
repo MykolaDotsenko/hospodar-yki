@@ -101,6 +101,7 @@ export function formReading(form: string, r: Reading, lemma = r.lemma): FormRead
   if (r.poss) c.take(PERSON[r.poss] ?? "poss.3", r.poss === "Vn" ? /[aeiouyäö]n$/ : r.poss);
   const nominal = /^(sg|pl)\./.test(r.tag), after = r.part === "ttu" && r.tag === "sg.par" && owned;
   if (after) c.take("after", /[aä]$/);
+  else if (r.tag === "adv" && form.endsWith("mmin")) { c.take("adv", /in$/); r.type === SUPERLATIVE ? c.take("sup", /imm$/) : c.take("comp", /mm$/); }          // nopea·mm·in faster, nope·imm·in fastest
   else if (r.tag === "adv") c.take("adv", /sti$/);
   else if (nominal) nominalMarks(c, r.tag, owned);
   else if (r.tag) verbMarks(c, r.tag);
@@ -112,17 +113,21 @@ export function formReading(form: string, r: Reading, lemma = r.lemma): FormRead
   return { stem: c.stem, marks, ...(owned && r.tag === "sg.nom" && !r.part ? { also: true as const } : {}) };
 }
 
+const COMPARATIVE = 16, SUPERLATIVE = 36;
+/** «nopeammin» is the adverb «faster»; the list reads it also as a plural of «nopeampi», which only says which degree it is. */
+const degreeOf = (rs: readonly Reading[], r: Reading): Reading => r.tag === "adv" && rs.some(x => x.tag === "pl.ins" && x.type === SUPERLATIVE) && !rs.some(x => x.tag === "pl.ins" && x.type === COMPARATIVE) ? { ...r, type: SUPERLATIVE } : r;
 /** Of readings that say the same, one; what another reading already covers is left out. */
 function told(rs: readonly Reading[]): Reading[] {
   const has = (f: (r: Reading) => boolean) => rs.some(f), same = (a: Reading, b: Reading) => a.poss === b.poss && a.clitic === b.clitic;
   return rs.filter(r => {
     if (r.part === "ma" && has(x => x.tag.startsWith("inf3") && same(x, r))) return false;
+    if (r.tag === "pl.ins" && has(x => x.tag === "adv" && same(x, r))) return false;
     if (r.cls === "adj" && r.type === 36 && r.lemma.endsWith("mpi")) return false;                     // «paremmin» is «better», no superlative of «parempi»
     if (r.clitic && has(x => !x.clitic && x.poss === r.poss)) return false;                             // maahan: into the country, not «maa» with -han
     if (r.tag === "imp.neg" && has(x => x.tag === "imp.sg2" && same(x, r))) return false;
     if (r.poss && /^(sg\.gen|pl\.nom)$/.test(r.tag) && has(x => x.tag === "sg.nom" && same(x, r) && x.part === r.part)) return false;
     return true;
-  }).sort((a, b) => ORDER(a) - ORDER(b));
+  }).map(r => degreeOf(rs, r)).sort((a, b) => ORDER(a) - ORDER(b));
 }
 /** The order things are said in: who does it, then a request, then what stands after «en, et, ei». */
 const ORDER = (r: Reading) => r.tag.startsWith("imp.") ? 1 : r.tag.endsWith(".neg") ? 2 : 0;
@@ -154,11 +159,14 @@ export function lookWord(asked: string, lex: FinnishLexicon): LookedWord {
   for (const r of rs) { const k = `${r.lemma}|${r.cls === "verb" || r.part ? "v" : r.cls === "num" ? "n" : ""}`, g = groups.get(k); if (g) g.push(r); else groups.set(k, [r]); }
   const rank = (g: readonly Reading[]) => g.some(r => r.type === 0) ? -1 : lex.rank.get(g[0]!.lemma) ?? 1e6;
   const plain = (g: readonly Reading[]) => g.some(r => !r.poss && !r.clitic), sorted = [...groups.values()].sort((a, b) => rank(a) - rank(b));
+  // a word of its own whose only common reading says nothing: «lähemmin»
+  if (sorted.length > 0 && sorted.every(g => told(g).length === 0)) { const self = lex.read(form).filter(r => r.lemma === form); if (self.length) sorted.unshift(self); }
   // «kuusi» is six or a spruce, hardly «your moon»; «kirjoja» is books, hardly «spectra»
-  const items = sorted.filter((g, i) => i === 0 || g[0]!.lemma === form || (plain(g) || !sorted.some(plain)) && rank(g) <= Math.max(rank(sorted[0]!), 0) * RARER + COMMON).slice(0, LOOK_ITEMS).map((g): LookedItem => {
+  const items = sorted.filter((g, i) => i === 0 || g[0]!.lemma === form || (plain(g) || !sorted.some(plain)) && rank(g) <= Math.max(rank(sorted[0]!), 0) * RARER + COMMON).map((g): LookedItem => {
     const lemma = g[0]!.lemma, cls = (g.find(r => !r.part) ?? g[0]!).cls, seen = new Set<string>();
     const readings = told(g).map(r => formReading(form, r)).filter(r => { const k = r.marks.map(m => m.id).join(); return !seen.has(k) && !!seen.add(k); });
     return { lemma, cls: g[0]!.part && cls !== "verb" ? "verb" : cls, readings, parts: lex.compoundParts(lemma), forms: usefulForms(lex, lemma, g[0]!.part ? "verb" : cls) };
-  });
+    // «paremmin» is no form of «parempi»: a word that no reading is left for is no answer
+  }).filter(i => i.readings.length > 0).slice(0, LOOK_ITEMS);
   return { word, written, items, name, near: name || written || items.length && !lex.rare(rs) ? [] : [...new Set(lex.guess(word, 4).map(g => g.form))].filter(f => f !== word) };
 }

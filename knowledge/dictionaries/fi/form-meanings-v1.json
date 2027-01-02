@@ -459,14 +459,14 @@
       "mark": "adv",
       "name_fi": "adverbi",
       "label_uk": "як?",
-      "more_uk": "Прислівник, утворений від прикметника.",
+      "more_uk": "Прислівник, утворений від прикметника: швидко, швидше, найшвидше.",
       "rule": null,
       "example_fi": "Hän puhuu nopeasti.",
       "example_uk": "Ця людина говорить швидко.",
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
         "round": "2027-01-02-sanahaku",
-        "content_hash": "sha256:7e7eca335091e0b4dd82e51c11a715c039f67765b43d2f733151ad9ffb8ba33f"
+        "content_hash": "sha256:c490b180d3dcbc870daa6ca74ae08dccde204282d003a3576f7f2f37744b0938"
       }
     },
     {

@@ -1736,6 +1736,8 @@
     {
       "id": "sm-37",
       "words": {
+        "lähemmin": "докладніше, ближче",
+        "paremmin": "краще",
         "sijasta": "замість",
         "suhteen": "щодо, стосовно",
         "suhteessa": "порівняно з, відносно",
@@ -1750,6 +1752,7 @@
         "tähden": "заради, через",
         "täyteen": "повністю, доверху",
         "ulkopuolelle": "назовні, за межі",
+        "useimmin": "найчастіше",
         "varalta": "про всяк випадок, на випадок",
         "varassa": "спираючись або покладаючись на щось",
         "vastoin": "усупереч",
@@ -1769,7 +1772,7 @@
       "editor_check": {
         "schema": "hospodar-editor-check-v1",
         "round": "2027-01-02-sanahaku",
-        "content_hash": "sha256:daa627950a57412210dfdd89476e73777da530ccd448679859abc6d272abfb15"
+        "content_hash": "sha256:936ec34fcf05a7c60b540360281c6cb3d8d56dae638020b8da4cf67761ecb112"
       }
     }
   ]

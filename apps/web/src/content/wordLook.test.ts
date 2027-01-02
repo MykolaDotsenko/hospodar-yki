@@ -35,7 +35,7 @@ describe("«Знайти слово»: meanings and endings (glosses, finnish-mo
       expect(uk.length > 0 && uk.length <= 60 && !/[A-Za-z"’]/.test(uk), `${fi}: ${uk}`).toBe(true);
       expect(itemsOf(lookWord(fi, lex)).some(i => i.lemma === fi), fi).toBe(true);
     }
-  });
+  }, 30_000); // reads every word: about 2 s, more on a busy machine
   it("the words of an ordinary text have a meaning: at least nine in ten", () => {
     const plain = "Hei! Kirjoitan sinulle, koska olen muuttanut uuteen asuntoon. Talo on vanha, mutta huoneet ovat valoisia ja keittiössä on tilaa. Naapurit ovat ystävällisiä, ja heidän lapsensa leikkivät usein pihalla. Kaupasta kotiin kävelee kymmenessä minuutissa. Viime viikolla pesukone meni rikki, joten soitin huoltoon. Korjaaja tuli seuraavana päivänä ja vaihtoi yhden osan. Voisitko tulla käymään ensi lauantaina? Keitän kahvia ja leivon kakun.";
     const looked = [...new Set(plain.toLowerCase().match(/\p{L}+/gu)!)].map(w => lookWord(w, lex)), known = looked.filter(l => l.items.some(i => meaningOf(i.lemma)));
