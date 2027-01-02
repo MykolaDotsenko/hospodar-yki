@@ -356,6 +356,19 @@ export class FinnishLexicon {
     if (a.endsWith("mis") && a.length > 5 && this.plain(`${a.slice(0, -1)}nen`).some(r => r.part === "minen")) return true;    // osallistumis-maksu
     return this.plain(a).some(r => (r.cls === "noun" || r.cls === "num" || r.part === "minen") && (r.tag === "sg.nom" || r.tag === "sg.gen" || r.tag === "pl.gen") && (a.length > 3 || r.tag === "sg.nom"));
   }
+  /** «kielikurssi» → ["kieli", "kurssi"]; [] for a word that the list does not mark as a compound. */
+  compoundParts(lemma: string): string[] {
+    const own = this.types.get(lemma);
+    if (own && !own.some(([t]) => t === 0)) return [];
+    const dash = lemma.lastIndexOf("-");
+    for (let i = dash > 0 ? dash + 1 : 2; i <= lemma.length - 3; i++) {
+      const a = lemma.slice(0, i).replace(/-$/, ""), b = lemma.slice(i);
+      if (!this.types.get(b)?.some(([t]) => t > 0 && t < 79) || !this.modifies(a)) continue;
+      const first = this.plain(a).filter(r => r.cls !== "verb" && !r.part && /^(sg\.(nom|gen)|pl\.gen|)$/.test(r.tag)).sort((x, y) => (this.rank.get(x.lemma) ?? 1e6) - (this.rank.get(y.lemma) ?? 1e6))[0];
+      return [first?.lemma ?? (this.types.has(`${a.slice(0, -1)}nen`) && a.endsWith("s") ? `${a.slice(0, -1)}nen` : a), b];
+    }
+    return [];
+  }
   /** True for a word the list itself has as one word (used for compounds written apart). */
   hasWord(lemma: string): boolean { return this.types.has(lemma); }
   isAdjective(lemma: string): boolean { return this.adjectives.has(lemma); }

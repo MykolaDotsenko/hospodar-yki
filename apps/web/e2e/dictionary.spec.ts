@@ -231,7 +231,7 @@ test("«Мій словник»: a ready theme set adds chosen words with photos
   await expect(page.getByRole("status").filter({ hasText: /Додано/ })).toContainText("2");
   await page.getByRole("button", { name: "До словника" }).click();
   await expect(page.getByTestId("word-row")).toHaveCount(5);
-  await page.getByLabel("Знайти слово").fill("парас");
+  await page.getByLabel("Знайти серед своїх слів").fill("парас");
   await expect(page.getByTestId("word-row")).toHaveCount(1);
   await page.getByTestId("word-row").click();
   await page.getByRole("button", { name: "Змінити" }).click();

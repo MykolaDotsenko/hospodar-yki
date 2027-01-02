@@ -1,13 +1,13 @@
 /** The word lists (knowledge/dictionaries/fi, files of their own) and the rules together: loaded only when a text is checked. */
-import { forbiddenWords, type CheckFinding, type LookedFor, type ToldWord, type UsedWord } from "@hospodar/domain";
-import { checkFinnish, FinnishLexicon, FormModel, linkFindings, usualForms, wordCoder, wordFinder, type FormVocabulary } from "@hospodar/domain/finnish";
+import { forbiddenWords, type CheckFinding, type LookedFor, type LookedWord, type ToldWord, type UsedWord } from "@hospodar/domain";
+import { checkFinnish, FinnishLexicon, FormModel, linkFindings, lookWord, usualForms, wordCoder, wordFinder, type FormVocabulary } from "@hospodar/domain/finnish";
 import classesUrl from "../../../../knowledge/dictionaries/fi/word-classes-v1.json?url";
 import typesUrl from "../../../../knowledge/dictionaries/fi/inflection-types-v1.json?url";
 import formWordsUrl from "../../../../knowledge/dictionaries/fi/form-words-v1.json?url";
 import formWeightsUrl from "../../../../knowledge/dictionaries/fi/form-weights-v1.bin?url";
 
-export interface CheckRequest { id: number; texts: string[]; spoken: boolean; /** Not a check: which words of the first text may not be used in «Поясни слово». */ told?: Pick<ToldWord, "word_fi" | "avoid" | "accept_fi">; /** Not a check: which of these dictionary words stand in each text. */ words?: LookedFor[] }
-export interface CheckReply { id: number; findings: CheckFinding[][] | null; forbidden?: string[]; used?: UsedWord[][] }
+export interface CheckRequest { id: number; texts: string[]; spoken: boolean; /** Not a check: which words of the first text may not be used in «Поясни слово». */ told?: Pick<ToldWord, "word_fi" | "avoid" | "accept_fi">; /** Not a check: which of these dictionary words stand in each text. */ words?: LookedFor[]; /** Not a check: each text is one word to be looked up. */ look?: true }
+export interface CheckReply { id: number; findings: CheckFinding[][] | null; forbidden?: string[]; used?: UsedWord[][]; looked?: LookedWord[] }
 
 type Words = ConstructorParameters<typeof FinnishLexicon>[0];
 const get = async <T>(url: string): Promise<T> => { const r = await fetch(url); if (!r.ok) throw new Error(`word list ${r.status}`); return await r.json() as T; };
@@ -26,6 +26,7 @@ const loadUsual = async (lex: FinnishLexicon): Promise<Usual> => {
 const PATIENCE = 4000;
 const usualIn = (lex: FinnishLexicon) => usual ??= loadUsual(lex).catch(() => { usual = null; return null; });
 export const runForbidden = async (text: string, told: Pick<ToldWord, "word_fi" | "avoid" | "accept_fi">): Promise<string[]> => forbiddenWords(text, told, await words());
+export const runLook = async (forms: readonly string[]): Promise<LookedWord[]> => { const lex = await words(); return forms.map(f => lookWord(f, lex)); };
 let finder: { lex: FinnishLexicon; find: ReturnType<typeof wordFinder> } | null = null;
 export async function runUsed(texts: readonly string[], looked: readonly LookedFor[]): Promise<UsedWord[][]> {
   const lex = await words();

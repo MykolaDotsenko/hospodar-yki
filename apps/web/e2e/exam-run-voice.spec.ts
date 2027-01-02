@@ -122,13 +122,16 @@ test("listening led by the voice: it says each step before it begins, a pause co
   await sentenceOver(page); await sentenceOver(page);
   await expect(listening(page)).not.toHaveAttribute("data-saying", "");
   await expect(page.getByTestId("talk-left")).toHaveText(/Aikaa (1:[0-3]\d|0:[1-5]\d)/);           // the whole time to read, from its first second
-  // by what is said, not by what is drawn: a screen drawn late would let the clock run past the sentence and cut it
+  // The installed clock also runs with real time: a browser that stood still for some seconds cut the sentence before the
+  // next line of this test. From here only the test moves it. By what is said, not by what is drawn, for the same reason.
+  await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000));
   for (let i = 0; i < 120 && (await said(page)).at(-1) !== "Kuuntele nyt."; i++) await page.clock.runFor(1000);
   await expect.poll(async () => (await said(page)).at(-1)).toBe("Kuuntele nyt.");
   await expect(listening(page)).toHaveAttribute("data-saying", "");
   expect(await heard(page)).toBe(false);                                                           // never two voices at once
   await page.clock.runFor(8000);                                                                   // this sentence never ends: it is cut
   await expect.poll(() => heard(page)).toBe(true);
+  await page.clock.resume();
   await expect(page.getByTestId("run-now")).toContainText("1. kuuntelu");
   await recordingOver(page);
   await expect.poll(async () => (await said(page)).at(-1)).toMatch(/^(Nyt kuulet .*|Kuulet äänitteen uudelleen)\.$/);

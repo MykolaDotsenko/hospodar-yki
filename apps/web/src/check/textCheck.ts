@@ -2,10 +2,10 @@
  * «Розбір тексту» for the screens: the text goes to a worker on this device and comes back as places with a right form
  * (LEARN-11). Without a worker (an old browser, a test) the same rules run on the page itself.
  */
-import { forbiddenWords, type CheckFinding, type LookedFor, type ToldWord, type UsedWord } from "@hospodar/domain";
+import { forbiddenWords, type CheckFinding, type LookedFor, type LookedWord, type ToldWord, type UsedWord } from "@hospodar/domain";
 import type { CheckReply, CheckRequest } from "./textCheckEngine.ts";
 
-const cache = new Map<string, CheckFinding[]>(), waiting = new Map<number, { done: (r: CheckFinding[][], forbidden: string[], used: UsedWord[][]) => void; fail: () => void }>();
+const cache = new Map<string, CheckFinding[]>(), waiting = new Map<number, { done: (r: CheckReply) => void; fail: () => void }>();
 let worker: Worker | null | undefined, last = 0, ready = false;
 
 function start(): Worker | null {
@@ -13,7 +13,7 @@ function start(): Worker | null {
   if (typeof Worker === "undefined") return worker = null;
   try {
     const w = new Worker(new URL("./textCheck.worker.ts", import.meta.url), { type: "module" });
-    w.onmessage = (e: MessageEvent<CheckReply>) => { const x = waiting.get(e.data.id); waiting.delete(e.data.id); if (e.data.findings) x?.done(e.data.findings, e.data.forbidden ?? [], e.data.used ?? []); else x?.fail(); };
+    w.onmessage = (e: MessageEvent<CheckReply>) => { const x = waiting.get(e.data.id); waiting.delete(e.data.id); if (e.data.findings) x?.done(e.data); else x?.fail(); };
     w.onerror = () => { w.terminate(); worker = null; for (const x of waiting.values()) x.fail(); waiting.clear(); };
     return worker = w;
   } catch { return worker = null; }
@@ -43,7 +43,7 @@ export async function checkTexts(texts: readonly string[], spoken: boolean): Pro
   if (need.length) {
     const w = start();
     const found = w ? await new Promise<CheckFinding[][]>((done, fail) => {
-      const id = ++last; waiting.set(id, { done, fail: () => fail(new Error("worker")) }); w.postMessage({ id, texts: need, spoken } satisfies CheckRequest);
+      const id = ++last; waiting.set(id, { done: r => done(r.findings ?? []), fail: () => fail(new Error("worker")) }); w.postMessage({ id, texts: need, spoken } satisfies CheckRequest);
     }).catch(() => here(need, spoken)) : await here(need, spoken);
     if (cache.size > 60) cache.clear();
     need.forEach((t, i) => cache.set(key(t), found[i]!));
@@ -56,7 +56,7 @@ export async function forbiddenIn(text: string, word: Pick<ToldWord, "word_fi" |
   const told = { word_fi: word.word_fi, avoid: word.avoid, accept_fi: word.accept_fi }, w = start();
   const alone = async () => { const { runForbidden } = await import("./textCheckEngine.ts"); return runForbidden(text, told); };
   try {
-    return w ? await new Promise<string[]>((done, fail) => { const id = ++last; waiting.set(id, { done: (_, f) => done(f), fail: () => fail(new Error("worker")) }); w.postMessage({ id, texts: [text], spoken: true, told } satisfies CheckRequest); }).catch(alone) : await alone();
+    return w ? await new Promise<string[]>((done, fail) => { const id = ++last; waiting.set(id, { done: r => done(r.forbidden ?? []), fail: () => fail(new Error("worker")) }); w.postMessage({ id, texts: [text], spoken: true, told } satisfies CheckRequest); }).catch(alone) : await alone();
   } catch { return forbiddenWords(text, told, null); }
 }
 
@@ -65,5 +65,12 @@ export async function usedIn(texts: readonly string[], looked: readonly LookedFo
   const words = looked.map(({ key, fi, mark }) => ({ key, fi, mark })), w = start();
   const alone = async () => { const { runUsed } = await import("./textCheckEngine.ts"); return runUsed(texts, words); };
   if (texts.length === 0 || words.length === 0) return texts.map(() => []);
-  return w ? await new Promise<UsedWord[][]>((done, fail) => { const id = ++last; waiting.set(id, { done: (_, _f, used) => done(used), fail: () => fail(new Error("worker")) }); w.postMessage({ id, texts: [...texts], spoken: false, words } satisfies CheckRequest); }).catch(alone) : await alone();
+  return w ? await new Promise<UsedWord[][]>((done, fail) => { const id = ++last; waiting.set(id, { done: r => done(r.used ?? []), fail: () => fail(new Error("worker")) }); w.postMessage({ id, texts: [...texts], spoken: false, words } satisfies CheckRequest); }).catch(alone) : await alone();
+}
+
+/** «Знайти слово»: each word form read — its dictionary form and what its endings say. Rejects when the word list cannot be read. */
+export async function lookWords(forms: readonly string[]): Promise<LookedWord[]> {
+  if (forms.length === 0) return [];
+  const w = start(), alone = async () => { const { runLook } = await import("./textCheckEngine.ts"); return runLook(forms); };
+  return w ? await new Promise<LookedWord[]>((done, fail) => { const id = ++last; waiting.set(id, { done: r => r.looked ? done(r.looked) : fail(new Error("worker")), fail: () => fail(new Error("worker")) }); w.postMessage({ id, texts: [...forms], spoken: false, look: true } satisfies CheckRequest); }).catch(alone) : await alone();
 }

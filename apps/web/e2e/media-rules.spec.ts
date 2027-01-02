@@ -825,6 +825,7 @@ test("media rules · agreeing: silent until the learner starts; each line sounds
 
 test("media rules · first page: the short dialogue of real people waits for the visitor's press, with ordinary controls; the presentation beside it has no sound", async ({ page }) => {
   await page.goto("./");
+  await expect(page.locator(".today")).toBeVisible();      // Home is whole: the link at its foot no longer moves under the pointer
   await page.getByTestId("open-about").click();
   const audio = page.locator("audio");
   await expect(audio).toHaveCount(1);

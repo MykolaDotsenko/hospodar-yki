@@ -6,4 +6,6 @@ export const BASE_PAGE = "base";
 export const OWN_CROSSWORD = "crossword:own", FIELD_PAGE = "field";
 /** Words by stage and type (screens/WordTypes.tsx) and the drill of their forms. */
 export const TYPES_PAGE = "types", FORMS_PAGE = "forms";
+/** «Знайти слово»: any form of a word, its dictionary form and endings (screens/WordLookScreen.tsx). */
+export const LOOK_PAGE = "look";
 export const stagePage = (stage: string, type?: string) => [TYPES_PAGE, stage, type].filter(Boolean).join(":");

@@ -1814,6 +1814,13 @@ The check of a draft reads 1.5 MB of word lists first. That began only after the
 - **Where it stands.** «Мій прогрес» starts with it; the older sections are folded under «Докладно». The learning page has one row; Home says when a check is due.
 - **Limits.** The difficulty of a task is the editor's estimate, the thresholds are our choice, choices can be guessed. It is no YKI result and no forecast. No learning effect was measured.
 
+## 02.01.2027: a word in any form (methods `finnish-morph-contrast`, `glosses`, `chunk-learning`)
+
+- **Reading the form.** `lookWord` (`packages/domain/src/wordLook.ts`) uses the word list of the text check, in the same worker (`look` in `check/textCheckEngine.ts`, `lookWords` in `check/textCheck.ts`). It gives up to three dictionary words, for each the stem and the endings that join back to the form, other readings, compound parts and a few useful forms. Spoken forms lead to the written one. An unknown form is said to be unknown, with near ones beside it.
+- **Meanings** (`content/wordLook.ts`): the app's own word first, then `knowledge/dictionaries/fi/short-meanings-v1.json`; the endings are in `form-meanings-v1.json`. Both are project texts under an editor round.
+- **Where.** «Мій словник» → «Знайти слово» (`screens/WordLookScreen.tsx`). The add form offers the dictionary form of a typed one. `ui/WordCatcher.tsx` saves the dictionary form when the form can be one word only; it waits at most 1.5 s and never shows the meaning in a task. Nothing of this is mounted in the exam.
+- **Measured 02.01.2027** on two treebank parts (24 666 words without names and numbers): the annotated dictionary form is among those offered for 93 %, it is the first for 90 %, 1–2 % of the words are unknown. Part of the rest is a different convention («he» under «hän»). No learning effect was measured.
+
 ## 30.12.2026: own dictionary words in own texts (LEARN-11, R8-16; methods `chunk-learning`, `spaced-retrieval`, `yki-constructive-alignment`; [research/pedagogy №36, addendum](../research/pedagogy/36-solid-grammar-and-words-before-yki-2026-12.md))
 
 - **Before** (`ui/WordsForText.tsx`): a closed box in the first text of the writing clinic and of «Від завдання до тексту». `wordsToOffer` (`packages/domain/src/usedWords.ts`) picks up to five words recalled at least twice, first those not in the recent own texts, then those of the task's theme. The meaning is shown, the Finnish word waits for a tap. When one was opened, the label of the saved text says so. It is absent in the new situation, the seven-day check, the timed trainings and the exam.
